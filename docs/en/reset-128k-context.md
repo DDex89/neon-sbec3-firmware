@@ -94,3 +94,39 @@ and its 144 seeded caller tests showed no dependence on the old content.
 These are exact-ROM simulator results with supplied inputs. Field
 frequency and impact on engine operation remain open.
 [Cell stack-frame regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_select_cell_frame_audit.py)
+
+A follow-up kept RAM and the stack intact across 16 consecutive accepted
+IC1 captures per profile. In 04887050, 23 inherited reads per fuel mode
+used $00 left at $F87DD by `PSHM E` at $07834 three captures earlier.
+Three more reads per mode used a byte from four captures earlier. Stock
+`PSHA` at $0E618 left $0B. The in-memory DinoFuel Q11 `BSR` at $0FCE0
+left $60 from the stacked CCR/PK word. All 32 paired `EventCellIndex`
+publications per ROM matched across the two fuel modes.
+[Stack writer regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_cell_stack_provenance_audit.py)
+
+## Closed-loop oxygen reset and OC4
+
+With the supplied inactive-upstream state and stock `Options031E=$A2`,
+`ClosedLoopManager` read all four timer offsets from the bank-0 descriptor
+table and wrote one byte at each resolved address.
+
+| ROM | Table | Timer byte destinations | Spark delay byte aliases |
+|---|---|---|---|
+| 04887050 | $086DC | $F85A7, $F85AE, $F8513, $F8534 | $F8064, $F8065 |
+| 05293013AC | $087CA | $F85B7, $F85BE, $F8522, $F8543 | $F8065, $F8066 |
+
+With `FaultSet17.5` set, X at bank 1 flag publication was $F805E or
+$F805F. The following `CLR $06,X` and `CLR $07,X` zeroed `SparkOcTime2`
+and `SparkOcTime3` after IPL had dropped to zero. With both reset flags
+clear, or with only `SensorFaultFlags2.3` set, the same instructions
+preserved the spark delay bytes. All tested paths avoided
+$F85F2–$F85FF.
+
+The accepted OC4 interrupt used the original `SparkOcTime3` before or
+between the two clears. After the second clear it used zero. In 96
+paired exact-ROM and in-memory Q11 trials, the word written to $FF91A
+was the previous compare plus $109A plus eight times the delay byte
+read by OC4, modulo 65536. The test supplied the fault flags and
+interrupt entry points. The origin of the live `FaultSet17.5` state,
+peripheral interrupt acceptance and coil timing remain open.
+[Closed-loop and OC4 regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_o2_closed_loop_alias_audit.py)

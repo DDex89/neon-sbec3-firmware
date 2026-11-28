@@ -180,3 +180,10 @@ model controls use supplied counter values and give conditional
 branch evidence. The dwell time and interval between a software
 decision and the hardware compare remain bench measurements.
 [Exact-ROM timer boundary regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_q4_adapter_audit.py)
+
+For the oxygen reset case, correlate `FaultSet17.5` and inactive
+upstream status with the programmed OC4 compare and the coil edge.
+Record when OC4 is accepted relative to the two delay-byte clears if
+the matched ROM can be traced. The simulator exercised all four
+instruction cuts with a supplied flag.
+[Closed-loop reset evidence](reset-128k-context.md#closed-loop-oxygen-reset-and-oc4)
