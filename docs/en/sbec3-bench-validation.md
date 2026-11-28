@@ -154,6 +154,16 @@ overwrite. The store at $04CA0 instead adds the lead to the prior compare
 on its qualified path and can carry an earlier offset forward.
 [Phase-two compare-store audit](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_compare_recovery_audit.py)
 
+The decoded address audit excluded 32 of 421 computed-store sites on
+04887050 and 31 of 442 on 05293013AC from overlapping either GPT compare
+word. The exclusion uses the low address word and includes both byte
+lanes of a word store, so it holds for any upper address bank. In 64
+vector-to-RTI IC1 captures, all 105 observed computed-store sites agreed
+with the decoded bounds. Six of those sites, three per ROM, wrote the
+reviewed GPT addresses. Remaining computed addresses and RAM-resident
+code require separate coverage.
+[Computed address audit](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_index_domain_audit.py)
+
 For a matched stock ECU, capture the relation between the crank
 reference and the actual coil compare/force-output transitions, and
 record elapsed time on the same clock reference. Use the exact ROM to
