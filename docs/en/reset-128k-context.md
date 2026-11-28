@@ -62,3 +62,35 @@ outside the corresponding clear range. The test supplies the marker and
 bank context, and ends before the following reset actions. It establishes
 initialization coverage. Runtime ownership of the range remains open.
 [Exact-ROM reset regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/reset_validity_audit.py)
+
+## Idle oxygen monitor descriptor writes
+
+`O2IdleMonitor` and `O2MonitorB` select two descriptor rows in ROM bank 1.
+The shared code and four local helpers use their words as `E,Z` offsets
+from the stock $F8000 base. Both byte lanes were included for word stores.
+
+| ROM | Descriptor rows | E-indexed store sites | Distinct destination bytes |
+|---|---|---:|---:|
+| 04887050 | $17F2C, $17F62 | 23 | 26 |
+| 05293013AC | $1ADA8, $1ADE4 | 28 | 30 |
+
+All 102 descriptor/store pairs were executed as short load and store
+probes. Neither the GPT compare words nor $F85F2–$F85FF overlaps these
+destinations. Sixteen full wrapper controls confirmed that the entry
+selects the descriptor bank and restores caller X, Y, K and SP. This
+covers the pinned descriptor writes with intact bank and stack context.
+[Descriptor and bank regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_rom_table_store_audit.py)
+
+## SelectCell3x3 local state
+
+On 04887050, the incoming-cell values 0–2 in the checked low-MAP path
+reach $0E980, which reads local `$03,Y` before the current call has
+written it. The actual `EventCellSelect` and O2 cell argument producers
+were used with stock calibration. Controlled changes to the reused
+byte affected the published cell in 12 tested input groups. Across 32
+accepted IC1 captures the same ROM read that inherited byte twice,
+with zero in both cases. The 05293013AC routine initializes its locals
+and its 144 seeded caller tests showed no dependence on the old content.
+These are exact-ROM simulator results with supplied inputs. Field
+frequency and impact on engine operation remain open.
+[Cell stack-frame regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_select_cell_frame_audit.py)

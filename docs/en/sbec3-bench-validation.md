@@ -164,6 +164,14 @@ reviewed GPT addresses. Remaining computed addresses and RAM-resident
 code require separate coverage.
 [Computed address audit](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_index_domain_audit.py)
 
+The four IC1 channel loads read a word from bank 0 at $04816 or
+$04818. TPD/TBYK select the ROM bank for Y, and TZX gives X the same
+upper bank as the live Z register. With the stock $F8000 Z base, the
+two loaded X addresses are $FF91A and $FF918. Both selectors passed at
+all four sites on both ROMs with varied incoming index banks. The full
+IC1 captures exercised six of the eight site/selector pairs per ROM.
+[ROM table and bank audit](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_rom_table_store_audit.py)
+
 For a matched stock ECU, capture the relation between the crank
 reference and the actual coil compare/force-output transitions, and
 record elapsed time on the same clock reference. Use the exact ROM to
