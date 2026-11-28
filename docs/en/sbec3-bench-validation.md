@@ -135,6 +135,16 @@ words intact. For bench correlation, record the OC3/OC4 update between
 IC1 phases and the compare word entering the next phase when observable.
 [Compare writer and retained-word audit](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_compare_provenance_audit.py)
 
+In the tested vector-to-RTI paths, phase four can change TCTL1 and write
+CFORC while retaining both GPT compare words. IC1 entries that bypass
+phase dispatch also preserved the words. Active phase one writes both
+compare channels before any of its tested compare reads. Its long-period
+bypass skips those stores. The tested Reset and CheckPowerDown control
+sequences preserved both words through their CFORC writes. These sequences
+show firmware register accesses with supplied inputs. Hardware reset and
+coil edge timing require separate measurements.
+[IC1 overwrite and bypass audit](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_terminal_overwrite_audit.py)
+
 For a matched stock ECU, capture the relation between the crank
 reference and the actual coil compare/force-output transitions, and
 record elapsed time on the same clock reference. Use the exact ROM to
