@@ -124,6 +124,17 @@ reproduced these effects with supplied capture states. Actual exposure
 in running-engine traces is open.
 [Linked phase regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_machine_guard_audit.py)
 
+The OC3 and OC4 handlers can carry the prior word forward. On the
+qualified path they add `$109A + 8 * timing byte` to the current compare
+word at $FF918 or $FF91A and clear the channel's output-mode bit. On the
+tested bypass paths the compare word is retained. The actuator-test slices
+instead write `TCNT + $0FA0` on a qualifying foreground pass. The
+stationary-engine path in `OcOutputsReset` clears six words at
+$F8824/$F8828/$F882C/$F8830/$F8834/$F8838 and leaves the two GPT compare
+words intact. For bench correlation, record the OC3/OC4 update between
+IC1 phases and the compare word entering the next phase when observable.
+[Compare writer and retained-word audit](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_compare_provenance_audit.py)
+
 For a matched stock ECU, capture the relation between the crank
 reference and the actual coil compare/force-output transitions, and
 record elapsed time on the same clock reference. Use the exact ROM to
