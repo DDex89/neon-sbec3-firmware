@@ -145,6 +145,15 @@ show firmware register accesses with supplied inputs. Hardware reset and
 coil edge timing require separate measurements.
 [IC1 overwrite and bypass audit](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_terminal_overwrite_audit.py)
 
+Phase two can establish a fresh compare at $04CCC. In the tested stock
+path, timed spark is enabled, the selected PORTGP bit is high, the
+selected TCTL1 mode is clear and the signed event angle is below $30.
+The routine then writes the current TCNT to that channel without reading
+its previous compare. Both channels and both ROMs reproduced the
+overwrite. The store at $04CA0 instead adds the lead to the prior compare
+on its qualified path and can carry an earlier offset forward.
+[Phase-two compare-store audit](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_compare_recovery_audit.py)
+
 For a matched stock ECU, capture the relation between the crank
 reference and the actual coil compare/force-output transitions, and
 record elapsed time on the same clock reference. Use the exact ROM to
