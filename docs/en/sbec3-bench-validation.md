@@ -113,6 +113,17 @@ phase-one comparison and force sequence. The audit exercised both outputs
 in all three phases with supplied port, compare and timer states.
 [Stock scheduling slices](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_prewrite_audit.py)
 
+The phase-two and phase-three replacement checks also depend on the
+compare word left by a preceding phase. In 16 linked exact-ROM slice
+tests, increasing the phase-one compare by one count preserved its branch
+trace. The later phase used the same event word in both runs. At the
+threshold, its unsigned difference decreased by one and the firmware
+kept the programmed value. At zero, the difference wrapped to $FFFF and
+the firmware replaced it. Both channels and both primary A/B ROMs
+reproduced these effects with supplied capture states. Actual exposure
+in running-engine traces is open.
+[Linked phase regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_machine_guard_audit.py)
+
 For a matched stock ECU, capture the relation between the crank
 reference and the actual coil compare/force-output transitions, and
 record elapsed time on the same clock reference. Use the exact ROM to
