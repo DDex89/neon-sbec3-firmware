@@ -11,7 +11,7 @@
   (`TccEnableUpdate` / `TccLockupControl`, stock family C calibration), FCC 4874156 − 4874154 map
   difference, P0740 and P1899 on; the lock-up verified in the simulator (2026-11-30).
 - [ ] Automatic transmission: decide the open points of [atx_review.md](mix-sohc-mp-egr/atx_review.md)
-  (rev limit in gear, P0703, what `BrakeOnTime` counts); check that the car's harness has the
+  (what `BrakeOnTime` counts; rev limit and P0703 decided 2026-11-30); check that the car's harness has the
   lock-up solenoid and the P/N switch on the pins family C uses.
 
 ## Possible later improvements (to check, not planned yet)

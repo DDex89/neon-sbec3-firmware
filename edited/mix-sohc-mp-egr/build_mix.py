@@ -15,7 +15,8 @@
          - automatic-minus-manual difference of the FCC SOHC images 4874156 - 4874154, by the
            steady-state evaluator, on part-throttle fuel and spark and on WOT fuel and spark; at
            WOT only the safe side is taken (retard, richer), the other cells stay as in MT.
-         - park/neutral rev limit of 4874156: cut 6720, restore 6048 rpm (in gear: Mopar 7200/7168).
+         - rev limit in gear cut 7008, restore 6720 rpm (MT keeps the Mopar 7200/7168); park/neutral
+           as 4874156: cut 6720, restore 6048 rpm.
          - fault descriptors P0740 (lock-up) and P1899 (P/N switch) enabled (attributes $C3).
 
     FCC_BINS=<folder with 5007033 5007034 5269718 4874157 4874164 4874154 4874156 .bin> \
@@ -45,6 +46,7 @@ OPTIONS = [  # (address, bit, value, meaning)
 FAULTS = {'P0740': 0xC3, 'P1899': 0xC3}       # attribute byte (+3) as for enabled rows
 FAULT_TABLE, FAULT_ROWS = 0x385F, 208
 PN_REV = (210, 189)                           # 4874156 REVLMT6 / REVLMT5: cut 6720, restore 6048 rpm
+GEAR_REV = (219, 210)                         # automatic in gear: cut 7008, restore 6720 rpm
 
 
 def stats(base, new, a):
@@ -76,6 +78,11 @@ def atx(mt, log):
                         ('; WOT: only retard / only richer, other cells kept from MT' if key == 'wot' else ''),
                         unit='raw fuel cell (1/256 of base)' if 'Fuel' in name else 'raw spark cell (0.5 deg)',
                         clamped=lg['clamped'].get(name, 0), kept_safe_side=kept, **s))
+    old_gear = '%d / %d rpm' % (mt[0x161E] * 32, mt[0x161F] * 32)
+    d[0x161F], d[0x161E] = GEAR_REV
+    log.append(dict(kind='const', at='$161E/$161F', name='RevLimit (restore) / RevLimitActive (cut), in gear',
+                    old=old_gear, new='%d / %d rpm' % (d[0x161E] * 32, d[0x161F] * 32),
+                    rule='automatic only: between Mopar 7200 and the 4874156 limit'))
     d[0x1621], d[0x1620] = PN_REV
     log.append(dict(kind='const', at='$1620/$1621', name='RevLimitAlt (restore) / RevLimitActiveAlt (cut), park/neutral',
                     old='%d / %d rpm' % (mt[0x1620] * 32, mt[0x1621] * 32), new='%d / %d rpm' % (d[0x1620] * 32, d[0x1621] * 32),

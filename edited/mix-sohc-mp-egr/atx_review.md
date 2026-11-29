@@ -14,6 +14,7 @@
 | map | $0C29 | WotFuel (add 4874156 - 4874154 (evaluator, same rpm and MAP); WOT: only retard / only richer, other cells kept from MT) | 50 of 153 cells, raw +0..+31; 96 cells kept (safe side) |
 | map | $1772 | PartThrottleSpark (add 4874156 - 4874154 (evaluator, same rpm and MAP)) | 134 of 289 cells, raw -18..+9; 3 clamped |
 | map | $1B27 | WotSpark (add 4874156 - 4874154 (evaluator, same rpm and MAP); WOT: only retard / only richer, other cells kept from MT) | 25 of 153 cells, raw -7..+0; 7 cells kept (safe side) |
+| const | $161E/$161F | RevLimit (restore) / RevLimitActive (cut), in gear (automatic only: between Mopar 7200 and the 4874156 limit) | 7168 / 7200 rpm → 6720 / 7008 rpm |
 | const | $1620/$1621 | RevLimitAlt (restore) / RevLimitActiveAlt (cut), park/neutral (4874156 REVLMT5 / REVLMT6) | 7168 / 7200 rpm → 6048 / 6720 rpm |
 | fault | $3CD6 | P1899 | 03 → C3 |
 | fault | $3E2A | P0740 | 03 → C3 |
@@ -22,7 +23,6 @@
 
 - **Lock-up calibration $0426-$045F.** TccCoolantMin, apply delays, MAP limits, speed split, brake time and the four throttle-against-speed tables. The tables equal the PTU tables of the FCC 31TH SOHC automatic 4874156; the delays and the speed split are in SBEC3 units (native to family C).
 - **In-gear idle.** IdleTargetRpmPN (used in gear on an automatic, despite the name), IacDriveAdder and the other in-gear tables are in the family C image and run once Options0324 bit 3 is clear.
-- **Rev limit in gear.** Mopar recipe: cut 7200, restore 7168 rpm, as in MT. 4874156 lowers the general limit to restore 6048 / cut 6720 rpm; taken only for park/neutral (decision below).
 - **Surge spark control.** Off (Options032E bit 4), as the previous ATX.
 
 ## FCC 4874156 vs 4874154: not carried over item by item
@@ -41,8 +41,8 @@ The FCC SOHC automatic and manual calibrations differ in 1839 bytes in 248 label
 
 ## Decisions to check
 
-- Rev limit in gear 7200/7168 rpm (Mopar) on an automatic. 4874156 uses restore 6048 / cut 6720 rpm in all gears.
-- P0703 (brake switch) stays off as in 05293148AA. The lock-up releases on the brake switch, so a failed switch is not reported.
+- Rev limit: decided 2026-11-30, automatic only: in gear cut 7008 / restore 6720 rpm (7000 is not a step of 32 rpm), P/N as 4874156; MT keeps the Mopar 7200/7168. 4874156 itself uses restore 6048 / cut 6720 rpm in all gears; the calibration does not give the reason (transmission oil aeration is a likely one).
+- P0703 (brake switch): decided to stay off as in 05293148AA. The switch has a normally closed contact for the ECU and a normally open one for the stop lamps, so an open wire reads as brake pressed and releases the lock-up (safe side); only a contact stuck closed would go unnoticed.
 - P0700 and P1698 (transmission module) stay off: no module with a 31TH.
 - The MAP rise and drop limits of the lock-up (TccMapRiseMax $E5, TccMapDropMax $E5, TccMapDropMaxLow $A4) are so large that these checks practically never release the lock-up (simulation: a MAP rise of 60 keeps it locked). Stock value, kept.
 - Brake: the lock-up is released with the brake on while BrakeOnTime is not above TccBrakeTimeMin ($1F); what BrakeOnTime counts is not checked yet.
