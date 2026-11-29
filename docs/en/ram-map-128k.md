@@ -204,7 +204,8 @@ The counts below are disjoint and apply to each image in the named pair.
 | Fuel monitor descriptor stores and stock-disabled IacLearn write | 4 | 4 |
 | Injector timer destination and knock noise-filter stores | 3 | 3 |
 | Word transfers in BusTxByte | 2 | 2 |
-| Still to reconcile with routine-specific proofs | 36 | 40 |
+| PeriodChangeTrack Y-relative store from reviewed callers | 1 | 1 |
+| Still to reconcile with routine-specific proofs | 35 | 39 |
 
 Remaining 8-bit X-relative stores account for 5/5 sites, including
 the three synchronous purge sites. Site counts measure
