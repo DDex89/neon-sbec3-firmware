@@ -192,9 +192,10 @@ The counts below are disjoint and apply to each image in the named pair.
 | Expected reset clear of the candidate | 1 | 1 |
 | CCD receive buffer clear stores | 3 | 3 |
 | Fault-list indexed stores | 3 | 3 |
-| Still to reconcile with routine-specific proofs | 129 | 148 |
+| IC1 stores to the stock GPT compare words | 10 | 10 |
+| Still to reconcile with routine-specific proofs | 119 | 138 |
 
-Remaining 8-bit X-relative stores account for 34/36 sites, including
+Remaining 8-bit X-relative stores account for 25/27 sites, including
 the three synchronous purge sites. Site counts measure
 coverage of the export. They do not show that an access can reach the
 candidate at run time. The purge overlap and global stack bound remain open.
