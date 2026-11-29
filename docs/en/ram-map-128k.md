@@ -74,15 +74,15 @@ the decoded ROM graph. It uses the stock ROM byte values only when all
 possible operand bytes are in the image. Both byte lanes and 20-bit
 address wrap are included. Read-modify-write sites appear in both counts.
 
-| Primary ROM | Computed reads | Reads excluded from candidate | Computed writes | Writes excluded from candidate | Further reads / writes excluded with stack-page premise |
+| ROMs, counts per image | Computed reads | Reads excluded from candidate | Computed writes | Writes excluded from candidate | Further reads / writes excluded with stack-page premise |
 |---|---:|---:|---:|---:|---:|
-| 04887050 | 1,237 | 379 | 421 | 35 | 35 / 23 |
-| 05293013AC | 1,336 | 392 | 442 | 34 | 29 / 19 |
+| 04887050 / 04887051 | 1,237 | 379 | 421 | 35 | 35 / 23 |
+| 05293013AC / 05293014AC | 1,336 | 392 | 442 | 34 | 29 / 19 |
 
 The bank-aware pass excludes 248 more read sites and four more write
 sites across the two images. The additional stack column assumes the
 physical SP stays in $F8700–$F87FE whenever `TSX`, `TSY` or `TSZ`
-copies the stack pointer. In 64 modeled IC1 captures and 96 nested
+copies the stack pointer. In 128 modeled IC1 captures and 192 nested
 CCD IRQ4 entries, the lowest observed physical SP was $F87BE. The
 observed minimum covers those scenarios. The global stack bound
 remains open.
@@ -94,6 +94,13 @@ possible-overlap group includes the known
 reset clear and sites covered by individual controls. Review that group
 against the ROM tables and caller state when narrowing the bounds.
 [Computed address regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_index_domain_audit.py)
+
+Add `--include-siblings` to audit and export all four ROMs. Independent
+decoding and ROM table reads reproduced all 1,536 computed sites in
+family A and 1,652 in family B for each sibling. Within each family,
+the instruction bytes, operands, widths and low and physical bounds
+match at every site, with and without the stack-page premise. Each
+sibling also passed 32 IC1 captures and 48 nested CCD IRQ4 entries.
 
 ### EGR and purge address domains
 
@@ -148,6 +155,20 @@ purge call. The new cases cover ordinary service with supplied states
 and accepted entries. Untested states, nesting and physical IRQ
 recognition remain open.
 [Earlier PIT overlap evidence](sci-obd-128k.md)
+
+The period guard on the diagnostic PIT path compares the high byte
+of `RefPeriod` with $30. If the word stays unchanged during the
+foreground window, the period and IPL guards can both admit values
+from $3100 through $7EFF. The native foreground traces reached
+`MaxStore` with `CrankFlags2` cleared when the high byte was at
+least $20. In the isolated `HighRpmTimerPit` check, it updates the
+low-RPM blocker only when bit 7 is set and bit 6 is clear. With both
+bits clear the blocker remains clear through that helper. Therefore
+neither the period threshold nor the low-RPM check proves exclusion
+at the live save. The tests exercise guards and the ordinary RPM
+path independently. The diagnostic state, arrival order of interrupts
+and actual overlapping write remain unverified for purge.
+[Period and RPM latch checks](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_purge_mask_audit.py)
 
 ## Foreground and interrupt stack depth
 

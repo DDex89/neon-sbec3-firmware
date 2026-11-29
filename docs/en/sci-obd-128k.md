@@ -1,6 +1,6 @@
 # Stock 128 KiB SBEC3: SCI/PIT diagnostic state machine
 
-Scope: stock 04887050 (1996) and 05293013AC (1997) only. Do not extrapolate to 05293190AC (256 KiB), FCC or other images.
+The protocol audit covers stock 04887050 (1996) and 05293013AC (1997). The linked period and RPM latch checks also cover 04887051 and 05293014AC.
 
 | Existing symbol | 04887050 | 05293013AC | Meaning |
 |---|---|---|---|
@@ -13,7 +13,7 @@ Scope: stock 04887050 (1996) and 05293013AC (1997) only. Do not extrapolate to 0
 | Receive buffer | $F8254–$F825A | $F826E–$F8274 | seven slots; last overwritten after saturation |
 | Scratch0 | $F81F0 | $F81F0 | shared scratch byte, also high byte of saved Y word |
 
-Existing labels are retained for compatibility; this glossary disambiguates them. State $0D initializes receive, enables RIE and clears age/count; $0E waits for/dispatches a request. Each error-free SCI receive resets age and timeout. After the last receive, the first 12 allowed service calls wait; the 13th can dispatch if other gates pass. Successful clear advances to $0F. Invalid checksum or RefPeriod <= $30 returns to $0D; CrankFlags2.1 and DiagBusFlags.4 block service before incrementing age. 04887050 additionally gates ObdRequest on Options0325.6; 05293013AC does not have that entry gate. Both SCI and PIT are nominal IPL3. Same-level nesting is not required.
+The table uses the existing labels. State $0D initializes receive, enables RIE and clears age and count. State $0E waits for or dispatches a request. Each error-free SCI receive resets age and timeout. After the last receive, the first 12 allowed service calls wait. The 13th can dispatch if the other gates pass. Successful clear advances to $0F. The clear path rejects a high byte of RefPeriod at or below $30. CrankFlags2.1 and DiagBusFlags.4 block service before the age increments. Family A also checks Options0325.6 at ObdRequest entry. Both SCI and PIT are nominal IPL3. [Period and RPM latch evidence](ram-map-128k.md#purge-while-interrupts-are-enabled)
 
 CrankFlags2.6 latches raw EngineRpm reaching $1900. Bit 1 is not a reliable current-RPM predicate after this latch: isolated stock timer tests yield $82/$C0/$C0 from $80 for below/at/below threshold.
 
