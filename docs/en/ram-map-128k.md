@@ -197,9 +197,10 @@ The counts below are disjoint and apply to each image in the named pair.
 | Blend16Signed, CCD A4 and misfire stack-relative stores | 9 | 9 |
 | O2 heater monitor descriptor stores | 10 | 23 |
 | ADC destinations, CCD transmit queue and QSPI initialization | 5 | 5 |
-| Still to reconcile with routine-specific proofs | 78 | 82 |
+| Knock corrections and non-stack misfire monitor stores | 12 | 12 |
+| Still to reconcile with routine-specific proofs | 66 | 70 |
 
-Remaining 8-bit X-relative stores account for 10/10 sites, including
+Remaining 8-bit X-relative stores account for 5/5 sites, including
 the three synchronous purge sites. Site counts measure
 coverage of the export. They do not show that an access can reach the
 candidate at run time. The purge overlap and global stack bound remain open.
