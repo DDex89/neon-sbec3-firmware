@@ -202,7 +202,8 @@ The counts below are disjoint and apply to each image in the named pair.
 | O2 activity and cross-check descriptor stores | 11 | 11 |
 | Aligned EEPROM mirror and O2 reset-table stores | 3 | 3 |
 | Fuel monitor descriptor stores and stock-disabled IacLearn write | 4 | 4 |
-| Still to reconcile with routine-specific proofs | 41 | 45 |
+| Injector timer destination and knock noise-filter stores | 3 | 3 |
+| Still to reconcile with routine-specific proofs | 38 | 42 |
 
 Remaining 8-bit X-relative stores account for 5/5 sites, including
 the three synchronous purge sites. Site counts measure
