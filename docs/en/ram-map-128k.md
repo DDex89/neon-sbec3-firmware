@@ -205,7 +205,8 @@ The counts below are disjoint and apply to each image in the named pair.
 | Injector timer destination and knock noise-filter stores | 3 | 3 |
 | Word transfers in BusTxByte | 2 | 2 |
 | PeriodChangeTrack Y-relative store from reviewed callers | 1 | 1 |
-| Still to reconcile with routine-specific proofs | 35 | 39 |
+| Shared GPT compare, knock sampling and fuel scaling | 2 | 3 |
+| Still to reconcile with routine-specific proofs | 33 | 36 |
 
 Remaining 8-bit X-relative stores account for 5/5 sites, including
 the three synchronous purge sites. Site counts measure
