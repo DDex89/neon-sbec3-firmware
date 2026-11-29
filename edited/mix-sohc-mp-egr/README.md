@@ -7,17 +7,20 @@
 Base: 05293148AA, the stock 1998–99 Neon 2.0 SOHC (family C), the only factory Neon SOHC image we
 have; EGR works in it as shipped. No code is changed: both images run the stock family C program.
 
-| | MT | ATX |
+| | MT | ATX (3-speed 31TH, lock-up by the PCM) |
 |---|---|---|
-| Fuel maps | stock SOHC | stock SOHC |
-| Part-throttle spark | stock SOHC | stock SOHC + the factory automatic difference (mean +0.14°, −4…+3°) |
-| WOT spark | stock + Mopar (5007033 vs 4874157): +3.25° mean, max +6.5° | same as MT |
+| Part-throttle fuel | stock SOHC | + FCC automatic − manual difference: mean −1.3 % (−11.6…+5.2 %) |
+| Part-throttle spark | stock SOHC | + FCC difference: mean −1.5° (−9…+4°) |
+| WOT fuel | stock SOHC | + FCC difference, richer side only: mean +1.0 % (0…+8.3 %) |
+| WOT spark | stock + Mopar (5007033 vs 4874157): +3.25° mean, max +6.5° | MT + FCC difference, retard only: mean −0.5° (−3.5…0°) |
 | Mopar items from 05007038 | WOT time enrichment (left unreachable, as Mopar did), tip-in fuel, knock enrichment, knock retard limits and threshold, tip-in spark retard | same |
 | Rev limit in gear | cut 7200, restore 7168 rpm | same |
-| Rev limit park/neutral | cut 7200, restore 7168 rpm | cut 6464, restore 6048 rpm (05293014AC) |
+| Rev limit park/neutral | cut 7200, restore 7168 rpm | cut 6720, restore 6048 rpm (FCC 4874156) |
 | EGR | on (`EgrMapMinRpm` 2 points, stock) | on |
-| Transmission bits | manual (Options0324 bit 3) | automatic: Options0324 bit 1 on, bit 3 off; Options032E bit 4 (surge spark control) off; Options032E bit 7 (per-event spark) on; Options032F bit 6 (GearStateUpdate branch) on |
-| Bytes changed from 05293148AA | 232 | 524 |
+| Transmission bits | manual: Options0324 bit 3 | Options0324 bits 1 and 3 clear, Options032C bit 5 set (lock-up control on), Options032E bit 4 (surge spark control) clear |
+| Torque converter lock-up | off | on: `TccEnableUpdate` / `TccLockupControl`, stock 31TH calibration of 05293148AA |
+| Fault codes | as stock | P0740 (lock-up) and P1899 (P/N switch) enabled |
+| Bytes changed from 05293148AA | 232 | 714 |
 
 MT is 05007037-edited variant B with EGR left on.
 
@@ -29,35 +32,38 @@ switch: **2 = EGR on** (stock SOHC: above about 1250 rpm the MAP must exceed $55
 (the single point needs MAP above $FF, as in 05007038). After changing it, correct the checksum
 (`tools/fixsum.py <image> --fix`).
 
-## How the automatic was made
+## The automatic
 
-Family C has no automatic image. Family B has both: 05293013AC (manual) and 05293014AC
-(automatic), 955 bytes apart. `build_mix.py` carries that factory difference over to family C:
+Family C supports three transmission set-ups, chosen by option bits (see
+[docs/en/open-questions.md](../../docs/en/open-questions.md)):
 
-- **Addresses** through the instructions that read each value: same-named routines in B and C,
-  calibration operands in the same order (`calmap.py`; 186 routines, 988 targets).
-- **Constants:** C equal to B manual → B automatic value (high); B value is a disable/limit
-  value → the B automatic value (medium); otherwise scaled by the B automatic/manual ratio, or for
-  temperatures the difference is added (low).
-- **Tables:** C equal to B manual → copied; otherwise the B automatic-minus-manual curve or map is
-  evaluated at the C axis points and added (medium).
-- **Not carried over:** values set by the Mopar recipe, surge control (switched off by the bit),
-  option and header bytes, tables whose kind differs (`SurgeJerkLimit`, `IacCoastSpeedRpm`,
-  `IacFieldDutyRpm`, `IacBaseBaroTarget`), 5 tables and 29 constants with no counterpart found,
-  and 213 differing bytes that no instruction reads directly.
+- **manual** — Options0324 bit 3;
+- **automatic with a transmission module on the CCD bus** (Eclipse-type electronic transmission) —
+  Options0324 bit 1 sets `EquipmentFlags` bit 5; the PCM lock-up control is then off;
+- **3-speed automatic with the lock-up run by the PCM** (Neon 31TH) — neither bit; `TccEnableUpdate`
+  sets `EquipmentFlags` bit 4 from Options032C bit 5 (or when no module answers on the bus), and
+  `TccLockupControl` drives the lock-up solenoid output (`FanBusFlags` bit 7, set = off).
 
-Every item, with its rule and confidence: [atx_review.md](atx_review.md) (178 entries: 22 high,
-48 medium, 34 low, 74 not carried over or only reported).
+The first ATX of this folder used the second set-up, taken over from the Eclipse automatic
+05293014AC: it switched the lock-up off. This ATX uses the third set-up and no longer takes
+anything from family B.
 
-**Important: 05293014AC has a different automatic.** The application table in
-[docs/en/calibration.md](../../docs/en/calibration.md) lists 05293013AC as a 1997 Talon manual and
-05293014AC as a 1997 Eclipse automatic calibration. It enables the transmission fault
-codes P0700, P1698, P1899, P0703 and P1487, and the family B program reads a transmission status
-message from the CCD bus ($A1). That points to an electronically controlled transmission with
-its own module, not the 3-speed 31TH of the Neon. So only the engine side of the automatic is
-carried over (idle and IAC, A/C, after-start spark, decel and fuel cut, closed-loop timing).
-These five fault codes stay as in 05293148AA (off), and the torque converter clutch calibration
-of a 31TH is not covered by this difference.
+The automatic calibration:
+
+- **Lock-up:** the family C image already has it ($0426–$045F); its four throttle-against-speed
+  tables equal the PTU tables of the FCC 31TH SOHC automatic 4874156. Kept as is.
+- **In-gear idle and the other automatic paths** (P/N switch, starter cut, in-gear idle target
+  `IdleTargetRpmPN`, `IacDriveAdder`) are in the image and run once Options0324 bit 3 is clear.
+- **Maps:** the FCC SOHC automatic 4874156 and manual 4874154 (the manual has the same fuel as the
+  stock 4874157 used for the Mopar recipe) are evaluated at the same rpm and MAP, and their
+  difference is added to the four main maps. At WOT only the safe side is taken: retard, richer.
+- **Rev limit park/neutral:** the 4874156 values (restore 6048, cut 6720 rpm).
+- **Faults:** P0740 and P1899 enabled. P0700/P1698 (transmission module) and P0703 (brake switch)
+  stay off.
+
+The two FCC calibrations differ in 1839 bytes in 248 items; they are separate calibrations, so
+the rest is not carried over item by item. Every applied change, what was kept and the decisions
+to check: [atx_review.md](atx_review.md).
 
 ## Simulation
 
@@ -68,28 +74,39 @@ the CPU16 simulator; warm engine):
 |---|---|---|---|---|
 | MT vs 05007037-edited B | 0 | 0 | 0 | 0 |
 | MT vs 05293148AA | 0 | 0 | 0 | +3.25° (max +6.5°) |
-| ATX vs MT | 0 | +0.14° mean (−4…+3°) | 0 | 0 |
+| ATX vs MT | −1.33 % (−11.6…+5.2) | −1.47° (−9…+4) | +1.04 % (0…+8.3) | −0.48° (−3.5…0) |
 
-WOT time enrichment never switches on in either image. The idle, IAC and A/C changes of the
-automatic are not exercised by this simulation. Full numbers:
+WOT time enrichment never switches on in either image. Full numbers:
 [simulation_mix.txt](simulation_mix.txt).
+
+`simulate_tcc.py` runs the stock `TccEnableUpdate` and `TccLockupControl` (one call per main loop
+pass, inputs written to RAM):
+
+- MT: lock-up control off. Previous ATX (Options0324 bit 1): off. This ATX: `EquipmentFlags` $10,
+  `TransmissionType` 3, lock-up control on.
+- Steady cruise (speed 120, throttle 40, MAP 60, warm, in gear): locks after 37 passes.
+- Released by: brake, closed throttle, WOT, P/N, cold engine, MAP sensor fault, low speed with
+  that throttle; locks again 38 passes after cruise returns. A MAP rise of 60 at low speed keeps
+  it locked (the stock limit is $E5).
+
+Full output: [simulation_tcc.txt](simulation_tcc.txt).
 
 ## Build
 
 ```sh
-FCC_BINS=<folder with 5007033 5007034 5269718 4874157 4874164 .bin> \
-    python3 build_mix.py ../../roms <output folder>     # also needs 05293013AC and 05293014AC there
+FCC_BINS=<folder with 5007033 5007034 5269718 4874157 4874164 4874154 4874156 .bin> \
+    python3 build_mix.py ../../roms <output folder>     # 05293148AA and 05007038
 python3 simulate_mix.py <output folder>                 # plus 05293148AA, 05007038, 05007037-edited-B
+python3 simulate_tcc.py <output folder>
 python3 make_review.py
 ```
 
-The `.bin` files are not committed; `patch-MT.json` and `patch-ATX.json` list every changed byte.
+The `.bin` files are not committed; `patch-MT.json` and `patch-ATX.json` list every changed byte,
+`atx_log.json` every ATX change with its source.
 
 ## Open
 
-- Review the 34 low-confidence ATX items in [atx_review.md](atx_review.md), mostly idle/IAC
-  timing and decel fuel cut scaled by the B ratio.
-- Torque converter clutch for the 31TH: find where the family C program drives it and what its
-  calibration is in 05293148AA.
-- Which of the five transmission fault codes apply to a Neon with a 31TH.
-- Whether the family C program fits the 1996 ECU in the car (its part number is not known yet).
+- The decisions listed in [atx_review.md](atx_review.md): rev limit in gear on an automatic, P0703,
+  what `BrakeOnTime` counts.
+- Whether the family C program fits the 1996 ECU in the car (its part number is not known yet),
+  and whether the car's harness has the lock-up solenoid and P/N switch on the pins family C uses.

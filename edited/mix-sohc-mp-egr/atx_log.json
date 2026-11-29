@@ -1,0 +1,104 @@
+[
+ {
+  "kind": "option",
+  "at": "$0324.1",
+  "old": 0,
+  "new": 0,
+  "name": "automatic with a transmission module on the bus (EquipmentFlags bit 5) off"
+ },
+ {
+  "kind": "option",
+  "at": "$0324.3",
+  "old": 1,
+  "new": 0,
+  "name": "manual transmission off: gear state, P/N switch, starter cut and in-gear idle paths run"
+ },
+ {
+  "kind": "option",
+  "at": "$032C.5",
+  "old": 0,
+  "new": 1,
+  "name": "PCM torque converter lock-up control on (TccEnableUpdate sets EquipmentFlags bit 4)"
+ },
+ {
+  "kind": "option",
+  "at": "$032E.4",
+  "old": 1,
+  "new": 0,
+  "name": "surge spark control off (driveline surge of a manual)"
+ },
+ {
+  "kind": "map",
+  "at": "$08B4",
+  "name": "PartThrottleFuel",
+  "rule": "add 4874156 - 4874154 (evaluator, same rpm and MAP)",
+  "unit": "raw fuel cell (1/256 of base)",
+  "clamped": 0,
+  "kept_safe_side": 0,
+  "cells": 289,
+  "changed": 282,
+  "min": -35,
+  "max": 17
+ },
+ {
+  "kind": "map",
+  "at": "$0C29",
+  "name": "WotFuel",
+  "rule": "add 4874156 - 4874154 (evaluator, same rpm and MAP); WOT: only retard / only richer, other cells kept from MT",
+  "unit": "raw fuel cell (1/256 of base)",
+  "clamped": 0,
+  "kept_safe_side": 96,
+  "cells": 153,
+  "changed": 50,
+  "min": 0,
+  "max": 31
+ },
+ {
+  "kind": "map",
+  "at": "$1772",
+  "name": "PartThrottleSpark",
+  "rule": "add 4874156 - 4874154 (evaluator, same rpm and MAP)",
+  "unit": "raw spark cell (0.5 deg)",
+  "clamped": 3,
+  "kept_safe_side": 0,
+  "cells": 289,
+  "changed": 134,
+  "min": -18,
+  "max": 9
+ },
+ {
+  "kind": "map",
+  "at": "$1B27",
+  "name": "WotSpark",
+  "rule": "add 4874156 - 4874154 (evaluator, same rpm and MAP); WOT: only retard / only richer, other cells kept from MT",
+  "unit": "raw spark cell (0.5 deg)",
+  "clamped": 0,
+  "kept_safe_side": 7,
+  "cells": 153,
+  "changed": 25,
+  "min": -7,
+  "max": 0
+ },
+ {
+  "kind": "const",
+  "at": "$1620/$1621",
+  "name": "RevLimitAlt (restore) / RevLimitActiveAlt (cut), park/neutral",
+  "old": "7168 / 7200 rpm",
+  "new": "6048 / 6720 rpm",
+  "rule": "4874156 REVLMT5 / REVLMT6"
+ },
+ {
+  "kind": "fault",
+  "at": "$3CD6",
+  "name": "P1899",
+  "old": "03",
+  "new": "C3"
+ },
+ {
+  "kind": "fault",
+  "at": "$3E2A",
+  "name": "P0740",
+  "old": "03",
+  "new": "C3"
+ }
+]

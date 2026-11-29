@@ -1,0 +1,12 @@
+MT: EquipmentFlags 00, TransmissionType 0, lock-up control off
+ATX: EquipmentFlags 10, TransmissionType 3, lock-up control on
+  steady cruise (speed 120, throttle 40, MAP 60, warm, in gear): lock-up after 37 passes
+  brake pressed:             released; locks again 38 passes after cruise returns
+  throttle closed:           released; locks again 38 passes after cruise returns
+  wide open throttle:        released; locks again 38 passes after cruise returns
+  shift to P/N:              released; locks again 38 passes after cruise returns
+  cold engine:               released; locks again 38 passes after cruise returns
+  MAP rise of 60 at low speed: stays locked
+  MAP sensor fault:          released; locks again 38 passes after cruise returns
+  low speed, light throttle: released; locks again 38 passes after cruise returns
+ATX (old, Options0324 bit 1): EquipmentFlags 20, TransmissionType 0, lock-up control off

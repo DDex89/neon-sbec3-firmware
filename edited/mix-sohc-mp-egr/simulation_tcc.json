@@ -1,0 +1,54 @@
+{
+ "MT": {
+  "EquipmentFlags": "00",
+  "TransmissionType": 0,
+  "lock-up control on (EquipmentFlags bit 4)": false,
+  "lock-up": "never: TccLockupControl returns at once"
+ },
+ "ATX": {
+  "EquipmentFlags": "10",
+  "TransmissionType": 3,
+  "lock-up control on (EquipmentFlags bit 4)": true,
+  "steady cruise: passes until lock-up": 37,
+  "events": {
+   "brake pressed": {
+    "released": true,
+    "passes_to_lock_again": 38
+   },
+   "throttle closed": {
+    "released": true,
+    "passes_to_lock_again": 38
+   },
+   "wide open throttle": {
+    "released": true,
+    "passes_to_lock_again": 38
+   },
+   "shift to P/N": {
+    "released": true,
+    "passes_to_lock_again": 38
+   },
+   "cold engine": {
+    "released": true,
+    "passes_to_lock_again": 38
+   },
+   "MAP rise of 60 at low speed": {
+    "released": false,
+    "passes_to_lock_again": null
+   },
+   "MAP sensor fault": {
+    "released": true,
+    "passes_to_lock_again": 38
+   },
+   "low speed, light throttle": {
+    "released": true,
+    "passes_to_lock_again": 38
+   }
+  }
+ },
+ "ATX (old, Options0324 bit 1)": {
+  "EquipmentFlags": "20",
+  "TransmissionType": 0,
+  "lock-up control on (EquipmentFlags bit 4)": false,
+  "lock-up": "never: TccLockupControl returns at once"
+ }
+}

@@ -7,9 +7,12 @@
 - [ ] Choose between 05007037-edited A and B; compare them on the bench.
 - [ ] Read the part number and the ROM of the 1996 ECU in the car; check whether the family C code
   fits it.
-- [ ] Automatic transmission: review the low-confidence items of [mix-sohc-mp-egr ATX](mix-sohc-mp-egr/atx_review.md);
-  find the 31TH torque converter clutch control and calibration in family C; decide which
-  transmission fault codes apply; a family C automatic image, if found, replaces the B transfer.
+- [x] Automatic transmission: ATX rebuilt as a 31TH with the PCM torque converter lock-up
+  (`TccEnableUpdate` / `TccLockupControl`, stock family C calibration), FCC 4874156 − 4874154 map
+  difference, P0740 and P1899 on; the lock-up verified in the simulator (2026-11-30).
+- [ ] Automatic transmission: decide the open points of [atx_review.md](mix-sohc-mp-egr/atx_review.md)
+  (rev limit in gear, P0703, what `BrakeOnTime` counts); check that the car's harness has the
+  lock-up solenoid and the P/N switch on the pins family C uses.
 
 ## Possible later improvements (to check, not planned yet)
 
