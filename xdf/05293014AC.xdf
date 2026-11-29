@@ -6395,7 +6395,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x1A9" flags="0x0">
   <title>KnockMapThresholdRpm</title>
-  <description>A/B: MAP threshold versus EngineRpm; stored in KnockMapThreshold. Used by KnockSample, KnockLearn, KnockLearnUpdate and KnockCylinderRetard with consumer-specific equality behavior. Minimum filtered knock signal for the sensor check (KnockSensorSignalMin) against engine rpm $1C7B, 2D; inputs: EngineRpmC7B, 2D; inputs: EngineRpm</description>
+  <description>A/B: MAP threshold versus EngineRpm; stored in KnockMapThreshold. Used by KnockSample, KnockLearn, KnockLearnUpdate and KnockCylinderRetard with consumer-specific equality behavior. $1C7B, 2D; inputs: EngineRpm</description>
   <CATEGORYMEM index="0" category="17" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -6470,7 +6470,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x1AB" flags="0x0">
   <title>KnockNoiseFilterWeightRpm</title>
-  <description>A/B: old-sample coefficient for the learned background knock noise filter versus EngineRpm; stored in KnockNoiseFilterWeight. Complementary coefficient weights KnockSignal. Not a direct sampling-window duration. Knock sampling window length factor (KnockNoiseFilterWeight) against engine rpm; read here with another input than in 05293190AC, so the x unit is not carried $1C97, 2D; inputs: EngineRpmC97, 2D; inputs: EngineRpm</description>
+  <description>A/B: old-sample coefficient for the learned background knock noise filter versus EngineRpm; stored in KnockNoiseFilterWeight. Complementary coefficient weights KnockSignal. Not a direct sampling-window duration. $1C97, 2D; inputs: EngineRpm</description>
   <CATEGORYMEM index="0" category="17" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -6506,7 +6506,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x1AC" flags="0x0">
   <title>KnockNoiseMin</title>
-  <description>A/B: lower bound of learned background knock noise versus EngineRpm; stored in KnockNoiseLowerBound and used as the lower clamp in KnockCylinderRetard. Filter weight of the learned knock noise level per rpm band (KnockNoiseLevel) $1CA3, 2D; inputs: EngineRpmCA3, 2D; inputs: EngineRpm</description>
+  <description>A/B: lower bound of learned background knock noise versus EngineRpm; stored in KnockNoiseLowerBound and used as the lower clamp in KnockCylinderRetard. $1CA3, 2D; inputs: EngineRpm</description>
   <CATEGORYMEM index="0" category="17" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -6542,7 +6542,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x1AD" flags="0x0">
   <title>KnockNoiseMax</title>
-  <description>A/B: upper bound of learned background knock noise versus EngineRpm; stored in KnockNoiseUpperBound and used as the upper clamp in KnockCylinderRetard. Upper limit of the learned knock noise level against engine rpm; read here with another input than in 05293190AC, so the x unit is not carried $1CAF, 2D; inputs: EngineRpmCAF, 2D; inputs: EngineRpm</description>
+  <description>A/B: upper bound of learned background knock noise versus EngineRpm; stored in KnockNoiseUpperBound and used as the upper clamp in KnockCylinderRetard. $1CAF, 2D; inputs: EngineRpm</description>
   <CATEGORYMEM index="0" category="17" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -6614,7 +6614,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x1AF" flags="0x0">
   <title>KnockRetardMaxMap</title>
-  <description>Maximum knock retard (KnockRetardMax) against MAP (above throttle $24A5 or below rpm $24A6) $1CCB, 2D; inputs: Map</description>
+  <description>KnockRetardMaxCalc: MAP-indexed retard limit when coolant &gt;= KnockCoolantMin and rpm &gt;= KnockRetardMaxRpmMin, and either throttle above closed &lt; KnockRetardMaxThrottle or rpm &gt;= KnockRetardMaxRpm2; otherwise zero or KnockRetardMaxLow. $1CCB, 2D; inputs: Map</description>
   <CATEGORYMEM index="0" category="17" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -11051,7 +11051,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x227" flags="0x0">
   <title>CondList301C</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $301C</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $301C</description>
   <CATEGORYMEM index="0" category="8" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -12331,7 +12331,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x244" flags="0x0">
   <title>FuelEventOffset</title>
-  <description>Per-event fuel offset against the calibration value $0A83 (or $7563 with bit Options0338 bit 2), added before the per-cylinder table $ABC3 $51FF, 2D; inputs: $05AC</description>
+  <description>FuelEventCalc: Lookup2D of FuelEventOffsetIn ($05AC); stock column 0..2 added to FuelEventCylFactor * CylinderIndex to index 12-byte per-cylinder table at $51F3. $51FF, 2D; inputs: $05AC</description>
   <CATEGORYMEM index="0" category="7" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -13521,7 +13521,7 @@
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x2A3" flags="0x0">
   <title>FuelEventOffsetIn</title>
-  <description>Input value of FuelEventOffset (and of the cranking event timing); bit Options0338 bit 2 selects FuelEventOffsetInAlt $05AC</description>
+  <description>Input event code for FuelEventOffset and other fuel event timing branches. A/B directly read this byte; no alternate input selection established in these reviewed paths. $05AC</description>
   <CATEGORYMEM index="0" category="7" />
   <EMBEDDEDDATA mmedaddress="0x5AC" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
@@ -16775,7 +16775,7 @@
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x3B3" flags="0x0">
   <title>KnockRetardMaxRpmMin</title>
-  <description>KnockRetardMaxMap is used above this engine rpm $1CC7</description>
+  <description>Below this rpm KnockRetardMaxCalc returns zero; at or above, evaluate the throttle/rpm2 gates after coolant qualification. $1CC7</description>
   <CATEGORYMEM index="0" category="17" />
   <EMBEDDEDDATA mmedaddress="0x1CC7" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>rpm</units>
@@ -16787,7 +16787,7 @@
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x3B4" flags="0x0">
   <title>KnockRetardMaxThrottle</title>
-  <description>KnockRetardMaxMap is used above this throttle opening (else above KnockRetardMaxRpm2) $1CC8</description>
+  <description>Throttle above closed below this threshold selects KnockRetardMaxMap after coolant and minimum-rpm gates; at or above, rpm2 selects map versus low limit. $1CC8</description>
   <CATEGORYMEM index="0" category="17" />
   <EMBEDDEDDATA mmedaddress="0x1CC8" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
@@ -16799,7 +16799,7 @@
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x3B5" flags="0x0">
   <title>KnockRetardMaxRpm2</title>
-  <description>Below this rpm (with throttle below KnockRetardMaxThrottle) the maximum is KnockRetardMaxLow $1CC9</description>
+  <description>With throttle at or above KnockRetardMaxThrottle and other gates satisfied, rpm below this threshold selects KnockRetardMaxLow, otherwise KnockRetardMaxMap. $1CC9</description>
   <CATEGORYMEM index="0" category="17" />
   <EMBEDDEDDATA mmedaddress="0x1CC9" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>rpm</units>
@@ -16811,7 +16811,7 @@
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x3B6" flags="0x0">
   <title>KnockRetardMaxLow</title>
-  <description>Knock retard maximum at low throttle and rpm $1CCA</description>
+  <description>Fixed retard limit when coolant and minimum-rpm gates pass, throttle is at or above threshold and rpm is below KnockRetardMaxRpm2. $1CCA</description>
   <CATEGORYMEM index="0" category="17" />
   <EMBEDDEDDATA mmedaddress="0x1CCA" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>deg BTDC</units>
@@ -16931,7 +16931,7 @@
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x3C0" flags="0x0">
   <title>KnockCoolantMin</title>
-  <description>Knock retard and its maximum apply above this coolant temperature $1CF0</description>
+  <description>KnockRetardMaxCalc returns zero below this coolant threshold; equality passes this gate. Other callers not reclassified. $1CF0</description>
   <CATEGORYMEM index="0" category="17" />
   <EMBEDDEDDATA mmedaddress="0x1CF0" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>deg C</units>

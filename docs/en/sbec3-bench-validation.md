@@ -18,6 +18,8 @@ The first pass uses stock firmware on an isolated bench, with no firmware writes
 
 ## Local results
 
+The 2026-11-29 recheck reproduced all eleven archived ROMs in both repositories. The four additional variants also passed fresh annotation porting and assembly. The eleven stock XDFs passed with five known axis warnings. The regenerated SRAM inventory and computed-access list matched the published exports byte for byte. [Diagnostic symbols](diagnostic-symbol-canonicalization.md) · [TunerPro validation](tunerpro.md) · [A/B RAM map](ram-map-128k.md)
+
 Exact-ROM decoding pinned 31 nominal reset register values on each target. Under those values, the 04887050 earlier-match aging address is in SRAM. The 05293013AC address is outside the nominal SRAM and enabled external chip-select windows. The firmware's vector and exception prefix also passed isolated tests with supplied frames. The local tests establish the programmed map and firmware response to an already supplied frame. The board response, acknowledgements, interrupt arrival time and real frame contents remain unmeasured. [NXP M68HC16 Z-series manual](https://www.nxp.com/docs/en/data-sheet/MC68HC16ZUM.pdf)
 
 For ReCore release evidence, the remaining artifacts are a stock timing reference on the available board, then independently reviewed RAM ownership, stack coverage and compatible DinoFuel V2 / Spark V2 integration traces. Report the observed stack maximum with its exact scenario. A global bound also requires coverage of unobserved states and nesting.

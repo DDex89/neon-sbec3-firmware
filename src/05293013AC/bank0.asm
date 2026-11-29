@@ -843,7 +843,7 @@ FuelEventColdOffset:
 FuelEventColdOffset2:
         dc.b    $77                                      ; Per-event fuel: second value minus 110 used below FuelEventCoolantMax
 FuelEventOffsetIn:
-        dc.b    $42                                      ; Input value of FuelEventOffset (and of the cranking event timing); bit Options0338 bit 2 selects FuelEventOffsetInAlt
+        dc.b    $42                                      ; Input event code read directly by FuelEventCalc and other reviewed fuel event timing paths.
 
 ;---------------------------------------------------------------------------------------------------
 ; CrankEthanolCoolant ($05AD): 3D table, 5 rows x 5 columns, unsigned
@@ -7686,7 +7686,7 @@ EventTimingLimit:
 
 ;---------------------------------------------------------------------------------------------------
 ; FuelEventOffset ($51FF): 2D table, 3 points, unsigned
-; Per-event fuel offset against the calibration value $0A83 (or $7563 with bit Options0338 bit 2), added before the per-cylinder table $ABC3
+; FuelEventCalc looks up FuelEventOffsetIn ($05AC); stock result 0..2 selects the column in the per-cylinder table at $51F3.
 ; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: $05AC
 ; Read at $085E4

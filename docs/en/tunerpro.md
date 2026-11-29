@@ -47,10 +47,9 @@ the constants the port carries over (239 in family A to 1,404 in family E).
 table or constant of the same name, table sizes must match the table headers, flag masks must be
 bits the code tests, no two elements may share bytes, and the unit formulas must give plausible
 values (rpm, deg C, kPa, volts, degrees) for the values stored in the image. It needs the image
-files, which are not in the repository, so it runs locally; on all eleven XDFs it reports no
-errors. The only remaining warnings are three unnamed 2D tables in the ported images whose x
-values are not in order (`Tab2D_04FB` in family A, `Tab2D_050D`, `Tab2D_2C31`), which may not be
-real tables.
+files, which are held in the local ROM archive. The check passed on all eleven stock XDFs.
+The five warnings and the corresponding stock `Lookup2D` behavior are recorded in
+[the exact-ROM follow-up](#exact-rom-validation-follow-up).
 
 `tools/edittest.py` (run in CI, no image needed) edits a copy of the source: a cell of
 `PartThrottleFuelMain`, the constant `RevLimit` and bit 5 of `Options0337`. It rebuilds, checks that
@@ -117,3 +116,5 @@ tools/xdfcheck.py reported zero errors for all eleven stock definitions against 
 - 05293148AA has LimpRpmThrottle x values [0, 10, 26, 13]. The stock output is 99 at input 13 and 141 at every input from 14 to 255. In 05007038 the corresponding one-point table returns 125 for every input.
 
 The warnings describe real ROM data and remain visible. The checker covers layout and raw values. TunerPro GUI behavior and the intent of the stock calibration were outside this test.
+
+The 2026-11-29 local recheck synchronized 13 table and constant descriptions in each A/B XDF. The formulas, addresses, masks and axes compare equal. Both repositories generated the reviewed wording from the current annotations.
