@@ -113,12 +113,23 @@ def main():
           'differs from both: recalibrated for 1998-99': 'отличается от обоих: перекалибровано для 1998–99',
           'differs from the FCC manual: recalibrated for 1998-99 (fully warm idle equal)': 'отличается от FCC механики: перекалибровано для 1998–99 (на полностью прогретом ХХ равен)',
           'FCC manual and automatic equal': 'FCC механика и автомат равны',
-          'no matching table in family C; needs the two algorithms': 'в семействе C нет такой таблицы; нужен разбор обоих алгоритмов'}
+          'no matching table in family C; needs the two algorithms': 'в семействе C нет такой таблицы; нужен разбор обоих алгоритмов',
+          'Decel cut: entry rpm (at or above)': 'Отсечка при торможении: обороты включения (не ниже)',
+          'Decel cut: speed, entry (at or above) / stays cut (above)': 'Отсечка при торможении: скорость включения (не ниже) / удержания (выше)',
+          'Decel cut: coolant, entry (at or above) / resume (below)': 'Отсечка при торможении: ОЖ включения (не ниже) / возврата (ниже)',
+          'Decel cut: time since start': 'Отсечка при торможении: время после пуска',
+          'Decel cut: MAP, entry (at or below) / resume (above)': 'Отсечка при торможении: MAP включения (не выше) / возврата (выше)',
+          'Idle target in P/N (automatic) or always (manual), rpm at coolant $6E / $7F / $92 / $B1 / $CD': 'Цель ХХ в P/N (автомат) или всегда (механика), об/мин при ОЖ $6E / $7F / $92 / $B1 / $CD',
+          'Idle target in gear (automatic), rpm at coolant $6E / $7F / $92 / $B1 / $CD': 'Цель ХХ в передаче (автомат), об/мин при ОЖ $6E / $7F / $92 / $B1 / $CD',
+          'Decel cut: resume rpm against coolant': 'Отсечка при торможении: обороты возврата от ОЖ',
+          'Idle spark against coolant': 'Угол на ХХ от ОЖ',
+          'no counterpart found': 'аналог не найден', '$1C / $1F (field-duty tables)': '$1C / $1F (таблицы от FieldDuty)',
+          'IDLAD2 off': 'IDLAD2 выкл.', 'IDLAD2 on, breakpoint $7D': 'IDLAD2 вкл., точка $7D'}
     for lang, (title, link, cols, intro) in T.items():
         out = [title, '', link, '', ' '.join(intro.split()), '', '| %s |' % ' | '.join(cols), '|' + '---|' * len(cols)]
         for r in rows:
-            act, why = (r['act'], r['why']) if lang == 'en' else (RU[r['act']], RU[r['why']])
-            out.append('| %s | %s | %s | %s | %s | %s | **%s** | %s |' % (r['item'], r['c'], r['fcc'], r['v148'], r['man'], r['aut'], act, why))
+            tr = (lambda v: v) if lang == 'en' else (lambda v: RU.get(v, v))
+            out.append('| %s | %s | %s | %s | %s | %s | **%s** | %s |' % tuple(tr(r[k]) for k in ('item', 'c', 'fcc', 'v148', 'man', 'aut', 'act', 'why')))
         out += ['', ('Applied to MIX-SOHC-MP-EGR-ATX: ' if lang == 'en' else 'Применено в MIX-SOHC-MP-EGR-ATX: ') +
                 ', '.join('%s = $%02X' % (k, v) for k, v in sorted(apply.items()))]
         open(os.path.join(HERE, 'fcc_targets%s.md' % ('' if lang == 'en' else '.ru')), 'w').write('\n'.join(out) + '\n')
