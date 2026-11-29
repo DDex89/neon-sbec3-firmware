@@ -104,6 +104,14 @@
   "rule": "fcc_targets.md: 148AA equal to the FCC manual, FCC automatic value taken"
  },
  {
+  "kind": "table",
+  "at": "$2128",
+  "name": "IdleTargetRpm (P/N on the automatic)",
+  "old": "1200 / 1120 / 1040 / 936 / 840",
+  "new": "1200 / 1120 / 952 / 904 / 840",
+  "rule": "coolant $69 / $7A / $90 / $B0 / $CD; decided 2026-11-30: cold points stock, warm-up lowered"
+ },
+ {
   "kind": "const",
   "at": "$1620/$1621",
   "name": "RevLimitAlt (restore) / RevLimitActiveAlt (cut), park/neutral",

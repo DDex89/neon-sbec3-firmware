@@ -20,6 +20,8 @@
          - fault descriptors P0740 (lock-up) and P1899 (P/N switch) enabled (attributes $C3).
          - FCC automatic targets where 05293148AA still has the FCC manual value (fcc_targets.py):
            the decel cut-off MAP pair $158E / $1595.
+         - idle target in P/N 1200 / 1120 / 952 / 904 / 840 rpm (stock 1200 / 1120 / 1040 / 936 / 840);
+           in gear (IdleTargetRpmDrive) stock.
 
     FCC_BINS=<folder with 5007033 5007034 5269718 4874157 4874164 4874154 4874156 .bin> \
         python3 build_mix.py <ROM folder: 05293148AA 05007038> <output folder>
@@ -50,6 +52,8 @@ OPTIONS = [  # (address, bit, value, meaning)
 FAULTS = {'P0740': 0xC3, 'P1899': 0xC3}       # attribute byte (+3) as for enabled rows
 FAULT_TABLE, FAULT_ROWS = 0x385F, 208
 PN_REV = (210, 189)                           # 4874156 REVLMT6 / REVLMT5: cut 6720, restore 6048 rpm
+IDLE_PN = 0x2128                              # IdleTargetRpm: 5 points against coolant, rpm/8
+IDLE_PN_RPM8 = (150, 140, 119, 113, 105)      # 1200 / 1120 / 952 / 904 / 840 rpm
 GEAR_REV = (219, 215)                         # automatic in gear: cut 7008, restore 6880 rpm
 
 
@@ -93,6 +97,13 @@ def atx(mt, log):
         log.append(dict(kind='const', at=at, name='FuelCutControl %s (decel cut-off)' % at, old='$%02X' % d[a], new='$%02X' % v,
                         rule='fcc_targets.md: 148AA equal to the FCC manual, FCC automatic value taken'))
         d[a] = v
+    a = IDLE_PN
+    assert d[a] == 5 and [d[a + 2 + 2 * i] for i in range(5)] == [0x69, 0x7A, 0x90, 0xB0, 0xCD]
+    old_y = [d[a + 3 + 2 * i] for i in range(5)]
+    for i, y in enumerate(IDLE_PN_RPM8): d[a + 3 + 2 * i] = y
+    log.append(dict(kind='table', at='$%04X' % a, name='IdleTargetRpm (P/N on the automatic)',
+                    old=' / '.join('%d' % (y * 8) for y in old_y), new=' / '.join('%d' % (y * 8) for y in IDLE_PN_RPM8),
+                    rule='coolant $69 / $7A / $90 / $B0 / $CD; decided 2026-11-30: cold points stock, warm-up lowered'))
     d[0x1621], d[0x1620] = PN_REV
     log.append(dict(kind='const', at='$1620/$1621', name='RevLimitAlt (restore) / RevLimitActiveAlt (cut), park/neutral',
                     old='%d / %d rpm' % (mt[0x1620] * 32, mt[0x1621] * 32), new='%d / %d rpm' % (d[0x1620] * 32, d[0x1621] * 32),

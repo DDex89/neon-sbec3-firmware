@@ -21,7 +21,8 @@ have; EGR works in it as shipped. No code is changed: both images run the stock 
 | Torque converter lock-up | off | on: `TccEnableUpdate` / `TccLockupControl`, stock 31TH calibration of 05293148AA |
 | Fault codes | as stock | P0740 (lock-up) and P1899 (P/N switch) enabled |
 | Decel fuel cut-off | stock | MAP entry / resume $2D / $61 (FCC 4874156; stock $A1 / $A8) |
-| Bytes changed from 05293148AA | 232 | 716 |
+| Idle target P/N | stock | 1200 / 1120 / 952 / 904 / 840 rpm (stock … / 1040 / 936 / 840); in gear stock |
+| Bytes changed from 05293148AA | 232 | 718 |
 
 MT is 05007037-edited variant B with EGR left on.
 
@@ -64,7 +65,7 @@ The automatic calibration:
   FCC and SBEC3 compare raw. Where 05293148AA still has the FCC manual value, the parameter came
   over unchanged from FCC and takes the FCC automatic value: the decel cut-off MAP pair. Where it
   differs (idle targets, the other cut-off values), Chrysler recalibrated it for 1998–99 and it
-  stays.
+  stays. The P/N idle target was then lowered during warm-up by decision (cold points stock).
 - **Faults:** P0740 and P1899 enabled. P0700/P1698 (transmission module) and P0703 (brake switch)
   stay off; the brake switch contact for the ECU is normally closed, so an open circuit releases
   the lock-up.

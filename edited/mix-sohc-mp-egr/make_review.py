@@ -28,6 +28,7 @@ T = {
   decide='## Decisions to check',
   decide_rows=[
    'Rev limit: decided 2026-11-30, automatic only: in gear cut 7008 / restore 6880 rpm (steps of 32 rpm; restore first 6720, raised to 6880 for a smaller dip), P/N as 4874156; MT keeps the Mopar 7200/7168. 4874156 itself uses restore 6048 / cut 6720 rpm in all gears; the calibration does not give the reason (transmission oil aeration is a likely one).',
+   'Idle target in P/N: decided 2026-11-30: 1200 / 1120 / 952 / 904 / 840 rpm at coolant $69 / $7A / $90 / $B0 / $CD (stock 1200 / 1120 / 1040 / 936 / 840): cold points stock, warm-up lower. In gear stock (1048 / 952 / 840), so in gear stays at or below P/N. Base targets: the after-start, cold, A/C and battery additions still apply on top.',
    'P0703 (brake switch): decided to stay off as in 05293148AA. The switch has a normally closed contact for the ECU and a normally open one for the stop lamps, so an open wire reads as brake pressed and releases the lock-up (safe side); only a contact stuck closed would go unnoticed.',
    'P0700 and P1698 (transmission module) stay off: no module with a 31TH.',
    'The MAP rise and drop limits of the lock-up (TccMapRiseMax $E5, TccMapDropMax $E5, TccMapDropMaxLow $A4) are so large that these checks practically never release the lock-up (simulation: a MAP rise of 60 keeps it locked). Stock value, kept.',
@@ -51,6 +52,7 @@ T = {
   decide='## Решения для проверки',
   decide_rows=[
    'Ограничитель: решено 2026-11-30, только для автомата: в передаче отсечка 7008 / возврат 6880 об/мин (шаг 32 об/мин; возврат сначала был 6720, поднят до 6880, чтобы обороты меньше проседали), в P/N как в 4874156; MT оставляет Mopar 7200/7168. Сама 4874156 во всех передачах использует возврат 6048 / отсечку 6720 об/мин; причину калибровка не называет (вероятная — вспенивание масла в коробке).',
+   'Цель ХХ в P/N: решено 2026-11-30: 1200 / 1120 / 952 / 904 / 840 об/мин при ОЖ $69 / $7A / $90 / $B0 / $CD (сток 1200 / 1120 / 1040 / 936 / 840): холодные точки стоковые, на прогреве ниже. В передаче сток (1048 / 952 / 840), так что в передаче обороты не выше, чем в P/N. Это базовые цели: добавки после пуска, на холодную, от кондиционера и от напряжения работают сверху.',
    'P0703 (выключатель тормоза): решено оставить выключенным, как в 05293148AA. У выключателя нормально замкнутый контакт для ЭБУ и нормально разомкнутый для стоп-сигналов, поэтому обрыв провода читается как «тормоз нажат» и отпускает муфту (безопасная сторона); не будет замечен только контакт, залипший в замкнутом положении.',
    'P0700 и P1698 (блок коробки) выключены: у 31TH блока нет.',
    'Пороги роста и падения MAP для блокировки (TccMapRiseMax $E5, TccMapDropMax $E5, TccMapDropMaxLow $A4) так велики, что эти проверки практически никогда не отпускают муфту (в симуляции рост MAP на 60 её не отпускает). Стоковое значение, оставлено.',

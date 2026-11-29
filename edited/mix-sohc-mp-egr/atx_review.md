@@ -17,6 +17,7 @@
 | const | $161E/$161F | RevLimit (restore) / RevLimitActive (cut), in gear (automatic only: between Mopar 7200 and the 4874156 limit) | 7168 / 7200 rpm → 6880 / 7008 rpm |
 | const | $158E | FuelCutControl $158E (decel cut-off) (fcc_targets.md: 148AA equal to the FCC manual, FCC automatic value taken) | $A1 → $2D |
 | const | $1595 | FuelCutControl $1595 (decel cut-off) (fcc_targets.md: 148AA equal to the FCC manual, FCC automatic value taken) | $A8 → $61 |
+| table | $2128 | IdleTargetRpm (P/N on the automatic) (coolant $69 / $7A / $90 / $B0 / $CD; decided 2026-11-30: cold points stock, warm-up lowered) | 1200 / 1120 / 1040 / 936 / 840 → 1200 / 1120 / 952 / 904 / 840 |
 | const | $1620/$1621 | RevLimitAlt (restore) / RevLimitActiveAlt (cut), park/neutral (4874156 REVLMT5 / REVLMT6) | 7168 / 7200 rpm → 6048 / 6720 rpm |
 | fault | $3CD6 | P1899 | 03 → C3 |
 | fault | $3E2A | P0740 | 03 → C3 |
@@ -45,6 +46,7 @@ The FCC SOHC automatic and manual calibrations differ in 1839 bytes in 248 label
 ## Decisions to check
 
 - Rev limit: decided 2026-11-30, automatic only: in gear cut 7008 / restore 6880 rpm (steps of 32 rpm; restore first 6720, raised to 6880 for a smaller dip), P/N as 4874156; MT keeps the Mopar 7200/7168. 4874156 itself uses restore 6048 / cut 6720 rpm in all gears; the calibration does not give the reason (transmission oil aeration is a likely one).
+- Idle target in P/N: decided 2026-11-30: 1200 / 1120 / 952 / 904 / 840 rpm at coolant $69 / $7A / $90 / $B0 / $CD (stock 1200 / 1120 / 1040 / 936 / 840): cold points stock, warm-up lower. In gear stock (1048 / 952 / 840), so in gear stays at or below P/N. Base targets: the after-start, cold, A/C and battery additions still apply on top.
 - P0703 (brake switch): decided to stay off as in 05293148AA. The switch has a normally closed contact for the ECU and a normally open one for the stop lamps, so an open wire reads as brake pressed and releases the lock-up (safe side); only a contact stuck closed would go unnoticed.
 - P0700 and P1698 (transmission module) stay off: no module with a 31TH.
 - The MAP rise and drop limits of the lock-up (TccMapRiseMax $E5, TccMapDropMax $E5, TccMapDropMaxLow $A4) are so large that these checks practically never release the lock-up (simulation: a MAP rise of 60 keeps it locked). Stock value, kept.
