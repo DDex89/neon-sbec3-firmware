@@ -115,6 +115,27 @@ both required at interrupt return. Actual IRQ acceptance timing,
 recurring exceptions and the global stack limit remain open.
 [Exact-ROM stack regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_foreground_stack_audit.py)
 
+## Closed-loop restart flags
+
+The earlier ReCore checks exercised the backward O2 learning path with
+forced flags and verified the P0176/P0178/P0179 reporting gates, reset
+clears and restore destinations. The follow-up starts at the real
+main-loop calls with the three watched bits clear. On each of the four
+A/B ROMs, 12 stock `FlexSensorCheck` calls bypassed `ReportFault` and
+64 `ClosedLoopMain` calls returned with balanced SP. Each of the 32
+engine-running cases reached the fault check once. Every tested
+instruction left the watched bits clear.
+
+For each computed writer, the primary-ROM graph now checks both the
+destination byte and whether the operation can set a watched bit from
+zero. Among the sites that could address the byte, 136/141 cannot set
+`FaultSet0B & $30` and 142/147 cannot set `BusModuleFlags & $10` on
+04887050/05293013AC. Address and value bounds still allow other sites.
+Some already have individual guards. The caller tests cover synchronous
+execution with supplied stock state. Async producers and the global
+stack bound remain open.
+[Flag writer and caller regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_closed_loop_gate_audit.py)
+
 Remaining checks are computed X/Y/E,Z reads and writes, unresolved
 descriptor consumers and bank assumptions, stack high-water under
 interrupts and exceptions, and hardware timing. Code supplied in RAM
