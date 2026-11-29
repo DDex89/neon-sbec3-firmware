@@ -170,6 +170,28 @@ path independently. The diagnostic state, arrival order of interrupts
 and actual overlapping write remain unverified for purge.
 [Period and RPM latch checks](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_purge_mask_audit.py)
 
+## Remaining computed stores
+
+Cross-checking the computed-store export by instruction address against the
+cruise frame and EGR descriptor audits accounts for another 43 rows per image.
+The counts below are disjoint and apply to each image in the named pair.
+
+| Computed store sites | 04887050 / 04887051 | 05293013AC / 05293014AC |
+|---|---:|---:|
+| Total in the export | 421 | 442 |
+| Excluded by general address bounds | 35 | 34 |
+| Excluded with the stack-page premise | 23 | 19 |
+| Cruise-control local frame with intact saved state | 18 | 18 |
+| EGR descriptor stores under the reviewed caller context | 25 | 25 |
+| Purge slots, bounded for synchronous execution | 3 | 3 |
+| Expected reset clear of the candidate | 1 | 1 |
+| Still to reconcile with routine-specific proofs | 316 | 342 |
+
+The largest remaining group is 8-bit X-relative stores, with 134/136
+sites including the three synchronous purge sites. Site counts measure
+coverage of the export. They do not show that an access can reach the
+candidate at run time. The purge overlap and global stack bound remain open.
+
 ## Foreground and interrupt stack depth
 
 ### Speed control frame
