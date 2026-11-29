@@ -26,7 +26,7 @@ T = {
   fcc_cols=('Group', 'Items', 'Bytes'),
   decide='## Decisions to check',
   decide_rows=[
-   'Rev limit: decided 2026-11-30, automatic only: in gear cut 7008 / restore 6720 rpm (7000 is not a step of 32 rpm), P/N as 4874156; MT keeps the Mopar 7200/7168. 4874156 itself uses restore 6048 / cut 6720 rpm in all gears; the calibration does not give the reason (transmission oil aeration is a likely one).',
+   'Rev limit: decided 2026-11-30, automatic only: in gear cut 7008 / restore 6880 rpm (steps of 32 rpm; restore first 6720, raised to 6880 for a smaller dip), P/N as 4874156; MT keeps the Mopar 7200/7168. 4874156 itself uses restore 6048 / cut 6720 rpm in all gears; the calibration does not give the reason (transmission oil aeration is a likely one).',
    'P0703 (brake switch): decided to stay off as in 05293148AA. The switch has a normally closed contact for the ECU and a normally open one for the stop lamps, so an open wire reads as brake pressed and releases the lock-up (safe side); only a contact stuck closed would go unnoticed.',
    'P0700 and P1698 (transmission module) stay off: no module with a 31TH.',
    'The MAP rise and drop limits of the lock-up (TccMapRiseMax $E5, TccMapDropMax $E5, TccMapDropMaxLow $A4) are so large that these checks practically never release the lock-up (simulation: a MAP rise of 60 keeps it locked). Stock value, kept.',
@@ -48,7 +48,7 @@ T = {
   fcc_cols=('Группа', 'Элементов', 'Байт'),
   decide='## Решения для проверки',
   decide_rows=[
-   'Ограничитель: решено 2026-11-30, только для автомата: в передаче отсечка 7008 / возврат 6720 об/мин (7000 не кратно шагу 32 об/мин), в P/N как в 4874156; MT оставляет Mopar 7200/7168. Сама 4874156 во всех передачах использует возврат 6048 / отсечку 6720 об/мин; причину калибровка не называет (вероятная — вспенивание масла в коробке).',
+   'Ограничитель: решено 2026-11-30, только для автомата: в передаче отсечка 7008 / возврат 6880 об/мин (шаг 32 об/мин; возврат сначала был 6720, поднят до 6880, чтобы обороты меньше проседали), в P/N как в 4874156; MT оставляет Mopar 7200/7168. Сама 4874156 во всех передачах использует возврат 6048 / отсечку 6720 об/мин; причину калибровка не называет (вероятная — вспенивание масла в коробке).',
    'P0703 (выключатель тормоза): решено оставить выключенным, как в 05293148AA. У выключателя нормально замкнутый контакт для ЭБУ и нормально разомкнутый для стоп-сигналов, поэтому обрыв провода читается как «тормоз нажат» и отпускает муфту (безопасная сторона); не будет замечен только контакт, залипший в замкнутом положении.',
    'P0700 и P1698 (блок коробки) выключены: у 31TH блока нет.',
    'Пороги роста и падения MAP для блокировки (TccMapRiseMax $E5, TccMapDropMax $E5, TccMapDropMaxLow $A4) так велики, что эти проверки практически никогда не отпускают муфту (в симуляции рост MAP на 60 её не отпускает). Стоковое значение, оставлено.',

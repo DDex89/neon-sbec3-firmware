@@ -14,7 +14,7 @@ have; EGR works in it as shipped. No code is changed: both images run the stock 
 | WOT fuel | stock SOHC | + FCC difference, richer side only: mean +1.0 % (0…+8.3 %) |
 | WOT spark | stock + Mopar (5007033 vs 4874157): +3.25° mean, max +6.5° | MT + FCC difference, retard only: mean −0.5° (−3.5…0°) |
 | Mopar items from 05007038 | WOT time enrichment (left unreachable, as Mopar did), tip-in fuel, knock enrichment, knock retard limits and threshold, tip-in spark retard | same |
-| Rev limit in gear | cut 7200, restore 7168 rpm | cut 7008, restore 6720 rpm |
+| Rev limit in gear | cut 7200, restore 7168 rpm | cut 7008, restore 6880 rpm |
 | Rev limit park/neutral | cut 7200, restore 7168 rpm | cut 6720, restore 6048 rpm (FCC 4874156) |
 | EGR | on (`EgrMapMinRpm` 2 points, stock) | on |
 | Transmission bits | manual: Options0324 bit 3 | Options0324 bits 1 and 3 clear, Options032C bit 5 set (lock-up control on), Options032E bit 4 (surge spark control) clear |
@@ -57,7 +57,7 @@ The automatic calibration:
 - **Maps:** the FCC SOHC automatic 4874156 and manual 4874154 (the manual has the same fuel as the
   stock 4874157 used for the Mopar recipe) are evaluated at the same rpm and MAP, and their
   difference is added to the four main maps. At WOT only the safe side is taken: retard, richer.
-- **Rev limit:** in gear cut 7008, restore 6720 rpm (lower than the Mopar 7200 of MT, as the FCC
+- **Rev limit:** in gear cut 7008, restore 6880 rpm (lower than the Mopar 7200 of MT, as the FCC
   automatic also lowers it); park/neutral as 4874156 (restore 6048, cut 6720 rpm).
 - **Faults:** P0740 and P1899 enabled. P0700/P1698 (transmission module) and P0703 (brake switch)
   stay off; the brake switch contact for the ECU is normally closed, so an open circuit releases

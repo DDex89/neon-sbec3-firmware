@@ -84,7 +84,7 @@
   "at": "$161E/$161F",
   "name": "RevLimit (restore) / RevLimitActive (cut), in gear",
   "old": "7168 / 7200 rpm",
-  "new": "6720 / 7008 rpm",
+  "new": "6880 / 7008 rpm",
   "rule": "automatic only: between Mopar 7200 and the 4874156 limit"
  },
  {

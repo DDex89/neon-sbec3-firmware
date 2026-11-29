@@ -15,7 +15,7 @@
          - automatic-minus-manual difference of the FCC SOHC images 4874156 - 4874154, by the
            steady-state evaluator, on part-throttle fuel and spark and on WOT fuel and spark; at
            WOT only the safe side is taken (retard, richer), the other cells stay as in MT.
-         - rev limit in gear cut 7008, restore 6720 rpm (MT keeps the Mopar 7200/7168); park/neutral
+         - rev limit in gear cut 7008, restore 6880 rpm (MT keeps the Mopar 7200/7168); park/neutral
            as 4874156: cut 6720, restore 6048 rpm.
          - fault descriptors P0740 (lock-up) and P1899 (P/N switch) enabled (attributes $C3).
 
@@ -46,7 +46,7 @@ OPTIONS = [  # (address, bit, value, meaning)
 FAULTS = {'P0740': 0xC3, 'P1899': 0xC3}       # attribute byte (+3) as for enabled rows
 FAULT_TABLE, FAULT_ROWS = 0x385F, 208
 PN_REV = (210, 189)                           # 4874156 REVLMT6 / REVLMT5: cut 6720, restore 6048 rpm
-GEAR_REV = (219, 210)                         # automatic in gear: cut 7008, restore 6720 rpm
+GEAR_REV = (219, 215)                         # automatic in gear: cut 7008, restore 6880 rpm
 
 
 def stats(base, new, a):

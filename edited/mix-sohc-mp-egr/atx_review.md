@@ -14,7 +14,7 @@
 | map | $0C29 | WotFuel (add 4874156 - 4874154 (evaluator, same rpm and MAP); WOT: only retard / only richer, other cells kept from MT) | 50 of 153 cells, raw +0..+31; 96 cells kept (safe side) |
 | map | $1772 | PartThrottleSpark (add 4874156 - 4874154 (evaluator, same rpm and MAP)) | 134 of 289 cells, raw -18..+9; 3 clamped |
 | map | $1B27 | WotSpark (add 4874156 - 4874154 (evaluator, same rpm and MAP); WOT: only retard / only richer, other cells kept from MT) | 25 of 153 cells, raw -7..+0; 7 cells kept (safe side) |
-| const | $161E/$161F | RevLimit (restore) / RevLimitActive (cut), in gear (automatic only: between Mopar 7200 and the 4874156 limit) | 7168 / 7200 rpm → 6720 / 7008 rpm |
+| const | $161E/$161F | RevLimit (restore) / RevLimitActive (cut), in gear (automatic only: between Mopar 7200 and the 4874156 limit) | 7168 / 7200 rpm → 6880 / 7008 rpm |
 | const | $1620/$1621 | RevLimitAlt (restore) / RevLimitActiveAlt (cut), park/neutral (4874156 REVLMT5 / REVLMT6) | 7168 / 7200 rpm → 6048 / 6720 rpm |
 | fault | $3CD6 | P1899 | 03 → C3 |
 | fault | $3E2A | P0740 | 03 → C3 |
@@ -41,7 +41,7 @@ The FCC SOHC automatic and manual calibrations differ in 1839 bytes in 248 label
 
 ## Decisions to check
 
-- Rev limit: decided 2026-11-30, automatic only: in gear cut 7008 / restore 6720 rpm (7000 is not a step of 32 rpm), P/N as 4874156; MT keeps the Mopar 7200/7168. 4874156 itself uses restore 6048 / cut 6720 rpm in all gears; the calibration does not give the reason (transmission oil aeration is a likely one).
+- Rev limit: decided 2026-11-30, automatic only: in gear cut 7008 / restore 6880 rpm (steps of 32 rpm; restore first 6720, raised to 6880 for a smaller dip), P/N as 4874156; MT keeps the Mopar 7200/7168. 4874156 itself uses restore 6048 / cut 6720 rpm in all gears; the calibration does not give the reason (transmission oil aeration is a likely one).
 - P0703 (brake switch): decided to stay off as in 05293148AA. The switch has a normally closed contact for the ECU and a normally open one for the stop lamps, so an open wire reads as brake pressed and releases the lock-up (safe side); only a contact stuck closed would go unnoticed.
 - P0700 and P1698 (transmission module) stay off: no module with a 31TH.
 - The MAP rise and drop limits of the lock-up (TccMapRiseMax $E5, TccMapDropMax $E5, TccMapDropMaxLow $A4) are so large that these checks practically never release the lock-up (simulation: a MAP rise of 60 keeps it locked). Stock value, kept.
