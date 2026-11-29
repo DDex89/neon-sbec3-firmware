@@ -206,7 +206,8 @@ The counts below are disjoint and apply to each image in the named pair.
 | Word transfers in BusTxByte | 2 | 2 |
 | PeriodChangeTrack Y-relative store from reviewed callers | 1 | 1 |
 | Shared GPT compare, knock sampling and fuel scaling | 2 | 3 |
-| Still to reconcile with routine-specific proofs | 33 | 36 |
+| KnockLearn learned-cell store through Y | 1 | 1 |
+| Still to reconcile with routine-specific proofs | 32 | 35 |
 
 Remaining 8-bit X-relative stores account for 5/5 sites, including
 the three synchronous purge sites. Site counts measure
