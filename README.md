@@ -29,7 +29,8 @@ has its source in the repository.
 
 What is still open, and the checks run on the annotations: [docs/en/open-questions.md](docs/en/open-questions.md).
 The base fuel pulse routine and what a replacement must keep, with an instruction-level simulator: [docs/en/fuel-pulse.md](docs/en/fuel-pulse.md).
-Map sizes, unused code and free flash and RAM of 05293190AC, 05007038 and 04887050/51, as a basis for improvements: [docs/en/revision.md](docs/en/revision.md).
+Byte-level RAM map for the four SBEC3 A/B ROMs and remaining ownership checks. [RAM map](docs/en/ram-map-128k.md)
+Historical ROM space and RAM reference survey. [Revision notes](docs/en/revision.md)
 
 ## Layout
 

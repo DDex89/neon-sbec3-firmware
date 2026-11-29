@@ -60,12 +60,12 @@ counted as free.
 rest of the code) has 526 bytes left. The room for new code there comes mainly from code the
 calibration does not use (next section): the development port alone is 1,768 bytes.
 
-## Free RAM
+## Historical RAM reference survey
 
 The RAM is at $F8000 (Z); the stack starts at the last word and grows down. "Unreferenced" means
-no instruction reads or writes the byte directly, no pointer in the code points near it and no
-calibration list holds its address. Buffers reached only through computed pointers can still be in
-these runs, so each one has to be checked in the code before it is used.
+the survey's direct-reference scan, literal-pointer heuristic and table scan found no match.
+Computed paths and stack frames can use these runs. For the four 128 KiB A/B ROMs, see the
+[byte-level RAM map and ownership checks](ram-map-128k.md).
 
 | Image | Size | Referenced | Unreferenced | In runs of 8 or more | Stack area (unreferenced top) | Largest runs |
 |---|---|---|---|---|---|---|
@@ -73,8 +73,8 @@ these runs, so each one has to be checked in the code before it is used.
 | 05007038 | 2,048 | 1,725 | 206 | 88 | $078B-$07FF | $05DB 21; $03DE 18; $0505 17 |
 | 04887050/51 | 2,048 | 1,533 | 415 | 301 | $079C-$07FF | $0724 104; $04C4 60; $01BE 50 |
 
-In 05007038 the development port uses $0732-$075E (45 bytes) and nothing else does; with the port
-code removed this block is free too.
+The survey attributes $0732-$075E (45 bytes) to the 05007038 development port.
+Any reuse requires the access and lifetime audit for that ROM.
 
 ## Code that does nothing in these calibrations
 
@@ -125,9 +125,8 @@ $0732-$075E are the largest piece of unused code in family C.
   `UnusedCylSparkOverride`, see [open-questions.md](open-questions.md)).
 - **Main loop**: the stubs above (05007038, 05293190AC), or a call added to the main loop list in
   `Reset` (05007038, 04887050) or `MainLoop` (05293190AC).
-- **Room**: 05293190AC has about 88 KB of flash and over 1 KB of RAM to spare; 04887050 about
-  10 KB of flash and 300 bytes of RAM; 05007038 under 1 KB of flash and under 100 bytes of RAM,
-  unless the development port is removed (1.8 KB of flash, 45 bytes of RAM).
+- **Flash space**: the survey found about 88 KB on 05293190AC, about 10 KB on 04887050 and
+  under 1 KB on 05007038. The 05007038 development port accounts for 1.8 KB of flash.
 
 Any change has to keep the checksum (`tools/fixsum.py`) and is checked by rebuilding the source;
 see [tools.md](tools.md).

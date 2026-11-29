@@ -127,6 +127,15 @@ between the two clears. After the second clear it used zero. In 96
 paired exact-ROM and in-memory Q11 trials, the word written to $FF91A
 was the previous compare plus $109A plus eight times the delay byte
 read by OC4, modulo 65536. The test supplied the fault flags and
-interrupt entry points. The origin of the live `FaultSet17.5` state,
-peripheral interrupt acceptance and coil timing remain open.
+interrupt entry points. Peripheral interrupt acceptance and coil
+timing remain open.
+
+On all four A/B ROMs the `FaultSet17.5` descriptor is P0151 (row $B5).
+The cold oxygen monitor's second channel is skipped with stock
+`Options031E=$A2`, and `ReportFault` rejects the row because attribute
+$03 leaves bit 7 clear. A completion slice with both gates enabled
+in memory sets the current and retained bits. Two explicit
+`ReportPass` calls with the row supplied clear the current bit and
+preserve history. This identifies the normal reporting gates for the
+conditional OC4 trace. Other ways to reach the live state remain open.
 [Closed-loop and OC4 regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_o2_closed_loop_alias_audit.py)
