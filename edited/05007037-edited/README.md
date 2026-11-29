@@ -59,6 +59,16 @@ difference, in base fuel pulse and base spark:
 The A–B spread is the uncertainty of the estimate: about 7–9 % in fuel and 2–4° in spark. Full
 numbers: [simulation.txt](simulation.txt), [simulation.json](simulation.json).
 
+**WOT time enrichment** is off in all four images. `CalcFuelPulse` only adds the RAM byte
+`WotTimeEnrich`; `WotEnrichControl` ($0817E, main loop) builds it up after a delay at sustained WOT,
+using the `WotEnrich` counter that `EventCounters` (IC1) raises once per crank event. The check runs
+`WotEnrichControl` pass after pass for about 43 s of WOT at 4800, 5760 and 6976 rpm with the crank
+events added between passes. It never switches on: the entry thresholds are $FF / $FF in
+05293148AA and $FE / $FE (coolant 126 °C, 8128 rpm) in 05007038, A and B, above the 7200 rpm cut.
+Mopar filled in the parameters (step 5, every 50 events, delay 6, a 4-point `WotTimeEnrichMax`)
+but left the function unreachable. With both thresholds opened in a copy of B (control) it starts
+after about 16 s and adds +0.8 / +4.7 / +5.9 % fuel at those speeds.
+
 ## Build
 
 The ROMs and FCC images are not in the repository.
@@ -79,3 +89,5 @@ byte as address → [original, new].
 - Whether the family C code fits the 1996 ECU in the car: its part number is not known yet.
 - Automatic transmission: there is no automatic family C image to take its tables from.
 - The real P5007037 image, if one turns up, replaces both.
+
+Later possible improvements are in [edited/TODO.md](../TODO.md).

@@ -138,5 +138,82 @@
   "mean_abs": 4.0844907407407405,
   "min": -13.0,
   "max": 10.0
+ },
+ "wot_time_enrichment": {
+  "038 4800 rpm": {
+   "on_after_s": null,
+   "wot_time_enrich_max": 0,
+   "fuel_pct": 0.0
+  },
+  "038 5760 rpm": {
+   "on_after_s": null,
+   "wot_time_enrich_max": 0,
+   "fuel_pct": 0.0
+  },
+  "038 6976 rpm": {
+   "on_after_s": null,
+   "wot_time_enrich_max": 0,
+   "fuel_pct": 0.0
+  },
+  "148AA 4800 rpm": {
+   "on_after_s": null,
+   "wot_time_enrich_max": 0,
+   "fuel_pct": 0.0
+  },
+  "148AA 5760 rpm": {
+   "on_after_s": null,
+   "wot_time_enrich_max": 0,
+   "fuel_pct": 0.0
+  },
+  "148AA 6976 rpm": {
+   "on_after_s": null,
+   "wot_time_enrich_max": 0,
+   "fuel_pct": 0.0
+  },
+  "A 4800 rpm": {
+   "on_after_s": null,
+   "wot_time_enrich_max": 0,
+   "fuel_pct": 0.0
+  },
+  "A 5760 rpm": {
+   "on_after_s": null,
+   "wot_time_enrich_max": 0,
+   "fuel_pct": 0.0
+  },
+  "A 6976 rpm": {
+   "on_after_s": null,
+   "wot_time_enrich_max": 0,
+   "fuel_pct": 0.0
+  },
+  "B 4800 rpm": {
+   "on_after_s": null,
+   "wot_time_enrich_max": 0,
+   "fuel_pct": 0.0
+  },
+  "B 5760 rpm": {
+   "on_after_s": null,
+   "wot_time_enrich_max": 0,
+   "fuel_pct": 0.0
+  },
+  "B 6976 rpm": {
+   "on_after_s": null,
+   "wot_time_enrich_max": 0,
+   "fuel_pct": 0.0
+  },
+  "B, thresholds opened (control) 4800 rpm": {
+   "on_after_s": 15.5,
+   "wot_time_enrich_max": 2,
+   "fuel_pct": 0.78125
+  },
+  "B, thresholds opened (control) 5760 rpm": {
+   "on_after_s": 15.5,
+   "wot_time_enrich_max": 12,
+   "fuel_pct": 4.6875
+  },
+  "B, thresholds opened (control) 6976 rpm": {
+   "on_after_s": 15.5,
+   "wot_time_enrich_max": 15,
+   "fuel_pct": 5.859375
+  }
  }
 }

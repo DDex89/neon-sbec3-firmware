@@ -16,6 +16,8 @@ part of this repository either, see [roms/README.md](../roms/README.md)).
 |---|---|---|
 | [05007037-edited](05007037-edited/README.md) | Approximation of Mopar Performance P5007037 (1997–99 Neon 2.0 SOHC, manual), two variants | Built and simulated; not tested on hardware |
 
+Planned and possible later work: [TODO.md](TODO.md).
+
 When a variant proves itself, it can move to [ReCore](https://github.com/DDex89/recore-sbec3).
 ReCore uses its own map formats (DinoFuel V2, Spark V2), so the maps will be converted there, not
 copied.
