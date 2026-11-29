@@ -183,12 +183,13 @@ The counts below are disjoint and apply to each image in the named pair.
 | Excluded with the stack-page premise | 23 | 19 |
 | Cruise-control local frame with intact saved state | 18 | 18 |
 | EGR descriptor stores under the reviewed caller context | 25 | 25 |
+| O2 trim stores under the reviewed caller context | 67 | 67 |
 | Purge slots, bounded for synchronous execution | 3 | 3 |
 | Expected reset clear of the candidate | 1 | 1 |
-| Still to reconcile with routine-specific proofs | 316 | 342 |
+| Still to reconcile with routine-specific proofs | 249 | 275 |
 
-The largest remaining group is 8-bit X-relative stores, with 134/136
-sites including the three synchronous purge sites. Site counts measure
+Remaining 8-bit X-relative stores account for 72/74 sites, including
+the three synchronous purge sites. Site counts measure
 coverage of the export. They do not show that an access can reach the
 candidate at run time. The purge overlap and global stack bound remain open.
 
