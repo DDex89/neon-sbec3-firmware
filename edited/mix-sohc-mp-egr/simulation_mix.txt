@@ -1,0 +1,15 @@
+MT vs B PT fuel          mean  +0.00 %  mean|d|  0.00  min   +0.0  max   +0.0  (729 points)
+MT vs B PT spark         mean  +0.00 deg  mean|d|  0.00  min   +0.0  max   +0.0  (729 points)
+MT vs B WOT fuel         mean  +0.00 %  mean|d|  0.00  min   +0.0  max   +0.0  (432 points)
+MT vs B WOT spark        mean  +0.00 deg  mean|d|  0.00  min   +0.0  max   +0.0  (432 points)
+MT vs 148AA PT fuel      mean  +0.00 %  mean|d|  0.00  min   +0.0  max   +0.0  (729 points)
+MT vs 148AA PT spark     mean  +0.00 deg  mean|d|  0.00  min   +0.0  max   +0.0  (729 points)
+MT vs 148AA WOT fuel     mean  +0.00 %  mean|d|  0.00  min   +0.0  max   +0.0  (432 points)
+MT vs 148AA WOT spark    mean  +3.25 deg  mean|d|  3.25  min   +0.0  max   +6.5  (432 points)
+ATX vs MT PT fuel        mean  +0.00 %  mean|d|  0.00  min   +0.0  max   +0.0  (729 points)
+ATX vs MT PT spark       mean  +0.14 deg  mean|d|  0.22  min   -4.0  max   +3.0  (729 points)
+ATX vs MT WOT fuel       mean  +0.00 %  mean|d|  0.00  min   +0.0  max   +0.0  (432 points)
+ATX vs MT WOT spark      mean  +0.00 deg  mean|d|  0.00  min   +0.0  max   +0.0  (432 points)
+WOT time enrichment MT  at 6976 rpm: never on
+WOT time enrichment ATX at 6976 rpm: never on
+options MT/ATX: 0324 08/02  032E 34/A4  032F 30/70;  EGR points 2/2;  rev in gear 7200/7168, P/N 6464/6048 rpm

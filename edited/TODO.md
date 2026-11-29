@@ -7,8 +7,9 @@
 - [ ] Choose between 05007037-edited A and B; compare them on the bench.
 - [ ] Read the part number and the ROM of the 1996 ECU in the car; check whether the family C code
   fits it.
-- [ ] Automatic transmission: find a family C image with an automatic, or decide how to carry the
-  automatic tables over from 05293014AC.
+- [ ] Automatic transmission: review the low-confidence items of [mix-sohc-mp-egr ATX](mix-sohc-mp-egr/atx_review.md);
+  find the 31TH torque converter clutch control and calibration in family C; decide which
+  transmission fault codes apply; a family C automatic image, if found, replaces the B transfer.
 
 ## Possible later improvements (to check, not planned yet)
 

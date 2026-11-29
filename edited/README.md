@@ -15,6 +15,7 @@ part of this repository either, see [roms/README.md](../roms/README.md)).
 | Folder | What it is | State |
 |---|---|---|
 | [05007037-edited](05007037-edited/README.md) | Approximation of Mopar Performance P5007037 (1997–99 Neon 2.0 SOHC, manual), two variants | Built and simulated; not tested on hardware |
+| [mix-sohc-mp-egr](mix-sohc-mp-egr/README.md) | Stock Neon SOHC + Mopar recipe + EGR on, manual (MT) and automatic (ATX) | Built and simulated; ATX preliminary, review list open |
 
 Planned and possible later work: [TODO.md](TODO.md).
 

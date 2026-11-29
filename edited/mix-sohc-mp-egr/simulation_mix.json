@@ -1,0 +1,86 @@
+{
+ "MT vs B PT fuel": {
+  "mean": 0.0,
+  "mean_abs": 0.0,
+  "min": 0.0,
+  "max": 0.0,
+  "n": 729
+ },
+ "MT vs B PT spark": {
+  "mean": 0.0,
+  "mean_abs": 0.0,
+  "min": 0.0,
+  "max": 0.0,
+  "n": 729
+ },
+ "MT vs B WOT fuel": {
+  "mean": 0.0,
+  "mean_abs": 0.0,
+  "min": 0.0,
+  "max": 0.0,
+  "n": 432
+ },
+ "MT vs B WOT spark": {
+  "mean": 0.0,
+  "mean_abs": 0.0,
+  "min": 0.0,
+  "max": 0.0,
+  "n": 432
+ },
+ "MT vs 148AA PT fuel": {
+  "mean": 0.0,
+  "mean_abs": 0.0,
+  "min": 0.0,
+  "max": 0.0,
+  "n": 729
+ },
+ "MT vs 148AA PT spark": {
+  "mean": 0.0,
+  "mean_abs": 0.0,
+  "min": 0.0,
+  "max": 0.0,
+  "n": 729
+ },
+ "MT vs 148AA WOT fuel": {
+  "mean": 0.0,
+  "mean_abs": 0.0,
+  "min": 0.0,
+  "max": 0.0,
+  "n": 432
+ },
+ "MT vs 148AA WOT spark": {
+  "mean": 3.2546296296296298,
+  "mean_abs": 3.2546296296296298,
+  "min": 0.0,
+  "max": 6.5,
+  "n": 432
+ },
+ "ATX vs MT PT fuel": {
+  "mean": 0.0,
+  "mean_abs": 0.0,
+  "min": 0.0,
+  "max": 0.0,
+  "n": 729
+ },
+ "ATX vs MT PT spark": {
+  "mean": 0.13511659807956103,
+  "mean_abs": 0.21604938271604937,
+  "min": -4.0,
+  "max": 3.0,
+  "n": 729
+ },
+ "ATX vs MT WOT fuel": {
+  "mean": 0.0,
+  "mean_abs": 0.0,
+  "min": 0.0,
+  "max": 0.0,
+  "n": 432
+ },
+ "ATX vs MT WOT spark": {
+  "mean": 0.0,
+  "mean_abs": 0.0,
+  "min": 0.0,
+  "max": 0.0,
+  "n": 432
+ }
+}
