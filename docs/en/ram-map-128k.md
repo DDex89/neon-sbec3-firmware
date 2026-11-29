@@ -184,9 +184,10 @@ The counts below are disjoint and apply to each image in the named pair.
 | Cruise-control local frame with intact saved state | 18 | 18 |
 | EGR descriptor stores under the reviewed caller context | 25 | 25 |
 | O2 trim stores under the reviewed caller context | 67 | 67 |
+| Idle O2 descriptor stores under the reviewed caller context | 23 | 28 |
 | Purge slots, bounded for synchronous execution | 3 | 3 |
 | Expected reset clear of the candidate | 1 | 1 |
-| Still to reconcile with routine-specific proofs | 249 | 275 |
+| Still to reconcile with routine-specific proofs | 226 | 247 |
 
 Remaining 8-bit X-relative stores account for 72/74 sites, including
 the three synchronous purge sites. Site counts measure
