@@ -2,3 +2,5 @@ roms/*.bin
 build/
 __pycache__/
 *.pyc
+edited/**/*.bin
+edited/**/fcc/
