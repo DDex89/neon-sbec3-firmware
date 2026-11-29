@@ -199,7 +199,8 @@ The counts below are disjoint and apply to each image in the named pair.
 | ADC destinations, CCD transmit queue and QSPI initialization | 5 | 5 |
 | Knock corrections and non-stack misfire monitor stores | 12 | 12 |
 | Local frames in stock spark calculation helpers | 7 | 7 |
-| Still to reconcile with routine-specific proofs | 59 | 63 |
+| O2 activity and cross-check descriptor stores | 11 | 11 |
+| Still to reconcile with routine-specific proofs | 48 | 52 |
 
 Remaining 8-bit X-relative stores account for 5/5 sites, including
 the three synchronous purge sites. Site counts measure
