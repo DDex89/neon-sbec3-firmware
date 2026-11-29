@@ -49,7 +49,9 @@ Family C has no automatic image. Family B has both: 05293013AC (manual) and 0529
 Every item, with its rule and confidence: [atx_review.md](atx_review.md) (178 entries: 22 high,
 48 medium, 34 low, 74 not carried over or only reported).
 
-**Important: 05293014AC probably has a different automatic.** It enables the transmission fault
+**Important: 05293014AC has a different automatic.** The application table in
+[docs/en/calibration.md](../../docs/en/calibration.md) lists 05293013AC as a 1997 Talon manual and
+05293014AC as a 1997 Eclipse automatic calibration. It enables the transmission fault
 codes P0700, P1698, P1899, P0703 and P1487, and the family B program reads a transmission status
 message from the CCD bus ($A1). That points to an electronically controlled transmission with
 its own module, not the 3-speed 31TH of the Neon. So only the engine side of the automatic is
