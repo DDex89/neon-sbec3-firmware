@@ -18,6 +18,8 @@
          - rev limit in gear cut 7008, restore 6880 rpm (MT keeps the Mopar 7200/7168); park/neutral
            as 4874156: cut 6720, restore 6048 rpm.
          - fault descriptors P0740 (lock-up) and P1899 (P/N switch) enabled (attributes $C3).
+         - FCC automatic targets where 05293148AA still has the FCC manual value (fcc_targets.py):
+           the decel cut-off MAP pair $158E / $1595.
 
     FCC_BINS=<folder with 5007033 5007034 5269718 4874157 4874164 4874154 4874156 .bin> \
         python3 build_mix.py <ROM folder: 05293148AA 05007038> <output folder>
@@ -30,6 +32,8 @@ import hashlib, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', '05007037-edited'))
 import build_variants as bv, fcc_eval
+sys.path.insert(0, HERE)
+import fcc_targets
 
 SHA = {'05293148AA': '1c39aaef1f4702d2c4aeb1c35612083495a25a243705c62e99df11ba4ecb3951',
        '05007038': '82581758ea9cfbe3f45e01e27b425a1569caa99b6170c1f88fd6cdab9694f651'}
@@ -83,6 +87,12 @@ def atx(mt, log):
     log.append(dict(kind='const', at='$161E/$161F', name='RevLimit (restore) / RevLimitActive (cut), in gear',
                     old=old_gear, new='%d / %d rpm' % (d[0x161E] * 32, d[0x161F] * 32),
                     rule='automatic only: between Mopar 7200 and the 4874156 limit'))
+    rows, apply = fcc_targets.compute(mt, fcc_targets.fcc(fcc_eval.FILES['man']), fcc_targets.fcc(fcc_eval.FILES['aut']))
+    for at, v in sorted(apply.items()):
+        a = int(at[1:], 16)
+        log.append(dict(kind='const', at=at, name='FuelCutControl %s (decel cut-off)' % at, old='$%02X' % d[a], new='$%02X' % v,
+                        rule='fcc_targets.md: 148AA equal to the FCC manual, FCC automatic value taken'))
+        d[a] = v
     d[0x1621], d[0x1620] = PN_REV
     log.append(dict(kind='const', at='$1620/$1621', name='RevLimitAlt (restore) / RevLimitActiveAlt (cut), park/neutral',
                     old='%d / %d rpm' % (mt[0x1620] * 32, mt[0x1621] * 32), new='%d / %d rpm' % (d[0x1620] * 32, d[0x1621] * 32),

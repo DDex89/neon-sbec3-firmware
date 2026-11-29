@@ -20,7 +20,8 @@ have; EGR works in it as shipped. No code is changed: both images run the stock 
 | Transmission bits | manual: Options0324 bit 3 | Options0324 bits 1 and 3 clear, Options032C bit 5 set (lock-up control on), Options032E bit 4 (surge spark control) clear |
 | Torque converter lock-up | off | on: `TccEnableUpdate` / `TccLockupControl`, stock 31TH calibration of 05293148AA |
 | Fault codes | as stock | P0740 (lock-up) and P1899 (P/N switch) enabled |
-| Bytes changed from 05293148AA | 232 | 714 |
+| Decel fuel cut-off | stock | MAP entry / resume $2D / $61 (FCC 4874156; stock $A1 / $A8) |
+| Bytes changed from 05293148AA | 232 | 716 |
 
 MT is 05007037-edited variant B with EGR left on.
 
@@ -59,6 +60,11 @@ The automatic calibration:
   difference is added to the four main maps. At WOT only the safe side is taken: retard, richer.
 - **Rev limit:** in gear cut 7008, restore 6880 rpm (lower than the Mopar 7200 of MT, as the FCC
   automatic also lowers it); park/neutral as 4874156 (restore 6048, cut 6720 rpm).
+- **FCC targets** ([fcc_targets.md](fcc_targets.md)): the sensors are the same, so the targets of
+  FCC and SBEC3 compare raw. Where 05293148AA still has the FCC manual value, the parameter came
+  over unchanged from FCC and takes the FCC automatic value: the decel cut-off MAP pair. Where it
+  differs (idle targets, the other cut-off values), Chrysler recalibrated it for 1998–99 and it
+  stays.
 - **Faults:** P0740 and P1899 enabled. P0700/P1698 (transmission module) and P0703 (brake switch)
   stay off; the brake switch contact for the ECU is normally closed, so an open circuit releases
   the lock-up.
@@ -100,6 +106,7 @@ FCC_BINS=<folder with 5007033 5007034 5269718 4874157 4874164 4874154 4874156 .b
     python3 build_mix.py ../../roms <output folder>     # 05293148AA and 05007038
 python3 simulate_mix.py <output folder>                 # plus 05293148AA, 05007038, 05007037-edited-B
 python3 simulate_tcc.py <output folder>
+FCC_BINS=<...> python3 fcc_targets.py ../../roms
 python3 make_review.py
 ```
 

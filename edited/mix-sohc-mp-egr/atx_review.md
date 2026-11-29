@@ -15,6 +15,8 @@
 | map | $1772 | PartThrottleSpark (add 4874156 - 4874154 (evaluator, same rpm and MAP)) | 134 of 289 cells, raw -18..+9; 3 clamped |
 | map | $1B27 | WotSpark (add 4874156 - 4874154 (evaluator, same rpm and MAP); WOT: only retard / only richer, other cells kept from MT) | 25 of 153 cells, raw -7..+0; 7 cells kept (safe side) |
 | const | $161E/$161F | RevLimit (restore) / RevLimitActive (cut), in gear (automatic only: between Mopar 7200 and the 4874156 limit) | 7168 / 7200 rpm → 6880 / 7008 rpm |
+| const | $158E | FuelCutControl $158E (decel cut-off) (fcc_targets.md: 148AA equal to the FCC manual, FCC automatic value taken) | $A1 → $2D |
+| const | $1595 | FuelCutControl $1595 (decel cut-off) (fcc_targets.md: 148AA equal to the FCC manual, FCC automatic value taken) | $A8 → $61 |
 | const | $1620/$1621 | RevLimitAlt (restore) / RevLimitActiveAlt (cut), park/neutral (4874156 REVLMT5 / REVLMT6) | 7168 / 7200 rpm → 6048 / 6720 rpm |
 | fault | $3CD6 | P1899 | 03 → C3 |
 | fault | $3E2A | P0740 | 03 → C3 |
@@ -24,6 +26,7 @@
 - **Lock-up calibration $0426-$045F.** TccCoolantMin, apply delays, MAP limits, speed split, brake time and the four throttle-against-speed tables. The tables equal the PTU tables of the FCC 31TH SOHC automatic 4874156; the delays and the speed split are in SBEC3 units (native to family C).
 - **In-gear idle.** IdleTargetRpmDrive (named IdleTargetRpmPN before 2026-11-30), IacDriveAdder and the other in-gear tables are in the family C image and run once Options0324 bit 3 is clear.
 - **Surge spark control.** Off (Options032E bit 4), as the previous ATX.
+- **FCC targets.** Idle targets and the other decel cut-off values: see [fcc_targets.md](fcc_targets.md). Only where 05293148AA still has the FCC manual value is the FCC automatic value taken (decel cut-off MAP pair).
 
 ## FCC 4874156 vs 4874154: not carried over item by item
 

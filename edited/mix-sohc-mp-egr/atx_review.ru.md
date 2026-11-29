@@ -15,6 +15,8 @@
 | map | $1772 | PartThrottleSpark (add 4874156 - 4874154 (evaluator, same rpm and MAP)) | 134 из 289 ячеек, сырые -18..+9; 3 упёрлись в предел |
 | map | $1B27 | WotSpark (add 4874156 - 4874154 (evaluator, same rpm and MAP); WOT: only retard / only richer, other cells kept from MT) | 25 из 153 ячеек, сырые -7..+0; 7 ячеек оставлено (безопасная сторона) |
 | const | $161E/$161F | RevLimit (restore) / RevLimitActive (cut), in gear (automatic only: between Mopar 7200 and the 4874156 limit) | 7168 / 7200 rpm → 6880 / 7008 rpm |
+| const | $158E | FuelCutControl $158E (decel cut-off) (fcc_targets.md: 148AA equal to the FCC manual, FCC automatic value taken) | $A1 → $2D |
+| const | $1595 | FuelCutControl $1595 (decel cut-off) (fcc_targets.md: 148AA equal to the FCC manual, FCC automatic value taken) | $A8 → $61 |
 | const | $1620/$1621 | RevLimitAlt (restore) / RevLimitActiveAlt (cut), park/neutral (4874156 REVLMT5 / REVLMT6) | 7168 / 7200 rpm → 6048 / 6720 rpm |
 | fault | $3CD6 | P1899 | 03 → C3 |
 | fault | $3E2A | P0740 | 03 → C3 |
@@ -24,6 +26,7 @@
 - **Калибровка блокировки $0426-$045F.** TccCoolantMin, задержки включения, пороги MAP, порог скорости, время тормоза и четыре таблицы «дроссель от скорости». Таблицы совпадают с таблицами PTU 3-ступенчатого автомата FCC SOHC 4874156; задержки и порог скорости — в единицах SBEC3 (родные для семейства C).
 - **Холостой ход в передаче.** IdleTargetRpmDrive (до 2026-11-30 называлась IdleTargetRpmPN), IacDriveAdder и другие таблицы для передачи есть в образе семейства C и включаются, когда сброшен бит 3 Options0324.
 - **Коррекция угла от рывков.** Выключена (бит 4 Options032E), как в прошлом ATX.
+- **Цели FCC.** Цели холостого хода и остальные значения отсечки при торможении: см. [fcc_targets.ru.md](fcc_targets.ru.md). Значение FCC автомата взято только там, где в 05293148AA ещё стоит значение FCC механики (пара MAP отсечки при торможении).
 
 ## FCC 4874156 против 4874154: поэлементно не переносилось
 

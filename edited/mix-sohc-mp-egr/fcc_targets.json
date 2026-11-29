@@ -1,0 +1,98 @@
+{
+ "rows": [
+  {
+   "item": "Decel cut: entry rpm (at or above)",
+   "c": "FuelCutControl $1588",
+   "fcc": "DFRPM2",
+   "v148": "$29",
+   "man": "$24",
+   "aut": "$2F",
+   "act": "keep",
+   "why": "differs from both: recalibrated for 1998-99"
+  },
+  {
+   "item": "Decel cut: speed, entry (at or above) / stays cut (above)",
+   "c": "FuelCutControl $1589 / $1598",
+   "fcc": "DFS20M / DFS20L",
+   "v148": "$14 / $10",
+   "man": "$0C / $0A",
+   "aut": "$32 / $10",
+   "act": "keep",
+   "why": "differs from both: recalibrated for 1998-99"
+  },
+  {
+   "item": "Decel cut: coolant, entry (at or above) / resume (below)",
+   "c": "FuelCutControl $158A / $1594",
+   "fcc": "DFSTMH / DFSTML",
+   "v148": "$90 / $82",
+   "man": "$84 / $82",
+   "aut": "$A5 / $8F",
+   "act": "keep",
+   "why": "differs from both: recalibrated for 1998-99"
+  },
+  {
+   "item": "Decel cut: time since start",
+   "c": "FuelCutControl $158C / $158D",
+   "fcc": "DFSTMRH",
+   "v148": "$0A",
+   "man": "$0C",
+   "aut": "$0C",
+   "act": "keep",
+   "why": "differs from both: recalibrated for 1998-99"
+  },
+  {
+   "item": "Decel cut: MAP, entry (at or below) / resume (above)",
+   "c": "FuelCutControl $158E / $1595",
+   "fcc": "DFSMPH / DFSMPL",
+   "v148": "$A1 / $A8",
+   "man": "$A2 / $A8",
+   "aut": "$2D / $61",
+   "act": "apply",
+   "why": "equal to the FCC manual: take the FCC automatic value"
+  },
+  {
+   "item": "Idle target in P/N (automatic) or always (manual), rpm at coolant $6E / $7F / $92 / $B1 / $CD",
+   "c": "IdleTargetRpm",
+   "fcc": "AISPN",
+   "v148": "1176 / 1102 / 1034 / 933 / 840",
+   "man": "1000 / 904 / 863 / 840 / 840",
+   "aut": "1000 / 904 / 880 / 840 / 840",
+   "act": "keep",
+   "why": "differs from the FCC manual: recalibrated for 1998-99 (fully warm idle equal)"
+  },
+  {
+   "item": "Idle target in gear (automatic), rpm at coolant $6E / $7F / $92 / $B1 / $CD",
+   "c": "IdleTargetRpmDrive",
+   "fcc": "AISCLD",
+   "v148": "1048 / 952 / 840 / 840 / 840",
+   "man": "1096 / 1000 / 905 / 749 / 608",
+   "aut": "904 / 840 / 840 / 840 / 840",
+   "act": "keep",
+   "why": "differs from the FCC manual: recalibrated for 1998-99 (fully warm idle equal)"
+  },
+  {
+   "item": "Decel cut: resume rpm against coolant",
+   "c": "Tab2D_15CC/15C0, 15E4/15D8",
+   "fcc": "DFRPM1",
+   "v148": "$1C / $1F (field-duty tables)",
+   "man": "$1F..$1C",
+   "aut": "$1F..$1C",
+   "act": "keep",
+   "why": "FCC manual and automatic equal"
+  },
+  {
+   "item": "Idle spark against coolant",
+   "c": "no counterpart found",
+   "fcc": "IDLADV / IDLAD2 / IDLADR",
+   "v148": "-",
+   "man": "IDLAD2 off",
+   "aut": "IDLAD2 on, breakpoint $7D",
+   "act": "keep",
+   "why": "no matching table in family C; needs the two algorithms"
+  }
+ ],
+ "apply": {
+  "$158E": 45,
+  "$1595": 97
+ }
+}

@@ -17,7 +17,8 @@ T = {
   kept_rows=[
    ('Lock-up calibration $0426-$045F', 'TccCoolantMin, apply delays, MAP limits, speed split, brake time and the four throttle-against-speed tables. The tables equal the PTU tables of the FCC 31TH SOHC automatic 4874156; the delays and the speed split are in SBEC3 units (native to family C).'),
    ('In-gear idle', 'IdleTargetRpmDrive (named IdleTargetRpmPN before 2026-11-30), IacDriveAdder and the other in-gear tables are in the family C image and run once Options0324 bit 3 is clear.'),
-   ('Surge spark control', 'Off (Options032E bit 4), as the previous ATX.')],
+   ('Surge spark control', 'Off (Options032E bit 4), as the previous ATX.'),
+   ('FCC targets', 'Idle targets and the other decel cut-off values: see [fcc_targets.md](fcc_targets.md). Only where 05293148AA still has the FCC manual value is the FCC automatic value taken (decel cut-off MAP pair).')],
   fcc='## FCC 4874156 vs 4874154: not carried over item by item',
   fcc_text=('The FCC SOHC automatic and manual calibrations differ in 1839 bytes in 248 labelled items, '
             'spread over almost every table: they are separate calibrations, not a small automatic patch. '
@@ -39,7 +40,8 @@ T = {
   kept_rows=[
    ('Калибровка блокировки $0426-$045F', 'TccCoolantMin, задержки включения, пороги MAP, порог скорости, время тормоза и четыре таблицы «дроссель от скорости». Таблицы совпадают с таблицами PTU 3-ступенчатого автомата FCC SOHC 4874156; задержки и порог скорости — в единицах SBEC3 (родные для семейства C).'),
    ('Холостой ход в передаче', 'IdleTargetRpmDrive (до 2026-11-30 называлась IdleTargetRpmPN), IacDriveAdder и другие таблицы для передачи есть в образе семейства C и включаются, когда сброшен бит 3 Options0324.'),
-   ('Коррекция угла от рывков', 'Выключена (бит 4 Options032E), как в прошлом ATX.')],
+   ('Коррекция угла от рывков', 'Выключена (бит 4 Options032E), как в прошлом ATX.'),
+   ('Цели FCC', 'Цели холостого хода и остальные значения отсечки при торможении: см. [fcc_targets.ru.md](fcc_targets.ru.md). Значение FCC автомата взято только там, где в 05293148AA ещё стоит значение FCC механики (пара MAP отсечки при торможении).')],
   fcc='## FCC 4874156 против 4874154: поэлементно не переносилось',
   fcc_text=('Калибровки FCC SOHC автомат и механика различаются в 1839 байтах в 248 именованных элементах, '
             'почти во всех таблицах: это отдельные калибровки, а не небольшая правка под автомат. '

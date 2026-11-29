@@ -89,6 +89,22 @@
  },
  {
   "kind": "const",
+  "at": "$158E",
+  "name": "FuelCutControl $158E (decel cut-off)",
+  "old": "$A1",
+  "new": "$2D",
+  "rule": "fcc_targets.md: 148AA equal to the FCC manual, FCC automatic value taken"
+ },
+ {
+  "kind": "const",
+  "at": "$1595",
+  "name": "FuelCutControl $1595 (decel cut-off)",
+  "old": "$A8",
+  "new": "$61",
+  "rule": "fcc_targets.md: 148AA equal to the FCC manual, FCC automatic value taken"
+ },
+ {
+  "kind": "const",
   "at": "$1620/$1621",
   "name": "RevLimitAlt (restore) / RevLimitActiveAlt (cut), park/neutral",
   "old": "7168 / 7200 rpm",
