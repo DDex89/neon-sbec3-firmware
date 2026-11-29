@@ -25202,8 +25202,8 @@
   </MATH>
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x565" flags="0x0">
-  <title>RevLimit</title>
-  <description>Rev limit, used while DriveFlags bit 5 is set (2GNT: manual transmission / park-neutral); also scales the calculated load with baro (CalcLoadValue) $1E7B</description>
+  <title>Rev Limit Resume (DriveFlags.5 set)</title>
+  <description>Resumes fueling below this threshold when DriveFlags bit 5 is set. Also used by CalcLoadValue $1E7B</description>
   <CATEGORYMEM index="0" category="2" />
   <EMBEDDEDDATA mmedaddress="0x1E7B" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>rpm</units>
@@ -25214,8 +25214,8 @@
   </MATH>
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x566" flags="0x0">
-  <title>RevLimitActive</title>
-  <description>With the cut already active (RevLimitFlags bit 7 path) and DriveFlags bit 5 set: rpm above this keeps the fuel cut $1E7C</description>
+  <title>Rev Limit Cut (DriveFlags.5 set)</title>
+  <description>Starts the RPM fuel cut above this threshold when DriveFlags bit 5 is set $1E7C</description>
   <CATEGORYMEM index="0" category="2" />
   <EMBEDDEDDATA mmedaddress="0x1E7C" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>rpm</units>
@@ -25226,8 +25226,8 @@
   </MATH>
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x567" flags="0x0">
-  <title>RevLimitAlt</title>
-  <description>Rev limit, used while DriveFlags bit 5 is clear; also scales the calculated load with baro (CalcLoadValue) $1E7D</description>
+  <title>Rev Limit Resume (DriveFlags.5 clear)</title>
+  <description>Resumes fueling below this threshold when DriveFlags bit 5 is clear. Also used by CalcLoadValue $1E7D</description>
   <CATEGORYMEM index="0" category="2" />
   <EMBEDDEDDATA mmedaddress="0x1E7D" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>rpm</units>
@@ -25238,8 +25238,8 @@
   </MATH>
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x568" flags="0x0">
-  <title>RevLimitActiveAlt</title>
-  <description>As RevLimitActive with DriveFlags bit 5 clear $1E7E</description>
+  <title>Rev Limit Cut (DriveFlags.5 clear)</title>
+  <description>Starts the RPM fuel cut above this threshold when DriveFlags bit 5 is clear $1E7E</description>
   <CATEGORYMEM index="0" category="2" />
   <EMBEDDEDDATA mmedaddress="0x1E7E" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>rpm</units>

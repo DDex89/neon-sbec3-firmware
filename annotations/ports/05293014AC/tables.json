@@ -4031,14 +4031,32 @@
   },
   "110B": {
    "name": "RevLimit",
-   "desc": "Rev limit, used while DriveFlags bit 5 is set (2GNT: manual transmission / park-neutral); also scales the calculated load with baro (CalcLoadValue)",
+   "title": "Rev Limit Resume (DriveFlags.5 set)",
+   "desc": "Resumes fueling below this threshold when DriveFlags bit 5 is set. Also used by CalcLoadValue",
+   "size": 1,
+   "unit": "rpm32",
+   "category": "Fuel"
+  },
+  "110C": {
+   "name": "RevLimitActive",
+   "title": "Rev Limit Cut (DriveFlags.5 set)",
+   "desc": "Starts the RPM fuel cut above this threshold when DriveFlags bit 5 is set",
    "size": 1,
    "unit": "rpm32",
    "category": "Fuel"
   },
   "110D": {
    "name": "RevLimitAlt",
-   "desc": "Rev limit, used while DriveFlags bit 5 is clear; also scales the calculated load with baro (CalcLoadValue)",
+   "title": "Rev Limit Resume (DriveFlags.5 clear)",
+   "desc": "Resumes fueling below this threshold when DriveFlags bit 5 is clear. Also used by CalcLoadValue",
+   "size": 1,
+   "unit": "rpm32",
+   "category": "Fuel"
+  },
+  "110E": {
+   "name": "RevLimitActiveAlt",
+   "title": "Rev Limit Cut (DriveFlags.5 clear)",
+   "desc": "Starts the RPM fuel cut above this threshold when DriveFlags bit 5 is clear",
    "size": 1,
    "unit": "rpm32",
    "category": "Fuel"

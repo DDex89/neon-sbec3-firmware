@@ -172,6 +172,22 @@ and actual overlapping write remain unverified for purge.
 
 ## Foreground and interrupt stack depth
 
+### Speed control frame
+
+The stock `SpeedCtlControl` branch and return walk covered all four A/B
+ROMs. Eighteen previously unresolved computed stores per ROM write
+within a six-byte local frame selected by Y. The walk followed saved
+Y and K through nested calls and checked both byte lanes of word
+stores. At the reviewed main-loop caller SP $F87FE, the addresses
+are $F87F6–$F87FB. The deepest computed stack use was 42 bytes
+including the caller frame, in agreement with the source depth audit.
+The address bound relies on a coherent stack bank and intact saved
+register and return slots. Other pointers and asynchronous writes
+remain outside the walk.
+[Exact-ROM frame regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_speedctl_y_frame_audit.py)
+
+### Foreground and interrupt depth
+
 The stock source audit tracks stack depth by interrupt priority across
 20 handlers per primary ROM. With IRQ4 eligible at IPL 3, the combined
 interrupt cost, including both entry frames, is up to 82 bytes for

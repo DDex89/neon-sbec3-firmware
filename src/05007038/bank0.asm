@@ -2628,11 +2628,14 @@ DecelCutRpmFactor:
 
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
 RevLimit:
-        dc.b    $E5                                      ; Rev limit, used while DriveFlags bit 5 is set (2GNT: manual transmission / park-neutral); also scales the calculated load with baro (CalcLoadValue)
-        dc.b    $E8
+        dc.b    $E5                                      ; Resumes fueling below this threshold when DriveFlags bit 5 is set. Also used by CalcLoadValue
+RevLimitActive:
+        dc.b    $E8                                      ; Starts the RPM fuel cut above this threshold when DriveFlags bit 5 is set
 RevLimitAlt:
-        dc.b    $EC                                      ; Rev limit, used while DriveFlags bit 5 is clear; also scales the calculated load with baro (CalcLoadValue)
-        dc.b    $EB,$94,$93,$BB,$BA,$02,$FF
+        dc.b    $EC                                      ; Resumes fueling below this threshold when DriveFlags bit 5 is clear. Also used by CalcLoadValue
+RevLimitActiveAlt:
+        dc.b    $EB                                      ; Starts the RPM fuel cut above this threshold when DriveFlags bit 5 is clear
+        dc.b    $94,$93,$BB,$BA,$02,$FF
 IdleFlareRpmOn:
         dc.b    $30                                      ; Idle flare flags: rpm above the idle target at or above this value sets IdleFlareFlags bit 7
 IdleFlareRpmOff:
@@ -12616,8 +12619,9 @@ CalcBaroFuelAdder:
 ; FuelCutControl ($07F22)
 ; Called from: Reset
 ;
-; Deceleration fuel cut, rev limiter (RevLimit, RevLimitAlt in gear), speed limiter
-; (Options032E bit 5) and the fuel-cut delay counter; the flags go to RevLimitFlags.
+; Deceleration fuel cut, rev limiter, speed limiter (Options032E bit 5) and the fuel-cut delay.
+; RevLimitActive and RevLimitActiveAlt start the RPM cut above their thresholds.
+; RevLimit and RevLimitAlt end it below their thresholds. DriveFlags bit 5 selects the pair.
 ;---------------------------------------------------------------------------------------------------
 FuelCutControl:
         BRCLR   >MainLoopPhaseMask,Z,#$80,L07F5A         ; bit 7: one pass in 256 (about 3.1 s); the mask holds the trailing one bits of MainLoopCounter
@@ -12740,10 +12744,10 @@ L08068:
 L08072:
         LDAA    <EngineRpm,Z
         BRSET   <DriveFlags,Z,#$20,L0807E                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
-        CMPA    $1621
+        CMPA    >RevLimitActiveAlt
         BRA     L08082
 L0807E:
-        CMPA    $161F
+        CMPA    >RevLimitActive
 L08082:
         LBHI    L0814C
         BCLR    >RevLimitFlags,Z,#$40

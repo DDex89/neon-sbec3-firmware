@@ -3872,13 +3872,13 @@ DecelCutRpmFactor:
 
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
 RevLimit:
-        dc.b    $BD                                      ; Rev limit, used while DriveFlags bit 5 is set (2GNT: manual transmission / park-neutral); also scales the calculated load with baro (CalcLoadValue)
+        dc.b    $BD                                      ; Resumes fueling below this threshold when DriveFlags bit 5 is set. Also used by CalcLoadValue
 RevLimitActive:
-        dc.b    $CA                                      ; With the cut already active (RevLimitFlags bit 7 path) and DriveFlags bit 5 set: rpm above this keeps the fuel cut
+        dc.b    $CA                                      ; Starts the RPM fuel cut above this threshold when DriveFlags bit 5 is set
 RevLimitAlt:
-        dc.b    $DB                                      ; Rev limit, used while DriveFlags bit 5 is clear; also scales the calculated load with baro (CalcLoadValue)
+        dc.b    $DB                                      ; Resumes fueling below this threshold when DriveFlags bit 5 is clear. Also used by CalcLoadValue
 RevLimitActiveAlt:
-        dc.b    $E1                                      ; As RevLimitActive with DriveFlags bit 5 clear
+        dc.b    $E1                                      ; Starts the RPM fuel cut above this threshold when DriveFlags bit 5 is clear
 SpeedLimitActive:
         dc.b    $FF                                      ; With the cut active: coarse vehicle speed at or above this keeps the speed-limit cut (bit Options0337 bit 5)
 SpeedLimit:

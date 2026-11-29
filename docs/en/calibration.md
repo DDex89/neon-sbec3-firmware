@@ -86,15 +86,56 @@ These are the same as in the 1995 FCC controller and as on the 2GNT pages.
 | $0B9E | ReturnlessFuelScale | fuel multiplier of the returnless fuel system |
 | $24AB | KnockThreshold | knock sensor threshold against rpm |
 | $2684 | IdleTargetRpm | target idle speed against coolant temperature |
-| $19DC, $19DE | RevLimit, RevLimitAlt | two rev limits (6,048 and 7,008 rpm), chosen by `DriveFlags` ($0C31,Z) bit 5 |
+| $19DC–$19DF | RevLimit, RevLimitActive, RevLimitAlt, RevLimitActiveAlt | resume and fuel cut thresholds for each state of `DriveFlags.5` |
 | $19E1, $19E3 | SpeedLimit, SpeedLimitMinRpm | speed limiter, enabled by calibration bit $0337.5 |
 | $4052 | FaultTable | 256 fault rows |
 
-All of these were checked against the code: each is read where 2GNT says, with the format above. One
-correction: 2GNT shows the rev limit as two cells starting at $19DB (resume and limit), but $19DB
-holds $FF and is never read; the code compares rpm with $19DC or with $19DE.
+The reference rev limiter uses four consecutive bytes beginning at $19DC.
+$19DB contains $FF and lies outside the rev limiter comparisons.
 The 2GNT page calls the fuel tables "msec"; the code shows that they are corrections applied to a
 pulse width computed from MAP (next section).
+
+## Rev limiter thresholds by ROM
+
+`FuelCutControl` compares the high byte of `EngineRpm`. The XDF displays
+each raw byte as RPM using `X*32`. The rev limiter enters cut strictly
+above the cut threshold and resumes strictly below the resume threshold.
+`DriveFlags.5` selects the pair within a ROM. The application column gives
+separately sourced engine or transmission information.
+[ROM identification](images.md) · [FCA and Mopar application evidence](emissions-calibrations.md)
+
+| ROM | ROM addresses | Bit 5 set, resume / cut (rpm) | Bit 5 clear, resume / cut (rpm) | Application evidence |
+|---|---|---:|---:|---|
+| `04887050` | $10F8–$10FB | 6048 / 6464 | 6048 / 6464 | 1996 FJ DOHC automatic |
+| `04887051` | $10F8–$10FB | 6048 / 6464 | 7008 / 7200 | 1996 FJ DOHC manual |
+| `05293013AC` | $110B–$110E | 6048 / 6464 | 7008 / 7200 | 1997 Talon, manual calibration |
+| `05293014AC` | $110B–$110E | 6048 / 6464 | 6048 / 6464 | 1997 Eclipse, automatic calibration |
+| `05007038` | $161E–$1621 | 7328 / 7424 | 7552 / 7520 | Matches Mopar Performance P5007038, DOHC manual |
+| `05293148AA` | $161E–$1621 | 6560 / 6752 | 6560 / 6752 | 1998–99 Neon SOHC manual |
+| `05269833AH` | $1950–$1953 | 6048 / 6464 | 7008 / 7200 | 1998 FJ, manual |
+| `05269833AI` | $1950–$1953 | 6048 / 6464 | 7008 / 7200 | 1998 FJ, manual |
+| `05269834AJ` | $1950–$1953 | 6048 / 6464 | 6048 / 6464 | 1998 FJ, automatic |
+| `05293190AC` | $19DC–$19DF | 6048 / 6464 | 7008 / 7200 | 1999 Eclipse, manual (archive attribution) |
+| `05032017AA` | $1E7B–$1E7E | 6016 / 6240 | 4128 / 4256 | Application unknown |
+
+The bytes in each address range are ordered resume/cut for bit 5 set,
+then resume/cut for bit 5 clear. `RevLimit` and `RevLimitAlt` are the
+resume bytes and also have a load-calculation use. The existing ASM
+symbols `RevLimitActive` and `RevLimitActiveAlt` denote the cut bytes.
+
+On 05007038 with bit 5 clear, the stock cut byte is $EB and the
+resume byte is $EC. With the strict comparisons, the first raw count
+that enters cut and the minimum count that retains it are both $EC.
+The comparison keeps the original bytes for every ROM.
+
+The exact-ROM regression runs the full `FuelCutControl` routine
+with both drive states, both starting limiter states, all 256 high
+bytes and two low-byte values. With the speed and deceleration paths
+kept inactive, 22,528 cases verified the selected address, both
+published limiter bits and balanced SP. Run `python tools/rev_limit_audit.py`
+with the archived ROMs. The comparison covers the 11 pinned images.
+TOC/UHC have no verified image identifier in this set. The archive
+includes the P5007038 match. A genuine P5007037 image is still missing.
 
 ## Table names
 

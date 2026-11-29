@@ -45,8 +45,9 @@ coolant fault or WOT), plus the long-term adaptive value and the short-term trim
 is the same for bank 2.
 
 ## 07F22 FuelCutControl
-Deceleration fuel cut, rev limiter (RevLimit, RevLimitAlt in gear), speed limiter
-(Options032E bit 5) and the fuel-cut delay counter; the flags go to RevLimitFlags.
+Deceleration fuel cut, rev limiter, speed limiter (Options032E bit 5) and the fuel-cut delay.
+RevLimitActive and RevLimitActiveAlt start the RPM cut above their thresholds.
+RevLimit and RevLimitAlt end it below their thresholds. DriveFlags bit 5 selects the pair.
 
 ## 0831A WotModeDelay
 WOT mode with a delay: above a vehicle speed the WOT flag in FuelModeFlags is set only after

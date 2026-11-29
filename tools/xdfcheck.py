@@ -69,7 +69,8 @@ def main():
     for a, t in cal.items.items():
         spans[t["name"]] = (a, a + t["size"], t)
     for a, v in cal.scalars.items():
-        spans[v["name"]] = (a, a + v.get("size", 1), dict(v, kind="scalar"))
+        title = v["name"] if v.get("bits") else v.get("title", v["name"])
+        spans[title] = (a, a + v.get("size", 1), dict(v, kind="scalar"))
     root = ET.parse(xdf).getroot()
     pn = os.path.splitext(os.path.basename(rom))[0]
     reviewed = hand_options(pn)

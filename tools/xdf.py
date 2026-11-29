@@ -281,7 +281,7 @@ def main():
             continue
         u = v.get("unit", "raw")
         eq, text, dec = UNITS.get(u, UNITS["raw"])
-        e = X.item("XDFCONSTANT", v["name"], v.get("desc", "") + " $%04X" % a, cat)
+        e = X.item("XDFCONSTANT", v.get("title", v["name"]), v.get("desc", "") + " $%04X" % a, cat)
         SubElement(e, "EMBEDDEDDATA", mmedaddress="0x%X" % a, mmedelementsizebits=str(8 * v.get("size", 1)),
                    mmedtypeflags="0x01" if u in SIGNED_UNITS else "0x00")
         SubElement(e, "units").text = text

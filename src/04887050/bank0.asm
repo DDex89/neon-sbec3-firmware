@@ -1911,11 +1911,14 @@ ReturnlessFuelScale:
         dc.b    0,255, 65,246, 130,236, 255,223          ; x, y
 
 RevLimit:
-        dc.b    $BD                                      ; Rev limit, used while DriveFlags bit 5 is set (2GNT: manual transmission / park-neutral); also scales the calculated load with baro (CalcLoadValue)
-        dc.b    $CA
+        dc.b    $BD                                      ; Resumes fueling below this threshold when DriveFlags bit 5 is set. Also used by CalcLoadValue
+RevLimitActive:
+        dc.b    $CA                                      ; Starts the RPM fuel cut above this threshold when DriveFlags bit 5 is set
 RevLimitAlt:
-        dc.b    $BD                                      ; Rev limit, used while DriveFlags bit 5 is clear; also scales the calculated load with baro (CalcLoadValue)
-        dc.b    $CA,$25,$14,$82,$06,$65,$00,$2A
+        dc.b    $BD                                      ; Resumes fueling below this threshold when DriveFlags bit 5 is clear. Also used by CalcLoadValue
+RevLimitActiveAlt:
+        dc.b    $CA                                      ; Starts the RPM fuel cut above this threshold when DriveFlags bit 5 is clear
+        dc.b    $25,$14,$82,$06,$65,$00,$2A
 EventFuelMapMin:
         dc.b    $20                                      ; Event fuel (EventCorrections): MAP at or above this value
 
@@ -8908,10 +8911,10 @@ L065B2:
 L065BC:
         LDAA    >EngineRpm,Z
         BRSET   >DriveFlags,Z,#$20,L065CC                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
-        CMPA    $10FB
+        CMPA    >RevLimitActiveAlt
         BRA     L065D0
 L065CC:
-        CMPA    $10F9
+        CMPA    >RevLimitActive
 L065D0:
         LBHI    L066B6
         BCLR    >RevLimitFlags,Z,#$40
