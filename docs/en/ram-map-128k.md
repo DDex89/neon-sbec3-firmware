@@ -87,6 +87,34 @@ reset clear and sites covered by individual controls. Review that group
 against the ROM tables and caller state when narrowing the bounds.
 [Computed address regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_index_domain_audit.py)
 
+## Foreground and interrupt stack depth
+
+The stock source audit tracks stack depth by interrupt priority across
+20 handlers per primary ROM. With IRQ4 eligible at IPL 3, the combined
+interrupt cost, including both entry frames, is up to 82 bytes for
+IC1 plus IRQ4 and 64 bytes for PIT plus IRQ4. The reviewed main-loop
+paths give conditional totals of 138 bytes on 04887050 and 140 on
+05293013AC. One supplied IRQ7 frame and its handler add 10 bytes.
+This calculation uses the reviewed stock branch guards, valid tables
+and intact return frames. It ends at paths leading to reset or
+external RAM code.
+[Source stack and priority regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stack_direct_cfg_audit.py)
+
+| Exact-ROM case | Lowest physical SP on both primary ROMs | Depth from $F87FE |
+|---|---|---:|
+| Main-loop call to `ObdMonitorMain` | $F87E2 | 28 bytes |
+| Foreground, IC1, then IRQ4 | $F87A2 | 92 bytes |
+| Foreground, PIT, then IRQ4 | $F87BE | 64 bytes |
+| Single IRQ7 frame supplied over a live IRQ4 | $F8798 | 102 bytes |
+
+The simulator used stock code with supplied monitor state and accepted
+interrupt entry. Across 24 foreground controls, 144 nested runs and
+eight supplied IRQ7 frames, the tested paths preserved the live caller
+frames and the Spark candidate. A matching ROM PC and caller SP were
+both required at interrupt return. Actual IRQ acceptance timing,
+recurring exceptions and the global stack limit remain open.
+[Exact-ROM stack regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_foreground_stack_audit.py)
+
 Remaining checks are computed X/Y/E,Z reads and writes, unresolved
 descriptor consumers and bank assumptions, stack high-water under
 interrupts and exceptions, and hardware timing. Code supplied in RAM
