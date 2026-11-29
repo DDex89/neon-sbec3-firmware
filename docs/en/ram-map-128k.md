@@ -186,9 +186,10 @@ The counts below are disjoint and apply to each image in the named pair.
 | O2 trim stores under the reviewed caller context | 67 | 67 |
 | Idle O2 descriptor stores under the reviewed caller context | 23 | 28 |
 | ClosedLoopManager stores under the reviewed caller context | 79 | 79 |
+| SelectCell3x3 stores in the local stack frame | 10 | 12 |
 | Purge slots, bounded for synchronous execution | 3 | 3 |
 | Expected reset clear of the candidate | 1 | 1 |
-| Still to reconcile with routine-specific proofs | 147 | 168 |
+| Still to reconcile with routine-specific proofs | 137 | 156 |
 
 Remaining 8-bit X-relative stores account for 37/39 sites, including
 the three synchronous purge sites. Site counts measure
