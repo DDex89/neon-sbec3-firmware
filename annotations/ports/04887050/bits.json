@@ -15,7 +15,7 @@
   "1": "copy of calibration bit $0335.3 at reset; not read",
   "2": "power steering pressure switch fitted (calibration bit $0331.3, or EquipmentDetect)",
   "3": "copy of calibration bit $033E.1 at reset; not read",
-  "4": "A/C requested (AcRequestUpdate)",
+  "4": "PCM torque converter lock-up control on (TccEnableUpdate): 3-speed automatic without a transmission module; cleared with a manual or with bit 5",
   "5": "speed control fitted: set by EquipmentDetect once the speed control switch inputs were seen, or by EquipmentProbe when the probed input answers",
   "6": "A/C fitted: set by EquipmentDetect once an A/C request was seen (AcPresentCounter)",
   "7": "power steering pressure switch fitted: set by EquipmentDetect once the switch input was seen (PspPresentCounter); used by the idle code and PspSwitchMonitor"
@@ -45,7 +45,7 @@
   "2": "output driver variant (QspiOutputStatus)",
   "3": "fan control variant (FanMain, AcCutLogic)",
   "4": "output driver variant (QspiOutputStatus, Isr_PIT)",
-  "5": "transmission-related variant (GearStateUpdate, TccMonitor, SpeedCtlShift, IdleRpmTarget, AcCutControl, CcdTransmit and others)",
+  "5": "transmission-related variant (GearStateUpdate, TccMonitor, SpeedCtlShift, IdleRpmTarget, TccLockupControl, CcdTransmit and others)",
   "7": "fan output control on (FanOutputControl)"
  },
  "Options0323": {

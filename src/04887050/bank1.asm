@@ -875,14 +875,14 @@ L10908:
         BEQ     L10928
         STAB    >SpeedCtlHoldCount,Z
 L10928:
-        BSET    >ControlFlags943,Z,#$C0                  ; bit 7: A/C cut active (AcCutControl timer running); bit 6: set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire)
+        BSET    >ControlFlags943,Z,#$C0                  ; bit 7: torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs and when a lock-up condition fails, cleared after the apply delay (lock-up applied); read by TccMonitor and AcClutchSpark; bit 6: set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire)
         BRA     L1093C
 L1092E:
-        BSET    >ControlFlags943,Z,#$80                  ; bit 7: A/C cut active (AcCutControl timer running)
+        BSET    >ControlFlags943,Z,#$80                  ; bit 7: torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs and when a lock-up condition fails, cleared after the apply delay (lock-up applied); read by TccMonitor and AcClutchSpark
         BCLR    >ControlFlags943,Z,#$40                  ; bit 6: set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire)
         BRA     L1093C
 L10938:
-        BCLR    >ControlFlags943,Z,#$C0                  ; bit 7: A/C cut active (AcCutControl timer running); bit 6: set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire)
+        BCLR    >ControlFlags943,Z,#$C0                  ; bit 7: torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs and when a lock-up condition fails, cleared after the apply delay (lock-up applied); read by TccMonitor and AcClutchSpark; bit 6: set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire)
 L1093C:
         LDAB    >SpeedCtlServoCmd,Z
         BEQ     L10954
@@ -1186,7 +1186,7 @@ L10BE8:
 ;---------------------------------------------------------------------------------------------------
 SpeedCtlShift:
         BRSET   >SpeedCtlState,Z,#$80,L10CB6             ; bit 7: speed control off: not engaged or cancelled (set at reset and on cancel)
-        BRSET   >Options0321,#$20,L10CB6                 ; bit 5: transmission-related variant (GearStateUpdate, TccMonitor, SpeedCtlShift, IdleRpmTarget, AcCutControl, CcdTransmit and others)
+        BRSET   >Options0321,#$20,L10CB6                 ; bit 5: transmission-related variant (GearStateUpdate, TccMonitor, SpeedCtlShift, IdleRpmTarget, TccLockupControl, CcdTransmit and others)
         BRCLR   >Options0325,#$20,L10C0C                 ; bit 5: manual transmission: the gear state, park/neutral and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, IdleRpmTarget and others); set in 04887051
         LDAA    >RpmSpeedRatio,Z
         CMPA    >SpeedCtlGearRatioMax
@@ -2247,7 +2247,7 @@ L11858:
         BCLR    >DriveFlags,Z,#$20                       ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         LBRA    L119CE
 L11866:
-        BRSET   >Options0321,#$20,L1187A                 ; bit 5: transmission-related variant (GearStateUpdate, TccMonitor, SpeedCtlShift, IdleRpmTarget, AcCutControl, CcdTransmit and others)
+        BRSET   >Options0321,#$20,L1187A                 ; bit 5: transmission-related variant (GearStateUpdate, TccMonitor, SpeedCtlShift, IdleRpmTarget, TccLockupControl, CcdTransmit and others)
         BRSET   >Options0324,#$40,L1187A                 ; bit 6: selects a branch in GearStateUpdate; set in 04887050 (automatic)
         BRSET   >GearStateFlags,Z,#$10,L1199E            ; bit 4: bus gear message: in drive (CcdReceive)
         BRA     L1187E
@@ -4912,15 +4912,15 @@ L134DC:
 L134E2:
         RTS
 L134E4:
-        BSET    >ControlFlags943,Z,#$C0                  ; bit 7: A/C cut active (AcCutControl timer running); bit 6: set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire)
+        BSET    >ControlFlags943,Z,#$C0                  ; bit 7: torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs and when a lock-up condition fails, cleared after the apply delay (lock-up applied); read by TccMonitor and AcClutchSpark; bit 6: set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire)
         BSETW   >IoCtl12,Z,#$0080
         LDAB    >MainLoopCounter,Z
         CMPB    #$3B
         BCS     L134E2
-        BCLR    >ControlFlags943,Z,#$C0                  ; bit 7: A/C cut active (AcCutControl timer running); bit 6: set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire)
+        BCLR    >ControlFlags943,Z,#$C0                  ; bit 7: torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs and when a lock-up condition fails, cleared after the apply delay (lock-up applied); read by TccMonitor and AcClutchSpark; bit 6: set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire)
         CMPB    #$76
         BCS     L134E2
-        BSET    >ControlFlags943,Z,#$80                  ; bit 7: A/C cut active (AcCutControl timer running)
+        BSET    >ControlFlags943,Z,#$80                  ; bit 7: torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs and when a lock-up condition fails, cleared after the apply delay (lock-up applied); read by TccMonitor and AcClutchSpark
         BRA     L134E2
 L13504:
         JSR     OcOutputsReset
@@ -5298,16 +5298,16 @@ L1386A:
         RTS
 EgrOutputTest:
         BSETW   >IoCtl12,Z,#$0080
-        BSET    >ControlFlags943,Z,#$C0                  ; bit 7: A/C cut active (AcCutControl timer running); bit 6: set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire)
+        BSET    >ControlFlags943,Z,#$C0                  ; bit 7: torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs and when a lock-up condition fails, cleared after the apply delay (lock-up applied); read by TccMonitor and AcClutchSpark; bit 6: set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire)
         BRSET   >MainLoopCounter,Z,#$80,L13888
         BCLR    >ControlFlags943,Z,#$40                  ; bit 6: set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire)
 L13888:
         RTS
 L1388A:
         BSETW   >IoCtl12,Z,#$0080
-        BSET    >ControlFlags943,Z,#$C0                  ; bit 7: A/C cut active (AcCutControl timer running); bit 6: set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire)
+        BSET    >ControlFlags943,Z,#$C0                  ; bit 7: torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs and when a lock-up condition fails, cleared after the apply delay (lock-up applied); read by TccMonitor and AcClutchSpark; bit 6: set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire)
         BRSET   >MainLoopCounter,Z,#$80,L1389E
-        BCLR    >ControlFlags943,Z,#$80                  ; bit 7: A/C cut active (AcCutControl timer running)
+        BCLR    >ControlFlags943,Z,#$80                  ; bit 7: torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs and when a lock-up condition fails, cleared after the apply delay (lock-up applied); read by TccMonitor and AcClutchSpark
 L1389E:
         RTS
 L138A0:
@@ -6977,7 +6977,7 @@ L14B5A:
         RTS
 CcdTx6CTrans:
         CLRD
-        BRCLR   >Options0321,#$20,L14B6A                 ; bit 5: transmission-related variant (GearStateUpdate, TccMonitor, SpeedCtlShift, IdleRpmTarget, AcCutControl, CcdTransmit and others)
+        BRCLR   >Options0321,#$20,L14B6A                 ; bit 5: transmission-related variant (GearStateUpdate, TccMonitor, SpeedCtlShift, IdleRpmTarget, TccLockupControl, CcdTransmit and others)
         STAA    >CcdTxId,Z
         BRA     L14B78
 L14B6A:
@@ -7889,7 +7889,7 @@ L15480:
         BCS     L154D4
 L1549A:
         BRSET   >Options0325,#$20,L154B6                 ; bit 5: manual transmission: the gear state, park/neutral and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, IdleRpmTarget and others); set in 04887051
-        BRSET   >Options0321,#$20,L154B6                 ; bit 5: transmission-related variant (GearStateUpdate, TccMonitor, SpeedCtlShift, IdleRpmTarget, AcCutControl, CcdTransmit and others)
+        BRSET   >Options0321,#$20,L154B6                 ; bit 5: transmission-related variant (GearStateUpdate, TccMonitor, SpeedCtlShift, IdleRpmTarget, TccLockupControl, CcdTransmit and others)
         BRSET   >BusModuleFlags,Z,#$01,L154B6            ; bit 0: transmission fault with a MIL request pending (TransMilRequest, TransFaultStore)
         LDAA    >BusTemp,Z
         CMPA    >FanIdleBusTempMax
@@ -9523,11 +9523,11 @@ L1675A:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; AcCutControl ($1675C)
+; TccLockupControl ($1675C)
 ; Called from: Reset
 ;---------------------------------------------------------------------------------------------------
-AcCutControl:
-        BRCLR   >Options0321,#$20,L168A6                 ; bit 5: transmission-related variant (GearStateUpdate, TccMonitor, SpeedCtlShift, IdleRpmTarget, AcCutControl, CcdTransmit and others)
+TccLockupControl:
+        BRCLR   >Options0321,#$20,L168A6                 ; bit 5: transmission-related variant (GearStateUpdate, TccMonitor, SpeedCtlShift, IdleRpmTarget, TccLockupControl, CcdTransmit and others)
         LDAA    $028E,Z
         STAA    >Scratch0,Z
         LDAA    >MainLoopCounter,Z
@@ -9556,24 +9556,24 @@ L167A2:
         BCS     L16804
 L167BC:
         BSET    >ControlFlags943,Z,#$20
-        BCLR    >AcCutFlags,Z,#$C0
+        BCLR    >TccMapDropFlags,Z,#$C0
         CLR     $028D,Z
         JMP     L168A6
 L167CC:
         LDAA    >Scratch0,Z
         SUBA    >Map,Z
         BCS     L16804
-        BRSET   >AcCutFlags,Z,#$80,L167F0
-        BRSET   >AcCutFlags,Z,#$40,L167FA
+        BRSET   >TccMapDropFlags,Z,#$80,L167F0
+        BRSET   >TccMapDropFlags,Z,#$40,L167FA
         LDAB    >ThrottleAboveClosed,Z
         CMPB    $0371
         BCS     L167F6
-        BSET    >AcCutFlags,Z,#$80
+        BSET    >TccMapDropFlags,Z,#$80
 L167F0:
         LDAB    $0372
         BRA     L167FE
 L167F6:
-        BSET    >AcCutFlags,Z,#$40
+        BSET    >TccMapDropFlags,Z,#$40
 L167FA:
         LDAB    $0373
 L167FE:
@@ -9581,7 +9581,7 @@ L167FE:
         BCC     L167BC
         BRA     L16808
 L16804:
-        BCLR    >AcCutFlags,Z,#$C0
+        BCLR    >TccMapDropFlags,Z,#$C0
 L16808:
         LDAA    $028D,Z
         BEQ     L1681A
@@ -9637,7 +9637,7 @@ L168A6:
 ; Called from: Reset
 ;---------------------------------------------------------------------------------------------------
 TccMonitor:
-        BRCLR   >Options0321,#$20,L16A3E                 ; bit 5: transmission-related variant (GearStateUpdate, TccMonitor, SpeedCtlShift, IdleRpmTarget, AcCutControl, CcdTransmit and others)
+        BRCLR   >Options0321,#$20,L16A3E                 ; bit 5: transmission-related variant (GearStateUpdate, TccMonitor, SpeedCtlShift, IdleRpmTarget, TccLockupControl, CcdTransmit and others)
         LDAA    >ThrottleAboveClosed,Z
         CLRB
         TDE
@@ -9672,7 +9672,7 @@ TccMonitor:
         BRSET   >VacLeakFlags,Z,#$08,L16A36              ; bit 3: VSS pulse calculation hit a zero step (VssPulseCalc)
         BRSET   >FuelLevelFlags2,Z,#$02,L16A36           ; bit 1: bus fuel level counted (FuelLevelProcess)
         BRSET   >ControlFlags943,Z,#$20,L169EE
-        BRCLR   >AcCutFlags,Z,#$20,L1696A
+        BRCLR   >TccMapDropFlags,Z,#$20,L1696A
         CLRB
         LDAA    >RpmSpeedRatio,Z
         CPD     >RpmSpeedRatioFiltered,Z
@@ -9683,7 +9683,7 @@ L16956:
         STD     >TccMonTimer,Z
         LDD     $0294,Z
         STD     >Tcc674,Z
-        BCLR    >AcCutFlags,Z,#$20
+        BCLR    >TccMapDropFlags,Z,#$20
 L1696A:
         LDAA    >RpmSpeedRatioFiltered,Z
         CMPA    >TccRatioMax
@@ -9709,7 +9709,7 @@ L169A6:
         LDAB    >TccTestTimer,Z
         CMPB    >TccTestDelay
         BCS     L169E0
-        BCLR    >AcCutFlags,Z,#$10
+        BCLR    >TccMapDropFlags,Z,#$10
         INC     >TccFailCount,Z
         LDAA    >TccFailCount,Z
         CMPA    $2985
@@ -9718,7 +9718,7 @@ L169A6:
         JSR     ReportFault
         BRA     L169DA
 L169D2:
-        BSET    >AcCutFlags,Z,#$10
+        BSET    >TccMapDropFlags,Z,#$10
         CLR     >TccFailCount,Z
 L169DA:
         CLR     >TccStableTimer,Z
@@ -9730,9 +9730,9 @@ L169E0:
         STAA    >TccTestTimer,Z
         BRA     L16A3E
 L169EE:
-        BRSET   >AcCutFlags,Z,#$20,L169FC
+        BRSET   >TccMapDropFlags,Z,#$20,L169FC
         CLR     >TccStableTimer,Z
-        BSET    >AcCutFlags,Z,#$20
+        BSET    >TccMapDropFlags,Z,#$20
 L169FC:
         LDAA    >VehicleSpeed,Z
         CMPA    $297E
@@ -18407,7 +18407,7 @@ L1C720:
         CMPA    >AcSparkSpeedMin
         BCS     L1C740
         BRSET   >Options0325,#$20,L1C75C                 ; bit 5: manual transmission: the gear state, park/neutral and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, IdleRpmTarget and others); set in 04887051
-        BRSET   >Options0321,#$20,L1C73A                 ; bit 5: transmission-related variant (GearStateUpdate, TccMonitor, SpeedCtlShift, IdleRpmTarget, AcCutControl, CcdTransmit and others)
+        BRSET   >Options0321,#$20,L1C73A                 ; bit 5: transmission-related variant (GearStateUpdate, TccMonitor, SpeedCtlShift, IdleRpmTarget, TccLockupControl, CcdTransmit and others)
         BRSET   >BusFlags9CE,Z,#$80,L1C75C
         BRA     L1C740
 L1C73A:

@@ -159,7 +159,7 @@ address (`FlexLearnLimitPurgeTrim`), and readings that rest only on how the code
 | EGR | 8 | `Egr` |
 | Closed loop | 7 | `O2` |
 | Cooling fan | 6 | `Fan` |
-| A/C | 4 | `AcThrottle` |
+| Transmission | 4 | `TccHoldThrottle`, `TccApplyThrottle` (torque converter lock-up) |
 | Other | 4 | `FieldRampFactor`, `RpmFilterAboveIdle`, `EventTimingLimit`, ... |
 | Startup | 3 | `ResetCoolant` |
 

@@ -186,12 +186,12 @@ EquipmentFlags   equ $0056        ; $F8056
 ;                 bit 7: A/C fitted (EquipmentDetect)
 ;                 bit 6: speed control fitted (EquipmentDetect, EquipmentProbe)
 ;                 bit 5: automatic transmission: set at reset with Options0324 bit 1, or by CcdReceive when the transmission module is seen on the bus
-;                 bit 4: A/C requested (AcRequestUpdate)
+;                 bit 4: PCM torque converter lock-up control on (TccEnableUpdate): 3-speed automatic without a transmission module; cleared with a manual or with bit 5
 ;                 bit 3: copy of Options0335 bit 1 (leak detection pump fitted) at reset
 ;                 bit 2: power steering pressure switch fitted (EquipmentDetect, PspPresentCounter)
 ;                 bit 1: copy of Options032C bit 0 at reset
 ;                 bit 0: copy of Options0329 bit 2 (catalyst temperature sensor) at reset
-Ac058            equ $0057        ; $F8057
+TransmissionType equ $0057        ; $F8057
 CalTypeCopy      equ $0058        ; $F8058
 IacStepper054    equ $0059        ; $F8059
 PurgeCellTrim1   equ $0071        ; $F8071
@@ -1312,12 +1312,13 @@ OutputStatusWord equ $0520        ; $F8520
 OutputStatusPrev equ $0522        ; $F8522
 AsdRelay940      equ $0524        ; $F8524
 FanBusFlags      equ $0526        ; $F8526
+;                 bit 7: torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs ($FF) and when a lock-up condition fails, cleared after the apply delay (lock-up applied); sent to the output driver (map 6 bit 0, SciSendByte), read by TccMonitor and AcClutchSpark. In 05293190AC this flag is ControlFlags943 bit 7
 ;                 bit 2: flex idle learning active, reported on the bus (FlexIdleEnable, FlexColdStart)
 ;                 bit 1: charge lamp off: no charge fault and battery not low (ChargeLampRequest)
 ;                 bit 0: fan request on the bus (BusTempFlag, output test)
 ControlFlags943  equ $0527        ; $F8527
-;                 bit 7: A/C cut active (AcCutControl timer running)
-;                 bit 6: set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire)
+;                 bit 7: speed control servo output, probably the vacuum solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off (at reset and with speed control off), cleared while the servo command is positive; not the torque converter lock-up, which is FanBusFlags bit 7 in family C
+;                 bit 6: speed control servo output, probably the vent solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off with speed control off, cleared while engaged (servo command zero or positive)
 ;                 bit 4: ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it
 ;                 bit 3: fuel pump relay on, probably (set and cleared with bit 4)
 ;                 bit 2: output toggled by EgrOutputTest, not read
@@ -1449,11 +1450,11 @@ KnockSampleDB0   equ $05A9        ; $F85A9
 KnockSampleDB1   equ $05AA        ; $F85AA
 KnockLearnCellIndex equ $05AB        ; $F85AB
 KnockCylRetardMax equ $05AC        ; $F85AC
-AcCutFlags       equ $05AD        ; $F85AD
-AcCutTimer       equ $05AE        ; $F85AE
-AcCutMapRef      equ $05AF        ; $F85AF
+TccMapDropFlags  equ $05AD        ; $F85AD
+TccApplyTimer    equ $05AE        ; $F85AE
+TccMapRef        equ $05AF        ; $F85AF
 BrakeOnTime      equ $05B0        ; $F85B0
-AcB56            equ $05B1        ; $F85B1
+TccEnableCount   equ $05B1        ; $F85B1
 AcPressureFlags  equ $05B2        ; $F85B2
 ;                 bit 7: A/C cut state (AcCutLogic): WOT or coolant cut
 ;                 bit 6: A/C cut state (AcCutLogic), cleared with bit 7

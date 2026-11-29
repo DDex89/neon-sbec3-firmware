@@ -4,7 +4,7 @@
   "7": "A/C fitted (EquipmentDetect)",
   "6": "speed control fitted (EquipmentDetect, EquipmentProbe)",
   "5": "automatic transmission: set at reset with Options0324 bit 1, or by CcdReceive when the transmission module is seen on the bus",
-  "4": "A/C requested (AcRequestUpdate)",
+  "4": "PCM torque converter lock-up control on (TccEnableUpdate): 3-speed automatic without a transmission module; cleared with a manual or with bit 5",
   "3": "copy of Options0335 bit 1 (leak detection pump fitted) at reset",
   "2": "power steering pressure switch fitted (EquipmentDetect, PspPresentCounter)",
   "1": "copy of Options032C bit 0 at reset",
@@ -71,7 +71,7 @@
  "Options032C": {
   "7": "EVAP purge solenoid fitted",
   "6": "PWM output C18 fitted (PwmC18Main, PwmC18CircuitCheck)",
-  "5": "A/C request variant (AcRequestUpdate)",
+  "5": "force PCM torque converter lock-up control on (TccEnableUpdate)",
   "4": "output driver variant (QspiOutputStatus, Isr_PIT)",
   "2": "starter cut / park-neutral variant (StarterCut, PnSwitchMonitor)",
   "1": "ignition output variant (Isr_GPT_IC1, OutputTestOcFire)",
@@ -194,5 +194,19 @@
   "5": "Meaning unverified for family C.",
   "6": "Meaning unverified for family C.",
   "7": "Meaning unverified for family C."
+ },
+ "FanBusFlags": {
+  "7": "torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs ($FF) and when a lock-up condition fails, cleared after the apply delay (lock-up applied); sent to the output driver (map 6 bit 0, SciSendByte), read by TccMonitor and AcClutchSpark. In 05293190AC this flag is ControlFlags943 bit 7",
+  "2": "flex idle learning active, reported on the bus (FlexIdleEnable, FlexColdStart)",
+  "1": "charge lamp off: no charge fault and battery not low (ChargeLampRequest)",
+  "0": "fan request on the bus (BusTempFlag, output test)"
+ },
+ "ControlFlags943": {
+  "7": "speed control servo output, probably the vacuum solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off (at reset and with speed control off), cleared while the servo command is positive; not the torque converter lock-up, which is FanBusFlags bit 7 in family C",
+  "6": "speed control servo output, probably the vent solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off with speed control off, cleared while engaged (servo command zero or positive)",
+  "4": "ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it",
+  "3": "fuel pump relay on, probably (set and cleared with bit 4)",
+  "2": "output toggled by EgrOutputTest, not read",
+  "0": "A/C clutch relay on (AcCutLogic); the idle code reads it"
  }
 }

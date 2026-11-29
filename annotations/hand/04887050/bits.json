@@ -23,7 +23,7 @@
   "1": "fan relay variant (FanControl, ActuatorTestMain)",
   "3": "fan control variant (FanMain, AcCutLogic)",
   "4": "output driver variant (QspiOutputStatus, Isr_PIT)",
-  "5": "transmission-related variant (GearStateUpdate, TccMonitor, SpeedCtlShift, IdleRpmTarget, AcCutControl, CcdTransmit and others)",
+  "5": "transmission-related variant (GearStateUpdate, TccMonitor, SpeedCtlShift, IdleRpmTarget, TccLockupControl, CcdTransmit and others)",
   "7": "fan output control on (FanOutputControl)"
  },
  "Options0323": {

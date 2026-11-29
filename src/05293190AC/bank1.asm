@@ -16093,6 +16093,10 @@ L1D8EA:
 ;---------------------------------------------------------------------------------------------------
 ; AcClutchSpark ($1D8F0)
 ; Called from: CalcSpark
+;
+; A/C clutch spark correction (the real A/C). Runs only with the drivetrain coupled: a manual, a
+; transmission module with BusFlags9CE bit 7 set (lock-up on the bus, probably), or the PCM lock-up
+; applied (ControlFlags943 bit 7 clear).
 ;---------------------------------------------------------------------------------------------------
 AcClutchSpark:
         BRCLR   >Options033A,#$10,L1D92E                 ; bit 4: A/C spark on (AcSparkOn, AcClutchSpark)
@@ -16108,7 +16112,7 @@ L1D908:
         BRSET   >BusFlags9CE,Z,#$80,L1D94A
         BRA     L1D928
 L1D922:
-        BRCLR   >ControlFlags943,Z,#$80,L1D94A           ; bit 7: A/C cut active (AcCutControl timer running)
+        BRCLR   >ControlFlags943,Z,#$80,L1D94A           ; bit 7: torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs and when a lock-up condition fails, cleared after the apply delay (lock-up applied); read by TccMonitor and AcClutchSpark
 L1D928:
         BCLR    >IacAcFlags,Z,#$01                       ; bit 0: A/C clutch spark rate step (AcClutchSpark, read by AcSparkRate)
         BRA     L1D94E

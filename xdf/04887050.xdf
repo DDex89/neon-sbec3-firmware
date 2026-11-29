@@ -9,7 +9,7 @@
   <REGION type="0xFFFFFFFF" startaddress="0x0" size="0x20000" regionflags="0x0" name="Binary" desc="SBEC3 flash image" />
   <CATEGORY index="0x0" name="Sensors" />
   <CATEGORY index="0x1" name="Unidentified" />
-  <CATEGORY index="0x2" name="Unidentified: AcCutControl" />
+  <CATEGORY index="0x2" name="Unidentified: TccLockupControl" />
   <CATEGORY index="0x3" name="Unidentified: BatteryTempInputs" />
   <CATEGORY index="0x4" name="Unidentified: EgrFlowMonitor" />
   <CATEGORY index="0x5" name="Startup" />
@@ -12531,7 +12531,7 @@
  </XDFFLAG>
  <XDFFLAG uniqueid="0x528" flags="0x0">
   <title>Options0321 bit $20 transmission-related variant</title>
-  <description>transmission-related variant (GearStateUpdate, TccMonitor, SpeedCtlShift, IdleRpmTarget, AcCutControl, CcdTransmit and others) Stock ROM option $0321 mask $20.</description>
+  <description>transmission-related variant (GearStateUpdate, TccMonitor, SpeedCtlShift, IdleRpmTarget, TccLockupControl, CcdTransmit and others) Stock ROM option $0321 mask $20.</description>
   <CATEGORYMEM index="0" category="45" />
   <EMBEDDEDDATA mmedaddress="0x321" mmedelementsizebits="8" />
   <mask>0x20</mask>

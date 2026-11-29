@@ -24,6 +24,7 @@
   <CATEGORY index="0xE" name="Diagnostics" />
   <CATEGORY index="0xF" name="Faults" />
   <CATEGORY index="0x10" name="Options" />
+  <CATEGORY index="0x11" name="Transmission" />
  </XDFHEADER>
  <XDFTABLE uniqueid="0x101" flags="0x0">
   <title>IacCoolantAdder</title>
@@ -613,9 +614,9 @@
   </XDFAXIS>
  </XDFTABLE>
  <XDFTABLE uniqueid="0x111" flags="0x0">
-  <title>AcThrottleUpper</title>
-  <description>A/C throttle logic (AcCutControl), ControlFlags943 bit 7 clear: throttle at or above this value against vehicle speed sets bit 7 $04F7, 2D; inputs: VehicleSpeed</description>
-  <CATEGORYMEM index="0" category="8" />
+  <title>TccHoldThrottleMax</title>
+  <description>Torque converter lock-up (TccLockupControl), lock-up applied: throttle at or above this value against vehicle speed releases it $04F7, 2D; inputs: VehicleSpeed</description>
+  <CATEGORYMEM index="0" category="18" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -649,9 +650,9 @@
   </XDFAXIS>
  </XDFTABLE>
  <XDFTABLE uniqueid="0x112" flags="0x0">
-  <title>AcThrottleLower</title>
-  <description>As AcThrottleUpper: throttle below this value sets bit 7 too $0503, 2D; inputs: VehicleSpeed</description>
-  <CATEGORYMEM index="0" category="8" />
+  <title>TccHoldThrottleMin</title>
+  <description>As TccHoldThrottleMax: throttle below this value releases it too $0503, 2D; inputs: VehicleSpeed</description>
+  <CATEGORYMEM index="0" category="18" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -685,9 +686,9 @@
   </XDFAXIS>
  </XDFTABLE>
  <XDFTABLE uniqueid="0x113" flags="0x0">
-  <title>AcThrottleUpperSet</title>
-  <description>ControlFlags943 bit 7 set: throttle at or above this value against vehicle speed keeps bit 7 $050F, 2D; inputs: VehicleSpeed</description>
-  <CATEGORYMEM index="0" category="8" />
+  <title>TccApplyThrottleMax</title>
+  <description>Lock-up released: throttle at or above this value against vehicle speed keeps it released $050F, 2D; inputs: VehicleSpeed</description>
+  <CATEGORYMEM index="0" category="18" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -721,9 +722,9 @@
   </XDFAXIS>
  </XDFTABLE>
  <XDFTABLE uniqueid="0x114" flags="0x0">
-  <title>AcThrottleLowerSet</title>
-  <description>ControlFlags943 bit 7 set: throttle below this value keeps bit 7; otherwise bit 7 clears after the delay $04EE/$04EF (AcCutTimer) $051B, 2D; inputs: VehicleSpeed</description>
-  <CATEGORYMEM index="0" category="8" />
+  <title>TccApplyThrottleMin</title>
+  <description>Lock-up released: throttle below this value keeps it released; between this and TccApplyThrottleMax the lock-up is applied after the delay TccApplyDelay or TccApplyDelayLow (TccApplyTimer) $051B, 2D; inputs: VehicleSpeed</description>
+  <CATEGORYMEM index="0" category="18" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -18538,7 +18539,7 @@
  </XDFFLAG>
  <XDFFLAG uniqueid="0x30A" flags="0x0">
   <title>Options0333 bit $20</title>
-  <description>A/C request variant (AcRequestUpdate). Option byte (global configuration); bits used are listed with their names where known $0333 mask $20</description>
+  <description>force PCM torque converter lock-up control on (TccEnableUpdate). Option byte (global configuration); bits used are listed with their names where known $0333 mask $20</description>
   <CATEGORYMEM index="0" category="17" />
   <EMBEDDEDDATA mmedaddress="0x333" mmedelementsizebits="8" />
   <mask>0x20</mask>
@@ -20027,9 +20028,9 @@
   </MATH>
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x3A0" flags="0x0">
-  <title>AcCutCoolantMin</title>
-  <description>A/C cut (AcCutControl): coolant at or above this value for the acceleration A/C cut $04ED</description>
-  <CATEGORYMEM index="0" category="8" />
+  <title>TccCoolantMin</title>
+  <description>Torque converter lock-up (TccLockupControl): coolant at or above this value allows lock-up $04ED</description>
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x4ED" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>deg C</units>
   <decimalpl>0</decimalpl>
@@ -20039,9 +20040,9 @@
   </MATH>
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x3A1" flags="0x0">
-  <title>AcCutDelay</title>
-  <description>A/C throttle logic: delay AcCutTimer at speed $04EE</description>
-  <CATEGORYMEM index="0" category="8" />
+  <title>TccApplyDelay</title>
+  <description>Lock-up: apply delay (TccApplyTimer) at or above speed TccSpeedSplit $04EE</description>
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x4EE" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -20051,9 +20052,9 @@
   </MATH>
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x3A2" flags="0x0">
-  <title>AcCutDelayLow</title>
-  <description>A/C throttle logic: delay AcCutTimer below AcCutSpeed $04EF</description>
-  <CATEGORYMEM index="0" category="8" />
+  <title>TccApplyDelayLow</title>
+  <description>Lock-up: apply delay (TccApplyTimer) below speed TccSpeedSplit $04EF</description>
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x4EF" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -20063,9 +20064,9 @@
   </MATH>
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x3A3" flags="0x0">
-  <title>AcCutMapRise</title>
-  <description>A/C throttle logic: MAP rise (from AcCutMapRef) that sets bit 7 below speed AcCutSpeed $04F0</description>
-  <CATEGORYMEM index="0" category="8" />
+  <title>TccMapRiseMax</title>
+  <description>Lock-up: MAP rise (from TccMapRef) at or above which the lock-up is released, below speed TccSpeedSplit $04F0</description>
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x4F0" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>kPa</units>
   <decimalpl>1</decimalpl>
@@ -20075,9 +20076,9 @@
   </MATH>
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x3A4" flags="0x0">
-  <title>AcCutMapRefMask</title>
-  <description>A/C cut: main loop mask that sets how often the reference MAP (AcCutMapRef) is updated $04F1</description>
-  <CATEGORYMEM index="0" category="8" />
+  <title>TccMapRefMask</title>
+  <description>Lock-up: main loop mask that sets how often the reference MAP (TccMapRef) is updated $04F1</description>
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x4F1" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -20087,9 +20088,9 @@
   </MATH>
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x3A5" flags="0x0">
-  <title>AcCutSpeed</title>
-  <description>A/C throttle logic: vehicle speed threshold $04F2</description>
-  <CATEGORYMEM index="0" category="8" />
+  <title>TccSpeedSplit</title>
+  <description>Lock-up: vehicle speed split (MAP-rise check below it; apply delay TccApplyDelay at or above, TccApplyDelayLow below) $04F2</description>
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x4F2" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -20099,9 +20100,9 @@
   </MATH>
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x3A6" flags="0x0">
-  <title>AcCutThrottle</title>
-  <description>A/C throttle logic: throttle that selects the larger MAP-drop limit $04F3</description>
-  <CATEGORYMEM index="0" category="8" />
+  <title>TccMapDropThrottle</title>
+  <description>Lock-up: throttle at or above which the MAP-drop limit TccMapDropMax applies (TccMapDropMaxLow below) $04F3</description>
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x4F3" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -20111,9 +20112,9 @@
   </MATH>
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x3A7" flags="0x0">
-  <title>AcCutMapDrop</title>
-  <description>A/C throttle logic: MAP drop limit above throttle AcCutThrottle $04F4</description>
-  <CATEGORYMEM index="0" category="8" />
+  <title>TccMapDropMax</title>
+  <description>Lock-up: MAP drop (from TccMapRef) that releases the lock-up, at or above throttle TccMapDropThrottle $04F4</description>
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x4F4" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -20123,9 +20124,9 @@
   </MATH>
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x3A8" flags="0x0">
-  <title>AcCutMapDropLow</title>
-  <description>A/C throttle logic: MAP drop limit below throttle AcCutThrottle $04F5</description>
-  <CATEGORYMEM index="0" category="8" />
+  <title>TccMapDropMaxLow</title>
+  <description>Lock-up: MAP drop (from TccMapRef) that releases the lock-up, below throttle TccMapDropThrottle $04F5</description>
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x4F5" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -20135,9 +20136,9 @@
   </MATH>
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x3A9" flags="0x0">
-  <title>AcCutBrakeTimeMin</title>
-  <description>A/C cut: with the brake switch on, time (BrakeOnTime) above which the cut is allowed $04F6</description>
-  <CATEGORYMEM index="0" category="8" />
+  <title>TccBrakeTimeMin</title>
+  <description>Lock-up: with the brake switch on, lock-up is allowed only while BrakeOnTime is above this value $04F6</description>
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x4F6" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>

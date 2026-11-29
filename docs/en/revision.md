@@ -96,7 +96,7 @@ leaves clear.
 | 05293190AC | PwmC18Main 240, PwmC18CircuitCheck 150, SpeedDampControl 538, EventSparkControl 156, CamSignalCheck 112, WotLeanMonitor 188, CatTempMonitor 178, PciPitTick 170, PciLinkCheck 90, PciStateSet1 16, StarterCut 128, TuneValve2CircuitCheck 90, ChargeDeficitCalc 80, KnockWindowInit 24, KnockWindowUpdate 78, OutputTest3 42, OutputTestB 30, FanTestToggle2 22 |
 | 05007038 | DevPortInit 104, DevPortService 224, DevPortChannel1-8 8 x 180, SpeedDampControl 522, CatTempMonitor 174, CamSignalCheck 68 |
 | 05293148AA | as 05007038, plus LdpMonitor 1,432, PurgeFlowTest 1,212, LdpPurgedCheck 162 |
-| 04887050 | AcCutControl 332, TccMonitor 408, FanOutputControl 388, SurgeSparkControl 316, SpeedCtlRpmJumpCheck 172, WotLeanMonitor 166 |
+| 04887050 | TccLockupControl 332, TccMonitor 408, FanOutputControl 388, SurgeSparkControl 316, SpeedCtlRpmJumpCheck 172, WotLeanMonitor 166 |
 | 04887051 | as 04887050 without SpeedCtlRpmJumpCheck, plus PnSwitchMonitor 124, PnSwitchMonitor2 126, EventSparkControl 156 |
 
 So 05007038 turns on the leak detection pump monitor and the purge flow test that 05293148AA,

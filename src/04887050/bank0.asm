@@ -6556,7 +6556,7 @@ BitCollectMaps:
         dc.b    $03,$04,$04,$02                          ; out bit 1 <- SwitchInputs2 & $04 (speed control switch (set at reset))
         dc.b    $03,$04,$01,$01                          ; out bit 0 <- SwitchInputs2 & $01 (speed control switch)
 ; map 1 ($416E): used by SciSendByte
-        dc.b    $04,$7E,$80,$80                          ; out bit 7 <- ControlFlags943 & $80 (A/C cut active (AcCutControl timer running))
+        dc.b    $04,$7E,$80,$80                          ; out bit 7 <- ControlFlags943 & $80 (torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs and when a lock-up condition fails, cleared after the apply delay (lock-up applied); read by TccMonitor and AcClutchSpark)
         dc.b    $04,$7E,$40,$40                          ; out bit 6 <- ControlFlags943 & $40 (set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire))
         dc.b    $08,$02,$08,$20                          ; out bit 5 <- IoStatus2 & $08 (bit 3)
         dc.b    $04,$7E,$10,$10                          ; out bit 4 <- ControlFlags943 & $10 (ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it)
@@ -17739,7 +17739,7 @@ L0C4E0:
         BSET    >IdleFlags,Z,#$40                        ; bit 6: set and cleared by IdleRpmTarget, read by idle, closed-loop trim and purge test; meaning not settled
 L0C4EC:
         BRSET   >Options0325,#$20,L0C50C                 ; bit 5: manual transmission: the gear state, park/neutral and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, IdleRpmTarget and others); set in 04887051
-        BRSET   >Options0321,#$20,L0C50C                 ; bit 5: transmission-related variant (GearStateUpdate, TccMonitor, SpeedCtlShift, IdleRpmTarget, AcCutControl, CcdTransmit and others)
+        BRSET   >Options0321,#$20,L0C50C                 ; bit 5: transmission-related variant (GearStateUpdate, TccMonitor, SpeedCtlShift, IdleRpmTarget, TccLockupControl, CcdTransmit and others)
         BRCLR   >BusFlags9CE,Z,#$02,L0C50C
         LDD     $1DE2
         CPD     >ScratchE,Z
@@ -18800,7 +18800,7 @@ MainLoop:
         JSR     MisfireEnableMain
         JSR     ObdMonitorMain
         JSR     CalcLoadValue
-        JSR     AcCutControl
+        JSR     TccLockupControl
         JSR     LdpCircuitCheck
         JSR     KnockEnrichment
         JSR     O2NoActivityCold

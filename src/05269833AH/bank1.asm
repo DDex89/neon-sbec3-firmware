@@ -14684,7 +14684,7 @@ L1D8E8:
         BRSET   >BusFlags9CE,Z,#$80,L1D92A
         BRA     L1D908
 L1D902:
-        BRCLR   >ControlFlags943,Z,#$80,L1D92A           ; bit 7: A/C cut active (AcCutControl timer running)
+        BRCLR   >ControlFlags943,Z,#$80,L1D92A           ; bit 7: torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs and when a lock-up condition fails, cleared after the apply delay (lock-up applied); read by TccMonitor and AcClutchSpark
 L1D908:
         BCLR    >IacAcFlags,Z,#$01                       ; bit 0: A/C clutch spark rate step (AcClutchSpark, read by AcSparkRate)
         BRA     L1D92E

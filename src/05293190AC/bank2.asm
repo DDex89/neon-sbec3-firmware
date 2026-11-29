@@ -4500,7 +4500,7 @@ L23528:
 ; Called from: SwitchMonitors
 ;---------------------------------------------------------------------------------------------------
 TccMonitor:
-        BRCLR   >EquipmentFlags,Z,#$10,L236D2            ; bit 4: A/C requested (AcRequestUpdate)
+        BRCLR   >EquipmentFlags,Z,#$10,L236D2            ; bit 4: PCM torque converter lock-up control on (TccEnableUpdate): 3-speed automatic without a transmission module; cleared with a manual or with bit 5
         BRSET   >Tcc65C,Z,#$80,L236D2
         LDAA    >ThrottleAboveClosed,Z
         CLRB
@@ -4533,8 +4533,8 @@ L235A2:
         LDAA    >VehicleSpeed,Z
         CMPA    >TccMonSpeedMax
         LBHI    L236CA
-        BRSET   >ControlFlags943,Z,#$80,L2368C           ; bit 7: A/C cut active (AcCutControl timer running)
-        BRCLR   >AcCutFlags,Z,#$20,L235DE
+        BRSET   >ControlFlags943,Z,#$80,L2368C           ; bit 7: torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs and when a lock-up condition fails, cleared after the apply delay (lock-up applied); read by TccMonitor and AcClutchSpark
+        BRCLR   >TccMapDropFlags,Z,#$20,L235DE
         CLRB
         LDAA    >RpmSpeedRatio,Z
         CPD     >RpmSpeedRatioFiltered,Z
@@ -4545,7 +4545,7 @@ L235CA:
         STD     >TccMonTimer,Z
         LDD     >TccThrottleAvg,Z
         STD     >Tcc674,Z
-        BCLR    >AcCutFlags,Z,#$20
+        BCLR    >TccMapDropFlags,Z,#$20
 L235DE:
         LDAA    >RpmSpeedRatioFiltered,Z
         CMPA    >TccRatioMax
@@ -4605,9 +4605,9 @@ L2367E:
         STAA    >TccTestTimer,Z
         BRA     L236D2
 L2368C:
-        BRSET   >AcCutFlags,Z,#$20,L2369A
+        BRSET   >TccMapDropFlags,Z,#$20,L2369A
         CLR     >TccStableTimer,Z
-        BSET    >AcCutFlags,Z,#$20
+        BSET    >TccMapDropFlags,Z,#$20
 L2369A:
         LDAA    >TccStableTimer,Z
         INCA
@@ -16217,58 +16217,79 @@ L2DD72:
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; AcControl ($2F000)
+; TccControl ($2F000)
 ; Called from: MainLoop
+;
+; Torque converter lock-up of a PCM-controlled 3-speed automatic. Calls TccEnableUpdate, then
+; TccLockupControl while EquipmentFlags bit 4 is set. Named as A/C routines (AcControl,
+; AcRequestUpdate, AcCutControl) before 2026-11-29: the gating by transmission type, the in-gear and
+; brake conditions and the calibration values match the FCC 31TH lock-up routine ControlPTU_MM.
 ;---------------------------------------------------------------------------------------------------
-AcControl:
-        JSR     AcRequestUpdate
-        BRCLR   >EquipmentFlags,Z,#$10,L2F00E            ; bit 4: A/C requested (AcRequestUpdate)
-        JSR     AcCutControl
+TccControl:
+        JSR     TccEnableUpdate
+        BRCLR   >EquipmentFlags,Z,#$10,L2F00E            ; bit 4: PCM torque converter lock-up control on (TccEnableUpdate): 3-speed automatic without a transmission module; cleared with a manual or with bit 5
+        JSR     TccLockupControl
 L2F00E:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; AcRequestUpdate ($2F010)
-; Called from: AcControl
+; TccEnableUpdate ($2F010)
+; Called from: TccControl
+;
+; Clears EquipmentFlags bit 4 (PCM lock-up control) with a manual (Options032E bit 6) or with
+; EquipmentFlags bit 5 (transmission module on the bus). Otherwise sets it, and TransmissionType = 3,
+; with Options0333 bit 5, or once the engine turns and TccEnableCount reaches 3: the count steps
+; every 256 passes while BusMsgBEFlags bit 6 is set or bit 4 is clear, and is cleared otherwise. The
+; bit stays set once set.
 ;---------------------------------------------------------------------------------------------------
-AcRequestUpdate:
+TccEnableUpdate:
         BRSET   >EquipmentFlags,Z,#$20,L2F064            ; bit 5: automatic transmission: calibration bit $032E.5, or the transmission module seen on the bus
         BRSET   >Options032E,#$40,L2F064                 ; bit 6: manual transmission: GearStateUpdate and the park/neutral monitor are skipped
-        BRSET   >Options0333,#$20,L2F05A                 ; bit 5: A/C request variant (AcRequestUpdate)
-        BRSET   >EquipmentFlags,Z,#$10,L2F068            ; bit 4: A/C requested (AcRequestUpdate)
+        BRSET   >Options0333,#$20,L2F05A                 ; bit 5: force PCM torque converter lock-up control on (TccEnableUpdate)
+        BRSET   >EquipmentFlags,Z,#$10,L2F068            ; bit 4: PCM torque converter lock-up control on (TccEnableUpdate): 3-speed automatic without a transmission module; cleared with a manual or with bit 5
         BRCLR   >EngineStateFlags,Z,#$80,L2F052          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
         BRSET   >BusMsgBEFlags,Z,#$40,L2F03A
         BRSET   >BusMsgBEFlags,Z,#$10,L2F052
 L2F03A:
         LDAB    >MainLoopCounter,Z
         BNE     L2F068
-        LDAA    >AcB56,Z
+        LDAA    >TccEnableCount,Z
         INCA
         BEQ     L2F04C
-        STAA    >AcB56,Z
+        STAA    >TccEnableCount,Z
 L2F04C:
         CMPA    #$03
         BCS     L2F068
         BRA     L2F05A
 L2F052:
         CLRA
-        STAA    >AcB56,Z
+        STAA    >TccEnableCount,Z
         BRA     L2F068
 L2F05A:
-        BSET    <EquipmentFlags,Z,#$10                   ; bit 4: A/C requested (AcRequestUpdate)
+        BSET    <EquipmentFlags,Z,#$10                   ; bit 4: PCM torque converter lock-up control on (TccEnableUpdate): 3-speed automatic without a transmission module; cleared with a manual or with bit 5
         LDAA    #$03
-        STAA    <Ac058,Z
+        STAA    <TransmissionType,Z
         BRA     L2F068
 L2F064:
-        BCLR    <EquipmentFlags,Z,#$10                   ; bit 4: A/C requested (AcRequestUpdate)
+        BCLR    <EquipmentFlags,Z,#$10                   ; bit 4: PCM torque converter lock-up control on (TccEnableUpdate): 3-speed automatic without a transmission module; cleared with a manual or with bit 5
 L2F068:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; AcCutControl ($2F06A)
-; Called from: AcControl
+; TccLockupControl ($2F06A)
+; Called from: TccControl
+;
+; Lock-up flag ControlFlags943 bit 7: set = lock-up off, clear = applied. Set at once with the
+; throttle closed, out of gear (DriveFlags bit 5), coolant below TccCoolantMin, the brake on while
+; BrakeOnTime is not above TccBrakeTimeMin, a throttle or MAP sensor fault or some stored faults, a
+; MAP rise from TccMapRef of TccMapRiseMax or more below speed TccSpeedSplit, or a MAP drop of
+; TccMapDropMax (TccMapDropMaxLow below throttle TccMapDropThrottle). While applied, the throttle must
+; stay below TccHoldThrottleMax and not below TccHoldThrottleMin against vehicle speed. While off, the
+; throttle must be inside TccApplyThrottleMin to TccApplyThrottleMax for TccApplyDelay (TccApplyDelayLow
+; below TccSpeedSplit) before the flag clears. Actuator test steps $0F and $14 toggle the flag with
+; MainLoopCounter bit 7. TccMapRef takes MAP at the rate set by TccMapRefMask.
 ;---------------------------------------------------------------------------------------------------
-AcCutControl:
+TccLockupControl:
         LDAA    >ActuatorTest,Z
         CMPA    #$0F
         BEQ     L2F076
@@ -16281,11 +16302,11 @@ L2F080:
         BRCLR   >ThrottleState,Z,#$80,L2F196             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         BRCLR   >DriveFlags,Z,#$20,L2F196                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         LDAA    >CoolantTemp,Z
-        CMPA    >AcCutCoolantMin
+        CMPA    >TccCoolantMin
         LBCS    L2F196
         BRCLR   >SwitchInputs,Z,#$01,L2F0AA              ; bit 0: brake switch (BrakeSwitchMonitor, idle, speed damping, purge test)
         LDAA    >BrakeOnTime,Z
-        CMPA    >AcCutBrakeTimeMin
+        CMPA    >TccBrakeTimeMin
         LBLS    L2F196
 L2F0AA:
         BRSET   >SensorFaultFlags,Z,#$10,L2F196          ; bit 4: throttle sensor fault (ProcessThrottle, P0121 and the circuit codes)
@@ -16294,85 +16315,85 @@ L2F0AA:
         BRSET   >FaultSet0F,Z,#$04,L2F196                ; bit 2: P1899
         BRSET   >FaultSet00,Z,#$10,L2F196                ; bit 4: P0743
         LDAA    >Map,Z
-        SUBA    >AcCutMapRef,Z
+        SUBA    >TccMapRef,Z
         BCS     L2F0EA
-        BCLR    >AcCutFlags,Z,#$C0
+        BCLR    >TccMapDropFlags,Z,#$C0
         LDAB    >VehicleSpeed,Z
-        CMPB    >AcCutSpeed
+        CMPB    >TccSpeedSplit
         BCC     L2F118
-        CMPA    >AcCutMapRise
+        CMPA    >TccMapRiseMax
         BCS     L2F118
         LBRA    L2F196
 L2F0EA:
         NEGA
-        BRSET   >AcCutFlags,Z,#$80,L2F106
-        BRSET   >AcCutFlags,Z,#$40,L2F110
+        BRSET   >TccMapDropFlags,Z,#$80,L2F106
+        BRSET   >TccMapDropFlags,Z,#$40,L2F110
         LDAB    >ThrottleAboveClosed,Z
-        CMPB    >AcCutThrottle
+        CMPB    >TccMapDropThrottle
         BCS     L2F10C
-        BSET    >AcCutFlags,Z,#$80
+        BSET    >TccMapDropFlags,Z,#$80
 L2F106:
-        LDAB    >AcCutMapDrop
+        LDAB    >TccMapDropMax
         BRA     L2F114
 L2F10C:
-        BSET    >AcCutFlags,Z,#$40
+        BSET    >TccMapDropFlags,Z,#$40
 L2F110:
-        LDAB    >AcCutMapDropLow
+        LDAB    >TccMapDropMaxLow
 L2F114:
         CBA
         BCC     L2F196
 L2F118:
-        BRSET   >ControlFlags943,Z,#$80,L2F144           ; bit 7: A/C cut active (AcCutControl timer running)
-        LDX     #AcThrottleUpper
+        BRSET   >ControlFlags943,Z,#$80,L2F144           ; bit 7: torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs and when a lock-up condition fails, cleared after the apply delay (lock-up applied); read by TccMonitor and AcClutchSpark
+        LDX     #TccHoldThrottleMax
         LDAA    >VehicleSpeed,Z
         JSR     Lookup2D
         CMPA    >ThrottleAboveClosed,Z
         BLS     L2F196
-        LDX     #AcThrottleLower
+        LDX     #TccHoldThrottleMin
         LDAA    >VehicleSpeed,Z
         JSR     Lookup2D
         CMPA    >ThrottleAboveClosed,Z
         BHI     L2F196
         BRA     L2F1A2
 L2F144:
-        LDX     #AcThrottleUpperSet
+        LDX     #TccApplyThrottleMax
         LDAA    >VehicleSpeed,Z
         JSR     Lookup2D
         CMPA    >ThrottleAboveClosed,Z
         BLS     L2F196
-        LDX     #AcThrottleLowerSet
+        LDX     #TccApplyThrottleMin
         LDAA    >VehicleSpeed,Z
         JSR     Lookup2D
         CMPA    >ThrottleAboveClosed,Z
         BHI     L2F196
-        LDAA    >AcCutTimer,Z
+        LDAA    >TccApplyTimer,Z
         BEQ     L2F178
         DECA
-        STAA    >AcCutTimer,Z
+        STAA    >TccApplyTimer,Z
         BEQ     L2F190
         BRA     L2F1A2
 L2F178:
-        LDAB    >AcCutDelay
+        LDAB    >TccApplyDelay
         LDAA    >VehicleSpeed,Z
-        CMPA    >AcCutSpeed
+        CMPA    >TccSpeedSplit
         BCC     L2F18A
-        LDAB    >AcCutDelayLow
+        LDAB    >TccApplyDelayLow
 L2F18A:
-        STAB    >AcCutTimer,Z
+        STAB    >TccApplyTimer,Z
         BNE     L2F1A2
 L2F190:
-        BCLR    >ControlFlags943,Z,#$80                  ; bit 7: A/C cut active (AcCutControl timer running)
+        BCLR    >ControlFlags943,Z,#$80                  ; bit 7: torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs and when a lock-up condition fails, cleared after the apply delay (lock-up applied); read by TccMonitor and AcClutchSpark
         BRA     L2F1A2
 L2F196:
-        BSET    >ControlFlags943,Z,#$80                  ; bit 7: A/C cut active (AcCutControl timer running)
-        BCLR    >AcCutFlags,Z,#$C0
-        CLR     >AcCutTimer,Z
+        BSET    >ControlFlags943,Z,#$80                  ; bit 7: torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs and when a lock-up condition fails, cleared after the apply delay (lock-up applied); read by TccMonitor and AcClutchSpark
+        BCLR    >TccMapDropFlags,Z,#$C0
+        CLR     >TccApplyTimer,Z
 L2F1A2:
         LDAA    >MainLoopCounter,Z
-        ANDA    >AcCutMapRefMask
+        ANDA    >TccMapRefMask
         BNE     L2F1B4
         LDAA    >Map,Z
-        STAA    >AcCutMapRef,Z
+        STAA    >TccMapRef,Z
 L2F1B4:
         RTS
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF

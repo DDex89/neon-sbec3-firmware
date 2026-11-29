@@ -6573,7 +6573,7 @@ BitCollectMaps:
         dc.b    $00,$00,$00,$02                          ; unused
         dc.b    $00,$00,$00,$01                          ; unused
 ; map 2 ($418E): used by SciSendByte
-        dc.b    $04,$98,$80,$80                          ; out bit 7 <- ControlFlags943 & $80 (A/C cut active (AcCutControl timer running))
+        dc.b    $04,$98,$80,$80                          ; out bit 7 <- ControlFlags943 & $80 (torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs and when a lock-up condition fails, cleared after the apply delay (lock-up applied); read by TccMonitor and AcClutchSpark)
         dc.b    $04,$98,$40,$40                          ; out bit 6 <- ControlFlags943 & $40 (set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire))
         dc.b    $08,$02,$08,$20                          ; out bit 5 <- IoStatus2 & $08 (bit 3)
         dc.b    $04,$98,$10,$10                          ; out bit 4 <- ControlFlags943 & $10 (ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it)

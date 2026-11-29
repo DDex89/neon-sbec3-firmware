@@ -98,33 +98,33 @@
    "auto": false
   },
   "0471": {
-   "name": "AcThrottleUpper",
-   "category": "A/C",
-   "desc": "A/C throttle logic (AcCutControl), ControlFlags943 bit 7 clear: throttle at or above this value against vehicle speed sets bit 7",
+   "name": "TccHoldThrottleMax",
+   "category": "Transmission",
+   "desc": "Torque converter lock-up (TccLockupControl), lock-up applied: throttle at or above this value against vehicle speed releases it",
    "x": "raw",
    "y": "raw",
    "auto": false
   },
   "047D": {
-   "name": "AcThrottleLower",
-   "category": "A/C",
-   "desc": "As AcThrottleUpper: throttle below this value sets bit 7 too",
+   "name": "TccHoldThrottleMin",
+   "category": "Transmission",
+   "desc": "As TccHoldThrottleMax: throttle below this value releases it too",
    "x": "raw",
    "y": "raw",
    "auto": false
   },
   "0489": {
-   "name": "AcThrottleUpperSet",
-   "category": "A/C",
-   "desc": "ControlFlags943 bit 7 set: throttle at or above this value against vehicle speed keeps bit 7",
+   "name": "TccApplyThrottleMax",
+   "category": "Transmission",
+   "desc": "Lock-up released: throttle at or above this value against vehicle speed keeps it released",
    "x": "raw",
    "y": "raw",
    "auto": false
   },
   "0495": {
-   "name": "AcThrottleLowerSet",
-   "category": "A/C",
-   "desc": "ControlFlags943 bit 7 set: throttle below this value keeps bit 7; otherwise bit 7 clears after the delay $04EE/$04EF (AcCutTimer)",
+   "name": "TccApplyThrottleMin",
+   "category": "Transmission",
+   "desc": "Lock-up released: throttle below this value keeps it released; between this and TccApplyThrottleMax the lock-up is applied after the delay TccApplyDelay or TccApplyDelayLow (TccApplyTimer)",
    "x": "raw",
    "y": "raw",
    "auto": false
@@ -3958,65 +3958,65 @@
    "size": 1
   },
   "0467": {
-   "name": "AcCutCoolantMin",
-   "desc": "A/C cut (AcCutControl): coolant at or above this value for the acceleration A/C cut",
+   "name": "TccCoolantMin",
+   "desc": "Torque converter lock-up (TccLockupControl): coolant at or above this value allows lock-up",
    "unit": "tempc",
-   "category": "A/C",
+   "category": "Transmission",
    "size": 1
   },
   "0468": {
-   "name": "AcCutDelay",
-   "desc": "A/C throttle logic: delay AcCutTimer at speed",
+   "name": "TccApplyDelay",
+   "desc": "Lock-up: apply delay (TccApplyTimer) at or above speed TccSpeedSplit",
    "size": 1,
-   "category": "A/C"
+   "category": "Transmission"
   },
   "0469": {
-   "name": "AcCutDelayLow",
-   "desc": "A/C throttle logic: delay AcCutTimer below AcCutSpeed",
+   "name": "TccApplyDelayLow",
+   "desc": "Lock-up: apply delay (TccApplyTimer) below speed TccSpeedSplit",
    "size": 1,
-   "category": "A/C"
+   "category": "Transmission"
   },
   "046A": {
-   "name": "AcCutMapRise",
-   "desc": "A/C throttle logic: MAP rise (from AcCutMapRef) that sets bit 7 below speed AcCutSpeed",
+   "name": "TccMapRiseMax",
+   "desc": "Lock-up: MAP rise (from TccMapRef) at or above which the lock-up is released, below speed TccSpeedSplit",
    "unit": "kpa",
    "size": 1,
-   "category": "A/C"
+   "category": "Transmission"
   },
   "046B": {
-   "name": "AcCutMapRefMask",
-   "desc": "A/C cut: main loop mask that sets how often the reference MAP (AcCutMapRef) is updated",
-   "category": "A/C",
+   "name": "TccMapRefMask",
+   "desc": "Lock-up: main loop mask that sets how often the reference MAP (TccMapRef) is updated",
+   "category": "Transmission",
    "size": 1
   },
   "046C": {
-   "name": "AcCutSpeed",
-   "desc": "A/C throttle logic: vehicle speed threshold",
+   "name": "TccSpeedSplit",
+   "desc": "Lock-up: vehicle speed split (MAP-rise check below it; apply delay TccApplyDelay at or above, TccApplyDelayLow below)",
    "size": 1,
-   "category": "A/C"
+   "category": "Transmission"
   },
   "046D": {
-   "name": "AcCutThrottle",
-   "desc": "A/C throttle logic: throttle that selects the larger MAP-drop limit",
+   "name": "TccMapDropThrottle",
+   "desc": "Lock-up: throttle at or above which the MAP-drop limit TccMapDropMax applies (TccMapDropMaxLow below)",
    "size": 1,
-   "category": "A/C"
+   "category": "Transmission"
   },
   "046E": {
-   "name": "AcCutMapDrop",
-   "desc": "A/C throttle logic: MAP drop limit above throttle AcCutThrottle",
+   "name": "TccMapDropMax",
+   "desc": "Lock-up: MAP drop (from TccMapRef) that releases the lock-up, at or above throttle TccMapDropThrottle",
    "size": 1,
-   "category": "A/C"
+   "category": "Transmission"
   },
   "046F": {
-   "name": "AcCutMapDropLow",
-   "desc": "A/C throttle logic: MAP drop limit below throttle AcCutThrottle",
+   "name": "TccMapDropMaxLow",
+   "desc": "Lock-up: MAP drop (from TccMapRef) that releases the lock-up, below throttle TccMapDropThrottle",
    "size": 1,
-   "category": "A/C"
+   "category": "Transmission"
   },
   "0470": {
-   "name": "AcCutBrakeTimeMin",
-   "desc": "A/C cut: with the brake switch on, time (BrakeOnTime) above which the cut is allowed",
-   "category": "A/C",
+   "name": "TccBrakeTimeMin",
+   "desc": "Lock-up: with the brake switch on, lock-up is allowed only while BrakeOnTime is above this value",
+   "category": "Transmission",
    "size": 1
   },
   "04A1": {

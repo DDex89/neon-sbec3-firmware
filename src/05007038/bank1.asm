@@ -2332,7 +2332,7 @@ L1197E:
         BRCLR   $030F,Z,#$80,L11994
         BSET    <EquipmentFlags,Z,#$20                   ; bit 5: automatic transmission: set at reset with Options0324 bit 1, or by CcdReceive when the transmission module is seen on the bus
         LDAB    #$04
-        STAB    <Ac058,Z
+        STAB    <TransmissionType,Z
 L11994:
         LDAA    $01,Y
         ANDA    #$07
@@ -4222,11 +4222,11 @@ L12C30:
         BEQ     L12C50
         STAB    >SpeedCtlHoldCount,Z
 L12C50:
-        BSET    >ControlFlags943,Z,#$C0                  ; bit 7: A/C cut active (AcCutControl timer running); bit 6: set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire)
+        BSET    >ControlFlags943,Z,#$C0                  ; bit 7: speed control servo output, probably the vacuum solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off (at reset and with speed control off), cleared while the servo command is positive; not the torque converter lock-up, which is FanBusFlags bit 7 in family C; bit 6: speed control servo output, probably the vent solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off with speed control off, cleared while engaged (servo command zero or positive)
         BRA     L12C7A
 L12C56:
-        BSET    >ControlFlags943,Z,#$80                  ; bit 7: A/C cut active (AcCutControl timer running)
-        BCLR    >ControlFlags943,Z,#$40                  ; bit 6: set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire)
+        BSET    >ControlFlags943,Z,#$80                  ; bit 7: speed control servo output, probably the vacuum solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off (at reset and with speed control off), cleared while the servo command is positive; not the torque converter lock-up, which is FanBusFlags bit 7 in family C
+        BCLR    >ControlFlags943,Z,#$40                  ; bit 6: speed control servo output, probably the vent solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off with speed control off, cleared while engaged (servo command zero or positive)
         BRA     L12C7A
 L12C60:
         LDX     #SpeedCtlSpeedMin
@@ -4237,7 +4237,7 @@ L12C60:
         CLR     >SpeedCtlServoCmd,Z
         BRA     L12C56
 L12C76:
-        BCLR    >ControlFlags943,Z,#$C0                  ; bit 7: A/C cut active (AcCutControl timer running); bit 6: set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire)
+        BCLR    >ControlFlags943,Z,#$C0                  ; bit 7: speed control servo output, probably the vacuum solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off (at reset and with speed control off), cleared while the servo command is positive; not the torque converter lock-up, which is FanBusFlags bit 7 in family C; bit 6: speed control servo output, probably the vent solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off with speed control off, cleared while engaged (servo command zero or positive)
 L12C7A:
         LDAB    >SpeedCtlServoCmd,Z
         BEQ     L12C96
@@ -15393,48 +15393,67 @@ L1A128:
         dc.b    $00,$00,$00,$00,$00,$00,$0F,$00,$00,$00,$00,$00,$00,$00
 
 ;---------------------------------------------------------------------------------------------------
-; AcRequestUpdate ($1A1B8)
+; TccEnableUpdate ($1A1B8)
 ; Called from: Reset
+;
+; Clears EquipmentFlags bit 4 (PCM torque converter lock-up control) with a manual (Options0324
+; bit 3) or with EquipmentFlags bit 5 (transmission module on the bus). Otherwise sets it, and
+; TransmissionType = 3, with Options032C bit 5, or once the engine turns and TccEnableCount reaches 3:
+; the count steps every 256 passes while BusMsgBEFlags bit 6 is set or bit 4 is clear, and is
+; cleared otherwise. The bit stays set once set. Named AcRequestUpdate before 2026-11-29.
 ;---------------------------------------------------------------------------------------------------
-AcRequestUpdate:
+TccEnableUpdate:
         BRSET   >EquipmentFlags,Z,#$20,L1A20A            ; bit 5: automatic transmission: set at reset with Options0324 bit 1, or by CcdReceive when the transmission module is seen on the bus
         BRSET   >Options0324,#$08,L1A20A                 ; bit 3: manual transmission: the gear state, park/neutral, starter-cut and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, StarterCut, IdleRpmTarget and others); set in 05007038 and 05293148AA
-        BRSET   >Options032C,#$20,L1A200                 ; bit 5: A/C request variant (AcRequestUpdate)
-        BRSET   >EquipmentFlags,Z,#$10,L1A20E            ; bit 4: A/C requested (AcRequestUpdate)
+        BRSET   >Options032C,#$20,L1A200                 ; bit 5: force PCM torque converter lock-up control on (TccEnableUpdate)
+        BRSET   >EquipmentFlags,Z,#$10,L1A20E            ; bit 4: PCM torque converter lock-up control on (TccEnableUpdate): 3-speed automatic without a transmission module; cleared with a manual or with bit 5
         BRCLR   >EngineStateFlags,Z,#$80,L1A1F8          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
         BRSET   >BusMsgBEFlags,Z,#$40,L1A1E2
         BRSET   >BusMsgBEFlags,Z,#$10,L1A1F8
 L1A1E2:
         LDAB    <MainLoopCounter,Z
         BNE     L1A20E
-        LDAA    >AcB56,Z
+        LDAA    >TccEnableCount,Z
         INCA
         BEQ     L1A1F2
-        STAA    >AcB56,Z
+        STAA    >TccEnableCount,Z
 L1A1F2:
         CMPA    #$03
         BCS     L1A20E
         BRA     L1A200
 L1A1F8:
         CLRA
-        STAA    >AcB56,Z
+        STAA    >TccEnableCount,Z
         BRA     L1A20E
 L1A200:
-        BSET    <EquipmentFlags,Z,#$10                   ; bit 4: A/C requested (AcRequestUpdate)
+        BSET    <EquipmentFlags,Z,#$10                   ; bit 4: PCM torque converter lock-up control on (TccEnableUpdate): 3-speed automatic without a transmission module; cleared with a manual or with bit 5
         LDAA    #$03
-        STAA    <Ac058,Z
+        STAA    <TransmissionType,Z
         BRA     L1A20E
 L1A20A:
-        BCLR    <EquipmentFlags,Z,#$10                   ; bit 4: A/C requested (AcRequestUpdate)
+        BCLR    <EquipmentFlags,Z,#$10                   ; bit 4: PCM torque converter lock-up control on (TccEnableUpdate): 3-speed automatic without a transmission module; cleared with a manual or with bit 5
 L1A20E:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; AcCutControl ($1A210)
+; TccLockupControl ($1A210)
 ; Called from: Reset
+;
+; Torque converter lock-up of a PCM-controlled 3-speed automatic (31TH), run while EquipmentFlags
+; bit 4 is set. Lock-up flag FanBusFlags bit 7: set = lock-up off, clear = applied; it goes to the
+; output driver (map 6 bit 0). Set at once with the throttle closed, out of gear (DriveFlags bit 5),
+; coolant below TccCoolantMin, the brake on while BrakeOnTime is not above TccBrakeTimeMin, a throttle
+; or MAP sensor fault or some stored faults, a MAP rise from TccMapRef of TccMapRiseMax or more below
+; speed TccSpeedSplit, or a MAP drop of TccMapDropMax (TccMapDropMaxLow below throttle
+; TccMapDropThrottle). While applied, the throttle must stay below TccHoldThrottleMax and not below
+; TccHoldThrottleMin against vehicle speed. While off, the throttle must be inside TccApplyThrottleMin
+; to TccApplyThrottleMax for TccApplyDelay (TccApplyDelayLow below TccSpeedSplit) before the flag
+; clears. Actuator test steps $0F and $14 toggle the flag with MainLoopCounter bit 7. TccMapRef takes
+; MAP at the rate set by TccMapRefMask ($042A). In 05293148AA the calibration ($0426-$045F) equals the
+; FCC 31TH SOHC automatic 4874156 PTU values. Named AcCutControl before 2026-11-29.
 ;---------------------------------------------------------------------------------------------------
-AcCutControl:
-        BRCLR   >EquipmentFlags,Z,#$10,L1A350            ; bit 4: A/C requested (AcRequestUpdate)
+TccLockupControl:
+        BRCLR   >EquipmentFlags,Z,#$10,L1A350            ; bit 4: PCM torque converter lock-up control on (TccEnableUpdate): 3-speed automatic without a transmission module; cleared with a manual or with bit 5
         LDAA    >ActuatorTest,Z
         CMPA    #$0F
         BEQ     L1A222
@@ -15447,11 +15466,11 @@ L1A22C:
         BRCLR   >ThrottleState,Z,#$80,L1A334             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         BRCLR   >DriveFlags,Z,#$20,L1A334                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         LDAA    <CoolantTemp,Z
-        CMPA    >AcCutCoolantMin
+        CMPA    >TccCoolantMin
         LBCS    L1A334
         BRCLR   >SwitchInputs,Z,#$01,L1A254              ; bit 0: brake switch (BrakeSwitchMonitor, idle, speed damping, purge test)
         LDAA    >BrakeOnTime,Z
-        CMPA    >AcCutBrakeTimeMin
+        CMPA    >TccBrakeTimeMin
         LBLS    L1A334
 L1A254:
         BRSET   >SensorFaultFlags,Z,#$10,L1A334          ; bit 4: throttle sensor fault (ProcessThrottle, P0121 and the circuit codes)
@@ -15460,85 +15479,85 @@ L1A254:
         BRSET   >FaultSet0F,Z,#$04,L1A334
         BRSET   >FaultSet00,Z,#$10,L1A334
         LDAA    >Map,Z
-        SUBA    >AcCutMapRef,Z
+        SUBA    >TccMapRef,Z
         BCS     L1A292
-        BCLR    >AcCutFlags,Z,#$C0
+        BCLR    >TccMapDropFlags,Z,#$C0
         LDAB    <VehicleSpeed,Z
-        CMPB    >AcCutSpeed
+        CMPB    >TccSpeedSplit
         BCC     L1A2C0
-        CMPA    >AcCutMapRise
+        CMPA    >TccMapRiseMax
         BCS     L1A2C0
         LBRA    L1A334
 L1A292:
         NEGA
-        BRSET   >AcCutFlags,Z,#$80,L1A2AE
-        BRSET   >AcCutFlags,Z,#$40,L1A2B8
+        BRSET   >TccMapDropFlags,Z,#$80,L1A2AE
+        BRSET   >TccMapDropFlags,Z,#$40,L1A2B8
         LDAB    >ThrottleAboveClosed,Z
-        CMPB    >AcCutThrottle
+        CMPB    >TccMapDropThrottle
         BCS     L1A2B4
-        BSET    >AcCutFlags,Z,#$80
+        BSET    >TccMapDropFlags,Z,#$80
 L1A2AE:
-        LDAB    >AcCutMapDrop
+        LDAB    >TccMapDropMax
         BRA     L1A2BC
 L1A2B4:
-        BSET    >AcCutFlags,Z,#$40
+        BSET    >TccMapDropFlags,Z,#$40
 L1A2B8:
-        LDAB    >AcCutMapDropLow
+        LDAB    >TccMapDropMaxLow
 L1A2BC:
         CBA
         BCC     L1A334
 L1A2C0:
-        BRSET   >FanBusFlags,Z,#$80,L1A2E8
-        LDX     #AcThrottleUpper
+        BRSET   >FanBusFlags,Z,#$80,L1A2E8               ; bit 7: torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs ($FF) and when a lock-up condition fails, cleared after the apply delay (lock-up applied); sent to the output driver (map 6 bit 0, SciSendByte), read by TccMonitor and AcClutchSpark. In 05293190AC this flag is ControlFlags943 bit 7
+        LDX     #TccHoldThrottleMax
         LDAA    <VehicleSpeed,Z
         JSR     Lookup2D
         CMPA    >ThrottleAboveClosed,Z
         BLS     L1A334
-        LDX     #AcThrottleLower
+        LDX     #TccHoldThrottleMin
         LDAA    <VehicleSpeed,Z
         JSR     Lookup2D
         CMPA    >ThrottleAboveClosed,Z
         BHI     L1A334
         BRA     L1A340
 L1A2E8:
-        LDX     #AcThrottleUpperSet
+        LDX     #TccApplyThrottleMax
         LDAA    <VehicleSpeed,Z
         JSR     Lookup2D
         CMPA    >ThrottleAboveClosed,Z
         BLS     L1A334
-        LDX     #AcThrottleLowerSet
+        LDX     #TccApplyThrottleMin
         LDAA    <VehicleSpeed,Z
         JSR     Lookup2D
         CMPA    >ThrottleAboveClosed,Z
         BHI     L1A334
-        LDAA    >AcCutTimer,Z
+        LDAA    >TccApplyTimer,Z
         BEQ     L1A318
         DECA
-        STAA    >AcCutTimer,Z
+        STAA    >TccApplyTimer,Z
         BEQ     L1A32E
         BRA     L1A340
 L1A318:
-        LDAB    >AcCutDelay
+        LDAB    >TccApplyDelay
         LDAA    <VehicleSpeed,Z
-        CMPA    >AcCutSpeed
+        CMPA    >TccSpeedSplit
         BCC     L1A328
-        LDAB    >AcCutDelayLow
+        LDAB    >TccApplyDelayLow
 L1A328:
-        STAB    >AcCutTimer,Z
+        STAB    >TccApplyTimer,Z
         BNE     L1A340
 L1A32E:
-        BCLR    >FanBusFlags,Z,#$80
+        BCLR    >FanBusFlags,Z,#$80                      ; bit 7: torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs ($FF) and when a lock-up condition fails, cleared after the apply delay (lock-up applied); sent to the output driver (map 6 bit 0, SciSendByte), read by TccMonitor and AcClutchSpark. In 05293190AC this flag is ControlFlags943 bit 7
         BRA     L1A340
 L1A334:
-        BSET    >FanBusFlags,Z,#$80
-        BCLR    >AcCutFlags,Z,#$C0
-        CLR     >AcCutTimer,Z
+        BSET    >FanBusFlags,Z,#$80                      ; bit 7: torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs ($FF) and when a lock-up condition fails, cleared after the apply delay (lock-up applied); sent to the output driver (map 6 bit 0, SciSendByte), read by TccMonitor and AcClutchSpark. In 05293190AC this flag is ControlFlags943 bit 7
+        BCLR    >TccMapDropFlags,Z,#$C0
+        CLR     >TccApplyTimer,Z
 L1A340:
         LDAA    <MainLoopCounter,Z
-        ANDA    $042A
+        ANDA    >TccMapRefMask
         BNE     L1A350
         LDAA    >Map,Z
-        STAA    >AcCutMapRef,Z
+        STAA    >TccMapRef,Z
 L1A350:
         RTS
 
@@ -15547,7 +15566,7 @@ L1A350:
 ; Called from: Reset
 ;---------------------------------------------------------------------------------------------------
 TccMonitor:
-        BRCLR   >EquipmentFlags,Z,#$10,L1A528            ; bit 4: A/C requested (AcRequestUpdate)
+        BRCLR   >EquipmentFlags,Z,#$10,L1A528            ; bit 4: PCM torque converter lock-up control on (TccEnableUpdate): 3-speed automatic without a transmission module; cleared with a manual or with bit 5
         BRSET   >Tcc65C,Z,#$80,L1A528
         LDAA    >ThrottleAboveClosed,Z
         CLRB
@@ -15582,8 +15601,8 @@ TccMonitor:
         LDAA    <VehicleSpeed,Z
         CMPA    >TccMonSpeedMax
         LBHI    L1A520
-        BRSET   >FanBusFlags,Z,#$80,L1A4E2
-        BRCLR   >AcCutFlags,Z,#$20,L1A410
+        BRSET   >FanBusFlags,Z,#$80,L1A4E2               ; bit 7: torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs ($FF) and when a lock-up condition fails, cleared after the apply delay (lock-up applied); sent to the output driver (map 6 bit 0, SciSendByte), read by TccMonitor and AcClutchSpark. In 05293190AC this flag is ControlFlags943 bit 7
+        BRCLR   >TccMapDropFlags,Z,#$20,L1A410
         CLRB
         LDAA    >RpmSpeedRatio,Z
         CPD     >RpmSpeedRatioFiltered,Z
@@ -15594,7 +15613,7 @@ L1A3FC:
         STD     >TccMonTimer,Z
         LDD     >TccThrottleAvg,Z
         STD     >Tcc674,Z
-        BCLR    >AcCutFlags,Z,#$20
+        BCLR    >TccMapDropFlags,Z,#$20
 L1A410:
         LDAA    >RpmSpeedRatioFiltered,Z
         CMPA    >TccRatioMax
@@ -15665,9 +15684,9 @@ L1A4D4:
         STAA    >TccTestTimer,Z
         BRA     L1A528
 L1A4E2:
-        BRSET   >AcCutFlags,Z,#$20,L1A4F0
+        BRSET   >TccMapDropFlags,Z,#$20,L1A4F0
         CLR     >TccStableTimer,Z
-        BSET    >AcCutFlags,Z,#$20
+        BSET    >TccMapDropFlags,Z,#$20
 L1A4F0:
         LDAA    >TccStableTimer,Z
         INCA
@@ -17315,15 +17334,15 @@ L1B55E:
 L1B560:
         RTS
 L1B562:
-        BSET    >ControlFlags943,Z,#$C0                  ; bit 7: A/C cut active (AcCutControl timer running); bit 6: set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire)
+        BSET    >ControlFlags943,Z,#$C0                  ; bit 7: speed control servo output, probably the vacuum solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off (at reset and with speed control off), cleared while the servo command is positive; not the torque converter lock-up, which is FanBusFlags bit 7 in family C; bit 6: speed control servo output, probably the vent solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off with speed control off, cleared while engaged (servo command zero or positive)
         BSETW   >IoCtl12,Z,#$0080
         LDAB    <MainLoopCounter,Z
         CMPB    #$3B
         BCS     L1B55E
-        BCLR    >ControlFlags943,Z,#$C0                  ; bit 7: A/C cut active (AcCutControl timer running); bit 6: set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire)
+        BCLR    >ControlFlags943,Z,#$C0                  ; bit 7: speed control servo output, probably the vacuum solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off (at reset and with speed control off), cleared while the servo command is positive; not the torque converter lock-up, which is FanBusFlags bit 7 in family C; bit 6: speed control servo output, probably the vent solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off with speed control off, cleared while engaged (servo command zero or positive)
         CMPB    #$76
         BCS     L1B55E
-        BSET    >ControlFlags943,Z,#$80                  ; bit 7: A/C cut active (AcCutControl timer running)
+        BSET    >ControlFlags943,Z,#$80                  ; bit 7: speed control servo output, probably the vacuum solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off (at reset and with speed control off), cleared while the servo command is positive; not the torque converter lock-up, which is FanBusFlags bit 7 in family C
         BRA     L1B55E
 L1B580:
         JSR     OcOutputsReset
@@ -17723,16 +17742,16 @@ L1B93E:
         RTS
 L1B940:
         BSETW   >IoCtl12,Z,#$0080
-        BSET    >ControlFlags943,Z,#$C0                  ; bit 7: A/C cut active (AcCutControl timer running); bit 6: set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire)
+        BSET    >ControlFlags943,Z,#$C0                  ; bit 7: speed control servo output, probably the vacuum solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off (at reset and with speed control off), cleared while the servo command is positive; not the torque converter lock-up, which is FanBusFlags bit 7 in family C; bit 6: speed control servo output, probably the vent solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off with speed control off, cleared while engaged (servo command zero or positive)
         BRSET   >MainLoopCounter,Z,#$80,L1B954
-        BCLR    >ControlFlags943,Z,#$40                  ; bit 6: set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire)
+        BCLR    >ControlFlags943,Z,#$40                  ; bit 6: speed control servo output, probably the vent solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off with speed control off, cleared while engaged (servo command zero or positive)
 L1B954:
         RTS
 L1B956:
         BSETW   >IoCtl12,Z,#$0080
-        BSET    >ControlFlags943,Z,#$C0                  ; bit 7: A/C cut active (AcCutControl timer running); bit 6: set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire)
+        BSET    >ControlFlags943,Z,#$C0                  ; bit 7: speed control servo output, probably the vacuum solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off (at reset and with speed control off), cleared while the servo command is positive; not the torque converter lock-up, which is FanBusFlags bit 7 in family C; bit 6: speed control servo output, probably the vent solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off with speed control off, cleared while engaged (servo command zero or positive)
         BRSET   >MainLoopCounter,Z,#$80,L1B96A
-        BCLR    >ControlFlags943,Z,#$80                  ; bit 7: A/C cut active (AcCutControl timer running)
+        BCLR    >ControlFlags943,Z,#$80                  ; bit 7: speed control servo output, probably the vacuum solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off (at reset and with speed control off), cleared while the servo command is positive; not the torque converter lock-up, which is FanBusFlags bit 7 in family C
 L1B96A:
         RTS
 L1B96C:
@@ -21057,6 +21076,10 @@ L1DD64:
 ;---------------------------------------------------------------------------------------------------
 ; AcClutchSpark ($1DD6A)
 ; Called from: CalcSpark
+;
+; A/C clutch spark correction (the real A/C). Runs only with the drivetrain coupled: a manual
+; (Options0324 bit 3), a transmission module with BusFlags9CE bit 7 set (lock-up on the bus,
+; probably), or the PCM lock-up applied (FanBusFlags bit 7 clear).
 ;---------------------------------------------------------------------------------------------------
 AcClutchSpark:
         BRCLR   >Options032B,#$08,L1DDA0                 ; bit 3: A/C spark on (AcSparkOn, AcClutchSpark)
@@ -21072,7 +21095,7 @@ L1DD80:
         BRSET   >BusFlags9CE,Z,#$80,L1DDBC
         BRA     L1DDA0
 L1DD9A:
-        BRCLR   >FanBusFlags,Z,#$80,L1DDBC
+        BRCLR   >FanBusFlags,Z,#$80,L1DDBC               ; bit 7: torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs ($FF) and when a lock-up condition fails, cleared after the apply delay (lock-up applied); sent to the output driver (map 6 bit 0, SciSendByte), read by TccMonitor and AcClutchSpark. In 05293190AC this flag is ControlFlags943 bit 7
 L1DDA0:
         CLR     >AcSparkWindow,Z
         CLR     >AcSparkWork,Z
@@ -22088,7 +22111,7 @@ L1E816:
 L1E830:
         CPY     #$38D7
         BNE     L1E83C
-        BRCLR   >EquipmentFlags,Z,#$10,L1E840            ; bit 4: A/C requested (AcRequestUpdate)
+        BRCLR   >EquipmentFlags,Z,#$10,L1E840            ; bit 4: PCM torque converter lock-up control on (TccEnableUpdate): 3-speed automatic without a transmission module; cleared with a manual or with bit 5
 L1E83C:
         JSR     ReportFault
 L1E840:
@@ -22135,7 +22158,7 @@ L1E8C0:
 L1E8C8:
         CPY     #$38D7
         BNE     L1E8D4
-        BRCLR   >EquipmentFlags,Z,#$10,L1E8DE            ; bit 4: A/C requested (AcRequestUpdate)
+        BRCLR   >EquipmentFlags,Z,#$10,L1E8DE            ; bit 4: PCM torque converter lock-up control on (TccEnableUpdate): 3-speed automatic without a transmission module; cleared with a manual or with bit 5
 L1E8D4:
         JSR     ReportFault
         BRA     L1E8DE

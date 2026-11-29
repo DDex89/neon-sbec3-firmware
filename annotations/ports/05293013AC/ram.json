@@ -299,7 +299,7 @@
  "028C": "EgrMonPhaseTimer",
  "028E": "CalcEngine533",
  "028F": "EgrFlow589",
- "02A6": "AcCutFlags",
+ "02A6": "TccMapDropFlags",
  "02A9": "BrakeOnTime",
  "02AA": "RpmSpeedRatioFiltered",
  "02AC": "TccMonTimer",

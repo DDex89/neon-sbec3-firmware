@@ -56,7 +56,7 @@ EquipmentFlags   equ $003E        ; $F803E
 ;                 bit 7: power steering pressure switch fitted: set by EquipmentDetect once the switch input was seen (PspPresentCounter); used by the idle code and PspSwitchMonitor
 ;                 bit 6: A/C fitted: set by EquipmentDetect once an A/C request was seen (AcPresentCounter)
 ;                 bit 5: speed control fitted: set by EquipmentDetect once the speed control switch inputs were seen, or by EquipmentProbe when the probed input answers
-;                 bit 4: A/C requested (AcRequestUpdate)
+;                 bit 4: PCM torque converter lock-up control on (TccEnableUpdate): 3-speed automatic without a transmission module; cleared with a manual or with bit 5
 ;                 bit 3: copy of calibration bit $033E.1 at reset; not read
 ;                 bit 2: power steering pressure switch fitted (calibration bit $0331.3, or EquipmentDetect)
 ;                 bit 1: copy of calibration bit $0335.3 at reset; not read
@@ -480,7 +480,7 @@ EgrMonFlags      equ $026F        ; $F826F
 EgrMonPhaseTimer equ $0272        ; $F8272
 CalcEngine533    equ $0274        ; $F8274
 EgrFlow589       equ $0275        ; $F8275
-AcCutFlags       equ $028C        ; $F828C
+TccMapDropFlags  equ $028C        ; $F828C
 BrakeOnTime      equ $028F        ; $F828F
 RpmSpeedRatioFiltered equ $0290        ; $F8290
 TccMonTimer      equ $0292        ; $F8292
@@ -921,7 +921,7 @@ SystemTestRejects equ $047A        ; $F847A
 SystemTestMode   equ $047B        ; $F847B
 SystemTestValue  equ $047C        ; $F847C
 ControlFlags943  equ $047E        ; $F847E
-;                 bit 7: A/C cut active (AcCutControl timer running)
+;                 bit 7: torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs and when a lock-up condition fails, cleared after the apply delay (lock-up applied); read by TccMonitor and AcClutchSpark
 ;                 bit 6: set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire)
 ;                 bit 4: ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it
 ;                 bit 3: fuel pump relay on, probably (set and cleared with bit 4)

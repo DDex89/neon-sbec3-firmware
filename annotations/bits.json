@@ -133,7 +133,7 @@
   "6": "run time since start past the stored limit (ClosedLoop641): misfire monitoring allowed (ClosedLoopMonTimer)"
  },
  "ControlFlags943": {
-  "7": "A/C cut active (AcCutControl timer running)",
+  "7": "torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs and when a lock-up condition fails, cleared after the apply delay (lock-up applied); read by TccMonitor and AcClutchSpark",
   "6": "set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire)",
   "4": "ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it",
   "3": "fuel pump relay on, probably (set and cleared with bit 4)",
@@ -301,7 +301,7 @@
   "7": "A/C fitted (EquipmentDetect)",
   "6": "speed control fitted (EquipmentDetect, EquipmentProbe)",
   "5": "automatic transmission: calibration bit $032E.5, or the transmission module seen on the bus",
-  "4": "A/C requested (AcRequestUpdate)",
+  "4": "PCM torque converter lock-up control on (TccEnableUpdate): 3-speed automatic without a transmission module; cleared with a manual or with bit 5",
   "3": "copy of calibration bit $033E.1 at reset; not read",
   "2": "power steering pressure switch fitted (calibration bit $0331.3, or EquipmentDetect)",
   "1": "copy of calibration bit $0335.3 at reset; not read",
@@ -990,7 +990,7 @@
  "Options0333": {
   "7": "EVAP purge solenoid fitted",
   "6": "PWM output C18 fitted (PwmC18Main, PwmC18CircuitCheck)",
-  "5": "A/C request variant (AcRequestUpdate)",
+  "5": "force PCM torque converter lock-up control on (TccEnableUpdate)",
   "4": "flex learning variant (FlexLearnMain, FlexIdleLearn, FlexEstimate)",
   "2": "starter cut / park-neutral variant (StarterCut, PnSwitchMonitor)",
   "1": "ignition output variant (Isr_GPT_IC1, OutputTestOcFire)",

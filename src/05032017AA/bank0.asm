@@ -639,74 +639,74 @@ AcPresentCount:
         dc.b    $80                                      ; Equipment detection (EquipmentDetect): counts (AcPresentCounter) of a valid A/C sensor or request before A/C is marked fitted (EquipmentFlags bit 7)
 PspPresentCount:
         dc.b    $80                                      ; Equipment detection: counts (PspPresentCounter) of the power steering switch input low with the engine running before it is marked fitted (EquipmentFlags bit 2)
-AcCutCoolantMin:
-        dc.b    $FF                                      ; A/C cut (AcCutControl): coolant at or above this value for the acceleration A/C cut
-AcCutDelay:
-        dc.b    $00                                      ; A/C throttle logic: delay AcCutTimer at speed
-AcCutDelayLow:
-        dc.b    $00                                      ; A/C throttle logic: delay AcCutTimer below AcCutSpeed
-AcCutMapRise:
-        dc.b    $00                                      ; A/C throttle logic: MAP rise (from AcCutMapRef) that sets bit 7 below speed AcCutSpeed
-AcCutMapRefMask:
-        dc.b    $00                                      ; A/C cut: main loop mask that sets how often the reference MAP (AcCutMapRef) is updated
-AcCutSpeed:
-        dc.b    $00                                      ; A/C throttle logic: vehicle speed threshold
-AcCutThrottle:
-        dc.b    $00                                      ; A/C throttle logic: throttle that selects the larger MAP-drop limit
-AcCutMapDrop:
-        dc.b    $00                                      ; A/C throttle logic: MAP drop limit above throttle AcCutThrottle
-AcCutMapDropLow:
-        dc.b    $00                                      ; A/C throttle logic: MAP drop limit below throttle AcCutThrottle
-AcCutBrakeTimeMin:
-        dc.b    $00                                      ; A/C cut: with the brake switch on, time (BrakeOnTime) above which the cut is allowed
+TccCoolantMin:
+        dc.b    $FF                                      ; Torque converter lock-up (TccLockupControl): coolant at or above this value allows lock-up
+TccApplyDelay:
+        dc.b    $00                                      ; Lock-up: apply delay (TccApplyTimer) at or above speed TccSpeedSplit
+TccApplyDelayLow:
+        dc.b    $00                                      ; Lock-up: apply delay (TccApplyTimer) below speed TccSpeedSplit
+TccMapRiseMax:
+        dc.b    $00                                      ; Lock-up: MAP rise (from TccMapRef) at or above which the lock-up is released, below speed TccSpeedSplit
+TccMapRefMask:
+        dc.b    $00                                      ; Lock-up: main loop mask that sets how often the reference MAP (TccMapRef) is updated
+TccSpeedSplit:
+        dc.b    $00                                      ; Lock-up: vehicle speed split (MAP-rise check below it; apply delay TccApplyDelay at or above, TccApplyDelayLow below)
+TccMapDropThrottle:
+        dc.b    $00                                      ; Lock-up: throttle at or above which the MAP-drop limit TccMapDropMax applies (TccMapDropMaxLow below)
+TccMapDropMax:
+        dc.b    $00                                      ; Lock-up: MAP drop (from TccMapRef) that releases the lock-up, at or above throttle TccMapDropThrottle
+TccMapDropMaxLow:
+        dc.b    $00                                      ; Lock-up: MAP drop (from TccMapRef) that releases the lock-up, below throttle TccMapDropThrottle
+TccBrakeTimeMin:
+        dc.b    $00                                      ; Lock-up: with the brake switch on, lock-up is allowed only while BrakeOnTime is above this value
 
 ;---------------------------------------------------------------------------------------------------
-; AcThrottleUpper ($0471): 2D table, 1 points, unsigned
-; A/C throttle logic (AcCutControl), ControlFlags943 bit 7 clear: throttle at or above this value against vehicle speed sets bit 7
+; TccHoldThrottleMax ($0471): 2D table, 1 points, unsigned
+; Torque converter lock-up (TccLockupControl), lock-up applied: throttle at or above this value against vehicle speed releases it
 ; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: VehicleSpeed
 ; Read at $2F126
 ;---------------------------------------------------------------------------------------------------
-AcThrottleUpper:
+TccHoldThrottleMax:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,255                                  ; x, y
 
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; AcThrottleLower ($047D): 2D table, 1 points, unsigned
-; As AcThrottleUpper: throttle below this value sets bit 7 too
+; TccHoldThrottleMin ($047D): 2D table, 1 points, unsigned
+; As TccHoldThrottleMax: throttle below this value releases it too
 ; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: VehicleSpeed
 ; Read at $2F138
 ;---------------------------------------------------------------------------------------------------
-AcThrottleLower:
+TccHoldThrottleMin:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,255                                  ; x, y
 
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; AcThrottleUpperSet ($0489): 2D table, 1 points, unsigned
-; ControlFlags943 bit 7 set: throttle at or above this value against vehicle speed keeps bit 7
+; TccApplyThrottleMax ($0489): 2D table, 1 points, unsigned
+; Lock-up released: throttle at or above this value against vehicle speed keeps it released
 ; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: VehicleSpeed
 ; Read at $2F14C
 ;---------------------------------------------------------------------------------------------------
-AcThrottleUpperSet:
+TccApplyThrottleMax:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,255                                  ; x, y
 
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; AcThrottleLowerSet ($0495): 2D table, 1 points, unsigned
-; ControlFlags943 bit 7 set: throttle below this value keeps bit 7; otherwise bit 7 clears after the delay $04EE/$04EF (AcCutTimer)
+; TccApplyThrottleMin ($0495): 2D table, 1 points, unsigned
+; Lock-up released: throttle below this value keeps it released; between this and TccApplyThrottleMax the lock-up is applied after the delay TccApplyDelay or TccApplyDelayLow (TccApplyTimer)
 ; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: VehicleSpeed
 ; Read at $2F15E
 ;---------------------------------------------------------------------------------------------------
-AcThrottleLowerSet:
+TccApplyThrottleMin:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,255                                  ; x, y
 
@@ -10528,7 +10528,7 @@ BitCollectMaps:
         dc.b    $09,$44,$01,$08                          ; out bit 3 <- FanBusFlags & $01 (fan request on the bus (BusTempFlag, output test))
         dc.b    $09,$46,$01,$04                          ; out bit 2 <- ControlFlags944 & $01 (starter cut active (StarterCut))
         dc.b    $10,$03,$40,$02                          ; out bit 1 <- IoStatus3 & $40 (leak detection pump solenoid status (LdpSolenoidCheck))
-        dc.b    $09,$45,$80,$01                          ; out bit 0 <- ControlFlags943 & $80 (A/C cut active (AcCutControl timer running))
+        dc.b    $09,$45,$80,$01                          ; out bit 0 <- ControlFlags943 & $80 (torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs and when a lock-up condition fails, cleared after the apply delay (lock-up applied); read by TccMonitor and AcClutchSpark)
 ; map 7 ($7245): used by SwitchInputsRead
         dc.b    $00,$00,$00,$80                          ; unused
         dc.b    $00,$00,$00,$40                          ; unused
@@ -10584,7 +10584,7 @@ BitCollectMaps:
         dc.b    $0A,$4F,$02,$02                          ; out bit 1 <- SpeedCtlSwitchFlags & $02 (bit 1)
         dc.b    $0A,$4F,$01,$01                          ; out bit 0 <- SpeedCtlSwitchFlags & $01 (bit 0)
 ; map 13 ($7305): used by SwitchBitsCollect
-        dc.b    $09,$45,$80,$80                          ; out bit 7 <- ControlFlags943 & $80 (A/C cut active (AcCutControl timer running))
+        dc.b    $09,$45,$80,$80                          ; out bit 7 <- ControlFlags943 & $80 (torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs and when a lock-up condition fails, cleared after the apply delay (lock-up applied); read by TccMonitor and AcClutchSpark)
         dc.b    $09,$45,$40,$40                          ; out bit 6 <- ControlFlags943 & $40 (set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire))
         dc.b    $09,$45,$20,$20                          ; out bit 5 <- ControlFlags943 & $20 (bit 5)
         dc.b    $09,$45,$10,$10                          ; out bit 4 <- ControlFlags943 & $10 (ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it)
@@ -16545,10 +16545,10 @@ L0D82A:
         LDAA    #$02
         BRSET   >Options032E,#$40,L0D846                 ; bit 6: manual transmission: GearStateUpdate and the park/neutral monitor are skipped
         LDAA    #$03
-        BRSET   >EquipmentFlags,Z,#$10,L0D846            ; bit 4: A/C requested (AcRequestUpdate)
+        BRSET   >EquipmentFlags,Z,#$10,L0D846            ; bit 4: PCM torque converter lock-up control on (TccEnableUpdate): 3-speed automatic without a transmission module; cleared with a manual or with bit 5
         LDAA    #$01
 L0D846:
-        STAA    <Ac058,Z
+        STAA    <TransmissionType,Z
         BRCLR   >Options033E,#$02,L0D852                 ; bit 1: leak detection pump fitted (LDP monitor and tests; start and closed-loop branches); LDP monitor row 6 of ObdMonitorOptionBits
         BSET    <EquipmentFlags,Z,#$08                   ; bit 3: copy of calibration bit $033E.1 at reset; not read
 L0D852:
@@ -16996,7 +16996,7 @@ L0DDCE:
         JSR     SpeedCtlControl
         JSR     StarterCut
         JSR     IdleEnrichment
-        JSR     AcControl
+        JSR     TccControl
         JSR     Sub_3F000
         JSR     EgrMain
         JSR     CamSignalCheck

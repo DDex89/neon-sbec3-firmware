@@ -123,3 +123,32 @@ CCD transmit slot: sets CcdTxId = $A4 and falls through into BusTxSparkStatus, w
 ## 3096C CcdTxECSecurity
 CCD transmit slot: sets CcdTxId = $EC and falls through into SecurityStatusCalc, which supplies the
 data.
+
+## 2F000 TccControl
+Torque converter lock-up of a PCM-controlled 3-speed automatic. Calls TccEnableUpdate, then
+TccLockupControl while EquipmentFlags bit 4 is set. Named as A/C routines (AcControl,
+AcRequestUpdate, AcCutControl) before 2026-11-29: the gating by transmission type, the in-gear and
+brake conditions and the calibration values match the FCC 31TH lock-up routine ControlPTU_MM.
+
+## 2F010 TccEnableUpdate
+Clears EquipmentFlags bit 4 (PCM lock-up control) with a manual (Options032E bit 6) or with
+EquipmentFlags bit 5 (transmission module on the bus). Otherwise sets it, and TransmissionType = 3,
+with Options0333 bit 5, or once the engine turns and TccEnableCount reaches 3: the count steps
+every 256 passes while BusMsgBEFlags bit 6 is set or bit 4 is clear, and is cleared otherwise. The
+bit stays set once set.
+
+## 2F06A TccLockupControl
+Lock-up flag ControlFlags943 bit 7: set = lock-up off, clear = applied. Set at once with the
+throttle closed, out of gear (DriveFlags bit 5), coolant below TccCoolantMin, the brake on while
+BrakeOnTime is not above TccBrakeTimeMin, a throttle or MAP sensor fault or some stored faults, a
+MAP rise from TccMapRef of TccMapRiseMax or more below speed TccSpeedSplit, or a MAP drop of
+TccMapDropMax (TccMapDropMaxLow below throttle TccMapDropThrottle). While applied, the throttle must
+stay below TccHoldThrottleMax and not below TccHoldThrottleMin against vehicle speed. While off, the
+throttle must be inside TccApplyThrottleMin to TccApplyThrottleMax for TccApplyDelay (TccApplyDelayLow
+below TccSpeedSplit) before the flag clears. Actuator test steps $0F and $14 toggle the flag with
+MainLoopCounter bit 7. TccMapRef takes MAP at the rate set by TccMapRefMask.
+
+## 1D8F0 AcClutchSpark
+A/C clutch spark correction (the real A/C). Runs only with the drivetrain coupled: a manual, a
+transmission module with BusFlags9CE bit 7 set (lock-up on the bus, probably), or the PCM lock-up
+applied (ControlFlags943 bit 7 clear).

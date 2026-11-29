@@ -856,14 +856,14 @@ L108D4:
         BEQ     L108F4
         STAB    >SpeedCtlHoldCount,Z
 L108F4:
-        BSET    >ControlFlags943,Z,#$C0                  ; bit 7: A/C cut active (AcCutControl timer running); bit 6: set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire)
+        BSET    >ControlFlags943,Z,#$C0                  ; bit 7: torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs and when a lock-up condition fails, cleared after the apply delay (lock-up applied); read by TccMonitor and AcClutchSpark; bit 6: set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire)
         BRA     L10908
 L108FA:
-        BSET    >ControlFlags943,Z,#$80                  ; bit 7: A/C cut active (AcCutControl timer running)
+        BSET    >ControlFlags943,Z,#$80                  ; bit 7: torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs and when a lock-up condition fails, cleared after the apply delay (lock-up applied); read by TccMonitor and AcClutchSpark
         BCLR    >ControlFlags943,Z,#$40                  ; bit 6: set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire)
         BRA     L10908
 L10904:
-        BCLR    >ControlFlags943,Z,#$C0                  ; bit 7: A/C cut active (AcCutControl timer running); bit 6: set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire)
+        BCLR    >ControlFlags943,Z,#$C0                  ; bit 7: torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs and when a lock-up condition fails, cleared after the apply delay (lock-up applied); read by TccMonitor and AcClutchSpark; bit 6: set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire)
 L10908:
         LDAB    >SpeedCtlServoCmd,Z
         BEQ     L10920
@@ -5447,24 +5447,24 @@ L13AA2:
         BCS     L13B04
 L13ABC:
         BSET    >ControlFlags943,Z,#$20
-        BCLR    >AcCutFlags,Z,#$C0
+        BCLR    >TccMapDropFlags,Z,#$C0
         CLR     $02A7,Z
         JMP     L13BA6
 L13ACC:
         LDAA    >Scratch0,Z
         SUBA    >Map,Z
         BCS     L13B04
-        BRSET   >AcCutFlags,Z,#$80,L13AF0
-        BRSET   >AcCutFlags,Z,#$40,L13AFA
+        BRSET   >TccMapDropFlags,Z,#$80,L13AF0
+        BRSET   >TccMapDropFlags,Z,#$40,L13AFA
         LDAB    >ThrottleAboveClosed,Z
         CMPB    $0383
         BCS     L13AF6
-        BSET    >AcCutFlags,Z,#$80
+        BSET    >TccMapDropFlags,Z,#$80
 L13AF0:
         LDAB    $0384
         BRA     L13AFE
 L13AF6:
-        BSET    >AcCutFlags,Z,#$40
+        BSET    >TccMapDropFlags,Z,#$40
 L13AFA:
         LDAB    $0385
 L13AFE:
@@ -5472,7 +5472,7 @@ L13AFE:
         BCC     L13ABC
         BRA     L13B08
 L13B04:
-        BCLR    >AcCutFlags,Z,#$C0
+        BCLR    >TccMapDropFlags,Z,#$C0
 L13B08:
         LDAA    $02A7,Z
         BEQ     L13B1A
@@ -5562,7 +5562,7 @@ TccMonitor:
         BRSET   >VacLeakFlags,Z,#$08,L13D30              ; bit 3: VSS pulse calculation hit a zero step (VssPulseCalc)
         BRSET   >FuelLevelFlags2,Z,#$02,L13D30           ; bit 1: bus fuel level counted (FuelLevelProcess)
         BRSET   >ControlFlags943,Z,#$20,L13CE8
-        BRCLR   >AcCutFlags,Z,#$20,L13C64
+        BRCLR   >TccMapDropFlags,Z,#$20,L13C64
         CLRB
         LDAA    >RpmSpeedRatio,Z
         CPD     >RpmSpeedRatioFiltered,Z
@@ -5573,7 +5573,7 @@ L13C50:
         STD     >TccMonTimer,Z
         LDD     $02AE,Z
         STD     >Tcc674,Z
-        BCLR    >AcCutFlags,Z,#$20
+        BCLR    >TccMapDropFlags,Z,#$20
 L13C64:
         LDAA    >RpmSpeedRatioFiltered,Z
         CMPA    >TccRatioMax
@@ -5599,7 +5599,7 @@ L13CA0:
         LDAB    >TccTestTimer,Z
         CMPB    >TccTestDelay
         BCS     L13CDA
-        BCLR    >AcCutFlags,Z,#$10
+        BCLR    >TccMapDropFlags,Z,#$10
         INC     >TccFailCount,Z
         LDAA    >TccFailCount,Z
         CMPA    $29A8
@@ -5608,7 +5608,7 @@ L13CA0:
         JSR     ReportFault
         BRA     L13CD4
 L13CCC:
-        BSET    >AcCutFlags,Z,#$10
+        BSET    >TccMapDropFlags,Z,#$10
         CLR     >TccFailCount,Z
 L13CD4:
         CLR     >TccStableTimer,Z
@@ -5620,9 +5620,9 @@ L13CDA:
         STAA    >TccTestTimer,Z
         BRA     L13D38
 L13CE8:
-        BRSET   >AcCutFlags,Z,#$20,L13CF6
+        BRSET   >TccMapDropFlags,Z,#$20,L13CF6
         CLR     >TccStableTimer,Z
-        BSET    >AcCutFlags,Z,#$20
+        BSET    >TccMapDropFlags,Z,#$20
 L13CF6:
         LDAA    >VehicleSpeed,Z
         CMPA    $29A1
@@ -9688,15 +9688,15 @@ L166FC:
 L16702:
         RTS
 L16704:
-        BSET    >ControlFlags943,Z,#$C0                  ; bit 7: A/C cut active (AcCutControl timer running); bit 6: set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire)
+        BSET    >ControlFlags943,Z,#$C0                  ; bit 7: torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs and when a lock-up condition fails, cleared after the apply delay (lock-up applied); read by TccMonitor and AcClutchSpark; bit 6: set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire)
         BSETW   >IoCtl12,Z,#$0080
         LDAB    >MainLoopCounter,Z
         CMPB    #$3B
         BCS     L16702
-        BCLR    >ControlFlags943,Z,#$C0                  ; bit 7: A/C cut active (AcCutControl timer running); bit 6: set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire)
+        BCLR    >ControlFlags943,Z,#$C0                  ; bit 7: torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs and when a lock-up condition fails, cleared after the apply delay (lock-up applied); read by TccMonitor and AcClutchSpark; bit 6: set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire)
         CMPB    #$76
         BCS     L16702
-        BSET    >ControlFlags943,Z,#$80                  ; bit 7: A/C cut active (AcCutControl timer running)
+        BSET    >ControlFlags943,Z,#$80                  ; bit 7: torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs and when a lock-up condition fails, cleared after the apply delay (lock-up applied); read by TccMonitor and AcClutchSpark
         BRA     L16702
 L16724:
         JSR     OcOutputsReset
@@ -10079,16 +10079,16 @@ L16A8A:
         RTS
 L16A94:
         BSETW   >IoCtl12,Z,#$0080
-        BSET    >ControlFlags943,Z,#$C0                  ; bit 7: A/C cut active (AcCutControl timer running); bit 6: set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire)
+        BSET    >ControlFlags943,Z,#$C0                  ; bit 7: torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs and when a lock-up condition fails, cleared after the apply delay (lock-up applied); read by TccMonitor and AcClutchSpark; bit 6: set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire)
         BRSET   >MainLoopCounter,Z,#$80,L16AA8
         BCLR    >ControlFlags943,Z,#$40                  ; bit 6: set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire)
 L16AA8:
         RTS
 L16AAA:
         BSETW   >IoCtl12,Z,#$0080
-        BSET    >ControlFlags943,Z,#$C0                  ; bit 7: A/C cut active (AcCutControl timer running); bit 6: set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire)
+        BSET    >ControlFlags943,Z,#$C0                  ; bit 7: torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs and when a lock-up condition fails, cleared after the apply delay (lock-up applied); read by TccMonitor and AcClutchSpark; bit 6: set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire)
         BRSET   >MainLoopCounter,Z,#$80,L16ABE
-        BCLR    >ControlFlags943,Z,#$80                  ; bit 7: A/C cut active (AcCutControl timer running)
+        BCLR    >ControlFlags943,Z,#$80                  ; bit 7: torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs and when a lock-up condition fails, cleared after the apply delay (lock-up applied); read by TccMonitor and AcClutchSpark
 L16ABE:
         RTS
 L16AC0:

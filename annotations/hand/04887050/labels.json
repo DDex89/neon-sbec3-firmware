@@ -27,7 +27,7 @@
  "15FC2": "EgrMonStep",
  "15FDA": "CruiseLampOutput",
  "16012": "KeyOnOutputTimer",
- "1675C": "AcCutControl",
+ "1675C": "TccLockupControl",
  "16A40": "FanOutputControl",
  "16F00": "FuelSysTooRich1Monitor",
  "17068": "FuelSysTooRich2Monitor",

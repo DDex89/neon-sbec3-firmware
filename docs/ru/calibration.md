@@ -162,7 +162,7 @@ P5007038. Оригинальный образ P5007037 ещё отсутству
 | EGR | 8 | `Egr` |
 | Closed loop | 7 | `O2` |
 | Cooling fan | 6 | `Fan` |
-| A/C | 4 | `AcThrottle` |
+| Transmission | 4 | `TccHoldThrottle`, `TccApplyThrottle` (блокировка гидротрансформатора) |
 | Other | 4 | `FieldRampFactor`, `RpmFilterAboveIdle`, `EventTimingLimit`, ... |
 | Startup | 3 | `ResetCoolant` |
 

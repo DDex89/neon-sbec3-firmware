@@ -399,71 +399,72 @@ AcPresentCount:
         dc.b    $80                                      ; Equipment detection (EquipmentDetect): counts (AcPresentCounter) of a valid A/C sensor or request before A/C is marked fitted (EquipmentFlags bit 7)
 PspPresentCount:
         dc.b    $80                                      ; Equipment detection: counts (PspPresentCounter) of the power steering switch input low with the engine running before it is marked fitted (EquipmentFlags bit 2)
-AcCutCoolantMin:
-        dc.b    $B9                                      ; A/C cut (AcCutControl): coolant at or above this value for the acceleration A/C cut
-AcCutDelay:
-        dc.b    $25                                      ; A/C throttle logic: delay AcCutTimer at speed
-AcCutDelayLow:
-        dc.b    $25                                      ; A/C throttle logic: delay AcCutTimer below AcCutSpeed
-AcCutMapRise:
-        dc.b    $E5                                      ; A/C throttle logic: MAP rise (from AcCutMapRef) that sets bit 7 below speed AcCutSpeed
-        dc.b    $07
-AcCutSpeed:
-        dc.b    $C8                                      ; A/C throttle logic: vehicle speed threshold
-AcCutThrottle:
-        dc.b    $34                                      ; A/C throttle logic: throttle that selects the larger MAP-drop limit
-AcCutMapDrop:
-        dc.b    $E5                                      ; A/C throttle logic: MAP drop limit above throttle AcCutThrottle
-AcCutMapDropLow:
-        dc.b    $A4                                      ; A/C throttle logic: MAP drop limit below throttle AcCutThrottle
-AcCutBrakeTimeMin:
-        dc.b    $1F                                      ; A/C cut: with the brake switch on, time (BrakeOnTime) above which the cut is allowed
+TccCoolantMin:
+        dc.b    $B9                                      ; Torque converter lock-up (TccLockupControl): coolant at or above this value allows lock-up
+TccApplyDelay:
+        dc.b    $25                                      ; Lock-up: apply delay (TccApplyTimer) at or above speed TccSpeedSplit
+TccApplyDelayLow:
+        dc.b    $25                                      ; Lock-up: apply delay (TccApplyTimer) below speed TccSpeedSplit
+TccMapRiseMax:
+        dc.b    $E5                                      ; Lock-up: MAP rise (from TccMapRef) at or above which the lock-up is released, below speed TccSpeedSplit
+TccMapRefMask:
+        dc.b    $07                                      ; Lock-up: main loop mask that sets how often the reference MAP (TccMapRef) is updated
+TccSpeedSplit:
+        dc.b    $C8                                      ; Lock-up: vehicle speed split (MAP-rise check below it; apply delay TccApplyDelay at or above, TccApplyDelayLow below)
+TccMapDropThrottle:
+        dc.b    $34                                      ; Lock-up: throttle at or above which the MAP-drop limit TccMapDropMax applies (TccMapDropMaxLow below)
+TccMapDropMax:
+        dc.b    $E5                                      ; Lock-up: MAP drop (from TccMapRef) that releases the lock-up, at or above throttle TccMapDropThrottle
+TccMapDropMaxLow:
+        dc.b    $A4                                      ; Lock-up: MAP drop (from TccMapRef) that releases the lock-up, below throttle TccMapDropThrottle
+TccBrakeTimeMin:
+        dc.b    $1F                                      ; Lock-up: with the brake switch on, lock-up is allowed only while BrakeOnTime is above this value
 
 ;---------------------------------------------------------------------------------------------------
-; AcThrottleUpper ($0430): 2D table, 5 points, unsigned
-; A/C throttle logic (AcCutControl), ControlFlags943 bit 7 clear: throttle at or above this value against vehicle speed sets bit 7
+; TccHoldThrottleMax ($0430): 2D table, 5 points, unsigned
+; Torque converter lock-up (TccLockupControl), lock-up applied: throttle at or above this value against vehicle speed releases it
 ; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: VehicleSpeed
 ; Read at $1A2CC
 ;---------------------------------------------------------------------------------------------------
-AcThrottleUpper:
+TccHoldThrottleMax:
         dc.b    5,$80                                    ; points, flags
         dc.b    70,5, 76,28, 90,56, 110,92, 180,197      ; x, y
 
 
 ;---------------------------------------------------------------------------------------------------
-; AcThrottleLower ($043C): 2D table, 1 points, unsigned
-; As AcThrottleUpper: throttle below this value sets bit 7 too
+; TccHoldThrottleMin ($043C): 2D table, 1 points, unsigned
+; As TccHoldThrottleMax: throttle below this value releases it too
 ; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: VehicleSpeed
 ; Read at $1A2DC
 ;---------------------------------------------------------------------------------------------------
-AcThrottleLower:
+TccHoldThrottleMin:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,4                                    ; x, y
 
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; AcThrottleUpperSet ($0448): 2D table, 5 points, unsigned
-; ControlFlags943 bit 7 set: throttle at or above this value against vehicle speed keeps bit 7
+; TccApplyThrottleMax ($0448): 2D table, 5 points, unsigned
+; Lock-up released: throttle at or above this value against vehicle speed keeps it released
 ; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: VehicleSpeed
 ; Read at $1A2EE
 ;---------------------------------------------------------------------------------------------------
-AcThrottleUpperSet:
+TccApplyThrottleMax:
         dc.b    5,$80                                    ; points, flags
         dc.b    76,6, 80,10, 90,33, 110,77, 200,192      ; x, y
 
 
 ;---------------------------------------------------------------------------------------------------
-; AcThrottleLowerSet ($0454): 2D table, 1 points, unsigned
-; ControlFlags943 bit 7 set: throttle below this value keeps bit 7; otherwise bit 7 clears after the delay $04EE/$04EF (AcCutTimer)
+; TccApplyThrottleMin ($0454): 2D table, 1 points, unsigned
+; Lock-up released: throttle below this value keeps it released; between this and TccApplyThrottleMax the lock-up is applied after the delay TccApplyDelay or TccApplyDelayLow (TccApplyTimer)
 ; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: VehicleSpeed
 ; Read at $1A2FE
 ;---------------------------------------------------------------------------------------------------
-AcThrottleLowerSet:
+TccApplyThrottleMin:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,6                                    ; x, y
 
@@ -7277,8 +7278,8 @@ BitCollectMaps:
         dc.b    $00,$00,$00,$02                          ; unused
         dc.b    $05,$32,$02,$01                          ; out bit 0 <- SwitchInputs2 & $02 (speed control switch)
 ; map 2 ($437B): used by SciSendByte
-        dc.b    $05,$27,$80,$80                          ; out bit 7 <- ControlFlags943 & $80 (A/C cut active (AcCutControl timer running))
-        dc.b    $05,$27,$40,$40                          ; out bit 6 <- ControlFlags943 & $40 (set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire))
+        dc.b    $05,$27,$80,$80                          ; out bit 7 <- ControlFlags943 & $80 (speed control servo output, probably the vacuum solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off (at reset and with speed control off), cleared while the servo command is positive; not the torque converter lock-up, which is FanBusFlags bit 7 in family C)
+        dc.b    $05,$27,$40,$40                          ; out bit 6 <- ControlFlags943 & $40 (speed control servo output, probably the vent solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off with speed control off, cleared while engaged (servo command zero or positive))
         dc.b    $08,$02,$08,$20                          ; out bit 5 <- IoStatus2 & $08 (bit 3)
         dc.b    $05,$27,$10,$10                          ; out bit 4 <- ControlFlags943 & $10 (ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it)
         dc.b    $05,$28,$20,$08                          ; out bit 3 <- ControlFlags944 & $20 (output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read)
@@ -7286,8 +7287,8 @@ BitCollectMaps:
         dc.b    $05,$28,$04,$02                          ; out bit 1 <- ControlFlags944 & $04 (EGR solenoid on (EgrEnable))
         dc.b    $05,$27,$01,$01                          ; out bit 0 <- ControlFlags943 & $01 (A/C clutch relay on (AcCutLogic); the idle code reads it)
 ; map 3 ($439B): used by SciSendByte
-        dc.b    $05,$27,$80,$80                          ; out bit 7 <- ControlFlags943 & $80 (A/C cut active (AcCutControl timer running))
-        dc.b    $05,$27,$40,$40                          ; out bit 6 <- ControlFlags943 & $40 (set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire))
+        dc.b    $05,$27,$80,$80                          ; out bit 7 <- ControlFlags943 & $80 (speed control servo output, probably the vacuum solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off (at reset and with speed control off), cleared while the servo command is positive; not the torque converter lock-up, which is FanBusFlags bit 7 in family C)
+        dc.b    $05,$27,$40,$40                          ; out bit 6 <- ControlFlags943 & $40 (speed control servo output, probably the vent solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off with speed control off, cleared while engaged (servo command zero or positive))
         dc.b    $08,$02,$08,$20                          ; out bit 5 <- IoStatus2 & $08 (bit 3)
         dc.b    $05,$27,$10,$10                          ; out bit 4 <- ControlFlags943 & $10 (ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it)
         dc.b    $08,$02,$02,$08                          ; out bit 3 <- IoStatus2 & $02 (bit 1)
@@ -7295,8 +7296,8 @@ BitCollectMaps:
         dc.b    $05,$28,$04,$02                          ; out bit 1 <- ControlFlags944 & $04 (EGR solenoid on (EgrEnable))
         dc.b    $05,$27,$01,$01                          ; out bit 0 <- ControlFlags943 & $01 (A/C clutch relay on (AcCutLogic); the idle code reads it)
 ; map 4 ($43BB): used by SciSendByte
-        dc.b    $05,$27,$80,$80                          ; out bit 7 <- ControlFlags943 & $80 (A/C cut active (AcCutControl timer running))
-        dc.b    $05,$27,$40,$40                          ; out bit 6 <- ControlFlags943 & $40 (set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire))
+        dc.b    $05,$27,$80,$80                          ; out bit 7 <- ControlFlags943 & $80 (speed control servo output, probably the vacuum solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off (at reset and with speed control off), cleared while the servo command is positive; not the torque converter lock-up, which is FanBusFlags bit 7 in family C)
+        dc.b    $05,$27,$40,$40                          ; out bit 6 <- ControlFlags943 & $40 (speed control servo output, probably the vent solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off with speed control off, cleared while engaged (servo command zero or positive))
         dc.b    $08,$02,$08,$20                          ; out bit 5 <- IoStatus2 & $08 (bit 3)
         dc.b    $05,$27,$10,$10                          ; out bit 4 <- ControlFlags943 & $10 (ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it)
         dc.b    $08,$02,$01,$08                          ; out bit 3 <- IoStatus2 & $01 (bit 0)
@@ -7320,7 +7321,7 @@ BitCollectMaps:
         dc.b    $00,$00,$00,$08                          ; unused
         dc.b    $05,$26,$40,$04                          ; out bit 2 <- FanBusFlags & $40 (bit 6)
         dc.b    $08,$03,$40,$02                          ; out bit 1 <- IoStatus3 & $40 (leak detection pump solenoid status (LdpSolenoidCheck))
-        dc.b    $05,$26,$80,$01                          ; out bit 0 <- FanBusFlags & $80 (bit 7)
+        dc.b    $05,$26,$80,$01                          ; out bit 0 <- FanBusFlags & $80 (torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs ($FF) and when a lock-up condition fails, cleared after the apply delay (lock-up applied); sent to the output driver (map 6 bit 0, SciSendByte), read by TccMonitor and AcClutchSpark. In 05293190AC this flag is ControlFlags943 bit 7)
 ; map 7 ($441B): used by SwitchInputsRead
         dc.b    $00,$00,$00,$80                          ; unused
         dc.b    $00,$00,$00,$40                          ; unused
@@ -7376,8 +7377,8 @@ BitCollectMaps:
         dc.b    $05,$35,$02,$02                          ; out bit 1 <- SpeedCtlSwitchFlags & $02 (bit 1)
         dc.b    $05,$35,$01,$01                          ; out bit 0 <- SpeedCtlSwitchFlags & $01 (bit 0)
 ; map 13 ($44DB): used by SwitchBitsCollect
-        dc.b    $05,$27,$80,$80                          ; out bit 7 <- ControlFlags943 & $80 (A/C cut active (AcCutControl timer running))
-        dc.b    $05,$27,$40,$40                          ; out bit 6 <- ControlFlags943 & $40 (set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire))
+        dc.b    $05,$27,$80,$80                          ; out bit 7 <- ControlFlags943 & $80 (speed control servo output, probably the vacuum solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off (at reset and with speed control off), cleared while the servo command is positive; not the torque converter lock-up, which is FanBusFlags bit 7 in family C)
+        dc.b    $05,$27,$40,$40                          ; out bit 6 <- ControlFlags943 & $40 (speed control servo output, probably the vent solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off with speed control off, cleared while engaged (servo command zero or positive))
         dc.b    $05,$27,$20,$20                          ; out bit 5 <- ControlFlags943 & $20 (bit 5)
         dc.b    $05,$27,$10,$10                          ; out bit 4 <- ControlFlags943 & $10 (ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it)
         dc.b    $05,$27,$08,$08                          ; out bit 3 <- ControlFlags943 & $08 (fuel pump relay on, probably (set and cleared with bit 4))
@@ -7394,8 +7395,8 @@ BitCollectMaps:
         dc.b    $05,$28,$02,$02                          ; out bit 1 <- ControlFlags944 & $02 (toggled by ActuatorTestMain, not read)
         dc.b    $05,$26,$40,$01                          ; out bit 0 <- FanBusFlags & $40 (bit 6)
 ; map 15 ($451B): used by SwitchBitsCollect
-        dc.b    $05,$27,$80,$80                          ; out bit 7 <- ControlFlags943 & $80 (A/C cut active (AcCutControl timer running))
-        dc.b    $05,$27,$40,$40                          ; out bit 6 <- ControlFlags943 & $40 (set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire))
+        dc.b    $05,$27,$80,$80                          ; out bit 7 <- ControlFlags943 & $80 (speed control servo output, probably the vacuum solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off (at reset and with speed control off), cleared while the servo command is positive; not the torque converter lock-up, which is FanBusFlags bit 7 in family C)
+        dc.b    $05,$27,$40,$40                          ; out bit 6 <- ControlFlags943 & $40 (speed control servo output, probably the vent solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off with speed control off, cleared while engaged (servo command zero or positive))
         dc.b    $05,$27,$20,$20                          ; out bit 5 <- ControlFlags943 & $20 (bit 5)
         dc.b    $05,$27,$10,$10                          ; out bit 4 <- ControlFlags943 & $10 (ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it)
         dc.b    $05,$27,$08,$08                          ; out bit 3 <- ControlFlags943 & $08 (fuel pump relay on, probably (set and cleared with bit 4))
@@ -7412,9 +7413,9 @@ BitCollectMaps:
         dc.b    $05,$28,$02,$02                          ; out bit 1 <- ControlFlags944 & $02 (toggled by ActuatorTestMain, not read)
         dc.b    $05,$28,$01,$01                          ; out bit 0 <- ControlFlags944 & $01 (starter cut active (StarterCut))
 ; map 17 ($455B): used by SwitchBitsCollect
-        dc.b    $05,$27,$80,$80                          ; out bit 7 <- ControlFlags943 & $80 (A/C cut active (AcCutControl timer running))
-        dc.b    $05,$27,$40,$40                          ; out bit 6 <- ControlFlags943 & $40 (set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire))
-        dc.b    $05,$26,$80,$20                          ; out bit 5 <- FanBusFlags & $80 (bit 7)
+        dc.b    $05,$27,$80,$80                          ; out bit 7 <- ControlFlags943 & $80 (speed control servo output, probably the vacuum solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off (at reset and with speed control off), cleared while the servo command is positive; not the torque converter lock-up, which is FanBusFlags bit 7 in family C)
+        dc.b    $05,$27,$40,$40                          ; out bit 6 <- ControlFlags943 & $40 (speed control servo output, probably the vent solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off with speed control off, cleared while engaged (servo command zero or positive))
+        dc.b    $05,$26,$80,$20                          ; out bit 5 <- FanBusFlags & $80 (torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs ($FF) and when a lock-up condition fails, cleared after the apply delay (lock-up applied); sent to the output driver (map 6 bit 0, SciSendByte), read by TccMonitor and AcClutchSpark. In 05293190AC this flag is ControlFlags943 bit 7)
         dc.b    $05,$27,$10,$10                          ; out bit 4 <- ControlFlags943 & $10 (ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it)
         dc.b    $05,$27,$08,$08                          ; out bit 3 <- ControlFlags943 & $08 (fuel pump relay on, probably (set and cleared with bit 4))
         dc.b    $05,$27,$04,$04                          ; out bit 2 <- ControlFlags943 & $04 (output toggled by EgrOutputTest, not read)
@@ -7430,8 +7431,8 @@ BitCollectMaps:
         dc.b    $05,$28,$02,$02                          ; out bit 1 <- ControlFlags944 & $02 (toggled by ActuatorTestMain, not read)
         dc.b    $05,$28,$01,$01                          ; out bit 0 <- ControlFlags944 & $01 (starter cut active (StarterCut))
 ; map 19 ($459B): used by SwitchBitsCollect
-        dc.b    $05,$27,$80,$80                          ; out bit 7 <- ControlFlags943 & $80 (A/C cut active (AcCutControl timer running))
-        dc.b    $05,$27,$40,$40                          ; out bit 6 <- ControlFlags943 & $40 (set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire))
+        dc.b    $05,$27,$80,$80                          ; out bit 7 <- ControlFlags943 & $80 (speed control servo output, probably the vacuum solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off (at reset and with speed control off), cleared while the servo command is positive; not the torque converter lock-up, which is FanBusFlags bit 7 in family C)
+        dc.b    $05,$27,$40,$40                          ; out bit 6 <- ControlFlags943 & $40 (speed control servo output, probably the vent solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off with speed control off, cleared while engaged (servo command zero or positive))
         dc.b    $05,$27,$20,$20                          ; out bit 5 <- ControlFlags943 & $20 (bit 5)
         dc.b    $05,$27,$10,$10                          ; out bit 4 <- ControlFlags943 & $10 (ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it)
         dc.b    $05,$27,$08,$08                          ; out bit 3 <- ControlFlags943 & $08 (fuel pump relay on, probably (set and cleared with bit 4))
@@ -7445,7 +7446,7 @@ BitCollectMaps:
         dc.b    $05,$28,$10,$10                          ; out bit 4 <- ControlFlags944 & $10 (radiator fan relay, probably (FanControl, BusTempFlag, output test))
         dc.b    $05,$28,$08,$08                          ; out bit 3 <- ControlFlags944 & $08 (second fan relay, probably; driven only with A/C fitted)
         dc.b    $05,$28,$04,$04                          ; out bit 2 <- ControlFlags944 & $04 (EGR solenoid on (EgrEnable))
-        dc.b    $05,$26,$80,$02                          ; out bit 1 <- FanBusFlags & $80 (bit 7)
+        dc.b    $05,$26,$80,$02                          ; out bit 1 <- FanBusFlags & $80 (torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs ($FF) and when a lock-up condition fails, cleared after the apply delay (lock-up applied); sent to the output driver (map 6 bit 0, SciSendByte), read by TccMonitor and AcClutchSpark. In 05293190AC this flag is ControlFlags943 bit 7)
         dc.b    $05,$26,$40,$01                          ; out bit 0 <- FanBusFlags & $40 (bit 6)
 ; map 21 ($45DB): used by CcdA4StatusBytes
         dc.b    $02,$2E,$06,$80                          ; out bit 7 <- SensorFaultFlags2 & $06 (upstream O2 sensor 2 circuit fault (P0151 or P0152); downstream O2 sensor 1 failed (O2CheckEnable))
@@ -11396,10 +11397,10 @@ L070C4:
         LDAA    #$02
         BRSET   >Options0324,#$08,L070E0                 ; bit 3: manual transmission: the gear state, park/neutral, starter-cut and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, StarterCut, IdleRpmTarget and others); set in 05007038 and 05293148AA
         LDAA    #$03
-        BRSET   >EquipmentFlags,Z,#$10,L070E0            ; bit 4: A/C requested (AcRequestUpdate)
+        BRSET   >EquipmentFlags,Z,#$10,L070E0            ; bit 4: PCM torque converter lock-up control on (TccEnableUpdate): 3-speed automatic without a transmission module; cleared with a manual or with bit 5
         LDAA    #$01
 L070E0:
-        STAA    <Ac058,Z
+        STAA    <TransmissionType,Z
         BRCLR   >Options0335,#$02,L070EC                 ; bit 1: leak detection pump fitted (LDP monitor and tests); copied to EquipmentFlags bit 3 at reset; set in 05007038, clear in 05293148AA
         BSET    <EquipmentFlags,Z,#$08                   ; bit 3: copy of Options0335 bit 1 (leak detection pump fitted) at reset
 L070EC:
@@ -11664,8 +11665,8 @@ MainLoop:
         JSR     MisfireEnableMain
         JSR     ObdMonitorMain
         JSR     CalcLoadValue
-        JSR     AcRequestUpdate
-        JSR     AcCutControl
+        JSR     TccEnableUpdate
+        JSR     TccLockupControl
         JSR     LdpPurgedCheck
         JSR     KnockEnrichment
         JSR     O2LowVoltMonitor

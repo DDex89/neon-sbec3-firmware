@@ -70,7 +70,7 @@
  "Options0333": {
   "7": "EVAP purge solenoid fitted",
   "6": "PWM output C18 fitted (PwmC18Main, PwmC18CircuitCheck)",
-  "5": "A/C request variant (AcRequestUpdate)",
+  "5": "force PCM torque converter lock-up control on (TccEnableUpdate)",
   "4": "flex learning variant (FlexLearnMain, FlexIdleLearn, FlexEstimate)",
   "2": "starter cut / park-neutral variant (StarterCut, PnSwitchMonitor)",
   "1": "ignition output variant (Isr_GPT_IC1, OutputTestOcFire)",

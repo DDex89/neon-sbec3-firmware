@@ -502,7 +502,7 @@ EgrMonFlags      equ $0289        ; $F8289
 EgrMonPhaseTimer equ $028C        ; $F828C
 CalcEngine533    equ $028E        ; $F828E
 EgrFlow589       equ $028F        ; $F828F
-AcCutFlags       equ $02A6        ; $F82A6
+TccMapDropFlags  equ $02A6        ; $F82A6
 BrakeOnTime      equ $02A9        ; $F82A9
 RpmSpeedRatioFiltered equ $02AA        ; $F82AA
 TccMonTimer      equ $02AC        ; $F82AC
@@ -936,7 +936,7 @@ SystemTestRejects equ $0494        ; $F8494
 SystemTestMode   equ $0495        ; $F8495
 SystemTestValue  equ $0496        ; $F8496
 ControlFlags943  equ $0498        ; $F8498
-;                 bit 7: A/C cut active (AcCutControl timer running)
+;                 bit 7: torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs and when a lock-up condition fails, cleared after the apply delay (lock-up applied); read by TccMonitor and AcClutchSpark
 ;                 bit 6: set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire)
 ;                 bit 4: ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it
 ;                 bit 3: fuel pump relay on, probably (set and cleared with bit 4)

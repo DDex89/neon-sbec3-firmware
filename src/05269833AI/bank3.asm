@@ -211,7 +211,7 @@ L30300:
         BRCLR   >BusModuleFlags,Z,#$80,L3031E            ; bit 7: transmission module message seen on the bus (CcdReceive, PciReceive)
         BSET    <EquipmentFlags,Z,#$20                   ; bit 5: automatic transmission: calibration bit $032E.5, or the transmission module seen on the bus
         LDAB    #$04
-        STAB    <Ac058,Z
+        STAB    <TransmissionType,Z
 L3031E:
         LDAA    $01,Y
         ANDA    #$07
@@ -1706,7 +1706,7 @@ L3138E:
         BRCLR   >BusModuleFlags,Z,#$80,L313AE            ; bit 7: transmission module message seen on the bus (CcdReceive, PciReceive)
         BSET    <EquipmentFlags,Z,#$20                   ; bit 5: automatic transmission: calibration bit $032E.5, or the transmission module seen on the bus
         LDAB    #$04
-        STAB    <Ac058,Z
+        STAB    <TransmissionType,Z
 L313AE:
         BCLR    >BusModuleFlags,Z,#$02                   ; bit 1: body/transmission bus message timed out (BodyBusTimeout); cleared by each received message
         CLR     >BodyMsgTimeout,Z
@@ -7225,7 +7225,7 @@ L35F96:
 ; Called from: OutputTestDispatch
 ;---------------------------------------------------------------------------------------------------
 FanTestToggle2:
-        BRCLR   >Options0333,#$20,L35FAC                 ; bit 5: A/C request variant (AcRequestUpdate)
+        BRCLR   >Options0333,#$20,L35FAC                 ; bit 5: force PCM torque converter lock-up control on (TccEnableUpdate)
         BSET    >FanBusFlags,Z,#$04                      ; bit 2: flex idle learning active, reported on the bus (FlexIdleEnable, FlexColdStart)
         BRSET   >MainLoopCounter,Z,#$80,L35FAC
         BCLR    >FanBusFlags,Z,#$04                      ; bit 2: flex idle learning active, reported on the bus (FlexIdleEnable, FlexColdStart)
@@ -8642,7 +8642,7 @@ L3813C:
 L3814A:
         CPY     #$4000
         BNE     L38156
-        BRCLR   >EquipmentFlags,Z,#$10,L3815A            ; bit 4: A/C requested (AcRequestUpdate)
+        BRCLR   >EquipmentFlags,Z,#$10,L3815A            ; bit 4: PCM torque converter lock-up control on (TccEnableUpdate): 3-speed automatic without a transmission module; cleared with a manual or with bit 5
 L38156:
         JSR     ReportFault
 L3815A:

@@ -59,13 +59,13 @@ EquipmentFlags   equ $0055        ; $F8055
 ;                 bit 7: A/C fitted (EquipmentDetect)
 ;                 bit 6: speed control fitted (EquipmentDetect, EquipmentProbe)
 ;                 bit 5: automatic transmission: calibration bit $032E.5, or the transmission module seen on the bus
-;                 bit 4: A/C requested (AcRequestUpdate)
+;                 bit 4: PCM torque converter lock-up control on (TccEnableUpdate): 3-speed automatic without a transmission module; cleared with a manual or with bit 5
 ;                 bit 3: copy of calibration bit $033E.1 at reset; not read
 ;                 bit 2: power steering pressure switch fitted (calibration bit $0331.3, or EquipmentDetect)
 ;                 bit 1: copy of calibration bit $0335.3 at reset; not read
 ;                 bit 0: copy of calibration bit $0330.4 at reset; not read
 BusTempFlags2    equ $0056        ; $F8056
-Ac058            equ $0058        ; $F8058
+TransmissionType equ $0058        ; $F8058
 CalTypeCopy      equ $0059        ; $F8059
 PurgeCellTrim1   equ $006A        ; $F806A
 PurgeCellTrim2   equ $006B        ; $F806B
@@ -1658,7 +1658,7 @@ FanBusFlags      equ $0942        ; $F8942
 ;                 bit 1: charge lamp off: no charge fault and battery not low (ChargeLampRequest)
 ;                 bit 0: fan request on the bus (BusTempFlag, output test)
 ControlFlags943  equ $0943        ; $F8943
-;                 bit 7: A/C cut active (AcCutControl timer running)
+;                 bit 7: torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs and when a lock-up condition fails, cleared after the apply delay (lock-up applied); read by TccMonitor and AcClutchSpark
 ;                 bit 6: set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire)
 ;                 bit 4: ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it
 ;                 bit 3: fuel pump relay on, probably (set and cleared with bit 4)
@@ -2105,11 +2105,11 @@ EgrZeroFlags     equ $0B4C        ; $F8B4C
 ;                 bit 1: EGR zero check step started (EgrZeroCheck)
 ;                 bit 0: EGR zero position learnt (EgrZeroPos, EgrZeroCheck)
 EgrZeroTimer     equ $0B4D        ; $F8B4D
-AcCutFlags       equ $0B4E        ; $F8B4E
-AcCutTimer       equ $0B4F        ; $F8B4F
-AcCutMapRef      equ $0B50        ; $F8B50
+TccMapDropFlags  equ $0B4E        ; $F8B4E
+TccApplyTimer    equ $0B4F        ; $F8B4F
+TccMapRef        equ $0B50        ; $F8B50
 BrakeOnTime      equ $0B51        ; $F8B51
-AcB56            equ $0B52        ; $F8B52
+TccEnableCount   equ $0B52        ; $F8B52
 EgrMonTimer      equ $0B54        ; $F8B54
 IdleRpmRefStart  equ $0C00        ; $F8C00
 StarterCutTimer  equ $0C01        ; $F8C01

@@ -146,3 +146,29 @@ QSPI transmit RAM and SPCR2 set-up at reset, then QspiCommandInit when the QSPI 
 RTS only. Called from TipInFuelControl and IacFuelControl where 05293190AC calls FlexFactorApply.
 The other EmptyHook routines are also RTS only: empty slots of the main loop (08DBC, 102DA,
 10896, 10898, 15564, 1DF30) and of the PIT (0AE60, with Options032C bit 4).
+
+## 1A1B8 TccEnableUpdate
+Clears EquipmentFlags bit 4 (PCM torque converter lock-up control) with a manual (Options0324
+bit 3) or with EquipmentFlags bit 5 (transmission module on the bus). Otherwise sets it, and
+TransmissionType = 3, with Options032C bit 5, or once the engine turns and TccEnableCount reaches 3:
+the count steps every 256 passes while BusMsgBEFlags bit 6 is set or bit 4 is clear, and is
+cleared otherwise. The bit stays set once set. Named AcRequestUpdate before 2026-11-29.
+
+## 1A210 TccLockupControl
+Torque converter lock-up of a PCM-controlled 3-speed automatic (31TH), run while EquipmentFlags
+bit 4 is set. Lock-up flag FanBusFlags bit 7: set = lock-up off, clear = applied; it goes to the
+output driver (map 6 bit 0). Set at once with the throttle closed, out of gear (DriveFlags bit 5),
+coolant below TccCoolantMin, the brake on while BrakeOnTime is not above TccBrakeTimeMin, a throttle
+or MAP sensor fault or some stored faults, a MAP rise from TccMapRef of TccMapRiseMax or more below
+speed TccSpeedSplit, or a MAP drop of TccMapDropMax (TccMapDropMaxLow below throttle
+TccMapDropThrottle). While applied, the throttle must stay below TccHoldThrottleMax and not below
+TccHoldThrottleMin against vehicle speed. While off, the throttle must be inside TccApplyThrottleMin
+to TccApplyThrottleMax for TccApplyDelay (TccApplyDelayLow below TccSpeedSplit) before the flag
+clears. Actuator test steps $0F and $14 toggle the flag with MainLoopCounter bit 7. TccMapRef takes
+MAP at the rate set by TccMapRefMask ($042A). In 05293148AA the calibration ($0426-$045F) equals the
+FCC 31TH SOHC automatic 4874156 PTU values. Named AcCutControl before 2026-11-29.
+
+## 1DD6A AcClutchSpark
+A/C clutch spark correction (the real A/C). Runs only with the drivetrain coupled: a manual
+(Options0324 bit 3), a transmission module with BusFlags9CE bit 7 set (lock-up on the bus,
+probably), or the PCM lock-up applied (FanBusFlags bit 7 clear).

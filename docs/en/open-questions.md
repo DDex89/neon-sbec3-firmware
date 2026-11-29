@@ -37,6 +37,21 @@ texts themselves.
 - `SwitchInputs2` bit 6 is the power steering pressure switch (the P0551 test and the idle adders);
   the constant formerly called `IacAcRequestAdder` is `IacPsSwitchAdder`. Bit 7 is the A/C request
   switch, bit 4 the speed control on/off switch.
+- The routines formerly called `AcControl`, `AcRequestUpdate` and `AcCutControl` control the torque
+  converter lock-up of a PCM-controlled 3-speed automatic (31TH), not the A/C: they are now
+  `TccControl`, `TccEnableUpdate` and `TccLockupControl`. `TccEnableUpdate` clears `EquipmentFlags`
+  bit 4 with a manual or with a transmission module on the bus (bit 5), and sets it with an option
+  bit (`Options0333` bit 5; `Options032C` bit 5 in family C) or when the module's bus message is
+  missing. `TccLockupControl` needs the transmission in gear, warm coolant, no brake, no sensor fault
+  and a steady MAP, and keeps the throttle inside a speed-dependent window (`TccHoldThrottle*`,
+  `TccApplyThrottle*`, with an apply delay). Its flag (`ControlFlags943` bit 7; `FanBusFlags` bit 7
+  in family C, where `ControlFlags943` bits 7 and 6 drive the speed control servo) goes to the
+  output driver, is set = off at reset, and is read by `TccMonitor` (P0740). In 05293148AA the
+  calibration $0426-$045F equals the PTU values of the FCC 31TH SOHC automatic 4874156
+  (`ControlPTU_MM`). The constants `AcCut*` and tables `AcThrottle*` are `Tcc*`; `Ac058` is
+  `TransmissionType` (1 automatic, 2 manual, 3 PCM lock-up, 4 transmission module; family C).
+  `AcClutchSpark` is a real A/C routine; it runs only with the drivetrain coupled (manual or lock-up
+  applied).
 - The curve formerly called `FlexSensorCurve` is the catalyst temperature sensor curve
   (`CatTempSensorCurve`): `CatTempMonitor` reports P1482/P1483 (sensor shorted low/high) and P1484
   (overheat) for it. Input $0A8E is shared with the flex-fuel sensor.
