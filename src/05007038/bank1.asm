@@ -4266,7 +4266,7 @@ SpeedCtlEngageCalc:
         LDAA    >SpeedCtlSetSpeed,Z
         LDX     #SpeedCtlEngagePos
         BRCLR   >EquipmentFlags,Z,#$20,L12CB6            ; bit 5: automatic transmission: set at reset with Options0324 bit 1, or by CcdReceive when the transmission module is seen on the bus
-        LDX     #SpeedCtlEngagePosAC
+        LDX     #SpeedCtlEngagePosAtx
 L12CB6:
         JSR     Lookup2D
         BPL     L12CBE
@@ -6906,7 +6906,7 @@ L14756:
         BRCLR   >EquipmentFlags,Z,#$04,L14772            ; bit 2: power steering pressure switch fitted (EquipmentDetect, PspPresentCounter)
         BRSET   >FaultSet0F,Z,#$08,L14772
         BRCLR   >SwitchInputs2,Z,#$40,L14772             ; bit 6: power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 2)
-        ADDA    >VacLeakAcReqAdder
+        ADDA    >VacLeakPsAdder
         BCC     L14772
         LDAA    #$FF
 L14772:
@@ -15442,7 +15442,8 @@ L1A20E:
 ; Torque converter lock-up of a PCM-controlled 3-speed automatic (31TH), run while EquipmentFlags
 ; bit 4 is set. Lock-up flag FanBusFlags bit 7: set = lock-up off, clear = applied; it goes to the
 ; output driver (map 6 bit 0). Set at once with the throttle closed, out of gear (DriveFlags bit 5),
-; coolant below TccCoolantMin, the brake on while BrakeOnTime is not above TccBrakeTimeMin, a throttle
+; coolant below TccCoolantMin, the brake on while BrakeOnTime (time with the brake on, steps of about 1.5 s) is not above TccBrakeTimeMin, so a
+; brake switch read as on for longer no longer blocks the lock-up, a throttle
 ; or MAP sensor fault or some stored faults, a MAP rise from TccMapRef of TccMapRiseMax or more below
 ; speed TccSpeedSplit, or a MAP drop of TccMapDropMax (TccMapDropMaxLow below throttle
 ; TccMapDropThrottle). While applied, the throttle must stay below TccHoldThrottleMax and not below
@@ -21283,24 +21284,24 @@ L1DF5E:
         BRCLR   >DriveFlags,Z,#$20,L1DFAE                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
 L1DF64:
         LDAA    >ThrottleAboveClosed,Z
-        CMPA    >SpeedDampThrottleMinAC
+        CMPA    >SpeedDampThrottleMinAtx
         BRSET   >EquipmentFlags,Z,#$20,L1DF76            ; bit 5: automatic transmission: set at reset with Options0324 bit 1, or by CcdReceive when the transmission module is seen on the bus
         CMPA    >SpeedDampThrottleMin
 L1DF76:
         BLS     L1DFAE
         LDAA    >Map,Z
-        CMPA    >SpeedDampMapMinAC
+        CMPA    >SpeedDampMapMinAtx
         BRSET   >EquipmentFlags,Z,#$20,L1DF8A            ; bit 5: automatic transmission: set at reset with Options0324 bit 1, or by CcdReceive when the transmission module is seen on the bus
         CMPA    >SpeedDampMapMin
 L1DF8A:
         BLS     L1DFAE
         LDAB    <VehicleSpeed,Z
-        CMPB    >SpeedDampSpeedMinAC
+        CMPB    >SpeedDampSpeedMinAtx
         BRSET   >EquipmentFlags,Z,#$20,L1DF9C            ; bit 5: automatic transmission: set at reset with Options0324 bit 1, or by CcdReceive when the transmission module is seen on the bus
         CMPB    >SpeedDampSpeedMin
 L1DF9C:
         BCS     L1DFFC
-        CMPB    >SpeedDampSpeedMaxAC
+        CMPB    >SpeedDampSpeedMaxAtx
         BRSET   >EquipmentFlags,Z,#$20,L1DFAC            ; bit 5: automatic transmission: set at reset with Options0324 bit 1, or by CcdReceive when the transmission module is seen on the bus
         CMPB    >SpeedDampSpeedMax
 L1DFAC:
@@ -21348,12 +21349,12 @@ L1DFFC:
 L1E012:
         STAA    <Scratch5,Z
         LDAA    <VehicleSpeed,Z
-        LDX     #SpeedRpmRefAC
+        LDX     #SpeedRpmRefAtx
         BRSET   >EquipmentFlags,Z,#$20,L1E024            ; bit 5: automatic transmission: set at reset with Options0324 bit 1, or by CcdReceive when the transmission module is seen on the bus
         LDX     #SpeedRpmRef
 L1E024:
         BRSET   >SwitchInputs,Z,#$01,L1E038              ; bit 0: brake switch (BrakeSwitchMonitor, idle, speed damping, purge test)
-        LDX     #SpeedRpmRef2AC
+        LDX     #SpeedRpmRef2Atx
         BRSET   >EquipmentFlags,Z,#$20,L1E038            ; bit 5: automatic transmission: set at reset with Options0324 bit 1, or by CcdReceive when the transmission module is seen on the bus
         LDX     #SpeedRpmRef2
 L1E038:

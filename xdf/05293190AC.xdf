@@ -7723,8 +7723,8 @@
   </XDFAXIS>
  </XDFTABLE>
  <XDFTABLE uniqueid="0x1CD" flags="0x0">
-  <title>SpeedRpmRefAC</title>
-  <description>As SpeedRpmRef with A/C requested $20BF, 2D; inputs: VehicleSpeed</description>
+  <title>SpeedRpmRefAtx</title>
+  <description>As SpeedRpmRef with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus) $20BF, 2D; inputs: VehicleSpeed</description>
   <CATEGORYMEM index="0" category="11" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -7759,8 +7759,8 @@
   </XDFAXIS>
  </XDFTABLE>
  <XDFTABLE uniqueid="0x1CE" flags="0x0">
-  <title>SpeedRpmRef2AC</title>
-  <description>As SpeedRpmRef2 with A/C requested $20CF, 2D; inputs: VehicleSpeed</description>
+  <title>SpeedRpmRef2Atx</title>
+  <description>As SpeedRpmRef2 with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus) $20CF, 2D; inputs: VehicleSpeed</description>
   <CATEGORYMEM index="0" category="11" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -10174,8 +10174,8 @@
   </XDFAXIS>
  </XDFTABLE>
  <XDFTABLE uniqueid="0x20F" flags="0x0">
-  <title>IdleTargetRpmPN</title>
-  <description>Target idle speed against coolant in P/N (with calibration bit Options032E bit 6 clear) $2690, 2D; inputs: CoolantTemp</description>
+  <title>IdleTargetRpmDrive</title>
+  <description>Target idle speed against coolant in gear on an automatic (DriveFlags bit 5 set, manual bit clear: Options032E bit 6 in 05293190AC, Options0324 bit 3 in family C); IdleTargetRpm otherwise $2690, 2D; inputs: CoolantTemp</description>
   <CATEGORYMEM index="0" category="1" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -10902,8 +10902,8 @@
   </XDFAXIS>
  </XDFTABLE>
  <XDFTABLE uniqueid="0x223" flags="0x0">
-  <title>IacGearDelayCoolantAC</title>
-  <description>As IacGearDelayCoolant with A/C requested $27B0, 2D; inputs: CoolantTemp</description>
+  <title>IacGearDelayCoolantAtx</title>
+  <description>As IacGearDelayCoolant with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus) $27B0, 2D; inputs: CoolantTemp</description>
   <CATEGORYMEM index="0" category="1" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -10974,8 +10974,8 @@
   </XDFAXIS>
  </XDFTABLE>
  <XDFTABLE uniqueid="0x225" flags="0x0">
-  <title>IacGearTimeCoolantAC</title>
-  <description>As IacGearTimeCoolant with A/C requested $27C4, 2D; inputs: CoolantTemp</description>
+  <title>IacGearTimeCoolantAtx</title>
+  <description>As IacGearTimeCoolant with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus) $27C4, 2D; inputs: CoolantTemp</description>
   <CATEGORYMEM index="0" category="1" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -11046,8 +11046,8 @@
   </XDFAXIS>
  </XDFTABLE>
  <XDFTABLE uniqueid="0x227" flags="0x0">
-  <title>IacGearTimeFactorAC</title>
-  <description>As IacGearTimeFactor with A/C requested $27D8, 2D; inputs: IacGearTime</description>
+  <title>IacGearTimeFactorAtx</title>
+  <description>As IacGearTimeFactor with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus) $27D8, 2D; inputs: IacGearTime</description>
   <CATEGORYMEM index="0" category="1" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -11118,8 +11118,8 @@
   </XDFAXIS>
  </XDFTABLE>
  <XDFTABLE uniqueid="0x229" flags="0x0">
-  <title>IacDroopStepCoolantAC</title>
-  <description>As IacDroopStepCoolant with A/C requested $27EC, 2D; inputs: CoolantTemp</description>
+  <title>IacDroopStepCoolantAtx</title>
+  <description>As IacDroopStepCoolant with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus) $27EC, 2D; inputs: CoolantTemp</description>
   <CATEGORYMEM index="0" category="1" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -11190,8 +11190,8 @@
   </XDFAXIS>
  </XDFTABLE>
  <XDFTABLE uniqueid="0x22B" flags="0x0">
-  <title>ShiftIdleRateCoolantAC</title>
-  <description>As ShiftIdleRateCoolant with A/C requested $27FE, 2D; inputs: CoolantTemp</description>
+  <title>ShiftIdleRateCoolantAtx</title>
+  <description>As ShiftIdleRateCoolant with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus) $27FE, 2D; inputs: CoolantTemp</description>
   <CATEGORYMEM index="0" category="1" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -11262,8 +11262,8 @@
   </XDFAXIS>
  </XDFTABLE>
  <XDFTABLE uniqueid="0x22D" flags="0x0">
-  <title>IacGearTimeCoolantPNAC</title>
-  <description>As IacGearTimeCoolant in P/N with A/C requested $2810, 2D; inputs: CoolantTemp</description>
+  <title>IacGearTimeCoolantPNAtx</title>
+  <description>As IacGearTimeCoolant in P/N with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus) $2810, 2D; inputs: CoolantTemp</description>
   <CATEGORYMEM index="0" category="1" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -11334,8 +11334,8 @@
   </XDFAXIS>
  </XDFTABLE>
  <XDFTABLE uniqueid="0x22F" flags="0x0">
-  <title>IacGearTimeFactorPNAC</title>
-  <description>As IacGearTimeFactor in P/N with A/C requested $2824, 2D; inputs: IacGearTime</description>
+  <title>IacGearTimeFactorPNAtx</title>
+  <description>As IacGearTimeFactor in P/N with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus) $2824, 2D; inputs: IacGearTime</description>
   <CATEGORYMEM index="0" category="1" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -11406,8 +11406,8 @@
   </XDFAXIS>
  </XDFTABLE>
  <XDFTABLE uniqueid="0x231" flags="0x0">
-  <title>IacGearStepCoolantPNAC</title>
-  <description>As IacGearStepCoolantPN with A/C requested $2838, 2D; inputs: CoolantTemp</description>
+  <title>IacGearStepCoolantPNAtx</title>
+  <description>As IacGearStepCoolantPN with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus) $2838, 2D; inputs: CoolantTemp</description>
   <CATEGORYMEM index="0" category="1" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -11478,8 +11478,8 @@
   </XDFAXIS>
  </XDFTABLE>
  <XDFTABLE uniqueid="0x233" flags="0x0">
-  <title>ShiftIdleRateCoolantPNAC</title>
-  <description>As ShiftIdleRateCoolantPN with A/C requested $284A, 2D; inputs: CoolantTemp</description>
+  <title>ShiftIdleRateCoolantPNAtx</title>
+  <description>As ShiftIdleRateCoolantPN with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus) $284A, 2D; inputs: CoolantTemp</description>
   <CATEGORYMEM index="0" category="1" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -13018,8 +13018,8 @@
   </XDFAXIS>
  </XDFTABLE>
  <XDFTABLE uniqueid="0x25D" flags="0x0">
-  <title>SpeedCtlEngagePosAC</title>
-  <description>As SpeedCtlEngagePos with A/C requested $2B52, 2D; inputs: SpeedCtlSetSpeed</description>
+  <title>SpeedCtlEngagePosAtx</title>
+  <description>As SpeedCtlEngagePos with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus) $2B52, 2D; inputs: SpeedCtlSetSpeed</description>
   <CATEGORYMEM index="0" category="14" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -20137,7 +20137,7 @@
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x3A9" flags="0x0">
   <title>TccBrakeTimeMin</title>
-  <description>Lock-up: with the brake switch on, lock-up is allowed only while BrakeOnTime is above this value $04F6</description>
+  <description>Lock-up: with the brake switch on, the lock-up stays released until BrakeOnTime (time with the brake on, steps of about 1.5 s, SwitchInputsRead) is above this value; a switch read as on for longer no longer blocks it $04F6</description>
   <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x4F6" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
@@ -20401,7 +20401,7 @@
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x3BF" flags="0x0">
   <title>FanIdleBusTempMax</title>
-  <description>Fan at idle: bus temperature below this value with A/C requested $0588</description>
+  <description>Fan at idle: with EquipmentFlags bit 5 (automatic) and the module message valid, bus temperature below this value $0588</description>
   <CATEGORYMEM index="0" category="5" />
   <EMBEDDEDDATA mmedaddress="0x588" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
@@ -24541,8 +24541,8 @@
   </MATH>
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x51B" flags="0x0">
-  <title>O2CellRpmLowAC</title>
-  <description>As O2CellRpmLow with A/C requested $17DB</description>
+  <title>O2CellRpmLowAtx</title>
+  <description>As O2CellRpmLow with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus) $17DB</description>
   <CATEGORYMEM index="0" category="13" />
   <EMBEDDEDDATA mmedaddress="0x17DB" mmedelementsizebits="16" mmedtypeflags="0x00" />
   <units>rpm</units>
@@ -24553,8 +24553,8 @@
   </MATH>
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x51C" flags="0x0">
-  <title>O2CellRpmHighAC</title>
-  <description>As O2CellRpmHigh with A/C requested $17DD</description>
+  <title>O2CellRpmHighAtx</title>
+  <description>As O2CellRpmHigh with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus) $17DD</description>
   <CATEGORYMEM index="0" category="13" />
   <EMBEDDEDDATA mmedaddress="0x17DD" mmedelementsizebits="16" mmedtypeflags="0x00" />
   <units>rpm</units>
@@ -24565,8 +24565,8 @@
   </MATH>
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x51D" flags="0x0">
-  <title>O2CellRpmHystAC</title>
-  <description>As O2CellRpmHyst with A/C requested $17DF</description>
+  <title>O2CellRpmHystAtx</title>
+  <description>As O2CellRpmHyst with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus) $17DF</description>
   <CATEGORYMEM index="0" category="13" />
   <EMBEDDEDDATA mmedaddress="0x17DF" mmedelementsizebits="16" mmedtypeflags="0x00" />
   <units>rpm</units>
@@ -24577,8 +24577,8 @@
   </MATH>
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x51E" flags="0x0">
-  <title>O2CellMapLowAC</title>
-  <description>As O2CellMapLow with A/C requested $17E1</description>
+  <title>O2CellMapLowAtx</title>
+  <description>As O2CellMapLow with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus) $17E1</description>
   <CATEGORYMEM index="0" category="13" />
   <EMBEDDEDDATA mmedaddress="0x17E1" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>kPa</units>
@@ -24589,8 +24589,8 @@
   </MATH>
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x51F" flags="0x0">
-  <title>O2CellMapHighAC</title>
-  <description>As O2CellMapHigh with A/C requested $17E2</description>
+  <title>O2CellMapHighAtx</title>
+  <description>As O2CellMapHigh with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus) $17E2</description>
   <CATEGORYMEM index="0" category="13" />
   <EMBEDDEDDATA mmedaddress="0x17E2" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>kPa</units>
@@ -24601,8 +24601,8 @@
   </MATH>
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x520" flags="0x0">
-  <title>O2CellMapHystAC</title>
-  <description>As O2CellMapHyst with A/C requested $17E3</description>
+  <title>O2CellMapHystAtx</title>
+  <description>As O2CellMapHyst with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus) $17E3</description>
   <CATEGORYMEM index="0" category="13" />
   <EMBEDDEDDATA mmedaddress="0x17E3" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>kPa</units>
@@ -27495,8 +27495,8 @@
   </MATH>
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x612" flags="0x0">
-  <title>SpeedDampThrottleMinAC</title>
-  <description>As SpeedDampThrottleMin with A/C requested $209E</description>
+  <title>SpeedDampThrottleMinAtx</title>
+  <description>As SpeedDampThrottleMin with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus) $209E</description>
   <CATEGORYMEM index="0" category="11" />
   <EMBEDDEDDATA mmedaddress="0x209E" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
@@ -27507,8 +27507,8 @@
   </MATH>
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x613" flags="0x0">
-  <title>SpeedDampMapMinAC</title>
-  <description>As SpeedDampMapMin with A/C requested $209F</description>
+  <title>SpeedDampMapMinAtx</title>
+  <description>As SpeedDampMapMin with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus) $209F</description>
   <CATEGORYMEM index="0" category="11" />
   <EMBEDDEDDATA mmedaddress="0x209F" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>kPa</units>
@@ -27519,8 +27519,8 @@
   </MATH>
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x614" flags="0x0">
-  <title>SpeedDampSpeedMinAC</title>
-  <description>As SpeedDampSpeedMin with A/C requested $20A0</description>
+  <title>SpeedDampSpeedMinAtx</title>
+  <description>As SpeedDampSpeedMin with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus) $20A0</description>
   <CATEGORYMEM index="0" category="11" />
   <EMBEDDEDDATA mmedaddress="0x20A0" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
@@ -27531,8 +27531,8 @@
   </MATH>
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x615" flags="0x0">
-  <title>SpeedDampSpeedMaxAC</title>
-  <description>As SpeedDampSpeedMax with A/C requested $20A1</description>
+  <title>SpeedDampSpeedMaxAtx</title>
+  <description>As SpeedDampSpeedMax with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus) $20A1</description>
   <CATEGORYMEM index="0" category="11" />
   <EMBEDDEDDATA mmedaddress="0x20A1" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
@@ -29056,7 +29056,7 @@
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x694" flags="0x0">
   <title>IdleRampBlockEvent</title>
-  <description>Idle ramp block time after an rpm dip or with A/C requested $266C</description>
+  <description>Idle ramp block time after an rpm dip or with the power steering pressure switch on $266C</description>
   <CATEGORYMEM index="0" category="1" />
   <EMBEDDEDDATA mmedaddress="0x266C" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
@@ -29091,8 +29091,8 @@
   </MATH>
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x697" flags="0x0">
-  <title>IdleAcTargetMin</title>
-  <description>Minimum idle target with A/C requested and BusFlags9CE bit 1 set $2670</description>
+  <title>IdleAtxTargetMin</title>
+  <description>Minimum idle target with EquipmentFlags bit 5 (automatic) and BusFlags9CE bit 1 set (transmission module message $DC) $2670</description>
   <CATEGORYMEM index="0" category="1" />
   <EMBEDDEDDATA mmedaddress="0x2670" mmedelementsizebits="16" mmedtypeflags="0x00" />
   <units>rpm</units>
@@ -29847,8 +29847,8 @@
   </MATH>
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x6D6" flags="0x0">
-  <title>IdleMapAcAdder</title>
-  <description>Idle MAP target addition with A/C requested $2A2F</description>
+  <title>IdleMapPsAdder</title>
+  <description>Idle MAP target addition with the power steering pressure switch on (EquipmentFlags bit 2, no P0551) $2A2F</description>
   <CATEGORYMEM index="0" category="1" />
   <EMBEDDEDDATA mmedaddress="0x2A2F" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
@@ -33760,8 +33760,8 @@
   </MATH>
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x81F" flags="0x0">
-  <title>VacLeakAcReqAdder</title>
-  <description>Vacuum-leak check: expected-MAP addition with A/C requested $32E3</description>
+  <title>VacLeakPsAdder</title>
+  <description>Vacuum-leak check: expected-MAP addition with the power steering pressure switch on $32E3</description>
   <CATEGORYMEM index="0" category="15" />
   <EMBEDDEDDATA mmedaddress="0x32E3" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />

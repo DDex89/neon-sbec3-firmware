@@ -140,7 +140,8 @@ bit stays set once set.
 ## 2F06A TccLockupControl
 Lock-up flag ControlFlags943 bit 7: set = lock-up off, clear = applied. Set at once with the
 throttle closed, out of gear (DriveFlags bit 5), coolant below TccCoolantMin, the brake on while
-BrakeOnTime is not above TccBrakeTimeMin, a throttle or MAP sensor fault or some stored faults, a
+BrakeOnTime (time with the brake on, steps of about 1.5 s) is not above TccBrakeTimeMin, so a
+brake switch read as on for longer no longer blocks the lock-up, a throttle or MAP sensor fault or some stored faults, a
 MAP rise from TccMapRef of TccMapRiseMax or more below speed TccSpeedSplit, or a MAP drop of
 TccMapDropMax (TccMapDropMaxLow below throttle TccMapDropThrottle). While applied, the throttle must
 stay below TccHoldThrottleMax and not below TccHoldThrottleMin against vehicle speed. While off, the

@@ -52,6 +52,16 @@ texts themselves.
   `TransmissionType` (1 automatic, 2 manual, 3 PCM lock-up, 4 transmission module; family C).
   `AcClutchSpark` is a real A/C routine; it runs only with the drivetrain coupled (manual or lock-up
   applied).
+- Tables and constants named "…AC" / "with A/C requested" that the code selects by
+  `EquipmentFlags` bit 5 (automatic; in family C an automatic with a transmission module on the
+  bus) are now "…Atx": `SpeedRpmRef*Atx`, `IacGear*Atx`, `IacDroopStepCoolantAtx`,
+  `ShiftIdleRate*Atx`, `SpeedCtlEngagePosAtx`, `O2Cell*Atx`, `SpeedDamp*Atx`, `IdleAtxTargetMin`.
+  `IdleMapAcAdder` and `VacLeakAcReqAdder` are selected by the power steering pressure switch:
+  `IdleMapPsAdder`, `VacLeakPsAdder`. `IdleTargetRpmPN` is the idle target in gear on an automatic
+  (`DriveFlags` bit 5 set): `IdleTargetRpmDrive`. `BusFlags9CE` is the data of the transmission
+  module message $DC, not an A/C request. `BrakeOnTime` is the time with the brake switch on (steps
+  of about 1.5 s). The real A/C items (`AcSpark*`, `AcClutch*`, `FanPwmAc*`, `AcCutCoolant*` and
+  others) keep their names.
 - The curve formerly called `FlexSensorCurve` is the catalyst temperature sensor curve
   (`CatTempSensorCurve`): `CatTempMonitor` reports P1482/P1483 (sensor shorted low/high) and P1484
   (overheat) for it. Input $0A8E is shared with the flex-fuel sensor.

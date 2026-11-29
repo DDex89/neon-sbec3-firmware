@@ -22,7 +22,7 @@
 ## Kept from 05293148AA (no change needed)
 
 - **Lock-up calibration $0426-$045F.** TccCoolantMin, apply delays, MAP limits, speed split, brake time and the four throttle-against-speed tables. The tables equal the PTU tables of the FCC 31TH SOHC automatic 4874156; the delays and the speed split are in SBEC3 units (native to family C).
-- **In-gear idle.** IdleTargetRpmPN (used in gear on an automatic, despite the name), IacDriveAdder and the other in-gear tables are in the family C image and run once Options0324 bit 3 is clear.
+- **In-gear idle.** IdleTargetRpmDrive (named IdleTargetRpmPN before 2026-11-30), IacDriveAdder and the other in-gear tables are in the family C image and run once Options0324 bit 3 is clear.
 - **Surge spark control.** Off (Options032E bit 4), as the previous ATX.
 
 ## FCC 4874156 vs 4874154: not carried over item by item
@@ -45,5 +45,5 @@ The FCC SOHC automatic and manual calibrations differ in 1839 bytes in 248 label
 - P0703 (brake switch): decided to stay off as in 05293148AA. The switch has a normally closed contact for the ECU and a normally open one for the stop lamps, so an open wire reads as brake pressed and releases the lock-up (safe side); only a contact stuck closed would go unnoticed.
 - P0700 and P1698 (transmission module) stay off: no module with a 31TH.
 - The MAP rise and drop limits of the lock-up (TccMapRiseMax $E5, TccMapDropMax $E5, TccMapDropMaxLow $A4) are so large that these checks practically never release the lock-up (simulation: a MAP rise of 60 keeps it locked). Stock value, kept.
-- Brake: the lock-up is released with the brake on while BrakeOnTime is not above TccBrakeTimeMin ($1F); what BrakeOnTime counts is not checked yet.
+- Brake: BrakeOnTime counts the time with the brake switch on in steps of about 1.5 s (SwitchInputsRead) and is cleared on release. The lock-up stays released while it is not above TccBrakeTimeMin ($1F, about 48 s); after that a switch read as on (for example an open normally closed circuit) no longer blocks the lock-up. Stock value, kept.
 - Part-throttle maps take both directions of the FCC difference (PT fuel -11.6..+5.2 %, PT spark -9..+4 deg); the largest values are at low MAP and high rpm (coasting).

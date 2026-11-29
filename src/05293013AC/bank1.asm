@@ -889,7 +889,7 @@ L1092A:
 ;---------------------------------------------------------------------------------------------------
 SpeedCtlEngageCalc:
         LDAA    >SpeedCtlSetSpeed,Z
-        LDX     #SpeedCtlEngagePosAC
+        LDX     #SpeedCtlEngagePosAtx
         JSR     Lookup2D
         BPL     L1093E
         LDAB    #$7F
@@ -19336,7 +19336,7 @@ L1CED2:
         BRCLR   >EquipmentFlags,Z,#$04,L1CEF0            ; bit 2: power steering pressure switch fitted (calibration bit $0331.3, or EquipmentDetect)
         BRSET   >FaultSet0F,Z,#$08,L1CEF0
         BRCLR   >SwitchInputs2,Z,#$40,L1CEF0             ; bit 6: power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 2)
-        ADDA    >VacLeakAcReqAdder
+        ADDA    >VacLeakPsAdder
         BCC     L1CEF0
         LDAA    #$FF
 L1CEF0:

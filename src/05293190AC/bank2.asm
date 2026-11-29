@@ -2078,7 +2078,7 @@ L21A56:
         BRCLR   >EquipmentFlags,Z,#$04,L21A72            ; bit 2: power steering pressure switch fitted (calibration bit $0331.3, or EquipmentDetect)
         BRSET   >FaultSet0F,Z,#$08,L21A72                ; bit 3: P0551
         BRCLR   >SwitchInputs2,Z,#$40,L21A72             ; bit 6: power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 2)
-        ADDA    >VacLeakAcReqAdder
+        ADDA    >VacLeakPsAdder
         BCC     L21A72
         LDAA    #$FF
 L21A72:
@@ -14733,7 +14733,7 @@ L2D15C:
         BRCLR   >DriveFlags,Z,#$20,L2D18E                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         LDX     #ShiftIdleRateCoolantPN
         BRCLR   >EquipmentFlags,Z,#$20,L2D17E            ; bit 5: automatic transmission: calibration bit $032E.5, or the transmission module seen on the bus
-        LDX     #ShiftIdleRateCoolantPNAC
+        LDX     #ShiftIdleRateCoolantPNAtx
 L2D17E:
         JSR     Lookup2D
         LDAA    >IdleRateTerm,Z
@@ -14744,7 +14744,7 @@ L2D17E:
 L2D18E:
         LDX     #ShiftIdleRateCoolant
         BRCLR   >EquipmentFlags,Z,#$20,L2D19C            ; bit 5: automatic transmission: calibration bit $032E.5, or the transmission module seen on the bus
-        LDX     #ShiftIdleRateCoolantAC
+        LDX     #ShiftIdleRateCoolantAtx
 L2D19C:
         JSR     Lookup2D
         LDAA    >IdleRateTerm,Z
@@ -16281,7 +16281,8 @@ L2F068:
 ;
 ; Lock-up flag ControlFlags943 bit 7: set = lock-up off, clear = applied. Set at once with the
 ; throttle closed, out of gear (DriveFlags bit 5), coolant below TccCoolantMin, the brake on while
-; BrakeOnTime is not above TccBrakeTimeMin, a throttle or MAP sensor fault or some stored faults, a
+; BrakeOnTime (time with the brake on, steps of about 1.5 s) is not above TccBrakeTimeMin, so a
+; brake switch read as on for longer no longer blocks the lock-up, a throttle or MAP sensor fault or some stored faults, a
 ; MAP rise from TccMapRef of TccMapRiseMax or more below speed TccSpeedSplit, or a MAP drop of
 ; TccMapDropMax (TccMapDropMaxLow below throttle TccMapDropThrottle). While applied, the throttle must
 ; stay below TccHoldThrottleMax and not below TccHoldThrottleMin against vehicle speed. While off, the

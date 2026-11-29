@@ -158,7 +158,8 @@ cleared otherwise. The bit stays set once set. Named AcRequestUpdate before 2026
 Torque converter lock-up of a PCM-controlled 3-speed automatic (31TH), run while EquipmentFlags
 bit 4 is set. Lock-up flag FanBusFlags bit 7: set = lock-up off, clear = applied; it goes to the
 output driver (map 6 bit 0). Set at once with the throttle closed, out of gear (DriveFlags bit 5),
-coolant below TccCoolantMin, the brake on while BrakeOnTime is not above TccBrakeTimeMin, a throttle
+coolant below TccCoolantMin, the brake on while BrakeOnTime (time with the brake on, steps of about 1.5 s) is not above TccBrakeTimeMin, so a
+brake switch read as on for longer no longer blocks the lock-up, a throttle
 or MAP sensor fault or some stored faults, a MAP rise from TccMapRef of TccMapRiseMax or more below
 speed TccSpeedSplit, or a MAP drop of TccMapDropMax (TccMapDropMaxLow below throttle
 TccMapDropThrottle). While applied, the throttle must stay below TccHoldThrottleMax and not below

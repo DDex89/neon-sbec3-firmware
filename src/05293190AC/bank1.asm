@@ -4960,16 +4960,16 @@ L1435E:
         BITA    #$06
         BNE     L143C0
         BRCLR   >EquipmentFlags,Z,#$20,L14390            ; bit 5: automatic transmission: calibration bit $032E.5, or the transmission module seen on the bus
-        LDD     >O2CellRpmHystAC
-        LDE     >O2CellRpmHighAC
-        LDY     >O2CellRpmLowAC
+        LDD     >O2CellRpmHystAtx
+        LDE     >O2CellRpmHighAtx
+        LDY     >O2CellRpmLowAtx
         PSHM    D,E,Y
         CLRA
-        LDAB    >O2CellMapHystAC
+        LDAB    >O2CellMapHystAtx
         PSHM    D
-        LDAB    >O2CellMapHighAC
+        LDAB    >O2CellMapHighAtx
         PSHM    D
-        LDAB    >O2CellMapLowAC
+        LDAB    >O2CellMapLowAtx
         PSHM    D
         BRA     L143B2
 L14390:
@@ -12335,7 +12335,7 @@ L19F3C:
         LDAA    >CoolantTemp,Z
         LDX     #IacDroopStepCoolant
         BRCLR   >EquipmentFlags,Z,#$20,L19F54            ; bit 5: automatic transmission: calibration bit $032E.5, or the transmission module seen on the bus
-        LDX     #IacDroopStepCoolantAC
+        LDX     #IacDroopStepCoolantAtx
 L19F54:
         JSR     Lookup2D
         SXT
@@ -12359,7 +12359,7 @@ L19F84:
         LDAA    >CoolantTemp,Z
         LDX     #IacGearDelayCoolant
         BRCLR   >EquipmentFlags,Z,#$20,L19FA0            ; bit 5: automatic transmission: calibration bit $032E.5, or the transmission module seen on the bus
-        LDX     #IacGearDelayCoolantAC
+        LDX     #IacGearDelayCoolantAtx
 L19FA0:
         JSR     Lookup2D
         CMPA    #$FF
@@ -12380,12 +12380,12 @@ L19FBA:
         ANDB    #$FB
         LDX     #IacGearTimeCoolant
         BRCLR   >EquipmentFlags,Z,#$20,L19FDA            ; bit 5: automatic transmission: calibration bit $032E.5, or the transmission module seen on the bus
-        LDX     #IacGearTimeCoolantAC
+        LDX     #IacGearTimeCoolantAtx
 L19FDA:
         BRCLR   >DriveFlags,Z,#$20,L19FF2                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         LDX     #IacGearTimeCoolantPN
         BRCLR   >EquipmentFlags,Z,#$20,L19FEE            ; bit 5: automatic transmission: calibration bit $032E.5, or the transmission module seen on the bus
-        LDX     #IacGearTimeCoolantPNAC
+        LDX     #IacGearTimeCoolantPNAtx
 L19FEE:
         ORAB    #$04
         ANDB    #$F7
@@ -12400,12 +12400,12 @@ L19FF2:
         LDAA    >IacGearTime,Z
         LDX     #IacGearTimeFactorPN
         BRCLR   >EquipmentFlags,Z,#$20,L1A01C            ; bit 5: automatic transmission: calibration bit $032E.5, or the transmission module seen on the bus
-        LDX     #IacGearTimeFactorPNAC
+        LDX     #IacGearTimeFactorPNAtx
 L1A01C:
         BRSET   >DriveFlags,Z,#$20,L1A030                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         LDX     #IacGearTimeFactor
         BRCLR   >EquipmentFlags,Z,#$20,L1A030            ; bit 5: automatic transmission: calibration bit $032E.5, or the transmission module seen on the bus
-        LDX     #IacGearTimeFactorAC
+        LDX     #IacGearTimeFactorAtx
 L1A030:
         JSR     Lookup2D
         LDAB    <ScratchE,Z
@@ -12431,7 +12431,7 @@ L1A054:
         LDAA    >CoolantTemp,Z
         LDX     #IacGearDelayCoolant
         BRCLR   >EquipmentFlags,Z,#$20,L1A07E            ; bit 5: automatic transmission: calibration bit $032E.5, or the transmission module seen on the bus
-        LDX     #IacGearDelayCoolantAC
+        LDX     #IacGearDelayCoolantAtx
 L1A07E:
         JSR     Lookup2D
         LDAA    >IacGearTime2,Z
@@ -12442,12 +12442,12 @@ L1A08E:
         LDAA    >CoolantTemp,Z
         LDX     #IacGearStepCoolantPN
         BRCLR   >EquipmentFlags,Z,#$20,L1A0A0            ; bit 5: automatic transmission: calibration bit $032E.5, or the transmission module seen on the bus
-        LDX     #IacGearStepCoolantPNAC
+        LDX     #IacGearStepCoolantPNAtx
 L1A0A0:
         BRSET   >DriveFlags,Z,#$20,L1A0B4                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         LDX     #IacDroopStepCoolant
         BRCLR   >EquipmentFlags,Z,#$20,L1A0B4            ; bit 5: automatic transmission: calibration bit $032E.5, or the transmission module seen on the bus
-        LDX     #IacDroopStepCoolantAC
+        LDX     #IacDroopStepCoolantAtx
 L1A0B4:
         JSR     Lookup2D
         BRA     L1A0BC
@@ -13644,7 +13644,7 @@ L1ACBC:
         BRCLR   >EquipmentFlags,Z,#$04,L1ACD6            ; bit 2: power steering pressure switch fitted (calibration bit $0331.3, or EquipmentDetect)
         BRSET   >FaultSet0F,Z,#$08,L1ACD6                ; bit 3: P0551
         BRCLR   >SwitchInputs2,Z,#$40,L1ACD6             ; bit 6: power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 2)
-        LDAB    >IdleMapAcAdder
+        LDAB    >IdleMapPsAdder
         CLRA
         ADE
 L1ACD6:
@@ -14229,7 +14229,7 @@ L1B340:
         LDX     #IdleTargetRpm
         BRSET   >Options032E,#$40,L1B358                 ; bit 6: manual transmission: GearStateUpdate and the park/neutral monitor are skipped
         BRCLR   >DriveFlags,Z,#$20,L1B358                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
-        LDX     #IdleTargetRpmPN
+        LDX     #IdleTargetRpmDrive
 L1B358:
         JSR     Lookup2D
         STAA    <ScratchE,Z
@@ -14447,7 +14447,7 @@ L1B5E8:
 L1B5F2:
         BRCLR   >EquipmentFlags,Z,#$20,L1B608            ; bit 5: automatic transmission: calibration bit $032E.5, or the transmission module seen on the bus
         BRCLR   >BusFlags9CE,Z,#$02,L1B608
-        LDD     >IdleAcTargetMin
+        LDD     >IdleAtxTargetMin
         CPD     <ScratchE,Z
         BLS     L1B608
         STD     <ScratchE,Z
@@ -16430,24 +16430,24 @@ L1DC52:
         BRCLR   >DriveFlags,Z,#$20,L1DCA4                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
 L1DC58:
         LDAA    >ThrottleAboveClosed,Z
-        CMPA    >SpeedDampThrottleMinAC
+        CMPA    >SpeedDampThrottleMinAtx
         BRSET   >EquipmentFlags,Z,#$20,L1DC6A            ; bit 5: automatic transmission: calibration bit $032E.5, or the transmission module seen on the bus
         CMPA    >SpeedDampThrottleMin
 L1DC6A:
         BLS     L1DCA4
         LDAA    >Map,Z
-        CMPA    >SpeedDampMapMinAC
+        CMPA    >SpeedDampMapMinAtx
         BRSET   >EquipmentFlags,Z,#$20,L1DC7E            ; bit 5: automatic transmission: calibration bit $032E.5, or the transmission module seen on the bus
         CMPA    >SpeedDampMapMin
 L1DC7E:
         BLS     L1DCA4
         LDAB    >VehicleSpeed,Z
-        CMPB    >SpeedDampSpeedMinAC
+        CMPB    >SpeedDampSpeedMinAtx
         BRSET   >EquipmentFlags,Z,#$20,L1DC92            ; bit 5: automatic transmission: calibration bit $032E.5, or the transmission module seen on the bus
         CMPB    >SpeedDampSpeedMin
 L1DC92:
         BCS     L1DCF2
-        CMPB    >SpeedDampSpeedMaxAC
+        CMPB    >SpeedDampSpeedMaxAtx
         BRSET   >EquipmentFlags,Z,#$20,L1DCA2            ; bit 5: automatic transmission: calibration bit $032E.5, or the transmission module seen on the bus
         CMPB    >SpeedDampSpeedMax
 L1DCA2:
@@ -16495,12 +16495,12 @@ L1DCF2:
 L1DD0A:
         STAA    <Scratch5,Z
         LDAA    >VehicleSpeed,Z
-        LDX     #SpeedRpmRefAC
+        LDX     #SpeedRpmRefAtx
         BRSET   >EquipmentFlags,Z,#$20,L1DD1E            ; bit 5: automatic transmission: calibration bit $032E.5, or the transmission module seen on the bus
         LDX     #SpeedRpmRef
 L1DD1E:
         BRSET   >SwitchInputs,Z,#$01,L1DD32              ; bit 0: brake switch (BrakeSwitchMonitor, idle, speed damping, purge test)
-        LDX     #SpeedRpmRef2AC
+        LDX     #SpeedRpmRef2Atx
         BRSET   >EquipmentFlags,Z,#$20,L1DD32            ; bit 5: automatic transmission: calibration bit $032E.5, or the transmission module seen on the bus
         LDX     #SpeedRpmRef2
 L1DD32:

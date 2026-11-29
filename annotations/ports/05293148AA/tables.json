@@ -1057,17 +1057,17 @@
    "auto": false
   },
   "1C37": {
-   "name": "SpeedRpmRefAC",
+   "name": "SpeedRpmRefAtx",
    "category": "Spark",
-   "desc": "As SpeedRpmRef with A/C requested",
+   "desc": "As SpeedRpmRef with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)",
    "x": "raw",
    "y": "raw",
    "auto": false
   },
   "1C47": {
-   "name": "SpeedRpmRef2AC",
+   "name": "SpeedRpmRef2Atx",
    "category": "Spark",
-   "desc": "As SpeedRpmRef2 with A/C requested",
+   "desc": "As SpeedRpmRef2 with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)",
    "x": "raw",
    "y": "raw",
    "auto": false
@@ -1437,9 +1437,9 @@
    "category": "Idle"
   },
   "2134": {
-   "name": "IdleTargetRpmPN",
+   "name": "IdleTargetRpmDrive",
    "category": "Idle",
-   "desc": "Target idle speed against coolant in P/N (with calibration bit Options0324 bit 6 clear); read here with another input than in 05293190AC, so the x unit is not carried",
+   "desc": "Target idle speed against coolant in gear on an automatic (DriveFlags bit 5 set, manual bit clear: Options032E bit 6 in 05293190AC, Options0324 bit 3 in family C); IdleTargetRpm otherwise",
    "x": "raw",
    "y": "rpm8",
    "auto": false
@@ -1575,9 +1575,9 @@
    "auto": false
   },
   "223E": {
-   "name": "IacGearDelayCoolantAC",
+   "name": "IacGearDelayCoolantAtx",
    "category": "Idle",
-   "desc": "As IacGearDelayCoolant with A/C requested; read here with another input than in 05293190AC, so the x unit is not carried",
+   "desc": "As IacGearDelayCoolant with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus); read here with another input than in 05293190AC, so the x unit is not carried",
    "x": "raw",
    "y": "raw",
    "auto": false
@@ -1591,9 +1591,9 @@
    "auto": false
   },
   "2252": {
-   "name": "IacGearTimeCoolantAC",
+   "name": "IacGearTimeCoolantAtx",
    "category": "Idle",
-   "desc": "As IacGearTimeCoolant with A/C requested; read here with another input than in 05293190AC, so the x unit is not carried",
+   "desc": "As IacGearTimeCoolant with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus); read here with another input than in 05293190AC, so the x unit is not carried",
    "x": "raw",
    "y": "raw",
    "auto": false
@@ -1607,9 +1607,9 @@
    "auto": false
   },
   "2266": {
-   "name": "IacGearTimeFactorAC",
+   "name": "IacGearTimeFactorAtx",
    "category": "Idle",
-   "desc": "As IacGearTimeFactor with A/C requested",
+   "desc": "As IacGearTimeFactor with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)",
    "x": "raw",
    "y": "raw",
    "auto": false
@@ -1623,9 +1623,9 @@
    "auto": false
   },
   "227A": {
-   "name": "IacDroopStepCoolantAC",
+   "name": "IacDroopStepCoolantAtx",
    "category": "Idle",
-   "desc": "As IacDroopStepCoolant with A/C requested; read here with another input than in 05293190AC, so the x unit is not carried",
+   "desc": "As IacDroopStepCoolant with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus); read here with another input than in 05293190AC, so the x unit is not carried",
    "x": "raw",
    "y": "raw",
    "auto": false
@@ -1639,9 +1639,9 @@
    "auto": false
   },
   "229E": {
-   "name": "IacGearTimeCoolantPNAC",
+   "name": "IacGearTimeCoolantPNAtx",
    "category": "Idle",
-   "desc": "As IacGearTimeCoolant in P/N with A/C requested; read here with another input than in 05293190AC, so the x unit is not carried",
+   "desc": "As IacGearTimeCoolant in P/N with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus); read here with another input than in 05293190AC, so the x unit is not carried",
    "x": "raw",
    "y": "raw",
    "auto": false
@@ -1655,9 +1655,9 @@
    "auto": false
   },
   "22B2": {
-   "name": "IacGearTimeFactorPNAC",
+   "name": "IacGearTimeFactorPNAtx",
    "category": "Idle",
-   "desc": "As IacGearTimeFactor in P/N with A/C requested",
+   "desc": "As IacGearTimeFactor in P/N with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)",
    "x": "raw",
    "y": "raw",
    "auto": false
@@ -1671,9 +1671,9 @@
    "auto": false
   },
   "22C6": {
-   "name": "IacGearStepCoolantPNAC",
+   "name": "IacGearStepCoolantPNAtx",
    "category": "Idle",
-   "desc": "As IacGearStepCoolantPN with A/C requested; read here with another input than in 05293190AC, so the x unit is not carried",
+   "desc": "As IacGearStepCoolantPN with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus); read here with another input than in 05293190AC, so the x unit is not carried",
    "x": "raw",
    "y": "raw",
    "auto": false
@@ -1965,9 +1965,9 @@
    "auto": false
   },
   "2599": {
-   "name": "SpeedCtlEngagePosAC",
+   "name": "SpeedCtlEngagePosAtx",
    "category": "Speed control",
-   "desc": "As SpeedCtlEngagePos with A/C requested",
+   "desc": "As SpeedCtlEngagePos with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)",
    "x": "raw",
    "y": "raw",
    "auto": false
@@ -2861,7 +2861,7 @@
   },
   "042F": {
    "name": "TccBrakeTimeMin",
-   "desc": "Lock-up: with the brake switch on, lock-up is allowed only while BrakeOnTime is above this value",
+   "desc": "Lock-up: with the brake switch on, the lock-up stays released until BrakeOnTime (time with the brake on, steps of about 1.5 s, SwitchInputsRead) is above this value; a switch read as on for longer no longer blocks it",
    "category": "Transmission",
    "size": 1
   },
@@ -2934,7 +2934,7 @@
   },
   "04B2": {
    "name": "FanIdleBusTempMax",
-   "desc": "Fan at idle: bus temperature below this value with A/C requested",
+   "desc": "Fan at idle: with EquipmentFlags bit 5 (automatic) and the module message valid, bus temperature below this value",
    "category": "Cooling fan",
    "size": 1
   },
@@ -3767,43 +3767,43 @@
    "size": 1
   },
   "1448": {
-   "name": "O2CellRpmLowAC",
-   "desc": "As O2CellRpmLow with A/C requested",
+   "name": "O2CellRpmLowAtx",
+   "desc": "As O2CellRpmLow with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)",
    "unit": "rpmw",
    "category": "Closed loop",
    "size": 2
   },
   "144A": {
-   "name": "O2CellRpmHighAC",
-   "desc": "As O2CellRpmHigh with A/C requested",
+   "name": "O2CellRpmHighAtx",
+   "desc": "As O2CellRpmHigh with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)",
    "unit": "rpmw",
    "category": "Closed loop",
    "size": 2
   },
   "144C": {
-   "name": "O2CellRpmHystAC",
-   "desc": "As O2CellRpmHyst with A/C requested",
+   "name": "O2CellRpmHystAtx",
+   "desc": "As O2CellRpmHyst with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)",
    "unit": "rpmw",
    "category": "Closed loop",
    "size": 2
   },
   "144E": {
-   "name": "O2CellMapLowAC",
-   "desc": "As O2CellMapLow with A/C requested",
+   "name": "O2CellMapLowAtx",
+   "desc": "As O2CellMapLow with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)",
    "unit": "kpa",
    "category": "Closed loop",
    "size": 1
   },
   "144F": {
-   "name": "O2CellMapHighAC",
-   "desc": "As O2CellMapHigh with A/C requested",
+   "name": "O2CellMapHighAtx",
+   "desc": "As O2CellMapHigh with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)",
    "unit": "kpa",
    "category": "Closed loop",
    "size": 1
   },
   "1450": {
-   "name": "O2CellMapHystAC",
-   "desc": "As O2CellMapHyst with A/C requested",
+   "name": "O2CellMapHystAtx",
+   "desc": "As O2CellMapHyst with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)",
    "unit": "kpa",
    "category": "Closed loop",
    "size": 1
@@ -4760,27 +4760,27 @@
    "category": "Spark"
   },
   "1C16": {
-   "name": "SpeedDampThrottleMinAC",
-   "desc": "As SpeedDampThrottleMin with A/C requested",
+   "name": "SpeedDampThrottleMinAtx",
+   "desc": "As SpeedDampThrottleMin with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)",
    "size": 1,
    "category": "Spark"
   },
   "1C17": {
-   "name": "SpeedDampMapMinAC",
-   "desc": "As SpeedDampMapMin with A/C requested",
+   "name": "SpeedDampMapMinAtx",
+   "desc": "As SpeedDampMapMin with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)",
    "unit": "kpa",
    "size": 1,
    "category": "Spark"
   },
   "1C18": {
-   "name": "SpeedDampSpeedMinAC",
-   "desc": "As SpeedDampSpeedMin with A/C requested",
+   "name": "SpeedDampSpeedMinAtx",
+   "desc": "As SpeedDampSpeedMin with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)",
    "size": 1,
    "category": "Spark"
   },
   "1C19": {
-   "name": "SpeedDampSpeedMaxAC",
-   "desc": "As SpeedDampSpeedMax with A/C requested",
+   "name": "SpeedDampSpeedMaxAtx",
+   "desc": "As SpeedDampSpeedMax with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)",
    "size": 1,
    "category": "Spark"
   },
@@ -5477,7 +5477,7 @@
   },
   "2116": {
    "name": "IdleRampBlockEvent",
-   "desc": "Idle ramp block time after an rpm dip or with A/C requested",
+   "desc": "Idle ramp block time after an rpm dip or with the power steering pressure switch on",
    "size": 1,
    "category": "Idle"
   },
@@ -5495,8 +5495,8 @@
    "category": "Idle"
   },
   "211A": {
-   "name": "IdleAcTargetMin",
-   "desc": "Minimum idle target with A/C requested and BusFlags9CE bit 1 set",
+   "name": "IdleAtxTargetMin",
+   "desc": "Minimum idle target with EquipmentFlags bit 5 (automatic) and BusFlags9CE bit 1 set (transmission module message $DC)",
    "unit": "rpmw",
    "size": 2,
    "category": "Idle"
@@ -5751,8 +5751,8 @@
    "category": "Idle"
   },
   "2475": {
-   "name": "IdleMapAcAdder",
-   "desc": "Idle MAP target addition with A/C requested",
+   "name": "IdleMapPsAdder",
+   "desc": "Idle MAP target addition with the power steering pressure switch on (EquipmentFlags bit 2, no P0551)",
    "size": 1,
    "category": "Idle"
   },
@@ -7345,8 +7345,8 @@
    "size": 1
   },
   "2C1E": {
-   "name": "VacLeakAcReqAdder",
-   "desc": "Vacuum-leak check: expected-MAP addition with A/C requested",
+   "name": "VacLeakPsAdder",
+   "desc": "Vacuum-leak check: expected-MAP addition with the power steering pressure switch on",
    "category": "Diagnostics",
    "size": 1
   },

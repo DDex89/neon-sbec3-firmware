@@ -2015,7 +2015,7 @@ L21A44:
         BRCLR   >EquipmentFlags,Z,#$04,L21A60            ; bit 2: power steering pressure switch fitted (calibration bit $0331.3, or EquipmentDetect)
         BRSET   >FaultSet0F,Z,#$08,L21A60
         BRCLR   >SwitchInputs2,Z,#$40,L21A60             ; bit 6: power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 2)
-        ADDA    >VacLeakAcReqAdder
+        ADDA    >VacLeakPsAdder
         BCC     L21A60
         LDAA    #$FF
 L21A60:
@@ -14428,7 +14428,7 @@ L2D15C:
         BRCLR   >DriveFlags,Z,#$20,L2D18E                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         LDX     #ShiftIdleRateCoolantPN
         BRCLR   >EquipmentFlags,Z,#$20,L2D17E            ; bit 5: automatic transmission: calibration bit $032E.5, or the transmission module seen on the bus
-        LDX     #ShiftIdleRateCoolantPNAC
+        LDX     #ShiftIdleRateCoolantPNAtx
 L2D17E:
         JSR     Lookup2D
         LDAA    >IdleRateTerm,Z
@@ -14439,7 +14439,7 @@ L2D17E:
 L2D18E:
         LDX     #ShiftIdleRateCoolant
         BRCLR   >EquipmentFlags,Z,#$20,L2D19C            ; bit 5: automatic transmission: calibration bit $032E.5, or the transmission module seen on the bus
-        LDX     #ShiftIdleRateCoolantAC
+        LDX     #ShiftIdleRateCoolantAtx
 L2D19C:
         JSR     Lookup2D
         LDAA    >IdleRateTerm,Z

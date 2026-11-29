@@ -10,9 +10,9 @@
 - [x] Automatic transmission: ATX rebuilt as a 31TH with the PCM torque converter lock-up
   (`TccEnableUpdate` / `TccLockupControl`, stock family C calibration), FCC 4874156 − 4874154 map
   difference, P0740 and P1899 on; the lock-up verified in the simulator (2026-11-30).
-- [ ] Automatic transmission: decide the open points of [atx_review.md](mix-sohc-mp-egr/atx_review.md)
-  (what `BrakeOnTime` counts; rev limit and P0703 decided 2026-11-30); check that the car's harness has the
-  lock-up solenoid and the P/N switch on the pins family C uses.
+- [ ] Automatic transmission: check that the car's harness has the lock-up solenoid and the P/N
+  switch on the pins family C uses (the decisions of
+  [atx_review.md](mix-sohc-mp-egr/atx_review.md) were made 2026-11-30).
 
 ## Possible later improvements (to check, not planned yet)
 

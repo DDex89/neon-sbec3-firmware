@@ -16,7 +16,7 @@ T = {
   kept='## Kept from 05293148AA (no change needed)',
   kept_rows=[
    ('Lock-up calibration $0426-$045F', 'TccCoolantMin, apply delays, MAP limits, speed split, brake time and the four throttle-against-speed tables. The tables equal the PTU tables of the FCC 31TH SOHC automatic 4874156; the delays and the speed split are in SBEC3 units (native to family C).'),
-   ('In-gear idle', 'IdleTargetRpmPN (used in gear on an automatic, despite the name), IacDriveAdder and the other in-gear tables are in the family C image and run once Options0324 bit 3 is clear.'),
+   ('In-gear idle', 'IdleTargetRpmDrive (named IdleTargetRpmPN before 2026-11-30), IacDriveAdder and the other in-gear tables are in the family C image and run once Options0324 bit 3 is clear.'),
    ('Surge spark control', 'Off (Options032E bit 4), as the previous ATX.')],
   fcc='## FCC 4874156 vs 4874154: not carried over item by item',
   fcc_text=('The FCC SOHC automatic and manual calibrations differ in 1839 bytes in 248 labelled items, '
@@ -30,7 +30,7 @@ T = {
    'P0703 (brake switch): decided to stay off as in 05293148AA. The switch has a normally closed contact for the ECU and a normally open one for the stop lamps, so an open wire reads as brake pressed and releases the lock-up (safe side); only a contact stuck closed would go unnoticed.',
    'P0700 and P1698 (transmission module) stay off: no module with a 31TH.',
    'The MAP rise and drop limits of the lock-up (TccMapRiseMax $E5, TccMapDropMax $E5, TccMapDropMaxLow $A4) are so large that these checks practically never release the lock-up (simulation: a MAP rise of 60 keeps it locked). Stock value, kept.',
-   'Brake: the lock-up is released with the brake on while BrakeOnTime is not above TccBrakeTimeMin ($1F); what BrakeOnTime counts is not checked yet.',
+   'Brake: BrakeOnTime counts the time with the brake switch on in steps of about 1.5 s (SwitchInputsRead) and is cleared on release. The lock-up stays released while it is not above TccBrakeTimeMin ($1F, about 48 s); after that a switch read as on (for example an open normally closed circuit) no longer blocks the lock-up. Stock value, kept.',
    'Part-throttle maps take both directions of the FCC difference (PT fuel -11.6..+5.2 %, PT spark -9..+4 deg); the largest values are at low MAP and high rpm (coasting).']),
  'ru': dict(
   title='# Проверка ATX: MIX-SOHC-MP-EGR-ATX (создано make_review.py)', link='[English](atx_review.md)',
@@ -38,7 +38,7 @@ T = {
   kept='## Оставлено из 05293148AA (менять не нужно)',
   kept_rows=[
    ('Калибровка блокировки $0426-$045F', 'TccCoolantMin, задержки включения, пороги MAP, порог скорости, время тормоза и четыре таблицы «дроссель от скорости». Таблицы совпадают с таблицами PTU 3-ступенчатого автомата FCC SOHC 4874156; задержки и порог скорости — в единицах SBEC3 (родные для семейства C).'),
-   ('Холостой ход в передаче', 'IdleTargetRpmPN (несмотря на имя, работает в передаче у автомата), IacDriveAdder и другие таблицы для передачи есть в образе семейства C и включаются, когда сброшен бит 3 Options0324.'),
+   ('Холостой ход в передаче', 'IdleTargetRpmDrive (до 2026-11-30 называлась IdleTargetRpmPN), IacDriveAdder и другие таблицы для передачи есть в образе семейства C и включаются, когда сброшен бит 3 Options0324.'),
    ('Коррекция угла от рывков', 'Выключена (бит 4 Options032E), как в прошлом ATX.')],
   fcc='## FCC 4874156 против 4874154: поэлементно не переносилось',
   fcc_text=('Калибровки FCC SOHC автомат и механика различаются в 1839 байтах в 248 именованных элементах, '
@@ -52,7 +52,7 @@ T = {
    'P0703 (выключатель тормоза): решено оставить выключенным, как в 05293148AA. У выключателя нормально замкнутый контакт для ЭБУ и нормально разомкнутый для стоп-сигналов, поэтому обрыв провода читается как «тормоз нажат» и отпускает муфту (безопасная сторона); не будет замечен только контакт, залипший в замкнутом положении.',
    'P0700 и P1698 (блок коробки) выключены: у 31TH блока нет.',
    'Пороги роста и падения MAP для блокировки (TccMapRiseMax $E5, TccMapDropMax $E5, TccMapDropMaxLow $A4) так велики, что эти проверки практически никогда не отпускают муфту (в симуляции рост MAP на 60 её не отпускает). Стоковое значение, оставлено.',
-   'Тормоз: блокировка отпускается при нажатом тормозе, пока BrakeOnTime не больше TccBrakeTimeMin ($1F); что именно считает BrakeOnTime, ещё не проверено.',
+   'Тормоз: BrakeOnTime считает время с включённым выключателем тормоза шагами около 1,5 с (SwitchInputsRead) и сбрасывается при отпускании. Муфта остаётся отпущенной, пока счёт не больше TccBrakeTimeMin ($1F, около 48 с); после этого выключатель, который читается как нажатый (например, оборванная нормально замкнутая цепь), уже не мешает блокировке. Стоковое значение, оставлено.',
    'В картах частичного дросселя разница FCC взята в обе стороны (топливо −11,6…+5,2 %, угол −9…+4°); самые большие значения — при низком MAP и высоких оборотах (торможение двигателем).'])}
 
 

@@ -908,7 +908,7 @@ L1095E:
 ;---------------------------------------------------------------------------------------------------
 SpeedCtlEngageCalc:
         LDAA    >SpeedCtlSetSpeed,Z
-        LDX     #SpeedCtlEngagePosAC
+        LDX     #SpeedCtlEngagePosAtx
         JSR     Lookup2D
         BPL     L10972
         LDAB    #$7F
@@ -15250,7 +15250,7 @@ L1A61A:
         BRCLR   >EquipmentFlags,Z,#$80,L1A638            ; bit 7: power steering pressure switch fitted: set by EquipmentDetect once the switch input was seen (PspPresentCounter); used by the idle code and PspSwitchMonitor
         BRSET   >FaultSet0F,Z,#$08,L1A638
         BRCLR   >SwitchInputs2,Z,#$40,L1A638             ; bit 6: power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 2)
-        ADDA    >VacLeakAcReqAdder
+        ADDA    >VacLeakPsAdder
         BCC     L1A638
         LDAA    #$FF
 L1A638:

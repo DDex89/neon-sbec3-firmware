@@ -13470,7 +13470,7 @@ L3C22C:
         LDAA    >SpeedCtlSetSpeed,Z
         LDX     #SpeedCtlEngagePos
         BRCLR   >EquipmentFlags,Z,#$20,L3C23E            ; bit 5: automatic transmission: calibration bit $032E.5, or the transmission module seen on the bus
-        LDX     #SpeedCtlEngagePosAC
+        LDX     #SpeedCtlEngagePosAtx
 L3C23E:
         JSR     Lookup2D
         BPL     L3C246

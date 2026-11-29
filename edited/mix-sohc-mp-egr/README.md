@@ -53,7 +53,7 @@ The automatic calibration:
 - **Lock-up:** the family C image already has it ($0426–$045F); its four throttle-against-speed
   tables equal the PTU tables of the FCC 31TH SOHC automatic 4874156. Kept as is.
 - **In-gear idle and the other automatic paths** (P/N switch, starter cut, in-gear idle target
-  `IdleTargetRpmPN`, `IacDriveAdder`) are in the image and run once Options0324 bit 3 is clear.
+  `IdleTargetRpmDrive`, `IacDriveAdder`) are in the image and run once Options0324 bit 3 is clear.
 - **Maps:** the FCC SOHC automatic 4874156 and manual 4874154 (the manual has the same fuel as the
   stock 4874157 used for the Mopar recipe) are evaluated at the same rpm and MAP, and their
   difference is added to the four main maps. At WOT only the safe side is taken: retard, richer.
@@ -108,6 +108,5 @@ The `.bin` files are not committed; `patch-MT.json` and `patch-ATX.json` list ev
 
 ## Open
 
-- What `BrakeOnTime` counts ([atx_review.md](atx_review.md)).
 - Whether the family C program fits the 1996 ECU in the car (its part number is not known yet),
   and whether the car's harness has the lock-up solenoid and P/N switch on the pins family C uses.

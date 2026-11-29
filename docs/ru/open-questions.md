@@ -50,6 +50,16 @@
   `TransmissionType` (1 автомат, 2 механика, 3 блокировка от ЭБУ, 4 блок коробки; семейство C).
   `AcClutchSpark` — действительно подпрограмма кондиционера; она работает только при жёсткой связи
   двигателя с колёсами (механика или включённая блокировка).
+- Таблицы и константы с именами «…AC» и описанием «with A/C requested», которые код выбирает по
+  биту 5 `EquipmentFlags` (автомат; в семействе C — автомат с блоком коробки на шине), теперь
+  «…Atx»: `SpeedRpmRef*Atx`, `IacGear*Atx`, `IacDroopStepCoolantAtx`, `ShiftIdleRate*Atx`,
+  `SpeedCtlEngagePosAtx`, `O2Cell*Atx`, `SpeedDamp*Atx`, `IdleAtxTargetMin`. `IdleMapAcAdder` и
+  `VacLeakAcReqAdder` выбираются датчиком давления гидроусилителя: `IdleMapPsAdder`,
+  `VacLeakPsAdder`. `IdleTargetRpmPN` — цель холостого хода в передаче у автомата (бит 5
+  `DriveFlags` установлен): `IdleTargetRpmDrive`. `BusFlags9CE` — данные сообщения блока коробки
+  $DC, а не запрос A/C. `BrakeOnTime` — время с включённым выключателем тормоза (шаги около 1,5 с).
+  Настоящие элементы кондиционера (`AcSpark*`, `AcClutch*`, `FanPwmAc*`, `AcCutCoolant*` и другие)
+  сохраняют имена.
 - Кривая `FlexSensorCurve` оказалась кривой датчика температуры катализатора (`CatTempSensorCurve`):
   `CatTempMonitor` выдаёт по ней P1482/P1483 (замыкание датчика на массу/питание) и P1484
   (перегрев). Вход $0A8E общий с датчиком состава топлива.

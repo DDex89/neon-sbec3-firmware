@@ -211,9 +211,9 @@
    "auto": false
   },
   "2272": {
-   "name": "SpeedCtlEngagePosAC",
+   "name": "SpeedCtlEngagePosAtx",
    "category": "Speed control",
-   "desc": "As SpeedCtlEngagePos with A/C requested",
+   "desc": "As SpeedCtlEngagePos with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)",
    "x": "raw",
    "y": "raw",
    "auto": false
@@ -1297,9 +1297,9 @@
    "category": "Idle"
   },
   "1DE8": {
-   "name": "IdleTargetRpmPN",
+   "name": "IdleTargetRpmDrive",
    "category": "Idle",
-   "desc": "Target idle speed against coolant in P/N (with calibration bit Options0325 bit 6 clear)",
+   "desc": "Target idle speed against coolant in gear on an automatic (DriveFlags bit 5 set, manual bit clear: Options032E bit 6 in 05293190AC, Options0324 bit 3 in family C); IdleTargetRpm otherwise",
    "x": "tempc",
    "y": "rpm8",
    "auto": false
@@ -1443,25 +1443,25 @@
    "auto": false
   },
   "1F7E": {
-   "name": "IacGearTimeCoolantPNAC",
+   "name": "IacGearTimeCoolantPNAtx",
    "category": "Idle",
-   "desc": "As IacGearTimeCoolant in P/N with A/C requested",
+   "desc": "As IacGearTimeCoolant in P/N with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)",
    "x": "tempc",
    "y": "raw",
    "auto": false
   },
   "1F88": {
-   "name": "IacGearTimeFactorPNAC",
+   "name": "IacGearTimeFactorPNAtx",
    "category": "Idle",
-   "desc": "As IacGearTimeFactor in P/N with A/C requested",
+   "desc": "As IacGearTimeFactor in P/N with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)",
    "x": "raw",
    "y": "raw",
    "auto": false
   },
   "1F92": {
-   "name": "IacGearStepCoolantPNAC",
+   "name": "IacGearStepCoolantPNAtx",
    "category": "Idle",
-   "desc": "As IacGearStepCoolantPN with A/C requested",
+   "desc": "As IacGearStepCoolantPN with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)",
    "x": "tempc",
    "y": "raw",
    "auto": false
@@ -3135,7 +3135,7 @@
   },
   "03D1": {
    "name": "FanIdleBusTempMax",
-   "desc": "Fan at idle: bus temperature below this value with A/C requested",
+   "desc": "Fan at idle: with EquipmentFlags bit 5 (automatic) and the module message valid, bus temperature below this value",
    "category": "Cooling fan",
    "size": 1
   },
@@ -4911,7 +4911,7 @@
   },
   "1DDE": {
    "name": "IdleRampBlockEvent",
-   "desc": "Idle ramp block time after an rpm dip or with A/C requested",
+   "desc": "Idle ramp block time after an rpm dip or with the power steering pressure switch on",
    "size": 1,
    "category": "Idle"
   },
@@ -5134,8 +5134,8 @@
    "category": "Idle"
   },
   "20C4": {
-   "name": "IdleMapAcAdder",
-   "desc": "Idle MAP target addition with A/C requested",
+   "name": "IdleMapPsAdder",
+   "desc": "Idle MAP target addition with the power steering pressure switch on (EquipmentFlags bit 2, no P0551)",
    "size": 1,
    "category": "Idle"
   },
@@ -5762,8 +5762,8 @@
    "size": 2
   },
   "248B": {
-   "name": "VacLeakAcReqAdder",
-   "desc": "Vacuum-leak check: expected-MAP addition with A/C requested",
+   "name": "VacLeakPsAdder",
+   "desc": "Vacuum-leak check: expected-MAP addition with the power steering pressure switch on",
    "category": "Diagnostics",
    "size": 1
   },

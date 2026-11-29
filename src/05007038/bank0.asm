@@ -418,7 +418,7 @@ TccMapDropMax:
 TccMapDropMaxLow:
         dc.b    $A4                                      ; Lock-up: MAP drop (from TccMapRef) that releases the lock-up, below throttle TccMapDropThrottle
 TccBrakeTimeMin:
-        dc.b    $1F                                      ; Lock-up: with the brake switch on, lock-up is allowed only while BrakeOnTime is above this value
+        dc.b    $1F                                      ; Lock-up: with the brake switch on, the lock-up stays released until BrakeOnTime (time with the brake on, steps of about 1.5 s, SwitchInputsRead) is above this value; a switch read as on for longer no longer blocks it
 
 ;---------------------------------------------------------------------------------------------------
 ; TccHoldThrottleMax ($0430): 2D table, 5 points, unsigned
@@ -498,7 +498,7 @@ FanIdleRpmMax:
         dc.b    $4D                                      ; Fan at idle (FanIdleState): engine rpm below this value
         dc.b    $F1
 FanIdleBusTempMax:
-        dc.b    $7F                                      ; Fan at idle: bus temperature below this value with A/C requested
+        dc.b    $7F                                      ; Fan at idle: with EquipmentFlags bit 5 (automatic) and the module message valid, bus temperature below this value
         dc.b    $15
 IacHotCoolantMin:
         dc.b    $6D                                      ; Coolant above which the hot-engine IAC handling of IdleTargetControl applies
@@ -2360,18 +2360,18 @@ O2CellMapHigh:
         dc.b    $A0                                      ; Adaptive trim cells: MAP between the middle and high cells
 O2CellMapHyst:
         dc.b    $05                                      ; Adaptive trim cells: MAP hysteresis
-O2CellRpmLowAC:
-        dc.b    $00,$00                                  ; As O2CellRpmLow with A/C requested
-O2CellRpmHighAC:
-        dc.b    $00,$00                                  ; As O2CellRpmHigh with A/C requested
-O2CellRpmHystAC:
-        dc.b    $00,$00                                  ; As O2CellRpmHyst with A/C requested
-O2CellMapLowAC:
-        dc.b    $00                                      ; As O2CellMapLow with A/C requested
-O2CellMapHighAC:
-        dc.b    $00                                      ; As O2CellMapHigh with A/C requested
-O2CellMapHystAC:
-        dc.b    $00                                      ; As O2CellMapHyst with A/C requested
+O2CellRpmLowAtx:
+        dc.b    $00,$00                                  ; As O2CellRpmLow with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)
+O2CellRpmHighAtx:
+        dc.b    $00,$00                                  ; As O2CellRpmHigh with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)
+O2CellRpmHystAtx:
+        dc.b    $00,$00                                  ; As O2CellRpmHyst with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)
+O2CellMapLowAtx:
+        dc.b    $00                                      ; As O2CellMapLow with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)
+O2CellMapHighAtx:
+        dc.b    $00                                      ; As O2CellMapHigh with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)
+O2CellMapHystAtx:
+        dc.b    $00                                      ; As O2CellMapHyst with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)
         dc.b    $0D,$0D,$0D,$0D,$0D,$0D,$0D,$0D,$0D,$08,$08,$F3,$F3,$F3,$F3,$F3
         dc.b    $F3,$F3,$F3,$F3,$F8,$F8,$0D,$0D,$0D,$0D,$0D,$0D,$0D,$0D,$0D,$08
         dc.b    $08,$F3,$F3,$F3,$F3,$F3,$F3,$F3,$F3,$F3,$F8,$F8,$00,$00,$00,$00
@@ -3205,14 +3205,14 @@ SpeedDampSpeedMin:
         dc.b    $00                                      ; Low-speed surge damping: vehicle speed lower limit of the window
 SpeedDampSpeedMax:
         dc.b    $00                                      ; Low-speed surge damping: vehicle speed upper limit of the window
-SpeedDampThrottleMinAC:
-        dc.b    $FF                                      ; As SpeedDampThrottleMin with A/C requested
-SpeedDampMapMinAC:
-        dc.b    $FF                                      ; As SpeedDampMapMin with A/C requested
-SpeedDampSpeedMinAC:
-        dc.b    $00                                      ; As SpeedDampSpeedMin with A/C requested
-SpeedDampSpeedMaxAC:
-        dc.b    $00                                      ; As SpeedDampSpeedMax with A/C requested
+SpeedDampThrottleMinAtx:
+        dc.b    $FF                                      ; As SpeedDampThrottleMin with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)
+SpeedDampMapMinAtx:
+        dc.b    $FF                                      ; As SpeedDampMapMin with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)
+SpeedDampSpeedMinAtx:
+        dc.b    $00                                      ; As SpeedDampSpeedMin with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)
+SpeedDampSpeedMaxAtx:
+        dc.b    $00                                      ; As SpeedDampSpeedMax with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)
 SpeedDampDeviationMax:
         dc.b    $00                                      ; Low-speed surge damping: the D term is skipped while the rpm deviation is above this value
 
@@ -3243,26 +3243,26 @@ SpeedRpmRef2:
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; SpeedRpmRefAC ($1C37): 2D table, 1 points, unsigned
-; As SpeedRpmRef with A/C requested
+; SpeedRpmRefAtx ($1C37): 2D table, 1 points, unsigned
+; As SpeedRpmRef with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)
 ; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: VehicleSpeed
 ; Read at $1E038
 ;---------------------------------------------------------------------------------------------------
-SpeedRpmRefAC:
+SpeedRpmRefAtx:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,0                                    ; x, y
 
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; SpeedRpmRef2AC ($1C47): 2D table, 1 points, unsigned
-; As SpeedRpmRef2 with A/C requested
+; SpeedRpmRef2Atx ($1C47): 2D table, 1 points, unsigned
+; As SpeedRpmRef2 with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)
 ; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: VehicleSpeed
 ; Read at $1E038
 ;---------------------------------------------------------------------------------------------------
-SpeedRpmRef2AC:
+SpeedRpmRef2Atx:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,0                                    ; x, y
 
@@ -4202,13 +4202,13 @@ IdleRampHoldInit:
 IdleRampBlockAcOff:
         dc.b    $13                                      ; Idle ramp block time (IdleRampBlockTimer) with the A/C clutch off (bit Options0331 bit 6 clear)
 IdleRampBlockEvent:
-        dc.b    $13                                      ; Idle ramp block time after an rpm dip or with A/C requested
+        dc.b    $13                                      ; Idle ramp block time after an rpm dip or with the power steering pressure switch on
 IdleRampBlockStart:
         dc.b    $00                                      ; Idle ramp block time while the engine is not running
 IdleRampTargetOffset:
         dc.b    $00,$00                                  ; Amount subtracted from the idle target when the ramp starts
-IdleAcTargetMin:
-        dc.b    $1A,$40                                  ; Minimum idle target with A/C requested and BusFlags9CE bit 1 set
+IdleAtxTargetMin:
+        dc.b    $1A,$40                                  ; Minimum idle target with EquipmentFlags bit 5 (automatic) and BusFlags9CE bit 1 set (transmission module message $DC)
 IdleRampCountMin:
         dc.b    $01,$AB                                  ; Idle ramp: runs only once the SRI mileage SriMileage (word) is at or above this value
 IacGearRpmEnd:
@@ -4238,13 +4238,13 @@ IdleTargetRpm:
 
 
 ;---------------------------------------------------------------------------------------------------
-; IdleTargetRpmPN ($2134): 2D table, 3 points, unsigned
-; Target idle speed against coolant in P/N (with calibration bit Options0324 bit 6 clear); read here with another input than in 05293190AC, so the x unit is not carried
+; IdleTargetRpmDrive ($2134): 2D table, 3 points, unsigned
+; Target idle speed against coolant in gear on an automatic (DriveFlags bit 5 set, manual bit clear: Options032E bit 6 in 05293190AC, Options0324 bit 3 in family C); IdleTargetRpm otherwise
 ; x: raw, y: rpm8 (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $06638
 ;---------------------------------------------------------------------------------------------------
-IdleTargetRpmPN:
+IdleTargetRpmDrive:
         dc.b    3,$80                                    ; points, flags
         dc.b    110,131, 127,119, 146,105                ; x, y
 
@@ -4492,13 +4492,13 @@ IacGearDelayCoolant:
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; IacGearDelayCoolantAC ($223E): 2D table, 1 points, unsigned
-; As IacGearDelayCoolant with A/C requested; read here with another input than in 05293190AC, so the x unit is not carried
+; IacGearDelayCoolantAtx ($223E): 2D table, 1 points, unsigned
+; As IacGearDelayCoolant with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus); read here with another input than in 05293190AC, so the x unit is not carried
 ; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $054A6
 ;---------------------------------------------------------------------------------------------------
-IacGearDelayCoolantAC:
+IacGearDelayCoolantAtx:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,0                                    ; x, y
 
@@ -4518,13 +4518,13 @@ IacGearTimeCoolant:
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; IacGearTimeCoolantAC ($2252): 2D table, 1 points, unsigned
-; As IacGearTimeCoolant with A/C requested; read here with another input than in 05293190AC, so the x unit is not carried
+; IacGearTimeCoolantAtx ($2252): 2D table, 1 points, unsigned
+; As IacGearTimeCoolant with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus); read here with another input than in 05293190AC, so the x unit is not carried
 ; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $054FE
 ;---------------------------------------------------------------------------------------------------
-IacGearTimeCoolantAC:
+IacGearTimeCoolantAtx:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,0                                    ; x, y
 
@@ -4544,13 +4544,13 @@ IacGearTimeFactor:
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; IacGearTimeFactorAC ($2266): 2D table, 1 points, unsigned
-; As IacGearTimeFactor with A/C requested
+; IacGearTimeFactorAtx ($2266): 2D table, 1 points, unsigned
+; As IacGearTimeFactor with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)
 ; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: IacGearTime
 ; Read at $05532
 ;---------------------------------------------------------------------------------------------------
-IacGearTimeFactorAC:
+IacGearTimeFactorAtx:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,0                                    ; x, y
 
@@ -4570,13 +4570,13 @@ IacDroopStepCoolant:
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; IacDroopStepCoolantAC ($227A): 2D table, 1 points, unsigned
-; As IacDroopStepCoolant with A/C requested; read here with another input than in 05293190AC, so the x unit is not carried
+; IacDroopStepCoolantAtx ($227A): 2D table, 1 points, unsigned
+; As IacDroopStepCoolant with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus); read here with another input than in 05293190AC, so the x unit is not carried
 ; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $0545C, $0558C
 ;---------------------------------------------------------------------------------------------------
-IacDroopStepCoolantAC:
+IacDroopStepCoolantAtx:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,0                                    ; x, y
 
@@ -4618,13 +4618,13 @@ IacGearTimeCoolantPN:
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; IacGearTimeCoolantPNAC ($229E): 2D table, 1 points, unsigned
-; As IacGearTimeCoolant in P/N with A/C requested; read here with another input than in 05293190AC, so the x unit is not carried
+; IacGearTimeCoolantPNAtx ($229E): 2D table, 1 points, unsigned
+; As IacGearTimeCoolant in P/N with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus); read here with another input than in 05293190AC, so the x unit is not carried
 ; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $054FE
 ;---------------------------------------------------------------------------------------------------
-IacGearTimeCoolantPNAC:
+IacGearTimeCoolantPNAtx:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,0                                    ; x, y
 
@@ -4644,13 +4644,13 @@ IacGearTimeFactorPN:
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; IacGearTimeFactorPNAC ($22B2): 2D table, 1 points, unsigned
-; As IacGearTimeFactor in P/N with A/C requested
+; IacGearTimeFactorPNAtx ($22B2): 2D table, 1 points, unsigned
+; As IacGearTimeFactor in P/N with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)
 ; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: IacGearTime
 ; Read at $05532
 ;---------------------------------------------------------------------------------------------------
-IacGearTimeFactorPNAC:
+IacGearTimeFactorPNAtx:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,0                                    ; x, y
 
@@ -4670,13 +4670,13 @@ IacGearStepCoolantPN:
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; IacGearStepCoolantPNAC ($22C6): 2D table, 1 points, unsigned
-; As IacGearStepCoolantPN with A/C requested; read here with another input than in 05293190AC, so the x unit is not carried
+; IacGearStepCoolantPNAtx ($22C6): 2D table, 1 points, unsigned
+; As IacGearStepCoolantPN with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus); read here with another input than in 05293190AC, so the x unit is not carried
 ; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $0558C
 ;---------------------------------------------------------------------------------------------------
-IacGearStepCoolantPNAC:
+IacGearStepCoolantPNAtx:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,0                                    ; x, y
 
@@ -5037,8 +5037,8 @@ IdleMapStepTime:
         dc.b    $08                                      ; Idle MAP loop: time between IAC steps, throttle not closed
 IdleMapRpmAccelMax:
         dc.b    $7F                                      ; Idle MAP loop: closed-throttle mode ends when IdleMapRpmAccel (rpm acceleration) exceeds this value
-IdleMapAcAdder:
-        dc.b    $07                                      ; Idle MAP target addition with A/C requested
+IdleMapPsAdder:
+        dc.b    $07                                      ; Idle MAP target addition with the power steering pressure switch on (EquipmentFlags bit 2, no P0551)
 
 ;---------------------------------------------------------------------------------------------------
 ; Tab2D_2476 ($2476): 2D table, 1 points, unsigned
@@ -5325,13 +5325,13 @@ SpeedCtlEngagePos:
 
 
 ;---------------------------------------------------------------------------------------------------
-; SpeedCtlEngagePosAC ($2599): 2D table, 5 points, unsigned
-; As SpeedCtlEngagePos with A/C requested
+; SpeedCtlEngagePosAtx ($2599): 2D table, 5 points, unsigned
+; As SpeedCtlEngagePos with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)
 ; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: SpeedCtlSetSpeed
 ; Read at $12CB6
 ;---------------------------------------------------------------------------------------------------
-SpeedCtlEngagePosAC:
+SpeedCtlEngagePosAtx:
         dc.b    5,$80                                    ; points, flags
         dc.b    70,32, 90,34, 110,41, 130,47, 150,53     ; x, y
 
@@ -6322,8 +6322,8 @@ VacLeakBaroFactor:
         dc.b    $FF                                      ; Vacuum-leak check (VacuumLeakMonitor, P1299): factor on baro
 VacLeakAcAdder:
         dc.b    $00                                      ; Vacuum-leak check: expected-MAP addition with the A/C clutch on
-VacLeakAcReqAdder:
-        dc.b    $00                                      ; Vacuum-leak check: expected-MAP addition with A/C requested
+VacLeakPsAdder:
+        dc.b    $00                                      ; Vacuum-leak check: expected-MAP addition with the power steering pressure switch on
 VacLeakCount:
         dc.b    $FF                                      ; Vacuum leak monitor (VacuumLeakMonitor, P1299): counts (VacLeakCounter) of MAP above the expected value (brake off) before the fault
         dc.b    $00
@@ -8706,7 +8706,7 @@ L05446:
         LDAA    <CoolantTemp,Z
         LDX     #IacDroopStepCoolant
         BRCLR   >EquipmentFlags,Z,#$20,L0545C            ; bit 5: automatic transmission: set at reset with Options0324 bit 1, or by CcdReceive when the transmission module is seen on the bus
-        LDX     #IacDroopStepCoolantAC
+        LDX     #IacDroopStepCoolantAtx
 L0545C:
         JSR     Lookup2D
         SXT
@@ -8730,7 +8730,7 @@ L0548C:
         LDAA    <CoolantTemp,Z
         LDX     #IacGearDelayCoolant
         BRCLR   >EquipmentFlags,Z,#$20,L054A6            ; bit 5: automatic transmission: set at reset with Options0324 bit 1, or by CcdReceive when the transmission module is seen on the bus
-        LDX     #IacGearDelayCoolantAC
+        LDX     #IacGearDelayCoolantAtx
 L054A6:
         JSR     Lookup2D
         CMPA    #$FF
@@ -8751,12 +8751,12 @@ L054C0:
         ANDB    #$FB
         LDX     #IacGearTimeCoolant
         BRCLR   >EquipmentFlags,Z,#$20,L054E0            ; bit 5: automatic transmission: set at reset with Options0324 bit 1, or by CcdReceive when the transmission module is seen on the bus
-        LDX     #IacGearTimeCoolantAC
+        LDX     #IacGearTimeCoolantAtx
 L054E0:
         BRCLR   >DriveFlags,Z,#$20,L054F8                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         LDX     #IacGearTimeCoolantPN
         BRCLR   >EquipmentFlags,Z,#$20,L054F4            ; bit 5: automatic transmission: set at reset with Options0324 bit 1, or by CcdReceive when the transmission module is seen on the bus
-        LDX     #IacGearTimeCoolantPNAC
+        LDX     #IacGearTimeCoolantPNAtx
 L054F4:
         ORAB    #$04
         ANDB    #$F7
@@ -8771,12 +8771,12 @@ L054F8:
         LDAA    >IacGearTime,Z
         LDX     #IacGearTimeFactorPN
         BRCLR   >EquipmentFlags,Z,#$20,L0551E            ; bit 5: automatic transmission: set at reset with Options0324 bit 1, or by CcdReceive when the transmission module is seen on the bus
-        LDX     #IacGearTimeFactorPNAC
+        LDX     #IacGearTimeFactorPNAtx
 L0551E:
         BRSET   >DriveFlags,Z,#$20,L05532                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         LDX     #IacGearTimeFactor
         BRCLR   >EquipmentFlags,Z,#$20,L05532            ; bit 5: automatic transmission: set at reset with Options0324 bit 1, or by CcdReceive when the transmission module is seen on the bus
-        LDX     #IacGearTimeFactorAC
+        LDX     #IacGearTimeFactorAtx
 L05532:
         JSR     Lookup2D
         LDAB    <ScratchE,Z
@@ -8801,12 +8801,12 @@ L05556:
         LDAA    <CoolantTemp,Z
         LDX     #IacGearStepCoolantPN
         BRCLR   >EquipmentFlags,Z,#$20,L05578            ; bit 5: automatic transmission: set at reset with Options0324 bit 1, or by CcdReceive when the transmission module is seen on the bus
-        LDX     #IacGearStepCoolantPNAC
+        LDX     #IacGearStepCoolantPNAtx
 L05578:
         BRSET   >DriveFlags,Z,#$20,L0558C                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         LDX     #IacDroopStepCoolant
         BRCLR   >EquipmentFlags,Z,#$20,L0558C            ; bit 5: automatic transmission: set at reset with Options0324 bit 1, or by CcdReceive when the transmission module is seen on the bus
-        LDX     #IacDroopStepCoolantAC
+        LDX     #IacDroopStepCoolantAtx
 L0558C:
         JSR     Lookup2D
         SXT
@@ -9892,7 +9892,7 @@ L0601A:
         BRCLR   >EquipmentFlags,Z,#$04,L06034            ; bit 2: power steering pressure switch fitted (EquipmentDetect, PspPresentCounter)
         BRSET   >FaultSet0F,Z,#$08,L06034
         BRCLR   >SwitchInputs2,Z,#$40,L06034             ; bit 6: power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 2)
-        LDAB    >IdleMapAcAdder
+        LDAB    >IdleMapPsAdder
         CLRA
         ADE
 L06034:
@@ -10438,7 +10438,7 @@ L06622:
         LDX     #IdleTargetRpm
         BRSET   >Options0324,#$08,L06638                 ; bit 3: manual transmission: the gear state, park/neutral, starter-cut and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, StarterCut, IdleRpmTarget and others); set in 05007038 and 05293148AA
         BRCLR   >DriveFlags,Z,#$20,L06638                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
-        LDX     #IdleTargetRpmPN
+        LDX     #IdleTargetRpmDrive
 L06638:
         JSR     Lookup2D
         STAA    <ScratchE,Z
@@ -10614,7 +10614,7 @@ L06840:
 L0684A:
         BRCLR   >EquipmentFlags,Z,#$20,L06860            ; bit 5: automatic transmission: set at reset with Options0324 bit 1, or by CcdReceive when the transmission module is seen on the bus
         BRCLR   >BusFlags9CE,Z,#$02,L06860
-        LDD     >IdleAcTargetMin
+        LDD     >IdleAtxTargetMin
         CPD     <ScratchE,Z
         BLS     L06860
         STD     <ScratchE,Z
@@ -17950,16 +17950,16 @@ L0B1BC:
         BITA    #$06
         BNE     L0B21E
         BRCLR   >EquipmentFlags,Z,#$20,L0B1EE            ; bit 5: automatic transmission: set at reset with Options0324 bit 1, or by CcdReceive when the transmission module is seen on the bus
-        LDD     >O2CellRpmHystAC
-        LDE     >O2CellRpmHighAC
-        LDY     >O2CellRpmLowAC
+        LDD     >O2CellRpmHystAtx
+        LDE     >O2CellRpmHighAtx
+        LDY     >O2CellRpmLowAtx
         PSHM    D,E,Y
         CLRA
-        LDAB    >O2CellMapHystAC
+        LDAB    >O2CellMapHystAtx
         PSHM    D
-        LDAB    >O2CellMapHighAC
+        LDAB    >O2CellMapHighAtx
         PSHM    D
-        LDAB    >O2CellMapLowAC
+        LDAB    >O2CellMapLowAtx
         PSHM    D
         BRA     L0B210
 L0B1EE:
