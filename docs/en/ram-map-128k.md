@@ -10,6 +10,7 @@ The other SBEC3 families have separate RAM maps.
 | SRAM window | $F8000–$F87FF | $F8000–$F87FF |
 | Initial SP, with SK=$F | $F87FE | $F87FE |
 | CPU16 instructions checked at base Z | 9,874 | 10,562 |
+| EXT instructions excluded from the Spark candidate at every EK | 1,917 | 1,966 |
 | Distinct bytes with direct Z access | 1,277 | 1,387 |
 | Named SRAM offsets in the port | 834 | 912 |
 | Byte destinations in EEPROM restore table | 51 | 80 |
@@ -59,6 +60,13 @@ warm or cold clear loop. The EEPROM column lists the source address
 in EEPROM. An unclassified row can still be reached through a pointer
 or the stack and gives no allocation decision.
 
+The same command checks EXT operands separately from the CSV columns.
+On all four ROMs, the 7,766 instruction sites have no candidate lane at
+any EK bank. The check covers ordinary byte and word operations and all
+four bytes of each long `LDED` operand. The five Z-relative reads in
+the separately tested O2 context select bank 0 on each ROM.
+[CPU16 instruction reference](https://www.nxp.com/docs/en/reference-manual/CPU16RM.pdf) · [O2 address context](reset-128k-context.md#o2switchstate-address-context)
+
 ## Computed accesses
 
 The ReCore audit tracks low address words and bank registers through
@@ -87,6 +95,33 @@ reset clear and sites covered by individual controls. Review that group
 against the ROM tables and caller state when narrowing the bounds.
 [Computed address regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_index_domain_audit.py)
 
+### EGR and purge address domains
+
+The four decoded EGR call sites per ROM load one of two fixed descriptors
+and the helper sets XK to bank 1. The audit followed the descriptor
+fields through E/Y exchanges and checked each resulting address with
+the stock Z base. On every ROM, 20,160 supplied-state executions
+covered all 25 computed byte-write and 15 computed read sites on both
+descriptor rows. None of those accesses reached the candidate.
+
+| Images | Helper | Descriptor rows | Byte-write ranges |
+|---|---|---|---|
+| 04887050 / 04887051 | $15AF4 | $15AD0 / $15AE2 | $F827D–$F8283 / $F8285–$F828B |
+| 05293013AC / 05293014AC | $12DCE | $12DAA / $12DBC | $F8297–$F829D / $F829F–$F82A5 |
+
+The four exact ROMs have `Options031E.6` clear. The second descriptor
+row was exercised by supplying its guarded call sites directly.
+[EGR address regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_egr_ram_domain_audit.py)
+
+Another 2,304 synchronous purge calls covered both stock call sites
+on each of the four ROMs. The indexed `MaxStore` writes were at or below
+$F805E. The two other indexed stores executed on 04887050 and 05293014AC
+and were bypassed by the stock option on 04887051 and 05293013AC.
+`MaxStore` saves and restores X through `Scratch0` at $F81F0–$F81F1.
+An interrupt that changes this shared word is outside the synchronous
+address bound.
+[Purge address regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_purge_ram_domain_audit.py)
+
 ## Foreground and interrupt stack depth
 
 The stock source audit tracks stack depth by interrupt priority across
@@ -114,6 +149,27 @@ frames and the Spark candidate. A matching ROM PC and caller SP were
 both required at interrupt return. Actual IRQ acceptance timing,
 recurring exceptions and the global stack limit remain open.
 [Exact-ROM stack regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_foreground_stack_audit.py)
+
+A follow-up supplied the two raw frame words to each of six stock
+exception vector targets on all four A/B ROMs. In 1,728 runs, the code
+read the old frame and made no further pushes before resetting SP to
+$F87FE at IPL 7. The old frame and the candidate range remained
+unchanged through the first shared startup store. Complementary
+`ResetCheckWord` bytes selected $4AB5 and the other cases selected
+$4AB4. The four-byte frame is supplied by the test. Hardware entry,
+repeat exceptions before the SP reset, and downstream startup timing
+are outside these results. The later reset clear still touches the candidate.
+[Exception boundary regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_exception_boundary_audit.py) · [CPU16 exception frame](https://www.nxp.com/docs/en/reference-manual/CPU16RM.pdf#page=384)
+
+On both primary images the source graph covers normal reset from the
+new SP and the shared exception startup to the first `MainLoop`
+instruction. The stack contribution is up to 24 bytes at IPL 7 and
+22 at IPL 0. With the reviewed stock priorities and intact frames,
+the conditional startup bound is 22 + 82 = 104 bytes with normal IRQs
+and 114 bytes with one additional IRQ7. Paths that reach `MainLoop`
+arrive with the original startup SP. Unobserved exceptions and
+asynchronous frame changes remain outside the calculation.
+[Startup and IRQ stack audit](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stack_direct_cfg_audit.py)
 
 ## Closed-loop restart flags
 

@@ -88,6 +88,32 @@ interpretation of the $02 payload remains open.
 
 ## Spark compare and force-output boundaries
 
+### Timer reference and capture fields
+
+All four A/B ROMs program `SYNCR=$7F80` and `TMSK2=$12` on startup.
+The stores are at $0C77A/$0C8F2 in family A and $0C87A/$0C9F2 in
+family B. Three stock register-check slices per ROM restored the
+GPT divide-by-16 setting for all 256 starting values of TMSK2,
+for 3,072 CPU16 cases. With a 32.768 kHz reference and a locked PLL,
+the calculated system clock is 16.777216 MHz, one TCNT count is
+0.953674 µs, and the counter wraps every 62.5 ms. Use the measured
+timebase for the identified board.
+[Clock check](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_gpt_clock_audit.py) · [NXP manual §§D.2.3 and D.8.12](https://www.nxp.com/docs/en/data-sheet/MC68HC16ZUM.pdf#page=447)
+
+| Evidence available | Fields to capture |
+|---|---|
+| External signals on a common clock | Crank and cam references when available, both logic-level ignition outputs, channel mapping and polarity, sample rate and timestamp uncertainty. Record time from the reference to each ignition edge and time between the two edges of each logic pulse. |
+| Suitable read-only internal trace | TCNT samples and GPT prescaler, interrupt source and entry/RTI timestamps, TOC3/TOC4 and TFLG1 accesses, and CFORC write timestamps. Mark which internal events can be correlated with the external trace. |
+
+A logic pulse gives command timing. Coil current and energy require
+loaded measurements in a later session. A pin edge alone cannot identify
+an IRQ entry or distinguish a timer match from a forced compare.
+CFORC force bits read back as zero, and a forced compare does not set
+the compare status flag.
+[NXP manual §11.8.3.2](https://www.nxp.com/docs/en/data-sheet/MC68HC16ZUM.pdf#page=278)
+
+### Stock compare decisions
+
 On 04887050 and 05293013AC, the first IC1 phase checks the lead compare
 against TCNT after subtracting $007F at $04A30. On its late path the
 firmware loads the event timer word into the output compare and checks

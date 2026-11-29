@@ -76,6 +76,27 @@ def direct_references(image, analysis, names):
     return reads, writes, count
 
 
+def check_extended_references(analysis):
+    """Exclude the candidate at any EK bank, including every byte lane."""
+    candidate = {RAM_BASE + offset for offset in CANDIDATE}
+    count = 0
+    for ins in analysis.insn.values():
+        if ins.mode != "EXT":
+            continue
+        assert ins.mn in READ_ONLY | WRITE_ONLY | MODIFY | {"LDED", "STED"}, ins
+        width = 1
+        if ins.mn in {"LDED", "STED"}:
+            width = 4
+        elif ins.mn in WORD or ins.mn.endswith("W"):
+            width = 2
+        displacement = dict(ins.vals)["hhll"]
+        for bank in range(16):
+            start = (bank << 16) | displacement
+            assert candidate.isdisjoint((start + lane) & 0xFFFFF for lane in range(width)), ins
+        count += 1
+    return count
+
+
 def image_rows(pn, layout):
     image = (ROOT / "roms" / f"{pn}.bin").read_bytes()
     own, reference = annotation_set(image, pn)
@@ -86,6 +107,7 @@ def image_rows(pn, layout):
     assert (word(image, 0), word(image, 4), word(image, 6)) == (0x0FF0, 0x87FE, 0x8000)
     names = Names(analysis, image, own, reference)
     reads, writes, count = direct_references(image, analysis, names)
+    extended = check_extended_references(analysis)
     warm, cold, end, table, entries, bitmap_bases = layout
     eeprom = {word(image, table + entries * 2 + i * 2): word(image, table + i * 2)
               for i in range(entries)}
@@ -122,7 +144,8 @@ def image_rows(pn, layout):
     named = sum(bool(row[3]) for row in rows)
     covered = sum(row[4] != "unclassified by this inventory" for row in rows)
     print(f"{pn}: {count} direct Z instructions checked, {len(reads.keys() | writes.keys())} direct bytes, "
-          f"{named} labels, {len(eeprom)} EEPROM bytes, {covered} bytes with inventoried use", flush=True)
+          f"{named} labels, {len(eeprom)} EEPROM bytes, {covered} bytes with inventoried use. "
+          f"{extended} EXT instructions excluded from the candidate.", flush=True)
     return image, analysis, rows
 
 
