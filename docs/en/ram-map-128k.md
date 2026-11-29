@@ -61,19 +61,28 @@ or the stack and gives no allocation decision.
 
 ## Computed accesses
 
-The ReCore address audit bounds low 16-bit addresses through the
-decoded ROM graph. It accounts for both lanes of word accesses.
-The candidate exclusion holds for any high address bank if the modeled
-low-word bound holds. Read-modify-write sites appear in both counts.
+The ReCore audit tracks low address words and bank registers through
+the decoded ROM graph. It uses the stock ROM byte values only when all
+possible operand bytes are in the image. Both byte lanes and 20-bit
+address wrap are included. Read-modify-write sites appear in both counts.
 
-| Primary ROM | Computed reads | Reads excluded from the candidate | Computed writes | Writes excluded from the candidate |
-|---|---:|---:|---:|---:|
-| 04887050 | 1,237 | 259 | 421 | 33 |
-| 05293013AC | 1,336 | 264 | 442 | 32 |
+| Primary ROM | Computed reads | Reads excluded from candidate | Computed writes | Writes excluded from candidate | Further reads / writes excluded with stack-page premise |
+|---|---:|---:|---:|---:|---:|
+| 04887050 | 1,237 | 379 | 421 | 35 | 35 / 23 |
+| 05293013AC | 1,336 | 392 | 442 | 34 | 29 / 19 |
+
+The bank-aware pass excludes 248 more read sites and four more write
+sites across the two images. The additional stack column assumes the
+physical SP stays in $F8700–$F87FE whenever `TSX`, `TSY` or `TSZ`
+copies the stack pointer. In 64 modeled IC1 captures and 96 nested
+CCD IRQ4 entries, the lowest observed physical SP was $F87BE. The
+observed minimum covers those scenarios. The global stack bound
+remains open.
 
 Use `python patches/spark/v2/stock_spark_index_domain_audit.py --ram-csv computed.csv`
-in ReCore to list every computed operand, its address range and the
-candidate-overlap result. The possible-overlap group includes the known
+in ReCore to list each computed operand, the possible physical address
+ranges, and the base and stack-conditional candidate results. The
+possible-overlap group includes the known
 reset clear and sites covered by individual controls. Review that group
 against the ROM tables and caller state when narrowing the bounds.
 [Computed address regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_index_domain_audit.py)
