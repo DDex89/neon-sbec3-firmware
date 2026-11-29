@@ -23,7 +23,7 @@ has its source in the repository.
 | 1 | Survey: images, memory layout, checksum, families | done, see [docs/en/images.md](docs/en/images.md) |
 | 2 | Tools: CPU16 disassembler, assembler, source generator, byte-identical build, CI | done, see [docs/en/tools.md](docs/en/tools.md) |
 | 3 | Program skeleton: reset, interrupts, main loop, scheduler, communication | done, see [docs/en/architecture.md](docs/en/architecture.md) |
-| 4 | Calibration: table formats, finding and naming the tables | done, see [docs/en/calibration.md](docs/en/calibration.md) and the [catalogue](docs/catalogue/05293190AC.md) |
+| 4 | Calibration: table formats, finding and naming the tables | done, see [calibration notes](docs/en/calibration.md), the [catalogue](docs/catalogue/05293190AC.md), and the [fuel cut and resume thresholds for 11 ROMs](docs/en/calibration.md#rev-limiter-thresholds-by-rom) |
 | 5 | Detailed annotation, documentation in English and Russian, porting to the other families | first pass done, see [docs/en/porting.md](docs/en/porting.md); naming continues |
 | 6 | Editor definitions: TunerPro XDF generated from the annotations | first version, see [docs/en/tunerpro.md](docs/en/tunerpro.md); to be tried in TunerPro |
 
