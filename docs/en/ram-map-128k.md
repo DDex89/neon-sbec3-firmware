@@ -190,7 +190,8 @@ The counts below are disjoint and apply to each image in the named pair.
 | EventCounters stores from stock ROM tables | 2 | 2 |
 | Purge slots, bounded for synchronous execution | 3 | 3 |
 | Expected reset clear of the candidate | 1 | 1 |
-| Still to reconcile with routine-specific proofs | 135 | 154 |
+| CCD receive buffer clear stores | 3 | 3 |
+| Still to reconcile with routine-specific proofs | 132 | 151 |
 
 Remaining 8-bit X-relative stores account for 37/39 sites, including
 the three synchronous purge sites. Site counts measure
