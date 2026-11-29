@@ -200,7 +200,8 @@ The counts below are disjoint and apply to each image in the named pair.
 | Knock corrections and non-stack misfire monitor stores | 12 | 12 |
 | Local frames in stock spark calculation helpers | 7 | 7 |
 | O2 activity and cross-check descriptor stores | 11 | 11 |
-| Still to reconcile with routine-specific proofs | 48 | 52 |
+| Aligned EEPROM mirror and O2 reset-table stores | 3 | 3 |
+| Still to reconcile with routine-specific proofs | 45 | 49 |
 
 Remaining 8-bit X-relative stores account for 5/5 sites, including
 the three synchronous purge sites. Site counts measure
