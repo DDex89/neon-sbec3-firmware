@@ -55,6 +55,8 @@ class CPU:
         self.sk, self.sp = 0xF, RAM_BASE + self.ram_size - 2 - 0xF0000
         self.pk, self.pc = 0, 0
         self.n = self.z = self.v = self.c = self.h = 0
+        # Synthetic routine entry starts masked, not a hardware reset model.
+        self._ccr_aux = 0x00E0
         self.steps = 0
 
     @property
@@ -67,16 +69,20 @@ class CPU:
         self.a, self.b = v >> 8, v & 0xFF
 
     def k(self):
-        return (self.xk << 12) | (self.yk << 8) | (self.zk << 4) | self.ek
+        # CPU16RM Fig. 3-1: EK:XK:YK:ZK, high nibble first.
+        return (self.ek << 12) | (self.xk << 8) | (self.yk << 4) | self.zk
 
     def set_k(self, v):
-        self.xk, self.yk, self.zk, self.ek = (v >> 12) & 15, (v >> 8) & 15, (v >> 4) & 15, v & 15
+        self.ek, self.xk, self.yk, self.zk = (v >> 12) & 15, (v >> 8) & 15, (v >> 4) & 15, v & 15
 
     def ccr(self):
-        return (self.n << 15) | (self.v << 14) | (self.h << 13) | (self.z << 12) | (self.c << 8) | 0x00E0 | self.pk
+        # CPU16RM Fig. 3-2: S MV H EV N Z V C IP SM PK.
+        return (self.n << 11) | (self.z << 10) | (self.v << 9) | (self.h << 13) | (self.c << 8) | self._ccr_aux | self.pk
 
     def set_ccr(self, v, pk=True):
-        self.n, self.v, self.h, self.z, self.c = v >> 15 & 1, v >> 14 & 1, v >> 13 & 1, v >> 12 & 1, v >> 8 & 1
+        self.n, self.v, self.h, self.z, self.c = v >> 11 & 1, v >> 9 & 1, v >> 13 & 1, v >> 10 & 1, v >> 8 & 1
+        # Store S/MV/EV/IP/SM; DSP and interrupt recognition not simulated.
+        self._ccr_aux = v & 0xD0F0
         if pk:
             self.pk = v & 15
 
@@ -182,7 +188,12 @@ class CPU:
         if mode.startswith("IND16"):
             return (self.reg20(mode[-1]) + sext(f["gggg"], 16)) & M20
         if mode.startswith("IND20"):
-            return (self.reg20(mode[-1]) + sext(f["zggggg"], 20)) & M20
+            # CPU16RM 4.3.3, JMP/JSR pp. 6-116/117: control-flow
+            # IND20 uses the zero-extended 16-bit index, not XK:IX etc.
+            # The index extension is preserved, unlike normal data EA.
+            assert ins.mn in ("JMP", "JSR")
+            index = {"X": self.ix, "Y": self.iy, "Z": self.iz}[mode[-1]]
+            return (index + sext(f["zggggg"], 20)) & M20
         if mode.startswith("E, "):
             return (self.reg20(mode[-1]) + sext(self.e, 16)) & M20
         raise NotImplementedError("operand mode %s at $%05X" % (mode, ins.addr))
@@ -412,17 +423,31 @@ class CPU:
                 else:
                     self.set_ccr(v, pk=False)
 
+    # CPU16RM pp. 6-171/172, 6-175/176: byte stack operations.
+    # SP still uses the next-word convention, so the byte is at SP+1
+    # on push and SP+2 on pull; net SP change is one, not two.
+    def push_byte(self, v):
+        s = (self.sk << 16) | self.sp
+        self.wb(s + 1, v)
+        self.set20("S", s - 1)
+
+    def pull_byte(self):
+        s = (self.sk << 16) | self.sp
+        v = self.rb(s + 2)
+        self.set20("S", s + 1)
+        return v
+
     def op_PSHA(self, ins, f, nxt):
-        self.push(self.a)
+        self.push_byte(self.a)
 
     def op_PSHB(self, ins, f, nxt):
-        self.push(self.b)
+        self.push_byte(self.b)
 
     def op_PULA(self, ins, f, nxt):
-        self.a = self.pull() & 0xFF
+        self.a = self.pull_byte()
 
     def op_PULB(self, ins, f, nxt):
-        self.b = self.pull() & 0xFF
+        self.b = self.pull_byte()
 
     # transfers
     def op_TAB(self, ins, f, nxt): self.b = self.nz(self.a, 8); self.v = 0
@@ -463,6 +488,8 @@ class CPU:
     def op_TAP(self, ins, f, nxt): self.set_ccr((self.a << 8) | (self.ccr() & 0xFF), pk=False)
     def op_TPD(self, ins, f, nxt): self.d = self.ccr()
     def op_TDP(self, ins, f, nxt): self.set_ccr(self.d, pk=False)
+    def op_ORP(self, ins, f, nxt): self.set_ccr(self.ccr() | f["jjkk"], pk=False)
+    def op_ANDP(self, ins, f, nxt): self.set_ccr(self.ccr() & f["jjkk"], pk=False)
     def op_NOP(self, ins, f, nxt): pass
     def op_SXT(self, ins, f, nxt): self.a = 0xFF if self.b & 0x80 else 0
     def op_CLRA(self, ins, f, nxt): self.a = 0; self.n = self.v = self.c = 0; self.z = 1

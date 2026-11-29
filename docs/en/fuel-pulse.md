@@ -102,6 +102,13 @@ routine returns, so the stock routine and a patch can be compared over any grid 
 `tools/simtest.py` checks the simulator against independent models of `Lookup3D` (within 1
 count) and of `CalcFuelPulse` (above), and runs in CI on 05293190AC and 04887050.
 
+The register layouts follow the CPU16 reference manual (CPU16RM): CCR is S, MV, H, EV, N, Z, V,
+C, IP, SM, PK from bit 15 down, and K is EK:XK:YK:ZK, high nibble first. JMP and JSR with a
+20-bit offset add it to the 16-bit index register alone, ignoring its extension. PSHA, PSHB,
+PULA and PULB move one byte and change SP by one. `tools/cpu16frames.py` is an opt-in variant
+that keeps the real stacked return frames for calls and supplied interrupts; it models neither
+interrupt recognition nor timing. These corrections came from the ReCore project.
+
 ## Downstream injection and cylinder-count audit (1996/1997)
 
 Source-level evidence for 04887050 and 05293013AC; not an exact-ROM execution or
