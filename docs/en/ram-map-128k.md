@@ -196,7 +196,8 @@ The counts below are disjoint and apply to each image in the named pair.
 | Small X-relative routines with reviewed bases and limits | 17 | 19 |
 | Blend16Signed, CCD A4 and misfire stack-relative stores | 9 | 9 |
 | O2 heater monitor descriptor stores | 10 | 23 |
-| Still to reconcile with routine-specific proofs | 83 | 87 |
+| ADC destinations, CCD transmit queue and QSPI initialization | 5 | 5 |
+| Still to reconcile with routine-specific proofs | 78 | 82 |
 
 Remaining 8-bit X-relative stores account for 10/10 sites, including
 the three synchronous purge sites. Site counts measure
