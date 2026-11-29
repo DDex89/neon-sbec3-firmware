@@ -198,7 +198,8 @@ The counts below are disjoint and apply to each image in the named pair.
 | O2 heater monitor descriptor stores | 10 | 23 |
 | ADC destinations, CCD transmit queue and QSPI initialization | 5 | 5 |
 | Knock corrections and non-stack misfire monitor stores | 12 | 12 |
-| Still to reconcile with routine-specific proofs | 66 | 70 |
+| Local frames in stock spark calculation helpers | 7 | 7 |
+| Still to reconcile with routine-specific proofs | 59 | 63 |
 
 Remaining 8-bit X-relative stores account for 5/5 sites, including
 the three synchronous purge sites. Site counts measure
