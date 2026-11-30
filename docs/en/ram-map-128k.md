@@ -213,7 +213,8 @@ The counts below are disjoint and apply to each image in the named pair.
 | OBD initialization and record-flag stores with stable scratch | 3 | 3 |
 | O2 monitor stack-local words with intact saved registers | 2 | 2 |
 | OBD scheduler and aging status-byte stores | 3 | 2 |
-| Still to reconcile with routine-specific proofs | 15 | 18 |
+| ObdFaultProcess and post-return stores under stock pointer premises | 9 | 11 |
+| Still to reconcile with routine-specific proofs | 6 | 7 |
 
 Remaining 8-bit X-relative stores account for 5/5 sites, including
 the three synchronous purge sites. Site counts measure
