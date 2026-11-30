@@ -13,6 +13,10 @@
 - [ ] Automatic transmission: check that the car's harness has the lock-up solenoid and the P/N
   switch on the pins family C uses (the decisions of
   [atx_review.md](mix-sohc-mp-egr/atx_review.md) were made 2026-11-30).
+- [ ] Possible later: exhaust rework without the downstream O2 sensor. Before it: check whether
+  family C uses the downstream sensor in the fuel trim; then disable P0420 and the downstream
+  sensor codes (circuit, heater, response) in the fault table instead of removing code; note
+  that the catalyst monitor readiness then never completes (an OBD inspection may reject it).
 
 ## Possible later improvements (to check, not planned yet)
 
