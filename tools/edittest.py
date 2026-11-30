@@ -61,14 +61,18 @@ def main():
     diff = [a for a in range(len(base)) if base[a] != img[a]]
     # where the XDF says these items are
     root = ET.parse(os.path.join(ROOT, "xdf", PN + ".xdf")).getroot()
+    # an item may carry a display title for the XDF (annotations/tables.json "title")
+    ann = json.load(open(os.path.join(ROOT, "annotations", "tables.json")))
+    shown = {v["name"]: v.get("title", v["name"]) for part in ("tables", "scalars")
+             for v in ann.get(part, {}).values()}
     xdf = {}
     for e in root:
         t = e.findtext("title") or ""
-        if t == "PartThrottleFuelMain":
+        if t == shown.get("PartThrottleFuelMain", "PartThrottleFuelMain"):
             z = [a for a in e.findall("XDFAXIS") if a.get("id") == "z"][0].find("EMBEDDEDDATA")
             cols = int(z.get("mmedcolcount"))
             xdf["table"] = int(z.get("mmedaddress"), 0) + 5 * cols + 3
-        elif t == "RevLimit":
+        elif t == shown.get("RevLimit", "RevLimit"):
             xdf["const"] = int(e.find("EMBEDDEDDATA").get("mmedaddress"), 0)
         elif t.startswith("Options0337 bit $20"):
             xdf["flag"] = int(e.find("EMBEDDEDDATA").get("mmedaddress"), 0)

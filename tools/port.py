@@ -457,7 +457,16 @@ def rename_options(tables_out):
     for k, v in tables_out["scalars"].items():
         if re.match(r"^Options[0-9A-F]{4}$", v["name"]):
             alias[v["name"]] = "Options" + k
-    sub = lambda t: re.sub(r"\bOptions[0-9A-F]{4}\b", lambda m: alias.get(m.group(0), m.group(0)), t)
+    # A name qualified with the image or family it belongs to ("Options032E bit 6 in 05293190AC",
+    # "Options0324 bit 3 in family C") describes that image and keeps its spelling.
+    qualified = re.compile(r"(\s+bits?\s+[0-9, and-]+)?\s+in\s+(\d{8}[A-Z]{0,2}\b|famil)")
+
+    def one(m):
+        if qualified.match(m.string, m.end()):
+            return m.group(0)
+        return alias.get(m.group(0), m.group(0))
+
+    sub = lambda t: re.sub(r"\bOptions[0-9A-F]{4}\b", one, t)
     for part in ("tables", "scalars", "special"):
         for k, v in tables_out[part].items():
             v = dict(v, name=alias.get(v["name"], v["name"]))
