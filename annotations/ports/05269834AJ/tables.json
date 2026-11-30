@@ -2047,9 +2047,9 @@
    "auto": false
   },
   "256D": {
-   "name": "IdleSparkRpmErrorPN",
+   "name": "IdleSparkRpmErrorDrive",
    "category": "Spark",
-   "desc": "As IdleSparkRpmError in P/N",
+   "desc": "As IdleSparkRpmError, in gear on an automatic (DriveFlags bit 5 set)",
    "x": "raw",
    "y": "spark",
    "auto": false
@@ -2057,7 +2057,7 @@
   "2579": {
    "name": "IdleSparkRpmErrorPNAlt",
    "category": "Spark",
-   "desc": "As IdleSparkRpmErrorPN, second variant",
+   "desc": "As IdleSparkRpmErrorDrive, second variant",
    "x": "raw",
    "y": "spark",
    "auto": false
@@ -2136,9 +2136,9 @@
    "auto": false
   },
   "2631": {
-   "name": "IdleBattTempTargetPN",
+   "name": "IdleBattTempTargetDrive",
    "category": "Idle",
-   "desc": "As IdleBattTempTarget in P/N",
+   "desc": "As IdleBattTempTarget, in gear on an automatic (DriveFlags bit 5 set)",
    "x": "raw",
    "y": "pos256",
    "z": "rpm8",
@@ -2185,17 +2185,17 @@
    "auto": false
   },
   "269C": {
-   "name": "IdleErrorTermCoarsePN",
+   "name": "IdleErrorTermCoarseDrive",
    "category": "Idle",
-   "desc": "As IdleErrorTermCoarse, in P/N",
+   "desc": "As IdleErrorTermCoarse, in gear on an automatic (DriveFlags bit 5 set)",
    "x": "raw",
    "y": "raw",
    "auto": false
   },
   "26AE": {
-   "name": "IdleErrorTermFinePN",
+   "name": "IdleErrorTermFineDrive",
    "category": "Idle",
-   "desc": "As IdleErrorTermFine, in P/N",
+   "desc": "As IdleErrorTermFine, in gear on an automatic (DriveFlags bit 5 set)",
    "x": "raw",
    "y": "raw",
    "auto": false
@@ -8315,7 +8315,7 @@
   },
   "21FD": {
    "name": "IacAcBusDelay",
-   "desc": "A/C IAC: delay (IacAcBusTimer) after an A/C request on the bus (BusFlags9CE bits 6-7)",
+   "desc": "A/C idle bump: delay (IacAcBusTimer) after the transmission module message $DC sets BusFlags9CE bits 6-7; only with EquipmentFlags bit 5 and Options033A bit 3. That these bits are an A/C request is not proven",
    "category": "Idle",
    "size": 1
   },

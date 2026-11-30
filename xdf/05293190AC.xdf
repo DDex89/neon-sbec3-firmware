@@ -9814,8 +9814,8 @@
   </XDFAXIS>
  </XDFTABLE>
  <XDFTABLE uniqueid="0x205" flags="0x0">
-  <title>IdleSparkRpmErrorPN</title>
-  <description>As IdleSparkRpmError in P/N $25F9, 2D; inputs: TBA; #$7F; #$80</description>
+  <title>IdleSparkRpmErrorDrive</title>
+  <description>As IdleSparkRpmError, in gear on an automatic (DriveFlags bit 5 set) $25F9, 2D; inputs: TBA; #$7F; #$80</description>
   <CATEGORYMEM index="0" category="11" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -9851,7 +9851,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x206" flags="0x0">
   <title>IdleSparkRpmErrorPNAlt</title>
-  <description>As IdleSparkRpmErrorPN, second variant $2605, 2D; inputs: TBA; #$7F; #$80</description>
+  <description>As IdleSparkRpmErrorDrive, second variant $2605, 2D; inputs: TBA; #$7F; #$80</description>
   <CATEGORYMEM index="0" category="11" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -10286,8 +10286,8 @@
   </XDFAXIS>
  </XDFTABLE>
  <XDFTABLE uniqueid="0x212" flags="0x0">
-  <title>IdleBattTempTargetPN</title>
-  <description>As IdleBattTempTarget in P/N $26C5, 3D; inputs: result of Lookup2D x IdleRunTimer</description>
+  <title>IdleBattTempTargetDrive</title>
+  <description>As IdleBattTempTarget, in gear on an automatic (DriveFlags bit 5 set) $26C5, 3D; inputs: result of Lookup2D x IdleRunTimer</description>
   <CATEGORYMEM index="0" category="1" />
   <XDFAXIS id="x" uniqueid="0x0">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x26C8" mmedelementsizebits="8" mmedcolcount="5" mmedmajorstridebits="8" mmedminorstridebits="0" />
@@ -10506,8 +10506,8 @@
   </XDFAXIS>
  </XDFTABLE>
  <XDFTABLE uniqueid="0x218" flags="0x0">
-  <title>IdleErrorTermCoarsePN</title>
-  <description>As IdleErrorTermCoarse, in P/N $2730, 2D; inputs: ScratchC</description>
+  <title>IdleErrorTermCoarseDrive</title>
+  <description>As IdleErrorTermCoarse, in gear on an automatic (DriveFlags bit 5 set) $2730, 2D; inputs: ScratchC</description>
   <CATEGORYMEM index="0" category="1" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -10542,8 +10542,8 @@
   </XDFAXIS>
  </XDFTABLE>
  <XDFTABLE uniqueid="0x219" flags="0x0">
-  <title>IdleErrorTermFinePN</title>
-  <description>As IdleErrorTermFine, in P/N $2742, 2D; inputs: ScratchD</description>
+  <title>IdleErrorTermFineDrive</title>
+  <description>As IdleErrorTermFine, in gear on an automatic (DriveFlags bit 5 set) $2742, 2D; inputs: ScratchD</description>
   <CATEGORYMEM index="0" category="1" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -12250,8 +12250,8 @@
   </XDFAXIS>
  </XDFTABLE>
  <XDFTABLE uniqueid="0x248" flags="0x0">
-  <title>IacDipKickPN</title>
-  <description>As IacDipKick in P/N with IdleFlags bit 6 set $2A12, 2D; inputs: TBA</description>
+  <title>IacDipKickDrive</title>
+  <description>As IacDipKick, in gear (SwitchInputs2 bit 5 set) with IdleFlags bit 6 set $2A12, 2D; inputs: TBA</description>
   <CATEGORYMEM index="0" category="1" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -12286,8 +12286,8 @@
   </XDFAXIS>
  </XDFTABLE>
  <XDFTABLE uniqueid="0x249" flags="0x0">
-  <title>IacDipKickPN2</title>
-  <description>As IacDipKick in P/N otherwise $2A1A, 2D; inputs: TBA</description>
+  <title>IacDipKickDrive2</title>
+  <description>As IacDipKick, in gear (SwitchInputs2 bit 5 set) otherwise $2A1A, 2D; inputs: TBA</description>
   <CATEGORYMEM index="0" category="1" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -19548,8 +19548,8 @@
   </MATH>
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x378" flags="0x0">
-  <title>IdleDipDropExtraPN</title>
-  <description>As IdleDipDropExtra in P/N $0386</description>
+  <title>IdleDipDropExtraDrive</title>
+  <description>As IdleDipDropExtra, in gear (SwitchInputs2 bit 5 set) $0386</description>
   <CATEGORYMEM index="0" category="1" />
   <EMBEDDEDDATA mmedaddress="0x386" mmedelementsizebits="16" mmedtypeflags="0x00" />
   <units>rpm</units>
@@ -28132,7 +28132,7 @@
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x647" flags="0x0">
   <title>IacAcBusDelay</title>
-  <description>A/C IAC: delay (IacAcBusTimer) after an A/C request on the bus (BusFlags9CE bits 6-7) $2289</description>
+  <description>A/C idle bump: delay (IacAcBusTimer) after the transmission module message $DC sets BusFlags9CE bits 6-7; only with EquipmentFlags bit 5 and Options033A bit 3. That these bits are an A/C request is not proven $2289</description>
   <CATEGORYMEM index="0" category="1" />
   <EMBEDDEDDATA mmedaddress="0x2289" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
@@ -29703,8 +29703,8 @@
   </MATH>
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x6CA" flags="0x0">
-  <title>IdleDipDropMinPN</title>
-  <description>As IdleDipDropMin in P/N $2A04</description>
+  <title>IdleDipDropMinDrive</title>
+  <description>As IdleDipDropMin, in gear (SwitchInputs2 bit 5 set) $2A04</description>
   <CATEGORYMEM index="0" category="1" />
   <EMBEDDEDDATA mmedaddress="0x2A04" mmedelementsizebits="16" mmedtypeflags="0x00" />
   <units>rpm</units>
@@ -29739,8 +29739,8 @@
   </MATH>
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x6CD" flags="0x0">
-  <title>IdleDipRpmMaxPN</title>
-  <description>As IdleDipRpmMax in P/N (SwitchInputs2 bit 5) $2A0A</description>
+  <title>IdleDipRpmMaxDrive</title>
+  <description>As IdleDipRpmMax, in gear (SwitchInputs2 bit 5 set) $2A0A</description>
   <CATEGORYMEM index="0" category="1" />
   <EMBEDDEDDATA mmedaddress="0x2A0A" mmedelementsizebits="16" mmedtypeflags="0x00" />
   <units>rpm</units>

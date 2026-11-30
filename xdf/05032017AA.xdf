@@ -10846,8 +10846,8 @@
   </XDFAXIS>
  </XDFTABLE>
  <XDFTABLE uniqueid="0x21E" flags="0x0">
-  <title>IdleSparkRpmErrorPN</title>
-  <description>As IdleSparkRpmError in P/N $2F04, 2D; inputs: TBA; #$7F; #$80</description>
+  <title>IdleSparkRpmErrorDrive</title>
+  <description>As IdleSparkRpmError, in gear on an automatic (DriveFlags bit 5 set) $2F04, 2D; inputs: TBA; #$7F; #$80</description>
   <CATEGORYMEM index="0" category="14" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -10883,7 +10883,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x21F" flags="0x0">
   <title>IdleSparkRpmErrorPNAlt</title>
-  <description>As IdleSparkRpmErrorPN, second variant $2F10, 2D; inputs: TBA; #$7F; #$80</description>
+  <description>As IdleSparkRpmErrorDrive, second variant $2F10, 2D; inputs: TBA; #$7F; #$80</description>
   <CATEGORYMEM index="0" category="14" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -11355,8 +11355,8 @@
   </XDFAXIS>
  </XDFTABLE>
  <XDFTABLE uniqueid="0x22C" flags="0x0">
-  <title>IdleBattTempTargetPN</title>
-  <description>As IdleBattTempTarget in P/N $2FDE, 3D; inputs: result of Lookup2D x IdleRunTimer</description>
+  <title>IdleBattTempTargetDrive</title>
+  <description>As IdleBattTempTarget, in gear on an automatic (DriveFlags bit 5 set) $2FDE, 3D; inputs: result of Lookup2D x IdleRunTimer</description>
   <CATEGORYMEM index="0" category="1" />
   <XDFAXIS id="x" uniqueid="0x0">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x2FE1" mmedelementsizebits="8" mmedcolcount="5" mmedmajorstridebits="8" mmedminorstridebits="0" />
@@ -11575,8 +11575,8 @@
   </XDFAXIS>
  </XDFTABLE>
  <XDFTABLE uniqueid="0x232" flags="0x0">
-  <title>IdleErrorTermCoarsePN</title>
-  <description>As IdleErrorTermCoarse, in P/N $3049, 2D; inputs: ScratchC</description>
+  <title>IdleErrorTermCoarseDrive</title>
+  <description>As IdleErrorTermCoarse, in gear on an automatic (DriveFlags bit 5 set) $3049, 2D; inputs: ScratchC</description>
   <CATEGORYMEM index="0" category="1" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -11611,8 +11611,8 @@
   </XDFAXIS>
  </XDFTABLE>
  <XDFTABLE uniqueid="0x233" flags="0x0">
-  <title>IdleErrorTermFinePN</title>
-  <description>As IdleErrorTermFine, in P/N $305B, 2D; inputs: ScratchD</description>
+  <title>IdleErrorTermFineDrive</title>
+  <description>As IdleErrorTermFine, in gear on an automatic (DriveFlags bit 5 set) $305B, 2D; inputs: ScratchD</description>
   <CATEGORYMEM index="0" category="1" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -13715,8 +13715,8 @@
   </XDFAXIS>
  </XDFTABLE>
  <XDFTABLE uniqueid="0x26D" flags="0x0">
-  <title>IacDipKickPN</title>
-  <description>As IacDipKick in P/N with IdleFlags bit 6 set $33B3, 2D; inputs: TBA</description>
+  <title>IacDipKickDrive</title>
+  <description>As IacDipKick, in gear (SwitchInputs2 bit 5 set) with IdleFlags bit 6 set $33B3, 2D; inputs: TBA</description>
   <CATEGORYMEM index="0" category="1" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -13751,8 +13751,8 @@
   </XDFAXIS>
  </XDFTABLE>
  <XDFTABLE uniqueid="0x26E" flags="0x0">
-  <title>IacDipKickPN2</title>
-  <description>As IacDipKick in P/N otherwise $33BB, 2D; inputs: TBA</description>
+  <title>IacDipKickDrive2</title>
+  <description>As IacDipKick, in gear (SwitchInputs2 bit 5 set) otherwise $33BB, 2D; inputs: TBA</description>
   <CATEGORYMEM index="0" category="1" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -27544,7 +27544,7 @@
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x628" flags="0x0">
   <title>IacAcBusDelay</title>
-  <description>A/C IAC: delay (IacAcBusTimer) after an A/C request on the bus (BusFlags9CE bits 6-7) $2A35</description>
+  <description>A/C idle bump: delay (IacAcBusTimer) after the transmission module message $DC sets BusFlags9CE bits 6-7; only with EquipmentFlags bit 5 and Options033A bit 3. That these bits are an A/C request is not proven $2A35</description>
   <CATEGORYMEM index="0" category="1" />
   <EMBEDDEDDATA mmedaddress="0x2A35" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />

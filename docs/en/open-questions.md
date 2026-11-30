@@ -62,6 +62,17 @@ texts themselves.
   module message $DC, not an A/C request. `BrakeOnTime` is the time with the brake switch on (steps
   of about 1.5 s). The real A/C items (`AcSpark*`, `AcClutch*`, `FanPwmAc*`, `AcCutCoolant*` and
   others) keep their names.
+- Idle items named "…PN" that the code selects with the transmission in gear (`DriveFlags` bit 5
+  or `SwitchInputs2` bit 5 set; both are set = in gear, see `GearStateUpdate`) are now "…Drive":
+  `IdleSparkRpmErrorDrive`, `IdleBattTempTargetDrive`, `IdleErrorTermCoarseDrive`,
+  `IdleErrorTermFineDrive`, `IacDipKickDrive`, `IacDipKickDrive2`, `IdleDipDropMinDrive`,
+  `IdleDipRpmMaxDrive`, `IdleDipDropExtraDrive` (256 KB families; not present in the 128 KB
+  images). The names stay "…PN" where the code selects them out of gear (`O2SparkTrimPos/NegPN`,
+  `DecelLeanGainPN`) and for the shift tables (`IacGear*PN`, `ShiftIdleRateCoolantPN*`): during a
+  shift `DriveFlags` bit 5 still holds the old state until `GearStateUpdate` ends the shift, so
+  these tables apply to a shift from gear into P/N. `IacAcBusDelay` keeps its name: it is part of
+  the A/C idle bump logic, started by bits 6-7 of the transmission module message $DC
+  (`BusFlags9CE`); that these bits mean an A/C request is not proven.
 - The curve formerly called `FlexSensorCurve` is the catalyst temperature sensor curve
   (`CatTempSensorCurve`): `CatTempMonitor` reports P1482/P1483 (sensor shorted low/high) and P1484
   (overheat) for it. Input $0A8E is shared with the flex-fuel sensor.

@@ -7447,8 +7447,8 @@
   </XDFAXIS>
  </XDFTABLE>
  <XDFTABLE uniqueid="0x1C6" flags="0x0">
-  <title>IdleErrorTermCoarsePN</title>
-  <description>As IdleErrorTermCoarse, in P/N $1E5F, 2D; inputs: $01FC,Z</description>
+  <title>IdleErrorTermCoarseDrive</title>
+  <description>As IdleErrorTermCoarse, in gear on an automatic (DriveFlags bit 5 set) $1E5F, 2D; inputs: $01FC,Z</description>
   <CATEGORYMEM index="0" category="6" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -7483,8 +7483,8 @@
   </XDFAXIS>
  </XDFTABLE>
  <XDFTABLE uniqueid="0x1C7" flags="0x0">
-  <title>IdleErrorTermFinePN</title>
-  <description>As IdleErrorTermFine, in P/N $1E71, 2D; inputs: $01FD,Z</description>
+  <title>IdleErrorTermFineDrive</title>
+  <description>As IdleErrorTermFine, in gear on an automatic (DriveFlags bit 5 set) $1E71, 2D; inputs: $01FD,Z</description>
   <CATEGORYMEM index="0" category="6" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -7772,8 +7772,8 @@
   </XDFAXIS>
  </XDFTABLE>
  <XDFTABLE uniqueid="0x1CF" flags="0x0">
-  <title>IdleBattTempTargetPN</title>
-  <description>As IdleBattTempTarget in P/N $1EC7, 3D; inputs: result of Lookup2D x IdleRunTimer</description>
+  <title>IdleBattTempTargetDrive</title>
+  <description>As IdleBattTempTarget, in gear on an automatic (DriveFlags bit 5 set) $1EC7, 3D; inputs: result of Lookup2D x IdleRunTimer</description>
   <CATEGORYMEM index="0" category="6" />
   <XDFAXIS id="x" uniqueid="0x0">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1ECA" mmedelementsizebits="8" mmedcolcount="5" mmedmajorstridebits="8" mmedminorstridebits="0" />

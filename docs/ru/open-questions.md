@@ -60,6 +60,17 @@
   $DC, а не запрос A/C. `BrakeOnTime` — время с включённым выключателем тормоза (шаги около 1,5 с).
   Настоящие элементы кондиционера (`AcSpark*`, `AcClutch*`, `FanPwmAc*`, `AcCutCoolant*` и другие)
   сохраняют имена.
+- Элементы холостого хода с именами «…PN», которые код выбирает при включённой передаче (бит 5
+  `DriveFlags` или бит 5 `SwitchInputs2` установлен; оба означают «в передаче», см.
+  `GearStateUpdate`), теперь «…Drive»: `IdleSparkRpmErrorDrive`, `IdleBattTempTargetDrive`,
+  `IdleErrorTermCoarseDrive`, `IdleErrorTermFineDrive`, `IacDipKickDrive`, `IacDipKickDrive2`,
+  `IdleDipDropMinDrive`, `IdleDipRpmMaxDrive`, `IdleDipDropExtraDrive` (семейства 256 КБ; в образах
+  128 КБ их нет). Имена «…PN» остаются там, где код выбирает их вне передачи (`O2SparkTrimPos/NegPN`,
+  `DecelLeanGainPN`), и у таблиц переключения (`IacGear*PN`, `ShiftIdleRateCoolantPN*`): во время
+  переключения бит 5 `DriveFlags` хранит старое состояние, пока `GearStateUpdate` не завершит
+  переключение, поэтому эти таблицы относятся к переключению из передачи в P/N. `IacAcBusDelay`
+  сохраняет имя: это часть логики подъёма ХХ для кондиционера, её запускают биты 6-7 сообщения
+  блока коробки $DC (`BusFlags9CE`); что эти биты означают запрос A/C, не доказано.
 - Кривая `FlexSensorCurve` оказалась кривой датчика температуры катализатора (`CatTempSensorCurve`):
   `CatTempMonitor` выдаёт по ней P1482/P1483 (замыкание датчика на массу/питание) и P1484
   (перегрев). Вход $0A8E общий с датчиком состава топлива.

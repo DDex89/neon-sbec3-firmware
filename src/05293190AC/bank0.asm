@@ -439,8 +439,8 @@ IdleDipTimerInit:
         dc.b    $00,$00,$00,$00,$00,$00
 IdleDipDropExtraLoop:
         dc.b    $00,$00                                  ; As IdleDipDropExtra while IdleFlags bit 6 is set
-IdleDipDropExtraPN:
-        dc.b    $00,$00                                  ; As IdleDipDropExtra in P/N
+IdleDipDropExtraDrive:
+        dc.b    $00,$00                                  ; As IdleDipDropExtra, in gear (SwitchInputs2 bit 5 set)
 IdleDipDropExtra:
         dc.b    $00,$00                                  ; Added to IdleDipDropMin while the timer IdleDipTimer runs (read from $0388 without Z)
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
@@ -5078,7 +5078,7 @@ AcSparkWindowInit:
 AcClutchSparkHold:
         dc.b    $10                                      ; A/C clutch engage: hold time AcClutchSparkHoldTime
 IacAcBusDelay:
-        dc.b    $00                                      ; A/C IAC: delay (IacAcBusTimer) after an A/C request on the bus (BusFlags9CE bits 6-7)
+        dc.b    $00                                      ; A/C idle bump: delay (IacAcBusTimer) after the transmission module message $DC sets BusFlags9CE bits 6-7; only with EquipmentFlags bit 5 and Options033A bit 3. That these bits are an A/C request is not proven
 
 ;---------------------------------------------------------------------------------------------------
 ; AcEngageSparkHoldSensor ($228A): 2D table, 1 points, unsigned
@@ -5638,13 +5638,13 @@ IdleSparkRpmErrorAlt:
         dc.b    $FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; IdleSparkRpmErrorPN ($25F9): 2D table, 4 points, signed
-; As IdleSparkRpmError in P/N
+; IdleSparkRpmErrorDrive ($25F9): 2D table, 4 points, signed
+; As IdleSparkRpmError, in gear on an automatic (DriveFlags bit 5 set)
 ; x: raw, y: spark (units: docs/en/calibration.md)
 ; Inputs: TBA; #$7F; #$80
 ; Read at $1E814
 ;---------------------------------------------------------------------------------------------------
-IdleSparkRpmErrorPN:
+IdleSparkRpmErrorDrive:
         dc.b    4,$20                                    ; points, flags
         dc.b    104,20, 118,8, 123,4, 126,0              ; x, y
 
@@ -5652,7 +5652,7 @@ IdleSparkRpmErrorPN:
 
 ;---------------------------------------------------------------------------------------------------
 ; IdleSparkRpmErrorPNAlt ($2605): 2D table, 4 points, signed
-; As IdleSparkRpmErrorPN, second variant
+; As IdleSparkRpmErrorDrive, second variant
 ; x: raw, y: spark (units: docs/en/calibration.md)
 ; Inputs: TBA; #$7F; #$80
 ; Read at $1E814
@@ -5894,13 +5894,13 @@ IdleBattTempTarget:
 
 
 ;---------------------------------------------------------------------------------------------------
-; IdleBattTempTargetPN ($26C5): 3D table, 5 rows x 5 columns, unsigned
-; As IdleBattTempTarget in P/N
+; IdleBattTempTargetDrive ($26C5): 3D table, 5 rows x 5 columns, unsigned
+; As IdleBattTempTarget, in gear on an automatic (DriveFlags bit 5 set)
 ; columns: raw, rows: pos256, values: rpm8 (units: docs/en/calibration.md)
 ; Inputs: result of Lookup2D x IdleRunTimer
 ; Read at $1B62C
 ;---------------------------------------------------------------------------------------------------
-IdleBattTempTargetPN:
+IdleBattTempTargetDrive:
         dc.b    5,5,$00                                  ; rows, columns, signed
         dc.b    4,20,40,60,80                            ; column axis
         dc.b    88,88,88,88,88                           ; row 0
@@ -5990,26 +5990,26 @@ IdleErrorTermFine:
         dc.b    $FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; IdleErrorTermCoarsePN ($2730): 2D table, 5 points, unsigned
-; As IdleErrorTermCoarse, in P/N
+; IdleErrorTermCoarseDrive ($2730): 2D table, 5 points, unsigned
+; As IdleErrorTermCoarse, in gear on an automatic (DriveFlags bit 5 set)
 ; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: ScratchC
 ; Read at $19188
 ;---------------------------------------------------------------------------------------------------
-IdleErrorTermCoarsePN:
+IdleErrorTermCoarseDrive:
         dc.b    5,$80                                    ; points, flags
         dc.b    57,146, 59,144, 64,128, 80,97, 92,81     ; x, y
 
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; IdleErrorTermFinePN ($2742): 2D table, 4 points, unsigned
-; As IdleErrorTermFine, in P/N
+; IdleErrorTermFineDrive ($2742): 2D table, 4 points, unsigned
+; As IdleErrorTermFine, in gear on an automatic (DriveFlags bit 5 set)
 ; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: ScratchD
 ; Read at $19188
 ;---------------------------------------------------------------------------------------------------
-IdleErrorTermFinePN:
+IdleErrorTermFineDrive:
         dc.b    4,$80                                    ; points, flags
         dc.b    72,146, 88,144, 128,128, 255,97          ; x, y
 
@@ -6701,14 +6701,14 @@ IdleRpmRefGearHold:
         dc.b    $30                                      ; Rpm reference: hold time IdleRpmRefGearTimer after a gear change
 IdleDipDropMinLoop:
         dc.b    $00,$F0                                  ; As IdleDipDropMin while IdleFlags bit 6 is set
-IdleDipDropMinPN:
-        dc.b    $01,$90                                  ; As IdleDipDropMin in P/N
+IdleDipDropMinDrive:
+        dc.b    $01,$90                                  ; As IdleDipDropMin, in gear (SwitchInputs2 bit 5 set)
 IdleDipDropMin:
         dc.b    $01,$90                                  ; Rpm-dip detection: drop below the rpm reference (IdleRpmDrop) needed, in drive
 IdleDipRpmMaxLoop:
         dc.b    $14,$A0                                  ; As IdleDipRpmMax while IdleFlags bit 6 is set
-IdleDipRpmMaxPN:
-        dc.b    $14,$A0                                  ; As IdleDipRpmMax in P/N (SwitchInputs2 bit 5)
+IdleDipRpmMaxDrive:
+        dc.b    $14,$A0                                  ; As IdleDipRpmMax, in gear (SwitchInputs2 bit 5 set)
 IdleDipRpmMax:
         dc.b    $17,$70                                  ; Rpm-dip detection (IdleRpmTarget): segment rpm below this value, in drive
 IdleRpmRefStep:
@@ -6717,25 +6717,25 @@ IdleDipDropExtra2:
         dc.b    $00,$50                                  ; Added to the drop limit while the timer IdleDipTimer2 runs (IdleFlags bit 6 set)
 
 ;---------------------------------------------------------------------------------------------------
-; IacDipKickPN ($2A12): 2D table, 3 points, unsigned
-; As IacDipKick in P/N with IdleFlags bit 6 set
+; IacDipKickDrive ($2A12): 2D table, 3 points, unsigned
+; As IacDipKick, in gear (SwitchInputs2 bit 5 set) with IdleFlags bit 6 set
 ; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: TBA
 ; Read at $1A276
 ;---------------------------------------------------------------------------------------------------
-IacDipKickPN:
+IacDipKickDrive:
         dc.b    3,$80                                    ; points, flags
         dc.b    30,8, 50,12, 100,20                      ; x, y
 
 
 ;---------------------------------------------------------------------------------------------------
-; IacDipKickPN2 ($2A1A): 2D table, 3 points, unsigned
-; As IacDipKick in P/N otherwise
+; IacDipKickDrive2 ($2A1A): 2D table, 3 points, unsigned
+; As IacDipKick, in gear (SwitchInputs2 bit 5 set) otherwise
 ; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: TBA
 ; Read at $1A276
 ;---------------------------------------------------------------------------------------------------
-IacDipKickPN2:
+IacDipKickDrive2:
         dc.b    3,$80                                    ; points, flags
         dc.b    50,8, 100,12, 255,12                     ; x, y
 

@@ -2071,9 +2071,9 @@
    "auto": false
   },
   "25F9": {
-   "name": "IdleSparkRpmErrorPN",
+   "name": "IdleSparkRpmErrorDrive",
    "category": "Spark",
-   "desc": "As IdleSparkRpmError in P/N",
+   "desc": "As IdleSparkRpmError, in gear on an automatic (DriveFlags bit 5 set)",
    "x": "raw",
    "y": "spark",
    "auto": false
@@ -2081,7 +2081,7 @@
   "2605": {
    "name": "IdleSparkRpmErrorPNAlt",
    "category": "Spark",
-   "desc": "As IdleSparkRpmErrorPN, second variant",
+   "desc": "As IdleSparkRpmErrorDrive, second variant",
    "x": "raw",
    "y": "spark",
    "auto": false
@@ -2176,9 +2176,9 @@
    "auto": false
   },
   "26C5": {
-   "name": "IdleBattTempTargetPN",
+   "name": "IdleBattTempTargetDrive",
    "category": "Idle",
-   "desc": "As IdleBattTempTarget in P/N",
+   "desc": "As IdleBattTempTarget, in gear on an automatic (DriveFlags bit 5 set)",
    "x": "raw",
    "y": "pos256",
    "z": "rpm8",
@@ -2225,17 +2225,17 @@
    "auto": false
   },
   "2730": {
-   "name": "IdleErrorTermCoarsePN",
+   "name": "IdleErrorTermCoarseDrive",
    "category": "Idle",
-   "desc": "As IdleErrorTermCoarse, in P/N",
+   "desc": "As IdleErrorTermCoarse, in gear on an automatic (DriveFlags bit 5 set)",
    "x": "raw",
    "y": "raw",
    "auto": false
   },
   "2742": {
-   "name": "IdleErrorTermFinePN",
+   "name": "IdleErrorTermFineDrive",
    "category": "Idle",
-   "desc": "As IdleErrorTermFine, in P/N",
+   "desc": "As IdleErrorTermFine, in gear on an automatic (DriveFlags bit 5 set)",
    "x": "raw",
    "y": "raw",
    "auto": false
@@ -2612,17 +2612,17 @@
    "auto": false
   },
   "2A12": {
-   "name": "IacDipKickPN",
+   "name": "IacDipKickDrive",
    "category": "Idle",
-   "desc": "As IacDipKick in P/N with IdleFlags bit 6 set",
+   "desc": "As IacDipKick, in gear (SwitchInputs2 bit 5 set) with IdleFlags bit 6 set",
    "x": "raw",
    "y": "raw",
    "auto": false
   },
   "2A1A": {
-   "name": "IacDipKickPN2",
+   "name": "IacDipKickDrive2",
    "category": "Idle",
-   "desc": "As IacDipKick in P/N otherwise",
+   "desc": "As IacDipKick, in gear (SwitchInputs2 bit 5 set) otherwise",
    "x": "raw",
    "y": "raw",
    "auto": false
@@ -4035,8 +4035,8 @@
    "category": "Idle"
   },
   "0386": {
-   "name": "IdleDipDropExtraPN",
-   "desc": "As IdleDipDropExtra in P/N",
+   "name": "IdleDipDropExtraDrive",
+   "desc": "As IdleDipDropExtra, in gear (SwitchInputs2 bit 5 set)",
    "unit": "rpmw",
    "size": 2,
    "category": "Idle"
@@ -8511,7 +8511,7 @@
   },
   "2289": {
    "name": "IacAcBusDelay",
-   "desc": "A/C IAC: delay (IacAcBusTimer) after an A/C request on the bus (BusFlags9CE bits 6-7)",
+   "desc": "A/C idle bump: delay (IacAcBusTimer) after the transmission module message $DC sets BusFlags9CE bits 6-7; only with EquipmentFlags bit 5 and Options033A bit 3. That these bits are an A/C request is not proven",
    "category": "Idle",
    "size": 1
   },
@@ -9344,8 +9344,8 @@
    "category": "Idle"
   },
   "2A04": {
-   "name": "IdleDipDropMinPN",
-   "desc": "As IdleDipDropMin in P/N",
+   "name": "IdleDipDropMinDrive",
+   "desc": "As IdleDipDropMin, in gear (SwitchInputs2 bit 5 set)",
    "unit": "rpmw",
    "size": 2,
    "category": "Idle"
@@ -9365,8 +9365,8 @@
    "category": "Idle"
   },
   "2A0A": {
-   "name": "IdleDipRpmMaxPN",
-   "desc": "As IdleDipRpmMax in P/N (SwitchInputs2 bit 5)",
+   "name": "IdleDipRpmMaxDrive",
+   "desc": "As IdleDipRpmMax, in gear (SwitchInputs2 bit 5 set)",
    "unit": "rpmw",
    "size": 2,
    "category": "Idle"

@@ -3616,7 +3616,7 @@ AcSparkWindowInit:
 AcClutchSparkHold:
         dc.b    $50                                      ; A/C clutch engage: hold time AcClutchSparkHoldTime
 IacAcBusDelay:
-        dc.b    $0A                                      ; A/C IAC: delay (IacAcBusTimer) after an A/C request on the bus (BusFlags9CE bits 6-7)
+        dc.b    $0A                                      ; A/C idle bump: delay (IacAcBusTimer) after the transmission module message $DC sets BusFlags9CE bits 6-7; only with EquipmentFlags bit 5 and Options033A bit 3. That these bits are an A/C request is not proven
 
 ;---------------------------------------------------------------------------------------------------
 ; AcEngageSparkHoldSensor ($1DC3): 2D table, 1 points, unsigned
@@ -4281,13 +4281,13 @@ IdleBattTempTarget:
 
 
 ;---------------------------------------------------------------------------------------------------
-; IdleBattTempTargetPN ($2169): 3D table, 5 rows x 5 columns, unsigned
-; As IdleBattTempTarget in P/N
+; IdleBattTempTargetDrive ($2169): 3D table, 5 rows x 5 columns, unsigned
+; As IdleBattTempTarget, in gear on an automatic (DriveFlags bit 5 set)
 ; columns: raw, rows: pos256, values: rpm8 (units: docs/en/calibration.md)
 ; Inputs: result of Lookup2D x IdleRunTimer
 ; Read at $06882
 ;---------------------------------------------------------------------------------------------------
-IdleBattTempTargetPN:
+IdleBattTempTargetDrive:
         dc.b    5,5,$00                                  ; rows, columns, signed
         dc.b    4,20,40,60,80                            ; column axis
         dc.b    0,0,0,0,0                                ; row 0
@@ -4346,26 +4346,26 @@ IdleErrorTermFine:
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; IdleErrorTermCoarsePN ($21BE): 2D table, 1 points, unsigned
-; As IdleErrorTermCoarse, in P/N
+; IdleErrorTermCoarseDrive ($21BE): 2D table, 1 points, unsigned
+; As IdleErrorTermCoarse, in gear on an automatic (DriveFlags bit 5 set)
 ; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: ScratchC
 ; Read at $04822
 ;---------------------------------------------------------------------------------------------------
-IdleErrorTermCoarsePN:
+IdleErrorTermCoarseDrive:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,128                                  ; x, y
 
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; IdleErrorTermFinePN ($21D0): 2D table, 1 points, unsigned
-; As IdleErrorTermFine, in P/N
+; IdleErrorTermFineDrive ($21D0): 2D table, 1 points, unsigned
+; As IdleErrorTermFine, in gear on an automatic (DriveFlags bit 5 set)
 ; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: ScratchD
 ; Read at $04822
 ;---------------------------------------------------------------------------------------------------
-IdleErrorTermFinePN:
+IdleErrorTermFineDrive:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,128                                  ; x, y
 
@@ -7631,14 +7631,14 @@ L047EE:
         LDX     #IdleErrorTermCoarse
         BRSET   >Options0324,#$08,L04822                 ; bit 3: manual transmission: the gear state, park/neutral, starter-cut and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, StarterCut, IdleRpmTarget and others); set in 05007038 and 05293148AA
         BRCLR   >DriveFlags,Z,#$20,L04822                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
-        LDX     #IdleErrorTermCoarsePN
+        LDX     #IdleErrorTermCoarseDrive
         BRA     L04822
 L0480C:
         LDAA    <ScratchD,Z
         LDX     #IdleErrorTermFine
         BRSET   >Options0324,#$08,L04822                 ; bit 3: manual transmission: the gear state, park/neutral, starter-cut and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, StarterCut, IdleRpmTarget and others); set in 05007038 and 05293148AA
         BRCLR   >DriveFlags,Z,#$20,L04822                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
-        LDX     #IdleErrorTermFinePN
+        LDX     #IdleErrorTermFineDrive
 L04822:
         JSR     Lookup2D
         SUBB    #$80
@@ -10625,7 +10625,7 @@ L06860:
         LDX     #IdleBattTempTarget
         BRSET   >Options0324,#$08,L0687E                 ; bit 3: manual transmission: the gear state, park/neutral, starter-cut and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, StarterCut, IdleRpmTarget and others); set in 05007038 and 05293148AA
         BRCLR   >DriveFlags,Z,#$20,L0687E                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
-        LDX     #IdleBattTempTargetPN
+        LDX     #IdleBattTempTargetDrive
 L0687E:
         LDAB    >IdleRunTimer,Z
         JSR     Lookup3D

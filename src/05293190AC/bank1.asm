@@ -11101,14 +11101,14 @@ L19154:
         LDX     #IdleErrorTermCoarse
         BRSET   >Options032E,#$40,L19188                 ; bit 6: manual transmission: GearStateUpdate and the park/neutral monitor are skipped
         BRCLR   >DriveFlags,Z,#$20,L19188                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
-        LDX     #IdleErrorTermCoarsePN
+        LDX     #IdleErrorTermCoarseDrive
         BRA     L19188
 L19172:
         LDAA    <ScratchD,Z
         LDX     #IdleErrorTermFine
         BRSET   >Options032E,#$40,L19188                 ; bit 6: manual transmission: GearStateUpdate and the park/neutral monitor are skipped
         BRCLR   >DriveFlags,Z,#$20,L19188                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
-        LDX     #IdleErrorTermFinePN
+        LDX     #IdleErrorTermFineDrive
 L19188:
         JSR     Lookup2D
         SUBB    #$80
@@ -12587,9 +12587,9 @@ L1A23C:
         BSET    >IdleDipFlags,Z,#$08                     ; bit 3: idle air kick applied (IacKickHold, IdleTargetControl)
         LDX     #IacDipKick
         BRCLR   >SwitchInputs2,Z,#$20,L1A264             ; bit 5: park/neutral switch (gear state, starter cut, park/neutral monitor)
-        LDX     #IacDipKickPN
+        LDX     #IacDipKickDrive
         BRSET   >IdleFlags,Z,#$40,L1A264                 ; bit 6: set and cleared by IdleRpmTarget, read by idle, closed-loop trim and purge test; meaning not settled
-        LDX     #IacDipKickPN2
+        LDX     #IacDipKickDrive2
 L1A264:
         LDD     >IdleRpmDrop,Z
         LSRD
@@ -14458,7 +14458,7 @@ L1B608:
         LDX     #IdleBattTempTarget
         BRSET   >Options032E,#$40,L1B628                 ; bit 6: manual transmission: GearStateUpdate and the park/neutral monitor are skipped
         BRCLR   >DriveFlags,Z,#$20,L1B628                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
-        LDX     #IdleBattTempTargetPN
+        LDX     #IdleBattTempTargetDrive
 L1B628:
         LDAB    >IdleRunTimer,Z
         JSR     Lookup3D
@@ -14673,9 +14673,9 @@ L1B8E0:
         LDX     >IdleDipRpmMax
         LDY     >IdleDipDropExtra
         BRCLR   >SwitchInputs2,Z,#$20,L1B916             ; bit 5: park/neutral switch (gear state, starter cut, park/neutral monitor)
-        LDE     >IdleDipDropMinPN
-        LDX     >IdleDipRpmMaxPN
-        LDY     >IdleDipDropExtraPN
+        LDE     >IdleDipDropMinDrive
+        LDX     >IdleDipRpmMaxDrive
+        LDY     >IdleDipDropExtraDrive
         BRCLR   >IdleFlags,Z,#$40,L1B916                 ; bit 6: set and cleared by IdleRpmTarget, read by idle, closed-loop trim and purge test; meaning not settled
         LDE     >IdleDipDropMinLoop
         LDX     >IdleDipRpmMaxLoop
@@ -17611,7 +17611,7 @@ L1E7E2:
         LDX     #IdleSparkRpmError
         BRSET   >Options032E,#$40,L1E814                 ; bit 6: manual transmission: GearStateUpdate and the park/neutral monitor are skipped
         BRCLR   >DriveFlags,Z,#$20,L1E814                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
-        LDX     #IdleSparkRpmErrorPN
+        LDX     #IdleSparkRpmErrorDrive
         BRA     L1E814
 L1E800:
         LDX     #IdleSparkRpmErrorAlt

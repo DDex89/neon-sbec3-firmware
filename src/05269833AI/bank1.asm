@@ -10272,14 +10272,14 @@ L19154:
         LDX     #IdleErrorTermCoarse
         BRSET   >Options032E,#$40,L19188                 ; bit 6: manual transmission: GearStateUpdate and the park/neutral monitor are skipped
         BRCLR   >DriveFlags,Z,#$20,L19188                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
-        LDX     #IdleErrorTermCoarsePN
+        LDX     #IdleErrorTermCoarseDrive
         BRA     L19188
 L19172:
         LDAA    <ScratchD,Z
         LDX     #IdleErrorTermFine
         BRSET   >Options032E,#$40,L19188                 ; bit 6: manual transmission: GearStateUpdate and the park/neutral monitor are skipped
         BRCLR   >DriveFlags,Z,#$20,L19188                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
-        LDX     #IdleErrorTermFinePN
+        LDX     #IdleErrorTermFineDrive
 L19188:
         JSR     Lookup2D
         SUBB    #$80
@@ -13505,7 +13505,7 @@ L1B496:
         LDX     #IdleBattTempTarget
         BRSET   >Options032E,#$40,L1B4B6                 ; bit 6: manual transmission: GearStateUpdate and the park/neutral monitor are skipped
         BRCLR   >DriveFlags,Z,#$20,L1B4B6                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
-        LDX     #IdleBattTempTargetPN
+        LDX     #IdleBattTempTargetDrive
 L1B4B6:
         LDAB    >IdleRunTimer,Z
         JSR     Lookup3D
@@ -16476,7 +16476,7 @@ L1E7CA:
         LDX     #IdleSparkRpmError
         BRSET   >Options032E,#$40,L1E7FC                 ; bit 6: manual transmission: GearStateUpdate and the park/neutral monitor are skipped
         BRCLR   >DriveFlags,Z,#$20,L1E7FC                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
-        LDX     #IdleSparkRpmErrorPN
+        LDX     #IdleSparkRpmErrorDrive
         BRA     L1E7FC
 L1E7E8:
         LDX     #IdleSparkRpmErrorAlt

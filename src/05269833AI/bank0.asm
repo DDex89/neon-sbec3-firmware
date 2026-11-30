@@ -4987,7 +4987,7 @@ AcSparkWindowInit:
 AcClutchSparkHold:
         dc.b    $10                                      ; A/C clutch engage: hold time AcClutchSparkHoldTime
 IacAcBusDelay:
-        dc.b    $00                                      ; A/C IAC: delay (IacAcBusTimer) after an A/C request on the bus (BusFlags9CE bits 6-7)
+        dc.b    $00                                      ; A/C idle bump: delay (IacAcBusTimer) after the transmission module message $DC sets BusFlags9CE bits 6-7; only with EquipmentFlags bit 5 and Options033A bit 3. That these bits are an A/C request is not proven
 
 ;---------------------------------------------------------------------------------------------------
 ; Tab2D_21FE ($21FE): 2D table, 1 points, unsigned
@@ -5544,13 +5544,13 @@ IdleSparkRpmErrorAlt:
         dc.b    $FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; IdleSparkRpmErrorPN ($256D): 2D table, 4 points, signed
-; As IdleSparkRpmError in P/N
+; IdleSparkRpmErrorDrive ($256D): 2D table, 4 points, signed
+; As IdleSparkRpmError, in gear on an automatic (DriveFlags bit 5 set)
 ; x: raw, y: spark (units: docs/en/calibration.md)
 ; Inputs: TBA; #$7F; #$80
 ; Read at $1E7FC
 ;---------------------------------------------------------------------------------------------------
-IdleSparkRpmErrorPN:
+IdleSparkRpmErrorDrive:
         dc.b    4,$20                                    ; points, flags
         dc.b    104,20, 118,8, 123,4, 126,0              ; x, y
 
@@ -5558,7 +5558,7 @@ IdleSparkRpmErrorPN:
 
 ;---------------------------------------------------------------------------------------------------
 ; IdleSparkRpmErrorPNAlt ($2579): 2D table, 4 points, signed
-; As IdleSparkRpmErrorPN, second variant
+; As IdleSparkRpmErrorDrive, second variant
 ; x: raw, y: spark (units: docs/en/calibration.md)
 ; Inputs: TBA; #$7F; #$80
 ; Read at $1E7FC
@@ -5783,13 +5783,13 @@ IdleBattTempTarget:
 
 
 ;---------------------------------------------------------------------------------------------------
-; IdleBattTempTargetPN ($2631): 3D table, 5 rows x 5 columns, unsigned
-; As IdleBattTempTarget in P/N
+; IdleBattTempTargetDrive ($2631): 3D table, 5 rows x 5 columns, unsigned
+; As IdleBattTempTarget, in gear on an automatic (DriveFlags bit 5 set)
 ; columns: raw, rows: pos256, values: rpm8 (units: docs/en/calibration.md)
 ; Inputs: result of Lookup2D x IdleRunTimer
 ; Read at $1B4BA
 ;---------------------------------------------------------------------------------------------------
-IdleBattTempTargetPN:
+IdleBattTempTargetDrive:
         dc.b    5,5,$00                                  ; rows, columns, signed
         dc.b    4,20,40,60,80                            ; column axis
         dc.b    88,88,88,88,88                           ; row 0
@@ -5879,26 +5879,26 @@ IdleErrorTermFine:
         dc.b    $FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; IdleErrorTermCoarsePN ($269C): 2D table, 5 points, unsigned
-; As IdleErrorTermCoarse, in P/N
+; IdleErrorTermCoarseDrive ($269C): 2D table, 5 points, unsigned
+; As IdleErrorTermCoarse, in gear on an automatic (DriveFlags bit 5 set)
 ; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: ScratchC
 ; Read at $19188
 ;---------------------------------------------------------------------------------------------------
-IdleErrorTermCoarsePN:
+IdleErrorTermCoarseDrive:
         dc.b    5,$80                                    ; points, flags
         dc.b    57,146, 59,144, 64,128, 80,97, 92,81     ; x, y
 
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; IdleErrorTermFinePN ($26AE): 2D table, 4 points, unsigned
-; As IdleErrorTermFine, in P/N
+; IdleErrorTermFineDrive ($26AE): 2D table, 4 points, unsigned
+; As IdleErrorTermFine, in gear on an automatic (DriveFlags bit 5 set)
 ; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: ScratchD
 ; Read at $19188
 ;---------------------------------------------------------------------------------------------------
-IdleErrorTermFinePN:
+IdleErrorTermFineDrive:
         dc.b    4,$80                                    ; points, flags
         dc.b    72,146, 88,144, 128,128, 255,97          ; x, y
 

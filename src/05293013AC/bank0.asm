@@ -3844,26 +3844,26 @@ IdleErrorTermFine:
         dc.b    $FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; IdleErrorTermCoarsePN ($1E5F): 2D table, 5 points, unsigned
-; As IdleErrorTermCoarse, in P/N
+; IdleErrorTermCoarseDrive ($1E5F): 2D table, 5 points, unsigned
+; As IdleErrorTermCoarse, in gear on an automatic (DriveFlags bit 5 set)
 ; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: $01FC,Z
 ; Read at $0A466
 ;---------------------------------------------------------------------------------------------------
-IdleErrorTermCoarsePN:
+IdleErrorTermCoarseDrive:
         dc.b    5,$80                                    ; points, flags
         dc.b    57,146, 59,144, 64,128, 80,97, 92,81     ; x, y
 
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; IdleErrorTermFinePN ($1E71): 2D table, 4 points, unsigned
-; As IdleErrorTermFine, in P/N
+; IdleErrorTermFineDrive ($1E71): 2D table, 4 points, unsigned
+; As IdleErrorTermFine, in gear on an automatic (DriveFlags bit 5 set)
 ; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: $01FD,Z
 ; Read at $0A466
 ;---------------------------------------------------------------------------------------------------
-IdleErrorTermFinePN:
+IdleErrorTermFineDrive:
         dc.b    4,$80                                    ; points, flags
         dc.b    72,146, 88,144, 128,128, 255,97          ; x, y
 
@@ -3955,13 +3955,13 @@ Tab2D_1EBF:
         dc.b    $FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; IdleBattTempTargetPN ($1EC7): 3D table, 5 rows x 5 columns, unsigned
-; As IdleBattTempTarget in P/N
+; IdleBattTempTargetDrive ($1EC7): 3D table, 5 rows x 5 columns, unsigned
+; As IdleBattTempTarget, in gear on an automatic (DriveFlags bit 5 set)
 ; columns: raw, rows: pos256, values: rpm8 (units: docs/en/calibration.md)
 ; Inputs: result of Lookup2D x IdleRunTimer
 ; Read at $0C606
 ;---------------------------------------------------------------------------------------------------
-IdleBattTempTargetPN:
+IdleBattTempTargetDrive:
         dc.b    5,5,$00                                  ; rows, columns, signed
         dc.b    4,20,40,60,80                            ; column axis
         dc.b    138,138,138,125,88                       ; row 0
@@ -14958,14 +14958,14 @@ L0A42E:
         LDX     #IdleErrorTermCoarse
         BRSET   >Options0325,#$20,L0A466                 ; bit 5: manual transmission: the gear state, park/neutral and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, IdleRpmTarget and others); set in 05293013AC
         BRCLR   >DriveFlags,Z,#$20,L0A466                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
-        LDX     #IdleErrorTermCoarsePN
+        LDX     #IdleErrorTermCoarseDrive
         BRA     L0A466
 L0A44E:
         LDAA    $01FD,Z
         LDX     #IdleErrorTermFine
         BRSET   >Options0325,#$20,L0A466                 ; bit 5: manual transmission: the gear state, park/neutral and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, IdleRpmTarget and others); set in 05293013AC
         BRCLR   >DriveFlags,Z,#$20,L0A466                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
-        LDX     #IdleErrorTermFinePN
+        LDX     #IdleErrorTermFineDrive
 L0A466:
         JSR     Lookup2D
         SUBB    #$80
@@ -17940,7 +17940,7 @@ L0C5E2:
         LDX     #IdleBattTempTarget
         BRSET   >Options0325,#$20,L0C602                 ; bit 5: manual transmission: the gear state, park/neutral and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, IdleRpmTarget and others); set in 05293013AC
         BRCLR   >DriveFlags,Z,#$20,L0C602                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
-        LDX     #IdleBattTempTargetPN
+        LDX     #IdleBattTempTargetDrive
 L0C602:
         LDAB    >IdleRunTimer,Z
         JSR     Lookup3D

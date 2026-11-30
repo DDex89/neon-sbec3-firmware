@@ -8063,8 +8063,8 @@
   </XDFAXIS>
  </XDFTABLE>
  <XDFTABLE uniqueid="0x1D8" flags="0x0">
-  <title>IdleBattTempTargetPN</title>
-  <description>As IdleBattTempTarget in P/N $2169, 3D; inputs: result of Lookup2D x IdleRunTimer</description>
+  <title>IdleBattTempTargetDrive</title>
+  <description>As IdleBattTempTarget, in gear on an automatic (DriveFlags bit 5 set) $2169, 3D; inputs: result of Lookup2D x IdleRunTimer</description>
   <CATEGORYMEM index="0" category="13" />
   <XDFAXIS id="x" uniqueid="0x0">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x216C" mmedelementsizebits="8" mmedcolcount="5" mmedmajorstridebits="8" mmedminorstridebits="0" />
@@ -8211,8 +8211,8 @@
   </XDFAXIS>
  </XDFTABLE>
  <XDFTABLE uniqueid="0x1DC" flags="0x0">
-  <title>IdleErrorTermCoarsePN</title>
-  <description>As IdleErrorTermCoarse, in P/N $21BE, 2D; inputs: ScratchC</description>
+  <title>IdleErrorTermCoarseDrive</title>
+  <description>As IdleErrorTermCoarse, in gear on an automatic (DriveFlags bit 5 set) $21BE, 2D; inputs: ScratchC</description>
   <CATEGORYMEM index="0" category="13" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -8247,8 +8247,8 @@
   </XDFAXIS>
  </XDFTABLE>
  <XDFTABLE uniqueid="0x1DD" flags="0x0">
-  <title>IdleErrorTermFinePN</title>
-  <description>As IdleErrorTermFine, in P/N $21D0, 2D; inputs: ScratchD</description>
+  <title>IdleErrorTermFineDrive</title>
+  <description>As IdleErrorTermFine, in gear on an automatic (DriveFlags bit 5 set) $21D0, 2D; inputs: ScratchD</description>
   <CATEGORYMEM index="0" category="13" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -18446,7 +18446,7 @@
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x424" flags="0x0">
   <title>IacAcBusDelay</title>
-  <description>A/C IAC: delay (IacAcBusTimer) after an A/C request on the bus (BusFlags9CE bits 6-7) $1DC2</description>
+  <description>A/C idle bump: delay (IacAcBusTimer) after the transmission module message $DC sets BusFlags9CE bits 6-7; only with EquipmentFlags bit 5 and Options033A bit 3. That these bits are an A/C request is not proven $1DC2</description>
   <CATEGORYMEM index="0" category="13" />
   <EMBEDDEDDATA mmedaddress="0x1DC2" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
