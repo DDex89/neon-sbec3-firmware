@@ -31,7 +31,7 @@ from the matching port annotations and DTC bits decoded from each ROM.
 | Warm clear loop | $F810A–$F86FF | $F813A–$F8725 |
 | Retained fault bitmap / current fault bitmap | $F8077–$F8092 / $F8133–$F814E | $F8078–$F8093 / $F8163–$F817E |
 | Event scratch / shared foreground and diagnostic scratch | $F80F0–$F80FF / $F81F0–$F81FF | $F80F0–$F80FF / $F81F0–$F81FF |
-| Spark candidate, cleared at both resets | $F85F2–$F85FF | $F85F2–$F85FF |
+| Spark candidate, cleared at both resets and writable in service mode | $F85F2–$F85FF | $F85F2–$F85FF |
 | Upper SRAM page used by the stack and diagnostics | $F8700–$F87FF | $F8700–$F87FF, overlaps reset-cleared data through $F8725 |
 
 The B EEPROM restore table includes 19 byte destinations between
@@ -216,12 +216,14 @@ The counts below are disjoint and apply to each image in the named pair.
 | ObdFaultProcess and post-return stores under stock pointer premises | 9 | 11 |
 | Ordinary SCI buffer writes and fixed adaptation clear | 3 | 3 |
 | Fuel-condition and MonTaskC table stores | 2 | 3 |
-| Still to reconcile with routine-specific proofs | 1 | 1 |
+| Service RAM write whose address domain overlaps the candidate | 1 | 1 |
+| Unclassified stores in this export | 0 | 0 |
 
-Remaining 8-bit X-relative stores account for 5/5 sites, including
-the three synchronous purge sites. Site counts measure
-coverage of the export. They do not show that an access can reach the
-candidate at run time. The purge overlap and global stack bound remain open.
+The service-write address domain includes all 14 candidate bytes on
+each ROM at the stock Z base when service writing is permitted.
+The export is fully classified under the stated routine assumptions.
+Purge remains bounded for synchronous execution, with its interrupt
+overlap open. The global stack bound and candidate ownership remain open.
 
 ## Foreground and interrupt stack depth
 
