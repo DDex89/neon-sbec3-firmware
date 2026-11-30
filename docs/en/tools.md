@@ -33,7 +33,8 @@ python3 tools/survey.py roms/*.bin  # header, checksum and families of all image
 | `tools/caltables.py` | Finds the calibration tables from the calls to the lookup routines |
 | `tools/catalogue.py` | Writes the calibration catalogue (`docs/catalogue/`) |
 | `tools/xref.py` | Cross-reference of RAM variables and calibration addresses: who reads and writes them |
-| `tools/port.py` | Carries the reference annotations over to another image (`annotations/ports/`) |
+| `tools/port.py` | Carries the reference annotations over to another image (`annotations/ports/`). `--via` and `--hand` stand in for the VIA and HAND entries of an image that is not listed |
+| `tools/newimage.py` | From a new dump to annotated source and an XDF in one run, in a copy of the repository under `out/newimage/<name>/` (the repository is only read): identifies the dump (`dumpcheck.py`), picks the closer stock image or the hand-annotation family, carries the annotations over (`port.py`), writes the source and checks the byte-identical rebuild, writes the XDF. Tried on stock images as if unknown (`--exclude` the image and its family): A, C and E images carried over with 95-100 % of the names at the addresses of their committed ports, rebuilds byte-identical |
 | `tools/cpu16sim.py` | Instruction-level CPU16 simulator for running single routines of an image ([fuel-pulse.md](fuel-pulse.md)) |
 | `tools/cpu16frames.py` | Opt-in variant of the simulator that keeps the real stacked return frames (PC and CCR) for subroutine calls and supplied interrupts; it does not model interrupt recognition or timing |
 | `tools/simtest.py` | Checks signed `EDIVS` and compares stock `Lookup3D` and `CalcFuelPulse` with independent models |

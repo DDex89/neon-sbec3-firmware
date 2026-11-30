@@ -27,4 +27,5 @@ copied.
 
 Read the car's ECU first and identify the dump: `python3 tools/dumpcheck.py <dump.bin>`. The
 calibrations here are built for the program of 05293148AA (family C); they fit only if the tool
-reports identical code.
+reports identical code. For a program that is not among the stock images, `python3 tools/newimage.py
+<dump.bin>` gives annotated source and an XDF for it (docs/en/tools.md).

@@ -18,10 +18,23 @@ FAMILIES = {
     "05007038": "05007038", "05293148AA": "05007038",
 }
 
+def family(pn):
+    """Hand-annotation family of an image: listed above, or recorded by tools/port.py --hand for
+    an image that is not listed (a new dump with code identical to a listed family)."""
+    if pn in FAMILIES:
+        return FAMILIES[pn]
+    st = ROOT / "annotations" / "ports" / pn / "stats.json"
+    if st.exists():
+        hand = json.loads(st.read_text(encoding="utf-8")).get("hand")
+        return FAMILIES.get(hand)
+    return None
+
+
 def hand_options(pn):
-    if pn not in FAMILIES:
+    fam = family(pn)
+    if not fam:
         return {}
-    data = json.loads((ROOT / "annotations" / "hand" / FAMILIES[pn] /
+    data = json.loads((ROOT / "annotations" / "hand" / fam /
                        "bits.json").read_text(encoding="utf-8"))
     return {name: {1 << int(bit): note for bit, note in bits.items()}
             for name, bits in data.items()

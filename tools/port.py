@@ -2,6 +2,11 @@
 """Carry the annotations of the reference image over to another image.
 
     python3 tools/port.py roms/05269833AH.bin            # writes annotations/ports/05269833AH/
+    python3 tools/port.py roms/NEW.bin --via 04887050 --hand 04887050   # an image not listed below
+
+--via and --hand stand in for the VIA and HAND entries of an image that is not listed (a new dump,
+see tools/newimage.py): --via names a ported image of a closer family whose names fill the gaps,
+--hand the family whose hand annotations apply (only for code identical to that family).
 
 The two programs are matched routine by routine:
 
@@ -343,7 +348,7 @@ def overlay(base, hand):
 
 
 def apply_hand(pn, labels, ramn, tables_out):
-    code = HAND.get(pn)
+    code = HAND.get(pn) or HAND.get(OVERRIDE.get("hand"))
     hdir = os.path.join(ANN, "hand", code) if code else None
     if not hdir or not os.path.isdir(hdir):
         return None, {}
@@ -505,15 +510,25 @@ def merge(first, second, keyed=lambda v: v):
     return out
 
 
+OVERRIDE = {}
+
+
 def main():
-    path = sys.argv[1]
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("image")
+    ap.add_argument("--via", help="ported image whose names fill the gaps (images not in VIA)")
+    ap.add_argument("--hand", help="family whose hand annotations apply (images not in HAND)")
+    a = ap.parse_args()
+    OVERRIDE.update(via=a.via, hand=a.hand)
+    path = a.image
     pn = os.path.splitext(os.path.basename(path))[0]
     import gen_source
     ref = Program(open(REF, "rb").read())
     new = Program(open(path, "rb").read())
     m, ram, labels, ramn, tables_out, analysis = carry(ref, new, ANN, gen_source.load_routines())
     tab = load("tables.json")
-    via = VIA.get(pn)
+    via = VIA.get(pn) or OVERRIDE.get("via")
     if via:
         vdir = os.path.join(ANN, "ports", via)
         vimg = os.path.join(ROOT, "roms", via + ".bin")
@@ -578,7 +593,7 @@ def main():
         "routines_matched": len(m.pairs), "routines_ref": nr,
         "instructions_mapped": len(m.insn), "instructions_ref": len(ref.an.insn),
         "options_renamed": {o: n for o, n in sorted(alias.items()) if o != n},
-        "via": via, "hand": HAND.get(pn) if hand_files or hand else None,
+        "via": via, "hand": (HAND.get(pn) or HAND.get(OVERRIDE.get("hand"))) if hand_files or hand else None,
         "labels": "%d of %d" % (len(labels), len({int(k, 16) for k in load("labels.json")} | set(gen_source.load_routines()))),
         "ram": "%d of %d" % (len(ramn), len(load("ram.json"))),
         "tables": "%d of %d" % (len(tables_out["tables"]), len(tab.get("tables", {}))),
