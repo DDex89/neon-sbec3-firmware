@@ -209,7 +209,8 @@ The counts below are disjoint and apply to each image in the named pair.
 | KnockLearn learned-cell store through Y | 1 | 1 |
 | IC4/OC5 event-buffer store in family B | 0 | 1 |
 | OBD record-clear and misfire record descriptor stores | 6 | 6 |
-| Still to reconcile with routine-specific proofs | 26 | 28 |
+| ReportPass and ReportFault bitmap stores | 3 | 3 |
+| Still to reconcile with routine-specific proofs | 23 | 25 |
 
 Remaining 8-bit X-relative stores account for 5/5 sites, including
 the three synchronous purge sites. Site counts measure
