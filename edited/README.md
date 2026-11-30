@@ -22,3 +22,9 @@ Planned and possible later work: [TODO.md](TODO.md).
 When a variant proves itself, it can move to [ReCore](https://github.com/DDex89/recore-sbec3).
 ReCore uses its own map formats (DinoFuel V2, Spark V2), so the maps will be converted there, not
 copied.
+
+## Before flashing a car
+
+Read the car's ECU first and identify the dump: `python3 tools/dumpcheck.py <dump.bin>`. The
+calibrations here are built for the program of 05293148AA (family C); they fit only if the tool
+reports identical code.

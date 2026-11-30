@@ -41,6 +41,7 @@ python3 tools/survey.py roms/*.bin  # header, checksum and families of all image
 | `tools/caldiff.py` | Compares two images of one family table by table (`docs/diffs/`) |
 | `tools/xdf.py` | Writes the TunerPro definition of an image (`xdf/`) |
 | `tools/fixsum.py` | Checks or corrects the image checksum after editing |
+| `tools/dumpcheck.py` | Identifies an ECU dump: part number, checksum, the stock image with identical code (family), the calibration items that differ, and whether the `edited/` calibrations and the ReCore family C patches fit it. Read only |
 | `tools/autoname.py` | Gives the tables without a hand name a structural name (subsystem + inputs) |
 | `tools/constants.py` | Finds every directly read constant and option bit, names it structurally and merges hand names (`annotations/tables.json` scalars) |
 | `tools/subsystems.py` | Subsystem groups shared by `autoname.py` and `constants.py` |
