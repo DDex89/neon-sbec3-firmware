@@ -16,6 +16,16 @@ rest. The image with the most equal code bytes is the match. The report gives:
 - what that means for the R&D calibrations (edited/) and the ReCore family C patches, which need
   code identical to 05293148AA.
 
+When no stock image has identical code (or with --deep) a shift-tolerant comparison follows
+(tools/dumpmatch.py): every routine of every stock image of the same size is looked for anywhere in
+the dump, also with other addresses and another RAM layout. It gives a score per image (routine
+code found whole, partly changed routines by their matched fraction), where the key routines
+(CalcFuelPulse, Lookup2D/3D, CalcBaseSpark) are in the dump, the code regions that moved, and the
+calibration items located through the code that reads them, with their dump addresses and whether
+their values differ. Checked on the stock images with the image and its family left out (A, B, C
+and D dumps): every key routine it found was at its annotated address (CalcBaseSpark of family C is
+not found against A or B), and 95-100 % of the located items were at their annotated addresses.
+
 Read only: the dump is never changed. A dump that is not exactly 128 KiB or 256 KiB is reported
 and not compared.
 """
@@ -24,6 +34,7 @@ import argparse, collections, glob, hashlib, json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import gen_source as g
+import dumpmatch
 
 FAMILY = {"04887050": "A", "04887051": "A", "05293013AC": "B", "05293014AC": "B", "05007038": "C",
           "05293148AA": "C", "05269833AH": "D", "05269833AI": "E", "05269834AJ": "E", "05293190AC": "F",
@@ -48,6 +59,7 @@ def header(d):
 
 
 _cache = {}
+_deep = {}
 
 
 def classify(path):
@@ -74,7 +86,10 @@ def classify(path):
         cls[a] = 3
         item[a] = v.get("name") or "$%05X" % a
     cls[0:0x200] = bytes([4]) * 0x200
+    starts = {a: (it.get("name") or "$%05X" % a, it["size"]) for a, it in cal.items.items()}
+    starts.update({a: (v.get("name") or "$%05X" % a, 1) for a, v in cal.scalars.items()})
     _cache[path] = (d, pn, cls, item)
+    _deep[path] = (an, names, starts)
     return _cache[path]
 
 
@@ -126,11 +141,81 @@ def verdict(best, dump):
     return out
 
 
+def deep(dump, refs):
+    """Shift-tolerant comparison with every stock image of the same size (tools/dumpmatch.py)."""
+    idx = dumpmatch.DumpIndex(dump)
+    rows = []
+    for p in refs:
+        d, pn, _, _ = classify(p)
+        an, names, starts = _deep[p]
+        m = dumpmatch.match(an, names, idx, {a: v[0] for a, v in starts.items()})
+        loc = []
+        for a, (name, b) in sorted(m["located"].items()):
+            n = starts[a][1]
+            loc.append(dict(name=name, stock="$%05X" % a, dump="$%05X" % b, size=n,
+                            equal=dump[b:b + n] == d[a:a + n]))
+        pct = {k: round(100.0 * m["by_class"].get(k, 0) / m["total"], 1) if m["total"] else 0.0
+               for k in ("same", "moved", "relocated", "remapped", "partial", "missing")}
+        rows.append(dict(image=pn, family=FAMILY.get(pn, "?"), note=NOTE.get(pn, ""),
+                         score=round(100.0 * m["score"], 1), percent=pct, routine_bytes=m["total"],
+                         key_routines=dumpmatch.key_routines(m),
+                         regions=[dict(stock="$%05X-$%05X" % (a, b), shift=sh) for a, b, sh in m["regions"]],
+                         located=loc))
+    rows.sort(key=lambda r: -r["score"])
+    return rows
+
+
+def deep_verdict(best):
+    s = best["score"]
+    if s >= 90:
+        return ("Most of the program of %s (family %s) is in the dump, score %.1f%% (routine code found whole, "
+                "partly changed routines by their matched fraction). Probably another revision of that program: anything built "
+                "for %s must be ported with the address map below, not used as it is."
+                % (best["image"], best["family"], s, best["image"]))
+    if s >= 55:
+        return ("Related to %s (family %s), score %.1f%%: a program with substantial "
+                "changes. Porting needs a review of every changed routine." % (best["image"], best["family"], s))
+    return ("Not close to any stock image (best %s, %.1f%%): an unknown program." % (best["image"], s))
+
+
+def print_deep(rows):
+    print("\nShift-tolerant comparison (percent of each image's routine code):")
+    print("%-11s %-6s %6s  %6s %6s %9s %8s %7s %7s" % ("image", "family", "score", "same", "moved",
+                                                       "relocated", "remapped", "partial", "missing"))
+    for r in rows:
+        p = r["percent"]
+        print("%-11s %-6s %5.1f%%  %6.1f %6.1f %9.1f %8.1f %7.1f %7.1f" % (
+            r["image"], r["family"], r["score"], p["same"], p["moved"], p["relocated"], p["remapped"],
+            p["partial"], p["missing"]))
+    best = rows[0]
+    print("\n- " + deep_verdict(best))
+    print("\nKey routines of %s in the dump:" % best["image"])
+    for k in best["key_routines"]:
+        print("  %-14s %s -> %s (%s)" % (k["name"], k["stock"], k["dump"] or "not found", k["cls"]))
+    big = [g for g in best["regions"] if g["shift"]]
+    print("\nCode regions that moved (stock range: shift), %d of %d regions:" % (len(big), len(best["regions"])))
+    for g in big[:24]:
+        print("  %s  %+d ($%X)" % (g["stock"], g["shift"], g["shift"] & 0xFFFFF))
+    if len(big) > 24:
+        print("  ... (%d more in the JSON)" % (len(big) - 24))
+    loc = best["located"]
+    moved = [x for x in loc if x["stock"] != x["dump"]]
+    diff = [x for x in loc if not x["equal"]]
+    print("\nCalibration items located through the code: %d (%d at another address, %d with other values)"
+          % (len(loc), len(moved), len(diff)))
+    for x in diff[:30]:
+        print("  %-36s %s -> %s  %d bytes, values differ" % (x["name"], x["stock"], x["dump"], x["size"]))
+    if len(diff) > 30:
+        print("  ... (%d more in the JSON)" % (len(diff) - 30))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("dump")
     ap.add_argument("--roms", default=os.path.join(ROOT, "roms"))
     ap.add_argument("--json")
+    ap.add_argument("--deep", action="store_true",
+                    help="run the shift-tolerant comparison even when an image has identical code")
     a = ap.parse_args()
     dump = open(a.dump, "rb").read()
     res = dict(file=os.path.basename(a.dump), size=len(dump), sha256=hashlib.sha256(dump).hexdigest())
@@ -161,9 +246,18 @@ def main():
             for line in res["verdict"]:
                 print("- " + line)
             if best["items"]:
-                print("\nItems that differ from %s:" % best["image"])
-                for it in best["items"]:
+                items = best["items"]
+                if best["differs"]["code"]:   # another program: the address-for-address list is noise
+                    print("\nThe address-for-address item list is in the JSON only: the code differs, so "
+                          "the shift-tolerant comparison below is the one to read.")
+                    items = []
+                else:
+                    print("\nItems that differ from %s:" % best["image"])
+                for it in items:
                     print("  %-40s %4d bytes from %s" % (it["name"], it["bytes"], it["first"]))
+            if a.deep or best["differs"]["code"] or best["differs"]["vectors"]:
+                res["deep"] = deep(dump, refs)
+                print_deep(res["deep"])
     if a.json:
         json.dump(res, open(a.json, "w"), indent=1)
 
