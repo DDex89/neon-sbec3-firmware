@@ -173,3 +173,11 @@ FCC 31TH SOHC automatic 4874156 PTU values. Named AcCutControl before 2026-11-29
 A/C clutch spark correction (the real A/C). Runs only with the drivetrain coupled: a manual
 (Options0324 bit 3), a transmission module with BusFlags9CE bit 7 set (lock-up on the bus,
 probably), or the PCM lock-up applied (FanBusFlags bit 7 clear).
+
+## 0EAA6 SciLogReceive
+SCI data logging: a received byte selects a RAM address, and the byte at that address is sent
+back. The address comes from one of two word lists in bank 0: $0E17A (normal log mode) or $0E378
+(log mode $F6, SciLogFlags bit 0), indexed by the received byte times two (index 0 is not used;
+the check against $0E37A / $0E578 bounds the list). The lists fill $0E17C-$0E577 right after the
+development-port code; they are data for scan tools and stay in use when the development port is
+off.

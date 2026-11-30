@@ -23301,6 +23301,13 @@ L0EAA4:
 ;---------------------------------------------------------------------------------------------------
 ; SciLogReceive ($0EAA6)
 ; Called from: Isr_PIT (2 calls)
+;
+; SCI data logging: a received byte selects a RAM address, and the byte at that address is sent
+; back. The address comes from one of two word lists in bank 0: $0E17A (normal log mode) or $0E378
+; (log mode $F6, SciLogFlags bit 0), indexed by the received byte times two (index 0 is not used;
+; the check against $0E37A / $0E578 bounds the list). The lists fill $0E17C-$0E577 right after the
+; development-port code; they are data for scan tools and stay in use when the development port is
+; off.
 ;---------------------------------------------------------------------------------------------------
 SciLogReceive:
         BRCLR   >DiagFlags,Z,#$80,L0EC04                 ; bit 7: bus data request answered (BusDataRequest); cleared by the SCI receive code

@@ -103,6 +103,12 @@ So 05007038 turns on the leak detection pump monitor and the purge flow test tha
 with the same code, leaves off (Options0335 bits 1 and 5). The list only covers routines switched
 off at their entry; branches switched off inside a routine are not counted.
 
+The development-port bodies of family C ($0DA94-$0E179) are reused by the ReCore research patch
+for DinoFuel V2 on 05293148AA (one `RTS` kept at `DevPortInit`, the other nine calls pointed to
+it; requires Options0331 bit 4 clear). The SCI log address lists right after them
+($0E17C-$0E577, read by `SciLogReceive`) are not part of the port and stay in use. This is an
+experimental ReCore change, not a stock behavior.
+
 **The development port in 05007038 and 05293148AA.** Chip select 1 is set up for a 16 KB device
 at $20000 (the 256 KB families have flash there). With Options0331 bit 4 the program exchanges
 RAM with it: eight channels take lists of RAM addresses from the device and either write the
