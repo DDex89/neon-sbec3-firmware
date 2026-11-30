@@ -207,7 +207,8 @@ The counts below are disjoint and apply to each image in the named pair.
 | PeriodChangeTrack Y-relative store from reviewed callers | 1 | 1 |
 | Shared GPT compare, knock sampling and fuel scaling | 2 | 3 |
 | KnockLearn learned-cell store through Y | 1 | 1 |
-| Still to reconcile with routine-specific proofs | 32 | 35 |
+| IC4/OC5 event-buffer store in family B | 0 | 1 |
+| Still to reconcile with routine-specific proofs | 32 | 34 |
 
 Remaining 8-bit X-relative stores account for 5/5 sites, including
 the three synchronous purge sites. Site counts measure
