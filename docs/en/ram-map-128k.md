@@ -214,7 +214,8 @@ The counts below are disjoint and apply to each image in the named pair.
 | O2 monitor stack-local words with intact saved registers | 2 | 2 |
 | OBD scheduler and aging status-byte stores | 3 | 2 |
 | ObdFaultProcess and post-return stores under stock pointer premises | 9 | 11 |
-| Still to reconcile with routine-specific proofs | 6 | 7 |
+| Ordinary SCI buffer writes and fixed adaptation clear | 3 | 3 |
+| Still to reconcile with routine-specific proofs | 3 | 4 |
 
 Remaining 8-bit X-relative stores account for 5/5 sites, including
 the three synchronous purge sites. Site counts measure
