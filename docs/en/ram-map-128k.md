@@ -211,7 +211,8 @@ The counts below are disjoint and apply to each image in the named pair.
 | OBD record-clear and misfire record descriptor stores | 6 | 6 |
 | ReportPass and ReportFault bitmap stores | 3 | 3 |
 | OBD initialization and record-flag stores with stable scratch | 3 | 3 |
-| Still to reconcile with routine-specific proofs | 20 | 22 |
+| O2 monitor stack-local words with intact saved registers | 2 | 2 |
+| Still to reconcile with routine-specific proofs | 18 | 20 |
 
 Remaining 8-bit X-relative stores account for 5/5 sites, including
 the three synchronous purge sites. Site counts measure
