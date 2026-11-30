@@ -210,7 +210,8 @@ The counts below are disjoint and apply to each image in the named pair.
 | IC4/OC5 event-buffer store in family B | 0 | 1 |
 | OBD record-clear and misfire record descriptor stores | 6 | 6 |
 | ReportPass and ReportFault bitmap stores | 3 | 3 |
-| Still to reconcile with routine-specific proofs | 23 | 25 |
+| OBD initialization and record-flag stores with stable scratch | 3 | 3 |
+| Still to reconcile with routine-specific proofs | 20 | 22 |
 
 Remaining 8-bit X-relative stores account for 5/5 sites, including
 the three synchronous purge sites. Site counts measure
