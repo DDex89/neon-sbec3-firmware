@@ -244,6 +244,12 @@ and intact return frames. It ends at paths leading to reset or
 external RAM code.
 [Source stack and priority regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stack_direct_cfg_audit.py)
 
+In each A/B family pair the sibling ROM has byte-identical decoded
+instructions, the same vector and reviewed indexed-transfer targets,
+and the same stack anchor and MisfireOptions value. The conditional
+source-derived bounds apply to both ROMs in each pair under the same
+premises. [Report, part 25](../ru/ram-audit-progress.md)
+
 | Exact-ROM case | Lowest physical SP on both primary ROMs | Depth from $F87FE |
 |---|---|---:|
 | Main-loop call to `ObdMonitorMain` | $F87E2 | 28 bytes |
