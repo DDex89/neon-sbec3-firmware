@@ -1,0 +1,398 @@
+#!/usr/bin/env python3
+"""Read-only memory access to a stock SBEC3 PCM over SCI with a ChryslerScanner (V1 or V2).
+
+The stock 128 KiB SBEC3 firmware answers SCI command $26 with one byte of memory: the request is
+26 BB HH LL (bank, address high, address low), banks $00/$01 are flash, bank $0F is RAM and
+registers. Each request byte is echoed, then the answer byte follows. The command needs no security
+unlock and writes nothing (traced on 04887050 $133E0 and 05293013AC $16600; CPU16-model check in
+ReCore patches/spark/v2/stock_sci_memory_read_audit.py).
+
+This program sends only that command, and only for banks $00, $01 and $0F. It never sends a write,
+an unlock or any other command to the PCM.
+
+Modes:
+
+  poll   read a RAM range again and again (default $F85F2..$F85FF, the ReCore candidate bytes) and
+         log every value with time and a scenario label to CSV; nonzero values are flagged.
+  dump   read banks $00 and $01 (128 KiB flash) into a file, resumable (key on, engine off).
+  peek   read single addresses.
+  selftest  run the packet code against a simulated scanner whose PCM is the stock firmware in the
+         CPU16 model (needs roms/<image>.bin and src/<image>); no hardware.
+
+ChryslerScanner USB framing (V1 UART protocol and V2 API reference of laszlodaniel/ChryslerScanner):
+3D, length (2 bytes, big endian, = payload + 2), routing/data code, mode/sub-data code, payload,
+8-bit sum. Message to the PCM: routing $26, mode $02 (single message), payload = the raw SCI bytes.
+Messages from the PCM: routing $87 (V1) or $A7 (V2), payload = 4-byte timestamp + bytes received
+on the SCI line (the echo and the answer). USB serial 250000 baud 8N1.
+
+The SCI bus must be set to the PCM at 7812.5 baud with the configuration the car needs. Either set
+it once in the ChryslerScanner GUI (then close the GUI, the port can have only one user) or pass
+--set-sci A|B (non-inverted logic, low speed; the frame differs between V1 and V2 and is chosen
+from the handshake).
+
+  python3 tools/sci_peek.py poll --port COM5 --scenario idle --csv bench.csv
+  python3 tools/sci_peek.py poll --port /dev/ttyUSB0 --range F85F2-F85FF --sweeps 20
+  python3 tools/sci_peek.py dump --port COM5 --out pcm_dump.bin
+  python3 tools/sci_peek.py peek --port COM5 --debug 00000 F85F2      # first contact: raw frames
+  python3 tools/sci_peek.py selftest
+"""
+import argparse
+import csv
+import os
+import re
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SYNC = 0x3D
+TX_SCI_PCM = 0x26               # V1: source USB, target PCM, message TX; V2: host->scanner, SCI PCM, TX
+RX_SCI_PCM = (0x87, 0xA7)       # V1: source PCM, target USB, message RX; V2: scanner->host, SCI PCM, RX
+ALLOWED_BANKS = (0x00, 0x01, 0x0F)
+
+
+def frame(routing, mode, payload=b""):
+    body = bytes([SYNC, (len(payload) + 2) >> 8, (len(payload) + 2) & 0xFF, routing, mode]) + bytes(payload)
+    return body + bytes([sum(body) & 0xFF])
+
+
+def read_request(bank, addr):
+    """The only PCM message this program builds: 26 BB HH LL."""
+    if bank not in ALLOWED_BANKS or not 0 <= addr <= 0xFFFF:
+        raise ValueError("refused: bank $%02X address $%04X (read-only banks $00, $01, $0F)" % (bank, addr))
+    return bytes([0x26, bank, addr >> 8, addr & 0xFF])
+
+
+class Parser:
+    """Splits the scanner's USB stream into frames; keeps the bytes received from the PCM."""
+
+    def __init__(self):
+        self.buf = bytearray()
+        self.sci = bytearray()
+        self.frames = []
+
+    def feed(self, data):
+        self.buf += data
+        while True:
+            i = self.buf.find(SYNC)
+            if i < 0:
+                self.buf.clear()
+                return
+            del self.buf[:i]
+            if len(self.buf) < 5:
+                return
+            n = (self.buf[1] << 8) | self.buf[2]
+            total = n + 4
+            if n < 2 or n > 1030:
+                del self.buf[0]
+                continue
+            if len(self.buf) < total:
+                return
+            f = bytes(self.buf[:total])
+            if sum(f[:-1]) & 0xFF != f[-1]:
+                del self.buf[0]
+                continue
+            del self.buf[:total]
+            routing, mode, payload = f[3], f[4], f[5:-1]
+            self.frames.append((routing, mode, payload))
+            if routing in RX_SCI_PCM and len(payload) > 4:
+                self.sci += payload[4:]
+
+
+class Scanner:
+    def __init__(self, port, baud=250000, timeout=0.05, link=None, debug=False):
+        if link is None:
+            import serial                                  # pyserial
+            link = serial.Serial()
+            link.port, link.baudrate, link.timeout = port, baud, timeout
+            link.dtr = None                                # V1 (Arduino): no auto-reset on open
+            link.open()
+            time.sleep(0.2)
+        self.link = link
+        self.p = Parser()
+        self.version = None
+        self.debug = debug
+
+    def pump(self, seconds):
+        end = time.time() + seconds
+        while time.time() < end:
+            data = self.link.read(self.link.in_waiting or 1)
+            if data:
+                if self.debug:
+                    print("  usb <- " + data.hex(" ").upper())
+                self.p.feed(data)
+
+    def handshake(self):
+        self.p.frames.clear()
+        self.link.write(frame(0x01, 0x00))
+        end = time.time() + 2
+        while time.time() < end:
+            self.pump(0.05)
+            for routing, mode, payload in self.p.frames:
+                text = bytes(payload).decode("ascii", "replace")
+                if "CHRYSLERCCDSCISCANNER" in text:
+                    self.version = 1
+                    return 1
+                if "CHRYSLERSCANNER" in text:
+                    self.version = 2
+                    return 2
+        raise RuntimeError("no handshake from the scanner (port, baud rate, GUI still open?)")
+
+    def set_sci(self, config):
+        b = 1 if config.upper() == "B" else 0
+        if self.version == 1:
+            payload = 0x80 | 0x20 | 0x10 | (b << 2) | 0x01      # PCM, change, enabled, non-inverted, 7812.5
+        else:
+            payload = 0x80 | (b << 2) | 0x01                    # enabled, PCM, legacy, normal, 7812.5
+        self.link.write(frame(0x03, 0x03, bytes([payload])))
+        self.pump(0.3)
+
+    def read(self, bank, addr, timeout=0.6, retries=3):
+        req = read_request(bank, addr)
+        for _ in range(retries):
+            self.p.sci.clear()
+            f = frame(TX_SCI_PCM, 0x02, req)
+            if self.debug:
+                print("  usb -> " + f.hex(" ").upper())
+            self.link.write(f)
+            end = time.time() + timeout
+            while time.time() < end:
+                self.pump(0.01)
+                s = bytes(self.p.sci)
+                i = s.find(req)
+                if i >= 0 and len(s) > i + 4:
+                    return s[i + 4]
+            s = bytes(self.p.sci)
+            if len(s) == 1:
+                # a scanner firmware that strips the echo delivers the answer byte alone
+                return s[0]
+            time.sleep(0.05)
+        return None
+
+
+def parse_range(text):
+    a, _, b = text.partition("-")
+    lo = int(a, 16)
+    hi = int(b, 16) if b else lo
+    return lo, hi
+
+
+def split(addr20):
+    bank = addr20 >> 16
+    if bank not in ALLOWED_BANKS:
+        raise ValueError("refused: $%05X (read-only banks $00, $01, $0F)" % addr20)
+    return bank, addr20 & 0xFFFF
+
+
+def cmd_poll(sc, a):
+    lo, hi = parse_range(a.range)
+    new = not os.path.exists(a.csv)
+    with open(a.csv, "a", newline="") as f:
+        w = csv.writer(f)
+        if new:
+            w.writerow(["time", "scenario", "sweep", "address", "value", "flag"])
+        sweep = 0
+        while a.sweeps == 0 or sweep < a.sweeps:
+            sweep += 1
+            row = []
+            for x in range(lo, hi + 1):
+                v = sc.read(*split(x))
+                flag = "no answer" if v is None else ("NONZERO" if v else "")
+                w.writerow([time.strftime("%Y-%m-%d %H:%M:%S"), a.scenario, sweep, "$%05X" % x,
+                            "" if v is None else "$%02X" % v, flag])
+                row.append("--" if v is None else "%02X" % v)
+            f.flush()
+            nz = any(c not in ("00", "--") for c in row)
+            print("%s sweep %d [%s] %s%s" % (time.strftime("%H:%M:%S"), sweep, a.scenario, " ".join(row),
+                                           "   <- NONZERO" if nz else ""))
+            time.sleep(a.interval)
+
+
+def cmd_dump(sc, a):
+    size = 0x20000
+    out = Path(a.out)
+    start = out.stat().st_size if out.exists() else 0
+    t0 = time.time()
+    with open(out, "ab") as f:
+        for x in range(start, size):
+            v = sc.read(x >> 16, x & 0xFFFF)
+            if v is None:
+                f.flush()
+                print("\nno answer at $%05X after retries; rerun the same command to resume" % x)
+                return 1
+            f.write(bytes([v]))
+            if x % 256 == 255:
+                f.flush()
+                done = x + 1 - start
+                rate = done / max(time.time() - t0, 1e-6)
+                print("\r$%05X  %5.1f %%  %.0f bytes/s  ~%d min left" % (
+                    x + 1, 100.0 * (x + 1) / size, rate, (size - x - 1) / rate / 60), end="", flush=True)
+    print("\n%s: %d bytes. Check it: python3 tools/dumpcheck.py %s" % (out, size, out))
+    return 0
+
+
+def cmd_peek(sc, a):
+    for t in a.addresses:
+        x = int(t, 16)
+        v = sc.read(*split(x))
+        print("$%05X = %s" % (x, "no answer" if v is None else "$%02X" % v))
+
+
+# ----------------------------------------------------------------------------- self-test
+
+def _labels(src):
+    out, eq = {}, {}
+    for f in sorted(src.glob("bank*.asm")):
+        for m in re.finditer(r"^; (\w+) \(\$([0-9A-F]{5})\)", f.read_text(), re.M):
+            out[m.group(1)] = int(m.group(2), 16)
+    for n, v in re.findall(r"^(\w+)\s+equ\s+\$([0-9A-Fa-f]+)", (src / "00_equates.asm").read_text(), re.M):
+        eq[n] = int(v, 16)
+    return out, eq
+
+
+class _FakeScanner:
+    """A ChryslerScanner (V1 or V2 framing) with a stock PCM behind it, simulated in the CPU16 model:
+    each SCI byte from the host is handed to SciRequestReceive and BusDataRequest, one main-loop
+    pass per byte, and the bytes the PCM transmits come back as RX frames, split in two to test
+    the reassembly."""
+
+    def __init__(self, image, lab, version, ram_seed):
+        sys.path.insert(0, str(ROOT / "tools"))
+        from cpu16sim import CPU, RAM_BASE
+
+        class SciCPU(CPU):
+            def __init__(s, img):
+                super().__init__(img)
+                s.rx, s.tx = None, []
+                s.mem[0xFFC08:0xFFC0A] = b"\x00\x40"
+                s.sk, s.sp = 0xF, 0x87FE
+
+            def rb(s, x):
+                x &= 0xFFFFF
+                if x == 0xFFC0C:
+                    return 0x01
+                if x == 0xFFC0D:
+                    return 0x80 | (0x40 if s.rx is not None else 0)
+                if x == 0xFFC0F:
+                    return s.rx or 0
+                return super().rb(x)
+
+            def wb(s, x, v):
+                x &= 0xFFFFF
+                if x == 0xFFC0F:
+                    s.tx.append(v & 0xFF)
+                    s.rx = None
+                    return
+                super().wb(x, v)
+
+        self.cpu = SciCPU(image)
+        for off, v in ram_seed.items():
+            self.cpu.mem[RAM_BASE + off] = v
+        self.lab, self.version = lab, version
+        self.out = bytearray()
+        self.in_waiting = 0
+        self.sent = []
+
+    def write(self, data):
+        p = Parser()
+        p.feed(bytes(data))
+        for routing, mode, payload in p.frames:
+            if routing == 0x01:
+                text = b"CHRYSLERCCDSCISCANNER" if self.version == 1 else b"CHRYSLERSCANNER"
+                self.out += frame(0x81 if self.version == 2 else 0x01, 0x00, text)
+            elif routing == 0x03:
+                self.out += frame(0x83 if self.version == 2 else 0x03, 0x03, b"\x00" + payload)
+            elif routing == TX_SCI_PCM:
+                self.sent.append(bytes(payload))
+                self.out += frame(0x86 if self.version == 2 else 0x06, 0x02, b"\x00\x02")
+                c = self.cpu
+                c.tx = []
+                for byte in payload:
+                    c.rx = byte
+                    c.call(self.lab["SciRequestReceive"])
+                    c.call(self.lab["BusDataRequest"])
+                for _ in range(3):
+                    c.call(self.lab["SciRequestReceive"])
+                    c.call(self.lab["BusDataRequest"])
+                rx = bytes(c.tx)
+                code = 0xA7 if self.version == 2 else 0x87
+                mode = 0x01 if self.version == 2 else 0x02
+                ts = b"\x00\x01\x02\x03"
+                self.out += frame(code, mode, ts + rx[:2]) + frame(code, mode, ts + rx[2:])
+        self.in_waiting = len(self.out)
+
+    def read(self, n):
+        data, self.out[:] = bytes(self.out[:n]), self.out[n:]
+        self.in_waiting = len(self.out)
+        return data
+
+
+def cmd_selftest(a):
+    image_src = {"04887050": "04887050", "05293013AC": "05293013AC"}
+    seed = {off: (off * 7 + 3) & 0xFF for off in range(0x5F2, 0x600)}
+    for pn, src in image_src.items():
+        rom = ROOT / "roms" / (pn + ".bin")
+        if not rom.exists():
+            print("%s: skipped (no ROM)" % pn)
+            continue
+        image = rom.read_bytes()
+        lab, _ = _labels(ROOT / "src" / src)
+        for version in (1, 2):
+            fake = _FakeScanner(image, lab, version, seed)
+            sc = Scanner(None, link=fake)
+            assert sc.handshake() == version
+            sc.set_sci("A")
+            for off in range(0x5F2, 0x600):
+                v = sc.read(0x0F, 0x8000 + off, timeout=0.2)
+                assert v == seed[off], (pn, version, hex(off), v)
+            for x in (0x00000, 0x04000, 0x1FFFE):
+                assert sc.read(x >> 16, x & 0xFFFF, timeout=0.2) == image[x], (pn, version, hex(x))
+            for bad in ((0x02, 0x0000), (0x0E, 0x8000)):
+                try:
+                    read_request(*bad)
+                    raise AssertionError("not refused")
+                except ValueError:
+                    pass
+            assert all(m[0] == 0x26 and m[1] in ALLOWED_BANKS and len(m) == 4 for m in fake.sent), fake.sent
+            print("%s V%d: handshake, 14 candidate reads with seeded values, 3 flash reads; only 26 BB HH LL "
+                  "sent; banks $02/$0E refused" % (pn, version))
+    print("sci_peek self-test passed")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="mode", required=True)
+    for name in ("poll", "dump", "peek"):
+        s = sub.add_parser(name)
+        s.add_argument("--port", required=True)
+        s.add_argument("--baud", type=int, default=250000, help="USB serial baud rate of the scanner")
+        s.add_argument("--set-sci", choices=("A", "B"), help="configure SCI PCM 7812.5 baud, config A or B")
+        s.add_argument("--debug", action="store_true", help="print the raw USB frames")
+        if name == "poll":
+            s.add_argument("--range", default="F85F2-F85FF")
+            s.add_argument("--scenario", default="unlabelled")
+            s.add_argument("--csv", default="sci_poll.csv")
+            s.add_argument("--sweeps", type=int, default=0, help="0 = until Ctrl+C")
+            s.add_argument("--interval", type=float, default=0.5, help="seconds between sweeps")
+        if name == "dump":
+            s.add_argument("--out", default="pcm_dump.bin")
+        if name == "peek":
+            s.add_argument("addresses", nargs="+")
+    sub.add_parser("selftest")
+    a = ap.parse_args()
+    if a.mode == "selftest":
+        return cmd_selftest(a)
+    sc = Scanner(a.port, a.baud, debug=a.debug)
+    v = sc.handshake()
+    print("ChryslerScanner V%d" % v)
+    if a.set_sci:
+        sc.set_sci(a.set_sci)
+    try:
+        return {"poll": cmd_poll, "dump": cmd_dump, "peek": cmd_peek}[a.mode](sc, a)
+    except KeyboardInterrupt:
+        print("\nstopped")
+        return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main() or 0)
