@@ -106,6 +106,34 @@
   "MonStatusEgrFlow": {
    "en": "Reviewed on 04887050: EgrFlowReport updates the byte with LDAB/ANDB/STAB while the PIT handler clears all monitor status bytes on the clear-codes path (MonitorFlagsClear, $1FC24): a clear in between leaves the old EGR monitor status (diagnostics only).",
    "ru": "Разобрано на 04887050: EgrFlowReport обновляет байт через LDAB/ANDB/STAB, а обработчик PIT на пути стирания кодов обнуляет все байты статуса мониторов (MonitorFlagsClear, $1FC24): обнуление между ними оставляет старый статус монитора EGR (только диагностика)."
+  },
+  "EepromData": {
+   "en": "Reviewed on 04887050: SriMileageStore checks that no EEPROM write is pending (EepromFlags bit 7), then uses EepromData as its working word to find the largest SRI mileage entry (CLRW, CPD, STD), and claims the request only at the end (BSET #$C0, INCW EepromData, STD EepromAddr). The IC1 misfire-record path claims a request in between when bit 7 is clear (BSET, STY EepromAddr = $000F, STAB EepromData at $18E12). If IC1 runs inside that loop, its byte replaces the high byte of the working maximum and its own request is then overwritten by the mileage request: the misfire-record write is lost and the SRI mileage written to EEPROM can be wrong.",
+   "ru": "Разобрано на 04887050: SriMileageStore проверяет, что запись в EEPROM не ожидается (EepromFlags бит 7), затем использует EepromData как рабочее слово для поиска наибольшей записи пробега SRI (CLRW, CPD, STD) и занимает запрос только в конце (BSET #$C0, INCW EepromData, STD EepromAddr). Путь записи пропусков зажигания в IC1 занимает запрос между этими моментами, когда бит 7 сброшен (BSET, STY EepromAddr = $000F, STAB EepromData на $18E12). Если IC1 выполнится внутри этого цикла, его байт заменит старший байт рабочего максимума, а его собственный запрос затем перезапишется запросом пробега: запись пропусков теряется, а пробег SRI, записанный в EEPROM, может оказаться неверным."
+  },
+  "ControlFlagsC39": {
+   "en": "Reviewed on 04887050: Reset updates the byte with LDAA/ORAA/ANDA/STAA after it has lowered the mask (ANDP #$FF1F), while the PIT handler clears and stores it ($1BB3A, $1BD08): startup only.",
+   "ru": "Разобрано на 04887050: Reset обновляет байт через LDAA/ORAA/ANDA/STAA уже после снятия маски (ANDP #$FF1F), а обработчик PIT сбрасывает и записывает его ($1BB3A, $1BD08): только при запуске."
+  },
+  "ControlFlags944": {
+   "en": "Low byte of the ControlFlags943 word; see ControlFlags943 (PIT sets and clears bit 0 at $1BD12/$1BD28).",
+   "ru": "Младший байт слова ControlFlags943; см. ControlFlags943 (PIT устанавливает и сбрасывает бит 0 на $1BD12/$1BD28)."
+  },
+  "SciErrors": {
+   "en": "Reviewed on 04887050: SciRequestReceive counts receive errors (LDAB, INCB, STAB) while the PIT SCI path counts and clears the same byte ($05734, $05742): SCI diagnostics only.",
+   "ru": "Разобрано на 04887050: SciRequestReceive считает ошибки приёма (LDAB, INCB, STAB), а путь SCI в PIT считает и обнуляет тот же байт ($05734, $05742): только диагностика по SCI."
+  },
+  "DiagFlags": {
+   "en": "Reviewed on 04887050: SciRequestReceive stores and ORs DiagFlags with separate instructions while PAI, IC1 and PIT clear its bits when a command completes ($051C4, $13B38, $057B6): diagnostic protocol state only.",
+   "ru": "Разобрано на 04887050: SciRequestReceive записывает DiagFlags и добавляет в него биты отдельными инструкциями, а PAI, IC1 и PIT сбрасывают его биты при завершении команды ($051C4, $13B38, $057B6): только состояние диагностического протокола."
+  },
+  "DiagCommand": {
+   "en": "Diagnostic protocol state, as DiagFlags.",
+   "ru": "Состояние диагностического протокола, как DiagFlags."
+  },
+  "DiagStatusFlags": {
+   "en": "Reviewed on 04887050: ObdMonitorMain copies and rewrites the byte while IC1 (misfire, bit 4) and the PIT readiness path (bit 5) set and clear bits: OBD status only.",
+   "ru": "Разобрано на 04887050: ObdMonitorMain копирует и переписывает байт, а IC1 (пропуски, бит 4) и путь готовности в PIT (бит 5) устанавливают и сбрасывают биты: только статус OBD."
   }
  }
 }
