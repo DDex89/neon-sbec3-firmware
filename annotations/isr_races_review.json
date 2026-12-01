@@ -31,7 +31,10 @@
    "en": "Reviewed on 04887050: the main loop uses Scratch0/Scratch2 as temporaries in many routines; the PIT handler writes them only on the SCI path Isr_PIT -> ObdRequest dispatch -> SciHandshakeSendKeyByte2 -> MonitorFlagsClear (ObdRecordFlags, ObdReadiness loops), that is while a clear-codes request is processed. A main-loop routine interrupted then can lose its temporary. Rare, tied to diagnostics.",
    "ru": "Разобрано на 04887050: основной цикл использует Scratch0/Scratch2 как временные во многих процедурах; обработчик PIT пишет их только на пути SCI Isr_PIT -> диспетчер ObdRequest -> SciHandshakeSendKeyByte2 -> MonitorFlagsClear (циклы ObdRecordFlags, ObdReadiness), то есть пока обрабатывается запрос стирания кодов. Процедура основного цикла, прерванная в этот момент, может потерять временное значение. Редко, связано с диагностикой."
   },
-  "Scratch2": {"en": "See Scratch0.", "ru": "См. Scratch0."},
+  "Scratch2": {
+   "en": "See Scratch0.",
+   "ru": "См. Scratch0."
+  },
   "IdleMap32F": {
    "en": "Reviewed on 04887050: the PIT handler counts IdleMap32F up (INC with saturation); IdleMapLoop reads it and later clears it (LDAB ... CLR): PIT increments between the read and the clear are lost.",
    "ru": "Разобрано на 04887050: обработчик PIT считает IdleMap32F (INC с ограничением); IdleMapLoop читает его и позже обнуляет (LDAB ... CLR): инкременты PIT между чтением и обнулением теряются."
@@ -39,6 +42,18 @@
   "IacTarget": {
    "en": "Reviewed on 04887050: IdleTargetControl decrements IacTarget (LDAA, DECA, STAA) while the PIT path writes it through IacSetTarget (charge step): a PIT update in between is lost.",
    "ru": "Разобрано на 04887050: IdleTargetControl уменьшает IacTarget (LDAA, DECA, STAA), а путь PIT пишет его через IacSetTarget (шаг по заряду): обновление PIT между ними теряется."
+  },
+  "EventSpark": {
+   "en": "Reviewed on 04887050: the IC1 path sets EventSpark to its start value from the calibration ($07BD8 STAA) when an event begins; EventSparkControl and SurgeSparkControl in the main loop step it (LDAA, ADDA/SUBA with limits, STAA). An IC1 start between the read and the store is overwritten by the stepped old value, so that event's spark correction is lost. Rare (one main-loop window per pass), but on the spark path.",
+   "ru": "Разобрано на 04887050: путь IC1 при начале события ставит EventSpark в начальное значение из калибровки ($07BD8 STAA); EventSparkControl и SurgeSparkControl в основном цикле изменяют его по шагам (LDAA, ADDA/SUBA с ограничениями, STAA). Начало события в IC1 между чтением и записью перезаписывается шагнутым старым значением, и коррекция угла для этого события теряется. Редко (одно окно за проход основного цикла), но на пути зажигания."
+  },
+  "AfterStartSparkPass": {
+   "en": "Reviewed on 04887050: IC1 increments AfterStartSparkPass on every event ($0EA72 INC); AfterStartSpark reads it and clears it once it reaches the calibrated count (LDAA, CMPA, CLR): increments between the read and the clear are lost, so the after-start spark steps come a few events late.",
+   "ru": "Разобрано на 04887050: IC1 увеличивает AfterStartSparkPass на каждом событии ($0EA72 INC); AfterStartSpark читает его и обнуляет, когда достигнуто калиброванное число (LDAA, CMPA, CLR): инкременты между чтением и обнулением теряются, и шаги угла после пуска приходят на несколько событий позже."
+  },
+  "KnockEventCount": {
+   "en": "Reviewed on 04887050: IC1 clears KnockEventCount ($1D57E CLR); KnockLearn and KnockEventDecayStep read it and write back a cleared or decremented value (LDAB/LDAA ... CLR/STAA): an IC1 clear in between is replaced by the decremented old value.",
+   "ru": "Разобрано на 04887050: IC1 обнуляет KnockEventCount ($1D57E CLR); KnockLearn и KnockEventDecayStep читают его и записывают обнулённое или уменьшенное значение (LDAB/LDAA ... CLR/STAA): обнуление в IC1 между ними заменяется уменьшенным старым значением."
   }
  }
 }

@@ -143,13 +143,13 @@ Grouped by class, variable (routine and offset for unnamed RAM) and routine of t
 | lost update | FaultPending2 | FaultPendingAge | ABCDEFG | GPT IC1 | 04887050 $1BA1A→$1BA36 | — |
 | lost update | MilLampUpdate $009B | MilLampUpdate | A | GPT IC1 | 04887050 $1BAA6→$1BAAC | — |
 | lost update | ControlFlagsC39 | MilRequestControl | AC | PIT | 04887050 $1BC52→$1BCF4 | — |
-| lost update | AfterStartSparkPass | AfterStartSpark | ABCDEFG | GPT IC1 | 04887050 $1C30E→$1C318 | — |
+| lost update | AfterStartSparkPass | AfterStartSpark | ABCDEFG | GPT IC1 | 04887050 $1C30E→$1C318 | Reviewed on 04887050: IC1 increments AfterStartSparkPass on every event ($0EA72 INC); AfterStartSpark reads it and clears it once it reaches the calibrated count (LDAA, CMPA, CLR): increments between the read and the clear are lost, so the after-start spark steps come a few events late. |
 | lost update | TipInSteps | TipInSparkControl | ABCDEFG | GPT IC1 | 04887050 $1C568→$1C5F4 | — |
-| lost update | EventSpark | EventSparkControl | ABDEFG | GPT IC1 | 04887050 $1C9E6→$1C9FA | — |
-| lost update | EventSpark | SurgeSparkControl | A | GPT IC1 | 04887050 $1CB7A→$1CB8A | — |
+| lost update | EventSpark | EventSparkControl | ABDEFG | GPT IC1 | 04887050 $1C9E6→$1C9FA | Reviewed on 04887050: the IC1 path sets EventSpark to its start value from the calibration ($07BD8 STAA) when an event begins; EventSparkControl and SurgeSparkControl in the main loop step it (LDAA, ADDA/SUBA with limits, STAA). An IC1 start between the read and the store is overwritten by the stepped old value, so that event's spark correction is lost. Rare (one main-loop window per pass), but on the spark path. |
+| lost update | EventSpark | SurgeSparkControl | A | GPT IC1 | 04887050 $1CB7A→$1CB8A | Reviewed on 04887050: the IC1 path sets EventSpark to its start value from the calibration ($07BD8 STAA) when an event begins; EventSparkControl and SurgeSparkControl in the main loop step it (LDAA, ADDA/SUBA with limits, STAA). An IC1 start between the read and the store is overwritten by the stepped old value, so that event's spark correction is lost. Rare (one main-loop window per pass), but on the spark path. |
 | lost update | Scratch2 | SurgeControl | AB | PIT | 04887050 $1CD32→$1CD3A | See Scratch0. |
-| lost update | KnockEventCount | KnockLearn | ABCDEFG | GPT IC1 | 04887050 $1D1FA→$1D20E | — |
-| lost update | KnockEventCount | KnockEventDecayStep | ABCDEFG | GPT IC1 | 04887050 $1D264→$1D270 | — |
+| lost update | KnockEventCount | KnockLearn | ABCDEFG | GPT IC1 | 04887050 $1D1FA→$1D20E | Reviewed on 04887050: IC1 clears KnockEventCount ($1D57E CLR); KnockLearn and KnockEventDecayStep read it and write back a cleared or decremented value (LDAB/LDAA ... CLR/STAA): an IC1 clear in between is replaced by the decremented old value. |
+| lost update | KnockEventCount | KnockEventDecayStep | ABCDEFG | GPT IC1 | 04887050 $1D264→$1D270 | Reviewed on 04887050: IC1 clears KnockEventCount ($1D57E CLR); KnockLearn and KnockEventDecayStep read it and write back a cleared or decremented value (LDAB/LDAA ... CLR/STAA): an IC1 clear in between is replaced by the decremented old value. |
 | lost update | DiagStatusFlags | ObdMonitorMain | ABCDEFG | GPT IC1, PIT | 04887050 $1F1D0→$1F1E8 | — |
 | lost update | MisfireRecordD9 | MisfireFaultRecord | ABDEFG | PIT | 04887050 $1F3C2→$1F3F0 | — |
 | lost update | Scratch0 | ObdResetInit | ABCDEFG | GPT IC1, PIT | 04887050 $1FB86→$1FB8C | Reviewed on 04887050: the main loop uses Scratch0/Scratch2 as temporaries in many routines; the PIT handler writes them only on the SCI path Isr_PIT -> ObdRequest dispatch -> SciHandshakeSendKeyByte2 -> MonitorFlagsClear (ObdRecordFlags, ObdReadiness loops), that is while a clear-codes request is processed. A main-loop routine interrupted then can lose its temporary. Rare, tied to diagnostics. |
@@ -173,7 +173,7 @@ Grouped by class, variable (routine and offset for unnamed RAM) and routine of t
 | lost update | Scratch0 | SpeedCtlSwitchCheck | BCDEFG | GPT IC1, PIT | 05293013AC $10D30→$10D34 | Reviewed on 04887050: the main loop uses Scratch0/Scratch2 as temporaries in many routines; the PIT handler writes them only on the SCI path Isr_PIT -> ObdRequest dispatch -> SciHandshakeSendKeyByte2 -> MonitorFlagsClear (ObdRecordFlags, ObdReadiness loops), that is while a clear-codes request is processed. A main-loop routine interrupted then can lose its temporary. Rare, tied to diagnostics. |
 | lost update | FlexEthanol | Sub_11112 | B | GPT IC1 | 05293013AC $111B0→$111D6 | — |
 | lost update | MonStatusEgrFlow | Sub_12D0A | B | PIT | 05293013AC $12D7E→$12D8A | — |
-| lost update | EventSpark | Sub_14BC6 | B | GPT IC1 | 05293013AC $14CDC→$14CEC | — |
+| lost update | EventSpark | Sub_14BC6 | B | GPT IC1 | 05293013AC $14CDC→$14CEC | Reviewed on 04887050: the IC1 path sets EventSpark to its start value from the calibration ($07BD8 STAA) when an event begins; EventSparkControl and SurgeSparkControl in the main loop step it (LDAA, ADDA/SUBA with limits, STAA). An IC1 start between the read and the store is overwritten by the stepped old value, so that event's spark correction is lost. Rare (one main-loop window per pass), but on the spark path. |
 | lost update | OutputDriverFaults | OutputTestOcFire | BCDEFG | GPT IC1 | 05293013AC $16A78→$16A7C | — |
 | lost update | O2HeaterMonitor $00B7 | O2HeaterMonitor | B | PIT | 05293013AC $1A43A→$1A450 | — |
 | lost update | MisfireEnableMain $022D | MisfireEnableMain | B | GPT IC1 | 05293013AC $1CA38→$1CA4A | — |
