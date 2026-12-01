@@ -112,8 +112,8 @@
    "ru": "Разобрано на 04887050: SriMileageStore проверяет, что запись в EEPROM не ожидается (EepromFlags бит 7), затем использует EepromData как рабочее слово для поиска наибольшей записи пробега SRI (CLRW, CPD, STD) и занимает запрос только в конце (BSET #$C0, INCW EepromData, STD EepromAddr). Путь записи пропусков зажигания в IC1 занимает запрос между этими моментами, когда бит 7 сброшен (BSET, STY EepromAddr = $000F, STAB EepromData на $18E12). Если IC1 выполнится внутри этого цикла, его байт заменит старший байт рабочего максимума, а его собственный запрос затем перезапишется запросом пробега: запись пропусков теряется, а пробег SRI, записанный в EEPROM, может оказаться неверным."
   },
   "ControlFlagsC39": {
-   "en": "Reviewed on 04887050: Reset updates the byte with LDAA/ORAA/ANDA/STAA after it has lowered the mask (ANDP #$FF1F), while the PIT handler clears and stores it ($1BB3A, $1BD08): startup only.",
-   "ru": "Разобрано на 04887050: Reset обновляет байт через LDAA/ORAA/ANDA/STAA уже после снятия маски (ANDP #$FF1F), а обработчик PIT сбрасывает и записывает его ($1BB3A, $1BD08): только при запуске."
+   "en": "Reviewed on 04887050: Reset updates the byte with LDAA/ORAA/ANDA/STAA after it has lowered the mask (startup only), and MilRequestControl keeps it in B from LDAB at $1BC52 to STAB at $1BCF4. The PIT MIL output and clear-codes paths change bits 3 and 4 ($1BB3A, $1BD08, $1BD1E); a PIT change in between is undone until PIT writes it again (MIL lamp control only).",
+   "ru": "Разобрано на 04887050: Reset обновляет байт через LDAA/ORAA/ANDA/STAA уже после снятия маски (только при запуске), а MilRequestControl держит его в B от LDAB на $1BC52 до STAB на $1BCF4. Пути вывода MIL и стирания кодов в PIT меняют биты 3 и 4 ($1BB3A, $1BD08, $1BD1E); изменение в PIT между ними отменяется, пока PIT не запишет его снова (только управление лампой MIL)."
   },
   "ControlFlags944": {
    "en": "Low byte of the ControlFlags943 word; see ControlFlags943 (PIT sets and clears bit 0 at $1BD12/$1BD28).",
@@ -214,6 +214,118 @@
   "IoInputs0": {
    "en": "Reviewed on 04887050: input register reads; each BRSET/BRCLR tests a separate bit at a different moment. Not a data race.",
    "ru": "Разобрано на 04887050: чтения входного регистра; каждая BRSET/BRCLR проверяет отдельный бит в свой момент. Это не гонка данных."
+  },
+  "SwitchMonFlags": {
+   "en": "Reviewed on 05293148AA: O2HighVoltMonitor sets and clears bits with LDAA/ANDA or ORAA/STAA; the PIT clear-codes path (MonitorFlagsClear and related loops) clears it; a clear between the read and the store is undone (diagnostics only, same case as MonStatusEgrFlow).",
+   "ru": "Разобрано на 05293148AA: O2HighVoltMonitor устанавливает и сбрасывает биты через LDAA/ANDA или ORAA/STAA; путь стирания кодов в PIT (MonitorFlagsClear и связанные циклы) обнуляет его; обнуление между чтением и записью отменяется (только диагностика, тот же случай, что MonStatusEgrFlow)."
+  },
+  "O2MonFlags": {
+   "en": "Reviewed on 05293148AA: O2 monitors set and clear bits with LDAB/ANDB or ORAB/STAB; the PIT clear-codes path (MonitorFlagsClear and related loops) clears it; a clear between the read and the store is undone (diagnostics only, same case as MonStatusEgrFlow).",
+   "ru": "Разобрано на 05293148AA: мониторы O2 устанавливают и сбрасывают биты через LDAB/ANDB или ORAB/STAB; путь стирания кодов в PIT (MonitorFlagsClear и связанные циклы) обнуляет его; обнуление между чтением и записью отменяется (только диагностика, тот же случай, что MonStatusEgrFlow)."
+  },
+  "MonFlags09D": {
+   "en": "Reviewed on 05293148AA: O2HighVoltMonitor updates the byte with separate read and write; the PIT clear-codes path (MonitorFlagsClear and related loops) clears it; a clear between the read and the store is undone (diagnostics only, same case as MonStatusEgrFlow).",
+   "ru": "Разобрано на 05293148AA: O2HighVoltMonitor обновляет байт раздельными чтением и записью; путь стирания кодов в PIT (MonitorFlagsClear и связанные циклы) обнуляет его; обнуление между чтением и записью отменяется (только диагностика, тот же случай, что MonStatusEgrFlow)."
+  },
+  "MonFlags09E": {
+   "en": "Reviewed on 05293148AA: O2LowVoltMonitor updates the byte with separate read and write; the PIT clear-codes path (MonitorFlagsClear and related loops) clears it; a clear between the read and the store is undone (diagnostics only, same case as MonStatusEgrFlow).",
+   "ru": "Разобрано на 05293148AA: O2LowVoltMonitor обновляет байт раздельными чтением и записью; путь стирания кодов в PIT (MonitorFlagsClear и связанные циклы) обнуляет его; обнуление между чтением и записью отменяется (только диагностика, тот же случай, что MonStatusEgrFlow)."
+  },
+  "ReadinessIncomplete": {
+   "en": "Reviewed on 05293148AA: ObdReadiness clears readiness bits with LDAB/COMB/ANDB/STAB; the PIT clear-codes path (MonitorFlagsClear and related loops) clears it; a clear between the read and the store is undone (diagnostics only, same case as MonStatusEgrFlow).",
+   "ru": "Разобрано на 05293148AA: ObdReadiness сбрасывает биты готовности через LDAB/COMB/ANDB/STAB; путь стирания кодов в PIT (MonitorFlagsClear и связанные циклы) обнуляет его; обнуление между чтением и записью отменяется (только диагностика, тот же случай, что MonStatusEgrFlow)."
+  },
+  "$0111@MisfireFaultRecord": {
+   "en": "Reviewed on 05293148AA: MisfireFaultRecord counts its record byte up (the MisfireRecordD9 case); the PIT clear-codes path (MonitorFlagsClear and related loops) clears it; a clear between the read and the store is undone (diagnostics only, same case as MonStatusEgrFlow).",
+   "ru": "Разобрано на 05293148AA: MisfireFaultRecord увеличивает свой байт записи (случай MisfireRecordD9); путь стирания кодов в PIT (MonitorFlagsClear и связанные циклы) обнуляет его; обнуление между чтением и записью отменяется (только диагностика, тот же случай, что MonStatusEgrFlow)."
+  },
+  "$0112@CcdReceive": {
+   "en": "Reviewed on 05293148AA: CcdReceive stores a 16-bit value and tests it a few instructions later; the PIT clear-codes path (MonitorFlagsClear and related loops) clears it; a clear between the read and the store is undone (diagnostics only, same case as MonStatusEgrFlow).",
+   "ru": "Разобрано на 05293148AA: CcdReceive записывает 16-битное значение и через несколько инструкций проверяет его; путь стирания кодов в PIT (MonitorFlagsClear и связанные циклы) обнуляет его; обнуление между чтением и записью отменяется (только диагностика, тот же случай, что MonStatusEgrFlow)."
+  },
+  "$0113@CcdReceive": {
+   "en": "See $0112@CcdReceive.",
+   "ru": "См. $0112@CcdReceive."
+  },
+  "MonStatusO2Sensor4@O2HeaterMonitor": {
+   "en": "Same as $00AF@O2HeaterMonitor (O2 heater monitor status vs the PIT clear-codes path).",
+   "ru": "То же, что $00AF@O2HeaterMonitor (статус монитора подогрева O2 против пути стирания кодов в PIT)."
+  },
+  "$030F@TransMilRequest": {
+   "en": "Same as $026A@TransMilRequest.",
+   "ru": "То же, что $026A@TransMilRequest."
+  },
+  "FaultListInfo1@MilLampUpdate": {
+   "en": "Same as $009B@MilLampUpdate (counter of the stored-fault list; IC1 clears it when it records a new fault).",
+   "ru": "То же, что $009B@MilLampUpdate (счётчик списка сохранённых неисправностей; IC1 обнуляет его при записи новой неисправности)."
+  },
+  "$029D@MisfireEnableMain": {
+   "en": "Low byte of MisfireNoisePeak; see MisfireNoisePeak.",
+   "ru": "Младший байт MisfireNoisePeak; см. MisfireNoisePeak."
+  },
+  "$0604@MainLoop": {
+   "en": "Same as $039B@MainLoop (family A); reviewed there: the main loop pacing counter (LoopTickCounter in family E). The PIT handler increments it every tick; MainLoop waits until it reaches 14, then clears it with LDAA, CMPA #$0E, CLR at IPL 0. A PIT tick between the read and the clear is lost, so that loop pass waits one tick longer. Timing only, no state is corrupted.",
+   "ru": "То же, что $039B@MainLoop (семейство A); разобрано там: счётчик темпа главного цикла (LoopTickCounter в семействе E). Обработчик PIT увеличивает его каждый тик; MainLoop ждёт, пока он дойдёт до 14, и обнуляет его через LDAA, CMPA #$0E, CLR при IPL 0. Тик PIT между чтением и обнулением теряется, и этот проход цикла ждёт на один тик дольше. Только тайминг, состояние не портится."
+  },
+  "LoopTickCounter@MainLoop": {
+   "en": "Same as $039B@MainLoop (family A); reviewed there: the main loop pacing counter (LoopTickCounter in family E). The PIT handler increments it every tick; MainLoop waits until it reaches 14, then clears it with LDAA, CMPA #$0E, CLR at IPL 0. A PIT tick between the read and the clear is lost, so that loop pass waits one tick longer. Timing only, no state is corrupted.",
+   "ru": "То же, что $039B@MainLoop (семейство A); разобрано там: счётчик темпа главного цикла (LoopTickCounter в семействе E). Обработчик PIT увеличивает его каждый тик; MainLoop ждёт, пока он дойдёт до 14, и обнуляет его через LDAA, CMPA #$0E, CLR при IPL 0. Тик PIT между чтением и обнулением теряется, и этот проход цикла ждёт на один тик дольше. Только тайминг, состояние не портится."
+  },
+  "$0567@CalcVehicleSpeed": {
+   "en": "Reviewed on 05293148AA: CalcVehicleSpeed reads the IC3 speed accumulator VehicleSpeedRaw (LDD $13E1A), adds it to VssPeriodSum and clears it (CLRD, STD $13E26); IC3 stores a new value ($0E70E) that is lost if it lands in between (one speed sample).",
+   "ru": "Разобрано на 05293148AA: CalcVehicleSpeed читает накопитель скорости IC3 VehicleSpeedRaw (LDD $13E1A), добавляет его к VssPeriodSum и обнуляет (CLRD, STD $13E26); IC3 записывает новое значение ($0E70E), которое теряется, если попадает между ними (один отсчёт скорости)."
+  },
+  "VssFlags@VssStore": {
+   "en": "Reviewed on 05293148AA: VssStore keeps only bit 2 and sets bit 4 with LDAA/ANDA/ORAA/STAA, then masks interrupts; IC3 sets bits 2 and 0 ($0E5AE, $0E5BE). A bit 0 set in between is lost (speed sensor state only).",
+   "ru": "Разобрано на 05293148AA: VssStore оставляет только бит 2 и устанавливает бит 4 через LDAA/ANDA/ORAA/STAA, затем маскирует прерывания; IC3 устанавливает биты 2 и 0 ($0E5AE, $0E5BE). Бит 0, установленный между ними, теряется (только состояние датчика скорости)."
+  },
+  "FanFlags@FanAcStage": {
+   "en": "Reviewed on 05293148AA: FanAcStage copies FanFlags to Scratch2, recomputes the A/C fan stage bits 6-7 over about 30 instructions and writes the whole byte back; the PIT tail (FanPwmOutputCheck) sets bit 1 and clears bit 0 ($0F184, $0F188). A PIT change in between is undone until the next PIT pass (fan control only).",
+   "ru": "Разобрано на 05293148AA: FanAcStage копирует FanFlags в Scratch2, примерно за 30 инструкций пересчитывает биты ступени вентилятора кондиционера 6-7 и записывает весь байт обратно; хвост PIT (FanPwmOutputCheck) устанавливает бит 1 и сбрасывает бит 0 ($0F184, $0F188). Изменение в PIT между ними отменяется до следующего прохода PIT (только управление вентилятором)."
+  },
+  "IoCtl12@ProcessCoolantTemp": {
+   "en": "Reviewed on 05293148AA: an external I/O control register. ProcessCoolantTemp (and ProcessAirTemp in the 256 KiB families) switches the sensor range bit 11 or 12 with LDD/EORD/STD; IC1 sets and clears bit 4 with BSETW/BCLRW ($0F440, $0F8B0). An IC1 change in between is undone until IC1 writes it again; this happens only on a range switch.",
+   "ru": "Разобрано на 05293148AA: внешний регистр управления ввода-вывода. ProcessCoolantTemp (и ProcessAirTemp в семействах 256 КиБ) переключает бит диапазона датчика 11 или 12 через LDD/EORD/STD; IC1 устанавливает и сбрасывает бит 4 через BSETW/BCLRW ($0F440, $0F8B0). Изменение в IC1 между ними отменяется, пока IC1 не запишет его снова; это бывает только при переключении диапазона."
+  },
+  "IoCtl13@ProcessCoolantTemp": {
+   "en": "Reviewed on 05293148AA: an external I/O control register. ProcessCoolantTemp (and ProcessAirTemp in the 256 KiB families) switches the sensor range bit 11 or 12 with LDD/EORD/STD; IC1 sets and clears bit 4 with BSETW/BCLRW ($0F440, $0F8B0). An IC1 change in between is undone until IC1 writes it again; this happens only on a range switch.",
+   "ru": "Разобрано на 05293148AA: внешний регистр управления ввода-вывода. ProcessCoolantTemp (и ProcessAirTemp в семействах 256 КиБ) переключает бит диапазона датчика 11 или 12 через LDD/EORD/STD; IC1 устанавливает и сбрасывает бит 4 через BSETW/BCLRW ($0F440, $0F8B0). Изменение в IC1 между ними отменяется, пока IC1 не запишет его снова; это бывает только при переключении диапазона."
+  },
+  "IoCtl12@ProcessAirTemp": {
+   "en": "Reviewed on 05293148AA: an external I/O control register. ProcessCoolantTemp (and ProcessAirTemp in the 256 KiB families) switches the sensor range bit 11 or 12 with LDD/EORD/STD; IC1 sets and clears bit 4 with BSETW/BCLRW ($0F440, $0F8B0). An IC1 change in between is undone until IC1 writes it again; this happens only on a range switch.",
+   "ru": "Разобрано на 05293148AA: внешний регистр управления ввода-вывода. ProcessCoolantTemp (и ProcessAirTemp в семействах 256 КиБ) переключает бит диапазона датчика 11 или 12 через LDD/EORD/STD; IC1 устанавливает и сбрасывает бит 4 через BSETW/BCLRW ($0F440, $0F8B0). Изменение в IC1 между ними отменяется, пока IC1 не запишет его снова; это бывает только при переключении диапазона."
+  },
+  "IoCtl13@ProcessAirTemp": {
+   "en": "Reviewed on 05293148AA: an external I/O control register. ProcessCoolantTemp (and ProcessAirTemp in the 256 KiB families) switches the sensor range bit 11 or 12 with LDD/EORD/STD; IC1 sets and clears bit 4 with BSETW/BCLRW ($0F440, $0F8B0). An IC1 change in between is undone until IC1 writes it again; this happens only on a range switch.",
+   "ru": "Разобрано на 05293148AA: внешний регистр управления ввода-вывода. ProcessCoolantTemp (и ProcessAirTemp в семействах 256 КиБ) переключает бит диапазона датчика 11 или 12 через LDD/EORD/STD; IC1 устанавливает и сбрасывает бит 4 через BSETW/BCLRW ($0F440, $0F8B0). Изменение в IC1 между ними отменяется, пока IC1 не запишет его снова; это бывает только при переключении диапазона."
+  },
+  "IoIrqStatus@OutputDriverCheck": {
+   "en": "Reviewed on 05293148AA: an external I/O interrupt status/control register. OutputDriverCheck writes it with LDD/ANDD/ORD/STD while IC1 and IRQ2 store it ($0FB9E, $19882, $0ED88, $0EDA2). The bit meanings are not decoded, so the effect of an undone handler write is open; it needs the I/O chip documentation or a bench test.",
+   "ru": "Разобрано на 05293148AA: внешний регистр состояния/управления прерываниями ввода-вывода. OutputDriverCheck записывает его через LDD/ANDD/ORD/STD, а IC1 и IRQ2 записывают его ($0FB9E, $19882, $0ED88, $0EDA2). Значение битов не расшифровано, поэтому последствие отменённой записи обработчика открыто; нужна документация микросхемы ввода-вывода или проверка на стенде."
+  },
+  "IoIrqStatusL@OutputDriverCheck": {
+   "en": "Reviewed on 05293148AA: an external I/O interrupt status/control register. OutputDriverCheck writes it with LDD/ANDD/ORD/STD while IC1 and IRQ2 store it ($0FB9E, $19882, $0ED88, $0EDA2). The bit meanings are not decoded, so the effect of an undone handler write is open; it needs the I/O chip documentation or a bench test.",
+   "ru": "Разобрано на 05293148AA: внешний регистр состояния/управления прерываниями ввода-вывода. OutputDriverCheck записывает его через LDD/ANDD/ORD/STD, а IC1 и IRQ2 записывают его ($0FB9E, $19882, $0ED88, $0EDA2). Значение битов не расшифровано, поэтому последствие отменённой записи обработчика открыто; нужна документация микросхемы ввода-вывода или проверка на стенде."
+  },
+  "MisfireEventCount@MisfireEventCountReset": {
+   "en": "Reviewed on 05293148AA: MisfireEventCountReset clears the 16-bit event counter when it reaches the limit (LDD, CPD, CLRW); an IC1 increment in between is lost, but the counter is being reset anyway. Harmless.",
+   "ru": "Разобрано на 05293148AA: MisfireEventCountReset обнуляет 16-битный счётчик событий по достижении предела (LDD, CPD, CLRW); инкремент IC1 между ними теряется, но счётчик и так обнуляется. Безвредно."
+  },
+  "$00EA@MisfireEventCountReset": {
+   "en": "Reviewed on 05293148AA: MisfireEventCountReset clears the 16-bit event counter when it reaches the limit (LDD, CPD, CLRW); an IC1 increment in between is lost, but the counter is being reset anyway. Harmless.",
+   "ru": "Разобрано на 05293148AA: MisfireEventCountReset обнуляет 16-битный счётчик событий по достижении предела (LDD, CPD, CLRW); инкремент IC1 между ними теряется, но счётчик и так обнуляется. Безвредно."
+  },
+  "$00DF@MisfireEventCountReset": {
+   "en": "Reviewed on 05293148AA: MisfireEventCountReset clears the 16-bit event counter when it reaches the limit (LDD, CPD, CLRW); an IC1 increment in between is lost, but the counter is being reset anyway. Harmless.",
+   "ru": "Разобрано на 05293148AA: MisfireEventCountReset обнуляет 16-битный счётчик событий по достижении предела (LDD, CPD, CLRW); инкремент IC1 между ними теряется, но счётчик и так обнуляется. Безвредно."
+  },
+  "$00E0@MisfireEventCountReset": {
+   "en": "Reviewed on 05293148AA: MisfireEventCountReset clears the 16-bit event counter when it reaches the limit (LDD, CPD, CLRW); an IC1 increment in between is lost, but the counter is being reset anyway. Harmless.",
+   "ru": "Разобрано на 05293148AA: MisfireEventCountReset обнуляет 16-битный счётчик событий по достижении предела (LDD, CPD, CLRW); инкремент IC1 между ними теряется, но счётчик и так обнуляется. Безвредно."
+  },
+  "SciCounter@SciDiagCommand": {
+   "en": "Reviewed on 05293148AA: SciDiagCommand in the main loop and the PIT SCI path both advance and clear the SCI response counter ($1CCA2, $1CCAA): SCI diagnostics only.",
+   "ru": "Разобрано на 05293148AA: SciDiagCommand в главном цикле и путь SCI в PIT оба продвигают и обнуляют счётчик ответа SCI ($1CCA2, $1CCAA): только диагностика по SCI."
   }
  }
 }
