@@ -402,6 +402,222 @@
   "$0126@PurgeFlowTest": {
    "en": "Reviewed on 04887050, 05293013AC and 05293148AA: an OBD monitor (reached from the main loop through the monitor dispatcher JMP base,Y) updates this result or status byte with separate read and write, while the PIT clear-codes path clears the monitor records ($1FBxx-$1FExx on 04887050 and 05293013AC, $1F7xx-$1F8xx on 05293148AA). A clear in between is undone or a stored value is replaced by zero (diagnostics only, same case as MonStatusEgrFlow).",
    "ru": "Разобрано на 04887050, 05293013AC и 05293148AA: монитор OBD (вызывается из главного цикла через диспетчер мониторов JMP base,Y) обновляет этот байт результата или статуса раздельными чтением и записью, а путь стирания кодов в PIT обнуляет записи мониторов ($1FBxx-$1FExx на 04887050 и 05293013AC, $1F7xx-$1F8xx на 05293148AA). Обнуление между ними отменяется или записанное значение заменяется нулём (только диагностика, тот же случай, что MonStatusEgrFlow)."
+  },
+  "BrakeSwDriveCounter": {
+   "en": "Reviewed on the 256 KiB families: a monitor result, counter or status byte updated with separate read and write while the PIT clear-codes path (MonitorFlagsClear, ObdClearCodes) clears it; a clear in between is undone (diagnostics only, same case as MonStatusEgrFlow).",
+   "ru": "Разобрано на семействах 256 КиБ: байт результата, счётчика или статуса монитора обновляется раздельными чтением и записью, а путь стирания кодов в PIT (MonitorFlagsClear, ObdClearCodes) обнуляет его; обнуление между ними отменяется (только диагностика, тот же случай, что MonStatusEgrFlow)."
+  },
+  "BrakeSwStopCounter": {
+   "en": "Reviewed on the 256 KiB families: a monitor result, counter or status byte updated with separate read and write while the PIT clear-codes path (MonitorFlagsClear, ObdClearCodes) clears it; a clear in between is undone (diagnostics only, same case as MonStatusEgrFlow).",
+   "ru": "Разобрано на семействах 256 КиБ: байт результата, счётчика или статуса монитора обновляется раздельными чтением и записью, а путь стирания кодов в PIT (MonitorFlagsClear, ObdClearCodes) обнуляет его; обнуление между ними отменяется (только диагностика, тот же случай, что MonStatusEgrFlow)."
+  },
+  "EgrResultFails": {
+   "en": "Reviewed on the 256 KiB families: a monitor result, counter or status byte updated with separate read and write while the PIT clear-codes path (MonitorFlagsClear, ObdClearCodes) clears it; a clear in between is undone (diagnostics only, same case as MonStatusEgrFlow).",
+   "ru": "Разобрано на семействах 256 КиБ: байт результата, счётчика или статуса монитора обновляется раздельными чтением и записью, а путь стирания кодов в PIT (MonitorFlagsClear, ObdClearCodes) обнуляет его; обнуление между ними отменяется (только диагностика, тот же случай, что MonStatusEgrFlow)."
+  },
+  "EgrResultPasses": {
+   "en": "Reviewed on the 256 KiB families: a monitor result, counter or status byte updated with separate read and write while the PIT clear-codes path (MonitorFlagsClear, ObdClearCodes) clears it; a clear in between is undone (diagnostics only, same case as MonStatusEgrFlow).",
+   "ru": "Разобрано на семействах 256 КиБ: байт результата, счётчика или статуса монитора обновляется раздельными чтением и записью, а путь стирания кодов в PIT (MonitorFlagsClear, ObdClearCodes) обнуляет его; обнуление между ними отменяется (только диагностика, тот же случай, что MonStatusEgrFlow)."
+  },
+  "EgrTrackFails": {
+   "en": "Reviewed on the 256 KiB families: a monitor result, counter or status byte updated with separate read and write while the PIT clear-codes path (MonitorFlagsClear, ObdClearCodes) clears it; a clear in between is undone (diagnostics only, same case as MonStatusEgrFlow).",
+   "ru": "Разобрано на семействах 256 КиБ: байт результата, счётчика или статуса монитора обновляется раздельными чтением и записью, а путь стирания кодов в PIT (MonitorFlagsClear, ObdClearCodes) обнуляет его; обнуление между ними отменяется (только диагностика, тот же случай, что MonStatusEgrFlow)."
+  },
+  "EgrTrackPasses": {
+   "en": "Reviewed on the 256 KiB families: a monitor result, counter or status byte updated with separate read and write while the PIT clear-codes path (MonitorFlagsClear, ObdClearCodes) clears it; a clear in between is undone (diagnostics only, same case as MonStatusEgrFlow).",
+   "ru": "Разобрано на семействах 256 КиБ: байт результата, счётчика или статуса монитора обновляется раздельными чтением и записью, а путь стирания кодов в PIT (MonitorFlagsClear, ObdClearCodes) обнуляет его; обнуление между ними отменяется (только диагностика, тот же случай, что MonStatusEgrFlow)."
+  },
+  "MonFlags101": {
+   "en": "Reviewed on the 256 KiB families: a monitor result, counter or status byte updated with separate read and write while the PIT clear-codes path (MonitorFlagsClear, ObdClearCodes) clears it; a clear in between is undone (diagnostics only, same case as MonStatusEgrFlow).",
+   "ru": "Разобрано на семействах 256 КиБ: байт результата, счётчика или статуса монитора обновляется раздельными чтением и записью, а путь стирания кодов в PIT (MonitorFlagsClear, ObdClearCodes) обнуляет его; обнуление между ними отменяется (только диагностика, тот же случай, что MonStatusEgrFlow)."
+  },
+  "O2DownFlags": {
+   "en": "Reviewed on the 256 KiB families: a monitor result, counter or status byte updated with separate read and write while the PIT clear-codes path (MonitorFlagsClear, ObdClearCodes) clears it; a clear in between is undone (diagnostics only, same case as MonStatusEgrFlow).",
+   "ru": "Разобрано на семействах 256 КиБ: байт результата, счётчика или статуса монитора обновляется раздельными чтением и записью, а путь стирания кодов в PIT (MonitorFlagsClear, ObdClearCodes) обнуляет его; обнуление между ними отменяется (только диагностика, тот же случай, что MonStatusEgrFlow)."
+  },
+  "O2NoActivityFlags": {
+   "en": "Reviewed on the 256 KiB families: a monitor result, counter or status byte updated with separate read and write while the PIT clear-codes path (MonitorFlagsClear, ObdClearCodes) clears it; a clear in between is undone (diagnostics only, same case as MonStatusEgrFlow).",
+   "ru": "Разобрано на семействах 256 КиБ: байт результата, счётчика или статуса монитора обновляется раздельными чтением и записью, а путь стирания кодов в PIT (MonitorFlagsClear, ObdClearCodes) обнуляет его; обнуление между ними отменяется (только диагностика, тот же случай, что MonStatusEgrFlow)."
+  },
+  "MonStatusLdp": {
+   "en": "Reviewed on the 256 KiB families: a monitor result, counter or status byte updated with separate read and write while the PIT clear-codes path (MonitorFlagsClear, ObdClearCodes) clears it; a clear in between is undone (diagnostics only, same case as MonStatusEgrFlow).",
+   "ru": "Разобрано на семействах 256 КиБ: байт результата, счётчика или статуса монитора обновляется раздельными чтением и записью, а путь стирания кодов в PIT (MonitorFlagsClear, ObdClearCodes) обнуляет его; обнуление между ними отменяется (только диагностика, тот же случай, что MonStatusEgrFlow)."
+  },
+  "MonStatusPurge": {
+   "en": "Reviewed on the 256 KiB families: a monitor result, counter or status byte updated with separate read and write while the PIT clear-codes path (MonitorFlagsClear, ObdClearCodes) clears it; a clear in between is undone (diagnostics only, same case as MonStatusEgrFlow).",
+   "ru": "Разобрано на семействах 256 КиБ: байт результата, счётчика или статуса монитора обновляется раздельными чтением и записью, а путь стирания кодов в PIT (MonitorFlagsClear, ObdClearCodes) обнуляет его; обнуление между ними отменяется (только диагностика, тот же случай, что MonStatusEgrFlow)."
+  },
+  "$0ACF@HighRpmTimerUpdate": {
+   "en": "Same as HighRpmTimer (05269833AH: HighRpmTimer at $0ACE and HighRpmTimer2 at $0AA7, cleared by IC3 at $08104/$08108; offsets are the low bytes).",
+   "ru": "То же, что HighRpmTimer (05269833AH: HighRpmTimer на $0ACE и HighRpmTimer2 на $0AA7, обнуляются IC3 на $08104/$08108; смещения — младшие байты)."
+  },
+  "$0AD3@HighRpmTimerUpdate": {
+   "en": "Same as HighRpmTimer (05269833AH: HighRpmTimer at $0ACE and HighRpmTimer2 at $0AA7, cleared by IC3 at $08104/$08108; offsets are the low bytes).",
+   "ru": "То же, что HighRpmTimer (05269833AH: HighRpmTimer на $0ACE и HighRpmTimer2 на $0AA7, обнуляются IC3 на $08104/$08108; смещения — младшие байты)."
+  },
+  "$0AA8@HighRpmTimerUpdate": {
+   "en": "Same as HighRpmTimer (05269833AH: HighRpmTimer at $0ACE and HighRpmTimer2 at $0AA7, cleared by IC3 at $08104/$08108; offsets are the low bytes).",
+   "ru": "То же, что HighRpmTimer (05269833AH: HighRpmTimer на $0ACE и HighRpmTimer2 на $0AA7, обнуляются IC3 на $08104/$08108; смещения — младшие байты)."
+  },
+  "$0AAC@HighRpmTimerUpdate": {
+   "en": "Same as HighRpmTimer (05269833AH: HighRpmTimer at $0ACE and HighRpmTimer2 at $0AA7, cleared by IC3 at $08104/$08108; offsets are the low bytes).",
+   "ru": "То же, что HighRpmTimer (05269833AH: HighRpmTimer на $0ACE и HighRpmTimer2 на $0AA7, обнуляются IC3 на $08104/$08108; смещения — младшие байты)."
+  },
+  "HighRpmTimer2@HighRpmTimerUpdate": {
+   "en": "Same as HighRpmTimer (05269833AH: HighRpmTimer at $0ACE and HighRpmTimer2 at $0AA7, cleared by IC3 at $08104/$08108; offsets are the low bytes).",
+   "ru": "То же, что HighRpmTimer (05269833AH: HighRpmTimer на $0ACE и HighRpmTimer2 на $0AA7, обнуляются IC3 на $08104/$08108; смещения — младшие байты)."
+  },
+  "$0A99@CalcVehicleSpeed": {
+   "en": "Same as $0567@CalcVehicleSpeed (VehicleSpeedRaw accumulator, low byte).",
+   "ru": "То же, что $0567@CalcVehicleSpeed (накопитель VehicleSpeedRaw, младший байт)."
+  },
+  "$0A9D@CalcVehicleSpeed": {
+   "en": "Same as $0567@CalcVehicleSpeed (VehicleSpeedRaw accumulator, low byte).",
+   "ru": "То же, что $0567@CalcVehicleSpeed (накопитель VehicleSpeedRaw, младший байт)."
+  },
+  "$05D9@MisfireEnableMain": {
+   "en": "Low byte of MisfireNoisePeak; see MisfireNoisePeak.",
+   "ru": "Младший байт MisfireNoisePeak; см. MisfireNoisePeak."
+  },
+  "LoopTickCounter@EquipmentInit": {
+   "en": "Same as $039B@MainLoop (family A); reviewed there: the main loop pacing counter (LoopTickCounter in family E). The PIT handler increments it every tick; MainLoop waits until it reaches 14, then clears it with LDAA, CMPA #$0E, CLR at IPL 0. A PIT tick between the read and the clear is lost, so that loop pass waits one tick longer. Timing only, no state is corrupted.",
+   "ru": "То же, что $039B@MainLoop (семейство A); разобрано там: счётчик темпа главного цикла (LoopTickCounter в семействе E). Обработчик PIT увеличивает его каждый тик; MainLoop ждёт, пока он дойдёт до 14, и обнуляет его через LDAA, CMPA #$0E, CLR при IPL 0. Тик PIT между чтением и обнулением теряется, и этот проход цикла ждёт на один тик дольше. Только тайминг, состояние не портится."
+  },
+  "MisfireThreshold4F1@FanPwmOutputCheck": {
+   "en": "Low byte of Temp4F0 (the 256 KiB RAM map names $04F1 separately); see Temp4F0@FanPwmOutputCheck. IC1 also uses Temp4F0 as scratch.",
+   "ru": "Младший байт Temp4F0 (в карте ОЗУ 256 КиБ $04F1 назван отдельно); см. Temp4F0@FanPwmOutputCheck. IC1 тоже использует Temp4F0 как временную."
+  },
+  "SparkPeriod@IdleSparkControl": {
+   "en": "Reviewed on 05293190AC: IdleSparkControl stores EngineRpm into SparkPeriod only when the engine is not turning (BRSET EngineStateFlags bit 7 skips the store); IC1, which also writes it, runs only with crank pulses. The later copy to IdleSparkD96 can take a value IC1 has just written, which gives the same difference. Harmless.",
+   "ru": "Разобрано на 05293190AC: IdleSparkControl записывает EngineRpm в SparkPeriod только когда двигатель не вращается (BRSET EngineStateFlags бит 7 пропускает запись); IC1, который тоже его пишет, работает только при импульсах коленвала. Последующее копирование в IdleSparkD96 может взять значение, только что записанное IC1, что даёт ту же разность. Безвредно."
+  },
+  "$0D95@IdleSparkControl": {
+   "en": "Reviewed on 05293190AC: IdleSparkControl stores EngineRpm into SparkPeriod only when the engine is not turning (BRSET EngineStateFlags bit 7 skips the store); IC1, which also writes it, runs only with crank pulses. The later copy to IdleSparkD96 can take a value IC1 has just written, which gives the same difference. Harmless.",
+   "ru": "Разобрано на 05293190AC: IdleSparkControl записывает EngineRpm в SparkPeriod только когда двигатель не вращается (BRSET EngineStateFlags бит 7 пропускает запись); IC1, который тоже его пишет, работает только при импульсах коленвала. Последующее копирование в IdleSparkD96 может взять значение, только что записанное IC1, что даёт ту же разность. Безвредно."
+  },
+  "$0D8D@IdleSparkControl": {
+   "en": "Reviewed on 05293190AC: IdleSparkControl stores EngineRpm into SparkPeriod only when the engine is not turning (BRSET EngineStateFlags bit 7 skips the store); IC1, which also writes it, runs only with crank pulses. The later copy to IdleSparkD96 can take a value IC1 has just written, which gives the same difference. Harmless.",
+   "ru": "Разобрано на 05293190AC: IdleSparkControl записывает EngineRpm в SparkPeriod только когда двигатель не вращается (BRSET EngineStateFlags бит 7 пропускает запись); IC1, который тоже его пишет, работает только при импульсах коленвала. Последующее копирование в IdleSparkD96 может взять значение, только что записанное IC1, что даёт ту же разность. Безвредно."
+  },
+  "FieldDutyRaw@IdleMapLoop": {
+   "en": "Reviewed on 05293190AC: the PIT field ramp (ChargeControl2, after a charge deficit) steps FieldDutyRaw ($08F9E), while IdleMapLoop filters it in place (LDAB, filter call at $0C7B8, STAB) and reads it back for the idle load term. A ramp step written in between is replaced by the filtered old value, or the read-back gets the unfiltered ramp value for one pass. Generator field ramp and idle air compensation only; the ramp continues on the next step.",
+   "ru": "Разобрано на 05293190AC: плавное нарастание обмотки возбуждения в PIT (ChargeControl2, после дефицита заряда) шагами меняет FieldDutyRaw ($08F9E), а IdleMapLoop фильтрует его на месте (LDAB, вызов фильтра на $0C7B8, STAB) и читает обратно для поправки нагрузки на холостом ходу. Шаг нарастания, записанный между ними, заменяется отфильтрованным старым значением, или чтение обратно на один проход получает нефильтрованное значение. Касается только нарастания возбуждения генератора и поправки воздуха ХХ; нарастание продолжается со следующим шагом."
+  },
+  "ChargeIacStep@ChargeDeficitCalc": {
+   "en": "Reviewed on 05293190AC: two different values share the byte. ChargeDeficitCalc (main loop) stores ChargeTargetVolts - ChargeDeficitPrev and reads it back a few instructions later; the PIT IacChargeStepCalc stores ChargeTargetVolts - BatteryVolts2. A PIT store in between gives ChargeDeficitCalc the other value for one sample. ChargeDeficitCalc runs only with Options0338 bit 1 set ($62 on 05032017AA; $30 on 05269833AH/AI and 05293190AC, where it returns at once), and in that mode the idle map does not read ChargeIacStep. Alternative field control on 05032017AA only.",
+   "ru": "Разобрано на 05293190AC: в байте лежат два разных значения. ChargeDeficitCalc (главный цикл) записывает ChargeTargetVolts - ChargeDeficitPrev и через несколько инструкций читает обратно; IacChargeStepCalc в PIT записывает ChargeTargetVolts - BatteryVolts2. Запись PIT между ними даёт ChargeDeficitCalc чужое значение на один отсчёт. ChargeDeficitCalc работает только при установленном бите 1 Options0338 ($62 на 05032017AA; $30 на 05269833AH/AI и 05293190AC, где она сразу выходит), и в этом режиме карта ХХ не читает ChargeIacStep. Касается только альтернативного управления возбуждением на 05032017AA."
+  },
+  "FlexEthanolStart@FlexLearnInitRun": {
+   "en": "Reviewed on 05269833AH (flex fuel): FlexEstimate is reached both from the main loop and from IC1 (Isr_GPT_IC1 -> FuelEventStart -> StartPulseCurrent -> EventFuelScaleApply -> FlexLearnFuelCount -> FlexEstimate), and both sides write the learn state (FlexEthanolStart, FlexLearnState, FlexEthanolPrev, FlexLearnBase; IC1 at $1851A/$18744). FlexLearnMain initialises these and reads them back up to 60 instructions later, and FlexSensorCheck counts with separate read and write, so one learn pass can mix main-loop and IC1 values. Flex-fuel learning only; needs a dedicated review before flex learning is used or changed.",
+   "ru": "Разобрано на 05269833AH (flex fuel): FlexEstimate вызывается и из главного цикла, и из IC1 (Isr_GPT_IC1 -> FuelEventStart -> StartPulseCurrent -> EventFuelScaleApply -> FlexLearnFuelCount -> FlexEstimate), и обе стороны пишут состояние обучения (FlexEthanolStart, FlexLearnState, FlexEthanolPrev, FlexLearnBase; IC1 на $1851A/$18744). FlexLearnMain инициализирует их и читает обратно через 60 инструкций, а FlexSensorCheck считает раздельными чтением и записью, поэтому один проход обучения может смешать значения главного цикла и IC1. Только обучение flex fuel; перед использованием или изменением обучения flex fuel нужен отдельный разбор."
+  },
+  "FlexEthanolStart@FlexLearnMain": {
+   "en": "Reviewed on 05269833AH (flex fuel): FlexEstimate is reached both from the main loop and from IC1 (Isr_GPT_IC1 -> FuelEventStart -> StartPulseCurrent -> EventFuelScaleApply -> FlexLearnFuelCount -> FlexEstimate), and both sides write the learn state (FlexEthanolStart, FlexLearnState, FlexEthanolPrev, FlexLearnBase; IC1 at $1851A/$18744). FlexLearnMain initialises these and reads them back up to 60 instructions later, and FlexSensorCheck counts with separate read and write, so one learn pass can mix main-loop and IC1 values. Flex-fuel learning only; needs a dedicated review before flex learning is used or changed.",
+   "ru": "Разобрано на 05269833AH (flex fuel): FlexEstimate вызывается и из главного цикла, и из IC1 (Isr_GPT_IC1 -> FuelEventStart -> StartPulseCurrent -> EventFuelScaleApply -> FlexLearnFuelCount -> FlexEstimate), и обе стороны пишут состояние обучения (FlexEthanolStart, FlexLearnState, FlexEthanolPrev, FlexLearnBase; IC1 на $1851A/$18744). FlexLearnMain инициализирует их и читает обратно через 60 инструкций, а FlexSensorCheck считает раздельными чтением и записью, поэтому один проход обучения может смешать значения главного цикла и IC1. Только обучение flex fuel; перед использованием или изменением обучения flex fuel нужен отдельный разбор."
+  },
+  "FlexLearnBase@FlexLearnMain": {
+   "en": "Reviewed on 05269833AH (flex fuel): FlexEstimate is reached both from the main loop and from IC1 (Isr_GPT_IC1 -> FuelEventStart -> StartPulseCurrent -> EventFuelScaleApply -> FlexLearnFuelCount -> FlexEstimate), and both sides write the learn state (FlexEthanolStart, FlexLearnState, FlexEthanolPrev, FlexLearnBase; IC1 at $1851A/$18744). FlexLearnMain initialises these and reads them back up to 60 instructions later, and FlexSensorCheck counts with separate read and write, so one learn pass can mix main-loop and IC1 values. Flex-fuel learning only; needs a dedicated review before flex learning is used or changed.",
+   "ru": "Разобрано на 05269833AH (flex fuel): FlexEstimate вызывается и из главного цикла, и из IC1 (Isr_GPT_IC1 -> FuelEventStart -> StartPulseCurrent -> EventFuelScaleApply -> FlexLearnFuelCount -> FlexEstimate), и обе стороны пишут состояние обучения (FlexEthanolStart, FlexLearnState, FlexEthanolPrev, FlexLearnBase; IC1 на $1851A/$18744). FlexLearnMain инициализирует их и читает обратно через 60 инструкций, а FlexSensorCheck считает раздельными чтением и записью, поэтому один проход обучения может смешать значения главного цикла и IC1. Только обучение flex fuel; перед использованием или изменением обучения flex fuel нужен отдельный разбор."
+  },
+  "FlexLearnFuelSum@FlexSensorCheck": {
+   "en": "Reviewed on 05269833AH (flex fuel): FlexEstimate is reached both from the main loop and from IC1 (Isr_GPT_IC1 -> FuelEventStart -> StartPulseCurrent -> EventFuelScaleApply -> FlexLearnFuelCount -> FlexEstimate), and both sides write the learn state (FlexEthanolStart, FlexLearnState, FlexEthanolPrev, FlexLearnBase; IC1 at $1851A/$18744). FlexLearnMain initialises these and reads them back up to 60 instructions later, and FlexSensorCheck counts with separate read and write, so one learn pass can mix main-loop and IC1 values. Flex-fuel learning only; needs a dedicated review before flex learning is used or changed.",
+   "ru": "Разобрано на 05269833AH (flex fuel): FlexEstimate вызывается и из главного цикла, и из IC1 (Isr_GPT_IC1 -> FuelEventStart -> StartPulseCurrent -> EventFuelScaleApply -> FlexLearnFuelCount -> FlexEstimate), и обе стороны пишут состояние обучения (FlexEthanolStart, FlexLearnState, FlexEthanolPrev, FlexLearnBase; IC1 на $1851A/$18744). FlexLearnMain инициализирует их и читает обратно через 60 инструкций, а FlexSensorCheck считает раздельными чтением и записью, поэтому один проход обучения может смешать значения главного цикла и IC1. Только обучение flex fuel; перед использованием или изменением обучения flex fuel нужен отдельный разбор."
+  },
+  "FlexLearnState@FlexColdPurge": {
+   "en": "Reviewed on 05269833AH (flex fuel): FlexEstimate is reached both from the main loop and from IC1 (Isr_GPT_IC1 -> FuelEventStart -> StartPulseCurrent -> EventFuelScaleApply -> FlexLearnFuelCount -> FlexEstimate), and both sides write the learn state (FlexEthanolStart, FlexLearnState, FlexEthanolPrev, FlexLearnBase; IC1 at $1851A/$18744). FlexLearnMain initialises these and reads them back up to 60 instructions later, and FlexSensorCheck counts with separate read and write, so one learn pass can mix main-loop and IC1 values. Flex-fuel learning only; needs a dedicated review before flex learning is used or changed.",
+   "ru": "Разобрано на 05269833AH (flex fuel): FlexEstimate вызывается и из главного цикла, и из IC1 (Isr_GPT_IC1 -> FuelEventStart -> StartPulseCurrent -> EventFuelScaleApply -> FlexLearnFuelCount -> FlexEstimate), и обе стороны пишут состояние обучения (FlexEthanolStart, FlexLearnState, FlexEthanolPrev, FlexLearnBase; IC1 на $1851A/$18744). FlexLearnMain инициализирует их и читает обратно через 60 инструкций, а FlexSensorCheck считает раздельными чтением и записью, поэтому один проход обучения может смешать значения главного цикла и IC1. Только обучение flex fuel; перед использованием или изменением обучения flex fuel нужен отдельный разбор."
+  },
+  "FlexSensorRef@FlexLearnFuelCount2": {
+   "en": "Reviewed on 05269833AH (flex fuel): FlexEstimate is reached both from the main loop and from IC1 (Isr_GPT_IC1 -> FuelEventStart -> StartPulseCurrent -> EventFuelScaleApply -> FlexLearnFuelCount -> FlexEstimate), and both sides write the learn state (FlexEthanolStart, FlexLearnState, FlexEthanolPrev, FlexLearnBase; IC1 at $1851A/$18744). FlexLearnMain initialises these and reads them back up to 60 instructions later, and FlexSensorCheck counts with separate read and write, so one learn pass can mix main-loop and IC1 values. Flex-fuel learning only; needs a dedicated review before flex learning is used or changed.",
+   "ru": "Разобрано на 05269833AH (flex fuel): FlexEstimate вызывается и из главного цикла, и из IC1 (Isr_GPT_IC1 -> FuelEventStart -> StartPulseCurrent -> EventFuelScaleApply -> FlexLearnFuelCount -> FlexEstimate), и обе стороны пишут состояние обучения (FlexEthanolStart, FlexLearnState, FlexEthanolPrev, FlexLearnBase; IC1 на $1851A/$18744). FlexLearnMain инициализирует их и читает обратно через 60 инструкций, а FlexSensorCheck считает раздельными чтением и записью, поэтому один проход обучения может смешать значения главного цикла и IC1. Только обучение flex fuel; перед использованием или изменением обучения flex fuel нужен отдельный разбор."
+  },
+  "RefuelSensorTimer@FlexSensorCheck": {
+   "en": "Reviewed on 05269833AH (flex fuel): FlexEstimate is reached both from the main loop and from IC1 (Isr_GPT_IC1 -> FuelEventStart -> StartPulseCurrent -> EventFuelScaleApply -> FlexLearnFuelCount -> FlexEstimate), and both sides write the learn state (FlexEthanolStart, FlexLearnState, FlexEthanolPrev, FlexLearnBase; IC1 at $1851A/$18744). FlexLearnMain initialises these and reads them back up to 60 instructions later, and FlexSensorCheck counts with separate read and write, so one learn pass can mix main-loop and IC1 values. Flex-fuel learning only; needs a dedicated review before flex learning is used or changed.",
+   "ru": "Разобрано на 05269833AH (flex fuel): FlexEstimate вызывается и из главного цикла, и из IC1 (Isr_GPT_IC1 -> FuelEventStart -> StartPulseCurrent -> EventFuelScaleApply -> FlexLearnFuelCount -> FlexEstimate), и обе стороны пишут состояние обучения (FlexEthanolStart, FlexLearnState, FlexEthanolPrev, FlexLearnBase; IC1 на $1851A/$18744). FlexLearnMain инициализирует их и читает обратно через 60 инструкций, а FlexSensorCheck считает раздельными чтением и записью, поэтому один проход обучения может смешать значения главного цикла и IC1. Только обучение flex fuel; перед использованием или изменением обучения flex fuel нужен отдельный разбор."
+  },
+  "$01A1@FlexSensorCheck": {
+   "en": "Reviewed on 05269833AH (flex fuel): FlexEstimate is reached both from the main loop and from IC1 (Isr_GPT_IC1 -> FuelEventStart -> StartPulseCurrent -> EventFuelScaleApply -> FlexLearnFuelCount -> FlexEstimate), and both sides write the learn state (FlexEthanolStart, FlexLearnState, FlexEthanolPrev, FlexLearnBase; IC1 at $1851A/$18744). FlexLearnMain initialises these and reads them back up to 60 instructions later, and FlexSensorCheck counts with separate read and write, so one learn pass can mix main-loop and IC1 values. Flex-fuel learning only; needs a dedicated review before flex learning is used or changed.",
+   "ru": "Разобрано на 05269833AH (flex fuel): FlexEstimate вызывается и из главного цикла, и из IC1 (Isr_GPT_IC1 -> FuelEventStart -> StartPulseCurrent -> EventFuelScaleApply -> FlexLearnFuelCount -> FlexEstimate), и обе стороны пишут состояние обучения (FlexEthanolStart, FlexLearnState, FlexEthanolPrev, FlexLearnBase; IC1 на $1851A/$18744). FlexLearnMain инициализирует их и читает обратно через 60 инструкций, а FlexSensorCheck считает раздельными чтением и записью, поэтому один проход обучения может смешать значения главного цикла и IC1. Только обучение flex fuel; перед использованием или изменением обучения flex fuel нужен отдельный разбор."
+  },
+  "$01A3@FlexLearnFuelCount2": {
+   "en": "Reviewed on 05269833AH (flex fuel): FlexEstimate is reached both from the main loop and from IC1 (Isr_GPT_IC1 -> FuelEventStart -> StartPulseCurrent -> EventFuelScaleApply -> FlexLearnFuelCount -> FlexEstimate), and both sides write the learn state (FlexEthanolStart, FlexLearnState, FlexEthanolPrev, FlexLearnBase; IC1 at $1851A/$18744). FlexLearnMain initialises these and reads them back up to 60 instructions later, and FlexSensorCheck counts with separate read and write, so one learn pass can mix main-loop and IC1 values. Flex-fuel learning only; needs a dedicated review before flex learning is used or changed.",
+   "ru": "Разобрано на 05269833AH (flex fuel): FlexEstimate вызывается и из главного цикла, и из IC1 (Isr_GPT_IC1 -> FuelEventStart -> StartPulseCurrent -> EventFuelScaleApply -> FlexLearnFuelCount -> FlexEstimate), и обе стороны пишут состояние обучения (FlexEthanolStart, FlexLearnState, FlexEthanolPrev, FlexLearnBase; IC1 на $1851A/$18744). FlexLearnMain инициализирует их и читает обратно через 60 инструкций, а FlexSensorCheck считает раздельными чтением и записью, поэтому один проход обучения может смешать значения главного цикла и IC1. Только обучение flex fuel; перед использованием или изменением обучения flex fuel нужен отдельный разбор."
+  },
+  "$01A5@FlexSensorCheck": {
+   "en": "Reviewed on 05269833AH (flex fuel): FlexEstimate is reached both from the main loop and from IC1 (Isr_GPT_IC1 -> FuelEventStart -> StartPulseCurrent -> EventFuelScaleApply -> FlexLearnFuelCount -> FlexEstimate), and both sides write the learn state (FlexEthanolStart, FlexLearnState, FlexEthanolPrev, FlexLearnBase; IC1 at $1851A/$18744). FlexLearnMain initialises these and reads them back up to 60 instructions later, and FlexSensorCheck counts with separate read and write, so one learn pass can mix main-loop and IC1 values. Flex-fuel learning only; needs a dedicated review before flex learning is used or changed.",
+   "ru": "Разобрано на 05269833AH (flex fuel): FlexEstimate вызывается и из главного цикла, и из IC1 (Isr_GPT_IC1 -> FuelEventStart -> StartPulseCurrent -> EventFuelScaleApply -> FlexLearnFuelCount -> FlexEstimate), и обе стороны пишут состояние обучения (FlexEthanolStart, FlexLearnState, FlexEthanolPrev, FlexLearnBase; IC1 на $1851A/$18744). FlexLearnMain инициализирует их и читает обратно через 60 инструкций, а FlexSensorCheck считает раздельными чтением и записью, поэтому один проход обучения может смешать значения главного цикла и IC1. Только обучение flex fuel; перед использованием или изменением обучения flex fuel нужен отдельный разбор."
+  },
+  "MilFaultCount": {
+   "en": "Reviewed on 05293190AC: the OBD response path clamps the MIL fault count (LDAA, BPL, LDAA #$7F, STAA) while IC1 counts it up when a fault matures ($24650 INC): an increment in between is lost (diagnostics only).",
+   "ru": "Разобрано на 05293190AC: путь ответа OBD ограничивает счётчик неисправностей MIL (LDAA, BPL, LDAA #$7F, STAA), а IC1 увеличивает его при созревании неисправности ($24650 INC): инкремент между ними теряется (только диагностика)."
+  },
+  "MonData647@MonDataReset": {
+   "en": "Reviewed on 05293190AC: MonDataReset copies and then masks the monitor byte while IC1 clears bit 6 ($11922): an IC1 clear in between is undone (misfire monitor data, diagnostics only).",
+   "ru": "Разобрано на 05293190AC: MonDataReset копирует и затем маскирует байт монитора, а IC1 сбрасывает бит 6 ($11922): сброс в IC1 между ними отменяется (данные монитора пропусков, только диагностика)."
+  },
+  "ObdRequestId": {
+   "en": "Reviewed on 05269833AH and 05293190AC: OBD/SCI request state shared by the main-loop request handler, the PIT SCI path and the SCI interrupt (SciInterrupt $3346C/$33486, ObdRequest): diagnostic protocol only.",
+   "ru": "Разобрано на 05269833AH и 05293190AC: состояние запроса OBD/SCI, общее для обработчика запросов в главном цикле, пути SCI в PIT и прерывания SCI (SciInterrupt $3346C/$33486, ObdRequest): только диагностический протокол."
+  },
+  "ObdRequestIndex@ObdPciRequest": {
+   "en": "Reviewed on 05269833AH and 05293190AC: OBD/SCI request state shared by the main-loop request handler, the PIT SCI path and the SCI interrupt (SciInterrupt $3346C/$33486, ObdRequest): diagnostic protocol only.",
+   "ru": "Разобрано на 05269833AH и 05293190AC: состояние запроса OBD/SCI, общее для обработчика запросов в главном цикле, пути SCI в PIT и прерывания SCI (SciInterrupt $3346C/$33486, ObdRequest): только диагностический протокол."
+  },
+  "SciObdByte@ObdPciRequest": {
+   "en": "Reviewed on 05269833AH and 05293190AC: OBD/SCI request state shared by the main-loop request handler, the PIT SCI path and the SCI interrupt (SciInterrupt $3346C/$33486, ObdRequest): diagnostic protocol only.",
+   "ru": "Разобрано на 05269833AH и 05293190AC: состояние запроса OBD/SCI, общее для обработчика запросов в главном цикле, пути SCI в PIT и прерывания SCI (SciInterrupt $3346C/$33486, ObdRequest): только диагностический протокол."
+  },
+  "SciObdCount@ObdPciRequest": {
+   "en": "Reviewed on 05269833AH and 05293190AC: OBD/SCI request state shared by the main-loop request handler, the PIT SCI path and the SCI interrupt (SciInterrupt $3346C/$33486, ObdRequest): diagnostic protocol only.",
+   "ru": "Разобрано на 05269833AH и 05293190AC: состояние запроса OBD/SCI, общее для обработчика запросов в главном цикле, пути SCI в PIT и прерывания SCI (SciInterrupt $3346C/$33486, ObdRequest): только диагностический протокол."
+  },
+  "SciTimerA25@ObdPciRequest": {
+   "en": "Reviewed on 05269833AH and 05293190AC: OBD/SCI request state shared by the main-loop request handler, the PIT SCI path and the SCI interrupt (SciInterrupt $3346C/$33486, ObdRequest): diagnostic protocol only.",
+   "ru": "Разобрано на 05269833AH и 05293190AC: состояние запроса OBD/SCI, общее для обработчика запросов в главном цикле, пути SCI в PIT и прерывания SCI (SciInterrupt $3346C/$33486, ObdRequest): только диагностический протокол."
+  },
+  "CcdBusFlags@BusTxStart": {
+   "en": "Reviewed on 05269833AI: CCD/PCI bus state. The main-loop bus code updates these flags or the PCI chip interrupt enable register with separate read and write while the bus interrupts (Irq4BusHandler, BusTxByte, PciIrq2Start), the PIT (CcdTransmit, PciTimeoutRestart) and IC4/OC5 (BusTxQueue) also write them. An undone handler change can delay or repeat a bus transfer; bus communication only, not engine control.",
+   "ru": "Разобрано на 05269833AI: состояние шин CCD/PCI. Код шины в главном цикле обновляет эти флаги или регистр разрешения прерываний микросхемы PCI раздельными чтением и записью, а прерывания шины (Irq4BusHandler, BusTxByte, PciIrq2Start), PIT (CcdTransmit, PciTimeoutRestart) и IC4/OC5 (BusTxQueue) тоже их пишут. Отменённое изменение обработчика может задержать или повторить передачу по шине; только связь по шине, не управление двигателем."
+  },
+  "CcdRxFlags@BusRxAck": {
+   "en": "Reviewed on 05269833AI: CCD/PCI bus state. The main-loop bus code updates these flags or the PCI chip interrupt enable register with separate read and write while the bus interrupts (Irq4BusHandler, BusTxByte, PciIrq2Start), the PIT (CcdTransmit, PciTimeoutRestart) and IC4/OC5 (BusTxQueue) also write them. An undone handler change can delay or repeat a bus transfer; bus communication only, not engine control.",
+   "ru": "Разобрано на 05269833AI: состояние шин CCD/PCI. Код шины в главном цикле обновляет эти флаги или регистр разрешения прерываний микросхемы PCI раздельными чтением и записью, а прерывания шины (Irq4BusHandler, BusTxByte, PciIrq2Start), PIT (CcdTransmit, PciTimeoutRestart) и IC4/OC5 (BusTxQueue) тоже их пишут. Отменённое изменение обработчика может задержать или повторить передачу по шине; только связь по шине, не управление двигателем."
+  },
+  "$100C@Sub_0ADCA": {
+   "en": "Reviewed on 05269833AI: CCD/PCI bus state. The main-loop bus code updates these flags or the PCI chip interrupt enable register with separate read and write while the bus interrupts (Irq4BusHandler, BusTxByte, PciIrq2Start), the PIT (CcdTransmit, PciTimeoutRestart) and IC4/OC5 (BusTxQueue) also write them. An undone handler change can delay or repeat a bus transfer; bus communication only, not engine control.",
+   "ru": "Разобрано на 05269833AI: состояние шин CCD/PCI. Код шины в главном цикле обновляет эти флаги или регистр разрешения прерываний микросхемы PCI раздельными чтением и записью, а прерывания шины (Irq4BusHandler, BusTxByte, PciIrq2Start), PIT (CcdTransmit, PciTimeoutRestart) и IC4/OC5 (BusTxQueue) тоже их пишут. Отменённое изменение обработчика может задержать или повторить передачу по шине; только связь по шине, не управление двигателем."
+  },
+  "$100D@Sub_0ADCA": {
+   "en": "Reviewed on 05269833AI: CCD/PCI bus state. The main-loop bus code updates these flags or the PCI chip interrupt enable register with separate read and write while the bus interrupts (Irq4BusHandler, BusTxByte, PciIrq2Start), the PIT (CcdTransmit, PciTimeoutRestart) and IC4/OC5 (BusTxQueue) also write them. An undone handler change can delay or repeat a bus transfer; bus communication only, not engine control.",
+   "ru": "Разобрано на 05269833AI: состояние шин CCD/PCI. Код шины в главном цикле обновляет эти флаги или регистр разрешения прерываний микросхемы PCI раздельными чтением и записью, а прерывания шины (Irq4BusHandler, BusTxByte, PciIrq2Start), PIT (CcdTransmit, PciTimeoutRestart) и IC4/OC5 (BusTxQueue) тоже их пишут. Отменённое изменение обработчика может задержать или повторить передачу по шине; только связь по шине, не управление двигателем."
+  },
+  "$100D@HardwareCheck": {
+   "en": "Reviewed on 05269833AI: CCD/PCI bus state. The main-loop bus code updates these flags or the PCI chip interrupt enable register with separate read and write while the bus interrupts (Irq4BusHandler, BusTxByte, PciIrq2Start), the PIT (CcdTransmit, PciTimeoutRestart) and IC4/OC5 (BusTxQueue) also write them. An undone handler change can delay or repeat a bus transfer; bus communication only, not engine control.",
+   "ru": "Разобрано на 05269833AI: состояние шин CCD/PCI. Код шины в главном цикле обновляет эти флаги или регистр разрешения прерываний микросхемы PCI раздельными чтением и записью, а прерывания шины (Irq4BusHandler, BusTxByte, PciIrq2Start), PIT (CcdTransmit, PciTimeoutRestart) и IC4/OC5 (BusTxQueue) тоже их пишут. Отменённое изменение обработчика может задержать или повторить передачу по шине; только связь по шине, не управление двигателем."
+  },
+  "IoIrqEnable@HardwareCheck": {
+   "en": "Reviewed on 05269833AI: CCD/PCI bus state. The main-loop bus code updates these flags or the PCI chip interrupt enable register with separate read and write while the bus interrupts (Irq4BusHandler, BusTxByte, PciIrq2Start), the PIT (CcdTransmit, PciTimeoutRestart) and IC4/OC5 (BusTxQueue) also write them. An undone handler change can delay or repeat a bus transfer; bus communication only, not engine control.",
+   "ru": "Разобрано на 05269833AI: состояние шин CCD/PCI. Код шины в главном цикле обновляет эти флаги или регистр разрешения прерываний микросхемы PCI раздельными чтением и записью, а прерывания шины (Irq4BusHandler, BusTxByte, PciIrq2Start), PIT (CcdTransmit, PciTimeoutRestart) и IC4/OC5 (BusTxQueue) тоже их пишут. Отменённое изменение обработчика может задержать или повторить передачу по шине; только связь по шине, не управление двигателем."
+  },
+  "IoIrqEnableL@HardwareCheck": {
+   "en": "Reviewed on 05269833AI: CCD/PCI bus state. The main-loop bus code updates these flags or the PCI chip interrupt enable register with separate read and write while the bus interrupts (Irq4BusHandler, BusTxByte, PciIrq2Start), the PIT (CcdTransmit, PciTimeoutRestart) and IC4/OC5 (BusTxQueue) also write them. An undone handler change can delay or repeat a bus transfer; bus communication only, not engine control.",
+   "ru": "Разобрано на 05269833AI: состояние шин CCD/PCI. Код шины в главном цикле обновляет эти флаги или регистр разрешения прерываний микросхемы PCI раздельными чтением и записью, а прерывания шины (Irq4BusHandler, BusTxByte, PciIrq2Start), PIT (CcdTransmit, PciTimeoutRestart) и IC4/OC5 (BusTxQueue) тоже их пишут. Отменённое изменение обработчика может задержать или повторить передачу по шине; только связь по шине, не управление двигателем."
+  },
+  "IoCfg1E@HardwareCheck": {
+   "en": "Reviewed on 05269833AH: an external I/O configuration register. HardwareCheck writes it and reads it back two instructions later; the PIT MtvCheck changes its bits ($2FAF0, $2FB08). A PIT change in between makes the read-back differ from what HardwareCheck wrote, so the next check rewrites the register. I/O configuration only.",
+   "ru": "Разобрано на 05269833AH: внешний регистр конфигурации ввода-вывода. HardwareCheck записывает его и через две инструкции читает обратно; MtvCheck в PIT меняет его биты ($2FAF0, $2FB08). Изменение в PIT между ними даёт расхождение при чтении, и следующая проверка перезаписывает регистр. Только конфигурация ввода-вывода."
+  },
+  "IoCfg1FL@HardwareCheck": {
+   "en": "Reviewed on 05269833AH: an external I/O configuration register. HardwareCheck writes it and reads it back two instructions later; the PIT MtvCheck changes its bits ($2FAF0, $2FB08). A PIT change in between makes the read-back differ from what HardwareCheck wrote, so the next check rewrites the register. I/O configuration only.",
+   "ru": "Разобрано на 05269833AH: внешний регистр конфигурации ввода-вывода. HardwareCheck записывает его и через две инструкции читает обратно; MtvCheck в PIT меняет его биты ($2FAF0, $2FB08). Изменение в PIT между ними даёт расхождение при чтении, и следующая проверка перезаписывает регистр. Только конфигурация ввода-вывода."
+  },
+  "$100F@OutputDriverCheck": {
+   "en": "Same as IoIrqStatus@OutputDriverCheck (05269833AH: IC1 and IRQ2 write it): an external I/O interrupt status/control register. OutputDriverCheck writes it with LDD/ANDD/ORD/STD while IC1 and IRQ2 store it ($0FB9E, $19882, $0ED88, $0EDA2). The bit meanings are not decoded, so the effect of an undone handler write is open; it needs the I/O chip documentation or a bench test.",
+   "ru": "То же, что IoIrqStatus@OutputDriverCheck (05269833AH: его пишут IC1 и IRQ2): внешний регистр состояния/управления прерываниями ввода-вывода. OutputDriverCheck записывает его через LDD/ANDD/ORD/STD, а IC1 и IRQ2 записывают его ($0FB9E, $19882, $0ED88, $0EDA2). Значение битов не расшифровано, поэтому последствие отменённой записи обработчика открыто; нужна документация микросхемы ввода-вывода или проверка на стенде."
+  },
+  "$00DC@Sub_16752": {
+   "en": "Finding on 05032017AA (RAM overlap, not an interrupt-timing case): main-loop routines Sub_1653A/Sub_16752 use $00DC as a clamped signed value (limits $390C/$390D, initialised from $0DDB and written to EepromData at power down, $0E062). The same byte is the low byte of the 16-bit freeze-frame word at $00DB: the IC1 fault capture stores TransBusWord there when the captured code matches the one at $4B53 ($20A54 STE), the PIT clear-codes path clears it ($208D0 CLRW), and the OBD response reads it ($3273E). A capture of that code overwrites the value with the low byte of TransBusWord, which can then be saved to EEPROM. Only 05032017AA has this freeze-frame word; what the value controls is not decoded yet.",
+   "ru": "Находка на 05032017AA (перекрытие ОЗУ, не случай тайминга прерываний): подпрограммы главного цикла Sub_1653A/Sub_16752 используют $00DC как ограниченное знаковое значение (пределы $390C/$390D, начальное значение из $0DDB, при выключении записывается в EepromData, $0E062). Тот же байт — младший байт 16-битного слова стоп-кадра на $00DB: захват неисправности в IC1 записывает туда TransBusWord, если код совпадает с кодом на $4B53 ($20A54 STE), путь стирания кодов в PIT обнуляет его ($208D0 CLRW), ответ OBD читает его ($3273E). Захват этого кода заменяет значение младшим байтом TransBusWord, и оно может затем сохраниться в EEPROM. Это слово стоп-кадра есть только на 05032017AA; что регулирует значение, пока не расшифровано."
   }
  }
 }
