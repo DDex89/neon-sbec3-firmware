@@ -10,7 +10,7 @@
   <CATEGORY index="0x0" name="Idle" />
   <CATEGORY index="0x1" name="Fuel" />
   <CATEGORY index="0x2" name="Sensors" />
-  <CATEGORY index="0x3" name="A/C" />
+  <CATEGORY index="0x3" name="Transmission" />
   <CATEGORY index="0x4" name="Cooling fan" />
   <CATEGORY index="0x5" name="Startup" />
   <CATEGORY index="0x6" name="EGR" />
@@ -29,7 +29,7 @@
   <CATEGORY index="0x13" name="Diagnostics" />
   <CATEGORY index="0x14" name="Faults" />
   <CATEGORY index="0x15" name="Options" />
-  <CATEGORY index="0x16" name="Transmission" />
+  <CATEGORY index="0x16" name="A/C" />
  </XDFHEADER>
  <XDFTABLE uniqueid="0x101" flags="0x0">
   <title>IacCoolantAdder</title>
@@ -222,7 +222,7 @@
  <XDFTABLE uniqueid="0x106" flags="0x0">
   <title>TccHoldThrottleMax</title>
   <description>Torque converter lock-up (TccLockupControl), lock-up applied: throttle at or above this value against vehicle speed releases it $046B, 2D; inputs: VehicleSpeed</description>
-  <CATEGORYMEM index="0" category="23" />
+  <CATEGORYMEM index="0" category="4" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -258,7 +258,7 @@
  <XDFTABLE uniqueid="0x107" flags="0x0">
   <title>TccHoldThrottleMin</title>
   <description>As TccHoldThrottleMax: throttle below this value releases it too $0477, 2D; inputs: VehicleSpeed</description>
-  <CATEGORYMEM index="0" category="23" />
+  <CATEGORYMEM index="0" category="4" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -294,7 +294,7 @@
  <XDFTABLE uniqueid="0x108" flags="0x0">
   <title>TccApplyThrottleMax</title>
   <description>Lock-up released: throttle at or above this value against vehicle speed keeps it released $0483, 2D; inputs: VehicleSpeed</description>
-  <CATEGORYMEM index="0" category="23" />
+  <CATEGORYMEM index="0" category="4" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -330,7 +330,7 @@
  <XDFTABLE uniqueid="0x109" flags="0x0">
   <title>TccApplyThrottleMin</title>
   <description>Lock-up released: throttle below this value keeps it released; between this and TccApplyThrottleMax the lock-up is applied after the delay TccApplyDelay or TccApplyDelayLow (TccApplyTimer) $048F, 2D; inputs: VehicleSpeed</description>
-  <CATEGORYMEM index="0" category="23" />
+  <CATEGORYMEM index="0" category="4" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -14385,7 +14385,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x281" flags="0x0">
   <title>CondList36B9</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $36B9</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $36B9</description>
   <CATEGORYMEM index="0" category="20" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -14408,7 +14408,7 @@
    <MATH equation="X">
     <VAR id="X" />
    </MATH>
-   <LABEL index="0" value="VehicleSpeed test 6" />
+   <LABEL index="0" value="VehicleSpeed below" />
   </XDFAXIS>
   <XDFAXIS id="z">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x36BA" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -14422,7 +14422,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x282" flags="0x0">
   <title>CondList36F6</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $36F6</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $36F6</description>
   <CATEGORYMEM index="0" category="20" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -14445,7 +14445,7 @@
    <MATH equation="X">
     <VAR id="X" />
    </MATH>
-   <LABEL index="0" value="MonFlags09D clear" />
+   <LABEL index="0" value="ObdPriorFailSwitch clear" />
   </XDFAXIS>
   <XDFAXIS id="z">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x36F7" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -14459,7 +14459,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x283" flags="0x0">
   <title>CondList375C</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $375C</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $375C</description>
   <CATEGORYMEM index="0" category="20" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -14482,7 +14482,7 @@
    <MATH equation="X">
     <VAR id="X" />
    </MATH>
-   <LABEL index="0" value="VehicleSpeed test 6" />
+   <LABEL index="0" value="VehicleSpeed below" />
   </XDFAXIS>
   <XDFAXIS id="z">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x375D" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -14496,7 +14496,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x284" flags="0x0">
   <title>CondList3799</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $3799</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $3799</description>
   <CATEGORYMEM index="0" category="20" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -14519,7 +14519,7 @@
    <MATH equation="X">
     <VAR id="X" />
    </MATH>
-   <LABEL index="0" value="MonFlags09D clear" />
+   <LABEL index="0" value="ObdPriorFailSwitch clear" />
   </XDFAXIS>
   <XDFAXIS id="z">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x379A" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -14533,7 +14533,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x285" flags="0x0">
   <title>CondList37FF</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $37FF</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $37FF</description>
   <CATEGORYMEM index="0" category="20" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -14556,7 +14556,7 @@
    <MATH equation="X">
     <VAR id="X" />
    </MATH>
-   <LABEL index="0" value="VehicleSpeed test 6" />
+   <LABEL index="0" value="VehicleSpeed below" />
   </XDFAXIS>
   <XDFAXIS id="z">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x3800" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -14570,7 +14570,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x286" flags="0x0">
   <title>CondList383C</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $383C</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $383C</description>
   <CATEGORYMEM index="0" category="20" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -14593,7 +14593,7 @@
    <MATH equation="X">
     <VAR id="X" />
    </MATH>
-   <LABEL index="0" value="MonFlags09D clear" />
+   <LABEL index="0" value="ObdPriorFailSwitch clear" />
   </XDFAXIS>
   <XDFAXIS id="z">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x383D" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -14607,7 +14607,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x287" flags="0x0">
   <title>CondList38A2</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $38A2</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $38A2</description>
   <CATEGORYMEM index="0" category="20" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -14630,7 +14630,7 @@
    <MATH equation="X">
     <VAR id="X" />
    </MATH>
-   <LABEL index="0" value="VehicleSpeed test 6" />
+   <LABEL index="0" value="VehicleSpeed below" />
   </XDFAXIS>
   <XDFAXIS id="z">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x38A3" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -14644,7 +14644,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x288" flags="0x0">
   <title>CondList38DF</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $38DF</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $38DF</description>
   <CATEGORYMEM index="0" category="20" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -14667,7 +14667,7 @@
    <MATH equation="X">
     <VAR id="X" />
    </MATH>
-   <LABEL index="0" value="MonFlags09D clear" />
+   <LABEL index="0" value="ObdPriorFailSwitch clear" />
   </XDFAXIS>
   <XDFAXIS id="z">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x38E0" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -14681,7 +14681,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x289" flags="0x0">
   <title>CondList3B67</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $3B67</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $3B67</description>
   <CATEGORYMEM index="0" category="20" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -14719,7 +14719,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x28A" flags="0x0">
   <title>CondList3BA4</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $3BA4</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $3BA4</description>
   <CATEGORYMEM index="0" category="20" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -14746,9 +14746,9 @@
    <LABEL index="1" value="MonStatusFuelSysTooRich1 clear" />
    <LABEL index="2" value="MonStatusFuelSysTooLean2 clear" />
    <LABEL index="3" value="MonStatusFuelSysTooRich2 clear" />
-   <LABEL index="4" value="MonFlags09D clear" />
-   <LABEL index="5" value="MonFlags09E clear" />
-   <LABEL index="6" value="MonFlags09F clear" />
+   <LABEL index="4" value="ObdPriorFailSwitch clear" />
+   <LABEL index="5" value="ObdPriorFailO2 clear" />
+   <LABEL index="6" value="ObdPriorFailMisc clear" />
   </XDFAXIS>
   <XDFAXIS id="z">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x3BA5" mmedelementsizebits="8" mmedrowcount="7" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -16775,7 +16775,7 @@
  <XDFCONSTANT uniqueid="0x31F" flags="0x0">
   <title>AcBattTempMinFault</title>
   <description>A/C clutch (Options032D bit 5, FaultSet03 bit 0): battery temperature at or below this value keeps the clutch off $035F</description>
-  <CATEGORYMEM index="0" category="4" />
+  <CATEGORYMEM index="0" category="23" />
   <EMBEDDEDDATA mmedaddress="0x35F" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>deg C</units>
   <decimalpl>0</decimalpl>
@@ -17207,7 +17207,7 @@
  <XDFCONSTANT uniqueid="0x343" flags="0x0">
   <title>AcPresentCount</title>
   <description>Equipment detection (EquipmentDetect): counts (AcPresentCounter) of a valid A/C sensor or request before A/C is marked fitted (EquipmentFlags bit 7) $045F</description>
-  <CATEGORYMEM index="0" category="4" />
+  <CATEGORYMEM index="0" category="23" />
   <EMBEDDEDDATA mmedaddress="0x45F" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -17231,7 +17231,7 @@
  <XDFCONSTANT uniqueid="0x345" flags="0x0">
   <title>TccCoolantMin</title>
   <description>Torque converter lock-up (TccLockupControl): coolant at or above this value allows lock-up $0461</description>
-  <CATEGORYMEM index="0" category="23" />
+  <CATEGORYMEM index="0" category="4" />
   <EMBEDDEDDATA mmedaddress="0x461" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>deg C</units>
   <decimalpl>0</decimalpl>
@@ -17243,7 +17243,7 @@
  <XDFCONSTANT uniqueid="0x346" flags="0x0">
   <title>TccApplyDelay</title>
   <description>Lock-up: apply delay (TccApplyTimer) at or above speed TccSpeedSplit $0462</description>
-  <CATEGORYMEM index="0" category="23" />
+  <CATEGORYMEM index="0" category="4" />
   <EMBEDDEDDATA mmedaddress="0x462" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -17255,7 +17255,7 @@
  <XDFCONSTANT uniqueid="0x347" flags="0x0">
   <title>TccApplyDelayLow</title>
   <description>Lock-up: apply delay (TccApplyTimer) below speed TccSpeedSplit $0463</description>
-  <CATEGORYMEM index="0" category="23" />
+  <CATEGORYMEM index="0" category="4" />
   <EMBEDDEDDATA mmedaddress="0x463" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -17267,7 +17267,7 @@
  <XDFCONSTANT uniqueid="0x348" flags="0x0">
   <title>TccMapRiseMax</title>
   <description>Lock-up: MAP rise (from TccMapRef) at or above which the lock-up is released, below speed TccSpeedSplit $0464</description>
-  <CATEGORYMEM index="0" category="23" />
+  <CATEGORYMEM index="0" category="4" />
   <EMBEDDEDDATA mmedaddress="0x464" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>kPa</units>
   <decimalpl>1</decimalpl>
@@ -17279,7 +17279,7 @@
  <XDFCONSTANT uniqueid="0x349" flags="0x0">
   <title>TccMapRefMask</title>
   <description>Lock-up: main loop mask that sets how often the reference MAP (TccMapRef) is updated $0465</description>
-  <CATEGORYMEM index="0" category="23" />
+  <CATEGORYMEM index="0" category="4" />
   <EMBEDDEDDATA mmedaddress="0x465" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -17291,7 +17291,7 @@
  <XDFCONSTANT uniqueid="0x34A" flags="0x0">
   <title>TccSpeedSplit</title>
   <description>Lock-up: vehicle speed split (MAP-rise check below it; apply delay TccApplyDelay at or above, TccApplyDelayLow below) $0466</description>
-  <CATEGORYMEM index="0" category="23" />
+  <CATEGORYMEM index="0" category="4" />
   <EMBEDDEDDATA mmedaddress="0x466" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -17303,7 +17303,7 @@
  <XDFCONSTANT uniqueid="0x34B" flags="0x0">
   <title>TccMapDropThrottle</title>
   <description>Lock-up: throttle at or above which the MAP-drop limit TccMapDropMax applies (TccMapDropMaxLow below) $0467</description>
-  <CATEGORYMEM index="0" category="23" />
+  <CATEGORYMEM index="0" category="4" />
   <EMBEDDEDDATA mmedaddress="0x467" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -17315,7 +17315,7 @@
  <XDFCONSTANT uniqueid="0x34C" flags="0x0">
   <title>TccMapDropMax</title>
   <description>Lock-up: MAP drop (from TccMapRef) that releases the lock-up, at or above throttle TccMapDropThrottle $0468</description>
-  <CATEGORYMEM index="0" category="23" />
+  <CATEGORYMEM index="0" category="4" />
   <EMBEDDEDDATA mmedaddress="0x468" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -17327,7 +17327,7 @@
  <XDFCONSTANT uniqueid="0x34D" flags="0x0">
   <title>TccMapDropMaxLow</title>
   <description>Lock-up: MAP drop (from TccMapRef) that releases the lock-up, below throttle TccMapDropThrottle $0469</description>
-  <CATEGORYMEM index="0" category="23" />
+  <CATEGORYMEM index="0" category="4" />
   <EMBEDDEDDATA mmedaddress="0x469" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -17339,7 +17339,7 @@
  <XDFCONSTANT uniqueid="0x34E" flags="0x0">
   <title>TccBrakeTimeMin</title>
   <description>Lock-up: with the brake switch on, the lock-up stays released until BrakeOnTime (time with the brake on, steps of about 1.5 s, SwitchInputsRead) is above this value; a switch read as on for longer no longer blocks it $046A</description>
-  <CATEGORYMEM index="0" category="23" />
+  <CATEGORYMEM index="0" category="4" />
   <EMBEDDEDDATA mmedaddress="0x46A" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -18071,7 +18071,7 @@
  <XDFCONSTANT uniqueid="0x38B" flags="0x0">
   <title>AcRelayRpmLow</title>
   <description>A/C (AcCutLogic, IdleTargetControl): engine rpm (word) below which the relay bit is cleared again when the clutch is not engaged, and below which (SegmentRpm) the idle code applies the A/C idle air step; $FF00 = always below $055E</description>
-  <CATEGORYMEM index="0" category="4" />
+  <CATEGORYMEM index="0" category="23" />
   <EMBEDDEDDATA mmedaddress="0x55E" mmedelementsizebits="16" mmedtypeflags="0x00" />
   <units>rpm</units>
   <decimalpl>0</decimalpl>
@@ -18131,7 +18131,7 @@
  <XDFCONSTANT uniqueid="0x390" flags="0x0">
   <title>AcCutCoolantOn</title>
   <description>A/C cut-out (AcCutLogic): coolant at or above which the A/C is cut $0564</description>
-  <CATEGORYMEM index="0" category="4" />
+  <CATEGORYMEM index="0" category="23" />
   <EMBEDDEDDATA mmedaddress="0x564" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>deg C</units>
   <decimalpl>0</decimalpl>
@@ -18143,7 +18143,7 @@
  <XDFCONSTANT uniqueid="0x391" flags="0x0">
   <title>AcCutCoolantOff</title>
   <description>A/C cut-out: coolant below which it is allowed again $0565</description>
-  <CATEGORYMEM index="0" category="4" />
+  <CATEGORYMEM index="0" category="23" />
   <EMBEDDEDDATA mmedaddress="0x565" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>deg C</units>
   <decimalpl>0</decimalpl>
@@ -18155,7 +18155,7 @@
  <XDFCONSTANT uniqueid="0x392" flags="0x0">
   <title>AcRelayRpmHigh</title>
   <description>A/C clutch relay (AcCutLogic): engine rpm (word) at or above which ControlFlags943 bit 0 (relay on) is set without the idle step; $FF00 = never $0566</description>
-  <CATEGORYMEM index="0" category="4" />
+  <CATEGORYMEM index="0" category="23" />
   <EMBEDDEDDATA mmedaddress="0x566" mmedelementsizebits="16" mmedtypeflags="0x00" />
   <units>rpm</units>
   <decimalpl>0</decimalpl>
@@ -18167,7 +18167,7 @@
  <XDFCONSTANT uniqueid="0x393" flags="0x0">
   <title>AcCycleBattTempMin</title>
   <description>A/C clutch: battery temperature above this value for the short cycle-time check $0568</description>
-  <CATEGORYMEM index="0" category="4" />
+  <CATEGORYMEM index="0" category="23" />
   <EMBEDDEDDATA mmedaddress="0x568" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>deg C</units>
   <decimalpl>0</decimalpl>
@@ -18179,7 +18179,7 @@
  <XDFCONSTANT uniqueid="0x394" flags="0x0">
   <title>AcCycleBattTempMax</title>
   <description>A/C clutch: battery temperature below this value for the short cycle-time check $0569</description>
-  <CATEGORYMEM index="0" category="4" />
+  <CATEGORYMEM index="0" category="23" />
   <EMBEDDEDDATA mmedaddress="0x569" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>deg C</units>
   <decimalpl>0</decimalpl>
@@ -18191,7 +18191,7 @@
  <XDFCONSTANT uniqueid="0x395" flags="0x0">
   <title>AcCycleTimeMin</title>
   <description>A/C clutch: clutch state time (AcClutchTimer) needed before the clutch may change in the cycle-time check $056A</description>
-  <CATEGORYMEM index="0" category="4" />
+  <CATEGORYMEM index="0" category="23" />
   <EMBEDDEDDATA mmedaddress="0x56A" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -18203,7 +18203,7 @@
  <XDFCONSTANT uniqueid="0x396" flags="0x0">
   <title>AcPressureLowCut</title>
   <description>A/C clutch: A/C sensor below this value cuts the clutch (low pressure) $056B</description>
-  <CATEGORYMEM index="0" category="4" />
+  <CATEGORYMEM index="0" category="23" />
   <EMBEDDEDDATA mmedaddress="0x56B" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -18215,7 +18215,7 @@
  <XDFCONSTANT uniqueid="0x397" flags="0x0">
   <title>AcPressureLowRestore</title>
   <description>A/C clutch: after a cut, the sensor must rise to this value before the clutch returns $056C</description>
-  <CATEGORYMEM index="0" category="4" />
+  <CATEGORYMEM index="0" category="23" />
   <EMBEDDEDDATA mmedaddress="0x56C" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -18227,7 +18227,7 @@
  <XDFCONSTANT uniqueid="0x398" flags="0x0">
   <title>AcPressureHighCut</title>
   <description>A/C clutch (AcClutchControl): A/C sensor at or above this value cuts the clutch (high pressure); also used by the IAC A/C logic $056D</description>
-  <CATEGORYMEM index="0" category="4" />
+  <CATEGORYMEM index="0" category="23" />
   <EMBEDDEDDATA mmedaddress="0x56D" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -18239,7 +18239,7 @@
  <XDFCONSTANT uniqueid="0x399" flags="0x0">
   <title>AcPressureHighRestore</title>
   <description>A/C clutch: after a cut, the sensor must fall below this value before the clutch returns $056E</description>
-  <CATEGORYMEM index="0" category="4" />
+  <CATEGORYMEM index="0" category="23" />
   <EMBEDDEDDATA mmedaddress="0x56E" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -18251,7 +18251,7 @@
  <XDFCONSTANT uniqueid="0x39A" flags="0x0">
   <title>AcCoolantMin</title>
   <description>A/C logic: coolant below which the throttle cut-outs are reset $056F</description>
-  <CATEGORYMEM index="0" category="4" />
+  <CATEGORYMEM index="0" category="23" />
   <EMBEDDEDDATA mmedaddress="0x56F" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>deg C</units>
   <decimalpl>0</decimalpl>
@@ -18263,7 +18263,7 @@
  <XDFCONSTANT uniqueid="0x39B" flags="0x0">
   <title>AcLaunchCutThrottle</title>
   <description>A/C cut-out 2: throttle at or above this value $0570</description>
-  <CATEGORYMEM index="0" category="4" />
+  <CATEGORYMEM index="0" category="23" />
   <EMBEDDEDDATA mmedaddress="0x570" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -18275,7 +18275,7 @@
  <XDFCONSTANT uniqueid="0x39C" flags="0x0">
   <title>AcLaunchCutRpmMax</title>
   <description>A/C cut-out 2: below this engine rpm $0571</description>
-  <CATEGORYMEM index="0" category="4" />
+  <CATEGORYMEM index="0" category="23" />
   <EMBEDDEDDATA mmedaddress="0x571" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>rpm</units>
   <decimalpl>0</decimalpl>
@@ -18287,7 +18287,7 @@
  <XDFCONSTANT uniqueid="0x39D" flags="0x0">
   <title>AcLaunchCutTime</title>
   <description>A/C cut-out 2: duration (AcLaunchCutTimer); 0 = off $0572</description>
-  <CATEGORYMEM index="0" category="4" />
+  <CATEGORYMEM index="0" category="23" />
   <EMBEDDEDDATA mmedaddress="0x572" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -18299,7 +18299,7 @@
  <XDFCONSTANT uniqueid="0x39E" flags="0x0">
   <title>AcLaunchCutThrottleHyst</title>
   <description>A/C cut-out 2: throttle hysteresis while active $0573</description>
-  <CATEGORYMEM index="0" category="4" />
+  <CATEGORYMEM index="0" category="23" />
   <EMBEDDEDDATA mmedaddress="0x573" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -18311,7 +18311,7 @@
  <XDFCONSTANT uniqueid="0x39F" flags="0x0">
   <title>AcLaunchCutSpeedMax</title>
   <description>A/C cut-out 2: below this vehicle speed $0574</description>
-  <CATEGORYMEM index="0" category="4" />
+  <CATEGORYMEM index="0" category="23" />
   <EMBEDDEDDATA mmedaddress="0x574" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -18323,7 +18323,7 @@
  <XDFCONSTANT uniqueid="0x3A0" flags="0x0">
   <title>AcLaunchCutSpeedEnd</title>
   <description>A/C cut-out 2: ends at this vehicle speed $0575</description>
-  <CATEGORYMEM index="0" category="4" />
+  <CATEGORYMEM index="0" category="23" />
   <EMBEDDEDDATA mmedaddress="0x575" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -18335,7 +18335,7 @@
  <XDFCONSTANT uniqueid="0x3A1" flags="0x0">
   <title>AcWotCutThrottle</title>
   <description>A/C cut-out 1: throttle at or above this value $0576</description>
-  <CATEGORYMEM index="0" category="4" />
+  <CATEGORYMEM index="0" category="23" />
   <EMBEDDEDDATA mmedaddress="0x576" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -18347,7 +18347,7 @@
  <XDFCONSTANT uniqueid="0x3A2" flags="0x0">
   <title>AcWotCutSpeedMax</title>
   <description>A/C cut-out 1: below this vehicle speed $0577</description>
-  <CATEGORYMEM index="0" category="4" />
+  <CATEGORYMEM index="0" category="23" />
   <EMBEDDEDDATA mmedaddress="0x577" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -18359,7 +18359,7 @@
  <XDFCONSTANT uniqueid="0x3A3" flags="0x0">
   <title>AcWotCutThrottleHyst</title>
   <description>A/C cut-out 1: throttle hysteresis while active $0578</description>
-  <CATEGORYMEM index="0" category="4" />
+  <CATEGORYMEM index="0" category="23" />
   <EMBEDDEDDATA mmedaddress="0x578" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -18371,7 +18371,7 @@
  <XDFCONSTANT uniqueid="0x3A4" flags="0x0">
   <title>AcWotCutTime</title>
   <description>A/C cut-out 1: duration (AcWotCutTimer); 0 = off $0579</description>
-  <CATEGORYMEM index="0" category="4" />
+  <CATEGORYMEM index="0" category="23" />
   <EMBEDDEDDATA mmedaddress="0x579" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -20916,7 +20916,7 @@
  <XDFCONSTANT uniqueid="0x47B" flags="0x0">
   <title>AccelMapRiseOffset</title>
   <description>MAP acceleration fuel: MAP rise (MAP minus MapLast) above this offset counts $13EE</description>
-  <CATEGORYMEM index="0" category="4" />
+  <CATEGORYMEM index="0" category="23" />
   <EMBEDDEDDATA mmedaddress="0x13EE" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>kPa</units>
   <decimalpl>1</decimalpl>
@@ -20928,7 +20928,7 @@
  <XDFCONSTANT uniqueid="0x47C" flags="0x0">
   <title>AccelThrottleDeadband</title>
   <description>Throttle acceleration: rise (Throttle minus ThrottleLast) below this value is ignored $1429</description>
-  <CATEGORYMEM index="0" category="4" />
+  <CATEGORYMEM index="0" category="23" />
   <EMBEDDEDDATA mmedaddress="0x1429" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -25034,7 +25034,7 @@
  <XDFCONSTANT uniqueid="0x5D3" flags="0x0">
   <title>AcSparkSpeedMin</title>
   <description>A/C spark compensation runs above this vehicle speed (closed throttle) $21F1</description>
-  <CATEGORYMEM index="0" category="4" />
+  <CATEGORYMEM index="0" category="23" />
   <EMBEDDEDDATA mmedaddress="0x21F1" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -25046,7 +25046,7 @@
  <XDFCONSTANT uniqueid="0x5D4" flags="0x0">
   <title>AcSparkRateEnd</title>
   <description>A/C spark: the window ends when the rpm rate is above this value $21F2</description>
-  <CATEGORYMEM index="0" category="4" />
+  <CATEGORYMEM index="0" category="23" />
   <EMBEDDEDDATA mmedaddress="0x21F2" mmedelementsizebits="16" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -25058,7 +25058,7 @@
  <XDFCONSTANT uniqueid="0x5D5" flags="0x0">
   <title>AcSparkLoopMask</title>
   <description>A/C clutch spark (AcClutchSpark): main loop mask between steps $21F4</description>
-  <CATEGORYMEM index="0" category="4" />
+  <CATEGORYMEM index="0" category="23" />
   <EMBEDDEDDATA mmedaddress="0x21F4" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -25070,7 +25070,7 @@
  <XDFCONSTANT uniqueid="0x5D6" flags="0x0">
   <title>AcSparkRateChangeMin</title>
   <description>A/C spark: rpm-rate change (AcSparkRateChange) at or above which the compensation starts, A/C clutch off $21F5</description>
-  <CATEGORYMEM index="0" category="4" />
+  <CATEGORYMEM index="0" category="23" />
   <EMBEDDEDDATA mmedaddress="0x21F5" mmedelementsizebits="16" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -25082,7 +25082,7 @@
  <XDFCONSTANT uniqueid="0x5D7" flags="0x0">
   <title>AcSparkRateChangeMinAcOn</title>
   <description>As AcSparkRateChangeMin with the A/C clutch on $21F7</description>
-  <CATEGORYMEM index="0" category="4" />
+  <CATEGORYMEM index="0" category="23" />
   <EMBEDDEDDATA mmedaddress="0x21F7" mmedelementsizebits="16" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -25094,7 +25094,7 @@
  <XDFCONSTANT uniqueid="0x5D8" flags="0x0">
   <title>AcSparkHoldCount</title>
   <description>A/C spark: hold count AcSparkHoldCounter, A/C clutch off $21F9</description>
-  <CATEGORYMEM index="0" category="4" />
+  <CATEGORYMEM index="0" category="23" />
   <EMBEDDEDDATA mmedaddress="0x21F9" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -25106,7 +25106,7 @@
  <XDFCONSTANT uniqueid="0x5D9" flags="0x0">
   <title>AcSparkHoldCountAcOn</title>
   <description>As AcSparkHoldCount with the A/C clutch on $21FA</description>
-  <CATEGORYMEM index="0" category="4" />
+  <CATEGORYMEM index="0" category="23" />
   <EMBEDDEDDATA mmedaddress="0x21FA" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -25118,7 +25118,7 @@
  <XDFCONSTANT uniqueid="0x5DA" flags="0x0">
   <title>AcSparkWindowInit</title>
   <description>A/C spark window AcSparkWindow loaded when the A/C clutch releases $21FB</description>
-  <CATEGORYMEM index="0" category="4" />
+  <CATEGORYMEM index="0" category="23" />
   <EMBEDDEDDATA mmedaddress="0x21FB" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -25130,7 +25130,7 @@
  <XDFCONSTANT uniqueid="0x5DB" flags="0x0">
   <title>AcClutchSparkHold</title>
   <description>A/C clutch engage: hold time AcClutchSparkHoldTime $21FC</description>
-  <CATEGORYMEM index="0" category="4" />
+  <CATEGORYMEM index="0" category="23" />
   <EMBEDDEDDATA mmedaddress="0x21FC" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -31743,7 +31743,7 @@
  <XDFCONSTANT uniqueid="0x805" flags="0x0">
   <title>AcSensorRawHigh</title>
   <description>A/C sensor circuit check: raw value above this counts as open/high $49E7</description>
-  <CATEGORYMEM index="0" category="4" />
+  <CATEGORYMEM index="0" category="23" />
   <EMBEDDEDDATA mmedaddress="0x49E7" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -31755,7 +31755,7 @@
  <XDFCONSTANT uniqueid="0x806" flags="0x0">
   <title>AcSensorRawLow</title>
   <description>A/C sensor circuit check: raw value below this counts as shorted/low $49E8</description>
-  <CATEGORYMEM index="0" category="4" />
+  <CATEGORYMEM index="0" category="23" />
   <EMBEDDEDDATA mmedaddress="0x49E8" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -31767,7 +31767,7 @@
  <XDFCONSTANT uniqueid="0x807" flags="0x0">
   <title>AcSensorFaultValue</title>
   <description>A/C sensor value used with a sensor fault $49E9</description>
-  <CATEGORYMEM index="0" category="4" />
+  <CATEGORYMEM index="0" category="23" />
   <EMBEDDEDDATA mmedaddress="0x49E9" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>

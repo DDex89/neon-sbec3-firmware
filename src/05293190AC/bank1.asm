@@ -2864,7 +2864,7 @@ L11D82:
         BRCLR   >MisfireFlags4,Z,#$08,L11DC0
         BRCLR   >FuelModeFlags2,Z,#$80,L11DC0            ; bit 7: byte writes only; read by the event fuel, spark, misfire and purge code
 L11D9A:
-        BRSET   >MisfireFlags2,Z,#$01,L11DC0             ; bit 0: misfire monitor blocked by the condition table at $3C31 (MisfireEnableCheck)
+        BRSET   >MisfireFlags2,Z,#$01,L11DC0             ; bit 0: primary condition list failed; MisfireEnableCheck returns not enabled on this path
         BRCLR   <MonStatusMisfire,Z,#$80,L11DC0          ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 15) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
         BSET    <MisfireFlags,Z,#$04                     ; bit 2: misfire-driven event correction active (EventCorrections, LimitReasonCode)
         LDX     #$2F87
@@ -2922,7 +2922,7 @@ L11E4A:
         STAA    >EventCorrWork1,Z
         STAB    >EventCorrWork2,Z
         BCLR    >MisfireFlags4,Z,#$10
-        BRSET   >MisfireFlags2,Z,#$01,L11E70             ; bit 0: misfire monitor blocked by the condition table at $3C31 (MisfireEnableCheck)
+        BRSET   >MisfireFlags2,Z,#$01,L11E70             ; bit 0: primary condition list failed; MisfireEnableCheck returns not enabled on this path
         BRCLR   >MisfireFlags4,Z,#$08,L11E70
         TST     >EventCorrWork1,Z
         BNE     L11E70
@@ -16420,7 +16420,7 @@ SpeedDampControl:
         BRCLR   >Options0337,#$40,L1DE38                 ; bit 6: speed damping spark on (SpeedDampOn)
         BRSET   >EventSparkFlags,Z,#$08,L1DCC8           ; bit 3: pairs with bit 7 (EventCorrections, EventSparkControl, SpeedDampControl)
         BRSET   >EventSparkFlags,Z,#$04,L1DCC8           ; bit 2: pairs with bit 6 (EventCorrections, EventSparkControl, SpeedDampControl)
-        BRSET   >ObdPriorFailSwitch,Z,#$10,L1DCA4               ; bit 4: P0500 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear
+        BRSET   >ObdPriorFailSwitch,Z,#$10,L1DCA4        ; bit 4: P0500 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear
         BRCLR   >EquipmentFlags,Z,#$20,L1DC52            ; bit 5: automatic transmission: calibration bit $032E.5, or the transmission module seen on the bus
         BRSET   >BusModuleFlags,Z,#$02,L1DC52            ; bit 1: body/transmission bus message timed out (BodyBusTimeout); cleared by each received message
         BRSET   >BusFlags9CE,Z,#$01,L1DCA4

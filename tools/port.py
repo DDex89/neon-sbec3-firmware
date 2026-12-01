@@ -381,9 +381,41 @@ def carry(ref, new, base, routines):
     labels = {}
     ref_labels = load_("labels.json")
     weak = set()
+    # Call sites correct two look-alike routines the matcher paired the wrong way round: when the
+    # matched call sites of each of the two reference routines all call the other one's partner,
+    # the names are swapped back (05269833AH: Irq2Dispatch and EgrMain).
+    ref_callers = collections.defaultdict(list)
+    for c, i in ref.an.insn.items():
+        if i.mn in ("JSR", "BSR", "LBSR") and i.target() is not None:
+            ref_callers[i.target()].append(c)
+
+    def called_target(a):
+        ts = set()
+        for c in ref_callers.get(a, ()):
+            b = m.insn.get(c)
+            j = new.an.insn.get(b) if b is not None else None
+            if j is None or j.mn not in ("JSR", "BSR", "LBSR") or j.target() is None:
+                return None
+            ts.add(j.target())
+        return ts.pop() if len(ts) == 1 else None
+
+    moved = {}
+    paired_from = {b: a for a, b in m.pairs.items()}
+    for k, v in ref_labels.items():
+        a = int(k, 16)
+        t = called_target(a) if a in m.pairs else None
+        if t is None or t == m.pairs[a]:
+            continue
+        a2 = paired_from.get(t)              # only a swap: the other routine's call sites point back
+        if a2 is not None and "%05X" % a2 in ref_labels and called_target(a2) == m.pairs[a]:
+            moved[a] = t
     for k, v in ref_labels.items():          # routine starts whose bodies agree first
         a = int(k, 16)
-        if a in m.pairs:
+        if a in moved:
+            labels["%05X" % moved[a]] = v
+        elif a in m.pairs and m.pairs[a] in moved.values():
+            continue                         # that address takes the name of its call sites
+        elif a in m.pairs:
             if m.similar(a, m.pairs[a]) >= 0.6:
                 labels["%05X" % m.pairs[a]] = v
             else:
@@ -395,7 +427,7 @@ def carry(ref, new, base, routines):
             labels.setdefault("%05X" % b, v)
     for k, v in ref_labels.items():          # pairs found only through a call site come last
         a = int(k, 16)
-        if a in weak:
+        if a in weak and m.pairs[a] not in moved.values():
             labels.setdefault("%05X" % m.pairs[a], v)
     # routine notes travel with the routine
     rnames = {}

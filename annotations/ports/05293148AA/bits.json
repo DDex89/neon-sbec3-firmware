@@ -1,5 +1,13 @@
 {
  "_comment": "Carried over from 05293190AC by tools/port.py; do not edit by hand, edit the reference annotations and re-run.",
+ "ControlFlags943": {
+  "7": "speed control servo output, probably the vacuum solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off (at reset and with speed control off), cleared while the servo command is positive; not the torque converter lock-up, which is FanBusFlags bit 7 in family C",
+  "6": "speed control servo output, probably the vent solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off with speed control off, cleared while engaged (servo command zero or positive)",
+  "4": "ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it",
+  "3": "fuel pump relay on, probably (set and cleared with bit 4)",
+  "2": "output toggled by EgrOutputTest, not read",
+  "0": "A/C clutch relay on (AcCutLogic); the idle code reads it"
+ },
  "EquipmentFlags": {
   "7": "A/C fitted (EquipmentDetect)",
   "6": "speed control fitted (EquipmentDetect, EquipmentProbe)",
@@ -9,6 +17,42 @@
   "2": "power steering pressure switch fitted (EquipmentDetect, PspPresentCounter)",
   "1": "copy of Options032C bit 0 at reset",
   "0": "copy of Options0329 bit 2 (catalyst temperature sensor) at reset"
+ },
+ "FanBusFlags": {
+  "2": "flex idle learning active, reported on the bus (FlexIdleEnable, FlexColdStart)",
+  "1": "charge lamp off: no charge fault and battery not low (ChargeLampRequest)",
+  "0": "fan request on the bus (BusTempFlag, output test)",
+  "7": "torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs ($FF) and when a lock-up condition fails, cleared after the apply delay (lock-up applied); sent to the output driver (map 6 bit 0, SciSendByte), read by TccMonitor and AcClutchSpark. In 05293190AC this flag is ControlFlags943 bit 7"
+ },
+ "MonFlags09D": {
+  "7": "P0740: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.",
+  "6": "P1899: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.",
+  "5": "P0703: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.",
+  "4": "P0500: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.",
+  "3": "P1294: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.",
+  "2": "P0125: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.",
+  "1": "P0138: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.",
+  "0": "P0158: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch."
+ },
+ "MonFlags09E": {
+  "7": "Meaning unverified for family C.",
+  "6": "Meaning unverified for family C.",
+  "5": "Meaning unverified for family C.",
+  "4": "Meaning unverified for family C.",
+  "3": "P0137: prior failure latch used by the family C monitor. Paired result bit in O2MonFlags. MonitorFlagsClear clears the latch.",
+  "2": "P0157: prior failure latch used by the family C monitor. Paired result bit in O2MonFlags. MonitorFlagsClear clears the latch.",
+  "1": "P0153: prior failure latch used by the family C monitor. Paired result bit in O2MonFlags. MonitorFlagsClear clears the latch.",
+  "0": "P0133: prior failure latch used by the family C monitor. Paired result bit in O2MonFlags. MonitorFlagsClear clears the latch."
+ },
+ "O2MonFlags": {
+  "7": "Meaning unverified for family C.",
+  "6": "Meaning unverified for family C.",
+  "5": "Meaning unverified for family C.",
+  "4": "Meaning unverified for family C.",
+  "3": "P0137: per-cycle failure latch set by O2LowVoltMonitor, including on the first failure.",
+  "2": "P0157: per-cycle failure latch set by O2LowVoltMonitor, including on the first failure.",
+  "1": "P0153: per-cycle failure latch set by CatMonSwitchRatio, including on the first failure.",
+  "0": "P0133: per-cycle failure latch set by CatMonSwitchRatio, including on the first failure."
  },
  "Options0323": {
   "7": "engine/ignition variant (SparkEventCalc, StartInjectorPulse, KnockSample, GptRegisterCheck, SciSendByte)",
@@ -160,53 +204,14 @@
   "1": "brake switch, VSS and purge flow monitors variant",
   "0": "O2 activity checks variant (O2NoActivityCold, O2DownEnable)"
  },
- "MonFlags09D": {
-  "0": "P0158: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.",
-  "1": "P0138: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.",
-  "2": "P0125: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.",
-  "3": "P1294: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.",
-  "4": "P0500: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.",
-  "5": "P0703: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.",
-  "6": "P1899: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.",
-  "7": "P0740: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch."
- },
- "MonFlags09E": {
-  "0": "P0133: prior failure latch used by the family C monitor. Paired result bit in O2MonFlags. MonitorFlagsClear clears the latch.",
-  "1": "P0153: prior failure latch used by the family C monitor. Paired result bit in O2MonFlags. MonitorFlagsClear clears the latch.",
-  "2": "P0157: prior failure latch used by the family C monitor. Paired result bit in O2MonFlags. MonitorFlagsClear clears the latch.",
-  "3": "P0137: prior failure latch used by the family C monitor. Paired result bit in O2MonFlags. MonitorFlagsClear clears the latch.",
-  "4": "Meaning unverified for family C.",
-  "5": "Meaning unverified for family C.",
-  "6": "Meaning unverified for family C.",
-  "7": "Meaning unverified for family C."
- },
  "SwitchMonFlags": {
-  "0": "P0158: per-cycle failure latch set by O2HighVoltMonitor, including on the first failure.",
+  "7": "P0740: torque converter clutch monitor: fault reported (TccMonitor)",
+  "6": "P1899: park/neutral switch monitor: fault reported (PnSwitchMonitor)",
+  "5": "P0703: brake switch monitor: fault reported (BrakeSwitchMonitor)",
+  "4": "P0500: per-cycle failure latch set by VssMonitor, including on the first failure.",
+  "3": "P1294: idle rpm monitor: fault reported (IdleRpmMonitor)",
+  "2": "P0125: thermostat warm-up time exceeded: fault reported (ThermostatWarmCheck)",
   "1": "P0138: per-cycle failure latch set by O2HighVoltMonitor, including on the first failure.",
-  "4": "P0500: per-cycle failure latch set by VssMonitor, including on the first failure."
- },
- "O2MonFlags": {
-  "0": "P0133: per-cycle failure latch set by CatMonSwitchRatio, including on the first failure.",
-  "1": "P0153: per-cycle failure latch set by CatMonSwitchRatio, including on the first failure.",
-  "2": "P0157: per-cycle failure latch set by O2LowVoltMonitor, including on the first failure.",
-  "3": "P0137: per-cycle failure latch set by O2LowVoltMonitor, including on the first failure.",
-  "4": "Meaning unverified for family C.",
-  "5": "Meaning unverified for family C.",
-  "6": "Meaning unverified for family C.",
-  "7": "Meaning unverified for family C."
- },
- "FanBusFlags": {
-  "7": "torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs ($FF) and when a lock-up condition fails, cleared after the apply delay (lock-up applied); sent to the output driver (map 6 bit 0, SciSendByte), read by TccMonitor and AcClutchSpark. In 05293190AC this flag is ControlFlags943 bit 7",
-  "2": "flex idle learning active, reported on the bus (FlexIdleEnable, FlexColdStart)",
-  "1": "charge lamp off: no charge fault and battery not low (ChargeLampRequest)",
-  "0": "fan request on the bus (BusTempFlag, output test)"
- },
- "ControlFlags943": {
-  "7": "speed control servo output, probably the vacuum solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off (at reset and with speed control off), cleared while the servo command is positive; not the torque converter lock-up, which is FanBusFlags bit 7 in family C",
-  "6": "speed control servo output, probably the vent solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off with speed control off, cleared while engaged (servo command zero or positive)",
-  "4": "ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it",
-  "3": "fuel pump relay on, probably (set and cleared with bit 4)",
-  "2": "output toggled by EgrOutputTest, not read",
-  "0": "A/C clutch relay on (AcCutLogic); the idle code reads it"
+  "0": "P0158: per-cycle failure latch set by O2HighVoltMonitor, including on the first failure."
  }
 }

@@ -1399,7 +1399,7 @@ L10E4A:
         LDAA    <SriMileage,Z
         BNE     L10E92
         BRSET   >FuelModeFlags,Z,#$20,L10E92             ; bit 5: WOT mode: set by DetectWot once the WOT delay (WotFlagTimer) has passed; selects the WOT fuel constants and tables (CalcFuelPulse) and WOT spark (CalcBaseSpark); closed loop and learning stay off
-        BRSET   >FaultSet05,Z,#$08,L10E92
+        BRSET   >FaultSet05,Z,#$08,L10E92                ; bit 3: P0500
         STE     >Scratch0,Z
         LDAA    <SriMileageLow,Z
         LDX     #WarmupRunTimeFactor
@@ -1418,7 +1418,7 @@ L10EAA:
         CLRB
         EMUL
         BRSET   >SensorFaultFlags,Z,#$01,L10EFE          ; bit 0: battery temperature sensor fault (P1492 or P1493)
-        BRSET   >FaultSet09,Z,#$80,L10EFE
+        BRSET   >FaultSet09,Z,#$80,L10EFE                ; bit 7: P1478
         BRSET   >SensorFaultFlags,Z,#$80,L10EFE          ; bit 7: coolant sensor fault (P0117, P0118 or P0125 set): coolant default in use
         TST     >O2WarmDelay,Z
         BEQ     L10EFE
@@ -2584,7 +2584,7 @@ L11ADE:
         BRCLR   >MisfireFlags4,Z,#$08,L11B1C
         BRCLR   >FuelModeFlags2,Z,#$80,L11B1C            ; bit 7: byte writes only; read by the event fuel, spark, misfire and purge code
 L11AF6:
-        BRSET   >MisfireFlags2,Z,#$01,L11B1C             ; bit 0: misfire monitor blocked by the condition table at $3C31 (MisfireEnableCheck)
+        BRSET   >MisfireFlags2,Z,#$01,L11B1C             ; bit 0: primary condition list failed; MisfireEnableCheck returns not enabled on this path
         BRCLR   <MonStatusMisfire,Z,#$80,L11B1C          ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 15) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
         BSET    <MisfireFlags,Z,#$04                     ; bit 2: misfire-driven event correction active (EventCorrections, LimitReasonCode)
         LDX     #$2EC5
@@ -2642,7 +2642,7 @@ L11BA6:
         STAA    >EventCorrWork1,Z
         STAB    >EventCorrWork2,Z
         BCLR    >MisfireFlags4,Z,#$10
-        BRSET   >MisfireFlags2,Z,#$01,L11BCC             ; bit 0: misfire monitor blocked by the condition table at $3C31 (MisfireEnableCheck)
+        BRSET   >MisfireFlags2,Z,#$01,L11BCC             ; bit 0: primary condition list failed; MisfireEnableCheck returns not enabled on this path
         BRCLR   >MisfireFlags4,Z,#$08,L11BCC
         TST     >EventCorrWork1,Z
         BNE     L11BCC
@@ -3471,7 +3471,7 @@ L1240E:
         BCLR    >FuelPulseFlags,Z,#$80                   ; bit 7: injector timers loaded for the current event (FuelEventCalc), probably
         LBRA    L12630
 L12416:
-        BRCLR   >FaultSet01,Z,#$02,L12424
+        BRCLR   >FaultSet01,Z,#$02,L12424                ; bit 1: P0340
         CLR     >FuelEventCount76A,Z
         LBRA    L12538
 L12424:
@@ -5296,7 +5296,7 @@ L14996:
         BCLR    >O2ActiveFlags,Z,#$88                    ; bit 7: upstream O2 sensor 1 active: output passed O2ActiveLow (latched, cleared when closed loop restarts); bit 3: sensor of bit 7 active now: set with bit 7, cleared with it on a circuit fault (SensorFaultFlags2 bit 3), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
         BSET    <Scratch0,Z,#$C0
         CLR     $11,X
-        BRCLR   >FaultSet12,Z,#$08,L149D0
+        BRCLR   >FaultSet12,Z,#$08,L149D0                ; bit 3: P0131
         BSET    <Scratch0,Z,#$30
         PSHM    X,K
         TZX
@@ -5317,7 +5317,7 @@ L149D4:
         BCLR    >O2ActiveFlags,Z,#$44                    ; bit 6: upstream O2 sensor 2 active (as bit 7); bit 2: sensor of bit 6 active now: set with bit 6, cleared with it on a circuit fault (SensorFaultFlags2 bit 2), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
         BSET    <Scratch0,Z,#$C0
         CLR     $11,Y
-        BRCLR   >FaultSet17,Z,#$20,L14A0C
+        BRCLR   >FaultSet17,Z,#$20,L14A0C                ; bit 5: P0151
         BSET    <Scratch1,Z,#$30
         PSHM    X,K
         TZX
@@ -6881,7 +6881,7 @@ L159E2:
         LDAA    >FaultSet0B,Z
         BITA    #$30
         BNE     L15A42
-        BRSET   >FaultSet0D,Z,#$10,L15A42
+        BRSET   >FaultSet0D,Z,#$10,L15A42                ; bit 4: P0176
         LDAA    >ShortTermTrim1,Z
         CMPA    >O2CellResetTrimMax
         BGT     L15A28
@@ -7071,7 +7071,7 @@ L15C06:
         LDAA    >FaultSet0B,Z
         BITA    #$30
         LBNE    L15CB2
-        BRSET   >FaultSet0D,Z,#$10,L15CB2
+        BRSET   >FaultSet0D,Z,#$10,L15CB2                ; bit 4: P0176
         BRSET   >Options032C,#$80,L15CB2                 ; bit 7: closed loop off: ClosedLoopMain clears the O2 state and the short-term trim
         BRSET   >O2ActiveFlags,Z,#$08,L15C2C             ; bit 3: sensor of bit 7 active now: set with bit 7, cleared with it on a circuit fault (SensorFaultFlags2 bit 3), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
         BRSET   >O2ActiveFlags,Z,#$04,L15C76             ; bit 2: sensor of bit 6 active now: set with bit 6, cleared with it on a circuit fault (SensorFaultFlags2 bit 2), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
@@ -8045,11 +8045,11 @@ FlexLearnMain:
         LBCS    L1750C
 L1700E:
         BRSET   >MonEnableFlags2,Z,#$80,L1750C           ; bit 7: monitor data valid for this drive cycle (MonEnableCheck); read by many monitors
-        BRSET   >FaultSet05,Z,#$01,L17032
-        BRSET   >FaultSet06,Z,#$40,L17032
-        BRSET   >FaultSet09,Z,#$06,L17032
-        BRSET   >FaultSet12,Z,#$08,L17032
-        BRCLR   >FaultSet17,Z,#$20,L17098
+        BRSET   >FaultSet05,Z,#$01,L17032                ; bit 0: P0134
+        BRSET   >FaultSet06,Z,#$40,L17032                ; bit 6: P0132
+        BRSET   >FaultSet09,Z,#$06,L17032                ; bit 2: P0152; bit 1: P0154
+        BRSET   >FaultSet12,Z,#$08,L17032                ; bit 3: P0131
+        BRCLR   >FaultSet17,Z,#$20,L17098                ; bit 5: P0151
 L17032:
         LDAA    >FlexEthanolStart,Z
         CMPA    >FlexEthanolLimit,Z
@@ -8085,7 +8085,7 @@ L17098:
         LDAA    >FlexF42,Z
         CMPA    >FlexLearnCounter3,Z
         BEQ     L170C4
-        BRSET   >FaultSet07,Z,#$02,L170C4
+        BRSET   >FaultSet07,Z,#$02,L170C4                ; bit 1: P1696
         BRSET   >EepromFlags,Z,#$80,L170C4               ; bit 7: EEPROM write requested: EepromData to EepromAddr (callers wait while it is set)
         BSET    >EepromFlags,Z,#$80                      ; bit 7: EEPROM write requested: EepromData to EepromAddr (callers wait while it is set)
         STAA    >EepromData,Z
@@ -8095,7 +8095,7 @@ L170C4:
         LDAA    >FlexF48,Z
         CMPA    >FlexF49,Z
         BEQ     L170EA
-        BRSET   >FaultSet07,Z,#$02,L170EA
+        BRSET   >FaultSet07,Z,#$02,L170EA                ; bit 1: P1696
         BRSET   >EepromFlags,Z,#$80,L170EA               ; bit 7: EEPROM write requested: EepromData to EepromAddr (callers wait while it is set)
         BSET    >EepromFlags,Z,#$80                      ; bit 7: EEPROM write requested: EepromData to EepromAddr (callers wait while it is set)
         STAA    >EepromData,Z
@@ -8187,10 +8187,10 @@ L171E6:
         BNE     L171F6
         JSR     FlexChangeDetect
 L171F6:
-        BRSET   >FaultSet13,Z,#$80,L17226
-        BRSET   >FaultSet13,Z,#$40,L17226
-        BRSET   >FaultSet13,Z,#$20,L17226
-        BRSET   >FaultSet0D,Z,#$02,L17226
+        BRSET   >FaultSet13,Z,#$80,L17226                ; bit 7: P0460
+        BRSET   >FaultSet13,Z,#$40,L17226                ; bit 6: P0463
+        BRSET   >FaultSet13,Z,#$20,L17226                ; bit 5: P0462
+        BRSET   >FaultSet0D,Z,#$02,L17226                ; bit 1: P1695
         BRCLR   >FlexLearnFlags,Z,#$20,L1721A            ; bit 5: refuel detected: fuel level rose or was below FlexRefuelLevelMax at start (FlexLearnMain, FlexLearnInitRun)
         BRCLR   >FlexLearnFlags,Z,#$10,L1727A            ; bit 4: enough fuel used since the refuel (FlexLearnFuelSum past FlexRefuelFuelMin): new fuel reached the engine
 L1721A:
@@ -8275,7 +8275,7 @@ L17322:
         BRSET   >FlexLearnFlags2,Z,#$20,L17384
         BRCLR   >FlexLearnFlags,Z,#$08,L1737C            ; bit 3: fuel used past FlexRefuelFuelMin2 (FlexLearnMain)
         BRSET   >SensorFaultFlags,Z,#$80,L17360          ; bit 7: coolant sensor fault (P0117, P0118 or P0125 set): coolant default in use
-        BRSET   >FaultSet05,Z,#$02,L17360
+        BRSET   >FaultSet05,Z,#$02,L17360                ; bit 1: P1281
         LDAA    >CoolantTemp,Z
         CMPA    >FlexLearnCoolantMin
         BCS     L1737C
@@ -8512,11 +8512,11 @@ L1750C:
 ;---------------------------------------------------------------------------------------------------
 FlexLearnFuelCount:
         BRSET   >MonEnableFlags2,Z,#$80,L179CA           ; bit 7: monitor data valid for this drive cycle (MonEnableCheck); read by many monitors
-        BRSET   >FaultSet05,Z,#$01,L179CA
-        BRSET   >FaultSet06,Z,#$40,L179CA
-        BRSET   >FaultSet09,Z,#$06,L179CA
-        BRSET   >FaultSet12,Z,#$08,L179CA
-        BRSET   >FaultSet17,Z,#$20,L179CA
+        BRSET   >FaultSet05,Z,#$01,L179CA                ; bit 0: P0134
+        BRSET   >FaultSet06,Z,#$40,L179CA                ; bit 6: P0132
+        BRSET   >FaultSet09,Z,#$06,L179CA                ; bit 2: P0152; bit 1: P0154
+        BRSET   >FaultSet12,Z,#$08,L179CA                ; bit 3: P0131
+        BRSET   >FaultSet17,Z,#$20,L179CA                ; bit 5: P0151
         PSHM    D,E,X
         BRCLR   >FlexLearnFlags,Z,#$20,L179C8            ; bit 5: refuel detected: fuel level rose or was below FlexRefuelLevelMax at start (FlexLearnMain, FlexLearnInitRun)
         LDD     >FlexLearnFuelSum,Z
@@ -8539,11 +8539,11 @@ L179CA:
 ;---------------------------------------------------------------------------------------------------
 FlexLearnFuelCount2:
         BRSET   >MonEnableFlags2,Z,#$80,L17A1A           ; bit 7: monitor data valid for this drive cycle (MonEnableCheck); read by many monitors
-        BRSET   >FaultSet05,Z,#$01,L17A1A
-        BRSET   >FaultSet06,Z,#$40,L17A1A
-        BRSET   >FaultSet09,Z,#$06,L17A1A
-        BRSET   >FaultSet12,Z,#$08,L17A1A
-        BRSET   >FaultSet17,Z,#$20,L17A1A
+        BRSET   >FaultSet05,Z,#$01,L17A1A                ; bit 0: P0134
+        BRSET   >FaultSet06,Z,#$40,L17A1A                ; bit 6: P0132
+        BRSET   >FaultSet09,Z,#$06,L17A1A                ; bit 2: P0152; bit 1: P0154
+        BRSET   >FaultSet12,Z,#$08,L17A1A                ; bit 3: P0131
+        BRSET   >FaultSet17,Z,#$20,L17A1A                ; bit 5: P0151
         PSHM    D,X
         BRCLR   >FlexLearnFlags,Z,#$20,L17A18            ; bit 5: refuel detected: fuel level rose or was below FlexRefuelLevelMax at start (FlexLearnMain, FlexLearnInitRun)
         LDD     >FlexLearnFuelSum,Z
@@ -8699,13 +8699,13 @@ FlexColdStart:
         LDAA    >FlexEthanolStart,Z
         CMPA    >FlexColdEthanolMin
         BCS     L17BD0
-        BRSET   >FaultSet09,Z,#$80,L17BAC
+        BRSET   >FaultSet09,Z,#$80,L17BAC                ; bit 7: P1478
         LDAA    >BatteryTemp,Z
         CMPA    >FlexLearnBattTempMax
         BCC     L17BD0
 L17BAC:
         BRSET   >SensorFaultFlags,Z,#$80,L17BC2          ; bit 7: coolant sensor fault (P0117, P0118 or P0125 set): coolant default in use
-        BRSET   >FaultSet05,Z,#$02,L17BC2
+        BRSET   >FaultSet05,Z,#$02,L17BC2                ; bit 1: P1281
         LDAA    >CoolantTemp,Z
         CMPA    >FlexLearnColdCoolantMax
         BCC     L17BD0
@@ -9192,7 +9192,7 @@ FlexLevelDrive:
         BRCLR   >FlexLearnFlags,Z,#$20,L181CA            ; bit 5: refuel detected: fuel level rose or was below FlexRefuelLevelMax at start (FlexLearnMain, FlexLearnInitRun)
         BRCLR   >FlexLearnFlags,Z,#$10,L181FC            ; bit 4: enough fuel used since the refuel (FlexLearnFuelSum past FlexRefuelFuelMin): new fuel reached the engine
 L181CA:
-        BRSET   >FaultSet05,Z,#$08,L18216
+        BRSET   >FaultSet05,Z,#$08,L18216                ; bit 3: P0500
         TSTW    >FlexLevelF12,Z
         BEQ     L181FC
         TSTW    >VehicleSpeedRaw,Z
@@ -9226,7 +9226,7 @@ L18216:
         BCLR    >FlexLearnFlags9,Z,#$08
         BRA     L181DC
 L18228:
-        BRSET   >FaultSet05,Z,#$08,L18238
+        BRSET   >FaultSet05,Z,#$08,L18238                ; bit 3: P0500
         LDD     >VehicleSpeedRaw,Z
         BNE     L18240
         CLRA
@@ -9682,11 +9682,11 @@ L18834:
 ;---------------------------------------------------------------------------------------------------
 FlexMisfireCheck:
         BRSET   >MonEnableFlags2,Z,#$80,L18A5E           ; bit 7: monitor data valid for this drive cycle (MonEnableCheck); read by many monitors
-        BRSET   >FaultSet05,Z,#$01,L18A5E
-        BRSET   >FaultSet06,Z,#$40,L18A5E
-        BRSET   >FaultSet09,Z,#$06,L18A5E
-        BRSET   >FaultSet12,Z,#$08,L18A5E
-        BRSET   >FaultSet17,Z,#$20,L18A5E
+        BRSET   >FaultSet05,Z,#$01,L18A5E                ; bit 0: P0134
+        BRSET   >FaultSet06,Z,#$40,L18A5E                ; bit 6: P0132
+        BRSET   >FaultSet09,Z,#$06,L18A5E                ; bit 2: P0152; bit 1: P0154
+        BRSET   >FaultSet12,Z,#$08,L18A5E                ; bit 3: P0131
+        BRSET   >FaultSet17,Z,#$20,L18A5E                ; bit 5: P0151
         BRCLR   >O2Bank1Flags,Z,#$20,L18A5E              ; bit 5: bank 1 closed-loop state read by the flex learning and trim averaging, byte writes only
         BRSET   >O2ActiveFlags,Z,#$80,L18A5E             ; bit 7: upstream O2 sensor 1 active: output passed O2ActiveLow (latched, cleared when closed loop restarts)
         BRSET   >FlexLearnFlags,Z,#$02,L18A5E            ; bit 1: closed-loop flex trim allowed: run time past O2FlexRunTimeMin (ClosedLoopManager)
@@ -9734,17 +9734,17 @@ L188F6:
         BRSET   >MonStatusMisfire,Z,#$20,L18A5E
 L1890A:
         BRCLR   >DiagStatusFlags,Z,#$80,L18952           ; bit 7: fault with a MIL request being processed, probably (ObdFaultProcess, cleared by ClearMilRequestState)
-        BRSET   >FaultMem03,Z,#$20,L18A5E
-        BRSET   >FaultMem03,Z,#$10,L18A5E
-        BRSET   >FaultMem03,Z,#$08,L18A5E
-        BRSET   >FaultMem06,Z,#$20,L18A5E
-        BRSET   >FaultMem09,Z,#$20,L18A5E
-        BRSET   >FaultMem09,Z,#$40,L18A5E
-        BRSET   >FaultMem04,Z,#$04,L18A5E
-        BRSET   >FaultMem04,Z,#$08,L18A5E
-        BRSET   >FaultMem04,Z,#$02,L18A5E
-        BRSET   >FaultMem01,Z,#$02,L18A5E
-        BRSET   >FaultMem12,Z,#$20,L18A5E
+        BRSET   >FaultMem03,Z,#$20,L18A5E                ; bit 5: P0201
+        BRSET   >FaultMem03,Z,#$10,L18A5E                ; bit 4: P0202
+        BRSET   >FaultMem03,Z,#$08,L18A5E                ; bit 3: P0203
+        BRSET   >FaultMem06,Z,#$20,L18A5E                ; bit 5: P0204
+        BRSET   >FaultMem09,Z,#$20,L18A5E                ; bit 5: P0205
+        BRSET   >FaultMem09,Z,#$40,L18A5E                ; bit 6: P0206
+        BRSET   >FaultMem04,Z,#$04,L18A5E                ; bit 2: P0352
+        BRSET   >FaultMem04,Z,#$08,L18A5E                ; bit 3: P0351
+        BRSET   >FaultMem04,Z,#$02,L18A5E                ; bit 1: P0353
+        BRSET   >FaultMem01,Z,#$02,L18A5E                ; bit 1: P0340
+        BRSET   >FaultMem12,Z,#$20,L18A5E                ; bit 5: P1391
 L18952:
         LDD     >FlexLearnFuelSum,Z
         CPD     >FlexLearnFuelMax
@@ -9970,13 +9970,13 @@ FlexColdPurge:
         LDAA    >FlexEthanolStart,Z
         CMPA    >FlexColdEthanolMin
         BCS     L18BFC
-        BRSET   >FaultSet09,Z,#$80,L18BD4
+        BRSET   >FaultSet09,Z,#$80,L18BD4                ; bit 7: P1478
         LDAA    >BatteryTempStart,Z
         CMPA    >FlexLearnBattTempMax
         BCC     L18BFC
 L18BD4:
         BRSET   >SensorFaultFlags,Z,#$80,L18BEA          ; bit 7: coolant sensor fault (P0117, P0118 or P0125 set): coolant default in use
-        BRSET   >FaultSet05,Z,#$02,L18BEA
+        BRSET   >FaultSet05,Z,#$02,L18BEA                ; bit 1: P1281
         LDAA    >StartCoolantTemp2,Z
         CMPA    >FlexLearnColdCoolantMax
         BCC     L18BFC
@@ -10185,7 +10185,7 @@ L19066:
 ;---------------------------------------------------------------------------------------------------
 IacFaultTarget:
         BRSET   >Scratch8,Z,#$01,L19078
-        BRCLR   >FaultSet05,Z,#$08,L1908A
+        BRCLR   >FaultSet05,Z,#$08,L1908A                ; bit 3: P0500
 L19078:
         LDAA    >IacFaultPosition
         CMPA    >IacTargetMax
@@ -10542,7 +10542,7 @@ L1943C:
         CMPA    >VehicleSpeed,Z
         BLS     L1947E
         BRCLR   >EquipmentFlags,Z,#$04,L19460            ; bit 2: power steering pressure switch fitted (calibration bit $0331.3, or EquipmentDetect)
-        BRSET   >FaultSet0F,Z,#$08,L19460
+        BRSET   >FaultSet0F,Z,#$08,L19460                ; bit 3: P0551
         BRSET   >SwitchInputs2,Z,#$40,L1947E             ; bit 6: power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 2)
         BRSET   >DriveFlags,Z,#$08,L1947E                ; bit 3: follows SwitchInputs2 bit 6 (IdleTargetControl)
         BRSET   >IdleFlags,Z,#$10,L1947E                 ; bit 4: idle air target set from the coolant branch of IdleTargetControl, probably; read by IacLearn
@@ -10828,7 +10828,7 @@ L19708:
 ; Called from: IdleTargetControl (10 calls)
 ;---------------------------------------------------------------------------------------------------
 IacShiftKick:
-        BRSET   >FaultSet03,Z,#$01,L19806
+        BRSET   >FaultSet03,Z,#$01,L19806                ; bit 0: fault row $10, no P-code
         LDY     #$970A
         CMPA    #$00
         BEQ     L1972A
@@ -11067,7 +11067,7 @@ L1997A:
         BCLR    >IdleFlags3,Z,#$08                       ; bit 3: SegmentRpm below the gear-step rpm (IdleTargetControl, GearStateUpdate)
 L19986:
         BRCLR   >Options032D,#$20,L199B2                 ; bit 5: A/C clutch logic on (AcClutchLogicOn); also selects the switch-input map, the VSS constants and the speed control lamp
-        BRCLR   >FaultSet03,Z,#$01,L199B2
+        BRCLR   >FaultSet03,Z,#$01,L199B2                ; bit 0: fault row $10, no P-code
         BCLR    >IdleAcFlags,Z,#$0F                      ; bit 3: A/C state bit cleared by IdleTargetControl and AcCutLogic; bit 2: A/C idle state bit (IdleTargetControl, AcCutLogic); bit 1: A/C idle state bit (IdleTargetControl, AcCutLogic); bit 0: A/C idle state bit (IdleTargetControl, AcCutLogic)
         BCLR    >AcFlags,Z,#$20                          ; bit 5: A/C idle step active (IdleTargetControl); set at reset
         BCLR    >IdleFlags,Z,#$0C
@@ -11653,7 +11653,7 @@ L1A0F0:
         BCLR    >IdleFlags,Z,#$20                        ; bit 5: gear-engagement idle step started (IdleTargetControl)
 L1A102:
         BRCLR   >EquipmentFlags,Z,#$04,L1A140            ; bit 2: power steering pressure switch fitted (calibration bit $0331.3, or EquipmentDetect)
-        BRSET   >FaultSet0F,Z,#$08,L1A140
+        BRSET   >FaultSet0F,Z,#$08,L1A140                ; bit 3: P0551
         BRSET   >SwitchInputs2,Z,#$40,L1A120             ; bit 6: power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 2)
         BRCLR   >DriveFlags,Z,#$08,L1A140                ; bit 3: follows SwitchInputs2 bit 6 (IdleTargetControl)
         BCLR    >DriveFlags,Z,#$08                       ; bit 3: follows SwitchInputs2 bit 6 (IdleTargetControl)
@@ -11739,7 +11739,7 @@ L1A1F4:
         TBA
         STAA    <ScratchA,Z
         CLRA
-        BRSET   >FaultSet03,Z,#$01,L1A292
+        BRSET   >FaultSet03,Z,#$01,L1A292                ; bit 0: fault row $10, no P-code
         LDAA    >CoolantTemp,Z
         CMPA    >IacRollCoolantMin
         BHI     L1A210
@@ -11797,7 +11797,7 @@ L1A286:
         EMUL
 L1A292:
         STAA    <ScratchB,Z
-        BRSET   >FaultSet03,Z,#$01,L1A2B0
+        BRSET   >FaultSet03,Z,#$01,L1A2B0                ; bit 0: fault row $10, no P-code
         LDAA    >SegmentRpm,Z
         LDX     #IacRollRpmFactor2
         JSR     Lookup2D
@@ -12030,7 +12030,7 @@ L1A4DA:
 IacChargeStepCalc:
         PSHM    E,X,K
         BRSET   >SensorFaultFlags,Z,#$20,L1A596          ; bit 5: MAP sensor fault (P0106, P0107, P0108 or P1297 set): limp MAP in use
-        BRSET   >FaultSet05,Z,#$08,L1A596
+        BRSET   >FaultSet05,Z,#$08,L1A596                ; bit 3: P0500
         LDAB    >ChargeTargetVolts,Z
         SUBB    >BatteryVolts2,Z
         BCC     L1A4FE
@@ -12265,7 +12265,7 @@ L1A754:
         CMPA    >IdleMapLearnBand
         BCC     L1A7C4
         BRCLR   >EquipmentFlags,Z,#$04,L1A76C            ; bit 2: power steering pressure switch fitted (calibration bit $0331.3, or EquipmentDetect)
-        BRSET   >FaultSet0F,Z,#$08,L1A76C
+        BRSET   >FaultSet0F,Z,#$08,L1A76C                ; bit 3: P0551
         BRSET   >SwitchInputs2,Z,#$40,L1A7C4             ; bit 6: power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 2)
 L1A76C:
         BRCLR   >Options032C,#$40,L1A784                 ; bit 6: flex-fuel (ethanol) calibration: FlexEthanol and the flex learning are used
@@ -12382,11 +12382,11 @@ L1A888:
 ;---------------------------------------------------------------------------------------------------
 IdleStopRpmCheck:
         BRCLR   >Scratch8,Z,#$40,L1A94A
-        BRSET   >FaultSet05,Z,#$08,L1A94A
+        BRSET   >FaultSet05,Z,#$08,L1A94A                ; bit 3: P0500
         TST     >VehicleSpeed,Z
         LBNE    L1A94A
         BRCLR   >EquipmentFlags,Z,#$04,L1A8B0            ; bit 2: power steering pressure switch fitted (calibration bit $0331.3, or EquipmentDetect)
-        BRSET   >FaultSet0F,Z,#$08,L1A8B0
+        BRSET   >FaultSet0F,Z,#$08,L1A8B0                ; bit 3: P0551
         BRSET   >SwitchInputs2,Z,#$40,L1A94A             ; bit 6: power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 2)
 L1A8B0:
         BRCLR   >Options032C,#$40,L1A8C8                 ; bit 6: flex-fuel (ethanol) calibration: FlexEthanol and the flex learning are used
@@ -12651,7 +12651,7 @@ L1AAF4:
         ADE
 L1AB26:
         BRCLR   >EquipmentFlags,Z,#$04,L1AB40            ; bit 2: power steering pressure switch fitted (calibration bit $0331.3, or EquipmentDetect)
-        BRSET   >FaultSet0F,Z,#$08,L1AB40
+        BRSET   >FaultSet0F,Z,#$08,L1AB40                ; bit 3: P0551
         BRCLR   >SwitchInputs2,Z,#$40,L1AB40             ; bit 6: power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 2)
         LDAB    >IacPsSwitchAdder
         CLRA
@@ -12737,7 +12737,7 @@ L1ABCE:
         ADE
 L1ABD6:
         BRCLR   >EquipmentFlags,Z,#$04,L1ABF0            ; bit 2: power steering pressure switch fitted (calibration bit $0331.3, or EquipmentDetect)
-        BRSET   >FaultSet0F,Z,#$08,L1ABF0
+        BRSET   >FaultSet0F,Z,#$08,L1ABF0                ; bit 3: P0551
         BRCLR   >SwitchInputs2,Z,#$40,L1ABF0             ; bit 6: power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 2)
         LDAB    >IdleMapPsAdder
         CLRA
@@ -13017,7 +13017,7 @@ L1AEB4:
         BRCLR   >Scratch8,Z,#$20,L1AEF6
         BRSET   >IacStepFlags,Z,#$20,L1AEF6              ; bit 5: start hold of the idle air control active (IacCrankControl, IacResetHold)
         BRSET   >Scratch8,Z,#$01,L1AEF6
-        BRSET   >FaultSet05,Z,#$08,L1AEF6
+        BRSET   >FaultSet05,Z,#$08,L1AEF6                ; bit 3: P0500
         BSET    >IdleFlags6,Z,#$10                       ; bit 4: idle conditions for learning met (IdleStateFlags)
         TST     >DashpotTimerMoving,Z
         BNE     L1AEF6
@@ -13095,7 +13095,7 @@ L1AF66:
         ADE
 L1AFAC:
         BRCLR   >EquipmentFlags,Z,#$04,L1AFC6            ; bit 2: power steering pressure switch fitted (calibration bit $0331.3, or EquipmentDetect)
-        BRSET   >FaultSet0F,Z,#$08,L1AFC6
+        BRSET   >FaultSet0F,Z,#$08,L1AFC6                ; bit 3: P0551
         BRCLR   >SwitchInputs2,Z,#$40,L1AFC6             ; bit 6: power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 2)
         LDAB    >IacPsSwitchAdder
         CLRA
@@ -13216,7 +13216,7 @@ L1B104:
         STAA    >IdleRampBlockTimer,Z
 L1B11E:
         BRCLR   >EquipmentFlags,Z,#$04,L1B13E            ; bit 2: power steering pressure switch fitted (calibration bit $0331.3, or EquipmentDetect)
-        BRSET   >FaultSet0F,Z,#$08,L1B13E
+        BRSET   >FaultSet0F,Z,#$08,L1B13E                ; bit 3: P0551
         BRCLR   >SwitchInputs2,Z,#$40,L1B13E             ; bit 6: power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 2)
         LDAA    >IdleRampBlockEvent
         CMPA    >IdleRampBlockTimer,Z
@@ -13619,7 +13619,7 @@ L1B5F8:
 ;---------------------------------------------------------------------------------------------------
 PwmC18Control:
         LDAA    >IacTarget,Z
-        BRSET   >FaultSet1A,Z,#$04,L1B68A
+        BRSET   >FaultSet1A,Z,#$04,L1B68A                ; bit 2: fault row $DA, no P-code
         BRSET   >ControlFlags943,Z,#$10,L1B68A           ; bit 4: ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it
         LDAB    >PwmC18Flags,Z
         BITB    #$01
@@ -13745,7 +13745,7 @@ L1B736:
 IacChargeStep2:
         PSHM    E,X,K
         BRSET   >SensorFaultFlags,Z,#$20,L1B7C2          ; bit 5: MAP sensor fault (P0106, P0107, P0108 or P1297 set): limp MAP in use
-        BRSET   >FaultSet05,Z,#$08,L1B7C2
+        BRSET   >FaultSet05,Z,#$08,L1B7C2                ; bit 3: P0500
         BRSET   >FieldFlags,Z,#$04,L1B7C2                ; bit 2: generator field test running (FieldTestStart, SystemTestCheck)
         BRCLR   >IdleFlags,Z,#$80,L1B7C2                 ; bit 7: closed throttle while rolling at or above IdleRollSpeed (coast), or IacStepFlags bit 0 (IdleStateUpdate)
         BRSET   >IacStepFlags,Z,#$01,L1B7C2              ; bit 0: rolling idle control active, probably (IacRollingControl); IdleStateUpdate treats it as off-idle
@@ -15363,7 +15363,7 @@ SpeedDampControl:
         BRCLR   >Options0337,#$40,L1DE2C                 ; bit 6: speed damping spark on (SpeedDampOn)
         BRSET   >EventSparkFlags,Z,#$08,L1DCBC           ; bit 3: pairs with bit 7 (EventCorrections, EventSparkControl, SpeedDampControl)
         BRSET   >EventSparkFlags,Z,#$04,L1DCBC           ; bit 2: pairs with bit 6 (EventCorrections, EventSparkControl, SpeedDampControl)
-        BRSET   >ObdPriorFailSwitch,Z,#$10,L1DC98               ; bit 4: P0500 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear
+        BRSET   >ObdPriorFailSwitch,Z,#$10,L1DC98        ; bit 4: P0500 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear
         BRCLR   >EquipmentFlags,Z,#$20,L1DC46            ; bit 5: automatic transmission: calibration bit $032E.5, or the transmission module seen on the bus
         BRSET   >BusModuleFlags,Z,#$02,L1DC46            ; bit 1: body/transmission bus message timed out (BodyBusTimeout); cleared by each received message
         BRSET   >BusFlags9CE,Z,#$01,L1DC98
@@ -16191,7 +16191,7 @@ L1E4CA:
 ; Called from: EquipmentInit
 ;---------------------------------------------------------------------------------------------------
 DwellModeSelect:
-        BRSET   >FaultSet01,Z,#$02,L1E4DC
+        BRSET   >FaultSet01,Z,#$02,L1E4DC                ; bit 1: P0340
         BRSET   >Options033C,#$40,L1E4E2                 ; bit 6: dwell mode select bit (DwellModeSelect)
 L1E4DC:
         BCLR    >DwellModeFlags,Z,#$80
@@ -16277,7 +16277,7 @@ L1E57E:
 AfterStartSparkCapCalc:
         PSHM    D,X,Y
         LDAB    >SparkFlags2,Z
-        BRCLR   >FaultSet02,Z,#$C0,L1E5A6
+        BRCLR   >FaultSet02,Z,#$C0,L1E5A6                ; bit 7: P0118; bit 6: P0117
         ANDB    #$F7
         BRA     L1E612
 L1E5A6:
@@ -16642,10 +16642,10 @@ L1F024:
 ;---------------------------------------------------------------------------------------------------
 KnockLearn:
         BRCLR   >Options032F,#$06,L1F138                 ; bit 2: knock sensor variant (knock sample, retard, learn and spark code); bit 1: knock sensor variant (as bit 2)
-        BRSET   >FaultSet06,Z,#$08,L1F048
-        BRSET   >FaultSet0B,Z,#$08,L1F048
+        BRSET   >FaultSet06,Z,#$08,L1F048                ; bit 3: fault row $3B, no P-code
+        BRSET   >FaultSet0B,Z,#$08,L1F048                ; bit 3: fault row $53, no P-code
         BRCLR   >Options032F,#$01,L1F068                 ; bit 0: knock window variant (KnockWindowInit, KnockWindowUpdate)
-        BRCLR   >FaultSet09,Z,#$10,L1F068
+        BRCLR   >FaultSet09,Z,#$10,L1F068                ; bit 4: P0600
 L1F048:
         CLR     >KnockEventCount,Z
         BCLR    >SciLogFlags,Z,#$80                      ; bit 7: knock events counted, knock sample pending (cleared by KnockLearn and KnockEventDecayStep)
@@ -17100,7 +17100,7 @@ L1F460:
         CMPB    >KnockSensorCheck,Z
         BCC     L1F484
 L1F47A:
-        BRSET   >FaultSet06,Z,#$08,L1F484
+        BRSET   >FaultSet06,Z,#$08,L1F484                ; bit 3: fault row $3B, no P-code
         BSET    >HwErrorFlags,Z,#$40
 L1F484:
         BRCLR   >Options032F,#$02,L1F4AE                 ; bit 1: knock sensor variant (as bit 2)
@@ -17113,11 +17113,11 @@ L1F484:
         CMPB    >KnockSensorCheck,Z
         BCC     L1F4AE
 L1F4A4:
-        BRSET   >FaultSet0B,Z,#$08,L1F4BA
+        BRSET   >FaultSet0B,Z,#$08,L1F4BA                ; bit 3: fault row $53, no P-code
         BSET    >HwErrorFlags,Z,#$20
 L1F4AE:
-        BRSET   >FaultSet06,Z,#$08,L1F4BA
-        BRCLR   >FaultSet0B,Z,#$08,L1F4D6
+        BRSET   >FaultSet06,Z,#$08,L1F4BA                ; bit 3: fault row $3B, no P-code
+        BRCLR   >FaultSet0B,Z,#$08,L1F4D6                ; bit 3: fault row $53, no P-code
 L1F4BA:
         CLR     >KnockSampleDAC,Z
         CLR     >KnockSampleDAD,Z

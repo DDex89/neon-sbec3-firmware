@@ -8831,7 +8831,7 @@ O2Sensor1Conds1:
 ;---------------------------------------------------------------------------------------------------
 O2HeaterMonitorConds:
         dc.b    $01                                      ; entries
-        dc.b    $0A,$9A,$06,$03                          ; VehicleSpeed test 6: bit 1; bit 0
+        dc.b    $0A,$9A,$06,$03                          ; VehicleSpeed needs below $03
 
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
@@ -8878,7 +8878,7 @@ O2Sensor2Conds1:
 ;---------------------------------------------------------------------------------------------------
 O2HeaterMonitorConds3:
         dc.b    $01                                      ; entries
-        dc.b    $0A,$9A,$06,$03                          ; VehicleSpeed test 6: bit 1; bit 0
+        dc.b    $0A,$9A,$06,$03                          ; VehicleSpeed needs below $03
 
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
@@ -8925,7 +8925,7 @@ O2Sensor3Conds1:
 ;---------------------------------------------------------------------------------------------------
 O2HeaterMonitorConds5:
         dc.b    $01                                      ; entries
-        dc.b    $0A,$9A,$06,$03                          ; VehicleSpeed test 6: bit 1; bit 0
+        dc.b    $0A,$9A,$06,$03                          ; VehicleSpeed needs below $03
 
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
@@ -8972,7 +8972,7 @@ O2Sensor4Conds1:
 ;---------------------------------------------------------------------------------------------------
 O2HeaterMonitorConds7:
         dc.b    $01                                      ; entries
-        dc.b    $0A,$9A,$06,$03                          ; VehicleSpeed test 6: bit 1; bit 0
+        dc.b    $0A,$9A,$06,$03                          ; VehicleSpeed needs below $03
 
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
@@ -11024,7 +11024,7 @@ BatteryVoltsDwellFilter:
 
 ;---------------------------------------------------------------------------------------------------
 ; FaultStatusMap ($758C): 44 rows of 10 bytes
-; Fault-to-status map, 44 rows: fault table row, status byte and mask, second status byte and mask. SciDiagCommand scans all rows (FaultStatusMapRows) and sends the codes whose status bit is set. Rows 11-32 ($75FA, FaultTwoTripRows) are the two-trip tests of ObdFaultReport: the first pair is the pending byte (ObdPriorFailSwitch-09F), the second the test result the monitor sets before the call; a failure with the pending bit set reports the fault, a pass clears both
+; Fault-to-status map, 44 rows: fault table row, status byte and mask, second status byte and mask. SciDiagCommand scans all rows (FaultStatusMapRows) and sends the codes whose status bit is set. Rows 11-32 ($75FA, FaultTwoTripRows) are the two-trip tests of ObdFaultReport: the first pair is the pending byte (ObdPriorFailSwitch/ObdPriorFailO2/ObdPriorFailMisc), the second the test result the monitor sets before the call; a failure with the pending bit set reports the fault, a pass clears both
 ;---------------------------------------------------------------------------------------------------
 FaultStatusMap:
         dc.b    $46,$92,$00,$B0,$00,$10,$00,$00,$00,$00  ; P0442: MonStatusLdp & $10

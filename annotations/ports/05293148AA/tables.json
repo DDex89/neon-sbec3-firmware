@@ -1439,7 +1439,7 @@
   "2134": {
    "name": "IdleTargetRpmDrive",
    "category": "Idle",
-   "desc": "Target idle speed against coolant in gear on an automatic (DriveFlags bit 5 set, manual bit clear: Options032E bit 6 in 05293190AC, Options0324 bit 3 in family C); IdleTargetRpm otherwise",
+   "desc": "Target idle speed against coolant in gear on an automatic (DriveFlags bit 5 set, manual bit clear: Options032E bit 6 in 05293190AC, Options0324 bit 3 in family C); IdleTargetRpm otherwise; read here with another input than in 05293190AC, so the x unit is not carried",
    "x": "raw",
    "y": "rpm8",
    "auto": false
@@ -2829,12 +2829,6 @@
    "size": 1,
    "category": "Transmission"
   },
-  "042A": {
-   "name": "TccMapRefMask",
-   "desc": "Lock-up: main loop mask that sets how often the reference MAP (TccMapRef) is updated",
-   "size": 1,
-   "category": "Transmission"
-  },
   "042B": {
    "name": "TccSpeedSplit",
    "desc": "Lock-up: vehicle speed split (MAP-rise check below it; apply delay TccApplyDelay at or above, TccApplyDelayLow below)",
@@ -4170,38 +4164,6 @@
    "size": 1,
    "category": "Other"
   },
-  "161E": {
-   "name": "RevLimit",
-   "title": "Rev Limit Resume (DriveFlags.5 set)",
-   "desc": "Resumes fueling below this threshold when DriveFlags bit 5 is set. Also used by CalcLoadValue",
-   "size": 1,
-   "unit": "rpm32",
-   "category": "Fuel"
-  },
-  "161F": {
-   "name": "RevLimitActive",
-   "title": "Rev Limit Cut (DriveFlags.5 set)",
-   "desc": "Starts the RPM fuel cut above this threshold when DriveFlags bit 5 is set",
-   "size": 1,
-   "unit": "rpm32",
-   "category": "Fuel"
-  },
-  "1620": {
-   "name": "RevLimitAlt",
-   "title": "Rev Limit Resume (DriveFlags.5 clear)",
-   "desc": "Resumes fueling below this threshold when DriveFlags bit 5 is clear. Also used by CalcLoadValue",
-   "size": 1,
-   "unit": "rpm32",
-   "category": "Fuel"
-  },
-  "1621": {
-   "name": "RevLimitActiveAlt",
-   "title": "Rev Limit Cut (DriveFlags.5 clear)",
-   "desc": "Starts the RPM fuel cut above this threshold when DriveFlags bit 5 is clear",
-   "size": 1,
-   "unit": "rpm32",
-   "category": "Fuel"
-  },
   "1628": {
    "name": "IdleFlareRpmOn",
    "desc": "Idle flare flags: rpm above the idle target at or above this value sets IdleFlareFlags bit 7",
@@ -5063,12 +5025,6 @@
    "desc": "A/C clutch engage: hold time AcClutchSparkHoldTime",
    "size": 1,
    "category": "A/C"
-  },
-  "1DC2": {
-   "name": "IacAcBusDelay",
-   "desc": "A/C idle bump: delay (IacAcBusTimer) after the transmission module message $DC sets BusFlags9CE bits 6-7; only with EquipmentFlags bit 5 and Options033A bit 3. That these bits are an A/C request is not proven",
-   "category": "Idle",
-   "size": 1
   },
   "1F54": {
    "name": "KnockCylRetardMaxSteps",
@@ -7991,6 +7947,50 @@
    "desc": "Divisor of the rpm rate terms (IdleRpmRate, RpmRateTerm): rpm change × segment rpm / this value (word)",
    "category": "Sensors",
    "size": 2
+  },
+  "042A": {
+   "name": "TccMapRefMask",
+   "desc": "Lock-up: main loop mask that sets how often the reference MAP (TccMapRef) is updated",
+   "size": 1,
+   "category": "Transmission"
+  },
+  "161E": {
+   "name": "RevLimit",
+   "title": "Rev Limit Resume (DriveFlags.5 set)",
+   "desc": "Resumes fueling below this threshold when DriveFlags bit 5 is set. Also used by CalcLoadValue",
+   "size": 1,
+   "unit": "rpm32",
+   "category": "Fuel"
+  },
+  "161F": {
+   "name": "RevLimitActive",
+   "title": "Rev Limit Cut (DriveFlags.5 set)",
+   "desc": "Starts the RPM fuel cut above this threshold when DriveFlags bit 5 is set",
+   "size": 1,
+   "unit": "rpm32",
+   "category": "Fuel"
+  },
+  "1620": {
+   "name": "RevLimitAlt",
+   "title": "Rev Limit Resume (DriveFlags.5 clear)",
+   "desc": "Resumes fueling below this threshold when DriveFlags bit 5 is clear. Also used by CalcLoadValue",
+   "size": 1,
+   "unit": "rpm32",
+   "category": "Fuel"
+  },
+  "1621": {
+   "name": "RevLimitActiveAlt",
+   "title": "Rev Limit Cut (DriveFlags.5 clear)",
+   "desc": "Starts the RPM fuel cut above this threshold when DriveFlags bit 5 is clear",
+   "size": 1,
+   "unit": "rpm32",
+   "category": "Fuel"
+  },
+  "1DC2": {
+   "name": "IacAcBusDelay",
+   "desc": "A/C idle bump: delay (IacAcBusTimer) after the transmission module message $DC sets BusFlags9CE bits 6-7; only with Options032B bit 4 in family C (Options033A bit 3 in 05293190AC) and EquipmentFlags bit 5. That these bits are an A/C request is not proven",
+   "category": "Idle",
+   "size": 1
   }
  },
  "special": {

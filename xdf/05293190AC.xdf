@@ -14,7 +14,7 @@
   <CATEGORY index="0x4" name="Cooling fan" />
   <CATEGORY index="0x5" name="Not used" />
   <CATEGORY index="0x6" name="Sensors" />
-  <CATEGORY index="0x7" name="A/C" />
+  <CATEGORY index="0x7" name="Transmission" />
   <CATEGORY index="0x8" name="Startup" />
   <CATEGORY index="0x9" name="EGR" />
   <CATEGORY index="0xA" name="Spark" />
@@ -24,7 +24,7 @@
   <CATEGORY index="0xE" name="Diagnostics" />
   <CATEGORY index="0xF" name="Faults" />
   <CATEGORY index="0x10" name="Options" />
-  <CATEGORY index="0x11" name="Transmission" />
+  <CATEGORY index="0x11" name="A/C" />
  </XDFHEADER>
  <XDFTABLE uniqueid="0x101" flags="0x0">
   <title>IacCoolantAdder</title>
@@ -616,7 +616,7 @@
  <XDFTABLE uniqueid="0x111" flags="0x0">
   <title>TccHoldThrottleMax</title>
   <description>Torque converter lock-up (TccLockupControl), lock-up applied: throttle at or above this value against vehicle speed releases it $04F7, 2D; inputs: VehicleSpeed</description>
-  <CATEGORYMEM index="0" category="18" />
+  <CATEGORYMEM index="0" category="8" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -652,7 +652,7 @@
  <XDFTABLE uniqueid="0x112" flags="0x0">
   <title>TccHoldThrottleMin</title>
   <description>As TccHoldThrottleMax: throttle below this value releases it too $0503, 2D; inputs: VehicleSpeed</description>
-  <CATEGORYMEM index="0" category="18" />
+  <CATEGORYMEM index="0" category="8" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -688,7 +688,7 @@
  <XDFTABLE uniqueid="0x113" flags="0x0">
   <title>TccApplyThrottleMax</title>
   <description>Lock-up released: throttle at or above this value against vehicle speed keeps it released $050F, 2D; inputs: VehicleSpeed</description>
-  <CATEGORYMEM index="0" category="18" />
+  <CATEGORYMEM index="0" category="8" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -724,7 +724,7 @@
  <XDFTABLE uniqueid="0x114" flags="0x0">
   <title>TccApplyThrottleMin</title>
   <description>Lock-up released: throttle below this value keeps it released; between this and TccApplyThrottleMax the lock-up is applied after the delay TccApplyDelay or TccApplyDelayLow (TccApplyTimer) $051B, 2D; inputs: VehicleSpeed</description>
-  <CATEGORYMEM index="0" category="18" />
+  <CATEGORYMEM index="0" category="8" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -14939,7 +14939,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x290" flags="0x0">
   <title>CatBank1Conds1</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $33CA</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $33CA</description>
   <CATEGORYMEM index="0" category="15" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -14994,7 +14994,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x291" flags="0x0">
   <title>CatBank1Conds2</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $341B</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $341B</description>
   <CATEGORYMEM index="0" category="15" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -15034,7 +15034,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x292" flags="0x0">
   <title>CatBank1Conds3</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $3480</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $3480</description>
   <CATEGORYMEM index="0" category="15" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -15066,9 +15066,9 @@
    <LABEL index="6" value="MonStatusMisfire clear" />
    <LABEL index="7" value="MonStatusFuelSysTooLean1 clear" />
    <LABEL index="8" value="MonStatusFuelSysTooRich1 clear" />
-   <LABEL index="9" value="MonFlags09D clear" />
-   <LABEL index="10" value="MonFlags09E clear" />
-   <LABEL index="11" value="MonFlags09F clear" />
+   <LABEL index="9" value="ObdPriorFailSwitch clear" />
+   <LABEL index="10" value="ObdPriorFailO2 clear" />
+   <LABEL index="11" value="ObdPriorFailMisc clear" />
   </XDFAXIS>
   <XDFAXIS id="z">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x3481" mmedelementsizebits="8" mmedrowcount="12" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -15082,7 +15082,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x293" flags="0x0">
   <title>CatBank2Conds1</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $34BD</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $34BD</description>
   <CATEGORYMEM index="0" category="15" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -15137,7 +15137,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x294" flags="0x0">
   <title>CatBank2Conds2</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $350E</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $350E</description>
   <CATEGORYMEM index="0" category="15" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -15177,7 +15177,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x295" flags="0x0">
   <title>CatBank2Conds3</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $3573</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $3573</description>
   <CATEGORYMEM index="0" category="15" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -15209,9 +15209,9 @@
    <LABEL index="6" value="MonStatusMisfire clear" />
    <LABEL index="7" value="MonStatusFuelSysTooLean2 clear" />
    <LABEL index="8" value="MonStatusFuelSysTooRich2 clear" />
-   <LABEL index="9" value="MonFlags09D clear" />
-   <LABEL index="10" value="MonFlags09E clear" />
-   <LABEL index="11" value="MonFlags09F clear" />
+   <LABEL index="9" value="ObdPriorFailSwitch clear" />
+   <LABEL index="10" value="ObdPriorFailO2 clear" />
+   <LABEL index="11" value="ObdPriorFailMisc clear" />
   </XDFAXIS>
   <XDFAXIS id="z">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x3574" mmedelementsizebits="8" mmedrowcount="12" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -15225,7 +15225,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x296" flags="0x0">
   <title>O2Resp1Conds1</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $35B0</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $35B0</description>
   <CATEGORYMEM index="0" category="15" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -15281,7 +15281,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x297" flags="0x0">
   <title>O2Resp1Conds2</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $3615</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $3615</description>
   <CATEGORYMEM index="0" category="15" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -15318,7 +15318,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x298" flags="0x0">
   <title>O2Resp1Conds3</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $3652</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $3652</description>
   <CATEGORYMEM index="0" category="15" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -15343,9 +15343,9 @@
    </MATH>
    <LABEL index="0" value="MonStatusO2Sensor1 clear" />
    <LABEL index="1" value="MonStatusMisfire clear" />
-   <LABEL index="2" value="MonFlags09D clear" />
-   <LABEL index="3" value="MonFlags09E clear" />
-   <LABEL index="4" value="MonFlags09F clear" />
+   <LABEL index="2" value="ObdPriorFailSwitch clear" />
+   <LABEL index="3" value="ObdPriorFailO2 clear" />
+   <LABEL index="4" value="ObdPriorFailMisc clear" />
   </XDFAXIS>
   <XDFAXIS id="z">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x3653" mmedelementsizebits="8" mmedrowcount="5" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -15359,7 +15359,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x299" flags="0x0">
   <title>O2Resp2Conds1</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $367B</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $367B</description>
   <CATEGORYMEM index="0" category="15" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -15415,7 +15415,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x29A" flags="0x0">
   <title>O2Resp2Conds2</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $36E0</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $36E0</description>
   <CATEGORYMEM index="0" category="15" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -15452,7 +15452,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x29B" flags="0x0">
   <title>O2Resp2Conds3</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $371D</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $371D</description>
   <CATEGORYMEM index="0" category="15" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -15477,9 +15477,9 @@
    </MATH>
    <LABEL index="0" value="MonStatusO2Sensor2 clear" />
    <LABEL index="1" value="MonStatusMisfire clear" />
-   <LABEL index="2" value="MonFlags09D clear" />
-   <LABEL index="3" value="MonFlags09E clear" />
-   <LABEL index="4" value="MonFlags09F clear" />
+   <LABEL index="2" value="ObdPriorFailSwitch clear" />
+   <LABEL index="3" value="ObdPriorFailO2 clear" />
+   <LABEL index="4" value="ObdPriorFailMisc clear" />
   </XDFAXIS>
   <XDFAXIS id="z">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x371E" mmedelementsizebits="8" mmedrowcount="5" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -15493,7 +15493,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x29C" flags="0x0">
   <title>O2Sensor1Conds1</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $3746</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $3746</description>
   <CATEGORYMEM index="0" category="15" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -15544,7 +15544,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x29D" flags="0x0">
   <title>O2HeaterMonitorConds</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $3783</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $3783</description>
   <CATEGORYMEM index="0" category="15" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -15567,7 +15567,7 @@
    <MATH equation="X">
     <VAR id="X" />
    </MATH>
-   <LABEL index="0" value="VehicleSpeed test 6" />
+   <LABEL index="0" value="VehicleSpeed below" />
   </XDFAXIS>
   <XDFAXIS id="z">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x3784" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -15581,7 +15581,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x29E" flags="0x0">
   <title>O2HeaterMonitorConds2</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $37C0</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $37C0</description>
   <CATEGORYMEM index="0" category="15" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -15604,7 +15604,7 @@
    <MATH equation="X">
     <VAR id="X" />
    </MATH>
-   <LABEL index="0" value="MonFlags09D clear" />
+   <LABEL index="0" value="ObdPriorFailSwitch clear" />
   </XDFAXIS>
   <XDFAXIS id="z">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x37C1" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -15618,7 +15618,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x29F" flags="0x0">
   <title>O2Sensor2Conds1</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $37E9</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $37E9</description>
   <CATEGORYMEM index="0" category="15" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -15669,7 +15669,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x2A0" flags="0x0">
   <title>O2HeaterMonitorConds3</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $3826</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $3826</description>
   <CATEGORYMEM index="0" category="15" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -15692,7 +15692,7 @@
    <MATH equation="X">
     <VAR id="X" />
    </MATH>
-   <LABEL index="0" value="VehicleSpeed test 6" />
+   <LABEL index="0" value="VehicleSpeed below" />
   </XDFAXIS>
   <XDFAXIS id="z">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x3827" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -15706,7 +15706,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x2A1" flags="0x0">
   <title>O2HeaterMonitorConds4</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $3863</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $3863</description>
   <CATEGORYMEM index="0" category="15" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -15729,7 +15729,7 @@
    <MATH equation="X">
     <VAR id="X" />
    </MATH>
-   <LABEL index="0" value="MonFlags09D clear" />
+   <LABEL index="0" value="ObdPriorFailSwitch clear" />
   </XDFAXIS>
   <XDFAXIS id="z">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x3864" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -15743,7 +15743,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x2A2" flags="0x0">
   <title>O2Sensor3Conds1</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $388C</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $388C</description>
   <CATEGORYMEM index="0" category="15" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -15794,7 +15794,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x2A3" flags="0x0">
   <title>O2HeaterMonitorConds5</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $38C9</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $38C9</description>
   <CATEGORYMEM index="0" category="15" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -15817,7 +15817,7 @@
    <MATH equation="X">
     <VAR id="X" />
    </MATH>
-   <LABEL index="0" value="VehicleSpeed test 6" />
+   <LABEL index="0" value="VehicleSpeed below" />
   </XDFAXIS>
   <XDFAXIS id="z">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x38CA" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -15831,7 +15831,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x2A4" flags="0x0">
   <title>O2HeaterMonitorConds6</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $3906</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $3906</description>
   <CATEGORYMEM index="0" category="15" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -15854,7 +15854,7 @@
    <MATH equation="X">
     <VAR id="X" />
    </MATH>
-   <LABEL index="0" value="MonFlags09D clear" />
+   <LABEL index="0" value="ObdPriorFailSwitch clear" />
   </XDFAXIS>
   <XDFAXIS id="z">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x3907" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -15868,7 +15868,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x2A5" flags="0x0">
   <title>O2Sensor4Conds1</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $392F</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $392F</description>
   <CATEGORYMEM index="0" category="15" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -15919,7 +15919,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x2A6" flags="0x0">
   <title>O2HeaterMonitorConds7</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $396C</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $396C</description>
   <CATEGORYMEM index="0" category="15" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -15942,7 +15942,7 @@
    <MATH equation="X">
     <VAR id="X" />
    </MATH>
-   <LABEL index="0" value="VehicleSpeed test 6" />
+   <LABEL index="0" value="VehicleSpeed below" />
   </XDFAXIS>
   <XDFAXIS id="z">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x396D" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -15956,7 +15956,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x2A7" flags="0x0">
   <title>O2HeaterMonitorConds8</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $39A9</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $39A9</description>
   <CATEGORYMEM index="0" category="15" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -15979,7 +15979,7 @@
    <MATH equation="X">
     <VAR id="X" />
    </MATH>
-   <LABEL index="0" value="MonFlags09D clear" />
+   <LABEL index="0" value="ObdPriorFailSwitch clear" />
   </XDFAXIS>
   <XDFAXIS id="z">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x39AA" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -15993,7 +15993,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x2A8" flags="0x0">
   <title>PurgeConds1</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $39D2</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $39D2</description>
   <CATEGORYMEM index="0" category="15" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -16052,7 +16052,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x2A9" flags="0x0">
   <title>PurgeConds2</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $3A37</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $3A37</description>
   <CATEGORYMEM index="0" category="15" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -16091,7 +16091,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x2AA" flags="0x0">
   <title>PurgeConds3</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $3A9C</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $3A9C</description>
   <CATEGORYMEM index="0" category="15" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -16126,9 +16126,9 @@
    <LABEL index="9" value="MonStatusFuelSysTooLean2 clear" />
    <LABEL index="10" value="MonStatusFuelSysTooRich2 clear" />
    <LABEL index="11" value="MonStatusEgrFlow clear" />
-   <LABEL index="12" value="MonFlags09D clear" />
-   <LABEL index="13" value="MonFlags09E clear" />
-   <LABEL index="14" value="MonFlags09F clear" />
+   <LABEL index="12" value="ObdPriorFailSwitch clear" />
+   <LABEL index="13" value="ObdPriorFailO2 clear" />
+   <LABEL index="14" value="ObdPriorFailMisc clear" />
   </XDFAXIS>
   <XDFAXIS id="z">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x3A9D" mmedelementsizebits="8" mmedrowcount="15" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -16142,7 +16142,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x2AB" flags="0x0">
   <title>EgrFlowConds1</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $3AD9</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $3AD9</description>
   <CATEGORYMEM index="0" category="15" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -16199,7 +16199,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x2AC" flags="0x0">
   <title>EgrFlowConds2</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $3B3E</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $3B3E</description>
   <CATEGORYMEM index="0" category="15" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -16239,7 +16239,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x2AD" flags="0x0">
   <title>EgrFlowConds3</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $3BA3</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $3BA3</description>
   <CATEGORYMEM index="0" category="15" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -16273,9 +16273,9 @@
    <LABEL index="8" value="MonStatusFuelSysTooRich1 clear" />
    <LABEL index="9" value="MonStatusFuelSysTooLean2 clear" />
    <LABEL index="10" value="MonStatusFuelSysTooRich2 clear" />
-   <LABEL index="11" value="MonFlags09D clear" />
-   <LABEL index="12" value="MonFlags09E clear" />
-   <LABEL index="13" value="MonFlags09F clear" />
+   <LABEL index="11" value="ObdPriorFailSwitch clear" />
+   <LABEL index="12" value="ObdPriorFailO2 clear" />
+   <LABEL index="13" value="ObdPriorFailMisc clear" />
   </XDFAXIS>
   <XDFAXIS id="z">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x3BA4" mmedelementsizebits="8" mmedrowcount="14" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -16289,7 +16289,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x2AE" flags="0x0">
   <title>MisfireConds1</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $3BE0</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $3BE0</description>
   <CATEGORYMEM index="0" category="15" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -16342,7 +16342,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x2AF" flags="0x0">
   <title>MisfireEnableCheckConds</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $3C31</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $3C31</description>
   <CATEGORYMEM index="0" category="15" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -16380,7 +16380,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x2B0" flags="0x0">
   <title>MisfireEnableCheckConds2</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $3C6E</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $3C6E</description>
   <CATEGORYMEM index="0" category="15" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -16407,9 +16407,9 @@
    <LABEL index="1" value="MonStatusFuelSysTooRich1 clear" />
    <LABEL index="2" value="MonStatusFuelSysTooLean2 clear" />
    <LABEL index="3" value="MonStatusFuelSysTooRich2 clear" />
-   <LABEL index="4" value="MonFlags09D clear" />
-   <LABEL index="5" value="MonFlags09E clear" />
-   <LABEL index="6" value="MonFlags09F clear" />
+   <LABEL index="4" value="ObdPriorFailSwitch clear" />
+   <LABEL index="5" value="ObdPriorFailO2 clear" />
+   <LABEL index="6" value="ObdPriorFailMisc clear" />
   </XDFAXIS>
   <XDFAXIS id="z">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x3C6F" mmedelementsizebits="8" mmedrowcount="7" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -16423,7 +16423,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x2B1" flags="0x0">
   <title>FuelSysTooLean1Conds1</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $3C97</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $3C97</description>
   <CATEGORYMEM index="0" category="15" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -16479,7 +16479,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x2B2" flags="0x0">
   <title>FuelSysTooLean1Conds2</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $3CE8</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $3CE8</description>
   <CATEGORYMEM index="0" category="15" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -16517,7 +16517,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x2B3" flags="0x0">
   <title>FuelSysTooLean1Conds3</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $3D25</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $3D25</description>
   <CATEGORYMEM index="0" category="15" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -16542,9 +16542,9 @@
    </MATH>
    <LABEL index="0" value="MonStatusO2Resp1 clear" />
    <LABEL index="1" value="MonStatusO2Sensor1 clear" />
-   <LABEL index="2" value="MonFlags09D clear" />
-   <LABEL index="3" value="MonFlags09E clear" />
-   <LABEL index="4" value="MonFlags09F clear" />
+   <LABEL index="2" value="ObdPriorFailSwitch clear" />
+   <LABEL index="3" value="ObdPriorFailO2 clear" />
+   <LABEL index="4" value="ObdPriorFailMisc clear" />
   </XDFAXIS>
   <XDFAXIS id="z">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x3D26" mmedelementsizebits="8" mmedrowcount="5" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -16558,7 +16558,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x2B4" flags="0x0">
   <title>FuelSysTooRich1Conds1</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $3D4E</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $3D4E</description>
   <CATEGORYMEM index="0" category="15" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -16614,7 +16614,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x2B5" flags="0x0">
   <title>FuelSysTooRich1Conds2</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $3D9F</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $3D9F</description>
   <CATEGORYMEM index="0" category="15" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -16652,7 +16652,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x2B6" flags="0x0">
   <title>FuelSysTooRich1Conds3</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $3DDC</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $3DDC</description>
   <CATEGORYMEM index="0" category="15" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -16678,9 +16678,9 @@
    <LABEL index="0" value="MonStatusO2Resp1 clear" />
    <LABEL index="1" value="MonStatusO2Sensor1 clear" />
    <LABEL index="2" value="MonStatusEgrFlow clear" />
-   <LABEL index="3" value="MonFlags09D clear" />
-   <LABEL index="4" value="MonFlags09E clear" />
-   <LABEL index="5" value="MonFlags09F clear" />
+   <LABEL index="3" value="ObdPriorFailSwitch clear" />
+   <LABEL index="4" value="ObdPriorFailO2 clear" />
+   <LABEL index="5" value="ObdPriorFailMisc clear" />
   </XDFAXIS>
   <XDFAXIS id="z">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x3DDD" mmedelementsizebits="8" mmedrowcount="6" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -16694,7 +16694,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x2B7" flags="0x0">
   <title>FuelSysTooLean2Conds1</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $3E05</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $3E05</description>
   <CATEGORYMEM index="0" category="15" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -16750,7 +16750,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x2B8" flags="0x0">
   <title>FuelSysTooLean2Conds2</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $3E56</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $3E56</description>
   <CATEGORYMEM index="0" category="15" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -16788,7 +16788,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x2B9" flags="0x0">
   <title>FuelSysTooLean2Conds3</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $3E93</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $3E93</description>
   <CATEGORYMEM index="0" category="15" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -16813,9 +16813,9 @@
    </MATH>
    <LABEL index="0" value="MonStatusO2Resp2 clear" />
    <LABEL index="1" value="MonStatusO2Sensor2 clear" />
-   <LABEL index="2" value="MonFlags09D clear" />
-   <LABEL index="3" value="MonFlags09E clear" />
-   <LABEL index="4" value="MonFlags09F clear" />
+   <LABEL index="2" value="ObdPriorFailSwitch clear" />
+   <LABEL index="3" value="ObdPriorFailO2 clear" />
+   <LABEL index="4" value="ObdPriorFailMisc clear" />
   </XDFAXIS>
   <XDFAXIS id="z">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x3E94" mmedelementsizebits="8" mmedrowcount="5" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -16829,7 +16829,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x2BA" flags="0x0">
   <title>FuelSysTooRich2Conds1</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $3EBC</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $3EBC</description>
   <CATEGORYMEM index="0" category="15" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -16884,7 +16884,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x2BB" flags="0x0">
   <title>FuelSysTooRich2Conds2</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $3F0D</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $3F0D</description>
   <CATEGORYMEM index="0" category="15" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -16922,7 +16922,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x2BC" flags="0x0">
   <title>FuelSysTooRich2Conds3</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $3F4A</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $3F4A</description>
   <CATEGORYMEM index="0" category="15" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -16948,9 +16948,9 @@
    <LABEL index="0" value="MonStatusO2Resp2 clear" />
    <LABEL index="1" value="MonStatusO2Sensor2 clear" />
    <LABEL index="2" value="MonStatusEgrFlow clear" />
-   <LABEL index="3" value="MonFlags09D clear" />
-   <LABEL index="4" value="MonFlags09E clear" />
-   <LABEL index="5" value="MonFlags09F clear" />
+   <LABEL index="3" value="ObdPriorFailSwitch clear" />
+   <LABEL index="4" value="ObdPriorFailO2 clear" />
+   <LABEL index="5" value="ObdPriorFailMisc clear" />
   </XDFAXIS>
   <XDFAXIS id="z">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x3F4B" mmedelementsizebits="8" mmedrowcount="6" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -16964,7 +16964,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x2BD" flags="0x0">
   <title>LdpConds1</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $3F73</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $3F73</description>
   <CATEGORYMEM index="0" category="15" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -17017,7 +17017,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x2BE" flags="0x0">
   <title>LdpConds3</title>
-  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits must be clear, 2 = all set, 4 = value above), mask. Clearing a mask bit drops that condition. $4015</description>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $4015</description>
   <CATEGORYMEM index="0" category="15" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -17041,7 +17041,7 @@
     <VAR id="X" />
    </MATH>
    <LABEL index="0" value="MonStatusMisfire clear" />
-   <LABEL index="1" value="MonFlags09F clear" />
+   <LABEL index="1" value="ObdPriorFailMisc clear" />
   </XDFAXIS>
   <XDFAXIS id="z">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x4016" mmedelementsizebits="8" mmedrowcount="2" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -19166,7 +19166,7 @@
  <XDFCONSTANT uniqueid="0x358" flags="0x0">
   <title>AcBattTempMinFault</title>
   <description>A/C clutch (Options032D bit 5, FaultSet03 bit 0): battery temperature at or below this value keeps the clutch off $035F</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x35F" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>deg C</units>
   <decimalpl>0</decimalpl>
@@ -20006,7 +20006,7 @@
  <XDFCONSTANT uniqueid="0x39E" flags="0x0">
   <title>AcPresentCount</title>
   <description>Equipment detection (EquipmentDetect): counts (AcPresentCounter) of a valid A/C sensor or request before A/C is marked fitted (EquipmentFlags bit 7) $04EB</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x4EB" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -20030,7 +20030,7 @@
  <XDFCONSTANT uniqueid="0x3A0" flags="0x0">
   <title>TccCoolantMin</title>
   <description>Torque converter lock-up (TccLockupControl): coolant at or above this value allows lock-up $04ED</description>
-  <CATEGORYMEM index="0" category="18" />
+  <CATEGORYMEM index="0" category="8" />
   <EMBEDDEDDATA mmedaddress="0x4ED" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>deg C</units>
   <decimalpl>0</decimalpl>
@@ -20042,7 +20042,7 @@
  <XDFCONSTANT uniqueid="0x3A1" flags="0x0">
   <title>TccApplyDelay</title>
   <description>Lock-up: apply delay (TccApplyTimer) at or above speed TccSpeedSplit $04EE</description>
-  <CATEGORYMEM index="0" category="18" />
+  <CATEGORYMEM index="0" category="8" />
   <EMBEDDEDDATA mmedaddress="0x4EE" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -20054,7 +20054,7 @@
  <XDFCONSTANT uniqueid="0x3A2" flags="0x0">
   <title>TccApplyDelayLow</title>
   <description>Lock-up: apply delay (TccApplyTimer) below speed TccSpeedSplit $04EF</description>
-  <CATEGORYMEM index="0" category="18" />
+  <CATEGORYMEM index="0" category="8" />
   <EMBEDDEDDATA mmedaddress="0x4EF" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -20066,7 +20066,7 @@
  <XDFCONSTANT uniqueid="0x3A3" flags="0x0">
   <title>TccMapRiseMax</title>
   <description>Lock-up: MAP rise (from TccMapRef) at or above which the lock-up is released, below speed TccSpeedSplit $04F0</description>
-  <CATEGORYMEM index="0" category="18" />
+  <CATEGORYMEM index="0" category="8" />
   <EMBEDDEDDATA mmedaddress="0x4F0" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>kPa</units>
   <decimalpl>1</decimalpl>
@@ -20078,7 +20078,7 @@
  <XDFCONSTANT uniqueid="0x3A4" flags="0x0">
   <title>TccMapRefMask</title>
   <description>Lock-up: main loop mask that sets how often the reference MAP (TccMapRef) is updated $04F1</description>
-  <CATEGORYMEM index="0" category="18" />
+  <CATEGORYMEM index="0" category="8" />
   <EMBEDDEDDATA mmedaddress="0x4F1" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -20090,7 +20090,7 @@
  <XDFCONSTANT uniqueid="0x3A5" flags="0x0">
   <title>TccSpeedSplit</title>
   <description>Lock-up: vehicle speed split (MAP-rise check below it; apply delay TccApplyDelay at or above, TccApplyDelayLow below) $04F2</description>
-  <CATEGORYMEM index="0" category="18" />
+  <CATEGORYMEM index="0" category="8" />
   <EMBEDDEDDATA mmedaddress="0x4F2" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -20102,7 +20102,7 @@
  <XDFCONSTANT uniqueid="0x3A6" flags="0x0">
   <title>TccMapDropThrottle</title>
   <description>Lock-up: throttle at or above which the MAP-drop limit TccMapDropMax applies (TccMapDropMaxLow below) $04F3</description>
-  <CATEGORYMEM index="0" category="18" />
+  <CATEGORYMEM index="0" category="8" />
   <EMBEDDEDDATA mmedaddress="0x4F3" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -20114,7 +20114,7 @@
  <XDFCONSTANT uniqueid="0x3A7" flags="0x0">
   <title>TccMapDropMax</title>
   <description>Lock-up: MAP drop (from TccMapRef) that releases the lock-up, at or above throttle TccMapDropThrottle $04F4</description>
-  <CATEGORYMEM index="0" category="18" />
+  <CATEGORYMEM index="0" category="8" />
   <EMBEDDEDDATA mmedaddress="0x4F4" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -20126,7 +20126,7 @@
  <XDFCONSTANT uniqueid="0x3A8" flags="0x0">
   <title>TccMapDropMaxLow</title>
   <description>Lock-up: MAP drop (from TccMapRef) that releases the lock-up, below throttle TccMapDropThrottle $04F5</description>
-  <CATEGORYMEM index="0" category="18" />
+  <CATEGORYMEM index="0" category="8" />
   <EMBEDDEDDATA mmedaddress="0x4F5" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -20138,7 +20138,7 @@
  <XDFCONSTANT uniqueid="0x3A9" flags="0x0">
   <title>TccBrakeTimeMin</title>
   <description>Lock-up: with the brake switch on, the lock-up stays released until BrakeOnTime (time with the brake on, steps of about 1.5 s, SwitchInputsRead) is above this value; a switch read as on for longer no longer blocks it $04F6</description>
-  <CATEGORYMEM index="0" category="18" />
+  <CATEGORYMEM index="0" category="8" />
   <EMBEDDEDDATA mmedaddress="0x4F6" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -20882,7 +20882,7 @@
  <XDFCONSTANT uniqueid="0x3E7" flags="0x0">
   <title>AcRelayRpmLow</title>
   <description>A/C (AcCutLogic, IdleTargetControl): engine rpm (word) below which the relay bit is cleared again when the clutch is not engaged, and below which (SegmentRpm) the idle code applies the A/C idle air step; $FF00 = always below $05EA</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x5EA" mmedelementsizebits="16" mmedtypeflags="0x00" />
   <units>rpm</units>
   <decimalpl>0</decimalpl>
@@ -20942,7 +20942,7 @@
  <XDFCONSTANT uniqueid="0x3EC" flags="0x0">
   <title>AcCutCoolantOn</title>
   <description>A/C cut-out (AcCutLogic): coolant at or above which the A/C is cut $05F0</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x5F0" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>deg C</units>
   <decimalpl>0</decimalpl>
@@ -20954,7 +20954,7 @@
  <XDFCONSTANT uniqueid="0x3ED" flags="0x0">
   <title>AcCutCoolantOff</title>
   <description>A/C cut-out: coolant below which it is allowed again $05F1</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x5F1" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>deg C</units>
   <decimalpl>0</decimalpl>
@@ -20966,7 +20966,7 @@
  <XDFCONSTANT uniqueid="0x3EE" flags="0x0">
   <title>AcRelayRpmHigh</title>
   <description>A/C clutch relay (AcCutLogic): engine rpm (word) at or above which ControlFlags943 bit 0 (relay on) is set without the idle step; $FF00 = never $05F2</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x5F2" mmedelementsizebits="16" mmedtypeflags="0x00" />
   <units>rpm</units>
   <decimalpl>0</decimalpl>
@@ -20978,7 +20978,7 @@
  <XDFCONSTANT uniqueid="0x3EF" flags="0x0">
   <title>AcCycleBattTempMin</title>
   <description>A/C clutch: battery temperature above this value for the short cycle-time check $05F4</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x5F4" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>deg C</units>
   <decimalpl>0</decimalpl>
@@ -20990,7 +20990,7 @@
  <XDFCONSTANT uniqueid="0x3F0" flags="0x0">
   <title>AcCycleBattTempMax</title>
   <description>A/C clutch: battery temperature below this value for the short cycle-time check $05F5</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x5F5" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>deg C</units>
   <decimalpl>0</decimalpl>
@@ -21002,7 +21002,7 @@
  <XDFCONSTANT uniqueid="0x3F1" flags="0x0">
   <title>AcCycleTimeMin</title>
   <description>A/C clutch: clutch state time (AcClutchTimer) needed before the clutch may change in the cycle-time check $05F6</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x5F6" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -21014,7 +21014,7 @@
  <XDFCONSTANT uniqueid="0x3F2" flags="0x0">
   <title>AcPressureLowCut</title>
   <description>A/C clutch: A/C sensor below this value cuts the clutch (low pressure) $05F7</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x5F7" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -21026,7 +21026,7 @@
  <XDFCONSTANT uniqueid="0x3F3" flags="0x0">
   <title>AcPressureLowRestore</title>
   <description>A/C clutch: after a cut, the sensor must rise to this value before the clutch returns $05F8</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x5F8" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -21038,7 +21038,7 @@
  <XDFCONSTANT uniqueid="0x3F4" flags="0x0">
   <title>AcPressureHighCut</title>
   <description>A/C clutch (AcClutchControl): A/C sensor at or above this value cuts the clutch (high pressure); also used by the IAC A/C logic $05F9</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x5F9" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -21050,7 +21050,7 @@
  <XDFCONSTANT uniqueid="0x3F5" flags="0x0">
   <title>AcPressureHighRestore</title>
   <description>A/C clutch: after a cut, the sensor must fall below this value before the clutch returns $05FA</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x5FA" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -21062,7 +21062,7 @@
  <XDFCONSTANT uniqueid="0x3F6" flags="0x0">
   <title>AcCoolantMin</title>
   <description>A/C logic: coolant below which the throttle cut-outs are reset $05FB</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x5FB" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>deg C</units>
   <decimalpl>0</decimalpl>
@@ -21074,7 +21074,7 @@
  <XDFCONSTANT uniqueid="0x3F7" flags="0x0">
   <title>AcLaunchCutThrottle</title>
   <description>A/C cut-out 2: throttle at or above this value $05FC</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x5FC" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -21086,7 +21086,7 @@
  <XDFCONSTANT uniqueid="0x3F8" flags="0x0">
   <title>AcLaunchCutRpmMax</title>
   <description>A/C cut-out 2: below this engine rpm $05FD</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x5FD" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>rpm</units>
   <decimalpl>0</decimalpl>
@@ -21098,7 +21098,7 @@
  <XDFCONSTANT uniqueid="0x3F9" flags="0x0">
   <title>AcLaunchCutTime</title>
   <description>A/C cut-out 2: duration (AcLaunchCutTimer); 0 = off $05FE</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x5FE" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -21110,7 +21110,7 @@
  <XDFCONSTANT uniqueid="0x3FA" flags="0x0">
   <title>AcLaunchCutThrottleHyst</title>
   <description>A/C cut-out 2: throttle hysteresis while active $05FF</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x5FF" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -21122,7 +21122,7 @@
  <XDFCONSTANT uniqueid="0x3FB" flags="0x0">
   <title>AcLaunchCutSpeedMax</title>
   <description>A/C cut-out 2: below this vehicle speed $0600</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x600" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -21134,7 +21134,7 @@
  <XDFCONSTANT uniqueid="0x3FC" flags="0x0">
   <title>AcLaunchCutSpeedEnd</title>
   <description>A/C cut-out 2: ends at this vehicle speed $0601</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x601" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -21146,7 +21146,7 @@
  <XDFCONSTANT uniqueid="0x3FD" flags="0x0">
   <title>AcWotCutThrottle</title>
   <description>A/C cut-out 1: throttle at or above this value $0602</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x602" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -21158,7 +21158,7 @@
  <XDFCONSTANT uniqueid="0x3FE" flags="0x0">
   <title>AcWotCutSpeedMax</title>
   <description>A/C cut-out 1: below this vehicle speed $0603</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x603" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -21170,7 +21170,7 @@
  <XDFCONSTANT uniqueid="0x3FF" flags="0x0">
   <title>AcWotCutThrottleHyst</title>
   <description>A/C cut-out 1: throttle hysteresis while active $0604</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x604" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -21182,7 +21182,7 @@
  <XDFCONSTANT uniqueid="0x400" flags="0x0">
   <title>AcWotCutTime</title>
   <description>A/C cut-out 1: duration (AcWotCutTimer); 0 = off $0605</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x605" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -23847,7 +23847,7 @@
  <XDFCONSTANT uniqueid="0x4E1" flags="0x0">
   <title>AccelMapRiseOffset</title>
   <description>MAP acceleration fuel: MAP rise (MAP minus MapLast) above this offset counts $147A</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x147A" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>kPa</units>
   <decimalpl>1</decimalpl>
@@ -23859,7 +23859,7 @@
  <XDFCONSTANT uniqueid="0x4E2" flags="0x0">
   <title>AccelThrottleDeadband</title>
   <description>Throttle acceleration: rise (Throttle minus ThrottleLast) below this value is ignored $14B5</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x14B5" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -28025,7 +28025,7 @@
  <XDFCONSTANT uniqueid="0x63E" flags="0x0">
   <title>AcSparkSpeedMin</title>
   <description>A/C spark compensation runs above this vehicle speed (closed throttle) $227D</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x227D" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -28037,7 +28037,7 @@
  <XDFCONSTANT uniqueid="0x63F" flags="0x0">
   <title>AcSparkRateEnd</title>
   <description>A/C spark: the window ends when the rpm rate is above this value $227E</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x227E" mmedelementsizebits="16" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -28049,7 +28049,7 @@
  <XDFCONSTANT uniqueid="0x640" flags="0x0">
   <title>AcSparkLoopMask</title>
   <description>A/C clutch spark (AcClutchSpark): main loop mask between steps $2280</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x2280" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -28061,7 +28061,7 @@
  <XDFCONSTANT uniqueid="0x641" flags="0x0">
   <title>AcSparkRateChangeMin</title>
   <description>A/C spark: rpm-rate change (AcSparkRateChange) at or above which the compensation starts, A/C clutch off $2281</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x2281" mmedelementsizebits="16" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -28073,7 +28073,7 @@
  <XDFCONSTANT uniqueid="0x642" flags="0x0">
   <title>AcSparkRateChangeMinAcOn</title>
   <description>As AcSparkRateChangeMin with the A/C clutch on $2283</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x2283" mmedelementsizebits="16" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -28085,7 +28085,7 @@
  <XDFCONSTANT uniqueid="0x643" flags="0x0">
   <title>AcSparkHoldCount</title>
   <description>A/C spark: hold count AcSparkHoldCounter, A/C clutch off $2285</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x2285" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -28097,7 +28097,7 @@
  <XDFCONSTANT uniqueid="0x644" flags="0x0">
   <title>AcSparkHoldCountAcOn</title>
   <description>As AcSparkHoldCount with the A/C clutch on $2286</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x2286" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -28109,7 +28109,7 @@
  <XDFCONSTANT uniqueid="0x645" flags="0x0">
   <title>AcSparkWindowInit</title>
   <description>A/C spark window AcSparkWindow loaded when the A/C clutch releases $2287</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x2287" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -28121,7 +28121,7 @@
  <XDFCONSTANT uniqueid="0x646" flags="0x0">
   <title>AcClutchSparkHold</title>
   <description>A/C clutch engage: hold time AcClutchSparkHoldTime $2288</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x2288" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -35190,7 +35190,7 @@
  <XDFCONSTANT uniqueid="0x896" flags="0x0">
   <title>AcSensorRawHigh</title>
   <description>A/C sensor circuit check: raw value above this counts as open/high $4AB1</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x4AB1" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -35202,7 +35202,7 @@
  <XDFCONSTANT uniqueid="0x897" flags="0x0">
   <title>AcSensorRawLow</title>
   <description>A/C sensor circuit check: raw value below this counts as shorted/low $4AB2</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x4AB2" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -35214,7 +35214,7 @@
  <XDFCONSTANT uniqueid="0x898" flags="0x0">
   <title>AcSensorFaultValue</title>
   <description>A/C sensor value used with a sensor fault $4AB3</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x4AB3" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>

@@ -1,5 +1,11 @@
 {
  "scalars": {
+  "042A": {
+   "name": "TccMapRefMask",
+   "desc": "Lock-up: main loop mask that sets how often the reference MAP (TccMapRef) is updated",
+   "size": 1,
+   "category": "Transmission"
+  },
   "161E": {
    "name": "RevLimit",
    "title": "Rev Limit Resume (DriveFlags.5 set)",
@@ -31,6 +37,10 @@
    "size": 1,
    "unit": "rpm32",
    "category": "Fuel"
+  },
+  "1DC2": {
+   "name": "IacAcBusDelay",
+   "desc": "A/C idle bump: delay (IacAcBusTimer) after the transmission module message $DC sets BusFlags9CE bits 6-7; only with Options032B bit 4 in family C (Options033A bit 3 in 05293190AC) and EquipmentFlags bit 5. That these bits are an A/C request is not proven"
   }
  }
 }

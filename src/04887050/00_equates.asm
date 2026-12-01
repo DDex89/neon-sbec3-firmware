@@ -118,6 +118,8 @@ MonStatusLdp     equ $00B7        ; $F80B7
 ;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 6) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
 ;                 bit 4: P0442 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
 MonStatusO2Heater equ $00B8        ; $F80B8
+;                 bit 1: heater secondary condition group failed; prevents clearing sensor monitor enable bits at completion (O2HeaterMonitor)
+;                 bit 0: heater primary condition group failed; start path exits (O2HeaterMonitor)
 FreezeFrameCount equ $00B9        ; $F80B9
 FreezeFrameFault equ $00BA        ; $F80BA
 MonRecordB4      equ $00BB        ; $F80BB
@@ -160,8 +162,8 @@ DiagStatusFlags  equ $00DF        ; $F80DF
 ;                 bit 4: misfire record taken (MisfireCount), cleared by DiagModeTimer
 ;                 bit 3: misfire record taken (MisfireCount), cleared by the MIL status reset and DiagModeTimer
 ;                 bit 2: freeze frame to be updated (ObdFaultProcess)
-;                 bit 1: cleared by ObdMonitorMain and at reset, set by byte writes; monitors read it
-;                 bit 0: cleared by ObdMonitorMain and at reset, set by byte writes; monitors read it
+;                 bit 1: current OBD monitor descriptor condition list at +$0C failed when evaluated (ObdMonitorMain)
+;                 bit 0: current OBD monitor descriptor condition list at +$0A failed (ObdMonitorMain)
 MisfireRecordD9  equ $00E0        ; $F80E0
 MisfireRpmDev    equ $00E1        ; $F80E1
 MisfireDeviation0E2 equ $00E3        ; $F80E3
@@ -270,23 +272,127 @@ SpeedCtlShiftThrottle equ $012E        ; $F812E
 SpeedCtlOverrideCmd equ $012F        ; $F812F
 SpeedCtlServoPos equ $0132        ; $F8132
 FaultSet00       equ $0133        ; $F8133
+;                 bit 7: fault row $0F, no P-code
+;                 bit 6: P1491
+;                 bit 5: fault row $0D, no P-code
+;                 bit 4: P0743
+;                 bit 3: fault row $0B, no P-code
+;                 bit 2: fault row $0A, no P-code
+;                 bit 1: fault row $09, no P-code
+;                 bit 0: fault row $08, no P-code
 FaultSet01       equ $0134        ; $F8134
+;                 bit 7: fault row $07, no P-code
+;                 bit 6: fault row $06, no P-code
+;                 bit 5: fault row $05, no P-code
+;                 bit 4: fault row $04, no P-code
+;                 bit 3: fault row $03, no P-code
+;                 bit 2: P0601
+;                 bit 1: P0340
+;                 bit 0: fault row $00, no P-code
 FaultSet02       equ $0135        ; $F8135
+;                 bit 7: P0118
+;                 bit 6: P0117
+;                 bit 5: P0113
+;                 bit 4: P0112
+;                 bit 3: P0123
+;                 bit 2: P0122
+;                 bit 1: P0505
+;                 bit 0: fault row $18, no P-code
 FaultSet03       equ $0136        ; $F8136
+;                 bit 7: fault row $17, no P-code
+;                 bit 6: fault row $16, no P-code
+;                 bit 5: P0201
+;                 bit 4: P0202
+;                 bit 3: P0203
+;                 bit 2: P0443
+;                 bit 1: P0403
+;                 bit 0: fault row $10, no P-code
 FaultSet04       equ $0137        ; $F8137
+;                 bit 7: fault row $2F, no P-code
+;                 bit 6: P0401
+;                 bit 5: fault row $2D, no P-code
+;                 bit 4: fault row $2C, no P-code
+;                 bit 3: P0351
+;                 bit 2: P0352
+;                 bit 1: P0353
+;                 bit 0: fault row $28, no P-code
 FaultSet12       equ $0138        ; $F8138
+;                 bit 7: P0145
+;                 bit 6: P0411
+;                 bit 5: P1391
+;                 bit 4: P0137
+;                 bit 3: P0131
+;                 bit 2: P1492
+;                 bit 1: P1493
+;                 bit 0: P0703
 FaultSet06       equ $0139        ; $F8139
+;                 bit 7: fault row $3F, no P-code
+;                 bit 6: P0132
+;                 bit 5: P0204
+;                 bit 4: P0106
+;                 bit 3: fault row $3B, no P-code
+;                 bit 2: P0113
+;                 bit 1: P0112
+;                 bit 0: P0210
 FaultSet07       equ $013A        ; $F813A
+;                 bit 7: P0209
+;                 bit 6: fault row $36, no P-code
+;                 bit 5: fault row $35, no P-code
+;                 bit 4: fault row $34, no P-code
+;                 bit 3: P0412
+;                 bit 2: P0753
+;                 bit 1: P1696
+;                 bit 0: P1697
 FaultSet09       equ $013C        ; $F813C
+;                 bit 7: fault row $47, no P-code
+;                 bit 6: P0206
+;                 bit 5: P0205
+;                 bit 4: P0600
+;                 bit 3: fault row $43, no P-code
+;                 bit 2: P0152
+;                 bit 1: P0154
+;                 bit 0: fault row $40, no P-code
 FaultSet0A       equ $013D        ; $F813D
+;                 bit 7: P0183
+;                 bit 6: P0182
+;                 bit 5: P1489
+;                 bit 4: P1490
+;                 bit 3: fault row $5B, no P-code
+;                 bit 2: fault row $5A, no P-code
+;                 bit 1: fault row $59, no P-code
+;                 bit 0: P1289
 FaultSet0B       equ $013E        ; $F813E
+;                 bit 7: fault row $57, no P-code
+;                 bit 6: fault row $56, no P-code
+;                 bit 5: P0178
+;                 bit 4: P0179
+;                 bit 3: fault row $53, no P-code
+;                 bit 2: fault row $52, no P-code
+;                 bit 1: fault row $51, no P-code
+;                 bit 0: P0208
 BusModuleFlags   equ $0140        ; $F8140
 ;                 bit 7: transmission module message seen on the bus (CcdReceive, PciReceive)
 ;                 bit 6: new transmission status received (TransBusStatus), not handled yet by TransMilRequest
 ;                 bit 1: body/transmission bus message timed out (BodyBusTimeout); cleared by each received message
 ;                 bit 0: transmission fault with a MIL request pending (TransMilRequest, TransFaultStore)
 FaultSet0F       equ $0142        ; $F8142
+;                 bit 7: P0171
+;                 bit 6: P0172
+;                 bit 5: fault row $75, no P-code
+;                 bit 4: fault row $74, no P-code
+;                 bit 3: P0551
+;                 bit 2: P1899
+;                 bit 1: P0441
+;                 bit 0: P0420
 FaultSet10       equ $0143        ; $F8143
+;                 bit 7: fault row $8F, no P-code
+;                 bit 6: P1757
+;                 bit 5: P1756
+;                 bit 4: P0400
+;                 bit 3: P1487
+;                 bit 2: P1294
+;                 bit 1: P0700
+;                 bit 0: P1295
 SensorFaultFlags2 equ $0145        ; $F8145
 ;                 bit 7: fuel level sender fault (FuelSenderMonitor)
 ;                 bit 3: upstream O2 sensor 1 circuit fault (P0131 or P0132): sensor not used
@@ -294,8 +400,32 @@ SensorFaultFlags2 equ $0145        ; $F8145
 ;                 bit 1: downstream O2 sensor 1 failed (O2CheckEnable)
 ;                 bit 0: downstream O2 sensor 2 failed (O2CheckEnable)
 FaultSet13       equ $0146        ; $F8146
+;                 bit 7: fault row $97, no P-code
+;                 bit 6: fault row $96, no P-code
+;                 bit 5: fault row $95, no P-code
+;                 bit 4: P0740
+;                 bit 3: P0144
+;                 bit 2: P1496
+;                 bit 1: P1299
+;                 bit 0: P0143
 FaultSet17       equ $014A        ; $F814A
+;                 bit 7: P1495
+;                 bit 6: P0157
+;                 bit 5: P0151
+;                 bit 4: P0432
+;                 bit 3: P0310
+;                 bit 2: P0309
+;                 bit 1: P0308
+;                 bit 0: P0307
 FaultSet19       equ $014C        ; $F814C
+;                 bit 7: P0756
+;                 bit 6: P0350
+;                 bit 5: P1498
+;                 bit 4: fault row $C4, no P-code
+;                 bit 3: P0758
+;                 bit 2: P0753
+;                 bit 1: P0705
+;                 bit 0: P0751
 FaultPending1    equ $014D        ; $F814D
 FaultPending2    equ $014E        ; $F814E
 FaultPendingCount1 equ $014F        ; $F814F
@@ -424,8 +554,8 @@ MisfireFlags2    equ $0243        ; $F8243
 ;                 bit 4: misfire count limit reached (MisfireCountLimit, MisfireCount); closed loop and fuel system status read it
 ;                 bit 3: crank period deviation negative (MisfireDeviation)
 ;                 bit 2: misfire transient hold running (MisfireSegmentTime)
-;                 bit 1: misfire monitor blocked by the second condition table at $3C6E (MisfireEnableCheck)
-;                 bit 0: misfire monitor blocked by the condition table at $3C31 (MisfireEnableCheck)
+;                 bit 1: secondary condition list failed; recorded by MisfireEnableCheck without immediate return
+;                 bit 0: primary condition list failed; MisfireEnableCheck returns not enabled on this path
 MisfireFlags5    equ $0244        ; $F8244
 ;                 bit 7: engine just started or stalled: misfire transient hold (MisfireTransient, MisfireSegmentTime)
 ;                 bit 6: throttle opened: misfire transient hold (MisfireTransient)
@@ -643,8 +773,8 @@ VssBusValue2     equ $036A        ; $F836A
 BattTempModelAcc equ $036C        ; $F836C
 KnockMapThreshold equ $036E        ; $F836E
 KnockNoiseFilterWeight equ $036F        ; $F836F
-KnockNoiseUpperBound    equ $0370        ; $F8370
-KnockNoiseLowerBound    equ $0371        ; $F8371
+KnockNoiseUpperBound equ $0370        ; $F8370
+KnockNoiseLowerBound equ $0371        ; $F8371
 KnockEventCount  equ $0372        ; $F8372
 KnockRetardMax   equ $0374        ; $F8374
 KnockSignalLearn equ $0375        ; $F8375

@@ -96,7 +96,7 @@ MonitorDisableFlags equ $009C        ; $F809C
 ;                 bit 2: battery voltage at or below MonEnableVoltsMin
 ;                 bit 1: barometric pressure below MonEnableBaroMin (altitude)
 ;                 bit 0: battery (ambient) temperature below MonEnableBattTempMin
-ObdPriorFailSwitch      equ $009D        ; $F809D
+ObdPriorFailSwitch equ $009D        ; $F809D
 ;                 bit 7: P0740 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear
 ;                 bit 6: P1899 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear
 ;                 bit 5: P0703 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear
@@ -105,7 +105,7 @@ ObdPriorFailSwitch      equ $009D        ; $F809D
 ;                 bit 2: P0125 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear
 ;                 bit 1: P1281 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear
 ;                 bit 0: P0551 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear
-ObdPriorFailO2      equ $009E        ; $F809E
+ObdPriorFailO2   equ $009E        ; $F809E
 ;                 bit 7: P0138 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear
 ;                 bit 6: P0158 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear
 ;                 bit 5: P0140 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear
@@ -114,7 +114,7 @@ ObdPriorFailO2      equ $009E        ; $F809E
 ;                 bit 2: P0157 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear
 ;                 bit 1: P0153 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear
 ;                 bit 0: P0133 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear
-ObdPriorFailMisc      equ $009F        ; $F809F
+ObdPriorFailMisc equ $009F        ; $F809F
 ;                 bit 7: P0463 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in ObdResultMisc); cleared by a pass and by MonitorFlagsClear
 ;                 bit 6: P0462 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in ObdResultMisc); cleared by a pass and by MonitorFlagsClear
 ;                 bit 5: P0460 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in ObdResultMisc); cleared by a pass and by MonitorFlagsClear
@@ -174,6 +174,8 @@ MonStatusLdp     equ $00B0        ; $F80B0
 ;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 6) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
 ;                 bit 4: P0442 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
 MonStatusO2Heater equ $00B1        ; $F80B1
+;                 bit 1: heater secondary condition group failed; prevents clearing sensor monitor enable bits at completion (O2HeaterMonitor)
+;                 bit 0: heater primary condition group failed; start path exits (O2HeaterMonitor)
 FreezeFrameCount equ $00B2        ; $F80B2
 FreezeFrameFault equ $00B3        ; $F80B3
 MonRecordB4      equ $00B4        ; $F80B4
@@ -217,8 +219,8 @@ DiagStatusFlags  equ $00D8        ; $F80D8
 ;                 bit 4: misfire record taken (MisfireCount), cleared by DiagModeTimer
 ;                 bit 3: misfire record taken (MisfireCount), cleared by ClearMilRequestState and DiagModeTimer
 ;                 bit 2: freeze frame to be updated (ObdFaultProcess)
-;                 bit 1: cleared by ObdMonitorMain and at reset, set by byte writes; monitors read it
-;                 bit 0: cleared by ObdMonitorMain and at reset, set by byte writes; monitors read it
+;                 bit 1: current OBD monitor descriptor condition list at +$0C failed when evaluated (ObdMonitorMain)
+;                 bit 0: current OBD monitor descriptor condition list at +$0A failed (ObdMonitorMain)
 MisfireRecordD9  equ $00D9        ; $F80D9
 MisfireRecordDA  equ $00DA        ; $F80DA
 MisfireFlags     equ $00DC        ; $F80DC
@@ -1404,8 +1406,8 @@ MisfireFlags2    equ $0624        ; $F8624
 ;                 bit 4: misfire count limit reached (MisfireCountLimit, MisfireCount); closed loop and fuel system status read it
 ;                 bit 3: crank period deviation negative (MisfireDeviation)
 ;                 bit 2: misfire transient hold running (MisfireSegmentTime)
-;                 bit 1: misfire monitor blocked by the second condition table at $3C6E (MisfireEnableCheck)
-;                 bit 0: misfire monitor blocked by the condition table at $3C31 (MisfireEnableCheck)
+;                 bit 1: secondary condition list failed; recorded by MisfireEnableCheck without immediate return
+;                 bit 0: primary condition list failed; MisfireEnableCheck returns not enabled on this path
 MisfireFlags5    equ $0625        ; $F8625
 ;                 bit 7: engine just started or stalled: misfire transient hold (MisfireTransient, MisfireSegmentTime)
 ;                 bit 6: throttle opened: misfire transient hold (MisfireTransient)
@@ -1500,7 +1502,7 @@ O2MonFlags       equ $0659        ; $F8659
 ;                 bit 2: P0157 test result handed to ObdFaultReport: set = failed (pending bit in ObdPriorFailO2)
 ;                 bit 1: P0153 test result handed to ObdFaultReport: set = failed (pending bit in ObdPriorFailO2)
 ;                 bit 0: P0133 test result handed to ObdFaultReport: set = failed (pending bit in ObdPriorFailO2)
-ObdResultMisc      equ $065A        ; $F865A
+ObdResultMisc    equ $065A        ; $F865A
 ;                 bit 7: P0463: fuel sender fault reported, first kind (FuelSenderMonitor)
 ;                 bit 6: P0462: fuel sender fault reported, second kind (FuelSenderMonitor)
 ;                 bit 5: fuel sender fault (P0460) reported (FuelSenderMonitor)
@@ -2066,8 +2068,8 @@ EepromFlags      equ $094A        ; $F894A
 ;                 bit 4: second byte of a word write in progress (EepromWriteService)
 ;                 bit 3: bus message $91 write request, first kind (BusEepromWrite -> EepromWriteQueue)
 ;                 bit 2: bus message $91 write request, second kind (BusEepromWrite -> EepromWriteQueue)
-;                 bit 1: write retry pending, retry count at EepromWrite94B (EepromWriteService)
-;                 bit 0: write started, waiting for the EEPROM to finish (EepromWriteService)
+;                 bit 1: A/B 128 KiB: readback-table work pending; EepromWrite94B is a table byte offset, not a retry count (other ROMs not independently reviewed)
+;                 bit 0: legacy interpretation: write started / waiting; not established by reviewed A/B EepromWriteService
 EepromWrite94B   equ $094B        ; $F894B
 BusConfigFlags   equ $094C        ; $F894C
 ;                 bit 7: bus configuration bit read by SkimState and SecurityStatusCalc; not set by bit instructions

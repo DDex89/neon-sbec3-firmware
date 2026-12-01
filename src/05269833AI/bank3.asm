@@ -125,7 +125,7 @@ L30226:
         CMPA    #$7E
         BNE     L3025A
         CLR     >BusTimeout1,Z
-        BCLR    >FaultSet0D,Z,#$02
+        BCLR    >FaultSet0D,Z,#$02                       ; bit 1: P1695
         LDAB    $01,Y
         BITB    #$04
         BNE     L30242
@@ -436,7 +436,7 @@ BusEepromWrite:
         BRSET   >EepromFlags,Z,#$80,L3060C               ; bit 7: EEPROM write requested: EepromData to EepromAddr (callers wait while it is set)
         BRSET   >EepromFlags,Z,#$08,L3060C               ; bit 3: bus message $91 write request, first kind (BusEepromWrite -> EepromWriteQueue)
         BRSET   >EepromFlags,Z,#$04,L3060C               ; bit 2: bus message $91 write request, second kind (BusEepromWrite -> EepromWriteQueue)
-        BRSET   >FaultSet07,Z,#$02,L30602
+        BRSET   >FaultSet07,Z,#$02,L30602                ; bit 1: P1696
         TZX
         LDX     #$8962
         LDY     #$0050
@@ -1832,7 +1832,7 @@ L314E2:
         STAA    >EngineOffTime,Z
         BSET    >FuelModeFlags2,Z,#$01                   ; bit 0: engine-off time received from the bus (CcdReceive, PciReceive)
 L314EA:
-        BCLR    >FaultSet0D,Z,#$02
+        BCLR    >FaultSet0D,Z,#$02                       ; bit 1: P1695
         CLR     >BusTimeout1,Z
         RTS
 L314F4:
@@ -1853,7 +1853,7 @@ L31508:
 L31512:
         BCLR    >AcFlags,Z,#$04                          ; bit 2: bus message bit 4 (CcdReceive / PciReceive), read by AcClutchControl and the purge test
 L31516:
-        BCLR    >FaultSet0D,Z,#$02
+        BCLR    >FaultSet0D,Z,#$02                       ; bit 1: P1695
         CLR     >BusTimeout1,Z
         RTS
 L31520:
@@ -1866,7 +1866,7 @@ L31520:
         BNE     L3153C
         STAB    >FuelLevelScaled,Z
 L3153C:
-        BCLR    >FaultSet0D,Z,#$02
+        BCLR    >FaultSet0D,Z,#$02                       ; bit 1: P1695
         CLR     >BusTimeout1,Z
         RTS
 L31546:
@@ -1876,7 +1876,7 @@ L31546:
         ADCB    #$00
         STAB    >BusTempRaw3,Z
         BSET    >BattTempBusFlags,Z,#$02
-        BCLR    >FaultSet0D,Z,#$02
+        BCLR    >FaultSet0D,Z,#$02                       ; bit 1: P1695
         CLR     >BusTimeout1,Z
         RTS
 L31560:
@@ -1885,7 +1885,7 @@ L31560:
         BRCLR   >Options0330,#$01,L31570                 ; bit 0: battery temperature model on (BattTempModelOn); PciReceive also reads it
         BSET    >BattTempBusFlags,Z,#$01
 L31570:
-        BCLR    >FaultSet0D,Z,#$02
+        BCLR    >FaultSet0D,Z,#$02                       ; bit 1: P1695
         CLR     >BusTimeout1,Z
         RTS
 L3157A:
@@ -4786,9 +4786,9 @@ L3353C:
 ; Called from: MonEnableTasks
 ;---------------------------------------------------------------------------------------------------
 MonEnableCheck:
-        BRSET   >FaultMem07,Z,#$02,L33562
-        BRSET   >FaultMem07,Z,#$01,L33562
-        BRSET   >FaultMem05,Z,#$08,L33562
+        BRSET   >FaultMem07,Z,#$02,L33562                ; bit 1: P1696
+        BRSET   >FaultMem07,Z,#$01,L33562                ; bit 0: P1697
+        BRSET   >FaultMem05,Z,#$08,L33562                ; bit 3: P0500
         BRSET   >MonFlags64E,Z,#$40,L33562
         LDD     <SriMileage,Z
         TSTA
@@ -4950,7 +4950,7 @@ L336EA:
         CMPB    #$30
         BLS     L3376C
         BRCLR   >Options0331,#$10,L33716                 ; bit 4: fuel level from the bus instead of the sender, probably
-        BRSET   >FaultSet0D,Z,#$02,L3376C
+        BRSET   >FaultSet0D,Z,#$02,L3376C                ; bit 1: P1695
         BRCLR   >FuelLevelFlags2,Z,#$01,L3376C           ; bit 0: fuel level received from the bus (CcdReceive message $95, PciReceive; calibration bit $0331.4)
 L33716:
         LDAA    >FuelSenderScaled,Z
@@ -7239,7 +7239,7 @@ L35FAC:
 OutputTest3:
         BRCLR   >Options0335,#$20,L35FD6                 ; bit 5: manifold tuning valve fitted (MtvTiming in the PIT code)
         BRCLR   >Options0335,#$10,L35FC4                 ; bit 4: manifold tuning valve variant
-        BRSET   >FaultSet00,Z,#$04,L35FD6
+        BRSET   >FaultSet00,Z,#$04,L35FD6                ; bit 2: fault row $0A, no P-code
         BCLR    >ControlFlags943,Z,#$10                  ; bit 4: ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it
 L35FC4:
         BSETW   >IoCfg1E,Z,#$0020                        ; IoCfg1FL.5: manifold tuning valve driver status (MtvCheck)
@@ -7255,7 +7255,7 @@ L35FD6:
 EgrOutputTest:
         BRCLR   >Options0335,#$0C,L36022                 ; bit 3: EGR fitted (EgrMain); bit 2: EGR spark scaled (EgrSparkScaled); also used by PartThrottleFuelCalc
         BRCLR   >Options0335,#$02,L35FEE                 ; bit 1: EGR position/solenoid monitor variant
-        BRSET   >FaultSet00,Z,#$04,L36022
+        BRSET   >FaultSet00,Z,#$04,L36022                ; bit 2: fault row $0A, no P-code
         BCLR    >ControlFlags943,Z,#$10                  ; bit 4: ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it
 L35FEE:
         BRSET   >Options0335,#$04,L36004                 ; bit 2: EGR spark scaled (EgrSparkScaled); also used by PartThrottleFuelCalc
@@ -7586,7 +7586,7 @@ L362F4:
 OutputTestOc:
         BRCLR   >Options0335,#$80,L3631E                 ; bit 7: second tuning valve fitted (TuneValve2Control in the PIT code)
         BRCLR   >Options0335,#$40,L3630C                 ; bit 6: second tuning valve variant
-        BRSET   >FaultSet00,Z,#$04,L3631E
+        BRSET   >FaultSet00,Z,#$04,L3631E                ; bit 2: fault row $0A, no P-code
         BCLR    >ControlFlags943,Z,#$10                  ; bit 4: ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it
 L3630C:
         BCLRW   >IoDriver66,Z,#$2000                     ; IoDriver66.5: second tuning valve / speed control output on (word bit 13)
@@ -8689,10 +8689,10 @@ L381DA:
         BRSET   >Options0335,#$04,L3821A                 ; bit 2: EGR spark scaled (EgrSparkScaled); also used by PartThrottleFuelCalc
         BRCLR   >Options0335,#$08,L3821A                 ; bit 3: EGR fitted (EgrMain)
         BRCLR   >Options0335,#$02,L381FE                 ; bit 1: EGR position/solenoid monitor variant
-        BRSET   >FaultSet00,Z,#$04,L3821A
+        BRSET   >FaultSet00,Z,#$04,L3821A                ; bit 2: fault row $0A, no P-code
         BRSET   >ControlFlags943,Z,#$10,L3821A           ; bit 4: ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it
 L381FE:
-        BRSET   >FaultSet03,Z,#$02,L3821A
+        BRSET   >FaultSet03,Z,#$02,L3821A                ; bit 1: P0403
 L38204:
         JSR     ReportFault
         BRA     L3821A
@@ -8991,7 +8991,7 @@ L38602:
         TBXK
         LDX     #$8448
         LDAB    >EepromWrite94B,Z
-        BRSET   >EepromFlags,Z,#$02,L3863C               ; bit 1: write retry pending, retry count at EepromWrite94B (EepromWriteService)
+        BRSET   >EepromFlags,Z,#$02,L3863C               ; bit 1: A/B 128 KiB: readback-table work pending; EepromWrite94B is a table byte offset, not a retry count (other ROMs not independently reviewed)
         LDAA    >BusMsg91Byte1,Z
         BRCLR   >EepromFlags,Z,#$08,L3862A               ; bit 3: bus message $91 write request, first kind (BusEepromWrite -> EepromWriteQueue)
         BCLR    >EepromFlags,Z,#$08                      ; bit 3: bus message $91 write request, first kind (BusEepromWrite -> EepromWriteQueue)
@@ -9007,7 +9007,7 @@ L3862A:
         BNE     L38648
         BRA     L38640
 L3863C:
-        BCLR    >EepromFlags,Z,#$02                      ; bit 1: write retry pending, retry count at EepromWrite94B (EepromWriteService)
+        BCLR    >EepromFlags,Z,#$02                      ; bit 1: A/B 128 KiB: readback-table work pending; EepromWrite94B is a table byte offset, not a retry count (other ROMs not independently reviewed)
 L38640:
         INCB
         CMPB    #$66
@@ -9260,7 +9260,7 @@ L3889C:
         LDAB    #$08
         CBA
         LBCC    L3895E
-        BRSET   >FaultSet07,Z,#$02,L38922
+        BRSET   >FaultSet07,Z,#$02,L38922                ; bit 1: P1696
         TBA
         STAA    >MonStartDelay,Z
         LBRA    L3895E
@@ -9278,12 +9278,12 @@ L388D8:
         CMPB    >EepromWrite949,Z
         BEQ     L38922
 L38904:
-        BRSET   >EepromFlags,Z,#$01,L38910               ; bit 0: write started, waiting for the EEPROM to finish (EepromWriteService)
-        BSET    >EepromFlags,Z,#$01                      ; bit 0: write started, waiting for the EEPROM to finish (EepromWriteService)
+        BRSET   >EepromFlags,Z,#$01,L38910               ; bit 0: legacy interpretation: write started / waiting; not established by reviewed A/B EepromWriteService
+        BSET    >EepromFlags,Z,#$01                      ; bit 0: legacy interpretation: write started / waiting; not established by reviewed A/B EepromWriteService
         BRA     L3895E
 L38910:
         JSR     QspiCommandInit
-        BRSET   >FaultSet07,Z,#$02,L38922
+        BRSET   >FaultSet07,Z,#$02,L38922                ; bit 1: P1696
         LDY     #$4172
         JSR     ReportFault
 L38922:
@@ -9305,9 +9305,9 @@ L38934:
 L38944:
         DECB
         STAB    >EepromWrite94B,Z
-        BSET    >EepromFlags,Z,#$02                      ; bit 1: write retry pending, retry count at EepromWrite94B (EepromWriteService)
+        BSET    >EepromFlags,Z,#$02                      ; bit 1: A/B 128 KiB: readback-table work pending; EepromWrite94B is a table byte offset, not a retry count (other ROMs not independently reviewed)
 L3894E:
-        BCLR    >EepromFlags,Z,#$A1                      ; bit 7: EEPROM write requested: EepromData to EepromAddr (callers wait while it is set); bit 5: write in progress (EepromWriteService); bit 0: write started, waiting for the EEPROM to finish (EepromWriteService)
+        BCLR    >EepromFlags,Z,#$A1                      ; bit 7: EEPROM write requested: EepromData to EepromAddr (callers wait while it is set); bit 5: write in progress (EepromWriteService); bit 0: legacy interpretation: write started / waiting; not established by reviewed A/B EepromWriteService
         BSETW   >EepromAddr,Z,#$FFFF
         BRA     L3895E
 L3895A:
@@ -9570,7 +9570,7 @@ L390EE:
         JSR     SciSendByte
 L390FE:
         BRCLR   >Options032B,#$40,L39116                 ; bit 6: dwell from the battery-voltage table on (DwellBatteryOn); also selects output-compare channels 2-4 in the spark and knock code
-        BRCLR   >FaultSet01,Z,#$02,L39116
+        BRCLR   >FaultSet01,Z,#$02,L39116                ; bit 1: P0340
         TSTW    >CamFaultTimer,Z
         BEQ     L39116
         DECW    >CamFaultTimer,Z
@@ -9699,7 +9699,7 @@ L39270:
 ;---------------------------------------------------------------------------------------------------
 AcClutchControl:
         BRCLR   >Options032D,#$20,L39288                 ; bit 5: A/C clutch logic on (AcClutchLogicOn); also selects the switch-input map, the VSS constants and the speed control lamp
-        BRCLR   >FaultSet03,Z,#$01,L39288
+        BRCLR   >FaultSet03,Z,#$01,L39288                ; bit 0: fault row $10, no P-code
         LDAA    >BatteryTemp,Z
         CMPA    >AcBattTempMinFault
         BLS     L392E8
@@ -9798,7 +9798,7 @@ L393A2:
 L393AC:
         LDAA    #$05
         BRSET   >SensorFaultFlags,Z,#$10,L393D4          ; bit 4: throttle sensor fault (ProcessThrottle, P0121 and the circuit codes)
-        BRSET   >FaultSet05,Z,#$08,L393D4
+        BRSET   >FaultSet05,Z,#$08,L393D4                ; bit 3: P0500
         BRSET   >ThrottleState,Z,#$80,L393D4             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         LDE     >VehicleSpeedRaw,Z
         CPE     #$0280
@@ -9840,7 +9840,7 @@ L39410:
 ;---------------------------------------------------------------------------------------------------
 AcCutLogic:
         BRCLR   >Options032D,#$20,L39430                 ; bit 5: A/C clutch logic on (AcClutchLogicOn); also selects the switch-input map, the VSS constants and the speed control lamp
-        BRCLR   >FaultSet03,Z,#$01,L39430
+        BRCLR   >FaultSet03,Z,#$01,L39430                ; bit 0: fault row $10, no P-code
         BRCLR   >AcFlags,Z,#$80,L39430                   ; bit 7: A/C clutch engaged (AcClutchControl); set at reset
         BSET    >ControlFlags943,Z,#$01                  ; bit 0: A/C clutch relay on (AcCutLogic); the idle code reads it
         BCLR    >AcPressureFlags,Z,#$C8                  ; bit 7: A/C cut state (AcCutLogic): WOT or coolant cut; bit 6: A/C cut state (AcCutLogic), cleared with bit 7; bit 3: A/C cut for coolant temperature (off below AcCutCoolantOff) (AcCutLogic)
@@ -9868,11 +9868,11 @@ L39452:
 L3946E:
         BSET    >AcPressureFlags,Z,#$08                  ; bit 3: A/C cut for coolant temperature (off below AcCutCoolantOff) (AcCutLogic)
 L39472:
-        BRCLR   >FaultSet02,Z,#$C0,L3947A
+        BRCLR   >FaultSet02,Z,#$C0,L3947A                ; bit 7: P0118; bit 6: P0117
         BRA     L39496
 L3947A:
         BRSET   >SensorFaultFlags,Z,#$10,L39496          ; bit 4: throttle sensor fault (ProcessThrottle, P0121 and the circuit codes)
-        BRSET   >FaultSet05,Z,#$08,L39496
+        BRSET   >FaultSet05,Z,#$08,L39496                ; bit 3: P0500
         BRSET   >IdleAcFlags,Z,#$04,L394A6               ; bit 2: A/C idle state bit (IdleTargetControl, AcCutLogic)
         LDAA    >CoolantTemp,Z
         CMPA    >AcCoolantMin
@@ -10153,12 +10153,12 @@ L397D6:
         BCLR    >EgrFlags,Z,#$21                         ; bit 5: EGR held off by a stored EGR-related fault (FaultMem04 bit 6 or FaultMem03 bit 1); bit 0: EGR conditions not met (EgrEnable, EgrControl)
         BRSET   >EgrMonFlags,Z,#$04,L39860               ; bit 2: EGR flow test phase running; EGR, closed loop and purge wait (EgrFlowMonitor)
         BRSET   >EgrMonFlags,Z,#$02,L39810               ; bit 1: EGR flow test conditions met, test started (EgrFlowMonitor)
-        BRSET   >FaultSet04,Z,#$40,L3980A
-        BRSET   >FaultSet03,Z,#$02,L3980A
+        BRSET   >FaultSet04,Z,#$40,L3980A                ; bit 6: P0401
+        BRSET   >FaultSet03,Z,#$02,L3980A                ; bit 1: P0403
         BRCLR   >ControlFlagsC39,Z,#$10,L39810           ; bit 4: transmission MIL request (BusModuleFlags bit 0, DiagModeUpdate); EGR and OBD code read it
         BRSET   >EgrMonFlags,Z,#$80,L39810               ; bit 7: EGR flow monitor passed (result at or below EgrMonResultMax)
-        BRSET   >FaultMem04,Z,#$40,L3980A
-        BRCLR   >FaultMem03,Z,#$02,L39810
+        BRSET   >FaultMem04,Z,#$40,L3980A                ; bit 6: P0401
+        BRCLR   >FaultMem03,Z,#$02,L39810                ; bit 1: P0403
 L3980A:
         BSET    >EgrFlags,Z,#$20                         ; bit 5: EGR held off by a stored EGR-related fault (FaultMem04 bit 6 or FaultMem03 bit 1)
         BRA     L39842
@@ -10318,16 +10318,16 @@ L399D8:
         BCLR    >EgrFlags,Z,#$21                         ; bit 5: EGR held off by a stored EGR-related fault (FaultMem04 bit 6 or FaultMem03 bit 1); bit 0: EGR conditions not met (EgrEnable, EgrControl)
         BRSET   >EgrMonFlags,Z,#$04,L39A2C               ; bit 2: EGR flow test phase running; EGR, closed loop and purge wait (EgrFlowMonitor)
         BRSET   >EgrMonFlags,Z,#$02,L39A2C               ; bit 1: EGR flow test conditions met, test started (EgrFlowMonitor)
-        BRSET   >FaultSet04,Z,#$40,L39A22
-        BRSET   >FaultSet03,Z,#$02,L39A22
+        BRSET   >FaultSet04,Z,#$40,L39A22                ; bit 6: P0401
+        BRSET   >FaultSet03,Z,#$02,L39A22                ; bit 1: P0403
         BRSET   >SensorFaultFlags,Z,#$20,L39A22          ; bit 5: MAP sensor fault (P0106, P0107, P0108 or P1297 set): limp MAP in use
         LDAA    >FaultSet1B,Z
         BITA    #$B0
         BNE     L39A22
         BRCLR   >ControlFlagsC39,Z,#$10,L39A2C           ; bit 4: transmission MIL request (BusModuleFlags bit 0, DiagModeUpdate); EGR and OBD code read it
         BRSET   >EgrMonFlags,Z,#$80,L39A2C               ; bit 7: EGR flow monitor passed (result at or below EgrMonResultMax)
-        BRSET   >FaultMem04,Z,#$40,L39A22
-        BRSET   >FaultMem03,Z,#$02,L39A22
+        BRSET   >FaultMem04,Z,#$40,L39A22                ; bit 6: P0401
+        BRSET   >FaultMem03,Z,#$02,L39A22                ; bit 1: P0403
         LDAA    >FaultMem1B,Z
         BITA    #$30
         BEQ     L39A2C
@@ -10994,22 +10994,22 @@ FanRelayControl:
         LDE     #$0000
         LBRA    L3A39A
 L3A16A:
-        BRCLR   >FaultSet0A,Z,#$10,L3A18A
-        BRSET   >FaultSet0A,Z,#$20,L3A182
-        BRSET   >FaultSet10,Z,#$08,L3A182
-        BRCLR   >FaultSet19,Z,#$20,L3A18A
+        BRCLR   >FaultSet0A,Z,#$10,L3A18A                ; bit 4: P1490
+        BRSET   >FaultSet0A,Z,#$20,L3A182                ; bit 5: P1489
+        BRSET   >FaultSet10,Z,#$08,L3A182                ; bit 3: P1487
+        BRCLR   >FaultSet19,Z,#$20,L3A18A                ; bit 5: P1498
 L3A182:
         LDE     #$0008
         LBRA    L3A39A
 L3A18A:
-        BRSET   >FaultSet0A,Z,#$20,L3A19C
-        BRSET   >FaultSet10,Z,#$08,L3A19C
-        BRCLR   >FaultSet19,Z,#$20,L3A1A4
+        BRSET   >FaultSet0A,Z,#$20,L3A19C                ; bit 5: P1489
+        BRSET   >FaultSet10,Z,#$08,L3A19C                ; bit 3: P1487
+        BRCLR   >FaultSet19,Z,#$20,L3A1A4                ; bit 5: P1498
 L3A19C:
         LDE     #$0004
         LBRA    L3A39A
 L3A1A4:
-        BRCLR   >FaultSet0A,Z,#$10,L3A1B2
+        BRCLR   >FaultSet0A,Z,#$10,L3A1B2                ; bit 4: P1490
         LDE     #$000C
         LBRA    L3A39A
 L3A1B2:
@@ -11362,7 +11362,7 @@ FanWarmupState:
         LDAA    >StartCoolantTemp2,Z
         CMPA    >FanWarmupStartCoolantMax
         BCC     L3A568
-        BRSET   >FaultSet09,Z,#$80,L3A568
+        BRSET   >FaultSet09,Z,#$80,L3A568                ; bit 7: P1478
         LDAA    >BatteryTempStart,Z
         CMPA    >FanWarmupBattTempMax
         BCS     L3A570
@@ -11662,8 +11662,8 @@ L3A844:
 FanPwmControl:
         CLRE
         BRCLR   >EquipmentFlags,Z,#$80,L3A9FA            ; bit 7: A/C fitted (EquipmentDetect)
-        BRSET   >FaultSet0A,Z,#$08,L3A9FA
-        BRSET   >FaultSet0A,Z,#$04,L3A9FA
+        BRSET   >FaultSet0A,Z,#$08,L3A9FA                ; bit 3: fault row $5B, no P-code
+        BRSET   >FaultSet0A,Z,#$04,L3A9FA                ; bit 2: fault row $5A, no P-code
         LDE     #$6400
         LDAA    >AcSensorFiltered,Z
         CMPA    >FanPwmAcMax
@@ -12217,13 +12217,13 @@ PwmC18Main:
         LBEQ    L3AE3A
         CMPA    #$14
         LBEQ    L3AE3A
-        BRCLR   >FaultSet1A,Z,#$04,L3AD70
+        BRCLR   >FaultSet1A,Z,#$04,L3AD70                ; bit 2: fault row $DA, no P-code
         LBRA    L3AE24
 L3AD70:
-        BRCLR   >FaultSet02,Z,#$C0,L3AD7A
+        BRCLR   >FaultSet02,Z,#$C0,L3AD7A                ; bit 7: P0118; bit 6: P0117
         LBRA    L3AE24
 L3AD7A:
-        BRCLR   >FaultSet05,Z,#$08,L3AD84
+        BRCLR   >FaultSet05,Z,#$08,L3AD84                ; bit 3: P0500
         LBRA    L3AE24
 L3AD84:
         BRCLR   >SensorFaultFlags,Z,#$20,L3AD8E          ; bit 5: MAP sensor fault (P0106, P0107, P0108 or P1297 set): limp MAP in use
@@ -12568,16 +12568,16 @@ L3B86C:
         BRA     L3B8AC
 L3B87C:
         LDAB    #$07
-        BRSET   >FaultSet00,Z,#$80,L3B8AC
+        BRSET   >FaultSet00,Z,#$80,L3B8AC                ; bit 7: fault row $0F, no P-code
         BRSET   >SpeedCtlFlags,Z,#$02,L3B8AC             ; bit 1: switch count at 8 or more (SpeedCtlSwitchCheck)
-        BRCLR   >FaultSet0B,Z,#$C0,L3B894
+        BRCLR   >FaultSet0B,Z,#$C0,L3B894                ; bit 7: fault row $57, no P-code; bit 6: fault row $56, no P-code
         LDAB    #$0C
         BRA     L3B8AC
 L3B894:
         LDAB    #$0E
         BRSET   >SensorFaultFlags,Z,#$10,L3B8AC          ; bit 4: throttle sensor fault (ProcessThrottle, P0121 and the circuit codes)
         LDAB    #$0F
-        BRSET   >FaultSet0B,Z,#$04,L3B8AC
+        BRSET   >FaultSet0B,Z,#$04,L3B8AC                ; bit 2: fault row $52, no P-code
         LDAB    #$08
         JSR     Nibble402Add
         BRA     L3B92A
@@ -13527,7 +13527,7 @@ SpeedCtlCancelMonitor:
         CMPA    #$14
         LBEQ    L3C36E
         BRCLR   >EquipmentFlags,Z,#$40,L3C368            ; bit 6: speed control fitted (EquipmentDetect, EquipmentProbe)
-        BRSET   >FaultSet00,Z,#$80,L3C368
+        BRSET   >FaultSet00,Z,#$80,L3C368                ; bit 7: fault row $0F, no P-code
         BRSET   >IoInputs0,Z,#$01,L3C2E6                 ; bit 0: speed control switch input (SpeedCtlSwitchCheck, SpeedCtlCancelMonitor)
         BRSET   >SwitchInputs,Z,#$01,L3C2E6              ; bit 0: brake switch (BrakeSwitchMonitor, idle, speed damping, purge test)
         BRSET   >IoCtl12,Z,#$01,L3C2E6
@@ -13853,9 +13853,9 @@ SpeedCtlSwitchCheck:
         BRCLR   >SwitchInputs2,Z,#$10,L3C65A             ; bit 4: speed control on/off switch (speed control code, lamp state, EquipmentDetect)
         BRSET   >IoInputs0,Z,#$01,L3C65A                 ; bit 0: speed control switch input (SpeedCtlSwitchCheck, SpeedCtlCancelMonitor)
         BRSET   >SwitchInputs,Z,#$01,L3C65A              ; bit 0: brake switch (BrakeSwitchMonitor, idle, speed damping, purge test)
-        BRSET   >FaultSet00,Z,#$80,L3C65A
+        BRSET   >FaultSet00,Z,#$80,L3C65A                ; bit 7: fault row $0F, no P-code
         BRSET   >Options032D,#$20,L3C5F4                 ; bit 5: A/C clutch logic on (AcClutchLogicOn); also selects the switch-input map, the VSS constants and the speed control lamp
-        BRSET   >FaultSet0B,Z,#$04,L3C65A
+        BRSET   >FaultSet0B,Z,#$04,L3C65A                ; bit 2: fault row $52, no P-code
         BRCLR   >IoCtl13,Z,#$80,L3C65A
         BRCLR   >IoCtl12,Z,#$01,L3C65A
 L3C5F4:
@@ -13973,8 +13973,8 @@ SpeedCtlLampState:
         BNE     L3C73C
         BRA     L3C73A
 L3C6EA:
-        BRSET   >FaultSet00,Z,#$80,L3C73C
-        BRCLR   >FaultSet0B,Z,#$C4,L3C6F8
+        BRSET   >FaultSet00,Z,#$80,L3C73C                ; bit 7: fault row $0F, no P-code
+        BRCLR   >FaultSet0B,Z,#$C4,L3C6F8                ; bit 7: fault row $57, no P-code; bit 6: fault row $56, no P-code; bit 2: fault row $52, no P-code
         BRA     L3C73C
 L3C6F8:
         BRSET   >Options0332,#$08,L3C718                 ; bit 3: speed control switch variant
@@ -14956,8 +14956,8 @@ PurgeCellRefCheck:
         LDAA    <PurgeCellRichFlags,Z
         BITA    #$38
         LBNE    L3DFB6
-        BRSET   >FaultSet05,Z,#$01,L3DFB6
-        BRSET   >FaultSet06,Z,#$40,L3DFB6
+        BRSET   >FaultSet05,Z,#$01,L3DFB6                ; bit 0: P0134
+        BRSET   >FaultSet06,Z,#$40,L3DFB6                ; bit 6: P0132
         LDAA    >FaultSet09,Z
         BITA    #$06
         LBNE    L3DFB6
@@ -15395,8 +15395,8 @@ L3E340:
 PurgeCellUpdateGate:
         BRSET   >PurgeFlags2,Z,#$0F,L3E3DE               ; bit 3: purge cell 1 reference reached, bank 1 (PurgeCellRefCheck, PurgeCellUpdateGate); bit 2: purge cell 1 reference reached, bank 2; bit 1: purge cell 2 reference reached, bank 1; bit 0: purge cell 2 reference reached, bank 2
         BRSET   >SensorFaultFlags,Z,#$80,L3E36A          ; bit 7: coolant sensor fault (P0117, P0118 or P0125 set): coolant default in use
-        BRSET   >FaultSet05,Z,#$01,L3E36A
-        BRSET   >FaultSet06,Z,#$40,L3E36A
+        BRSET   >FaultSet05,Z,#$01,L3E36A                ; bit 0: P0134
+        BRSET   >FaultSet06,Z,#$40,L3E36A                ; bit 6: P0132
         LDAA    >FaultSet09,Z
         BITA    #$06
         BNE     L3E36A
@@ -15582,7 +15582,7 @@ L3E4F0:
 PurgeVaporLearn:
         BRSET   >ClosedLoopMonFlags,Z,#$80,L3EA86        ; bit 7: adaptive memory cleared for the fuel system monitors this drive cycle (ClosedLoopMemClear)
         BRSET   >LdpFlags3,Z,#$02,L3EA86                 ; bit 1: leak detection monitor restart requested (MonTaskLdp)
-        BRSET   >FaultSet03,Z,#$04,L3EA86
+        BRSET   >FaultSet03,Z,#$04,L3EA86                ; bit 2: P0443
         BRSET   >MisfireFlags4,Z,#$10,L3EA86
         BRSET   >PurgeFlags,Z,#$10,L3EA86                ; bit 4: purge held off: rev limit or bit 5 (PurgeEnable)
         BRSET   >FlexLearnFlags7,Z,#$10,L3EA86           ; bit 4: flex learning running with O2 active: purge duty and vapour learn wait (PurgeDutySelect, PurgeVaporLearn)
@@ -15640,7 +15640,7 @@ L3E58C:
         ANDA    #$03
         CMPA    #$02
         LBNE    L3E972
-        BRSET   >FaultSet03,Z,#$04,L3E972
+        BRSET   >FaultSet03,Z,#$04,L3E972                ; bit 2: P0443
         BRSET   >SensorFaultFlags,Z,#$80,L3E972          ; bit 7: coolant sensor fault (P0117, P0118 or P0125 set): coolant default in use
         BRSET   >SensorFaultFlags,Z,#$10,L3E972          ; bit 4: throttle sensor fault (ProcessThrottle, P0121 and the circuit codes)
         BRSET   >SensorFaultFlags,Z,#$20,L3E972          ; bit 5: MAP sensor fault (P0106, P0107, P0108 or P1297 set): limp MAP in use
@@ -16038,7 +16038,7 @@ L3EA52:
         LDAA    >FaultSet0B,Z
         BITA    #$30
         BNE     L3EA86
-        BRSET   >FaultSet0D,Z,#$10,L3EA86
+        BRSET   >FaultSet0D,Z,#$10,L3EA86                ; bit 4: P0176
         LDAA    >ShortTermTrim1,Z
         CMPA    >PurgeLearnTrimMin
         BGT     L3EA78

@@ -277,6 +277,8 @@ MonStatusLdp     equ $00C4        ; $F80C4
 ;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 6) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
 ;                 bit 4: P0442 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
 MonStatusO2Heater equ $00C5        ; $F80C5
+;                 bit 1: heater secondary condition group failed; prevents clearing sensor monitor enable bits at completion (O2HeaterMonitor)
+;                 bit 0: heater primary condition group failed; start path exits (O2HeaterMonitor)
 FreezeFrameCount equ $00C6        ; $F80C6
 FreezeFrameFault equ $00C7        ; $F80C7
 MonRecordB4      equ $00C8        ; $F80C8
@@ -353,8 +355,8 @@ DiagStatusFlags  equ $0110        ; $F8110
 ;                 bit 4: misfire record taken (MisfireCount), cleared by DiagModeTimer
 ;                 bit 3: misfire record taken (MisfireCount), cleared by ClearMilRequestState and DiagModeTimer
 ;                 bit 2: freeze frame to be updated (ObdFaultProcess)
-;                 bit 1: cleared by ObdMonitorMain and at reset, set by byte writes; monitors read it
-;                 bit 0: cleared by ObdMonitorMain and at reset, set by byte writes; monitors read it
+;                 bit 1: current OBD monitor descriptor condition list at +$0C failed when evaluated (ObdMonitorMain)
+;                 bit 0: current OBD monitor descriptor condition list at +$0A failed (ObdMonitorMain)
 Nv187            equ $011C        ; $F811C
 Nv189            equ $011E        ; $F811E
 NvFlags18A       equ $011F        ; $F811F
@@ -402,9 +404,41 @@ ObdRec163        equ $0149        ; $F8149
 ObdRec164        equ $014A        ; $F814A
 ObdRec165        equ $014B        ; $F814B
 FaultMem03       equ $0150        ; $F8150
+;                 bit 7: fault row $17, no P-code
+;                 bit 6: fault row $16, no P-code
+;                 bit 5: P0201
+;                 bit 4: P0202
+;                 bit 3: P0203
+;                 bit 2: P0443
+;                 bit 1: P0403
+;                 bit 0: fault row $10, no P-code
 FaultMem04       equ $0151        ; $F8151
+;                 bit 7: fault row $2F, no P-code
+;                 bit 6: P0401
+;                 bit 5: fault row $2D, no P-code
+;                 bit 4: fault row $2C, no P-code
+;                 bit 3: P0351
+;                 bit 2: P0352
+;                 bit 1: P0353
+;                 bit 0: fault row $28, no P-code
 FaultMem05       equ $0152        ; $F8152
+;                 bit 7: P1297
+;                 bit 6: fault row $26, no P-code
+;                 bit 5: P0108
+;                 bit 4: P0107
+;                 bit 3: P0500
+;                 bit 2: fault row $22, no P-code
+;                 bit 1: fault row $21, no P-code
+;                 bit 0: P0134
 FaultMem07       equ $0154        ; $F8154
+;                 bit 7: P0209
+;                 bit 6: fault row $36, no P-code
+;                 bit 5: fault row $35, no P-code
+;                 bit 4: fault row $34, no P-code
+;                 bit 3: P0412
+;                 bit 2: P0753
+;                 bit 1: P1696
+;                 bit 0: P1697
 FaultList5       equ $016E        ; $F816E
 FaultList6       equ $016F        ; $F816F
 FaultListLast    equ $0170        ; $F8170
@@ -629,22 +663,118 @@ CamWindowCount   equ $0216        ; $F8216
 Cam691           equ $0217        ; $F8217
 CamCrankOffset   equ $021A        ; $F821A
 FaultSet00       equ $021C        ; $F821C
+;                 bit 7: fault row $0F, no P-code
+;                 bit 6: P1491
+;                 bit 5: fault row $0D, no P-code
+;                 bit 4: P0743
+;                 bit 3: fault row $0B, no P-code
+;                 bit 2: fault row $0A, no P-code
+;                 bit 1: fault row $09, no P-code
+;                 bit 0: fault row $08, no P-code
 FaultSet01       equ $021D        ; $F821D
+;                 bit 7: fault row $07, no P-code
+;                 bit 6: fault row $06, no P-code
+;                 bit 5: fault row $05, no P-code
+;                 bit 4: fault row $04, no P-code
+;                 bit 3: fault row $03, no P-code
+;                 bit 2: P0601
+;                 bit 1: P0340
+;                 bit 0: fault row $00, no P-code
 FaultSet02       equ $021E        ; $F821E
+;                 bit 7: P0118
+;                 bit 6: P0117
+;                 bit 5: P0113
+;                 bit 4: P0112
+;                 bit 3: P0123
+;                 bit 2: P0122
+;                 bit 1: P0505
+;                 bit 0: fault row $18, no P-code
 FaultSet03       equ $021F        ; $F821F
+;                 bit 7: fault row $17, no P-code
+;                 bit 6: fault row $16, no P-code
+;                 bit 5: P0201
+;                 bit 4: P0202
+;                 bit 3: P0203
+;                 bit 2: P0443
+;                 bit 1: P0403
+;                 bit 0: fault row $10, no P-code
 FaultSet04       equ $0220        ; $F8220
+;                 bit 7: fault row $2F, no P-code
+;                 bit 6: P0401
+;                 bit 5: fault row $2D, no P-code
+;                 bit 4: fault row $2C, no P-code
+;                 bit 3: P0351
+;                 bit 2: P0352
+;                 bit 1: P0353
+;                 bit 0: fault row $28, no P-code
 FaultSet05       equ $0221        ; $F8221
+;                 bit 7: P1297
+;                 bit 6: fault row $26, no P-code
+;                 bit 5: P0108
+;                 bit 4: P0107
+;                 bit 3: P0500
+;                 bit 2: fault row $22, no P-code
+;                 bit 1: fault row $21, no P-code
+;                 bit 0: P0134
 FaultSet06       equ $0222        ; $F8222
+;                 bit 7: fault row $3F, no P-code
+;                 bit 6: P0132
+;                 bit 5: P0204
+;                 bit 4: P0106
+;                 bit 3: fault row $3B, no P-code
+;                 bit 2: P0113
+;                 bit 1: P0112
+;                 bit 0: P0210
 FaultSet07       equ $0223        ; $F8223
+;                 bit 7: P0209
+;                 bit 6: fault row $36, no P-code
+;                 bit 5: fault row $35, no P-code
+;                 bit 4: fault row $34, no P-code
+;                 bit 3: P0412
+;                 bit 2: P0753
+;                 bit 1: P1696
+;                 bit 0: P1697
 FaultSet09       equ $0225        ; $F8225
+;                 bit 7: fault row $47, no P-code
+;                 bit 6: P0206
+;                 bit 5: P0205
+;                 bit 4: P0600
+;                 bit 3: fault row $43, no P-code
+;                 bit 2: P0152
+;                 bit 1: P0154
+;                 bit 0: fault row $40, no P-code
 FaultSet0A       equ $0226        ; $F8226
+;                 bit 7: P0183
+;                 bit 6: P0182
+;                 bit 5: P1489
+;                 bit 4: P1490
+;                 bit 3: fault row $5B, no P-code
+;                 bit 2: fault row $5A, no P-code
+;                 bit 1: fault row $59, no P-code
+;                 bit 0: P1289
 FaultSet0B       equ $0227        ; $F8227
+;                 bit 7: fault row $57, no P-code
+;                 bit 6: fault row $56, no P-code
+;                 bit 5: P0178
+;                 bit 4: P0179
+;                 bit 3: fault row $53, no P-code
+;                 bit 2: fault row $52, no P-code
+;                 bit 1: fault row $51, no P-code
+;                 bit 0: P0208
 BusModuleFlags   equ $0229        ; $F8229
 ;                 bit 7: transmission module message seen on the bus (CcdReceive, PciReceive)
 ;                 bit 6: new transmission status received (TransBusStatus), not handled yet by TransMilRequest
 ;                 bit 1: body/transmission bus message timed out (BodyBusTimeout); cleared by each received message
 ;                 bit 0: transmission fault with a MIL request pending (TransMilRequest, TransFaultStore)
 FaultSet0F       equ $022B        ; $F822B
+;                 bit 7: P0171
+;                 bit 6: P0172
+;                 bit 5: fault row $75, no P-code
+;                 bit 4: fault row $74, no P-code
+;                 bit 3: P0551
+;                 bit 2: P1899
+;                 bit 1: P0441
+;                 bit 0: P0420
 SensorFaultFlags2 equ $022E        ; $F822E
 ;                 bit 7: fuel level sender fault (FuelSenderMonitor)
 ;                 bit 3: upstream O2 sensor 1 circuit fault (P0131 or P0132): sensor not used
@@ -652,10 +782,50 @@ SensorFaultFlags2 equ $022E        ; $F822E
 ;                 bit 1: downstream O2 sensor 1 failed (O2CheckEnable)
 ;                 bit 0: downstream O2 sensor 2 failed (O2CheckEnable)
 FaultSet13       equ $022F        ; $F822F
+;                 bit 7: fault row $97, no P-code
+;                 bit 6: fault row $96, no P-code
+;                 bit 5: fault row $95, no P-code
+;                 bit 4: P0740
+;                 bit 3: fault row $93, no P-code
+;                 bit 2: P1496
+;                 bit 1: P1299
+;                 bit 0: fault row $90, no P-code
 FaultSet16       equ $0232        ; $F8232
+;                 bit 7: fault row $BF, no P-code
+;                 bit 6: P1290
+;                 bit 5: P0147
+;                 bit 4: fault row $BC, no P-code
+;                 bit 3: P1486
+;                 bit 2: P1398
+;                 bit 1: fault row $B9, no P-code
+;                 bit 0: P1494
 FaultSet17       equ $0233        ; $F8233
+;                 bit 7: P1495
+;                 bit 6: P0157
+;                 bit 5: P0151
+;                 bit 4: P0432
+;                 bit 3: P0310
+;                 bit 2: P0309
+;                 bit 1: P0308
+;                 bit 0: P0307
 FaultSet19       equ $0235        ; $F8235
+;                 bit 7: fault row $C7, no P-code
+;                 bit 6: fault row $C6, no P-code
+;                 bit 5: P1498
+;                 bit 4: fault row $C4, no P-code
+;                 bit 3: P1484
+;                 bit 2: P0139
+;                 bit 1: P0153
+;                 bit 0: P0133
 FaultSet1A       equ $0236        ; $F8236
+;                 bit 7: fault row $DF, no P-code
+;                 bit 6: fault row $DE, no P-code
+;                 bit 5: fault row $DD, no P-code
+;                 bit 4: P1482
+;                 bit 3: P1483
+;                 bit 2: fault row $DA, no P-code
+;                 bit 1: fault row $D9, no P-code
+;                 bit 0: fault row $D8, no P-code
 FaultPending1    equ $0238        ; $F8238
 FaultPending2    equ $0239        ; $F8239
 FaultPendingCount1 equ $023A        ; $F823A
@@ -794,8 +964,8 @@ MisfireFlags2    equ $02C5        ; $F82C5
 ;                 bit 4: misfire count limit reached (MisfireCountLimit, MisfireCount); closed loop and fuel system status read it
 ;                 bit 3: crank period deviation negative (MisfireDeviation)
 ;                 bit 2: misfire transient hold running (MisfireSegmentTime)
-;                 bit 1: misfire monitor blocked by the second condition table at $3C6E (MisfireEnableCheck)
-;                 bit 0: misfire monitor blocked by the condition table at $3C31 (MisfireEnableCheck)
+;                 bit 1: secondary condition list failed; recorded by MisfireEnableCheck without immediate return
+;                 bit 0: primary condition list failed; MisfireEnableCheck returns not enabled on this path
 MisfireFlags5    equ $02C6        ; $F82C6
 ;                 bit 7: engine just started or stalled: misfire transient hold (MisfireTransient, MisfireSegmentTime)
 ;                 bit 6: throttle opened: misfire transient hold (MisfireTransient)
@@ -1514,8 +1684,8 @@ EepromFlags      equ $05FE        ; $F85FE
 ;                 bit 4: second byte of a word write in progress (EepromWriteService)
 ;                 bit 3: bus message $91 write request, first kind (BusEepromWrite -> EepromWriteQueue)
 ;                 bit 2: bus message $91 write request, second kind (BusEepromWrite -> EepromWriteQueue)
-;                 bit 1: write retry pending, retry count at EepromWrite94B (EepromWriteService)
-;                 bit 0: write started, waiting for the EEPROM to finish (EepromWriteService)
+;                 bit 1: A/B 128 KiB: readback-table work pending; EepromWrite94B is a table byte offset, not a retry count (other ROMs not independently reviewed)
+;                 bit 0: legacy interpretation: write started / waiting; not established by reviewed A/B EepromWriteService
 EepromWrite94B   equ $05FF        ; $F85FF
 Count191ms       equ $0600        ; $F8600
 RunTime          equ $0601        ; $F8601

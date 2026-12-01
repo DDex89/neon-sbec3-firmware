@@ -10639,9 +10639,9 @@ BitCollectMaps:
         dc.b    $00,$00,$00,$01                          ; unused
 ; map 19 ($73C5): used by BusStatusByte
         dc.b    $06,$B4,$01,$80                          ; out bit 7 <- SensorFaultFlags & $01 (battery temperature sensor fault (P1492 or P1493))
-        dc.b    $05,$06,$06,$40                          ; out bit 6 <- FaultSet06 & $06 (bit 2; bit 1)
-        dc.b    $05,$0B,$30,$20                          ; out bit 5 <- FaultSet0B & $30 (bit 5; bit 4)
-        dc.b    $05,$0A,$0C,$10                          ; out bit 4 <- FaultSet0A & $0C (bit 3; bit 2)
+        dc.b    $05,$06,$06,$40                          ; out bit 6 <- FaultSet06 & $06 (P0113; P0112)
+        dc.b    $05,$0B,$30,$20                          ; out bit 5 <- FaultSet0B & $30 (P0178; P0179)
+        dc.b    $05,$0A,$0C,$10                          ; out bit 4 <- FaultSet0A & $0C (P1599; P1598)
         dc.b    $0D,$B0,$01,$08                          ; out bit 3 <- ChargeMonFlags & $01 (a fault with the charge-lamp flag was reported (ReportFault); charge lamp request)
         dc.b    $0D,$B0,$04,$04                          ; out bit 2 <- ChargeMonFlags & $04 (battery voltage low (BattLowVolts for BattLowSetCount passes, BatteryLowFlag); charge lamp)
         dc.b    $06,$B4,$10,$02                          ; out bit 1 <- SensorFaultFlags & $10 (throttle sensor fault (ProcessThrottle, P0121 and the circuit codes))
@@ -10702,9 +10702,9 @@ BitCollectMaps:
         dc.b    $00,$00,$00,$01                          ; unused
 ; map 26 ($74A5): used by BusStatusByte
         dc.b    $06,$B4,$01,$80                          ; out bit 7 <- SensorFaultFlags & $01 (battery temperature sensor fault (P1492 or P1493))
-        dc.b    $05,$06,$06,$40                          ; out bit 6 <- FaultSet06 & $06 (bit 2; bit 1)
-        dc.b    $05,$0B,$30,$20                          ; out bit 5 <- FaultSet0B & $30 (bit 5; bit 4)
-        dc.b    $05,$0A,$0C,$10                          ; out bit 4 <- FaultSet0A & $0C (bit 3; bit 2)
+        dc.b    $05,$06,$06,$40                          ; out bit 6 <- FaultSet06 & $06 (P0113; P0112)
+        dc.b    $05,$0B,$30,$20                          ; out bit 5 <- FaultSet0B & $30 (P0178; P0179)
+        dc.b    $05,$0A,$0C,$10                          ; out bit 4 <- FaultSet0A & $0C (P1599; P1598)
         dc.b    $0D,$B0,$01,$08                          ; out bit 3 <- ChargeMonFlags & $01 (a fault with the charge-lamp flag was reported (ReportFault); charge lamp request)
         dc.b    $0D,$B0,$04,$04                          ; out bit 2 <- ChargeMonFlags & $04 (battery voltage low (BattLowVolts for BattLowSetCount passes, BatteryLowFlag); charge lamp)
         dc.b    $06,$B4,$10,$02                          ; out bit 1 <- SensorFaultFlags & $10 (throttle sensor fault (ProcessThrottle, P0121 and the circuit codes))
@@ -11472,7 +11472,7 @@ ChargeControl:
         DEC     >FieldDutyLimit,Z
         BRA     L0858C
 L08556:
-        BRSET   >FaultSet00,Z,#$08,L0858C
+        BRSET   >FaultSet00,Z,#$08,L0858C                ; bit 3: P0622
         BRCLR   >IoInputs0,Z,#$04,L0858C                 ; bit 2: ASD relay output present, probably (AsdRelayCheck, the reference-event code)
         BRCLR   >IoCtl13,Z,#$20,L08570
         BRCLR   >IoDriver6E,Z,#$20,L0858C                ; bit 5: generator field output on (word bit 13; ChargeControl, Isr_PIT)
@@ -12280,7 +12280,7 @@ L08D88:
         LDD     #$061B
         STD     >Temp4F0,Z
 L08D98:
-        BRSET   >FaultSet00,Z,#$40,L08DA2
+        BRSET   >FaultSet00,Z,#$40,L08DA2                ; bit 6: P1491
         BSET    >HwErrorFlags,Z,#$10
 L08DA2:
         LDD     >Temp4F0,Z
@@ -12300,7 +12300,7 @@ ChargeControl2:
         DEC     >FieldDutyLimit,Z
         BRA     L08DFC
 L08DC6:
-        BRSET   >FaultSet00,Z,#$08,L08DFC
+        BRSET   >FaultSet00,Z,#$08,L08DFC                ; bit 3: P0622
         BRCLR   >IoInputs0,Z,#$04,L08DFC                 ; bit 2: ASD relay output present, probably (AsdRelayCheck, the reference-event code)
         BRCLR   >IoCtl13,Z,#$20,L08DE0
         BRCLR   >IoDriver6E,Z,#$20,L08DFC                ; bit 5: generator field output on (word bit 13; ChargeControl, Isr_PIT)
@@ -12832,7 +12832,7 @@ L0A0FA:
         LDAB    >Ic2OverflowCount,Z
         STAB    >CrankAC5,Z
         STE     >CrankAC6,Z
-        BRCLR   >FaultSet01,Z,#$02,L0A196
+        BRCLR   >FaultSet01,Z,#$02,L0A196                ; bit 1: P0340
         BRCLR   >ControlFlags943,Z,#$10,L0A13E           ; bit 4: ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it
         BCLR    >ControlFlags943,Z,#$18                  ; bit 4: ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it; bit 3: fuel pump relay on, probably (set and cleared with bit 4)
         JSR     SwitchBitsCollect
@@ -15079,8 +15079,8 @@ L0C668:
 L0C672:
         CLR     >SparkStartRampValue,Z
 L0C676:
-        BRSET   >FaultSet0D,Z,#$10,L0C682
-        BRCLR   >FaultSet0B,Z,#$30,L0C702
+        BRSET   >FaultSet0D,Z,#$10,L0C682                ; bit 4: P0176
+        BRCLR   >FaultSet0B,Z,#$30,L0C702                ; bit 5: P0178; bit 4: P0179
 L0C682:
         BRCLR   >O2ActiveFlags,Z,#$80,L0C702             ; bit 7: upstream O2 sensor 1 active: output passed O2ActiveLow (latched, cleared when closed loop restarts)
         LDAA    >ShortTermTrim1,Z
@@ -15696,7 +15696,7 @@ L0CC80:
         LDX     #$74A5
 L0CC84:
         JSR     CollectBits
-        BRCLR   >FaultSet0D,Z,#$10,L0CC90
+        BRCLR   >FaultSet0D,Z,#$10,L0CC90                ; bit 4: P0176
         ORAA    #$20
 L0CC90:
         STAA    >BusStatus9D2,Z
@@ -15740,8 +15740,8 @@ L0CCE0:
         CMPA    $353B
         BCS     L0CD12
         BRCLR   >SpeedCtlSwitchFlags,Z,#$10,L0CD14
-        BRSET   >FaultSet00,Z,#$80,L0CD14
-        BRCLR   >FaultSet0B,Z,#$C4,L0CD12
+        BRSET   >FaultSet00,Z,#$80,L0CD14                ; bit 7: P1595
+        BRCLR   >FaultSet0B,Z,#$C4,L0CD12                ; bit 7: P1597; bit 6: fault row $56, no P-code; bit 2: P1683
         BRA     L0CD14
 L0CD12:
         ORAB    #$04
@@ -17180,7 +17180,7 @@ L0E022:
 L0E02C:
         BCLR    <FlexStartFlags,Z,#$28                   ; bit 5: cold flex start mileage passed: cold start handling over (CheckPowerDown, FlexColdStartMiles); bit 3: high ethanol at reset (FlexEthanol at or above FlexColdStartEthanolMin): flex cold start
 L0E030:
-        BRSET   >FaultSet07,Z,#$02,L0E05C
+        BRSET   >FaultSet07,Z,#$02,L0E05C                ; bit 1: P1696
         LDAA    >FlexEthanol,Z
         STAA    >EepromData,Z
         SUBA    >PowerDownCount,Z
@@ -17195,7 +17195,7 @@ L0E046:
         BCS     L0E05C
         STAA    >PowerDownCount,Z
 L0E05C:
-        BRSET   >FaultSet07,Z,#$02,L0E080
+        BRSET   >FaultSet07,Z,#$02,L0E080                ; bit 1: P1696
         LDAA    $DC,Z
         STAA    >EepromData,Z
         CMPA    $0DDB,Z
@@ -18535,7 +18535,7 @@ L0EF7A:
         CMPB    #$C8
         BCS     L0EFA0
 L0EF7E:
-        BRSET   >FaultSet0D,Z,#$02,L0EFA0
+        BRSET   >FaultSet0D,Z,#$02,L0EFA0                ; bit 1: P1695
         LDY     #$49C3
         JSR     ReportFault
         BCC     L0EFA0
@@ -18574,7 +18574,7 @@ SkimEepromSave:
         LBEQ    L0F068
         ORP     #$00E0
         CLR     >SkimTimer,Z
-        BRSET   >FaultSet07,Z,#$02,L0F060
+        BRSET   >FaultSet07,Z,#$02,L0F060                ; bit 1: P1696
         BRSET   >EepromFlags,Z,#$80,L0F064               ; bit 7: EEPROM write requested: EepromData to EepromAddr (callers wait while it is set)
         BSET    >EepromFlags,Z,#$80                      ; bit 7: EEPROM write requested: EepromData to EepromAddr (callers wait while it is set)
         BITA    #$08
@@ -18704,7 +18704,7 @@ L0F11A:
 L0F136:
         ANDA    #$DF
 L0F138:
-        BRSET   >FaultSet07,Z,#$02,L0F198
+        BRSET   >FaultSet07,Z,#$02,L0F198                ; bit 1: P1696
         BRSET   >EepromFlags,Z,#$80,L0F154               ; bit 7: EEPROM write requested: EepromData to EepromAddr (callers wait while it is set)
         BSET    >EepromFlags,Z,#$80                      ; bit 7: EEPROM write requested: EepromData to EepromAddr (callers wait while it is set)
         STAA    >EepromData,Z
@@ -18719,7 +18719,7 @@ L0F154:
         BRSET   >Options032E,#$04,L0F18E                 ; bit 2: PCI bus (SAE J1850 VPW) instead of CCD: PciReceive / PciPitTick run instead of CcdReceive / CcdTransmit
         BRCLR   >SecurityFlags,Z,#$08,L0F18E             ; bit 3: security exchange step 2 (CcdReceive)
 L0F16E:
-        BRSET   >FaultSet07,Z,#$02,L0F198
+        BRSET   >FaultSet07,Z,#$02,L0F198                ; bit 1: P1696
         BRSET   >EepromFlags,Z,#$80,L0F198               ; bit 7: EEPROM write requested: EepromData to EepromAddr (callers wait while it is set)
         ANDA    #$E0
         BSET    >EepromFlags,Z,#$80                      ; bit 7: EEPROM write requested: EepromData to EepromAddr (callers wait while it is set)
@@ -18747,7 +18747,7 @@ L0F1BA:
 L0F1BE:
         BSET    >SecurityFlags,Z,#$20                    ; bit 5: SKIM state count past $14: engine start blocked, probably (StarterCut, CrankFuel, EventCorrections read it)
         BRSET   >SkimFlags,Z,#$02,L0F200                 ; bit 1: SKIM state to be written to the EEPROM (SkimState)
-        BRSET   >FaultSet07,Z,#$02,L0F200
+        BRSET   >FaultSet07,Z,#$02,L0F200                ; bit 1: P1696
         BRSET   >EepromFlags,Z,#$80,L0F200               ; bit 7: EEPROM write requested: EepromData to EepromAddr (callers wait while it is set)
         LDAA    >BusConfigFlags,Z
         TAB
