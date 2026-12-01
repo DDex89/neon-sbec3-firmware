@@ -100,8 +100,10 @@ class Flow:
 
     def _indirect(self):
         """Indexed JMP/JSR sites -> targets. Three forms: a word table the analysis found whose
-        address the code loads within the ten instructions before the site; JMP base,X into a table of jump instructions (JMP/BRA/LBRA entries of equal
-        size, e.g. JMP $F236,X with X = 4 * index); JMP 0,X with X from LDX #first ... CPX #limit
+        address the code loads within the ten instructions before the site; JMP base,X or
+        JMP base,Y into a table of jump instructions at or just after the base (JMP/BRA/LBRA
+        entries of equal size, e.g. JMP $F236,X with X = 4 * index, or JSR/BRA pairs such as the
+        OBD monitor dispatcher JMP $2027A,Y); JMP 0,X with X from LDX #first ... CPX #limit
         over such a table."""
         an = self.an
         out = {}
@@ -110,25 +112,52 @@ class Flow:
         pos = {a: k for k, a in enumerate(addrs)}
         jumps = ("JMP", "BRA", "LBRA")
 
+        calls = ("JSR", "BSR", "LBSR")
+
         def entries(first, limit=None):
             i = an.insn.get(first)
-            if i is None or i.mn not in jumps:
+            if i is None or i.mn not in jumps + calls:
                 return []
-            step, ts, x = i.size, [], first
-            while x in an.insn and an.insn[x].mn in jumps and an.insn[x].size == step and len(ts) < 32:
+            ts, x = [], first
+            if i.mn in jumps:
+                step = i.size
+                while x in an.insn and an.insn[x].mn in jumps and an.insn[x].size == step and len(ts) < 32:
+                    if limit is not None and x >= limit:
+                        break
+                    ts.append(x)
+                    x += step
+                return ts
+            # JSR target / BRA out pairs; the last call may fall through to the common exit
+            step = None
+            while x in an.insn and an.insn[x].mn in calls and len(ts) < 32:
                 if limit is not None and x >= limit:
                     break
                 ts.append(x)
-                x += step
+                n = x + an.insn[x].size
+                j = an.insn.get(n)
+                if j is None or j.mn not in ("BRA", "LBRA"):
+                    break
+                s = n + j.size - x
+                if step is not None and s != step:
+                    break
+                step, x = s, n + j.size
             return ts
+
+        def table_at(base):
+            # the index may start above zero: accept a table that begins a few bytes after the base
+            for d in (0, 2, 4, 6, 8):
+                ts = entries(base + d)
+                if ts and (d == 0 or (len(ts) > 1 and d % (ts[1] - ts[0]) == 0) or len(ts) == 1):
+                    return ts
+            return []
 
         for a, i in an.insn.items():
             if i.mn not in ("JMP", "JSR") or i.target() is not None:
                 continue
             v = dict(i.vals)
             ts = []
-            if i.mode == "IND20, X" and v.get("zggggg", 0) in an.insn:
-                ts = entries(v["zggggg"])        # a table of jump instructions at the base
+            if i.mode in ("IND20, X", "IND20, Y") and v.get("zggggg", 0):
+                ts = table_at(v["zggggg"])       # a table of jump instructions at the base
             if not ts and i.mode == "IND20, X" and not v.get("zggggg", 0):
                 first = limit = None
                 for b in reversed(addrs[max(0, pos[a] - 8):pos[a]]):
@@ -151,7 +180,7 @@ class Flow:
                             refs.add(val)
                         elif f in ("jjkk", "gggg", "hhll"):
                             refs.add((a & 0xF0000) | val)
-                base = v.get("zggggg", 0) if i.mode == "IND20, X" else 0
+                base = v.get("zggggg", 0) if i.mode in ("IND20, X", "IND20, Y") else 0
                 ts = []
                 for b in bases:
                     if b in refs:
