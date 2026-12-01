@@ -1,0 +1,44 @@
+{
+ "_comment": "Review notes for tools/isr_races_report.py, keyed by variable name (or 'variable@routine'); en and ru texts. Each note states the image it was checked on.",
+ "ipl_lowered": {
+  "IacSetTarget": {
+   "en": "Confirmed by reading the code on 04887050 and present in every family: Isr_PIT (ORP #$0060, level 3) calls ChargeControl, which calls IacChargeStepCalc (IacChargeStep2 in the 256 KiB images); when the charge deficit asks for extra air it calls IacSetTarget, which brackets its update with ORP #$00E0 / ANDP #$FF1F. ANDP clears the mask instead of restoring it, so the rest of that PIT invocation runs at IPL 0 until RTI: GPT, SCI and a new PIT request can nest into it. On 04887050 that tail is 113 instructions (ChargeControl and Isr_PIT) and shares only a read of Count3s with the GPT handlers. On the 256 KiB images the tail also runs FanPwmOutputCheck, see Temp4F0@FanPwmOutputCheck.",
+   "ru": "Подтверждено чтением кода на 04887050, есть во всех семействах: Isr_PIT (ORP #$0060, уровень 3) вызывает ChargeControl, тот вызывает IacChargeStepCalc (IacChargeStep2 в образах 256 КБ); когда при недозаряде нужен дополнительный воздух, она вызывает IacSetTarget, которая обрамляет обновление ORP #$00E0 / ANDP #$FF1F. ANDP очищает маску, а не восстанавливает её, поэтому остаток этого вызова PIT до RTI выполняется на IPL 0: в него могут вложиться GPT, SCI и новый запрос PIT. На 04887050 этот хвост — 113 инструкций (ChargeControl и Isr_PIT), с обработчиками GPT общего у него только чтение Count3s. В образах 256 КБ в хвосте выполняется ещё FanPwmOutputCheck, см. Temp4F0@FanPwmOutputCheck."
+  }
+ },
+ "candidates": {
+  "Temp4F0@FanPwmOutputCheck": {
+   "en": "Confirmed by reading the code on 05293190AC (256 KiB families): FanPwmOutputCheck, in the PIT tail that can run at IPL 0 (IacSetTarget), copies the fan PWM and driver words into Temp4F0..Temp4F6, tests them, and finally writes Temp4F0 back to the output driver word IoDriver68. GPT IC3 and OC2-OC4 use Temp4F0 as their own scratch; one of them nesting between the copy and the write-back puts its value into IoDriver68.",
+   "ru": "Подтверждено чтением кода на 05293190AC (семейства 256 КБ): FanPwmOutputCheck в хвосте PIT, который может выполняться на IPL 0 (IacSetTarget), копирует слова ШИМ вентилятора и драйвера в Temp4F0..Temp4F6, проверяет их и в конце записывает Temp4F0 обратно в слово драйвера выходов IoDriver68. GPT IC3 и OC2-OC4 используют Temp4F0 как свой рабочий байт; если один из них вложится между копированием и обратной записью, его значение попадёт в IoDriver68."
+  },
+  "Count3s": {
+   "en": "Lost update reviewed on 04887050: the main loop increments Count3s (LDAA, INCA, STAA $010B) while the PAI handler clears it with CLRW $010B ($05130); a clear between the read and the store is lost. The torn reads of $010B/$010C are two byte variables (Count3s, MainLoopCounter) cleared together, not one 16-bit value.",
+   "ru": "Потерянное обновление разобрано на 04887050: основной цикл увеличивает Count3s (LDAA, INCA, STAA $010B), а обработчик PAI обнуляет его CLRW $010B ($05130); обнуление между чтением и записью теряется. Разорванные чтения $010B/$010C — это две байтовые переменные (Count3s, MainLoopCounter), которые обнуляются вместе, а не одно 16-битное значение."
+  },
+  "HighRpmTimer": {
+   "en": "Reviewed on 04887050: HighRpmTimerUpdate reads the 16-bit timer twice (LDD, LSRD, LSRD, ADDD) and stores it (STD $0350) while IC3 and the PIT handler also write it: a handler write in between is lost.",
+   "ru": "Разобрано на 04887050: HighRpmTimerUpdate дважды читает 16-битный таймер (LDD, LSRD, LSRD, ADDD) и записывает его (STD $0350), а IC3 и обработчик PIT тоже пишут его: запись обработчика между ними теряется."
+  },
+  "CamCrankSyncCount": {
+   "en": "Reviewed on 04887050: the main loop increments it with saturation (LDAA, CMPA #$32, INCA, STAA $10) while the IC1 handler clears it (CLR $10 at $048E6): a clear in between is lost.",
+   "ru": "Разобрано на 04887050: основной цикл увеличивает его с ограничением (LDAA, CMPA #$32, INCA, STAA $10), а обработчик IC1 обнуляет (CLR $10 на $048E6): обнуление между ними теряется."
+  },
+  "SparkOcTime2": {
+   "en": "Reviewed on 04887050: SparkOcTimeRamp lowers the two bytes $64 and $65 by separate SUBA/STAA, while the OC2 handler reads them as one 16-bit value (LDD $64 at $05D7E, SUBD $64 at $05D92) to schedule the output compare: an OC2 interrupt between the stores sees a new high byte with the old low byte.",
+   "ru": "Разобрано на 04887050: SparkOcTimeRamp уменьшает байты $64 и $65 раздельными SUBA/STAA, а обработчик OC2 читает их как одно 16-битное значение (LDD $64 на $05D7E, SUBD $64 на $05D92) для планирования сравнения: прерывание OC2 между записями увидит новый старший байт со старым младшим."
+  },
+  "Scratch0": {
+   "en": "Reviewed on 04887050: the main loop uses Scratch0/Scratch2 as temporaries in many routines; the PIT handler writes them only on the SCI path Isr_PIT -> ObdRequest dispatch -> SciHandshakeSendKeyByte2 -> MonitorFlagsClear (ObdRecordFlags, ObdReadiness loops), that is while a clear-codes request is processed. A main-loop routine interrupted then can lose its temporary. Rare, tied to diagnostics.",
+   "ru": "Разобрано на 04887050: основной цикл использует Scratch0/Scratch2 как временные во многих процедурах; обработчик PIT пишет их только на пути SCI Isr_PIT -> диспетчер ObdRequest -> SciHandshakeSendKeyByte2 -> MonitorFlagsClear (циклы ObdRecordFlags, ObdReadiness), то есть пока обрабатывается запрос стирания кодов. Процедура основного цикла, прерванная в этот момент, может потерять временное значение. Редко, связано с диагностикой."
+  },
+  "Scratch2": {"en": "See Scratch0.", "ru": "См. Scratch0."},
+  "IdleMap32F": {
+   "en": "Reviewed on 04887050: the PIT handler counts IdleMap32F up (INC with saturation); IdleMapLoop reads it and later clears it (LDAB ... CLR): PIT increments between the read and the clear are lost.",
+   "ru": "Разобрано на 04887050: обработчик PIT считает IdleMap32F (INC с ограничением); IdleMapLoop читает его и позже обнуляет (LDAB ... CLR): инкременты PIT между чтением и обнулением теряются."
+  },
+  "IacTarget": {
+   "en": "Reviewed on 04887050: IdleTargetControl decrements IacTarget (LDAA, DECA, STAA) while the PIT path writes it through IacSetTarget (charge step): a PIT update in between is lost.",
+   "ru": "Разобрано на 04887050: IdleTargetControl уменьшает IacTarget (LDAA, DECA, STAA), а путь PIT пишет его через IacSetTarget (шаг по заряду): обновление PIT между ними теряется."
+  }
+ }
+}
