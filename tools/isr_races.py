@@ -1,0 +1,415 @@
+#!/usr/bin/env python3
+"""Find candidate races between program contexts of different interrupt levels (SBEC3, CPU16).
+
+    python3 tools/isr_races.py roms/04887050.bin [--json out.json]
+
+Static analysis of the code found by tools/analyse.py (the same as for tools/gen_source.py):
+
+* Interrupt levels. The CPU16 takes an interrupt only if its level is above the interrupt priority
+  mask (IPL, CCR bits 7-5); entering the handler sets IPL to that level. Levels come from the init
+  code of the image (LDD/LDAA #value before the store): PICR (periodic timer level and vector), ICR
+  (GPT level, vector base and the source on the adjusted-channel vector), QILR/QIVR (SCI level and
+  vector). The autovectors $11-$17 are the
+  external IRQ1-7 pins at levels 1-7. Vectors that point to the reset code, or whose code reaches
+  it, restart the program and are left out; any other vector of unknown level counts as level 7.
+* IPL along the code: data flow from each handler entry (IPL = its level) and from RESET (IPL 7).
+  ORP #m raises the mask bits it sets, ANDP #m clears the bits it clears, PULM with CCR and RTI end
+  the knowledge (any level). A call passes the IPL to the callee; after a callee that contains no
+  ORP, ANDP or PULM CCR (also in its callees) the IPL is unchanged, otherwise it is the set at the
+  callee's RTS.
+* Shared RAM: Z-relative accesses with offsets below $7000 (RAM, Z = $F8000), byte by byte (a
+  16-bit access covers two bytes). Accesses through X, Y or E are not resolved (counted only).
+
+A pair of accesses in one context can be broken by a handler whose level is above the lowest IPL
+possible at the first access and that writes (lost update, torn read) or reads as 16 bits (torn
+write) the location:
+
+  lost update  read and later written back by separate instructions
+  torn read    the two bytes of a 16-bit value written by the handler read by separate instructions
+  torn write   the two bytes of a 16-bit value read by the handler written by separate instructions
+
+Single instructions are atomic against interrupts (INC, DEC, BSET, BCLR, 16-bit loads and stores).
+The window follows the straight-line path (fall-through, unconditional branches, over calls) for
+at most WINDOW instructions while the IPL stays below the handler level.
+
+Every result is a candidate for review: whether the handler path can run at that moment is not
+decided here.
+"""
+import argparse, collections, json, os, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+import gen_source as g
+from analyse import Analysis
+
+WINDOW = 24
+RAM_TOP = 0x7000
+REG = {v["name"]: int(k, 16) - 0xF8000 for k, v in json.load(open(os.path.join(ROOT, "annotations",
+       "hc16z_registers.json"))).items() if not k.startswith("_")}
+READ = {"LDAA", "LDAB", "LDD", "LDE", "LDX", "LDY", "LDZ", "LDS", "LDED", "ADDA", "ADDB", "ADDD", "ADDE",
+        "ADCA", "ADCB", "ADCD", "ADCE", "SUBA", "SUBB", "SUBD", "SUBE", "SBCA", "SBCB", "SBCD", "SBCE",
+        "ANDA", "ANDB", "ANDD", "ANDE", "ORAA", "ORAB", "ORD", "ORE", "EORA", "EORB", "EORD", "EORE"}
+COMPARE = {"CMPA", "CMPB", "CPD", "CPE", "CPX", "CPY", "CPZ", "CPS", "BITA", "BITB", "TST", "TSTW",
+           "BRSET", "BRCLR"}
+WRITE = {"STAA", "STAB", "STD", "STE", "STX", "STY", "STZ", "STS", "STED", "CLR", "CLRW"}
+RMW = {"INC", "DEC", "COM", "NEG", "ASL", "ASR", "LSR", "ROL", "ROR", "INCW", "DECW", "COMW", "NEGW",
+       "ASLW", "ASRW", "LSRW", "ROLW", "RORW", "BSET", "BCLR", "BSETW", "BCLRW"}
+WIDE = {"LDD", "LDE", "LDX", "LDY", "LDZ", "LDS", "ADDD", "ADDE", "ADCD", "ADCE", "SUBD", "SUBE", "SBCD",
+        "SBCE", "ANDD", "ANDE", "ORD", "ORE", "EORD", "EORE", "CPD", "CPE", "CPX", "CPY", "CPZ", "CPS",
+        "STD", "STE", "STX", "STY", "STZ", "STS", "CLRW", "TSTW", "INCW", "DECW", "COMW", "NEGW", "ASLW",
+        "ASRW", "LSRW", "ROLW", "RORW", "BSETW", "BCLRW"}
+CALLS = {"JSR", "BSR", "LBSR"}
+
+
+def ram(i):
+    """Z-relative RAM offset of an instruction's memory operand, else None."""
+    if i.mode not in ("IND8, Z", "IND16, Z"):
+        return None
+    v = dict(i.vals)
+    off = v.get("ff", v.get("gggg"))
+    if off is None or off >= RAM_TOP:
+        return None
+    return off
+
+
+def span(i):
+    a = ram(i)
+    if a is None:
+        return ()
+    return (a, a + 1) if i.mn in WIDE else (a,)
+
+
+def unresolved(i):
+    return i.mode in ("IND8, X", "IND8, Y", "IND16, X", "IND16, Y", "IND20, X", "IND20, Y", "E, X",
+                      "E, Y", "E, Z")
+
+
+class Flow:
+    def __init__(self, an, img):
+        self.an, self.img = an, img
+        self.tables = {}
+        for base, n in an.tables.items():
+            self.tables[base] = [int.from_bytes(img[base + 2 * k:base + 2 * k + 2], "big") for k in range(n)]
+        self.indirect = self._indirect()
+
+    def _indirect(self):
+        """Indexed JMP/JSR sites -> targets of the jump table the analysis attached nearby."""
+        out = {}
+        bases = sorted(self.tables)
+        for a, i in self.an.insn.items():
+            if i.mn in ("JMP", "JSR") and i.target() is None:
+                near = [b for b in bases if 0 <= b - a <= 0x40 or 0 <= a - b <= 0x40]
+                ts = [t for b in near for t in self.tables[b] if t in self.an.insn]
+                if ts:
+                    out[a] = ts
+        return out
+
+    def succ(self, a):
+        i = self.an.insn[a]
+        out = list(self.indirect.get(a, ()))
+        t = i.target()
+        if t is not None and t in self.an.insn:
+            out.append(t)
+        if i.falls_through() and a + i.size in self.an.insn:
+            out.append(a + i.size)
+        return out
+
+    def reach(self, roots, stop=()):
+        seen, work = set(), list(roots)
+        while work:
+            a = work.pop()
+            if a in seen or a not in self.an.insn or a in stop:
+                continue
+            seen.add(a)
+            work.extend(self.succ(a))
+        return seen
+
+    def body(self, entry):
+        seen, work, calls = set(), [entry], set()
+        while work:
+            a = work.pop()
+            if a in seen or a not in self.an.insn:
+                continue
+            seen.add(a)
+            i = self.an.insn[a]
+            if i.mn in ("RTS", "RTI"):
+                continue
+            if i.mn in CALLS:
+                if i.target() in self.an.insn:
+                    calls.add(i.target())
+                calls.update(self.indirect.get(a, ()))
+                work.append(a + i.size)
+                continue
+            work.extend(self.succ(a))
+        return seen, calls
+
+
+def changes_ipl(i):
+    return i.mn in ("ORP", "ANDP", "RTI") or (i.mn == "PULM" and "CCR" in str(i))
+
+
+def ipl_flow(fl, starts):
+    """Possible IPL values before each instruction. starts: [(entry, ipl)]."""
+    an = fl.an
+    entries = {i.target() for i in an.insn.values() if i.mn in CALLS and i.target() in an.insn}
+    for t in fl.indirect.values():
+        entries.update(t)
+    direct, callees = {}, {}
+    for e in entries:
+        b, cs = fl.body(e)
+        direct[e] = any(changes_ipl(an.insn[x]) for x in b)
+        callees[e] = cs
+    mod = {e for e, d in direct.items() if d}
+    grew = True
+    while grew:
+        grew = False
+        for e, cs in callees.items():
+            if e not in mod and cs & mod:
+                mod.add(e); grew = True
+    rts = {e: {x for x in fl.body(e)[0] if an.insn[x].mn == "RTS"} for e in mod}
+    state = collections.defaultdict(set)
+    work = list(starts)
+    for _ in range(200):                     # repeat until call continuations see all callee results
+        while work:
+            a, s = work.pop()
+            if a not in an.insn or s in state[a]:
+                continue
+            state[a].add(s)
+            i = an.insn[a]
+            v = dict(i.vals)
+            n = {s}
+            if i.mn == "ORP":
+                n = {s | ((v.get("jjkk", 0) >> 5) & 7)}
+            elif i.mn == "ANDP":
+                n = {s & ((v.get("jjkk", 0xFFFF) >> 5) & 7)}
+            elif i.mn == "PULM" and "CCR" in str(i):
+                n = set(range(8))
+            elif i.mn == "RTI":
+                continue
+            if i.mn in CALLS:
+                targets = [i.target()] if i.target() in an.insn else list(fl.indirect.get(a, ()))
+                after = set()
+                for t in targets:
+                    for x in n:
+                        work.append((t, x))
+                    if t in mod:
+                        for r in rts[t]:
+                            after |= state.get(r, set())
+                    else:
+                        after |= n
+                for x in after:
+                    work.append((a + i.size, x))
+                continue
+            for b in fl.succ(a):
+                for x in n:
+                    work.append((b, x))
+        for a, i in an.insn.items():         # requeue call continuations with new callee results
+            if i.mn in CALLS and i.target() in mod and a in state:
+                for r in rts[i.target()]:
+                    for x in state.get(r, ()):
+                        if x not in state[a + i.size]:
+                            work.append((a + i.size, x))
+        if not work:
+            break
+    return state
+
+
+def init_value(an, reg, wide):
+    """Immediate stored to a register by the init code (LDD/LDAA #v directly before the store)."""
+    off = REG[reg]
+    addrs = sorted(an.insn)
+    pos = {a: k for k, a in enumerate(addrs)}
+    for a, i in an.insn.items():
+        if i.mn in ("STD", "STAA", "STAB") and dict(i.vals).get("gggg") == off:
+            p = an.insn[addrs[pos[a] - 1]]
+            if p.mn in ("LDD", "LDAA", "LDAB") and p.mode.startswith("IMM"):
+                v = dict(p.vals)
+                return v.get("jjkk", v.get("ii")), i.mn
+    return None, None
+
+
+def levels(an):
+    lv, info = {}, {}
+    picr, _ = init_value(an, "PICR", True)
+    if picr is not None:
+        lv[picr & 0xFF] = ("PIT", (picr >> 8) & 7)
+        info["PICR"] = "$%04X" % picr
+    icr, _ = init_value(an, "ICR", True)
+    if icr is not None:
+        base = icr & 0xF0
+        names = ["GPT adjusted", "GPT IC1", "GPT IC2", "GPT IC3", "GPT OC1", "GPT OC2", "GPT OC3", "GPT OC4",
+                 "GPT IC4/OC5", "GPT TOF", "GPT PAOV", "GPT PAI"]
+        ipa = icr >> 12                  # the source moved to the adjusted-channel vector (base + 0)
+        if 1 <= ipa <= 11:
+            names[0] = names[ipa] + " (adjusted, IPA $%X)" % ipa
+        for k, n in enumerate(names):
+            lv[base + k] = (n, (icr >> 8) & 7)
+        info["ICR"] = "$%04X" % icr
+    qilr, how = init_value(an, "QILR", False)
+    if qilr is not None:
+        if how == "STD":
+            sci, qivr = qilr >> 8 & 7, qilr & 0xFE
+        else:
+            q, _ = init_value(an, "QIVR", False)
+            sci, qivr = qilr & 7, (q or 0) & 0xFE
+        lv[qivr] = ("SCI", sci)
+        lv[qivr | 1] = ("QSPI", (qilr >> (11 if how == "STD" else 3)) & 7)
+        info["QILR"] = "$%X" % qilr
+    for n in range(1, 8):
+        lv.setdefault(0x10 + n, ("IRQ%d" % n, n))
+    return lv, info
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("image")
+    ap.add_argument("--json")
+    a = ap.parse_args()
+    img = open(a.image, "rb").read()
+    pn = os.path.splitext(os.path.basename(a.image))[0]
+    an = Analysis(img).run()
+    try:
+        own, ref = g.annotation_set(img, pn)
+        names = g.Names(an, img, own, ref)
+        rname = lambda off: names.ram_name(off) if hasattr(names, "ram_name") else (own.get("ram") or {}).get("%04X" % off)
+    except Exception:
+        names, rname = None, lambda off: None
+    ramn = {}
+    try:
+        ramn = {int(k, 16): v for k, v in json.load(open(os.path.join(ROOT, "annotations", "ports", pn, "ram.json"))).items()
+                if not k.startswith("_")} if os.path.exists(os.path.join(ROOT, "annotations", "ports", pn, "ram.json")) else \
+               {int(k, 16): v for k, v in json.load(open(os.path.join(ROOT, "annotations", "ram.json"))).items() if not k.startswith("_")}
+    except Exception:
+        pass
+    vname = lambda off: ramn.get(off, "$%04X" % off)
+    fl = Flow(an, img)
+    vecs = an.vectors()
+    reset = vecs[0][0]
+    lv, info = levels(an)
+    handlers = {}
+    restart = []
+    for t, w in vecs:
+        if t == reset or t not in an.insn:
+            continue
+        n = int(w.split()[1]) if w.startswith("vector") else None
+        if reset in fl.reach([t]):
+            restart.append(w)
+            continue
+        name, level = lv.get(n, ("vector $%02X" % n if n is not None else w, 7))
+        handlers.setdefault(t, (name, level, w))
+    ctx = {}                                # instruction -> set of context names
+    for t, (name, level, _) in handlers.items():
+        for x in fl.reach([t], stop={reset}):
+            ctx.setdefault(x, set()).add(name)
+    main_ctx = fl.reach([reset])
+    for x in main_ctx:
+        ctx.setdefault(x, set()).add("main")
+    state = ipl_flow(fl, [(reset, 7)] + [(t, lvl) for t, (_, lvl, _) in handlers.items()])
+    hl = {name: level for _, (name, level, _) in handlers.items()}
+    written = collections.defaultdict(lambda: collections.defaultdict(set))   # byte -> handler -> insns
+    read16 = collections.defaultdict(lambda: collections.defaultdict(set))
+    write16 = collections.defaultdict(lambda: collections.defaultdict(set))
+    unres = 0
+    for x, cs in ctx.items():
+        i = an.insn[x]
+        for c in cs - {"main"}:
+            if unresolved(i) and (i.mn in WRITE or i.mn in RMW):
+                unres += 1
+            if i.mn in WRITE or i.mn in RMW:
+                for b in span(i):
+                    written[b][c].add(x)
+            if i.mn in WIDE and (i.mn in READ or i.mn in COMPARE) and ram(i) is not None:
+                read16[ram(i)][c].add(x)
+            if i.mn in WIDE and i.mn in WRITE and ram(i) is not None:
+                write16[ram(i)][c].add(x)
+    rname = lambda x: names.name(x) if names else "$%05X" % x
+    def where(x):
+        if not names:
+            return "$%05X" % x
+        best = max((k for k in names.labels if k <= x and not names.labels[k].startswith("L")), default=None) \
+            if hasattr(names, "labels") else None
+        return "$%05X (%s)" % (x, names.labels[best]) if best is not None else "$%05X" % x
+    def window(x, lowest):
+        out, b = [], x
+        i = an.insn[b]
+        t = i.target()
+        b = t if i.mn in ("BRA", "LBRA", "JMP") and t in an.insn else b + i.size
+        while len(out) < WINDOW and b in an.insn:
+            j = an.insn[b]
+            if not state.get(b) or min(state[b]) > lowest:
+                break
+            out.append(b)
+            if j.mn in ("RTS", "RTI") or (j.mn == "JMP" and j.target() is None):
+                break
+            t = j.target()
+            b = t if j.mn in ("BRA", "LBRA", "JMP") and t in an.insn else b + j.size
+        return out
+    found = {}
+    for x, cs in ctx.items():
+        i = an.insn[x]
+        if not state.get(x) or i.mn in RMW:
+            continue
+        low = min(state[x])
+        pre = {h for h, l in hl.items() if l > low}
+        if not pre:
+            continue
+        w = None
+        def pre_hits(table, b):
+            return {h: ys for h, ys in table.get(b, {}).items() if h in pre and h not in cs}
+        if i.mn in READ:
+            for b in span(i):
+                hit = pre_hits(written, b)
+                if hit:
+                    w = w if w is not None else window(x, low)
+                    st = next((y for y in w if an.insn[y].mn in WRITE and b in span(an.insn[y])), None)
+                    if st is not None:
+                        found[("lost update", b, x, st)] = (hit, cs)
+        if (i.mn in READ or i.mn in COMPARE) and i.mn not in WIDE and ram(i) is not None:
+            b = ram(i)
+            for lo in (b - 1, b):
+                hit = pre_hits(write16, lo)
+                if hit:
+                    w = w if w is not None else window(x, low)
+                    other = lo + 1 if b == lo else lo
+                    nx = next((y for y in w if (an.insn[y].mn in READ or an.insn[y].mn in COMPARE)
+                               and an.insn[y].mn not in WIDE and ram(an.insn[y]) == other), None)
+                    if nx is not None:
+                        found[("torn read", lo, x, nx)] = (hit, cs)
+        if i.mn in WRITE and i.mn not in WIDE and ram(i) is not None:
+            b = ram(i)
+            for lo in (b - 1, b):
+                hit = pre_hits(read16, lo)
+                if hit:
+                    w = w if w is not None else window(x, low)
+                    other = lo + 1 if b == lo else lo
+                    nx = next((y for y in w if an.insn[y].mn in WRITE and an.insn[y].mn not in WIDE
+                               and ram(an.insn[y]) == other), None)
+                    if nx is not None:
+                        found[("torn write", lo, x, nx)] = (hit, cs)
+    rows = []
+    for (kind, b, x, y), (hit, cs) in sorted(found.items(), key=lambda k: (k[0][0], k[0][2])):
+        rows.append(dict(kind=kind, var=vname(b), addr="$%04X" % b, first=where(x), second=where(y),
+                         context=sorted(cs), ipl=sorted(state[x]),
+                         handlers={h: ["$%05X" % z for z in sorted(ys)] for h, ys in sorted(hit.items())}))
+    rep = dict(image=pn, levels=info, handlers={"$%05X" % t: dict(name=n, level=l, vector=w)
+                                                for t, (n, l, w) in sorted(handlers.items())},
+               restart_vectors=len(restart), instructions=len(an.insn), main_context=len(main_ctx),
+               unresolved_handler_writes=unres, indirect_sites=len(fl.indirect), candidates=rows)
+    print("%s: %d instructions, %d in main context; init %s" % (pn, len(an.insn), len(main_ctx),
+          ", ".join("%s %s" % kv for kv in info.items())))
+    print("Handlers: %s; %d restart vectors left out" % (
+        ", ".join("%s L%d" % (n, l) for _, (n, l, _) in sorted(handlers.items(), key=lambda kv: -kv[1][1])), len(restart)))
+    print("Handler writes through X, Y or E not resolved: %d" % unres)
+    print("Candidates: %d" % len(rows))
+    for r in rows:
+        print("  %-11s %-28s %s  %s -> %s  ctx %s IPL %s  preempted by %s" % (
+            r["kind"], r["var"], r["addr"], r["first"], r["second"], ",".join(r["context"]),
+            ",".join(map(str, r["ipl"])), ", ".join("%s(L%d)" % (h, hl[h]) for h in r["handlers"])))
+    if a.json:
+        json.dump(rep, open(a.json, "w"), indent=1)
+        open(a.json, "a").write("\n")
+
+
+if __name__ == "__main__":
+    main()
