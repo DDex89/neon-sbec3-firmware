@@ -134,6 +134,86 @@
   "DiagStatusFlags": {
    "en": "Reviewed on 04887050: ObdMonitorMain copies and rewrites the byte while IC1 (misfire, bit 4) and the PIT readiness path (bit 5) set and clear bits: OBD status only.",
    "ru": "Разобрано на 04887050: ObdMonitorMain копирует и переписывает байт, а IC1 (пропуски, бит 4) и путь готовности в PIT (бит 5) устанавливают и сбрасывают биты: только статус OBD."
+  },
+  "$039B@MainLoop": {
+   "en": "Reviewed on 04887050 ($039B) and 05293013AC ($03B5): the main loop pacing counter (LoopTickCounter in family E). The PIT handler increments it every tick; MainLoop waits until it reaches 14, then clears it with LDAA, CMPA #$0E, CLR at IPL 0. A PIT tick between the read and the clear is lost, so that loop pass waits one tick longer. Timing only, no state is corrupted.",
+   "ru": "Разобрано на 04887050 ($039B) и 05293013AC ($03B5): счётчик темпа главного цикла (LoopTickCounter в семействе E). Обработчик PIT увеличивает его каждый тик; MainLoop ждёт, пока он дойдёт до 14, и обнуляет его через LDAA, CMPA #$0E, CLR при IPL 0. Тик PIT между чтением и обнулением теряется, и этот проход цикла ждёт на один тик дольше. Только тайминг, состояние не портится."
+  },
+  "$03B5@MainLoop": {
+   "en": "Reviewed on 04887050 ($039B) and 05293013AC ($03B5): the main loop pacing counter (LoopTickCounter in family E). The PIT handler increments it every tick; MainLoop waits until it reaches 14, then clears it with LDAA, CMPA #$0E, CLR at IPL 0. A PIT tick between the read and the clear is lost, so that loop pass waits one tick longer. Timing only, no state is corrupted.",
+   "ru": "Разобрано на 04887050 ($039B) и 05293013AC ($03B5): счётчик темпа главного цикла (LoopTickCounter в семействе E). Обработчик PIT увеличивает его каждый тик; MainLoop ждёт, пока он дойдёт до 14, и обнуляет его через LDAA, CMPA #$0E, CLR при IPL 0. Тик PIT между чтением и обнулением теряется, и этот проход цикла ждёт на один тик дольше. Только тайминг, состояние не портится."
+  },
+  "$06C7@MainLoopCounters": {
+   "en": "Reviewed on 04887050 ($06C7) and 05293013AC ($06D5): a 16-bit saturating counter of main-loop passes while FieldFlags bit 3 is set (LDD, ADDD #1, STD). The PIT alternator field path clears it when battery voltage or RPM is out of range (CLRW $05606 on 04887050). A clear between the read and the store is lost once and the count continues from the old value.",
+   "ru": "Разобрано на 04887050 ($06C7) и 05293013AC ($06D5): 16-битный насыщающийся счётчик проходов главного цикла, пока установлен бит 3 FieldFlags (LDD, ADDD #1, STD). Путь управления обмоткой возбуждения генератора в PIT обнуляет его, когда напряжение или обороты вне диапазона (CLRW $05606 на 04887050). Обнуление между чтением и записью один раз теряется, и счёт продолжается со старого значения."
+  },
+  "$06C8@MainLoopCounters": {
+   "en": "Reviewed on 04887050 ($06C7) and 05293013AC ($06D5): a 16-bit saturating counter of main-loop passes while FieldFlags bit 3 is set (LDD, ADDD #1, STD). The PIT alternator field path clears it when battery voltage or RPM is out of range (CLRW $05606 on 04887050). A clear between the read and the store is lost once and the count continues from the old value.",
+   "ru": "Разобрано на 04887050 ($06C7) и 05293013AC ($06D5): 16-битный насыщающийся счётчик проходов главного цикла, пока установлен бит 3 FieldFlags (LDD, ADDD #1, STD). Путь управления обмоткой возбуждения генератора в PIT обнуляет его, когда напряжение или обороты вне диапазона (CLRW $05606 на 04887050). Обнуление между чтением и записью один раз теряется, и счёт продолжается со старого значения."
+  },
+  "$06D5@MainLoopCounters": {
+   "en": "Reviewed on 04887050 ($06C7) and 05293013AC ($06D5): a 16-bit saturating counter of main-loop passes while FieldFlags bit 3 is set (LDD, ADDD #1, STD). The PIT alternator field path clears it when battery voltage or RPM is out of range (CLRW $05606 on 04887050). A clear between the read and the store is lost once and the count continues from the old value.",
+   "ru": "Разобрано на 04887050 ($06C7) и 05293013AC ($06D5): 16-битный насыщающийся счётчик проходов главного цикла, пока установлен бит 3 FieldFlags (LDD, ADDD #1, STD). Путь управления обмоткой возбуждения генератора в PIT обнуляет его, когда напряжение или обороты вне диапазона (CLRW $05606 на 04887050). Обнуление между чтением и записью один раз теряется, и счёт продолжается со старого значения."
+  },
+  "$06D6@MainLoopCounters": {
+   "en": "Reviewed on 04887050 ($06C7) and 05293013AC ($06D5): a 16-bit saturating counter of main-loop passes while FieldFlags bit 3 is set (LDD, ADDD #1, STD). The PIT alternator field path clears it when battery voltage or RPM is out of range (CLRW $05606 on 04887050). A clear between the read and the store is lost once and the count continues from the old value.",
+   "ru": "Разобрано на 04887050 ($06C7) и 05293013AC ($06D5): 16-битный насыщающийся счётчик проходов главного цикла, пока установлен бит 3 FieldFlags (LDD, ADDD #1, STD). Путь управления обмоткой возбуждения генератора в PIT обнуляет его, когда напряжение или обороты вне диапазона (CLRW $05606 на 04887050). Обнуление между чтением и записью один раз теряется, и счёт продолжается со старого значения."
+  },
+  "$030B@SpeedCtlControl": {
+   "en": "Low byte of VehicleSpeedRaw; see VehicleSpeedRaw.",
+   "ru": "Младший байт VehicleSpeedRaw; см. VehicleSpeedRaw."
+  },
+  "$0322@SpeedCtlControl": {
+   "en": "Low byte of VehicleSpeedRaw; see VehicleSpeedRaw.",
+   "ru": "Младший байт VehicleSpeedRaw; см. VehicleSpeedRaw."
+  },
+  "$0215@MisfireEnableMain": {
+   "en": "Low byte of MisfireNoisePeak; see MisfireNoisePeak.",
+   "ru": "Младший байт MisfireNoisePeak; см. MisfireNoisePeak."
+  },
+  "$022D@MisfireEnableMain": {
+   "en": "Low byte of MisfireNoisePeak; see MisfireNoisePeak.",
+   "ru": "Младший байт MisfireNoisePeak; см. MisfireNoisePeak."
+  },
+  "$00AF@O2HeaterMonitor": {
+   "en": "Reviewed on 04887050 ($00AF) and 05293013AC ($00B7): the O2 heater monitor status byte, updated with LDAB/ANDB/ORAB/STAB while the PIT clear-codes path clears all monitor status bytes. Same case as MonStatusEgrFlow (diagnostics only).",
+   "ru": "Разобрано на 04887050 ($00AF) и 05293013AC ($00B7): байт статуса монитора подогрева O2, обновляется через LDAB/ANDB/ORAB/STAB, а путь стирания кодов в PIT обнуляет все байты статуса мониторов. Тот же случай, что MonStatusEgrFlow (только диагностика)."
+  },
+  "$00B7@O2HeaterMonitor": {
+   "en": "Reviewed on 04887050 ($00AF) and 05293013AC ($00B7): the O2 heater monitor status byte, updated with LDAB/ANDB/ORAB/STAB while the PIT clear-codes path clears all monitor status bytes. Same case as MonStatusEgrFlow (diagnostics only).",
+   "ru": "Разобрано на 04887050 ($00AF) и 05293013AC ($00B7): байт статуса монитора подогрева O2, обновляется через LDAB/ANDB/ORAB/STAB, а путь стирания кодов в PIT обнуляет все байты статуса мониторов. Тот же случай, что MonStatusEgrFlow (только диагностика)."
+  },
+  "$026A@TransMilRequest": {
+   "en": "Reviewed on 04887050 ($026A) and 05293013AC ($0284): TransMilRequest updates the transmission MIL request byte with LDAB … STAB around a fault report, while the PIT clear-codes path clears it: a clear in between is undone (diagnostics only).",
+   "ru": "Разобрано на 04887050 ($026A) и 05293013AC ($0284): TransMilRequest обновляет байт запроса MIL от трансмиссии через LDAB … STAB вокруг регистрации неисправности, а путь стирания кодов в PIT обнуляет его: обнуление между ними отменяется (только диагностика)."
+  },
+  "$0284@TransMilRequest": {
+   "en": "Reviewed on 04887050 ($026A) and 05293013AC ($0284): TransMilRequest updates the transmission MIL request byte with LDAB … STAB around a fault report, while the PIT clear-codes path clears it: a clear in between is undone (diagnostics only).",
+   "ru": "Разобрано на 04887050 ($026A) и 05293013AC ($0284): TransMilRequest обновляет байт запроса MIL от трансмиссии через LDAB … STAB вокруг регистрации неисправности, а путь стирания кодов в PIT обнуляет его: обнуление между ними отменяется (только диагностика)."
+  },
+  "$009B@MilLampUpdate": {
+   "en": "Reviewed on 04887050 ($009B) and 05293013AC ($00A2): MilLampUpdate counts up a saturating counter that belongs to the stored-fault list; when IC1 records a new fault it shifts the list and clears the counter ($1BE5E CLR on 04887050). A clear between LDAA/INCA and STAA is lost once (diagnostics only).",
+   "ru": "Разобрано на 04887050 ($009B) и 05293013AC ($00A2): MilLampUpdate увеличивает насыщающийся счётчик, относящийся к списку сохранённых неисправностей; когда IC1 записывает новую неисправность, он сдвигает список и обнуляет счётчик ($1BE5E CLR на 04887050). Обнуление между LDAA/INCA и STAA один раз теряется (только диагностика)."
+  },
+  "$00A2@MilLampUpdate": {
+   "en": "Reviewed on 04887050 ($009B) and 05293013AC ($00A2): MilLampUpdate counts up a saturating counter that belongs to the stored-fault list; when IC1 records a new fault it shifts the list and clears the counter ($1BE5E CLR on 04887050). A clear between LDAA/INCA and STAA is lost once (diagnostics only).",
+   "ru": "Разобрано на 04887050 ($009B) и 05293013AC ($00A2): MilLampUpdate увеличивает насыщающийся счётчик, относящийся к списку сохранённых неисправностей; когда IC1 записывает новую неисправность, он сдвигает список и обнуляет счётчик ($1BE5E CLR на 04887050). Обнуление между LDAA/INCA и STAA один раз теряется (только диагностика)."
+  },
+  "MisfireRecordD9": {
+   "en": "Reviewed on 04887050: MisfireFaultRecord counts the record byte up (LDAB, INCB, ORAB #$80, STAB) while the PIT clear-codes path clears it ($1FC38): diagnostics only.",
+   "ru": "Разобрано на 04887050: MisfireFaultRecord увеличивает байт записи (LDAB, INCB, ORAB #$80, STAB), а путь стирания кодов в PIT обнуляет его ($1FC38): только диагностика."
+  },
+  "$086C@HardwareCheck": {
+   "en": "Reviewed on 04887050: an external output register above RAM. HardwareCheck compares it with $961B under mask $9E3F and, if it differs, rewrites the whole word; IRQ2 (PurgeDutyOutput) sets and clears bit 13, which the mask excludes. The rewrite also clears bit 13, and an IRQ2 change between the read and the write is lost. Happens only when the register has already been found wrong; purge output is off until the next IRQ2.",
+   "ru": "Разобрано на 04887050: внешний выходной регистр выше ОЗУ. HardwareCheck сравнивает его с $961B по маске $9E3F и при расхождении переписывает всё слово; IRQ2 (PurgeDutyOutput) устанавливает и сбрасывает бит 13, который маска исключает. Перезапись также сбрасывает бит 13, а изменение в IRQ2 между чтением и записью теряется. Происходит только когда регистр уже найден неверным; выход продувки выключен до следующего IRQ2."
+  },
+  "$086D@HardwareCheck": {
+   "en": "Reviewed on 04887050: an external output register above RAM. HardwareCheck compares it with $961B under mask $9E3F and, if it differs, rewrites the whole word; IRQ2 (PurgeDutyOutput) sets and clears bit 13, which the mask excludes. The rewrite also clears bit 13, and an IRQ2 change between the read and the write is lost. Happens only when the register has already been found wrong; purge output is off until the next IRQ2.",
+   "ru": "Разобрано на 04887050: внешний выходной регистр выше ОЗУ. HardwareCheck сравнивает его с $961B по маске $9E3F и при расхождении переписывает всё слово; IRQ2 (PurgeDutyOutput) устанавливает и сбрасывает бит 13, который маска исключает. Перезапись также сбрасывает бит 13, а изменение в IRQ2 между чтением и записью теряется. Происходит только когда регистр уже найден неверным; выход продувки выключен до следующего IRQ2."
+  },
+  "IoInputs0": {
+   "en": "Reviewed on 04887050: input register reads; each BRSET/BRCLR tests a separate bit at a different moment. Not a data race.",
+   "ru": "Разобрано на 04887050: чтения входного регистра; каждая BRSET/BRCLR проверяет отдельный бит в свой момент. Это не гонка данных."
   }
  }
 }
