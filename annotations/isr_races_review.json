@@ -54,6 +54,58 @@
   "KnockEventCount": {
    "en": "Reviewed on 04887050: IC1 clears KnockEventCount ($1D57E CLR); KnockLearn and KnockEventDecayStep read it and write back a cleared or decremented value (LDAB/LDAA ... CLR/STAA): an IC1 clear in between is replaced by the decremented old value.",
    "ru": "Разобрано на 04887050: IC1 обнуляет KnockEventCount ($1D57E CLR); KnockLearn и KnockEventDecayStep читают его и записывают обнулённое или уменьшенное значение (LDAB/LDAA ... CLR/STAA): обнуление в IC1 между ними заменяется уменьшенным старым значением."
+  },
+  "FuelModeFlags2": {
+   "en": "Reviewed on 04887050: FuelCutControl loads the whole byte into B at its start ($06484), changes bits 5-7 along the routine and stores B back at its end ($066F4); IC1 sets or clears bit 2 ($0A0BA BCLR, $0A0C2 BSET) in the O2 cell logic. An IC1 change anywhere in that long window is undone by the store; IC1 sets the bit again on a later event.",
+   "ru": "Разобрано на 04887050: FuelCutControl в начале загружает весь байт в B ($06484), по ходу меняет биты 5-7 и в конце записывает B обратно ($066F4); IC1 в логике ячеек O2 устанавливает или сбрасывает бит 2 ($0A0BA BCLR, $0A0C2 BSET). Изменение в IC1 в любой точке этого длинного окна отменяется записью; IC1 снова выставит бит на одном из следующих событий."
+  },
+  "O2SwitchFlags": {
+   "en": "Reviewed on 04887050: O2CellSelect3x3 copies the byte to Scratch0 ($08984), changes bit 2 there and stores the whole byte back ($089C4); IC1 toggles bit 1 with BSET/BCLR ($088EC, $08908). An IC1 toggle between the copy and the store is lost.",
+   "ru": "Разобрано на 04887050: O2CellSelect3x3 копирует байт в Scratch0 ($08984), меняет там бит 2 и записывает весь байт обратно ($089C4); IC1 переключает бит 1 через BSET/BCLR ($088EC, $08908). Переключение в IC1 между копированием и записью теряется."
+  },
+  "IdleFuelUpCount": {
+   "en": "Reviewed on 04887050: IC1 counts it up to a calibrated limit ($0EB06 STAA after INCA); IdleEnrichment compares it with its threshold and clears it (LDAA, CMPA, CLR): an IC1 increment between them is lost. Same for IdleFuelDownCount ($0EB18).",
+   "ru": "Разобрано на 04887050: IC1 считает его вверх до калиброванного предела ($0EB06 STAA после INCA); IdleEnrichment сравнивает с порогом и обнуляет (LDAA, CMPA, CLR): инкремент в IC1 между ними теряется. То же для IdleFuelDownCount ($0EB18)."
+  },
+  "IdleFuelDownCount": {
+   "en": "See IdleFuelUpCount.",
+   "ru": "См. IdleFuelUpCount."
+  },
+  "FlexEthanol": {
+   "en": "Reviewed on 04887050: two writers step the same byte, FlexSensorCheck in the main loop (LDAA ... STAA $0E with limits) and IC1 (DECA/INCA, STAA at $0EB90, $0EBC6); the later store wins and the other step is lost. Only matters with the FlexFuel option (deferred in ReCore).",
+   "ru": "Разобрано на 04887050: один байт меняют по шагам два писателя, FlexSensorCheck в основном цикле (LDAA ... STAA $0E с ограничениями) и IC1 (DECA/INCA, STAA на $0EB90, $0EBC6); побеждает последняя запись, второй шаг теряется. Имеет значение только с опцией FlexFuel (в ReCore отложена)."
+  },
+  "OutputDriverFaults": {
+   "en": "Reviewed on 04887050: OutputTestDispatch ORs bits in with LDAA/ORAA/STAA ($13858) while IC1 does the same ($0789A); fault bits set by IC1 in between are lost. Only during the output test (diagnostics).",
+   "ru": "Разобрано на 04887050: OutputTestDispatch добавляет биты через LDAA/ORAA/STAA ($13858), а IC1 делает то же ($0789A); биты неисправностей, выставленные IC1 между ними, теряются. Только во время теста выходов (диагностика)."
+  },
+  "VehicleSpeedRaw": {
+   "en": "Reviewed on 04887050: the IC3 speed-sensor handler stores the new 16-bit value ($05320 STD); SpeedCtlControl reads it (LDD $105D2) and stores its own value back (STX $105D6) to restart its measurement: an IC3 store between the two is lost (speed control only).",
+   "ru": "Разобрано на 04887050: обработчик датчика скорости IC3 записывает новое 16-битное значение ($05320 STD); SpeedCtlControl читает его (LDD $105D2) и записывает обратно своё значение (STX $105D6), начиная новое измерение: запись IC3 между ними теряется (только круиз-контроль)."
+  },
+  "ControlFlags943": {
+   "en": "Reviewed on 04887050: FanRelayControl and ActuatorTestMain update the 16-bit flag word with ORD/ANDD followed by STD (separate read and write); the PIT handler sets and clears bit 1 (MTV control, $16E4C BCLR, $16E62 BSET) and the PAI handler stores the word ($05154). A handler change between the read and the store is undone until the handler writes it again.",
+   "ru": "Разобрано на 04887050: FanRelayControl и ActuatorTestMain обновляют 16-битное слово флагов через ORD/ANDD и затем STD (раздельные чтение и запись); обработчик PIT устанавливает и сбрасывает бит 1 (управление MTV, $16E4C BCLR, $16E62 BSET), обработчик PAI записывает слово ($05154). Изменение в обработчике между чтением и записью отменяется, пока обработчик не запишет его снова."
+  },
+  "TipInSteps": {
+   "en": "Reviewed on 04887050: TipInSparkControl clears TipInSteps inside an ORP #$00E0 section on its main path, but on the spark-fault path it reads it ($1C568) and clears it ($1C5F4) unmasked, while IC1 counts it up ($0EA56): an IC1 increment there is lost.",
+   "ru": "Разобрано на 04887050: TipInSparkControl на основном пути обнуляет TipInSteps внутри секции ORP #$00E0, но на пути неисправности зажигания читает ($1C568) и обнуляет ($1C5F4) его без маски, а IC1 увеличивает его ($0EA56): инкремент в IC1 там теряется."
+  },
+  "MisfireNoisePeak": {
+   "en": "Reviewed on 04887050: MisfireEnableMain decays the 16-bit peak (LDE, EMUL, STE $1995C) while IC1 raises it to a new maximum ($19AEA STE): a new peak in between is lost (misfire noise floor estimate).",
+   "ru": "Разобрано на 04887050: MisfireEnableMain уменьшает 16-битный пик (LDE, EMUL, STE $1995C), а IC1 поднимает его до нового максимума ($19AEA STE): новый пик между ними теряется (оценка уровня шума для пропусков зажигания)."
+  },
+  "FaultPending1": {
+   "en": "Reviewed on 04887050: FaultPendingAge reads the pending code (LDD $1BA1A), counts it down and clears it ($1BA28 CLR); IC1 stores a new pending code ($1BD80): a code stored in between is cleared and must be detected again. Same for FaultPending2.",
+   "ru": "Разобрано на 04887050: FaultPendingAge читает ожидающий код (LDD $1BA1A), считает вниз и обнуляет его ($1BA28 CLR); IC1 записывает новый ожидающий код ($1BD80): код, записанный между ними, обнуляется и должен быть обнаружен заново. То же для FaultPending2."
+  },
+  "FaultPending2": {
+   "en": "See FaultPending1.",
+   "ru": "См. FaultPending1."
+  },
+  "MonStatusEgrFlow": {
+   "en": "Reviewed on 04887050: EgrFlowReport updates the byte with LDAB/ANDB/STAB while the PIT handler clears all monitor status bytes on the clear-codes path (MonitorFlagsClear, $1FC24): a clear in between leaves the old EGR monitor status (diagnostics only).",
+   "ru": "Разобрано на 04887050: EgrFlowReport обновляет байт через LDAB/ANDB/STAB, а обработчик PIT на пути стирания кодов обнуляет все байты статуса мониторов (MonitorFlagsClear, $1FC24): обнуление между ними оставляет старый статус монитора EGR (только диагностика)."
   }
  }
 }
