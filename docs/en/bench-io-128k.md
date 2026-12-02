@@ -87,6 +87,35 @@ around it. Result for the ECU-Test-Bench candidate NEON_420A_CANDIDATE_01, both 
   instruction time doubled the result is the same; tripled, the cam interrupt is served too
   late at 6000 rpm and above and reads the wrong crank level.
 
+Speed changes and single faults (`--scenarios`, locking polarity, one fault in the third cycle at
+800 and 3000 rpm; both ROMs alike; `--scenarios --check` compares with the recorded table):
+
+- Speed ramps 150->3000 rpm over three cycles, 150->1500 rpm in one, 6000->800 rpm over two and
+  800->5000 rpm in one: no drop, correct cylinder index throughout.
+- One missing crank pulse (any of the four references before a TDC) or one missing cam window:
+  one drop where a reference first meets the wrong cam level (for a crank pulse the first
+  reference of the next group, 120-180° after the missing pulse; for a cam window its first
+  reference, 61° after the window should have started), resync at the next cam edge, correct
+  index after it; no 4th reference with a wrong index before the drop. `CamCrankCount689` counted once except in one 800 rpm case: the code counts only under
+  its speed conditions (`EngineStateFlags` bit 7, `SparkFlags` bit 5, the word at $F8363 below
+  $EA).
+- Crank glitches: the IC1 filter rejected a 10 µs low pulse and a 20 µs high notch; a 20 µs low
+  pulse or a 200 µs pulse either way was taken as a reference: one drop, resync 270° later. The
+  filter runs only while the byte at $F8363 (port name `RefPeriod`, written by
+  `PeriodChangeTrack`) is zero; it was zero at every glitch in the model.
+- Cam glitches: a cam pulse of up to 200 µs in the low gap was ignored, because the interrupt
+  needs PAOVF, 256 TCNT counts (about 244 µs) at the active level since the last clear; 300 µs
+  was taken as a cam edge: one drop. A 20 µs notch in the 210° window was taken as a cam edge
+  but agreed with the pattern; 200 µs: one drop.
+- A 10 µs crank pulse exactly at the 200° cam edge: IC1 rejected it, but the cam interrupt read
+  the crank pin during it and set the index of the other cylinder pair. Two groups ran with the
+  wrong index, with no drop and no code, until the next cam edge 420° later. With the
+  instruction time doubled the read falls after the pulse and nothing happens, so the outcome
+  depends on how soon the real interrupt reads PORTGP.
+
+The model has no main loop or PIT, so whatever they write to these flags is missing. Repeated
+faults, noise bursts and timing jitter were not run.
+
 This is a model against a candidate pattern. The input polarity, the cam phase and TDC still
 need the bench and the car.
 

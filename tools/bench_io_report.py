@@ -155,6 +155,35 @@ around it. Result for the ECU-Test-Bench candidate NEON_420A_CANDIDATE_01, both 
   instruction time doubled the result is the same; tripled, the cam interrupt is served too
   late at 6000 rpm and above and reads the wrong crank level.
 
+Speed changes and single faults (`--scenarios`, locking polarity, one fault in the third cycle at
+800 and 3000 rpm; both ROMs alike; `--scenarios --check` compares with the recorded table):
+
+- Speed ramps 150->3000 rpm over three cycles, 150->1500 rpm in one, 6000->800 rpm over two and
+  800->5000 rpm in one: no drop, correct cylinder index throughout.
+- One missing crank pulse (any of the four references before a TDC) or one missing cam window:
+  one drop where a reference first meets the wrong cam level (for a crank pulse the first
+  reference of the next group, 120-180° after the missing pulse; for a cam window its first
+  reference, 61° after the window should have started), resync at the next cam edge, correct
+  index after it; no 4th reference with a wrong index before the drop. `CamCrankCount689` counted once except in one 800 rpm case: the code counts only under
+  its speed conditions (`EngineStateFlags` bit 7, `SparkFlags` bit 5, the word at $F8363 below
+  $EA).
+- Crank glitches: the IC1 filter rejected a 10 µs low pulse and a 20 µs high notch; a 20 µs low
+  pulse or a 200 µs pulse either way was taken as a reference: one drop, resync 270° later. The
+  filter runs only while the byte at $F8363 (port name `RefPeriod`, written by
+  `PeriodChangeTrack`) is zero; it was zero at every glitch in the model.
+- Cam glitches: a cam pulse of up to 200 µs in the low gap was ignored, because the interrupt
+  needs PAOVF, 256 TCNT counts (about 244 µs) at the active level since the last clear; 300 µs
+  was taken as a cam edge: one drop. A 20 µs notch in the 210° window was taken as a cam edge
+  but agreed with the pattern; 200 µs: one drop.
+- A 10 µs crank pulse exactly at the 200° cam edge: IC1 rejected it, but the cam interrupt read
+  the crank pin during it and set the index of the other cylinder pair. Two groups ran with the
+  wrong index, with no drop and no code, until the next cam edge 420° later. With the
+  instruction time doubled the read falls after the pulse and nothing happens, so the outcome
+  depends on how soon the real interrupt reads PORTGP.
+
+The model has no main loop or PIT, so whatever they write to these flags is missing. Repeated
+faults, noise bursts and timing jitter were not run.
+
 This is a model against a candidate pattern. The input polarity, the cam phase and TDC still
 need the bench and the car.
 
@@ -262,6 +291,37 @@ $0335, $033F на 05293013AC).
 - Обработчик IC1 на 4-м импульсе выполняет около 1600 команд. С удвоенным временем команд в
   модели результат тот же; с утроенным на 6000 об/мин и выше прерывание распредвала
   обслуживается слишком поздно и читает неверный уровень коленвала.
+
+Изменение оборотов и одиночные сбои (`--scenarios`, полярность с синхронизацией, один сбой в
+третьем цикле на 800 и 3000 об/мин; у обеих прошивок одинаково; `--scenarios --check` сверяет с
+записанной таблицей):
+
+- Разгоны и торможения 150->3000 об/мин за три цикла, 150->1500 за один, 6000->800 за два и
+  800->5000 за один: без сбросов, номер цилиндра верный всё время.
+- Один пропущенный импульс коленвала (любой из четырёх опорных перед ВМТ) или одно пропущенное
+  окно распредвала: один сброс там, где опорный импульс впервые встречает неверный уровень
+  распредвала (для импульса коленвала — первый опорный следующей группы, через 120-180° после
+  пропуска; для окна распредвала — его первый опорный, через 61° после того, где окно должно было
+  начаться), повторная синхронизация на следующем фронте распредвала, после неё номер верный;
+  4-го импульса с неверным номером до сброса не было. `CamCrankCount689` считал один раз,
+  кроме одного случая на 800 об/мин: код считает только при своих условиях по оборотам
+  (`EngineStateFlags` бит 7, `SparkFlags` бит 5, слово по $F8363 меньше $EA).
+- Помехи на коленвале: фильтр IC1 отбросил импульс 10 мкс в 0 и провал 20 мкс в 1; импульс 20 мкс
+  в 0 или 200 мкс в любую сторону принят как опорный: один сброс, синхронизация через 270°. Фильтр
+  работает, только пока байт по $F8363 (имя порта `RefPeriod`, пишет `PeriodChangeTrack`) равен
+  нулю; в модели при каждой помехе он был нулём.
+- Помехи на распредвале: импульс до 200 мкс в промежутке низкого уровня проигнорирован, потому что
+  прерыванию нужен PAOVF — 256 тиков TCNT (около 244 мкс) активного уровня с последнего сброса;
+  300 мкс приняты как фронт распредвала: один сброс. Провал 20 мкс внутри окна 210° принят как
+  фронт, но совпал со схемой; 200 мкс — один сброс.
+- Импульс 10 мкс на коленвале точно на фронте распредвала 200°: IC1 его отбросил, но прерывание
+  распредвала прочитало уровень коленвала во время импульса и выставило номер другой пары
+  цилиндров. Две группы прошли с неверным номером, без сброса и без кода, до следующего фронта
+  распредвала через 420°. С удвоенным временем команд чтение приходится после импульса, и ничего
+  не происходит, так что исход зависит от того, как быстро настоящее прерывание читает PORTGP.
+
+В модели нет главного цикла и PIT, поэтому то, что они пишут в эти флаги, отсутствует. Повторные
+сбои, пачки помех и дрожание фронтов не прогонялись.
 
 Это модель с кандидатной схемой. Полярность входов, фаза распредвала и ВМТ по-прежнему требуют
 стенда и машины.

@@ -39,10 +39,16 @@ longest interrupt in model time and the output compare pin edges of the last cyc
 degrees. A failed run (simulator halt, an opcode the model lacks, a runaway routine) is reported
 as such, never as a result.
 
+--scenarios runs, with the locking polarity (or --one), speed ramps and single sensor faults
+around the third cycle: missing crank pulses and cam windows, short pulses and notches on either
+signal. It reports drops, the resync angle, cam errors, 4th references accepted with the wrong
+cylinder index and whether the last cycle is correct; --check compares with SCENARIO_EXPECTED.
+Speed changes are linear in crank angle between breakpoints (Timeline).
+
 This is a model of the stock code against a candidate pattern; it is no proof of the real input
 stage, sensor phase or absolute TDC (see the profile's own gates).
 """
-import argparse, hashlib, json, os, re, sys
+import argparse, hashlib, json, math, os, re, sys
 from multiprocessing import Pool
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -70,49 +76,124 @@ def labels(pn):
     return eq
 
 
-def edges_from_profile(prof, inv_crank, inv_cam, shift, rpm, start_deg, cycles, fsys):
-    """Pin edges (clock, pin, MCU level) from start_deg for `cycles` engine cycles."""
-    def level(windows, a):
-        a %= 720
-        return int(any(w["start"] <= a < w["end"] for w in windows))
+class Timeline:
+    """Crank angle (degrees from the start) <-> system clocks.
 
-    ck = prof["ckpHighWindows"]
-    cm = [{"start": (w["start"] + shift) % 720, "end": (w["end"] + shift) % 720} for w in prof["cmpHighWindows"]]
-    cm2 = []
-    for w in cm:                                    # split windows that wrap past 720
-        if w["end"] <= w["start"]:
-            cm2 += [{"start": w["start"], "end": 720}, {"start": 0, "end": w["end"]}]
+    rpm changes linearly with angle between (angle, rpm) breakpoints and stays at the last value
+    after the last one; a constant speed is two equal breakpoints."""
+
+    def __init__(self, points, fsys):
+        self.fsys = fsys
+        self.seg = []
+        t = 0.0
+        for (a0, r0), (a1, r1) in zip(points, points[1:]):
+            w0, w1 = r0 * 6.0 / fsys, r1 * 6.0 / fsys          # degrees per clock
+            k = (w1 - w0) / (a1 - a0)
+            self.seg.append((a0, w0, k, t))
+            t += (a1 - a0) / w0 if k == 0 else math.log(w1 / w0) / k
+        a_end, r_end = points[-1]
+        self.seg.append((a_end, r_end * 6.0 / fsys, 0.0, t))
+
+    def clk(self, a):
+        for i, (a0, w0, k, t0) in enumerate(self.seg):
+            if i == len(self.seg) - 1 or a < self.seg[i + 1][0]:
+                d = a - a0
+                return t0 + (d / w0 if k == 0 else math.log((w0 + k * d) / w0) / k)
+
+    def angle(self, t):
+        for i, (a0, w0, k, t0) in enumerate(self.seg):
+            if i == len(self.seg) - 1 or t < self.seg[i + 1][3]:
+                dt = t - t0
+                return a0 + (w0 * dt if k == 0 else (w0 / k) * (math.exp(k * dt) - 1))
+
+    def rpm_at(self, a):
+        for i, (a0, w0, k, t0) in enumerate(self.seg):
+            if i == len(self.seg) - 1 or a < self.seg[i + 1][0]:
+                return (w0 + k * (a - a0)) * self.fsys / 6.0
+
+
+def sensor_windows(prof, shift, first_cycle, last_cycle):
+    """High windows of the sensor signals in absolute crank degrees."""
+    out = {"crank": [], "cam": []}
+    for c in range(first_cycle, last_cycle + 1):
+        for w in prof["ckpHighWindows"]:
+            out["crank"].append([c * 720 + w["start"], c * 720 + w["end"]])
+        for w in prof["cmpHighWindows"]:
+            a, b = w["start"] + shift, w["end"] + shift
+            if b <= a:
+                b += 720
+            out["cam"].append([c * 720 + a, c * 720 + b])
+    for k in out:
+        out[k].sort()
+    return out
+
+
+def apply_faults(wins, faults, timeline, start):
+    """Faults on the sensor windows: ("drop", pin, angle) removes the high window that contains
+    the angle; ("glitch", pin, angle, microseconds) inverts the sensor level for that long."""
+    for f in faults:
+        pin, a = f[1], f[2]
+        if f[0] == "drop":
+            hit = [w for w in wins[pin] if w[0] <= a < w[1]]
+            if len(hit) != 1:
+                raise ValueError("no single %s window at %s" % (pin, a))
+            wins[pin].remove(hit[0])
+        elif f[0] == "glitch":
+            t0 = timeline.clk(a - start)
+            b = start + timeline.angle(t0 + f[3] * 1e-6 * timeline.fsys)
+            new = []
+            for w in wins[pin]:                     # symmetric difference with [a, b)
+                if w[1] <= a or w[0] >= b:
+                    new.append(w)
+                    continue
+                if w[0] < a:
+                    new.append([w[0], a])
+                if w[1] > b:
+                    new.append([b, w[1]])
+                if w[0] > a:
+                    new.append([a, w[0]])
+                if w[1] < b:
+                    new.append([w[1], b])
+            if not any(w[0] <= a < w[1] for w in wins[pin]):
+                new.append([a, b])
+            merged = []
+            for w in sorted(new):
+                if merged and w[0] <= merged[-1][1]:
+                    merged[-1][1] = max(merged[-1][1], w[1])
+                else:
+                    merged.append(list(w))
+            wins[pin] = merged
         else:
-            cm2.append(w)
-    pts = sorted({w[k] for w in ck for k in ("start", "end")} | {w[k] % 720 for w in cm2 for k in ("start", "end")})
-    clk_per_deg = fsys / (rpm * 6.0)
-    out = []
-    lv = {"crank": level(ck, start_deg) ^ inv_crank, "cam": level(cm2, start_deg) ^ inv_cam}
-    init = dict(lv)
-    for c in range(cycles + 1):
-        for p in pts:
-            a = c * 720 + p
-            if a <= start_deg or a > start_deg + cycles * 720:
-                continue
-            t = int(round((a - start_deg) * clk_per_deg))
-            for pin, wins, inv in (("crank", ck, inv_crank), ("cam", cm2, inv_cam)):
-                nl = level(wins, p) ^ inv
-                if nl != lv[pin]:
-                    lv[pin] = nl
-                    out.append((t, pin, nl, a))
+            raise ValueError(f)
+    return wins
+
+
+def edges_from_profile(prof, inv_crank, inv_cam, shift, timeline, start_deg, cycles, faults=()):
+    """Pin edges (clock, pin, MCU level, angle) from start_deg for `cycles` engine cycles."""
+    end_deg = start_deg + cycles * 720
+    wins = apply_faults(sensor_windows(prof, shift, int(start_deg // 720) - 1, int(end_deg // 720) + 1),
+                        faults, timeline, start_deg)
+    inv = {"crank": inv_crank, "cam": inv_cam}
+    init, out = {}, []
+    for pin in ("crank", "cam"):
+        init[pin] = int(any(w[0] <= start_deg < w[1] for w in wins[pin])) ^ inv[pin]
+        for w in wins[pin]:
+            for a, lv in ((w[0], 1), (w[1], 0)):
+                if start_deg < a <= end_deg:
+                    out.append((int(round(timeline.clk(a - start_deg))), pin, lv ^ inv[pin], a))
     out.sort()
-    return init, out, clk_per_deg
+    return init, out
 
 
 class Bench(RawFrameCPU):
-    def __init__(self, image, eq, init_pins, edges, clk_per_deg, start_deg, adc, fsys, cost=1.0):
+    def __init__(self, image, eq, init_pins, edges, timeline, start_deg, adc, fsys, cost=1.0):
         super().__init__(image, 0x1000)
         self.cost = cost
         self.eq = eq
         self.clk = 0
         self.edges, self.ei = edges, 0
         self.pin = dict(init_pins)
-        self.clk_per_deg, self.start_deg = clk_per_deg, start_deg
+        self.timeline, self.start_deg = timeline, start_deg
         self.adc = adc
         self.tflg1 = self.tflg2 = 0
         self.tic = {1: 0, 2: 0, 3: 0}
@@ -331,7 +412,7 @@ class Bench(RawFrameCPU):
         return None
 
     def angle(self, clk=None):
-        return self.start_deg + (self.clk if clk is None else clk) / self.clk_per_deg
+        return self.start_deg + self.timeline.angle(self.clk if clk is None else clk)
 
     def run(self, end_clk, max_isr_steps=60000):
         while self.clk < end_clk:
@@ -394,26 +475,113 @@ EXPECTED = {(0, 0): "drops", (0, 1): "drops", (1, 0): "sync, index unstable", (1
 LOCK_MAP = {0: {0: [1], 180: [2], 360: [3], 540: [0]}, 360: {0: [3], 180: [0], 360: [1], 540: [2]}}
 
 
+# Recorded scenario result (both 128 KiB ROMs, model timing x1): drops, accepted 4th references
+# with the wrong cylinder index, correct index and sync in the last cycle.
+SCENARIO_EXPECTED = {
+    'crank 150->3000 rpm over 3 cycles': (0, 0, True),
+    'crank 150->1500 rpm in 1 cycle': (0, 0, True),
+    'decel 6000->800 rpm over 2 cycles': (0, 0, True),
+    'accel 800->5000 rpm in 1 cycle': (0, 0, True),
+    '800 rpm, missing crank wide window before TDC 360': (1, 0, True),
+    '800 rpm, missing crank 2nd reference': (1, 0, True),
+    '800 rpm, missing crank 3rd reference': (1, 0, True),
+    '800 rpm, missing crank 4th reference': (1, 0, True),
+    '800 rpm, missing cam 150° window': (1, 0, True),
+    '800 rpm, missing cam 210° window': (1, 0, True),
+    '800 rpm, crank pulse 10 us between references': (0, 0, True),
+    '800 rpm, crank pulse 10 us at the 200° cam edge': (0, 2, True),
+    '800 rpm, cam pulse 300 us in low gap': (1, 0, True),
+    '800 rpm, crank notch 20 us in wide window': (0, 0, True),
+    '800 rpm, crank pulse 20 us between references': (1, 0, True),
+    '800 rpm, cam notch 20 us in 210° window': (0, 0, True),
+    '800 rpm, cam pulse 20 us in low gap': (0, 0, True),
+    '800 rpm, crank notch 200 us in wide window': (1, 0, True),
+    '800 rpm, crank pulse 200 us between references': (1, 0, True),
+    '800 rpm, cam notch 200 us in 210° window': (1, 0, True),
+    '800 rpm, cam pulse 200 us in low gap': (0, 0, True),
+    '3000 rpm, missing crank wide window before TDC 360': (1, 0, True),
+    '3000 rpm, missing crank 2nd reference': (1, 0, True),
+    '3000 rpm, missing crank 3rd reference': (1, 0, True),
+    '3000 rpm, missing crank 4th reference': (1, 0, True),
+    '3000 rpm, missing cam 150° window': (1, 0, True),
+    '3000 rpm, missing cam 210° window': (1, 0, True),
+    '3000 rpm, crank pulse 10 us between references': (0, 0, True),
+    '3000 rpm, crank pulse 10 us at the 200° cam edge': (0, 2, True),
+    '3000 rpm, cam pulse 300 us in low gap': (1, 0, True),
+    '3000 rpm, crank notch 20 us in wide window': (0, 0, True),
+    '3000 rpm, crank pulse 20 us between references': (1, 0, True),
+    '3000 rpm, cam notch 20 us in 210° window': (0, 0, True),
+    '3000 rpm, cam pulse 20 us in low gap': (0, 0, True),
+    '3000 rpm, crank notch 200 us in wide window': (1, 0, True),
+    '3000 rpm, crank pulse 200 us between references': (1, 0, True),
+    '3000 rpm, cam notch 200 us in 210° window': (1, 0, True),
+    '3000 rpm, cam pulse 200 us in low gap': (0, 0, True),
+}
+
+
+def scenarios():
+    """Speed changes and sensor faults, run from start angle 0 for 6 cycles (faults in cycle 3,
+    around candidate TDC 360 = 1800° absolute)."""
+    C = 1440
+    sc = [
+        dict(name="crank 150->3000 rpm over 3 cycles", rpm=[(0, 150), (2160, 3000)]),
+        dict(name="crank 150->1500 rpm in 1 cycle", rpm=[(0, 150), (720, 1500)]),
+        dict(name="decel 6000->800 rpm over 2 cycles", rpm=[(0, 6000), (1440, 6000), (2880, 800)]),
+        dict(name="accel 800->5000 rpm in 1 cycle", rpm=[(0, 800), (1440, 800), (2160, 5000)]),
+    ]
+    for rpm in (800, 3000):
+        for a, what in ((260, "wide window before TDC 360"), (308, "2nd reference"), (328, "3rd reference"),
+                        (348, "4th reference")):
+            sc.append(dict(name="%d rpm, missing crank %s" % (rpm, what), rpm=[(0, rpm), (1, rpm)],
+                           faults=[("drop", "crank", C + a)]))
+        for a, what in ((100, "150° window"), (500, "210° window")):
+            sc.append(dict(name="%d rpm, missing cam %s" % (rpm, what), rpm=[(0, rpm), (1, rpm)],
+                           faults=[("drop", "cam", C + a)]))
+        sc.append(dict(name="%d rpm, crank pulse 10 us between references" % rpm, rpm=[(0, rpm), (1, rpm)],
+                       faults=[("glitch", "crank", C + 215, 10)]))
+        sc.append(dict(name="%d rpm, crank pulse 10 us at the 200° cam edge" % rpm, rpm=[(0, rpm), (1, rpm)],
+                       faults=[("glitch", "crank", C + 200, 10)]))
+        sc.append(dict(name="%d rpm, cam pulse 300 us in low gap" % rpm, rpm=[(0, rpm), (1, rpm)],
+                       faults=[("glitch", "cam", C + 300, 300)]))
+        for us in (20, 200):
+            sc.append(dict(name="%d rpm, crank notch %d us in wide window" % (rpm, us), rpm=[(0, rpm), (1, rpm)],
+                           faults=[("glitch", "crank", C + 260, us)]))
+            sc.append(dict(name="%d rpm, crank pulse %d us between references" % (rpm, us), rpm=[(0, rpm), (1, rpm)],
+                           faults=[("glitch", "crank", C + 215, us)]))
+            sc.append(dict(name="%d rpm, cam notch %d us in 210° window" % (rpm, us), rpm=[(0, rpm), (1, rpm)],
+                           faults=[("glitch", "cam", C + 500, us)]))
+            sc.append(dict(name="%d rpm, cam pulse %d us in low gap" % (rpm, us), rpm=[(0, rpm), (1, rpm)],
+                           faults=[("glitch", "cam", C + 300, us)]))
+    for d in sc:
+        d.setdefault("faults", [])
+    return sc
+
+
 def next_tdc(a):
     a %= 720
     return int(((a // 180) + 1) * 180) % 720
 
 
 def one_run(args):
-    image_path, pn, prof, inv_crank, inv_cam, shift, rpm, start, cycles, adc, fsys, cost, trace = args
+    image_path, pn, prof, inv_crank, inv_cam, shift, rpm, start, cycles, adc, fsys, cost, trace = args[:13]
+    scen = args[13] if len(args) > 13 else None
     image = open(image_path, "rb").read()
     eq = labels(pn)
-    init, edges, cpd = edges_from_profile(prof, inv_crank, inv_cam, shift, rpm, start, cycles, fsys)
-    cpu = Bench(image, eq, init, edges, cpd, start, adc, fsys, cost)
+    points = scen["rpm"] if scen else [(0, rpm), (cycles * 720, rpm)]
+    faults = scen["faults"] if scen else ()
+    tl = Timeline(points, fsys)
+    init, edges = edges_from_profile(prof, inv_crank, inv_cam, shift, tl, start, cycles, faults)
+    cpu = Bench(image, eq, init, edges, tl, start, adc, fsys, cost)
     res = dict(inv_crank=inv_crank, inv_cam=inv_cam, shift=shift, rpm=rpm, start=start)
+    if scen:
+        res["scenario"] = scen["name"]
     try:
-        cpu.run(int(cycles * 720 * cpd))
+        cpu.run(int(tl.clk(cycles * 720)))
     except (Halt, NotImplementedError, KeyError, IndexError) as e:
         res["error"] = "%s: %s" % (type(e).__name__, e)
         return res
     sync_t, drops, prev = None, 0, 0
-    groups = {}
-    ref_state = []
+    drop_angles, resync, ref_state = [], [], []
     for ev in cpu.events:
         if ev[0] == "state":
             _, ang, vec, csf, cyl, cce = ev
@@ -422,16 +590,30 @@ def one_run(args):
                 sync_t = ang - start
             if prev and not synced:
                 drops += 1
+                drop_angles.append(round(ang, 1))
+            if synced and not prev and drop_angles:
+                resync.append(round(ang - drop_angles[-1], 1))
             prev = synced
             if vec == 0x41:
                 ref_state.append((ang, csf, cyl))
     # cylinder index after the 4th reference of each group (counter = 4), after sync settled
     settle = (sync_t or 0) + start + 720
     per_tdc = {}
-    for ang, csf, cyl in ref_state:
-        if csf & 0x80 and (csf & 7) == 4 and ang >= settle:
-            per_tdc.setdefault(next_tdc(ang - 2), set()).add(cyl)
-    res.update(sync_deg=None if sync_t is None else round(sync_t, 1), drops=drops,
+    wrong = []
+    for i, (ang, csf, cyl) in enumerate(ref_state):
+        # a reference the code accepted as the 4th of its group: the counter went from 3 to 4
+        # (a rejected glitch leaves the counter where it was)
+        if csf & 0x80 and (csf & 7) == 4 and i and (ref_state[i - 1][1] & 0x87) == 0x83 and ang >= settle:
+            tdc = next_tdc(ang - 2)
+            per_tdc.setdefault(tdc, set()).add(cyl)
+            want = LOCK_MAP.get(shift, {}).get(tdc)
+            if inv_crank and inv_cam and want and cyl != want[0]:
+                wrong.append(round(ang, 1))
+    last_cycle = start + (cycles - 1) * 720
+    res.update(sync_deg=None if sync_t is None else round(sync_t, 1), drops=drops, drop_angles=drop_angles,
+               resync_deg=resync,
+               wrong_index=wrong,
+               last_cycle_ok=bool(inv_crank and inv_cam) and prev == 1 and not [w for w in wrong if w >= last_cycle],
                cam_errors=cpu.mem[RAM_BASE + eq["CamCrankCount689"]],
                refs=sum(1 for e in cpu.events if e[0] == "isr" and e[2] == 0x41),
                cyl_by_tdc={k: sorted(v) for k, v in sorted(per_tdc.items())},
@@ -440,7 +622,7 @@ def one_run(args):
                isr_max_ins={("$%02X" % v): max(n for vv, d, n in cpu.isr_log if vv == v)
                             for v in sorted({x[0] for x in cpu.isr_log})},
                final_flags=cpu.mem[RAM_BASE + eq["CrankSyncFlags"]])
-    lc = int((cycles - 1) * 720 * cpd)
+    lc = int(tl.clk((cycles - 1) * 720))
     res["oc_edges"] = [(pin, v, round((cpu.angle(t) - start) % 720, 1)) for t, pin, v, src in cpu.oc_log if t >= lc]
     if trace:
         res["trace"] = list(cpu.events)
@@ -472,6 +654,8 @@ def main():
     ap.add_argument("--fsys", type=float, default=16.777216e6)
     ap.add_argument("--cost", type=float, default=1.0, help="scale of the instruction time model (timing sensitivity)")
     ap.add_argument("--one", help="INV_CRANK,INV_CAM,SHIFT for a single combination")
+    ap.add_argument("--scenarios", action="store_true",
+                    help="speed changes, missing edges and glitches with the locking polarity (or --one)")
     ap.add_argument("--trace", action="store_true")
     ap.add_argument("--json", help="write all results to this file")
     ap.add_argument("--check", action="store_true",
@@ -482,6 +666,31 @@ def main():
     raw = open(a.profile, "rb").read()
     prof = json.loads(raw)
     print("image %s, profile %s (sha256 %s), status %s" % (pn, prof["id"], hashlib.sha256(raw).hexdigest()[:16], prof.get("status")))
+    if a.scenarios:
+        c, m, sh = (int(x) for x in (a.one or "1,1,0").split(","))
+        jobs = [(a.image, pn, prof, c, m, sh, sc["rpm"][-1][1], 0, 6, a.adc, a.fsys, a.cost, False, sc)
+                for sc in scenarios()]
+        with Pool(a.j) as p:
+            res = p.map(one_run, jobs)
+        print("%-50s %-5s %-20s %-10s %-6s %s" % ("scenario", "drops", "drop at (deg)", "resync°", "camerr", "wrong index at (deg) / last cycle"))
+        for r in res:
+            if "error" in r:
+                print("%-50s ERROR %s" % (r["scenario"], r["error"]))
+                continue
+            w = r["wrong_index"]
+            print("%-50s %-5s %-20s %-10s %-6s %s / %s" % (r["scenario"], r["drops"],
+                  ",".join(map(str, r["drop_angles"][:4])) or "-", ",".join(map(str, r["resync_deg"][:4])) or "-", r["cam_errors"],
+                  (",".join(map(str, w[:4])) + (" (+%d)" % (len(w) - 4) if len(w) > 4 else "")) or "-",
+                  "ok" if r["last_cycle_ok"] else "NOT OK"))
+        if a.json:
+            with open(a.json, "w") as f:
+                json.dump(res, f, indent=1)
+        if a.check:
+            bad = [r for r in res if "error" in r or SCENARIO_EXPECTED.get(r["scenario"]) !=
+                   (r["drops"], len(r["wrong_index"]), r["last_cycle_ok"])]
+            print("check: %d of %d scenarios differ from the recorded result" % (len(bad), len(res)))
+            return 1 if bad else 0
+        return 0
     combos = [tuple(int(x) for x in a.one.split(","))] if a.one else \
         [(c, m, s) for c in (0, 1) for m in (0, 1) for s in (0, 360)]
     jobs = [(a.image, pn, prof, c, m, s, int(r), int(st), a.cycles, a.adc, a.fsys, a.cost, a.trace)
