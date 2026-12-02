@@ -15051,7 +15051,7 @@ L2D784:
         BCLR    >CamCrankFlags,Z,#$20                    ; bit 5: park/neutral switch seen in drive at a cam edge (Isr_GPT_PAI; cleared in Isr_GPT_IC1)
         CLR     >CrankSyncFlags,Z
         BCLR    >CrankSyncFlags2,Z,#$70                  ; bit 6: cleared when the cam window count passes 8 and at the cam edge (Isr_GPT_IC1, Isr_GPT_PAI); bit 5: reference event after the QSPI status read (Isr_GPT_IC1); bit 4: knock sample taken on this event (Isr_GPT_IC1)
-        BSET    >TMSK2,Z,#$10                            ; bit 4: PAOVI: pulse accumulator overflow interrupt enable
+        BSET    >TMSK2,Z,#$10                            ; bit 4: PAII: pulse accumulator input interrupt enable
         CLRW    >HighRpmTimer,Z
         CLR     >CalcEngineC48,Z
         CLR     >IdleSparkSteps,Z

@@ -2789,7 +2789,7 @@ L11E5A:
         BCLR    >CamCrankFlags,Z,#$20                    ; bit 5: park/neutral switch seen in drive at a cam edge (Isr_GPT_PAI; cleared in Isr_GPT_IC1)
         CLR     >CrankSyncFlags,Z
         BCLR    >CrankSyncFlags2,Z,#$70                  ; bit 6: cleared when the cam window count passes 8 and at the cam edge (Isr_GPT_IC1, Isr_GPT_PAI); bit 5: reference event after the QSPI status read (Isr_GPT_IC1); bit 4: knock sample taken on this event (Isr_GPT_IC1)
-        BSET    >TMSK2,Z,#$10                            ; bit 4: PAOVI: pulse accumulator overflow interrupt enable
+        BSET    >TMSK2,Z,#$10                            ; bit 4: PAII: pulse accumulator input interrupt enable
         CLR     >CrankFlags2,Z
         CLRW    >HighRpmTimer,Z
         CLR     $03A6,Z
@@ -7048,7 +7048,7 @@ CcdTxCCRpmIdle:
         LDAA    #$CC
         STAA    >CcdTxId,Z
         BRSET   >EepromFlags,Z,#$80,L14C66               ; bit 7: EEPROM write requested: EepromData to EepromAddr (callers wait while it is set)
-        LDE     >RpmForBus,Z
+        LDE     >RRC,Z
         ASLE
         ASLE
         ANDE    #$FF00
@@ -12949,7 +12949,7 @@ L18D62:
         BEQ     L18D6A
         LBRA    L18E16
 L18D6A:
-        LDE     >CrankPeriodSum,Z
+        LDE     >TIC1,Z
         SUBE    >Cam691,Z
         BITB    #$87
         BNE     L18D7C
@@ -14292,7 +14292,7 @@ L19B42:
         STD     >MisfireRpmCol,Z
         LDD     >SegmentRpm,Z
         STD     >MisfireRpmRef,Z
-        LDD     >CrankPeriodSum,Z
+        LDD     >TIC1,Z
         SDE
         NEGE
         XGEX
@@ -19899,7 +19899,7 @@ KnockCylinderRetard:
         LDE     >RefPeriod,Z
         CPE     #$3C00
         LBCC    L1D68E
-        LDD     >CrankPeriodSum,Z
+        LDD     >TIC1,Z
         SUBD    >CrankPeriodPrev,Z
         STD     >Temp4F0,Z
         LDAB    >SparkAdvanceD11,Z
@@ -19921,7 +19921,7 @@ L1D62E:
         SUBE    #$0078
         BCS     L1D65A
         LDD     >TCNT,Z
-        SUBD    >CrankPeriodSum,Z
+        SUBD    >TIC1,Z
         SDE
         BCC     L1D65E
 L1D65A:
@@ -19937,7 +19937,7 @@ L1D65E:
         XGEX
         ADDE    #$78
         LDD     >TCNT,Z
-        SUBD    >CrankPeriodSum,Z
+        SUBD    >TIC1,Z
         SDE
         BCC     L1D68A
         LDE     #$000A

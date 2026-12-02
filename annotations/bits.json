@@ -188,8 +188,10 @@
  "CrankSyncFlags": {
   "7": "crank/cam synchronised (set with bit 2 as $84 by Isr_GPT_PAI)",
   "6": "at least one reference event since the engine started turning (Isr_GPT_IC1)",
-  "5": "pulse accumulator not in gated mode at the cam edge (Isr_GPT_PAI): cylinder index taken from PORTGP",
-  "2": "set with bit 7 by Isr_GPT_PAI ($84 = synchronised)"
+  "5": "cam pin (PACTL PAIS) low at the cam edge (Isr_GPT_PAI; with it high the cylinder index is taken from PORTGP bit 0): the cam level Isr_GPT_IC1 expects at the next references, flipped at the 4th reference of each group",
+  "2": "reference counter 1-4 in a cylinder group, bits 2-0 (Isr_GPT_IC1); Isr_GPT_PAI sets it to 4 with bit 7 ($84 = synchronised)",
+  "1": "reference counter, see bit 2",
+  "0": "reference counter, see bit 2"
  },
  "CrankSyncFlags2": {
   "6": "cleared when the cam window count passes 8 and at the cam edge (Isr_GPT_IC1, Isr_GPT_PAI)",
@@ -1485,13 +1487,13 @@
  },
  "TFLG2": {
   "7": "TOF: timer overflow flag",
-  "5": "PAIF: pulse accumulator input flag",
-  "4": "PAOVF: pulse accumulator overflow flag"
+  "5": "PAOVF: pulse accumulator overflow flag",
+  "4": "PAIF: pulse accumulator input flag"
  },
  "TMSK2": {
   "7": "TOI: timer overflow interrupt enable",
-  "5": "PAII: pulse accumulator input interrupt enable",
-  "4": "PAOVI: pulse accumulator overflow interrupt enable"
+  "5": "PAOVI: pulse accumulator overflow interrupt enable",
+  "4": "PAII: pulse accumulator input interrupt enable"
  },
  "TCTL1": {
   "7": "OM5: OC5 output mode",

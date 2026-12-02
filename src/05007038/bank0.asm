@@ -10734,8 +10734,8 @@ Isr_IRQ7:
 Isr_GPT_PAOverflow:
         ORP     #$00E0
         PSHM    D,X,K
-        BCLR    >TMSK2,Z,#$20                            ; bit 5: PAII: pulse accumulator input interrupt enable
-        BCLR    >TFLG2,Z,#$20                            ; bit 5: PAIF: pulse accumulator input flag
+        BCLR    >TMSK2,Z,#$20                            ; bit 5: PAOVI: pulse accumulator overflow interrupt enable
+        BCLR    >TFLG2,Z,#$20                            ; bit 5: PAOVF: pulse accumulator overflow flag
         LDD     #$0200
         BRA     UnexpectedInterrupt
 
@@ -11584,7 +11584,7 @@ L072EA:
         LDD     #$03FF
         STD     >IoTimer08,Z
         BCLR    >TFLG1,Z,#$FF                            ; bit 7: I4/O5F: input capture 4 / output compare 5 flag; bit 6: OC4F: output compare 4 flag; bit 5: OC3F: output compare 3 flag; bit 4: OC2F: output compare 2 flag; bit 3: OC1F: output compare 1 flag; bit 2: IC3F: input capture 3 flag; bit 1: IC2F: input capture 2 flag; bit 0: IC1F: input capture 1 flag
-        BCLR    >TFLG2,Z,#$B0                            ; bit 7: TOF: timer overflow flag; bit 5: PAIF: pulse accumulator input flag; bit 4: PAOVF: pulse accumulator overflow flag
+        BCLR    >TFLG2,Z,#$B0                            ; bit 7: TOF: timer overflow flag; bit 5: PAOVF: pulse accumulator overflow flag; bit 4: PAIF: pulse accumulator input flag
         LDD     #$03FF
         STD     >IoIrqStatus,Z
         LDD     #$0000
@@ -16690,7 +16690,7 @@ L0A552:
 ; From the reference interrupt: reference period, RefPeriodLow and the crank period work words.
 ;---------------------------------------------------------------------------------------------------
 RefPeriodUpdate:
-        LDD     >CrankPeriodSum,Z
+        LDD     >TIC1,Z
         TDE
         BRCLR   >Options0324,#$80,L0A58C                 ; bit 7: event layout variant: segment times, fuel accounting, spark events (CamCrankMeasure, CylinderBit, InjectorFuelAccount, Isr_GPT_IC2, KnockSample and others)
         TZX
@@ -16701,7 +16701,7 @@ RefPeriodUpdate:
         LDAA    >RunModeCounter,Z
         LSRA
         STAA    >RefPeriod,Z
-        LDD     >CrankPeriodSum,Z
+        LDD     >TIC1,Z
         TDE
         SUBD    >CrankAC0,Z
         STD     >RefPeriodLow,Z
@@ -17615,7 +17615,7 @@ KnockCylinderRetard:
         LDE     >RefPeriod,Z
         CPE     #$3C00
         LBCC    L0ADB0
-        LDD     >CrankPeriodSum,Z
+        LDD     >TIC1,Z
         SUBD    >CrankPeriodPrev,Z
         STD     >Temp4F0,Z
         LDAB    >SparkAdvanceD11,Z
@@ -17637,7 +17637,7 @@ L0AD4E:
         SUBE    #$0078
         BCS     L0AD7A
         LDD     >TCNT,Z
-        SUBD    >CrankPeriodSum,Z
+        SUBD    >TIC1,Z
         SDE
         BCC     L0AD7E
 L0AD7A:
@@ -17654,7 +17654,7 @@ L0AD7E:
         XGEX
         ADDE    #$78
         LDD     >TCNT,Z
-        SUBD    >CrankPeriodSum,Z
+        SUBD    >TIC1,Z
         SDE
         BCC     L0ADAC
         LDE     #$000A
@@ -24060,7 +24060,7 @@ Isr_GPT_IC1:
         BCC     L0F290
         TST     >RefPeriod,Z
         BNE     L0F290
-        LDD     >CrankPeriodSum,Z
+        LDD     >TIC1,Z
         SUBD    >TIC2,Z
         CPD     #$0010
         BCC     L0F278
@@ -24070,7 +24070,7 @@ L0F26A:
         STAA    >TFLG1,Z
         LBRA    L0F43C
 L0F278:
-        LDE     >CrankPeriodSum,Z
+        LDE     >TIC1,Z
         ADDE    #$30
 L0F27E:
         CPE     >TCNT,Z
@@ -24093,7 +24093,7 @@ L0F290:
 L0F2B2:
         CMPA    #$08
         LBLS    L0F3A2
-        LDD     >CrankPeriodSum,Z
+        LDD     >TIC1,Z
         SUBD    >TIC2,Z
         BHI     L0F2CC
         TST     >Ic2OverflowCount,Z
@@ -24254,8 +24254,8 @@ L0F45A:
         LDAA    #$75
         STAA    >PACTL,Z
         CLR     >PACNT,Z
-        BCLR    >TFLG2,Z,#$10                            ; bit 4: PAOVF: pulse accumulator overflow flag
-        BSET    >TMSK2,Z,#$10                            ; bit 4: PAOVI: pulse accumulator overflow interrupt enable
+        BCLR    >TFLG2,Z,#$10                            ; bit 4: PAIF: pulse accumulator input flag
+        BSET    >TMSK2,Z,#$10                            ; bit 4: PAII: pulse accumulator input interrupt enable
         JMP     L0F64A
 L0F484:
         JSR     KnockSample
@@ -24264,7 +24264,7 @@ L0F484:
         TBYK
         LDY     #$F220
         LDAB    <SparkOcTime3,Z
-        BRSET   >CrankSyncFlags,Z,#$20,L0F4A4            ; bit 5: pulse accumulator not in gated mode at the cam edge (Isr_GPT_PAI): cylinder index taken from PORTGP
+        BRSET   >CrankSyncFlags,Z,#$20,L0F4A4            ; bit 5: cam pin (PACTL PAIS) low at the cam edge (Isr_GPT_PAI; with it high the cylinder index is taken from PORTGP bit 0): the cam level Isr_GPT_IC1 expects at the next references, flipped at the 4th reference of each group
         BRSET   >Options0323,#$40,L0F4BC                 ; bit 6: engine variant: selects the per-cylinder table ($4678 or $4684) in MisfireSegmentTime and a branch in Isr_GPT_IC1
         BRA     L0F4AA
 L0F4A4:
@@ -24353,7 +24353,7 @@ L0F58E:
         LDY     #$F22E
         LDAB    <SparkOcTime2,Z
 L0F5A4:
-        BRSET   >CrankSyncFlags,Z,#$20,L0F5B2            ; bit 5: pulse accumulator not in gated mode at the cam edge (Isr_GPT_PAI): cylinder index taken from PORTGP
+        BRSET   >CrankSyncFlags,Z,#$20,L0F5B2            ; bit 5: cam pin (PACTL PAIS) low at the cam edge (Isr_GPT_PAI; with it high the cylinder index is taken from PORTGP bit 0): the cam level Isr_GPT_IC1 expects at the next references, flipped at the 4th reference of each group
         BRSET   >Options0323,#$40,L0F5BE                 ; bit 6: engine variant: selects the per-cylinder table ($4678 or $4684) in MisfireSegmentTime and a branch in Isr_GPT_IC1
         BRA     L0F5B8
 L0F5B2:
@@ -24427,14 +24427,14 @@ L0F66A:
         STAA    >PORTC,Z
         LDAA    #$30
         STAA    >ADCTL1_L,Z
-        LDD     >CrankPeriodSum,Z
+        LDD     >TIC1,Z
         LDX     #$8584
         LDY     #$81F0
         JSR     PeriodChangeTrack
         LDAA    >RunModeCounter,Z
         LSRA
         STAA    >RefPeriod,Z
-        LDD     >CrankPeriodSum,Z
+        LDD     >TIC1,Z
         TDE
         SUBD    >CrankPeriodPrev,Z
         STD     >RefPeriodLow,Z
@@ -24449,7 +24449,7 @@ L0F66A:
         BCLR    <SparkFlags,Z,#$20                       ; bit 5: reference period short enough for running spark (RefPeriod below $00FF): surge and after-start spark, dwell
 L0F6C6:
         BRCLR   <SparkFlags,Z,#$20,L0F710                ; bit 5: reference period short enough for running spark (RefPeriod below $00FF): surge and after-start spark, dwell
-        LDE     >CrankPeriodSum,Z
+        LDE     >TIC1,Z
         STE     >CrankPeriodPrev,Z
         LDD     >RefPeriodLow,Z
         CPD     #$2710
@@ -24469,7 +24469,7 @@ L0F6C6:
         ADCA    #$00
         CLRB
         EMUL
-        ADCE    >CrankPeriodSum,Z
+        ADCE    >TIC1,Z
         SUBE    #$003C
         STE     >Temp4F4,Z
 L0F710:
@@ -24477,7 +24477,7 @@ L0F710:
         TBYK
         LDY     #$F220
         LDAB    <SparkOcTime3,Z
-        BRSET   >CrankSyncFlags,Z,#$20,L0F728            ; bit 5: pulse accumulator not in gated mode at the cam edge (Isr_GPT_PAI): cylinder index taken from PORTGP
+        BRSET   >CrankSyncFlags,Z,#$20,L0F728            ; bit 5: cam pin (PACTL PAIS) low at the cam edge (Isr_GPT_PAI; with it high the cylinder index is taken from PORTGP bit 0): the cam level Isr_GPT_IC1 expects at the next references, flipped at the 4th reference of each group
         BRSET   >Options0323,#$40,L0F740                 ; bit 6: engine variant: selects the per-cylinder table ($4678 or $4684) in MisfireSegmentTime and a branch in Isr_GPT_IC1
         BRA     L0F72E
 L0F728:
@@ -24614,13 +24614,13 @@ L0F8B0:
         LDAA    #$75
         STAA    >PACTL,Z
         CLR     >PACNT,Z
-        BCLR    >TFLG2,Z,#$10                            ; bit 4: PAOVF: pulse accumulator overflow flag
-        BSET    >TMSK2,Z,#$10                            ; bit 4: PAOVI: pulse accumulator overflow interrupt enable
+        BCLR    >TFLG2,Z,#$10                            ; bit 4: PAIF: pulse accumulator input flag
+        BSET    >TMSK2,Z,#$10                            ; bit 4: PAII: pulse accumulator input interrupt enable
         BRCLR   >SparkFlags,Z,#$20,L0FA2C                ; bit 5: reference period short enough for running spark (RefPeriod below $00FF): surge and after-start spark, dwell
         LDD     >RefPeriodLow,Z
         CPD     #$2710
         LBCS    L0FA2C
-        LDE     >CrankPeriodSum,Z
+        LDE     >TIC1,Z
         SUBE    >CrankPeriodPrev,Z
         STE     >Temp4F6,Z
         ASLE
@@ -24635,14 +24635,14 @@ L0F8B0:
         ADCA    #$00
         CLRB
         EMUL
-        ADCE    >CrankPeriodSum,Z
+        ADCE    >TIC1,Z
         SUBE    #$003C
         STE     >Temp4F4,Z
         TPD
         TBYK
         LDY     #$F220
         LDAB    <SparkOcTime3,Z
-        BRSET   >CrankSyncFlags,Z,#$20,L0F930            ; bit 5: pulse accumulator not in gated mode at the cam edge (Isr_GPT_PAI): cylinder index taken from PORTGP
+        BRSET   >CrankSyncFlags,Z,#$20,L0F930            ; bit 5: cam pin (PACTL PAIS) low at the cam edge (Isr_GPT_PAI; with it high the cylinder index is taken from PORTGP bit 0): the cam level Isr_GPT_IC1 expects at the next references, flipped at the 4th reference of each group
         BRSET   >Options0323,#$40,L0F948                 ; bit 6: engine variant: selects the per-cylinder table ($4678 or $4684) in MisfireSegmentTime and a branch in Isr_GPT_IC1
         BRA     L0F936
 L0F930:
@@ -24752,7 +24752,7 @@ L0FA4E:
         BRCLR   >Options0326,#$80,L0FA76                 ; bit 7: board variant (SwitchInputsRead, SwitchBitsCollect, SciSendByte, AcClutchControl, StartInjectorPulse, Isr_GPT_IC1 and others)
         LDY     #$F22E
 L0FA76:
-        BRSET   >CrankSyncFlags,Z,#$20,L0FA84            ; bit 5: pulse accumulator not in gated mode at the cam edge (Isr_GPT_PAI): cylinder index taken from PORTGP
+        BRSET   >CrankSyncFlags,Z,#$20,L0FA84            ; bit 5: cam pin (PACTL PAIS) low at the cam edge (Isr_GPT_PAI; with it high the cylinder index is taken from PORTGP bit 0): the cam level Isr_GPT_IC1 expects at the next references, flipped at the 4th reference of each group
         BRSET   >Options0323,#$40,L0FA8E                 ; bit 6: engine variant: selects the per-cylinder table ($4678 or $4684) in MisfireSegmentTime and a branch in Isr_GPT_IC1
         BRA     L0FA8A
 L0FA84:
@@ -24816,7 +24816,7 @@ L0FAFC:
         BRCLR   >Options0326,#$80,L0FB34                 ; bit 7: board variant (SwitchInputsRead, SwitchBitsCollect, SciSendByte, AcClutchControl, StartInjectorPulse, Isr_GPT_IC1 and others)
         LDAB    #$00
 L0FB34:
-        BRSET   >CrankSyncFlags,Z,#$20,L0FB42            ; bit 5: pulse accumulator not in gated mode at the cam edge (Isr_GPT_PAI): cylinder index taken from PORTGP
+        BRSET   >CrankSyncFlags,Z,#$20,L0FB42            ; bit 5: cam pin (PACTL PAIS) low at the cam edge (Isr_GPT_PAI; with it high the cylinder index is taken from PORTGP bit 0): the cam level Isr_GPT_IC1 expects at the next references, flipped at the 4th reference of each group
         BRSET   >Options0323,#$40,L0FB4A                 ; bit 6: engine variant: selects the per-cylinder table ($4678 or $4684) in MisfireSegmentTime and a branch in Isr_GPT_IC1
         BRA     L0FB48
 L0FB42:
@@ -24936,12 +24936,12 @@ L0FC64:
 Isr_GPT_PAI:
         ORP     #$00E0
         PSHM    D,E
-        BRCLR   >TFLG2,Z,#$20,L0FD14                     ; bit 5: PAIF: pulse accumulator input flag
-        BCLR    >TFLG2,Z,#$20                            ; bit 5: PAIF: pulse accumulator input flag
+        BRCLR   >TFLG2,Z,#$20,L0FD14                     ; bit 5: PAOVF: pulse accumulator overflow flag
+        BCLR    >TFLG2,Z,#$20                            ; bit 5: PAOVF: pulse accumulator overflow flag
         CLR     >PACNT,Z
         LDD     >TCNT,Z
         STD     >Cam691,Z
-        BRSET   >CrankSyncFlags,Z,#$84,L0FCDE            ; bit 7: crank/cam synchronised (set with bit 2 as $84 by Isr_GPT_PAI); bit 2: set with bit 7 by Isr_GPT_PAI ($84 = synchronised)
+        BRSET   >CrankSyncFlags,Z,#$84,L0FCDE            ; bit 7: crank/cam synchronised (set with bit 2 as $84 by Isr_GPT_PAI); bit 2: reference counter 1-4 in a cylinder group, bits 2-0 (Isr_GPT_IC1); Isr_GPT_PAI sets it to 4 with bit 7 ($84 = synchronised)
         LDAA    #$84
         STAA    <CrankSyncFlags,Z
         BSET    <DriveFlags,Z,#$04                       ; bit 2: crank and cam synchronised since key-on (Isr_GPT_PAI)
@@ -24964,14 +24964,14 @@ L0FCB6:
 L0FCDE:
         CLRA
         BRCLR   >PACTL,Z,#$80,L0FCF6                     ; bit 7: PAIS: pulse accumulator input pin state
-        BCLR    <CrankSyncFlags,Z,#$20                   ; bit 5: pulse accumulator not in gated mode at the cam edge (Isr_GPT_PAI): cylinder index taken from PORTGP
+        BCLR    <CrankSyncFlags,Z,#$20                   ; bit 5: cam pin (PACTL PAIS) low at the cam edge (Isr_GPT_PAI; with it high the cylinder index is taken from PORTGP bit 0): the cam level Isr_GPT_IC1 expects at the next references, flipped at the 4th reference of each group
         BRCLR   >PORTGP,Z,#$01,L0FCF2                    ; bit 0: GPT port pin 0 level (IC1)
         LDAA    #$02
 L0FCF2:
         STAA    <CylinderIndex,Z
         BRA     L0FCFA
 L0FCF6:
-        BSET    <CrankSyncFlags,Z,#$20                   ; bit 5: pulse accumulator not in gated mode at the cam edge (Isr_GPT_PAI): cylinder index taken from PORTGP
+        BSET    <CrankSyncFlags,Z,#$20                   ; bit 5: cam pin (PACTL PAIS) low at the cam edge (Isr_GPT_PAI; with it high the cylinder index is taken from PORTGP bit 0): the cam level Isr_GPT_IC1 expects at the next references, flipped at the 4th reference of each group
 L0FCFA:
         TST     >MonStartDelay,Z
         BNE     L0FD14
@@ -25120,14 +25120,14 @@ L0FE48:
         ANDP    #$FF1F
         ORP     #$00E0
         BRCLR   >FaultSet01,Z,#$02,L0FE6A                ; bit 1: P0340
-        BRCLR   >TMSK2,Z,#$2D,L0FE7C                     ; bit 5: PAII: pulse accumulator input interrupt enable
-        BCLR    >TMSK2,Z,#$2D                            ; bit 5: PAII: pulse accumulator input interrupt enable
+        BRCLR   >TMSK2,Z,#$2D,L0FE7C                     ; bit 5: PAOVI: pulse accumulator overflow interrupt enable
+        BCLR    >TMSK2,Z,#$2D                            ; bit 5: PAOVI: pulse accumulator overflow interrupt enable
         LDE     #$0031
         STE     >HwCheckCode,Z
         BRA     L0FE7C
 L0FE6A:
-        BRCLR   >TMSK2,Z,#$AD,L0FE7C                     ; bit 7: TOI: timer overflow interrupt enable; bit 5: PAII: pulse accumulator input interrupt enable
-        BCLR    >TMSK2,Z,#$AD                            ; bit 7: TOI: timer overflow interrupt enable; bit 5: PAII: pulse accumulator input interrupt enable
+        BRCLR   >TMSK2,Z,#$AD,L0FE7C                     ; bit 7: TOI: timer overflow interrupt enable; bit 5: PAOVI: pulse accumulator overflow interrupt enable
+        BCLR    >TMSK2,Z,#$AD                            ; bit 7: TOI: timer overflow interrupt enable; bit 5: PAOVI: pulse accumulator overflow interrupt enable
         LDE     #$0031
         STE     >HwCheckCode,Z
 L0FE7C:

@@ -122,9 +122,7 @@ the O2 sensors out of closed loop (`O2ActiveFlags`); air temperature reports P01
   raises PAIF on the rising edge at the pin; the interrupt goes through vector $40, because
   ICR = $B340 moves PAIF to the top (`Isr_GPT_PAI`, $05114). Reset writes $65 (the other edge)
   instead when the pin is high at power-up; the interrupt writes $75 again. The interrupt only
-  acts when the accumulator has overflowed (PAOVF) since it was last cleared. The generated
-  listings name TFLG2/TMSK2 bits 4 and 5 the other way round; in the GPT Reference Manual bit 5
-  is PAOVF/PAOVI and bit 4 PAIF/PAII.
+  acts when the accumulator has overflowed (PAOVF, TFLG2 bit 5) since it was last cleared.
 - `CylinderCount` = 4; `EngineRpm` = `RpmPeriodConstant` ($000E4E1C) / `RefPeriod`.
 - Synchronisation: at a cam edge with no sync yet, `CrankSyncFlags` becomes $84 (synchronised).
   At every cam edge the crank pin level (PORTGP bit 0) sets the cylinder index (low 0, high 2)
@@ -231,8 +229,7 @@ $0335, $033F на 05293013AC).
   выводе 0, и выставляет PAIF по нарастающему фронту на выводе; прерывание идёт через вектор $40,
   потому что ICR = $B340 ставит PAIF первым (`Isr_GPT_PAI`, $05114). Если при включении на выводе
   1, Reset пишет $65 (другой фронт); прерывание снова пишет $75. Прерывание срабатывает, только
-  если аккумулятор переполнился (PAOVF) с последнего сброса. В сгенерированных листингах биты 4 и
-  5 TFLG2/TMSK2 названы наоборот; по GPT Reference Manual бит 5 — PAOVF/PAOVI, бит 4 — PAIF/PAII.
+  если аккумулятор переполнился (PAOVF, TFLG2 бит 5) с последнего сброса.
 - `CylinderCount` = 4; `EngineRpm` = `RpmPeriodConstant` ($000E4E1C) / `RefPeriod`.
 - Синхронизация: на фронте распредвала без синхронизации `CrankSyncFlags` становится $84
   (синхронизировано). На каждом фронте распредвала уровень вывода коленвала (PORTGP бит 0)

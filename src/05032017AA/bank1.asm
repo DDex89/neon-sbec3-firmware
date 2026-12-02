@@ -3671,7 +3671,7 @@ L12634:
         BSET    >FuelPulseFlags,Z,#$04                   ; bit 2: sequential fuel started (FuelEventCalc); read by the start and event code
         BRCLR   >EngineStateFlags,Z,#$10,L126E8          ; bit 4: start fuel prime done, or hot restart (coolant at reset at or above HotRestartCoolantMin); read by CrankFuel
         BRCLR   >Options032B,#$40,L1264E                 ; bit 6: dwell from the battery-voltage table on (DwellBatteryOn); also selects output-compare channels 2-4 in the spark and knock code
-        BRCLR   >CrankSyncFlags,Z,#$20,L126FA            ; bit 5: pulse accumulator not in gated mode at the cam edge (Isr_GPT_PAI): cylinder index taken from PORTGP
+        BRCLR   >CrankSyncFlags,Z,#$20,L126FA            ; bit 5: cam pin (PACTL PAIS) low at the cam edge (Isr_GPT_PAI; with it high the cylinder index is taken from PORTGP bit 0): the cam level Isr_GPT_IC1 expects at the next references, flipped at the 4th reference of each group
 L1264E:
         LDAA    >FuelEventCylFactor
         LDAB    >CylinderIndex,Z
@@ -3815,7 +3815,7 @@ L12746:
 L127AE:
         LBRA    L1271E
 L127B2:
-        BRCLR   >CrankSyncFlags,Z,#$20,L1285E            ; bit 5: pulse accumulator not in gated mode at the cam edge (Isr_GPT_PAI): cylinder index taken from PORTGP
+        BRCLR   >CrankSyncFlags,Z,#$20,L1285E            ; bit 5: cam pin (PACTL PAIS) low at the cam edge (Isr_GPT_PAI; with it high the cylinder index is taken from PORTGP bit 0): the cam level Isr_GPT_IC1 expects at the next references, flipped at the 4th reference of each group
         LDE     #$C01B
         STE     >IoInjector0,Z
         STE     >IoInjector1,Z
@@ -3879,7 +3879,7 @@ L1285A:
 L1285E:
         LBRA    L1271E
 L12862:
-        BRCLR   >CrankSyncFlags,Z,#$20,L1290A            ; bit 5: pulse accumulator not in gated mode at the cam edge (Isr_GPT_PAI): cylinder index taken from PORTGP
+        BRCLR   >CrankSyncFlags,Z,#$20,L1290A            ; bit 5: cam pin (PACTL PAIS) low at the cam edge (Isr_GPT_PAI; with it high the cylinder index is taken from PORTGP bit 0): the cam level Isr_GPT_IC1 expects at the next references, flipped at the 4th reference of each group
         LDE     #$C01B
         STE     >IoInjector0,Z
         STE     >IoInjector1,Z

@@ -439,7 +439,10 @@ def carry(ref, new, base, routines):
     ramn = {}
     for k, v in load_("ram.json").items():
         o = int(k, 16)
-        if o in ram:
+        # Offsets $7000-$7FFF are the module registers ($FF000-$FFFFF with Z = $F8000); they keep
+        # their hc16z_registers.json names. A RAM name matched there is a wrong pairing (the 128 KiB
+        # ports got CrankPeriodSum on TIC1 and RpmForBus on QSPI RRC this way).
+        if o in ram and not 0x7000 <= ram[o] <= 0x7FFF:
             ramn["%04X" % ram[o]] = v
     tab = load_("tables.json")
     tables_out = {"units": tab.get("units", {}), "tables": {}, "scalars": {}, "special": {}}

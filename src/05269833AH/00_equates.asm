@@ -2494,8 +2494,10 @@ SciLogFlags      equ $0C34        ; $F8C34
 CrankSyncFlags   equ $0C35        ; $F8C35
 ;                 bit 7: crank/cam synchronised (set with bit 2 as $84 by Isr_GPT_PAI)
 ;                 bit 6: at least one reference event since the engine started turning (Isr_GPT_IC1)
-;                 bit 5: pulse accumulator not in gated mode at the cam edge (Isr_GPT_PAI): cylinder index taken from PORTGP
-;                 bit 2: set with bit 7 by Isr_GPT_PAI ($84 = synchronised)
+;                 bit 5: cam pin (PACTL PAIS) low at the cam edge (Isr_GPT_PAI; with it high the cylinder index is taken from PORTGP bit 0): the cam level Isr_GPT_IC1 expects at the next references, flipped at the 4th reference of each group
+;                 bit 2: reference counter 1-4 in a cylinder group, bits 2-0 (Isr_GPT_IC1); Isr_GPT_PAI sets it to 4 with bit 7 ($84 = synchronised)
+;                 bit 1: reference counter, see bit 2
+;                 bit 0: reference counter, see bit 2
 CrankSyncFlags2  equ $0C36        ; $F8C36
 ;                 bit 6: cleared when the cam window count passes 8 and at the cam edge (Isr_GPT_IC1, Isr_GPT_PAI)
 ;                 bit 5: reference event after the QSPI status read (Isr_GPT_IC1)
@@ -2990,8 +2992,8 @@ TMSK1            equ $7920        ; $FF920
 ;                 bit 0: IC1I: IC1 interrupt enable
 TMSK2            equ $7921        ; $FF921
 ;                 bit 7: TOI: timer overflow interrupt enable
-;                 bit 5: PAII: pulse accumulator input interrupt enable
-;                 bit 4: PAOVI: pulse accumulator overflow interrupt enable
+;                 bit 5: PAOVI: pulse accumulator overflow interrupt enable
+;                 bit 4: PAII: pulse accumulator input interrupt enable
 TFLG1            equ $7922        ; $FF922
 ;                 bit 7: I4/O5F: input capture 4 / output compare 5 flag
 ;                 bit 6: OC4F: output compare 4 flag
@@ -3003,8 +3005,8 @@ TFLG1            equ $7922        ; $FF922
 ;                 bit 0: IC1F: input capture 1 flag
 TFLG2            equ $7923        ; $FF923
 ;                 bit 7: TOF: timer overflow flag
-;                 bit 5: PAIF: pulse accumulator input flag
-;                 bit 4: PAOVF: pulse accumulator overflow flag
+;                 bit 5: PAOVF: pulse accumulator overflow flag
+;                 bit 4: PAIF: pulse accumulator input flag
 CFORC            equ $7924        ; $FF924
 PWMC             equ $7925        ; $FF925
 PWMA             equ $7926        ; $FF926

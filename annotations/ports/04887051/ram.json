@@ -876,7 +876,5 @@
  "0874": "IoEvent74",
  "0876": "IoEvent76",
  "0878": "IoEvent78",
- "087A": "IoEvent7A",
- "790E": "CrankPeriodSum",
- "7D18": "RpmForBus"
+ "087A": "IoEvent7A"
 }

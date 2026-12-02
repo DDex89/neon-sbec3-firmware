@@ -15,7 +15,8 @@ Scope: 04887050 and 05293013AC only. Stock SBEC3 and ReCore had identical bank0,
 | VSS event low byte | VssQualifiedEventCounterLow | F8033 | F8035 | Alias of word, read by MainLoop |
 | DistancePulses | CCD distance delta | F8466 | F8480 | Byte modulo 256, cleared before queue admission |
 | SriMileage | Service-mileage ring request | F801E | F8020 | Updated before durable commit, not absolute odometer |
-| RpmForBus / QSPI RX | Context-dependent receive word | FFD18 | FFD18 | MMIO, also used for SRI at reset |
+| RpmForBus / QSPI RX | RRC (QSPI receive RAM word 12), context-dependent | FFD18 | FFD18 | MMIO, also used for SRI at reset; ported name removed 2026-12-02 |
+| CrankPeriodSum | TIC1 (GPT input capture 1) | FF90E | FF90E | MMIO; ported name removed 2026-12-02 |
 | Scratch0/1 | Shared temporary / SRI slot indices | F81F0/F81F1 | F81F0/F81F1 | PIT overlap under review |
 | UnexpectedIrqStack4 | Path-dependent record | F8002 | F8002 | Original D in IRQ, CCR/PK in exception |
 | UnexpectedIrqStack6 | Path-dependent record | F8004 | F8004 | CCR/PK in IRQ, raw low PC in exception |
@@ -63,3 +64,14 @@ Existing table descriptions and y units mult256 (lower noise bound) and spark (d
 The preceding proposed aliases are now canonical for families A/B only. The four table migrations are KnockNoiseLearnWeight -> KnockNoiseMin, KnockSensorCheckRpm -> KnockMapThresholdRpm, KnockRetardMaxRpm -> KnockSensorSignalMinRpm, and KnockWindowRpm -> KnockNoiseFilterWeightRpm. Four RAM migrations are KnockNoiseDA6 -> KnockNoiseUpperBound, KnockNoiseDA7 -> KnockNoiseLowerBound, KnockWindowFactor -> KnockNoiseFilterWeight, and KnockSensorCheck -> KnockSensorSignalMin. All addresses are those listed above; KnockNoiseMax and KnockMapThreshold retain their names.
 
 Both hand overlays and four port table/RAM maps, two families' equates/bank0/bank1, four stock XDFs and two family catalogues are synchronized. The A/B sibling images inherit the family overlay; separate catalogue files for the siblings are not present. Historical names above are preserved for provenance, and other families are not renamed. Exact inverse substitution of the eight identifiers restores the six original ASM texts; the XDF embedded-data declarations and equations are unchanged by the name migration. JSON parse, address and duplicate-name checks passed. This is source-level validation, not a completed ROM rebuild, generator rerun or CI result.
+
+## Register names and GPT bit notes (2026-12-02)
+
+The port had matched two reference RAM names to module registers: `CrankPeriodSum` ($0AFC in the
+reference) to TIC1 at $FF90E and `RpmForBus` ($0AD0) to the QSPI receive word RRC at $FFD18, in all
+six 128 KiB ports. Both now carry their register names; `tools/port.py` no longer carries a RAM name
+onto offsets $7000-$7FFF. `annotations/bits.json` had TFLG2/TMSK2 bits 4 and 5 swapped; per the GPT
+Reference Manual bit 5 is PAOVF/PAOVI and bit 4 PAIF/PAII (consistent with ICR $B340 putting PAIF on
+vector $40 and with `Isr_GPT_PAOverflow` clearing bit 5). The `CrankSyncFlags` notes now describe
+bit 5 as the expected cam level and bits 2-0 as the reference counter. All seven tracked sources
+regenerated; every image rebuilds byte for byte. Comments and operand names only.

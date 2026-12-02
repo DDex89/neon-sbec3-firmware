@@ -2829,7 +2829,7 @@ CcdTxCCRpmIdle:
         LDAA    #$CC
         STAA    >CcdTxId,Z
         BRSET   >EepromFlags,Z,#$80,L11EDA               ; bit 7: EEPROM write requested: EepromData to EepromAddr (callers wait while it is set)
-        LDE     >RpmForBus,Z
+        LDE     >RRC,Z
         ASLE
         ASLE
         ANDE    #$FF00
@@ -6208,7 +6208,7 @@ L1401A:
         BCLR    >CamCrankFlags,Z,#$20                    ; bit 5: park/neutral switch seen in drive at a cam edge (Isr_GPT_PAI; cleared in Isr_GPT_IC1)
         CLR     <CrankSyncFlags,Z
         BCLR    >CrankSyncFlags2,Z,#$70                  ; bit 6: cleared when the cam window count passes 8 and at the cam edge (Isr_GPT_IC1, Isr_GPT_PAI); bit 5: reference event after the QSPI status read (Isr_GPT_IC1); bit 4: knock sample taken on this event (Isr_GPT_IC1)
-        BSET    >TMSK2,Z,#$10                            ; bit 4: PAOVI: pulse accumulator overflow interrupt enable
+        BSET    >TMSK2,Z,#$10                            ; bit 4: PAII: pulse accumulator input interrupt enable
         CLR     >CrankFlags2,Z
         CLRW    >HighRpmTimer,Z
         CLR     $0609,Z
@@ -8487,7 +8487,7 @@ L15864:
         BEQ     L1586C
         LBRA    L1591C
 L1586C:
-        LDE     >CrankPeriodSum,Z
+        LDE     >TIC1,Z
         SUBE    >Cam691,Z
         BRCLR   >Options0324,#$80,L15880                 ; bit 7: event layout variant: segment times, fuel accounting, spark events (CamCrankMeasure, CylinderBit, InjectorFuelAccount, Isr_GPT_IC2, KnockSample and others)
         LDD     #$F000
@@ -14391,7 +14391,7 @@ L197DA:
         LDD     >SegmentRpm,Z
         STD     >MisfireRpmRef,Z
         BRSET   >MisfireOptions,#$04,L19874              ; bit 2: selects a branch in MisfireSegmentTime and MisfireDevCalc
-        LDD     >CrankPeriodSum,Z
+        LDD     >TIC1,Z
         SDE
         NEGE
         XGEX

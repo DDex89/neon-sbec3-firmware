@@ -57,8 +57,10 @@ DriveFlags       equ $001D        ; $F801D
 CrankSyncFlags   equ $001E        ; $F801E
 ;                 bit 7: crank/cam synchronised (set with bit 2 as $84 by Isr_GPT_PAI)
 ;                 bit 6: at least one reference event since the engine started turning (Isr_GPT_IC1)
-;                 bit 5: pulse accumulator not in gated mode at the cam edge (Isr_GPT_PAI): cylinder index taken from PORTGP
-;                 bit 2: set with bit 7 by Isr_GPT_PAI ($84 = synchronised)
+;                 bit 5: cam pin (PACTL PAIS) low at the cam edge (Isr_GPT_PAI; with it high the cylinder index is taken from PORTGP bit 0): the cam level Isr_GPT_IC1 expects at the next references, flipped at the 4th reference of each group
+;                 bit 2: reference counter 1-4 in a cylinder group, bits 2-0 (Isr_GPT_IC1); Isr_GPT_PAI sets it to 4 with bit 7 ($84 = synchronised)
+;                 bit 1: reference counter, see bit 2
+;                 bit 0: reference counter, see bit 2
 EgrFlags         equ $001F        ; $F801F
 ;                 bit 5: EGR held off by a stored EGR-related fault (FaultMem04 bit 6 or FaultMem03 bit 1)
 ;                 bit 4: coolant above EgrCoolantOn (off again below EgrCoolantOff)
@@ -2101,7 +2103,7 @@ PACTL            equ $790C        ; $FF90C
 ;                 bit 1: PACLK1: pulse accumulator clock select
 ;                 bit 0: PACLK0: pulse accumulator clock select
 PACNT            equ $790D        ; $FF90D
-CrankPeriodSum   equ $790E        ; $FF90E
+TIC1             equ $790E        ; $FF90E
 TIC2             equ $7910        ; $FF910
 TIC3             equ $7912        ; $FF912
 TOC1             equ $7914        ; $FF914
@@ -2136,8 +2138,8 @@ TMSK1            equ $7920        ; $FF920
 ;                 bit 0: IC1I: IC1 interrupt enable
 TMSK2            equ $7921        ; $FF921
 ;                 bit 7: TOI: timer overflow interrupt enable
-;                 bit 5: PAII: pulse accumulator input interrupt enable
-;                 bit 4: PAOVI: pulse accumulator overflow interrupt enable
+;                 bit 5: PAOVI: pulse accumulator overflow interrupt enable
+;                 bit 4: PAII: pulse accumulator input interrupt enable
 TFLG1            equ $7922        ; $FF922
 ;                 bit 7: I4/O5F: input capture 4 / output compare 5 flag
 ;                 bit 6: OC4F: output compare 4 flag
@@ -2149,8 +2151,8 @@ TFLG1            equ $7922        ; $FF922
 ;                 bit 0: IC1F: input capture 1 flag
 TFLG2            equ $7923        ; $FF923
 ;                 bit 7: TOF: timer overflow flag
-;                 bit 5: PAIF: pulse accumulator input flag
-;                 bit 4: PAOVF: pulse accumulator overflow flag
+;                 bit 5: PAOVF: pulse accumulator overflow flag
+;                 bit 4: PAIF: pulse accumulator input flag
 CFORC            equ $7924        ; $FF924
 PWMC             equ $7925        ; $FF925
 SIMCR            equ $7A00        ; $FFA00
@@ -2279,7 +2281,7 @@ SPSR             equ $7C1F        ; $FFC1F
 RR0              equ $7D00        ; $FFD00
 RR1              equ $7D02        ; $FFD02
 RR9              equ $7D12        ; $FFD12
-RpmForBus        equ $7D18        ; $FFD18
+RRC              equ $7D18        ; $FFD18
 TR0              equ $7D20        ; $FFD20
 TR1              equ $7D22        ; $FFD22
 TR2              equ $7D24        ; $FFD24
