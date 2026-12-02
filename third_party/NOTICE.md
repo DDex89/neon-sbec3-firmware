@@ -14,7 +14,7 @@
 
 ## ecu-test-bench
 
-- Source: https://github.com/DDex89/ecu-test-bench, `profiles/NEON_420A_CANDIDATE_01.json` at commit
+- Source: https://github.com/DDex89/ECU-Test-Bench, `profiles/NEON_420A_CANDIDATE_01.json` at commit
   ce66446a4c123d4cc9b5f5258ea1a3b5ea804d93 (copied unchanged; sha256
   86fc21fc7cf67406366552f23c18ba0fdd943200b98f192d51243c883f4012c5).
 - Same author as this project. The profile is a research-only candidate (see its `status` and
