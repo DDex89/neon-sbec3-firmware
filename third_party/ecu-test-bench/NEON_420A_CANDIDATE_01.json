@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "id": "NEON_420A_CANDIDATE_01",
+  "status": "research-only",
+  "runnable": false,
+  "cycleDeg": 720,
+  "phaseReference": "candidate cylinder 1 compression TDC at 0; external sensor signal levels; not measured absolute TDC",
+  "firingOrder": [
+    1,
+    3,
+    4,
+    2
+  ],
+  "ckpReferenceEdge": "falling candidate based on OEM diagram and scope",
+  "ckpHighWindows": [
+    {
+      "start": 105,
+      "end": 111
+    },
+    {
+      "start": 125,
+      "end": 131
+    },
+    {
+      "start": 145,
+      "end": 151
+    },
+    {
+      "start": 165,
+      "end": 171
+    },
+    {
+      "start": 231,
+      "end": 291
+    },
+    {
+      "start": 305,
+      "end": 311
+    },
+    {
+      "start": 325,
+      "end": 331
+    },
+    {
+      "start": 345,
+      "end": 351
+    },
+    {
+      "start": 465,
+      "end": 471
+    },
+    {
+      "start": 485,
+      "end": 491
+    },
+    {
+      "start": 505,
+      "end": 511
+    },
+    {
+      "start": 525,
+      "end": 531
+    },
+    {
+      "start": 591,
+      "end": 651
+    },
+    {
+      "start": 665,
+      "end": 671
+    },
+    {
+      "start": 685,
+      "end": 691
+    },
+    {
+      "start": 705,
+      "end": 711
+    }
+  ],
+  "cmpHighWindows": [
+    {
+      "start": 50,
+      "end": 200
+    },
+    {
+      "start": 410,
+      "end": 620
+    }
+  ],
+  "provenance": {
+    "referenceMarks": "OEM 69/49/29/9 BTDC; falling edge interpretation from sequence chart; wide first pulse before cylinders 1 and 4",
+    "wideWidthDeg": 60,
+    "narrowWidthDeg": "candidate uniform 6; rusEFI independent trace approx 6–7; not exact measured geometry",
+    "cmpWidthsDeg": "150 and 210 high; complementary 210 and 150 low; chart labels and reference trace",
+    "cmpPhase": "approximate 50/200/410/620 from comparative scope and chart; chart not to scale; absolute uncertainty unquantified",
+    "sources": [
+      {
+        "repo": "DDex89/neon-fcc-firmware",
+        "commit": "8035a46920fd6e9953af9c5bcd2a31cc433a8ebe",
+        "path": "docs/images/crank_cam_sequence_chart.jpg",
+        "blob": "6ec5102f61a4e23f81f1acf8b1e47343c2f627da"
+      },
+      {
+        "repo": "DDex89/neon-fcc-firmware",
+        "commit": "8035a46920fd6e9953af9c5bcd2a31cc433a8ebe",
+        "path": "docs/images/crank_cam_scope_owner.jpg",
+        "blob": "7c6bae891b718db1ba153b40e98e48333ac65f4d"
+      },
+      {
+        "repo": "DDex89/neon-fcc-firmware",
+        "commit": "8035a46920fd6e9953af9c5bcd2a31cc433a8ebe",
+        "path": "docs/images/crank_cam_reference_capture.jpg",
+        "blob": "949cefb13622b940088da7b14851a4456af4080b"
+      },
+      {
+        "repo": "rusefi/rusefi",
+        "path": "firmware/controllers/trigger/decoders/trigger_chrysler.cpp",
+        "blob": "7e11dfd554ea92ed1285549a3e373c8cb29da764"
+      }
+    ]
+  },
+  "gates": {
+    "stockFccExecuted": false,
+    "stockSbec3Executed": false,
+    "externalPolarityVerified": false,
+    "absoluteTdcVerified": false,
+    "hardwareVerified": false
+  }
+}

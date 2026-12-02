@@ -45,23 +45,52 @@ the O2 sensors out of closed loop (`O2ActiveFlags`); air temperature reports P01
 
 ## Crank and cam signals
 
-- Crank reference: GPT input capture 1 (`Isr_GPT_IC1`, $0482A). Input capture 2 (`Isr_GPT_IC2`)
-  times the other edge; IC1 rejects an edge less than $10 timer counts after TIC2 at low speed
-  (noise filter).
-- Cam: the pulse accumulator input (`Isr_GPT_PAI`, $05114), gated mode (PACTL = $75).
+- Crank reference: GPT input capture 1 (`Isr_GPT_IC1`, $0482A) on the rising edge at the pin
+  (TCTL2 = $29 or $A9). Input capture 2 latches the falling edge into TIC2 without an interrupt
+  (`Isr_GPT_IC2` is an unexpected-interrupt stub). Below `EngineRpm` $5DC0, while the high byte
+  of `RefPeriod` is zero, IC1 rejects an edge less than $10 timer counts after TIC2, or one whose
+  pin does not stay high for $30 counts (noise filter).
+- Cam: the pulse accumulator input in gated mode. PACTL = $75 counts while the pin is low and
+  raises PAIF on the rising edge at the pin; the interrupt goes through vector $40, because
+  ICR = $B340 moves PAIF to the top (`Isr_GPT_PAI`, $05114). Reset writes $65 (the other edge)
+  instead when the pin is high at power-up; the interrupt writes $75 again. The interrupt only
+  acts when the accumulator has overflowed (PAOVF) since it was last cleared. The generated
+  listings name TFLG2/TMSK2 bits 4 and 5 the other way round; in the GPT Reference Manual bit 5
+  is PAOVF/PAOVI and bit 4 PAIF/PAII.
 - `CylinderCount` = 4; `EngineRpm` = `RpmPeriodConstant` ($000E4E1C) / `RefPeriod`.
 - Synchronisation: at a cam edge with no sync yet, `CrankSyncFlags` becomes $84 (synchronised).
-  The cylinder index is set from the cam pin level and the crank pin level (PORTGP bit 0) at
-  that moment. After that, every IC1 reference advances a 1-4 counter and checks the cam pin
-  level against the expected state; a wrong level drops the sync (`CrankSyncFlags` = 0) and, when
-  running, counts in `CamCrankCount689`.
+  At every cam edge the crank pin level (PORTGP bit 0) sets the cylinder index (low 0, high 2)
+  and the cam pin level sets the cam level expected at the next references (`CrankSyncFlags`
+  bit 5). Every IC1 reference advances a 1-4 counter and checks the cam pin level against the
+  expected one; the expected level flips at the 4th reference of each group. A wrong level drops
+  the sync (`CrankSyncFlags` = 0) and, when running, counts in `CamCrankCount689`.
 - Codes: P0340 (cam), P1391 (intermittent cam/crank), P1390 (cam/crank relation), and the
   blink-11 row without a P-code (no crank reference).
 
 The firmware fixes the relation between crank references and the cam level, but the slot
-angles of the real targets are not written in it. Before the bench, the emulator's crank and
-cam pattern should be run through the stock IC1, IC2 and PAI code in the CPU16 model: it shows
-whether the stock code synchronises and keeps sync with that pattern, without a car.
+angles of the real targets are not written in it. `tools/crank_cam_fixture.py` runs a bench
+pattern through the stock interrupt code in the CPU16 model, with a small GPT/ADC/QSPI model
+around it. Result for the ECU-Test-Bench candidate NEON_420A_CANDIDATE_01, both ROMs alike,
+150-7000 rpm, three start angles:
+
+- Both MCU pins the inverse of the profile's sensor levels: locks, no drops, one cylinder index
+  per candidate TDC. The crank references are then the falling sensor edges at 69/49/29/9°
+  before each candidate TDC and the cam interrupt the falling cam edges at 200° and 620°.
+- The same with the cam pattern moved by 360°: also locks, with the indices of cylinders 1/4 and
+  2/3 swapped. The decoder cannot see a 360° cam error.
+- Crank inverted, cam not inverted: sync with no drops and no cam errors, but the same index
+  every 360°. The cylinder identity is wrong and no code is set.
+- Crank not inverted: the sync drops every cycle and `CamCrankCount689` counts.
+- In the locking runs at 800-6000 rpm the coil outputs OC3 and OC4 go high for about 4 ms and
+  fall 4-6° before the candidate TDCs 360/720 and 180/540 (pairs 1/4 and 2/3). RAM starts at zero
+  and no main loop runs, so the advance is not the car's: this checks the pairing, not the
+  timing.
+- The IC1 handler at the 4th reference runs about 1600 instructions. With the model's
+  instruction time doubled the result is the same; tripled, the cam interrupt is served too
+  late at 6000 rpm and above and reads the wrong crank level.
+
+This is a model against a candidate pattern. The input polarity, the cam phase and TDC still
+need the bench and the car.
 
 ## Outputs
 
