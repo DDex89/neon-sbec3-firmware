@@ -17,6 +17,7 @@ give a 131,072-byte image; if a 128 KB chip was read as 256 KB, keep only the fi
 | `05269833AH.bin` | 256 KB | `91cb7e264c3cc657153ccab9c8137ef2ae12d96ce5dae670ed29a4a3ed6af9da` |
 | `05269833AI.bin` | 256 KB | `37101ef3beed81f736004091597991b0876fd4085f91479fbaec2b69561d66fd` |
 | `05269834AJ.bin` | 256 KB | `936d4a4fb642824c13a29b67d426ec562623260f4b1c072c557891f4d4e991d3` |
+| `05269854.bin` | 128 KB | `aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38` |
 | `05293013AC.bin` | 128 KB | `e2cd98527a32d0618d0c3f0bc0b637440d3a10e3447f93a51ae2fff49e539f23` |
 | `05293014AC.bin` | 128 KB | `504d2b0cd16be82dc8590188b55885e74e5107e45736d8d2d40fead4c373b487` |
 | `05293148AA.bin` | 128 KB | `1c39aaef1f4702d2c4aeb1c35612083495a25a243705c62e99df11ba4ecb3951` |
@@ -29,3 +30,7 @@ read from your own controller with SBECBootLoader works as well.
 05293190AC и 05293013AC опубликовал Дино Янси на форуме 2GNT (https://nawdu.de/files/bins/);
 остальные образы — из коллекции владельца проекта. Подойдёт и дамп, считанный с собственного блока
 через SBECBootLoader.
+
+`05269854.bin`: owner-read 1996 PL 2.0 SOHC, ATX 3-speed FWD, BUX/ECE, family A. Registered for research only; not yet a source-rebuild or XDF target. See [image survey](../docs/en/images.md). Raw FLASH, EEPROM and diagnostic logs remain outside Git.
+
+`05269854.bin`: считан с реального ЭБУ PL 1996, 2.0 SOHC, ATX 3-ступ., FWD, BUX/ECE, семейство A. Зарегистрирован для исследования; пока не цель сборки или XDF. См. [обзор образов](../docs/ru/images.md). Исходные FLASH, EEPROM и диагностический журнал не публикуются в Git.

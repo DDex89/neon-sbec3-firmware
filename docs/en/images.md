@@ -13,6 +13,7 @@ See [emissions applications and ROM evidence](emissions-calibrations.md) for the
 |---|---|---|---|---|---|---|---|
 | `04887050` | 128 KB | 2 KB ($F87FE) | $03DDD | $0C760 | A | | 1996 FJ 2.0 DOHC automatic, FED/Taiwan/CAL [FCA] |
 | `04887051` | 128 KB | 2 KB | $03DDD | $0C760 | A | | 1996 FJ 2.0 DOHC manual, FED/CAL [FCA] |
+| `05269854` | 128 KB | 2 KB ($F87FE) | $03DDD | $0C760 | A | | 1996 PL 2.0 SOHC, 3-speed ATX FWD, BUX/ECE [owner-read configuration; research] |
 | `05293013AC` | 128 KB | 2 KB | $03E08 | $0C860 | B | 960716 | 1997 Eagle Talon, manual [source: 2GNT forum] |
 | `05293014AC` | 128 KB | 2 KB | $03E08 | $0C860 | B | 961211 | 1997 Mitsubishi Eclipse (VIN 4A3AK44Y0VE097567 in the SBECBootLoader README) [source] |
 | `05007038` | 128 KB | 2 KB | $00302 | $06A00 | C | | Mopar Performance P5007038 match, 1997–99 Neon DOHC manual [catalog] |
@@ -87,5 +88,11 @@ correction byte there. [inferred]
 Stage 2 is done, see [tools.md](tools.md): disassembler, assembler and source generator, with all
 eleven images rebuilt byte for byte. It also confirmed that Z points at RAM ($F8000) and that
 extended addresses read the calibration in bank 0. The reference image is **05293190AC**, because
-outside reference addresses exist for it. The project owner's 1996 Neon controller is expected to be
-a 128 KB, 2 KB RAM unit; its family will be reached by porting the annotations.
+outside reference addresses exist for it. The 1996 PL SOHC controller is now identified as 05269854 (family A); its independent source and XDF validation remain pending.
+
+## 05269854 — research intake (2026-12-04)
+
+- Evidence: original 131,072-byte FLASH, 512-byte EEPROM and SCI configuration report read from an installed ECU. SCI reports SBEC3, model year 1996, Chrysler PL, 2.0 L I4 E-W SOHC, naturally aspirated, SFI, unleaded, ATX 3-speed FWD, BUX/ECE, single-speed single fan. The software family field is 16; this is not the repository's family identifier.
+- FLASH SHA-256: `aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38`. Header $03DDD contains BCD 05 26 98 54, repeated after $0A. Whole-image 8-bit sum $54 matches header + 3. Reset words: $0FF0 $C760 $87FE $8000. Vector-table SHA-256 (first $200 bytes): `72e85e8bbfd5efdcf522d4cda82190134f6ab3265f33a570ef002735068209a6`, matching rebuilt 04887050. Family A classification follows the repository's vector-table definition; complete code equivalence is NOT established.
+- The PT/WOT fuel tables ($07C2/$0715) and PT/WOT spark tables ($1544/$1497) have 17 RPM columns, 608–6496 rpm; PT 17 rows, WOT 9 rows. The calibration is not interchangeable with the DOHC reference. The raw limiter bytes $10F8–$10FB are BD D2 AC BC; the actual roles and cut/resume branch conditions require exact-ROM verification. BARO tables differ: $033B has four points (31,0; 63,5; 94,8; 156,12), $06F1 has three (178,31; 202,16; 227,0), raw units.
+- Intake only: add a byte-identical independent source build, code/data diff against 04887050/51, exact-ROM RAM/option/EEPROM audits and XDF validation before expanding the supported build list. Existing eleven-image validation scope is unchanged. Raw dumps/logs are not distributed; see [ROM registry](../../roms/README.md).
