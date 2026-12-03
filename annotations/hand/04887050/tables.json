@@ -96,6 +96,22 @@
    "name": "KnockNoiseMax",
    "desc": "A/B: upper bound of learned background knock noise versus EngineRpm; stored in KnockNoiseUpperBound and used as the upper clamp in KnockCylinderRetard.",
    "y": "raw"
+  },
+  "2272": {
+   "name": "SpeedCtlEngagePosAtx",
+   "desc": "Speed control engage position against set speed (SpeedCtlEngageCalc). Families A and B have only this table and use it for every transmission (no EquipmentFlags test); the name is carried over from the automatic table of 05293190AC"
+  },
+  "1F7E": {
+   "name": "IacGearTimeCoolantPNAtx",
+   "desc": "As IacGearTimeCoolantPN, used instead while DriveFlags bit 5 is set (GearStateUpdate, from the park/neutral switch input); families A and B test no EquipmentFlags bit here"
+  },
+  "1F88": {
+   "name": "IacGearTimeFactorPNAtx",
+   "desc": "As IacGearTimeFactor, used instead while DriveFlags bit 5 is set (GearStateUpdate, from the park/neutral switch input); families A and B test no EquipmentFlags bit here"
+  },
+  "1F92": {
+   "name": "IacGearStepCoolantPNAtx",
+   "desc": "Used instead of IacDroopStepCoolant while DriveFlags bit 5 is set (GearStateUpdate, from the park/neutral switch input); families A and B test no EquipmentFlags bit here"
   }
  },
  "scalars": {
@@ -154,6 +170,26 @@
   "1CD8": {
    "name": "KnockCoolantMin",
    "desc": "KnockRetardMaxCalc returns zero below this coolant threshold; equality passes this gate. Other callers not reclassified."
+  },
+  "0368": {
+   "name": "SpeedCtlPresentCount",
+   "desc": "Equipment detection (EquipmentDetect): counts (SpeedCtlPresentCounter) of the speed control on switch before speed control is marked fitted (EquipmentFlags bit 5 in family A)"
+  },
+  "0369": {
+   "name": "AcPresentCount",
+   "desc": "Equipment detection (EquipmentDetect): counts (AcPresentCounter) of a valid A/C sensor or request before A/C is marked fitted (EquipmentFlags bit 6 in family A)"
+  },
+  "036A": {
+   "name": "PspPresentCount",
+   "desc": "Equipment detection (EquipmentDetect): counts (PspPresentCounter) of the power steering switch input low with the engine running before it is marked fitted (EquipmentFlags bit 7 in family A)"
+  },
+  "20C4": {
+   "name": "IdleMapPsAdder",
+   "desc": "Idle MAP target addition with the power steering pressure switch on (EquipmentFlags bit 7 in family A, no P0551)"
+  },
+  "03D1": {
+   "name": "FanIdleBusTempMax",
+   "desc": "Fan at idle (FanIdleState): unless Options0325 bit 5, Options0321 bit 5 or BusModuleFlags bit 0 is set, the bus temperature must be below this value; no EquipmentFlags test in families A and B"
   }
  }
 }

@@ -56,6 +56,9 @@ texts themselves.
   `EquipmentFlags` bit 5 (automatic; in family C an automatic with a transmission module on the
   bus) are now "…Atx": `SpeedRpmRef*Atx`, `IacGear*Atx`, `IacDroopStepCoolantAtx`,
   `ShiftIdleRate*Atx`, `SpeedCtlEngagePosAtx`, `O2Cell*Atx`, `SpeedDamp*Atx`, `IdleAtxTargetMin`.
+  In families A and B the ported `IacGear*PNAtx` tables are chosen by `DriveFlags` bit 5 and
+  `SpeedCtlEngagePosAtx` is the only engage table, used for every transmission; their
+  descriptions say so.
   `IdleMapAcAdder` and `VacLeakAcReqAdder` are selected by the power steering pressure switch:
   `IdleMapPsAdder`, `VacLeakPsAdder`. `IdleTargetRpmPN` is the idle target in gear on an automatic
   (`DriveFlags` bit 5 set): `IdleTargetRpmDrive`. `BusFlags9CE` is the data of the transmission

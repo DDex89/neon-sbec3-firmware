@@ -53,7 +53,9 @@
 - Таблицы и константы с именами «…AC» и описанием «with A/C requested», которые код выбирает по
   биту 5 `EquipmentFlags` (автомат; в семействе C — автомат с блоком коробки на шине), теперь
   «…Atx»: `SpeedRpmRef*Atx`, `IacGear*Atx`, `IacDroopStepCoolantAtx`, `ShiftIdleRate*Atx`,
-  `SpeedCtlEngagePosAtx`, `O2Cell*Atx`, `SpeedDamp*Atx`, `IdleAtxTargetMin`. `IdleMapAcAdder` и
+  `SpeedCtlEngagePosAtx`, `O2Cell*Atx`, `SpeedDamp*Atx`, `IdleAtxTargetMin`. В семействах A и B
+  перенесённые таблицы `IacGear*PNAtx` выбираются битом 5 `DriveFlags`, а `SpeedCtlEngagePosAtx` —
+  единственная таблица включения, общая для любой коробки; их описания говорят об этом. `IdleMapAcAdder` и
   `VacLeakAcReqAdder` выбираются датчиком давления гидроусилителя: `IdleMapPsAdder`,
   `VacLeakPsAdder`. `IdleTargetRpmPN` — цель холостого хода в передаче у автомата (бит 5
   `DriveFlags` установлен): `IdleTargetRpmDrive`. `BusFlags9CE` — данные сообщения блока коробки

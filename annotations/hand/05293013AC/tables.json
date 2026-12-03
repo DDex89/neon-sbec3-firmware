@@ -33,6 +33,22 @@
    "name": "KnockNoiseMax",
    "desc": "A/B: upper bound of learned background knock noise versus EngineRpm; stored in KnockNoiseUpperBound and used as the upper clamp in KnockCylinderRetard.",
    "y": "raw"
+  },
+  "2299": {
+   "name": "SpeedCtlEngagePosAtx",
+   "desc": "Speed control engage position against set speed (SpeedCtlEngageCalc). Families A and B have only this table and use it for every transmission (no EquipmentFlags test); the name is carried over from the automatic table of 05293190AC"
+  },
+  "1FA3": {
+   "name": "IacGearTimeCoolantPNAtx",
+   "desc": "As IacGearTimeCoolantPN, used instead while DriveFlags bit 5 is set (GearStateUpdate, from the park/neutral switch input); families A and B test no EquipmentFlags bit here"
+  },
+  "1FAD": {
+   "name": "IacGearTimeFactorPNAtx",
+   "desc": "As IacGearTimeFactor, used instead while DriveFlags bit 5 is set (GearStateUpdate, from the park/neutral switch input); families A and B test no EquipmentFlags bit here"
+  },
+  "1FB7": {
+   "name": "IacGearStepCoolantPNAtx",
+   "desc": "Used instead of IacDroopStepCoolant while DriveFlags bit 5 is set (GearStateUpdate, from the park/neutral switch input); families A and B test no EquipmentFlags bit here"
   }
  },
  "scalars": {
@@ -91,6 +107,10 @@
   "1CF0": {
    "name": "KnockCoolantMin",
    "desc": "KnockRetardMaxCalc returns zero below this coolant threshold; equality passes this gate. Other callers not reclassified."
+  },
+  "03E3": {
+   "name": "FanIdleBusTempMax",
+   "desc": "Fan at idle (FanIdleState): unless Options0325 bit 5, Options0321 bit 5 or BusModuleFlags bit 0 is set, the bus temperature must be below this value; no EquipmentFlags test in families A and B"
   }
  }
 }

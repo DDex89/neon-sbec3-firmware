@@ -364,11 +364,11 @@ MtvCoolantMin:
         dc.b    $6E                                      ; Manifold tune valve: coolant at or above this value (at WOT) for the rpm switching
         dc.b    $00,$00
 SpeedCtlPresentCount:
-        dc.b    $80                                      ; Equipment detection: counts (SpeedCtlPresentCounter) of the speed control on switch before speed control is marked fitted (EquipmentFlags bit 6)
+        dc.b    $80                                      ; Equipment detection (EquipmentDetect): counts (SpeedCtlPresentCounter) of the speed control on switch before speed control is marked fitted (EquipmentFlags bit 5 in family A)
 AcPresentCount:
-        dc.b    $80                                      ; Equipment detection (EquipmentDetect): counts (AcPresentCounter) of a valid A/C sensor or request before A/C is marked fitted (EquipmentFlags bit 7)
+        dc.b    $80                                      ; Equipment detection (EquipmentDetect): counts (AcPresentCounter) of a valid A/C sensor or request before A/C is marked fitted (EquipmentFlags bit 6 in family A)
 PspPresentCount:
-        dc.b    $80                                      ; Equipment detection: counts (PspPresentCounter) of the power steering switch input low with the engine running before it is marked fitted (EquipmentFlags bit 2)
+        dc.b    $80                                      ; Equipment detection (EquipmentDetect): counts (PspPresentCounter) of the power steering switch input low with the engine running before it is marked fitted (EquipmentFlags bit 7 in family A)
         dc.b    $B9,$25,$25,$E5,$07,$5B,$34,$E5,$A4,$1F
 
 ;---------------------------------------------------------------------------------------------------
@@ -438,7 +438,7 @@ FanStageDelay2:
 IacHotCoolantMin:
         dc.b    $F1                                      ; Coolant above which the hot-engine IAC handling of IdleTargetControl applies
 FanIdleBusTempMax:
-        dc.b    $41                                      ; Fan at idle: with EquipmentFlags bit 5 (automatic) and the module message valid, bus temperature below this value
+        dc.b    $41                                      ; Fan at idle (FanIdleState): unless Options0325 bit 5, Options0321 bit 5 or BusModuleFlags bit 0 is set, the bus temperature must be below this value; no EquipmentFlags test in families A and B
         dc.b    $38
 FanIdleRpmMax:
         dc.b    $6D                                      ; Fan at idle (FanIdleState): engine rpm below this value
@@ -4136,7 +4136,7 @@ Tab2D_1F76:
 
 ;---------------------------------------------------------------------------------------------------
 ; IacGearTimeCoolantPNAtx ($1F7E): 2D table, 4 points, unsigned
-; As IacGearTimeCoolant in P/N with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)
+; As IacGearTimeCoolantPN, used instead while DriveFlags bit 5 is set (GearStateUpdate, from the park/neutral switch input); families A and B test no EquipmentFlags bit here
 ; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $0B02A
@@ -4148,7 +4148,7 @@ IacGearTimeCoolantPNAtx:
 
 ;---------------------------------------------------------------------------------------------------
 ; IacGearTimeFactorPNAtx ($1F88): 2D table, 1 points, unsigned
-; As IacGearTimeFactor in P/N with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)
+; As IacGearTimeFactor, used instead while DriveFlags bit 5 is set (GearStateUpdate, from the park/neutral switch input); families A and B test no EquipmentFlags bit here
 ; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: IacGearTime
 ; Read at $0B04E
@@ -4161,7 +4161,7 @@ IacGearTimeFactorPNAtx:
 
 ;---------------------------------------------------------------------------------------------------
 ; IacGearStepCoolantPNAtx ($1F92): 2D table, 4 points, unsigned
-; As IacGearStepCoolantPN with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)
+; Used instead of IacDroopStepCoolant while DriveFlags bit 5 is set (GearStateUpdate, from the park/neutral switch input); families A and B test no EquipmentFlags bit here
 ; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $0B098
@@ -4407,7 +4407,7 @@ IdleMapStepTime:
 IdleMapRpmAccelMax:
         dc.b    $00                                      ; Idle MAP loop: closed-throttle mode ends when IdleMapRpmAccel (rpm acceleration) exceeds this value
 IdleMapPsAdder:
-        dc.b    $02                                      ; Idle MAP target addition with the power steering pressure switch on (EquipmentFlags bit 2, no P0551)
+        dc.b    $02                                      ; Idle MAP target addition with the power steering pressure switch on (EquipmentFlags bit 7 in family A, no P0551)
 IacCoastLoopMask:
         dc.b    $3F                                      ; Coast IAC: main-loop mask for the update rate of the IAC target
 IdleMapTargetMin:
@@ -4780,7 +4780,7 @@ SpeedCtlErrorGainResume:
 
 ;---------------------------------------------------------------------------------------------------
 ; SpeedCtlEngagePosAtx ($2272): 2D table, 4 points, unsigned
-; As SpeedCtlEngagePos with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)
+; Speed control engage position against set speed (SpeedCtlEngageCalc). Families A and B have only this table and use it for every transmission (no EquipmentFlags test); the name is carried over from the automatic table of 05293190AC
 ; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: SpeedCtlSetSpeed
 ; Read at $1096A
@@ -6547,7 +6547,7 @@ IdleEnrichEthanolScale:
 ;---------------------------------------------------------------------------------------------------
 BitCollectMaps:
 ; map 0 ($414E): used by SciSendByte
-        dc.b    $03,$04,$40,$80                          ; out bit 7 <- SwitchInputs2 & $40 (power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 2))
+        dc.b    $03,$04,$40,$80                          ; out bit 7 <- SwitchInputs2 & $40 (power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 7 in family A))
         dc.b    $08,$01,$80,$40                          ; out bit 6 <- $0801,Z & $80 (bit 7)
         dc.b    $03,$03,$01,$20                          ; out bit 5 <- SwitchInputs & $01 (brake switch (BrakeSwitchMonitor, idle, speed damping, purge test))
         dc.b    $03,$04,$20,$10                          ; out bit 4 <- SwitchInputs2 & $20 (park/neutral switch (gear state, starter cut, park/neutral monitor))
@@ -15941,7 +15941,7 @@ L0B12C:
 L0B13E:
         BRCLR   >EquipmentFlags,Z,#$80,L0B182            ; bit 7: power steering pressure switch fitted: set by EquipmentDetect once the switch input was seen (PspPresentCounter); used by the idle code and PspSwitchMonitor
         BRSET   >FaultSet0F,Z,#$08,L0B182                ; bit 3: P0551
-        BRSET   >SwitchInputs2,Z,#$40,L0B15C             ; bit 6: power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 2)
+        BRSET   >SwitchInputs2,Z,#$40,L0B15C             ; bit 6: power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 7 in family A)
         BRCLR   >DriveFlags,Z,#$08,L0B182                ; bit 3: follows SwitchInputs2 bit 6 (IdleTargetControl)
         BCLR    >DriveFlags,Z,#$08                       ; bit 3: follows SwitchInputs2 bit 6 (IdleTargetControl)
         BRA     L0B166
@@ -16518,7 +16518,7 @@ L0B782:
         BRCLR   >ControlFlags943,Z,#$01,L0B85A           ; bit 0: A/C clutch relay on (AcCutLogic); the idle code reads it
         BRCLR   >EquipmentFlags,Z,#$80,L0B7A0            ; bit 7: power steering pressure switch fitted: set by EquipmentDetect once the switch input was seen (PspPresentCounter); used by the idle code and PspSwitchMonitor
         BRSET   >FaultSet0F,Z,#$08,L0B7A0                ; bit 3: P0551
-        BRSET   >SwitchInputs2,Z,#$40,L0B85A             ; bit 6: power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 2)
+        BRSET   >SwitchInputs2,Z,#$40,L0B85A             ; bit 6: power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 7 in family A)
 L0B7A0:
         BRSET   $0327,#$01,L0B7F8
         LDAA    >Map,Z
@@ -16651,7 +16651,7 @@ IdleStopRpmCheck:
         LBNE    L0B982
         BRCLR   >EquipmentFlags,Z,#$80,L0B904            ; bit 7: power steering pressure switch fitted: set by EquipmentDetect once the switch input was seen (PspPresentCounter); used by the idle code and PspSwitchMonitor
         BRSET   >FaultSet0F,Z,#$08,L0B904                ; bit 3: P0551
-        BRSET   >SwitchInputs2,Z,#$40,L0B982             ; bit 6: power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 2)
+        BRSET   >SwitchInputs2,Z,#$40,L0B982             ; bit 6: power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 7 in family A)
 L0B904:
         BRCLR   >ControlFlags943,Z,#$01,L0B982           ; bit 0: A/C clutch relay on (AcCutLogic); the idle code reads it
         LDAA    >IdleFlags5,Z
@@ -16899,7 +16899,7 @@ L0BB56:
 L0BB5E:
         BRCLR   >EquipmentFlags,Z,#$80,L0BB78            ; bit 7: power steering pressure switch fitted: set by EquipmentDetect once the switch input was seen (PspPresentCounter); used by the idle code and PspSwitchMonitor
         BRSET   >FaultSet0F,Z,#$08,L0BB78                ; bit 3: P0551
-        BRCLR   >SwitchInputs2,Z,#$40,L0BB78             ; bit 6: power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 2)
+        BRCLR   >SwitchInputs2,Z,#$40,L0BB78             ; bit 6: power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 7 in family A)
         LDAB    >IacPsSwitchAdder
         CLRA
         ADE
@@ -16981,7 +16981,7 @@ L0BC06:
 L0BC0E:
         BRCLR   >EquipmentFlags,Z,#$80,L0BC28            ; bit 7: power steering pressure switch fitted: set by EquipmentDetect once the switch input was seen (PspPresentCounter); used by the idle code and PspSwitchMonitor
         BRSET   >FaultSet0F,Z,#$08,L0BC28                ; bit 3: P0551
-        BRCLR   >SwitchInputs2,Z,#$40,L0BC28             ; bit 6: power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 2)
+        BRCLR   >SwitchInputs2,Z,#$40,L0BC28             ; bit 6: power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 7 in family A)
         LDAB    >IdleMapPsAdder
         CLRA
         ADE
@@ -17368,7 +17368,7 @@ L0BFFE:
 L0C05A:
         BRCLR   >EquipmentFlags,Z,#$80,L0C074            ; bit 7: power steering pressure switch fitted: set by EquipmentDetect once the switch input was seen (PspPresentCounter); used by the idle code and PspSwitchMonitor
         BRSET   >FaultSet0F,Z,#$08,L0C074                ; bit 3: P0551
-        BRCLR   >SwitchInputs2,Z,#$40,L0C074             ; bit 6: power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 2)
+        BRCLR   >SwitchInputs2,Z,#$40,L0C074             ; bit 6: power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 7 in family A)
         LDAB    >IacPsSwitchAdder
         CLRA
         ADE
@@ -17473,7 +17473,7 @@ L0C17E:
 L0C198:
         BRCLR   >EquipmentFlags,Z,#$80,L0C1B8            ; bit 7: power steering pressure switch fitted: set by EquipmentDetect once the switch input was seen (PspPresentCounter); used by the idle code and PspSwitchMonitor
         BRSET   >FaultSet0F,Z,#$08,L0C1B8                ; bit 3: P0551
-        BRCLR   >SwitchInputs2,Z,#$40,L0C1B8             ; bit 6: power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 2)
+        BRCLR   >SwitchInputs2,Z,#$40,L0C1B8             ; bit 6: power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 7 in family A)
         LDAA    >IdleRampBlockEvent
         CMPA    >IdleRampBlockTimer,Z
         BLS     L0C1B8

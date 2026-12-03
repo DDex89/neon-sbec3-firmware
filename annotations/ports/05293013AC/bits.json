@@ -11,12 +11,12 @@
   "7": "EEPROM write requested: EepromData to EepromAddr (callers wait while it is set)"
  },
  "EquipmentFlags": {
-  "0": "copy of calibration bit $0330.4 at reset; not read",
-  "1": "copy of Options0321 bit 0 at reset",
-  "2": "power steering pressure switch fitted (calibration bit $0331.3, or EquipmentDetect)",
-  "3": "copy of calibration bit $032C.7 at reset",
-  "4": "automatic transmission, variant: set at reset instead of bit 5 when Options0321 bit 5 is set",
-  "5": "automatic transmission: set at reset unless Options0325 bit 5 (manual) or Options0321 bit 5",
+  "0": "not used in family B: cleared at reset, never set or tested",
+  "1": "copy of Options0321 bit 0 at reset; never tested in family B",
+  "2": "power steering pressure switch fitted (EquipmentDetect, PspPresentCounter); cleared at reset",
+  "3": "copy of calibration bit $032C.7 at reset; never tested in family B",
+  "4": "automatic transmission, variant: set at reset instead of bit 5 when Options0321 bit 5 is set; never tested in family B",
+  "5": "automatic transmission: set at reset unless Options0325 bit 5 (manual) or Options0321 bit 5; never tested in family B",
   "6": "speed control fitted (EquipmentDetect, EquipmentProbe)",
   "7": "A/C fitted (EquipmentDetect)"
  },

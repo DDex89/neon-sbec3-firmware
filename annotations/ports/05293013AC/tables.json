@@ -159,7 +159,7 @@
   "2299": {
    "name": "SpeedCtlEngagePosAtx",
    "category": "Speed control",
-   "desc": "As SpeedCtlEngagePos with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)",
+   "desc": "Speed control engage position against set speed (SpeedCtlEngageCalc). Families A and B have only this table and use it for every transmission (no EquipmentFlags test); the name is carried over from the automatic table of 05293190AC",
    "x": "raw",
    "y": "raw",
    "auto": false
@@ -1419,7 +1419,7 @@
   "1FA3": {
    "name": "IacGearTimeCoolantPNAtx",
    "category": "Idle",
-   "desc": "As IacGearTimeCoolant in P/N with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)",
+   "desc": "As IacGearTimeCoolantPN, used instead while DriveFlags bit 5 is set (GearStateUpdate, from the park/neutral switch input); families A and B test no EquipmentFlags bit here",
    "x": "tempc",
    "y": "raw",
    "auto": false
@@ -1427,7 +1427,7 @@
   "1FAD": {
    "name": "IacGearTimeFactorPNAtx",
    "category": "Idle",
-   "desc": "As IacGearTimeFactor in P/N with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)",
+   "desc": "As IacGearTimeFactor, used instead while DriveFlags bit 5 is set (GearStateUpdate, from the park/neutral switch input); families A and B test no EquipmentFlags bit here",
    "x": "raw",
    "y": "raw",
    "auto": false
@@ -1435,7 +1435,7 @@
   "1FB7": {
    "name": "IacGearStepCoolantPNAtx",
    "category": "Idle",
-   "desc": "As IacGearStepCoolantPN with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)",
+   "desc": "Used instead of IacDroopStepCoolant while DriveFlags bit 5 is set (GearStateUpdate, from the park/neutral switch input); families A and B test no EquipmentFlags bit here",
    "x": "tempc",
    "y": "raw",
    "auto": false
@@ -2832,11 +2832,11 @@
    "category": "Options",
    "unit": "raw",
    "bitnames": {
+    "01": "IdleDipKickMode",
     "10": "SurgeSparkOn",
     "20": "SpeedLimitOn",
     "40": "SpeedDampOn",
-    "80": "EventSparkOn",
-    "01": "IdleDipKickMode"
+    "80": "EventSparkOn"
    },
    "size": 1,
    "bits": [
@@ -3100,7 +3100,7 @@
   },
   "03E3": {
    "name": "FanIdleBusTempMax",
-   "desc": "Fan at idle: with EquipmentFlags bit 5 (automatic) and the module message valid, bus temperature below this value",
+   "desc": "Fan at idle (FanIdleState): unless Options0325 bit 5, Options0321 bit 5 or BusModuleFlags bit 0 is set, the bus temperature must be below this value; no EquipmentFlags test in families A and B",
    "category": "Cooling fan",
    "size": 1
   },

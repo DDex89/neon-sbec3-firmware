@@ -3459,7 +3459,7 @@ L12520:
         LDAA    >BatteryVolts2,Z
         CMPA    #$C2
         BCS     L12556
-        BRSET   >SwitchInputs2,Z,#$40,L12556             ; bit 6: power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 2)
+        BRSET   >SwitchInputs2,Z,#$40,L12556             ; bit 6: power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 7 in family A)
         LDAA    >PspPresentCounter,Z
         CMPA    >PspPresentCount
         BCC     L12552
@@ -15249,7 +15249,7 @@ L1A61A:
         STAA    >Scratch2,Z
         BRCLR   >EquipmentFlags,Z,#$80,L1A638            ; bit 7: power steering pressure switch fitted: set by EquipmentDetect once the switch input was seen (PspPresentCounter); used by the idle code and PspSwitchMonitor
         BRSET   >FaultSet0F,Z,#$08,L1A638                ; bit 3: P0551
-        BRCLR   >SwitchInputs2,Z,#$40,L1A638             ; bit 6: power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 2)
+        BRCLR   >SwitchInputs2,Z,#$40,L1A638             ; bit 6: power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 7 in family A)
         ADDA    >VacLeakPsAdder
         BCC     L1A638
         LDAA    #$FF
@@ -16303,7 +16303,7 @@ IdleMonitorEnable:
         BNE     L1B24A
         BRCLR   >EquipmentFlags,Z,#$80,L1B1E8            ; bit 7: power steering pressure switch fitted: set by EquipmentDetect once the switch input was seen (PspPresentCounter); used by the idle code and PspSwitchMonitor
         BRSET   >FaultSet0F,Z,#$08,L1B1E8                ; bit 3: P0551
-        BRSET   >SwitchInputs2,Z,#$40,L1B24A             ; bit 6: power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 2)
+        BRSET   >SwitchInputs2,Z,#$40,L1B24A             ; bit 6: power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 7 in family A)
 L1B1E8:
         BRSET   >ThrottleState,Z,#$02,L1B24A             ; bit 1: set by a diagnostic bus request (BusDataRequest), cleared by IdleRpmTarget or another request; probably a test hold of idle and spark
         BRSET   >FaultSet12,Z,#$08,L1B24A                ; bit 3: P0131
@@ -16602,7 +16602,7 @@ PspSwitchMonitor:
         CLRB
         BRSET   >FaultSet0F,Z,#$08,L1B56E                ; bit 3: P0551
         BRCLR   >EngineStateFlags,Z,#$80,L1B576          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
-        BRCLR   >SwitchInputs2,Z,#$40,L1B576             ; bit 6: power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 2)
+        BRCLR   >SwitchInputs2,Z,#$40,L1B576             ; bit 6: power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 7 in family A)
         BRCLR   >Options032B,#$08,L1B576                 ; bit 3: power steering switch monitor on (PspSwitchMonitor)
         TST     >MonStartDelay,Z
         BNE     L1B576

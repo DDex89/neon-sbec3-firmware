@@ -8180,7 +8180,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x1DA" flags="0x0">
   <title>IacGearTimeCoolantPNAtx</title>
-  <description>As IacGearTimeCoolant in P/N with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus) $1FA3, 2D; inputs: CoolantTemp</description>
+  <description>As IacGearTimeCoolantPN, used instead while DriveFlags bit 5 is set (GearStateUpdate, from the park/neutral switch input); families A and B test no EquipmentFlags bit here $1FA3, 2D; inputs: CoolantTemp</description>
   <CATEGORYMEM index="0" category="6" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -8216,7 +8216,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x1DB" flags="0x0">
   <title>IacGearTimeFactorPNAtx</title>
-  <description>As IacGearTimeFactor in P/N with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus) $1FAD, 2D; inputs: IacGearTime</description>
+  <description>As IacGearTimeFactor, used instead while DriveFlags bit 5 is set (GearStateUpdate, from the park/neutral switch input); families A and B test no EquipmentFlags bit here $1FAD, 2D; inputs: IacGearTime</description>
   <CATEGORYMEM index="0" category="6" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -8252,7 +8252,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x1DC" flags="0x0">
   <title>IacGearStepCoolantPNAtx</title>
-  <description>As IacGearStepCoolantPN with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus) $1FB7, 2D; inputs: CoolantTemp</description>
+  <description>Used instead of IacDroopStepCoolant while DriveFlags bit 5 is set (GearStateUpdate, from the park/neutral switch input); families A and B test no EquipmentFlags bit here $1FB7, 2D; inputs: CoolantTemp</description>
   <CATEGORYMEM index="0" category="6" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -9761,7 +9761,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x205" flags="0x0">
   <title>SpeedCtlEngagePosAtx</title>
-  <description>As SpeedCtlEngagePos with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus) $2299, 2D; inputs: SpeedCtlSetSpeed</description>
+  <description>Speed control engage position against set speed (SpeedCtlEngageCalc). Families A and B have only this table and use it for every transmission (no EquipmentFlags test); the name is carried over from the automatic table of 05293190AC $2299, 2D; inputs: SpeedCtlSetSpeed</description>
   <CATEGORYMEM index="0" category="27" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -13259,7 +13259,7 @@
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x28F" flags="0x0">
   <title>FanIdleBusTempMax</title>
-  <description>Fan at idle: with EquipmentFlags bit 5 (automatic) and the module message valid, bus temperature below this value $03E3</description>
+  <description>Fan at idle (FanIdleState): unless Options0325 bit 5, Options0321 bit 5 or BusModuleFlags bit 0 is set, the bus temperature must be below this value; no EquipmentFlags test in families A and B $03E3</description>
   <CATEGORYMEM index="0" category="35" />
   <EMBEDDEDDATA mmedaddress="0x3E3" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />

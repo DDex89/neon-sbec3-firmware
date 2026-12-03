@@ -440,7 +440,7 @@ FanStageDelay2:
 IacHotCoolantMin:
         dc.b    $F1                                      ; Coolant above which the hot-engine IAC handling of IdleTargetControl applies
 FanIdleBusTempMax:
-        dc.b    $41                                      ; Fan at idle: with EquipmentFlags bit 5 (automatic) and the module message valid, bus temperature below this value
+        dc.b    $41                                      ; Fan at idle (FanIdleState): unless Options0325 bit 5, Options0321 bit 5 or BusModuleFlags bit 0 is set, the bus temperature must be below this value; no EquipmentFlags test in families A and B
         dc.b    $38
 FanIdleRpmMax:
         dc.b    $6D                                      ; Fan at idle (FanIdleState): engine rpm below this value
@@ -4134,7 +4134,7 @@ Tab2D_1F9B:
 
 ;---------------------------------------------------------------------------------------------------
 ; IacGearTimeCoolantPNAtx ($1FA3): 2D table, 4 points, unsigned
-; As IacGearTimeCoolant in P/N with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)
+; As IacGearTimeCoolantPN, used instead while DriveFlags bit 5 is set (GearStateUpdate, from the park/neutral switch input); families A and B test no EquipmentFlags bit here
 ; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $0B12A
@@ -4146,7 +4146,7 @@ IacGearTimeCoolantPNAtx:
 
 ;---------------------------------------------------------------------------------------------------
 ; IacGearTimeFactorPNAtx ($1FAD): 2D table, 1 points, unsigned
-; As IacGearTimeFactor in P/N with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)
+; As IacGearTimeFactor, used instead while DriveFlags bit 5 is set (GearStateUpdate, from the park/neutral switch input); families A and B test no EquipmentFlags bit here
 ; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: IacGearTime
 ; Read at $0B14E
@@ -4159,7 +4159,7 @@ IacGearTimeFactorPNAtx:
 
 ;---------------------------------------------------------------------------------------------------
 ; IacGearStepCoolantPNAtx ($1FB7): 2D table, 4 points, unsigned
-; As IacGearStepCoolantPN with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)
+; Used instead of IacDroopStepCoolant while DriveFlags bit 5 is set (GearStateUpdate, from the park/neutral switch input); families A and B test no EquipmentFlags bit here
 ; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $0B198
@@ -4780,7 +4780,7 @@ SpeedCtlErrorGainResume:
 
 ;---------------------------------------------------------------------------------------------------
 ; SpeedCtlEngagePosAtx ($2299): 2D table, 3 points, unsigned
-; As SpeedCtlEngagePos with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)
+; Speed control engage position against set speed (SpeedCtlEngageCalc). Families A and B have only this table and use it for every transmission (no EquipmentFlags test); the name is carried over from the automatic table of 05293190AC
 ; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: SpeedCtlSetSpeed
 ; Read at $10936
@@ -16148,7 +16148,7 @@ L0B22C:
         BCLR    >IdleFlags7,Z,#$8C                       ; bit 7: gear idle step started (IdleTargetControl); bit 3: cleared with bits 7 and 2 when the gear step ends; not set by bit instructions; bit 2: cleared with bits 7 and 3 when the gear step ends; not set by bit instructions
         BCLR    >IdleFlags,Z,#$20                        ; bit 5: gear-engagement idle step started (IdleTargetControl)
 L0B23E:
-        BRCLR   >EquipmentFlags,Z,#$04,L0B27C            ; bit 2: power steering pressure switch fitted (calibration bit $0331.3, or EquipmentDetect)
+        BRCLR   >EquipmentFlags,Z,#$04,L0B27C            ; bit 2: power steering pressure switch fitted (EquipmentDetect, PspPresentCounter); cleared at reset
         BRSET   >FaultSet0F,Z,#$08,L0B27C                ; bit 3: P0551
         BRSET   >SwitchInputs2,Z,#$40,L0B25C             ; bit 6: power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 2)
         BRCLR   >DriveFlags,Z,#$08,L0B27C                ; bit 3: follows SwitchInputs2 bit 6 (IdleTargetControl)
@@ -16722,7 +16722,7 @@ L0B85E:
 L0B876:
         BRCLR   $01FC,Z,#$02,L0B94E
         BRCLR   >ControlFlags943,Z,#$01,L0B94E           ; bit 0: A/C clutch relay on (AcCutLogic); the idle code reads it
-        BRCLR   >EquipmentFlags,Z,#$04,L0B894            ; bit 2: power steering pressure switch fitted (calibration bit $0331.3, or EquipmentDetect)
+        BRCLR   >EquipmentFlags,Z,#$04,L0B894            ; bit 2: power steering pressure switch fitted (EquipmentDetect, PspPresentCounter); cleared at reset
         BRSET   >FaultSet0F,Z,#$08,L0B894                ; bit 3: P0551
         BRSET   >SwitchInputs2,Z,#$40,L0B94E             ; bit 6: power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 2)
 L0B894:
@@ -16855,7 +16855,7 @@ IdleStopRpmCheck:
         BRSET   >FaultSet12,Z,#$08,L0BA76                ; bit 3: P0131
         TST     >VehicleSpeed,Z
         LBNE    L0BA76
-        BRCLR   >EquipmentFlags,Z,#$04,L0B9F8            ; bit 2: power steering pressure switch fitted (calibration bit $0331.3, or EquipmentDetect)
+        BRCLR   >EquipmentFlags,Z,#$04,L0B9F8            ; bit 2: power steering pressure switch fitted (EquipmentDetect, PspPresentCounter); cleared at reset
         BRSET   >FaultSet0F,Z,#$08,L0B9F8                ; bit 3: P0551
         BRSET   >SwitchInputs2,Z,#$40,L0BA76             ; bit 6: power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 2)
 L0B9F8:
@@ -17103,7 +17103,7 @@ L0BC4A:
         CLRA
         ADE
 L0BC52:
-        BRCLR   >EquipmentFlags,Z,#$04,L0BC6C            ; bit 2: power steering pressure switch fitted (calibration bit $0331.3, or EquipmentDetect)
+        BRCLR   >EquipmentFlags,Z,#$04,L0BC6C            ; bit 2: power steering pressure switch fitted (EquipmentDetect, PspPresentCounter); cleared at reset
         BRSET   >FaultSet0F,Z,#$08,L0BC6C                ; bit 3: P0551
         BRCLR   >SwitchInputs2,Z,#$40,L0BC6C             ; bit 6: power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 2)
         LDAB    >IacPsSwitchAdder
@@ -17185,7 +17185,7 @@ L0BCFA:
         CLRA
         ADE
 L0BD02:
-        BRCLR   >EquipmentFlags,Z,#$04,L0BD1C            ; bit 2: power steering pressure switch fitted (calibration bit $0331.3, or EquipmentDetect)
+        BRCLR   >EquipmentFlags,Z,#$04,L0BD1C            ; bit 2: power steering pressure switch fitted (EquipmentDetect, PspPresentCounter); cleared at reset
         BRSET   >FaultSet0F,Z,#$08,L0BD1C                ; bit 3: P0551
         BRCLR   >SwitchInputs2,Z,#$40,L0BD1C             ; bit 6: power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 2)
         LDAB    >IdleMapPsAdder
@@ -17547,7 +17547,7 @@ L0C0BC:
         CLRA
         ADE
 L0C118:
-        BRCLR   >EquipmentFlags,Z,#$04,L0C132            ; bit 2: power steering pressure switch fitted (calibration bit $0331.3, or EquipmentDetect)
+        BRCLR   >EquipmentFlags,Z,#$04,L0C132            ; bit 2: power steering pressure switch fitted (EquipmentDetect, PspPresentCounter); cleared at reset
         BRSET   >FaultSet0F,Z,#$08,L0C132                ; bit 3: P0551
         BRCLR   >SwitchInputs2,Z,#$40,L0C132             ; bit 6: power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 2)
         LDAB    >IacPsSwitchAdder
@@ -17652,7 +17652,7 @@ L0C23C:
         BLS     L0C256
         STAA    >IdleRampBlockTimer,Z
 L0C256:
-        BRCLR   >EquipmentFlags,Z,#$04,L0C276            ; bit 2: power steering pressure switch fitted (calibration bit $0331.3, or EquipmentDetect)
+        BRCLR   >EquipmentFlags,Z,#$04,L0C276            ; bit 2: power steering pressure switch fitted (EquipmentDetect, PspPresentCounter); cleared at reset
         BRSET   >FaultSet0F,Z,#$08,L0C276                ; bit 3: P0551
         BRCLR   >SwitchInputs2,Z,#$40,L0C276             ; bit 6: power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 2)
         LDAA    >IdleRampBlockEvent
@@ -18459,19 +18459,19 @@ L0CB8E:
         CLR     $003E,Z
         CLR     <EquipmentFlags,Z
         BRCLR   $032C,#$80,L0CBC6
-        BSET    <EquipmentFlags,Z,#$08                   ; bit 3: copy of calibration bit $032C.7 at reset
+        BSET    <EquipmentFlags,Z,#$08                   ; bit 3: copy of calibration bit $032C.7 at reset; never tested in family B
 L0CBC6:
         BRCLR   >Options0321,#$01,L0CBD0                 ; bit 0: copied to EquipmentFlags bit 1 at reset
-        BSET    <EquipmentFlags,Z,#$02                   ; bit 1: copy of Options0321 bit 0 at reset
+        BSET    <EquipmentFlags,Z,#$02                   ; bit 1: copy of Options0321 bit 0 at reset; never tested in family B
 L0CBD0:
         LDAA    #$02
         BRSET   >Options0325,#$20,L0CBEE                 ; bit 5: manual transmission: the gear state, park/neutral and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, IdleRpmTarget and others); set in 05293013AC
         LDAA    #$04
-        BSET    <EquipmentFlags,Z,#$20                   ; bit 5: automatic transmission: set at reset unless Options0325 bit 5 (manual) or Options0321 bit 5
+        BSET    <EquipmentFlags,Z,#$20                   ; bit 5: automatic transmission: set at reset unless Options0325 bit 5 (manual) or Options0321 bit 5; never tested in family B
         BRCLR   >Options0321,#$20,L0CBEE                 ; bit 5: transmission variant: at reset an automatic gets EquipmentFlags bit 4 instead of bit 5 and transmission type 3 instead of 4; also GearStateUpdate, TccMonitor, SpeedCtlShift, IdleRpmTarget and others
         LDAA    #$03
-        BSET    <EquipmentFlags,Z,#$10                   ; bit 4: automatic transmission, variant: set at reset instead of bit 5 when Options0321 bit 5 is set
-        BCLR    <EquipmentFlags,Z,#$20                   ; bit 5: automatic transmission: set at reset unless Options0325 bit 5 (manual) or Options0321 bit 5
+        BSET    <EquipmentFlags,Z,#$10                   ; bit 4: automatic transmission, variant: set at reset instead of bit 5 when Options0321 bit 5 is set; never tested in family B
+        BCLR    <EquipmentFlags,Z,#$20                   ; bit 5: automatic transmission: set at reset unless Options0325 bit 5 (manual) or Options0321 bit 5; never tested in family B
 L0CBEE:
         STAA    $12,Z
         LDAA    >EgrZeroPositionInit

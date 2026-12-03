@@ -213,7 +213,7 @@
   "2272": {
    "name": "SpeedCtlEngagePosAtx",
    "category": "Speed control",
-   "desc": "As SpeedCtlEngagePos with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)",
+   "desc": "Speed control engage position against set speed (SpeedCtlEngageCalc). Families A and B have only this table and use it for every transmission (no EquipmentFlags test); the name is carried over from the automatic table of 05293190AC",
    "x": "raw",
    "y": "raw",
    "auto": false
@@ -1445,7 +1445,7 @@
   "1F7E": {
    "name": "IacGearTimeCoolantPNAtx",
    "category": "Idle",
-   "desc": "As IacGearTimeCoolant in P/N with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)",
+   "desc": "As IacGearTimeCoolantPN, used instead while DriveFlags bit 5 is set (GearStateUpdate, from the park/neutral switch input); families A and B test no EquipmentFlags bit here",
    "x": "tempc",
    "y": "raw",
    "auto": false
@@ -1453,7 +1453,7 @@
   "1F88": {
    "name": "IacGearTimeFactorPNAtx",
    "category": "Idle",
-   "desc": "As IacGearTimeFactor in P/N with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)",
+   "desc": "As IacGearTimeFactor, used instead while DriveFlags bit 5 is set (GearStateUpdate, from the park/neutral switch input); families A and B test no EquipmentFlags bit here",
    "x": "raw",
    "y": "raw",
    "auto": false
@@ -1461,7 +1461,7 @@
   "1F92": {
    "name": "IacGearStepCoolantPNAtx",
    "category": "Idle",
-   "desc": "As IacGearStepCoolantPN with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)",
+   "desc": "Used instead of IacDroopStepCoolant while DriveFlags bit 5 is set (GearStateUpdate, from the park/neutral switch input); families A and B test no EquipmentFlags bit here",
    "x": "tempc",
    "y": "raw",
    "auto": false
@@ -2933,11 +2933,11 @@
    "category": "Options",
    "unit": "raw",
    "bitnames": {
+    "01": "IdleDipKickMode",
     "10": "SurgeSparkOn",
     "20": "SpeedLimitOn",
     "40": "SpeedDampOn",
-    "80": "EventSparkOn",
-    "01": "IdleDipKickMode"
+    "80": "EventSparkOn"
    },
    "size": 1,
    "bits": [
@@ -3050,19 +3050,19 @@
   },
   "0368": {
    "name": "SpeedCtlPresentCount",
-   "desc": "Equipment detection: counts (SpeedCtlPresentCounter) of the speed control on switch before speed control is marked fitted (EquipmentFlags bit 6)",
+   "desc": "Equipment detection (EquipmentDetect): counts (SpeedCtlPresentCounter) of the speed control on switch before speed control is marked fitted (EquipmentFlags bit 5 in family A)",
    "category": "Speed control",
    "size": 1
   },
   "0369": {
    "name": "AcPresentCount",
-   "desc": "Equipment detection (EquipmentDetect): counts (AcPresentCounter) of a valid A/C sensor or request before A/C is marked fitted (EquipmentFlags bit 7)",
+   "desc": "Equipment detection (EquipmentDetect): counts (AcPresentCounter) of a valid A/C sensor or request before A/C is marked fitted (EquipmentFlags bit 6 in family A)",
    "category": "A/C",
    "size": 1
   },
   "036A": {
    "name": "PspPresentCount",
-   "desc": "Equipment detection: counts (PspPresentCounter) of the power steering switch input low with the engine running before it is marked fitted (EquipmentFlags bit 2)",
+   "desc": "Equipment detection (EquipmentDetect): counts (PspPresentCounter) of the power steering switch input low with the engine running before it is marked fitted (EquipmentFlags bit 7 in family A)",
    "category": "Sensors",
    "size": 1
   },
@@ -3135,7 +3135,7 @@
   },
   "03D1": {
    "name": "FanIdleBusTempMax",
-   "desc": "Fan at idle: with EquipmentFlags bit 5 (automatic) and the module message valid, bus temperature below this value",
+   "desc": "Fan at idle (FanIdleState): unless Options0325 bit 5, Options0321 bit 5 or BusModuleFlags bit 0 is set, the bus temperature must be below this value; no EquipmentFlags test in families A and B",
    "category": "Cooling fan",
    "size": 1
   },
@@ -5135,7 +5135,7 @@
   },
   "20C4": {
    "name": "IdleMapPsAdder",
-   "desc": "Idle MAP target addition with the power steering pressure switch on (EquipmentFlags bit 2, no P0551)",
+   "desc": "Idle MAP target addition with the power steering pressure switch on (EquipmentFlags bit 7 in family A, no P0551)",
    "size": 1,
    "category": "Idle"
   },

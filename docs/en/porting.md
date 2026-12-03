@@ -116,6 +116,13 @@ program.
   texts read from the routines that test them (`annotations/hand/04887050/bits.json`,
   `annotations/hand/05293013AC/bits.json`; in B the bytes from $0328 on sit two bytes higher than
   in A). Family C has them too (`annotations/hand/05007038/bits.json`, with the development port
-  bit, Options0331 bit 4).
+  bit, Options0331 bit 4). The EquipmentFlags layout itself differs: speed control, A/C and power
+  steering are bits 5, 6 and 7 in family A (bits 0-4 unused there) and bits 6, 7 and 2 in B, C and
+  the 256 KB images, and in families A and B the "automatic" items carried from the reference are
+  selected by DriveFlags bit 5 or used unconditionally. Table and constant descriptions that cite a
+  bit are corrected by hand per family (`annotations/hand/<PN>/tables.json`), and
+  `tools/flag_xref.py` checks every image: each "EquipmentFlags bit N" in a description must be a
+  bit the routines reading that item test, and each bit text must match the code (run it after
+  `tools/port.py` and `tools/gen_source.py`; `--flag` checks another flag byte).
 - Vehicle and engine of most images are still unknown; the fault tables (cylinder count) and the
   calibration differences are the next clues.

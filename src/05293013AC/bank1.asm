@@ -3201,7 +3201,7 @@ SwitchInputsRead:
         BCLR    >DriveFlags,Z,#$40                       ; bit 6: power steering pressure switch active: bit 6 of the switch bits collected from IoInputs0 (map chosen by $032D), unless P0551 is set (SwitchInputsRead)
         LDE     >IoInputs0,Z
         TED
-        BRCLR   >EquipmentFlags,Z,#$04,L121BC            ; bit 2: power steering pressure switch fitted (calibration bit $0331.3, or EquipmentDetect)
+        BRCLR   >EquipmentFlags,Z,#$04,L121BC            ; bit 2: power steering pressure switch fitted (EquipmentDetect, PspPresentCounter); cleared at reset
         BRCLR   >Options031D,#$0A,L121AA                 ; bit 3: hardware variant bit (HardwareCheck, GptRegisterCheck2, SparkEventCalc, FinishFuelPulse, RefPeriodUpdate, IdleTargetControl and others); bit 1: hardware variant bit (HardwareCheck, GptRegisterCheck3, SparkEventCalc, StartInjectorPulse, IdleTargetControl, SpeedCtlControl and others)
         EORD    #$0040
 L121AA:
@@ -3482,7 +3482,7 @@ L12438:
 L12444:
         BSET    >EquipmentFlags,Z,#$40                   ; bit 6: speed control fitted (EquipmentDetect, EquipmentProbe)
 L12448:
-        BRSET   >EquipmentFlags,Z,#$04,L12482            ; bit 2: power steering pressure switch fitted (calibration bit $0331.3, or EquipmentDetect)
+        BRSET   >EquipmentFlags,Z,#$04,L12482            ; bit 2: power steering pressure switch fitted (EquipmentDetect, PspPresentCounter); cleared at reset
         BRCLR   >EngineStateFlags,Z,#$80,L1247E          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
         BRSET   >IoInputs0,Z,#$08,L1247E                 ; bit 3: key off, probably: the monitors skip while it is set and CheckPowerDown starts the power-down path
         LDAA    >BatteryVolts2,Z
@@ -3496,7 +3496,7 @@ L12448:
         STAA    >PspPresentCounter,Z
         BRA     L12482
 L1247A:
-        BSET    >EquipmentFlags,Z,#$04                   ; bit 2: power steering pressure switch fitted (calibration bit $0331.3, or EquipmentDetect)
+        BSET    >EquipmentFlags,Z,#$04                   ; bit 2: power steering pressure switch fitted (EquipmentDetect, PspPresentCounter); cleared at reset
 L1247E:
         CLR     >PspPresentCounter,Z
 L12482:
@@ -15928,7 +15928,7 @@ L1AAA6:
         LDAA    >VehicleSpeedCoarse,Z
         CMPA    $2491
         LBCC    L1ACD6
-        BRCLR   >EquipmentFlags,Z,#$04,L1AAC6            ; bit 2: power steering pressure switch fitted (calibration bit $0331.3, or EquipmentDetect)
+        BRCLR   >EquipmentFlags,Z,#$04,L1AAC6            ; bit 2: power steering pressure switch fitted (EquipmentDetect, PspPresentCounter); cleared at reset
         BRSET   >DriveFlags,Z,#$40,L1ACD6                ; bit 6: power steering pressure switch active: bit 6 of the switch bits collected from IoInputs0 (map chosen by $032D), unless P0551 is set (SwitchInputsRead)
 L1AAC6:
         BRCLR   >DriveFlags,Z,#$01,L1ACD6                ; bit 0: the active adaptive cell is the idle cell PurgeCell1 (UpdateDriveFlags)
@@ -16294,7 +16294,7 @@ L1AE7A:
         LDAA    >O2IdleA4E,Z
         CMPA    >O2MonSensorReadyMin
         LBCS    L1AFB4
-        BRCLR   >EquipmentFlags,Z,#$04,L1AF3A            ; bit 2: power steering pressure switch fitted (calibration bit $0331.3, or EquipmentDetect)
+        BRCLR   >EquipmentFlags,Z,#$04,L1AF3A            ; bit 2: power steering pressure switch fitted (EquipmentDetect, PspPresentCounter); cleared at reset
         LDAA    >O2SensorReady2,Z
         CMPA    >O2MonSensorReadyMin
         LBCS    L1AFB4
@@ -19333,7 +19333,7 @@ L1CEC0:
         LDAA    #$FF
 L1CED2:
         STAA    >Scratch2,Z
-        BRCLR   >EquipmentFlags,Z,#$04,L1CEF0            ; bit 2: power steering pressure switch fitted (calibration bit $0331.3, or EquipmentDetect)
+        BRCLR   >EquipmentFlags,Z,#$04,L1CEF0            ; bit 2: power steering pressure switch fitted (EquipmentDetect, PspPresentCounter); cleared at reset
         BRSET   >FaultSet0F,Z,#$08,L1CEF0                ; bit 3: P0551
         BRCLR   >SwitchInputs2,Z,#$40,L1CEF0             ; bit 6: power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 2)
         ADDA    >VacLeakPsAdder
@@ -20389,7 +20389,7 @@ Sub_1DA76:
         BEQ     L1DB18
         TST     >SystemTestMode,Z
         BNE     L1DB18
-        BRCLR   >EquipmentFlags,Z,#$04,L1DAB6            ; bit 2: power steering pressure switch fitted (calibration bit $0331.3, or EquipmentDetect)
+        BRCLR   >EquipmentFlags,Z,#$04,L1DAB6            ; bit 2: power steering pressure switch fitted (EquipmentDetect, PspPresentCounter); cleared at reset
         BRSET   >FaultSet0F,Z,#$08,L1DAB6                ; bit 3: P0551
         BRSET   >SwitchInputs2,Z,#$40,L1DB18             ; bit 6: power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 2)
 L1DAB6:
@@ -20682,7 +20682,7 @@ L1DDE8:
 ; Called from: Reset
 ;---------------------------------------------------------------------------------------------------
 PspSwitchMonitor:
-        BRCLR   >EquipmentFlags,Z,#$04,L1DE48            ; bit 2: power steering pressure switch fitted (calibration bit $0331.3, or EquipmentDetect)
+        BRCLR   >EquipmentFlags,Z,#$04,L1DE48            ; bit 2: power steering pressure switch fitted (EquipmentDetect, PspPresentCounter); cleared at reset
         CLRB
         BRSET   >FaultSet0F,Z,#$08,L1DE3C                ; bit 3: P0551
         BRCLR   >EngineStateFlags,Z,#$80,L1DE44          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)

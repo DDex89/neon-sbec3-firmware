@@ -56,11 +56,11 @@ EquipmentFlags   equ $003E        ; $F803E
 ;                 bit 7: power steering pressure switch fitted: set by EquipmentDetect once the switch input was seen (PspPresentCounter); used by the idle code and PspSwitchMonitor
 ;                 bit 6: A/C fitted: set by EquipmentDetect once an A/C request was seen (AcPresentCounter)
 ;                 bit 5: speed control fitted: set by EquipmentDetect once the speed control switch inputs were seen, or by EquipmentProbe when the probed input answers
-;                 bit 4: PCM torque converter lock-up control on (TccEnableUpdate): 3-speed automatic without a transmission module; cleared with a manual or with bit 5
-;                 bit 3: copy of calibration bit $033E.1 at reset; not read
-;                 bit 2: power steering pressure switch fitted (calibration bit $0331.3, or EquipmentDetect)
-;                 bit 1: copy of calibration bit $0335.3 at reset; not read
-;                 bit 0: copy of calibration bit $0330.4 at reset; not read
+;                 bit 4: not used in family A: no instruction sets, clears or tests it (only bits 5-7 are used)
+;                 bit 3: not used in family A: no instruction sets, clears or tests it (only bits 5-7 are used)
+;                 bit 2: not used in family A: no instruction sets, clears or tests it (only bits 5-7 are used)
+;                 bit 1: not used in family A: no instruction sets, clears or tests it (only bits 5-7 are used)
+;                 bit 0: not used in family A: no instruction sets, clears or tests it (only bits 5-7 are used)
 PurgeCellRichFlags equ $0061        ; $F8061
 ;                 bit 7: coolant below PurgeCoolantMin at the purge reset (PurgeReset, PurgeVaporLearn)
 ;                 bit 6: closed-loop learning restarted: purge cells to be relearnt (ClosedLoopMain, ClosedLoopManager, PurgeReset)
@@ -679,7 +679,7 @@ SwitchInputs     equ $0303        ; $F8303
 ;                 bit 0: brake switch (BrakeSwitchMonitor, idle, speed damping, purge test)
 SwitchInputs2    equ $0304        ; $F8304
 ;                 bit 7: A/C request switch (AcClutchControl, EquipmentDetect)
-;                 bit 6: power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 2)
+;                 bit 6: power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 7 in family A)
 ;                 bit 5: park/neutral switch (gear state, starter cut, park/neutral monitor)
 ;                 bit 4: speed control on/off switch (speed control code, lamp state, EquipmentDetect)
 ;                 bit 3: speed control switch

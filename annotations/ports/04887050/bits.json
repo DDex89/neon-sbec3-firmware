@@ -11,11 +11,11 @@
   "7": "EEPROM write requested: EepromData to EepromAddr (callers wait while it is set)"
  },
  "EquipmentFlags": {
-  "0": "copy of calibration bit $0330.4 at reset; not read",
-  "1": "copy of calibration bit $0335.3 at reset; not read",
-  "2": "power steering pressure switch fitted (calibration bit $0331.3, or EquipmentDetect)",
-  "3": "copy of calibration bit $033E.1 at reset; not read",
-  "4": "PCM torque converter lock-up control on (TccEnableUpdate): 3-speed automatic without a transmission module; cleared with a manual or with bit 5",
+  "0": "not used in family A: no instruction sets, clears or tests it (only bits 5-7 are used)",
+  "1": "not used in family A: no instruction sets, clears or tests it (only bits 5-7 are used)",
+  "2": "not used in family A: no instruction sets, clears or tests it (only bits 5-7 are used)",
+  "3": "not used in family A: no instruction sets, clears or tests it (only bits 5-7 are used)",
+  "4": "not used in family A: no instruction sets, clears or tests it (only bits 5-7 are used)",
   "5": "speed control fitted: set by EquipmentDetect once the speed control switch inputs were seen, or by EquipmentProbe when the probed input answers",
   "6": "A/C fitted: set by EquipmentDetect once an A/C request was seen (AcPresentCounter)",
   "7": "power steering pressure switch fitted: set by EquipmentDetect once the switch input was seen (PspPresentCounter); used by the idle code and PspSwitchMonitor"
@@ -105,5 +105,15 @@
   "5": "brake switch, VSS and purge flow monitors variant",
   "6": "park/neutral switch monitor on (PnSwitchMonitor, PnSwitchMonitor2); set in 04887050 (automatic)",
   "7": "idle rpm monitor on (IdleRpmMonitor)"
+ },
+ "SwitchInputs2": {
+  "0": "speed control switch",
+  "1": "speed control switch",
+  "2": "speed control switch (set at reset)",
+  "3": "speed control switch",
+  "4": "speed control on/off switch (speed control code, lamp state, EquipmentDetect)",
+  "5": "park/neutral switch (gear state, starter cut, park/neutral monitor)",
+  "6": "power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 7 in family A)",
+  "7": "A/C request switch (AcClutchControl, EquipmentDetect)"
  }
 }
