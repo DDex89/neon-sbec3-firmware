@@ -116,7 +116,8 @@ the O2 sensors out of closed loop (`O2ActiveFlags`); air temperature reports P01
 - Crank reference: GPT input capture 1 (`Isr_GPT_IC1`, $0482A) on the rising edge at the pin
   (TCTL2 = $29 or $A9). Input capture 2 latches the falling edge into TIC2 without an interrupt
   (`Isr_GPT_IC2` is an unexpected-interrupt stub). Below `EngineRpm` $5DC0, while the high byte
-  of `RefPeriod` is zero, IC1 rejects an edge less than $10 timer counts after TIC2, or one whose
+  of `RefPeriod` is zero (fewer than 65536 timer counts per 180°, above roughly 480 rpm; the byte
+  is `RunModeCounter` / 2, TCNT half-wraps counted by `PeriodChangeTrack`), IC1 rejects an edge less than $10 timer counts after TIC2, or one whose
   pin does not stay high for $30 counts (noise filter).
 - Cam: the pulse accumulator input in gated mode. PACTL = $75 counts while the pin is low and
   raises PAIF on the rising edge at the pin; the interrupt goes through vector $40, because
@@ -165,12 +166,12 @@ Speed changes and single faults (`--scenarios`, locking polarity, one fault in t
   reference of the next group, 120-180° after the missing pulse; for a cam window its first
   reference, 61° after the window should have started), resync at the next cam edge, correct
   index after it; no 4th reference with a wrong index before the drop. `CamCrankCount689` counted once except in one 800 rpm case: the code counts only under
-  its speed conditions (`EngineStateFlags` bit 7, `SparkFlags` bit 5, the word at $F8363 below
-  $EA).
+  its speed conditions (`EngineStateFlags` bit 7, `SparkFlags` bit 5, the `RefPeriod` word below
+  $EA, roughly above 520 rpm).
 - Crank glitches: the IC1 filter rejected a 10 µs low pulse and a 20 µs high notch; a 20 µs low
   pulse or a 200 µs pulse either way was taken as a reference: one drop, resync 270° later. The
-  filter runs only while the byte at $F8363 (port name `RefPeriod`, written by
-  `PeriodChangeTrack`) is zero; it was zero at every glitch in the model.
+  filter is off below roughly 480 rpm (high byte of `RefPeriod` non-zero), where these glitches
+  were not run.
 - Cam glitches: a cam pulse of up to 200 µs in the low gap was ignored, because the interrupt
   needs PAOVF, 256 TCNT counts (about 244 µs) at the active level since the last clear; 300 µs
   was taken as a cam edge: one drop. A 20 µs notch in the 210° window was taken as a cam edge
@@ -192,7 +193,10 @@ Speed changes and single faults (`--scenarios`, locking polarity, one fault in t
   drop. Each pulse alone is under the PAOVF gate, but PACNT keeps counting across them until the
   next accepted edge clears it.
 
-The model has no main loop or PIT, so whatever they write to these flags is missing.
+The model has no main loop or PIT, so whatever they write to these flags is missing. In
+particular `CalcEngineRpm`, which advances `RunModeCounter` between references, does not run, so
+below roughly 480 rpm the model's `RefPeriod` stays too small: the IC1 filter stays on and the
+low-speed spark conditions differ from the car.
 
 This is a model against a candidate pattern. The input polarity, the cam phase and TDC still
 need the bench and the car.
@@ -262,7 +266,8 @@ $0335, $033F на 05293013AC).
 - Опорный сигнал коленвала: захват входа 1 GPT (`Isr_GPT_IC1`, $0482A) по нарастающему фронту на
   выводе (TCTL2 = $29 или $A9). Захват входа 2 запоминает спадающий фронт в TIC2 без прерывания
   (`Isr_GPT_IC2` — заглушка неожиданного прерывания). Ниже `EngineRpm` $5DC0, пока старший байт
-  `RefPeriod` равен нулю, IC1 отбрасывает фронт ближе $10 тиков таймера после TIC2 или такой,
+  `RefPeriod` равен нулю (меньше 65536 тиков таймера на 180°, выше примерно 480 об/мин; этот байт —
+  `RunModeCounter` / 2, полуобороты TCNT, которые считает `PeriodChangeTrack`), IC1 отбрасывает фронт ближе $10 тиков таймера после TIC2 или такой,
   после которого вывод не держится в 1 $30 тиков (фильтр помех).
 - Распредвал: вход аккумулятора импульсов в стробируемом режиме. PACTL = $75 считает, пока на
   выводе 0, и выставляет PAIF по нарастающему фронту на выводе; прерывание идёт через вектор $40,
@@ -315,11 +320,12 @@ $0335, $033F на 05293013AC).
   начаться), повторная синхронизация на следующем фронте распредвала, после неё номер верный;
   4-го импульса с неверным номером до сброса не было. `CamCrankCount689` считал один раз,
   кроме одного случая на 800 об/мин: код считает только при своих условиях по оборотам
-  (`EngineStateFlags` бит 7, `SparkFlags` бит 5, слово по $F8363 меньше $EA).
+  (`EngineStateFlags` бит 7, `SparkFlags` бит 5, слово `RefPeriod` меньше $EA, примерно выше
+  520 об/мин).
 - Помехи на коленвале: фильтр IC1 отбросил импульс 10 мкс в 0 и провал 20 мкс в 1; импульс 20 мкс
-  в 0 или 200 мкс в любую сторону принят как опорный: один сброс, синхронизация через 270°. Фильтр
-  работает, только пока байт по $F8363 (имя порта `RefPeriod`, пишет `PeriodChangeTrack`) равен
-  нулю; в модели при каждой помехе он был нулём.
+  в 0 или 200 мкс в любую сторону принят как опорный: один сброс, синхронизация через 270°. Ниже
+  примерно 480 об/мин (старший байт `RefPeriod` не ноль) фильтр выключен; там эти помехи не
+  прогонялись.
 - Помехи на распредвале: импульс до 200 мкс в промежутке низкого уровня проигнорирован, потому что
   прерыванию нужен PAOVF — 256 тиков TCNT (около 244 мкс) активного уровня с последнего сброса;
   300 мкс приняты как фронт распредвала: один сброс. Провал 20 мкс внутри окна 210° принят как
@@ -344,7 +350,10 @@ $0335, $033F на 05293013AC).
   принята как фронт, один сброс. Каждый импульс по отдельности короче порога PAOVF, но PACNT
   продолжает считать через всю пачку, пока его не сбросит следующий принятый фронт.
 
-В модели нет главного цикла и PIT, поэтому то, что они пишут в эти флаги, отсутствует.
+В модели нет главного цикла и PIT, поэтому то, что они пишут в эти флаги, отсутствует. В
+частности, не работает `CalcEngineRpm`, который продвигает `RunModeCounter` между опорными
+импульсами, поэтому ниже примерно 480 об/мин `RefPeriod` в модели слишком мал: фильтр IC1 остаётся
+включённым, а условия зажигания на малых оборотах отличаются от машины.
 
 Это модель с кандидатной схемой. Полярность входов, фаза распредвала и ВМТ по-прежнему требуют
 стенда и машины.
