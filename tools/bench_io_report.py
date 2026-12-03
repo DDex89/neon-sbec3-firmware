@@ -203,8 +203,22 @@ unless noted:
 
 - The polarity matrix gives the same verdicts and cylinder indices at 150-6000 rpm.
 - Speed ramps, missing pulses, jitter, a dead cam and the cam glitches give the same drops and
-  resyncs. `CamCrankCount689` stayed at zero in all these six-cycle runs; its conditions involve
-  main-loop state that was not traced further.
+  resyncs.
+- `CamCrankCount689` is only a per-window count: every main-loop pass `CamCrankSyncMonitor` runs,
+  and every 4th pass (about 48 ms) a non-zero count adds one to `CamCrankFaultCounter`, restarts a
+  hold and clears the count. With no new error the fault counter drops by one about every 256
+  passes (about 3 s). Every 256 passes the monitor reports P1391 (row $3B27) when the fault
+  counter is at or above the calibration limit: 100 on 04887050 ($2462), 200 on 05293013AC
+  ($247B), with `Options032B` bit 2 set. The fixture counts the increments of `CamCrankCount689`
+  and reports the fault counter: each missing pulse or accepted glitch at 800 or 3000 rpm counts
+  one error and one window (except the missing 3rd reference at 800 rpm, which falls outside the
+  speed conditions); with the 2nd reference missing in every cycle at 3000 rpm, two errors
+  can fall in one window (5 errors, fault counter 4). At 250 rpm nothing counts (speed
+  conditions). The long run (`--long`, 200 cycles at 3000 rpm, 04887050) passes 100 at 4.9 s and
+  reports P1391 at the next check, 6.1 s.
+- In `--main` runs the model also reports output circuit faults (field, purge, ASD relay, leak
+  detection pump, QSPI output status rows), because it has no output-driver feedback; they say
+  nothing about the decoder.
 - At 250 rpm the IC1 filter is off (high byte of `RefPeriod` non-zero): a 10 µs crank pulse or a
   20 µs notch is taken as a reference, one drop and a resync 269° later. The 10 µs pulse at the
   cam edge also gives one reference with the wrong cylinder index before the drop.
@@ -387,8 +401,22 @@ $0335, $033F на 05293013AC).
 
 - Матрица полярностей даёт те же вердикты и номера цилиндров на 150-6000 об/мин.
 - Изменение оборотов, пропуски импульсов, дрожание фронтов, мёртвый распредвал и помехи на
-  распредвале дают те же сбросы и синхронизации. `CamCrankCount689` во всех этих прогонах по шесть
-  циклов остался нулём; его условия зависят от состояния главного цикла, дальше не прослеживались.
+  распредвале дают те же сбросы и синхронизации.
+- `CamCrankCount689` — только счёт за окно: `CamCrankSyncMonitor` работает в каждом проходе
+  главного цикла, и каждый 4-й проход (около 48 мс) ненулевой счёт добавляет единицу в
+  `CamCrankFaultCounter`, перезапускает удержание и очищает счёт. Без новых ошибок счётчик неисправности
+  уменьшается на единицу примерно раз в 256 проходов (около 3 с). Раз в 256 проходов монитор
+  выставляет P1391 (строка $3B27), если счётчик не меньше калибровочного порога: 100 у 04887050
+  ($2462), 200 у 05293013AC ($247B), при установленном бите 2 `Options032B`. Фикстура считает
+  приращения `CamCrankCount689` и выдаёт счётчик неисправности: каждый пропуск или принятая помеха
+  на 800 и 3000 об/мин дают одну ошибку и одно окно (кроме пропуска 3-го опорного на 800 об/мин:
+  он не проходит условия по оборотам); при пропуске 2-го опорного в каждом цикле на
+  3000 об/мин две ошибки могут попасть в одно окно (5 ошибок, счётчик 4). На 250 об/мин ничего не
+  считается (условия по оборотам). Длинный прогон (`--long`, 200 циклов на 3000 об/мин, 04887050)
+  проходит 100 на 4,9 с и выставляет P1391 на следующей проверке, на 6,1 с.
+- В прогонах `--main` модель выставляет и неисправности выходных цепей (обмотка возбуждения,
+  продувка адсорбера, реле ASD, насос проверки утечек, состояние выходов QSPI), потому что у неё
+  нет обратной связи от драйверов; к декодеру они отношения не имеют.
 - На 250 об/мин фильтр IC1 выключен (старший байт `RefPeriod` не ноль): импульс 10 мкс на
   коленвале или провал 20 мкс принимаются как опорный, один сброс и синхронизация через 269°.
   Импульс 10 мкс на фронте распредвала даёт ещё и один опорный импульс с неверным номером до сброса.

@@ -135,8 +135,22 @@ unless noted:
 
 - The polarity matrix gives the same verdicts and cylinder indices at 150-6000 rpm.
 - Speed ramps, missing pulses, jitter, a dead cam and the cam glitches give the same drops and
-  resyncs. `CamCrankCount689` stayed at zero in all these six-cycle runs; its conditions involve
-  main-loop state that was not traced further.
+  resyncs.
+- `CamCrankCount689` is only a per-window count: every main-loop pass `CamCrankSyncMonitor` runs,
+  and every 4th pass (about 48 ms) a non-zero count adds one to `CamCrankFaultCounter`, restarts a
+  hold and clears the count. With no new error the fault counter drops by one about every 256
+  passes (about 3 s). Every 256 passes the monitor reports P1391 (row $3B27) when the fault
+  counter is at or above the calibration limit: 100 on 04887050 ($2462), 200 on 05293013AC
+  ($247B), with `Options032B` bit 2 set. The fixture counts the increments of `CamCrankCount689`
+  and reports the fault counter: each missing pulse or accepted glitch at 800 or 3000 rpm counts
+  one error and one window (except the missing 3rd reference at 800 rpm, which falls outside the
+  speed conditions); with the 2nd reference missing in every cycle at 3000 rpm, two errors
+  can fall in one window (5 errors, fault counter 4). At 250 rpm nothing counts (speed
+  conditions). The long run (`--long`, 200 cycles at 3000 rpm, 04887050) passes 100 at 4.9 s and
+  reports P1391 at the next check, 6.1 s.
+- In `--main` runs the model also reports output circuit faults (field, purge, ASD relay, leak
+  detection pump, QSPI output status rows), because it has no output-driver feedback; they say
+  nothing about the decoder.
 - At 250 rpm the IC1 filter is off (high byte of `RefPeriod` non-zero): a 10 µs crank pulse or a
   20 µs notch is taken as a reference, one drop and a resync 269° later. The 10 µs pulse at the
   cam edge also gives one reference with the wrong cylinder index before the drop.

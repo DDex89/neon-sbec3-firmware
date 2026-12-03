@@ -56,7 +56,10 @@ temperature); channels 1 and 2 return the input the port C multiplexer selects
 (ReadAnalogInputs' tables). --inputs overrides any of them. CPU16RM leaves the quotient of an
 EDIV/EDIVS overflow unspecified: --div-overflow chooses what the model leaves (default: IX and D
 unchanged) and every case is counted. --main is about 20 times slower than the plain model;
---check uses SCENARIO_EXPECTED_MAIN with it.
+--check uses SCENARIO_EXPECTED_MAIN with it. Results also list cam/crank errors (increments of
+CamCrankCount689, which the main loop clears), CamCrankFaultCounter and the faults reported
+through ReportFault with the time of the first report; --long adds a 200-cycle scenario that
+reaches P1391 with --main.
 
 This is a model of the stock code against a candidate pattern; it is no proof of the real input
 stage, sensor phase or absolute TDC (see the profile's own gates).
@@ -144,6 +147,20 @@ def adc_mux(image, pn, eq):
             if d:
                 out[(ch, m & 7)] = names.get(d, "$%04X" % d)
     return out
+
+
+def fault_rows(image, pn):
+    """ReportFault entry address and FaultTable row address -> P-code text, from the sources."""
+    src = "".join(open(os.path.join(ROOT, "src", pn, b + ".asm")).read() for b in ("bank0", "bank1"))
+    rf = int(re.search(r"^; ReportFault \(\$([0-9A-F]{5})\)", src, re.M).group(1), 16)
+    m = re.search(r"; FaultTable \(\$([0-9A-F]+)\): (\d+) rows", src)
+    table, count = int(m.group(1), 16), int(m.group(2))
+    names = {}
+    for i in range(count):
+        a = table + 10 * i
+        code = (image[a + 6] << 8) | image[a + 7]
+        names[a] = "P%04X" % code if code else "row $%04X (blink %d)" % (a, image[a + 2])
+    return rf, names
 
 
 def labels(pn):
@@ -304,6 +321,12 @@ class Bench(RawFrameCPU):
         self.isr_log = []
         self.events = []
         self.isr_stack = []
+        # CamCrankCount689 is consumed by the main loop (CamCrankSyncMonitor moves it into
+        # CamCrankFaultCounter every 4th pass and clears it), so its increments are counted here.
+        self.cce_addr = RAM_BASE + eq["CamCrankCount689"] if eq else None
+        self.cam_err_events = 0
+        self.rf_addr, self.fault_names = fault_rows(image, eq["__pn__"]) if eq else (None, {})
+        self.faults = {}                  # ReportFault calls: name -> first clock
         self.div_policy = "keep"
         self.div_overflows = []
         self.t0 = 0                       # clock at which the engine pattern starts (after boot)
@@ -484,6 +507,8 @@ class Bench(RawFrameCPU):
         a &= 0xFFFFF
         v &= 0xFF
         if a < 0xFF000:
+            if a == self.cce_addr and v == (self.mem[a] + 1) & 0xFF:
+                self.cam_err_events += 1           # Isr_GPT_IC1 counted a cam/crank error
             return super().wb(a, v)
         self.writes.add(a)
         if a == R["TFLG1"]:
@@ -638,6 +663,9 @@ class Bench(RawFrameCPU):
                 self.advance(max(1, min(nxt) - self.clk))
                 continue
             ins_pc = pc
+            if pc == self.rf_addr:
+                n = self.fault_names.get(self.iy, "row $%04X" % self.iy)
+                self.faults.setdefault(n, self.clk)
             self.step(pc)
             if self.isr_stack:
                 self.isr_stack[-1][2] += 1
@@ -840,7 +868,7 @@ SCENARIO_EXPECTED_MAIN = {
 }
 
 
-def scenarios():
+def scenarios(long=False):
     """Speed changes and sensor faults, run from start angle 0 for 6 cycles (faults in cycle 3,
     around candidate TDC 360 = 1800° absolute)."""
     C = 1440
@@ -895,6 +923,10 @@ def scenarios():
                         (10, "pulse 10 us at the 200° cam edge", 200)):
         sc.append(dict(name="250 rpm, crank %s" % what, rpm=[(0, 250), (1, 250)],
                        faults=[("glitch", "crank", C + a, us)]))
+    if long:
+        # long enough for CamCrankSyncMonitor's check every 256 main-loop passes (about 3 s)
+        sc.append(dict(name="3000 rpm, 2nd reference missing every cycle, 200 cycles", rpm=[(0, 3000), (1, 3000)],
+                       faults=[("drop", "crank", c * 720 + 308) for c in range(1, 200)], cycles=200))
     for d in sc:
         d.setdefault("faults", [])
     return sc
@@ -963,7 +995,9 @@ def one_run(args):
                resync_deg=resync,
                wrong_index=wrong,
                last_cycle_ok=bool(inv_crank and inv_cam) and prev == 1 and not [w for w in wrong if w >= last_cycle],
-               cam_errors=cpu.mem[RAM_BASE + eq["CamCrankCount689"]],
+               cam_errors=cpu.cam_err_events,
+               cam_fault_counter=cpu.mem[RAM_BASE + eq["CamCrankFaultCounter"]],
+               faults_reported={n: round((t - cpu.t0) / fsys, 3) for n, t in sorted(cpu.faults.items(), key=lambda x: x[1])},
                refs=sum(1 for e in cpu.events if e[0] == "isr" and e[2] == 0x41),
                cyl_by_tdc={k: sorted(v) for k, v in sorted(per_tdc.items())},
                isr_max_us={("$%02X" % v): round(max(d for vv, d, n in cpu.isr_log if vv == v) / fsys * 1e6, 1)
@@ -1015,6 +1049,7 @@ def main():
                     help="speed changes, missing edges and glitches with the locking polarity (or --one)")
     ap.add_argument("--trace", action="store_true")
     ap.add_argument("--only", help="run only the scenarios whose name contains this text")
+    ap.add_argument("--long", action="store_true", help="add the 200-cycle cam/crank fault scenario (with --main: P1391)")
     ap.add_argument("--json", help="write all results to this file")
     ap.add_argument("--check", action="store_true",
                     help="exit 1 unless the verdicts match the recorded result for the vendored profile")
@@ -1027,18 +1062,20 @@ def main():
     print("image %s, profile %s (sha256 %s), status %s" % (pn, prof["id"], hashlib.sha256(raw).hexdigest()[:16], prof.get("status")))
     if a.scenarios:
         c, m, sh = (int(x) for x in (a.one or "1,1,0").split(","))
-        jobs = [(a.image, pn, prof, c, m, sh, sc["rpm"][-1][1], 0, 6, a.adc, a.fsys, a.cost, False, sc, a.main, a.div_overflow)
-                for sc in scenarios() if not a.only or a.only in sc["name"]]
+        jobs = [(a.image, pn, prof, c, m, sh, sc["rpm"][-1][1], 0, sc.get("cycles", 6), a.adc, a.fsys, a.cost, False, sc,
+                 a.main, a.div_overflow)
+                for sc in scenarios(a.long) if not a.only or a.only in sc["name"]]
         with Pool(a.j) as p:
             res = p.map(one_run, jobs)
-        print("%-50s %-5s %-20s %-10s %-6s %s" % ("scenario", "drops", "drop at (deg)", "resync°", "camerr", "wrong index at (deg) / last cycle"))
+        print("%-50s %-5s %-20s %-10s %-9s %s" % ("scenario", "drops", "drop at (deg)", "resync°", "camerr/flt", "wrong index at (deg) / last cycle"))
         for r in res:
             if "error" in r:
                 print("%-50s ERROR %s" % (r["scenario"], r["error"]))
                 continue
             w = r["wrong_index"]
-            print("%-50s %-5s %-20s %-10s %-6s %s / %s" % (r["scenario"], r["drops"],
-                  ",".join(map(str, r["drop_angles"][:4])) or "-", ",".join(map(str, r["resync_deg"][:4])) or "-", r["cam_errors"],
+            print("%-50s %-5s %-20s %-10s %-9s %s / %s" % (r["scenario"], r["drops"],
+                  ",".join(map(str, r["drop_angles"][:4])) or "-", ",".join(map(str, r["resync_deg"][:4])) or "-",
+                  "%d/%d" % (r["cam_errors"], r["cam_fault_counter"]),
                   (",".join(map(str, w[:4])) + (" (+%d)" % (len(w) - 4) if len(w) > 4 else "")) or "-",
                   "ok" if r["last_cycle_ok"] else "NOT OK"))
         if a.json:
@@ -1050,6 +1087,7 @@ def main():
                 return w.get(pn) if isinstance(w, dict) else w
             bad = [r for r in res if "error" in r or want(r["scenario"]) !=
                    (r["drops"], len(r["wrong_index"]), r["last_cycle_ok"])]
+            bad = [r for r in bad if r["scenario"] in SCENARIO_EXPECTED or "error" in r]
             print("check: %d of %d scenarios differ from the recorded result" % (len(bad), len(res)))
             return 1 if bad else 0
         return 0
