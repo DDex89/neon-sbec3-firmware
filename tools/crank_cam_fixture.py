@@ -62,9 +62,10 @@ through ReportFault with the time of the first report; --long adds a 200-cycle s
 reaches P1391 with --main.
 
 --relays (always with Reset and the main loop) records when ControlFlags943 bits 4/3 (ASD and fuel
-pump relays, active low: set = off) change, in five cases: key-on without cranking, key-on cold
+pump relays, active low: set = off) change, in seven cases: key-on without cranking, key-on cold
 (coolant 0 deg C), cranking at 200 rpm for 8 cycles and then stopped, the same with no cam signal,
-and 800 rpm for 60 cycles and then stopped. Times are from power-on (the reset vector); --check
+800 rpm for 60 cycles and then stopped, 1500 rpm for 32 s (past the 12 s that select
+AsdOffRefCountRunning) and then stopped, and cranking cold at 10.5 V (AsdOffRefCountColdLowVolts). Times are from power-on (the reset vector); --check
 compares with RELAY_EXPECTED within one 2 ms sample plus 30 ms.
 
 This is a model of the stock code against a candidate pattern; it is no proof of the real input
@@ -949,19 +950,26 @@ RELAY_CASES = [("key-on, no cranking", 3.0, 200, 1, 0.0, {}, False),
                ("key-on, coolant 0 deg C", 3.0, 200, 1, 0.0, {"CoolantC": 0}, False),
                ("cranking 200 rpm, 8 cycles, then stopped", 1.5, 200, 8, 3.0, {}, False),
                ("cranking 200 rpm without cam signal", 1.5, 200, 8, 3.0, {}, True),
-               ("800 rpm, 60 cycles, then stopped", 1.0, 800, 60, 3.0, {}, False)]
+               ("800 rpm, 60 cycles, then stopped", 1.0, 800, 60, 3.0, {}, False),
+               ("1500 rpm, 400 cycles (32 s), then stopped", 1.0, 1500, 400, 2.0, {}, False),
+               ("cranking 200 rpm at 0 deg C and 10.5 V, then stopped", 1.5, 200, 8, 4.0,
+                {"CoolantC": 0, "BatteryVolts": 0xA8}, False)]
 # Recorded change times in ms from power-on ("00" = both relays on, "18" = both off)
 RELAY_EXPECTED = {
     "04887050": [[(22.9, "00"), (702.9, "18"), (3062.8, "00")],
                  [(18.2, "00"), (1416.2, "18"), (3058.1, "00")],
                  [(22.9, "00"), (702.9, "18"), (1688.9, "00"), (7042.8, "18")],
                  [(22.9, "00"), (702.9, "18")],
-                 [(22.9, "00"), (702.9, "18"), (1032.9, "00"), (10764.7, "18")]],
+                 [(22.9, "00"), (702.9, "18"), (1032.9, "00"), (10764.7, "18")],
+                 [(22.9, "00"), (702.9, "18"), (1026.9, "00"), (33530.4, "18")],
+                 [(18.2, "00"), (1416.2, "18"), (1558.2, "00"), (8438.1, "18")]],
     "05293013AC": [[(23.4, "00"), (703.4, "18"), (3063.4, "00")],
                    [(18.7, "00"), (1414.7, "18"), (3058.7, "00")],
                    [(23.4, "00"), (703.4, "18"), (1563.4, "00"), (7043.4, "18")],
                    [(23.4, "00"), (703.4, "18")],
-                   [(23.4, "00"), (703.4, "18"), (1033.4, "00"), (10763.3, "18")]],
+                   [(23.4, "00"), (703.4, "18"), (1033.4, "00"), (10763.3, "18")],
+                   [(23.4, "00"), (703.4, "18"), (1027.4, "00"), (33529.0, "18")],
+                   [(18.7, "00"), (1414.7, "18"), (1558.7, "00"), (8438.6, "18")]],
 }
 
 
@@ -1109,7 +1117,7 @@ def main():
     ap.add_argument("--scenarios", action="store_true",
                     help="speed changes, missing edges and glitches with the locking polarity (or --one)")
     ap.add_argument("--relays", action="store_true",
-                    help="ASD and fuel pump relay bit timeline after Reset in five cases (main loop, slow)")
+                    help="ASD and fuel pump relay bit timeline after Reset in seven cases (main loop, slow)")
     ap.add_argument("--trace", action="store_true")
     ap.add_argument("--only", help="run only the scenarios whose name contains this text")
     ap.add_argument("--long", action="store_true", help="add the 200-cycle cam/crank fault scenario (with --main: P1391)")

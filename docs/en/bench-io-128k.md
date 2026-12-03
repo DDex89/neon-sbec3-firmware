@@ -159,9 +159,11 @@ unless noted:
   `AsdRelayControl`). A bench that watches the relay pins should expect that sequence.
   `crank_cam_fixture.py --relays` (both ROMs alike): relays on from Reset until 0.70 s (warm) or
   1.41 s (0 °C) after power-on; on again at the first cam/crank sync of a 200 rpm crank; off 0.72 s
-  after the last crank edge, 0.74 s after 9 s at 800 rpm (`AsdOffRefCount`, 0.75 s; the 0.5 s value
-  needs about 12 s of running first). Cranking with no cam signal never gives a sync, and the relays
-  stay off: these ROMs have no crank-only path that switches them on.
+  after the last crank edge, 0.74 s after 9 s at 800 rpm (`AsdOffRefCount`, 0.75 s), 0.51 s after
+  32 s at 1500 rpm (`AsdOffRefCountRunning`, 0.5 s, once the engine has turned about 12 s), and
+  2.12 s after a crank at 0 °C and 10.5 V (`AsdOffRefCountColdLowVolts`, 2.16 s). Cranking with no
+  cam signal never gives a sync, and the relays stay off: these ROMs have no crank-only path that
+  switches them on.
 - At 250 rpm the IC1 filter is off (high byte of `RefPeriod` non-zero): a 10 µs crank pulse or a
   20 µs notch is taken as a reference, one drop and a resync 269° later. The 10 µs pulse at the
   cam edge also gives one reference with the wrong cylinder index before the drop.
