@@ -193,10 +193,35 @@ Speed changes and single faults (`--scenarios`, locking polarity, one fault in t
   drop. Each pulse alone is under the PAOVF gate, but PACNT keeps counting across them until the
   next accepted edge clears it.
 
-The model has no main loop or PIT, so whatever they write to these flags is missing. In
-particular `CalcEngineRpm`, which advances `RunModeCounter` between references, does not run, so
-below roughly 480 rpm the model's `RefPeriod` stays too small: the IC1 filter stays on and the
-low-speed spark conditions differ from the car.
+Without the main loop and PIT, `RunModeCounter` (advanced by `CalcEngineRpm`) stays low, so
+below roughly 480 rpm `RefPeriod` is too small and the IC1 filter stays on. `--main` removes that
+gap: the image boots through Reset (about 21 ms of model time) and then runs `MainLoop` (a pass
+takes about 12 ms) with the PIT every 0.85 ms, the rate and level Reset programs. The sensors are
+about 1.5 V MAP, 14 V battery, closed throttle, 90 °C coolant and 25 °C air; coolant and air are
+read as a resistive sensor that follows the `IoCtl12` range switch. Results, both ROMs alike
+unless noted:
+
+- The polarity matrix gives the same verdicts and cylinder indices at 150-6000 rpm.
+- Speed ramps, missing pulses, jitter, a dead cam and the cam glitches give the same drops and
+  resyncs. `CamCrankCount689` stayed at zero in all these six-cycle runs; its conditions involve
+  main-loop state that was not traced further.
+- At 250 rpm the IC1 filter is off (high byte of `RefPeriod` non-zero): a 10 µs crank pulse or a
+  20 µs notch is taken as a reference, one drop and a resync 269° later. The 10 µs pulse at the
+  cam edge also gives one reference with the wrong cylinder index before the drop.
+- The IC1 filter checks the pin only while TCNT is below TIC1 + $30. If the IC1 interrupt is
+  served 46 µs or more after the edge, the edge is taken without that check. In the 3000 rpm
+  burst of five 20 µs notches, the PIT interrupt (55-190 µs in the model) started 2 µs before
+  the fourth notch on 04887050; IC1 was served 55 µs after it and took the notch as a
+  reference: one drop. On 05293013AC the PIT fell elsewhere and all five were rejected. Glitch
+  rejection therefore depends on interrupt latency.
+- The coil outputs now carry the computed advance: OC3/OC4 fall about 11° before TDC at
+  800 rpm, 36° at 3000 rpm and 33° at 6000 rpm with these inputs. At 150-300 rpm OC3 fires at
+  the 4th reference (9° before TDC), as the cranking code forces it, but OC4 fires late or
+  skips events. That is not understood yet; no conclusion about cranking spark is drawn from it.
+- An EDIV/EDIVS quotient overflow occurs in `IdleRpmLoop` ($0A414; 05293013AC $0A514) after
+  the misfire segment values are cleared, and at $1D674 at 150 rpm. CPU16RM leaves the result
+  unspecified; the model keeps IX and D (`--div-overflow`). With saturate or truncate instead,
+  the checked runs gave the same result.
 
 This is a model against a candidate pattern. The input polarity, the cam phase and TDC still
 need the bench and the car.
@@ -350,10 +375,36 @@ $0335, $033F на 05293013AC).
   принята как фронт, один сброс. Каждый импульс по отдельности короче порога PAOVF, но PACNT
   продолжает считать через всю пачку, пока его не сбросит следующий принятый фронт.
 
-В модели нет главного цикла и PIT, поэтому то, что они пишут в эти флаги, отсутствует. В
-частности, не работает `CalcEngineRpm`, который продвигает `RunModeCounter` между опорными
-импульсами, поэтому ниже примерно 480 об/мин `RefPeriod` в модели слишком мал: фильтр IC1 остаётся
-включённым, а условия зажигания на малых оборотах отличаются от машины.
+Без главного цикла и PIT `RunModeCounter` (его продвигает `CalcEngineRpm`) остаётся малым, поэтому
+ниже примерно 480 об/мин `RefPeriod` слишком мал и фильтр IC1 остаётся включённым. `--main`
+убирает этот пробел: образ загружается через Reset (около 21 мс времени модели), затем крутится
+`MainLoop` (проход около 12 мс) и PIT каждые 0,85 мс — с частотой и уровнем, которые задаёт Reset.
+Датчики: MAP около 1,5 В, бортсеть 14 В, дроссель закрыт, ОЖ 90 °C, воздух 25 °C; ОЖ и воздух
+читаются как резистивный датчик, который следует за переключением диапазона `IoCtl12`. Результаты
+у обеих прошивок одинаковы, если не сказано иное:
+
+- Матрица полярностей даёт те же вердикты и номера цилиндров на 150-6000 об/мин.
+- Изменение оборотов, пропуски импульсов, дрожание фронтов, мёртвый распредвал и помехи на
+  распредвале дают те же сбросы и синхронизации. `CamCrankCount689` во всех этих прогонах по шесть
+  циклов остался нулём; его условия зависят от состояния главного цикла, дальше не прослеживались.
+- На 250 об/мин фильтр IC1 выключен (старший байт `RefPeriod` не ноль): импульс 10 мкс на
+  коленвале или провал 20 мкс принимаются как опорный, один сброс и синхронизация через 269°.
+  Импульс 10 мкс на фронте распредвала даёт ещё и один опорный импульс с неверным номером до сброса.
+- Фильтр IC1 проверяет уровень вывода, только пока TCNT меньше TIC1 + $30. Если прерывание IC1
+  обслуживается через 46 мкс или позже после фронта, фронт принимается без этой проверки. В пачке
+  из пяти провалов 20 мкс на 3000 об/мин прерывание PIT (55-190 мкс в модели) началось за 2 мкс до
+  четвёртого провала у 04887050; IC1 обслужен через 55 мкс и принял провал как опорный: один сброс.
+  У 05293013AC PIT пришёлся на другое место, и все пять отброшены. Отбраковка помех, значит,
+  зависит от задержки прерываний.
+- Выходы катушек теперь идут с вычисленным опережением: OC3/OC4 падают примерно за 11° до ВМТ на
+  800 об/мин, за 36° на 3000 и за 33° на 6000 при этих входах. На 150-300 об/мин OC3 срабатывает на
+  4-м опорном импульсе (9° до ВМТ), как его принудительно включает код прокрутки, а OC4 срабатывает
+  поздно или пропускает события. Это пока не понято; выводов о зажигании при прокрутке отсюда не
+  делается.
+- Переполнение частного EDIV/EDIVS бывает в `IdleRpmLoop` ($0A414; у 05293013AC $0A514) после сброса
+  значений сегментов пропусков и по $1D674 на 150 об/мин. CPU16RM оставляет результат
+  неопределённым; модель сохраняет IX и D (`--div-overflow`). С насыщением или усечением вместо
+  этого проверенные прогоны дали тот же результат.
 
 Это модель с кандидатной схемой. Полярность входов, фаза распредвала и ВМТ по-прежнему требуют
 стенда и машины.

@@ -125,10 +125,35 @@ Speed changes and single faults (`--scenarios`, locking polarity, one fault in t
   drop. Each pulse alone is under the PAOVF gate, but PACNT keeps counting across them until the
   next accepted edge clears it.
 
-The model has no main loop or PIT, so whatever they write to these flags is missing. In
-particular `CalcEngineRpm`, which advances `RunModeCounter` between references, does not run, so
-below roughly 480 rpm the model's `RefPeriod` stays too small: the IC1 filter stays on and the
-low-speed spark conditions differ from the car.
+Without the main loop and PIT, `RunModeCounter` (advanced by `CalcEngineRpm`) stays low, so
+below roughly 480 rpm `RefPeriod` is too small and the IC1 filter stays on. `--main` removes that
+gap: the image boots through Reset (about 21 ms of model time) and then runs `MainLoop` (a pass
+takes about 12 ms) with the PIT every 0.85 ms, the rate and level Reset programs. The sensors are
+about 1.5 V MAP, 14 V battery, closed throttle, 90 °C coolant and 25 °C air; coolant and air are
+read as a resistive sensor that follows the `IoCtl12` range switch. Results, both ROMs alike
+unless noted:
+
+- The polarity matrix gives the same verdicts and cylinder indices at 150-6000 rpm.
+- Speed ramps, missing pulses, jitter, a dead cam and the cam glitches give the same drops and
+  resyncs. `CamCrankCount689` stayed at zero in all these six-cycle runs; its conditions involve
+  main-loop state that was not traced further.
+- At 250 rpm the IC1 filter is off (high byte of `RefPeriod` non-zero): a 10 µs crank pulse or a
+  20 µs notch is taken as a reference, one drop and a resync 269° later. The 10 µs pulse at the
+  cam edge also gives one reference with the wrong cylinder index before the drop.
+- The IC1 filter checks the pin only while TCNT is below TIC1 + $30. If the IC1 interrupt is
+  served 46 µs or more after the edge, the edge is taken without that check. In the 3000 rpm
+  burst of five 20 µs notches, the PIT interrupt (55-190 µs in the model) started 2 µs before
+  the fourth notch on 04887050; IC1 was served 55 µs after it and took the notch as a
+  reference: one drop. On 05293013AC the PIT fell elsewhere and all five were rejected. Glitch
+  rejection therefore depends on interrupt latency.
+- The coil outputs now carry the computed advance: OC3/OC4 fall about 11° before TDC at
+  800 rpm, 36° at 3000 rpm and 33° at 6000 rpm with these inputs. At 150-300 rpm OC3 fires at
+  the 4th reference (9° before TDC), as the cranking code forces it, but OC4 fires late or
+  skips events. That is not understood yet; no conclusion about cranking spark is drawn from it.
+- An EDIV/EDIVS quotient overflow occurs in `IdleRpmLoop` ($0A414; 05293013AC $0A514) after
+  the misfire segment values are cleared, and at $1D674 at 150 rpm. CPU16RM leaves the result
+  unspecified; the model keeps IX and D (`--div-overflow`). With saturate or truncate instead,
+  the checked runs gave the same result.
 
 This is a model against a candidate pattern. The input polarity, the cam phase and TDC still
 need the bench and the car.

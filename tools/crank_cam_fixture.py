@@ -18,10 +18,12 @@ those enable), with a small model of the GPT, ADC and QSPI around the CPU16 inst
   accumulator counts in gated mode while PAI is at its active level (PEDGE), sets PAOVF on
   overflow and PAIF on the trailing edge of the active level. Output compares set their flags
   when TCNT passes TOCx and apply the TCTL1 / OC1M-OC1D pin actions; CFORC forces them.
-- Flags clear when 0 is written to a set bit. ADC conversions are complete when read (all
-  channels return --adc); the QSPI is always finished; other peripherals are plain memory.
-- No main loop runs: between interrupts the CPU idles with IP = 0. Interrupts are taken at
-  instruction boundaries when enabled and above the current IP, in GPT priority order.
+- Flags clear when 0 is written to a set bit. ADC conversions are complete when read (inputs as
+  under --main below); the QSPI is always finished; SYNCR reports the synthesizer locked; other
+  peripherals are plain memory.
+- Without --main no main loop runs: between interrupts the CPU idles with IP = 0. Interrupts are
+  taken at instruction boundaries when enabled and above the current IP, GPT in its priority
+  order, then the PIT at the same level.
 - Time: every instruction costs 2 + 2 x its length in system clocks, an interrupt entry 16 and
   the clock is --fsys (16.777216 MHz by default). This is a rough timing model; it is only used
   so that the IC1 noise filter, which waits on TCNT, and the output compares see time pass.
@@ -45,6 +47,17 @@ notches and bursts on either signal, and edge jitter. It reports drops, the resy
 cylinder index and whether the last cycle is correct; --check compares with SCENARIO_EXPECTED.
 Speed changes are linear in crank angle between breakpoints (Timeline).
 
+--main boots the image through Reset (the reset vector until MainLoop, the target of Reset's wait
+for SLOCK) and then runs the stock main loop between interrupts, with the PIT at the rate and
+level Reset programs (PITR/PICR). Sensors are 8-bit ADC inputs (ADC_DEFAULT: about 1.5 V MAP,
+14 V battery, closed throttle); coolant and air are given in deg C and read as a resistive sensor
+that follows the IoCtl12 range switch (the ThermistorHot/ThermistorCold count for that
+temperature); channels 1 and 2 return the input the port C multiplexer selects
+(ReadAnalogInputs' tables). --inputs overrides any of them. CPU16RM leaves the quotient of an
+EDIV/EDIVS overflow unspecified: --div-overflow chooses what the model leaves (default: IX and D
+unchanged) and every case is counted. --main is about 20 times slower than the plain model;
+--check uses SCENARIO_EXPECTED_MAIN with it.
+
 This is a model of the stock code against a candidate pattern; it is no proof of the real input
 stage, sensor phase or absolute TDC (see the profile's own gates).
 """
@@ -55,6 +68,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 from cpu16frames import RawFrameCPU
 from cpu16sim import Halt, RAM_BASE
+from cpu16 import decode
 
 DEFAULT_PROFILE = os.path.join(ROOT, "third_party", "ecu-test-bench", "NEON_420A_CANDIDATE_01.json")
 SENTINEL = 0xFFFF0                 # "main loop" address: the CPU idles there between interrupts
@@ -67,12 +81,78 @@ R = dict(PORTGP=GPT + 0x07, OC1M=GPT + 0x08, OC1D=GPT + 0x09, TCNT=GPT + 0x0A, P
 TDC_CYL = {0: 1, 180: 3, 360: 4, 540: 2}
 
 
+# Direct ADC channels (ReadAnalogInputs) and default sensor inputs, 8 bits for 0-5 V.
+ADC_DIRECT = ["MapRaw", "O2DownBank1Raw", "AcSensorRaw", "BatteryVolts", "O2UpBank1Raw", "O2UpBank2Raw",
+              "ThrottleRaw", "ReadAnalogA4B"]
+ADC_DEFAULT = {"MapRaw": 77, "O2DownBank1Raw": 23, "O2DownBank2Raw": 23, "O2UpBank1Raw": 23,
+               "O2UpBank2Raw": 23, "AcSensorRaw": 77, "BatteryVolts": 0xE0, "ThrottleRaw": 40,
+               "ReadAnalogA4B": 0xF0, "CoolantC": 90, "AirC": 25, "*": 0x80}
+# Thermistor inputs given as a temperature: RAM name -> (input name, IoCtl12 byte bit of its range)
+THERMISTOR_INPUT = {"CoolantRaw": ("CoolantC", 0x08), "AirTempRaw": ("AirC", 0x10)}
+
+
+def thermistor_tables(image, pn):
+    """ThermistorHot/ThermistorCold as [(raw, tempc)] from their 2D tables in the image."""
+    src = open(os.path.join(ROOT, "src", pn, "bank0.asm")).read()
+    out = {}
+    for name in ("ThermistorHot", "ThermistorCold"):
+        m = re.search(r"^; %s \(\$([0-9A-F]{4,5})\)" % name, src, re.M)
+        if not m:
+            continue
+        a = int(m.group(1), 16)
+        n = image[a]
+        out[name] = [(image[a + 2 + 2 * k], image[a + 3 + 2 * k]) for k in range(n)]
+    return out
+
+
+def thermistor_raw(table, temp_c):
+    """Invert a raw -> tempc table (tempc = deg C + 128, falling with raw); clamp at its ends."""
+    y = temp_c + 128
+    pts = sorted(table)
+    if y >= pts[0][1]:
+        return pts[0][0]
+    if y <= pts[-1][1]:
+        return pts[-1][0]
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        if y1 <= y <= y0:
+            return int(round(x0 + (y0 - y) * (x1 - x0) / float(y0 - y1)))
+    return pts[-1][0]
+
+
+def adc_mux(image, pn, eq):
+    """(channel, port C select) -> RAM name, from the two tables ReadAnalogInputs loads (select
+    masks, then destination pairs for channels 1 and 2)."""
+    src = open(os.path.join(ROOT, "src", pn, "bank1.asm")).read()
+    a = int(re.search(r"^; ReadAnalogInputs \(\$([0-9A-F]{5})\)", src, re.M).group(1), 16)
+    imm = []
+    for _ in range(80):
+        ins = decode(image, a)
+        if ins.mn in ("LDX", "LDY") and ins.mode == "IMM16":
+            imm.append(dict(ins.vals)["jjkk"])
+        a += ins.size
+        if len(imm) == 2:
+            break
+    bank = a & 0xF0000
+    names = {v: n for n, v in eq.items() if isinstance(v, int) and v < 0x1000}
+    out = {}
+    for k in range(8):
+        m = image[bank | imm[0] + k]
+        if not m:
+            continue
+        for ch in (1, 2):
+            d = int.from_bytes(image[(bank | imm[1]) + 4 * k + 2 * (ch - 1):][:2], "big")
+            if d:
+                out[(ch, m & 7)] = names.get(d, "$%04X" % d)
+    return out
+
+
 def labels(pn):
     src = os.path.join(ROOT, "src", pn)
     eq = {}
     text = open(os.path.join(src, "00_equates.asm")).read()
     for n, v in re.findall(r"^(\w+)\s+equ\s+\$([0-9A-Fa-f]+)", text, re.M):
         eq[n] = int(v, 16)
+    eq["__pn__"] = pn
     return eq
 
 
@@ -204,12 +284,17 @@ class Bench(RawFrameCPU):
     def __init__(self, image, eq, init_pins, edges, timeline, start_deg, adc, fsys, cost=1.0):
         super().__init__(image, 0x1000)
         self.cost = cost
+        self.fsys = fsys
         self.eq = eq
         self.clk = 0
         self.edges, self.ei = edges, 0
         self.pin = dict(init_pins)
         self.timeline, self.start_deg = timeline, start_deg
-        self.adc = adc
+        self.adc_in = dict(ADC_DEFAULT)
+        if isinstance(adc, dict):
+            self.adc_in.update(adc)
+        self.adc_mux = adc_mux(image, eq["__pn__"], eq) if eq else {}
+        self.therm = thermistor_tables(image, eq["__pn__"]) if eq else {}
         self.tflg1 = self.tflg2 = 0
         self.tic = {1: 0, 2: 0, 3: 0}
         self.pacnt, self.pa_t = 0, 0
@@ -218,7 +303,12 @@ class Bench(RawFrameCPU):
         self.tcnt_prev = 0
         self.isr_log = []
         self.events = []
-        self.cur_isr = None
+        self.isr_stack = []
+        self.div_policy = "keep"
+        self.div_overflows = []
+        self.t0 = 0                       # clock at which the engine pattern starts (after boot)
+        self.pit_next = None              # next PIT tick (clock) once PITR/PICR enable it
+        self.pit_flag = False
         # Reset's GPT set-up (bank0 Reset, "LDD #$B340 / STD >ICR,Z" block), by the option bytes.
         o31d, o323 = image[0x31D], image[0x323]
         m = self.mem
@@ -337,6 +427,18 @@ class Bench(RawFrameCPU):
         self.oc_scan(self.clk, new)
         self.clk = new
         self.pa_account(new)
+        if self.pit_next is not None and new >= self.pit_next:
+            self.pit_flag = True
+            per = self.pit_period()
+            self.pit_next = None if per is None else self.pit_next + per * ((new - self.pit_next) // per + 1)
+
+    def pit_period(self):
+        """SIM periodic timer: PITM x 4 (x 512 with PTP) cycles of the 32.768 kHz reference;
+        None while PITM or the PICR level is zero."""
+        pitr = (self.mem[0xFFA24] << 8) | self.mem[0xFFA25]
+        if not pitr & 0xFF or not self.mem[0xFFA22] & 0x07:
+            return None
+        return int(round((pitr & 0xFF) * 4 * (512 if pitr & 0x100 else 1) / 32768.0 * self.fsys))
 
     # ----- peripherals
     def rb(self, a):
@@ -366,10 +468,15 @@ class Bench(RawFrameCPU):
         if a == ADC + 0x0F:
             return 0xFF
         if ADC + 0x10 <= a < ADC + 0x40:
-            v = self.adc if a < ADC + 0x20 else self.adc << 6
-            return (v >> 8) & 0xFF if not a & 1 else v & 0xFF
+            ch = (a - ADC - 0x10) // 2 % 8
+            v = self.adc_value(ch)
+            if a < ADC + 0x20:                     # right justified (the code reads the low byte)
+                return v if a & 1 else 0
+            return 0 if a & 1 else v               # left justified
         if a == QSM + 0x1F:
             return 0x80
+        if a == 0xFFA05:                           # SYNCR low byte: SLOCK, synthesizer locked
+            return self.mem[a] | 0x08
         return super().rb(a)
 
     def wb(self, a, v):
@@ -394,12 +501,37 @@ class Bench(RawFrameCPU):
             return
         if a in (R["TCNT"], R["TCNT"] + 1) or R["TIC1"] <= a < R["TOC1"]:
             return
+        if 0xFFA22 <= a <= 0xFFA25:              # PICR/PITR: (re)start the periodic timer
+            self.mem[a] = v
+            per = self.pit_period()
+            self.pit_next = None if per is None else self.clk + per
+            return
+        if a == ADC + 0x0D:                         # ADCTL1 low: a conversion sequence starts
+            self.adc_sel = self.mem[0xFFA41] & 7  # external multiplexer select, port C bits 0-2
         if a == R["CFORC"]:
             for i in range(5):
                 if v & (0x80 >> i):
                     self.oc_action(i + 1, self.clk)
             return
         self.mem[a] = v
+
+    def adc_value(self, ch):
+        """8-bit result of channel ch: a direct input, or for channels 1 and 2 the multiplexed
+        input that port C selected when the sequence started."""
+        sel = getattr(self, "adc_sel", 0)
+        name = self.adc_mux.get((ch, sel)) if sel else None
+        if name is None:
+            name = ADC_DIRECT[ch]
+        if name in self.adc_in:
+            return self.adc_in[name]
+        if name in THERMISTOR_INPUT and self.therm:
+            temp, bit = self.adc_in.get(THERMISTOR_INPUT[name][0]), THERMISTOR_INPUT[name][1]
+            if temp is not None:
+                # A resistive sensor follows the pull-up switch: the count for this temperature on
+                # the table the code uses in the current range (IoCtl12 byte bit set: cold range).
+                return thermistor_raw(self.therm["ThermistorCold" if self.mem[RAM_BASE + self.eq["IoCtl12"]] & bit
+                                                  else "ThermistorHot"], temp)
+        return self.adc_in.get("*", 0x80)
 
     # ----- instructions the shared model lacks (CPU16RM: LDED/STED move E then D as a long word)
     def op_LDED(self, ins, f, nxt):
@@ -411,39 +543,86 @@ class Bench(RawFrameCPU):
         self.ww(a, self.e)
         self.ww(a + 2, self.d)
 
+    # CPU16RM leaves IX and D unspecified after a divide overflow (EDIV, EDIVS) and the shared
+    # model stops there. The real quotient is unknown, so the fixture applies a stated policy
+    # (--div-overflow) and counts every case; a run that depends on it says so in its result.
+    def _div_overflow(self, ins, q, signed):
+        self.div_overflows.append(ins.addr)
+        self.v = 1
+        pol = self.div_policy
+        if pol == "halt":
+            raise Halt("%s quotient overflow at $%05X" % ("EDIVS" if signed else "EDIV", ins.addr))
+        if pol == "saturate":
+            self.ix = (0x7FFF if q > 0 else 0x8000) if signed else 0xFFFF
+        elif pol == "truncate":
+            self.ix = q & 0xFFFF
+        # "keep": IX and D unchanged
+
+    def op_EDIV(self, ins, f, nxt):
+        num = (self.e << 16) | self.d
+        if self.ix == 0:
+            raise Halt("EDIV divide by zero at $%05X" % ins.addr)
+        q, r = divmod(num, self.ix)
+        if q > 0xFFFF:
+            return self._div_overflow(ins, q, False)
+        self.v = 0
+        self.ix, self.d = q, r
+        self.z = int(q == 0)
+        self.c = 0
+
+    def op_EDIVS(self, ins, f, nxt):
+        dividend = (self.e << 16) | self.d
+        dividend -= (1 << 32) if dividend & 0x80000000 else 0
+        divisor = self.ix - (0x10000 if self.ix & 0x8000 else 0)
+        if divisor == 0:
+            raise Halt("EDIVS divide by zero at $%05X" % ins.addr)
+        q, mag = divmod(abs(dividend), abs(divisor))
+        if (dividend < 0) != (divisor < 0):
+            q = -q
+        if not -0x8000 <= q <= 0x7FFF:
+            return self._div_overflow(ins, q, True)
+        self.v = 0
+        self.ix = self.nz(q, 16)
+        self.d = (-mag if dividend < 0 else mag) & 0xFFFF
+        self.c = int(2 * mag >= abs(divisor))
+
     # ----- interrupts and run loop
-    def pending(self):
-        t1, t2 = self.tflg1 & self.mem[R["TMSK1"]], self.tflg2 & self.mem[R["TMSK2"]]
-        if t2 & 0x10:
-            return 0x40                            # PAIF, moved to the top by ICR PAB = $B
-        for bit, vec in ((0x01, 0x41), (0x02, 0x42), (0x04, 0x43), (0x08, 0x44), (0x10, 0x45),
-                         (0x20, 0x46), (0x40, 0x47), (0x80, 0x48)):
-            if t1 & bit:
-                return vec
-        if t2 & 0x80:
-            return 0x49
-        if t2 & 0x20:
-            return 0x4A
+    def pending(self, ip):
+        """Highest-priority interrupt above IP: (vector, level) or None. GPT at its ICR level
+        (3), PIT at its PICR level and vector; GPT is taken first at the same level."""
+        glev = (self.mem[R["ICR"]] >> 0) & 0x07 or 3
+        if glev > ip:
+            t1, t2 = self.tflg1 & self.mem[R["TMSK1"]], self.tflg2 & self.mem[R["TMSK2"]]
+            if t2 & 0x10:
+                return 0x40, glev                  # PAIF, moved to the top by ICR PAB = $B
+            for bit, vec in ((0x01, 0x41), (0x02, 0x42), (0x04, 0x43), (0x08, 0x44), (0x10, 0x45),
+                             (0x20, 0x46), (0x40, 0x47), (0x80, 0x48)):
+                if t1 & bit:
+                    return vec, glev
+            if t2 & 0x80:
+                return 0x49, glev
+            if t2 & 0x20:
+                return 0x4A, glev
+        if self.pit_flag and (self.mem[0xFFA22] & 7) > ip:
+            self.pit_flag = False                  # acknowledged
+            return self.mem[0xFFA23], self.mem[0xFFA22] & 7
         return None
 
     def angle(self, clk=None):
-        return self.start_deg + self.timeline.angle(self.clk if clk is None else clk)
+        return self.start_deg + self.timeline.angle(max(0, (self.clk if clk is None else clk) - self.t0))
 
-    def run(self, end_clk, max_isr_steps=60000):
+    def run(self, end_clk, max_isr_steps=60000, stop_pc=None):
         while self.clk < end_clk:
             pc = (self.pk << 16) | self.pc
-            if pc == SENTINEL and self.cur_isr:
-                v, t0, n = self.cur_isr
-                self.isr_log.append((v, self.clk - t0, n))
-                self.cur_isr = None
-                self.snapshot(t0)
+            if pc == stop_pc:
+                return True
             ip = (self.ccr() >> 5) & 7
-            vec = self.pending() if ip < 3 else None
-            if vec is not None:
-                if pc == SENTINEL:
-                    self.cur_isr = [vec, self.clk, 0]
+            p = self.pending(ip)
+            if p is not None:
+                vec, lev = p
+                self.isr_stack.append([vec, self.clk, 0])
                 handler = (self.mem[vec * 2] << 8) | self.mem[vec * 2 + 1]
-                self.enter_accepted_irq(handler, 3)
+                self.enter_accepted_irq(handler, lev)
                 self.advance(16)
                 if vec in (0x40, 0x41):
                     self.events.append(("isr", self.angle(), vec))
@@ -453,15 +632,53 @@ class Bench(RawFrameCPU):
                 if self.ei < len(self.edges):
                     nxt.append(self.edges[self.ei][0])
                 nxt.append(self.next_oc_clk())
+                if self.pit_next is not None:
+                    nxt.append(self.pit_next)
                 self.advance(max(1, min(nxt) - self.clk))
                 continue
             ins_pc = pc
             self.step(pc)
-            if self.cur_isr:
-                self.cur_isr[2] += 1
-                if self.cur_isr[2] > max_isr_steps:
-                    raise Halt("interrupt $%02X runs past %d instructions (pc $%05X)" % (self.cur_isr[0], max_isr_steps, ins_pc))
+            if self.isr_stack:
+                self.isr_stack[-1][2] += 1
+                if self.isr_stack[-1][2] > max_isr_steps:
+                    raise Halt("interrupt $%02X runs past %d instructions (pc $%05X)" % (self.isr_stack[-1][0], max_isr_steps, ins_pc))
+                if self.ins.mn == "RTI":
+                    v, t0, n = self.isr_stack.pop()
+                    self.isr_log.append((v, self.clk - t0, n))
+                    self.snapshot(t0)
             self.advance(int((2 + 2 * self.ins.size) * self.cost))
+        return False
+
+    def boot(self, max_clk):
+        """Run Reset from the reset vector until MainLoop (the target of Reset's wait for SLOCK),
+        with the engine pattern held back; then start the pattern from the current clock."""
+        reset = (self.mem[2] << 8) | self.mem[3]
+        mainloop = None
+        a = reset
+        for _ in range(20000):
+            ins = decode(self.mem, a)
+            if ins is None:
+                break
+            if ins.mn == "BRSET" and dict(ins.vals).get("gggg") == 0x7A05 and dict(ins.vals).get("mm") == 0x08:
+                mainloop = ins.target()
+                break
+            a += ins.size
+        if mainloop is None:
+            raise Halt("MainLoop not found after Reset")
+        edges, self.edges, self.ei = self.edges, [], 0
+        self.zk, self.sk = self.mem[0] & 15, self.mem[1] >> 4      # word 0: ZK, SK, PK
+        self.sp = (self.mem[4] << 8) | self.mem[5]
+        self.iz = (self.mem[6] << 8) | self.mem[7]
+        self.jump(reset)
+        self.set_ccr(self.ccr() | 0xE0, pk=False)
+        if not self.run(max_clk, stop_pc=mainloop):
+            raise Halt("Reset did not reach MainLoop ($%05X)" % mainloop)
+        self.t0 = self.clk
+        self.edges = [(t + self.t0, p, lv, ang) for t, p, lv, ang in edges]
+        self.events = []
+        self.isr_log = []
+        self.oc_log = []
+        return mainloop
 
     def next_oc_clk(self):
         a = self.tcnt_at(self.clk)
@@ -551,6 +768,74 @@ SCENARIO_EXPECTED = {
     '3000 rpm, crank burst 5 x 20 us high in wide window': (0, 0, True),
     '3000 rpm, cam burst 5 x 100 us in low gap': (1, 0, True),
     'cam dead from start, 800 rpm': (0, 0, False),
+    '250 rpm, crank pulse 10 us between references': (0, 0, True),
+    '250 rpm, crank notch 20 us in wide window': (0, 0, True),
+    '250 rpm, crank pulse 10 us at the 200° cam edge': (0, 2, True),
+}
+
+# The same with --main (Reset, main loop and PIT running); where the ROMs differ, by part number.
+SCENARIO_EXPECTED_MAIN = {
+    'crank 150->3000 rpm over 3 cycles': (0, 0, True),
+    'crank 150->1500 rpm in 1 cycle': (0, 0, True),
+    'decel 6000->800 rpm over 2 cycles': (0, 0, True),
+    'accel 800->5000 rpm in 1 cycle': (0, 0, True),
+    '800 rpm, missing crank wide window before TDC 360': (1, 0, True),
+    '800 rpm, missing crank 2nd reference': (1, 0, True),
+    '800 rpm, missing crank 3rd reference': (1, 0, True),
+    '800 rpm, missing crank 4th reference': (1, 0, True),
+    '800 rpm, missing cam 150° window': (1, 0, True),
+    '800 rpm, missing cam 210° window': (1, 0, True),
+    '800 rpm, crank pulse 10 us between references': (0, 0, True),
+    '800 rpm, crank pulse 10 us at the 200° cam edge': (0, 2, True),
+    '800 rpm, cam pulse 300 us in low gap': (1, 0, True),
+    '800 rpm, crank notch 20 us in wide window': (0, 0, True),
+    '800 rpm, crank pulse 20 us between references': (1, 0, True),
+    '800 rpm, cam notch 20 us in 210° window': (0, 0, True),
+    '800 rpm, cam pulse 20 us in low gap': (0, 0, True),
+    '800 rpm, crank notch 200 us in wide window': (1, 0, True),
+    '800 rpm, crank pulse 200 us between references': (1, 0, True),
+    '800 rpm, cam notch 200 us in 210° window': (1, 0, True),
+    '800 rpm, cam pulse 200 us in low gap': (0, 0, True),
+    '3000 rpm, missing crank wide window before TDC 360': (1, 0, True),
+    '3000 rpm, missing crank 2nd reference': (1, 0, True),
+    '3000 rpm, missing crank 3rd reference': (1, 0, True),
+    '3000 rpm, missing crank 4th reference': (1, 0, True),
+    '3000 rpm, missing cam 150° window': (1, 0, True),
+    '3000 rpm, missing cam 210° window': (1, 0, True),
+    '3000 rpm, crank pulse 10 us between references': (0, 0, True),
+    '3000 rpm, crank pulse 10 us at the 200° cam edge': (0, 2, True),
+    '3000 rpm, cam pulse 300 us in low gap': (1, 0, True),
+    '3000 rpm, crank notch 20 us in wide window': (0, 0, True),
+    '3000 rpm, crank pulse 20 us between references': (1, 0, True),
+    '3000 rpm, cam notch 20 us in 210° window': (0, 0, True),
+    '3000 rpm, cam pulse 20 us in low gap': (0, 0, True),
+    '3000 rpm, crank notch 200 us in wide window': (1, 0, True),
+    '3000 rpm, crank pulse 200 us between references': (1, 0, True),
+    '3000 rpm, cam notch 200 us in 210° window': (1, 0, True),
+    '3000 rpm, cam pulse 200 us in low gap': (0, 0, True),
+    '800 rpm, edge jitter +-5 us on both signals': (0, 0, True),
+    '800 rpm, edge jitter +-20 us on both signals': (0, 0, True),
+    '800 rpm, edge jitter +-50 us on both signals': (0, 0, True),
+    '3000 rpm, edge jitter +-5 us on both signals': (0, 0, True),
+    '3000 rpm, edge jitter +-20 us on both signals': (0, 0, True),
+    '3000 rpm, edge jitter +-50 us on both signals': (0, 0, True),
+    '6000 rpm, edge jitter +-5 us on both signals': (0, 0, True),
+    '6000 rpm, edge jitter +-20 us on both signals': (0, 0, True),
+    '6000 rpm, edge jitter +-50 us on both signals': (0, 0, True),
+    '800 rpm, crank 2nd reference missing every cycle': (5, 0, True),
+    '800 rpm, cam dead from cycle 3': (1, 0, False),
+    '800 rpm, crank burst 5 x 10 us low, 100 us apart': (0, 0, True),
+    '800 rpm, crank burst 5 x 20 us high in wide window': (0, 0, True),
+    '800 rpm, cam burst 5 x 100 us in low gap': (1, 0, True),
+    '3000 rpm, crank 2nd reference missing every cycle': (5, 0, True),
+    '3000 rpm, cam dead from cycle 3': (1, 0, False),
+    '3000 rpm, crank burst 5 x 10 us low, 100 us apart': (0, 0, True),
+    '3000 rpm, crank burst 5 x 20 us high in wide window': {'04887050': (1, 0, True), '05293013AC': (0, 0, True)},
+    '3000 rpm, cam burst 5 x 100 us in low gap': (1, 0, True),
+    'cam dead from start, 800 rpm': (0, 0, False),
+    '250 rpm, crank pulse 10 us between references': (1, 0, True),
+    '250 rpm, crank notch 20 us in wide window': (1, 0, True),
+    '250 rpm, crank pulse 10 us at the 200° cam edge': (1, 1, True),
 }
 
 
@@ -603,6 +888,12 @@ def scenarios():
         sc.append(dict(name="%d rpm, cam burst 5 x 100 us in low gap" % rpm, rpm=[(0, rpm), (1, rpm)],
                        faults=[("glitch", "cam", C + 300 + k * 200e-6 * rpm * 6, 100) for k in range(5)]))
     sc.append(dict(name="cam dead from start, 800 rpm", rpm=[(0, 800), (1, 800)], faults=[("dead", "cam", -1e9)]))
+    # cranking speed, where the IC1 noise filter is off once RefPeriod's high byte is non-zero
+    # (needs --main: without the main loop RefPeriod stays too small and the filter stays on)
+    for us, what, a in ((10, "pulse 10 us between references", 215), (20, "notch 20 us in wide window", 260),
+                        (10, "pulse 10 us at the 200° cam edge", 200)):
+        sc.append(dict(name="250 rpm, crank %s" % what, rpm=[(0, 250), (1, 250)],
+                       faults=[("glitch", "crank", C + a, us)]))
     for d in sc:
         d.setdefault("faults", [])
     return sc
@@ -616,6 +907,8 @@ def next_tdc(a):
 def one_run(args):
     image_path, pn, prof, inv_crank, inv_cam, shift, rpm, start, cycles, adc, fsys, cost, trace = args[:13]
     scen = args[13] if len(args) > 13 else None
+    main = args[14] if len(args) > 14 else False
+    div_policy = args[15] if len(args) > 15 else "keep"
     image = open(image_path, "rb").read()
     eq = labels(pn)
     points = scen["rpm"] if scen else [(0, rpm), (cycles * 720, rpm)]
@@ -623,11 +916,15 @@ def one_run(args):
     tl = Timeline(points, fsys)
     init, edges = edges_from_profile(prof, inv_crank, inv_cam, shift, tl, start, cycles, faults)
     cpu = Bench(image, eq, init, edges, tl, start, adc, fsys, cost)
+    cpu.div_policy = div_policy
     res = dict(inv_crank=inv_crank, inv_cam=inv_cam, shift=shift, rpm=rpm, start=start)
     if scen:
         res["scenario"] = scen["name"]
     try:
-        cpu.run(int(tl.clk(cycles * 720)))
+        if main:
+            cpu.boot(int(0.5 * fsys))
+            res["boot_ms"] = round(cpu.t0 / fsys * 1e3, 2)
+        cpu.run(cpu.t0 + int(tl.clk(cycles * 720)))
     except (Halt, NotImplementedError, KeyError, IndexError) as e:
         res["error"] = "%s: %s" % (type(e).__name__, e)
         return res
@@ -672,8 +969,9 @@ def one_run(args):
                            for v in sorted({x[0] for x in cpu.isr_log})},
                isr_max_ins={("$%02X" % v): max(n for vv, d, n in cpu.isr_log if vv == v)
                             for v in sorted({x[0] for x in cpu.isr_log})},
-               final_flags=cpu.mem[RAM_BASE + eq["CrankSyncFlags"]])
-    lc = int(tl.clk((cycles - 1) * 720))
+               final_flags=cpu.mem[RAM_BASE + eq["CrankSyncFlags"]],
+               div_overflows={("$%05X" % a): cpu.div_overflows.count(a) for a in sorted(set(cpu.div_overflows))})
+    lc = cpu.t0 + int(tl.clk((cycles - 1) * 720))
     res["oc_edges"] = [(pin, v, round((cpu.angle(t) - start) % 720, 1)) for t, pin, v, src in cpu.oc_log if t >= lc]
     if trace:
         res["trace"] = list(cpu.events)
@@ -701,26 +999,35 @@ def main():
     ap.add_argument("--rpm", default="150,300,800,3000,6000")
     ap.add_argument("--starts", default="0,250,500")
     ap.add_argument("--cycles", type=int, default=6)
-    ap.add_argument("--adc", type=lambda s: int(s, 0), default=0x200, help="10-bit value of every ADC channel")
+    ap.add_argument("--inputs", default="",
+                    help="sensor inputs as NAME=value (8-bit raw ADC, 0-255 for 0-5 V), comma separated; "
+                         "names from ADC_DEFAULT, '*' for any other input")
     ap.add_argument("--fsys", type=float, default=16.777216e6)
     ap.add_argument("--cost", type=float, default=1.0, help="scale of the instruction time model (timing sensitivity)")
     ap.add_argument("--one", help="INV_CRANK,INV_CAM,SHIFT for a single combination")
+    ap.add_argument("--div-overflow", default="keep", choices=("keep", "saturate", "truncate", "halt"),
+                    help="what EDIV/EDIVS leave on quotient overflow, which CPU16RM leaves unspecified "
+                         "(keep: IX and D unchanged); every case is counted in the result")
+    ap.add_argument("--main", action="store_true",
+                    help="boot through Reset and run the stock main loop and PIT between interrupts (slow)")
     ap.add_argument("--scenarios", action="store_true",
                     help="speed changes, missing edges and glitches with the locking polarity (or --one)")
     ap.add_argument("--trace", action="store_true")
+    ap.add_argument("--only", help="run only the scenarios whose name contains this text")
     ap.add_argument("--json", help="write all results to this file")
     ap.add_argument("--check", action="store_true",
                     help="exit 1 unless the verdicts match the recorded result for the vendored profile")
     ap.add_argument("-j", type=int, default=os.cpu_count())
     a = ap.parse_args()
     pn = a.pn or os.path.splitext(os.path.basename(a.image))[0]
+    a.adc = {k: int(v, 0) for k, v in (x.split("=") for x in a.inputs.split(",") if x)}
     raw = open(a.profile, "rb").read()
     prof = json.loads(raw)
     print("image %s, profile %s (sha256 %s), status %s" % (pn, prof["id"], hashlib.sha256(raw).hexdigest()[:16], prof.get("status")))
     if a.scenarios:
         c, m, sh = (int(x) for x in (a.one or "1,1,0").split(","))
-        jobs = [(a.image, pn, prof, c, m, sh, sc["rpm"][-1][1], 0, 6, a.adc, a.fsys, a.cost, False, sc)
-                for sc in scenarios()]
+        jobs = [(a.image, pn, prof, c, m, sh, sc["rpm"][-1][1], 0, 6, a.adc, a.fsys, a.cost, False, sc, a.main, a.div_overflow)
+                for sc in scenarios() if not a.only or a.only in sc["name"]]
         with Pool(a.j) as p:
             res = p.map(one_run, jobs)
         print("%-50s %-5s %-20s %-10s %-6s %s" % ("scenario", "drops", "drop at (deg)", "resync°", "camerr", "wrong index at (deg) / last cycle"))
@@ -737,14 +1044,17 @@ def main():
             with open(a.json, "w") as f:
                 json.dump(res, f, indent=1)
         if a.check:
-            bad = [r for r in res if "error" in r or SCENARIO_EXPECTED.get(r["scenario"]) !=
+            def want(name):
+                w = (SCENARIO_EXPECTED_MAIN if a.main else SCENARIO_EXPECTED).get(name)
+                return w.get(pn) if isinstance(w, dict) else w
+            bad = [r for r in res if "error" in r or want(r["scenario"]) !=
                    (r["drops"], len(r["wrong_index"]), r["last_cycle_ok"])]
             print("check: %d of %d scenarios differ from the recorded result" % (len(bad), len(res)))
             return 1 if bad else 0
         return 0
     combos = [tuple(int(x) for x in a.one.split(","))] if a.one else \
         [(c, m, s) for c in (0, 1) for m in (0, 1) for s in (0, 360)]
-    jobs = [(a.image, pn, prof, c, m, s, int(r), int(st), a.cycles, a.adc, a.fsys, a.cost, a.trace)
+    jobs = [(a.image, pn, prof, c, m, s, int(r), int(st), a.cycles, a.adc, a.fsys, a.cost, a.trace, None, a.main, a.div_overflow)
             for (c, m, s) in combos for r in a.rpm.split(",") for st in a.starts.split(",")]
     with Pool(a.j) as p:
         res = p.map(one_run, jobs)
