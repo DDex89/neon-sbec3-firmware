@@ -58,3 +58,10 @@ Queues service reminder mileage. P1697 records an unusable EEPROM ring.
 ## 1C92E CheckedSparkTrim
 A spark trim byte kept with its complement ($62/$63): used only when the two agree, limited to
 plus or minus 12.
+
+## 0E516 PeriodChangeTrack
+As in 05293190AC: extends a 16-bit TCNT period past one wrap; $00,X counts TCNT half-wraps
+(31.25 ms) since the last edge, $01,X keeps the period high byte as count / 2. The crank record is
+X = $8362 (RefHalfWraps, RefPeriod, CrankAC0); with any of Options031D bits 7, 2-0 set it takes
+the last edge time from $06,X instead of $04,X. Called by CalcEngineRpm every main-loop pass, by
+Isr_GPT_IC1 and RefPeriodUpdate; RunModeSwitch compares RefHalfWraps with RunModeCount*.

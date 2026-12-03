@@ -181,3 +181,10 @@ back. The address comes from one of two word lists in bank 0: $0E17A (normal log
 the check against $0E37A / $0E578 bounds the list). The lists fill $0E17C-$0E577 right after the
 development-port code; they are data for scan tools and stay in use when the development port is
 off.
+
+## 0A15E PeriodChangeTrack
+As in 05293190AC: extends a 16-bit TCNT period past one wrap; $00,X counts TCNT half-wraps
+(31.25 ms) since the last edge, $01,X keeps the period high byte as count / 2. The crank record is
+X = $8584 (RefHalfWraps, RefPeriod); unless Options0324 bit 7 is set it takes the last edge time
+from $06,X instead of $04,X. Called by CalcEngineRpm every main-loop pass, by Isr_GPT_IC1 and
+RefPeriodUpdate; RunModeSwitch compares RefHalfWraps with RunModeCount*.

@@ -49,7 +49,7 @@ the O2 sensors out of closed loop (`O2ActiveFlags`); air temperature reports P01
   (TCTL2 = $29 or $A9). Input capture 2 latches the falling edge into TIC2 without an interrupt
   (`Isr_GPT_IC2` is an unexpected-interrupt stub). Below `EngineRpm` $5DC0, while the high byte
   of `RefPeriod` is zero (fewer than 65536 timer counts per 180°, above roughly 480 rpm; the byte
-  is `RunModeCounter` / 2, TCNT half-wraps counted by `PeriodChangeTrack`), IC1 rejects an edge less than $10 timer counts after TIC2, or one whose
+  is `RefHalfWraps` / 2, TCNT half-wraps counted by `PeriodChangeTrack`), IC1 rejects an edge less than $10 timer counts after TIC2, or one whose
   pin does not stay high for $30 counts (noise filter).
 - Cam: the pulse accumulator input in gated mode. PACTL = $75 counts while the pin is low and
   raises PAIF on the rising edge at the pin; the interrupt goes through vector $40, because
@@ -125,7 +125,7 @@ Speed changes and single faults (`--scenarios`, locking polarity, one fault in t
   drop. Each pulse alone is under the PAOVF gate, but PACNT keeps counting across them until the
   next accepted edge clears it.
 
-Without the main loop and PIT, `RunModeCounter` (advanced by `CalcEngineRpm`) stays low, so
+Without the main loop and PIT, `RefHalfWraps` (advanced by `CalcEngineRpm`) stays low, so
 below roughly 480 rpm `RefPeriod` is too small and the IC1 filter stays on. `--main` removes that
 gap: the image boots through Reset (about 21 ms of model time) and then runs `MainLoop` (a pass
 takes about 12 ms) with the PIT every 0.85 ms, the rate and level Reset programs. The sensors are

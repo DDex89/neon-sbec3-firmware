@@ -856,7 +856,7 @@
  "057E": "VssAB6",
  "0580": "MonSteadyAB8",
  "0582": "MonSteadyRate",
- "0584": "RunModeCounter",
+ "0584": "RefHalfWraps",
  "0585": "RefPeriod",
  "0586": "RefPeriodLow",
  "0588": "CrankAC0",

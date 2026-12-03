@@ -1582,7 +1582,7 @@ VssAB5           equ $057D        ; $F857D
 VssAB6           equ $057E        ; $F857E
 MonSteadyAB8     equ $0580        ; $F8580
 MonSteadyRate    equ $0582        ; $F8582
-RunModeCounter   equ $0584        ; $F8584
+RefHalfWraps     equ $0584        ; $F8584
 RefPeriod        equ $0585        ; $F8585
 RefPeriodLow     equ $0586        ; $F8586
 CrankAC0         equ $0588        ; $F8588

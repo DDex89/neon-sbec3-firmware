@@ -1317,7 +1317,7 @@
  "0AB6": "VssAB6",
  "0AB8": "MonSteadyAB8",
  "0ABA": "MonSteadyRate",
- "0ABC": "RunModeCounter",
+ "0ABC": "RefHalfWraps",
  "0ABD": "RefPeriod",
  "0ABE": "RefPeriodLow",
  "0AC0": "CrankAC0",

@@ -2375,7 +2375,7 @@ VssAB5           equ $0AB9        ; $F8AB9
 VssAB6           equ $0ABA        ; $F8ABA
 MonSteadyAB8     equ $0ABC        ; $F8ABC
 MonSteadyRate    equ $0ABE        ; $F8ABE
-RunModeCounter   equ $0AC0        ; $F8AC0
+RefHalfWraps     equ $0AC0        ; $F8AC0
 RefPeriod        equ $0AC1        ; $F8AC1
 RefPeriodLow     equ $0AC2        ; $F8AC2
 CrankAC0         equ $0AC4        ; $F8AC4

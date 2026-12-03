@@ -153,3 +153,17 @@ MainLoopCounter bit 7. TccMapRef takes MAP at the rate set by TccMapRefMask.
 A/C clutch spark correction (the real A/C). Runs only with the drivetrain coupled: a manual, a
 transmission module with BusFlags9CE bit 7 set (lock-up on the bus, probably), or the PCM lock-up
 applied (ControlFlags943 bit 7 clear).
+
+## 0C1A8 PeriodChangeTrack
+Extends a 16-bit TCNT period past one timer wrap. X points to a period record: $00,X counts TCNT
+half-wraps (32768 counts, 31.25 ms) since the last edge, $01,X keeps the high byte of the period,
+$04,X holds the TCNT of the last edge; D = TCNT now. It subtracts the last edge time and, when the
+parity of the count disagrees with bit 15 of the difference, adds one to the count (saturating at
+255); then raises $01,X to count / 2 if that is larger. A caller must come at least once per
+half-wrap to keep the count right. The crank record is X = $8ABC: RefHalfWraps, RefPeriod (high
+byte), CrankAC0; CalcEngineRpm calls it every main-loop pass, Isr_GPT_IC1 derives the period
+high byte from RefHalfWraps on each reference (CrankPeriodDelta) and clears it, and Reset sets it
+to $FF (engine stopped).
+RunModeSwitch compares RefHalfWraps with RunModeCount*, so those are times without a reference
+in steps of 31.25 ms. Other records serve the vehicle speed and cam inputs. Unless Options032B
+bit 7 is set, PeriodChangeTrack2 repeats the update on CrankPeriodWork for the crank record.

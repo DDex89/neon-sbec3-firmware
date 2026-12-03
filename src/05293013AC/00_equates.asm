@@ -796,7 +796,7 @@ VssPulseIndex    equ $0376        ; $F8376
 VssBusValue      equ $0377        ; $F8377
 VssAB4           equ $0378        ; $F8378
 VssAB5           equ $0379        ; $F8379
-RunModeCounter   equ $037C        ; $F837C
+RefHalfWraps     equ $037C        ; $F837C
 RefPeriod        equ $037D        ; $F837D
 RefPeriodLow     equ $037E        ; $F837E
 CrankAC0         equ $0380        ; $F8380

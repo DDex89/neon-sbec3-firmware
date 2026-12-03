@@ -13246,7 +13246,7 @@ L0A240:
         JSR     AdcStartF0
         LDX     #$8AC0
         JSR     CrankPeriodDelta
-        CLR     >RunModeCounter,Z
+        CLR     >RefHalfWraps,Z
         BRCLR   >CrankSyncFlags,Z,#$20,L0A27C            ; bit 5: cam pin (PACTL PAIS) low at the cam edge (Isr_GPT_PAI; with it high the cylinder index is taken from PORTGP bit 0): the cam level Isr_GPT_IC1 expects at the next references, flipped at the 4th reference of each group
         LDAB    >CrankADD,Z
         STAA    >CrankADD,Z
@@ -14038,11 +14038,11 @@ RunModeTimeWarm:
 RunModeTimeCold:
         dc.b    $00,$76                                  ; As RunModeTimeWarm with colder coolant
 RunModeCountRunning:
-        dc.b    $10                                      ; Run-mode switch: count needed once the engine has run (ControlFlagsC33 bit 5) and the battery is at or above 11.0 V
+        dc.b    $10                                      ; As RunModeCount (RefHalfWraps, 31.25 ms each) once the engine has run (ControlFlagsC33 bit 5) and the battery is at or above 11.0 V
 RunModeCount:
-        dc.b    $18                                      ; Run-mode switch: count RunModeCounter needed (battery at or above 11.0 V, or warm)
+        dc.b    $18                                      ; Run-mode switch: RefHalfWraps (TCNT half-wraps of 31.25 ms since the last reference, see PeriodChangeTrack) at or above which RunModeSwitch may set ControlFlags943 bits 3-4, with the battery at or above 11.0 V or warm
 RunModeCountColdLowVolts:
-        dc.b    $45                                      ; Run-mode switch: count needed cold with the battery below 11.0 V
+        dc.b    $45                                      ; As RunModeCount (RefHalfWraps, 31.25 ms each) cold with the battery below 11.0 V
 
 ;---------------------------------------------------------------------------------------------------
 ; EventTimingLimit ($ABBD): 2D table, 2 points, unsigned
@@ -14093,9 +14093,9 @@ L0ABFC:
         TED
         LDY     #$8DA3
         STAA    $00,Y
-        LDAA    >RunModeCounter,Z
+        LDAA    >RefHalfWraps,Z
         LSRD
-        LDAA    >RunModeCounter,Z
+        LDAA    >RefHalfWraps,Z
         EORB    $00,Y
         BPL     L0AC1C
         INCA
@@ -14762,6 +14762,19 @@ L0C19E:
 ;---------------------------------------------------------------------------------------------------
 ; PeriodChangeTrack ($0C1A8)
 ; Called from: Isr_GPT_IC3, Isr_GPT_IC4OC5, UnusedPeriodTrack, CamSignalCheck, CalcVehicleSpeed, CalcEngineRpm (8 calls)
+;
+; Extends a 16-bit TCNT period past one timer wrap. X points to a period record: $00,X counts TCNT
+; half-wraps (32768 counts, 31.25 ms) since the last edge, $01,X keeps the high byte of the period,
+; $04,X holds the TCNT of the last edge; D = TCNT now. It subtracts the last edge time and, when the
+; parity of the count disagrees with bit 15 of the difference, adds one to the count (saturating at
+; 255); then raises $01,X to count / 2 if that is larger. A caller must come at least once per
+; half-wrap to keep the count right. The crank record is X = $8ABC: RefHalfWraps, RefPeriod (high
+; byte), CrankAC0; CalcEngineRpm calls it every main-loop pass, Isr_GPT_IC1 derives the period
+; high byte from RefHalfWraps on each reference (CrankPeriodDelta) and clears it, and Reset sets it
+; to $FF (engine stopped).
+; RunModeSwitch compares RefHalfWraps with RunModeCount*, so those are times without a reference
+; in steps of 31.25 ms. Other records serve the vehicle speed and cam inputs. Unless Options032B
+; bit 7 is set, PeriodChangeTrack2 repeats the update on CrankPeriodWork for the crank record.
 ;---------------------------------------------------------------------------------------------------
 PeriodChangeTrack:
         PSHM    E,K
@@ -15493,9 +15506,9 @@ L0C738:
         TED
         LDY     #$8DA3
         STAA    $00,Y
-        LDAA    >RunModeCounter,Z
+        LDAA    >RefHalfWraps,Z
         LSRD
-        LDAA    >RunModeCounter,Z
+        LDAA    >RefHalfWraps,Z
         EORB    $00,Y
         BPL     L0C758
         INCA
@@ -17021,7 +17034,7 @@ L0D6F2:
         STAB    >IdleEnrichment813,Z
         LDD     #$FFFF
         STD     >RefPeriodLow,Z
-        STD     >RunModeCounter,Z
+        STD     >RefHalfWraps,Z
         STD     >CrankPeriodWork,Z
         STD     >VssCountAC,Z
         STD     >VssTimeAE,Z

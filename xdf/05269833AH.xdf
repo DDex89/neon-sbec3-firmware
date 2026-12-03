@@ -32498,7 +32498,7 @@
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x844" flags="0x0">
   <title>RunModeCountRunning</title>
-  <description>Run-mode switch: count needed once the engine has run (ControlFlagsC33 bit 5) and the battery is at or above 11.0 V $ACB2</description>
+  <description>As RunModeCount (RefHalfWraps, 31.25 ms each) once the engine has run (ControlFlagsC33 bit 5) and the battery is at or above 11.0 V $ACB2</description>
   <CATEGORYMEM index="0" category="6" />
   <EMBEDDEDDATA mmedaddress="0xACB2" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
@@ -32510,7 +32510,7 @@
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x845" flags="0x0">
   <title>RunModeCount</title>
-  <description>Run-mode switch: count RunModeCounter needed (battery at or above 11.0 V, or warm) $ACB3</description>
+  <description>Run-mode switch: RefHalfWraps (TCNT half-wraps of 31.25 ms since the last reference, see PeriodChangeTrack) at or above which RunModeSwitch may set ControlFlags943 bits 3-4, with the battery at or above 11.0 V or warm $ACB3</description>
   <CATEGORYMEM index="0" category="6" />
   <EMBEDDEDDATA mmedaddress="0xACB3" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
@@ -32522,7 +32522,7 @@
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x846" flags="0x0">
   <title>RunModeCountColdLowVolts</title>
-  <description>Run-mode switch: count needed cold with the battery below 11.0 V $ACB4</description>
+  <description>As RunModeCount (RefHalfWraps, 31.25 ms each) cold with the battery below 11.0 V $ACB4</description>
   <CATEGORYMEM index="0" category="6" />
   <EMBEDDEDDATA mmedaddress="0xACB4" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />

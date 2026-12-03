@@ -6120,19 +6120,19 @@
   },
   "51DA": {
    "name": "RunModeCountRunning",
-   "desc": "Run-mode switch: count needed once the engine has run (ControlFlagsC33 bit 5) and the battery is at or above 11.0 V",
+   "desc": "As RunModeCount (RefHalfWraps, 31.25 ms each) once the engine has run (ControlFlagsC33 bit 5) and the battery is at or above 11.0 V",
    "category": "Startup",
    "size": 1
   },
   "51DB": {
    "name": "RunModeCount",
-   "desc": "Run-mode switch: count RunModeCounter needed (battery at or above 11.0 V, or warm)",
+   "desc": "Run-mode switch: RefHalfWraps (TCNT half-wraps of 31.25 ms since the last reference, see PeriodChangeTrack) at or above which RunModeSwitch may set ControlFlags943 bits 3-4, with the battery at or above 11.0 V or warm",
    "category": "Startup",
    "size": 1
   },
   "51DC": {
    "name": "RunModeCountColdLowVolts",
-   "desc": "Run-mode switch: count needed cold with the battery below 11.0 V",
+   "desc": "As RunModeCount (RefHalfWraps, 31.25 ms each) cold with the battery below 11.0 V",
    "category": "Startup",
    "size": 1
   },

@@ -11357,7 +11357,7 @@ L07032:
         STAB    >IdleEnrichment813,Z
         LDD     #$FFFF
         STD     >RefPeriodLow,Z
-        STD     >RunModeCounter,Z
+        STD     >RefHalfWraps,Z
         STD     >VssCountAC,Z
         STD     >VssTimeAE,Z
         STD     >VssPulseIndex,Z
@@ -16161,6 +16161,12 @@ L0A154:
 ;---------------------------------------------------------------------------------------------------
 ; PeriodChangeTrack ($0A15E)
 ; Called from: RefPeriodUpdate, Isr_GPT_IC3, Isr_GPT_IC4OC5, Isr_GPT_IC1, CalcVehicleSpeed, CalcEngineRpm, CamSignalCheck (9 calls)
+;
+; As in 05293190AC: extends a 16-bit TCNT period past one wrap; $00,X counts TCNT half-wraps
+; (31.25 ms) since the last edge, $01,X keeps the period high byte as count / 2. The crank record is
+; X = $8584 (RefHalfWraps, RefPeriod); unless Options0324 bit 7 is set it takes the last edge time
+; from $06,X instead of $04,X. Called by CalcEngineRpm every main-loop pass, by Isr_GPT_IC1 and
+; RefPeriodUpdate; RunModeSwitch compares RefHalfWraps with RunModeCount*.
 ;---------------------------------------------------------------------------------------------------
 PeriodChangeTrack:
         PSHM    X,Y
@@ -16698,14 +16704,14 @@ RefPeriodUpdate:
         LDX     #$8584
         LDY     #$81F0
         JSR     PeriodChangeTrack
-        LDAA    >RunModeCounter,Z
+        LDAA    >RefHalfWraps,Z
         LSRA
         STAA    >RefPeriod,Z
         LDD     >TIC1,Z
         TDE
         SUBD    >CrankAC0,Z
         STD     >RefPeriodLow,Z
-        CLR     >RunModeCounter,Z
+        CLR     >RefHalfWraps,Z
 L0A58C:
         STE     >CrankAC0,Z
         BSET    <SparkFlags,Z,#$40                       ; bit 6: reference event handled, rpm update due (Isr_GPT_IC1 -> CalcEngineRpm)
@@ -24431,7 +24437,7 @@ L0F66A:
         LDX     #$8584
         LDY     #$81F0
         JSR     PeriodChangeTrack
-        LDAA    >RunModeCounter,Z
+        LDAA    >RefHalfWraps,Z
         LSRA
         STAA    >RefPeriod,Z
         LDD     >TIC1,Z
@@ -24439,7 +24445,7 @@ L0F66A:
         SUBD    >CrankPeriodPrev,Z
         STD     >RefPeriodLow,Z
         STE     >CrankPeriodPrev,Z
-        CLR     >RunModeCounter,Z
+        CLR     >RefHalfWraps,Z
         BSET    <SparkFlags,Z,#$40                       ; bit 6: reference event handled, rpm update due (Isr_GPT_IC1 -> CalcEngineRpm)
         TZX
         BRCLR   >CrankSyncFlags,Z,#$40,L0F89E            ; bit 6: at least one reference event since the engine started turning (Isr_GPT_IC1)
@@ -25008,10 +25014,10 @@ RunModeTimeWarm:
         dc.b    $00,$3A                                  ; Run-mode switch (RunModeSwitch): time after start (Count3s, word) with coolant at or above 15 °C before ControlFlags943 bits 3-4 are set
         dc.b    $00,$76
 RunModeCountRunning:
-        dc.b    $10                                      ; Run-mode switch: count needed once the engine has run (ControlFlagsC33 bit 5) and the battery is at or above 11.0 V
+        dc.b    $10                                      ; As RunModeCount (RefHalfWraps, 31.25 ms each) once the engine has run (ControlFlagsC33 bit 5) and the battery is at or above 11.0 V
         dc.b    $18
 RunModeCountColdLowVolts:
-        dc.b    $45                                      ; Run-mode switch: count needed cold with the battery below 11.0 V
+        dc.b    $45                                      ; As RunModeCount (RefHalfWraps, 31.25 ms each) cold with the battery below 11.0 V
 
 ;---------------------------------------------------------------------------------------------------
 ; EventTimingLimit ($FD53): 2D table, 2 points, unsigned

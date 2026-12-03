@@ -116,7 +116,7 @@ L1012C:
         BCS     L10132
         LDAB    >RunModeCountRunning
 L10132:
-        CMPB    >RunModeCounter,Z
+        CMPB    >RefHalfWraps,Z
         BHI     L10144
         CPE     >Count3s,Z
         BHI     L10144

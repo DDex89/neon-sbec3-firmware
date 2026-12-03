@@ -23999,7 +23999,7 @@
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x5FD" flags="0x0">
   <title>RunModeCountRunning</title>
-  <description>Run-mode switch: count needed once the engine has run (ControlFlagsC33 bit 5) and the battery is at or above 11.0 V $FD50</description>
+  <description>As RunModeCount (RefHalfWraps, 31.25 ms each) once the engine has run (ControlFlagsC33 bit 5) and the battery is at or above 11.0 V $FD50</description>
   <CATEGORYMEM index="0" category="6" />
   <EMBEDDEDDATA mmedaddress="0xFD50" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
@@ -24011,7 +24011,7 @@
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x5FE" flags="0x0">
   <title>RunModeCountColdLowVolts</title>
-  <description>Run-mode switch: count needed cold with the battery below 11.0 V $FD52</description>
+  <description>As RunModeCount (RefHalfWraps, 31.25 ms each) cold with the battery below 11.0 V $FD52</description>
   <CATEGORYMEM index="0" category="6" />
   <EMBEDDEDDATA mmedaddress="0xFD52" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />

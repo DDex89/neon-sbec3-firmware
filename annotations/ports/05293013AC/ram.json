@@ -410,7 +410,7 @@
  "0377": "VssBusValue",
  "0378": "VssAB4",
  "0379": "VssAB5",
- "037C": "RunModeCounter",
+ "037C": "RefHalfWraps",
  "037D": "RefPeriod",
  "037E": "RefPeriodLow",
  "0380": "CrankAC0",

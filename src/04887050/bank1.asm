@@ -7761,7 +7761,7 @@ L15320:
         BCS     L15326
         LDAB    >RunModeCountRunning
 L15326:
-        CMPB    >RunModeCounter,Z
+        CMPB    >RefHalfWraps,Z
         BHI     L15338
         CPE     >Count3s,Z
         BHI     L15338

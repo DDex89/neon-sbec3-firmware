@@ -9913,7 +9913,7 @@ L39144:
         BCS     L3914A
         LDAB    >RunModeCountRunning
 L3914A:
-        CMPB    >RunModeCounter,Z
+        CMPB    >RefHalfWraps,Z
         BHI     L3915C
         CPE     >Count3s,Z
         BHI     L3915C

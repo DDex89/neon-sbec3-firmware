@@ -3642,7 +3642,7 @@ L12612:
         BCS     L12618
         LDAB    >RunModeCountRunning
 L12618:
-        CMPB    >RunModeCounter,Z
+        CMPB    >RefHalfWraps,Z
         BHI     L1262A
         CPE     >Count3s,Z
         BHI     L1262A
