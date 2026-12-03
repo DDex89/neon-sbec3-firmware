@@ -195,3 +195,11 @@ active low: set = off; formerly named RunModeSwitch). Both are set (relays off) 
 has reached AsdOffRefCount* and the main-loop pass count Count3s:MainLoopCounter has reached the
 AsdOffTime value for the coolant; otherwise cleared. The pass count restarts at reset, at the first
 cam/crank sync and at the engine start, so this is the key-on prime and the stall shut-off.
+
+## 09134 FinishFuelPulse
+Finishes the injector pulse: scales FuelPulse by the per-injector factor (FinishFuel78C/796), then
+the deceleration and MAP acceleration terms. With Options0331 bit 4 set (development port, clear in
+05007038 and 05293148AA) it first pushes X, Y and K, waits for the device at $24006 and multiplies by
+a per-injector word from the device table at $2263E; when that word is zero, LBEQ L091C2 leaves
+without PULM K,Y,X, so the routine returns with six bytes still on the stack. The stock calibration
+never takes this path; an image with the development port enabled would.
