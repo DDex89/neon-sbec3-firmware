@@ -379,10 +379,11 @@ class Bench(RawFrameCPU):
 
     def oc_action(self, ch, t):
         if ch == 1:
+            # GPT RM: OC1M/OC1D bit 3 = OC1, 4 = OC2, 5 = OC3, 6 = OC4, 7 = IC4/OC5
             m, d = self.mem[R["OC1M"]], self.mem[R["OC1D"]]
-            for i in range(5):
-                if m & (0x80 >> i):
-                    self.set_oc_pin(i + 1, (d >> (7 - i)) & 1, t, 1)
+            for n in range(1, 6):
+                if m & (1 << (n + 2)):
+                    self.set_oc_pin(n, (d >> (n + 2)) & 1, t, 1)
             return
         sh = {2: 0, 3: 2, 4: 4, 5: 6}[ch]
         act = (self.mem[R["TCTL1"]] >> sh) & 3
@@ -508,10 +509,10 @@ class Bench(RawFrameCPU):
             return
         if a == ADC + 0x0D:                         # ADCTL1 low: a conversion sequence starts
             self.adc_sel = self.mem[0xFFA41] & 7  # external multiplexer select, port C bits 0-2
-        if a == R["CFORC"]:
-            for i in range(5):
-                if v & (0x80 >> i):
-                    self.oc_action(i + 1, self.clk)
+        if a == R["CFORC"]:                        # GPT RM: FOC1 bit 3 ... FOC4 bit 6, FOC5 bit 7
+            for n in range(1, 6):
+                if v & (1 << (n + 2)):
+                    self.oc_action(n, self.clk)
             return
         self.mem[a] = v
 

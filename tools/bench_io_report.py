@@ -215,9 +215,11 @@ unless noted:
   reference: one drop. On 05293013AC the PIT fell elsewhere and all five were rejected. Glitch
   rejection therefore depends on interrupt latency.
 - The coil outputs now carry the computed advance: OC3/OC4 fall about 11° before TDC at
-  800 rpm, 36° at 3000 rpm and 33° at 6000 rpm with these inputs. At 150-300 rpm OC3 fires at
-  the 4th reference (9° before TDC), as the cranking code forces it, but OC4 fires late or
-  skips events. That is not understood yet; no conclusion about cranking spark is drawn from it.
+  800 rpm, 36° at 3000 rpm and 33° at 6000 rpm with these inputs. At 150-300 rpm the cranking
+  code forces both coils through TCTL1 and CFORC: high at the 2nd reference (49° before TDC),
+  low at the 4th (9° before TDC), OC4 for TDC 180/540 and OC3 for TDC 360/720. (An earlier model
+  version had the CFORC and OC1M/OC1D bit order reversed and showed OC4 firing late at
+  cranking; GPT RM: FOC1/OC1 at bit 3 up to FOC5/OC5 at bit 7.)
 - An EDIV/EDIVS quotient overflow occurs in `IdleRpmLoop` ($0A414; 05293013AC $0A514) after
   the misfire segment values are cleared, and at $1D674 at 150 rpm. CPU16RM leaves the result
   unspecified; the model keeps IX and D (`--div-overflow`). With saturate or truncate instead,
@@ -397,10 +399,11 @@ $0335, $033F на 05293013AC).
   У 05293013AC PIT пришёлся на другое место, и все пять отброшены. Отбраковка помех, значит,
   зависит от задержки прерываний.
 - Выходы катушек теперь идут с вычисленным опережением: OC3/OC4 падают примерно за 11° до ВМТ на
-  800 об/мин, за 36° на 3000 и за 33° на 6000 при этих входах. На 150-300 об/мин OC3 срабатывает на
-  4-м опорном импульсе (9° до ВМТ), как его принудительно включает код прокрутки, а OC4 срабатывает
-  поздно или пропускает события. Это пока не понято; выводов о зажигании при прокрутке отсюда не
-  делается.
+  800 об/мин, за 36° на 3000 и за 33° на 6000 при этих входах. На 150-300 об/мин код прокрутки
+  управляет обеими катушками принудительно через TCTL1 и CFORC: 1 на 2-м опорном импульсе (49° до
+  ВМТ), 0 на 4-м (9° до ВМТ), OC4 для ВМТ 180/540 и OC3 для ВМТ 360/720. (В прежней версии модели
+  порядок битов CFORC и OC1M/OC1D был перевёрнут, и OC4 при прокрутке срабатывал поздно; по GPT RM
+  FOC1/OC1 — бит 3, FOC5/OC5 — бит 7.)
 - Переполнение частного EDIV/EDIVS бывает в `IdleRpmLoop` ($0A414; у 05293013AC $0A514) после сброса
   значений сегментов пропусков и по $1D674 на 150 об/мин. CPU16RM оставляет результат
   неопределённым; модель сохраняет IX и D (`--div-overflow`). С насыщением или усечением вместо

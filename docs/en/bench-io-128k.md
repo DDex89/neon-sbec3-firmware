@@ -147,9 +147,11 @@ unless noted:
   reference: one drop. On 05293013AC the PIT fell elsewhere and all five were rejected. Glitch
   rejection therefore depends on interrupt latency.
 - The coil outputs now carry the computed advance: OC3/OC4 fall about 11° before TDC at
-  800 rpm, 36° at 3000 rpm and 33° at 6000 rpm with these inputs. At 150-300 rpm OC3 fires at
-  the 4th reference (9° before TDC), as the cranking code forces it, but OC4 fires late or
-  skips events. That is not understood yet; no conclusion about cranking spark is drawn from it.
+  800 rpm, 36° at 3000 rpm and 33° at 6000 rpm with these inputs. At 150-300 rpm the cranking
+  code forces both coils through TCTL1 and CFORC: high at the 2nd reference (49° before TDC),
+  low at the 4th (9° before TDC), OC4 for TDC 180/540 and OC3 for TDC 360/720. (An earlier model
+  version had the CFORC and OC1M/OC1D bit order reversed and showed OC4 firing late at
+  cranking; GPT RM: FOC1/OC1 at bit 3 up to FOC5/OC5 at bit 7.)
 - An EDIV/EDIVS quotient overflow occurs in `IdleRpmLoop` ($0A414; 05293013AC $0A514) after
   the misfire segment values are cleared, and at $1D674 at 150 rpm. CPU16RM leaves the result
   unspecified; the model keeps IX and D (`--div-overflow`). With saturate or truncate instead,
