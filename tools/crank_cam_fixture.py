@@ -61,6 +61,12 @@ CamCrankCount689, which the main loop clears), CamCrankFaultCounter and the faul
 through ReportFault with the time of the first report; --long adds a 200-cycle scenario that
 reaches P1391 with --main.
 
+--relays (always with Reset and the main loop) records when ControlFlags943 bits 4/3 (ASD and fuel
+pump relays, active low: set = off) change, in five cases: key-on without cranking, key-on cold
+(coolant 0 deg C), cranking at 200 rpm for 8 cycles and then stopped, the same with no cam signal,
+and 800 rpm for 60 cycles and then stopped. Times are from power-on (the reset vector); --check
+compares with RELAY_EXPECTED within one 2 ms sample plus 30 ms.
+
 This is a model of the stock code against a candidate pattern; it is no proof of the real input
 stage, sensor phase or absolute TDC (see the profile's own gates).
 """
@@ -937,6 +943,61 @@ def next_tdc(a):
     return int(((a // 180) + 1) * 180) % 720
 
 
+# --relays cases: (name, key-on delay before the first edge in s, rpm, cycles, time after the last
+# edge in s, extra inputs, drop the cam edges)
+RELAY_CASES = [("key-on, no cranking", 3.0, 200, 1, 0.0, {}, False),
+               ("key-on, coolant 0 deg C", 3.0, 200, 1, 0.0, {"CoolantC": 0}, False),
+               ("cranking 200 rpm, 8 cycles, then stopped", 1.5, 200, 8, 3.0, {}, False),
+               ("cranking 200 rpm without cam signal", 1.5, 200, 8, 3.0, {}, True),
+               ("800 rpm, 60 cycles, then stopped", 1.0, 800, 60, 3.0, {}, False)]
+# Recorded change times in ms from power-on ("00" = both relays on, "18" = both off)
+RELAY_EXPECTED = {
+    "04887050": [[(22.9, "00"), (702.9, "18"), (3062.8, "00")],
+                 [(18.2, "00"), (1416.2, "18"), (3058.1, "00")],
+                 [(22.9, "00"), (702.9, "18"), (1688.9, "00"), (7042.8, "18")],
+                 [(22.9, "00"), (702.9, "18")],
+                 [(22.9, "00"), (702.9, "18"), (1032.9, "00"), (10764.7, "18")]],
+    "05293013AC": [[(23.4, "00"), (703.4, "18"), (3063.4, "00")],
+                   [(18.7, "00"), (1414.7, "18"), (3058.7, "00")],
+                   [(23.4, "00"), (703.4, "18"), (1563.4, "00"), (7043.4, "18")],
+                   [(23.4, "00"), (703.4, "18")],
+                   [(23.4, "00"), (703.4, "18"), (1033.4, "00"), (10763.3, "18")]],
+}
+
+
+def relay_run(args):
+    image_path, pn, prof, case, adc, fsys = args
+    name, delay, rpm, cycles, after, extra, dead_cam = case
+    image = open(image_path, "rb").read()
+    eq = labels(pn)
+    tl = Timeline([(0, rpm), (cycles * 720, rpm)], fsys)
+    init, edges = edges_from_profile(prof, 1, 1, 0, tl, 0, cycles, ())
+    if dead_cam:
+        edges = [e for e in edges if e[1] != "cam"]
+    d = int(delay * fsys)
+    edges = [(e[0] + d,) + tuple(e[1:]) for e in edges]
+    cpu = Bench(image, eq, init, edges, tl, 0, dict(adc, **extra), fsys, 1.0)
+    res = dict(case=name)
+    try:
+        cpu.boot(int(0.5 * fsys))
+        a943 = RAM_BASE + eq["ControlFlags943"]
+        end = cpu.t0 + d + int(tl.clk(cycles * 720)) + int(after * fsys)
+        step, t, prev, out = int(2e-3 * fsys), cpu.t0, None, []
+        while t < end:
+            t += step
+            cpu.run(t)
+            v = cpu.mem[a943] & 0x18
+            if v != prev:
+                out.append((round(cpu.clk / fsys * 1e3, 1), "%02X" % v))
+                prev = v
+    except (Halt, NotImplementedError, KeyError, IndexError) as e:
+        res["error"] = "%s: %s" % (type(e).__name__, e)
+        return res
+    res.update(boot_ms=round(cpu.t0 / fsys * 1e3, 1), first_edge_ms=round((cpu.t0 + d) / fsys * 1e3, 1),
+               last_edge_ms=round((cpu.t0 + d + tl.clk(cycles * 720)) / fsys * 1e3, 1), changes=out)
+    return res
+
+
 def one_run(args):
     image_path, pn, prof, inv_crank, inv_cam, shift, rpm, start, cycles, adc, fsys, cost, trace = args[:13]
     scen = args[13] if len(args) > 13 else None
@@ -1047,6 +1108,8 @@ def main():
                     help="boot through Reset and run the stock main loop and PIT between interrupts (slow)")
     ap.add_argument("--scenarios", action="store_true",
                     help="speed changes, missing edges and glitches with the locking polarity (or --one)")
+    ap.add_argument("--relays", action="store_true",
+                    help="ASD and fuel pump relay bit timeline after Reset in five cases (main loop, slow)")
     ap.add_argument("--trace", action="store_true")
     ap.add_argument("--only", help="run only the scenarios whose name contains this text")
     ap.add_argument("--long", action="store_true", help="add the 200-cycle cam/crank fault scenario (with --main: P1391)")
@@ -1060,6 +1123,32 @@ def main():
     raw = open(a.profile, "rb").read()
     prof = json.loads(raw)
     print("image %s, profile %s (sha256 %s), status %s" % (pn, prof["id"], hashlib.sha256(raw).hexdigest()[:16], prof.get("status")))
+    if a.relays:
+        jobs = [(a.image, pn, prof, c, a.adc, a.fsys) for c in RELAY_CASES]
+        with Pool(min(a.j, len(jobs))) as p:
+            res = p.map(relay_run, jobs)
+        print("ControlFlags943 bits 4/3 (00 = ASD and fuel pump on, 18 = off), ms from power-on")
+        for r in res:
+            if "error" in r:
+                print("%-45s ERROR %s" % (r["case"], r["error"]))
+                continue
+            print("%-45s edges %s-%s ms: %s" % (r["case"], r["first_edge_ms"], r["last_edge_ms"],
+                  ", ".join("%s %s" % (v, t) for t, v in r["changes"])))
+        if a.json:
+            with open(a.json, "w") as f:
+                json.dump(res, f, indent=1)
+        if a.check:
+            want = RELAY_EXPECTED.get(pn)
+            bad = 0
+            for r, w in zip(res, want or []):
+                got = r.get("changes")
+                if not got or len(got) != len(w) or any(gv != wv or abs(gt - wt) > 32 for (gt, gv), (wt, wv) in zip(got, w)):
+                    bad += 1
+            if want is None:
+                bad = len(res)
+            print("check: %d of %d relay cases differ from the recorded result" % (bad, len(res)))
+            return 1 if bad else 0
+        return 0
     if a.scenarios:
         c, m, sh = (int(x) for x in (a.one or "1,1,0").split(","))
         jobs = [(a.image, pn, prof, c, m, sh, sc["rpm"][-1][1], 0, sc.get("cycles", 6), a.adc, a.fsys, a.cost, False, sc,

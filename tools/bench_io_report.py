@@ -225,6 +225,11 @@ unless noted:
   below 15 °C (`AsdOffTimeWarm`/`AsdOffTimeCold`, stock), then off without a crank signal; they come
   on at the first cam/crank sync and go off 0.5-2.2 s after the references stop (`AsdOffRefCount*`,
   `AsdRelayControl`). A bench that watches the relay pins should expect that sequence.
+  `crank_cam_fixture.py --relays` (both ROMs alike): relays on from Reset until 0.70 s (warm) or
+  1.41 s (0 °C) after power-on; on again at the first cam/crank sync of a 200 rpm crank; off 0.72 s
+  after the last crank edge, 0.74 s after 9 s at 800 rpm (`AsdOffRefCount`, 0.75 s; the 0.5 s value
+  needs about 12 s of running first). Cranking with no cam signal never gives a sync, and the relays
+  stay off: these ROMs have no crank-only path that switches them on.
 - At 250 rpm the IC1 filter is off (high byte of `RefPeriod` non-zero): a 10 µs crank pulse or a
   20 µs notch is taken as a reference, one drop and a resync 269° later. The 10 µs pulse at the
   cam edge also gives one reference with the wrong cylinder index before the drop.
@@ -430,6 +435,12 @@ $0335, $033F на 05293013AC).
   сигнала коленвала нет; включаются при первой синхронизации cam/crank и выключаются через
   0,5-2,2 с после пропадания опорных импульсов (`AsdOffRefCount*`, `AsdRelayControl`). Стенд, который
   смотрит на выводы реле, должен ожидать именно такую последовательность.
+  `crank_cam_fixture.py --relays` (оба образа одинаково): реле включены с Reset до 0,70 с (тёплый)
+  или 1,41 с (0 °C) после подачи питания; снова включаются при первой синхронизации cam/crank на
+  прокрутке 200 об/мин; выключаются через 0,72 с после последнего фронта коленвала, через 0,74 с
+  после 9 с работы на 800 об/мин (`AsdOffRefCount`, 0,75 с; значение 0,5 с действует только после
+  примерно 12 с работы). При прокрутке без сигнала распредвала синхронизации нет и реле остаются
+  выключенными: пути «только по коленвалу», который бы их включил, в этих образах нет.
 - На 250 об/мин фильтр IC1 выключен (старший байт `RefPeriod` не ноль): импульс 10 мкс на
   коленвале или провал 20 мкс принимаются как опорный, один сброс и синхронизация через 269°.
   Импульс 10 мкс на фронте распредвала даёт ещё и один опорный импульс с неверным номером до сброса.
