@@ -3167,7 +3167,7 @@
   },
   "0404": {
    "name": "AcRelayRpmLow",
-   "desc": "A/C (AcCutLogic, IdleTargetControl): engine rpm (word) below which the relay bit is cleared again when the clutch is not engaged, and below which (SegmentRpm) the idle code applies the A/C idle air step; $FF00 = always below",
+   "desc": "A/C (AcCutLogic, IdleTargetControl): engine rpm (word) below which the clutch relay is switched on again (ControlFlags943 bit 0 cleared) while the A/C is on (AcFlags bit 7 clear), and below which (SegmentRpm) the idle code applies the A/C idle air step; $FF00 = always below",
    "unit": "rpmw",
    "size": 2,
    "category": "A/C"

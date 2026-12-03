@@ -146,7 +146,7 @@ L10156:
 ;---------------------------------------------------------------------------------------------------
 OutputTestEeprom:
         BRCLR   >OutputTestFlags,Z,#$40,L101BA           ; bit 6: EEPROM test pattern $4AB5 found (Reset, OutputTestEeprom); AcCutLogic and IdleRpmTarget read it
-        BRSET   >ControlFlags943,Z,#$01,L1017C           ; bit 0: A/C clutch relay on (AcCutLogic); the idle code reads it
+        BRSET   >ControlFlags943,Z,#$01,L1017C           ; bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
         LDD     >OutputTestC25,Z
         ADDD    #$01
         BEQ     L10178
@@ -287,7 +287,7 @@ EmptyHook102DA:
 AcClutchControl:
         BRCLR   >MainLoopPhaseMask,Z,#$01,L10440         ; bit 0: one pass in 2 (about 24 ms)
         BRCLR   >IdleAcFlags,Z,#$80,L102F4               ; bit 7: A/C idle step active (IdleTargetControl); AcClutchControl reads it
-        BSET    <AcFlags,Z,#$C0                          ; bit 7: A/C clutch engaged (AcClutchControl); set at reset; bit 6: A/C engaged for idle and purge test (AcClutchControl), cleared separately from bit 7
+        BSET    <AcFlags,Z,#$C0                          ; bit 7: A/C off when set (AcClutchControl): the debounced copy of bit 6, which it follows after AcClutchTimer; set at once with bit 6 for a refrigerant pressure or battery temperature fault and at reset; AcCutLogic switches the clutch relay on only while it is clear; bit 6: A/C off request when set (AcClutchControl): cleared while the A/C switch (or the bus request) asks for A/C, set when it does not, outside the refrigerant pressure window, with bus message bit 4 (bit 2) or held by the purge test; bit 7 follows it after the delay
 L102EC:
         LDAB    >AcClutchTimer,Z
         LBRA    L10428
@@ -315,9 +315,9 @@ L1032C:
         BSET    >AcPressureFlags,Z,#$10                  ; bit 4: A/C pressure low: clutch off until AcPressureLowRestore (AcClutchControl)
         BRA     L10382
 L10332:
-        BRSET   <AcFlags,Z,#$80,L102EC                   ; bit 7: A/C clutch engaged (AcClutchControl); set at reset
+        BRSET   <AcFlags,Z,#$80,L102EC                   ; bit 7: A/C off when set (AcClutchControl): the debounced copy of bit 6, which it follows after AcClutchTimer; set at once with bit 6 for a refrigerant pressure or battery temperature fault and at reset; AcCutLogic switches the clutch relay on only while it is clear
         BSET    >AcPressureFlags,Z,#$10                  ; bit 4: A/C pressure low: clutch off until AcPressureLowRestore (AcClutchControl)
-        BSET    <AcFlags,Z,#$C0                          ; bit 7: A/C clutch engaged (AcClutchControl); set at reset; bit 6: A/C engaged for idle and purge test (AcClutchControl), cleared separately from bit 7
+        BSET    <AcFlags,Z,#$C0                          ; bit 7: A/C off when set (AcClutchControl): the debounced copy of bit 6, which it follows after AcClutchTimer; set at once with bit 6 for a refrigerant pressure or battery temperature fault and at reset; AcCutLogic switches the clutch relay on only while it is clear; bit 6: A/C off request when set (AcClutchControl): cleared while the A/C switch (or the bus request) asks for A/C, set when it does not, outside the refrigerant pressure window, with bus message bit 4 (bit 2) or held by the purge test; bit 7 follows it after the delay
         CLRB
         STAB    >AcCycleCount,Z
         LBRA    L1043C
@@ -334,20 +334,20 @@ L10364:
 L10368:
         BRSET   <AcFlags,Z,#$04,L10382                   ; bit 2: bus message bit 4 (CcdReceive / PciReceive), read by AcClutchControl and the purge test
         BRCLR   <MonStatusPurge,Z,#$04,L1037C            ; bit 2: purge flow test running: idle, closed loop, fan and A/C hold (PurgeFlowTest)
-        BRCLR   >PurgeFlowTestFlags2,Z,#$04,L1037C       ; bit 2: A/C engaged during the purge test (AcFlags bit 6)
+        BRCLR   >PurgeFlowTestFlags2,Z,#$04,L1037C       ; bit 2: AcFlags bit 6 (A/C off request) was set when the purge test started; PurgeFlowTest compares it, and AcClutchControl reads it
         BRCLR   >PurgeFlowTestFlags2,Z,#$08,L10382       ; bit 3: bus A/C message bit 4 clear during the purge test (AcFlags bit 2)
 L1037C:
-        BCLR    <AcFlags,Z,#$40                          ; bit 6: A/C engaged for idle and purge test (AcClutchControl), cleared separately from bit 7
+        BCLR    <AcFlags,Z,#$40                          ; bit 6: A/C off request when set (AcClutchControl): cleared while the A/C switch (or the bus request) asks for A/C, set when it does not, outside the refrigerant pressure window, with bus message bit 4 (bit 2) or held by the purge test; bit 7 follows it after the delay
         BRA     L10386
 L10382:
-        BSET    <AcFlags,Z,#$40                          ; bit 6: A/C engaged for idle and purge test (AcClutchControl), cleared separately from bit 7
+        BSET    <AcFlags,Z,#$40                          ; bit 6: A/C off request when set (AcClutchControl): cleared while the A/C switch (or the bus request) asks for A/C, set when it does not, outside the refrigerant pressure window, with bus message bit 4 (bit 2) or held by the purge test; bit 7 follows it after the delay
 L10386:
         LDAB    >AcClutchTimer,Z
-        BRCLR   <AcFlags,Z,#$40,L10396                   ; bit 6: A/C engaged for idle and purge test (AcClutchControl), cleared separately from bit 7
-        BRSET   >AcFlags,Z,#$80,L10428                   ; bit 7: A/C clutch engaged (AcClutchControl); set at reset
+        BRCLR   <AcFlags,Z,#$40,L10396                   ; bit 6: A/C off request when set (AcClutchControl): cleared while the A/C switch (or the bus request) asks for A/C, set when it does not, outside the refrigerant pressure window, with bus message bit 4 (bit 2) or held by the purge test; bit 7 follows it after the delay
+        BRSET   >AcFlags,Z,#$80,L10428                   ; bit 7: A/C off when set (AcClutchControl): the debounced copy of bit 6, which it follows after AcClutchTimer; set at once with bit 6 for a refrigerant pressure or battery temperature fault and at reset; AcCutLogic switches the clutch relay on only while it is clear
         BRA     L1039C
 L10396:
-        BRCLR   >AcFlags,Z,#$80,L10428                   ; bit 7: A/C clutch engaged (AcClutchControl); set at reset
+        BRCLR   >AcFlags,Z,#$80,L10428                   ; bit 7: A/C off when set (AcClutchControl): the debounced copy of bit 6, which it follows after AcClutchTimer; set at once with bit 6 for a refrigerant pressure or battery temperature fault and at reset; AcCutLogic switches the clutch relay on only while it is clear
 L1039C:
         BRCLR   >AcCycleCount,Z,#$04,L10432
         BRSET   >AcPressureFlags,Z,#$02,L103BE           ; bit 1: A/C clutch cycle time running (AcCycleTimeMin, AcClutchControl)
@@ -355,7 +355,7 @@ L1039C:
         BRSET   >MonStatusO2Sensor2,Z,#$04,L103B6
         BRA     L103D8
 L103B6:
-        BRSET   <AcFlags,Z,#$40,L103D8                   ; bit 6: A/C engaged for idle and purge test (AcClutchControl), cleared separately from bit 7
+        BRSET   <AcFlags,Z,#$40,L103D8                   ; bit 6: A/C off request when set (AcClutchControl): cleared while the A/C switch (or the bus request) asks for A/C, set when it does not, outside the refrigerant pressure window, with bus message bit 4 (bit 2) or held by the purge test; bit 7 follows it after the delay
         BSET    >AcPressureFlags,Z,#$02                  ; bit 1: A/C clutch cycle time running (AcCycleTimeMin, AcClutchControl)
 L103BE:
         LDAA    <BatteryTemp,Z
@@ -380,19 +380,19 @@ L103E2:
         CPE     #$0280
         BHI     L10408
         LDAA    #$28
-        BRSET   <AcFlags,Z,#$40,L10408                   ; bit 6: A/C engaged for idle and purge test (AcClutchControl), cleared separately from bit 7
+        BRSET   <AcFlags,Z,#$40,L10408                   ; bit 6: A/C off request when set (AcClutchControl): cleared while the A/C switch (or the bus request) asks for A/C, set when it does not, outside the refrigerant pressure window, with bus message bit 4 (bit 2) or held by the purge test; bit 7 follows it after the delay
         LDAA    #$14
 L10408:
         CBA
         BHI     L10436
 L1040C:
         CLRB
-        BRSET   <AcFlags,Z,#$40,L1041E                   ; bit 6: A/C engaged for idle and purge test (AcClutchControl), cleared separately from bit 7
-        BRCLR   >AcFlags,Z,#$80,L10422                   ; bit 7: A/C clutch engaged (AcClutchControl); set at reset
-        BCLR    <AcFlags,Z,#$80                          ; bit 7: A/C clutch engaged (AcClutchControl); set at reset
+        BRSET   <AcFlags,Z,#$40,L1041E                   ; bit 6: A/C off request when set (AcClutchControl): cleared while the A/C switch (or the bus request) asks for A/C, set when it does not, outside the refrigerant pressure window, with bus message bit 4 (bit 2) or held by the purge test; bit 7 follows it after the delay
+        BRCLR   >AcFlags,Z,#$80,L10422                   ; bit 7: A/C off when set (AcClutchControl): the debounced copy of bit 6, which it follows after AcClutchTimer; set at once with bit 6 for a refrigerant pressure or battery temperature fault and at reset; AcCutLogic switches the clutch relay on only while it is clear
+        BCLR    <AcFlags,Z,#$80                          ; bit 7: A/C off when set (AcClutchControl): the debounced copy of bit 6, which it follows after AcClutchTimer; set at once with bit 6 for a refrigerant pressure or battery temperature fault and at reset; AcCutLogic switches the clutch relay on only while it is clear
         BRA     L10422
 L1041E:
-        BSET    <AcFlags,Z,#$80                          ; bit 7: A/C clutch engaged (AcClutchControl); set at reset
+        BSET    <AcFlags,Z,#$80                          ; bit 7: A/C off when set (AcClutchControl): the debounced copy of bit 6, which it follows after AcClutchTimer; set at once with bit 6 for a refrigerant pressure or battery temperature fault and at reset; AcCutLogic switches the clutch relay on only while it is clear
 L10422:
         CLR     >AcCycleCount,Z
         BRA     L1043C
@@ -560,7 +560,7 @@ L105F4:
 L10602:
         BCLR    >IacAcFlags,Z,#$10                       ; bit 4: idle air A/C step applied (IdleTargetControl, AcCutLogic)
         BRSET   >IdleAcFlags,Z,#$04,L1061E               ; bit 2: A/C idle state bit (IdleTargetControl, AcCutLogic)
-        BRSET   >AcFlags,Z,#$80,L10634                   ; bit 7: A/C clutch engaged (AcClutchControl); set at reset
+        BRSET   >AcFlags,Z,#$80,L10634                   ; bit 7: A/C off when set (AcClutchControl): the debounced copy of bit 6, which it follows after AcClutchTimer; set at once with bit 6 for a refrigerant pressure or battery temperature fault and at reset; AcCutLogic switches the clutch relay on only while it is clear
         BSET    >IdleAcFlags,Z,#$04                      ; bit 2: A/C idle state bit (IdleTargetControl, AcCutLogic)
         BSET    >IdleAcFlags,Z,#$01                      ; bit 0: A/C idle state bit (IdleTargetControl, AcCutLogic)
         LBRA    L10686
@@ -571,10 +571,10 @@ L1061E:
         BCLR    >IdleAcFlags,Z,#$02                      ; bit 1: A/C idle state bit (IdleTargetControl, AcCutLogic)
         BCLR    >IdleAcFlags,Z,#$08                      ; bit 3: A/C state bit cleared by IdleTargetControl and AcCutLogic
 L10634:
-        BRCLR   >AcFlags,Z,#$20,L1068A                   ; bit 5: A/C idle step active (IdleTargetControl); set at reset
+        BRCLR   >AcFlags,Z,#$20,L1068A                   ; bit 5: A/C held off by the idle code when set (IdleTargetControl sets it, for example while SegmentRpm is below IacLowRpm; set at reset); AcCutLogic then sets ControlFlags943 bit 0 (clutch relay off)
 L1063A:
-        BRSET   >ControlFlags943,Z,#$01,L10686           ; bit 0: A/C clutch relay on (AcCutLogic); the idle code reads it
-        BSET    >ControlFlags943,Z,#$01                  ; bit 0: A/C clutch relay on (AcCutLogic); the idle code reads it
+        BRSET   >ControlFlags943,Z,#$01,L10686           ; bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
+        BSET    >ControlFlags943,Z,#$01                  ; bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
         BRCLR   >IacAcFlags,Z,#$20,L10686                ; bit 5: A/C clutch spark correction active (AcClutchSpark)
         BRSET   >Options032B,#$80,L1065A                 ; bit 7: A/C pressure sensor fitted, not a switch (AcPressureSensor): idle A/C steps, clutch, cut and fan
         LDAA    >IacLearned,Z
@@ -600,7 +600,7 @@ L10686:
 L1068A:
         LDE     >EngineRpm,Z
         BRCLR   >OutputTestFlags,Z,#$40,L106AC           ; bit 6: EEPROM test pattern $4AB5 found (Reset, OutputTestEeprom); AcCutLogic and IdleRpmTarget read it
-        BRCLR   >ControlFlags943,Z,#$01,L106A4           ; bit 0: A/C clutch relay on (AcCutLogic); the idle code reads it
+        BRCLR   >ControlFlags943,Z,#$01,L106A4           ; bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
         CPE     #$1F40
         LBCC    L1063A
         BRA     L106AC
@@ -613,9 +613,9 @@ L106AC:
         BCC     L1063A
         CPD     >AcRelayRpmLow
         BCC     L106DC
-        BRSET   >AcFlags,Z,#$80,L106DC                   ; bit 7: A/C clutch engaged (AcClutchControl); set at reset
-        BRCLR   >ControlFlags943,Z,#$01,L106DC           ; bit 0: A/C clutch relay on (AcCutLogic); the idle code reads it
-        BCLR    >ControlFlags943,Z,#$01                  ; bit 0: A/C clutch relay on (AcCutLogic); the idle code reads it
+        BRSET   >AcFlags,Z,#$80,L106DC                   ; bit 7: A/C off when set (AcClutchControl): the debounced copy of bit 6, which it follows after AcClutchTimer; set at once with bit 6 for a refrigerant pressure or battery temperature fault and at reset; AcCutLogic switches the clutch relay on only while it is clear
+        BRCLR   >ControlFlags943,Z,#$01,L106DC           ; bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
+        BCLR    >ControlFlags943,Z,#$01                  ; bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
         BCLR    >IacAcFlags,Z,#$10                       ; bit 4: idle air A/C step applied (IdleTargetControl, AcCutLogic)
         BRCLR   >IacAcFlags,Z,#$20,L106DC                ; bit 5: A/C clutch spark correction active (AcClutchSpark)
         LDAA    >AcSparkWindowInit
@@ -736,7 +736,7 @@ L10842:
         BSET    <EgrFlags,Z,#$20                         ; bit 5: EGR held off by a stored EGR-related fault (FaultMem04 bit 6 or FaultMem03 bit 1)
         BRA     L10872
 L10848:
-        BRSET   >ControlFlags944,Z,#$04,L10852           ; bit 2: EGR solenoid on (EgrEnable)
+        BRSET   >ControlFlags944,Z,#$04,L10852           ; bit 2: EGR on when set (EgrEnable): the driver output (QSPI driver bit, active low) is then off, so the EGR solenoid is de-energized and passes vacuum to the EGR valve, probably; cleared with the engine stopped, before EgrOnDelay and on the EGR faults
         CLR     >EgrOnTimer,Z
 L10852:
         BRSET   >EgrFlags,Z,#$02,L10862                  ; bit 1: EGR on long enough (EgrOnTimer past EgrOnDelay): the fuel and spark corrections for EGR apply
@@ -746,12 +746,12 @@ L10852:
 L10862:
         BSET    <EgrFlags,Z,#$02                         ; bit 1: EGR on long enough (EgrOnTimer past EgrOnDelay): the fuel and spark corrections for EGR apply
 L10866:
-        BSET    >ControlFlags944,Z,#$04                  ; bit 2: EGR solenoid on (EgrEnable)
+        BSET    >ControlFlags944,Z,#$04                  ; bit 2: EGR on when set (EgrEnable): the driver output (QSPI driver bit, active low) is then off, so the EGR solenoid is de-energized and passes vacuum to the EGR valve, probably; cleared with the engine stopped, before EgrOnDelay and on the EGR faults
         JMP     L10894
 L1086E:
         BSET    <EgrFlags,Z,#$01                         ; bit 0: EGR conditions not met (EgrEnable, EgrControl)
 L10872:
-        BRCLR   >ControlFlags944,Z,#$04,L1087C           ; bit 2: EGR solenoid on (EgrEnable)
+        BRCLR   >ControlFlags944,Z,#$04,L1087C           ; bit 2: EGR on when set (EgrEnable): the driver output (QSPI driver bit, active low) is then off, so the EGR solenoid is de-energized and passes vacuum to the EGR valve, probably; cleared with the engine stopped, before EgrOnDelay and on the EGR faults
         CLR     >EgrOnTimer,Z
 L1087C:
         BRCLR   >EgrFlags,Z,#$02,L1088C                  ; bit 1: EGR on long enough (EgrOnTimer past EgrOnDelay): the fuel and spark corrections for EGR apply
@@ -761,7 +761,7 @@ L1087C:
 L1088C:
         BCLR    <EgrFlags,Z,#$02                         ; bit 1: EGR on long enough (EgrOnTimer past EgrOnDelay): the fuel and spark corrections for EGR apply
 L10890:
-        BCLR    >ControlFlags944,Z,#$04                  ; bit 2: EGR solenoid on (EgrEnable)
+        BCLR    >ControlFlags944,Z,#$04                  ; bit 2: EGR on when set (EgrEnable): the driver output (QSPI driver bit, active low) is then off, so the EGR solenoid is de-energized and passes vacuum to the EGR valve, probably; cleared with the engine stopped, before EgrOnDelay and on the EGR faults
 L10894:
         RTS
 
@@ -811,13 +811,13 @@ FanControl:
         TAB
         EORB    #$30
         BNE     L108F0
-        BCLR    >ControlFlags944,Z,#$18                  ; bit 4: radiator fan relay, probably (FanControl, BusTempFlag, output test); bit 3: second fan relay, probably; driven only with A/C fitted
+        BCLR    >ControlFlags944,Z,#$18                  ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test; bit 3: second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted
         LBRA    L10B20
 L108F0:
         BITA    #$20
         BEQ     L10900
-        BCLR    >ControlFlags944,Z,#$10                  ; bit 4: radiator fan relay, probably (FanControl, BusTempFlag, output test)
-        BSET    >ControlFlags944,Z,#$08                  ; bit 3: second fan relay, probably; driven only with A/C fitted
+        BCLR    >ControlFlags944,Z,#$10                  ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test
+        BSET    >ControlFlags944,Z,#$08                  ; bit 3: second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted
         LBRA    L10B20
 L10900:
         BITA    #$10
@@ -825,11 +825,11 @@ L10900:
         BRCLR   <SensorFaultFlags,Z,#$80,L10922          ; bit 7: coolant sensor fault (P0117, P0118 or P0125 set): coolant default in use
         BRSET   >Options032D,#$20,L1091A                 ; bit 5: fan relay variant (FanControl, output tests)
 L1090E:
-        BSET    >ControlFlags944,Z,#$10                  ; bit 4: radiator fan relay, probably (FanControl, BusTempFlag, output test)
-        BCLR    >ControlFlags944,Z,#$08                  ; bit 3: second fan relay, probably; driven only with A/C fitted
+        BSET    >ControlFlags944,Z,#$10                  ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test
+        BCLR    >ControlFlags944,Z,#$08                  ; bit 3: second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted
         LBRA    L10B20
 L1091A:
-        BCLR    >ControlFlags944,Z,#$18                  ; bit 4: radiator fan relay, probably (FanControl, BusTempFlag, output test); bit 3: second fan relay, probably; driven only with A/C fitted
+        BCLR    >ControlFlags944,Z,#$18                  ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test; bit 3: second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted
         LBRA    L10B20
 L10922:
         JSR     FanIdleState
@@ -915,7 +915,7 @@ L109DA:
         BCC     L10A64
         BRSET   >Scratch2,Z,#$08,L10A64
         BRSET   >Scratch0,Z,#$08,L10A64
-        BRSET   >ControlFlags944,Z,#$08,L10A1C           ; bit 3: second fan relay, probably; driven only with A/C fitted
+        BRSET   >ControlFlags944,Z,#$08,L10A1C           ; bit 3: second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted
         LDY     $02,X
         CMPA    $00,Y
         LBHI    L10B20
@@ -936,7 +936,7 @@ L10A30:
         BCLR    >FanFlags,Z,#$04                         ; bit 2: vehicle speed below FanWarmupSpeedMax (FanWarmupState)
         LBRA    L10AC6
 L10A38:
-        BRSET   >ControlFlags944,Z,#$10,L10A5A           ; bit 4: radiator fan relay, probably (FanControl, BusTempFlag, output test)
+        BRSET   >ControlFlags944,Z,#$10,L10A5A           ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test
         BCLR    >FanFlags,Z,#$04                         ; bit 2: vehicle speed below FanWarmupSpeedMax (FanWarmupState)
         LDY     $06,X
         CMPA    $00,Y
@@ -959,7 +959,7 @@ L10A7A:
         LDAB    >FanStageTimer,Z
         CMPB    >FanStageDelay
         BCC     L10AB6
-        BCLR    >ControlFlags944,Z,#$10                  ; bit 4: radiator fan relay, probably (FanControl, BusTempFlag, output test)
+        BCLR    >ControlFlags944,Z,#$10                  ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test
         CMPB    >FanStageDelay2
         BCS     L10AB0
         LDAA    #$02
@@ -971,22 +971,22 @@ L10A7A:
         STAA    >FanState,Z
         LBRA    L10B20
 L10AAA:
-        BCLR    >ControlFlags944,Z,#$08                  ; bit 3: second fan relay, probably; driven only with A/C fitted
+        BCLR    >ControlFlags944,Z,#$08                  ; bit 3: second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted
         BRA     L10B20
 L10AB0:
-        BSET    >ControlFlags944,Z,#$08                  ; bit 3: second fan relay, probably; driven only with A/C fitted
+        BSET    >ControlFlags944,Z,#$08                  ; bit 3: second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted
         BRA     L10B20
 L10AB6:
-        BCLR    >ControlFlags944,Z,#$08                  ; bit 3: second fan relay, probably; driven only with A/C fitted
+        BCLR    >ControlFlags944,Z,#$08                  ; bit 3: second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted
         BRSET   >Options032D,#$20,L10B20                 ; bit 5: fan relay variant (FanControl, output tests)
-        BSET    >ControlFlags944,Z,#$10                  ; bit 4: radiator fan relay, probably (FanControl, BusTempFlag, output test)
+        BSET    >ControlFlags944,Z,#$10                  ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test
         BRA     L10B20
 L10AC6:
         LDAB    #$01
         CMPB    >FanState,Z
         BHI     L10AD8
-        BCLR    >ControlFlags944,Z,#$10                  ; bit 4: radiator fan relay, probably (FanControl, BusTempFlag, output test)
-        BSET    >ControlFlags944,Z,#$08                  ; bit 3: second fan relay, probably; driven only with A/C fitted
+        BCLR    >ControlFlags944,Z,#$10                  ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test
+        BSET    >ControlFlags944,Z,#$08                  ; bit 3: second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted
         BRA     L10AE4
 L10AD8:
         BSET    <ControlFlagsC33,Z,#$04                  ; bit 2: hot-coolant idle state (cleared with bit 6); read by spark trim, purge test, fan PWM
@@ -1010,7 +1010,7 @@ L10AEE:
         CMPB    #$14
         BEQ     L10B20
         CLR     >FanStageTimer,Z
-        BSET    >ControlFlags944,Z,#$18                  ; bit 4: radiator fan relay, probably (FanControl, BusTempFlag, output test); bit 3: second fan relay, probably; driven only with A/C fitted
+        BSET    >ControlFlags944,Z,#$18                  ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test; bit 3: second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted
         LDAA    >FanState,Z
         STAA    >IacShiftMode,Z
         CLR     >FanState,Z
@@ -1079,7 +1079,7 @@ L10C3E:
         BITA    #$44
         LBNE    L10E50
         BRCLR   <EquipmentFlags,Z,#$80,L10C5C            ; bit 7: A/C fitted (EquipmentDetect)
-        BRCLR   >AcFlags,Z,#$80,L10C62                   ; bit 7: A/C clutch engaged (AcClutchControl); set at reset
+        BRCLR   >AcFlags,Z,#$80,L10C62                   ; bit 7: A/C off when set (AcClutchControl): the debounced copy of bit 6, which it follows after AcClutchTimer; set at once with bit 6 for a refrigerant pressure or battery temperature fault and at reset; AcCutLogic switches the clutch relay on only while it is clear
         BRCLR   >Options032B,#$40,L10C5C                 ; bit 6: A/C detection variant (EquipmentDetect, AcClutchControl, FanRelayControl)
         BRSET   >IdleFlags8,Z,#$02,L10C62                ; bit 1: gear idle steps still to apply (IdleTargetControl); FanRelayControl reads it
 L10C5C:
@@ -1797,7 +1797,7 @@ L1131A:
         BRA     L11340
 L11334:
         CLRE
-        BRSET   >ControlFlags943,Z,#$01,L11370           ; bit 0: A/C clutch relay on (AcCutLogic); the idle code reads it
+        BRSET   >ControlFlags943,Z,#$01,L11370           ; bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
         LDAA    $04E3
 L11340:
         CLRB
@@ -3011,7 +3011,7 @@ L1200E:
         LDX     #$463B
         JSR     CollectBits
         BRCLR   >Options0326,#$08,L12026                 ; bit 3: board variant (CcdA4StatusBytes, FanControl, PnSwitchMonitor, QspiOutputStatus)
-        BRSET   >ControlFlags944,Z,#$10,L12026           ; bit 4: radiator fan relay, probably (FanControl, BusTempFlag, output test)
+        BRSET   >ControlFlags944,Z,#$10,L12026           ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test
         ORAB    #$10
 L12026:
         BRCLR   >EquipmentFlags,Z,#$40,L1204A            ; bit 6: speed control fitted (EquipmentDetect, EquipmentProbe)
@@ -5221,7 +5221,7 @@ L135E0:
 ; Called from: Reset
 ;---------------------------------------------------------------------------------------------------
 AcPressureSensor:
-        BRCLR   >ControlFlags943,Z,#$01,L135F8           ; bit 0: A/C clutch relay on (AcCutLogic); the idle code reads it
+        BRCLR   >ControlFlags943,Z,#$01,L135F8           ; bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
         LDAA    <MainLoopCounter,Z
         CMPA    #$F8
         BCS     L135FE
@@ -6903,7 +6903,7 @@ L14730:
         LDAA    #$FF
 L14746:
         STAA    <Scratch2,Z
-        BRSET   >ControlFlags943,Z,#$01,L14756           ; bit 0: A/C clutch relay on (AcCutLogic); the idle code reads it
+        BRSET   >ControlFlags943,Z,#$01,L14756           ; bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
         ADDA    >VacLeakAcAdder
         BCC     L14756
         LDAA    #$FF
@@ -9561,20 +9561,20 @@ L164D6:
         BRCLR   >IdleFlags,Z,#$40,L16520                 ; bit 6: set and cleared by IdleRpmTarget, read by idle, closed-loop trim and purge test; meaning not settled
         BSET    >PurgeFlowTestFlags2,Z,#$02              ; bit 1: idle target raise active during the purge test (IdleFlags bit 6)
 L16520:
-        BCLR    >PurgeFlowTestFlags2,Z,#$0C              ; bit 3: bus A/C message bit 4 clear during the purge test (AcFlags bit 2); bit 2: A/C engaged during the purge test (AcFlags bit 6)
-        BRCLR   >AcFlags,Z,#$40,L1652E                   ; bit 6: A/C engaged for idle and purge test (AcClutchControl), cleared separately from bit 7
-        BSET    >PurgeFlowTestFlags2,Z,#$04              ; bit 2: A/C engaged during the purge test (AcFlags bit 6)
+        BCLR    >PurgeFlowTestFlags2,Z,#$0C              ; bit 3: bus A/C message bit 4 clear during the purge test (AcFlags bit 2); bit 2: AcFlags bit 6 (A/C off request) was set when the purge test started; PurgeFlowTest compares it, and AcClutchControl reads it
+        BRCLR   >AcFlags,Z,#$40,L1652E                   ; bit 6: A/C off request when set (AcClutchControl): cleared while the A/C switch (or the bus request) asks for A/C, set when it does not, outside the refrigerant pressure window, with bus message bit 4 (bit 2) or held by the purge test; bit 7 follows it after the delay
+        BSET    >PurgeFlowTestFlags2,Z,#$04              ; bit 2: AcFlags bit 6 (A/C off request) was set when the purge test started; PurgeFlowTest compares it, and AcClutchControl reads it
 L1652E:
         BRSET   >AcFlags,Z,#$04,L16538                   ; bit 2: bus message bit 4 (CcdReceive / PciReceive), read by AcClutchControl and the purge test
         BSET    >PurgeFlowTestFlags2,Z,#$08              ; bit 3: bus A/C message bit 4 clear during the purge test (AcFlags bit 2)
 L16538:
         BRSET   >Options032D,#$10,L16556                 ; bit 4: PWM fan output (FanMain, FanPwmOutputCheck, Reset; also output tests and PurgeFlowTest)
-        BCLR    >PurgeFlowTestFlags2,Z,#$30              ; bit 5: fan relay 2 on during the purge test (ControlFlags944 bit 3); bit 4: fan relay on during the purge test (ControlFlags944 bit 4)
-        BRCLR   >ControlFlags944,Z,#$10,L1654C           ; bit 4: radiator fan relay, probably (FanControl, BusTempFlag, output test)
-        BSET    >PurgeFlowTestFlags2,Z,#$10              ; bit 4: fan relay on during the purge test (ControlFlags944 bit 4)
+        BCLR    >PurgeFlowTestFlags2,Z,#$30              ; bit 5: ControlFlags944 bit 3 (second fan relay off) was set when the purge test started; PurgeFlowTest compares it while the test runs; bit 4: ControlFlags944 bit 4 (fan relay off) was set when the purge test started; PurgeFlowTest compares it while the test runs
+        BRCLR   >ControlFlags944,Z,#$10,L1654C           ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test
+        BSET    >PurgeFlowTestFlags2,Z,#$10              ; bit 4: ControlFlags944 bit 4 (fan relay off) was set when the purge test started; PurgeFlowTest compares it while the test runs
 L1654C:
-        BRCLR   >ControlFlags944,Z,#$08,L16556           ; bit 3: second fan relay, probably; driven only with A/C fitted
-        BSET    >PurgeFlowTestFlags2,Z,#$20              ; bit 5: fan relay 2 on during the purge test (ControlFlags944 bit 3)
+        BRCLR   >ControlFlags944,Z,#$08,L16556           ; bit 3: second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted
+        BSET    >PurgeFlowTestFlags2,Z,#$20              ; bit 5: ControlFlags944 bit 3 (second fan relay off) was set when the purge test started; PurgeFlowTest compares it while the test runs
 L16556:
         BSET    >PurgeFlowTestFlags,Z,#$10               ; bit 4: purge flow test measuring phase; O2 learning and idle O2 monitor wait
         LDAA    >PurgeDuty,Z
@@ -9603,26 +9603,26 @@ L16592:
 L165AC:
         BRSET   >PurgeFlowTestFlags2,Z,#$02,L16784       ; bit 1: idle target raise active during the purge test (IdleFlags bit 6)
 L165B2:
-        BRCLR   >AcFlags,Z,#$40,L165C0                   ; bit 6: A/C engaged for idle and purge test (AcClutchControl), cleared separately from bit 7
-        BRCLR   >PurgeFlowTestFlags2,Z,#$04,L16784       ; bit 2: A/C engaged during the purge test (AcFlags bit 6)
+        BRCLR   >AcFlags,Z,#$40,L165C0                   ; bit 6: A/C off request when set (AcClutchControl): cleared while the A/C switch (or the bus request) asks for A/C, set when it does not, outside the refrigerant pressure window, with bus message bit 4 (bit 2) or held by the purge test; bit 7 follows it after the delay
+        BRCLR   >PurgeFlowTestFlags2,Z,#$04,L16784       ; bit 2: AcFlags bit 6 (A/C off request) was set when the purge test started; PurgeFlowTest compares it, and AcClutchControl reads it
         BRA     L165C6
 L165C0:
-        BRSET   >PurgeFlowTestFlags2,Z,#$04,L16784       ; bit 2: A/C engaged during the purge test (AcFlags bit 6)
+        BRSET   >PurgeFlowTestFlags2,Z,#$04,L16784       ; bit 2: AcFlags bit 6 (A/C off request) was set when the purge test started; PurgeFlowTest compares it, and AcClutchControl reads it
 L165C6:
         BRSET   >Options032D,#$10,L16600                 ; bit 4: PWM fan output (FanMain, FanPwmOutputCheck, Reset; also output tests and PurgeFlowTest)
         BRSET   >ControlFlagsC33,Z,#$04,L16784           ; bit 2: hot-coolant idle state (cleared with bit 6); read by spark trim, purge test, fan PWM
         BRSET   >ControlFlagsC33,Z,#$40,L16784           ; bit 6: hot-coolant idle step active (IdleTargetControl, IacShiftStepApply); read by spark trim and purge test
-        BRCLR   >ControlFlags944,Z,#$10,L165E6           ; bit 4: radiator fan relay, probably (FanControl, BusTempFlag, output test)
-        BRCLR   >PurgeFlowTestFlags2,Z,#$10,L16784       ; bit 4: fan relay on during the purge test (ControlFlags944 bit 4)
+        BRCLR   >ControlFlags944,Z,#$10,L165E6           ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test
+        BRCLR   >PurgeFlowTestFlags2,Z,#$10,L16784       ; bit 4: ControlFlags944 bit 4 (fan relay off) was set when the purge test started; PurgeFlowTest compares it while the test runs
         BRA     L165EC
 L165E6:
-        BRSET   >PurgeFlowTestFlags2,Z,#$10,L16784       ; bit 4: fan relay on during the purge test (ControlFlags944 bit 4)
+        BRSET   >PurgeFlowTestFlags2,Z,#$10,L16784       ; bit 4: ControlFlags944 bit 4 (fan relay off) was set when the purge test started; PurgeFlowTest compares it while the test runs
 L165EC:
-        BRCLR   >ControlFlags944,Z,#$08,L165FA           ; bit 3: second fan relay, probably; driven only with A/C fitted
-        BRCLR   >PurgeFlowTestFlags2,Z,#$20,L16784       ; bit 5: fan relay 2 on during the purge test (ControlFlags944 bit 3)
+        BRCLR   >ControlFlags944,Z,#$08,L165FA           ; bit 3: second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted
+        BRCLR   >PurgeFlowTestFlags2,Z,#$20,L16784       ; bit 5: ControlFlags944 bit 3 (second fan relay off) was set when the purge test started; PurgeFlowTest compares it while the test runs
         BRA     L16600
 L165FA:
-        BRSET   >PurgeFlowTestFlags2,Z,#$20,L16784       ; bit 5: fan relay 2 on during the purge test (ControlFlags944 bit 3)
+        BRSET   >PurgeFlowTestFlags2,Z,#$20,L16784       ; bit 5: ControlFlags944 bit 3 (second fan relay off) was set when the purge test started; PurgeFlowTest compares it while the test runs
 L16600:
         CLRW    >Scratch2,Z
         BRSET   >Options0335,#$02,L1662E                 ; bit 1: leak detection pump fitted (LDP monitor and tests); copied to EquipmentFlags bit 3 at reset; set in 05007038, clear in 05293148AA
@@ -15109,12 +15109,12 @@ MilLampOutput:
         BRSET   >ControlFlagsC39,Z,#$10,L19EB2           ; bit 4: transmission MIL request (BusModuleFlags bit 0, DiagModeUpdate); EGR and OBD code read it
         BRCLR   >ControlFlagsC39,Z,#$08,L19EC4           ; bit 3: diagnostic mode bit mirrored into ControlFlags944 bit 7 (DiagModeInit)
         BCLR    >ControlFlagsC39,Z,#$08                  ; bit 3: diagnostic mode bit mirrored into ControlFlags944 bit 7 (DiagModeInit)
-        BSET    >ControlFlags944,Z,#$01                  ; bit 0: starter cut active (StarterCut)
+        BSET    >ControlFlags944,Z,#$01                  ; bit 0: starter relay output off when set (StarterCut, QSPI driver bit, active low): set while the engine runs or with the transmission in gear, cleared below StarterCutRpm so the starter can crank
         BRA     L19EC0
 L19EB2:
         BRSET   >ControlFlagsC39,Z,#$08,L19EC4           ; bit 3: diagnostic mode bit mirrored into ControlFlags944 bit 7 (DiagModeInit)
         BSET    >ControlFlagsC39,Z,#$08                  ; bit 3: diagnostic mode bit mirrored into ControlFlags944 bit 7 (DiagModeInit)
-        BCLR    >ControlFlags944,Z,#$01                  ; bit 0: starter cut active (StarterCut)
+        BCLR    >ControlFlags944,Z,#$01                  ; bit 0: starter relay output off when set (StarterCut, QSPI driver bit, active low): set while the engine runs or with the transmission in gear, cleared below StarterCutRpm so the starter can crank
 L19EC0:
         JSR     CcdTxA4
 L19EC4:
@@ -15133,10 +15133,10 @@ L19ED0:
         BRSET   <ChargeMonFlags,Z,#$04,L19ED8            ; bit 2: battery voltage low (BattLowVolts for BattLowSetCount passes, BatteryLowFlag); charge lamp
         BRCLR   <ChargeMonFlags,Z,#$01,L19EDE            ; bit 0: a fault with the charge-lamp flag was reported (ReportFault); charge lamp request
 L19ED8:
-        BCLR    >ControlFlags944,Z,#$02                  ; bit 1: toggled by ActuatorTestMain, not read
+        BCLR    >ControlFlags944,Z,#$02                  ; bit 1: toggled by ActuatorTestMain, not read; QSPI driver bit, active low, output off when set; QSPI driver bit, active low, output off when set
         BRA     L19EE2
 L19EDE:
-        BSET    >ControlFlags944,Z,#$02                  ; bit 1: toggled by ActuatorTestMain, not read
+        BSET    >ControlFlags944,Z,#$02                  ; bit 1: toggled by ActuatorTestMain, not read; QSPI driver bit, active low, output off when set; QSPI driver bit, active low, output off when set
 L19EE2:
         RTS
 
@@ -17132,7 +17132,7 @@ L1B328:
         BITB    #$80
         LBNE    L1B448
         ORAB    #$80
-        BRSET   >ControlFlags944,Z,#$04,L1B364           ; bit 2: EGR solenoid on (EgrEnable)
+        BRSET   >ControlFlags944,Z,#$04,L1B364           ; bit 2: EGR on when set (EgrEnable): the driver output (QSPI driver bit, active low) is then off, so the EGR solenoid is de-energized and passes vacuum to the EGR valve, probably; cleared with the engine stopped, before EgrOnDelay and on the EGR faults
         ANDB    #$BF
         BRA     L1B366
 L1B364:
@@ -17379,9 +17379,9 @@ L1B5C4:
         STE     >ControlFlags943,Z
         RTS
 L1B5CA:
-        BSET    >ControlFlags943,Z,#$01                  ; bit 0: A/C clutch relay on (AcCutLogic); the idle code reads it
+        BSET    >ControlFlags943,Z,#$01                  ; bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
         BRSET   >MainLoopCounter,Z,#$80,L1B5D8
-        BCLR    >ControlFlags943,Z,#$01                  ; bit 0: A/C clutch relay on (AcCutLogic); the idle code reads it
+        BCLR    >ControlFlags943,Z,#$01                  ; bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
 L1B5D8:
         RTS
 L1B5DA:
@@ -17397,22 +17397,22 @@ L1B5E4:
         BNE     L1B5FE
         BRA     L1B614
 L1B5F6:
-        BSET    >ControlFlags943,Z,#$04                  ; bit 2: output toggled by EgrOutputTest, not read
+        BSET    >ControlFlags943,Z,#$04                  ; bit 2: output toggled by EgrOutputTest, not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set
 L1B5FA:
-        BSET    >ControlFlags944,Z,#$20                  ; bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read
+        BSET    >ControlFlags944,Z,#$20                  ; bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set
 L1B5FE:
         BRSET   >Options0326,#$40,L1B60A                 ; bit 6: fan output variant (FanPwmMain, FanRelayControl, FanPwmOutputCheck, QspiOutputStatus, SwitchBitsCollect, output tests)
         BRCLR   >Options0326,#$20,L1B610                 ; bit 5: board variant (EquipmentDetect, SwitchInputsRead, VssPulseCalc, Isr_GPT_IC3, O2CellSelect, QspiOutputStatus, output tests)
 L1B60A:
         BRCLR   >EquipmentFlags,Z,#$80,L1B614            ; bit 7: A/C fitted (EquipmentDetect)
 L1B610:
-        BSET    >ControlFlags944,Z,#$08                  ; bit 3: second fan relay, probably; driven only with A/C fitted
+        BSET    >ControlFlags944,Z,#$08                  ; bit 3: second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted
 L1B614:
-        BSET    >ControlFlags944,Z,#$10                  ; bit 4: radiator fan relay, probably (FanControl, BusTempFlag, output test)
+        BSET    >ControlFlags944,Z,#$10                  ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test
         LDAB    <MainLoopCounter,Z
         CMPB    #$BA
         BCS     L1B622
-        BCLR    >ControlFlags944,Z,#$10                  ; bit 4: radiator fan relay, probably (FanControl, BusTempFlag, output test)
+        BCLR    >ControlFlags944,Z,#$10                  ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test
 L1B622:
         RTS
 L1B624:
@@ -17428,18 +17428,18 @@ L1B62E:
         BNE     L1B648
         BRA     L1B65E
 L1B640:
-        BSET    >ControlFlags943,Z,#$04                  ; bit 2: output toggled by EgrOutputTest, not read
+        BSET    >ControlFlags943,Z,#$04                  ; bit 2: output toggled by EgrOutputTest, not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set
 L1B644:
-        BSET    >ControlFlags944,Z,#$20                  ; bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read
+        BSET    >ControlFlags944,Z,#$20                  ; bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set
 L1B648:
         BRSET   >Options0326,#$40,L1B654                 ; bit 6: fan output variant (FanPwmMain, FanRelayControl, FanPwmOutputCheck, QspiOutputStatus, SwitchBitsCollect, output tests)
         BRCLR   >Options0326,#$20,L1B65A                 ; bit 5: board variant (EquipmentDetect, SwitchInputsRead, VssPulseCalc, Isr_GPT_IC3, O2CellSelect, QspiOutputStatus, output tests)
 L1B654:
         BRCLR   >EquipmentFlags,Z,#$80,L1B65E            ; bit 7: A/C fitted (EquipmentDetect)
 L1B65A:
-        BSET    >ControlFlags944,Z,#$08                  ; bit 3: second fan relay, probably; driven only with A/C fitted
+        BSET    >ControlFlags944,Z,#$08                  ; bit 3: second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted
 L1B65E:
-        BSET    >ControlFlags944,Z,#$10                  ; bit 4: radiator fan relay, probably (FanControl, BusTempFlag, output test)
+        BSET    >ControlFlags944,Z,#$10                  ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test
         LDAB    <MainLoopCounter,Z
         CMPB    #$BA
         BCS     L1B6A4
@@ -17452,20 +17452,20 @@ L1B65E:
         BNE     L1B682
         BRA     L1B6A0
 L1B67A:
-        BCLR    >ControlFlags943,Z,#$04                  ; bit 2: output toggled by EgrOutputTest, not read
+        BCLR    >ControlFlags943,Z,#$04                  ; bit 2: output toggled by EgrOutputTest, not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set
 L1B67E:
-        BCLR    >ControlFlags944,Z,#$20                  ; bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read
+        BCLR    >ControlFlags944,Z,#$20                  ; bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set
 L1B682:
         BRSET   >Options0326,#$40,L1B68E                 ; bit 6: fan output variant (FanPwmMain, FanRelayControl, FanPwmOutputCheck, QspiOutputStatus, SwitchBitsCollect, output tests)
         BRCLR   >Options0326,#$20,L1B694                 ; bit 5: board variant (EquipmentDetect, SwitchInputsRead, VssPulseCalc, Isr_GPT_IC3, O2CellSelect, QspiOutputStatus, output tests)
 L1B68E:
         BRCLR   >EquipmentFlags,Z,#$80,L1B6A0            ; bit 7: A/C fitted (EquipmentDetect)
 L1B694:
-        BCLR    >ControlFlags944,Z,#$08                  ; bit 3: second fan relay, probably; driven only with A/C fitted
+        BCLR    >ControlFlags944,Z,#$08                  ; bit 3: second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted
         BRSET   >Options032D,#$20,L1B6A0                 ; bit 5: fan relay variant (FanControl, output tests)
         BRA     L1B6A4
 L1B6A0:
-        BCLR    >ControlFlags944,Z,#$10                  ; bit 4: radiator fan relay, probably (FanControl, BusTempFlag, output test)
+        BCLR    >ControlFlags944,Z,#$10                  ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test
 L1B6A4:
         RTS
 
@@ -17525,18 +17525,18 @@ L1B70A:
         BNE     L1B724
         BRA     L1B73A
 L1B71C:
-        BSET    >ControlFlags943,Z,#$04                  ; bit 2: output toggled by EgrOutputTest, not read
+        BSET    >ControlFlags943,Z,#$04                  ; bit 2: output toggled by EgrOutputTest, not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set
 L1B720:
-        BSET    >ControlFlags944,Z,#$20                  ; bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read
+        BSET    >ControlFlags944,Z,#$20                  ; bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set
 L1B724:
         BRSET   >Options0326,#$40,L1B730                 ; bit 6: fan output variant (FanPwmMain, FanRelayControl, FanPwmOutputCheck, QspiOutputStatus, SwitchBitsCollect, output tests)
         BRCLR   >Options0326,#$20,L1B736                 ; bit 5: board variant (EquipmentDetect, SwitchInputsRead, VssPulseCalc, Isr_GPT_IC3, O2CellSelect, QspiOutputStatus, output tests)
 L1B730:
         BRCLR   >EquipmentFlags,Z,#$80,L1B73A            ; bit 7: A/C fitted (EquipmentDetect)
 L1B736:
-        BSET    >ControlFlags944,Z,#$08                  ; bit 3: second fan relay, probably; driven only with A/C fitted
+        BSET    >ControlFlags944,Z,#$08                  ; bit 3: second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted
 L1B73A:
-        BSET    >ControlFlags944,Z,#$10                  ; bit 4: radiator fan relay, probably (FanControl, BusTempFlag, output test)
+        BSET    >ControlFlags944,Z,#$10                  ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test
         LDAA    <Count3s,Z
         CLRB
         LDX     #$0003
@@ -17554,20 +17554,20 @@ L1B73A:
         BNE     L1B76C
         BRA     L1B78A
 L1B764:
-        BCLR    >ControlFlags943,Z,#$04                  ; bit 2: output toggled by EgrOutputTest, not read
+        BCLR    >ControlFlags943,Z,#$04                  ; bit 2: output toggled by EgrOutputTest, not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set
 L1B768:
-        BCLR    >ControlFlags944,Z,#$20                  ; bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read
+        BCLR    >ControlFlags944,Z,#$20                  ; bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set
 L1B76C:
         BRSET   >Options0326,#$40,L1B778                 ; bit 6: fan output variant (FanPwmMain, FanRelayControl, FanPwmOutputCheck, QspiOutputStatus, SwitchBitsCollect, output tests)
         BRCLR   >Options0326,#$20,L1B77E                 ; bit 5: board variant (EquipmentDetect, SwitchInputsRead, VssPulseCalc, Isr_GPT_IC3, O2CellSelect, QspiOutputStatus, output tests)
 L1B778:
         BRCLR   >EquipmentFlags,Z,#$80,L1B78A            ; bit 7: A/C fitted (EquipmentDetect)
 L1B77E:
-        BCLR    >ControlFlags944,Z,#$08                  ; bit 3: second fan relay, probably; driven only with A/C fitted
+        BCLR    >ControlFlags944,Z,#$08                  ; bit 3: second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted
         BRSET   >Options032D,#$20,L1B78A                 ; bit 5: fan relay variant (FanControl, output tests)
         BRA     L1B7C8
 L1B78A:
-        BCLR    >ControlFlags944,Z,#$10                  ; bit 4: radiator fan relay, probably (FanControl, BusTempFlag, output test)
+        BCLR    >ControlFlags944,Z,#$10                  ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test
         BRA     L1B7C8
 L1B790:
         BRSET   >Options032C,#$02,L1B7B0                 ; bit 1: ignition output variant (Isr_GPT_IC1, OutputTestOcFire)
@@ -17831,11 +17831,11 @@ OutputTestLdp:
 L1B9FE:
         RTS
 L1BA00:
-        BSET    >ControlFlags944,Z,#$38                  ; bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read; bit 4: radiator fan relay, probably (FanControl, BusTempFlag, output test); bit 3: second fan relay, probably; driven only with A/C fitted
+        BSET    >ControlFlags944,Z,#$38                  ; bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test; bit 3: second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted
         LDAB    <MainLoopCounter,Z
         CMPB    #$BA
         BCS     L1BA0E
-        BCLR    >ControlFlags944,Z,#$20                  ; bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read
+        BCLR    >ControlFlags944,Z,#$20                  ; bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set
 L1BA0E:
         RTS
 
@@ -20707,7 +20707,7 @@ L1D9A0:
         LDAB    >AfterStartSparkStep,Z
         CMPB    >AfterStartSparkStart,Z
         BCC     L1D9BE
-        BRSET   >ControlFlags943,Z,#$01,L1D9E4           ; bit 0: A/C clutch relay on (AcCutLogic); the idle code reads it
+        BRSET   >ControlFlags943,Z,#$01,L1D9E4           ; bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
 L1D9BE:
         ASL     >AfterStartSparkFlags,Z
         ASL     >AfterStartSparkFlags,Z
@@ -20725,7 +20725,7 @@ L1D9E4:
         BRA     L1DA32
 L1D9E6:
         JSR     AfterStartSparkLookup
-        BRCLR   >ControlFlags943,Z,#$01,L1D9FA           ; bit 0: A/C clutch relay on (AcCutLogic); the idle code reads it
+        BRCLR   >ControlFlags943,Z,#$01,L1D9FA           ; bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
         LDAB    >AfterStartSparkStep,Z
         CMPB    >AfterStartSparkStart,Z
         BCS     L1DA32
@@ -21038,7 +21038,7 @@ L1DCF8:
         BNE     L1DD1E
         LDE     >AcSparkRateChangeMin
         LDAA    >AcSparkHoldCount
-        BRCLR   >ControlFlags943,Z,#$01,L1DD14           ; bit 0: A/C clutch relay on (AcCutLogic); the idle code reads it
+        BRCLR   >ControlFlags943,Z,#$01,L1DD14           ; bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
         LDE     >AcSparkRateChangeMinAcOn
         LDAA    >AcSparkHoldCountAcOn
 L1DD14:
@@ -21055,7 +21055,7 @@ L1DD1E:
 L1DD2C:
         TBA
         LDX     #AcSparkRateDown
-        BRCLR   >ControlFlags943,Z,#$01,L1DD3C           ; bit 0: A/C clutch relay on (AcCutLogic); the idle code reads it
+        BRCLR   >ControlFlags943,Z,#$01,L1DD3C           ; bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
         LDX     #AcSparkRateDownAcOn
 L1DD3C:
         BRA     L1DD4A
@@ -21113,7 +21113,7 @@ L1DDA0:
         LBRA    L1DE90
 L1DDBC:
         BSET    >IacAcFlags,Z,#$20                       ; bit 5: A/C clutch spark correction active (AcClutchSpark)
-        BRCLR   >ControlFlags943,Z,#$01,L1DE6C           ; bit 0: A/C clutch relay on (AcCutLogic); the idle code reads it
+        BRCLR   >ControlFlags943,Z,#$01,L1DE6C           ; bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
         BRSET   >IacAcFlags,Z,#$10,L1DDFC                ; bit 4: idle air A/C step applied (IdleTargetControl, AcCutLogic)
         CLR     >AcSparkWindow,Z
         LDAA    >AcClutchSparkHoldTime,Z

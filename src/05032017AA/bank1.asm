@@ -149,7 +149,7 @@ L101A8:
         CMPA    >DecelCutSpeedMax2
         BHI     L101C8
 L101C2:
-        BRCLR   >ControlFlags943,Z,#$01,L102FE           ; bit 0: A/C clutch relay on (AcCutLogic); the idle code reads it
+        BRCLR   >ControlFlags943,Z,#$01,L102FE           ; bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
 L101C8:
         LDAA    >DecelResumeTimer,Z
         LBEQ    L102F2
@@ -201,7 +201,7 @@ L10262:
         LBCS    L102D2
         STAB    <Scratch0,Z
         LDAA    >CoolantTemp,Z
-        BRSET   >ControlFlags943,Z,#$01,L102AC           ; bit 0: A/C clutch relay on (AcCutLogic); the idle code reads it
+        BRSET   >ControlFlags943,Z,#$01,L102AC           ; bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
         LDX     #DecelCutMinRpmCoolant
         JSR     Lookup2D
         STAA    <Scratch2,Z
@@ -400,7 +400,7 @@ L1048A:
         CMPB    >IdleFlareAcRpmOn
         BCS     L104A2
         BRSET   >Options033A,#$80,L1049C                 ; bit 7: idle flare check off (IdleFlareCheck skips when set)
-        BRCLR   >ControlFlags943,Z,#$01,L104BE           ; bit 0: A/C clutch relay on (AcCutLogic); the idle code reads it
+        BRCLR   >ControlFlags943,Z,#$01,L104BE           ; bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
 L1049C:
         BSET    >IdleFlareFlags,Z,#$40                   ; bit 6: idle flare with the A/C clutch condition met (IdleFlareCheck); event corrections, closed loop and O2 cross check read it
         BRA     L104C2
@@ -409,7 +409,7 @@ L104A2:
         CMPB    >IdleFlareAcRpmOff
         BCS     L104BE
         BRSET   >Options033A,#$80,L104C2                 ; bit 7: idle flare check off (IdleFlareCheck skips when set)
-        BRSET   >ControlFlags943,Z,#$01,L104C2           ; bit 0: A/C clutch relay on (AcCutLogic); the idle code reads it
+        BRSET   >ControlFlags943,Z,#$01,L104C2           ; bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
 L104BA:
         BCLR    >IdleFlareFlags,Z,#$80                   ; bit 7: idle flare: rpm above IdleFlareRpmOn (off below IdleFlareRpmOff) (IdleFlareCheck)
 L104BE:
@@ -2673,7 +2673,7 @@ L11BE2:
         LDAB    >Map,Z
         CMPB    >EventFuelMapMin
         BCS     L11C0A
-        BRSET   >ControlFlags943,Z,#$01,L11C0A           ; bit 0: A/C clutch relay on (AcCutLogic); the idle code reads it
+        BRSET   >ControlFlags943,Z,#$01,L11C0A           ; bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
         LDX     #$1E05
         LDY     #$87A6
         LDAB    #$02
@@ -11371,7 +11371,7 @@ L193EA:
 ; Called from: IdleControl
 ;---------------------------------------------------------------------------------------------------
 IacLearn:
-        BRCLR   >ControlFlags943,Z,#$01,L193FE           ; bit 0: A/C clutch relay on (AcCutLogic); the idle code reads it
+        BRCLR   >ControlFlags943,Z,#$01,L193FE           ; bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
         LDAA    >IacAcClutchHold
         STAA    >IacAcClutchTimer,Z
         LBRA    L19496
@@ -11866,7 +11866,7 @@ L198C4:
         BEQ     L198CE
         DEC     >IacAcBusTimer,Z
 L198CE:
-        BRSET   >AcFlags,Z,#$80,L19928                   ; bit 7: A/C clutch engaged (AcClutchControl); set at reset
+        BRSET   >AcFlags,Z,#$80,L19928                   ; bit 7: A/C off when set (AcClutchControl): the debounced copy of bit 6, which it follows after AcClutchTimer; set at once with bit 6 for a refrigerant pressure or battery temperature fault and at reset; AcCutLogic switches the clutch relay on only while it is clear
         BRCLR   >AcFlags,Z,#$10,L1995C                   ; bit 4: A/C idle bump pending, probably (IdleTargetControl); set at reset
         BRCLR   >Options033A,#$08,L1991C                 ; bit 3: selects a branch in IdleTargetControl
         BRSET   >IacAcFlags,Z,#$08,L19910                ; bit 3: A/C request from the transmission module on the bus (IdleTargetControl)
@@ -11885,7 +11885,7 @@ L19910:
         BRCLR   >IacAcFlags,Z,#$04,L19958                ; bit 2: bus message bit 5 (CcdReceive, PciReceive), read by IdleTargetControl
 L1991C:
         BCLR    >AcFlags,Z,#$10                          ; bit 4: A/C idle bump pending, probably (IdleTargetControl); set at reset
-        BRCLR   >ControlFlags943,Z,#$01,L19958           ; bit 0: A/C clutch relay on (AcCutLogic); the idle code reads it
+        BRCLR   >ControlFlags943,Z,#$01,L19958           ; bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
         BRA     L19952
 L19928:
         BRCLR   >IacAcFlags,Z,#$08,L1993E                ; bit 3: A/C request from the transmission module on the bus (IdleTargetControl)
@@ -11897,7 +11897,7 @@ L1993E:
         CLR     >IacAcBusTimer,Z
         BRSET   >AcFlags,Z,#$10,L1995C                   ; bit 4: A/C idle bump pending, probably (IdleTargetControl); set at reset
         BSET    >AcFlags,Z,#$10                          ; bit 4: A/C idle bump pending, probably (IdleTargetControl); set at reset
-        BRSET   >ControlFlags943,Z,#$01,L19958           ; bit 0: A/C clutch relay on (AcCutLogic); the idle code reads it
+        BRSET   >ControlFlags943,Z,#$01,L19958           ; bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
 L19952:
         BSET    >IdleFlags3,Z,#$10                       ; bit 4: A/C idle bump waiting for the clutch (IdleTargetControl)
         BRA     L1995C
@@ -11962,7 +11962,7 @@ L199F2:
         BCLR    >IdleFlags6,Z,#$06                       ; bit 2: idle step state, cleared with IdleFlags5 bits 3-4 (IdleTargetControl); bit 1: gear-step idle air step applied (IdleTargetControl)
         BCLR    >IdleFlags5,Z,#$A0                       ; bit 7: gear idle step state (IdleTargetControl); bit 5: gear idle step state (IdleTargetControl)
         BSET    >IdleAcFlags,Z,#$C0                      ; bit 7: A/C idle step active (IdleTargetControl); AcClutchControl reads it; bit 6: set with bit 7 when the A/C idle step starts
-        BSET    >AcFlags,Z,#$20                          ; bit 5: A/C idle step active (IdleTargetControl); set at reset
+        BSET    >AcFlags,Z,#$20                          ; bit 5: A/C held off by the idle code when set (IdleTargetControl sets it, for example while SegmentRpm is below IacLowRpm; set at reset); AcCutLogic then sets ControlFlags943 bit 0 (clutch relay off)
         BCLR    >IdleFlags3,Z,#$10                       ; bit 4: A/C idle bump waiting for the clutch (IdleTargetControl)
         CLR     >IacShiftTimer,Z
         LDAA    >IacEventTimerInit
@@ -12011,7 +12011,7 @@ L19A88:
         LDD     #$FFFF
         JSR     IacShiftKick
 L19A9C:
-        BSET    >AcFlags,Z,#$20                          ; bit 5: A/C idle step active (IdleTargetControl); set at reset
+        BSET    >AcFlags,Z,#$20                          ; bit 5: A/C held off by the idle code when set (IdleTargetControl sets it, for example while SegmentRpm is below IacLowRpm; set at reset); AcCutLogic then sets ControlFlags943 bit 0 (clutch relay off)
         BCLR    >IdleFlags3,Z,#$10                       ; bit 4: A/C idle bump waiting for the clutch (IdleTargetControl)
         BCLR    >IdleAcFlags,Z,#$01                      ; bit 0: A/C idle state bit (IdleTargetControl, AcCutLogic)
         CLR     >IacShiftTimer,Z
@@ -12063,8 +12063,8 @@ L19B38:
 L19B46:
         BRCLR   >IdleFlags7,Z,#$02,L19C42                ; bit 1: A/C idle bump not handled yet (IdleTargetControl)
         BCLR    >IdleFlags7,Z,#$02                       ; bit 1: A/C idle bump not handled yet (IdleTargetControl)
-        BRSET   >ControlFlags943,Z,#$01,L19C42           ; bit 0: A/C clutch relay on (AcCutLogic); the idle code reads it
-        BRSET   >AcFlags,Z,#$80,L19C42                   ; bit 7: A/C clutch engaged (AcClutchControl); set at reset
+        BRSET   >ControlFlags943,Z,#$01,L19C42           ; bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
+        BRSET   >AcFlags,Z,#$80,L19C42                   ; bit 7: A/C off when set (AcClutchControl): the debounced copy of bit 6, which it follows after AcClutchTimer; set at once with bit 6 for a refrigerant pressure or battery temperature fault and at reset; AcCutLogic switches the clutch relay on only while it is clear
         LDAA    >VehicleSpeed,Z
         CMPA    >IacRollSpeedMin
         LBCS    L19C42
@@ -12194,7 +12194,7 @@ L19CB8:
         LBCS    L19F1A
         BRSET   >IdleAcFlags,Z,#$80,L19F1A               ; bit 7: A/C idle step active (IdleTargetControl); AcClutchControl reads it
         BRCLR   >IdleFlags3,Z,#$10,L19F1A                ; bit 4: A/C idle bump waiting for the clutch (IdleTargetControl)
-        BRSET   >AcFlags,Z,#$80,L19CE6                   ; bit 7: A/C clutch engaged (AcClutchControl); set at reset
+        BRSET   >AcFlags,Z,#$80,L19CE6                   ; bit 7: A/C off when set (AcClutchControl): the debounced copy of bit 6, which it follows after AcClutchTimer; set at once with bit 6 for a refrigerant pressure or battery temperature fault and at reset; AcCutLogic switches the clutch relay on only while it is clear
         LDAA    #$05
         CMPA    >IdleTargetB02,Z
         BLS     L19CE6
@@ -12202,7 +12202,7 @@ L19CB8:
         LBRA    L19F1A
 L19CE6:
         BRCLR   >IdleFlags,Z,#$80,L19E2C                 ; bit 7: closed throttle while rolling at or above IdleRollSpeed (coast), or IacStepFlags bit 0 (IdleStateUpdate)
-        BRSET   >AcFlags,Z,#$80,L19D9E                   ; bit 7: A/C clutch engaged (AcClutchControl); set at reset
+        BRSET   >AcFlags,Z,#$80,L19D9E                   ; bit 7: A/C off when set (AcClutchControl): the debounced copy of bit 6, which it follows after AcClutchTimer; set at once with bit 6 for a refrigerant pressure or battery temperature fault and at reset; AcCutLogic switches the clutch relay on only while it is clear
 L19CF2:
         TST     >IacKickTimer,Z
         LBNE    L19F1A
@@ -12234,9 +12234,9 @@ L19D46:
         LDAA    >IacGearStepCount
         STAA    >IacGearSteps,Z
         BCLR    >IdleFlags3,Z,#$10                       ; bit 4: A/C idle bump waiting for the clutch (IdleTargetControl)
-        BCLR    >AcFlags,Z,#$20                          ; bit 5: A/C idle step active (IdleTargetControl); set at reset
-        BRCLR   >AcFlags,Z,#$80,L1A536                   ; bit 7: A/C clutch engaged (AcClutchControl); set at reset
-        BSET    >AcFlags,Z,#$20                          ; bit 5: A/C idle step active (IdleTargetControl); set at reset
+        BCLR    >AcFlags,Z,#$20                          ; bit 5: A/C held off by the idle code when set (IdleTargetControl sets it, for example while SegmentRpm is below IacLowRpm; set at reset); AcCutLogic then sets ControlFlags943 bit 0 (clutch relay off)
+        BRCLR   >AcFlags,Z,#$80,L1A536                   ; bit 7: A/C off when set (AcClutchControl): the debounced copy of bit 6, which it follows after AcClutchTimer; set at once with bit 6 for a refrigerant pressure or battery temperature fault and at reset; AcCutLogic switches the clutch relay on only while it is clear
+        BSET    >AcFlags,Z,#$20                          ; bit 5: A/C held off by the idle code when set (IdleTargetControl sets it, for example while SegmentRpm is below IacLowRpm; set at reset); AcCutLogic then sets ControlFlags943 bit 0 (clutch relay off)
         LBRA    L1A536
 L19D80:
         LDAA    <IacPosition,Z
@@ -12273,9 +12273,9 @@ L19DE6:
         LDD     #$FFFF
         JSR     IacShiftKick
         BCLR    >IdleFlags3,Z,#$10                       ; bit 4: A/C idle bump waiting for the clutch (IdleTargetControl)
-        BSET    >AcFlags,Z,#$20                          ; bit 5: A/C idle step active (IdleTargetControl); set at reset
-        BRSET   >AcFlags,Z,#$80,L1A536                   ; bit 7: A/C clutch engaged (AcClutchControl); set at reset
-        BCLR    >AcFlags,Z,#$20                          ; bit 5: A/C idle step active (IdleTargetControl); set at reset
+        BSET    >AcFlags,Z,#$20                          ; bit 5: A/C held off by the idle code when set (IdleTargetControl sets it, for example while SegmentRpm is below IacLowRpm; set at reset); AcCutLogic then sets ControlFlags943 bit 0 (clutch relay off)
+        BRSET   >AcFlags,Z,#$80,L1A536                   ; bit 7: A/C off when set (AcClutchControl): the debounced copy of bit 6, which it follows after AcClutchTimer; set at once with bit 6 for a refrigerant pressure or battery temperature fault and at reset; AcCutLogic switches the clutch relay on only while it is clear
+        BCLR    >AcFlags,Z,#$20                          ; bit 5: A/C held off by the idle code when set (IdleTargetControl sets it, for example while SegmentRpm is below IacLowRpm; set at reset); AcCutLogic then sets ControlFlags943 bit 0 (clutch relay off)
         LBRA    L1A536
 L19E0E:
         LDAA    <IacPosition,Z
@@ -12290,7 +12290,7 @@ L19E2C:
         BRCLR   >ThrottleState,Z,#$01,L19F1A             ; bit 0: idle: closed throttle and vehicle speed below IdleRollSpeed (IdleStateUpdate)
         TST     >DashpotTimerMoving,Z
         LBNE    L19F1A
-        BRCLR   >AcFlags,Z,#$80,L19EAA                   ; bit 7: A/C clutch engaged (AcClutchControl); set at reset
+        BRCLR   >AcFlags,Z,#$80,L19EAA                   ; bit 7: A/C off when set (AcClutchControl): the debounced copy of bit 6, which it follows after AcClutchTimer; set at once with bit 6 for a refrigerant pressure or battery temperature fault and at reset; AcCutLogic switches the clutch relay on only while it is clear
 L19E40:
         BRSET   >IdleFlags2,Z,#$80,L19F1A                ; bit 7: shift idle timer running (IacShiftTimer not zero, IdleTargetControl)
         BRSET   >IdleFlags5,Z,#$10,L19E60                ; bit 4: idle step state, cleared with IdleFlags bits 2-3 (IdleTargetControl)
@@ -12305,9 +12305,9 @@ L19E60:
         LDD     #$FFFF
         JSR     IacShiftKick
         BCLR    >IdleFlags3,Z,#$10                       ; bit 4: A/C idle bump waiting for the clutch (IdleTargetControl)
-        BSET    >AcFlags,Z,#$20                          ; bit 5: A/C idle step active (IdleTargetControl); set at reset
-        BRSET   >AcFlags,Z,#$80,L1A536                   ; bit 7: A/C clutch engaged (AcClutchControl); set at reset
-        BCLR    >AcFlags,Z,#$20                          ; bit 5: A/C idle step active (IdleTargetControl); set at reset
+        BSET    >AcFlags,Z,#$20                          ; bit 5: A/C held off by the idle code when set (IdleTargetControl sets it, for example while SegmentRpm is below IacLowRpm; set at reset); AcCutLogic then sets ControlFlags943 bit 0 (clutch relay off)
+        BRSET   >AcFlags,Z,#$80,L1A536                   ; bit 7: A/C off when set (AcClutchControl): the debounced copy of bit 6, which it follows after AcClutchTimer; set at once with bit 6 for a refrigerant pressure or battery temperature fault and at reset; AcCutLogic switches the clutch relay on only while it is clear
+        BCLR    >AcFlags,Z,#$20                          ; bit 5: A/C held off by the idle code when set (IdleTargetControl sets it, for example while SegmentRpm is below IacLowRpm; set at reset); AcCutLogic then sets ControlFlags943 bit 0 (clutch relay off)
         LBRA    L1A536
 L19E88:
         LDAA    <IacPosition,Z
@@ -12335,9 +12335,9 @@ L19ECA:
         JSR     IacShiftKick
         CLR     >IdleTargetB02,Z
         BCLR    >IdleFlags3,Z,#$10                       ; bit 4: A/C idle bump waiting for the clutch (IdleTargetControl)
-        BCLR    >AcFlags,Z,#$20                          ; bit 5: A/C idle step active (IdleTargetControl); set at reset
-        BRCLR   >AcFlags,Z,#$80,L1A536                   ; bit 7: A/C clutch engaged (AcClutchControl); set at reset
-        BSET    >AcFlags,Z,#$20                          ; bit 5: A/C idle step active (IdleTargetControl); set at reset
+        BCLR    >AcFlags,Z,#$20                          ; bit 5: A/C held off by the idle code when set (IdleTargetControl sets it, for example while SegmentRpm is below IacLowRpm; set at reset); AcCutLogic then sets ControlFlags943 bit 0 (clutch relay off)
+        BRCLR   >AcFlags,Z,#$80,L1A536                   ; bit 7: A/C off when set (AcClutchControl): the debounced copy of bit 6, which it follows after AcClutchTimer; set at once with bit 6 for a refrigerant pressure or battery temperature fault and at reset; AcCutLogic switches the clutch relay on only while it is clear
+        BSET    >AcFlags,Z,#$20                          ; bit 5: A/C held off by the idle code when set (IdleTargetControl sets it, for example while SegmentRpm is below IacLowRpm; set at reset); AcCutLogic then sets ControlFlags943 bit 0 (clutch relay off)
         LBRA    L1A536
 L19EFC:
         LDAA    <IacPosition,Z
@@ -12736,7 +12736,7 @@ L1A372:
         BRCLR   >IdleFlags3,Z,#$10,L1A4FA                ; bit 4: A/C idle bump waiting for the clutch (IdleTargetControl)
         TST     >IacAccelTimer,Z
         LBNE    L1A4FA
-        BRSET   >AcFlags,Z,#$80,L1A48E                   ; bit 7: A/C clutch engaged (AcClutchControl); set at reset
+        BRSET   >AcFlags,Z,#$80,L1A48E                   ; bit 7: A/C off when set (AcClutchControl): the debounced copy of bit 6, which it follows after AcClutchTimer; set at once with bit 6 for a refrigerant pressure or battery temperature fault and at reset; AcCutLogic switches the clutch relay on only while it is clear
 L1A3A6:
         LDD     >SegmentRpm,Z
         CPD     >AcRelayRpmLow
@@ -12787,9 +12787,9 @@ L1A426:
         BRCLR   >IacAcFlags,Z,#$80,L1A438                ; bit 7: A/C clutch spark hold during a shift step (AcClutchSpark)
         BRCLR   >IacAcFlags,Z,#$40,L1A536                ; bit 6: A/C clutch spark hold time reached (AcClutchSpark)
 L1A438:
-        BCLR    >AcFlags,Z,#$20                          ; bit 5: A/C idle step active (IdleTargetControl); set at reset
-        BRCLR   >AcFlags,Z,#$80,L1A446                   ; bit 7: A/C clutch engaged (AcClutchControl); set at reset
-        BSET    >AcFlags,Z,#$20                          ; bit 5: A/C idle step active (IdleTargetControl); set at reset
+        BCLR    >AcFlags,Z,#$20                          ; bit 5: A/C held off by the idle code when set (IdleTargetControl sets it, for example while SegmentRpm is below IacLowRpm; set at reset); AcCutLogic then sets ControlFlags943 bit 0 (clutch relay off)
+        BRCLR   >AcFlags,Z,#$80,L1A446                   ; bit 7: A/C off when set (AcClutchControl): the debounced copy of bit 6, which it follows after AcClutchTimer; set at once with bit 6 for a refrigerant pressure or battery temperature fault and at reset; AcCutLogic switches the clutch relay on only while it is clear
+        BSET    >AcFlags,Z,#$20                          ; bit 5: A/C held off by the idle code when set (IdleTargetControl sets it, for example while SegmentRpm is below IacLowRpm; set at reset); AcCutLogic then sets ControlFlags943 bit 0 (clutch relay off)
 L1A446:
         BCLR    >IdleFlags3,Z,#$10                       ; bit 4: A/C idle bump waiting for the clutch (IdleTargetControl)
         BCLR    >IdleFlags8,Z,#$02                       ; bit 1: gear idle steps still to apply (IdleTargetControl); FanRelayControl reads it
@@ -12855,14 +12855,14 @@ L1A4DC:
         BCLR    >IdleFlags6,Z,#$04                       ; bit 2: idle step state, cleared with IdleFlags5 bits 3-4 (IdleTargetControl)
         BCLR    >IdleFlags8,Z,#$02                       ; bit 1: gear idle steps still to apply (IdleTargetControl); FanRelayControl reads it
         BCLR    >IdleFlags3,Z,#$10                       ; bit 4: A/C idle bump waiting for the clutch (IdleTargetControl)
-        BSET    >AcFlags,Z,#$20                          ; bit 5: A/C idle step active (IdleTargetControl); set at reset
-        BRSET   >AcFlags,Z,#$80,L1A536                   ; bit 7: A/C clutch engaged (AcClutchControl); set at reset
-        BCLR    >AcFlags,Z,#$20                          ; bit 5: A/C idle step active (IdleTargetControl); set at reset
+        BSET    >AcFlags,Z,#$20                          ; bit 5: A/C held off by the idle code when set (IdleTargetControl sets it, for example while SegmentRpm is below IacLowRpm; set at reset); AcCutLogic then sets ControlFlags943 bit 0 (clutch relay off)
+        BRSET   >AcFlags,Z,#$80,L1A536                   ; bit 7: A/C off when set (AcClutchControl): the debounced copy of bit 6, which it follows after AcClutchTimer; set at once with bit 6 for a refrigerant pressure or battery temperature fault and at reset; AcCutLogic switches the clutch relay on only while it is clear
+        BCLR    >AcFlags,Z,#$20                          ; bit 5: A/C held off by the idle code when set (IdleTargetControl sets it, for example while SegmentRpm is below IacLowRpm; set at reset); AcCutLogic then sets ControlFlags943 bit 0 (clutch relay off)
         LBRA    L1A536
 L1A4FA:
         LDAA    <ScratchA,Z
         BRSET   >IdleAcFlags,Z,#$80,L1A50E               ; bit 7: A/C idle step active (IdleTargetControl); AcClutchControl reads it
-        BRSET   >AcFlags,Z,#$20,L1A50E                   ; bit 5: A/C idle step active (IdleTargetControl); set at reset
+        BRSET   >AcFlags,Z,#$20,L1A50E                   ; bit 5: A/C held off by the idle code when set (IdleTargetControl sets it, for example while SegmentRpm is below IacLowRpm; set at reset); AcCutLogic then sets ControlFlags943 bit 0 (clutch relay off)
         ADDA    <ScratchB,Z
         BCC     L1A50E
         LDAA    #$FF
@@ -13112,7 +13112,7 @@ L1A758:
         BRSET   >Options032E,#$40,L1A76A                 ; bit 6: manual transmission: GearStateUpdate and the park/neutral monitor are skipped
         BRCLR   >DriveFlags,Z,#$20,L1A7FE                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
 L1A76A:
-        BRCLR   >ControlFlags943,Z,#$01,L1A7FE           ; bit 0: A/C clutch relay on (AcCutLogic); the idle code reads it
+        BRCLR   >ControlFlags943,Z,#$01,L1A7FE           ; bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
         LDAA    >Map,Z
         SUBA    <Scratch7,Z
         BCC     L1A77A
@@ -13257,7 +13257,7 @@ L1A8E6:
         BRCLR   >FlexLearnFlags,Z,#$80,L1A8FE            ; bit 7: cold start: coolant below FlexLearnColdCoolantMax at the start of learning (FlexColdStart)
         BRSET   >FlexLearnFlags,Z,#$20,L1A980            ; bit 5: refuel detected: fuel level rose or was below FlexRefuelLevelMax at start (FlexLearnMain, FlexLearnInitRun)
 L1A8FE:
-        BRCLR   >ControlFlags943,Z,#$01,L1A980           ; bit 0: A/C clutch relay on (AcCutLogic); the idle code reads it
+        BRCLR   >ControlFlags943,Z,#$01,L1A980           ; bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
         LDAA    >IdleFlags5,Z
         BITA    #$1C
         LBNE    L1A980
@@ -13510,7 +13510,7 @@ L1AB3A:
         LDAB    <Scratch4,Z
         CLRA
         ADE
-        BRSET   >AcFlags,Z,#$20,L1AB66                   ; bit 5: A/C idle step active (IdleTargetControl); set at reset
+        BRSET   >AcFlags,Z,#$20,L1AB66                   ; bit 5: A/C held off by the idle code when set (IdleTargetControl sets it, for example while SegmentRpm is below IacLowRpm; set at reset); AcCutLogic then sets ControlFlags943 bit 0 (clutch relay off)
         LDAB    >IacLearned,Z
         CLRA
         ADE
@@ -13596,7 +13596,7 @@ IdleMapTargetCalc:
         JSR     Lookup2D
         CLRA
         ADE
-        BRSET   >ControlFlags943,Z,#$01,L1AC2A           ; bit 0: A/C clutch relay on (AcCutLogic); the idle code reads it
+        BRSET   >ControlFlags943,Z,#$01,L1AC2A           ; bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
         LDAA    >IacLearned,Z
         LDX     #IdleMapAdderIac
         LDAB    >FuelModeFlags2,Z
@@ -14002,7 +14002,7 @@ L1B038:
         JSR     Blend16
         AIS     #$04
         STAB    >AcSensorFiltered,Z
-        BRSET   >ControlFlags943,Z,#$01,L1B084           ; bit 0: A/C clutch relay on (AcCutLogic); the idle code reads it
+        BRSET   >ControlFlags943,Z,#$01,L1B084           ; bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
         LDAA    >AcSensorFiltered,Z
         STAA    >IacAcSensorLatched,Z
         BSET    >IdleFlags6,Z,#$01                       ; bit 0: A/C sensor value latched before the clutch engaged (IacBaseCalc)
@@ -14082,7 +14082,7 @@ L1B140:
         STAA    >IdleRampBlockTimer,Z
 L1B154:
         BRSET   >Options033A,#$40,L1B16E                 ; bit 6: selects a branch in IdleRpmTarget
-        BRSET   >ControlFlags943,Z,#$01,L1B16E           ; bit 0: A/C clutch relay on (AcCutLogic); the idle code reads it
+        BRSET   >ControlFlags943,Z,#$01,L1B16E           ; bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
         LDAA    >IdleRampBlockAcOff
         CMPA    >IdleRampBlockTimer,Z
         BLS     L1B16E
@@ -14357,7 +14357,7 @@ L1B482:
         LBRA    L1B518
 L1B496:
         BRSET   >Options033A,#$40,L1B4AA                 ; bit 6: selects a branch in IdleRpmTarget
-        BRSET   >AcFlags,Z,#$40,L1B4AA                   ; bit 6: A/C engaged for idle and purge test (AcClutchControl), cleared separately from bit 7
+        BRSET   >AcFlags,Z,#$40,L1B4AA                   ; bit 6: A/C off request when set (AcClutchControl): cleared while the A/C switch (or the bus request) asks for A/C, set when it does not, outside the refrigerant pressure window, with bus message bit 4 (bit 2) or held by the purge test; bit 7 follows it after the delay
         BSET    >IdleFlags3,Z,#$20                       ; bit 5: idle step after shift requested (IdleRpmTarget; cleared when SegmentRpm passes IacGearRpmEnd)
         LBRA    L1B518
 L1B4AA:
@@ -14513,7 +14513,7 @@ L1B680:
         CLR     >IdleFlags9,Z
 L1B696:
         BRCLR   >OutputTestFlags,Z,#$40,L1B6BA           ; bit 6: EEPROM test pattern $4AB5 found (Reset, OutputTestEeprom); AcCutLogic and IdleRpmTarget read it
-        BRSET   >AcFlags,Z,#$80,L1B6BA                   ; bit 7: A/C clutch engaged (AcClutchControl); set at reset
+        BRSET   >AcFlags,Z,#$80,L1B6BA                   ; bit 7: A/C off when set (AcClutchControl): the debounced copy of bit 6, which it follows after AcClutchTimer; set at once with bit 6 for a refrigerant pressure or battery temperature fault and at reset; AcCutLogic switches the clutch relay on only while it is clear
         LDD     >Count3s,Z
         CPD     #$063A
         BLS     L1B6BA
@@ -15785,7 +15785,7 @@ L1D548:
         LDAB    >AfterStartSparkStep,Z
         CMPB    >AfterStartSparkStart,Z
         BCC     L1D566
-        BRSET   >ControlFlags943,Z,#$01,L1D58C           ; bit 0: A/C clutch relay on (AcCutLogic); the idle code reads it
+        BRSET   >ControlFlags943,Z,#$01,L1D58C           ; bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
 L1D566:
         ASL     >AfterStartSparkFlags,Z
         ASL     >AfterStartSparkFlags,Z
@@ -15803,7 +15803,7 @@ L1D58C:
         BRA     L1D5DA
 L1D58E:
         JSR     AfterStartSparkLookup
-        BRCLR   >ControlFlags943,Z,#$01,L1D5A2           ; bit 0: A/C clutch relay on (AcCutLogic); the idle code reads it
+        BRCLR   >ControlFlags943,Z,#$01,L1D5A2           ; bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
         LDAB    >AfterStartSparkStep,Z
         CMPB    >AfterStartSparkStart,Z
         BCS     L1D5DA
@@ -16111,7 +16111,7 @@ AcSparkRate:
 L1D8AE:
         TBA
         LDX     #Tab2D_2A6A
-        BRCLR   >ControlFlags943,Z,#$01,L1D8CC           ; bit 0: A/C clutch relay on (AcCutLogic); the idle code reads it
+        BRCLR   >ControlFlags943,Z,#$01,L1D8CC           ; bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
         LDX     #Tab2D_2A76
         BRA     L1D8CC
 L1D8C0:
@@ -16176,7 +16176,7 @@ L1D958:
         BSET    >IacAcFlags,Z,#$01                       ; bit 0: A/C clutch spark rate step (AcClutchSpark, read by AcSparkRate)
 L1D95C:
         BSET    >IacAcFlags,Z,#$20                       ; bit 5: A/C clutch spark correction active (AcClutchSpark)
-        BRCLR   >ControlFlags943,Z,#$01,L1D9F6           ; bit 0: A/C clutch relay on (AcCutLogic); the idle code reads it
+        BRCLR   >ControlFlags943,Z,#$01,L1D9F6           ; bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
         BRCLR   >IacAcFlags,Z,#$10,L1D9F6                ; bit 4: idle air A/C step applied (IdleTargetControl, AcCutLogic)
         BRSET   >IacAcFlags,Z,#$40,L1DA88                ; bit 6: A/C clutch spark hold time reached (AcClutchSpark)
         LDAA    $0D4D,Z
@@ -16230,7 +16230,7 @@ L1D9F6:
         DECA
         STAA    >AcClutchSparkHoldTime,Z
 L1DA02:
-        BRSET   >ControlFlags943,Z,#$01,L1DA88           ; bit 0: A/C clutch relay on (AcCutLogic); the idle code reads it
+        BRSET   >ControlFlags943,Z,#$01,L1DA88           ; bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
         LDAA    >AcSparkWindow,Z
         BEQ     L1DA16
         DECA

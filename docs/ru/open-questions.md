@@ -106,9 +106,13 @@
   и `AsdOffRefCount*` (`RefHalfWraps`, время без опорного импульса шагами 31,25 мс: 0,5 / 0,75 /
   2,2 с). Бит 5 `ControlFlagsC33` ставится после 1024 проходов вращения двигателя, а не через три
   секунды после включения зажигания. Та же полярность у всех битов двух байтов драйвера (в семействе C
-  биты 7/6 уже описаны как «set = off»); тексты бита 0 `ControlFlags943` (муфта кондиционера) и битов
-  2-4 `ControlFlags944` (клапан EGR, реле вентиляторов) пока читаются как «включено при установленном»
-  и требуют проверки.
+  биты 7/6 уже описаны как «set = off»). Проверено по коду и переписано: бит 0 `ControlFlags943` —
+  реле муфты кондиционера выключено (AcCutLogic ставит его при неисправности, удержании от кода
+  холостого хода и на высоких оборотах), биты 7/6 `AcFlags` — кондиционер выключен (после задержки и
+  сырой запрос), бит 5 — удержание от кода холостого хода; биты 4/3 `ControlFlags944` — реле
+  вентиляторов выключены (FanControl сбрасывает оба при отказе датчика температуры, ставит оба при
+  остановленном двигателе), бит 0 — реле стартера выключено, а установленный бит 2 означает EGR
+  включён при обесточенном клапане (клапан пропускает разрежение без питания, вероятно).
 
 ## Что всё ещё помечено «probably»
 
@@ -136,8 +140,8 @@
 |---|---|---|
 | `AcFlags` | 4 | A/C idle bump pending, probably (IdleTargetControl); set at reset |
 | `ControlFlags943` | 3 | fuel pump relay off when set, probably (active low like bit 4, set and cleared with it; own actuator test step) |
-| `ControlFlags944` | 4 | radiator fan relay, probably (FanControl, BusTempFlag, output test) |
-| `ControlFlags944` | 3 | second fan relay, probably; driven only with A/C fitted |
+| `ControlFlags944` | 4 | radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test |
+| `ControlFlags944` | 3 | second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted |
 | `DiagStatusFlags` | 7 | fault with a MIL request being processed, probably (ObdFaultProcess, cleared by MilRequest) |
 | `DiagStatusFlags` | 6 | a fault aged out this pass, probably (ObdFaultAging) |
 | `DriveFlags` | 7 | drive engagement handling in progress (GearStateUpdate), probably |

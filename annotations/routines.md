@@ -185,3 +185,13 @@ about 0.7 s warm or 1.4 s cold (stock), and after a stall they go off once refer
 missing for 0.5-2.2 s. Isr_GPT_PAI (and Isr_GPT_IC1 in some images) clears the bits and sends them
 to the driver at once when the engine turns. Finally it sets ControlFlagsC33 bit 5 once the engine
 has turned for 1024 passes.
+
+## 3821C SwitchBitsCollect
+Builds the two output driver bytes from one of three bit maps (Options032D bits 3 and 5 choose
+the PCM variant): SwitchBits0 from ControlFlags943 (and FanBusFlags), SwitchBits93B from
+ControlFlags944; callers write them to TR0 for the QSPI output driver and keep a copy in
+OutputStatusPrev. The driver bits are active low, a set bit is an output off: CheckPowerDown writes
+$FFFF to TR0 and $FF to both flag bytes, Reset writes $E7 to ControlFlags943 (ASD and fuel pump on
+for the key-on prime), O2HeaterTest switches on only the ASD relay, FanControl clears both fan bits
+(fans on) when the coolant sensor has failed, and the torque converter lock-up and starter outputs
+are off while their bits are set.

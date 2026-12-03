@@ -18070,7 +18070,7 @@
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x38B" flags="0x0">
   <title>AcRelayRpmLow</title>
-  <description>A/C (AcCutLogic, IdleTargetControl): engine rpm (word) below which the relay bit is cleared again when the clutch is not engaged, and below which (SegmentRpm) the idle code applies the A/C idle air step; $FF00 = always below $055E</description>
+  <description>A/C (AcCutLogic, IdleTargetControl): engine rpm (word) below which the clutch relay is switched on again (ControlFlags943 bit 0 cleared) while the A/C is on (AcFlags bit 7 clear), and below which (SegmentRpm) the idle code applies the A/C idle air step; $FF00 = always below $055E</description>
   <CATEGORYMEM index="0" category="23" />
   <EMBEDDEDDATA mmedaddress="0x55E" mmedelementsizebits="16" mmedtypeflags="0x00" />
   <units>rpm</units>
@@ -18154,7 +18154,7 @@
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x392" flags="0x0">
   <title>AcRelayRpmHigh</title>
-  <description>A/C clutch relay (AcCutLogic): engine rpm (word) at or above which ControlFlags943 bit 0 (relay on) is set without the idle step; $FF00 = never $0566</description>
+  <description>A/C clutch relay (AcCutLogic): engine rpm (word) at or above which ControlFlags943 bit 0 is set (relay off, A/C cut) without the idle step; $FF00 = never $0566</description>
   <CATEGORYMEM index="0" category="23" />
   <EMBEDDEDDATA mmedaddress="0x566" mmedelementsizebits="16" mmedtypeflags="0x00" />
   <units>rpm</units>
@@ -18394,7 +18394,7 @@
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x3A6" flags="0x0">
   <title>StarterCutRpm</title>
-  <description>Starter control: engine rpm below this value (word) clears the cut flag ControlFlags944 bit 0 $057B</description>
+  <description>Starter control: engine rpm below this value (word) clears the cut flag ControlFlags944 bit 0 (starter relay output on) (starter relay output on) $057B</description>
   <CATEGORYMEM index="0" category="6" />
   <EMBEDDEDDATA mmedaddress="0x57B" mmedelementsizebits="16" mmedtypeflags="0x00" />
   <units>rpm</units>

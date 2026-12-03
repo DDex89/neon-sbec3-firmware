@@ -2008,7 +2008,7 @@ L21A1E:
         LDAA    #$FF
 L21A34:
         STAA    <Scratch2,Z
-        BRSET   >ControlFlags943,Z,#$01,L21A44           ; bit 0: A/C clutch relay on (AcCutLogic); the idle code reads it
+        BRSET   >ControlFlags943,Z,#$01,L21A44           ; bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
         ADDA    >VacLeakAcAdder
         BCC     L21A44
         LDAA    #$FF
@@ -5633,14 +5633,14 @@ L243D8:
         BRSET   >ControlFlagsC39,Z,#$10,L243F2           ; bit 4: transmission MIL request (BusModuleFlags bit 0, DiagModeUpdate); EGR and OBD code read it
         BRCLR   >ControlFlagsC39,Z,#$08,L24408           ; bit 3: diagnostic mode bit mirrored into ControlFlags944 bit 7 (DiagModeInit)
         BCLR    >ControlFlagsC39,Z,#$08                  ; bit 3: diagnostic mode bit mirrored into ControlFlags944 bit 7 (DiagModeInit)
-        BSET    >ControlFlags944,Z,#$80                  ; bit 7: set and cleared by DiagModeInit from ControlFlagsC39 bit 3 (opposite of PciFlags6 bit 7)
+        BSET    >ControlFlags944,Z,#$80                  ; bit 7: set and cleared by DiagModeInit from ControlFlagsC39 bit 3 (opposite of PciFlags6 bit 7); QSPI driver bit, active low, output off when set; QSPI driver bit, active low, output off when set
         BCLR    >PciFlags6,Z,#$80
         BRA     L24404
 L243F2:
         BRSET   >ControlFlagsC39,Z,#$08,L24408           ; bit 3: diagnostic mode bit mirrored into ControlFlags944 bit 7 (DiagModeInit)
         BSET    >ControlFlagsC39,Z,#$08                  ; bit 3: diagnostic mode bit mirrored into ControlFlags944 bit 7 (DiagModeInit)
         BSET    >PciFlags6,Z,#$80
-        BCLR    >ControlFlags944,Z,#$80                  ; bit 7: set and cleared by DiagModeInit from ControlFlagsC39 bit 3 (opposite of PciFlags6 bit 7)
+        BCLR    >ControlFlags944,Z,#$80                  ; bit 7: set and cleared by DiagModeInit from ControlFlagsC39 bit 3 (opposite of PciFlags6 bit 7); QSPI driver bit, active low, output off when set; QSPI driver bit, active low, output off when set
 L24404:
         BSET    >BusTxRequest,Z,#$01                     ; bit 0: PCI link data changed: send it (PciLinkCheck)
 L24408:
@@ -6571,20 +6571,20 @@ L25478:
         BRCLR   >IdleFlags,Z,#$40,L254C4                 ; bit 6: set and cleared by IdleRpmTarget, read by idle, closed-loop trim and purge test; meaning not settled
         BSET    >PurgeFlowTestFlags2,Z,#$02              ; bit 1: idle target raise active during the purge test (IdleFlags bit 6)
 L254C4:
-        BCLR    >PurgeFlowTestFlags2,Z,#$0C              ; bit 3: bus A/C message bit 4 clear during the purge test (AcFlags bit 2); bit 2: A/C engaged during the purge test (AcFlags bit 6)
-        BRCLR   >AcFlags,Z,#$40,L254D2                   ; bit 6: A/C engaged for idle and purge test (AcClutchControl), cleared separately from bit 7
-        BSET    >PurgeFlowTestFlags2,Z,#$04              ; bit 2: A/C engaged during the purge test (AcFlags bit 6)
+        BCLR    >PurgeFlowTestFlags2,Z,#$0C              ; bit 3: bus A/C message bit 4 clear during the purge test (AcFlags bit 2); bit 2: AcFlags bit 6 (A/C off request) was set when the purge test started; PurgeFlowTest compares it, and AcClutchControl reads it
+        BRCLR   >AcFlags,Z,#$40,L254D2                   ; bit 6: A/C off request when set (AcClutchControl): cleared while the A/C switch (or the bus request) asks for A/C, set when it does not, outside the refrigerant pressure window, with bus message bit 4 (bit 2) or held by the purge test; bit 7 follows it after the delay
+        BSET    >PurgeFlowTestFlags2,Z,#$04              ; bit 2: AcFlags bit 6 (A/C off request) was set when the purge test started; PurgeFlowTest compares it, and AcClutchControl reads it
 L254D2:
         BRSET   >AcFlags,Z,#$04,L254DC                   ; bit 2: bus message bit 4 (CcdReceive / PciReceive), read by AcClutchControl and the purge test
         BSET    >PurgeFlowTestFlags2,Z,#$08              ; bit 3: bus A/C message bit 4 clear during the purge test (AcFlags bit 2)
 L254DC:
         BRSET   >Options0334,#$10,L254FA                 ; bit 4: PWM fan output: output-compare set-up at reset and in the PIT code
-        BCLR    >PurgeFlowTestFlags2,Z,#$30              ; bit 5: fan relay 2 on during the purge test (ControlFlags944 bit 3); bit 4: fan relay on during the purge test (ControlFlags944 bit 4)
-        BRCLR   >ControlFlags944,Z,#$10,L254F0           ; bit 4: radiator fan relay, probably (FanControl, BusTempFlag, output test)
-        BSET    >PurgeFlowTestFlags2,Z,#$10              ; bit 4: fan relay on during the purge test (ControlFlags944 bit 4)
+        BCLR    >PurgeFlowTestFlags2,Z,#$30              ; bit 5: ControlFlags944 bit 3 (second fan relay off) was set when the purge test started; PurgeFlowTest compares it while the test runs; bit 4: ControlFlags944 bit 4 (fan relay off) was set when the purge test started; PurgeFlowTest compares it while the test runs
+        BRCLR   >ControlFlags944,Z,#$10,L254F0           ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test
+        BSET    >PurgeFlowTestFlags2,Z,#$10              ; bit 4: ControlFlags944 bit 4 (fan relay off) was set when the purge test started; PurgeFlowTest compares it while the test runs
 L254F0:
-        BRCLR   >ControlFlags944,Z,#$08,L254FA           ; bit 3: second fan relay, probably; driven only with A/C fitted
-        BSET    >PurgeFlowTestFlags2,Z,#$20              ; bit 5: fan relay 2 on during the purge test (ControlFlags944 bit 3)
+        BRCLR   >ControlFlags944,Z,#$08,L254FA           ; bit 3: second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted
+        BSET    >PurgeFlowTestFlags2,Z,#$20              ; bit 5: ControlFlags944 bit 3 (second fan relay off) was set when the purge test started; PurgeFlowTest compares it while the test runs
 L254FA:
         BSET    >PurgeFlowTestFlags,Z,#$10               ; bit 4: purge flow test measuring phase; O2 learning and idle O2 monitor wait
         LDAA    >PurgeDutyTarget,Z
@@ -6613,26 +6613,26 @@ L25536:
 L25550:
         BRSET   >PurgeFlowTestFlags2,Z,#$02,L2572A       ; bit 1: idle target raise active during the purge test (IdleFlags bit 6)
 L25556:
-        BRCLR   >AcFlags,Z,#$40,L25564                   ; bit 6: A/C engaged for idle and purge test (AcClutchControl), cleared separately from bit 7
-        BRCLR   >PurgeFlowTestFlags2,Z,#$04,L2572A       ; bit 2: A/C engaged during the purge test (AcFlags bit 6)
+        BRCLR   >AcFlags,Z,#$40,L25564                   ; bit 6: A/C off request when set (AcClutchControl): cleared while the A/C switch (or the bus request) asks for A/C, set when it does not, outside the refrigerant pressure window, with bus message bit 4 (bit 2) or held by the purge test; bit 7 follows it after the delay
+        BRCLR   >PurgeFlowTestFlags2,Z,#$04,L2572A       ; bit 2: AcFlags bit 6 (A/C off request) was set when the purge test started; PurgeFlowTest compares it, and AcClutchControl reads it
         BRA     L2556A
 L25564:
-        BRSET   >PurgeFlowTestFlags2,Z,#$04,L2572A       ; bit 2: A/C engaged during the purge test (AcFlags bit 6)
+        BRSET   >PurgeFlowTestFlags2,Z,#$04,L2572A       ; bit 2: AcFlags bit 6 (A/C off request) was set when the purge test started; PurgeFlowTest compares it, and AcClutchControl reads it
 L2556A:
         BRSET   >Options0334,#$10,L255A4                 ; bit 4: PWM fan output: output-compare set-up at reset and in the PIT code
         BRSET   >ControlFlagsC33,Z,#$04,L2572A           ; bit 2: hot-coolant idle state (cleared with bit 6); read by spark trim, purge test, fan PWM
         BRSET   >ControlFlagsC33,Z,#$40,L2572A           ; bit 6: hot-coolant idle step active (IdleTargetControl, IacShiftStepApply); read by spark trim and purge test
-        BRCLR   >ControlFlags944,Z,#$10,L2558A           ; bit 4: radiator fan relay, probably (FanControl, BusTempFlag, output test)
-        BRCLR   >PurgeFlowTestFlags2,Z,#$10,L2572A       ; bit 4: fan relay on during the purge test (ControlFlags944 bit 4)
+        BRCLR   >ControlFlags944,Z,#$10,L2558A           ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test
+        BRCLR   >PurgeFlowTestFlags2,Z,#$10,L2572A       ; bit 4: ControlFlags944 bit 4 (fan relay off) was set when the purge test started; PurgeFlowTest compares it while the test runs
         BRA     L25590
 L2558A:
-        BRSET   >PurgeFlowTestFlags2,Z,#$10,L2572A       ; bit 4: fan relay on during the purge test (ControlFlags944 bit 4)
+        BRSET   >PurgeFlowTestFlags2,Z,#$10,L2572A       ; bit 4: ControlFlags944 bit 4 (fan relay off) was set when the purge test started; PurgeFlowTest compares it while the test runs
 L25590:
-        BRCLR   >ControlFlags944,Z,#$08,L2559E           ; bit 3: second fan relay, probably; driven only with A/C fitted
-        BRCLR   >PurgeFlowTestFlags2,Z,#$20,L2572A       ; bit 5: fan relay 2 on during the purge test (ControlFlags944 bit 3)
+        BRCLR   >ControlFlags944,Z,#$08,L2559E           ; bit 3: second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted
+        BRCLR   >PurgeFlowTestFlags2,Z,#$20,L2572A       ; bit 5: ControlFlags944 bit 3 (second fan relay off) was set when the purge test started; PurgeFlowTest compares it while the test runs
         BRA     L255A4
 L2559E:
-        BRSET   >PurgeFlowTestFlags2,Z,#$20,L2572A       ; bit 5: fan relay 2 on during the purge test (ControlFlags944 bit 3)
+        BRSET   >PurgeFlowTestFlags2,Z,#$20,L2572A       ; bit 5: ControlFlags944 bit 3 (second fan relay off) was set when the purge test started; PurgeFlowTest compares it while the test runs
 L255A4:
         CLRW    >Scratch2,Z
         BRSET   >Options033E,#$02,L255D2                 ; bit 1: leak detection pump fitted (LDP monitor and tests; start and closed-loop branches); LDP monitor row 6 of ObdMonitorOptionBits
@@ -13853,7 +13853,7 @@ L2CC5E:
 ; Called from: EquipmentInit
 ;---------------------------------------------------------------------------------------------------
 AcPressureSensor:
-        BRCLR   >ControlFlags943,Z,#$01,L2CC78           ; bit 0: A/C clutch relay on (AcCutLogic); the idle code reads it
+        BRCLR   >ControlFlags943,Z,#$01,L2CC78           ; bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
         LDAA    >MainLoopCounter,Z
         CMPA    #$F8
         BCS     L2CC7E

@@ -107,8 +107,12 @@ texts themselves.
   stock) and `AsdOffRefCount*` (`RefHalfWraps`, time without a crank reference in 31.25 ms steps:
   0.5 / 0.75 / 2.2 s). `ControlFlagsC33` bit 5 is set after 1024 passes of engine turning, not three
   seconds after key-on. The same polarity holds for every bit of the two driver bytes (family C
-  already reads its bits 7/6 as set = off); the texts of `ControlFlags943` bit 0 (A/C clutch) and
-  `ControlFlags944` bits 2-4 (EGR solenoid, fan relays) still read on-when-set and are to be checked.
+  already reads its bits 7/6 as set = off). Checked in the code and rewritten with it: `ControlFlags943`
+  bit 0 is the A/C clutch relay off (AcCutLogic sets it for a fault, the idle code's hold and high
+  rpm), `AcFlags` bits 7/6 are A/C off (debounced and raw request), bit 5 the idle code's hold;
+  `ControlFlags944` bits 4/3 are the fan relays off (FanControl clears both when the coolant sensor
+  has failed, sets both with the engine stopped), bit 0 the starter relay off, and bit 2 set means
+  EGR on with the solenoid de-energized (the solenoid passes vacuum when unpowered, probably).
 
 ## Still marked "probably"
 
@@ -136,8 +140,8 @@ Flag bits:
 |---|---|---|
 | `AcFlags` | 4 | A/C idle bump pending, probably (IdleTargetControl); set at reset |
 | `ControlFlags943` | 3 | fuel pump relay off when set, probably (active low like bit 4, set and cleared with it; own actuator test step) |
-| `ControlFlags944` | 4 | radiator fan relay, probably (FanControl, BusTempFlag, output test) |
-| `ControlFlags944` | 3 | second fan relay, probably; driven only with A/C fitted |
+| `ControlFlags944` | 4 | radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test |
+| `ControlFlags944` | 3 | second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted |
 | `DiagStatusFlags` | 7 | fault with a MIL request being processed, probably (ObdFaultProcess, cleared by MilRequest) |
 | `DiagStatusFlags` | 6 | a fault aged out this pass, probably (ObdFaultAging) |
 | `DriveFlags` | 7 | drive engagement handling in progress (GearStateUpdate), probably |

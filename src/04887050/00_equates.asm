@@ -795,9 +795,9 @@ MtvTimingC06     equ $0382        ; $F8382
 MtvRpmRate       equ $0384        ; $F8384
 MtvHoldCount     equ $0386        ; $F8386
 AcFlags          equ $0387        ; $F8387
-;                 bit 7: A/C clutch engaged (AcClutchControl); set at reset
-;                 bit 6: A/C engaged for idle and purge test (AcClutchControl), cleared separately from bit 7
-;                 bit 5: A/C idle step active (IdleTargetControl); set at reset
+;                 bit 7: A/C off when set (AcClutchControl): the debounced copy of bit 6, which it follows after AcClutchTimer; set at once with bit 6 for a refrigerant pressure or battery temperature fault and at reset; AcCutLogic switches the clutch relay on only while it is clear
+;                 bit 6: A/C off request when set (AcClutchControl): cleared while the A/C switch (or the bus request) asks for A/C, set when it does not, outside the refrigerant pressure window, with bus message bit 4 (bit 2) or held by the purge test; bit 7 follows it after the delay
+;                 bit 5: A/C held off by the idle code when set (IdleTargetControl sets it, for example while SegmentRpm is below IacLowRpm; set at reset); AcCutLogic then sets ControlFlags943 bit 0 (clutch relay off)
 ;                 bit 4: A/C idle bump pending, probably (IdleTargetControl); set at reset
 ;                 bit 3: A/C request from the bus (message bit 0 in CcdReceive)
 ;                 bit 2: bus message bit 4 (CcdReceive / PciReceive), read by AcClutchControl and the purge test
@@ -1054,19 +1054,19 @@ SystemTestMode   equ $047B        ; $F847B
 SystemTestValue  equ $047C        ; $F847C
 ControlFlags943  equ $047E        ; $F847E
 ;                 bit 7: torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs and when a lock-up condition fails, cleared after the apply delay (lock-up applied); read by TccMonitor and AcClutchSpark
-;                 bit 6: set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire)
+;                 bit 6: output toggled by actuator test steps (ActuatorTestMain, OutputTestOcFire); QSPI driver bit, active low, off when set
 ;                 bit 4: ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip
 ;                 bit 3: fuel pump relay off when set, probably (active low like bit 4, set and cleared with it; own actuator test step)
-;                 bit 2: output toggled by EgrOutputTest, not read
-;                 bit 0: A/C clutch relay on (AcCutLogic); the idle code reads it
+;                 bit 2: output toggled by EgrOutputTest, not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set
+;                 bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
 ControlFlags944  equ $047F        ; $F847F
-;                 bit 7: set and cleared by DiagModeInit from ControlFlagsC39 bit 3 (opposite of PciFlags6 bit 7)
-;                 bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read
-;                 bit 4: radiator fan relay, probably (FanControl, BusTempFlag, output test)
-;                 bit 3: second fan relay, probably; driven only with A/C fitted
-;                 bit 2: EGR solenoid on (EgrEnable)
-;                 bit 1: toggled by ActuatorTestMain, not read
-;                 bit 0: starter cut active (StarterCut)
+;                 bit 7: set and cleared by DiagModeInit from ControlFlagsC39 bit 3 (opposite of PciFlags6 bit 7); QSPI driver bit, active low, output off when set; QSPI driver bit, active low, output off when set
+;                 bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set
+;                 bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test
+;                 bit 3: second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted
+;                 bit 2: EGR on when set (EgrEnable): the driver output (QSPI driver bit, active low) is then off, so the EGR solenoid is de-energized and passes vacuum to the EGR valve, probably; cleared with the engine stopped, before EgrOnDelay and on the EGR faults
+;                 bit 1: toggled by ActuatorTestMain, not read; QSPI driver bit, active low, output off when set; QSPI driver bit, active low, output off when set
+;                 bit 0: starter relay output off when set (StarterCut, QSPI driver bit, active low): set while the engine runs or with the transmission in gear, cleared below StarterCutRpm so the starter can crank
 OutputStatusWord equ $0480        ; $F8480
 OutputStatusPrev equ $0482        ; $F8482
 AsdRelay940      equ $0484        ; $F8484

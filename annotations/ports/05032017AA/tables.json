@@ -4390,7 +4390,7 @@
   },
   "0564": {
    "name": "AcRelayRpmLow",
-   "desc": "A/C (AcCutLogic, IdleTargetControl): engine rpm (word) below which the relay bit is cleared again when the clutch is not engaged, and below which (SegmentRpm) the idle code applies the A/C idle air step; $FF00 = always below",
+   "desc": "A/C (AcCutLogic, IdleTargetControl): engine rpm (word) below which the clutch relay is switched on again (ControlFlags943 bit 0 cleared) while the A/C is on (AcFlags bit 7 clear), and below which (SegmentRpm) the idle code applies the A/C idle air step; $FF00 = always below",
    "unit": "rpmw",
    "size": 2,
    "category": "A/C"
@@ -4435,7 +4435,7 @@
   },
   "056C": {
    "name": "AcRelayRpmHigh",
-   "desc": "A/C clutch relay (AcCutLogic): engine rpm (word) at or above which ControlFlags943 bit 0 (relay on) is set without the idle step; $FF00 = never",
+   "desc": "A/C clutch relay (AcCutLogic): engine rpm (word) at or above which ControlFlags943 bit 0 is set (relay off, A/C cut) without the idle step; $FF00 = never",
    "unit": "rpmw",
    "size": 2,
    "category": "A/C"
@@ -4560,7 +4560,7 @@
   },
   "0581": {
    "name": "StarterCutRpm",
-   "desc": "Starter control: engine rpm below this value (word) clears the cut flag ControlFlags944 bit 0",
+   "desc": "Starter control: engine rpm below this value (word) clears the cut flag ControlFlags944 bit 0 (starter relay output on) (starter relay output on)",
    "unit": "rpmw",
    "category": "Startup",
    "size": 2

@@ -13318,7 +13318,7 @@
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x292" flags="0x0">
   <title>AcRelayRpmLow</title>
-  <description>A/C (AcCutLogic, IdleTargetControl): engine rpm (word) below which the relay bit is cleared again when the clutch is not engaged, and below which (SegmentRpm) the idle code applies the A/C idle air step; $FF00 = always below $0404</description>
+  <description>A/C (AcCutLogic, IdleTargetControl): engine rpm (word) below which the clutch relay is switched on again (ControlFlags943 bit 0 cleared) while the A/C is on (AcFlags bit 7 clear), and below which (SegmentRpm) the idle code applies the A/C idle air step; $FF00 = always below $0404</description>
   <CATEGORYMEM index="0" category="46" />
   <EMBEDDEDDATA mmedaddress="0x404" mmedelementsizebits="16" mmedtypeflags="0x00" />
   <units>rpm</units>
