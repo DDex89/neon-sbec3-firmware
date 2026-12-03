@@ -1,0 +1,205 @@
+<?xml version='1.0' encoding='utf-8'?>
+<XDFFORMAT version="1.60">
+ <XDFHEADER>
+  <flags>0x1</flags>
+  <deftitle>SBEC3 05269854</deftitle>
+  <description>Static research definition for the owner-read 1996 PL SOHC ATX BUX/ECE FLASH. Four verified fuel and spark maps. See docs/catalogue/05269854.md for scope.</description>
+  <BASEOFFSET offset="0" subtract="0" />
+  <DEFAULTS datasizeinbits="8" sigdigits="4" outputtype="1" signed="0" lsbfirst="0" float="0" />
+  <REGION type="0xFFFFFFFF" startaddress="0x0" size="0x20000" regionflags="0x0" name="Binary" desc="SBEC3 flash image" />
+  <CATEGORY index="0x0" name="Fuel" />
+  <CATEGORY index="0x1" name="Spark" />
+ </XDFHEADER>
+ <XDFTABLE uniqueid="0x136" flags="0x0">
+  <title>WotFuel</title>
+  <description>Wide-open-throttle fuel correction on the MAP-based pulse width $0715, 3D; inputs: result of Lookup2D x $0306,Z</description>
+  <CATEGORYMEM index="0" category="1" />
+  <XDFAXIS id="x" uniqueid="0x0">
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x718" mmedelementsizebits="8" mmedcolcount="17" mmedmajorstridebits="8" mmedminorstridebits="0" />
+   <units>rpm</units>
+   <indexcount>17</indexcount>
+   <decimalpl>0</decimalpl>
+   <embedinfo type="1" />
+   <outputtype>1</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X*32">
+    <VAR id="X" />
+   </MATH>
+  </XDFAXIS>
+  <XDFAXIS id="y" uniqueid="0x0">
+   <units> (rows set by Tab2D_0483)</units>
+   <indexcount>9</indexcount>
+   <outputtype>4</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+   <LABEL index="0" value="128" />
+   <LABEL index="1" value="144" />
+   <LABEL index="2" value="160" />
+   <LABEL index="3" value="176" />
+   <LABEL index="4" value="192" />
+   <LABEL index="5" value="208" />
+   <LABEL index="6" value="224" />
+   <LABEL index="7" value="240" />
+   <LABEL index="8" value="255" />
+  </XDFAXIS>
+  <XDFAXIS id="z">
+   <EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x729" mmedelementsizebits="8" mmedrowcount="9" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" />
+   <units>% change</units>
+   <decimalpl>1</decimalpl>
+   <outputtype>1</outputtype>
+   <MATH equation="X*100/256">
+    <VAR id="X" />
+   </MATH>
+  </XDFAXIS>
+ </XDFTABLE>
+ <XDFTABLE uniqueid="0x137" flags="0x0">
+  <title>PartThrottleFuel</title>
+  <description>Part-throttle fuel correction on the MAP-based pulse width $07C2, 3D; inputs: result of Lookup2D x $0306,Z</description>
+  <CATEGORYMEM index="0" category="1" />
+  <XDFAXIS id="x" uniqueid="0x0">
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x7C5" mmedelementsizebits="8" mmedcolcount="17" mmedmajorstridebits="8" mmedminorstridebits="0" />
+   <units>rpm</units>
+   <indexcount>17</indexcount>
+   <decimalpl>0</decimalpl>
+   <embedinfo type="1" />
+   <outputtype>1</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X*32">
+    <VAR id="X" />
+   </MATH>
+  </XDFAXIS>
+  <XDFAXIS id="y" uniqueid="0x0">
+   <units> (rows set by Tab2D_048F)</units>
+   <indexcount>17</indexcount>
+   <outputtype>4</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+   <LABEL index="0" value="32" />
+   <LABEL index="1" value="42" />
+   <LABEL index="2" value="52" />
+   <LABEL index="3" value="62" />
+   <LABEL index="4" value="72" />
+   <LABEL index="5" value="82" />
+   <LABEL index="6" value="92" />
+   <LABEL index="7" value="102" />
+   <LABEL index="8" value="112" />
+   <LABEL index="9" value="128" />
+   <LABEL index="10" value="144" />
+   <LABEL index="11" value="160" />
+   <LABEL index="12" value="177" />
+   <LABEL index="13" value="193" />
+   <LABEL index="14" value="209" />
+   <LABEL index="15" value="225" />
+   <LABEL index="16" value="240" />
+  </XDFAXIS>
+  <XDFAXIS id="z">
+   <EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x7D6" mmedelementsizebits="8" mmedrowcount="17" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" />
+   <units>% change</units>
+   <decimalpl>1</decimalpl>
+   <outputtype>1</outputtype>
+   <MATH equation="X*100/256">
+    <VAR id="X" />
+   </MATH>
+  </XDFAXIS>
+ </XDFTABLE>
+ <XDFTABLE uniqueid="0x179" flags="0x0">
+  <title>WotSpark</title>
+  <description>Wide-open-throttle spark advance $1497, 3D; inputs: result of Lookup2D x $0306,Z</description>
+  <CATEGORYMEM index="0" category="2" />
+  <XDFAXIS id="x" uniqueid="0x0">
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x149A" mmedelementsizebits="8" mmedcolcount="17" mmedmajorstridebits="8" mmedminorstridebits="0" />
+   <units>rpm</units>
+   <indexcount>17</indexcount>
+   <decimalpl>0</decimalpl>
+   <embedinfo type="1" />
+   <outputtype>1</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X*32">
+    <VAR id="X" />
+   </MATH>
+  </XDFAXIS>
+  <XDFAXIS id="y" uniqueid="0x0">
+   <units> (rows set by Tab2D_0483)</units>
+   <indexcount>9</indexcount>
+   <outputtype>4</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+   <LABEL index="0" value="128" />
+   <LABEL index="1" value="144" />
+   <LABEL index="2" value="160" />
+   <LABEL index="3" value="176" />
+   <LABEL index="4" value="192" />
+   <LABEL index="5" value="208" />
+   <LABEL index="6" value="224" />
+   <LABEL index="7" value="240" />
+   <LABEL index="8" value="255" />
+  </XDFAXIS>
+  <XDFAXIS id="z">
+   <EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x14AB" mmedelementsizebits="8" mmedrowcount="9" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" />
+   <units>deg BTDC</units>
+   <decimalpl>1</decimalpl>
+   <outputtype>1</outputtype>
+   <MATH equation="X/2">
+    <VAR id="X" />
+   </MATH>
+  </XDFAXIS>
+ </XDFTABLE>
+ <XDFTABLE uniqueid="0x17A" flags="0x0">
+  <title>PartThrottleSpark</title>
+  <description>Part-throttle spark advance $1544, 3D; inputs: result of Lookup2D x $0306,Z</description>
+  <CATEGORYMEM index="0" category="2" />
+  <XDFAXIS id="x" uniqueid="0x0">
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1547" mmedelementsizebits="8" mmedcolcount="17" mmedmajorstridebits="8" mmedminorstridebits="0" />
+   <units>rpm</units>
+   <indexcount>17</indexcount>
+   <decimalpl>0</decimalpl>
+   <embedinfo type="1" />
+   <outputtype>1</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X*32">
+    <VAR id="X" />
+   </MATH>
+  </XDFAXIS>
+  <XDFAXIS id="y" uniqueid="0x0">
+   <units> (rows set by Tab2D_048F)</units>
+   <indexcount>17</indexcount>
+   <outputtype>4</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+   <LABEL index="0" value="32" />
+   <LABEL index="1" value="42" />
+   <LABEL index="2" value="52" />
+   <LABEL index="3" value="62" />
+   <LABEL index="4" value="72" />
+   <LABEL index="5" value="82" />
+   <LABEL index="6" value="92" />
+   <LABEL index="7" value="102" />
+   <LABEL index="8" value="112" />
+   <LABEL index="9" value="128" />
+   <LABEL index="10" value="144" />
+   <LABEL index="11" value="160" />
+   <LABEL index="12" value="177" />
+   <LABEL index="13" value="193" />
+   <LABEL index="14" value="209" />
+   <LABEL index="15" value="225" />
+   <LABEL index="16" value="240" />
+  </XDFAXIS>
+  <XDFAXIS id="z">
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1558" mmedelementsizebits="8" mmedrowcount="17" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" />
+   <units>deg BTDC</units>
+   <decimalpl>1</decimalpl>
+   <outputtype>1</outputtype>
+   <MATH equation="X/2">
+    <VAR id="X" />
+   </MATH>
+  </XDFAXIS>
+ </XDFTABLE>
+</XDFFORMAT>

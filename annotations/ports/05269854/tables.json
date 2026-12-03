@@ -1,0 +1,37 @@
+{
+ "_comment": "Family A names and units checked against lookup calls, input and result operands, and the 05269854 table headers and RPM axes.",
+ "tables": {
+  "0715": {
+   "name": "WotFuel",
+   "desc": "Wide-open-throttle fuel correction on the MAP-based pulse width",
+   "x": "rpm32",
+   "y": "pos256",
+   "z": "fuelcorr",
+   "category": "Fuel"
+  },
+  "07C2": {
+   "name": "PartThrottleFuel",
+   "desc": "Part-throttle fuel correction on the MAP-based pulse width",
+   "x": "rpm32",
+   "y": "pos256",
+   "z": "fuelcorr",
+   "category": "Fuel"
+  },
+  "1497": {
+   "name": "WotSpark",
+   "desc": "Wide-open-throttle spark advance",
+   "x": "rpm32",
+   "y": "pos256",
+   "z": "spark",
+   "category": "Spark"
+  },
+  "1544": {
+   "name": "PartThrottleSpark",
+   "desc": "Part-throttle spark advance",
+   "x": "rpm32",
+   "y": "pos256",
+   "z": "spark",
+   "category": "Spark"
+  }
+ }
+}
