@@ -113,8 +113,18 @@ Speed changes and single faults (`--scenarios`, locking polarity, one fault in t
   instruction time doubled the read falls after the pulse and nothing happens, so the outcome
   depends on how soon the real interrupt reads PORTGP.
 
-The model has no main loop or PIT, so whatever they write to these flags is missing. Repeated
-faults, noise bursts and timing jitter were not run.
+- Edge jitter of up to ±50 µs on both signals at 800, 3000 and 6000 rpm: no drop, correct index.
+- The 2nd reference missing in every cycle: a drop in every cycle and a resync 149° later each
+  time; `CamCrankCount689` counts every one.
+- Cam signal dead from the third cycle: one drop and no resync for the rest of the run (no cam
+  edge, so no sync and no fuel or spark events from the decoder); cam dead from the start: never
+  synchronised. P0340 itself is set by main-loop code the model does not run.
+- Crank bursts of five 10 µs low pulses or five 20 µs high notches, 100 µs apart: all rejected.
+- A cam burst of five 100 µs pulses, 200 µs apart, in the low gap: taken as a cam edge and one
+  drop. Each pulse alone is under the PAOVF gate, but PACNT keeps counting across them until the
+  next accepted edge clears it.
+
+The model has no main loop or PIT, so whatever they write to these flags is missing.
 
 This is a model against a candidate pattern. The input polarity, the cam phase and TDC still
 need the bench and the car.

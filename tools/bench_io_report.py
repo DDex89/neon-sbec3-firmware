@@ -181,8 +181,18 @@ Speed changes and single faults (`--scenarios`, locking polarity, one fault in t
   instruction time doubled the read falls after the pulse and nothing happens, so the outcome
   depends on how soon the real interrupt reads PORTGP.
 
-The model has no main loop or PIT, so whatever they write to these flags is missing. Repeated
-faults, noise bursts and timing jitter were not run.
+- Edge jitter of up to ±50 µs on both signals at 800, 3000 and 6000 rpm: no drop, correct index.
+- The 2nd reference missing in every cycle: a drop in every cycle and a resync 149° later each
+  time; `CamCrankCount689` counts every one.
+- Cam signal dead from the third cycle: one drop and no resync for the rest of the run (no cam
+  edge, so no sync and no fuel or spark events from the decoder); cam dead from the start: never
+  synchronised. P0340 itself is set by main-loop code the model does not run.
+- Crank bursts of five 10 µs low pulses or five 20 µs high notches, 100 µs apart: all rejected.
+- A cam burst of five 100 µs pulses, 200 µs apart, in the low gap: taken as a cam edge and one
+  drop. Each pulse alone is under the PAOVF gate, but PACNT keeps counting across them until the
+  next accepted edge clears it.
+
+The model has no main loop or PIT, so whatever they write to these flags is missing.
 
 This is a model against a candidate pattern. The input polarity, the cam phase and TDC still
 need the bench and the car.
@@ -320,8 +330,21 @@ $0335, $033F на 05293013AC).
   распредвала через 420°. С удвоенным временем команд чтение приходится после импульса, и ничего
   не происходит, так что исход зависит от того, как быстро настоящее прерывание читает PORTGP.
 
-В модели нет главного цикла и PIT, поэтому то, что они пишут в эти флаги, отсутствует. Повторные
-сбои, пачки помех и дрожание фронтов не прогонялись.
+- Дрожание фронтов до ±50 мкс на обоих сигналах на 800, 3000 и 6000 об/мин: без сбросов, номер
+  верный.
+- 2-й опорный импульс пропадает в каждом цикле: сброс в каждом цикле и синхронизация через 149°
+  каждый раз; `CamCrankCount689` считает каждый.
+- Сигнал распредвала пропадает с третьего цикла: один сброс и до конца прогона синхронизации нет
+  (нет фронтов распредвала — нет синхронизации и событий топлива и зажигания от декодера);
+  распредвал мёртв с самого начала — синхронизации нет вообще. Сам P0340 выставляет код главного
+  цикла, которого в модели нет.
+- Пачки из пяти импульсов 10 мкс в 0 или пяти провалов 20 мкс в 1 на коленвале через 100 мкс: все
+  отброшены.
+- Пачка из пяти импульсов 100 мкс через 200 мкс на распредвале в промежутке низкого уровня:
+  принята как фронт, один сброс. Каждый импульс по отдельности короче порога PAOVF, но PACNT
+  продолжает считать через всю пачку, пока его не сбросит следующий принятый фронт.
+
+В модели нет главного цикла и PIT, поэтому то, что они пишут в эти флаги, отсутствует.
 
 Это модель с кандидатной схемой. Полярность входов, фаза распредвала и ВМТ по-прежнему требуют
 стенда и машины.

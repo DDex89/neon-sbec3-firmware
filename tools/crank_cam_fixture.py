@@ -39,16 +39,16 @@ longest interrupt in model time and the output compare pin edges of the last cyc
 degrees. A failed run (simulator halt, an opcode the model lacks, a runaway routine) is reported
 as such, never as a result.
 
---scenarios runs, with the locking polarity (or --one), speed ramps and single sensor faults
-around the third cycle: missing crank pulses and cam windows, short pulses and notches on either
-signal. It reports drops, the resync angle, cam errors, 4th references accepted with the wrong
+--scenarios runs, with the locking polarity (or --one), speed ramps and sensor faults from the
+third cycle: missing crank pulses and cam windows (once or every cycle), a dead cam, short pulses,
+notches and bursts on either signal, and edge jitter. It reports drops, the resync angle, cam errors, 4th references accepted with the wrong
 cylinder index and whether the last cycle is correct; --check compares with SCENARIO_EXPECTED.
 Speed changes are linear in crank angle between breakpoints (Timeline).
 
 This is a model of the stock code against a candidate pattern; it is no proof of the real input
 stage, sensor phase or absolute TDC (see the profile's own gates).
 """
-import argparse, hashlib, json, math, os, re, sys
+import argparse, hashlib, json, math, os, random, re, sys
 from multiprocessing import Pool
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -130,7 +130,9 @@ def sensor_windows(prof, shift, first_cycle, last_cycle):
 
 def apply_faults(wins, faults, timeline, start):
     """Faults on the sensor windows: ("drop", pin, angle) removes the high window that contains
-    the angle; ("glitch", pin, angle, microseconds) inverts the sensor level for that long."""
+    the angle; ("glitch", pin, angle, microseconds) inverts the sensor level for that long;
+    ("dead", pin, angle) holds the sensor low from that angle on. ("jitter", pin, us, seed) is
+    applied to the edge times by edges_from_profile."""
     for f in faults:
         pin, a = f[1], f[2]
         if f[0] == "drop":
@@ -163,6 +165,10 @@ def apply_faults(wins, faults, timeline, start):
                 else:
                     merged.append(list(w))
             wins[pin] = merged
+        elif f[0] == "dead":
+            wins[pin] = [w for w in wins[pin] if w[1] <= a]   # sensor stays low from the angle on
+        elif f[0] == "jitter":
+            pass                                                # applied to the edge times
         else:
             raise ValueError(f)
     return wins
@@ -181,7 +187,16 @@ def edges_from_profile(prof, inv_crank, inv_cam, shift, timeline, start_deg, cyc
             for a, lv in ((w[0], 1), (w[1], 0)):
                 if start_deg < a <= end_deg:
                     out.append((int(round(timeline.clk(a - start_deg))), pin, lv ^ inv[pin], a))
+    for f in faults:                    # ("jitter", pin, microseconds, seed): uniform +-us per edge
+        if f[0] == "jitter":
+            rnd = random.Random(f[3])
+            span = f[2] * 1e-6 * timeline.fsys
+            out = [(int(round(t + rnd.uniform(-span, span))) if p == f[1] else t, p, lv, a) for t, p, lv, a in out]
     out.sort()
+    for pin in ("crank", "cam"):        # jitter must not swap the two edges of a pulse
+        lv = [e[2] for e in out if e[1] == pin]
+        if any(x == y for x, y in zip(lv, lv[1:])):
+            raise ValueError("jitter reordered %s edges" % pin)
     return init, out
 
 
@@ -516,6 +531,26 @@ SCENARIO_EXPECTED = {
     '3000 rpm, crank pulse 200 us between references': (1, 0, True),
     '3000 rpm, cam notch 200 us in 210° window': (1, 0, True),
     '3000 rpm, cam pulse 200 us in low gap': (0, 0, True),
+    '800 rpm, edge jitter +-5 us on both signals': (0, 0, True),
+    '800 rpm, edge jitter +-20 us on both signals': (0, 0, True),
+    '800 rpm, edge jitter +-50 us on both signals': (0, 0, True),
+    '3000 rpm, edge jitter +-5 us on both signals': (0, 0, True),
+    '3000 rpm, edge jitter +-20 us on both signals': (0, 0, True),
+    '3000 rpm, edge jitter +-50 us on both signals': (0, 0, True),
+    '6000 rpm, edge jitter +-5 us on both signals': (0, 0, True),
+    '6000 rpm, edge jitter +-20 us on both signals': (0, 0, True),
+    '6000 rpm, edge jitter +-50 us on both signals': (0, 0, True),
+    '800 rpm, crank 2nd reference missing every cycle': (5, 0, True),
+    '800 rpm, cam dead from cycle 3': (1, 0, False),
+    '800 rpm, crank burst 5 x 10 us low, 100 us apart': (0, 0, True),
+    '800 rpm, crank burst 5 x 20 us high in wide window': (0, 0, True),
+    '800 rpm, cam burst 5 x 100 us in low gap': (1, 0, True),
+    '3000 rpm, crank 2nd reference missing every cycle': (5, 0, True),
+    '3000 rpm, cam dead from cycle 3': (1, 0, False),
+    '3000 rpm, crank burst 5 x 10 us low, 100 us apart': (0, 0, True),
+    '3000 rpm, crank burst 5 x 20 us high in wide window': (0, 0, True),
+    '3000 rpm, cam burst 5 x 100 us in low gap': (1, 0, True),
+    'cam dead from start, 800 rpm': (0, 0, False),
 }
 
 
@@ -552,6 +587,22 @@ def scenarios():
                            faults=[("glitch", "cam", C + 500, us)]))
             sc.append(dict(name="%d rpm, cam pulse %d us in low gap" % (rpm, us), rpm=[(0, rpm), (1, rpm)],
                            faults=[("glitch", "cam", C + 300, us)]))
+    for rpm in (800, 3000, 6000):
+        for us in (5, 20, 50):
+            sc.append(dict(name="%d rpm, edge jitter +-%d us on both signals" % (rpm, us), rpm=[(0, rpm), (1, rpm)],
+                           faults=[("jitter", "crank", us, 1), ("jitter", "cam", us, 2)]))
+    for rpm in (800, 3000):
+        sc.append(dict(name="%d rpm, crank 2nd reference missing every cycle" % rpm, rpm=[(0, rpm), (1, rpm)],
+                       faults=[("drop", "crank", c * 720 + 308) for c in range(1, 6)]))
+        sc.append(dict(name="%d rpm, cam dead from cycle 3" % rpm, rpm=[(0, rpm), (1, rpm)],
+                       faults=[("dead", "cam", C)]))
+        sc.append(dict(name="%d rpm, crank burst 5 x 10 us low, 100 us apart" % rpm, rpm=[(0, rpm), (1, rpm)],
+                       faults=[("glitch", "crank", C + 215 + k * 100e-6 * rpm * 6, 10) for k in range(5)]))
+        sc.append(dict(name="%d rpm, crank burst 5 x 20 us high in wide window" % rpm, rpm=[(0, rpm), (1, rpm)],
+                       faults=[("glitch", "crank", C + 250 + k * 100e-6 * rpm * 6, 20) for k in range(5)]))
+        sc.append(dict(name="%d rpm, cam burst 5 x 100 us in low gap" % rpm, rpm=[(0, rpm), (1, rpm)],
+                       faults=[("glitch", "cam", C + 300 + k * 200e-6 * rpm * 6, 100) for k in range(5)]))
+    sc.append(dict(name="cam dead from start, 800 rpm", rpm=[(0, 800), (1, 800)], faults=[("dead", "cam", -1e9)]))
     for d in sc:
         d.setdefault("faults", [])
     return sc
