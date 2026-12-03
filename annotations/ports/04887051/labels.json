@@ -217,7 +217,7 @@
  "14F34": "BusTxStart",
  "14FB6": "Irq4BusHandler",
  "150D4": "Irq2BusHandler",
- "15200": "RunModeSwitch",
+ "15200": "AsdRelayControl",
  "15350": "OutputTestEeprom",
  "1544E": "FanIdleState",
  "154E2": "AcClutchControl",

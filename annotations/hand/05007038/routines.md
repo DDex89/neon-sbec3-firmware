@@ -187,4 +187,11 @@ As in 05293190AC: extends a 16-bit TCNT period past one wrap; $00,X counts TCNT 
 (31.25 ms) since the last edge, $01,X keeps the period high byte as count / 2. The crank record is
 X = $8584 (RefHalfWraps, RefPeriod); unless Options0324 bit 7 is set it takes the last edge time
 from $06,X instead of $04,X. Called by CalcEngineRpm every main-loop pass, by Isr_GPT_IC1 and
-RefPeriodUpdate; RunModeSwitch compares RefHalfWraps with RunModeCount*.
+RefPeriodUpdate; AsdRelayControl compares RefHalfWraps with AsdOffRefCount*.
+
+## 10000 AsdRelayControl
+As in 05293190AC: main-loop control of the ASD and fuel pump relays (ControlFlags943 bits 4 and 3,
+active low: set = off; formerly named RunModeSwitch). Both are set (relays off) once RefHalfWraps
+has reached AsdOffRefCount* and the main-loop pass count Count3s:MainLoopCounter has reached the
+AsdOffTime value for the coolant; otherwise cleared. The pass count restarts at reset, at the first
+cam/crank sync and at the engine start, so this is the key-on prime and the stall shut-off.

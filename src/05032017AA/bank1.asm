@@ -14705,7 +14705,7 @@ L1B8F4:
 PwmC18Control:
         LDAA    >IacTarget,Z
         BRSET   >FaultSet1A,Z,#$04,L1B986                ; bit 2: fault row $DA, no P-code
-        BRSET   >ControlFlags943,Z,#$10,L1B986           ; bit 4: ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it
+        BRSET   >ControlFlags943,Z,#$10,L1B986           ; bit 4: ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip
         LDAB    >PwmC18Flags,Z
         BITB    #$01
         BEQ     L1B986

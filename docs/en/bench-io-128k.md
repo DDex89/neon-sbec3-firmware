@@ -151,6 +151,12 @@ unless noted:
 - In `--main` runs the model also reports output circuit faults (field, purge, ASD relay, leak
   detection pump, QSPI output status rows), because it has no output-driver feedback; they say
   nothing about the decoder.
+- Relay outputs on a real bench: the QSPI driver bits of `ControlFlags943`/`944` are active low
+  (set = off; `CheckPowerDown` writes $FF). After reset the ASD and fuel pump relays
+  (`ControlFlags943` bits 4 and 3) are on for the prime, about 0.7 s warm or 1.4 s with coolant
+  below 15 °C (`AsdOffTimeWarm`/`AsdOffTimeCold`, stock), then off without a crank signal; they come
+  on at the first cam/crank sync and go off 0.5-2.2 s after the references stop (`AsdOffRefCount*`,
+  `AsdRelayControl`). A bench that watches the relay pins should expect that sequence.
 - At 250 rpm the IC1 filter is off (high byte of `RefPeriod` non-zero): a 10 µs crank pulse or a
   20 µs notch is taken as a reference, one drop and a resync 269° later. The 10 µs pulse at the
   cam edge also gives one reference with the wrong cylinder index before the drop.

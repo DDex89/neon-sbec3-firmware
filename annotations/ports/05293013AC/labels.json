@@ -148,7 +148,7 @@
  "12330": "ReadMap",
  "123A6": "EquipmentDetect",
  "12484": "EquipmentProbe",
- "124E0": "RunModeSwitch",
+ "124E0": "AsdRelayControl",
  "12642": "OutputTestEeprom",
  "12740": "FanIdleState",
  "128AA": "AcCutLogic",

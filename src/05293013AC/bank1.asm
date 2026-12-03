@@ -2807,7 +2807,7 @@ L11D60:
         JSR     Lookup2D
 L11D78:
         STAB    >RpmCurveValue,Z
-        BRCLR   >ControlFlags943,Z,#$10,L11EFA           ; bit 4: ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it
+        BRCLR   >ControlFlags943,Z,#$10,L11EFA           ; bit 4: ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip
         BCLR    >EngineStateFlags,Z,#$8E                 ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm); bit 3: cleared at stall only, never set in 05293190AC; bit 2: cleared at stall only, never set in 05293190AC; bit 1: cleared at stall only, never set in 05293190AC
         BCLR    >SparkFlags,Z,#$20                       ; bit 5: reference period short enough for running spark (RefPeriod below $00FF): surge and after-start spark, dwell
         LDAA    >RefPeriod,Z
@@ -3531,10 +3531,10 @@ L124C6:
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; RunModeSwitch ($124E0)
+; AsdRelayControl ($124E0)
 ; Called from: Reset
 ;---------------------------------------------------------------------------------------------------
-RunModeSwitch:
+AsdRelayControl:
         LDAA    >ActuatorTest,Z
         CMPA    #$01
         LBEQ    L12640
@@ -3567,7 +3567,7 @@ RunModeSwitch:
         CMPA    #$40
         LBEQ    L12640
         BRSET   >LdpFlags3,Z,#$40,L1262A                 ; bit 6: MonTaskB first pass done
-        BRSET   >LdpFlags3,Z,#$08,L12640                 ; bit 3: MonTaskC phase 2: ASD relay held off (ControlFlags943 bit 4), probably part of a key-off test
+        BRSET   >LdpFlags3,Z,#$08,L12640                 ; bit 3: MonTaskC phase 2: ASD relay held on (ControlFlags943 bit 4 cleared, AsdRelayControl skips meanwhile) and switched off again at the end; an engine-off check of ASD-powered outputs, probably
         BRSET   >LdpFlags3,Z,#$80,L12640                 ; bit 7: MonData643Update first pass done (counter MonData643 cleared)
         LDAA    >DiagCommand,Z
         CMPA    #$0A
@@ -3593,7 +3593,7 @@ RunModeSwitch:
         ANDB    #$0F
         CBA
         BNE     L125D2
-        BSET    >OutputTestFlags,Z,#$04                  ; bit 2: key-on output check phase (MonTaskB, RunModeSwitch); OutputTestDispatch reads it
+        BSET    >OutputTestFlags,Z,#$04                  ; bit 2: key-on output check phase (MonTaskB, AsdRelayControl); OutputTestDispatch reads it
         TST     >StoredFlexEthanol,Z
         BEQ     L125B2
         BRSET   >EepromFlags,Z,#$80,L125B2               ; bit 7: EEPROM write requested: EepromData to EepromAddr (callers wait while it is set)
@@ -3618,45 +3618,45 @@ L125CA:
 L125D2:
         CLRA
 L125D4:
-        BCLR    >OutputTestFlags,Z,#$04                  ; bit 2: key-on output check phase (MonTaskB, RunModeSwitch); OutputTestDispatch reads it
+        BCLR    >OutputTestFlags,Z,#$04                  ; bit 2: key-on output check phase (MonTaskB, AsdRelayControl); OutputTestDispatch reads it
         CLR     >DiagCommand,Z
         CLR     >ActuatorTest,Z
         JSR     SciSendByte
 L125E4:
-        LDE     >RunModeTimeWarm
+        LDE     >AsdOffTimeWarm
         LDAA    >CoolantTemp,Z
         CMPA    #$8F
         BCC     L125F4
-        LDE     >RunModeTimeCold
+        LDE     >AsdOffTimeCold
 L125F4:
-        LDAB    >RunModeCount
+        LDAB    >AsdOffRefCount
         LDAA    >BatteryVolts2,Z
         CMPA    #$B2
-        BRSET   >ControlFlagsC33,Z,#$20,L12612           ; bit 5: three seconds after key-on passed (RunModeSwitch)
+        BRSET   >ControlFlagsC33,Z,#$20,L12612           ; bit 5: engine turning for 1024 main-loop passes (about 12 s, Count3s at 4) since it started; set by AsdRelayControl, not cleared until reset
         BCC     L12618
-        CPE     >RunModeTimeWarm
+        CPE     >AsdOffTimeWarm
         BEQ     L12618
-        LDAB    >RunModeCountColdLowVolts
+        LDAB    >AsdOffRefCountColdLowVolts
         BRA     L12618
 L12612:
         BCS     L12618
-        LDAB    >RunModeCountRunning
+        LDAB    >AsdOffRefCountRunning
 L12618:
         CMPB    >RefHalfWraps,Z
         BHI     L1262A
         CPE     >Count3s,Z
         BHI     L1262A
 L12624:
-        BSET    >ControlFlags943,Z,#$18                  ; bit 4: ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it; bit 3: fuel pump relay on, probably (set and cleared with bit 4)
+        BSET    >ControlFlags943,Z,#$18                  ; bit 4: ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip; bit 3: fuel pump relay off when set, probably (active low like bit 4, set and cleared with it; own actuator test step)
         BRA     L1262E
 L1262A:
-        BCLR    >ControlFlags943,Z,#$18                  ; bit 4: ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it; bit 3: fuel pump relay on, probably (set and cleared with bit 4)
+        BCLR    >ControlFlags943,Z,#$18                  ; bit 4: ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip; bit 3: fuel pump relay off when set, probably (active low like bit 4, set and cleared with it; own actuator test step)
 L1262E:
         BRCLR   >EngineStateFlags,Z,#$80,L12640          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
         LDAB    >Count3s,Z
         CMPB    #$04
         BCS     L12640
-        BSET    >ControlFlagsC33,Z,#$20                  ; bit 5: three seconds after key-on passed (RunModeSwitch)
+        BSET    >ControlFlagsC33,Z,#$20                  ; bit 5: engine turning for 1024 main-loop passes (about 12 s, Count3s at 4) since it started; set by AsdRelayControl, not cleared until reset
 L12640:
         RTS
 
@@ -3699,7 +3699,7 @@ L126A2:
 L126A6:
         ORP     #$00E0
         BRSET   >EepromFlags,Z,#$80,L1270E               ; bit 7: EEPROM write requested: EepromData to EepromAddr (callers wait while it is set)
-        BRCLR   >OutputTestFlags,Z,#$04,L126FA           ; bit 2: key-on output check phase (MonTaskB, RunModeSwitch); OutputTestDispatch reads it
+        BRCLR   >OutputTestFlags,Z,#$04,L126FA           ; bit 2: key-on output check phase (MonTaskB, AsdRelayControl); OutputTestDispatch reads it
         BRSET   >OutputTestFlags,Z,#$10,L126FA           ; bit 4: EEPROM test cell cleared (OutputTestEeprom)
         BRCLR   >OutputTestFlags,Z,#$02,L126E0           ; bit 1: EEPROM test pattern written (OutputTestEeprom)
         CLRW    >OutputTestC25,Z
@@ -9119,7 +9119,7 @@ L16104:
 
 ;---------------------------------------------------------------------------------------------------
 ; SciSendByte ($1610A)
-; Called from: RunModeSwitch, BusDataRequest, SciSendByte, DiagRamSession1, DiagRamSession2, DiagCommandMain (9 calls)
+; Called from: AsdRelayControl, BusDataRequest, SciSendByte, DiagRamSession1, DiagRamSession2, DiagCommandMain (9 calls)
 ;---------------------------------------------------------------------------------------------------
 SciSendByte:
         BRCLR   >SCSR,Z,#$01,SciSendByte                 ; bit 0: TDRE: SCI transmit data register empty
@@ -9700,13 +9700,13 @@ L16704:
         BRA     L16702
 L16724:
         JSR     OcOutputsReset
-        BCLR    >ControlFlags943,Z,#$08                  ; bit 3: fuel pump relay on, probably (set and cleared with bit 4)
+        BCLR    >ControlFlags943,Z,#$08                  ; bit 3: fuel pump relay off when set, probably (active low like bit 4, set and cleared with it; own actuator test step)
         RTS
 L1672E:
         JSR     OcOutputsReset
-        BSET    >ControlFlags943,Z,#$10                  ; bit 4: ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it
+        BSET    >ControlFlags943,Z,#$10                  ; bit 4: ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip
         BRSET   >MainLoopCounter,Z,#$80,L16740
-        BCLR    >ControlFlags943,Z,#$10                  ; bit 4: ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it
+        BCLR    >ControlFlags943,Z,#$10                  ; bit 4: ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip
 L16740:
         RTS
 L16742:
@@ -9934,7 +9934,7 @@ L16932:
         ORE     #$0008
 L16936:
         ORE     #$0010
-        BRSET   >OutputTestFlags,Z,#$04,L16944           ; bit 2: key-on output check phase (MonTaskB, RunModeSwitch); OutputTestDispatch reads it
+        BRSET   >OutputTestFlags,Z,#$04,L16944           ; bit 2: key-on output check phase (MonTaskB, AsdRelayControl); OutputTestDispatch reads it
         ORE     #$1800
 L16944:
         BRSET   >MainLoopCounter,Z,#$80,L1697A
@@ -9955,7 +9955,7 @@ L16968:
         ANDE    #$FFF7
 L1696C:
         ANDE    #$FFEF
-        BRSET   >OutputTestFlags,Z,#$04,L1697A           ; bit 2: key-on output check phase (MonTaskB, RunModeSwitch); OutputTestDispatch reads it
+        BRSET   >OutputTestFlags,Z,#$04,L1697A           ; bit 2: key-on output check phase (MonTaskB, AsdRelayControl); OutputTestDispatch reads it
         ANDE    #$E7FF
 L1697A:
         STE     >ControlFlags943,Z
@@ -9964,7 +9964,7 @@ L1697A:
         LBSR    OutputTestLdp
         BRA     L1698A
 L1698A:
-        BCLR    >ControlFlags943,Z,#$10                  ; bit 4: ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it
+        BCLR    >ControlFlags943,Z,#$10                  ; bit 4: ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip
         BCLRW   $086E,Z,#$C000
         BRSET   >MainLoopCounter,Z,#$80,L169A2
         BSETW   $086E,Z,#$2000
@@ -10014,7 +10014,7 @@ L169F6:
         LDX     #$F918
         LDE     #$2E20
 L16A00:
-        BCLR    >ControlFlags943,Z,#$10                  ; bit 4: ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it
+        BCLR    >ControlFlags943,Z,#$10                  ; bit 4: ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip
         BRCLR   >MainLoopCounter,Z,#$7F,L16A0C
         BRA     L16A30
 L16A0C:
@@ -10063,7 +10063,7 @@ L16A64:
         LDX     #$8838
         LDAA    #$80
 L16A6C:
-        BCLR    >ControlFlags943,Z,#$18                  ; bit 4: ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it; bit 3: fuel pump relay on, probably (set and cleared with bit 4)
+        BCLR    >ControlFlags943,Z,#$18                  ; bit 4: ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip; bit 3: fuel pump relay off when set, probably (active low like bit 4, set and cleared with it; own actuator test step)
         BRCLR   >MainLoopCounter,Z,#$7F,L16A78
         BRA     L16A88
 L16A78:
@@ -10093,7 +10093,7 @@ L16ABE:
         RTS
 L16AC0:
         JSR     OcOutputsReset
-        BCLR    >ControlFlags943,Z,#$10                  ; bit 4: ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it
+        BCLR    >ControlFlags943,Z,#$10                  ; bit 4: ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip
         RTS
 L16ACA:
         BSETW   >IoCtl12,Z,#$4000
@@ -10546,7 +10546,7 @@ L17030:
         CPY     #$35DA
         BNE     L17048
         BRCLR   >Options031D,#$94,L17042                 ; bit 7: engine/ignition variant (HardwareCheck, SparkEventCalc, StartInjectorPulse, KnockSample, InjectorFuelAccount); bit 4: hardware variant bit (HardwareCheck, GptRegisterCheck2, SparkEventCalc, FinishFuelPulse, RefPeriodUpdate, KnockSample); bit 2: hardware variant bit (HardwareCheck, Isr_GPT_IC1, FinishFuelPulse, MisfireSegmentTime, QspiOutputStatus)
-        BRSET   >ControlFlags943,Z,#$10,L17052           ; bit 4: ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it
+        BRSET   >ControlFlags943,Z,#$10,L17052           ; bit 4: ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip
 L17042:
         BRSET   >FaultSet03,Z,#$02,L17052                ; bit 1: P0403
 L17048:
@@ -12882,7 +12882,7 @@ L1898C:
         BCS     L189C6
         INC     >MonData643,Z
 L189A4:
-        BSET    >OutputTestFlags,Z,#$04                  ; bit 2: key-on output check phase (MonTaskB, RunModeSwitch); OutputTestDispatch reads it
+        BSET    >OutputTestFlags,Z,#$04                  ; bit 2: key-on output check phase (MonTaskB, AsdRelayControl); OutputTestDispatch reads it
         TST     >StoredFlexEthanol,Z
         BEQ     L189C4
         BRSET   >EepromFlags,Z,#$80,L189C4               ; bit 7: EEPROM write requested: EepromData to EepromAddr (callers wait while it is set)
@@ -12895,7 +12895,7 @@ L189C4:
 L189C6:
         BCLR    >MonData645,Z,#$20
 L189CA:
-        BCLR    >OutputTestFlags,Z,#$04                  ; bit 2: key-on output check phase (MonTaskB, RunModeSwitch); OutputTestDispatch reads it
+        BCLR    >OutputTestFlags,Z,#$04                  ; bit 2: key-on output check phase (MonTaskB, AsdRelayControl); OutputTestDispatch reads it
         BCLR    >LdpFlags3,Z,#$40                        ; bit 6: MonTaskB first pass done
 L189D2:
         RTS
@@ -12915,7 +12915,7 @@ MonTaskC:
         CMPB    #$30
         LBLS    L18B4A
         BRCLR   >MainLoopPhaseMask,Z,#$40,L18B78         ; bit 6: one pass in 128 (about 1.5 s)
-        BRSET   >LdpFlags3,Z,#$08,L18ACC                 ; bit 3: MonTaskC phase 2: ASD relay held off (ControlFlags943 bit 4), probably part of a key-off test
+        BRSET   >LdpFlags3,Z,#$08,L18ACC                 ; bit 3: MonTaskC phase 2: ASD relay held on (ControlFlags943 bit 4 cleared, AsdRelayControl skips meanwhile) and switched off again at the end; an engine-off check of ASD-powered outputs, probably
         BRSET   >LdpFlags3,Z,#$04,L18A74                 ; bit 2: MonTaskC phase 1 started (IoCtl12 bit 14 set)
         TPD
         TBXK
@@ -12975,10 +12975,10 @@ L18AC0:
         BCS     L18A8E
         LBRA    L18B78
 L18ACC:
-        BRSET   >LdpFlags3,Z,#$08,L18AE2                 ; bit 3: MonTaskC phase 2: ASD relay held off (ControlFlags943 bit 4), probably part of a key-off test
+        BRSET   >LdpFlags3,Z,#$08,L18AE2                 ; bit 3: MonTaskC phase 2: ASD relay held on (ControlFlags943 bit 4 cleared, AsdRelayControl skips meanwhile) and switched off again at the end; an engine-off check of ASD-powered outputs, probably
         CLR     >MonData643,Z
-        BCLR    >ControlFlags943,Z,#$10                  ; bit 4: ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it
-        BSET    >LdpFlags3,Z,#$08                        ; bit 3: MonTaskC phase 2: ASD relay held off (ControlFlags943 bit 4), probably part of a key-off test
+        BCLR    >ControlFlags943,Z,#$10                  ; bit 4: ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip
+        BSET    >LdpFlags3,Z,#$08                        ; bit 3: MonTaskC phase 2: ASD relay held on (ControlFlags943 bit 4 cleared, AsdRelayControl skips meanwhile) and switched off again at the end; an engine-off check of ASD-powered outputs, probably
         BCLR    >LdpFlags3,Z,#$04                        ; bit 2: MonTaskC phase 1 started (IoCtl12 bit 14 set)
 L18AE2:
         LDAA    >MonTask5F1,Z
@@ -13023,11 +13023,11 @@ L18B3C:
 L18B46:
         BCLR    >MonData645,Z,#$04
 L18B4A:
-        BRCLR   >LdpFlags3,Z,#$08,L18B54                 ; bit 3: MonTaskC phase 2: ASD relay held off (ControlFlags943 bit 4), probably part of a key-off test
-        BSET    >ControlFlags943,Z,#$10                  ; bit 4: ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it
+        BRCLR   >LdpFlags3,Z,#$08,L18B54                 ; bit 3: MonTaskC phase 2: ASD relay held on (ControlFlags943 bit 4 cleared, AsdRelayControl skips meanwhile) and switched off again at the end; an engine-off check of ASD-powered outputs, probably
+        BSET    >ControlFlags943,Z,#$10                  ; bit 4: ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip
 L18B54:
         BCLR    >LdpFlags3,Z,#$04                        ; bit 2: MonTaskC phase 1 started (IoCtl12 bit 14 set)
-        BCLR    >LdpFlags3,Z,#$08                        ; bit 3: MonTaskC phase 2: ASD relay held off (ControlFlags943 bit 4), probably part of a key-off test
+        BCLR    >LdpFlags3,Z,#$08                        ; bit 3: MonTaskC phase 2: ASD relay held on (ControlFlags943 bit 4 cleared, AsdRelayControl skips meanwhile) and switched off again at the end; an engine-off check of ASD-powered outputs, probably
         CLR     >MonTask652,Z
         CLR     >MonTask653,Z
         CLR     >MonTask654,Z
@@ -20047,7 +20047,7 @@ L1D6C0:
         CMPA    #$42
         BEQ     L1D6DE
         BRSET   >LdpFlags3,Z,#$04,L1D6DE                 ; bit 2: MonTaskC phase 1 started (IoCtl12 bit 14 set)
-        BRSET   >LdpFlags3,Z,#$08,L1D6DE                 ; bit 3: MonTaskC phase 2: ASD relay held off (ControlFlags943 bit 4), probably part of a key-off test
+        BRSET   >LdpFlags3,Z,#$08,L1D6DE                 ; bit 3: MonTaskC phase 2: ASD relay held on (ControlFlags943 bit 4 cleared, AsdRelayControl skips meanwhile) and switched off again at the end; an engine-off check of ASD-powered outputs, probably
         BCLRW   >IoCtl12,Z,#$6000
 L1D6DE:
         LDAA    >O2InactiveTimer,Z
@@ -20543,7 +20543,7 @@ Sub_1DC56:
         BRCLR   >Options032D,#$40,L1DCBE                 ; bit 6: park/neutral switch monitor on (PnSwitchMonitor, PnSwitchMonitor2); set in 05293014AC (automatic)
         BRSET   >Options0325,#$20,L1DCCC                 ; bit 5: manual transmission: the gear state, park/neutral and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, IdleRpmTarget and others); set in 05293013AC
         BRSET   >CamCrankFlags,Z,#$08,L1DCCC             ; bit 3: power steering switch fault reported (PspSwitchMonitor)
-        BRSET   >ControlFlags943,Z,#$10,L1DCC8           ; bit 4: ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it
+        BRSET   >ControlFlags943,Z,#$10,L1DCC8           ; bit 4: ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip
         BRCLR   $0562,Z,#$FF,L1DCCC
         BRSET   >EngineStateFlags,Z,#$80,L1DCBE          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
         BRSET   >CamCrankFlags,Z,#$80,L1DCCC             ; bit 7: park/neutral switch monitor done this drive cycle (PnSwitchMonitor)

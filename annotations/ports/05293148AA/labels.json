@@ -161,7 +161,7 @@
  "0ECEC": "SparkOutputOc2",
  "0F10E": "FanPwmOutputCheck",
  "0FD7C": "GptRegisterCheck",
- "10000": "RunModeSwitch",
+ "10000": "AsdRelayControl",
  "10158": "OutputTestEeprom",
  "10254": "FanIdleState",
  "102DA": "EmptyHook102DA",

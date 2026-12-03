@@ -2773,7 +2773,7 @@ L221BC:
         CMPA    #$42
         BEQ     L221DA
         BRSET   >LdpFlags3,Z,#$04,L221DA                 ; bit 2: MonTaskC phase 1 started (IoCtl12 bit 14 set)
-        BRSET   >LdpFlags3,Z,#$08,L221DA                 ; bit 3: MonTaskC phase 2: ASD relay held off (ControlFlags943 bit 4), probably part of a key-off test
+        BRSET   >LdpFlags3,Z,#$08,L221DA                 ; bit 3: MonTaskC phase 2: ASD relay held on (ControlFlags943 bit 4 cleared, AsdRelayControl skips meanwhile) and switched off again at the end; an engine-off check of ASD-powered outputs, probably
         BCLRW   >IoCtl12,Z,#$6000
 L221DA:
         LDAA    >O2InactiveTimer,Z
@@ -3638,7 +3638,7 @@ L22B14:
 EgrSolenoidCheck:
         BRSET   >EgrFlags,Z,#$01,L22C0E                  ; bit 0: EGR conditions not met (EgrEnable, EgrControl)
         BRCLR   >Options0335,#$02,L22B28                 ; bit 1: EGR position/solenoid monitor variant
-        BRSET   >ControlFlags943,Z,#$10,L22C0E           ; bit 4: ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it
+        BRSET   >ControlFlags943,Z,#$10,L22C0E           ; bit 4: ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip
 L22B28:
         PSHM    D,E,Y,K,CCR
         BRSET   >IoInputs0,Z,#$08,L22B6E                 ; bit 3: key off, probably: the monitors skip while it is set and CheckPowerDown starts the power-down path
@@ -4193,7 +4193,7 @@ TuneValve2CircuitCheck:
         BRCLR   >Options0335,#$80,L231A2                 ; bit 7: second tuning valve fitted (TuneValve2Control in the PIT code)
         BRSET   >FaultSet1A,Z,#$02,L231A2                ; bit 1: fault row $D9, no P-code
         BRCLR   >Options0335,#$40,L2316C                 ; bit 6: second tuning valve variant
-        BRSET   >ControlFlags943,Z,#$10,L231A2           ; bit 4: ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it
+        BRSET   >ControlFlags943,Z,#$10,L231A2           ; bit 4: ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip
         BRSET   >FaultSet00,Z,#$04,L231A2                ; bit 2: fault row $0A, no P-code
 L2316C:
         TST     >MonStartDelay,Z
@@ -15348,7 +15348,7 @@ L2D774:
         JSR     Lookup2D
 L2D78C:
         STAB    >RpmCurveValue,Z
-        BRCLR   >ControlFlags943,Z,#$10,L2D8E2           ; bit 4: ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it
+        BRCLR   >ControlFlags943,Z,#$10,L2D8E2           ; bit 4: ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip
         BCLR    >EngineStateFlags,Z,#$8E                 ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm); bit 3: cleared at stall only, never set in 05293190AC; bit 2: cleared at stall only, never set in 05293190AC; bit 1: cleared at stall only, never set in 05293190AC
         BCLR    >SparkFlags,Z,#$20                       ; bit 5: reference period short enough for running spark (RefPeriod below $00FF): surge and after-start spark, dwell
         LDAA    >RefPeriod,Z
@@ -16715,7 +16715,7 @@ MtvCheck:
         TST     >MonStartDelay,Z
         BNE     L2FAB6
         BRCLR   >Options0335,#$10,L2FA88                 ; bit 4: manifold tuning valve variant
-        BRSET   >ControlFlags943,Z,#$10,L2FAB6           ; bit 4: ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it
+        BRSET   >ControlFlags943,Z,#$10,L2FAB6           ; bit 4: ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip
         BRSET   >FaultSet00,Z,#$04,L2FAB6                ; bit 2: fault row $0A, no P-code
 L2FA88:
         ORP     #$00E0

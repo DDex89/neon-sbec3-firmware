@@ -11826,32 +11826,32 @@
    "category": "Other"
   },
   "ACAE": {
-   "name": "RunModeTimeWarm",
-   "desc": "Run-mode switch (RunModeSwitch): time after start (Count3s, word) with coolant at or above 15 °C before ControlFlags943 bits 3-4 are set",
+   "name": "AsdOffTimeWarm",
+   "desc": "ASD and fuel pump shut-off (AsdRelayControl): main-loop passes (Count3s:MainLoopCounter as a word, about 12 ms each) since reset, the first cam/crank sync or the engine start before ControlFlags943 bits 3-4 may be set (relays off), with coolant at or above 15 °C; without crank signal this is the key-on prime time",
    "category": "Startup",
    "size": 2
   },
   "ACB0": {
-   "name": "RunModeTimeCold",
-   "desc": "As RunModeTimeWarm with colder coolant",
+   "name": "AsdOffTimeCold",
+   "desc": "As AsdOffTimeWarm with colder coolant",
    "category": "Startup",
    "size": 2
   },
   "ACB2": {
-   "name": "RunModeCountRunning",
-   "desc": "As RunModeCount (RefHalfWraps, 31.25 ms each) once the engine has run (ControlFlagsC33 bit 5) and the battery is at or above 11.0 V",
+   "name": "AsdOffRefCountRunning",
+   "desc": "As AsdOffRefCount (RefHalfWraps, 31.25 ms each) once the engine has run (ControlFlagsC33 bit 5) and the battery is at or above 11.0 V",
    "category": "Startup",
    "size": 1
   },
   "ACB3": {
-   "name": "RunModeCount",
-   "desc": "Run-mode switch: RefHalfWraps (TCNT half-wraps of 31.25 ms since the last reference, see PeriodChangeTrack) at or above which RunModeSwitch may set ControlFlags943 bits 3-4, with the battery at or above 11.0 V or warm",
+   "name": "AsdOffRefCount",
+   "desc": "ASD and fuel pump shut-off: RefHalfWraps (TCNT half-wraps of 31.25 ms since the last reference, see PeriodChangeTrack) at or above which AsdRelayControl sets ControlFlags943 bits 3-4 (relays off), with the battery at or above 11.0 V or warm",
    "category": "Startup",
    "size": 1
   },
   "ACB4": {
-   "name": "RunModeCountColdLowVolts",
-   "desc": "As RunModeCount (RefHalfWraps, 31.25 ms each) cold with the battery below 11.0 V",
+   "name": "AsdOffRefCountColdLowVolts",
+   "desc": "As AsdOffRefCount (RefHalfWraps, 31.25 ms each) cold with the battery below 11.0 V",
    "category": "Startup",
    "size": 1
   },

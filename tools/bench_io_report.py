@@ -219,6 +219,12 @@ unless noted:
 - In `--main` runs the model also reports output circuit faults (field, purge, ASD relay, leak
   detection pump, QSPI output status rows), because it has no output-driver feedback; they say
   nothing about the decoder.
+- Relay outputs on a real bench: the QSPI driver bits of `ControlFlags943`/`944` are active low
+  (set = off; `CheckPowerDown` writes $FF). After reset the ASD and fuel pump relays
+  (`ControlFlags943` bits 4 and 3) are on for the prime, about 0.7 s warm or 1.4 s with coolant
+  below 15 °C (`AsdOffTimeWarm`/`AsdOffTimeCold`, stock), then off without a crank signal; they come
+  on at the first cam/crank sync and go off 0.5-2.2 s after the references stop (`AsdOffRefCount*`,
+  `AsdRelayControl`). A bench that watches the relay pins should expect that sequence.
 - At 250 rpm the IC1 filter is off (high byte of `RefPeriod` non-zero): a 10 µs crank pulse or a
   20 µs notch is taken as a reference, one drop and a resync 269° later. The 10 µs pulse at the
   cam edge also gives one reference with the wrong cylinder index before the drop.
@@ -417,6 +423,13 @@ $0335, $033F на 05293013AC).
 - В прогонах `--main` модель выставляет и неисправности выходных цепей (обмотка возбуждения,
   продувка адсорбера, реле ASD, насос проверки утечек, состояние выходов QSPI), потому что у неё
   нет обратной связи от драйверов; к декодеру они отношения не имеют.
+- Выходы реле на реальном стенде: биты драйвера QSPI в `ControlFlags943`/`944` активны низким
+  уровнем (установлен = выключено; `CheckPowerDown` пишет $FF). После reset реле ASD и топливного
+  насоса (биты 4 и 3 `ControlFlags943`) включены на подкачку, около 0,7 с тёплым или 1,4 с при
+  охлаждающей жидкости ниже 15 °C (`AsdOffTimeWarm`/`AsdOffTimeCold`, сток), затем выключаются, если
+  сигнала коленвала нет; включаются при первой синхронизации cam/crank и выключаются через
+  0,5-2,2 с после пропадания опорных импульсов (`AsdOffRefCount*`, `AsdRelayControl`). Стенд, который
+  смотрит на выводы реле, должен ожидать именно такую последовательность.
 - На 250 об/мин фильтр IC1 выключен (старший байт `RefPeriod` не ноль): импульс 10 мкс на
   коленвале или провал 20 мкс принимаются как опорный, один сброс и синхронизация через 269°.
   Импульс 10 мкс на фронте распредвала даёт ещё и один опорный импульс с неверным номером до сброса.

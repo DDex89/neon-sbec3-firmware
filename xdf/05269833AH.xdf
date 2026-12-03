@@ -32473,8 +32473,8 @@
   </MATH>
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x842" flags="0x0">
-  <title>RunModeTimeWarm</title>
-  <description>Run-mode switch (RunModeSwitch): time after start (Count3s, word) with coolant at or above 15 °C before ControlFlags943 bits 3-4 are set $ACAE</description>
+  <title>AsdOffTimeWarm</title>
+  <description>ASD and fuel pump shut-off (AsdRelayControl): main-loop passes (Count3s:MainLoopCounter as a word, about 12 ms each) since reset, the first cam/crank sync or the engine start before ControlFlags943 bits 3-4 may be set (relays off), with coolant at or above 15 °C; without crank signal this is the key-on prime time $ACAE</description>
   <CATEGORYMEM index="0" category="6" />
   <EMBEDDEDDATA mmedaddress="0xACAE" mmedelementsizebits="16" mmedtypeflags="0x00" />
   <units />
@@ -32485,8 +32485,8 @@
   </MATH>
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x843" flags="0x0">
-  <title>RunModeTimeCold</title>
-  <description>As RunModeTimeWarm with colder coolant $ACB0</description>
+  <title>AsdOffTimeCold</title>
+  <description>As AsdOffTimeWarm with colder coolant $ACB0</description>
   <CATEGORYMEM index="0" category="6" />
   <EMBEDDEDDATA mmedaddress="0xACB0" mmedelementsizebits="16" mmedtypeflags="0x00" />
   <units />
@@ -32497,8 +32497,8 @@
   </MATH>
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x844" flags="0x0">
-  <title>RunModeCountRunning</title>
-  <description>As RunModeCount (RefHalfWraps, 31.25 ms each) once the engine has run (ControlFlagsC33 bit 5) and the battery is at or above 11.0 V $ACB2</description>
+  <title>AsdOffRefCountRunning</title>
+  <description>As AsdOffRefCount (RefHalfWraps, 31.25 ms each) once the engine has run (ControlFlagsC33 bit 5) and the battery is at or above 11.0 V $ACB2</description>
   <CATEGORYMEM index="0" category="6" />
   <EMBEDDEDDATA mmedaddress="0xACB2" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
@@ -32509,8 +32509,8 @@
   </MATH>
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x845" flags="0x0">
-  <title>RunModeCount</title>
-  <description>Run-mode switch: RefHalfWraps (TCNT half-wraps of 31.25 ms since the last reference, see PeriodChangeTrack) at or above which RunModeSwitch may set ControlFlags943 bits 3-4, with the battery at or above 11.0 V or warm $ACB3</description>
+  <title>AsdOffRefCount</title>
+  <description>ASD and fuel pump shut-off: RefHalfWraps (TCNT half-wraps of 31.25 ms since the last reference, see PeriodChangeTrack) at or above which AsdRelayControl sets ControlFlags943 bits 3-4 (relays off), with the battery at or above 11.0 V or warm $ACB3</description>
   <CATEGORYMEM index="0" category="6" />
   <EMBEDDEDDATA mmedaddress="0xACB3" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
@@ -32521,8 +32521,8 @@
   </MATH>
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x846" flags="0x0">
-  <title>RunModeCountColdLowVolts</title>
-  <description>As RunModeCount (RefHalfWraps, 31.25 ms each) cold with the battery below 11.0 V $ACB4</description>
+  <title>AsdOffRefCountColdLowVolts</title>
+  <description>As AsdOffRefCount (RefHalfWraps, 31.25 ms each) cold with the battery below 11.0 V $ACB4</description>
   <CATEGORYMEM index="0" category="6" />
   <EMBEDDEDDATA mmedaddress="0xACB4" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />

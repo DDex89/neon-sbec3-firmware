@@ -98,6 +98,17 @@ texts themselves.
   still pass the cylinder number in A.
 - Bit texts for the GPT, SCI, QSPI, SIM and ADC register bits the code uses, and bit 7 (and, where
   the fault map uses it, bit 4) of all 16 monitor status bytes.
+- `ControlFlags943` bits 4 and 3 are the ASD and fuel pump relays, off when set: the QSPI output
+  driver bits sent by `SwitchBitsCollect` are active low (`CheckPowerDown` writes $FFFF to TR0 and
+  $FF to `ControlFlags943`/`944`, `Reset` writes $E7 so that only the two relays are on for the
+  key-on prime, `O2HeaterTest` switches on only the ASD relay). The routine that sets them is renamed
+  `AsdRelayControl` (was `RunModeSwitch`) and its constants `AsdOffTimeWarm`/`Cold` (main-loop
+  passes, `Count3s:MainLoopCounter` as a word, since reset, first sync or engine start: 0.7 s / 1.4 s
+  stock) and `AsdOffRefCount*` (`RefHalfWraps`, time without a crank reference in 31.25 ms steps:
+  0.5 / 0.75 / 2.2 s). `ControlFlagsC33` bit 5 is set after 1024 passes of engine turning, not three
+  seconds after key-on. The same polarity holds for every bit of the two driver bytes (family C
+  already reads its bits 7/6 as set = off); the texts of `ControlFlags943` bit 0 (A/C clutch) and
+  `ControlFlags944` bits 2-4 (EGR solenoid, fan relays) still read on-when-set and are to be checked.
 
 ## Still marked "probably"
 
@@ -124,8 +135,7 @@ Flag bits:
 | Byte | Bit | Text |
 |---|---|---|
 | `AcFlags` | 4 | A/C idle bump pending, probably (IdleTargetControl); set at reset |
-| `ControlFlags943` | 4 | ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it |
-| `ControlFlags943` | 3 | fuel pump relay on, probably (set and cleared with bit 4) |
+| `ControlFlags943` | 3 | fuel pump relay off when set, probably (active low like bit 4, set and cleared with it; own actuator test step) |
 | `ControlFlags944` | 4 | radiator fan relay, probably (FanControl, BusTempFlag, output test) |
 | `ControlFlags944` | 3 | second fan relay, probably; driven only with A/C fitted |
 | `DiagStatusFlags` | 7 | fault with a MIL request being processed, probably (ObdFaultProcess, cleared by MilRequest) |
@@ -142,7 +152,7 @@ Flag bits:
 | `IoInputs0` | 2 | ASD relay output present, probably (AsdRelayCheck, the reference-event code) |
 | `IoStatus0B` | 5 | SCI line status, probably (SciPitService) |
 | `LdpFlags` | 5 | leak test step result: small leak or not settled, probably |
-| `LdpFlags3` | 3 | MonTaskC phase 2: ASD relay held off (ControlFlags943 bit 4), probably part of a key-off test |
+| `LdpFlags3` | 3 | MonTaskC phase 2: ASD relay held on (ControlFlags943 bit 4 cleared, AsdRelayControl skips meanwhile) and switched off again at the end; an engine-off check of ASD-powered outputs, probably |
 | `Options032A` | 6 | engine variant used by the event, fuel accounting and misfire code (cylinder layout, probably) |
 | `Options0331` | 4 | fuel level from the bus instead of the sender, probably |
 | `SecurityFlags` | 5 | SKIM state count past $14: engine start blocked, probably (StarterCut, CrankFuel, EventCorrections read it) |

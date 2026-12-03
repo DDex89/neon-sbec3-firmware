@@ -164,6 +164,24 @@ half-wrap to keep the count right. The crank record is X = $8ABC: RefHalfWraps, 
 byte), CrankAC0; CalcEngineRpm calls it every main-loop pass, Isr_GPT_IC1 derives the period
 high byte from RefHalfWraps on each reference (CrankPeriodDelta) and clears it, and Reset sets it
 to $FF (engine stopped).
-RunModeSwitch compares RefHalfWraps with RunModeCount*, so those are times without a reference
+AsdRelayControl compares RefHalfWraps with AsdOffRefCount*, so those are times without a reference
 in steps of 31.25 ms. Other records serve the vehicle speed and cam inputs. Unless Options032B
 bit 7 is set, PeriodChangeTrack2 repeats the update on CrankPeriodWork for the crank record.
+
+## 39000 AsdRelayControl
+Main-loop control of the ASD and fuel pump relays (ControlFlags943 bits 4 and 3; formerly named
+RunModeSwitch). The output bits that SwitchBitsCollect sends to the QSPI output driver are active
+low: CheckPowerDown writes $FFFF to TR0 and $FF to ControlFlags943/944 (all off), Reset writes
+$E7 (only the two relays on, the key-on prime) and O2HeaterTest switches on only the ASD relay. It
+first returns without a change during the listed actuator tests and while MonTaskC holds the
+relay (LdpFlags3 bit 3), answers diagnostic command $18, and keeps the relays on while
+CamFaultTimer counts down (Options032B bit 6, FaultSet01 bit 1). Otherwise it sets both bits
+(relays off) when RefHalfWraps has reached AsdOffRefCount* (time without a crank reference, 31.25
+ms steps; the Running value once ControlFlagsC33 bit 5 is set, the ColdLowVolts value cold below
+11.0 V) and the main-loop pass count Count3s:MainLoopCounter has reached AsdOffTimeWarm or
+AsdOffTimeCold (coolant below 15 °C); else it clears them. The count restarts at reset, at the first
+cam/crank sync and at the engine start, so after key-on without cranking the relays stay on for
+about 0.7 s warm or 1.4 s cold (stock), and after a stall they go off once references have been
+missing for 0.5-2.2 s. Isr_GPT_PAI (and Isr_GPT_IC1 in some images) clears the bits and sends them
+to the driver at once when the engine turns. Finally it sets ControlFlagsC33 bit 5 once the engine
+has turned for 1024 passes.

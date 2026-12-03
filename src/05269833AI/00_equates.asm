@@ -1431,7 +1431,7 @@ LdpFlags3        equ $0649        ; $F8649
 ;                 bit 6: MonTaskB first pass done
 ;                 bit 5: MonTaskD first phase started
 ;                 bit 4: MonTaskD second phase started
-;                 bit 3: MonTaskC phase 2: ASD relay held off (ControlFlags943 bit 4), probably part of a key-off test
+;                 bit 3: MonTaskC phase 2: ASD relay held on (ControlFlags943 bit 4 cleared, AsdRelayControl skips meanwhile) and switched off again at the end; an engine-off check of ASD-powered outputs, probably
 ;                 bit 2: MonTaskC phase 1 started (IoCtl12 bit 14 set)
 ;                 bit 1: leak detection monitor restart requested (MonTaskLdp)
 ClosedLoopMonFlags equ $064A        ; $F864A
@@ -2009,8 +2009,8 @@ FanBusFlags      equ $0942        ; $F8942
 ControlFlags943  equ $0943        ; $F8943
 ;                 bit 7: torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs and when a lock-up condition fails, cleared after the apply delay (lock-up applied); read by TccMonitor and AcClutchSpark
 ;                 bit 6: set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire)
-;                 bit 4: ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it
-;                 bit 3: fuel pump relay on, probably (set and cleared with bit 4)
+;                 bit 4: ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip
+;                 bit 3: fuel pump relay off when set, probably (active low like bit 4, set and cleared with it; own actuator test step)
 ;                 bit 2: output toggled by EgrOutputTest, not read
 ;                 bit 0: A/C clutch relay on (AcCutLogic); the idle code reads it
 ControlFlags944  equ $0944        ; $F8944
@@ -2521,7 +2521,7 @@ OutputTestFlags  equ $0C23        ; $F8C23
 ;                 bit 6: EEPROM test pattern $4AB5 found (Reset, OutputTestEeprom); AcCutLogic and IdleRpmTarget read it
 ;                 bit 5: EEPROM test write pending (OutputTestEeprom)
 ;                 bit 4: EEPROM test cell cleared (OutputTestEeprom)
-;                 bit 2: key-on output check phase (MonTaskB, RunModeSwitch); OutputTestDispatch reads it
+;                 bit 2: key-on output check phase (MonTaskB, AsdRelayControl); OutputTestDispatch reads it
 ;                 bit 1: EEPROM test pattern written (OutputTestEeprom)
 IacEventTimer    equ $0C24        ; $F8C24
 OutputTestC25    equ $0C25        ; $F8C25
@@ -2554,7 +2554,7 @@ VssFlags         equ $0C32        ; $F8C32
 ControlFlagsC33  equ $0C33        ; $F8C33
 ;                 bit 7: knock learn decay pass armed (KnockLearnDecayFlag)
 ;                 bit 6: hot-coolant idle step active (IdleTargetControl, IacShiftStepApply); read by spark trim and purge test
-;                 bit 5: three seconds after key-on passed (RunModeSwitch)
+;                 bit 5: engine turning for 1024 main-loop passes (about 12 s, Count3s at 4) since it started; set by AsdRelayControl, not cleared until reset
 ;                 bit 4: fuel trim adjust value differs from the stored copy (Reset, FuelTrimAdjustStore)
 ;                 bit 2: hot-coolant idle state (cleared with bit 6); read by spark trim, purge test, fan PWM
 ;                 bit 0: MIL lamp check done since the engine started (MilLampUpdate)

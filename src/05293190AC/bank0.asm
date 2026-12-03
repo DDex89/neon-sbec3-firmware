@@ -10719,27 +10719,27 @@ BitCollectMaps:
         dc.b    $09,$44,$02,$80                          ; out bit 7 <- ControlFlags944 & $02 (toggled by ActuatorTestMain, not read)
         dc.b    $09,$43,$40,$40                          ; out bit 6 <- ControlFlags943 & $40 (set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire))
         dc.b    $10,$02,$08,$20                          ; out bit 5 <- IoStatus2 & $08 (bit 3)
-        dc.b    $09,$43,$10,$10                          ; out bit 4 <- ControlFlags943 & $10 (ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it)
+        dc.b    $09,$43,$10,$10                          ; out bit 4 <- ControlFlags943 & $10 (ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip)
         dc.b    $09,$44,$20,$08                          ; out bit 3 <- ControlFlags944 & $20 (output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read)
-        dc.b    $09,$43,$08,$04                          ; out bit 2 <- ControlFlags943 & $08 (fuel pump relay on, probably (set and cleared with bit 4))
+        dc.b    $09,$43,$08,$04                          ; out bit 2 <- ControlFlags943 & $08 (fuel pump relay off when set, probably (active low like bit 4, set and cleared with it; own actuator test step))
         dc.b    $09,$44,$04,$02                          ; out bit 1 <- ControlFlags944 & $04 (EGR solenoid on (EgrEnable))
         dc.b    $09,$43,$01,$01                          ; out bit 0 <- ControlFlags943 & $01 (A/C clutch relay on (AcCutLogic); the idle code reads it)
 ; map 3 ($719B): used by SciSendByte
         dc.b    $09,$44,$02,$80                          ; out bit 7 <- ControlFlags944 & $02 (toggled by ActuatorTestMain, not read)
         dc.b    $09,$43,$40,$40                          ; out bit 6 <- ControlFlags943 & $40 (set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire))
         dc.b    $10,$02,$08,$20                          ; out bit 5 <- IoStatus2 & $08 (bit 3)
-        dc.b    $09,$43,$10,$10                          ; out bit 4 <- ControlFlags943 & $10 (ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it)
+        dc.b    $09,$43,$10,$10                          ; out bit 4 <- ControlFlags943 & $10 (ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip)
         dc.b    $09,$44,$20,$08                          ; out bit 3 <- ControlFlags944 & $20 (output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read)
-        dc.b    $09,$43,$08,$04                          ; out bit 2 <- ControlFlags943 & $08 (fuel pump relay on, probably (set and cleared with bit 4))
+        dc.b    $09,$43,$08,$04                          ; out bit 2 <- ControlFlags943 & $08 (fuel pump relay off when set, probably (active low like bit 4, set and cleared with it; own actuator test step))
         dc.b    $10,$13,$04,$02                          ; out bit 1 <- IoCtl13 & $04 (bit 2)
         dc.b    $09,$43,$01,$01                          ; out bit 0 <- ControlFlags943 & $01 (A/C clutch relay on (AcCutLogic); the idle code reads it)
 ; map 4 ($71BB): used by SciSendByte
         dc.b    $09,$44,$02,$80                          ; out bit 7 <- ControlFlags944 & $02 (toggled by ActuatorTestMain, not read)
         dc.b    $09,$43,$40,$40                          ; out bit 6 <- ControlFlags943 & $40 (set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire))
         dc.b    $10,$02,$08,$20                          ; out bit 5 <- IoStatus2 & $08 (bit 3)
-        dc.b    $09,$43,$10,$10                          ; out bit 4 <- ControlFlags943 & $10 (ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it)
+        dc.b    $09,$43,$10,$10                          ; out bit 4 <- ControlFlags943 & $10 (ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip)
         dc.b    $10,$02,$02,$08                          ; out bit 3 <- IoStatus2 & $02 (bit 1)
-        dc.b    $09,$43,$08,$04                          ; out bit 2 <- ControlFlags943 & $08 (fuel pump relay on, probably (set and cleared with bit 4))
+        dc.b    $09,$43,$08,$04                          ; out bit 2 <- ControlFlags943 & $08 (fuel pump relay off when set, probably (active low like bit 4, set and cleared with it; own actuator test step))
         dc.b    $09,$44,$04,$02                          ; out bit 1 <- ControlFlags944 & $04 (EGR solenoid on (EgrEnable))
         dc.b    $09,$43,$01,$01                          ; out bit 0 <- ControlFlags943 & $01 (A/C clutch relay on (AcCutLogic); the idle code reads it)
 ; map 5 ($71DB): used by SciSendByte
@@ -10818,8 +10818,8 @@ BitCollectMaps:
         dc.b    $09,$43,$80,$80                          ; out bit 7 <- ControlFlags943 & $80 (torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs and when a lock-up condition fails, cleared after the apply delay (lock-up applied); read by TccMonitor and AcClutchSpark)
         dc.b    $09,$43,$40,$40                          ; out bit 6 <- ControlFlags943 & $40 (set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire))
         dc.b    $00,$00,$00,$20                          ; unused
-        dc.b    $09,$43,$10,$10                          ; out bit 4 <- ControlFlags943 & $10 (ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it)
-        dc.b    $09,$43,$08,$08                          ; out bit 3 <- ControlFlags943 & $08 (fuel pump relay on, probably (set and cleared with bit 4))
+        dc.b    $09,$43,$10,$10                          ; out bit 4 <- ControlFlags943 & $10 (ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip)
+        dc.b    $09,$43,$08,$08                          ; out bit 3 <- ControlFlags943 & $08 (fuel pump relay off when set, probably (active low like bit 4, set and cleared with it; own actuator test step))
         dc.b    $09,$42,$04,$04                          ; out bit 2 <- FanBusFlags & $04 (flex idle learning active, reported on the bus (FlexIdleEnable, FlexColdStart))
         dc.b    $00,$00,$00,$02                          ; unused
         dc.b    $09,$43,$01,$01                          ; out bit 0 <- ControlFlags943 & $01 (A/C clutch relay on (AcCutLogic); the idle code reads it)
@@ -10836,8 +10836,8 @@ BitCollectMaps:
         dc.b    $00,$00,$00,$80                          ; unused
         dc.b    $09,$43,$40,$40                          ; out bit 6 <- ControlFlags943 & $40 (set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire))
         dc.b    $00,$00,$00,$20                          ; unused
-        dc.b    $09,$43,$10,$10                          ; out bit 4 <- ControlFlags943 & $10 (ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it)
-        dc.b    $09,$43,$08,$08                          ; out bit 3 <- ControlFlags943 & $08 (fuel pump relay on, probably (set and cleared with bit 4))
+        dc.b    $09,$43,$10,$10                          ; out bit 4 <- ControlFlags943 & $10 (ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip)
+        dc.b    $09,$43,$08,$08                          ; out bit 3 <- ControlFlags943 & $08 (fuel pump relay off when set, probably (active low like bit 4, set and cleared with it; own actuator test step))
         dc.b    $09,$42,$01,$04                          ; out bit 2 <- FanBusFlags & $01 (fan request on the bus (BusTempFlag, output test))
         dc.b    $00,$00,$00,$02                          ; unused
         dc.b    $09,$43,$01,$01                          ; out bit 0 <- ControlFlags943 & $01 (A/C clutch relay on (AcCutLogic); the idle code reads it)
@@ -10854,8 +10854,8 @@ BitCollectMaps:
         dc.b    $00,$00,$00,$80                          ; unused
         dc.b    $09,$43,$40,$40                          ; out bit 6 <- ControlFlags943 & $40 (set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire))
         dc.b    $00,$00,$00,$20                          ; unused
-        dc.b    $09,$43,$10,$10                          ; out bit 4 <- ControlFlags943 & $10 (ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it)
-        dc.b    $09,$43,$08,$08                          ; out bit 3 <- ControlFlags943 & $08 (fuel pump relay on, probably (set and cleared with bit 4))
+        dc.b    $09,$43,$10,$10                          ; out bit 4 <- ControlFlags943 & $10 (ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip)
+        dc.b    $09,$43,$08,$08                          ; out bit 3 <- ControlFlags943 & $08 (fuel pump relay off when set, probably (active low like bit 4, set and cleared with it; own actuator test step))
         dc.b    $09,$43,$04,$04                          ; out bit 2 <- ControlFlags943 & $04 (output toggled by EgrOutputTest, not read)
         dc.b    $09,$42,$02,$02                          ; out bit 1 <- FanBusFlags & $02 (charge lamp off: no charge fault and battery not low (ChargeLampRequest))
         dc.b    $09,$43,$01,$01                          ; out bit 0 <- ControlFlags943 & $01 (A/C clutch relay on (AcCutLogic); the idle code reads it)
@@ -13127,8 +13127,8 @@ L0A0FA:
         STAB    >CrankAC5,Z
         STE     >CrankAC6,Z
         BRCLR   >FaultSet01,Z,#$02,L0A196                ; bit 1: P0340
-        BRCLR   >ControlFlags943,Z,#$10,L0A13E           ; bit 4: ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it
-        BCLR    >ControlFlags943,Z,#$18                  ; bit 4: ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it; bit 3: fuel pump relay on, probably (set and cleared with bit 4)
+        BRCLR   >ControlFlags943,Z,#$10,L0A13E           ; bit 4: ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip
+        BCLR    >ControlFlags943,Z,#$18                  ; bit 4: ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip; bit 3: fuel pump relay off when set, probably (active low like bit 4, set and cleared with it; own actuator test step)
         JSR     SwitchBitsCollect
         LDD     >SwitchBits0,Z
         STD     >TR0,Z
@@ -13986,7 +13986,7 @@ Isr_GPT_PAI:
         BRCLR   >SwitchInputs2,Z,#$20,L0AB2C             ; bit 5: park/neutral switch (gear state, starter cut, park/neutral monitor)
         BSET    >CamCrankFlags,Z,#$20                    ; bit 5: park/neutral switch seen in drive at a cam edge (Isr_GPT_PAI; cleared in Isr_GPT_IC1)
 L0AB2C:
-        BCLR    >ControlFlags943,Z,#$18                  ; bit 4: ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it; bit 3: fuel pump relay on, probably (set and cleared with bit 4)
+        BCLR    >ControlFlags943,Z,#$18                  ; bit 4: ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip; bit 3: fuel pump relay off when set, probably (active low like bit 4, set and cleared with it; own actuator test step)
         JSR     SwitchBitsCollect
         LDD     >SwitchBits0,Z
         STD     >TR0,Z
@@ -14033,16 +14033,16 @@ RpmPeriodConstant:
         dc.b    $00
 CylinderCount:
         dc.b    $04                                      ; Number of cylinders (4): the cylinder index CylinderIndex counts up to it and the per-event code uses it
-RunModeTimeWarm:
-        dc.b    $00,$3A                                  ; Run-mode switch (RunModeSwitch): time after start (Count3s, word) with coolant at or above 15 °C before ControlFlags943 bits 3-4 are set
-RunModeTimeCold:
-        dc.b    $00,$76                                  ; As RunModeTimeWarm with colder coolant
-RunModeCountRunning:
-        dc.b    $10                                      ; As RunModeCount (RefHalfWraps, 31.25 ms each) once the engine has run (ControlFlagsC33 bit 5) and the battery is at or above 11.0 V
-RunModeCount:
-        dc.b    $18                                      ; Run-mode switch: RefHalfWraps (TCNT half-wraps of 31.25 ms since the last reference, see PeriodChangeTrack) at or above which RunModeSwitch may set ControlFlags943 bits 3-4, with the battery at or above 11.0 V or warm
-RunModeCountColdLowVolts:
-        dc.b    $45                                      ; As RunModeCount (RefHalfWraps, 31.25 ms each) cold with the battery below 11.0 V
+AsdOffTimeWarm:
+        dc.b    $00,$3A                                  ; ASD and fuel pump shut-off (AsdRelayControl): main-loop passes (Count3s:MainLoopCounter as a word, about 12 ms each) since reset, the first cam/crank sync or the engine start before ControlFlags943 bits 3-4 may be set (relays off), with coolant at or above 15 °C; without crank signal this is the key-on prime time
+AsdOffTimeCold:
+        dc.b    $00,$76                                  ; As AsdOffTimeWarm with colder coolant
+AsdOffRefCountRunning:
+        dc.b    $10                                      ; As AsdOffRefCount (RefHalfWraps, 31.25 ms each) once the engine has run (ControlFlagsC33 bit 5) and the battery is at or above 11.0 V
+AsdOffRefCount:
+        dc.b    $18                                      ; ASD and fuel pump shut-off: RefHalfWraps (TCNT half-wraps of 31.25 ms since the last reference, see PeriodChangeTrack) at or above which AsdRelayControl sets ControlFlags943 bits 3-4 (relays off), with the battery at or above 11.0 V or warm
+AsdOffRefCountColdLowVolts:
+        dc.b    $45                                      ; As AsdOffRefCount (RefHalfWraps, 31.25 ms each) cold with the battery below 11.0 V
 
 ;---------------------------------------------------------------------------------------------------
 ; EventTimingLimit ($ABBD): 2D table, 2 points, unsigned
@@ -14772,7 +14772,7 @@ L0C19E:
 ; byte), CrankAC0; CalcEngineRpm calls it every main-loop pass, Isr_GPT_IC1 derives the period
 ; high byte from RefHalfWraps on each reference (CrankPeriodDelta) and clears it, and Reset sets it
 ; to $FF (engine stopped).
-; RunModeSwitch compares RefHalfWraps with RunModeCount*, so those are times without a reference
+; AsdRelayControl compares RefHalfWraps with AsdOffRefCount*, so those are times without a reference
 ; in steps of 31.25 ms. Other records serve the vehicle speed and cam inputs. Unless Options032B
 ; bit 7 is set, PeriodChangeTrack2 repeats the update on CrankPeriodWork for the crank record.
 ;---------------------------------------------------------------------------------------------------
@@ -17443,7 +17443,7 @@ MainLoop:
         JSR     CalcVehicleSpeed
         JSR     ChargeLowMonitor
         JSR     CrankFuel
-        JSR     RunModeSwitch
+        JSR     AsdRelayControl
         JSR     SurgeControl
         JSR     MisfireEnableMain
         JSR     ObdMonitorMain

@@ -6559,9 +6559,9 @@ BitCollectMaps:
         dc.b    $04,$7E,$80,$80                          ; out bit 7 <- ControlFlags943 & $80 (torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs and when a lock-up condition fails, cleared after the apply delay (lock-up applied); read by TccMonitor and AcClutchSpark)
         dc.b    $04,$7E,$40,$40                          ; out bit 6 <- ControlFlags943 & $40 (set while an actuator test step runs (ActuatorTestMain, OutputTestOcFire))
         dc.b    $08,$02,$08,$20                          ; out bit 5 <- IoStatus2 & $08 (bit 3)
-        dc.b    $04,$7E,$10,$10                          ; out bit 4 <- ControlFlags943 & $10 (ASD relay on, probably: set with bit 3 for the key-on prime (RunModeSwitch), cleared at stall; circuit checks of ASD-powered outputs read it)
+        dc.b    $04,$7E,$10,$10                          ; out bit 4 <- ControlFlags943 & $10 (ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip)
         dc.b    $04,$7F,$20,$08                          ; out bit 3 <- ControlFlags944 & $20 (output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read)
-        dc.b    $04,$7E,$08,$04                          ; out bit 2 <- ControlFlags943 & $08 (fuel pump relay on, probably (set and cleared with bit 4))
+        dc.b    $04,$7E,$08,$04                          ; out bit 2 <- ControlFlags943 & $08 (fuel pump relay off when set, probably (active low like bit 4, set and cleared with it; own actuator test step))
         dc.b    $04,$7F,$04,$02                          ; out bit 1 <- ControlFlags944 & $04 (EGR solenoid on (EgrEnable))
         dc.b    $04,$7E,$01,$01                          ; out bit 0 <- ControlFlags943 & $01 (A/C clutch relay on (AcCutLogic); the idle code reads it)
 ; map 2 ($418E): used by SciSendByte
@@ -7642,16 +7642,16 @@ RpmPeriodConstant:
 CylinderCount:
         dc.b    $04                                      ; Number of cylinders (4): the cylinder index CylinderIndex counts up to it and the per-event code uses it
         dc.b    $00,$0E
-RunModeTimeWarm:
-        dc.b    $00,$3A                                  ; Run-mode switch (RunModeSwitch): time after start (Count3s, word) with coolant at or above 15 °C before ControlFlags943 bits 3-4 are set
-RunModeTimeCold:
-        dc.b    $00,$76                                  ; As RunModeTimeWarm with colder coolant
-RunModeCountRunning:
-        dc.b    $10                                      ; As RunModeCount (RefHalfWraps, 31.25 ms each) once the engine has run (ControlFlagsC33 bit 5) and the battery is at or above 11.0 V
-RunModeCount:
-        dc.b    $18                                      ; Run-mode switch: RefHalfWraps (TCNT half-wraps of 31.25 ms since the last reference, see PeriodChangeTrack) at or above which RunModeSwitch may set ControlFlags943 bits 3-4, with the battery at or above 11.0 V or warm
-RunModeCountColdLowVolts:
-        dc.b    $45                                      ; As RunModeCount (RefHalfWraps, 31.25 ms each) cold with the battery below 11.0 V
+AsdOffTimeWarm:
+        dc.b    $00,$3A                                  ; ASD and fuel pump shut-off (AsdRelayControl): main-loop passes (Count3s:MainLoopCounter as a word, about 12 ms each) since reset, the first cam/crank sync or the engine start before ControlFlags943 bits 3-4 may be set (relays off), with coolant at or above 15 °C; without crank signal this is the key-on prime time
+AsdOffTimeCold:
+        dc.b    $00,$76                                  ; As AsdOffTimeWarm with colder coolant
+AsdOffRefCountRunning:
+        dc.b    $10                                      ; As AsdOffRefCount (RefHalfWraps, 31.25 ms each) once the engine has run (ControlFlagsC33 bit 5) and the battery is at or above 11.0 V
+AsdOffRefCount:
+        dc.b    $18                                      ; ASD and fuel pump shut-off: RefHalfWraps (TCNT half-wraps of 31.25 ms since the last reference, see PeriodChangeTrack) at or above which AsdRelayControl sets ControlFlags943 bits 3-4 (relays off), with the battery at or above 11.0 V or warm
+AsdOffRefCountColdLowVolts:
+        dc.b    $45                                      ; As AsdOffRefCount (RefHalfWraps, 31.25 ms each) cold with the battery below 11.0 V
         dc.b    $03,$2D,$CD,$55
 
 ;---------------------------------------------------------------------------------------------------
@@ -18794,7 +18794,7 @@ MainLoop:
         JSR     CalcVehicleSpeed
         JSR     ChargeLowMonitor
         JSR     CrankFuel
-        JSR     RunModeSwitch
+        JSR     AsdRelayControl
         JSR     IdleEnrichment
         JSR     SurgeControl
         JSR     MisfireEnableMain
@@ -20372,7 +20372,7 @@ L0E50C:
 ; (31.25 ms) since the last edge, $01,X keeps the period high byte as count / 2. The crank record is
 ; X = $8362 (RefHalfWraps, RefPeriod, CrankAC0); with any of Options031D bits 7, 2-0 set it takes
 ; the last edge time from $06,X instead of $04,X. Called by CalcEngineRpm every main-loop pass, by
-; Isr_GPT_IC1 and RefPeriodUpdate; RunModeSwitch compares RefHalfWraps with RunModeCount*.
+; Isr_GPT_IC1 and RefPeriodUpdate; AsdRelayControl compares RefHalfWraps with AsdOffRefCount*.
 ;---------------------------------------------------------------------------------------------------
 PeriodChangeTrack:
         PSHM    X,Y

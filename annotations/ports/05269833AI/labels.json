@@ -582,7 +582,7 @@
  "387AA": "EepromStatusRead",
  "387F2": "EepromWriteService",
  "38A52": "KnockChipConfig",
- "39000": "RunModeSwitch",
+ "39000": "AsdRelayControl",
  "39174": "OutputTestEeprom",
  "39272": "AcClutchControl",
  "39412": "AcCutLogic",
