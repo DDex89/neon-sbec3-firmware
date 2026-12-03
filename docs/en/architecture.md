@@ -177,6 +177,34 @@ Both receive routines handle the SKIM (immobiliser) exchange: messages $0B and $
 status and the key data (`SkimStatus`, `SkimData0`-`SkimData4`). `SkimKeyCheck` ($320D6) works out
 the expected key from the VIN bytes, and a wrong key reports P1685.
 
+## Output driver on the QSPI
+
+Relays and solenoids that the GPT does not drive go through an output driver chip on the QSPI.
+`SwitchBitsCollect` ($3821C) builds two bytes from one of three bit maps (Options032D bits 3 and 5
+choose the PCM variant): `SwitchBits0` from `ControlFlags943` (and `FanBusFlags`) and `SwitchBits93B`
+from `ControlFlags944`. The callers write them to TR0, start the transfer and keep a copy in
+`OutputStatusPrev`; the word read back (`OutputStatusWord`, also loaded by `QspiOutputStatus`) is the
+driver status behind the output circuit codes. The bits are active low: a set bit is an output off.
+`CheckPowerDown` writes $FFFF to TR0 and $FF to both flag bytes, `Reset` writes $E7 to
+`ControlFlags943` (only the ASD and fuel pump relays on, the key-on prime) and `O2HeaterTest` switches
+on only the ASD relay. In 05293190AC:
+
+| Flag bit | Output, while set | Written by |
+|---|---|---|
+| `ControlFlags943` bit 7 | torque converter lock-up off | `TccLockupControl` |
+| `ControlFlags943` bit 4 | ASD relay off | `AsdRelayControl`; cleared at once by `Isr_GPT_PAI` at the first sync |
+| `ControlFlags943` bit 3 | fuel pump relay off, probably | with bit 4 |
+| `ControlFlags943` bit 0 | A/C clutch relay off | `AcCutLogic` |
+| `ControlFlags944` bit 4 | fan relay off, probably the first stage | `FanControl` (both fans on when the coolant sensor fails) |
+| `ControlFlags944` bit 3 | second fan relay off, probably | `FanControl` |
+| `ControlFlags944` bit 2 | EGR on, the solenoid de-energized (probably passes vacuum unpowered) | `EgrEnable` |
+| `ControlFlags944` bit 0 | starter relay off | `StarterCut` |
+
+The other mapped bits (`ControlFlags943` bits 6 and 2, `ControlFlags944` bits 7, 5 and 1) are switched
+by the actuator and output tests. Family C drives the speed control servo solenoids with
+`ControlFlags943` bits 7/6 and keeps the lock-up in `FanBusFlags` bit 7. The relay timing after
+reset, at sync and at a stall is modelled in [bench-io-128k.md](bench-io-128k.md).
+
 ## Diagnostics over the SCI line
 
 `Isr_SCI` calls `SciInterrupt` ($3343C). The diagnostic commands are dispatched through the jump
