@@ -1,10 +1,11 @@
 {
- "_comment": "Family A routine entries with identical decoded bodies at identical CPU16 addresses.",
+ "_comment": "347 identical Family A decoded routine bodies and the exact-ROM FuelCutControl entry verified by stock CPU16 execution.",
  "0541A": "Isr_PIT",
  "054BA": "IacStepperDrive",
  "05716": "SciLogReceive",
  "05D2E": "SparkOutputOc2",
  "0641C": "CalcDeadTime",
+ "06436": "FuelCutControl",
  "0670E": "WotEnrichControl",
  "0680A": "IdleFlareCheck",
  "068BE": "WotModeDelay",

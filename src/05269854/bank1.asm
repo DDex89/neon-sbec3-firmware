@@ -27,7 +27,7 @@ L1002C:
         CMPA    $22CC
         BCS     L100A8
         INC     $011B,Z
-        LDAA    $0306,Z
+        LDAA    >EngineRpm,Z
         CMPA    $22CE
         BCC     L100A8
         INC     $011B,Z
@@ -46,7 +46,7 @@ L1002C:
         LBRA    L10102
 L1007E:
         INC     $011B,Z
-        LDAA    $0363,Z
+        LDAA    >RefPeriod,Z
         BNE     L10098
         LDAB    $033B,Z
         CMPB    $22CA
@@ -914,8 +914,8 @@ SpeedCtlEngageCalc:
         LDAB    #$7F
 L10972:
         STAB    $01,Y
-        LDAA    $0D,Z
-        SUBA    $032B,Z
+        LDAA    <Baro,Z
+        SUBA    >Map,Z
         BCC     L1097E
         CLRA
 L1097E:
@@ -1124,13 +1124,13 @@ L10B3C:
 SpeedCtlRpmJumpCheck:
         BRCLR   $0325,#$20,L10BE6
         LDAB    $2300
-        LDAA    $0306,Z
+        LDAA    >EngineRpm,Z
         CMPA    $0308,Z
         BHI     L10B5A
         LDAB    $22FF
 L10B5A:
         STAB    $01F0,Z
-        LDE     $0306,Z
+        LDE     >EngineRpm,Z
         LDD     $0112,Z
         PSHM    D,E
         LDAA    $01F0,Z
@@ -1148,7 +1148,7 @@ L10B5A:
         STD     $0114,Z
         BRCLR   $0304,Z,#$10,L10BE6
         BRSET   $017C,Z,#$10,L10BE6
-        LDD     $0306,Z
+        LDD     >EngineRpm,Z
         CPD     $2303
         BCS     L10BE6
         LDAA    $031B,Z
@@ -1164,7 +1164,7 @@ L10BB8:
 L10BC6:
         LDAB    $0116,Z
         BNE     L10BE2
-        LDD     $0306,Z
+        LDD     >EngineRpm,Z
         SUBD    $0112,Z
         BCS     L10BE6
         CPD     $2301
@@ -1691,15 +1691,15 @@ L112D6:
 L112DA:
         JSR     ReportFault
 L112DE:
-        LDAA    $0306,Z
+        LDAA    >EngineRpm,Z
         CMPA    $3D73
         BCC     L112F4
         CMPA    $3D74
         BCC     L112FC
-        BCLR    $055A,Z,#$10
+        BCLR    >FuelModeFlags2,Z,#$10                   ; bit 4: WOT lean fallback active (WotLeanMonitor, FlexSensorCheck)
         BRA     L112FC
 L112F4:
-        BSET    $055A,Z,#$10
+        BSET    >FuelModeFlags2,Z,#$10                   ; bit 4: WOT lean fallback active (WotLeanMonitor, FlexSensorCheck)
         BSET    $054C,Z,#$30
 L112FC:
         LDAA    $0E,Z
@@ -1719,13 +1719,13 @@ IdleStateUpdate:
         LDAB    $030C,Z
         CMPB    $215C
         BCC     L11328
-        LDE     $0306,Z
+        LDE     >EngineRpm,Z
         ADDE    $2172
         CPE     $0652,Z
         BLS     L1133A
         BRA     L11332
 L11328:
-        LDAB    $032B,Z
+        LDAB    >Map,Z
         CMPB    $066F,Z
         BLS     L1133A
 L11332:
@@ -1736,10 +1736,10 @@ L1133A:
         STAA    $0674,Z
 L1133E:
         BRSET   $0A,Z,#$01,L11380
-        BRSET   $031F,Z,#$80,L1138A
+        BRSET   >ThrottleState,Z,#$80,L1138A             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         LDAA    $215C
         LDAB    $030C,Z
-        BRSET   $031F,Z,#$01,L11378
+        BRSET   >ThrottleState,Z,#$01,L11378             ; bit 0: idle: closed throttle and vehicle speed below IdleRollSpeed (IdleStateUpdate)
         ADDA    #$03
         BCC     L1135C
         LDAA    #$FF
@@ -1747,7 +1747,7 @@ L1135C:
         CBA
         BCC     L1137C
 L11360:
-        BSET    $031F,Z,#$01
+        BSET    >ThrottleState,Z,#$01                    ; bit 0: idle: closed throttle and vehicle speed below IdleRollSpeed (IdleStateUpdate)
         BCLR    $0664,Z,#$80
         BRCLR   $0327,#$08,L113AA
         LDAA    $1AD7
@@ -1760,7 +1760,7 @@ L1137C:
         BSET    $0669,Z,#$04
 L11380:
         BSET    $0664,Z,#$80
-        BCLR    $031F,Z,#$01
+        BCLR    >ThrottleState,Z,#$01                    ; bit 0: idle: closed throttle and vehicle speed below IdleRollSpeed (IdleStateUpdate)
         BRA     L113AA
 L1138A:
         BRCLR   $0303,Z,#$01,L113A2
@@ -1771,7 +1771,7 @@ L1138A:
         BCS     L11380
 L113A2:
         BCLR    $0664,Z,#$80
-        BCLR    $031F,Z,#$01
+        BCLR    >ThrottleState,Z,#$01                    ; bit 0: idle: closed throttle and vehicle speed below IdleRollSpeed (IdleStateUpdate)
 L113AA:
         RTS
 
@@ -2190,16 +2190,16 @@ L117EC:
 ;---------------------------------------------------------------------------------------------------
 BaroUpdate:
         BRCLR   $0588,Z,#$80,L1183C
-        LDAA    $0306,Z
-        LDX     #Tab2D_033B
+        LDAA    >EngineRpm,Z
+        LDX     #BaroUpdateMapOffset
         JSR     Lookup2D
-        ADDA    $032B,Z
+        ADDA    >Map,Z
         BCC     L11808
         LDAA    #$FF
 L11808:
-        CMPA    $0D,Z
+        CMPA    <Baro,Z
         BLS     L11814
-        LDAB    $0D,Z
+        LDAB    <Baro,Z
         INCB
         BNE     L11830
         BRA     L1183C
@@ -2210,12 +2210,12 @@ L11814:
         LDAB    $033C,Z
         CMPB    $0348
         BCS     L11834
-        LDAB    $0D,Z
+        LDAB    <Baro,Z
         DECB
         CMPB    #$80
         BCS     L11832
 L11830:
-        STAB    $0D,Z
+        STAB    <Baro,Z
 L11832:
         CLRB
 L11834:
@@ -2223,7 +2223,7 @@ L11834:
         BMI     L1183C
         STAB    $033C,Z
 L1183C:
-        LDAB    $0D,Z
+        LDAB    <Baro,Z
         CMPB    #$B5
         BHI     L11848
         BSET    $016E,Z,#$02
@@ -2242,7 +2242,7 @@ GearStateUpdate:
         BCLR    $0601,Z,#$20
 L11858:
         BRCLR   $0325,#$20,L11866
-        BCLR    $0305,Z,#$20
+        BCLR    >DriveFlags,Z,#$20                       ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         LBRA    L119CE
 L11866:
         BRSET   $0321,#$20,L1187A
@@ -2252,7 +2252,7 @@ L11866:
 L1187A:
         BSET    $0662,Z,#$80
 L1187E:
-        LDAB    $0305,Z
+        LDAB    >DriveFlags,Z
         ANDB    #$20
         STAB    $01F0,Z
         LDAB    $0304,Z
@@ -2260,13 +2260,13 @@ L1187E:
         EORB    $01F0,Z
         BNE     L118A2
         INC     $06B0,Z
-        BRSET   $0305,Z,#$02,L1198A
+        BRSET   >DriveFlags,Z,#$02,L1198A                ; bit 1: reference pulses seen since key-on (Isr_GPT_IC1); MapKeyOnCheck needs it clear
         LBRA    L119BE
 L118A2:
         LDE     #$0001
         INC     $06B2,Z
-        BRSET   $031F,Z,#$80,L1198A
-        BRSET   $0305,Z,#$80,L118E0
+        BRSET   >ThrottleState,Z,#$80,L1198A             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
+        BRSET   >DriveFlags,Z,#$80,L118E0                ; bit 7: drive engagement handling in progress (GearStateUpdate), probably
         LDE     #$0002
         LDAA    $030C,Z
         CMPA    $215C
@@ -2287,7 +2287,7 @@ L118E0:
 L118F6:
         LDE     #$0005
         BRSET   $0669,Z,#$08,L1198A
-        BSET    $0305,Z,#$80
+        BSET    >DriveFlags,Z,#$80                       ; bit 7: drive engagement handling in progress (GearStateUpdate), probably
         BRCLR   $0304,Z,#$20,L1194C
         BRSET   $0662,Z,#$04,L1194C
         BRSET   $0662,Z,#$20,L1194C
@@ -2312,10 +2312,10 @@ L1193C:
 L1194C:
         LDAA    $069E,Z
         BNE     L11984
-        BSET    $0305,Z,#$02
+        BSET    >DriveFlags,Z,#$02                       ; bit 1: reference pulses seen since key-on (Isr_GPT_IC1); MapKeyOnCheck needs it clear
         LDAA    $0333,Z
         LDX     #Tab2D_1F9C
-        BRSET   $0305,Z,#$20,L11968
+        BRSET   >DriveFlags,Z,#$20,L11968                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         LDX     #Tab2D_1F76
 L11968:
         JSR     Lookup2D
@@ -2336,25 +2336,25 @@ L11984:
 L1198A:
         STE     $06AE,Z
         BRCLR   $0304,Z,#$20,L1199E
-        BSET    $0305,Z,#$20
+        BSET    >DriveFlags,Z,#$20                       ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         BCLR    $0662,Z,#$40
         BRA     L119AC
 L1199E:
         BRSET   $0140,Z,#$01,L119A8
         BSET    $0662,Z,#$40
 L119A8:
-        BCLR    $0305,Z,#$20
+        BCLR    >DriveFlags,Z,#$20                       ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
 L119AC:
         LDAA    $030C,Z
         CMPA    $215C
         BCC     L119BE
-        BCLR    $031F,Z,#$01
+        BCLR    >ThrottleState,Z,#$01                    ; bit 0: idle: closed throttle and vehicle speed below IdleRollSpeed (IdleStateUpdate)
         INC     $06AF,Z
 L119BE:
         BCLR    $0662,Z,#$34
-        BCLR    $0305,Z,#$80
+        BCLR    >DriveFlags,Z,#$80                       ; bit 7: drive engagement handling in progress (GearStateUpdate), probably
         CLR     $064A,Z
-        BCLR    $0305,Z,#$02
+        BCLR    >DriveFlags,Z,#$02                       ; bit 1: reference pulses seen since key-on (Isr_GPT_IC1); MapKeyOnCheck needs it clear
 L119CE:
         RTS
         dc.b    $3A,$2D,$01,$44,$00,$10,$36,$09,$01,$35,$00,$04,$36,$13,$01,$35
@@ -2369,11 +2369,11 @@ ThrottleInputs:
         TBXK
         LDX     #$19D0
         LDAA    $031A,Z
-        BRSET   $031F,Z,#$04,L11A18
+        BRSET   >ThrottleState,Z,#$04,L11A18
         LDAB    $030C,Z
         CMPB    $3DA3
         BCS     L11A20
-        LDAB    $0306,Z
+        LDAB    >EngineRpm,Z
         CMPB    $3DA4
         BCS     L11A20
         LDAB    $0324,Z
@@ -2398,11 +2398,11 @@ L11A34:
         JSR     ReportPass
 L11A48:
         AIX     #$06
-        LDAB    $0306,Z
+        LDAB    >EngineRpm,Z
         CMPB    $3DA4
         BCC     L11A86
         LDAB    $3DCB
-        LDAA    $0D,Z
+        LDAA    <Baro,Z
         CMPA    $3DCA
         BHI     L11A64
         LDAB    $3DCC
@@ -2421,7 +2421,7 @@ L11A86:
         BRSET   $0144,Z,#$10,L11AA8
         BRSET   $0135,Z,#$0C,L11AA8
         LDAA    $031A,Z
-        BCLR    $031F,Z,#$04
+        BCLR    >ThrottleState,Z,#$04
         BRA     L11ADC
 L11A9C:
         BRSET   $0035,Z,#$08,L11ADC
@@ -2458,17 +2458,17 @@ L11AE0:
 L11AEC:
         LDAB    #$D0
 L11AEE:
-        BRCLR   $031F,Z,#$40,L11AF8
+        BRCLR   >ThrottleState,Z,#$40,L11AF8             ; bit 6: wide-open throttle (DetectWot)
         SUBB    $031C
 L11AF8:
         CBA
         BLS     L11B02
-        BSET    $031F,Z,#$40
+        BSET    >ThrottleState,Z,#$40                    ; bit 6: wide-open throttle (DetectWot)
         BRA     L11B06
 L11B02:
-        BCLR    $031F,Z,#$40
+        BCLR    >ThrottleState,Z,#$40                    ; bit 6: wide-open throttle (DetectWot)
 L11B06:
-        BRSET   $031F,Z,#$80,L11B3E
+        BRSET   >ThrottleState,Z,#$80,L11B3E             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         LDAB    $0674,Z
         BNE     L11B3E
         BRCLR   $0588,Z,#$80,L11B3E
@@ -2486,28 +2486,28 @@ L11B06:
 L11B36:
         DECB
         STAB    $09,Z
-        BCLR    $031F,Z,#$10
+        BCLR    >ThrottleState,Z,#$10                    ; bit 4: closed position stepped to a new minimum, probably (ThrottleClosedLearn only)
 L11B3E:
         LDAA    $0318
 L11B42:
         STAA    $033D,Z
         LDAA    $031A
-        BRSET   $031F,Z,#$80,L11B54
+        BRSET   >ThrottleState,Z,#$80,L11B54             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         LDAA    $0319
 L11B54:
         ADDA    $09,Z
         CMPA    $032F,Z
         BCC     L11BA8
-        BRSET   $031F,Z,#$80,L11B98
-        BRSET   $031F,Z,#$10,L11B78
+        BRSET   >ThrottleState,Z,#$80,L11B98             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
+        BRSET   >ThrottleState,Z,#$10,L11B78             ; bit 4: closed position stepped to a new minimum, probably (ThrottleClosedLearn only)
         LDAA    $09,Z
         INCA
         CMPA    $032F,Z
         BCC     L11B78
         STAA    $09,Z
-        BSET    $031F,Z,#$10
+        BSET    >ThrottleState,Z,#$10                    ; bit 4: closed position stepped to a new minimum, probably (ThrottleClosedLearn only)
 L11B78:
-        LDAA    $032B,Z
+        LDAA    >Map,Z
         SUBA    $0EBC
         BCC     L11B84
         LDAA    #$06
@@ -2516,7 +2516,7 @@ L11B84:
         LDAA    $032F,Z
         STAA    $032D,Z
         BCLR    $0669,Z,#$01
-        BSET    $031F,Z,#$80
+        BSET    >ThrottleState,Z,#$80                    ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
 L11B98:
         BCLR    $0601,Z,#$20
         LDAA    $22CD
@@ -2537,24 +2537,24 @@ L11BD0:
         LDAA    $22CD
         STAA    $012C,Z
 L11BD8:
-        BRCLR   $031F,Z,#$80,L11C4E
+        BRCLR   >ThrottleState,Z,#$80,L11C4E             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         BRSET   $0387,Z,#$10,L11BE8
-        BSET    $031F,Z,#$20
+        BSET    >ThrottleState,Z,#$20
 L11BE8:
         LDAB    $030C,Z
         CMPB    $215C
         BLS     L11C00
-        LDAA    $0306,Z
+        LDAA    >EngineRpm,Z
         LDX     #Tab2D_21E0
         JSR     Lookup2D
         BRA     L11C0C
 L11C00:
-        LDAA    $0306,Z
+        LDAA    >EngineRpm,Z
         LDX     #Tab2D_1EA4
         JSR     Lookup2D
 L11C0C:
         STAA    $0674,Z
-        BCLR    $031F,Z,#$80
+        BCLR    >ThrottleState,Z,#$80                    ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         BRSET   $0669,Z,#$01,L11C4E
         BSET    $0669,Z,#$01
         LDAA    $0200,Z
@@ -2572,12 +2572,12 @@ L11C3E:
         JSR     Lookup2D
         STAA    $069B,Z
 L11C4E:
-        BRSET   $031F,Z,#$08,L11C82
+        BRSET   >ThrottleState,Z,#$08,L11C82             ; bit 3: closed position taken from the calibration default, probably (ThrottleClosedLearn only)
         BRCLR   $0303,Z,#$01,L11C82
-        LDAA    $0306,Z
+        LDAA    >EngineRpm,Z
         CMPA    $0316
         BCS     L11C82
-        LDAA    $032B,Z
+        LDAA    >Map,Z
         CMPA    $0315
         BCC     L11C82
         LDAA    $09,Z
@@ -2587,13 +2587,13 @@ L11C4E:
         LDAA    $0317
 L11C7C:
         STAA    $09,Z
-        BSET    $031F,Z,#$08
+        BSET    >ThrottleState,Z,#$08                    ; bit 3: closed position taken from the calibration default, probably (ThrottleClosedLearn only)
 L11C82:
         LDAA    $09,Z
         ADDA    #$30
         CMPA    $032F,Z
         BCC     L11C90
-        BCLR    $031F,Z,#$08
+        BCLR    >ThrottleState,Z,#$08                    ; bit 3: closed position taken from the calibration default, probably (ThrottleClosedLearn only)
 L11C90:
         LDAA    $032F,Z
         SUBA    $09,Z
@@ -2691,17 +2691,17 @@ CalcEngineRpm:
         LDD     >TCNT,Z
         JSR     PeriodChangeTrack
         CLRD
-        LDE     $0363,Z
+        LDE     >RefPeriod,Z
         CPE     #$7F00
         BCC     L11DB0
         CPE     $51D4
         BLS     L11DAC
-        LDD     $0306,Z
+        LDD     >EngineRpm,Z
         STD     $0308,Z
         LDX     $0364,Z
         LDED    $51CF
-        BRCLR   $0363,Z,#$FF,L11D9C
-        LDX     $0363,Z
+        BRCLR   >RefPeriod,Z,#$FF,L11D9C
+        LDX     >RefPeriod,Z
         LDED    $51CE
 L11D9C:
         ANDP    #$FF1F
@@ -2714,11 +2714,11 @@ L11DAC:
         LDD     #$FFFF
 L11DB0:
         TDE
-        ADDD    $0306,Z
+        ADDD    >EngineRpm,Z
         RORA
         RORB
         STD     $01F0,Z
-        STE     $0306,Z
+        STE     >EngineRpm,Z
         CPE     #$1FFF
         BCS     L11DCE
         LDD     #$FFFF
@@ -2737,7 +2737,7 @@ L11DD6:
 L11DEC:
         CLRW    $01F0,Z
         CLRW    $01F2,Z
-        LDD     $0306,Z
+        LDD     >EngineRpm,Z
         LDX     $030A,Z
         BEQ     L11E40
         CPD     $030A,Z
@@ -2769,7 +2769,7 @@ L11E40:
         LDAA    #$FF
 L11E42:
         STAA    $033B,Z
-        LDD     $0306,Z
+        LDD     >EngineRpm,Z
         ROLB
         LDAB    #$FF
         ADCA    #$00
@@ -2781,7 +2781,7 @@ L11E5A:
         BRCLR   $047E,Z,#$10,L11FDC
         BCLR    $0588,Z,#$8E
         BCLR    $0600,Z,#$20
-        LDAA    $0363,Z
+        LDAA    >RefPeriod,Z
         CMPA    #$20
         BCS     L11EA8
         BCLR    $017B,Z,#$20
@@ -2814,7 +2814,7 @@ L11EC2:
         LDAA    $03A0,Z
         STAA    $039D,Z
         BRSET   $010E,Z,#$02,L11EDC
-        LDAB    $0363,Z
+        LDAB    >RefPeriod,Z
         CMPB    #$7F
         BCC     L11EDC
         STAA    $00E8,Z
@@ -3166,7 +3166,7 @@ L1226A:
 ; Called from: L0C760
 ;---------------------------------------------------------------------------------------------------
 SwitchInputsRead:
-        BCLR    $0305,Z,#$40
+        BCLR    >DriveFlags,Z,#$40                       ; bit 6: power steering pressure switch active: bit 6 of the switch bits collected from IoInputs0 (map chosen by $032D), unless P0551 is set (SwitchInputsRead)
         LDE     $0800,Z
         TED
         BRCLR   $003E,Z,#$80,L12298
@@ -3177,7 +3177,7 @@ L12286:
         BITB    #$40
         BEQ     L12298
         BRSET   $0142,Z,#$08,L12298
-        BSET    $0305,Z,#$40
+        BSET    >DriveFlags,Z,#$40                       ; bit 6: power steering pressure switch active: bit 6 of the switch bits collected from IoInputs0 (map chosen by $032D), unless P0551 is set (SwitchInputsRead)
 L12298:
         BRSET   $0800,Z,#$01,L122A4
         BRCLR   $0341,Z,#$01,L122A4
@@ -3248,7 +3248,7 @@ L12336:
 HighRpmTimerPit:
         BRCLR   $034E,Z,#$80,L1237A
         BRSET   $034E,Z,#$40,L1237A
-        LDD     $0306,Z
+        LDD     >EngineRpm,Z
         CPD     #$1900
         BCS     L12372
         BSET    $034E,Z,#$40
@@ -3317,7 +3317,7 @@ RawScale69:
 ; Called from: L0C760
 ;---------------------------------------------------------------------------------------------------
 MonSteadyRateCalc:
-        LDE     $0306,Z
+        LDE     >EngineRpm,Z
         LDD     $034A,Z
         SDE
         TED
@@ -3325,7 +3325,7 @@ MonSteadyRateCalc:
         ASRD
         ADE
         STE     $034C,Z
-        LDE     $0306,Z
+        LDE     >EngineRpm,Z
         STE     $034A,Z
         RTS
 
@@ -3349,7 +3349,7 @@ AdcStartF0:
 ReadMap:
         BRCLR   >ADCSTAT_L,Z,#$01,ReadMap                ; bit 0: CCF0: ADC conversion 0 complete
         LDAA    >RJURR0_L,Z
-        LDAB    $0306,Z
+        LDAB    >EngineRpm,Z
         CMPB    #$2F
         BCC     L12438
         CMPB    #$0D
@@ -3381,9 +3381,9 @@ L12454:
         RORA
         STAB    $033F,Z
 L1246A:
-        STAA    $032B,Z
+        STAA    >Map,Z
         TAB
-        LDAA    $0D,Z
+        LDAA    <Baro,Z
         SBA
         BCC     L12478
         CLRA
@@ -3825,7 +3825,7 @@ L12A72:
         STAA    $0472,Z
         CMPA    #$14
         BEQ     L12A8A
-        BCLR    $031F,Z,#$02
+        BCLR    >ThrottleState,Z,#$02                    ; bit 1: set by a diagnostic bus request (BusDataRequest), cleared by IdleRpmTarget or another request; probably a test hold of idle and spark
         CMPA    #$25
         BNE     L12A8A
         CLR     $047A,Z
@@ -4037,7 +4037,7 @@ SystemTestStart:
         CMPA    #$EE
         BCC     L12C9A
         BRCLR   $0588,Z,#$80,L12C9A
-        BRSET   $031F,Z,#$80,L12C9A
+        BRSET   >ThrottleState,Z,#$80,L12C9A             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         LDAA    $030C,Z
         BNE     L12C9A
         CLR     $0673,Z
@@ -4071,7 +4071,7 @@ SystemTestCheck:
         LDAB    $0317,Z
         CMPB    #$FE
         BHI     L12D14
-        LDE     $0306,Z
+        LDE     >EngineRpm,Z
         CPE     #$0FA0
         BCS     L12D14
         CPE     #$3E80
@@ -4086,7 +4086,7 @@ FieldTestStart:
         LDAB    $0317,Z
         CMPB    #$F3
         BHI     L12D14
-        LDE     $0306,Z
+        LDE     >EngineRpm,Z
         CPE     #$0FA0
         BCS     L12D14
         CPE     #$3E80
@@ -4176,7 +4176,7 @@ L12DC0:
         STD     >SCCR0,Z
         RTS
 L12DD0:
-        LDAB    $0363,Z
+        LDAB    >RefPeriod,Z
         CMPB    #$30
         BLS     L12E14
         LDAA    $0473,Z
@@ -4223,7 +4223,7 @@ L12E3E:
         BEQ     L12EA0
         CMPB    #$10
         BEQ     L12E5E
-        BCLR    $031F,Z,#$02
+        BCLR    >ThrottleState,Z,#$02                    ; bit 1: set by a diagnostic bus request (BusDataRequest), cleared by IdleRpmTarget or another request; probably a test hold of idle and spark
         CMPB    #$40
         BCS     L12E58
         CMPB    #$4C
@@ -4233,15 +4233,15 @@ L12E58:
         BHI     L12EA0
         BRA     L12E7E
 L12E5E:
-        BRSET   $031F,Z,#$80,L12E74
+        BRSET   >ThrottleState,Z,#$80,L12E74             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         BRSET   $0325,#$20,L12E7A
-        BRCLR   $0305,Z,#$20,L12E7A
-        BCLR    $0305,Z,#$80
+        BRCLR   >DriveFlags,Z,#$20,L12E7A                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
+        BCLR    >DriveFlags,Z,#$80                       ; bit 7: drive engagement handling in progress (GearStateUpdate), probably
 L12E74:
-        BCLR    $031F,Z,#$02
+        BCLR    >ThrottleState,Z,#$02                    ; bit 1: set by a diagnostic bus request (BusDataRequest), cleared by IdleRpmTarget or another request; probably a test hold of idle and spark
         BRA     L12EA0
 L12E7A:
-        BSET    $031F,Z,#$02
+        BSET    >ThrottleState,Z,#$02                    ; bit 1: set by a diagnostic bus request (BusDataRequest), cleared by IdleRpmTarget or another request; probably a test hold of idle and spark
 L12E7E:
         TDE
         TPD
@@ -4386,7 +4386,7 @@ L12FB8:
         RTS
 L12FBA:
         CLRA
-        LDAB    $0363,Z
+        LDAB    >RefPeriod,Z
         CMPB    #$30
         LBLS    SciPutByte
         CLR     $0472,Z
@@ -4515,9 +4515,9 @@ L130F6:
 L13102:
         LDAA    $0474,Z
         BNE     L1313C
-        BRSET   $031F,Z,#$80,L1312E
+        BRSET   >ThrottleState,Z,#$80,L1312E             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         BRSET   $0325,#$20,L1311A
-        BRSET   $0305,Z,#$20,L13132
+        BRSET   >DriveFlags,Z,#$20,L13132                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
 L1311A:
         COMA
         STAA    $0474,Z
@@ -4536,9 +4536,9 @@ L13134:
         CLR     $0472,Z
         JMP     SciPutByte
 L1313C:
-        BRSET   $031F,Z,#$80,L1314E
+        BRSET   >ThrottleState,Z,#$80,L1314E             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         BRSET   $0325,#$20,L13152
-        BRCLR   $0305,Z,#$20,L13152
+        BRCLR   >DriveFlags,Z,#$20,L13152                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
 L1314E:
         CLR     $0472,Z
 L13152:
@@ -4597,7 +4597,7 @@ L131CC:
         JMP     L13290
 L131D0:
         CLR     $0472,Z
-        LDAB    $0363,Z
+        LDAB    >RefPeriod,Z
         CMPB    #$30
         BHI     L131E2
         CLRA
@@ -4876,7 +4876,7 @@ L1348C:
 ; Called from: L0C760
 ;---------------------------------------------------------------------------------------------------
 ActuatorTestMain:
-        LDAA    $0363,Z
+        LDAA    >RefPeriod,Z
         CMPA    #$50
         BLS     L134D8
         LDAB    $0477,Z
@@ -5322,7 +5322,7 @@ L138C2:
         STD     $047E,Z
         RTS
 L138C8:
-        LDAA    $0306,Z
+        LDAA    >EngineRpm,Z
         BNE     L138EA
         LDAA    $0B,Z
         LDAB    $066E,Z
@@ -5341,7 +5341,7 @@ L138EA:
 L138EC:
         RTS
 L138EE:
-        LDAA    $0306,Z
+        LDAA    >EngineRpm,Z
         BNE     L13918
         LDAA    $0B,Z
         LDAB    $066E,Z
@@ -6252,13 +6252,13 @@ L1433A:
         LDAA    #$06
         JMP     L14496
 L1434E:
-        LDY     $0306,Z
+        LDY     >EngineRpm,Z
         CPY     #$0100
         BHI     L143D0
         LDAA    #$09
         JMP     L14496
 L1435E:
-        LDY     $0306,Z
+        LDY     >EngineRpm,Z
         CPY     #$0100
         BHI     L143D0
         LDAA    #$05
@@ -6300,7 +6300,7 @@ L143BE:
         LDAA    $039A,Z
         BITA    #$0C
         BEQ     L143DE
-        LDE     $0306,Z
+        LDE     >EngineRpm,Z
         CPE     #$0100
         BCS     L143DE
 L143D0:
@@ -6559,8 +6559,8 @@ L146F6:
         BITB    #$08
         BEQ     L14732
         BCLR    $0662,Z,#$D0
-        BRCLR   $0305,Z,#$20,L14726
-        BCLR    $0305,Z,#$80
+        BRCLR   >DriveFlags,Z,#$20,L14726                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
+        BCLR    >DriveFlags,Z,#$80                       ; bit 7: drive engagement handling in progress (GearStateUpdate), probably
         LBRA    L14850
 L14726:
         BSET    $0662,Z,#$28
@@ -6568,8 +6568,8 @@ L14726:
         LBRA    L14850
 L14732:
         BCLR    $0662,Z,#$20
-        BRSET   $0305,Z,#$20,L14744
-        BCLR    $0305,Z,#$80
+        BRSET   >DriveFlags,Z,#$20,L14744                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
+        BCLR    >DriveFlags,Z,#$80                       ; bit 7: drive engagement handling in progress (GearStateUpdate), probably
         LBRA    L14850
 L14744:
         BSET    $0662,Z,#$10
@@ -6598,13 +6598,13 @@ L1476E:
         LDAA    $05D9,Z
         CMPA    $066F
         LBCC    L14850
-        BRSET   $055A,Z,#$01,L14850
+        BRSET   >FuelModeFlags2,Z,#$01,L14850            ; bit 0: engine-off time received from the bus (CcdReceive, PciReceive)
         ADDA    $72,Z
         BCC     L14792
         LDAA    #$FF
 L14792:
         STAA    $72,Z
-        BSET    $055A,Z,#$01
+        BSET    >FuelModeFlags2,Z,#$01                   ; bit 0: engine-off time received from the bus (CcdReceive, PciReceive)
         LBRA    L14850
 L1479C:
         CMPA    #$95
@@ -6940,8 +6940,8 @@ L14B02:
 L14B0A:
         LDAA    #$E4
         STAA    $0425,Z
-        LDAA    $0306,Z
-        LDAB    $032B,Z
+        LDAA    >EngineRpm,Z
+        LDAB    >Map,Z
         RTS
 L14B1A:
         LDAA    #$42
@@ -7059,7 +7059,7 @@ L14C04:
 L14C2E:
         LDAA    #$54
         STAA    $0425,Z
-        LDAA    $000D,Z
+        LDAA    >Baro,Z
         LDAB    $0311,Z
         RTS
 L14C3E:
@@ -7694,7 +7694,7 @@ AsdRelayControl:
         LBNE    L152F2
         LDAA    #$F1
         BRCLR   $04BD,Z,#$01,L152E2
-        LDAA    $0363,Z
+        LDAA    >RefPeriod,Z
         CMPA    #$50
         BLS     L152E0
         LDAA    $0473,Z
@@ -7864,7 +7864,7 @@ FanIdleState:
         LDAA    $0333,Z
         CMPA    $03D0
         BCC     L154D4
-        LDAA    $0306,Z
+        LDAA    >EngineRpm,Z
         CMPA    $03D3
         BCC     L154D4
         LDAA    $031B,Z
@@ -8059,7 +8059,7 @@ L1568C:
 L15694:
         BCLR    $0388,Z,#$80
         CLR     $0392,Z
-        LDAA    $0306,Z
+        LDAA    >EngineRpm,Z
         CMPA    $0411
         BCC     L156F6
         LDAA    $031B,Z
@@ -8163,7 +8163,7 @@ L157E8:
 L157F0:
         JSR     Lookup2D
         STAA    $01F0,Z
-        LDAA    $032B,Z
+        LDAA    >Map,Z
         LDX     #Tab2D_1C39
         JSR     Lookup2D
         LDAA    $01F0,Z
@@ -8177,7 +8177,7 @@ L15818:
         dc.b    $2A,$40,$03,$89,$00,$68,$2B,$01,$04,$7E,$00,$62,$37,$65,$03,$06
         dc.b    $37,$38,$1F,$40,$37,$84,$FF,$74
 L15832:
-        LDE     $0306,Z
+        LDE     >EngineRpm,Z
         BRCLR   $0389,Z,#$40,L15854
         BRCLR   $047E,Z,#$01,L1584C
         CPE     #$1F40
@@ -8187,7 +8187,7 @@ L1584C:
         CPE     #$20D0
         LBCC    L157A8
 L15854:
-        LDD     $0306,Z
+        LDD     >EngineRpm,Z
         CPD     $0404
         BCC     L15888
         BRSET   $0387,Z,#$80,L15888
@@ -8290,11 +8290,11 @@ L15978:
         DEC     $027A,Z
         LBRA    L15A26
 L1599E:
-        LDAA    $0306,Z
+        LDAA    >EngineRpm,Z
         LDX     #Tab2D_044F
         JSR     Lookup2D
         BRSET   $026F,Z,#$40,L159B8
-        CMPA    $032B,Z
+        CMPA    >Map,Z
         BLS     L159C6
         BRA     L15A26
 L159B8:
@@ -8302,10 +8302,10 @@ L159B8:
         BCC     L159C0
         LDAA    #$FF
 L159C0:
-        CMPA    $032B,Z
+        CMPA    >Map,Z
         BCC     L15A26
 L159C6:
-        LDAB    $031F,Z
+        LDAB    >ThrottleState,Z
         BITB    #$40
         BNE     L15A26
         BITB    #$80
@@ -8665,7 +8665,7 @@ L15D88:
         LDD     $0272,Z
         CPD     $2614
         LBHI    L15E9E
-        LDAB    $032B,Z
+        LDAB    >Map,Z
         CMPB    $2619
         LBCC    L15F84
         CMPB    $2618
@@ -8675,7 +8675,7 @@ L15D88:
         LBCC    L15F84
         CMPB    $261C
         LBCS    L15F84
-        LDAB    $0306,Z
+        LDAB    >EngineRpm,Z
         CMPB    $2628
         LBCC    L15F84
         CMPB    $2627
@@ -8749,7 +8749,7 @@ L15EBA:
         BNE     L15EC4
         DECW    $0272,Z
 L15EC4:
-        LDAB    $032B,Z
+        LDAB    >Map,Z
         CMPB    $261B
         LBCC    L15F84
         CMPB    $261A
@@ -8759,7 +8759,7 @@ L15EC4:
         LBCC    L15F84
         CMPB    $2625
         LBCS    L15F84
-        LDAB    $0306,Z
+        LDAB    >EngineRpm,Z
         CMPB    $262A
         LBCC    L15F84
         CMPB    $2629
@@ -8934,7 +8934,7 @@ L160A2:
 L160AE:
         JSR     FanIdleState
         BRSET   $03D9,Z,#$08,L1627E
-        BRCLR   $031F,Z,#$80,L160C4
+        BRCLR   >ThrottleState,Z,#$80,L160C4             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         BCLR    $010F,Z,#$44
         BRA     L160CE
 L160C4:
@@ -9167,7 +9167,7 @@ L163B4:
         JSR     FanIdleState
         LDE     #$0000
         BRSET   $03D9,Z,#$08,L16596
-        BRCLR   $031F,Z,#$80,L163CC
+        BRCLR   >ThrottleState,Z,#$80,L163CC             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         BCLR    $010F,Z,#$44
 L163CC:
         LDAA    $010F,Z
@@ -9463,7 +9463,7 @@ FanWarmupState:
         LDAA    $0315,Z
         CMPA    $03D9
         BCC     L16718
-        BRSET   $031F,Z,#$80,L16718
+        BRSET   >ThrottleState,Z,#$80,L16718             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         LDAA    $215C
         BRCLR   $03D9,Z,#$04,L166F4
         ADDA    #$05
@@ -9526,14 +9526,14 @@ TccLockupControl:
         LDAA    $010C,Z
         ANDA    $036F
         BNE     L1677C
-        LDAA    $032B,Z
+        LDAA    >Map,Z
         STAA    $028E,Z
 L1677C:
-        BRCLR   $031F,Z,#$80,L167BC
+        BRCLR   >ThrottleState,Z,#$80,L167BC             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         LDAA    $0333,Z
         CMPA    $036B
         BCS     L167BC
-        BRCLR   $0305,Z,#$20,L167BC
+        BRCLR   >DriveFlags,Z,#$20,L167BC                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         BRCLR   $0303,Z,#$01,L167A2
         LDAA    $028F,Z
         CMPA    $0374
@@ -9542,7 +9542,7 @@ L167A2:
         LDAA    $030C,Z
         CMPA    $0370
         BCC     L167CC
-        LDAA    $032B,Z
+        LDAA    >Map,Z
         SUBA    $01F0,Z
         BCS     L167CC
         CMPA    $036E
@@ -9554,7 +9554,7 @@ L167BC:
         JMP     L168A6
 L167CC:
         LDAA    $01F0,Z
-        SUBA    $032B,Z
+        SUBA    >Map,Z
         BCS     L16804
         BRSET   $028C,Z,#$80,L167F0
         BRSET   $028C,Z,#$40,L167FA
@@ -9803,7 +9803,7 @@ L16AB6:
         BSET    $03D8,Z,#$01
         LBRA    L16BB6
 L16ABE:
-        LDAA    $032B,Z
+        LDAA    >Map,Z
         BRSET   $03D8,Z,#$10,L16ADA
         CMPA    $047B
         BHI     L16AE4
@@ -9850,7 +9850,7 @@ L16B40:
         BCC     L16BB6
         BCLR    $03D8,Z,#$20
 L16B4A:
-        LDAA    $0306,Z
+        LDAA    >EngineRpm,Z
         BRSET   $03D8,Z,#$04,L16B64
         CMPA    $047F
         BHI     L16B6E
@@ -9906,12 +9906,12 @@ MtvTiming:
         LDAA    $0333,Z
         CMPA    $0365
         BCS     L16BEC
-        BRSET   $031F,Z,#$40,L16BF4
+        BRSET   >ThrottleState,Z,#$40,L16BF4             ; bit 6: wide-open throttle (DetectWot)
 L16BEC:
         BSET    $037E,Z,#$10
         JMP     L16DAA
 L16BF4:
-        LDD     $0306,Z
+        LDD     >EngineRpm,Z
         TDE
         SUBD    $0382,Z
         BSET    $037E,Z,#$20
@@ -9936,7 +9936,7 @@ L16C2A:
         BRCLR   $037E,Z,#$20,L16DA6
         BRSET   $047E,Z,#$02,L16C8C
         LDD     $0358
-        SUBD    $0306,Z
+        SUBD    >EngineRpm,Z
         JSR     MtvRateLookup
         SUBD    $035C
         LBCS    L16DB2
@@ -9945,7 +9945,7 @@ L16C2A:
         SUBD    $035E
         LBCS    L16DB2
         LDD     $0356
-        SUBD    $0306,Z
+        SUBD    >EngineRpm,Z
         JSR     MtvRateLookup
         SUBD    $035C
         BCC     L16C80
@@ -9957,7 +9957,7 @@ L16C80:
         JMP     L16DB2
 L16C8C:
         LDD     $0356
-        SUBD    $0306,Z
+        SUBD    >EngineRpm,Z
         JSR     MtvRateLookup
         SUBD    $035E
         LBCS    L16DB2
@@ -9975,11 +9975,11 @@ L16CB4:
 L16CC6:
         BRCLR   $037E,Z,#$20,L16CDA
         LDD     $0358
-        SUBD    $0306,Z
+        SUBD    >EngineRpm,Z
         JSR     MtvRateLookup
         BRA     L16CE6
 L16CDA:
-        LDD     $0306,Z
+        LDD     >EngineRpm,Z
         SUBD    $0356
         JSR     MtvRateLookup
 L16CE6:
@@ -10004,7 +10004,7 @@ L16D20:
         LBCS    L16DA6
         BRSET   $037E,Z,#$20,L16DA6
         BRSET   $047E,Z,#$02,L16D82
-        LDD     $0306,Z
+        LDD     >EngineRpm,Z
         SUBD    $0356
         JSR     MtvRateLookup
         SUBD    $035C
@@ -10013,7 +10013,7 @@ L16D20:
         LBCS    L16DB2
         SUBD    $035E
         LBCS    L16DB2
-        LDD     $0306,Z
+        LDD     >EngineRpm,Z
         SUBD    $0358
         JSR     MtvRateLookup
         SUBD    $035C
@@ -10025,7 +10025,7 @@ L16D76:
         BSET    $037E,Z,#$10
         JMP     L16DB2
 L16D82:
-        LDD     $0306,Z
+        LDD     >EngineRpm,Z
         SUBD    $0358
         JSR     MtvRateLookup
         SUBD    $035E
@@ -10042,7 +10042,7 @@ L16DAA:
 L16DB2:
         LDAA    $0362
         STAA    $037F,Z
-        LDD     $0306,Z
+        LDD     >EngineRpm,Z
         STD     $0382,Z
         TST     $0386,Z
         LBEQ    L16E16
@@ -11251,7 +11251,7 @@ PurgeFlowTest:
         BEQ     L17B3A
         CMPA    #$19
         BEQ     L17B3A
-        BRSET   $031F,Z,#$02,L17B3A
+        BRSET   >ThrottleState,Z,#$02,L17B3A             ; bit 1: set by a diagnostic bus request (BusDataRequest), cleared by IdleRpmTarget or another request; probably a test hold of idle and spark
         BRSET   $0061,Z,#$07,L17B22
         BRA     L17B3A
 L17B22:
@@ -11288,7 +11288,7 @@ L17B84:
         TST     $01A2,Z
         LBNE    L17E7A
         BRSET   $00DF,Z,#$01,L17E56
-        LDAA    $031F,Z
+        LDAA    >ThrottleState,Z
         BITA    #$81
         LBNE    L17E56
         TST     $0674,Z
@@ -11303,7 +11303,7 @@ L17B84:
         LDAA    $0315,Z
         CMPA    $2477
         LBCS    L17E56
-        LDAA    $032B,Z
+        LDAA    >Map,Z
         CMPA    $246E
         LBCC    L17E56
         BRSET   $000A,Z,#$10,L17E56
@@ -11316,14 +11316,14 @@ L17B84:
 L17C04:
         CMPA    $2470
         LBHI    L17E56
-        LDAA    $0D,Z
+        LDAA    <Baro,Z
         CMPA    $2465
         LBCS    L17E56
-        BRCLR   $0305,Z,#$01,L17E56
+        BRCLR   >DriveFlags,Z,#$01,L17E56                ; bit 0: the active adaptive cell is the idle cell PurgeCell1 (UpdateDriveFlags)
         LDAA    $030D,Z
         CMPA    $2478
         LBCC    L17E56
-        LDE     $0306,Z
+        LDE     >EngineRpm,Z
         SUBE    $0652,Z
         BCC     L17C3A
         NEGE
@@ -11367,7 +11367,7 @@ L17C8A:
         STAA    $019A,Z
         LDAA    $03B8,Z
         STAA    $0199,Z
-        LDAA    $0306,Z
+        LDAA    >EngineRpm,Z
         STAA    $019B,Z
         LDAA    $0612,Z
         STAA    $0197,Z
@@ -11389,13 +11389,13 @@ L17CEE:
         LDAA    $0333,Z
         CMPA    $216B
         LBCS    L17E56
-        LDAB    $031F,Z
+        LDAB    >ThrottleState,Z
         BITB    #$81
         LBNE    L17E56
         LDAA    $010F,Z
         BITA    #$44
         LBNE    L17E56
-        LDAA    $0305,Z
+        LDAA    >DriveFlags,Z
         BITA    #$80
         LBNE    L17E56
         BRCLR   $03C7,Z,#$20,L17D26
@@ -11403,7 +11403,7 @@ L17CEE:
         LBRA    L17E56
 L17D26:
         BRSET   $041F,Z,#$01,L17E56
-        LDE     $0306,Z
+        LDE     >EngineRpm,Z
         SUBE    $0652,Z
         BCC     L17D3E
         NEGE
@@ -11416,9 +11416,9 @@ L17D3E:
         CMPA    $2478
         LBCC    L17E56
         BRCLR   $003E,Z,#$80,L17D5E
-        BRSET   $0305,Z,#$40,L17E56
+        BRSET   >DriveFlags,Z,#$40,L17E56                ; bit 6: power steering pressure switch active: bit 6 of the switch bits collected from IoInputs0 (map chosen by $032D), unless P0551 is set (SwitchInputsRead)
 L17D5E:
-        BRCLR   $0305,Z,#$01,L17E56
+        BRCLR   >DriveFlags,Z,#$01,L17E56                ; bit 0: the active adaptive cell is the idle cell PurgeCell1 (UpdateDriveFlags)
         BRCLR   $0664,Z,#$40,L17D74
         BRSET   $03B4,Z,#$80,L17D7A
         LBRA    L17E56
@@ -11468,7 +11468,7 @@ L17DD6:
         JSR     O2ActivityCountUp
         LBRA    L17EC4
 L17DF4:
-        LDAA    $0306,Z
+        LDAA    >EngineRpm,Z
         SUBA    $019B,Z
         BCC     L17E00
         CLRA
@@ -11629,7 +11629,7 @@ L17FA6:
         BEQ     L17FC4
         DEC     $02BE,Z
 L17FC4:
-        BRCLR   $0305,Z,#$01,L17FD6
+        BRCLR   >DriveFlags,Z,#$01,L17FD6                ; bit 0: the active adaptive cell is the idle cell PurgeCell1 (UpdateDriveFlags)
         LDAA    $02BF,Z
         INCA
         BEQ     L17FD6
@@ -11674,7 +11674,7 @@ L17FF2:
         LDAA    $010B,Z
         CMPA    $252D
         LBCS    L1812C
-        BRCLR   $0305,Z,#$01,L1812C
+        BRCLR   >DriveFlags,Z,#$01,L1812C                ; bit 0: the active adaptive cell is the idle cell PurgeCell1 (UpdateDriveFlags)
         LDAB    $030C,Z
         CMPB    $2530
         LBHI    L1812C
@@ -11704,7 +11704,7 @@ L180BE:
         CMPB    $2537
         LBCC    L1812C
         LDE     $0652,Z
-        SUBE    $0306,Z
+        SUBE    >EngineRpm,Z
         BCC     L180D2
         NEGE
 L180D2:
@@ -12138,7 +12138,7 @@ Sub_18434:
         LBCS    L18608
         CMPA    $4326
         LBCS    L18608
-        BRCLR   $031F,Z,#$40,L18516
+        BRCLR   >ThrottleState,Z,#$40,L18516             ; bit 6: wide-open throttle (DetectWot)
         LDAB    $255F
         CMPB    $0501,Z
         BCC     L18516
@@ -12177,7 +12177,7 @@ L18562:
 L1856C:
         CLR     $02B3,Z
 L18570:
-        BRCLR   $031F,Z,#$01,L1858C
+        BRCLR   >ThrottleState,Z,#$01,L1858C             ; bit 0: idle: closed throttle and vehicle speed below IdleRollSpeed (IdleStateUpdate)
         LDAB    $2560
         CMPB    $0501,Z
         BCS     L1858C
@@ -12240,7 +12240,7 @@ CatMonEnableTimer:
         LDAA    $0333,Z
         CMPA    $25F2
         BCS     L18648
-        BRSET   $031F,Z,#$80,L18648
+        BRSET   >ThrottleState,Z,#$80,L18648             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         LDAB    $030C,Z
         CMPB    $25F1
         BCS     L18648
@@ -12281,7 +12281,7 @@ CatMonO2Activity:
         LDAB    $030C,Z
         CMPB    $25F1
         BCS     L186CC
-        BRCLR   $031F,Z,#$80,L1871C
+        BRCLR   >ThrottleState,Z,#$80,L1871C             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
 L186A2:
         LDE     $0002,X
         LDAB    E,Y
@@ -12303,7 +12303,7 @@ L186C2:
         BCS     L186A2
         BRA     L186FA
 L186CC:
-        BRSET   $031F,Z,#$80,L1871C
+        BRSET   >ThrottleState,Z,#$80,L1871C             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
 L186D2:
         LDE     $0006,X
         LDAB    E,Y
@@ -12367,7 +12367,7 @@ CatMonConditions:
 L18768:
         BRSET   $01A5,Z,#$40,L187A0
         BRCLR   $010D,Z,#$10,L18840
-        BRCLR   $031F,Z,#$80,L18840
+        BRCLR   >ThrottleState,Z,#$80,L18840             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         LDAA    $030C,Z
         CMPA    $25DF
         LBCS    L18840
@@ -12381,7 +12381,7 @@ L18798:
         CLR     $01A8,Z
 L187A0:
         BRCLR   $01A5,Z,#$20,L18832
-        BRCLR   $031F,Z,#$80,L18832
+        BRCLR   >ThrottleState,Z,#$80,L18832             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         LDAA    $033B,Z
         CMPA    $25E1
         BHI     L18832
@@ -12400,24 +12400,24 @@ L187A0:
         BCS     L18832
 L187E0:
         BRCLR   $01A5,Z,#$10,L18808
-        LDAA    $032B,Z
+        LDAA    >Map,Z
         CMPA    $25E5
         BCS     L1883A
         CMPA    $25E4
         BHI     L1883A
-        LDAA    $0306,Z
+        LDAA    >EngineRpm,Z
         CMPA    $25E9
         BCS     L1883A
         CMPA    $25E8
         BLS     L18844
         BRA     L1883A
 L18808:
-        LDAA    $032B,Z
+        LDAA    >Map,Z
         CMPA    $25E3
         BCS     L18844
         CMPA    $25E2
         BHI     L18844
-        LDAA    $0306,Z
+        LDAA    >EngineRpm,Z
         CMPA    $25E7
         BCS     L18844
         CMPA    $25E6
@@ -12910,7 +12910,7 @@ L18D2E:
         LDAA    $030C,Z
         CMPA    #$08
         BCC     L18D3C
-        BRCLR   $031F,Z,#$80,L18D42
+        BRCLR   >ThrottleState,Z,#$80,L18D42             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
 L18D3C:
         CLRB
         LBRA    L18DDC
@@ -12947,11 +12947,11 @@ L18D80:
         BITB    #$87
         BNE     L18D92
         XGDE
-        LDX     $0363,Z
+        LDX     >RefPeriod,Z
         BRA     L18DA2
 L18D92:
         XGDE
-        LDE     $0363,Z
+        LDE     >RefPeriod,Z
         ANDP    #$FEFF
         RORE
         PSHM    E
@@ -13017,7 +13017,7 @@ MisfireMonitorEvent:
         TBYK
         TST     $0394,Z
         BNE     L18E48
-        LDAA    $0363,Z
+        LDAA    >RefPeriod,Z
         LBEQ    L18E50
         CLRW    $0200,Z
         CLRW    $0202,Z
@@ -13735,7 +13735,7 @@ L195A6:
 L195AA:
         LDAB    $023E,Z
         STAB    $023F,Z
-        LDAA    $032B,Z
+        LDAA    >Map,Z
         STAA    $023E,Z
         SBA
         BCC     L195DA
@@ -13760,9 +13760,9 @@ L195DA:
 L195F4:
         BCLR    $0244,Z,#$20
 L195F8:
-        LDAA    $10F8
-        BRSET   $0305,Z,#$20,L19606
-        LDAA    $10FA
+        LDAA    >RevLimit
+        BRSET   >DriveFlags,Z,#$20,L19606                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
+        LDAA    >RevLimitAlt
 L19606:
         CMPA    $0200,Z
         BCC     L19620
@@ -13796,7 +13796,7 @@ L19652:
         BNE     L1967A
         TST     $05D8,Z
         BNE     L1967A
-        LDAA    $055A,Z
+        LDAA    >FuelModeFlags2,Z
         ANDA    #$C0
         BNE     L1967A
         LDAA    $0401,Z
@@ -13814,7 +13814,7 @@ L1967A:
         STAB    $0241,Z
 L1968C:
         BCLR    $0244,Z,#$02
-        LDAB    $032B,Z
+        LDAB    >Map,Z
         CMPB    $26D6
         BCC     L196BE
         LDAA    $0200,Z
@@ -13852,7 +13852,7 @@ L196EA:
 L196FA:
         BCLR    $00E7,Z,#$20
 L196FE:
-        BRSET   $031F,Z,#$80,L19710
+        BRSET   >ThrottleState,Z,#$80,L19710             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         BRCLR   $0243,Z,#$40,L1972E
         BCLR    $0243,Z,#$40
         BRA     L1971A
@@ -14028,7 +14028,7 @@ MisfireEnableMain:
         JSR     Lookup2D
         STAA    $01F3,Z
         LDX     #Tab2D_267D
-        LDAA    $0306,Z
+        LDAA    >EngineRpm,Z
         JSR     Lookup2D
         STAA    $01F5,Z
         LDD     $268F
@@ -14041,7 +14041,7 @@ MisfireEnableMain:
 L198C4:
         CLRA
         TDE
-        LDAA    $000D,Z
+        LDAA    >Baro,Z
         LDX     #Tab2D_20C7
         JSR     Lookup2D
         CLRA
@@ -14492,7 +14492,7 @@ L19D84:
         SBA
         CMPA    $2951
         BCC     L19D9A
-        LDAA    $000D,Z
+        LDAA    >Baro,Z
         CMPA    $2952
         BCS     L19D9A
         BSET    $029B,Z,#$04
@@ -15162,8 +15162,8 @@ L1A53C:
 VacuumLeakMonitor:
         LDAA    #$FF
         STAA    $01F4,Z
-        BRSET   $031F,Z,#$02,L1A764
-        LDAA    $0D,Z
+        BRSET   >ThrottleState,Z,#$02,L1A764             ; bit 1: set by a diagnostic bus request (BusDataRequest), cleared by IdleRpmTarget or another request; probably a test hold of idle and spark
+        LDAA    <Baro,Z
         LDAB    $2489
         MUL
         ADCA    #$00
@@ -15184,8 +15184,8 @@ L1A564:
         LBRA    L1A73E
 L1A58A:
         BRCLR   $0588,Z,#$80,L1A73E
-        BRSET   $031F,Z,#$80,L1A5AA
-        LDAA    $032B,Z
+        BRSET   >ThrottleState,Z,#$80,L1A5AA             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
+        LDAA    >Map,Z
         CMPA    $01F0,Z
         BCS     L1A5AA
         LDAA    $2493
@@ -15195,13 +15195,13 @@ L1A5AA:
         LDAA    #$FF
         STAA    $01F4,Z
 L1A5B0:
-        LDAA    $0306,Z
+        LDAA    >EngineRpm,Z
         CMPA    $2491
         LBCS    L1A6A0
         LDAA    $031B,Z
         LDX     #Tab2D_04FB
         JSR     Lookup2D
-        LDAB    $0306,Z
+        LDAB    >EngineRpm,Z
         LDX     #Tab3D_24B4
         JSR     Lookup3D
         STAA    $01F2,Z
@@ -15237,16 +15237,16 @@ L1A61A:
         LDAA    #$FF
 L1A638:
         STAA    $01F2,Z
-        CMPA    $032B,Z
+        CMPA    >Map,Z
         BCS     L1A666
-        BRSET   $031F,Z,#$80,L1A6A0
+        BRSET   >ThrottleState,Z,#$80,L1A6A0             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         LDAA    $030C,Z
         CMPA    $248D
         BCC     L1A6A0
-        LDAA    $0306,Z
+        LDAA    >EngineRpm,Z
         CMPA    $248E
         BCS     L1A6A0
-        LDAA    $032B,Z
+        LDAA    >Map,Z
         CMPA    $01F0,Z
         BCS     L1A6A0
 L1A666:
@@ -15276,8 +15276,8 @@ L1A6AE:
         LDX     #Tab2D_249E
         JSR     Lookup2D
         STAA    $01F4,Z
-        BRSET   $031F,Z,#$80,L1A73E
-        LDAA    $0306,Z
+        BRSET   >ThrottleState,Z,#$80,L1A73E             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
+        LDAA    >EngineRpm,Z
         CMPA    $248F
         BCC     L1A73E
         LDAA    $026D,Z
@@ -15299,7 +15299,7 @@ L1A6F2:
         LDAA    $030C,Z
         CMPA    $2492
         BCC     L1A70E
-        LDAA    $032B,Z
+        LDAA    >Map,Z
         CMPA    $01F0,Z
         BCC     L1A732
 L1A70E:
@@ -15319,7 +15319,7 @@ L1A732:
 L1A73E:
         LDAA    $01F4,Z
         STAA    $026C,Z
-        LDAA    $0306,Z
+        LDAA    >EngineRpm,Z
         CMPA    $026C,Z
         BCS     L1A756
         BSET    $026B,Z,#$20
@@ -15344,7 +15344,7 @@ L1A76A:
 ; Called from: L0C760
 ;---------------------------------------------------------------------------------------------------
 OutputDriverCheck:
-        LDAA    $0306,Z
+        LDAA    >EngineRpm,Z
         CMPA    #$5D
         LBCC    L1A824
         LDAA    $0317,Z
@@ -15419,7 +15419,7 @@ L1A854:
         LDAA    >RJURR0_L,Z
         JSR     RawScaleF4
         STAA    $03B0,Z
-        SUBA    $0D,Z
+        SUBA    <Baro,Z
         BCC     L1A88E
         NEGA
         CMPA    $3D87
@@ -15480,15 +15480,15 @@ VssMonitor:
         CMPA    $3D8D
         BCS     L1A970
         BRSET   $0325,#$20,L1A90A
-        BRCLR   $0305,Z,#$20,L1A970
+        BRCLR   >DriveFlags,Z,#$20,L1A970                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
 L1A90A:
         BRCLR   $032C,#$02,L1A916
         BRSET   $0303,Z,#$01,L1A970
 L1A916:
-        BRCLR   $031F,Z,#$80,L1A970
+        BRCLR   >ThrottleState,Z,#$80,L1A970             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         TST     $030C,Z
         BNE     L1A964
-        LDAA    $0306,Z
+        LDAA    >EngineRpm,Z
         LDX     #Tab2D_3D8E
         JSR     Lookup2D
         CMPA    $0324,Z
@@ -15527,7 +15527,7 @@ ChargeLowMonitor:
         BCS     L1A9F2
         CMPA    $0415,Z
         BCC     L1A9F2
-        LDAA    $0306,Z
+        LDAA    >EngineRpm,Z
         CMPA    $3DBB
         BCS     L1A9F2
         LDAA    #$0F
@@ -15718,8 +15718,8 @@ MapSensorMonitor:
         BRSET   $0138,Z,#$80,L1ABC8
         TST     $030C,Z
         BNE     L1ABC8
-        BRSET   $031F,Z,#$80,L1ABC8
-        LDD     $0306,Z
+        BRSET   >ThrottleState,Z,#$80,L1ABC8             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
+        LDD     >EngineRpm,Z
         SUBD    $0652,Z
         BCC     L1AB9A
         NEGD
@@ -15727,7 +15727,7 @@ L1AB9A:
         CPD     $3DC8
         BCC     L1ABC8
         LDAA    $0324,Z
-        LDAB    $0D,Z
+        LDAB    <Baro,Z
         LDX     #$3DCA
         CMPB    $00,X
         BCC     L1ABB0
@@ -15754,7 +15754,7 @@ L1ABD8:
         BCS     L1AC40
         BRA     L1AC58
 L1ABF4:
-        LDE     $0306,Z
+        LDE     >EngineRpm,Z
         CPE     #$0C80
         BCS     L1AC58
         CPE     #$2EE0
@@ -16131,8 +16131,8 @@ WotLeanMonitor:
         LBNE    L1B0C8
         TST     $059B,Z
         LBNE    L1B0C8
-        LDE     $0306,Z
-        BRSET   $031F,Z,#$40,L1B04E
+        LDE     >EngineRpm,Z
+        BRSET   >ThrottleState,Z,#$40,L1B04E             ; bit 6: wide-open throttle (DetectWot)
         CLR     $02B7,Z
         CLR     $02B8,Z
         BRA     L1B092
@@ -16174,10 +16174,10 @@ L1B0B2:
 L1B0B8:
         CPE     $3D7E
         BCC     L1B0C8
-        BCLR    $055A,Z,#$10
+        BCLR    >FuelModeFlags2,Z,#$10                   ; bit 4: WOT lean fallback active (WotLeanMonitor, FlexSensorCheck)
         BRA     L1B0C8
 L1B0C4:
-        BSET    $055A,Z,#$10
+        BSET    >FuelModeFlags2,Z,#$10                   ; bit 4: WOT lean fallback active (WotLeanMonitor, FlexSensorCheck)
 L1B0C8:
         RTS
 
@@ -16186,7 +16186,7 @@ L1B0C8:
 ; Called from: L0C760
 ;---------------------------------------------------------------------------------------------------
 IdleRpmMonitor:
-        LDE     $0306,Z
+        LDE     >EngineRpm,Z
         SUBE    $0652,Z
         BCC     L1B0D6
         NEGE
@@ -16200,7 +16200,7 @@ L1B0D6:
         BLS     L1B122
         TSTW    $0156,Z
         BNE     L1B0FE
-        LDD     $0306,Z
+        LDD     >EngineRpm,Z
         STD     $0156,Z
 L1B0FE:
         LDAA    $0154,Z
@@ -16211,7 +16211,7 @@ L1B0FE:
         BRA     L1B12A
 L1B110:
         LDD     $0156,Z
-        SUBD    $0306,Z
+        SUBD    >EngineRpm,Z
         BCC     L1B11C
         NEGD
 L1B11C:
@@ -16232,14 +16232,14 @@ L1B12A:
         LDAA    $0333,Z
         CMPA    $216B
         BCS     L1B1A2
-        LDAA    $032B,Z
+        LDAA    >Map,Z
         CMPA    $216D
         BHI     L1B1A2
         BRCLR   $0387,Z,#$80,L1B1A2
         LDD     $01F4,Z
         CMPA    $216C
         BHI     L1B1A2
-        BRCLR   $0305,Z,#$01,L1B1A2
+        BRCLR   >DriveFlags,Z,#$01,L1B1A2                ; bit 0: the active adaptive cell is the idle cell PurgeCell1 (UpdateDriveFlags)
         BRCLR   $0A,Z,#$10,L1B1A2
         LDAA    $0155,Z
         INCA
@@ -16281,7 +16281,7 @@ IdleMonitorEnable:
         BRSET   $0142,Z,#$08,L1B1E8
         BRSET   $0304,Z,#$40,L1B24A
 L1B1E8:
-        BRSET   $031F,Z,#$02,L1B24A
+        BRSET   >ThrottleState,Z,#$02,L1B24A             ; bit 1: set by a diagnostic bus request (BusDataRequest), cleared by IdleRpmTarget or another request; probably a test hold of idle and spark
         BRSET   $0138,Z,#$08,L1B24A
         BRSET   $0144,Z,#$10,L1B24A
         BRCLR   $0600,Z,#$20,L1B24A
@@ -16289,7 +16289,7 @@ L1B1E8:
         LDAA    $010B,Z
         CMPA    $216A
         BCS     L1B24A
-        LDAA    $0D,Z
+        LDAA    <Baro,Z
         CMPA    $25A5
         BCS     L1B24A
         TST     $030C,Z
@@ -16301,7 +16301,7 @@ L1B1E8:
 L1B22C:
         BNE     L1B24A
         LDAB    $3DCB
-        LDAA    $0D,Z
+        LDAA    <Baro,Z
         CMPA    $3DCA
         BHI     L1B23E
         LDAB    $3DCC
@@ -16320,12 +16320,12 @@ L1B24E:
 ; Called from: L0C760
 ;---------------------------------------------------------------------------------------------------
 CamCrankRelation:
-        BRSET   $031F,Z,#$40,L1B2EC
+        BRSET   >ThrottleState,Z,#$40,L1B2EC             ; bit 6: wide-open throttle (DetectWot)
         BRCLR   $0588,Z,#$80,L1B2EC
         BRSET   $0035,Z,#$08,L1B2EC
-        LDAA    $0363,Z
+        LDAA    >RefPeriod,Z
         LBNE    L1B2EC
-        LDAA    $0306,Z
+        LDAA    >EngineRpm,Z
         CMPA    $244F
         BLS     L1B27A
         CMPA    $2451
@@ -16349,7 +16349,7 @@ L1B298:
         CMPA    $244E
         BCC     L1B2EC
         LDAA    $0329,Z
-        SUBA    $032B,Z
+        SUBA    >Map,Z
         BPL     L1B2B4
         NEGA
 L1B2B4:
@@ -16399,8 +16399,8 @@ L1B328:
         SUBA    $245A
         STAA    $0178,Z
 L1B33A:
-        BRCLR   $031F,Z,#$40,L1B386
-        LDE     $0306,Z
+        BRCLR   >ThrottleState,Z,#$40,L1B386             ; bit 6: wide-open throttle (DetectWot)
+        LDE     >EngineRpm,Z
         CPE     #$0320
         BCC     L1B382
         BRSET   $017B,Z,#$04,L1B386
@@ -16475,7 +16475,7 @@ PnSwitchMonitor2:
         LDE     $030A,Z
         CPE     $2587
         BCS     L1B47C
-        LDE     $0306,Z
+        LDE     >EngineRpm,Z
         CPE     $2589
         BCS     L1B47C
         CPE     $258B
@@ -16483,12 +16483,12 @@ PnSwitchMonitor2:
         LDAB    $031B,Z
         CMPB    $258D
         BCS     L1B47C
-        LDAA    $0D,Z
+        LDAA    <Baro,Z
         LDAB    $258E
         MUL
         TAB
         CLRA
-        CMPB    $032B,Z
+        CMPB    >Map,Z
         BCC     L1B47C
         LDAA    $015B,Z
         INCA
@@ -16591,7 +16591,7 @@ PspSwitchMonitor:
         JSR     ReportFault
         BRA     L1B57A
 L1B56E:
-        BCLR    $0305,Z,#$48
+        BCLR    >DriveFlags,Z,#$48                       ; bit 6: power steering pressure switch active: bit 6 of the switch bits collected from IoInputs0 (map chosen by $032D), unless P0551 is set (SwitchInputsRead); bit 3: follows SwitchInputs2 bit 6 (IdleTargetControl)
         CLR     $06AA,Z
 L1B576:
         STAB    $015A,Z
@@ -16837,10 +16837,10 @@ L1B7F4:
         LDAA    #$08
         BRA     L1B86C
 L1B7F8:
-        BRSET   $031F,Z,#$40,L1B814
+        BRSET   >ThrottleState,Z,#$40,L1B814             ; bit 6: wide-open throttle (DetectWot)
         LDAA    $0591,Z
         BNE     L1B814
-        LDAA    $032B,Z
+        LDAA    >Map,Z
         CMPA    $11CF
         BCS     L1B814
         LDAA    $05CC,Z
@@ -16920,7 +16920,7 @@ BrakeSwitchMonitor:
         TST     $0394,Z
         LBNE    L1B992
         BRCLR   $0588,Z,#$80,L1B992
-        BRCLR   $0305,Z,#$20,L1B992
+        BRCLR   >DriveFlags,Z,#$20,L1B992                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         BRSET   $0035,Z,#$08,L1B992
         BRSET   $016E,Z,#$02,L1B992
         BRSET   $0303,Z,#$01,L1B91A
@@ -16949,7 +16949,7 @@ L1B928:
         CMPA    $2593
         BCS     L1B988
         BRCLR   $0301,Z,#$40,L1B992
-        BRCLR   $031F,Z,#$80,L1B992
+        BRCLR   >ThrottleState,Z,#$80,L1B992             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         LDAA    $031B,Z
         CMPA    $2594
         BCS     L1B992
@@ -17140,7 +17140,7 @@ L1BAF6:
 ;---------------------------------------------------------------------------------------------------
 LimpMapCalc:
         CLRA
-        LDAB    $0306,Z
+        LDAB    >EngineRpm,Z
         CMPB    #$7D
         BCC     L1BB22
         SUBB    #$10
@@ -17649,7 +17649,7 @@ L1BFA8:
         LDAA    $0396,Z
         BRA     L1BFE8
 L1BFBA:
-        LDAB    $031F,Z
+        LDAB    >ThrottleState,Z
         ANDB    #$01
         ORAB    $0674,Z
         BNE     L1BFD0
@@ -17683,7 +17683,7 @@ SparkHook:
         LDAA    $0333,Z
         CMPA    $1ADA
         BCS     L1C012
-        BRSET   $031F,Z,#$80,L1C046
+        BRSET   >ThrottleState,Z,#$80,L1C046             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         LDAA    $030C,Z
         CMPA    $215C
         BCS     L1C016
@@ -17692,7 +17692,7 @@ L1C012:
         BRA     L1C07E
 L1C016:
         CLR     $02,Y
-        LDAA    $032B,Z
+        LDAA    >Map,Z
         LDX     #Tab2D_1AE5
         JSR     Lookup2D
         BPL     L1C02A
@@ -17712,10 +17712,10 @@ L1C02A:
         BRA     L1C07E
 L1C046:
         CLR     $02,Y
-        LDAA    $032B,Z
+        LDAA    >Map,Z
         LDX     #Tab2D_04BF
         JSR     Lookup2D
-        LDAB    $0306,Z
+        LDAB    >EngineRpm,Z
         LDX     #Tab3D_1A9C
         JSR     Lookup3D
         BPL     L1C066
@@ -17742,17 +17742,17 @@ L1C07E:
 CalcBaseSpark:
         BRSET   $055B,Z,#$20,L1C0A2
         LDX     #Tab2D_048F
-        LDAA    $032B,Z
+        LDAA    >Map,Z
         JSR     Lookup2D
-        LDAB    $0306,Z
+        LDAB    >EngineRpm,Z
         LDX     #PartThrottleSpark
         JSR     Lookup3D
         BRA     L1C0BA
 L1C0A2:
         LDX     #Tab2D_0483
-        LDAA    $032B,Z
+        LDAA    >Map,Z
         JSR     Lookup2D
-        LDAB    $0306,Z
+        LDAB    >EngineRpm,Z
         LDX     #WotSpark
         JSR     Lookup3D
 L1C0BA:
@@ -17763,7 +17763,7 @@ L1C0BA:
 ; Called from: CalcSpark
 ;---------------------------------------------------------------------------------------------------
 SparkSpeedFlags:
-        BRCLR   $031F,Z,#$80,L1C0C8
+        BRCLR   >ThrottleState,Z,#$80,L1C0C8             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         BCLR    $0602,Z,#$60
         BRA     L1C136
 L1C0C8:
@@ -17780,7 +17780,7 @@ L1C0D8:
 L1C0E4:
         BCLR    $0602,Z,#$40
 L1C0E8:
-        LDAA    $0306,Z
+        LDAA    >EngineRpm,Z
         BRCLR   $0602,Z,#$20,L1C0FA
         SUBA    $11B8
         BCC     L1C0FA
@@ -17798,7 +17798,7 @@ L1C10A:
 L1C112:
         LDAA    $0333,Z
         BRSET   $0325,#$20,L1C122
-        BRSET   $0305,Z,#$20,L1C12C
+        BRSET   >DriveFlags,Z,#$20,L1C12C                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
 L1C122:
         LDX     #Tab2D_1A88
         JSR     Lookup2D
@@ -17818,15 +17818,15 @@ L1C138:
 ;---------------------------------------------------------------------------------------------------
 SparkBaroCorr:
         CLRA
-        BRSET   $031F,Z,#$40,L1C16A
+        BRSET   >ThrottleState,Z,#$40,L1C16A             ; bit 6: wide-open throttle (DetectWot)
         AIS     #$FC
         TSY
         LDX     #Tab2D_1A2B
-        LDAA    $0D,Z
+        LDAA    <Baro,Z
         JSR     Lookup2D
         STAA    $02,Y
         LDX     #Tab2D_1A33
-        LDAA    $0306,Z
+        LDAA    >EngineRpm,Z
         JSR     Lookup2D
         LDAA    $02,Y
         TSTB
@@ -17845,14 +17845,14 @@ L1C16A:
 ;---------------------------------------------------------------------------------------------------
 O2SparkTrimCalc:
         BRCLR   $0588,Z,#$80,L1C1CE
-        BRSET   $031F,Z,#$80,L1C1CE
-        BRSET   $031F,Z,#$01,L1C1CE
+        BRSET   >ThrottleState,Z,#$80,L1C1CE             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
+        BRSET   >ThrottleState,Z,#$01,L1C1CE             ; bit 0: idle: closed throttle and vehicle speed below IdleRollSpeed (IdleStateUpdate)
         BRCLR   $010F,Z,#$44,L1C18E
         BRA     L1C1CE
 L1C18E:
         LDAB    $0674,Z
         BNE     L1C1CE
-        LDX     $0306,Z
+        LDX     >EngineRpm,Z
         CPX     $1A3C
         BCS     L1C1CE
         LDAB    $0138,Z
@@ -17865,7 +17865,7 @@ L1C18E:
         LDAB    $0333,Z
         CMPB    $1A3B
         BLS     L1C1CE
-        BRSET   $031F,Z,#$02,L1C1CE
+        BRSET   >ThrottleState,Z,#$02,L1C1CE             ; bit 1: set by a diagnostic bus request (BusDataRequest), cleared by IdleRpmTarget or another request; probably a test hold of idle and spark
         LDX     $010B,Z
         CPX     $1A3E
         BCC     L1C1DC
@@ -17892,7 +17892,7 @@ L1C1FA:
         BGE     L1C234
         CMPA    $1A4F
         BLE     L1C234
-        BRCLR   $0305,Z,#$20,L1C224
+        BRCLR   >DriveFlags,Z,#$20,L1C224                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         AIX     #$04
 L1C224:
         TSTA
@@ -17914,7 +17914,7 @@ L1C234:
         BGE     L1C26A
         CMPA    $1A4F
         BLE     L1C26A
-        BRCLR   $0305,Z,#$20,L1C25A
+        BRCLR   >DriveFlags,Z,#$20,L1C25A                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         AIX     #$04
 L1C25A:
         TSTA
@@ -17939,8 +17939,8 @@ AfterStartSpark:
         BRSET   $0617,Z,#$20,L1C3BE
         LDAA    $0618,Z
         BEQ     L1C2E2
-        BRSET   $0305,Z,#$20,L1C2BA
-        LDD     $0306,Z
+        BRSET   >DriveFlags,Z,#$20,L1C2BA                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
+        LDD     >EngineRpm,Z
         SUBD    $0652,Z
         BCC     L1C2BA
         NEGD
@@ -17958,8 +17958,8 @@ L1C2B2:
         BSET    $0617,Z,#$20
         LBRA    L1C3BE
 L1C2BA:
-        BRSET   $031F,Z,#$40,L1C3BE
-        LDAA    $0D,Z
+        BRSET   >ThrottleState,Z,#$40,L1C3BE             ; bit 6: wide-open throttle (DetectWot)
+        LDAA    <Baro,Z
         CMPA    $1A04
         LBCS    L1C3BE
         BRSET   $0617,Z,#$10,L1C38E
@@ -18060,10 +18060,10 @@ L1C3DA:
 ;---------------------------------------------------------------------------------------------------
 AfterStartSparkLookup:
         LDX     #Tab2D_04D7
-        LDAA    $032B,Z
+        LDAA    >Map,Z
         JSR     Lookup2D
         LDX     #Tab3D_1940
-        LDAB    $0306,Z
+        LDAB    >EngineRpm,Z
         JSR     Lookup3D
         NEGA
         STAA    $01F0,Z
@@ -18121,7 +18121,7 @@ L1C456:
         BMI     L1C4D6
         CMPB    $19B4
         LBLE    L1C5F0
-        LDAA    $0D,Z
+        LDAA    <Baro,Z
         CMPA    $19AB
         LBLS    L1C5F0
         BRCLR   $031F,#$20,L1C486
@@ -18135,7 +18135,7 @@ L1C486:
         LDAA    $031B,Z
         CMPA    $19B3
         LBLS    L1C5F0
-        LDAA    $032B,Z
+        LDAA    >Map,Z
         CMPA    $19AE
         LBLS    L1C5F0
         LDD     $0652,Z
@@ -18144,20 +18144,20 @@ L1C486:
         BCC     L1C4B8
         CLRD
 L1C4B8:
-        CPD     $0306,Z
+        CPD     >EngineRpm,Z
         LBCC    L1C5F0
         TED
         ADDD    $19B1
         BCC     L1C4CC
         LDD     #$FFFF
 L1C4CC:
-        CPD     $0306,Z
+        CPD     >EngineRpm,Z
         LBCS    L1C5F0
         BRA     L1C548
 L1C4D6:
         CMPB    $19D1
         LBLE    L1C5F0
-        LDAA    $0D,Z
+        LDAA    <Baro,Z
         CMPA    $19C8
         LBLS    L1C5F0
         BRCLR   $031F,#$20,L1C4FA
@@ -18171,7 +18171,7 @@ L1C4FA:
         LDAA    $031B,Z
         CMPA    $19D0
         LBLS    L1C5F0
-        LDAA    $032B,Z
+        LDAA    >Map,Z
         CMPA    $19CB
         LBLS    L1C5F0
         LDD     $0652,Z
@@ -18180,14 +18180,14 @@ L1C4FA:
         BCC     L1C52C
         CLRD
 L1C52C:
-        CPD     $0306,Z
+        CPD     >EngineRpm,Z
         LBCC    L1C5F0
         TED
         ADDD    $19CE
         BCC     L1C540
         LDD     #$FFFF
 L1C540:
-        CPD     $0306,Z
+        CPD     >EngineRpm,Z
         LBCS    L1C5F0
 L1C548:
         BRSET   $0601,Z,#$10,L1C594
@@ -18254,7 +18254,7 @@ L1C5F0:
         ANDP    #$FF1F
         CLRA
         BRCLR   $0325,#$01,L1C60E
-        BRSET   $031F,Z,#$80,L1C60E
+        BRSET   >ThrottleState,Z,#$80,L1C60E             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         BCLR    $0601,Z,#$10
 L1C60E:
         NEGA
@@ -18268,12 +18268,12 @@ L1C614:
 ; Called from: CalcSpark
 ;---------------------------------------------------------------------------------------------------
 CoolantSparkCalc:
-        BRSET   $031F,Z,#$80,L1C620
+        BRSET   >ThrottleState,Z,#$80,L1C620             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         CLRA
         BRA     L1C638
 L1C620:
         LDX     #Tab2D_4118
-        LDAA    $032B,Z
+        LDAA    >Map,Z
         JSR     Lookup2D
         LDAB    $0333,Z
         LDX     #Tab3D_1679
@@ -18354,7 +18354,7 @@ L1C6E2:
 L1C6E8:
         JSR     Lookup2D
         PSHA
-        LDAA    $032B,Z
+        LDAA    >Map,Z
         LDX     #Tab2D_1C59
         JSR     Lookup2D
         PULB
@@ -18371,7 +18371,7 @@ L1C702:
 ;---------------------------------------------------------------------------------------------------
 AcClutchSpark:
         BRCLR   $0327,#$10,L1C740
-        BRCLR   $031F,Z,#$80,L1C740
+        BRCLR   >ThrottleState,Z,#$80,L1C740             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         LDAA    $030C,Z
         BRCLR   $0649,Z,#$20,L1C720
         ADDA    #$04
@@ -18432,7 +18432,7 @@ L1C7CC:
 L1C7D4:
         JSR     Lookup2D
         STAA    $01F2,Z
-        LDAA    $032B,Z
+        LDAA    >Map,Z
         LDX     #Tab2D_1C21
         JSR     Lookup2D
         LDAB    $01F2,Z
@@ -18481,7 +18481,7 @@ L1C848:
         LDAB    $026F,Z
         BITB    #$01
         BNE     L1C896
-        LDAB    $031F,Z
+        LDAB    >ThrottleState,Z
         BITB    #$80
         BEQ     L1C8CC
         BITB    #$40
@@ -18506,21 +18506,21 @@ L1C886:
         BCS     L1C8CC
         BRCLR   $047F,Z,#$04,L1C8CC
 L1C896:
-        LDAA    $032B,Z
+        LDAA    >Map,Z
         LDAB    $0138,Z
         BITB    #$F0
         BNE     L1C8B6
-        LDAA    $0D,Z
+        LDAA    <Baro,Z
         LDX     #Tab2D_0619
         JSR     Lookup2D
-        LDAB    $032B,Z
+        LDAB    >Map,Z
         ABA
         BCC     L1C8B6
         LDAA    #$FF
 L1C8B6:
         LDX     #Tab2D_048F
         JSR     Lookup2D
-        LDAB    $0306,Z
+        LDAB    >EngineRpm,Z
         LDX     #Tab3D_180B
         JSR     Lookup3D
         BRA     L1C8CE
@@ -18540,8 +18540,8 @@ FlexSparkCalc:
         LDAA    $0E,Z
         BEQ     L1C8F0
         BRSET   $0325,#$20,L1C8F4
-        BRSET   $0305,Z,#$20,L1C8F4
-        BRSET   $031F,Z,#$80,L1C8F4
+        BRSET   >DriveFlags,Z,#$20,L1C8F4                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
+        BRSET   >ThrottleState,Z,#$80,L1C8F4             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
 L1C8F0:
         CLRA
         BRA     L1C92A
@@ -18549,10 +18549,10 @@ L1C8F4:
         LDX     #Tab2D_1A42
         JSR     Lookup2D
         STAA    $02,Y
-        LDAA    $032B,Z
+        LDAA    >Map,Z
         LDX     #Tab2D_048F
         JSR     Lookup2D
-        LDAB    $0306,Z
+        LDAB    >EngineRpm,Z
         LDX     #Tab3D_16D6
         JSR     Lookup3D
         SUBA    $0603,Z
@@ -18644,7 +18644,7 @@ L1C998:
         LDX     #Tab2D_40B0
         JSR     Lookup2D
         STAA    $02,Y
-        LDAA    $0306,Z
+        LDAA    >EngineRpm,Z
         LDX     #Tab2D_409C
         JSR     Lookup2D
         LDAA    $02,Y
@@ -18725,11 +18725,11 @@ SurgeSparkControl:
         BRSET   $0401,Z,#$08,L1CB9E
         BRSET   $0401,Z,#$04,L1CB9E
         BRSET   $0138,Z,#$08,L1CB74
-        BRCLR   $0305,Z,#$20,L1CB74
+        BRCLR   >DriveFlags,Z,#$20,L1CB74                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         LDAA    $031B,Z
         CMPA    $1CFE
         LBCS    L1CB74
-        LDAA    $032B,Z
+        LDAA    >Map,Z
         CMPA    $1CFF
         LBCS    L1CB74
         LDAA    $030C,Z
@@ -18742,7 +18742,7 @@ L1CAAC:
         BSET    $0402,Z,#$04
         BRCLR   $0402,Z,#$80,L1CB9E
         BCLR    $0402,Z,#$80
-        LDD     $0306,Z
+        LDD     >EngineRpm,Z
         ASLD
         BCC     L1CAC4
         LDAA    #$FF
@@ -18844,7 +18844,7 @@ HighSpeedSparkFlag:
         BCS     L1CBCA
 L1CBB6:
         BSET    $0602,Z,#$80
-        LDAA    $0306,Z
+        LDAA    >EngineRpm,Z
         LDX     #Tab2D_19F3
         JSR     Lookup2D
         NEGA
@@ -18899,10 +18899,10 @@ SurgeControl:
         LDAA    $0333,Z
         CMPA    $1BC1
         LBCS    L1CE90
-        LDAA    $032B,Z
+        LDAA    >Map,Z
         CMPA    $1BBD
         LBCS    L1CE90
-        BRSET   $031F,Z,#$80,L1CCBC
+        BRSET   >ThrottleState,Z,#$80,L1CCBC             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         CLR     $0630,Z
         CLR     $0631,Z
         CLR     $0632,Z
@@ -18933,7 +18933,7 @@ L1CCA6:
         JSR     Lookup2D
         JMP     L1CEA0
 L1CCBC:
-        LDAA    $032B,Z
+        LDAA    >Map,Z
         LDX     #Tab2D_04EF
         JSR     Lookup2D
         STAA    $01F6,Z
@@ -18945,7 +18945,7 @@ L1CCBC:
         JSR     Lookup2D
         CMPB    $062D,Z
         LBCC    L1CD62
-        LDAA    $032B,Z
+        LDAA    >Map,Z
         LDX     #Tab2D_04EF
         JSR     Lookup2D
         STAA    $01F6,Z
@@ -19101,7 +19101,7 @@ L1CEA0:
 ;---------------------------------------------------------------------------------------------------
 SurgeFilters:
         CLRB
-        LDAA    $032B,Z
+        LDAA    >Map,Z
         TDE
         LDAA    $0639,Z
         PSHM    D,E
@@ -19109,7 +19109,7 @@ SurgeFilters:
         JSR     Blend16
         AIS     #$04
         STAA    $0639,Z
-        LDAA    $032B,Z
+        LDAA    >Map,Z
         LDAB    $0639,Z
         SBA
         STAA    $063A,Z
@@ -19312,9 +19312,9 @@ L1D0C0:
 L1D0CA:
         TBA
 L1D0CC:
-        BRSET   $055A,Z,#$80,L1D0FC
+        BRSET   >FuelModeFlags2,Z,#$80,L1D0FC            ; bit 7: byte writes only; read by the event fuel, spark, misfire and purge code
         BRCLR   $0327,#$08,L1D0DE
-        BRSET   $031F,Z,#$01,L1D0FC
+        BRSET   >ThrottleState,Z,#$01,L1D0FC             ; bit 0: idle: closed throttle and vehicle speed below IdleRollSpeed (IdleStateUpdate)
 L1D0DE:
         LDAB    $05B0,Z
         SUBB    $1AD9
@@ -19357,7 +19357,7 @@ L1D134:
         AIX     #$01
         CPX     #$8070
         BLS     L1D134
-        LDAA    $0306,Z
+        LDAA    >EngineRpm,Z
         LDX     #Tab2D_1CDC
         JSR     Lookup2D
         LDAB    $1CD6
@@ -19425,7 +19425,7 @@ L1D1E4:
         LDAA    $0333,Z
         CMPA    $1C61
         BCS     L1D23C
-        LDAA    $032B,Z
+        LDAA    >Map,Z
         CMPA    $036E,Z
         BCS     L1D23C
         LDAA    $00,Y
@@ -19436,7 +19436,7 @@ L1D1E4:
         CMPB    $1CDB
         BCS     L1D23E
         CLR     $0372,Z
-        LDAA    $0306,Z
+        LDAA    >EngineRpm,Z
         LDX     #Tab2D_1CDC
         JSR     Lookup2D
         LDAB    $00,Y
@@ -19500,7 +19500,7 @@ KnockLearnUpdate:
         LDAA    $0333,Z
         CMPA    $1C61
         BCS     L1D2A8
-        LDAA    $032B,Z
+        LDAA    >Map,Z
         CMPA    $036E,Z
         BCS     L1D2A8
         LDAA    $0375,Z
@@ -19557,7 +19557,7 @@ KnockRetardMaxCalc:
         LDAA    $0333,Z
         CMPA    $1CD8
         BCS     L1D326
-        LDAA    $0306,Z
+        LDAA    >EngineRpm,Z
         CMPA    $1CAF
         BCS     L1D326
         LDAB    $031B,Z
@@ -19567,7 +19567,7 @@ KnockRetardMaxCalc:
         BCS     L1D32A
 L1D318:
         LDX     #Tab2D_1CB3
-        LDAA    $032B,Z
+        LDAA    >Map,Z
         JSR     Lookup2D
         BRA     L1D32E
 L1D326:
@@ -19599,7 +19599,7 @@ L1D340:
         BCC     L1D35E
         ADDA    $1CD0
 L1D35E:
-        CMPA    $0306,Z
+        CMPA    >EngineRpm,Z
         BCC     L1D368
         AIX     #$01
         BRA     L1D340
@@ -19609,7 +19609,7 @@ L1D368:
         BCS     L1D374
         ADDA    $1CCF
 L1D374:
-        CMPA    $032B,Z
+        CMPA    >Map,Z
         BCS     L1D37E
         DEC     $01F6,Z
 L1D37E:
@@ -19653,7 +19653,7 @@ KnockThresholdCalc:
         LDX     #$1C75
         TZY
         LDY     #$8011
-        LDD     $0306,Z
+        LDD     >EngineRpm,Z
         CPD     $00,X
         BCC     L1D3D4
 L1D3D0:
@@ -19668,7 +19668,7 @@ L1D3D4:
         BEQ     L1D3D0
         BRA     L1D3D4
 L1D3E4:
-        LDE     $0306,Z
+        LDE     >EngineRpm,Z
         SUBE    $0000,X
         LDD     $02,X
         SUBD    $00,X
@@ -19691,7 +19691,7 @@ L1D40A:
 L1D40C:
         STAA    $01F6,Z
         LDX     #Tab2D_1CA3
-        LDAA    $0306,Z
+        LDAA    >EngineRpm,Z
         JSR     Lookup2D
         ADDB    $01F6,Z
         BCC     L1D424
@@ -19705,23 +19705,23 @@ L1D424:
 ; Called from: L0C760
 ;---------------------------------------------------------------------------------------------------
 KnockNoiseCalc:
-        LDAA    $0306,Z
+        LDAA    >EngineRpm,Z
         LDX     #Tab2D_1C97
         JSR     Lookup2D
         STAA    $0370,Z
-        LDAA    $0306,Z
+        LDAA    >EngineRpm,Z
         LDX     #Tab2D_1C8B
         JSR     Lookup2D
         STAA    $0371,Z
-        LDAA    $0306,Z
+        LDAA    >EngineRpm,Z
         LDX     #Tab2D_1C63
         JSR     Lookup2D
         STAA    $036E,Z
-        LDAA    $0306,Z
+        LDAA    >EngineRpm,Z
         LDX     #Tab2D_1C7F
         JSR     Lookup2D
         STAA    $036F,Z
-        LDAA    $0306,Z
+        LDAA    >EngineRpm,Z
         LDX     #Tab2D_3DAD
         JSR     Lookup2D
         STAA    $037D,Z
@@ -19747,7 +19747,7 @@ L1D490:
 L1D4B2:
         STAA    $0322,Z
         LDAA    $3DAB
-        LDAB    $032B,Z
+        LDAB    >Map,Z
         CMPB    $036E,Z
         BCC     L1D4CC
         LDAA    $0163,Z
@@ -19786,7 +19786,7 @@ L1D520:
         CMPB    $1CD8
         LBCS    L1D5FA
         LDAB    $036E,Z
-        CMPB    $032B,Z
+        CMPB    >Map,Z
         LBHI    L1D5FA
         BRSET   $0139,Z,#$08,L1D544
         BRCLR   $013E,Z,#$08,L1D560
@@ -19865,7 +19865,7 @@ L1D5FA:
 ;---------------------------------------------------------------------------------------------------
 KnockCylinderRetard:
         BRCLR   $031F,#$C0,L1D74C
-        LDE     $0363,Z
+        LDE     >RefPeriod,Z
         CPE     #$3C00
         LBCC    L1D68E
         LDD     >TIC1,Z
@@ -19917,7 +19917,7 @@ L1D68E:
         CMPA    $1C61
         LBCS    L1D74C
         LDAA    $036E,Z
-        CMPA    $032B,Z
+        CMPA    >Map,Z
         LBLS    L1D74C
         LDAA    $0138,Z
         BITA    #$F0
@@ -19945,9 +19945,9 @@ L1D6E8:
         BCC     L1D6F2
         LDD     #$FFFF
 L1D6F2:
-        CPD     $0306,Z
+        CPD     >EngineRpm,Z
         BCS     L1D702
-        CPE     $0306,Z
+        CPE     >EngineRpm,Z
         LBCC    L1D74C
         BRA     L1D70E
 L1D702:
@@ -20568,7 +20568,7 @@ L1DD8E:
         ADCA    #$00
         BRA     L1DDEE
 L1DD9E:
-        LDD     $0306,Z
+        LDD     >EngineRpm,Z
         LSRD
 L1DDA4:
         STD     $0262,Z
@@ -20898,7 +20898,7 @@ L1E0EC:
         PULM    CCR
         JMP     L1E420
 L1E0F4:
-        LDAB    $0363,Z
+        LDAB    >RefPeriod,Z
         CMPB    #$30
         LBLS    L1E3E8
         LDAA    $0253,Z
@@ -21767,15 +21767,15 @@ FreezeFrameClear:
 ;---------------------------------------------------------------------------------------------------
 CalcLoadValue:
         PSHM    D,E,X
-        LDAA    $0D,Z
-        LDAB    $10F8
-        BRSET   $0305,Z,#$20,L1F460
-        LDAB    $10FA
+        LDAA    <Baro,Z
+        LDAB    >RevLimit
+        BRSET   >DriveFlags,Z,#$20,L1F460                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
+        LDAB    >RevLimitAlt
 L1F460:
         MUL
         XGDX
-        LDAA    $0306,Z
-        LDAB    $032B,Z
+        LDAA    >EngineRpm,Z
+        LDAB    >Map,Z
         MUL
         LDE     #$0100
         EMUL
@@ -21807,7 +21807,7 @@ L1F49E:
         BRSET   $03E5,Z,#$80,L1F4D8
         BRCLR   $DF,Z,#$10,L1F4C2
         BCLR    $DF,Z,#$10
-        LDAA    $0306,Z
+        LDAA    >EngineRpm,Z
         LDX     #Tab2D_26EA
         JSR     Lookup2D
         CMPA    $03E6,Z
@@ -22225,7 +22225,7 @@ FreezeFrameCapture:
         CMPB    $D0,Z
         BEQ     L1F8D0
         STAB    $D0,Z
-        LDAA    $0306,Z
+        LDAA    >EngineRpm,Z
         STAA    $DB,Z
         LDAB    $03EF,Z
         STAB    $D3,Z
@@ -22269,10 +22269,10 @@ FuelSysConditions2:
         TBYK
         TBXK
         LDY     $10,X
-        LDAA    $032B,Z
+        LDAA    >Map,Z
         LDE     $0004,Y
         STAA    E,Z
-        LDAA    $0306,Z
+        LDAA    >EngineRpm,Z
         LDE     $0002,Y
         STAA    E,Z
         LDE     $0006,Y
@@ -22816,7 +22816,7 @@ FuelSysConditions:
         LDAB    E,Z
         LDE     $0004,Y
         LDAA    E,Z
-        SUBA    $032B,Z
+        SUBA    >Map,Z
         BCC     L1FD76
         NEGA
 L1FD76:
@@ -22824,7 +22824,7 @@ L1FD76:
         BHI     L1FDAC
         LDE     $0002,Y
         LDAA    E,Z
-        SUBA    $0306,Z
+        SUBA    >EngineRpm,Z
         BCC     L1FD88
         NEGA
 L1FD88:

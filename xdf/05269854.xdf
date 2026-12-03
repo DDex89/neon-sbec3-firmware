@@ -3,17 +3,89 @@
  <XDFHEADER>
   <flags>0x1</flags>
   <deftitle>SBEC3 05269854</deftitle>
-  <description>Static research definition for the owner-read 1996 PL SOHC ATX BUX/ECE FLASH. Four verified fuel and spark maps. See docs/catalogue/05269854.md for scope.</description>
+  <description>Static research definition for 05269854. Six verified stock tables and four limiter thresholds.</description>
   <BASEOFFSET offset="0" subtract="0" />
   <DEFAULTS datasizeinbits="8" sigdigits="4" outputtype="1" signed="0" lsbfirst="0" float="0" />
   <REGION type="0xFFFFFFFF" startaddress="0x0" size="0x20000" regionflags="0x0" name="Binary" desc="SBEC3 flash image" />
   <CATEGORY index="0x0" name="Fuel" />
-  <CATEGORY index="0x1" name="Spark" />
+  <CATEGORY index="0x1" name="Sensors" />
+  <CATEGORY index="0x2" name="Spark" />
  </XDFHEADER>
+ <XDFTABLE uniqueid="0x101" flags="0x0">
+  <title>BaroUpdateMapOffset</title>
+  <description>Added to the raw MAP byte with saturation; the running update lookup is gated by RAM offset $0588 bit 7. $033B, 2D; inputs: EngineRpm</description>
+  <XDFAXIS id="x" uniqueid="0x0">
+   <units />
+   <indexcount>1</indexcount>
+   <outputtype>4</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+   <LABEL index="0" value="value" />
+  </XDFAXIS>
+  <XDFAXIS id="y" uniqueid="0x0">
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x33D" mmedelementsizebits="8" mmedcolcount="4" mmedmajorstridebits="16" mmedminorstridebits="0" />
+   <units>rpm</units>
+   <indexcount>4</indexcount>
+   <decimalpl>0</decimalpl>
+   <embedinfo type="1" />
+   <outputtype>1</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X*32">
+    <VAR id="X" />
+   </MATH>
+  </XDFAXIS>
+  <XDFAXIS id="z">
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x33E" mmedelementsizebits="8" mmedrowcount="4" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
+   <units />
+   <decimalpl>0</decimalpl>
+   <outputtype>1</outputtype>
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+  </XDFAXIS>
+  <CATEGORYMEM index="0" category="2" />
+ </XDFTABLE>
+ <XDFTABLE uniqueid="0x134" flags="0x0">
+  <title>BaroFuel</title>
+  <description>Raw BARO lookup. The result times four is stored in BaroFuelAdder and added to the steady-state pulse calculation. $06F1, 2D; inputs: Baro</description>
+  <XDFAXIS id="x" uniqueid="0x0">
+   <units />
+   <indexcount>1</indexcount>
+   <outputtype>4</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+   <LABEL index="0" value="value" />
+  </XDFAXIS>
+  <XDFAXIS id="y" uniqueid="0x0">
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x6F3" mmedelementsizebits="8" mmedcolcount="3" mmedmajorstridebits="16" mmedminorstridebits="0" />
+   <units />
+   <indexcount>3</indexcount>
+   <decimalpl>0</decimalpl>
+   <embedinfo type="1" />
+   <outputtype>1</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+  </XDFAXIS>
+  <XDFAXIS id="z">
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x6F4" mmedelementsizebits="8" mmedrowcount="3" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
+   <units />
+   <decimalpl>0</decimalpl>
+   <outputtype>1</outputtype>
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+  </XDFAXIS>
+  <CATEGORYMEM index="0" category="1" />
+ </XDFTABLE>
  <XDFTABLE uniqueid="0x136" flags="0x0">
   <title>WotFuel</title>
-  <description>Wide-open-throttle fuel correction on the MAP-based pulse width $0715, 3D; inputs: result of Lookup2D x $0306,Z</description>
-  <CATEGORYMEM index="0" category="1" />
+  <description>Wide-open-throttle fuel correction on the MAP-based pulse width $0715, 3D; inputs: result of Lookup2D x EngineRpm</description>
   <XDFAXIS id="x" uniqueid="0x0">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x718" mmedelementsizebits="8" mmedcolcount="17" mmedmajorstridebits="8" mmedminorstridebits="0" />
    <units>rpm</units>
@@ -53,11 +125,11 @@
     <VAR id="X" />
    </MATH>
   </XDFAXIS>
+  <CATEGORYMEM index="0" category="1" />
  </XDFTABLE>
  <XDFTABLE uniqueid="0x137" flags="0x0">
   <title>PartThrottleFuel</title>
-  <description>Part-throttle fuel correction on the MAP-based pulse width $07C2, 3D; inputs: result of Lookup2D x $0306,Z</description>
-  <CATEGORYMEM index="0" category="1" />
+  <description>Part-throttle fuel correction on the MAP-based pulse width $07C2, 3D; inputs: result of Lookup2D x EngineRpm</description>
   <XDFAXIS id="x" uniqueid="0x0">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x7C5" mmedelementsizebits="8" mmedcolcount="17" mmedmajorstridebits="8" mmedminorstridebits="0" />
    <units>rpm</units>
@@ -71,30 +143,30 @@
    </MATH>
   </XDFAXIS>
   <XDFAXIS id="y" uniqueid="0x0">
-   <units> (rows set by Tab2D_048F)</units>
+   <units>kPa (rows set by Tab2D_048F)</units>
    <indexcount>17</indexcount>
    <outputtype>4</outputtype>
    <DALINK index="0" />
    <MATH equation="X">
     <VAR id="X" />
    </MATH>
-   <LABEL index="0" value="32" />
-   <LABEL index="1" value="42" />
-   <LABEL index="2" value="52" />
-   <LABEL index="3" value="62" />
-   <LABEL index="4" value="72" />
-   <LABEL index="5" value="82" />
-   <LABEL index="6" value="92" />
-   <LABEL index="7" value="102" />
-   <LABEL index="8" value="112" />
-   <LABEL index="9" value="128" />
-   <LABEL index="10" value="144" />
-   <LABEL index="11" value="160" />
-   <LABEL index="12" value="177" />
-   <LABEL index="13" value="193" />
-   <LABEL index="14" value="209" />
-   <LABEL index="15" value="225" />
-   <LABEL index="16" value="240" />
+   <LABEL index="0" value="13.2" />
+   <LABEL index="1" value="17.3" />
+   <LABEL index="2" value="21.4" />
+   <LABEL index="3" value="25.5" />
+   <LABEL index="4" value="29.7" />
+   <LABEL index="5" value="33.8" />
+   <LABEL index="6" value="37.9" />
+   <LABEL index="7" value="42.0" />
+   <LABEL index="8" value="46.1" />
+   <LABEL index="9" value="52.8" />
+   <LABEL index="10" value="59.4" />
+   <LABEL index="11" value="66.1" />
+   <LABEL index="12" value="72.7" />
+   <LABEL index="13" value="79.3" />
+   <LABEL index="14" value="86.0" />
+   <LABEL index="15" value="92.6" />
+   <LABEL index="16" value="98.8" />
   </XDFAXIS>
   <XDFAXIS id="z">
    <EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x7D6" mmedelementsizebits="8" mmedrowcount="17" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -105,11 +177,11 @@
     <VAR id="X" />
    </MATH>
   </XDFAXIS>
+  <CATEGORYMEM index="0" category="1" />
  </XDFTABLE>
  <XDFTABLE uniqueid="0x179" flags="0x0">
   <title>WotSpark</title>
-  <description>Wide-open-throttle spark advance $1497, 3D; inputs: result of Lookup2D x $0306,Z</description>
-  <CATEGORYMEM index="0" category="2" />
+  <description>Wide-open-throttle spark advance $1497, 3D; inputs: result of Lookup2D x EngineRpm</description>
   <XDFAXIS id="x" uniqueid="0x0">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x149A" mmedelementsizebits="8" mmedcolcount="17" mmedmajorstridebits="8" mmedminorstridebits="0" />
    <units>rpm</units>
@@ -149,11 +221,11 @@
     <VAR id="X" />
    </MATH>
   </XDFAXIS>
+  <CATEGORYMEM index="0" category="3" />
  </XDFTABLE>
  <XDFTABLE uniqueid="0x17A" flags="0x0">
   <title>PartThrottleSpark</title>
-  <description>Part-throttle spark advance $1544, 3D; inputs: result of Lookup2D x $0306,Z</description>
-  <CATEGORYMEM index="0" category="2" />
+  <description>Part-throttle spark advance $1544, 3D; inputs: result of Lookup2D x EngineRpm</description>
   <XDFAXIS id="x" uniqueid="0x0">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1547" mmedelementsizebits="8" mmedcolcount="17" mmedmajorstridebits="8" mmedminorstridebits="0" />
    <units>rpm</units>
@@ -167,30 +239,30 @@
    </MATH>
   </XDFAXIS>
   <XDFAXIS id="y" uniqueid="0x0">
-   <units> (rows set by Tab2D_048F)</units>
+   <units>kPa (rows set by Tab2D_048F)</units>
    <indexcount>17</indexcount>
    <outputtype>4</outputtype>
    <DALINK index="0" />
    <MATH equation="X">
     <VAR id="X" />
    </MATH>
-   <LABEL index="0" value="32" />
-   <LABEL index="1" value="42" />
-   <LABEL index="2" value="52" />
-   <LABEL index="3" value="62" />
-   <LABEL index="4" value="72" />
-   <LABEL index="5" value="82" />
-   <LABEL index="6" value="92" />
-   <LABEL index="7" value="102" />
-   <LABEL index="8" value="112" />
-   <LABEL index="9" value="128" />
-   <LABEL index="10" value="144" />
-   <LABEL index="11" value="160" />
-   <LABEL index="12" value="177" />
-   <LABEL index="13" value="193" />
-   <LABEL index="14" value="209" />
-   <LABEL index="15" value="225" />
-   <LABEL index="16" value="240" />
+   <LABEL index="0" value="13.2" />
+   <LABEL index="1" value="17.3" />
+   <LABEL index="2" value="21.4" />
+   <LABEL index="3" value="25.5" />
+   <LABEL index="4" value="29.7" />
+   <LABEL index="5" value="33.8" />
+   <LABEL index="6" value="37.9" />
+   <LABEL index="7" value="42.0" />
+   <LABEL index="8" value="46.1" />
+   <LABEL index="9" value="52.8" />
+   <LABEL index="10" value="59.4" />
+   <LABEL index="11" value="66.1" />
+   <LABEL index="12" value="72.7" />
+   <LABEL index="13" value="79.3" />
+   <LABEL index="14" value="86.0" />
+   <LABEL index="15" value="92.6" />
+   <LABEL index="16" value="98.8" />
   </XDFAXIS>
   <XDFAXIS id="z">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1558" mmedelementsizebits="8" mmedrowcount="17" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -201,5 +273,54 @@
     <VAR id="X" />
    </MATH>
   </XDFAXIS>
+  <CATEGORYMEM index="0" category="3" />
  </XDFTABLE>
+ <XDFCONSTANT uniqueid="0x241" flags="0x0">
+  <title>Rev Limit Resume (DriveFlags.5 set)</title>
+  <description>Resumes fueling below this threshold when DriveFlags bit 5 is set. The byte also has other code references. $10F8</description>
+  <EMBEDDEDDATA mmedaddress="0x10F8" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units>rpm</units>
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X*32">
+   <VAR id="X" />
+  </MATH>
+  <CATEGORYMEM index="0" category="1" />
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x242" flags="0x0">
+  <title>Rev Limit Cut (DriveFlags.5 set)</title>
+  <description>Starts the RPM fuel cut above this threshold when DriveFlags bit 5 is set $10F9</description>
+  <EMBEDDEDDATA mmedaddress="0x10F9" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units>rpm</units>
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X*32">
+   <VAR id="X" />
+  </MATH>
+  <CATEGORYMEM index="0" category="1" />
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x243" flags="0x0">
+  <title>Rev Limit Resume (DriveFlags.5 clear)</title>
+  <description>Resumes fueling below this threshold when DriveFlags bit 5 is clear. The byte also has other code references. $10FA</description>
+  <EMBEDDEDDATA mmedaddress="0x10FA" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units>rpm</units>
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X*32">
+   <VAR id="X" />
+  </MATH>
+  <CATEGORYMEM index="0" category="1" />
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x244" flags="0x0">
+  <title>Rev Limit Cut (DriveFlags.5 clear)</title>
+  <description>Starts the RPM fuel cut above this threshold when DriveFlags bit 5 is clear $10FB</description>
+  <EMBEDDEDDATA mmedaddress="0x10FB" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units>rpm</units>
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X*32">
+   <VAR id="X" />
+  </MATH>
+  <CATEGORYMEM index="0" category="1" />
+ </XDFCONSTANT>
 </XDFFORMAT>

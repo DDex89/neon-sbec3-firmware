@@ -31,6 +31,6 @@ read from your own controller with SBECBootLoader works as well.
 остальные образы — из коллекции владельца проекта. Подойдёт и дамп, считанный с собственного блока
 через SBECBootLoader.
 
-`05269854.bin`: owner-read 1996 PL 2.0 SOHC, ATX 3-speed FWD, BUX/ECE, family A. [Byte-identical stock build and four-table XDF](../docs/catalogue/05269854.md) for static research. Original FLASH, EEPROM and the diagnostic report are kept in a private archive.
+`05269854.bin`: owner-read 1996 PL 2.0 SOHC, ATX 3-speed FWD, BUX/ECE, family A. [Byte-identical stock build and limited XDF](../docs/catalogue/05269854.md) for static research. Original FLASH, EEPROM and the diagnostic report are kept in a private archive.
 
-`05269854.bin`: считан с ЭБУ PL 1996, 2.0 SOHC, ATX 3-ступ., FWD, BUX/ECE, семейство A. [Побайтно идентичная сборка и XDF с четырьмя картами](../docs/catalogue/05269854.md) для статического анализа. Оригиналы FLASH, EEPROM и отчёт хранятся в закрытом архиве.
+`05269854.bin`: считан с ЭБУ PL 1996, 2.0 SOHC, ATX 3-ступ., FWD, BUX/ECE, семейство A. [Побайтно идентичная сборка и ограниченный XDF](../docs/catalogue/05269854.md) для статического анализа. Оригиналы FLASH, EEPROM и отчёт хранятся в закрытом архиве.
