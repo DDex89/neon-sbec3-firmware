@@ -359,3 +359,8 @@ The four-ROM inventory above does not include 854. Its [independent port RAM ann
 | 03B0 / 0328 | LookupResult / FuelSenderAdcRaw | mux 4 |
 
 03B0 is shared scratch, also written by Isr_IRQ2 and arithmetic routines; it is not a dedicated sensor value. 010B Count3s selects the mux slot, 024B FuelSenderFiltered, 046B FuelLevelScaled, 046C FuelSenderScaled, 0425 CcdTxId and 0462 CcdTxIndex are the related named consumers/state. Raw ADC names do not imply volts, temperature, physical connector mapping or independently qualified analog scaling. The original four-ROM native map and its coverage counts are unchanged.
+
+
+### Mass Family A source-context reconciliation (RAM-DELTA-08)
+
+[Machine-readable inventory](05269854-ram-delta.json), source pin `78170222ee05d9f2b2c03671917e41e1491691cd`. All 877 reference port names classified: 32 existing, 165 strict matched-read-write, 156 other matching contexts, 481 different, 43 no comparable direct operand. The 854 port dictionary now has 205 explicit names (40 prior + 165 inherited aliases; eight prior names are outside the reference dictionary). Matching resolves numeric/symbolic Z operands and compares multisets of five-instruction windows; local branch targets are normalized. Strict candidates also match bank and nearest non-local label, have at least two sites including read and write, avoid selected ambiguous owners/record prefixes and name collisions. This is a source navigation aid, not byte-lane or CFG equivalence, complete semantic validation, or proof that Z always points at RAM. The prior four-ROM native byte inventory remains unchanged. Remaining: native byte-lane/indexed/alternate-Z qualification and review of 680 reference names (156+481+43).
