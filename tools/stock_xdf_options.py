@@ -18,6 +18,9 @@ FAMILIES = {
     "05007038": "05007038", "05293148AA": "05007038",
 }
 
+PORT_REVIEWED = {"05269854"}
+
+
 def family(pn):
     """Hand-annotation family of an image: listed above, or recorded by tools/port.py --hand for
     an image that is not listed (a new dump with code identical to a listed family)."""
@@ -31,11 +34,14 @@ def family(pn):
 
 
 def hand_options(pn):
-    fam = family(pn)
-    if not fam:
-        return {}
-    data = json.loads((ROOT / "annotations" / "hand" / fam /
-                       "bits.json").read_text(encoding="utf-8"))
+    if pn in PORT_REVIEWED:
+        source = ROOT / "annotations" / "ports" / pn / "bits.json"
+    else:
+        fam = family(pn)
+        if not fam:
+            return {}
+        source = ROOT / "annotations" / "hand" / fam / "bits.json"
+    data = json.loads(source.read_text(encoding="utf-8"))
     return {name: {1 << int(bit): note for bit, note in bits.items()}
             for name, bits in data.items()
             if re.fullmatch(r"Options[0-9A-F]{4}", name)}
@@ -125,7 +131,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true", required=True)
     parser.parse_args()
-    for pn in FAMILIES:
+    for pn in sorted(set(FAMILIES) | PORT_REVIEWED):
         root = ET.parse(ROOT / "xdf" / (pn + ".xdf")).getroot()
         verified, flags = verify(root, pn)
         # The generator's post-processing must be semantically idempotent.
