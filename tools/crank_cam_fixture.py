@@ -161,6 +161,8 @@ def fault_rows(image, pn):
     src = "".join(open(os.path.join(ROOT, "src", pn, b + ".asm")).read() for b in ("bank0", "bank1"))
     rf = int(re.search(r"^; ReportFault \(\$([0-9A-F]{5})\)", src, re.M).group(1), 16)
     m = re.search(r"; FaultTable \(\$([0-9A-F]+)\): (\d+) rows", src)
+    if m is None:
+        return rf, {}  # Preserve raw row addresses when the source has no named table.
     table, count = int(m.group(1), 16), int(m.group(2))
     names = {}
     for i in range(count):
@@ -176,6 +178,11 @@ def labels(pn):
     text = open(os.path.join(src, "00_equates.asm")).read()
     for n, v in re.findall(r"^(\w+)\s+equ\s+\$([0-9A-Fa-f]+)", text, re.M):
         eq[n] = int(v, 16)
+    if pn == "05269854":
+        # Verified in this ROM's Isr_GPT_IC1, Isr_GPT_PAI and CamCrankSyncMonitor.
+        for name, address in (("CrankSyncFlags", 0x03A1), ("CylinderIndex", 0x03A4),
+                              ("CamCrankCount689", 0x0167), ("CamCrankFaultCounter", 0x06D7)):
+            eq.setdefault(name, address)
     eq["__pn__"] = pn
     return eq
 
@@ -432,18 +439,20 @@ class Bench(RawFrameCPU):
         if a == b:
             return
         span = (b - a) & 0xFFFF
+        div = self.tdiv()
+        base = t_prev - t_prev % div
         for ch, reg, bit in ((1, "TOC1", 0x08), (2, "TOC2", 0x10), (3, "TOC3", 0x20), (4, "TOC4", 0x40)):
             toc = (self.mem[R[reg]] << 8) | self.mem[R[reg] + 1]
             d = (toc - a) & 0xFFFF
             if 0 < d <= span:
                 self.tflg1 |= bit
-                self.oc_action(ch, t_prev + d * self.tdiv())
+                self.oc_action(ch, base + d * div)
         if not self.mem[R["PACTL"]] & 0x04:     # I4/O5 = 0: OC5
             toc = (self.mem[R["TI4O5"]] << 8) | self.mem[R["TI4O5"] + 1]
             d = (toc - a) & 0xFFFF
             if 0 < d <= span:
                 self.tflg1 |= 0x80
-                self.oc_action(5, t_prev + d * self.tdiv())
+                self.oc_action(5, base + d * div)
         if b < a:
             self.tflg2 |= 0x80                     # TOF
 
@@ -480,7 +489,15 @@ class Bench(RawFrameCPU):
             v = self.tcnt_at(self.clk)
             return v >> 8 if a == R["TCNT"] else v & 0xFF
         if a == R["PORTGP"]:
-            return (self.mem[a] & 0xFC) | (self.pin["crank"] * 3)
+            pins = (self.mem[a] & 0xFC) | (self.pin["crank"] * 3)
+            if self.eq.get("__pn__") == "05269854":
+                # GPT UM §11.6: PORTGP reads the pin, including active OC outputs.
+                # With timer control disabled the PORTGP data latch drives the output.
+                control = self.mem[R["TCTL1"]]
+                for channel, shift, mask in ((3, 2, 0x20), (4, 4, 0x40)):
+                    if self.mem[GPT + 6] & mask and (control >> shift & 3 or self.mem[R["OC1M"]] & mask):
+                        pins = pins & ~mask | self.oc_pins[channel] * mask
+            return pins
         if a == R["PACTL"]:
             return (self.mem[a] & 0x77) | (0x80 if self.pin["cam"] else 0)
         if a == R["PACNT"]:
