@@ -3,13 +3,14 @@
  <XDFHEADER>
   <flags>0x1</flags>
   <deftitle>SBEC3 05269854</deftitle>
-  <description>Static research definition for 05269854. Six verified stock tables and four limiter thresholds.</description>
+  <description>Static research definition for 05269854. Six verified stock tables, four limiter thresholds and 27 reviewed option flags. Full exact-ROM XDF validation pending.</description>
   <BASEOFFSET offset="0" subtract="0" />
   <DEFAULTS datasizeinbits="8" sigdigits="4" outputtype="1" signed="0" lsbfirst="0" float="0" />
   <REGION type="0xFFFFFFFF" startaddress="0x0" size="0x20000" regionflags="0x0" name="Binary" desc="SBEC3 flash image" />
   <CATEGORY index="0x0" name="Fuel" />
   <CATEGORY index="0x1" name="Sensors" />
   <CATEGORY index="0x2" name="Spark" />
+  <CATEGORY index="0x3" name="Options" />
  </XDFHEADER>
  <XDFTABLE uniqueid="0x101" flags="0x0">
   <title>BaroUpdateMapOffset</title>
@@ -323,4 +324,193 @@
   </MATH>
   <CATEGORYMEM index="0" category="1" />
  </XDFCONSTANT>
+ <XDFFLAG uniqueid="0x245" flags="0x0">
+  <title>Options031D bit $01 Variant gate used by CcdTransmit L14B7A, QspiOutputStatus and diagnostic output tests</title>
+  <description>Variant gate used by CcdTransmit L14B7A, QspiOutputStatus and diagnostic output tests; exact hardware meaning not established Stock ROM option $031D mask $01.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x31D" mmedelementsizebits="8" />
+  <mask>0x01</mask>
+ </XDFFLAG>
+ <XDFFLAG uniqueid="0x246" flags="0x0">
+  <title>Options031E bit $10 Second downstream oxygen channel configuration gate</title>
+  <description>Second downstream oxygen channel configuration gate Stock ROM option $031E mask $10.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x31E" mmedelementsizebits="8" />
+  <mask>0x10</mask>
+ </XDFFLAG>
+ <XDFFLAG uniqueid="0x247" flags="0x0">
+  <title>Options031E bit $20 First downstream oxygen channel configuration gate</title>
+  <description>First downstream oxygen channel configuration gate Stock ROM option $031E mask $20.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x31E" mmedelementsizebits="8" />
+  <mask>0x20</mask>
+ </XDFFLAG>
+ <XDFFLAG uniqueid="0x248" flags="0x0">
+  <title>Options031E bit $40 Second upstream oxygen channel configuration gate</title>
+  <description>Second upstream oxygen channel configuration gate Stock ROM option $031E mask $40.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x31E" mmedelementsizebits="8" />
+  <mask>0x40</mask>
+ </XDFFLAG>
+ <XDFFLAG uniqueid="0x249" flags="0x0">
+  <title>Options031E bit $80 First upstream oxygen channel configuration gate</title>
+  <description>First upstream oxygen channel configuration gate Stock ROM option $031E mask $80.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x31E" mmedelementsizebits="8" />
+  <mask>0x80</mask>
+ </XDFFLAG>
+ <XDFFLAG uniqueid="0x24A" flags="0x0">
+  <title>Options0321 bit $20 GearStateUpdate selects L1187A when set</title>
+  <description>GearStateUpdate selects L1187A when set; Options0324 bit 6 also selects this path Stock ROM option $0321 mask $20.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x321" mmedelementsizebits="8" />
+  <mask>0x20</mask>
+ </XDFFLAG>
+ <XDFFLAG uniqueid="0x24B" flags="0x0">
+  <title>Options0323 bit $04 SurgeControl option gate</title>
+  <description>SurgeControl option gate: clear bypasses selected path Stock ROM option $0323 mask $04.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x323" mmedelementsizebits="8" />
+  <mask>0x04</mask>
+ </XDFFLAG>
+ <XDFFLAG uniqueid="0x24C" flags="0x0">
+  <title>Options0323 bit $08 FuelCutControl speed limiter option gate</title>
+  <description>FuelCutControl speed limiter option gate Stock ROM option $0323 mask $08.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x323" mmedelementsizebits="8" />
+  <mask>0x08</mask>
+ </XDFFLAG>
+ <XDFFLAG uniqueid="0x24D" flags="0x0">
+  <title>Options0323 bit $80 EventSparkControl and EventCorrections option gate</title>
+  <description>EventSparkControl and EventCorrections option gate; clear bypasses option-gated event correction, not ordinary ignition Stock ROM option $0323 mask $80.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x323" mmedelementsizebits="8" />
+  <mask>0x80</mask>
+ </XDFFLAG>
+ <XDFFLAG uniqueid="0x24E" flags="0x0">
+  <title>Options0324 bit $01 Flex fuel option gate</title>
+  <description>Flex fuel option gate; clear bypasses controlled shutdown flex write Stock ROM option $0324 mask $01.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x324" mmedelementsizebits="8" />
+  <mask>0x01</mask>
+ </XDFFLAG>
+ <XDFFLAG uniqueid="0x24F" flags="0x0">
+  <title>Options0324 bit $20 KnockEnrichment option gate</title>
+  <description>KnockEnrichment option gate Stock ROM option $0324 mask $20.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x324" mmedelementsizebits="8" />
+  <mask>0x20</mask>
+ </XDFFLAG>
+ <XDFFLAG uniqueid="0x250" flags="0x0">
+  <title>Options0324 bit $40 GearStateUpdate selects L1187A when set</title>
+  <description>GearStateUpdate selects L1187A when set Stock ROM option $0324 mask $40.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x324" mmedelementsizebits="8" />
+  <mask>0x40</mask>
+ </XDFFLAG>
+ <XDFFLAG uniqueid="0x251" flags="0x0">
+  <title>Options0325 bit $01 TipInSparkControl branch selector</title>
+  <description>TipInSparkControl branch selector Stock ROM option $0325 mask $01.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x325" mmedelementsizebits="8" />
+  <mask>0x01</mask>
+ </XDFFLAG>
+ <XDFFLAG uniqueid="0x252" flags="0x0">
+  <title>Options0325 bit $02 FinishFuelPulse branch selector</title>
+  <description>FinishFuelPulse branch selector Stock ROM option $0325 mask $02.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x325" mmedelementsizebits="8" />
+  <mask>0x02</mask>
+ </XDFFLAG>
+ <XDFFLAG uniqueid="0x253" flags="0x0">
+  <title>Options0325 bit $20 Manual-transmission bypass in GearStateUpdate and park-neutral monitors</title>
+  <description>Manual-transmission bypass in GearStateUpdate and park-neutral monitors Stock ROM option $0325 mask $20.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x325" mmedelementsizebits="8" />
+  <mask>0x20</mask>
+ </XDFFLAG>
+ <XDFFLAG uniqueid="0x254" flags="0x0">
+  <title>Options0326 bit $01 FanRelayControl branch selector</title>
+  <description>FanRelayControl branch selector Stock ROM option $0326 mask $01.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x326" mmedelementsizebits="8" />
+  <mask>0x01</mask>
+ </XDFFLAG>
+ <XDFFLAG uniqueid="0x255" flags="0x0">
+  <title>Options0326 bit $10 CamCrankRelation option gate</title>
+  <description>CamCrankRelation option gate Stock ROM option $0326 mask $10.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x326" mmedelementsizebits="8" />
+  <mask>0x10</mask>
+ </XDFFLAG>
+ <XDFFLAG uniqueid="0x256" flags="0x0">
+  <title>Options0326 bit $20 O2CrossCheck option gate</title>
+  <description>O2CrossCheck option gate Stock ROM option $0326 mask $20.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x326" mmedelementsizebits="8" />
+  <mask>0x20</mask>
+ </XDFFLAG>
+ <XDFFLAG uniqueid="0x257" flags="0x0">
+  <title>Options0326 bit $80 IdleFlareCheck skip option</title>
+  <description>IdleFlareCheck skip option Stock ROM option $0326 mask $80.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x326" mmedelementsizebits="8" />
+  <mask>0x80</mask>
+ </XDFFLAG>
+ <XDFFLAG uniqueid="0x258" flags="0x0">
+  <title>Options0329 bit $01 EgrMonitorTask option gate</title>
+  <description>EgrMonitorTask option gate Stock ROM option $0329 mask $01.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x329" mmedelementsizebits="8" />
+  <mask>0x01</mask>
+ </XDFFLAG>
+ <XDFFLAG uniqueid="0x259" flags="0x0">
+  <title>Options0329 bit $02 O2HeaterMonitor option gate</title>
+  <description>O2HeaterMonitor option gate Stock ROM option $0329 mask $02.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x329" mmedelementsizebits="8" />
+  <mask>0x02</mask>
+ </XDFFLAG>
+ <XDFFLAG uniqueid="0x25A" flags="0x0">
+  <title>Options0329 bit $08 PurgeFlowTest option branch, also part of combined entry mask 28</title>
+  <description>PurgeFlowTest option branch, also part of combined entry mask 28 Stock ROM option $0329 mask $08.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x329" mmedelementsizebits="8" />
+  <mask>0x08</mask>
+ </XDFFLAG>
+ <XDFFLAG uniqueid="0x25B" flags="0x0">
+  <title>Options0329 bit $10 CatMonitorBank1 option gate</title>
+  <description>CatMonitorBank1 option gate Stock ROM option $0329 mask $10.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x329" mmedelementsizebits="8" />
+  <mask>0x10</mask>
+ </XDFFLAG>
+ <XDFFLAG uniqueid="0x25C" flags="0x0">
+  <title>Options0329 bit $20 PurgeFlowTest option branch, also part of combined entry mask 28</title>
+  <description>PurgeFlowTest option branch, also part of combined entry mask 28 Stock ROM option $0329 mask $20.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x329" mmedelementsizebits="8" />
+  <mask>0x20</mask>
+ </XDFFLAG>
+ <XDFFLAG uniqueid="0x25D" flags="0x0">
+  <title>Options032A bit $80 LdpMonitor, LdpCircuitCheck and OutputTestLdp option gate</title>
+  <description>LdpMonitor, LdpCircuitCheck and OutputTestLdp option gate Stock ROM option $032A mask $80.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x32A" mmedelementsizebits="8" />
+  <mask>0x80</mask>
+ </XDFFLAG>
+ <XDFFLAG uniqueid="0x25E" flags="0x0">
+  <title>Options032B bit $40 PnSwitchMonitor and PnSwitchMonitor2 option gate</title>
+  <description>PnSwitchMonitor and PnSwitchMonitor2 option gate Stock ROM option $032B mask $40.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x32B" mmedelementsizebits="8" />
+  <mask>0x40</mask>
+ </XDFFLAG>
+ <XDFFLAG uniqueid="0x25F" flags="0x0">
+  <title>Options032C bit $02 VssMonitor and BrakeSwitchMonitor option gate</title>
+  <description>VssMonitor and BrakeSwitchMonitor option gate Stock ROM option $032C mask $02.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x32C" mmedelementsizebits="8" />
+  <mask>0x02</mask>
+ </XDFFLAG>
 </XDFFORMAT>
