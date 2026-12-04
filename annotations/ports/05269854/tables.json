@@ -1,5 +1,5 @@
 {
- "_comment": "Exact-ROM fuel/spark lookup shapes and operands; BARO tables and rev limiter scalars verified against stock CPU16 execution. Reviewed option scalars added by OPTIONS-XDF-10. CAL-SEMANTICS-13 adds four source-reviewed relocated curves; raw pressure retained pending unit qualification; published XDF not regenerated. CAL-SELECTORS-14 adds eight source-reviewed special-format tables, keeping raw sentinel and pressure inputs.",
+ "_comment": "Exact-ROM fuel/spark lookup shapes and operands; BARO tables and rev limiter scalars verified against stock CPU16 execution. Reviewed option scalars added by OPTIONS-XDF-10. CAL-SEMANTICS-13 adds four source-reviewed relocated curves; raw pressure retained pending unit qualification; published XDF not regenerated. CAL-SELECTORS-14 adds eight source-reviewed special-format tables, keeping raw sentinel and pressure inputs. CAL-UNITS-15 adds diagnostic-qualified thermistor units and conservative signed consumer metadata; pressure and battery voltage physical calibration remain separate.",
  "tables": {
   "1497": {
    "name": "WotSpark",
@@ -16,6 +16,41 @@
    "y": "pos256",
    "z": "spark",
    "category": "Spark"
+  },
+  "2134": {
+   "name": "IacMapHighStep",
+   "category": "Idle",
+   "x": "raw",
+   "y": "raw",
+   "desc": "CAL-UNITS-15: signed result passed to IAC target adjustment $0B476; alternative to $212A."
+  },
+  "2244": {
+   "name": "SpeedCtlErrorGainResume",
+   "category": "Speed control",
+   "x": "raw",
+   "y": "raw",
+   "desc": "CAL-UNITS-15: signed table selected by $0119 bit4, input derived from divided error with saturation; raw output, physical gain/time base unqualified."
+  },
+  "4024": {
+   "name": "ThermistorCold",
+   "category": "Sensors",
+   "x": "raw",
+   "y": "tempc",
+   "desc": "CAL-UNITS-15: same seven-point bytes as Family A. ECT/IAT range selected by $0812 bits 3/4; Mode 01 PID05/0F subtract $58 from output, saturating at zero; internal T=C+128 confirmed from PID C=A-40."
+  },
+  "4034": {
+   "name": "ThermistorHot",
+   "category": "Sensors",
+   "x": "raw",
+   "y": "tempc",
+   "desc": "CAL-UNITS-15: identical four-point Family A hot-range curve; same ECT/IAT range and diagnostic conversion as $4024. Physical resistance/pull-up transfer still requires bench."
+  },
+  "4054": {
+   "name": "BatteryTempAlternateCurve",
+   "category": "Sensors",
+   "x": "raw",
+   "y": "raw",
+   "desc": "CAL-UNITS-15: raw ADC $0316, result used in $0315 battery-temperature path at reset and BatteryTempInputs; seven-point curve identical to reference. Retain raw until separate battery temperature encoding is qualified."
   },
   "4327": {
    "name": "IacFieldDutyScale",
@@ -144,6 +179,125 @@
    "x": "raw",
    "y": "raw",
    "desc": "CAL-SELECTORS-14: flag $40; RAM $0324 saturated BARO-minus-MAP; lookup result stored as high byte of $01F8 word, zero skips EMUL. Raw display preserves zero special case; physical pressure conversion not qualified."
+  },
+  "3D41": {
+   "name": "FuelSenderVoltageCorrectionFilteredPath",
+   "category": "Sensors",
+   "x": "raw",
+   "y": "raw",
+   "desc": "CAL-UNITS-15: signed flag $20; corrected battery byte $0317 input, signed result adds/subtracts from fuel sender ADC $0328 with saturation 0..255 before $3D59 lookup and $046B publication."
+  },
+  "3D4D": {
+   "name": "FuelSenderVoltageCorrectionPrimaryPath",
+   "category": "Sensors",
+   "x": "raw",
+   "y": "raw",
+   "desc": "CAL-UNITS-15: signed flag $20; corrected battery byte $0317 input, signed result adds/subtracts from fuel sender ADC $0328 with saturation 0..255 before $3D65 lookup and $046C publication."
+  },
+  "19A1": {
+   "name": "AfterStartSparkMin",
+   "category": "Spark",
+   "x": "raw",
+   "y": "spark",
+   "desc": "CAL-UNITS-15: signed lookup output sign-extended and compared against calculated advance; stock -32 counts = -16 degrees under PID0E half-degree convention."
+  },
+  "19E5": {
+   "name": "DecelSpark",
+   "category": "Spark",
+   "x": "raw",
+   "y": "spark",
+   "desc": "CAL-UNITS-15: signed lookup in DecelSparkCalc, input $0591; stock zero."
+  },
+  "1AE5": {
+   "name": "AirTempSparkMap",
+   "category": "Spark",
+   "x": "raw",
+   "y": "spark",
+   "desc": "CAL-UNITS-15: MAP byte selects signed spark correction, magnitude multiplied by temperature factor, sign restored. Pressure input remains raw; spark output half-degree counts."
+  },
+  "1C41": {
+   "name": "AcSparkRateUp",
+   "category": "Spark",
+   "x": "raw",
+   "y": "raw",
+   "desc": "CAL-UNITS-15: signed lookup, bounded by $1C59 before $0647 store. Raw signed rate counts; time base not qualified."
+  },
+  "1C49": {
+   "name": "AcSparkRateDown",
+   "category": "Spark",
+   "x": "raw",
+   "y": "raw",
+   "desc": "CAL-UNITS-15: signed lookup, selected via $047E bit 0 with $1C51 alternative; bounded by $1C59 before $0647 store. Rate time base not qualified."
+  },
+  "1C51": {
+   "name": "AcSparkRateDownAcOn",
+   "category": "Spark",
+   "x": "raw",
+   "y": "raw",
+   "desc": "CAL-UNITS-15: signed lookup alternative to $1C49; shared $0647 output, raw rate counts."
+  },
+  "1C59": {
+   "name": "AcSparkMapLimit",
+   "category": "Spark",
+   "x": "raw",
+   "y": "raw",
+   "desc": "CAL-UNITS-15: MAP byte selects signed bound for $0647 rate result. Raw until time/angle relationship qualified."
+  },
+  "1D96": {
+   "name": "IdleStepClose",
+   "category": "Idle",
+   "x": "raw",
+   "y": "raw",
+   "desc": "CAL-UNITS-15: signed lookup feeds $0697 and signed saturated accumulator $0692. Not direct IAC physical position."
+  },
+  "1D9E": {
+   "name": "IdleStepOpen",
+   "category": "Idle",
+   "x": "raw",
+   "y": "raw",
+   "desc": "CAL-UNITS-15: signed lookup feeds $0697 and signed saturated accumulator $0692. Stock positive/zero knots still signed."
+  },
+  "1FAD": {
+   "name": "IacAcKickMapLatched",
+   "category": "Idle",
+   "x": "raw",
+   "y": "raw",
+   "desc": "CAL-UNITS-15: latched MAP byte $0695, signed result extended then multiplied by BARO factor, divided by 256 and saturated to signed byte."
+  },
+  "212A": {
+   "name": "IacMapHighStepClosed",
+   "category": "Idle",
+   "x": "raw",
+   "y": "raw",
+   "desc": "CAL-UNITS-15: signed result passed to IAC target adjustment $0B476; selection by $0665 bit0."
+  },
+  "1D64": {
+   "name": "IdleRateStepPositiveDrive",
+   "category": "Idle",
+   "x": "raw",
+   "y": "raw",
+   "desc": "CAL-UNITS-15: source-defined selector on biased $068D (plus $80), Options0325.5 and DriveFlags.5; signed result at $0696. Raw role name, not a calibrated physical unit."
+  },
+  "1D70": {
+   "name": "IdleRateStepNegativeDrive",
+   "category": "Idle",
+   "x": "raw",
+   "y": "raw",
+   "desc": "CAL-UNITS-15: biased $068D high-half selection and drive condition; signed result at $0696."
+  },
+  "1D7C": {
+   "name": "IdleRateStepPositiveDefault",
+   "category": "Idle",
+   "x": "raw",
+   "y": "raw",
+   "desc": "CAL-UNITS-15: biased $068D low-half default selection; signed result at $0696."
+  },
+  "1D88": {
+   "name": "IdleRateStepNegativeDefault",
+   "category": "Idle",
+   "x": "raw",
+   "y": "raw",
+   "desc": "CAL-UNITS-15: biased $068D high-half default selection; signed result at $0696."
   }
  },
  "scalars": {
