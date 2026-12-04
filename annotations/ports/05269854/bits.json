@@ -1,7 +1,13 @@
 {
- "_comment": "05269854-specific direct source gate semantics; not an exhaustive bit dictionary. See catalogue OPTIONS-DELTA-01, OPTIONS-EXEC-03 and OPTIONS-READERS-04. No unsupported hardware variant names.",
+ "_comment": "05269854-specific source gate semantics. All 27 masks have individual direct branch evidence; O2 channel roles also supported by descriptor extraction. No unsupported hardware variant names. OPTIONS-XDF-10.",
  "Options031D": {
   "0": "Variant gate used by CcdTransmit L14B7A, QspiOutputStatus and diagnostic output tests; exact hardware meaning not established"
+ },
+ "Options031E": {
+  "4": "Second downstream oxygen channel configuration gate",
+  "5": "First downstream oxygen channel configuration gate",
+  "6": "Second upstream oxygen channel configuration gate",
+  "7": "First upstream oxygen channel configuration gate"
  },
  "Options0321": {
   "5": "GearStateUpdate selects L1187A when set; Options0324 bit 6 also selects this path"
