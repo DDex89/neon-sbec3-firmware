@@ -1,0 +1,1539 @@
+{
+  "id": "SBEC3-stock/05269854/CAL-SCALARS-16",
+  "romBlob": "e61e8c99813e95d2cfb4c8327c58bb2922fd01d0",
+  "romSha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38",
+  "annotationBlob": "ea56a326628d9e155341c434a9171307f70fd275",
+  "method": "Reuse independently SHA-256-verified identical ROM blob. Compare all explicitly annotated table headers and size against prior source inventory (403E exact special extent). Inspect scalar spans and option masks. Project one node per explicit table or non-bit scalar and one per bit. This is curated coverage planning, not output of xdf.py, not xdfcheck or TunerPro validation.",
+  "stats": {
+    "tables": 45,
+    "headerMatches": 45,
+    "nonFlagScalars": 49,
+    "flags": 27,
+    "flagSet": 18,
+    "scalarTableOverlap": [],
+    "projectedCuratedNodes": 121,
+    "publishedNodes": 37
+  },
+  "rows": [
+    {
+      "address": "1497",
+      "name": "WotSpark",
+      "header": [
+        9,
+        17,
+        255
+      ],
+      "expectedHeader": [
+        9,
+        17,
+        255
+      ],
+      "size": 173,
+      "shape": 173,
+      "sign": true,
+      "headerMatch": true,
+      "lengthMatch": true,
+      "rawMin": 8,
+      "rawMax": 255
+    },
+    {
+      "address": "1544",
+      "name": "PartThrottleSpark",
+      "header": [
+        17,
+        17,
+        0
+      ],
+      "expectedHeader": [
+        17,
+        17,
+        0
+      ],
+      "size": 309,
+      "shape": 309,
+      "sign": false,
+      "headerMatch": true,
+      "lengthMatch": true,
+      "rawMin": 0,
+      "rawMax": 203
+    },
+    {
+      "address": "2134",
+      "name": "IacMapHighStep",
+      "header": [
+        4,
+        32
+      ],
+      "expectedHeader": [
+        4,
+        32
+      ],
+      "size": 10,
+      "shape": 10,
+      "sign": true,
+      "headerMatch": true,
+      "lengthMatch": true,
+      "rawMin": 0,
+      "rawMax": 255
+    },
+    {
+      "address": "2244",
+      "name": "SpeedCtlErrorGainResume",
+      "header": [
+        3,
+        32
+      ],
+      "expectedHeader": [
+        3,
+        32
+      ],
+      "size": 8,
+      "shape": 8,
+      "sign": true,
+      "headerMatch": true,
+      "lengthMatch": true,
+      "rawMin": 0,
+      "rawMax": 254
+    },
+    {
+      "address": "4024",
+      "name": "ThermistorCold",
+      "header": [
+        7,
+        128
+      ],
+      "expectedHeader": [
+        7,
+        128
+      ],
+      "size": 16,
+      "shape": 16,
+      "sign": false,
+      "headerMatch": true,
+      "lengthMatch": true,
+      "rawMin": 0,
+      "rawMax": 255
+    },
+    {
+      "address": "4034",
+      "name": "ThermistorHot",
+      "header": [
+        4,
+        128
+      ],
+      "expectedHeader": [
+        4,
+        128
+      ],
+      "size": 10,
+      "shape": 10,
+      "sign": false,
+      "headerMatch": true,
+      "lengthMatch": true,
+      "rawMin": 4,
+      "rawMax": 255
+    },
+    {
+      "address": "4054",
+      "name": "BatteryTempAlternateCurve",
+      "header": [
+        7,
+        128
+      ],
+      "expectedHeader": [
+        7,
+        128
+      ],
+      "size": 16,
+      "shape": 16,
+      "sign": false,
+      "headerMatch": true,
+      "lengthMatch": true,
+      "rawMin": 7,
+      "rawMax": 251
+    },
+    {
+      "address": "4327",
+      "name": "IacFieldDutyScale",
+      "header": [
+        5,
+        128
+      ],
+      "expectedHeader": [
+        5,
+        128
+      ],
+      "size": 12,
+      "shape": 12,
+      "sign": false,
+      "headerMatch": true,
+      "lengthMatch": true,
+      "rawMin": 0,
+      "rawMax": 255
+    },
+    {
+      "address": "4333",
+      "name": "IacBaroScale",
+      "header": [
+        5,
+        128
+      ],
+      "expectedHeader": [
+        5,
+        128
+      ],
+      "size": 12,
+      "shape": 12,
+      "sign": false,
+      "headerMatch": true,
+      "lengthMatch": true,
+      "rawMin": 0,
+      "rawMax": 255
+    },
+    {
+      "address": "033B",
+      "name": "BaroUpdateMapOffset",
+      "header": [
+        4,
+        128
+      ],
+      "expectedHeader": [
+        4,
+        128
+      ],
+      "size": 10,
+      "shape": 10,
+      "sign": false,
+      "headerMatch": true,
+      "lengthMatch": true,
+      "rawMin": 0,
+      "rawMax": 156
+    },
+    {
+      "address": "0483",
+      "name": "WotMapScale",
+      "header": [
+        3,
+        128
+      ],
+      "expectedHeader": [
+        3,
+        128
+      ],
+      "size": 8,
+      "shape": 8,
+      "sign": false,
+      "headerMatch": true,
+      "lengthMatch": true,
+      "rawMin": 0,
+      "rawMax": 255
+    },
+    {
+      "address": "048F",
+      "name": "PartThrottleMapScale",
+      "header": [
+        3,
+        128
+      ],
+      "expectedHeader": [
+        3,
+        128
+      ],
+      "size": 8,
+      "shape": 8,
+      "sign": false,
+      "headerMatch": true,
+      "lengthMatch": true,
+      "rawMin": 0,
+      "rawMax": 255
+    },
+    {
+      "address": "06F1",
+      "name": "BaroFuel",
+      "header": [
+        3,
+        128
+      ],
+      "expectedHeader": [
+        3,
+        128
+      ],
+      "size": 8,
+      "shape": 8,
+      "sign": false,
+      "headerMatch": true,
+      "lengthMatch": true,
+      "rawMin": 0,
+      "rawMax": 227
+    },
+    {
+      "address": "0715",
+      "name": "WotFuel",
+      "header": [
+        9,
+        17,
+        255
+      ],
+      "expectedHeader": [
+        9,
+        17,
+        255
+      ],
+      "size": 173,
+      "shape": 173,
+      "sign": true,
+      "headerMatch": true,
+      "lengthMatch": true,
+      "rawMin": 9,
+      "rawMax": 255
+    },
+    {
+      "address": "07C2",
+      "name": "PartThrottleFuel",
+      "header": [
+        17,
+        17,
+        255
+      ],
+      "expectedHeader": [
+        17,
+        17,
+        255
+      ],
+      "size": 309,
+      "shape": 309,
+      "sign": true,
+      "headerMatch": true,
+      "lengthMatch": true,
+      "rawMin": 1,
+      "rawMax": 255
+    },
+    {
+      "address": "42B6",
+      "name": "PurgeFuelRpm",
+      "header": [
+        4,
+        128
+      ],
+      "expectedHeader": [
+        4,
+        128
+      ],
+      "size": 10,
+      "shape": 10,
+      "sign": false,
+      "headerMatch": true,
+      "lengthMatch": true,
+      "rawMin": 0,
+      "rawMax": 255
+    },
+    {
+      "address": "42C0",
+      "name": "PurgeFuelMapScale",
+      "header": [
+        2,
+        128
+      ],
+      "expectedHeader": [
+        2,
+        128
+      ],
+      "size": 6,
+      "shape": 6,
+      "sign": false,
+      "headerMatch": true,
+      "lengthMatch": true,
+      "rawMin": 0,
+      "rawMax": 255
+    },
+    {
+      "address": "1A33",
+      "name": "BaroSparkRpmWeight",
+      "header": [
+        2,
+        64
+      ],
+      "expectedHeader": [
+        2,
+        64
+      ],
+      "size": 6,
+      "shape": 6,
+      "sign": false,
+      "headerMatch": true,
+      "lengthMatch": true,
+      "rawMin": 0,
+      "rawMax": 64
+    },
+    {
+      "address": "1E86",
+      "name": "IdleStepOpenFactor",
+      "header": [
+        4,
+        64
+      ],
+      "expectedHeader": [
+        4,
+        64
+      ],
+      "size": 10,
+      "shape": 10,
+      "sign": false,
+      "headerMatch": true,
+      "lengthMatch": true,
+      "rawMin": 0,
+      "rawMax": 154
+    },
+    {
+      "address": "06A6",
+      "name": "TipInThrottleIndex",
+      "header": [
+        9,
+        16
+      ],
+      "expectedHeader": [
+        9,
+        16
+      ],
+      "size": 20,
+      "shape": 20,
+      "sign": false,
+      "headerMatch": true,
+      "lengthMatch": true,
+      "rawMin": 0,
+      "rawMax": 112
+    },
+    {
+      "address": "06BA",
+      "name": "TipInRateIndex",
+      "header": [
+        9,
+        16
+      ],
+      "expectedHeader": [
+        9,
+        16
+      ],
+      "size": 20,
+      "shape": 20,
+      "sign": false,
+      "headerMatch": true,
+      "lengthMatch": true,
+      "rawMin": 1,
+      "rawMax": 30
+    },
+    {
+      "address": "1E7C",
+      "name": "IdleStepOpenScale",
+      "header": [
+        3,
+        16
+      ],
+      "expectedHeader": [
+        3,
+        16
+      ],
+      "size": 8,
+      "shape": 8,
+      "sign": false,
+      "headerMatch": true,
+      "lengthMatch": true,
+      "rawMin": 0,
+      "rawMax": 123
+    },
+    {
+      "address": "1E90",
+      "name": "IdleStepCloseScale",
+      "header": [
+        3,
+        16
+      ],
+      "expectedHeader": [
+        3,
+        16
+      ],
+      "size": 8,
+      "shape": 8,
+      "sign": false,
+      "headerMatch": true,
+      "lengthMatch": true,
+      "rawMin": 0,
+      "rawMax": 255
+    },
+    {
+      "address": "10EE",
+      "name": "ReturnlessFuelScale",
+      "header": [
+        4,
+        64
+      ],
+      "expectedHeader": [
+        4,
+        64
+      ],
+      "size": 10,
+      "shape": 10,
+      "sign": false,
+      "headerMatch": true,
+      "lengthMatch": true,
+      "rawMin": 0,
+      "rawMax": 255
+    },
+    {
+      "address": "0533",
+      "name": "CrankVacuumFactor",
+      "header": [
+        4,
+        64
+      ],
+      "expectedHeader": [
+        4,
+        64
+      ],
+      "size": 10,
+      "shape": 10,
+      "sign": false,
+      "headerMatch": true,
+      "lengthMatch": true,
+      "rawMin": 0,
+      "rawMax": 255
+    },
+    {
+      "address": "3D41",
+      "name": "FuelSenderVoltageCorrectionFilteredPath",
+      "header": [
+        4,
+        32
+      ],
+      "expectedHeader": [
+        4,
+        32
+      ],
+      "size": 10,
+      "shape": 10,
+      "sign": true,
+      "headerMatch": true,
+      "lengthMatch": true,
+      "rawMin": 0,
+      "rawMax": 249
+    },
+    {
+      "address": "3D4D",
+      "name": "FuelSenderVoltageCorrectionPrimaryPath",
+      "header": [
+        4,
+        32
+      ],
+      "expectedHeader": [
+        4,
+        32
+      ],
+      "size": 10,
+      "shape": 10,
+      "sign": true,
+      "headerMatch": true,
+      "lengthMatch": true,
+      "rawMin": 0,
+      "rawMax": 249
+    },
+    {
+      "address": "19A1",
+      "name": "AfterStartSparkMin",
+      "header": [
+        1,
+        32
+      ],
+      "expectedHeader": [
+        1,
+        32
+      ],
+      "size": 4,
+      "shape": 4,
+      "sign": true,
+      "headerMatch": true,
+      "lengthMatch": true,
+      "rawMin": 1,
+      "rawMax": 255
+    },
+    {
+      "address": "19E5",
+      "name": "DecelSpark",
+      "header": [
+        1,
+        32
+      ],
+      "expectedHeader": [
+        1,
+        32
+      ],
+      "size": 4,
+      "shape": 4,
+      "sign": true,
+      "headerMatch": true,
+      "lengthMatch": true,
+      "rawMin": 0,
+      "rawMax": 255
+    },
+    {
+      "address": "1AE5",
+      "name": "AirTempSparkMap",
+      "header": [
+        2,
+        32
+      ],
+      "expectedHeader": [
+        2,
+        32
+      ],
+      "size": 6,
+      "shape": 6,
+      "sign": true,
+      "headerMatch": true,
+      "lengthMatch": true,
+      "rawMin": 2,
+      "rawMax": 240
+    },
+    {
+      "address": "1C41",
+      "name": "AcSparkRateUp",
+      "header": [
+        1,
+        32
+      ],
+      "expectedHeader": [
+        1,
+        32
+      ],
+      "size": 4,
+      "shape": 4,
+      "sign": true,
+      "headerMatch": true,
+      "lengthMatch": true,
+      "rawMin": 0,
+      "rawMax": 255
+    },
+    {
+      "address": "1C49",
+      "name": "AcSparkRateDown",
+      "header": [
+        3,
+        32
+      ],
+      "expectedHeader": [
+        3,
+        32
+      ],
+      "size": 8,
+      "shape": 8,
+      "sign": true,
+      "headerMatch": true,
+      "lengthMatch": true,
+      "rawMin": 0,
+      "rawMax": 236
+    },
+    {
+      "address": "1C51",
+      "name": "AcSparkRateDownAcOn",
+      "header": [
+        3,
+        32
+      ],
+      "expectedHeader": [
+        3,
+        32
+      ],
+      "size": 8,
+      "shape": 8,
+      "sign": true,
+      "headerMatch": true,
+      "lengthMatch": true,
+      "rawMin": 0,
+      "rawMax": 240
+    },
+    {
+      "address": "1C59",
+      "name": "AcSparkMapLimit",
+      "header": [
+        2,
+        32
+      ],
+      "expectedHeader": [
+        2,
+        32
+      ],
+      "size": 6,
+      "shape": 6,
+      "sign": true,
+      "headerMatch": true,
+      "lengthMatch": true,
+      "rawMin": 2,
+      "rawMax": 251
+    },
+    {
+      "address": "1D96",
+      "name": "IdleStepClose",
+      "header": [
+        3,
+        32
+      ],
+      "expectedHeader": [
+        3,
+        32
+      ],
+      "size": 8,
+      "shape": 8,
+      "sign": true,
+      "headerMatch": true,
+      "lengthMatch": true,
+      "rawMin": 0,
+      "rawMax": 254
+    },
+    {
+      "address": "1D9E",
+      "name": "IdleStepOpen",
+      "header": [
+        3,
+        32
+      ],
+      "expectedHeader": [
+        3,
+        32
+      ],
+      "size": 8,
+      "shape": 8,
+      "sign": true,
+      "headerMatch": true,
+      "lengthMatch": true,
+      "rawMin": 0,
+      "rawMax": 127
+    },
+    {
+      "address": "1FAD",
+      "name": "IacAcKickMapLatched",
+      "header": [
+        1,
+        32
+      ],
+      "expectedHeader": [
+        1,
+        32
+      ],
+      "size": 4,
+      "shape": 4,
+      "sign": true,
+      "headerMatch": true,
+      "lengthMatch": true,
+      "rawMin": 1,
+      "rawMax": 255
+    },
+    {
+      "address": "212A",
+      "name": "IacMapHighStepClosed",
+      "header": [
+        2,
+        32
+      ],
+      "expectedHeader": [
+        2,
+        32
+      ],
+      "size": 6,
+      "shape": 6,
+      "sign": true,
+      "headerMatch": true,
+      "lengthMatch": true,
+      "rawMin": 0,
+      "rawMax": 248
+    },
+    {
+      "address": "1D64",
+      "name": "IdleRateStepPositiveDrive",
+      "header": [
+        3,
+        32
+      ],
+      "expectedHeader": [
+        3,
+        32
+      ],
+      "size": 8,
+      "shape": 8,
+      "sign": true,
+      "headerMatch": true,
+      "lengthMatch": true,
+      "rawMin": 0,
+      "rawMax": 126
+    },
+    {
+      "address": "1D70",
+      "name": "IdleRateStepNegativeDrive",
+      "header": [
+        5,
+        32
+      ],
+      "expectedHeader": [
+        5,
+        32
+      ],
+      "size": 12,
+      "shape": 12,
+      "sign": true,
+      "headerMatch": true,
+      "lengthMatch": true,
+      "rawMin": 0,
+      "rawMax": 252
+    },
+    {
+      "address": "1D7C",
+      "name": "IdleRateStepPositiveDefault",
+      "header": [
+        4,
+        32
+      ],
+      "expectedHeader": [
+        4,
+        32
+      ],
+      "size": 10,
+      "shape": 10,
+      "sign": true,
+      "headerMatch": true,
+      "lengthMatch": true,
+      "rawMin": 0,
+      "rawMax": 123
+    },
+    {
+      "address": "1D88",
+      "name": "IdleRateStepNegativeDefault",
+      "header": [
+        4,
+        32
+      ],
+      "expectedHeader": [
+        4,
+        32
+      ],
+      "size": 10,
+      "shape": 10,
+      "sign": true,
+      "headerMatch": true,
+      "lengthMatch": true,
+      "rawMin": 0,
+      "rawMax": 252
+    },
+    {
+      "address": "1A88",
+      "name": "SparkLowSpeedCoolantDefault",
+      "header": [
+        2,
+        32
+      ],
+      "expectedHeader": [
+        2,
+        32
+      ],
+      "size": 6,
+      "shape": 6,
+      "sign": true,
+      "headerMatch": true,
+      "lengthMatch": true,
+      "rawMin": 2,
+      "rawMax": 246
+    },
+    {
+      "address": "1A92",
+      "name": "SparkLowSpeedCoolantDrive",
+      "header": [
+        2,
+        32
+      ],
+      "expectedHeader": [
+        2,
+        32
+      ],
+      "size": 6,
+      "shape": 6,
+      "sign": true,
+      "headerMatch": true,
+      "lengthMatch": true,
+      "rawMin": 0,
+      "rawMax": 177
+    },
+    {
+      "address": "403E",
+      "name": "BatteryTempDefaultCurve",
+      "header": [
+        10,
+        128
+      ],
+      "expectedHeader": [
+        10,
+        128
+      ],
+      "size": 22,
+      "shape": 22,
+      "sign": false,
+      "headerMatch": true,
+      "lengthMatch": true,
+      "rawMin": 0,
+      "rawMax": 255
+    }
+  ],
+  "scalars": [
+    {
+      "address": "1195",
+      "name": "IdleFlareCoolantMin",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        255
+      ],
+      "tableOverlap": []
+    },
+    {
+      "address": "1389",
+      "name": "PurgeCoolantMin",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        144
+      ],
+      "tableOverlap": []
+    },
+    {
+      "address": "1463",
+      "name": "FuelEventCoolantMin",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        194
+      ],
+      "tableOverlap": []
+    },
+    {
+      "address": "1484",
+      "name": "HotEngineCoolantMin",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        255
+      ],
+      "tableOverlap": []
+    },
+    {
+      "address": "1485",
+      "name": "HotEngineRpmMin",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        255
+      ],
+      "tableOverlap": []
+    },
+    {
+      "address": "2068",
+      "name": "IacRollCoolantMin",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        166
+      ],
+      "tableOverlap": []
+    },
+    {
+      "address": "2303",
+      "name": "SpeedCtlRpmJumpMinRpm",
+      "size": 2,
+      "unit": "rpmw",
+      "rawBytes": [
+        38,
+        0
+      ],
+      "tableOverlap": []
+    },
+    {
+      "address": "2491",
+      "name": "ExpectedMapRpmMin",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        47
+      ],
+      "tableOverlap": []
+    },
+    {
+      "address": "2531",
+      "name": "O2MonCoolantMin",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        177
+      ],
+      "tableOverlap": []
+    },
+    {
+      "address": "10F8",
+      "name": "RevLimit",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        189
+      ],
+      "tableOverlap": []
+    },
+    {
+      "address": "10F9",
+      "name": "RevLimitActive",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        210
+      ],
+      "tableOverlap": []
+    },
+    {
+      "address": "10FA",
+      "name": "RevLimitAlt",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        172
+      ],
+      "tableOverlap": []
+    },
+    {
+      "address": "10FB",
+      "name": "RevLimitActiveAlt",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        188
+      ],
+      "tableOverlap": []
+    },
+    {
+      "address": "0365",
+      "name": "MtvCoolantMin",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        110
+      ],
+      "tableOverlap": []
+    },
+    {
+      "address": "03D0",
+      "name": "IacHotCoolantMin",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        241
+      ],
+      "tableOverlap": []
+    },
+    {
+      "address": "03D3",
+      "name": "FanIdleRpmMax",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        109
+      ],
+      "tableOverlap": []
+    },
+    {
+      "address": "0411",
+      "name": "AcLaunchCutRpmMax",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        94
+      ],
+      "tableOverlap": []
+    },
+    {
+      "address": "0541",
+      "name": "HotRestartCoolantMin",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        88
+      ],
+      "tableOverlap": []
+    },
+    {
+      "address": "0597",
+      "name": "FuelEventCoolantMax",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        132
+      ],
+      "tableOverlap": []
+    },
+    {
+      "address": "0E58",
+      "name": "DecelRampRpmMin",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        119
+      ],
+      "tableOverlap": []
+    },
+    {
+      "address": "0F44",
+      "name": "WotEnrichCoolantMin",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        255
+      ],
+      "tableOverlap": []
+    },
+    {
+      "address": "0F45",
+      "name": "WotEnrichRpmMin",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        255
+      ],
+      "tableOverlap": []
+    },
+    {
+      "address": "065A",
+      "name": "IdleFuelRpmMax",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        255
+      ],
+      "tableOverlap": []
+    },
+    {
+      "address": "06EE",
+      "name": "TipInRpmMax",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        85
+      ],
+      "tableOverlap": []
+    },
+    {
+      "address": "0F6D",
+      "name": "DecelLeanRpmMin",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        25
+      ],
+      "tableOverlap": []
+    },
+    {
+      "address": "0F5B",
+      "name": "KnockFuelCoolantMin",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        255
+      ],
+      "tableOverlap": []
+    },
+    {
+      "address": "11AD",
+      "name": "O2DelayCoolantMax",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        205
+      ],
+      "tableOverlap": []
+    },
+    {
+      "address": "19AC",
+      "name": "TipInAirTempMin",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        160
+      ],
+      "tableOverlap": []
+    },
+    {
+      "address": "19AD",
+      "name": "TipInCoolantMin",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        210
+      ],
+      "tableOverlap": []
+    },
+    {
+      "address": "19C9",
+      "name": "TipInAirTempMinKnock",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        160
+      ],
+      "tableOverlap": []
+    },
+    {
+      "address": "19CA",
+      "name": "TipInCoolantMinKnock",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        210
+      ],
+      "tableOverlap": []
+    },
+    {
+      "address": "1BC1",
+      "name": "SurgeCoolantMin",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        194
+      ],
+      "tableOverlap": []
+    },
+    {
+      "address": "1C61",
+      "name": "KnockLearnCoolantMin",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        166
+      ],
+      "tableOverlap": []
+    },
+    {
+      "address": "1C74",
+      "name": "KnockLearnAirTempMax",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        199
+      ],
+      "tableOverlap": []
+    },
+    {
+      "address": "1CD8",
+      "name": "KnockCoolantMin",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        166
+      ],
+      "tableOverlap": []
+    },
+    {
+      "address": "1CAF",
+      "name": "KnockRetardMaxRpmMin",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        32
+      ],
+      "tableOverlap": []
+    },
+    {
+      "address": "1ADA",
+      "name": "SparkHookCoolantMin",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        88
+      ],
+      "tableOverlap": []
+    },
+    {
+      "address": "1F42",
+      "name": "IacGearCoolantMax",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        105
+      ],
+      "tableOverlap": []
+    },
+    {
+      "address": "1F43",
+      "name": "ShiftIdleCoolantMin",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        255
+      ],
+      "tableOverlap": []
+    },
+    {
+      "address": "216B",
+      "name": "IdleStableCoolantMin",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        205
+      ],
+      "tableOverlap": []
+    },
+    {
+      "address": "26D4",
+      "name": "MisfireIdleCoolantMax",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        208
+      ],
+      "tableOverlap": []
+    },
+    {
+      "address": "248E",
+      "name": "VacLeakRpmMin",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        62
+      ],
+      "tableOverlap": []
+    },
+    {
+      "address": "248F",
+      "name": "VacLeakRecoverRpmMax",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        31
+      ],
+      "tableOverlap": []
+    },
+    {
+      "address": "244A",
+      "name": "MonSteadyCoolantMin",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        205
+      ],
+      "tableOverlap": []
+    },
+    {
+      "address": "244F",
+      "name": "MonSteadyRpmMin",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        18
+      ],
+      "tableOverlap": []
+    },
+    {
+      "address": "3DBB",
+      "name": "ChargeMonRpmMin",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        36
+      ],
+      "tableOverlap": []
+    },
+    {
+      "address": "11E6",
+      "name": "ThermostatCoolant",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        130
+      ],
+      "tableOverlap": []
+    },
+    {
+      "address": "0658",
+      "name": "HotStartCoolantMin",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        255
+      ],
+      "tableOverlap": []
+    },
+    {
+      "address": "0659",
+      "name": "HotStartAirMin",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        255
+      ],
+      "tableOverlap": []
+    }
+  ],
+  "flags": [
+    {
+      "address": "031D",
+      "mask": "01",
+      "raw": 1,
+      "set": true
+    },
+    {
+      "address": "031E",
+      "mask": "10",
+      "raw": 162,
+      "set": false
+    },
+    {
+      "address": "031E",
+      "mask": "20",
+      "raw": 162,
+      "set": true
+    },
+    {
+      "address": "031E",
+      "mask": "40",
+      "raw": 162,
+      "set": false
+    },
+    {
+      "address": "031E",
+      "mask": "80",
+      "raw": 162,
+      "set": true
+    },
+    {
+      "address": "0321",
+      "mask": "20",
+      "raw": 40,
+      "set": true
+    },
+    {
+      "address": "0323",
+      "mask": "04",
+      "raw": 13,
+      "set": true
+    },
+    {
+      "address": "0323",
+      "mask": "08",
+      "raw": 13,
+      "set": true
+    },
+    {
+      "address": "0323",
+      "mask": "80",
+      "raw": 13,
+      "set": false
+    },
+    {
+      "address": "0324",
+      "mask": "01",
+      "raw": 100,
+      "set": false
+    },
+    {
+      "address": "0324",
+      "mask": "20",
+      "raw": 100,
+      "set": true
+    },
+    {
+      "address": "0324",
+      "mask": "40",
+      "raw": 100,
+      "set": true
+    },
+    {
+      "address": "0325",
+      "mask": "01",
+      "raw": 3,
+      "set": true
+    },
+    {
+      "address": "0325",
+      "mask": "02",
+      "raw": 3,
+      "set": true
+    },
+    {
+      "address": "0325",
+      "mask": "20",
+      "raw": 3,
+      "set": false
+    },
+    {
+      "address": "0326",
+      "mask": "01",
+      "raw": 49,
+      "set": true
+    },
+    {
+      "address": "0326",
+      "mask": "10",
+      "raw": 49,
+      "set": true
+    },
+    {
+      "address": "0326",
+      "mask": "20",
+      "raw": 49,
+      "set": true
+    },
+    {
+      "address": "0326",
+      "mask": "80",
+      "raw": 49,
+      "set": false
+    },
+    {
+      "address": "0329",
+      "mask": "01",
+      "raw": 151,
+      "set": true
+    },
+    {
+      "address": "0329",
+      "mask": "02",
+      "raw": 151,
+      "set": true
+    },
+    {
+      "address": "0329",
+      "mask": "08",
+      "raw": 151,
+      "set": false
+    },
+    {
+      "address": "0329",
+      "mask": "10",
+      "raw": 151,
+      "set": true
+    },
+    {
+      "address": "0329",
+      "mask": "20",
+      "raw": 151,
+      "set": false
+    },
+    {
+      "address": "032A",
+      "mask": "80",
+      "raw": 0,
+      "set": false
+    },
+    {
+      "address": "032B",
+      "mask": "40",
+      "raw": 255,
+      "set": true
+    },
+    {
+      "address": "032C",
+      "mask": "02",
+      "raw": 2,
+      "set": true
+    }
+  ]
+}
