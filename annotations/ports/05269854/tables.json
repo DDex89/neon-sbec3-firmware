@@ -1,5 +1,5 @@
 {
- "_comment": "Exact-ROM fuel/spark lookup shapes and operands; BARO tables and rev limiter scalars verified against stock CPU16 execution. Reviewed option scalars added by OPTIONS-XDF-10. CAL-SEMANTICS-13 adds four source-reviewed relocated curves; raw pressure retained pending unit qualification; published XDF not regenerated. CAL-SELECTORS-14 adds eight source-reviewed special-format tables, keeping raw sentinel and pressure inputs. CAL-UNITS-15 adds diagnostic-qualified thermistor units and conservative signed consumer metadata; pressure and battery voltage physical calibration remain separate.",
+ "_comment": "Exact-ROM fuel/spark lookup shapes and operands; BARO tables and rev limiter scalars verified against stock CPU16 execution. Reviewed option scalars added by OPTIONS-XDF-10. CAL-SEMANTICS-13 adds four source-reviewed relocated curves; raw pressure retained pending unit qualification; published XDF not regenerated. CAL-SELECTORS-14 adds eight source-reviewed special-format tables, keeping raw sentinel and pressure inputs. CAL-UNITS-15 adds diagnostic-qualified thermistor units and conservative signed consumer metadata; pressure and battery voltage physical calibration remain separate. Two additional SparkSpeedFlags coolant correction curves included.",
  "tables": {
   "1497": {
    "name": "WotSpark",
@@ -298,6 +298,20 @@
    "x": "raw",
    "y": "raw",
    "desc": "CAL-UNITS-15: biased $068D high-half default selection; signed result at $0696."
+  },
+  "1A88": {
+   "name": "SparkLowSpeedCoolantDefault",
+   "category": "Spark",
+   "x": "tempc",
+   "y": "spark",
+   "desc": "CAL-UNITS-15: SparkSpeedFlags admission at $0602 mask $60; coolant $0333, default/manual branch, signed output returned to CalcSpark."
+  },
+  "1A92": {
+   "name": "SparkLowSpeedCoolantDrive",
+   "category": "Spark",
+   "x": "tempc",
+   "y": "spark",
+   "desc": "CAL-UNITS-15: SparkSpeedFlags alternative automatic-in-gear selection via Options0325.5 and DriveFlags.5; signed coolant-based output returned to CalcSpark."
   }
  },
  "scalars": {
