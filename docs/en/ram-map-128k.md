@@ -332,3 +332,8 @@ interrupts and exceptions, and hardware timing. Code supplied in RAM
 at run time falls outside the stock ROM inventory. The 14 candidate
 bytes have no direct Z or EEPROM restore hit in these four images.
 They remain unallocated.
+
+
+## Additional Family A ROM 05269854
+
+The four-ROM inventory above does not include 854. Its [independent port RAM annotations](../../annotations/ports/05269854/ram.json) contain 15 entries, including EEPROM state $F8486–$F848B. See [854 catalogue](../catalogue/05269854.md) for evidence and outstanding RAM ownership; the existing four-ROM coverage count must not be extended by assumption.
