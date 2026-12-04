@@ -13,10 +13,10 @@ logic and the units of its values descend from it.
 
 ## Status
 
-Stage 6 of 6: TunerPro definitions (first version, not yet tried in TunerPro). All eleven images rebuild byte for byte; the reference image
+Stage 6 of 6: TunerPro definitions (first version, not yet tried in TunerPro). The ROM inventory now lists twelve images, including the independently rebuilt 05269854; the reference image
 is **05293190AC** (1999 Eclipse, manual), chosen because outside reference addresses exist for it.
 Its annotations are carried over automatically to the other six families, and one image per family
-has its source in the repository.
+has its source in the repository; 05269854 and the recovered 05293148AA also have independent source.
 
 | Stage | Content | |
 |---|---|---|
@@ -31,6 +31,10 @@ What is still open, and the checks run on the annotations: [docs/en/open-questio
 The base fuel pulse routine and what a replacement must keep, with an instruction-level simulator: [docs/en/fuel-pulse.md](docs/en/fuel-pulse.md).
 Byte-level RAM map for the four SBEC3 A/B ROMs and remaining ownership checks. [RAM map](docs/en/ram-map-128k.md)
 Historical ROM space and RAM reference survey. [Revision notes](docs/en/revision.md)
+
+## 05269854 (1996 Neon SOHC ATX)
+
+[Stock research catalogue](docs/catalogue/05269854.md) — byte-identical source, exact-ROM option branch checks, differential EEPROM analysis, calibration and RAM annotation progress, and remaining qualification. See [option branches](docs/en/05269854-option-xrefs.md), [additional readers](docs/en/05269854-option-readers.md), [descriptors and CCD](docs/en/05269854-option-descriptors.md). The 854 XDF remains limited; do not treat the DOHC definition as interchangeable. The shared register tracks remaining work.
 
 ## Layout
 
