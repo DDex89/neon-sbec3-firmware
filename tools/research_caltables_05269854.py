@@ -135,6 +135,8 @@ def reviewed_pointers(data):
     tables = {}
     for row in m["tables"]:
         a = int(row["address"], 16)
+        if not 0 <= a < 0xFFFF or a in tables:
+            raise ValueError("manifest table address/duplicate")
         b = bytes(row["bytes"])
         if (row["kind"] != "2D" or not 1 <= data[a] <= 64
                 or data[a + 1] not in (0x20, 0x80)
@@ -145,6 +147,8 @@ def reviewed_pointers(data):
     calls = {}
     for row in m["calls"]:
         a = int(row["call"], 16)
+        if not 0 <= a <= len(data) - 4 or a & 1:
+            raise ValueError("manifest call address")
         if bytes(row["opcode"]) != bytes.fromhex("FA00E400") or data[a:a + 4] != bytes(row["opcode"]):
             raise ValueError("manifest call mismatch at %05X" % a)
         ts = {int(t, 16) for t in row["targets"]}
@@ -240,9 +244,18 @@ def find(data, an=None):
     for tab, t in tables.items():
         for c in t["calls"]:
             by_call[c].add(tab)
-    for t in tables.values():
+    # Lexical source_of() does not prove every register-producing path. Only the four
+    # independently reviewed stock main-map row scales are admitted for inverse labels.
+    reviewed_scales = {0x0715: 0x0483, 0x07C2: 0x048F,
+                       0x1497: 0x0483, 0x1544: 0x048F}
+    for a, t in tables.items():
         rows, ambiguous = resolve_rows(t.pop("row_calls"), by_call)
-        t["row_from"] = rows
+        t["row_candidates"] = rows
+        t["row_from"] = collections.Counter()
+        if a in reviewed_scales and reviewed_scales[a] in tables and t["kind"] in ("3D", "3Dn"):
+            t["row_from"][reviewed_scales[a]] = 1
+        elif t["kind"] in ("3D", "3Dn"):
+            ambiguous["policy"] = "position-only; complete row provenance not reviewed"
         if ambiguous:
             t["row_ambiguous"] = ambiguous
     return an, tables, unresolved
@@ -279,6 +292,7 @@ def main():
     if "--json" in sys.argv:
         out = {"%04X" % a: {"kind": t["kind"], "size": t["size"],
                             "row_from": ["%04X" % r for r in t["row_from"]],
+                            "row_candidates": ["%04X" % r for r in t.get("row_candidates", {})],
                             "row_ambiguous": t.get("row_ambiguous", {}),
                             "calls": ["%05X" % c for c in t["calls"]],
                             "inputs": [list(k) for k in t["inputs"]],
@@ -287,19 +301,31 @@ def main():
 
 
 if __name__ == "__main__":
-    if len(sys.argv) == 4 and sys.argv[2] == "--xdf":
+    if len(sys.argv) == 4 and sys.argv[2] in ("--xdf", "--check"):
+        mode = sys.argv[2]
         rom, output = sys.argv[1], os.path.realpath(sys.argv[3])
         root = os.path.realpath(os.path.join(ROOT, "out", "research"))
         if os.path.basename(rom) != "05269854.bin":
             raise ValueError("name ROM 05269854.bin for correct annotation selection")
-        if os.path.commonpath([root, output]) != root or os.path.exists(output):
-            raise ValueError("new research output under out/research only")
+        if os.path.commonpath([root, output]) != root or output == root:
+            raise ValueError("research XDF under out/research only")
+        if mode == "--xdf" and os.path.exists(output):
+            raise ValueError("refusing overwrite")
+        if mode == "--check" and not os.path.isfile(output):
+            raise ValueError("research XDF not found")
         with open(rom, "rb") as f:
             reviewed_pointers(f.read())
-        os.makedirs(os.path.dirname(output), exist_ok=True)
         sys.modules["caltables"] = sys.modules[__name__]
-        import xdf
         sys.argv = [sys.argv[0], rom, output]
-        xdf.main()
+        if mode == "--xdf":
+            os.makedirs(os.path.dirname(output), exist_ok=True)
+            import xdf
+            # No physical units inferred from RAM symbol names in this scratch XDF.
+            # Explicitly reviewed annotations still apply.
+            xdf.INPUT_UNITS.clear()
+            xdf.main()
+        else:
+            import xdfcheck
+            xdfcheck.main()
     else:
         main()
