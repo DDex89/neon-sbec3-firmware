@@ -163,7 +163,7 @@ unless noted:
   32 s at 1500 rpm (`AsdOffRefCountRunning`, 0.5 s, once the engine has turned about 12 s), and
   2.12 s after a crank at 0 °C and 10.5 V (`AsdOffRefCountColdLowVolts`, 2.16 s). Cranking with no
   cam signal never gives a sync, and the relays stay off: these ROMs have no crank-only path that
-  switches them on.
+  switches them on. The [P05269854-specific ASD audit](../catalogue/05269854.md#asd-commands-and-key-off-after-crank-loss) separates the checksum-mismatch reset path from the warm-rekey prime and observes the native command words.
 - At 250 rpm the IC1 filter is off (high byte of `RefPeriod` non-zero): a 10 µs crank pulse or a
   20 µs notch is taken as a reference, one drop and a resync 269° later. The 10 µs pulse at the
   cam edge also gives one reference with the wrong cylinder index before the drop.
