@@ -452,3 +452,8 @@ applies only to the reference image.
   routine touches.
 - The seven lookups whose table address comes from a pointer, not from `LDX #` (for example at
   $146E4 and $1974A), are not followed yet.
+
+
+## Separate Family A SOHC calibration 05269854
+
+See [854 catalogue](../catalogue/05269854.md), [option branch inventory](05269854-option-xrefs.md), [additional option readers](05269854-option-readers.md), [descriptor masks](05269854-option-descriptors.md) and [ADC/CCD input trace](05269854-adc-ccd.md). The reference-image addresses and units above are not automatically applicable to 854.
