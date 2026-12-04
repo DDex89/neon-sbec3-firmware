@@ -223,3 +223,7 @@ About 750 bit positions in about 190 bytes are touched by bit instructions witho
 tested bit by bit (`MainLoopCounter`, `Scratch*`, `EepromAddr`, `IoDriver6x`), so they need no
 per-bit text; the rest are flag bytes whose bits are still described only by the code around them.
 The unused calibration block at $017E4 (143 bytes, mostly $06) has no reader in any image.
+
+## HighRpmTimer follow-up (2026-12-04)
+
+See [source ownership and gate review](high-rpm-timer-gates.md) (05269833AH and 04887050). Separate numeric RMW overwrites from pending-bit losses; accepted IRQ and valid VSS trajectories, direct versus indexed RAM access and exact-ROM limiter impact remain open. No patch or machine replay in this source-only review.
