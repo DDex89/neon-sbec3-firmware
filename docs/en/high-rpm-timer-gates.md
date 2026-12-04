@@ -51,3 +51,36 @@ The existing [ISR inventory](isr_races.md) gives nominal GPT/PIT IPL3, foregroun
 CrankFlags2.1 is a historical latch, not a live RPM predicate after bit 6 sets; existing A/B tests report 82/C0/C0 for below/at/below threshold. Bit 7 is not cleared on each PIT check. AH AsdRelayCheck tests bit 1 specifically on the engine-not-turning branch (clarifies earlier wording); SCI/PIT and QSPI gates retain their prior qualified descriptions. No new emulator/hardware/CI execution.
 
 Next: establish initial/retained VssFlags state, other computed writes to VssPulseIndex/CrankFlags2, exact CCD predecessor and odd PIT mask chain, then use existing emulator for accepted interrupt boundary and complete VSS trajectories. Do not patch timer arithmetic merely on a forced-state counterexample.
+
+## Follow-up: reset seed, abstract VSS invariant and stock IRQ gates (2026-12-04)
+
+Research ID SBEC3-stock/HIGH-RPM-TIMER-03. Source revision [2c3e13d67a8b4ad9087fe00f0a57acc67f1081ea](https://github.com/DDex89/neon-sbec3-firmware/tree/2c3e13d67a8b4ad9087fe00f0a57acc67f1081ea). Extends -02 and uses existing A/B latch evidence; no duplicated machine tests.
+
+### Reset and initial flags
+
+[Reset](https://github.com/DDex89/neon-sbec3-firmware/blob/2c3e13d67a8b4ad9087fe00f0a57acc67f1081ea/src/05269833AH/bank0.asm#L15533-L15600) starts the warm clear at X=$82EE, cold clear at $8050 (after EEPROM/default initialization); TZX sets XK=F. Both clear words through $F8FFE/$F8FFF. Thus $F8AA7–AA8, $F8ACE–ACF, $F8ACC, $F8AB2–AB3 and $F8C32 are in volatile cleared RAM, not the retained checksum domain ([NvChecksum](https://github.com/DDex89/neon-sbec3-firmware/blob/2c3e13d67a8b4ad9087fe00f0a57acc67f1081ea/src/05269833AH/bank0.asm#L14089-L14109), bytes $F800A–F82ED). The [common seed](https://github.com/DDex89/neon-sbec3-firmware/blob/2c3e13d67a8b4ad9087fe00f0a57acc67f1081ea/src/05269833AH/bank0.asm#L15800-L15826) sets VssFlags bit 4, index/bus word FFFF. These are the values at the reviewed initialization points, not guaranteed at MainLoop entry after IRQs enabled. Reset starts IPL7 and explicitly drops the mask after clearing timer flags (bank0 around 15999–16030); no claim that peripherals cannot latch pending input during reset.
+
+First accepted IC3 pulse with low two VssFlags bits clear sets bit 0 and clears index, bypassing its timer-reset path. The direct symbolic/word-lane scan of all four banks found no additional ordinary direct writers of VssFlags $0C32; IC3 bit/byte updates preserve low bits once established (AND #1F, AND #EF, ADD #20); foreground VssStore clears them, SriMileageStore clears bit 2 only. Reset and first-pulse seeds close the earlier retained-RAM concern for this stock clear path; other computed writers, unusual reset/trap paths and boot helper clobbers remain open.
+
+### Abstract state reachability check
+
+An exhaustive finite-state traversal of a deliberately over-approximated source-level model (not CPU16 execution) starts at (index=255, low VssFlags=0, phase=0). State=(n,f,p), p=0 before foreground increment, 1 before compare, 2 before low-flags check, 3 before VssStore. Each transition:
+- Accepted IC3 at any phase: if f=0, next (0,1,p) without sampling; otherwise sample min(255,n+d) for d in {0,1}, then (0,3,p).
+- p=0: nondeterministic zero or one saturating foreground increment, then p=1.
+- p=1: if floor(n/2)>=30 then p=2 else p=0.
+- p=2: if f!=0 then p=3 else p=0.
+- p=3: atomically clear n and f, return p=0 (IC3 excluded during actual VssStore critical interval).
+
+Breadth-first enumeration: **958 reachable states, 2542 enumerated transitions including repeats, maximum subsequent IC3 sample 61**; witness state (60,1,1), increment 1. No sample >=254, the required $7F after shift. Allows arbitrary accepted IC3 at every modeled foreground phase, including just before VssStore; no timing or frequency assumption, no imposed bound on starvation between steps. Initial FF is handled by the first-pulse branch. This corroborates -02 under the model premises (only reviewed writers, coherent pointers/flags, no nested same-source IC3 or reentrant foreground, atomic abstract substeps). It is not an exhaustive machine-state proof, a physical VSS trajectory or a result for any other ROM. Seeded pending flag or externally corrupted index tests remain useful negative controls, not stock evidence.
+
+### Stock options and IRQ scope
+
+Stock AH Options032E=$40 (CCD), Options0335=$08 (neither tuning valve bit 5 nor bit 7 enabled); see [option bytes](https://github.com/DDex89/neon-sbec3-firmware/blob/2c3e13d67a8b4ad9087fe00f0a57acc67f1081ea/src/05269833AH/bank0.asm#L306-L322). Thus the odd PIT branch has neither MtvTiming nor TuneValve2Control on this calibration. EmptyHook is RTS; SciLogReceive precedes the phase selection and has no explicit IPL instruction in its reviewed body. Isr_PIT raises IPL3; HighRpmTimerPit contains no mask changes. The known ChargeControl/IacSetTarget IPL drop is on a different even phase. Under nominal accepted PIT entry and intact context, IC3 nominal IPL3 cannot preempt the reviewed odd timer helper. This does not rule out PIT preempting foreground or other higher-priority sources. No accepted-machine IRQ replay.
+
+CCD no-frame path [CcdReceive](https://github.com/DDex89/neon-sbec3-firmware/blob/2c3e13d67a8b4ad9087fe00f0a57acc67f1081ea/src/05269833AH/bank3.asm#L67-L80) returns directly at $3052C if both buffer flags clear; BusEepromWrite returns without changing IPL when no request is pending. SwitchBitsCollect and EepromWriteQueue save/restore CCR, QspiOutputStatus has a saved-mask early exit and EepromWriteService has no-request return. Hence quiet stock CCD predecessor preserves incoming IPL0 into HighRpmTimerUpdate; busy/frame-processing predecessors and actual acceptance remain open. Do not mistake previous PCI branch evidence for the actual stock choice.
+
+### Cut semantics delta
+
+AH SparkEventCalc tests FuelModeFlags2.7 at $1E370 and selects spark start-ramp behavior ([bank1 lines 15717–15755](https://github.com/DDex89/neon-sbec3-firmware/blob/2c3e13d67a8b4ad9087fe00f0a57acc67f1081ea/src/05269833AH/bank1.asm#L15717-L15755)); FinishFuelPulse tests the same flag for deceleration scaling ([2185–2225](https://github.com/DDex89/neon-sbec3-firmware/blob/2c3e13d67a8b4ad9087fe00f0a57acc67f1081ea/src/05269833AH/bank1.asm#L2185-L2225)). Neither is evidence of HighRpmTimer directly imposing a spark cut. FuelCutControl uses distinct RPM/speed flags and the already-reviewed fixed CollectBits map. Full event inhibit/physical output audit remains separate.
+
+Next: prioritize remaining AH computed writes that could violate the VSS invariant, actual foreground/ISR mask path and full native execution with legal VSS/CKP sequence. Do not patch merely on a forced timer RMW scenario. No firmware/calibration/CI/hardware changes.
