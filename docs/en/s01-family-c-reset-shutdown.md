@@ -187,3 +187,27 @@ On all six source blobs ObdFaultProcess calls ObdFaultCondition and reaches STY 
 | 05032017AA | 2 / 214d9156b12e4bf49ecfe1a6cd75982e1622c85a | 239 | 7 | 19 |
 
 Bit8=1 candidate sets (all other enumerated candidates have bit8=0): C both 3F67,3D23,3D05,3D19,3D0F,3FAD,3F8F,3D37,3D41,3FA3,3F2B,3F35; AH/AI 43E8,4384,4154,438E,43A2,43F2,45C8,45D2,43AC,43B6,43C0,43CA,43D4; F 475A,4516,452A,4534,450C,4502,47A0,4782,4796,471E,4728; G 4D01,49F5,47C5,49FF,4D47,4D29,4D3D. 68/156 revision-specific candidates carry bit8=1 (not a probability or a new defect count). The same source-level pointer store can therefore set OR clear Scratch8.0 without a ring validity decision; both control classes should be used for conditional C/AH native last-writer traces rather than injecting the scratch byte. AI/F/G entry clear is inherited-state negative control. Later MisfireFaultRecord, aging/freeze-frame helpers, indirect descriptor-driven writes, additional monitor iterations and IRQ can supersede the value. Actual last writer, phase80 admission with natural state and prolonged shutdown remain open; AJ not in this six-source scope. No fresh CPU16 native execution, ASM/FLASH/stock calibration/published XDF/CI/hardware edits. S01 OPEN.
+
+## Post-report OBD tail write domains — S01-RING-LAST-WRITER-19 (2026-12-05)
+
+Reuse RING-OWNERS-12/SCHEDULE-13/ADMISSION-14/HELPERS-15/IRQ-16/TAILS-17/LAST-WRITER-18, plus parallel 854 SRI-VSS-06 and CAL-DISCOVERY-18 and FCC RUNNING-HEATER-31 (separate scopes; no native results transferred). Six OBD bank blobs unchanged from LAST-WRITER-18. Qualify the selected late OBD calls after ObdFaultProcess, not the entire Main or MisfireFaultRecord.
+
+All six variants: reviewed ObdMonitorRecords, ObdFaultAging, ObdReadiness, ObdMonitorBits and ObdRecordClear from named entry through first RTS; direct destinations resolved against each ROM's equates, including both byte lanes of CLRW. The only unresolved explicit computed destination forms in those five spans were ObdFaultAging BCLR $00,Y,#$10 and ObdRecordClear STAA E,Z (three instructions). In the reviewed aging caller, Y = monitor row +2 word plus $8000, TZY-compatible bank from Z; the five possible status offsets are decoded below. ObdRecordClear reads row +$10 pointer and words +2/+4/+6 in the monitor record pointer list. Extracted all five rows in each ROM, 15 distinct record destination bytes per ROM. Table rows, pointer words and destinations read from dc.b operands (comment text excluded, F labelled split table and list both included).
+
+| ROM group | Aging row starts / stride | Status offsets (Z-relative) | ObdRecordClear offsets (Z-relative) | FreezeFrameClear offsets (Z-relative) |
+|---|---|---|---|---|
+| C both | EF00..EF50 / 14 hex | BF,C0,C1,C2,C3 | C9..CB, CD..CF, D1..D3, D5..D7, D9..DB | 0100..010D |
+| AH/AI/F | 00DC..012C / 14 hex | AB,AC,AD,AE,AF | B5..B7, B9..BB, BD..BF, C1..C3, C5..C7 | C8..D5, DA..DB |
+| G | 00DC..012C / 14 hex | AC,AD,AE,AF,B0 | B6..B8, BA..BC, BE..C0, C2..C4, C6..C8 | C9..D6, DB..DC |
+
+FreezeFrameSelect and FreezeFrameStore inspected as additional aging successors: no direct stores in the selection/store bodies; matching fault ID conditionally calls FreezeFrameClear. Clear is a leaf with 14 byte clears in both C sources and 14 byte clears plus one word clear (16 byte lanes) in D-G. Six exact equate files confirm the listed offsets, including G's shifted record fields. AH/AI source lists an unconditional fall-through to the special list handling in FreezeFrameSelect with a six-byte data fragment before the shared call; F/G and C include a direct single-descriptor path. This pass does not decode that fragment or prove functional selection equivalence; the reachable named Clear destination domain is identical in AH/AI/F.
+
+| ROM | ObdFaultAging lines | ObdRecordClear lines | FreezeFrameClear lines | ObdMonitorBits lines |
+|---|---|---|---|---|
+| 05007038 / 05293148AA | 23014–23124 | 23806–23820 | 23413–23428 | 24075–24267 |
+| AH | 472–592 | 1222–1236 | 810–826 | 1484–1676 |
+| AI | 472–592 | 1225–1239 | 813–829 | 1487–1679 |
+| F | 505–625 | 1268–1282 | 856–872 | 1549–1741 |
+| G | 472–592 | 1225–1239 | 813–829 | 1487–1679 |
+
+For normal stock Z and preserved index/stack state, the selected direct and decoded indexed destinations in these tails exclude Scratch0 and Scratch7..9 (F80F0, F80F7..F80F9); 90 revision-specific record-clear byte destinations and 30 status destination candidates checked, not execution counts. This narrows the post-ObdFaultProcess last-writer question: those selected stores cannot themselves overwrite the inherited validity bit. MisfireFaultRecord and its additional ClearFaultHistoryAndCurrentState/MonitorFlagsClear successors, remaining post-monitor indirect edges, actual IRQ admission and native phase80 last writer still open. AJ not included; no new native execution, defect count, firmware/ASM/FLASH/calibration/XDF/CI/hardware changes. S01 OPEN.
