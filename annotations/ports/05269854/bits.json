@@ -1,0 +1,46 @@
+{
+ "_comment": "05269854-specific direct source gate semantics; not an exhaustive bit dictionary. See catalogue OPTIONS-DELTA-01, OPTIONS-EXEC-03 and OPTIONS-READERS-04. No unsupported hardware variant names.",
+ "Options031D": {
+  "0": "Variant gate used by CcdTransmit L14B7A, QspiOutputStatus and diagnostic output tests; exact hardware meaning not established"
+ },
+ "Options0321": {
+  "5": "GearStateUpdate selects L1187A when set; Options0324 bit 6 also selects this path"
+ },
+ "Options0323": {
+  "2": "SurgeControl option gate: clear bypasses selected path",
+  "3": "FuelCutControl speed limiter option gate",
+  "7": "EventSparkControl and EventCorrections option gate; clear bypasses option-gated event correction, not ordinary ignition"
+ },
+ "Options0324": {
+  "0": "Flex fuel option gate; clear bypasses controlled shutdown flex write",
+  "5": "KnockEnrichment option gate",
+  "6": "GearStateUpdate selects L1187A when set"
+ },
+ "Options0325": {
+  "0": "TipInSparkControl branch selector",
+  "1": "FinishFuelPulse branch selector",
+  "5": "Manual-transmission bypass in GearStateUpdate and park-neutral monitors"
+ },
+ "Options0326": {
+  "0": "FanRelayControl branch selector",
+  "4": "CamCrankRelation option gate",
+  "5": "O2CrossCheck option gate",
+  "7": "IdleFlareCheck skip option"
+ },
+ "Options0329": {
+  "0": "EgrMonitorTask option gate",
+  "1": "O2HeaterMonitor option gate",
+  "3": "PurgeFlowTest option branch, also part of combined entry mask 28",
+  "4": "CatMonitorBank1 option gate",
+  "5": "PurgeFlowTest option branch, also part of combined entry mask 28"
+ },
+ "Options032A": {
+  "7": "LdpMonitor, LdpCircuitCheck and OutputTestLdp option gate"
+ },
+ "Options032B": {
+  "6": "PnSwitchMonitor and PnSwitchMonitor2 option gate"
+ },
+ "Options032C": {
+  "1": "VssMonitor and BrakeSwitchMonitor option gate"
+ }
+}
