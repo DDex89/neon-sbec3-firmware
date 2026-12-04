@@ -1,13 +1,14 @@
 {
   "id": "SBEC3-stock/05269854/CAL-SELECTORS-14",
   "sourcePin": "9590c6a6f9ae8be4aeb7080d328696af2d6d3cc8",
-  "method": "Bounded static intrabank CFG walk from each residual immediate LDX. Follow named direct branches and both conditional outcomes; terminate at Lookup JSR, other calls, explicit X changes, returns or unresolved/40-instruction bound. No feasibility, register-value, stack, indirect, exact machine-code execution, or full CFG equivalence claim. Terminal multisets compare bank and endpoint class, not full operand semantics. Steps include normalized equate operands and known code relocation interval; table/routine symbolic names retained.",
+  "method": "Bounded static intrabank CFG walk from each residual immediate LDX. Follow named direct branches and both conditional outcomes; terminate at Lookup JSR, other calls, explicit X changes, returns or unresolved/60-step bound. No feasibility, register-value, stack, indirect, exact machine-code execution, or full CFG equivalence claim. Terminal multisets compare bank and endpoint class, not full operand semantics. Steps include normalized equate operands and known code relocation interval; table/routine symbolic names retained. Corrected first exploratory walker to explicitly recognize BRCLR/BRSET; preliminary 17/30 result is superseded.",
   "summary": {
     "rows": 30,
     "terminalMatch": 30,
-    "bothReachLookup": 17,
-    "totalLookupPathsReference": 23,
-    "totalLookupPathsTarget": 23
+    "bothReachLookup": 30,
+    "totalLookupPathsReference": 46,
+    "totalLookupPathsTarget": 46,
+    "unresolved": []
   },
   "rows": [
     {
@@ -24,9 +25,20 @@
               "end": "X-overwrite",
               "steps": [
                 "BRSET $047E,Z,#$0020,L16828",
+                "fallthrough",
                 "LDX #Tab2D_0375"
               ],
               "line": 9601
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRSET $047E,Z,#$0020,L16828",
+                "taken",
+                "LDAA $030C,Z",
+                "JSR Lookup2D"
+              ],
+              "line": 9604
             }
           ]
         }
@@ -40,16 +52,27 @@
               "end": "X-overwrite",
               "steps": [
                 "BRSET $047E,Z,#$0020,L16828",
+                "fallthrough",
                 "LDX #Tab2D_0375"
               ],
               "line": 9588
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRSET $047E,Z,#$0020,L16828",
+                "taken",
+                "LDAA $030C,Z",
+                "JSR Lookup2D"
+              ],
+              "line": 9591
             }
           ]
         }
       ],
       "terminalMultisetMatch": true,
-      "referenceLookupPaths": 0,
-      "targetLookupPaths": 0
+      "referenceLookupPaths": 1,
+      "targetLookupPaths": 1
     },
     {
       "reference": "0399",
@@ -65,9 +88,20 @@
               "end": "X-overwrite",
               "steps": [
                 "BRSET $047E,Z,#$0020,L16846",
+                "fallthrough",
                 "LDX #Tab2D_0381"
               ],
               "line": 9609
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRSET $047E,Z,#$0020,L16846",
+                "taken",
+                "LDAA $030C,Z",
+                "JSR Lookup2D"
+              ],
+              "line": 9612
             }
           ]
         }
@@ -81,16 +115,27 @@
               "end": "X-overwrite",
               "steps": [
                 "BRSET $047E,Z,#$0020,L16846",
+                "fallthrough",
                 "LDX #Tab2D_0381"
               ],
               "line": 9596
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRSET $047E,Z,#$0020,L16846",
+                "taken",
+                "LDAA $030C,Z",
+                "JSR Lookup2D"
+              ],
+              "line": 9599
             }
           ]
         }
       ],
       "terminalMultisetMatch": true,
-      "referenceLookupPaths": 0,
-      "targetLookupPaths": 0
+      "referenceLookupPaths": 1,
+      "targetLookupPaths": 1
     },
     {
       "reference": "0564",
@@ -110,9 +155,20 @@
               "end": "X-overwrite",
               "steps": [
                 "BRSET $031F,Z,#$0080,L0833A",
+                "fallthrough",
                 "LDX #CrankRpmDecay"
               ],
               "line": 11743
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRSET $031F,Z,#$0080,L0833A",
+                "taken",
+                "LDAA $0306,Z",
+                "JSR Lookup2D"
+              ],
+              "line": 11746
             }
           ]
         }
@@ -126,16 +182,27 @@
               "end": "X-overwrite",
               "steps": [
                 "BRSET $031F,Z,#$0080,L0833A",
+                "fallthrough",
                 "LDX #Tab2D_055A"
               ],
               "line": 9663
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRSET $031F,Z,#$0080,L0833A",
+                "taken",
+                "LDAA $0306,Z",
+                "JSR Lookup2D"
+              ],
+              "line": 9666
             }
           ]
         }
       ],
       "terminalMultisetMatch": true,
-      "referenceLookupPaths": 0,
-      "targetLookupPaths": 0
+      "referenceLookupPaths": 1,
+      "targetLookupPaths": 1
     },
     {
       "reference": "1350",
@@ -189,17 +256,9 @@
           "loadLine": 22239,
           "paths": [
             {
-              "end": "unresolved-branch",
-              "steps": [
-                "BSET $010E,Z,#$0040"
-              ],
-              "line": 22240
-            },
-            {
               "end": "Lookup2D",
               "steps": [
                 "BSET $010E,Z,#$0040",
-                "fallthrough",
                 "BRA L0F6E8",
                 "JSR Lookup2D"
               ],
@@ -214,17 +273,9 @@
           "loadLine": 20136,
           "paths": [
             {
-              "end": "unresolved-branch",
-              "steps": [
-                "BSET $010E,Z,#$0040"
-              ],
-              "line": 20137
-            },
-            {
               "end": "Lookup2D",
               "steps": [
                 "BSET $010E,Z,#$0040",
-                "fallthrough",
                 "BRA L0F6E8",
                 "JSR Lookup2D"
               ],
@@ -483,9 +534,20 @@
               "end": "X-overwrite",
               "steps": [
                 "BRCLR $047E,Z,#$0001,L1C6DA",
+                "fallthrough",
                 "LDX #AcSparkRateDownAcOn"
               ],
               "line": 18378
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRCLR $047E,Z,#$0001,L1C6DA",
+                "taken",
+                "BRA L1C6E8",
+                "JSR Lookup2D"
+              ],
+              "line": 18389
             }
           ]
         }
@@ -499,16 +561,27 @@
               "end": "X-overwrite",
               "steps": [
                 "BRCLR $047E,Z,#$0001,L1C6DA",
+                "fallthrough",
                 "LDX #Tab2D_1C51"
               ],
               "line": 18344
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRCLR $047E,Z,#$0001,L1C6DA",
+                "taken",
+                "BRA L1C6E8",
+                "JSR Lookup2D"
+              ],
+              "line": 18355
             }
           ]
         }
       ],
       "terminalMultisetMatch": true,
-      "referenceLookupPaths": 0,
-      "targetLookupPaths": 0
+      "referenceLookupPaths": 1,
+      "targetLookupPaths": 1
     },
     {
       "reference": "1C51",
@@ -610,10 +683,32 @@
               "end": "X-overwrite",
               "steps": [
                 "BRSET >Options0325,#$0020,L0A4E4",
+                "fallthrough",
                 "BRCLR $0305,Z,#$0020,L0A4E4",
+                "fallthrough",
                 "LDX #Tab2D_1D64"
               ],
               "line": 14883
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRSET >Options0325,#$0020,L0A4E4",
+                "fallthrough",
+                "BRCLR $0305,Z,#$0020,L0A4E4",
+                "taken",
+                "JSR Lookup2D"
+              ],
+              "line": 14891
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRSET >Options0325,#$0020,L0A4E4",
+                "taken",
+                "JSR Lookup2D"
+              ],
+              "line": 14891
             }
           ]
         }
@@ -627,17 +722,39 @@
               "end": "X-overwrite",
               "steps": [
                 "BRSET $0325,#$0020,L0A4E4",
+                "fallthrough",
                 "BRCLR $0305,Z,#$0020,L0A4E4",
+                "fallthrough",
                 "LDX #Tab2D_1D64"
               ],
               "line": 12803
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRSET $0325,#$0020,L0A4E4",
+                "fallthrough",
+                "BRCLR $0305,Z,#$0020,L0A4E4",
+                "taken",
+                "JSR Lookup2D"
+              ],
+              "line": 12811
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRSET $0325,#$0020,L0A4E4",
+                "taken",
+                "JSR Lookup2D"
+              ],
+              "line": 12811
             }
           ]
         }
       ],
       "terminalMultisetMatch": true,
-      "referenceLookupPaths": 0,
-      "targetLookupPaths": 0
+      "referenceLookupPaths": 2,
+      "targetLookupPaths": 2
     },
     {
       "reference": "1D88",
@@ -653,10 +770,32 @@
               "end": "X-overwrite",
               "steps": [
                 "BRSET >Options0325,#$0020,L0A4E4",
+                "fallthrough",
                 "BRCLR $0305,Z,#$0020,L0A4E4",
+                "fallthrough",
                 "LDX #Tab2D_1D70"
               ],
               "line": 14889
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRSET >Options0325,#$0020,L0A4E4",
+                "fallthrough",
+                "BRCLR $0305,Z,#$0020,L0A4E4",
+                "taken",
+                "JSR Lookup2D"
+              ],
+              "line": 14891
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRSET >Options0325,#$0020,L0A4E4",
+                "taken",
+                "JSR Lookup2D"
+              ],
+              "line": 14891
             }
           ]
         }
@@ -670,17 +809,39 @@
               "end": "X-overwrite",
               "steps": [
                 "BRSET $0325,#$0020,L0A4E4",
+                "fallthrough",
                 "BRCLR $0305,Z,#$0020,L0A4E4",
+                "fallthrough",
                 "LDX #Tab2D_1D70"
               ],
               "line": 12809
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRSET $0325,#$0020,L0A4E4",
+                "fallthrough",
+                "BRCLR $0305,Z,#$0020,L0A4E4",
+                "taken",
+                "JSR Lookup2D"
+              ],
+              "line": 12811
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRSET $0325,#$0020,L0A4E4",
+                "taken",
+                "JSR Lookup2D"
+              ],
+              "line": 12811
             }
           ]
         }
       ],
       "terminalMultisetMatch": true,
-      "referenceLookupPaths": 0,
-      "targetLookupPaths": 0
+      "referenceLookupPaths": 2,
+      "targetLookupPaths": 2
     },
     {
       "reference": "1DF4",
@@ -700,10 +861,32 @@
               "end": "X-overwrite",
               "steps": [
                 "BRSET >Options0325,#$0020,L0C2BE",
+                "fallthrough",
                 "BRCLR $0305,Z,#$0020,L0C2BE",
+                "fallthrough",
                 "LDX #IdleTargetRpmDrive"
               ],
               "line": 17565
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRSET >Options0325,#$0020,L0C2BE",
+                "fallthrough",
+                "BRCLR $0305,Z,#$0020,L0C2BE",
+                "taken",
+                "JSR Lookup2D"
+              ],
+              "line": 17567
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRSET >Options0325,#$0020,L0C2BE",
+                "taken",
+                "JSR Lookup2D"
+              ],
+              "line": 17567
             }
           ]
         }
@@ -717,17 +900,39 @@
               "end": "X-overwrite",
               "steps": [
                 "BRSET $0325,#$0020,L0C2BE",
+                "fallthrough",
                 "BRCLR $0305,Z,#$0020,L0C2BE",
+                "fallthrough",
                 "LDX #Tab2D_1DE8"
               ],
               "line": 15480
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRSET $0325,#$0020,L0C2BE",
+                "fallthrough",
+                "BRCLR $0305,Z,#$0020,L0C2BE",
+                "taken",
+                "JSR Lookup2D"
+              ],
+              "line": 15482
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRSET $0325,#$0020,L0C2BE",
+                "taken",
+                "JSR Lookup2D"
+              ],
+              "line": 15482
             }
           ]
         }
       ],
       "terminalMultisetMatch": true,
-      "referenceLookupPaths": 0,
-      "targetLookupPaths": 0
+      "referenceLookupPaths": 2,
+      "targetLookupPaths": 2
     },
     {
       "reference": "1E20",
@@ -747,10 +952,32 @@
               "end": "X-overwrite",
               "steps": [
                 "BRSET >Options0325,#$0020,L0A366",
+                "fallthrough",
                 "BRCLR $0305,Z,#$0020,L0A366",
+                "fallthrough",
                 "LDX #IdleErrorTermCoarseDrive"
               ],
               "line": 14752
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRSET >Options0325,#$0020,L0A366",
+                "fallthrough",
+                "BRCLR $0305,Z,#$0020,L0A366",
+                "taken",
+                "JSR Lookup2D"
+              ],
+              "line": 14761
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRSET >Options0325,#$0020,L0A366",
+                "taken",
+                "JSR Lookup2D"
+              ],
+              "line": 14761
             }
           ]
         }
@@ -764,17 +991,39 @@
               "end": "X-overwrite",
               "steps": [
                 "BRSET $0325,#$0020,L0A366",
+                "fallthrough",
                 "BRCLR $0305,Z,#$0020,L0A366",
+                "fallthrough",
                 "LDX #Tab2D_1E44"
               ],
               "line": 12672
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRSET $0325,#$0020,L0A366",
+                "fallthrough",
+                "BRCLR $0305,Z,#$0020,L0A366",
+                "taken",
+                "JSR Lookup2D"
+              ],
+              "line": 12681
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRSET $0325,#$0020,L0A366",
+                "taken",
+                "JSR Lookup2D"
+              ],
+              "line": 12681
             }
           ]
         }
       ],
       "terminalMultisetMatch": true,
-      "referenceLookupPaths": 0,
-      "targetLookupPaths": 0
+      "referenceLookupPaths": 2,
+      "targetLookupPaths": 2
     },
     {
       "reference": "1E32",
@@ -794,10 +1043,32 @@
               "end": "X-overwrite",
               "steps": [
                 "BRSET >Options0325,#$0020,L0A366",
+                "fallthrough",
                 "BRCLR $0305,Z,#$0020,L0A366",
+                "fallthrough",
                 "LDX #IdleErrorTermFineDrive"
               ],
               "line": 14759
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRSET >Options0325,#$0020,L0A366",
+                "fallthrough",
+                "BRCLR $0305,Z,#$0020,L0A366",
+                "taken",
+                "JSR Lookup2D"
+              ],
+              "line": 14761
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRSET >Options0325,#$0020,L0A366",
+                "taken",
+                "JSR Lookup2D"
+              ],
+              "line": 14761
             }
           ]
         }
@@ -811,17 +1082,39 @@
               "end": "X-overwrite",
               "steps": [
                 "BRSET $0325,#$0020,L0A366",
+                "fallthrough",
                 "BRCLR $0305,Z,#$0020,L0A366",
+                "fallthrough",
                 "LDX #Tab2D_1E56"
               ],
               "line": 12679
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRSET $0325,#$0020,L0A366",
+                "fallthrough",
+                "BRCLR $0305,Z,#$0020,L0A366",
+                "taken",
+                "JSR Lookup2D"
+              ],
+              "line": 12681
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRSET $0325,#$0020,L0A366",
+                "taken",
+                "JSR Lookup2D"
+              ],
+              "line": 12681
             }
           ]
         }
       ],
       "terminalMultisetMatch": true,
-      "referenceLookupPaths": 0,
-      "targetLookupPaths": 0
+      "referenceLookupPaths": 2,
+      "targetLookupPaths": 2
     },
     {
       "reference": "1E44",
@@ -886,10 +1179,34 @@
               "end": "X-overwrite",
               "steps": [
                 "BRSET >Options0325,#$0020,L0C52C",
+                "fallthrough",
                 "BRCLR $0305,Z,#$0020,L0C52C",
+                "fallthrough",
                 "LDX #IdleBattTempTargetDrive"
               ],
               "line": 17755
+            },
+            {
+              "end": "Lookup3D",
+              "steps": [
+                "BRSET >Options0325,#$0020,L0C52C",
+                "fallthrough",
+                "BRCLR $0305,Z,#$0020,L0C52C",
+                "taken",
+                "LDAB $0660,Z",
+                "JSR Lookup3D"
+              ],
+              "line": 17758
+            },
+            {
+              "end": "Lookup3D",
+              "steps": [
+                "BRSET >Options0325,#$0020,L0C52C",
+                "taken",
+                "LDAB $0660,Z",
+                "JSR Lookup3D"
+              ],
+              "line": 17758
             }
           ]
         }
@@ -903,17 +1220,41 @@
               "end": "X-overwrite",
               "steps": [
                 "BRSET $0325,#$0020,L0C52C",
+                "fallthrough",
                 "BRCLR $0305,Z,#$0020,L0C52C",
+                "fallthrough",
                 "LDX #Tab3D_1EAC"
               ],
               "line": 15670
+            },
+            {
+              "end": "Lookup3D",
+              "steps": [
+                "BRSET $0325,#$0020,L0C52C",
+                "fallthrough",
+                "BRCLR $0305,Z,#$0020,L0C52C",
+                "taken",
+                "LDAB $0660,Z",
+                "JSR Lookup3D"
+              ],
+              "line": 15673
+            },
+            {
+              "end": "Lookup3D",
+              "steps": [
+                "BRSET $0325,#$0020,L0C52C",
+                "taken",
+                "LDAB $0660,Z",
+                "JSR Lookup3D"
+              ],
+              "line": 15673
             }
           ]
         }
       ],
       "terminalMultisetMatch": true,
-      "referenceLookupPaths": 0,
-      "targetLookupPaths": 0
+      "referenceLookupPaths": 2,
+      "targetLookupPaths": 2
     },
     {
       "reference": "1F18",
@@ -929,10 +1270,32 @@
               "end": "X-overwrite",
               "steps": [
                 "BRSET >Options0325,#$0020,L0BB56",
+                "fallthrough",
                 "BRCLR $0305,Z,#$0020,L0BB56",
+                "fallthrough",
                 "LDX #Tab2D_1F22"
               ],
               "line": 16894
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRSET >Options0325,#$0020,L0BB56",
+                "fallthrough",
+                "BRCLR $0305,Z,#$0020,L0BB56",
+                "taken",
+                "JSR Lookup2D"
+              ],
+              "line": 16896
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRSET >Options0325,#$0020,L0BB56",
+                "taken",
+                "JSR Lookup2D"
+              ],
+              "line": 16896
             }
           ]
         }
@@ -946,17 +1309,39 @@
               "end": "X-overwrite",
               "steps": [
                 "BRSET $0325,#$0020,L0BB56",
+                "fallthrough",
                 "BRCLR $0305,Z,#$0020,L0BB56",
+                "fallthrough",
                 "LDX #Tab2D_1F22"
               ],
               "line": 14809
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRSET $0325,#$0020,L0BB56",
+                "fallthrough",
+                "BRCLR $0305,Z,#$0020,L0BB56",
+                "taken",
+                "JSR Lookup2D"
+              ],
+              "line": 14811
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRSET $0325,#$0020,L0BB56",
+                "taken",
+                "JSR Lookup2D"
+              ],
+              "line": 14811
             }
           ]
         }
       ],
       "terminalMultisetMatch": true,
-      "referenceLookupPaths": 0,
-      "targetLookupPaths": 0
+      "referenceLookupPaths": 2,
+      "targetLookupPaths": 2
     },
     {
       "reference": "1F58",
@@ -976,9 +1361,21 @@
               "end": "X-overwrite",
               "steps": [
                 "BRCLR $0305,Z,#$0020,L0B022",
+                "fallthrough",
                 "LDX #IacGearTimeCoolantPNAtx"
               ],
               "line": 15842
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRCLR $0305,Z,#$0020,L0B022",
+                "taken",
+                "STAB $0667,Z",
+                "LDAA $0333,Z",
+                "JSR Lookup2D"
+              ],
+              "line": 15848
             }
           ]
         }
@@ -992,16 +1389,28 @@
               "end": "X-overwrite",
               "steps": [
                 "BRCLR $0305,Z,#$0020,L0B022",
+                "fallthrough",
                 "LDX #Tab2D_1F7E"
               ],
               "line": 13762
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRCLR $0305,Z,#$0020,L0B022",
+                "taken",
+                "STAB $0667,Z",
+                "LDAA $0333,Z",
+                "JSR Lookup2D"
+              ],
+              "line": 13768
             }
           ]
         }
       ],
       "terminalMultisetMatch": true,
-      "referenceLookupPaths": 0,
-      "targetLookupPaths": 0
+      "referenceLookupPaths": 1,
+      "targetLookupPaths": 1
     },
     {
       "reference": "1F7E",
@@ -1117,11 +1526,33 @@
               "end": "X-overwrite",
               "steps": [
                 "BRCLR >Options031E,#$0004,L0AC2C",
+                "fallthrough",
                 "BRSET $01F8,Z,#$0002,L0AC2C",
+                "fallthrough",
                 "LDAA $0699,Z",
                 "LDX #IacRollFactorAcSensor"
               ],
               "line": 15548
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRCLR >Options031E,#$0004,L0AC2C",
+                "fallthrough",
+                "BRSET $01F8,Z,#$0002,L0AC2C",
+                "taken",
+                "JSR Lookup2D"
+              ],
+              "line": 15550
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRCLR >Options031E,#$0004,L0AC2C",
+                "taken",
+                "JSR Lookup2D"
+              ],
+              "line": 15550
             }
           ]
         },
@@ -1133,11 +1564,33 @@
               "end": "X-overwrite",
               "steps": [
                 "BRCLR >Options031E,#$0004,L0B28C",
+                "fallthrough",
                 "BRSET $01F8,Z,#$0002,L0B28C",
+                "fallthrough",
                 "LDAA $0699,Z",
                 "LDX #IacRollFactorAcSensor"
               ],
               "line": 16046
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRCLR >Options031E,#$0004,L0B28C",
+                "fallthrough",
+                "BRSET $01F8,Z,#$0002,L0B28C",
+                "taken",
+                "JSR Lookup2D"
+              ],
+              "line": 16048
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRCLR >Options031E,#$0004,L0B28C",
+                "taken",
+                "JSR Lookup2D"
+              ],
+              "line": 16048
             }
           ]
         }
@@ -1151,11 +1604,33 @@
               "end": "X-overwrite",
               "steps": [
                 "BRCLR $031E,#$0004,L0AC2C",
+                "fallthrough",
                 "BRSET $01F8,Z,#$0002,L0AC2C",
+                "fallthrough",
                 "LDAA $0699,Z",
                 "LDX #Tab2D_2075"
               ],
               "line": 13468
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRCLR $031E,#$0004,L0AC2C",
+                "fallthrough",
+                "BRSET $01F8,Z,#$0002,L0AC2C",
+                "taken",
+                "JSR Lookup2D"
+              ],
+              "line": 13470
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRCLR $031E,#$0004,L0AC2C",
+                "taken",
+                "JSR Lookup2D"
+              ],
+              "line": 13470
             }
           ]
         },
@@ -1167,18 +1642,40 @@
               "end": "X-overwrite",
               "steps": [
                 "BRCLR $031E,#$0004,L0B28C",
+                "fallthrough",
                 "BRSET $01F8,Z,#$0002,L0B28C",
+                "fallthrough",
                 "LDAA $0699,Z",
                 "LDX #Tab2D_2075"
               ],
               "line": 13961
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRCLR $031E,#$0004,L0B28C",
+                "fallthrough",
+                "BRSET $01F8,Z,#$0002,L0B28C",
+                "taken",
+                "JSR Lookup2D"
+              ],
+              "line": 13963
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRCLR $031E,#$0004,L0B28C",
+                "taken",
+                "JSR Lookup2D"
+              ],
+              "line": 13963
             }
           ]
         }
       ],
       "terminalMultisetMatch": true,
-      "referenceLookupPaths": 0,
-      "targetLookupPaths": 0
+      "referenceLookupPaths": 4,
+      "targetLookupPaths": 4
     },
     {
       "reference": "213E",
@@ -1347,22 +1844,6 @@
           "loadLine": 711,
           "paths": [
             {
-              "end": "unresolved-branch",
-              "steps": [
-                "LSRD ",
-                "LSRD ",
-                "TSTA ",
-                "BEQ L107A4",
-                "fallthrough",
-                "LDAB #$00FF",
-                "CMPB >SpeedCtlOverspeedBand",
-                "BCC L107AE",
-                "fallthrough",
-                "BCLR $0119,Z,#$0004"
-              ],
-              "line": 721
-            },
-            {
               "end": "Lookup2D",
               "steps": [
                 "LSRD ",
@@ -1375,7 +1856,6 @@
                 "BCC L107AE",
                 "fallthrough",
                 "BCLR $0119,Z,#$0004",
-                "fallthrough",
                 "TBA ",
                 "JSR Lookup2D"
               ],
@@ -1399,21 +1879,6 @@
               "line": 725
             },
             {
-              "end": "unresolved-branch",
-              "steps": [
-                "LSRD ",
-                "LSRD ",
-                "TSTA ",
-                "BEQ L107A4",
-                "taken",
-                "CMPB >SpeedCtlOverspeedBand",
-                "BCC L107AE",
-                "fallthrough",
-                "BCLR $0119,Z,#$0004"
-              ],
-              "line": 721
-            },
-            {
               "end": "Lookup2D",
               "steps": [
                 "LSRD ",
@@ -1425,7 +1890,6 @@
                 "BCC L107AE",
                 "fallthrough",
                 "BCLR $0119,Z,#$0004",
-                "fallthrough",
                 "TBA ",
                 "JSR Lookup2D"
               ],
@@ -1456,22 +1920,6 @@
           "loadLine": 711,
           "paths": [
             {
-              "end": "unresolved-branch",
-              "steps": [
-                "LSRD ",
-                "LSRD ",
-                "TSTA ",
-                "BEQ L107A4",
-                "fallthrough",
-                "LDAB #$00FF",
-                "CMPB $22C6",
-                "BCC L107AE",
-                "fallthrough",
-                "BCLR $0119,Z,#$0004"
-              ],
-              "line": 721
-            },
-            {
               "end": "Lookup2D",
               "steps": [
                 "LSRD ",
@@ -1484,7 +1932,6 @@
                 "BCC L107AE",
                 "fallthrough",
                 "BCLR $0119,Z,#$0004",
-                "fallthrough",
                 "TBA ",
                 "JSR Lookup2D"
               ],
@@ -1508,21 +1955,6 @@
               "line": 725
             },
             {
-              "end": "unresolved-branch",
-              "steps": [
-                "LSRD ",
-                "LSRD ",
-                "TSTA ",
-                "BEQ L107A4",
-                "taken",
-                "CMPB $22C6",
-                "BCC L107AE",
-                "fallthrough",
-                "BCLR $0119,Z,#$0004"
-              ],
-              "line": 721
-            },
-            {
               "end": "Lookup2D",
               "steps": [
                 "LSRD ",
@@ -1534,7 +1966,6 @@
                 "BCC L107AE",
                 "fallthrough",
                 "BCLR $0119,Z,#$0004",
-                "fallthrough",
                 "TBA ",
                 "JSR Lookup2D"
               ],
