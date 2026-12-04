@@ -1,0 +1,1192 @@
+{
+  "id": "SBEC3-stock/05269854/CAL-DISCOVERY-19",
+  "sourcePin": "a5b2fd112c8242f75d8d08d533f2f52632894d05",
+  "rom": {
+    "repository": "DDex89/recore-sbec3",
+    "revision": "93e9658ba48077c5a859d703110e9eca15de09ad",
+    "path": "references/05269854/original/flash.bin",
+    "blob": "e61e8c99813e95d2cfb4c8327c58bb2922fd01d0",
+    "length": 131072,
+    "previouslyVerifiedSha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38"
+  },
+  "scope": "Static conditional source pointer domains, exact ROM readback by blob identity; no physical admission, native generator or CPU execution. Calls validated against exact 4-byte JSR opcode. Known span calculation uses source inventory format and exact ROM header. Scalar overlap uses prior 696 direct candidate widths, not exhaustive data ownership.",
+  "stats": {
+    "regular": 319,
+    "priorKnown": 320,
+    "added": 22,
+    "knownUnion": 342,
+    "newBytes": 142,
+    "verifiedCallSites": 10,
+    "overlaps": 0
+  },
+  "calls": [
+    {
+      "call": "107B0",
+      "owner": "SpeedCtlControl",
+      "targets": [
+        "2210",
+        "221C",
+        "2228",
+        "2234",
+        "223C",
+        "2244"
+      ],
+      "opcode": [
+        250,
+        0,
+        228,
+        0
+      ]
+    },
+    {
+      "call": "10ABA",
+      "owner": "SpeedCtlSpeedError input X",
+      "targets": [
+        "2256",
+        "2266"
+      ],
+      "opcode": [
+        250,
+        0,
+        228,
+        0
+      ]
+    },
+    {
+      "call": "10ACC",
+      "owner": "SpeedCtlSpeedError frame Y+2",
+      "targets": [
+        "224E",
+        "225E"
+      ],
+      "opcode": [
+        250,
+        0,
+        228,
+        0
+      ]
+    },
+    {
+      "call": "08CF0",
+      "owner": "O2ResetStart descriptor 86CC",
+      "targets": [
+        "1224",
+        "122C",
+        "1286",
+        "128E"
+      ],
+      "opcode": [
+        250,
+        0,
+        228,
+        0
+      ]
+    },
+    {
+      "call": "09892",
+      "owner": "O2SwitchState descriptors 8714/878C +20/+22",
+      "targets": [
+        "1204",
+        "120C",
+        "1214",
+        "121C"
+      ],
+      "opcode": [
+        250,
+        0,
+        228,
+        0
+      ]
+    },
+    {
+      "call": "0A82C",
+      "owner": "Sub_0A802 descriptor A7F2 offsets 0,2,8,10",
+      "targets": [
+        "1F18",
+        "1F22",
+        "1F2C",
+        "1F36"
+      ],
+      "opcode": [
+        250,
+        0,
+        228,
+        0
+      ]
+    },
+    {
+      "call": "1C230",
+      "owner": "O2SparkTrimCalc first signed trim",
+      "targets": [
+        "1A50",
+        "1A5E",
+        "1A6C",
+        "1A7A"
+      ],
+      "opcode": [
+        250,
+        0,
+        228,
+        0
+      ]
+    },
+    {
+      "call": "1C266",
+      "owner": "O2SparkTrimCalc second signed trim",
+      "targets": [
+        "1A50",
+        "1A5E",
+        "1A6C",
+        "1A7A"
+      ],
+      "opcode": [
+        250,
+        0,
+        228,
+        0
+      ]
+    },
+    {
+      "call": "0CEA2",
+      "owner": "prior CAL-DISCOVERY-18 EEPROM pointer",
+      "targets": [
+        "403E",
+        "4054"
+      ],
+      "opcode": [
+        250,
+        0,
+        228,
+        0
+      ]
+    },
+    {
+      "call": "12024",
+      "owner": "prior CAL-DISCOVERY-18 EEPROM pointer",
+      "targets": [
+        "403E",
+        "4054"
+      ],
+      "opcode": [
+        250,
+        0,
+        228,
+        0
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "address": "1204",
+      "kind": "2D",
+      "size": 4,
+      "bytes": [
+        1,
+        128,
+        255,
+        0
+      ],
+      "pairs": [
+        [
+          255,
+          0
+        ]
+      ],
+      "signed": false,
+      "alreadyKnown": false,
+      "calls": [
+        "09892"
+      ],
+      "valid": true,
+      "overlapsKnown": [],
+      "overlapsScalar": []
+    },
+    {
+      "address": "120C",
+      "kind": "2D",
+      "size": 4,
+      "bytes": [
+        1,
+        128,
+        255,
+        0
+      ],
+      "pairs": [
+        [
+          255,
+          0
+        ]
+      ],
+      "signed": false,
+      "alreadyKnown": false,
+      "calls": [
+        "09892"
+      ],
+      "valid": true,
+      "overlapsKnown": [],
+      "overlapsScalar": []
+    },
+    {
+      "address": "1214",
+      "kind": "2D",
+      "size": 4,
+      "bytes": [
+        1,
+        128,
+        255,
+        0
+      ],
+      "pairs": [
+        [
+          255,
+          0
+        ]
+      ],
+      "signed": false,
+      "alreadyKnown": false,
+      "calls": [
+        "09892"
+      ],
+      "valid": true,
+      "overlapsKnown": [],
+      "overlapsScalar": []
+    },
+    {
+      "address": "121C",
+      "kind": "2D",
+      "size": 4,
+      "bytes": [
+        1,
+        128,
+        255,
+        0
+      ],
+      "pairs": [
+        [
+          255,
+          0
+        ]
+      ],
+      "signed": false,
+      "alreadyKnown": false,
+      "calls": [
+        "09892"
+      ],
+      "valid": true,
+      "overlapsKnown": [],
+      "overlapsScalar": []
+    },
+    {
+      "address": "1224",
+      "kind": "2D",
+      "size": 6,
+      "bytes": [
+        2,
+        128,
+        121,
+        16,
+        138,
+        0
+      ],
+      "pairs": [
+        [
+          121,
+          16
+        ],
+        [
+          138,
+          0
+        ]
+      ],
+      "signed": false,
+      "alreadyKnown": false,
+      "calls": [
+        "08CF0"
+      ],
+      "valid": true,
+      "overlapsKnown": [],
+      "overlapsScalar": []
+    },
+    {
+      "address": "122C",
+      "kind": "2D",
+      "size": 4,
+      "bytes": [
+        1,
+        128,
+        255,
+        0
+      ],
+      "pairs": [
+        [
+          255,
+          0
+        ]
+      ],
+      "signed": false,
+      "alreadyKnown": false,
+      "calls": [
+        "08CF0"
+      ],
+      "valid": true,
+      "overlapsKnown": [],
+      "overlapsScalar": []
+    },
+    {
+      "address": "1286",
+      "kind": "2D",
+      "size": 6,
+      "bytes": [
+        2,
+        128,
+        194,
+        28,
+        196,
+        9
+      ],
+      "pairs": [
+        [
+          194,
+          28
+        ],
+        [
+          196,
+          9
+        ]
+      ],
+      "signed": false,
+      "alreadyKnown": false,
+      "calls": [
+        "08CF0"
+      ],
+      "valid": true,
+      "overlapsKnown": [],
+      "overlapsScalar": []
+    },
+    {
+      "address": "128E",
+      "kind": "2D",
+      "size": 4,
+      "bytes": [
+        1,
+        128,
+        255,
+        19
+      ],
+      "pairs": [
+        [
+          255,
+          19
+        ]
+      ],
+      "signed": false,
+      "alreadyKnown": false,
+      "calls": [
+        "08CF0"
+      ],
+      "valid": true,
+      "overlapsKnown": [],
+      "overlapsScalar": []
+    },
+    {
+      "address": "1A50",
+      "kind": "2D",
+      "size": 8,
+      "bytes": [
+        3,
+        32,
+        0,
+        0,
+        15,
+        254,
+        102,
+        254
+      ],
+      "pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          15,
+          254
+        ],
+        [
+          102,
+          254
+        ]
+      ],
+      "signed": true,
+      "alreadyKnown": false,
+      "calls": [
+        "1C230",
+        "1C266"
+      ],
+      "valid": true,
+      "overlapsKnown": [],
+      "overlapsScalar": []
+    },
+    {
+      "address": "1A5E",
+      "kind": "2D",
+      "size": 8,
+      "bytes": [
+        3,
+        32,
+        0,
+        0,
+        15,
+        2,
+        102,
+        2
+      ],
+      "pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          15,
+          2
+        ],
+        [
+          102,
+          2
+        ]
+      ],
+      "signed": true,
+      "alreadyKnown": false,
+      "calls": [
+        "1C230",
+        "1C266"
+      ],
+      "valid": true,
+      "overlapsKnown": [],
+      "overlapsScalar": []
+    },
+    {
+      "address": "1A6C",
+      "kind": "2D",
+      "size": 8,
+      "bytes": [
+        3,
+        32,
+        0,
+        0,
+        15,
+        254,
+        102,
+        254
+      ],
+      "pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          15,
+          254
+        ],
+        [
+          102,
+          254
+        ]
+      ],
+      "signed": true,
+      "alreadyKnown": false,
+      "calls": [
+        "1C230",
+        "1C266"
+      ],
+      "valid": true,
+      "overlapsKnown": [],
+      "overlapsScalar": []
+    },
+    {
+      "address": "1A7A",
+      "kind": "2D",
+      "size": 8,
+      "bytes": [
+        3,
+        32,
+        0,
+        0,
+        15,
+        2,
+        102,
+        2
+      ],
+      "pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          15,
+          2
+        ],
+        [
+          102,
+          2
+        ]
+      ],
+      "signed": true,
+      "alreadyKnown": false,
+      "calls": [
+        "1C230",
+        "1C266"
+      ],
+      "valid": true,
+      "overlapsKnown": [],
+      "overlapsScalar": []
+    },
+    {
+      "address": "1F18",
+      "kind": "2D",
+      "size": 8,
+      "bytes": [
+        3,
+        128,
+        10,
+        18,
+        26,
+        32,
+        49,
+        59
+      ],
+      "pairs": [
+        [
+          10,
+          18
+        ],
+        [
+          26,
+          32
+        ],
+        [
+          49,
+          59
+        ]
+      ],
+      "signed": false,
+      "alreadyKnown": true,
+      "calls": [
+        "0A82C"
+      ],
+      "valid": true,
+      "overlapsKnown": [],
+      "overlapsScalar": []
+    },
+    {
+      "address": "1F22",
+      "kind": "2D",
+      "size": 8,
+      "bytes": [
+        3,
+        128,
+        10,
+        21,
+        26,
+        36,
+        49,
+        59
+      ],
+      "pairs": [
+        [
+          10,
+          21
+        ],
+        [
+          26,
+          36
+        ],
+        [
+          49,
+          59
+        ]
+      ],
+      "signed": false,
+      "alreadyKnown": true,
+      "calls": [
+        "0A82C"
+      ],
+      "valid": true,
+      "overlapsKnown": [],
+      "overlapsScalar": []
+    },
+    {
+      "address": "1F2C",
+      "kind": "2D",
+      "size": 6,
+      "bytes": [
+        2,
+        32,
+        10,
+        247,
+        49,
+        204
+      ],
+      "pairs": [
+        [
+          10,
+          247
+        ],
+        [
+          49,
+          204
+        ]
+      ],
+      "signed": true,
+      "alreadyKnown": false,
+      "calls": [
+        "0A82C"
+      ],
+      "valid": true,
+      "overlapsKnown": [],
+      "overlapsScalar": []
+    },
+    {
+      "address": "1F36",
+      "kind": "2D",
+      "size": 6,
+      "bytes": [
+        2,
+        32,
+        10,
+        248,
+        49,
+        215
+      ],
+      "pairs": [
+        [
+          10,
+          248
+        ],
+        [
+          49,
+          215
+        ]
+      ],
+      "signed": true,
+      "alreadyKnown": false,
+      "calls": [
+        "0A82C"
+      ],
+      "valid": true,
+      "overlapsKnown": [],
+      "overlapsScalar": []
+    },
+    {
+      "address": "2210",
+      "kind": "2D",
+      "size": 12,
+      "bytes": [
+        5,
+        128,
+        0,
+        1,
+        8,
+        2,
+        44,
+        5,
+        77,
+        16,
+        255,
+        64
+      ],
+      "pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          44,
+          5
+        ],
+        [
+          77,
+          16
+        ],
+        [
+          255,
+          64
+        ]
+      ],
+      "signed": false,
+      "alreadyKnown": false,
+      "calls": [
+        "107B0"
+      ],
+      "valid": true,
+      "overlapsKnown": [],
+      "overlapsScalar": []
+    },
+    {
+      "address": "221C",
+      "kind": "2D",
+      "size": 12,
+      "bytes": [
+        5,
+        128,
+        0,
+        1,
+        8,
+        2,
+        44,
+        5,
+        77,
+        16,
+        255,
+        64
+      ],
+      "pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          44,
+          5
+        ],
+        [
+          77,
+          16
+        ],
+        [
+          255,
+          64
+        ]
+      ],
+      "signed": false,
+      "alreadyKnown": false,
+      "calls": [
+        "107B0"
+      ],
+      "valid": true,
+      "overlapsKnown": [],
+      "overlapsScalar": []
+    },
+    {
+      "address": "2228",
+      "kind": "2D",
+      "size": 10,
+      "bytes": [
+        4,
+        128,
+        8,
+        4,
+        16,
+        24,
+        128,
+        48,
+        240,
+        64
+      ],
+      "pairs": [
+        [
+          8,
+          4
+        ],
+        [
+          16,
+          24
+        ],
+        [
+          128,
+          48
+        ],
+        [
+          240,
+          64
+        ]
+      ],
+      "signed": false,
+      "alreadyKnown": true,
+      "calls": [
+        "107B0"
+      ],
+      "valid": true,
+      "overlapsKnown": [],
+      "overlapsScalar": []
+    },
+    {
+      "address": "2234",
+      "kind": "2D",
+      "size": 6,
+      "bytes": [
+        2,
+        32,
+        32,
+        0,
+        128,
+        242
+      ],
+      "pairs": [
+        [
+          32,
+          0
+        ],
+        [
+          128,
+          242
+        ]
+      ],
+      "signed": true,
+      "alreadyKnown": false,
+      "calls": [
+        "107B0"
+      ],
+      "valid": true,
+      "overlapsKnown": [],
+      "overlapsScalar": []
+    },
+    {
+      "address": "223C",
+      "kind": "2D",
+      "size": 6,
+      "bytes": [
+        2,
+        32,
+        32,
+        0,
+        128,
+        242
+      ],
+      "pairs": [
+        [
+          32,
+          0
+        ],
+        [
+          128,
+          242
+        ]
+      ],
+      "signed": true,
+      "alreadyKnown": false,
+      "calls": [
+        "107B0"
+      ],
+      "valid": true,
+      "overlapsKnown": [],
+      "overlapsScalar": []
+    },
+    {
+      "address": "2244",
+      "kind": "2D",
+      "size": 8,
+      "bytes": [
+        3,
+        32,
+        0,
+        254,
+        64,
+        208,
+        175,
+        128
+      ],
+      "pairs": [
+        [
+          0,
+          254
+        ],
+        [
+          64,
+          208
+        ],
+        [
+          175,
+          128
+        ]
+      ],
+      "signed": true,
+      "alreadyKnown": true,
+      "calls": [
+        "107B0"
+      ],
+      "valid": true,
+      "overlapsKnown": [],
+      "overlapsScalar": []
+    },
+    {
+      "address": "224E",
+      "kind": "2D",
+      "size": 6,
+      "bytes": [
+        2,
+        128,
+        154,
+        1,
+        165,
+        4
+      ],
+      "pairs": [
+        [
+          154,
+          1
+        ],
+        [
+          165,
+          4
+        ]
+      ],
+      "signed": false,
+      "alreadyKnown": false,
+      "calls": [
+        "10ACC"
+      ],
+      "valid": true,
+      "overlapsKnown": [],
+      "overlapsScalar": []
+    },
+    {
+      "address": "2256",
+      "kind": "2D",
+      "size": 8,
+      "bytes": [
+        3,
+        128,
+        120,
+        255,
+        128,
+        128,
+        136,
+        255
+      ],
+      "pairs": [
+        [
+          120,
+          255
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          136,
+          255
+        ]
+      ],
+      "signed": false,
+      "alreadyKnown": false,
+      "calls": [
+        "10ABA"
+      ],
+      "valid": true,
+      "overlapsKnown": [],
+      "overlapsScalar": []
+    },
+    {
+      "address": "225E",
+      "kind": "2D",
+      "size": 6,
+      "bytes": [
+        2,
+        128,
+        88,
+        4,
+        104,
+        1
+      ],
+      "pairs": [
+        [
+          88,
+          4
+        ],
+        [
+          104,
+          1
+        ]
+      ],
+      "signed": false,
+      "alreadyKnown": false,
+      "calls": [
+        "10ACC"
+      ],
+      "valid": true,
+      "overlapsKnown": [],
+      "overlapsScalar": []
+    },
+    {
+      "address": "2266",
+      "kind": "2D",
+      "size": 6,
+      "bytes": [
+        2,
+        128,
+        120,
+        255,
+        128,
+        96
+      ],
+      "pairs": [
+        [
+          120,
+          255
+        ],
+        [
+          128,
+          96
+        ]
+      ],
+      "signed": false,
+      "alreadyKnown": false,
+      "calls": [
+        "10ABA"
+      ],
+      "valid": true,
+      "overlapsKnown": [],
+      "overlapsScalar": []
+    },
+    {
+      "address": "403E",
+      "kind": "2D",
+      "size": 22,
+      "bytes": [
+        10,
+        128,
+        0,
+        213,
+        47,
+        173,
+        75,
+        158,
+        100,
+        148,
+        130,
+        138,
+        160,
+        128,
+        189,
+        118,
+        222,
+        103,
+        241,
+        88,
+        255,
+        71
+      ],
+      "pairs": [
+        [
+          0,
+          213
+        ],
+        [
+          47,
+          173
+        ],
+        [
+          75,
+          158
+        ],
+        [
+          100,
+          148
+        ],
+        [
+          130,
+          138
+        ],
+        [
+          160,
+          128
+        ],
+        [
+          189,
+          118
+        ],
+        [
+          222,
+          103
+        ],
+        [
+          241,
+          88
+        ],
+        [
+          255,
+          71
+        ]
+      ],
+      "signed": false,
+      "alreadyKnown": true,
+      "calls": [
+        "0CEA2",
+        "12024"
+      ],
+      "valid": true,
+      "overlapsKnown": [],
+      "overlapsScalar": []
+    },
+    {
+      "address": "4054",
+      "kind": "2D",
+      "size": 16,
+      "bytes": [
+        7,
+        128,
+        23,
+        228,
+        40,
+        208,
+        69,
+        188,
+        112,
+        168,
+        211,
+        128,
+        239,
+        108,
+        251,
+        88
+      ],
+      "pairs": [
+        [
+          23,
+          228
+        ],
+        [
+          40,
+          208
+        ],
+        [
+          69,
+          188
+        ],
+        [
+          112,
+          168
+        ],
+        [
+          211,
+          128
+        ],
+        [
+          239,
+          108
+        ],
+        [
+          251,
+          88
+        ]
+      ],
+      "signed": false,
+      "alreadyKnown": true,
+      "calls": [
+        "0CEA2",
+        "12024"
+      ],
+      "valid": true,
+      "overlapsKnown": [],
+      "overlapsScalar": []
+    }
+  ]
+}
