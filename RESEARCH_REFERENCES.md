@@ -35,3 +35,5 @@ Existing shared docs comparison at stock da94cf22f2fb78226043a81d7d4c8bb8033e104
 - [854 static SRAM byte-lane inventory](docs/en/05269854-ram-lanes.json) (RAM-LANES-09): all 2048 offsets, 1277 with direct lane references, 223 named offsets, separate peripheral entries and remaining candidates. Not native ownership proof.
 
 - [854 XDF](xdf/05269854.xdf), OPTIONS-XDF-10: 37 entries, including 27 reviewed flags; source and metadata checks only for expansion, full exact-ROM validation pending. Remaining RAM aliases handled per subsystem.
+
+- Stock S01 C-G: [RING-OWNERS-12 / SCHEDULE-13](https://github.com/DDex89/neon-sbec3-firmware/blob/cda5da12d3285c2b1d6491cc22c6f21ed4f65ef8/docs/en/s01-family-c-reset-shutdown.md#foreground-scheduling-delta--s01-ring-schedule-13-2026-12-04) — direct scratch owner and foreground order, C misfire implementation distinction, factory E/F/G initialization reference. Native last-writer/IRQ and prolonged shutdown open.
