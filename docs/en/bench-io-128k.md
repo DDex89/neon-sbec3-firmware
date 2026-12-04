@@ -410,3 +410,8 @@ code. Full lists: `python3 tools/fault_rows.py <image>`.
 | P1696 | 63 | EepromWriteService | RM. | RM. |
 | P1697 | 62 | SriMileageStore, Sub_120DC | RM. | RM. |
 | P1698 | 66 | CcdReceive | RM. | ... |
+
+
+### Separate 05269854 ADC/CCD evidence
+
+[854 ADC producer and multiplexed destination map](05269854-adc-ccd.md) and [RAM ownership](ram-map-128k.md#854-adc-and-ccd-ram-slice-adc-ram-07) document 19 acquisition destinations. The ADC result at F8328 feeds raw CCD $1C and fuel-level processing. No physical pin or full native qualification implied.
