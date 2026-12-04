@@ -23,3 +23,5 @@ Existing shared docs comparison at stock da94cf22f2fb78226043a81d7d4c8bb8033e104
 - [Canonical catalogue](docs/catalogue/05269854.md): EEPROM-REUSE-02, OPTIONS-DELTA-01, OPTIONS-XREF-02, OPTIONS-EXEC-03, OPTIONS-READERS-04, OPTIONS-DESCRIPTORS-05 and independent GPT evidence.
 - [Direct option branches](docs/en/05269854-option-xrefs.md), [additional reads](docs/en/05269854-option-readers.md), [descriptors and CCD](docs/en/05269854-option-descriptors.md).
 - [Port RAM](annotations/ports/05269854/ram.json), [port bits](annotations/ports/05269854/bits.json), [limited XDF](xdf/05269854.xdf). Source and isolated native checks do not imply complete integration or HIL qualification.
+
+- [ADC and CCD $1C producer](docs/en/05269854-adc-ccd.md): table-driven ADC destination F8328, source-level trace; physical pin and units remain open.
