@@ -336,4 +336,26 @@ They remain unallocated.
 
 ## Additional Family A ROM 05269854
 
-The four-ROM inventory above does not include 854. Its [independent port RAM annotations](../../annotations/ports/05269854/ram.json) contain 15 entries, including EEPROM state $F8486–$F848B. See [854 catalogue](../catalogue/05269854.md) for evidence and outstanding RAM ownership; the existing four-ROM coverage count must not be extended by assumption.
+The four-ROM inventory above does not include 854. Its [independent port RAM annotations](../../annotations/ports/05269854/ram.json) contained 15 entries before ADC-RAM-07, including EEPROM state $F8486–$F848B. See [854 catalogue](../catalogue/05269854.md) for evidence and outstanding RAM ownership; the existing four-ROM coverage count must not be extended by assumption.
+
+### 854 ADC and CCD RAM slice (ADC-RAM-07)
+
+[Source and descriptor evidence](../en/05269854-adc-ccd.md). All 19 unique direct or descriptor-selected destinations of ReadAnalogInputs are recorded below, including shared scratch. The new port dictionary has 40 explicit names (25 additions, including derived fuel-level/CCD state and the selector counter). These are source-verified names, not a new 2,048-byte native inventory.
+
+| Z offset | Symbol | Producer |
+|---|---|---|
+| 0269 | AdcSequence0Raw | sequence RJURR0 |
+| 050B | O2DownBank1Raw | sequence RJURR1 |
+| 0319 | AcSensorRaw | sequence RJURR2 |
+| 0337 | BatteryVolts | sequence RJURR3; other writers exist |
+| 0501 / 06CA | O2UpBank1Raw / AdcO2UpBank1Snapshot | sequence RJURR4 |
+| 0522 / 06CB | O2UpBank2Raw / AdcO2UpBank2Snapshot | sequence RJURR5 |
+| 031A | ThrottleRaw | sequence RJURR6 |
+| 0327 | ReadAnalogA4B | sequence RJURR7 |
+| 0316 / 0312 | BatteryTempAdcRaw / AirTempRaw | mux 0 |
+| 0314 / 031E | CoolantRaw / FlexSensorAdcRaw | mux 1 |
+| 0345 / 0346 | AdcMux2Result1 / AdcMux2Result2 | mux 2; physical meaning open |
+| 052C / 03B0 | O2DownBank2Raw / LookupResult | mux 3 |
+| 03B0 / 0328 | LookupResult / FuelSenderAdcRaw | mux 4 |
+
+03B0 is shared scratch, also written by Isr_IRQ2 and arithmetic routines; it is not a dedicated sensor value. 010B Count3s selects the mux slot, 024B FuelSenderFiltered, 046B FuelLevelScaled, 046C FuelSenderScaled, 0425 CcdTxId and 0462 CcdTxIndex are the related named consumers/state. Raw ADC names do not imply volts, temperature, physical connector mapping or independently qualified analog scaling. The original four-ROM native map and its coverage counts are unchanged.
