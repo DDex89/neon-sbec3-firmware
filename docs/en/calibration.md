@@ -409,9 +409,10 @@ which monitor.
 
 Two more data blocks of bank 0 are laid out with their entries decoded. `FaultStatusMap` ($758C,
 44 rows of 10 bytes) ties a fault table row to a monitor status byte and bit, and for the 22
-two-trip tests (rows 11-32, searched by `ObdFaultReport`) to a second pair: `MonFlags09D-09F` hold
-the pending bits (failed once, fault not reported yet) and `SwitchMonFlags`, `O2MonFlags`,
-`MonFlags65A` the result each monitor hands over (set = failed), so their bits now have P-codes (P0740,
+two-failure descriptors (rows 11–32 starting at $75FA), `ObdFaultReport` uses a second pair.
+`FaultTwoTripRows` at $7746 stores the count ($16). `ObdPriorFailSwitch`, `ObdPriorFailO2` and
+`ObdPriorFailMisc` hold prior-failure flags. `SwitchMonFlags`, `O2MonFlags` and `ObdResultMisc` hold
+monitor results (set = failed). The bits have P-code annotations (P0740,
 P1899, P0703, P0500, P1294, P0125, P1281, P0551, the O2 and fuel level codes). `BitCollectMaps`
 ($713B, 29 maps of 32 bytes) are the input of `CollectBits`: eight entries of RAM offset, mask and
 output bit build one byte, for the switch inputs and for the status bytes the SCI and bus messages
