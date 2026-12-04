@@ -1,5 +1,5 @@
 {
- "_comment": "Exact-ROM fuel/spark lookup shapes and operands; BARO tables and rev limiter scalars verified against stock CPU16 execution. Reviewed option scalars added by OPTIONS-XDF-10.",
+ "_comment": "Exact-ROM fuel/spark lookup shapes and operands; BARO tables and rev limiter scalars verified against stock CPU16 execution. Reviewed option scalars added by OPTIONS-XDF-10. CAL-SEMANTICS-13 adds four source-reviewed relocated curves; raw pressure retained pending unit qualification; published XDF not regenerated.",
  "tables": {
   "1497": {
    "name": "WotSpark",
@@ -16,6 +16,20 @@
    "y": "pos256",
    "z": "spark",
    "category": "Spark"
+  },
+  "4327": {
+   "name": "IacFieldDutyScale",
+   "category": "Idle",
+   "x": "raw",
+   "y": "pos256",
+   "desc": "CAL-SEMANTICS-13: relocated from $4333. RAM $0682,Z input, lookup at $0BFFA/$0C07C feeds $2044/$2109 3D maps. Prior exact-ROM curve equivalence; physical generator-duty interpretation remains inherited."
+  },
+  "4333": {
+   "name": "IacBaroScale",
+   "category": "Idle",
+   "x": "raw",
+   "y": "pos256",
+   "desc": "CAL-SEMANTICS-13: relocated from $433F. BARO raw byte enters Lookup2D at $0BF80/$0C0D4, supplies row positions to $218C/$21B5 maps. Prior exact-ROM curve equivalence; reference kPa conversion not independently qualified."
   },
   "033B": {
    "name": "BaroUpdateMapOffset",
@@ -60,6 +74,20 @@
    "y": "pos256",
    "z": "fuelcorr",
    "category": "Fuel"
+  },
+  "42B6": {
+   "name": "PurgeFuelRpm",
+   "category": "EVAP purge",
+   "x": "rpm32",
+   "y": "pos256",
+   "desc": "CAL-SEMANTICS-13: relocated from 04887050 $42C2; byte-identical curve. EngineRpm high byte enters Lookup2D at $0F850, result staged at $01F0,Z for normalized $140F lookup. Source context and previous exact-ROM relocation evidence; physical behavior not separately tested."
+  },
+  "42C0": {
+   "name": "PurgeFuelMapScale",
+   "category": "EVAP purge",
+   "x": "raw",
+   "y": "pos256",
+   "desc": "CAL-SEMANTICS-13: relocated from $42CC. MAP raw byte enters Lookup2D at $0F860, then supplies row input to Lookup3DNorm $140F. Reference kPa conversion not independently qualified for this ROM."
   }
  },
  "scalars": {
