@@ -1,0 +1,1981 @@
+{
+  "id": "SBEC3-stock/05269854/CAL-SELECTORS-14",
+  "sourcePin": "9590c6a6f9ae8be4aeb7080d328696af2d6d3cc8",
+  "method": "Extract special 2D table header and n raw pairs from target source, interpret flag20 as signed and flag40 zero as 256 for interpolation domain only; raw endpoint return remains byte 0. Compare normalized source Lookup2D until RTS; manual sibling uses existing full same-offset diff interval, not separate disassembly. MAP formula computed as source arithmetic model, not native replay.",
+  "stats": {
+    "lookupNormalizedLines": [
+      151,
+      151
+    ],
+    "lookupDifferences": [],
+    "manualSiblingLookupChangedRanges": [],
+    "manualSiblingRawScaleChangedRanges": [],
+    "mapFormula": "min(255, floor((244*ADC+5596)/256))",
+    "mapModelExamples": [
+      [
+        0,
+        21
+      ],
+      [
+        1,
+        22
+      ],
+      [
+        113,
+        129
+      ],
+      [
+        244,
+        254
+      ],
+      [
+        245,
+        255
+      ],
+      [
+        255,
+        255
+      ]
+    ],
+    "flag40": 10,
+    "flag40Zero": [
+      "1A33",
+      "1E86"
+    ],
+    "flag10": 4,
+    "flag20": 21,
+    "flag20Negative": 15
+  },
+  "rawScaleModel": [
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159,
+    160,
+    161,
+    161,
+    162,
+    163,
+    164,
+    165,
+    166,
+    167,
+    168,
+    169,
+    170,
+    171,
+    172,
+    173,
+    174,
+    175,
+    176,
+    177,
+    178,
+    179,
+    180,
+    181,
+    181,
+    182,
+    183,
+    184,
+    185,
+    186,
+    187,
+    188,
+    189,
+    190,
+    191,
+    192,
+    193,
+    194,
+    195,
+    196,
+    197,
+    198,
+    199,
+    200,
+    201,
+    202,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211,
+    212,
+    213,
+    214,
+    215,
+    216,
+    217,
+    218,
+    219,
+    220,
+    221,
+    222,
+    222,
+    223,
+    224,
+    225,
+    226,
+    227,
+    228,
+    229,
+    230,
+    231,
+    232,
+    233,
+    234,
+    235,
+    236,
+    237,
+    238,
+    239,
+    240,
+    241,
+    242,
+    242,
+    243,
+    244,
+    245,
+    246,
+    247,
+    248,
+    249,
+    250,
+    251,
+    252,
+    253,
+    254,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255,
+    255
+  ],
+  "rows": [
+    {
+      "address": "0533",
+      "name": "CrankVacuumFactor",
+      "flag": 64,
+      "pairs": [
+        {
+          "x": 0,
+          "rawY": 255,
+          "interpretedY": 255
+        },
+        {
+          "x": 65,
+          "rawY": 246,
+          "interpretedY": 246
+        },
+        {
+          "x": 130,
+          "rawY": 236,
+          "interpretedY": 236
+        },
+        {
+          "x": 255,
+          "rawY": 223,
+          "interpretedY": 223
+        }
+      ],
+      "referenceUnits": {
+        "x": "kpa",
+        "y": "mult256",
+        "z": null
+      },
+      "containsZero": false,
+      "containsSignedNegative": false,
+      "referenceConsumerWindows": [
+        [
+          "NEGD ",
+          "STD >Scratch6,Z",
+          "LDX #CrankVacuumFactor",
+          "LDAA >ManifoldVacuum,Z",
+          "JSR Lookup2D",
+          "CLRB ",
+          "STD >Scratch8,Z"
+        ]
+      ],
+      "targetConsumerWindows": [
+        [
+          "NEGD ",
+          "STD $01F6,Z",
+          "LDX #Tab2D_0533",
+          "LDAA $0324,Z",
+          "JSR Lookup2D",
+          "CLRB ",
+          "STD $01F8,Z"
+        ]
+      ]
+    },
+    {
+      "address": "06A6",
+      "name": "TipInThrottleIndex",
+      "flag": 16,
+      "pairs": [
+        {
+          "x": 0,
+          "rawY": 1,
+          "interpretedY": 1
+        },
+        {
+          "x": 9,
+          "rawY": 2,
+          "interpretedY": 2
+        },
+        {
+          "x": 18,
+          "rawY": 3,
+          "interpretedY": 3
+        },
+        {
+          "x": 26,
+          "rawY": 4,
+          "interpretedY": 4
+        },
+        {
+          "x": 34,
+          "rawY": 5,
+          "interpretedY": 5
+        },
+        {
+          "x": 42,
+          "rawY": 6,
+          "interpretedY": 6
+        },
+        {
+          "x": 67,
+          "rawY": 7,
+          "interpretedY": 7
+        },
+        {
+          "x": 92,
+          "rawY": 8,
+          "interpretedY": 8
+        },
+        {
+          "x": 112,
+          "rawY": 9,
+          "interpretedY": 9
+        }
+      ],
+      "referenceUnits": {
+        "x": "raw",
+        "y": "raw",
+        "z": null
+      },
+      "containsZero": false,
+      "containsSignedNegative": false,
+      "referenceConsumerWindows": [
+        [
+          "CMPB >TipInRpmMax",
+          "LBCC L06DD4",
+          "LDX #TipInThrottleIndex",
+          "LDAA >ThrottleAboveClosed,Z",
+          "JSR Lookup2D",
+          "BEQ L06CAE",
+          "CMPA #$09"
+        ]
+      ],
+      "targetConsumerWindows": [
+        [
+          "CMPB $06EE",
+          "LBCC L06DD4",
+          "LDX #Tab2D_06A6",
+          "LDAA $031B,Z",
+          "JSR Lookup2D",
+          "BEQ L06CAE",
+          "CMPA #$09"
+        ]
+      ]
+    },
+    {
+      "address": "06BA",
+      "name": "TipInRateIndex",
+      "flag": 16,
+      "pairs": [
+        {
+          "x": 2,
+          "rawY": 1,
+          "interpretedY": 1
+        },
+        {
+          "x": 3,
+          "rawY": 2,
+          "interpretedY": 2
+        },
+        {
+          "x": 4,
+          "rawY": 3,
+          "interpretedY": 3
+        },
+        {
+          "x": 5,
+          "rawY": 4,
+          "interpretedY": 4
+        },
+        {
+          "x": 6,
+          "rawY": 5,
+          "interpretedY": 5
+        },
+        {
+          "x": 7,
+          "rawY": 6,
+          "interpretedY": 6
+        },
+        {
+          "x": 14,
+          "rawY": 7,
+          "interpretedY": 7
+        },
+        {
+          "x": 20,
+          "rawY": 8,
+          "interpretedY": 8
+        },
+        {
+          "x": 30,
+          "rawY": 9,
+          "interpretedY": 9
+        }
+      ],
+      "referenceUnits": {
+        "x": "raw",
+        "y": "raw",
+        "z": null
+      },
+      "containsZero": false,
+      "containsSignedNegative": false,
+      "referenceConsumerWindows": [
+        [
+          "MUL ",
+          "STAB >Scratch0,Z",
+          "LDX #TipInRateIndex",
+          "LDAA >Scratch4,Z",
+          "JSR Lookup2D",
+          "BEQ L06CC8",
+          "CMPA #$09"
+        ]
+      ],
+      "targetConsumerWindows": [
+        [
+          "MUL ",
+          "STAB $01F0,Z",
+          "LDX #Tab2D_06BA",
+          "LDAA $01F4,Z",
+          "JSR Lookup2D",
+          "BEQ L06CC8",
+          "CMPA #$09"
+        ]
+      ]
+    },
+    {
+      "address": "0EB0",
+      "name": "TpsFilterRiseCoolant",
+      "flag": 64,
+      "pairs": [
+        {
+          "x": 99,
+          "rawY": 51,
+          "interpretedY": 51
+        },
+        {
+          "x": 144,
+          "rawY": 110,
+          "interpretedY": 110
+        },
+        {
+          "x": 210,
+          "rawY": 192,
+          "interpretedY": 192
+        }
+      ],
+      "referenceUnits": {
+        "x": "tempc",
+        "y": "raw",
+        "z": null
+      },
+      "containsZero": false,
+      "containsSignedNegative": false,
+      "referenceConsumerWindows": [
+        [
+          "BEQ L07EE6",
+          "BCC L07EC4",
+          "LDX #TpsFilterRiseCoolant",
+          "LDAA >StartCoolantTemp,Z",
+          "JSR Lookup2D",
+          "STAA >TpsFilterCoef,Z",
+          "BRA L07EE6"
+        ]
+      ],
+      "targetConsumerWindows": [
+        [
+          "BEQ L07EE6",
+          "BCC L07EC4",
+          "LDX #Tab2D_0EB0",
+          "LDAA $0331,Z",
+          "JSR Lookup2D",
+          "STAA $0330,Z",
+          "BRA L07EE6"
+        ]
+      ]
+    },
+    {
+      "address": "0ED6",
+      "name": "Tab2D_0ED6",
+      "flag": 64,
+      "pairs": [
+        {
+          "x": 99,
+          "rawY": 15,
+          "interpretedY": 15
+        },
+        {
+          "x": 144,
+          "rawY": 14,
+          "interpretedY": 14
+        },
+        {
+          "x": 205,
+          "rawY": 16,
+          "interpretedY": 16
+        }
+      ],
+      "referenceUnits": null,
+      "containsZero": false,
+      "containsSignedNegative": false,
+      "referenceConsumerWindows": [
+        [
+          "BEQ L07EA6",
+          "BCC L07E84",
+          "LDX #Tab2D_0ED6",
+          "LDAA >StartCoolantTemp,Z",
+          "JSR Lookup2D",
+          "STAA >MapFilterCoef,Z",
+          "BRA L07EA6"
+        ]
+      ],
+      "targetConsumerWindows": [
+        [
+          "BEQ L07EA6",
+          "BCC L07E84",
+          "LDX #Tab2D_0ED6",
+          "LDAA $0331,Z",
+          "JSR Lookup2D",
+          "STAA $032C,Z",
+          "BRA L07EA6"
+        ]
+      ]
+    },
+    {
+      "address": "0F64",
+      "name": "TpsFilterFallCoolant",
+      "flag": 64,
+      "pairs": [
+        {
+          "x": 146,
+          "rawY": 24,
+          "interpretedY": 24
+        },
+        {
+          "x": 177,
+          "rawY": 36,
+          "interpretedY": 36
+        },
+        {
+          "x": 205,
+          "rawY": 48,
+          "interpretedY": 48
+        }
+      ],
+      "referenceUnits": {
+        "x": "tempc",
+        "y": "raw",
+        "z": null
+      },
+      "containsZero": false,
+      "containsSignedNegative": false,
+      "referenceConsumerWindows": [
+        [
+          "STAA >TpsFilterCoef,Z",
+          "BRA L07EE6",
+          "LDX #TpsFilterFallCoolant",
+          "LDAA >StartCoolantTemp,Z",
+          "JSR Lookup2D",
+          "STAA >TpsFilterCoef,Z",
+          "TZX "
+        ]
+      ],
+      "targetConsumerWindows": [
+        [
+          "STAA $0330,Z",
+          "BRA L07EE6",
+          "LDX #Tab2D_0F64",
+          "LDAA $0331,Z",
+          "JSR Lookup2D",
+          "STAA $0330,Z",
+          "TZX "
+        ]
+      ]
+    },
+    {
+      "address": "0F73",
+      "name": "MapFilterFallCoolant",
+      "flag": 64,
+      "pairs": [
+        {
+          "x": 146,
+          "rawY": 16,
+          "interpretedY": 16
+        },
+        {
+          "x": 177,
+          "rawY": 34,
+          "interpretedY": 34
+        },
+        {
+          "x": 205,
+          "rawY": 40,
+          "interpretedY": 40
+        }
+      ],
+      "referenceUnits": {
+        "x": "tempc",
+        "y": "raw",
+        "z": null
+      },
+      "containsZero": false,
+      "containsSignedNegative": false,
+      "referenceConsumerWindows": [
+        [
+          "STAA >MapFilterCoef,Z",
+          "BRA L07EA6",
+          "LDX #MapFilterFallCoolant",
+          "LDAA >StartCoolantTemp,Z",
+          "JSR Lookup2D",
+          "STAA >MapFilterCoef,Z",
+          "TZX "
+        ]
+      ],
+      "targetConsumerWindows": [
+        [
+          "STAA $032C,Z",
+          "BRA L07EA6",
+          "LDX #Tab2D_0F73",
+          "LDAA $0331,Z",
+          "JSR Lookup2D",
+          "STAA $032C,Z",
+          "TZX "
+        ]
+      ]
+    },
+    {
+      "address": "10EE",
+      "name": "ReturnlessFuelScale",
+      "flag": 64,
+      "pairs": [
+        {
+          "x": 0,
+          "rawY": 255,
+          "interpretedY": 255
+        },
+        {
+          "x": 65,
+          "rawY": 246,
+          "interpretedY": 246
+        },
+        {
+          "x": 130,
+          "rawY": 236,
+          "interpretedY": 236
+        },
+        {
+          "x": 255,
+          "rawY": 223,
+          "interpretedY": 223
+        }
+      ],
+      "referenceUnits": {
+        "x": "kpa",
+        "y": "mult256",
+        "z": null
+      },
+      "containsZero": false,
+      "containsSignedNegative": false,
+      "referenceConsumerWindows": [
+        [
+          "LDE >Scratch4,Z",
+          "JSR FlexFactorApply",
+          "LDX #ReturnlessFuelScale",
+          "LDAA >ManifoldVacuum,Z",
+          "JSR Lookup2D",
+          "BEQ L06D82",
+          "CLRB "
+        ],
+        [
+          "JSR ScaleByFraction",
+          "LSRE ",
+          "LDX #ReturnlessFuelScale",
+          "LDAA >ManifoldVacuum,Z",
+          "JSR Lookup2D",
+          "BEQ L0713C",
+          "CLRB "
+        ]
+      ],
+      "targetConsumerWindows": [
+        [
+          "LDE $01F4,Z",
+          "JSR FlexFactorApply",
+          "LDX #Tab2D_10EE",
+          "LDAA $0324,Z",
+          "JSR Lookup2D",
+          "BEQ L06D82",
+          "CLRB "
+        ],
+        [
+          "JSR ScaleByFraction",
+          "LSRE ",
+          "LDX #Tab2D_10EE",
+          "LDAA $0324,Z",
+          "JSR Lookup2D",
+          "BEQ L0713C",
+          "CLRB "
+        ]
+      ]
+    },
+    {
+      "address": "1489",
+      "name": "HotEngineEnrich",
+      "flag": 64,
+      "pairs": [
+        {
+          "x": 255,
+          "rawY": 255,
+          "interpretedY": 255
+        }
+      ],
+      "referenceUnits": {
+        "x": "tempc",
+        "y": "raw",
+        "z": null
+      },
+      "containsZero": false,
+      "containsSignedNegative": false,
+      "referenceConsumerWindows": [
+        [
+          "CMPA >HotEngineCoolantMin",
+          "BCS L07544",
+          "LDX #HotEngineEnrich",
+          "JSR Lookup2D",
+          "STAA >HotEnrich,Z",
+          "BSET >FuelModeFlags2,Z,#$02",
+          "BRA L0754A"
+        ]
+      ],
+      "targetConsumerWindows": [
+        [
+          "CMPA $1484",
+          "BCS L07544",
+          "LDX #Tab2D_1489",
+          "JSR Lookup2D",
+          "STAA $05D8,Z",
+          "BSET >FuelModeFlags2,Z,#$02",
+          "BRA L0754A"
+        ]
+      ]
+    },
+    {
+      "address": "19A1",
+      "name": "AfterStartSparkMin",
+      "flag": 32,
+      "pairs": [
+        {
+          "x": 255,
+          "rawY": 224,
+          "interpretedY": -32
+        }
+      ],
+      "referenceUnits": {
+        "x": "raw",
+        "y": "spark",
+        "z": null
+      },
+      "containsZero": false,
+      "containsSignedNegative": true,
+      "referenceConsumerWindows": [
+        [
+          "SUBD <Temp4FC,Z",
+          "XGDY ",
+          "LDX #AfterStartSparkMin",
+          "LDAA >SparkStartTime,Z",
+          "JSR Lookup2D",
+          "SXT ",
+          "STD <Temp4FC,Z"
+        ]
+      ],
+      "targetConsumerWindows": [
+        [
+          "SUBD $FC,Z",
+          "XGDY ",
+          "LDX #Tab2D_19A1",
+          "LDAA $0650,Z",
+          "JSR Lookup2D",
+          "SXT ",
+          "STD $FC,Z"
+        ]
+      ]
+    },
+    {
+      "address": "19E5",
+      "name": "DecelSpark",
+      "flag": 32,
+      "pairs": [
+        {
+          "x": 255,
+          "rawY": 0,
+          "interpretedY": 0
+        }
+      ],
+      "referenceUnits": {
+        "x": "raw",
+        "y": "spark",
+        "z": null
+      },
+      "containsZero": true,
+      "containsSignedNegative": false,
+      "referenceConsumerWindows": [
+        [
+          "LDAA >DecelFuelFactor,Z",
+          "BEQ L1C41C",
+          "LDX #DecelSpark",
+          "JSR Lookup2D",
+          "RTS ",
+          "LDAA >ThrottleAboveClosed,Z",
+          "CLRB "
+        ]
+      ],
+      "targetConsumerWindows": [
+        [
+          "LDAA $0591,Z",
+          "BEQ L1C41C",
+          "LDX #Tab2D_19E5",
+          "JSR Lookup2D",
+          "RTS ",
+          "LDAA $031B,Z",
+          "CLRB "
+        ]
+      ]
+    },
+    {
+      "address": "1A33",
+      "name": "BaroSparkRpmWeight",
+      "flag": 64,
+      "pairs": [
+        {
+          "x": 30,
+          "rawY": 0,
+          "interpretedY": 256
+        },
+        {
+          "x": 47,
+          "rawY": 1,
+          "interpretedY": 1
+        }
+      ],
+      "referenceUnits": {
+        "x": "rpm32",
+        "y": "mult256",
+        "z": null
+      },
+      "containsZero": true,
+      "containsSignedNegative": false,
+      "referenceConsumerWindows": [
+        [
+          "JSR Lookup2D",
+          "STAA $02,Y",
+          "LDX #BaroSparkRpmWeight",
+          "LDAA >EngineRpm,Z",
+          "JSR Lookup2D",
+          "LDAA $02,Y",
+          "TSTB "
+        ]
+      ],
+      "targetConsumerWindows": [
+        [
+          "JSR Lookup2D",
+          "STAA $02,Y",
+          "LDX #Tab2D_1A33",
+          "LDAA >EngineRpm,Z",
+          "JSR Lookup2D",
+          "LDAA $02,Y",
+          "TSTB "
+        ]
+      ]
+    },
+    {
+      "address": "1A88",
+      "name": "Tab2D_1A88",
+      "flag": 32,
+      "pairs": [
+        {
+          "x": 110,
+          "rawY": 12,
+          "interpretedY": 12
+        },
+        {
+          "x": 177,
+          "rawY": 246,
+          "interpretedY": -10
+        }
+      ],
+      "referenceUnits": null,
+      "containsZero": false,
+      "containsSignedNegative": true,
+      "referenceConsumerWindows": [
+        [
+          "BRSET >Options0325,#$20,L1C122",
+          "BRSET >DriveFlags,Z,#$20,L1C12C",
+          "LDX #Tab2D_1A88",
+          "JSR Lookup2D",
+          "BRA L1C138",
+          "LDX #Tab2D_1A92",
+          "JSR Lookup2D"
+        ]
+      ],
+      "targetConsumerWindows": [
+        [
+          "BRSET $0325,#$20,L1C122",
+          "BRSET >DriveFlags,Z,#$20,L1C12C",
+          "LDX #Tab2D_1A88",
+          "JSR Lookup2D",
+          "BRA L1C138",
+          "LDX #Tab2D_1A92",
+          "JSR Lookup2D"
+        ]
+      ]
+    },
+    {
+      "address": "1A92",
+      "name": "Tab2D_1A92",
+      "flag": 32,
+      "pairs": [
+        {
+          "x": 110,
+          "rawY": 18,
+          "interpretedY": 18
+        },
+        {
+          "x": 177,
+          "rawY": 0,
+          "interpretedY": 0
+        }
+      ],
+      "referenceUnits": null,
+      "containsZero": true,
+      "containsSignedNegative": false,
+      "referenceConsumerWindows": [
+        [
+          "JSR Lookup2D",
+          "BRA L1C138",
+          "LDX #Tab2D_1A92",
+          "JSR Lookup2D",
+          "BRA L1C138",
+          "CLRA ",
+          "RTS "
+        ]
+      ],
+      "targetConsumerWindows": [
+        [
+          "JSR Lookup2D",
+          "BRA L1C138",
+          "LDX #Tab2D_1A92",
+          "JSR Lookup2D",
+          "BRA L1C138",
+          "CLRA ",
+          "RTS "
+        ]
+      ]
+    },
+    {
+      "address": "1AE5",
+      "name": "AirTempSparkMap",
+      "flag": 32,
+      "pairs": [
+        {
+          "x": 146,
+          "rawY": 240,
+          "interpretedY": -16
+        },
+        {
+          "x": 162,
+          "rawY": 234,
+          "interpretedY": -22
+        }
+      ],
+      "referenceUnits": {
+        "x": "kpa",
+        "y": "spark",
+        "z": null
+      },
+      "containsZero": false,
+      "containsSignedNegative": true,
+      "referenceConsumerWindows": [
+        [
+          "CLR $02,Y",
+          "LDAA >Map,Z",
+          "LDX #AirTempSparkMap",
+          "JSR Lookup2D",
+          "BPL L1C02A",
+          "NEGA ",
+          "INC $02,Y"
+        ]
+      ],
+      "targetConsumerWindows": [
+        [
+          "CLR $02,Y",
+          "LDAA >Map,Z",
+          "LDX #Tab2D_1AE5",
+          "JSR Lookup2D",
+          "BPL L1C02A",
+          "NEGA ",
+          "INC $02,Y"
+        ]
+      ]
+    },
+    {
+      "address": "1C41",
+      "name": "AcSparkRateUp",
+      "flag": 32,
+      "pairs": [
+        {
+          "x": 255,
+          "rawY": 0,
+          "interpretedY": 0
+        }
+      ],
+      "referenceUnits": {
+        "x": "raw",
+        "y": "spark",
+        "z": null
+      },
+      "containsZero": true,
+      "containsSignedNegative": false,
+      "referenceConsumerWindows": [
+        [
+          "LDAB #$FF",
+          "TBA ",
+          "LDX #AcSparkRateUp",
+          "JSR Lookup2D",
+          "PSHA ",
+          "LDAA >Map,Z",
+          "LDX #AcSparkMapLimit"
+        ]
+      ],
+      "targetConsumerWindows": [
+        [
+          "LDAB #$FF",
+          "TBA ",
+          "LDX #Tab2D_1C41",
+          "JSR Lookup2D",
+          "PSHA ",
+          "LDAA >Map,Z",
+          "LDX #Tab2D_1C59"
+        ]
+      ]
+    },
+    {
+      "address": "1C49",
+      "name": "AcSparkRateDown",
+      "flag": 32,
+      "pairs": [
+        {
+          "x": 0,
+          "rawY": 0,
+          "interpretedY": 0
+        },
+        {
+          "x": 36,
+          "rawY": 0,
+          "interpretedY": 0
+        },
+        {
+          "x": 40,
+          "rawY": 236,
+          "interpretedY": -20
+        }
+      ],
+      "referenceUnits": {
+        "x": "raw",
+        "y": "spark",
+        "z": null
+      },
+      "containsZero": true,
+      "containsSignedNegative": true,
+      "referenceConsumerWindows": [],
+      "targetConsumerWindows": []
+    },
+    {
+      "address": "1C51",
+      "name": "AcSparkRateDownAcOn",
+      "flag": 32,
+      "pairs": [
+        {
+          "x": 0,
+          "rawY": 0,
+          "interpretedY": 0
+        },
+        {
+          "x": 36,
+          "rawY": 0,
+          "interpretedY": 0
+        },
+        {
+          "x": 40,
+          "rawY": 240,
+          "interpretedY": -16
+        }
+      ],
+      "referenceUnits": {
+        "x": "raw",
+        "y": "spark",
+        "z": null
+      },
+      "containsZero": true,
+      "containsSignedNegative": true,
+      "referenceConsumerWindows": [],
+      "targetConsumerWindows": []
+    },
+    {
+      "address": "1C59",
+      "name": "AcSparkMapLimit",
+      "flag": 32,
+      "pairs": [
+        {
+          "x": 178,
+          "rawY": 247,
+          "interpretedY": -9
+        },
+        {
+          "x": 227,
+          "rawY": 251,
+          "interpretedY": -5
+        }
+      ],
+      "referenceUnits": {
+        "x": "kpa",
+        "y": "spark",
+        "z": null
+      },
+      "containsZero": false,
+      "containsSignedNegative": true,
+      "referenceConsumerWindows": [
+        [
+          "PSHA ",
+          "LDAA >Map,Z",
+          "LDX #AcSparkMapLimit",
+          "JSR Lookup2D",
+          "PULB ",
+          "CBA ",
+          "BLE L1C702"
+        ]
+      ],
+      "targetConsumerWindows": [
+        [
+          "PSHA ",
+          "LDAA >Map,Z",
+          "LDX #Tab2D_1C59",
+          "JSR Lookup2D",
+          "PULB ",
+          "CBA ",
+          "BLE L1C702"
+        ]
+      ]
+    },
+    {
+      "address": "1D64",
+      "name": "Tab2D_1D64",
+      "flag": 32,
+      "pairs": [
+        {
+          "x": 121,
+          "rawY": 8,
+          "interpretedY": 8
+        },
+        {
+          "x": 123,
+          "rawY": 4,
+          "interpretedY": 4
+        },
+        {
+          "x": 126,
+          "rawY": 0,
+          "interpretedY": 0
+        }
+      ],
+      "referenceUnits": null,
+      "containsZero": true,
+      "containsSignedNegative": false,
+      "referenceConsumerWindows": [],
+      "targetConsumerWindows": []
+    },
+    {
+      "address": "1D70",
+      "name": "Tab2D_1D70",
+      "flag": 32,
+      "pairs": [
+        {
+          "x": 130,
+          "rawY": 0,
+          "interpretedY": 0
+        },
+        {
+          "x": 133,
+          "rawY": 252,
+          "interpretedY": -4
+        },
+        {
+          "x": 136,
+          "rawY": 248,
+          "interpretedY": -8
+        },
+        {
+          "x": 139,
+          "rawY": 248,
+          "interpretedY": -8
+        },
+        {
+          "x": 154,
+          "rawY": 224,
+          "interpretedY": -32
+        }
+      ],
+      "referenceUnits": null,
+      "containsZero": true,
+      "containsSignedNegative": true,
+      "referenceConsumerWindows": [
+        [
+          "BRSET >Options0325,#$20,L0A4E4",
+          "BRCLR >DriveFlags,Z,#$20,L0A4E4",
+          "LDX #Tab2D_1D70",
+          "JSR Lookup2D",
+          "STAA $0696,Z",
+          "BRSET >IdleFlags7,Z,#$20,L0A4FE",
+          "CLR >IacStepSum,Z"
+        ]
+      ],
+      "targetConsumerWindows": [
+        [
+          "BRSET $0325,#$20,L0A4E4",
+          "BRCLR >DriveFlags,Z,#$20,L0A4E4",
+          "LDX #Tab2D_1D70",
+          "JSR Lookup2D",
+          "STAA $0696,Z",
+          "BRSET $0667,Z,#$20,L0A4FE",
+          "CLR $0692,Z"
+        ]
+      ]
+    },
+    {
+      "address": "1D7C",
+      "name": "Tab2D_1D7C",
+      "flag": 32,
+      "pairs": [
+        {
+          "x": 105,
+          "rawY": 16,
+          "interpretedY": 16
+        },
+        {
+          "x": 112,
+          "rawY": 8,
+          "interpretedY": 8
+        },
+        {
+          "x": 119,
+          "rawY": 4,
+          "interpretedY": 4
+        },
+        {
+          "x": 123,
+          "rawY": 0,
+          "interpretedY": 0
+        }
+      ],
+      "referenceUnits": null,
+      "containsZero": true,
+      "containsSignedNegative": false,
+      "referenceConsumerWindows": [],
+      "targetConsumerWindows": []
+    },
+    {
+      "address": "1D88",
+      "name": "Tab2D_1D88",
+      "flag": 32,
+      "pairs": [
+        {
+          "x": 133,
+          "rawY": 0,
+          "interpretedY": 0
+        },
+        {
+          "x": 139,
+          "rawY": 252,
+          "interpretedY": -4
+        },
+        {
+          "x": 144,
+          "rawY": 248,
+          "interpretedY": -8
+        },
+        {
+          "x": 151,
+          "rawY": 240,
+          "interpretedY": -16
+        }
+      ],
+      "referenceUnits": null,
+      "containsZero": true,
+      "containsSignedNegative": true,
+      "referenceConsumerWindows": [],
+      "targetConsumerWindows": []
+    },
+    {
+      "address": "1D96",
+      "name": "IdleStepClose",
+      "flag": 32,
+      "pairs": [
+        {
+          "x": 129,
+          "rawY": 0,
+          "interpretedY": 0
+        },
+        {
+          "x": 130,
+          "rawY": 254,
+          "interpretedY": -2
+        },
+        {
+          "x": 131,
+          "rawY": 254,
+          "interpretedY": -2
+        }
+      ],
+      "referenceUnits": {
+        "x": "raw",
+        "y": "raw",
+        "z": null
+      },
+      "containsZero": true,
+      "containsSignedNegative": true,
+      "referenceConsumerWindows": [
+        [
+          "LBNE L0A61C",
+          "LDAA >ScratchE,Z",
+          "LDX #IdleStepClose",
+          "JSR Lookup2D",
+          "STAA >IacStep,Z",
+          "ADDA >IacStepSum,Z",
+          "BVC L0A58C"
+        ]
+      ],
+      "targetConsumerWindows": [
+        [
+          "LBNE L0A61C",
+          "LDAA $01FE,Z",
+          "LDX #Tab2D_1D96",
+          "JSR Lookup2D",
+          "STAA $0697,Z",
+          "ADDA $0692,Z",
+          "BVC L0A58C"
+        ]
+      ]
+    },
+    {
+      "address": "1D9E",
+      "name": "IdleStepOpen",
+      "flag": 32,
+      "pairs": [
+        {
+          "x": 125,
+          "rawY": 2,
+          "interpretedY": 2
+        },
+        {
+          "x": 126,
+          "rawY": 2,
+          "interpretedY": 2
+        },
+        {
+          "x": 127,
+          "rawY": 0,
+          "interpretedY": 0
+        }
+      ],
+      "referenceUnits": {
+        "x": "raw",
+        "y": "raw",
+        "z": null
+      },
+      "containsZero": true,
+      "containsSignedNegative": false,
+      "referenceConsumerWindows": [
+        [
+          "LBNE L0A61C",
+          "LDAA >ScratchE,Z",
+          "LDX #IdleStepOpen",
+          "JSR Lookup2D",
+          "STAA >IacStep,Z",
+          "ADDA >IacStepSum,Z",
+          "BVC L0A5FA"
+        ]
+      ],
+      "targetConsumerWindows": [
+        [
+          "LBNE L0A61C",
+          "LDAA $01FE,Z",
+          "LDX #Tab2D_1D9E",
+          "JSR Lookup2D",
+          "STAA $0697,Z",
+          "ADDA $0692,Z",
+          "BVC L0A5FA"
+        ]
+      ]
+    },
+    {
+      "address": "1E18",
+      "name": "IdleRateFilterCoolant",
+      "flag": 64,
+      "pairs": [
+        {
+          "x": 99,
+          "rawY": 26,
+          "interpretedY": 26
+        },
+        {
+          "x": 121,
+          "rawY": 64,
+          "interpretedY": 64
+        }
+      ],
+      "referenceUnits": {
+        "x": "tempc",
+        "y": "raw",
+        "z": null
+      },
+      "containsZero": false,
+      "containsSignedNegative": false,
+      "referenceConsumerWindows": [
+        [
+          "STX >IdleRpmRate,Z",
+          "LDAA >CoolantTemp,Z",
+          "LDX #IdleRateFilterCoolant",
+          "JSR Lookup2D",
+          "STAA $01FF,Z",
+          "LDD >IdleRpmRateFiltered,Z",
+          "LDE >IdleRpmRate,Z"
+        ]
+      ],
+      "targetConsumerWindows": [
+        [
+          "STX $065E,Z",
+          "LDAA $0333,Z",
+          "LDX #Tab2D_1E18",
+          "JSR Lookup2D",
+          "STAA $01FF,Z",
+          "LDD $065C,Z",
+          "LDE $065E,Z"
+        ]
+      ]
+    },
+    {
+      "address": "1E7C",
+      "name": "IdleStepOpenScale",
+      "flag": 16,
+      "pairs": [
+        {
+          "x": 0,
+          "rawY": 4,
+          "interpretedY": 4
+        },
+        {
+          "x": 16,
+          "rawY": 2,
+          "interpretedY": 2
+        },
+        {
+          "x": 123,
+          "rawY": 0,
+          "interpretedY": 0
+        }
+      ],
+      "referenceUnits": {
+        "x": "raw",
+        "y": "raw",
+        "z": null
+      },
+      "containsZero": true,
+      "containsSignedNegative": false,
+      "referenceConsumerWindows": [
+        [
+          "BRA L0A61C",
+          "LDAA >ScratchE,Z",
+          "LDX #IdleStepOpenScale",
+          "JSR Lookup2D",
+          "CLRA ",
+          "TDE ",
+          "LDAA $01FC,Z"
+        ]
+      ],
+      "targetConsumerWindows": [
+        [
+          "BRA L0A61C",
+          "LDAA $01FE,Z",
+          "LDX #Tab2D_1E7C",
+          "JSR Lookup2D",
+          "CLRA ",
+          "TDE ",
+          "LDAA $01FC,Z"
+        ]
+      ]
+    },
+    {
+      "address": "1E86",
+      "name": "IdleStepOpenFactor",
+      "flag": 64,
+      "pairs": [
+        {
+          "x": 57,
+          "rawY": 0,
+          "interpretedY": 256
+        },
+        {
+          "x": 59,
+          "rawY": 154,
+          "interpretedY": 154
+        },
+        {
+          "x": 126,
+          "rawY": 154,
+          "interpretedY": 154
+        },
+        {
+          "x": 152,
+          "rawY": 77,
+          "interpretedY": 77
+        }
+      ],
+      "referenceUnits": {
+        "x": "raw",
+        "y": "raw",
+        "z": null
+      },
+      "containsZero": true,
+      "containsSignedNegative": false,
+      "referenceConsumerWindows": [
+        [
+          "TDE ",
+          "LDAA $01FC,Z",
+          "LDX #IdleStepOpenFactor",
+          "JSR Lookup2D",
+          "STAB >IdleStepOpenValue,Z",
+          "BNE L0A5D2",
+          "LDAA #$01"
+        ]
+      ],
+      "targetConsumerWindows": [
+        [
+          "TDE ",
+          "LDAA $01FC,Z",
+          "LDX #Tab2D_1E86",
+          "JSR Lookup2D",
+          "STAB $0693,Z",
+          "BNE L0A5D2",
+          "LDAA #$01"
+        ]
+      ]
+    },
+    {
+      "address": "1E90",
+      "name": "IdleStepCloseScale",
+      "flag": 16,
+      "pairs": [
+        {
+          "x": 128,
+          "rawY": 0,
+          "interpretedY": 0
+        },
+        {
+          "x": 133,
+          "rawY": 1,
+          "interpretedY": 1
+        },
+        {
+          "x": 255,
+          "rawY": 2,
+          "interpretedY": 2
+        }
+      ],
+      "referenceUnits": {
+        "x": "raw",
+        "y": "raw",
+        "z": null
+      },
+      "containsZero": true,
+      "containsSignedNegative": false,
+      "referenceConsumerWindows": [
+        [
+          "TST >IdleLoopHold,Z",
+          "LBNE L0A624",
+          "LDX #IdleStepCloseScale",
+          "JSR Lookup2D",
+          "CLRA ",
+          "NEGD ",
+          "TDE "
+        ]
+      ],
+      "targetConsumerWindows": [
+        [
+          "TST $06AB,Z",
+          "LBNE L0A624",
+          "LDX #Tab2D_1E90",
+          "JSR Lookup2D",
+          "CLRA ",
+          "NEGD ",
+          "TDE "
+        ]
+      ]
+    },
+    {
+      "address": "1FAD",
+      "name": "IacAcKickMapLatched",
+      "flag": 32,
+      "pairs": [
+        {
+          "x": 255,
+          "rawY": 240,
+          "interpretedY": -16
+        }
+      ],
+      "referenceUnits": {
+        "x": "kpa",
+        "y": "raw",
+        "z": null
+      },
+      "containsZero": false,
+      "containsSignedNegative": true,
+      "referenceConsumerWindows": [
+        [
+          "LDX #IacAcKickMap",
+          "BRA L0B1AE",
+          "LDX #IacAcKickMapLatched",
+          "LDAA >IacAcKickMapLatch,Z",
+          "JSR Lookup2D",
+          "SXT ",
+          "TDE "
+        ]
+      ],
+      "targetConsumerWindows": [
+        [
+          "LDX #Tab2D_1FA5",
+          "BRA L0B19E",
+          "LDX #Tab2D_1FAD",
+          "LDAA $0695,Z",
+          "JSR Lookup2D",
+          "SXT ",
+          "TDE "
+        ]
+      ]
+    },
+    {
+      "address": "212A",
+      "name": "IacMapHighStepClosed",
+      "flag": 32,
+      "pairs": [
+        {
+          "x": 4,
+          "rawY": 0,
+          "interpretedY": 0
+        },
+        {
+          "x": 32,
+          "rawY": 248,
+          "interpretedY": -8
+        }
+      ],
+      "referenceUnits": {
+        "x": "raw",
+        "y": "raw",
+        "z": null
+      },
+      "containsZero": true,
+      "containsSignedNegative": true,
+      "referenceConsumerWindows": [
+        [
+          "NEGD ",
+          "TBA ",
+          "LDX #IacMapHighStepClosed",
+          "BRSET >IdleFlags5,Z,#$01,L0BD62",
+          "LDX #IacMapHighStep",
+          "JSR Lookup2D",
+          "JSR IacSetTarget"
+        ]
+      ],
+      "targetConsumerWindows": [
+        [
+          "NEGD ",
+          "TBA ",
+          "LDX #Tab2D_212A",
+          "BRSET $0665,Z,#$01,L0BD52",
+          "LDX #Tab2D_2134",
+          "JSR Lookup2D",
+          "JSR Sub_0B476"
+        ]
+      ]
+    },
+    {
+      "address": "2134",
+      "name": "IacMapHighStep",
+      "flag": 32,
+      "pairs": [
+        {
+          "x": 3,
+          "rawY": 0,
+          "interpretedY": 0
+        },
+        {
+          "x": 4,
+          "rawY": 255,
+          "interpretedY": -1
+        },
+        {
+          "x": 16,
+          "rawY": 252,
+          "interpretedY": -4
+        },
+        {
+          "x": 32,
+          "rawY": 248,
+          "interpretedY": -8
+        }
+      ],
+      "referenceUnits": {
+        "x": "raw",
+        "y": "raw",
+        "z": null
+      },
+      "containsZero": true,
+      "containsSignedNegative": true,
+      "referenceConsumerWindows": [
+        [
+          "LDX #IacMapHighStepClosed",
+          "BRSET >IdleFlags5,Z,#$01,L0BD62",
+          "LDX #IacMapHighStep",
+          "JSR Lookup2D",
+          "JSR IacSetTarget",
+          "RTS ",
+          "LDX >RunPeriodOff"
+        ]
+      ],
+      "targetConsumerWindows": [
+        [
+          "LDX #Tab2D_212A",
+          "BRSET $0665,Z,#$01,L0BD52",
+          "LDX #Tab2D_2134",
+          "JSR Lookup2D",
+          "JSR Sub_0B476",
+          "RTS ",
+          "LDX $0531"
+        ]
+      ]
+    },
+    {
+      "address": "2244",
+      "name": "SpeedCtlErrorGainResume",
+      "flag": 32,
+      "pairs": [
+        {
+          "x": 0,
+          "rawY": 254,
+          "interpretedY": -2
+        },
+        {
+          "x": 64,
+          "rawY": 208,
+          "interpretedY": -48
+        },
+        {
+          "x": 175,
+          "rawY": 128,
+          "interpretedY": -128
+        }
+      ],
+      "referenceUnits": {
+        "x": "raw",
+        "y": "raw",
+        "z": null
+      },
+      "containsZero": false,
+      "containsSignedNegative": true,
+      "referenceConsumerWindows": [],
+      "targetConsumerWindows": []
+    },
+    {
+      "address": "3D41",
+      "name": "Tab2D_3D41",
+      "flag": 32,
+      "pairs": [
+        {
+          "x": 180,
+          "rawY": 47,
+          "interpretedY": 47
+        },
+        {
+          "x": 204,
+          "rawY": 17,
+          "interpretedY": 17
+        },
+        {
+          "x": 227,
+          "rawY": 0,
+          "interpretedY": 0
+        },
+        {
+          "x": 236,
+          "rawY": 249,
+          "interpretedY": -7
+        }
+      ],
+      "referenceUnits": null,
+      "containsZero": true,
+      "containsSignedNegative": true,
+      "referenceConsumerWindows": [
+        [
+          "STAB >FuelSenderFiltered,Z",
+          "LDAA >BatteryVolts2,Z",
+          "LDX #Tab2D_3D41",
+          "JSR Lookup2D",
+          "BPL L11054",
+          "NEGB ",
+          "LDAA $0328,Z"
+        ]
+      ],
+      "targetConsumerWindows": [
+        [
+          "STAB $024B,Z",
+          "LDAA $0317,Z",
+          "LDX #Tab2D_3D41",
+          "JSR Lookup2D",
+          "BPL L11054",
+          "NEGB ",
+          "LDAA $0328,Z"
+        ]
+      ]
+    },
+    {
+      "address": "3D4D",
+      "name": "Tab2D_3D4D",
+      "flag": 32,
+      "pairs": [
+        {
+          "x": 180,
+          "rawY": 47,
+          "interpretedY": 47
+        },
+        {
+          "x": 204,
+          "rawY": 17,
+          "interpretedY": 17
+        },
+        {
+          "x": 227,
+          "rawY": 0,
+          "interpretedY": 0
+        },
+        {
+          "x": 236,
+          "rawY": 249,
+          "interpretedY": -7
+        }
+      ],
+      "referenceUnits": null,
+      "containsZero": true,
+      "containsSignedNegative": true,
+      "referenceConsumerWindows": [
+        [
+          "BEQ L11068",
+          "LDAA >BatteryVolts2,Z",
+          "LDX #Tab2D_3D4D",
+          "JSR Lookup2D",
+          "BPL L1100C",
+          "NEGB ",
+          "LDAA $0328,Z"
+        ]
+      ],
+      "targetConsumerWindows": [
+        [
+          "BEQ L11068",
+          "LDAA $0317,Z",
+          "LDX #Tab2D_3D4D",
+          "JSR Lookup2D",
+          "BPL L1100C",
+          "NEGB ",
+          "LDAA $0328,Z"
+        ]
+      ]
+    }
+  ]
+}
