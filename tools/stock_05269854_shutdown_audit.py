@@ -1,5 +1,6 @@
 """Run exact P05269854 RESET, foreground key-off and software rekey locally."""
 
+from argparse import ArgumentParser
 from collections import Counter
 from copy import deepcopy
 from hashlib import sha256
@@ -115,20 +116,28 @@ class AdcPollLimit(Exception):
     """Stop the observation only; the modeled controller remains in the ADC poll."""
 
 
-def boot(image, profile):
-    timeline = Timeline([(0, 800), (2160, 800)], FSYS)
-    pins, edges = edges_from_profile(profile, 1, 1, 0, timeline, 0, 3)
+def cold_reset(image, profile, cycles):
+    timeline = Timeline([(0, 800), (720 * max(cycles, 1), 800)], FSYS)
+    pins, edges = edges_from_profile(profile, 1, 1, 0, timeline, 0, max(cycles, 1))
+    if not cycles:
+        edges = []
     cpu = ShutdownBench(image, timeline, pins, edges)
     cpu.ram_word(6, 1)
     assert cpu.boot(FSYS // 2) == MAIN
     assert cpu.marker == [0x4AB6]
+    return cpu
+
+
+def boot(image, profile):
+    cpu = cold_reset(image, profile, 3)
+    timeline = cpu.timeline
     assert cpu.run(cpu.t0 + int(timeline.clk(2160)) + FSYS // 20, stop_pc=None) is False
     assert sum(vector == 0x41 for vector, _, _ in cpu.isr_log) == 48
     assert not cpu.div_overflows
     return cpu
 
 
-def finish(cpu):
+def finish(cpu, retain_baro=False):
     assert cpu.run(cpu.clk + 10 * FSYS, stop_pc=RESET), (cpu.scenario, cpu.counts)
     flags_before_reset = cpu.ram_byte(8)
     baro_before_reset = cpu.ram_byte(0x0D)
@@ -143,15 +152,14 @@ def finish(cpu):
     assert cpu.run(cpu.clk + FSYS, stop_pc=MAIN)
     assert cpu.marker == [0x4AB6, 0x4AB5] and cpu.ram_word(6) == 0x4AB5
     assert not cpu.div_overflows
-    early = cpu.scenario == "early"
     flag_samples = [cpu.events_at["after hold"], flags_before_reset, cpu.ram_byte(8)]
     flag_samples.extend(flags for _, _, flags in cpu.checksums)
-    assert all(bool(flags & 0x20) == early for flags in flag_samples)
+    assert all(bool(flags & 0x20) == retain_baro for flags in flag_samples)
     assert len(cpu.reset_baro) == 2
     flags, baro, startup_map = cpu.reset_baro[-1]
-    assert bool(flags & 0x20) == early
+    assert bool(flags & 0x20) == retain_baro
     assert startup_map != baro_before_reset, (startup_map, baro_before_reset)
-    assert baro == (baro_before_reset if early else startup_map)
+    assert baro == (baro_before_reset if retain_baro else startup_map)
     print(f"{cpu.scenario}: {dict(cpu.counts)}; flags {cpu.events_at}; "
           f"checksums {cpu.checksums}; flags before Reset / at Main "
           f"{flags_before_reset:#04x}/{cpu.ram_byte(8):#04x}; reset markers {cpu.marker}; "
@@ -159,11 +167,8 @@ def finish(cpu):
           f"startup MAP={startup_map:#04x}", flush=True)
 
 
-def main():
-    image = (Path(__file__).resolve().parents[1] / "build" / f"{PN}.bin").read_bytes()
-    raw_profile = Path(DEFAULT_PROFILE).read_bytes()
-    assert sha256(image).hexdigest() == SHA256 and sha256(raw_profile).hexdigest() == PROFILE_SHA256
-    common = boot(image, json.loads(raw_profile))
+def check_adc_and_rekey(image, profile):
+    common = boot(image, profile)
     cancel = deepcopy(common)
     cancel.scenario, cancel.off = "cancel", True
     assert not cancel.run(cancel.clk + FSYS // 20)
@@ -173,7 +178,7 @@ def main():
 
     early = deepcopy(common)
     early.scenario, early.off = "early", True
-    finish(early)
+    finish(early, retain_baro=True)
     assert early.counts["hold polls"] == 3 and not early.counts["ADC polls"]
     assert early.events_at["after hold"] & 0x20
 
@@ -202,6 +207,45 @@ def main():
         assert bool(case.events_at["ADC result"] & 4) == fault
         assert not case.events_at["after hold"] & 0x20
         print(f"{name}: ADC polls={polls}; fault flag before tail={fault}", flush=True)
+
+
+def check_additional_branches(image, profile):
+    quiet = cold_reset(image, profile, 0)
+    assert quiet.run(quiet.clk + FSYS // 10, stop_pc=ENTRY)
+    assert quiet.ram_byte(0x363) == 0xFF
+    quiet.scenario, quiet.off = "early", True
+    finish(quiet, retain_baro=True)
+    assert quiet.counts["main calls"] == 8 and quiet.counts["subroutine returns"] == 7
+    assert quiet.counts["hold polls"] == 3 and not quiet.counts["ADC polls"]
+    assert not any(vector == 0x41 for vector, _, _ in quiet.isr_log)
+    print("eight-call admission: native cold $FF RefPeriod, no crank captures", flush=True)
+
+    running = cold_reset(image, profile, 10)
+    assert not running.run(running.t0 + int(running.timeline.clk(720)))
+    assert running.run(running.clk + FSYS // 10, stop_pc=ENTRY)
+    assert sum(vector == 0x41 for vector, _, _ in running.isr_log) == 16
+    assert running.ram_byte(0x363) == 0
+    running.scenario, running.off = "full", True
+    assert running.run(running.clk + 3 * FSYS, stop_pc=0x0D436)
+    assert running.off and running.tflg1 & 0x05 == 0x01
+    assert running.counts["hold polls"] == 0x7F80 + 0x510
+    assert not running.counts["ADC polls"] and (running.ccr() >> 5) & 7 == 7
+    print(f"GPT flag exit: TFLG1={running.tflg1:#04x}, key still off, "
+          f"{running.counts['hold polls']} hold polls", flush=True)
+    finish(running, retain_baro=True)
+    assert running.counts["main calls"] == 20 and running.counts["key wait"] == 4
+
+
+def main():
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--additional-branches", action="store_true",
+                        help="test the eight-call and native GPT-flag routes")
+    args = parser.parse_args()
+    image = (Path(__file__).resolve().parents[1] / "build" / f"{PN}.bin").read_bytes()
+    raw_profile = Path(DEFAULT_PROFILE).read_bytes()
+    assert sha256(image).hexdigest() == SHA256 and sha256(raw_profile).hexdigest() == PROFILE_SHA256
+    check = check_additional_branches if args.additional_branches else check_adc_and_rekey
+    check(image, json.loads(raw_profile))
 
 
 if __name__ == "__main__":
