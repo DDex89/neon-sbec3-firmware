@@ -410,22 +410,26 @@ Tab2D_044F:
         dc.b    $76,$C4,$BC,$0C,$48,$00,$00,$02,$59,$51,$26,$29,$6F,$67
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_0483 ($0483): 2D table, 3 points, unsigned
+; WotMapScale ($0483): 2D table, 3 points, unsigned
+; Stock MAP byte to fuel and spark row-position input.
+; x: raw, y: pos256 (units: docs/en/calibration.md)
 ; Inputs: result of Lookup2D; #$FF; $00F0,Z
 ; Read at $06936, $07DDE, $1C0AA
 ;---------------------------------------------------------------------------------------------------
-Tab2D_0483:
+WotMapScale:
         dc.b    3,$80                                    ; points, flags
         dc.b    128,0, 240,224, 255,255                  ; x, y
 
         dc.b    $FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_048F ($048F): 2D table, 3 points, unsigned
+; PartThrottleMapScale ($048F): 2D table, 3 points, unsigned
+; Stock MAP byte to fuel and spark row-position input.
+; x: raw, y: pos256 (units: docs/en/calibration.md)
 ; Inputs: Map; result of Lookup2D; #$FF
 ; Read at $07114, $07DD0, $1C090, $1C8BA, $1C906
 ;---------------------------------------------------------------------------------------------------
-Tab2D_048F:
+PartThrottleMapScale:
         dc.b    3,$80                                    ; points, flags
         dc.b    32,0, 112,128, 240,255                   ; x, y
 
@@ -7147,7 +7151,7 @@ DecelFuelRampControl:
         BCC     L06932
         LDAA    #$FF
 L06932:
-        LDX     #Tab2D_0483
+        LDX     #WotMapScale
         JSR     Lookup2D
         LDAB    >EngineRpm,Z
         LDX     #Tab3D_0A0E
@@ -7912,7 +7916,7 @@ L070F0:
         BCC     L07110
         LDAA    #$FF
 L07110:
-        LDX     #Tab2D_048F
+        LDX     #PartThrottleMapScale
         JSR     Lookup2D
         LDAB    >EngineRpm,Z
         LDX     #Tab3D_0D1F
@@ -9141,12 +9145,12 @@ L07DAA:
         STE     $03B0,Z
         LDAA    $00F0,Z
         BRSET   $055B,Z,#$20,L07DDA
-        LDX     #Tab2D_048F
+        LDX     #PartThrottleMapScale
         JSR     Lookup2D
         LDX     #PartThrottleFuel
         BRA     L07DE6
 L07DDA:
-        LDX     #Tab2D_0483
+        LDX     #WotMapScale
         JSR     Lookup2D
         LDX     #WotFuel
 L07DE6:

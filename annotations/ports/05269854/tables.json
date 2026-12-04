@@ -8,6 +8,20 @@
    "y": "raw",
    "desc": "Added to the raw MAP byte with saturation; the running update lookup is gated by RAM offset $0588 bit 7."
   },
+  "0483": {
+   "name": "WotMapScale",
+   "category": "Fuel",
+   "x": "raw",
+   "y": "pos256",
+   "desc": "Stock MAP byte to fuel and spark row-position input."
+  },
+  "048F": {
+   "name": "PartThrottleMapScale",
+   "category": "Fuel",
+   "x": "raw",
+   "y": "pos256",
+   "desc": "Stock MAP byte to fuel and spark row-position input."
+  },
   "06F1": {
    "name": "BaroFuel",
    "category": "Fuel",

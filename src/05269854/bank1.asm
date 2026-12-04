@@ -17741,7 +17741,7 @@ L1C07E:
 ;---------------------------------------------------------------------------------------------------
 CalcBaseSpark:
         BRSET   $055B,Z,#$20,L1C0A2
-        LDX     #Tab2D_048F
+        LDX     #PartThrottleMapScale
         LDAA    >Map,Z
         JSR     Lookup2D
         LDAB    >EngineRpm,Z
@@ -17749,7 +17749,7 @@ CalcBaseSpark:
         JSR     Lookup3D
         BRA     L1C0BA
 L1C0A2:
-        LDX     #Tab2D_0483
+        LDX     #WotMapScale
         LDAA    >Map,Z
         JSR     Lookup2D
         LDAB    >EngineRpm,Z
@@ -18518,7 +18518,7 @@ L1C896:
         BCC     L1C8B6
         LDAA    #$FF
 L1C8B6:
-        LDX     #Tab2D_048F
+        LDX     #PartThrottleMapScale
         JSR     Lookup2D
         LDAB    >EngineRpm,Z
         LDX     #Tab3D_180B
@@ -18550,7 +18550,7 @@ L1C8F4:
         JSR     Lookup2D
         STAA    $02,Y
         LDAA    >Map,Z
-        LDX     #Tab2D_048F
+        LDX     #PartThrottleMapScale
         JSR     Lookup2D
         LDAB    >EngineRpm,Z
         LDX     #Tab3D_16D6
