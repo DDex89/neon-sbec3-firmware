@@ -25,3 +25,5 @@ Existing shared docs comparison at stock da94cf22f2fb78226043a81d7d4c8bb8033e104
 - [Port RAM](annotations/ports/05269854/ram.json), [port bits](annotations/ports/05269854/bits.json), [limited XDF](xdf/05269854.xdf). Source and isolated native checks do not imply complete integration or HIL qualification.
 
 - [ADC and CCD $1C producer](docs/en/05269854-adc-ccd.md): table-driven ADC destination F8328, source-level trace; physical pin and units remain open.
+
+- [Mass 854 RAM delta](docs/en/05269854-ram-delta.json) (RAM-DELTA-08): 877 reference names classified; 165 inherited context-matched aliases, 205 explicit names total. Source-only, not full RAM ownership qualification.
