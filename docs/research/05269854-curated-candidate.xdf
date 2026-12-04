@@ -1,0 +1,530 @@
+<?xml version="1.0" encoding="utf-8"?>
+<XDFFORMAT version="1.60">
+ <XDFHEADER>
+  <flags>0x1</flags>
+  <deftitle>SBEC3 05269854</deftitle>
+  <description>CAL-XDF-17 research candidate only. Exact stock ROM metadata checked; native xdfcheck and TunerPro validation pending. Do not use as a flash-ready definition. MAP row labels use stock-derived raw counts; regenerate after scale edits.</description>
+  <BASEOFFSET offset="0" subtract="0" />
+  <DEFAULTS datasizeinbits="8" sigdigits="4" outputtype="1" signed="0" lsbfirst="0" float="0" />
+  <REGION type="0xFFFFFFFF" startaddress="0x0" size="0x20000" regionflags="0x0" name="Binary" desc="SBEC3 flash image" />
+  
+  
+  
+  
+ <CATEGORY index="0x0" name="Fuel" />
+<CATEGORY index="0x1" name="Sensors" />
+<CATEGORY index="0x2" name="Spark" />
+<CATEGORY index="0x3" name="Options" />
+<CATEGORY index="0x4" name="Idle" />
+<CATEGORY index="0x5" name="Speed control" />
+<CATEGORY index="0x6" name="EVAP purge" />
+<CATEGORY index="0x7" name="Other" />
+<CATEGORY index="0x8" name="Cooling fan" />
+<CATEGORY index="0x9" name="A/C" />
+<CATEGORY index="0xA" name="Startup" />
+<CATEGORY index="0xB" name="Knock" />
+<CATEGORY index="0xC" name="Closed loop" />
+<CATEGORY index="0xD" name="Diagnostics" />
+ </XDFHEADER>
+ <XDFTABLE uniqueid="0x101" flags="0x0">
+  <title>BaroUpdateMapOffset</title>
+  <description>Added to the raw MAP byte with saturation; the running update lookup is gated by RAM offset $0588 bit 7. $033B, 2D; inputs: EngineRpm</description>
+  <XDFAXIS id="x" uniqueid="0x0">
+   <units />
+   <indexcount>1</indexcount>
+   <outputtype>4</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+   <LABEL index="0" value="value" />
+  </XDFAXIS>
+  <XDFAXIS id="y" uniqueid="0x0">
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x33D" mmedelementsizebits="8" mmedcolcount="4" mmedmajorstridebits="16" mmedminorstridebits="0" />
+   <units>rpm</units>
+   <indexcount>4</indexcount>
+   <decimalpl>0</decimalpl>
+   <embedinfo type="1" />
+   <outputtype>1</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X*32">
+    <VAR id="X" />
+   </MATH>
+  </XDFAXIS>
+  <XDFAXIS id="z">
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x33E" mmedelementsizebits="8" mmedrowcount="4" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
+   <units />
+   <decimalpl>0</decimalpl>
+   <outputtype>1</outputtype>
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+  </XDFAXIS>
+  <CATEGORYMEM index="0" category="2" />
+ </XDFTABLE>
+ <XDFTABLE uniqueid="0x134" flags="0x0">
+  <title>BaroFuel</title>
+  <description>Raw BARO lookup. The result times four is stored in BaroFuelAdder and added to the steady-state pulse calculation. $06F1, 2D; inputs: Baro</description>
+  <XDFAXIS id="x" uniqueid="0x0">
+   <units />
+   <indexcount>1</indexcount>
+   <outputtype>4</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+   <LABEL index="0" value="value" />
+  </XDFAXIS>
+  <XDFAXIS id="y" uniqueid="0x0">
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x6F3" mmedelementsizebits="8" mmedcolcount="3" mmedmajorstridebits="16" mmedminorstridebits="0" />
+   <units />
+   <indexcount>3</indexcount>
+   <decimalpl>0</decimalpl>
+   <embedinfo type="1" />
+   <outputtype>1</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+  </XDFAXIS>
+  <XDFAXIS id="z">
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x6F4" mmedelementsizebits="8" mmedrowcount="3" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
+   <units />
+   <decimalpl>0</decimalpl>
+   <outputtype>1</outputtype>
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+  </XDFAXIS>
+  <CATEGORYMEM index="0" category="1" />
+ </XDFTABLE>
+ <XDFTABLE uniqueid="0x136" flags="0x0">
+  <title>WotFuel</title>
+  <description>Wide-open-throttle fuel correction on the MAP-based pulse width $0715, 3D; inputs: result of Lookup2D x EngineRpm</description>
+  <XDFAXIS id="x" uniqueid="0x0">
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x718" mmedelementsizebits="8" mmedcolcount="17" mmedmajorstridebits="8" mmedminorstridebits="0" />
+   <units>rpm</units>
+   <indexcount>17</indexcount>
+   <decimalpl>0</decimalpl>
+   <embedinfo type="1" />
+   <outputtype>1</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X*32">
+    <VAR id="X" />
+   </MATH>
+  </XDFAXIS>
+  <XDFAXIS id="y" uniqueid="0x0"><units>MAP raw (stock-derived; WotMapScale)</units><indexcount>9</indexcount><outputtype>4</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH><LABEL index="0" value="128.00" /><LABEL index="1" value="144.00" /><LABEL index="2" value="160.00" /><LABEL index="3" value="176.00" /><LABEL index="4" value="192.00" /><LABEL index="5" value="208.00" /><LABEL index="6" value="224.00" /><LABEL index="7" value="240.00" /><LABEL index="8" value="255.00" /></XDFAXIS>
+  <XDFAXIS id="z">
+   <EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x729" mmedelementsizebits="8" mmedrowcount="9" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" />
+   <units>% change</units>
+   <decimalpl>1</decimalpl>
+   <outputtype>1</outputtype>
+   <MATH equation="X*100/256">
+    <VAR id="X" />
+   </MATH>
+  </XDFAXIS>
+  <CATEGORYMEM index="0" category="1" />
+ </XDFTABLE>
+ <XDFTABLE uniqueid="0x137" flags="0x0">
+  <title>PartThrottleFuel</title>
+  <description>Part-throttle fuel correction on the MAP-based pulse width $07C2, 3D; inputs: result of Lookup2D x EngineRpm</description>
+  <XDFAXIS id="x" uniqueid="0x0">
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x7C5" mmedelementsizebits="8" mmedcolcount="17" mmedmajorstridebits="8" mmedminorstridebits="0" />
+   <units>rpm</units>
+   <indexcount>17</indexcount>
+   <decimalpl>0</decimalpl>
+   <embedinfo type="1" />
+   <outputtype>1</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X*32">
+    <VAR id="X" />
+   </MATH>
+  </XDFAXIS>
+  <XDFAXIS id="y" uniqueid="0x0"><units>MAP raw (stock-derived; PartThrottleMapScale)</units><indexcount>17</indexcount><outputtype>4</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH><LABEL index="0" value="32.00" /><LABEL index="1" value="42.00" /><LABEL index="2" value="52.00" /><LABEL index="3" value="62.00" /><LABEL index="4" value="72.00" /><LABEL index="5" value="82.00" /><LABEL index="6" value="92.00" /><LABEL index="7" value="102.00" /><LABEL index="8" value="112.00" /><LABEL index="9" value="128.13" /><LABEL index="10" value="144.25" /><LABEL index="11" value="160.38" /><LABEL index="12" value="176.50" /><LABEL index="13" value="192.63" /><LABEL index="14" value="208.76" /><LABEL index="15" value="224.88" /><LABEL index="16" value="240.00" /></XDFAXIS>
+  <XDFAXIS id="z">
+   <EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x7D6" mmedelementsizebits="8" mmedrowcount="17" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" />
+   <units>% change</units>
+   <decimalpl>1</decimalpl>
+   <outputtype>1</outputtype>
+   <MATH equation="X*100/256">
+    <VAR id="X" />
+   </MATH>
+  </XDFAXIS>
+  <CATEGORYMEM index="0" category="1" />
+ </XDFTABLE>
+ <XDFTABLE uniqueid="0x179" flags="0x0">
+  <title>WotSpark</title>
+  <description>Wide-open-throttle spark advance $1497, 3D; inputs: result of Lookup2D x EngineRpm</description>
+  <XDFAXIS id="x" uniqueid="0x0">
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x149A" mmedelementsizebits="8" mmedcolcount="17" mmedmajorstridebits="8" mmedminorstridebits="0" />
+   <units>rpm</units>
+   <indexcount>17</indexcount>
+   <decimalpl>0</decimalpl>
+   <embedinfo type="1" />
+   <outputtype>1</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X*32">
+    <VAR id="X" />
+   </MATH>
+  </XDFAXIS>
+  <XDFAXIS id="y" uniqueid="0x0"><units>MAP raw (stock-derived; WotMapScale)</units><indexcount>9</indexcount><outputtype>4</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH><LABEL index="0" value="128.00" /><LABEL index="1" value="144.00" /><LABEL index="2" value="160.00" /><LABEL index="3" value="176.00" /><LABEL index="4" value="192.00" /><LABEL index="5" value="208.00" /><LABEL index="6" value="224.00" /><LABEL index="7" value="240.00" /><LABEL index="8" value="255.00" /></XDFAXIS>
+  <XDFAXIS id="z">
+   <EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x14AB" mmedelementsizebits="8" mmedrowcount="9" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" />
+   <units>deg BTDC</units>
+   <decimalpl>1</decimalpl>
+   <outputtype>1</outputtype>
+   <MATH equation="X/2">
+    <VAR id="X" />
+   </MATH>
+  </XDFAXIS>
+  <CATEGORYMEM index="0" category="3" />
+ </XDFTABLE>
+ <XDFTABLE uniqueid="0x17A" flags="0x0">
+  <title>PartThrottleSpark</title>
+  <description>Part-throttle spark advance $1544, 3D; inputs: result of Lookup2D x EngineRpm</description>
+  <XDFAXIS id="x" uniqueid="0x0">
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1547" mmedelementsizebits="8" mmedcolcount="17" mmedmajorstridebits="8" mmedminorstridebits="0" />
+   <units>rpm</units>
+   <indexcount>17</indexcount>
+   <decimalpl>0</decimalpl>
+   <embedinfo type="1" />
+   <outputtype>1</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X*32">
+    <VAR id="X" />
+   </MATH>
+  </XDFAXIS>
+  <XDFAXIS id="y" uniqueid="0x0"><units>MAP raw (stock-derived; PartThrottleMapScale)</units><indexcount>17</indexcount><outputtype>4</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH><LABEL index="0" value="32.00" /><LABEL index="1" value="42.00" /><LABEL index="2" value="52.00" /><LABEL index="3" value="62.00" /><LABEL index="4" value="72.00" /><LABEL index="5" value="82.00" /><LABEL index="6" value="92.00" /><LABEL index="7" value="102.00" /><LABEL index="8" value="112.00" /><LABEL index="9" value="128.13" /><LABEL index="10" value="144.25" /><LABEL index="11" value="160.38" /><LABEL index="12" value="176.50" /><LABEL index="13" value="192.63" /><LABEL index="14" value="208.76" /><LABEL index="15" value="224.88" /><LABEL index="16" value="240.00" /></XDFAXIS>
+  <XDFAXIS id="z">
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1558" mmedelementsizebits="8" mmedrowcount="17" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" />
+   <units>deg BTDC</units>
+   <decimalpl>1</decimalpl>
+   <outputtype>1</outputtype>
+   <MATH equation="X/2">
+    <VAR id="X" />
+   </MATH>
+  </XDFAXIS>
+  <CATEGORYMEM index="0" category="3" />
+ </XDFTABLE>
+ <XDFCONSTANT uniqueid="0x241" flags="0x0">
+  <title>Rev Limit Resume (DriveFlags.5 set)</title>
+  <description>Resumes fueling below this threshold when DriveFlags bit 5 is set. The byte also has other code references. $10F8</description>
+  <EMBEDDEDDATA mmedaddress="0x10F8" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units>rpm</units>
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X*32">
+   <VAR id="X" />
+  </MATH>
+  <CATEGORYMEM index="0" category="1" />
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x242" flags="0x0">
+  <title>Rev Limit Cut (DriveFlags.5 set)</title>
+  <description>Starts the RPM fuel cut above this threshold when DriveFlags bit 5 is set $10F9</description>
+  <EMBEDDEDDATA mmedaddress="0x10F9" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units>rpm</units>
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X*32">
+   <VAR id="X" />
+  </MATH>
+  <CATEGORYMEM index="0" category="1" />
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x243" flags="0x0">
+  <title>Rev Limit Resume (DriveFlags.5 clear)</title>
+  <description>Resumes fueling below this threshold when DriveFlags bit 5 is clear. The byte also has other code references. $10FA</description>
+  <EMBEDDEDDATA mmedaddress="0x10FA" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units>rpm</units>
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X*32">
+   <VAR id="X" />
+  </MATH>
+  <CATEGORYMEM index="0" category="1" />
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x244" flags="0x0">
+  <title>Rev Limit Cut (DriveFlags.5 clear)</title>
+  <description>Starts the RPM fuel cut above this threshold when DriveFlags bit 5 is clear $10FB</description>
+  <EMBEDDEDDATA mmedaddress="0x10FB" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units>rpm</units>
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X*32">
+   <VAR id="X" />
+  </MATH>
+  <CATEGORYMEM index="0" category="1" />
+ </XDFCONSTANT>
+ <XDFFLAG uniqueid="0x245" flags="0x0">
+  <title>Options031D bit $01 Variant gate used by CcdTransmit L14B7A, QspiOutputStatus and diagnostic output tests</title>
+  <description>Variant gate used by CcdTransmit L14B7A, QspiOutputStatus and diagnostic output tests; exact hardware meaning not established Stock ROM option $031D mask $01.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x31D" mmedelementsizebits="8" />
+  <mask>0x01</mask>
+ </XDFFLAG>
+ <XDFFLAG uniqueid="0x246" flags="0x0">
+  <title>Options031E bit $10 Second downstream oxygen channel configuration gate</title>
+  <description>Second downstream oxygen channel configuration gate Stock ROM option $031E mask $10.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x31E" mmedelementsizebits="8" />
+  <mask>0x10</mask>
+ </XDFFLAG>
+ <XDFFLAG uniqueid="0x247" flags="0x0">
+  <title>Options031E bit $20 First downstream oxygen channel configuration gate</title>
+  <description>First downstream oxygen channel configuration gate Stock ROM option $031E mask $20.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x31E" mmedelementsizebits="8" />
+  <mask>0x20</mask>
+ </XDFFLAG>
+ <XDFFLAG uniqueid="0x248" flags="0x0">
+  <title>Options031E bit $40 Second upstream oxygen channel configuration gate</title>
+  <description>Second upstream oxygen channel configuration gate Stock ROM option $031E mask $40.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x31E" mmedelementsizebits="8" />
+  <mask>0x40</mask>
+ </XDFFLAG>
+ <XDFFLAG uniqueid="0x249" flags="0x0">
+  <title>Options031E bit $80 First upstream oxygen channel configuration gate</title>
+  <description>First upstream oxygen channel configuration gate Stock ROM option $031E mask $80.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x31E" mmedelementsizebits="8" />
+  <mask>0x80</mask>
+ </XDFFLAG>
+ <XDFFLAG uniqueid="0x24A" flags="0x0">
+  <title>Options0321 bit $20 GearStateUpdate selects L1187A when set</title>
+  <description>GearStateUpdate selects L1187A when set; Options0324 bit 6 also selects this path Stock ROM option $0321 mask $20.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x321" mmedelementsizebits="8" />
+  <mask>0x20</mask>
+ </XDFFLAG>
+ <XDFFLAG uniqueid="0x24B" flags="0x0">
+  <title>Options0323 bit $04 SurgeControl option gate</title>
+  <description>SurgeControl option gate: clear bypasses selected path Stock ROM option $0323 mask $04.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x323" mmedelementsizebits="8" />
+  <mask>0x04</mask>
+ </XDFFLAG>
+ <XDFFLAG uniqueid="0x24C" flags="0x0">
+  <title>Options0323 bit $08 FuelCutControl speed limiter option gate</title>
+  <description>FuelCutControl speed limiter option gate Stock ROM option $0323 mask $08.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x323" mmedelementsizebits="8" />
+  <mask>0x08</mask>
+ </XDFFLAG>
+ <XDFFLAG uniqueid="0x24D" flags="0x0">
+  <title>Options0323 bit $80 EventSparkControl and EventCorrections option gate</title>
+  <description>EventSparkControl and EventCorrections option gate; clear bypasses option-gated event correction, not ordinary ignition Stock ROM option $0323 mask $80.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x323" mmedelementsizebits="8" />
+  <mask>0x80</mask>
+ </XDFFLAG>
+ <XDFFLAG uniqueid="0x24E" flags="0x0">
+  <title>Options0324 bit $01 Flex fuel option gate</title>
+  <description>Flex fuel option gate; clear bypasses controlled shutdown flex write Stock ROM option $0324 mask $01.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x324" mmedelementsizebits="8" />
+  <mask>0x01</mask>
+ </XDFFLAG>
+ <XDFFLAG uniqueid="0x24F" flags="0x0">
+  <title>Options0324 bit $20 KnockEnrichment option gate</title>
+  <description>KnockEnrichment option gate Stock ROM option $0324 mask $20.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x324" mmedelementsizebits="8" />
+  <mask>0x20</mask>
+ </XDFFLAG>
+ <XDFFLAG uniqueid="0x250" flags="0x0">
+  <title>Options0324 bit $40 GearStateUpdate selects L1187A when set</title>
+  <description>GearStateUpdate selects L1187A when set Stock ROM option $0324 mask $40.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x324" mmedelementsizebits="8" />
+  <mask>0x40</mask>
+ </XDFFLAG>
+ <XDFFLAG uniqueid="0x251" flags="0x0">
+  <title>Options0325 bit $01 TipInSparkControl branch selector</title>
+  <description>TipInSparkControl branch selector Stock ROM option $0325 mask $01.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x325" mmedelementsizebits="8" />
+  <mask>0x01</mask>
+ </XDFFLAG>
+ <XDFFLAG uniqueid="0x252" flags="0x0">
+  <title>Options0325 bit $02 FinishFuelPulse branch selector</title>
+  <description>FinishFuelPulse branch selector Stock ROM option $0325 mask $02.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x325" mmedelementsizebits="8" />
+  <mask>0x02</mask>
+ </XDFFLAG>
+ <XDFFLAG uniqueid="0x253" flags="0x0">
+  <title>Options0325 bit $20 Manual-transmission bypass in GearStateUpdate and park-neutral monitors</title>
+  <description>Manual-transmission bypass in GearStateUpdate and park-neutral monitors Stock ROM option $0325 mask $20.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x325" mmedelementsizebits="8" />
+  <mask>0x20</mask>
+ </XDFFLAG>
+ <XDFFLAG uniqueid="0x254" flags="0x0">
+  <title>Options0326 bit $01 FanRelayControl branch selector</title>
+  <description>FanRelayControl branch selector Stock ROM option $0326 mask $01.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x326" mmedelementsizebits="8" />
+  <mask>0x01</mask>
+ </XDFFLAG>
+ <XDFFLAG uniqueid="0x255" flags="0x0">
+  <title>Options0326 bit $10 CamCrankRelation option gate</title>
+  <description>CamCrankRelation option gate Stock ROM option $0326 mask $10.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x326" mmedelementsizebits="8" />
+  <mask>0x10</mask>
+ </XDFFLAG>
+ <XDFFLAG uniqueid="0x256" flags="0x0">
+  <title>Options0326 bit $20 O2CrossCheck option gate</title>
+  <description>O2CrossCheck option gate Stock ROM option $0326 mask $20.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x326" mmedelementsizebits="8" />
+  <mask>0x20</mask>
+ </XDFFLAG>
+ <XDFFLAG uniqueid="0x257" flags="0x0">
+  <title>Options0326 bit $80 IdleFlareCheck skip option</title>
+  <description>IdleFlareCheck skip option Stock ROM option $0326 mask $80.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x326" mmedelementsizebits="8" />
+  <mask>0x80</mask>
+ </XDFFLAG>
+ <XDFFLAG uniqueid="0x258" flags="0x0">
+  <title>Options0329 bit $01 EgrMonitorTask option gate</title>
+  <description>EgrMonitorTask option gate Stock ROM option $0329 mask $01.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x329" mmedelementsizebits="8" />
+  <mask>0x01</mask>
+ </XDFFLAG>
+ <XDFFLAG uniqueid="0x259" flags="0x0">
+  <title>Options0329 bit $02 O2HeaterMonitor option gate</title>
+  <description>O2HeaterMonitor option gate Stock ROM option $0329 mask $02.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x329" mmedelementsizebits="8" />
+  <mask>0x02</mask>
+ </XDFFLAG>
+ <XDFFLAG uniqueid="0x25A" flags="0x0">
+  <title>Options0329 bit $08 PurgeFlowTest option branch, also part of combined entry mask 28</title>
+  <description>PurgeFlowTest option branch, also part of combined entry mask 28 Stock ROM option $0329 mask $08.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x329" mmedelementsizebits="8" />
+  <mask>0x08</mask>
+ </XDFFLAG>
+ <XDFFLAG uniqueid="0x25B" flags="0x0">
+  <title>Options0329 bit $10 CatMonitorBank1 option gate</title>
+  <description>CatMonitorBank1 option gate Stock ROM option $0329 mask $10.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x329" mmedelementsizebits="8" />
+  <mask>0x10</mask>
+ </XDFFLAG>
+ <XDFFLAG uniqueid="0x25C" flags="0x0">
+  <title>Options0329 bit $20 PurgeFlowTest option branch, also part of combined entry mask 28</title>
+  <description>PurgeFlowTest option branch, also part of combined entry mask 28 Stock ROM option $0329 mask $20.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x329" mmedelementsizebits="8" />
+  <mask>0x20</mask>
+ </XDFFLAG>
+ <XDFFLAG uniqueid="0x25D" flags="0x0">
+  <title>Options032A bit $80 LdpMonitor, LdpCircuitCheck and OutputTestLdp option gate</title>
+  <description>LdpMonitor, LdpCircuitCheck and OutputTestLdp option gate Stock ROM option $032A mask $80.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x32A" mmedelementsizebits="8" />
+  <mask>0x80</mask>
+ </XDFFLAG>
+ <XDFFLAG uniqueid="0x25E" flags="0x0">
+  <title>Options032B bit $40 PnSwitchMonitor and PnSwitchMonitor2 option gate</title>
+  <description>PnSwitchMonitor and PnSwitchMonitor2 option gate Stock ROM option $032B mask $40.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x32B" mmedelementsizebits="8" />
+  <mask>0x40</mask>
+ </XDFFLAG>
+ <XDFFLAG uniqueid="0x25F" flags="0x0">
+  <title>Options032C bit $02 VssMonitor and BrakeSwitchMonitor option gate</title>
+  <description>VssMonitor and BrakeSwitchMonitor option gate Stock ROM option $032C mask $02.</description>
+  <CATEGORYMEM index="0" category="4" />
+  <EMBEDDEDDATA mmedaddress="0x32C" mmedelementsizebits="8" />
+  <mask>0x02</mask>
+ </XDFFLAG>
+ <XDFTABLE uniqueid="0x260" flags="0x0"><title>WotMapScale</title><description>Stock MAP byte to fuel and spark row-position input. $0483; flag $80. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="1" /><XDFAXIS id="x" uniqueid="0x0"><units></units><indexcount>1</indexcount><outputtype>4</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH><LABEL index="0" value="value" /></XDFAXIS><XDFAXIS id="y" uniqueid="0x0"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x485" mmedelementsizebits="8" mmedcolcount="3" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><indexcount>3</indexcount><decimalpl>0</decimalpl><embedinfo type="1" /><outputtype>1</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS><XDFAXIS id="z"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x486" mmedelementsizebits="8" mmedrowcount="3" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" /><units>position 0-255</units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS></XDFTABLE>
+ <XDFTABLE uniqueid="0x261" flags="0x0"><title>PartThrottleMapScale</title><description>Stock MAP byte to fuel and spark row-position input. $048F; flag $80. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="1" /><XDFAXIS id="x" uniqueid="0x0"><units></units><indexcount>1</indexcount><outputtype>4</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH><LABEL index="0" value="value" /></XDFAXIS><XDFAXIS id="y" uniqueid="0x0"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x491" mmedelementsizebits="8" mmedcolcount="3" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><indexcount>3</indexcount><decimalpl>0</decimalpl><embedinfo type="1" /><outputtype>1</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS><XDFAXIS id="z"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x492" mmedelementsizebits="8" mmedrowcount="3" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" /><units>position 0-255</units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS></XDFTABLE>
+ <XDFTABLE uniqueid="0x262" flags="0x0"><title>CrankVacuumFactor</title><description>CAL-SELECTORS-14: flag $40; RAM $0324 saturated BARO-minus-MAP; lookup result stored as high byte of $01F8 word, zero skips EMUL. Raw display preserves zero special case; physical pressure conversion not qualified. $0533; flag $40. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="1" /><XDFAXIS id="x" uniqueid="0x0"><units></units><indexcount>1</indexcount><outputtype>4</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH><LABEL index="0" value="value" /></XDFAXIS><XDFAXIS id="y" uniqueid="0x0"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x535" mmedelementsizebits="8" mmedcolcount="4" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><indexcount>4</indexcount><decimalpl>0</decimalpl><embedinfo type="1" /><outputtype>1</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS><XDFAXIS id="z"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x536" mmedelementsizebits="8" mmedrowcount="4" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS></XDFTABLE>
+ <XDFTABLE uniqueid="0x263" flags="0x0"><title>TipInThrottleIndex</title><description>CAL-SELECTORS-14: flag $10 step lookup, throttle-above-closed RAM $031B; result compared with 9. Raw index, not interpolated. $06A6; flag $10. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="1" /><XDFAXIS id="x" uniqueid="0x0"><units></units><indexcount>1</indexcount><outputtype>4</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH><LABEL index="0" value="value" /></XDFAXIS><XDFAXIS id="y" uniqueid="0x0"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x6A8" mmedelementsizebits="8" mmedcolcount="9" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><indexcount>9</indexcount><decimalpl>0</decimalpl><embedinfo type="1" /><outputtype>1</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS><XDFAXIS id="z"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x6A9" mmedelementsizebits="8" mmedrowcount="9" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS></XDFTABLE>
+ <XDFTABLE uniqueid="0x264" flags="0x0"><title>TipInRateIndex</title><description>CAL-SELECTORS-14: flag $10 step lookup, RAM $01F4 input; result compared with 9. Raw index, not interpolated. $06BA; flag $10. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="1" /><XDFAXIS id="x" uniqueid="0x0"><units></units><indexcount>1</indexcount><outputtype>4</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH><LABEL index="0" value="value" /></XDFAXIS><XDFAXIS id="y" uniqueid="0x0"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x6BC" mmedelementsizebits="8" mmedcolcount="9" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><indexcount>9</indexcount><decimalpl>0</decimalpl><embedinfo type="1" /><outputtype>1</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS><XDFAXIS id="z"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x6BD" mmedelementsizebits="8" mmedrowcount="9" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS></XDFTABLE>
+ <XDFTABLE uniqueid="0x265" flags="0x0"><title>ReturnlessFuelScale</title><description>CAL-SELECTORS-14: flag $40; input RAM $0324 saturated BARO-minus-MAP. Nonzero result placed in D high byte and EMUL; zero bypasses multiply at both consumers. Raw display preserves sentinel; physical pressure conversion not qualified. $10EE; flag $40. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="1" /><XDFAXIS id="x" uniqueid="0x0"><units></units><indexcount>1</indexcount><outputtype>4</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH><LABEL index="0" value="value" /></XDFAXIS><XDFAXIS id="y" uniqueid="0x0"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x10F0" mmedelementsizebits="8" mmedcolcount="4" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><indexcount>4</indexcount><decimalpl>0</decimalpl><embedinfo type="1" /><outputtype>1</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS><XDFAXIS id="z"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x10F1" mmedelementsizebits="8" mmedrowcount="4" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS></XDFTABLE>
+ <XDFTABLE uniqueid="0x266" flags="0x0"><title>AfterStartSparkMin</title><description>CAL-UNITS-15: signed lookup output sign-extended and compared against calculated advance; stock -32 counts = -16 degrees under PID0E half-degree convention. $19A1; flag $20. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="3" /><XDFAXIS id="x" uniqueid="0x0"><units></units><indexcount>1</indexcount><outputtype>4</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH><LABEL index="0" value="value" /></XDFAXIS><XDFAXIS id="y" uniqueid="0x0"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x19A3" mmedelementsizebits="8" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><indexcount>1</indexcount><decimalpl>0</decimalpl><embedinfo type="1" /><outputtype>1</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS><XDFAXIS id="z"><EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x19A4" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" /><units>deg BTDC</units><decimalpl>1</decimalpl><outputtype>1</outputtype><MATH equation="X/2"><VAR id="X" /></MATH></XDFAXIS></XDFTABLE>
+ <XDFTABLE uniqueid="0x267" flags="0x0"><title>DecelSpark</title><description>CAL-UNITS-15: signed lookup in DecelSparkCalc, input $0591; stock zero. $19E5; flag $20. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="3" /><XDFAXIS id="x" uniqueid="0x0"><units></units><indexcount>1</indexcount><outputtype>4</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH><LABEL index="0" value="value" /></XDFAXIS><XDFAXIS id="y" uniqueid="0x0"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x19E7" mmedelementsizebits="8" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><indexcount>1</indexcount><decimalpl>0</decimalpl><embedinfo type="1" /><outputtype>1</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS><XDFAXIS id="z"><EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x19E8" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" /><units>deg BTDC</units><decimalpl>1</decimalpl><outputtype>1</outputtype><MATH equation="X/2"><VAR id="X" /></MATH></XDFAXIS></XDFTABLE>
+ <XDFTABLE uniqueid="0x268" flags="0x0"><title>BaroSparkRpmWeight</title><description>CAL-SELECTORS-14: flag $40; raw zero represents 256 in interpolation. Consumer at $1C166 skips MUL on B=0, retaining unweighted BARO correction; nonzero B multiplies. Stock pairs (30,0),(47,1). Display raw to preserve sentinel. $1A33; flag $40. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="3" /><XDFAXIS id="x" uniqueid="0x0"><units></units><indexcount>1</indexcount><outputtype>4</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH><LABEL index="0" value="value" /></XDFAXIS><XDFAXIS id="y" uniqueid="0x0"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1A35" mmedelementsizebits="8" mmedcolcount="2" mmedmajorstridebits="16" mmedminorstridebits="0" /><units>rpm</units><indexcount>2</indexcount><decimalpl>0</decimalpl><embedinfo type="1" /><outputtype>1</outputtype><DALINK index="0" /><MATH equation="X*32"><VAR id="X" /></MATH></XDFAXIS><XDFAXIS id="z"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1A36" mmedelementsizebits="8" mmedrowcount="2" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS></XDFTABLE>
+ <XDFTABLE uniqueid="0x269" flags="0x0"><title>SparkLowSpeedCoolantDefault</title><description>CAL-UNITS-15: SparkSpeedFlags admission at $0602 mask $60; coolant $0333, default/manual branch, signed output returned to CalcSpark. $1A88; flag $20. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="3" /><XDFAXIS id="x" uniqueid="0x0"><units></units><indexcount>1</indexcount><outputtype>4</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH><LABEL index="0" value="value" /></XDFAXIS><XDFAXIS id="y" uniqueid="0x0"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1A8A" mmedelementsizebits="8" mmedcolcount="2" mmedmajorstridebits="16" mmedminorstridebits="0" /><units>deg C</units><indexcount>2</indexcount><decimalpl>0</decimalpl><embedinfo type="1" /><outputtype>1</outputtype><DALINK index="0" /><MATH equation="X-128"><VAR id="X" /></MATH></XDFAXIS><XDFAXIS id="z"><EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x1A8B" mmedelementsizebits="8" mmedrowcount="2" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" /><units>deg BTDC</units><decimalpl>1</decimalpl><outputtype>1</outputtype><MATH equation="X/2"><VAR id="X" /></MATH></XDFAXIS></XDFTABLE>
+ <XDFTABLE uniqueid="0x26A" flags="0x0"><title>SparkLowSpeedCoolantDrive</title><description>CAL-UNITS-15: SparkSpeedFlags alternative automatic-in-gear selection via Options0325.5 and DriveFlags.5; signed coolant-based output returned to CalcSpark. $1A92; flag $20. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="3" /><XDFAXIS id="x" uniqueid="0x0"><units></units><indexcount>1</indexcount><outputtype>4</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH><LABEL index="0" value="value" /></XDFAXIS><XDFAXIS id="y" uniqueid="0x0"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1A94" mmedelementsizebits="8" mmedcolcount="2" mmedmajorstridebits="16" mmedminorstridebits="0" /><units>deg C</units><indexcount>2</indexcount><decimalpl>0</decimalpl><embedinfo type="1" /><outputtype>1</outputtype><DALINK index="0" /><MATH equation="X-128"><VAR id="X" /></MATH></XDFAXIS><XDFAXIS id="z"><EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x1A95" mmedelementsizebits="8" mmedrowcount="2" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" /><units>deg BTDC</units><decimalpl>1</decimalpl><outputtype>1</outputtype><MATH equation="X/2"><VAR id="X" /></MATH></XDFAXIS></XDFTABLE>
+ <XDFTABLE uniqueid="0x26B" flags="0x0"><title>AirTempSparkMap</title><description>CAL-UNITS-15: MAP byte selects signed spark correction, magnitude multiplied by temperature factor, sign restored. Pressure input remains raw; spark output half-degree counts. $1AE5; flag $20. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="3" /><XDFAXIS id="x" uniqueid="0x0"><units></units><indexcount>1</indexcount><outputtype>4</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH><LABEL index="0" value="value" /></XDFAXIS><XDFAXIS id="y" uniqueid="0x0"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1AE7" mmedelementsizebits="8" mmedcolcount="2" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><indexcount>2</indexcount><decimalpl>0</decimalpl><embedinfo type="1" /><outputtype>1</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS><XDFAXIS id="z"><EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x1AE8" mmedelementsizebits="8" mmedrowcount="2" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" /><units>deg BTDC</units><decimalpl>1</decimalpl><outputtype>1</outputtype><MATH equation="X/2"><VAR id="X" /></MATH></XDFAXIS></XDFTABLE>
+ <XDFTABLE uniqueid="0x26C" flags="0x0"><title>AcSparkRateUp</title><description>CAL-UNITS-15: signed lookup, bounded by $1C59 before $0647 store. Raw signed rate counts; time base not qualified. $1C41; flag $20. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="3" /><XDFAXIS id="x" uniqueid="0x0"><units></units><indexcount>1</indexcount><outputtype>4</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH><LABEL index="0" value="value" /></XDFAXIS><XDFAXIS id="y" uniqueid="0x0"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1C43" mmedelementsizebits="8" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><indexcount>1</indexcount><decimalpl>0</decimalpl><embedinfo type="1" /><outputtype>1</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS><XDFAXIS id="z"><EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x1C44" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS></XDFTABLE>
+ <XDFTABLE uniqueid="0x26D" flags="0x0"><title>AcSparkRateDown</title><description>CAL-UNITS-15: signed lookup, selected via $047E bit 0 with $1C51 alternative; bounded by $1C59 before $0647 store. Rate time base not qualified. $1C49; flag $20. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="3" /><XDFAXIS id="x" uniqueid="0x0"><units></units><indexcount>1</indexcount><outputtype>4</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH><LABEL index="0" value="value" /></XDFAXIS><XDFAXIS id="y" uniqueid="0x0"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1C4B" mmedelementsizebits="8" mmedcolcount="3" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><indexcount>3</indexcount><decimalpl>0</decimalpl><embedinfo type="1" /><outputtype>1</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS><XDFAXIS id="z"><EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x1C4C" mmedelementsizebits="8" mmedrowcount="3" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS></XDFTABLE>
+ <XDFTABLE uniqueid="0x26E" flags="0x0"><title>AcSparkRateDownAcOn</title><description>CAL-UNITS-15: signed lookup alternative to $1C49; shared $0647 output, raw rate counts. $1C51; flag $20. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="3" /><XDFAXIS id="x" uniqueid="0x0"><units></units><indexcount>1</indexcount><outputtype>4</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH><LABEL index="0" value="value" /></XDFAXIS><XDFAXIS id="y" uniqueid="0x0"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1C53" mmedelementsizebits="8" mmedcolcount="3" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><indexcount>3</indexcount><decimalpl>0</decimalpl><embedinfo type="1" /><outputtype>1</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS><XDFAXIS id="z"><EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x1C54" mmedelementsizebits="8" mmedrowcount="3" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS></XDFTABLE>
+ <XDFTABLE uniqueid="0x26F" flags="0x0"><title>AcSparkMapLimit</title><description>CAL-UNITS-15: MAP byte selects signed bound for $0647 rate result. Raw until time/angle relationship qualified. $1C59; flag $20. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="3" /><XDFAXIS id="x" uniqueid="0x0"><units></units><indexcount>1</indexcount><outputtype>4</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH><LABEL index="0" value="value" /></XDFAXIS><XDFAXIS id="y" uniqueid="0x0"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1C5B" mmedelementsizebits="8" mmedcolcount="2" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><indexcount>2</indexcount><decimalpl>0</decimalpl><embedinfo type="1" /><outputtype>1</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS><XDFAXIS id="z"><EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x1C5C" mmedelementsizebits="8" mmedrowcount="2" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS></XDFTABLE>
+ <XDFTABLE uniqueid="0x270" flags="0x0"><title>IdleRateStepPositiveDrive</title><description>CAL-UNITS-15: source-defined selector on biased $068D (plus $80), Options0325.5 and DriveFlags.5; signed result at $0696. Raw role name, not a calibrated physical unit. $1D64; flag $20. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="5" /><XDFAXIS id="x" uniqueid="0x0"><units></units><indexcount>1</indexcount><outputtype>4</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH><LABEL index="0" value="value" /></XDFAXIS><XDFAXIS id="y" uniqueid="0x0"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1D66" mmedelementsizebits="8" mmedcolcount="3" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><indexcount>3</indexcount><decimalpl>0</decimalpl><embedinfo type="1" /><outputtype>1</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS><XDFAXIS id="z"><EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x1D67" mmedelementsizebits="8" mmedrowcount="3" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS></XDFTABLE>
+ <XDFTABLE uniqueid="0x271" flags="0x0"><title>IdleRateStepNegativeDrive</title><description>CAL-UNITS-15: biased $068D high-half selection and drive condition; signed result at $0696. $1D70; flag $20. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="5" /><XDFAXIS id="x" uniqueid="0x0"><units></units><indexcount>1</indexcount><outputtype>4</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH><LABEL index="0" value="value" /></XDFAXIS><XDFAXIS id="y" uniqueid="0x0"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1D72" mmedelementsizebits="8" mmedcolcount="5" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><indexcount>5</indexcount><decimalpl>0</decimalpl><embedinfo type="1" /><outputtype>1</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS><XDFAXIS id="z"><EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x1D73" mmedelementsizebits="8" mmedrowcount="5" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS></XDFTABLE>
+ <XDFTABLE uniqueid="0x272" flags="0x0"><title>IdleRateStepPositiveDefault</title><description>CAL-UNITS-15: biased $068D low-half default selection; signed result at $0696. $1D7C; flag $20. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="5" /><XDFAXIS id="x" uniqueid="0x0"><units></units><indexcount>1</indexcount><outputtype>4</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH><LABEL index="0" value="value" /></XDFAXIS><XDFAXIS id="y" uniqueid="0x0"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1D7E" mmedelementsizebits="8" mmedcolcount="4" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><indexcount>4</indexcount><decimalpl>0</decimalpl><embedinfo type="1" /><outputtype>1</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS><XDFAXIS id="z"><EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x1D7F" mmedelementsizebits="8" mmedrowcount="4" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS></XDFTABLE>
+ <XDFTABLE uniqueid="0x273" flags="0x0"><title>IdleRateStepNegativeDefault</title><description>CAL-UNITS-15: biased $068D high-half default selection; signed result at $0696. $1D88; flag $20. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="5" /><XDFAXIS id="x" uniqueid="0x0"><units></units><indexcount>1</indexcount><outputtype>4</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH><LABEL index="0" value="value" /></XDFAXIS><XDFAXIS id="y" uniqueid="0x0"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1D8A" mmedelementsizebits="8" mmedcolcount="4" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><indexcount>4</indexcount><decimalpl>0</decimalpl><embedinfo type="1" /><outputtype>1</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS><XDFAXIS id="z"><EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x1D8B" mmedelementsizebits="8" mmedrowcount="4" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS></XDFTABLE>
+ <XDFTABLE uniqueid="0x274" flags="0x0"><title>IdleStepClose</title><description>CAL-UNITS-15: signed lookup feeds $0697 and signed saturated accumulator $0692. Not direct IAC physical position. $1D96; flag $20. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="5" /><XDFAXIS id="x" uniqueid="0x0"><units></units><indexcount>1</indexcount><outputtype>4</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH><LABEL index="0" value="value" /></XDFAXIS><XDFAXIS id="y" uniqueid="0x0"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1D98" mmedelementsizebits="8" mmedcolcount="3" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><indexcount>3</indexcount><decimalpl>0</decimalpl><embedinfo type="1" /><outputtype>1</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS><XDFAXIS id="z"><EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x1D99" mmedelementsizebits="8" mmedrowcount="3" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS></XDFTABLE>
+ <XDFTABLE uniqueid="0x275" flags="0x0"><title>IdleStepOpen</title><description>CAL-UNITS-15: signed lookup feeds $0697 and signed saturated accumulator $0692. Stock positive/zero knots still signed. $1D9E; flag $20. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="5" /><XDFAXIS id="x" uniqueid="0x0"><units></units><indexcount>1</indexcount><outputtype>4</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH><LABEL index="0" value="value" /></XDFAXIS><XDFAXIS id="y" uniqueid="0x0"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1DA0" mmedelementsizebits="8" mmedcolcount="3" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><indexcount>3</indexcount><decimalpl>0</decimalpl><embedinfo type="1" /><outputtype>1</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS><XDFAXIS id="z"><EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x1DA1" mmedelementsizebits="8" mmedrowcount="3" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS></XDFTABLE>
+ <XDFTABLE uniqueid="0x276" flags="0x0"><title>IdleStepOpenScale</title><description>CAL-SELECTORS-14: flag $10 step lookup, RAM $01FE input; result transferred to E before idle-step factor processing. $1E7C; flag $10. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="5" /><XDFAXIS id="x" uniqueid="0x0"><units></units><indexcount>1</indexcount><outputtype>4</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH><LABEL index="0" value="value" /></XDFAXIS><XDFAXIS id="y" uniqueid="0x0"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1E7E" mmedelementsizebits="8" mmedcolcount="3" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><indexcount>3</indexcount><decimalpl>0</decimalpl><embedinfo type="1" /><outputtype>1</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS><XDFAXIS id="z"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1E7F" mmedelementsizebits="8" mmedrowcount="3" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS></XDFTABLE>
+ <XDFTABLE uniqueid="0x277" flags="0x0"><title>IdleStepOpenFactor</title><description>CAL-SELECTORS-14: flag $40; raw zero represents 256 in interpolation. Consumer saves B at $0693, constructs D=$0100 for zero or D=$00BB for nonzero B before EMULS. Stock pairs (57,0),(59,154),(126,154),(152,77). Display raw. $1E86; flag $40. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="5" /><XDFAXIS id="x" uniqueid="0x0"><units></units><indexcount>1</indexcount><outputtype>4</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH><LABEL index="0" value="value" /></XDFAXIS><XDFAXIS id="y" uniqueid="0x0"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1E88" mmedelementsizebits="8" mmedcolcount="4" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><indexcount>4</indexcount><decimalpl>0</decimalpl><embedinfo type="1" /><outputtype>1</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS><XDFAXIS id="z"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1E89" mmedelementsizebits="8" mmedrowcount="4" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS></XDFTABLE>
+ <XDFTABLE uniqueid="0x278" flags="0x0"><title>IdleStepCloseScale</title><description>CAL-SELECTORS-14: flag $10 step lookup, RAM $01FE input; returned value negated before transfer to E. $1E90; flag $10. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="5" /><XDFAXIS id="x" uniqueid="0x0"><units></units><indexcount>1</indexcount><outputtype>4</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH><LABEL index="0" value="value" /></XDFAXIS><XDFAXIS id="y" uniqueid="0x0"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1E92" mmedelementsizebits="8" mmedcolcount="3" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><indexcount>3</indexcount><decimalpl>0</decimalpl><embedinfo type="1" /><outputtype>1</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS><XDFAXIS id="z"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1E93" mmedelementsizebits="8" mmedrowcount="3" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS></XDFTABLE>
+ <XDFTABLE uniqueid="0x279" flags="0x0"><title>IacAcKickMapLatched</title><description>CAL-UNITS-15: latched MAP byte $0695, signed result extended then multiplied by BARO factor, divided by 256 and saturated to signed byte. $1FAD; flag $20. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="5" /><XDFAXIS id="x" uniqueid="0x0"><units></units><indexcount>1</indexcount><outputtype>4</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH><LABEL index="0" value="value" /></XDFAXIS><XDFAXIS id="y" uniqueid="0x0"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1FAF" mmedelementsizebits="8" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><indexcount>1</indexcount><decimalpl>0</decimalpl><embedinfo type="1" /><outputtype>1</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS><XDFAXIS id="z"><EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x1FB0" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS></XDFTABLE>
+ <XDFTABLE uniqueid="0x27A" flags="0x0"><title>IacMapHighStepClosed</title><description>CAL-UNITS-15: signed result passed to IAC target adjustment $0B476; selection by $0665 bit0. $212A; flag $20. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="5" /><XDFAXIS id="x" uniqueid="0x0"><units></units><indexcount>1</indexcount><outputtype>4</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH><LABEL index="0" value="value" /></XDFAXIS><XDFAXIS id="y" uniqueid="0x0"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x212C" mmedelementsizebits="8" mmedcolcount="2" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><indexcount>2</indexcount><decimalpl>0</decimalpl><embedinfo type="1" /><outputtype>1</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS><XDFAXIS id="z"><EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x212D" mmedelementsizebits="8" mmedrowcount="2" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS></XDFTABLE>
+ <XDFTABLE uniqueid="0x27B" flags="0x0"><title>IacMapHighStep</title><description>CAL-UNITS-15: signed result passed to IAC target adjustment $0B476; alternative to $212A. $2134; flag $20. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="5" /><XDFAXIS id="x" uniqueid="0x0"><units></units><indexcount>1</indexcount><outputtype>4</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH><LABEL index="0" value="value" /></XDFAXIS><XDFAXIS id="y" uniqueid="0x0"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x2136" mmedelementsizebits="8" mmedcolcount="4" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><indexcount>4</indexcount><decimalpl>0</decimalpl><embedinfo type="1" /><outputtype>1</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS><XDFAXIS id="z"><EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x2137" mmedelementsizebits="8" mmedrowcount="4" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS></XDFTABLE>
+ <XDFTABLE uniqueid="0x27C" flags="0x0"><title>SpeedCtlErrorGainResume</title><description>CAL-UNITS-15: signed table selected by $0119 bit4, input derived from divided error with saturation; raw output, physical gain/time base unqualified. $2244; flag $20. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="6" /><XDFAXIS id="x" uniqueid="0x0"><units></units><indexcount>1</indexcount><outputtype>4</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH><LABEL index="0" value="value" /></XDFAXIS><XDFAXIS id="y" uniqueid="0x0"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x2246" mmedelementsizebits="8" mmedcolcount="3" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><indexcount>3</indexcount><decimalpl>0</decimalpl><embedinfo type="1" /><outputtype>1</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS><XDFAXIS id="z"><EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x2247" mmedelementsizebits="8" mmedrowcount="3" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS></XDFTABLE>
+ <XDFTABLE uniqueid="0x27D" flags="0x0"><title>FuelSenderVoltageCorrectionFilteredPath</title><description>CAL-UNITS-15: signed flag $20; corrected battery byte $0317 input, signed result adds/subtracts from fuel sender ADC $0328 with saturation 0..255 before $3D59 lookup and $046B publication. $3D41; flag $20. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="2" /><XDFAXIS id="x" uniqueid="0x0"><units></units><indexcount>1</indexcount><outputtype>4</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH><LABEL index="0" value="value" /></XDFAXIS><XDFAXIS id="y" uniqueid="0x0"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x3D43" mmedelementsizebits="8" mmedcolcount="4" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><indexcount>4</indexcount><decimalpl>0</decimalpl><embedinfo type="1" /><outputtype>1</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS><XDFAXIS id="z"><EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x3D44" mmedelementsizebits="8" mmedrowcount="4" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS></XDFTABLE>
+ <XDFTABLE uniqueid="0x27E" flags="0x0"><title>FuelSenderVoltageCorrectionPrimaryPath</title><description>CAL-UNITS-15: signed flag $20; corrected battery byte $0317 input, signed result adds/subtracts from fuel sender ADC $0328 with saturation 0..255 before $3D65 lookup and $046C publication. $3D4D; flag $20. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="2" /><XDFAXIS id="x" uniqueid="0x0"><units></units><indexcount>1</indexcount><outputtype>4</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH><LABEL index="0" value="value" /></XDFAXIS><XDFAXIS id="y" uniqueid="0x0"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x3D4F" mmedelementsizebits="8" mmedcolcount="4" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><indexcount>4</indexcount><decimalpl>0</decimalpl><embedinfo type="1" /><outputtype>1</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS><XDFAXIS id="z"><EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x3D50" mmedelementsizebits="8" mmedrowcount="4" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS></XDFTABLE>
+ <XDFTABLE uniqueid="0x27F" flags="0x0"><title>ThermistorCold</title><description>CAL-UNITS-15: same seven-point bytes as Family A. ECT/IAT range selected by $0812 bits 3/4; Mode 01 PID05/0F subtract $58 from output, saturating at zero; internal T=C+128 confirmed from PID C=A-40. $4024; flag $80. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="2" /><XDFAXIS id="x" uniqueid="0x0"><units></units><indexcount>1</indexcount><outputtype>4</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH><LABEL index="0" value="value" /></XDFAXIS><XDFAXIS id="y" uniqueid="0x0"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x4026" mmedelementsizebits="8" mmedcolcount="7" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><indexcount>7</indexcount><decimalpl>0</decimalpl><embedinfo type="1" /><outputtype>1</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS><XDFAXIS id="z"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x4027" mmedelementsizebits="8" mmedrowcount="7" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" /><units>deg C</units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X-128"><VAR id="X" /></MATH></XDFAXIS></XDFTABLE>
+ <XDFTABLE uniqueid="0x280" flags="0x0"><title>ThermistorHot</title><description>CAL-UNITS-15: identical four-point Family A hot-range curve; same ECT/IAT range and diagnostic conversion as $4024. Physical resistance/pull-up transfer still requires bench. $4034; flag $80. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="2" /><XDFAXIS id="x" uniqueid="0x0"><units></units><indexcount>1</indexcount><outputtype>4</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH><LABEL index="0" value="value" /></XDFAXIS><XDFAXIS id="y" uniqueid="0x0"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x4036" mmedelementsizebits="8" mmedcolcount="4" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><indexcount>4</indexcount><decimalpl>0</decimalpl><embedinfo type="1" /><outputtype>1</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS><XDFAXIS id="z"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x4037" mmedelementsizebits="8" mmedrowcount="4" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" /><units>deg C</units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X-128"><VAR id="X" /></MATH></XDFAXIS></XDFTABLE>
+ <XDFTABLE uniqueid="0x281" flags="0x0"><title>BatteryTempDefaultCurve</title><description>CAL-SCALARS-16: exact ROM $403E..$4053 header 0A 80, ten unsigned ADC pairs; input $0316, output battery-temperature state $0315 at reset and BatteryTempInputs. EEPROM byte $0099 and running $3DE1 gate select alternative $4054. QspiWaitIdle does not alter X; QspiCommandInit preserves X/K. Physical temperature encoding not separately qualified. $403E; flag $80. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="2" /><XDFAXIS id="x" uniqueid="0x0"><units></units><indexcount>1</indexcount><outputtype>4</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH><LABEL index="0" value="value" /></XDFAXIS><XDFAXIS id="y" uniqueid="0x0"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x4040" mmedelementsizebits="8" mmedcolcount="10" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><indexcount>10</indexcount><decimalpl>0</decimalpl><embedinfo type="1" /><outputtype>1</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS><XDFAXIS id="z"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x4041" mmedelementsizebits="8" mmedrowcount="10" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS></XDFTABLE>
+ <XDFTABLE uniqueid="0x282" flags="0x0"><title>BatteryTempAlternateCurve</title><description>CAL-UNITS-15: raw ADC $0316, result used in $0315 battery-temperature path at reset and BatteryTempInputs; seven-point curve identical to reference. Retain raw until separate battery temperature encoding is qualified. $4054; flag $80. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="2" /><XDFAXIS id="x" uniqueid="0x0"><units></units><indexcount>1</indexcount><outputtype>4</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH><LABEL index="0" value="value" /></XDFAXIS><XDFAXIS id="y" uniqueid="0x0"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x4056" mmedelementsizebits="8" mmedcolcount="7" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><indexcount>7</indexcount><decimalpl>0</decimalpl><embedinfo type="1" /><outputtype>1</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS><XDFAXIS id="z"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x4057" mmedelementsizebits="8" mmedrowcount="7" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS></XDFTABLE>
+ <XDFTABLE uniqueid="0x283" flags="0x0"><title>PurgeFuelRpm</title><description>CAL-SEMANTICS-13: relocated from 04887050 $42C2; byte-identical curve. EngineRpm high byte enters Lookup2D at $0F850, result staged at $01F0,Z for normalized $140F lookup. Source context and previous exact-ROM relocation evidence; physical behavior not separately tested. $42B6; flag $80. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="7" /><XDFAXIS id="x" uniqueid="0x0"><units></units><indexcount>1</indexcount><outputtype>4</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH><LABEL index="0" value="value" /></XDFAXIS><XDFAXIS id="y" uniqueid="0x0"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x42B8" mmedelementsizebits="8" mmedcolcount="4" mmedmajorstridebits="16" mmedminorstridebits="0" /><units>rpm</units><indexcount>4</indexcount><decimalpl>0</decimalpl><embedinfo type="1" /><outputtype>1</outputtype><DALINK index="0" /><MATH equation="X*32"><VAR id="X" /></MATH></XDFAXIS><XDFAXIS id="z"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x42B9" mmedelementsizebits="8" mmedrowcount="4" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" /><units>position 0-255</units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS></XDFTABLE>
+ <XDFTABLE uniqueid="0x284" flags="0x0"><title>PurgeFuelMapScale</title><description>CAL-SEMANTICS-13: relocated from $42CC. MAP raw byte enters Lookup2D at $0F860, then supplies row input to Lookup3DNorm $140F. Reference kPa conversion not independently qualified for this ROM. $42C0; flag $80. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="7" /><XDFAXIS id="x" uniqueid="0x0"><units></units><indexcount>1</indexcount><outputtype>4</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH><LABEL index="0" value="value" /></XDFAXIS><XDFAXIS id="y" uniqueid="0x0"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x42C2" mmedelementsizebits="8" mmedcolcount="2" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><indexcount>2</indexcount><decimalpl>0</decimalpl><embedinfo type="1" /><outputtype>1</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS><XDFAXIS id="z"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x42C3" mmedelementsizebits="8" mmedrowcount="2" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" /><units>position 0-255</units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS></XDFTABLE>
+ <XDFTABLE uniqueid="0x285" flags="0x0"><title>IacFieldDutyScale</title><description>CAL-SEMANTICS-13: relocated from $4333. RAM $0682,Z input, lookup at $0BFFA/$0C07C feeds $2044/$2109 3D maps. Prior exact-ROM curve equivalence; physical generator-duty interpretation remains inherited. $4327; flag $80. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="5" /><XDFAXIS id="x" uniqueid="0x0"><units></units><indexcount>1</indexcount><outputtype>4</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH><LABEL index="0" value="value" /></XDFAXIS><XDFAXIS id="y" uniqueid="0x0"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x4329" mmedelementsizebits="8" mmedcolcount="5" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><indexcount>5</indexcount><decimalpl>0</decimalpl><embedinfo type="1" /><outputtype>1</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS><XDFAXIS id="z"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x432A" mmedelementsizebits="8" mmedrowcount="5" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" /><units>position 0-255</units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS></XDFTABLE>
+ <XDFTABLE uniqueid="0x286" flags="0x0"><title>IacBaroScale</title><description>CAL-SEMANTICS-13: relocated from $433F. BARO raw byte enters Lookup2D at $0BF80/$0C0D4, supplies row positions to $218C/$21B5 maps. Prior exact-ROM curve equivalence; reference kPa conversion not independently qualified. $4333; flag $80. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="5" /><XDFAXIS id="x" uniqueid="0x0"><units></units><indexcount>1</indexcount><outputtype>4</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH><LABEL index="0" value="value" /></XDFAXIS><XDFAXIS id="y" uniqueid="0x0"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x4335" mmedelementsizebits="8" mmedcolcount="5" mmedmajorstridebits="16" mmedminorstridebits="0" /><units></units><indexcount>5</indexcount><decimalpl>0</decimalpl><embedinfo type="1" /><outputtype>1</outputtype><DALINK index="0" /><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS><XDFAXIS id="z"><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x4336" mmedelementsizebits="8" mmedrowcount="5" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" /><units>position 0-255</units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X"><VAR id="X" /></MATH></XDFAXIS></XDFTABLE>
+ <XDFCONSTANT uniqueid="0x287" flags="0x0"><title>MtvCoolantMin</title><description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Manifold tune valve: coolant at or above this value (at WOT) for the rpm switching; exact stock bytes 6E. Source-qualified; no changed calibration or physical measurement. $0365. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="8" /><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x365" mmedelementsizebits="8" /><units>deg C</units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X-128"><VAR id="X" /></MATH></XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x288" flags="0x0"><title>IacHotCoolantMin</title><description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Coolant above which the hot-engine IAC handling of IdleTargetControl applies; exact stock bytes F1. Source-qualified; no changed calibration or physical measurement. $03D0. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="5" /><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x3D0" mmedelementsizebits="8" /><units>deg C</units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X-128"><VAR id="X" /></MATH></XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x289" flags="0x0"><title>FanIdleRpmMax</title><description>CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Fan at idle (FanIdleState): engine rpm below this value; exact stock bytes 6D. Source-qualified; no changed calibration or physical measurement. $03D3. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="9" /><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x3D3" mmedelementsizebits="8" /><units>rpm</units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X*32"><VAR id="X" /></MATH></XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x28A" flags="0x0"><title>AcLaunchCutRpmMax</title><description>CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: A/C cut-out 2: below this engine rpm; exact stock bytes 5E. Source-qualified; no changed calibration or physical measurement. $0411. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="10" /><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x411" mmedelementsizebits="8" /><units>rpm</units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X*32"><VAR id="X" /></MATH></XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x28B" flags="0x0"><title>HotRestartCoolantMin</title><description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Coolant at or above which EngineStateFlags bit 4 (warm engine for the per-event fuel) sets; exact stock bytes 58. Source-qualified; no changed calibration or physical measurement. $0541. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="11" /><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x541" mmedelementsizebits="8" /><units>deg C</units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X-128"><VAR id="X" /></MATH></XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x28C" flags="0x0"><title>FuelEventCoolantMax</title><description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Per-event fuel: the coolant correction of FuelEventCalc applies below this coolant; exact stock bytes 84. Source-qualified; no changed calibration or physical measurement. $0597. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="1" /><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x597" mmedelementsizebits="8" /><units>deg C</units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X-128"><VAR id="X" /></MATH></XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x28D" flags="0x0"><title>HotStartCoolantMin</title><description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Reset: coolant at or above this value (with air at or above HotStartAirMin) sets StartFlags bit 3; exact stock bytes FF. Source-qualified; no changed calibration or physical measurement. $0658. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="11" /><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x658" mmedelementsizebits="8" /><units>deg C</units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X-128"><VAR id="X" /></MATH></XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x28E" flags="0x0"><title>HotStartAirMin</title><description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Reset: air temperature at or above this value for StartFlags bit 3; exact stock bytes FF. Source-qualified; no changed calibration or physical measurement. $0659. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="11" /><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x659" mmedelementsizebits="8" /><units>deg C</units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X-128"><VAR id="X" /></MATH></XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x28F" flags="0x0"><title>IdleFuelRpmMax</title><description>CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Idle enrichment (IdleEnrichment): below this engine rpm; exact stock bytes FF. Source-qualified; no changed calibration or physical measurement. $065A. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="1" /><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x65A" mmedelementsizebits="8" /><units>rpm</units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X*32"><VAR id="X" /></MATH></XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x290" flags="0x0"><title>TipInRpmMax</title><description>CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Tip-in fuel runs below this engine rpm (closed throttle start); exact stock bytes 55. Source-qualified; no changed calibration or physical measurement. $06EE. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="1" /><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x6EE" mmedelementsizebits="8" /><units>rpm</units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X*32"><VAR id="X" /></MATH></XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x291" flags="0x0"><title>DecelRampRpmMin</title><description>CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Decel fuel reduction: below this rpm the ramp starts at DecelRampMin; exact stock bytes 77. Source-qualified; no changed calibration or physical measurement. $0E58. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="1" /><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xE58" mmedelementsizebits="8" /><units>rpm</units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X*32"><VAR id="X" /></MATH></XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x292" flags="0x0"><title>WotEnrichCoolantMin</title><description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: WOT time enrichment runs at or above this coolant; exact stock bytes FF. Source-qualified; no changed calibration or physical measurement. $0F44. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="1" /><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xF44" mmedelementsizebits="8" /><units>deg C</units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X-128"><VAR id="X" /></MATH></XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x293" flags="0x0"><title>WotEnrichRpmMin</title><description>CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: WOT time enrichment runs at or above this engine rpm; exact stock bytes FF. Source-qualified; no changed calibration or physical measurement. $0F45. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="1" /><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xF45" mmedelementsizebits="8" /><units>rpm</units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X*32"><VAR id="X" /></MATH></XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x294" flags="0x0"><title>KnockFuelCoolantMin</title><description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Knock enrichment: runs at or above this coolant temperature; exact stock bytes FF. Source-qualified; no changed calibration or physical measurement. $0F5B. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="12" /><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xF5B" mmedelementsizebits="8" /><units>deg C</units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X-128"><VAR id="X" /></MATH></XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x295" flags="0x0"><title>DecelLeanRpmMin</title><description>CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Decel enleanment runs at or above this engine rpm; exact stock bytes 19. Source-qualified; no changed calibration or physical measurement. $0F6D. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="1" /><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xF6D" mmedelementsizebits="8" /><units>rpm</units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X*32"><VAR id="X" /></MATH></XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x296" flags="0x0"><title>IdleFlareCoolantMin</title><description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Idle flare flags: coolant at or above this value; exact stock bytes FF. Source-qualified; no changed calibration or physical measurement. $1195. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="5" /><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1195" mmedelementsizebits="8" /><units>deg C</units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X-128"><VAR id="X" /></MATH></XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x297" flags="0x0"><title>O2DelayCoolantMax</title><description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Closed loop: below this coolant the entry delay O2DelayCold is used; exact stock bytes CD. Source-qualified; no changed calibration or physical measurement. $11AD. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="13" /><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x11AD" mmedelementsizebits="8" /><units>deg C</units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X-128"><VAR id="X" /></MATH></XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x298" flags="0x0"><title>ThermostatCoolant</title><description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Coolant the warm-up monitor waits for (also the closed-loop coolant limit); exact stock bytes 82. Source-qualified; no changed calibration or physical measurement. $11E6. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="14" /><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x11E6" mmedelementsizebits="8" /><units>deg C</units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X-128"><VAR id="X" /></MATH></XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x299" flags="0x0"><title>PurgeCoolantMin</title><description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Purge runs at or above this coolant temperature; exact stock bytes 90. Source-qualified; no changed calibration or physical measurement. $1389. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="7" /><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1389" mmedelementsizebits="8" /><units>deg C</units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X-128"><VAR id="X" /></MATH></XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x29A" flags="0x0"><title>FuelEventCoolantMin</title><description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Per-event fuel (FuelEventSchedule): runs above this coolant with the throttle not closed; exact stock bytes C2. Source-qualified; no changed calibration or physical measurement. $1463. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="1" /><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1463" mmedelementsizebits="8" /><units>deg C</units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X-128"><VAR id="X" /></MATH></XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x29B" flags="0x0"><title>HotEngineCoolantMin</title><description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Hot-engine enrichment runs at or above this coolant; exact stock bytes FF. Source-qualified; no changed calibration or physical measurement. $1484. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="1" /><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1484" mmedelementsizebits="8" /><units>deg C</units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X-128"><VAR id="X" /></MATH></XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x29C" flags="0x0"><title>HotEngineRpmMin</title><description>CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Hot-engine enrichment runs at or above this engine rpm; exact stock bytes FF. Source-qualified; no changed calibration or physical measurement. $1485. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="1" /><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1485" mmedelementsizebits="8" /><units>rpm</units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X*32"><VAR id="X" /></MATH></XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x29D" flags="0x0"><title>TipInAirTempMin</title><description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Tip-in retard runs above this air temperature (with calibration bit Options0330 bit 5); exact stock bytes A0. Source-qualified; no changed calibration or physical measurement. $19AC. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="3" /><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x19AC" mmedelementsizebits="8" /><units>deg C</units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X-128"><VAR id="X" /></MATH></XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x29E" flags="0x0"><title>TipInCoolantMin</title><description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Tip-in retard runs above this coolant temperature; exact stock bytes D2. Source-qualified; no changed calibration or physical measurement. $19AD. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="3" /><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x19AD" mmedelementsizebits="8" /><units>deg C</units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X-128"><VAR id="X" /></MATH></XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x29F" flags="0x0"><title>TipInAirTempMinKnock</title><description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: As TipInAirTempMin while a knock retard is applied; exact stock bytes A0. Source-qualified; no changed calibration or physical measurement. $19C9. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="3" /><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x19C9" mmedelementsizebits="8" /><units>deg C</units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X-128"><VAR id="X" /></MATH></XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2A0" flags="0x0"><title>TipInCoolantMinKnock</title><description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: As TipInCoolantMin while a knock retard is applied; exact stock bytes D2. Source-qualified; no changed calibration or physical measurement. $19CA. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="3" /><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x19CA" mmedelementsizebits="8" /><units>deg C</units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X-128"><VAR id="X" /></MATH></XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2A1" flags="0x0"><title>SparkHookCoolantMin</title><description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Spark hook (SparkHook, bit Options0338 bit 5): coolant at or above this value; exact stock bytes 58. Source-qualified; no changed calibration or physical measurement. $1ADA. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="3" /><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1ADA" mmedelementsizebits="8" /><units>deg C</units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X-128"><VAR id="X" /></MATH></XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2A2" flags="0x0"><title>SurgeCoolantMin</title><description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Driveline surge spark control runs above this coolant temperature; exact stock bytes C2. Source-qualified; no changed calibration or physical measurement. $1BC1. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="3" /><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1BC1" mmedelementsizebits="8" /><units>deg C</units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X-128"><VAR id="X" /></MATH></XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2A3" flags="0x0"><title>KnockLearnCoolantMin</title><description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Knock noise learning and the knock retard limit run above this coolant temperature; exact stock bytes A6. Source-qualified; no changed calibration or physical measurement. $1C61. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="12" /><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1C61" mmedelementsizebits="8" /><units>deg C</units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X-128"><VAR id="X" /></MATH></XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2A4" flags="0x0"><title>KnockLearnAirTempMax</title><description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Knock noise learning runs below this air temperature; exact stock bytes C7. Source-qualified; no changed calibration or physical measurement. $1C74. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="12" /><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1C74" mmedelementsizebits="8" /><units>deg C</units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X-128"><VAR id="X" /></MATH></XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2A5" flags="0x0"><title>KnockRetardMaxRpmMin</title><description>CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Below this rpm KnockRetardMaxCalc returns zero; at or above, evaluate the throttle/rpm2 gates after coolant qualification.; exact stock bytes 20. Source-qualified; no changed calibration or physical measurement. $1CAF. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="12" /><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1CAF" mmedelementsizebits="8" /><units>rpm</units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X*32"><VAR id="X" /></MATH></XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2A6" flags="0x0"><title>KnockCoolantMin</title><description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: KnockRetardMaxCalc returns zero below this coolant threshold; equality passes this gate. Other callers not reclassified.; exact stock bytes A6. Source-qualified; no changed calibration or physical measurement. $1CD8. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="12" /><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1CD8" mmedelementsizebits="8" /><units>deg C</units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X-128"><VAR id="X" /></MATH></XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2A7" flags="0x0"><title>IacGearCoolantMax</title><description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Gear-change IAC: coolant below which the IacGearTimeCoolant tables and the time counter IacGearTime apply; exact stock bytes 69. Source-qualified; no changed calibration or physical measurement. $1F42. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="5" /><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1F42" mmedelementsizebits="8" /><units>deg C</units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X-128"><VAR id="X" /></MATH></XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2A8" flags="0x0"><title>ShiftIdleCoolantMin</title><description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Shift into P/N: coolant above which ShiftIdleDelayCoolant applies; exact stock bytes FF. Source-qualified; no changed calibration or physical measurement. $1F43. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="5" /><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1F43" mmedelementsizebits="8" /><units>deg C</units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X-128"><VAR id="X" /></MATH></XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2A9" flags="0x0"><title>IacRollCoolantMin</title><description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Rolling IAC target: below this coolant the IacLearned value is used instead; exact stock bytes A6. Source-qualified; no changed calibration or physical measurement. $2068. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="5" /><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x2068" mmedelementsizebits="8" /><units>deg C</units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X-128"><VAR id="X" /></MATH></XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2AA" flags="0x0"><title>IdleStableCoolantMin</title><description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Idle state flags (IdleStateFlags): stable idle needs coolant above this value; exact stock bytes CD. Source-qualified; no changed calibration or physical measurement. $216B. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="5" /><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x216B" mmedelementsizebits="8" /><units>deg C</units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X-128"><VAR id="X" /></MATH></XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2AB" flags="0x0"><title>SpeedCtlRpmJumpMinRpm</title><description>CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Speed control rpm-jump check: engine rpm at or above this value; exact stock bytes 26 00. Source-qualified; no changed calibration or physical measurement. $2303. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="6" /><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x2303" mmedelementsizebits="16" /><units>rpm</units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X/8"><VAR id="X" /></MATH></XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2AC" flags="0x0"><title>MonSteadyCoolantMin</title><description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Steady-state condition: coolant above this value; exact stock bytes CD. Source-qualified; no changed calibration or physical measurement. $244A. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="14" /><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x244A" mmedelementsizebits="8" /><units>deg C</units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X-128"><VAR id="X" /></MATH></XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2AD" flags="0x0"><title>MonSteadyRpmMin</title><description>CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Steady-state condition (CamCrankRelation, P1390): first rpm window, engine rpm above this value; exact stock bytes 12. Source-qualified; no changed calibration or physical measurement. $244F. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="14" /><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x244F" mmedelementsizebits="8" /><units>rpm</units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X*32"><VAR id="X" /></MATH></XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2AE" flags="0x0"><title>VacLeakRpmMin</title><description>CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Vacuum-leak check: engine rpm at or above this value; exact stock bytes 3E. Source-qualified; no changed calibration or physical measurement. $248E. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="14" /><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x248E" mmedelementsizebits="8" /><units>rpm</units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X*32"><VAR id="X" /></MATH></XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2AF" flags="0x0"><title>VacLeakRecoverRpmMax</title><description>CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Vacuum leak monitor: after a fault, rpm below this value off idle counts towards clearing the rpm limit; exact stock bytes 1F. Source-qualified; no changed calibration or physical measurement. $248F. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="14" /><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x248F" mmedelementsizebits="8" /><units>rpm</units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X*32"><VAR id="X" /></MATH></XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2B0" flags="0x0"><title>ExpectedMapRpmMin</title><description>CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: MAP/throttle rationality runs above this engine rpm; exact stock bytes 2F. Source-qualified; no changed calibration or physical measurement. $2491. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="14" /><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x2491" mmedelementsizebits="8" /><units>rpm</units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X*32"><VAR id="X" /></MATH></XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2B1" flags="0x0"><title>O2MonCoolantMin</title><description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: O2 sensor monitor at idle: coolant at or above this value; exact stock bytes B1. Source-qualified; no changed calibration or physical measurement. $2531. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="14" /><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x2531" mmedelementsizebits="8" /><units>deg C</units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X-128"><VAR id="X" /></MATH></XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2B2" flags="0x0"><title>MisfireIdleCoolantMax</title><description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Idle hold-off branch: coolant up to this value; exact stock bytes D0. Source-qualified; no changed calibration or physical measurement. $26D4. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="14" /><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x26D4" mmedelementsizebits="8" /><units>deg C</units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X-128"><VAR id="X" /></MATH></XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2B3" flags="0x0"><title>ChargeMonRpmMin</title><description>CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Charging monitor: engine rpm at or above this value; exact stock bytes 24. Source-qualified; no changed calibration or physical measurement. $3DBB. Research candidate; stock bytes unchanged.</description><CATEGORYMEM index="0" category="14" /><EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x3DBB" mmedelementsizebits="8" /><units>rpm</units><decimalpl>0</decimalpl><outputtype>1</outputtype><MATH equation="X*32"><VAR id="X" /></MATH></XDFCONSTANT>
+</XDFFORMAT>
