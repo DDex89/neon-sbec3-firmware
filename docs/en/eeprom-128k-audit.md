@@ -137,6 +137,8 @@ Other PIT states and physical interrupt recognition remain open.
 
 ### P1697 and unusable ring records
 
+The [05269854 fault and contention audit](../catalogue/05269854.md#eeprom-fault-aging-and-competing-writers) adds the stock SOHC pending-slot thresholds, repaired-ring gate, native phase-$80 aging and ordering against OutputTestEeprom for selected inputs.
+
 The four ROMs recorded P1697 on the first mileage request in 28
 unusable-ring cases. No programming request was queued. The tested
 rings included erased, zeroed, gapped and zero-only successor records.
