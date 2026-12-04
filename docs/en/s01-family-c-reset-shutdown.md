@@ -31,3 +31,21 @@ Per image: 89 EepromReadInit executions ($1EC78): full 88-record restore plus ti
 Per image: 2048 CheckPowerDown entry cases ($075FC to $0762C admission or $07762 return), all 256 delay seeds x four RefPeriod high values 0,3,4,255 x two key states, verifies exact branch and retained/decremented delay. No EEPROM service executed in this entry matrix. No helper overrides beyond synthetic read-side QSPI. Total 4338 selected native routine scenarios, all pass (64 RESET,178 restore,4096 admission), not the preceding abstract case count. No timing, asynchronous interrupts, full shutdown/restart, or write/power-loss validation in this slice.
 
 Reproduce from repository root: python tools/build.py 05007038 05293148AA; python tools/stock_family_c_s01_audit.py. No firmware, calibration, CI or hardware changes. S01 still open: native EEPROM write/service concurrency, full shutdown through rekey and full boot.
+
+## Native EEPROM write lifecycle — S01-FAMILY-C-06 (2026-12-04)
+
+Both exact 128 KiB stock builds reused, SHA-256 verified by runner. Existing simulator local Git hashes match the pinned simulator blobs in FAMILY-C-05. [Executed runner](https://github.com/DDex89/neon-sbec3-firmware/blob/5506a0022d0c4708cbcd9ad9223ea36a8281bc22/tools/stock_family_c_eeprom_write_audit.py), published blob 7a8db53eaa39202cf6501fe21785d539beeed6c1 matches locally executed file. The QSPI fixture interprets actual SPCR2 command selections, EEPROM addresses and transmitted bytes, supplies SPIF/RR1/RR9, and commits successful modeled transfers into a separate 512-byte array initialized to 5A. Not an electrical device, latency, page-program or durability model.
+
+Per ROM: 1024 transactions (all 512 addresses, byte/word), including 128 split-word addresses; three real EepromWriteService calls per transaction. Native setup, ready/readback, completion and subsequent service verified. 32 additional fault-path scenarios per ROM: four addresses x byte/word x enable timeout/program timeout/two busy responses/readback mismatch, with P1696 already seeded (fault maturation not tested). Eight per-ROM compositions of new successful write setup, queue and CheckPowerDown for MonStartDelay 1..8 confirm delay reaches 8 then 7 under key-off. All selected assertions passed; this is behavioral characterization, not a pass judgment on stock correctness.
+
+### Split-word continuation and producer witness
+
+EepromWriteService $1ED14 tests both low address bits at $1ED98: split when address mod 4 = 3. First transfer uses 0605 and flags B0 (request+busy+continuation). After matching first-byte readback, branch to $1EE2C; common cleanup $1EE54 clears A1 (request+busy+poll), leaves bit4 set, and invalidates EepromAddr to FFFF. Next service alone does not continue because request bit7 is clear. Confirmed at all 128 selected split addresses per ROM, including terminal address 1FF where writing beyond the device is not valid. 384 non-split word addresses and 512 byte addresses per ROM completed their modeled transfer as commanded.
+
+Selected actual producer sequence per ROM (not continuous Main):
+
+- OutputTestEeprom $10158, seeded OutputTestFlags=04, issues word 4AB5 at 0097. After setup and completion the fixture EEPROM[97:99] is 4A 5A (second byte unchanged), EepromFlags=12.
+- EepromWriteQueue $1EBE0 reads back descriptor 0097 and leaves bit4 set, flags=10.
+- NvWriteRequest $07DF8 with Nv187=1234, NvFlags18A=20 selects 00C4, flags=D0. Service sees stale continuation, increments address to 00C5 and copies low byte 34 over EepromData; actual QSPI command is two bytes 34 34 at 00C5. Model EEPROM[00C4:00C7]=5A 34 34, rather than 12 34 at C4/C5. Clean-flags control issues 12 34 at C4. Both ROMs reproduce this selected chain and control. This is a potential stock data-integrity defect with a demonstrated native producer path under seeded conditions, not a field failure rate or proof of natural unseeded main-loop reachability. No patch proposed/applied in Stock.
+
+Next: full Main scheduling and intervening flag-clearing paths, P1696 maturation from clear fault state, status-read timeout carry handling, interrupted writes and shutdown-to-rekey. Full EEPROM closure remains open. No CI, hardware or firmware/calibration changes.
