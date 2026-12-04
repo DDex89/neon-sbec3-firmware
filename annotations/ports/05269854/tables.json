@@ -1,5 +1,5 @@
 {
- "_comment": "Exact-ROM fuel/spark lookup shapes and operands; BARO tables and rev limiter scalars verified against stock CPU16 execution. Reviewed option scalars added by OPTIONS-XDF-10. CAL-SEMANTICS-13 adds four source-reviewed relocated curves; raw pressure retained pending unit qualification; published XDF not regenerated. CAL-SELECTORS-14 adds eight source-reviewed special-format tables, keeping raw sentinel and pressure inputs. CAL-UNITS-15 adds diagnostic-qualified thermistor units and conservative signed consumer metadata; pressure and battery voltage physical calibration remain separate. Two additional SparkSpeedFlags coolant correction curves included. CAL-SCALARS-16: 45 direct-producer-qualified scalar annotations with SHA-256-pinned stock byte verification.",
+ "_comment": "Exact-ROM fuel/spark lookup shapes and operands; BARO tables and rev limiter scalars verified against stock CPU16 execution. Reviewed option scalars added by OPTIONS-XDF-10. CAL-SEMANTICS-13 adds four source-reviewed relocated curves; raw pressure retained pending unit qualification; published XDF not regenerated. CAL-SELECTORS-14 adds eight source-reviewed special-format tables, keeping raw sentinel and pressure inputs. CAL-UNITS-15 adds diagnostic-qualified thermistor units and conservative signed consumer metadata; pressure and battery voltage physical calibration remain separate. Two additional SparkSpeedFlags coolant correction curves included. CAL-SCALARS-16: 45 direct-producer-qualified scalar annotations with SHA-256-pinned stock byte verification. Special battery curve $403E recovered from exact ROM, raw units retained.",
  "tables": {
   "1497": {
    "name": "WotSpark",
@@ -312,6 +312,13 @@
    "x": "tempc",
    "y": "spark",
    "desc": "CAL-UNITS-15: SparkSpeedFlags alternative automatic-in-gear selection via Options0325.5 and DriveFlags.5; signed coolant-based output returned to CalcSpark."
+  },
+  "403E": {
+   "name": "BatteryTempDefaultCurve",
+   "category": "Sensors",
+   "x": "raw",
+   "y": "raw",
+   "desc": "CAL-SCALARS-16: exact ROM $403E..$4053 header 0A 80, ten unsigned ADC pairs; input $0316, output battery-temperature state $0315 at reset and BatteryTempInputs. EEPROM byte $0099 and running $3DE1 gate select alternative $4054. QspiWaitIdle does not alter X; QspiCommandInit preserves X/K. Physical temperature encoding not separately qualified."
   }
  },
  "scalars": {
