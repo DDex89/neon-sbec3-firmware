@@ -1,5 +1,5 @@
 {
- "_comment": "Exact-ROM fuel/spark lookup shapes and operands; BARO tables and rev limiter scalars verified against stock CPU16 execution. Reviewed option scalars added by OPTIONS-XDF-10. CAL-SEMANTICS-13 adds four source-reviewed relocated curves; raw pressure retained pending unit qualification; published XDF not regenerated.",
+ "_comment": "Exact-ROM fuel/spark lookup shapes and operands; BARO tables and rev limiter scalars verified against stock CPU16 execution. Reviewed option scalars added by OPTIONS-XDF-10. CAL-SEMANTICS-13 adds four source-reviewed relocated curves; raw pressure retained pending unit qualification; published XDF not regenerated. CAL-SELECTORS-14 adds eight source-reviewed special-format tables, keeping raw sentinel and pressure inputs.",
  "tables": {
   "1497": {
    "name": "WotSpark",
@@ -88,6 +88,62 @@
    "x": "raw",
    "y": "pos256",
    "desc": "CAL-SEMANTICS-13: relocated from $42CC. MAP raw byte enters Lookup2D at $0F860, then supplies row input to Lookup3DNorm $140F. Reference kPa conversion not independently qualified for this ROM."
+  },
+  "1A33": {
+   "name": "BaroSparkRpmWeight",
+   "category": "Spark",
+   "x": "rpm32",
+   "y": "raw",
+   "desc": "CAL-SELECTORS-14: flag $40; raw zero represents 256 in interpolation. Consumer at $1C166 skips MUL on B=0, retaining unweighted BARO correction; nonzero B multiplies. Stock pairs (30,0),(47,1). Display raw to preserve sentinel."
+  },
+  "1E86": {
+   "name": "IdleStepOpenFactor",
+   "category": "Idle",
+   "x": "raw",
+   "y": "raw",
+   "desc": "CAL-SELECTORS-14: flag $40; raw zero represents 256 in interpolation. Consumer saves B at $0693, constructs D=$0100 for zero or D=$00BB for nonzero B before EMULS. Stock pairs (57,0),(59,154),(126,154),(152,77). Display raw."
+  },
+  "06A6": {
+   "name": "TipInThrottleIndex",
+   "category": "Fuel",
+   "x": "raw",
+   "y": "raw",
+   "desc": "CAL-SELECTORS-14: flag $10 step lookup, throttle-above-closed RAM $031B; result compared with 9. Raw index, not interpolated."
+  },
+  "06BA": {
+   "name": "TipInRateIndex",
+   "category": "Fuel",
+   "x": "raw",
+   "y": "raw",
+   "desc": "CAL-SELECTORS-14: flag $10 step lookup, RAM $01F4 input; result compared with 9. Raw index, not interpolated."
+  },
+  "1E7C": {
+   "name": "IdleStepOpenScale",
+   "category": "Idle",
+   "x": "raw",
+   "y": "raw",
+   "desc": "CAL-SELECTORS-14: flag $10 step lookup, RAM $01FE input; result transferred to E before idle-step factor processing."
+  },
+  "1E90": {
+   "name": "IdleStepCloseScale",
+   "category": "Idle",
+   "x": "raw",
+   "y": "raw",
+   "desc": "CAL-SELECTORS-14: flag $10 step lookup, RAM $01FE input; returned value negated before transfer to E."
+  },
+  "10EE": {
+   "name": "ReturnlessFuelScale",
+   "category": "Fuel",
+   "x": "raw",
+   "y": "raw",
+   "desc": "CAL-SELECTORS-14: flag $40; input RAM $0324 saturated BARO-minus-MAP. Nonzero result placed in D high byte and EMUL; zero bypasses multiply at both consumers. Raw display preserves sentinel; physical pressure conversion not qualified."
+  },
+  "0533": {
+   "name": "CrankVacuumFactor",
+   "category": "Fuel",
+   "x": "raw",
+   "y": "raw",
+   "desc": "CAL-SELECTORS-14: flag $40; RAM $0324 saturated BARO-minus-MAP; lookup result stored as high byte of $01F8 word, zero skips EMUL. Raw display preserves zero special case; physical pressure conversion not qualified."
   }
  },
  "scalars": {
