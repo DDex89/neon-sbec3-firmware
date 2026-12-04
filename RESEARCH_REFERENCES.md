@@ -16,3 +16,10 @@ Local [bench I/O](docs/en/bench-io-128k.md), [race inventory](docs/en/isr_races.
 Existing shared docs comparison at stock da94cf22f2fb78226043a81d7d4c8bb8033e1044 and ReCore fed879906bbecdd62c918b40afc49288bf35e9f5: 62 common, 45 byte-identical, 17 differing; selective EN/RU synchronization and further review tracked in central register and ReCore [reconciliation ledger](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/DOC_RECONCILIATION.md). No changes to stock source, ROMs, calibration, XDF, CI or hardware. No new simulator results claimed.
 
 - [Stock spark race gate review](docs/en/spark-race-gates.md) (SBEC3-stock/SPARK-RACE-GATES-01): qualifies the existing static race inventory by immutable mode and stock calibration; source-only, remaining paths open.
+
+
+## 05269854 stock evidence index
+
+- [Canonical catalogue](docs/catalogue/05269854.md): EEPROM-REUSE-02, OPTIONS-DELTA-01, OPTIONS-XREF-02, OPTIONS-EXEC-03, OPTIONS-READERS-04, OPTIONS-DESCRIPTORS-05 and independent GPT evidence.
+- [Direct option branches](docs/en/05269854-option-xrefs.md), [additional reads](docs/en/05269854-option-readers.md), [descriptors and CCD](docs/en/05269854-option-descriptors.md).
+- [Port RAM](annotations/ports/05269854/ram.json), [port bits](annotations/ports/05269854/bits.json), [limited XDF](xdf/05269854.xdf). Source and isolated native checks do not imply complete integration or HIL qualification.
