@@ -1,0 +1,1707 @@
+{
+  "id": "SBEC3-stock/05269854/CAL-XDF-17",
+  "candidateBlob": "5dcd713b2381518a030f12671e5039688b766122",
+  "candidateCommit": "b58a1155de08af10a5258e2c888e625f511f3490",
+  "annotationBlob": "ea56a326628d9e155341c434a9171307f70fd275",
+  "romBlob": "e61e8c99813e95d2cfb4c8327c58bb2922fd01d0",
+  "romSha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38",
+  "method": "Independent JS XML readback with stack parser, per-axis exact expected cell addresses, dimensions, storage width, stride, signedness and formula; raw ROM values; option masks and notes, unique IDs/categories, global byte ownership, old node comparisons, inverse raw MAP labels. Same pinned ROM blob previously independently SHA-256 checked. Not native xdfcheck.py or TunerPro test.",
+  "summary": {
+    "counts": {
+      "XDFTABLE": 45,
+      "XDFCONSTANT": 49,
+      "XDFFLAG": 27
+    },
+    "oldPreserved": 33,
+    "oldChanged": [
+      "WotFuel",
+      "PartThrottleFuel",
+      "WotSpark",
+      "PartThrottleSpark"
+    ],
+    "uniqueIDs": 121,
+    "editableBytes": 1306,
+    "optionMasks": 27,
+    "optionSet": 18,
+    "errors": [],
+    "warnings": []
+  },
+  "details": [
+    {
+      "title": "WotSpark",
+      "address": "1497",
+      "parts": [
+        {
+          "part": "x",
+          "cells": 17,
+          "minimum": 608,
+          "maximum": 6496,
+          "signed": false,
+          "equation": "X*32"
+        },
+        {
+          "part": "z",
+          "cells": 153,
+          "minimum": 4,
+          "maximum": 38,
+          "signed": true,
+          "equation": "X/2"
+        }
+      ]
+    },
+    {
+      "title": "PartThrottleSpark",
+      "address": "1544",
+      "parts": [
+        {
+          "part": "x",
+          "cells": 17,
+          "minimum": 608,
+          "maximum": 6496,
+          "signed": false,
+          "equation": "X*32"
+        },
+        {
+          "part": "z",
+          "cells": 289,
+          "minimum": 3,
+          "maximum": 37,
+          "signed": false,
+          "equation": "X/2"
+        }
+      ]
+    },
+    {
+      "title": "IacMapHighStep",
+      "address": "2134",
+      "parts": [
+        {
+          "part": "y",
+          "cells": 4,
+          "minimum": 3,
+          "maximum": 32,
+          "signed": false,
+          "equation": "X"
+        },
+        {
+          "part": "z",
+          "cells": 4,
+          "minimum": -8,
+          "maximum": 0,
+          "signed": true,
+          "equation": "X"
+        }
+      ]
+    },
+    {
+      "title": "SpeedCtlErrorGainResume",
+      "address": "2244",
+      "parts": [
+        {
+          "part": "y",
+          "cells": 3,
+          "minimum": 0,
+          "maximum": 175,
+          "signed": false,
+          "equation": "X"
+        },
+        {
+          "part": "z",
+          "cells": 3,
+          "minimum": -128,
+          "maximum": -2,
+          "signed": true,
+          "equation": "X"
+        }
+      ]
+    },
+    {
+      "title": "ThermistorCold",
+      "address": "4024",
+      "parts": [
+        {
+          "part": "y",
+          "cells": 7,
+          "minimum": 0,
+          "maximum": 255,
+          "signed": false,
+          "equation": "X"
+        },
+        {
+          "part": "z",
+          "cells": 7,
+          "minimum": -55,
+          "maximum": 83,
+          "signed": false,
+          "equation": "X-128"
+        }
+      ]
+    },
+    {
+      "title": "ThermistorHot",
+      "address": "4034",
+      "parts": [
+        {
+          "part": "y",
+          "cells": 4,
+          "minimum": 66,
+          "maximum": 255,
+          "signed": false,
+          "equation": "X"
+        },
+        {
+          "part": "z",
+          "cells": 4,
+          "minimum": 13,
+          "maximum": 127,
+          "signed": false,
+          "equation": "X-128"
+        }
+      ]
+    },
+    {
+      "title": "BatteryTempAlternateCurve",
+      "address": "4054",
+      "parts": [
+        {
+          "part": "y",
+          "cells": 7,
+          "minimum": 23,
+          "maximum": 251,
+          "signed": false,
+          "equation": "X"
+        },
+        {
+          "part": "z",
+          "cells": 7,
+          "minimum": 88,
+          "maximum": 228,
+          "signed": false,
+          "equation": "X"
+        }
+      ]
+    },
+    {
+      "title": "IacFieldDutyScale",
+      "address": "4327",
+      "parts": [
+        {
+          "part": "y",
+          "cells": 5,
+          "minimum": 51,
+          "maximum": 255,
+          "signed": false,
+          "equation": "X"
+        },
+        {
+          "part": "z",
+          "cells": 5,
+          "minimum": 0,
+          "maximum": 255,
+          "signed": false,
+          "equation": "X"
+        }
+      ]
+    },
+    {
+      "title": "IacBaroScale",
+      "address": "4333",
+      "parts": [
+        {
+          "part": "y",
+          "cells": 5,
+          "minimum": 129,
+          "maximum": 255,
+          "signed": false,
+          "equation": "X"
+        },
+        {
+          "part": "z",
+          "cells": 5,
+          "minimum": 0,
+          "maximum": 255,
+          "signed": false,
+          "equation": "X"
+        }
+      ]
+    },
+    {
+      "title": "BaroUpdateMapOffset",
+      "address": "033B",
+      "parts": [
+        {
+          "part": "y",
+          "cells": 4,
+          "minimum": 992,
+          "maximum": 4992,
+          "signed": false,
+          "equation": "X*32"
+        },
+        {
+          "part": "z",
+          "cells": 4,
+          "minimum": 0,
+          "maximum": 12,
+          "signed": false,
+          "equation": "X"
+        }
+      ]
+    },
+    {
+      "title": "WotMapScale",
+      "address": "0483",
+      "parts": [
+        {
+          "part": "y",
+          "cells": 3,
+          "minimum": 128,
+          "maximum": 255,
+          "signed": false,
+          "equation": "X"
+        },
+        {
+          "part": "z",
+          "cells": 3,
+          "minimum": 0,
+          "maximum": 255,
+          "signed": false,
+          "equation": "X"
+        }
+      ]
+    },
+    {
+      "title": "PartThrottleMapScale",
+      "address": "048F",
+      "parts": [
+        {
+          "part": "y",
+          "cells": 3,
+          "minimum": 32,
+          "maximum": 240,
+          "signed": false,
+          "equation": "X"
+        },
+        {
+          "part": "z",
+          "cells": 3,
+          "minimum": 0,
+          "maximum": 255,
+          "signed": false,
+          "equation": "X"
+        }
+      ]
+    },
+    {
+      "title": "BaroFuel",
+      "address": "06F1",
+      "parts": [
+        {
+          "part": "y",
+          "cells": 3,
+          "minimum": 178,
+          "maximum": 227,
+          "signed": false,
+          "equation": "X"
+        },
+        {
+          "part": "z",
+          "cells": 3,
+          "minimum": 0,
+          "maximum": 31,
+          "signed": false,
+          "equation": "X"
+        }
+      ]
+    },
+    {
+      "title": "WotFuel",
+      "address": "0715",
+      "parts": [
+        {
+          "part": "x",
+          "cells": 17,
+          "minimum": 608,
+          "maximum": 6496,
+          "signed": false,
+          "equation": "X*32"
+        },
+        {
+          "part": "z",
+          "cells": 153,
+          "minimum": 7.8125,
+          "maximum": 42.1875,
+          "signed": true,
+          "equation": "X*100/256"
+        }
+      ]
+    },
+    {
+      "title": "PartThrottleFuel",
+      "address": "07C2",
+      "parts": [
+        {
+          "part": "x",
+          "cells": 17,
+          "minimum": 608,
+          "maximum": 6496,
+          "signed": false,
+          "equation": "X*32"
+        },
+        {
+          "part": "z",
+          "cells": 289,
+          "minimum": -28.90625,
+          "maximum": 25.78125,
+          "signed": true,
+          "equation": "X*100/256"
+        }
+      ]
+    },
+    {
+      "title": "PurgeFuelRpm",
+      "address": "42B6",
+      "parts": [
+        {
+          "part": "y",
+          "cells": 4,
+          "minimum": 992,
+          "maximum": 4960,
+          "signed": false,
+          "equation": "X*32"
+        },
+        {
+          "part": "z",
+          "cells": 4,
+          "minimum": 0,
+          "maximum": 255,
+          "signed": false,
+          "equation": "X"
+        }
+      ]
+    },
+    {
+      "title": "PurgeFuelMapScale",
+      "address": "42C0",
+      "parts": [
+        {
+          "part": "y",
+          "cells": 2,
+          "minimum": 49,
+          "maximum": 195,
+          "signed": false,
+          "equation": "X"
+        },
+        {
+          "part": "z",
+          "cells": 2,
+          "minimum": 0,
+          "maximum": 255,
+          "signed": false,
+          "equation": "X"
+        }
+      ]
+    },
+    {
+      "title": "BaroSparkRpmWeight",
+      "address": "1A33",
+      "parts": [
+        {
+          "part": "y",
+          "cells": 2,
+          "minimum": 960,
+          "maximum": 1504,
+          "signed": false,
+          "equation": "X*32"
+        },
+        {
+          "part": "z",
+          "cells": 2,
+          "minimum": 0,
+          "maximum": 1,
+          "signed": false,
+          "equation": "X"
+        }
+      ]
+    },
+    {
+      "title": "IdleStepOpenFactor",
+      "address": "1E86",
+      "parts": [
+        {
+          "part": "y",
+          "cells": 4,
+          "minimum": 57,
+          "maximum": 152,
+          "signed": false,
+          "equation": "X"
+        },
+        {
+          "part": "z",
+          "cells": 4,
+          "minimum": 0,
+          "maximum": 154,
+          "signed": false,
+          "equation": "X"
+        }
+      ]
+    },
+    {
+      "title": "TipInThrottleIndex",
+      "address": "06A6",
+      "parts": [
+        {
+          "part": "y",
+          "cells": 9,
+          "minimum": 0,
+          "maximum": 112,
+          "signed": false,
+          "equation": "X"
+        },
+        {
+          "part": "z",
+          "cells": 9,
+          "minimum": 1,
+          "maximum": 9,
+          "signed": false,
+          "equation": "X"
+        }
+      ]
+    },
+    {
+      "title": "TipInRateIndex",
+      "address": "06BA",
+      "parts": [
+        {
+          "part": "y",
+          "cells": 9,
+          "minimum": 2,
+          "maximum": 30,
+          "signed": false,
+          "equation": "X"
+        },
+        {
+          "part": "z",
+          "cells": 9,
+          "minimum": 1,
+          "maximum": 9,
+          "signed": false,
+          "equation": "X"
+        }
+      ]
+    },
+    {
+      "title": "IdleStepOpenScale",
+      "address": "1E7C",
+      "parts": [
+        {
+          "part": "y",
+          "cells": 3,
+          "minimum": 0,
+          "maximum": 123,
+          "signed": false,
+          "equation": "X"
+        },
+        {
+          "part": "z",
+          "cells": 3,
+          "minimum": 0,
+          "maximum": 4,
+          "signed": false,
+          "equation": "X"
+        }
+      ]
+    },
+    {
+      "title": "IdleStepCloseScale",
+      "address": "1E90",
+      "parts": [
+        {
+          "part": "y",
+          "cells": 3,
+          "minimum": 128,
+          "maximum": 255,
+          "signed": false,
+          "equation": "X"
+        },
+        {
+          "part": "z",
+          "cells": 3,
+          "minimum": 0,
+          "maximum": 2,
+          "signed": false,
+          "equation": "X"
+        }
+      ]
+    },
+    {
+      "title": "ReturnlessFuelScale",
+      "address": "10EE",
+      "parts": [
+        {
+          "part": "y",
+          "cells": 4,
+          "minimum": 0,
+          "maximum": 255,
+          "signed": false,
+          "equation": "X"
+        },
+        {
+          "part": "z",
+          "cells": 4,
+          "minimum": 223,
+          "maximum": 255,
+          "signed": false,
+          "equation": "X"
+        }
+      ]
+    },
+    {
+      "title": "CrankVacuumFactor",
+      "address": "0533",
+      "parts": [
+        {
+          "part": "y",
+          "cells": 4,
+          "minimum": 0,
+          "maximum": 255,
+          "signed": false,
+          "equation": "X"
+        },
+        {
+          "part": "z",
+          "cells": 4,
+          "minimum": 223,
+          "maximum": 255,
+          "signed": false,
+          "equation": "X"
+        }
+      ]
+    },
+    {
+      "title": "FuelSenderVoltageCorrectionFilteredPath",
+      "address": "3D41",
+      "parts": [
+        {
+          "part": "y",
+          "cells": 4,
+          "minimum": 180,
+          "maximum": 236,
+          "signed": false,
+          "equation": "X"
+        },
+        {
+          "part": "z",
+          "cells": 4,
+          "minimum": -7,
+          "maximum": 47,
+          "signed": true,
+          "equation": "X"
+        }
+      ]
+    },
+    {
+      "title": "FuelSenderVoltageCorrectionPrimaryPath",
+      "address": "3D4D",
+      "parts": [
+        {
+          "part": "y",
+          "cells": 4,
+          "minimum": 180,
+          "maximum": 236,
+          "signed": false,
+          "equation": "X"
+        },
+        {
+          "part": "z",
+          "cells": 4,
+          "minimum": -7,
+          "maximum": 47,
+          "signed": true,
+          "equation": "X"
+        }
+      ]
+    },
+    {
+      "title": "AfterStartSparkMin",
+      "address": "19A1",
+      "parts": [
+        {
+          "part": "y",
+          "cells": 1,
+          "minimum": 255,
+          "maximum": 255,
+          "signed": false,
+          "equation": "X"
+        },
+        {
+          "part": "z",
+          "cells": 1,
+          "minimum": -16,
+          "maximum": -16,
+          "signed": true,
+          "equation": "X/2"
+        }
+      ]
+    },
+    {
+      "title": "DecelSpark",
+      "address": "19E5",
+      "parts": [
+        {
+          "part": "y",
+          "cells": 1,
+          "minimum": 255,
+          "maximum": 255,
+          "signed": false,
+          "equation": "X"
+        },
+        {
+          "part": "z",
+          "cells": 1,
+          "minimum": 0,
+          "maximum": 0,
+          "signed": true,
+          "equation": "X/2"
+        }
+      ]
+    },
+    {
+      "title": "AirTempSparkMap",
+      "address": "1AE5",
+      "parts": [
+        {
+          "part": "y",
+          "cells": 2,
+          "minimum": 146,
+          "maximum": 162,
+          "signed": false,
+          "equation": "X"
+        },
+        {
+          "part": "z",
+          "cells": 2,
+          "minimum": -11,
+          "maximum": -8,
+          "signed": true,
+          "equation": "X/2"
+        }
+      ]
+    },
+    {
+      "title": "AcSparkRateUp",
+      "address": "1C41",
+      "parts": [
+        {
+          "part": "y",
+          "cells": 1,
+          "minimum": 255,
+          "maximum": 255,
+          "signed": false,
+          "equation": "X"
+        },
+        {
+          "part": "z",
+          "cells": 1,
+          "minimum": 0,
+          "maximum": 0,
+          "signed": true,
+          "equation": "X"
+        }
+      ]
+    },
+    {
+      "title": "AcSparkRateDown",
+      "address": "1C49",
+      "parts": [
+        {
+          "part": "y",
+          "cells": 3,
+          "minimum": 0,
+          "maximum": 40,
+          "signed": false,
+          "equation": "X"
+        },
+        {
+          "part": "z",
+          "cells": 3,
+          "minimum": -20,
+          "maximum": 0,
+          "signed": true,
+          "equation": "X"
+        }
+      ]
+    },
+    {
+      "title": "AcSparkRateDownAcOn",
+      "address": "1C51",
+      "parts": [
+        {
+          "part": "y",
+          "cells": 3,
+          "minimum": 0,
+          "maximum": 40,
+          "signed": false,
+          "equation": "X"
+        },
+        {
+          "part": "z",
+          "cells": 3,
+          "minimum": -16,
+          "maximum": 0,
+          "signed": true,
+          "equation": "X"
+        }
+      ]
+    },
+    {
+      "title": "AcSparkMapLimit",
+      "address": "1C59",
+      "parts": [
+        {
+          "part": "y",
+          "cells": 2,
+          "minimum": 178,
+          "maximum": 227,
+          "signed": false,
+          "equation": "X"
+        },
+        {
+          "part": "z",
+          "cells": 2,
+          "minimum": -9,
+          "maximum": -5,
+          "signed": true,
+          "equation": "X"
+        }
+      ]
+    },
+    {
+      "title": "IdleStepClose",
+      "address": "1D96",
+      "parts": [
+        {
+          "part": "y",
+          "cells": 3,
+          "minimum": 129,
+          "maximum": 131,
+          "signed": false,
+          "equation": "X"
+        },
+        {
+          "part": "z",
+          "cells": 3,
+          "minimum": -2,
+          "maximum": 0,
+          "signed": true,
+          "equation": "X"
+        }
+      ]
+    },
+    {
+      "title": "IdleStepOpen",
+      "address": "1D9E",
+      "parts": [
+        {
+          "part": "y",
+          "cells": 3,
+          "minimum": 125,
+          "maximum": 127,
+          "signed": false,
+          "equation": "X"
+        },
+        {
+          "part": "z",
+          "cells": 3,
+          "minimum": 0,
+          "maximum": 2,
+          "signed": true,
+          "equation": "X"
+        }
+      ]
+    },
+    {
+      "title": "IacAcKickMapLatched",
+      "address": "1FAD",
+      "parts": [
+        {
+          "part": "y",
+          "cells": 1,
+          "minimum": 255,
+          "maximum": 255,
+          "signed": false,
+          "equation": "X"
+        },
+        {
+          "part": "z",
+          "cells": 1,
+          "minimum": -16,
+          "maximum": -16,
+          "signed": true,
+          "equation": "X"
+        }
+      ]
+    },
+    {
+      "title": "IacMapHighStepClosed",
+      "address": "212A",
+      "parts": [
+        {
+          "part": "y",
+          "cells": 2,
+          "minimum": 4,
+          "maximum": 32,
+          "signed": false,
+          "equation": "X"
+        },
+        {
+          "part": "z",
+          "cells": 2,
+          "minimum": -8,
+          "maximum": 0,
+          "signed": true,
+          "equation": "X"
+        }
+      ]
+    },
+    {
+      "title": "IdleRateStepPositiveDrive",
+      "address": "1D64",
+      "parts": [
+        {
+          "part": "y",
+          "cells": 3,
+          "minimum": 121,
+          "maximum": 126,
+          "signed": false,
+          "equation": "X"
+        },
+        {
+          "part": "z",
+          "cells": 3,
+          "minimum": 0,
+          "maximum": 8,
+          "signed": true,
+          "equation": "X"
+        }
+      ]
+    },
+    {
+      "title": "IdleRateStepNegativeDrive",
+      "address": "1D70",
+      "parts": [
+        {
+          "part": "y",
+          "cells": 5,
+          "minimum": 130,
+          "maximum": 154,
+          "signed": false,
+          "equation": "X"
+        },
+        {
+          "part": "z",
+          "cells": 5,
+          "minimum": -32,
+          "maximum": 0,
+          "signed": true,
+          "equation": "X"
+        }
+      ]
+    },
+    {
+      "title": "IdleRateStepPositiveDefault",
+      "address": "1D7C",
+      "parts": [
+        {
+          "part": "y",
+          "cells": 4,
+          "minimum": 105,
+          "maximum": 123,
+          "signed": false,
+          "equation": "X"
+        },
+        {
+          "part": "z",
+          "cells": 4,
+          "minimum": 0,
+          "maximum": 16,
+          "signed": true,
+          "equation": "X"
+        }
+      ]
+    },
+    {
+      "title": "IdleRateStepNegativeDefault",
+      "address": "1D88",
+      "parts": [
+        {
+          "part": "y",
+          "cells": 4,
+          "minimum": 133,
+          "maximum": 151,
+          "signed": false,
+          "equation": "X"
+        },
+        {
+          "part": "z",
+          "cells": 4,
+          "minimum": -16,
+          "maximum": 0,
+          "signed": true,
+          "equation": "X"
+        }
+      ]
+    },
+    {
+      "title": "SparkLowSpeedCoolantDefault",
+      "address": "1A88",
+      "parts": [
+        {
+          "part": "y",
+          "cells": 2,
+          "minimum": -18,
+          "maximum": 49,
+          "signed": false,
+          "equation": "X-128"
+        },
+        {
+          "part": "z",
+          "cells": 2,
+          "minimum": -5,
+          "maximum": 6,
+          "signed": true,
+          "equation": "X/2"
+        }
+      ]
+    },
+    {
+      "title": "SparkLowSpeedCoolantDrive",
+      "address": "1A92",
+      "parts": [
+        {
+          "part": "y",
+          "cells": 2,
+          "minimum": -18,
+          "maximum": 49,
+          "signed": false,
+          "equation": "X-128"
+        },
+        {
+          "part": "z",
+          "cells": 2,
+          "minimum": 0,
+          "maximum": 9,
+          "signed": true,
+          "equation": "X/2"
+        }
+      ]
+    },
+    {
+      "title": "BatteryTempDefaultCurve",
+      "address": "403E",
+      "parts": [
+        {
+          "part": "y",
+          "cells": 10,
+          "minimum": 0,
+          "maximum": 255,
+          "signed": false,
+          "equation": "X"
+        },
+        {
+          "part": "z",
+          "cells": 10,
+          "minimum": 71,
+          "maximum": 213,
+          "signed": false,
+          "equation": "X"
+        }
+      ]
+    },
+    {
+      "title": "IdleFlareCoolantMin",
+      "address": "1195",
+      "parts": [
+        {
+          "part": "value",
+          "cells": 1,
+          "minimum": 127,
+          "maximum": 127,
+          "signed": false,
+          "equation": "X-128"
+        }
+      ]
+    },
+    {
+      "title": "PurgeCoolantMin",
+      "address": "1389",
+      "parts": [
+        {
+          "part": "value",
+          "cells": 1,
+          "minimum": 16,
+          "maximum": 16,
+          "signed": false,
+          "equation": "X-128"
+        }
+      ]
+    },
+    {
+      "title": "FuelEventCoolantMin",
+      "address": "1463",
+      "parts": [
+        {
+          "part": "value",
+          "cells": 1,
+          "minimum": 66,
+          "maximum": 66,
+          "signed": false,
+          "equation": "X-128"
+        }
+      ]
+    },
+    {
+      "title": "HotEngineCoolantMin",
+      "address": "1484",
+      "parts": [
+        {
+          "part": "value",
+          "cells": 1,
+          "minimum": 127,
+          "maximum": 127,
+          "signed": false,
+          "equation": "X-128"
+        }
+      ]
+    },
+    {
+      "title": "HotEngineRpmMin",
+      "address": "1485",
+      "parts": [
+        {
+          "part": "value",
+          "cells": 1,
+          "minimum": 8160,
+          "maximum": 8160,
+          "signed": false,
+          "equation": "X*32"
+        }
+      ]
+    },
+    {
+      "title": "IacRollCoolantMin",
+      "address": "2068",
+      "parts": [
+        {
+          "part": "value",
+          "cells": 1,
+          "minimum": 38,
+          "maximum": 38,
+          "signed": false,
+          "equation": "X-128"
+        }
+      ]
+    },
+    {
+      "title": "SpeedCtlRpmJumpMinRpm",
+      "address": "2303",
+      "parts": [
+        {
+          "part": "value",
+          "cells": 1,
+          "minimum": 1216,
+          "maximum": 1216,
+          "signed": false,
+          "equation": "X/8"
+        }
+      ]
+    },
+    {
+      "title": "ExpectedMapRpmMin",
+      "address": "2491",
+      "parts": [
+        {
+          "part": "value",
+          "cells": 1,
+          "minimum": 1504,
+          "maximum": 1504,
+          "signed": false,
+          "equation": "X*32"
+        }
+      ]
+    },
+    {
+      "title": "O2MonCoolantMin",
+      "address": "2531",
+      "parts": [
+        {
+          "part": "value",
+          "cells": 1,
+          "minimum": 49,
+          "maximum": 49,
+          "signed": false,
+          "equation": "X-128"
+        }
+      ]
+    },
+    {
+      "title": "Rev Limit Resume (DriveFlags.5 set)",
+      "address": "10F8",
+      "parts": [
+        {
+          "part": "value",
+          "cells": 1,
+          "minimum": 6048,
+          "maximum": 6048,
+          "signed": false,
+          "equation": "X*32"
+        }
+      ]
+    },
+    {
+      "title": "Rev Limit Cut (DriveFlags.5 set)",
+      "address": "10F9",
+      "parts": [
+        {
+          "part": "value",
+          "cells": 1,
+          "minimum": 6720,
+          "maximum": 6720,
+          "signed": false,
+          "equation": "X*32"
+        }
+      ]
+    },
+    {
+      "title": "Rev Limit Resume (DriveFlags.5 clear)",
+      "address": "10FA",
+      "parts": [
+        {
+          "part": "value",
+          "cells": 1,
+          "minimum": 5504,
+          "maximum": 5504,
+          "signed": false,
+          "equation": "X*32"
+        }
+      ]
+    },
+    {
+      "title": "Rev Limit Cut (DriveFlags.5 clear)",
+      "address": "10FB",
+      "parts": [
+        {
+          "part": "value",
+          "cells": 1,
+          "minimum": 6016,
+          "maximum": 6016,
+          "signed": false,
+          "equation": "X*32"
+        }
+      ]
+    },
+    {
+      "title": "MtvCoolantMin",
+      "address": "0365",
+      "parts": [
+        {
+          "part": "value",
+          "cells": 1,
+          "minimum": -18,
+          "maximum": -18,
+          "signed": false,
+          "equation": "X-128"
+        }
+      ]
+    },
+    {
+      "title": "IacHotCoolantMin",
+      "address": "03D0",
+      "parts": [
+        {
+          "part": "value",
+          "cells": 1,
+          "minimum": 113,
+          "maximum": 113,
+          "signed": false,
+          "equation": "X-128"
+        }
+      ]
+    },
+    {
+      "title": "FanIdleRpmMax",
+      "address": "03D3",
+      "parts": [
+        {
+          "part": "value",
+          "cells": 1,
+          "minimum": 3488,
+          "maximum": 3488,
+          "signed": false,
+          "equation": "X*32"
+        }
+      ]
+    },
+    {
+      "title": "AcLaunchCutRpmMax",
+      "address": "0411",
+      "parts": [
+        {
+          "part": "value",
+          "cells": 1,
+          "minimum": 3008,
+          "maximum": 3008,
+          "signed": false,
+          "equation": "X*32"
+        }
+      ]
+    },
+    {
+      "title": "HotRestartCoolantMin",
+      "address": "0541",
+      "parts": [
+        {
+          "part": "value",
+          "cells": 1,
+          "minimum": -40,
+          "maximum": -40,
+          "signed": false,
+          "equation": "X-128"
+        }
+      ]
+    },
+    {
+      "title": "FuelEventCoolantMax",
+      "address": "0597",
+      "parts": [
+        {
+          "part": "value",
+          "cells": 1,
+          "minimum": 4,
+          "maximum": 4,
+          "signed": false,
+          "equation": "X-128"
+        }
+      ]
+    },
+    {
+      "title": "DecelRampRpmMin",
+      "address": "0E58",
+      "parts": [
+        {
+          "part": "value",
+          "cells": 1,
+          "minimum": 3808,
+          "maximum": 3808,
+          "signed": false,
+          "equation": "X*32"
+        }
+      ]
+    },
+    {
+      "title": "WotEnrichCoolantMin",
+      "address": "0F44",
+      "parts": [
+        {
+          "part": "value",
+          "cells": 1,
+          "minimum": 127,
+          "maximum": 127,
+          "signed": false,
+          "equation": "X-128"
+        }
+      ]
+    },
+    {
+      "title": "WotEnrichRpmMin",
+      "address": "0F45",
+      "parts": [
+        {
+          "part": "value",
+          "cells": 1,
+          "minimum": 8160,
+          "maximum": 8160,
+          "signed": false,
+          "equation": "X*32"
+        }
+      ]
+    },
+    {
+      "title": "IdleFuelRpmMax",
+      "address": "065A",
+      "parts": [
+        {
+          "part": "value",
+          "cells": 1,
+          "minimum": 8160,
+          "maximum": 8160,
+          "signed": false,
+          "equation": "X*32"
+        }
+      ]
+    },
+    {
+      "title": "TipInRpmMax",
+      "address": "06EE",
+      "parts": [
+        {
+          "part": "value",
+          "cells": 1,
+          "minimum": 2720,
+          "maximum": 2720,
+          "signed": false,
+          "equation": "X*32"
+        }
+      ]
+    },
+    {
+      "title": "DecelLeanRpmMin",
+      "address": "0F6D",
+      "parts": [
+        {
+          "part": "value",
+          "cells": 1,
+          "minimum": 800,
+          "maximum": 800,
+          "signed": false,
+          "equation": "X*32"
+        }
+      ]
+    },
+    {
+      "title": "KnockFuelCoolantMin",
+      "address": "0F5B",
+      "parts": [
+        {
+          "part": "value",
+          "cells": 1,
+          "minimum": 127,
+          "maximum": 127,
+          "signed": false,
+          "equation": "X-128"
+        }
+      ]
+    },
+    {
+      "title": "O2DelayCoolantMax",
+      "address": "11AD",
+      "parts": [
+        {
+          "part": "value",
+          "cells": 1,
+          "minimum": 77,
+          "maximum": 77,
+          "signed": false,
+          "equation": "X-128"
+        }
+      ]
+    },
+    {
+      "title": "TipInAirTempMin",
+      "address": "19AC",
+      "parts": [
+        {
+          "part": "value",
+          "cells": 1,
+          "minimum": 32,
+          "maximum": 32,
+          "signed": false,
+          "equation": "X-128"
+        }
+      ]
+    },
+    {
+      "title": "TipInCoolantMin",
+      "address": "19AD",
+      "parts": [
+        {
+          "part": "value",
+          "cells": 1,
+          "minimum": 82,
+          "maximum": 82,
+          "signed": false,
+          "equation": "X-128"
+        }
+      ]
+    },
+    {
+      "title": "TipInAirTempMinKnock",
+      "address": "19C9",
+      "parts": [
+        {
+          "part": "value",
+          "cells": 1,
+          "minimum": 32,
+          "maximum": 32,
+          "signed": false,
+          "equation": "X-128"
+        }
+      ]
+    },
+    {
+      "title": "TipInCoolantMinKnock",
+      "address": "19CA",
+      "parts": [
+        {
+          "part": "value",
+          "cells": 1,
+          "minimum": 82,
+          "maximum": 82,
+          "signed": false,
+          "equation": "X-128"
+        }
+      ]
+    },
+    {
+      "title": "SurgeCoolantMin",
+      "address": "1BC1",
+      "parts": [
+        {
+          "part": "value",
+          "cells": 1,
+          "minimum": 66,
+          "maximum": 66,
+          "signed": false,
+          "equation": "X-128"
+        }
+      ]
+    },
+    {
+      "title": "KnockLearnCoolantMin",
+      "address": "1C61",
+      "parts": [
+        {
+          "part": "value",
+          "cells": 1,
+          "minimum": 38,
+          "maximum": 38,
+          "signed": false,
+          "equation": "X-128"
+        }
+      ]
+    },
+    {
+      "title": "KnockLearnAirTempMax",
+      "address": "1C74",
+      "parts": [
+        {
+          "part": "value",
+          "cells": 1,
+          "minimum": 71,
+          "maximum": 71,
+          "signed": false,
+          "equation": "X-128"
+        }
+      ]
+    },
+    {
+      "title": "KnockCoolantMin",
+      "address": "1CD8",
+      "parts": [
+        {
+          "part": "value",
+          "cells": 1,
+          "minimum": 38,
+          "maximum": 38,
+          "signed": false,
+          "equation": "X-128"
+        }
+      ]
+    },
+    {
+      "title": "KnockRetardMaxRpmMin",
+      "address": "1CAF",
+      "parts": [
+        {
+          "part": "value",
+          "cells": 1,
+          "minimum": 1024,
+          "maximum": 1024,
+          "signed": false,
+          "equation": "X*32"
+        }
+      ]
+    },
+    {
+      "title": "SparkHookCoolantMin",
+      "address": "1ADA",
+      "parts": [
+        {
+          "part": "value",
+          "cells": 1,
+          "minimum": -40,
+          "maximum": -40,
+          "signed": false,
+          "equation": "X-128"
+        }
+      ]
+    },
+    {
+      "title": "IacGearCoolantMax",
+      "address": "1F42",
+      "parts": [
+        {
+          "part": "value",
+          "cells": 1,
+          "minimum": -23,
+          "maximum": -23,
+          "signed": false,
+          "equation": "X-128"
+        }
+      ]
+    },
+    {
+      "title": "ShiftIdleCoolantMin",
+      "address": "1F43",
+      "parts": [
+        {
+          "part": "value",
+          "cells": 1,
+          "minimum": 127,
+          "maximum": 127,
+          "signed": false,
+          "equation": "X-128"
+        }
+      ]
+    },
+    {
+      "title": "IdleStableCoolantMin",
+      "address": "216B",
+      "parts": [
+        {
+          "part": "value",
+          "cells": 1,
+          "minimum": 77,
+          "maximum": 77,
+          "signed": false,
+          "equation": "X-128"
+        }
+      ]
+    },
+    {
+      "title": "MisfireIdleCoolantMax",
+      "address": "26D4",
+      "parts": [
+        {
+          "part": "value",
+          "cells": 1,
+          "minimum": 80,
+          "maximum": 80,
+          "signed": false,
+          "equation": "X-128"
+        }
+      ]
+    },
+    {
+      "title": "VacLeakRpmMin",
+      "address": "248E",
+      "parts": [
+        {
+          "part": "value",
+          "cells": 1,
+          "minimum": 1984,
+          "maximum": 1984,
+          "signed": false,
+          "equation": "X*32"
+        }
+      ]
+    },
+    {
+      "title": "VacLeakRecoverRpmMax",
+      "address": "248F",
+      "parts": [
+        {
+          "part": "value",
+          "cells": 1,
+          "minimum": 992,
+          "maximum": 992,
+          "signed": false,
+          "equation": "X*32"
+        }
+      ]
+    },
+    {
+      "title": "MonSteadyCoolantMin",
+      "address": "244A",
+      "parts": [
+        {
+          "part": "value",
+          "cells": 1,
+          "minimum": 77,
+          "maximum": 77,
+          "signed": false,
+          "equation": "X-128"
+        }
+      ]
+    },
+    {
+      "title": "MonSteadyRpmMin",
+      "address": "244F",
+      "parts": [
+        {
+          "part": "value",
+          "cells": 1,
+          "minimum": 576,
+          "maximum": 576,
+          "signed": false,
+          "equation": "X*32"
+        }
+      ]
+    },
+    {
+      "title": "ChargeMonRpmMin",
+      "address": "3DBB",
+      "parts": [
+        {
+          "part": "value",
+          "cells": 1,
+          "minimum": 1152,
+          "maximum": 1152,
+          "signed": false,
+          "equation": "X*32"
+        }
+      ]
+    },
+    {
+      "title": "ThermostatCoolant",
+      "address": "11E6",
+      "parts": [
+        {
+          "part": "value",
+          "cells": 1,
+          "minimum": 2,
+          "maximum": 2,
+          "signed": false,
+          "equation": "X-128"
+        }
+      ]
+    },
+    {
+      "title": "HotStartCoolantMin",
+      "address": "0658",
+      "parts": [
+        {
+          "part": "value",
+          "cells": 1,
+          "minimum": 127,
+          "maximum": 127,
+          "signed": false,
+          "equation": "X-128"
+        }
+      ]
+    },
+    {
+      "title": "HotStartAirMin",
+      "address": "0659",
+      "parts": [
+        {
+          "part": "value",
+          "cells": 1,
+          "minimum": 127,
+          "maximum": 127,
+          "signed": false,
+          "equation": "X-128"
+        }
+      ]
+    }
+  ]
+}
