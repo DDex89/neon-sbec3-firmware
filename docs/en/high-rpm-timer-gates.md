@@ -84,3 +84,36 @@ CCD no-frame path [CcdReceive](https://github.com/DDex89/neon-sbec3-firmware/blo
 AH SparkEventCalc tests FuelModeFlags2.7 at $1E370 and selects spark start-ramp behavior ([bank1 lines 15717–15755](https://github.com/DDex89/neon-sbec3-firmware/blob/2c3e13d67a8b4ad9087fe00f0a57acc67f1081ea/src/05269833AH/bank1.asm#L15717-L15755)); FinishFuelPulse tests the same flag for deceleration scaling ([2185–2225](https://github.com/DDex89/neon-sbec3-firmware/blob/2c3e13d67a8b4ad9087fe00f0a57acc67f1081ea/src/05269833AH/bank1.asm#L2185-L2225)). Neither is evidence of HighRpmTimer directly imposing a spark cut. FuelCutControl uses distinct RPM/speed flags and the already-reviewed fixed CollectBits map. Full event inhibit/physical output audit remains separate.
 
 Next: prioritize remaining AH computed writes that could violate the VSS invariant, actual foreground/ISR mask path and full native execution with legal VSS/CKP sequence. Do not patch merely on a forced timer RMW scenario. No firmware/calibration/CI/hardware changes.
+
+## Follow-up: AH indirect write inventory and first domain closure (2026-12-04)
+
+Research ID SBEC3-stock/HIGH-RPM-TIMER-04. Pinned [source revision](https://github.com/DDex89/neon-sbec3-firmware/tree/c833b01b1ccbb82d3628d31e1785fae7bcfe37cf). Registry checked before work; A/B computed-store inventory remains separate, as do P05269854 GPT and ReCore Q4. No new machine execution.
+
+### Initial source inventory
+
+All four 05269833AH ASM banks scanned after removing semicolon comments, grouping by most recent non-local named label. Syntactic filter: instruction mnemonic ST(AA|AB|D|E|X|Y|Z|S|ED), CLR/INC/DEC/BSET/BCLR/COM/NEG (with optional W), AS/LS/RO(L|R) (optional W), MOVB/MOVW, with operand text containing X/Y indexed or E,Z. Counts: bank0 79, bank1 217, bank2 185, bank3 194; total 675 candidate source lines. Not an instruction-decoder-derived complete write inventory: MOV source/destination and widths need normalization, implicit stack writes and nonmatching addressing modes are outside this scan; labels are textual groups, not full call graphs. Existing tools/isr_races.py and A/B RAM evidence should be reused for final coverage.
+
+### Reviewed new domains (26 source sites)
+
+All ranges below assume coherent stock Z=$F8000 and bank registers, intact scratch/stack and reviewed predecessor; word stores include both lanes. Targets are $F8AA7–AA8, $F8ACC, $F8ACE–ACF, $F8AB2–AB3 and $F8C32.
+
+| Source | Sites | Effective destination / gate |
+| --- | ---: | --- |
+| [IC1 compare stores](https://github.com/DDex89/neon-sbec3-firmware/blob/c833b01b1ccbb82d3628d31e1785fae7bcfe37cf/src/05269833AH/bank0.asm#L12076-L12518) | 10 | E from ROM Y=$A010 or $A017 plus 5, actual descriptor words $7916/$7918, Z-relative writes $FF916–917 or $FF918–919 (TOC2/3). Table bytes immediately before JumpTable_0A01E. |
+| [IC1 indexed SparkOcTime update](https://github.com/DDex89/neon-sbec3-firmware/blob/c833b01b1ccbb82d3628d31e1785fae7bcfe37cf/src/05269833AH/bank0.asm#L12605-L12629) | 2 | E=0/1, XK=F, X=$8085; $F8085–8086. |
+| [OC4](https://github.com/DDex89/neon-sbec3-firmware/blob/c833b01b1ccbb82d3628d31e1785fae7bcfe37cf/src/05269833AH/bank0.asm#L10960-L11038) | 1 | X=$F91A with XK=F, $FF91A–91B; subject to intact X across GetSparkAdvance. |
+| [IC4OC5](https://github.com/DDex89/neon-sbec3-firmware/blob/c833b01b1ccbb82d3628d31e1785fae7bcfe37cf/src/05269833AH/bank0.asm#L11350-L11390) | 1 | Y=$886E, E=0..CylinderCount-1, stock 4 -> $F886E–8871, subject to intact Temp4FC. Options0337=$14 excludes this event path in stock. |
+| [CcdTransmit](https://github.com/DDex89/neon-sbec3-firmware/blob/c833b01b1ccbb82d3628d31e1785fae7bcfe37cf/src/05269833AH/bank3.asm#L529-L548) | 3 | Y bases $8990/$8996/$899C, offsets 0..3. |
+| [Irq4BusHandler](https://github.com/DDex89/neon-sbec3-firmware/blob/c833b01b1ccbb82d3628d31e1785fae7bcfe37cf/src/05269833AH/bank3.asm#L1163-L1254) | 1 | Entry index guard B<6, Y=$89A2/$89A8; $F89A2–89AD. |
+| [Irq2BusHandler](https://github.com/DDex89/neon-sbec3-firmware/blob/c833b01b1ccbb82d3628d31e1785fae7bcfe37cf/src/05269833AH/bank3.asm#L1316-L1328) | 3 | Fixed Y=$89A2/$89A8, three words, $F89A2–89AD. |
+| [BusTxQueue](https://github.com/DDex89/neon-sbec3-firmware/blob/c833b01b1ccbb82d3628d31e1785fae7bcfe37cf/src/05269833AH/bank3.asm#L968-L995) | 2 | B=0,6,12,18,24,30, E=$097E+B; two words at E/E+2, envelope $F897E–899F. |
+| [BusTxByte](https://github.com/DDex89/neon-sbec3-firmware/blob/c833b01b1ccbb82d3628d31e1785fae7bcfe37cf/src/05269833AH/bank3.asm#L1051-L1115) | 2 | Fixed Y bases $89A2/$897E/$8984/$8990/$8996, 3 word iterations, writes offsets 0..11, envelope $F897E–89AD. |
+| [SciInterrupt](https://github.com/DDex89/neon-sbec3-firmware/blob/c833b01b1ccbb82d3628d31e1785fae7bcfe37cf/src/05269833AH/bank3.asm#L4588-L4615) | 1 | E=$0A35+count for count 0..6; otherwise E=$0A3B, $F8A35–8A3B. |
+
+No intersection with target bytes in these scoped domains. Important near-alias: an unbounded 8-bit offset from CCD base $89A8 could reach $F8AA7 exactly. The native IRQ4 CMPB #$06 / LBCC guard excludes that case even with a corrupted count byte (provided branch/register context remains intact). This is stronger than simply observing the nominal buffer size. The SCI count similarly has explicit saturation of the destination.
+
+### Calibration exclusion and unresolved paths
+
+The PIT call to PciPitTick is gated by Options032E.2 ([bank0](https://github.com/DDex89/neon-sbec3-firmware/blob/c833b01b1ccbb82d3628d31e1785fae7bcfe37cf/src/05269833AH/bank0.asm#L10540-L10556)); stock $40 selects CcdTransmit. The 88 syntactic PciPitTick sites therefore need not be treated as active through this PIT edge, but other callers and modified configurations need separate proof. Do not subtract these or previous audits from 675 as a definitive outstanding count before decoded-address deduplication.
+
+Special service paths such as SciSecurityReceive and diagnostic execution are not assumed to be ordinary buffer writes. Stack-derived stores, scratch corruption, descriptor-selected monitor stores and indirect helper callees still require bounds. In particular the earlier A/B RAM proof does not establish the AH domains. The conditional VSS invariant is strengthened for the reviewed GPT/CCD/SCI domains, not universally closed. No ROM, calibration, hardware or CI changes.
