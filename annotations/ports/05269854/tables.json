@@ -1,5 +1,5 @@
 {
- "_comment": "Exact-ROM fuel/spark lookup shapes and operands; BARO tables and rev limiter scalars verified against stock CPU16 execution. Reviewed option scalars added by OPTIONS-XDF-10. CAL-SEMANTICS-13 adds four source-reviewed relocated curves; raw pressure retained pending unit qualification; published XDF not regenerated. CAL-SELECTORS-14 adds eight source-reviewed special-format tables, keeping raw sentinel and pressure inputs. CAL-UNITS-15 adds diagnostic-qualified thermistor units and conservative signed consumer metadata; pressure and battery voltage physical calibration remain separate. Two additional SparkSpeedFlags coolant correction curves included.",
+ "_comment": "Exact-ROM fuel/spark lookup shapes and operands; BARO tables and rev limiter scalars verified against stock CPU16 execution. Reviewed option scalars added by OPTIONS-XDF-10. CAL-SEMANTICS-13 adds four source-reviewed relocated curves; raw pressure retained pending unit qualification; published XDF not regenerated. CAL-SELECTORS-14 adds eight source-reviewed special-format tables, keeping raw sentinel and pressure inputs. CAL-UNITS-15 adds diagnostic-qualified thermistor units and conservative signed consumer metadata; pressure and battery voltage physical calibration remain separate. Two additional SparkSpeedFlags coolant correction curves included. CAL-SCALARS-16: 45 direct-producer-qualified scalar annotations with SHA-256-pinned stock byte verification.",
  "tables": {
   "1497": {
    "name": "WotSpark",
@@ -315,6 +315,69 @@
   }
  },
  "scalars": {
+  "1195": {
+   "name": "IdleFlareCoolantMin",
+   "unit": "tempc",
+   "size": 1,
+   "category": "Idle",
+   "desc": "CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Idle flare flags: coolant at or above this value; exact stock bytes FF. Source-qualified; no changed calibration or physical measurement."
+  },
+  "1389": {
+   "name": "PurgeCoolantMin",
+   "unit": "tempc",
+   "size": 1,
+   "category": "EVAP purge",
+   "desc": "CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Purge runs at or above this coolant temperature; exact stock bytes 90. Source-qualified; no changed calibration or physical measurement."
+  },
+  "1463": {
+   "name": "FuelEventCoolantMin",
+   "unit": "tempc",
+   "size": 1,
+   "category": "Fuel",
+   "desc": "CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Per-event fuel (FuelEventSchedule): runs above this coolant with the throttle not closed; exact stock bytes C2. Source-qualified; no changed calibration or physical measurement."
+  },
+  "1484": {
+   "name": "HotEngineCoolantMin",
+   "unit": "tempc",
+   "size": 1,
+   "category": "Fuel",
+   "desc": "CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Hot-engine enrichment runs at or above this coolant; exact stock bytes FF. Source-qualified; no changed calibration or physical measurement."
+  },
+  "1485": {
+   "name": "HotEngineRpmMin",
+   "unit": "rpm32",
+   "size": 1,
+   "category": "Fuel",
+   "desc": "CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Hot-engine enrichment runs at or above this engine rpm; exact stock bytes FF. Source-qualified; no changed calibration or physical measurement."
+  },
+  "2068": {
+   "name": "IacRollCoolantMin",
+   "unit": "tempc",
+   "size": 1,
+   "category": "Idle",
+   "desc": "CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Rolling IAC target: below this coolant the IacLearned value is used instead; exact stock bytes A6. Source-qualified; no changed calibration or physical measurement."
+  },
+  "2303": {
+   "name": "SpeedCtlRpmJumpMinRpm",
+   "unit": "rpmw",
+   "size": 2,
+   "category": "Speed control",
+   "desc": "CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Speed control rpm-jump check: engine rpm at or above this value; exact stock bytes 26 00. Source-qualified; no changed calibration or physical measurement."
+  },
+  "2491": {
+   "name": "ExpectedMapRpmMin",
+   "unit": "rpm32",
+   "size": 1,
+   "category": "Diagnostics",
+   "desc": "CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: MAP/throttle rationality runs above this engine rpm; exact stock bytes 2F. Source-qualified; no changed calibration or physical measurement."
+  },
+  "2531": {
+   "name": "O2MonCoolantMin",
+   "unit": "tempc",
+   "size": 1,
+   "category": "Diagnostics",
+   "desc": "CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: O2 sensor monitor at idle: coolant at or above this value; exact stock bytes B1. Source-qualified; no changed calibration or physical measurement."
+  },
   "10F8": {
    "name": "RevLimit",
    "title": "Rev Limit Resume (DriveFlags.5 set)",
@@ -472,6 +535,258 @@
    "bits": [
     "02"
    ]
+  },
+  "0365": {
+   "name": "MtvCoolantMin",
+   "unit": "tempc",
+   "size": 1,
+   "category": "Other",
+   "desc": "CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Manifold tune valve: coolant at or above this value (at WOT) for the rpm switching; exact stock bytes 6E. Source-qualified; no changed calibration or physical measurement."
+  },
+  "03D0": {
+   "name": "IacHotCoolantMin",
+   "unit": "tempc",
+   "size": 1,
+   "category": "Idle",
+   "desc": "CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Coolant above which the hot-engine IAC handling of IdleTargetControl applies; exact stock bytes F1. Source-qualified; no changed calibration or physical measurement."
+  },
+  "03D3": {
+   "name": "FanIdleRpmMax",
+   "unit": "rpm32",
+   "size": 1,
+   "category": "Cooling fan",
+   "desc": "CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Fan at idle (FanIdleState): engine rpm below this value; exact stock bytes 6D. Source-qualified; no changed calibration or physical measurement."
+  },
+  "0411": {
+   "name": "AcLaunchCutRpmMax",
+   "unit": "rpm32",
+   "size": 1,
+   "category": "A/C",
+   "desc": "CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: A/C cut-out 2: below this engine rpm; exact stock bytes 5E. Source-qualified; no changed calibration or physical measurement."
+  },
+  "0541": {
+   "name": "HotRestartCoolantMin",
+   "unit": "tempc",
+   "size": 1,
+   "category": "Startup",
+   "desc": "CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Coolant at or above which EngineStateFlags bit 4 (warm engine for the per-event fuel) sets; exact stock bytes 58. Source-qualified; no changed calibration or physical measurement."
+  },
+  "0597": {
+   "name": "FuelEventCoolantMax",
+   "unit": "tempc",
+   "size": 1,
+   "category": "Fuel",
+   "desc": "CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Per-event fuel: the coolant correction of FuelEventCalc applies below this coolant; exact stock bytes 84. Source-qualified; no changed calibration or physical measurement."
+  },
+  "0E58": {
+   "name": "DecelRampRpmMin",
+   "unit": "rpm32",
+   "size": 1,
+   "category": "Fuel",
+   "desc": "CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Decel fuel reduction: below this rpm the ramp starts at DecelRampMin; exact stock bytes 77. Source-qualified; no changed calibration or physical measurement."
+  },
+  "0F44": {
+   "name": "WotEnrichCoolantMin",
+   "unit": "tempc",
+   "size": 1,
+   "category": "Fuel",
+   "desc": "CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: WOT time enrichment runs at or above this coolant; exact stock bytes FF. Source-qualified; no changed calibration or physical measurement."
+  },
+  "0F45": {
+   "name": "WotEnrichRpmMin",
+   "unit": "rpm32",
+   "size": 1,
+   "category": "Fuel",
+   "desc": "CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: WOT time enrichment runs at or above this engine rpm; exact stock bytes FF. Source-qualified; no changed calibration or physical measurement."
+  },
+  "065A": {
+   "name": "IdleFuelRpmMax",
+   "unit": "rpm32",
+   "size": 1,
+   "category": "Fuel",
+   "desc": "CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Idle enrichment (IdleEnrichment): below this engine rpm; exact stock bytes FF. Source-qualified; no changed calibration or physical measurement."
+  },
+  "06EE": {
+   "name": "TipInRpmMax",
+   "unit": "rpm32",
+   "size": 1,
+   "category": "Fuel",
+   "desc": "CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Tip-in fuel runs below this engine rpm (closed throttle start); exact stock bytes 55. Source-qualified; no changed calibration or physical measurement."
+  },
+  "0F6D": {
+   "name": "DecelLeanRpmMin",
+   "unit": "rpm32",
+   "size": 1,
+   "category": "Fuel",
+   "desc": "CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Decel enleanment runs at or above this engine rpm; exact stock bytes 19. Source-qualified; no changed calibration or physical measurement."
+  },
+  "0F5B": {
+   "name": "KnockFuelCoolantMin",
+   "unit": "tempc",
+   "size": 1,
+   "category": "Knock",
+   "desc": "CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Knock enrichment: runs at or above this coolant temperature; exact stock bytes FF. Source-qualified; no changed calibration or physical measurement."
+  },
+  "11AD": {
+   "name": "O2DelayCoolantMax",
+   "unit": "tempc",
+   "size": 1,
+   "category": "Closed loop",
+   "desc": "CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Closed loop: below this coolant the entry delay O2DelayCold is used; exact stock bytes CD. Source-qualified; no changed calibration or physical measurement."
+  },
+  "19AC": {
+   "name": "TipInAirTempMin",
+   "unit": "tempc",
+   "size": 1,
+   "category": "Spark",
+   "desc": "CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Tip-in retard runs above this air temperature (with calibration bit Options0330 bit 5); exact stock bytes A0. Source-qualified; no changed calibration or physical measurement."
+  },
+  "19AD": {
+   "name": "TipInCoolantMin",
+   "unit": "tempc",
+   "size": 1,
+   "category": "Spark",
+   "desc": "CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Tip-in retard runs above this coolant temperature; exact stock bytes D2. Source-qualified; no changed calibration or physical measurement."
+  },
+  "19C9": {
+   "name": "TipInAirTempMinKnock",
+   "unit": "tempc",
+   "size": 1,
+   "category": "Spark",
+   "desc": "CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: As TipInAirTempMin while a knock retard is applied; exact stock bytes A0. Source-qualified; no changed calibration or physical measurement."
+  },
+  "19CA": {
+   "name": "TipInCoolantMinKnock",
+   "unit": "tempc",
+   "size": 1,
+   "category": "Spark",
+   "desc": "CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: As TipInCoolantMin while a knock retard is applied; exact stock bytes D2. Source-qualified; no changed calibration or physical measurement."
+  },
+  "1BC1": {
+   "name": "SurgeCoolantMin",
+   "unit": "tempc",
+   "size": 1,
+   "category": "Spark",
+   "desc": "CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Driveline surge spark control runs above this coolant temperature; exact stock bytes C2. Source-qualified; no changed calibration or physical measurement."
+  },
+  "1C61": {
+   "name": "KnockLearnCoolantMin",
+   "unit": "tempc",
+   "size": 1,
+   "category": "Knock",
+   "desc": "CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Knock noise learning and the knock retard limit run above this coolant temperature; exact stock bytes A6. Source-qualified; no changed calibration or physical measurement."
+  },
+  "1C74": {
+   "name": "KnockLearnAirTempMax",
+   "unit": "tempc",
+   "size": 1,
+   "category": "Knock",
+   "desc": "CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Knock noise learning runs below this air temperature; exact stock bytes C7. Source-qualified; no changed calibration or physical measurement."
+  },
+  "1CD8": {
+   "name": "KnockCoolantMin",
+   "unit": "tempc",
+   "size": 1,
+   "category": "Knock",
+   "desc": "CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: KnockRetardMaxCalc returns zero below this coolant threshold; equality passes this gate. Other callers not reclassified.; exact stock bytes A6. Source-qualified; no changed calibration or physical measurement."
+  },
+  "1CAF": {
+   "name": "KnockRetardMaxRpmMin",
+   "unit": "rpm32",
+   "size": 1,
+   "category": "Knock",
+   "desc": "CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Below this rpm KnockRetardMaxCalc returns zero; at or above, evaluate the throttle/rpm2 gates after coolant qualification.; exact stock bytes 20. Source-qualified; no changed calibration or physical measurement."
+  },
+  "1ADA": {
+   "name": "SparkHookCoolantMin",
+   "unit": "tempc",
+   "size": 1,
+   "category": "Spark",
+   "desc": "CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Spark hook (SparkHook, bit Options0338 bit 5): coolant at or above this value; exact stock bytes 58. Source-qualified; no changed calibration or physical measurement."
+  },
+  "1F42": {
+   "name": "IacGearCoolantMax",
+   "unit": "tempc",
+   "size": 1,
+   "category": "Idle",
+   "desc": "CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Gear-change IAC: coolant below which the IacGearTimeCoolant tables and the time counter IacGearTime apply; exact stock bytes 69. Source-qualified; no changed calibration or physical measurement."
+  },
+  "1F43": {
+   "name": "ShiftIdleCoolantMin",
+   "unit": "tempc",
+   "size": 1,
+   "category": "Idle",
+   "desc": "CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Shift into P/N: coolant above which ShiftIdleDelayCoolant applies; exact stock bytes FF. Source-qualified; no changed calibration or physical measurement."
+  },
+  "216B": {
+   "name": "IdleStableCoolantMin",
+   "unit": "tempc",
+   "size": 1,
+   "category": "Idle",
+   "desc": "CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Idle state flags (IdleStateFlags): stable idle needs coolant above this value; exact stock bytes CD. Source-qualified; no changed calibration or physical measurement."
+  },
+  "26D4": {
+   "name": "MisfireIdleCoolantMax",
+   "unit": "tempc",
+   "size": 1,
+   "category": "Diagnostics",
+   "desc": "CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Idle hold-off branch: coolant up to this value; exact stock bytes D0. Source-qualified; no changed calibration or physical measurement."
+  },
+  "248E": {
+   "name": "VacLeakRpmMin",
+   "unit": "rpm32",
+   "size": 1,
+   "category": "Diagnostics",
+   "desc": "CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Vacuum-leak check: engine rpm at or above this value; exact stock bytes 3E. Source-qualified; no changed calibration or physical measurement."
+  },
+  "248F": {
+   "name": "VacLeakRecoverRpmMax",
+   "unit": "rpm32",
+   "size": 1,
+   "category": "Diagnostics",
+   "desc": "CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Vacuum leak monitor: after a fault, rpm below this value off idle counts towards clearing the rpm limit; exact stock bytes 1F. Source-qualified; no changed calibration or physical measurement."
+  },
+  "244A": {
+   "name": "MonSteadyCoolantMin",
+   "unit": "tempc",
+   "size": 1,
+   "category": "Diagnostics",
+   "desc": "CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Steady-state condition: coolant above this value; exact stock bytes CD. Source-qualified; no changed calibration or physical measurement."
+  },
+  "244F": {
+   "name": "MonSteadyRpmMin",
+   "unit": "rpm32",
+   "size": 1,
+   "category": "Diagnostics",
+   "desc": "CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Steady-state condition (CamCrankRelation, P1390): first rpm window, engine rpm above this value; exact stock bytes 12. Source-qualified; no changed calibration or physical measurement."
+  },
+  "3DBB": {
+   "name": "ChargeMonRpmMin",
+   "unit": "rpm32",
+   "size": 1,
+   "category": "Diagnostics",
+   "desc": "CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Charging monitor: engine rpm at or above this value; exact stock bytes 24. Source-qualified; no changed calibration or physical measurement."
+  },
+  "11E6": {
+   "name": "ThermostatCoolant",
+   "unit": "tempc",
+   "size": 1,
+   "category": "Diagnostics",
+   "desc": "CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Coolant the warm-up monitor waits for (also the closed-loop coolant limit); exact stock bytes 82. Source-qualified; no changed calibration or physical measurement."
+  },
+  "0658": {
+   "name": "HotStartCoolantMin",
+   "unit": "tempc",
+   "size": 1,
+   "category": "Startup",
+   "desc": "CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Reset: coolant at or above this value (with air at or above HotStartAirMin) sets StartFlags bit 3; exact stock bytes FF. Source-qualified; no changed calibration or physical measurement."
+  },
+  "0659": {
+   "name": "HotStartAirMin",
+   "unit": "tempc",
+   "size": 1,
+   "category": "Startup",
+   "desc": "CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Reset: air temperature at or above this value for StartFlags bit 3; exact stock bytes FF. Source-qualified; no changed calibration or physical measurement."
   }
  }
 }
