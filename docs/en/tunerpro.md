@@ -1,6 +1,6 @@
 # TunerPro definitions
 
-`xdf/<part number>.xdf` is a TunerPro definition for each of the eleven images, generated from
+`xdf/<part number>.xdf` is a TunerPro definition for the original eleven images, generated from
 the annotations by `tools/xdf.py`. Open the matching `.bin` in TunerPro and select the XDF of the
 same part number: addresses differ between families, and the row labels are computed from that
 image.
@@ -9,6 +9,10 @@ image.
 follow the XDF 1.60 layout that other generators use, but the layout of the 2D tables (interleaved
 x/y pairs, read with a 16-bit stride) and the category numbering have not been checked in the
 program yet. Please report what does not open or shows wrong values.
+
+## Additional SOHC image 05269854
+
+The [854 definition](../../xdf/05269854.xdf) is a limited research XDF: six tables and four limiter thresholds, with an existing coverage warning. The [stock catalogue](../catalogue/05269854.md) links the 23 curated option bits and the 305 exact-ROM isolated branch checks. The option dictionary is not yet integrated into XDF generation; no full 854 XDF validation or TunerPro session is claimed.
 
 ## What is in it
 
