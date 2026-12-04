@@ -1,0 +1,1768 @@
+{
+  "id": "SBEC3-stock/05269854/CAL-SELECTORS-14",
+  "sourcePin": "9590c6a6f9ae8be4aeb7080d328696af2d6d3cc8",
+  "method": "Bounded static intrabank CFG walk from each residual immediate LDX. Follow named direct branches and both conditional outcomes; terminate at Lookup JSR, other calls, explicit X changes, returns or unresolved/40-instruction bound. No feasibility, register-value, stack, indirect, exact machine-code execution, or full CFG equivalence claim. Terminal multisets compare bank and endpoint class, not full operand semantics. Steps include normalized equate operands and known code relocation interval; table/routine symbolic names retained.",
+  "summary": {
+    "rows": 30,
+    "terminalMatch": 30,
+    "bothReachLookup": 17,
+    "totalLookupPathsReference": 23,
+    "totalLookupPathsTarget": 23
+  },
+  "rows": [
+    {
+      "reference": "038D",
+      "target": "038D",
+      "name": "Tab2D_038D",
+      "units": null,
+      "referencePaths": [
+        {
+          "bank": 1,
+          "loadLine": 9599,
+          "paths": [
+            {
+              "end": "X-overwrite",
+              "steps": [
+                "BRSET $047E,Z,#$0020,L16828",
+                "LDX #Tab2D_0375"
+              ],
+              "line": 9601
+            }
+          ]
+        }
+      ],
+      "targetPaths": [
+        {
+          "bank": 1,
+          "loadLine": 9586,
+          "paths": [
+            {
+              "end": "X-overwrite",
+              "steps": [
+                "BRSET $047E,Z,#$0020,L16828",
+                "LDX #Tab2D_0375"
+              ],
+              "line": 9588
+            }
+          ]
+        }
+      ],
+      "terminalMultisetMatch": true,
+      "referenceLookupPaths": 0,
+      "targetLookupPaths": 0
+    },
+    {
+      "reference": "0399",
+      "target": "0399",
+      "name": "Tab2D_0399",
+      "units": null,
+      "referencePaths": [
+        {
+          "bank": 1,
+          "loadLine": 9607,
+          "paths": [
+            {
+              "end": "X-overwrite",
+              "steps": [
+                "BRSET $047E,Z,#$0020,L16846",
+                "LDX #Tab2D_0381"
+              ],
+              "line": 9609
+            }
+          ]
+        }
+      ],
+      "targetPaths": [
+        {
+          "bank": 1,
+          "loadLine": 9594,
+          "paths": [
+            {
+              "end": "X-overwrite",
+              "steps": [
+                "BRSET $047E,Z,#$0020,L16846",
+                "LDX #Tab2D_0381"
+              ],
+              "line": 9596
+            }
+          ]
+        }
+      ],
+      "terminalMultisetMatch": true,
+      "referenceLookupPaths": 0,
+      "targetLookupPaths": 0
+    },
+    {
+      "reference": "0564",
+      "target": "0564",
+      "name": "CrankRpmDecayClosed",
+      "units": {
+        "x": "rpm32",
+        "y": "raw",
+        "z": null
+      },
+      "referencePaths": [
+        {
+          "bank": 0,
+          "loadLine": 11741,
+          "paths": [
+            {
+              "end": "X-overwrite",
+              "steps": [
+                "BRSET $031F,Z,#$0080,L0833A",
+                "LDX #CrankRpmDecay"
+              ],
+              "line": 11743
+            }
+          ]
+        }
+      ],
+      "targetPaths": [
+        {
+          "bank": 0,
+          "loadLine": 9661,
+          "paths": [
+            {
+              "end": "X-overwrite",
+              "steps": [
+                "BRSET $031F,Z,#$0080,L0833A",
+                "LDX #Tab2D_055A"
+              ],
+              "line": 9663
+            }
+          ]
+        }
+      ],
+      "terminalMultisetMatch": true,
+      "referenceLookupPaths": 0,
+      "targetLookupPaths": 0
+    },
+    {
+      "reference": "1350",
+      "target": "1350",
+      "name": "Tab2D_1350",
+      "units": null,
+      "referencePaths": [
+        {
+          "bank": 0,
+          "loadLine": 22230,
+          "paths": [
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRA L0F6E8",
+                "JSR Lookup2D"
+              ],
+              "line": 22246
+            }
+          ]
+        }
+      ],
+      "targetPaths": [
+        {
+          "bank": 0,
+          "loadLine": 20127,
+          "paths": [
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRA L0F6E8",
+                "JSR Lookup2D"
+              ],
+              "line": 20143
+            }
+          ]
+        }
+      ],
+      "terminalMultisetMatch": true,
+      "referenceLookupPaths": 1,
+      "targetLookupPaths": 1
+    },
+    {
+      "reference": "1366",
+      "target": "1366",
+      "name": "Tab2D_1366",
+      "units": null,
+      "referencePaths": [
+        {
+          "bank": 0,
+          "loadLine": 22239,
+          "paths": [
+            {
+              "end": "unresolved-branch",
+              "steps": [
+                "BSET $010E,Z,#$0040"
+              ],
+              "line": 22240
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BSET $010E,Z,#$0040",
+                "fallthrough",
+                "BRA L0F6E8",
+                "JSR Lookup2D"
+              ],
+              "line": 22246
+            }
+          ]
+        }
+      ],
+      "targetPaths": [
+        {
+          "bank": 0,
+          "loadLine": 20136,
+          "paths": [
+            {
+              "end": "unresolved-branch",
+              "steps": [
+                "BSET $010E,Z,#$0040"
+              ],
+              "line": 20137
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BSET $010E,Z,#$0040",
+                "fallthrough",
+                "BRA L0F6E8",
+                "JSR Lookup2D"
+              ],
+              "line": 20143
+            }
+          ]
+        }
+      ],
+      "terminalMultisetMatch": true,
+      "referenceLookupPaths": 1,
+      "targetLookupPaths": 1
+    },
+    {
+      "reference": "19B8",
+      "target": "19B8",
+      "name": "TipInRetardAirScale",
+      "units": {
+        "x": "raw",
+        "y": "pos256",
+        "z": null
+      },
+      "referencePaths": [
+        {
+          "bank": 1,
+          "loadLine": 18240,
+          "paths": [
+            {
+              "end": "X-overwrite",
+              "steps": [
+                "LDAB $0604,Z",
+                "BPL L1C582",
+                "fallthrough",
+                "LDX #Tab2D_19D5"
+              ],
+              "line": 18243
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "LDAB $0604,Z",
+                "BPL L1C582",
+                "taken",
+                "JSR Lookup2D"
+              ],
+              "line": 18245
+            }
+          ]
+        }
+      ],
+      "targetPaths": [
+        {
+          "bank": 1,
+          "loadLine": 18206,
+          "paths": [
+            {
+              "end": "X-overwrite",
+              "steps": [
+                "LDAB $0604,Z",
+                "BPL L1C582",
+                "fallthrough",
+                "LDX #Tab2D_19D5"
+              ],
+              "line": 18209
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "LDAB $0604,Z",
+                "BPL L1C582",
+                "taken",
+                "JSR Lookup2D"
+              ],
+              "line": 18211
+            }
+          ]
+        }
+      ],
+      "terminalMultisetMatch": true,
+      "referenceLookupPaths": 1,
+      "targetLookupPaths": 1
+    },
+    {
+      "reference": "19C0",
+      "target": "19C0",
+      "name": "TipInRetardDuration",
+      "units": {
+        "x": "tempc",
+        "y": "raw",
+        "z": null
+      },
+      "referencePaths": [
+        {
+          "bank": 1,
+          "loadLine": 18230,
+          "paths": [
+            {
+              "end": "X-overwrite",
+              "steps": [
+                "LDAB $0604,Z",
+                "BPL L1C564",
+                "fallthrough",
+                "LDX #TipInRetardDurationKnock"
+              ],
+              "line": 18233
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "LDAB $0604,Z",
+                "BPL L1C564",
+                "taken",
+                "JSR Lookup2D"
+              ],
+              "line": 18235
+            }
+          ]
+        }
+      ],
+      "targetPaths": [
+        {
+          "bank": 1,
+          "loadLine": 18196,
+          "paths": [
+            {
+              "end": "X-overwrite",
+              "steps": [
+                "LDAB $0604,Z",
+                "BPL L1C564",
+                "fallthrough",
+                "LDX #Tab2D_19DD"
+              ],
+              "line": 18199
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "LDAB $0604,Z",
+                "BPL L1C564",
+                "taken",
+                "JSR Lookup2D"
+              ],
+              "line": 18201
+            }
+          ]
+        }
+      ],
+      "terminalMultisetMatch": true,
+      "referenceLookupPaths": 1,
+      "targetLookupPaths": 1
+    },
+    {
+      "reference": "1C19",
+      "target": "1C19",
+      "name": "AcEngageSparkHoldIac",
+      "units": {
+        "x": "raw",
+        "y": "raw",
+        "z": null
+      },
+      "referencePaths": [
+        {
+          "bank": 1,
+          "loadLine": 18461,
+          "paths": [
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRA L1C7D4",
+                "JSR Lookup2D"
+              ],
+              "line": 18467
+            }
+          ]
+        }
+      ],
+      "targetPaths": [
+        {
+          "bank": 1,
+          "loadLine": 18427,
+          "paths": [
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRA L1C7D4",
+                "JSR Lookup2D"
+              ],
+              "line": 18433
+            }
+          ]
+        }
+      ],
+      "terminalMultisetMatch": true,
+      "referenceLookupPaths": 1,
+      "targetLookupPaths": 1
+    },
+    {
+      "reference": "1C31",
+      "target": "1C31",
+      "name": "AcClutchSparkTimeIac",
+      "units": {
+        "x": "raw",
+        "y": "raw",
+        "z": null
+      },
+      "referencePaths": [
+        {
+          "bank": 1,
+          "loadLine": 8168,
+          "paths": [
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRA L157F0",
+                "JSR Lookup2D"
+              ],
+              "line": 8174
+            }
+          ]
+        }
+      ],
+      "targetPaths": [
+        {
+          "bank": 1,
+          "loadLine": 8158,
+          "paths": [
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRA L157F0",
+                "JSR Lookup2D"
+              ],
+              "line": 8164
+            }
+          ]
+        }
+      ],
+      "terminalMultisetMatch": true,
+      "referenceLookupPaths": 1,
+      "targetLookupPaths": 1
+    },
+    {
+      "reference": "1C49",
+      "target": "1C49",
+      "name": "AcSparkRateDown",
+      "units": {
+        "x": "raw",
+        "y": "spark",
+        "z": null
+      },
+      "referencePaths": [
+        {
+          "bank": 1,
+          "loadLine": 18376,
+          "paths": [
+            {
+              "end": "X-overwrite",
+              "steps": [
+                "BRCLR $047E,Z,#$0001,L1C6DA",
+                "LDX #AcSparkRateDownAcOn"
+              ],
+              "line": 18378
+            }
+          ]
+        }
+      ],
+      "targetPaths": [
+        {
+          "bank": 1,
+          "loadLine": 18342,
+          "paths": [
+            {
+              "end": "X-overwrite",
+              "steps": [
+                "BRCLR $047E,Z,#$0001,L1C6DA",
+                "LDX #Tab2D_1C51"
+              ],
+              "line": 18344
+            }
+          ]
+        }
+      ],
+      "terminalMultisetMatch": true,
+      "referenceLookupPaths": 0,
+      "targetLookupPaths": 0
+    },
+    {
+      "reference": "1C51",
+      "target": "1C51",
+      "name": "AcSparkRateDownAcOn",
+      "units": {
+        "x": "raw",
+        "y": "spark",
+        "z": null
+      },
+      "referencePaths": [
+        {
+          "bank": 1,
+          "loadLine": 18378,
+          "paths": [
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRA L1C6E8",
+                "JSR Lookup2D"
+              ],
+              "line": 18389
+            }
+          ]
+        }
+      ],
+      "targetPaths": [
+        {
+          "bank": 1,
+          "loadLine": 18344,
+          "paths": [
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRA L1C6E8",
+                "JSR Lookup2D"
+              ],
+              "line": 18355
+            }
+          ]
+        }
+      ],
+      "terminalMultisetMatch": true,
+      "referenceLookupPaths": 1,
+      "targetLookupPaths": 1
+    },
+    {
+      "reference": "1D64",
+      "target": "1D64",
+      "name": "Tab2D_1D64",
+      "units": null,
+      "referencePaths": [
+        {
+          "bank": 0,
+          "loadLine": 14883,
+          "paths": [
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRA L0A4E4",
+                "JSR Lookup2D"
+              ],
+              "line": 14891
+            }
+          ]
+        }
+      ],
+      "targetPaths": [
+        {
+          "bank": 0,
+          "loadLine": 12803,
+          "paths": [
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRA L0A4E4",
+                "JSR Lookup2D"
+              ],
+              "line": 12811
+            }
+          ]
+        }
+      ],
+      "terminalMultisetMatch": true,
+      "referenceLookupPaths": 1,
+      "targetLookupPaths": 1
+    },
+    {
+      "reference": "1D7C",
+      "target": "1D7C",
+      "name": "Tab2D_1D7C",
+      "units": null,
+      "referencePaths": [
+        {
+          "bank": 0,
+          "loadLine": 14880,
+          "paths": [
+            {
+              "end": "X-overwrite",
+              "steps": [
+                "BRSET >Options0325,#$0020,L0A4E4",
+                "BRCLR $0305,Z,#$0020,L0A4E4",
+                "LDX #Tab2D_1D64"
+              ],
+              "line": 14883
+            }
+          ]
+        }
+      ],
+      "targetPaths": [
+        {
+          "bank": 0,
+          "loadLine": 12800,
+          "paths": [
+            {
+              "end": "X-overwrite",
+              "steps": [
+                "BRSET $0325,#$0020,L0A4E4",
+                "BRCLR $0305,Z,#$0020,L0A4E4",
+                "LDX #Tab2D_1D64"
+              ],
+              "line": 12803
+            }
+          ]
+        }
+      ],
+      "terminalMultisetMatch": true,
+      "referenceLookupPaths": 0,
+      "targetLookupPaths": 0
+    },
+    {
+      "reference": "1D88",
+      "target": "1D88",
+      "name": "Tab2D_1D88",
+      "units": null,
+      "referencePaths": [
+        {
+          "bank": 0,
+          "loadLine": 14886,
+          "paths": [
+            {
+              "end": "X-overwrite",
+              "steps": [
+                "BRSET >Options0325,#$0020,L0A4E4",
+                "BRCLR $0305,Z,#$0020,L0A4E4",
+                "LDX #Tab2D_1D70"
+              ],
+              "line": 14889
+            }
+          ]
+        }
+      ],
+      "targetPaths": [
+        {
+          "bank": 0,
+          "loadLine": 12806,
+          "paths": [
+            {
+              "end": "X-overwrite",
+              "steps": [
+                "BRSET $0325,#$0020,L0A4E4",
+                "BRCLR $0305,Z,#$0020,L0A4E4",
+                "LDX #Tab2D_1D70"
+              ],
+              "line": 12809
+            }
+          ]
+        }
+      ],
+      "terminalMultisetMatch": true,
+      "referenceLookupPaths": 0,
+      "targetLookupPaths": 0
+    },
+    {
+      "reference": "1DF4",
+      "target": "1DF4",
+      "name": "IdleTargetRpm",
+      "units": {
+        "x": "tempc",
+        "y": "rpm8",
+        "z": null
+      },
+      "referencePaths": [
+        {
+          "bank": 0,
+          "loadLine": 17562,
+          "paths": [
+            {
+              "end": "X-overwrite",
+              "steps": [
+                "BRSET >Options0325,#$0020,L0C2BE",
+                "BRCLR $0305,Z,#$0020,L0C2BE",
+                "LDX #IdleTargetRpmDrive"
+              ],
+              "line": 17565
+            }
+          ]
+        }
+      ],
+      "targetPaths": [
+        {
+          "bank": 0,
+          "loadLine": 15477,
+          "paths": [
+            {
+              "end": "X-overwrite",
+              "steps": [
+                "BRSET $0325,#$0020,L0C2BE",
+                "BRCLR $0305,Z,#$0020,L0C2BE",
+                "LDX #Tab2D_1DE8"
+              ],
+              "line": 15480
+            }
+          ]
+        }
+      ],
+      "terminalMultisetMatch": true,
+      "referenceLookupPaths": 0,
+      "targetLookupPaths": 0
+    },
+    {
+      "reference": "1E20",
+      "target": "1E20",
+      "name": "IdleErrorTermCoarse",
+      "units": {
+        "x": "raw",
+        "y": "raw",
+        "z": null
+      },
+      "referencePaths": [
+        {
+          "bank": 0,
+          "loadLine": 14749,
+          "paths": [
+            {
+              "end": "X-overwrite",
+              "steps": [
+                "BRSET >Options0325,#$0020,L0A366",
+                "BRCLR $0305,Z,#$0020,L0A366",
+                "LDX #IdleErrorTermCoarseDrive"
+              ],
+              "line": 14752
+            }
+          ]
+        }
+      ],
+      "targetPaths": [
+        {
+          "bank": 0,
+          "loadLine": 12669,
+          "paths": [
+            {
+              "end": "X-overwrite",
+              "steps": [
+                "BRSET $0325,#$0020,L0A366",
+                "BRCLR $0305,Z,#$0020,L0A366",
+                "LDX #Tab2D_1E44"
+              ],
+              "line": 12672
+            }
+          ]
+        }
+      ],
+      "terminalMultisetMatch": true,
+      "referenceLookupPaths": 0,
+      "targetLookupPaths": 0
+    },
+    {
+      "reference": "1E32",
+      "target": "1E32",
+      "name": "IdleErrorTermFine",
+      "units": {
+        "x": "raw",
+        "y": "raw",
+        "z": null
+      },
+      "referencePaths": [
+        {
+          "bank": 0,
+          "loadLine": 14756,
+          "paths": [
+            {
+              "end": "X-overwrite",
+              "steps": [
+                "BRSET >Options0325,#$0020,L0A366",
+                "BRCLR $0305,Z,#$0020,L0A366",
+                "LDX #IdleErrorTermFineDrive"
+              ],
+              "line": 14759
+            }
+          ]
+        }
+      ],
+      "targetPaths": [
+        {
+          "bank": 0,
+          "loadLine": 12676,
+          "paths": [
+            {
+              "end": "X-overwrite",
+              "steps": [
+                "BRSET $0325,#$0020,L0A366",
+                "BRCLR $0305,Z,#$0020,L0A366",
+                "LDX #Tab2D_1E56"
+              ],
+              "line": 12679
+            }
+          ]
+        }
+      ],
+      "terminalMultisetMatch": true,
+      "referenceLookupPaths": 0,
+      "targetLookupPaths": 0
+    },
+    {
+      "reference": "1E44",
+      "target": "1E44",
+      "name": "IdleErrorTermCoarseDrive",
+      "units": {
+        "x": "raw",
+        "y": "raw",
+        "z": null
+      },
+      "referencePaths": [
+        {
+          "bank": 0,
+          "loadLine": 14752,
+          "paths": [
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRA L0A366",
+                "JSR Lookup2D"
+              ],
+              "line": 14761
+            }
+          ]
+        }
+      ],
+      "targetPaths": [
+        {
+          "bank": 0,
+          "loadLine": 12672,
+          "paths": [
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRA L0A366",
+                "JSR Lookup2D"
+              ],
+              "line": 12681
+            }
+          ]
+        }
+      ],
+      "terminalMultisetMatch": true,
+      "referenceLookupPaths": 1,
+      "targetLookupPaths": 1
+    },
+    {
+      "reference": "1ECD",
+      "target": "1ECD",
+      "name": "IdleBattTempTarget",
+      "units": {
+        "x": "raw",
+        "y": "pos256",
+        "z": "rpm8"
+      },
+      "referencePaths": [
+        {
+          "bank": 0,
+          "loadLine": 17752,
+          "paths": [
+            {
+              "end": "X-overwrite",
+              "steps": [
+                "BRSET >Options0325,#$0020,L0C52C",
+                "BRCLR $0305,Z,#$0020,L0C52C",
+                "LDX #IdleBattTempTargetDrive"
+              ],
+              "line": 17755
+            }
+          ]
+        }
+      ],
+      "targetPaths": [
+        {
+          "bank": 0,
+          "loadLine": 15667,
+          "paths": [
+            {
+              "end": "X-overwrite",
+              "steps": [
+                "BRSET $0325,#$0020,L0C52C",
+                "BRCLR $0305,Z,#$0020,L0C52C",
+                "LDX #Tab3D_1EAC"
+              ],
+              "line": 15670
+            }
+          ]
+        }
+      ],
+      "terminalMultisetMatch": true,
+      "referenceLookupPaths": 0,
+      "targetLookupPaths": 0
+    },
+    {
+      "reference": "1F18",
+      "target": "1F18",
+      "name": "Tab2D_1F18",
+      "units": null,
+      "referencePaths": [
+        {
+          "bank": 0,
+          "loadLine": 16891,
+          "paths": [
+            {
+              "end": "X-overwrite",
+              "steps": [
+                "BRSET >Options0325,#$0020,L0BB56",
+                "BRCLR $0305,Z,#$0020,L0BB56",
+                "LDX #Tab2D_1F22"
+              ],
+              "line": 16894
+            }
+          ]
+        }
+      ],
+      "targetPaths": [
+        {
+          "bank": 0,
+          "loadLine": 14806,
+          "paths": [
+            {
+              "end": "X-overwrite",
+              "steps": [
+                "BRSET $0325,#$0020,L0BB56",
+                "BRCLR $0305,Z,#$0020,L0BB56",
+                "LDX #Tab2D_1F22"
+              ],
+              "line": 14809
+            }
+          ]
+        }
+      ],
+      "terminalMultisetMatch": true,
+      "referenceLookupPaths": 0,
+      "targetLookupPaths": 0
+    },
+    {
+      "reference": "1F58",
+      "target": "1F58",
+      "name": "IacGearTimeCoolantPN",
+      "units": {
+        "x": "tempc",
+        "y": "raw",
+        "z": null
+      },
+      "referencePaths": [
+        {
+          "bank": 0,
+          "loadLine": 15840,
+          "paths": [
+            {
+              "end": "X-overwrite",
+              "steps": [
+                "BRCLR $0305,Z,#$0020,L0B022",
+                "LDX #IacGearTimeCoolantPNAtx"
+              ],
+              "line": 15842
+            }
+          ]
+        }
+      ],
+      "targetPaths": [
+        {
+          "bank": 0,
+          "loadLine": 13760,
+          "paths": [
+            {
+              "end": "X-overwrite",
+              "steps": [
+                "BRCLR $0305,Z,#$0020,L0B022",
+                "LDX #Tab2D_1F7E"
+              ],
+              "line": 13762
+            }
+          ]
+        }
+      ],
+      "terminalMultisetMatch": true,
+      "referenceLookupPaths": 0,
+      "targetLookupPaths": 0
+    },
+    {
+      "reference": "1F7E",
+      "target": "1F7E",
+      "name": "IacGearTimeCoolantPNAtx",
+      "units": {
+        "x": "tempc",
+        "y": "raw",
+        "z": null
+      },
+      "referencePaths": [
+        {
+          "bank": 0,
+          "loadLine": 15842,
+          "paths": [
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "ORAB #$0004",
+                "ANDB #$00F7",
+                "STAB $0667,Z",
+                "LDAA $0333,Z",
+                "JSR Lookup2D"
+              ],
+              "line": 15848
+            }
+          ]
+        }
+      ],
+      "targetPaths": [
+        {
+          "bank": 0,
+          "loadLine": 13762,
+          "paths": [
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "ORAB #$0004",
+                "ANDB #$00F7",
+                "STAB $0667,Z",
+                "LDAA $0333,Z",
+                "JSR Lookup2D"
+              ],
+              "line": 13768
+            }
+          ]
+        }
+      ],
+      "terminalMultisetMatch": true,
+      "referenceLookupPaths": 1,
+      "targetLookupPaths": 1
+    },
+    {
+      "reference": "1FA5",
+      "target": "1FA5",
+      "name": "IacAcKickMap",
+      "units": {
+        "x": "kpa",
+        "y": "raw",
+        "z": null
+      },
+      "referencePaths": [
+        {
+          "bank": 0,
+          "loadLine": 15969,
+          "paths": [
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRA L0B1AE",
+                "JSR Lookup2D"
+              ],
+              "line": 15975
+            }
+          ]
+        }
+      ],
+      "targetPaths": [
+        {
+          "bank": 0,
+          "loadLine": 13884,
+          "paths": [
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRA L0B1AE",
+                "JSR Lookup2D"
+              ],
+              "line": 13890
+            }
+          ]
+        }
+      ],
+      "terminalMultisetMatch": true,
+      "referenceLookupPaths": 1,
+      "targetLookupPaths": 1
+    },
+    {
+      "reference": "2081",
+      "target": "2081",
+      "name": "IacRollFactorBattTemp",
+      "units": {
+        "x": "tempc",
+        "y": "raw",
+        "z": null
+      },
+      "referencePaths": [
+        {
+          "bank": 0,
+          "loadLine": 15544,
+          "paths": [
+            {
+              "end": "X-overwrite",
+              "steps": [
+                "BRCLR >Options031E,#$0004,L0AC2C",
+                "BRSET $01F8,Z,#$0002,L0AC2C",
+                "LDAA $0699,Z",
+                "LDX #IacRollFactorAcSensor"
+              ],
+              "line": 15548
+            }
+          ]
+        },
+        {
+          "bank": 0,
+          "loadLine": 16042,
+          "paths": [
+            {
+              "end": "X-overwrite",
+              "steps": [
+                "BRCLR >Options031E,#$0004,L0B28C",
+                "BRSET $01F8,Z,#$0002,L0B28C",
+                "LDAA $0699,Z",
+                "LDX #IacRollFactorAcSensor"
+              ],
+              "line": 16046
+            }
+          ]
+        }
+      ],
+      "targetPaths": [
+        {
+          "bank": 0,
+          "loadLine": 13464,
+          "paths": [
+            {
+              "end": "X-overwrite",
+              "steps": [
+                "BRCLR $031E,#$0004,L0AC2C",
+                "BRSET $01F8,Z,#$0002,L0AC2C",
+                "LDAA $0699,Z",
+                "LDX #Tab2D_2075"
+              ],
+              "line": 13468
+            }
+          ]
+        },
+        {
+          "bank": 0,
+          "loadLine": 13957,
+          "paths": [
+            {
+              "end": "X-overwrite",
+              "steps": [
+                "BRCLR $031E,#$0004,L0B28C",
+                "BRSET $01F8,Z,#$0002,L0B28C",
+                "LDAA $0699,Z",
+                "LDX #Tab2D_2075"
+              ],
+              "line": 13961
+            }
+          ]
+        }
+      ],
+      "terminalMultisetMatch": true,
+      "referenceLookupPaths": 0,
+      "targetLookupPaths": 0
+    },
+    {
+      "reference": "213E",
+      "target": "213E",
+      "name": "IacMapLowStep",
+      "units": {
+        "x": "raw",
+        "y": "raw",
+        "z": null
+      },
+      "referencePaths": [
+        {
+          "bank": 0,
+          "loadLine": 17094,
+          "paths": [
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRA L0BD62",
+                "JSR Lookup2D"
+              ],
+              "line": 17103
+            }
+          ]
+        }
+      ],
+      "targetPaths": [
+        {
+          "bank": 0,
+          "loadLine": 15009,
+          "paths": [
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "BRA L0BD62",
+                "JSR Lookup2D"
+              ],
+              "line": 15018
+            }
+          ]
+        }
+      ],
+      "terminalMultisetMatch": true,
+      "referenceLookupPaths": 1,
+      "targetLookupPaths": 1
+    },
+    {
+      "reference": "2148",
+      "target": "2148",
+      "name": "IdleMapAdderIac",
+      "units": {
+        "x": "raw",
+        "y": "raw",
+        "z": null
+      },
+      "referencePaths": [
+        {
+          "bank": 0,
+          "loadLine": 16970,
+          "paths": [
+            {
+              "end": "X-overwrite",
+              "steps": [
+                "LDAB $055A,Z",
+                "ANDB #$00C0",
+                "BEQ L0BC06",
+                "fallthrough",
+                "LDAB $021C,Z",
+                "BNE L0BC06",
+                "fallthrough",
+                "LDX #IdleMapAdderIac2"
+              ],
+              "line": 16976
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "LDAB $055A,Z",
+                "ANDB #$00C0",
+                "BEQ L0BC06",
+                "fallthrough",
+                "LDAB $021C,Z",
+                "BNE L0BC06",
+                "taken",
+                "JSR Lookup2D"
+              ],
+              "line": 16978
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "LDAB $055A,Z",
+                "ANDB #$00C0",
+                "BEQ L0BC06",
+                "taken",
+                "JSR Lookup2D"
+              ],
+              "line": 16978
+            }
+          ]
+        }
+      ],
+      "targetPaths": [
+        {
+          "bank": 0,
+          "loadLine": 14885,
+          "paths": [
+            {
+              "end": "X-overwrite",
+              "steps": [
+                "LDAB $055A,Z",
+                "ANDB #$00C0",
+                "BEQ L0BC06",
+                "fallthrough",
+                "LDAB $021C,Z",
+                "BNE L0BC06",
+                "fallthrough",
+                "LDX #Tab2D_2152"
+              ],
+              "line": 14891
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "LDAB $055A,Z",
+                "ANDB #$00C0",
+                "BEQ L0BC06",
+                "fallthrough",
+                "LDAB $021C,Z",
+                "BNE L0BC06",
+                "taken",
+                "JSR Lookup2D"
+              ],
+              "line": 14893
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "LDAB $055A,Z",
+                "ANDB #$00C0",
+                "BEQ L0BC06",
+                "taken",
+                "JSR Lookup2D"
+              ],
+              "line": 14893
+            }
+          ]
+        }
+      ],
+      "terminalMultisetMatch": true,
+      "referenceLookupPaths": 2,
+      "targetLookupPaths": 2
+    },
+    {
+      "reference": "2228",
+      "target": "2228",
+      "name": "SpeedCtlErrorGain",
+      "units": {
+        "x": "raw",
+        "y": "raw",
+        "z": null
+      },
+      "referencePaths": [
+        {
+          "bank": 1,
+          "loadLine": 711,
+          "paths": [
+            {
+              "end": "unresolved-branch",
+              "steps": [
+                "LSRD ",
+                "LSRD ",
+                "TSTA ",
+                "BEQ L107A4",
+                "fallthrough",
+                "LDAB #$00FF",
+                "CMPB >SpeedCtlOverspeedBand",
+                "BCC L107AE",
+                "fallthrough",
+                "BCLR $0119,Z,#$0004"
+              ],
+              "line": 721
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "LSRD ",
+                "LSRD ",
+                "TSTA ",
+                "BEQ L107A4",
+                "fallthrough",
+                "LDAB #$00FF",
+                "CMPB >SpeedCtlOverspeedBand",
+                "BCC L107AE",
+                "fallthrough",
+                "BCLR $0119,Z,#$0004",
+                "fallthrough",
+                "TBA ",
+                "JSR Lookup2D"
+              ],
+              "line": 725
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "LSRD ",
+                "LSRD ",
+                "TSTA ",
+                "BEQ L107A4",
+                "fallthrough",
+                "LDAB #$00FF",
+                "CMPB >SpeedCtlOverspeedBand",
+                "BCC L107AE",
+                "taken",
+                "TBA ",
+                "JSR Lookup2D"
+              ],
+              "line": 725
+            },
+            {
+              "end": "unresolved-branch",
+              "steps": [
+                "LSRD ",
+                "LSRD ",
+                "TSTA ",
+                "BEQ L107A4",
+                "taken",
+                "CMPB >SpeedCtlOverspeedBand",
+                "BCC L107AE",
+                "fallthrough",
+                "BCLR $0119,Z,#$0004"
+              ],
+              "line": 721
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "LSRD ",
+                "LSRD ",
+                "TSTA ",
+                "BEQ L107A4",
+                "taken",
+                "CMPB >SpeedCtlOverspeedBand",
+                "BCC L107AE",
+                "fallthrough",
+                "BCLR $0119,Z,#$0004",
+                "fallthrough",
+                "TBA ",
+                "JSR Lookup2D"
+              ],
+              "line": 725
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "LSRD ",
+                "LSRD ",
+                "TSTA ",
+                "BEQ L107A4",
+                "taken",
+                "CMPB >SpeedCtlOverspeedBand",
+                "BCC L107AE",
+                "taken",
+                "TBA ",
+                "JSR Lookup2D"
+              ],
+              "line": 725
+            }
+          ]
+        }
+      ],
+      "targetPaths": [
+        {
+          "bank": 1,
+          "loadLine": 711,
+          "paths": [
+            {
+              "end": "unresolved-branch",
+              "steps": [
+                "LSRD ",
+                "LSRD ",
+                "TSTA ",
+                "BEQ L107A4",
+                "fallthrough",
+                "LDAB #$00FF",
+                "CMPB $22C6",
+                "BCC L107AE",
+                "fallthrough",
+                "BCLR $0119,Z,#$0004"
+              ],
+              "line": 721
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "LSRD ",
+                "LSRD ",
+                "TSTA ",
+                "BEQ L107A4",
+                "fallthrough",
+                "LDAB #$00FF",
+                "CMPB $22C6",
+                "BCC L107AE",
+                "fallthrough",
+                "BCLR $0119,Z,#$0004",
+                "fallthrough",
+                "TBA ",
+                "JSR Lookup2D"
+              ],
+              "line": 725
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "LSRD ",
+                "LSRD ",
+                "TSTA ",
+                "BEQ L107A4",
+                "fallthrough",
+                "LDAB #$00FF",
+                "CMPB $22C6",
+                "BCC L107AE",
+                "taken",
+                "TBA ",
+                "JSR Lookup2D"
+              ],
+              "line": 725
+            },
+            {
+              "end": "unresolved-branch",
+              "steps": [
+                "LSRD ",
+                "LSRD ",
+                "TSTA ",
+                "BEQ L107A4",
+                "taken",
+                "CMPB $22C6",
+                "BCC L107AE",
+                "fallthrough",
+                "BCLR $0119,Z,#$0004"
+              ],
+              "line": 721
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "LSRD ",
+                "LSRD ",
+                "TSTA ",
+                "BEQ L107A4",
+                "taken",
+                "CMPB $22C6",
+                "BCC L107AE",
+                "fallthrough",
+                "BCLR $0119,Z,#$0004",
+                "fallthrough",
+                "TBA ",
+                "JSR Lookup2D"
+              ],
+              "line": 725
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "LSRD ",
+                "LSRD ",
+                "TSTA ",
+                "BEQ L107A4",
+                "taken",
+                "CMPB $22C6",
+                "BCC L107AE",
+                "taken",
+                "TBA ",
+                "JSR Lookup2D"
+              ],
+              "line": 725
+            }
+          ]
+        }
+      ],
+      "terminalMultisetMatch": true,
+      "referenceLookupPaths": 4,
+      "targetLookupPaths": 4
+    },
+    {
+      "reference": "2244",
+      "target": "2244",
+      "name": "SpeedCtlErrorGainResume",
+      "units": {
+        "x": "raw",
+        "y": "raw",
+        "z": null
+      },
+      "referencePaths": [
+        {
+          "bank": 1,
+          "loadLine": 685,
+          "paths": [
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "TSTA ",
+                "BEQ L107AE",
+                "fallthrough",
+                "LDAA #$00FF",
+                "BRA L107B0",
+                "JSR Lookup2D"
+              ],
+              "line": 725
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "TSTA ",
+                "BEQ L107AE",
+                "taken",
+                "TBA ",
+                "JSR Lookup2D"
+              ],
+              "line": 725
+            }
+          ]
+        }
+      ],
+      "targetPaths": [
+        {
+          "bank": 1,
+          "loadLine": 685,
+          "paths": [
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "TSTA ",
+                "BEQ L107AE",
+                "fallthrough",
+                "LDAA #$00FF",
+                "BRA L107B0",
+                "JSR Lookup2D"
+              ],
+              "line": 725
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "TSTA ",
+                "BEQ L107AE",
+                "taken",
+                "TBA ",
+                "JSR Lookup2D"
+              ],
+              "line": 725
+            }
+          ]
+        }
+      ],
+      "terminalMultisetMatch": true,
+      "referenceLookupPaths": 2,
+      "targetLookupPaths": 2
+    },
+    {
+      "reference": "229E",
+      "target": "229E",
+      "name": "SpeedCtlThrottleTerm",
+      "units": {
+        "x": "raw",
+        "y": "raw",
+        "z": null
+      },
+      "referencePaths": [
+        {
+          "bank": 1,
+          "loadLine": 732,
+          "paths": [
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "LDAA $032F,Z",
+                "SUBA $0009,Z",
+                "BCC L107CC",
+                "fallthrough",
+                "CLRA ",
+                "JSR Lookup2D"
+              ],
+              "line": 738
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "LDAA $032F,Z",
+                "SUBA $0009,Z",
+                "BCC L107CC",
+                "taken",
+                "JSR Lookup2D"
+              ],
+              "line": 738
+            }
+          ]
+        }
+      ],
+      "targetPaths": [
+        {
+          "bank": 1,
+          "loadLine": 732,
+          "paths": [
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "LDAA $032F,Z",
+                "SUBA $0009,Z",
+                "BCC L107CC",
+                "fallthrough",
+                "CLRA ",
+                "JSR Lookup2D"
+              ],
+              "line": 738
+            },
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "LDAA $032F,Z",
+                "SUBA $0009,Z",
+                "BCC L107CC",
+                "taken",
+                "JSR Lookup2D"
+              ],
+              "line": 738
+            }
+          ]
+        }
+      ],
+      "terminalMultisetMatch": true,
+      "referenceLookupPaths": 2,
+      "targetLookupPaths": 2
+    },
+    {
+      "reference": "22A6",
+      "target": "22A6",
+      "name": "SpeedCtlSpeedTerm",
+      "units": {
+        "x": "raw",
+        "y": "raw",
+        "z": null
+      },
+      "referencePaths": [
+        {
+          "bank": 1,
+          "loadLine": 740,
+          "paths": [
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "LDD $030A,Z",
+                "ASLD ",
+                "ASLD ",
+                "ASLD ",
+                "JSR Lookup2D"
+              ],
+              "line": 745
+            }
+          ]
+        }
+      ],
+      "targetPaths": [
+        {
+          "bank": 1,
+          "loadLine": 740,
+          "paths": [
+            {
+              "end": "Lookup2D",
+              "steps": [
+                "LDD $030A,Z",
+                "ASLD ",
+                "ASLD ",
+                "ASLD ",
+                "JSR Lookup2D"
+              ],
+              "line": 745
+            }
+          ]
+        }
+      ],
+      "terminalMultisetMatch": true,
+      "referenceLookupPaths": 1,
+      "targetLookupPaths": 1
+    }
+  ]
+}
