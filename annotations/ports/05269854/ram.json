@@ -1,5 +1,5 @@
 {
- "_comment": "Operands verified along the 05269854 BARO and fuel cut paths.",
+ "_comment": "Verified 05269854 BARO/fuel-cut operands and EEPROM state fields (EEPROM-REUSE-02 source reconciliation).",
  "000D": "Baro",
  "0305": "DriveFlags",
  "0306": "EngineRpm",
@@ -8,5 +8,11 @@
  "0363": "RefPeriod",
  "055A": "FuelModeFlags2",
  "055E": "RevLimitFlags",
- "0596": "BaroFuelAdder"
+ "0596": "BaroFuelAdder",
+ "0486": "EepromAddr",
+ "0487": "EepromAddrLow",
+ "0488": "EepromData",
+ "0489": "EepromDataLow",
+ "048A": "EepromFlags",
+ "048B": "EepromReadbackTableOffset"
 }
