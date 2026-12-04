@@ -38,5 +38,10 @@
   "size": 131072,
   "sha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38",
   "description": "family A; 1996 PL Neon 2.0 SOHC, ATX, BUX/ECE (stock research)"
+ },
+ "05293148AA": {
+  "size": 131072,
+  "sha256": "1c39aaef1f4702d2c4aeb1c35612083495a25a243705c62e99df11ba4ecb3951",
+  "description": "family C; 1998\u201399 PL Neon 2.0 SOHC manual, FED (FCA service listing)"
  }
 }
