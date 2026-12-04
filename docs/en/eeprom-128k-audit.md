@@ -100,6 +100,8 @@ replies and a byte store. [Exact-ROM mileage audit](https://github.com/DDex89/re
 
 ### SRI restart at a write boundary
 
+The [P05269854 VSS-to-restart audit](../catalogue/05269854.md#vss-triggered-sri-write-readback-and-restart) extends the selected nominal and rollover cases to a VSS edge, native foreground dispatch, a modeled write and readback, and the next request after cold and warm Reset on the SOHC ROM.
+
 04887050, 04887051, 05293013AC and 05293014AC passed 256 paired cold/warm
 checks. Per ROM the fixture crossed the four write positions, starting
 values $02FF and $FFFF, and eight supplied persistence states from request
