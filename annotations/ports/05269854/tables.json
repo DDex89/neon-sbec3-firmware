@@ -1,6 +1,22 @@
 {
- "_comment": "Exact-ROM fuel/spark lookup shapes and operands; BARO tables and rev limiter scalars verified against stock CPU16 execution.",
+ "_comment": "Exact-ROM fuel/spark lookup shapes and operands; BARO tables and rev limiter scalars verified against stock CPU16 execution. Reviewed option scalars added by OPTIONS-XDF-10.",
  "tables": {
+  "1497": {
+   "name": "WotSpark",
+   "desc": "Wide-open-throttle spark advance",
+   "x": "rpm32",
+   "y": "pos256",
+   "z": "spark",
+   "category": "Spark"
+  },
+  "1544": {
+   "name": "PartThrottleSpark",
+   "desc": "Part-throttle spark advance",
+   "x": "rpm32",
+   "y": "pos256",
+   "z": "spark",
+   "category": "Spark"
+  },
   "033B": {
    "name": "BaroUpdateMapOffset",
    "category": "Sensors",
@@ -44,22 +60,6 @@
    "y": "pos256",
    "z": "fuelcorr",
    "category": "Fuel"
-  },
-  "1497": {
-   "name": "WotSpark",
-   "desc": "Wide-open-throttle spark advance",
-   "x": "rpm32",
-   "y": "pos256",
-   "z": "spark",
-   "category": "Spark"
-  },
-  "1544": {
-   "name": "PartThrottleSpark",
-   "desc": "Part-throttle spark advance",
-   "x": "rpm32",
-   "y": "pos256",
-   "z": "spark",
-   "category": "Spark"
   }
  },
  "scalars": {
@@ -94,6 +94,132 @@
    "size": 1,
    "unit": "rpm32",
    "category": "Fuel"
+  },
+  "031D": {
+   "name": "Options031D",
+   "desc": "Reviewed 05269854 source option gates; not a complete hardware configuration definition.",
+   "size": 1,
+   "unit": "raw",
+   "category": "Options",
+   "bits": [
+    "01"
+   ]
+  },
+  "031E": {
+   "name": "Options031E",
+   "desc": "Reviewed 05269854 source option gates; not a complete hardware configuration definition.",
+   "size": 1,
+   "unit": "raw",
+   "category": "Options",
+   "bits": [
+    "10",
+    "20",
+    "40",
+    "80"
+   ]
+  },
+  "0321": {
+   "name": "Options0321",
+   "desc": "Reviewed 05269854 source option gates; not a complete hardware configuration definition.",
+   "size": 1,
+   "unit": "raw",
+   "category": "Options",
+   "bits": [
+    "20"
+   ]
+  },
+  "0323": {
+   "name": "Options0323",
+   "desc": "Reviewed 05269854 source option gates; not a complete hardware configuration definition.",
+   "size": 1,
+   "unit": "raw",
+   "category": "Options",
+   "bits": [
+    "04",
+    "08",
+    "80"
+   ]
+  },
+  "0324": {
+   "name": "Options0324",
+   "desc": "Reviewed 05269854 source option gates; not a complete hardware configuration definition.",
+   "size": 1,
+   "unit": "raw",
+   "category": "Options",
+   "bits": [
+    "01",
+    "20",
+    "40"
+   ]
+  },
+  "0325": {
+   "name": "Options0325",
+   "desc": "Reviewed 05269854 source option gates; not a complete hardware configuration definition.",
+   "size": 1,
+   "unit": "raw",
+   "category": "Options",
+   "bits": [
+    "01",
+    "02",
+    "20"
+   ]
+  },
+  "0326": {
+   "name": "Options0326",
+   "desc": "Reviewed 05269854 source option gates; not a complete hardware configuration definition.",
+   "size": 1,
+   "unit": "raw",
+   "category": "Options",
+   "bits": [
+    "01",
+    "10",
+    "20",
+    "80"
+   ]
+  },
+  "0329": {
+   "name": "Options0329",
+   "desc": "Reviewed 05269854 source option gates; not a complete hardware configuration definition.",
+   "size": 1,
+   "unit": "raw",
+   "category": "Options",
+   "bits": [
+    "01",
+    "02",
+    "08",
+    "10",
+    "20"
+   ]
+  },
+  "032A": {
+   "name": "Options032A",
+   "desc": "Reviewed 05269854 source option gates; not a complete hardware configuration definition.",
+   "size": 1,
+   "unit": "raw",
+   "category": "Options",
+   "bits": [
+    "80"
+   ]
+  },
+  "032B": {
+   "name": "Options032B",
+   "desc": "Reviewed 05269854 source option gates; not a complete hardware configuration definition.",
+   "size": 1,
+   "unit": "raw",
+   "category": "Options",
+   "bits": [
+    "40"
+   ]
+  },
+  "032C": {
+   "name": "Options032C",
+   "desc": "Reviewed 05269854 source option gates; not a complete hardware configuration definition.",
+   "size": 1,
+   "unit": "raw",
+   "category": "Options",
+   "bits": [
+    "02"
+   ]
   }
  }
 }
