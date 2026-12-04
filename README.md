@@ -34,7 +34,7 @@ Historical ROM space and RAM reference survey. [Revision notes](docs/en/revision
 
 ## 05269854 (1996 Neon SOHC ATX)
 
-[Stock research catalogue](docs/catalogue/05269854.md) — byte-identical source, exact-ROM option branch checks, differential EEPROM analysis, calibration and RAM annotation progress, and remaining qualification. See [option branches](docs/en/05269854-option-xrefs.md), [additional readers](docs/en/05269854-option-readers.md), [descriptors and CCD](docs/en/05269854-option-descriptors.md). The 854 XDF remains limited; do not treat the DOHC definition as interchangeable. The shared register tracks remaining work.
+[Stock research catalogue](docs/catalogue/05269854.md) — byte-identical source, exact-ROM option branch checks, differential EEPROM analysis, calibration and RAM annotation progress, and remaining qualification. See [option branches](docs/en/05269854-option-xrefs.md), [additional readers](docs/en/05269854-option-readers.md), [descriptors and CCD](docs/en/05269854-option-descriptors.md). The [854 XDF](xdf/05269854.xdf) now has 37 research entries (27 reviewed option flags); full exact-ROM validation is pending. Do not treat the DOHC definition as interchangeable. The shared register tracks remaining work.
 
 ## Layout
 
