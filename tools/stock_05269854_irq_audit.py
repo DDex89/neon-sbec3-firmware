@@ -13,6 +13,20 @@ WINDOW = (START, 0x0E6A8, 0x0E6AA, 0x0E6AC, 0x0E6B0, 0x0E6B6)
 TFLG2, SPSR = 0xFF923, 0xFFC1F
 
 
+class StackTrace(RawFrameCPU):
+    def __init__(self, image):
+        super().__init__(image, 0x800)
+        self.minimum_sp = self.sp
+
+    def step(self, address):
+        super().step(address)
+        self.minimum_sp = min(self.minimum_sp, self.sp)
+
+    def enter_accepted_irq(self, handler, level):
+        super().enter_accepted_irq(handler, level)
+        self.minimum_sp = min(self.minimum_sp, self.sp)
+
+
 def pc(cpu):
     return (cpu.pk << 16) | cpu.pc
 
@@ -93,12 +107,15 @@ def supply_capture(cpu, index):
     cpu.ww(0xFF910, capture - 0x20)
 
 
-def check_ic1(image):
+def check_ic1(image, nested_site=None):
     vector = int.from_bytes(image[0x82:0x84], "big")
     assert vector == 0x0482A
-    cases = stale_count = stale_runtime = 0
+    cases = stale_count = stale_runtime = nested_cases = 0
+    minimum_sp = 0x87FE
+    irq4 = int.from_bytes(image[0x28:0x2A], "big")
+    assert irq4 == 0x05E00
     for seed, running, injection in product((7, 0xFF), (False, True), WINDOW):
-        cpu = RawFrameCPU(image, 0x800)
+        cpu = StackTrace(image)
         cpu.set_ccr(0xA820)
         # Provide a synthetic synchronized predecessor and the stock ADC/capture
         # input samples. Dispatch and all later instructions execute natively.
@@ -117,6 +134,15 @@ def check_ic1(image):
             supply_capture(cpu,index)
             before=state(cpu)
             cpu.enter_accepted_irq(vector,3)
+            if nested_site is not None and index == 0:
+                assert advance(cpu, nested_site)
+                assert (cpu.ccr() >> 5) & 7 == 3
+                nested_context = state(cpu)
+                cpu.ram_byte(0x0422, 0x80)
+                cpu.ram_word(0x0816, 0x007E)
+                cpu.enter_accepted_irq(irq4, 4)
+                assert advance(cpu, nested_site) and state(cpu) == nested_context
+                nested_cases += 1
             assert advance(cpu,START) and state(cpu)==before
 
         cpu.ram_word(COUNT,seed<<8|0x9A)
@@ -149,7 +175,15 @@ def check_ic1(image):
                     stale_count+=1
         assert (cpu.ram_byte(COUNT),cpu.ram_byte(RUNTIME))==(count,runtime), (
             seed,running,hex(injection),cpu.ram_byte(COUNT),cpu.ram_byte(RUNTIME))
-        cases+=1
+        cases += 1
+        minimum_sp = min(minimum_sp, cpu.minimum_sp)
+        candidate = set(range(0xF85F2, 0xF8600))
+        assert candidate.isdisjoint(cpu.reads | cpu.writes)
+    if nested_site is not None:
+        assert nested_cases == cases
+        print(f"05269854 IRQ4 inside IC1 ${nested_site:05X}: {nested_cases} returns, "
+              f"SP low ${minimum_sp | 0xF0000:05X}, depth {0x87FE - minimum_sp} bytes")
+        return
     print(f"05269854 IC1: {cases} cases, {stale_count} stale Count3s and {stale_runtime} stale RunTime writes")
 
 
@@ -173,4 +207,6 @@ if __name__ == "__main__":
     assert sha256(image).hexdigest() == "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38"
     check_pai(image)
     check_ic1(image)
+    for site in (0x0482E, 0x04830, 0x0490E, 0x049A2, 0x049A6):
+        check_ic1(image, site)
     check_iac(image)
