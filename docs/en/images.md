@@ -98,3 +98,5 @@ outside reference addresses exist for it. The 1996 PL SOHC controller is now ide
 - Static intake: the independent source builds byte-identically, changed offsets against both family A references are classified, and the limited XDF covers six tables and four limiter bytes and passed structural checks with one coverage warning. [Evidence and remaining checks](../catalogue/05269854.md).
 
 - Follow-up research: [option and ADC/CCD evidence](../en/05269854-adc-ccd.md), with the [complete 854 research index](../catalogue/05269854.md). The 854 definition remains limited and native full-system qualification is open.
+
+- OPTIONS-XDF-10: expanded research XDF to 37 entries (27 flags). Earlier exact-ROM structural check applies only to the original ten items; expanded validation pending.
