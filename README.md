@@ -85,3 +85,5 @@ at your own risk.
 ## Shared research references
 
 See [RESEARCH_REFERENCES.md](RESEARCH_REFERENCES.md) for architecture-scoped research evidence and the cross-project register.
+
+[Current Stock-first S01 worklist](https://github.com/DDex89/ECU-Test-Bench/blob/main/STOCK_S01_WORKLIST.md#sbec3--cpu16): remaining A/B/854/C/256 KiB software qualification, without duplicating prior exact-ROM evidence.
