@@ -1,0 +1,2598 @@
+{
+  "id": "SBEC3-stock/05269854/CAL-SCALARS-16",
+  "romRepository": "DDex89/recore-sbec3",
+  "romRevision": "93e9658ba48077c5a859d703110e9eca15de09ad",
+  "romBlob": "e61e8c99813e95d2cfb4c8327c58bb2922fd01d0",
+  "sourceRevision": "b12c2f011b1e59bdaaedb831ab3feca944de5eaa",
+  "method": "Read original FLASH using base64; independently compute SHA-256 in JavaScript (abc known-answer check), enforce exact digest and length. Extract big-endian scalar bytes and check overlap against 319 previous regular table spans. Not CPU16 execution, native xdfcheck, or full special-region coverage.",
+  "checks": {
+    "romLength": 131072,
+    "sha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38",
+    "hashSelfTest": true,
+    "qualified": 45,
+    "qualifiedOverlaps": [],
+    "allOverlaps": [],
+    "special": [
+      10,
+      128,
+      0,
+      213,
+      47,
+      173,
+      75,
+      158,
+      100,
+      148,
+      130,
+      138,
+      160,
+      128,
+      189,
+      118,
+      222,
+      103,
+      241,
+      88,
+      255,
+      71
+    ]
+  },
+  "rows": [
+    {
+      "address": "1103",
+      "name": "EventFuelMapMin",
+      "unit": "kpa",
+      "size": 1,
+      "rawBytes": [
+        255
+      ],
+      "raw": 255,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "1195",
+      "name": "IdleFlareCoolantMin",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        255
+      ],
+      "raw": 255,
+      "converted": 127,
+      "overlaps": [],
+      "status": "direct-producer-qualified"
+    },
+    {
+      "address": "1196",
+      "name": "IdleFlareRpmOn",
+      "unit": "rpm32",
+      "size": 1,
+      "rawBytes": [
+        36
+      ],
+      "raw": 36,
+      "converted": 1152,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "1197",
+      "name": "IdleFlareRpmOff",
+      "unit": "rpm32",
+      "size": 1,
+      "rawBytes": [
+        21
+      ],
+      "raw": 21,
+      "converted": 672,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "1198",
+      "name": "IdleFlareAcRpmOn",
+      "unit": "rpm32",
+      "size": 1,
+      "rawBytes": [
+        36
+      ],
+      "raw": 36,
+      "converted": 1152,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "1199",
+      "name": "IdleFlareAcRpmOff",
+      "unit": "rpm32",
+      "size": 1,
+      "rawBytes": [
+        19
+      ],
+      "raw": 19,
+      "converted": 608,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "1284",
+      "name": "O2DownEnableCoolant",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        166
+      ],
+      "raw": 166,
+      "converted": 38,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "1285",
+      "name": "O2SlowEnableCoolant",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        205
+      ],
+      "raw": 205,
+      "converted": 77,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "1384",
+      "name": "PurgeMapMax",
+      "unit": "kpa",
+      "size": 1,
+      "rawBytes": [
+        255
+      ],
+      "raw": 255,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "1385",
+      "name": "PurgeBattTempMin",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        110
+      ],
+      "raw": 110,
+      "converted": -18,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "1386",
+      "name": "PurgeBattTempMax",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        138
+      ],
+      "raw": 138,
+      "converted": 10,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "1389",
+      "name": "PurgeCoolantMin",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        144
+      ],
+      "raw": 144,
+      "converted": 16,
+      "overlaps": [],
+      "status": "direct-producer-qualified"
+    },
+    {
+      "address": "1463",
+      "name": "FuelEventCoolantMin",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        194
+      ],
+      "raw": 194,
+      "converted": 66,
+      "overlaps": [],
+      "status": "direct-producer-qualified"
+    },
+    {
+      "address": "1464",
+      "name": "FuelEventRpmAboveIdle",
+      "unit": "rpm32",
+      "size": 1,
+      "rawBytes": [
+        31
+      ],
+      "raw": 31,
+      "converted": 992,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "1470",
+      "name": "EventCellRpmLow",
+      "unit": "rpmw",
+      "size": 2,
+      "rawBytes": [
+        29,
+        0
+      ],
+      "raw": 7424,
+      "converted": 928,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "1472",
+      "name": "EventCellRpmHigh",
+      "unit": "rpmw",
+      "size": 2,
+      "rawBytes": [
+        63,
+        0
+      ],
+      "raw": 16128,
+      "converted": 2016,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "1474",
+      "name": "EventCellMapLow",
+      "unit": "kpa",
+      "size": 1,
+      "rawBytes": [
+        97
+      ],
+      "raw": 97,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "1475",
+      "name": "EventCellMapHigh",
+      "unit": "kpa",
+      "size": 1,
+      "rawBytes": [
+        233
+      ],
+      "raw": 233,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "1481",
+      "name": "EventCellMapHyst",
+      "unit": "kpa",
+      "size": 1,
+      "rawBytes": [
+        10
+      ],
+      "raw": 10,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "1482",
+      "name": "EventCellRpmHyst",
+      "unit": "rpmw",
+      "size": 2,
+      "rawBytes": [
+        0,
+        160
+      ],
+      "raw": 160,
+      "converted": 20,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "1484",
+      "name": "HotEngineCoolantMin",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        255
+      ],
+      "raw": 255,
+      "converted": 127,
+      "overlaps": [],
+      "status": "direct-producer-qualified"
+    },
+    {
+      "address": "1485",
+      "name": "HotEngineRpmMin",
+      "unit": "rpm32",
+      "size": 1,
+      "rawBytes": [
+        255
+      ],
+      "raw": 255,
+      "converted": 8160,
+      "overlaps": [],
+      "status": "direct-producer-qualified"
+    },
+    {
+      "address": "1486",
+      "name": "HotEngineMapMin",
+      "unit": "kpa",
+      "size": 1,
+      "rawBytes": [
+        255
+      ],
+      "raw": 255,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "2068",
+      "name": "IacRollCoolantMin",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        166
+      ],
+      "raw": 166,
+      "converted": 38,
+      "overlaps": [],
+      "status": "direct-producer-qualified"
+    },
+    {
+      "address": "2160",
+      "name": "IacDecelRefOffset",
+      "unit": "rpmw",
+      "size": 2,
+      "rawBytes": [
+        1,
+        0
+      ],
+      "raw": 256,
+      "converted": 32,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "2162",
+      "name": "IacDecelTargetMax",
+      "unit": "rpmw",
+      "size": 2,
+      "rawBytes": [
+        29,
+        192
+      ],
+      "raw": 7616,
+      "converted": 952,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "2164",
+      "name": "IacRollTargetAdder",
+      "unit": "rpmw",
+      "size": 2,
+      "rawBytes": [
+        3,
+        32
+      ],
+      "raw": 800,
+      "converted": 100,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "2168",
+      "name": "IacRollTargetAdder2",
+      "unit": "rpmw",
+      "size": 2,
+      "rawBytes": [
+        3,
+        32
+      ],
+      "raw": 800,
+      "converted": 100,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "2170",
+      "name": "IdleTargetFault",
+      "unit": "rpm32",
+      "size": 1,
+      "rawBytes": [
+        105
+      ],
+      "raw": 105,
+      "converted": 3360,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "2172",
+      "name": "IdleUnderTargetMargin",
+      "unit": "rpmw",
+      "size": 2,
+      "rawBytes": [
+        0,
+        0
+      ],
+      "raw": 0,
+      "converted": 0,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "2301",
+      "name": "SpeedCtlRpmJump",
+      "unit": "rpmw",
+      "size": 2,
+      "rawBytes": [
+        253,
+        0
+      ],
+      "raw": 64768,
+      "converted": 8096,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "2303",
+      "name": "SpeedCtlRpmJumpMinRpm",
+      "unit": "rpmw",
+      "size": 2,
+      "rawBytes": [
+        38,
+        0
+      ],
+      "raw": 9728,
+      "converted": 1216,
+      "overlaps": [],
+      "status": "direct-producer-qualified"
+    },
+    {
+      "address": "2311",
+      "name": "IdleLowVoltsMin",
+      "unit": "volt16",
+      "size": 1,
+      "rawBytes": [
+        0
+      ],
+      "raw": 0,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "2450",
+      "name": "MonSteadyRpmHighMin",
+      "unit": "rpm32",
+      "size": 1,
+      "rawBytes": [
+        33
+      ],
+      "raw": 33,
+      "converted": 1056,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "2451",
+      "name": "MonSteadyRpmLowMax",
+      "unit": "rpm32",
+      "size": 1,
+      "rawBytes": [
+        30
+      ],
+      "raw": 30,
+      "converted": 960,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "2452",
+      "name": "MonSteadyRpmHighMax",
+      "unit": "rpm32",
+      "size": 1,
+      "rawBytes": [
+        125
+      ],
+      "raw": 125,
+      "converted": 4000,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "2491",
+      "name": "ExpectedMapRpmMin",
+      "unit": "rpm32",
+      "size": 1,
+      "rawBytes": [
+        47
+      ],
+      "raw": 47,
+      "converted": 1504,
+      "overlaps": [],
+      "status": "direct-producer-qualified"
+    },
+    {
+      "address": "2531",
+      "name": "O2MonCoolantMin",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        177
+      ],
+      "raw": 177,
+      "converted": 49,
+      "overlaps": [],
+      "status": "direct-producer-qualified"
+    },
+    {
+      "address": "2534",
+      "name": "O2MonRpmBand",
+      "unit": "rpmw",
+      "size": 2,
+      "rawBytes": [
+        5,
+        0
+      ],
+      "raw": 1280,
+      "converted": 160,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "2653",
+      "name": "MisfireIdleMargin",
+      "unit": "rpmw",
+      "size": 2,
+      "rawBytes": [
+        0,
+        8
+      ],
+      "raw": 8,
+      "converted": 1,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "2950",
+      "name": "LdpBattTempMin",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        110
+      ],
+      "raw": 110,
+      "converted": -18,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "2953",
+      "name": "LdpVoltsMax",
+      "unit": "volt16",
+      "size": 1,
+      "rawBytes": [
+        0
+      ],
+      "raw": 0,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "2954",
+      "name": "LdpVoltsMin",
+      "unit": "volt16",
+      "size": 1,
+      "rawBytes": [
+        0
+      ],
+      "raw": 0,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "2955",
+      "name": "LdpVacuumMin",
+      "unit": "kpa",
+      "size": 1,
+      "rawBytes": [
+        0
+      ],
+      "raw": 0,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "2969",
+      "name": "LdpVacuumMin2",
+      "unit": "kpa",
+      "size": 1,
+      "rawBytes": [
+        0
+      ],
+      "raw": 0,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "0324",
+      "name": "Options0324",
+      "unit": "raw",
+      "size": 1,
+      "rawBytes": [
+        100
+      ],
+      "raw": 100,
+      "converted": null,
+      "overlaps": [],
+      "status": "existing"
+    },
+    {
+      "address": "0325",
+      "name": "Options0325",
+      "unit": "raw",
+      "size": 1,
+      "rawBytes": [
+        3
+      ],
+      "raw": 3,
+      "converted": null,
+      "overlaps": [],
+      "status": "existing"
+    },
+    {
+      "address": "031E",
+      "name": "Options031E",
+      "unit": "raw",
+      "size": 1,
+      "rawBytes": [
+        162
+      ],
+      "raw": 162,
+      "converted": null,
+      "overlaps": [],
+      "status": "existing"
+    },
+    {
+      "address": "0323",
+      "name": "Options0323",
+      "unit": "raw",
+      "size": 1,
+      "rawBytes": [
+        13
+      ],
+      "raw": 13,
+      "converted": null,
+      "overlaps": [],
+      "status": "existing"
+    },
+    {
+      "address": "0326",
+      "name": "Options0326",
+      "unit": "raw",
+      "size": 1,
+      "rawBytes": [
+        49
+      ],
+      "raw": 49,
+      "converted": null,
+      "overlaps": [],
+      "status": "existing"
+    },
+    {
+      "address": "032B",
+      "name": "Options032B",
+      "unit": "raw",
+      "size": 1,
+      "rawBytes": [
+        255
+      ],
+      "raw": 255,
+      "converted": null,
+      "overlaps": [],
+      "status": "existing"
+    },
+    {
+      "address": "0356",
+      "name": "MtvRpmLow",
+      "unit": "rpmw",
+      "size": 2,
+      "rawBytes": [
+        255,
+        0
+      ],
+      "raw": 65280,
+      "converted": 8160,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "0358",
+      "name": "MtvRpmHigh",
+      "unit": "rpmw",
+      "size": 2,
+      "rawBytes": [
+        255,
+        0
+      ],
+      "raw": 65280,
+      "converted": 8160,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "0365",
+      "name": "MtvCoolantMin",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        110
+      ],
+      "raw": 110,
+      "converted": -18,
+      "overlaps": [],
+      "status": "direct-producer-qualified"
+    },
+    {
+      "address": "03D0",
+      "name": "IacHotCoolantMin",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        241
+      ],
+      "raw": 241,
+      "converted": 113,
+      "overlaps": [],
+      "status": "direct-producer-qualified"
+    },
+    {
+      "address": "03D3",
+      "name": "FanIdleRpmMax",
+      "unit": "rpm32",
+      "size": 1,
+      "rawBytes": [
+        109
+      ],
+      "raw": 109,
+      "converted": 3488,
+      "overlaps": [],
+      "status": "direct-producer-qualified"
+    },
+    {
+      "address": "0402",
+      "name": "IacLowRpm",
+      "unit": "rpmw",
+      "size": 2,
+      "rawBytes": [
+        15,
+        160
+      ],
+      "raw": 4000,
+      "converted": 500,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "0404",
+      "name": "AcRelayRpmLow",
+      "unit": "rpmw",
+      "size": 2,
+      "rawBytes": [
+        204,
+        232
+      ],
+      "raw": 52456,
+      "converted": 6557,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "0411",
+      "name": "AcLaunchCutRpmMax",
+      "unit": "rpm32",
+      "size": 1,
+      "rawBytes": [
+        94
+      ],
+      "raw": 94,
+      "converted": 3008,
+      "overlaps": [],
+      "status": "direct-producer-qualified"
+    },
+    {
+      "address": "0541",
+      "name": "HotRestartCoolantMin",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        88
+      ],
+      "raw": 88,
+      "converted": -40,
+      "overlaps": [],
+      "status": "direct-producer-qualified"
+    },
+    {
+      "address": "0597",
+      "name": "FuelEventCoolantMax",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        132
+      ],
+      "raw": 132,
+      "converted": 4,
+      "overlaps": [],
+      "status": "direct-producer-qualified"
+    },
+    {
+      "address": "0645",
+      "name": "CrankFuelCoolantMax",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        160
+      ],
+      "raw": 160,
+      "converted": 32,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "0656",
+      "name": "PartThrottleFuelK",
+      "unit": "raw",
+      "size": 1,
+      "rawBytes": [
+        65
+      ],
+      "raw": 65,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "0657",
+      "name": "PartThrottleFuelMapOffset",
+      "unit": "kpa",
+      "size": 1,
+      "rawBytes": [
+        13
+      ],
+      "raw": 13,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "0654",
+      "name": "WotFuelK",
+      "unit": "raw",
+      "size": 1,
+      "rawBytes": [
+        65
+      ],
+      "raw": 65,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "0655",
+      "name": "WotFuelMapOffset",
+      "unit": "kpa",
+      "size": 1,
+      "rawBytes": [
+        13
+      ],
+      "raw": 13,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "0E58",
+      "name": "DecelRampRpmMin",
+      "unit": "rpm32",
+      "size": 1,
+      "rawBytes": [
+        119
+      ],
+      "raw": 119,
+      "converted": 3808,
+      "overlaps": [],
+      "status": "direct-producer-qualified"
+    },
+    {
+      "address": "0F44",
+      "name": "WotEnrichCoolantMin",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        255
+      ],
+      "raw": 255,
+      "converted": 127,
+      "overlaps": [],
+      "status": "direct-producer-qualified"
+    },
+    {
+      "address": "0F45",
+      "name": "WotEnrichRpmMin",
+      "unit": "rpm32",
+      "size": 1,
+      "rawBytes": [
+        255
+      ],
+      "raw": 255,
+      "converted": 8160,
+      "overlaps": [],
+      "status": "direct-producer-qualified"
+    },
+    {
+      "address": "065A",
+      "name": "IdleFuelRpmMax",
+      "unit": "rpm32",
+      "size": 1,
+      "rawBytes": [
+        255
+      ],
+      "raw": 255,
+      "converted": 8160,
+      "overlaps": [],
+      "status": "direct-producer-qualified"
+    },
+    {
+      "address": "065B",
+      "name": "IdleFuelMapMax",
+      "unit": "kpa",
+      "size": 1,
+      "rawBytes": [
+        253
+      ],
+      "raw": 253,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "0EBD",
+      "name": "AccelMapRiseOffset",
+      "unit": "kpa",
+      "size": 1,
+      "rawBytes": [
+        19
+      ],
+      "raw": 19,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "06EE",
+      "name": "TipInRpmMax",
+      "unit": "rpm32",
+      "size": 1,
+      "rawBytes": [
+        85
+      ],
+      "raw": 85,
+      "converted": 2720,
+      "overlaps": [],
+      "status": "direct-producer-qualified"
+    },
+    {
+      "address": "0F5E",
+      "name": "DecelLeanMapDrop",
+      "unit": "kpa",
+      "size": 1,
+      "rawBytes": [
+        7
+      ],
+      "raw": 7,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "0F6D",
+      "name": "DecelLeanRpmMin",
+      "unit": "rpm32",
+      "size": 1,
+      "rawBytes": [
+        25
+      ],
+      "raw": 25,
+      "converted": 800,
+      "overlaps": [],
+      "status": "direct-producer-qualified"
+    },
+    {
+      "address": "0F71",
+      "name": "DecelLeanRpmMargin",
+      "unit": "rpmw",
+      "size": 2,
+      "rawBytes": [
+        9,
+        96
+      ],
+      "raw": 2400,
+      "converted": 300,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "0F5A",
+      "name": "KnockFuelVacuumMax",
+      "unit": "kpa",
+      "size": 1,
+      "rawBytes": [
+        255
+      ],
+      "raw": 255,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "0F5B",
+      "name": "KnockFuelCoolantMin",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        255
+      ],
+      "raw": 255,
+      "converted": 127,
+      "overlaps": [],
+      "status": "direct-producer-qualified"
+    },
+    {
+      "address": "11E7",
+      "name": "O2ColdStartCoolant",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        88
+      ],
+      "raw": 88,
+      "converted": -40,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "12D8",
+      "name": "O2CellRpmLow",
+      "unit": "rpmw",
+      "size": 2,
+      "rawBytes": [
+        43,
+        192
+      ],
+      "raw": 11200,
+      "converted": 1400,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "12DA",
+      "name": "O2CellRpmHigh",
+      "unit": "rpmw",
+      "size": 2,
+      "rawBytes": [
+        56,
+        64
+      ],
+      "raw": 14400,
+      "converted": 1800,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "12DC",
+      "name": "O2CellRpmHyst",
+      "unit": "rpmw",
+      "size": 2,
+      "rawBytes": [
+        2,
+        0
+      ],
+      "raw": 512,
+      "converted": 64,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "12DE",
+      "name": "O2CellMapLow",
+      "unit": "kpa",
+      "size": 1,
+      "rawBytes": [
+        91
+      ],
+      "raw": 91,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "12DF",
+      "name": "O2CellMapHigh",
+      "unit": "kpa",
+      "size": 1,
+      "rawBytes": [
+        120
+      ],
+      "raw": 120,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "12E0",
+      "name": "O2CellMapHyst",
+      "unit": "kpa",
+      "size": 1,
+      "rawBytes": [
+        6
+      ],
+      "raw": 6,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "11BC",
+      "name": "O2CellResetVacuumMax",
+      "unit": "kpa",
+      "size": 1,
+      "rawBytes": [
+        25
+      ],
+      "raw": 25,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "11AA",
+      "name": "O2WarmDelayCoolant",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        205
+      ],
+      "raw": 205,
+      "converted": 77,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "11AD",
+      "name": "O2DelayCoolantMax",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        205
+      ],
+      "raw": 205,
+      "converted": 77,
+      "overlaps": [],
+      "status": "direct-producer-qualified"
+    },
+    {
+      "address": "11B3",
+      "name": "O2MemMapHyst",
+      "unit": "kpa",
+      "size": 1,
+      "rawBytes": [
+        6
+      ],
+      "raw": 6,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "11B4",
+      "name": "O2MemRpmSplit",
+      "unit": "rpm32",
+      "size": 1,
+      "rawBytes": [
+        64
+      ],
+      "raw": 64,
+      "converted": 2048,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "11B5",
+      "name": "O2MemRpmHyst",
+      "unit": "rpm32",
+      "size": 1,
+      "rawBytes": [
+        3
+      ],
+      "raw": 3,
+      "converted": 96,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "11B6",
+      "name": "O2IdleRpmMargin",
+      "unit": "rpm32",
+      "size": 1,
+      "rawBytes": [
+        3
+      ],
+      "raw": 3,
+      "converted": 96,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "11CE",
+      "name": "O2LearnMapMax",
+      "unit": "kpa",
+      "size": 1,
+      "rawBytes": [
+        255
+      ],
+      "raw": 255,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "11CF",
+      "name": "O2MapMin",
+      "unit": "kpa",
+      "size": 1,
+      "rawBytes": [
+        33
+      ],
+      "raw": 33,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "11D0",
+      "name": "O2LearnRpmMax",
+      "unit": "rpm32",
+      "size": 1,
+      "rawBytes": [
+        106
+      ],
+      "raw": 106,
+      "converted": 3392,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "11D1",
+      "name": "O2LearnRpmHyst",
+      "unit": "rpm32",
+      "size": 1,
+      "rawBytes": [
+        3
+      ],
+      "raw": 3,
+      "converted": 96,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "10F8",
+      "name": "RevLimit",
+      "unit": "rpm32",
+      "size": 1,
+      "rawBytes": [
+        189
+      ],
+      "raw": 189,
+      "converted": 6048,
+      "overlaps": [],
+      "status": "existing"
+    },
+    {
+      "address": "10F9",
+      "name": "RevLimitActive",
+      "unit": "rpm32",
+      "size": 1,
+      "rawBytes": [
+        210
+      ],
+      "raw": 210,
+      "converted": 6720,
+      "overlaps": [],
+      "status": "existing"
+    },
+    {
+      "address": "10FA",
+      "name": "RevLimitAlt",
+      "unit": "rpm32",
+      "size": 1,
+      "rawBytes": [
+        172
+      ],
+      "raw": 172,
+      "converted": 5504,
+      "overlaps": [],
+      "status": "existing"
+    },
+    {
+      "address": "10FB",
+      "name": "RevLimitActiveAlt",
+      "unit": "rpm32",
+      "size": 1,
+      "rawBytes": [
+        188
+      ],
+      "raw": 188,
+      "converted": 6016,
+      "overlaps": [],
+      "status": "existing"
+    },
+    {
+      "address": "1A04",
+      "name": "AfterStartRetardBaroMin",
+      "unit": "kpa",
+      "size": 1,
+      "rawBytes": [
+        227
+      ],
+      "raw": 227,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "1A07",
+      "name": "AfterStartSparkRpmBand",
+      "unit": "rpmw",
+      "size": 2,
+      "rawBytes": [
+        1,
+        144
+      ],
+      "raw": 400,
+      "converted": 50,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "1D2C",
+      "name": "EventSparkInit",
+      "unit": "spark",
+      "size": 1,
+      "rawBytes": [
+        0
+      ],
+      "raw": 0,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "19AB",
+      "name": "TipInBaroMin",
+      "unit": "kpa",
+      "size": 1,
+      "rawBytes": [
+        194
+      ],
+      "raw": 194,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "19AC",
+      "name": "TipInAirTempMin",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        160
+      ],
+      "raw": 160,
+      "converted": 32,
+      "overlaps": [],
+      "status": "direct-producer-qualified"
+    },
+    {
+      "address": "19AD",
+      "name": "TipInCoolantMin",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        210
+      ],
+      "raw": 210,
+      "converted": 82,
+      "overlaps": [],
+      "status": "direct-producer-qualified"
+    },
+    {
+      "address": "19AE",
+      "name": "TipInMapMin",
+      "unit": "kpa",
+      "size": 1,
+      "rawBytes": [
+        81
+      ],
+      "raw": 81,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "19AF",
+      "name": "TipInRpmBelowTarget",
+      "unit": "rpmw",
+      "size": 2,
+      "rawBytes": [
+        4,
+        176
+      ],
+      "raw": 1200,
+      "converted": 150,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "19B1",
+      "name": "TipInRpmAboveTarget",
+      "unit": "rpmw",
+      "size": 2,
+      "rawBytes": [
+        93,
+        192
+      ],
+      "raw": 24000,
+      "converted": 3000,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "19C8",
+      "name": "TipInBaroMinKnock",
+      "unit": "kpa",
+      "size": 1,
+      "rawBytes": [
+        194
+      ],
+      "raw": 194,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "19C9",
+      "name": "TipInAirTempMinKnock",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        160
+      ],
+      "raw": 160,
+      "converted": 32,
+      "overlaps": [],
+      "status": "direct-producer-qualified"
+    },
+    {
+      "address": "19CA",
+      "name": "TipInCoolantMinKnock",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        210
+      ],
+      "raw": 210,
+      "converted": 82,
+      "overlaps": [],
+      "status": "direct-producer-qualified"
+    },
+    {
+      "address": "19CB",
+      "name": "TipInMapMinKnock",
+      "unit": "kpa",
+      "size": 1,
+      "rawBytes": [
+        81
+      ],
+      "raw": 81,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "19CC",
+      "name": "TipInRpmBelowTargetKnock",
+      "unit": "rpmw",
+      "size": 2,
+      "rawBytes": [
+        4,
+        176
+      ],
+      "raw": 1200,
+      "converted": 150,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "19CE",
+      "name": "TipInRpmAboveTargetKnock",
+      "unit": "rpmw",
+      "size": 2,
+      "rawBytes": [
+        93,
+        192
+      ],
+      "raw": 24000,
+      "converted": 3000,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "1BBD",
+      "name": "SurgeMapMin",
+      "unit": "kpa",
+      "size": 1,
+      "rawBytes": [
+        81
+      ],
+      "raw": 81,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "1BC1",
+      "name": "SurgeCoolantMin",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        194
+      ],
+      "raw": 194,
+      "converted": 66,
+      "overlaps": [],
+      "status": "direct-producer-qualified"
+    },
+    {
+      "address": "1C61",
+      "name": "KnockLearnCoolantMin",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        166
+      ],
+      "raw": 166,
+      "converted": 38,
+      "overlaps": [],
+      "status": "direct-producer-qualified"
+    },
+    {
+      "address": "1C71",
+      "name": "KnockLearnRpmBand",
+      "unit": "rpmw",
+      "size": 2,
+      "rawBytes": [
+        3,
+        32
+      ],
+      "raw": 800,
+      "converted": 100,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "1C74",
+      "name": "KnockLearnAirTempMax",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        199
+      ],
+      "raw": 199,
+      "converted": 71,
+      "overlaps": [],
+      "status": "direct-producer-qualified"
+    },
+    {
+      "address": "1CD8",
+      "name": "KnockCoolantMin",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        166
+      ],
+      "raw": 166,
+      "converted": 38,
+      "overlaps": [],
+      "status": "direct-producer-qualified"
+    },
+    {
+      "address": "1CAF",
+      "name": "KnockRetardMaxRpmMin",
+      "unit": "rpm32",
+      "size": 1,
+      "rawBytes": [
+        32
+      ],
+      "raw": 32,
+      "converted": 1024,
+      "overlaps": [],
+      "status": "direct-producer-qualified"
+    },
+    {
+      "address": "1CB1",
+      "name": "KnockRetardMaxRpm2",
+      "unit": "rpm32",
+      "size": 1,
+      "rawBytes": [
+        32
+      ],
+      "raw": 32,
+      "converted": 1024,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "1CB2",
+      "name": "KnockRetardMaxLow",
+      "unit": "spark",
+      "size": 1,
+      "rawBytes": [
+        0
+      ],
+      "raw": 0,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "1CCA",
+      "name": "KnockBandMapBase",
+      "unit": "kpa",
+      "size": 1,
+      "rawBytes": [
+        162
+      ],
+      "raw": 162,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "1CCF",
+      "name": "KnockBandMapStep",
+      "unit": "kpa",
+      "size": 1,
+      "rawBytes": [
+        10
+      ],
+      "raw": 10,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "1CD0",
+      "name": "KnockBandRpmStep",
+      "unit": "rpm32",
+      "size": 1,
+      "rawBytes": [
+        2
+      ],
+      "raw": 2,
+      "converted": 64,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "1AD6",
+      "name": "SparkRpmFlagMin",
+      "unit": "rpm32",
+      "size": 1,
+      "rawBytes": [
+        125
+      ],
+      "raw": 125,
+      "converted": 4000,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "1ADA",
+      "name": "SparkHookCoolantMin",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        88
+      ],
+      "raw": 88,
+      "converted": -40,
+      "overlaps": [],
+      "status": "direct-producer-qualified"
+    },
+    {
+      "address": "1DCC",
+      "name": "IdleRampAirMin",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        146
+      ],
+      "raw": 146,
+      "converted": 18,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "1DCD",
+      "name": "IdleHotAirOff",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        188
+      ],
+      "raw": 188,
+      "converted": 60,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "1DCE",
+      "name": "IdleHotAirOn",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        194
+      ],
+      "raw": 194,
+      "converted": 66,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "1DCF",
+      "name": "IdleRampAirMinOff",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        152
+      ],
+      "raw": 152,
+      "converted": 24,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "1DD0",
+      "name": "IdleRampBattTempMaxOff",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        166
+      ],
+      "raw": 166,
+      "converted": 38,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "1DD1",
+      "name": "IdleRampBattTempMax",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        171
+      ],
+      "raw": 171,
+      "converted": 43,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "1DD2",
+      "name": "IdleRampBattTempMinOff",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        152
+      ],
+      "raw": 152,
+      "converted": 24,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "1DD3",
+      "name": "IdleRampBattTempMin",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        146
+      ],
+      "raw": 146,
+      "converted": 18,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "1DD5",
+      "name": "IdleRampCoolantMinOff",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        210
+      ],
+      "raw": 210,
+      "converted": 82,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "1DD6",
+      "name": "IdleRampCoolantMin",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        255
+      ],
+      "raw": 255,
+      "converted": 127,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "1DD7",
+      "name": "IdleRampCoolantMaxOff",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        224
+      ],
+      "raw": 224,
+      "converted": 96,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "1DD8",
+      "name": "IdleRampCoolantMax",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        232
+      ],
+      "raw": 232,
+      "converted": 104,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "1DD9",
+      "name": "IdleRampVoltsMargin",
+      "unit": "volt16",
+      "size": 1,
+      "rawBytes": [
+        8
+      ],
+      "raw": 8,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "1DDA",
+      "name": "IdleRampVoltsMarginOn",
+      "unit": "volt16",
+      "size": 1,
+      "rawBytes": [
+        2
+      ],
+      "raw": 2,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "1DE6",
+      "name": "IacGearRpmEnd",
+      "unit": "rpmw",
+      "size": 2,
+      "rawBytes": [
+        25,
+        0
+      ],
+      "raw": 6400,
+      "converted": 800,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "1E11",
+      "name": "IacDroopMargin",
+      "unit": "rpmw",
+      "size": 2,
+      "rawBytes": [
+        3,
+        192
+      ],
+      "raw": 960,
+      "converted": 120,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "1E13",
+      "name": "IacDroopMargin2",
+      "unit": "rpmw",
+      "size": 2,
+      "rawBytes": [
+        1,
+        128
+      ],
+      "raw": 384,
+      "converted": 48,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "1E16",
+      "name": "IdleErrorCoarseMin",
+      "unit": "rpmw",
+      "size": 2,
+      "rawBytes": [
+        2,
+        128
+      ],
+      "raw": 640,
+      "converted": 80,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "1F40",
+      "name": "ShiftIdleRpmMargin",
+      "unit": "rpmw",
+      "size": 2,
+      "rawBytes": [
+        37,
+        128
+      ],
+      "raw": 9600,
+      "converted": 1200,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "1F42",
+      "name": "IacGearCoolantMax",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        105
+      ],
+      "raw": 105,
+      "converted": -23,
+      "overlaps": [],
+      "status": "direct-producer-qualified"
+    },
+    {
+      "address": "1F43",
+      "name": "ShiftIdleCoolantMin",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        255
+      ],
+      "raw": 255,
+      "converted": 127,
+      "overlaps": [],
+      "status": "direct-producer-qualified"
+    },
+    {
+      "address": "1FA4",
+      "name": "IacKickRpmMax",
+      "unit": "rpm32",
+      "size": 1,
+      "rawBytes": [
+        46
+      ],
+      "raw": 46,
+      "converted": 1472,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "216B",
+      "name": "IdleStableCoolantMin",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        205
+      ],
+      "raw": 205,
+      "converted": 77,
+      "overlaps": [],
+      "status": "direct-producer-qualified"
+    },
+    {
+      "address": "216C",
+      "name": "IdleStableRpmBand",
+      "unit": "rpm32",
+      "size": 1,
+      "rawBytes": [
+        2
+      ],
+      "raw": 2,
+      "converted": 64,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "216D",
+      "name": "IacCoastMapMax",
+      "unit": "kpa",
+      "size": 1,
+      "rawBytes": [
+        162
+      ],
+      "raw": 162,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "1DBB",
+      "name": "IdleMapLearnedMin",
+      "unit": "kpa",
+      "size": 1,
+      "rawBytes": [
+        65
+      ],
+      "raw": 65,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "1DBC",
+      "name": "IdleMapLearnedMax",
+      "unit": "kpa",
+      "size": 1,
+      "rawBytes": [
+        113
+      ],
+      "raw": 113,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "26AC",
+      "name": "MisfireMapChangeMax",
+      "unit": "kpa",
+      "size": 1,
+      "rawBytes": [
+        18
+      ],
+      "raw": 18,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "26B4",
+      "name": "MisfireSparkMin",
+      "unit": "sparks",
+      "size": 1,
+      "rawBytes": [
+        196
+      ],
+      "raw": 196,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "26A8",
+      "name": "MisfireColdStartMax",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        119
+      ],
+      "raw": 119,
+      "converted": -9,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "26A9",
+      "name": "MisfireColdStartMin",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        110
+      ],
+      "raw": 110,
+      "converted": -18,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "26AA",
+      "name": "MisfireCoolantLimit",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        149
+      ],
+      "raw": 149,
+      "converted": 21,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "26AB",
+      "name": "MisfireCoolantLimit2",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        149
+      ],
+      "raw": 149,
+      "converted": 21,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "26D4",
+      "name": "MisfireIdleCoolantMax",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        208
+      ],
+      "raw": 208,
+      "converted": 80,
+      "overlaps": [],
+      "status": "direct-producer-qualified"
+    },
+    {
+      "address": "26D6",
+      "name": "MisfireIdleMapMax",
+      "unit": "kpa",
+      "size": 1,
+      "rawBytes": [
+        97
+      ],
+      "raw": 97,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "26D7",
+      "name": "MisfireIdleRpmMax",
+      "unit": "rpm32",
+      "size": 1,
+      "rawBytes": [
+        125
+      ],
+      "raw": 125,
+      "converted": 4000,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "26D8",
+      "name": "MisfireIdleRpmMin",
+      "unit": "rpm32",
+      "size": 1,
+      "rawBytes": [
+        38
+      ],
+      "raw": 38,
+      "converted": 1216,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "294F",
+      "name": "LdpBattTempMax",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        110
+      ],
+      "raw": 110,
+      "converted": -18,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "248E",
+      "name": "VacLeakRpmMin",
+      "unit": "rpm32",
+      "size": 1,
+      "rawBytes": [
+        62
+      ],
+      "raw": 62,
+      "converted": 1984,
+      "overlaps": [],
+      "status": "direct-producer-qualified"
+    },
+    {
+      "address": "248F",
+      "name": "VacLeakRecoverRpmMax",
+      "unit": "rpm32",
+      "size": 1,
+      "rawBytes": [
+        31
+      ],
+      "raw": 31,
+      "converted": 992,
+      "overlaps": [],
+      "status": "direct-producer-qualified"
+    },
+    {
+      "address": "3D79",
+      "name": "WotLeanRpmMin",
+      "unit": "rpmw",
+      "size": 2,
+      "rawBytes": [
+        0,
+        255
+      ],
+      "raw": 255,
+      "converted": 31.875,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "3D7C",
+      "name": "WotLeanFallbackRpm",
+      "unit": "rpmw",
+      "size": 2,
+      "rawBytes": [
+        0,
+        255
+      ],
+      "raw": 255,
+      "converted": 31.875,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "3D7E",
+      "name": "WotLeanFallbackRpmOff",
+      "unit": "rpmw",
+      "size": 2,
+      "rawBytes": [
+        0,
+        255
+      ],
+      "raw": 255,
+      "converted": 31.875,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "244A",
+      "name": "MonSteadyCoolantMin",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        205
+      ],
+      "raw": 205,
+      "converted": 77,
+      "overlaps": [],
+      "status": "direct-producer-qualified"
+    },
+    {
+      "address": "244B",
+      "name": "MonSteadyMapDelta",
+      "unit": "kpa",
+      "size": 1,
+      "rawBytes": [
+        2
+      ],
+      "raw": 2,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "244F",
+      "name": "MonSteadyRpmMin",
+      "unit": "rpm32",
+      "size": 1,
+      "rawBytes": [
+        18
+      ],
+      "raw": 18,
+      "converted": 576,
+      "overlaps": [],
+      "status": "direct-producer-qualified"
+    },
+    {
+      "address": "3DD9",
+      "name": "MapLimpOffset",
+      "unit": "kpa",
+      "size": 1,
+      "rawBytes": [
+        31
+      ],
+      "raw": 31,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "3D2A",
+      "name": "O2NoActivityStartCoolantMax",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        177
+      ],
+      "raw": 177,
+      "converted": 49,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "3DBF",
+      "name": "BattLowVolts",
+      "unit": "volt16",
+      "size": 1,
+      "rawBytes": [
+        186
+      ],
+      "raw": 186,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "3DC0",
+      "name": "BattLowVoltsClear",
+      "unit": "volt16",
+      "size": 1,
+      "rawBytes": [
+        183
+      ],
+      "raw": 183,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "3D87",
+      "name": "CamCheckMapMin",
+      "unit": "kpa",
+      "size": 1,
+      "rawBytes": [
+        10
+      ],
+      "raw": 10,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "3DBA",
+      "name": "ChargeMonVoltsMargin",
+      "unit": "volt16",
+      "size": 1,
+      "rawBytes": [
+        16
+      ],
+      "raw": 16,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "3DBB",
+      "name": "ChargeMonRpmMin",
+      "unit": "rpm32",
+      "size": 1,
+      "rawBytes": [
+        36
+      ],
+      "raw": 36,
+      "converted": 1152,
+      "overlaps": [],
+      "status": "direct-producer-qualified"
+    },
+    {
+      "address": "11E6",
+      "name": "ThermostatCoolant",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        130
+      ],
+      "raw": 130,
+      "converted": 2,
+      "overlaps": [],
+      "status": "direct-producer-qualified"
+    },
+    {
+      "address": "1DA7",
+      "name": "IacCrankRpm",
+      "unit": "rpm32",
+      "size": 1,
+      "rawBytes": [
+        0
+      ],
+      "raw": 0,
+      "converted": 0,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "0658",
+      "name": "HotStartCoolantMin",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        255
+      ],
+      "raw": 255,
+      "converted": 127,
+      "overlaps": [],
+      "status": "direct-producer-qualified"
+    },
+    {
+      "address": "0659",
+      "name": "HotStartAirMin",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        255
+      ],
+      "raw": 255,
+      "converted": 127,
+      "overlaps": [],
+      "status": "direct-producer-qualified"
+    },
+    {
+      "address": "13B9",
+      "name": "PurgeVacuumMin",
+      "unit": "kpa",
+      "size": 1,
+      "rawBytes": [
+        32
+      ],
+      "raw": 32,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "11B8",
+      "name": "SparkRpmFlagHyst",
+      "unit": "rpm32",
+      "size": 1,
+      "rawBytes": [
+        2
+      ],
+      "raw": 2,
+      "converted": 64,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "1DD4",
+      "name": "IdleRampBaroMin",
+      "unit": "kpa",
+      "size": 1,
+      "rawBytes": [
+        194
+      ],
+      "raw": 194,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "3DCA",
+      "name": "MapCheckBaroMax",
+      "unit": "kpa",
+      "size": 1,
+      "rawBytes": [
+        227
+      ],
+      "raw": 227,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "3DCB",
+      "name": "MapCheckVacuumMin",
+      "unit": "kpa",
+      "size": 1,
+      "rawBytes": [
+        7
+      ],
+      "raw": 7,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "3DCC",
+      "name": "MapCheckVacuumMinAlt",
+      "unit": "kpa",
+      "size": 1,
+      "rawBytes": [
+        1
+      ],
+      "raw": 1,
+      "converted": null,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "3D8B",
+      "name": "CoolantFaultValue",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        174
+      ],
+      "raw": 174,
+      "converted": 46,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    },
+    {
+      "address": "3D32",
+      "name": "AirTempFaultValue",
+      "unit": "tempc",
+      "size": 1,
+      "rawBytes": [
+        174
+      ],
+      "raw": 174,
+      "converted": 46,
+      "overlaps": [],
+      "status": "direct-reader-resolved-unit-review"
+    }
+  ]
+}
