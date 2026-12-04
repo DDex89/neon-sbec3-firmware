@@ -1,0 +1,1735 @@
+{
+  "id": "SBEC3-stock/05269854/CAL-DISCOVERY-20",
+  "sourcePin": "4847adfd982a11294f7e75127f5313d67bcd9b98",
+  "method": "Source domain qualification using prior exact ROM raw inventory and diagnostic PID0C word/8, PID05/0F raw-128; segment RPM uses same comparator domain and prior native IDLE-RATE-RESET-03 evidence. Not new CPU16 execution. No metadata promotion into canonical annotations. All 42 pressure cases from prior pass remain pending physical unit disposition.",
+  "stats": {
+    "newQualified": 71,
+    "byUnit": {
+      "tempc": 20,
+      "rpm32": 21,
+      "rpm8": 1,
+      "rpmw": 27,
+      "raw": 2
+    },
+    "qualifiedTotal": 132,
+    "pressurePending": 42,
+    "otherPending": 20,
+    "finalUnitPending": 62
+  },
+  "qualified": [
+    {
+      "address": "1284",
+      "name": "O2DownEnableCoolant",
+      "referenceUnit": "tempc",
+      "reviewedUnit": "tempc",
+      "size": 1,
+      "raw": 166,
+      "rawBytes": [
+        166
+      ],
+      "value": 38,
+      "evidence": "ECT retained across delay branches; bank0 11347–11383",
+      "sites": [
+        {
+          "bank": 0,
+          "line": 11372,
+          "op": "CMPA"
+        }
+      ]
+    },
+    {
+      "address": "1285",
+      "name": "O2SlowEnableCoolant",
+      "referenceUnit": "tempc",
+      "reviewedUnit": "tempc",
+      "size": 1,
+      "raw": 205,
+      "rawBytes": [
+        205
+      ],
+      "value": 77,
+      "evidence": "ECT retained across delay branches; bank0 11347–11383",
+      "sites": [
+        {
+          "bank": 0,
+          "line": 11378,
+          "op": "CMPA"
+        }
+      ]
+    },
+    {
+      "address": "11AA",
+      "name": "O2WarmDelayCoolant",
+      "referenceUnit": "tempc",
+      "reviewedUnit": "tempc",
+      "size": 1,
+      "raw": 205,
+      "rawBytes": [
+        205
+      ],
+      "value": 77,
+      "evidence": "ECT retained across delay branches; bank0 11347–11383",
+      "sites": [
+        {
+          "bank": 0,
+          "line": 11360,
+          "op": "CMPA"
+        },
+        {
+          "bank": 1,
+          "line": 22282,
+          "op": "CMPB"
+        },
+        {
+          "bank": 1,
+          "line": 22834,
+          "op": "CMPA"
+        }
+      ]
+    },
+    {
+      "address": "1DCC",
+      "name": "IdleRampAirMin",
+      "referenceUnit": "tempc",
+      "reviewedUnit": "tempc",
+      "size": 1,
+      "raw": 146,
+      "rawBytes": [
+        146
+      ],
+      "value": 18,
+      "evidence": "IAT RAM 0311; bank0 15494–15555",
+      "sites": [
+        {
+          "bank": 0,
+          "line": 15543,
+          "op": "CMPA"
+        }
+      ]
+    },
+    {
+      "address": "1DCD",
+      "name": "IdleHotAirOff",
+      "referenceUnit": "tempc",
+      "reviewedUnit": "tempc",
+      "size": 1,
+      "raw": 188,
+      "rawBytes": [
+        188
+      ],
+      "value": 60,
+      "evidence": "IAT RAM 0311; bank0 15494–15555",
+      "sites": [
+        {
+          "bank": 0,
+          "line": 15501,
+          "op": "CMPB"
+        },
+        {
+          "bank": 0,
+          "line": 15554,
+          "op": "CMPA"
+        }
+      ]
+    },
+    {
+      "address": "1DCE",
+      "name": "IdleHotAirOn",
+      "referenceUnit": "tempc",
+      "reviewedUnit": "tempc",
+      "size": 1,
+      "raw": 194,
+      "rawBytes": [
+        194
+      ],
+      "value": 66,
+      "evidence": "IAT RAM 0311; bank0 15494–15555",
+      "sites": [
+        {
+          "bank": 0,
+          "line": 15495,
+          "op": "CMPB"
+        },
+        {
+          "bank": 0,
+          "line": 15545,
+          "op": "CMPA"
+        }
+      ]
+    },
+    {
+      "address": "1DCF",
+      "name": "IdleRampAirMinOff",
+      "referenceUnit": "tempc",
+      "reviewedUnit": "tempc",
+      "size": 1,
+      "raw": 152,
+      "rawBytes": [
+        152
+      ],
+      "value": 24,
+      "evidence": "IAT RAM 0311; bank0 15494–15555",
+      "sites": [
+        {
+          "bank": 0,
+          "line": 15552,
+          "op": "CMPA"
+        }
+      ]
+    },
+    {
+      "address": "1DD5",
+      "name": "IdleRampCoolantMinOff",
+      "referenceUnit": "tempc",
+      "reviewedUnit": "tempc",
+      "size": 1,
+      "raw": 210,
+      "rawBytes": [
+        210
+      ],
+      "value": 82,
+      "evidence": "ECT RAM 0333; bank0 15572–15586",
+      "sites": [
+        {
+          "bank": 0,
+          "line": 15583,
+          "op": "CMPA"
+        }
+      ]
+    },
+    {
+      "address": "1DD6",
+      "name": "IdleRampCoolantMin",
+      "referenceUnit": "tempc",
+      "reviewedUnit": "tempc",
+      "size": 1,
+      "raw": 255,
+      "rawBytes": [
+        255
+      ],
+      "value": 127,
+      "evidence": "ECT RAM 0333; bank0 15572–15586",
+      "sites": [
+        {
+          "bank": 0,
+          "line": 15574,
+          "op": "CMPA"
+        }
+      ]
+    },
+    {
+      "address": "1DD7",
+      "name": "IdleRampCoolantMaxOff",
+      "referenceUnit": "tempc",
+      "reviewedUnit": "tempc",
+      "size": 1,
+      "raw": 224,
+      "rawBytes": [
+        224
+      ],
+      "value": 96,
+      "evidence": "ECT RAM 0333; bank0 15572–15586",
+      "sites": [
+        {
+          "bank": 0,
+          "line": 15585,
+          "op": "CMPA"
+        }
+      ]
+    },
+    {
+      "address": "1DD8",
+      "name": "IdleRampCoolantMax",
+      "referenceUnit": "tempc",
+      "reviewedUnit": "tempc",
+      "size": 1,
+      "raw": 232,
+      "rawBytes": [
+        232
+      ],
+      "value": 104,
+      "evidence": "ECT RAM 0333; bank0 15572–15586",
+      "sites": [
+        {
+          "bank": 0,
+          "line": 15576,
+          "op": "CMPA"
+        }
+      ]
+    },
+    {
+      "address": "26A8",
+      "name": "MisfireColdStartMax",
+      "referenceUnit": "tempc",
+      "reviewedUnit": "tempc",
+      "size": 1,
+      "raw": 119,
+      "rawBytes": [
+        119
+      ],
+      "value": -9,
+      "evidence": "start ECT RAM 0313, copied from 0333 at bank0 16617–16618",
+      "sites": [
+        {
+          "bank": 1,
+          "line": 13268,
+          "op": "CMPB"
+        }
+      ]
+    },
+    {
+      "address": "26A9",
+      "name": "MisfireColdStartMin",
+      "referenceUnit": "tempc",
+      "reviewedUnit": "tempc",
+      "size": 1,
+      "raw": 110,
+      "rawBytes": [
+        110
+      ],
+      "value": -18,
+      "evidence": "start ECT RAM 0313, copied from 0333 at bank0 16617–16618",
+      "sites": [
+        {
+          "bank": 1,
+          "line": 13270,
+          "op": "CMPB"
+        }
+      ]
+    },
+    {
+      "address": "11E7",
+      "name": "O2ColdStartCoolant",
+      "referenceUnit": "tempc",
+      "reviewedUnit": "tempc",
+      "size": 1,
+      "raw": 88,
+      "rawBytes": [
+        88
+      ],
+      "value": -40,
+      "evidence": "start ECT RAM 0313, copied from 0333 at bank0 16617–16618",
+      "sites": [
+        {
+          "bank": 0,
+          "line": 10582,
+          "op": "CMPB"
+        },
+        {
+          "bank": 0,
+          "line": 11223,
+          "op": "CMPB"
+        },
+        {
+          "bank": 0,
+          "line": 11244,
+          "op": "CMPB"
+        }
+      ]
+    },
+    {
+      "address": "3D2A",
+      "name": "O2NoActivityStartCoolantMax",
+      "referenceUnit": "tempc",
+      "reviewedUnit": "tempc",
+      "size": 1,
+      "raw": 177,
+      "rawBytes": [
+        177
+      ],
+      "value": 49,
+      "evidence": "start ECT RAM 0313, copied from 0333 at bank0 16617–16618",
+      "sites": [
+        {
+          "bank": 1,
+          "line": 16669,
+          "op": "CMPA"
+        }
+      ]
+    },
+    {
+      "address": "26AA",
+      "name": "MisfireCoolantLimit",
+      "referenceUnit": "tempc",
+      "reviewedUnit": "tempc",
+      "size": 1,
+      "raw": 149,
+      "rawBytes": [
+        149
+      ],
+      "value": 21,
+      "evidence": "ECT RAM 0333 retained in A; bank1 13266–13277",
+      "sites": [
+        {
+          "bank": 1,
+          "line": 13272,
+          "op": "CMPA"
+        }
+      ]
+    },
+    {
+      "address": "26AB",
+      "name": "MisfireCoolantLimit2",
+      "referenceUnit": "tempc",
+      "reviewedUnit": "tempc",
+      "size": 1,
+      "raw": 149,
+      "rawBytes": [
+        149
+      ],
+      "value": 21,
+      "evidence": "ECT RAM 0333 retained in A; bank1 13266–13277",
+      "sites": [
+        {
+          "bank": 1,
+          "line": 13276,
+          "op": "CMPA"
+        }
+      ]
+    },
+    {
+      "address": "0645",
+      "name": "CrankFuelCoolantMax",
+      "referenceUnit": "tempc",
+      "reviewedUnit": "tempc",
+      "size": 1,
+      "raw": 160,
+      "rawBytes": [
+        160
+      ],
+      "value": 32,
+      "evidence": "ECT limit and adjusted ECT cap, bank0 9528–9542",
+      "sites": [
+        {
+          "bank": 0,
+          "line": 9529,
+          "op": "CMPB"
+        },
+        {
+          "bank": 0,
+          "line": 9539,
+          "op": "LDAA"
+        }
+      ]
+    },
+    {
+      "address": "3D8B",
+      "name": "CoolantFaultValue",
+      "referenceUnit": "tempc",
+      "reviewedUnit": "tempc",
+      "size": 1,
+      "raw": 174,
+      "rawBytes": [
+        174
+      ],
+      "value": 46,
+      "evidence": "fallback ECT/IAT outputs to 0333/0311 at reset and runtime",
+      "sites": [
+        {
+          "bank": 0,
+          "line": 16458,
+          "op": "LDAB"
+        },
+        {
+          "bank": 1,
+          "line": 1541,
+          "op": "LDAA"
+        }
+      ]
+    },
+    {
+      "address": "3D32",
+      "name": "AirTempFaultValue",
+      "referenceUnit": "tempc",
+      "reviewedUnit": "tempc",
+      "size": 1,
+      "raw": 174,
+      "rawBytes": [
+        174
+      ],
+      "value": 46,
+      "evidence": "fallback ECT/IAT outputs to 0333/0311 at reset and runtime",
+      "sites": [
+        {
+          "bank": 0,
+          "line": 16471,
+          "op": "LDAB"
+        },
+        {
+          "bank": 1,
+          "line": 1601,
+          "op": "LDAA"
+        }
+      ]
+    },
+    {
+      "address": "1196",
+      "name": "IdleFlareRpmOn",
+      "referenceUnit": "rpm32",
+      "reviewedUnit": "rpm32",
+      "size": 1,
+      "raw": 36,
+      "rawBytes": [
+        36
+      ],
+      "value": 1152,
+      "evidence": "positive high-byte EngineRpm minus idle target high byte 0652, saturated/branch-gated",
+      "sites": [
+        {
+          "bank": 0,
+          "line": 7074,
+          "op": "CMPB"
+        }
+      ]
+    },
+    {
+      "address": "1197",
+      "name": "IdleFlareRpmOff",
+      "referenceUnit": "rpm32",
+      "reviewedUnit": "rpm32",
+      "size": 1,
+      "raw": 21,
+      "rawBytes": [
+        21
+      ],
+      "value": 672,
+      "evidence": "positive high-byte EngineRpm minus idle target high byte 0652, saturated/branch-gated",
+      "sites": [
+        {
+          "bank": 0,
+          "line": 7069,
+          "op": "CMPB"
+        }
+      ]
+    },
+    {
+      "address": "1198",
+      "name": "IdleFlareAcRpmOn",
+      "referenceUnit": "rpm32",
+      "reviewedUnit": "rpm32",
+      "size": 1,
+      "raw": 36,
+      "rawBytes": [
+        36
+      ],
+      "value": 1152,
+      "evidence": "positive high-byte EngineRpm minus idle target high byte 0652, saturated/branch-gated",
+      "sites": [
+        {
+          "bank": 0,
+          "line": 7083,
+          "op": "CMPB"
+        }
+      ]
+    },
+    {
+      "address": "1199",
+      "name": "IdleFlareAcRpmOff",
+      "referenceUnit": "rpm32",
+      "reviewedUnit": "rpm32",
+      "size": 1,
+      "raw": 19,
+      "rawBytes": [
+        19
+      ],
+      "value": 608,
+      "evidence": "positive high-byte EngineRpm minus idle target high byte 0652, saturated/branch-gated",
+      "sites": [
+        {
+          "bank": 0,
+          "line": 7092,
+          "op": "CMPB"
+        }
+      ]
+    },
+    {
+      "address": "1464",
+      "name": "FuelEventRpmAboveIdle",
+      "referenceUnit": "rpm32",
+      "reviewedUnit": "rpm32",
+      "size": 1,
+      "raw": 31,
+      "rawBytes": [
+        31
+      ],
+      "value": 992,
+      "evidence": "positive high-byte EngineRpm minus idle target high byte 0652, saturated/branch-gated",
+      "sites": [
+        {
+          "bank": 0,
+          "line": 8427,
+          "op": "CMPA"
+        }
+      ]
+    },
+    {
+      "address": "2450",
+      "name": "MonSteadyRpmHighMin",
+      "referenceUnit": "rpm32",
+      "reviewedUnit": "rpm32",
+      "size": 1,
+      "raw": 33,
+      "rawBytes": [
+        33
+      ],
+      "value": 1056,
+      "evidence": "EngineRpm high byte retained across compare branches",
+      "sites": [
+        {
+          "bank": 1,
+          "line": 16334,
+          "op": "CMPA"
+        }
+      ]
+    },
+    {
+      "address": "2451",
+      "name": "MonSteadyRpmLowMax",
+      "referenceUnit": "rpm32",
+      "reviewedUnit": "rpm32",
+      "size": 1,
+      "raw": 30,
+      "rawBytes": [
+        30
+      ],
+      "value": 960,
+      "evidence": "EngineRpm high byte retained across compare branches",
+      "sites": [
+        {
+          "bank": 1,
+          "line": 16331,
+          "op": "CMPA"
+        }
+      ]
+    },
+    {
+      "address": "2452",
+      "name": "MonSteadyRpmHighMax",
+      "referenceUnit": "rpm32",
+      "reviewedUnit": "rpm32",
+      "size": 1,
+      "raw": 125,
+      "rawBytes": [
+        125
+      ],
+      "value": 4000,
+      "evidence": "EngineRpm high byte retained across compare branches",
+      "sites": [
+        {
+          "bank": 1,
+          "line": 16336,
+          "op": "CMPA"
+        }
+      ]
+    },
+    {
+      "address": "11B4",
+      "name": "O2MemRpmSplit",
+      "referenceUnit": "rpm32",
+      "reviewedUnit": "rpm32",
+      "size": 1,
+      "raw": 64,
+      "rawBytes": [
+        64
+      ],
+      "value": 2048,
+      "evidence": "O2 cell/learn thresholds or hysteresis, high byte RPM and target",
+      "sites": [
+        {
+          "bank": 0,
+          "line": 11940,
+          "op": "LDAA"
+        }
+      ]
+    },
+    {
+      "address": "11B5",
+      "name": "O2MemRpmHyst",
+      "referenceUnit": "rpm32",
+      "reviewedUnit": "rpm32",
+      "size": 1,
+      "raw": 3,
+      "rawBytes": [
+        3
+      ],
+      "value": 96,
+      "evidence": "O2 cell/learn thresholds or hysteresis, high byte RPM and target",
+      "sites": [
+        {
+          "bank": 0,
+          "line": 11943,
+          "op": "ADDA"
+        }
+      ]
+    },
+    {
+      "address": "11B6",
+      "name": "O2IdleRpmMargin",
+      "referenceUnit": "rpm32",
+      "reviewedUnit": "rpm32",
+      "size": 1,
+      "raw": 3,
+      "rawBytes": [
+        3
+      ],
+      "value": 96,
+      "evidence": "O2 cell/learn thresholds or hysteresis, high byte RPM and target",
+      "sites": [
+        {
+          "bank": 0,
+          "line": 10169,
+          "op": "ADDA"
+        },
+        {
+          "bank": 0,
+          "line": 11916,
+          "op": "ADDA"
+        }
+      ]
+    },
+    {
+      "address": "11D0",
+      "name": "O2LearnRpmMax",
+      "referenceUnit": "rpm32",
+      "reviewedUnit": "rpm32",
+      "size": 1,
+      "raw": 106,
+      "rawBytes": [
+        106
+      ],
+      "value": 3392,
+      "evidence": "O2 cell/learn thresholds or hysteresis, high byte RPM and target",
+      "sites": [
+        {
+          "bank": 0,
+          "line": 12046,
+          "op": "LDAB"
+        }
+      ]
+    },
+    {
+      "address": "11D1",
+      "name": "O2LearnRpmHyst",
+      "referenceUnit": "rpm32",
+      "reviewedUnit": "rpm32",
+      "size": 1,
+      "raw": 3,
+      "rawBytes": [
+        3
+      ],
+      "value": 96,
+      "evidence": "O2 cell/learn thresholds or hysteresis, high byte RPM and target",
+      "sites": [
+        {
+          "bank": 0,
+          "line": 12050,
+          "op": "SUBB"
+        }
+      ]
+    },
+    {
+      "address": "1CB1",
+      "name": "KnockRetardMaxRpm2",
+      "referenceUnit": "rpm32",
+      "reviewedUnit": "rpm32",
+      "size": 1,
+      "raw": 32,
+      "rawBytes": [
+        32
+      ],
+      "value": 1024,
+      "evidence": "EngineRpm high byte comparisons, threshold offsets or zero sentinel",
+      "sites": [
+        {
+          "bank": 1,
+          "line": 19566,
+          "op": "CMPA"
+        }
+      ]
+    },
+    {
+      "address": "1CD0",
+      "name": "KnockBandRpmStep",
+      "referenceUnit": "rpm32",
+      "reviewedUnit": "rpm32",
+      "size": 1,
+      "raw": 2,
+      "rawBytes": [
+        2
+      ],
+      "value": 64,
+      "evidence": "EngineRpm high byte comparisons, threshold offsets or zero sentinel",
+      "sites": [
+        {
+          "bank": 1,
+          "line": 19600,
+          "op": "ADDA"
+        }
+      ]
+    },
+    {
+      "address": "1AD6",
+      "name": "SparkRpmFlagMin",
+      "referenceUnit": "rpm32",
+      "reviewedUnit": "rpm32",
+      "size": 1,
+      "raw": 125,
+      "rawBytes": [
+        125
+      ],
+      "value": 4000,
+      "evidence": "EngineRpm high byte comparisons, threshold offsets or zero sentinel",
+      "sites": [
+        {
+          "bank": 1,
+          "line": 17789,
+          "op": "CMPA"
+        }
+      ]
+    },
+    {
+      "address": "1DA7",
+      "name": "IacCrankRpm",
+      "referenceUnit": "rpm32",
+      "reviewedUnit": "rpm32",
+      "size": 1,
+      "raw": 0,
+      "rawBytes": [
+        0
+      ],
+      "value": 0,
+      "evidence": "EngineRpm high byte comparisons, threshold offsets or zero sentinel",
+      "sites": [
+        {
+          "bank": 0,
+          "line": 15040,
+          "op": "LDAB"
+        },
+        {
+          "bank": 0,
+          "line": 15078,
+          "op": "CMPA"
+        }
+      ]
+    },
+    {
+      "address": "11B8",
+      "name": "SparkRpmFlagHyst",
+      "referenceUnit": "rpm32",
+      "reviewedUnit": "rpm32",
+      "size": 1,
+      "raw": 2,
+      "rawBytes": [
+        2
+      ],
+      "value": 64,
+      "evidence": "EngineRpm high byte comparisons, threshold offsets or zero sentinel",
+      "sites": [
+        {
+          "bank": 0,
+          "line": 11919,
+          "op": "ADDA"
+        },
+        {
+          "bank": 1,
+          "line": 17785,
+          "op": "SUBA"
+        }
+      ]
+    },
+    {
+      "address": "1FA4",
+      "name": "IacKickRpmMax",
+      "referenceUnit": "rpm32",
+      "reviewedUnit": "rpm32",
+      "size": 1,
+      "raw": 46,
+      "rawBytes": [
+        46
+      ],
+      "value": 1472,
+      "evidence": "segment RPM 0200 high byte, not filtered EngineRpm; prior IDLE-RATE-RESET-03 and target comparison domain",
+      "sites": [
+        {
+          "bank": 0,
+          "line": 13914,
+          "op": "CMPB"
+        }
+      ]
+    },
+    {
+      "address": "26D7",
+      "name": "MisfireIdleRpmMax",
+      "referenceUnit": "rpm32",
+      "reviewedUnit": "rpm32",
+      "size": 1,
+      "raw": 125,
+      "rawBytes": [
+        125
+      ],
+      "value": 4000,
+      "evidence": "segment RPM 0200 high byte, not filtered EngineRpm; prior IDLE-RATE-RESET-03 and target comparison domain",
+      "sites": [
+        {
+          "bank": 1,
+          "line": 13823,
+          "op": "CMPA"
+        }
+      ]
+    },
+    {
+      "address": "26D8",
+      "name": "MisfireIdleRpmMin",
+      "referenceUnit": "rpm32",
+      "reviewedUnit": "rpm32",
+      "size": 1,
+      "raw": 38,
+      "rawBytes": [
+        38
+      ],
+      "value": 1216,
+      "evidence": "segment RPM 0200 high byte, not filtered EngineRpm; prior IDLE-RATE-RESET-03 and target comparison domain",
+      "sites": [
+        {
+          "bank": 1,
+          "line": 13821,
+          "op": "CMPA"
+        }
+      ]
+    },
+    {
+      "address": "2170",
+      "name": "IdleTargetFault",
+      "referenceUnit": "rpm32",
+      "reviewedUnit": "rpm8",
+      "size": 1,
+      "raw": 105,
+      "rawBytes": [
+        105
+      ],
+      "value": 840,
+      "evidence": "corrected: byte * 64 -> 01FE -> 0652 word; word / 8 rpm; raw105 -> 840, not 3360",
+      "sites": [
+        {
+          "bank": 0,
+          "line": 15455,
+          "op": "LDAA"
+        }
+      ]
+    },
+    {
+      "address": "2160",
+      "name": "IacDecelRefOffset",
+      "referenceUnit": "rpmw",
+      "reviewedUnit": "rpmw",
+      "size": 2,
+      "raw": 256,
+      "rawBytes": [
+        1,
+        0
+      ],
+      "value": 32,
+      "evidence": "RPM-word reference, target offsets and margins; 0652 target / 0654 captured segment ref, compare to EngineRpm or 0200",
+      "sites": [
+        {
+          "bank": 0,
+          "line": 14778,
+          "op": "SUBD"
+        }
+      ]
+    },
+    {
+      "address": "2162",
+      "name": "IacDecelTargetMax",
+      "referenceUnit": "rpmw",
+      "reviewedUnit": "rpmw",
+      "size": 2,
+      "raw": 7616,
+      "rawBytes": [
+        29,
+        192
+      ],
+      "value": 952,
+      "evidence": "RPM-word reference, target offsets and margins; 0652 target / 0654 captured segment ref, compare to EngineRpm or 0200",
+      "sites": [
+        {
+          "bank": 0,
+          "line": 14782,
+          "op": "LDE"
+        }
+      ]
+    },
+    {
+      "address": "2164",
+      "name": "IacRollTargetAdder",
+      "referenceUnit": "rpmw",
+      "reviewedUnit": "rpmw",
+      "size": 2,
+      "raw": 800,
+      "rawBytes": [
+        3,
+        32
+      ],
+      "value": 100,
+      "evidence": "RPM-word reference, target offsets and margins; 0652 target / 0654 captured segment ref, compare to EngineRpm or 0200",
+      "sites": [
+        {
+          "bank": 0,
+          "line": 14734,
+          "op": "ADDD"
+        },
+        {
+          "bank": 0,
+          "line": 14752,
+          "op": "ADDD"
+        }
+      ]
+    },
+    {
+      "address": "2168",
+      "name": "IacRollTargetAdder2",
+      "referenceUnit": "rpmw",
+      "reviewedUnit": "rpmw",
+      "size": 2,
+      "raw": 800,
+      "rawBytes": [
+        3,
+        32
+      ],
+      "value": 100,
+      "evidence": "RPM-word reference, target offsets and margins; 0652 target / 0654 captured segment ref, compare to EngineRpm or 0200",
+      "sites": [
+        {
+          "bank": 0,
+          "line": 14754,
+          "op": "ADDD"
+        }
+      ]
+    },
+    {
+      "address": "2172",
+      "name": "IdleUnderTargetMargin",
+      "referenceUnit": "rpmw",
+      "reviewedUnit": "rpmw",
+      "size": 2,
+      "raw": 0,
+      "rawBytes": [
+        0,
+        0
+      ],
+      "value": 0,
+      "evidence": "RPM-word reference, target offsets and margins; 0652 target / 0654 captured segment ref, compare to EngineRpm or 0200",
+      "sites": [
+        {
+          "bank": 1,
+          "line": 1723,
+          "op": "ADDE"
+        }
+      ]
+    },
+    {
+      "address": "2653",
+      "name": "MisfireIdleMargin",
+      "referenceUnit": "rpmw",
+      "reviewedUnit": "rpmw",
+      "size": 2,
+      "raw": 8,
+      "rawBytes": [
+        0,
+        8
+      ],
+      "value": 1,
+      "evidence": "RPM-word reference, target offsets and margins; 0652 target / 0654 captured segment ref, compare to EngineRpm or 0200",
+      "sites": [
+        {
+          "bank": 1,
+          "line": 13088,
+          "op": "ADDD"
+        }
+      ]
+    },
+    {
+      "address": "0F71",
+      "name": "DecelLeanRpmMargin",
+      "referenceUnit": "rpmw",
+      "reviewedUnit": "rpmw",
+      "size": 2,
+      "raw": 2400,
+      "rawBytes": [
+        9,
+        96
+      ],
+      "value": 300,
+      "evidence": "RPM-word reference, target offsets and margins; 0652 target / 0654 captured segment ref, compare to EngineRpm or 0200",
+      "sites": [
+        {
+          "bank": 0,
+          "line": 9416,
+          "op": "ADDD"
+        }
+      ]
+    },
+    {
+      "address": "19AF",
+      "name": "TipInRpmBelowTarget",
+      "referenceUnit": "rpmw",
+      "reviewedUnit": "rpmw",
+      "size": 2,
+      "raw": 1200,
+      "rawBytes": [
+        4,
+        176
+      ],
+      "value": 150,
+      "evidence": "RPM-word reference, target offsets and margins; 0652 target / 0654 captured segment ref, compare to EngineRpm or 0200",
+      "sites": [
+        {
+          "bank": 1,
+          "line": 18143,
+          "op": "SUBD"
+        }
+      ]
+    },
+    {
+      "address": "19B1",
+      "name": "TipInRpmAboveTarget",
+      "referenceUnit": "rpmw",
+      "reviewedUnit": "rpmw",
+      "size": 2,
+      "raw": 24000,
+      "rawBytes": [
+        93,
+        192
+      ],
+      "value": 3000,
+      "evidence": "RPM-word reference, target offsets and margins; 0652 target / 0654 captured segment ref, compare to EngineRpm or 0200",
+      "sites": [
+        {
+          "bank": 1,
+          "line": 18150,
+          "op": "ADDD"
+        }
+      ]
+    },
+    {
+      "address": "19CC",
+      "name": "TipInRpmBelowTargetKnock",
+      "referenceUnit": "rpmw",
+      "reviewedUnit": "rpmw",
+      "size": 2,
+      "raw": 1200,
+      "rawBytes": [
+        4,
+        176
+      ],
+      "value": 150,
+      "evidence": "RPM-word reference, target offsets and margins; 0652 target / 0654 captured segment ref, compare to EngineRpm or 0200",
+      "sites": [
+        {
+          "bank": 1,
+          "line": 18179,
+          "op": "SUBD"
+        }
+      ]
+    },
+    {
+      "address": "19CE",
+      "name": "TipInRpmAboveTargetKnock",
+      "referenceUnit": "rpmw",
+      "reviewedUnit": "rpmw",
+      "size": 2,
+      "raw": 24000,
+      "rawBytes": [
+        93,
+        192
+      ],
+      "value": 3000,
+      "evidence": "RPM-word reference, target offsets and margins; 0652 target / 0654 captured segment ref, compare to EngineRpm or 0200",
+      "sites": [
+        {
+          "bank": 1,
+          "line": 18186,
+          "op": "ADDD"
+        }
+      ]
+    },
+    {
+      "address": "1E11",
+      "name": "IacDroopMargin",
+      "referenceUnit": "rpmw",
+      "reviewedUnit": "rpmw",
+      "size": 2,
+      "raw": 960,
+      "rawBytes": [
+        3,
+        192
+      ],
+      "value": 120,
+      "evidence": "RPM-word reference, target offsets and margins; 0652 target / 0654 captured segment ref, compare to EngineRpm or 0200",
+      "sites": [
+        {
+          "bank": 0,
+          "line": 13272,
+          "op": "SUBD"
+        }
+      ]
+    },
+    {
+      "address": "1E13",
+      "name": "IacDroopMargin2",
+      "referenceUnit": "rpmw",
+      "reviewedUnit": "rpmw",
+      "size": 2,
+      "raw": 384,
+      "rawBytes": [
+        1,
+        128
+      ],
+      "value": 48,
+      "evidence": "RPM-word reference, target offsets and margins; 0652 target / 0654 captured segment ref, compare to EngineRpm or 0200",
+      "sites": [
+        {
+          "bank": 0,
+          "line": 13296,
+          "op": "SUBD"
+        },
+        {
+          "bank": 0,
+          "line": 13306,
+          "op": "SUBD"
+        }
+      ]
+    },
+    {
+      "address": "1F40",
+      "name": "ShiftIdleRpmMargin",
+      "referenceUnit": "rpmw",
+      "reviewedUnit": "rpmw",
+      "size": 2,
+      "raw": 9600,
+      "rawBytes": [
+        37,
+        128
+      ],
+      "value": 1200,
+      "evidence": "RPM-word reference, target offsets and margins; 0652 target / 0654 captured segment ref, compare to EngineRpm or 0200",
+      "sites": [
+        {
+          "bank": 1,
+          "line": 2276,
+          "op": "ADDD"
+        }
+      ]
+    },
+    {
+      "address": "2301",
+      "name": "SpeedCtlRpmJump",
+      "referenceUnit": "rpmw",
+      "reviewedUnit": "rpmw",
+      "size": 2,
+      "raw": 64768,
+      "rawBytes": [
+        253,
+        0
+      ],
+      "value": 8096,
+      "evidence": "RPM jump: EngineRpm minus 0112 Blend16 filtered EngineRpm word",
+      "sites": [
+        {
+          "bank": 1,
+          "line": 1170,
+          "op": "CPD"
+        }
+      ]
+    },
+    {
+      "address": "2534",
+      "name": "O2MonRpmBand",
+      "referenceUnit": "rpmw",
+      "reviewedUnit": "rpmw",
+      "size": 2,
+      "raw": 1280,
+      "rawBytes": [
+        5,
+        0
+      ],
+      "value": 160,
+      "evidence": "RPM word differences; 065A segment-target difference, signed saturation where coded",
+      "sites": [
+        {
+          "bank": 1,
+          "line": 11711,
+          "op": "CPE"
+        }
+      ]
+    },
+    {
+      "address": "1A07",
+      "name": "AfterStartSparkRpmBand",
+      "referenceUnit": "rpmw",
+      "reviewedUnit": "rpmw",
+      "size": 2,
+      "raw": 400,
+      "rawBytes": [
+        1,
+        144
+      ],
+      "value": 50,
+      "evidence": "RPM word differences; 065A segment-target difference, signed saturation where coded",
+      "sites": [
+        {
+          "bank": 1,
+          "line": 17950,
+          "op": "CPD"
+        }
+      ]
+    },
+    {
+      "address": "1E16",
+      "name": "IdleErrorCoarseMin",
+      "referenceUnit": "rpmw",
+      "reviewedUnit": "rpmw",
+      "size": 2,
+      "raw": 640,
+      "rawBytes": [
+        2,
+        128
+      ],
+      "value": 80,
+      "evidence": "RPM word differences; 065A segment-target difference, signed saturation where coded",
+      "sites": [
+        {
+          "bank": 0,
+          "line": 12666,
+          "op": "CPE"
+        }
+      ]
+    },
+    {
+      "address": "0356",
+      "name": "MtvRpmLow",
+      "referenceUnit": "rpmw",
+      "reviewedUnit": "rpmw",
+      "size": 2,
+      "raw": 65280,
+      "rawBytes": [
+        255,
+        0
+      ],
+      "value": 8160,
+      "evidence": "MTV thresholds E=EngineRpm word, subsequent deltas to MtvRateLookup",
+      "sites": [
+        {
+          "bank": 1,
+          "line": 9927,
+          "op": "CPE"
+        },
+        {
+          "bank": 1,
+          "line": 9947,
+          "op": "LDD"
+        },
+        {
+          "bank": 1,
+          "line": 9959,
+          "op": "LDD"
+        },
+        {
+          "bank": 1,
+          "line": 9983,
+          "op": "SUBD"
+        },
+        {
+          "bank": 1,
+          "line": 10008,
+          "op": "SUBD"
+        }
+      ]
+    },
+    {
+      "address": "0358",
+      "name": "MtvRpmHigh",
+      "referenceUnit": "rpmw",
+      "reviewedUnit": "rpmw",
+      "size": 2,
+      "raw": 65280,
+      "rawBytes": [
+        255,
+        0
+      ],
+      "value": 8160,
+      "evidence": "MTV thresholds E=EngineRpm word, subsequent deltas to MtvRateLookup",
+      "sites": [
+        {
+          "bank": 1,
+          "line": 9929,
+          "op": "CPE"
+        },
+        {
+          "bank": 1,
+          "line": 9938,
+          "op": "LDD"
+        },
+        {
+          "bank": 1,
+          "line": 9977,
+          "op": "LDD"
+        },
+        {
+          "bank": 1,
+          "line": 10017,
+          "op": "SUBD"
+        },
+        {
+          "bank": 1,
+          "line": 10029,
+          "op": "SUBD"
+        }
+      ]
+    },
+    {
+      "address": "0402",
+      "name": "IacLowRpm",
+      "referenceUnit": "rpmw",
+      "reviewedUnit": "rpmw",
+      "size": 2,
+      "raw": 4000,
+      "rawBytes": [
+        15,
+        160
+      ],
+      "value": 500,
+      "evidence": "segment RPM word 0200; 0404 also directly compared with EngineRpm",
+      "sites": [
+        {
+          "bank": 0,
+          "line": 13325,
+          "op": "CPD"
+        },
+        {
+          "bank": 0,
+          "line": 13613,
+          "op": "CPD"
+        }
+      ]
+    },
+    {
+      "address": "0404",
+      "name": "AcRelayRpmLow",
+      "referenceUnit": "rpmw",
+      "reviewedUnit": "rpmw",
+      "size": 2,
+      "raw": 52456,
+      "rawBytes": [
+        204,
+        232
+      ],
+      "value": 6557,
+      "evidence": "segment RPM word 0200; 0404 also directly compared with EngineRpm",
+      "sites": [
+        {
+          "bank": 0,
+          "line": 14003,
+          "op": "CPD"
+        },
+        {
+          "bank": 1,
+          "line": 8191,
+          "op": "CPD"
+        }
+      ]
+    },
+    {
+      "address": "1DE6",
+      "name": "IacGearRpmEnd",
+      "referenceUnit": "rpmw",
+      "reviewedUnit": "rpmw",
+      "size": 2,
+      "raw": 6400,
+      "rawBytes": [
+        25,
+        0
+      ],
+      "value": 800,
+      "evidence": "segment RPM word 0200; 0404 also directly compared with EngineRpm",
+      "sites": [
+        {
+          "bank": 0,
+          "line": 13574,
+          "op": "CPD"
+        }
+      ]
+    },
+    {
+      "address": "1C71",
+      "name": "KnockLearnRpmBand",
+      "referenceUnit": "rpmw",
+      "reviewedUnit": "rpmw",
+      "size": 2,
+      "raw": 800,
+      "rawBytes": [
+        3,
+        32
+      ],
+      "value": 100,
+      "evidence": "knock learning bounds around ROM RPM word grid, compared with EngineRpm",
+      "sites": [
+        {
+          "bank": 1,
+          "line": 19940,
+          "op": "SUBE"
+        },
+        {
+          "bank": 1,
+          "line": 19944,
+          "op": "ADDD"
+        }
+      ]
+    },
+    {
+      "address": "3D79",
+      "name": "WotLeanRpmMin",
+      "referenceUnit": "rpmw",
+      "reviewedUnit": "rpmw",
+      "size": 2,
+      "raw": 255,
+      "rawBytes": [
+        0,
+        255
+      ],
+      "value": 31.875,
+      "evidence": "WotLeanMonitor E=EngineRpm; ReportFault saves/restores E in intact stack",
+      "sites": [
+        {
+          "bank": 1,
+          "line": 16146,
+          "op": "CPE"
+        }
+      ]
+    },
+    {
+      "address": "3D7C",
+      "name": "WotLeanFallbackRpm",
+      "referenceUnit": "rpmw",
+      "reviewedUnit": "rpmw",
+      "size": 2,
+      "raw": 255,
+      "rawBytes": [
+        0,
+        255
+      ],
+      "value": 31.875,
+      "evidence": "WotLeanMonitor E=EngineRpm; ReportFault saves/restores E in intact stack",
+      "sites": [
+        {
+          "bank": 1,
+          "line": 16172,
+          "op": "CPE"
+        }
+      ]
+    },
+    {
+      "address": "3D7E",
+      "name": "WotLeanFallbackRpmOff",
+      "referenceUnit": "rpmw",
+      "reviewedUnit": "rpmw",
+      "size": 2,
+      "raw": 255,
+      "rawBytes": [
+        0,
+        255
+      ],
+      "value": 31.875,
+      "evidence": "WotLeanMonitor E=EngineRpm; ReportFault saves/restores E in intact stack",
+      "sites": [
+        {
+          "bank": 1,
+          "line": 16175,
+          "op": "CPE"
+        }
+      ]
+    },
+    {
+      "address": "0654",
+      "name": "WotFuelK",
+      "referenceUnit": "raw",
+      "reviewedUnit": "raw",
+      "size": 1,
+      "raw": 65,
+      "rawBytes": [
+        65
+      ],
+      "value": 65,
+      "evidence": "fuel K coefficient byte in CalcFuelPulse, not pressure; raw stock 65, no physical conversion",
+      "sites": [
+        {
+          "bank": 0,
+          "line": 9117,
+          "op": "LDAB"
+        }
+      ]
+    },
+    {
+      "address": "0656",
+      "name": "PartThrottleFuelK",
+      "referenceUnit": "raw",
+      "reviewedUnit": "raw",
+      "size": 1,
+      "raw": 65,
+      "rawBytes": [
+        65
+      ],
+      "value": 65,
+      "evidence": "fuel K coefficient byte in CalcFuelPulse, not pressure; raw stock 65, no physical conversion",
+      "sites": [
+        {
+          "bank": 0,
+          "line": 9114,
+          "op": "LDAB"
+        }
+      ]
+    }
+  ],
+  "left": [
+    {
+      "address": "1385",
+      "name": "PurgeBattTempMin",
+      "referenceUnit": "tempc",
+      "raw": 110,
+      "disposition": "battery-temperature raw domain 0315, physical encoding pending"
+    },
+    {
+      "address": "1386",
+      "name": "PurgeBattTempMax",
+      "referenceUnit": "tempc",
+      "raw": 138,
+      "disposition": "battery-temperature raw domain 0315, physical encoding pending"
+    },
+    {
+      "address": "2311",
+      "name": "IdleLowVoltsMin",
+      "referenceUnit": "volt16",
+      "raw": 0,
+      "disposition": "corrected/derived battery voltage domain, physical units pending"
+    },
+    {
+      "address": "2950",
+      "name": "LdpBattTempMin",
+      "referenceUnit": "tempc",
+      "raw": 110,
+      "disposition": "battery-temperature raw domain 0315, physical encoding pending"
+    },
+    {
+      "address": "2953",
+      "name": "LdpVoltsMax",
+      "referenceUnit": "volt16",
+      "raw": 0,
+      "disposition": "corrected/derived battery voltage domain, physical units pending"
+    },
+    {
+      "address": "2954",
+      "name": "LdpVoltsMin",
+      "referenceUnit": "volt16",
+      "raw": 0,
+      "disposition": "corrected/derived battery voltage domain, physical units pending"
+    },
+    {
+      "address": "1D2C",
+      "name": "EventSparkInit",
+      "referenceUnit": "spark",
+      "raw": 0,
+      "disposition": "spark raw lane, signed/absolute encoding and consumer pending"
+    },
+    {
+      "address": "1CB2",
+      "name": "KnockRetardMaxLow",
+      "referenceUnit": "spark",
+      "raw": 0,
+      "disposition": "spark raw lane, signed/absolute encoding and consumer pending"
+    },
+    {
+      "address": "1DD0",
+      "name": "IdleRampBattTempMaxOff",
+      "referenceUnit": "tempc",
+      "raw": 166,
+      "disposition": "battery-temperature raw domain 0315, physical encoding pending"
+    },
+    {
+      "address": "1DD1",
+      "name": "IdleRampBattTempMax",
+      "referenceUnit": "tempc",
+      "raw": 171,
+      "disposition": "battery-temperature raw domain 0315, physical encoding pending"
+    },
+    {
+      "address": "1DD2",
+      "name": "IdleRampBattTempMinOff",
+      "referenceUnit": "tempc",
+      "raw": 152,
+      "disposition": "battery-temperature raw domain 0315, physical encoding pending"
+    },
+    {
+      "address": "1DD3",
+      "name": "IdleRampBattTempMin",
+      "referenceUnit": "tempc",
+      "raw": 146,
+      "disposition": "battery-temperature raw domain 0315, physical encoding pending"
+    },
+    {
+      "address": "1DD9",
+      "name": "IdleRampVoltsMargin",
+      "referenceUnit": "volt16",
+      "raw": 8,
+      "disposition": "corrected/derived battery voltage domain, physical units pending"
+    },
+    {
+      "address": "1DDA",
+      "name": "IdleRampVoltsMarginOn",
+      "referenceUnit": "volt16",
+      "raw": 2,
+      "disposition": "corrected/derived battery voltage domain, physical units pending"
+    },
+    {
+      "address": "216C",
+      "name": "IdleStableRpmBand",
+      "referenceUnit": "rpm32",
+      "raw": 2,
+      "disposition": "mixed high-byte RPM error paths; signed overflow and scratch provenance pending"
+    },
+    {
+      "address": "26B4",
+      "name": "MisfireSparkMin",
+      "referenceUnit": "sparks",
+      "raw": 196,
+      "disposition": "spark raw lane, signed/absolute encoding and consumer pending"
+    },
+    {
+      "address": "294F",
+      "name": "LdpBattTempMax",
+      "referenceUnit": "tempc",
+      "raw": 110,
+      "disposition": "battery-temperature raw domain 0315, physical encoding pending"
+    },
+    {
+      "address": "3DBF",
+      "name": "BattLowVolts",
+      "referenceUnit": "volt16",
+      "raw": 186,
+      "disposition": "corrected/derived battery voltage domain, physical units pending"
+    },
+    {
+      "address": "3DC0",
+      "name": "BattLowVoltsClear",
+      "referenceUnit": "volt16",
+      "raw": 183,
+      "disposition": "corrected/derived battery voltage domain, physical units pending"
+    },
+    {
+      "address": "3DBA",
+      "name": "ChargeMonVoltsMargin",
+      "referenceUnit": "volt16",
+      "raw": 16,
+      "disposition": "corrected/derived battery voltage domain, physical units pending"
+    }
+  ]
+}
