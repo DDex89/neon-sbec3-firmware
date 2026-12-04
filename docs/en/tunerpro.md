@@ -12,7 +12,7 @@ program yet. Please report what does not open or shows wrong values.
 
 ## Additional SOHC image 05269854
 
-The [854 definition](../../xdf/05269854.xdf) is a limited research XDF: six tables and four limiter thresholds, with an existing coverage warning. The [stock catalogue](../catalogue/05269854.md) links the 23 curated option bits and the 305 exact-ROM isolated branch checks. The option dictionary is not yet integrated into XDF generation; no full 854 XDF validation or TunerPro session is claimed.
+The [854 definition](../../xdf/05269854.xdf) now contains 37 entries: six tables, four limiter thresholds and 27 reviewed option flags at 11 ROM addresses. [OPTIONS-XDF-10](../catalogue/05269854.md) integrates the ROM-specific port dictionary into stock_xdf_options.py. The original ten item nodes are unchanged. Source-mask, identifier and metadata checks were completed; the expanded file has not yet passed the exact-ROM xdfcheck.py or a TunerPro session. The earlier 314-item coverage warning describes the original ten-entry XDF, not a newly measured residual.
 
 ## What is in it
 
