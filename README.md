@@ -76,3 +76,8 @@ Rights holders who object can open an issue and the material will be removed.
 
 Modifying engine controller firmware can damage an engine and may affect emissions compliance. Use
 at your own risk.
+
+
+## Shared research references
+
+See [RESEARCH_REFERENCES.md](RESEARCH_REFERENCES.md) for architecture-scoped research evidence and the cross-project register.
