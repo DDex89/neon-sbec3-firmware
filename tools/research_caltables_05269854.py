@@ -405,9 +405,9 @@ if __name__ == "__main__":
         root = os.path.realpath(os.path.join(ROOT, "out", "research"))
         identity = None
         if len(sys.argv) != 4:
-            if (len(sys.argv) != 6 or mode != "--xdf"
-                    or sys.argv[4] not in ("--identity-ledger", "--init-identity-ledger")):
-                raise ValueError("identity flags require --xdf OUTPUT FLAG LEDGER")
+            if (len(sys.argv) != 6 or sys.argv[4] not in ("--identity-ledger", "--init-identity-ledger")
+                    or (mode == "--check" and sys.argv[4] != "--identity-ledger")):
+                raise ValueError("invalid identity ledger mode")
             ledger = os.path.realpath(sys.argv[5])
             if (os.path.commonpath([root, ledger]) != root or ledger == root
                     or ledger == output or not ledger.endswith(".json")):
@@ -448,6 +448,11 @@ if __name__ == "__main__":
                 print("Research identity ledger applied; strict geometry and release checks remain separate.")
         else:
             verify_word_step_xdf(output)
+            if identity is not None:
+                from pathlib import Path
+                from research_xdf_identity import check
+                seed = Path(ROOT) / "docs/research/05269854-curated-candidate.xdf"
+                print("Identity ledger: %d matching items" % check(output, identity[0], seed))
             import xdfcheck
             xdfcheck.main()
     else:
