@@ -45,6 +45,15 @@ def compare(reference_bytes, observations, knots_only=False):
                 errors=errors, provenance="not assessed by this comparator")
 
 
+def unique_fields(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("Duplicate JSON field: " + key)
+        result[key] = value
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("reference", type=Path)
@@ -53,7 +62,8 @@ def main():
     args = parser.parse_args()
     try:
         result = compare(args.reference.read_bytes(),
-                         map(json.loads, args.observations.read_text().splitlines()),
+                         (json.loads(line, object_pairs_hook=unique_fields)
+                          for line in args.observations.read_text(encoding="utf-8").splitlines()),
                          args.knots_only)
     except (ValueError, OSError) as exc:
         parser.exit(2, str(exc) + "\n")
