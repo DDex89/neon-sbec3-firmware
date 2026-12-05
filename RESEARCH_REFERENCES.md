@@ -276,3 +276,7 @@ See [consolidated CAL status](docs/en/05269854-calibration-discovery-status.md) 
 ## TCC-01 — stock 31TH source reconciliation (2026-12-05)
 
 [Canonical cross-project report](https://github.com/DDex89/neon-sbec3-firmware/blob/72659aa7480d1fb8ed0d30b3cfb62a6a3c11be8a/docs/en/tcc-stock-reconciliation-01.md) — FCC normalized module equality across four bases; SBEC3 family A structural correspondence and distinct family C structure. Static evidence only, full functional qualification OPEN. [Shared register](https://github.com/DDex89/ECU-Test-Bench/blob/main/RESEARCH_REGISTER.md).
+
+## TCC-02 — Family A operand and calibration reconciliation (2026-12-05)
+
+[Report](https://github.com/DDex89/neon-sbec3-firmware/blob/9cb41050762bfd7127c0cbd1e3f42fcd9c6d1e54/docs/en/tcc-stock-reconciliation-02.md): all 30 source operand differences resolved as representation-only; stock applicability differs and 15/58 corresponding calibration-region bytes differ. Static comparison complete; functional qualification OPEN. [Shared register](https://github.com/DDex89/ECU-Test-Bench/blob/main/RESEARCH_REGISTER.md).
