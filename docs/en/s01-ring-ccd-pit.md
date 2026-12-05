@@ -158,3 +158,22 @@ Evidence ID `SBEC3-stock/S01-CCD-RECEIVE-IRQ2`. Reuses the preceding foreground 
 Each history uses one CPU instance. Assertions check ready-bit publication by the handler, reset of the receive byte count, buffer preservation or clearing, restoration of the stack, the final A/C bits and exclusion of RING workspace and FLASH writes. With both buffers ready, final A/C bits match the order `$F89A8` then `$F89A2`. A rejected secondary leaves the accepted primary ready for the foreground call. Python 3.14.3 rerun matched the saved log. Maximum 165 modeled instructions per complete history, with no conversion to hardware time.
 
 Actual IRQ2 admission and arbitration, IRQ4 byte accumulation, natural scheduling of Main, concurrent arrival and Shutdown/HIL remain open. S01/B03/B04 OPEN. No firmware, ASM, FLASH, calibration, XDF, CI or private ROM changes.
+
+## Selected CCD byte receive through foreground consumption — 2026-12-05
+
+Evidence ID `SBEC3-stock/S01-CCD-RECEIVE-BYTES`. Reuses the preceding IRQ2-to-foreground composition and checks the missing receive-byte stage. The original `05269833AI`, `05293190AC` and `05269834AJ` match the stock ROM SHA-256 manifest. The [runner](../../tools/stock_s01_ccd_receive_byte_lifecycle.py) calls the IRQ4 handler body at `$30C22` on AI/AJ or `$30C28` on F, then the stock IRQ2 dispatch and `CcdReceive` on one interpreter state per history. For byte delivery, the fixture supplies nominal input register values and invokes the handler directly. It supplies initial idle bus state. It leaves receive-buffer contents, byte count and ready flags to the executed handlers throughout each history.
+
+| Selected history | Result across AI, F and AJ |
+|---|---|
+| Idle receive state followed by foreground | 3/3 PASS |
+| One ordinary A/C status frame | 3/3 PASS |
+| Two accepted frames before foreground, two status orders | 6/6 PASS |
+| Rejected secondary preserves accepted primary | 3/3 PASS |
+| Two successive foreground cycles reuse the primary buffer | 3/3 PASS |
+| Total | 18/18 histories, 81 IRQ4 handler, 27 IRQ2 dispatch and 21 foreground calls |
+
+After each byte, assertions check the assembled prefix, byte count, absence of early ready publication and preservation of the other buffer. Completion checks the accepted buffer or normal checksum rejection and resets the byte count. Foreground checks cleanup and A/C state. Both-ready histories distinguish consumption of `$F89A8` before `$F89A2`. Every call checks stack pointer restoration and write exclusion for the RING workspace. Original ROM contents are checked after each history.
+
+Python 3.14.3 rerun matched the saved log. Runner SHA-256 `2073699d7f56d1553f87aef035d574e1ed08ecd15d0a5724b69cfd0e31c71bb4`, Git blob `e6a7f4872439853e63d61bfad6cf268ce90aa9fa`. Local log SHA-256 `bf846847ffb6bcec7afb5f24c022ef87ab82f0be16b64bee166a171a6a3c71f7`. Earlier prepared-buffer runs are excluded from these counts.
+
+IRQ wrappers and arbitration, real CCD signaling, continuous Main and Shutdown/HIL remain open. S01/B03/B04 OPEN. No firmware, ASM, FLASH, calibration, XDF, CI or private ROM changes.
