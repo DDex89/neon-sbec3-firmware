@@ -1,4 +1,4 @@
-# 05269854 calibration discovery — consolidated status through CAL67
+# 05269854 calibration discovery — consolidated status through CAL68
 
 Updated 2026-12-05. Scope: SBEC3 stock 05269854, read-only calibration discovery and isolated research XDF generator. This is the consolidated navigation/status report, not a replacement for the underlying evidence or a new release approval. Earlier native counts are taken from the linked published protocols; they were not rerun as part of CAL48–60. S01 OPEN.
 
@@ -80,6 +80,8 @@ CAL65 independent reference: arithmetic-only sweep of all 16809345 signed-delta/
 CAL66 independent arithmetic width review: 16809345 tuples, 944292 products outside signed int16, zero outside unsigned 16-bit magnitude or signed 17-bit. Truncated 8/12/16 fractional-bit coefficient models yield 4088992/446400/281152 mismatches respectively, all at most one unit, no endpoint discrepancies. Mathematical countermodels only. Historical provenance gate unchanged; no new ECU execution. [CAL66](05269854-calibration-discovery-66.md).
 
 CAL67 portable reference: published and locally executed standalone Python synthetic reference generator, 8192 individual rows and 5016 integral rational results; remote Git blob matches local. Canonical JSONL digest independently reproduced. Reference predictions only, not observed ECU outputs. Original-image and slice hashes rechecked; historical provenance gate unchanged. [CAL67](05269854-calibration-discovery-67.md).
+
+CAL68 independent comparator: canonical CAL67 reference digest independently reproduced, 8192 rows. Published standalone numeric JSONL comparator; 12/12 function-level synthetic tests pass, including 28 deliberate artificial knot discrepancies and rejection of incomplete/invalid data. Actual observation rows absent; historical provenance gate unchanged. No ECU execution. [CAL68](05269854-calibration-discovery-68.md).
 
 ## Open work, ordered
 
