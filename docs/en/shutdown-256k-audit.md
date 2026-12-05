@@ -268,3 +268,23 @@ Read-only source reconciliation following MAIN-43, checked against current repos
 Local workspace recreated from the owner's two available ZIP archives and five current original uploads; both archives passed ZIP CRC checks. The five new ROM copies include temporary normalization of the verified identical double dump, originals unchanged. Twelve ROM files available. Four normalized interpreter/decoder/ISA/frame-model Git blob IDs reproduced exactly as in MAIN-39/42. Executed the previously published stock_main42_nominal_map_audit.py again with local Python and explicit source/ROM directories. All eleven images passed 576 pairs each (6336 pairs / 12672 routine calls), zero discrepancies, all trace prefixes 8aa3aeeb62176c3d and maximum instruction counts identical to MAIN-42. This is a reproduction of existing scenarios, not additional independent coverage. G not included in the published eleven-image runner. No new dynamic cases or physical evidence claimed in this pass.
 
 Remaining work: separately qualify observation freshness in ordinary data flows, publish recoverable MAIN-43 runners if located, reconcile semantic labels with actual digital provenance, and validate hardware timing and EEPROM persistence on the appropriate test bench. B03/B04/S01 OPEN. No ASM, FLASH, calibration, XDF, CI, emulator or hardware changes.
+
+## Selected key-off admission on four 256 KiB ROMs — 2026-12-05
+
+Evidence ID `SBEC3-stock/S01-KEYOFF-ADMISSION-256K`. The [runner](../../tools/stock_s01_keyoff_admission_audit.py) executes the admission part of the original `CheckPowerDown` on `05269833AI`, `05269834AJ`, `05293190AC`, and `05032017AA`. All four images match the published stock SHA-256 manifest. The runner builds on the MAIN-26 sampling contract and the published 05269854 lifecycle work. Previous abstract key-off cases and other ROMs' execution counts are excluded from the new count.
+
+| Original ROM | CheckPowerDown entry | Confirmation read | Stop before ChecksumCheck call |
+|---|---|---|---|
+| 05269833AI / 05269834AJ | $0DEAE | $0DEF2 | $0DF00 |
+| 05293190AC | $0DED0 | $0DF14 | $0DF22 |
+| 05032017AA | $0DEF6 | $0DF3A | $0DF48 |
+
+**168/168 histories and controls passed on the instruction model.**
+
+- 132 confirmation histories. Per ROM, 0–31 consecutive key-off reads followed by key-on cancel this attempt, clear MonStartDelay and return at IPL0 with the stack restored. Exactly 32 supplied key-off reads reach the checksum call site at IPL7.
+- 16 countdown histories. RefPeriod values 3 and 4 at initialization select 20 and 8 calls respectively. Changing RefPeriod after the first call preserves the chosen countdown in both directions. The final call reaches the confirmation phase.
+- 20 scoped QSPI gate controls. A nonnegative SPCR2 skips the busy-flag test. A negative SPCR2 reaches it. Clearing busy on the third supplied read allows confirmation. Key-on at the first confirmation read after release cancels this attempt. With the tested SPCR2 sign and busy flag held, the runner remains in the QSPI loop for the explicit 300-instruction budget and observes zero confirmation reads. This is bounded observation in the no-release fixture.
+
+The harness provides key state at instruction-level reads and externally supplies QSPI state. Original ROM and RING workspace are checked for writes. A model return or a reached call site establishes the specified admission outcome. `ChecksumCheck` and the following output-disable, hold, EEPROM and rekey paths were not executed here. The C/D ordering stays in its existing evidence scope. IRQ timing, physical switch/hold-up duration, full warm rekey and HIL remain open. S01/B03/B04 OPEN.
+
+Rerun matched the saved output. Runner SHA-256 `705ec38aca26903c31a8fa2d590e8eed55b28e3b9ac0249912a8f2444e5b8988`, Git blob `13daa6ac4dc7e5d8069b64f78af368856f8e2a18`; local log SHA-256 `d15ed6278fc603f500215779a10a6726954c281d98b6db9b814d88275f13aba4`. No firmware, ASM, FLASH, calibration, XDF, CI or private ROM changes.
