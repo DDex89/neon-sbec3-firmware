@@ -296,3 +296,7 @@ See [consolidated CAL status](docs/en/05269854-calibration-discovery-status.md) 
 ## TCC-05 — cross-family operand and calibration reconciliation (2026-12-05)
 
 [Report](https://github.com/DDex89/neon-sbec3-firmware/blob/8fdfb6c547911eb86147c225133450a6e9c5e076/docs/en/tcc-stock-reconciliation-05.md): four 256 KiB normalized source spans identical; A/B relocation correspondence and calibration comparison, two unqualified diagnostic-condition changes. Static scope only; full functional qualification OPEN. [Shared register](https://github.com/DDex89/ECU-Test-Bench/blob/main/RESEARCH_REGISTER.md).
+
+## TCC-06 — calibration model and diagnostic annotation reconciliation (2026-12-05)
+
+[Report](https://github.com/DDex89/neon-sbec3-firmware/blob/ebd7d32e6a091f88887868f3365d4091b1f514e8/docs/en/tcc-stock-reconciliation-06.md): five catalogues, 50 scalar entries and 20 table geometries; G is a separate calibration group. One named A/B diagnostic distinction recorded, another remains unresolved. Static scope only; full functional qualification OPEN. [Shared register](https://github.com/DDex89/ECU-Test-Bench/blob/main/RESEARCH_REGISTER.md).
