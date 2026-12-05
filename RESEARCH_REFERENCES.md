@@ -282,3 +282,7 @@ See [consolidated CAL status](docs/en/05269854-calibration-discovery-status.md) 
 [Report](https://github.com/DDex89/neon-sbec3-firmware/blob/9cb41050762bfd7127c0cbd1e3f42fcd9c6d1e54/docs/en/tcc-stock-reconciliation-02.md): all 30 source operand differences resolved as representation-only; stock applicability differs and 15/58 corresponding calibration-region bytes differ. Static comparison complete; functional qualification OPEN. [Shared register](https://github.com/DDex89/ECU-Test-Bench/blob/main/RESEARCH_REGISTER.md).
 
 - [CPU16-TIMING-REFERENCE-06](https://github.com/DDex89/neon-sbec3-firmware/blob/a59fada4727bac3a29ecc7e177217385f97b4df9/docs/en/cpu16-timing-reference-06.md): Q02 matrix/ISA 842/842 identities match; 634/637 prior screened nominal values agree, three STD E-indexed reference transcription discrepancies independently confirmed (6 CLT, not 4, CPU16RM pp. 6-201 and 6-283). Historical matrix preserved; correction pending in next reference revision. Remaining 205 forms classified but not arithmetic-screened. No new native executions or firmware counts. S01/B03/B04 OPEN.
+
+## TCC-03 — cross-family structural coverage (2026-12-05)
+
+[Report](https://github.com/DDex89/neon-sbec3-firmware/blob/56269a5f98c404dda8daaaea1dc98ac817759c74/docs/en/tcc-stock-reconciliation-03.md): selected family C spans identical; D/E/F/G share an ordered mnemonic sequence. AJ sibling identity reused; B label identification and full functional qualification OPEN. [Shared register](https://github.com/DDex89/ECU-Test-Bench/blob/main/RESEARCH_REGISTER.md).
