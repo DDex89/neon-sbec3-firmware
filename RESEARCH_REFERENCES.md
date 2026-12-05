@@ -85,3 +85,5 @@ Existing shared docs comparison at stock da94cf22f2fb78226043a81d7d4c8bb8033e104
 - [CAL-DISCOVERY-26](https://github.com/DDex89/neon-sbec3-firmware/blob/5a490674cbb48e6b07d2ef1742e5ab73c4c39018/docs/en/05269854-calibration-discovery-26.md): read-only adaptation seed consumer provenance and adjacent selector candidate; independent 45/45 published curated XDF geometry readback; full native XDF pending; S01 OPEN.
 
 - [S01-RING-MAIN-30](https://github.com/DDex89/neon-sbec3-firmware/blob/d8c374ac333cfe5a62bbbe8d90189d165accccf4/docs/en/shutdown-256k-audit.md#family-g-normal-main-loop-entry-reconciliation--s01-ring-main-30-2026-12-05): normal Family G main entry resolved; E/F initial 33-call sequence compared with G 35-call sequence, BARO helper equivalence not established. Native lifecycle remains open.
+
+- [CAL-DISCOVERY-27](https://github.com/DDex89/neon-sbec3-firmware/blob/b312cc0d442f93bedf7485e6956cf6ee4923a6c5/docs/en/05269854-calibration-discovery-27.md): exact published native geometry regression 19/19 PASS; candidate adjacency checked against all 582 existing spans with zero intersections; actual full XDF and ROM-byte qualification pending; S01 OPEN.
