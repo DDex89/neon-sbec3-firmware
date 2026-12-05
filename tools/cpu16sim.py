@@ -539,16 +539,16 @@ class CPU:
 
     def op_IDIV(self, ins, f, nxt):
         if self.ix == 0:
-            self.ix = 0xFFFF; self.c = 1; return
+            self.ix = 0xFFFF; self.z = self.v = 0; self.c = 1; return
         q, r = divmod(self.d, self.ix)
         self.ix, self.d = q, r
         self.z = int(q == 0); self.v = 0; self.c = 0
 
     def op_FDIV(self, ins, f, nxt):
         if self.ix == 0:
-            self.ix = 0xFFFF; self.c = 1; return
+            self.ix = 0xFFFF; self.z = 0; self.v = self.c = 1; return
         if self.ix <= self.d:
-            self.ix = 0xFFFF; self.v = 1; return
+            self.ix = 0xFFFF; self.z = self.c = 0; self.v = 1; return
         q, r = divmod(self.d << 16, self.ix)
         self.ix, self.d = q & 0xFFFF, r
         self.z = int(q == 0); self.v = 0; self.c = 0
@@ -556,11 +556,13 @@ class CPU:
     def op_EDIV(self, ins, f, nxt):
         num = (self.e << 16) | self.d
         if self.ix == 0:
-            self.c = 1; return
-        q, r = divmod(num, self.ix)
+            raise Halt(f"EDIV divide-by-zero exception at ${ins.addr:05X}")
+        divisor = self.ix
+        q, r = divmod(num, divisor)
         self.v = int(q > 0xFFFF)
         self.ix, self.d = q & 0xFFFF, r
-        self.z = int(q & 0xFFFF == 0); self.c = 0
+        self.n = self.ix >> 15
+        self.z = int(self.ix == 0); self.c = int(2 * r >= divisor)
 
     def op_EDIVS(self, ins, f, nxt):
         # CPU16RM, EDIVS (6-102). The exception and overflow boundaries
