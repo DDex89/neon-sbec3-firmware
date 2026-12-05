@@ -1,0 +1,5955 @@
+{
+  "id": "SBEC3-stock/05269854/CAL-DISCOVERY-85",
+  "scope": "Read-only mapping of existing inventory to published stable XDF identifiers; prior geometry evidence reused, no semantic or release approval.",
+  "sources": [
+    {
+      "path": "docs/en/05269854-calibration-discovery-24-geometry.json",
+      "blob": "a168bbb0b6328da56cfb37b2b141df8383c2dfa5"
+    },
+    {
+      "path": "docs/en/05269854-calibration-discovery-21-layout.json",
+      "blob": "da5ea92d533dfed58c02ee6e79b4d79b6bff6023"
+    },
+    {
+      "path": "docs/research/cal81/05269854-research.xdf",
+      "blob": "2383b08a2133b94d3ccbec5c07c771b1a85a80de"
+    },
+    {
+      "path": "docs/research/cal81/05269854-identity-ledger.json",
+      "blob": "344eda5437616f104f910b1aa04af969450ec015"
+    },
+    {
+      "path": "docs/en/05269854-calibration-discovery-84-scalar-crosswalk.json",
+      "blob": "4816be7c4517009efd168fa7f76e3448b2babf1c"
+    },
+    {
+      "path": "docs/en/05269854-curated-xdf-admission.json",
+      "blob": "a2c997df0d7c581a51f00f43b0b4e082b4ed3d5a"
+    },
+    {
+      "path": "xdf/05269854.xdf",
+      "blob": "0ef7d849e58220534e1a12b098b00951192a890a"
+    },
+    {
+      "path": "docs/research/05269854-curated-candidate.xdf",
+      "blob": "5dcd713b2381518a030f12671e5039688b766122"
+    }
+  ],
+  "totals": {
+    "ordinaryTables": 347,
+    "canonicalTables": 6,
+    "curatedOnlyTables": 39,
+    "researchOnlyOrdinaryTables": 302,
+    "separateClassRecords": 39,
+    "representedClassRecords": 1,
+    "unrepresentedClassRecords": 38,
+    "scalarAndFlagDefinitions": 76,
+    "allXdfDefinitions": 424
+  },
+  "checks": {
+    "research_348_unique_keys": true,
+    "research_348_unique_positive_ids": true,
+    "all_348_active_ledger_matches": true,
+    "no_unmapped_active_table_ids": true,
+    "347_unique_manifest_headers": true,
+    "347_distinct_ordinary_definitions": true,
+    "6_canonical_table_ids_preserved": true,
+    "45_curated_table_ids_preserved": true,
+    "canonical_subset_of_curated": true,
+    "45_admission_headers_match": true,
+    "single_prior_class_node": true,
+    "39_distinct_class_records": true,
+    "one_class_definition_38_unrepresented": true,
+    "class_storage_identity_matches": true,
+    "no_duplicate_headers_between_classes": true,
+    "76_scalar_keys_match_active_ledger": true,
+    "complete_424_key_and_id_partition": true,
+    "baseline_partition_6_39_302": true
+  },
+  "ordinaryTables": [
+    {
+      "header": "033B",
+      "kind": "2D",
+      "inventoryBytes": 10,
+      "sourceGroups": [
+        "delta",
+        "curated"
+      ],
+      "definition": {
+        "key": "XDFTABLE:0033E",
+        "id": 257,
+        "title": "BaroUpdateMapOffset"
+      },
+      "baseline": "canonical",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0375",
+      "kind": "2D",
+      "inventoryBytes": 12,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00378",
+        "id": 692,
+        "title": "Tab2D_0375"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0381",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00384",
+        "id": 693,
+        "title": "Tab2D_0381"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "038D",
+      "kind": "2D",
+      "inventoryBytes": 12,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00390",
+        "id": 694,
+        "title": "Tab2D_038D"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0399",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:0039C",
+        "id": 695,
+        "title": "Tab2D_0399"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "03E2",
+      "kind": "2D",
+      "inventoryBytes": 12,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:003E5",
+        "id": 696,
+        "title": "Tab2D_03E2"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "03EE",
+      "kind": "2D",
+      "inventoryBytes": 14,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:003F1",
+        "id": 697,
+        "title": "Tab2D_03EE"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0417",
+      "kind": "2D",
+      "inventoryBytes": 10,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:0041A",
+        "id": 698,
+        "title": "Tab2D_0417"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0429",
+      "kind": "2D",
+      "inventoryBytes": 10,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:0042C",
+        "id": 699,
+        "title": "Tab2D_0429"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0440",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00443",
+        "id": 700,
+        "title": "Tab2D_0440"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "044F",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00452",
+        "id": 701,
+        "title": "Tab2D_044F"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0483",
+      "kind": "2D",
+      "inventoryBytes": 8,
+      "sourceGroups": [
+        "delta",
+        "curated"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00486",
+        "id": 608,
+        "title": "WotMapScale"
+      },
+      "baseline": "curated-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "048F",
+      "kind": "2D",
+      "inventoryBytes": 8,
+      "sourceGroups": [
+        "delta",
+        "curated"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00492",
+        "id": 609,
+        "title": "PartThrottleMapScale"
+      },
+      "baseline": "curated-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "049B",
+      "kind": "2D",
+      "inventoryBytes": 12,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:0049E",
+        "id": 702,
+        "title": "Tab2D_049B"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "04A7",
+      "kind": "2D",
+      "inventoryBytes": 12,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:004AA",
+        "id": 703,
+        "title": "Tab2D_04A7"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "04B3",
+      "kind": "2D",
+      "inventoryBytes": 8,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:004B6",
+        "id": 704,
+        "title": "Tab2D_04B3"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "04BF",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:004C2",
+        "id": 705,
+        "title": "Tab2D_04BF"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "04CB",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:004CE",
+        "id": 706,
+        "title": "Tab2D_04CB"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "04D7",
+      "kind": "2D",
+      "inventoryBytes": 8,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:004DA",
+        "id": 707,
+        "title": "Tab2D_04D7"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "04E3",
+      "kind": "2D",
+      "inventoryBytes": 12,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:004E6",
+        "id": 708,
+        "title": "Tab2D_04E3"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "04EF",
+      "kind": "2D",
+      "inventoryBytes": 12,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:004F2",
+        "id": 709,
+        "title": "Tab2D_04EF"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "04FB",
+      "kind": "2D",
+      "inventoryBytes": 8,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:004FE",
+        "id": 710,
+        "title": "Tab2D_04FB"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0507",
+      "kind": "2D",
+      "inventoryBytes": 8,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:0050A",
+        "id": 711,
+        "title": "Tab2D_0507"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0513",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00516",
+        "id": 712,
+        "title": "Tab2D_0513"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "051F",
+      "kind": "2D",
+      "inventoryBytes": 12,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00522",
+        "id": 713,
+        "title": "Tab2D_051F"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0533",
+      "kind": "2D",
+      "inventoryBytes": 10,
+      "sourceGroups": [
+        "delta",
+        "curated"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00536",
+        "id": 610,
+        "title": "CrankVacuumFactor"
+      },
+      "baseline": "curated-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0542",
+      "kind": "2D",
+      "inventoryBytes": 8,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00545",
+        "id": 714,
+        "title": "Tab2D_0542"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "054E",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00551",
+        "id": 715,
+        "title": "Tab2D_054E"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "055A",
+      "kind": "2D",
+      "inventoryBytes": 8,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:0055D",
+        "id": 716,
+        "title": "Tab2D_055A"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0564",
+      "kind": "2D",
+      "inventoryBytes": 8,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00567",
+        "id": 717,
+        "title": "Tab2D_0564"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "056E",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00571",
+        "id": 718,
+        "title": "Tab2D_056E"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "057A",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:0057D",
+        "id": 719,
+        "title": "Tab2D_057A"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0582",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00585",
+        "id": 720,
+        "title": "Tab2D_0582"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "058A",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:0058D",
+        "id": 721,
+        "title": "Tab2D_058A"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "059B",
+      "kind": "3D",
+      "inventoryBytes": 33,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:005A3",
+        "id": 722,
+        "title": "Tab3D_059B"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "05BC",
+      "kind": "3D",
+      "inventoryBytes": 93,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:005C8",
+        "id": 723,
+        "title": "Tab3D_05BC"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0619",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:0061C",
+        "id": 724,
+        "title": "Tab2D_0619"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0625",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00628",
+        "id": 725,
+        "title": "Tab2D_0625"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0631",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00634",
+        "id": 726,
+        "title": "Tab2D_0631"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "063D",
+      "kind": "2D",
+      "inventoryBytes": 8,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00640",
+        "id": 727,
+        "title": "Tab2D_063D"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0646",
+      "kind": "2D",
+      "inventoryBytes": 12,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00649",
+        "id": 728,
+        "title": "Tab2D_0646"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0661",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00664",
+        "id": 729,
+        "title": "Tab2D_0661"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0670",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00673",
+        "id": 730,
+        "title": "Tab2D_0670"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "067F",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00682",
+        "id": 731,
+        "title": "Tab2D_067F"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0689",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:0068C",
+        "id": 732,
+        "title": "Tab2D_0689"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0694",
+      "kind": "2D",
+      "inventoryBytes": 14,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00697",
+        "id": 733,
+        "title": "Tab2D_0694"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "06A6",
+      "kind": "2D",
+      "inventoryBytes": 20,
+      "sourceGroups": [
+        "delta",
+        "curated"
+      ],
+      "definition": {
+        "key": "XDFTABLE:006A9",
+        "id": 611,
+        "title": "TipInThrottleIndex"
+      },
+      "baseline": "curated-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "06BA",
+      "kind": "2D",
+      "inventoryBytes": 20,
+      "sourceGroups": [
+        "delta",
+        "curated"
+      ],
+      "definition": {
+        "key": "XDFTABLE:006BD",
+        "id": 612,
+        "title": "TipInRateIndex"
+      },
+      "baseline": "curated-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "06CE",
+      "kind": "2D",
+      "inventoryBytes": 10,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:006D1",
+        "id": 734,
+        "title": "Tab2D_06CE"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "06D8",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:006DB",
+        "id": 735,
+        "title": "Tab2D_06D8"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "06E2",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:006E5",
+        "id": 736,
+        "title": "Tab2D_06E2"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "06F1",
+      "kind": "2D",
+      "inventoryBytes": 8,
+      "sourceGroups": [
+        "delta",
+        "curated"
+      ],
+      "definition": {
+        "key": "XDFTABLE:006F4",
+        "id": 308,
+        "title": "BaroFuel"
+      },
+      "baseline": "canonical",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "06FB",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:006FE",
+        "id": 737,
+        "title": "Tab2D_06FB"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0715",
+      "kind": "3D",
+      "inventoryBytes": 173,
+      "sourceGroups": [
+        "delta",
+        "curated"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00729",
+        "id": 310,
+        "title": "WotFuel"
+      },
+      "baseline": "canonical",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "07C2",
+      "kind": "3D",
+      "inventoryBytes": 309,
+      "sourceGroups": [
+        "delta",
+        "curated"
+      ],
+      "definition": {
+        "key": "XDFTABLE:007D6",
+        "id": 311,
+        "title": "PartThrottleFuel"
+      },
+      "baseline": "canonical",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "08F7",
+      "kind": "3D",
+      "inventoryBytes": 93,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00903",
+        "id": 738,
+        "title": "Tab3D_08F7"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0954",
+      "kind": "3D",
+      "inventoryBytes": 93,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00960",
+        "id": 739,
+        "title": "Tab3D_0954"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "09B1",
+      "kind": "3D",
+      "inventoryBytes": 93,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:009BD",
+        "id": 740,
+        "title": "Tab3D_09B1"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0A0E",
+      "kind": "3D",
+      "inventoryBytes": 173,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00A22",
+        "id": 741,
+        "title": "Tab3D_0A0E"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0ABB",
+      "kind": "3D",
+      "inventoryBytes": 93,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00AC7",
+        "id": 742,
+        "title": "Tab3D_0ABB"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0B18",
+      "kind": "3Dn",
+      "inventoryBytes": 156,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00B1B",
+        "id": 743,
+        "title": "Tab3DN_0B18"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0BB4",
+      "kind": "3D",
+      "inventoryBytes": 93,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00BC0",
+        "id": 744,
+        "title": "Tab3D_0BB4"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0C11",
+      "kind": "3D",
+      "inventoryBytes": 93,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00C1D",
+        "id": 745,
+        "title": "Tab3D_0C11"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0CC2",
+      "kind": "3D",
+      "inventoryBytes": 93,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00CCE",
+        "id": 746,
+        "title": "Tab3D_0CC2"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0D1F",
+      "kind": "3D",
+      "inventoryBytes": 309,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00D33",
+        "id": 747,
+        "title": "Tab3D_0D1F"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0E5D",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00E60",
+        "id": 748,
+        "title": "Tab2D_0E5D"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0E67",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00E6A",
+        "id": 749,
+        "title": "Tab2D_0E67"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0E73",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00E76",
+        "id": 750,
+        "title": "Tab2D_0E73"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0E7F",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00E82",
+        "id": 751,
+        "title": "Tab2D_0E7F"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0E8B",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00E8E",
+        "id": 752,
+        "title": "Tab2D_0E8B"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0E98",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00E9B",
+        "id": 753,
+        "title": "Tab2D_0E98"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0EA4",
+      "kind": "2D",
+      "inventoryBytes": 10,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00EA7",
+        "id": 754,
+        "title": "Tab2D_0EA4"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0EB0",
+      "kind": "2D",
+      "inventoryBytes": 8,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00EB3",
+        "id": 755,
+        "title": "Tab2D_0EB0"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0EBE",
+      "kind": "2D",
+      "inventoryBytes": 8,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00EC1",
+        "id": 756,
+        "title": "Tab2D_0EBE"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0ECA",
+      "kind": "2D",
+      "inventoryBytes": 8,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00ECD",
+        "id": 757,
+        "title": "Tab2D_0ECA"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0ED6",
+      "kind": "2D",
+      "inventoryBytes": 8,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00ED9",
+        "id": 758,
+        "title": "Tab2D_0ED6"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0EE2",
+      "kind": "2D",
+      "inventoryBytes": 10,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00EE5",
+        "id": 759,
+        "title": "Tab2D_0EE2"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0EEE",
+      "kind": "3D",
+      "inventoryBytes": 33,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00EF6",
+        "id": 760,
+        "title": "Tab3D_0EEE"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0F0F",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00F12",
+        "id": 761,
+        "title": "Tab2D_0F0F"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0F19",
+      "kind": "2D",
+      "inventoryBytes": 8,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00F1C",
+        "id": 762,
+        "title": "Tab2D_0F19"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0F23",
+      "kind": "2D",
+      "inventoryBytes": 12,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00F26",
+        "id": 763,
+        "title": "Tab2D_0F23"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0F31",
+      "kind": "2D",
+      "inventoryBytes": 8,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00F34",
+        "id": 764,
+        "title": "Tab2D_0F31"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0F39",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00F3C",
+        "id": 765,
+        "title": "Tab2D_0F39"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0F4E",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00F51",
+        "id": 766,
+        "title": "Tab2D_0F4E"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0F64",
+      "kind": "2D",
+      "inventoryBytes": 8,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00F67",
+        "id": 767,
+        "title": "Tab2D_0F64"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0F73",
+      "kind": "2D",
+      "inventoryBytes": 8,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00F76",
+        "id": 768,
+        "title": "Tab2D_0F73"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0F7B",
+      "kind": "2D",
+      "inventoryBytes": 8,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00F7E",
+        "id": 769,
+        "title": "Tab2D_0F7B"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0F87",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00F8A",
+        "id": 770,
+        "title": "Tab2D_0F87"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0F93",
+      "kind": "2D",
+      "inventoryBytes": 8,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00F96",
+        "id": 771,
+        "title": "Tab2D_0F93"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0F9F",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00FA2",
+        "id": 772,
+        "title": "Tab2D_0F9F"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0FA9",
+      "kind": "2D",
+      "inventoryBytes": 8,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00FAC",
+        "id": 773,
+        "title": "Tab2D_0FA9"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0FBB",
+      "kind": "2D",
+      "inventoryBytes": 8,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00FBE",
+        "id": 774,
+        "title": "Tab2D_0FBB"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0FCD",
+      "kind": "2D",
+      "inventoryBytes": 20,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00FD0",
+        "id": 775,
+        "title": "Tab2D_0FCD"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0FE1",
+      "kind": "2D",
+      "inventoryBytes": 20,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00FE4",
+        "id": 776,
+        "title": "Tab2D_0FE1"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "0FF5",
+      "kind": "3Dn",
+      "inventoryBytes": 156,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:00FF8",
+        "id": 777,
+        "title": "Tab3DN_0FF5"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1091",
+      "kind": "3D",
+      "inventoryBytes": 93,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:0109D",
+        "id": 778,
+        "title": "Tab3D_1091"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "10EE",
+      "kind": "2D",
+      "inventoryBytes": 10,
+      "sourceGroups": [
+        "delta",
+        "curated"
+      ],
+      "definition": {
+        "key": "XDFTABLE:010F1",
+        "id": 613,
+        "title": "ReturnlessFuelScale"
+      },
+      "baseline": "curated-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1104",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01107",
+        "id": 779,
+        "title": "Tab2D_1104"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1110",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01113",
+        "id": 780,
+        "title": "Tab2D_1110"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "111C",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:0111F",
+        "id": 781,
+        "title": "Tab2D_111C"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1128",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:0112B",
+        "id": 782,
+        "title": "Tab2D_1128"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1134",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01137",
+        "id": 783,
+        "title": "Tab2D_1134"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "113E",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01141",
+        "id": 784,
+        "title": "Tab2D_113E"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1148",
+      "kind": "word-step",
+      "inventoryBytes": 13,
+      "sourceGroups": [
+        "wordstep"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01149",
+        "id": 785,
+        "title": "WordStep_1148"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1166",
+      "kind": "word-step",
+      "inventoryBytes": 13,
+      "sourceGroups": [
+        "wordstep"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01167",
+        "id": 786,
+        "title": "WordStep_1166"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1176",
+      "kind": "word-step",
+      "inventoryBytes": 16,
+      "sourceGroups": [
+        "wordstep"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01177",
+        "id": 787,
+        "title": "WordStep_1176"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1186",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01189",
+        "id": 788,
+        "title": "Tab2D_1186"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "119A",
+      "kind": "word-step",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "wordstep"
+      ],
+      "definition": {
+        "key": "XDFTABLE:0119B",
+        "id": 789,
+        "title": "WordStep_119A"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "11C2",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:011C5",
+        "id": 790,
+        "title": "Tab2D_11C2"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "11D6",
+      "kind": "2D",
+      "inventoryBytes": 14,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:011D9",
+        "id": 791,
+        "title": "Tab2D_11D6"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1204",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "discovery19"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01207",
+        "id": 792,
+        "title": "Tab2D_1204"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "120C",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "discovery19"
+      ],
+      "definition": {
+        "key": "XDFTABLE:0120F",
+        "id": 793,
+        "title": "Tab2D_120C"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1214",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "discovery19"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01217",
+        "id": 794,
+        "title": "Tab2D_1214"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "121C",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "discovery19"
+      ],
+      "definition": {
+        "key": "XDFTABLE:0121F",
+        "id": 795,
+        "title": "Tab2D_121C"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1224",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "discovery19"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01227",
+        "id": 796,
+        "title": "Tab2D_1224"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "122C",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "discovery19"
+      ],
+      "definition": {
+        "key": "XDFTABLE:0122F",
+        "id": 797,
+        "title": "Tab2D_122C"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1270",
+      "kind": "2D",
+      "inventoryBytes": 16,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01273",
+        "id": 798,
+        "title": "Tab2D_1270"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1286",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "discovery19"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01289",
+        "id": 799,
+        "title": "Tab2D_1286"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "128E",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "discovery19"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01291",
+        "id": 800,
+        "title": "Tab2D_128E"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "12C8",
+      "kind": "2D",
+      "inventoryBytes": 14,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:012CB",
+        "id": 801,
+        "title": "Tab2D_12C8"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "133E",
+      "kind": "2D",
+      "inventoryBytes": 18,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01341",
+        "id": 802,
+        "title": "Tab2D_133E"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1350",
+      "kind": "2D",
+      "inventoryBytes": 18,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01353",
+        "id": 803,
+        "title": "Tab2D_1350"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1366",
+      "kind": "2D",
+      "inventoryBytes": 18,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01369",
+        "id": 804,
+        "title": "Tab2D_1366"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1378",
+      "kind": "2D",
+      "inventoryBytes": 12,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:0137B",
+        "id": 805,
+        "title": "Tab2D_1378"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "13A1",
+      "kind": "2D",
+      "inventoryBytes": 12,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:013A4",
+        "id": 806,
+        "title": "Tab2D_13A1"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "13DF",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:013E2",
+        "id": 807,
+        "title": "Tab2D_13DF"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "13EB",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:013EE",
+        "id": 808,
+        "title": "Tab2D_13EB"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "13F7",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:013FA",
+        "id": 809,
+        "title": "Tab2D_13F7"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1403",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01406",
+        "id": 810,
+        "title": "Tab2D_1403"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "140F",
+      "kind": "3Dn",
+      "inventoryBytes": 84,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01412",
+        "id": 811,
+        "title": "Tab3DN_140F"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1466",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01469",
+        "id": 812,
+        "title": "Tab2D_1466"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1489",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:0148C",
+        "id": 813,
+        "title": "Tab2D_1489"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1497",
+      "kind": "3D",
+      "inventoryBytes": 173,
+      "sourceGroups": [
+        "delta",
+        "curated"
+      ],
+      "definition": {
+        "key": "XDFTABLE:014AB",
+        "id": 377,
+        "title": "WotSpark"
+      },
+      "baseline": "canonical",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1544",
+      "kind": "3D",
+      "inventoryBytes": 309,
+      "sourceGroups": [
+        "delta",
+        "curated"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01558",
+        "id": 378,
+        "title": "PartThrottleSpark"
+      },
+      "baseline": "canonical",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1679",
+      "kind": "3D",
+      "inventoryBytes": 93,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01685",
+        "id": 814,
+        "title": "Tab3D_1679"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "16D6",
+      "kind": "3D",
+      "inventoryBytes": 309,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:016EA",
+        "id": 815,
+        "title": "Tab3D_16D6"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "180B",
+      "kind": "3D",
+      "inventoryBytes": 309,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:0181F",
+        "id": 816,
+        "title": "Tab3D_180B"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1940",
+      "kind": "3D",
+      "inventoryBytes": 93,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:0194C",
+        "id": 817,
+        "title": "Tab3D_1940"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "19A1",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta",
+        "curated"
+      ],
+      "definition": {
+        "key": "XDFTABLE:019A4",
+        "id": 614,
+        "title": "AfterStartSparkMin"
+      },
+      "baseline": "curated-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "19B8",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:019BB",
+        "id": 818,
+        "title": "Tab2D_19B8"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "19C0",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:019C3",
+        "id": 819,
+        "title": "Tab2D_19C0"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "19D5",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:019D8",
+        "id": 820,
+        "title": "Tab2D_19D5"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "19DD",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:019E0",
+        "id": 821,
+        "title": "Tab2D_19DD"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "19E5",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta",
+        "curated"
+      ],
+      "definition": {
+        "key": "XDFTABLE:019E8",
+        "id": 615,
+        "title": "DecelSpark"
+      },
+      "baseline": "curated-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "19F3",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:019F6",
+        "id": 822,
+        "title": "Tab2D_19F3"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "19FB",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:019FE",
+        "id": 823,
+        "title": "Tab2D_19FB"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1A09",
+      "kind": "2D",
+      "inventoryBytes": 14,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01A0C",
+        "id": 824,
+        "title": "Tab2D_1A09"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1A1F",
+      "kind": "2D",
+      "inventoryBytes": 8,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01A22",
+        "id": 825,
+        "title": "Tab2D_1A1F"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1A2B",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01A2E",
+        "id": 826,
+        "title": "Tab2D_1A2B"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1A33",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta",
+        "curated"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01A36",
+        "id": 616,
+        "title": "BaroSparkRpmWeight"
+      },
+      "baseline": "curated-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1A42",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01A45",
+        "id": 827,
+        "title": "Tab2D_1A42"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1A50",
+      "kind": "2D",
+      "inventoryBytes": 8,
+      "sourceGroups": [
+        "discovery19"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01A53",
+        "id": 828,
+        "title": "Tab2D_1A50"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1A5E",
+      "kind": "2D",
+      "inventoryBytes": 8,
+      "sourceGroups": [
+        "discovery19"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01A61",
+        "id": 829,
+        "title": "Tab2D_1A5E"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1A6C",
+      "kind": "2D",
+      "inventoryBytes": 8,
+      "sourceGroups": [
+        "discovery19"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01A6F",
+        "id": 830,
+        "title": "Tab2D_1A6C"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1A7A",
+      "kind": "2D",
+      "inventoryBytes": 8,
+      "sourceGroups": [
+        "discovery19"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01A7D",
+        "id": 831,
+        "title": "Tab2D_1A7A"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1A88",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta",
+        "curated"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01A8B",
+        "id": 617,
+        "title": "SparkLowSpeedCoolantDefault"
+      },
+      "baseline": "curated-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1A92",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta",
+        "curated"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01A95",
+        "id": 618,
+        "title": "SparkLowSpeedCoolantDrive"
+      },
+      "baseline": "curated-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1A9C",
+      "kind": "3D",
+      "inventoryBytes": 57,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01AA8",
+        "id": 832,
+        "title": "Tab3D_1A9C"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1ADB",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01ADE",
+        "id": 833,
+        "title": "Tab2D_1ADB"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1AE5",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta",
+        "curated"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01AE8",
+        "id": 619,
+        "title": "AirTempSparkMap"
+      },
+      "baseline": "curated-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1AF1",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01AF4",
+        "id": 834,
+        "title": "Tab2D_1AF1"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1AFB",
+      "kind": "3D",
+      "inventoryBytes": 33,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01B03",
+        "id": 835,
+        "title": "Tab3D_1AFB"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1B1C",
+      "kind": "3D",
+      "inventoryBytes": 33,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01B24",
+        "id": 836,
+        "title": "Tab3D_1B1C"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1B3D",
+      "kind": "3D",
+      "inventoryBytes": 33,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01B45",
+        "id": 837,
+        "title": "Tab3D_1B3D"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1B5E",
+      "kind": "3D",
+      "inventoryBytes": 57,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01B6A",
+        "id": 838,
+        "title": "Tab3D_1B5E"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1B97",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01B9A",
+        "id": 839,
+        "title": "Tab2D_1B97"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1BA3",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01BA6",
+        "id": 840,
+        "title": "Tab2D_1BA3"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1BAB",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01BAE",
+        "id": 841,
+        "title": "Tab2D_1BAB"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1BC3",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01BC6",
+        "id": 842,
+        "title": "Tab2D_1BC3"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1BCF",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01BD2",
+        "id": 843,
+        "title": "Tab2D_1BCF"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1BDB",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01BDE",
+        "id": 844,
+        "title": "Tab2D_1BDB"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1BE9",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01BEC",
+        "id": 845,
+        "title": "Tab2D_1BE9"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1BF7",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01BFA",
+        "id": 846,
+        "title": "Tab2D_1BF7"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1C11",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01C14",
+        "id": 847,
+        "title": "Tab2D_1C11"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1C19",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01C1C",
+        "id": 848,
+        "title": "Tab2D_1C19"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1C21",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01C24",
+        "id": 849,
+        "title": "Tab2D_1C21"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1C29",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01C2C",
+        "id": 850,
+        "title": "Tab2D_1C29"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1C31",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01C34",
+        "id": 851,
+        "title": "Tab2D_1C31"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1C39",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01C3C",
+        "id": 852,
+        "title": "Tab2D_1C39"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1C41",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta",
+        "curated"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01C44",
+        "id": 620,
+        "title": "AcSparkRateUp"
+      },
+      "baseline": "curated-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1C49",
+      "kind": "2D",
+      "inventoryBytes": 8,
+      "sourceGroups": [
+        "delta",
+        "curated"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01C4C",
+        "id": 621,
+        "title": "AcSparkRateDown"
+      },
+      "baseline": "curated-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1C51",
+      "kind": "2D",
+      "inventoryBytes": 8,
+      "sourceGroups": [
+        "delta",
+        "curated"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01C54",
+        "id": 622,
+        "title": "AcSparkRateDownAcOn"
+      },
+      "baseline": "curated-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1C59",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta",
+        "curated"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01C5C",
+        "id": 623,
+        "title": "AcSparkMapLimit"
+      },
+      "baseline": "curated-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1C63",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01C66",
+        "id": 853,
+        "title": "Tab2D_1C63"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1C7F",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01C82",
+        "id": 854,
+        "title": "Tab2D_1C7F"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1C8B",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01C8E",
+        "id": 855,
+        "title": "Tab2D_1C8B"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1C97",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01C9A",
+        "id": 856,
+        "title": "Tab2D_1C97"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1CA3",
+      "kind": "2D",
+      "inventoryBytes": 12,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01CA6",
+        "id": 857,
+        "title": "Tab2D_1CA3"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1CB3",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01CB6",
+        "id": 858,
+        "title": "Tab2D_1CB3"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1CBC",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01CBF",
+        "id": 859,
+        "title": "Tab2D_1CBC"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1CDC",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01CDF",
+        "id": 860,
+        "title": "Tab2D_1CDC"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1D03",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01D06",
+        "id": 861,
+        "title": "Tab2D_1D03"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1D0F",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01D12",
+        "id": 862,
+        "title": "Tab2D_1D0F"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1D19",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01D1C",
+        "id": 863,
+        "title": "Tab2D_1D19"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1D31",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01D34",
+        "id": 864,
+        "title": "Tab2D_1D31"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1D3B",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01D3E",
+        "id": 865,
+        "title": "Tab2D_1D3B"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1D64",
+      "kind": "2D",
+      "inventoryBytes": 8,
+      "sourceGroups": [
+        "delta",
+        "curated"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01D67",
+        "id": 624,
+        "title": "IdleRateStepPositiveDrive"
+      },
+      "baseline": "curated-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1D70",
+      "kind": "2D",
+      "inventoryBytes": 12,
+      "sourceGroups": [
+        "delta",
+        "curated"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01D73",
+        "id": 625,
+        "title": "IdleRateStepNegativeDrive"
+      },
+      "baseline": "curated-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1D7C",
+      "kind": "2D",
+      "inventoryBytes": 10,
+      "sourceGroups": [
+        "delta",
+        "curated"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01D7F",
+        "id": 626,
+        "title": "IdleRateStepPositiveDefault"
+      },
+      "baseline": "curated-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1D88",
+      "kind": "2D",
+      "inventoryBytes": 10,
+      "sourceGroups": [
+        "delta",
+        "curated"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01D8B",
+        "id": 627,
+        "title": "IdleRateStepNegativeDefault"
+      },
+      "baseline": "curated-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1D96",
+      "kind": "2D",
+      "inventoryBytes": 8,
+      "sourceGroups": [
+        "delta",
+        "curated"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01D99",
+        "id": 628,
+        "title": "IdleStepClose"
+      },
+      "baseline": "curated-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1D9E",
+      "kind": "2D",
+      "inventoryBytes": 8,
+      "sourceGroups": [
+        "delta",
+        "curated"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01DA1",
+        "id": 629,
+        "title": "IdleStepOpen"
+      },
+      "baseline": "curated-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1DA8",
+      "kind": "2D",
+      "inventoryBytes": 16,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01DAB",
+        "id": 866,
+        "title": "Tab2D_1DA8"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1DC0",
+      "kind": "2D",
+      "inventoryBytes": 10,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01DC3",
+        "id": 867,
+        "title": "Tab2D_1DC0"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1DE8",
+      "kind": "2D",
+      "inventoryBytes": 8,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01DEB",
+        "id": 868,
+        "title": "Tab2D_1DE8"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1DF4",
+      "kind": "2D",
+      "inventoryBytes": 10,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01DF7",
+        "id": 869,
+        "title": "Tab2D_1DF4"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1E00",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01E03",
+        "id": 870,
+        "title": "Tab2D_1E00"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1E08",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01E0B",
+        "id": 871,
+        "title": "Tab2D_1E08"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1E18",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01E1B",
+        "id": 872,
+        "title": "Tab2D_1E18"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1E20",
+      "kind": "2D",
+      "inventoryBytes": 18,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01E23",
+        "id": 873,
+        "title": "Tab2D_1E20"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1E32",
+      "kind": "2D",
+      "inventoryBytes": 8,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01E35",
+        "id": 874,
+        "title": "Tab2D_1E32"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1E44",
+      "kind": "2D",
+      "inventoryBytes": 10,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01E47",
+        "id": 875,
+        "title": "Tab2D_1E44"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1E56",
+      "kind": "2D",
+      "inventoryBytes": 8,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01E59",
+        "id": 876,
+        "title": "Tab2D_1E56"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1E68",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01E6B",
+        "id": 877,
+        "title": "Tab2D_1E68"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1E72",
+      "kind": "2D",
+      "inventoryBytes": 10,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01E75",
+        "id": 878,
+        "title": "Tab2D_1E72"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1E7C",
+      "kind": "2D",
+      "inventoryBytes": 8,
+      "sourceGroups": [
+        "delta",
+        "curated"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01E7F",
+        "id": 630,
+        "title": "IdleStepOpenScale"
+      },
+      "baseline": "curated-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1E86",
+      "kind": "2D",
+      "inventoryBytes": 10,
+      "sourceGroups": [
+        "delta",
+        "curated"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01E89",
+        "id": 631,
+        "title": "IdleStepOpenFactor"
+      },
+      "baseline": "curated-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1E90",
+      "kind": "2D",
+      "inventoryBytes": 8,
+      "sourceGroups": [
+        "delta",
+        "curated"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01E93",
+        "id": 632,
+        "title": "IdleStepCloseScale"
+      },
+      "baseline": "curated-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1E9A",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01E9D",
+        "id": 879,
+        "title": "Tab2D_1E9A"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1EA4",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01EA7",
+        "id": 880,
+        "title": "Tab2D_1EA4"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1EAC",
+      "kind": "3D",
+      "inventoryBytes": 33,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01EB4",
+        "id": 881,
+        "title": "Tab3D_1EAC"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1ECD",
+      "kind": "3D",
+      "inventoryBytes": 33,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01ED5",
+        "id": 882,
+        "title": "Tab3D_1ECD"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1EFE",
+      "kind": "2D",
+      "inventoryBytes": 8,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01F01",
+        "id": 883,
+        "title": "Tab2D_1EFE"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1F18",
+      "kind": "2D",
+      "inventoryBytes": 8,
+      "sourceGroups": [
+        "delta",
+        "discovery19"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01F1B",
+        "id": 884,
+        "title": "Tab2D_1F18"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1F22",
+      "kind": "2D",
+      "inventoryBytes": 8,
+      "sourceGroups": [
+        "delta",
+        "discovery19"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01F25",
+        "id": 885,
+        "title": "Tab2D_1F22"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1F2C",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "discovery19"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01F2F",
+        "id": 886,
+        "title": "Tab2D_1F2C"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1F36",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "discovery19"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01F39",
+        "id": 887,
+        "title": "Tab2D_1F36"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1F44",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01F47",
+        "id": 888,
+        "title": "Tab2D_1F44"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1F4E",
+      "kind": "2D",
+      "inventoryBytes": 8,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01F51",
+        "id": 889,
+        "title": "Tab2D_1F4E"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1F58",
+      "kind": "2D",
+      "inventoryBytes": 10,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01F5B",
+        "id": 890,
+        "title": "Tab2D_1F58"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1F62",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01F65",
+        "id": 891,
+        "title": "Tab2D_1F62"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1F6C",
+      "kind": "2D",
+      "inventoryBytes": 10,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01F6F",
+        "id": 892,
+        "title": "Tab2D_1F6C"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1F76",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01F79",
+        "id": 893,
+        "title": "Tab2D_1F76"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1F7E",
+      "kind": "2D",
+      "inventoryBytes": 10,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01F81",
+        "id": 894,
+        "title": "Tab2D_1F7E"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1F88",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01F8B",
+        "id": 895,
+        "title": "Tab2D_1F88"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1F92",
+      "kind": "2D",
+      "inventoryBytes": 8,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01F95",
+        "id": 896,
+        "title": "Tab2D_1F92"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1F9C",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01F9F",
+        "id": 897,
+        "title": "Tab2D_1F9C"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1FA5",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01FA8",
+        "id": 898,
+        "title": "Tab2D_1FA5"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1FAD",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta",
+        "curated"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01FB0",
+        "id": 633,
+        "title": "IacAcKickMapLatched"
+      },
+      "baseline": "curated-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1FBB",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01FBE",
+        "id": 899,
+        "title": "Tab2D_1FBB"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1FC7",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01FCA",
+        "id": 900,
+        "title": "Tab2D_1FC7"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1FCF",
+      "kind": "2D",
+      "inventoryBytes": 14,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01FD2",
+        "id": 901,
+        "title": "Tab2D_1FCF"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1FDD",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01FE0",
+        "id": 902,
+        "title": "Tab2D_1FDD"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "1FE7",
+      "kind": "3D",
+      "inventoryBytes": 93,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:01FF3",
+        "id": 903,
+        "title": "Tab3D_1FE7"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "2044",
+      "kind": "3D",
+      "inventoryBytes": 33,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:0204C",
+        "id": 904,
+        "title": "Tab3D_2044"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "2069",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:0206C",
+        "id": 905,
+        "title": "Tab2D_2069"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "2075",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:02078",
+        "id": 906,
+        "title": "Tab2D_2075"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "2081",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:02084",
+        "id": 907,
+        "title": "Tab2D_2081"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "208B",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:0208E",
+        "id": 908,
+        "title": "Tab2D_208B"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "2095",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:02098",
+        "id": 909,
+        "title": "Tab2D_2095"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "209F",
+      "kind": "3D",
+      "inventoryBytes": 33,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:020A7",
+        "id": 910,
+        "title": "Tab3D_209F"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "20C7",
+      "kind": "2D",
+      "inventoryBytes": 10,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:020CA",
+        "id": 911,
+        "title": "Tab2D_20C7"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "20D1",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:020D4",
+        "id": 912,
+        "title": "Tab2D_20D1"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "20DB",
+      "kind": "2D",
+      "inventoryBytes": 16,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:020DE",
+        "id": 913,
+        "title": "Tab2D_20DB"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "20EB",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:020EE",
+        "id": 914,
+        "title": "Tab2D_20EB"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "20F5",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:020F8",
+        "id": 915,
+        "title": "Tab2D_20F5"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "20FF",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:02102",
+        "id": 916,
+        "title": "Tab2D_20FF"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "2109",
+      "kind": "3D",
+      "inventoryBytes": 33,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:02111",
+        "id": 917,
+        "title": "Tab3D_2109"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "212A",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta",
+        "curated"
+      ],
+      "definition": {
+        "key": "XDFTABLE:0212D",
+        "id": 634,
+        "title": "IacMapHighStepClosed"
+      },
+      "baseline": "curated-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "2134",
+      "kind": "2D",
+      "inventoryBytes": 10,
+      "sourceGroups": [
+        "delta",
+        "curated"
+      ],
+      "definition": {
+        "key": "XDFTABLE:02137",
+        "id": 635,
+        "title": "IacMapHighStep"
+      },
+      "baseline": "curated-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "213E",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:02141",
+        "id": 918,
+        "title": "Tab2D_213E"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "2148",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:0214B",
+        "id": 919,
+        "title": "Tab2D_2148"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "2152",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:02155",
+        "id": 920,
+        "title": "Tab2D_2152"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "2174",
+      "kind": "2D",
+      "inventoryBytes": 12,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:02177",
+        "id": 921,
+        "title": "Tab2D_2174"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "2180",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:02183",
+        "id": 922,
+        "title": "Tab2D_2180"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "218C",
+      "kind": "3D",
+      "inventoryBytes": 33,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:02194",
+        "id": 923,
+        "title": "Tab3D_218C"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "21AD",
+      "kind": "2D",
+      "inventoryBytes": 8,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:021B0",
+        "id": 924,
+        "title": "Tab2D_21AD"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "21B5",
+      "kind": "3D",
+      "inventoryBytes": 33,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:021BD",
+        "id": 925,
+        "title": "Tab3D_21B5"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "21D6",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:021D9",
+        "id": 926,
+        "title": "Tab2D_21D6"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "21E0",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:021E3",
+        "id": 927,
+        "title": "Tab2D_21E0"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "21E8",
+      "kind": "2D",
+      "inventoryBytes": 8,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:021EB",
+        "id": 928,
+        "title": "Tab2D_21E8"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "21F2",
+      "kind": "2D",
+      "inventoryBytes": 8,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:021F5",
+        "id": 929,
+        "title": "Tab2D_21F2"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "21FC",
+      "kind": "2D",
+      "inventoryBytes": 8,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:021FF",
+        "id": 930,
+        "title": "Tab2D_21FC"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "2206",
+      "kind": "2D",
+      "inventoryBytes": 8,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:02209",
+        "id": 931,
+        "title": "Tab2D_2206"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "2210",
+      "kind": "2D",
+      "inventoryBytes": 12,
+      "sourceGroups": [
+        "discovery19"
+      ],
+      "definition": {
+        "key": "XDFTABLE:02213",
+        "id": 932,
+        "title": "Tab2D_2210"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "221C",
+      "kind": "2D",
+      "inventoryBytes": 12,
+      "sourceGroups": [
+        "discovery19"
+      ],
+      "definition": {
+        "key": "XDFTABLE:0221F",
+        "id": 933,
+        "title": "Tab2D_221C"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "2228",
+      "kind": "2D",
+      "inventoryBytes": 10,
+      "sourceGroups": [
+        "delta",
+        "discovery19"
+      ],
+      "definition": {
+        "key": "XDFTABLE:0222B",
+        "id": 934,
+        "title": "Tab2D_2228"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "2234",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "discovery19"
+      ],
+      "definition": {
+        "key": "XDFTABLE:02237",
+        "id": 935,
+        "title": "Tab2D_2234"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "223C",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "discovery19"
+      ],
+      "definition": {
+        "key": "XDFTABLE:0223F",
+        "id": 936,
+        "title": "Tab2D_223C"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "2244",
+      "kind": "2D",
+      "inventoryBytes": 8,
+      "sourceGroups": [
+        "delta",
+        "curated",
+        "discovery19"
+      ],
+      "definition": {
+        "key": "XDFTABLE:02247",
+        "id": 636,
+        "title": "SpeedCtlErrorGainResume"
+      },
+      "baseline": "curated-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "224E",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "discovery19"
+      ],
+      "definition": {
+        "key": "XDFTABLE:02251",
+        "id": 937,
+        "title": "Tab2D_224E"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "2256",
+      "kind": "2D",
+      "inventoryBytes": 8,
+      "sourceGroups": [
+        "discovery19"
+      ],
+      "definition": {
+        "key": "XDFTABLE:02259",
+        "id": 938,
+        "title": "Tab2D_2256"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "225E",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "discovery19"
+      ],
+      "definition": {
+        "key": "XDFTABLE:02261",
+        "id": 939,
+        "title": "Tab2D_225E"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "2266",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "discovery19"
+      ],
+      "definition": {
+        "key": "XDFTABLE:02269",
+        "id": 940,
+        "title": "Tab2D_2266"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "2272",
+      "kind": "2D",
+      "inventoryBytes": 10,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:02275",
+        "id": 941,
+        "title": "Tab2D_2272"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "227E",
+      "kind": "2D",
+      "inventoryBytes": 12,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:02281",
+        "id": 942,
+        "title": "Tab2D_227E"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "228C",
+      "kind": "2D",
+      "inventoryBytes": 12,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:0228F",
+        "id": 943,
+        "title": "Tab2D_228C"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "229E",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:022A1",
+        "id": 944,
+        "title": "Tab2D_229E"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "22A6",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:022A9",
+        "id": 945,
+        "title": "Tab2D_22A6"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "22AE",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:022B1",
+        "id": 946,
+        "title": "Tab2D_22AE"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "22B6",
+      "kind": "2D",
+      "inventoryBytes": 10,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:022B9",
+        "id": 947,
+        "title": "Tab2D_22B6"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "22F3",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:022F6",
+        "id": 948,
+        "title": "Tab2D_22F3"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "2494",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:02497",
+        "id": 949,
+        "title": "Tab2D_2494"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "249E",
+      "kind": "2D",
+      "inventoryBytes": 10,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:024A1",
+        "id": 950,
+        "title": "Tab2D_249E"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "24A8",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:024AB",
+        "id": 951,
+        "title": "Tab2D_24A8"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "24AE",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:024B1",
+        "id": 952,
+        "title": "Tab2D_24AE"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "24B4",
+      "kind": "3D",
+      "inventoryBytes": 93,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:024C0",
+        "id": 953,
+        "title": "Tab3D_24B4"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "2597",
+      "kind": "2D",
+      "inventoryBytes": 14,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:0259A",
+        "id": 954,
+        "title": "Tab2D_2597"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "25AD",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:025B0",
+        "id": 955,
+        "title": "Tab2D_25AD"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "25BD",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:025C0",
+        "id": 956,
+        "title": "Tab2D_25BD"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "25C9",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:025CC",
+        "id": 957,
+        "title": "Tab2D_25C9"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "265B",
+      "kind": "2D",
+      "inventoryBytes": 12,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:0265E",
+        "id": 958,
+        "title": "Tab2D_265B"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "266D",
+      "kind": "word-step",
+      "inventoryBytes": 13,
+      "sourceGroups": [
+        "wordstep"
+      ],
+      "definition": {
+        "key": "XDFTABLE:0266E",
+        "id": 959,
+        "title": "WordStep_266D"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "267D",
+      "kind": "2D",
+      "inventoryBytes": 14,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:02680",
+        "id": 960,
+        "title": "Tab2D_267D"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "2694",
+      "kind": "2D",
+      "inventoryBytes": 10,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:02697",
+        "id": 961,
+        "title": "Tab2D_2694"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "269E",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:026A1",
+        "id": 962,
+        "title": "Tab2D_269E"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "26BA",
+      "kind": "2D",
+      "inventoryBytes": 12,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:026BD",
+        "id": 963,
+        "title": "Tab2D_26BA"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "26CA",
+      "kind": "2D",
+      "inventoryBytes": 10,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:026CD",
+        "id": 964,
+        "title": "Tab2D_26CA"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "26DA",
+      "kind": "2D",
+      "inventoryBytes": 12,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:026DD",
+        "id": 965,
+        "title": "Tab2D_26DA"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "26EA",
+      "kind": "2D",
+      "inventoryBytes": 14,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:026ED",
+        "id": 966,
+        "title": "Tab2D_26EA"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "26FA",
+      "kind": "3D",
+      "inventoryBytes": 93,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:02706",
+        "id": 967,
+        "title": "Tab3D_26FA"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "2757",
+      "kind": "3D",
+      "inventoryBytes": 93,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:02763",
+        "id": 968,
+        "title": "Tab3D_2757"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "27B4",
+      "kind": "3D",
+      "inventoryBytes": 33,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:027BC",
+        "id": 969,
+        "title": "Tab3D_27B4"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "27D5",
+      "kind": "3D",
+      "inventoryBytes": 93,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:027E1",
+        "id": 970,
+        "title": "Tab3D_27D5"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "2832",
+      "kind": "3D",
+      "inventoryBytes": 93,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:0283E",
+        "id": 971,
+        "title": "Tab3D_2832"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "288F",
+      "kind": "3D",
+      "inventoryBytes": 93,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:0289B",
+        "id": 972,
+        "title": "Tab3D_288F"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "28EC",
+      "kind": "3D",
+      "inventoryBytes": 93,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:028F8",
+        "id": 973,
+        "title": "Tab3D_28EC"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "296F",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:02972",
+        "id": 974,
+        "title": "Tab2D_296F"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "3D41",
+      "kind": "2D",
+      "inventoryBytes": 10,
+      "sourceGroups": [
+        "delta",
+        "curated"
+      ],
+      "definition": {
+        "key": "XDFTABLE:03D44",
+        "id": 637,
+        "title": "FuelSenderVoltageCorrectionFilteredPath"
+      },
+      "baseline": "curated-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "3D4D",
+      "kind": "2D",
+      "inventoryBytes": 10,
+      "sourceGroups": [
+        "delta",
+        "curated"
+      ],
+      "definition": {
+        "key": "XDFTABLE:03D50",
+        "id": 638,
+        "title": "FuelSenderVoltageCorrectionPrimaryPath"
+      },
+      "baseline": "curated-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "3D59",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:03D5C",
+        "id": 976,
+        "title": "Tab2D_3D59"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "3D65",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:03D68",
+        "id": 977,
+        "title": "Tab2D_3D65"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "3D8E",
+      "kind": "2D",
+      "inventoryBytes": 10,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:03D91",
+        "id": 978,
+        "title": "Tab2D_3D8E"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "3DAD",
+      "kind": "2D",
+      "inventoryBytes": 4,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:03DB0",
+        "id": 979,
+        "title": "Tab2D_3DAD"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "3DCD",
+      "kind": "2D",
+      "inventoryBytes": 12,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:03DD0",
+        "id": 980,
+        "title": "Tab2D_3DCD"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "4024",
+      "kind": "2D",
+      "inventoryBytes": 16,
+      "sourceGroups": [
+        "delta",
+        "curated"
+      ],
+      "definition": {
+        "key": "XDFTABLE:04027",
+        "id": 639,
+        "title": "ThermistorCold"
+      },
+      "baseline": "curated-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "4034",
+      "kind": "2D",
+      "inventoryBytes": 10,
+      "sourceGroups": [
+        "delta",
+        "curated"
+      ],
+      "definition": {
+        "key": "XDFTABLE:04037",
+        "id": 640,
+        "title": "ThermistorHot"
+      },
+      "baseline": "curated-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "403E",
+      "kind": "2D",
+      "inventoryBytes": 22,
+      "sourceGroups": [
+        "curated",
+        "discovery19"
+      ],
+      "definition": {
+        "key": "XDFTABLE:04041",
+        "id": 641,
+        "title": "BatteryTempDefaultCurve"
+      },
+      "baseline": "curated-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "4054",
+      "kind": "2D",
+      "inventoryBytes": 16,
+      "sourceGroups": [
+        "delta",
+        "curated",
+        "discovery19"
+      ],
+      "definition": {
+        "key": "XDFTABLE:04057",
+        "id": 642,
+        "title": "BatteryTempAlternateCurve"
+      },
+      "baseline": "curated-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "4064",
+      "kind": "2D",
+      "inventoryBytes": 12,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:04067",
+        "id": 981,
+        "title": "Tab2D_4064"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "4070",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:04073",
+        "id": 982,
+        "title": "Tab2D_4070"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "407C",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:0407F",
+        "id": 983,
+        "title": "Tab2D_407C"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "4088",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:0408B",
+        "id": 984,
+        "title": "Tab2D_4088"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "4094",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:04097",
+        "id": 985,
+        "title": "Tab2D_4094"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "409C",
+      "kind": "2D",
+      "inventoryBytes": 20,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:0409F",
+        "id": 986,
+        "title": "Tab2D_409C"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "40B0",
+      "kind": "2D",
+      "inventoryBytes": 20,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:040B3",
+        "id": 987,
+        "title": "Tab2D_40B0"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "40C4",
+      "kind": "3Dn",
+      "inventoryBytes": 84,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:040C7",
+        "id": 988,
+        "title": "Tab3DN_40C4"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "4118",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:0411B",
+        "id": 989,
+        "title": "Tab2D_4118"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "412A",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:0412D",
+        "id": 990,
+        "title": "Tab2D_412A"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "4136",
+      "kind": "2D",
+      "inventoryBytes": 12,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:04139",
+        "id": 991,
+        "title": "Tab2D_4136"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "4142",
+      "kind": "2D",
+      "inventoryBytes": 12,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:04145",
+        "id": 992,
+        "title": "Tab2D_4142"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "42B6",
+      "kind": "2D",
+      "inventoryBytes": 10,
+      "sourceGroups": [
+        "delta",
+        "curated"
+      ],
+      "definition": {
+        "key": "XDFTABLE:042B9",
+        "id": 643,
+        "title": "PurgeFuelRpm"
+      },
+      "baseline": "curated-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "42C0",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta",
+        "curated"
+      ],
+      "definition": {
+        "key": "XDFTABLE:042C3",
+        "id": 644,
+        "title": "PurgeFuelMapScale"
+      },
+      "baseline": "curated-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "4327",
+      "kind": "2D",
+      "inventoryBytes": 12,
+      "sourceGroups": [
+        "delta",
+        "curated"
+      ],
+      "definition": {
+        "key": "XDFTABLE:0432A",
+        "id": 645,
+        "title": "IacFieldDutyScale"
+      },
+      "baseline": "curated-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "4333",
+      "kind": "2D",
+      "inventoryBytes": 12,
+      "sourceGroups": [
+        "delta",
+        "curated"
+      ],
+      "definition": {
+        "key": "XDFTABLE:04336",
+        "id": 646,
+        "title": "IacBaroScale"
+      },
+      "baseline": "curated-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "51E1",
+      "kind": "2D",
+      "inventoryBytes": 6,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:051E4",
+        "id": 993,
+        "title": "Tab2D_51E1"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "51F3",
+      "kind": "2D",
+      "inventoryBytes": 8,
+      "sourceGroups": [
+        "delta"
+      ],
+      "definition": {
+        "key": "XDFTABLE:051F6",
+        "id": 994,
+        "title": "Tab2D_51F3"
+      },
+      "baseline": "research-only",
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    }
+  ],
+  "separateClassInventory": [
+    {
+      "header": "2987",
+      "recordCount": 14,
+      "inventoryBytes": 57,
+      "disposition": "not-represented",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "29D8",
+      "recordCount": 9,
+      "inventoryBytes": 37,
+      "disposition": "not-represented",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "2A3D",
+      "recordCount": 2,
+      "inventoryBytes": 9,
+      "disposition": "not-represented",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "2A7A",
+      "recordCount": 0,
+      "inventoryBytes": 1,
+      "disposition": "not-represented",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "2ACB",
+      "recordCount": 0,
+      "inventoryBytes": 1,
+      "disposition": "not-represented",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "2B30",
+      "recordCount": 0,
+      "inventoryBytes": 1,
+      "disposition": "not-represented",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "2B6D",
+      "recordCount": 14,
+      "inventoryBytes": 57,
+      "disposition": "not-represented",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "2BD2",
+      "recordCount": 9,
+      "inventoryBytes": 37,
+      "disposition": "not-represented",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "2C0F",
+      "recordCount": 0,
+      "inventoryBytes": 1,
+      "disposition": "not-represented",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "2C38",
+      "recordCount": 0,
+      "inventoryBytes": 1,
+      "disposition": "not-represented",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "2C9D",
+      "recordCount": 0,
+      "inventoryBytes": 1,
+      "disposition": "not-represented",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "2CDA",
+      "recordCount": 0,
+      "inventoryBytes": 1,
+      "disposition": "not-represented",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "2D03",
+      "recordCount": 13,
+      "inventoryBytes": 53,
+      "disposition": "not-represented",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "2D40",
+      "recordCount": 0,
+      "inventoryBytes": 1,
+      "disposition": "not-represented",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "2D7D",
+      "recordCount": 0,
+      "inventoryBytes": 1,
+      "disposition": "not-represented",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "2DA6",
+      "recordCount": 14,
+      "inventoryBytes": 57,
+      "disposition": "not-represented",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "2E0B",
+      "recordCount": 13,
+      "inventoryBytes": 53,
+      "disposition": "not-represented",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "2E70",
+      "recordCount": 1,
+      "inventoryBytes": 5,
+      "disposition": "not-represented",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "2EAD",
+      "recordCount": 14,
+      "inventoryBytes": 57,
+      "disposition": "not-represented",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "2F12",
+      "recordCount": 12,
+      "inventoryBytes": 49,
+      "disposition": "not-represented",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "2F77",
+      "recordCount": 1,
+      "inventoryBytes": 5,
+      "disposition": "not-represented",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "2FB4",
+      "recordCount": 13,
+      "inventoryBytes": 53,
+      "disposition": "not-represented",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "2FF1",
+      "recordCount": 6,
+      "inventoryBytes": 25,
+      "disposition": "represented-separate-class",
+      "definition": {
+        "key": "XDFTABLE:02FF2",
+        "id": 975,
+        "title": "CondList2FF1"
+      },
+      "geometryStatus": "prior-CAL82-pass",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "302E",
+      "recordCount": 0,
+      "inventoryBytes": 1,
+      "disposition": "not-represented",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "3057",
+      "recordCount": 12,
+      "inventoryBytes": 49,
+      "disposition": "not-represented",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "30A8",
+      "recordCount": 7,
+      "inventoryBytes": 29,
+      "disposition": "not-represented",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "30E5",
+      "recordCount": 0,
+      "inventoryBytes": 1,
+      "disposition": "not-represented",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "310E",
+      "recordCount": 12,
+      "inventoryBytes": 49,
+      "disposition": "not-represented",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "315F",
+      "recordCount": 7,
+      "inventoryBytes": 29,
+      "disposition": "not-represented",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "319C",
+      "recordCount": 0,
+      "inventoryBytes": 1,
+      "disposition": "not-represented",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "31C5",
+      "recordCount": 0,
+      "inventoryBytes": 1,
+      "disposition": "not-represented",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "3216",
+      "recordCount": 0,
+      "inventoryBytes": 1,
+      "disposition": "not-represented",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "3253",
+      "recordCount": 0,
+      "inventoryBytes": 1,
+      "disposition": "not-represented",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "327C",
+      "recordCount": 0,
+      "inventoryBytes": 1,
+      "disposition": "not-represented",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "32CD",
+      "recordCount": 0,
+      "inventoryBytes": 1,
+      "disposition": "not-represented",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "330A",
+      "recordCount": 0,
+      "inventoryBytes": 1,
+      "disposition": "not-represented",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "3333",
+      "recordCount": 0,
+      "inventoryBytes": 1,
+      "disposition": "not-represented",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "3398",
+      "recordCount": 0,
+      "inventoryBytes": 1,
+      "disposition": "not-represented",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    },
+    {
+      "header": "33FD",
+      "recordCount": 0,
+      "inventoryBytes": 1,
+      "disposition": "not-represented",
+      "semanticStatus": "not-assessed-by-crosswalk"
+    }
+  ],
+  "scalarCrosswalk": "docs/en/05269854-calibration-discovery-84-scalar-crosswalk.json"
+}
