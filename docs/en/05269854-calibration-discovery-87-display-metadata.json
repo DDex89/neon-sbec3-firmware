@@ -1,0 +1,230 @@
+{
+  "id": "SBEC3-stock/05269854/CAL-DISCOVERY-87",
+  "scope": "Read-only display metadata provenance and mathematical rounding model. No physical semantics, OEM or TunerPro qualification.",
+  "sources": [
+    {
+      "path": "xdf/05269854.xdf",
+      "blob": "0ef7d849e58220534e1a12b098b00951192a890a"
+    },
+    {
+      "path": "docs/research/05269854-curated-candidate.xdf",
+      "blob": "5dcd713b2381518a030f12671e5039688b766122"
+    },
+    {
+      "path": "docs/research/cal81/05269854-research.xdf",
+      "blob": "2383b08a2133b94d3ccbec5c07c771b1a85a80de"
+    }
+  ],
+  "counts": {
+    "canonical|display-only|blank": 2,
+    "canonical|embedded|labeled": 9,
+    "canonical|embedded|blank": 3,
+    "research-only|display-only|blank": 265,
+    "research-only|embedded|blank": 595,
+    "curated-only|display-only|blank": 39,
+    "curated-only|embedded|blank": 61,
+    "curated-only|embedded|labeled": 17,
+    "research-only|display-only|labeled": 46,
+    "canonical|display-only|labeled": 4
+  },
+  "canonicalComparison": {
+    "same": 14,
+    "changed": [
+      {
+        "id": 310,
+        "axis": "y",
+        "embedded": false,
+        "oldUnits": " (rows set by Tab2D_0483)",
+        "newUnits": " (rows set by WotMapScale)",
+        "newEmbedded": false
+      },
+      {
+        "id": 311,
+        "axis": "y",
+        "embedded": false,
+        "oldUnits": "kPa (rows set by Tab2D_048F)",
+        "newUnits": " (rows set by PartThrottleMapScale)",
+        "newEmbedded": false
+      },
+      {
+        "id": 377,
+        "axis": "y",
+        "embedded": false,
+        "oldUnits": " (rows set by Tab2D_0483)",
+        "newUnits": " (rows set by WotMapScale)",
+        "newEmbedded": false
+      },
+      {
+        "id": 378,
+        "axis": "y",
+        "embedded": false,
+        "oldUnits": "kPa (rows set by Tab2D_048F)",
+        "newUnits": " (rows set by PartThrottleMapScale)",
+        "newEmbedded": false
+      }
+    ],
+    "missing": []
+  },
+  "curatedComparison": {
+    "same": 131,
+    "changed": [
+      {
+        "id": 310,
+        "axis": "y",
+        "embedded": false,
+        "oldUnits": "MAP raw (stock-derived; WotMapScale)",
+        "newUnits": " (rows set by WotMapScale)",
+        "newEmbedded": false
+      },
+      {
+        "id": 311,
+        "axis": "y",
+        "embedded": false,
+        "oldUnits": "MAP raw (stock-derived; PartThrottleMapScale)",
+        "newUnits": " (rows set by PartThrottleMapScale)",
+        "newEmbedded": false
+      },
+      {
+        "id": 377,
+        "axis": "y",
+        "embedded": false,
+        "oldUnits": "MAP raw (stock-derived; WotMapScale)",
+        "newUnits": " (rows set by WotMapScale)",
+        "newEmbedded": false
+      },
+      {
+        "id": 378,
+        "axis": "y",
+        "embedded": false,
+        "oldUnits": "MAP raw (stock-derived; PartThrottleMapScale)",
+        "newUnits": " (rows set by PartThrottleMapScale)",
+        "newEmbedded": false
+      }
+    ],
+    "missing": []
+  },
+  "rounding": {
+    "groups": [
+      {
+        "formula": "X*32",
+        "flags": "0x00",
+        "decimalPlaces": 0,
+        "outputType": "1",
+        "bits": 8,
+        "axes": 7,
+        "codeCases": 256,
+        "ties": 0,
+        "policyDifferences": 0,
+        "distinctHalfEven": 256,
+        "distinctHalfAway": 256,
+        "minGapEvenInDisplayQuanta": 32,
+        "minGapAwayInDisplayQuanta": 32
+      },
+      {
+        "formula": "X",
+        "flags": "0x00",
+        "decimalPlaces": 0,
+        "outputType": "1",
+        "bits": 8,
+        "axes": 637,
+        "codeCases": 256,
+        "ties": 0,
+        "policyDifferences": 0,
+        "distinctHalfEven": 256,
+        "distinctHalfAway": 256,
+        "minGapEvenInDisplayQuanta": 1,
+        "minGapAwayInDisplayQuanta": 1
+      },
+      {
+        "formula": "X*100/256",
+        "flags": "0x01",
+        "decimalPlaces": 1,
+        "outputType": "1",
+        "bits": 8,
+        "axes": 2,
+        "codeCases": 256,
+        "ties": 8,
+        "policyDifferences": 4,
+        "distinctHalfEven": 256,
+        "distinctHalfAway": 256,
+        "minGapEvenInDisplayQuanta": 3,
+        "minGapAwayInDisplayQuanta": 3
+      },
+      {
+        "formula": "X/2",
+        "flags": "0x01",
+        "decimalPlaces": 1,
+        "outputType": "1",
+        "bits": 8,
+        "axes": 6,
+        "codeCases": 256,
+        "ties": 0,
+        "policyDifferences": 0,
+        "distinctHalfEven": 256,
+        "distinctHalfAway": 256,
+        "minGapEvenInDisplayQuanta": 5,
+        "minGapAwayInDisplayQuanta": 5
+      },
+      {
+        "formula": "X/2",
+        "flags": "0x00",
+        "decimalPlaces": 1,
+        "outputType": "1",
+        "bits": 8,
+        "axes": 1,
+        "codeCases": 256,
+        "ties": 0,
+        "policyDifferences": 0,
+        "distinctHalfEven": 256,
+        "distinctHalfAway": 256,
+        "minGapEvenInDisplayQuanta": 5,
+        "minGapAwayInDisplayQuanta": 5
+      },
+      {
+        "formula": "X",
+        "flags": "0x01",
+        "decimalPlaces": 0,
+        "outputType": "1",
+        "bits": 8,
+        "axes": 28,
+        "codeCases": 256,
+        "ties": 0,
+        "policyDifferences": 0,
+        "distinctHalfEven": 256,
+        "distinctHalfAway": 256,
+        "minGapEvenInDisplayQuanta": 1,
+        "minGapAwayInDisplayQuanta": 1
+      },
+      {
+        "formula": "X-128",
+        "flags": "0x00",
+        "decimalPlaces": 0,
+        "outputType": "1",
+        "bits": 8,
+        "axes": 4,
+        "codeCases": 256,
+        "ties": 0,
+        "policyDifferences": 0,
+        "distinctHalfEven": 256,
+        "distinctHalfAway": 256,
+        "minGapEvenInDisplayQuanta": 1,
+        "minGapAwayInDisplayQuanta": 1
+      }
+    ],
+    "groupCodeCases": 1792,
+    "policyDifferenceCases": 4
+  },
+  "checks": {
+    "unique_axis_identity_in_each_artifact": true,
+    "full_axis_inventory": true,
+    "all_baseline_axis_identities_retained": true,
+    "no_embedded_unit_regression": true,
+    "four_known_display_only_differences": true,
+    "685_embedded_and_356_display_axes": true,
+    "659_embedded_blank_306_display_blank": true,
+    "seven_rounding_groups": true,
+    "1792_group_code_cases": true,
+    "all_codes_distinct_under_both_rounding_models": true,
+    "strict_order_under_both_rounding_models": true
+  }
+}
