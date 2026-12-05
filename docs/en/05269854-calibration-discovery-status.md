@@ -1,4 +1,4 @@
-# 05269854 calibration discovery — consolidated status through CAL80
+# 05269854 calibration discovery — consolidated status through CAL81
 
 Updated 2026-12-05. Scope: SBEC3 stock 05269854, read-only calibration discovery and isolated research XDF generator. This is the consolidated navigation/status report, not a replacement for the underlying evidence or a new release approval. Earlier native counts are taken from the linked published protocols; they were not rerun as part of CAL48–60. S01 OPEN.
 
@@ -27,7 +27,7 @@ Prior reported native regression sets: 19 geometry + 13 envelope + 24 identity-m
 
 ## Stable IDs
 
-Research-only opt-in persistent ledger implemented and tested under Linux; 424 unique IDs, all 37 canonical and 121 curated preserved. No-ID legacy generation preserved. Historical CAL43 full-generation source pins: helper 7eecbe1480421a912086b589f7c0741a6bd0f6b5, wrapper e5464ae369b91e234f824cb9a15dcd1e3d37a7c3, integration test cb7a82435e9262fcdf499d687d043faa6f243ff4. CAL72 helper 0d08781df3dfce168b6665c317607b7802fba2cf includes the LF serialization fix; synthetic portability test f04a8139b9c6b3dcb1c4943576f44e1314007ca9. Current CAL79 helper 8e70a77277925d9dd11498965f14f19edfebd841 adds publication path preflight. Full integrated generation has not been rerun with these later helpers. Preserve the same ledger between runs; per-file atomicity is not a two-file transaction; hard-link support and lock recovery limitations apply. No published full XDF or saved allocation ledger. Windows and TunerPro not qualified.
+Research-only opt-in persistent ledger implemented and tested under Linux; 424 unique IDs, all 37 canonical and 121 curated preserved. No-ID legacy generation preserved. Historical CAL43 full-generation source pins: helper 7eecbe1480421a912086b589f7c0741a6bd0f6b5, wrapper e5464ae369b91e234f824cb9a15dcd1e3d37a7c3, integration test cb7a82435e9262fcdf499d687d043faa6f243ff4. CAL72 helper 0d08781df3dfce168b6665c317607b7802fba2cf includes the LF serialization fix; synthetic portability test f04a8139b9c6b3dcb1c4943576f44e1314007ca9. Current CAL79 helper 8e70a77277925d9dd11498965f14f19edfebd841 adds publication path preflight. CAL81 reran full integrated generation with the current CAL79 helper and exact original input; historical CAL36/43 XDF and ledger hashes reproduced, 17/17 integration PASS. Preserve the same ledger between runs; per-file atomicity is not a two-file transaction; hard-link support and lock recovery limitations apply. Full research XDF and allocation ledger recreated locally in CAL81, not published or approved for release. Windows and TunerPro not qualified.
 
 [Persistent policy CAL39](05269854-calibration-discovery-39.md); [native model CAL40](05269854-calibration-discovery-40.md); [coverage CAL41](05269854-calibration-discovery-41.md); [integration CAL42–44](05269854-calibration-discovery-42-44.md); [usage and actual-file checks CAL45](05269854-calibration-discovery-45.md).
 
@@ -106,6 +106,8 @@ CAL78 native CLI: exact CAL67/68 published sources reconstructed and verified. I
 CAL79 publication path preflight: current helper now rejects accidental file-role aliases before publication. Native Linux disposable filesystem regression 11/11 PASS, exact remote/local helper and test blobs matched. Existing seed digest requirement retained; actual pinned curated seed unavailable locally, no full publication or integrated generation. [CAL79](05269854-calibration-discovery-79.md).
 
 CAL80 native synthetic publication lifecycle on current CAL79 helper: 10/10 PASS twice, identical output. Full synthetic publish/check cycle preserves 121 seed IDs and 424 active items, retirement/reactivation and failed-publication retry reservations. Test-only independently hashed synthetic seed; production hash unchanged. Published exact test, no actual pinned XDF generation or stock execution. MAIN70 short nominal DelayLoop evidence reused without repetition. [CAL80](05269854-calibration-discovery-80.md).
+
+CAL81 actual-file regeneration: exact curated/canonical XDF recovered from two newer archives, original ROM SHA-256 verified, 18 selected input Git blobs match current repository (plus CAL21 layout). Init/reuse/check and legacy generation exit 0, two XDF outputs identical, all three historical CAL36/43 artifact hashes reproduced. Final inventory 424 (348 tables, 49 constants, 27 flags); intermediate generator count differs. Existing integration suite 17/17 PASS, envelope PASS, strict geometry 347 matched with one extra CondList2FF1 and exit 1. Eleven actual class-shape checks PASS; no waiver or new admission. Current helper Linux actual-file gap closed, Windows/TunerPro deferred, no new stock execution. [CAL81](05269854-calibration-discovery-81.md).
 
 ## Open work, ordered
 
