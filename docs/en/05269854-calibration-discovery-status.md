@@ -1,6 +1,6 @@
-# 05269854 calibration discovery — consolidated status through CAL48
+# 05269854 calibration discovery — consolidated status through CAL49
 
-Updated 2026-12-05. Scope: SBEC3 stock 05269854, read-only calibration discovery and isolated research XDF generator. This is the consolidated navigation/status report, not a replacement for the underlying evidence or a new release approval. Earlier native counts are taken from the linked published protocols; they were not rerun as part of CAL48. S01 OPEN.
+Updated 2026-12-05. Scope: SBEC3 stock 05269854, read-only calibration discovery and isolated research XDF generator. This is the consolidated navigation/status report, not a replacement for the underlying evidence or a new release approval. Earlier native counts are taken from the linked published protocols; they were not rerun as part of CAL48–49. S01 OPEN.
 
 ## Inventory
 
@@ -41,7 +41,9 @@ Research-only opt-in persistent ledger implemented and tested under Linux; 424 u
 
 CAL31 established conditional initialization and separate runtime paths. CAL48 independently re-read both unchanged source banks and decoded the pinned original ROM. All 16 candidate array bytes are inside retained-RAM checksum coverage; neither reviewed RAM-clear range intersects the arrays. The 51-entry EEPROM direct restore table has zero matching destinations. The stock seed-copy gate is inactive, which does not establish that the arrays are zero or unused. Source review is not a power-cycle or CPU16 execution test.
 
-[CAL31](05269854-calibration-discovery-31.md); [CAL48](05269854-calibration-discovery-48.md); [EEPROM audit](eeprom-128k-audit.md).
+CAL49 reviewed selected-index publication and the bounded-step helper. Isolated JavaScript arithmetic: 131072 selection/index evaluations (partially overlapping CAL28) and 131072 byte-pair/gate step evaluations, zero discrepancies or range failures. These are not native CPU16 calls, proof of runtime reachability, or physical retention evidence. Full ownership and reset behavior remain open.
+
+[CAL31](05269854-calibration-discovery-31.md); [CAL48](05269854-calibration-discovery-48.md); [CAL49](05269854-calibration-discovery-49.md); [EEPROM audit](eeprom-128k-audit.md).
 
 ## Open work, ordered
 
