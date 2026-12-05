@@ -95,3 +95,19 @@ Runner: [stock_s01_ccd_sensor_audit.py](https://github.com/DDex89/neon-sbec3-fir
 All five scheduled occurrences per image, four raw sensor input pairs, four supplied normal buffer-occupancy states and two shared-interpreter frame modes were exercised through return. Verified selected frame data/checksum, index progression, restored stack, preservation of input data and already occupied buffers, and unchanged FLASH. In 80 inputs / 160 executions with no free buffer, existing buffer data remained intact. This proves only the selected modeled behavior under a supplied busy-transmitter status; it does not prove transmission, delivery, availability, timing or absence of loss of a newly generated frame. Observed maximum 118 instructions, not hardware cycles. No mismatch. The three additional ordinary builder bodies are distinct from earlier MAP/no-frame tests; do not add overlapping executions to global unique-case totals.
 
 The reviewed ReCore timing documentation is for a separate 05269854 image and cannot establish peripheral timing for AH/AI/AJ/F. Complete timing, other builder bodies, real bus lifecycle, interrupt admission and continuous lifecycle remain OPEN. S01/B03/B04 OPEN; no firmware, calibration, XDF, hardware, CI or private binary publication.
+
+## Sequential nominal CCD state continuity — 2026-12-05
+
+Runner: [stock_s01_ccd_continuity_audit.py](https://github.com/DDex89/neon-sbec3-firmware/blob/45d22834b854e59d94fb71d3ca47a84eb4ba30c5/tools/stock_s01_ccd_continuity_audit.py), executed and published Git blob 8a107e840be72d5d8485331c21787c14fa10814b, SHA-256 98dcfc10c9ec91d0f0d24aeffdc4476b40bdd7ef7b3ddf1b55f5f708fd7b2a7f. Python 3.13.5; private original evidence ZIP CRC and all four pinned ROM hashes passed. Local interpreter/frames/decoder/ISA and the two earlier nominal runners matched published normalized LF blobs. Initial publication differed only by one extra blank line; corrected and verified exact blob.
+
+| Original ROM | Maximal contiguous eligible schedule segments | Histories | Routine executions, both frame modes | Result |
+|---|---:|---:|---:|---|
+| 05269833AH | 28 | 448 | 2080 | PASS |
+| 05269833AI | 28 | 448 | 2080 | PASS |
+| 05269834AJ | 28 | 448 | 2080 | PASS |
+| 05293190AC | 28 | 448 | 2080 | PASS |
+| Total | 112 | 1792 | 8320 | PASS |
+
+Only the five previously qualified ordinary sensor/empty-frame categories were included. Every eligible contiguous circular schedule segment was derived from the original image; 65 of 128 positions per ROM, maximum length five calls. Each segment was tested with four initial buffer occupancy states and four nominal input histories. A single CPU instance was retained throughout each segment, varying ordinary sensor inputs but not reinitializing the queue, register state or schedule index between calls. A simple expected-state model checked data and occupancy after each return, preserved input bytes and older queued data, restored stack and RAM-only writes; FLASH unchanged at the end of each history. Both shared-interpreter frame modes produced identical traces; 4160 routine calls per mode, maximum 118 instructions per call (not hardware cycles). Exit zero, no mismatch. Prior isolated inputs overlap; no additive global independent-case count.
+
+**Selected sequential state continuity PASS.** This is not a complete schedule, real bus delivery, a continuous natural Main execution or a timing model. Unqualified builder categories end the tested sequences; the busy status is supplied throughout, no autonomous completion or interrupt admission modeled. S01/B03/B04 remain OPEN. No firmware, calibration, ASM, XDF, hardware, CI or private ROM changes.
