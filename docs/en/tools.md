@@ -309,3 +309,32 @@ This establishes selected Family G interpolation equivalence, not the missing ba
 | Total | 44736 | 44736 |
 
 22 memory mnemonic forms and four byte-add forms, both shared-interpreter frame modes. RMW exhausts byte values and samples 16 word values, both incoming C states, single ordinary synthetic memory address. Arithmetic expectations, NZVC, PC, expected reads/writes, code preservation and adjacent canaries checked. Byte ADD/ADC checks every low-nibble pair, four selected upper-nibble pairs, both incoming C and H states, result and NZVCH. Zero assertion failures on either core. Total 89472 executions across versions; not additive independent firmware cases. The oracle checks stated mathematical expectations, not full CPU16RM conformance; H preservation by other instructions, other RMW addressing forms, full CCR/DSP, timing, exceptions, stock path coverage and hardware remain outside the test. Main core unchanged, candidate not merged, no ROM/firmware/calibration/XDF/CI/hardware actions. S01/B03/B04 remain OPEN.
+
+## CPU16-ISA-CLOSURE-01 — handler inventory and missing data instructions (2026-12-05)
+
+Priority changed to complete CPU16 ISA/model coverage before returning to Family G. This includes documented DSP and infrequently used instructions, not only opcodes observed in stock SBEC3. Candidate branch qualification/cpu16-division-reference-01 extended from 30a6844c3262c8f557e838baf381efae16e42d95 to [77d6d94](https://github.com/DDex89/neon-sbec3-firmware/tree/77d6d94a43289f282201a64191a0c0f5881fe307). The archived simulator, frames, decoder and ISA files were extracted from the supplied RAR and LF-normalized; their four Git blob IDs matched the reviewed baseline. Reconstructed division candidate matched blob 4c23b87f4f9ed409f62b1309eb7bd9e23971dfb9 before new changes. Actual Python 3.13 instruction-model runs on synthetic data; no stock image execution.
+
+| Page | Bundled opcode forms | Baseline handler paths (including raw-only) | Candidate handler paths (including raw-only) | Still absent |
+|---|---:|---:|---:|---:|
+| 00 | 246 | 240 | 244 | 2 |
+| 17 | 186 | 186 | 186 | 0 |
+| 27 | 202 | 187 | 189 | 13 |
+| 37 | 208 | 199 | 202 | 6 |
+| Total | 842 | 812 | 821 | 21 |
+
+One form (RTI) is raw-only. The [inventory runner](https://github.com/DDex89/neon-sbec3-firmware/blob/77d6d94a43289f282201a64191a0c0f5881fe307/tools/cpu16_isa_inventory.py) (blob 1ade56c402eb35db0e6e880aa47297339fed3fa7) classified the existing table by explicit handler/alias and reviewed generic mnemonic groups. 261 distinct mnemonics, 4210 decoder comparisons PASS (five operand patterns per bundled form). This is consistency with the bundled table, not independent exhaustive verification of the manual or semantic execution of all forms.
+
+New handlers implemented in candidate core blob 295c5b7873d3efeb13b18a42f1991d4d8a66fc8b. Reference: [Motorola CPU16RM](https://www.nxp.com/docs/en/reference-manual/CPU16RM.pdf), printed pp. 6-95/96 (DAA), 6-141 (LDED), 6-156/157 (MOVB/MOVW), 6-203 (STED). The [executed regression](https://github.com/DDex89/neon-sbec3-firmware/blob/77d6d94a43289f282201a64191a0c0f5881fe307/tools/cpu16_gap_data_regression.py) (blob f00c8f153ddab89673d5a49afb07a2b4f3301e49) tested both shared-interpreter modes.
+
+| Added mnemonic | Forms | Defined-state executions |
+|---|---:|---:|
+| DAA | 1 | 40000 |
+| LDED | 1 | 720 |
+| STED | 1 | 720 |
+| MOVB | 3 | 1800 |
+| MOVW | 3 | 1800 |
+| Total | 9 | 45040 |
+
+All 45040 selected executions PASS. DAA covers all valid packed-decimal addend pairs with two incoming carries; undefined V is not asserted. Three representative undocumented input states per mode produce an explicit model Halt, not a hardware exception claim. Long-word transfers preserve CCR, sampled even/odd ordinary memory addresses; MOVB/MOVW cover all three forms with signed post-offset, sampled banks and values, expected NZV and preserved other flags, source/destination contents and adjacent data. No full address space, bus coherency, or cycle behavior asserted. Six additional DAA policy stops excluded from the PASS count.
+
+Remaining absent forms: MAC, RMAC; LDHI, TEDM, TEM, TMXED, TMER, TMET, ASLM, CLRM, PSHMAC, PULMAC, ASRM; ACED, LBMV, LBEV; LPSTOP, WAI, SWI, TDMSK, BGND. RTI remains mode-specific. Full ISA semantics for existing handlers, complete CCR, DSP state, timing, model of stop/exception behavior and physical validation remain OPEN. Full previous-suite regression of the newly extended candidate has not yet been run. No new ROM or global firmware cases. Main core unchanged; no FLASH, ASM, calibration, XDF, CI or hardware changes. S01/B03/B04 remain OPEN.
