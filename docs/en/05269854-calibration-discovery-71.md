@@ -1,0 +1,11 @@
+# CAL-DISCOVERY-71 — identity-ledger checkout portability
+
+2026-12-05. Reviewed published identity helper blob 7eecbe1480421a912086b589f7c0741a6bd0f6b5 and wrapper blob e5464ae369b91e234f824cb9a15dcd1e3d37a7c3. The helper validates raw seed SHA-256; ledger reads use UTF-8 text; publication uses exclusive lock creation, fsync, hard links and replace. Individual file updates are atomic, not a two-file transaction.
+
+Actual Python 3.13.5 on Linux, synthetic temporary files: 9/9 assertions passed. LF-to-CRLF changes seed digest; LF and CRLF JSON decode to equal objects but raw bytes differ; exclusive lock refuses second creation; hard-link publication preserves content; existing destination is not overwritten; scratch unlink preserves output; replace publishes replacement.
+
+Published curated seed blob 5dcd713b2381518a030f12671e5039688b766122 returned 530 LF and zero CR characters. No .gitattributes initially present at root, docs/ or docs/research/. Actual isolated Git test with synthetic XML at the same path: 4/4 assertions pass. Baseline clone with core.autocrlf=true converts seed to CRLF; scoped -text rule preserves exact seed bytes; ordinary text continues to convert; seed Git blob unchanged. git check-attr reports text: unset.
+
+Published scoped .gitattributes rule for /docs/research/05269854-curated-candidate.xdf -text in commit 94ae6a6a38b68329f1a14e21fc16195c01f1b042; re-fetched rule and verified original XDF blob unchanged before and after. Existing transformed local copies are not automatically repaired. Initial documentation publication encountered concurrent branch advancement (409); re-fetched rule and confirmed report absent before retry.
+
+CAL71 Git checkout portability fix complete. Linux synthetic filesystem checks 9/9 and Git checks 4/4 PASS. Native Windows hard-link/lock/replace behavior, actual integrated generation and TunerPro remain untested. Raw ledger hash may differ by line endings even when JSON is semantically identical. Strict full XDF geometry FAIL retained; Lookup2D provenance gate unchanged; S01 OPEN. No ASM, FLASH, core, calibration values, XDF content, generators, validators, CI configuration, hardware or Master Handoff changes. CI not intentionally invoked.
