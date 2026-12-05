@@ -1,0 +1,613 @@
+{
+  "id": "SBEC3-stock/05269854/CAL-DISCOVERY-21",
+  "sourcePin": "14cc9f9cd6baa9cbbf2e10d98268986775dafe54",
+  "romBlob": "e61e8c99813e95d2cfb4c8327c58bb2922fd01d0",
+  "method": "Read-only structure inventory. No DTC/monitor setting changes or XDF admission. Range checks against prior regular/curated/word-step spans and each other. No new runtime replay.",
+  "stats": {
+    "descriptors": 13,
+    "pointerReferences": 39,
+    "lists": 39,
+    "nonempty": 18,
+    "empty": 21,
+    "entries": 173,
+    "listBytes": 731,
+    "wordStepGridCells": 54
+  },
+  "descriptors": [
+    {
+      "address": "1F000",
+      "statusOffset": "00AB",
+      "conditionPointers": [
+        "2987",
+        "29D8",
+        "2A3D"
+      ]
+    },
+    {
+      "address": "1F014",
+      "statusOffset": "00AC",
+      "conditionPointers": [
+        "2A7A",
+        "2ACB",
+        "2B30"
+      ]
+    },
+    {
+      "address": "1F028",
+      "statusOffset": "00AD",
+      "conditionPointers": [
+        "2B6D",
+        "2BD2",
+        "2C0F"
+      ]
+    },
+    {
+      "address": "1F03C",
+      "statusOffset": "00AE",
+      "conditionPointers": [
+        "2C38",
+        "2C9D",
+        "2CDA"
+      ]
+    },
+    {
+      "address": "1F050",
+      "statusOffset": "00B0",
+      "conditionPointers": [
+        "2DA6",
+        "2E0B",
+        "2E70"
+      ]
+    },
+    {
+      "address": "1F064",
+      "statusOffset": "00B1",
+      "conditionPointers": [
+        "2EAD",
+        "2F12",
+        "2F77"
+      ]
+    },
+    {
+      "address": "1F078",
+      "statusOffset": "00B7",
+      "conditionPointers": [
+        "3333",
+        "3398",
+        "33FD"
+      ]
+    },
+    {
+      "address": "1F08C",
+      "statusOffset": "00AF",
+      "conditionPointers": [
+        "2D03",
+        "2D40",
+        "2D7D"
+      ]
+    },
+    {
+      "address": "1F0A0",
+      "statusOffset": "00B3",
+      "conditionPointers": [
+        "3057",
+        "30A8",
+        "30E5"
+      ]
+    },
+    {
+      "address": "1F0B4",
+      "statusOffset": "00B4",
+      "conditionPointers": [
+        "31C5",
+        "3216",
+        "3253"
+      ]
+    },
+    {
+      "address": "1F0C8",
+      "statusOffset": "00B5",
+      "conditionPointers": [
+        "310E",
+        "315F",
+        "319C"
+      ]
+    },
+    {
+      "address": "1F0DC",
+      "statusOffset": "00B6",
+      "conditionPointers": [
+        "327C",
+        "32CD",
+        "330A"
+      ]
+    },
+    {
+      "address": "1F0F0",
+      "statusOffset": "00B2",
+      "conditionPointers": [
+        "2FB4",
+        "2FF1",
+        "302E"
+      ]
+    }
+  ],
+  "conditionLists": [
+    {
+      "address": "2987",
+      "count": 14,
+      "size": 57,
+      "valid": true,
+      "overlaps": [],
+      "direct": false,
+      "descriptorRefs": [
+        "1F000"
+      ]
+    },
+    {
+      "address": "29D8",
+      "count": 9,
+      "size": 37,
+      "valid": true,
+      "overlaps": [],
+      "direct": false,
+      "descriptorRefs": [
+        "1F000"
+      ]
+    },
+    {
+      "address": "2A3D",
+      "count": 2,
+      "size": 9,
+      "valid": true,
+      "overlaps": [],
+      "direct": false,
+      "descriptorRefs": [
+        "1F000"
+      ]
+    },
+    {
+      "address": "2A7A",
+      "count": 0,
+      "size": 1,
+      "valid": true,
+      "overlaps": [],
+      "direct": false,
+      "descriptorRefs": [
+        "1F014"
+      ]
+    },
+    {
+      "address": "2ACB",
+      "count": 0,
+      "size": 1,
+      "valid": true,
+      "overlaps": [],
+      "direct": false,
+      "descriptorRefs": [
+        "1F014"
+      ]
+    },
+    {
+      "address": "2B30",
+      "count": 0,
+      "size": 1,
+      "valid": true,
+      "overlaps": [],
+      "direct": false,
+      "descriptorRefs": [
+        "1F014"
+      ]
+    },
+    {
+      "address": "2B6D",
+      "count": 14,
+      "size": 57,
+      "valid": true,
+      "overlaps": [],
+      "direct": false,
+      "descriptorRefs": [
+        "1F028"
+      ]
+    },
+    {
+      "address": "2BD2",
+      "count": 9,
+      "size": 37,
+      "valid": true,
+      "overlaps": [],
+      "direct": false,
+      "descriptorRefs": [
+        "1F028"
+      ]
+    },
+    {
+      "address": "2C0F",
+      "count": 0,
+      "size": 1,
+      "valid": true,
+      "overlaps": [],
+      "direct": false,
+      "descriptorRefs": [
+        "1F028"
+      ]
+    },
+    {
+      "address": "2C38",
+      "count": 0,
+      "size": 1,
+      "valid": true,
+      "overlaps": [],
+      "direct": false,
+      "descriptorRefs": [
+        "1F03C"
+      ]
+    },
+    {
+      "address": "2C9D",
+      "count": 0,
+      "size": 1,
+      "valid": true,
+      "overlaps": [],
+      "direct": false,
+      "descriptorRefs": [
+        "1F03C"
+      ]
+    },
+    {
+      "address": "2CDA",
+      "count": 0,
+      "size": 1,
+      "valid": true,
+      "overlaps": [],
+      "direct": false,
+      "descriptorRefs": [
+        "1F03C"
+      ]
+    },
+    {
+      "address": "2D03",
+      "count": 13,
+      "size": 53,
+      "valid": true,
+      "overlaps": [],
+      "direct": false,
+      "descriptorRefs": [
+        "1F08C"
+      ]
+    },
+    {
+      "address": "2D40",
+      "count": 0,
+      "size": 1,
+      "valid": true,
+      "overlaps": [],
+      "direct": true,
+      "descriptorRefs": [
+        "1F08C"
+      ]
+    },
+    {
+      "address": "2D7D",
+      "count": 0,
+      "size": 1,
+      "valid": true,
+      "overlaps": [],
+      "direct": true,
+      "descriptorRefs": [
+        "1F08C"
+      ]
+    },
+    {
+      "address": "2DA6",
+      "count": 14,
+      "size": 57,
+      "valid": true,
+      "overlaps": [],
+      "direct": false,
+      "descriptorRefs": [
+        "1F050"
+      ]
+    },
+    {
+      "address": "2E0B",
+      "count": 13,
+      "size": 53,
+      "valid": true,
+      "overlaps": [],
+      "direct": false,
+      "descriptorRefs": [
+        "1F050"
+      ]
+    },
+    {
+      "address": "2E70",
+      "count": 1,
+      "size": 5,
+      "valid": true,
+      "overlaps": [],
+      "direct": false,
+      "descriptorRefs": [
+        "1F050"
+      ]
+    },
+    {
+      "address": "2EAD",
+      "count": 14,
+      "size": 57,
+      "valid": true,
+      "overlaps": [],
+      "direct": false,
+      "descriptorRefs": [
+        "1F064"
+      ]
+    },
+    {
+      "address": "2F12",
+      "count": 12,
+      "size": 49,
+      "valid": true,
+      "overlaps": [],
+      "direct": false,
+      "descriptorRefs": [
+        "1F064"
+      ]
+    },
+    {
+      "address": "2F77",
+      "count": 1,
+      "size": 5,
+      "valid": true,
+      "overlaps": [],
+      "direct": false,
+      "descriptorRefs": [
+        "1F064"
+      ]
+    },
+    {
+      "address": "2FB4",
+      "count": 13,
+      "size": 53,
+      "valid": true,
+      "overlaps": [],
+      "direct": false,
+      "descriptorRefs": [
+        "1F0F0"
+      ]
+    },
+    {
+      "address": "2FF1",
+      "count": 6,
+      "size": 25,
+      "valid": true,
+      "overlaps": [],
+      "direct": true,
+      "descriptorRefs": [
+        "1F0F0"
+      ]
+    },
+    {
+      "address": "302E",
+      "count": 0,
+      "size": 1,
+      "valid": true,
+      "overlaps": [],
+      "direct": true,
+      "descriptorRefs": [
+        "1F0F0"
+      ]
+    },
+    {
+      "address": "3057",
+      "count": 12,
+      "size": 49,
+      "valid": true,
+      "overlaps": [],
+      "direct": false,
+      "descriptorRefs": [
+        "1F0A0"
+      ]
+    },
+    {
+      "address": "30A8",
+      "count": 7,
+      "size": 29,
+      "valid": true,
+      "overlaps": [],
+      "direct": false,
+      "descriptorRefs": [
+        "1F0A0"
+      ]
+    },
+    {
+      "address": "30E5",
+      "count": 0,
+      "size": 1,
+      "valid": true,
+      "overlaps": [],
+      "direct": false,
+      "descriptorRefs": [
+        "1F0A0"
+      ]
+    },
+    {
+      "address": "310E",
+      "count": 12,
+      "size": 49,
+      "valid": true,
+      "overlaps": [],
+      "direct": false,
+      "descriptorRefs": [
+        "1F0C8"
+      ]
+    },
+    {
+      "address": "315F",
+      "count": 7,
+      "size": 29,
+      "valid": true,
+      "overlaps": [],
+      "direct": false,
+      "descriptorRefs": [
+        "1F0C8"
+      ]
+    },
+    {
+      "address": "319C",
+      "count": 0,
+      "size": 1,
+      "valid": true,
+      "overlaps": [],
+      "direct": false,
+      "descriptorRefs": [
+        "1F0C8"
+      ]
+    },
+    {
+      "address": "31C5",
+      "count": 0,
+      "size": 1,
+      "valid": true,
+      "overlaps": [],
+      "direct": false,
+      "descriptorRefs": [
+        "1F0B4"
+      ]
+    },
+    {
+      "address": "3216",
+      "count": 0,
+      "size": 1,
+      "valid": true,
+      "overlaps": [],
+      "direct": false,
+      "descriptorRefs": [
+        "1F0B4"
+      ]
+    },
+    {
+      "address": "3253",
+      "count": 0,
+      "size": 1,
+      "valid": true,
+      "overlaps": [],
+      "direct": false,
+      "descriptorRefs": [
+        "1F0B4"
+      ]
+    },
+    {
+      "address": "327C",
+      "count": 0,
+      "size": 1,
+      "valid": true,
+      "overlaps": [],
+      "direct": false,
+      "descriptorRefs": [
+        "1F0DC"
+      ]
+    },
+    {
+      "address": "32CD",
+      "count": 0,
+      "size": 1,
+      "valid": true,
+      "overlaps": [],
+      "direct": false,
+      "descriptorRefs": [
+        "1F0DC"
+      ]
+    },
+    {
+      "address": "330A",
+      "count": 0,
+      "size": 1,
+      "valid": true,
+      "overlaps": [],
+      "direct": false,
+      "descriptorRefs": [
+        "1F0DC"
+      ]
+    },
+    {
+      "address": "3333",
+      "count": 0,
+      "size": 1,
+      "valid": true,
+      "overlaps": [],
+      "direct": false,
+      "descriptorRefs": [
+        "1F078"
+      ]
+    },
+    {
+      "address": "3398",
+      "count": 0,
+      "size": 1,
+      "valid": true,
+      "overlaps": [],
+      "direct": false,
+      "descriptorRefs": [
+        "1F078"
+      ]
+    },
+    {
+      "address": "33FD",
+      "count": 0,
+      "size": 1,
+      "valid": true,
+      "overlaps": [],
+      "direct": false,
+      "descriptorRefs": [
+        "1F078"
+      ]
+    }
+  ],
+  "wordStepExpectedGrids": [
+    {
+      "header": "1148",
+      "gridStart": "1149",
+      "rows": 4,
+      "cols": 3,
+      "cellBytes": 12,
+      "first": "1149",
+      "last": "1154"
+    },
+    {
+      "header": "1166",
+      "gridStart": "1167",
+      "rows": 4,
+      "cols": 3,
+      "cellBytes": 12,
+      "first": "1167",
+      "last": "1172"
+    },
+    {
+      "header": "1176",
+      "gridStart": "1177",
+      "rows": 5,
+      "cols": 3,
+      "cellBytes": 15,
+      "first": "1177",
+      "last": "1185"
+    },
+    {
+      "header": "119A",
+      "gridStart": "119B",
+      "rows": 1,
+      "cols": 3,
+      "cellBytes": 3,
+      "first": "119B",
+      "last": "119D"
+    },
+    {
+      "header": "266D",
+      "gridStart": "266E",
+      "rows": 4,
+      "cols": 3,
+      "cellBytes": 12,
+      "first": "266E",
+      "last": "2679"
+    }
+  ]
+}
