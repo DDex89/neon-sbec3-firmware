@@ -260,3 +260,31 @@ Candidate revision [30a6844](https://github.com/DDex89/neon-sbec3-firmware/tree/
 Existing frame self-test separately passed (190 call/return and 384 already-accepted IRQ/RTI cases, plus nested/masked controls). The new [register-transfer runner](https://github.com/DDex89/neon-sbec3-firmware/blob/30a6844c3262c8f557e838baf381efae16e42d95/tools/cpu16_register_transfer_regression.py) has executed/published blob 9b5957106f3b681b9b63dffc91295f8b49551480. It covers 34 inherent mnemonics, with the register-data oracle based on [CPU16RM](https://www.nxp.com/docs/en/reference-manual/CPU16RM.pdf) tables 5-4, 5-5, 5-26, 5-27, 5-28. Counts per core: 3200 accumulator transfers, 6400 register exchanges, 9600 index/stack-pointer transfers, 4000 writes to extension fields and 4000 reads from extension fields. Both shared-interpreter frame modes tested, representative boundary values and four selected banks. Checked data/extension field values, preservation of other data, PC and absence of operand memory accesses. CCR conformance outside the new runner's scope. Both baseline and candidate pass all 27200 transfer executions and the existing frame self-test.
 
 These are regression executions, not additive unique cases. The candidate has passed the selected synthetic suite; ASLM/ASRM remain unsupported, full ISA and CCR, peripheral timing, exception delivery and original-ROM regression remain open. No claim of a stock firmware or physical pass. Main core unchanged and candidate not merged. No firmware, calibration, XDF, hardware or CI changes. S01/B03/B04 remain OPEN.
+
+## CPU16-DIVISION-REFERENCE-01 — selected stock-ROM regression (2026-12-05)
+
+Independent local replay, Python 3.13.5, original private evidence ZIP (CRC passed, seven ROM SHA-256 identities matched the pinned manifest). Normalized baseline core blob 6d3b53e241085d4f686af59a06cb5a3c05315d37; candidate core blob 4c23b87f4f9ed409f62b1309eb7bd9e23971dfb9 matches [30a6844](https://github.com/DDex89/neon-sbec3-firmware/tree/30a6844c3262c8f557e838baf381efae16e42d95). Archived frame/decoder/ISA dependencies unchanged. Existing runners and gen_source blob identities match the reviewed main revision 677d33c86d48f3a773311c1df0c67abc17ff338d: stock_family_c_s01_audit.py 04cdabcd8b1c40b7765ace4279574729c20e5235, stock_family_c_rekey_audit.py 12583d900a9b233c1f3411f0bce9babeacd88395, its EEPROM fixture dependency 7a8db53eaa39202cf6501fe21785d539beeed6c1, simtest.py f03dbf033e5bab25ba1f3ff45f1d0ede3052a7bd, gen_source.py 99fc644acf90f072d7495779510bc32b597f6a85. Other annotation and analysis inputs from the archived snapshot, not independently matched to current main.
+
+| Family C existing fixtures | Cases per core | Baseline | Candidate |
+|---|---:|---|---|
+| Reset marker | 64 | PASS | PASS |
+| Modeled QSPI restore | 178 | PASS | PASS |
+| Shutdown admission | 4096 | PASS | PASS |
+| Early rekey | 2 | PASS | PASS |
+| Total | 4340 | PASS | PASS |
+
+Both original 128 KB Family C images passed the unchanged archived fixtures. Rekey milestone logs match exactly. Instrumented replay counted 27 IDIV executions in rekey per core, none of the four division mnemonics in the first three fixture groups. Supplied peripheral responses only.
+
+| Stock ROM | Completed simtest model comparisons per core | Baseline / candidate | Substantive log SHA-256 |
+|---|---:|---|---|
+| 05007038 | 13310 | PASS / PASS | d0984ff7540120d617e7ba369442b072555fa5f462ce7cb0932325a3849e5598 |
+| 05293148AA | 13310 | PASS / PASS | 5b3255288d3f06bcd504ad717fd4dcf63cbd24f20c915c269fc5baf3ffb69025 |
+| 05269833AH | 13310 | PASS / PASS | cb4f4baa0decf37751c780d3ae8a0ed844f45d3ac1eaefa9e4a23ce444736f15 |
+| 05269833AI | 13310 | PASS / PASS | f6f006628a4dac85b4137a04fa5faabd9d24bb237b8f9fcca68b1ea3029f0d1c |
+| 05269834AJ | 13310 | PASS / PASS | f3518f1fd69871820532564bf9e3c051e024060e1bb714d295261e192a0ce2dc |
+| 05293190AC | 13310 | PASS / PASS | 86768b1444ea223b1a5a5826d646f2b0352835fe19d1734714bbc0111f924b6a |
+| 05032017AA | 5408 | PARTIAL / PARTIAL | 55779abcd358078c0064c63c6db2c5d8c542a00979df367a0ac8178c2b3cf7d5 |
+
+Six complete simtest runs per core: four 52-by-52 Lookup3D grids and 2494 CalcFuelPulse comparisons each, existing tolerance criteria. Complete logs identical byte-for-byte, including counts from a non-mutating wrapper around the four division methods. This is aggregate oracle/output agreement, not comparison of every pair of intermediate register values. G completes two lookup grids before both versions fail at absent PartThrottleSpark annotation key; only the matching stdout prefix (before traceback) is hashed, not full exception logs. Initial parallel reference-image run exceeded the tool time budget; rerun completed on both versions and the table records only completed results. No inferred missing table aliases. Total 85268 completed simtest comparisons per core, plus 4340 existing Family C fixtures, 89608 per core / 179216 across both cores, not additional global unique cases. The existing synthetic EDIVS preamble (17 controls per ROM) is excluded from stock comparison counts. Instrumentation counted 85874 stock IDIV instructions in simtest, plus 27 in rekey per core; no observed stock FDIV, EDIV or EDIVS in these selected runs. Thus this is useful stock IDIV-path regression, not proof of the candidate's complete division behavior on all ROM paths.
+
+**Selected stock regression PARTIAL PASS.** Family G annotation-aware fixture, complete stock path coverage, CCR/DSP, exception delivery, peripheral timing, natural Main/Shutdown and physical validation remain open. Candidate not merged; main core unchanged. No FLASH, ASM, calibration, XDF, CI, hardware or private binary publication. S01/B03/B04 remain OPEN.
