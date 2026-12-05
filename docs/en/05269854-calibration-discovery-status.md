@@ -1,6 +1,6 @@
-# 05269854 calibration discovery — consolidated status through CAL51
+# 05269854 calibration discovery — consolidated status through CAL52
 
-Updated 2026-12-05. Scope: SBEC3 stock 05269854, read-only calibration discovery and isolated research XDF generator. This is the consolidated navigation/status report, not a replacement for the underlying evidence or a new release approval. Earlier native counts are taken from the linked published protocols; they were not rerun as part of CAL48–51. S01 OPEN.
+Updated 2026-12-05. Scope: SBEC3 stock 05269854, read-only calibration discovery and isolated research XDF generator. This is the consolidated navigation/status report, not a replacement for the underlying evidence or a new release approval. Earlier native counts are taken from the linked published protocols; they were not rerun as part of CAL48–52. S01 OPEN.
 
 ## Inventory
 
@@ -47,7 +47,9 @@ CAL50 extended the lexical fixed-write census to 119 EQU definitions and both so
 
 CAL51 reviewed all 12 distinct named callees in the scoped startup interval, with 33 explicit write sites (30 fixed-Z, three computed). No unresolved or escaping branch targets in the scanned subset. Four scoped computed sites including the caller clear loop have source-derived offset-range accounting: peripheral buffer and clear ranges do not intersect the candidate arrays; two intended conditional seed writes do. Global indirect ownership and dynamic first-use remain open.
 
-[CAL31](05269854-calibration-discovery-31.md); [CAL48](05269854-calibration-discovery-48.md); [CAL49](05269854-calibration-discovery-49.md); [CAL50](05269854-calibration-discovery-50.md); [CAL51](05269854-calibration-discovery-51.md); [EEPROM audit](eeprom-128k-audit.md).
+[CAL31](05269854-calibration-discovery-31.md); [CAL48](05269854-calibration-discovery-48.md); [CAL49](05269854-calibration-discovery-49.md); [CAL50](05269854-calibration-discovery-50.md); [CAL51](05269854-calibration-discovery-51.md); [CAL52](05269854-calibration-discovery-52.md); [EEPROM audit](eeprom-128k-audit.md).
+
+CAL52 refined the 420-site indirect-write census into 98 named source sections (333 byte, 87 word writes), without newly qualifying computed destinations. Local abstract register-set stack model for the 12 scoped startup callees: 334 states, 14 return sites, 12/12 positive checks and 8/8 omitted-restore negative controls rejected. Hardware stack depth, IRQ nesting and actual CPU16 execution remain unqualified.
 
 ## Open work, ordered
 
