@@ -272,3 +272,7 @@ See [consolidated CAL status](docs/en/05269854-calibration-discovery-status.md) 
 - [CPU16-TIMING-REFERENCE-01–05 retrospective reconciliation](https://github.com/DDex89/neon-sbec3-firmware/blob/182bd85afaebea1b3dbad0798dd8b6549720ece8/docs/en/cpu16-timing-reference-01-05.md): 842/842 forms inventoried, 637/842 ordinary forms screened for nonnegative arithmetic residuals (zero negative residuals); 205 forms not yet screened by this method. Preliminary reference only, not independent per-form validation or native execution. 14 bit-branch forms, RMAC policy and BGND scalar status remain open. Use existing Work opcode matrix; do not duplicate historical checks or add firmware counts. S01/B03/B04 OPEN.
 
 - [MAIN-73 nominal adaptation admission and cadence](docs/en/main73-adaptation-admission-cadence.md): reviewed pinned source ordinary path; local counter relation verified for 32896 abstract threshold/start pairs, and stock scalar versus indexed-array option distinguished. Actual scheduling and lifecycle remain OPEN; no new CPU16 calls. B03/B04/S01 OPEN.
+
+## TCC-01 — stock 31TH source reconciliation (2026-12-05)
+
+[Canonical cross-project report](https://github.com/DDex89/neon-sbec3-firmware/blob/72659aa7480d1fb8ed0d30b3cfb62a6a3c11be8a/docs/en/tcc-stock-reconciliation-01.md) — FCC normalized module equality across four bases; SBEC3 family A structural correspondence and distinct family C structure. Static evidence only, full functional qualification OPEN. [Shared register](https://github.com/DDex89/ECU-Test-Bench/blob/main/RESEARCH_REGISTER.md).
