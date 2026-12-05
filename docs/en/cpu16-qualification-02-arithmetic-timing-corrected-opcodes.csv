@@ -1,0 +1,843 @@
+opcode,mnemonic,mode,bytes,decoder,handler_dispatch,semantic_evidence,whole_ccr_compared,suite_observations,nominal_clt,timing_status,architecture_qualification
+00,COM,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3168,8,nominal reference,OPEN
+01,DEC,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3168,8,nominal reference,OPEN
+02,NEG,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3168,8,nominal reference,OPEN
+03,INC,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3168,8,nominal reference,OPEN
+04,ASL,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3168,8,nominal reference,OPEN
+05,CLR,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3168,4,nominal reference,OPEN
+06,TST,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3168,6,nominal reference,OPEN
+08,BCLR,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_bit_byte_regression:43776,8,nominal reference,OPEN
+09,BSET,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_bit_byte_regression:43776,8,nominal reference,OPEN
+0A,BRCLR,"IND16, X",6,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_relative_branch_regression:20160,"10,14",source order conflict,OPEN
+0B,BRSET,"IND16, X",6,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_relative_branch_regression:20160,"10,14",source order conflict,OPEN
+0C,ROL,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3168,8,nominal reference,OPEN
+0D,ASR,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3168,8,nominal reference,OPEN
+0E,ROR,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3168,8,nominal reference,OPEN
+0F,LSR,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3168,8,nominal reference,OPEN
+10,COM,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3168,8,nominal reference,OPEN
+11,DEC,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3168,8,nominal reference,OPEN
+12,NEG,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3168,8,nominal reference,OPEN
+13,INC,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3168,8,nominal reference,OPEN
+14,ASL,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3168,8,nominal reference,OPEN
+15,CLR,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3168,4,nominal reference,OPEN
+16,TST,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3168,6,nominal reference,OPEN
+1700,COM,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3648,8,nominal reference,OPEN
+1701,DEC,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3648,8,nominal reference,OPEN
+1702,NEG,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3648,8,nominal reference,OPEN
+1703,INC,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3648,8,nominal reference,OPEN
+1704,ASL,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3648,8,nominal reference,OPEN
+1705,CLR,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3648,6,nominal reference,OPEN
+1706,TST,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3648,6,nominal reference,OPEN
+1708,BCLR,"IND8, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_bit_byte_regression:38016,8,nominal reference,OPEN
+1709,BSET,"IND8, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_bit_byte_regression:38016,8,nominal reference,OPEN
+170C,ROL,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3648,8,nominal reference,OPEN
+170D,ASR,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3648,8,nominal reference,OPEN
+170E,ROR,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3648,8,nominal reference,OPEN
+170F,LSR,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3648,8,nominal reference,OPEN
+1710,COM,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3648,8,nominal reference,OPEN
+1711,DEC,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3648,8,nominal reference,OPEN
+1712,NEG,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3648,8,nominal reference,OPEN
+1713,INC,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3648,8,nominal reference,OPEN
+1714,ASL,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3648,8,nominal reference,OPEN
+1715,CLR,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3648,6,nominal reference,OPEN
+1716,TST,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3648,6,nominal reference,OPEN
+1718,BCLR,"IND8, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_bit_byte_regression:38016,8,nominal reference,OPEN
+1719,BSET,"IND8, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_bit_byte_regression:38016,8,nominal reference,OPEN
+171C,ROL,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3648,8,nominal reference,OPEN
+171D,ASR,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3648,8,nominal reference,OPEN
+171E,ROR,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3648,8,nominal reference,OPEN
+171F,LSR,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3648,8,nominal reference,OPEN
+1720,COM,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3648,8,nominal reference,OPEN
+1721,DEC,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3648,8,nominal reference,OPEN
+1722,NEG,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3648,8,nominal reference,OPEN
+1723,INC,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3648,8,nominal reference,OPEN
+1724,ASL,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3648,8,nominal reference,OPEN
+1725,CLR,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3648,6,nominal reference,OPEN
+1726,TST,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3648,6,nominal reference,OPEN
+1728,BCLR,"IND8, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_bit_byte_regression:38016,8,nominal reference,OPEN
+1729,BSET,"IND8, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_bit_byte_regression:38016,8,nominal reference,OPEN
+172C,ROL,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3648,8,nominal reference,OPEN
+172D,ASR,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3648,8,nominal reference,OPEN
+172E,ROR,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3648,8,nominal reference,OPEN
+172F,LSR,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3648,8,nominal reference,OPEN
+1730,COM,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_halfcarry_regression:1024/0,8,nominal reference,OPEN
+1731,DEC,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_halfcarry_regression:1024/0,8,nominal reference,OPEN
+1732,NEG,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_halfcarry_regression:1024/0,8,nominal reference,OPEN
+1733,INC,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_halfcarry_regression:1024/0,8,nominal reference,OPEN
+1734,ASL,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_halfcarry_regression:1024/0,8,nominal reference,OPEN
+1735,CLR,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_halfcarry_regression:1024/0,6,nominal reference,OPEN
+1736,TST,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_halfcarry_regression:1024/0,6,nominal reference,OPEN
+173C,ROL,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_halfcarry_regression:1024/0,8,nominal reference,OPEN
+173D,ASR,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_halfcarry_regression:1024/0,8,nominal reference,OPEN
+173E,ROR,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_halfcarry_regression:1024/0,8,nominal reference,OPEN
+173F,LSR,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_halfcarry_regression:1024/0,8,nominal reference,OPEN
+1740,SUBA,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+1741,ADDA,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+1742,SBCA,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+1743,ADCA,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+1744,EORA,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+1745,LDAA,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:420/0,6,nominal reference,OPEN
+1746,ANDA,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+1747,ORAA,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+1748,CMPA,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+1749,BITA,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+174A,STAA,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:420/0,6,nominal reference,OPEN
+174C,CPX,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+174D,CPY,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+174E,CPZ,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+174F,CPS,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+1750,SUBA,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+1751,ADDA,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+1752,SBCA,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+1753,ADCA,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+1754,EORA,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+1755,LDAA,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:420/0,6,nominal reference,OPEN
+1756,ANDA,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+1757,ORAA,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+1758,CMPA,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+1759,BITA,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+175A,STAA,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:420/0,6,nominal reference,OPEN
+175C,CPX,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+175D,CPY,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+175E,CPZ,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+175F,CPS,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+1760,SUBA,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+1761,ADDA,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+1762,SBCA,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+1763,ADCA,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+1764,EORA,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+1765,LDAA,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:420/0,6,nominal reference,OPEN
+1766,ANDA,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+1767,ORAA,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+1768,CMPA,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+1769,BITA,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+176A,STAA,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:420/0,6,nominal reference,OPEN
+176C,CPX,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+176D,CPY,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+176E,CPZ,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+176F,CPS,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+1770,SUBA,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+1771,ADDA,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+1772,SBCA,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+1773,ADCA,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+1774,EORA,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+1775,LDAA,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:240/0,6,nominal reference,OPEN
+1776,ANDA,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+1777,ORAA,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+1778,CMPA,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+1779,BITA,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+177A,STAA,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:240/0,6,nominal reference,OPEN
+177C,CPX,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+177D,CPY,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+177E,CPZ,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+177F,CPS,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+178C,STX,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:84/0,6,nominal reference,OPEN
+178D,STY,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:588/0,6,nominal reference,OPEN
+178E,STZ,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:588/0,6,nominal reference,OPEN
+178F,STS,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:588/0,6,nominal reference,OPEN
+179C,STX,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:588/0,6,nominal reference,OPEN
+179D,STY,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:84/0,6,nominal reference,OPEN
+179E,STZ,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:588/0,6,nominal reference,OPEN
+179F,STS,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:588/0,6,nominal reference,OPEN
+17AC,STX,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:588/0,6,nominal reference,OPEN
+17AD,STY,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:588/0,6,nominal reference,OPEN
+17AE,STZ,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:84/0,6,nominal reference,OPEN
+17AF,STS,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:588/0,6,nominal reference,OPEN
+17BC,STX,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:336/0,6,nominal reference,OPEN
+17BD,STY,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:336/0,6,nominal reference,OPEN
+17BE,STZ,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:336/0,6,nominal reference,OPEN
+17BF,STS,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:336/0,6,nominal reference,OPEN
+17C0,SUBB,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+17C1,ADDB,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+17C2,SBCB,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+17C3,ADCB,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+17C4,EORB,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+17C5,LDAB,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:420/0,6,nominal reference,OPEN
+17C6,ANDB,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+17C7,ORAB,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+17C8,CMPB,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+17C9,BITB,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+17CA,STAB,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:420/0,6,nominal reference,OPEN
+17CC,LDX,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:588/0,6,nominal reference,OPEN
+17CD,LDY,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:588/0,6,nominal reference,OPEN
+17CE,LDZ,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:588/0,6,nominal reference,OPEN
+17CF,LDS,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:588/0,6,nominal reference,OPEN
+17D0,SUBB,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+17D1,ADDB,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+17D2,SBCB,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+17D3,ADCB,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+17D4,EORB,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+17D5,LDAB,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:420/0,6,nominal reference,OPEN
+17D6,ANDB,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+17D7,ORAB,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+17D8,CMPB,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+17D9,BITB,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+17DA,STAB,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:420/0,6,nominal reference,OPEN
+17DC,LDX,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:588/0,6,nominal reference,OPEN
+17DD,LDY,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:588/0,6,nominal reference,OPEN
+17DE,LDZ,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:588/0,6,nominal reference,OPEN
+17DF,LDS,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:588/0,6,nominal reference,OPEN
+17E0,SUBB,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+17E1,ADDB,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+17E2,SBCB,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+17E3,ADCB,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+17E4,EORB,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+17E5,LDAB,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:420/0,6,nominal reference,OPEN
+17E6,ANDB,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+17E7,ORAB,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+17E8,CMPB,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+17E9,BITB,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+17EA,STAB,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:420/0,6,nominal reference,OPEN
+17EC,LDX,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:588/0,6,nominal reference,OPEN
+17ED,LDY,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:588/0,6,nominal reference,OPEN
+17EE,LDZ,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:588/0,6,nominal reference,OPEN
+17EF,LDS,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:588/0,6,nominal reference,OPEN
+17F0,SUBB,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+17F1,ADDB,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+17F2,SBCB,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+17F3,ADCB,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+17F4,EORB,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+17F5,LDAB,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:240/0,6,nominal reference,OPEN
+17F6,ANDB,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+17F7,ORAB,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+17F8,CMPB,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+17F9,BITB,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+17FA,STAB,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:240/0,6,nominal reference,OPEN
+17FC,LDX,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:336/0,6,nominal reference,OPEN
+17FD,LDY,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:336/0,6,nominal reference,OPEN
+17FE,LDZ,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:336/0,6,nominal reference,OPEN
+17FF,LDS,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:336/0,6,nominal reference,OPEN
+18,BCLR,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_bit_byte_regression:43776,8,nominal reference,OPEN
+19,BSET,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_bit_byte_regression:43776,8,nominal reference,OPEN
+1A,BRCLR,"IND16, Y",6,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_relative_branch_regression:20160,"10,14",source order conflict,OPEN
+1B,BRSET,"IND16, Y",6,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_relative_branch_regression:20160,"10,14",source order conflict,OPEN
+1C,ROL,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3168,8,nominal reference,OPEN
+1D,ASR,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3168,8,nominal reference,OPEN
+1E,ROR,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3168,8,nominal reference,OPEN
+1F,LSR,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3168,8,nominal reference,OPEN
+20,COM,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3168,8,nominal reference,OPEN
+21,DEC,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3168,8,nominal reference,OPEN
+22,NEG,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3168,8,nominal reference,OPEN
+23,INC,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3168,8,nominal reference,OPEN
+24,ASL,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3168,8,nominal reference,OPEN
+25,CLR,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3168,4,nominal reference,OPEN
+26,TST,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3168,6,nominal reference,OPEN
+2700,COMW,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:2688,8,nominal reference,OPEN
+2701,DECW,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:2688,8,nominal reference,OPEN
+2702,NEGW,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:2688,8,nominal reference,OPEN
+2703,INCW,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:2688,8,nominal reference,OPEN
+2704,ASLW,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:2688,8,nominal reference,OPEN
+2705,CLRW,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:2688,6,nominal reference,OPEN
+2706,TSTW,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:2688,6,nominal reference,OPEN
+2708,BCLRW,"IND16, X",6,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_isa_inventory:8,10,nominal reference,OPEN
+2709,BSETW,"IND16, X",6,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_isa_inventory:8,10,nominal reference,OPEN
+270C,ROLW,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:2688,8,nominal reference,OPEN
+270D,ASRW,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:2688,8,nominal reference,OPEN
+270E,RORW,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:2688,8,nominal reference,OPEN
+270F,LSRW,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:2688,8,nominal reference,OPEN
+2710,COMW,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:2688,8,nominal reference,OPEN
+2711,DECW,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:2688,8,nominal reference,OPEN
+2712,NEGW,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:2688,8,nominal reference,OPEN
+2713,INCW,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:2688,8,nominal reference,OPEN
+2714,ASLW,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:2688,8,nominal reference,OPEN
+2715,CLRW,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:2688,6,nominal reference,OPEN
+2716,TSTW,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:2688,6,nominal reference,OPEN
+2718,BCLRW,"IND16, Y",6,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_isa_inventory:8,10,nominal reference,OPEN
+2719,BSETW,"IND16, Y",6,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_isa_inventory:8,10,nominal reference,OPEN
+271C,ROLW,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:2688,8,nominal reference,OPEN
+271D,ASRW,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:2688,8,nominal reference,OPEN
+271E,RORW,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:2688,8,nominal reference,OPEN
+271F,LSRW,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:2688,8,nominal reference,OPEN
+2720,COMW,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:2688,8,nominal reference,OPEN
+2721,DECW,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:2688,8,nominal reference,OPEN
+2722,NEGW,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:2688,8,nominal reference,OPEN
+2723,INCW,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:2688,8,nominal reference,OPEN
+2724,ASLW,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:2688,8,nominal reference,OPEN
+2725,CLRW,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:2688,6,nominal reference,OPEN
+2726,TSTW,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:2688,6,nominal reference,OPEN
+2728,BCLRW,"IND16, Z",6,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_isa_inventory:8,10,nominal reference,OPEN
+2729,BSETW,"IND16, Z",6,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_isa_inventory:8,10,nominal reference,OPEN
+272C,ROLW,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:2688,8,nominal reference,OPEN
+272D,ASRW,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:2688,8,nominal reference,OPEN
+272E,RORW,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:2688,8,nominal reference,OPEN
+272F,LSRW,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:2688,8,nominal reference,OPEN
+2730,COMW,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_halfcarry_regression:64/0,8,nominal reference,OPEN
+2731,DECW,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_halfcarry_regression:64/0,8,nominal reference,OPEN
+2732,NEGW,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_halfcarry_regression:64/0,8,nominal reference,OPEN
+2733,INCW,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_halfcarry_regression:64/0,8,nominal reference,OPEN
+2734,ASLW,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_halfcarry_regression:64/0,8,nominal reference,OPEN
+2735,CLRW,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_halfcarry_regression:64/0,6,nominal reference,OPEN
+2736,TSTW,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_halfcarry_regression:64/0,6,nominal reference,OPEN
+2738,BCLRW,EXT,6,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_isa_inventory:8,10,nominal reference,OPEN
+2739,BSETW,EXT,6,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_isa_inventory:8,10,nominal reference,OPEN
+273C,ROLW,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_halfcarry_regression:64/0,8,nominal reference,OPEN
+273D,ASRW,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_halfcarry_regression:64/0,8,nominal reference,OPEN
+273E,RORW,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_halfcarry_regression:64/0,8,nominal reference,OPEN
+273F,LSRW,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_halfcarry_regression:64/0,8,nominal reference,OPEN
+2740,SUBA,"E, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+2741,ADDA,"E, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+2742,SBCA,"E, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+2743,ADCA,"E, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+2744,EORA,"E, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+2745,LDAA,"E, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:420/0,6,nominal reference,OPEN
+2746,ANDA,"E, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+2747,ORAA,"E, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+2748,CMPA,"E, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+2749,BITA,"E, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+274A,STAA,"E, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:420/0,4,nominal reference,OPEN
+274C,NOP,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_system_regression:2/0,2,nominal reference,OPEN
+274D,TYX,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_transfer_regression:800/0,2,nominal reference,OPEN
+274E,TZX,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_transfer_regression:800/0,2,nominal reference,OPEN
+274F,TSX,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_transfer_regression:800/0,2,nominal reference,OPEN
+2750,SUBA,"E, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+2751,ADDA,"E, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+2752,SBCA,"E, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+2753,ADCA,"E, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+2754,EORA,"E, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+2755,LDAA,"E, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:420/0,6,nominal reference,OPEN
+2756,ANDA,"E, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+2757,ORAA,"E, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+2758,CMPA,"E, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+2759,BITA,"E, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+275A,STAA,"E, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:420/0,4,nominal reference,OPEN
+275C,TXY,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_transfer_regression:800/0,2,nominal reference,OPEN
+275E,TZY,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_transfer_regression:800/0,2,nominal reference,OPEN
+275F,TSY,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_transfer_regression:800/0,2,nominal reference,OPEN
+2760,SUBA,"E, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+2761,ADDA,"E, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+2762,SBCA,"E, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+2763,ADCA,"E, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+2764,EORA,"E, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+2765,LDAA,"E, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:420/0,6,nominal reference,OPEN
+2766,ANDA,"E, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+2767,ORAA,"E, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+2768,CMPA,"E, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+2769,BITA,"E, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+276A,STAA,"E, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:420/0,4,nominal reference,OPEN
+276C,TXZ,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_transfer_regression:800/0,2,nominal reference,OPEN
+276D,TYZ,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_transfer_regression:800/0,2,nominal reference,OPEN
+276F,TSZ,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_transfer_regression:800/0,2,nominal reference,OPEN
+2770,COME,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_unary_regression:128,2,nominal reference,OPEN
+2771,LDED,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_gap_data_regression:720/0,8,nominal reference,OPEN
+2772,NEGE,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_unary_regression:128,2,nominal reference,OPEN
+2773,STED,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_gap_data_regression:720/0,8,nominal reference,OPEN
+2774,ASLE,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_shift_mul_regression:64/0,2,nominal reference,OPEN
+2775,CLRE,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_unary_regression:128,2,nominal reference,OPEN
+2776,TSTE,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_unary_regression:128,2,nominal reference,OPEN
+2777,RTI,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_system_regression:334/0 cpu16frames:386/0,12,nominal reference,OPEN
+2778,ADE,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_register_arithmetic_regression:2048,2,nominal reference,OPEN
+2779,SDE,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_register_arithmetic_regression:2048,2,nominal reference,OPEN
+277A,XGDE,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_transfer_regression:800/0 cpu16_transfer_exchange_regression:16384/0,2,nominal reference,OPEN
+277B,TDE,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_transfer_regression:800/0 cpu16_transfer_exchange_regression:16384/0,2,nominal reference,OPEN
+277C,ROLE,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_shift_mul_regression:64/0,2,nominal reference,OPEN
+277D,ASRE,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_shift_mul_regression:64/0,2,nominal reference,OPEN
+277E,RORE,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_shift_mul_regression:64/0,2,nominal reference,OPEN
+277F,LSRE,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_shift_mul_regression:64/0,2,nominal reference,OPEN
+2780,SUBD,"E, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+2781,ADDD,"E, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+2782,SBCD,"E, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+2783,ADCD,"E, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+2784,EORD,"E, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+2785,LDD,"E, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:588/0,6,nominal reference,OPEN
+2786,ANDD,"E, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+2787,ORD,"E, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+2788,CPD,"E, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+278A,STD,"E, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:588/0,6,nominal reference,OPEN
+2790,SUBD,"E, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+2791,ADDD,"E, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+2792,SBCD,"E, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+2793,ADCD,"E, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+2794,EORD,"E, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+2795,LDD,"E, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:588/0,6,nominal reference,OPEN
+2796,ANDD,"E, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+2797,ORD,"E, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+2798,CPD,"E, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+279A,STD,"E, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:588/0,6,nominal reference,OPEN
+27A0,SUBD,"E, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+27A1,ADDD,"E, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+27A2,SBCD,"E, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+27A3,ADCD,"E, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+27A4,EORD,"E, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+27A5,LDD,"E, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:588/0,6,nominal reference,OPEN
+27A6,ANDD,"E, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+27A7,ORD,"E, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+27A8,CPD,"E, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+27AA,STD,"E, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:588/0,6,nominal reference,OPEN
+27B0,LDHI,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_dsp_state_regression:3072/0,8,nominal reference,OPEN
+27B1,TEDM,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_dsp_state_regression:1024/0,4,nominal reference,OPEN
+27B2,TEM,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_dsp_state_regression:131072/0,4,nominal reference,OPEN
+27B3,TMXED,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_dsp_state_regression:16384/0,6,nominal reference,OPEN
+27B4,TMER,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_dsp_conversion_regression:659320/0,6,nominal reference,OPEN
+27B5,TMET,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_dsp_conversion_regression:659320/0,2,nominal reference,OPEN
+27B6,ASLM,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_dsp_arithmetic_regression:480/0,4,nominal reference,OPEN
+27B7,CLRM,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_dsp_state_regression:16384/0,2,nominal reference,OPEN
+27B8,PSHMAC,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_dsp_stack_regression:16384/0,14,nominal reference,OPEN
+27B9,PULMAC,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_dsp_stack_regression:16384/0,16,nominal reference,OPEN
+27BA,ASRM,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_dsp_arithmetic_regression:480/0,4,nominal reference,OPEN
+27BB,TEKB,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_transfer_regression:800/0,2,nominal reference,OPEN
+27C0,SUBB,"E, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+27C1,ADDB,"E, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+27C2,SBCB,"E, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+27C3,ADCB,"E, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+27C4,EORB,"E, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+27C5,LDAB,"E, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:420/0,6,nominal reference,OPEN
+27C6,ANDB,"E, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+27C7,ORAB,"E, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+27C8,CMPB,"E, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+27C9,BITB,"E, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+27CA,STAB,"E, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:420/0,4,nominal reference,OPEN
+27D0,SUBB,"E, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+27D1,ADDB,"E, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+27D2,SBCB,"E, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+27D3,ADCB,"E, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+27D4,EORB,"E, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+27D5,LDAB,"E, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:420/0,6,nominal reference,OPEN
+27D6,ANDB,"E, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+27D7,ORAB,"E, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+27D8,CMPB,"E, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+27D9,BITB,"E, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+27DA,STAB,"E, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:420/0,4,nominal reference,OPEN
+27E0,SUBB,"E, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+27E1,ADDB,"E, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+27E2,SBCB,"E, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+27E3,ADCB,"E, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+27E4,EORB,"E, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+27E5,LDAB,"E, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:420/0,6,nominal reference,OPEN
+27E6,ANDB,"E, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+27E7,ORAB,"E, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+27E8,CMPB,"E, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+27E9,BITB,"E, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+27EA,STAB,"E, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:420/0,4,nominal reference,OPEN
+27F0,COMD,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_unary_regression:128,2,nominal reference,OPEN
+27F1,LPSTOP,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_system_regression:12/0,S=1:4; S=0:20 (entry only),nominal reference,OPEN
+27F2,NEGD,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_unary_regression:128,2,nominal reference,OPEN
+27F3,WAI,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_system_regression:14/0,8,nominal reference,OPEN
+27F4,ASLD,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_shift_mul_regression:64/0,2,nominal reference,OPEN
+27F5,CLRD,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_unary_regression:128,2,nominal reference,OPEN
+27F6,TSTD,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_unary_regression:128,2,nominal reference,OPEN
+27F7,RTS,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_system_regression:2/0 cpu16frames:191/0,12,nominal reference,OPEN
+27F8,SXT,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:2048/0,2,nominal reference,OPEN
+27F9,LBSR,REL16,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16frames:63/0,10,nominal reference,OPEN
+27FA,TBEK,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_transfer_regression:800/0,2,nominal reference,OPEN
+27FB,TED,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_transfer_regression:800/0 cpu16_transfer_exchange_regression:16384/0,2,nominal reference,OPEN
+27FC,ROLD,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_shift_mul_regression:64/0,2,nominal reference,OPEN
+27FD,ASRD,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_shift_mul_regression:64/0,2,nominal reference,OPEN
+27FE,RORD,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_shift_mul_regression:64/0,2,nominal reference,OPEN
+27FF,LSRD,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_shift_mul_regression:64/0,2,nominal reference,OPEN
+28,BCLR,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_bit_byte_regression:43776,8,nominal reference,OPEN
+29,BSET,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_bit_byte_regression:43776,8,nominal reference,OPEN
+2A,BRCLR,"IND16, Z",6,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_relative_branch_regression:20160,"10,14",source order conflict,OPEN
+2B,BRSET,"IND16, Z",6,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_relative_branch_regression:20160,"10,14",source order conflict,OPEN
+2C,ROL,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3168,8,nominal reference,OPEN
+2D,ASR,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3168,8,nominal reference,OPEN
+2E,ROR,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3168,8,nominal reference,OPEN
+2F,LSR,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_rmw_indexed_regression:3168,8,nominal reference,OPEN
+30,MOVB,IXP to EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_gap_data_regression:600/0,8,nominal reference,OPEN
+31,MOVW,IXP to EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_gap_data_regression:600/0,8,nominal reference,OPEN
+32,MOVB,EXT to IXP,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_gap_data_regression:600/0,8,nominal reference,OPEN
+33,MOVW,EXT to IXP,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_gap_data_regression:600/0,8,nominal reference,OPEN
+34,PSHM,IMM8,2,PASS vs bundled table,PASS both frame modes,OPEN,see suite assertions,,4+2N (registers pushed),nominal reference,OPEN
+35,PULM,IMM8,2,PASS vs bundled table,PASS both frame modes,OPEN,see suite assertions,,6+2N (registers pulled),nominal reference,OPEN
+36,BSR,REL8,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16frames:64/0,10,nominal reference,OPEN
+3700,COMA,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_unary_regression:2048,2,nominal reference,OPEN
+3701,DECA,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_unary_regression:2048,2,nominal reference,OPEN
+3702,NEGA,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_unary_regression:2048,2,nominal reference,OPEN
+3703,INCA,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_unary_regression:2048,2,nominal reference,OPEN
+3704,ASLA,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_shift_mul_regression:1024/0,2,nominal reference,OPEN
+3705,CLRA,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_unary_regression:2048,2,nominal reference,OPEN
+3706,TSTA,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_unary_regression:2048,2,nominal reference,OPEN
+3707,TBA,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_transfer_regression:800/0 cpu16_transfer_exchange_regression:16384/0,2,nominal reference,OPEN
+3708,PSHA,INH,2,PASS vs bundled table,PASS both frame modes,OPEN,see suite assertions,,4,nominal reference,OPEN
+3709,PULA,INH,2,PASS vs bundled table,PASS both frame modes,OPEN,see suite assertions,,6,nominal reference,OPEN
+370A,SBA,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_register_arithmetic_regression:524288,2,nominal reference,OPEN
+370B,ABA,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_register_arithmetic_regression:524288,2,nominal reference,OPEN
+370C,ROLA,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_shift_mul_regression:1024/0,2,nominal reference,OPEN
+370D,ASRA,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_shift_mul_regression:1024/0,2,nominal reference,OPEN
+370E,RORA,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_shift_mul_regression:1024/0,2,nominal reference,OPEN
+370F,LSRA,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_shift_mul_regression:1024/0,2,nominal reference,OPEN
+3710,COMB,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_unary_regression:2048,2,nominal reference,OPEN
+3711,DECB,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_unary_regression:2048,2,nominal reference,OPEN
+3712,NEGB,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_unary_regression:2048,2,nominal reference,OPEN
+3713,INCB,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_unary_regression:2048,2,nominal reference,OPEN
+3714,ASLB,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_shift_mul_regression:1024/0,2,nominal reference,OPEN
+3715,CLRB,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_unary_regression:2048,2,nominal reference,OPEN
+3716,TSTB,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_unary_regression:2048,2,nominal reference,OPEN
+3717,TAB,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_transfer_regression:800/0 cpu16_transfer_exchange_regression:16384/0,2,nominal reference,OPEN
+3718,PSHB,INH,2,PASS vs bundled table,PASS both frame modes,OPEN,see suite assertions,,4,nominal reference,OPEN
+3719,PULB,INH,2,PASS vs bundled table,PASS both frame modes,OPEN,see suite assertions,,6,nominal reference,OPEN
+371A,XGAB,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_transfer_regression:800/0 cpu16_transfer_exchange_regression:16384/0,2,nominal reference,OPEN
+371B,CBA,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_register_arithmetic_regression:524288,2,nominal reference,OPEN
+371C,ROLB,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_shift_mul_regression:1024/0,2,nominal reference,OPEN
+371D,ASRB,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_shift_mul_regression:1024/0,2,nominal reference,OPEN
+371E,RORB,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_shift_mul_regression:1024/0,2,nominal reference,OPEN
+371F,LSRB,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_shift_mul_regression:1024/0,2,nominal reference,OPEN
+3720,SWI,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_system_regression:162/0,16,nominal reference,OPEN
+3721,DAA,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_gap_data_regression:40000/6,2,nominal reference,OPEN
+3722,ACE,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_dsp_arithmetic_regression:23520/0,2,nominal reference,OPEN
+3723,ACED,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_dsp_arithmetic_regression:23520/0,4,nominal reference,OPEN
+3724,MUL,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_shift_mul_regression:131072/0,10,nominal reference,OPEN
+3725,EMUL,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_shift_mul_regression:512/0,10,nominal reference,OPEN
+3726,EMULS,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_shift_mul_regression:512/0,8,nominal reference,OPEN
+3727,FMULS,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_shift_mul_regression:512/0,8,nominal reference,OPEN
+3728,EDIV,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_shift_mul_regression:3840/0 cpu16_division_reference_regression:4320/480,24,nominal reference,OPEN
+3729,EDIVS,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_shift_mul_regression:3120/0 cpu16_division_reference_regression:3552/1568,38,nominal reference,OPEN
+372A,IDIV,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_shift_mul_regression:480/0 cpu16_division_reference_regression:3200/0,22,nominal reference,OPEN
+372B,FDIV,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_shift_mul_regression:240/0 cpu16_division_reference_regression:3200/0,22,nominal reference,OPEN
+372C,TPD,INH,2,PASS vs bundled table,PASS both frame modes,OPEN,see suite assertions,,2,nominal reference,OPEN
+372D,TDP,INH,2,PASS vs bundled table,PASS both frame modes,OPEN,see suite assertions,,4,nominal reference,OPEN
+372F,TDMSK,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_dsp_state_regression:131072/0,2,nominal reference,OPEN
+3730,SUBE,IMM16,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,4,nominal reference,OPEN
+3731,ADDE,IMM16,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,4,nominal reference,OPEN
+3732,SBCE,IMM16,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,4,nominal reference,OPEN
+3733,ADCE,IMM16,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,4,nominal reference,OPEN
+3734,EORE,IMM16,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,4,nominal reference,OPEN
+3735,LDE,IMM16,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:28/0,4,nominal reference,OPEN
+3736,ANDE,IMM16,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,4,nominal reference,OPEN
+3737,ORE,IMM16,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,4,nominal reference,OPEN
+3738,CPE,IMM16,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,4,nominal reference,OPEN
+373A,ANDP,IMM16,4,PASS vs bundled table,PASS both frame modes,OPEN,see suite assertions,,4,nominal reference,OPEN
+373B,ORP,IMM16,4,PASS vs bundled table,PASS both frame modes,OPEN,see suite assertions,,4,nominal reference,OPEN
+373C,AIX,IMM16,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_register_arithmetic_regression:512,4,nominal reference,OPEN
+373D,AIY,IMM16,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_register_arithmetic_regression:512,4,nominal reference,OPEN
+373E,AIZ,IMM16,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_register_arithmetic_regression:512,4,nominal reference,OPEN
+373F,AIS,IMM16,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_register_arithmetic_regression:512,4,nominal reference,OPEN
+3740,SUBE,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+3741,ADDE,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+3742,SBCE,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+3743,ADCE,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+3744,EORE,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+3745,LDE,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:588/0,6,nominal reference,OPEN
+3746,ANDE,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+3747,ORE,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+3748,CPE,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+374A,STE,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:588/0,6,nominal reference,OPEN
+374C,XGEX,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_transfer_regression:800/0 cpu16_transfer_exchange_regression:16384/0,2,nominal reference,OPEN
+374D,AEX,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_register_arithmetic_regression:512,2,nominal reference,OPEN
+374E,TXS,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_transfer_regression:800/0,2,nominal reference,OPEN
+374F,ABX,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_register_arithmetic_regression:512,2,nominal reference,OPEN
+3750,SUBE,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+3751,ADDE,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+3752,SBCE,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+3753,ADCE,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+3754,EORE,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+3755,LDE,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:588/0,6,nominal reference,OPEN
+3756,ANDE,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+3757,ORE,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+3758,CPE,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+375A,STE,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:588/0,6,nominal reference,OPEN
+375C,XGEY,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_transfer_regression:800/0 cpu16_transfer_exchange_regression:16384/0,2,nominal reference,OPEN
+375D,AEY,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_register_arithmetic_regression:512,2,nominal reference,OPEN
+375E,TYS,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_transfer_regression:800/0,2,nominal reference,OPEN
+375F,ABY,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_register_arithmetic_regression:512,2,nominal reference,OPEN
+3760,SUBE,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+3761,ADDE,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+3762,SBCE,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+3763,ADCE,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+3764,EORE,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+3765,LDE,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:588/0,6,nominal reference,OPEN
+3766,ANDE,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+3767,ORE,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+3768,CPE,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+376A,STE,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:588/0,6,nominal reference,OPEN
+376C,XGEZ,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_transfer_regression:800/0 cpu16_transfer_exchange_regression:16384/0,2,nominal reference,OPEN
+376D,AEZ,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_register_arithmetic_regression:512,2,nominal reference,OPEN
+376E,TZS,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_transfer_regression:800/0,2,nominal reference,OPEN
+376F,ABZ,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_register_arithmetic_regression:512,2,nominal reference,OPEN
+3770,SUBE,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+3771,ADDE,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+3772,SBCE,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+3773,ADCE,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+3774,EORE,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+3775,LDE,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:336/0,6,nominal reference,OPEN
+3776,ANDE,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+3777,ORE,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+3778,CPE,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+377A,STE,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:336/0,6,nominal reference,OPEN
+377C,CPX,IMM16,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,4,nominal reference,OPEN
+377D,CPY,IMM16,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,4,nominal reference,OPEN
+377E,CPZ,IMM16,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,4,nominal reference,OPEN
+377F,CPS,IMM16,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,4,nominal reference,OPEN
+3780,LBRA,REL16,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_relative_branch_regression:1344,6,nominal reference,OPEN
+3781,LBRN,REL16,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_relative_branch_regression:1344,6,nominal reference,OPEN
+3782,LBHI,REL16,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_relative_branch_regression:1344,taken=6; not_taken=4,nominal reference,OPEN
+3783,LBLS,REL16,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_relative_branch_regression:1344,taken=6; not_taken=4,nominal reference,OPEN
+3784,LBCC,REL16,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_relative_branch_regression:1344,taken=6; not_taken=4,nominal reference,OPEN
+3785,LBCS,REL16,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_relative_branch_regression:1344,taken=6; not_taken=4,nominal reference,OPEN
+3786,LBNE,REL16,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_relative_branch_regression:1344,taken=6; not_taken=4,nominal reference,OPEN
+3787,LBEQ,REL16,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_relative_branch_regression:1344,taken=6; not_taken=4,nominal reference,OPEN
+3788,LBVC,REL16,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_relative_branch_regression:1344,taken=6; not_taken=4,nominal reference,OPEN
+3789,LBVS,REL16,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_relative_branch_regression:1344,taken=6; not_taken=4,nominal reference,OPEN
+378A,LBPL,REL16,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_relative_branch_regression:1344,taken=6; not_taken=4,nominal reference,OPEN
+378B,LBMI,REL16,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_relative_branch_regression:1344,taken=6; not_taken=4,nominal reference,OPEN
+378C,LBGE,REL16,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_relative_branch_regression:1344,taken=6; not_taken=4,nominal reference,OPEN
+378D,LBLT,REL16,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_relative_branch_regression:1344,taken=6; not_taken=4,nominal reference,OPEN
+378E,LBGT,REL16,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_relative_branch_regression:1344,taken=6; not_taken=4,nominal reference,OPEN
+378F,LBLE,REL16,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_relative_branch_regression:1344,taken=6; not_taken=4,nominal reference,OPEN
+3790,LBMV,REL16,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_dsp_arithmetic_regression:80/0,taken=6; not_taken=4,nominal reference,OPEN
+3791,LBEV,REL16,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_dsp_arithmetic_regression:80/0,taken=6; not_taken=4,nominal reference,OPEN
+379C,TBXK,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_transfer_regression:800/0,2,nominal reference,OPEN
+379D,TBYK,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_transfer_regression:800/0,2,nominal reference,OPEN
+379E,TBZK,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_transfer_regression:800/0,2,nominal reference,OPEN
+379F,TBSK,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_transfer_regression:800/0,2,nominal reference,OPEN
+37A6,BGND,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_system_regression:163/0,N/A,no nominal scalar,OPEN
+37AC,TXKB,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_transfer_regression:800/0,2,nominal reference,OPEN
+37AD,TYKB,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_transfer_regression:800/0,2,nominal reference,OPEN
+37AE,TZKB,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_transfer_regression:800/0,2,nominal reference,OPEN
+37AF,TSKB,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_transfer_regression:800/0,2,nominal reference,OPEN
+37B0,SUBD,IMM16,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_regression:484/0 cpu16_alu_forms_regression:648/0,4,nominal reference,OPEN
+37B1,ADDD,IMM16,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_regression:484/0 cpu16_alu_forms_regression:648/0,4,nominal reference,OPEN
+37B2,SBCD,IMM16,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_regression:484/0 cpu16_alu_forms_regression:648/0,4,nominal reference,OPEN
+37B3,ADCD,IMM16,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_regression:484/0 cpu16_alu_forms_regression:648/0,4,nominal reference,OPEN
+37B4,EORD,IMM16,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_regression:484/0 cpu16_alu_forms_regression:648/0,4,nominal reference,OPEN
+37B5,LDD,IMM16,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:28/0,4,nominal reference,OPEN
+37B6,ANDD,IMM16,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_regression:484/0 cpu16_alu_forms_regression:648/0,4,nominal reference,OPEN
+37B7,ORD,IMM16,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_regression:484/0 cpu16_alu_forms_regression:648/0,4,nominal reference,OPEN
+37B8,CPD,IMM16,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_regression:484/0 cpu16_alu_forms_regression:648/0,4,nominal reference,OPEN
+37BC,LDX,IMM16,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:28/0,4,nominal reference,OPEN
+37BD,LDY,IMM16,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:28/0,4,nominal reference,OPEN
+37BE,LDZ,IMM16,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:28/0,4,nominal reference,OPEN
+37BF,LDS,IMM16,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:28/0,4,nominal reference,OPEN
+37C0,SUBD,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+37C1,ADDD,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+37C2,SBCD,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+37C3,ADCD,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+37C4,EORD,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+37C5,LDD,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:588/0,6,nominal reference,OPEN
+37C6,ANDD,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+37C7,ORD,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+37C8,CPD,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+37CA,STD,"IND16, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:588/0,6,nominal reference,OPEN
+37CC,XGDX,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_transfer_regression:800/0 cpu16_transfer_exchange_regression:16384/0,2,nominal reference,OPEN
+37CD,ADX,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_register_arithmetic_regression:512,2,nominal reference,OPEN
+37D0,SUBD,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+37D1,ADDD,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+37D2,SBCD,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+37D3,ADCD,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+37D4,EORD,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+37D5,LDD,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:588/0,6,nominal reference,OPEN
+37D6,ANDD,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+37D7,ORD,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+37D8,CPD,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+37DA,STD,"IND16, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:588/0,6,nominal reference,OPEN
+37DC,XGDY,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_transfer_regression:800/0 cpu16_transfer_exchange_regression:16384/0,2,nominal reference,OPEN
+37DD,ADY,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_register_arithmetic_regression:512,2,nominal reference,OPEN
+37E0,SUBD,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+37E1,ADDD,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+37E2,SBCD,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+37E3,ADCD,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+37E4,EORD,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+37E5,LDD,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:588/0,6,nominal reference,OPEN
+37E6,ANDD,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+37E7,ORD,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+37E8,CPD,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+37EA,STD,"IND16, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:588/0,6,nominal reference,OPEN
+37EC,XGDZ,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_register_transfer_regression:800/0 cpu16_transfer_exchange_regression:16384/0,2,nominal reference,OPEN
+37ED,ADZ,INH,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_register_arithmetic_regression:512,2,nominal reference,OPEN
+37F0,SUBD,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+37F1,ADDD,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+37F2,SBCD,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+37F3,ADCD,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+37F4,EORD,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+37F5,LDD,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:336/0,6,nominal reference,OPEN
+37F6,ANDD,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+37F7,ORD,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+37F8,CPD,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+37FA,STD,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:336/0,6,nominal reference,OPEN
+37FC,TPA,INH,2,PASS vs bundled table,PASS both frame modes,OPEN,see suite assertions,,2,nominal reference,OPEN
+37FD,TAP,INH,2,PASS vs bundled table,PASS both frame modes,OPEN,see suite assertions,,4,nominal reference,OPEN
+37FE,MOVB,EXT to EXT,6,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_gap_data_regression:600/0,10,nominal reference,OPEN
+37FF,MOVW,EXT to EXT,6,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_gap_data_regression:600/0,10,nominal reference,OPEN
+38,BCLR,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_bit_byte_regression:35136,8,nominal reference,OPEN
+39,BSET,EXT,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_bit_byte_regression:35136,8,nominal reference,OPEN
+3A,BRCLR,EXT,6,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_relative_branch_regression:11520,"10,14",source order conflict,OPEN
+3B,BRSET,EXT,6,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_relative_branch_regression:11520,"10,14",source order conflict,OPEN
+3C,AIX,IMM8,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_register_arithmetic_regression:512,2,nominal reference,OPEN
+3D,AIY,IMM8,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_register_arithmetic_regression:512,2,nominal reference,OPEN
+3E,AIZ,IMM8,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_register_arithmetic_regression:512,2,nominal reference,OPEN
+3F,AIS,IMM8,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_register_arithmetic_regression:512,2,nominal reference,OPEN
+40,SUBA,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+41,ADDA,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+42,SBCA,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+43,ADCA,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+44,EORA,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+45,LDAA,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:300/0,6,nominal reference,OPEN
+46,ANDA,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+47,ORAA,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+48,CMPA,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+49,BITA,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+4A,STAA,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:300/0,4,nominal reference,OPEN
+4B,JMP,"IND20, X",4,PASS vs bundled table,PASS both frame modes,OPEN,see suite assertions,,8,nominal reference,OPEN
+4C,CPX,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+4D,CPY,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+4E,CPZ,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+4F,CPS,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+50,SUBA,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+51,ADDA,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+52,SBCA,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+53,ADCA,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+54,EORA,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+55,LDAA,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:300/0,6,nominal reference,OPEN
+56,ANDA,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+57,ORAA,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+58,CMPA,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+59,BITA,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+5A,STAA,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:300/0,4,nominal reference,OPEN
+5B,JMP,"IND20, Y",4,PASS vs bundled table,PASS both frame modes,OPEN,see suite assertions,,8,nominal reference,OPEN
+5C,CPX,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+5D,CPY,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+5E,CPZ,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+5F,CPS,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+60,SUBA,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+61,ADDA,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+62,SBCA,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+63,ADCA,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+64,EORA,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+65,LDAA,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:300/0,6,nominal reference,OPEN
+66,ANDA,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+67,ORAA,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+68,CMPA,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+69,BITA,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+6A,STAA,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:300/0,4,nominal reference,OPEN
+6B,JMP,"IND20, Z",4,PASS vs bundled table,PASS both frame modes,OPEN,see suite assertions,,8,nominal reference,OPEN
+6C,CPX,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+6D,CPY,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+6E,CPZ,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+6F,CPS,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+70,SUBA,IMM8,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_regression:262144/0 cpu16_alu_forms_regression:648/0,2,nominal reference,OPEN
+71,ADDA,IMM8,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_regression:262144/0 cpu16_alu_forms_regression:648/0 cpu16_rmw_halfcarry_regression:8192/0,2,nominal reference,OPEN
+72,SBCA,IMM8,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_regression:484/0 cpu16_alu8_exhaustive:262144/0 cpu16_alu_forms_regression:648/0,2,nominal reference,OPEN
+73,ADCA,IMM8,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_regression:484/0 cpu16_alu8_exhaustive:262144/0 cpu16_alu_forms_regression:648/0 cpu16_rmw_halfcarry_regression:8192/0,2,nominal reference,OPEN
+74,EORA,IMM8,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_regression:484/0 cpu16_alu8_exhaustive:262144/0 cpu16_alu_forms_regression:648/0,2,nominal reference,OPEN
+75,LDAA,IMM8,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:20/0,2,nominal reference,OPEN
+76,ANDA,IMM8,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_regression:484/0 cpu16_alu8_exhaustive:262144/0 cpu16_alu_forms_regression:648/0,2,nominal reference,OPEN
+77,ORAA,IMM8,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_regression:484/0 cpu16_alu8_exhaustive:262144/0 cpu16_alu_forms_regression:648/0,2,nominal reference,OPEN
+78,CMPA,IMM8,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_regression:484/0 cpu16_alu8_exhaustive:262144/0 cpu16_alu_forms_regression:648/0,2,nominal reference,OPEN
+79,BITA,IMM8,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_regression:484/0 cpu16_alu8_exhaustive:262144/0 cpu16_alu_forms_regression:648/0,2,nominal reference,OPEN
+7A,JMP,EXT20,4,PASS vs bundled table,PASS both frame modes,OPEN,see suite assertions,,6,nominal reference,OPEN
+7B,MAC,IMM8,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_mac_regression:6568/6,12,nominal reference,OPEN
+7C,ADDE,IMM8,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,2,nominal reference,OPEN
+80,SUBD,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+81,ADDD,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+82,SBCD,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+83,ADCD,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+84,EORD,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+85,LDD,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:420/0,6,nominal reference,OPEN
+86,ANDD,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+87,ORD,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+88,CPD,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+89,JSR,"IND20, X",4,PASS vs bundled table,PASS both frame modes,OPEN,see suite assertions,,12,nominal reference,OPEN
+8A,STD,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:420/0,4,nominal reference,OPEN
+8B,BRSET,"IND8, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_relative_branch_regression:14400,"10,12",source order conflict,OPEN
+8C,STX,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:60/0,4,nominal reference,OPEN
+8D,STY,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:420/0,4,nominal reference,OPEN
+8E,STZ,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:420/0,4,nominal reference,OPEN
+8F,STS,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:420/0,4,nominal reference,OPEN
+90,SUBD,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+91,ADDD,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+92,SBCD,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+93,ADCD,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+94,EORD,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+95,LDD,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:420/0,6,nominal reference,OPEN
+96,ANDD,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+97,ORD,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+98,CPD,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+99,JSR,"IND20, Y",4,PASS vs bundled table,PASS both frame modes,OPEN,see suite assertions,,12,nominal reference,OPEN
+9A,STD,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:420/0,4,nominal reference,OPEN
+9B,BRSET,"IND8, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_relative_branch_regression:14400,"10,12",source order conflict,OPEN
+9C,STX,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:420/0,4,nominal reference,OPEN
+9D,STY,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:60/0,4,nominal reference,OPEN
+9E,STZ,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:420/0,4,nominal reference,OPEN
+9F,STS,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:420/0,4,nominal reference,OPEN
+A0,SUBD,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+A1,ADDD,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+A2,SBCD,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+A3,ADCD,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+A4,EORD,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+A5,LDD,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:420/0,6,nominal reference,OPEN
+A6,ANDD,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+A7,ORD,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+A8,CPD,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+A9,JSR,"IND20, Z",4,PASS vs bundled table,PASS both frame modes,OPEN,see suite assertions,,12,nominal reference,OPEN
+AA,STD,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:420/0,4,nominal reference,OPEN
+AB,BRSET,"IND8, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_relative_branch_regression:14400,"10,12",source order conflict,OPEN
+AC,STX,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:420/0,4,nominal reference,OPEN
+AD,STY,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:420/0,4,nominal reference,OPEN
+AE,STZ,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:60/0,4,nominal reference,OPEN
+AF,STS,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:420/0,4,nominal reference,OPEN
+B0,BRA,REL8,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_relative_branch_regression:1344,6,nominal reference,OPEN
+B1,BRN,REL8,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_relative_branch_regression:1344,2,nominal reference,OPEN
+B2,BHI,REL8,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_relative_branch_regression:1344,taken=6; not_taken=2,nominal reference,OPEN
+B3,BLS,REL8,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_relative_branch_regression:1344,taken=6; not_taken=2,nominal reference,OPEN
+B4,BCC,REL8,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_relative_branch_regression:1344,taken=6; not_taken=2,nominal reference,OPEN
+B5,BCS,REL8,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_relative_branch_regression:1344,taken=6; not_taken=2,nominal reference,OPEN
+B6,BNE,REL8,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_relative_branch_regression:1344,taken=6; not_taken=2,nominal reference,OPEN
+B7,BEQ,REL8,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_relative_branch_regression:1344,taken=6; not_taken=2,nominal reference,OPEN
+B8,BVC,REL8,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_relative_branch_regression:1344,taken=6; not_taken=2,nominal reference,OPEN
+B9,BVS,REL8,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_relative_branch_regression:1344,taken=6; not_taken=2,nominal reference,OPEN
+BA,BPL,REL8,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_relative_branch_regression:1344,taken=6; not_taken=2,nominal reference,OPEN
+BB,BMI,REL8,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_relative_branch_regression:1344,taken=6; not_taken=2,nominal reference,OPEN
+BC,BGE,REL8,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_relative_branch_regression:1344,taken=6; not_taken=2,nominal reference,OPEN
+BD,BLT,REL8,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_relative_branch_regression:1344,taken=6; not_taken=2,nominal reference,OPEN
+BE,BGT,REL8,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_relative_branch_regression:1344,taken=6; not_taken=2,nominal reference,OPEN
+BF,BLE,REL8,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_relative_branch_regression:1344,taken=6; not_taken=2,nominal reference,OPEN
+C0,SUBB,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+C1,ADDB,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+C2,SBCB,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+C3,ADCB,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+C4,EORB,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+C5,LDAB,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:300/0,6,nominal reference,OPEN
+C6,ANDB,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+C7,ORAB,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+C8,CMPB,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+C9,BITB,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+CA,STAB,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:300/0,4,nominal reference,OPEN
+CB,BRCLR,"IND8, X",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_relative_branch_regression:14400,"10,12",source order conflict,OPEN
+CC,LDX,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:420/0,6,nominal reference,OPEN
+CD,LDY,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:420/0,6,nominal reference,OPEN
+CE,LDZ,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:420/0,6,nominal reference,OPEN
+CF,LDS,"IND8, X",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:420/0,6,nominal reference,OPEN
+D0,SUBB,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+D1,ADDB,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+D2,SBCB,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+D3,ADCB,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+D4,EORB,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+D5,LDAB,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:300/0,6,nominal reference,OPEN
+D6,ANDB,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+D7,ORAB,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+D8,CMPB,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+D9,BITB,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+DA,STAB,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:300/0,4,nominal reference,OPEN
+DB,BRCLR,"IND8, Y",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_relative_branch_regression:14400,"10,12",source order conflict,OPEN
+DC,LDX,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:420/0,6,nominal reference,OPEN
+DD,LDY,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:420/0,6,nominal reference,OPEN
+DE,LDZ,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:420/0,6,nominal reference,OPEN
+DF,LDS,"IND8, Y",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:420/0,6,nominal reference,OPEN
+E0,SUBB,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+E1,ADDB,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+E2,SBCB,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+E3,ADCB,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+E4,EORB,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+E5,LDAB,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:300/0,6,nominal reference,OPEN
+E6,ANDB,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+E7,ORAB,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+E8,CMPB,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+E9,BITB,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,6,nominal reference,OPEN
+EA,STAB,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:300/0,4,nominal reference,OPEN
+EB,BRCLR,"IND8, Z",4,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_relative_branch_regression:14400,"10,12",source order conflict,OPEN
+EC,LDX,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:420/0,6,nominal reference,OPEN
+ED,LDY,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:420/0,6,nominal reference,OPEN
+EE,LDZ,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:420/0,6,nominal reference,OPEN
+EF,LDS,"IND8, Z",2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:420/0,6,nominal reference,OPEN
+F0,SUBB,IMM8,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu8_exhaustive:262144/0 cpu16_alu_forms_regression:648/0,2,nominal reference,OPEN
+F1,ADDB,IMM8,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu8_exhaustive:262144/0 cpu16_alu_forms_regression:648/0 cpu16_rmw_halfcarry_regression:8192/0,2,nominal reference,OPEN
+F2,SBCB,IMM8,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu8_exhaustive:262144/0 cpu16_alu_forms_regression:648/0,2,nominal reference,OPEN
+F3,ADCB,IMM8,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu8_exhaustive:262144/0 cpu16_alu_forms_regression:648/0 cpu16_rmw_halfcarry_regression:8192/0,2,nominal reference,OPEN
+F4,EORB,IMM8,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu8_exhaustive:262144/0 cpu16_alu_forms_regression:648/0,2,nominal reference,OPEN
+F5,LDAB,IMM8,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_memory_regression:20/0,2,nominal reference,OPEN
+F6,ANDB,IMM8,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu8_exhaustive:262144/0 cpu16_alu_forms_regression:648/0,2,nominal reference,OPEN
+F7,ORAB,IMM8,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu8_exhaustive:262144/0 cpu16_alu_forms_regression:648/0,2,nominal reference,OPEN
+F8,CMPB,IMM8,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu8_exhaustive:262144/0 cpu16_alu_forms_regression:648/0,2,nominal reference,OPEN
+F9,BITB,IMM8,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu8_exhaustive:262144/0 cpu16_alu_forms_regression:648/0,2,nominal reference,OPEN
+FA,JSR,EXT20,4,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16frames:63/0,10,nominal reference,OPEN
+FB,RMAC,IMM8,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,see suite assertions,cpu16_mac_regression:2524/6,6+12N (iterations),iteration semantics open,OPEN
+FC,ADDD,IMM8,2,PASS vs bundled table,PASS both frame modes,targeted suite observations,selected inputs,cpu16_alu_forms_regression:648/0,2,nominal reference,OPEN
