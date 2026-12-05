@@ -193,3 +193,22 @@ AI and AJ match byte for byte over the full indicated caller span, including the
 Three separate no-completion controls start at the two EEPROM calls before the selector. Even with EEPROM request flags clear, `EepromWriteQueue` can issue background QSPI work there. The instruction model observes an SPCR2 write and the polling path before reaching the selector after 1,660 instructions per ROM. An exploratory 1,000-instruction budget was too short for this control. These controls describe the no-completion software path in the model. Peripheral completion, post-write verification and persistence stay open.
 
 Rerun output matched the saved local log. Runner SHA-256 `37655a2b8fb24cd66d3397f189e6a33b0b131bde4c8870018fd65943be8925f7`, Git blob `30b39351fde5f44e904087b151a12d2e0ca72e3b`; local log SHA-256 `db3ac37df24a0eb91ac67849f323a4d14ad73e02ab5234597ae6b4cb00f164d1`. Actual IRQ admission, asynchronous peripheral completion, continuous Main, Shutdown and HIL remain open. S01/B03/B04 OPEN. No firmware, ASM, FLASH, calibration, XDF, CI or private ROM changes.
+
+## Selected background QSPI read before CCD Main — 2026-12-05
+
+Evidence ID `SBEC3-stock/S01-CCD-MAIN-QSPI-READ`. The [runner](../../tools/stock_s01_ccd_main_qspi_audit.py) extends the preceding selected Main slice through its two EEPROM predecessor calls. It executes the original image of `05269833AI`, `05293190AC` and `05269834AJ` from the foreground `EepromWriteService` call to the instruction after `BusEepromWrite`, before `HighRpmTimerUpdate`. Each ROM matches the published SHA-256 manifest. Stock CCD selection is unmodified. The fixture supplies IPL0, no pending EEPROM write request and one previously ready ordinary CCD frame. Hardware responses are supplied by a read-only QSPI fixture at the modeled status-read boundary. No actual EEPROM is used.
+
+| Supplied condition | Executions across three ROMs and two cursor starts |
+|---|---:|
+| Status and background read complete at the first poll | 6 PASS |
+| Both complete at the third poll | 6 PASS |
+| Status reports EEPROM busy | 6 PASS |
+| Status completes and background read never gets SPIF | 6 PASS |
+| Software already marks QSPI in use | 6 PASS |
+| Total | 30/30 PASS |
+
+The checked cursors traverse the first two stock scan rows, selecting EEPROM read offsets $0000/$0001 and destinations $F8AD0/$F8AD1. The twelve completed reads update the corresponding destination before the CCD selector. A busy EEPROM ends after its status reply and a claimed QSPI produces no new transfer in these cases. With SPIF withheld on the background read, the stock polling path observes 255 status polls, signals the timeout and preserves the previous destination. The cursor advances on completed reads, busy status and read timeout. It stays unchanged when QSPI is already marked in use. Each case checks CCD consumption, IPL/stack restoration and exclusion of writes to the RING workspace, the EEPROM request block and FLASH. The fixture checks only selected status/read selectors. No EEPROM programming transaction is included.
+
+Python 3.14.3 repeat matched the saved local log. Runner SHA-256 `33edf9e57079f73b38e89bd4ebf3195f0b3f278e2723851264b5defde1664f24`, Git blob `b5b100a415e06a6dba543eea376afee951bafed1`. Local log SHA-256 `3dee97e974870bfbb96fa3c5f19799c4ca92043f98aa991d09fe03547e734095`. Observed 50–937 modeled instructions through the selected foreground slice. Poll counts and instructions describe the fixture and software path, with no hardware timing measurement. Earlier no-completion controls and CCD byte/IRQ composition are excluded from these 30 cases.
+
+Actual asynchronous QSPI completion, autonomous IRQ admission, continuous Main and Shutdown/HIL remain open. S01/B03/B04 OPEN. No firmware, ASM, FLASH, calibration, XDF, CI or private ROM publication.
