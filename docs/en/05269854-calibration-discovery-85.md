@@ -1,0 +1,9 @@
+# CAL-DISCOVERY-85 — complete table identity crosswalk
+
+2026-12-05. Preflight current Stock consolidated status/index and Bench register/worklist read. MAIN73 first-use ordering and CPU16-Q03/HC11-114 are separately owned; no duplicate execution. CAL82 geometry and CAL84 scalar evidence reused.
+
+Created [machine-readable table crosswalk](05269854-calibration-discovery-85-table-crosswalk.json) from eight exact published input blobs (source pins listed in JSON). Actual scoped JavaScript lexical extraction of known XDF files and manifest/ledger joins, 18/18 explicit consistency checks PASS. Published commit f452027b6ccc723c91b12c41aa64c8fc505c44a3, blob f9841bbe98862cc98fa828782fc2b0eff58e1539. JSON readback exactly equals generated data. No general XML parser or native execution used.
+
+347 ordinary table definitions: six canonical, 39 additional curated, 302 additional research-only. All six canonical and 45 curated table IDs preserved. All 348 table definitions correspond to unique active ledger identities, including the one previously qualified separate-class node. Of the 39 separately inventoried structures, one is represented, 38 remain outside XDF; no new admission or semantic interpretation. Combining CAL84's 76 numeric/flag definitions with the 348 table nodes gives exactly 424 distinct keys and 424 distinct IDs, all matching the complete active ledger. Prior geometry evidence is referenced, not rerun or counted as new coverage.
+
+CAL85 closes the inventory-to-identity crosswalk for existing published definitions, not discovery completeness, functional semantics, physical calibration or release approval. No new ROM read, ECU execution, calibration change, XDF change, generator change or hardware/CI activity. Physical qualification and adaptation lifecycle OPEN, historical Lookup2D BLOCKED_PROVENANCE, Windows/TunerPro DEFERRED_POST_S01; B03/B04/S01 OPEN.
