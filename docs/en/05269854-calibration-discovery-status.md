@@ -1,4 +1,4 @@
-# 05269854 calibration discovery — consolidated status through CAL82
+# 05269854 calibration discovery — consolidated status through CAL83
 
 Updated 2026-12-05. Scope: SBEC3 stock 05269854, read-only calibration discovery and isolated research XDF generator. This is the consolidated navigation/status report, not a replacement for the underlying evidence or a new release approval. Earlier native counts are taken from the linked published protocols; they were not rerun as part of CAL48–60. S01 OPEN.
 
@@ -110,6 +110,8 @@ CAL80 native synthetic publication lifecycle on current CAL79 helper: 10/10 PASS
 CAL81 actual-file regeneration: exact curated/canonical XDF recovered from two newer archives, original ROM SHA-256 verified, 18 selected input Git blobs match current repository (plus CAL21 layout). Init/reuse/check and legacy generation exit 0, two XDF outputs identical, all three historical CAL36/43 artifact hashes reproduced. Final inventory 424 (348 tables, 49 constants, 27 flags); intermediate generator count differs. Existing integration suite 17/17 PASS, envelope PASS, strict geometry 347 matched with one extra CondList2FF1 and exit 1. Eleven actual class-shape checks PASS; no waiver or new admission. Current helper Linux actual-file gap closed, Windows/TunerPro deferred, no new stock execution. [CAL81](05269854-calibration-discovery-81.md).
 
 CAL82 actual artifact publication: exact historical legacy XDF, identity-managed XDF and allocation ledger regenerated, all SHA-256 pins reproduced; three files published under docs/research/cal81 and readback blob checks PASS. New full research geometry checker PASS (347 ordinary + one independently validated condition-list node); existing ordinary-only checker untouched and remains FAIL for the complete XDF. 15/15 native regression checks PASS, including 14 negative controls; envelope PASS. Geometry only, no release or physical/semantic qualification. [Artifacts](../research/cal81/README.md); [CAL82](05269854-calibration-discovery-82.md).
+
+CAL83 combined pinned-snapshot verifier: 11 local/current GitHub input identities match; three historical SHA-256 pins, existing geometry/envelope checks, 424 ledger items, 37/121 preserved IDs and non-ID XML equality all PASS. New native CLI regression 8/8 twice with identical stdout; changed/missing files rejected without modifying inputs. No new ECU or geometry coverage. [CAL83](05269854-calibration-discovery-83.md).
 
 ## Open work, ordered
 
