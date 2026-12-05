@@ -98,6 +98,8 @@ for 3,072 CPU16 cases. With a 32.768 kHz reference and a locked PLL,
 the calculated system clock is 16.777216 MHz, one TCNT count is
 0.953674 µs, and the counter wraps every 62.5 ms. Use the measured
 timebase for the identified board.
+
+**S02 nominal timebase reconciliation (2026-12-05).** The values above agree with the stock and ReCore architecture documents and the selected 05269854 GPT report. The nominal arithmetic gives 1,048,576 TCNT counts/s and 0.95367431640625 us/count, conditional on the documented reference frequency and locked PLL. The architecture documents are related evidence, not independent hardware measurements. The existing selected A/B evidence must not be generalized to C–G without separate revision evidence. No additional execution or physical qualification is claimed; S01 remains active. See the [common research register](https://github.com/DDex89/ECU-Test-Bench/blob/main/profiles/ECU_RESEARCH_REGISTER.json).
 [Clock check](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_gpt_clock_audit.py) · [NXP manual §§D.2.3 and D.8.12](https://www.nxp.com/docs/en/data-sheet/MC68HC16ZUM.pdf#page=447)
 
 | Evidence available | Fields to capture |
