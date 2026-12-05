@@ -196,3 +196,18 @@ The reset routine sets SK = ZK = $F, SP = $8FFE and IZ = $8000, and EK = 0. So:
 | Total | 531548 | PASS |
 
 Both initial carry states and both frame modes were exercised, with an integer-arithmetic oracle for register result and N/Z/V/C. ADD/SUB byte operands exhaustive; other operations use eleven representative boundary values per operand, not exhaustive. Comparison and bit-test preserve the tested accumulator. No mismatches or skipped selected mnemonics; exit 0. The frame modes share the same instruction interpreter; this is not a second CPU implementation. H and auxiliary CCR bits, other addressing modes and instruction families, peripheral timing, automatic IRQ recognition, and full ECU lifecycle are outside this test. No stock ROM, firmware or hardware execution, no global firmware-case count added, no emulator implementation change. S01/B03/B04 remain open; no CI run requested.
+
+## Synthetic CPU16 load/store addressing regression — 2026-12-05
+
+[Executed runner](https://github.com/DDex89/neon-sbec3-firmware/blob/7778b106a8c330aab30125389c41e5bdb7b3fef3/tools/cpu16_memory_regression.py), Git blob 7f079fa8199903f355c207a448244f459d8318fe, SHA-256 207579df6bb34fa89cc23e903ae5cbc02fc87e93dab849ed111d438a72682a39. Published blob matches the actual executed file. Python 3.13.5. Four CRLF-normalized simulator, frame, decoder and ISA files extracted from the supplied RAR match the reviewed GitHub stock revision 38095431aea16b0ec487135b02c7d5479e771ff4. Run python tools/cpu16_memory_regression.py.
+
+| Synthetic addressing group | Executions |
+|---|---:|
+| IND8 X/Y/Z | 12600 |
+| IND16 X/Y/Z | 21168 |
+| E-indexed X/Y/Z | 8568 |
+| EXT | 4320 |
+| IMM8 / IMM16 | 180 |
+| Total | 46836 |
+
+All 46836 executed assertions passed, covering 117 mnemonic/addressing combinations, 14 load/store mnemonics and two shared-interpreter frame modes. Ordinary synthetic memory only. Representative values, positive and negative offsets, odd/even addresses, several extension banks and store-source/index aliases covered. Expected effective address, register and data result, N/Z/V/C, instruction length/PC, read or write set, store-adjacent canaries and synthetic code preservation checked. No mismatches. Stack-pointer load/store and other instruction families, complete operand space, peripheral registers, timing and hardware behavior not covered. This is supporting emulator evidence only: no ROM execution, new firmware-case count, ECU lifecycle closure, implementation changes, CI or hardware actions. S01/B03/B04 remain open.
