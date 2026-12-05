@@ -1,6 +1,7 @@
 """Replay native cam learning from cold Reset with a long, constant-speed input."""
 
 from argparse import ArgumentParser
+from copy import deepcopy
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -98,6 +99,75 @@ def check_previous_sample(image):
           "both accepted corrections.", flush=True)
 
 
+def check_eeprom_boundaries(image):
+    correction = 0x3D
+    for initial in (0, 0xFF):
+        contents = device()
+        contents[CAM_EEPROM] = initial
+        pending = BoundaryBench(image, contents)
+        # Selected IC1 inputs for the subsequent full-measurement controls.
+        pending.ram_byte(PERMISSION, 2)
+        pending.ram_byte(0x30C, 0)
+        pending.ram_byte(0x31F, 0)
+        pending.ram_word(0x363, 0x99)
+        pending.ram_word(0x172, 0x0E9D)
+        pending.ram_byte(0x3A4, 0)
+        pending.tic[1] = 0x2900
+        pending.ram_byte(STABLE_COUNT, 105)
+        pending.ram_byte(LAST_SAMPLE, correction)
+        pending.d = 0x3E
+        call(pending, SAMPLE)
+        assert (pending.ram_word(ADDRESS), pending.ram_byte(DATA)) == (CAM_EEPROM, correction)
+        assert pending.ram_byte(FLAGS) & 0x80 and not pending.programs
+        assert BoundaryBench(image, pending.eeprom).ram_byte(CAM_CORRECTION) == initial
+
+        saved = deepcopy(pending)
+        call(saved, SERVICE)
+        assert saved.programs == [(CAM_EEPROM, bytes((correction,)))]
+        assert saved.ram_byte(CAM_CORRECTION) == initial and not saved.verify_returns
+        assert BoundaryBench(image, saved.eeprom).ram_byte(CAM_CORRECTION) == correction
+        delayed = deepcopy(saved)
+        call(saved, SERVICE)
+        assert saved.verify_returns == [(0x3D5A, 0)] and not saved.write_faults
+        assert saved.ram_byte(CAM_CORRECTION) == initial
+        assert BoundaryBench(image, saved.eeprom).ram_byte(CAM_CORRECTION) == correction
+        call(saved, QUEUE)
+        assert saved.ram_byte(CAM_CORRECTION) == correction
+
+        lost = deepcopy(pending)
+        lost.discard_program = True
+        call(lost, SERVICE)
+        call(lost, SERVICE)
+        assert lost.verify_returns == [(initial << 8 | 0x5A, 0)] and lost.write_faults == 1
+        call(lost, QUEUE)
+        assert lost.ram_byte(CAM_CORRECTION) == lost.eeprom[CAM_EEPROM] == initial
+        assert BoundaryBench(image, lost.eeprom).ram_byte(CAM_CORRECTION) == initial
+        lost.discard_program = False
+        call(lost, MEASURE)
+        assert lost.ram_byte(FLAGS) & 0x80
+        call(lost, SERVICE)
+        call(lost, SERVICE)
+        call(lost, QUEUE)
+        assert lost.programs == [(CAM_EEPROM, bytes((correction,)))] * 2
+        assert lost.verify_returns[-1] == (0x3D5A, 0)
+        assert lost.ram_byte(CAM_CORRECTION) == correction
+
+        delayed.timeout_verify = True
+        call(delayed, SERVICE)
+        assert delayed.verify_returns == [(0x0008, 1)] and delayed.write_faults == 1
+        assert delayed.ram_byte(CAM_CORRECTION) == initial
+        assert BoundaryBench(image, delayed.eeprom).ram_byte(CAM_CORRECTION) == correction
+        delayed.timeout_verify = False
+        call(delayed, QUEUE)
+        assert delayed.ram_byte(CAM_CORRECTION) == correction
+        assert delayed.programs == [(CAM_EEPROM, bytes((correction,)))]
+        call(delayed, MEASURE)
+        assert not delayed.ram_byte(FLAGS) & 0x80
+    print("Cam EEPROM $000F: cold snapshots distinguish initial $00/$FF from programmed $3D.")
+    print("A lost write accepts the next sample's retry; after a verify timeout, the queued "
+          "read reloads the retained correction and suppresses further learning.")
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--seconds", type=int, default=84)
@@ -119,6 +189,7 @@ def main():
     if args.accumulation:
         check_accumulation(image)
         check_previous_sample(image)
+        check_eeprom_boundaries(image)
         return
     cpu = prepare(image, profile, args.seconds, args.coolant, args.rpm)
     milestones = set(range(1, args.seconds, 8)) | {args.seconds}
