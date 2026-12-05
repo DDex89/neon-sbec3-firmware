@@ -318,3 +318,7 @@ See [consolidated CAL status](docs/en/05269854-calibration-discovery-status.md) 
 ## TCC-07 — stock table content comparison (2026-12-05)
 
 [Report](https://github.com/DDex89/neon-sbec3-firmware/blob/65196435653a442a92480cc5412e236dfc7c088e/docs/en/tcc-stock-reconciliation-07.md): five owner ROM SHA-256 matches, 20/20 active table records, 52 point pairs, 144 bytes; geometry and unsigned format PASS. D/E/F all four records identical; C two minimum records identical; G distinct. 100 catalogue scalar entries reconciled (C monitor 6/10 equal to D). Table-content scope CLOSED; additional ROMs, A/B diagnostic identity, applicability, units and dynamic/physical qualification OPEN. No new CPU execution or firmware/CI/hardware changes.
+
+## TCC-08 — extended nominal table comparison (2026-12-05)
+
+[Report](https://github.com/DDex89/neon-sbec3-firmware/blob/3f0f8376b88170716f58cce0f206f75d8c9904d6/docs/en/tcc-stock-reconciliation-08.md): five original ROM digest matches in this cycle, two new unique ROMs (05293148AA and 05269834AJ), eight additional complete active table records, 24 points, 64 bytes; all valid. 148AA matches 05007038 4/4; AJ matches AI/AH 4/4. Documented manual/automatic and SOHC/DOHC application contrasts show table content alone does not establish transmission applicability. Cumulative reported seven ROMs, 28 records, 76 points; no new CPU execution. A/B table mapping, G application, additional scalar comparisons and dynamic/physical qualification OPEN. No firmware, CI or hardware changes.
