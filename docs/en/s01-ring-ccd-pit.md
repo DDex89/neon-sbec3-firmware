@@ -80,3 +80,18 @@ For each original ROM, all 128 ordinary schedule positions were executed through
 For the selected ordinary MAP telemetry and empty schedule branches, the routine was executed to return with an empty modeled queue and supplied busy-transmitter status, without physical bus transmission. Three nominal telemetry input pairs at each of 32 schedule positions and one empty-frame check at each of 28 positions per ROM give 96+28=124 cases per image. Expected frame bytes/checksum, queue state or no-frame behavior, return stack, index and unchanged FLASH checked; both modes agree. This supplements, rather than recounts, the previous static 196608 arithmetic checks. Dispatch and full-routine inputs overlap; no combined independent-case or global count claimed. The interpreter and raw-frame mode share the same instruction semantics. All tests completed with exit 0; no mismatches.
 
 **Nominal CCD schedule dispatch: PASS (instruction model). Selected MAP/no-frame construction: PASS (supplied normal state). Dynamic qualification of the complete IRQ/peripheral lifecycle: OPEN.** No autonomous IRQ recognition, arbitration, bus timing or physical traffic modeled by these tests. Remaining builder bodies, transmission completion, receive-side and foreground integration, PIT/IRQ composition, natural Main, continuous Shutdown and physical validation remain separate. ReCore 05269854 timing fixtures are variant-specific evidence, not qualification for these four images. No firmware, ASM, FLASH, calibration, XDF, CI or hardware change. S01/B03/B04 remain OPEN.
+
+## Nominal sensor telemetry and buffer preservation — 2026-12-05
+
+Runner: [stock_s01_ccd_sensor_audit.py](https://github.com/DDex89/neon-sbec3-firmware/blob/a7ee0a8032b9ef13a4af7b3f02773d831b0a9e16/tools/stock_s01_ccd_sensor_audit.py), Git blob 3aa7f6946b8b149875d61afd62f4528fefcfd59b, SHA-256 98964601df549da09d0d8c691e5fce7ed79550df7c9b93e75a22aa10e0ee6a09. Published blob matches the executed file. Python 3.13.5; evidence ZIP CRC and all four original ROM hashes checked. Local interpreter, frame model, decoder, ISA table and earlier nominal runner normalized LF Git blob IDs matched those at a7ee0a8.
+
+| Ordinary sensor telemetry | Inputs across AH/AI/AJ/F | Executions in both frame modes | Result |
+|---|---:|---:|---|
+| Coolant and battery temperature | 128 | 256 | PASS |
+| Battery and target charge voltage | 128 | 256 | PASS |
+| BARO and intake-air temperature | 64 | 128 | PASS |
+| Total | 320 | 640 | PASS |
+
+All five scheduled occurrences per image, four raw sensor input pairs, four supplied normal buffer-occupancy states and two shared-interpreter frame modes were exercised through return. Verified selected frame data/checksum, index progression, restored stack, preservation of input data and already occupied buffers, and unchanged FLASH. In 80 inputs / 160 executions with no free buffer, existing buffer data remained intact. This proves only the selected modeled behavior under a supplied busy-transmitter status; it does not prove transmission, delivery, availability, timing or absence of loss of a newly generated frame. Observed maximum 118 instructions, not hardware cycles. No mismatch. The three additional ordinary builder bodies are distinct from earlier MAP/no-frame tests; do not add overlapping executions to global unique-case totals.
+
+The reviewed ReCore timing documentation is for a separate 05269854 image and cannot establish peripheral timing for AH/AI/AJ/F. Complete timing, other builder bodies, real bus lifecycle, interrupt admission and continuous lifecycle remain OPEN. S01/B03/B04 OPEN; no firmware, calibration, XDF, hardware, CI or private binary publication.
