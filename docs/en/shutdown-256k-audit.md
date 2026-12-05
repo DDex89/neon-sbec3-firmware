@@ -331,3 +331,22 @@ The uninterrupted histories execute two `$BF40` holds followed by 25 `$0510` win
 The key and GPT values are supplied at the reads. The fixture does not model hardware capture, W1C timing, native IRQ entry or actual retained power duration. It ends before the post-hold option branch, EEPROM and retention work, and warm rekey. S01/B03/B04 OPEN. No firmware, ASM, FLASH, calibration, XDF, CI or private ROM changes.
 
 Standalone execution completed with all logged assertions passing. Runner SHA-256 `b7354406a46c5889ea007d6263ef70d06de44ecaf7d2561cbc087bd5fef8ecdc`, Git blob `b3afd0c7336d4a80d0786c6518b179890c7245e2`; local log SHA-256 `321b7eafed05b09d40c106c389f982ff66192dc43bca03c54c7f68e655de03f3`.
+
+## Selected post-hold retained state and rekey gate — 2026-12-05
+
+Evidence ID `SBEC3-stock/S01-SHUTDOWN-REKEY-GATE-256K`. The [runner](../../tools/stock_s01_shutdown_rekey_audit.py) executes AI/AJ/F/G stock images from the shared post-hold gate through the software jump to Reset at `$0D08C`. All ROMs match the stock SHA-256 manifest. The fixture supplies IPL7 and early key-on. Stock Options032C.6 is clear, and the G extra persistence comparison sees equal bytes. This path bypasses equipment/heater/IAC service and EEPROM programming.
+
+| New instruction-model histories | Result |
+|---|---:|
+| Per ROM: one uninterrupted rekey and one interrupted after each of 0–63 accepted samples | 260/260 PASS |
+| Retained-state calibration threshold controls | 12/12 PASS |
+| Three supplied key-off reads before rekey | 4/4 PASS |
+| Total | 276/276 PASS |
+
+After an interruption the code returns to its key wait and requires a fresh 64 key-on samples. Every case executes two original NvChecksum calls and publishes both ResetCheckWord values. An independent sum over `$F800A–$F82ED` after scratch clear matches each published value. The first includes FlexStartFlags.2 and the second has it cleared, producing a difference of four modulo 65536. The runner checks PORTC.4, stack and IPL7 at the Reset target, preservation of FLASH and absence of SPCR2 writes in this slice.
+
+AI/AJ/F have EngineOffTimeMin=50, and G has zero. AI/AJ/F controls use below-threshold and equality states. G controls use equality and one above. The initial harness assumed a positive threshold and was corrected after reading G's original value. FuelSenderReadTime is 28 on AI/AJ/F and 6 on G; the corresponding copy to the retained sender field is checked below and at threshold. These are raw values and sample counts.
+
+Reset instructions, warm admission to Main, remaining post-hold branches, IRQ timing, EEPROM durability and HIL remain outside this run. Earlier hold and MAIN-26 abstract results are not counted again. S01/B03/B04 OPEN. No firmware, ASM, FLASH, calibration, XDF, CI or private ROM changes.
+
+Python 3.14.3 rerun matched the saved output. Runner SHA-256 `f9536037c8724e2bd499f191d5da1db25d4ba4db1fe401da94ff7e62c0413fd0`, Git blob `72bbe0e828c23290f2c4569ec9c4174df69fdc53`; log SHA-256 `cae2eb3467d2c22eb745db9232a345b9e8f86e0b2fa16045e25c67244927b675`.
