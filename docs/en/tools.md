@@ -211,3 +211,19 @@ Both initial carry states and both frame modes were exercised, with an integer-a
 | Total | 46836 |
 
 All 46836 executed assertions passed, covering 117 mnemonic/addressing combinations, 14 load/store mnemonics and two shared-interpreter frame modes. Ordinary synthetic memory only. Representative values, positive and negative offsets, odd/even addresses, several extension banks and store-source/index aliases covered. Expected effective address, register and data result, N/Z/V/C, instruction length/PC, read or write set, store-adjacent canaries and synthetic code preservation checked. No mismatches. Stack-pointer load/store and other instruction families, complete operand space, peripheral registers, timing and hardware behavior not covered. This is supporting emulator evidence only: no ROM execution, new firmware-case count, ECU lifecycle closure, implementation changes, CI or hardware actions. S01/B03/B04 remain open.
+
+## Synthetic CPU16 shift, multiply and division regression — 2026-12-05
+
+[Executed runner](https://github.com/DDex89/neon-sbec3-firmware/blob/768f49e26f86d3032a2656fcf5805288a5d7056f/tools/cpu16_shift_mul_regression.py), Git blob a6db53a79f737e26e5eb378bd44972cc30a7b298, SHA-256 0f530a6f9ed4a06e4dc9905af5e921d44d5b041c26c95b3f43a3b040165448e6. Published blob matches the executed file. Run python tools/cpu16_shift_mul_regression.py. Python 3.13.5; four normalized dependency blobs from the supplied RAR match reviewed revision f747876e52c8e6512a9bf56c3a13b2222a98a646.
+
+| Synthetic instruction group | Executions |
+|---|---:|
+| Accumulator shifts/rotates, 8-bit exhaustive values | 10240 |
+| Accumulator shifts/rotates, 16-bit representative values | 640 |
+| MUL, exhaustive byte operand pairs | 131072 |
+| EMUL / EMULS / FMULS | 512 each |
+| IDIV / FDIV | 480 / 240 |
+| EDIV / EDIVS | 3840 / 3120 |
+| Total | 151168 |
+
+All selected assertions passed with zero mismatches, both shared-interpreter frame modes. Integer arithmetic oracle; shift results and NZVC, MUL result/C, extended multiply result/NZC (and FMULS V), in-range division quotient/remainder and selected flags. The division test excludes zero divisor and out-of-range quotient; not full exception qualification. ASLM and ASRM each explicitly raised NotImplementedError in the base interpreter; these two unsupported DSP instructions are excluded from PASS count and remain open. No claim of complete Motorola reference-manual conformance, memory shift coverage, full CCR, hardware timing or peripheral/lifecycle qualification. No ROM execution, implementation changes, firmware-case count, CI or hardware actions. S01/B03/B04 remain open.
