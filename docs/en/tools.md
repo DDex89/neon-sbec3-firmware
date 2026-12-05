@@ -227,3 +227,19 @@ All 46836 executed assertions passed, covering 117 mnemonic/addressing combinati
 | Total | 151168 |
 
 All selected assertions passed with zero mismatches, both shared-interpreter frame modes. Integer arithmetic oracle; shift results and NZVC, MUL result/C, extended multiply result/NZC (and FMULS V), in-range division quotient/remainder and selected flags. The division test excludes zero divisor and out-of-range quotient; not full exception qualification. ASLM and ASRM each explicitly raised NotImplementedError in the base interpreter; these two unsupported DSP instructions are excluded from PASS count and remain open. No claim of complete Motorola reference-manual conformance, memory shift coverage, full CCR, hardware timing or peripheral/lifecycle qualification. No ROM execution, implementation changes, firmware-case count, CI or hardware actions. S01/B03/B04 remain open.
+
+## CPU16-DIVISION-REFERENCE-01 — manual-based correction of prior evidence (2026-12-05)
+
+Reference: [Motorola CPU16RM, pp. 6-101, 6-102, 6-109, 6-111](https://www.nxp.com/docs/en/reference-manual/CPU16RM.pdf). Baseline `97616f1b836bcee4a429d60dc4711e19b2d202f5`, interpreter blob `6d3b53e241085d4f686af59a06cb5a3c05315d37`; the extracted local simulator/frames/decoder/ISA matched all four baseline blobs. Python 3.13.5, synthetic instruction memory only. The new manual-based [runner](https://github.com/DDex89/neon-sbec3-firmware/blob/4c0cf641cbb6df5d85d4569ab052be8900bf9416/tools/cpu16_division_reference_regression.py) blob `9b46f01281bfe0edec5f205e266eaad099125f7d`, SHA-256 `c265b9bb1d01be266f86aef202f4a0b9eaee320ddc0cdd60d2e4861532d8ee62`. All 16 initial NZVC patterns, representative operands, both shared-interpreter frame modes. Unspecified results after divide errors are deliberately excluded.
+
+| Instruction | Executions | Baseline pass | Baseline fail | Candidate pass |
+|---|---:|---:|---:|---:|
+| IDIV | 3200 | 2960 | 240 | 3200 |
+| FDIV | 3200 | 1880 | 1320 | 3200 |
+| EDIV | 4800 | 2288 | 2512 | 4800 |
+| EDIVS | 5120 | 5120 | 0 | 5120 |
+| Total | 16320 | 12248 | 4072 | 16320 |
+
+EDIV ordinary division: missing N update (1648 cases) and incorrect C rule (768 cases), overlapping counts. EDIV zero divisor: missing conservative stop (480 cases); hardware requires an exception, not merely a flag. IDIV zero divisor leaves Z/V stale; FDIV overflow leaves Z/C stale, and zero divisor leaves Z/V stale. EDIVS selected cases match the oracle including existing conservative stops. Overflow checks do not assert unspecified register/flag values; no real exception delivery or frame model qualification is claimed.
+
+The previous 151168-execution shift/multiply/divide regression incorrectly expected C=0 for EDIV and did not test EDIV N. Its EDIV PASS is superseded as a conformance claim; retain historical execution counts, not an unqualified zero-defect claim. A separately published candidate [branch qualification/cpu16-division-reference-01](https://github.com/DDex89/neon-sbec3-firmware/tree/4c0cf641cbb6df5d85d4569ab052be8900bf9416) has a focused emulator-only correction and corrected prior oracle; verified candidate interpreter blob `4c23b87f4f9ed409f62b1309eb7bd9e23971dfb9` and prior runner blob `75b4a0938546f6fb2810fc2e7c3f86a6a7bd5ebd`. Both locally executed candidate tests pass: 16320/16320 manual-based checks and 151168/151168 corrected prior regression. ASLM/ASRM still unsupported. EDIV divide-zero Halt is only an instruction-model stop; EDIVS overflow Halt remains a conservative model policy. No full exception/timing/ROM regression. Candidate not merged into main, pending impact and stock regression; main remains FAIL for the stated division gaps. No stock FLASH, ASM, calibration, XDF, CI or hardware changes. S01/B03/B04 OPEN. Do not add synthetic runs to firmware counts.
