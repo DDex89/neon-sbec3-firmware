@@ -1,6 +1,6 @@
-# 05269854 calibration discovery — consolidated status through CAL59
+# 05269854 calibration discovery — consolidated status through CAL60
 
-Updated 2026-12-05. Scope: SBEC3 stock 05269854, read-only calibration discovery and isolated research XDF generator. This is the consolidated navigation/status report, not a replacement for the underlying evidence or a new release approval. Earlier native counts are taken from the linked published protocols; they were not rerun as part of CAL48–59. S01 OPEN.
+Updated 2026-12-05. Scope: SBEC3 stock 05269854, read-only calibration discovery and isolated research XDF generator. This is the consolidated navigation/status report, not a replacement for the underlying evidence or a new release approval. Earlier native counts are taken from the linked published protocols; they were not rerun as part of CAL48–60. S01 OPEN.
 
 ## Inventory
 
@@ -64,6 +64,8 @@ CAL57 reran the same 32768 nominal Lookup2D calls (1704276 modeled instructions)
 CAL58 independently compared 12 CPU16 transfer/exchange encodings and semantics against manufacturer AN1283 Table 9 and executed 196608 new synthetic regression calls, all PASS for registers/CCR/PC and no data-memory access. Exact portable test published. Archived bank0 source independently hash-matched the pinned source, reproducing the CAL57 128/125 mnemonic discrepancy; not a connector artifact. Evidence supports tested decoder interpretation, not complete semantics or the origin of the annotation discrepancy. No new stock execution or additional startup callee qualification. [CAL58](05269854-calibration-discovery-58.md).
 
 CAL59 rechecked local DNS: no address for three GitHub hosts, curl exit 6 and Git exit 128; connector still available. Retained core and excerpt verified. New nominal signed-format hypothesis review: 16384 calls, 886392 modeled instructions, 8852 signed-reference discrepancies (56 exact knots and 8796 interiors; no clamped discrepancy), zero checked preservation or fixture-integrity discrepancies. Signed contract OPEN; cause unresolved, no proven core defect or changes. Portable observation runner published, intentionally exits 1 on discrepancies. [CAL59](05269854-calibration-discovery-59.md).
+
+CAL60 reproduced CAL59 exactly (exit 1, byte-identical log). An independently formulated rational oracle agrees with prior directional truncation in all 16384 shared-interpreter calls. 8830 outputs outside floor/ceil, 6450 differ by more than one from exact rational, 2934 of 10032 exact-integral cases disagree. Rounding-only explanation rejected. Source and XDF generator signed-format annotations agree, but are not independent OEM qualification. Exact tested rational observation runner published; exit 0 denotes completed observation, not signed PASS. Root cause remains OPEN; no new unique input or callee coverage. [CAL60](05269854-calibration-discovery-60.md).
 
 ## Open work, ordered
 
