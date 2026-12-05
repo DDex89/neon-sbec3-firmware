@@ -1,0 +1,25 @@
+{
+  "baseline": "aa1984f1721dd60c5e3ed302baf710b3c7124658",
+  "source_matrix_blob": "8c58975d34c98eb17c57800687125c244d5bf717",
+  "source_manifest_blob": "2c4fd09038e22f70fd58418e37c90f563c1611a7",
+  "inventory_runner_blob": "cf340fb66a8422b0415cef8c0ebf67ab28eef65e",
+  "reused_forms": [
+    "2708",
+    "2709",
+    "2718",
+    "2719",
+    "2728",
+    "2729",
+    "2738",
+    "2739"
+  ],
+  "reused_checks": 64,
+  "new_executions": 0,
+  "whole_ccr_scope": "one selected initial CCR, four operand/mask pairs, two frame modes",
+  "targeted_forms": 721,
+  "whole_ccr_forms": 501,
+  "dispatch_only": 121,
+  "byte_runner_status": "published; not executed",
+  "byte_runner_commit": "ad50dc862ad70010cd1c6aef9d67a85153604959",
+  "byte_runner_planned_steps": 561024
+}
