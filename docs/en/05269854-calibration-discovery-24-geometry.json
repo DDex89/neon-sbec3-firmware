@@ -3,7 +3,7 @@
   "sourcePin": "52bb6ed739b50e33af5d9c38a89be58998c77710",
   "romBlob": "e61e8c99813e95d2cfb4c8327c58bb2922fd01d0",
   "romSha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38",
-  "method": "Read-only geometry expectations derived from previously reviewed inventory and exact ROM headers. 2D orientation from catalogue and absence of symbolic reverse lookup calls; not native full discovery. Static XML subset comparison of existing curated candidate, not generated output. No changes to editable calibration or flags.",
+  "method": "Read-only geometry expectations derived from previously reviewed inventory and exact ROM headers. 2D orientation from catalogue and absence of symbolic reverse lookup calls; not native full discovery. Static XML subset comparison of existing curated candidate, not generated output. No changes to editable calibration or flags. Effective cell addressing comparison normalizes implicit zero and explicit element-size stride for contiguous axes; raw XML attribute differences preserved.",
   "stats": {
     "tables": 347,
     "tableBytes": 7189,
@@ -18,19 +18,46 @@
       "XDFCONSTANT": 49,
       "XDFFLAG": 27
     },
-    "curatedTableMatches": 41,
-    "curatedMissing": [
-      "1497",
-      "1544",
-      "0715",
-      "07C2"
-    ],
+    "curatedTableMatches": 45,
+    "curatedMissing": [],
     "curatedExtra": [],
-    "errors": [
+    "errors": [],
+    "initialExactAttributeMatches": 41,
+    "initialAttributeDifferences": [
       "geometry mismatch WotFuel",
       "geometry mismatch PartThrottleFuel",
       "geometry mismatch WotSpark",
       "geometry mismatch PartThrottleSpark"
+    ],
+    "equivalentStrideDifferences": [
+      {
+        "address": "0715",
+        "axis": "x",
+        "expected": 0,
+        "actual": 8,
+        "effectiveCellMatch": true
+      },
+      {
+        "address": "07C2",
+        "axis": "x",
+        "expected": 0,
+        "actual": 8,
+        "effectiveCellMatch": true
+      },
+      {
+        "address": "1497",
+        "axis": "x",
+        "expected": 0,
+        "actual": 8,
+        "effectiveCellMatch": true
+      },
+      {
+        "address": "1544",
+        "axis": "x",
+        "expected": 0,
+        "actual": 8,
+        "effectiveCellMatch": true
+      }
     ]
   },
   "tables": [
