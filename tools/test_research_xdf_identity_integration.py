@@ -5,7 +5,7 @@ import json
 import tempfile
 from pathlib import Path
 from xml.etree import ElementTree as ET
-from research_xdf_identity import items, publish, seed_ledger, assign
+from research_xdf_identity import items, publish, seed_ledger, assign, check
 
 
 def verify(seed_path, canonical, legacy, integrated, ledger_path):
@@ -33,7 +33,9 @@ def verify(seed_path, canonical, legacy, integrated, ledger_path):
         publish(raw, out, reg, seed_path, True)
         assert out.read_bytes() == integrated.read_bytes()
         assert reg.read_bytes() == ledger_path.read_bytes()
-        checks.append("explicit initialization matches actual output")
+        assert not raw.exists()
+        raw.write_bytes(legacy.read_bytes())
+        checks.append("explicit initialization matches actual output without scratch alias")
         # File-level failure cases must leave ledger and published output unchanged.
         def reject(name, **kwargs):
             before = reg.read_bytes() if reg.exists() else None
@@ -88,6 +90,36 @@ def verify(seed_path, canonical, legacy, integrated, ledger_path):
         assert retired["entries"][removed]["id"] == ledger["entries"][removed]["id"]
         assert assign(retired, current, seed) == ledger
         checks.append("retired reservation retained and restored")
+        assert check(out, reg, seed_path) == 424
+        assert reg.read_bytes() == good
+        checks.append("read-only check matches all IDs")
+        # A unique but incorrect ID is not caught by ordinary XML uniqueness checks.
+        changed = ET.parse(out)
+        next(iter(items(changed.getroot()).values()))[0].set("uniqueid", "0xFFFF")
+        wrong_id = d / "wrong-id.xdf"
+        changed.write(wrong_id, encoding="utf-8", xml_declaration=True)
+        for name, candidate in (("wrong unique ID rejected", wrong_id),
+                                ("legacy sequential IDs rejected", legacy)):
+            try:
+                check(candidate, reg, seed_path)
+            except ValueError:
+                pass
+            else:
+                raise AssertionError(name)
+            assert reg.read_bytes() == good
+            checks.append(name)
+        changed = ET.parse(out)
+        changed.getroot().remove(next(iter(items(changed.getroot()).values()))[0])
+        incomplete = d / "incomplete.xdf"
+        changed.write(incomplete, encoding="utf-8", xml_declaration=True)
+        try:
+            check(incomplete, reg, seed_path)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("missing active identity accepted")
+        assert reg.read_bytes() == good
+        checks.append("missing active identity rejected")
     print(json.dumps({"pass": True, "checks": checks, "count": len(checks)}, indent=2))
 
 
