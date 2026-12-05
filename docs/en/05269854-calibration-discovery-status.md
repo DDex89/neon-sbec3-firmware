@@ -1,4 +1,4 @@
-# 05269854 calibration discovery — consolidated status through CAL83
+# 05269854 calibration discovery — consolidated status through CAL84
 
 Updated 2026-12-05. Scope: SBEC3 stock 05269854, read-only calibration discovery and isolated research XDF generator. This is the consolidated navigation/status report, not a replacement for the underlying evidence or a new release approval. Earlier native counts are taken from the linked published protocols; they were not rerun as part of CAL48–60. S01 OPEN.
 
@@ -112,6 +112,8 @@ CAL81 actual-file regeneration: exact curated/canonical XDF recovered from two n
 CAL82 actual artifact publication: exact historical legacy XDF, identity-managed XDF and allocation ledger regenerated, all SHA-256 pins reproduced; three files published under docs/research/cal81 and readback blob checks PASS. New full research geometry checker PASS (347 ordinary + one independently validated condition-list node); existing ordinary-only checker untouched and remains FAIL for the complete XDF. 15/15 native regression checks PASS, including 14 negative controls; envelope PASS. Geometry only, no release or physical/semantic qualification. [Artifacts](../research/cal81/README.md); [CAL82](05269854-calibration-discovery-82.md).
 
 CAL83 combined pinned-snapshot verifier: 11 local/current GitHub input identities match; three historical SHA-256 pins, existing geometry/envelope checks, 424 ledger items, 37/121 preserved IDs and non-ID XML equality all PASS. New native CLI regression 8/8 twice with identical stdout; changed/missing files rejected without modifying inputs. No new ECU or geometry coverage. [CAL83](05269854-calibration-discovery-83.md).
+
+CAL84 scalar crosswalk: [machine-readable mapping](05269854-calibration-discovery-84-scalar-crosswalk.json) links all 194 CAL23 rows to published stable XDF IDs where represented; 76 scalar/flag definitions match ledger, 89 review-only and 50 physical-open rows remain unrepresented. Four existing title differences retained separately. 15/15 scoped JavaScript consistency checks PASS, no new admission. [CAL84](05269854-calibration-discovery-84.md).
 
 ## Open work, ordered
 
