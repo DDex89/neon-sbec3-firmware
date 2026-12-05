@@ -357,6 +357,35 @@ class CPU:
         raise NotImplementedError(op)
 
     # ----- individual instructions
+    # CPU16RM 6-229/230 and 11.6/11.7.2: conversion does not modify AM.
+    # TMER retains existing overflow flags when rounding adds no new overflow.
+    # NZ follows the final E (glossary), not the unsaturated AM31 description.
+    def dsp_transfer(self, rounded):
+        value = sext(self.am, 36) >> 16
+        if rounded:
+            fraction = self.am & 0xFFFF
+            value += int(fraction > 0x8000 or (fraction == 0x8000 and value & 1))
+            if not -(1 << 19) <= value < (1 << 19):
+                if not self._ccr_aux & 0x4000:
+                    self.sl = (value >> 19) & 1
+                self._ccr_aux |= 0x5000
+            if not -0x8000 <= value <= 0x7FFF:
+                self._ccr_aux |= 0x1000
+        if self._ccr_aux & 0x10 and self._ccr_aux & 0x5000:
+            if self._ccr_aux & 0x4000:
+                value = 0x7FFF if self.sl else 0x8000
+            else:
+                value = 0x8000 if value < 0 else 0x7FFF
+        # With saturation disabled and overflow set, E is not meaningful.
+        # Retain the low word as a deterministic model policy, not an oracle.
+        self.e = self.nz(value, 16)
+
+    def op_TMER(self, ins, f, nxt):
+        self.dsp_transfer(True)
+
+    def op_TMET(self, ins, f, nxt):
+        self.dsp_transfer(False)
+
     # CPU16RM 6-7/8, 6-38/45 and 11.5. Model policy: section 11
     # signed-range EV and sticky MV take precedence over conflicting glossary text.
     # SL is a synthetic state field; stacking/restoration is not implemented here.
