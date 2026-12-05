@@ -1,0 +1,54 @@
+# 05269854 calibration discovery — consolidated status through CAL48
+
+Updated 2026-12-05. Scope: SBEC3 stock 05269854, read-only calibration discovery and isolated research XDF generator. This is the consolidated navigation/status report, not a replacement for the underlying evidence or a new release approval. Earlier native counts are taken from the linked published protocols; they were not rerun as part of CAL48. S01 OPEN.
+
+## Inventory
+
+| Class | Spans | Bytes |
+|---|---:|---:|
+| Tables | 347 | 7189 |
+| Scalars | 194 | 228 |
+| Separately classified condition lists | 39 | 731 |
+| Direct-index structures | 3 | 27 |
+| Previously reviewed additional flag storage | 5 | 5 |
+| Supplementary union | 588 | 8180 |
+
+CAL29 original baseline: 583 spans / 8175 bytes. CAL46 supplementary union: 172578 pair comparisons, zero reported overlaps or invalid spans. The extra flag bytes are prior reviewed storage, not new calibration admission. Counts refer to inventory, not exhaustive coverage of the firmware.
+
+[Discovery and layout CAL19–23](05269854-calibration-discovery-23.md); [geometry CAL24](05269854-calibration-discovery-24.md); [direct-index CAL25](05269854-calibration-discovery-25.md); [CAL26](05269854-calibration-discovery-26.md); [CAL28](05269854-calibration-discovery-28.md); [original inventory CAL29](05269854-calibration-discovery-29-inventory.json); [supplementary inventory CAL46](05269854-calibration-discovery-46-inventory.json).
+
+## XDF generation and validation
+
+Published canonical: 37 definitions (6 tables, 4 constants, 27 flags). Published curated: 121 (45 tables, 49 constants, 27 flags). CAL36/CAL43 isolated full research generation: 424 definitions (348 table nodes, 49 constants, 27 flags). Of those table nodes, 347 match the table manifest; one belongs to a separately inventoried structure class. The strict full geometry validator remains FAIL, despite 347/347 matched and zero missing/geometry errors. Do not treat class-shape checks as a waiver or release gate.
+
+Prior reported native regression sets: 19 geometry + 13 envelope + 24 identity-model + 17 integration = 73/73 PASS. CAL45 separate class-shape scratch checks 11/11 are separate, unpublished as a portable test, not added to that regression total. Repeated runs are not new unique cases.
+
+[Geometry validator CAL27](05269854-calibration-discovery-27.md); [curated CAL30](05269854-calibration-discovery-30.md); [envelope CAL32–33](05269854-calibration-discovery-32-33.md); [native recovery CAL34](05269854-calibration-discovery-34.md); [generation CAL35](05269854-calibration-discovery-35.md); [synchronized generation CAL36](05269854-calibration-discovery-36.md); [compatibility CAL37](05269854-calibration-discovery-37.md); [axis precision CAL38](05269854-calibration-discovery-38.md).
+
+## Stable IDs
+
+Research-only opt-in persistent ledger implemented and tested under Linux; 424 unique IDs, all 37 canonical and 121 curated preserved. No-ID legacy generation preserved. Final source blobs: helper 7eecbe1480421a912086b589f7c0741a6bd0f6b5, wrapper e5464ae369b91e234f824cb9a15dcd1e3d37a7c3, integration test cb7a82435e9262fcdf499d687d043faa6f243ff4. Preserve the same ledger between runs; per-file atomicity is not a two-file transaction; hard-link support and lock recovery limitations apply. No published full XDF or saved allocation ledger. Windows and TunerPro not qualified.
+
+[Persistent policy CAL39](05269854-calibration-discovery-39.md); [native model CAL40](05269854-calibration-discovery-40.md); [coverage CAL41](05269854-calibration-discovery-41.md); [integration CAL42–44](05269854-calibration-discovery-42-44.md); [usage and actual-file checks CAL45](05269854-calibration-discovery-45.md).
+
+## Scalar disposition
+
+194 digitally classified rows; 55 represented by 49 numeric definitions and shared flag storage, 89 source-qualified but not represented, 50 physical-pending. Of the 89, 87 have prior nominal unit metadata and two intentionally raw coefficients. CAL47 checked 89 widths, 82 nominal values, seven historical records, 48 reference calculations. The 50 pending remain raw, with two deliberately lacking a nominal formula. These checks do not establish physical units or authorize promotion.
+
+[Metadata CAL23](05269854-calibration-discovery-23-metadata.json); [CAL46](05269854-calibration-discovery-46.md); [CAL47](05269854-calibration-discovery-47.md).
+
+## Adaptation lifecycle
+
+CAL31 established conditional initialization and separate runtime paths. CAL48 independently re-read both unchanged source banks and decoded the pinned original ROM. All 16 candidate array bytes are inside retained-RAM checksum coverage; neither reviewed RAM-clear range intersects the arrays. The 51-entry EEPROM direct restore table has zero matching destinations. The stock seed-copy gate is inactive, which does not establish that the arrays are zero or unused. Source review is not a power-cycle or CPU16 execution test.
+
+[CAL31](05269854-calibration-discovery-31.md); [CAL48](05269854-calibration-discovery-48.md); [EEPROM audit](eeprom-128k-audit.md).
+
+## Open work, ordered
+
+1. Complete adaptation lifecycle qualification (computed ownership, reset branches, controlled read-only stationary bench observations, retained-supply versus complete power loss).
+2. Reconcile strict table scope and separate class verification without suppressing unexpected structures; retain explicit failure status until the intended contract is validated.
+3. Independently qualify physical sensor units and ensure nominal/display metadata is not confused with physical measurement; no automatic admission of unrepresented records.
+4. Windows filesystem and TunerPro compatibility, including external ID references.
+5. Continue discovery completeness and native scheduling/timing qualification where evidence is available.
+
+No automatic release, no stock calibration edits, no ASM/FLASH changes, no CI invocation. This status report should be updated on later qualified stages; it does not supersede individual evidence documents.
