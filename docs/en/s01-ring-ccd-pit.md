@@ -45,3 +45,14 @@ Source pin [26c37c734](https://github.com/DDex89/neon-sbec3-firmware/tree/26c37c
 - The AJ manifest SHA-256 is recorded above; the reported matching AI/AJ spans are PIT 08344–08439, schedule/dispatch/scoped CCD bodies 30000–30C21, wrappers/dispatcher 0899A–08A13, and selected IRQ4/CCD IRQ2 bodies 30C22–30DFD. AI Options032E is 40 hex and AJ is 20 hex; both select CCD (bit 2 clear). Neither all AJ calibration nor other diagnostic admission, frame values or physical operation is qualified.
 
 The two archived patches are complementary, not independent evidence for the shared helper domains. Their remaining gates are retained: abnormal stack/address states, actual post-RTI state and interrupt ordering, other IRQ2 branches, foreground CcdReceive, natural Main and prolonged Shutdown/HIL. S01/B03/B04 remain OPEN. No new native or physical test count.
+
+
+### Transfer traceability — remaining source-detail omissions
+
+The original CCD PIT and CCD IRQ patches contain the following finer-grained source inventory; retain it as reported static evidence, with the same normal-address/stack premises and no new test count.
+
+- The selected source spans are CcdTransmit at 3060E, the schedule at 30000–300FF and bounded JMP table at 30100–30147. The archived index relation is 2 × ((old index + 1) mod 128), with the published index high bit preserved. The builder counts are E4Map 32, None 28, B4Speed 16, FuelUsed/EepromMsg/24Speed/A4SparkStatus/42SpeedCtl eight each, D4Charge/8CTemps two each, and eight other singleton builders. The PIT suffix uses PciTimer97B; the reported expiry reload is 18 hex. The selected stock option is 40 hex in AH/AI/F.
+- The archived indexed-site inventory identifies transmit-buffer spans F8990–F8993, F8996–F8999, F899C–F899F; local stack writes within the first three bytes of the four-byte locals; six queue slots starting at F897E with stride six and last base F899C; shared copy/clear bases F897E, F8984, F8990, F8996 and F89A2, with the maximum byte F89AD. These are conditional source-domain observations, not observed memory traces.
+- The archived handler span inventory is AH IRQ4 30BBA–30CD5 and CCD IRQ2 30CD6–30D81; AI IRQ4 30C22–30D51 and CCD IRQ2 30D52–30DFD; F IRQ4 30C28–30D57 and CCD IRQ2 30D58–30E03. Fixed-site counts and the scoped receive span are given above. No claim for other IRQ2 branches.
+
+No independent verification of original ROM bytes or additional native/physical runs in this transfer. The reported conditional retention result does not establish natural Main or post-RTI state. S01 remains OPEN.
