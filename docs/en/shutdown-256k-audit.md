@@ -71,3 +71,23 @@ Scope: authorized automotive ECU functional research for isolated emulator/bench
 | ChecksumCheck | 25 | 24 | C pair; D, E, F, G separately |
 
 NvChecksum has the same instruction shape across all six under a weaker normalization of numeric literals, but not identical operands across the two architecture groups. Keep retained-state domains separate. QspiWaitIdle and ChecksumCheck also have distinct architecture-level shapes. Do not equate retained-RAM consistency with EEPROM durability or program checksum verification. Reuse earlier normal shutdown and reset tests; no new native scenarios counted. The standalone MainLoop label was not resolved in the G bank0 lexical scan; do not interpret that as missing firmware functionality. Full ordinary rekey-to-main execution remains pending. Next: stock AJ configuration reconciliation and native normal lifecycle acceptance when runtime available. B03/B04/S01 remain OPEN. No ASM/FLASH/calibration/XDF/CI/hardware changes.
+
+## AI/AJ calibration reconciliation — S01-RING-MAIN-28 (2026-12-05)
+
+Scope: automotive ECU functional research and isolated bench qualification. Pinned documentation snapshot 6a128c3eb135f90bfbaf6e77cb61612e8c0db0f5. Independently parsed existing [AI/AJ caldiff](https://github.com/DDex89/neon-sbec3-firmware/blob/6a128c3eb135f90bfbaf6e77cb61612e8c0db0f5/docs/diffs/05269833AI_05269834AJ.md) and joined table addresses against the [AI catalogue](https://github.com/DDex89/neon-sbec3-firmware/blob/6a128c3eb135f90bfbaf6e77cb61612e8c0db0f5/docs/catalogue/05269833AI.md). All 70 changed table addresses matched catalogue entries; one matched entry has no category. Recount: 687 changed table bytes, 122 constant rows. Existing report states 1021 changed bytes total, 212 other bytes and zero changed code bytes; those latter claims are reused, not independently verified from binaries.
+
+| AI catalogue category | Changed tables | Changed bytes |
+|---|---:|---:|
+| Spark | 17 | 293 |
+| Idle | 24 | 246 |
+| Fuel | 16 | 92 |
+| Speed control | 4 | 16 |
+| Diagnostics | 2 | 11 |
+| EVAP purge | 2 | 9 |
+| Sensors | 1 | 7 |
+| Startup | 1 | 5 |
+| Closed loop | 2 | 4 |
+| Unclassified | 1 | 4 |
+| Total | 70 | 687 |
+
+Spark and Idle account for 539/687 changed table bytes (78.46%). Direct catalogue/diff reader labels identify ResetCoolantFuelInit (5 changed bytes) and CalTypeCode (one changed byte) at Reset. Four changed Options bytes listed; AI catalogue identifies the manual-transmission option, which differs in AJ. No changed constant row explicitly names CheckPowerDown, PowerInputHold, NvChecksum or QspiWaitIdle in the displayed reader column. Reader lists may be abbreviated, and indirect calibration dependencies and the other-byte category remain unqualified; no inference of identical shutdown behavior. Separate AJ catalogue path returned 404. Reuse AI evidence only with explicit scope; independent AJ image/geometry and ordinary startup/shutdown native acceptance remain open. No ROM rebuild, native runtime, firmware, calibration, XDF, CI or hardware changes. B03/B04/S01 OPEN.
