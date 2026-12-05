@@ -1,4 +1,4 @@
-# 05269854 calibration discovery — consolidated status through CAL78
+# 05269854 calibration discovery — consolidated status through CAL79
 
 Updated 2026-12-05. Scope: SBEC3 stock 05269854, read-only calibration discovery and isolated research XDF generator. This is the consolidated navigation/status report, not a replacement for the underlying evidence or a new release approval. Earlier native counts are taken from the linked published protocols; they were not rerun as part of CAL48–60. S01 OPEN.
 
@@ -27,7 +27,7 @@ Prior reported native regression sets: 19 geometry + 13 envelope + 24 identity-m
 
 ## Stable IDs
 
-Research-only opt-in persistent ledger implemented and tested under Linux; 424 unique IDs, all 37 canonical and 121 curated preserved. No-ID legacy generation preserved. Historical CAL43 full-generation source pins: helper 7eecbe1480421a912086b589f7c0741a6bd0f6b5, wrapper e5464ae369b91e234f824cb9a15dcd1e3d37a7c3, integration test cb7a82435e9262fcdf499d687d043faa6f243ff4. Current helper 0d08781df3dfce168b6665c317607b7802fba2cf includes the CAL72 LF serialization fix; synthetic portability test f04a8139b9c6b3dcb1c4943576f44e1314007ca9. Full integrated generation has not been rerun with this helper. Preserve the same ledger between runs; per-file atomicity is not a two-file transaction; hard-link support and lock recovery limitations apply. No published full XDF or saved allocation ledger. Windows and TunerPro not qualified.
+Research-only opt-in persistent ledger implemented and tested under Linux; 424 unique IDs, all 37 canonical and 121 curated preserved. No-ID legacy generation preserved. Historical CAL43 full-generation source pins: helper 7eecbe1480421a912086b589f7c0741a6bd0f6b5, wrapper e5464ae369b91e234f824cb9a15dcd1e3d37a7c3, integration test cb7a82435e9262fcdf499d687d043faa6f243ff4. CAL72 helper 0d08781df3dfce168b6665c317607b7802fba2cf includes the LF serialization fix; synthetic portability test f04a8139b9c6b3dcb1c4943576f44e1314007ca9. Current CAL79 helper 8e70a77277925d9dd11498965f14f19edfebd841 adds publication path preflight. Full integrated generation has not been rerun with these later helpers. Preserve the same ledger between runs; per-file atomicity is not a two-file transaction; hard-link support and lock recovery limitations apply. No published full XDF or saved allocation ledger. Windows and TunerPro not qualified.
 
 [Persistent policy CAL39](05269854-calibration-discovery-39.md); [native model CAL40](05269854-calibration-discovery-40.md); [coverage CAL41](05269854-calibration-discovery-41.md); [integration CAL42–44](05269854-calibration-discovery-42-44.md); [usage and actual-file checks CAL45](05269854-calibration-discovery-45.md).
 
@@ -102,6 +102,8 @@ CAL76 composed startup evidence: MAIN66 reused without repeating its arithmetic 
 CAL77 current artifact identity: six remote Git blobs match CAL71/72 and CAL43 pins as applicable. Current versus historical ledger helper pin corrected. MAIN67 corroborates CAL55 fragment provenance and adds distinct 256-KB representative nominal evidence; no duplicate run. CAL45 historical class-shape confirmation retained separately from CAL75 documentary narrowing; strict geometry FAIL. No new functional qualification. [CAL77](05269854-calibration-discovery-77.md).
 
 CAL78 native CLI: exact CAL67/68 published sources reconstructed and verified. Initial CLI checks found duplicate JSON fields accepted. Fixed parser with explicit UTF-8 and unique fields; published comparator and portable test, both remote blobs match tested local bytes. Two complete Linux Python 3.13.5 runs, 15/15 each and identical stdout. This closes CAL68 CLI testing gap only; synthetic observations, no new stock execution or provenance resolution. [CAL78](05269854-calibration-discovery-78.md).
+
+CAL79 publication path preflight: current helper now rejects accidental file-role aliases before publication. Native Linux disposable filesystem regression 11/11 PASS, exact remote/local helper and test blobs matched. Existing seed digest requirement retained; actual pinned curated seed unavailable locally, no full publication or integrated generation. [CAL79](05269854-calibration-discovery-79.md).
 
 ## Open work, ordered
 
