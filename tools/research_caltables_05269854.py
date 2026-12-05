@@ -300,6 +300,69 @@ def main():
         json.dump(out, open(sys.argv[sys.argv.index("--json") + 1], "w"), indent=1)
 
 
+WORD_STEP_MANIFEST = os.path.join(ROOT, "docs", "en", "05269854-calibration-word-step.json")
+
+
+def word_step_items(data, cal, an):
+    """Represent reviewed packed triples without exposing the count byte.
+    
+    Each grid uses one disjoint contiguous byte range. The two outputs stay
+    separate unsigned bytes; no timing or physical-unit inference.
+    """
+    with open(WORD_STEP_MANIFEST, encoding="utf-8") as f:
+        m = json.load(f)
+    if m["romBlob"] != "e61e8c99813e95d2cfb4c8327c58bb2922fd01d0":
+        raise ValueError("word-step manifest ROM identity")
+    expected = {0x1148, 0x1166, 0x1176, 0x119A, 0x266D}
+    seen = set()
+    pending = {}
+    spans = [(a, a + t["size"]) for a, t in cal.items.items()]
+    spans += [(a, a + t.get("size", 1)) for a, t in cal.scalars.items()]
+    for row in m["tables"]:
+        a = int(row["address"], 16)
+        if a not in expected or a in seen:
+            raise ValueError("word-step address or duplicate")
+        seen.add(a)
+        n = data[a]
+        size = 1 + 3 * n
+        if (not 1 <= n <= 64 or n != row["count"] or size != row["size"]
+                or data[a:a + size] != bytes(row["bytes"])):
+            raise ValueError("word-step header/payload mismatch at %04X" % a)
+        xs = data[a + 1:a + size:3]
+        if any(x <= y for x, y in zip(xs, xs[1:])):
+            raise ValueError("word-step thresholds not strictly descending")
+        if any(lo < a + size and a < hi for lo, hi in spans):
+            raise ValueError("word-step overlap at %04X" % a)
+        if any(x in an.insn for x in range(a, a + size)):
+            raise ValueError("word-step overlaps decoded code")
+        spans.append((a, a + size))
+        name = "WordStep_%04X" % a
+        pending[a + 1] = dict(kind="grid", name=name, size=3 * n,
+                             rows=n, cols=3, calls=[], cur={
+                                 "category": "Research raw",
+                                 "desc": "LookupWordStep header $%04X (count excluded); "
+                                         "columns: threshold raw, high counter, low counter. "
+                                         "Descending step selection, no physical units." % a})
+    if seen != expected:
+        raise ValueError("word-step manifest incomplete")
+    return pending
+
+
+def install_research_layout():
+    """Use the same isolated layout for scratch generation and checking."""
+    import gen_source
+    base = gen_source.Calibration
+
+    class ResearchCalibration(base):
+        def __init__(self, data, an, names, own=gen_source.load):
+            super().__init__(data, an, names, own)
+            items = word_step_items(data, self, an)
+            self.items.update(items)
+            self.labels.update({a: t["name"] for a, t in items.items()})
+
+    gen_source.Calibration = ResearchCalibration
+
+
 if __name__ == "__main__":
     if len(sys.argv) == 4 and sys.argv[2] in ("--xdf", "--check"):
         mode = sys.argv[2]
@@ -316,6 +379,7 @@ if __name__ == "__main__":
         with open(rom, "rb") as f:
             reviewed_pointers(f.read())
         sys.modules["caltables"] = sys.modules[__name__]
+        install_research_layout()
         sys.argv = [sys.argv[0], rom, output]
         if mode == "--xdf":
             os.makedirs(os.path.dirname(output), exist_ok=True)
