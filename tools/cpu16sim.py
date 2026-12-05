@@ -357,6 +357,63 @@ class CPU:
         raise NotImplementedError(op)
 
     # ----- individual instructions
+    # CPU16RM 11.7.5: save downward, restore upward. The glossary
+    # diagrams disagree about offsets/order; this is the inverse of the
+    # section-11 save sequence, not independently verified hardware layout.
+    def op_PSHMAC(self, ins, f, nxt):
+        for word in (self.hr, self.ir, self.am & 0xffff,
+                     (self.am >> 16) & 0xffff,
+                     (self.sl << 15) | (self.am >> 32),
+                     (self.xmsk << 8) | self.ymsk):
+            self.push(word)
+
+    def op_PULMAC(self, ins, f, nxt):
+        masks, ext, high, low, ir, hr = (self.pull() for _ in range(6))
+        self.xmsk, self.ymsk = masks >> 8, masks & 0xff
+        self.sl = ext >> 15
+        self.am = ((ext & 15) << 32) | (high << 16) | low
+        self.ir, self.hr = ir, hr
+
+    # CPU16RM 6-154/155, 6-179/180 and 11.3/11.7.3.
+    # Instruction-level DSP only: RMAC does not model asynchronous suspension.
+    def dsp_mac_indices(self, operand):
+        for reg, mask, offset in (("X", self.xmsk, sext(operand >> 4, 4)),
+                                  ("Y", self.ymsk, sext(operand & 15, 4))):
+            if mask & (mask + 1):
+                raise Halt("undefined DSP modulo mask")
+            index = getattr(self, "i" + reg.lower())
+            index = ((index & ~mask) | ((index + offset) & mask)) if mask else (index + offset) & 0xffff
+            setattr(self, "i" + reg.lower(), index)
+
+    def dsp_mac_iteration(self, operand, repeated=False):
+        old_hr = self.hr
+        product = 2 * sext(self.hr, 16) * sext(self.ir, 16)
+        self.dsp_mac_indices(operand)
+        self.dsp_accumulate(sext(self.am, 36) + product)
+        if not repeated:
+            self.e, self.d = (product >> 16) & 0xffff, product & 0xffff
+            self.iz = old_hr
+            self.v = int(product == 0x80000000)
+        self.hr = self.rw(self.reg20("X"))
+        self.ir = self.rw(self.reg20("Y"))
+
+    def op_MAC(self, ins, f, nxt):
+        if self.xmsk & (self.xmsk + 1) or self.ymsk & (self.ymsk + 1):
+            raise Halt("undefined DSP modulo mask")
+        self.dsp_mac_iteration(f["xoyo"])
+
+    def op_RMAC(self, ins, f, nxt):
+        if self.xmsk & (self.xmsk + 1) or self.ymsk & (self.ymsk + 1):
+            raise Halt("undefined DSP modulo mask")
+        # E is unspecified at completion and D is temporary: retain a
+        # deterministic counter and D in this model. Glossary decrement/test
+        # gives 32769 iterations for initial E=$8000 (section 11 says 32770).
+        while True:
+            self.dsp_mac_iteration(f["xoyo"], repeated=True)
+            self.e = (self.e - 1) & 0xffff
+            if self.e & 0x8000:
+                break
+
     # CPU16RM 6-229/230 and 11.6/11.7.2: conversion does not modify AM.
     # TMER retains existing overflow flags when rounding adds no new overflow.
     # NZ follows the final E (glossary), not the unsaturated AM31 description.
