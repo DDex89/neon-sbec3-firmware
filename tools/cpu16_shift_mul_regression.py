@@ -77,7 +77,7 @@ def main():
                             cpu.reset_regs();cpu.e=hi;cpu.d=lo;cpu.ix=divisor;cpu.step(0)
                             assert (cpu.ix,cpu.d)==(q%65536,r%65536),(mn,hi,lo,divisor,q,r)
                             assert cpu.z==int(q==0) and cpu.v==0
-                            if mn=='EDIVS': assert cpu.n==int(q<0) and cpu.c==int(2*abs(r)>=abs(den))
+                            if mn in ('EDIV','EDIVS'): assert cpu.n==((q&65535)>>15) and cpu.c==int(2*abs(r)>=abs(den))
                             else: assert cpu.c==0
                             counts[mn]+=1
     print(dict(counts));print('TOTAL',sum(counts.values()),'PASS; DSP unsupported:',sorted(unsupported))
