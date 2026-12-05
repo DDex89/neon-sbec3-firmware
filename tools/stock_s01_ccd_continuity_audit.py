@@ -61,7 +61,6 @@ def audit(name, image):
     print(name,'sequences',len(sequences),'max_length',max(map(len,sequences)),'histories',histories,'calls_per_mode',sum(counts.values()),'categories',dict(counts),'max_instructions',maxsteps,'PASS',flush=True)
     return histories,sum(counts.values())
 
-
 if __name__=='__main__':
     import sys
     with ZipFile(sys.argv[1]) as z:
