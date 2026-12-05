@@ -149,6 +149,8 @@ The separate write-service failure counter is P1696.
 
 ## Exact-ROM address limits and controlled power-down write
 
+The [P05269854 split and restart audit](../catalogue/05269854.md#eeprom-split-failed-verification-and-restart-boundaries) executes the split marker through MainLoop and checks both OutputTestEeprom and FuelTrimAdjustStore consumers, timeout comparison, and cold restart from supplied byte outcomes.
+
 On the two 128 KiB ROMs, word requests at $1FC, $1FD and $1FE programmed
 both bytes. At $1FF the split branch programmed and checked the high byte.
 The low byte was outside that verification. Cleanup set EepromAddr to
