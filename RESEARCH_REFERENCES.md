@@ -244,3 +244,5 @@ Existing shared docs comparison at stock da94cf22f2fb78226043a81d7d4c8bb8033e104
 See [consolidated CAL status](docs/en/05269854-calibration-discovery-status.md) for current gates. Historical reports are not additional independent coverage. S01 OPEN.
 
 - [MAIN-66 auxiliary evidence disposition](https://github.com/DDex89/neon-sbec3-firmware/blob/0914e1380df33567d7336f8e81ef167cdec260e4/docs/en/main66-auxiliary-evidence-disposition.md): correct historical three-helper count after Lookup2D provenance gate: two partial nominal evidence entries without identified dispute, one disputed, nine without comparable confirmation in scoped report. 256 routine/ROM/input projections overlap CAL53 and MAIN61; no global unique-case assertion. Four published runner blobs match. No reruns or new CPU16 execution; B03/B04/S01 OPEN.
+
+- [CAL-DISCOVERY-76](docs/en/05269854-calibration-discovery-76.md): existing composed startup observations for two additional auxiliary helpers, MAIN66 reused, no new execution; complete contracts and S01 remain open.
