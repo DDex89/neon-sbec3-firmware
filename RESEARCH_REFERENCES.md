@@ -224,3 +224,21 @@ Existing shared docs comparison at stock da94cf22f2fb78226043a81d7d4c8bb8033e104
 - [MAIN-64 passive MAP voltage basis](https://github.com/DDex89/neon-sbec3-firmware/blob/b3840fbefd3cfb8d38faba90b79789d15cd696db/docs/en/main64-passive-logger-voltage-basis.md): separate Nano logger formula, 1024 ADC/display cases and 5120 hypothetical reference-voltage combinations PASS. Nominal scale extrapolates outside 0.5–4.5 V; supply observation is not synchronous calibrated correction. No physical or CPU16 qualification. Lookup2D deferred; S01 OPEN.
 
 - [MAIN-65 diagnostic display information loss](https://github.com/DDex89/neon-sbec3-firmware/blob/95900f7686130bebdd8be4d43f9de01ff10311d2/docs/en/main65-diagnostic-display-inverse.md): existing CAL-UNITS-15 conversion models reused; 66048 mathematical input codes grouped by output, zero inverse-property discrepancies. Temperature low-end multiplicity 89, RPM multiplicity two, angle bijective. No new ECU execution or physical qualification. Lookup2D deferred; S01 OPEN.
+
+## CAL-DISCOVERY-63 onward — provenance, XDF and S01 dependencies
+
+- [CAL-DISCOVERY-63](docs/en/05269854-calibration-discovery-63.md): Historical Lookup2D fragment provenance discrepancy; reproduction blocked.
+- [CAL-DISCOVERY-64](docs/en/05269854-calibration-discovery-64.md): Scoped historical artifact recovery census; excerpt not recovered.
+- [CAL-DISCOVERY-65](docs/en/05269854-calibration-discovery-65.md): Synthetic mathematical interpolation reference, not stock qualification.
+- [CAL-DISCOVERY-66](docs/en/05269854-calibration-discovery-66.md): Independent arithmetic width and fixed-point reference.
+- [CAL-DISCOVERY-67](docs/en/05269854-calibration-discovery-67.md): Portable synthetic reference dataset; no observed stock rows.
+- [CAL-DISCOVERY-68](docs/en/05269854-calibration-discovery-68.md): Numeric observation comparator; historical provenance gate retained.
+- [CAL-DISCOVERY-69](docs/en/05269854-calibration-discovery-69.md): Read-only XDF class inventory reconciliation; strict full gate FAIL.
+- [CAL-DISCOVERY-70](docs/en/05269854-calibration-discovery-70.md): Published XDF identity and class-scope readback.
+- [CAL-DISCOVERY-71](docs/en/05269854-calibration-discovery-71.md): Byte-exact seed checkout portability fix.
+- [CAL-DISCOVERY-72](docs/en/05269854-calibration-discovery-72.md): Deterministic ledger serialization and synthetic regression.
+- [CAL-DISCOVERY-73](docs/en/05269854-calibration-discovery-73.md): Physical metadata disposition; Windows/TunerPro deferred post-S01.
+- [CAL-DISCOVERY-74](docs/en/05269854-calibration-discovery-74.md): Physical evidence reuse and missing-only dependencies.
+- [CAL-DISCOVERY-75](docs/en/05269854-calibration-discovery-75.md): Adaptation evidence boundaries, unique historical XDF shape candidate and index reconciliation.
+
+See [consolidated CAL status](docs/en/05269854-calibration-discovery-status.md) for current gates. Historical reports are not additional independent coverage. S01 OPEN.
