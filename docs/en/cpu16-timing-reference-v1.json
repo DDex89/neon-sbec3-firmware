@@ -1,0 +1,6757 @@
+{
+  "schema_version": 1,
+  "scope": "documentary reference data only; not a cycle model or measured timing",
+  "units": "CPU16 system clocks (CLT)",
+  "source_commit": "afa7bdb4043e2b3341a329a5c1bcca48dba3304e",
+  "source_matrix_blob": "c8371d442d55ce718b83ecb1982f5ecef29f0187",
+  "isa_blob": "63f0b9ba88564ec65ea8768e58d8545180a14047",
+  "reference_closure": "https://github.com/DDex89/neon-sbec3-firmware/blob/87cf16ad94ffa0fcc3ee22b7d26fa27b43c5f7b8/docs/en/cpu16-timing-reference-13.md",
+  "policy": "Fixed scalar only for fixed entries. Other kinds retain source text; no fallback scalar. Source restrictions unresolved. Semantic coverage maintained separately.",
+  "counts": {
+    "fixed": 793,
+    "restricted_source_order": 14,
+    "entry_only_reference": 1,
+    "parameterized_reference": 2,
+    "conditional_reference": 30,
+    "not_applicable": 1,
+    "restricted_iteration": 1
+  },
+  "forms": {
+    "10": {
+      "mnemonic": "COM",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "11": {
+      "mnemonic": "DEC",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "12": {
+      "mnemonic": "NEG",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "13": {
+      "mnemonic": "INC",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "14": {
+      "mnemonic": "ASL",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "15": {
+      "mnemonic": "CLR",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "16": {
+      "mnemonic": "TST",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "18": {
+      "mnemonic": "BCLR",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "19": {
+      "mnemonic": "BSET",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "20": {
+      "mnemonic": "COM",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "21": {
+      "mnemonic": "DEC",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "22": {
+      "mnemonic": "NEG",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "23": {
+      "mnemonic": "INC",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "24": {
+      "mnemonic": "ASL",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "25": {
+      "mnemonic": "CLR",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "26": {
+      "mnemonic": "TST",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "28": {
+      "mnemonic": "BCLR",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "29": {
+      "mnemonic": "BSET",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "30": {
+      "mnemonic": "MOVB",
+      "mode": "IXP to EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "31": {
+      "mnemonic": "MOVW",
+      "mode": "IXP to EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "32": {
+      "mnemonic": "MOVB",
+      "mode": "EXT to IXP",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "33": {
+      "mnemonic": "MOVW",
+      "mode": "EXT to IXP",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "34": {
+      "mnemonic": "PSHM",
+      "mode": "IMM8",
+      "bytes": 2,
+      "kind": "parameterized_reference",
+      "fixed_clt": null,
+      "reference": "4+2N (registers pushed)"
+    },
+    "35": {
+      "mnemonic": "PULM",
+      "mode": "IMM8",
+      "bytes": 2,
+      "kind": "parameterized_reference",
+      "fixed_clt": null,
+      "reference": "6+2N (registers pulled)"
+    },
+    "36": {
+      "mnemonic": "BSR",
+      "mode": "REL8",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 10,
+      "reference": "10"
+    },
+    "38": {
+      "mnemonic": "BCLR",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "39": {
+      "mnemonic": "BSET",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "40": {
+      "mnemonic": "SUBA",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "41": {
+      "mnemonic": "ADDA",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "42": {
+      "mnemonic": "SBCA",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "43": {
+      "mnemonic": "ADCA",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "44": {
+      "mnemonic": "EORA",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "45": {
+      "mnemonic": "LDAA",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "46": {
+      "mnemonic": "ANDA",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "47": {
+      "mnemonic": "ORAA",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "48": {
+      "mnemonic": "CMPA",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "49": {
+      "mnemonic": "BITA",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "50": {
+      "mnemonic": "SUBA",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "51": {
+      "mnemonic": "ADDA",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "52": {
+      "mnemonic": "SBCA",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "53": {
+      "mnemonic": "ADCA",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "54": {
+      "mnemonic": "EORA",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "55": {
+      "mnemonic": "LDAA",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "56": {
+      "mnemonic": "ANDA",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "57": {
+      "mnemonic": "ORAA",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "58": {
+      "mnemonic": "CMPA",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "59": {
+      "mnemonic": "BITA",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "60": {
+      "mnemonic": "SUBA",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "61": {
+      "mnemonic": "ADDA",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "62": {
+      "mnemonic": "SBCA",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "63": {
+      "mnemonic": "ADCA",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "64": {
+      "mnemonic": "EORA",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "65": {
+      "mnemonic": "LDAA",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "66": {
+      "mnemonic": "ANDA",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "67": {
+      "mnemonic": "ORAA",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "68": {
+      "mnemonic": "CMPA",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "69": {
+      "mnemonic": "BITA",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "70": {
+      "mnemonic": "SUBA",
+      "mode": "IMM8",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "71": {
+      "mnemonic": "ADDA",
+      "mode": "IMM8",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "72": {
+      "mnemonic": "SBCA",
+      "mode": "IMM8",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "73": {
+      "mnemonic": "ADCA",
+      "mode": "IMM8",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "74": {
+      "mnemonic": "EORA",
+      "mode": "IMM8",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "75": {
+      "mnemonic": "LDAA",
+      "mode": "IMM8",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "76": {
+      "mnemonic": "ANDA",
+      "mode": "IMM8",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "77": {
+      "mnemonic": "ORAA",
+      "mode": "IMM8",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "78": {
+      "mnemonic": "CMPA",
+      "mode": "IMM8",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "79": {
+      "mnemonic": "BITA",
+      "mode": "IMM8",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "80": {
+      "mnemonic": "SUBD",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "81": {
+      "mnemonic": "ADDD",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "82": {
+      "mnemonic": "SBCD",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "83": {
+      "mnemonic": "ADCD",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "84": {
+      "mnemonic": "EORD",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "85": {
+      "mnemonic": "LDD",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "86": {
+      "mnemonic": "ANDD",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "87": {
+      "mnemonic": "ORD",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "88": {
+      "mnemonic": "CPD",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "89": {
+      "mnemonic": "JSR",
+      "mode": "IND20, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 12,
+      "reference": "12"
+    },
+    "90": {
+      "mnemonic": "SUBD",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "91": {
+      "mnemonic": "ADDD",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "92": {
+      "mnemonic": "SBCD",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "93": {
+      "mnemonic": "ADCD",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "94": {
+      "mnemonic": "EORD",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "95": {
+      "mnemonic": "LDD",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "96": {
+      "mnemonic": "ANDD",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "97": {
+      "mnemonic": "ORD",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "98": {
+      "mnemonic": "CPD",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "99": {
+      "mnemonic": "JSR",
+      "mode": "IND20, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 12,
+      "reference": "12"
+    },
+    "1700": {
+      "mnemonic": "COM",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "1701": {
+      "mnemonic": "DEC",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "1702": {
+      "mnemonic": "NEG",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "1703": {
+      "mnemonic": "INC",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "1704": {
+      "mnemonic": "ASL",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "1705": {
+      "mnemonic": "CLR",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "1706": {
+      "mnemonic": "TST",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "1708": {
+      "mnemonic": "BCLR",
+      "mode": "IND8, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "1709": {
+      "mnemonic": "BSET",
+      "mode": "IND8, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "1710": {
+      "mnemonic": "COM",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "1711": {
+      "mnemonic": "DEC",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "1712": {
+      "mnemonic": "NEG",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "1713": {
+      "mnemonic": "INC",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "1714": {
+      "mnemonic": "ASL",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "1715": {
+      "mnemonic": "CLR",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "1716": {
+      "mnemonic": "TST",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "1718": {
+      "mnemonic": "BCLR",
+      "mode": "IND8, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "1719": {
+      "mnemonic": "BSET",
+      "mode": "IND8, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "1720": {
+      "mnemonic": "COM",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "1721": {
+      "mnemonic": "DEC",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "1722": {
+      "mnemonic": "NEG",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "1723": {
+      "mnemonic": "INC",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "1724": {
+      "mnemonic": "ASL",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "1725": {
+      "mnemonic": "CLR",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "1726": {
+      "mnemonic": "TST",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "1728": {
+      "mnemonic": "BCLR",
+      "mode": "IND8, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "1729": {
+      "mnemonic": "BSET",
+      "mode": "IND8, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "1730": {
+      "mnemonic": "COM",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "1731": {
+      "mnemonic": "DEC",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "1732": {
+      "mnemonic": "NEG",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "1733": {
+      "mnemonic": "INC",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "1734": {
+      "mnemonic": "ASL",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "1735": {
+      "mnemonic": "CLR",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "1736": {
+      "mnemonic": "TST",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "1740": {
+      "mnemonic": "SUBA",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "1741": {
+      "mnemonic": "ADDA",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "1742": {
+      "mnemonic": "SBCA",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "1743": {
+      "mnemonic": "ADCA",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "1744": {
+      "mnemonic": "EORA",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "1745": {
+      "mnemonic": "LDAA",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "1746": {
+      "mnemonic": "ANDA",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "1747": {
+      "mnemonic": "ORAA",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "1748": {
+      "mnemonic": "CMPA",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "1749": {
+      "mnemonic": "BITA",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "1750": {
+      "mnemonic": "SUBA",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "1751": {
+      "mnemonic": "ADDA",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "1752": {
+      "mnemonic": "SBCA",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "1753": {
+      "mnemonic": "ADCA",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "1754": {
+      "mnemonic": "EORA",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "1755": {
+      "mnemonic": "LDAA",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "1756": {
+      "mnemonic": "ANDA",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "1757": {
+      "mnemonic": "ORAA",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "1758": {
+      "mnemonic": "CMPA",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "1759": {
+      "mnemonic": "BITA",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "1760": {
+      "mnemonic": "SUBA",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "1761": {
+      "mnemonic": "ADDA",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "1762": {
+      "mnemonic": "SBCA",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "1763": {
+      "mnemonic": "ADCA",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "1764": {
+      "mnemonic": "EORA",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "1765": {
+      "mnemonic": "LDAA",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "1766": {
+      "mnemonic": "ANDA",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "1767": {
+      "mnemonic": "ORAA",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "1768": {
+      "mnemonic": "CMPA",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "1769": {
+      "mnemonic": "BITA",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "1770": {
+      "mnemonic": "SUBA",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "1771": {
+      "mnemonic": "ADDA",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "1772": {
+      "mnemonic": "SBCA",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "1773": {
+      "mnemonic": "ADCA",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "1774": {
+      "mnemonic": "EORA",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "1775": {
+      "mnemonic": "LDAA",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "1776": {
+      "mnemonic": "ANDA",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "1777": {
+      "mnemonic": "ORAA",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "1778": {
+      "mnemonic": "CMPA",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "1779": {
+      "mnemonic": "BITA",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2700": {
+      "mnemonic": "COMW",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "2701": {
+      "mnemonic": "DECW",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "2702": {
+      "mnemonic": "NEGW",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "2703": {
+      "mnemonic": "INCW",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "2704": {
+      "mnemonic": "ASLW",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "2705": {
+      "mnemonic": "CLRW",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2706": {
+      "mnemonic": "TSTW",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2708": {
+      "mnemonic": "BCLRW",
+      "mode": "IND16, X",
+      "bytes": 6,
+      "kind": "fixed",
+      "fixed_clt": 10,
+      "reference": "10"
+    },
+    "2709": {
+      "mnemonic": "BSETW",
+      "mode": "IND16, X",
+      "bytes": 6,
+      "kind": "fixed",
+      "fixed_clt": 10,
+      "reference": "10"
+    },
+    "2710": {
+      "mnemonic": "COMW",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "2711": {
+      "mnemonic": "DECW",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "2712": {
+      "mnemonic": "NEGW",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "2713": {
+      "mnemonic": "INCW",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "2714": {
+      "mnemonic": "ASLW",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "2715": {
+      "mnemonic": "CLRW",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2716": {
+      "mnemonic": "TSTW",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2718": {
+      "mnemonic": "BCLRW",
+      "mode": "IND16, Y",
+      "bytes": 6,
+      "kind": "fixed",
+      "fixed_clt": 10,
+      "reference": "10"
+    },
+    "2719": {
+      "mnemonic": "BSETW",
+      "mode": "IND16, Y",
+      "bytes": 6,
+      "kind": "fixed",
+      "fixed_clt": 10,
+      "reference": "10"
+    },
+    "2720": {
+      "mnemonic": "COMW",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "2721": {
+      "mnemonic": "DECW",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "2722": {
+      "mnemonic": "NEGW",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "2723": {
+      "mnemonic": "INCW",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "2724": {
+      "mnemonic": "ASLW",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "2725": {
+      "mnemonic": "CLRW",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2726": {
+      "mnemonic": "TSTW",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2728": {
+      "mnemonic": "BCLRW",
+      "mode": "IND16, Z",
+      "bytes": 6,
+      "kind": "fixed",
+      "fixed_clt": 10,
+      "reference": "10"
+    },
+    "2729": {
+      "mnemonic": "BSETW",
+      "mode": "IND16, Z",
+      "bytes": 6,
+      "kind": "fixed",
+      "fixed_clt": 10,
+      "reference": "10"
+    },
+    "2730": {
+      "mnemonic": "COMW",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "2731": {
+      "mnemonic": "DECW",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "2732": {
+      "mnemonic": "NEGW",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "2733": {
+      "mnemonic": "INCW",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "2734": {
+      "mnemonic": "ASLW",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "2735": {
+      "mnemonic": "CLRW",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2736": {
+      "mnemonic": "TSTW",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2738": {
+      "mnemonic": "BCLRW",
+      "mode": "EXT",
+      "bytes": 6,
+      "kind": "fixed",
+      "fixed_clt": 10,
+      "reference": "10"
+    },
+    "2739": {
+      "mnemonic": "BSETW",
+      "mode": "EXT",
+      "bytes": 6,
+      "kind": "fixed",
+      "fixed_clt": 10,
+      "reference": "10"
+    },
+    "2740": {
+      "mnemonic": "SUBA",
+      "mode": "E, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2741": {
+      "mnemonic": "ADDA",
+      "mode": "E, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2742": {
+      "mnemonic": "SBCA",
+      "mode": "E, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2743": {
+      "mnemonic": "ADCA",
+      "mode": "E, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2744": {
+      "mnemonic": "EORA",
+      "mode": "E, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2745": {
+      "mnemonic": "LDAA",
+      "mode": "E, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2746": {
+      "mnemonic": "ANDA",
+      "mode": "E, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2747": {
+      "mnemonic": "ORAA",
+      "mode": "E, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2748": {
+      "mnemonic": "CMPA",
+      "mode": "E, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2749": {
+      "mnemonic": "BITA",
+      "mode": "E, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2750": {
+      "mnemonic": "SUBA",
+      "mode": "E, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2751": {
+      "mnemonic": "ADDA",
+      "mode": "E, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2752": {
+      "mnemonic": "SBCA",
+      "mode": "E, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2753": {
+      "mnemonic": "ADCA",
+      "mode": "E, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2754": {
+      "mnemonic": "EORA",
+      "mode": "E, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2755": {
+      "mnemonic": "LDAA",
+      "mode": "E, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2756": {
+      "mnemonic": "ANDA",
+      "mode": "E, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2757": {
+      "mnemonic": "ORAA",
+      "mode": "E, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2758": {
+      "mnemonic": "CMPA",
+      "mode": "E, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2759": {
+      "mnemonic": "BITA",
+      "mode": "E, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2760": {
+      "mnemonic": "SUBA",
+      "mode": "E, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2761": {
+      "mnemonic": "ADDA",
+      "mode": "E, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2762": {
+      "mnemonic": "SBCA",
+      "mode": "E, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2763": {
+      "mnemonic": "ADCA",
+      "mode": "E, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2764": {
+      "mnemonic": "EORA",
+      "mode": "E, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2765": {
+      "mnemonic": "LDAA",
+      "mode": "E, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2766": {
+      "mnemonic": "ANDA",
+      "mode": "E, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2767": {
+      "mnemonic": "ORAA",
+      "mode": "E, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2768": {
+      "mnemonic": "CMPA",
+      "mode": "E, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2769": {
+      "mnemonic": "BITA",
+      "mode": "E, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2770": {
+      "mnemonic": "COME",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "2771": {
+      "mnemonic": "LDED",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "2772": {
+      "mnemonic": "NEGE",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "2773": {
+      "mnemonic": "STED",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "2774": {
+      "mnemonic": "ASLE",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "2775": {
+      "mnemonic": "CLRE",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "2776": {
+      "mnemonic": "TSTE",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "2777": {
+      "mnemonic": "RTI",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 12,
+      "reference": "12"
+    },
+    "2778": {
+      "mnemonic": "ADE",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "2779": {
+      "mnemonic": "SDE",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "2780": {
+      "mnemonic": "SUBD",
+      "mode": "E, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2781": {
+      "mnemonic": "ADDD",
+      "mode": "E, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2782": {
+      "mnemonic": "SBCD",
+      "mode": "E, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2783": {
+      "mnemonic": "ADCD",
+      "mode": "E, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2784": {
+      "mnemonic": "EORD",
+      "mode": "E, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2785": {
+      "mnemonic": "LDD",
+      "mode": "E, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2786": {
+      "mnemonic": "ANDD",
+      "mode": "E, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2787": {
+      "mnemonic": "ORD",
+      "mode": "E, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2788": {
+      "mnemonic": "CPD",
+      "mode": "E, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2790": {
+      "mnemonic": "SUBD",
+      "mode": "E, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2791": {
+      "mnemonic": "ADDD",
+      "mode": "E, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2792": {
+      "mnemonic": "SBCD",
+      "mode": "E, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2793": {
+      "mnemonic": "ADCD",
+      "mode": "E, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2794": {
+      "mnemonic": "EORD",
+      "mode": "E, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2795": {
+      "mnemonic": "LDD",
+      "mode": "E, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2796": {
+      "mnemonic": "ANDD",
+      "mode": "E, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2797": {
+      "mnemonic": "ORD",
+      "mode": "E, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "2798": {
+      "mnemonic": "CPD",
+      "mode": "E, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "3700": {
+      "mnemonic": "COMA",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "3701": {
+      "mnemonic": "DECA",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "3702": {
+      "mnemonic": "NEGA",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "3703": {
+      "mnemonic": "INCA",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "3704": {
+      "mnemonic": "ASLA",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "3705": {
+      "mnemonic": "CLRA",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "3706": {
+      "mnemonic": "TSTA",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "3707": {
+      "mnemonic": "TBA",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "3708": {
+      "mnemonic": "PSHA",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "3709": {
+      "mnemonic": "PULA",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "3710": {
+      "mnemonic": "COMB",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "3711": {
+      "mnemonic": "DECB",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "3712": {
+      "mnemonic": "NEGB",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "3713": {
+      "mnemonic": "INCB",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "3714": {
+      "mnemonic": "ASLB",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "3715": {
+      "mnemonic": "CLRB",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "3716": {
+      "mnemonic": "TSTB",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "3717": {
+      "mnemonic": "TAB",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "3718": {
+      "mnemonic": "PSHB",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "3719": {
+      "mnemonic": "PULB",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "3720": {
+      "mnemonic": "SWI",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 16,
+      "reference": "16"
+    },
+    "3721": {
+      "mnemonic": "DAA",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "3722": {
+      "mnemonic": "ACE",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "3723": {
+      "mnemonic": "ACED",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "3724": {
+      "mnemonic": "MUL",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 10,
+      "reference": "10"
+    },
+    "3725": {
+      "mnemonic": "EMUL",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 10,
+      "reference": "10"
+    },
+    "3726": {
+      "mnemonic": "EMULS",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "3727": {
+      "mnemonic": "FMULS",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "3728": {
+      "mnemonic": "EDIV",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 24,
+      "reference": "24"
+    },
+    "3729": {
+      "mnemonic": "EDIVS",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 38,
+      "reference": "38"
+    },
+    "3730": {
+      "mnemonic": "SUBE",
+      "mode": "IMM16",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "3731": {
+      "mnemonic": "ADDE",
+      "mode": "IMM16",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "3732": {
+      "mnemonic": "SBCE",
+      "mode": "IMM16",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "3733": {
+      "mnemonic": "ADCE",
+      "mode": "IMM16",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "3734": {
+      "mnemonic": "EORE",
+      "mode": "IMM16",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "3735": {
+      "mnemonic": "LDE",
+      "mode": "IMM16",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "3736": {
+      "mnemonic": "ANDE",
+      "mode": "IMM16",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "3737": {
+      "mnemonic": "ORE",
+      "mode": "IMM16",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "3738": {
+      "mnemonic": "CPE",
+      "mode": "IMM16",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "3740": {
+      "mnemonic": "SUBE",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "3741": {
+      "mnemonic": "ADDE",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "3742": {
+      "mnemonic": "SBCE",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "3743": {
+      "mnemonic": "ADCE",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "3744": {
+      "mnemonic": "EORE",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "3745": {
+      "mnemonic": "LDE",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "3746": {
+      "mnemonic": "ANDE",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "3747": {
+      "mnemonic": "ORE",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "3748": {
+      "mnemonic": "CPE",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "3750": {
+      "mnemonic": "SUBE",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "3751": {
+      "mnemonic": "ADDE",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "3752": {
+      "mnemonic": "SBCE",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "3753": {
+      "mnemonic": "ADCE",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "3754": {
+      "mnemonic": "EORE",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "3755": {
+      "mnemonic": "LDE",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "3756": {
+      "mnemonic": "ANDE",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "3757": {
+      "mnemonic": "ORE",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "3758": {
+      "mnemonic": "CPE",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "3760": {
+      "mnemonic": "SUBE",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "3761": {
+      "mnemonic": "ADDE",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "3762": {
+      "mnemonic": "SBCE",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "3763": {
+      "mnemonic": "ADCE",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "3764": {
+      "mnemonic": "EORE",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "3765": {
+      "mnemonic": "LDE",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "3766": {
+      "mnemonic": "ANDE",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "3767": {
+      "mnemonic": "ORE",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "3768": {
+      "mnemonic": "CPE",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "3770": {
+      "mnemonic": "SUBE",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "3771": {
+      "mnemonic": "ADDE",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "3772": {
+      "mnemonic": "SBCE",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "3773": {
+      "mnemonic": "ADCE",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "3774": {
+      "mnemonic": "EORE",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "3775": {
+      "mnemonic": "LDE",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "3776": {
+      "mnemonic": "ANDE",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "3777": {
+      "mnemonic": "ORE",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "3778": {
+      "mnemonic": "CPE",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "3780": {
+      "mnemonic": "LBRA",
+      "mode": "REL16",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "3781": {
+      "mnemonic": "LBRN",
+      "mode": "REL16",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "3782": {
+      "mnemonic": "LBHI",
+      "mode": "REL16",
+      "bytes": 4,
+      "kind": "conditional_reference",
+      "fixed_clt": null,
+      "reference": "taken=6; not_taken=4"
+    },
+    "3783": {
+      "mnemonic": "LBLS",
+      "mode": "REL16",
+      "bytes": 4,
+      "kind": "conditional_reference",
+      "fixed_clt": null,
+      "reference": "taken=6; not_taken=4"
+    },
+    "3784": {
+      "mnemonic": "LBCC",
+      "mode": "REL16",
+      "bytes": 4,
+      "kind": "conditional_reference",
+      "fixed_clt": null,
+      "reference": "taken=6; not_taken=4"
+    },
+    "3785": {
+      "mnemonic": "LBCS",
+      "mode": "REL16",
+      "bytes": 4,
+      "kind": "conditional_reference",
+      "fixed_clt": null,
+      "reference": "taken=6; not_taken=4"
+    },
+    "3786": {
+      "mnemonic": "LBNE",
+      "mode": "REL16",
+      "bytes": 4,
+      "kind": "conditional_reference",
+      "fixed_clt": null,
+      "reference": "taken=6; not_taken=4"
+    },
+    "3787": {
+      "mnemonic": "LBEQ",
+      "mode": "REL16",
+      "bytes": 4,
+      "kind": "conditional_reference",
+      "fixed_clt": null,
+      "reference": "taken=6; not_taken=4"
+    },
+    "3788": {
+      "mnemonic": "LBVC",
+      "mode": "REL16",
+      "bytes": 4,
+      "kind": "conditional_reference",
+      "fixed_clt": null,
+      "reference": "taken=6; not_taken=4"
+    },
+    "3789": {
+      "mnemonic": "LBVS",
+      "mode": "REL16",
+      "bytes": 4,
+      "kind": "conditional_reference",
+      "fixed_clt": null,
+      "reference": "taken=6; not_taken=4"
+    },
+    "3790": {
+      "mnemonic": "LBMV",
+      "mode": "REL16",
+      "bytes": 4,
+      "kind": "conditional_reference",
+      "fixed_clt": null,
+      "reference": "taken=6; not_taken=4"
+    },
+    "3791": {
+      "mnemonic": "LBEV",
+      "mode": "REL16",
+      "bytes": 4,
+      "kind": "conditional_reference",
+      "fixed_clt": null,
+      "reference": "taken=6; not_taken=4"
+    },
+    "00": {
+      "mnemonic": "COM",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "01": {
+      "mnemonic": "DEC",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "02": {
+      "mnemonic": "NEG",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "03": {
+      "mnemonic": "INC",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "04": {
+      "mnemonic": "ASL",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "05": {
+      "mnemonic": "CLR",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "06": {
+      "mnemonic": "TST",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "08": {
+      "mnemonic": "BCLR",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "09": {
+      "mnemonic": "BSET",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "0A": {
+      "mnemonic": "BRCLR",
+      "mode": "IND16, X",
+      "bytes": 6,
+      "kind": "restricted_source_order",
+      "fixed_clt": null,
+      "reference": "10,14"
+    },
+    "0B": {
+      "mnemonic": "BRSET",
+      "mode": "IND16, X",
+      "bytes": 6,
+      "kind": "restricted_source_order",
+      "fixed_clt": null,
+      "reference": "10,14"
+    },
+    "0C": {
+      "mnemonic": "ROL",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "0D": {
+      "mnemonic": "ASR",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "0E": {
+      "mnemonic": "ROR",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "0F": {
+      "mnemonic": "LSR",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "170C": {
+      "mnemonic": "ROL",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "170D": {
+      "mnemonic": "ASR",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "170E": {
+      "mnemonic": "ROR",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "170F": {
+      "mnemonic": "LSR",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "171C": {
+      "mnemonic": "ROL",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "171D": {
+      "mnemonic": "ASR",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "171E": {
+      "mnemonic": "ROR",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "171F": {
+      "mnemonic": "LSR",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "172C": {
+      "mnemonic": "ROL",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "172D": {
+      "mnemonic": "ASR",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "172E": {
+      "mnemonic": "ROR",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "172F": {
+      "mnemonic": "LSR",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "173C": {
+      "mnemonic": "ROL",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "173D": {
+      "mnemonic": "ASR",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "173E": {
+      "mnemonic": "ROR",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "173F": {
+      "mnemonic": "LSR",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "174A": {
+      "mnemonic": "STAA",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "174C": {
+      "mnemonic": "CPX",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "174D": {
+      "mnemonic": "CPY",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "174E": {
+      "mnemonic": "CPZ",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "174F": {
+      "mnemonic": "CPS",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "175A": {
+      "mnemonic": "STAA",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "175C": {
+      "mnemonic": "CPX",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "175D": {
+      "mnemonic": "CPY",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "175E": {
+      "mnemonic": "CPZ",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "175F": {
+      "mnemonic": "CPS",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "176A": {
+      "mnemonic": "STAA",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "176C": {
+      "mnemonic": "CPX",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "176D": {
+      "mnemonic": "CPY",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "176E": {
+      "mnemonic": "CPZ",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "176F": {
+      "mnemonic": "CPS",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "177A": {
+      "mnemonic": "STAA",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "177C": {
+      "mnemonic": "CPX",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "177D": {
+      "mnemonic": "CPY",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "177E": {
+      "mnemonic": "CPZ",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "177F": {
+      "mnemonic": "CPS",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "178C": {
+      "mnemonic": "STX",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "178D": {
+      "mnemonic": "STY",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "178E": {
+      "mnemonic": "STZ",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "178F": {
+      "mnemonic": "STS",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "179C": {
+      "mnemonic": "STX",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "179D": {
+      "mnemonic": "STY",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "179E": {
+      "mnemonic": "STZ",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "179F": {
+      "mnemonic": "STS",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17AC": {
+      "mnemonic": "STX",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17AD": {
+      "mnemonic": "STY",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17AE": {
+      "mnemonic": "STZ",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17AF": {
+      "mnemonic": "STS",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17BC": {
+      "mnemonic": "STX",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17BD": {
+      "mnemonic": "STY",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17BE": {
+      "mnemonic": "STZ",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17BF": {
+      "mnemonic": "STS",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17C0": {
+      "mnemonic": "SUBB",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17C1": {
+      "mnemonic": "ADDB",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17C2": {
+      "mnemonic": "SBCB",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17C3": {
+      "mnemonic": "ADCB",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17C4": {
+      "mnemonic": "EORB",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17C5": {
+      "mnemonic": "LDAB",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17C6": {
+      "mnemonic": "ANDB",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17C7": {
+      "mnemonic": "ORAB",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17C8": {
+      "mnemonic": "CMPB",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17C9": {
+      "mnemonic": "BITB",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17CA": {
+      "mnemonic": "STAB",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17CC": {
+      "mnemonic": "LDX",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17CD": {
+      "mnemonic": "LDY",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17CE": {
+      "mnemonic": "LDZ",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17CF": {
+      "mnemonic": "LDS",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17D0": {
+      "mnemonic": "SUBB",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17D1": {
+      "mnemonic": "ADDB",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17D2": {
+      "mnemonic": "SBCB",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17D3": {
+      "mnemonic": "ADCB",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17D4": {
+      "mnemonic": "EORB",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17D5": {
+      "mnemonic": "LDAB",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17D6": {
+      "mnemonic": "ANDB",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17D7": {
+      "mnemonic": "ORAB",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17D8": {
+      "mnemonic": "CMPB",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17D9": {
+      "mnemonic": "BITB",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17DA": {
+      "mnemonic": "STAB",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17DC": {
+      "mnemonic": "LDX",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17DD": {
+      "mnemonic": "LDY",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17DE": {
+      "mnemonic": "LDZ",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17DF": {
+      "mnemonic": "LDS",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17E0": {
+      "mnemonic": "SUBB",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17E1": {
+      "mnemonic": "ADDB",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17E2": {
+      "mnemonic": "SBCB",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17E3": {
+      "mnemonic": "ADCB",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17E4": {
+      "mnemonic": "EORB",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17E5": {
+      "mnemonic": "LDAB",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17E6": {
+      "mnemonic": "ANDB",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17E7": {
+      "mnemonic": "ORAB",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17E8": {
+      "mnemonic": "CMPB",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17E9": {
+      "mnemonic": "BITB",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17EA": {
+      "mnemonic": "STAB",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17EC": {
+      "mnemonic": "LDX",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17ED": {
+      "mnemonic": "LDY",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17EE": {
+      "mnemonic": "LDZ",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17EF": {
+      "mnemonic": "LDS",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17F0": {
+      "mnemonic": "SUBB",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17F1": {
+      "mnemonic": "ADDB",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17F2": {
+      "mnemonic": "SBCB",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17F3": {
+      "mnemonic": "ADCB",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17F4": {
+      "mnemonic": "EORB",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17F5": {
+      "mnemonic": "LDAB",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17F6": {
+      "mnemonic": "ANDB",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17F7": {
+      "mnemonic": "ORAB",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17F8": {
+      "mnemonic": "CMPB",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17F9": {
+      "mnemonic": "BITB",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17FA": {
+      "mnemonic": "STAB",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17FC": {
+      "mnemonic": "LDX",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17FD": {
+      "mnemonic": "LDY",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17FE": {
+      "mnemonic": "LDZ",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "17FF": {
+      "mnemonic": "LDS",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "1A": {
+      "mnemonic": "BRCLR",
+      "mode": "IND16, Y",
+      "bytes": 6,
+      "kind": "restricted_source_order",
+      "fixed_clt": null,
+      "reference": "10,14"
+    },
+    "1B": {
+      "mnemonic": "BRSET",
+      "mode": "IND16, Y",
+      "bytes": 6,
+      "kind": "restricted_source_order",
+      "fixed_clt": null,
+      "reference": "10,14"
+    },
+    "1C": {
+      "mnemonic": "ROL",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "1D": {
+      "mnemonic": "ASR",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "1E": {
+      "mnemonic": "ROR",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "1F": {
+      "mnemonic": "LSR",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "270C": {
+      "mnemonic": "ROLW",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "270D": {
+      "mnemonic": "ASRW",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "270E": {
+      "mnemonic": "RORW",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "270F": {
+      "mnemonic": "LSRW",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "271C": {
+      "mnemonic": "ROLW",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "271D": {
+      "mnemonic": "ASRW",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "271E": {
+      "mnemonic": "RORW",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "271F": {
+      "mnemonic": "LSRW",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "272C": {
+      "mnemonic": "ROLW",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "272D": {
+      "mnemonic": "ASRW",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "272E": {
+      "mnemonic": "RORW",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "272F": {
+      "mnemonic": "LSRW",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "273C": {
+      "mnemonic": "ROLW",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "273D": {
+      "mnemonic": "ASRW",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "273E": {
+      "mnemonic": "RORW",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "273F": {
+      "mnemonic": "LSRW",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "274A": {
+      "mnemonic": "STAA",
+      "mode": "E, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "274C": {
+      "mnemonic": "NOP",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "274D": {
+      "mnemonic": "TYX",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "274E": {
+      "mnemonic": "TZX",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "274F": {
+      "mnemonic": "TSX",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "275A": {
+      "mnemonic": "STAA",
+      "mode": "E, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "275C": {
+      "mnemonic": "TXY",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "275E": {
+      "mnemonic": "TZY",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "275F": {
+      "mnemonic": "TSY",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "276A": {
+      "mnemonic": "STAA",
+      "mode": "E, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "276C": {
+      "mnemonic": "TXZ",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "276D": {
+      "mnemonic": "TYZ",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "276F": {
+      "mnemonic": "TSZ",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "277A": {
+      "mnemonic": "XGDE",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "277B": {
+      "mnemonic": "TDE",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "277C": {
+      "mnemonic": "ROLE",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "277D": {
+      "mnemonic": "ASRE",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "277E": {
+      "mnemonic": "RORE",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "277F": {
+      "mnemonic": "LSRE",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "278A": {
+      "mnemonic": "STD",
+      "mode": "E, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "279A": {
+      "mnemonic": "STD",
+      "mode": "E, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "27A0": {
+      "mnemonic": "SUBD",
+      "mode": "E, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "27A1": {
+      "mnemonic": "ADDD",
+      "mode": "E, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "27A2": {
+      "mnemonic": "SBCD",
+      "mode": "E, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "27A3": {
+      "mnemonic": "ADCD",
+      "mode": "E, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "27A4": {
+      "mnemonic": "EORD",
+      "mode": "E, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "27A5": {
+      "mnemonic": "LDD",
+      "mode": "E, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "27A6": {
+      "mnemonic": "ANDD",
+      "mode": "E, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "27A7": {
+      "mnemonic": "ORD",
+      "mode": "E, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "27A8": {
+      "mnemonic": "CPD",
+      "mode": "E, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "27AA": {
+      "mnemonic": "STD",
+      "mode": "E, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "27B0": {
+      "mnemonic": "LDHI",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "27B1": {
+      "mnemonic": "TEDM",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "27B2": {
+      "mnemonic": "TEM",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "27B3": {
+      "mnemonic": "TMXED",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "27B4": {
+      "mnemonic": "TMER",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "27B5": {
+      "mnemonic": "TMET",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "27B6": {
+      "mnemonic": "ASLM",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "27B7": {
+      "mnemonic": "CLRM",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "27B8": {
+      "mnemonic": "PSHMAC",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 14,
+      "reference": "14"
+    },
+    "27B9": {
+      "mnemonic": "PULMAC",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 16,
+      "reference": "16"
+    },
+    "27BA": {
+      "mnemonic": "ASRM",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "27BB": {
+      "mnemonic": "TEKB",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "27C0": {
+      "mnemonic": "SUBB",
+      "mode": "E, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "27C1": {
+      "mnemonic": "ADDB",
+      "mode": "E, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "27C2": {
+      "mnemonic": "SBCB",
+      "mode": "E, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "27C3": {
+      "mnemonic": "ADCB",
+      "mode": "E, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "27C4": {
+      "mnemonic": "EORB",
+      "mode": "E, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "27C5": {
+      "mnemonic": "LDAB",
+      "mode": "E, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "27C6": {
+      "mnemonic": "ANDB",
+      "mode": "E, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "27C7": {
+      "mnemonic": "ORAB",
+      "mode": "E, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "27C8": {
+      "mnemonic": "CMPB",
+      "mode": "E, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "27C9": {
+      "mnemonic": "BITB",
+      "mode": "E, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "27CA": {
+      "mnemonic": "STAB",
+      "mode": "E, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "27D0": {
+      "mnemonic": "SUBB",
+      "mode": "E, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "27D1": {
+      "mnemonic": "ADDB",
+      "mode": "E, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "27D2": {
+      "mnemonic": "SBCB",
+      "mode": "E, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "27D3": {
+      "mnemonic": "ADCB",
+      "mode": "E, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "27D4": {
+      "mnemonic": "EORB",
+      "mode": "E, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "27D5": {
+      "mnemonic": "LDAB",
+      "mode": "E, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "27D6": {
+      "mnemonic": "ANDB",
+      "mode": "E, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "27D7": {
+      "mnemonic": "ORAB",
+      "mode": "E, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "27D8": {
+      "mnemonic": "CMPB",
+      "mode": "E, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "27D9": {
+      "mnemonic": "BITB",
+      "mode": "E, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "27DA": {
+      "mnemonic": "STAB",
+      "mode": "E, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "27E0": {
+      "mnemonic": "SUBB",
+      "mode": "E, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "27E1": {
+      "mnemonic": "ADDB",
+      "mode": "E, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "27E2": {
+      "mnemonic": "SBCB",
+      "mode": "E, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "27E3": {
+      "mnemonic": "ADCB",
+      "mode": "E, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "27E4": {
+      "mnemonic": "EORB",
+      "mode": "E, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "27E5": {
+      "mnemonic": "LDAB",
+      "mode": "E, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "27E6": {
+      "mnemonic": "ANDB",
+      "mode": "E, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "27E7": {
+      "mnemonic": "ORAB",
+      "mode": "E, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "27E8": {
+      "mnemonic": "CMPB",
+      "mode": "E, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "27E9": {
+      "mnemonic": "BITB",
+      "mode": "E, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "27EA": {
+      "mnemonic": "STAB",
+      "mode": "E, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "27F0": {
+      "mnemonic": "COMD",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "27F1": {
+      "mnemonic": "LPSTOP",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "entry_only_reference",
+      "fixed_clt": null,
+      "reference": "S=1:4; S=0:20 (entry only)"
+    },
+    "27F2": {
+      "mnemonic": "NEGD",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "27F3": {
+      "mnemonic": "WAI",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "27F4": {
+      "mnemonic": "ASLD",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "27F5": {
+      "mnemonic": "CLRD",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "27F6": {
+      "mnemonic": "TSTD",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "27F7": {
+      "mnemonic": "RTS",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 12,
+      "reference": "12"
+    },
+    "27F8": {
+      "mnemonic": "SXT",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "27F9": {
+      "mnemonic": "LBSR",
+      "mode": "REL16",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 10,
+      "reference": "10"
+    },
+    "27FA": {
+      "mnemonic": "TBEK",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "27FB": {
+      "mnemonic": "TED",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "27FC": {
+      "mnemonic": "ROLD",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "27FD": {
+      "mnemonic": "ASRD",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "27FE": {
+      "mnemonic": "RORD",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "27FF": {
+      "mnemonic": "LSRD",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "2A": {
+      "mnemonic": "BRCLR",
+      "mode": "IND16, Z",
+      "bytes": 6,
+      "kind": "restricted_source_order",
+      "fixed_clt": null,
+      "reference": "10,14"
+    },
+    "2B": {
+      "mnemonic": "BRSET",
+      "mode": "IND16, Z",
+      "bytes": 6,
+      "kind": "restricted_source_order",
+      "fixed_clt": null,
+      "reference": "10,14"
+    },
+    "2C": {
+      "mnemonic": "ROL",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "2D": {
+      "mnemonic": "ASR",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "2E": {
+      "mnemonic": "ROR",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "2F": {
+      "mnemonic": "LSR",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "370A": {
+      "mnemonic": "SBA",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "370B": {
+      "mnemonic": "ABA",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "370C": {
+      "mnemonic": "ROLA",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "370D": {
+      "mnemonic": "ASRA",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "370E": {
+      "mnemonic": "RORA",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "370F": {
+      "mnemonic": "LSRA",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "371A": {
+      "mnemonic": "XGAB",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "371B": {
+      "mnemonic": "CBA",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "371C": {
+      "mnemonic": "ROLB",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "371D": {
+      "mnemonic": "ASRB",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "371E": {
+      "mnemonic": "RORB",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "371F": {
+      "mnemonic": "LSRB",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "372A": {
+      "mnemonic": "IDIV",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 22,
+      "reference": "22"
+    },
+    "372B": {
+      "mnemonic": "FDIV",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 22,
+      "reference": "22"
+    },
+    "372C": {
+      "mnemonic": "TPD",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "372D": {
+      "mnemonic": "TDP",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "372F": {
+      "mnemonic": "TDMSK",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "373A": {
+      "mnemonic": "ANDP",
+      "mode": "IMM16",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "373B": {
+      "mnemonic": "ORP",
+      "mode": "IMM16",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "373C": {
+      "mnemonic": "AIX",
+      "mode": "IMM16",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "373D": {
+      "mnemonic": "AIY",
+      "mode": "IMM16",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "373E": {
+      "mnemonic": "AIZ",
+      "mode": "IMM16",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "373F": {
+      "mnemonic": "AIS",
+      "mode": "IMM16",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "374A": {
+      "mnemonic": "STE",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "374C": {
+      "mnemonic": "XGEX",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "374D": {
+      "mnemonic": "AEX",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "374E": {
+      "mnemonic": "TXS",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "374F": {
+      "mnemonic": "ABX",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "375A": {
+      "mnemonic": "STE",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "375C": {
+      "mnemonic": "XGEY",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "375D": {
+      "mnemonic": "AEY",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "375E": {
+      "mnemonic": "TYS",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "375F": {
+      "mnemonic": "ABY",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "376A": {
+      "mnemonic": "STE",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "376C": {
+      "mnemonic": "XGEZ",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "376D": {
+      "mnemonic": "AEZ",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "376E": {
+      "mnemonic": "TZS",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "376F": {
+      "mnemonic": "ABZ",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "377A": {
+      "mnemonic": "STE",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "377C": {
+      "mnemonic": "CPX",
+      "mode": "IMM16",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "377D": {
+      "mnemonic": "CPY",
+      "mode": "IMM16",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "377E": {
+      "mnemonic": "CPZ",
+      "mode": "IMM16",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "377F": {
+      "mnemonic": "CPS",
+      "mode": "IMM16",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "378A": {
+      "mnemonic": "LBPL",
+      "mode": "REL16",
+      "bytes": 4,
+      "kind": "conditional_reference",
+      "fixed_clt": null,
+      "reference": "taken=6; not_taken=4"
+    },
+    "378B": {
+      "mnemonic": "LBMI",
+      "mode": "REL16",
+      "bytes": 4,
+      "kind": "conditional_reference",
+      "fixed_clt": null,
+      "reference": "taken=6; not_taken=4"
+    },
+    "378C": {
+      "mnemonic": "LBGE",
+      "mode": "REL16",
+      "bytes": 4,
+      "kind": "conditional_reference",
+      "fixed_clt": null,
+      "reference": "taken=6; not_taken=4"
+    },
+    "378D": {
+      "mnemonic": "LBLT",
+      "mode": "REL16",
+      "bytes": 4,
+      "kind": "conditional_reference",
+      "fixed_clt": null,
+      "reference": "taken=6; not_taken=4"
+    },
+    "378E": {
+      "mnemonic": "LBGT",
+      "mode": "REL16",
+      "bytes": 4,
+      "kind": "conditional_reference",
+      "fixed_clt": null,
+      "reference": "taken=6; not_taken=4"
+    },
+    "378F": {
+      "mnemonic": "LBLE",
+      "mode": "REL16",
+      "bytes": 4,
+      "kind": "conditional_reference",
+      "fixed_clt": null,
+      "reference": "taken=6; not_taken=4"
+    },
+    "379C": {
+      "mnemonic": "TBXK",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "379D": {
+      "mnemonic": "TBYK",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "379E": {
+      "mnemonic": "TBZK",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "379F": {
+      "mnemonic": "TBSK",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "37A6": {
+      "mnemonic": "BGND",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "not_applicable",
+      "fixed_clt": null,
+      "reference": "N/A"
+    },
+    "37AC": {
+      "mnemonic": "TXKB",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "37AD": {
+      "mnemonic": "TYKB",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "37AE": {
+      "mnemonic": "TZKB",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "37AF": {
+      "mnemonic": "TSKB",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "37B0": {
+      "mnemonic": "SUBD",
+      "mode": "IMM16",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "37B1": {
+      "mnemonic": "ADDD",
+      "mode": "IMM16",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "37B2": {
+      "mnemonic": "SBCD",
+      "mode": "IMM16",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "37B3": {
+      "mnemonic": "ADCD",
+      "mode": "IMM16",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "37B4": {
+      "mnemonic": "EORD",
+      "mode": "IMM16",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "37B5": {
+      "mnemonic": "LDD",
+      "mode": "IMM16",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "37B6": {
+      "mnemonic": "ANDD",
+      "mode": "IMM16",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "37B7": {
+      "mnemonic": "ORD",
+      "mode": "IMM16",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "37B8": {
+      "mnemonic": "CPD",
+      "mode": "IMM16",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "37BC": {
+      "mnemonic": "LDX",
+      "mode": "IMM16",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "37BD": {
+      "mnemonic": "LDY",
+      "mode": "IMM16",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "37BE": {
+      "mnemonic": "LDZ",
+      "mode": "IMM16",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "37BF": {
+      "mnemonic": "LDS",
+      "mode": "IMM16",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "37C0": {
+      "mnemonic": "SUBD",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "37C1": {
+      "mnemonic": "ADDD",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "37C2": {
+      "mnemonic": "SBCD",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "37C3": {
+      "mnemonic": "ADCD",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "37C4": {
+      "mnemonic": "EORD",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "37C5": {
+      "mnemonic": "LDD",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "37C6": {
+      "mnemonic": "ANDD",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "37C7": {
+      "mnemonic": "ORD",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "37C8": {
+      "mnemonic": "CPD",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "37CA": {
+      "mnemonic": "STD",
+      "mode": "IND16, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "37CC": {
+      "mnemonic": "XGDX",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "37CD": {
+      "mnemonic": "ADX",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "37D0": {
+      "mnemonic": "SUBD",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "37D1": {
+      "mnemonic": "ADDD",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "37D2": {
+      "mnemonic": "SBCD",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "37D3": {
+      "mnemonic": "ADCD",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "37D4": {
+      "mnemonic": "EORD",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "37D5": {
+      "mnemonic": "LDD",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "37D6": {
+      "mnemonic": "ANDD",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "37D7": {
+      "mnemonic": "ORD",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "37D8": {
+      "mnemonic": "CPD",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "37DA": {
+      "mnemonic": "STD",
+      "mode": "IND16, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "37DC": {
+      "mnemonic": "XGDY",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "37DD": {
+      "mnemonic": "ADY",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "37E0": {
+      "mnemonic": "SUBD",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "37E1": {
+      "mnemonic": "ADDD",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "37E2": {
+      "mnemonic": "SBCD",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "37E3": {
+      "mnemonic": "ADCD",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "37E4": {
+      "mnemonic": "EORD",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "37E5": {
+      "mnemonic": "LDD",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "37E6": {
+      "mnemonic": "ANDD",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "37E7": {
+      "mnemonic": "ORD",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "37E8": {
+      "mnemonic": "CPD",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "37EA": {
+      "mnemonic": "STD",
+      "mode": "IND16, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "37EC": {
+      "mnemonic": "XGDZ",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "37ED": {
+      "mnemonic": "ADZ",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "37F0": {
+      "mnemonic": "SUBD",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "37F1": {
+      "mnemonic": "ADDD",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "37F2": {
+      "mnemonic": "SBCD",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "37F3": {
+      "mnemonic": "ADCD",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "37F4": {
+      "mnemonic": "EORD",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "37F5": {
+      "mnemonic": "LDD",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "37F6": {
+      "mnemonic": "ANDD",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "37F7": {
+      "mnemonic": "ORD",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "37F8": {
+      "mnemonic": "CPD",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "37FA": {
+      "mnemonic": "STD",
+      "mode": "EXT",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "37FC": {
+      "mnemonic": "TPA",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "37FD": {
+      "mnemonic": "TAP",
+      "mode": "INH",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "37FE": {
+      "mnemonic": "MOVB",
+      "mode": "EXT to EXT",
+      "bytes": 6,
+      "kind": "fixed",
+      "fixed_clt": 10,
+      "reference": "10"
+    },
+    "37FF": {
+      "mnemonic": "MOVW",
+      "mode": "EXT to EXT",
+      "bytes": 6,
+      "kind": "fixed",
+      "fixed_clt": 10,
+      "reference": "10"
+    },
+    "3A": {
+      "mnemonic": "BRCLR",
+      "mode": "EXT",
+      "bytes": 6,
+      "kind": "restricted_source_order",
+      "fixed_clt": null,
+      "reference": "10,14"
+    },
+    "3B": {
+      "mnemonic": "BRSET",
+      "mode": "EXT",
+      "bytes": 6,
+      "kind": "restricted_source_order",
+      "fixed_clt": null,
+      "reference": "10,14"
+    },
+    "3C": {
+      "mnemonic": "AIX",
+      "mode": "IMM8",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "3D": {
+      "mnemonic": "AIY",
+      "mode": "IMM8",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "3E": {
+      "mnemonic": "AIZ",
+      "mode": "IMM8",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "3F": {
+      "mnemonic": "AIS",
+      "mode": "IMM8",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "4A": {
+      "mnemonic": "STAA",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "4B": {
+      "mnemonic": "JMP",
+      "mode": "IND20, X",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "4C": {
+      "mnemonic": "CPX",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "4D": {
+      "mnemonic": "CPY",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "4E": {
+      "mnemonic": "CPZ",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "4F": {
+      "mnemonic": "CPS",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "5A": {
+      "mnemonic": "STAA",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "5B": {
+      "mnemonic": "JMP",
+      "mode": "IND20, Y",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "5C": {
+      "mnemonic": "CPX",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "5D": {
+      "mnemonic": "CPY",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "5E": {
+      "mnemonic": "CPZ",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "5F": {
+      "mnemonic": "CPS",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "6A": {
+      "mnemonic": "STAA",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "6B": {
+      "mnemonic": "JMP",
+      "mode": "IND20, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 8,
+      "reference": "8"
+    },
+    "6C": {
+      "mnemonic": "CPX",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "6D": {
+      "mnemonic": "CPY",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "6E": {
+      "mnemonic": "CPZ",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "6F": {
+      "mnemonic": "CPS",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "7A": {
+      "mnemonic": "JMP",
+      "mode": "EXT20",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "7B": {
+      "mnemonic": "MAC",
+      "mode": "IMM8",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 12,
+      "reference": "12"
+    },
+    "7C": {
+      "mnemonic": "ADDE",
+      "mode": "IMM8",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "8A": {
+      "mnemonic": "STD",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "8B": {
+      "mnemonic": "BRSET",
+      "mode": "IND8, X",
+      "bytes": 4,
+      "kind": "restricted_source_order",
+      "fixed_clt": null,
+      "reference": "10,12"
+    },
+    "8C": {
+      "mnemonic": "STX",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "8D": {
+      "mnemonic": "STY",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "8E": {
+      "mnemonic": "STZ",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "8F": {
+      "mnemonic": "STS",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "9A": {
+      "mnemonic": "STD",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "9B": {
+      "mnemonic": "BRSET",
+      "mode": "IND8, Y",
+      "bytes": 4,
+      "kind": "restricted_source_order",
+      "fixed_clt": null,
+      "reference": "10,12"
+    },
+    "9C": {
+      "mnemonic": "STX",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "9D": {
+      "mnemonic": "STY",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "9E": {
+      "mnemonic": "STZ",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "9F": {
+      "mnemonic": "STS",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "A0": {
+      "mnemonic": "SUBD",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "A1": {
+      "mnemonic": "ADDD",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "A2": {
+      "mnemonic": "SBCD",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "A3": {
+      "mnemonic": "ADCD",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "A4": {
+      "mnemonic": "EORD",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "A5": {
+      "mnemonic": "LDD",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "A6": {
+      "mnemonic": "ANDD",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "A7": {
+      "mnemonic": "ORD",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "A8": {
+      "mnemonic": "CPD",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "A9": {
+      "mnemonic": "JSR",
+      "mode": "IND20, Z",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 12,
+      "reference": "12"
+    },
+    "AA": {
+      "mnemonic": "STD",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "AB": {
+      "mnemonic": "BRSET",
+      "mode": "IND8, Z",
+      "bytes": 4,
+      "kind": "restricted_source_order",
+      "fixed_clt": null,
+      "reference": "10,12"
+    },
+    "AC": {
+      "mnemonic": "STX",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "AD": {
+      "mnemonic": "STY",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "AE": {
+      "mnemonic": "STZ",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "AF": {
+      "mnemonic": "STS",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "B0": {
+      "mnemonic": "BRA",
+      "mode": "REL8",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "B1": {
+      "mnemonic": "BRN",
+      "mode": "REL8",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "B2": {
+      "mnemonic": "BHI",
+      "mode": "REL8",
+      "bytes": 2,
+      "kind": "conditional_reference",
+      "fixed_clt": null,
+      "reference": "taken=6; not_taken=2"
+    },
+    "B3": {
+      "mnemonic": "BLS",
+      "mode": "REL8",
+      "bytes": 2,
+      "kind": "conditional_reference",
+      "fixed_clt": null,
+      "reference": "taken=6; not_taken=2"
+    },
+    "B4": {
+      "mnemonic": "BCC",
+      "mode": "REL8",
+      "bytes": 2,
+      "kind": "conditional_reference",
+      "fixed_clt": null,
+      "reference": "taken=6; not_taken=2"
+    },
+    "B5": {
+      "mnemonic": "BCS",
+      "mode": "REL8",
+      "bytes": 2,
+      "kind": "conditional_reference",
+      "fixed_clt": null,
+      "reference": "taken=6; not_taken=2"
+    },
+    "B6": {
+      "mnemonic": "BNE",
+      "mode": "REL8",
+      "bytes": 2,
+      "kind": "conditional_reference",
+      "fixed_clt": null,
+      "reference": "taken=6; not_taken=2"
+    },
+    "B7": {
+      "mnemonic": "BEQ",
+      "mode": "REL8",
+      "bytes": 2,
+      "kind": "conditional_reference",
+      "fixed_clt": null,
+      "reference": "taken=6; not_taken=2"
+    },
+    "B8": {
+      "mnemonic": "BVC",
+      "mode": "REL8",
+      "bytes": 2,
+      "kind": "conditional_reference",
+      "fixed_clt": null,
+      "reference": "taken=6; not_taken=2"
+    },
+    "B9": {
+      "mnemonic": "BVS",
+      "mode": "REL8",
+      "bytes": 2,
+      "kind": "conditional_reference",
+      "fixed_clt": null,
+      "reference": "taken=6; not_taken=2"
+    },
+    "BA": {
+      "mnemonic": "BPL",
+      "mode": "REL8",
+      "bytes": 2,
+      "kind": "conditional_reference",
+      "fixed_clt": null,
+      "reference": "taken=6; not_taken=2"
+    },
+    "BB": {
+      "mnemonic": "BMI",
+      "mode": "REL8",
+      "bytes": 2,
+      "kind": "conditional_reference",
+      "fixed_clt": null,
+      "reference": "taken=6; not_taken=2"
+    },
+    "BC": {
+      "mnemonic": "BGE",
+      "mode": "REL8",
+      "bytes": 2,
+      "kind": "conditional_reference",
+      "fixed_clt": null,
+      "reference": "taken=6; not_taken=2"
+    },
+    "BD": {
+      "mnemonic": "BLT",
+      "mode": "REL8",
+      "bytes": 2,
+      "kind": "conditional_reference",
+      "fixed_clt": null,
+      "reference": "taken=6; not_taken=2"
+    },
+    "BE": {
+      "mnemonic": "BGT",
+      "mode": "REL8",
+      "bytes": 2,
+      "kind": "conditional_reference",
+      "fixed_clt": null,
+      "reference": "taken=6; not_taken=2"
+    },
+    "BF": {
+      "mnemonic": "BLE",
+      "mode": "REL8",
+      "bytes": 2,
+      "kind": "conditional_reference",
+      "fixed_clt": null,
+      "reference": "taken=6; not_taken=2"
+    },
+    "C0": {
+      "mnemonic": "SUBB",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "C1": {
+      "mnemonic": "ADDB",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "C2": {
+      "mnemonic": "SBCB",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "C3": {
+      "mnemonic": "ADCB",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "C4": {
+      "mnemonic": "EORB",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "C5": {
+      "mnemonic": "LDAB",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "C6": {
+      "mnemonic": "ANDB",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "C7": {
+      "mnemonic": "ORAB",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "C8": {
+      "mnemonic": "CMPB",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "C9": {
+      "mnemonic": "BITB",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "CA": {
+      "mnemonic": "STAB",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "CB": {
+      "mnemonic": "BRCLR",
+      "mode": "IND8, X",
+      "bytes": 4,
+      "kind": "restricted_source_order",
+      "fixed_clt": null,
+      "reference": "10,12"
+    },
+    "CC": {
+      "mnemonic": "LDX",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "CD": {
+      "mnemonic": "LDY",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "CE": {
+      "mnemonic": "LDZ",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "CF": {
+      "mnemonic": "LDS",
+      "mode": "IND8, X",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "D0": {
+      "mnemonic": "SUBB",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "D1": {
+      "mnemonic": "ADDB",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "D2": {
+      "mnemonic": "SBCB",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "D3": {
+      "mnemonic": "ADCB",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "D4": {
+      "mnemonic": "EORB",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "D5": {
+      "mnemonic": "LDAB",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "D6": {
+      "mnemonic": "ANDB",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "D7": {
+      "mnemonic": "ORAB",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "D8": {
+      "mnemonic": "CMPB",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "D9": {
+      "mnemonic": "BITB",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "DA": {
+      "mnemonic": "STAB",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "DB": {
+      "mnemonic": "BRCLR",
+      "mode": "IND8, Y",
+      "bytes": 4,
+      "kind": "restricted_source_order",
+      "fixed_clt": null,
+      "reference": "10,12"
+    },
+    "DC": {
+      "mnemonic": "LDX",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "DD": {
+      "mnemonic": "LDY",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "DE": {
+      "mnemonic": "LDZ",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "DF": {
+      "mnemonic": "LDS",
+      "mode": "IND8, Y",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "E0": {
+      "mnemonic": "SUBB",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "E1": {
+      "mnemonic": "ADDB",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "E2": {
+      "mnemonic": "SBCB",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "E3": {
+      "mnemonic": "ADCB",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "E4": {
+      "mnemonic": "EORB",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "E5": {
+      "mnemonic": "LDAB",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "E6": {
+      "mnemonic": "ANDB",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "E7": {
+      "mnemonic": "ORAB",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "E8": {
+      "mnemonic": "CMPB",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "E9": {
+      "mnemonic": "BITB",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "EA": {
+      "mnemonic": "STAB",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 4,
+      "reference": "4"
+    },
+    "EB": {
+      "mnemonic": "BRCLR",
+      "mode": "IND8, Z",
+      "bytes": 4,
+      "kind": "restricted_source_order",
+      "fixed_clt": null,
+      "reference": "10,12"
+    },
+    "EC": {
+      "mnemonic": "LDX",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "ED": {
+      "mnemonic": "LDY",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "EE": {
+      "mnemonic": "LDZ",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "EF": {
+      "mnemonic": "LDS",
+      "mode": "IND8, Z",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 6,
+      "reference": "6"
+    },
+    "F0": {
+      "mnemonic": "SUBB",
+      "mode": "IMM8",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "F1": {
+      "mnemonic": "ADDB",
+      "mode": "IMM8",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "F2": {
+      "mnemonic": "SBCB",
+      "mode": "IMM8",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "F3": {
+      "mnemonic": "ADCB",
+      "mode": "IMM8",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "F4": {
+      "mnemonic": "EORB",
+      "mode": "IMM8",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "F5": {
+      "mnemonic": "LDAB",
+      "mode": "IMM8",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "F6": {
+      "mnemonic": "ANDB",
+      "mode": "IMM8",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "F7": {
+      "mnemonic": "ORAB",
+      "mode": "IMM8",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "F8": {
+      "mnemonic": "CMPB",
+      "mode": "IMM8",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "F9": {
+      "mnemonic": "BITB",
+      "mode": "IMM8",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    },
+    "FA": {
+      "mnemonic": "JSR",
+      "mode": "EXT20",
+      "bytes": 4,
+      "kind": "fixed",
+      "fixed_clt": 10,
+      "reference": "10"
+    },
+    "FB": {
+      "mnemonic": "RMAC",
+      "mode": "IMM8",
+      "bytes": 2,
+      "kind": "restricted_iteration",
+      "fixed_clt": null,
+      "reference": "6+12N (iterations)"
+    },
+    "FC": {
+      "mnemonic": "ADDD",
+      "mode": "IMM8",
+      "bytes": 2,
+      "kind": "fixed",
+      "fixed_clt": 2,
+      "reference": "2"
+    }
+  }
+}
