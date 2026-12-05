@@ -1,4 +1,4 @@
-# 05269854 calibration discovery — consolidated status through CAL85
+# 05269854 calibration discovery — consolidated status through CAL86
 
 Updated 2026-12-05. Scope: SBEC3 stock 05269854, read-only calibration discovery and isolated research XDF generator. This is the consolidated navigation/status report, not a replacement for the underlying evidence or a new release approval. Earlier native counts are taken from the linked published protocols; they were not rerun as part of CAL48–60. S01 OPEN.
 
@@ -116,6 +116,8 @@ CAL83 combined pinned-snapshot verifier: 11 local/current GitHub input identitie
 CAL84 scalar crosswalk: [machine-readable mapping](05269854-calibration-discovery-84-scalar-crosswalk.json) links all 194 CAL23 rows to published stable XDF IDs where represented; 76 scalar/flag definitions match ledger, 89 review-only and 50 physical-open rows remain unrepresented. Four existing title differences retained separately. 15/15 scoped JavaScript consistency checks PASS, no new admission. [CAL84](05269854-calibration-discovery-84.md).
 
 CAL85 table crosswalk: [machine-readable mapping](05269854-calibration-discovery-85-table-crosswalk.json) links 347 ordinary and one separately classified table definition to active ledger IDs. Combined with CAL84, all 424 definitions reconcile uniquely. Six canonical, 39 additional curated, 302 additional research-only ordinary tables; 38 separate-class structures remain unrepresented. 18/18 scoped JS checks PASS. [CAL85](05269854-calibration-discovery-85.md).
+
+CAL86 nominal display arithmetic: 347 ordinary tables, 685 embedded axes, eight formula/format/unit groups, 2048 group/code cases and 10240 property comparisons, zero discrepancies. 659 axes lack explicit units, no automatic assignment. Exact unrounded math only; no OEM/physical/TunerPro or ECU qualification. S01 OPEN. [CAL86](05269854-calibration-discovery-86.md).
 
 ## Open work, ordered
 
