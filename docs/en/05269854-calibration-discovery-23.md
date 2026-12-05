@@ -1,0 +1,23 @@
+# CAL-DISCOVERY-23 — complete scalar disposition, conditional event cadence, strict word-step check
+
+2026-12-05. Source pin 26c37c73432aed2f3ecf3194ef3a9ac0aaed3f15. Six repository heads checked; separate FCC SCI-INTEGRATION-37 work excluded from this delta.
+
+## Complete 194-address review inventory
+
+[Metadata](05269854-calibration-discovery-23-metadata.json), commit 56e233fc31dbeb204a45dfabcfa8df5b58cdf5ee. Consolidates 10 previously existing addresses (including option definitions, not new numeric constants), 134 previously source-qualified numeric candidates, and the remaining 50 raw digital dispositions (42 pressure and eight voltage). All 194 are now digitally classified; physical conversion remains open for the 50 raw entries, and nominal qualifications in previous passes are not independent hardware calibration. Distinguish direct absolute MAP/BARO (16), cell boundaries/margins (6), vacuum (7), other normalized offsets/derived domains (12), pre-normalization offset 3DD9 (1), corrected voltage thresholds (5), voltage margins (3). Retain raw integer representations; optional nominal references explicitly marked nonphysical, no nominal equation for the pre-normalization offset or signed-branch delta. No bulk annotation or XDF promotion. All 228 distinct scalar bytes verified against exact ROM, no internal overlaps. This completes the inherited candidate list, not an exhaustive proof of all firmware calibrations.
+
+Exact ROM re-fetched from private ReCore pinned blob e61e8c99813e95d2cfb4c8327c58bb2922fd01d0. Fresh SHA-256 calculated in JavaScript after base64 decoding all 131072 bytes, with empty-input and abc known-answer checks; result aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38 matches prior digest. No ROM write.
+
+## EventCounters conditional cadence
+
+Bank0 4726–4734: four-entry IC1 dispatch (04930/04B1E/04D72/04EFE); 4739–4827: normal synchronized valid phase progression 1..4, wrap to 1, cam relationship check can reset state and rejected captures may exit before dispatch. Phase 3 at 04D72 requires 03A1 bit6; reaches EventCounters through 04EE2. Phase 4 normal path reaches 050A6 setting bit6 (bank0 5491) and may call EventCorrections under separate gates. Stable phase model from each of four starting phases, 16 accepted valid phase increments, bit6 retained: four phase-3 calls in all cases. Reuse GPT-REPLAY-02 catalogue evidence of 48 accepted IC1 over three 720-degree cycles in the candidate trace; conditional nominal four EventCounters calls per 720 degrees for that trace, not a new measured count or proof of physical angular spacing. 05B1 increments only on eligible completed calls, with reset on flag clear; no guaranteed time duration. No native CPU16 replay in this pass.
+
+## Isolated native tests and research XML checker
+
+Local git ls-remote https://github.com/git/git.git HEAD failed: could not resolve host github.com. /mnt/data had no checkout. Connector read/write worked. Complete native generator and TunerPro remain unavailable. Executed isolated Python reproductions of repository functions on manifest-derived sparse data and synthetic XML, not imports from the full checkout.
+
+Word-step layout: 11/11 (positive five grids/54 bytes; ten rejects: manifest identity, duplicate, missing, unexpected pointer, payload, count, descending order, table overlap, scalar overlap, code overlap).
+
+Stock xdfcheck checks bounds and ordinary table header dimensions but does not strictly enforce grid dimensions or fail on missing grid (warning only). Research-only verify_word_step_xdf added to --check before stock checker, commit a99d13f323529825019ce13aef7832cd12cb990f. Requires each of five named grids exactly once, one embedded z axis, exact address/8-bit width/rows/3 columns/unsigned/zero explicit strides as emitted by xdf.py, raw equation X. Isolated reproduction tests 13/13 (positive five synthetic grids; 12 rejects: seven geometry attributes, missing and duplicate grid, extra embedded axis, wrong and missing equation). Combined 24/24, 22 negative. These do not verify actual generated XML, full hash gate or module integration. No CI run. No production generator/validator edits.
+
+Known ordinary/special calibration union remains 347. Separate 39 diagnostic structures unchanged. Next native exact-ROM scratch generation/check; independently compare actual 347 addresses, exact axes/strides, and curated baseline, check source-qualified scalar admission without treating existing option addresses as new constants. Physical pressure/voltage and thermistor/angle bench qualification remain independent. No ASM, FLASH, stock calibration, published XDF, canonical generator, CI or hardware changes. S01 OPEN.
