@@ -1,0 +1,9 @@
+# CAL-DISCOVERY-79 — publication path preflight
+
+2026-12-05. Preflight read of Stock status/index and Bench register/worklist. MAIN68 and CPU16 semantic qualification are parallel-owned; no duplicate runs. CAL72 qualified synthetic ledger behavior but did not execute integrated publication on the updated helper.
+
+Local Linux Python 3.13.5. Reconstructed current helper; git hash-object matched 0d08781df3dfce168b6665c317607b7802fba2cf. Local archive canonical XDF blob e8266ff413e29b1b746d57742837b80fe697ee79 differs from current canonical 0ef7d849e58220534e1a12b098b00951192a890a; exact pinned curated seed was not available locally. No full publication run or integrity-gate changes.
+
+Added distinct_publication_paths before publication, preventing accidental file-role reuse through equivalent paths and existing file aliases. This is a local data-integrity preflight, not a guarantee against concurrent filesystem changes. Existing digest, lock, assignment and publication policies remain intact. Commit 3c95173abe9ac9654b14bc25ce3cfced64ea5ce5, exact local/remote blob 8e70a77277925d9dd11498965f14f19edfebd841.
+
+Actual Linux execution of test_research_xdf_publication_paths.py: 11/11 PASS (distinct paths, six equal-role combinations, relative alias, hard link, symbolic link, unchanged exact seed digest requirement). Invalid-role cases preserved disposable input bytes and left no locks. py_compile passed. Published test commit 2eec335a388737801d2cf8a044c82f64821665cc; exact tested remote blob 510a6e8718ae4d4d26a267b886a460af11740a6f. Run python tools/test_research_xdf_publication_paths.py in a filesystem supporting hard and symbolic links. No full integrated generation, actual seed publication, native Windows/TunerPro, stock execution or physical tests. Strict geometry FAIL, Lookup2D BLOCKED_PROVENANCE, S01 OPEN. No ASM, FLASH, core, calibration, XDF content, generator, CI configuration or hardware changes.
