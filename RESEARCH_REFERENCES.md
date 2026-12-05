@@ -288,3 +288,7 @@ See [consolidated CAL status](docs/en/05269854-calibration-discovery-status.md) 
 [Report](https://github.com/DDex89/neon-sbec3-firmware/blob/56269a5f98c404dda8daaaea1dc98ac817759c74/docs/en/tcc-stock-reconciliation-03.md): selected family C spans identical; D/E/F/G share an ordered mnemonic sequence. AJ sibling identity reused; B label identification and full functional qualification OPEN. [Shared register](https://github.com/DDex89/ECU-Test-Bench/blob/main/RESEARCH_REGISTER.md).
 
 - [CPU16-TIMING-REFERENCE-07](https://github.com/DDex89/neon-sbec3-firmware/blob/cdde1e8ee2060a3b4f05d6cab874688cb2347c9a/docs/en/cpu16-timing-reference-07.md): 120 additional forms / 112 mnemonics compared with CPU16RM Table 6-36; 120 nominal matches and nonnegative arithmetic residuals. Cumulative screen 757/842; 85 outstanding. Three earlier STD reference corrections still pending in working matrix. No native executions, firmware cases or hardware qualification. S01/B03/B04 OPEN.
+
+## TCC-04 — Family B stock TCC identification (2026-12-05)
+
+[Report](https://github.com/DDex89/neon-sbec3-firmware/blob/379504f8ca270ea23499992ad7053719a956c252/docs/en/tcc-stock-reconciliation-04.md): previously unnamed Family B routine identified by matching mnemonic and local reference patterns with Family A. 24 operand differences remain to be qualified. Static scope only. [Shared register](https://github.com/DDex89/ECU-Test-Bench/blob/main/RESEARCH_REGISTER.md).
