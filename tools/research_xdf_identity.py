@@ -144,7 +144,21 @@ def publish(generated, output, ledger_path, seed_path, initialize):
         else:
             os.replace(temp, ledger_path)
         os.link(generated, output)  # never overwrite an existing output
+        generated.unlink()  # remove scratch alias before returning
     finally:
         if temp is not None:
             temp.unlink(missing_ok=True)
         lock.unlink()
+
+
+def check(generated, ledger_path, seed_path):
+    """Read-only identity verification against the exact saved ledger."""
+    generated, ledger_path, seed_path = map(Path, (generated, ledger_path, seed_path))
+    seed = seed_ledger(seed_path)
+    ledger = validate(json.loads(ledger_path.read_text(encoding="utf-8"), object_pairs_hook=unique_fields))
+    current = items(ET.parse(generated).getroot())
+    if assign(ledger, current, seed) != ledger:
+        raise ValueError("XDF identity inventory does not match saved ledger")
+    if any(uid != ledger["entries"][key]["id"] for key, (_, uid, _) in current.items()):
+        raise ValueError("XDF item ID does not match saved ledger")
+    return len(current)
