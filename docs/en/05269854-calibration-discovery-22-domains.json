@@ -1,0 +1,77 @@
+{
+  "id": "SBEC3-stock/05269854/CAL-DISCOVERY-22",
+  "sourcePin": "9555dc1db9e0a861909ce48e9357c62f1c3e00d7",
+  "romBlob": "e61e8c99813e95d2cfb4c8327c58bb2922fd01d0",
+  "method": "Read-only exact-ROM byte review and independent arithmetic/source models; not native CPU16, ADC hardware or new physical calibration.",
+  "eventCounter": {
+    "descriptorAddress": "E9FA",
+    "descriptorBytes": [
+      5,
+      177,
+      0,
+      255
+    ],
+    "ram": "05B1",
+    "source": "EventCounters 0EA12; called conditionally from IC1 after KnockCylinderRetard",
+    "tests": 512,
+    "disagree": 0,
+    "unit": "eligible EventCounters calls with FuelModeFlags2 bit 7 retained",
+    "wallClock": "not qualified"
+  },
+  "pressure": {
+    "diagnosticProducer": "ReadAnalogInputs, ADC result 0, PORTC low bits 000, ADCTL1 30",
+    "liveProducer": "ReadMap, ADC result 0; IC1 AdcStartF0 selects PORTC low bits 001, ADCTL1 20; separate sample/filter/limp paths",
+    "baro": "startup normalized MAP or retained estimate, BaroUpdate normalized MAP plus raw offset",
+    "vacuum": "max(BARO-MAP,0)",
+    "formula": "min(255,floor((244*ADC+5596)/256))",
+    "nominalNormalizedKpa": "105*normalized/256; PID rounded nearest integer",
+    "adcCases": 256,
+    "firstSaturation": {
+      "adc": 245,
+      "normalized": 255,
+      "diagnosticKpa": 105
+    },
+    "uniqueNormalizedValues": 235,
+    "normalizedDomainComparison": {
+      "cases": 256,
+      "integerDifferences": 52,
+      "maxIntegerDifferenceKpa": 1
+    },
+    "samples": [
+      {
+        "adc": 0,
+        "normalized": 21,
+        "diagnosticKpa": 9
+      },
+      {
+        "adc": 113,
+        "normalized": 129,
+        "diagnosticKpa": 53
+      },
+      {
+        "adc": 244,
+        "normalized": 254,
+        "diagnosticKpa": 104
+      },
+      {
+        "adc": 245,
+        "normalized": 255,
+        "diagnosticKpa": 105
+      },
+      {
+        "adc": 255,
+        "normalized": 255,
+        "diagnosticKpa": 105
+      }
+    ],
+    "physical": "Separate mux selection and real sensor transfer unverified; 42 prior candidates remain pending physical disposition, including 3DD9 pre-normalization offset."
+  },
+  "voltage": {
+    "rawAcquisition": "0337",
+    "corrected": "0317",
+    "filtered": "0335 high byte",
+    "target": "0415 from battery temperature curve 4064 with minimum D8",
+    "coefficient": "0339/033A complement check, default 08 on mismatch, 0338 derived coefficient",
+    "physical": "Reference X/16.19 not independently verified; retain 8 raw pending."
+  }
+}
