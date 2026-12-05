@@ -1,6 +1,6 @@
-# 05269854 calibration discovery — consolidated status through CAL53
+# 05269854 calibration discovery — consolidated status through CAL54
 
-Updated 2026-12-05. Scope: SBEC3 stock 05269854, read-only calibration discovery and isolated research XDF generator. This is the consolidated navigation/status report, not a replacement for the underlying evidence or a new release approval. Earlier native counts are taken from the linked published protocols; they were not rerun as part of CAL48–53. S01 OPEN.
+Updated 2026-12-05. Scope: SBEC3 stock 05269854, read-only calibration discovery and isolated research XDF generator. This is the consolidated navigation/status report, not a replacement for the underlying evidence or a new release approval. Earlier native counts are taken from the linked published protocols; they were not rerun as part of CAL48–54. S01 OPEN.
 
 ## Inventory
 
@@ -52,6 +52,8 @@ CAL51 reviewed all 12 distinct named callees in the scoped startup interval, wit
 CAL52 refined the 420-site indirect-write census into 98 named source sections (333 byte, 87 word writes), without newly qualifying computed destinations. Local abstract register-set stack model for the 12 scoped startup callees: 334 states, 14 return sites, 12/12 positive checks and 8/8 omitted-restore negative controls rejected. Hardware stack depth, IRQ nesting and actual CPU16 execution remain unqualified.
 
 CAL53 recovered four exact CPU16/ISA files from the archived repository (all Git hashes match current tree), but DNS still blocks full checkout. Executed two isolated exact stock routine excerpts: 65,792 distinct nominal input cases in each of CPU and RawFrameCPU (131,584 calls, 853,268 modeled instructions), zero arithmetic, restored-SP or unexpected-write discrepancies. Stronger synthetic register save/restore probe: 496/496 PASS. Shared interpreter, sparse ROM excerpts, no full startup, IRQ, timing or hardware qualification. [CAL53](05269854-calibration-discovery-53.md).
+
+CAL54 reran three exact published CPU16 synthetic regressions: 729552 executions PASS. Added and published exhaustive immediate byte ALU extension, 4194304 executions PASS across 16 mnemonics, complementary to existing ADDA/SUBA. Combined final successful runs 4923856 (not unique historic coverage); all 18 byte immediate ALU mnemonics now exhaustively exercised in both shared-interpreter frame modes. Two DSP shifts remain unsupported. Ordinary synthetic tests only, no new stock ROM execution, full startup, IRQ, timing or hardware qualification. [CAL54](05269854-calibration-discovery-54.md).
 
 ## Open work, ordered
 
