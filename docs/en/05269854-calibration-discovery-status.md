@@ -67,6 +67,8 @@ CAL59 rechecked local DNS: no address for three GitHub hosts, curl exit 6 and Gi
 
 CAL60 reproduced CAL59 exactly (exit 1, byte-identical log). An independently formulated rational oracle agrees with prior directional truncation in all 16384 shared-interpreter calls. 8830 outputs outside floor/ceil, 6450 differ by more than one from exact rational, 2934 of 10032 exact-integral cases disagree. Rounding-only explanation rejected. Source and XDF generator signed-format annotations agree, but are not independent OEM qualification. Exact tested rational observation runner published; exit 0 denotes completed observation, not signed PASS. Root cause remains OPEN; no new unique input or callee coverage. [CAL60](05269854-calibration-discovery-60.md).
 
+CAL61 partial: independent arithmetic-only screening of five nominal representation countermodels over the same 8192 synthetic tuples. None reproduces CAL60 aggregate signatures. Unsigned interpolation followed by signed decoding produces 1629 mismatches, all cross-sign interiors, versus CAL59 observed 4426 including 28 exact knots. No new ECU execution or unique coverage; signed contract/root cause and S01 OPEN. [CAL61](05269854-calibration-discovery-61.md).
+
 ## Open work, ordered
 
 1. Complete adaptation lifecycle qualification (computed ownership, reset branches, controlled read-only stationary bench observations, retained-supply versus complete power loss).
