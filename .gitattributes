@@ -1,0 +1,2 @@
+# Keep the SHA-256-pinned identity seed byte-exact across checkouts.
+/docs/research/05269854-curated-candidate.xdf -text
