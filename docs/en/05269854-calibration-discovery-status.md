@@ -1,4 +1,4 @@
-# 05269854 calibration discovery — consolidated status through CAL79
+# 05269854 calibration discovery — consolidated status through CAL80
 
 Updated 2026-12-05. Scope: SBEC3 stock 05269854, read-only calibration discovery and isolated research XDF generator. This is the consolidated navigation/status report, not a replacement for the underlying evidence or a new release approval. Earlier native counts are taken from the linked published protocols; they were not rerun as part of CAL48–60. S01 OPEN.
 
@@ -104,6 +104,8 @@ CAL77 current artifact identity: six remote Git blobs match CAL71/72 and CAL43 p
 CAL78 native CLI: exact CAL67/68 published sources reconstructed and verified. Initial CLI checks found duplicate JSON fields accepted. Fixed parser with explicit UTF-8 and unique fields; published comparator and portable test, both remote blobs match tested local bytes. Two complete Linux Python 3.13.5 runs, 15/15 each and identical stdout. This closes CAL68 CLI testing gap only; synthetic observations, no new stock execution or provenance resolution. [CAL78](05269854-calibration-discovery-78.md).
 
 CAL79 publication path preflight: current helper now rejects accidental file-role aliases before publication. Native Linux disposable filesystem regression 11/11 PASS, exact remote/local helper and test blobs matched. Existing seed digest requirement retained; actual pinned curated seed unavailable locally, no full publication or integrated generation. [CAL79](05269854-calibration-discovery-79.md).
+
+CAL80 native synthetic publication lifecycle on current CAL79 helper: 10/10 PASS twice, identical output. Full synthetic publish/check cycle preserves 121 seed IDs and 424 active items, retirement/reactivation and failed-publication retry reservations. Test-only independently hashed synthetic seed; production hash unchanged. Published exact test, no actual pinned XDF generation or stock execution. MAIN70 short nominal DelayLoop evidence reused without repetition. [CAL80](05269854-calibration-discovery-80.md).
 
 ## Open work, ordered
 
