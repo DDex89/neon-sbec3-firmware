@@ -243,3 +243,20 @@ Reference: [Motorola CPU16RM, pp. 6-101, 6-102, 6-109, 6-111](https://www.nxp.co
 EDIV ordinary division: missing N update (1648 cases) and incorrect C rule (768 cases), overlapping counts. EDIV zero divisor: missing conservative stop (480 cases); hardware requires an exception, not merely a flag. IDIV zero divisor leaves Z/V stale; FDIV overflow leaves Z/C stale, and zero divisor leaves Z/V stale. EDIVS selected cases match the oracle including existing conservative stops. Overflow checks do not assert unspecified register/flag values; no real exception delivery or frame model qualification is claimed.
 
 The previous 151168-execution shift/multiply/divide regression incorrectly expected C=0 for EDIV and did not test EDIV N. Its EDIV PASS is superseded as a conformance claim; retain historical execution counts, not an unqualified zero-defect claim. A separately published candidate [branch qualification/cpu16-division-reference-01](https://github.com/DDex89/neon-sbec3-firmware/tree/4c0cf641cbb6df5d85d4569ab052be8900bf9416) has a focused emulator-only correction and corrected prior oracle; verified candidate interpreter blob `4c23b87f4f9ed409f62b1309eb7bd9e23971dfb9` and prior runner blob `75b4a0938546f6fb2810fc2e7c3f86a6a7bd5ebd`. Both locally executed candidate tests pass: 16320/16320 manual-based checks and 151168/151168 corrected prior regression. ASLM/ASRM still unsupported. EDIV divide-zero Halt is only an instruction-model stop; EDIVS overflow Halt remains a conservative model policy. No full exception/timing/ROM regression. Candidate not merged into main, pending impact and stock regression; main remains FAIL for the stated division gaps. No stock FLASH, ASM, calibration, XDF, CI or hardware changes. S01/B03/B04 OPEN. Do not add synthetic runs to firmware counts.
+
+## CPU16-DIVISION-REFERENCE-01 — candidate regression and register-transfer coverage (2026-12-05)
+
+Candidate revision [30a6844](https://github.com/DDex89/neon-sbec3-firmware/tree/30a6844c3262c8f557e838baf381efae16e42d95). All nine locally executed interpreter/dependency/runner Git blobs match that revision: four core/dependency files and five runners. Baseline core blob 6d3b53e241085d4f686af59a06cb5a3c05315d37; candidate 4c23b87f4f9ed409f62b1309eb7bd9e23971dfb9. Local Python runs on synthetic instruction memory only.
+
+| Candidate synthetic runner | Executions | Result |
+|---|---:|---|
+| Division reference | 16320 | PASS |
+| Shift/multiply/divide with corrected EDIV oracle | 151168 | PASS |
+| Immediate ALU | 531548 | PASS |
+| Ordinary memory load/store | 46836 | PASS |
+| New register transfer | 27200 | PASS |
+| Total | 773072 | PASS |
+
+Existing frame self-test separately passed (190 call/return and 384 already-accepted IRQ/RTI cases, plus nested/masked controls). The new [register-transfer runner](https://github.com/DDex89/neon-sbec3-firmware/blob/30a6844c3262c8f557e838baf381efae16e42d95/tools/cpu16_register_transfer_regression.py) has executed/published blob 9b5957106f3b681b9b63dffc91295f8b49551480. It covers 34 inherent mnemonics, with the register-data oracle based on [CPU16RM](https://www.nxp.com/docs/en/reference-manual/CPU16RM.pdf) tables 5-4, 5-5, 5-26, 5-27, 5-28. Counts per core: 3200 accumulator transfers, 6400 register exchanges, 9600 index/stack-pointer transfers, 4000 writes to extension fields and 4000 reads from extension fields. Both shared-interpreter frame modes tested, representative boundary values and four selected banks. Checked data/extension field values, preservation of other data, PC and absence of operand memory accesses. CCR conformance outside the new runner's scope. Both baseline and candidate pass all 27200 transfer executions and the existing frame self-test.
+
+These are regression executions, not additive unique cases. The candidate has passed the selected synthetic suite; ASLM/ASRM remain unsupported, full ISA and CCR, peripheral timing, exception delivery and original-ROM regression remain open. No claim of a stock firmware or physical pass. Main core unchanged and candidate not merged. No firmware, calibration, XDF, hardware or CI changes. S01/B03/B04 remain OPEN.
