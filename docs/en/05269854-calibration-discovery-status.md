@@ -1,4 +1,4 @@
-# 05269854 calibration discovery — consolidated status through CAL62
+# 05269854 calibration discovery — consolidated status through CAL63
 
 Updated 2026-12-05. Scope: SBEC3 stock 05269854, read-only calibration discovery and isolated research XDF generator. This is the consolidated navigation/status report, not a replacement for the underlying evidence or a new release approval. Earlier native counts are taken from the linked published protocols; they were not rerun as part of CAL48–60. S01 OPEN.
 
@@ -70,6 +70,8 @@ CAL60 reproduced CAL59 exactly (exit 1, byte-identical log). An independently fo
 CAL61 partial: independent arithmetic-only screening of five nominal representation countermodels over the same 8192 synthetic tuples. None reproduces CAL60 aggregate signatures. Unsigned interpolation followed by signed decoding produces 1629 mismatches, all cross-sign interiors, versus CAL59 observed 4426 including 28 exact knots. No new ECU execution or unique coverage; signed contract/root cause and S01 OPEN. [CAL61](05269854-calibration-discovery-61.md).
 
 CAL62 aggregate overlap analysis: 219 feasible integer overlap counts; at least 2769/2987 same-sign interiors disagree with the signed reference and at least 2797 equal-reference outputs disagree with both references per mode. All 28 failing knots disagree with both references; individual identities not available in published counters. No new emulator execution or unique input coverage. Root cause, signed contract and S01 OPEN. [CAL62](05269854-calibration-discovery-62.md).
+
+**CAL63 provenance gate:** both recovered full original copies match ROM SHA-256 and CAL56 Git blob; all four CPU16/ISA pins match. The actual documented 272-byte slice differs from the historical excerpt hash, and none of 130801 contiguous windows matches that historical hash. Independent isolated scratch nominal check aborted at the existing integrity guard, with no completed numerical evidence. Historical CAL56–62 observations remain documented, but stock-image correspondence and unsigned/signed Lookup2D qualification require provenance reconciliation. Numerical reproduction BLOCKED_PROVENANCE; S01 OPEN. [CAL63](05269854-calibration-discovery-63.md).
 
 ## Open work, ordered
 
