@@ -1,4 +1,4 @@
-"""Check ordered native watchdog service and the shutdown ADC timeout boundary."""
+"""Check native shutdown and Reset around a modeled watchdog deadline."""
 
 from copy import deepcopy
 from hashlib import sha256
@@ -6,12 +6,14 @@ import json
 from pathlib import Path
 
 from stock_05269854_shutdown_audit import (
-    ADC_POLL, DEFAULT_PROFILE, FSYS, MAIN, PN, PORTC, PROFILE_SHA256, SHA256, SWSR,
-    ShutdownBench, Timeline, edges_from_profile,
+    ADC_POLL, DEFAULT_PROFILE, FSYS, MAIN, NV_END, NV_START, PN, PORTC,
+    PROFILE_SHA256, SHA256, SWSR, ShutdownBench, Timeline, edges_from_profile,
 )
 
 
 SYPCR = 0xFFA21
+RSR, RSR_SOFTWARE_WATCHDOG = 0xFFA07, 0x20
+RAM_START, RAM_END = 0xF8000, 0xF8800
 SLOW_REFERENCE_HZ = 32_768
 # MC68HC16ZUM, table 5-10. The SBEC3 fixture assumes a slow reference.
 TIMEOUT_CLOCKS = FSYS * (1 << 11) // SLOW_REFERENCE_HZ
@@ -21,7 +23,14 @@ class WatchdogTrace(ShutdownBench):
     def __init__(self, image, timeline, pins, edges):
         self.service_bytes = []
         self.port_transitions = []
+        self.reset_status_reads = []
         super().__init__(image, timeline, pins, edges)
+
+    def rb(self, address):
+        value = super().rb(address)
+        if address == RSR:
+            self.reset_status_reads.append((self.current_pc, value))
+        return value
 
     def wb(self, address, value):
         if address == SWSR:
@@ -29,6 +38,26 @@ class WatchdogTrace(ShutdownBench):
         elif address == PORTC and (self.mem[PORTC] ^ value) & 0x20:
             self.port_transitions.append((self.clk, self.current_pc, bool(value & 0x20)))
         super().wb(address, value)
+
+
+def check_restart(image, stalled, pins):
+    # Deliver the modeled internal reset with key-on available for restart.
+    # Carry standby RAM through the event and recreate volatile peripherals.
+    expected_checksum = sum(stalled.mem[NV_START:NV_END]) & 0xFFFF
+    interrupted_word = stalled.ram_word(6)
+    assert interrupted_word != expected_checksum
+    for saved_word, marker in ((interrupted_word, 0x4AB6), (expected_checksum, 0x4AB5)):
+        cpu = WatchdogTrace(image, stalled.timeline, pins, [])
+        cpu.mem[RAM_START:RAM_END] = stalled.mem[RAM_START:RAM_END]
+        cpu.ram_word(6, saved_word)
+        cpu.mem[RSR] = RSR_SOFTWARE_WATCHDOG
+        assert cpu.boot(FSYS // 2) == MAIN
+        assert cpu.marker == [marker] and cpu.ram_word(6) == marker
+        assert cpu.mem[RSR] == RSR_SOFTWARE_WATCHDOG and not cpu.reset_status_reads
+        assert cpu.rb(SYPCR) == 0x94 and not cpu.div_overflows
+        print(f"Modeled watchdog Reset: saved word ${saved_word:04X}, "
+              f"computed checksum ${expected_checksum:04X}, MainLoop marker ${marker:04X}, "
+              "no firmware read of RSR before MainLoop", flush=True)
 
 
 def check_shutdown(image, profile):
@@ -66,7 +95,8 @@ def check_shutdown(image, profile):
     print(f"$94, {len(pairs)} ordered SWSR pairs; deadline {TIMEOUT_CLOCKS} system clocks "
           f"after last feed, {deadline - ready.clk} clocks after the ready control leaves "
           f"the stall region; held CCF0 ran {cpu.counts['ADC polls']} polls without a feed "
-          "or checksum; RESET line and reset cause are outside this trace", flush=True)
+          "or checksum", flush=True)
+    check_restart(image, cpu, pins)
 
 
 def main():
