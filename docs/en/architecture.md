@@ -324,3 +324,8 @@ alone do not prove interrupt-time scratch integrity.
 No original firmware bytes changed; exact-ROM regression assertions
 remain pending. Source evidence in the ReCore audit at
 [b30503ef](https://github.com/DDex89/recore-sbec3/commit/b30503efcfab33559a578273e9202e806951d51c).
+
+
+### Family G shared pressure acquisition and ADC qualification
+
+Family G differs from the 05293190AC reference described above. See [MAIN-31 through MAIN-33](https://github.com/DDex89/neon-sbec3-firmware/blob/b89c1a67e82eeba02d7109a7dced98d86c5ab5c7/docs/en/shutdown-256k-audit.md#family-g-shared-adc-ownership-and-multiplexed-destinations--s01-ring-main-33-2026-12-05) for variant-specific acquisition ordering, shared ADC producers, multiplexed destination ownership and remaining emulator qualification. Do not assume the reference-family MAP/BARO acquisition behavior or physical timing applies unchanged. The instruction-only CPU16 simulator is not a full peripheral/interrupt timing model.
