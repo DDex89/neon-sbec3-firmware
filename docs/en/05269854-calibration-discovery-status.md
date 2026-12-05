@@ -1,4 +1,4 @@
-# 05269854 calibration discovery — consolidated status through CAL72
+# 05269854 calibration discovery — consolidated status through CAL73
 
 Updated 2026-12-05. Scope: SBEC3 stock 05269854, read-only calibration discovery and isolated research XDF generator. This is the consolidated navigation/status report, not a replacement for the underlying evidence or a new release approval. Earlier native counts are taken from the linked published protocols; they were not rerun as part of CAL48–60. S01 OPEN.
 
@@ -91,12 +91,14 @@ CAL71 checkout portability: 9/9 Linux synthetic filesystem assertions and 4/4 is
 
 CAL72 deterministic ledger serialization: explicit LF in identity helper, current blob 0d08781df3dfce168b6665c317607b7802fba2cf supersedes historical CAL43 helper pin. Published portable synthetic regression, 13/13 PASS; 14/14 scratch checks overlap. 424 synthetic items, 121 seed reservations, no actual integrated regeneration or native Windows/TunerPro test. Full geometry FAIL and Lookup2D provenance gate unchanged. [CAL72](05269854-calibration-discovery-72.md).
 
+CAL73 physical metadata disposition: exact CAL23 metadata re-read; 50 unique raw one-byte records remain physically unqualified across 18 domains. Planning groups: 18 MAP absolute/boundary/base/learned-limit, five BARO absolute, 17 pressure differences/margins/offsets with nominal references, eight voltage, two special domains without nominal reference. Existing 48 nominal references retained without promotion. Native Windows and TunerPro qualification DEFERRED_POST_S01 by agreement; strict full geometry FAIL retained. [CAL73](05269854-calibration-discovery-73.md).
+
 ## Open work, ordered
 
 1. Complete adaptation lifecycle qualification (computed ownership, reset branches, controlled read-only stationary bench observations, retained-supply versus complete power loss).
 2. Reconcile strict table scope and separate class verification without suppressing unexpected structures; retain explicit failure status until the intended contract is validated.
 3. Independently qualify physical sensor units and ensure nominal/display metadata is not confused with physical measurement; no automatic admission of unrepresented records.
-4. Windows filesystem and TunerPro compatibility, including external ID references.
+4. Windows filesystem and TunerPro compatibility, including external ID references — DEFERRED_POST_S01; not a prerequisite for S01 closure.
 5. Continue discovery completeness and native scheduling/timing qualification where evidence is available.
 
 No automatic release, no stock calibration edits, no ASM/FLASH changes, no CI invocation. This status report should be updated on later qualified stages; it does not supersede individual evidence documents.
