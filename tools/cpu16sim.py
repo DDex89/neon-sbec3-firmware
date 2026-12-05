@@ -48,6 +48,7 @@ class CPU:
         self.a = self.b = 0
         self.e = 0
         self.am = self.hr = self.ir = self.xmsk = self.ymsk = 0
+        self.sl = 0
         self.ix = self.iy = 0
         self.iz = 0x8000
         self.xk = self.yk = 0
@@ -356,6 +357,43 @@ class CPU:
         raise NotImplementedError(op)
 
     # ----- individual instructions
+    # CPU16RM 6-7/8, 6-38/45 and 11.5. Model policy: section 11
+    # signed-range EV and sticky MV take precedence over conflicting glossary text.
+    # SL is a synthetic state field; stacking/restoration is not implemented here.
+    def dsp_accumulate(self, result, update_mv=True):
+        overflow = not -(1 << 35) <= result < (1 << 35)
+        self.am = result & ((1 << 36) - 1)
+        if update_mv and overflow:
+            if not self._ccr_aux & 0x4000:
+                self.sl = self.am >> 35
+            self._ccr_aux |= 0x4000
+        extended = not -(1 << 31) <= sext(self.am, 36) < (1 << 31)
+        self._ccr_aux = (self._ccr_aux & ~0x1000) | (0x1000 if extended or overflow else 0)
+
+    def op_ACE(self, ins, f, nxt):
+        self.dsp_accumulate(sext(self.am, 36) + (sext(self.e, 16) << 16))
+
+    def op_ACED(self, ins, f, nxt):
+        self.dsp_accumulate(sext(self.am, 36) + sext((self.e << 16) | self.d, 32))
+
+    def op_ASLM(self, ins, f, nxt):
+        self.c = self.am >> 35
+        self.dsp_accumulate(sext(self.am, 36) * 2)
+        self.n = self.am >> 35
+
+    def op_ASRM(self, ins, f, nxt):
+        self.c = self.am & 1
+        self.dsp_accumulate(sext(self.am, 36) >> 1, update_mv=False)
+        self.n = self.am >> 35
+
+    def op_LBEV(self, ins, f, nxt):
+        if self._ccr_aux & 0x1000:
+            self.jump(ins.target())
+
+    def op_LBMV(self, ins, f, nxt):
+        if self._ccr_aux & 0x4000:
+            self.jump(ins.target())
+
     # CPU16RM 6-79, 6-142, 6-223, 6-226, 6-228, 6-231.
     # AM is an unsigned 36-bit bit pattern; HR/IR and masks are raw fields.
     # Initial values are synthetic entry defaults, not a hardware reset claim.
@@ -591,7 +629,6 @@ class CPU:
     def op_CBA(self, ins, f, nxt): self.sub(self.a, self.b, 8)
     def op_ADE(self, ins, f, nxt): self.e = self.add(self.e, self.d, 16)
     def op_SDE(self, ins, f, nxt): self.e = self.sub(self.e, self.d, 16)
-    def op_ACE(self, ins, f, nxt): self.e = self.add(self.e, self.d, 16)
 
     def op_MUL(self, ins, f, nxt):
         r = self.a * self.b
