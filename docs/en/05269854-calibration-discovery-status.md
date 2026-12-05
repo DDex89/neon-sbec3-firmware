@@ -1,4 +1,4 @@
-# 05269854 calibration discovery — consolidated status through CAL74
+# 05269854 calibration discovery — consolidated status through CAL75
 
 Updated 2026-12-05. Scope: SBEC3 stock 05269854, read-only calibration discovery and isolated research XDF generator. This is the consolidated navigation/status report, not a replacement for the underlying evidence or a new release approval. Earlier native counts are taken from the linked published protocols; they were not rerun as part of CAL48–60. S01 OPEN.
 
@@ -94,6 +94,8 @@ CAL72 deterministic ledger serialization: explicit LF in identity helper, curren
 CAL73 physical metadata disposition: exact CAL23 metadata re-read; 50 unique raw one-byte records remain physically unqualified across 18 domains. Planning groups: 18 MAP absolute/boundary/base/learned-limit, five BARO absolute, 17 pressure differences/margins/offsets with nominal references, eight voltage, two special domains without nominal reference. Existing 48 nominal references retained without promotion. Native Windows and TunerPro qualification DEFERRED_POST_S01 by agreement; strict full geometry FAIL retained. [CAL73](05269854-calibration-discovery-73.md).
 
 CAL74 physical evidence reuse: MAIN-62/63/64 and CAL22/24/47 reconciled; targeted cross-repository and Library searches located no independently calibrated physical SBEC3 capture in returned results. Seven dependency groups cover all 50 physical-open records (18 MAP, five BARO, 17 pressure differences/margins/offsets, five corrected voltage, three voltage margins, two special). No new physical qualification or execution; reuse existing stationary bench plan and logger references. Windows/TunerPro DEFERRED_POST_S01. [CAL74](05269854-calibration-discovery-74.md).
+
+CAL75 adaptation evidence reconciliation: reuse CAL48–55 and MAIN45/54/59–62; separate O2-cell, cam-correction and fuel-trim results do not establish the candidate arrays' retention. RawScaleF4 and DelayLoop retain partial isolated stock evidence, Lookup2D historical stock correspondence blocked per CAL63. MAIN61 corroborates CAL53 normalization provenance only. CAL37 historical extra-node shape (six rows, 25 bytes including header) narrows CAL21 inventory to one candidate out of 39; actual historical XML not recovered and strict geometry FAIL retained. Restored CAL63–75 index links. No new execution or physical qualification. [CAL75](05269854-calibration-discovery-75.md).
 
 ## Open work, ordered
 
