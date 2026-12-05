@@ -6,8 +6,9 @@ import json
 from pathlib import Path
 
 from stock_05269854_shutdown_audit import (
-    ADC_POLL, DEFAULT_PROFILE, FSYS, MAIN, NV_END, NV_START, PN, PORTC,
-    PROFILE_SHA256, SHA256, SWSR, ShutdownBench, Timeline, edges_from_profile,
+    ADC_POLL, CHECKSUM_STORES, DEFAULT_PROFILE, FSYS, KEY_POLL, MAIN, NV_END, NV_START,
+    OUTPUTS, PN, PORTC, PROFILE_SHA256, RESET, SHA256, SWSR, ShutdownBench, Timeline,
+    edges_from_profile,
 )
 
 
@@ -40,24 +41,71 @@ class WatchdogTrace(ShutdownBench):
         super().wb(address, value)
 
 
+def restart(image, stalled, pins, saved_word, *, key_off=False):
+    # Carry standby RAM through a directed reset and recreate volatile peripherals.
+    cpu = WatchdogTrace(image, stalled.timeline, pins, [])
+    cpu.mem[RAM_START:RAM_END] = stalled.mem[RAM_START:RAM_END]
+    cpu.ram_word(6, saved_word)
+    cpu.mem[RSR] = RSR_SOFTWARE_WATCHDOG
+    cpu.off = key_off
+    assert cpu.boot(FSYS // 2) == MAIN
+    assert cpu.mem[RSR] == RSR_SOFTWARE_WATCHDOG and not cpu.reset_status_reads
+    assert cpu.rb(SYPCR) == 0x94 and not cpu.div_overflows
+    return cpu
+
+
 def check_restart(image, stalled, pins):
-    # Deliver the modeled internal reset with key-on available for restart.
-    # Carry standby RAM through the event and recreate volatile peripherals.
     expected_checksum = sum(stalled.mem[NV_START:NV_END]) & 0xFFFF
     interrupted_word = stalled.ram_word(6)
     assert interrupted_word != expected_checksum
     for saved_word, marker in ((interrupted_word, 0x4AB6), (expected_checksum, 0x4AB5)):
-        cpu = WatchdogTrace(image, stalled.timeline, pins, [])
-        cpu.mem[RAM_START:RAM_END] = stalled.mem[RAM_START:RAM_END]
-        cpu.ram_word(6, saved_word)
-        cpu.mem[RSR] = RSR_SOFTWARE_WATCHDOG
-        assert cpu.boot(FSYS // 2) == MAIN
+        cpu = restart(image, stalled, pins, saved_word)
         assert cpu.marker == [marker] and cpu.ram_word(6) == marker
-        assert cpu.mem[RSR] == RSR_SOFTWARE_WATCHDOG and not cpu.reset_status_reads
-        assert cpu.rb(SYPCR) == 0x94 and not cpu.div_overflows
         print(f"Modeled watchdog Reset: saved word ${saved_word:04X}, "
               f"computed checksum ${expected_checksum:04X}, MainLoop marker ${marker:04X}, "
               "no firmware read of RSR before MainLoop", flush=True)
+    check_held_key_off(image, stalled, pins)
+
+
+def check_held_key_off(image, stalled, pins):
+    cpu = restart(image, stalled, pins, stalled.ram_word(6), key_off=True)
+    assert cpu.marker == [0x4AB6] and cpu.off
+    cpu.scenario = "held"
+    assert cpu.run(cpu.clk + 3 * FSYS, stop_pc=ADC_POLL)
+    assert cpu.off and cpu.counts["qualified"] == 1 and not cpu.checksums
+    assert cpu.counts["main calls"] in (8, 20)
+
+    repeated = deepcopy(cpu)
+    repeated.adc_ready = False
+    feed_count = len(repeated.service_bytes)
+    deadline = repeated.service_bytes[-1][0] + TIMEOUT_CLOCKS
+    assert repeated.service_bytes[-1][2] == 0xAA and repeated.clk < deadline
+    assert not repeated.run(deadline)
+    assert (repeated.pk << 16 | repeated.pc) == ADC_POLL
+    assert len(repeated.service_bytes) == feed_count and not repeated.checksums
+    assert repeated.off and not repeated.counts["key wait"]
+
+    assert cpu.run(cpu.clk + 3 * FSYS, stop_pc=KEY_POLL)
+    assert cpu.rb(PORTC) & 0x10 and cpu.checksums[0][0] == CHECKSUM_STORES[0]
+    assert all(cpu.rw(address) == 0 for address in OUTPUTS)
+    feed_start = len(cpu.service_bytes)
+    assert not cpu.run(cpu.clk + TIMEOUT_CLOCKS)
+    values = [value for _, _, value in cpu.service_bytes[feed_start:]]
+    assert len(values) > 2 and all(value == (0xAA if i % 2 else 0x55)
+                                   for i, value in enumerate(values))
+    assert cpu.off and cpu.counts["key wait"] > 1 and cpu.marker == [0x4AB6]
+    assert len(cpu.checksums) == 1 and not cpu.counts["rekey polls"]
+
+    cpu.off = False
+    assert cpu.run(cpu.clk + FSYS, stop_pc=RESET)
+    assert cpu.counts["rekey polls"] == 64
+    assert tuple(pc for pc, _, _ in cpu.checksums) == CHECKSUM_STORES
+    assert cpu.run(cpu.clk + FSYS, stop_pc=MAIN)
+    assert cpu.marker == [0x4AB6, 0x4AB5] and not cpu.div_overflows
+    print(f"Held key-off: {cpu.counts['main calls']} foreground calls to shutdown; "
+          f"ready ADC fed watchdog during key wait, then 64 polls to warm rekey; "
+          f"held CCF0 reached a second deadline after {repeated.counts['ADC polls']} polls "
+          "without another watchdog feed", flush=True)
 
 
 def check_shutdown(image, profile):
