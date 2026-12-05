@@ -5,10 +5,11 @@ from hashlib import sha256
 from pathlib import Path
 
 from stock_05269854_eeprom_boundary_audit import (
-    AFTER_PROGRAM, READ_BYTE, BoundaryBench, device, request_sri, until,
+    AFTER_PROGRAM, PROGRAM_DISPATCH, READ_BYTE, VERIFY_SERVICE, BoundaryBench, device,
+    request_sri, until,
 )
 from stock_05269854_shutdown_audit import ENTRY, MAIN, PN, SHA256
-from stock_05269854_sri_audit import ADDRESS, FLAGS
+from stock_05269854_sri_audit import ADDRESS, FLAGS, QUEUE
 
 
 SIGNATURE = 0x90
@@ -107,7 +108,69 @@ def check_repair(image):
     print("Cold Reset restores the EEPROM descriptor bytes; ROM $0323=$0D skips startup trim apply.")
 
 
+def check_second_byte_boundaries(image):
+    initial = device()
+    partial = bytes((0x19, 0, 0x2A, 0xD5))
+    initial[SIGNATURE:SIGNATURE + len(EXPECTED)] = partial
+    accepted = TrimBench(image, initial)
+    accepted.ram_byte(MODE, 0x10)
+    accepted.ram_byte(0x10C, 3)
+    until(accepted, PROGRAM_DISPATCH)
+    assert accepted.ram_word(ADDRESS) == 0x91 and not accepted.programs
+    assert trim_block(BoundaryBench(image, accepted.eeprom)) == partial
+    lost = deepcopy(accepted)
+
+    until(accepted, AFTER_PROGRAM)
+    assert accepted.programs == [(0x91, b"\x87")] and not accepted.verify_returns
+    assert trim_block(accepted) == partial
+    assert trim_block(BoundaryBench(image, accepted.eeprom)) == EXPECTED
+    late = deepcopy(accepted)
+    until(accepted, VERIFY_SERVICE)
+    until(accepted, QUEUE)
+    assert accepted.verify_returns == [(0x872A, 0)] and not accepted.write_faults
+    assert trim_block(accepted) == partial
+    assert trim_block(BoundaryBench(image, accepted.eeprom)) == EXPECTED
+    until(accepted, MAIN)
+    assert trim_block(accepted) == EXPECTED
+
+    lost.discard_program = True
+    until(lost, AFTER_PROGRAM)
+    assert lost.programs == [(0x91, b"\x87")] and lost.eeprom == initial
+    until(lost, VERIFY_SERVICE)
+    until(lost, QUEUE)
+    assert lost.verify_returns == [(0x002A, 0)] and lost.write_faults == 1
+    assert trim_block(lost) == partial
+    until(lost, MAIN)
+    assert trim_block(BoundaryBench(image, lost.eeprom)) == partial
+    lost.discard_program = False
+    main_steps(lost, 5)
+    assert lost.programs == [(0x91, b"\x87")] * 2
+    assert lost.verify_returns == [(0x002A, 0), (0x872A, 0)]
+    assert lost.eeprom[SIGNATURE:SIGNATURE + len(EXPECTED)] == trim_block(lost) == EXPECTED
+
+    late.timeout_verify = True
+    until(late, VERIFY_SERVICE)
+    until(late, QUEUE)
+    assert late.verify_returns == [(0x0008, 1)] and late.write_faults == 1
+    assert trim_block(late) == partial
+    assert trim_block(BoundaryBench(image, late.eeprom)) == EXPECTED
+    late.timeout_verify = False
+    until(late, MAIN)
+    assert trim_block(late) == EXPECTED
+    main_steps(late, 5)
+    assert late.programs == [(0x91, b"\x87")] and late.verify_returns == [(0x0008, 1)]
+    assert late.write_faults == 1 and late.ram_byte(TRIM) == 0x2A
+
+    print("Second trim byte: cold snapshots before program, after program and after verify "
+          "separate persistent bytes from live RAM refresh.")
+    print("Ignored program returns the old byte, reports P1696 and preserves the partial "
+          "signature through Reset; re-enabled storage accepts the next native attempt.")
+    print("Verify timeout reports P1696 while the new byte survives Reset. When the device "
+          "responds again, the queued refresh reloads it without a second program command.")
+
+
 if __name__ == "__main__":
     image = (Path(__file__).resolve().parents[1] / "build" / f"{PN}.bin").read_bytes()
     assert sha256(image).hexdigest() == SHA256
     check_repair(image)
+    check_second_byte_boundaries(image)
