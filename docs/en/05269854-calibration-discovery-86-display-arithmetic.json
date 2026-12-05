@@ -1,0 +1,110 @@
+{
+  "id": "SBEC3-stock/05269854/CAL-DISCOVERY-86",
+  "scope": "Arithmetic-only display formula checks for the existing published XDF. Not ECU behavior, physical calibration or TunerPro rounding.",
+  "source": {
+    "path": "docs/research/cal81/05269854-research.xdf",
+    "blob": "2383b08a2133b94d3ccbec5c07c771b1a85a80de"
+  },
+  "ordinaryTables": 347,
+  "embeddedAxes": 685,
+  "formulaFormatUnitGroups": 8,
+  "distinctFormulaStrings": 5,
+  "codeCases": 2048,
+  "assertionComparisons": 10240,
+  "groups": [
+    {
+      "formula": "X*32",
+      "bits": 8,
+      "flags": 0,
+      "units": "rpm",
+      "axes": 7,
+      "codeCases": 256,
+      "exactRoundTrips": 256,
+      "distinctOutputs": 256,
+      "mismatches": 0
+    },
+    {
+      "formula": "X",
+      "bits": 8,
+      "flags": 0,
+      "units": "",
+      "axes": 631,
+      "codeCases": 256,
+      "exactRoundTrips": 256,
+      "distinctOutputs": 256,
+      "mismatches": 0
+    },
+    {
+      "formula": "X",
+      "bits": 8,
+      "flags": 0,
+      "units": "position 0-255",
+      "axes": 6,
+      "codeCases": 256,
+      "exactRoundTrips": 256,
+      "distinctOutputs": 256,
+      "mismatches": 0
+    },
+    {
+      "formula": "X*100/256",
+      "bits": 8,
+      "flags": 1,
+      "units": "% change",
+      "axes": 2,
+      "codeCases": 256,
+      "exactRoundTrips": 256,
+      "distinctOutputs": 256,
+      "mismatches": 0
+    },
+    {
+      "formula": "X/2",
+      "bits": 8,
+      "flags": 1,
+      "units": "deg BTDC",
+      "axes": 6,
+      "codeCases": 256,
+      "exactRoundTrips": 256,
+      "distinctOutputs": 256,
+      "mismatches": 0
+    },
+    {
+      "formula": "X/2",
+      "bits": 8,
+      "flags": 0,
+      "units": "deg BTDC",
+      "axes": 1,
+      "codeCases": 256,
+      "exactRoundTrips": 256,
+      "distinctOutputs": 256,
+      "mismatches": 0
+    },
+    {
+      "formula": "X",
+      "bits": 8,
+      "flags": 1,
+      "units": "",
+      "axes": 28,
+      "codeCases": 256,
+      "exactRoundTrips": 256,
+      "distinctOutputs": 256,
+      "mismatches": 0
+    },
+    {
+      "formula": "X-128",
+      "bits": 8,
+      "flags": 0,
+      "units": "deg C",
+      "axes": 4,
+      "codeCases": 256,
+      "exactRoundTrips": 256,
+      "distinctOutputs": 256,
+      "mismatches": 0
+    }
+  ],
+  "limits": [
+    "The two arithmetic evaluations share the same mathematical model; no independent OEM oracle.",
+    "Each combination tested once, not once per axis.",
+    "Exact unrounded arithmetic only; no display quantization, table interpolation, raw calibration value changes or actual firmware execution.",
+    "Separate-class structure excluded."
+  ]
+}
