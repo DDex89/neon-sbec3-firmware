@@ -30,3 +30,22 @@ G adds a separate, non-flex EEPROM write path (bank0 17198–17207): compares a 
 3. Map G additional EEPROM field's readers/writers, restore and failure lifecycle; then remaining non-shadow EEPROM ownership and ordinary relay sequencing. Do not count existing Enhanced/ReCore tests as stock execution.
 
 No firmware, calibration, CI or hardware changes; S01 stays open.
+
+## Normal shutdown call inventory — S01-RING-MAIN-25 (2026-12-05)
+
+Source snapshot a99d13f323529825019ce13aef7832cd12cb990f. All four 256 KiB bank0 blobs match baseline 972ac881c226d5677683b6084078b873e3afa0ff; normalized CheckPowerDown spans remain 150/159/159/170 nonempty lines. Family C bank0 blobs also match previously qualified source.
+
+Independent inventory of direct named JSR/JMP sites in CheckPowerDown up to HardwareCheck (local labels excluded; lexical sites, not runtime call counts):
+
+| ROM | Bank0 blob | Named sites |
+|---|---|---:|
+| 05007038 | d169b26557a54632d84a84f7689c40bef04fb5d3 | 16 |
+| 05293148AA | 1551f43f9ed45fc4fb17e5424f746ef68197d409 | 16 |
+| 05269833AH | 4031921cdcec924f60e045067461212e9f9df655 | 19 |
+| 05269833AI | 85bb3a253216885ffd155f27aa9e3fe2019848bc | 18 |
+| 05293190AC | 2941e3ebd1d6932193a3fd69939a849823594850 | 18 |
+| 05032017AA | 9004837bfeb924ea18b3042e4f505138477bd6ff | 19 |
+
+106 lexical sites; C pair matches, E/F pair matches. Common lifecycle includes QSPI completion, power hold, equipment/heater handling, retained-state checksum, watchdog service and software reset. D has an additional named purge-output helper; D-G include idle actuator reset and conditional persistence helpers. G has one further persistence call site. Conditional calls are not asserted to execute on every shutdown.
+
+Normal acceptance: orderly shutdown output commands, peripheral completion, watchdog servicing, retention across ordinary rekey and return to first MainLoop. Physical power hold and EEPROM durability separately qualified. Static inventory only; no new ROM rebuild, native execution, timing or full transitive proof. Do not add static site counts to executed test totals. B03/B04 and S01 remain OPEN; AJ not independently qualified. No ASM/FLASH/calibration/XDF/CI/hardware changes.
