@@ -322,10 +322,42 @@ No native CPU16 invocation, actual IRQ admission, full post-RTI trace, new ROM h
 
 ## Archived Family C IRQ/SCI/IC1 follow-up — S01-RING-IRQ-16-HANDOFF (2026-12-05)
 
-Provenance: Codex archive 2026-12-05, `S01-RING-IRQ-handoff.md`, local documentary commits 697a5b9357e457829cacd7c890f9bbc12c2062f3 and ab39335e9d34ee62a34c27d9a2dc2651c81b4452. This is an import of the archived static review, not an independent rerun. Original ROM binaries are not included in the transferred archive; the reported manifest checks and decode cannot be independently reproduced from that archive alone. Reuse RING-IRQ-16 and MAIN-23/24 for traversal-count interference, not an additional test count.
+Transfer completeness audit: retain the existing RING-IRQ-16, REUSE-10, CALLERS-11, SCHEDULE-13 and MAIN-23/24 as primary evidence for their existing claims. The following records the additional detail reported in Codex patches 697a5b9357e457829cacd7c890f9bbc12c2062f3 and ab39335e9d34ee62a34c27d9a2dc2651c81b4452 (local-only identifiers, not GitHub links). Source pin [8b575001](https://github.com/DDex89/neon-sbec3-firmware/tree/8b575001f66e7d0b440e528c0ce696c5a465eb2f) and the seven entries of its [ROM manifest](https://github.com/DDex89/neon-sbec3-firmware/blob/8b575001f66e7d0b440e528c0ce696c5a465eb2f/roms/README.md) were resolved during the transfer audit. The archive has no original target ROMs; the seven hash matches, six in-memory byte-identical source builds and two AJ/AI comparisons are **reported by Codex, not independently reproduced**. No additional native or physical tests are counted.
 
-- Archived review of the two Family C images (05007038 and 05293148AA) adds a conditional SRI request-coalescence observation: a second publication while the request is already set does not create a distinct pending request. Natural second-overflow admission and persistence consequences are unverified. Selected IC3 helper write domains were reported outside the RING workspace.
-- The bounded SCI receive handler and selected IC1 helper/descriptor destinations were reported outside the RING workspace under stock addressing assumptions. SCI can affect diagnostic state consumed by PIT; remaining computed IC1 paths and QSPI peripheral effects are open. This is not a composed IRQ-ordering or native execution result.
-- The archived direct-branch screen found internal predecessors at selected shared RING, SRI, IC3, IC1 and SCI tails in both C images. No completeness claim for indirect dispatch or undecoded paths. The archived AI/AJ comparison reports equality of the selected RING/SRI instruction spans; this does not supersede the broader AJ provenance and runtime gates in MAIN-29.
+### Exact-ROM and caller scope reported by Codex
 
-S01/B03 remain **OPEN**. Preserve natural Main last-writer, actual IRQ admission/order, full Shutdown, and physical EEPROM interruption gates. No additional CPU16 replay, HIL or firmware/calibration/ASM/FLASH/XDF/CI change.
+The existing REUSE-10 establishes the C/D versus E/F/G entry-clear distinction; CALLERS-11 and SCHEDULE-13 establish the different caller contracts and intervening foreground owners. Codex adds the following exact-ROM provenance (addresses are ROM offsets, not source lines).
+
+| Family / ROM | RingFindLatest | SriMileageStore | Scratch8 word clear |
+|---|---|---|---|
+| C 05007038 / 05293148AA | 0A764 | 13580 | No |
+| D 05269833AH | 0CB76 | 2CBFA | No |
+| E 05269833AI / 05269834AJ | 0CB76 | 2CC42 | Yes |
+| F 05293190AC | 0CB76 | 2CC42 | Yes |
+| G 05032017AA | 0CB5C | 2CD10 | Yes |
+
+Reported AJ/AI byte identity is confined to RING 0CB76–0CBF1 and SRI 2CC42–2CCA7; it neither establishes full AJ source identity nor overrides MAIN-29 calibration/runtime gates. Factory word clear removes inherited validity only in the absence of a competing writer; the separate Scratch0/1/2/4/6 lifetimes remain open. The C cold Reset branch at 06D6A publishes E irrespective of Carry; the four-word QSPI ring occupies FFD18–FFD1F, and the later NvInit/NvUpdate RAM ring occupies F8114–F811B under intact pointers/count. Codex reports the cold call before explicit IPL release, with its reviewed QSPI startup helpers preserving the incoming mask, and NvInit after release. This is a reported scoped caller/mask observation, not whole-Reset execution. Reuse earlier native C-09 and foreground order results; do not add them to new test counts.
+
+### Conditional IRQ ownership additions
+
+Codex reports the Family C IC3 producer and SRI consumer share one request bit; an overlapping publication can coalesce with the already-pending request. Publication after the clear survives that instruction, and a selected fault-report return can leave the request uncleared. The test/clear ordering was reported common to seven ROMs, but producer-level review is C only. The natural second rollover, accepted pulse count and persistence consequence are unverified. The selected IC3 period helpers, VssPulseCalc and six-byte MulShift stack local were reported outside the RING workspace with stock pointers/valid stack; this is neither a global stack bound nor all-IRQ exclusion.
+
+The original patch gives the C IC3 admission prerequisites, source flag ordering and input rejection/return conditions; the relevant stock option and capture configuration are scoped to C. The PIT diagnostic path and its Scratch0 traversal-count interference, including the even C versus odd D-G parity and separate ChargeControl branch, are already treated in MAIN-23/24. Retain those sections as the authoritative current qualification rather than duplicating their matrices or claiming a new defect.
+
+### SCI, IC1 and decoded-tail coverage reported by Codex
+
+Both C ROMs reportedly match in SCI wrapper 0EDE0–0EDE9, SciInterrupt 1CE20–1CE93, RefPeriodUpdate 0A554–0A595 and IC1 descriptor/table/body 0F220–0FC75. The bounded SCI receive-store domain F831A–F8320 was checked against all 256 index values; other recorded writes are F8314, F8316–F8319, F8322 and SCI registers FFC0B/FFC0F. The transmit buffer is read, not a RAM write. No further handler call/indirect transfer was reported. SCI can change diagnostic state used by PIT; downstream composition remains open. Selected IC1 period writes F8584–F8585 and F81F0 and compare-register word writes FF916–FF91B were reported outside the workspace/input domains. The four decoded IC1 dispatch entries and three compare descriptors are scoped static observations, not runtime index bounds. IC1 inline QSPI transaction and cold Reset QSPI transaction differ; CPU store addresses alone do not establish receive RAM effects or peripheral completion. Remaining computed stores and QSPI interaction remain open.
+
+The original RING/IC3 review reports matching spans 0A764–0A7DD, 13580–135E1, 0E578–0E891 and 1FB1C–1FB67, and a screen of 33,142 decoded instructions per C ROM. The eight RING/SRI/IC3 targets and six additional IC1/SCI targets have only internal direct predecessors in that decoded graph. Normal fall-through is separate; indirect dispatch, undecoded aliases and remaining shared tails were not qualified. For source traceability, the exact reported target/predecessor lists are preserved below (not a new graph calculation).
+
+| Target | Direct predecessors reported by Codex |
+|---|---|
+| RING 0A7AE / 0A7BC / 0A7BE / 0A7CC / 0A7DC | 0A79E / 0A7B6 / 0A7BA / 0A7C8 / 0A7D4 respectively |
+| SRI 135E0 | 13580, 13586, 135A8, 135B2, 135D8 |
+| IC3 0E7CC / 0E7D8 | 0E5D6, 0E730, 0E75E, 0E7A6 / 0E586, 0E6A0, 0E76C |
+| IC1 restore 0F43C | 0F274, 0F654, 0F8A2, 0FA3E, 0FC72 |
+| IC1 0F644 / 0F64A | 0F520, 0F5F0, 0F5F8, 0F60A, 0F626, 0F632 / 0F480 |
+| IC1 0F89E | 0F6B2, 0F87E, 0F884, 0F88A |
+| SCI 1CE88 / 1CE90 | 1CE3E, 1CE76 / 1CE60, 1CE86 |
+
+The two original patch SHA-256 fingerprints are 3dd0fff6a835e8dbae37fd6bcdeab340984fe7ea6b66dc85adb924853ffe7efd and 23a76eb8658dcfaeb86a903ea87b8049cd2b3e012a4450b930ab36d1b4ca8409. S01/B03 remain **OPEN** for actual IRQ admission/order, natural Main last-writer, remaining aliases/computed stores, continuous Shutdown and physical EEPROM interruption. No new CPU16 execution, HIL, firmware/calibration/ASM/FLASH/XDF/CI changes.
