@@ -1,6 +1,6 @@
-# 05269854 calibration discovery — consolidated status through CAL56
+# 05269854 calibration discovery — consolidated status through CAL57
 
-Updated 2026-12-05. Scope: SBEC3 stock 05269854, read-only calibration discovery and isolated research XDF generator. This is the consolidated navigation/status report, not a replacement for the underlying evidence or a new release approval. Earlier native counts are taken from the linked published protocols; they were not rerun as part of CAL48–56. S01 OPEN.
+Updated 2026-12-05. Scope: SBEC3 stock 05269854, read-only calibration discovery and isolated research XDF generator. This is the consolidated navigation/status report, not a replacement for the underlying evidence or a new release approval. Earlier native counts are taken from the linked published protocols; they were not rerun as part of CAL48–57. S01 OPEN.
 
 ## Inventory
 
@@ -58,6 +58,8 @@ CAL54 reran three exact published CPU16 synthetic regressions: 729552 executions
 CAL55 executed isolated original DelayLoop nominal instruction sequences: 2565 distinct combinations in each of two shared-interpreter frame modes (5130 calls, 3043820 instructions), all register/stack and closed-form count assertions passed. Published exact tested portable script, repeat output identical. ASLM short-delay branch excluded. RawScaleF4 and DelayLoop now have partial isolated nominal instruction-level evidence among the 12 CAL51 startup callees; full startup and actual timing/physical retention remain unqualified. [CAL55](05269854-calibration-discovery-55.md).
 
 CAL56 executed isolated original Lookup2D on valid synthetic unsigned tables: 16384 fixture/input combinations in each of two shared-interpreter modes, 32768 calls and 1704276 modeled instructions, exact A output and preserved E/Y/Z/K/SP/SK throughout. Preliminary B-output assumption not confirmed; source/binary annotation and side-effect contract open. Exact tested portable regression published. Three of 12 startup callees have partial nominal instruction-level evidence. No full stock startup, physical timing, IRQ or retention qualification. [CAL56](05269854-calibration-discovery-56.md).
+
+CAL57 reran the same 32768 nominal Lookup2D calls (1704276 modeled instructions), adding transfer-instruction observation. A and prior preservation checks pass; B differs from A in 30400 cases, equals A in 2368, and TAB is not executed in this population. Therefore B duplication is not a universal nominal output contract. Annotation comparison: 128 source mnemonics versus 125 decoded instructions, 124 aligned matches, one replacement region; 34/34 static targets on valid decoded boundaries. Decoder/annotation reconciliation remains open; no code correction. Exact observational runner published. No new unique inputs or callee qualification. [CAL57](05269854-calibration-discovery-57.md).
 
 ## Open work, ordered
 
