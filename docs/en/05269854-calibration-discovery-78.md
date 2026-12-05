@@ -1,0 +1,11 @@
+# CAL-DISCOVERY-78 — native numeric comparator CLI qualification
+
+2026-12-05. Current Stock status/index and Bench register/worklist checked before work; MAIN67 remains separately owned. CAL68 tested comparator functions but explicitly left its CLI unexecuted. Selected this concrete tool gap, not another documentary census.
+
+Local Python 3.13.5, Linux, /mnt/data/cal78 scratch. Reconstructed published comparator and reference generator; local git hash-object matched 142ac5ce1416fc4a8ecfa399be8fc90f1d25f0b7 and d5dd293ab0127cacb2fbeb7da7ace8e7bb443704 respectively. Actual reference CLI generated 8192 rows with canonical SHA256 1e0338b0a7e7ec9d734a33c4b082b559522bae76e45c627fb1305c3cee8cfdbf.
+
+Initial native CLI regression passed the first 14 scenarios and failed the final data-format check: duplicate JSON fields were silently accepted. Corrected the observation parser to reject repeated fields and specify UTF-8, without changing numerical reference, comparison logic, reference digest or provenance policy. Published comparator commit 374758ad80eeae282852226fc842b9a09cf94639; remote blob 93a5d61cb7adfab03a58bfc80447a28480f0bf1e exactly matches local tested bytes.
+
+Published CLI regression tools/test_lookup2d_cli.py commit 0f9e2c75fec22eb7f92a2e6ab589056be1030032; remote blob 2e1a5cfbd1a80c7f623a53315dbcc75ea4963f3a exactly matches tested bytes. Two complete final native runs: 15/15 PASS each, identical stdout SHA256 e2fc884467eb916b5ebce189bc2b8d123e3229f55e998d274b8661079a851fb6, py_compile PASS. Intermediate two-run shell command timed out during second run; subsequently reran second to completion and cmp returned 0. Four agreement cases, one synthetic 28-difference case, ten rejected input cases. Exit statuses 0/1/2 and report shape checked. Run python tools/test_lookup2d_cli.py. These are CLI integration controls overlapping some CAL68 functional cases, not additive unique numerical or stock coverage.
+
+All observation data were synthetic controls; no actual ECU output recovered. Historical Lookup2D stock provenance BLOCKED_PROVENANCE unchanged, physical evidence TODO, Windows/TunerPro DEFERRED_POST_S01. No native firmware execution, calibration edit, ASM/FLASH/core/XDF/generator/CI/hardware changes. S01 OPEN.
