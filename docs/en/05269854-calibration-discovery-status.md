@@ -1,4 +1,4 @@
-# 05269854 calibration discovery — consolidated status through CAL73
+# 05269854 calibration discovery — consolidated status through CAL74
 
 Updated 2026-12-05. Scope: SBEC3 stock 05269854, read-only calibration discovery and isolated research XDF generator. This is the consolidated navigation/status report, not a replacement for the underlying evidence or a new release approval. Earlier native counts are taken from the linked published protocols; they were not rerun as part of CAL48–60. S01 OPEN.
 
@@ -92,6 +92,8 @@ CAL71 checkout portability: 9/9 Linux synthetic filesystem assertions and 4/4 is
 CAL72 deterministic ledger serialization: explicit LF in identity helper, current blob 0d08781df3dfce168b6665c317607b7802fba2cf supersedes historical CAL43 helper pin. Published portable synthetic regression, 13/13 PASS; 14/14 scratch checks overlap. 424 synthetic items, 121 seed reservations, no actual integrated regeneration or native Windows/TunerPro test. Full geometry FAIL and Lookup2D provenance gate unchanged. [CAL72](05269854-calibration-discovery-72.md).
 
 CAL73 physical metadata disposition: exact CAL23 metadata re-read; 50 unique raw one-byte records remain physically unqualified across 18 domains. Planning groups: 18 MAP absolute/boundary/base/learned-limit, five BARO absolute, 17 pressure differences/margins/offsets with nominal references, eight voltage, two special domains without nominal reference. Existing 48 nominal references retained without promotion. Native Windows and TunerPro qualification DEFERRED_POST_S01 by agreement; strict full geometry FAIL retained. [CAL73](05269854-calibration-discovery-73.md).
+
+CAL74 physical evidence reuse: MAIN-62/63/64 and CAL22/24/47 reconciled; targeted cross-repository and Library searches located no independently calibrated physical SBEC3 capture in returned results. Seven dependency groups cover all 50 physical-open records (18 MAP, five BARO, 17 pressure differences/margins/offsets, five corrected voltage, three voltage margins, two special). No new physical qualification or execution; reuse existing stationary bench plan and logger references. Windows/TunerPro DEFERRED_POST_S01. [CAL74](05269854-calibration-discovery-74.md).
 
 ## Open work, ordered
 
