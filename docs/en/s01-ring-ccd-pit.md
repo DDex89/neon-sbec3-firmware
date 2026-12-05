@@ -177,3 +177,19 @@ After each byte, assertions check the assembled prefix, byte count, absence of e
 Python 3.14.3 rerun matched the saved log. Runner SHA-256 `2073699d7f56d1553f87aef035d574e1ed08ecd15d0a5724b69cfd0e31c71bb4`, Git blob `e6a7f4872439853e63d61bfad6cf268ce90aa9fa`. Local log SHA-256 `bf846847ffb6bcec7afb5f24c022ef87ab82f0be16b64bee166a171a6a3c71f7`. Earlier prepared-buffer runs are excluded from these counts.
 
 IRQ wrappers and arbitration, real CCD signaling, continuous Main and Shutdown/HIL remain open. S01/B03/B04 OPEN. No firmware, ASM, FLASH, calibration, XDF, CI or private ROM changes.
+
+## Selected CCD caller slice in stock Main — 2026-12-05
+
+Evidence ID `SBEC3-stock/S01-CCD-RECEIVE-MAIN-SLICE`. The [runner](../../tools/stock_s01_ccd_receive_main_slice.py) reuses the preceding 18 ordinary input histories on AI/F/AJ. It replaces the fixture's direct foreground call with execution of the original Main selector through the return from `BusEepromWrite`. Each original ROM matched the published SHA-256 manifest. Stock Options032E.2 remains clear. The selector reads the original byte at `$032E`.
+
+| Original ROM | Executed foreground slice | New slice executions |
+|---|---|---|
+| 05269833AI | $0DE46–$0DE5D | 7/7 PASS |
+| 05293190AC | $0DE68–$0DE7F | 7/7 PASS |
+| 05269834AJ | $0DE46–$0DE5D | 7/7 PASS |
+
+AI and AJ match byte for byte over the full indicated caller span, including the skipped PCI side. Each selected execution follows `CcdReceive` then `BusEepromWrite` and reaches the next call site, before executing `HighRpmTimerUpdate`. The fixture starts the slice with IPL0, an idle EEPROM request state and the buffers accumulated by the earlier IRQ4/IRQ2 fixture. The test checks exact subroutine call order, restored IPL and stack, buffer/ready and A/C outcomes, and lack of writes to RING scratch, the EEPROM request block or scoped QSPI registers and queue RAM. Observed 12–67 modeled instructions per slice. The 21 foreground slices are new execution coverage on the existing 18 histories. The previous IRQ4 and IRQ2 calls are reused and excluded from the new count.
+
+Three separate no-completion controls start at the two EEPROM calls before the selector. Even with EEPROM request flags clear, `EepromWriteQueue` can issue background QSPI work there. The instruction model observes an SPCR2 write and the polling path before reaching the selector after 1,660 instructions per ROM. An exploratory 1,000-instruction budget was too short for this control. These controls describe the no-completion software path in the model. Peripheral completion, post-write verification and persistence stay open.
+
+Rerun output matched the saved local log. Runner SHA-256 `37655a2b8fb24cd66d3397f189e6a33b0b131bde4c8870018fd65943be8925f7`, Git blob `30b39351fde5f44e904087b151a12d2e0ca72e3b`; local log SHA-256 `db3ac37df24a0eb91ac67849f323a4d14ad73e02ab5234597ae6b4cb00f164d1`. Actual IRQ admission, asynchronous peripheral completion, continuous Main, Shutdown and HIL remain open. S01/B03/B04 OPEN. No firmware, ASM, FLASH, calibration, XDF, CI or private ROM changes.
