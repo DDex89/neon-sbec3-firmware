@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "baseline": "aa1984f1721dd60c5e3ed302baf710b3c7124658",
+  "runner_commit": "914be9516f0f803e01b3d107260380b77c57c691",
+  "runner_blob": "9638148a78dc6f233696c4d0976a633da1ae23ce",
+  "source_matrix_blob": "98a5a72ce5f0e34d3bcd8299f6b417538e5d2be2",
+  "execution_source": "Owner-provided Windows PowerShell transcript; not independently rerun",
+  "status": "PASS",
+  "dependency_blobs_reported": {
+    "cpu16sim.py": "f5c4cfb51094d65720a95ce361888025dac3b65c",
+    "cpu16frames.py": "eb61ab99665496de6c06d94efd42b32c1cb49e58",
+    "cpu16.py": "9da4a5068bda97cd35f7b0f7556c166edeee2085",
+    "cpu16_isa.json": "63f0b9ba88564ec65ea8768e58d8545180a14047"
+  },
+  "forms": 7,
+  "executed_steps": 1824,
+  "supporting_rts_steps": 864,
+  "per_opcode": {
+    "89": 288,
+    "99": 288,
+    "4B": 288,
+    "5B": 288,
+    "6B": 288,
+    "7A": 96,
+    "A9": 288
+  },
+  "q02_new_forms": 220,
+  "q02_reconciled_existing_forms": 8,
+  "q02_steps": 2876672,
+  "q02_additional_supporting_rts_steps": 864,
+  "q02_total_including_supporting_rts": 2877536,
+  "matrix": {
+    "forms": 842,
+    "dispatch_pass": 842,
+    "targeted_suite_observations": 842,
+    "whole_ccr_compared": 602,
+    "dispatch_only": 0
+  },
+  "scope": "ordinary synthetic JMP/JSR destination, selected full CCR, register preservation and normal call/return SP; no timing",
+  "global_firmware_cases_added": 0,
+  "core_changes": false,
+  "architecture_qualification": "OPEN",
+  "timing_qualification": "OPEN"
+}
