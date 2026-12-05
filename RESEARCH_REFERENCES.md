@@ -334,3 +334,7 @@ See [consolidated CAL status](docs/en/05269854-calibration-discovery-status.md) 
 ## TCC-10 — 05269854 nominal source-table reconciliation (2026-12-06)
 
 [Report](https://github.com/DDex89/neon-sbec3-firmware/blob/a70fba7cead525c2a0aee80309befbd85bfc8178/docs/en/tcc-stock-reconciliation-10.md): four active 05269854 source records parsed and structurally valid, 12 points, 32 bytes; 4/4 headers match 04887050, 2/4 complete records equal, nine differing active bytes (six axis, three value). Separate SOHC ATX content group. Source-derived scope complete; overall PARTIAL, original-image direct reread not recovered and earlier reported 11/12 count unchanged. Exact functional naming and A/B residual diagnostic correspondence OPEN. No new execution or firmware/CI/hardware changes.
+
+## TCC-11 — nominal command-state terminology (2026-12-06)
+
+[Report](https://github.com/DDex89/neon-sbec3-firmware/blob/b69e54c4714a378d2e7bb2f0da8face9160466fe/docs/en/tcc-stock-reconciliation-11.md): nine available equate inventories; eight annotated ROMs across seven families, seven unique annotated blobs. Family C uses a different command container; common vocabulary distinguishes applicability, permission, command, physical response and diagnostics. Documentary comparison complete; 05269854 and three sibling annotation gaps, exact A/B per-table semantics and remaining diagnostic correspondence OPEN. No new ROM reads or CPU execution; previous totals unchanged. No firmware, CI or hardware changes.
