@@ -361,3 +361,9 @@ The original RING/IC3 review reports matching spans 0A764–0A7DD, 13580–135E1
 | SCI 1CE88 / 1CE90 | 1CE3E, 1CE76 / 1CE60, 1CE86 |
 
 The two original patch SHA-256 fingerprints are 3dd0fff6a835e8dbae37fd6bcdeab340984fe7ea6b66dc85adb924853ffe7efd and 23a76eb8658dcfaeb86a903ea87b8049cd2b3e012a4450b930ab36d1b4ca8409. S01/B03 remain **OPEN** for actual IRQ admission/order, natural Main last-writer, remaining aliases/computed stores, continuous Shutdown and physical EEPROM interruption. No new CPU16 execution, HIL, firmware/calibration/ASM/FLASH/XDF/CI changes.
+
+### Patch-specific coverage notes (archived, no new execution)
+
+The C patch also records the selected phase-80 foreground order SRI, O2ActivityCount, FaultPendingAge, NvUpdate; IdleStateFlags/CrankFuel and the conditional ObdFaultProcess save/reload are intervening owners, not proof of a naturally scheduled stale-bit witness. Its IC3 result is limited to the stock C option 40 hex, configured level-3 capture admission, and the selected accepted-input branch. The request test and both clear sites, the rejected-input path, the alternate ReportFault return, and the helper/stack assumptions are detailed in the archived patch; these do not establish a naturally admitted overlapping request. The scoped helper domains and the SCI/IC1 destination tables above must not be treated as global alias or runtime dispatch bounds.
+
+For source traceability the accompanying register patches are 104a72c8f0f5bcf342ff6ae569b3b5a78fe2d4fc (SHA-256 0bb029daea6093b7daf267cc9aed7c13b3bb4f0f80c0fd0e9a215b5710c9e864) and ee365168ea7e713f7d7612529fc430115a24b984 (SHA-256 0f50752fad69ed2e34fbbe881d9bbafd6760ada08f22e93d5e2c53d5390a2c64). Both original register patches target RING-IRQ-16, which already exists on published main with a different, earlier evidence scope. Retain that historical record and link the supplemental HANDOFF record; do not duplicate its ID or replace published evidence with a local SHA.
