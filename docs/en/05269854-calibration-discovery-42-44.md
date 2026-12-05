@@ -1,0 +1,28 @@
+# CAL-DISCOVERY-42/43/44 — integrated research identity ledger and next inventory reconciliation
+
+2026-12-05. User authorized integration after validation. Used an isolated local copy of previously synchronized CAL36 generator dependencies, exact curated seed and original stock ROM. Python 3.13.5. DNS resolution for github.com still returned no address. No claim of complete current checkout. Canonical generator tools/xdf.py remains blob 8861d97dba4038d4cf9c5688d69c52ae0135c4e8.
+
+## CAL42 — integration
+
+Research generator only: optional --init-identity-ledger initializes a new scratch JSON; --identity-ledger reuses an existing ledger. Both require a separate .json below out/research. Existing --xdf and --check behavior without identity flags retained. Seed is pinned published curated XDF SHA-256 335a0922a360dfa05a284bed586a1c500a794646eee898c90eb74ee515f6f0b8. Preserve IDs and storage/formula fingerprints, retain inactive reservations, refuse seed mismatch, duplicate IDs/keys, corrupted profile, changed geometry/formula, existing output and implicit initialization. Scratch generation remains research only, including the separate extra node; ledger membership does not constitute calibration admission.
+
+Initial commits: helper 34f9b59c61b602869c86417cd44e1a83ee88b8c6; integration test 01b7c53b7a915d4302cdb7fc95a7b3eb654d31b1; wrapper 52d3b9aee10b78bb996df8c3043bfbe52ad1243a. Native actual generation init + reuse produced identical bytes; 424 unique IDs, all 37 canonical and 121 curated retained. ElementTree serialization after restoring original item IDs exactly matches legacy XML, including all non-ID text, attributes and children. Legacy mode reproduced exact CAL36 SHA-256 ad4e29470fb3ea59821b4b8630d846c1405b97402608a9c1208caeaba6f6d645. Initial integration tests 13/13 PASS. Prior 24 identity-model, 13 envelope, 19 geometry regression checks rerun PASS (not new unique cases).
+
+## CAL43 — read-only verification and scratch isolation
+
+Ordinary xdfcheck accepted a synthetic unique-but-wrong ID; new optional --check OUTPUT --identity-ledger LEDGER rejects it, verifies exact active identity set, IDs and storage/formula fingerprints against saved ledger. During expanded test development, the temporary raw path retained a hard-link alias to output when invoking the helper directly. Removed that alias immediately on successful publication and retested. Final native integration regression 17/17 PASS, including correct saved ledger, wrong unique ID, legacy IDs and missing active identity rejection; initial 13 checks included, not an extra independent 13. Final actual wrapper generation and verification succeeded, wrong-ID negative CLI exit 1, ledger hash unchanged. Final remote blob hashes match local tested files:
+- tools/research_xdf_identity.py 7eecbe1480421a912086b589f7c0741a6bd0f6b5 (92c72ada89eb28e18093f225d0789d6a5bbcd8c3).
+- tools/test_research_xdf_identity_integration.py cb7a82435e9262fcdf499d687d043faa6f243ff4 (d66cc7341bbb8d9de504e74aa3a90c5cc8b3bbec).
+- tools/research_caltables_05269854.py e5464ae369b91e234f824cb9a15dcd1e3d37a7c3 (d79e284866bb677e02b6824a4cab25df490cd147).
+
+Final generated XDF SHA-256 1c8460f6e8ddeb070abdf2224deb4060020660629925e4e948b9ceb3f38f97d8; ledger SHA-256 9a51f299a283d871d46a6534e9324b2a2234ddd75794ef8c705fd55b739beb5e; ROM SHA-256 aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38 unchanged. Wrapper --check 424 items, zero errors/warnings; native envelope PASS 424 items, 90 categories, 656 references. Strict full geometry still exit 1: 347/347 match, zero missing/geometry errors, one extra. No waiver or filter added.
+
+Limitations: explicit opt-in, local generated ledger must be preserved/backed up for later generations; losing the ledger loses allocation history beyond seed. Atomic per-file publication, not a two-file transaction. Ledger committed first; output failure may reserve IDs without output. Exclusive lock can remain after process death; inspect before removal. Requires filesystem hard-link support; validated on Linux, Windows/TunerPro not tested. Check validates current ledger active set, not historical snapshots, nor tamper-proof rollback of whole ledger. Fingerprints are geometry/formula review guards, not proof of physical correctness. No release authorization.
+
+## CAL44 — next task: separate inventory scope
+
+Independent JS comparison of actual published manifest metadata: CAL21 layout da5ea92d533dfed58c02ee6e79b4d79b6bff6023, CAL24 geometry a168bbb0b6328da56cfb37b2b141df8383c2dfa5, CAL23 scalar metadata 363d54ed236c20c253d69147d2cfa6936b5ef393, curated admission a2c997df0d7c581a51f00f43b0b4e082b4ed3d5a. All 39 condition-list descriptors have valid declared shape; 18 nonempty, 21 empty. All 13,533 pair comparisons (39 x 347) show zero span overlaps and zero corresponding Z-base collisions. Confirms separate class, not permission to weaken strict full geometry gate. Scalar representation 55/194 known rows, 139 unrepresented: 89 earlier source-qualified (71+6+1+11) and 50 physical-pending. This is metadata accounting, no new digital or physical qualification. Retain CAL41 supplementary union 588 spans / 8180 bytes and original CAL29 baseline; no new admission.
+
+## Disposition
+
+Research identity integration and read-only verification implemented, validated on actual local stock input. Continue with strict scope reconciliation and physical units/adaptation investigation; no blanket admission. No generated XDF or ledger published, no ASM, FLASH, published XDF, canonical generator, stock calibration values, CI or hardware modifications. CI not intentionally invoked; all commits skip ci. S01 OPEN.
