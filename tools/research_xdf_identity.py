@@ -104,6 +104,15 @@ def assign(ledger, current, seed):
     return validate(ledger)
 
 
+def distinct_publication_paths(generated, output, ledger_path, seed_path):
+    """Prevent accidental reuse of a source file as a publication destination."""
+    paths = [Path(p) for p in (generated, output, ledger_path, seed_path)]
+    for i, a in enumerate(paths):
+        for b in paths[i + 1:]:
+            if a.resolve() == b.resolve() or (a.exists() and b.exists() and a.samefile(b)):
+                raise ValueError("publication paths must identify distinct files")
+
+
 def publish(generated, output, ledger_path, seed_path, initialize):
     """Commit reservations before exclusive publication of scratch XML.
 
@@ -112,6 +121,7 @@ def publish(generated, output, ledger_path, seed_path, initialize):
     after process death requires inspection, not automatic deletion.
     """
     generated, output, ledger_path, seed_path = map(Path, (generated, output, ledger_path, seed_path))
+    distinct_publication_paths(generated, output, ledger_path, seed_path)
     if output == ledger_path or output.exists():
         raise ValueError("output already exists or conflicts with ledger")
     ledger_path.parent.mkdir(parents=True, exist_ok=True)
