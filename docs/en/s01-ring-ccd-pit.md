@@ -139,3 +139,22 @@ The CCD IRQ2 handler publishes CcdRxFlags bit 0 for the buffer at `$F89A8` and b
 The test starts the original routine at `$3017C` with supplied ready bits and ordinary A/C status messages (`$7E`). Assertions cover final ready bits, each buffer's six bytes and final A/C flag bits. With both buffers ready, the final flags distinguish consumption of `$F89A8` before `$F89A2`. Python 3.14.3 rerun with the existing instruction interpreter matched all lines of the saved output. Local runner SHA-256: `97d42a9d7b3171ccf11145530a850d211966ce23363dc29dd5b32ba05d4b9c7d`. Local log SHA-256: `3685e8a11c960258c883bcf62300f9ae20b6557149ecdf51383398d8c0b13472`.
 
 Actual IRQ admission and interleaving, the continuous Main path, other receive message branches, transitive ownership, continuous Shutdown and HIL remain open. S01/B03/B04 OPEN. No firmware, ASM, FLASH, calibration, XDF, CI or private ROM changes.
+
+## Selected IRQ2-to-foreground CCD receive composition — 2026-12-05
+
+Evidence ID `SBEC3-stock/S01-CCD-RECEIVE-IRQ2`. Reuses the preceding foreground receive result and the archived CCD interrupt write-domain checks. The new step is publication of the ready bit by original CCD handler instructions, followed by foreground consumption on the same modeled CPU state. The prior 12 direct receive calls are excluded from the new count.
+
+[Runner](../../tools/stock_s01_ccd_receive_irq2_audit.py). The original ROM images of `05269833AI`, `05293190AC` and `05269834AJ` match the stock SHA-256 manifest. The runner invokes `Irq2Dispatch` at `$08A02` on AI/AJ or `$08A2C` on F and enters `CcdReceive` at `$3017C`. It supplies the receive buffer bytes, completion indication and byte count as peripheral preconditions. It checks the stock CCD option and A/C receive descriptor directly from each original ROM. The nominal A/C message uses the original receive descriptor; the invalid-checksum cases check normal rejection.
+
+| Selected history per original ROM | Result across AI, F and AJ |
+|---|---|
+| Staged bytes without receive completion | 3/3 PASS |
+| One accepted primary frame | 3/3 PASS |
+| One rejected primary frame | 3/3 PASS |
+| Both accepted, two permutations of A/C status | 6/6 PASS |
+| Rejected secondary preserves the registered primary | 3/3 PASS |
+| Total | 18 histories, 27 dispatcher and 18 foreground calls, 18/18 PASS |
+
+Each history uses one CPU instance. Assertions check ready-bit publication by the handler, reset of the receive byte count, buffer preservation or clearing, restoration of the stack, the final A/C bits and exclusion of RING workspace and FLASH writes. With both buffers ready, final A/C bits match the order `$F89A8` then `$F89A2`. A rejected secondary leaves the accepted primary ready for the foreground call. Python 3.14.3 rerun matched the saved log. Maximum 165 modeled instructions per complete history, with no conversion to hardware time.
+
+Actual IRQ2 admission and arbitration, IRQ4 byte accumulation, natural scheduling of Main, concurrent arrival and Shutdown/HIL remain open. S01/B03/B04 OPEN. No firmware, ASM, FLASH, calibration, XDF, CI or private ROM changes.
