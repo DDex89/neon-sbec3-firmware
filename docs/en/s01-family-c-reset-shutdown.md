@@ -384,3 +384,22 @@ The archive's RING-IRQ-16 and IC1-SCI patches also specify the following source 
 The original seven FLASH images and the seven original/portable Codex script pairs were supplied separately in `SBEC3-S01-RING-IRQ-evidence.zip` (SHA-256 `3377e7a52cd9e51bcbefa98cac34df98d3c1317bccebc0cd1574cef6ce2b4f54`). All 63 payload hashes in its manifest matched; all seven original ROM hashes matched the two previously reviewed GitHub ROM manifests. The original and portable script variants differ only in file paths. The handoff is byte-identical to the previously transferred handoff.
 
 All seven portable scripts were executed again in a separate Linux environment under Python 3.13.5, twice, with exit code 0 and empty stderr. Their 146 substantive stdout lines matched the archived rerun logs exactly after excluding the five-line log header. The ROM check reproduced six byte-identical in-memory source builds and all its supplied comparison assertions. This supersedes the earlier lack-of-original-ROM/replay limitation for these archived static checks only; historical transfer notes are retained. Evidence level: independently executed reproduction of the supplied static methodology, not independent implementation of the analysis tools, native CPU16 execution, real interrupt admission, full lifecycle validation or HIL. No additional unique case count is claimed. EEPROM images were not supplied. No firmware, ASM, FLASH, calibration, XDF, CI or hardware changes. S01/B03/B04 remain OPEN. Private ROMs and evidence archive are not published.
+
+## Selected dynamic baseline reproduction — 2026-12-05
+
+Scope: independent execution of existing stock Family C fixtures and a selected nominal, read-only RING lookup across all seven owner-supplied original ROMs. This supplements the archived static reproduction above; it is not a reproduction of the conditional IRQ competition claims.
+
+Inputs: private `SBEC3-S01-RING-IRQ-evidence.zip` SHA-256 `3377e7a52cd9e51bcbefa98cac34df98d3c1317bccebc0cd1574cef6ce2b4f54`; ZIP integrity passed and seven FLASH hashes match the pinned manifests. Python 3.13.5, isolated software model. From the supplied older RAR snapshot, normalized LF Git blob IDs of cpu16sim.py, cpu16frames.py, stock_family_c_s01_audit.py, and stock_family_c_rekey_audit.py match the versions fetched at the reviewed stock head 4548bf14727d681d7fd0c95b4ccf11338314a2c4: 6d3b53e241085d4f686af59a06cb5a3c05315d37, 2fb85ac8b83fe8a4d273b88a4c53fc2bfc3c8ae7, 04cdabcd8b1c40b7765ace4279574729c20e5235, 12583d900a9b233c1f3411f0bce9babeacd88395.
+
+| Existing selected fixture | 05007038 | 05293148AA | Result |
+|---|---:|---:|---|
+| Reset marker | 32 | 32 | PASS |
+| Modeled QSPI restore | 89 | 89 | PASS |
+| Shutdown admission | 2048 | 2048 | PASS |
+| Early rekey through first Main | 1 | 1 | PASS |
+
+Both existing test scripts exited 0. Total 4340 selected fixture executions, not new unique cases. Existing raw-frame self-test also passed (190 call/RTS cases, 384 accepted IRQ/RTI cases, nested and masked controls). This is CPU-frame unit evidence only, not automatic interrupt recognition.
+
+An additional in-memory nominal RING lookup check used all seven original images, 12 supplied valid sequential-ring cases per image, with both the historical CPU interpreter and RawFrameCPU. 84 inputs / 168 routine executions; all passed. Both modes agreed on returned register values; expected latest value, successful return, restored stack, unchanged input data/FLASH, and RAM-only writes were checked. The two frame modes share an instruction interpreter, not independently implemented CPU cores. No new global unique-case count is asserted; no abnormal state, actual interrupt admission, or EEPROM programming was exercised by this extra lookup check.
+
+**Dynamic baseline: partial PASS. Targeted IRQ/PIT/SCI/IC1/CCD composition and actual interrupt admission remain OPEN.** The archived interpreter explicitly lacks peripheral timing, autonomous interrupt recognition and arbitration. RawFrameCPU provides already-accepted IRQ frame semantics only. QSPI restore and early rekey use supplied synthetic peripheral responses, not physical timing or matched EEPROM. No new evidence of conditional competing IRQ behavior, continuous natural Main, prolonged shutdown, or HIL. S01/B03/B04 remain OPEN. No firmware, calibration, XDF, CI, hardware or private binary publication.
