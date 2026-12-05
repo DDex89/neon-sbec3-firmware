@@ -182,3 +182,17 @@ The reset routine sets SK = ZK = $F, SP = $8FFE and IZ = $8000, and EK = 0. So:
   banks 1-3 reads calibration with plain `LDAA $19DC` style instructions.
 - XK and YK are set often (`TBXK` 92 times, `TBYK` 117 times), so indexed table access across banks
   needs register tracking in the next stages.
+
+## Synthetic CPU16 ALU regression — 2026-12-05
+
+[Reproducible runner](https://github.com/DDex89/neon-sbec3-firmware/blob/ff17b5404f5bedca19168c3765c961e7a39a6338/tools/cpu16_alu_regression.py), exact executed Git blob bc778d3222e36b8ef35215fb91e67a2cd4c3748b; SHA-256 ea452305ea9869adc5ed5a5bdcddf1f331bd7fc8822ccfe80cb80b34c8df7c83. Run `python tools/cpu16_alu_regression.py`. Actual run with Python 3.13.5 on the owner-supplied archived simulator: normalized LF Git blobs for cpu16sim.py, cpu16frames.py, cpu16.py and cpu16_isa.json matched current reviewed stock commit 547620bbd456a597c86615cfbcd0f38b2c0824f3 (6d3b53e241085d4f686af59a06cb5a3c05315d37, 2fb85ac8b83fe8a4d273b88a4c53fc2bfc3c8ae7, 9da4a5068bda97cd35f7b0f7556c166edeee2085, 7cc7427ae08bd042e4ec007aab8f3458257d5742).
+
+| Synthetic immediate instruction group | Executions | Result |
+|---|---:|---|
+| ADDA, exhaustive 8-bit pairs | 262144 | PASS |
+| SUBA, exhaustive 8-bit pairs | 262144 | PASS |
+| ADCA, SBCA, CMPA, ANDA, ORAA, EORA, BITA | 3388 | PASS |
+| ADDD, ADCD, SUBD, SBCD, CPD, ANDD, ORD, EORD | 3872 | PASS |
+| Total | 531548 | PASS |
+
+Both initial carry states and both frame modes were exercised, with an integer-arithmetic oracle for register result and N/Z/V/C. ADD/SUB byte operands exhaustive; other operations use eleven representative boundary values per operand, not exhaustive. Comparison and bit-test preserve the tested accumulator. No mismatches or skipped selected mnemonics; exit 0. The frame modes share the same instruction interpreter; this is not a second CPU implementation. H and auxiliary CCR bits, other addressing modes and instruction families, peripheral timing, automatic IRQ recognition, and full ECU lifecycle are outside this test. No stock ROM, firmware or hardware execution, no global firmware-case count added, no emulator implementation change. S01/B03/B04 remain open; no CI run requested.
