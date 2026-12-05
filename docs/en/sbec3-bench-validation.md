@@ -217,3 +217,17 @@ Record when OC4 is accepted relative to the two delay-byte clears if
 the matched ROM can be traced. The simulator exercised all four
 instruction cuts with a supplied flag.
 [Closed-loop reset evidence](reset-128k-context.md#closed-loop-oxygen-reset-and-oc4)
+
+### S02 C–G clock-documentation coverage (2026-12-05)
+
+A targeted documentation check covered seven stock image identities in families C–G. Five catalogue pages were readable; the remaining two identities were reviewed through their published comparison documents. Neither those seven documents nor the general image and revision overviews supplied explicit revision-specific absolute clock confirmation in the searched frequency terminology. This is a limited documentary coverage result, not proof that the clock differs or that evidence is absent elsewhere. A/B nominal calculations remain conditional; C–G applicability and physical clock verification remain open. No new ECU execution or test count.
+
+| Family | Image | Reviewed document |
+|---|---|---|
+| C | 05007038 | [catalogue](../catalogue/05007038.md) |
+| C | 05293148AA | [comparison](../diffs/05293148AA_05007038.md) |
+| D | 05269833AH | [catalogue](../catalogue/05269833AH.md) |
+| E | 05269833AI | [catalogue](../catalogue/05269833AI.md) |
+| E | 05269834AJ | [comparison](../diffs/05269833AI_05269834AJ.md) |
+| F | 05293190AC | [catalogue](../catalogue/05293190AC.md) |
+| G | 05032017AA | [catalogue](../catalogue/05032017AA.md) |
