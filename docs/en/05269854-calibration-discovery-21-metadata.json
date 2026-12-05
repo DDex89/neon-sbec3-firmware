@@ -1,0 +1,1464 @@
+{
+  "id": "SBEC3-stock/05269854/CAL-DISCOVERY-21",
+  "sourcePin": "14cc9f9cd6baa9cbbf2e10d98268986775dafe54",
+  "romBlob": "e61e8c99813e95d2cfb4c8327c58bb2922fd01d0",
+  "method": "Research metadata only; not canonical annotations or automatic XDF admission. Re-read all selected bytes from pinned ROM. Existing option addresses preserved without replacement; descriptions and exact physical units remain separately reviewed.",
+  "stats": {
+    "addressCount": 133,
+    "existing": 10,
+    "newNumericReview": 123,
+    "finalUnitPending": 61,
+    "checkedBytes": 167
+  },
+  "idleStableRpmBand": {
+    "address": "216C",
+    "raw": 2,
+    "unit": "rpm32",
+    "nominalRpm": 64,
+    "sourceModel": {
+      "cases": 262144,
+      "firstPass": 3064,
+      "secondPass": 5602,
+      "different": 2538,
+      "scope": "Independent paired numerical inputs, low bytes 00/FF, not actual signal equivalence or CPU execution."
+    }
+  },
+  "rows": [
+    {
+      "address": "1195",
+      "name": "IdleFlareCoolantMin",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        255
+      ],
+      "source": "CAL-SCALARS-16"
+    },
+    {
+      "address": "1196",
+      "name": "IdleFlareRpmOn",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        36
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "positive high-byte EngineRpm minus idle target high byte 0652, saturated/branch-gated"
+    },
+    {
+      "address": "1197",
+      "name": "IdleFlareRpmOff",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        21
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "positive high-byte EngineRpm minus idle target high byte 0652, saturated/branch-gated"
+    },
+    {
+      "address": "1198",
+      "name": "IdleFlareAcRpmOn",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        36
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "positive high-byte EngineRpm minus idle target high byte 0652, saturated/branch-gated"
+    },
+    {
+      "address": "1199",
+      "name": "IdleFlareAcRpmOff",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        19
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "positive high-byte EngineRpm minus idle target high byte 0652, saturated/branch-gated"
+    },
+    {
+      "address": "1284",
+      "name": "O2DownEnableCoolant",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        166
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "ECT retained across delay branches; bank0 11347–11383"
+    },
+    {
+      "address": "1285",
+      "name": "O2SlowEnableCoolant",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        205
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "ECT retained across delay branches; bank0 11347–11383"
+    },
+    {
+      "address": "1389",
+      "name": "PurgeCoolantMin",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        144
+      ],
+      "source": "CAL-SCALARS-16"
+    },
+    {
+      "address": "1463",
+      "name": "FuelEventCoolantMin",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        194
+      ],
+      "source": "CAL-SCALARS-16"
+    },
+    {
+      "address": "1464",
+      "name": "FuelEventRpmAboveIdle",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        31
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "positive high-byte EngineRpm minus idle target high byte 0652, saturated/branch-gated"
+    },
+    {
+      "address": "1470",
+      "name": "EventCellRpmLow",
+      "size": 2,
+      "unit": "rpmw",
+      "rawBytes": [
+        29,
+        0
+      ],
+      "source": "CAL-DISCOVERY-19"
+    },
+    {
+      "address": "1472",
+      "name": "EventCellRpmHigh",
+      "size": 2,
+      "unit": "rpmw",
+      "rawBytes": [
+        63,
+        0
+      ],
+      "source": "CAL-DISCOVERY-19"
+    },
+    {
+      "address": "1482",
+      "name": "EventCellRpmHyst",
+      "size": 2,
+      "unit": "rpmw",
+      "rawBytes": [
+        0,
+        160
+      ],
+      "source": "CAL-DISCOVERY-19"
+    },
+    {
+      "address": "1484",
+      "name": "HotEngineCoolantMin",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        255
+      ],
+      "source": "CAL-SCALARS-16"
+    },
+    {
+      "address": "1485",
+      "name": "HotEngineRpmMin",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        255
+      ],
+      "source": "CAL-SCALARS-16"
+    },
+    {
+      "address": "2068",
+      "name": "IacRollCoolantMin",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        166
+      ],
+      "source": "CAL-SCALARS-16"
+    },
+    {
+      "address": "2160",
+      "name": "IacDecelRefOffset",
+      "size": 2,
+      "unit": "rpmw",
+      "rawBytes": [
+        1,
+        0
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "RPM-word reference, target offsets and margins; 0652 target / 0654 captured segment ref, compare to EngineRpm or 0200"
+    },
+    {
+      "address": "2162",
+      "name": "IacDecelTargetMax",
+      "size": 2,
+      "unit": "rpmw",
+      "rawBytes": [
+        29,
+        192
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "RPM-word reference, target offsets and margins; 0652 target / 0654 captured segment ref, compare to EngineRpm or 0200"
+    },
+    {
+      "address": "2164",
+      "name": "IacRollTargetAdder",
+      "size": 2,
+      "unit": "rpmw",
+      "rawBytes": [
+        3,
+        32
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "RPM-word reference, target offsets and margins; 0652 target / 0654 captured segment ref, compare to EngineRpm or 0200"
+    },
+    {
+      "address": "2168",
+      "name": "IacRollTargetAdder2",
+      "size": 2,
+      "unit": "rpmw",
+      "rawBytes": [
+        3,
+        32
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "RPM-word reference, target offsets and margins; 0652 target / 0654 captured segment ref, compare to EngineRpm or 0200"
+    },
+    {
+      "address": "2170",
+      "name": "IdleTargetFault",
+      "size": 1,
+      "unit": "rpm8",
+      "rawBytes": [
+        105
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "corrected: byte * 64 -> 01FE -> 0652 word; word / 8 rpm; raw105 -> 840, not 3360"
+    },
+    {
+      "address": "2172",
+      "name": "IdleUnderTargetMargin",
+      "size": 2,
+      "unit": "rpmw",
+      "rawBytes": [
+        0,
+        0
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "RPM-word reference, target offsets and margins; 0652 target / 0654 captured segment ref, compare to EngineRpm or 0200"
+    },
+    {
+      "address": "2301",
+      "name": "SpeedCtlRpmJump",
+      "size": 2,
+      "unit": "rpmw",
+      "rawBytes": [
+        253,
+        0
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "RPM jump: EngineRpm minus 0112 Blend16 filtered EngineRpm word"
+    },
+    {
+      "address": "2303",
+      "name": "SpeedCtlRpmJumpMinRpm",
+      "size": 2,
+      "unit": "rpmw",
+      "rawBytes": [
+        38,
+        0
+      ],
+      "source": "CAL-SCALARS-16"
+    },
+    {
+      "address": "2450",
+      "name": "MonSteadyRpmHighMin",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        33
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "EngineRpm high byte retained across compare branches"
+    },
+    {
+      "address": "2451",
+      "name": "MonSteadyRpmLowMax",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        30
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "EngineRpm high byte retained across compare branches"
+    },
+    {
+      "address": "2452",
+      "name": "MonSteadyRpmHighMax",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        125
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "EngineRpm high byte retained across compare branches"
+    },
+    {
+      "address": "2491",
+      "name": "ExpectedMapRpmMin",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        47
+      ],
+      "source": "CAL-SCALARS-16"
+    },
+    {
+      "address": "2531",
+      "name": "O2MonCoolantMin",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        177
+      ],
+      "source": "CAL-SCALARS-16"
+    },
+    {
+      "address": "2534",
+      "name": "O2MonRpmBand",
+      "size": 2,
+      "unit": "rpmw",
+      "rawBytes": [
+        5,
+        0
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "RPM word differences; 065A segment-target difference, signed saturation where coded"
+    },
+    {
+      "address": "2653",
+      "name": "MisfireIdleMargin",
+      "size": 2,
+      "unit": "rpmw",
+      "rawBytes": [
+        0,
+        8
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "RPM-word reference, target offsets and margins; 0652 target / 0654 captured segment ref, compare to EngineRpm or 0200"
+    },
+    {
+      "address": "0324",
+      "name": "Options0324",
+      "size": 1,
+      "unit": "raw",
+      "rawBytes": [
+        100
+      ],
+      "source": "preserve-existing"
+    },
+    {
+      "address": "0325",
+      "name": "Options0325",
+      "size": 1,
+      "unit": "raw",
+      "rawBytes": [
+        3
+      ],
+      "source": "preserve-existing"
+    },
+    {
+      "address": "031E",
+      "name": "Options031E",
+      "size": 1,
+      "unit": "raw",
+      "rawBytes": [
+        162
+      ],
+      "source": "preserve-existing"
+    },
+    {
+      "address": "0323",
+      "name": "Options0323",
+      "size": 1,
+      "unit": "raw",
+      "rawBytes": [
+        13
+      ],
+      "source": "preserve-existing"
+    },
+    {
+      "address": "0326",
+      "name": "Options0326",
+      "size": 1,
+      "unit": "raw",
+      "rawBytes": [
+        49
+      ],
+      "source": "preserve-existing"
+    },
+    {
+      "address": "032B",
+      "name": "Options032B",
+      "size": 1,
+      "unit": "raw",
+      "rawBytes": [
+        255
+      ],
+      "source": "preserve-existing"
+    },
+    {
+      "address": "0356",
+      "name": "MtvRpmLow",
+      "size": 2,
+      "unit": "rpmw",
+      "rawBytes": [
+        255,
+        0
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "MTV thresholds E=EngineRpm word, subsequent deltas to MtvRateLookup"
+    },
+    {
+      "address": "0358",
+      "name": "MtvRpmHigh",
+      "size": 2,
+      "unit": "rpmw",
+      "rawBytes": [
+        255,
+        0
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "MTV thresholds E=EngineRpm word, subsequent deltas to MtvRateLookup"
+    },
+    {
+      "address": "0365",
+      "name": "MtvCoolantMin",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        110
+      ],
+      "source": "CAL-SCALARS-16"
+    },
+    {
+      "address": "03D0",
+      "name": "IacHotCoolantMin",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        241
+      ],
+      "source": "CAL-SCALARS-16"
+    },
+    {
+      "address": "03D3",
+      "name": "FanIdleRpmMax",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        109
+      ],
+      "source": "CAL-SCALARS-16"
+    },
+    {
+      "address": "0402",
+      "name": "IacLowRpm",
+      "size": 2,
+      "unit": "rpmw",
+      "rawBytes": [
+        15,
+        160
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "segment RPM word 0200; 0404 also directly compared with EngineRpm"
+    },
+    {
+      "address": "0404",
+      "name": "AcRelayRpmLow",
+      "size": 2,
+      "unit": "rpmw",
+      "rawBytes": [
+        204,
+        232
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "segment RPM word 0200; 0404 also directly compared with EngineRpm"
+    },
+    {
+      "address": "0411",
+      "name": "AcLaunchCutRpmMax",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        94
+      ],
+      "source": "CAL-SCALARS-16"
+    },
+    {
+      "address": "0541",
+      "name": "HotRestartCoolantMin",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        88
+      ],
+      "source": "CAL-SCALARS-16"
+    },
+    {
+      "address": "0597",
+      "name": "FuelEventCoolantMax",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        132
+      ],
+      "source": "CAL-SCALARS-16"
+    },
+    {
+      "address": "0645",
+      "name": "CrankFuelCoolantMax",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        160
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "ECT limit and adjusted ECT cap, bank0 9528–9542"
+    },
+    {
+      "address": "0656",
+      "name": "PartThrottleFuelK",
+      "size": 1,
+      "unit": "raw",
+      "rawBytes": [
+        65
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "fuel K coefficient byte in CalcFuelPulse, not pressure; raw stock 65, no physical conversion"
+    },
+    {
+      "address": "0654",
+      "name": "WotFuelK",
+      "size": 1,
+      "unit": "raw",
+      "rawBytes": [
+        65
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "fuel K coefficient byte in CalcFuelPulse, not pressure; raw stock 65, no physical conversion"
+    },
+    {
+      "address": "0E58",
+      "name": "DecelRampRpmMin",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        119
+      ],
+      "source": "CAL-SCALARS-16"
+    },
+    {
+      "address": "0F44",
+      "name": "WotEnrichCoolantMin",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        255
+      ],
+      "source": "CAL-SCALARS-16"
+    },
+    {
+      "address": "0F45",
+      "name": "WotEnrichRpmMin",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        255
+      ],
+      "source": "CAL-SCALARS-16"
+    },
+    {
+      "address": "065A",
+      "name": "IdleFuelRpmMax",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        255
+      ],
+      "source": "CAL-SCALARS-16"
+    },
+    {
+      "address": "06EE",
+      "name": "TipInRpmMax",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        85
+      ],
+      "source": "CAL-SCALARS-16"
+    },
+    {
+      "address": "0F6D",
+      "name": "DecelLeanRpmMin",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        25
+      ],
+      "source": "CAL-SCALARS-16"
+    },
+    {
+      "address": "0F71",
+      "name": "DecelLeanRpmMargin",
+      "size": 2,
+      "unit": "rpmw",
+      "rawBytes": [
+        9,
+        96
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "RPM-word reference, target offsets and margins; 0652 target / 0654 captured segment ref, compare to EngineRpm or 0200"
+    },
+    {
+      "address": "0F5B",
+      "name": "KnockFuelCoolantMin",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        255
+      ],
+      "source": "CAL-SCALARS-16"
+    },
+    {
+      "address": "11E7",
+      "name": "O2ColdStartCoolant",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        88
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "start ECT RAM 0313, copied from 0333 at bank0 16617–16618"
+    },
+    {
+      "address": "12D8",
+      "name": "O2CellRpmLow",
+      "size": 2,
+      "unit": "rpmw",
+      "rawBytes": [
+        43,
+        192
+      ],
+      "source": "CAL-DISCOVERY-19"
+    },
+    {
+      "address": "12DA",
+      "name": "O2CellRpmHigh",
+      "size": 2,
+      "unit": "rpmw",
+      "rawBytes": [
+        56,
+        64
+      ],
+      "source": "CAL-DISCOVERY-19"
+    },
+    {
+      "address": "12DC",
+      "name": "O2CellRpmHyst",
+      "size": 2,
+      "unit": "rpmw",
+      "rawBytes": [
+        2,
+        0
+      ],
+      "source": "CAL-DISCOVERY-19"
+    },
+    {
+      "address": "11AA",
+      "name": "O2WarmDelayCoolant",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        205
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "ECT retained across delay branches; bank0 11347–11383"
+    },
+    {
+      "address": "11AD",
+      "name": "O2DelayCoolantMax",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        205
+      ],
+      "source": "CAL-SCALARS-16"
+    },
+    {
+      "address": "11B4",
+      "name": "O2MemRpmSplit",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        64
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "O2 cell/learn thresholds or hysteresis, high byte RPM and target"
+    },
+    {
+      "address": "11B5",
+      "name": "O2MemRpmHyst",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        3
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "O2 cell/learn thresholds or hysteresis, high byte RPM and target"
+    },
+    {
+      "address": "11B6",
+      "name": "O2IdleRpmMargin",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        3
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "O2 cell/learn thresholds or hysteresis, high byte RPM and target"
+    },
+    {
+      "address": "11D0",
+      "name": "O2LearnRpmMax",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        106
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "O2 cell/learn thresholds or hysteresis, high byte RPM and target"
+    },
+    {
+      "address": "11D1",
+      "name": "O2LearnRpmHyst",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        3
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "O2 cell/learn thresholds or hysteresis, high byte RPM and target"
+    },
+    {
+      "address": "10F8",
+      "name": "RevLimit",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        189
+      ],
+      "source": "preserve-existing"
+    },
+    {
+      "address": "10F9",
+      "name": "RevLimitActive",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        210
+      ],
+      "source": "preserve-existing"
+    },
+    {
+      "address": "10FA",
+      "name": "RevLimitAlt",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        172
+      ],
+      "source": "preserve-existing"
+    },
+    {
+      "address": "10FB",
+      "name": "RevLimitActiveAlt",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        188
+      ],
+      "source": "preserve-existing"
+    },
+    {
+      "address": "1A07",
+      "name": "AfterStartSparkRpmBand",
+      "size": 2,
+      "unit": "rpmw",
+      "rawBytes": [
+        1,
+        144
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "RPM word differences; 065A segment-target difference, signed saturation where coded"
+    },
+    {
+      "address": "19AC",
+      "name": "TipInAirTempMin",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        160
+      ],
+      "source": "CAL-SCALARS-16"
+    },
+    {
+      "address": "19AD",
+      "name": "TipInCoolantMin",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        210
+      ],
+      "source": "CAL-SCALARS-16"
+    },
+    {
+      "address": "19AF",
+      "name": "TipInRpmBelowTarget",
+      "size": 2,
+      "unit": "rpmw",
+      "rawBytes": [
+        4,
+        176
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "RPM-word reference, target offsets and margins; 0652 target / 0654 captured segment ref, compare to EngineRpm or 0200"
+    },
+    {
+      "address": "19B1",
+      "name": "TipInRpmAboveTarget",
+      "size": 2,
+      "unit": "rpmw",
+      "rawBytes": [
+        93,
+        192
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "RPM-word reference, target offsets and margins; 0652 target / 0654 captured segment ref, compare to EngineRpm or 0200"
+    },
+    {
+      "address": "19C9",
+      "name": "TipInAirTempMinKnock",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        160
+      ],
+      "source": "CAL-SCALARS-16"
+    },
+    {
+      "address": "19CA",
+      "name": "TipInCoolantMinKnock",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        210
+      ],
+      "source": "CAL-SCALARS-16"
+    },
+    {
+      "address": "19CC",
+      "name": "TipInRpmBelowTargetKnock",
+      "size": 2,
+      "unit": "rpmw",
+      "rawBytes": [
+        4,
+        176
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "RPM-word reference, target offsets and margins; 0652 target / 0654 captured segment ref, compare to EngineRpm or 0200"
+    },
+    {
+      "address": "19CE",
+      "name": "TipInRpmAboveTargetKnock",
+      "size": 2,
+      "unit": "rpmw",
+      "rawBytes": [
+        93,
+        192
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "RPM-word reference, target offsets and margins; 0652 target / 0654 captured segment ref, compare to EngineRpm or 0200"
+    },
+    {
+      "address": "1BC1",
+      "name": "SurgeCoolantMin",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        194
+      ],
+      "source": "CAL-SCALARS-16"
+    },
+    {
+      "address": "1C61",
+      "name": "KnockLearnCoolantMin",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        166
+      ],
+      "source": "CAL-SCALARS-16"
+    },
+    {
+      "address": "1C71",
+      "name": "KnockLearnRpmBand",
+      "size": 2,
+      "unit": "rpmw",
+      "rawBytes": [
+        3,
+        32
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "knock learning bounds around ROM RPM word grid, compared with EngineRpm"
+    },
+    {
+      "address": "1C74",
+      "name": "KnockLearnAirTempMax",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        199
+      ],
+      "source": "CAL-SCALARS-16"
+    },
+    {
+      "address": "1CD8",
+      "name": "KnockCoolantMin",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        166
+      ],
+      "source": "CAL-SCALARS-16"
+    },
+    {
+      "address": "1CAF",
+      "name": "KnockRetardMaxRpmMin",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        32
+      ],
+      "source": "CAL-SCALARS-16"
+    },
+    {
+      "address": "1CB1",
+      "name": "KnockRetardMaxRpm2",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        32
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "EngineRpm high byte comparisons, threshold offsets or zero sentinel"
+    },
+    {
+      "address": "1CD0",
+      "name": "KnockBandRpmStep",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        2
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "EngineRpm high byte comparisons, threshold offsets or zero sentinel"
+    },
+    {
+      "address": "1AD6",
+      "name": "SparkRpmFlagMin",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        125
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "EngineRpm high byte comparisons, threshold offsets or zero sentinel"
+    },
+    {
+      "address": "1ADA",
+      "name": "SparkHookCoolantMin",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        88
+      ],
+      "source": "CAL-SCALARS-16"
+    },
+    {
+      "address": "1DCC",
+      "name": "IdleRampAirMin",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        146
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "IAT RAM 0311; bank0 15494–15555"
+    },
+    {
+      "address": "1DCD",
+      "name": "IdleHotAirOff",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        188
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "IAT RAM 0311; bank0 15494–15555"
+    },
+    {
+      "address": "1DCE",
+      "name": "IdleHotAirOn",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        194
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "IAT RAM 0311; bank0 15494–15555"
+    },
+    {
+      "address": "1DCF",
+      "name": "IdleRampAirMinOff",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        152
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "IAT RAM 0311; bank0 15494–15555"
+    },
+    {
+      "address": "1DD5",
+      "name": "IdleRampCoolantMinOff",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        210
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "ECT RAM 0333; bank0 15572–15586"
+    },
+    {
+      "address": "1DD6",
+      "name": "IdleRampCoolantMin",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        255
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "ECT RAM 0333; bank0 15572–15586"
+    },
+    {
+      "address": "1DD7",
+      "name": "IdleRampCoolantMaxOff",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        224
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "ECT RAM 0333; bank0 15572–15586"
+    },
+    {
+      "address": "1DD8",
+      "name": "IdleRampCoolantMax",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        232
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "ECT RAM 0333; bank0 15572–15586"
+    },
+    {
+      "address": "1DE6",
+      "name": "IacGearRpmEnd",
+      "size": 2,
+      "unit": "rpmw",
+      "rawBytes": [
+        25,
+        0
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "segment RPM word 0200; 0404 also directly compared with EngineRpm"
+    },
+    {
+      "address": "1E11",
+      "name": "IacDroopMargin",
+      "size": 2,
+      "unit": "rpmw",
+      "rawBytes": [
+        3,
+        192
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "RPM-word reference, target offsets and margins; 0652 target / 0654 captured segment ref, compare to EngineRpm or 0200"
+    },
+    {
+      "address": "1E13",
+      "name": "IacDroopMargin2",
+      "size": 2,
+      "unit": "rpmw",
+      "rawBytes": [
+        1,
+        128
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "RPM-word reference, target offsets and margins; 0652 target / 0654 captured segment ref, compare to EngineRpm or 0200"
+    },
+    {
+      "address": "1E16",
+      "name": "IdleErrorCoarseMin",
+      "size": 2,
+      "unit": "rpmw",
+      "rawBytes": [
+        2,
+        128
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "RPM word differences; 065A segment-target difference, signed saturation where coded"
+    },
+    {
+      "address": "1F40",
+      "name": "ShiftIdleRpmMargin",
+      "size": 2,
+      "unit": "rpmw",
+      "rawBytes": [
+        37,
+        128
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "RPM-word reference, target offsets and margins; 0652 target / 0654 captured segment ref, compare to EngineRpm or 0200"
+    },
+    {
+      "address": "1F42",
+      "name": "IacGearCoolantMax",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        105
+      ],
+      "source": "CAL-SCALARS-16"
+    },
+    {
+      "address": "1F43",
+      "name": "ShiftIdleCoolantMin",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        255
+      ],
+      "source": "CAL-SCALARS-16"
+    },
+    {
+      "address": "1FA4",
+      "name": "IacKickRpmMax",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        46
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "segment RPM 0200 high byte, not filtered EngineRpm; prior IDLE-RATE-RESET-03 and target comparison domain"
+    },
+    {
+      "address": "216B",
+      "name": "IdleStableCoolantMin",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        205
+      ],
+      "source": "CAL-SCALARS-16"
+    },
+    {
+      "address": "216C",
+      "name": "IdleStableRpmBand",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        2
+      ],
+      "source": "source-qualified-digital-rpm",
+      "note": "Two distinct branches: high-byte segment RPM difference < threshold vs high byte of full-word absolute filtered RPM difference <= threshold. Nominal 64 rpm threshold count, not identical full-resolution windows."
+    },
+    {
+      "address": "26A8",
+      "name": "MisfireColdStartMax",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        119
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "start ECT RAM 0313, copied from 0333 at bank0 16617–16618"
+    },
+    {
+      "address": "26A9",
+      "name": "MisfireColdStartMin",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        110
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "start ECT RAM 0313, copied from 0333 at bank0 16617–16618"
+    },
+    {
+      "address": "26AA",
+      "name": "MisfireCoolantLimit",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        149
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "ECT RAM 0333 retained in A; bank1 13266–13277"
+    },
+    {
+      "address": "26AB",
+      "name": "MisfireCoolantLimit2",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        149
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "ECT RAM 0333 retained in A; bank1 13266–13277"
+    },
+    {
+      "address": "26D4",
+      "name": "MisfireIdleCoolantMax",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        208
+      ],
+      "source": "CAL-SCALARS-16"
+    },
+    {
+      "address": "26D7",
+      "name": "MisfireIdleRpmMax",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        125
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "segment RPM 0200 high byte, not filtered EngineRpm; prior IDLE-RATE-RESET-03 and target comparison domain"
+    },
+    {
+      "address": "26D8",
+      "name": "MisfireIdleRpmMin",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        38
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "segment RPM 0200 high byte, not filtered EngineRpm; prior IDLE-RATE-RESET-03 and target comparison domain"
+    },
+    {
+      "address": "248E",
+      "name": "VacLeakRpmMin",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        62
+      ],
+      "source": "CAL-SCALARS-16"
+    },
+    {
+      "address": "248F",
+      "name": "VacLeakRecoverRpmMax",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        31
+      ],
+      "source": "CAL-SCALARS-16"
+    },
+    {
+      "address": "3D79",
+      "name": "WotLeanRpmMin",
+      "size": 2,
+      "unit": "rpmw",
+      "rawBytes": [
+        0,
+        255
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "WotLeanMonitor E=EngineRpm; ReportFault saves/restores E in intact stack"
+    },
+    {
+      "address": "3D7C",
+      "name": "WotLeanFallbackRpm",
+      "size": 2,
+      "unit": "rpmw",
+      "rawBytes": [
+        0,
+        255
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "WotLeanMonitor E=EngineRpm; ReportFault saves/restores E in intact stack"
+    },
+    {
+      "address": "3D7E",
+      "name": "WotLeanFallbackRpmOff",
+      "size": 2,
+      "unit": "rpmw",
+      "rawBytes": [
+        0,
+        255
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "WotLeanMonitor E=EngineRpm; ReportFault saves/restores E in intact stack"
+    },
+    {
+      "address": "244A",
+      "name": "MonSteadyCoolantMin",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        205
+      ],
+      "source": "CAL-SCALARS-16"
+    },
+    {
+      "address": "244F",
+      "name": "MonSteadyRpmMin",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        18
+      ],
+      "source": "CAL-SCALARS-16"
+    },
+    {
+      "address": "3D2A",
+      "name": "O2NoActivityStartCoolantMax",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        177
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "start ECT RAM 0313, copied from 0333 at bank0 16617–16618"
+    },
+    {
+      "address": "3DBB",
+      "name": "ChargeMonRpmMin",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        36
+      ],
+      "source": "CAL-SCALARS-16"
+    },
+    {
+      "address": "11E6",
+      "name": "ThermostatCoolant",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        130
+      ],
+      "source": "CAL-SCALARS-16"
+    },
+    {
+      "address": "1DA7",
+      "name": "IacCrankRpm",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        0
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "EngineRpm high byte comparisons, threshold offsets or zero sentinel"
+    },
+    {
+      "address": "0658",
+      "name": "HotStartCoolantMin",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        255
+      ],
+      "source": "CAL-SCALARS-16"
+    },
+    {
+      "address": "0659",
+      "name": "HotStartAirMin",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        255
+      ],
+      "source": "CAL-SCALARS-16"
+    },
+    {
+      "address": "11B8",
+      "name": "SparkRpmFlagHyst",
+      "size": 1,
+      "unit": "rpm32",
+      "rawBytes": [
+        2
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "EngineRpm high byte comparisons, threshold offsets or zero sentinel"
+    },
+    {
+      "address": "3D8B",
+      "name": "CoolantFaultValue",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        174
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "fallback ECT/IAT outputs to 0333/0311 at reset and runtime"
+    },
+    {
+      "address": "3D32",
+      "name": "AirTempFaultValue",
+      "size": 1,
+      "unit": "tempc",
+      "rawBytes": [
+        174
+      ],
+      "source": "CAL-DISCOVERY-20",
+      "note": "fallback ECT/IAT outputs to 0333/0311 at reset and runtime"
+    }
+  ]
+}
