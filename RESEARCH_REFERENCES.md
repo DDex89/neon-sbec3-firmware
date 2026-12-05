@@ -292,3 +292,7 @@ See [consolidated CAL status](docs/en/05269854-calibration-discovery-status.md) 
 ## TCC-04 — Family B stock TCC identification (2026-12-05)
 
 [Report](https://github.com/DDex89/neon-sbec3-firmware/blob/379504f8ca270ea23499992ad7053719a956c252/docs/en/tcc-stock-reconciliation-04.md): previously unnamed Family B routine identified by matching mnemonic and local reference patterns with Family A. 24 operand differences remain to be qualified. Static scope only. [Shared register](https://github.com/DDex89/ECU-Test-Bench/blob/main/RESEARCH_REGISTER.md).
+
+## TCC-05 — cross-family operand and calibration reconciliation (2026-12-05)
+
+[Report](https://github.com/DDex89/neon-sbec3-firmware/blob/8fdfb6c547911eb86147c225133450a6e9c5e076/docs/en/tcc-stock-reconciliation-05.md): four 256 KiB normalized source spans identical; A/B relocation correspondence and calibration comparison, two unqualified diagnostic-condition changes. Static scope only; full functional qualification OPEN. [Shared register](https://github.com/DDex89/ECU-Test-Bench/blob/main/RESEARCH_REGISTER.md).
