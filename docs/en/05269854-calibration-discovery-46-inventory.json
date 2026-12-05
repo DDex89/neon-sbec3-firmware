@@ -1,0 +1,125 @@
+{
+  "id": "SBEC3-stock/05269854/CAL-DISCOVERY-46",
+  "date": "2026-12-05",
+  "scope": "Read-only supplementary inventory accounting. Not editable admission or physical qualification.",
+  "sources": [
+    {
+      "path": "05269854-calibration-discovery-23-metadata.json",
+      "blob": "363d54ed236c20c253d69147d2cfa6936b5ef393"
+    },
+    {
+      "path": "05269854-curated-xdf-admission.json",
+      "blob": "a2c997df0d7c581a51f00f43b0b4e082b4ed3d5a"
+    },
+    {
+      "path": "05269854-calibration-discovery-24-geometry.json",
+      "blob": "a168bbb0b6328da56cfb37b2b141df8383c2dfa5"
+    },
+    {
+      "path": "05269854-calibration-discovery-21-layout.json",
+      "blob": "da5ea92d533dfed58c02ee6e79b4d79b6bff6023"
+    },
+    {
+      "path": "05269854-calibration-discovery-25-direct-index.json",
+      "blob": "6005868e25a4e74e8789d1886b4cb319818e3999"
+    },
+    {
+      "path": "05269854-calibration-discovery-28.md",
+      "blob": "c520ff093ca7e85466e72e9202e9328eafed4284"
+    },
+    {
+      "path": "05269854-calibration-discovery-22-metadata.json",
+      "blob": "3b3410535848281b3656bc8298f5b86d44cb81d7"
+    },
+    {
+      "path": "05269854-calibration-discovery-20-scalars.json",
+      "blob": "c7f0d1469d57a9b72a5f88e09e4698ccb5eb2fdb"
+    }
+  ],
+  "rom": {
+    "blob": "e61e8c99813e95d2cfb4c8327c58bb2922fd01d0",
+    "size": 131072,
+    "localFreshSha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38"
+  },
+  "classes": {
+    "table": {
+      "spans": 347,
+      "bytes": 7189
+    },
+    "scalar": {
+      "spans": 194,
+      "bytes": 228
+    },
+    "condition": {
+      "spans": 39,
+      "bytes": 731
+    },
+    "direct": {
+      "spans": 3,
+      "bytes": 27
+    },
+    "previously-reviewed-flag-storage": {
+      "spans": 5,
+      "bytes": 5
+    }
+  },
+  "scalarStatus": {
+    "represented": {
+      "rows": 55,
+      "bytes": 56,
+      "units": {
+        "tempc": 30,
+        "rpm32": 18,
+        "rpmw": 1,
+        "raw": 6
+      }
+    },
+    "source-qualified-not-represented": {
+      "rows": 89,
+      "bytes": 122,
+      "units": {
+        "rpm32": 22,
+        "tempc": 28,
+        "rpmw": 33,
+        "rpm8": 1,
+        "raw": 2,
+        "sparks": 3
+      }
+    },
+    "physical-pending": {
+      "rows": 50,
+      "bytes": 50,
+      "units": {
+        "raw": 50
+      }
+    }
+  },
+  "checks": {
+    "spans": 588,
+    "bytes": 8180,
+    "pairs": 172578,
+    "overlaps": 0,
+    "badSpans": 0,
+    "scalarRows": 194,
+    "scalarRomMismatches": 0,
+    "numericAdmissionMatches": 49,
+    "numericAdmissionRows": 49,
+    "flagNodes": 27,
+    "flagStorageBytes": 11,
+    "flagRomMismatches": 0,
+    "duplicateFlagKeys": 0,
+    "directRomMismatches": 0,
+    "conditionHeaderMismatches": 0,
+    "priorReviewedFlagBytesAdded": 5,
+    "previousRowsPreserved": 144,
+    "previousPendingPreservedRaw": 50,
+    "earlierQualifiedConsistent": 71
+  },
+  "limits": [
+    "Supplementary count, original CAL29 unchanged.",
+    "JS checks of exact connector manifests and pinned ROM; fresh local ROM digest calculated separately.",
+    "Direct byte check covers two CAL25 records; CAL28 supplement included in span accounting only.",
+    "Native retained XDF strict geometry still FAIL, 347 matched, one extra.",
+    "No new admission, calibration value change, hardware, physical or native CPU16 qualification."
+  ]
+}
