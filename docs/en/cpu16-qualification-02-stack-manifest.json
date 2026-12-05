@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "baseline": "aa1984f1721dd60c5e3ed302baf710b3c7124658",
+  "runner_commit": "039d379254b17f80b34937405417afb4f18e64d6",
+  "runner_blob": "a397b38714d374b019da9c6362e67073b43eae14",
+  "source_matrix_blob": "aa5c53db87c3cede6315f3b7afe7a7f030a23c77",
+  "execution_source": "Owner-provided Windows PowerShell transcript; not independently rerun",
+  "status": "PASS",
+  "dependency_blobs_reported": {
+    "cpu16sim.py": "f5c4cfb51094d65720a95ce361888025dac3b65c",
+    "cpu16frames.py": "eb61ab99665496de6c06d94efd42b32c1cb49e58",
+    "cpu16.py": "9da4a5068bda97cd35f7b0f7556c166edeee2085",
+    "cpu16_isa.json": "63f0b9ba88564ec65ea8768e58d8545180a14047"
+  },
+  "forms": 6,
+  "executed_steps": 40960,
+  "per_opcode": {
+    "34": 4096,
+    "35": 4096,
+    "3708": 8192,
+    "3709": 8192,
+    "3718": 8192,
+    "3719": 8192
+  },
+  "q02_new_forms": 213,
+  "q02_steps": 2874848,
+  "matrix": {
+    "forms": 842,
+    "dispatch_pass": 842,
+    "targeted_suite_observations": 835,
+    "whole_ccr_compared": 595,
+    "dispatch_only": 7
+  },
+  "scope": "bounded ordinary stack data transfers, selected full CCR, SP, register preservation; no prefetch or timing",
+  "global_firmware_cases_added": 0,
+  "core_changes": false
+}
