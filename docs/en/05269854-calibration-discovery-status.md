@@ -1,4 +1,4 @@
-# 05269854 calibration discovery — consolidated status through CAL70
+# 05269854 calibration discovery — consolidated status through CAL71
 
 Updated 2026-12-05. Scope: SBEC3 stock 05269854, read-only calibration discovery and isolated research XDF generator. This is the consolidated navigation/status report, not a replacement for the underlying evidence or a new release approval. Earlier native counts are taken from the linked published protocols; they were not rerun as part of CAL48–60. S01 OPEN.
 
@@ -86,6 +86,8 @@ CAL68 independent comparator: canonical CAL67 reference digest independently rep
 CAL69 read-only XDF inventory review: 10/10 manifest consistency assertions pass; 347 unique table headers and embedded Z identifiers, 45 curated, 39 unique condition-list headers disjoint from table headers. Explicit class-specific publication admission and independently verified actual XML remain necessary; strict geometry FAIL unchanged. Lookup2D paused at provenance gate. [CAL69](05269854-calibration-discovery-69.md).
 
 CAL70 published-file readback: canonical and curated XDF contain 37 and 121 items; zero duplicate IDs, zero unknown table Z addresses, all 37 canonical IDs/types/titles/primary addresses preserved, 33 inner bodies identical and four differ. Curated 45/45 table-address membership matches manifest. Historical full scratch XDF not recovered; its separate extra node remains unqualified. Limited lexical checks, no native validation. Strict full geometry FAIL retained. [CAL70](05269854-calibration-discovery-70.md).
+
+CAL71 checkout portability: 9/9 Linux synthetic filesystem assertions and 4/4 isolated Git checkout assertions PASS. Added scoped .gitattributes -text for the SHA-pinned curated seed; seed Git blob unchanged. Native Windows/TunerPro and actual generation remain untested. Strict full geometry FAIL and Lookup2D provenance gate unchanged. [CAL71](05269854-calibration-discovery-71.md).
 
 ## Open work, ordered
 
