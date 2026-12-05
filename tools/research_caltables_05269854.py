@@ -399,10 +399,20 @@ def install_research_layout():
 
 
 if __name__ == "__main__":
-    if len(sys.argv) == 4 and sys.argv[2] in ("--xdf", "--check"):
+    if len(sys.argv) >= 4 and sys.argv[2] in ("--xdf", "--check"):
         mode = sys.argv[2]
         rom, output = sys.argv[1], os.path.realpath(sys.argv[3])
         root = os.path.realpath(os.path.join(ROOT, "out", "research"))
+        identity = None
+        if len(sys.argv) != 4:
+            if (len(sys.argv) != 6 or mode != "--xdf"
+                    or sys.argv[4] not in ("--identity-ledger", "--init-identity-ledger")):
+                raise ValueError("identity flags require --xdf OUTPUT FLAG LEDGER")
+            ledger = os.path.realpath(sys.argv[5])
+            if (os.path.commonpath([root, ledger]) != root or ledger == root
+                    or ledger == output or not ledger.endswith(".json")):
+                raise ValueError("identity ledger must be a separate JSON under out/research")
+            identity = ledger, sys.argv[4] == "--init-identity-ledger"
         if os.path.basename(rom) != "05269854.bin":
             raise ValueError("name ROM 05269854.bin for correct annotation selection")
         if os.path.commonpath([root, output]) != root or output == root:
@@ -422,7 +432,20 @@ if __name__ == "__main__":
             # No physical units inferred from RAM symbol names in this scratch XDF.
             # Explicitly reviewed annotations still apply.
             xdf.INPUT_UNITS.clear()
-            xdf.main()
+            if identity is None:
+                xdf.main()
+            else:
+                import tempfile
+                from pathlib import Path
+                from research_xdf_identity import publish
+                with tempfile.TemporaryDirectory(dir=os.path.dirname(output)) as scratch:
+                    generated = os.path.join(scratch, "generated.xdf")
+                    sys.argv[2] = generated
+                    xdf.main()
+                    verify_word_step_xdf(generated)
+                    seed = Path(ROOT) / "docs/research/05269854-curated-candidate.xdf"
+                    publish(generated, output, identity[0], seed, identity[1])
+                print("Research identity ledger applied; strict geometry and release checks remain separate.")
         else:
             verify_word_step_xdf(output)
             import xdfcheck
