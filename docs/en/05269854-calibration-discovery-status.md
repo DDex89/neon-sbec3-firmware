@@ -1,4 +1,4 @@
-# 05269854 calibration discovery — consolidated status through CAL84
+# 05269854 calibration discovery — consolidated status through CAL85
 
 Updated 2026-12-05. Scope: SBEC3 stock 05269854, read-only calibration discovery and isolated research XDF generator. This is the consolidated navigation/status report, not a replacement for the underlying evidence or a new release approval. Earlier native counts are taken from the linked published protocols; they were not rerun as part of CAL48–60. S01 OPEN.
 
@@ -114,6 +114,8 @@ CAL82 actual artifact publication: exact historical legacy XDF, identity-managed
 CAL83 combined pinned-snapshot verifier: 11 local/current GitHub input identities match; three historical SHA-256 pins, existing geometry/envelope checks, 424 ledger items, 37/121 preserved IDs and non-ID XML equality all PASS. New native CLI regression 8/8 twice with identical stdout; changed/missing files rejected without modifying inputs. No new ECU or geometry coverage. [CAL83](05269854-calibration-discovery-83.md).
 
 CAL84 scalar crosswalk: [machine-readable mapping](05269854-calibration-discovery-84-scalar-crosswalk.json) links all 194 CAL23 rows to published stable XDF IDs where represented; 76 scalar/flag definitions match ledger, 89 review-only and 50 physical-open rows remain unrepresented. Four existing title differences retained separately. 15/15 scoped JavaScript consistency checks PASS, no new admission. [CAL84](05269854-calibration-discovery-84.md).
+
+CAL85 table crosswalk: [machine-readable mapping](05269854-calibration-discovery-85-table-crosswalk.json) links 347 ordinary and one separately classified table definition to active ledger IDs. Combined with CAL84, all 424 definitions reconcile uniquely. Six canonical, 39 additional curated, 302 additional research-only ordinary tables; 38 separate-class structures remain unrepresented. 18/18 scoped JS checks PASS. [CAL85](05269854-calibration-discovery-85.md).
 
 ## Open work, ordered
 
