@@ -1,4 +1,4 @@
-# 05269854 calibration discovery — consolidated status through CAL60
+# 05269854 calibration discovery — consolidated status through CAL62
 
 Updated 2026-12-05. Scope: SBEC3 stock 05269854, read-only calibration discovery and isolated research XDF generator. This is the consolidated navigation/status report, not a replacement for the underlying evidence or a new release approval. Earlier native counts are taken from the linked published protocols; they were not rerun as part of CAL48–60. S01 OPEN.
 
@@ -68,6 +68,8 @@ CAL59 rechecked local DNS: no address for three GitHub hosts, curl exit 6 and Gi
 CAL60 reproduced CAL59 exactly (exit 1, byte-identical log). An independently formulated rational oracle agrees with prior directional truncation in all 16384 shared-interpreter calls. 8830 outputs outside floor/ceil, 6450 differ by more than one from exact rational, 2934 of 10032 exact-integral cases disagree. Rounding-only explanation rejected. Source and XDF generator signed-format annotations agree, but are not independent OEM qualification. Exact tested rational observation runner published; exit 0 denotes completed observation, not signed PASS. Root cause remains OPEN; no new unique input or callee coverage. [CAL60](05269854-calibration-discovery-60.md).
 
 CAL61 partial: independent arithmetic-only screening of five nominal representation countermodels over the same 8192 synthetic tuples. None reproduces CAL60 aggregate signatures. Unsigned interpolation followed by signed decoding produces 1629 mismatches, all cross-sign interiors, versus CAL59 observed 4426 including 28 exact knots. No new ECU execution or unique coverage; signed contract/root cause and S01 OPEN. [CAL61](05269854-calibration-discovery-61.md).
+
+CAL62 aggregate overlap analysis: 219 feasible integer overlap counts; at least 2769/2987 same-sign interiors disagree with the signed reference and at least 2797 equal-reference outputs disagree with both references per mode. All 28 failing knots disagree with both references; individual identities not available in published counters. No new emulator execution or unique input coverage. Root cause, signed contract and S01 OPEN. [CAL62](05269854-calibration-discovery-62.md).
 
 ## Open work, ordered
 
