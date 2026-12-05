@@ -47,6 +47,7 @@ class CPU:
     def reset_regs(self):
         self.a = self.b = 0
         self.e = 0
+        self.am = self.hr = self.ir = self.xmsk = self.ymsk = 0
         self.ix = self.iy = 0
         self.iz = 0x8000
         self.xk = self.yk = 0
@@ -355,6 +356,32 @@ class CPU:
         raise NotImplementedError(op)
 
     # ----- individual instructions
+    # CPU16RM 6-79, 6-142, 6-223, 6-226, 6-228, 6-231.
+    # AM is an unsigned 36-bit bit pattern; HR/IR and masks are raw fields.
+    # Initial values are synthetic entry defaults, not a hardware reset claim.
+    def op_CLRM(self, ins, f, nxt):
+        self.am = 0
+        self._ccr_aux &= ~0x5000
+
+    def op_TEDM(self, ins, f, nxt):
+        self.am = ((sext(self.e, 16) << 16) | self.d) & ((1 << 36) - 1)
+        self._ccr_aux &= ~0x5000
+
+    def op_TEM(self, ins, f, nxt):
+        self.am = (sext(self.e, 16) << 16) & ((1 << 36) - 1)
+        self._ccr_aux &= ~0x5000
+
+    def op_TMXED(self, ins, f, nxt):
+        self.ix = sext(self.am >> 32, 4) & 0xFFFF
+        self.e = (self.am >> 16) & 0xFFFF
+        self.d = self.am & 0xFFFF
+
+    def op_TDMSK(self, ins, f, nxt):
+        self.xmsk, self.ymsk = self.a, self.b
+
+    def op_LDHI(self, ins, f, nxt):
+        self.hr, self.ir = self.rw(self.reg20("X")), self.rw(self.reg20("Y"))
+
     # CPU16RM 6-95/96: BCD correction; unspecified input states stop the model.
     def op_DAA(self, ins, f, nxt):
         hi, lo = self.a >> 4, self.a & 15
