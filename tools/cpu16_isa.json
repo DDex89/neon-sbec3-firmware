@@ -1859,19 +1859,21 @@
 },
 "2708": {
 "fields": [
-"gggg"
+"gggg",
+"mmmm"
 ],
 "mn": "BCLRW",
 "mode": "IND16, X",
-"size": 4
+"size": 6
 },
 "2709": {
 "fields": [
-"gggg"
+"gggg",
+"mmmm"
 ],
 "mn": "BSETW",
 "mode": "IND16, X",
-"size": 4
+"size": 6
 },
 "270C": {
 "fields": [

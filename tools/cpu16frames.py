@@ -3,24 +3,21 @@
 Inherits the instruction interpreter, but keeps actual stacked return
 addresses. Explicit accepted-IRQ injection is NOT interrupt recognition,
 peripheral simulation, exception arbitration or a timing model.
-The historical CPU class is deliberately unchanged.
+Ordinary call/return frames differ from those in the base CPU class.
 """
 from cpu16sim import CPU, Halt, M20
 
 
 class RawFrameCPU(CPU):
-    def _push_return(self, raw):
-        raw &= M20
-        self.push(raw & 0xFFFF)
-        self.push((self.ccr() & 0xFFF0) | (raw >> 16))
-
     def call(self, entry, max_steps=200000):
+        self._require_running()
         self.reads, self.writes = set(), set()
         self.steps = 0
         sentinel = 0xFFFFE
         self._push_return(sentinel + 2)
         self.jump(entry)
         while True:
+            self._require_running()
             pc = (self.pk << 16) | self.pc
             if pc == sentinel:
                 return self.steps
@@ -49,21 +46,23 @@ class RawFrameCPU(CPU):
 
         Caller selects a legitimate instruction boundary, vector target and
         interrupt level. No sampling, post-mask delay, IRQ7 edge, or
-        exception bus cycles are simulated. Reject same/lower maskable IP.
+        exception bus cycles are simulated. WAI and LPSTOP can wake on a
+        higher maskable level; LPSTOP uses the IP copied at entry.
         """
         if not 1 <= level <= 6 or not 0 <= handler <= 0xFFFF or handler & 1:
             raise ValueError("only even bank-0 handler and maskable levels 1..6")
-        if level <= (self.ccr() >> 5) & 7:
+        if self.suspended == "BGND":
+            raise ValueError("maskable IRQ cannot resume background debug mode")
+        mask = (self.ccr() >> 5) & 7
+        if self.suspended == "LPSTOP":
+            mask = self._lpstop_ip
+        if level <= mask:
             raise ValueError("maskable IRQ not above current IPL")
         self._push_return(((self.pk << 16) | self.pc) + 6)
         self.set_ccr((self.ccr() & 0xFF1F) | (level << 5), pk=False)
         self.jump(handler)
-
-    def op_RTI(self, ins, f, nxt):
-        saved = self.pull()
-        pc = self.pull()
-        self.set_ccr(saved)
-        self.jump((((saved & 15) << 16) | pc) - 6)
+        self.suspended = None
+        self._lpstop_ip = None
 
 
 def raw_frame_selftest():

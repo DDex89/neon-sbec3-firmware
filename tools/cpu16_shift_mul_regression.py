@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Synthetic CPU16 shift and arithmetic result tests (no firmware or peripherals)."""
+"""Synthetic CPU16 integer shift and arithmetic result tests.
+
+DSP shifts are covered by cpu16_dsp_arithmetic_regression.py.
+"""
 import json
 from pathlib import Path
 from collections import Counter
-from cpu16sim import CPU, Halt
+from cpu16sim import CPU
 from cpu16frames import RawFrameCPU
 ISA = json.loads(Path(__file__).with_name('cpu16_isa.json').read_text())
 MODES = (CPU, RawFrameCPU)
@@ -24,7 +27,7 @@ def shift(op, x, bits, c):
     return r,n,int(r==0),n^out,out
 
 def main():
-    counts=Counter(); unsupported=[]
+    counts=Counter()
     for code, spec in ISA.items():
         mn,mode=spec['mn'],spec['mode']
         if mode=='INH' and mn[:-1] in OPS and mn[-1] in 'ABDE':
@@ -40,10 +43,6 @@ def main():
                         assert got==shift(mn[:-1],x,bits,c),(mn,x,c,got)
                         assert cpu.pc==spec['size'] and not cpu.reads and not cpu.writes
                         counts['shift8' if bits==8 else 'shift16']+=1
-        elif mn in ('ASLM','ASRM'):
-            try: CPU(bytes.fromhex(code)).step(0)
-            except NotImplementedError: unsupported.append(mn)
-            else: raise AssertionError('Unexpected implemented DSP shift: '+mn)
     for mn in ('MUL','EMUL','EMULS','FMULS','IDIV','FDIV','EDIV','EDIVS'):
         code=bytes.fromhex(next(k for k,v in ISA.items() if v['mn']==mn and v['mode']=='INH'))
         for cls in MODES:
@@ -80,6 +79,6 @@ def main():
                             if mn in ('EDIV','EDIVS'): assert cpu.n==((q&65535)>>15) and cpu.c==int(2*abs(r)>=abs(den))
                             else: assert cpu.c==0
                             counts[mn]+=1
-    print(dict(counts));print('TOTAL',sum(counts.values()),'PASS; DSP unsupported:',sorted(unsupported))
+    print(dict(counts));print('TOTAL',sum(counts.values()),'PASS')
 
 if __name__=='__main__': main()

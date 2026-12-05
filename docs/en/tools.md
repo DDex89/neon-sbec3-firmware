@@ -227,3 +227,27 @@ All 46836 executed assertions passed, covering 117 mnemonic/addressing combinati
 | Total | 151168 |
 
 All selected assertions passed with zero mismatches, both shared-interpreter frame modes. Integer arithmetic oracle; shift results and NZVC, MUL result/C, extended multiply result/NZC (and FMULS V), in-range division quotient/remainder and selected flags. The division test excludes zero divisor and out-of-range quotient; not full exception qualification. ASLM and ASRM each explicitly raised NotImplementedError in the base interpreter; these two unsupported DSP instructions are excluded from PASS count and remain open. No claim of complete Motorola reference-manual conformance, memory shift coverage, full CCR, hardware timing or peripheral/lifecycle qualification. No ROM execution, implementation changes, firmware-case count, CI or hardware actions. S01/B03/B04 remain open.
+
+## CPU16-ISA-CLOSURE-06 — system instructions and opcode dispatch (2026-12-05)
+
+Candidate based on `d1cfc81fa772ac7c6248b5e203149f6039c14617`. Reference: [CPU16RM](https://www.nxp.com/docs/en/reference-manual/CPU16RM.pdf), CCR §3.3.1, instruction glossary, timing §8 and exceptions §9.7.2/§9.8.
+
+- LPSTOP with S=1 continues as a NOP. With S=0 it suspends and captures IP for the wake decision. This follows the CCR definition, detailed glossary prose and §8.2.2.5, which resolve the conflicting short operation text.
+- WAI suspends at the next instruction boundary. In the raw frame model the explicit accepted maskable IRQ input can resume WAI or LPSTOP above the relevant IP, preserving the existing level 1–6 contract. Synthetic register reset clears suspension. Hardware reset/vector sequencing, IRQ7, sampling delays and arbitration are outside this model.
+- SWI uses data vector $000C. BGND with BDM disabled takes the documented illegal-instruction vector at $000E. The bank-zero target and stacked next-instruction address plus six support architectural RTI in both frame modes. Enabled BDM suspends normal execution. BDM serial commands and GO, physical FREEZE, clock control and peripheral state remain open.
+- Full-form dispatch exposed missing mask words for BCLRW $2708 and BSETW $2709. The decoder table now uses their documented six-byte form, with signed offset followed by the word mask. Tests check the eight BCLR/BSET word forms, access sets, flags and instruction length. For BSETW, the detailed glossary preserves C despite the inconsistent summary flag symbol.
+
+Windows CLI, Python 3.13.5. 15/15 selected runners exited 0 in the final run. Handler inventory: 842/842 forms, 261 mnemonics. Decoder: 4,210 bundled-table comparisons; dispatch: 1,684 benign single-step cases in two frame modes. Separate targeted checks: 351 system scenarios and 64 word-mask cases. The legacy integer shift suite now leaves DSP shift assertions to the existing dedicated DSP runner.
+
+CLOSURE-01–04 rerun: 1,710,848 executions, including 2,592 conversion cases with unspecified results excluded from the relevant output assertions; six DAA policy stops are separate. CLOSURE-05 rerun: 41,860 defined-state executions, 149,162 accumulation iterations and 12 separate mask-policy stops. Earlier reruns: ALU 531,548; memory 46,836; integer shifts/multiply/divide 151,168; division reference 16,320 (including model-policy cases); register transfers 27,200; RMW/half carry 44,736; raw frame 190 call/RTS and 384 accepted IRQ/RTI plus controls. These are overlapping runs of synthetic fixtures.
+
+| Reference form | Nominal CPU16 clocks (CLT) | Timing evidence |
+|---|---:|---|
+| LPSTOP, S=1 / S=0 | 4 / 20 | Glossary; §8 table 8-4 distinguishes the IP write when stopping |
+| WAI | 8 | Glossary; timing covers entry, with standby duration external |
+| SWI | 16 | Glossary; §8 table 8-2 lists three program and three operand accesses |
+| BGND | N/A | Glossary; separate handling for BDM entry and illegal instruction |
+| RTI | 12 | Glossary; §8 table 8-2 lists three program and two operand accesses |
+| BCLRW / BSETW | 10 | Glossary; nominal six-byte forms |
+
+Reference values assume the aligned 16-bit, two-clock bus used by §8.3. The Python emulator has no E-cycle counter or bus timing trace. Full instruction/CCR semantics, cycle-accurate timing, hardware and stock-ROM execution remain open. The RMAC count discrepancy, DSP save layout and asynchronous DSP suspend/resume are still open. Family G stays deferred and S01/B03/B04 stay open.

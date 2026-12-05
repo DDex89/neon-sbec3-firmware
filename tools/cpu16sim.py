@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Instruction-level CPU16 (68HC16) simulator for running single routines of an image.
 
-It is not a model of the ECU: there are no peripherals, interrupts or timing. It runs one routine
+The functional model includes synchronous system instructions and has no peripherals, automatic
+interrupt sampling or timing. It runs one routine
 on a 1 MB address space holding the image (from address 0) and a RAM area, with registers and
 RAM set by the caller, and reports the registers, the RAM it changed and what it read. That is
 enough to compare two versions of a calculation (for example a stock fuel routine and a patch)
@@ -35,12 +36,13 @@ class Halt(Exception):
 
 
 class CPU:
-    def __init__(self, image, ram_size=0x1000):
+    def __init__(self, image, ram_size=0x1000, *, bdm_enabled=False):
         self.mem = bytearray(1 << 20)
         self.mem[0:len(image)] = image
         self.rom_size = len(image)
         self.ram_size = ram_size
         self.reads, self.writes = set(), set()
+        self.bdm_enabled = bdm_enabled
         self.reset_regs()
 
     # ----- registers
@@ -59,6 +61,8 @@ class CPU:
         self.n = self.z = self.v = self.c = self.h = 0
         # Synthetic routine entry starts masked, not a hardware reset model.
         self._ccr_aux = 0x00E0
+        self.suspended = None
+        self._lpstop_ip = None
         self.steps = 0
 
     @property
@@ -214,8 +218,13 @@ class CPU:
         return self.rw(self.ea(ins))
 
     # ----- execution
+    def _require_running(self):
+        if self.suspended is not None:
+            raise Halt("CPU suspended by %s" % self.suspended)
+
     def call(self, entry, max_steps=200000):
         """Run the routine at entry until it returns; returns the number of instructions run."""
+        self._require_running()
         self.reads, self.writes = set(), set()
         self.steps = 0
         sentinel = 0xFFFFE
@@ -223,6 +232,7 @@ class CPU:
         self.push(self.ccr() & 0xFFF0 | (sentinel >> 16))
         self.pk, self.pc = entry >> 16, entry & 0xFFFF
         while True:
+            self._require_running()
             pc = (self.pk << 16) | self.pc
             if pc == sentinel:
                 return self.steps
@@ -235,6 +245,7 @@ class CPU:
         self.pk, self.pc = a >> 16, a & 0xFFFF
 
     def step(self, pc):
+        self._require_running()
         ins = decode(self.mem, pc)
         if ins is None:
             raise Halt("undefined opcode at $%05X" % pc)
@@ -692,6 +703,41 @@ class CPU:
     def op_ORP(self, ins, f, nxt): self.set_ccr(self.ccr() | f["jjkk"], pk=False)
     def op_ANDP(self, ins, f, nxt): self.set_ccr(self.ccr() & f["jjkk"], pk=False)
     def op_NOP(self, ins, f, nxt): pass
+
+    def op_LPSTOP(self, ins, f, nxt):
+        # CPU16RM §3.3.1 and the LPSTOP description: S=1 inhibits stop.
+        if not self.ccr() & 0x8000:
+            self._lpstop_ip = (self.ccr() >> 5) & 7
+            self.suspended = "LPSTOP"
+
+    def op_WAI(self, ins, f, nxt):
+        self.suspended = "WAI"
+
+    def _push_return(self, raw):
+        raw &= M20
+        self.push(raw & 0xFFFF)
+        self.push((self.ccr() & 0xFFF0) | (raw >> 16))
+
+    def _enter_synchronous_exception(self, vector, nxt):
+        # CPU16RM §9.7.2: stack next opcode + 6 so RTI resumes at nxt.
+        self._push_return(nxt + 6)
+        self.jump(self.rw(vector))
+
+    def op_SWI(self, ins, f, nxt):
+        self._enter_synchronous_exception(0x000C, nxt)
+
+    def op_BGND(self, ins, f, nxt):
+        if self.bdm_enabled:
+            self.suspended = "BGND"
+        else:
+            self._enter_synchronous_exception(0x000E, nxt)
+
+    def op_RTI(self, ins, f, nxt):
+        saved = self.pull()
+        pc = self.pull()
+        self.set_ccr(saved)
+        self.jump((((saved & 15) << 16) | pc) - 6)
+
     def op_SXT(self, ins, f, nxt): self.a = 0xFF if self.b & 0x80 else 0
     def op_CLRA(self, ins, f, nxt): self.a = 0; self.n = self.v = self.c = 0; self.z = 1
     def op_CLRB(self, ins, f, nxt): self.b = 0; self.n = self.v = self.c = 0; self.z = 1

@@ -1,10 +1,12 @@
-"""Source inventory and decoder consistency for the bundled CPU16 opcode table.
+"""Source inventory, decoder consistency and dispatch for the CPU16 opcode table.
 Handler presence is not a semantic, cycle, or hardware qualification.
 """
 import ast
 from collections import Counter
 from pathlib import Path
 from cpu16 import decode, opcode_entries
+from cpu16frames import RawFrameCPU
+from cpu16sim import CPU
 
 ROOT = Path(__file__).resolve().parent
 WIDTH = {'ff':1,'ii':1,'rr':1,'mm':1,'xoyo':1,'gggg':2,'hhll':2,
@@ -27,6 +29,59 @@ def methods(filename, classname):
     names |= {t.id[3:] for n in node.body if isinstance(n,ast.Assign)
               for t in n.targets if isinstance(t,ast.Name) and t.id.startswith('op_')}
     return names
+
+
+def check_dispatch(table):
+    """Execute each form once per frame mode with benign synthetic operands."""
+    entry = 0x2000
+    for cpu_type in (CPU, RawFrameCPU):
+        for opcode, spec in table.items():
+            cpu = cpu_type(b"")
+            cpu.ix, cpu.iy = 0x4000, 0x5000
+            cpu.set_ccr(0x8000)
+            raw = bytes.fromhex(opcode).ljust(spec["size"], b"\0")
+            cpu.mem[entry:entry + len(raw)] = raw
+            try:
+                cpu.step(entry)
+            except Exception as exc:
+                raise AssertionError((cpu_type.__name__, opcode, spec["mn"])) from exc
+            assert cpu.steps == 1 and cpu.ins.key == opcode
+    print(2 * len(table), "single-step dispatch cases PASS")
+
+
+def check_word_bit_masks():
+    """CPU16RM glossary: a 16-bit offset/address precedes a 16-bit mask."""
+    entries = ((0x2708, 0x2709, "X"), (0x2718, 0x2719, "Y"),
+               (0x2728, 0x2729, "Z"), (0x2738, 0x2739, None))
+    cases = ((0xA550, 0x0F0F), (0x8000, 0x8000),
+             (0x0000, 0x0000), (0x0055, 0xFF00))
+    count = 0
+    for cpu_type in (CPU, RawFrameCPU):
+        for clear, set_, index in entries:
+            for opcode in (clear, set_):
+                for value, mask in cases:
+                    cpu = cpu_type(b"")
+                    target = 0x13FFE
+                    if index is None:
+                        cpu.ek = 1
+                        operand = 0x3FFE
+                    else:
+                        cpu.set20(index, 0x14000)
+                        operand = 0xFFFE
+                    raw = b"".join(word.to_bytes(2, "big") for word in (opcode, operand, mask))
+                    assert decode(raw[:4], 0) is None
+                    cpu.mem[0x2000:0x2006] = raw
+                    cpu.mem[target:target + 2] = value.to_bytes(2, "big")
+                    cpu.set_ccr(0xFFF0)
+                    cpu.step(0x2000)
+                    expected = value & ~mask if opcode == clear else value | mask
+                    assert cpu.pc == 0x2006
+                    assert cpu.mem[target:target + 2] == expected.to_bytes(2, "big")
+                    assert cpu.reads == cpu.writes == {target, target + 1}
+                    flags = (expected >> 15) << 11 | (expected == 0) << 10
+                    assert cpu.ccr() == 0xF1F0 | flags
+                    count += 1
+    print(count, "word bit-mask cases PASS")
 
 
 def main():
@@ -60,5 +115,7 @@ def main():
         print(page,dict((s,counts[page,s]) for s in ('base','raw-only','absent')))
     for m in missing:print(*m)
     print('TOTAL',len(table),'forms',len({v['mn'] for v in table.values()}),'mnemonics',checks,'decoder comparisons PASS')
+    check_dispatch(table)
+    check_word_bit_masks()
 
 if __name__=='__main__':main()
