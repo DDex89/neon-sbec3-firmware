@@ -1,6 +1,6 @@
-# 05269854 calibration discovery — consolidated status through CAL57
+# 05269854 calibration discovery — consolidated status through CAL58
 
-Updated 2026-12-05. Scope: SBEC3 stock 05269854, read-only calibration discovery and isolated research XDF generator. This is the consolidated navigation/status report, not a replacement for the underlying evidence or a new release approval. Earlier native counts are taken from the linked published protocols; they were not rerun as part of CAL48–57. S01 OPEN.
+Updated 2026-12-05. Scope: SBEC3 stock 05269854, read-only calibration discovery and isolated research XDF generator. This is the consolidated navigation/status report, not a replacement for the underlying evidence or a new release approval. Earlier native counts are taken from the linked published protocols; they were not rerun as part of CAL48–58. S01 OPEN.
 
 ## Inventory
 
@@ -60,6 +60,8 @@ CAL55 executed isolated original DelayLoop nominal instruction sequences: 2565 d
 CAL56 executed isolated original Lookup2D on valid synthetic unsigned tables: 16384 fixture/input combinations in each of two shared-interpreter modes, 32768 calls and 1704276 modeled instructions, exact A output and preserved E/Y/Z/K/SP/SK throughout. Preliminary B-output assumption not confirmed; source/binary annotation and side-effect contract open. Exact tested portable regression published. Three of 12 startup callees have partial nominal instruction-level evidence. No full stock startup, physical timing, IRQ or retention qualification. [CAL56](05269854-calibration-discovery-56.md).
 
 CAL57 reran the same 32768 nominal Lookup2D calls (1704276 modeled instructions), adding transfer-instruction observation. A and prior preservation checks pass; B differs from A in 30400 cases, equals A in 2368, and TAB is not executed in this population. Therefore B duplication is not a universal nominal output contract. Annotation comparison: 128 source mnemonics versus 125 decoded instructions, 124 aligned matches, one replacement region; 34/34 static targets on valid decoded boundaries. Decoder/annotation reconciliation remains open; no code correction. Exact observational runner published. No new unique inputs or callee qualification. [CAL57](05269854-calibration-discovery-57.md).
+
+CAL58 independently compared 12 CPU16 transfer/exchange encodings and semantics against manufacturer AN1283 Table 9 and executed 196608 new synthetic regression calls, all PASS for registers/CCR/PC and no data-memory access. Exact portable test published. Archived bank0 source independently hash-matched the pinned source, reproducing the CAL57 128/125 mnemonic discrepancy; not a connector artifact. Evidence supports tested decoder interpretation, not complete semantics or the origin of the annotation discrepancy. No new stock execution or additional startup callee qualification. [CAL58](05269854-calibration-discovery-58.md).
 
 ## Open work, ordered
 
