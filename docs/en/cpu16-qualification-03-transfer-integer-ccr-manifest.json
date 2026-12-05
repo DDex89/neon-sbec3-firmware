@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "baseline": "aa1984f1721dd60c5e3ed302baf710b3c7124658",
+  "runner_commit": "7fbd1e20ee9fc8f253a8a3667408d098e751b061",
+  "runner_blob": "d35ddcddce8abcefe2525ea7224639eada7f3986",
+  "source_matrix_blob": "7169d3587922ce5b0e60cf5a15640f6f3f5cf364",
+  "execution_source": "Owner-provided Windows PowerShell transcript; not independently rerun",
+  "status": "PASS",
+  "dependency_blobs_reported": {
+    "cpu16sim.py": "f5c4cfb51094d65720a95ce361888025dac3b65c",
+    "cpu16frames.py": "eb61ab99665496de6c06d94efd42b32c1cb49e58",
+    "cpu16.py": "9da4a5068bda97cd35f7b0f7556c166edeee2085",
+    "cpu16_isa.json": "63f0b9ba88564ec65ea8768e58d8545180a14047",
+    "cpu16_register_transfer_regression.py": "9b5957106f3b681b9b63dffc91295f8b49551480",
+    "cpu16_shift_mul_regression.py": "ab35125206d46dcf79b1fc484d8c3cd5f7ec3132"
+  },
+  "forms": 50,
+  "executed_steps": 9472,
+  "per_opcode": {
+    "2774": 256,
+    "3704": 256,
+    "3714": 256,
+    "3724": 256,
+    "3725": 256,
+    "3726": 256,
+    "3727": 256,
+    "3728": 128,
+    "3729": 128,
+    "274D": 128,
+    "274E": 128,
+    "274F": 128,
+    "275C": 128,
+    "275E": 128,
+    "275F": 128,
+    "276C": 128,
+    "276D": 128,
+    "276F": 128,
+    "27BB": 128,
+    "27FA": 128,
+    "372A": 128,
+    "372B": 128,
+    "374E": 128,
+    "375E": 128,
+    "376E": 128,
+    "379C": 128,
+    "379D": 128,
+    "379E": 128,
+    "379F": 128,
+    "37AC": 128,
+    "37AD": 128,
+    "37AE": 128,
+    "37AF": 128,
+    "277C": 256,
+    "277D": 256,
+    "277E": 256,
+    "277F": 256,
+    "27F4": 256,
+    "27FC": 256,
+    "27FD": 256,
+    "27FE": 256,
+    "27FF": 256,
+    "370C": 256,
+    "370D": 256,
+    "370E": 256,
+    "370F": 256,
+    "371C": 256,
+    "371D": 256,
+    "371E": 256,
+    "371F": 256
+  },
+  "groups": {
+    "index_bank_transfer": {
+      "forms": 22,
+      "steps": 2816
+    },
+    "shift_rotate": {
+      "forms": 20,
+      "steps": 5120
+    },
+    "multiply": {
+      "forms": 4,
+      "steps": 1024
+    },
+    "division": {
+      "forms": 4,
+      "steps": 512
+    }
+  },
+  "q03_new_forms": 191,
+  "q03_new_steps": 45568,
+  "q03_reconciled_forms": 12,
+  "q03_reused_steps": 196608,
+  "matrix": {
+    "forms": 842,
+    "targeted_suite_observations": 842,
+    "whole_ccr_compared": 805,
+    "remaining_whole_ccr_forms": 37,
+    "dispatch_only": 0
+  },
+  "scope": "selected full modeled CCR on transfers, shifts, multiply and normal division; no exceptions or timing",
+  "global_firmware_cases_added": 0,
+  "core_changes": false
+}
