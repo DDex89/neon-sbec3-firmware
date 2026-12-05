@@ -12,7 +12,9 @@ from stock_05269854_cam_learning_audit import (
 )
 from stock_05269854_eeprom_boundary_audit import BoundaryBench, device
 from stock_05269854_eeprom_fault_audit import call
-from stock_05269854_shutdown_audit import DEFAULT_PROFILE, FSYS, PN, PROFILE_SHA256, SHA256, Timeline, edges_from_profile
+from stock_05269854_shutdown_audit import (
+    DEFAULT_PROFILE, FSYS, MAIN, PN, PROFILE_SHA256, SHA256, Timeline, edges_from_profile, finish,
+)
 from stock_05269854_sri_audit import ADDRESS, DATA, FLAGS, QUEUE, SERVICE
 
 
@@ -99,26 +101,31 @@ def check_previous_sample(image):
           "both accepted corrections.", flush=True)
 
 
+def pending_correction(image, initial, correction, model=BoundaryBench):
+    contents = device()
+    contents[CAM_EEPROM] = initial
+    pending = model(image, contents)
+    # Selected IC1 inputs for the subsequent full-measurement controls.
+    pending.ram_byte(PERMISSION, 2)
+    pending.ram_byte(0x30C, 0)
+    pending.ram_byte(0x31F, 0)
+    pending.ram_word(0x363, 0x99)
+    pending.ram_word(0x172, 0x0E9D)
+    pending.ram_byte(0x3A4, 0)
+    pending.tic[1] = 0x2900
+    pending.ram_byte(STABLE_COUNT, 105)
+    pending.ram_byte(LAST_SAMPLE, correction)
+    pending.d = 0x3E
+    call(pending, SAMPLE)
+    assert (pending.ram_word(ADDRESS), pending.ram_byte(DATA)) == (CAM_EEPROM, correction)
+    assert pending.ram_byte(FLAGS) & 0x80 and not pending.programs
+    return pending
+
+
 def check_eeprom_boundaries(image):
     correction = 0x3D
     for initial in (0, 0xFF):
-        contents = device()
-        contents[CAM_EEPROM] = initial
-        pending = BoundaryBench(image, contents)
-        # Selected IC1 inputs for the subsequent full-measurement controls.
-        pending.ram_byte(PERMISSION, 2)
-        pending.ram_byte(0x30C, 0)
-        pending.ram_byte(0x31F, 0)
-        pending.ram_word(0x363, 0x99)
-        pending.ram_word(0x172, 0x0E9D)
-        pending.ram_byte(0x3A4, 0)
-        pending.tic[1] = 0x2900
-        pending.ram_byte(STABLE_COUNT, 105)
-        pending.ram_byte(LAST_SAMPLE, correction)
-        pending.d = 0x3E
-        call(pending, SAMPLE)
-        assert (pending.ram_word(ADDRESS), pending.ram_byte(DATA)) == (CAM_EEPROM, correction)
-        assert pending.ram_byte(FLAGS) & 0x80 and not pending.programs
+        pending = pending_correction(image, initial, correction)
         assert BoundaryBench(image, pending.eeprom).ram_byte(CAM_CORRECTION) == initial
 
         saved = deepcopy(pending)
@@ -168,6 +175,50 @@ def check_eeprom_boundaries(image):
           "read reloads the retained correction and suppresses further learning.")
 
 
+class CamRestartBench(BoundaryBench):
+    def __init__(self, image, eeprom):
+        self.startup_cam = []
+        super().__init__(image, eeprom)
+
+    def step(self, pc):
+        if pc in (0x0D04C, 0x0D050):
+            self.startup_cam.append((pc, self.ram_byte(CAM_CORRECTION)))
+        super().step(pc)
+
+
+def check_warm_restart(image):
+    cases = ((0, "verified"), (0, "awaiting verify"), (0, "verify timeout"),
+             (0, "lost"), (0xFF, "lost"))
+    for initial, outcome in cases:
+        cpu = pending_correction(image, initial, 0x3D, CamRestartBench)
+        cpu.discard_program = outcome == "lost"
+        call(cpu, SERVICE)
+        if outcome != "awaiting verify":
+            cpu.timeout_verify = outcome == "verify timeout"
+            call(cpu, SERVICE)
+            cpu.timeout_verify = False
+        if outcome in ("verified", "lost"):
+            call(cpu, QUEUE)
+        expected = initial if outcome == "lost" else 0x3D
+        live_before_key_off = 0x3D if outcome == "verified" else initial
+        assert cpu.write_faults == int(outcome in ("lost", "verify timeout"))
+        assert cpu.ram_byte(CAM_CORRECTION) == live_before_key_off
+        assert cpu.eeprom[CAM_EEPROM] == expected
+        cpu.jump(MAIN)
+        cpu.scenario, cpu.off = "early", True
+        finish(cpu, retain_baro=True)
+        assert cpu.counts["main calls"] == 8
+        assert len(cpu.programs) == 1 and cpu.eeprom[CAM_EEPROM] == expected
+        assert cpu.startup_cam == [(0x0D04C, 0), (0x0D050, initial),
+                                   (0x0D04C, 0), (0x0D050, expected)]
+        assert cpu.ram_byte(CAM_CORRECTION) == expected and not cpu.ram_byte(FLAGS) & 0x80
+        assert not cpu.ram_byte(STABLE_COUNT) and not cpu.ram_byte(PERMISSION) & 2
+        print(f"{outcome}, initial ${initial:02X}: live before key-off "
+              f"${live_before_key_off:02X}, reloaded ${expected:02X}", flush=True)
+    print("Warm key cycle: native EepromReadInit reloads programmed $3D or retained "
+          "$00/$FF and clears the previous learning state.", flush=True)
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--seconds", type=int, default=84)
@@ -190,6 +241,7 @@ def main():
         check_accumulation(image)
         check_previous_sample(image)
         check_eeprom_boundaries(image)
+        check_warm_restart(image)
         return
     cpu = prepare(image, profile, args.seconds, args.coolant, args.rpm)
     milestones = set(range(1, args.seconds, 8)) | {args.seconds}
