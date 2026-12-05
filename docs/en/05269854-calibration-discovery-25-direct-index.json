@@ -1,0 +1,87 @@
+{
+  "id": "SBEC3-stock/05269854/CAL-DISCOVERY-25",
+  "sourcePin": "6a128c3eb135f90bfbaf6e77cb61612e8c0db0f5",
+  "romBlob": "e61e8c99813e95d2cfb4c8327c58bb2922fd01d0",
+  "romSha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38",
+  "method": "Bounded lexical scan of immediate numeric index bases in 0300..47FF; nine following lines checked for indexing arithmetic and indexed reads. Not exhaustive. Two benign data candidates retained as separate read-only structure class; no editable XDF admission, no monitor or communication control changes.",
+  "stats": {
+    "screenedSites": 18,
+    "bank0": 3,
+    "bank1": 15,
+    "candidateStructures": 2,
+    "candidateBytes": 19,
+    "knownRegularAndWordStepTables": 347,
+    "additionalCandidatesNotIncluded": 2
+  },
+  "structures": [
+    {
+      "address": "12A0",
+      "size": 11,
+      "kind": "direct-indexed-gain-candidate",
+      "role": "O2DownTrim signed-error integration coefficient indexed by selected cell, not a Lookup2D/3D table",
+      "evidence": "bank0 10183–10206 and 10260–10281; SelectCell3x3 18823–18942 returns 0..8; alternate selector explicitly assigns 9 or 10.",
+      "indexRange": [
+        0,
+        10
+      ],
+      "rawBytes": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        0,
+        0
+      ],
+      "overlaps": []
+    },
+    {
+      "address": "1F06",
+      "size": 8,
+      "kind": "direct-indexed-initialization-vector",
+      "role": "Eight seed bytes copied into two RAM arrays during conditional initialization; physical meaning and all consumers pending",
+      "evidence": "bank0 14284–14308, loop index 0..7 and upper bound 8",
+      "indexRange": [
+        0,
+        7
+      ],
+      "rawBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "overlaps": []
+    }
+  ],
+  "references": [
+    {
+      "address": "12A0",
+      "sites": [
+        {
+          "bank": 0,
+          "line": 10264,
+          "text": "LDY     #$12A0"
+        }
+      ]
+    },
+    {
+      "address": "1F06",
+      "sites": [
+        {
+          "bank": 0,
+          "line": 14299,
+          "text": "LDX     #$1F06"
+        }
+      ]
+    }
+  ]
+}
