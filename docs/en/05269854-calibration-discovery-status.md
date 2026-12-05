@@ -1,6 +1,6 @@
-# 05269854 calibration discovery — consolidated status through CAL50
+# 05269854 calibration discovery — consolidated status through CAL51
 
-Updated 2026-12-05. Scope: SBEC3 stock 05269854, read-only calibration discovery and isolated research XDF generator. This is the consolidated navigation/status report, not a replacement for the underlying evidence or a new release approval. Earlier native counts are taken from the linked published protocols; they were not rerun as part of CAL48–50. S01 OPEN.
+Updated 2026-12-05. Scope: SBEC3 stock 05269854, read-only calibration discovery and isolated research XDF generator. This is the consolidated navigation/status report, not a replacement for the underlying evidence or a new release approval. Earlier native counts are taken from the linked published protocols; they were not rerun as part of CAL48–51. S01 OPEN.
 
 ## Inventory
 
@@ -45,7 +45,9 @@ CAL49 reviewed selected-index publication and the bounded-step helper. Isolated 
 
 CAL50 extended the lexical fixed-write census to 119 EQU definitions and both source banks. Of 5501 explicit write sites, 5081 fixed Z-relative sites have no candidate-array overlap in the ordinary Z context; 420 computed sites remain to qualify. Stack and exceptional contexts remain separate. Startup lexical interval includes 27 direct calls to 12 distinct callees; transitive effects remain open.
 
-[CAL31](05269854-calibration-discovery-31.md); [CAL48](05269854-calibration-discovery-48.md); [CAL49](05269854-calibration-discovery-49.md); [CAL50](05269854-calibration-discovery-50.md); [EEPROM audit](eeprom-128k-audit.md).
+CAL51 reviewed all 12 distinct named callees in the scoped startup interval, with 33 explicit write sites (30 fixed-Z, three computed). No unresolved or escaping branch targets in the scanned subset. Four scoped computed sites including the caller clear loop have source-derived offset-range accounting: peripheral buffer and clear ranges do not intersect the candidate arrays; two intended conditional seed writes do. Global indirect ownership and dynamic first-use remain open.
+
+[CAL31](05269854-calibration-discovery-31.md); [CAL48](05269854-calibration-discovery-48.md); [CAL49](05269854-calibration-discovery-49.md); [CAL50](05269854-calibration-discovery-50.md); [CAL51](05269854-calibration-discovery-51.md); [EEPROM audit](eeprom-128k-audit.md).
 
 ## Open work, ordered
 
