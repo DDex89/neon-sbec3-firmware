@@ -1,0 +1,2368 @@
+{
+  "id": "SBEC3-stock/05269854/CAL-DISCOVERY-84",
+  "scope": "Read-only scalar metadata to published XDF identity crosswalk. Not new admission, physical validation or release.",
+  "sources": [
+    {
+      "path": "docs/research/cal81/05269854-research.xdf",
+      "blob": "2383b08a2133b94d3ccbec5c07c771b1a85a80de"
+    },
+    {
+      "path": "docs/en/05269854-calibration-discovery-23-metadata.json",
+      "blob": "363d54ed236c20c253d69147d2cfa6936b5ef393"
+    },
+    {
+      "path": "docs/en/05269854-curated-xdf-admission.json",
+      "blob": "a2c997df0d7c581a51f00f43b0b4e082b4ed3d5a"
+    },
+    {
+      "path": "docs/research/cal81/05269854-identity-ledger.json",
+      "blob": "344eda5437616f104f910b1aa04af969450ec015"
+    }
+  ],
+  "totals": {
+    "represented-flag-storage": 6,
+    "source-qualified-review-only": 89,
+    "represented-numeric": 49,
+    "physical-open": 50
+  },
+  "checks": {
+    "194_unique_metadata_addresses": true,
+    "49_constants_27_flags": true,
+    "76_unique_ids": true,
+    "76_unique_ledger_keys": true,
+    "all_76_active_ledger_matches": true,
+    "no_other_active_scalar_ledger_entries": true,
+    "exact_49_numeric_admission": true,
+    "all_49_units_formulas_widths": true,
+    "exact_27_flag_admission": true,
+    "no_mixed_numeric_and_flag_storage": true,
+    "four_preserved_display_title_differences": true,
+    "disposition_counts": true,
+    "no_unrepresented_definitions": true,
+    "five_extra_option_storage_addresses": true,
+    "all_76_nodes_accounted": true
+  },
+  "extraExistingFlagDefinitions": [
+    {
+      "address": "031D",
+      "key": "XDFFLAG:0031D:01",
+      "id": 581,
+      "mask": "01",
+      "title": "Options031D bit $01 Variant gate used by CcdTransmit L14B7A, QspiOutputStatus and diagnostic output tests"
+    },
+    {
+      "address": "0321",
+      "key": "XDFFLAG:00321:20",
+      "id": 586,
+      "mask": "20",
+      "title": "Options0321 bit $20 GearStateUpdate selects L1187A when set"
+    },
+    {
+      "address": "0329",
+      "key": "XDFFLAG:00329:01",
+      "id": 600,
+      "mask": "01",
+      "title": "Options0329 bit $01 EgrMonitorTask option gate"
+    },
+    {
+      "address": "0329",
+      "key": "XDFFLAG:00329:02",
+      "id": 601,
+      "mask": "02",
+      "title": "Options0329 bit $02 O2HeaterMonitor option gate"
+    },
+    {
+      "address": "0329",
+      "key": "XDFFLAG:00329:08",
+      "id": 602,
+      "mask": "08",
+      "title": "Options0329 bit $08 PurgeFlowTest option branch, also part of combined entry mask 28"
+    },
+    {
+      "address": "0329",
+      "key": "XDFFLAG:00329:10",
+      "id": 603,
+      "mask": "10",
+      "title": "Options0329 bit $10 CatMonitorBank1 option gate"
+    },
+    {
+      "address": "0329",
+      "key": "XDFFLAG:00329:20",
+      "id": 604,
+      "mask": "20",
+      "title": "Options0329 bit $20 PurgeFlowTest option branch, also part of combined entry mask 28"
+    },
+    {
+      "address": "032A",
+      "key": "XDFFLAG:0032A:80",
+      "id": 605,
+      "mask": "80",
+      "title": "Options032A bit $80 LdpMonitor, LdpCircuitCheck and OutputTestLdp option gate"
+    },
+    {
+      "address": "032C",
+      "key": "XDFFLAG:0032C:02",
+      "id": 607,
+      "mask": "02",
+      "title": "Options032C bit $02 VssMonitor and BrakeSwitchMonitor option gate"
+    }
+  ],
+  "rows": [
+    {
+      "address": "031E",
+      "sourceName": "Options031E",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "preserve-existing",
+      "disposition": "represented-flag-storage",
+      "definitions": [
+        {
+          "key": "XDFFLAG:0031E:10",
+          "id": 582,
+          "title": "Options031E bit $10 Second downstream oxygen channel configuration gate",
+          "mask": "10"
+        },
+        {
+          "key": "XDFFLAG:0031E:20",
+          "id": 583,
+          "title": "Options031E bit $20 First downstream oxygen channel configuration gate",
+          "mask": "20"
+        },
+        {
+          "key": "XDFFLAG:0031E:40",
+          "id": 584,
+          "title": "Options031E bit $40 Second upstream oxygen channel configuration gate",
+          "mask": "40"
+        },
+        {
+          "key": "XDFFLAG:0031E:80",
+          "id": 585,
+          "title": "Options031E bit $80 First upstream oxygen channel configuration gate",
+          "mask": "80"
+        }
+      ]
+    },
+    {
+      "address": "0323",
+      "sourceName": "Options0323",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "preserve-existing",
+      "disposition": "represented-flag-storage",
+      "definitions": [
+        {
+          "key": "XDFFLAG:00323:04",
+          "id": 587,
+          "title": "Options0323 bit $04 SurgeControl option gate",
+          "mask": "04"
+        },
+        {
+          "key": "XDFFLAG:00323:08",
+          "id": 588,
+          "title": "Options0323 bit $08 FuelCutControl speed limiter option gate",
+          "mask": "08"
+        },
+        {
+          "key": "XDFFLAG:00323:80",
+          "id": 589,
+          "title": "Options0323 bit $80 EventSparkControl and EventCorrections option gate",
+          "mask": "80"
+        }
+      ]
+    },
+    {
+      "address": "0324",
+      "sourceName": "Options0324",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "preserve-existing",
+      "disposition": "represented-flag-storage",
+      "definitions": [
+        {
+          "key": "XDFFLAG:00324:01",
+          "id": 590,
+          "title": "Options0324 bit $01 Flex fuel option gate",
+          "mask": "01"
+        },
+        {
+          "key": "XDFFLAG:00324:20",
+          "id": 591,
+          "title": "Options0324 bit $20 KnockEnrichment option gate",
+          "mask": "20"
+        },
+        {
+          "key": "XDFFLAG:00324:40",
+          "id": 592,
+          "title": "Options0324 bit $40 GearStateUpdate selects L1187A when set",
+          "mask": "40"
+        }
+      ]
+    },
+    {
+      "address": "0325",
+      "sourceName": "Options0325",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "preserve-existing",
+      "disposition": "represented-flag-storage",
+      "definitions": [
+        {
+          "key": "XDFFLAG:00325:01",
+          "id": 593,
+          "title": "Options0325 bit $01 TipInSparkControl branch selector",
+          "mask": "01"
+        },
+        {
+          "key": "XDFFLAG:00325:02",
+          "id": 594,
+          "title": "Options0325 bit $02 FinishFuelPulse branch selector",
+          "mask": "02"
+        },
+        {
+          "key": "XDFFLAG:00325:20",
+          "id": 595,
+          "title": "Options0325 bit $20 Manual-transmission bypass in GearStateUpdate and park-neutral monitors",
+          "mask": "20"
+        }
+      ]
+    },
+    {
+      "address": "0326",
+      "sourceName": "Options0326",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "preserve-existing",
+      "disposition": "represented-flag-storage",
+      "definitions": [
+        {
+          "key": "XDFFLAG:00326:01",
+          "id": 596,
+          "title": "Options0326 bit $01 FanRelayControl branch selector",
+          "mask": "01"
+        },
+        {
+          "key": "XDFFLAG:00326:10",
+          "id": 597,
+          "title": "Options0326 bit $10 CamCrankRelation option gate",
+          "mask": "10"
+        },
+        {
+          "key": "XDFFLAG:00326:20",
+          "id": 598,
+          "title": "Options0326 bit $20 O2CrossCheck option gate",
+          "mask": "20"
+        },
+        {
+          "key": "XDFFLAG:00326:80",
+          "id": 599,
+          "title": "Options0326 bit $80 IdleFlareCheck skip option",
+          "mask": "80"
+        }
+      ]
+    },
+    {
+      "address": "032B",
+      "sourceName": "Options032B",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "preserve-existing",
+      "disposition": "represented-flag-storage",
+      "definitions": [
+        {
+          "key": "XDFFLAG:0032B:40",
+          "id": 606,
+          "title": "Options032B bit $40 PnSwitchMonitor and PnSwitchMonitor2 option gate",
+          "mask": "40"
+        }
+      ]
+    },
+    {
+      "address": "0356",
+      "sourceName": "MtvRpmLow",
+      "widthBytes": 2,
+      "unit": "rpmw",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "0358",
+      "sourceName": "MtvRpmHigh",
+      "widthBytes": 2,
+      "unit": "rpmw",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "0365",
+      "sourceName": "MtvCoolantMin",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-SCALARS-16",
+      "disposition": "represented-numeric",
+      "definitions": [
+        {
+          "key": "XDFCONSTANT:00365",
+          "id": 647,
+          "title": "MtvCoolantMin",
+          "displayUnit": "deg C",
+          "formula": "X-128"
+        }
+      ]
+    },
+    {
+      "address": "03D0",
+      "sourceName": "IacHotCoolantMin",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-SCALARS-16",
+      "disposition": "represented-numeric",
+      "definitions": [
+        {
+          "key": "XDFCONSTANT:003D0",
+          "id": 648,
+          "title": "IacHotCoolantMin",
+          "displayUnit": "deg C",
+          "formula": "X-128"
+        }
+      ]
+    },
+    {
+      "address": "03D3",
+      "sourceName": "FanIdleRpmMax",
+      "widthBytes": 1,
+      "unit": "rpm32",
+      "source": "CAL-SCALARS-16",
+      "disposition": "represented-numeric",
+      "definitions": [
+        {
+          "key": "XDFCONSTANT:003D3",
+          "id": 649,
+          "title": "FanIdleRpmMax",
+          "displayUnit": "rpm",
+          "formula": "X*32"
+        }
+      ]
+    },
+    {
+      "address": "0402",
+      "sourceName": "IacLowRpm",
+      "widthBytes": 2,
+      "unit": "rpmw",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "0404",
+      "sourceName": "AcRelayRpmLow",
+      "widthBytes": 2,
+      "unit": "rpmw",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "0411",
+      "sourceName": "AcLaunchCutRpmMax",
+      "widthBytes": 1,
+      "unit": "rpm32",
+      "source": "CAL-SCALARS-16",
+      "disposition": "represented-numeric",
+      "definitions": [
+        {
+          "key": "XDFCONSTANT:00411",
+          "id": 650,
+          "title": "AcLaunchCutRpmMax",
+          "displayUnit": "rpm",
+          "formula": "X*32"
+        }
+      ]
+    },
+    {
+      "address": "0541",
+      "sourceName": "HotRestartCoolantMin",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-SCALARS-16",
+      "disposition": "represented-numeric",
+      "definitions": [
+        {
+          "key": "XDFCONSTANT:00541",
+          "id": 651,
+          "title": "HotRestartCoolantMin",
+          "displayUnit": "deg C",
+          "formula": "X-128"
+        }
+      ]
+    },
+    {
+      "address": "0597",
+      "sourceName": "FuelEventCoolantMax",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-SCALARS-16",
+      "disposition": "represented-numeric",
+      "definitions": [
+        {
+          "key": "XDFCONSTANT:00597",
+          "id": 652,
+          "title": "FuelEventCoolantMax",
+          "displayUnit": "deg C",
+          "formula": "X-128"
+        }
+      ]
+    },
+    {
+      "address": "0645",
+      "sourceName": "CrankFuelCoolantMax",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "0654",
+      "sourceName": "WotFuelK",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "0655",
+      "sourceName": "WotFuelMapOffset",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "CAL-DISCOVERY-23",
+      "disposition": "physical-open",
+      "definitions": []
+    },
+    {
+      "address": "0656",
+      "sourceName": "PartThrottleFuelK",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "0657",
+      "sourceName": "PartThrottleFuelMapOffset",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "CAL-DISCOVERY-23",
+      "disposition": "physical-open",
+      "definitions": []
+    },
+    {
+      "address": "0658",
+      "sourceName": "HotStartCoolantMin",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-SCALARS-16",
+      "disposition": "represented-numeric",
+      "definitions": [
+        {
+          "key": "XDFCONSTANT:00658",
+          "id": 653,
+          "title": "HotStartCoolantMin",
+          "displayUnit": "deg C",
+          "formula": "X-128"
+        }
+      ]
+    },
+    {
+      "address": "0659",
+      "sourceName": "HotStartAirMin",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-SCALARS-16",
+      "disposition": "represented-numeric",
+      "definitions": [
+        {
+          "key": "XDFCONSTANT:00659",
+          "id": 654,
+          "title": "HotStartAirMin",
+          "displayUnit": "deg C",
+          "formula": "X-128"
+        }
+      ]
+    },
+    {
+      "address": "065A",
+      "sourceName": "IdleFuelRpmMax",
+      "widthBytes": 1,
+      "unit": "rpm32",
+      "source": "CAL-SCALARS-16",
+      "disposition": "represented-numeric",
+      "definitions": [
+        {
+          "key": "XDFCONSTANT:0065A",
+          "id": 655,
+          "title": "IdleFuelRpmMax",
+          "displayUnit": "rpm",
+          "formula": "X*32"
+        }
+      ]
+    },
+    {
+      "address": "065B",
+      "sourceName": "IdleFuelMapMax",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "CAL-DISCOVERY-23",
+      "disposition": "physical-open",
+      "definitions": []
+    },
+    {
+      "address": "06EE",
+      "sourceName": "TipInRpmMax",
+      "widthBytes": 1,
+      "unit": "rpm32",
+      "source": "CAL-SCALARS-16",
+      "disposition": "represented-numeric",
+      "definitions": [
+        {
+          "key": "XDFCONSTANT:006EE",
+          "id": 656,
+          "title": "TipInRpmMax",
+          "displayUnit": "rpm",
+          "formula": "X*32"
+        }
+      ]
+    },
+    {
+      "address": "0E58",
+      "sourceName": "DecelRampRpmMin",
+      "widthBytes": 1,
+      "unit": "rpm32",
+      "source": "CAL-SCALARS-16",
+      "disposition": "represented-numeric",
+      "definitions": [
+        {
+          "key": "XDFCONSTANT:00E58",
+          "id": 657,
+          "title": "DecelRampRpmMin",
+          "displayUnit": "rpm",
+          "formula": "X*32"
+        }
+      ]
+    },
+    {
+      "address": "0EBD",
+      "sourceName": "AccelMapRiseOffset",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "CAL-DISCOVERY-23",
+      "disposition": "physical-open",
+      "definitions": []
+    },
+    {
+      "address": "0F44",
+      "sourceName": "WotEnrichCoolantMin",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-SCALARS-16",
+      "disposition": "represented-numeric",
+      "definitions": [
+        {
+          "key": "XDFCONSTANT:00F44",
+          "id": 658,
+          "title": "WotEnrichCoolantMin",
+          "displayUnit": "deg C",
+          "formula": "X-128"
+        }
+      ]
+    },
+    {
+      "address": "0F45",
+      "sourceName": "WotEnrichRpmMin",
+      "widthBytes": 1,
+      "unit": "rpm32",
+      "source": "CAL-SCALARS-16",
+      "disposition": "represented-numeric",
+      "definitions": [
+        {
+          "key": "XDFCONSTANT:00F45",
+          "id": 659,
+          "title": "WotEnrichRpmMin",
+          "displayUnit": "rpm",
+          "formula": "X*32"
+        }
+      ]
+    },
+    {
+      "address": "0F5A",
+      "sourceName": "KnockFuelVacuumMax",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "CAL-DISCOVERY-23",
+      "disposition": "physical-open",
+      "definitions": []
+    },
+    {
+      "address": "0F5B",
+      "sourceName": "KnockFuelCoolantMin",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-SCALARS-16",
+      "disposition": "represented-numeric",
+      "definitions": [
+        {
+          "key": "XDFCONSTANT:00F5B",
+          "id": 660,
+          "title": "KnockFuelCoolantMin",
+          "displayUnit": "deg C",
+          "formula": "X-128"
+        }
+      ]
+    },
+    {
+      "address": "0F5E",
+      "sourceName": "DecelLeanMapDrop",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "CAL-DISCOVERY-23",
+      "disposition": "physical-open",
+      "definitions": []
+    },
+    {
+      "address": "0F6D",
+      "sourceName": "DecelLeanRpmMin",
+      "widthBytes": 1,
+      "unit": "rpm32",
+      "source": "CAL-SCALARS-16",
+      "disposition": "represented-numeric",
+      "definitions": [
+        {
+          "key": "XDFCONSTANT:00F6D",
+          "id": 661,
+          "title": "DecelLeanRpmMin",
+          "displayUnit": "rpm",
+          "formula": "X*32"
+        }
+      ]
+    },
+    {
+      "address": "0F71",
+      "sourceName": "DecelLeanRpmMargin",
+      "widthBytes": 2,
+      "unit": "rpmw",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "10F8",
+      "sourceName": "RevLimit",
+      "widthBytes": 1,
+      "unit": "rpm32",
+      "source": "preserve-existing",
+      "disposition": "represented-numeric",
+      "definitions": [
+        {
+          "key": "XDFCONSTANT:010F8",
+          "id": 577,
+          "title": "Rev Limit Resume (DriveFlags.5 set)",
+          "displayUnit": "rpm",
+          "formula": "X*32"
+        }
+      ],
+      "titleDisposition": "preserved-existing-display-title; semantic naming review deferred"
+    },
+    {
+      "address": "10F9",
+      "sourceName": "RevLimitActive",
+      "widthBytes": 1,
+      "unit": "rpm32",
+      "source": "preserve-existing",
+      "disposition": "represented-numeric",
+      "definitions": [
+        {
+          "key": "XDFCONSTANT:010F9",
+          "id": 578,
+          "title": "Rev Limit Cut (DriveFlags.5 set)",
+          "displayUnit": "rpm",
+          "formula": "X*32"
+        }
+      ],
+      "titleDisposition": "preserved-existing-display-title; semantic naming review deferred"
+    },
+    {
+      "address": "10FA",
+      "sourceName": "RevLimitAlt",
+      "widthBytes": 1,
+      "unit": "rpm32",
+      "source": "preserve-existing",
+      "disposition": "represented-numeric",
+      "definitions": [
+        {
+          "key": "XDFCONSTANT:010FA",
+          "id": 579,
+          "title": "Rev Limit Resume (DriveFlags.5 clear)",
+          "displayUnit": "rpm",
+          "formula": "X*32"
+        }
+      ],
+      "titleDisposition": "preserved-existing-display-title; semantic naming review deferred"
+    },
+    {
+      "address": "10FB",
+      "sourceName": "RevLimitActiveAlt",
+      "widthBytes": 1,
+      "unit": "rpm32",
+      "source": "preserve-existing",
+      "disposition": "represented-numeric",
+      "definitions": [
+        {
+          "key": "XDFCONSTANT:010FB",
+          "id": 580,
+          "title": "Rev Limit Cut (DriveFlags.5 clear)",
+          "displayUnit": "rpm",
+          "formula": "X*32"
+        }
+      ],
+      "titleDisposition": "preserved-existing-display-title; semantic naming review deferred"
+    },
+    {
+      "address": "1103",
+      "sourceName": "EventFuelMapMin",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "CAL-DISCOVERY-23",
+      "disposition": "physical-open",
+      "definitions": []
+    },
+    {
+      "address": "1195",
+      "sourceName": "IdleFlareCoolantMin",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-SCALARS-16",
+      "disposition": "represented-numeric",
+      "definitions": [
+        {
+          "key": "XDFCONSTANT:01195",
+          "id": 662,
+          "title": "IdleFlareCoolantMin",
+          "displayUnit": "deg C",
+          "formula": "X-128"
+        }
+      ]
+    },
+    {
+      "address": "1196",
+      "sourceName": "IdleFlareRpmOn",
+      "widthBytes": 1,
+      "unit": "rpm32",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "1197",
+      "sourceName": "IdleFlareRpmOff",
+      "widthBytes": 1,
+      "unit": "rpm32",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "1198",
+      "sourceName": "IdleFlareAcRpmOn",
+      "widthBytes": 1,
+      "unit": "rpm32",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "1199",
+      "sourceName": "IdleFlareAcRpmOff",
+      "widthBytes": 1,
+      "unit": "rpm32",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "11AA",
+      "sourceName": "O2WarmDelayCoolant",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "11AD",
+      "sourceName": "O2DelayCoolantMax",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-SCALARS-16",
+      "disposition": "represented-numeric",
+      "definitions": [
+        {
+          "key": "XDFCONSTANT:011AD",
+          "id": 663,
+          "title": "O2DelayCoolantMax",
+          "displayUnit": "deg C",
+          "formula": "X-128"
+        }
+      ]
+    },
+    {
+      "address": "11B3",
+      "sourceName": "O2MemMapHyst",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "CAL-DISCOVERY-23",
+      "disposition": "physical-open",
+      "definitions": []
+    },
+    {
+      "address": "11B4",
+      "sourceName": "O2MemRpmSplit",
+      "widthBytes": 1,
+      "unit": "rpm32",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "11B5",
+      "sourceName": "O2MemRpmHyst",
+      "widthBytes": 1,
+      "unit": "rpm32",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "11B6",
+      "sourceName": "O2IdleRpmMargin",
+      "widthBytes": 1,
+      "unit": "rpm32",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "11B8",
+      "sourceName": "SparkRpmFlagHyst",
+      "widthBytes": 1,
+      "unit": "rpm32",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "11BC",
+      "sourceName": "O2CellResetVacuumMax",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "CAL-DISCOVERY-23",
+      "disposition": "physical-open",
+      "definitions": []
+    },
+    {
+      "address": "11CE",
+      "sourceName": "O2LearnMapMax",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "CAL-DISCOVERY-23",
+      "disposition": "physical-open",
+      "definitions": []
+    },
+    {
+      "address": "11CF",
+      "sourceName": "O2MapMin",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "CAL-DISCOVERY-23",
+      "disposition": "physical-open",
+      "definitions": []
+    },
+    {
+      "address": "11D0",
+      "sourceName": "O2LearnRpmMax",
+      "widthBytes": 1,
+      "unit": "rpm32",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "11D1",
+      "sourceName": "O2LearnRpmHyst",
+      "widthBytes": 1,
+      "unit": "rpm32",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "11E6",
+      "sourceName": "ThermostatCoolant",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-SCALARS-16",
+      "disposition": "represented-numeric",
+      "definitions": [
+        {
+          "key": "XDFCONSTANT:011E6",
+          "id": 664,
+          "title": "ThermostatCoolant",
+          "displayUnit": "deg C",
+          "formula": "X-128"
+        }
+      ]
+    },
+    {
+      "address": "11E7",
+      "sourceName": "O2ColdStartCoolant",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "1284",
+      "sourceName": "O2DownEnableCoolant",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "1285",
+      "sourceName": "O2SlowEnableCoolant",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "12D8",
+      "sourceName": "O2CellRpmLow",
+      "widthBytes": 2,
+      "unit": "rpmw",
+      "source": "CAL-DISCOVERY-19",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "12DA",
+      "sourceName": "O2CellRpmHigh",
+      "widthBytes": 2,
+      "unit": "rpmw",
+      "source": "CAL-DISCOVERY-19",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "12DC",
+      "sourceName": "O2CellRpmHyst",
+      "widthBytes": 2,
+      "unit": "rpmw",
+      "source": "CAL-DISCOVERY-19",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "12DE",
+      "sourceName": "O2CellMapLow",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "CAL-DISCOVERY-23",
+      "disposition": "physical-open",
+      "definitions": []
+    },
+    {
+      "address": "12DF",
+      "sourceName": "O2CellMapHigh",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "CAL-DISCOVERY-23",
+      "disposition": "physical-open",
+      "definitions": []
+    },
+    {
+      "address": "12E0",
+      "sourceName": "O2CellMapHyst",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "CAL-DISCOVERY-23",
+      "disposition": "physical-open",
+      "definitions": []
+    },
+    {
+      "address": "1384",
+      "sourceName": "PurgeMapMax",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "CAL-DISCOVERY-23",
+      "disposition": "physical-open",
+      "definitions": []
+    },
+    {
+      "address": "1385",
+      "sourceName": "PurgeBattTempMin",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-DISCOVERY-22",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "1386",
+      "sourceName": "PurgeBattTempMax",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-DISCOVERY-22",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "1389",
+      "sourceName": "PurgeCoolantMin",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-SCALARS-16",
+      "disposition": "represented-numeric",
+      "definitions": [
+        {
+          "key": "XDFCONSTANT:01389",
+          "id": 665,
+          "title": "PurgeCoolantMin",
+          "displayUnit": "deg C",
+          "formula": "X-128"
+        }
+      ]
+    },
+    {
+      "address": "13B9",
+      "sourceName": "PurgeVacuumMin",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "CAL-DISCOVERY-23",
+      "disposition": "physical-open",
+      "definitions": []
+    },
+    {
+      "address": "1463",
+      "sourceName": "FuelEventCoolantMin",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-SCALARS-16",
+      "disposition": "represented-numeric",
+      "definitions": [
+        {
+          "key": "XDFCONSTANT:01463",
+          "id": 666,
+          "title": "FuelEventCoolantMin",
+          "displayUnit": "deg C",
+          "formula": "X-128"
+        }
+      ]
+    },
+    {
+      "address": "1464",
+      "sourceName": "FuelEventRpmAboveIdle",
+      "widthBytes": 1,
+      "unit": "rpm32",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "1470",
+      "sourceName": "EventCellRpmLow",
+      "widthBytes": 2,
+      "unit": "rpmw",
+      "source": "CAL-DISCOVERY-19",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "1472",
+      "sourceName": "EventCellRpmHigh",
+      "widthBytes": 2,
+      "unit": "rpmw",
+      "source": "CAL-DISCOVERY-19",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "1474",
+      "sourceName": "EventCellMapLow",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "CAL-DISCOVERY-23",
+      "disposition": "physical-open",
+      "definitions": []
+    },
+    {
+      "address": "1475",
+      "sourceName": "EventCellMapHigh",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "CAL-DISCOVERY-23",
+      "disposition": "physical-open",
+      "definitions": []
+    },
+    {
+      "address": "1481",
+      "sourceName": "EventCellMapHyst",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "CAL-DISCOVERY-23",
+      "disposition": "physical-open",
+      "definitions": []
+    },
+    {
+      "address": "1482",
+      "sourceName": "EventCellRpmHyst",
+      "widthBytes": 2,
+      "unit": "rpmw",
+      "source": "CAL-DISCOVERY-19",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "1484",
+      "sourceName": "HotEngineCoolantMin",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-SCALARS-16",
+      "disposition": "represented-numeric",
+      "definitions": [
+        {
+          "key": "XDFCONSTANT:01484",
+          "id": 667,
+          "title": "HotEngineCoolantMin",
+          "displayUnit": "deg C",
+          "formula": "X-128"
+        }
+      ]
+    },
+    {
+      "address": "1485",
+      "sourceName": "HotEngineRpmMin",
+      "widthBytes": 1,
+      "unit": "rpm32",
+      "source": "CAL-SCALARS-16",
+      "disposition": "represented-numeric",
+      "definitions": [
+        {
+          "key": "XDFCONSTANT:01485",
+          "id": 668,
+          "title": "HotEngineRpmMin",
+          "displayUnit": "rpm",
+          "formula": "X*32"
+        }
+      ]
+    },
+    {
+      "address": "1486",
+      "sourceName": "HotEngineMapMin",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "CAL-DISCOVERY-23",
+      "disposition": "physical-open",
+      "definitions": []
+    },
+    {
+      "address": "19AB",
+      "sourceName": "TipInBaroMin",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "CAL-DISCOVERY-23",
+      "disposition": "physical-open",
+      "definitions": []
+    },
+    {
+      "address": "19AC",
+      "sourceName": "TipInAirTempMin",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-SCALARS-16",
+      "disposition": "represented-numeric",
+      "definitions": [
+        {
+          "key": "XDFCONSTANT:019AC",
+          "id": 669,
+          "title": "TipInAirTempMin",
+          "displayUnit": "deg C",
+          "formula": "X-128"
+        }
+      ]
+    },
+    {
+      "address": "19AD",
+      "sourceName": "TipInCoolantMin",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-SCALARS-16",
+      "disposition": "represented-numeric",
+      "definitions": [
+        {
+          "key": "XDFCONSTANT:019AD",
+          "id": 670,
+          "title": "TipInCoolantMin",
+          "displayUnit": "deg C",
+          "formula": "X-128"
+        }
+      ]
+    },
+    {
+      "address": "19AE",
+      "sourceName": "TipInMapMin",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "CAL-DISCOVERY-23",
+      "disposition": "physical-open",
+      "definitions": []
+    },
+    {
+      "address": "19AF",
+      "sourceName": "TipInRpmBelowTarget",
+      "widthBytes": 2,
+      "unit": "rpmw",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "19B1",
+      "sourceName": "TipInRpmAboveTarget",
+      "widthBytes": 2,
+      "unit": "rpmw",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "19C8",
+      "sourceName": "TipInBaroMinKnock",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "CAL-DISCOVERY-23",
+      "disposition": "physical-open",
+      "definitions": []
+    },
+    {
+      "address": "19C9",
+      "sourceName": "TipInAirTempMinKnock",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-SCALARS-16",
+      "disposition": "represented-numeric",
+      "definitions": [
+        {
+          "key": "XDFCONSTANT:019C9",
+          "id": 671,
+          "title": "TipInAirTempMinKnock",
+          "displayUnit": "deg C",
+          "formula": "X-128"
+        }
+      ]
+    },
+    {
+      "address": "19CA",
+      "sourceName": "TipInCoolantMinKnock",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-SCALARS-16",
+      "disposition": "represented-numeric",
+      "definitions": [
+        {
+          "key": "XDFCONSTANT:019CA",
+          "id": 672,
+          "title": "TipInCoolantMinKnock",
+          "displayUnit": "deg C",
+          "formula": "X-128"
+        }
+      ]
+    },
+    {
+      "address": "19CB",
+      "sourceName": "TipInMapMinKnock",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "CAL-DISCOVERY-23",
+      "disposition": "physical-open",
+      "definitions": []
+    },
+    {
+      "address": "19CC",
+      "sourceName": "TipInRpmBelowTargetKnock",
+      "widthBytes": 2,
+      "unit": "rpmw",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "19CE",
+      "sourceName": "TipInRpmAboveTargetKnock",
+      "widthBytes": 2,
+      "unit": "rpmw",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "1A04",
+      "sourceName": "AfterStartRetardBaroMin",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "CAL-DISCOVERY-23",
+      "disposition": "physical-open",
+      "definitions": []
+    },
+    {
+      "address": "1A07",
+      "sourceName": "AfterStartSparkRpmBand",
+      "widthBytes": 2,
+      "unit": "rpmw",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "1AD6",
+      "sourceName": "SparkRpmFlagMin",
+      "widthBytes": 1,
+      "unit": "rpm32",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "1ADA",
+      "sourceName": "SparkHookCoolantMin",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-SCALARS-16",
+      "disposition": "represented-numeric",
+      "definitions": [
+        {
+          "key": "XDFCONSTANT:01ADA",
+          "id": 673,
+          "title": "SparkHookCoolantMin",
+          "displayUnit": "deg C",
+          "formula": "X-128"
+        }
+      ]
+    },
+    {
+      "address": "1BBD",
+      "sourceName": "SurgeMapMin",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "CAL-DISCOVERY-23",
+      "disposition": "physical-open",
+      "definitions": []
+    },
+    {
+      "address": "1BC1",
+      "sourceName": "SurgeCoolantMin",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-SCALARS-16",
+      "disposition": "represented-numeric",
+      "definitions": [
+        {
+          "key": "XDFCONSTANT:01BC1",
+          "id": 674,
+          "title": "SurgeCoolantMin",
+          "displayUnit": "deg C",
+          "formula": "X-128"
+        }
+      ]
+    },
+    {
+      "address": "1C61",
+      "sourceName": "KnockLearnCoolantMin",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-SCALARS-16",
+      "disposition": "represented-numeric",
+      "definitions": [
+        {
+          "key": "XDFCONSTANT:01C61",
+          "id": 675,
+          "title": "KnockLearnCoolantMin",
+          "displayUnit": "deg C",
+          "formula": "X-128"
+        }
+      ]
+    },
+    {
+      "address": "1C71",
+      "sourceName": "KnockLearnRpmBand",
+      "widthBytes": 2,
+      "unit": "rpmw",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "1C74",
+      "sourceName": "KnockLearnAirTempMax",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-SCALARS-16",
+      "disposition": "represented-numeric",
+      "definitions": [
+        {
+          "key": "XDFCONSTANT:01C74",
+          "id": 676,
+          "title": "KnockLearnAirTempMax",
+          "displayUnit": "deg C",
+          "formula": "X-128"
+        }
+      ]
+    },
+    {
+      "address": "1CAF",
+      "sourceName": "KnockRetardMaxRpmMin",
+      "widthBytes": 1,
+      "unit": "rpm32",
+      "source": "CAL-SCALARS-16",
+      "disposition": "represented-numeric",
+      "definitions": [
+        {
+          "key": "XDFCONSTANT:01CAF",
+          "id": 677,
+          "title": "KnockRetardMaxRpmMin",
+          "displayUnit": "rpm",
+          "formula": "X*32"
+        }
+      ]
+    },
+    {
+      "address": "1CB1",
+      "sourceName": "KnockRetardMaxRpm2",
+      "widthBytes": 1,
+      "unit": "rpm32",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "1CB2",
+      "sourceName": "KnockRetardMaxLow",
+      "widthBytes": 1,
+      "unit": "sparks",
+      "source": "CAL-DISCOVERY-22",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "1CCA",
+      "sourceName": "KnockBandMapBase",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "CAL-DISCOVERY-23",
+      "disposition": "physical-open",
+      "definitions": []
+    },
+    {
+      "address": "1CCF",
+      "sourceName": "KnockBandMapStep",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "CAL-DISCOVERY-23",
+      "disposition": "physical-open",
+      "definitions": []
+    },
+    {
+      "address": "1CD0",
+      "sourceName": "KnockBandRpmStep",
+      "widthBytes": 1,
+      "unit": "rpm32",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "1CD8",
+      "sourceName": "KnockCoolantMin",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-SCALARS-16",
+      "disposition": "represented-numeric",
+      "definitions": [
+        {
+          "key": "XDFCONSTANT:01CD8",
+          "id": 678,
+          "title": "KnockCoolantMin",
+          "displayUnit": "deg C",
+          "formula": "X-128"
+        }
+      ]
+    },
+    {
+      "address": "1D2C",
+      "sourceName": "EventSparkInit",
+      "widthBytes": 1,
+      "unit": "sparks",
+      "source": "CAL-DISCOVERY-22",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "1DA7",
+      "sourceName": "IacCrankRpm",
+      "widthBytes": 1,
+      "unit": "rpm32",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "1DBB",
+      "sourceName": "IdleMapLearnedMin",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "CAL-DISCOVERY-23",
+      "disposition": "physical-open",
+      "definitions": []
+    },
+    {
+      "address": "1DBC",
+      "sourceName": "IdleMapLearnedMax",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "CAL-DISCOVERY-23",
+      "disposition": "physical-open",
+      "definitions": []
+    },
+    {
+      "address": "1DCC",
+      "sourceName": "IdleRampAirMin",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "1DCD",
+      "sourceName": "IdleHotAirOff",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "1DCE",
+      "sourceName": "IdleHotAirOn",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "1DCF",
+      "sourceName": "IdleRampAirMinOff",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "1DD0",
+      "sourceName": "IdleRampBattTempMaxOff",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-DISCOVERY-22",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "1DD1",
+      "sourceName": "IdleRampBattTempMax",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-DISCOVERY-22",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "1DD2",
+      "sourceName": "IdleRampBattTempMinOff",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-DISCOVERY-22",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "1DD3",
+      "sourceName": "IdleRampBattTempMin",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-DISCOVERY-22",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "1DD4",
+      "sourceName": "IdleRampBaroMin",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "CAL-DISCOVERY-23",
+      "disposition": "physical-open",
+      "definitions": []
+    },
+    {
+      "address": "1DD5",
+      "sourceName": "IdleRampCoolantMinOff",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "1DD6",
+      "sourceName": "IdleRampCoolantMin",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "1DD7",
+      "sourceName": "IdleRampCoolantMaxOff",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "1DD8",
+      "sourceName": "IdleRampCoolantMax",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "1DD9",
+      "sourceName": "IdleRampVoltsMargin",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "CAL-DISCOVERY-23",
+      "disposition": "physical-open",
+      "definitions": []
+    },
+    {
+      "address": "1DDA",
+      "sourceName": "IdleRampVoltsMarginOn",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "CAL-DISCOVERY-23",
+      "disposition": "physical-open",
+      "definitions": []
+    },
+    {
+      "address": "1DE6",
+      "sourceName": "IacGearRpmEnd",
+      "widthBytes": 2,
+      "unit": "rpmw",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "1E11",
+      "sourceName": "IacDroopMargin",
+      "widthBytes": 2,
+      "unit": "rpmw",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "1E13",
+      "sourceName": "IacDroopMargin2",
+      "widthBytes": 2,
+      "unit": "rpmw",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "1E16",
+      "sourceName": "IdleErrorCoarseMin",
+      "widthBytes": 2,
+      "unit": "rpmw",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "1F40",
+      "sourceName": "ShiftIdleRpmMargin",
+      "widthBytes": 2,
+      "unit": "rpmw",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "1F42",
+      "sourceName": "IacGearCoolantMax",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-SCALARS-16",
+      "disposition": "represented-numeric",
+      "definitions": [
+        {
+          "key": "XDFCONSTANT:01F42",
+          "id": 679,
+          "title": "IacGearCoolantMax",
+          "displayUnit": "deg C",
+          "formula": "X-128"
+        }
+      ]
+    },
+    {
+      "address": "1F43",
+      "sourceName": "ShiftIdleCoolantMin",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-SCALARS-16",
+      "disposition": "represented-numeric",
+      "definitions": [
+        {
+          "key": "XDFCONSTANT:01F43",
+          "id": 680,
+          "title": "ShiftIdleCoolantMin",
+          "displayUnit": "deg C",
+          "formula": "X-128"
+        }
+      ]
+    },
+    {
+      "address": "1FA4",
+      "sourceName": "IacKickRpmMax",
+      "widthBytes": 1,
+      "unit": "rpm32",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "2068",
+      "sourceName": "IacRollCoolantMin",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-SCALARS-16",
+      "disposition": "represented-numeric",
+      "definitions": [
+        {
+          "key": "XDFCONSTANT:02068",
+          "id": 681,
+          "title": "IacRollCoolantMin",
+          "displayUnit": "deg C",
+          "formula": "X-128"
+        }
+      ]
+    },
+    {
+      "address": "2160",
+      "sourceName": "IacDecelRefOffset",
+      "widthBytes": 2,
+      "unit": "rpmw",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "2162",
+      "sourceName": "IacDecelTargetMax",
+      "widthBytes": 2,
+      "unit": "rpmw",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "2164",
+      "sourceName": "IacRollTargetAdder",
+      "widthBytes": 2,
+      "unit": "rpmw",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "2168",
+      "sourceName": "IacRollTargetAdder2",
+      "widthBytes": 2,
+      "unit": "rpmw",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "216B",
+      "sourceName": "IdleStableCoolantMin",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-SCALARS-16",
+      "disposition": "represented-numeric",
+      "definitions": [
+        {
+          "key": "XDFCONSTANT:0216B",
+          "id": 682,
+          "title": "IdleStableCoolantMin",
+          "displayUnit": "deg C",
+          "formula": "X-128"
+        }
+      ]
+    },
+    {
+      "address": "216C",
+      "sourceName": "IdleStableRpmBand",
+      "widthBytes": 1,
+      "unit": "rpm32",
+      "source": "source-qualified-digital-rpm",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "216D",
+      "sourceName": "IacCoastMapMax",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "CAL-DISCOVERY-23",
+      "disposition": "physical-open",
+      "definitions": []
+    },
+    {
+      "address": "2170",
+      "sourceName": "IdleTargetFault",
+      "widthBytes": 1,
+      "unit": "rpm8",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "2172",
+      "sourceName": "IdleUnderTargetMargin",
+      "widthBytes": 2,
+      "unit": "rpmw",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "2301",
+      "sourceName": "SpeedCtlRpmJump",
+      "widthBytes": 2,
+      "unit": "rpmw",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "2303",
+      "sourceName": "SpeedCtlRpmJumpMinRpm",
+      "widthBytes": 2,
+      "unit": "rpmw",
+      "source": "CAL-SCALARS-16",
+      "disposition": "represented-numeric",
+      "definitions": [
+        {
+          "key": "XDFCONSTANT:02303",
+          "id": 683,
+          "title": "SpeedCtlRpmJumpMinRpm",
+          "displayUnit": "rpm",
+          "formula": "X/8"
+        }
+      ]
+    },
+    {
+      "address": "2311",
+      "sourceName": "IdleLowVoltsMin",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "CAL-DISCOVERY-23",
+      "disposition": "physical-open",
+      "definitions": []
+    },
+    {
+      "address": "244A",
+      "sourceName": "MonSteadyCoolantMin",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-SCALARS-16",
+      "disposition": "represented-numeric",
+      "definitions": [
+        {
+          "key": "XDFCONSTANT:0244A",
+          "id": 684,
+          "title": "MonSteadyCoolantMin",
+          "displayUnit": "deg C",
+          "formula": "X-128"
+        }
+      ]
+    },
+    {
+      "address": "244B",
+      "sourceName": "MonSteadyMapDelta",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "CAL-DISCOVERY-23",
+      "disposition": "physical-open",
+      "definitions": []
+    },
+    {
+      "address": "244F",
+      "sourceName": "MonSteadyRpmMin",
+      "widthBytes": 1,
+      "unit": "rpm32",
+      "source": "CAL-SCALARS-16",
+      "disposition": "represented-numeric",
+      "definitions": [
+        {
+          "key": "XDFCONSTANT:0244F",
+          "id": 685,
+          "title": "MonSteadyRpmMin",
+          "displayUnit": "rpm",
+          "formula": "X*32"
+        }
+      ]
+    },
+    {
+      "address": "2450",
+      "sourceName": "MonSteadyRpmHighMin",
+      "widthBytes": 1,
+      "unit": "rpm32",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "2451",
+      "sourceName": "MonSteadyRpmLowMax",
+      "widthBytes": 1,
+      "unit": "rpm32",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "2452",
+      "sourceName": "MonSteadyRpmHighMax",
+      "widthBytes": 1,
+      "unit": "rpm32",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "248E",
+      "sourceName": "VacLeakRpmMin",
+      "widthBytes": 1,
+      "unit": "rpm32",
+      "source": "CAL-SCALARS-16",
+      "disposition": "represented-numeric",
+      "definitions": [
+        {
+          "key": "XDFCONSTANT:0248E",
+          "id": 686,
+          "title": "VacLeakRpmMin",
+          "displayUnit": "rpm",
+          "formula": "X*32"
+        }
+      ]
+    },
+    {
+      "address": "248F",
+      "sourceName": "VacLeakRecoverRpmMax",
+      "widthBytes": 1,
+      "unit": "rpm32",
+      "source": "CAL-SCALARS-16",
+      "disposition": "represented-numeric",
+      "definitions": [
+        {
+          "key": "XDFCONSTANT:0248F",
+          "id": 687,
+          "title": "VacLeakRecoverRpmMax",
+          "displayUnit": "rpm",
+          "formula": "X*32"
+        }
+      ]
+    },
+    {
+      "address": "2491",
+      "sourceName": "ExpectedMapRpmMin",
+      "widthBytes": 1,
+      "unit": "rpm32",
+      "source": "CAL-SCALARS-16",
+      "disposition": "represented-numeric",
+      "definitions": [
+        {
+          "key": "XDFCONSTANT:02491",
+          "id": 688,
+          "title": "ExpectedMapRpmMin",
+          "displayUnit": "rpm",
+          "formula": "X*32"
+        }
+      ]
+    },
+    {
+      "address": "2531",
+      "sourceName": "O2MonCoolantMin",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-SCALARS-16",
+      "disposition": "represented-numeric",
+      "definitions": [
+        {
+          "key": "XDFCONSTANT:02531",
+          "id": 689,
+          "title": "O2MonCoolantMin",
+          "displayUnit": "deg C",
+          "formula": "X-128"
+        }
+      ]
+    },
+    {
+      "address": "2534",
+      "sourceName": "O2MonRpmBand",
+      "widthBytes": 2,
+      "unit": "rpmw",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "2653",
+      "sourceName": "MisfireIdleMargin",
+      "widthBytes": 2,
+      "unit": "rpmw",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "26A8",
+      "sourceName": "MisfireColdStartMax",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "26A9",
+      "sourceName": "MisfireColdStartMin",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "26AA",
+      "sourceName": "MisfireCoolantLimit",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "26AB",
+      "sourceName": "MisfireCoolantLimit2",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "26AC",
+      "sourceName": "MisfireMapChangeMax",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "CAL-DISCOVERY-23",
+      "disposition": "physical-open",
+      "definitions": []
+    },
+    {
+      "address": "26B4",
+      "sourceName": "MisfireSparkMin",
+      "widthBytes": 1,
+      "unit": "sparks",
+      "source": "CAL-DISCOVERY-22",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "26D4",
+      "sourceName": "MisfireIdleCoolantMax",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-SCALARS-16",
+      "disposition": "represented-numeric",
+      "definitions": [
+        {
+          "key": "XDFCONSTANT:026D4",
+          "id": 690,
+          "title": "MisfireIdleCoolantMax",
+          "displayUnit": "deg C",
+          "formula": "X-128"
+        }
+      ]
+    },
+    {
+      "address": "26D6",
+      "sourceName": "MisfireIdleMapMax",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "CAL-DISCOVERY-23",
+      "disposition": "physical-open",
+      "definitions": []
+    },
+    {
+      "address": "26D7",
+      "sourceName": "MisfireIdleRpmMax",
+      "widthBytes": 1,
+      "unit": "rpm32",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "26D8",
+      "sourceName": "MisfireIdleRpmMin",
+      "widthBytes": 1,
+      "unit": "rpm32",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "294F",
+      "sourceName": "LdpBattTempMax",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-DISCOVERY-22",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "2950",
+      "sourceName": "LdpBattTempMin",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-DISCOVERY-22",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "2953",
+      "sourceName": "LdpVoltsMax",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "CAL-DISCOVERY-23",
+      "disposition": "physical-open",
+      "definitions": []
+    },
+    {
+      "address": "2954",
+      "sourceName": "LdpVoltsMin",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "CAL-DISCOVERY-23",
+      "disposition": "physical-open",
+      "definitions": []
+    },
+    {
+      "address": "2955",
+      "sourceName": "LdpVacuumMin",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "CAL-DISCOVERY-23",
+      "disposition": "physical-open",
+      "definitions": []
+    },
+    {
+      "address": "2969",
+      "sourceName": "LdpVacuumMin2",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "CAL-DISCOVERY-23",
+      "disposition": "physical-open",
+      "definitions": []
+    },
+    {
+      "address": "3D2A",
+      "sourceName": "O2NoActivityStartCoolantMax",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "3D32",
+      "sourceName": "AirTempFaultValue",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "3D79",
+      "sourceName": "WotLeanRpmMin",
+      "widthBytes": 2,
+      "unit": "rpmw",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "3D7C",
+      "sourceName": "WotLeanFallbackRpm",
+      "widthBytes": 2,
+      "unit": "rpmw",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "3D7E",
+      "sourceName": "WotLeanFallbackRpmOff",
+      "widthBytes": 2,
+      "unit": "rpmw",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "3D87",
+      "sourceName": "CamCheckMapMin",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "CAL-DISCOVERY-23",
+      "disposition": "physical-open",
+      "definitions": []
+    },
+    {
+      "address": "3D8B",
+      "sourceName": "CoolantFaultValue",
+      "widthBytes": 1,
+      "unit": "tempc",
+      "source": "CAL-DISCOVERY-20",
+      "disposition": "source-qualified-review-only",
+      "definitions": []
+    },
+    {
+      "address": "3DBA",
+      "sourceName": "ChargeMonVoltsMargin",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "CAL-DISCOVERY-23",
+      "disposition": "physical-open",
+      "definitions": []
+    },
+    {
+      "address": "3DBB",
+      "sourceName": "ChargeMonRpmMin",
+      "widthBytes": 1,
+      "unit": "rpm32",
+      "source": "CAL-SCALARS-16",
+      "disposition": "represented-numeric",
+      "definitions": [
+        {
+          "key": "XDFCONSTANT:03DBB",
+          "id": 691,
+          "title": "ChargeMonRpmMin",
+          "displayUnit": "rpm",
+          "formula": "X*32"
+        }
+      ]
+    },
+    {
+      "address": "3DBF",
+      "sourceName": "BattLowVolts",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "CAL-DISCOVERY-23",
+      "disposition": "physical-open",
+      "definitions": []
+    },
+    {
+      "address": "3DC0",
+      "sourceName": "BattLowVoltsClear",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "CAL-DISCOVERY-23",
+      "disposition": "physical-open",
+      "definitions": []
+    },
+    {
+      "address": "3DCA",
+      "sourceName": "MapCheckBaroMax",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "CAL-DISCOVERY-23",
+      "disposition": "physical-open",
+      "definitions": []
+    },
+    {
+      "address": "3DCB",
+      "sourceName": "MapCheckVacuumMin",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "CAL-DISCOVERY-23",
+      "disposition": "physical-open",
+      "definitions": []
+    },
+    {
+      "address": "3DCC",
+      "sourceName": "MapCheckVacuumMinAlt",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "CAL-DISCOVERY-23",
+      "disposition": "physical-open",
+      "definitions": []
+    },
+    {
+      "address": "3DD9",
+      "sourceName": "MapLimpOffset",
+      "widthBytes": 1,
+      "unit": "raw",
+      "source": "CAL-DISCOVERY-23",
+      "disposition": "physical-open",
+      "definitions": []
+    }
+  ]
+}
