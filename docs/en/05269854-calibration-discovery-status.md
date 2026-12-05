@@ -1,4 +1,4 @@
-# 05269854 calibration discovery — consolidated status through CAL64
+# 05269854 calibration discovery — consolidated status through CAL65
 
 Updated 2026-12-05. Scope: SBEC3 stock 05269854, read-only calibration discovery and isolated research XDF generator. This is the consolidated navigation/status report, not a replacement for the underlying evidence or a new release approval. Earlier native counts are taken from the linked published protocols; they were not rerun as part of CAL48–60. S01 OPEN.
 
@@ -74,6 +74,8 @@ CAL62 aggregate overlap analysis: 219 feasible integer overlap counts; at least 
 **CAL63 provenance gate:** both recovered full original copies match ROM SHA-256 and CAL56 Git blob; all four CPU16/ISA pins match. The actual documented 272-byte slice differs from the historical excerpt hash, and none of 130801 contiguous windows matches that historical hash. Independent isolated scratch nominal check aborted at the existing integrity guard, with no completed numerical evidence. Historical CAL56–62 observations remain documented, but stock-image correspondence and unsigned/signed Lookup2D qualification require provenance reconciliation. Numerical reproduction BLOCKED_PROVENANCE; S01 OPEN. [CAL63](05269854-calibration-discovery-63.md).
 
 CAL64 recovery census: rehashed both original copies; confirmed CAL63 discrepancy. Three recovered ZIP archives, 939 non-directory members, no 272-byte member; no loose 272-byte file under /mnt/data. Six indexed GitHub text references to the historical pin, no recovered artifact or acquisition log. Scoped search only. Numerical reproduction remains BLOCKED_PROVENANCE; no new execution. [CAL64](05269854-calibration-discovery-64.md).
+
+CAL65 independent reference: arithmetic-only sweep of all 16809345 signed-delta/span/progress tuples, 635841 integral rational results, zero discrepancies in seven numerical properties. Canonical endpoints plus integer translation identity, not an exhaustive execution of every endpoint pair or an OEM contract validation. Historical provenance gate unchanged; no new ECU execution. [CAL65](05269854-calibration-discovery-65.md).
 
 ## Open work, ordered
 
