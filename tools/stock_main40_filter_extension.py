@@ -49,3 +49,4 @@ for v,entry in V.items():
  assert traces[0]==traces[1]
  print(v,'PASS',len(CASES),'isolated + 896 history per mode; trace',traces[0][:16],flush=True)
 print('PASS isolated per ROM',len(CASES),'isolated executions',total,'history executions',history,'total',total+history,'wrong oracle checks',negative,'guard stops',guard,'body bytes',len(common))
+
