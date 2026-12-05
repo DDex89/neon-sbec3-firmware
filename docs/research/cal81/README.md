@@ -21,3 +21,12 @@ python tools/test_research_xdf_full_geometry_05269854.py docs/research/cal81/052
 Envelope PASS. Full research table geometry PASS: 347 ordinary tables and exactly one separately inventoried condition-list node. 15/15 regression checks PASS (one positive, 14 in-memory negative controls). Original ordinary-table-only geometry validator intentionally remains FAIL for this complete research XDF. It is unchanged. The full geometry gate validates the separately declared class explicitly and rejects unknown extras; it does not certify physical units, condition semantics, firmware behavior or TunerPro compatibility. Windows/TunerPro DEFERRED_POST_S01. S01 OPEN.
 
 See [CAL81](../../en/05269854-calibration-discovery-81.md) and [CAL82](../../en/05269854-calibration-discovery-82.md).
+
+## Combined pinned-snapshot check (CAL83)
+
+```sh
+python tools/verify_cal81_snapshot.py
+python tools/test_verify_cal81_snapshot.py
+```
+
+Combined verifier PASS; 8/8 CLI regression scenarios PASS in two native Linux runs, including six changed/missing-file controls. Exact historical snapshot only; not a release qualification. See [CAL83](../../en/05269854-calibration-discovery-83.md).
