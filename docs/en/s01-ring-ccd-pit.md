@@ -117,3 +117,25 @@ Only the five previously qualified ordinary sensor/empty-frame categories were i
 [Executed runner](https://github.com/DDex89/neon-sbec3-firmware/blob/5db35032282c6d32064b4c796ff717c135c76ad3/tools/stock_s01_ccd_climate_audit.py), Git blob 8499707c644248253be3f6907463471dfb777bf3, SHA-256 5b03cfb334a057c56df749799ac15ab2e5d6914ede99fb098f8bcffa58f3a261; published blob matches executed file. Python 3.13.5. Four original ROM hashes and private evidence ZIP CRC verified. All four variants passed 20 inputs / 40 executions each: total 16 climate data inputs and 64 climate sensor inputs, 80 inputs / 160 executions in two frame modes. Original calibration values and options retained; expected data derived from original image and source-reviewed nominal sensor behavior. Checked payload/checksum, buffer preservation, stack, input preservation, index, RAM-only modeled writes and unchanged FLASH. No mismatch. Existing sensor regression separately reran 320 inputs / 640 executions PASS; not counted again as new evidence.
 
 Seven of 18 builder categories now have selected nominal full-return evidence; this is category coverage, not exhaustive scenario coverage. No option modification, physical traffic, autonomous IRQ, peripheral timing or complete lifecycle verification. The two modes share an instruction interpreter. S01/B03/B04 remain OPEN. No firmware, calibration, XDF, CI, hardware or private ROM publication.
+
+## Selected foreground CCD receive on AI, F and AJ — 2026-12-05
+
+Evidence ID: `SBEC3-stock/S01-CCD-RECEIVE-MAIN`. Reuses the preceding CCD PIT, IRQ4/IRQ2 and telemetry evidence. This covers consumption of an already-ready receive buffer at `CcdReceive` entry. It adds 12 selected receiver routine executions. Earlier dispatch, transmit and archived static reruns are outside this count.
+
+### ROM identity and ownership
+
+Original `05269833AI`, `05293190AC` and `05269834AJ` each matched the published SHA-256 manifest. Tracked AI/F source baseline: `8b575001f66e7d0b440e528c0ce696c5a465eb2f`. The original AI/AJ bytes match throughout `$3017C–$3052D`; F differs at ten bytes in that span and was exercised separately. All three have Options032E.2 clear. The AI/F Main source calls `CcdReceive` on the CCD branch after `EepromWriteQueue` and before `BusEepromWrite`. This run made no AJ Main predecessor trace.
+
+The CCD IRQ2 handler publishes CcdRxFlags bit 0 for the buffer at `$F89A8` and bit 1 for the buffer at `$F89A2` after accepting a message. Foreground checks bit 0 first. It reads the message ID, clears the selected ready bit, processes the message and clears that buffer's six bytes. The shared tail rechecks bit 1 and can consume `$F89A2` within the same invocation. The static source inventory found 108 fixed write/RMW sites and three indexed word-clear sites per AI/F body. The resolved fixed byte lanes and `$F89A2–$F89AD` buffer clear range do not intersect `$F80F0–$F80F9`. Transitive writes from the conditional `SkimKeyCheck` and `ReportFault` calls are excluded.
+
+### Selected instruction-model executions
+
+| Original ROM | Initial ready states | Result |
+|---|---|---|
+| 05269833AI | Empty, each buffer alone, both buffers | 4/4 PASS |
+| 05293190AC | Empty, each buffer alone, both buffers | 4/4 PASS |
+| 05269834AJ | Empty, each buffer alone, both buffers | 4/4 PASS |
+
+The test starts the original routine at `$3017C` with supplied ready bits and ordinary A/C status messages (`$7E`). Assertions cover final ready bits, each buffer's six bytes and final A/C flag bits. With both buffers ready, the final flags distinguish consumption of `$F89A8` before `$F89A2`. Python 3.14.3 rerun with the existing instruction interpreter matched all lines of the saved output. Local runner SHA-256: `97d42a9d7b3171ccf11145530a850d211966ce23363dc29dd5b32ba05d4b9c7d`. Local log SHA-256: `3685e8a11c960258c883bcf62300f9ae20b6557149ecdf51383398d8c0b13472`.
+
+Actual IRQ admission and interleaving, the continuous Main path, other receive message branches, transitive ownership, continuous Shutdown and HIL remain open. S01/B03/B04 OPEN. No firmware, ASM, FLASH, calibration, XDF, CI or private ROM changes.
