@@ -8,7 +8,7 @@ from cpu16frames import RawFrameCPU
 
 ISA = json.loads(Path(__file__).with_name('cpu16_isa.json').read_text())
 REGS = {'A': ('a', 1), 'B': ('b', 1), 'D': ('d', 2),
-        'E': ('e', 2), 'X': ('ix', 2), 'Y': ('iy', 2), 'Z': ('iz', 2)}
+        'E': ('e', 2), 'X': ('ix', 2), 'Y': ('iy', 2), 'Z': ('iz', 2), 'S': ('sp', 2)}
 
 
 def operands(mode):
@@ -40,7 +40,7 @@ def main():
     counts = Counter()
     for opcode, spec in ISA.items():
         mn, mode = spec['mn'], spec['mode']
-        if not (mn in ('LDAA','LDAB','STAA','STAB') or mn[:2] in ('LD','ST') and len(mn)==3 and mn[-1] in 'DEXYZ'):
+        if not (mn in ('LDAA','LDAB','STAA','STAB') or mn[:2] in ('LD','ST') and len(mn)==3 and mn[-1] in 'DEXYZS'):
             continue
         reg, width = REGS[mn[-1]]
         load = mn.startswith('LD')
@@ -65,18 +65,22 @@ def main():
                             setattr(cpu,k,v)
                         if not load:
                             value = getattr(cpu,reg)
-                        cpu.c = carry
-                        cpu.n = cpu.z = cpu.v = 1
+                        cpu.set_ccr(0xFEF0 | (carry << 8))
+                        cpu.sk = 9
+                        before = cpu.ccr()
                         cpu.reads.clear(); cpu.writes.clear()
                         if address is not None:
                             cpu.mem[address-1:address+width+1] = b'\xa5'+(value.to_bytes(width,'big') if load else b'\x33'*width)+b'\x5a'
                         cpu.step(0)
-                        assert (cpu.n,cpu.z,cpu.v,cpu.c) == (value>>(8*width-1),int(value==0),0,carry), (mn,mode,value,'flags')
+                        flags = ((value >> (8 * width - 1)) << 11) | ((value == 0) << 10)
+                        assert cpu.ccr() == (before & ~0x0E00) | flags, (mn,mode,value,'CCR')
+                        assert cpu.sk == 9, (mn,mode,value,'stack bank')
                         assert (cpu.pk<<16|cpu.pc)==len(image), (mn,mode,'PC')
                         if load:
                             assert getattr(cpu,reg)==value and not cpu.writes,(mn,mode,value,'load')
                             assert cpu.reads == (set(range(address,address+width)) if address is not None else set()),(mn,mode,'read set')
                         else:
+                            assert not cpu.reads, (mn,mode,'store read set')
                             assert getattr(cpu,reg)==value and cpu.writes==set(range(address,address+width)),(mn,mode,value,'store')
                             assert bytes(cpu.mem[address:address+width])==value.to_bytes(width,'big')
                             assert cpu.mem[address-1]==0xa5 and cpu.mem[address+width]==0x5a

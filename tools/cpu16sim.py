@@ -738,7 +738,8 @@ class CPU:
         self.set_ccr(saved)
         self.jump((((saved & 15) << 16) | pc) - 6)
 
-    def op_SXT(self, ins, f, nxt): self.a = 0xFF if self.b & 0x80 else 0
+    def op_SXT(self, ins, f, nxt):
+        self.a = self.nz(0xFF if self.b & 0x80 else 0, 8)
     def op_CLRA(self, ins, f, nxt): self.a = 0; self.n = self.v = self.c = 0; self.z = 1
     def op_CLRB(self, ins, f, nxt): self.b = 0; self.n = self.v = self.c = 0; self.z = 1
     def op_CLRD(self, ins, f, nxt): self.d = 0; self.n = self.v = self.c = 0; self.z = 1

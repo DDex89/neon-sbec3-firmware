@@ -1,0 +1,118 @@
+{
+  "source": "CPU16RM Table 6-36 and section 8; rule transcription from CPU16-TIMING-REFERENCE-01",
+  "url": "https://www.nxp.com/docs/en/reference-manual/CPU16RM.pdf",
+  "unit": "nominal system-clock periods (CLT)",
+  "status": "reference mapping, pending independent glossary review",
+  "fixed": {
+    "2": "ABA ABX ABY ABZ ACE ADE ADX ADY ADZ AEX AEY AEZ ASLA ASLB ASLD ASLE ASRA ASRB ASRD ASRE CBA CLRA CLRB CLRD CLRE CLRM COMA COMB COMD COME DAA DECA DECB INCA INCB LSRA LSRB LSRD LSRE NEGA NEGB NEGD NEGE NOP ROLA ROLB ROLD ROLE RORA RORB RORD RORE SBA SDE SXT TAB TBA TBEK TBSK TBXK TBYK TBZK TDE TDMSK TED TEKB TMET TPA TPD TSKB TSTA TSTB TSTD TSTE TSX TSY TSZ TXKB TXS TXY TXZ TYKB TYS TYX TYZ TZKB TZS TZX TZY XGAB XGDE XGDX XGDY XGDZ XGEX XGEY XGEZ BRN",
+    "4": "ACED ANDP ASLM ASRM ORP PSHA PSHB TAP TDP TEDM TEM",
+    "6": "CLRW PULA PULB TMER TMXED TST TSTW STE BRA LBRA LBRN",
+    "8": "ASL ASLW ASR ASRW BCLR BSET COM COMW DEC DECW EMULS FMULS INC INCW LDED LDHI LSR LSRW NEG NEGW ROL ROLW ROR RORW STED WAI",
+    "10": "BCLRW BSETW BSR LBSR EMUL MUL",
+    "12": "MAC RTI RTS",
+    "14": "PSHMAC",
+    "16": "PULMAC SWI",
+    "22": "FDIV IDIV",
+    "24": "EDIV",
+    "38": "EDIVS"
+  },
+  "by_mode": {
+    "alu_load_compare": {
+      "mnemonics": "ADCA ADCB ADCD ADCE ADDA ADDB ADDD ADDE ANDA ANDB ANDD ANDE BITA BITB CMPA CMPB CPD CPE CPS CPX CPY CPZ EORA EORB EORD EORE LDAA LDAB LDD LDE LDS LDX LDY LDZ ORAA ORAB ORD ORE SBCA SBCB SBCD SBCE SUBA SUBB SUBD SUBE",
+      "modes": {
+        "IMM8": 2,
+        "IMM16": 4,
+        "IND8": 6,
+        "IND16": 6,
+        "EXT": 6,
+        "E": 6
+      }
+    },
+    "index_immediate": {
+      "mnemonics": "AIS AIX AIY AIZ",
+      "modes": {
+        "IMM8": 2,
+        "IMM16": 4
+      }
+    },
+    "clear_byte": {
+      "mnemonics": "CLR",
+      "modes": {
+        "IND8": 4,
+        "IND16": 6,
+        "EXT": 6
+      }
+    },
+    "store": {
+      "mnemonics": "STAA STAB STD STS STX STY STZ",
+      "modes": {
+        "IND8": 4,
+        "E": 4,
+        "IND16": 6,
+        "EXT": 6
+      }
+    },
+    "jump": {
+      "mnemonics": "JMP",
+      "modes": {
+        "EXT20": 6,
+        "IND20": 8
+      }
+    },
+    "call": {
+      "mnemonics": "JSR",
+      "modes": {
+        "EXT20": 10,
+        "IND20": 12
+      }
+    }
+  },
+  "special": {
+    "short_conditional": {
+      "mnemonics": "BCC BCS BEQ BGE BGT BHI BLE BLS BLT BMI BNE BPL BVC BVS",
+      "value": "taken=6; not_taken=2"
+    },
+    "long_conditional": {
+      "mnemonics": "LBCC LBCS LBEQ LBEV LBGE LBGT LBHI LBLE LBLS LBLT LBMI LBMV LBNE LBPL LBVC LBVS",
+      "value": "taken=6; not_taken=4"
+    },
+    "bit_branch": {
+      "mnemonics": "BRCLR BRSET",
+      "modes": {
+        "IND8": "10,12",
+        "IND16": "10,14",
+        "EXT": "10,14"
+      },
+      "status": "source order conflict"
+    },
+    "move": {
+      "mnemonics": "MOVB MOVW",
+      "modes": {
+        "IXP": 8,
+        "EXT": 10
+      }
+    },
+    "push_multiple": {
+      "mnemonics": "PSHM",
+      "value": "4+2N (registers pushed)"
+    },
+    "pull_multiple": {
+      "mnemonics": "PULM",
+      "value": "6+2N (registers pulled)"
+    },
+    "repeat_mac": {
+      "mnemonics": "RMAC",
+      "value": "6+12N (iterations)",
+      "status": "iteration semantics open"
+    },
+    "stop": {
+      "mnemonics": "LPSTOP",
+      "value": "S=1:4; S=0:20 (entry only)"
+    },
+    "background": {
+      "mnemonics": "BGND",
+      "value": "N/A",
+      "status": "no nominal scalar"
+    }
+  }
+}
