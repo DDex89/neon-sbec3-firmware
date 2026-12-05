@@ -1,0 +1,66 @@
+{
+  "id": "SBEC3-stock/05269854/CAL-DISCOVERY-29",
+  "date": "2026-12-05",
+  "status": "S01 OPEN",
+  "rom": {
+    "repository": "DDex89/recore-sbec3",
+    "revision": "93e9658ba48077c5a859d703110e9eca15de09ad",
+    "blob": "e61e8c99813e95d2cfb4c8327c58bb2922fd01d0",
+    "size": 131072,
+    "sha256Prior": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38",
+    "freshDigest": false
+  },
+  "sources": [
+    {
+      "class": "table",
+      "path": "05269854-calibration-discovery-24-geometry.json",
+      "blob": "a168bbb0b6328da56cfb37b2b141df8383c2dfa5",
+      "count": 347,
+      "bytes": 7189
+    },
+    {
+      "class": "scalar",
+      "path": "05269854-calibration-discovery-23-metadata.json",
+      "blob": "363d54ed236c20c253d69147d2cfa6936b5ef393",
+      "count": 194,
+      "bytes": 228
+    },
+    {
+      "class": "condition",
+      "path": "05269854-calibration-discovery-21-layout.json",
+      "blob": "da5ea92d533dfed58c02ee6e79b4d79b6bff6023",
+      "count": 39,
+      "bytes": 731
+    },
+    {
+      "class": "direct",
+      "path": "05269854-calibration-discovery-25-direct-index.json",
+      "blob": "6005868e25a4e74e8789d1886b4cb319818e3999",
+      "supplement": "05269854-calibration-discovery-28.md",
+      "supplementBlob": "c520ff093ca7e85466e72e9202e9328eafed4284",
+      "count": 3,
+      "bytes": 27
+    }
+  ],
+  "checks": {
+    "spans": 583,
+    "bytes": 8175,
+    "pairwiseComparisons": 169653,
+    "overlaps": 0,
+    "invalidSpans": 0,
+    "uniqueTableZAddresses": 347,
+    "manifestGeometryCells": 6454,
+    "manifestGeometryErrors": 0,
+    "scalarRomByteMismatches": 0,
+    "directRomByteMismatches": 0,
+    "conditionHeaderCountMismatches": 0,
+    "conditionMetadataSizeMismatches": 0
+  },
+  "limits": [
+    "read-only consolidated summary, not a new canonical annotation or editable XDF",
+    "geometry is checked against inventory, not full generated XDF",
+    "ROM digest reused from CAL28; fresh fetch same blob and length",
+    "no full indirect reader or lifecycle qualification",
+    "no new native CPU16 or hardware validation"
+  ]
+}
