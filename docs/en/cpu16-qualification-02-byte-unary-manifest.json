@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "baseline": "aa1984f1721dd60c5e3ed302baf710b3c7124658",
+  "source_matrix_blob": "d6acc25facef98efedda396a1a010ed73feda402",
+  "execution_source": "Owner-provided Windows PowerShell output; not independently rerun",
+  "status": "PASS",
+  "suites": [
+    {
+      "name": "cpu16_bit_byte_regression",
+      "runner_commit": "ad50dc862ad70010cd1c6aef9d67a85153604959",
+      "runner_blob": "d00b6d173549ed5d3362e0007705666a8dd109ae",
+      "forms": 14,
+      "executed_steps": 561024,
+      "per_opcode": {
+        "18": 43776,
+        "19": 43776,
+        "28": 43776,
+        "29": 43776,
+        "38": 35136,
+        "39": 35136,
+        "1708": 38016,
+        "1709": 38016,
+        "1718": 38016,
+        "1719": 38016,
+        "1728": 38016,
+        "1729": 38016,
+        "08": 43776,
+        "09": 43776
+      },
+      "scope": "byte result, whole CCR on selected states, ordinary memory access and index preservation; no timing"
+    },
+    {
+      "name": "cpu16_register_unary_regression",
+      "runner_commit": "705fcb99081e9b8d5519cc1696f8b8d0756b0068",
+      "runner_blob": "775c3f71d16c37d30f0433b56963fb6e5fc21433",
+      "forms": 20,
+      "executed_steps": 25600,
+      "per_opcode": {
+        "2770": 128,
+        "2772": 128,
+        "2775": 128,
+        "2776": 128,
+        "3700": 2048,
+        "3701": 2048,
+        "3702": 2048,
+        "3703": 2048,
+        "3705": 2048,
+        "3706": 2048,
+        "3710": 2048,
+        "3711": 2048,
+        "3712": 2048,
+        "3713": 2048,
+        "3715": 2048,
+        "3716": 2048,
+        "27F0": 128,
+        "27F2": 128,
+        "27F5": 128,
+        "27F6": 128
+      },
+      "scope": "register result, NZVC, accumulator aliases, index preservation and PC; not whole CCR or timing"
+    }
+  ],
+  "dependency_blobs_reported": {
+    "cpu16sim.py": "f5c4cfb51094d65720a95ce361888025dac3b65c",
+    "cpu16frames.py": "eb61ab99665496de6c06d94efd42b32c1cb49e58",
+    "cpu16.py": "9da4a5068bda97cd35f7b0f7556c166edeee2085",
+    "cpu16_isa.json": "63f0b9ba88564ec65ea8768e58d8545180a14047",
+    "cpu16_memory_regression.py": "dcb7be8b64589e401dcf19a9725eb3d89d525b84",
+    "cpu16_rmw_halfcarry_regression.py": "358388032087cf4cf1b9f9e4230a852634038a7c"
+  },
+  "new_forms": 34,
+  "new_steps": 586624,
+  "q02_new_forms": 133,
+  "q02_steps": 900256,
+  "reused_word_checks": 64,
+  "matrix": {
+    "forms": 842,
+    "dispatch_pass": 842,
+    "targeted_suite_observations": 755,
+    "whole_ccr_compared": 515,
+    "dispatch_only": 87
+  },
+  "global_firmware_cases_added": 0,
+  "core_changes": false,
+  "prior_rmw_rerun_counted": false
+}
