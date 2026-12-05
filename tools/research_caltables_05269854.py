@@ -348,6 +348,41 @@ def word_step_items(data, cal, an):
     return pending
 
 
+def verify_word_step_xdf(path):
+    """Strict geometry check for the five research-only grids.
+    
+    Stock xdfcheck checks bounds but does not enforce grid dimensions
+    or treat missing grids as errors.
+    """
+    from xml.etree import ElementTree as ET
+    root = ET.parse(path).getroot()
+    with open(WORD_STEP_MANIFEST, encoding="utf-8") as f:
+        manifest = json.load(f)
+    tables = root.findall("XDFTABLE")
+    for row in manifest["tables"]:
+        a = int(row["address"], 16)
+        name = "WordStep_%04X" % a
+        matches = [t for t in tables if t.findtext("title") == name]
+        if len(matches) != 1:
+            raise ValueError("%s missing or duplicate" % name)
+        axes = [ax for ax in matches[0].findall("XDFAXIS")
+                if ax.find("EMBEDDEDDATA") is not None]
+        if len(axes) != 1 or axes[0].get("id") != "z":
+            raise ValueError("%s unexpected embedded axes" % name)
+        z = axes[0]
+        d = z.find("EMBEDDEDDATA")
+        expected = {"mmedaddress": a + 1, "mmedelementsizebits": 8,
+                    "mmedrowcount": row["count"], "mmedcolcount": 3,
+                    "mmedtypeflags": 0, "mmedmajorstridebits": 0,
+                    "mmedminorstridebits": 0}
+        for key, value in expected.items():
+            if int(d.get(key, "-1"), 0) != value:
+                raise ValueError("%s incorrect %s" % (name, key))
+        math = z.find("MATH")
+        if math is None or math.get("equation") != "X":
+            raise ValueError("%s non-raw equation" % name)
+
+
 def install_research_layout():
     """Use the same isolated layout for scratch generation and checking."""
     import gen_source
@@ -389,6 +424,7 @@ if __name__ == "__main__":
             xdf.INPUT_UNITS.clear()
             xdf.main()
         else:
+            verify_word_step_xdf(output)
             import xdfcheck
             xdfcheck.main()
     else:
