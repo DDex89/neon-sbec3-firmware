@@ -255,3 +255,17 @@ The manufacturer manual [printed page 5-7](https://www.nxp.com/docs/en/data-shee
 ### S02 clock-source identity boundary (2026-12-05)
 
 Manufacturer MC68HC16ZUM/AD, [sections 5.3.1–5.3.2, printed pp. 5-5 to 5-8](https://www.nxp.com/docs/en/data-sheet/MC68HC16ZUM.pdf#page=111), distinguishes slow-reference PLL, fast-reference PLL and direct external system clock configurations. The nominal 32,768 Hz and 4,194,304 Hz reference examples can both yield an 8,388,608 Hz default system clock. Agreement with nominal system-clock arithmetic therefore does not independently identify the oscillator or board clock-source mode. Record the installed MCU variant and board clock-source identity separately during physical qualification. Existing slow-reference arithmetic is retained as conditional, with no C–G generalization or additional execution claim.
+
+### S02 nominal angular-resolution comparison (2026-12-05)
+
+Reuse the [FCC nominal timebase record](https://github.com/DDex89/ECU-Test-Bench/commit/958ab456970f9f2cbff0746fa87801cdfb20b110) and the SBEC3 A/B configured nominal clock above. At constant rotational speed, angular increment in crank degrees per timer count is `360 * RPM * tick_us / 60000000`. FCC tick is 2 us; SBEC3 configured nominal tick is 0.95367431640625 us.
+
+| RPM | FCC deg/count | SBEC3 deg/count |
+|---:|---:|---:|
+| 850 | 0.010200 | 0.004864 |
+| 3000 | 0.036000 | 0.017166 |
+| 5500 | 0.066000 | 0.031471 |
+| 6000 | 0.072000 | 0.034332 |
+| 6600 | 0.079200 | 0.037766 |
+
+The SBEC3 nominal angular increment is 52.3162841796875% smaller (ratio FCC/SBEC3 2.097152). This is quantization arithmetic only, not measured synchronization accuracy or a claim about actual engine operation, startup transitions, C–G clock applicability, or physical qualification. No new execution.
