@@ -233,3 +233,7 @@ A targeted documentation check covered seven stock image identities in families 
 | E | 05269834AJ | [comparison](../diffs/05269833AI_05269834AJ.md) |
 | F | 05293190AC | [catalogue](../catalogue/05293190AC.md) |
 | G | 05032017AA | [catalogue](../catalogue/05032017AA.md) |
+
+### S02 manufacturer timebase reference (2026-12-05)
+
+The manufacturer MC68HC16Z Series User's Manual (Motorola 1997), [section 5.3.2, printed page 5-7](https://www.nxp.com/docs/en/data-sheet/MC68HC16ZUM.pdf#page=113), defines the slow-reference system clock relation. Applying the previously documented A/B nominal configuration gives a multiplier of 512. [Table D-48, printed page D-73](https://www.nxp.com/docs/en/data-sheet/MC68HC16ZUM.pdf#page=447) confirms the selected divide-by-16 GPT ratio. Independently recomputed nominal values: 16,777,216 Hz system clock, 1,048,576 Hz timer clock, 0.95367431640625 us/count, 62.5 ms per 16-bit counter cycle. This confirms the manufacturer's arithmetic, conditional on the applicable MCU configuration, slow reference and locked PLL. It is not physical oscillator verification or C-G revision qualification. No new execution or stage advance.
