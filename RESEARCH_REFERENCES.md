@@ -308,3 +308,5 @@ See [consolidated CAL status](docs/en/05269854-calibration-discovery-status.md) 
 - [CAL-DISCOVERY-83](docs/en/05269854-calibration-discovery-83.md): combined pinned-snapshot verification PASS, 11 input identities match, 8/8 native CLI checks twice; no new ECU execution or release qualification.
 
 - [CAL-DISCOVERY-84](docs/en/05269854-calibration-discovery-84.md): Published read-only scalar metadata to stable XDF ID crosswalk: 194 rows, 76 numeric/flag definitions matched active ledger, 139 unrepresented rows remain absent, four historical title differences retained for naming review. 15/15 JavaScript consistency assertions PASS; JSON readback equal. No new admission, physical qualification or ECU execution. S01 OPEN.
+
+- [CAL-DISCOVERY-85](docs/en/05269854-calibration-discovery-85.md): Published read-only table identity crosswalk, 347 ordinary tables plus one separate-class definition; all 348 table and 76 scalar/flag identities reconcile to exactly 424 active ledger entries. 18/18 scoped JS checks PASS, JSON readback equal. 38 separate-class records remain unrepresented; geometry evidence reused, no new execution or admission. S01 OPEN.
