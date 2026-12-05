@@ -288,3 +288,22 @@ Evidence ID `SBEC3-stock/S01-KEYOFF-ADMISSION-256K`. The [runner](../../tools/st
 The harness provides key state at instruction-level reads and externally supplies QSPI state. Original ROM and RING workspace are checked for writes. A model return or a reached call site establishes the specified admission outcome. `ChecksumCheck` and the following output-disable, hold, EEPROM and rekey paths were not executed here. The C/D ordering stays in its existing evidence scope. IRQ timing, physical switch/hold-up duration, full warm rekey and HIL remain open. S01/B03/B04 OPEN.
 
 Rerun matched the saved output. Runner SHA-256 `705ec38aca26903c31a8fa2d590e8eed55b28e3b9ac0249912a8f2444e5b8988`, Git blob `13daa6ac4dc7e5d8069b64f78af368856f8e2a18`; local log SHA-256 `d15ed6278fc603f500215779a10a6726954c281d98b6db9b814d88275f13aba4`. No firmware, ASM, FLASH, calibration, XDF, CI or private ROM changes.
+
+## Selected shutdown checksum and output disable — 2026-12-05
+
+Evidence ID `SBEC3-stock/S01-SHUTDOWN-OUTPUT-OFF-256K`. The [runner](../../tools/stock_s01_shutdown_output_off_audit.py) extends the published AI/AJ/F/G key-off admission evidence through the original `ChecksumCheck`, output-disable instructions and the selected output-driver QSPI wait. It starts at `CheckPowerDown` with supplied steady key-off and MonStartDelay=1. It stops at the first call instruction for `PowerInputHold`. Original ROM images match the published SHA-256 manifest.
+
+| Original ROM | Checksum compare | Computed FLASH sum | First hold call site | Cases |
+|---|---|---|---|---:|
+| 05269833AI | $2193A | $33 | $0DF88 | 2/2 PASS |
+| 05269834AJ | $2193A | $34 | $0DF88 | 2/2 PASS |
+| 05293190AC | $2194C | $90 | $0DFAA | 2/2 PASS |
+| 05032017AA | $21934 | $17 | $0DFD0 | 2/2 PASS |
+
+All eight executions match the independent sum of original FLASH bytes modulo 256 and the stored checksum target. The original routine executes its checksum loop and bypasses the mismatch fault call. The tests verify the original ROM's selected TCTL1 and CFORC commands, clearing of six injector and seven driver words, software output-control bytes, one QSPI output-driver transaction, and power-down work flag set before the hold call. These are instruction and register effects in the fixture. Actual electrical outputs and relay timing remain hardware questions.
+
+On each ROM, one control supplies SPIF at the third poll. In the other control no SPIF is supplied. The latter observes 255 polls and sets the QSPI error flag. Both controls reach the first hold call at IPL7 with X=$BF40. RING scratch and original ROM bytes are checked for writes. The executed foreground slice spans 524,936 modeled instructions with completion and 525,693 without. These counts describe the interpreter trace and do not establish wall time. Prior key-off admission and CCD QSPI read tests are excluded from the eight-case count.
+
+The first hold itself, subsequent EEPROM and retention work, actual IRQ admission, warm rekey and HIL remain open. S01/B03/B04 OPEN. No firmware, ASM, FLASH, calibration, XDF, CI or private ROM changes.
+
+Python 3.14.3 rerun matched the local log. Runner SHA-256 `f01ed700558e2182618c573f56193f58735d6adf0d7b5f84f5f66a9e9fcb7eac`, Git blob `77e39ec64ff85ffebe74ac9a561485176eb748ab`; log SHA-256 `2aa1c06f367171699e07b83007508b1c9b07c811d612b4f1aa338fa8d3992dd0`.
