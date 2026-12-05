@@ -6,7 +6,8 @@ import json
 from pathlib import Path
 
 from stock_05269854_cam_learning_audit import (
-    CAM_CORRECTION, CAM_EEPROM, CamBench, LAST_SAMPLE, MEASURE, PERMISSION, RELATION, STABLE_COUNT,
+    CAM_CORRECTION, CAM_EEPROM, CamBench, LAST_SAMPLE, MEASURE, PERMISSION, RELATION, SAMPLE,
+    STABLE_COUNT,
 )
 from stock_05269854_eeprom_boundary_audit import BoundaryBench, device
 from stock_05269854_eeprom_fault_audit import call
@@ -69,6 +70,34 @@ def check_accumulation(image):
           "then native write/verify/readback; existing 3E suppresses learning", flush=True)
 
 
+def check_previous_sample(image):
+    for previous, current, expected in ((0x3D, 0x3E, 0x3D),
+                                        (0x6F, 0x70, 0x6F),
+                                        (0x70, 0x6F, None)):
+        cpu = CamBench(image)
+        cpu.ram_byte(STABLE_COUNT, 105)
+        cpu.ram_byte(LAST_SAMPLE, previous)
+        cpu.d = current
+        call(cpu, SAMPLE)
+        assert cpu.ram_byte(STABLE_COUNT) == 106
+        assert bool(cpu.ram_byte(FLAGS) & 0x80) == (expected is not None)
+        if expected is None:
+            assert cpu.cam_reports == 1 and not cpu.programs
+            continue
+        assert not cpu.cam_reports
+        assert (cpu.ram_word(ADDRESS), cpu.ram_byte(DATA)) == (CAM_EEPROM, expected)
+        call(cpu, SERVICE)
+        call(cpu, SERVICE)
+        call(cpu, QUEUE)
+        assert cpu.programs == [(CAM_EEPROM, bytes((expected,)))]
+        assert cpu.verify_returns == [(expected << 8 | 0x5A, 0)]
+        assert cpu.ram_byte(CAM_CORRECTION) == expected
+        restarted = BoundaryBench(image, cpu.eeprom)
+        assert restarted.ram_byte(CAM_CORRECTION) == expected and not restarted.programs
+    print("At count 106, the previous sample controls range and payload; the cold ROM reloads "
+          "both accepted corrections.", flush=True)
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--seconds", type=int, default=84)
@@ -89,6 +118,7 @@ def main():
     profile = json.loads(raw)
     if args.accumulation:
         check_accumulation(image)
+        check_previous_sample(image)
         return
     cpu = prepare(image, profile, args.seconds, args.coolant, args.rpm)
     milestones = set(range(1, args.seconds, 8)) | {args.seconds}
