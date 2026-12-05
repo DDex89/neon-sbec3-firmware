@@ -1,4 +1,4 @@
-# 05269854 calibration discovery — consolidated status through CAL77
+# 05269854 calibration discovery — consolidated status through CAL78
 
 Updated 2026-12-05. Scope: SBEC3 stock 05269854, read-only calibration discovery and isolated research XDF generator. This is the consolidated navigation/status report, not a replacement for the underlying evidence or a new release approval. Earlier native counts are taken from the linked published protocols; they were not rerun as part of CAL48–60. S01 OPEN.
 
@@ -100,6 +100,8 @@ CAL75 adaptation evidence reconciliation: reuse CAL48–55 and MAIN45/54/59–62
 CAL76 composed startup evidence: MAIN66 reused without repeating its arithmetic review. Catalogue identifies existing scoped composed observations for ObdReadiness and NvChecksum, in addition to prior partial isolated RawScaleF4 and DelayLoop. Twelve-helper navigation partition: two partial isolated, two partial composed, one provenance-blocked, seven without comparable confirmation in this scoped review. Two corresponding runner files retrieved; no historical local identity claim or new execution. Full lifecycle remains OPEN. [CAL76](05269854-calibration-discovery-76.md).
 
 CAL77 current artifact identity: six remote Git blobs match CAL71/72 and CAL43 pins as applicable. Current versus historical ledger helper pin corrected. MAIN67 corroborates CAL55 fragment provenance and adds distinct 256-KB representative nominal evidence; no duplicate run. CAL45 historical class-shape confirmation retained separately from CAL75 documentary narrowing; strict geometry FAIL. No new functional qualification. [CAL77](05269854-calibration-discovery-77.md).
+
+CAL78 native CLI: exact CAL67/68 published sources reconstructed and verified. Initial CLI checks found duplicate JSON fields accepted. Fixed parser with explicit UTF-8 and unique fields; published comparator and portable test, both remote blobs match tested local bytes. Two complete Linux Python 3.13.5 runs, 15/15 each and identical stdout. This closes CAL68 CLI testing gap only; synthetic observations, no new stock execution or provenance resolution. [CAL78](05269854-calibration-discovery-78.md).
 
 ## Open work, ordered
 
