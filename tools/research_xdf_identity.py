@@ -133,7 +133,7 @@ def publish(generated, output, ledger_path, seed_path, initialize):
             node.set("uniqueid", "0x%X" % updated["entries"][key]["id"])
         items(tree.getroot())  # verify resulting source IDs remain unique
         tree.write(generated, encoding="utf-8", xml_declaration=True)
-        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=ledger_path.parent, delete=False) as f:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", newline="\n", dir=ledger_path.parent, delete=False) as f:
             temp = Path(f.name)
             json.dump(updated, f, sort_keys=True, indent=2)
             f.write("\n")
