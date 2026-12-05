@@ -355,6 +355,56 @@ class CPU:
         raise NotImplementedError(op)
 
     # ----- individual instructions
+    # CPU16RM 6-95/96: BCD correction; unspecified input states stop the model.
+    def op_DAA(self, ins, f, nxt):
+        hi, lo = self.a >> 4, self.a & 15
+        legal = ((not self.c and not self.h) or
+                 (not self.c and self.h and lo <= 3) or
+                 (self.c and not self.h and hi <= 2) or
+                 (self.c and self.h and hi <= 3 and lo <= 3))
+        if not legal:
+            raise Halt("DAA input outside documented BCD states")
+        carry = int(self.c or self.a > 0x99)
+        correction = (0x60 if carry else 0) + (6 if self.h or lo > 9 else 0)
+        self.a = self.nz(self.a + correction, 8)
+        self.c = carry
+        # V is undefined in the manual; retain its modeled value.
+
+    # CPU16RM 6-141 and 6-203: long-word load/store, CCR unaffected.
+    def op_LDED(self, ins, f, nxt):
+        a = self.ea(ins)
+        self.e, self.d = self.rw(a), self.rw(a + 2)
+
+    def op_STED(self, ins, f, nxt):
+        a = self.ea(ins)
+        self.ww(a, self.e)
+        self.ww(a + 2, self.d)
+
+    # CPU16RM 6-156/157: IXP uses X before the signed post-increment.
+    def move_data(self, ins, f, bits):
+        ext = (self.ek << 16) | f["hhll"]
+        if ins.mode == "IXP to EXT":
+            src, dst = self.reg20("X"), ext
+        elif ins.mode == "EXT to IXP":
+            src, dst = ext, self.reg20("X")
+        else:
+            src, dst = ext, (self.ek << 16) | f["hhll2"]
+        value = self.rb(src) if bits == 8 else self.rw(src)
+        if bits == 8:
+            self.wb(dst, value)
+        else:
+            self.ww(dst, value)
+        if "IXP" in ins.mode:
+            self.set20("X", self.reg20("X") + sext(f["ff"], 8))
+        self.nz(value, bits)
+        self.v = 0
+
+    def op_MOVB(self, ins, f, nxt):
+        self.move_data(ins, f, 8)
+
+    def op_MOVW(self, ins, f, nxt):
+        self.move_data(ins, f, 16)
+
     def op_BRSET(self, ins, f, nxt):
         if self.rb(self.ea(ins)) & f["mm"] == f["mm"]:
             self.jump(ins.target())
