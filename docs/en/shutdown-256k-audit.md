@@ -307,3 +307,27 @@ On each ROM, one control supplies SPIF at the third poll. In the other control n
 The first hold itself, subsequent EEPROM and retention work, actual IRQ admission, warm rekey and HIL remain open. S01/B03/B04 OPEN. No firmware, ASM, FLASH, calibration, XDF, CI or private ROM changes.
 
 Python 3.14.3 rerun matched the local log. Runner SHA-256 `f01ed700558e2182618c573f56193f58735d6adf0d7b5f84f5f66a9e9fcb7eac`, Git blob `77e39ec64ff85ffebe74ac9a561485176eb748ab`; log SHA-256 `2aa1c06f367171699e07b83007508b1c9b07c811d612b4f1aa338fa8d3992dd0`.
+
+## Selected shutdown hold and early exit — 2026-12-05
+
+Evidence ID `SBEC3-stock/S01-SHUTDOWN-HOLD-256K`. The [runner](../../tools/stock_s01_shutdown_hold_audit.py) extends the selected output-disable evidence through the hold sequence on original AI, AJ, F and G ROMs that match the stock SHA-256 manifest. It starts at a selected hold caller with supplied IPL7 and power-down work state, and stops at the common option gate before post-hold processing. For the second and short hold controls, the runner seeds the entry state of the corresponding window. This keeps those controls distinct from the full first-to-last histories. MAIN-25/26 static and sample-level results are reused.
+
+| Selected history | New instruction-model executions |
+|---|---:|
+| Uninterrupted first-to-last hold | 4/4 PASS |
+| Key-on in the first, second or a short hold | 12/12 PASS |
+| IC1F or IC3F on the first capture-flag check | 8/8 PASS |
+| OC2F at the first check, IC3F at the next | 4/4 PASS |
+| Total | 28/28 PASS |
+
+The uninterrupted histories execute two `$BF40` holds followed by 25 `$0510` windows. Each has 130,320 observed key reads, 25 GPT status reads and 130,320 correctly ordered watchdog service byte pairs. The full path clears SystemFlags00A.5 before the shared post-hold gate. The early key-on and IC1F/IC3F paths retain that bit at the same gate. A supplied OC2F alone permits another short window. The hold paths restore the caller stack pointer, retain IPL7 and leave RING workspace and ROM bytes unchanged. The full trace executes 5,604,049 model instructions per image.
+
+| Original ROM | First hold call | Shared post-hold gate |
+|---|---|---|
+| 05269833AI / 05269834AJ | $0DF88 | $0DFB8 |
+| 05293190AC | $0DFAA | $0DFDA |
+| 05032017AA | $0DFD0 | $0E000 |
+
+The key and GPT values are supplied at the reads. The fixture does not model hardware capture, W1C timing, native IRQ entry or actual retained power duration. It ends before the post-hold option branch, EEPROM and retention work, and warm rekey. S01/B03/B04 OPEN. No firmware, ASM, FLASH, calibration, XDF, CI or private ROM changes.
+
+Standalone execution completed with all logged assertions passing. Runner SHA-256 `b7354406a46c5889ea007d6263ef70d06de44ecaf7d2561cbc087bd5fef8ecdc`, Git blob `b3afd0c7336d4a80d0786c6518b179890c7245e2`; local log SHA-256 `321b7eafed05b09d40c106c389f982ff66192dc43bca03c54c7f68e655de03f3`.
