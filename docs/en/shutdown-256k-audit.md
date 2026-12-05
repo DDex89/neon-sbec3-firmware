@@ -59,3 +59,15 @@ All six variants have 8/20 foreground admission counts, 32 consecutive key-off c
 New independent sample-level contract checks in connector JS: 33 key-off traces (0..31 successful polls followed by key-on, plus 32 stable key-off polls); each interrupted trace exits the selected confirmation phase, stable trace admits. 65 rekey traces (0..63 successful polls followed by key-off and 64 stable key-on polls, plus uninterrupted 64 polls); countdown model compared against independent consecutive-run oracle. 98 abstract cases, zero mismatches. Key-off interruption aborts this attempt, whereas rekey interruption restarts the confirmation wait. These are sample-only cases, not native CPU16 tests, physical contact-bounce timing or full lifecycle execution. 12 lexical checksum stores across six ROMs; no assertion that both are reached on every invocation.
 
 Next acceptance gates: ordinary peripheral completion, retained-state consistency and first MainLoop on native runtime; separate AJ configuration and physical durability. B03/B04/S01 remain OPEN. No ASM/FLASH/calibration/XDF/CI/hardware changes.
+
+## Normal peripheral completion and retained-state helper comparison — S01-RING-MAIN-27 (2026-12-05)
+
+Scope: authorized automotive ECU functional research for isolated emulator/bench verification. Pinned source a16a338e35f4adfd47f6a17c2326d5631ffff574. Six stock C-G images, 18 lexical helper slices from named entry through first RTS, 362 nonempty lines including labels. Strip comments and whitespace differences; normalize defined local labels by ordinal, preserve operands and numeric literals. This is a bounded source comparison, not a complete CFG or runtime trace.
+
+| Helper | C pair (lines per ROM) | D-G (lines per ROM) | Exact normalized groups |
+|---|---:|---:|---|
+| NvChecksum | 21 | 21 | C pair; D-G quartet |
+| QspiWaitIdle | 15 | 15 | C pair; D-G quartet |
+| ChecksumCheck | 25 | 24 | C pair; D, E, F, G separately |
+
+NvChecksum has the same instruction shape across all six under a weaker normalization of numeric literals, but not identical operands across the two architecture groups. Keep retained-state domains separate. QspiWaitIdle and ChecksumCheck also have distinct architecture-level shapes. Do not equate retained-RAM consistency with EEPROM durability or program checksum verification. Reuse earlier normal shutdown and reset tests; no new native scenarios counted. The standalone MainLoop label was not resolved in the G bank0 lexical scan; do not interpret that as missing firmware functionality. Full ordinary rekey-to-main execution remains pending. Next: stock AJ configuration reconciliation and native normal lifecycle acceptance when runtime available. B03/B04/S01 remain OPEN. No ASM/FLASH/calibration/XDF/CI/hardware changes.
