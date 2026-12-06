@@ -366,3 +366,7 @@ See [consolidated CAL status](docs/en/05269854-calibration-discovery-status.md) 
 ## TCC-15 — cross-family nominal VSS/TPS vocabulary (2026-12-06)
 
 [Report](https://github.com/DDex89/neon-sbec3-firmware/blob/b7355aa7728b91b3fdbb56deab60be4af66eabc7/docs/en/tcc-stock-reconciliation-15.md): 28/28 table input-domain annotations agree; 49/49 exact names present across seven representatives, seven additional name checks absent in 854. FCC documented speed units corroborate conditional 854 nominal correspondence, not producer equivalence. PARTIAL: cross-family scaling, processed TPS, original 854 and dynamic qualification OPEN; physical tests deferred to final stage. No new execution or executable/CI/hardware changes.
+
+## TCC-16 — original 05269854 FLASH table verification (2026-12-06)
+
+[Report](https://github.com/DDex89/neon-sbec3-firmware/blob/fbb911de5f1a30750ad8b99350af53a610c25893/docs/en/tcc-stock-reconciliation-16.md): owner-supplied 131072-byte FLASH matches registered SHA-256; four active table records match TCC-10 source exactly (32/32 bytes, 12 point pairs). Original-image gap CLOSED for this scope. Cumulative original-image coverage now 12 ROMs/48 records/136 pairs/368 bytes; mixed totals unchanged. Owner-supplied 512-byte EEPROM identified by size and digest only, not interpreted or published. Remaining semantics and dynamic qualification OPEN; physical qualification deferred. No new ECU execution or executable/CI/hardware changes.
