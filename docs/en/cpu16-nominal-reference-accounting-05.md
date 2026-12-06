@@ -1,0 +1,7 @@
+# CPU16-NOMINAL-REFERENCE-ACCOUNTING-05 — synthetic JSON contract qualification
+
+2026-12-06. Standalone data-format checks only. No emulator, CPU execution, firmware, CI or hardware changes.
+
+Targeted five-repository search found no directly matching canonical-token validation report in the returned results; this is not exhaustive. ACCOUNTING-04 contract reused. Executed two synthetic suites in connector JavaScript: 32/32 record-level predicate checks and 21/21 original scalar-token checks. Record-level suite covered twelve fixed-value cases, explicit null/missing/numeric alternatives for each of six nonfixed categories, unknown kind and missing fixed value. Scalar-token suite used JSON.parse reviver source context to distinguish canonical integer tokens from decimal and exponent notation, including rounded decimal cases. Only 2 and 9007199254740990 accepted in that 21-case set. No failures. These are two distinct validation layers with overlapping inputs, not 53 unique CPU cases.
+
+The connector runtime exposes reviver source context; portable runtime support and standalone module execution were not tested here. The source-token check was scoped to individual scalar JSON inputs, not a complete record-document parser. Duplicate keys, aggregate overflow enforcement in a new validator, Python implementation parity, producer integration and emulator integration remain unqualified by this step. Existing helper and prior catalogue evidence remain unchanged. New unique CPU coverage: zero. S01/B03/B04 OPEN.
