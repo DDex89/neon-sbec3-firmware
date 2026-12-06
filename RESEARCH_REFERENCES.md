@@ -437,3 +437,6 @@ See [consolidated CAL status](docs/en/05269854-calibration-discovery-status.md) 
 - [CPU16-NOMINAL-FIXTURE-BOUNDARY-20261206](https://github.com/DDex89/ECU-Test-Bench/blob/1955c0db2c12e280aec43b3b765ee7796a9ec9a3/profiles/CPU16_NOMINAL_FIXTURE_BOUNDARY_RECONCILIATION_2026-12-06.md): 360/360 documentary projection checks PASS; 68 separate fixture histories, 88 reconstructed local nominal coordinates, 248 aggregate reference CLT. No common absolute timeline or measured CLT, zero new CPU executions. Nominal integration unchanged 41/793.
 
 - [MAIN-74-NOMINAL-INTERPOLATION-COMPOSITION-20261206](https://github.com/DDex89/neon-sbec3-firmware/blob/76157d1228d4909d160172cd7bb8d7562398988f/docs/en/main73-adaptation-admission-cadence.md): conditional independent composition; 300 RPM pairs, 275 additional coordinates, zero row-bound violations. CAL65 reused and CAL63 provenance limitation retained; discrete rows only, not OEM interpolation or reachability.
+
+
+- [FCC TCC-21](https://github.com/DDex89/neon-fcc-firmware/blob/22c44f73f6ca3eab9d73ba35517b7a27182d584d/docs/en/tcc-stock-reconciliation-21.md) — reference only: selected ordinary relative TPS calculation and publication agree across four FCC families. Do not infer SBEC3 equivalence. TCC-20/21 PARTIAL; no new execution.
