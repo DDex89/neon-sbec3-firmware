@@ -1,0 +1,7 @@
+# CPU16-NOMINAL-REFERENCE-ACCOUNTING-04 — numeric representation contract
+
+2026-12-06. Standalone JSON data comparison only. Prior exact-catalogue aggregate parity remains CLOSED; no catalogue replay needed.
+
+Executed 21 synthetic JSON scalar cases in connector JavaScript and local Python. JS predicate: Number.isSafeInteger(value), positive, even. Strict Python integer-type predicate agreed in 17/21; Python parsed-number predicate (int or float, excluding bool, positive, even, within 2^53-1) agreed in 21/21. Four strict-type differences: 2.0, 2e0, 2.0000000000000001, 1.9999999999999999. Last two round to 2 in binary64. Other cases included zero, negative zero, negative, odd, fractional, booleans, null, strings, arrays, objects, largest safe even integer, odd safe integer, out-of-range integer, overflow exponent and underflow exponent. This is a bounded comparison, not universal equivalence.
+
+Proposed canonical producer contract: emit positive even JSON integer tokens for fixed scalars, with safe integer bounds for values and sums; emit explicit JSON null for nonfixed entries; preserve units and provenance. Do not infer missing data or treat rounded decimal inputs as authoritative integer tokens. Canonical integer input is distinct from permissive post-parse JS behavior. No changes to published JS helper or emulator. Generic cross-language parser enforcement and integration remain open. No new CPU execution or unique CPU coverage. S01/B03/B04 OPEN.
