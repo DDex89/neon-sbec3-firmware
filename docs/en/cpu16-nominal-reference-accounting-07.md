@@ -1,0 +1,9 @@
+# CPU16-NOMINAL-REFERENCE-ACCOUNTING-07 — original catalogue integrity
+
+2026-12-06. Offline documentary JSON data integrity; no CPU execution or emulator integration.
+
+Read original catalogue through GitHub connector, reported Git blob 5e7b11c4333fbfa7fd2fd2fb99c96ba800075f14. Central register contained 368 researchDeltas at inspection. ACCOUNTING-06 reused; existing arithmetic regressions not repeated. Parallel ordinary nominal trace and HC11-132 entries noted; their execution evidence is not counted here.
+
+Executed connector JavaScript lexical key audit after standard JSON syntax parsing. Token scan tracked keys by object scope and decoded string keys before comparison. Eight synthetic controls passed: duplicate root, escaped-equivalent key, same key in distinct objects, separate array objects, quoted text containing colon, nested duplicate, triple repetition, empty object. Original catalogue: 845 objects, 5911 keys, zero duplicate occurrences. JSON.parse reviver source context checked 1643 numeric tokens for canonical nonnegative integer notation and safe integer representation; zero violations. Checked exact root field set, schema version 1, declared CLT units, 40-character hexadecimal source identifier format, seven category counters against observed entries and six-field record shape and value types for all 842 records. Zero row errors. Identifier format check does not independently authenticate referenced objects.
+
+Exact catalogue integrity PASS within inspected rules. This is an ad hoc connector audit, not a published reusable strict parser, not standalone Node/Python parser equivalence, not independent timing validation. Prior aggregate accounting remains closed; no new unique CPU coverage. Existing catalogue, helper, emulator, firmware, calibration, CI and hardware unchanged. S01/B03/B04 OPEN.
