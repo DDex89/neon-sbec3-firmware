@@ -469,3 +469,7 @@ See [consolidated CAL status](docs/en/05269854-calibration-discovery-status.md) 
 ## TCC-25 — nominal closed-throttle baseline lifecycle (2026-12-06)
 
 [Report](https://github.com/DDex89/neon-sbec3-firmware/blob/a5a72b874e3f67e83e56c9243716b7c99519cbc2/docs/en/tcc-stock-reconciliation-25.md): seven selected default assignments and seven baseline-before-relative-publication observations agree. Local order STATIC PASS; lifecycle PARTIAL, persistence, first valid acquisition, siblings/854 and functional integration OPEN. No new native/model executions.
+
+## TCC-26 — nominal startup baseline evidence boundary (2026-12-06)
+
+[Report](https://github.com/DDex89/neon-sbec3-firmware/blob/9e5dd053f82a025aca272a07a54dacea81e09a44/docs/en/tcc-stock-reconciliation-26.md): seven current source identities and conditional default initialization observations, prior arithmetic and publication ordering not recounted. Lifecycle PARTIAL; retained recovery, first valid acquisition, siblings/854 and functional integration OPEN. Physical deferred; no new executions.
