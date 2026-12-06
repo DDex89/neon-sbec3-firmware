@@ -477,3 +477,7 @@ See [consolidated CAL status](docs/en/05269854-calibration-discovery-status.md) 
 ## TCC-27 — nominal startup TPS sample provenance (2026-12-06)
 
 [Report](https://github.com/DDex89/neon-sbec3-firmware/blob/0fde29c59333e677b04573347cb9c735d277761b/docs/en/tcc-stock-reconciliation-27.md): seven scoped ordinary ADC source and publication-order observations PASS. First valid measurement, retained baseline recovery, siblings/854 and functional integration OPEN. No new native/model execution; physical deferred.
+
+## TCC-28 — remaining nominal TPS variant applicability (2026-12-07)
+
+[Report](https://github.com/DDex89/neon-sbec3-firmware/blob/1a81a61bd23f624d856f0d1f377cabdc9001ba03/docs/en/tcc-stock-reconciliation-28.md): four new scoped static observations on 05293148AA; three documentary siblings and prior 854 ADC mapping reused without recount. Eight direct source variants, three inherited documentary siblings, one incomplete 854. First valid acquisition, retained baseline, exact 854 semantics and functional integration OPEN. No new executions; physical deferred.
