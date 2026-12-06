@@ -444,3 +444,8 @@ See [consolidated CAL status](docs/en/05269854-calibration-discovery-status.md) 
 - [CPU16-S02-NOMINAL-REPORTING-COMPATIBILITY-20261206](https://github.com/DDex89/ECU-Test-Bench/blob/491f4f4449db8aa59484201a6e197425673814c8/profiles/CPU16_S02_NOMINAL_REPORTING_COMPATIBILITY_2026-12-06.md): 32/32 structural checks PASS, existing V1/V2 accepts three synthetic nominal-coordinate examples, preserves null observation timestamps and separate origins. Bundle direct nominal import absent; B04 ADC adapter not applicable. No real fixture conversion or native timing qualification, 41/793 nominal integration unchanged.
 
 - [MAIN-74-NOMINAL-FIELDDUTY-ROW-INTERPOLATION-20261206](https://github.com/DDex89/neon-sbec3-firmware/blob/68e54951a957ab40aad906b4a56de3247b5b17c3/docs/en/main73-adaptation-admission-cadence.md): conditional nominal row interpolation, 3765 additional coordinates, zero bounds violations, axis order and rounding differences up to one code. Illustrative load axis, CAL63 retained; no new native execution.
+
+
+## TCC-22 — TPS representation annotation provenance (2026-12-06)
+
+[Report](https://github.com/DDex89/neon-sbec3-firmware/blob/1a13b072227ea9f2c10618fd7bcc5c99a9355a84/docs/en/tcc-stock-reconciliation-22.md): 66 exact-name checks in eleven readable variant JSON annotations, 57 present; four identical sibling blob pairs. 854 ThrottleRaw present in JSON, remaining correspondence OPEN; F port unavailable. Do not infer functional equivalence. PARTIAL; no new execution.
