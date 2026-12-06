@@ -449,3 +449,5 @@ See [consolidated CAL status](docs/en/05269854-calibration-discovery-status.md) 
 ## TCC-22 — TPS representation annotation provenance (2026-12-06)
 
 [Report](https://github.com/DDex89/neon-sbec3-firmware/blob/1a13b072227ea9f2c10618fd7bcc5c99a9355a84/docs/en/tcc-stock-reconciliation-22.md): 66 exact-name checks in eleven readable variant JSON annotations, 57 present; four identical sibling blob pairs. 854 ThrottleRaw present in JSON, remaining correspondence OPEN; F port unavailable. Do not infer functional equivalence. PARTIAL; no new execution.
+
+- [CPU16-S02-NOMINAL-FIXTURE-PROJECTION-20261206](https://github.com/DDex89/ECU-Test-Bench/blob/d6ddcbdda2c3b582261bfd434671c40bd40cbf24/profiles/CPU16_S02_NOMINAL_FIXTURE_PROJECTION_2026-12-06.json): 655/655 documentary projection checks PASS, 68 separate V2 sessions, 88 reconstructed nominal coordinates, 248 aggregate reference CLT. No shared timeline, measured timestamps, native importer or new CPU executions. Nominal integration remains 41/793.
