@@ -440,3 +440,5 @@ See [consolidated CAL status](docs/en/05269854-calibration-discovery-status.md) 
 
 
 - [FCC TCC-21](https://github.com/DDex89/neon-fcc-firmware/blob/22c44f73f6ca3eab9d73ba35517b7a27182d584d/docs/en/tcc-stock-reconciliation-21.md) — reference only: selected ordinary relative TPS calculation and publication agree across four FCC families. Do not infer SBEC3 equivalence. TCC-20/21 PARTIAL; no new execution.
+
+- [CPU16-S02-NOMINAL-REPORTING-COMPATIBILITY-20261206](https://github.com/DDex89/ECU-Test-Bench/blob/491f4f4449db8aa59484201a6e197425673814c8/profiles/CPU16_S02_NOMINAL_REPORTING_COMPATIBILITY_2026-12-06.md): 32/32 structural checks PASS, existing V1/V2 accepts three synthetic nominal-coordinate examples, preserves null observation timestamps and separate origins. Bundle direct nominal import absent; B04 ADC adapter not applicable. No real fixture conversion or native timing qualification, 41/793 nominal integration unchanged.
