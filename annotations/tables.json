@@ -9455,7 +9455,7 @@
   },
   "2AE9": {
    "name": "IacDecelTargetMax",
-   "desc": "Decel reference (IacRollingControl): upper limit of the idle target used for it (the smaller of this value and IdleTarget is taken)",
+   "desc": "Decel reference (IacRollingControl): calibration contributing to the lower bound of the reference RPM; the greater of this value and IdleTarget is selected in the reviewed stock implementations (legacy name retained; see MAIN-74)",
    "unit": "rpmw",
    "size": 2,
    "category": "Idle"
