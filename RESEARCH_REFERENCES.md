@@ -374,3 +374,7 @@ See [consolidated CAL status](docs/en/05269854-calibration-discovery-status.md) 
 ## TCC-17 — owner archive provenance (2026-12-06)
 
 [Report](https://github.com/DDex89/neon-sbec3-firmware/blob/5b244351d46c85a7d571798c04382bb6cd7e15d5/docs/en/tcc-stock-reconciliation-17.md): archive inventory 2578 objects, three repo snapshots; four selected original/saved build members match separate owner uploads by SHA-256. Repeated 4/4 original TCC record checks, 32/32 bytes equal; cumulative coverage unchanged. Archived register 168 deltas vs 343 current preflight; retain as historical evidence, not overwrite. TPS and dynamic qualification remain OPEN; physical deferred. No scripts executed, no new build, no executable/CI/hardware changes.
+
+## TCC-18 — TPS processing evidence reconciliation (2026-12-06)
+
+[Report](https://github.com/DDex89/neon-sbec3-firmware/blob/7c374e7b38c9f63d0e05d54888eaeb599f074e83/docs/en/tcc-stock-reconciliation-18.md): reused MAIN-43 historical 43200 selected nominal filter calls across 12 ROMs, not rerun; new seven-catalogue inventory 56 entries (28 common, 28 additional D/E/F/G). Two exact archive reports reread, no independent closed-position learning qualification found. FCC/Bench terminology and voltage basis separated. Catalogue scope CLOSED; learning, producer integration, cross-family speed scaling and dynamic TCC OPEN. Physical tests deferred; no new execution or firmware/CI/hardware changes.
