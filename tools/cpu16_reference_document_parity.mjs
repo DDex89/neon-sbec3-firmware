@@ -47,7 +47,7 @@ const accepted=record(reference);
 assert.deepEqual(accepted,{rows:842,fixedCount:793,nonfixedCount:49,fixedSubtotalClt:4578,totalClt:null});
 const exe=process.argv[2]??"python";
 const args=[...process.argv.slice(3),fileURLToPath(new URL("./cpu16_reference_document_validator.py",import.meta.url))];
-const run=spawnSync(exe,args,{input:JSON.stringify(sources),encoding:"utf8",maxBuffer:4*1024*1024});
+const run=spawnSync(exe,args,{input:JSON.stringify(sources),encoding:"utf8",env:{...process.env,PYTHONUTF8:"1"},maxBuffer:4*1024*1024});
 if(run.error) throw run.error;
 assert.equal(run.status,0,run.stderr);
 const py=run.stdout.trim().split(/\r?\n/).map(line=>JSON.parse(line));
