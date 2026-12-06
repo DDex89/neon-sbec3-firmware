@@ -427,3 +427,5 @@ See [consolidated CAL status](docs/en/05269854-calibration-discovery-status.md) 
 ## TCC-20 — TPS lifecycle evidence reconciliation (2026-12-06)
 
 [Canonical report](https://github.com/DDex89/neon-sbec3-firmware/blob/7619de54debda958fddcd0079b823b16092df73c/docs/en/tcc-stock-reconciliation-20.md): prior chat documentary catalogue and annotation comparisons registered once; MAIN-43/73, TCC-16/18/19, F02 and B04 evidence reused. Technical PARTIAL; learned-position lifecycle, startup/first use, diagnostic provenance and TPS/TCC integration OPEN; physical DEFERRED. No new execution or executable changes.
+
+- [MAIN-74-RPM-FIELDDUTY-CONDITIONAL-20261206](https://github.com/DDex89/neon-sbec3-firmware/blob/a54875e835b295cf0b7e3e9ac14ef203853f95d1/docs/en/main73-adaptation-admission-cadence.md): conditional equal-RPM-code estimates at five documented knots 30/43/61/79/79. Reuse existing CAL24 and MAIN-73/74 evidence; actual and target RPM distinct, joint reachability OPEN. No new execution.
