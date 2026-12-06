@@ -1,0 +1,11 @@
+# CPU16-NOMINAL-REFERENCE-ACCOUNTING-06 — synthetic JSON document integrity
+
+2026-12-06. Standalone data integrity research, not CPU execution or timing implementation.
+
+Preflight: ACCOUNTING-05 reused. Exact catalogue metadata and field inventory read from pinned source blob 5e7b11c4333fbfa7fd2fd2fb99c96ba800075f14; no repeated accounting regression. Central register contained 365 entries at inspection, including CPU16-TIMING-IMPLEMENTATION-READINESS-20261206; reuse its scoped readiness audit rather than repeat it. Targeted five-repository search did not return a matching document-integrity test.
+
+Local Python 3.13.5 executed 37 synthetic full-document cases using a deliberately generic miniature schema (version, units, counts, records; fixed and unknown kinds). Standard JSON decoding with duplicate-key rejection and non-JSON constant rejection preceded strict structural and integer checks. 37/37 matched expected acceptance; four valid documents accepted, 33 invalid documents rejected. Cases: valid mixed, fixed only, empty, largest safe even scalar; missing metadata, extra root field, wrong version, boolean version, wrong units, records array, counts array, missing/extra/negative/fractional/boolean count, count mismatch, missing scalar/kind, extra row field, row array, unknown kind, nonnull unknown scalar, decimal token, boolean scalar, unsafe scalar, unsafe sum, duplicate root/record/field/escaped field/count, exponent token, rounded decimal, NaN, malformed JSON, root array. Mixed example produced subtotal 2 and null total.
+
+Five separate connector JavaScript observations with standard JSON.parse confirmed last-value replacement for duplicate root, record, field, escaped-equivalent field, and count keys. These are parser behavior observations, not a strict JS validator PASS. Post-parse object validation alone cannot detect lost duplicate keys.
+
+Scope: Python miniature document model only; no production parser published, no exact catalogue duplicate-key audit performed, no JS/Python full-document validator equivalence claimed. Prior exact-catalogue aggregate parity remains CLOSED. Zero new CPU coverage; no changes to helper, emulator, firmware, calibration, CI or hardware. Generic strict parser implementation and target-document schema enforcement remain open. S01/B03/B04 OPEN.
