@@ -457,3 +457,7 @@ applies only to the reference image.
 ## Separate Family A SOHC calibration 05269854
 
 See [854 catalogue](../catalogue/05269854.md), [option branch inventory](05269854-option-xrefs.md), [additional option readers](05269854-option-readers.md), [descriptor masks](05269854-option-descriptors.md) and [ADC/CCD input trace](05269854-adc-ccd.md). The reference-image addresses and units above are not automatically applicable to 854.
+
+## Rolling deceleration reference RPM
+
+On the eleven checked stock ROMs, the rolling update selects the greater of `IacDecelTargetMax` and `IdleTarget` as the lower bound for the deceleration reference RPM. The legacy symbol remains in the catalogue and XDF. [Stock MAIN-74](https://github.com/DDex89/neon-sbec3-firmware/blob/65ce3c1/docs/en/main73-adaptation-admission-cadence.md)

@@ -271,3 +271,7 @@ Reuse the [FCC nominal timebase record](https://github.com/DDex89/ECU-Test-Bench
 | 6600 | 0.079200 | 0.037766 |
 
 The SBEC3 nominal angular increment is 52.3162841796875% smaller (ratio FCC/SBEC3 2.097152). This is quantization arithmetic only, not measured synchronization accuracy or a claim about actual engine operation, startup transitions, C–G clock applicability, or physical qualification. No new execution.
+
+## ReCore differential bench inputs
+
+[ReCore stock/Q11 differential procedure](https://github.com/DDex89/recore-sbec3/blob/a1b413d604ae0099fb56d457a588b2b07cabc703/docs/en/sbec3-bench-validation.md)

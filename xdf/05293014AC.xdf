@@ -18013,7 +18013,7 @@
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x41C" flags="0x0">
   <title>IacDecelTargetMax</title>
-  <description>Decel reference (IacRollingControl): upper limit of the idle target used for it (the smaller of this value and IdleTarget is taken) $2188</description>
+  <description>Decel reference (IacRollingControl): calibration for the lower bound of reference RPM. The reviewed stock branch selects the greater of this value and IdleTarget (legacy name IacDecelTargetMax). $2188</description>
   <CATEGORYMEM index="0" category="6" />
   <EMBEDDEDDATA mmedaddress="0x2188" mmedelementsizebits="16" mmedtypeflags="0x00" />
   <units>rpm</units>

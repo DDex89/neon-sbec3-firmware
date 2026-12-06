@@ -545,3 +545,7 @@ python3 tools/catalogue.py roms/05293190AC.bin docs/catalogue/05293190AC.md
 ## Отдельная калибровка SOHC семейства A: 05269854
 
 См. [каталог 854](../catalogue/05269854.md), [переходы Options](../en/05269854-option-xrefs.md), [дополнительные чтения](../en/05269854-option-readers.md), [маски дескрипторов](../en/05269854-option-descriptors.md) и [ADC/CCD](../en/05269854-adc-ccd.md). Адреса и единицы эталонного ROM выше нельзя автоматически переносить на 854.
+
+## Нижняя граница опорных оборотов при замедлении
+
+На одиннадцати проверенных штатных ROM алгоритм выбирает большее из `IacDecelTargetMax` и `IdleTarget` как нижнюю границу опорных оборотов. В каталогах и XDF сохранено штатное имя. [Проверка MAIN-74](https://github.com/DDex89/neon-sbec3-firmware/blob/65ce3c1/docs/en/main73-adaptation-admission-cadence.md)

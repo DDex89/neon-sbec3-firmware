@@ -4579,7 +4579,7 @@ IacDecelHoldCount:
 IacDecelRefOffset:
         dc.b    $02,$00                                  ; Decel reference: offset subtracted from the latched rpm
 IacDecelTargetMax:
-        dc.b    $1C,$20                                  ; Decel reference (IacRollingControl): upper limit of the idle target used for it (the smaller of this value and IdleTarget is taken)
+        dc.b    $1C,$20                                  ; Decel reference (IacRollingControl): calibration for the lower bound of reference RPM. The reviewed stock branch selects the greater of this value and IdleTarget (legacy name IacDecelTargetMax).
 IacRollTargetAdder:
         dc.b    $15,$E0                                  ; Rolling: idle target plus this value
 IacCoastOffsetUp:

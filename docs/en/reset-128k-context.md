@@ -99,8 +99,8 @@ A follow-up kept RAM and the stack intact across 16 consecutive accepted
 IC1 captures per profile. In 04887050, 23 inherited reads per fuel mode
 used $00 left at $F87DD by `PSHM E` at $07834 three captures earlier.
 Three more reads per mode used a byte from four captures earlier. Stock
-`PSHA` at $0E618 left $0B. The in-memory DinoFuel Q11 `BSR` at $0FCE0
-left $60 from the stacked CCR/PK word. All 32 paired `EventCellIndex`
+`PSHA` at $0E618 left $0B. The in-memory DinoFuel Q11 `BSR` at $0FCDE
+($0FCE0 before the 2026-12-01 lookup change) left $60 from the stacked CCR/PK word. All 32 paired `EventCellIndex`
 publications per ROM matched across the two fuel modes.
 [Stack writer regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_cell_stack_provenance_audit.py)
 
