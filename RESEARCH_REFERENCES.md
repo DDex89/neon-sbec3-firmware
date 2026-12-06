@@ -473,3 +473,7 @@ See [consolidated CAL status](docs/en/05269854-calibration-discovery-status.md) 
 ## TCC-26 — nominal startup baseline evidence boundary (2026-12-06)
 
 [Report](https://github.com/DDex89/neon-sbec3-firmware/blob/9e5dd053f82a025aca272a07a54dacea81e09a44/docs/en/tcc-stock-reconciliation-26.md): seven current source identities and conditional default initialization observations, prior arithmetic and publication ordering not recounted. Lifecycle PARTIAL; retained recovery, first valid acquisition, siblings/854 and functional integration OPEN. Physical deferred; no new executions.
+
+## TCC-27 — nominal startup TPS sample provenance (2026-12-06)
+
+[Report](https://github.com/DDex89/neon-sbec3-firmware/blob/0fde29c59333e677b04573347cb9c735d277761b/docs/en/tcc-stock-reconciliation-27.md): seven scoped ordinary ADC source and publication-order observations PASS. First valid measurement, retained baseline recovery, siblings/854 and functional integration OPEN. No new native/model execution; physical deferred.
