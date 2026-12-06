@@ -370,3 +370,7 @@ See [consolidated CAL status](docs/en/05269854-calibration-discovery-status.md) 
 ## TCC-16 — original 05269854 FLASH table verification (2026-12-06)
 
 [Report](https://github.com/DDex89/neon-sbec3-firmware/blob/fbb911de5f1a30750ad8b99350af53a610c25893/docs/en/tcc-stock-reconciliation-16.md): owner-supplied 131072-byte FLASH matches registered SHA-256; four active table records match TCC-10 source exactly (32/32 bytes, 12 point pairs). Original-image gap CLOSED for this scope. Cumulative original-image coverage now 12 ROMs/48 records/136 pairs/368 bytes; mixed totals unchanged. Owner-supplied 512-byte EEPROM identified by size and digest only, not interpreted or published. Remaining semantics and dynamic qualification OPEN; physical qualification deferred. No new ECU execution or executable/CI/hardware changes.
+
+## TCC-17 — owner archive provenance (2026-12-06)
+
+[Report](https://github.com/DDex89/neon-sbec3-firmware/blob/5b244351d46c85a7d571798c04382bb6cd7e15d5/docs/en/tcc-stock-reconciliation-17.md): archive inventory 2578 objects, three repo snapshots; four selected original/saved build members match separate owner uploads by SHA-256. Repeated 4/4 original TCC record checks, 32/32 bytes equal; cumulative coverage unchanged. Archived register 168 deltas vs 343 current preflight; retain as historical evidence, not overwrite. TPS and dynamic qualification remain OPEN; physical deferred. No scripts executed, no new build, no executable/CI/hardware changes.
