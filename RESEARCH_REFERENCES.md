@@ -465,3 +465,7 @@ See [consolidated CAL status](docs/en/05269854-calibration-discovery-status.md) 
 [Report](https://github.com/DDex89/neon-sbec3-firmware/blob/7d799f467c51f29eb3eea06e740a35bc9f5f06c9/docs/en/tcc-stock-reconciliation-24.md): seven selected ordinary source assignments agree; Throttle must not universally be equated with filter history. MAIN-43 historical evidence reused. Remaining full ordinary lifecycle, learning and sibling/854 correspondence OPEN. No new execution.
 
 - [CPU16-ORDINARY-NOMINAL-REGISTER-PREPARED-20261206](https://github.com/DDex89/ECU-Test-Bench/commit/3113d11f9ea795cda347e17d9ed784200c994170): 49 additional fixed ordinary register forms selected, consolidated runner published and readback verified. Planned 392 steps; PREPARED, native replay pending due to local DNS failure. Confirmed nominal integration unchanged 41/793, no independent clock evidence or core changes.
+
+## TCC-25 — nominal closed-throttle baseline lifecycle (2026-12-06)
+
+[Report](https://github.com/DDex89/neon-sbec3-firmware/blob/a5a72b874e3f67e83e56c9243716b7c99519cbc2/docs/en/tcc-stock-reconciliation-25.md): seven selected default assignments and seven baseline-before-relative-publication observations agree. Local order STATIC PASS; lifecycle PARTIAL, persistence, first valid acquisition, siblings/854 and functional integration OPEN. No new native/model executions.
