@@ -378,3 +378,7 @@ See [consolidated CAL status](docs/en/05269854-calibration-discovery-status.md) 
 ## TCC-18 — TPS processing evidence reconciliation (2026-12-06)
 
 [Report](https://github.com/DDex89/neon-sbec3-firmware/blob/7c374e7b38c9f63d0e05d54888eaeb599f074e83/docs/en/tcc-stock-reconciliation-18.md): reused MAIN-43 historical 43200 selected nominal filter calls across 12 ROMs, not rerun; new seven-catalogue inventory 56 entries (28 common, 28 additional D/E/F/G). Two exact archive reports reread, no independent closed-position learning qualification found. FCC/Bench terminology and voltage basis separated. Catalogue scope CLOSED; learning, producer integration, cross-family speed scaling and dynamic TCC OPEN. Physical tests deferred; no new execution or firmware/CI/hardware changes.
+
+## TCC-19 — TPS initialization and retention evidence (2026-12-06)
+
+[Report](https://github.com/DDex89/neon-sbec3-firmware/blob/01579015a10bca059e65ebce2b5fe185a2b51499/docs/en/tcc-stock-reconciliation-19.md): 21 exact catalogue-name checks, 18 present (14 previously inventoried, four additional filter-init entries). C nominal default and G filter initialization differ; common reset margin identical. FCC cold MINTHR initialization documented; dedicated SBEC3 learned-TPS persistence not established by reviewed reset/EEPROM reports. PARTIAL; learning lifecycle and producer integration OPEN. Physical deferred; no new execution or firmware/CI/hardware changes.
