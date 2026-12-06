@@ -456,3 +456,5 @@ See [consolidated CAL status](docs/en/05269854-calibration-discovery-status.md) 
 ## TCC-23 — SBEC3 nominal relative TPS arithmetic (2026-12-06)
 
 [Report](https://github.com/DDex89/neon-sbec3-firmware/blob/0e6e87e3f16a6757c422fda222c26137806f4bfb/docs/en/tcc-stock-reconciliation-23.md): 14 selected ordinary source publications across seven A-G representatives agree on relative TPS arithmetic; mathematical form matches FCC TCC-21. 21 selected catalogue input observations; C geometry differs. PARTIAL; ordinary processed provenance, learning lifecycle, first use and remaining variant correspondence OPEN. No new execution.
+
+- [CPU16-S02-NOMINAL-FIXTURE-NATIVE-REPLAY-20261206](https://github.com/DDex89/ECU-Test-Bench/blob/ae3d6560c5fb91ac2c3b2bb50f12c0b77762ea0f/profiles/CPU16_S02_NOMINAL_FIXTURE_NATIVE_REPLAY_2026-12-06.md): actual standalone Node v22.16.0 exact-output replay PASS, exit 0; three exact Git blobs, 953 grouped checks, existing 68 V2 sessions/88 reconstructed coordinates/248 aggregate nominal CLT. No new CPU execution or measured clocks. Native output replay closed only; nominal integration unchanged 41/793.
