@@ -525,3 +525,7 @@ See [consolidated CAL status](docs/en/05269854-calibration-discovery-status.md) 
 ## TCC-36 — conditional nominal TPS baseline arithmetic (2026-12-07)
 
 [Canonical report](https://github.com/DDex89/neon-sbec3-firmware/blob/872865b2946e67cc42f9513e7c4dbbbd0159cd5e/docs/en/tcc-stock-reconciliation-36.md). Source-derived increment 3 and default/limit 61. Six conditional calculations with three previously sampled codes; initial-zero hypothesis matches 3/3 observed relative values, default-61 hypothesis matches 0/3. Owner TCC-36 observation now confirms initial sampled baseline 0, then 3 before relative publication; 646/646 postboot samples agree (raw=working=40, baseline=3, relative=37). One new owner trajectory, no aggregate unique CPU16 increment. Scoped baseline observation NATIVE PASS; full learning, retention and TPS/TCC integration OPEN. PARTIAL; physical DEFERRED.
+
+## TCC-37 — nominal startup comparison and learning boundary (2026-12-07)
+
+[Canonical report](https://github.com/DDex89/neon-sbec3-firmware/blob/85409ee0de881042e935b0f1d48fba85af492b6e/docs/en/tcc-stock-reconciliation-37.md). Three owner archives rechecked; two paired 650-row comparisons match event labels and ten non-TPS state columns, clock matches 626/650 and 58/650. All 646 TCC36 postboot observations retain baseline 3. Baseline holding observed; active learning and retention OPEN. No new execution or duplicate trajectory count. Physical DEFERRED.
