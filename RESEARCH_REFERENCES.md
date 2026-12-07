@@ -491,3 +491,7 @@ See [consolidated CAL status](docs/en/05269854-calibration-discovery-status.md) 
 ## TCC-29 — nominal variable TPS observation (2026-12-07)
 
 [Report](https://github.com/DDex89/neon-sbec3-firmware/blob/0f05127ef512d7392e0a890f77712e1c71d4e2ac/docs/en/tcc-stock-reconciliation-29.md): one owner native trajectory, 3158 rows, five input changes; sampled throttle_state remains 144. Baseline comparison: 3153 corresponding numerical state rows agree, 2268 clock differences, two event labels reordered. PARTIAL; actual conversion consumption, field identity, learning and TPS/TCC integration OPEN. Reuse MAIN-74 ADC-return evidence without recount. Physical DEFERRED; no new execution or executable changes.
+
+## TCC-30 — nominal TPS observation semantics (2026-12-07)
+
+[Canonical report](https://github.com/DDex89/neon-sbec3-firmware/blob/01ac50e6896b8d254fb4911e08d1e6c1aaad3415/docs/en/tcc-stock-reconciliation-30.md). Original TCC-29 archive CRC and digests verified; sampled field matches ThrottleState alias, not distinct ThrottleRaw measurement. Constant 144 is a sampled state flag value, not proof of constant opening. Observation identity DOCUMENTARY PASS; exact 854 bit semantics, raw acquisition, processing, learning, retention and TPS/TCC integration OPEN. No new execution or recount; physical DEFERRED.
