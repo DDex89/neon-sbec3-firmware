@@ -507,3 +507,7 @@ See [consolidated CAL status](docs/en/05269854-calibration-discovery-status.md) 
 ## TCC-32 — nominal TPS numerical acquisition (2026-12-07)
 
 [Canonical report](https://github.com/DDex89/neon-sbec3-firmware/blob/e625646341b73bb515e0f0d0839c515ec0c4ab80/docs/en/tcc-stock-reconciliation-32.md). Owner archive independently parsed: 3164 rows, all five input transitions reach requested raw code; 17 transitional rows, no steady mismatch in sampled stages. One preboot raw change, state flags constant after boot. Scoped raw acquisition NATIVE PASS; first conversion validity, processed opening, learning/retention and TPS/TCC integration OPEN. No aggregate count increment, no new assistant execution; physical DEFERRED.
+
+## TCC-33 — nominal relative TPS observation (2026-12-07)
+
+[Canonical report](https://github.com/DDex89/neon-sbec3-firmware/blob/f7e8a20af1763422800f23058524024231e4d5a7/docs/en/tcc-stock-reconciliation-33.md). Owner archive CRC and runner hash verified. 3170 rows; five postboot raw-to-relative transitions, four settled code pairs, 3161/3166 postboot observations satisfy candidate = raw - 3, five transitional rows. Scoped relative candidate NATIVE PASS. Baseline origin, full formula, learning/retention and TPS/TCC integration OPEN. One additional trajectory, no aggregate count increment; physical DEFERRED.
