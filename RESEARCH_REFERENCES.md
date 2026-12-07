@@ -521,3 +521,7 @@ See [consolidated CAL status](docs/en/05269854-calibration-discovery-status.md) 
 ## TCC-35 — nominal TPS baseline provenance (2026-12-07)
 
 [Canonical report](https://github.com/DDex89/neon-sbec3-firmware/blob/c7f4552b48fd0f85412a710d2f970831b8b06131/docs/en/tcc-stock-reconciliation-35.md). Source-derived conditional initial default 61 differs from previously observed effective raw-minus-relative difference 3. TCC34 archive comparison: 650/650 event labels and ten sampled non-TPS state columns agree; 592 clock coordinates differ. No new target execution or unique runtime count. Direct baseline observation, ordinary learning and restart retention remain OPEN; physical DEFERRED.
+
+## TCC-36 — conditional nominal TPS baseline arithmetic (2026-12-07)
+
+[Canonical report](https://github.com/DDex89/neon-sbec3-firmware/blob/5032b79ded155038527fca837a6cee71c0844ab2/docs/en/tcc-stock-reconciliation-36.md). Source-derived increment 3 and default/limit 61. Six conditional calculations with three previously sampled codes; initial-zero hypothesis matches 3/3 observed relative values, default-61 hypothesis matches 0/3. Direct baseline and initialization history not observed; no new target execution or aggregate count. PARTIAL; owner nominal observation pending; physical DEFERRED.
