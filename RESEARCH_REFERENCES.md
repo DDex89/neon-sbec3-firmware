@@ -517,3 +517,7 @@ See [consolidated CAL status](docs/en/05269854-calibration-discovery-status.md) 
 ## TCC-34 — nominal initial TPS comparison (2026-12-07)
 
 [Canonical report](https://github.com/DDex89/neon-sbec3-firmware/blob/effd5fb841a8ed22ff1d4929179a89d97359ca53/docs/en/tcc-stock-reconciliation-34.md). Two new owner trajectories, fixed initial TPS 45 and 80; both exit zero, 1300 rows total, 1292 postboot observations all satisfy raw minus relative = 3. Prior initial TPS 40 reused without recount. Initial raw/relative publication times match across all three cases. Scoped comparison NATIVE PASS; direct baseline provenance, learning/retention and TPS/TCC integration OPEN. Physical DEFERRED; no aggregate count increment.
+
+## TCC-35 — nominal TPS baseline provenance (2026-12-07)
+
+[Canonical report](https://github.com/DDex89/neon-sbec3-firmware/blob/c7f4552b48fd0f85412a710d2f970831b8b06131/docs/en/tcc-stock-reconciliation-35.md). Source-derived conditional initial default 61 differs from previously observed effective raw-minus-relative difference 3. TCC34 archive comparison: 650/650 event labels and ten sampled non-TPS state columns agree; 592 clock coordinates differ. No new target execution or unique runtime count. Direct baseline observation, ordinary learning and restart retention remain OPEN; physical DEFERRED.
