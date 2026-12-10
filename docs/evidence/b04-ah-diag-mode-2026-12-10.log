@@ -1,0 +1,18 @@
+Python 3.13.5 ROM 91cb7e264c3cc657153ccab9c8137ef2ae12d96ce5dae670ed29a4a3ed6af9da
+pin cpu16sim.py 6d3b53e241085d4f686af59a06cb5a3c05315d37
+pin cpu16.py 9da4a5068bda97cd35f7b0f7556c166edeee2085
+pin cpu16_isa.json 7cc7427ae08bd042e4ec007aab8f3458257d5742
+PASS diag seed=00 IPL=00 all 256 control bytes
+PASS diag seed=00 IPL=E0 all 256 control bytes
+PASS diag seed=55 IPL=00 all 256 control bytes
+PASS diag seed=55 IPL=E0 all 256 control bytes
+PASS diag seed=AA IPL=00 all 256 control bytes
+PASS diag seed=AA IPL=E0 all 256 control bytes
+PASS diag seed=FF IPL=00 all 256 control bytes
+PASS diag seed=FF IPL=E0 all 256 control bytes
+PASS caller seed=00 all 256 control bytes; stopped before EEPROM
+PASS caller seed=55 all 256 control bytes; stopped before EEPROM
+PASS caller seed=AA all 256 control bytes; stopped before EEPROM
+PASS caller seed=FF all 256 control bytes; stopped before EEPROM
+TOTAL {'diag_cases': 2048, 'diag_steps': 18432, 'caller_cases': 1024, 'caller_steps': 58112, 'watchdog_writes': 4096, 'gate_cases': 256, 'gate_steps': 256}
+EXIT=0
