@@ -6,11 +6,11 @@ from pathlib import Path
 import re
 
 from stock_05269854_eeprom_boundary_audit import (
-    AFTER_PROGRAM, PROGRAM_DISPATCH, BoundaryBench, device, request_sri, until,
+    AFTER_PROGRAM, PROGRAM_DISPATCH, VERIFY_SERVICE, BoundaryBench, device, request_sri, until,
 )
 from stock_05269854_eeprom_fault_audit import OUTPUT_FLAGS, PHASE, schedule_vss, until_sri
 from stock_05269854_shutdown_audit import FSYS, MAIN, PN, RESET, SHA256
-from stock_05269854_sri_audit import ADDRESS, FLAGS
+from stock_05269854_sri_audit import ADDRESS, FLAGS, QUEUE
 
 
 TALLY, WOT_LATCH, THROTTLE_STATE, ENGINE_RPM = 0x35, 0x17B, 0x31F, 0x306
@@ -77,13 +77,14 @@ def throttle(cpu, high):
 
 
 def first_two_votes(cpu):
+    programs = len(cpu.programs)
     for expected in (1, 3):
         throttle(cpu, True)
         assert cpu.ram_byte(WOT_LATCH) & 4 and cpu.ram_byte(TALLY) & 3 == expected
-        assert not cpu.programs
+        assert len(cpu.programs) == programs
         throttle(cpu, False)
         throttle(cpu, True)
-        assert cpu.ram_byte(TALLY) & 3 == expected and not cpu.programs
+        assert cpu.ram_byte(TALLY) & 3 == expected and len(cpu.programs) == programs
         preserve_key_cycle(cpu, expected)
 
 
@@ -159,6 +160,55 @@ def check_cam_clear(image):
           flush=True)
 
 
+def check_cam_clear_faults(image):
+    contents = device()
+    contents[CAM_EEPROM] = 0x70
+    ready = ProducerBench(image, contents)
+    first_two_votes(ready)
+
+    lost = deepcopy(ready)
+    lost.discard_program = True
+    throttle(lost, True)
+    assert lost.programs == [(CAM_EEPROM, b"\x00")]
+    assert lost.verify_returns == [(0x705A, 0)] and lost.write_faults == 1
+    assert lost.ram_byte(TALLY) & 3 == 0 and lost.ram_byte(WOT_LATCH) & 4
+    assert lost.ram_byte(CAM_RAM) == lost.eeprom[CAM_EEPROM] == 0x70
+    lost.discard_program = False
+    throttle(lost, False)
+    throttle(lost, True)
+    assert len(lost.programs) == 1 and lost.ram_byte(TALLY) & 3 == 0
+    preserve_key_cycle(lost, 0)
+    assert lost.ram_byte(CAM_RAM) == 0x70
+    first_two_votes(lost)
+    throttle(lost, True)
+    assert lost.programs == [(CAM_EEPROM, b"\x00")] * 2
+    assert lost.verify_returns[-1] == (0x005A, 0) and lost.ram_byte(CAM_RAM) == 0
+
+    for discard in (False, True):
+        timeout = deepcopy(ready)
+        timeout.discard_program = discard
+        timeout.adc_in["ThrottleRaw"] = THROTTLE_HIGH
+        until(timeout, AFTER_PROGRAM)
+        assert timeout.programs == [(CAM_EEPROM, b"\x00")]
+        expected = 0x70 if discard else 0
+        assert timeout.eeprom[CAM_EEPROM] == expected
+        assert timeout.ram_byte(TALLY) & 3 == 0
+        until(timeout, VERIFY_SERVICE)
+        timeout.timeout_verify = True
+        until(timeout, QUEUE)
+        assert timeout.verify_returns == [(0x0008, 1)]
+        assert not timeout.write_faults
+        assert timeout.ram_byte(CAM_RAM) == 0x70
+        assert BoundaryBench(image, timeout.eeprom).ram_byte(CAM_RAM) == expected
+        timeout.timeout_verify = False
+        until(timeout, MAIN)
+        assert timeout.ram_byte(CAM_RAM) == expected and len(timeout.programs) == 1
+    print("Discarded cam clear: one write fault, consumed tally and no same-cycle retry; "
+          "three fresh warm-key votes complete the clear.")
+    print("Cam-clear verify timeout: modeled retained and discarded program outcomes "
+          "have different stored bytes; later descriptor refresh sees the actual byte.")
+
+
 def check_output_admission(image):
     for enabled in (False, True):
         cpu = ProducerBench(image, device())
@@ -194,6 +244,7 @@ def main():
     check_direct_sites(image)
     check_cam_clear(image)
     check_output_admission(image)
+    check_cam_clear_faults(image)
 
 
 if __name__ == "__main__":
