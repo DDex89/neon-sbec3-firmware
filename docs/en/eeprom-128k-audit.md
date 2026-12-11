@@ -412,3 +412,32 @@ The local B02 series reports 269 independent native cases; not added to any publ
 
 **Next:** accept the 09B primary archive before changing checkpoint 11; reconcile the prior local artifacts with group 01; advance one missing checkpoint only. Profile data and automated execution remain future implementation (ROM-PROFILE-01/03–07).
 
+### ROM-PROFILE-01 — candidate identity and configuration contract (2026-12-11)
+
+Metadata reconciliation at Stock `d78d2aadd86b8d3042e30282425c75b705dda7ea` and ReCore `b15be82d554c99a2c83444aa83eebfb6aad1347e`. Stock [ROM inventory](../../roms/README.md), blob `15e1b33b1b4506e1db919eae96b637aac0ca9807`, contains 12 distinct part numbers and 12 distinct SHA-256 values. All 12 recorded hashes agree with the union of ReCore [variants.json](https://github.com/DDex89/recore-sbec3/blob/b15be82d554c99a2c83444aa83eebfb6aad1347e/tools/variants.json) (8 entries, blob `61fbf1a664606e9b0cce40c163e6aa23ed1b1ea6`) and four port stats entries (04887051, 05293014AC, 05293148AA, 05269834AJ). All eight explicit ReCore sizes agree. The four port stats do not supply size; use the Stock inventory, not an inferred size from family. These are metadata checks, not fresh binary hashes or native execution.
+
+Group 03 candidate profile records (all CPU16, 131072 FLASH bytes, 2048 SRAM bytes, per [image catalogue](images.md), blob `17ea4aa6d69527735631888d7da01d93036ba8af`):
+
+| Part number | Family | SHA-256 | ReCore identity source | Stock option bytes 0323 / 0324 | Qualification lane |
+|---|---|---|---|---|---|
+| 04887050 | A | `4d564f3b3a49b4e3eba838562c7001fe5fa10b82756cf4e57aae0019ed3138ef` | variants.json | 81 / 72 | B01 primary A |
+| 04887051 | A | `5bcb410b08030ba24973e72e352bfb7e1b456b28546cecba8d1de40c32aba8ec` | port stats | 05 / 32 | B01 sibling A |
+| 05269854 | A | `aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38` | variants.json | 0D / 64 | B02 independent SOHC/ATX |
+| 05293013AC | B | `e2cd98527a32d0618d0c3f0bc0b637440d3a10e3447f93a51ae2fff49e539f23` | variants.json | 05 / 32 | B01 primary B |
+| 05293014AC | B | `504d2b0cd16be82dc8590188b55885e74e5107e45736d8d2d40fead4c373b487` | port stats | 81 / 72 | B01 sibling B |
+
+The option values above are separately sourced from the two calibration-diff reports and the 854 catalogue. The A sibling comparison reports 939 changed bytes (620 table, 118 directly read constants, 201 other, 0 classified as code); the B sibling comparison reports 955 (633 table, 121 directly read constants, 201 other, 0 classified as code). Code classification alone does not establish runtime equivalence; preserve the remaining other-byte disposition and per-image expectations. The independent 854 profile must retain its own source, input model and regression obligations.
+
+Proposed versioned profile fields, for the future offline integration owner; not an implemented loader schema:
+
+| Field group | Required content / acceptance |
+|---|---|
+| Identity | exact part/revision string, architecture, FLASH length and SHA-256, catalogue source revision; no inferred identity from filename |
+| Configuration | family and individually sourced memory layout, stock calibration values and model/fixture references; absent data is explicitly unknown |
+| Evidence | independent ordered checkpoint IDs from ROM-PROFILE-02, primary artifact references, source/model revision, fixture provenance and per-checkpoint disposition |
+| Compatibility | explicitly approved reuse dependencies with evidence; no cross-ROM automatic inheritance of PASS or retained state |
+| Lifecycle | independently qualified cold/warm start and ordinary offline mode transitions; no live-vehicle operation claimed |
+| Versioning | profile schema revision and profile data revision, change history, consistent identity across Stock/ReCore/Test Bench; old evidence remains tied to the original revision |
+
+Reconcile through group 01 before establishing the authoritative machine-readable catalogue; do not create a second competing identity source. Other seven SBEC3 ROMs and FCC/HC11 profiles are the responsibility of their owners. This addendum defines candidate records for five group 03 ROMs and metadata consistency of the twelve-image inventory only. Full per-image configuration, automated selection, complete regression manifests, and independent binary verification remain OPEN. No new native tests; 09B still awaiting its primary result.
+
