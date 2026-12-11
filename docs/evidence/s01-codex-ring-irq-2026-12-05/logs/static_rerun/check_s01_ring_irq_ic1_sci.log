@@ -1,0 +1,46 @@
+Static archive verification rerun
+Python 3.14.3
+Command: python -B -X utf8 scripts/portable/check_s01_ring_irq_ic1_sci.py
+Exit code: 0
+
+05007038 tail $0F43C $0F274 $0F654 $0F8A2 $0FA3E $0FC72
+05007038 tail $0F644 $0F520 $0F5F0 $0F5F8 $0F60A $0F626 $0F632
+05007038 tail $0F64A $0F480
+05007038 tail $0F89E $0F6B2 $0F87E $0F884 $0F88A
+05007038 tail $1CE88 $1CE3E $1CE76
+05007038 tail $1CE90 $1CE60 $1CE86
+05007038
+SCI writes:
+1CE22 CLR    IND16, Z   gggg=319
+1CE2A STD    IND16, Z   gggg=317
+1CE44 CLRA   INH        
+1CE50 INC    IND16, Z   gggg=314
+1CE5E STAB   E, Z       
+1CE6A INC    IND16, Z   gggg=322
+1CE78 CLRA   INH        
+1CE82 STAA   IND16, Z   gggg=7C0F
+1CE88 BCLR   IND16, Z   mm=80 gggg=316
+1CE8C BCLR   IND16, Z   mm=80 gggg=7C0B
+05293148AA tail $0F43C $0F274 $0F654 $0F8A2 $0FA3E $0FC72
+05293148AA tail $0F644 $0F520 $0F5F0 $0F5F8 $0F60A $0F626 $0F632
+05293148AA tail $0F64A $0F480
+05293148AA tail $0F89E $0F6B2 $0F87E $0F884 $0F88A
+05293148AA tail $1CE88 $1CE3E $1CE76
+05293148AA tail $1CE90 $1CE60 $1CE86
+05293148AA
+SCI writes:
+1CE22 CLR    IND16, Z   gggg=319
+1CE2A STD    IND16, Z   gggg=317
+1CE44 CLRA   INH        
+1CE50 INC    IND16, Z   gggg=314
+1CE5E STAB   E, Z       
+1CE6A INC    IND16, Z   gggg=322
+1CE78 CLRA   INH        
+1CE82 STAA   IND16, Z   gggg=7C0F
+1CE88 BCLR   IND16, Z   mm=80 gggg=316
+1CE8C BCLR   IND16, Z   mm=80 gggg=7C0B
+Exact match $0EDE0–$0EDE9
+Exact match $1CE20–$1CE93
+Exact match $0A554–$0A595
+Exact match $0F220–$0FC75
+256 SCI offset values checked arithmetically

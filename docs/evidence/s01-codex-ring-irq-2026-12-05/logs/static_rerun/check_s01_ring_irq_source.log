@@ -1,0 +1,23 @@
+Static archive verification rerun
+Python 3.14.3
+Command: python -B -X utf8 scripts/portable/check_s01_ring_irq_source.py
+Exit code: 0
+
+05007038 local Scratch8 clear=False, SRI request gates/consume order verified
+05293148AA local Scratch8 clear=False, SRI request gates/consume order verified
+05269833AH local Scratch8 clear=False, SRI request gates/consume order verified
+05269833AI local Scratch8 clear=True, SRI request gates/consume order verified
+05293190AC local Scratch8 clear=True, SRI request gates/consume order verified
+05032017AA local Scratch8 clear=True, SRI request gates/consume order verified
+Family C normalized blocks match: RingFindLatest
+Family C normalized blocks match: SriMileageStore
+Family C normalized blocks match: Isr_GPT_IC3
+Family C normalized blocks match: Isr_PIT
+Family C normalized blocks match: PeriodChangeTrack
+Family C normalized blocks match: MulShift
+Family C normalized blocks match: VssPulseCalc
+Family C normalized blocks match: ObdRecordFlags
+Family C normalized blocks match: MonitorFlagsClear
+Family C normalized blocks match: BusRpmHold
+05007038 IC3 wrap, PIT phase, OBD scratch counter and Main order verified
+05293148AA IC3 wrap, PIT phase, OBD scratch counter and Main order verified

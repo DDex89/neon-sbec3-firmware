@@ -1,0 +1,38 @@
+Static archive verification rerun
+Python 3.14.3
+Command: python -B -X utf8 scripts/portable/check_s01_ring_irq_opcodes.py
+Exit code: 0
+
+13580 BRSET  IND16, Z   mm=80 gggg=5FE rrrr=5A
+13586 BRCLR  IND16, Z   mm=4 gggg=618 rrrr=54
+1358C BRSET  IND16, Z   mm=1 gggg=223 rrrr=18
+13592 TZX    INH        
+13594 LDX    IMM16      jjkk=FD18
+13598 LDAB   IMM8       ii=4
+1359A JSR    EXT20      zbhhll=A764
+1359E BCC    REL8       rr=12
+135A0 LDY    IMM16      jjkk=3A3F
+135A4 JSR    EXT20      zbhhll=19EE4
+135A8 BCC    REL8       rr=32
+135AA BCLR   IND16, Z   mm=4 gggg=618
+135AE CLRW   IND16, Z   gggg=2D
+135B2 JMP    EXT20      zbhhll=135E0
+135B6 BCLR   IND16, Z   mm=4 gggg=618
+135BA BSET   IND16, Z   mm=C0 gggg=5FE
+135BE ADDE   IMM8       ii=1
+0E578 ORP    IMM16      jjkk=E0
+0E57C PSHM   IMM8       ii=2F
+0E57E LDE    IMM16      jjkk=10
+0E582 JSR    EXT20      zbhhll=A3C8
+0E586 BRSET  IND16, Z   mm=4 gggg=7907 rrrr=24C
+0E58C INC    IND16, Z   gggg=6CE
+0E590 INCW   IND16, Z   gggg=DF
+0E594 BRSET  EXT        mm=20 hhll=326 rrrr=8
+0E59A TSTW   IND16, Z   gggg=DF
+0E59E BNE    REL8       rr=E
+0E5A0 BRA    REL8       rr=8
+0E5A2 LDD    IND8, Z    ff=DF
+0E5A4 CPD    IMM16      jjkk=8333
+0E5A8 BLS    REL8       rr=4
+0E5AA CLRW   IND16, Z   gggg=DF
+0E5AE BSET   IND16, Z   mm=4 gggg=618

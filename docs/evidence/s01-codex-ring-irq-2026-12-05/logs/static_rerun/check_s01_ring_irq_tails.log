@@ -1,0 +1,23 @@
+Static archive verification rerun
+Python 3.14.3
+Command: python -B -X utf8 scripts/portable/check_s01_ring_irq_tails.py
+Exit code: 0
+
+05007038 SRI return $135E0: $13580, $13586, $135A8, $135B2, $135D8
+05007038 RING tail $0A7AE: $0A79E
+05007038 RING tail $0A7BC: $0A7B6
+05007038 RING tail $0A7BE: $0A7BA
+05007038 RING tail $0A7CC: $0A7C8
+05007038 RING tail $0A7DC: $0A7D4
+05007038 IC3 tail $0E7CC: $0E5D6, $0E730, $0E75E, $0E7A6
+05007038 IC3 tail $0E7D8: $0E586, $0E6A0, $0E76C
+05007038: 33142 decoded instructions screened for static targets
+05293148AA SRI return $135E0: $13580, $13586, $135A8, $135B2, $135D8
+05293148AA RING tail $0A7AE: $0A79E
+05293148AA RING tail $0A7BC: $0A7B6
+05293148AA RING tail $0A7BE: $0A7BA
+05293148AA RING tail $0A7CC: $0A7C8
+05293148AA RING tail $0A7DC: $0A7D4
+05293148AA IC3 tail $0E7CC: $0E5D6, $0E730, $0E75E, $0E7A6
+05293148AA IC3 tail $0E7D8: $0E586, $0E6A0, $0E76C
+05293148AA: 33142 decoded instructions screened for static targets

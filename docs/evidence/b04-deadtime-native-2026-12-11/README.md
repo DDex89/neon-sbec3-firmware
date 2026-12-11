@@ -1,0 +1,3 @@
+# CalcDeadTime original owner-run archive — 2026-12-11
+
+Original B04_NATIVE_20261211_131118.zip preserved as original.zip with SHA-256 7c5793791d6f46f49430d58228aa2ec6bdac59ef935d2f77817b55bc146b1587. CRC PASS; 6/6 original manifest file hashes verified. Exact original directory structure preserved, including qualification.json, SHA256SUMS.txt, log and tools/. The log and five other existing artifacts in the consolidated package use the same Git blobs where identical. 5120 owner cases / 330516 instructions, exit 0, already admitted in B04-DEADTIME-E1-E3-NATIVE-20261211; no new scenarios or additive coverage. See ../b04-deadtime-e1-e3-native-2026-12-11/REPLAY.txt for replay guidance and private exact ROM requirements. No ROM published.

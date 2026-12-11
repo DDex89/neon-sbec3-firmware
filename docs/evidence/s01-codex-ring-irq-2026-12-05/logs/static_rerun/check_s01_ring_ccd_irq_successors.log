@@ -1,0 +1,21 @@
+Static archive verification rerun
+Python 3.14.3
+Command: python -B -X utf8 scripts/portable/check_s01_ring_ccd_irq_successors.py
+Exit code: 0
+
+05269833AH Irq4BusHandler $30BBA–$30CD5 23 1 ['BusTxByte']
+fixed [('$0A22', 2594, 1), ('BusTx97A', 2426, 1), ('CcdBusFlags', 2425, 1), ('CcdByteIndex', 2478, 1), ('CcdRxFlags', 2429, 1), ('IoBusData', 4118, 2), ('IoCfg18', 4120, 2)]
+05269833AH Irq2BusHandler $30CD6–$30D81 10 3 ['BusTxStart']
+fixed [('CcdBusFlags', 2425, 1), ('CcdByteIndex', 2478, 1), ('CcdRxFlags', 2429, 1)]
+05269833AI Irq4BusHandler $30C22–$30D51 25 1 ['BusTxByte']
+fixed [('BusMsgFlags', 2517, 1), ('BusTx97A', 2426, 1), ('CcdBusFlags', 2425, 1), ('CcdByteIndex', 2478, 1), ('CcdRxFlags', 2429, 1), ('IoBusData', 4118, 2), ('IoCfg18', 4120, 2), ('PciRxFlags', 2594, 1), ('SecurityTimer', 2494, 1)]
+05269833AI Irq2BusHandler $30D52–$30DFD 10 3 ['BusTxStart']
+fixed [('CcdBusFlags', 2425, 1), ('CcdByteIndex', 2478, 1), ('CcdRxFlags', 2429, 1)]
+05293190AC Irq4BusHandler $30C28–$30D57 25 1 ['BusTxByte']
+fixed [('BusMsgFlags', 2517, 1), ('BusTx97A', 2426, 1), ('CcdBusFlags', 2425, 1), ('CcdByteIndex', 2478, 1), ('CcdRxFlags', 2429, 1), ('IoBusData', 4118, 2), ('IoCfg18', 4120, 2), ('PciRxFlags', 2594, 1), ('SecurityTimer', 2494, 1)]
+05293190AC Irq2BusHandler $30D58–$30E03 10 3 ['BusTxStart']
+fixed [('CcdBusFlags', 2425, 1), ('CcdByteIndex', 2478, 1), ('CcdRxFlags', 2429, 1)]
+4 buffer bytes 12 0xf89a2 0xf89ad
+2 buffer bytes 12 0xf89a2 0xf89ad
+AJ exact AI $0899A–$08A13
+AJ exact AI $30C22–$30DFD

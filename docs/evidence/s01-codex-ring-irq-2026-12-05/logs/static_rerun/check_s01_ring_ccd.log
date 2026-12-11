@@ -1,0 +1,12 @@
+Static archive verification rerun
+Python 3.14.3
+Command: python -B -X utf8 scripts/portable/check_s01_ring_ccd.py
+Exit code: 0
+
+05269833AH 18 Counter({'CcdTxE4Map': 32, 'CcdTxNone': 28, 'CcdTxB4Speed': 16, 'CcdTx84FuelUsed': 8, 'CcdTxEepromMsg': 8, 'CcdTx24Speed': 8, 'CcdTxA4SparkStatus': 8, 'CcdTx42SpeedCtl': 8, 'CcdTxD4Charge': 2, 'CcdTx8CTemps': 2, 'CcdTx6CTrans': 1, 'CcdTx54BaroAir': 1, 'CcdTxA5FanStatus': 1, 'CcdTxCCRpmIdle': 1, 'CcdTxECSecurity': 1, 'CcdTx75AcSensor': 1, 'CcdTxACAcData': 1, 'CcdTx6DVin': 1})
+fixed 44 indexed 11 [('CcdTransmit', 'STE     $0001,Y'), ('CcdTransmit', 'STAA    $00,Y'), ('CcdTransmit', 'STAA    $03,Y'), ('BusTxMsg91', 'STD     $01,X'), ('BusTxMsg91', 'STAA    $00,X'), ('BusTxSparkStatus', 'STD     $01,X'), ('BusTxSparkStatus', 'STAA    $00,X'), ('BusTxQueue', 'STD     E,Z'), ('BusTxQueue', 'STD     E,Z'), ('BusTxByte', 'STE     $0000,Y'), ('BusTxByte', 'CLRW    $0006,Y')]
+05269833AI 18 Counter({'CcdTxE4Map': 32, 'CcdTxNone': 28, 'CcdTxB4Speed': 16, 'CcdTx84FuelUsed': 8, 'CcdTxEepromMsg': 8, 'CcdTx24Speed': 8, 'CcdTxA4SparkStatus': 8, 'CcdTx42SpeedCtl': 8, 'CcdTxD4Charge': 2, 'CcdTx8CTemps': 2, 'CcdTx6CTrans': 1, 'CcdTx54BaroAir': 1, 'CcdTxA5FanStatus': 1, 'CcdTxCCRpmIdle': 1, 'CcdTxECSecurity': 1, 'CcdTx75AcSensor': 1, 'CcdTxACAcData': 1, 'CcdTx6DVin': 1})
+fixed 45 indexed 11 [('CcdTransmit', 'STE     $0001,Y'), ('CcdTransmit', 'STAA    $00,Y'), ('CcdTransmit', 'STAA    $03,Y'), ('BusTxMsg91', 'STD     $01,X'), ('BusTxMsg91', 'STAA    $00,X'), ('BusTxSparkStatus', 'STD     $01,X'), ('BusTxSparkStatus', 'STAA    $00,X'), ('BusTxQueue', 'STD     E,Z'), ('BusTxQueue', 'STD     E,Z'), ('BusTxByte', 'STE     $0000,Y'), ('BusTxByte', 'CLRW    $0006,Y')]
+05293190AC 18 Counter({'CcdTxE4Map': 32, 'CcdTxNone': 28, 'CcdTxB4Speed': 16, 'CcdTx84FuelUsed': 8, 'CcdTxEepromMsg': 8, 'CcdTx24Speed': 8, 'CcdTxA4SparkStatus': 8, 'CcdTx42SpeedCtl': 8, 'CcdTxD4Charge': 2, 'CcdTx8CTemps': 2, 'CcdTx6CTrans': 1, 'CcdTx54BaroAir': 1, 'CcdTxA5FanStatus': 1, 'CcdTxCCRpmIdle': 1, 'CcdTxECSecurity': 1, 'CcdTx75AcSensor': 1, 'CcdTxACAcData': 1, 'CcdTx6DVin': 1})
+fixed 45 indexed 11 [('CcdTransmit', 'STE     $0001,Y'), ('CcdTransmit', 'STAA    $00,Y'), ('CcdTransmit', 'STAA    $03,Y'), ('BusTxMsg91', 'STD     $01,X'), ('BusTxMsg91', 'STAA    $00,X'), ('BusTxSparkStatus', 'STD     $01,X'), ('BusTxSparkStatus', 'STAA    $00,X'), ('BusTxQueue', 'STD     E,Z'), ('BusTxQueue', 'STD     E,Z'), ('BusTxByte', 'STE     $0000,Y'), ('BusTxByte', 'CLRW    $0006,Y')]
+196608 D-state arithmetic checks passed

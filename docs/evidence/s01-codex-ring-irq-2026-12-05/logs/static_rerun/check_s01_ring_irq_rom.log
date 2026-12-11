@@ -1,0 +1,18 @@
+Static archive verification rerun
+Python 3.14.3
+Command: python -B -X utf8 scripts/portable/check_s01_ring_irq_rom.py
+Exit code: 0
+
+05007038: manifest SHA256 and in-memory source identity verified
+05293148AA: manifest SHA256 and in-memory source identity verified
+05269833AH: manifest SHA256 and in-memory source identity verified
+05269833AI: manifest SHA256 and in-memory source identity verified
+05269834AJ: manifest SHA256 verified
+05293190AC: manifest SHA256 and in-memory source identity verified
+05032017AA: manifest SHA256 and in-memory source identity verified
+05007038/05293148AA: identical ROM bytes $0A764–$0A7DD
+05007038/05293148AA: identical ROM bytes $13580–$135E1
+05007038/05293148AA: identical ROM bytes $0E578–$0E891
+05007038/05293148AA: identical ROM bytes $1FB1C–$1FB67
+05269833AI/05269834AJ: identical ROM bytes $0CB76–$0CBF1
+05269833AI/05269834AJ: identical ROM bytes $2CC42–$2CCA7
