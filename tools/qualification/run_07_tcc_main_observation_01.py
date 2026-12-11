@@ -25,7 +25,7 @@ FSYS = 16777216
 SCHEDULE = [(0,77,40),(2,55,65),(4,95,40)]
 FIELDS = {
     "phase":0x10c, "speed":0x30c, "rpm":0x306, "map":0x32b,
-    "raw_tps":0x32d, "working_tps":0x32f, "baseline":0x09,
+    "raw_tps":0x31a, "last_tps":0x32d, "working_tps":0x32f, "baseline":0x09,
     "relative_tps":0x31b, "throttle_flags":0x31f, "drive_flags":0x305,
     "coolant":0x333, "vbat":0x317, "ratio":0x33b, "command":0x47e,
     "tcc_flags":0x28c, "delay":0x28d, "map_reference":0x28e,
