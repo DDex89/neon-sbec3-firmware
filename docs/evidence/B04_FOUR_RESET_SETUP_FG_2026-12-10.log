@@ -1,0 +1,17 @@
+Python 3.13.5
+pin cpu16sim.py 6d3b53e241085d4f686af59a06cb5a3c05315d37
+pin cpu16.py 9da4a5068bda97cd35f7b0f7556c166edeee2085
+pin cpu16_isa.json 7cc7427ae08bd042e4ec007aab8f3458257d5742
+PASS 05293190AC f7d154bebd58973b2e57dfca394391320c7d60e7af79af1cd1ad83e829d505ea 128/128 steps=30400 writes=14208 RSR_reads=512 stop=0D2F6 options=80,00,40,08,14
+Traceback (most recent call last):
+  File "/mnt/data/b04_four_setup/b04_four_setup.py", line 75, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/mnt/data/b04_four_setup/b04_four_setup.py", line 71, in main
+    s,wc=case(r,g,marker,pa,(mask<<4)|lo,x,y);n+=1;steps+=s;wr+=wc
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/b04_four_setup/b04_four_setup.py", line 50, in case
+    assert c.ram_word(6)==marker and c.ram_byte(0xa)==before[10] and c.ram_byte(0x945)==0 and c.ram_byte(0x94a)==0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+EXIT=1

@@ -1,0 +1,15 @@
+Python 3.13.5
+pin cpu16sim.py 6d3b53e241085d4f686af59a06cb5a3c05315d37
+pin cpu16.py 9da4a5068bda97cd35f7b0f7556c166edeee2085
+pin cpu16_isa.json 7cc7427ae08bd042e4ec007aab8f3458257d5742
+PASS 05269833AI 37101ef3beed81f736004091597991b0876fd4085f91479fbaec2b69561d66fd 128/128 steps=30400 writes=14208 RSR_reads=512 stop=0D2F6 options=80,00,40,08,14
+PASS 05269834AJ 936d4a4fb642824c13a29b67d426ec562623260f4b1c072c557891f4d4e991d3 128/128 steps=30656 writes=14208 RSR_reads=512 stop=0D2F6 options=80,00,20,08,84
+Traceback (most recent call last):
+  File "/mnt/data/b04_four_setup/b04_four_setup.py", line 73, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/mnt/data/b04_four_setup/b04_four_setup.py", line 61, in main
+    r=Path(path).read_bytes();assert len(r)==262144 and sha256(r).hexdigest()==h;g=name=='05032017AA';d=10 if g else 0
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+EXIT=1
