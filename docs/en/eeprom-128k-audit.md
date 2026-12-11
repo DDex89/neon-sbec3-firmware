@@ -371,3 +371,44 @@ Existing group 03 local evidence IDs to reconcile with the common register, not 
 
 Completion requires the individual manifests, offline selection/transition tests and registered primary evidence, not merely this checklist. Hardware/HIL acceptance stays separate.
 
+### ROM-PROFILE-02 — group 03 qualification-chain inventory (2026-12-11)
+
+Documentary inventory, not a new execution. Source baselines: Stock `d78d2aadd86b8d3042e30282425c75b705dda7ea`, ReCore `b15be82d554c99a2c83444aa83eebfb6aad1347e`, Test Bench `3b99f5f425b9411e88bb3e600c5d5d3f66eb78ff`. ReCore [SRI audit](https://github.com/DDex89/recore-sbec3/blob/b15be82d554c99a2c83444aa83eebfb6aad1347e/patches/spark/v2/stock_vss_eeprom_audit.py) blob `ae373c92f19b8847088bc536e84304818f7b747c`: its first loop executes nominal transactions, failures, last-poll completion, consecutive failures, address bounds, selected readback and power-down writes only on the primary images; its second loop executes restart, PIT interleavings, all readback rows and invalid-ring controls on all four. An image in the second loop is not thereby qualified for the first loop.
+
+Legend: **P** = documented exact-ROM execution within stated fixture scope; **L** = local owner-run result reported in group 03 conversation, primary evidence registration pending; **D** = directed conditional fixture, not natural stock admission (suffix to P/L); **O** = open, or no qualifying evidence established in this review; **H** = hardware gate deferred. These are evidence dispositions, not universal PASS labels.
+
+| Ordered checkpoint | 04887050 | 04887051 | 05293013AC | 05293014AC |
+|---|---|---|---|---|
+| 01 Exact identity and option inventory | P, source identity | P, source identity | P, source identity | P, source identity |
+| 02 Reset clear and SRI cold/warm pairs | P | P | P | P |
+| 03 Nominal SRI progression, wrap | P | L: SRI-07 | P | L: SRI-07 |
+| 04 Failure, final poll, consecutive faults | P | L: SRI-07 | P | L: SRI-07 |
+| 05 Ordinary PIT during SRI and unusable-ring controls | P | P | P | P |
+| 06 All readback rows | P, 51 | P, 51 | P, 80 | P, 80 |
+| 07 Address limits, selected readback, power-down write | P | L: COMBINED-06 | P | L: COMBINED-06 |
+| 08 Shutdown guards, early/full rekey to Reset boundary | P | L: COMBINED-06 | P | L: COMBINED-06 |
+| 09 Conditional flex save | P-D | L-D: COMBINED-06 | P-D | L-D: COMBINED-06 |
+| 10 Cold boot through shutdown/rekey to warm MainLoop entry | O: full chain not established here | L: WARM-MAIN-08A | O: full chain not established here | L: WARM-MAIN-08A |
+| 11 First complete warm MainLoop, nonzero retained SRI | O | O: 09B pending | O | O: 09B pending |
+| 12 Remaining ordinary producer and interruption intersections | O | O | O | O |
+| 13 Physical persistence / device timing | H | H | H | H |
+
+Checkpoint 01 is identity and selected static option evidence, not native execution. Checkpoints 02/05/06 reuse 256 paired cold/warm fixtures, 768 supplied PIT interleavings, 44 invalid/valid-ring controls and 786 readback outcomes across the four images, once only. For 03/04, SRI-07 reports 22 independent stories per sibling (31 reported units including consecutive attempts). For 07–09, COMBINED-06 reports 42 units per sibling, including 20 directed flex-save controls. WARM-MAIN-08A reports two trajectories per sibling. These local result counts remain provisional for the central register until primary files are linked; no new counts in this addendum. WARM-PASS-09 and 09A retain their historical unsuccessful test assertions, not firmware defect classifications; no 09B result received at writing.
+
+**Independent B02 chain — 05269854.** Use the [854 catalogue](../catalogue/05269854.md) and its own exact-ROM fixture; the A-family relationship is not a substitute for individual results. Ordered evidence checkpoints:
+
+| Checkpoint | Published evidence pointer | Remaining gate |
+|---|---|---|
+| Identity/options and reset/restore | Catalogue: EEPROM startup restore, OBD state through reset, Stock Family A option delta | Individual full profile schema |
+| Shutdown, quiet/running entry, early/full rekey | SHUTDOWN-REKEY-04, SHUTDOWN-BRANCHES-05, SRI-VSS-06 | Additional independent lifecycle intersections |
+| SRI progression and retained state | SRI-VSS-06 | Residual persistence outcomes, not previously qualified |
+| Ordinary EEPROM failure and producer ordering | EEPROM-FAULT-07, EEPROM-BOUNDARY-09, EEPROM-PRODUCERS-10 | Remaining ordinary caller combinations |
+| ASD lifecycle | ASD-KEYOFF-08 | Local lifecycle follow-up registration |
+| Cam learning, retained tally and trim repair | CAM-LEARN-11, CAM-ACCUM-12; catalogue sections through CAM-CLEAR-19 | Local boundary/warm-rekey evidence reconciliation |
+| Watchdog and shutdown/restart | Catalogue: modeled watchdog deadline, continuous cam learning, held key-off restart | Autonomous model acceptance by CPU16 owner |
+| Physical EEPROM/power timing | No HIL qualification claimed | Deferred hardware gate |
+
+The local B02 series reports 269 independent native cases; not added to any published totals here. CAM-CLEAR-19 already occurs in both common registers and must be reused. Exact strings B01-COMBINED-06, B01-AB-SIBLING-SRI-07, B01-AB-WARM-MAIN-08A, B01-AB-WARM-PASS-09 and B02_REGISTRATION_HANDOFF_11 were absent in both common register texts at the reviewed Test Bench revision; this is an identifier search, not proof that equivalent evidence is absent.
+
+**Next:** accept the 09B primary archive before changing checkpoint 11; reconcile the prior local artifacts with group 01; advance one missing checkpoint only. Profile data and automated execution remain future implementation (ROM-PROFILE-01/03–07).
+
