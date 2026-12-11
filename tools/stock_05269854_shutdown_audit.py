@@ -12,7 +12,11 @@ from crank_cam_fixture import Bench, DEFAULT_PROFILE, Timeline, edges_from_profi
 
 PN = "05269854"
 SHA256 = "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38"
-PROFILE_SHA256 = "fdb95a64bf9d476a5570b9234d0b7c9447ea5c4f5f608e997985487537f8556d"
+# Exact byte identities of the same pinned JSON in the two checkout EOL forms.
+PROFILE_SHA256 = frozenset((
+    "fdb95a64bf9d476a5570b9234d0b7c9447ea5c4f5f608e997985487537f8556d",  # CRLF, historical checkout
+    "86fc21fc7cf67406366552f23c18ba0fdd943200b98f192d51243c883f4012c5",  # LF, repository blob
+))
 FSYS = 16_777_216
 RESET, MAIN = 0x0C760, 0x0D0AE
 ENTRY, QUALIFIED, RETURN = 0x0D328, 0x0D358, 0x0D534
@@ -243,7 +247,7 @@ def main():
     args = parser.parse_args()
     image = (Path(__file__).resolve().parents[1] / "build" / f"{PN}.bin").read_bytes()
     raw_profile = Path(DEFAULT_PROFILE).read_bytes()
-    assert sha256(image).hexdigest() == SHA256 and sha256(raw_profile).hexdigest() == PROFILE_SHA256
+    assert sha256(image).hexdigest() == SHA256 and sha256(raw_profile).hexdigest() in PROFILE_SHA256
     check = check_additional_branches if args.additional_branches else check_adc_and_rekey
     check(image, json.loads(raw_profile))
 
