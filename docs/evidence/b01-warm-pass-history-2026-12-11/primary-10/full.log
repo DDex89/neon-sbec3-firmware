@@ -1,0 +1,37 @@
+Stock /tmp/b02_trim_warm_cm6e80r4/stock 804af3afbc053940aba680dd3c234df2c558ce55
+Verified immutable snapshot 804af3afbc053940aba680dd3c234df2c558ce55: 122 Git blobs
+ROM 04887050 /mnt/c/Users/HellF/Downloads/neon fcc to sbec/99s/engineering xdf and rom/04887050.bin 4d564f3b3a49b4e3eba838562c7001fe5fa10b82756cf4e57aae0019ed3138ef
+BEGIN 04887050 early seed=032F
+ROM 04887050: Options0324=72; bit0=0; family gate 0CF48 -> 0CF7C
+cold MainLoop $0D0AE; marker 4AB6
+synthetic retained SRI seed 032F; ResetF09 set to same baseline
+reset boundary: {'entry': 8, 'qualified': 1, 'hold': 3, 'adc': 0, 'keywait': 1, 'rekey': 64}; checksums 0EE4/0EE0
+warm entry 0D0AE; SRI 032F; ResetF09 0000; counter 00; queue flags 00
+foreground tail 0D312; VSS word 00FF; SRI 032F
+{"boundary": "second MainLoop entry after one complete foreground pass; synthetic RAM seed; ideal QSPI, no physical EEPROM persistence assertion", "checksums": [3812, 3808], "cold_marker": "4AB6", "counter_after": 1, "counter_before": 0, "counts": {"adc": 0, "entry": 8, "hold": 3, "keywait": 1, "qualified": 1, "rekey": 64}, "family_source": "04887050", "faults": {"P0412": 3763054, "P1495": 3739474}, "foreground_model_clocks": 160634, "main_pc": "0D0AE", "options0324": 114, "queue_flags_after": 0, "queue_flags_before": 0, "reset_f09_at_main": 0, "rom": "04887050", "rom_sha256": "4d564f3b3a49b4e3eba838562c7001fe5fa10b82756cf4e57aae0019ed3138ef", "scenario": "early", "source": "/mnt/c/Users/HellF/Downloads/neon fcc to sbec/99s/engineering xdf and rom/04887050.bin", "sri_at_main": 815, "sri_at_reset": 815, "sri_at_second_main": 815, "sri_at_tail": 815, "status": "PASS", "synthetic_sri_seed": 815, "tail_pc": "0D312", "vss_low_at_second_main": 0, "vss_low_at_tail": 0, "vss_word_at_second_main": 255, "vss_word_at_tail": 255, "warm_flex_gate_trace": [{"next_pc": 53116, "pc": 53064, "reset_f09": 0}], "warm_marker": "4AB5"}
+BEGIN 04887050 early seed=0390
+ROM 04887050: Options0324=72; bit0=0; family gate 0CF48 -> 0CF7C
+cold MainLoop $0D0AE; marker 4AB6
+synthetic retained SRI seed 0390; ResetF09 set to same baseline
+reset boundary: {'entry': 8, 'qualified': 1, 'hold': 3, 'adc': 0, 'keywait': 1, 'rekey': 64}; checksums 0F45/0F41
+warm entry 0D0AE; SRI 0390; ResetF09 0000; counter 00; queue flags 00
+foreground tail 0D312; VSS word 00FF; SRI 0390
+{"boundary": "second MainLoop entry after one complete foreground pass; synthetic RAM seed; ideal QSPI, no physical EEPROM persistence assertion", "checksums": [3909, 3905], "cold_marker": "4AB6", "counter_after": 1, "counter_before": 0, "counts": {"adc": 0, "entry": 8, "hold": 3, "keywait": 1, "qualified": 1, "rekey": 64}, "family_source": "04887050", "faults": {"P0412": 3763054, "P1495": 3739474}, "foreground_model_clocks": 160634, "main_pc": "0D0AE", "options0324": 114, "queue_flags_after": 0, "queue_flags_before": 0, "reset_f09_at_main": 0, "rom": "04887050", "rom_sha256": "4d564f3b3a49b4e3eba838562c7001fe5fa10b82756cf4e57aae0019ed3138ef", "scenario": "early", "source": "/mnt/c/Users/HellF/Downloads/neon fcc to sbec/99s/engineering xdf and rom/04887050.bin", "sri_at_main": 912, "sri_at_reset": 912, "sri_at_second_main": 912, "sri_at_tail": 912, "status": "PASS", "synthetic_sri_seed": 912, "tail_pc": "0D312", "vss_low_at_second_main": 0, "vss_low_at_tail": 0, "vss_word_at_second_main": 255, "vss_word_at_tail": 255, "warm_flex_gate_trace": [{"next_pc": 53116, "pc": 53064, "reset_f09": 0}], "warm_marker": "4AB5"}
+BEGIN 04887050 held seed=032F
+ROM 04887050: Options0324=72; bit0=0; family gate 0CF48 -> 0CF7C
+cold MainLoop $0D0AE; marker 4AB6
+synthetic retained SRI seed 032F; ResetF09 set to same baseline
+reset boundary: {'entry': 8, 'qualified': 1, 'hold': 244596, 'adc': 1, 'keywait': 4, 'rekey': 64}; checksums 0EC4/0EC0
+warm entry 0D0AE; SRI 032F; ResetF09 0000; counter 00; queue flags 00
+foreground tail 0D312; VSS word 00FF; SRI 032F
+{"boundary": "second MainLoop entry after one complete foreground pass; synthetic RAM seed; ideal QSPI, no physical EEPROM persistence assertion", "checksums": [3780, 3776], "cold_marker": "4AB6", "counter_after": 1, "counter_before": 0, "counts": {"adc": 1, "entry": 8, "hold": 244596, "keywait": 4, "qualified": 1, "rekey": 64}, "family_source": "04887050", "faults": {"P0412": 95733154, "P1495": 95709598}, "foreground_model_clocks": 160632, "main_pc": "0D0AE", "options0324": 114, "queue_flags_after": 0, "queue_flags_before": 0, "reset_f09_at_main": 0, "rom": "04887050", "rom_sha256": "4d564f3b3a49b4e3eba838562c7001fe5fa10b82756cf4e57aae0019ed3138ef", "scenario": "held", "source": "/mnt/c/Users/HellF/Downloads/neon fcc to sbec/99s/engineering xdf and rom/04887050.bin", "sri_at_main": 815, "sri_at_reset": 815, "sri_at_second_main": 815, "sri_at_tail": 815, "status": "PASS", "synthetic_sri_seed": 815, "tail_pc": "0D312", "vss_low_at_second_main": 0, "vss_low_at_tail": 0, "vss_word_at_second_main": 255, "vss_word_at_tail": 255, "warm_flex_gate_trace": [{"next_pc": 53116, "pc": 53064, "reset_f09": 0}], "warm_marker": "4AB5"}
+BEGIN 04887050 held seed=0390
+ROM 04887050: Options0324=72; bit0=0; family gate 0CF48 -> 0CF7C
+cold MainLoop $0D0AE; marker 4AB6
+synthetic retained SRI seed 0390; ResetF09 set to same baseline
+reset boundary: {'entry': 8, 'qualified': 1, 'hold': 244596, 'adc': 1, 'keywait': 4, 'rekey': 64}; checksums 0F25/0F21
+warm entry 0D0AE; SRI 0390; ResetF09 0000; counter 00; queue flags 00
+foreground tail 0D312; VSS word 00FF; SRI 0390
+{"boundary": "second MainLoop entry after one complete foreground pass; synthetic RAM seed; ideal QSPI, no physical EEPROM persistence assertion", "checksums": [3877, 3873], "cold_marker": "4AB6", "counter_after": 1, "counter_before": 0, "counts": {"adc": 1, "entry": 8, "hold": 244596, "keywait": 4, "qualified": 1, "rekey": 64}, "family_source": "04887050", "faults": {"P0412": 95733154, "P1495": 95709598}, "foreground_model_clocks": 160632, "main_pc": "0D0AE", "options0324": 114, "queue_flags_after": 0, "queue_flags_before": 0, "reset_f09_at_main": 0, "rom": "04887050", "rom_sha256": "4d564f3b3a49b4e3eba838562c7001fe5fa10b82756cf4e57aae0019ed3138ef", "scenario": "held", "source": "/mnt/c/Users/HellF/Downloads/neon fcc to sbec/99s/engineering xdf and rom/04887050.bin", "sri_at_main": 912, "sri_at_reset": 912, "sri_at_second_main": 912, "sri_at_tail": 912, "status": "PASS", "synthetic_sri_seed": 912, "tail_pc": "0D312", "vss_low_at_second_main": 0, "vss_low_at_tail": 0, "vss_word_at_second_main": 255, "vss_word_at_tail": 255, "warm_flex_gate_trace": [{"next_pc": 53116, "pc": 53064, "reset_f09": 0}], "warm_marker": "4AB5"}
+FileNotFoundError('05293013AC exact ROM e2cd98527a32d0618d0c3f0bc0b637440d3a10e3447f93a51ae2fff49e539f23; supply --rom-dir PATH containing original 131072-byte image')
+SUMMARY PARTIAL 4/8
