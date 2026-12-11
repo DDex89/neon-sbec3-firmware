@@ -1,0 +1,17 @@
+Python 3.13.5
+MODE synthetic register sequence, no hardware
+PIN cpu16sim.py 6d3b53e241085d4f686af59a06cb5a3c05315d37
+PIN cpu16.py 9da4a5068bda97cd35f7b0f7556c166edeee2085
+PIN cpu16_isa.json 7cc7427ae08bd042e4ec007aab8f3458257d5742
+SHA256 05269833AI 37101ef3beed81f736004091597991b0876fd4085f91479fbaec2b69561d66fd
+Traceback (most recent call last):
+  File "/mnt/data/e2_next/b04_e2_qspi_shadow.py", line 77, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/mnt/data/e2_next/b04_e2_qspi_shadow.py", line 75, in main
+    x=run(n,r);total.update(x);print('ROM TOTAL',n,json.dumps(dict(x),sort_keys=True))
+  File "/mnt/data/e2_next/b04_e2_qspi_shadow.py", line 61, in run
+    assert [a for a,v in c.io_reads]==[PC,SYN,PC]+[STAT,SC1]+[STAT]*(delays[0]+2)+[STAT,SC1]+[STAT]*(delays[1]+2)+[RX,RX+1],(n,c.io_reads)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('05269833AI', [(1047580, 0), (1047581, 0), (1047105, 0), (1047044, 0), (1047105, 0), (1047583, 0), (1047578, 0), (1047583, 128), (1047583, 128), (1047583, 0), (1047578, 128), (1047583, 128), (1047583, 128), (1047808, 255), (1047809, 0), (1019908, 240), (1019909, 0)])
+EXIT=1
