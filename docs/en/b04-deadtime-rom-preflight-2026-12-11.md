@@ -1,0 +1,13 @@
+# B04 CalcDeadTime exact-ROM binary preflight — 2026-12-11
+
+Evidence ID B04-DEADTIME-ROM-PREFLIGHT-20261211. Group base 9cb97420856a48c72ab148096b87e9fc92d367a8, observed main d78d2aadd86b8d3042e30282425c75b705dda7ea. Owner provided six original FLASH files; all six independently SHA-256 rehashed, including 05007038 (82581758ea9cfbe3f45e01e27b425a1569caa99b6170c1f88fd6cdab9694f651, 131072 bytes), which is retained as separate B03 input. No original ROM publication.
+
+Python 3.13.5 local actual binary preflight: 5/5 AH/AI/AJ/F/G, each 262144 bytes and exact canonical SHA-256 (see primary log). The entire 26-byte CalcDeadTime routine is identical in AH/AI/AJ; F differs in two bytes and G in three bytes, all within the two expected operand fields. After masking only these fields, 5/5 routine bodies agree. The entire 282-byte Lookup2D interval agrees across all five original ROMs, SHA-256 bdc350aae931e546593b2a83d0654b384ad3eeb404e82feee4497be4772b6f9a. Actual 12-byte table records AH/AI/AJ/F identical; G distinct. All five records have five ordered points and unsigned flags. AJ original-ROM binary/data identity for this isolated routine is now established, without assuming source-tree sibling identity. Actual ROM contents agree with the earlier B04-DEADTIME-STATIC-20261211 source-derived tables, with AJ added. Integer-domain expectations recomputed from binary for preflight; no additive count claimed for existing 512 unique mathematical vectors.
+
+## Primary artifacts
+
+- tools/b04_deadtime_native.py, SHA-256 be7ee27b1d5c50a9d4e689144c549d11cbe45218d00fe187dd73b5515bfc6168, Git blob 117a0682991064b82b0329b729281d58d79eabf6. Python syntax compilation PASS; preflight mode executed; native mode not run.
+- docs/evidence/B04_DEADTIME_PREFLIGHT_2026-12-11.log, 7 lines, SHA-256 dafea77c96802482ad321d58ebc29c81dcd182c1968ce506a16533a53eadf51d, Git blob f7dabfdc5fedfefc59e8ef1e42f0b62a93268c8e.
+- Both remote blobs independently verified after publication.
+
+Native candidate matrix: five ROMs, four initial RAM patterns, 256 byte inputs, 5120 planned cases. Model guard restricts reads to ROM/RAM and writes to RAM; full non-stack RAM, output, stack balance, IPL, FLASH preservation checked. Actual core source files could be read through GitHub connector but could not be downloaded into local runtime (DNS/network restriction); exact three pinned core files are required for execution. No fabricated results or native counts. Previous event-init qualification 4096/4096 retained without replay. E1/E2/E3 and CalcDeadTime native and composition OPEN. No main merge, shared core, firmware, calibration, hardware, CI or shared registry modification. B03/B04/S01 OPEN; physical DEFERRED.
