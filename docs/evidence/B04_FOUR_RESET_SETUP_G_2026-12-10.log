@@ -1,0 +1,7 @@
+Python 3.13.5
+pin cpu16sim.py 6d3b53e241085d4f686af59a06cb5a3c05315d37
+pin cpu16.py 9da4a5068bda97cd35f7b0f7556c166edeee2085
+pin cpu16_isa.json 7cc7427ae08bd042e4ec007aab8f3458257d5742
+PASS 05032017AA 0b6be604c5220be79236bfa92bbccf1e87c4726a52a09708e733f39fa3e980a4 128/128 steps=30656 writes=14208 RSR_reads=512 stop=0D300 options=40,00,3E,C0,E4
+TOTAL [128, 30656, 14208] flat MMIO, no QSPI transfers, no First Main
+EXIT=0
