@@ -461,3 +461,24 @@ Recovery 10A: only the missing 05293013AC cases, no repetition of A. Pinned Stoc
 
 Local cumulative 413 independent histories (B01 144, B02 269), not a central registry total. B01/B02 OPEN.
 
+### B01-WARM-DTC-PROVENANCE-11 — diagnostic observation correction (2026-12-11)
+
+Static review and archive reconciliation only, no new native run. Reopened original 09B and 10 archives (SHA-256 recorded above); both ZIP CRC checks pass. All 12 unique successful histories have P1495 followed by P0412 in the `faults` dictionary. The interval between first calls in model clocks is 23580/23556 (04887050 early/held), 23264/23264 (04887051), 22696/22672 (05293014AC), identical for the two SRI seeds of each scenario. No 05293013AC execution available yet.
+
+Pinned Stock `804af3afbc053940aba680dd3c234df2c558ce55`, tools/crank_cam_fixture.py blob `d7a0543a9dc427ccf768d5a93d2e177f3edce901`, lines 342–344 and 692–696: Bench.run records the first entry at ReportFault, keyed by IY descriptor, BEFORE the handler executes. Thus the earlier wording "DTC recorded" means a report call observation, not verified pending-slot admission, stored fault, MIL or freeze-frame publication. Keep original JSON unchanged.
+
+| ROM | FaultTable base | P0412 row 33 pointer / attr | P1495 row B7 pointer / attr | Confirmation count byte |
+|---|---|---|---|---|
+| 04887050 | 3505 | 3703 / 03 | 3C2B / 83 | 1B both |
+| 04887051 | 3505 | 3703 / 03 | 3C2B / 83 | 1B both |
+| 05293013AC | 3530 | 372E / 03 | 3C56 / C3 | 1B both |
+| 05293014AC | 3530 | 372E / 03 | 3C56 / C3 | 1B both |
+
+Primary descriptors: A bank0 lines 5966/6098, B bank0 lines 5977/6109; sibling values derived from the published full FaultTable delta sections in the two sibling comparison reports (only rows 96,114,137,139,152 change, none 51 or 183). This is documented byte-delta reuse, not independent binary reinspection.
+
+ReportFault A 1BD48, B 1E68C first tests descriptor attribute bit 7 (bank1 lines 17444 onward / 21543 onward). P0412 attribute 03 rejects admission at this gate. P1495 attributes 83/C3 permit admission, with count byte 1B (27); actual pending slot occupancy, counter evolution and eventual stored state not observed. B additionally has bit 6 set. Do not infer MIL state from this flag or a single call. The QspiOutputStatus table maps its low-byte mask 40 to P0412 (A bank1 5662 and 5760 onward; B 10446 and 10527 onward); LdpCircuitCheck A 1A2B2 / B Sub_1EE9A compares status with output state and can request P1495 (A bank1 15013–15034; B 22314–22335). The logged call-site provenance is not yet independently traced. Additional raw data in A bank1 also contains 3703, so the static mapping is not exclusive caller proof.
+
+Reuse existing [bench I/O documentation](bench-io-128k.md#outputs): the generic crank/cam fixture explicitly lacks output-driver feedback. Its QSM completion is idealized; this makes the observed output diagnostic requests consistent with the documented model limitation, not proof of a physical electrical fault. Do not suppress diagnostic gates or alter stock calibrations to make the test pass.
+
+Next diagnostic acceptance gate: in a separate offline observation trace, record first and subsequent report calls, caller, descriptor attributes, pending/confirmed state and actual output-status feedback provenance; distinguish raw requests from accepted/stored DTC. Keep 10A's remaining native histories as the immediate B01 priority. HIL and full output-driver fidelity remain open; no new native counts, local cumulative 413 (B01 144 / B02 269).
+
