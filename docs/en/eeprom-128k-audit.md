@@ -388,8 +388,8 @@ Legend: **P** = documented exact-ROM execution within stated fixture scope; **L*
 | 07 Address limits, selected readback, power-down write | P | L: COMBINED-06 | P | L: COMBINED-06 |
 | 08 Shutdown guards, early/full rekey to Reset boundary | P | L: COMBINED-06 | P | L: COMBINED-06 |
 | 09 Conditional flex save | P-D | L-D: COMBINED-06 | P-D | L-D: COMBINED-06 |
-| 10 Cold boot through shutdown/rekey to warm MainLoop entry | O: full chain not established here | L: WARM-MAIN-08A | O: full chain not established here | L: WARM-MAIN-08A |
-| 11 First complete warm MainLoop, nonzero retained SRI | O | L: WARM-PASS-09B | O | L: WARM-PASS-09B |
+| 10 Cold boot through shutdown/rekey to warm MainLoop entry | L: PRIMARY-WARM-PASS-10 | L: WARM-MAIN-08A | O: full chain not established here | L: WARM-MAIN-08A |
+| 11 First complete warm MainLoop, nonzero retained SRI | L: PRIMARY-WARM-PASS-10 | L: WARM-PASS-09B | O: 10A pending | L: WARM-PASS-09B |
 | 12 Remaining ordinary producer and interruption intersections | O | O | O | O |
 | 13 Physical persistence / device timing | H | H | H | H |
 
@@ -450,4 +450,14 @@ Both images retain the supplied SRI through Reset, MainLoop entry, foreground ta
 09 and 09A remain historical unsuccessful test assertions; 09B supersedes them only for the stated matrix. Local cumulative group count 409 histories (140 B01, 269 B02), not a central register total. Additional owner files labelled CPU16-G05-FIRST-MAIN-EXECUTION-01-20261211 are separate synthetic CPU-only evidence at `afa7bdb4043e2b3341a329a5c1bcca48dba3304e` (32 cases, 128 loops, 512 Main steps, 192 startup steps, three supplied file hashes verified). They use different CPU16 core/frames/ISA blobs; no stock ROM or peripherals and no group 03 count or model-equivalence claim.
 
 Next: remaining primary-ROM checkpoint 11 evidence and ordinary lifecycle intersections; avoid duplicating qualified sibling histories. B01/B02 remain OPEN.
+
+### PRIMARY-WARM-PASS-10 — partial owner-run intake (2026-12-11)
+
+Four independent 04887050 histories PASS; four 05293013AC histories BLOCKED before execution because the exact ROM could not be found. The received archive `B01_PRIMARY_WARM_PASS_10_NATIVE_20261211_110033_667885.zip` has SHA-256 `b009b0029b8c0da97a3b820ea5411cc088b546d8475e15b11b4dc92d348a6472`; runner `107be0f02c4918fa6df1698bbee83540fd2241b60ffb2e47d4c57e6217fd7bd2`, log `d31a346796e6cadf522d0817aa3dbbf1692cc50bf43d780118b25de31935851f`, JSON `7d8095eed630eaed30545c15c621eb1657b25ff91e56b425476b2c3f26c9f68b`. CRC 3/3, two declared member hashes and delivered runner equality verified; all four executed JSON rows match the log. Stock pin `804af3afbc053940aba680dd3c234df2c558ce55`, 122 Git objects reported verified in owner run. Primary raw ROM not included; archive held locally for group 01 registration.
+
+04887050: early/held rekey, SRI 032F/0390 retained at all four boundaries; Options0324=72, ResetF09=0000, MainLoop counter 0->1, VSS/inverse 00FF, queue flags unchanged zero, 64 rekey polls, two passing checksum assertions per history. P1495/P0412 recorded; causes not qualified. First foreground pass 160632–160634 model clocks, not physical time. Scope is selected offline histories with synthetic RAM seeds and idealized QSPI.
+
+Recovery 10A: only the missing 05293013AC cases, no repetition of A. Pinned Stock tools/build.py supports byte-identical reconstruction without a supplied ROM. Use the local exact image if available, otherwise reconstruct inside the disposable source snapshot and require independent size and SHA-256 equality with the existing catalogue identity. Prepared runner SHA-256 `cfe2eb88eae9bbd5efdefcf6504c74ea8b115e0c734077338c514daa8a56d743`. Seven selected function AST comparisons, compilation and four synthetic recovery checks PASS; actual rebuild and execution pending. No firmware modifications or new native runs during intake.
+
+Local cumulative 413 independent histories (B01 144, B02 269), not a central registry total. B01/B02 OPEN.
 
