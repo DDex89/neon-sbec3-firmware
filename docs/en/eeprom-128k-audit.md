@@ -336,3 +336,38 @@ EEPROM byte address → RAM offset from Z ($F8000); table order preserved. Not a
 Stock [4e9cfff](https://github.com/DDex89/neon-sbec3-firmware/commit/4e9cfff96a3018d99b125c0ed9bff58f129408b8) and ReCore [9359bc6](https://github.com/DDex89/recore-sbec3/commit/9359bc64a21efbc3de45fe4bc227277b33c38f82) migrate EepromWrite947 -> EepromAddrLow, EepromWrite949 -> EepromDataLow, EepromWrite94B -> EepromReadbackTableOffset in the A/B hand overlays, four port RAM/bit maps, and both checked-in bank1/equates sources. Addresses remain fixed; all 16 changed file blobs match between repositories. Nine instruction references and three stale inline bit comments per ROM updated. Inverse-name normalized source comparison and JSON parsing passed; no ROM/XDF changes. Full generator/build and exact-ROM regression remain pending. Other families retain legacy identifiers until independently audited.
 
 PowerDownCount follow-up: all direct named zero-test consumers reviewed. AsdRelayControl (then named RunModeSwitch) $15200/$124E0 and B-only MonTaskB $1894E test nonzero RAM, defer while EepromFlags.7 is set, otherwise queue zero to EEPROM $00C. Together with EepromReadInit mapping $00C -> $F8344/$F835E and CheckPowerDown storing FlexEthanol there, this supports StoredFlexEthanol as the descriptive name. Indirect accesses and actual value scaling not exhaustively verified; the descriptive identifier is now canonical in A/B.
+
+## Deferred integration checklist — B01/B02 per-ROM qualification and automatic profile selection (2026-12-11)
+
+**Owner requirement; OPEN.** Maintain one explicit qualification chain for every exact ROM, not just a representative for each code family. This is a group 03 documentation addendum and a proposed integration gate for the common register owner (group 01), CPU16 owner (group 05), and other stock variant owners. It does not close B01/B02 or S01 and does not authorize physical ECU operation.
+
+### Identity and known variant differences
+
+The [stock ROM inventory](../../roms/README.md) is the size/SHA-256 identity source for 12 images. The ReCore `tools/variants.json` currently has eight identities; the four additional images 04887051, 05293014AC, 05293148AA and 05269834AJ have separate `annotations/ports/<PN>/stats.json` identities. Reconcile these existing sources rather than creating competing authoritative registries.
+
+| Exact ROM | Family | Options0323 | Options0324 | Qualification lane |
+|---|---|---|---|---|
+| 04887050 | A | 81 | 72 | B01 primary |
+| 04887051 | A | 05 | 32 | B01 sibling, independent calibration |
+| 05269854 | A | 0D | 64 | B02 SOHC/ATX, independent profile |
+| 05293013AC | B | 05 | 32 | B01 primary |
+| 05293014AC | B | 81 | 72 | B01 sibling, independent calibration |
+
+Hex values are from [A diff](../diffs/04887050_04887051.md), [B diff](../diffs/05293013AC_05293014AC.md), and [854 catalogue](../catalogue/05269854.md). All five have Options0324 bit 0 clear; the entire byte must not be inferred from family. On the four B01 images the flex-gated ResetF09 copy is skipped and its RAM word is within the warm-clear region. SriMileage is a separate retained word. See [reset context](reset-128k-context.md). Do not generalize these RAM offsets or reset expectations to 854 without its own evidence.
+
+For B01 each of the four exact ROMs must resolve the following ordered chain independently: identity and immutable options; reset/clear boundaries; SRI nominal progression/wrap, split and readback; timeout/fault/retry; controlled shutdown and early/full rekey; warm Reset admission; first full MainLoop and retained/non-retained state; ordinary competing producer/lifecycle intersections; separately gated physical persistence. Reuse shared routines only with an explicit dependency and equivalence record. For B02 use the same structure but the 854-specific lifecycle, SRI/trim/output-test, ASD and cam-learning evidence in the catalogue; do not import A-primary expectations.
+
+Existing group 03 local evidence IDs to reconcile with the common register, not new counts: B01-COMBINED-06, B01-AB-SIBLING-SRI-07, B01-AB-WARM-MAIN-08A, B01-AB-WARM-PASS-09/09A/09B and B02 lifecycle packages. The group conversation reports 09 stopped on an erroneous ResetF09 expectation, 09A stopped on a family-level full-byte option assertion, and 09B is pending execution results. Preserve the unsuccessful histories and corrections; do not count them as firmware defects or completed new native cases. Primary artifacts must be linked by the registry owner before treating these local results as published reproducible evidence.
+
+### Future integration acceptance checklist
+
+- [ ] ROM-PROFILE-01: reconcile all 12 SBEC3 identities (A: 04887050/04887051/05269854; B: 05293013AC/05293014AC; C: 05007038/05293148AA; D: 05269833AH; E: 05269833AI/05269834AJ; F: 05293190AC; G: 05032017AA). Give each an individual versioned profile keyed by exact size and SHA-256, with part/revision, family, MCU, memory layout, verified option/calibration values, applicable peripheral/fixture model and evidence references. Missing or conflicting values remain explicit.
+- [ ] ROM-PROFILE-02: maintain a per-image ordered regression manifest with shared test IDs, individual parameters/expected results, prerequisites, code and model revisions, seed provenance, primary log/JSON/archive hashes and status (native, reused, conditional, blocked, not applicable with reason, or HIL pending). Never transfer PASS solely by family. Keep distinct test histories and individual attempts separate.
+- [ ] ROM-PROFILE-03: at offline emulator load, identify the exact known image from size/hash, select the matching architecture/profile, validated memory and peripheral configuration and applicable regression chain. Filename and family are informative, not authoritative. Unknown, ambiguous, or inconsistent images must stop qualification with an explicit diagnostic; no silent nearest-family fallback. Manual diagnostic selection must be explicit and logged, and must not claim stock qualification.
+- [ ] ROM-PROFILE-04: keep image/profile selection distinct from runtime state transitions (cold/warm reset, ordinary MainLoop, shutdown/rekey and applicable operating states). Derive offline runtime state from modeled inputs and observed firmware execution, not a forced test mode presented as natural reachability. Keep directed/synthetic tests and nominal native histories distinct.
+- [ ] ROM-PROFILE-05: when switching images, create an isolated emulator session, reset transient state and bind retained state to the exact image/profile; do not carry incompatible RAM/EEPROM snapshots across profiles. Require explicit documented compatibility before any reuse. Log selected image, profile and model versions and mode transitions.
+- [ ] ROM-PROFILE-06: qualify profile selection for every known identity and negative controls (wrong size/hash, renamed file, unknown image, conflicting metadata, stale snapshot); confirm correct per-image test dispatch, independent results, and missing-only regression after revisions change. Do not require live ECU access.
+- [ ] ROM-PROFILE-07: group 01 reconciles and integrates this checklist into the common register/worklist; group 05 and other stock owners define their own architecture and ROM-specific obligations. Generalize the same contract to FCC/HC11 through its owner, without copying CPU16 addresses or assumptions.
+
+Completion requires the individual manifests, offline selection/transition tests and registered primary evidence, not merely this checklist. Hardware/HIL acceptance stays separate.
+
