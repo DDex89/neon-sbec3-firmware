@@ -1,0 +1,44 @@
+{
+  "evidence_id": "B04-DEADTIME-E1-E3-NATIVE-20261211",
+  "report_commit": "0f7e1e961273ab274a8e6df762f66e43e94e6edf",
+  "base": "e9705408969c320a042f38a1b8f06b4020538cd4",
+  "status": "SCOPED_NATIVE_PASS",
+  "results": {
+    "CalcDeadTime": {
+      "passed": 5120,
+      "steps": 330516,
+      "exit": 0,
+      "python": "3.14.4",
+      "source": "owner archive, independently checked, not rerun"
+    },
+    "E1": {
+      "passed": 80,
+      "steps": 768,
+      "exit": 0,
+      "python": "3.13.5",
+      "skips": 64,
+      "calls": 16
+    },
+    "E3": {
+      "passed": 4096,
+      "steps": 370484,
+      "exit": 0,
+      "python": "3.13.5",
+      "lookups": 5120
+    }
+  },
+  "remaining": [
+    "E2",
+    "continuous Reset composition",
+    "First Main",
+    "matched EEPROM",
+    "physical validation"
+  ],
+  "limitations": [
+    "synthetic isolated RAM fixtures",
+    "E1 synthetic I/O shadow",
+    "E3 AH excluded",
+    "no ROM files included",
+    "no native execution repeated for CalcDeadTime"
+  ]
+}
