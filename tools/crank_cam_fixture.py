@@ -99,6 +99,9 @@ ADC_DEFAULT = {"MapRaw": 77, "O2DownBank1Raw": 23, "O2DownBank2Raw": 23, "O2UpBa
                "ReadAnalogA4B": 0xF0, "CoolantC": 90, "AirC": 25, "*": 0x80}
 # Thermistor inputs given as a temperature: RAM name -> (input name, IoCtl12 byte bit of its range)
 THERMISTOR_INPUT = {"CoolantRaw": ("CoolantC", 0x08), "AirTempRaw": ("AirC", 0x10)}
+# Thermistor tables of images whose source does not name them (05269854: the same bytes and the same
+# 14 LDX #$4034/#$4024 loads as 04887050)
+THERMISTOR_ADDR = {"05269854": {"ThermistorHot": 0x4034, "ThermistorCold": 0x4024}}
 
 
 def thermistor_tables(image, pn):
@@ -107,9 +110,12 @@ def thermistor_tables(image, pn):
     out = {}
     for name in ("ThermistorHot", "ThermistorCold"):
         m = re.search(r"^; %s \(\$([0-9A-F]{4,5})\)" % name, src, re.M)
-        if not m:
+        if m:
+            a = int(m.group(1), 16)
+        elif name in THERMISTOR_ADDR.get(pn, {}):
+            a = THERMISTOR_ADDR[pn][name]
+        else:
             continue
-        a = int(m.group(1), 16)
         n = image[a]
         out[name] = [(image[a + 2 + 2 * k], image[a + 3 + 2 * k]) for k in range(n)]
     return out
@@ -182,6 +188,12 @@ def labels(pn):
         # Verified in this ROM's Isr_GPT_IC1, Isr_GPT_PAI and CamCrankSyncMonitor.
         for name, address in (("CrankSyncFlags", 0x03A1), ("CylinderIndex", 0x03A4),
                               ("CamCrankCount689", 0x0167), ("CamCrankFaultCounter", 0x06D7)):
+            eq.setdefault(name, address)
+        # Unnamed in this source, same addresses as 04887050: AsdRelayControl sets and clears bits
+        # 4/3 of $047E; ReadAnalogInputs stores coolant and intake air at $0314/$0312;
+        # ProcessCoolantTemp selects the thermistor table on $0812 bits 3/4.
+        for name, address in (("ControlFlags943", 0x047E), ("CoolantRaw", 0x0314),
+                              ("AirTempRaw", 0x0312), ("IoCtl12", 0x0812)):
             eq.setdefault(name, address)
     eq["__pn__"] = pn
     return eq
@@ -980,6 +992,14 @@ RELAY_EXPECTED = {
                  [(22.9, "00"), (702.9, "18"), (1032.9, "00"), (10764.7, "18")],
                  [(22.9, "00"), (702.9, "18"), (1026.9, "00"), (33530.4, "18")],
                  [(18.2, "00"), (1416.2, "18"), (1558.2, "00"), (8438.1, "18")]],
+    # 05269854: FLASH from ReCore references/05269854 (aef58a61...), run with that file path
+    "05269854": [[(22.9, "00"), (702.9, "18"), (3062.9, "00")],
+                 [(18.2, "00"), (1416.1, "18"), (3058.1, "00")],
+                 [(22.9, "00"), (702.9, "18"), (1688.9, "00"), (7042.8, "18")],
+                 [(22.9, "00"), (702.9, "18")],
+                 [(22.9, "00"), (702.9, "18"), (1032.9, "00"), (10764.8, "18")],
+                 [(22.9, "00"), (702.9, "18"), (1026.9, "00"), (33530.5, "18")],
+                 [(18.2, "00"), (1416.1, "18"), (1558.1, "00"), (8438.0, "18")]],
     "05293013AC": [[(23.4, "00"), (703.4, "18"), (3063.4, "00")],
                    [(18.7, "00"), (1414.7, "18"), (3058.7, "00")],
                    [(23.4, "00"), (703.4, "18"), (1563.4, "00"), (7043.4, "18")],
