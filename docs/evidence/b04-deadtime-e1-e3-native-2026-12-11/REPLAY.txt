@@ -1,0 +1,5 @@
+Run in the extracted directory with the five exact original ROM paths.
+python3 b04_e1_e3_native.py E1 PATH_AH PATH_AI PATH_AJ PATH_F PATH_G
+python3 b04_e1_e3_native.py E3 PATH_AH PATH_AI PATH_AJ PATH_F PATH_G
+Previously executed CalcDeadTime: python3 b04_deadtime_native.py --core . PATH_AH PATH_AI PATH_AJ PATH_F PATH_G
+Do not repeat passed cases without a reason. No hardware I/O.
