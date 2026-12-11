@@ -1,0 +1,21 @@
+Python 3.13.5
+pin cpu16sim.py 6d3b53e241085d4f686af59a06cb5a3c05315d37
+pin cpu16.py 9da4a5068bda97cd35f7b0f7556c166edeee2085
+pin cpu16_isa.json 7cc7427ae08bd042e4ec007aab8f3458257d5742
+ROM 05269833AI 37101ef3beed81f736004091597991b0876fd4085f91479fbaec2b69561d66fd
+TABLE 05269833AI 0x7057 [(66, 255), (87, 241), (197, 181), (255, 141)]
+TABLE 05269833AI 0x7047 [(0, 211), (83, 171), (215, 120), (230, 110), (241, 100), (246, 94), (255, 73)]
+TABLE 05269833AI 0x1534 [(255, 13)]
+TABLE 05269833AI 0x57d [(255, 255), (255, 255), (255, 255), (255, 255), (255, 255), (255, 255), (255, 255), (255, 255)]
+Traceback (most recent call last):
+  File "/mnt/data/b04_four_temperature/b04_four_temperature.py", line 68, in <module>
+    r=Path(path).read_bytes();assert len(r)==262144 and sha256(r).hexdigest()==h;print('ROM',name,h,flush=True);total.update(run(name,r))
+                                                                                                                             ~~~^^^^^^^^
+  File "/mnt/data/b04_four_temperature/b04_four_temperature.py", line 58, in run
+    for raw in range(256):audit(raw,255-raw,mode,0x40)
+                          ~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/b04_four_temperature/b04_four_temperature.py", line 49, in audit
+    assert calls==expected,(name,calls,expected)
+           ^^^^^^^^^^^^^^^
+AssertionError: ('05269833AI', [(55416, 5428, 174), (55432, 1405, 174)], [(55416, 5428, 0), (55432, 1405, 174)])
+EXIT=1
