@@ -1,0 +1,183 @@
+#!/usr/bin/env python3
+"""07 TCC MAIN-OBS-01: stock RESET/MAIN, passive TCC call/return observation.
+No direct routine calls, no RAM seeds, no ROM edits, no simulated VSS.
+"""
+import csv, datetime, hashlib, json, os, platform, subprocess, sys, tempfile, traceback, zipfile
+from collections import Counter
+from pathlib import Path
+
+BASE = "c1c27611af370f5a1e6a0342215c2caac6e066d6"
+ROM_REV = "93e9658ba48077c5a859d703110e9eca15de09ad"
+ROM_SHA = "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38"
+PN = "05269854"
+PINS = {
+    "tools/cpu16.py": "9da4a5068bda97cd35f7b0f7556c166edeee2085",
+    "tools/cpu16sim.py": "6d3b53e241085d4f686af59a06cb5a3c05315d37",
+    "tools/cpu16frames.py": "2fb85ac8b83fe8a4d273b88a4c53fc2bfc3c8ae7",
+    "tools/cpu16_isa.json": "7cc7427ae08bd042e4ec007aab8f3458257d5742",
+    "tools/crank_cam_fixture.py": "095e72114092887429cb8c0abbbee068cd15514f",
+    "src/05269854/bank0.asm": "a29905d26d99f79d36cf41ae991b0f764dea5b11",
+    "src/05269854/bank1.asm": "d52ae25c07425b84b3b70d4dba4e6aa60cfc4d26",
+    "src/05269854/00_equates.asm": "e510d3e87bda0bd149d810dd883fd147888086f1",
+    "third_party/ecu-test-bench/NEON_420A_CANDIDATE_01.json": "47399df4e92b60eaaba2f3d7fe7594f48b8c7c9c",
+}
+FSYS = 16777216
+SCHEDULE = [(0,77,40),(2,55,65),(4,95,40)]
+FIELDS = {
+    "phase":0x10c, "speed":0x30c, "rpm":0x306, "map":0x32b,
+    "raw_tps":0x32d, "working_tps":0x32f, "baseline":0x09,
+    "relative_tps":0x31b, "throttle_flags":0x31f, "drive_flags":0x305,
+    "coolant":0x333, "vbat":0x317, "ratio":0x33b, "command":0x47e,
+    "tcc_flags":0x28c, "delay":0x28d, "map_reference":0x28e,
+    "map_previous":0x1f0, "test_timer":0x298,"fail_count":0x299,
+    "stable_count":0x29a,
+}
+WORDS = {"filtered_ratio":0x290,"ratio_peak":0x292,"filtered_tps":0x294,"saved_tps":0x296}
+
+def check(ok, msg):
+    if not ok: raise AssertionError(msg)
+
+def sha(b): return hashlib.sha256(b).hexdigest()
+def blob(b): return hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()
+
+def execute(t, gitdir, log, result):
+    def emit(*x): print(*x,file=log,flush=True)
+    def git(*args): return subprocess.check_output(["git","-C",str(gitdir),*args],stderr=log,timeout=180)
+    check(git("cat-file","-t",BASE).strip()==b"commit","source commit unavailable")
+    root=t/"stock"
+    for name,pin in PINS.items():
+        b=git("show",BASE+":"+name)
+        check(blob(b)==pin,"blob mismatch "+name)
+        f=root/name;f.parent.mkdir(parents=True,exist_ok=True);f.write_bytes(b)
+        emit("PIN",name,pin,"PASS")
+    roots=[Path.cwd(),Path.home(),Path.home()/"Downloads",Path("/mnt/c/Users/HellF/Downloads"),Path("/mnt/c/Users/HellF/Desktop/Repo")]
+    image=None
+    for r in roots:
+        for d in (r,r/"roms",r/"build",r/"neon-sbec3-firmware"/"roms",r/"neon-sbec3-firmware"/"build",r/"recore-sbec3"/"references"/PN/"original"):
+            for f in (d/(PN+".bin"),d/("P"+PN+".bin"),d/"flash.bin"):
+                if f.is_file() and f.stat().st_size==131072:
+                    b=f.read_bytes()
+                    if sha(b)==ROM_SHA:
+                        image=b;emit("local ROM",f);break
+            if image is not None: break
+        if image is not None: break
+    if image is None:
+        d=t/"rom-source";d.mkdir()
+        subprocess.run(["git","init","-q",str(d)],check=True,stdout=log,stderr=log)
+        subprocess.run(["git","-C",str(d),"fetch","--no-tags","--depth=1","https://github.com/DDex89/recore-sbec3.git",ROM_REV],check=True,stdout=log,stderr=log,timeout=180)
+        check(subprocess.check_output(["git","-C",str(d),"rev-parse","FETCH_HEAD"]).decode().strip()==ROM_REV,"ROM revision")
+        image=subprocess.check_output(["git","-C",str(d),"show",ROM_REV+":references/"+PN+"/original/flash.bin"],stderr=log)
+    check(len(image)==131072 and sha(image)==ROM_SHA,"ROM identity")
+    check(image[0x321]&0x20,"factory TCC option")
+    emit("ROM",ROM_SHA,"PASS")
+    sys.path.insert(0,str(root/"tools"))
+    from crank_cam_fixture import Bench, Timeline, edges_from_profile, labels, DEFAULT_PROFILE
+    from cpu16 import decode
+    # Match the existing IAC/TCC ordinary fixture defaults; not --relays profile.
+    profile=json.loads(Path(DEFAULT_PROFILE).read_bytes())
+    eq=labels(PN)
+    check(eq["Map"]==0x32b and eq["ThrottleState"]==0x31f and eq["DriveFlags"]==0x305,"equate mapping")
+    for pc in (0x168a6,0x16a3e):
+        check(decode(image,pc).mn=="RTS","exit opcode "+hex(pc))
+    cycles=40
+    timeline=Timeline([(0,800),(cycles*720,800)],FSYS)
+    pins,edges=edges_from_profile(profile,1,1,0,timeline,500,cycles)
+    rows=[]
+    class Trace(Bench):
+        active=False
+        stage=-1
+        def observe(self,event):
+            b={k:self.ram_byte(a) for k,a in FIELDS.items()}
+            b.update({k:self.ram_word(a) for k,a in WORDS.items()})
+            rows.append(dict(clock=self.clk,event=event,stage=self.stage,
+                map_input=self.adc_in["MapRaw"],tps_input=self.adc_in["ThrottleRaw"],
+                **b,command_on=int(not (b["command"]&0x20))))
+        def step(self,pc):
+            if self.active:
+                sec=(self.clk-self.t0)/FSYS
+                stage=max(i for i,s in enumerate(SCHEDULE) if sec>=s[0])
+                if stage!=self.stage:
+                    self.stage=stage
+                    _,m,v=SCHEDULE[stage]
+                    self.adc_in.update(MapRaw=m,ThrottleRaw=v)
+                    self.observe("INPUT")
+                if pc in (0x1675c,0x168a8): self.observe("CONTROL_IN" if pc==0x1675c else "MONITOR_IN")
+            super().step(pc)
+            if self.active and pc in (0x168a6,0x16a3e):
+                self.observe("CONTROL_OUT" if pc==0x168a6 else "MONITOR_OUT")
+    cpu=Trace(image,eq,pins,edges,timeline,500,{},FSYS)
+    cpu.div_policy="halt"
+    boot_ok=False;run_ok=False
+    try:
+        check(cpu.boot(FSYS//2)==0x0d0ae,"RESET did not reach expected MAIN")
+        boot_ok=True
+        cpu.active=True;cpu.observe("BOOT")
+        check(cpu.run(cpu.t0+int(5.8*FSYS)) is False,"unexpected run stop")
+        cpu.observe("END")
+        run_ok=True
+    finally:
+        names=["clock","event","stage","map_input","tps_input",*FIELDS,*WORDS,"command_on"]
+        with (t/"trace.csv").open("w",newline="") as f:
+            w=csv.DictWriter(f,fieldnames=names);w.writeheader();w.writerows(rows)
+        counts=Counter(r["event"] for r in rows)
+        result.update(boot_ok=boot_ok,run_ok=run_ok,events=dict(counts),
+                      cam_errors=cpu.cam_err_events,division_overflows=cpu.div_overflows,
+                      modeled_clock_end=cpu.clk,modeled_clock_boot=cpu.t0)
+        emit("EVENTS",dict(counts),"cam_errors",cpu.cam_err_events,"division_overflows",cpu.div_overflows)
+    # Completed foreground intervals only, between consecutive control entries.
+    # The final partial interval is retained in CSV but excluded from the cadence assertion.
+    starts=[i for i,r in enumerate(rows) if r["event"]=="CONTROL_IN"]
+    check(len(starts)>=100,"insufficient MAIN observation")
+    monitor_calls=0
+    for a,b in zip(starts,starts[1:]):
+        phase=rows[a]["phase"]
+        check(rows[b]["phase"]==((phase+1)&255),"phase continuity")
+        events=[r for r in rows[a:b] if r["event"] in ("CONTROL_IN","CONTROL_OUT","MONITOR_IN","MONITOR_OUT")]
+        expected=["CONTROL_IN","CONTROL_OUT"]+(["MONITOR_IN","MONITOR_OUT"] if phase&1 else [])
+        check([r["event"] for r in events]==expected,"call order/phase "+str((phase,events)))
+        check(all(r["phase"]==phase for r in events),"phase changed inside routines")
+        monitor_calls+=phase&1
+    check(not cpu.div_overflows and cpu.cam_err_events==0,"fixture execution errors")
+    check(bytes(cpu.mem[:len(image)])==image,"FLASH changed")
+    check(set(r["stage"] for r in rows if r["event"]=="CONTROL_IN")=={0,1,2},"input stages not observed")
+    ctrl=[r for r in rows if r["event"]=="CONTROL_OUT"]
+    mon=[r for r in rows if r["event"]=="MONITOR_OUT"]
+    check(ctrl and mon,"missing completed routine calls")
+    intervals=[rows[b]["clock"]-rows[a]["clock"] for a,b in zip(starts,starts[1:])]
+    result.update(status="NATIVE_MAIN_CADENCE_PASS",complete_main_intervals=len(starts)-1,
+        checked_monitor_intervals=monitor_calls,excluded_final_intervals=1,
+        control_interval_clocks=[min(intervals),max(intervals)],
+        command_on_samples=sum(r["command_on"] for r in ctrl),
+        observed_speeds=sorted(set(r["speed"] for r in ctrl)),
+        observed_relative_tps=sorted(set(r["relative_tps"] for r in ctrl)),
+        observed_delay=sorted(set(r["delay"] for r in ctrl)),
+        reported_faults={str(k):v for k,v in cpu.faults.items()},
+        physical="DEFERRED",moving_vehicle_apply_hold_release="OPEN",
+        fixture_clock="approximate; no physical timing claim",additive_global_coverage=0)
+    emit("PASS",result)
+
+def main():
+    check(__debug__,"do not use -O")
+    check(len(sys.argv)==2,"usage: runner.py GIT_SNAPSHOT_DIR")
+    gitdir=Path(sys.argv[1]).resolve()
+    desk=Path(os.environ.get("TCC_OUTPUT","/mnt/c/Users/HellF/Desktop"))
+    check(desk.is_dir(),"desktop not found: "+str(desk))
+    with tempfile.TemporaryDirectory(prefix="07_tcc_main_") as td:
+        t=Path(td)
+        result=dict(status="BLOCKED_OR_FAIL",source_commit=BASE,rom_sha256=ROM_SHA,
+                    runner_sha256=sha(Path(__file__).read_bytes()),pins=PINS,
+                    scope="passive RESET/MAIN cadence and input-state observation; no VSS stimulus, RAM seeds or direct calls")
+        with (t/"full.log").open("w") as log:
+            print(platform.platform(),sys.version,"BASE",BASE,file=log,flush=True)
+            try: execute(t,gitdir,log,result)
+            except Exception: traceback.print_exc(file=log)
+            print("SUMMARY",result,file=log,flush=True)
+        (t/"summary.json").write_text(json.dumps(result,indent=2))
+        archive=desk/("07_TCC_MAIN_OBS_01_"+datetime.datetime.now().strftime("%Y%m%d_%H%M%S_%f")+".zip")
+        with zipfile.ZipFile(archive,"w",zipfile.ZIP_DEFLATED) as z:
+            for name in ("summary.json","full.log","trace.csv"):
+                if (t/name).is_file():z.write(t/name,name)
+            z.write(__file__,"runner.py")
+        print(result["status"],archive,flush=True)
+        return int(result["status"]!="NATIVE_MAIN_CADENCE_PASS")
+if __name__=="__main__":sys.exit(main())
