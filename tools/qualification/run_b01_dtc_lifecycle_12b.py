@@ -139,6 +139,8 @@ def observe_case(obs, base, fixture, image, pn, emit):
     watch = {RAM+eq[k]:k for k in (*PENDING,'MilFaultCount','FreezeFrameFault','DiagStatusFlags')}
     watch[RAM+profile['mem']+image[row+5]] = 'P1495_FaultMem_byte'
     watch[RAM+profile['bits']+image[row+5]] = 'P1495_FaultSet_byte'
+    rekey_watch=dict(watch)
+    rekey_watch.update({RAM+eq[k]:k for k in ('FreezeFrameCount','EepromFlags')})
     samples, writes, captured = [], [], []
     real_execute = base.execute
     def capture(*args, **kwargs):
@@ -169,6 +171,11 @@ def observe_case(obs, base, fixture, image, pn, emit):
                 address = a & 0xFFFFF
                 if self.rekey_trace and (address in (0xFFC1C,0xFFC1D) or 0xFFD28<=address<=0xFFD31 or address in (0xFFD46,0xFFD49)):
                     self.rekey_record('qspi_write',address=address,value=v&0xFF)
+                if self.rekey_trace and address in rekey_watch:
+                    before=self.mem[address]; result=super().wb(a,v); after=self.mem[address]
+                    if before!=after:
+                        self.rekey_record('diagnostic_ram_write',address=address,field=rekey_watch[address],before=before,after=after)
+                    return result
                 if not self.lifecycle_trace or address not in watch:
                     return super().wb(a,v)
                 before = self.mem[address]
