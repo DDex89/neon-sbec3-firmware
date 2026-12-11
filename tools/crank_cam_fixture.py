@@ -99,12 +99,40 @@ ADC_DEFAULT = {"MapRaw": 77, "O2DownBank1Raw": 23, "O2DownBank2Raw": 23, "O2UpBa
                "ReadAnalogA4B": 0xF0, "CoolantC": 90, "AirC": 25, "*": 0x80}
 # Thermistor inputs given as a temperature: RAM name -> (input name, IoCtl12 byte bit of its range)
 THERMISTOR_INPUT = {"CoolantRaw": ("CoolantC", 0x08), "AirTempRaw": ("AirC", 0x10)}
-# Thermistor tables of images whose source does not name them (05269854: the same bytes and the same
-# 14 LDX #$4034/#$4024 loads as 04887050)
-THERMISTOR_ADDR = {"05269854": {"ThermistorHot": 0x4034, "ThermistorCold": 0x4024}}
+# Input profiles for images whose source leaves names unset that a mode needs. A profile is applied
+# only by the modes that ask for it (--relays) and only to the exact FLASH it was checked on, so it
+# cannot change the inputs of another image, of another mode or of scripts that import this module.
+# 05269854 (ReCore references/05269854): checked against this FLASH on 2026-12-11. AsdRelayControl
+# sets and clears bits 4/3 of $047E; ReadAnalogInputs stores coolant and intake air at $0314/$0312;
+# ProcessCoolantTemp selects the thermistor table on $0812 bits 3/4; the tables at $4034/$4024 match
+# 04887050 byte for byte and are loaded by the same 14 LDX sites.
+IMAGE_PROFILES = {
+    "05269854": {
+        "sha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38",
+        "ram": {"ControlFlags943": 0x047E, "CoolantRaw": 0x0314, "AirTempRaw": 0x0312, "IoCtl12": 0x0812},
+        "thermistor": {"ThermistorHot": 0x4034, "ThermistorCold": 0x4024},
+    },
+}
 
 
-def thermistor_tables(image, pn):
+def apply_image_profile(image, eq):
+    """Add the input profile of eq's part number to eq, if it has one; refuse another FLASH."""
+    pn = eq["__pn__"]
+    prof = IMAGE_PROFILES.get(pn)
+    if prof is None:
+        return False
+    digest = hashlib.sha256(image).hexdigest()
+    if digest != prof["sha256"]:
+        raise ValueError("%s: the input profile was checked on FLASH %s... only, this image is %s...; "
+                         "verify the addresses on this image and add a profile for it"
+                         % (pn, prof["sha256"][:16], digest[:16]))
+    for name, address in prof["ram"].items():
+        eq.setdefault(name, address)
+    eq["__thermistor__"] = dict(prof["thermistor"])
+    return True
+
+
+def thermistor_tables(image, pn, eq=None):
     """ThermistorHot/ThermistorCold as [(raw, tempc)] from their 2D tables in the image."""
     src = open(os.path.join(ROOT, "src", pn, "bank0.asm")).read()
     out = {}
@@ -112,8 +140,8 @@ def thermistor_tables(image, pn):
         m = re.search(r"^; %s \(\$([0-9A-F]{4,5})\)" % name, src, re.M)
         if m:
             a = int(m.group(1), 16)
-        elif name in THERMISTOR_ADDR.get(pn, {}):
-            a = THERMISTOR_ADDR[pn][name]
+        elif eq and name in eq.get("__thermistor__", {}):
+            a = eq["__thermistor__"][name]
         else:
             continue
         n = image[a]
@@ -188,12 +216,6 @@ def labels(pn):
         # Verified in this ROM's Isr_GPT_IC1, Isr_GPT_PAI and CamCrankSyncMonitor.
         for name, address in (("CrankSyncFlags", 0x03A1), ("CylinderIndex", 0x03A4),
                               ("CamCrankCount689", 0x0167), ("CamCrankFaultCounter", 0x06D7)):
-            eq.setdefault(name, address)
-        # Unnamed in this source, same addresses as 04887050: AsdRelayControl sets and clears bits
-        # 4/3 of $047E; ReadAnalogInputs stores coolant and intake air at $0314/$0312;
-        # ProcessCoolantTemp selects the thermistor table on $0812 bits 3/4.
-        for name, address in (("ControlFlags943", 0x047E), ("CoolantRaw", 0x0314),
-                              ("AirTempRaw", 0x0312), ("IoCtl12", 0x0812)):
             eq.setdefault(name, address)
     eq["__pn__"] = pn
     return eq
@@ -337,7 +359,7 @@ class Bench(RawFrameCPU):
         if isinstance(adc, dict):
             self.adc_in.update(adc)
         self.adc_mux = adc_mux(image, eq["__pn__"], eq) if eq else {}
-        self.therm = thermistor_tables(image, eq["__pn__"]) if eq else {}
+        self.therm = thermistor_tables(image, eq["__pn__"], eq) if eq else {}
         self.tflg1 = self.tflg2 = 0
         self.tic = {1: 0, 2: 0, 3: 0}
         self.pacnt, self.pa_t = 0, 0
@@ -983,7 +1005,8 @@ RELAY_CASES = [("key-on, no cranking", 3.0, 200, 1, 0.0, {}, False),
                ("1500 rpm, 400 cycles (32 s), then stopped", 1.0, 1500, 400, 2.0, {}, False),
                ("cranking 200 rpm at 0 deg C and 10.5 V, then stopped", 1.5, 200, 8, 4.0,
                 {"CoolantC": 0, "BatteryVolts": 0xA8}, False)]
-# Recorded change times in ms from power-on ("00" = both relays on, "18" = both off)
+# Recorded change times in ms from power-on ("00" = both relays on, "18" = both off); per image,
+# so a result recorded for one image never stands for another
 RELAY_EXPECTED = {
     "04887050": [[(22.9, "00"), (702.9, "18"), (3062.8, "00")],
                  [(18.2, "00"), (1416.2, "18"), (3058.1, "00")],
@@ -992,7 +1015,8 @@ RELAY_EXPECTED = {
                  [(22.9, "00"), (702.9, "18"), (1032.9, "00"), (10764.7, "18")],
                  [(22.9, "00"), (702.9, "18"), (1026.9, "00"), (33530.4, "18")],
                  [(18.2, "00"), (1416.2, "18"), (1558.2, "00"), (8438.1, "18")]],
-    # 05269854: FLASH from ReCore references/05269854 (aef58a61...), run with that file path
+    # 05269854: FLASH from ReCore references/05269854 (aef58a61...), run with that file path; uses
+    # IMAGE_PROFILES["05269854"]
     "05269854": [[(22.9, "00"), (702.9, "18"), (3062.9, "00")],
                  [(18.2, "00"), (1416.1, "18"), (3058.1, "00")],
                  [(22.9, "00"), (702.9, "18"), (1688.9, "00"), (7042.8, "18")],
@@ -1015,6 +1039,12 @@ def relay_run(args):
     name, delay, rpm, cycles, after, extra, dead_cam = case
     image = open(image_path, "rb").read()
     eq = labels(pn)
+    res = dict(case=name)
+    try:
+        apply_image_profile(image, eq)
+    except ValueError as e:
+        res["error"] = str(e)
+        return res
     tl = Timeline([(0, rpm), (cycles * 720, rpm)], fsys)
     init, edges = edges_from_profile(prof, 1, 1, 0, tl, 0, cycles, ())
     if dead_cam:
@@ -1022,7 +1052,6 @@ def relay_run(args):
     d = int(delay * fsys)
     edges = [(e[0] + d,) + tuple(e[1:]) for e in edges]
     cpu = Bench(image, eq, init, edges, tl, 0, dict(adc, **extra), fsys, 1.0)
-    res = dict(case=name)
     try:
         cpu.boot(int(0.5 * fsys))
         a943 = RAM_BASE + eq["ControlFlags943"]
