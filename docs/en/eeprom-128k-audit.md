@@ -389,7 +389,7 @@ Legend: **P** = documented exact-ROM execution within stated fixture scope; **L*
 | 08 Shutdown guards, early/full rekey to Reset boundary | P | L: COMBINED-06 | P | L: COMBINED-06 |
 | 09 Conditional flex save | P-D | L-D: COMBINED-06 | P-D | L-D: COMBINED-06 |
 | 10 Cold boot through shutdown/rekey to warm MainLoop entry | O: full chain not established here | L: WARM-MAIN-08A | O: full chain not established here | L: WARM-MAIN-08A |
-| 11 First complete warm MainLoop, nonzero retained SRI | O | O: 09B pending | O | O: 09B pending |
+| 11 First complete warm MainLoop, nonzero retained SRI | O | L: WARM-PASS-09B | O | L: WARM-PASS-09B |
 | 12 Remaining ordinary producer and interruption intersections | O | O | O | O |
 | 13 Physical persistence / device timing | H | H | H | H |
 
@@ -440,4 +440,14 @@ Proposed versioned profile fields, for the future offline integration owner; not
 | Versioning | profile schema revision and profile data revision, change history, consistent identity across Stock/ReCore/Test Bench; old evidence remains tied to the original revision |
 
 Reconcile through group 01 before establishing the authoritative machine-readable catalogue; do not create a second competing identity source. Other seven SBEC3 ROMs and FCC/HC11 profiles are the responsibility of their owners. This addendum defines candidate records for five group 03 ROMs and metadata consistency of the twelve-image inventory only. Full per-image configuration, automated selection, complete regression manifests, and independent binary verification remain OPEN. No new native tests; 09B still awaiting its primary result.
+
+### WARM-PASS-09B — owner-run evidence intake (2026-12-11)
+
+**8/8 PASS**, four independent histories each on 04887051 and 05293014AC (early/held key-off, two directed nonzero SRI seeds 032F/0390). Stock snapshot `804af3afbc053940aba680dd3c234df2c558ce55`; 122 Git blobs reported verified on owner WSL Python 3.14.4. Four core/fixture blob identities independently match that commit. Archive `B01_WARM_PASS_09B_NATIVE_20261211_104102_818815.zip` SHA-256 `31633f4f56064b355b1223041f5e1685f0953b1d67c508850cf2a431b7465357`; runner `8c1c844d91050b9c6e54ccb018d6336ca3402a89f5c7d8309a6ff3a397b0953a`; log `263e5d2d1e0b4f68de653edb3565c4c3bddf9ad24317e82f8ef9ea6e6a655fae`; JSON `9b4699b0e09feeb467fd373d8a04eef4a01e85d17204f00ff0d2bf563fbfe427`. Intake verifies all three archive member CRCs, both declared hashes, exact match to delivered runner and all eight JSON/log records. Primary archive retained locally, not uploaded here; group 01 registration pending.
+
+Both images retain the supplied SRI through Reset, MainLoop entry, foreground tail and second MainLoop entry, with counter 0 -> 1, VSS/inverse 00FF, queue flags 00 -> 00 and ResetF09 zero. Both individual calibration assertions and flex-disabled branch observations pass. P1495 and P0412 recorded on all eight histories; cause not qualified. These are synthetic RAM seeds with ideal QSPI and model clocks, not a fault-free or physical persistence qualification. The two primary ROMs remain open at checkpoint 11. No repeat execution during intake.
+
+09 and 09A remain historical unsuccessful test assertions; 09B supersedes them only for the stated matrix. Local cumulative group count 409 histories (140 B01, 269 B02), not a central register total. Additional owner files labelled CPU16-G05-FIRST-MAIN-EXECUTION-01-20261211 are separate synthetic CPU-only evidence at `afa7bdb4043e2b3341a329a5c1bcca48dba3304e` (32 cases, 128 loops, 512 Main steps, 192 startup steps, three supplied file hashes verified). They use different CPU16 core/frames/ISA blobs; no stock ROM or peripherals and no group 03 count or model-equivalence claim.
+
+Next: remaining primary-ROM checkpoint 11 evidence and ordinary lifecycle intersections; avoid duplicating qualified sibling histories. B01/B02 remain OPEN.
 
