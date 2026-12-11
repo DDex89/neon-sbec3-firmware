@@ -1,0 +1,54 @@
+{
+  "counts": {
+    "adc_polls": 960,
+    "cases": 256,
+    "checkpoints": 1536,
+    "joins": 1280,
+    "qspi_polls": 2752,
+    "steps": 227236
+  },
+  "distinct_state_hashes": 896,
+  "per_rom": {
+    "05032017AA": {
+      "adc_polls": 240,
+      "cases": 64,
+      "checkpoints": 384,
+      "joins": 320,
+      "qspi_polls": 688,
+      "steps": 64212
+    },
+    "05269833AI": {
+      "adc_polls": 240,
+      "cases": 64,
+      "checkpoints": 384,
+      "joins": 320,
+      "qspi_polls": 688,
+      "steps": 54320
+    },
+    "05269834AJ": {
+      "adc_polls": 240,
+      "cases": 64,
+      "checkpoints": 384,
+      "joins": 320,
+      "qspi_polls": 688,
+      "steps": 54320
+    },
+    "05293190AC": {
+      "adc_polls": 240,
+      "cases": 64,
+      "checkpoints": 384,
+      "joins": 320,
+      "qspi_polls": 688,
+      "steps": 54384
+    }
+  },
+  "stage_steps": [
+    7076,
+    4032,
+    42304,
+    158080,
+    9088,
+    6656
+  ],
+  "status": "PASS"
+}
