@@ -224,7 +224,7 @@ def main():
     args = parser.parse_args()
     image = (Path(__file__).resolve().parents[1] / "build" / f"{PN}.bin").read_bytes()
     raw = Path(DEFAULT_PROFILE).read_bytes()
-    assert sha256(image).hexdigest() == SHA256 and sha256(raw).hexdigest() == PROFILE_SHA256
+    assert sha256(image).hexdigest() == SHA256 and sha256(raw).hexdigest() in PROFILE_SHA256
     assert image[0x51D6:0x51DD] == bytes((0, 58, 0, 118, 16, 24, 69))
     profile = json.loads(raw)
     if args.mode == "direct":

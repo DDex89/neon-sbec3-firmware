@@ -150,7 +150,7 @@ def check_shutdown(image, profile):
 def main():
     image = (Path(__file__).resolve().parents[1] / "build" / f"{PN}.bin").read_bytes()
     raw = Path(DEFAULT_PROFILE).read_bytes()
-    assert sha256(image).hexdigest() == SHA256 and sha256(raw).hexdigest() == PROFILE_SHA256
+    assert sha256(image).hexdigest() == SHA256 and sha256(raw).hexdigest() in PROFILE_SHA256
     check_shutdown(image, json.loads(raw))
 
 

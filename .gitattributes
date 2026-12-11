@@ -1,2 +1,5 @@
 # Keep the SHA-256-pinned identity seed byte-exact across checkouts.
 /docs/research/05269854-curated-candidate.xdf -text
+# The bench candidate profile is pinned by SHA-256 (86fc21fc..., LF) in the 05269854 audits: keep it
+# byte-exact on Windows too. The audits also accept the CRLF form of older Windows checkouts.
+/third_party/ecu-test-bench/*.json -text

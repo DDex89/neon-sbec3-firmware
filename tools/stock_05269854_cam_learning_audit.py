@@ -168,7 +168,7 @@ def check_accepted_ic1(image, profile, delay=0):
 def main():
     image = (Path(__file__).resolve().parents[1] / "build" / f"{PN}.bin").read_bytes()
     raw = Path(DEFAULT_PROFILE).read_bytes()
-    assert sha256(image).hexdigest() == SHA256 and sha256(raw).hexdigest() == PROFILE_SHA256
+    assert sha256(image).hexdigest() == SHA256 and sha256(raw).hexdigest() in PROFILE_SHA256
     assert image[0x2454:0x2458] == bytes((0x10, 0x70, 3, 106))
     check_foreground_permission(image)
     check_measurement_limits(image)

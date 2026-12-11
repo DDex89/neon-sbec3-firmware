@@ -235,7 +235,7 @@ def main():
         parser.error("--elapsed-at must be inside the run")
     image = (Path(__file__).resolve().parents[1] / "build" / f"{PN}.bin").read_bytes()
     raw = Path(DEFAULT_PROFILE).read_bytes()
-    assert sha256(image).hexdigest() == SHA256 and sha256(raw).hexdigest() == PROFILE_SHA256
+    assert sha256(image).hexdigest() == SHA256 and sha256(raw).hexdigest() in PROFILE_SHA256
     profile = json.loads(raw)
     if args.accumulation:
         check_accumulation(image)
