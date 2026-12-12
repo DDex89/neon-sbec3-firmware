@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Group 03 Freeze Frame 14C-14F batch, offline only; read-only discovery."""
-import hashlib, io, json, os, shutil, subprocess, sys, tempfile, zipfile, traceback, time, threading
+import hashlib, io, json, os, shutil, subprocess, sys, tempfile, zipfile, traceback, time, threading, importlib.util
+from collections import deque
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -130,7 +131,7 @@ def fetch(name,target):
 
 def stock_ok(p):
     try:
-        return subprocess.run(['git','-C',str(p),'cat-file','-e',PIN+'^{commit}'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode==0 and subprocess.check_output(['git','-C',str(p),'rev-parse','--show-toplevel'],text=True,stderr=subprocess.DEVNULL).strip()==str(p.resolve())
+        return subprocess.run(['git','-C',str(p),'cat-file','-e',PIN+'^{commit}'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=15).returncode==0 and subprocess.check_output(['git','-C',str(p),'rev-parse','--show-toplevel'],text=True,stderr=subprocess.DEVNULL,timeout=15).strip()==str(p.resolve())
     except (OSError,subprocess.SubprocessError): return False
 
 def main():
@@ -139,6 +140,8 @@ def main():
     # Restrict discovery to explicit project locations, not arbitrary working/home trees.
     roots=[(win/'Downloads',3),(win/'Desktop/Repo',5),(desktop,2),
            (home/'neon-sbec3-firmware',4),(home/'work',4),(win/'Work',4)]
+    roots.extend((p,2) for p in sorted(Path('/tmp').glob('b01_roms_*')) if p.is_dir())
+    roots.extend((p,2) for p in sorted(Path('/tmp').glob('b02_trim_warm_*/stock')) if p.is_dir())
     cwd=Path.cwd().resolve()
     if cwd not in (Path('/'),Path('/mnt'),Path('/mnt/c'),home.resolve(),win.resolve(),Path('/tmp')) and (cwd/'.git').exists():
         roots.insert(1,(cwd,4))
@@ -149,7 +152,8 @@ def main():
             line=' '.join(map(str,a)); journal.append(line); log(line)
         stats={'files':0,'zip_headers':0,'nested_bytes':0,'members':0}
         start=time.monotonic(); last=start
-        deadline=start+120
+        deadline=start+60
+        phase='directory'
         def progress(force=False):
             nonlocal last
             now=time.monotonic()
@@ -160,7 +164,7 @@ def main():
                 last=now
         def budget():
             progress()
-            return time.monotonic()<deadline and stats['files']<30000 and stats['zip_headers']<350 and stats['members']<100000
+            return time.monotonic()<deadline and (phase!='directory' or stats['files']<30000) and stats['zip_headers']<350 and stats['members']<100000
         def member(b,name,source):
             if name.lower().endswith('.py'):
                 h=blob(b)
@@ -216,9 +220,9 @@ def main():
         for root,max_depth in roots:
             if not budget(): break
             note('[SEARCH]',root,'depth='+str(max_depth))
-            queue=[(root,0)]
+            queue=deque([(root,0)])
             while queue and budget():
-                p,depth=queue.pop(0)
+                p,depth=queue.popleft()
                 if p in walked: continue
                 walked.add(p)
                 if (p/'.git').exists() and stock_ok(p): stock.append(p)
@@ -236,7 +240,6 @@ def main():
                                 if not ent.is_file(follow_symlinks=False) or f in seen: continue
                                 seen.add(f); stats['files']+=1
                                 n=ent.name.lower()
-                                if not n.endswith(('.zip','.py','.bin','.rom','.img','.hex','.dat','.s19')) and priority(n)==2: continue
                                 size=ent.stat(follow_symlinks=False).st_size
                                 if size==131072 or (n.endswith('.py') and size<=2_000_000 and priority(n)<2):
                                     member(f.read_bytes(),ent.name,str(f))
@@ -246,8 +249,7 @@ def main():
                 except OSError: continue
         # Separate enumeration and archive time budgets so directory walking cannot
         # consume the entire ZIP phase. Most relevant archives always run first.
-        deadline=time.monotonic()+120
-        stats['files']=min(stats['files'],29999)
+        phase='archive'; deadline=time.monotonic()+90
         for _,p in sorted(zip_queue,key=lambda v:(v[0],str(v[1]))):
             if not budget() or len(results)==len(TASKS): break
             scan_zip(p,str(p))
@@ -291,21 +293,54 @@ def main():
                 note('[STOCK]',checkout)
             except Exception as exc:
                 errors['stock']=repr(exc); note('[STOCK FAIL]',exc); checkout=None
+        # Resolve shared ROM dependencies once. The historical runner otherwise
+        # repeats its recursive fallback search separately for every missing image.
+        missing_roms=[pn for pn in ROMS if not (tmp/(pn+'.bin')).is_file()]
+        if pending and checkout is not None and BASE not in errors and any(pn in missing_roms for pn in ('04887050','05293013AC')):
+            note('[ROM PREPARE] reconstruct missing primary images from pinned source')
+            try:
+                spec=importlib.util.spec_from_file_location('base10a_preflight',tmp/BASE)
+                base=importlib.util.module_from_spec(spec); spec.loader.exec_module(base)
+                snap=tmp/'rom_build_snapshot'
+                m=base.export_snapshot(checkout,PIN,snap,note)
+                require(len(m)==122 and sha('\n'.join(k+' '+m[k] for k in sorted(m)).encode())==MANIFEST,'ROM build manifest')
+                for pn in ('04887050','05293013AC'):
+                    if pn not in missing_roms: continue
+                    try:
+                        note('[ROM BUILD]',pn)
+                        specdata=json.loads((snap/'tools/variants.json').read_text(encoding='utf-8'))[pn]
+                        require(specdata['size']==131072 and specdata['sha256']==ROMS[pn],'build metadata')
+                        p=subprocess.run([sys.executable,str(snap/'tools/build.py'),pn],cwd=snap,
+                                         capture_output=True,text=True,timeout=180,
+                                         env=dict(os.environ,PYTHONDONTWRITEBYTECODE='1'))
+                        if p.stdout: note(p.stdout.rstrip())
+                        if p.stderr: note(p.stderr.rstrip())
+                        require(p.returncode==0,'stock reconstruction failed')
+                        data=(snap/'build'/(pn+'.bin')).read_bytes()
+                        require(len(data)==131072 and sha(data)==ROMS[pn],'reconstructed image identity')
+                        (tmp/(pn+'.bin')).write_bytes(data); note('[ROM BUILD PASS]',pn)
+                    except Exception as exc:
+                        errors['ROM '+pn]=repr(exc); note('[ROM BUILD FAIL]',pn,repr(exc))
+            except Exception as exc:
+                errors['ROM preparation']=repr(exc); note('[ROM PREPARE FAIL]',repr(exc))
+        missing_roms=[pn for pn,h in ROMS.items() if not (tmp/(pn+'.bin')).is_file() or sha((tmp/(pn+'.bin')).read_bytes())!=h]
+        if pending and missing_roms:
+            errors['missing_roms']=missing_roms
+            note('[BLOCKED INPUT]',','.join(missing_roms),'No repeated legacy search; provide exact local ROM in Downloads.')
+        else:
+            note('[ROM PREFLIGHT]','all four exact local images ready' if pending else 'all tasks reused')
         for t in pending:
             row=dict(task=t,status='BLOCKED',source='NEW')
             deps=[BASE,runner_for(t)]+([AGING] if t=='14C' else [])
             missing={n:errors[n] for n in deps if n in errors}
-            if missing or checkout is None:
-                row['error']=missing or errors.get('stock','stock unavailable')
+            if missing or checkout is None or missing_roms:
+                row['error']=missing or errors.get('stock') or {'missing_roms':missing_roms}
                 outcomes.append(row); note('[BLOCKED]',t,row['error']); continue
             work=tmp/t; work.mkdir(); output=work/'out'; output.mkdir()
             console=work/'console.log'
             cmd=[sys.executable,'-u',str(tmp/runner_for(t)),'--base',str(tmp/BASE),'--stock',str(checkout),'--output',str(output),'--rom-dir',str(tmp)]
             if t=='14C': cmd+=['--aging',str(tmp/AGING)]
-            # Only the recovered staging directory is explicitly passed to each runner.
-            # Historical base discovery can still fall back to its own fixed roots if a ROM is missing.
-            absent=[pn for pn in ROMS if not (tmp/(pn+'.bin')).is_file()]
-            if absent: note('[MISSING STAGED ROM]',t,','.join(absent),'legacy runner fallback may search fixed project roots')
+            # All exact inputs staged, so legacy locate resolves direct paths without recursive fallback.
             note('[BEGIN]',t)
             try:
                 with console.open('w',encoding='utf-8') as f:
