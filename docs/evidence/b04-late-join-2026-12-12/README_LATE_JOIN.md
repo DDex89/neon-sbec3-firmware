@@ -1,0 +1,19 @@
+# B04 continuous temperature-to-CalcDeadTime return
+
+Evidence ID B04-LATE-JOIN-20261212. Group 04. Base `995e494b0798decc2cf44babeebb1b481e585dfe`; main observed `c1c27611af370f5a1e6a0342215c2caac6e066d6`. Actual offline CPU16 instruction-model run, Python 3.13.5, process exit 0 on first attempt. No physical I/O, firmware, calibration, core, CI or common-registry modifications. Existing local temperature-aux manifest verified 10/10; five owner ROMs rehashed, AH excluded from new execution. Exact CPU core Git blob pins checked by runner: cpu16sim.py `6d3b53e241085d4f686af59a06cb5a3c05315d37`, cpu16.py `9da4a5068bda97cd35f7b0f7556c166edeee2085`, cpu16_isa.json `7cc7427ae08bd042e4ec007aab8f3458257d5742`.
+
+| ROM | SHA-256 | Entry | Exclusive stop | Cases | Retired |
+|---|---|---|---|---:|---:|
+| AI 05269833AI | 37101ef3beed81f736004091597991b0876fd4085f91479fbaec2b69561d66fd | D83C | DA90 | 256 | 112806 |
+| AJ 05269834AJ | 936d4a4fb642824c13a29b67d426ec562623260f4b1c072c557891f4d4e991d3 | D83C | DA90 | 256 | 112278 |
+| F 05293190AC | f7d154bebd58973b2e57dfca394391320c7d60e7af79af1cd1ad83e829d505ea | D83C | DA96 | 256 | 113574 |
+| G 05032017AA | 0b6be604c5220be79236bfa92bbccf1e87c4726a52a09708e733f39fa3e980a4 | D87A | DAC4 | 256 | 135750 |
+| Total | | | | 1024 | 474408 |
+
+## Method and boundaries
+
+Single CPU instance per case, one initial RAM setup and jump only. Four RAM patterns x two synthetic retained markers x four range-byte combinations x eight selected coupled boundary vectors per ROM. All downstream stimulus is seeded before the first instruction. No harness state replacement at any checkpoint. The cumulative expected RAM oracle, derived from prior isolated semantic oracles, is compared at six checkpoints; upper 32 stack bytes excluded from equality but included in RAM SHA-256. FLASH immutability, stack balance, Z and IPL7 checked. Reads limited to ROM, RAM and one synthetic range byte; writes limited to RAM. Original call/return path from E3 and CalcDeadTime, not direct calls injected by the harness. E3 called and returned in 512 cases; skipped in 512. 4608 nontrivial same-instance joins (5 per call case, 4 per skip case), 6144 checkpoints including duplicated observation at skip, 7808 recorded Lookup2D calls. Stage retirement: temperature 145152, auxiliary 87552, E3 40864, TPS/BARO 76696, event 54384, CalcDeadTime 69760. Separate verifier independently checks exact case-key grid, row digests, stage sums, all final PCs, skip checkpoint digest identity; it does not rerun the CPU or independently prove the semantic oracle. All 1024 rows unique. No unsuccessful executions or standalone repeat of successful cases; composed execution deliberately overlaps earlier isolated and temperature/aux code. Counts are not disjoint coverage or full Reset trajectories.
+
+Reused source oracles: `b04_temp_join.py` (8f84b385d9df04818881310b55397731e82eac93), `b04_e1_e3_native.py` (8c368adc13b8a79fe24b9bff12c632faa0fa5047), `b04_four_tps_baro.py` (9fdd60fb669e137279bc3c329dd62a8edebf48ef), `b04_four_event.py` (e69e4bfa6193423b2e24ef7307352d94e17aa33b), `b04_deadtime_native.py` (117a0682991064b82b0329b729281d58d79eabf6). No change to those files. This is an independent initial-state slice after the EEPROM-dependent section, not a snapshot from E2. No exhaustive Cartesian stimulus space, no physical timing, no matched EEPROM transaction, no AH, no subsequent startup routine or First Main. B03/B04/S01 OPEN; physical DEFERRED. Next: characterize next startup routine and qualify remaining composition boundaries; group 01 owns registry/integration; group 05 owns common peripheral model.
+
+Replay in isolated directory: `sha256sum -c SHA256SUMS.txt`; `python3 verify_late_join.py LATE_JOIN.log`. For justified new execution only: `python3 -u b04_late_join.py PATH_TO_PRIVATE_ROM_DIRECTORY`. Archive includes no original ROM or EEPROM bytes.
