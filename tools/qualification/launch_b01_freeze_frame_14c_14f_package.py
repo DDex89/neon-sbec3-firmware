@@ -147,12 +147,12 @@ def main():
                 h=blob(b)
                 for n,w in RUNNERS.items():
                     if h==w and not (tmp/n).exists():
-                        compile(b,n,'exec'); (tmp/n).write_bytes(b); log('[LOCAL RUNNER]',n,source)
+                        (tmp/n).write_bytes(b); note('[LOCAL RUNNER]',n,source)
             if len(b)==131072:
                 h=sha(b)
                 for pn,w in ROMS.items():
                     if h==w and not (tmp/(pn+'.bin')).exists():
-                        (tmp/(pn+'.bin')).write_bytes(b); log('[LOCAL ROM]',pn,source)
+                        (tmp/(pn+'.bin')).write_bytes(b); note('[LOCAL ROM]',pn,source)
         def scan_zip(b,source,depth=0):
             h=sha(b)
             if h in archives: return
@@ -167,15 +167,15 @@ def main():
                                 if task not in results:
                                     target=tmp/('B01_DTC_FREEZE_FRAME_'+task+'_RECOVERED_'+h[:16]+'.zip')
                                     target.write_bytes(b); results[task]=(target,source); note('[EXISTING PASS]',task,source)
-                        except (ValueError,KeyError,TypeError,RuntimeError,zipfile.BadZipFile) as exc: log('[REJECTED RESULT]',source,exc)
+                        except Exception as exc: note('[REJECTED RESULT]',source,repr(exc))
                     for i in z.infolist():
                         if i.is_dir() or i.file_size>MAX: continue
                         n=i.filename.lower()
                         if n.endswith('.zip') and depth<3: scan_zip(z.read(i),source+'!'+i.filename,depth+1)
                         elif i.file_size==131072 or (n.endswith('.py') and i.file_size<=2_000_000): member(z.read(i),i.filename,source+'!'+i.filename)
-            except (OSError,ValueError,RuntimeError,zipfile.BadZipFile) as exc: log('[ZIP SKIP]',source,exc)
+            except (OSError,ValueError,RuntimeError,NotImplementedError,zipfile.BadZipFile) as exc: note('[ZIP SKIP]',source,repr(exc))
         for root in roots:
-            log('[SEARCH]',root)
+            note('[SEARCH]',root)
             for directory,dirs,files in os.walk(root,followlinks=False):
                 p=Path(directory)
                 if '.git' in dirs or '.git' in files:
@@ -202,7 +202,8 @@ def main():
                 note('[REUSE PASS]',t,source)
         checkout=None
         if pending:
-            needed={BASE,AGING,*[runner_for(t) for t in pending]}
+            needed={BASE,*[runner_for(t) for t in pending]}
+            if '14C' in pending: needed.add(AGING)
             for n in sorted(needed):
                 try:
                     if not (tmp/n).exists(): note('[DOWNLOAD]',n); fetch(n,tmp/n)
