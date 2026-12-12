@@ -1,0 +1,129 @@
+{
+  "schema": "group03-b02-archive-index-v1",
+  "date": "2026-12-12",
+  "group": "03",
+  "rom": "05269854",
+  "romSha256Reported": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38",
+  "stockPin": "804af3afbc053940aba680dd3c234df2c558ce55",
+  "archive": "B02.rar",
+  "archiveSha256": "a50aade13831972d371627ef8b5246f00c819a82055f2970612739ce82a8ab98",
+  "reportCommit": "f55b59f33671055556964bd802650e7014996d30",
+  "report": "B02-archive-intake.md",
+  "entries": [
+    {
+      "id": "B02-TRIM-WARM-PREPARATION",
+      "sha256": "c274ee9531720bc143a3b14c6fe72beb5ea1714fcbcfb1b5eb892e64fa9a9087",
+      "status": "PREPARATION",
+      "reportedPass": 0,
+      "historicalSeriesCredit": 0
+    },
+    {
+      "id": "B02-TRIM-WARM-02",
+      "sha256": "2533dae37bf403dd082c2a2d8a92ef7b781a0ff5c3af2eb9705c0479023e8395",
+      "status": "BLOCKED",
+      "reportedPass": 0,
+      "historicalSeriesCredit": 0
+    },
+    {
+      "id": "B02-TRIM-WARM-02",
+      "sha256": "3f9bce90a89baf0fdc60a22d437043d284f87f840561f96336d1e831a7367028",
+      "status": "PASS",
+      "reportedPass": 4,
+      "historicalSeriesCredit": 4
+    },
+    {
+      "id": "B02-OUTPUT-COUNTER-01",
+      "sha256": "1866dfa8ea069eea2a49f1e676f4de835aaf428b94e1df9882cf8bf9f31450ef",
+      "status": "PASS",
+      "reportedPass": 7,
+      "historicalSeriesCredit": 7
+    },
+    {
+      "id": "B02-OUTPUT-EEEE-01",
+      "sha256": "c4cbde5d087a59152a228916eec282384ea0af300d026569a64e77ee5545dae2",
+      "status": "PASS",
+      "reportedPass": 3,
+      "historicalSeriesCredit": 3
+    },
+    {
+      "id": "B02-OUTPUT-EEEE-WARM-02",
+      "sha256": "fb530ea57dc52e51508e30ece3c839bb4f9a3c3d507a0e1223a5542a8055f8cc",
+      "status": "PASS",
+      "reportedPass": 4,
+      "historicalSeriesCredit": 4
+    },
+    {
+      "id": "B02-LIFECYCLE-BATCH-03",
+      "sha256": "90b0164d5d59f7d06aba6babdaf9e1a130078d2452c5f931e545b53e46ffdbac",
+      "status": "PASS",
+      "reportedPass": 35,
+      "historicalSeriesCredit": 35
+    },
+    {
+      "id": "B02-ARBITRATION-BATCH-04",
+      "sha256": "52d125c0a50969ccc406888edfa44b0b3a0a711830cb8bb977f7dcf335c3a060",
+      "status": "RUN_FAILED",
+      "reportedPass": 38,
+      "historicalSeriesCredit": 38
+    },
+    {
+      "id": "B02-ARBITRATION-TRACE-04A",
+      "sha256": "97f3ecf771383e521105abf4980510271eeebd12cc248f09b3c05c4bae10fbc5",
+      "status": "PASS_REPEAT",
+      "reportedPass": 1,
+      "historicalSeriesCredit": 0
+    },
+    {
+      "id": "B02-TRIM-PHASE-BATCH-05",
+      "sha256": "0e1c6d201737e99fc1ae6e27933851276ce4e599e777c46e71e0f7fcf8e381e2",
+      "status": "PASS",
+      "reportedPass": 42,
+      "historicalSeriesCredit": 42
+    },
+    {
+      "id": "B02-WRITER-COMPETE-BATCH-06",
+      "sha256": "75b84021f0d4dce5da2882b777091c761e3c540942853d37b55306cc3095dbb2",
+      "status": "PASS",
+      "reportedPass": 48,
+      "historicalSeriesCredit": 48
+    },
+    {
+      "id": "B02-WRITER-KEYOFF-BATCH-07A",
+      "sha256": "3e821d06698142a81e5bc2409cad013c3691fb8a15da87591c83edf388d20e0a",
+      "status": "PASS",
+      "reportedPass": 48,
+      "historicalSeriesCredit": 48
+    },
+    {
+      "id": "B02-CAM-CLEAR-WARM-08",
+      "sha256": "2b311b2955ea2fda5881786e844c63f5a1c4472b6935b0f501a46757cfc50ae7",
+      "status": "PASS",
+      "reportedPass": 25,
+      "historicalSeriesCredit": 25
+    },
+    {
+      "id": "B02-ASD-LIFECYCLE-09",
+      "sha256": "ccda423498bff653443af2da2a7e7bc6d072662af99e5bcbbff583a4ddb5dd64",
+      "status": "PASS",
+      "reportedPass": 15,
+      "historicalSeriesCredit": 15
+    }
+  ],
+  "totals": {
+    "reportedPass": 270,
+    "historicalSeriesCredit": 269,
+    "newNativeExecutions": 0,
+    "additiveGlobalCredit": 0
+  },
+  "asd09": {
+    "cases": 15,
+    "programs": 51,
+    "recordedReturns": 36,
+    "withoutRecordedReturn": 15,
+    "ordinalAttributionComplete": 15,
+    "ordinaryMarker": 12,
+    "discardedWriteRetry": 3,
+    "physicalPersistenceQualified": false
+  },
+  "disposition": "B02 OPEN. Group 01 registry reconciliation pending. Original archives retained outside Git; historical ROM verification reported, not newly repeated."
+}
