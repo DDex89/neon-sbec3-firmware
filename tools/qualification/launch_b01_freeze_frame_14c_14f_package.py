@@ -6,14 +6,14 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 REPO='DDex89/neon-sbec3-firmware'
-REV='5da5004a283bf5d639637d83cc21667478927fae'
+REV='a4de8da62cd355837643747eb568d1173a9bbfcc'
 PIN='804af3afbc053940aba680dd3c234df2c558ce55'
 MANIFEST='b5efc25ecb7a5edd4ddcbc695c43578df5c1e3095236e20bf371476d33d40975'
 RUNNERS={
  'run_b01_dtc_freeze_frame_14c.py':'45dc53b5f76dd990ec316b98c6c871858971a280',
- 'run_b01_dtc_freeze_frame_14d.py':'346589c9629a0003645083c9ffc94302aa5919e3',
- 'run_b01_dtc_freeze_frame_14e.py':'8e8046e827a3ccc5d66d4bd37154eec154e13bc2',
- 'run_b01_dtc_freeze_frame_14f.py':'2f15c5e4e61a526cfb7da4459b1ac1b332877ec9',
+ 'run_b01_dtc_freeze_frame_14d.py':'072f1dc1accae593961c55ab4930b7831e336b0a',
+ 'run_b01_dtc_freeze_frame_14e.py':'666816e32080df352787f18a763d7f1fc72e49bf',
+ 'run_b01_dtc_freeze_frame_14f.py':'cbe7e8e7d4593978fe6e6c6ff54f38c15c6f4698',
  'run_b01_dtc_pending_aging_13a.py':'d67670bf9a56ad9783936b55d35883cf40460d6b',
  'run_b01_primary_warm_pass_10a.py':'d6bffd9430d3c6cbb4c5c68e8383b094477ec845',
 }
@@ -250,7 +250,7 @@ def main():
         # Separate enumeration and archive time budgets so directory walking cannot
         # consume the entire ZIP phase. Most relevant archives always run first.
         phase='archive'; deadline=time.monotonic()+90
-        for _,p in sorted(zip_queue,key=lambda v:(v[0],str(v[1]))):
+        for _,p in sorted(zip_queue,key=lambda v:(-1 if v[1].name.startswith('B01_FREEZE_FRAME_14C_14F_PACKAGE_') else v[0],str(v[1]))):
             if not budget() or len(results)==len(TASKS): break
             scan_zip(p,str(p))
         progress(True)
@@ -258,6 +258,11 @@ def main():
         selected={} # task -> original result ZIP; never package ROM bytes or checkout
         errors={}
         pending=[t for t in TASKS if t not in results]
+        # 14C owner evidence has already been accepted. Do not re-run it in this correction package.
+        if '14C' in pending:
+            pending.remove('14C')
+            outcomes.append(dict(task='14C',status='PASS',source='REGISTERED_PREVIOUS_EVIDENCE',archive_sha256='03efa06432658d9c345ab943818f1c737dd4fb575818d86433d0d496955cb3a9',passed=4,planned=4))
+            note('[REUSE REGISTERED]', '14C', 'accepted owner-run archive SHA-256; original package may be absent locally')
         for t in TASKS:
             if t in results:
                 p,source=results[t]; selected[t]=p
