@@ -30,7 +30,7 @@ LAYOUT={
 }
 RAM=0xF8000
 FIELDS={4:4,5:5,6:6,7:7,8:8,9:9,11:10,12:12,13:13}
-PLANNED={"04887050":1849,"05293013AC":1849}
+PLANNED={"04887050":1853,"05293013AC":1853}
 FRAME=(3,0xB7,1,0,0xA7,0xDB,0x21,0x22,0x23,0x24,0x5F,0x25,0x40,0x50)
 ACTUAL_B=(3,0xB7,1,0,0,0xDB,0,0,0,0,0x5F,0,0,0)
 SUPPORT={6:(0,4),7:(0,2),8:(0,1),9:(1,0x80)}
@@ -172,6 +172,7 @@ def qualify(image,parent,fixture,CPU,emit):
                        status="PASS" if all(checks.values()) else "FAIL")
         except Exception as exc: rec["error"]=repr(exc)
         tests.append(rec); emit(json.dumps({"test":rec},sort_keys=True,separators=(",",":")))
+    assert len(seen)==PLANNED[parent] and duplicate_inputs==1, (len(seen),duplicate_inputs)
     # Report actual unique tuples and the intentional duplicate removal, not inflated counts.
     return {"entry":entry,"accept_boundary":accept,"reject_boundary":reject,
             "support":list(support),"tests":tests,"planned_unique":len(seen),
