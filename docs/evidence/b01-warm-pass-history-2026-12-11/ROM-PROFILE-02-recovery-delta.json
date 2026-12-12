@@ -1,0 +1,792 @@
+{
+  "id": "B01-ROM-PROFILE-02-DELTA-20261212",
+  "inspection_head": "2e615eaf559567e1e15f043b8131b571e66b1e24",
+  "package_sha256": "e5c32d8a0a2c9966e75a6976298a87a7b57bb9b54a167535e912162ae18be2c7",
+  "archives": [
+    {
+      "task": "B01-DTC-LIFECYCLE-12A",
+      "sha256": "ddc174c5906868543875e5a839741883e25661290c1a6543737f684c03031163",
+      "cases": 2
+    },
+    {
+      "task": "B01-DTC-LIFECYCLE-12B",
+      "sha256": "17ebd010349b1b08ba4168e50bed3a7c02861f2d1328dd9b1434bbf1aac868c1",
+      "cases": 2
+    },
+    {
+      "task": "B01-DTC-LIFECYCLE-12C",
+      "sha256": "1827f0d719b50e2457816d58d6c0dac0008ce34e08c56b733bf9607d38265952",
+      "cases": 2
+    },
+    {
+      "task": "B01-AB-PRIMARY-WARM-PASS-10A",
+      "sha256": "d11d92b660082d0b44f2db83a2d6517822fa2c9142762e6dad2c5aa1931d214d",
+      "cases": 4
+    },
+    {
+      "task": "B01-WARM-DTC-PROVENANCE-11B",
+      "sha256": "512a8a533469da64ad7b74d5f12d18c47d0bedadd4680b4fd2ecd7b5fc09d6de",
+      "cases": 2
+    },
+    {
+      "task": "B01-WARM-DTC-PROVENANCE-11C",
+      "sha256": "b1960ff8b37f4d50b206330ba558062d4027fb538d7c327f8f1900ddab1fce19",
+      "cases": 2
+    },
+    {
+      "task": "B01-AB-WARM-PASS-09B",
+      "sha256": "31633f4f56064b355b1223041f5e1685f0953b1d67c508850cf2a431b7465357",
+      "cases": 8
+    }
+  ],
+  "checks": {
+    "status": 22,
+    "rom_identity_reported": 22,
+    "option": 22,
+    "cold_warm_markers": 22,
+    "seed": 22,
+    "retained_four_boundaries": 22,
+    "vss_inverse": 22,
+    "counter": 22,
+    "queue": 22,
+    "reset_f09": 22,
+    "rekey": 22,
+    "shutdown_branch": 22,
+    "two_checksum_observations": 22,
+    "foreground_clock_positive": 22
+  },
+  "total_checks": 308,
+  "failures": [],
+  "profiles": {
+    "04887050": {
+      "reported_identity": "4d564f3b3a49b4e3eba838562c7001fe5fa10b82756cf4e57aae0019ed3138ef",
+      "options0324": 114,
+      "direct_observations": 3,
+      "unique_baseline_keys": [
+        [
+          "early",
+          815
+        ]
+      ],
+      "model_clock_range": [
+        160634,
+        160634
+      ],
+      "checkpoint_10_11": "PASS_SCOPED_ARCHIVE",
+      "complete_4_key_matrix_in_recovered_package": false
+    },
+    "04887051": {
+      "reported_identity": "5bcb410b08030ba24973e72e352bfb7e1b456b28546cecba8d1de40c32aba8ec",
+      "options0324": 50,
+      "direct_observations": 6,
+      "unique_baseline_keys": [
+        [
+          "early",
+          815
+        ],
+        [
+          "early",
+          912
+        ],
+        [
+          "held",
+          815
+        ],
+        [
+          "held",
+          912
+        ]
+      ],
+      "model_clock_range": [
+        160632,
+        160642
+      ],
+      "checkpoint_10_11": "PASS_SCOPED_ARCHIVE",
+      "complete_4_key_matrix_in_recovered_package": true
+    },
+    "05293013AC": {
+      "reported_identity": "e2cd98527a32d0618d0c3f0bc0b637440d3a10e3447f93a51ae2fff49e539f23",
+      "options0324": 50,
+      "direct_observations": 7,
+      "unique_baseline_keys": [
+        [
+          "early",
+          815
+        ],
+        [
+          "early",
+          912
+        ],
+        [
+          "held",
+          815
+        ],
+        [
+          "held",
+          912
+        ]
+      ],
+      "model_clock_range": [
+        152696,
+        152718
+      ],
+      "checkpoint_10_11": "PASS_SCOPED_ARCHIVE",
+      "complete_4_key_matrix_in_recovered_package": true
+    },
+    "05293014AC": {
+      "reported_identity": "504d2b0cd16be82dc8590188b55885e74e5107e45736d8d2d40fead4c373b487",
+      "options0324": 114,
+      "direct_observations": 6,
+      "unique_baseline_keys": [
+        [
+          "early",
+          815
+        ],
+        [
+          "early",
+          912
+        ],
+        [
+          "held",
+          815
+        ],
+        [
+          "held",
+          912
+        ]
+      ],
+      "model_clock_range": [
+        152718,
+        152720
+      ],
+      "checkpoint_10_11": "PASS_SCOPED_ARCHIVE",
+      "complete_4_key_matrix_in_recovered_package": true
+    }
+  },
+  "rows": [
+    {
+      "task": "B01-DTC-LIFECYCLE-12A",
+      "rom": "04887050",
+      "scenario": "early",
+      "seed": 815,
+      "model_clocks": 160634,
+      "options0324": 114,
+      "checksums": [
+        3812,
+        3808
+      ],
+      "checks": {
+        "status": true,
+        "rom_identity_reported": true,
+        "option": true,
+        "cold_warm_markers": true,
+        "seed": true,
+        "retained_four_boundaries": true,
+        "vss_inverse": true,
+        "counter": true,
+        "queue": true,
+        "reset_f09": true,
+        "rekey": true,
+        "shutdown_branch": true,
+        "two_checksum_observations": true,
+        "foreground_clock_positive": true
+      }
+    },
+    {
+      "task": "B01-DTC-LIFECYCLE-12A",
+      "rom": "05293013AC",
+      "scenario": "early",
+      "seed": 815,
+      "model_clocks": 152696,
+      "options0324": 50,
+      "checksums": [
+        3803,
+        3799
+      ],
+      "checks": {
+        "status": true,
+        "rom_identity_reported": true,
+        "option": true,
+        "cold_warm_markers": true,
+        "seed": true,
+        "retained_four_boundaries": true,
+        "vss_inverse": true,
+        "counter": true,
+        "queue": true,
+        "reset_f09": true,
+        "rekey": true,
+        "shutdown_branch": true,
+        "two_checksum_observations": true,
+        "foreground_clock_positive": true
+      }
+    },
+    {
+      "task": "B01-DTC-LIFECYCLE-12B",
+      "rom": "04887050",
+      "scenario": "early",
+      "seed": 815,
+      "model_clocks": 160634,
+      "options0324": 114,
+      "checksums": [
+        3812,
+        3808
+      ],
+      "checks": {
+        "status": true,
+        "rom_identity_reported": true,
+        "option": true,
+        "cold_warm_markers": true,
+        "seed": true,
+        "retained_four_boundaries": true,
+        "vss_inverse": true,
+        "counter": true,
+        "queue": true,
+        "reset_f09": true,
+        "rekey": true,
+        "shutdown_branch": true,
+        "two_checksum_observations": true,
+        "foreground_clock_positive": true
+      }
+    },
+    {
+      "task": "B01-DTC-LIFECYCLE-12B",
+      "rom": "05293013AC",
+      "scenario": "early",
+      "seed": 815,
+      "model_clocks": 152696,
+      "options0324": 50,
+      "checksums": [
+        3803,
+        3799
+      ],
+      "checks": {
+        "status": true,
+        "rom_identity_reported": true,
+        "option": true,
+        "cold_warm_markers": true,
+        "seed": true,
+        "retained_four_boundaries": true,
+        "vss_inverse": true,
+        "counter": true,
+        "queue": true,
+        "reset_f09": true,
+        "rekey": true,
+        "shutdown_branch": true,
+        "two_checksum_observations": true,
+        "foreground_clock_positive": true
+      }
+    },
+    {
+      "task": "B01-DTC-LIFECYCLE-12C",
+      "rom": "04887051",
+      "scenario": "early",
+      "seed": 815,
+      "model_clocks": 160642,
+      "options0324": 50,
+      "checksums": [
+        3791,
+        3787
+      ],
+      "checks": {
+        "status": true,
+        "rom_identity_reported": true,
+        "option": true,
+        "cold_warm_markers": true,
+        "seed": true,
+        "retained_four_boundaries": true,
+        "vss_inverse": true,
+        "counter": true,
+        "queue": true,
+        "reset_f09": true,
+        "rekey": true,
+        "shutdown_branch": true,
+        "two_checksum_observations": true,
+        "foreground_clock_positive": true
+      }
+    },
+    {
+      "task": "B01-DTC-LIFECYCLE-12C",
+      "rom": "05293014AC",
+      "scenario": "early",
+      "seed": 815,
+      "model_clocks": 152720,
+      "options0324": 114,
+      "checksums": [
+        3858,
+        3854
+      ],
+      "checks": {
+        "status": true,
+        "rom_identity_reported": true,
+        "option": true,
+        "cold_warm_markers": true,
+        "seed": true,
+        "retained_four_boundaries": true,
+        "vss_inverse": true,
+        "counter": true,
+        "queue": true,
+        "reset_f09": true,
+        "rekey": true,
+        "shutdown_branch": true,
+        "two_checksum_observations": true,
+        "foreground_clock_positive": true
+      }
+    },
+    {
+      "task": "B01-AB-PRIMARY-WARM-PASS-10A",
+      "rom": "05293013AC",
+      "scenario": "early",
+      "seed": 815,
+      "model_clocks": 152696,
+      "options0324": 50,
+      "checksums": [
+        3803,
+        3799
+      ],
+      "checks": {
+        "status": true,
+        "rom_identity_reported": true,
+        "option": true,
+        "cold_warm_markers": true,
+        "seed": true,
+        "retained_four_boundaries": true,
+        "vss_inverse": true,
+        "counter": true,
+        "queue": true,
+        "reset_f09": true,
+        "rekey": true,
+        "shutdown_branch": true,
+        "two_checksum_observations": true,
+        "foreground_clock_positive": true
+      }
+    },
+    {
+      "task": "B01-AB-PRIMARY-WARM-PASS-10A",
+      "rom": "05293013AC",
+      "scenario": "early",
+      "seed": 912,
+      "model_clocks": 152696,
+      "options0324": 50,
+      "checksums": [
+        3900,
+        3896
+      ],
+      "checks": {
+        "status": true,
+        "rom_identity_reported": true,
+        "option": true,
+        "cold_warm_markers": true,
+        "seed": true,
+        "retained_four_boundaries": true,
+        "vss_inverse": true,
+        "counter": true,
+        "queue": true,
+        "reset_f09": true,
+        "rekey": true,
+        "shutdown_branch": true,
+        "two_checksum_observations": true,
+        "foreground_clock_positive": true
+      }
+    },
+    {
+      "task": "B01-AB-PRIMARY-WARM-PASS-10A",
+      "rom": "05293013AC",
+      "scenario": "held",
+      "seed": 815,
+      "model_clocks": 152718,
+      "options0324": 50,
+      "checksums": [
+        3771,
+        3767
+      ],
+      "checks": {
+        "status": true,
+        "rom_identity_reported": true,
+        "option": true,
+        "cold_warm_markers": true,
+        "seed": true,
+        "retained_four_boundaries": true,
+        "vss_inverse": true,
+        "counter": true,
+        "queue": true,
+        "reset_f09": true,
+        "rekey": true,
+        "shutdown_branch": true,
+        "two_checksum_observations": true,
+        "foreground_clock_positive": true
+      }
+    },
+    {
+      "task": "B01-AB-PRIMARY-WARM-PASS-10A",
+      "rom": "05293013AC",
+      "scenario": "held",
+      "seed": 912,
+      "model_clocks": 152718,
+      "options0324": 50,
+      "checksums": [
+        3868,
+        3864
+      ],
+      "checks": {
+        "status": true,
+        "rom_identity_reported": true,
+        "option": true,
+        "cold_warm_markers": true,
+        "seed": true,
+        "retained_four_boundaries": true,
+        "vss_inverse": true,
+        "counter": true,
+        "queue": true,
+        "reset_f09": true,
+        "rekey": true,
+        "shutdown_branch": true,
+        "two_checksum_observations": true,
+        "foreground_clock_positive": true
+      }
+    },
+    {
+      "task": "B01-WARM-DTC-PROVENANCE-11B",
+      "rom": "04887050",
+      "scenario": "early",
+      "seed": 815,
+      "model_clocks": 160634,
+      "options0324": 114,
+      "checksums": [
+        3812,
+        3808
+      ],
+      "checks": {
+        "status": true,
+        "rom_identity_reported": true,
+        "option": true,
+        "cold_warm_markers": true,
+        "seed": true,
+        "retained_four_boundaries": true,
+        "vss_inverse": true,
+        "counter": true,
+        "queue": true,
+        "reset_f09": true,
+        "rekey": true,
+        "shutdown_branch": true,
+        "two_checksum_observations": true,
+        "foreground_clock_positive": true
+      }
+    },
+    {
+      "task": "B01-WARM-DTC-PROVENANCE-11B",
+      "rom": "05293013AC",
+      "scenario": "early",
+      "seed": 815,
+      "model_clocks": 152696,
+      "options0324": 50,
+      "checksums": [
+        3803,
+        3799
+      ],
+      "checks": {
+        "status": true,
+        "rom_identity_reported": true,
+        "option": true,
+        "cold_warm_markers": true,
+        "seed": true,
+        "retained_four_boundaries": true,
+        "vss_inverse": true,
+        "counter": true,
+        "queue": true,
+        "reset_f09": true,
+        "rekey": true,
+        "shutdown_branch": true,
+        "two_checksum_observations": true,
+        "foreground_clock_positive": true
+      }
+    },
+    {
+      "task": "B01-WARM-DTC-PROVENANCE-11C",
+      "rom": "04887051",
+      "scenario": "early",
+      "seed": 815,
+      "model_clocks": 160642,
+      "options0324": 50,
+      "checksums": [
+        3791,
+        3787
+      ],
+      "checks": {
+        "status": true,
+        "rom_identity_reported": true,
+        "option": true,
+        "cold_warm_markers": true,
+        "seed": true,
+        "retained_four_boundaries": true,
+        "vss_inverse": true,
+        "counter": true,
+        "queue": true,
+        "reset_f09": true,
+        "rekey": true,
+        "shutdown_branch": true,
+        "two_checksum_observations": true,
+        "foreground_clock_positive": true
+      }
+    },
+    {
+      "task": "B01-WARM-DTC-PROVENANCE-11C",
+      "rom": "05293014AC",
+      "scenario": "early",
+      "seed": 815,
+      "model_clocks": 152720,
+      "options0324": 114,
+      "checksums": [
+        3858,
+        3854
+      ],
+      "checks": {
+        "status": true,
+        "rom_identity_reported": true,
+        "option": true,
+        "cold_warm_markers": true,
+        "seed": true,
+        "retained_four_boundaries": true,
+        "vss_inverse": true,
+        "counter": true,
+        "queue": true,
+        "reset_f09": true,
+        "rekey": true,
+        "shutdown_branch": true,
+        "two_checksum_observations": true,
+        "foreground_clock_positive": true
+      }
+    },
+    {
+      "task": "B01-AB-WARM-PASS-09B",
+      "rom": "04887051",
+      "scenario": "early",
+      "seed": 815,
+      "model_clocks": 160642,
+      "options0324": 50,
+      "checksums": [
+        3791,
+        3787
+      ],
+      "checks": {
+        "status": true,
+        "rom_identity_reported": true,
+        "option": true,
+        "cold_warm_markers": true,
+        "seed": true,
+        "retained_four_boundaries": true,
+        "vss_inverse": true,
+        "counter": true,
+        "queue": true,
+        "reset_f09": true,
+        "rekey": true,
+        "shutdown_branch": true,
+        "two_checksum_observations": true,
+        "foreground_clock_positive": true
+      }
+    },
+    {
+      "task": "B01-AB-WARM-PASS-09B",
+      "rom": "04887051",
+      "scenario": "early",
+      "seed": 912,
+      "model_clocks": 160642,
+      "options0324": 50,
+      "checksums": [
+        3888,
+        3884
+      ],
+      "checks": {
+        "status": true,
+        "rom_identity_reported": true,
+        "option": true,
+        "cold_warm_markers": true,
+        "seed": true,
+        "retained_four_boundaries": true,
+        "vss_inverse": true,
+        "counter": true,
+        "queue": true,
+        "reset_f09": true,
+        "rekey": true,
+        "shutdown_branch": true,
+        "two_checksum_observations": true,
+        "foreground_clock_positive": true
+      }
+    },
+    {
+      "task": "B01-AB-WARM-PASS-09B",
+      "rom": "04887051",
+      "scenario": "held",
+      "seed": 815,
+      "model_clocks": 160632,
+      "options0324": 50,
+      "checksums": [
+        3759,
+        3755
+      ],
+      "checks": {
+        "status": true,
+        "rom_identity_reported": true,
+        "option": true,
+        "cold_warm_markers": true,
+        "seed": true,
+        "retained_four_boundaries": true,
+        "vss_inverse": true,
+        "counter": true,
+        "queue": true,
+        "reset_f09": true,
+        "rekey": true,
+        "shutdown_branch": true,
+        "two_checksum_observations": true,
+        "foreground_clock_positive": true
+      }
+    },
+    {
+      "task": "B01-AB-WARM-PASS-09B",
+      "rom": "04887051",
+      "scenario": "held",
+      "seed": 912,
+      "model_clocks": 160632,
+      "options0324": 50,
+      "checksums": [
+        3856,
+        3852
+      ],
+      "checks": {
+        "status": true,
+        "rom_identity_reported": true,
+        "option": true,
+        "cold_warm_markers": true,
+        "seed": true,
+        "retained_four_boundaries": true,
+        "vss_inverse": true,
+        "counter": true,
+        "queue": true,
+        "reset_f09": true,
+        "rekey": true,
+        "shutdown_branch": true,
+        "two_checksum_observations": true,
+        "foreground_clock_positive": true
+      }
+    },
+    {
+      "task": "B01-AB-WARM-PASS-09B",
+      "rom": "05293014AC",
+      "scenario": "early",
+      "seed": 815,
+      "model_clocks": 152720,
+      "options0324": 114,
+      "checksums": [
+        3858,
+        3854
+      ],
+      "checks": {
+        "status": true,
+        "rom_identity_reported": true,
+        "option": true,
+        "cold_warm_markers": true,
+        "seed": true,
+        "retained_four_boundaries": true,
+        "vss_inverse": true,
+        "counter": true,
+        "queue": true,
+        "reset_f09": true,
+        "rekey": true,
+        "shutdown_branch": true,
+        "two_checksum_observations": true,
+        "foreground_clock_positive": true
+      }
+    },
+    {
+      "task": "B01-AB-WARM-PASS-09B",
+      "rom": "05293014AC",
+      "scenario": "early",
+      "seed": 912,
+      "model_clocks": 152720,
+      "options0324": 114,
+      "checksums": [
+        3955,
+        3951
+      ],
+      "checks": {
+        "status": true,
+        "rom_identity_reported": true,
+        "option": true,
+        "cold_warm_markers": true,
+        "seed": true,
+        "retained_four_boundaries": true,
+        "vss_inverse": true,
+        "counter": true,
+        "queue": true,
+        "reset_f09": true,
+        "rekey": true,
+        "shutdown_branch": true,
+        "two_checksum_observations": true,
+        "foreground_clock_positive": true
+      }
+    },
+    {
+      "task": "B01-AB-WARM-PASS-09B",
+      "rom": "05293014AC",
+      "scenario": "held",
+      "seed": 815,
+      "model_clocks": 152718,
+      "options0324": 114,
+      "checksums": [
+        3826,
+        3822
+      ],
+      "checks": {
+        "status": true,
+        "rom_identity_reported": true,
+        "option": true,
+        "cold_warm_markers": true,
+        "seed": true,
+        "retained_four_boundaries": true,
+        "vss_inverse": true,
+        "counter": true,
+        "queue": true,
+        "reset_f09": true,
+        "rekey": true,
+        "shutdown_branch": true,
+        "two_checksum_observations": true,
+        "foreground_clock_positive": true
+      }
+    },
+    {
+      "task": "B01-AB-WARM-PASS-09B",
+      "rom": "05293014AC",
+      "scenario": "held",
+      "seed": 912,
+      "model_clocks": 152718,
+      "options0324": 114,
+      "checksums": [
+        3923,
+        3919
+      ],
+      "checks": {
+        "status": true,
+        "rom_identity_reported": true,
+        "option": true,
+        "cold_warm_markers": true,
+        "seed": true,
+        "retained_four_boundaries": true,
+        "vss_inverse": true,
+        "counter": true,
+        "queue": true,
+        "reset_f09": true,
+        "rekey": true,
+        "shutdown_branch": true,
+        "two_checksum_observations": true,
+        "foreground_clock_positive": true
+      }
+    }
+  ],
+  "new_native_executions": 0,
+  "additive_global_credit": 0,
+  "limitations": [
+    "04887050 10 original archive not in recovered package; 11B and 12A/B corroborate early 032F only; historic 10 four passes remain documented",
+    "ROM binary SHA-256 reported, not freshly recomputed",
+    "Checkpoint 12 partial; 15C01 different ReCore model pin, archive not supplied in current chat",
+    "Group 05 reset contract is synthetic, not stock integration"
+  ]
+}
