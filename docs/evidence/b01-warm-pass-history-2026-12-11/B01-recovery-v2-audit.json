@@ -1,0 +1,197 @@
+{
+  "outer_sha256": "e5c32d8a0a2c9966e75a6976298a87a7b57bb9b54a167535e912162ae18be2c7",
+  "outer_bytes": 275882,
+  "outer_crc": "PASS",
+  "results": [
+    {
+      "id": "B01-AB-WARM-PASS-09B",
+      "archive_sha256": "31633f4f56064b355b1223041f5e1685f0953b1d67c508850cf2a431b7465357",
+      "archive_bytes": 13530,
+      "members": {
+        "full.log": "263e5d2d1e0b4f68de653edb3565c4c3bddf9ad24317e82f8ef9ea6e6a655fae",
+        "result.json": "9b4699b0e09feeb467fd373d8a04eef4a01e85d17204f00ff0d2bf563fbfe427",
+        "runner.py": "8c1c844d91050b9c6e54ccb018d6336ca3402a89f5c7d8309a6ff3a397b0953a"
+      },
+      "declared_hashes": 2,
+      "python_ast": 1,
+      "structured_rows": 8,
+      "log_lines": 69,
+      "passed": 8,
+      "roms": [
+        "04887051",
+        "05293014AC"
+      ],
+      "source_manifest_sha256": "b5efc25ecb7a5edd4ddcbc695c43578df5c1e3095236e20bf371476d33d40975",
+      "source_paths": 122,
+      "additive_native_pass": null,
+      "confirmed": null,
+      "rekey_observed": null
+    },
+    {
+      "id": "B01-AB-PRIMARY-WARM-PASS-10A",
+      "archive_sha256": "d11d92b660082d0b44f2db83a2d6517822fa2c9142762e6dad2c5aa1931d214d",
+      "archive_bytes": 13769,
+      "members": {
+        "full.log": "874ac4b984892e91649ab6f0d157b93bde9618bd7432e1081ed2b72283ee0683",
+        "result.json": "b59ad44f4a31b9c39de754cd7fdc7c1c73ba3c8f5795d38b20e6d3db4922333f",
+        "runner.py": "cfe2eb88eae9bbd5efdefcf6504c74ea8b115e0c734077338c514daa8a56d743"
+      },
+      "declared_hashes": 2,
+      "python_ast": 1,
+      "structured_rows": 4,
+      "log_lines": 36,
+      "passed": 4,
+      "roms": [
+        "05293013AC"
+      ],
+      "source_manifest_sha256": "b5efc25ecb7a5edd4ddcbc695c43578df5c1e3095236e20bf371476d33d40975",
+      "source_paths": 122,
+      "additive_native_pass": null,
+      "confirmed": null,
+      "rekey_observed": null
+    },
+    {
+      "id": "B01-WARM-DTC-PROVENANCE-11B",
+      "archive_sha256": "512a8a533469da64ad7b74d5f12d18c47d0bedadd4680b4fd2ecd7b5fc09d6de",
+      "archive_bytes": 20373,
+      "members": {
+        "result.json": "73aa5da0ad699a9415bcd105f3bd81af762852867f61a15b44a7835b0aa0aba8",
+        "full.log": "48748c2a78e4b50a99a98f7b9cc58925663fa75b409542b474f22ae830aa135a",
+        "runner.py": "2b2da07edc9fce57b981b3c4627558a028f6a0f71e80c3ef04759c9840a3ac14",
+        "base_runner.py": "cfe2eb88eae9bbd5efdefcf6504c74ea8b115e0c734077338c514daa8a56d743"
+      },
+      "declared_hashes": 3,
+      "python_ast": 2,
+      "structured_rows": 4,
+      "log_lines": 22,
+      "passed": 2,
+      "roms": [
+        "04887050",
+        "05293013AC"
+      ],
+      "source_manifest_sha256": "b5efc25ecb7a5edd4ddcbc695c43578df5c1e3095236e20bf371476d33d40975",
+      "source_paths": 122,
+      "additive_native_pass": 0,
+      "confirmed": null,
+      "rekey_observed": null
+    },
+    {
+      "id": "B01-WARM-DTC-PROVENANCE-11C",
+      "archive_sha256": "b1960ff8b37f4d50b206330ba558062d4027fb538d7c327f8f1900ddab1fce19",
+      "archive_bytes": 21888,
+      "members": {
+        "result.json": "913f162403f5e25d4acf26b5176f7b93db5d75a0abd160c5b5388eb3071ed2a5",
+        "full.log": "145e320d2d9c3d2301fdb44b5430c23f73e578f2d16004ef49ff448e3c193697",
+        "runner.py": "28380582ab3317f02dd24088db97ac6d7a3276b520c866793344432d69b841ca",
+        "base_runner.py": "cfe2eb88eae9bbd5efdefcf6504c74ea8b115e0c734077338c514daa8a56d743"
+      },
+      "declared_hashes": 3,
+      "python_ast": 2,
+      "structured_rows": 4,
+      "log_lines": 23,
+      "passed": 2,
+      "roms": [
+        "04887051",
+        "05293014AC"
+      ],
+      "source_manifest_sha256": "b5efc25ecb7a5edd4ddcbc695c43578df5c1e3095236e20bf371476d33d40975",
+      "source_paths": 122,
+      "additive_native_pass": 0,
+      "confirmed": null,
+      "rekey_observed": null
+    },
+    {
+      "id": "B01-DTC-LIFECYCLE-12A",
+      "archive_sha256": "ddc174c5906868543875e5a839741883e25661290c1a6543737f684c03031163",
+      "archive_bytes": 50035,
+      "members": {
+        "result.json": "3dce7eda5920c2c1c017ddee8bc016b71c6609b69f804debea842de7d8ee571d",
+        "full.log": "cfda4e670b487d50d39307b0613772eec82865131002f4b593788b145d576118",
+        "runner.py": "b053910244e87b1d7fde54232bcc4f963a01bfb19da4f936a28413fe7f6ac921",
+        "observer.py": "2b2da07edc9fce57b981b3c4627558a028f6a0f71e80c3ef04759c9840a3ac14",
+        "base_runner.py": "cfe2eb88eae9bbd5efdefcf6504c74ea8b115e0c734077338c514daa8a56d743"
+      },
+      "declared_hashes": 4,
+      "python_ast": 3,
+      "structured_rows": 268,
+      "log_lines": 286,
+      "passed": 2,
+      "roms": [
+        "04887050",
+        "05293013AC"
+      ],
+      "source_manifest_sha256": "b5efc25ecb7a5edd4ddcbc695c43578df5c1e3095236e20bf371476d33d40975",
+      "source_paths": 122,
+      "additive_native_pass": 0,
+      "confirmed": 2,
+      "rekey_observed": null
+    },
+    {
+      "id": "B01-DTC-LIFECYCLE-12B",
+      "archive_sha256": "17ebd010349b1b08ba4168e50bed3a7c02861f2d1328dd9b1434bbf1aac868c1",
+      "archive_bytes": 83063,
+      "members": {
+        "result.json": "e9e5dbad024068dafdf6241ed71cdcb51ca8ecdf769fc5aaf4efc8eab17930c3",
+        "full.log": "365b9cfdea95ef2012090942c9bdd3fc2ab6d585546d7cec4757c052a61ebb0d",
+        "runner.py": "6a8f0b31e631f6f20c43adab2f34570cff84d0c5364ea1826d1fc00a11724754",
+        "observer.py": "2b2da07edc9fce57b981b3c4627558a028f6a0f71e80c3ef04759c9840a3ac14",
+        "base_runner.py": "cfe2eb88eae9bbd5efdefcf6504c74ea8b115e0c734077338c514daa8a56d743"
+      },
+      "declared_hashes": 4,
+      "python_ast": 3,
+      "structured_rows": 2129,
+      "log_lines": 2147,
+      "passed": 2,
+      "roms": [
+        "04887050",
+        "05293013AC"
+      ],
+      "source_manifest_sha256": "b5efc25ecb7a5edd4ddcbc695c43578df5c1e3095236e20bf371476d33d40975",
+      "source_paths": 122,
+      "additive_native_pass": 0,
+      "confirmed": 2,
+      "rekey_observed": 2
+    },
+    {
+      "id": "B01-DTC-LIFECYCLE-12C",
+      "archive_sha256": "1827f0d719b50e2457816d58d6c0dac0008ce34e08c56b733bf9607d38265952",
+      "archive_bytes": 85100,
+      "members": {
+        "result.json": "a2e5d475813ada52c7e4d51211e99b05f816259333972d4c77446d4def2c8df8",
+        "full.log": "089f51ae47b0dd0416c8b1d6b6fbdcd5f77d616ddccc870f05c4fa59f2438035",
+        "runner.py": "3057e2f366addaaa0fc338d93fb652f99aab9d1738edd9ab2f1e4940d5ee7dfe",
+        "observer.py": "28380582ab3317f02dd24088db97ac6d7a3276b520c866793344432d69b841ca",
+        "base_runner.py": "cfe2eb88eae9bbd5efdefcf6504c74ea8b115e0c734077338c514daa8a56d743"
+      },
+      "declared_hashes": 4,
+      "python_ast": 3,
+      "structured_rows": 2129,
+      "log_lines": 2149,
+      "passed": 2,
+      "roms": [
+        "04887051",
+        "05293014AC"
+      ],
+      "source_manifest_sha256": "b5efc25ecb7a5edd4ddcbc695c43578df5c1e3095236e20bf371476d33d40975",
+      "source_paths": 122,
+      "additive_native_pass": 0,
+      "confirmed": 2,
+      "rekey_observed": 2
+    }
+  ],
+  "totals": {
+    "declared_hashes": 22,
+    "python_ast": 15,
+    "structured_rows": 4546,
+    "log_lines": 4732,
+    "passed": 22,
+    "members": 29,
+    "archives": 7
+  },
+  "all_source_manifests_identical": true,
+  "historical_baselines_match_except_12A_later_fault_map_extension": true,
+  "12A_12B_pre_rekey_equal": true,
+  "new_native_executions": 0,
+  "additive_global_credit": 0,
+  "raw_rom_rehashed": false
+}
