@@ -119,6 +119,9 @@ def run_case(cpu,eq,off,entry,clear,raw_off,desc,t):
             for j,v in sources.items(): want[int(j)]=v
             stores=set(range(14))
     for j,v in enumerate(before): cpu.ram_byte(off+j,v)
+    lookup_off=eq['LookupResult']; lookup_addr=RAM+lookup_off
+    lookup_seed=0xA5
+    cpu.ram_byte(lookup_off,lookup_seed)
     sp0=(cpu.sk<<16)|cpu.sp
     saved_x,saved_y=cpu.ix,cpu.iy
     steps=cpu.call(call,max_steps=1024)
@@ -126,15 +129,23 @@ def run_case(cpu,eq,off,entry,clear,raw_off,desc,t):
     frame_addresses={RAM+off+j for j in range(14)}
     actual_stores={a-RAM-off for a in cpu.writes&frame_addresses}
     allowed=frame_addresses|set(range(sp0-64,sp0+2))
+    expected_lookup=sources['5'] if category=='full' else lookup_seed
+    expected_lookup_write=category=='full'
+    if expected_lookup_write: allowed.add(lookup_addr)
     checks={"frame":got==want,"store_offsets":actual_stores==stores,
             "metadata":all(cpu.ram_byte(eq[n])==v for n,v in meta.items()),
             "stack":(cpu.sk<<16|cpu.sp)==sp0,
             "registers":(cpu.ix,cpu.iy,cpu.k())==(saved_x,saved_y,saved_k),
             "sentinel":(cpu.pk<<16|cpu.pc)==0xFFFFE,
+            "lookup_result_value":cpu.ram_byte(lookup_off)==expected_lookup,
+            "lookup_result_store":(lookup_addr in cpu.writes)==expected_lookup_write,
             "write_scope":not (cpu.writes-allowed)}
     return {"category":category,"before":before,"expected":want,"observed":got,
             "source_values":sources,"expected_store_offsets":sorted(stores),
             "observed_store_offsets":sorted(actual_stores),"steps":steps,
+            "lookup_result":{"address":lookup_addr,"before":lookup_seed,"expected":expected_lookup,
+                             "observed":cpu.ram_byte(lookup_off),"expected_write":expected_lookup_write,
+                             "observed_write":lookup_addr in cpu.writes},
             "checks":checks,"outside_writes":sorted(cpu.writes-allowed),
             "status":"PASS" if all(checks.values()) else "FAIL"}
 
