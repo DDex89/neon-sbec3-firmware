@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-12",
+  "ownerGroup": "03",
+  "inspectionHead": "a19246dfaae4bed8d3b8b4fb074a1e4b14657a9b",
+  "main": "6dfd9ce6ea91d93c33cb6b7814874c309f59d57a",
+  "centralRegistryBlobAtInspection": "280b601c9044ea21a25b2c160ff699071c6a07e5",
+  "evidence": [
+    {
+      "task": "B01-EEPROM-15C03",
+      "archive": "B01_EEPROM_15C03_PRODUCER_DEFERRAL_20261212_231826_747443.zip",
+      "sha256": "1b62f4862227afd819b28c406331da3008df01942be10b4627e50465b7a53932",
+      "bytes": 41982,
+      "pass": 8,
+      "fail": 0,
+      "blocked": 0,
+      "crcMembers": 9,
+      "report": "15C03-recovery-intake.md",
+      "audit": "15C03-recovery-audit.json",
+      "auditBlob": "9cc831fc614ef27a02d3ca98d778662a675a34dd",
+      "scope": "directed producer deferral and subsequent admission, not completion of deferred transaction"
+    },
+    {
+      "task": "B01-EEPROM-15D01",
+      "archive": "B01_EEPROM_15D01_20261212_205246_856490.zip",
+      "sha256": "5010e69990efad92dcb4f0bab63a126c02fda4d56b1f7e5196333bf283160316",
+      "bytes": 23265,
+      "pass": 72,
+      "fail": 0,
+      "blocked": 0,
+      "crcMembers": 5,
+      "prefixPass": 36,
+      "report": "15D01-intake.md",
+      "scope": "directed reset-branch/readback slices, supplied partial bytes",
+      "members": {
+        "result.json": "54d2668d7ae94d2aecf6ab49423efb36aeb558fd33cf3507ca8e3dc7f982e071",
+        "source_manifest.json": "62f4ba0ce7193854665ba3f2ef5a0451160d899914aad0f1c5c1ebdff52eefc1",
+        "full.log": "bd454a758afd99e082ece5a82d5a04ef75aabc6980c3efe40c9e822eec46bd26",
+        "runner.py": "0a2c9e386bc3667c038ef97fba7d80be4c74a64aeda861ca9770647ac0902cbb",
+        "manifest.json": "e0f11bc7e3012aff0fbdc5ade694977fc92e4c6134f820706c6bfc5170168e86"
+      }
+    },
+    {
+      "task": "B01-EEPROM-15D02A",
+      "archive": "B01_EEPROM_15D02A_20261212_210416_145989.zip",
+      "sha256": "6c2ea775efc05014f48b557dc8f7c7da1f6ab73351d3cb607474ec94cfc36c82",
+      "bytes": 28790,
+      "pass": 0,
+      "fail": 12,
+      "blocked": 0,
+      "crcMembers": 6,
+      "report": "15D02A-failed-intake.md",
+      "scope": "historical runner integration error; no target transaction; not stock failure"
+    },
+    {
+      "task": "B01-EEPROM-15D02A-R1",
+      "archive": "B01_EEPROM_15D02A_R1_20261212_211109_844609.zip",
+      "sha256": "86caa63dc0ef7c2c9125f612a1eb36face3ea87076d76a14d2e190a81a3aab53",
+      "bytes": 33455,
+      "pass": 12,
+      "fail": 0,
+      "blocked": 0,
+      "crcMembers": 6,
+      "report": "15D02A-R1-intake.md",
+      "audit": "15D02A-R1-audit.json",
+      "auditBlob": "94a85cacb4c753a39c55c8c9068734d1dfbe73cb",
+      "scope": "continuous modeled early key cycle with directed request; nominal modeled EEPROM"
+    }
+  ],
+  "additionalAuditFiles": [
+    {
+      "path": "../b01-warm-pass-history-2026-12-11/B01-recovery-v2-audit.json",
+      "blob": "b3cebc8d0fcd1d79edd93713f91cf183a434f08a"
+    },
+    {
+      "path": "../b01-warm-pass-history-2026-12-11/ROM-PROFILE-02-recovery-delta.json",
+      "blob": "a509dea2d6a101c2a859f495d55bd34f9bc0b1b6"
+    },
+    {
+      "path": "../b02-lifecycle-history-2026-12-09/B02-full-archive-audit.json",
+      "blob": "407a3d10501a4780f00b1859d0cf043316ed0654"
+    }
+  ],
+  "archiveStorage": "Original ZIPs locally reopened; not published as binary objects in this handoff. Published audit JSONs byte-identical to local audit files.",
+  "ledger": {
+    "B01Historical": 148,
+    "B02Historical": 269,
+    "totalHistorical": 417,
+    "directedReported": 15202,
+    "series15SuccessfulExecutions": 120,
+    "newNativeExecutions": 0,
+    "aggregateUniqueCoverageIncrement": 0
+  },
+  "next": {
+    "id": "B01-EEPROM-15D02B",
+    "state": "READY_NOT_EXECUTED",
+    "plannedCases": 12,
+    "runnerCommit": "9439617e556dfc2e59a5a26595a9f2bfbb28a5ac",
+    "runnerBlob": "7f1f3a10cfefe72c9522b51e32aebba9ccf3d64d",
+    "dependencyBlob": "0399924636788fdbb84354defa0fe71b5317e1c9",
+    "scope": "held modeled nominal key-off; reuse early key cycle without rerun"
+  },
+  "limitations": [
+    "Central register owned by group 01; not changed here",
+    "Raw ROM bytes not rehashed in this handoff",
+    "Physical persistence and broader natural scheduling remain open",
+    "Do not count directed tasks as independent histories"
+  ]
+}
