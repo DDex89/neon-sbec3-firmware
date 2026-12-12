@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Group 03 Freeze Frame 14C-14F batch, offline only; read-only discovery."""
-import hashlib, io, json, os, shutil, subprocess, sys, tempfile, zipfile, traceback
+import hashlib, io, json, os, shutil, subprocess, sys, tempfile, zipfile, traceback, time, threading
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -136,12 +136,31 @@ def stock_ok(p):
 def main():
     win=Path('/mnt/c/Users/HellF'); home=Path.home(); desktop=win/'Desktop'
     require(desktop.is_dir(),'Windows Desktop not found')
-    roots=[win/'Downloads',Path.cwd(),win/'Desktop/Repo',home/'.codex',win/'.codex',home/'work',win/'Work',desktop]
-    roots=list(dict.fromkeys(p.resolve() for p in roots if p.is_dir() and p.resolve() not in (Path('/'),Path('/mnt'),Path('/mnt/c'))))
+    # Restrict discovery to explicit project locations, not arbitrary working/home trees.
+    roots=[(win/'Downloads',3),(win/'Desktop/Repo',5),(desktop,2),
+           (home/'neon-sbec3-firmware',4),(home/'work',4),(win/'Work',4)]
+    cwd=Path.cwd().resolve()
+    if cwd not in (Path('/'),Path('/mnt'),Path('/mnt/c'),home.resolve(),win.resolve(),Path('/tmp')) and (cwd/'.git').exists():
+        roots.insert(1,(cwd,4))
+    roots=list(dict.fromkeys((p.resolve(),depth) for p,depth in roots if p.is_dir()))
     with tempfile.TemporaryDirectory(prefix='b01_ff_batch_') as td:
         tmp=Path(td); seen=set(); archives=set(); results={}; stock=[]; journal=[]; outcomes=[]
         def note(*a):
             line=' '.join(map(str,a)); journal.append(line); log(line)
+        stats={'files':0,'zip_headers':0,'nested_bytes':0,'members':0}
+        start=time.monotonic(); last=start
+        deadline=start+120
+        def progress(force=False):
+            nonlocal last
+            now=time.monotonic()
+            if force or now-last>=5:
+                note('[SEARCH PROGRESS]', 'seconds='+str(int(now-start)),dict(stats),
+                     'roms='+str(sum((tmp/(p+'.bin')).is_file() for p in ROMS))+'/4',
+                     'existing_pass='+str(len(results))+'/4')
+                last=now
+        def budget():
+            progress()
+            return time.monotonic()<deadline and stats['files']<30000 and stats['zip_headers']<350 and stats['members']<100000
         def member(b,name,source):
             if name.lower().endswith('.py'):
                 h=blob(b)
@@ -153,45 +172,87 @@ def main():
                 for pn,w in ROMS.items():
                     if h==w and not (tmp/(pn+'.bin')).exists():
                         (tmp/(pn+'.bin')).write_bytes(b); note('[LOCAL ROM]',pn,source)
-        def scan_zip(b,source,depth=0):
-            h=sha(b)
-            if h in archives: return
-            archives.add(h)
+        def priority(n):
+            n=n.lower()
+            return (0 if 'freeze_frame' in n or 'freeze-frame' in n else
+                    1 if any(k in n for k in ('b01','sbec','rom','048870','052930','private','stock','firmware')) else 2)
+        def scan_zip(source, label, depth=0):
+            if not budget(): return
+            if label in archives: return
+            archives.add(label); stats['zip_headers']+=1
             try:
-                with zipfile.ZipFile(io.BytesIO(b)) as z:
+                with zipfile.ZipFile(source) as z:
+                    entries=z.infolist()
+                    if len(entries)>20000:
+                        note('[ZIP SKIP] too many members',label); return
                     if 'result.json' in z.namelist() and z.getinfo('result.json').file_size<=64*1024*1024:
                         try:
-                            verified=verify_result(z)
-                            if verified and verified[1]=='PASS':
-                                task,status=verified
-                                if task not in results:
+                            d=json.loads(z.read('result.json'))
+                            task=d.get('id','').removeprefix('B01-DTC-FREEZE-FRAME-')
+                            if task in TASKS and task not in results and d.get('status')=='PASS':
+                                verified=verify_result(z)
+                                if verified and verified[1]=='PASS':
+                                    if isinstance(source,Path): data=source.read_bytes()
+                                    else: data=source.getvalue()
+                                    h=sha(data)
                                     target=tmp/('B01_DTC_FREEZE_FRAME_'+task+'_RECOVERED_'+h[:16]+'.zip')
-                                    target.write_bytes(b); results[task]=(target,source); note('[EXISTING PASS]',task,source)
-                        except Exception as exc: note('[REJECTED RESULT]',source,repr(exc))
-                    for i in z.infolist():
-                        if i.is_dir() or i.file_size>MAX: continue
+                                    target.write_bytes(data); results[task]=(target,label); note('[EXISTING PASS]',task,label)
+                        except Exception as exc: note('[REJECTED RESULT]',label,repr(exc))
+                    for i in sorted(entries,key=lambda i:priority(i.filename)):
+                        if not budget(): break
+                        stats['members']+=1
+                        if i.is_dir(): continue
                         n=i.filename.lower()
-                        if n.endswith('.zip') and depth<3: scan_zip(z.read(i),source+'!'+i.filename,depth+1)
-                        elif i.file_size==131072 or (n.endswith('.py') and i.file_size<=2_000_000): member(z.read(i),i.filename,source+'!'+i.filename)
-            except (OSError,ValueError,RuntimeError,NotImplementedError,zipfile.BadZipFile) as exc: note('[ZIP SKIP]',source,repr(exc))
-        for root in roots:
-            note('[SEARCH]',root)
-            for directory,dirs,files in os.walk(root,followlinks=False):
-                p=Path(directory)
-                if '.git' in dirs or '.git' in files:
-                    if stock_ok(p): stock.append(p)
-                dirs[:]=[d for d in dirs if d not in ('.git','node_modules','__pycache__','.venv','venv')]
-                for n in files:
-                    f=p/n
-                    try:
-                        if f.is_symlink(): continue
-                        f=f.resolve()
-                        if f in seen: continue
-                        seen.add(f); size=f.stat().st_size
-                        if f.suffix.lower()=='.zip' and size<=MAX: scan_zip(f.read_bytes(),str(f))
-                        elif size==131072 or (f.suffix.lower()=='.py' and size<=2_000_000 and ('b01' in n.lower() or n in ('runner.py','aging_runner.py','base_runner.py'))): member(f.read_bytes(),n,str(f))
-                    except OSError: continue
-            if len(results)==len(TASKS): break
+                        if i.file_size==131072 or (n.endswith('.py') and i.file_size<=2_000_000 and (priority(n)<2 or Path(n).name in ('runner.py','base_runner.py','aging_runner.py'))):
+                            member(z.read(i),i.filename,label+'!'+i.filename)
+                        elif n.endswith('.zip') and depth<3 and i.file_size<=64*1024*1024 and stats['nested_bytes']+i.file_size<=256*1024*1024:
+                            stats['nested_bytes']+=i.file_size
+                            scan_zip(io.BytesIO(z.read(i)),label+'!'+i.filename,depth+1)
+            except (OSError,ValueError,RuntimeError,NotImplementedError,zipfile.BadZipFile) as exc: note('[ZIP SKIP]',label,repr(exc))
+        # Enumerate shallow directories first. Read ZIP central directories only,
+        # never read entire unrelated ZIPs from a Windows mount.
+        zip_queue=[]; walked=set()
+        skip={'.git','node_modules','__pycache__','.venv','venv','appdata','.cache','.codex','packages','build','obj','bin'}
+        for root,max_depth in roots:
+            if not budget(): break
+            note('[SEARCH]',root,'depth='+str(max_depth))
+            queue=[(root,0)]
+            while queue and budget():
+                p,depth=queue.pop(0)
+                if p in walked: continue
+                walked.add(p)
+                if (p/'.git').exists() and stock_ok(p): stock.append(p)
+                try:
+                    with os.scandir(p) as listing:
+                        for ent in listing:
+                            if not budget(): break
+                            try:
+                                if ent.is_symlink(): continue
+                                f=Path(ent.path)
+                                if ent.is_dir(follow_symlinks=False):
+                                    if depth<max_depth and ent.name.lower() not in skip:
+                                        queue.append((f,depth+1))
+                                    continue
+                                if not ent.is_file(follow_symlinks=False) or f in seen: continue
+                                seen.add(f); stats['files']+=1
+                                n=ent.name.lower()
+                                if not n.endswith(('.zip','.py','.bin','.rom','.img','.hex','.dat','.s19')) and priority(n)==2: continue
+                                size=ent.stat(follow_symlinks=False).st_size
+                                if size==131072 or (n.endswith('.py') and size<=2_000_000 and priority(n)<2):
+                                    member(f.read_bytes(),ent.name,str(f))
+                                if n.endswith('.zip') and size<=MAX:
+                                    zip_queue.append((priority(n),f))
+                            except OSError: continue
+                except OSError: continue
+        # Separate enumeration and archive time budgets so directory walking cannot
+        # consume the entire ZIP phase. Most relevant archives always run first.
+        deadline=time.monotonic()+120
+        stats['files']=min(stats['files'],29999)
+        for _,p in sorted(zip_queue,key=lambda v:(v[0],str(v[1]))):
+            if not budget() or len(results)==len(TASKS): break
+            scan_zip(p,str(p))
+        progress(True)
+        note('[SEARCH END]', 'bounded discovery complete', 'queued_zip='+str(len(zip_queue)))
         selected={} # task -> original result ZIP; never package ROM bytes or checkout
         errors={}
         pending=[t for t in TASKS if t not in results]
@@ -222,7 +283,7 @@ def main():
                     cmds.append(['git','clone','--no-checkout',f'https://github.com/{REPO}.git',str(checkout)])
                     for cmd in cmds:
                         try:
-                            subprocess.run(cmd,check=True)
+                            subprocess.run(cmd,check=True,timeout=180,env=dict(os.environ,GIT_TERMINAL_PROMPT='0'))
                             if stock_ok(checkout): break
                         except (OSError,subprocess.SubprocessError): pass
                         if checkout.exists(): shutil.rmtree(checkout)
@@ -241,16 +302,27 @@ def main():
             console=work/'console.log'
             cmd=[sys.executable,'-u',str(tmp/runner_for(t)),'--base',str(tmp/BASE),'--stock',str(checkout),'--output',str(output),'--rom-dir',str(tmp)]
             if t=='14C': cmd+=['--aging',str(tmp/AGING)]
-            for root in roots: cmd+=['--rom-dir',str(root)]
+            # Only the recovered staging directory is explicitly passed to each runner.
+            # Historical base discovery can still fall back to its own fixed roots if a ROM is missing.
+            absent=[pn for pn in ROMS if not (tmp/(pn+'.bin')).is_file()]
+            if absent: note('[MISSING STAGED ROM]',t,','.join(absent),'legacy runner fallback may search fixed project roots')
             note('[BEGIN]',t)
             try:
                 with console.open('w',encoding='utf-8') as f:
-                    with subprocess.Popen(cmd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,encoding='utf-8',errors='replace',env=dict(os.environ,PYTHONDONTWRITEBYTECODE='1')) as proc:
-                        for line in proc.stdout:
-                            f.write(line)
-                            if line.startswith(('BEGIN','CASE','SUMMARY','RESULT ZIP:','14B exact','[ERROR]')):
-                                log(t,line.rstrip())
-                        row['returncode']=proc.wait()
+                    with subprocess.Popen(cmd,cwd=tmp,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,encoding='utf-8',errors='replace',env=dict(os.environ,PYTHONDONTWRITEBYTECODE='1')) as proc:
+                        done=threading.Event()
+                        began=time.monotonic()
+                        def heartbeat():
+                            while not done.wait(15):
+                                log('[RUNNING]',t,'elapsed_seconds='+str(int(time.monotonic()-began)))
+                        thread=threading.Thread(target=heartbeat,daemon=True); thread.start()
+                        try:
+                            for line in proc.stdout:
+                                f.write(line); f.flush()
+                                if not line.startswith('{'): log(t,line.rstrip())
+                            row['returncode']=proc.wait()
+                        finally:
+                            done.set(); thread.join()
                 files=list(output.glob('B01_DTC_FREEZE_FRAME_'+t+'_NATIVE_*.zip'))
                 require(len(files)==1,'expected exactly one result archive')
                 p=files[0]; selected[t]=p; row['archive_sha256']=sha(p.read_bytes())
