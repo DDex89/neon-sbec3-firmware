@@ -157,11 +157,14 @@ def run(n,r):
             print(row);out.update((row+'\n').encode());counts.update(cases=1,steps=c.steps,joins=4+int(take),checkpoints=6,lookups=nc+aux_count+3+int(take)*(1+g),call_gate=int(take),skip=int(not take),temp_steps=s1,aux_steps=s2,e3_steps=s3,tps_steps=s4,event_steps=s5,deadtime_steps=s6)
             # Continue original execution from the confirmed CalcDeadTime return.
             counts.update(observe(n,r,c,f'{seed:02X}-{marker:04X}-{mode:02X}-{v}'))
+    prior={'AI':(112806,'7a967832914f630a9c01158bb2a950df9e89cc17a5777a6cf3ddede60e461942'),'AJ':(112278,'9b57af632720ce41caed1b84c6945fa760b5b7766fdf8da756f9791cec5f2228'),'F':(113574,'a5fa83228f5fd9b0707c2d475dabd60c200c9941172c40556746f66b6e97d45a'),'G':(135750,'d626e0a5ac1ee71c51ea03c68b6985c5569ac56799a41b14ae9decd552a70e00')}
+    assert (counts['steps'],out.hexdigest())==prior[n],('prefix regression',n,counts['steps'],out.hexdigest())
     print('ROM TOTAL',n,json.dumps(counts,sort_keys=True),out.hexdigest());return counts
 
 def main():
     print('Python',sys.version.split()[0]);print('MODE offline temperature through original CrankFuel return; no EEPROM or hardware')
-    for n,h in PINS.items():
+    extra_pins={"b04_late_join.py":"db5570cce0b07e1877dab8c170fbd84ff3824473","b04_crankfuel_join_observer.py":"b03947f4326ac186af9f1f0e6d9906ebd8c5c021","b04_crankfuel_preflight.py":"5c8333e2aaaffacb3b5c3cadf9b4bd3b96c1c4ac","b04_crankfuel_producer_oracle.py":"84ae014a6d21c3eff26b4b6f9bcfd6ab8669d097","b04_crankfuel_lookup2d_native.py":"abe65ec5f73e0264aa75f3b1a4226c386c96ad84","b04_lookup3d_native.py":"c53d8d35a1e539cc943c57fa3e8a1da18a39b116","b04_crankfuel_tail_native.py":"44b31fecb283e77c95703c8385dd6b51c371d37f"}
+    for n,h in {**PINS,**extra_pins}.items():
         b=Path(__file__).with_name(n).read_bytes();assert sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()==h;print('PIN',n,h)
     images={}
     for p in sorted(Path(sys.argv[1]).iterdir()):
