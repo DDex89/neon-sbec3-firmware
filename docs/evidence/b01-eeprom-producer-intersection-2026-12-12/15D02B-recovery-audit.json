@@ -1,0 +1,2097 @@
+{
+  "archive": "B01_EEPROM_15D02B_20261213_003115_308003.zip",
+  "sha256": "ae2eacc1f66ef8659d3aa847dab2c94671dc31c192828fbee5eee8ab7c474cba",
+  "bytes": 49574,
+  "crc_members": 12,
+  "inner_manifest_checks": 5,
+  "outer_manifest_checks": 11,
+  "ast_checks": 4,
+  "unique_runners": 2,
+  "member_sha256": {
+    "result.json": "76353a396a7d5b50f63e1345ec22d0c5d8111ae81db57e77afe5b855072d1caf",
+    "source_manifest.json": "62f4ba0ce7193854665ba3f2ef5a0451160d899914aad0f1c5c1ebdff52eefc1",
+    "full.log": "40f81cb3d73b57368cfbcc2629d4309cc5857661fbf75835a9437ee2053ae37a",
+    "runner.py": "ffce7af15130f163a0c75bc179fe0a51ee48ae7ccef164cd1f1c671e256414a0",
+    "base_runner.py": "0a2c9e386bc3667c038ef97fba7d80be4c74a64aeda861ca9770647ac0902cbb",
+    "manifest.json": "eaa087ce831a261a4c6bd9f446567eae8c69ee2b1d91b87ce07cf93a6cb007b6",
+    "launcher.log": "e81350c6fb6644b7e7cf4adde44516d61885004b8bb33a31ac8c071bfbd82201",
+    "launcher_summary.json": "26f9bac53d2ce60a9d2a52a4099ad1ee02b6d0681761e97de2b9a44ae34e27d1",
+    "native_execution.log": "21d1d70083c5616cd4cd85203328b402e564806924dab10c8b021bccd299587e",
+    "run_b01_eeprom_15d02b.py": "ffce7af15130f163a0c75bc179fe0a51ee48ae7ccef164cd1f1c671e256414a0",
+    "run_b01_eeprom_15d01.py": "0a2c9e386bc3667c038ef97fba7d80be4c74a64aeda861ca9770647ac0902cbb",
+    "SHA256SUMS.txt": "d1fae850d81362cf03e465fd45a5b9c5e289a62fbdd0d0989c91268971505d2d"
+  },
+  "runner_blobs": {
+    "runner.py": "7f1f3a10cfefe72c9522b51e32aebba9ccf3d64d",
+    "base_runner.py": "0399924636788fdbb84354defa0fe71b5317e1c9"
+  },
+  "source_manifest_sha256": "62f4ba0ce7193854665ba3f2ef5a0451160d899914aad0f1c5c1ebdff52eefc1",
+  "prior_manifest_identical": true,
+  "prior_reported_rom_hashes_identical": true,
+  "json_log_native_log_rows": 12,
+  "counts": {
+    "PASS": 12,
+    "FAIL": 0,
+    "BLOCKED": 0
+  },
+  "checks": {
+    "snapshot_device_digest": 96,
+    "snapshot_device_word": 96,
+    "snapshot_mirror": 96,
+    "snapshot_program_count": 96,
+    "snapshot_queue_flags": 96,
+    "read_init_digest": 24,
+    "read_init_device": 24,
+    "read_init_mirror_zero": 24,
+    "read_init_program_count": 24,
+    "read_init_marker": 24,
+    "read_init_queue": 24,
+    "count_entry": 12,
+    "count_qualified": 12,
+    "count_hold": 12,
+    "count_adc": 12,
+    "count_keywait": 12,
+    "count_rekey": 12,
+    "status": 12,
+    "initial_device_digest": 12,
+    "program_ledger": 12,
+    "checksum_relation": 12,
+    "boot_markers": 12,
+    "last_state": 12,
+    "snapshot_order": 12,
+    "event_order": 12,
+    "event_counts": 12,
+    "release_order": 12,
+    "program_event": 12,
+    "transfer_ledger": 12,
+    "prior_dtc_names": 12,
+    "prior_device_final": 12,
+    "prior_prefix_identity": 12
+  },
+  "total_checks": 876,
+  "failures": [],
+  "recognized_transfers": 1922,
+  "neutral_completions": 196,
+  "cases": [
+    {
+      "rom": "04887050",
+      "stage": "requested",
+      "hold_polls": 244596,
+      "adc_polls": 1,
+      "key_wait": 4,
+      "rekey": 64,
+      "checksums": [
+        3779,
+        3775
+      ],
+      "transfers": 130,
+      "neutral_completions": 16,
+      "shutdown_to_reset_clocks": 93568578,
+      "warm_foreground_clocks": 160634,
+      "reports": [
+        "P0412",
+        "P1495"
+      ],
+      "snapshots": {
+        "cold_main": {
+          "pc": 53422,
+          "clock": 359982,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 254,
+          "address": 0,
+          "program_count": 0,
+          "marker": 19126,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "directed_request": {
+          "pc": 53422,
+          "clock": 359982,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 192,
+          "cursor": 254,
+          "address": 480,
+          "program_count": 0,
+          "marker": 19126,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "keyoff_request": {
+          "pc": 53422,
+          "clock": 359982,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 192,
+          "cursor": 254,
+          "address": 480,
+          "program_count": 0,
+          "marker": 19126,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "shutdown_admitted": {
+          "pc": 54104,
+          "clock": 1765412,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 4,
+          "address": 65535,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "reset_entry": {
+          "pc": 51040,
+          "clock": 95333990,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 4,
+          "address": 65535,
+          "program_count": 1,
+          "marker": 3775,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "warm_main": {
+          "pc": 53422,
+          "clock": 95685088,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 254,
+          "address": 0,
+          "program_count": 1,
+          "marker": 19125,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "warm_tail": {
+          "pc": 54034,
+          "clock": 95734706,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 0,
+          "address": 0,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "second_main": {
+          "pc": 53422,
+          "clock": 95845722,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 0,
+          "address": 0,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        }
+      },
+      "events": [
+        {
+          "event": "read_init",
+          "clock": 339034,
+          "state": {
+            "pc": 82154,
+            "clock": 339034,
+            "device": 14956,
+            "mirror": 0,
+            "flags": 0,
+            "cursor": 0,
+            "address": 0,
+            "program_count": 0,
+            "marker": 19126,
+            "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+          }
+        },
+        {
+          "event": "keyoff_request",
+          "stage": "requested",
+          "clock": 359982
+        },
+        {
+          "event": "program",
+          "address": 480,
+          "data": "7bd4",
+          "clock": 409438
+        },
+        {
+          "event": "modeled_key_release",
+          "clock": 95322702
+        },
+        {
+          "event": "read_init",
+          "clock": 95664380,
+          "state": {
+            "pc": 82154,
+            "clock": 95664380,
+            "device": 31700,
+            "mirror": 0,
+            "flags": 0,
+            "cursor": 0,
+            "address": 0,
+            "program_count": 1,
+            "marker": 19125,
+            "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+          }
+        }
+      ]
+    },
+    {
+      "rom": "04887050",
+      "stage": "program_complete",
+      "hold_polls": 244596,
+      "adc_polls": 1,
+      "key_wait": 4,
+      "rekey": 64,
+      "checksums": [
+        3779,
+        3775
+      ],
+      "transfers": 130,
+      "neutral_completions": 16,
+      "shutdown_to_reset_clocks": 93568578,
+      "warm_foreground_clocks": 160634,
+      "reports": [
+        "P0412",
+        "P1495"
+      ],
+      "snapshots": {
+        "cold_main": {
+          "pc": 53422,
+          "clock": 359982,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 254,
+          "address": 0,
+          "program_count": 0,
+          "marker": 19126,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "directed_request": {
+          "pc": 53422,
+          "clock": 359982,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 192,
+          "cursor": 254,
+          "address": 480,
+          "program_count": 0,
+          "marker": 19126,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "keyoff_request": {
+          "pc": 81528,
+          "clock": 410906,
+          "device": 31700,
+          "mirror": 14956,
+          "flags": 192,
+          "cursor": 254,
+          "address": 480,
+          "program_count": 1,
+          "marker": 19126,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "shutdown_admitted": {
+          "pc": 54104,
+          "clock": 1765408,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 4,
+          "address": 65535,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "reset_entry": {
+          "pc": 51040,
+          "clock": 95333986,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 4,
+          "address": 65535,
+          "program_count": 1,
+          "marker": 3775,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "warm_main": {
+          "pc": 53422,
+          "clock": 95685084,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 254,
+          "address": 0,
+          "program_count": 1,
+          "marker": 19125,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "warm_tail": {
+          "pc": 54034,
+          "clock": 95734702,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 0,
+          "address": 0,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "second_main": {
+          "pc": 53422,
+          "clock": 95845718,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 0,
+          "address": 0,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        }
+      },
+      "events": [
+        {
+          "event": "read_init",
+          "clock": 339034,
+          "state": {
+            "pc": 82154,
+            "clock": 339034,
+            "device": 14956,
+            "mirror": 0,
+            "flags": 0,
+            "cursor": 0,
+            "address": 0,
+            "program_count": 0,
+            "marker": 19126,
+            "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+          }
+        },
+        {
+          "event": "program",
+          "address": 480,
+          "data": "7bd4",
+          "clock": 410906
+        },
+        {
+          "event": "keyoff_request",
+          "stage": "program_complete",
+          "clock": 410906
+        },
+        {
+          "event": "modeled_key_release",
+          "clock": 95322698
+        },
+        {
+          "event": "read_init",
+          "clock": 95664376,
+          "state": {
+            "pc": 82154,
+            "clock": 95664376,
+            "device": 31700,
+            "mirror": 0,
+            "flags": 0,
+            "cursor": 0,
+            "address": 0,
+            "program_count": 1,
+            "marker": 19125,
+            "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+          }
+        }
+      ]
+    },
+    {
+      "rom": "04887050",
+      "stage": "verified",
+      "hold_polls": 244596,
+      "adc_polls": 1,
+      "key_wait": 4,
+      "rekey": 64,
+      "checksums": [
+        3781,
+        3777
+      ],
+      "transfers": 132,
+      "neutral_completions": 17,
+      "shutdown_to_reset_clocks": 93568578,
+      "warm_foreground_clocks": 160634,
+      "reports": [
+        "P0412",
+        "P0443",
+        "P0743",
+        "P1487",
+        "P1495"
+      ],
+      "snapshots": {
+        "cold_main": {
+          "pc": 53422,
+          "clock": 359982,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 254,
+          "address": 0,
+          "program_count": 0,
+          "marker": 19126,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "directed_request": {
+          "pc": 53422,
+          "clock": 359982,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 192,
+          "cursor": 254,
+          "address": 480,
+          "program_count": 0,
+          "marker": 19126,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "keyoff_request": {
+          "pc": 82000,
+          "clock": 563204,
+          "device": 31700,
+          "mirror": 14956,
+          "flags": 2,
+          "cursor": 94,
+          "address": 65535,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "shutdown_admitted": {
+          "pc": 54104,
+          "clock": 1967052,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 6,
+          "address": 65535,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "reset_entry": {
+          "pc": 51040,
+          "clock": 95535630,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 6,
+          "address": 65535,
+          "program_count": 1,
+          "marker": 3777,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "warm_main": {
+          "pc": 53422,
+          "clock": 95886728,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 254,
+          "address": 0,
+          "program_count": 1,
+          "marker": 19125,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "warm_tail": {
+          "pc": 54034,
+          "clock": 95936346,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 0,
+          "address": 0,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "second_main": {
+          "pc": 53422,
+          "clock": 96047362,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 0,
+          "address": 0,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        }
+      },
+      "events": [
+        {
+          "event": "read_init",
+          "clock": 339034,
+          "state": {
+            "pc": 82154,
+            "clock": 339034,
+            "device": 14956,
+            "mirror": 0,
+            "flags": 0,
+            "cursor": 0,
+            "address": 0,
+            "program_count": 0,
+            "marker": 19126,
+            "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+          }
+        },
+        {
+          "event": "program",
+          "address": 480,
+          "data": "7bd4",
+          "clock": 410906
+        },
+        {
+          "event": "keyoff_request",
+          "stage": "verified",
+          "clock": 563204
+        },
+        {
+          "event": "modeled_key_release",
+          "clock": 95524342
+        },
+        {
+          "event": "read_init",
+          "clock": 95866020,
+          "state": {
+            "pc": 82154,
+            "clock": 95866020,
+            "device": 31700,
+            "mirror": 0,
+            "flags": 0,
+            "cursor": 0,
+            "address": 0,
+            "program_count": 1,
+            "marker": 19125,
+            "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+          }
+        }
+      ]
+    },
+    {
+      "rom": "04887051",
+      "stage": "requested",
+      "hold_polls": 244596,
+      "adc_polls": 1,
+      "key_wait": 4,
+      "rekey": 64,
+      "checksums": [
+        3758,
+        3754
+      ],
+      "transfers": 130,
+      "neutral_completions": 16,
+      "shutdown_to_reset_clocks": 93568578,
+      "warm_foreground_clocks": 160634,
+      "reports": [
+        "P0412",
+        "P1495"
+      ],
+      "snapshots": {
+        "cold_main": {
+          "pc": 53422,
+          "clock": 359992,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 254,
+          "address": 0,
+          "program_count": 0,
+          "marker": 19126,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "directed_request": {
+          "pc": 53422,
+          "clock": 359992,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 192,
+          "cursor": 254,
+          "address": 480,
+          "program_count": 0,
+          "marker": 19126,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "keyoff_request": {
+          "pc": 53422,
+          "clock": 359992,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 192,
+          "cursor": 254,
+          "address": 480,
+          "program_count": 0,
+          "marker": 19126,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "shutdown_admitted": {
+          "pc": 54104,
+          "clock": 1765592,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 4,
+          "address": 65535,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "reset_entry": {
+          "pc": 51040,
+          "clock": 95334170,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 4,
+          "address": 65535,
+          "program_count": 1,
+          "marker": 3754,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "warm_main": {
+          "pc": 53422,
+          "clock": 95685278,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 254,
+          "address": 0,
+          "program_count": 1,
+          "marker": 19125,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "warm_tail": {
+          "pc": 54034,
+          "clock": 95735216,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 0,
+          "address": 0,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "second_main": {
+          "pc": 53422,
+          "clock": 95845912,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 0,
+          "address": 0,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        }
+      },
+      "events": [
+        {
+          "event": "read_init",
+          "clock": 338922,
+          "state": {
+            "pc": 82154,
+            "clock": 338922,
+            "device": 14956,
+            "mirror": 0,
+            "flags": 0,
+            "cursor": 0,
+            "address": 0,
+            "program_count": 0,
+            "marker": 19126,
+            "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+          }
+        },
+        {
+          "event": "keyoff_request",
+          "stage": "requested",
+          "clock": 359992
+        },
+        {
+          "event": "program",
+          "address": 480,
+          "data": "7bd4",
+          "clock": 409716
+        },
+        {
+          "event": "modeled_key_release",
+          "clock": 95322882
+        },
+        {
+          "event": "read_init",
+          "clock": 95664448,
+          "state": {
+            "pc": 82154,
+            "clock": 95664448,
+            "device": 31700,
+            "mirror": 0,
+            "flags": 0,
+            "cursor": 0,
+            "address": 0,
+            "program_count": 1,
+            "marker": 19125,
+            "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+          }
+        }
+      ]
+    },
+    {
+      "rom": "04887051",
+      "stage": "program_complete",
+      "hold_polls": 244596,
+      "adc_polls": 1,
+      "key_wait": 4,
+      "rekey": 64,
+      "checksums": [
+        3758,
+        3754
+      ],
+      "transfers": 130,
+      "neutral_completions": 16,
+      "shutdown_to_reset_clocks": 93568578,
+      "warm_foreground_clocks": 160634,
+      "reports": [
+        "P0412",
+        "P1495"
+      ],
+      "snapshots": {
+        "cold_main": {
+          "pc": 53422,
+          "clock": 359992,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 254,
+          "address": 0,
+          "program_count": 0,
+          "marker": 19126,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "directed_request": {
+          "pc": 53422,
+          "clock": 359992,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 192,
+          "cursor": 254,
+          "address": 480,
+          "program_count": 0,
+          "marker": 19126,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "keyoff_request": {
+          "pc": 81528,
+          "clock": 411424,
+          "device": 31700,
+          "mirror": 14956,
+          "flags": 192,
+          "cursor": 254,
+          "address": 480,
+          "program_count": 1,
+          "marker": 19126,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "shutdown_admitted": {
+          "pc": 54104,
+          "clock": 1765588,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 4,
+          "address": 65535,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "reset_entry": {
+          "pc": 51040,
+          "clock": 95334166,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 4,
+          "address": 65535,
+          "program_count": 1,
+          "marker": 3754,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "warm_main": {
+          "pc": 53422,
+          "clock": 95685274,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 254,
+          "address": 0,
+          "program_count": 1,
+          "marker": 19125,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "warm_tail": {
+          "pc": 54034,
+          "clock": 95735212,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 0,
+          "address": 0,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "second_main": {
+          "pc": 53422,
+          "clock": 95845908,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 0,
+          "address": 0,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        }
+      },
+      "events": [
+        {
+          "event": "read_init",
+          "clock": 338922,
+          "state": {
+            "pc": 82154,
+            "clock": 338922,
+            "device": 14956,
+            "mirror": 0,
+            "flags": 0,
+            "cursor": 0,
+            "address": 0,
+            "program_count": 0,
+            "marker": 19126,
+            "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+          }
+        },
+        {
+          "event": "program",
+          "address": 480,
+          "data": "7bd4",
+          "clock": 411424
+        },
+        {
+          "event": "keyoff_request",
+          "stage": "program_complete",
+          "clock": 411424
+        },
+        {
+          "event": "modeled_key_release",
+          "clock": 95322878
+        },
+        {
+          "event": "read_init",
+          "clock": 95664444,
+          "state": {
+            "pc": 82154,
+            "clock": 95664444,
+            "device": 31700,
+            "mirror": 0,
+            "flags": 0,
+            "cursor": 0,
+            "address": 0,
+            "program_count": 1,
+            "marker": 19125,
+            "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+          }
+        }
+      ]
+    },
+    {
+      "rom": "04887051",
+      "stage": "verified",
+      "hold_polls": 244596,
+      "adc_polls": 1,
+      "key_wait": 4,
+      "rekey": 64,
+      "checksums": [
+        3760,
+        3756
+      ],
+      "transfers": 132,
+      "neutral_completions": 17,
+      "shutdown_to_reset_clocks": 93568578,
+      "warm_foreground_clocks": 160634,
+      "reports": [
+        "P0412",
+        "P0443",
+        "P0743",
+        "P1487",
+        "P1495"
+      ],
+      "snapshots": {
+        "cold_main": {
+          "pc": 53422,
+          "clock": 359992,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 254,
+          "address": 0,
+          "program_count": 0,
+          "marker": 19126,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "directed_request": {
+          "pc": 53422,
+          "clock": 359992,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 192,
+          "cursor": 254,
+          "address": 480,
+          "program_count": 0,
+          "marker": 19126,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "keyoff_request": {
+          "pc": 82000,
+          "clock": 563256,
+          "device": 31700,
+          "mirror": 14956,
+          "flags": 2,
+          "cursor": 94,
+          "address": 65535,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "shutdown_admitted": {
+          "pc": 54104,
+          "clock": 1967298,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 6,
+          "address": 65535,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "reset_entry": {
+          "pc": 51040,
+          "clock": 95535876,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 6,
+          "address": 65535,
+          "program_count": 1,
+          "marker": 3756,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "warm_main": {
+          "pc": 53422,
+          "clock": 95886984,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 254,
+          "address": 0,
+          "program_count": 1,
+          "marker": 19125,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "warm_tail": {
+          "pc": 54034,
+          "clock": 95936922,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 0,
+          "address": 0,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "second_main": {
+          "pc": 53422,
+          "clock": 96047618,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 0,
+          "address": 0,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        }
+      },
+      "events": [
+        {
+          "event": "read_init",
+          "clock": 338922,
+          "state": {
+            "pc": 82154,
+            "clock": 338922,
+            "device": 14956,
+            "mirror": 0,
+            "flags": 0,
+            "cursor": 0,
+            "address": 0,
+            "program_count": 0,
+            "marker": 19126,
+            "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+          }
+        },
+        {
+          "event": "program",
+          "address": 480,
+          "data": "7bd4",
+          "clock": 411424
+        },
+        {
+          "event": "keyoff_request",
+          "stage": "verified",
+          "clock": 563256
+        },
+        {
+          "event": "modeled_key_release",
+          "clock": 95524588
+        },
+        {
+          "event": "read_init",
+          "clock": 95866154,
+          "state": {
+            "pc": 82154,
+            "clock": 95866154,
+            "device": 31700,
+            "mirror": 0,
+            "flags": 0,
+            "cursor": 0,
+            "address": 0,
+            "program_count": 1,
+            "marker": 19125,
+            "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+          }
+        }
+      ]
+    },
+    {
+      "rom": "05293013AC",
+      "stage": "requested",
+      "hold_polls": 342529,
+      "adc_polls": 1,
+      "key_wait": 4,
+      "rekey": 64,
+      "checksums": [
+        3770,
+        3766
+      ],
+      "transfers": 189,
+      "neutral_completions": 16,
+      "shutdown_to_reset_clocks": 130394698,
+      "warm_foreground_clocks": 152720,
+      "reports": [
+        "P0412",
+        "P1495"
+      ],
+      "snapshots": {
+        "cold_main": {
+          "pc": 53742,
+          "clock": 370992,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 254,
+          "address": 0,
+          "program_count": 0,
+          "marker": 19126,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "directed_request": {
+          "pc": 53742,
+          "clock": 370992,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 192,
+          "cursor": 254,
+          "address": 480,
+          "program_count": 0,
+          "marker": 19126,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "keyoff_request": {
+          "pc": 53742,
+          "clock": 370992,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 192,
+          "cursor": 254,
+          "address": 480,
+          "program_count": 0,
+          "marker": 19126,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "shutdown_admitted": {
+          "pc": 54428,
+          "clock": 1767094,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 104,
+          "address": 65535,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "reset_entry": {
+          "pc": 51296,
+          "clock": 132161792,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 104,
+          "address": 65535,
+          "program_count": 1,
+          "marker": 3766,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "warm_main": {
+          "pc": 53742,
+          "clock": 132522438,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 254,
+          "address": 0,
+          "program_count": 1,
+          "marker": 19125,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "warm_tail": {
+          "pc": 54358,
+          "clock": 132572058,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 0,
+          "address": 0,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "second_main": {
+          "pc": 53742,
+          "clock": 132675158,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 0,
+          "address": 0,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        }
+      },
+      "events": [
+        {
+          "event": "read_init",
+          "clock": 342172,
+          "state": {
+            "pc": 95104,
+            "clock": 342172,
+            "device": 14956,
+            "mirror": 0,
+            "flags": 0,
+            "cursor": 0,
+            "address": 0,
+            "program_count": 0,
+            "marker": 19126,
+            "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+          }
+        },
+        {
+          "event": "keyoff_request",
+          "stage": "requested",
+          "clock": 370992
+        },
+        {
+          "event": "program",
+          "address": 480,
+          "data": "7bd4",
+          "clock": 420056
+        },
+        {
+          "event": "modeled_key_release",
+          "clock": 132148872
+        },
+        {
+          "event": "read_init",
+          "clock": 132493600,
+          "state": {
+            "pc": 95104,
+            "clock": 132493600,
+            "device": 31700,
+            "mirror": 0,
+            "flags": 0,
+            "cursor": 0,
+            "address": 0,
+            "program_count": 1,
+            "marker": 19125,
+            "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+          }
+        }
+      ]
+    },
+    {
+      "rom": "05293013AC",
+      "stage": "program_complete",
+      "hold_polls": 342529,
+      "adc_polls": 1,
+      "key_wait": 4,
+      "rekey": 64,
+      "checksums": [
+        3770,
+        3766
+      ],
+      "transfers": 189,
+      "neutral_completions": 16,
+      "shutdown_to_reset_clocks": 130394698,
+      "warm_foreground_clocks": 152720,
+      "reports": [
+        "P0412",
+        "P1495"
+      ],
+      "snapshots": {
+        "cold_main": {
+          "pc": 53742,
+          "clock": 370992,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 254,
+          "address": 0,
+          "program_count": 0,
+          "marker": 19126,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "directed_request": {
+          "pc": 53742,
+          "clock": 370992,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 192,
+          "cursor": 254,
+          "address": 480,
+          "program_count": 0,
+          "marker": 19126,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "keyoff_request": {
+          "pc": 94362,
+          "clock": 421466,
+          "device": 31700,
+          "mirror": 14956,
+          "flags": 192,
+          "cursor": 254,
+          "address": 480,
+          "program_count": 1,
+          "marker": 19126,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "shutdown_admitted": {
+          "pc": 54428,
+          "clock": 1767096,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 104,
+          "address": 65535,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "reset_entry": {
+          "pc": 51296,
+          "clock": 132161794,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 104,
+          "address": 65535,
+          "program_count": 1,
+          "marker": 3766,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "warm_main": {
+          "pc": 53742,
+          "clock": 132522440,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 254,
+          "address": 0,
+          "program_count": 1,
+          "marker": 19125,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "warm_tail": {
+          "pc": 54358,
+          "clock": 132572060,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 0,
+          "address": 0,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "second_main": {
+          "pc": 53742,
+          "clock": 132675160,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 0,
+          "address": 0,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        }
+      },
+      "events": [
+        {
+          "event": "read_init",
+          "clock": 342172,
+          "state": {
+            "pc": 95104,
+            "clock": 342172,
+            "device": 14956,
+            "mirror": 0,
+            "flags": 0,
+            "cursor": 0,
+            "address": 0,
+            "program_count": 0,
+            "marker": 19126,
+            "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+          }
+        },
+        {
+          "event": "program",
+          "address": 480,
+          "data": "7bd4",
+          "clock": 421466
+        },
+        {
+          "event": "keyoff_request",
+          "stage": "program_complete",
+          "clock": 421466
+        },
+        {
+          "event": "modeled_key_release",
+          "clock": 132148874
+        },
+        {
+          "event": "read_init",
+          "clock": 132493602,
+          "state": {
+            "pc": 95104,
+            "clock": 132493602,
+            "device": 31700,
+            "mirror": 0,
+            "flags": 0,
+            "cursor": 0,
+            "address": 0,
+            "program_count": 1,
+            "marker": 19125,
+            "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+          }
+        }
+      ]
+    },
+    {
+      "rom": "05293013AC",
+      "stage": "verified",
+      "hold_polls": 342529,
+      "adc_polls": 1,
+      "key_wait": 4,
+      "rekey": 64,
+      "checksums": [
+        3772,
+        3768
+      ],
+      "transfers": 191,
+      "neutral_completions": 17,
+      "shutdown_to_reset_clocks": 130394698,
+      "warm_foreground_clocks": 152698,
+      "reports": [
+        "P0412",
+        "P0443",
+        "P0743",
+        "P1487",
+        "P1495"
+      ],
+      "snapshots": {
+        "cold_main": {
+          "pc": 53742,
+          "clock": 370992,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 254,
+          "address": 0,
+          "program_count": 0,
+          "marker": 19126,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "directed_request": {
+          "pc": 53742,
+          "clock": 370992,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 192,
+          "cursor": 254,
+          "address": 480,
+          "program_count": 0,
+          "marker": 19126,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "keyoff_request": {
+          "pc": 94950,
+          "clock": 565006,
+          "device": 31700,
+          "mirror": 14956,
+          "flags": 2,
+          "cursor": 90,
+          "address": 65535,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "shutdown_admitted": {
+          "pc": 54428,
+          "clock": 1968798,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 106,
+          "address": 65535,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "reset_entry": {
+          "pc": 51296,
+          "clock": 132363496,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 106,
+          "address": 65535,
+          "program_count": 1,
+          "marker": 3768,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "warm_main": {
+          "pc": 53742,
+          "clock": 132724142,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 254,
+          "address": 0,
+          "program_count": 1,
+          "marker": 19125,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "warm_tail": {
+          "pc": 54358,
+          "clock": 132773708,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 0,
+          "address": 0,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "second_main": {
+          "pc": 53742,
+          "clock": 132876840,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 0,
+          "address": 0,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        }
+      },
+      "events": [
+        {
+          "event": "read_init",
+          "clock": 342172,
+          "state": {
+            "pc": 95104,
+            "clock": 342172,
+            "device": 14956,
+            "mirror": 0,
+            "flags": 0,
+            "cursor": 0,
+            "address": 0,
+            "program_count": 0,
+            "marker": 19126,
+            "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+          }
+        },
+        {
+          "event": "program",
+          "address": 480,
+          "data": "7bd4",
+          "clock": 421466
+        },
+        {
+          "event": "keyoff_request",
+          "stage": "verified",
+          "clock": 565006
+        },
+        {
+          "event": "modeled_key_release",
+          "clock": 132350576
+        },
+        {
+          "event": "read_init",
+          "clock": 132695304,
+          "state": {
+            "pc": 95104,
+            "clock": 132695304,
+            "device": 31700,
+            "mirror": 0,
+            "flags": 0,
+            "cursor": 0,
+            "address": 0,
+            "program_count": 1,
+            "marker": 19125,
+            "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+          }
+        }
+      ]
+    },
+    {
+      "rom": "05293014AC",
+      "stage": "requested",
+      "hold_polls": 342529,
+      "adc_polls": 1,
+      "key_wait": 4,
+      "rekey": 64,
+      "checksums": [
+        3825,
+        3821
+      ],
+      "transfers": 189,
+      "neutral_completions": 16,
+      "shutdown_to_reset_clocks": 130394698,
+      "warm_foreground_clocks": 152720,
+      "reports": [
+        "P0412",
+        "P1495"
+      ],
+      "snapshots": {
+        "cold_main": {
+          "pc": 53742,
+          "clock": 371012,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 254,
+          "address": 0,
+          "program_count": 0,
+          "marker": 19126,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "directed_request": {
+          "pc": 53742,
+          "clock": 371012,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 192,
+          "cursor": 254,
+          "address": 480,
+          "program_count": 0,
+          "marker": 19126,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "keyoff_request": {
+          "pc": 53742,
+          "clock": 371012,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 192,
+          "cursor": 254,
+          "address": 480,
+          "program_count": 0,
+          "marker": 19126,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "shutdown_admitted": {
+          "pc": 54428,
+          "clock": 1766904,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 104,
+          "address": 65535,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "reset_entry": {
+          "pc": 51296,
+          "clock": 132161602,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 104,
+          "address": 65535,
+          "program_count": 1,
+          "marker": 3821,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "warm_main": {
+          "pc": 53742,
+          "clock": 132522238,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 254,
+          "address": 0,
+          "program_count": 1,
+          "marker": 19125,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "warm_tail": {
+          "pc": 54358,
+          "clock": 132571538,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 0,
+          "address": 0,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "second_main": {
+          "pc": 53742,
+          "clock": 132674958,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 0,
+          "address": 0,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        }
+      },
+      "events": [
+        {
+          "event": "read_init",
+          "clock": 342314,
+          "state": {
+            "pc": 95104,
+            "clock": 342314,
+            "device": 14956,
+            "mirror": 0,
+            "flags": 0,
+            "cursor": 0,
+            "address": 0,
+            "program_count": 0,
+            "marker": 19126,
+            "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+          }
+        },
+        {
+          "event": "keyoff_request",
+          "stage": "requested",
+          "clock": 371012
+        },
+        {
+          "event": "program",
+          "address": 480,
+          "data": "7bd4",
+          "clock": 419808
+        },
+        {
+          "event": "modeled_key_release",
+          "clock": 132148682
+        },
+        {
+          "event": "read_init",
+          "clock": 132493522,
+          "state": {
+            "pc": 95104,
+            "clock": 132493522,
+            "device": 31700,
+            "mirror": 0,
+            "flags": 0,
+            "cursor": 0,
+            "address": 0,
+            "program_count": 1,
+            "marker": 19125,
+            "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+          }
+        }
+      ]
+    },
+    {
+      "rom": "05293014AC",
+      "stage": "program_complete",
+      "hold_polls": 342529,
+      "adc_polls": 1,
+      "key_wait": 4,
+      "rekey": 64,
+      "checksums": [
+        3825,
+        3821
+      ],
+      "transfers": 189,
+      "neutral_completions": 16,
+      "shutdown_to_reset_clocks": 130394698,
+      "warm_foreground_clocks": 152720,
+      "reports": [
+        "P0412",
+        "P1495"
+      ],
+      "snapshots": {
+        "cold_main": {
+          "pc": 53742,
+          "clock": 371012,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 254,
+          "address": 0,
+          "program_count": 0,
+          "marker": 19126,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "directed_request": {
+          "pc": 53742,
+          "clock": 371012,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 192,
+          "cursor": 254,
+          "address": 480,
+          "program_count": 0,
+          "marker": 19126,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "keyoff_request": {
+          "pc": 94362,
+          "clock": 421218,
+          "device": 31700,
+          "mirror": 14956,
+          "flags": 192,
+          "cursor": 254,
+          "address": 480,
+          "program_count": 1,
+          "marker": 19126,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "shutdown_admitted": {
+          "pc": 54428,
+          "clock": 1766906,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 104,
+          "address": 65535,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "reset_entry": {
+          "pc": 51296,
+          "clock": 132161604,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 104,
+          "address": 65535,
+          "program_count": 1,
+          "marker": 3821,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "warm_main": {
+          "pc": 53742,
+          "clock": 132522240,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 254,
+          "address": 0,
+          "program_count": 1,
+          "marker": 19125,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "warm_tail": {
+          "pc": 54358,
+          "clock": 132571540,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 0,
+          "address": 0,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "second_main": {
+          "pc": 53742,
+          "clock": 132674960,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 0,
+          "address": 0,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        }
+      },
+      "events": [
+        {
+          "event": "read_init",
+          "clock": 342314,
+          "state": {
+            "pc": 95104,
+            "clock": 342314,
+            "device": 14956,
+            "mirror": 0,
+            "flags": 0,
+            "cursor": 0,
+            "address": 0,
+            "program_count": 0,
+            "marker": 19126,
+            "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+          }
+        },
+        {
+          "event": "program",
+          "address": 480,
+          "data": "7bd4",
+          "clock": 421218
+        },
+        {
+          "event": "keyoff_request",
+          "stage": "program_complete",
+          "clock": 421218
+        },
+        {
+          "event": "modeled_key_release",
+          "clock": 132148684
+        },
+        {
+          "event": "read_init",
+          "clock": 132493524,
+          "state": {
+            "pc": 95104,
+            "clock": 132493524,
+            "device": 31700,
+            "mirror": 0,
+            "flags": 0,
+            "cursor": 0,
+            "address": 0,
+            "program_count": 1,
+            "marker": 19125,
+            "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+          }
+        }
+      ]
+    },
+    {
+      "rom": "05293014AC",
+      "stage": "verified",
+      "hold_polls": 342529,
+      "adc_polls": 1,
+      "key_wait": 4,
+      "rekey": 64,
+      "checksums": [
+        3827,
+        3823
+      ],
+      "transfers": 191,
+      "neutral_completions": 17,
+      "shutdown_to_reset_clocks": 130394698,
+      "warm_foreground_clocks": 152722,
+      "reports": [
+        "P0412",
+        "P0443",
+        "P0743",
+        "P1487",
+        "P1495"
+      ],
+      "snapshots": {
+        "cold_main": {
+          "pc": 53742,
+          "clock": 371012,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 254,
+          "address": 0,
+          "program_count": 0,
+          "marker": 19126,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "directed_request": {
+          "pc": 53742,
+          "clock": 371012,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 192,
+          "cursor": 254,
+          "address": 480,
+          "program_count": 0,
+          "marker": 19126,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "keyoff_request": {
+          "pc": 94950,
+          "clock": 564952,
+          "device": 31700,
+          "mirror": 14956,
+          "flags": 2,
+          "cursor": 90,
+          "address": 65535,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "shutdown_admitted": {
+          "pc": 54428,
+          "clock": 1968564,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 106,
+          "address": 65535,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "reset_entry": {
+          "pc": 51296,
+          "clock": 132363262,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 106,
+          "address": 65535,
+          "program_count": 1,
+          "marker": 3823,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "warm_main": {
+          "pc": 53742,
+          "clock": 132723898,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 254,
+          "address": 0,
+          "program_count": 1,
+          "marker": 19125,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "warm_tail": {
+          "pc": 54358,
+          "clock": 132773168,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 0,
+          "address": 0,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        },
+        "second_main": {
+          "pc": 53742,
+          "clock": 132876620,
+          "device": 31700,
+          "mirror": 31700,
+          "flags": 0,
+          "cursor": 0,
+          "address": 0,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+        }
+      },
+      "events": [
+        {
+          "event": "read_init",
+          "clock": 342314,
+          "state": {
+            "pc": 95104,
+            "clock": 342314,
+            "device": 14956,
+            "mirror": 0,
+            "flags": 0,
+            "cursor": 0,
+            "address": 0,
+            "program_count": 0,
+            "marker": 19126,
+            "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+          }
+        },
+        {
+          "event": "program",
+          "address": 480,
+          "data": "7bd4",
+          "clock": 421218
+        },
+        {
+          "event": "keyoff_request",
+          "stage": "verified",
+          "clock": 564952
+        },
+        {
+          "event": "modeled_key_release",
+          "clock": 132350342
+        },
+        {
+          "event": "read_init",
+          "clock": 132695182,
+          "state": {
+            "pc": 95104,
+            "clock": 132695182,
+            "device": 31700,
+            "mirror": 0,
+            "flags": 0,
+            "cursor": 0,
+            "address": 0,
+            "program_count": 1,
+            "marker": 19125,
+            "device_sha256": "33d594d897b66e7b28eb9630e71551b58227fb038e25c8e034e950ebb3177178"
+          }
+        }
+      ]
+    }
+  ],
+  "new_independent_histories": 0,
+  "reviewer_new_native_executions": 0,
+  "physical_qualification": false,
+  "limitations": "Raw ROM and full RAM snapshots absent; checksum arithmetic runner asserted, only pair relation and reset record checked independently; nominal modeled key-off not physical interruption."
+}
