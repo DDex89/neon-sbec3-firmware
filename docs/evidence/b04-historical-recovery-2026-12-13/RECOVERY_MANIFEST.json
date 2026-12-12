@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-13",
+  "status": "3_OF_4_EXACT_RECOVERY",
+  "source_archive": "B04_FOUR_INITIAL_COMPOSITION_REPLAY_2026-12-10.zip",
+  "source_archive_sha256": "6d101f400229f193e71c505f9fba641df7c635844d4063d673f5230878cbc3d7",
+  "files": [
+    {
+      "name": "b04_four_setup_initial.py",
+      "sha256": "1f15a6ad9499b6b03664bc0c8bc24374e2b220004775b254564059d29b370b86",
+      "expected_blob": "e9dcdb0205699a574984d8c7496f206fe7e02463",
+      "remote_blob": "e9dcdb0205699a574984d8c7496f206fe7e02463",
+      "match": true
+    },
+    {
+      "name": "b04_four_setup_fg.py",
+      "sha256": "2b451c2477c18eaf33c67460badf229b7c3602d7871ada8ae60384295b2afb09",
+      "expected_blob": "83fd4227a37748a11e41fdcf90b13cb3f6b6d1eb",
+      "remote_blob": "83fd4227a37748a11e41fdcf90b13cb3f6b6d1eb",
+      "match": true
+    },
+    {
+      "name": "b04_four_temperature_initial.py",
+      "sha256": "4b07a78d482fbe5e73e098e213b63df3c732ec406275fc965f0e3c6fb9a0d0f9",
+      "expected_blob": "5642d77be0eef29efdd17abe350686408af33fb4",
+      "remote_blob": "5642d77be0eef29efdd17abe350686408af33fb4",
+      "match": true
+    }
+  ],
+  "missing": [
+    {
+      "name": "b04_four_startup_adc_initial.py",
+      "expected_sha256": "1d74093884da014be326093f01845c4fe663ae04a8b9d2f0cc92bcd551bd96c4",
+      "status": "OPEN_NO_EXACT_MATCH"
+    }
+  ],
+  "notes": "Historical test runners reconstructed from retained sources, verified against previously documented SHA-256, not new native executions. Original fixture errors intentionally preserved. No new coverage credit. No ROM or firmware changes."
+}
