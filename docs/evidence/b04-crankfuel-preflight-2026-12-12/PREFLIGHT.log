@@ -1,0 +1,17 @@
+BASE 31700d39607ce0b793f2848d94d8f4c2c651bd83
+PYTHON 3.14.4
+SEARCH_ROOT Downloads
+FOUND 05032017AA SHA256=0b6be604c5220be79236bfa92bbccf1e87c4726a52a09708e733f39fa3e980a4 SOURCE=ZIP
+FOUND 05269833AI SHA256=37101ef3beed81f736004091597991b0876fd4085f91479fbaec2b69561d66fd SOURCE=ZIP
+FOUND 05269834AJ SHA256=936d4a4fb642824c13a29b67d426ec562623260f4b1c072c557891f4d4e991d3 SOURCE=ZIP
+FOUND 05293190AC SHA256=f7d154bebd58973b2e57dfca394391320c7d60e7af79af1cd1ad83e829d505ea SOURCE=ZIP
+SEARCH_STATS {'files': 6375, 'archives': 245, 'candidates': 265, 'errors': 0}
+MISSING 
+PIN cpu16.py 9da4a5068bda97cd35f7b0f7556c166edeee2085
+PIN cpu16_isa.json 7cc7427ae08bd042e4ec007aab8f3458257d5742
+ROM_PREFLIGHT {"end_exclusive": "123D0", "entry": "1211C", "id": "05269833AI", "instructions": 223, "lookup2d": 11, "lookup3d": 2, "reachable": 223, "reset_call": "0DA90", "reset_return": "0DA94", "rom": "AI", "routine_sha256": "c5e07cf605479367f82d512d5df22d886481793f8dd49590d464b5f952303dca", "sha256": "37101ef3beed81f736004091597991b0876fd4085f91479fbaec2b69561d66fd"}
+ROM_PREFLIGHT {"end_exclusive": "123D0", "entry": "1211C", "id": "05269834AJ", "instructions": 223, "lookup2d": 11, "lookup3d": 2, "reachable": 223, "reset_call": "0DA90", "reset_return": "0DA94", "rom": "AJ", "routine_sha256": "c5e07cf605479367f82d512d5df22d886481793f8dd49590d464b5f952303dca", "sha256": "936d4a4fb642824c13a29b67d426ec562623260f4b1c072c557891f4d4e991d3"}
+ROM_PREFLIGHT {"end_exclusive": "12680", "entry": "123C0", "id": "05293190AC", "instructions": 225, "lookup2d": 11, "lookup3d": 2, "reachable": 225, "reset_call": "0DA96", "reset_return": "0DA9A", "rom": "F", "routine_sha256": "a5398632d91f201541fc60c43aecf77c1ac574409ced7bf24a682efa5cf1c30d", "sha256": "f7d154bebd58973b2e57dfca394391320c7d60e7af79af1cd1ad83e829d505ea"}
+ROM_PREFLIGHT {"end_exclusive": "1249A", "entry": "121E6", "id": "05032017AA", "instructions": 223, "lookup2d": 11, "lookup3d": 2, "reachable": 223, "reset_call": "0DAC4", "reset_return": "0DAC8", "rom": "G", "routine_sha256": "70fbc85f55c61fabc0d45c2a60bc3606580c38c5d51790049066764ef58011e8", "sha256": "0b6be604c5220be79236bfa92bbccf1e87c4726a52a09708e733f39fa3e980a4"}
+STRUCTURAL PREFLIGHT PASS 4/4; CPU EXECUTION NOT RUN
+EXIT=0
