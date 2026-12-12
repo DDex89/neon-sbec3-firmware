@@ -1,0 +1,736 @@
+{
+  "task": "B01-EEPROM-15C03-recovery-intake",
+  "archive": "B01_EEPROM_15C03_PRODUCER_DEFERRAL_20261212_231826_747443.zip",
+  "archive_sha256": "1b62f4862227afd819b28c406331da3008df01942be10b4627e50465b7a53932",
+  "archive_bytes": 41982,
+  "crc_members": 9,
+  "declared_hashes_verified": 8,
+  "ast_pass": 3,
+  "unique_cases": 8,
+  "log_json_matches": 8,
+  "trace_rows": 56,
+  "stage_field_comparisons": 504,
+  "modeled_programs": 8,
+  "report_calls": 0,
+  "source_pin": "4a426d6b0c7ed3193f4f6c0f95e2f3a85dce7e2b",
+  "source_manifest_rows": 399,
+  "source_manifests_identical": true,
+  "source_blob_pins_verified": {
+    "patches/spark/v2/stock_vss_eeprom_audit.py": "ae373c92f19b8847088bc536e84304818f7b747c",
+    "tools/cpu16.py": "9da4a5068bda97cd35f7b0f7556c166edeee2085",
+    "tools/cpu16frames.py": "2fb85ac8b83fe8a4d273b88a4c53fc2bfc3c8ae7",
+    "tools/cpu16sim.py": "6d3b53e241085d4f686af59a06cb5a3c05315d37"
+  },
+  "unchanged_ast_functions": [
+    "capture",
+    "run_case"
+  ],
+  "device_digests": {
+    "before": "f6022c941fa2ea9bbd63b6ee369362e0d0eea31fdeca8b85ffe32e356c5eeae2",
+    "after": "a31c790113bf16e3a7081111f0bdaa19f7a9aa101ddba1c8d63bf900b70cc65b"
+  },
+  "member_sha256": {
+    "runner.py": "c94bf2932915906978d130236cf32fedf768da6ee30815c8d3f7c48fafcaf3ea",
+    "runner_original.py": "6a802fec2fe6d8b474bf139fa8af7127e4b2a48aeb94812bcfb817bf135bbcd5",
+    "recovery.py": "c523a72927a15c3a118766c33fbf0d31898fe0d768e82a10ab29b64eedbcb79d",
+    "expected_manifest.txt": "0d5b36cf56f4cf45572d1ef0c15e9882686d081972136ca6e19783f3b756b863",
+    "summary.json": "3e30cd0ca4151c9183088c02a5f9c888ef3e0b2ed9eaa7c57facf1d80f75879c",
+    "cases.json": "afd6a50d7ee2d76f31bbb21144b751678a6fa9ed65029c35a59605ef2bd7a671",
+    "full.log": "1ecd1187d29fab76df59272726582bb23afe24c5d800dea714c5aaf81fae4783",
+    "source_manifest.txt": "0d5b36cf56f4cf45572d1ef0c15e9882686d081972136ca6e19783f3b756b863",
+    "SHA256SUMS.txt": "b165beb6e580c768680a775206d288cf9733b9b3b61278a939a0517d17c02f65"
+  },
+  "new_independent_histories": 0,
+  "reviewer_new_native_executions": 0,
+  "scope": "directed producer deferral and later admission, not completion of deferred transaction or continuous natural scheduling",
+  "cases": [
+    {
+      "rom": "04887050",
+      "rom_sha256": "4d564f3b3a49b4e3eba838562c7001fe5fa10b82756cf4e57aae0019ed3138ef",
+      "scenario": "before_program",
+      "fixture": "directed_offline_producer_deferral",
+      "trace": [
+        {
+          "stage": "request_pending",
+          "flags": 192,
+          "address": 480,
+          "data": 31700,
+          "mirror": 14956,
+          "cursor": 254,
+          "program_count": 0,
+          "report_count": 0,
+          "device_sha256": "f6022c941fa2ea9bbd63b6ee369362e0d0eea31fdeca8b85ffe32e356c5eeae2"
+        },
+        {
+          "stage": "occupied_entry",
+          "flags": 192,
+          "address": 480,
+          "data": 31700,
+          "mirror": 14956,
+          "cursor": 254,
+          "program_count": 0,
+          "report_count": 0,
+          "device_sha256": "f6022c941fa2ea9bbd63b6ee369362e0d0eea31fdeca8b85ffe32e356c5eeae2"
+        },
+        {
+          "stage": "producer_deferred",
+          "flags": 192,
+          "address": 480,
+          "data": 31700,
+          "mirror": 14956,
+          "cursor": 254,
+          "program_count": 0,
+          "report_count": 0,
+          "device_sha256": "f6022c941fa2ea9bbd63b6ee369362e0d0eea31fdeca8b85ffe32e356c5eeae2"
+        },
+        {
+          "stage": "original_verified",
+          "flags": 2,
+          "address": 65535,
+          "data": 31700,
+          "mirror": 14956,
+          "cursor": 94,
+          "program_count": 1,
+          "report_count": 0,
+          "device_sha256": "a31c790113bf16e3a7081111f0bdaa19f7a9aa101ddba1c8d63bf900b70cc65b"
+        },
+        {
+          "stage": "mirror_high",
+          "flags": 0,
+          "address": 65535,
+          "data": 31700,
+          "mirror": 31596,
+          "cursor": 96,
+          "program_count": 1,
+          "report_count": 0,
+          "device_sha256": "a31c790113bf16e3a7081111f0bdaa19f7a9aa101ddba1c8d63bf900b70cc65b"
+        },
+        {
+          "stage": "mirror_complete",
+          "flags": 0,
+          "address": 65535,
+          "data": 31700,
+          "mirror": 31700,
+          "cursor": 98,
+          "program_count": 1,
+          "report_count": 0,
+          "device_sha256": "a31c790113bf16e3a7081111f0bdaa19f7a9aa101ddba1c8d63bf900b70cc65b"
+        },
+        {
+          "stage": "producer_revisited",
+          "flags": 192,
+          "address": 4,
+          "data": 816,
+          "mirror": 31700,
+          "cursor": 98,
+          "program_count": 1,
+          "report_count": 0,
+          "device_sha256": "a31c790113bf16e3a7081111f0bdaa19f7a9aa101ddba1c8d63bf900b70cc65b"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "rom": "04887050",
+      "rom_sha256": "4d564f3b3a49b4e3eba838562c7001fe5fa10b82756cf4e57aae0019ed3138ef",
+      "scenario": "before_verify",
+      "fixture": "directed_offline_producer_deferral",
+      "trace": [
+        {
+          "stage": "request_pending",
+          "flags": 192,
+          "address": 480,
+          "data": 31700,
+          "mirror": 14956,
+          "cursor": 254,
+          "program_count": 0,
+          "report_count": 0,
+          "device_sha256": "f6022c941fa2ea9bbd63b6ee369362e0d0eea31fdeca8b85ffe32e356c5eeae2"
+        },
+        {
+          "stage": "occupied_entry",
+          "flags": 224,
+          "address": 480,
+          "data": 31700,
+          "mirror": 14956,
+          "cursor": 254,
+          "program_count": 1,
+          "report_count": 0,
+          "device_sha256": "a31c790113bf16e3a7081111f0bdaa19f7a9aa101ddba1c8d63bf900b70cc65b"
+        },
+        {
+          "stage": "producer_deferred",
+          "flags": 224,
+          "address": 480,
+          "data": 31700,
+          "mirror": 14956,
+          "cursor": 254,
+          "program_count": 1,
+          "report_count": 0,
+          "device_sha256": "a31c790113bf16e3a7081111f0bdaa19f7a9aa101ddba1c8d63bf900b70cc65b"
+        },
+        {
+          "stage": "original_verified",
+          "flags": 2,
+          "address": 65535,
+          "data": 31700,
+          "mirror": 14956,
+          "cursor": 94,
+          "program_count": 1,
+          "report_count": 0,
+          "device_sha256": "a31c790113bf16e3a7081111f0bdaa19f7a9aa101ddba1c8d63bf900b70cc65b"
+        },
+        {
+          "stage": "mirror_high",
+          "flags": 0,
+          "address": 65535,
+          "data": 31700,
+          "mirror": 31596,
+          "cursor": 96,
+          "program_count": 1,
+          "report_count": 0,
+          "device_sha256": "a31c790113bf16e3a7081111f0bdaa19f7a9aa101ddba1c8d63bf900b70cc65b"
+        },
+        {
+          "stage": "mirror_complete",
+          "flags": 0,
+          "address": 65535,
+          "data": 31700,
+          "mirror": 31700,
+          "cursor": 98,
+          "program_count": 1,
+          "report_count": 0,
+          "device_sha256": "a31c790113bf16e3a7081111f0bdaa19f7a9aa101ddba1c8d63bf900b70cc65b"
+        },
+        {
+          "stage": "producer_revisited",
+          "flags": 192,
+          "address": 4,
+          "data": 816,
+          "mirror": 31700,
+          "cursor": 98,
+          "program_count": 1,
+          "report_count": 0,
+          "device_sha256": "a31c790113bf16e3a7081111f0bdaa19f7a9aa101ddba1c8d63bf900b70cc65b"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "rom": "04887051",
+      "rom_sha256": "5bcb410b08030ba24973e72e352bfb7e1b456b28546cecba8d1de40c32aba8ec",
+      "scenario": "before_program",
+      "fixture": "directed_offline_producer_deferral",
+      "trace": [
+        {
+          "stage": "request_pending",
+          "flags": 192,
+          "address": 480,
+          "data": 31700,
+          "mirror": 14956,
+          "cursor": 254,
+          "program_count": 0,
+          "report_count": 0,
+          "device_sha256": "f6022c941fa2ea9bbd63b6ee369362e0d0eea31fdeca8b85ffe32e356c5eeae2"
+        },
+        {
+          "stage": "occupied_entry",
+          "flags": 192,
+          "address": 480,
+          "data": 31700,
+          "mirror": 14956,
+          "cursor": 254,
+          "program_count": 0,
+          "report_count": 0,
+          "device_sha256": "f6022c941fa2ea9bbd63b6ee369362e0d0eea31fdeca8b85ffe32e356c5eeae2"
+        },
+        {
+          "stage": "producer_deferred",
+          "flags": 192,
+          "address": 480,
+          "data": 31700,
+          "mirror": 14956,
+          "cursor": 254,
+          "program_count": 0,
+          "report_count": 0,
+          "device_sha256": "f6022c941fa2ea9bbd63b6ee369362e0d0eea31fdeca8b85ffe32e356c5eeae2"
+        },
+        {
+          "stage": "original_verified",
+          "flags": 2,
+          "address": 65535,
+          "data": 31700,
+          "mirror": 14956,
+          "cursor": 94,
+          "program_count": 1,
+          "report_count": 0,
+          "device_sha256": "a31c790113bf16e3a7081111f0bdaa19f7a9aa101ddba1c8d63bf900b70cc65b"
+        },
+        {
+          "stage": "mirror_high",
+          "flags": 0,
+          "address": 65535,
+          "data": 31700,
+          "mirror": 31596,
+          "cursor": 96,
+          "program_count": 1,
+          "report_count": 0,
+          "device_sha256": "a31c790113bf16e3a7081111f0bdaa19f7a9aa101ddba1c8d63bf900b70cc65b"
+        },
+        {
+          "stage": "mirror_complete",
+          "flags": 0,
+          "address": 65535,
+          "data": 31700,
+          "mirror": 31700,
+          "cursor": 98,
+          "program_count": 1,
+          "report_count": 0,
+          "device_sha256": "a31c790113bf16e3a7081111f0bdaa19f7a9aa101ddba1c8d63bf900b70cc65b"
+        },
+        {
+          "stage": "producer_revisited",
+          "flags": 192,
+          "address": 4,
+          "data": 816,
+          "mirror": 31700,
+          "cursor": 98,
+          "program_count": 1,
+          "report_count": 0,
+          "device_sha256": "a31c790113bf16e3a7081111f0bdaa19f7a9aa101ddba1c8d63bf900b70cc65b"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "rom": "04887051",
+      "rom_sha256": "5bcb410b08030ba24973e72e352bfb7e1b456b28546cecba8d1de40c32aba8ec",
+      "scenario": "before_verify",
+      "fixture": "directed_offline_producer_deferral",
+      "trace": [
+        {
+          "stage": "request_pending",
+          "flags": 192,
+          "address": 480,
+          "data": 31700,
+          "mirror": 14956,
+          "cursor": 254,
+          "program_count": 0,
+          "report_count": 0,
+          "device_sha256": "f6022c941fa2ea9bbd63b6ee369362e0d0eea31fdeca8b85ffe32e356c5eeae2"
+        },
+        {
+          "stage": "occupied_entry",
+          "flags": 224,
+          "address": 480,
+          "data": 31700,
+          "mirror": 14956,
+          "cursor": 254,
+          "program_count": 1,
+          "report_count": 0,
+          "device_sha256": "a31c790113bf16e3a7081111f0bdaa19f7a9aa101ddba1c8d63bf900b70cc65b"
+        },
+        {
+          "stage": "producer_deferred",
+          "flags": 224,
+          "address": 480,
+          "data": 31700,
+          "mirror": 14956,
+          "cursor": 254,
+          "program_count": 1,
+          "report_count": 0,
+          "device_sha256": "a31c790113bf16e3a7081111f0bdaa19f7a9aa101ddba1c8d63bf900b70cc65b"
+        },
+        {
+          "stage": "original_verified",
+          "flags": 2,
+          "address": 65535,
+          "data": 31700,
+          "mirror": 14956,
+          "cursor": 94,
+          "program_count": 1,
+          "report_count": 0,
+          "device_sha256": "a31c790113bf16e3a7081111f0bdaa19f7a9aa101ddba1c8d63bf900b70cc65b"
+        },
+        {
+          "stage": "mirror_high",
+          "flags": 0,
+          "address": 65535,
+          "data": 31700,
+          "mirror": 31596,
+          "cursor": 96,
+          "program_count": 1,
+          "report_count": 0,
+          "device_sha256": "a31c790113bf16e3a7081111f0bdaa19f7a9aa101ddba1c8d63bf900b70cc65b"
+        },
+        {
+          "stage": "mirror_complete",
+          "flags": 0,
+          "address": 65535,
+          "data": 31700,
+          "mirror": 31700,
+          "cursor": 98,
+          "program_count": 1,
+          "report_count": 0,
+          "device_sha256": "a31c790113bf16e3a7081111f0bdaa19f7a9aa101ddba1c8d63bf900b70cc65b"
+        },
+        {
+          "stage": "producer_revisited",
+          "flags": 192,
+          "address": 4,
+          "data": 816,
+          "mirror": 31700,
+          "cursor": 98,
+          "program_count": 1,
+          "report_count": 0,
+          "device_sha256": "a31c790113bf16e3a7081111f0bdaa19f7a9aa101ddba1c8d63bf900b70cc65b"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "rom": "05293013AC",
+      "rom_sha256": "e2cd98527a32d0618d0c3f0bc0b637440d3a10e3447f93a51ae2fff49e539f23",
+      "scenario": "before_program",
+      "fixture": "directed_offline_producer_deferral",
+      "trace": [
+        {
+          "stage": "request_pending",
+          "flags": 192,
+          "address": 480,
+          "data": 31700,
+          "mirror": 14956,
+          "cursor": 254,
+          "program_count": 0,
+          "report_count": 0,
+          "device_sha256": "f6022c941fa2ea9bbd63b6ee369362e0d0eea31fdeca8b85ffe32e356c5eeae2"
+        },
+        {
+          "stage": "occupied_entry",
+          "flags": 192,
+          "address": 480,
+          "data": 31700,
+          "mirror": 14956,
+          "cursor": 254,
+          "program_count": 0,
+          "report_count": 0,
+          "device_sha256": "f6022c941fa2ea9bbd63b6ee369362e0d0eea31fdeca8b85ffe32e356c5eeae2"
+        },
+        {
+          "stage": "producer_deferred",
+          "flags": 192,
+          "address": 480,
+          "data": 31700,
+          "mirror": 14956,
+          "cursor": 254,
+          "program_count": 0,
+          "report_count": 0,
+          "device_sha256": "f6022c941fa2ea9bbd63b6ee369362e0d0eea31fdeca8b85ffe32e356c5eeae2"
+        },
+        {
+          "stage": "original_verified",
+          "flags": 2,
+          "address": 65535,
+          "data": 31700,
+          "mirror": 14956,
+          "cursor": 90,
+          "program_count": 1,
+          "report_count": 0,
+          "device_sha256": "a31c790113bf16e3a7081111f0bdaa19f7a9aa101ddba1c8d63bf900b70cc65b"
+        },
+        {
+          "stage": "mirror_high",
+          "flags": 0,
+          "address": 65535,
+          "data": 31700,
+          "mirror": 31596,
+          "cursor": 92,
+          "program_count": 1,
+          "report_count": 0,
+          "device_sha256": "a31c790113bf16e3a7081111f0bdaa19f7a9aa101ddba1c8d63bf900b70cc65b"
+        },
+        {
+          "stage": "mirror_complete",
+          "flags": 0,
+          "address": 65535,
+          "data": 31700,
+          "mirror": 31700,
+          "cursor": 94,
+          "program_count": 1,
+          "report_count": 0,
+          "device_sha256": "a31c790113bf16e3a7081111f0bdaa19f7a9aa101ddba1c8d63bf900b70cc65b"
+        },
+        {
+          "stage": "producer_revisited",
+          "flags": 192,
+          "address": 4,
+          "data": 816,
+          "mirror": 31700,
+          "cursor": 94,
+          "program_count": 1,
+          "report_count": 0,
+          "device_sha256": "a31c790113bf16e3a7081111f0bdaa19f7a9aa101ddba1c8d63bf900b70cc65b"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "rom": "05293013AC",
+      "rom_sha256": "e2cd98527a32d0618d0c3f0bc0b637440d3a10e3447f93a51ae2fff49e539f23",
+      "scenario": "before_verify",
+      "fixture": "directed_offline_producer_deferral",
+      "trace": [
+        {
+          "stage": "request_pending",
+          "flags": 192,
+          "address": 480,
+          "data": 31700,
+          "mirror": 14956,
+          "cursor": 254,
+          "program_count": 0,
+          "report_count": 0,
+          "device_sha256": "f6022c941fa2ea9bbd63b6ee369362e0d0eea31fdeca8b85ffe32e356c5eeae2"
+        },
+        {
+          "stage": "occupied_entry",
+          "flags": 224,
+          "address": 480,
+          "data": 31700,
+          "mirror": 14956,
+          "cursor": 254,
+          "program_count": 1,
+          "report_count": 0,
+          "device_sha256": "a31c790113bf16e3a7081111f0bdaa19f7a9aa101ddba1c8d63bf900b70cc65b"
+        },
+        {
+          "stage": "producer_deferred",
+          "flags": 224,
+          "address": 480,
+          "data": 31700,
+          "mirror": 14956,
+          "cursor": 254,
+          "program_count": 1,
+          "report_count": 0,
+          "device_sha256": "a31c790113bf16e3a7081111f0bdaa19f7a9aa101ddba1c8d63bf900b70cc65b"
+        },
+        {
+          "stage": "original_verified",
+          "flags": 2,
+          "address": 65535,
+          "data": 31700,
+          "mirror": 14956,
+          "cursor": 90,
+          "program_count": 1,
+          "report_count": 0,
+          "device_sha256": "a31c790113bf16e3a7081111f0bdaa19f7a9aa101ddba1c8d63bf900b70cc65b"
+        },
+        {
+          "stage": "mirror_high",
+          "flags": 0,
+          "address": 65535,
+          "data": 31700,
+          "mirror": 31596,
+          "cursor": 92,
+          "program_count": 1,
+          "report_count": 0,
+          "device_sha256": "a31c790113bf16e3a7081111f0bdaa19f7a9aa101ddba1c8d63bf900b70cc65b"
+        },
+        {
+          "stage": "mirror_complete",
+          "flags": 0,
+          "address": 65535,
+          "data": 31700,
+          "mirror": 31700,
+          "cursor": 94,
+          "program_count": 1,
+          "report_count": 0,
+          "device_sha256": "a31c790113bf16e3a7081111f0bdaa19f7a9aa101ddba1c8d63bf900b70cc65b"
+        },
+        {
+          "stage": "producer_revisited",
+          "flags": 192,
+          "address": 4,
+          "data": 816,
+          "mirror": 31700,
+          "cursor": 94,
+          "program_count": 1,
+          "report_count": 0,
+          "device_sha256": "a31c790113bf16e3a7081111f0bdaa19f7a9aa101ddba1c8d63bf900b70cc65b"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "rom": "05293014AC",
+      "rom_sha256": "504d2b0cd16be82dc8590188b55885e74e5107e45736d8d2d40fead4c373b487",
+      "scenario": "before_program",
+      "fixture": "directed_offline_producer_deferral",
+      "trace": [
+        {
+          "stage": "request_pending",
+          "flags": 192,
+          "address": 480,
+          "data": 31700,
+          "mirror": 14956,
+          "cursor": 254,
+          "program_count": 0,
+          "report_count": 0,
+          "device_sha256": "f6022c941fa2ea9bbd63b6ee369362e0d0eea31fdeca8b85ffe32e356c5eeae2"
+        },
+        {
+          "stage": "occupied_entry",
+          "flags": 192,
+          "address": 480,
+          "data": 31700,
+          "mirror": 14956,
+          "cursor": 254,
+          "program_count": 0,
+          "report_count": 0,
+          "device_sha256": "f6022c941fa2ea9bbd63b6ee369362e0d0eea31fdeca8b85ffe32e356c5eeae2"
+        },
+        {
+          "stage": "producer_deferred",
+          "flags": 192,
+          "address": 480,
+          "data": 31700,
+          "mirror": 14956,
+          "cursor": 254,
+          "program_count": 0,
+          "report_count": 0,
+          "device_sha256": "f6022c941fa2ea9bbd63b6ee369362e0d0eea31fdeca8b85ffe32e356c5eeae2"
+        },
+        {
+          "stage": "original_verified",
+          "flags": 2,
+          "address": 65535,
+          "data": 31700,
+          "mirror": 14956,
+          "cursor": 90,
+          "program_count": 1,
+          "report_count": 0,
+          "device_sha256": "a31c790113bf16e3a7081111f0bdaa19f7a9aa101ddba1c8d63bf900b70cc65b"
+        },
+        {
+          "stage": "mirror_high",
+          "flags": 0,
+          "address": 65535,
+          "data": 31700,
+          "mirror": 31596,
+          "cursor": 92,
+          "program_count": 1,
+          "report_count": 0,
+          "device_sha256": "a31c790113bf16e3a7081111f0bdaa19f7a9aa101ddba1c8d63bf900b70cc65b"
+        },
+        {
+          "stage": "mirror_complete",
+          "flags": 0,
+          "address": 65535,
+          "data": 31700,
+          "mirror": 31700,
+          "cursor": 94,
+          "program_count": 1,
+          "report_count": 0,
+          "device_sha256": "a31c790113bf16e3a7081111f0bdaa19f7a9aa101ddba1c8d63bf900b70cc65b"
+        },
+        {
+          "stage": "producer_revisited",
+          "flags": 192,
+          "address": 4,
+          "data": 816,
+          "mirror": 31700,
+          "cursor": 94,
+          "program_count": 1,
+          "report_count": 0,
+          "device_sha256": "a31c790113bf16e3a7081111f0bdaa19f7a9aa101ddba1c8d63bf900b70cc65b"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "rom": "05293014AC",
+      "rom_sha256": "504d2b0cd16be82dc8590188b55885e74e5107e45736d8d2d40fead4c373b487",
+      "scenario": "before_verify",
+      "fixture": "directed_offline_producer_deferral",
+      "trace": [
+        {
+          "stage": "request_pending",
+          "flags": 192,
+          "address": 480,
+          "data": 31700,
+          "mirror": 14956,
+          "cursor": 254,
+          "program_count": 0,
+          "report_count": 0,
+          "device_sha256": "f6022c941fa2ea9bbd63b6ee369362e0d0eea31fdeca8b85ffe32e356c5eeae2"
+        },
+        {
+          "stage": "occupied_entry",
+          "flags": 224,
+          "address": 480,
+          "data": 31700,
+          "mirror": 14956,
+          "cursor": 254,
+          "program_count": 1,
+          "report_count": 0,
+          "device_sha256": "a31c790113bf16e3a7081111f0bdaa19f7a9aa101ddba1c8d63bf900b70cc65b"
+        },
+        {
+          "stage": "producer_deferred",
+          "flags": 224,
+          "address": 480,
+          "data": 31700,
+          "mirror": 14956,
+          "cursor": 254,
+          "program_count": 1,
+          "report_count": 0,
+          "device_sha256": "a31c790113bf16e3a7081111f0bdaa19f7a9aa101ddba1c8d63bf900b70cc65b"
+        },
+        {
+          "stage": "original_verified",
+          "flags": 2,
+          "address": 65535,
+          "data": 31700,
+          "mirror": 14956,
+          "cursor": 90,
+          "program_count": 1,
+          "report_count": 0,
+          "device_sha256": "a31c790113bf16e3a7081111f0bdaa19f7a9aa101ddba1c8d63bf900b70cc65b"
+        },
+        {
+          "stage": "mirror_high",
+          "flags": 0,
+          "address": 65535,
+          "data": 31700,
+          "mirror": 31596,
+          "cursor": 92,
+          "program_count": 1,
+          "report_count": 0,
+          "device_sha256": "a31c790113bf16e3a7081111f0bdaa19f7a9aa101ddba1c8d63bf900b70cc65b"
+        },
+        {
+          "stage": "mirror_complete",
+          "flags": 0,
+          "address": 65535,
+          "data": 31700,
+          "mirror": 31700,
+          "cursor": 94,
+          "program_count": 1,
+          "report_count": 0,
+          "device_sha256": "a31c790113bf16e3a7081111f0bdaa19f7a9aa101ddba1c8d63bf900b70cc65b"
+        },
+        {
+          "stage": "producer_revisited",
+          "flags": 192,
+          "address": 4,
+          "data": 816,
+          "mirror": 31700,
+          "cursor": 94,
+          "program_count": 1,
+          "report_count": 0,
+          "device_sha256": "a31c790113bf16e3a7081111f0bdaa19f7a9aa101ddba1c8d63bf900b70cc65b"
+        }
+      ],
+      "status": "PASS"
+    }
+  ]
+}
