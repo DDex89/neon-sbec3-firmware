@@ -1,6 +1,6 @@
 {
   "date": "2026-12-13",
-  "status": "3_OF_4_EXACT_RECOVERY",
+  "status": "4_OF_4_EXACT_RECOVERY",
   "source_archive": "B04_FOUR_INITIAL_COMPOSITION_REPLAY_2026-12-10.zip",
   "source_archive_sha256": "6d101f400229f193e71c505f9fba641df7c635844d4063d673f5230878cbc3d7",
   "files": [
@@ -24,14 +24,17 @@
       "expected_blob": "5642d77be0eef29efdd17abe350686408af33fb4",
       "remote_blob": "5642d77be0eef29efdd17abe350686408af33fb4",
       "match": true
-    }
-  ],
-  "missing": [
+    },
     {
       "name": "b04_four_startup_adc_initial.py",
-      "expected_sha256": "1d74093884da014be326093f01845c4fe663ae04a8b9d2f0cc92bcd551bd96c4",
-      "status": "OPEN_NO_EXACT_MATCH"
+      "sha256": "1d74093884da014be326093f01845c4fe663ae04a8b9d2f0cc92bcd551bd96c4",
+      "expected_blob": "c798b2b513664a7f7eb6fc1bf0ee9d857a0e677c",
+      "remote_blob": "c798b2b513664a7f7eb6fc1bf0ee9d857a0e677c",
+      "match": true,
+      "bytes": 6362,
+      "recovery": "Reversed documented step-limit and G-tail changes from exact final source using the preserved initial traceback; historical SHA-256 matched locally, syntax parsed, no execution."
     }
   ],
+  "missing": [],
   "notes": "Historical test runners reconstructed from retained sources, verified against previously documented SHA-256, not new native executions. Original fixture errors intentionally preserved. No new coverage credit. No ROM or firmware changes."
 }
