@@ -1,0 +1,4651 @@
+{
+  "archive": "B01_EEPROM_15D02C_20261212_231716_132655.zip",
+  "bytes": 47538,
+  "sha256": "85020f0d411884d3e4d5ba7364947eead1c4766e415394f09788ee4de57bf269",
+  "crc_members": 11,
+  "member_sha256": {
+    "result.json": "da8a4329a919bc09f87844317b264842e10a229e34f232ef0a4de848aa88913c",
+    "source_manifest.json": "62f4ba0ce7193854665ba3f2ef5a0451160d899914aad0f1c5c1ebdff52eefc1",
+    "full.log": "01cc8c762f4822fad4bcb136085d4098e5f1082c74539a991ffcb782c8d8a0a3",
+    "runner.py": "515709e6782e59e37fc4e269983a3598757504fcee367bc55ed83fbf2111f6bc",
+    "base_runner.py": "0a2c9e386bc3667c038ef97fba7d80be4c74a64aeda861ca9770647ac0902cbb",
+    "manifest.json": "4d13ea99364ff979cb367f525a47aac5acd147377fdc635df4633b41ed239329",
+    "launcher.log": "ae2ea67776ca0ed4cbfce1a9519d5aec0bbf37cbd1eb21a615bba11bbc1c84bc",
+    "run_b01_eeprom_15d02c.py": "515709e6782e59e37fc4e269983a3598757504fcee367bc55ed83fbf2111f6bc",
+    "run_b01_eeprom_15d01.py": "0a2c9e386bc3667c038ef97fba7d80be4c74a64aeda861ca9770647ac0902cbb",
+    "launcher_summary.json": "e7713c3bb6703531069f18d47cca6775b08e272b73b4697c9b1d926753e682c9",
+    "SHA256SUMS.txt": "4795222767f04e9f95c0b54e832315dc678b94e98434c2fb4f4cca69ec379fd0"
+  },
+  "manifest_checks": 5,
+  "outer_manifest_checks": 10,
+  "ast_pass": 4,
+  "log_matches": {
+    "full.log": 8,
+    "launcher.log": 8
+  },
+  "runner_blob": "ecd260f842f928a8ee8ba42cbc14ef0b4b431b08",
+  "base_blob": "0399924636788fdbb84354defa0fe71b5317e1c9",
+  "source_manifest_rows": {
+    "recore": 266,
+    "stock": 291
+  },
+  "pins": {
+    "stock": "804af3afbc053940aba680dd3c234df2c558ce55",
+    "recore": "4a426d6b0c7ed3193f4f6c0f95e2f3a85dce7e2b"
+  },
+  "reported_images": {
+    "04887050": "4d564f3b3a49b4e3eba838562c7001fe5fa10b82756cf4e57aae0019ed3138ef",
+    "04887051": "5bcb410b08030ba24973e72e352bfb7e1b456b28546cecba8d1de40c32aba8ec",
+    "05293013AC": "e2cd98527a32d0618d0c3f0bc0b637440d3a10e3447f93a51ae2fff49e539f23",
+    "05293014AC": "504d2b0cd16be82dc8590188b55885e74e5107e45736d8d2d40fead4c373b487"
+  },
+  "counts": {
+    "PASS": 8,
+    "FAIL": 0,
+    "BLOCKED": 0
+  },
+  "independent_documentary_checks": 592,
+  "failures": [],
+  "checks": [
+    [
+      "04887050/early_discard",
+      "cold_main/device_digest",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "cold_main/device_word",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "cold_main/mirror",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "cold_main/program_count",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "cold_main/flags",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "directed_request/device_digest",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "directed_request/device_word",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "directed_request/mirror",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "directed_request/program_count",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "directed_request/flags",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "keyoff_request/device_digest",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "keyoff_request/device_word",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "keyoff_request/mirror",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "keyoff_request/program_count",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "keyoff_request/flags",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "shutdown_admitted/device_digest",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "shutdown_admitted/device_word",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "shutdown_admitted/mirror",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "shutdown_admitted/program_count",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "shutdown_admitted/flags",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "reset_entry/device_digest",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "reset_entry/device_word",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "reset_entry/mirror",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "reset_entry/program_count",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "reset_entry/flags",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "warm_main/device_digest",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "warm_main/device_word",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "warm_main/mirror",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "warm_main/program_count",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "warm_main/flags",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "warm_tail/device_digest",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "warm_tail/device_word",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "warm_tail/mirror",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "warm_tail/program_count",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "warm_tail/flags",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "second_main/device_digest",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "second_main/device_word",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "second_main/mirror",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "second_main/program_count",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "second_main/flags",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "two_read_init",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "read_init_0/device_digest",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "read_init_0/device_word",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "read_init_0/mirror_zero",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "read_init_0/program_count",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "read_init_0/marker",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "read_init_0/clock",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "read_init_1/device_digest",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "read_init_1/device_word",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "read_init_1/mirror_zero",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "read_init_1/program_count",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "read_init_1/marker",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "read_init_1/clock",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "status",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "snapshots",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "clock_order",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "initial_digest",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "discard_ledger",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "target_counts",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "verify_words",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "native_shutdown_counts",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "hold_count",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "adc_count",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "keywait_count",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "checksum_relation",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "boot_markers",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "queue_idle",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "program_event",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "program_order",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "key_release",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "report_observation",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "final_state",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "program_transfer",
+      true
+    ],
+    [
+      "04887050/early_discard",
+      "read_init_order",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "cold_main/device_digest",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "cold_main/device_word",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "cold_main/mirror",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "cold_main/program_count",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "cold_main/flags",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "directed_request/device_digest",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "directed_request/device_word",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "directed_request/mirror",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "directed_request/program_count",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "directed_request/flags",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "keyoff_request/device_digest",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "keyoff_request/device_word",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "keyoff_request/mirror",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "keyoff_request/program_count",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "keyoff_request/flags",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "shutdown_admitted/device_digest",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "shutdown_admitted/device_word",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "shutdown_admitted/mirror",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "shutdown_admitted/program_count",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "shutdown_admitted/flags",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "reset_entry/device_digest",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "reset_entry/device_word",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "reset_entry/mirror",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "reset_entry/program_count",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "reset_entry/flags",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "warm_main/device_digest",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "warm_main/device_word",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "warm_main/mirror",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "warm_main/program_count",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "warm_main/flags",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "warm_tail/device_digest",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "warm_tail/device_word",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "warm_tail/mirror",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "warm_tail/program_count",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "warm_tail/flags",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "second_main/device_digest",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "second_main/device_word",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "second_main/mirror",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "second_main/program_count",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "second_main/flags",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "two_read_init",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "read_init_0/device_digest",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "read_init_0/device_word",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "read_init_0/mirror_zero",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "read_init_0/program_count",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "read_init_0/marker",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "read_init_0/clock",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "read_init_1/device_digest",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "read_init_1/device_word",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "read_init_1/mirror_zero",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "read_init_1/program_count",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "read_init_1/marker",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "read_init_1/clock",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "status",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "snapshots",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "clock_order",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "initial_digest",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "discard_ledger",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "target_counts",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "verify_words",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "native_shutdown_counts",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "hold_count",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "adc_count",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "keywait_count",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "checksum_relation",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "boot_markers",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "queue_idle",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "program_event",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "program_order",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "key_release",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "report_observation",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "final_state",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "program_transfer",
+      true
+    ],
+    [
+      "04887050/held_discard",
+      "read_init_order",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "cold_main/device_digest",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "cold_main/device_word",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "cold_main/mirror",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "cold_main/program_count",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "cold_main/flags",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "directed_request/device_digest",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "directed_request/device_word",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "directed_request/mirror",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "directed_request/program_count",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "directed_request/flags",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "keyoff_request/device_digest",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "keyoff_request/device_word",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "keyoff_request/mirror",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "keyoff_request/program_count",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "keyoff_request/flags",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "shutdown_admitted/device_digest",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "shutdown_admitted/device_word",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "shutdown_admitted/mirror",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "shutdown_admitted/program_count",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "shutdown_admitted/flags",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "reset_entry/device_digest",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "reset_entry/device_word",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "reset_entry/mirror",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "reset_entry/program_count",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "reset_entry/flags",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "warm_main/device_digest",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "warm_main/device_word",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "warm_main/mirror",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "warm_main/program_count",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "warm_main/flags",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "warm_tail/device_digest",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "warm_tail/device_word",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "warm_tail/mirror",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "warm_tail/program_count",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "warm_tail/flags",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "second_main/device_digest",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "second_main/device_word",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "second_main/mirror",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "second_main/program_count",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "second_main/flags",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "two_read_init",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "read_init_0/device_digest",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "read_init_0/device_word",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "read_init_0/mirror_zero",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "read_init_0/program_count",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "read_init_0/marker",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "read_init_0/clock",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "read_init_1/device_digest",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "read_init_1/device_word",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "read_init_1/mirror_zero",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "read_init_1/program_count",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "read_init_1/marker",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "read_init_1/clock",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "status",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "snapshots",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "clock_order",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "initial_digest",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "discard_ledger",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "target_counts",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "verify_words",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "native_shutdown_counts",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "hold_count",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "adc_count",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "keywait_count",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "checksum_relation",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "boot_markers",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "queue_idle",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "program_event",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "program_order",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "key_release",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "report_observation",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "final_state",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "program_transfer",
+      true
+    ],
+    [
+      "04887051/early_discard",
+      "read_init_order",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "cold_main/device_digest",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "cold_main/device_word",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "cold_main/mirror",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "cold_main/program_count",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "cold_main/flags",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "directed_request/device_digest",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "directed_request/device_word",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "directed_request/mirror",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "directed_request/program_count",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "directed_request/flags",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "keyoff_request/device_digest",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "keyoff_request/device_word",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "keyoff_request/mirror",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "keyoff_request/program_count",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "keyoff_request/flags",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "shutdown_admitted/device_digest",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "shutdown_admitted/device_word",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "shutdown_admitted/mirror",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "shutdown_admitted/program_count",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "shutdown_admitted/flags",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "reset_entry/device_digest",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "reset_entry/device_word",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "reset_entry/mirror",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "reset_entry/program_count",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "reset_entry/flags",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "warm_main/device_digest",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "warm_main/device_word",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "warm_main/mirror",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "warm_main/program_count",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "warm_main/flags",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "warm_tail/device_digest",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "warm_tail/device_word",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "warm_tail/mirror",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "warm_tail/program_count",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "warm_tail/flags",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "second_main/device_digest",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "second_main/device_word",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "second_main/mirror",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "second_main/program_count",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "second_main/flags",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "two_read_init",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "read_init_0/device_digest",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "read_init_0/device_word",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "read_init_0/mirror_zero",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "read_init_0/program_count",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "read_init_0/marker",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "read_init_0/clock",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "read_init_1/device_digest",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "read_init_1/device_word",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "read_init_1/mirror_zero",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "read_init_1/program_count",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "read_init_1/marker",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "read_init_1/clock",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "status",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "snapshots",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "clock_order",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "initial_digest",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "discard_ledger",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "target_counts",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "verify_words",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "native_shutdown_counts",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "hold_count",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "adc_count",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "keywait_count",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "checksum_relation",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "boot_markers",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "queue_idle",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "program_event",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "program_order",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "key_release",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "report_observation",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "final_state",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "program_transfer",
+      true
+    ],
+    [
+      "04887051/held_discard",
+      "read_init_order",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "cold_main/device_digest",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "cold_main/device_word",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "cold_main/mirror",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "cold_main/program_count",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "cold_main/flags",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "directed_request/device_digest",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "directed_request/device_word",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "directed_request/mirror",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "directed_request/program_count",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "directed_request/flags",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "keyoff_request/device_digest",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "keyoff_request/device_word",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "keyoff_request/mirror",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "keyoff_request/program_count",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "keyoff_request/flags",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "shutdown_admitted/device_digest",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "shutdown_admitted/device_word",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "shutdown_admitted/mirror",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "shutdown_admitted/program_count",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "shutdown_admitted/flags",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "reset_entry/device_digest",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "reset_entry/device_word",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "reset_entry/mirror",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "reset_entry/program_count",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "reset_entry/flags",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "warm_main/device_digest",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "warm_main/device_word",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "warm_main/mirror",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "warm_main/program_count",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "warm_main/flags",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "warm_tail/device_digest",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "warm_tail/device_word",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "warm_tail/mirror",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "warm_tail/program_count",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "warm_tail/flags",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "second_main/device_digest",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "second_main/device_word",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "second_main/mirror",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "second_main/program_count",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "second_main/flags",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "two_read_init",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "read_init_0/device_digest",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "read_init_0/device_word",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "read_init_0/mirror_zero",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "read_init_0/program_count",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "read_init_0/marker",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "read_init_0/clock",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "read_init_1/device_digest",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "read_init_1/device_word",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "read_init_1/mirror_zero",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "read_init_1/program_count",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "read_init_1/marker",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "read_init_1/clock",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "status",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "snapshots",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "clock_order",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "initial_digest",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "discard_ledger",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "target_counts",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "verify_words",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "native_shutdown_counts",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "hold_count",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "adc_count",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "keywait_count",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "checksum_relation",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "boot_markers",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "queue_idle",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "program_event",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "program_order",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "key_release",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "report_observation",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "final_state",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "program_transfer",
+      true
+    ],
+    [
+      "05293013AC/early_discard",
+      "read_init_order",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "cold_main/device_digest",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "cold_main/device_word",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "cold_main/mirror",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "cold_main/program_count",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "cold_main/flags",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "directed_request/device_digest",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "directed_request/device_word",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "directed_request/mirror",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "directed_request/program_count",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "directed_request/flags",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "keyoff_request/device_digest",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "keyoff_request/device_word",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "keyoff_request/mirror",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "keyoff_request/program_count",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "keyoff_request/flags",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "shutdown_admitted/device_digest",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "shutdown_admitted/device_word",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "shutdown_admitted/mirror",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "shutdown_admitted/program_count",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "shutdown_admitted/flags",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "reset_entry/device_digest",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "reset_entry/device_word",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "reset_entry/mirror",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "reset_entry/program_count",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "reset_entry/flags",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "warm_main/device_digest",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "warm_main/device_word",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "warm_main/mirror",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "warm_main/program_count",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "warm_main/flags",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "warm_tail/device_digest",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "warm_tail/device_word",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "warm_tail/mirror",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "warm_tail/program_count",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "warm_tail/flags",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "second_main/device_digest",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "second_main/device_word",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "second_main/mirror",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "second_main/program_count",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "second_main/flags",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "two_read_init",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "read_init_0/device_digest",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "read_init_0/device_word",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "read_init_0/mirror_zero",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "read_init_0/program_count",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "read_init_0/marker",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "read_init_0/clock",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "read_init_1/device_digest",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "read_init_1/device_word",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "read_init_1/mirror_zero",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "read_init_1/program_count",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "read_init_1/marker",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "read_init_1/clock",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "status",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "snapshots",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "clock_order",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "initial_digest",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "discard_ledger",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "target_counts",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "verify_words",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "native_shutdown_counts",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "hold_count",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "adc_count",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "keywait_count",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "checksum_relation",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "boot_markers",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "queue_idle",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "program_event",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "program_order",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "key_release",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "report_observation",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "final_state",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "program_transfer",
+      true
+    ],
+    [
+      "05293013AC/held_discard",
+      "read_init_order",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "cold_main/device_digest",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "cold_main/device_word",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "cold_main/mirror",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "cold_main/program_count",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "cold_main/flags",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "directed_request/device_digest",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "directed_request/device_word",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "directed_request/mirror",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "directed_request/program_count",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "directed_request/flags",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "keyoff_request/device_digest",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "keyoff_request/device_word",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "keyoff_request/mirror",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "keyoff_request/program_count",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "keyoff_request/flags",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "shutdown_admitted/device_digest",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "shutdown_admitted/device_word",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "shutdown_admitted/mirror",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "shutdown_admitted/program_count",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "shutdown_admitted/flags",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "reset_entry/device_digest",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "reset_entry/device_word",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "reset_entry/mirror",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "reset_entry/program_count",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "reset_entry/flags",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "warm_main/device_digest",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "warm_main/device_word",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "warm_main/mirror",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "warm_main/program_count",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "warm_main/flags",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "warm_tail/device_digest",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "warm_tail/device_word",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "warm_tail/mirror",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "warm_tail/program_count",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "warm_tail/flags",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "second_main/device_digest",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "second_main/device_word",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "second_main/mirror",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "second_main/program_count",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "second_main/flags",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "two_read_init",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "read_init_0/device_digest",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "read_init_0/device_word",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "read_init_0/mirror_zero",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "read_init_0/program_count",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "read_init_0/marker",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "read_init_0/clock",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "read_init_1/device_digest",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "read_init_1/device_word",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "read_init_1/mirror_zero",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "read_init_1/program_count",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "read_init_1/marker",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "read_init_1/clock",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "status",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "snapshots",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "clock_order",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "initial_digest",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "discard_ledger",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "target_counts",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "verify_words",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "native_shutdown_counts",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "hold_count",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "adc_count",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "keywait_count",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "checksum_relation",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "boot_markers",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "queue_idle",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "program_event",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "program_order",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "key_release",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "report_observation",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "final_state",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "program_transfer",
+      true
+    ],
+    [
+      "05293014AC/early_discard",
+      "read_init_order",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "cold_main/device_digest",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "cold_main/device_word",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "cold_main/mirror",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "cold_main/program_count",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "cold_main/flags",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "directed_request/device_digest",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "directed_request/device_word",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "directed_request/mirror",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "directed_request/program_count",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "directed_request/flags",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "keyoff_request/device_digest",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "keyoff_request/device_word",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "keyoff_request/mirror",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "keyoff_request/program_count",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "keyoff_request/flags",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "shutdown_admitted/device_digest",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "shutdown_admitted/device_word",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "shutdown_admitted/mirror",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "shutdown_admitted/program_count",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "shutdown_admitted/flags",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "reset_entry/device_digest",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "reset_entry/device_word",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "reset_entry/mirror",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "reset_entry/program_count",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "reset_entry/flags",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "warm_main/device_digest",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "warm_main/device_word",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "warm_main/mirror",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "warm_main/program_count",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "warm_main/flags",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "warm_tail/device_digest",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "warm_tail/device_word",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "warm_tail/mirror",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "warm_tail/program_count",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "warm_tail/flags",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "second_main/device_digest",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "second_main/device_word",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "second_main/mirror",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "second_main/program_count",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "second_main/flags",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "two_read_init",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "read_init_0/device_digest",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "read_init_0/device_word",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "read_init_0/mirror_zero",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "read_init_0/program_count",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "read_init_0/marker",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "read_init_0/clock",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "read_init_1/device_digest",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "read_init_1/device_word",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "read_init_1/mirror_zero",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "read_init_1/program_count",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "read_init_1/marker",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "read_init_1/clock",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "status",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "snapshots",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "clock_order",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "initial_digest",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "discard_ledger",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "target_counts",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "verify_words",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "native_shutdown_counts",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "hold_count",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "adc_count",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "keywait_count",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "checksum_relation",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "boot_markers",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "queue_idle",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "program_event",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "program_order",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "key_release",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "report_observation",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "final_state",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "program_transfer",
+      true
+    ],
+    [
+      "05293014AC/held_discard",
+      "read_init_order",
+      true
+    ]
+  ],
+  "reconstructed_device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590",
+  "cases": [
+    {
+      "rom": "04887050",
+      "stage": "early_discard",
+      "status": "PASS",
+      "mirror_offset": 825,
+      "cursor": 96,
+      "initial_device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590",
+      "snapshots": {
+        "cold_main": {
+          "pc": 53422,
+          "clock": 359982,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 254,
+          "address": 0,
+          "program_count": 0,
+          "marker": 19126,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "directed_request": {
+          "pc": 53422,
+          "clock": 359982,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 192,
+          "cursor": 254,
+          "address": 480,
+          "program_count": 0,
+          "marker": 19126,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "keyoff_request": {
+          "pc": 53422,
+          "clock": 359982,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 192,
+          "cursor": 254,
+          "address": 480,
+          "program_count": 0,
+          "marker": 19126,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "shutdown_admitted": {
+          "pc": 54104,
+          "clock": 1765400,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 4,
+          "address": 65535,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "reset_entry": {
+          "pc": 51040,
+          "clock": 3363914,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 4,
+          "address": 65535,
+          "program_count": 1,
+          "marker": 3807,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "warm_main": {
+          "pc": 53422,
+          "clock": 3715006,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 254,
+          "address": 0,
+          "program_count": 1,
+          "marker": 19125,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "warm_tail": {
+          "pc": 54034,
+          "clock": 3764594,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 0,
+          "address": 0,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "second_main": {
+          "pc": 53422,
+          "clock": 3875642,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 0,
+          "address": 0,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        }
+      },
+      "events": [
+        {
+          "event": "read_init",
+          "clock": 339034,
+          "state": {
+            "pc": 82154,
+            "clock": 339034,
+            "device": 14956,
+            "mirror": 0,
+            "flags": 0,
+            "cursor": 0,
+            "address": 0,
+            "program_count": 0,
+            "marker": 19126,
+            "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+          }
+        },
+        {
+          "event": "keyoff_request",
+          "stage": "early_discard",
+          "clock": 359982
+        },
+        {
+          "event": "program",
+          "address": 480,
+          "data": "7bd4",
+          "clock": 409438
+        },
+        {
+          "event": "modeled_key_release",
+          "clock": 3342894
+        },
+        {
+          "event": "read_init",
+          "clock": 3694298,
+          "state": {
+            "pc": 82154,
+            "clock": 3694298,
+            "device": 14956,
+            "mirror": 0,
+            "flags": 0,
+            "cursor": 0,
+            "address": 0,
+            "program_count": 1,
+            "marker": 19125,
+            "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+          }
+        }
+      ],
+      "checksums": [
+        3811,
+        3807
+      ],
+      "target_programs": 1,
+      "target_committed_programs": 0,
+      "counts": {
+        "entry": 8,
+        "qualified": 1,
+        "hold": 3,
+        "keywait": 1,
+        "rekey": 64
+      },
+      "programs": [
+        [
+          480,
+          "7bd4"
+        ]
+      ],
+      "discarded_attempt_indices": [
+        0
+      ],
+      "target_verify_words": [
+        14956,
+        14956
+      ],
+      "neutral_qspi_commands": {
+        "514": 2,
+        "0": 13,
+        "8": 1
+      },
+      "report_calls": {
+        "P1696": 559406,
+        "P1495": 3739406,
+        "P0412": 3762986
+      },
+      "last_state": {
+        "pc": 53422,
+        "clock": 3875642,
+        "device": 14956,
+        "mirror": 14956,
+        "flags": 0,
+        "cursor": 0,
+        "address": 0,
+        "program_count": 1,
+        "marker": 255,
+        "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+      }
+    },
+    {
+      "rom": "04887050",
+      "stage": "held_discard",
+      "status": "PASS",
+      "mirror_offset": 825,
+      "cursor": 96,
+      "initial_device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590",
+      "snapshots": {
+        "cold_main": {
+          "pc": 53422,
+          "clock": 359982,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 254,
+          "address": 0,
+          "program_count": 0,
+          "marker": 19126,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "directed_request": {
+          "pc": 53422,
+          "clock": 359982,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 192,
+          "cursor": 254,
+          "address": 480,
+          "program_count": 0,
+          "marker": 19126,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "keyoff_request": {
+          "pc": 53422,
+          "clock": 359982,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 192,
+          "cursor": 254,
+          "address": 480,
+          "program_count": 0,
+          "marker": 19126,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "shutdown_admitted": {
+          "pc": 54104,
+          "clock": 1765400,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 4,
+          "address": 65535,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "reset_entry": {
+          "pc": 51040,
+          "clock": 95333978,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 4,
+          "address": 65535,
+          "program_count": 1,
+          "marker": 3775,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "warm_main": {
+          "pc": 53422,
+          "clock": 95685076,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 254,
+          "address": 0,
+          "program_count": 1,
+          "marker": 19125,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "warm_tail": {
+          "pc": 54034,
+          "clock": 95734694,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 0,
+          "address": 0,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "second_main": {
+          "pc": 53422,
+          "clock": 95845710,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 0,
+          "address": 0,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        }
+      },
+      "events": [
+        {
+          "event": "read_init",
+          "clock": 339034,
+          "state": {
+            "pc": 82154,
+            "clock": 339034,
+            "device": 14956,
+            "mirror": 0,
+            "flags": 0,
+            "cursor": 0,
+            "address": 0,
+            "program_count": 0,
+            "marker": 19126,
+            "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+          }
+        },
+        {
+          "event": "keyoff_request",
+          "stage": "held_discard",
+          "clock": 359982
+        },
+        {
+          "event": "program",
+          "address": 480,
+          "data": "7bd4",
+          "clock": 409438
+        },
+        {
+          "event": "modeled_key_release",
+          "clock": 95322690
+        },
+        {
+          "event": "read_init",
+          "clock": 95664368,
+          "state": {
+            "pc": 82154,
+            "clock": 95664368,
+            "device": 14956,
+            "mirror": 0,
+            "flags": 0,
+            "cursor": 0,
+            "address": 0,
+            "program_count": 1,
+            "marker": 19125,
+            "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+          }
+        }
+      ],
+      "checksums": [
+        3779,
+        3775
+      ],
+      "target_programs": 1,
+      "target_committed_programs": 0,
+      "counts": {
+        "entry": 8,
+        "qualified": 1,
+        "hold": 244596,
+        "adc": 1,
+        "keywait": 4,
+        "rekey": 64
+      },
+      "programs": [
+        [
+          480,
+          "7bd4"
+        ]
+      ],
+      "discarded_attempt_indices": [
+        0
+      ],
+      "target_verify_words": [
+        14956,
+        14956
+      ],
+      "neutral_qspi_commands": {
+        "514": 2,
+        "0": 13,
+        "8": 1
+      },
+      "report_calls": {
+        "P1696": 559406,
+        "P1495": 95709530,
+        "P0412": 95733086
+      },
+      "last_state": {
+        "pc": 53422,
+        "clock": 95845710,
+        "device": 14956,
+        "mirror": 14956,
+        "flags": 0,
+        "cursor": 0,
+        "address": 0,
+        "program_count": 1,
+        "marker": 255,
+        "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+      }
+    },
+    {
+      "rom": "04887051",
+      "stage": "early_discard",
+      "status": "PASS",
+      "mirror_offset": 825,
+      "cursor": 96,
+      "initial_device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590",
+      "snapshots": {
+        "cold_main": {
+          "pc": 53422,
+          "clock": 359992,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 254,
+          "address": 0,
+          "program_count": 0,
+          "marker": 19126,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "directed_request": {
+          "pc": 53422,
+          "clock": 359992,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 192,
+          "cursor": 254,
+          "address": 480,
+          "program_count": 0,
+          "marker": 19126,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "keyoff_request": {
+          "pc": 53422,
+          "clock": 359992,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 192,
+          "cursor": 254,
+          "address": 480,
+          "program_count": 0,
+          "marker": 19126,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "shutdown_admitted": {
+          "pc": 54104,
+          "clock": 1765580,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 4,
+          "address": 65535,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "reset_entry": {
+          "pc": 51040,
+          "clock": 3364094,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 4,
+          "address": 65535,
+          "program_count": 1,
+          "marker": 3786,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "warm_main": {
+          "pc": 53422,
+          "clock": 3715196,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 254,
+          "address": 0,
+          "program_count": 1,
+          "marker": 19125,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "warm_tail": {
+          "pc": 54034,
+          "clock": 3765080,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 0,
+          "address": 0,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "second_main": {
+          "pc": 53422,
+          "clock": 3875840,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 0,
+          "address": 0,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        }
+      },
+      "events": [
+        {
+          "event": "read_init",
+          "clock": 338922,
+          "state": {
+            "pc": 82154,
+            "clock": 338922,
+            "device": 14956,
+            "mirror": 0,
+            "flags": 0,
+            "cursor": 0,
+            "address": 0,
+            "program_count": 0,
+            "marker": 19126,
+            "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+          }
+        },
+        {
+          "event": "keyoff_request",
+          "stage": "early_discard",
+          "clock": 359992
+        },
+        {
+          "event": "program",
+          "address": 480,
+          "data": "7bd4",
+          "clock": 409716
+        },
+        {
+          "event": "modeled_key_release",
+          "clock": 3343074
+        },
+        {
+          "event": "read_init",
+          "clock": 3694366,
+          "state": {
+            "pc": 82154,
+            "clock": 3694366,
+            "device": 14956,
+            "mirror": 0,
+            "flags": 0,
+            "cursor": 0,
+            "address": 0,
+            "program_count": 1,
+            "marker": 19125,
+            "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+          }
+        }
+      ],
+      "checksums": [
+        3790,
+        3786
+      ],
+      "target_programs": 1,
+      "target_committed_programs": 0,
+      "counts": {
+        "entry": 8,
+        "qualified": 1,
+        "hold": 3,
+        "keywait": 1,
+        "rekey": 64
+      },
+      "programs": [
+        [
+          480,
+          "7bd4"
+        ]
+      ],
+      "discarded_attempt_indices": [
+        0
+      ],
+      "target_verify_words": [
+        14956,
+        14956
+      ],
+      "neutral_qspi_commands": {
+        "514": 2,
+        "0": 13,
+        "8": 1
+      },
+      "report_calls": {
+        "P1696": 559608,
+        "P1495": 3740256,
+        "P0412": 3763520
+      },
+      "last_state": {
+        "pc": 53422,
+        "clock": 3875840,
+        "device": 14956,
+        "mirror": 14956,
+        "flags": 0,
+        "cursor": 0,
+        "address": 0,
+        "program_count": 1,
+        "marker": 255,
+        "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+      }
+    },
+    {
+      "rom": "04887051",
+      "stage": "held_discard",
+      "status": "PASS",
+      "mirror_offset": 825,
+      "cursor": 96,
+      "initial_device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590",
+      "snapshots": {
+        "cold_main": {
+          "pc": 53422,
+          "clock": 359992,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 254,
+          "address": 0,
+          "program_count": 0,
+          "marker": 19126,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "directed_request": {
+          "pc": 53422,
+          "clock": 359992,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 192,
+          "cursor": 254,
+          "address": 480,
+          "program_count": 0,
+          "marker": 19126,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "keyoff_request": {
+          "pc": 53422,
+          "clock": 359992,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 192,
+          "cursor": 254,
+          "address": 480,
+          "program_count": 0,
+          "marker": 19126,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "shutdown_admitted": {
+          "pc": 54104,
+          "clock": 1765580,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 4,
+          "address": 65535,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "reset_entry": {
+          "pc": 51040,
+          "clock": 95334158,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 4,
+          "address": 65535,
+          "program_count": 1,
+          "marker": 3754,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "warm_main": {
+          "pc": 53422,
+          "clock": 95685266,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 254,
+          "address": 0,
+          "program_count": 1,
+          "marker": 19125,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "warm_tail": {
+          "pc": 54034,
+          "clock": 95735204,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 0,
+          "address": 0,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "second_main": {
+          "pc": 53422,
+          "clock": 95845900,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 0,
+          "address": 0,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        }
+      },
+      "events": [
+        {
+          "event": "read_init",
+          "clock": 338922,
+          "state": {
+            "pc": 82154,
+            "clock": 338922,
+            "device": 14956,
+            "mirror": 0,
+            "flags": 0,
+            "cursor": 0,
+            "address": 0,
+            "program_count": 0,
+            "marker": 19126,
+            "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+          }
+        },
+        {
+          "event": "keyoff_request",
+          "stage": "held_discard",
+          "clock": 359992
+        },
+        {
+          "event": "program",
+          "address": 480,
+          "data": "7bd4",
+          "clock": 409716
+        },
+        {
+          "event": "modeled_key_release",
+          "clock": 95322870
+        },
+        {
+          "event": "read_init",
+          "clock": 95664436,
+          "state": {
+            "pc": 82154,
+            "clock": 95664436,
+            "device": 14956,
+            "mirror": 0,
+            "flags": 0,
+            "cursor": 0,
+            "address": 0,
+            "program_count": 1,
+            "marker": 19125,
+            "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+          }
+        }
+      ],
+      "checksums": [
+        3758,
+        3754
+      ],
+      "target_programs": 1,
+      "target_committed_programs": 0,
+      "counts": {
+        "entry": 8,
+        "qualified": 1,
+        "hold": 244596,
+        "adc": 1,
+        "keywait": 4,
+        "rekey": 64
+      },
+      "programs": [
+        [
+          480,
+          "7bd4"
+        ]
+      ],
+      "discarded_attempt_indices": [
+        0
+      ],
+      "target_verify_words": [
+        14956,
+        14956
+      ],
+      "neutral_qspi_commands": {
+        "514": 2,
+        "0": 13,
+        "8": 1
+      },
+      "report_calls": {
+        "P1696": 559608,
+        "P1495": 95710380,
+        "P0412": 95733644
+      },
+      "last_state": {
+        "pc": 53422,
+        "clock": 95845900,
+        "device": 14956,
+        "mirror": 14956,
+        "flags": 0,
+        "cursor": 0,
+        "address": 0,
+        "program_count": 1,
+        "marker": 255,
+        "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+      }
+    },
+    {
+      "rom": "05293013AC",
+      "stage": "early_discard",
+      "status": "PASS",
+      "mirror_offset": 851,
+      "cursor": 92,
+      "initial_device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590",
+      "snapshots": {
+        "cold_main": {
+          "pc": 53742,
+          "clock": 370992,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 254,
+          "address": 0,
+          "program_count": 0,
+          "marker": 19126,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "directed_request": {
+          "pc": 53742,
+          "clock": 370992,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 192,
+          "cursor": 254,
+          "address": 480,
+          "program_count": 0,
+          "marker": 19126,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "keyoff_request": {
+          "pc": 53742,
+          "clock": 370992,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 192,
+          "cursor": 254,
+          "address": 480,
+          "program_count": 0,
+          "marker": 19126,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "shutdown_admitted": {
+          "pc": 54428,
+          "clock": 1767082,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 104,
+          "address": 65535,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "reset_entry": {
+          "pc": 51296,
+          "clock": 3368860,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 104,
+          "address": 65535,
+          "program_count": 1,
+          "marker": 3798,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "warm_main": {
+          "pc": 53742,
+          "clock": 3729500,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 254,
+          "address": 0,
+          "program_count": 1,
+          "marker": 19125,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "warm_tail": {
+          "pc": 54358,
+          "clock": 3779066,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 0,
+          "address": 0,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "second_main": {
+          "pc": 53742,
+          "clock": 3882198,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 0,
+          "address": 0,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        }
+      },
+      "events": [
+        {
+          "event": "read_init",
+          "clock": 342172,
+          "state": {
+            "pc": 95104,
+            "clock": 342172,
+            "device": 14956,
+            "mirror": 0,
+            "flags": 0,
+            "cursor": 0,
+            "address": 0,
+            "program_count": 0,
+            "marker": 19126,
+            "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+          }
+        },
+        {
+          "event": "keyoff_request",
+          "stage": "early_discard",
+          "clock": 370992
+        },
+        {
+          "event": "program",
+          "address": 480,
+          "data": "7bd4",
+          "clock": 420056
+        },
+        {
+          "event": "modeled_key_release",
+          "clock": 3344576
+        },
+        {
+          "event": "read_init",
+          "clock": 3700662,
+          "state": {
+            "pc": 95104,
+            "clock": 3700662,
+            "device": 14956,
+            "mirror": 0,
+            "flags": 0,
+            "cursor": 0,
+            "address": 0,
+            "program_count": 1,
+            "marker": 19125,
+            "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+          }
+        }
+      ],
+      "checksums": [
+        3802,
+        3798
+      ],
+      "target_programs": 1,
+      "target_committed_programs": 0,
+      "counts": {
+        "entry": 8,
+        "qualified": 1,
+        "hold": 3,
+        "keywait": 1,
+        "rekey": 64
+      },
+      "programs": [
+        [
+          480,
+          "7bd4"
+        ]
+      ],
+      "discarded_attempt_indices": [
+        0
+      ],
+      "target_verify_words": [
+        14956,
+        14956
+      ],
+      "neutral_qspi_commands": {
+        "514": 2,
+        "0": 13,
+        "8": 1
+      },
+      "report_calls": {
+        "P1696": 561452,
+        "P1495": 3755126,
+        "P0412": 3777506
+      },
+      "last_state": {
+        "pc": 53742,
+        "clock": 3882198,
+        "device": 14956,
+        "mirror": 14956,
+        "flags": 0,
+        "cursor": 0,
+        "address": 0,
+        "program_count": 1,
+        "marker": 255,
+        "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+      }
+    },
+    {
+      "rom": "05293013AC",
+      "stage": "held_discard",
+      "status": "PASS",
+      "mirror_offset": 851,
+      "cursor": 92,
+      "initial_device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590",
+      "snapshots": {
+        "cold_main": {
+          "pc": 53742,
+          "clock": 370992,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 254,
+          "address": 0,
+          "program_count": 0,
+          "marker": 19126,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "directed_request": {
+          "pc": 53742,
+          "clock": 370992,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 192,
+          "cursor": 254,
+          "address": 480,
+          "program_count": 0,
+          "marker": 19126,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "keyoff_request": {
+          "pc": 53742,
+          "clock": 370992,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 192,
+          "cursor": 254,
+          "address": 480,
+          "program_count": 0,
+          "marker": 19126,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "shutdown_admitted": {
+          "pc": 54428,
+          "clock": 1767082,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 104,
+          "address": 65535,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "reset_entry": {
+          "pc": 51296,
+          "clock": 132161780,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 104,
+          "address": 65535,
+          "program_count": 1,
+          "marker": 3766,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "warm_main": {
+          "pc": 53742,
+          "clock": 132522426,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 254,
+          "address": 0,
+          "program_count": 1,
+          "marker": 19125,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "warm_tail": {
+          "pc": 54358,
+          "clock": 132572046,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 0,
+          "address": 0,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "second_main": {
+          "pc": 53742,
+          "clock": 132675146,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 0,
+          "address": 0,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        }
+      },
+      "events": [
+        {
+          "event": "read_init",
+          "clock": 342172,
+          "state": {
+            "pc": 95104,
+            "clock": 342172,
+            "device": 14956,
+            "mirror": 0,
+            "flags": 0,
+            "cursor": 0,
+            "address": 0,
+            "program_count": 0,
+            "marker": 19126,
+            "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+          }
+        },
+        {
+          "event": "keyoff_request",
+          "stage": "held_discard",
+          "clock": 370992
+        },
+        {
+          "event": "program",
+          "address": 480,
+          "data": "7bd4",
+          "clock": 420056
+        },
+        {
+          "event": "modeled_key_release",
+          "clock": 132148860
+        },
+        {
+          "event": "read_init",
+          "clock": 132493588,
+          "state": {
+            "pc": 95104,
+            "clock": 132493588,
+            "device": 14956,
+            "mirror": 0,
+            "flags": 0,
+            "cursor": 0,
+            "address": 0,
+            "program_count": 1,
+            "marker": 19125,
+            "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+          }
+        }
+      ],
+      "checksums": [
+        3770,
+        3766
+      ],
+      "target_programs": 1,
+      "target_committed_programs": 0,
+      "counts": {
+        "entry": 8,
+        "qualified": 1,
+        "hold": 342529,
+        "adc": 1,
+        "keywait": 4,
+        "rekey": 64
+      },
+      "programs": [
+        [
+          480,
+          "7bd4"
+        ]
+      ],
+      "discarded_attempt_indices": [
+        0
+      ],
+      "target_verify_words": [
+        14956,
+        14956
+      ],
+      "neutral_qspi_commands": {
+        "514": 2,
+        "0": 13,
+        "8": 1
+      },
+      "report_calls": {
+        "P1696": 561452,
+        "P1495": 132548106,
+        "P0412": 132570486
+      },
+      "last_state": {
+        "pc": 53742,
+        "clock": 132675146,
+        "device": 14956,
+        "mirror": 14956,
+        "flags": 0,
+        "cursor": 0,
+        "address": 0,
+        "program_count": 1,
+        "marker": 255,
+        "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+      }
+    },
+    {
+      "rom": "05293014AC",
+      "stage": "early_discard",
+      "status": "PASS",
+      "mirror_offset": 851,
+      "cursor": 92,
+      "initial_device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590",
+      "snapshots": {
+        "cold_main": {
+          "pc": 53742,
+          "clock": 371012,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 254,
+          "address": 0,
+          "program_count": 0,
+          "marker": 19126,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "directed_request": {
+          "pc": 53742,
+          "clock": 371012,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 192,
+          "cursor": 254,
+          "address": 480,
+          "program_count": 0,
+          "marker": 19126,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "keyoff_request": {
+          "pc": 53742,
+          "clock": 371012,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 192,
+          "cursor": 254,
+          "address": 480,
+          "program_count": 0,
+          "marker": 19126,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "shutdown_admitted": {
+          "pc": 54428,
+          "clock": 1766892,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 104,
+          "address": 65535,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "reset_entry": {
+          "pc": 51296,
+          "clock": 3368670,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 104,
+          "address": 65535,
+          "program_count": 1,
+          "marker": 3853,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "warm_main": {
+          "pc": 53742,
+          "clock": 3729300,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 254,
+          "address": 0,
+          "program_count": 1,
+          "marker": 19125,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "warm_tail": {
+          "pc": 54358,
+          "clock": 3778570,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 0,
+          "address": 0,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "second_main": {
+          "pc": 53742,
+          "clock": 3882022,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 0,
+          "address": 0,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        }
+      },
+      "events": [
+        {
+          "event": "read_init",
+          "clock": 342314,
+          "state": {
+            "pc": 95104,
+            "clock": 342314,
+            "device": 14956,
+            "mirror": 0,
+            "flags": 0,
+            "cursor": 0,
+            "address": 0,
+            "program_count": 0,
+            "marker": 19126,
+            "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+          }
+        },
+        {
+          "event": "keyoff_request",
+          "stage": "early_discard",
+          "clock": 371012
+        },
+        {
+          "event": "program",
+          "address": 480,
+          "data": "7bd4",
+          "clock": 419808
+        },
+        {
+          "event": "modeled_key_release",
+          "clock": 3344386
+        },
+        {
+          "event": "read_init",
+          "clock": 3700584,
+          "state": {
+            "pc": 95104,
+            "clock": 3700584,
+            "device": 14956,
+            "mirror": 0,
+            "flags": 0,
+            "cursor": 0,
+            "address": 0,
+            "program_count": 1,
+            "marker": 19125,
+            "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+          }
+        }
+      ],
+      "checksums": [
+        3857,
+        3853
+      ],
+      "target_programs": 1,
+      "target_committed_programs": 0,
+      "counts": {
+        "entry": 8,
+        "qualified": 1,
+        "hold": 3,
+        "keywait": 1,
+        "rekey": 64
+      },
+      "programs": [
+        [
+          480,
+          "7bd4"
+        ]
+      ],
+      "discarded_attempt_indices": [
+        0
+      ],
+      "target_verify_words": [
+        14956,
+        14956
+      ],
+      "neutral_qspi_commands": {
+        "514": 2,
+        "0": 13,
+        "8": 1
+      },
+      "report_calls": {
+        "P1696": 561216,
+        "P1495": 3754266,
+        "P0412": 3776962
+      },
+      "last_state": {
+        "pc": 53742,
+        "clock": 3882022,
+        "device": 14956,
+        "mirror": 14956,
+        "flags": 0,
+        "cursor": 0,
+        "address": 0,
+        "program_count": 1,
+        "marker": 255,
+        "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+      }
+    },
+    {
+      "rom": "05293014AC",
+      "stage": "held_discard",
+      "status": "PASS",
+      "mirror_offset": 851,
+      "cursor": 92,
+      "initial_device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590",
+      "snapshots": {
+        "cold_main": {
+          "pc": 53742,
+          "clock": 371012,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 254,
+          "address": 0,
+          "program_count": 0,
+          "marker": 19126,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "directed_request": {
+          "pc": 53742,
+          "clock": 371012,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 192,
+          "cursor": 254,
+          "address": 480,
+          "program_count": 0,
+          "marker": 19126,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "keyoff_request": {
+          "pc": 53742,
+          "clock": 371012,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 192,
+          "cursor": 254,
+          "address": 480,
+          "program_count": 0,
+          "marker": 19126,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "shutdown_admitted": {
+          "pc": 54428,
+          "clock": 1766892,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 104,
+          "address": 65535,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "reset_entry": {
+          "pc": 51296,
+          "clock": 132161590,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 104,
+          "address": 65535,
+          "program_count": 1,
+          "marker": 3821,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "warm_main": {
+          "pc": 53742,
+          "clock": 132522226,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 254,
+          "address": 0,
+          "program_count": 1,
+          "marker": 19125,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "warm_tail": {
+          "pc": 54358,
+          "clock": 132571526,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 0,
+          "address": 0,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        },
+        "second_main": {
+          "pc": 53742,
+          "clock": 132674946,
+          "device": 14956,
+          "mirror": 14956,
+          "flags": 0,
+          "cursor": 0,
+          "address": 0,
+          "program_count": 1,
+          "marker": 255,
+          "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+        }
+      },
+      "events": [
+        {
+          "event": "read_init",
+          "clock": 342314,
+          "state": {
+            "pc": 95104,
+            "clock": 342314,
+            "device": 14956,
+            "mirror": 0,
+            "flags": 0,
+            "cursor": 0,
+            "address": 0,
+            "program_count": 0,
+            "marker": 19126,
+            "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+          }
+        },
+        {
+          "event": "keyoff_request",
+          "stage": "held_discard",
+          "clock": 371012
+        },
+        {
+          "event": "program",
+          "address": 480,
+          "data": "7bd4",
+          "clock": 419808
+        },
+        {
+          "event": "modeled_key_release",
+          "clock": 132148670
+        },
+        {
+          "event": "read_init",
+          "clock": 132493510,
+          "state": {
+            "pc": 95104,
+            "clock": 132493510,
+            "device": 14956,
+            "mirror": 0,
+            "flags": 0,
+            "cursor": 0,
+            "address": 0,
+            "program_count": 1,
+            "marker": 19125,
+            "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+          }
+        }
+      ],
+      "checksums": [
+        3825,
+        3821
+      ],
+      "target_programs": 1,
+      "target_committed_programs": 0,
+      "counts": {
+        "entry": 8,
+        "qualified": 1,
+        "hold": 342529,
+        "adc": 1,
+        "keywait": 4,
+        "rekey": 64
+      },
+      "programs": [
+        [
+          480,
+          "7bd4"
+        ]
+      ],
+      "discarded_attempt_indices": [
+        0
+      ],
+      "target_verify_words": [
+        14956,
+        14956
+      ],
+      "neutral_qspi_commands": {
+        "514": 2,
+        "0": 13,
+        "8": 1
+      },
+      "report_calls": {
+        "P1696": 561216,
+        "P1495": 132547246,
+        "P0412": 132569918
+      },
+      "last_state": {
+        "pc": 53742,
+        "clock": 132674946,
+        "device": 14956,
+        "mirror": 14956,
+        "flags": 0,
+        "cursor": 0,
+        "address": 0,
+        "program_count": 1,
+        "marker": 255,
+        "device_sha256": "2692a434716c1ed449fdac64ca4a1c088a61f232c914464a1dafa0492787f590"
+      }
+    }
+  ],
+  "recognized_transfers": 1276,
+  "neutral_completions": 128,
+  "reviewer_new_native_executions": 0,
+  "new_independent_history_credit": 0,
+  "limitations": [
+    "raw ROM bytes absent",
+    "full RAM snapshots absent; checksum arithmetic runner-asserted",
+    "supplied discarded write outcome, no physical device qualification"
+  ]
+}
