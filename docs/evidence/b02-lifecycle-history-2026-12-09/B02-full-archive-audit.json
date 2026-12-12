@@ -1,0 +1,497 @@
+{
+  "archive": {
+    "file": "B02.rar",
+    "bytes": 114197,
+    "sha256": "a50aade13831972d371627ef8b5246f00c819a82055f2970612739ce82a8ab98"
+  },
+  "checks": {
+    "syntax": 13,
+    "rar_crc": 14,
+    "zip_crc": 14,
+    "members": 41,
+    "declared_hash": 27,
+    "json_row_exact": 178,
+    "summary": 13,
+    "text_row_exact": 75,
+    "text_only_pass": 18
+  },
+  "counts": {
+    "reported_pass": 270,
+    "series_credit": 269
+  },
+  "historical_hashes_compared": 4,
+  "entries": [
+    {
+      "file": "B02_TRIM_WARM_RUN_PACKAGE.zip",
+      "bytes": 7113,
+      "sha256": "c274ee9531720bc143a3b14c6fe72beb5ea1714fcbcfb1b5eb892e64fa9a9087",
+      "rar_crc": true,
+      "zip_crc": true,
+      "members": [
+        {
+          "name": "run_b02_trim_warm.py",
+          "bytes": 11326,
+          "sha256": "11253cb26c90de5be3272ee9308cf24bcec3dcea2b9b514309d8b426a3d469a9",
+          "syntax": "PASS"
+        },
+        {
+          "name": "stock_05269854_trim_warm_audit.py",
+          "bytes": 5176,
+          "sha256": "02fcae4f4743bef776abf2fccc7665a237a861f2cf73a6fc15a6f00649fc98cb",
+          "syntax": "PASS"
+        },
+        {
+          "name": "B02_TRIM_WARM_LAUNCH_README.txt",
+          "bytes": 1456,
+          "sha256": "0d086de819eafe571422112d660ef1bd8126f4082f7629fe5b270af7e1acaad7"
+        }
+      ],
+      "status": "PREPARATION",
+      "count_credit": 0
+    },
+    {
+      "file": "B02_WRITER_COMPETE_NATIVE_20261209_214416_858481.zip",
+      "bytes": 21376,
+      "sha256": "75b84021f0d4dce5da2882b777091c761e3c540942853d37b55306cc3095dbb2",
+      "rar_crc": true,
+      "zip_crc": true,
+      "members": [
+        {
+          "name": "full.log",
+          "bytes": 317401,
+          "sha256": "20f6b29eb523b1ccbcb9a95233a7315631026a9509ded13b43cf55946e1efa4e"
+        },
+        {
+          "name": "result.json",
+          "bytes": 45188,
+          "sha256": "778a38ef8373cd36e02b83e1a162a111afe83eb74fd7121910b969fa42bf3df7"
+        },
+        {
+          "name": "run_b02_writer_compete_batch.py",
+          "bytes": 10904,
+          "sha256": "cbbce81f4c79c29b2e7326bd7fcf74cfae0782c3c28bf18223f5d2fd2cf2b545",
+          "syntax": "PASS"
+        }
+      ],
+      "id": "B02-WRITER-COMPETE-BATCH-06",
+      "status": "PASS",
+      "reported_pass": 48,
+      "planned": 48,
+      "stock_pin": "804af3afbc053940aba680dd3c234df2c558ce55",
+      "rom_sha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38",
+      "python": "3.14.4",
+      "record_check": "exact structured JSON/log equality",
+      "count_credit": 48,
+      "previous_archive_hash_match": true
+    },
+    {
+      "file": "B02_WRITER_KEYOFF_07A_NATIVE_20261209_221423_120624.zip",
+      "bytes": 16755,
+      "sha256": "3e821d06698142a81e5bc2409cad013c3691fb8a15da87591c83edf388d20e0a",
+      "rar_crc": true,
+      "zip_crc": true,
+      "members": [
+        {
+          "name": "full.log",
+          "bytes": 188242,
+          "sha256": "c54a2f2b391efbda9cabff8961a2d47bdecaf87baf84f17b1102a515f070e951"
+        },
+        {
+          "name": "result.json",
+          "bytes": 210575,
+          "sha256": "a3b2f599b6f78e9a877c9111a9964a65917b2eaf9d1d8ddda7493950fe42af24"
+        },
+        {
+          "name": "run_b02_writer_keyoff_batch_07a.py",
+          "bytes": 11301,
+          "sha256": "9e0fa9eeb5751a40f3f17fe5bea0d2e091205219fd0fef1cae6d8d10cda304ca",
+          "syntax": "PASS"
+        }
+      ],
+      "id": "B02-WRITER-KEYOFF-BATCH-07A",
+      "status": "PASS",
+      "reported_pass": 48,
+      "planned": 48,
+      "stock_pin": "804af3afbc053940aba680dd3c234df2c558ce55",
+      "rom_sha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38",
+      "python": "3.14.4",
+      "record_check": "exact structured JSON/log equality",
+      "count_credit": 48,
+      "previous_archive_hash_match": true
+    },
+    {
+      "file": "B02_ARBITRATION_BATCH_NATIVE_20261209_211541_534494.zip",
+      "bytes": 6219,
+      "sha256": "52d125c0a50969ccc406888edfa44b0b3a0a711830cb8bb977f7dcf335c3a060",
+      "rar_crc": true,
+      "zip_crc": true,
+      "members": [
+        {
+          "name": "full.log",
+          "bytes": 11335,
+          "sha256": "beed8c4ec7d86310c19f65abbd7ea2ff59620469741c343e9a1f610f8ad685f3"
+        },
+        {
+          "name": "result.json",
+          "bytes": 4647,
+          "sha256": "15a1068fb7747f8965b6a1669ba4673eb06a3fc1c3718faa3990241be243ccaa"
+        },
+        {
+          "name": "run_b02_arbitration_batch.py",
+          "bytes": 9511,
+          "sha256": "af6fdafebfe79ae2956c845aa8253f013010c68aec46bfb273ac60a851e63720",
+          "syntax": "PASS"
+        }
+      ],
+      "id": "B02-ARBITRATION-BATCH-04",
+      "status": "RUN_FAILED",
+      "reported_pass": 38,
+      "planned": 39,
+      "stock_pin": "804af3afbc053940aba680dd3c234df2c558ce55",
+      "rom_sha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38",
+      "python": "3.14.4",
+      "record_check": "exact case/group/status log lines",
+      "count_credit": 38
+    },
+    {
+      "file": "B02_ARBITRATION_TRACE_NATIVE_20261209_212135_826171.zip",
+      "bytes": 7434,
+      "sha256": "97f3ecf771383e521105abf4980510271eeebd12cc248f09b3c05c4bae10fbc5",
+      "rar_crc": true,
+      "zip_crc": true,
+      "members": [
+        {
+          "name": "full.log",
+          "bytes": 43720,
+          "sha256": "9988dc579176743c0c6ce97465349fe96017c4d8ceb33de23500f4958ba80eb8"
+        },
+        {
+          "name": "result.json",
+          "bytes": 814,
+          "sha256": "a2105c45044acdffc97240475e5148d85af277b6486a6f291a5cc21ed42d6897"
+        },
+        {
+          "name": "run_b02_arbitration_trace.py",
+          "bytes": 9278,
+          "sha256": "4525b91476b5fd8dd8600c9e847461d57af471e37b10f9a99cd3e9d6e70fd3d9",
+          "syntax": "PASS"
+        }
+      ],
+      "id": "B02-ARBITRATION-TRACE-04A",
+      "status": "PASS",
+      "reported_pass": 1,
+      "planned": 1,
+      "stock_pin": "804af3afbc053940aba680dd3c234df2c558ce55",
+      "rom_sha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38",
+      "python": "3.14.4",
+      "record_check": "exact case/group/status log lines",
+      "count_credit": 0
+    },
+    {
+      "file": "B02_ASD_LIFECYCLE_NATIVE_20261210_063116_409939.zip",
+      "bytes": 11290,
+      "sha256": "ccda423498bff653443af2da2a7e7bc6d072662af99e5bcbbff583a4ddb5dd64",
+      "rar_crc": true,
+      "zip_crc": true,
+      "members": [
+        {
+          "name": "full.log",
+          "bytes": 187152,
+          "sha256": "c25a45dd112c155d4da83c993dfb98997fec6fdb14bff892fdd80193f95bd678"
+        },
+        {
+          "name": "result.json",
+          "bytes": 64184,
+          "sha256": "eb555c564f52959241920ee50f5d24fbbd6d59ef5ddad8e1751d35e5d23e2de7"
+        },
+        {
+          "name": "run_b02_asd_lifecycle.py",
+          "bytes": 10600,
+          "sha256": "6ea745a73f5d92e940ff7078dc78cda5bbd35786aa2b8d993adffd8a9c3efbe2",
+          "syntax": "PASS"
+        }
+      ],
+      "id": "B02-ASD-LIFECYCLE-09",
+      "status": "PASS",
+      "reported_pass": 15,
+      "planned": 15,
+      "stock_pin": "804af3afbc053940aba680dd3c234df2c558ce55",
+      "rom_sha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38",
+      "python": "3.14.4",
+      "record_check": "exact structured JSON/log equality",
+      "count_credit": 15,
+      "previous_archive_hash_match": true
+    },
+    {
+      "file": "B02_CAM_CLEAR_WARM_NATIVE_20261209_223750_991620.zip",
+      "bytes": 9687,
+      "sha256": "2b311b2955ea2fda5881786e844c63f5a1c4472b6935b0f501a46757cfc50ae7",
+      "rar_crc": true,
+      "zip_crc": true,
+      "members": [
+        {
+          "name": "full.log",
+          "bytes": 130759,
+          "sha256": "844f3c6d65632cb32e5bd77f26819b5423a9dbbc78975e95f2363d3d8aecd07a"
+        },
+        {
+          "name": "result.json",
+          "bytes": 75782,
+          "sha256": "c6ab37a169e699a02433c347e08b8ae79884fc2ee901d65a510546bb788860ea"
+        },
+        {
+          "name": "run_b02_cam_clear_warm.py",
+          "bytes": 10191,
+          "sha256": "237e291b3cbea7f05d23fcc940f512195a36e490b188811c02baf86de0477c52",
+          "syntax": "PASS"
+        }
+      ],
+      "id": "B02-CAM-CLEAR-WARM-08",
+      "status": "PASS",
+      "reported_pass": 25,
+      "planned": 25,
+      "stock_pin": "804af3afbc053940aba680dd3c234df2c558ce55",
+      "rom_sha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38",
+      "python": "3.14.4",
+      "record_check": "exact structured JSON/log equality",
+      "count_credit": 25,
+      "previous_archive_hash_match": true
+    },
+    {
+      "file": "B02_LIFECYCLE_BATCH_NATIVE_20261209_205811_241647.zip",
+      "bytes": 6642,
+      "sha256": "90b0164d5d59f7d06aba6babdaf9e1a130078d2452c5f931e545b53e46ffdbac",
+      "rar_crc": true,
+      "zip_crc": true,
+      "members": [
+        {
+          "name": "full.log",
+          "bytes": 25520,
+          "sha256": "9bd68a54679b8acbcc8480909b85f5ae4f6d3429911a925c01210a72dc667a94"
+        },
+        {
+          "name": "result.json",
+          "bytes": 4040,
+          "sha256": "7a8001388e14d3dbe125e709d13daa1377f1b649111eec4ff2f9acbdf2033303"
+        },
+        {
+          "name": "run_b02_lifecycle_batch.py",
+          "bytes": 11058,
+          "sha256": "0dba8905d3692f3e4355fae6e0f9ec6c9178e2fab0b31f41ed510505a185b5b3",
+          "syntax": "PASS"
+        }
+      ],
+      "id": "B02-LIFECYCLE-BATCH-03",
+      "status": "PASS",
+      "reported_pass": 35,
+      "planned": 35,
+      "stock_pin": "804af3afbc053940aba680dd3c234df2c558ce55",
+      "rom_sha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38",
+      "python": "3.14.4",
+      "record_check": "exact case/group/status log lines",
+      "count_credit": 35
+    },
+    {
+      "file": "B02_OUTPUT_COUNTER_NATIVE_20261209_194732_575200.zip",
+      "bytes": 3601,
+      "sha256": "1866dfa8ea069eea2a49f1e676f4de835aaf428b94e1df9882cf8bf9f31450ef",
+      "rar_crc": true,
+      "zip_crc": true,
+      "members": [
+        {
+          "name": "full.log",
+          "bytes": 848,
+          "sha256": "c1db11492f0d19e8e2720ecacbf09c3eb0a753a928bfd01262086e9365d2998a"
+        },
+        {
+          "name": "result.json",
+          "bytes": 663,
+          "sha256": "9d9424274c1c0641d1cd79dad2e38c10c217050d4cf6467ee41e35c8a0c1b234"
+        },
+        {
+          "name": "run_b02_output_counter.py",
+          "bytes": 5780,
+          "sha256": "701b040cd87b2e066b6790354f7c71c6de5ed39eef2beaf852bbd59eee02f2de",
+          "syntax": "PASS"
+        }
+      ],
+      "id": "B02-OUTPUT-COUNTER-01",
+      "status": "PASS",
+      "reported_pass": 7,
+      "planned": null,
+      "stock_pin": "804af3afbc053940aba680dd3c234df2c558ce55",
+      "rom_sha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38",
+      "python": "3.14.4",
+      "record_check": "text-only individual PASS count; no case array",
+      "count_credit": 7
+    },
+    {
+      "file": "B02_OUTPUT_EEEE_NATIVE_20261209_201944_243521.zip",
+      "bytes": 3984,
+      "sha256": "c4cbde5d087a59152a228916eec282384ea0af300d026569a64e77ee5545dae2",
+      "rar_crc": true,
+      "zip_crc": true,
+      "members": [
+        {
+          "name": "full.log",
+          "bytes": 1258,
+          "sha256": "bc7717fdb5028f7c337881d8dd9f31333b6d5e9a4718b53fa73fa6f5ebfe23c9"
+        },
+        {
+          "name": "result.json",
+          "bytes": 660,
+          "sha256": "d9bf44cf3698b69d8def9342dd175ea1ac8ae30d67c98506c8994f9fe8116a14"
+        },
+        {
+          "name": "run_b02_output_eeee.py",
+          "bytes": 7147,
+          "sha256": "a31393b33f5275db788202a44956e68b1fa5304a5f2880286d605ab708c0ff5a",
+          "syntax": "PASS"
+        }
+      ],
+      "id": "B02-OUTPUT-EEEE-01",
+      "status": "PASS",
+      "reported_pass": 3,
+      "planned": null,
+      "stock_pin": "804af3afbc053940aba680dd3c234df2c558ce55",
+      "rom_sha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38",
+      "python": "3.14.4",
+      "record_check": "text-only individual PASS count; no case array",
+      "count_credit": 3
+    },
+    {
+      "file": "B02_OUTPUT_EEEE_WARM_NATIVE_20261209_203926_297283.zip",
+      "bytes": 4953,
+      "sha256": "fb530ea57dc52e51508e30ece3c839bb4f9a3c3d507a0e1223a5542a8055f8cc",
+      "rar_crc": true,
+      "zip_crc": true,
+      "members": [
+        {
+          "name": "full.log",
+          "bytes": 4712,
+          "sha256": "c789f385bfdd1e3abc869de261fca91f3badae7e7d5afee7cd052ad6c5c7b8e8"
+        },
+        {
+          "name": "result.json",
+          "bytes": 665,
+          "sha256": "18247f50dffd1a668c61ff43e60e5e2709ed5f588d47d717724dd62bb8a22021"
+        },
+        {
+          "name": "run_b02_output_eeee_warm.py",
+          "bytes": 8947,
+          "sha256": "a7a12500ea70ea25ea34a87e5a2ad0efd468a556ba904adc691cfcfe334cca95",
+          "syntax": "PASS"
+        }
+      ],
+      "id": "B02-OUTPUT-EEEE-WARM-02",
+      "status": "PASS",
+      "reported_pass": 4,
+      "planned": null,
+      "stock_pin": "804af3afbc053940aba680dd3c234df2c558ce55",
+      "rom_sha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38",
+      "python": "3.14.4",
+      "record_check": "text-only individual PASS count; no case array",
+      "count_credit": 4
+    },
+    {
+      "file": "B02_TRIM_PHASE_NATIVE_20261209_212907_682375.zip",
+      "bytes": 8255,
+      "sha256": "0e1c6d201737e99fc1ae6e27933851276ce4e599e777c46e71e0f7fcf8e381e2",
+      "rar_crc": true,
+      "zip_crc": true,
+      "members": [
+        {
+          "name": "full.log",
+          "bytes": 90249,
+          "sha256": "e88d268dc534e7b8ecc3ed0affc28c112f6f83c9b3518cedc1bedf542ad7fa7e"
+        },
+        {
+          "name": "result.json",
+          "bytes": 26568,
+          "sha256": "6a6efdfe7d3a6efc789472090a607ba781cd6df694816e41808e3b907bb9f3c5"
+        },
+        {
+          "name": "run_b02_trim_phase_batch.py",
+          "bytes": 8090,
+          "sha256": "bc35d555a271e81cf882d47f4047b37d63baf8a74372f8f43faeb3427d314feb",
+          "syntax": "PASS"
+        }
+      ],
+      "id": "B02-TRIM-PHASE-BATCH-05",
+      "status": "PASS",
+      "reported_pass": 42,
+      "planned": 42,
+      "stock_pin": "804af3afbc053940aba680dd3c234df2c558ce55",
+      "rom_sha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38",
+      "python": "3.14.4",
+      "record_check": "exact structured JSON/log equality",
+      "count_credit": 42
+    },
+    {
+      "file": "B02_TRIM_WARM_NATIVE_20261209_193523_950969.zip",
+      "bytes": 1446,
+      "sha256": "2533dae37bf403dd082c2a2d8a92ef7b781a0ff5c3af2eb9705c0479023e8395",
+      "rar_crc": true,
+      "zip_crc": true,
+      "members": [
+        {
+          "name": "full.log",
+          "bytes": 1762,
+          "sha256": "768810f70a95941fdf69071103fc5a33dc237fb4c3f32f50093cfd42348844b9"
+        },
+        {
+          "name": "result.json",
+          "bytes": 793,
+          "sha256": "3bed9149f1cf95b8ebe06a3933d755515850a2e0404962a05570240ddfce70fd"
+        }
+      ],
+      "id": "B02-TRIM-WARM-02",
+      "status": "BLOCKED",
+      "reported_pass": 0,
+      "planned": null,
+      "stock_pin": "804af3afbc053940aba680dd3c234df2c558ce55",
+      "rom_sha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38",
+      "python": "3.14.3",
+      "record_check": "blocked preflight; zero native cases",
+      "count_credit": 0
+    },
+    {
+      "file": "B02_TRIM_WARM_NATIVE_20261209_193801_400101.zip",
+      "bytes": 3276,
+      "sha256": "3f9bce90a89baf0fdc60a22d437043d284f87f840561f96336d1e831a7367028",
+      "rar_crc": true,
+      "zip_crc": true,
+      "members": [
+        {
+          "name": "full.log",
+          "bytes": 8572,
+          "sha256": "51fbfb1a4b4405e552ededc4ee4d459fcfd8905b51f2ce974a981ca5959ee88b"
+        },
+        {
+          "name": "native.log",
+          "bytes": 5390,
+          "sha256": "1da03434003509dd30b4121d185a9e4712999d22b8e585bc9a51c6dbb2fd4dfa"
+        },
+        {
+          "name": "result.json",
+          "bytes": 1074,
+          "sha256": "addd5147edfd899ef31e2c70a8771e06b8e93e13cd2b9908c8d6ba5559f5b07a"
+        }
+      ],
+      "id": "B02-TRIM-WARM-02",
+      "status": "PASS",
+      "reported_pass": 4,
+      "planned": null,
+      "stock_pin": "804af3afbc053940aba680dd3c234df2c558ce55",
+      "rom_sha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38",
+      "python": "3.14.4",
+      "record_check": "text-only individual PASS count; no case array",
+      "count_credit": 4
+    }
+  ],
+  "limitations": [
+    "Archive integrity and internal consistency only; no emulator execution, raw ROM, checkout or physical testing.",
+    "Series accounting excludes the 04A diagnostic repeat. Distinct cross-series initial states and central registry equivalence not globally established.",
+    "The failed 04 diagnostic trace is retained and 04A is its successful follow-up, not additional coverage."
+  ]
+}
