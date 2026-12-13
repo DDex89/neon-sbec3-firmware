@@ -67,3 +67,18 @@ Evidence ID B04-CRANKFUEL-METADATA-OBSERVATION-20261213. Group 04 baseline 0e4e4
 Each AI/AJ/F/G image contributed 256 cases; for each of the four bytes there were 128 written and 128 untouched cases per image. A write of an unchanged value is distinguished from no write. Existing original matrix outcomes and counts unchanged: 384 CALC, 128 EARLY_ZERO, 512 EARLY_RETAIN; 474408 prefix plus 475028 CrankFuel-section retired instructions, counted as replay only. Observation establishes actual write accounting and selected word zero/retention behavior, not independent event arithmetic or natural path admission. Event semantic qualification, EEPROM composition, Reset to First Main, B03/B04/S01 remain OPEN; physical DEFERRED.
 
 Generated local evidence package B04_METADATA_OBSERVATION_20261213.zip, 246894 bytes, SHA-256 1483ae9942b177678199971f68fcb5eaf15dae0eac1888f823d62074391ed472, CRC clean. Member SHA-256: audit.py 85f59d65fa7672c80837a66dbe632805ab689d87508f613aef26a1ce4fc4d2cc; audit.log 40dad28899317a0ea0c3f067b5904abe5cf59349889082e2c24d5787b5a70d87; metadata_rows.json 978e3927372de49f8c26f023b2f45fef6986690484fded50a8d3315f9a927573; summary.json b0a9c0ad40cab8ce76d7345d0ded1932ea9352c99c47037cca36c43064041c8d. Local package supplied to owner; raw package publication not claimed by this documentary commit. No ROM/EEPROM binaries published. Group 01 owns central registration; no other group files modified.
+
+## 2026-12-13 — cross-variant metadata observation reconciliation
+
+Evidence ID B04-METADATA-CROSS-VARIANT-20261213. Baseline e9854a10dcedf1bb50c70e8fd413b0a2c6425f8e. Independently executed a read-only Python 3.13.5 verifier on B04_METADATA_OBSERVATION_20261213.zip, SHA-256 1483ae9942b177678199971f68fcb5eaf15dae0eac1888f823d62074391ed472. ZIP CRC 5/5, SHA-256 manifest 4/4. All 1024 unique variant/key records grouped into 256 complete four-ROM fixture keys. No archived code or CPU execution.
+
+| Paired comparison across AI/AJ/F/G | Matching fixture keys |
+|---|---:|
+| Outcome category | 256/256 |
+| Four entry bytes | 256/256 |
+| Four return bytes | 256/256 |
+| Complete ordered recorded writes | 256/256 |
+
+All four byte positions agree individually at both recorded stages for all 256 keys. Each variant retains 96 CALC / 32 EARLY_ZERO / 128 EARLY_RETAIN; 2048 recorded write events in total. These are comparisons of the previous observations, not new trajectories. G differences in earlier retired-instruction and lookup-count tuples are not contradictions of matching metadata observations. Independent arithmetic is not closed: the observation schema records variant, key, kind, before, after and writes, but does not explicitly retain the six original reference words and two per-event numeric reference inputs. Do not infer arithmetic correctness from cross-variant agreement. Status PASS_PAIRED_OBSERVATIONS_ONLY; event arithmetic OPEN. No new native runs or unique trajectory credit.
+
+Local reproducibility package B04_METADATA_CROSS_VARIANT_20261213.zip, SHA-256 8ffa764f1e914552df4f5972324ea2c4c3e288762564c95b8355ac79fbd79359. Members verify.py (ce20eab1b73d58f9e2360a10d37117377b9ba3098d4ab779cdcda9fc230a4d18), result.json (2a6fc84042eb9f530a349cbba371fcb467223bda641c5e60c75fb65ec005f9d0), and SHA256SUMS.txt. The local ZIP is not claimed published here. No firmware, shared model, main, CI, or central register changes. B03/B04/S01 OPEN, physical DEFERRED.
