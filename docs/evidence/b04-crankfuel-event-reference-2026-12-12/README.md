@@ -104,3 +104,21 @@ Evidence ID B04-METADATA-PUBLICATION-20261213. Owner WSL receipt B04_METADATA_PU
 - [Accounting ZIP](B04_METADATA_ACCOUNTING_20261213.zip), 2562 bytes, SHA-256 402921593177592073010df4ee1c1f6bf9bf689089779f47cf2777707cac0fa3.
 
 Archive publication CLOSED; supersedes prior local-only publication status. Remote byte equality is attested by the WSL publisher receipt, not a second independent connector byte download. Zero new native executions, zero new unique trajectories. Independent event arithmetic and B03/B04 lifecycle qualification remain OPEN; physical DEFERRED. Only group 04 evidence documentation changed; central registry, firmware, common model and main untouched.
+
+## 2026-12-13 — independent numerical comparison on observed trajectories
+
+Evidence ID B04-EVENT-ARITHMETIC-20261213. Baseline 181b7aac9372a66c833531e4ef23e95c8e0aef61. Actual local Python 3.13.5 offline execution on the four admitted original ROMs and historical joined-runner archive (14/14 manifest hashes). Passive instruction-boundary observer captures the original six numerical input words and per-case inputs, intermediate values, and observed event store. An independent integer expression compares the intermediate numerical results and the final stored value where a store actually occurs. Original runner, ROM, fixtures and CPU core unchanged. Initial observer assertion incorrectly required a store on every arithmetic execution; corrected the observer to distinguish arithmetic execution from observed store. Completed two full replays, second exporting explicit inputs; reported counts refer to one matrix, not accumulated replays.
+
+| Comparison | Result |
+|---|---:|
+| Original trajectory replay | 1024/1024 PASS |
+| Historical PASS and CF_JOIN rows exactly reproduced | 2048/2048 |
+| Intermediate numerical comparisons | 5120/5120 |
+| Observed event-store comparisons | 512/512 |
+| Total numerical comparisons | 5632/5632 |
+| Observed event stores agreeing with prior passive metadata records | 512/512 |
+| New unique trajectories | 0 |
+
+Each AI/AJ/F/G has 256 arithmetic cases, 128 event stores, and four distinct numeric input tuples. Across all images there are only eight distinct tuples; all observed divisions use the four-cylinder numerical mode. Thus PASS_OBSERVED_FOUR_CYLINDER_ARITHMETIC closes comparison of the previously identified 512 recorded event stores, not general event semantics, unobserved numerical cases, stock reachability or full lifecycle. No extrapolation from repeated fixtures. Existing native coverage totals unchanged. No hardware or EEPROM run. B03/B04/S01 remain OPEN; physical DEFERRED.
+
+[Machine-readable summary](event_arithmetic_summary.json). Local full archive B04_EVENT_ARITHMETIC_20261213.zip, 251458 bytes, SHA-256 9eb54303dc4d161b5a280956e29a525b4d6b9213329e5bc437452cd4d2ea6747, ZIP CRC clean. Member hashes: check_event.py ce543fa4d003793dbcc412432e7eba2521e26f19299d8a74c8f1f0357b273ede; event_check.log 1c2ebfde4ee9f1d096de06dab59d18552187c7ee3c88ecbd5a6a244407a264cf; event_rows.json 15c4f43318104dbda8c6cd2520ac976f1e5916b37cccc609bb165dc6eed5633b; summary.json 9de377773b5b0ea48fbf86739ea517cae29872dca620defccb00b4b712d42909. Full archive publication not claimed here. Only group 04 evidence files updated; no central registry, main, CI, shared model or firmware modifications.
