@@ -123,6 +123,26 @@
       "ownerLocalBytesRehashedThisCycle": true,
       "remoteTreeIdentityVerified": true,
       "sourceUrl": "https://github.com/DDex89/neon-sbec3-firmware/blob/cc2d43efd329f34d124502fe00ede925da634564/docs/evidence/b02-lifecycle-history-2026-12-09/originals/B02.rar"
+    },
+    {
+      "id": "15C01",
+      "path": "docs/evidence/b01-eeprom-producer-intersection-2026-12-12/originals/B01_EEPROM_15C01_DIRECTED_SERIALIZATION_20261212_164616_911210.zip",
+      "blob": "ac50f14758260c27bccf2a99e06ab2370e69ad92",
+      "bytes": 15953,
+      "sha256": "f3c3fc8e35533bf91f0c824f7357aa9b70966251510a8f8cf01e57a753f02556",
+      "ownerLocalBytesRehashedThisCycle": true,
+      "remoteTreeIdentityVerified": true,
+      "sourceUrl": "https://github.com/DDex89/neon-sbec3-firmware/blob/a12746d82580438387eb2fbb419f24ff79db10bb/docs/evidence/b01-eeprom-producer-intersection-2026-12-12/originals/B01_EEPROM_15C01_DIRECTED_SERIALIZATION_20261212_164616_911210.zip"
+    },
+    {
+      "id": "15C02",
+      "path": "docs/evidence/b01-eeprom-producer-intersection-2026-12-12/originals/B01_EEPROM_15C02_VERIFICATION_RECOVERY_20261212_165924_903878.zip",
+      "blob": "dc1cab9f0adfbaeeda7c9599ea83431150e33b28",
+      "bytes": 21595,
+      "sha256": "9f18d7fb18036b5f207dfbcf43282bc17079fe04b29b438311f7d5318e2f2c62",
+      "ownerLocalBytesRehashedThisCycle": true,
+      "remoteTreeIdentityVerified": true,
+      "sourceUrl": "https://github.com/DDex89/neon-sbec3-firmware/blob/a12746d82580438387eb2fbb419f24ff79db10bb/docs/evidence/b01-eeprom-producer-intersection-2026-12-12/originals/B01_EEPROM_15C02_VERIFICATION_RECOVERY_20261212_165924_903878.zip"
     }
   ],
   "nestedRecovered": [
@@ -209,18 +229,7 @@
   "b02NestedZipCount": 14,
   "localNestedCRC": true,
   "verificationBoundary": "Group 03 local bytes and pinned remote Git tree blob identity; not a new independent group 01 remote byte download. Prior blocked 15C03 original tree only checked this cycle. No fresh ROM or runtime.",
-  "missing": [
-    {
-      "id": "15C01",
-      "file": "B01_EEPROM_15C01_DIRECTED_SERIALIZATION_20261212_164616_911210.zip",
-      "status": "not present in this chat or inspected branch"
-    },
-    {
-      "id": "15C02",
-      "file": "B01_EEPROM_15C02_VERIFICATION_RECOVERY_20261212_165924_903878.zip",
-      "status": "not present in this chat or inspected branch"
-    }
-  ],
+  "missing": [],
   "ledger": {
     "historicalB01": 148,
     "historicalB02": 269,
@@ -242,5 +251,15 @@
     "Physical EEPROM/HIL",
     "Exact profile and peripheral qualification",
     "Group 01 independent archive review"
-  ]
+  ],
+  "supplement": {
+    "archiveCommit": "a12746d82580438387eb2fbb419f24ff79db10bb",
+    "auditCommit": "4d25d037395ed6eca9be1c33c6384a38e0b5a1f7",
+    "auditPath": "docs/evidence/b01-eeprom-producer-intersection-2026-12-12/15C01-15C02-originals-intake-2026-12-13.json",
+    "auditBlob": "bce7db29b475630b9e219277b7343a126dbfa5a0",
+    "supersedesCatalogBlob": "7ccb9df8b4d5b04aba23a52deb6d5ceba5ce0397",
+    "remainingMissingOriginals": 0,
+    "exact15C01RunnerStillMissing": true,
+    "newDocumentaryChecks": 2304
+  }
 }
