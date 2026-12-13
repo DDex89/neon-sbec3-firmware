@@ -1,0 +1,85 @@
+{
+  "id": "GROUP03-15C01-15C02-ORIGINALS-20261213",
+  "archiveCommit": "a12746d82580438387eb2fbb419f24ff79db10bb",
+  "recorePin": "4a426d6b0c7ed3193f4f6c0f95e2f3a85dce7e2b",
+  "fixtureBlob": "ae373c92f19b8847088bc536e84304818f7b747c",
+  "fixtureBlobReadbackVerified": true,
+  "sourceManifestRowsEach": 399,
+  "sourceManifestSha256": "0d5b36cf56f4cf45572d1ef0c15e9882686d081972136ca6e19783f3b756b863",
+  "sourceManifestsIdentical": true,
+  "archives": [
+    {
+      "id": "15C01",
+      "name": "B01_EEPROM_15C01_DIRECTED_SERIALIZATION_20261212_164616_911210.zip",
+      "bytes": 15953,
+      "sha256": "f3c3fc8e35533bf91f0c824f7357aa9b70966251510a8f8cf01e57a753f02556",
+      "blob": "ac50f14758260c27bccf2a99e06ab2370e69ad92",
+      "crcPassed": 5,
+      "declaredHashesPassed": 4,
+      "reportedPass": 16,
+      "distinctCases": 16,
+      "stageRows": 160,
+      "documentaryFieldChecks": 1440,
+      "programs": 32,
+      "reports": 0,
+      "logStatusMatches": 16,
+      "runnerIncluded": false,
+      "memberSha256": {
+        "summary.json": "97f0b950cfb4f37e8c26e960758cbe358da3799c2df5595165b4b309608592a0",
+        "cases.json": "0de496b345fdb372fc6e3c5c0d2c977292e3f2e179a8955dd8e38af0ea0edfbb",
+        "full.log": "b1c6e0ab585b28b1b965912381156a3fdacee9be6f15a33e6d11ca33de41ca50",
+        "source_manifest.txt": "0d5b36cf56f4cf45572d1ef0c15e9882686d081972136ca6e19783f3b756b863",
+        "SHA256SUMS.txt": "57ca8b5e6ce9f793ca17e4b3b1102575a8f05cca3c9ee2ceb1a97725fdde9fd9"
+      },
+      "scope": "Two fresh directed nominal requests per case; checks stage, value, flags, address, mirror, device word, program/report counts and cursor. No exact archived runner."
+    },
+    {
+      "id": "15C02",
+      "name": "B01_EEPROM_15C02_VERIFICATION_RECOVERY_20261212_165924_903878.zip",
+      "bytes": 21595,
+      "sha256": "9f18d7fb18036b5f207dfbcf43282bc17079fe04b29b438311f7d5318e2f2c62",
+      "blob": "dc1cab9f0adfbaeeda7c9599ea83431150e33b28",
+      "crcPassed": 6,
+      "declaredHashesPassed": 5,
+      "reportedPass": 12,
+      "distinctCases": 12,
+      "stageRows": 108,
+      "documentaryFieldChecks": 864,
+      "programs": 24,
+      "reports": 4,
+      "logJsonMatches": 12,
+      "runnerIncluded": true,
+      "runnerAstPass": true,
+      "memberSha256": {
+        "runner.py": "5412bc6c65f0bddd65e562791003446902e8cad7b75af0e96311caea8dc074d0",
+        "summary.json": "0c964af53c8269b3b0afb1c23802e985235fb2e6b168822fa49310e34339a4af",
+        "cases.json": "019b8c6f9e588238dea1ade0957a8050d64c470b0eda714506b96d2b55159b9c",
+        "full.log": "7a331f90b49d81a36bd0bf14f173f11670cea1259bc53432f934fc11fb1b00c0",
+        "source_manifest.txt": "0d5b36cf56f4cf45572d1ef0c15e9882686d081972136ca6e19783f3b756b863",
+        "SHA256SUMS.txt": "5b91b052475dff8db92ea1fd807a5be69a66648281f47abb688ad69698bf51b0"
+      },
+      "scope": "Four ROMs x mismatch, busy, timeout; fresh directed recovery, not automatic retry. Modeled full device digest independently reconstructed from 512-byte AB-fill and ring 032e032f032c032d at target 01E0; initial/program/recovery digests match."
+    }
+  ],
+  "total": {
+    "reportedPass": 28,
+    "traceRows": 268,
+    "documentaryFieldChecks": 2304,
+    "programs": 56,
+    "reports": 4,
+    "crc": 11,
+    "declaredHashes": 9
+  },
+  "limitations": [
+    "Both original ZIPs published without repackaging, exact local Git blob and remote tree identity matched. Public repository retains original local path metadata.",
+    "No raw ROM bytes supplied; reported ROM identities cross-checked against archive summaries, no reviewer ROM rehash.",
+    "399 path manifests match byte-for-byte; only selected helper pin newly read back, not all paths independently remotely verified.",
+    "Group 01 independent archive review remains separate; exact 15C01 runner not included.",
+    "No new CPU executions or incremental historical/ directed credit; 15D02D already running per owner, no accepted result."
+  ],
+  "ledger": {
+    "independentHistorical": 417,
+    "directedB01": 15222,
+    "series15": 140
+  }
+}
