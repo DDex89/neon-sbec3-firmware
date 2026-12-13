@@ -37,3 +37,16 @@ Evidence ID B04-CRANKFUEL-JOIN-PAIRED-LOG-AUDIT-20261213. Baseline 4d58cb7c0f1e7
 | Join records with distinct before/after whole-RAM digests | 1024/1024 |
 
 All 1024 prefix records have 19 whitespace-separated fields; all 1024 join records have nine. There are 694 distinct before-digest strings and 694 distinct after-digest strings across the joined rows; these are not counts of unique physical states or unique instruction coverage. The observed category/tuple comparisons establish paired agreement only on recorded summaries; G's tuple differences do not by themselves establish a defect. No field-level value, retention or store trace is recoverable from a whole-RAM digest alone. The three excluded fields/four bytes therefore remain unqualified. Original ROM payloads are not included in the audited archive. The exact original images and appropriate explicit observations are still required for native semantic qualification; no substitute inputs accepted. Zero new CPU executions, zero new unique native cases. B03/B04/S01 remain OPEN, physical DEFERRED. Central registry and main unchanged; group 01 may register this documentary delta separately from the native matrix.
+
+## 2026-12-13 — original FLASH input identity gate
+
+Evidence ID B04-ORIGINAL-FLASH-INTAKE-20261213. Four owner-supplied binary files were read locally using Python pathlib and hashlib.sha256. All four lengths are exactly 262144 bytes and all four digests match the established original-image references in the [E2 prefix report](../b04-e2-continuous-prefix-2026-12-12/README_E2_CONTINUOUS_PREFIX.md).
+
+| Variant | Part number | Bytes | Measured SHA-256 | Identity |
+|---|---|---:|---|---|
+| AI | 05269833AI | 262144 | 37101ef3beed81f736004091597991b0876fd4085f91479fbaec2b69561d66fd | PASS |
+| AJ | 05269834AJ | 262144 | 936d4a4fb642824c13a29b67d426ec562623260f4b1c072c557891f4d4e991d3 | PASS |
+| F | 05293190AC | 262144 | f7d154bebd58973b2e57dfca394391320c7d60e7af79af1cd1ad83e829d505ea | PASS |
+| G | 05032017AA | 262144 | 0b6be604c5220be79236bfa92bbccf1e87c4726a52a09708e733f39fa3e980a4 | PASS |
+
+FLASH input availability and reference identity: PASS 4/4 for this intake. No EEPROM images supplied. Binary payloads not published. No new CPU execution, behavioral qualification, calibration or firmware changes. Prior runtime totals unchanged. Metadata semantics and full B03/B04 lifecycle remain OPEN. This intake resolves the prior missing FLASH input blocker only; no new coverage credit.
