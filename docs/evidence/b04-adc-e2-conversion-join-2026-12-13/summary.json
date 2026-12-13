@@ -1,0 +1,45 @@
+{
+  "id": "B04-ADC-E2-CONVERSION-JOIN-20261213",
+  "baseline": "98ce7ad535758e858a491d8e96c46860ffc7afb5",
+  "python": "3.13.5",
+  "historical_adc_replayed": 20,
+  "historical_pass_rows_exact": 20,
+  "adc_digest_matches": 20,
+  "adc_retired_replay": 1391673,
+  "completed_same_instance_joins": 16,
+  "bounded_wait_not_continued": 4,
+  "additional_retired": 464,
+  "nonstack_ram_matches": 16,
+  "stack_restored": 16,
+  "flash_unchanged": 16,
+  "d_preserved": 16,
+  "ipl_preserved": 16,
+  "g_conversion_matches": 4,
+  "per_variant": {
+    "AI": {
+      "reached": 4,
+      "wait": 1,
+      "incremental_steps": 4,
+      "conversion_matches": 0
+    },
+    "AJ": {
+      "reached": 4,
+      "wait": 1,
+      "incremental_steps": 4,
+      "conversion_matches": 0
+    },
+    "F": {
+      "reached": 4,
+      "wait": 1,
+      "incremental_steps": 4,
+      "conversion_matches": 0
+    },
+    "G": {
+      "reached": 4,
+      "wait": 1,
+      "incremental_steps": 452,
+      "conversion_matches": 4
+    }
+  },
+  "scope": "ADC endpoint through first E2 conversion stage only. Same instance, no fixture replacement or added peripheral responses. No full E2, EEPROM, or First Main execution. Upper 32 RAM stack bytes excluded from RAM equality. No physical qualification."
+}
