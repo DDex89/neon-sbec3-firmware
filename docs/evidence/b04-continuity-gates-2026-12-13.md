@@ -65,3 +65,22 @@ Evidence ID B04-ADC-SOURCE-RECOVERY-20261213. Owner receipt B04_ADC_SOURCE_RECOV
 | [G-tail execution log](b04-historical-recovery-2026-12-13/B04_FOUR_STARTUP_ADC_G_TAIL_2026-12-10.log) | 6830b6f17989f8e6e0594075616537749df0ec8363267ee36c628d322438e6be | dd6cd792bae363c53f92f5c3280618d81789fca5 |
 
 Independent local Python log parsing identified 18 distinct successful case keys in the initial process (exit 1 on the subsequent G case) and two remaining keys in the tail process (exit 0); 20 unique keys total, 16 completions and four bounded waits. Summed successful-row instruction counts 1391673, excluding the interrupted case. Per-ROM sums AI/AJ/F 338546 each, G 376035. This is recovery and reconciliation of old executions, not a new run. Missing-final-runner blocker CLOSED; same-instance ADC-to-E2 qualification OPEN. The receipt container itself is not claimed published; its three original payloads are published and byte identities verified. No ROM, EEPROM, common model, firmware, main or other group changes.
+
+## 2026-12-13 — actual ADC checkpoint observations
+
+Evidence ID B04-ADC-CHECKPOINT-OBSERVATION-20261213. Baseline 728fbc54215372253d3f24efbfd31446bc619eff. Actual local offline Python 3.13.5 execution of the exact recovered final ADC runner (SHA-256 587e6c567d0c7715faf42e9253e99b4dcec85e427fc51476898b866a02b658a5), with the three original pinned model files recovered from the accepted CrankFuel ZIP and all four original FLASH images checked by the runner. A passive Python return observer records RAM digests and verifies FLASH equality at the existing audit return, including bounded waits. No change to the runner, simulated machine state, original firmware or fixture inputs. The full final runner was previously split into the initial and G-tail processes; this single execution adds checkpoint observations rather than new unique trajectories.
+
+| Result | Count |
+|---|---:|
+| Expected outcomes reproduced in one process | 20/20 |
+| Historical PASS rows exactly matched | 20/20 |
+| Completed ADC checkpoint observations | 16 |
+| Bounded-wait observations (not completion) | 4 |
+| Distinct RAM digest strings among completed observations | 8 |
+| Unchanged FLASH checks | 20/20 |
+| Replay retired instructions | 1391673 |
+| New unique trajectories | 0 |
+
+Process exit 0; four ROMs each have four completed and one bounded-wait observation. Distinct digest strings are not counts of distinct physical states or full CPU states. No E2 instructions executed in this run. These hashes establish the observed ADC endpoint only, not a transferable RAM snapshot or same-instance downstream continuity. ADC-to-E2, paired EEPROM and full lifecycle remain OPEN.
+
+[Exact original JSON summary](b04-adc-checkpoint-observation-2026-12-13/summary.json), Git blob 2c9323eca2b9bf54b991d6632fcbc9d47717aafe. Local evidence archive B04_ADC_CHECKPOINT_OBSERVATION_20261213.zip, 3224 bytes, SHA-256 5661f98be1d82acd605dd4652cb7d077601c2e7bb549f321912e016120f732f3; CRC clean. Contains passive observer source, full execution log, per-case digest observations, summary and manifest. Full archive not claimed published here. No original ROM or raw RAM dump in the archive. Group 04 evidence only; B03/B04/S01 remain OPEN, physical DEFERRED.
