@@ -1,0 +1,38 @@
+{
+  "id": "B04-CRANKFUEL-METADATA-OBSERVATION-20261213",
+  "baseline": "0e4e499b64d5b990ac02f9efef99888ce46cf960",
+  "python": "3.13.5",
+  "exit": 0,
+  "replayed_trajectories": 1024,
+  "historical_rows_exact": 2048,
+  "new_unique_trajectories": 0,
+  "new_observed_fields": 3,
+  "observed_bytes": 4,
+  "byte_observations": 4096,
+  "write_events": 2048,
+  "checks": 3072,
+  "failures": 0,
+  "per_variant": {
+    "AI": {
+      "cases": 256,
+      "per_byte_written": 128,
+      "per_byte_retained": 128
+    },
+    "AJ": {
+      "cases": 256,
+      "per_byte_written": 128,
+      "per_byte_retained": 128
+    },
+    "F": {
+      "cases": 256,
+      "per_byte_written": 128,
+      "per_byte_retained": 128
+    },
+    "G": {
+      "cases": 256,
+      "per_byte_written": 128,
+      "per_byte_retained": 128
+    }
+  },
+  "scope": "Passive recording of actual writes on prior synthetic paths; last-write/retention accounting, paired word write and zero-or-retain checks. No independent event arithmetic or natural reachability qualification."
+}
