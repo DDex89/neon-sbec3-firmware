@@ -92,3 +92,21 @@ Evidence ID B04-ADC-CHECKPOINT-ARCHIVE-20261213. The actual local B04_ADC_CHECKP
 The complete original [ZIP](b04-adc-checkpoint-observation-2026-12-13/B04_ADC_CHECKPOINT_OBSERVATION_20261213.zip) is published directly through the GitHub connector. Locally calculated Git blob 4ec60d7b141b814b62600cc2aece60ad16bc47c8 matches the uploaded object and branch readback. Publication commit 4cb0daa844d499730683a8701c0663b2de069c2f was checked against its parent 273ea4aa1605eb9c597ca02921b28d28b6e6e55a: one added path, no other changes; non-forced expected-head ref update succeeded. Direct Git CLI in the local environment still fails DNS, but connector publication succeeded without owner intervention.
 
 Archive publication CLOSED. No new CPU execution or additional trajectory credit. ADC-to-E2 remains OPEN: endpoint digest equality cannot demonstrate same-instance execution, register or peripheral continuity. A future acceptance needs a continuous offline observation from the existing producer state, with distinct treatment of bounded waits and independent checks at the downstream endpoint. No changes to shared core, firmware, main, CI, other groups or central registry. B03/B04/S01 OPEN, physical DEFERRED.
+
+## 2026-12-13 — actual same-instance ADC-to-first-E2-conversion join
+
+Evidence ID B04-ADC-E2-CONVERSION-JOIN-20261213. Baseline 98ce7ad535758e858a491d8e96c46860ffc7afb5. Actual Python 3.13.5 offline execution. Final historical ADC runner SHA-256 587e6c567d0c7715faf42e9253e99b4dcec85e427fc51476898b866a02b658a5, exact three previously pinned CPU components, four original FLASH images verified. The 20 prior ADC outcomes and all 20 recorded endpoint RAM digests reproduced; 1391673 ADC instructions are historical replay, not new independent coverage.
+
+The same CPU instance is continued from each of the 16 completed ADC cases only through the first E2 conversion stage. No intermediate machine-state replacement, new synthetic peripheral replies, forced branch, or firmware modification. The four bounded waits are left at their original stops. The continuation admits only ROM/RAM reads and RAM writes and stops on other accesses. First-stage numerical expectations use the previously published E2 conversion reference (blob f63ceed1f9cab53398b9d7794e732e3c9871052f); not a new independently established physical calibration.
+
+| Variant | Completed joins | Bounded waits, not continued | Additional instructions |
+|---|---:|---:|---:|
+| AI | 4 | 1 | 4 |
+| AJ | 4 | 1 | 4 |
+| F | 4 | 1 | 4 |
+| G | 4 | 1 | 452 |
+| Total | 16 | 4 | 464 |
+
+16/16 reached the next selected boundary with expected non-stack RAM, restored stack, preserved D, IPL7, and unchanged FLASH; G numerical conversion 4/4 comparisons, not four distinct numerical inputs. The upper 32 stack bytes are excluded from RAM equality. No unexpected stop. This is new composition evidence for the first E2 stage on the observed ADC producer states only. It is not full E2 composition, proof of full Reset-to-First-Main, or physical measurement. No new standalone ADC-case credit. The next acquisition and later E2 stages, paired EEPROM and full lifecycle remain OPEN.
+
+[Original archive](b04-adc-e2-conversion-join-2026-12-13/B04_ADC_E2_CONVERSION_JOIN_20261213.zip): 4720 bytes, SHA-256 647902facf771b2f67972843ccb0139928644d721feedada3a0ed1986a9cc25a, CRC clean, Git blob ea51657fa3f4dca4e8cce90caac6a42fbef6efc4. [Exact summary](b04-adc-e2-conversion-join-2026-12-13/summary.json): blob 7d0ac6210cd3e595fb6a8771cbe5f3965ec82fa6. Both originals published in beab3d30e9ef74c8ea0408c61e6eee8a4d39745a; parent diff limited to two added evidence paths and connector readback blob IDs match local hashes. No original FLASH or raw EEPROM payload published. No shared model, firmware, CI, main, other group or registry changes. B03/B04/S01 OPEN, physical DEFERRED.
