@@ -110,3 +110,19 @@ The same CPU instance is continued from each of the 16 completed ADC cases only 
 16/16 reached the next selected boundary with expected non-stack RAM, restored stack, preserved D, IPL7, and unchanged FLASH; G numerical conversion 4/4 comparisons, not four distinct numerical inputs. The upper 32 stack bytes are excluded from RAM equality. No unexpected stop. This is new composition evidence for the first E2 stage on the observed ADC producer states only. It is not full E2 composition, proof of full Reset-to-First-Main, or physical measurement. No new standalone ADC-case credit. The next acquisition and later E2 stages, paired EEPROM and full lifecycle remain OPEN.
 
 [Original archive](b04-adc-e2-conversion-join-2026-12-13/B04_ADC_E2_CONVERSION_JOIN_20261213.zip): 4720 bytes, SHA-256 647902facf771b2f67972843ccb0139928644d721feedada3a0ed1986a9cc25a, CRC clean, Git blob ea51657fa3f4dca4e8cce90caac6a42fbef6efc4. [Exact summary](b04-adc-e2-conversion-join-2026-12-13/summary.json): blob 7d0ac6210cd3e595fb6a8771cbe5f3965ec82fa6. Both originals published in beab3d30e9ef74c8ea0408c61e6eee8a4d39745a; parent diff limited to two added evidence paths and connector readback blob IDs match local hashes. No original FLASH or raw EEPROM payload published. No shared model, firmware, CI, main, other group or registry changes. B03/B04/S01 OPEN, physical DEFERRED.
+
+## 2026-12-13 — continuous ADC-to-E2 nominal final acquisition
+
+Evidence ID B04-ADC-E2-ACQUISITION-JOIN-20261213. Baseline 488c86bf1f3b4ab9de0b36b4886739c672cc4f2e. Actual local Python 3.13.5 offline process, exit 0. The exact historical ADC runner and original CPU model pins were reused, with exact four original FLASH hashes checked by that runner. All 20 prior conversion observation rows match the archived JSON exactly; historical ADC replay 1391673 instructions and first conversion replay 464 instructions, neither credited again. Four original bounded waits not continued. Each completed trajectory extends the same CPU instance through the next nominal acquisition, with no reset, RAM reseeding, forced branch or FLASH modification. Predeclared synthetic sensor samples and completion latency are inputs to the offline acquisition model; they are not physical measurements. Reference acquisition fixture source blob 43e50bf03f771bf32d33f89e1f7b57679ec23854, E2 prefix source blob 232335afe06eaa436c21a224cb6d578ac3daf767.
+
+| Variant | New continuous acquisitions | Additional instructions | Modeled polls |
+|---|---:|---:|---:|
+| AI | 4/4 | 63 | 15 |
+| AJ | 4/4 | 63 | 15 |
+| F | 4/4 | 63 | 15 |
+| G | 4/4 | 63 | 15 |
+| Total | 16/16 | 252 | 60 |
+
+Each of eight checks passes 16/16: non-stack RAM equality, stack restoration, Z preserved, IPL7 at endpoint, unchanged FLASH, expected completion polling, expected read order, expected write order. 128/128 check instances, not independent trajectories. Upper 32 RAM bytes excluded from equality. Four selected samples paired with four completion latencies per ROM, not a Cartesian sweep. No subsequent E2 stage exercised. Only previously completed producer states are continued, not waits. No further credit for the previously isolated acquisition matrix. Full ADC-to-E2, E2-to-temperature, paired EEPROM and Reset-to-First-Main remain OPEN.
+
+[Exact summary](b04-adc-e2-acquisition-join-2026-12-13/summary.json), Git blob 6e783c1ea7a9000486d96ff39e8d063c9a4b5d91, published in 0508f0eb99b19dffb23a1967dfa586d23a03509d. Local full archive B04_ADC_E2_ACQUISITION_JOIN_20261213.zip, 6659 bytes, SHA-256 be14ef97f5d8e37fb52870400f27c712960045fe7051e1b8836d1e720f9cf5f9, Git blob computed locally 9ca01f20188e70fafd36674002502797bab0751d; CRC 6/6 and member SHA-256 5/5 checked. Full ZIP publication OPEN. No physical validation or changes to canonical firmware, model, CI, main, central registry or other groups. B03/B04/S01 OPEN; physical DEFERRED.
