@@ -38,3 +38,18 @@ Acceptance requires the exact original paired EEPROM input, documented provenanc
 - [CrankFuel join](b04-crankfuel-join-native-2026-12-12/README.md): blob 6bd26152818db3d635600ceb5867264ea00f2343.
 
 Numerical evidence archive publication CLOSED per 0117974e10f149004b47a5a0584d4456d00854d2; previous local-only status superseded. Wider native numerical qualification remains OPEN. B03/B04/S01 OPEN; physical DEFERRED. Next independent nominal continuity gate: initial Reset through the previously qualified ADC prefix with original unmodified offline execution; matched EEPROM-dependent composition remains separately blocked until input provenance is established. No firmware, core, CI, main, other group or shared registry changes.
+
+## 2026-12-13 — Initial ADC to E2 fixture compatibility preflight
+
+Evidence ID B04-ADC-E2-FIXTURE-COMPATIBILITY-20261213. Baseline 7462215096d024b20647736b7d6e1779a67115f3. Read the exact recovered historical initial ADC runner at [b04_four_startup_adc_initial.py](b04-historical-recovery-2026-12-13/b04_four_startup_adc_initial.py), blob c798b2b513664a7f7eb6fc1bf0ee9d857a0e677c, and [E2 prefix runner](../../tools/b04_e2_continuous_prefix.py), blob 232335afe06eaa436c21a224cb6d578ac3daf767. The ADC source is the recovered initial version, not the final G-tail execution source; compare its declared assertions and fixture values only. The historical report separately records the later successful G-tail run. The final runner was not available at the probed tools path.
+
+An executed JavaScript enumeration checked the presence of the corresponding source expressions, then compared all four declared completed producer fixtures with all 64 consumer fixtures per variant. Bounded waits excluded. No CPU execution and no alteration of fixtures or original state.
+
+| Variant | Cross-fixture pairs | Equal retained marker | Equal selected flag byte | Equal both | Equal G-specific battery input |
+|---|---:|---:|---:|---:|---:|
+| AI | 256 | 0 | 0 | 0 | N/A |
+| AJ | 256 | 0 | 0 | 0 | N/A |
+| F | 256 | 0 | 0 | 0 | N/A |
+| G | 256 | 0 | 0 | 0 | 0 |
+
+1024 source-derived cross-fixture comparisons, not native trajectories. Result: DISJOINT_DECLARED_FIXTURES; the old E2 fixture grid cannot be used as evidence of actual ADC-produced state continuity. For G, the declared battery input domain is also disjoint from the selected ADC output domain. This is a test-fixture compatibility finding, not a firmware defect, proof of unreachable original states or a requirement to make the old fixture sets agree. A new continuous observation must preserve the original producer output and use an appropriate independent check, rather than replace actual state with the synthetic downstream fixture. No new numerical, lifecycle or hardware qualification. B03/B04 OPEN. Group 04 evidence documentation only.
