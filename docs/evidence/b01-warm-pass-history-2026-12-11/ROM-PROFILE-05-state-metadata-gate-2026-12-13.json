@@ -1,0 +1,173 @@
+{
+  "id": "GROUP03-ROM-PROFILE-05-STATE-METADATA-GATE-20261213",
+  "inspectionHead": "98e101515caa361e0e61a1fe96ee94669b1343dd",
+  "source": {
+    "path": "tools/qualification/group03_state_metadata.py",
+    "commit": "b02aa4d7f6652f21ee62913d57cfb2489b77da0d",
+    "blob": "5b5c178b15301e6f9fe00a50b5bb903ea3224fd2",
+    "sha256": "2310c003e064f3289b8a38123e00467b4b0d02bf61b9fe96ae5707f22d1f4d36",
+    "bytes": 3374
+  },
+  "dependency": {
+    "path": "tools/qualification/group03_rom_identity.py",
+    "blob": "52204a618fe99a58eac28bbbc247331afe6c9b63",
+    "sha256": "4730f3f05d519c6c9b587792e9bff838efafd8013f326883a82728926b10a879"
+  },
+  "catalogue": {
+    "path": "roms/README.md",
+    "blob": "15e1b33b1b4506e1db919eae96b637aac0ca9807",
+    "sha256": "30ca2d3e9936c29f12548b09faac7913f4aa3a30d4b61da20d22c5b50228cc6b"
+  },
+  "environment": "Python 3.13.5, local isolated host",
+  "compilation": "PASS",
+  "result": {
+    "scope": "host metadata only",
+    "checks": [
+      {
+        "case": "04887050/04887050",
+        "pass": true
+      },
+      {
+        "case": "04887050/04887051",
+        "pass": true
+      },
+      {
+        "case": "04887050/05269854",
+        "pass": true
+      },
+      {
+        "case": "04887050/05293013AC",
+        "pass": true
+      },
+      {
+        "case": "04887050/05293014AC",
+        "pass": true
+      },
+      {
+        "case": "04887051/04887050",
+        "pass": true
+      },
+      {
+        "case": "04887051/04887051",
+        "pass": true
+      },
+      {
+        "case": "04887051/05269854",
+        "pass": true
+      },
+      {
+        "case": "04887051/05293013AC",
+        "pass": true
+      },
+      {
+        "case": "04887051/05293014AC",
+        "pass": true
+      },
+      {
+        "case": "05269854/04887050",
+        "pass": true
+      },
+      {
+        "case": "05269854/04887051",
+        "pass": true
+      },
+      {
+        "case": "05269854/05269854",
+        "pass": true
+      },
+      {
+        "case": "05269854/05293013AC",
+        "pass": true
+      },
+      {
+        "case": "05269854/05293014AC",
+        "pass": true
+      },
+      {
+        "case": "05293013AC/04887050",
+        "pass": true
+      },
+      {
+        "case": "05293013AC/04887051",
+        "pass": true
+      },
+      {
+        "case": "05293013AC/05269854",
+        "pass": true
+      },
+      {
+        "case": "05293013AC/05293013AC",
+        "pass": true
+      },
+      {
+        "case": "05293013AC/05293014AC",
+        "pass": true
+      },
+      {
+        "case": "05293014AC/04887050",
+        "pass": true
+      },
+      {
+        "case": "05293014AC/04887051",
+        "pass": true
+      },
+      {
+        "case": "05293014AC/05269854",
+        "pass": true
+      },
+      {
+        "case": "05293014AC/05293013AC",
+        "pass": true
+      },
+      {
+        "case": "05293014AC/05293014AC",
+        "pass": true
+      },
+      {
+        "case": "profile_change",
+        "pass": true
+      },
+      {
+        "case": "model_change",
+        "pass": true
+      },
+      {
+        "case": "wrong_image",
+        "pass": true
+      },
+      {
+        "case": "unknown_part",
+        "pass": true
+      },
+      {
+        "case": "format_change",
+        "pass": true
+      },
+      {
+        "case": "invalid_profile",
+        "pass": true
+      },
+      {
+        "case": "invalid_model",
+        "pass": true
+      },
+      {
+        "case": "boolean_format",
+        "pass": true
+      }
+    ],
+    "passed": 33,
+    "total": 33,
+    "runtime_executions": 0
+  },
+  "localResultSha256": "0fd4f6f01725260619b3eadd612d05a011c8ae21287ff21bc4cd95dcde5bb024",
+  "disposition": "HOST_METADATA_GATE_PASS",
+  "limitations": [
+    "Five canonical identity metadata records; synthetic profile digests and model commit, no real ROM bytes or CPU execution.",
+    "Five equal-key comparisons permit metadata match only, explicitly runtime unqualified; twenty cross-image comparisons and eight altered-metadata controls blocked.",
+    "Model and profile fields are checked for format and equality only; authenticity of actual profile/model and snapshot content is not established.",
+    "Actual session creation, transient state clearing, retained-state isolation and integration remain OPEN. No state restoration implemented.",
+    "15C05 natural scheduling remains OPEN. No additional independent or directed execution credit; 417 historical, 15238 directed B01 and 156 series15 registered, eight consistency suffixes pending coordinator.",
+    "No common registry, main, firmware, calibration, core or other group changes."
+  ]
+}
