@@ -50,3 +50,20 @@ Evidence ID B04-ORIGINAL-FLASH-INTAKE-20261213. Four owner-supplied binary files
 | G | 05032017AA | 262144 | 0b6be604c5220be79236bfa92bbccf1e87c4726a52a09708e733f39fa3e980a4 | PASS |
 
 FLASH input availability and reference identity: PASS 4/4 for this intake. No EEPROM images supplied. Binary payloads not published. No new CPU execution, behavioral qualification, calibration or firmware changes. Prior runtime totals unchanged. Metadata semantics and full B03/B04 lifecycle remain OPEN. This intake resolves the prior missing FLASH input blocker only; no new coverage credit.
+
+## 2026-12-13 — native passive metadata observation
+
+Evidence ID B04-CRANKFUEL-METADATA-OBSERVATION-20261213. Group 04 baseline 0e4e499b64d5b990ac02f9efef99888ce46cf960. Actual local Python 3.13.5 execution, exit 0, using the four owner-supplied original FLASH images (all four SHA-256 and lengths reverified) and exact historical ZIP (CRC 15/15, manifest SHA-256 14/14). The existing late join runner and original observer were preserved byte-for-byte; its normal pin checks passed. A separate passive wrapper recorded writes and entry/return values of the four previously excluded bytes. It forwarded original write calls unchanged and restored the instrumentation after each observation. No modifications to simulated control paths, fixture inputs, firmware, core or I/O model. This replay is justified by the new observations, not a new independent trajectory matrix.
+
+| Observation | Result |
+|---|---:|
+| Existing trajectories replayed | 1024/1024 PASS |
+| Historical PASS and CF_JOIN rows reproduced exactly | 2048/2048 |
+| Newly recorded byte-level entry/return pairs | 4096 |
+| Recorded byte write events | 2048 |
+| Last-write/retention, paired-word footprint and zero-or-retain checks | 3072/3072 PASS |
+| New unique trajectories | 0 |
+
+Each AI/AJ/F/G image contributed 256 cases; for each of the four bytes there were 128 written and 128 untouched cases per image. A write of an unchanged value is distinguished from no write. Existing original matrix outcomes and counts unchanged: 384 CALC, 128 EARLY_ZERO, 512 EARLY_RETAIN; 474408 prefix plus 475028 CrankFuel-section retired instructions, counted as replay only. Observation establishes actual write accounting and selected word zero/retention behavior, not independent event arithmetic or natural path admission. Event semantic qualification, EEPROM composition, Reset to First Main, B03/B04/S01 remain OPEN; physical DEFERRED.
+
+Generated local evidence package B04_METADATA_OBSERVATION_20261213.zip, 246894 bytes, SHA-256 1483ae9942b177678199971f68fcb5eaf15dae0eac1888f823d62074391ed472, CRC clean. Member SHA-256: audit.py 85f59d65fa7672c80837a66dbe632805ab689d87508f613aef26a1ce4fc4d2cc; audit.log 40dad28899317a0ea0c3f067b5904abe5cf59349889082e2c24d5787b5a70d87; metadata_rows.json 978e3927372de49f8c26f023b2f45fef6986690484fded50a8d3315f9a927573; summary.json b0a9c0ad40cab8ce76d7345d0ded1932ea9352c99c47037cca36c43064041c8d. Local package supplied to owner; raw package publication not claimed by this documentary commit. No ROM/EEPROM binaries published. Group 01 owns central registration; no other group files modified.
