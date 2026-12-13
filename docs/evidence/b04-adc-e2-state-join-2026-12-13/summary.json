@@ -1,0 +1,42 @@
+{
+  "id": "B04-ADC-E2-STATE-JOIN-20261213",
+  "baseline": "f3f954b9e0aa7c744d78c8fa6960a961226bd8f9",
+  "python": "3.13.5",
+  "exit": 0,
+  "previous_adc_rows_exact": 20,
+  "previous_acquisition_rows_exact": 16,
+  "prior_ram_digest_matches": 16,
+  "previous_bounded_waits_not_continued": 4,
+  "replay_instructions": 1392389,
+  "new_same_instance_cases": 16,
+  "additional_instructions": 2728,
+  "checks": {
+    "nonstack_ram": 16,
+    "stack_z": 16,
+    "ipl7": 16,
+    "flash": 16,
+    "reference_output": 16,
+    "prior_port_preserved": 16,
+    "original_calls": 16
+  },
+  "variants": {
+    "AI": {
+      "cases": 4,
+      "steps": 680
+    },
+    "AJ": {
+      "cases": 4,
+      "steps": 680
+    },
+    "F": {
+      "cases": 4,
+      "steps": 680
+    },
+    "G": {
+      "cases": 4,
+      "steps": 688
+    }
+  },
+  "reference_blob": "232335afe06eaa436c21a224cb6d578ac3daf767",
+  "scope": "Third E2 stage only, offline original code on previous producer states. Existing reference reused. No later QSPI, EEPROM or First Main. Top 32 stack bytes excluded from RAM equality; no physical validation."
+}
