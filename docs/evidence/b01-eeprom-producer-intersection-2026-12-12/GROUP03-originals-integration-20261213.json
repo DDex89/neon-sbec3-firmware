@@ -143,6 +143,16 @@
       "ownerLocalBytesRehashedThisCycle": true,
       "remoteTreeIdentityVerified": true,
       "sourceUrl": "https://github.com/DDex89/neon-sbec3-firmware/blob/a12746d82580438387eb2fbb419f24ff79db10bb/docs/evidence/b01-eeprom-producer-intersection-2026-12-12/originals/B01_EEPROM_15C02_VERIFICATION_RECOVERY_20261212_165924_903878.zip"
+    },
+    {
+      "id": "15D02D",
+      "path": "docs/evidence/b01-eeprom-producer-intersection-2026-12-12/originals/B01_EEPROM_15D02D_20261213_003112_847226.zip",
+      "blob": "077db1586371d59a71913c16a3fd5d15fd2e3d6c",
+      "bytes": 89833,
+      "sha256": "e423c3addf1c3ca482d0a574efa0a68394542c79afa7224532febd153c696687",
+      "ownerLocalBytesRehashedThisCycle": true,
+      "remoteTreeIdentityVerified": true,
+      "sourceUrl": "https://github.com/DDex89/neon-sbec3-firmware/blob/05baea61e5472a81693d780a2b26c481be65a018/docs/evidence/b01-eeprom-producer-intersection-2026-12-12/originals/B01_EEPROM_15D02D_20261213_003112_847226.zip"
     }
   ],
   "nestedRecovered": [
@@ -234,19 +244,22 @@
     "historicalB01": 148,
     "historicalB02": 269,
     "independentTotal": 417,
-    "directedReportedB01": 15222,
-    "series15Pass": 140,
+    "directedReportedB01": 15238,
+    "series15Pass": 156,
     "reviewerNewNative": 0,
     "aggregateUniqueCoverageIncrement": 0
   },
   "next": {
-    "task": "15D02D",
-    "state": "RUNNING_REPORTED_BY_OWNER",
-    "planned": 16,
-    "accepted": 0
+    "task": "deferred producer transaction completion",
+    "state": "OPEN_NOT_EXECUTED",
+    "previous15D02D": {
+      "planned": 16,
+      "accepted": 16,
+      "reportedFail": 0,
+      "reportedBlocked": 0
+    }
   },
   "open": [
-    "15D02D result intake",
     "Natural deferred producer completion",
     "Physical EEPROM/HIL",
     "Exact profile and peripheral qualification",
@@ -261,5 +274,34 @@
     "remainingMissingOriginals": 0,
     "exact15C01RunnerStillMissing": true,
     "newDocumentaryChecks": 2304
+  },
+  "priorLedger": {
+    "historicalB01": 148,
+    "historicalB02": 269,
+    "independentTotal": 417,
+    "directedReportedB01": 15222,
+    "series15Pass": 140,
+    "reviewerNewNative": 0,
+    "aggregateUniqueCoverageIncrement": 0
+  },
+  "priorNext": {
+    "task": "15D02D",
+    "state": "RUNNING_REPORTED_BY_OWNER",
+    "planned": 16,
+    "accepted": 0
+  },
+  "runnerRecovery": {
+    "path": "tools/qualification/run_b01_eeprom_15c01_recovered.py",
+    "commit": "b6c5909f7aa36b9f9bcd98522b3f9caa9948cf94",
+    "blob": "10eb5c99cc5426882d67b87c2f8b9a9d368acce9",
+    "sha256": "5f0473cf98264dc5fee64be121b0e03739afc10190498e0396a24740ca899956",
+    "status": "RECOVERED_COMPATIBLE_SOURCE_HISTORICAL_IDENTITY_UNPROVEN"
+  },
+  "latestIntake": {
+    "commit": "f1fcb573781888954ee09c76d7ea6efdf8afb92e",
+    "path": "docs/evidence/b01-eeprom-producer-intersection-2026-12-12/15C01-runner-recovery-and-15D02D-intake-2026-12-13.md",
+    "blob": "66f020ee375ae84b94d73ef16a40c2aa956f95d8",
+    "documentaryPredicates": 1072,
+    "nativeZipSha256": "3510b187e35452bb68cb2291c04a6e12154583861cdaaec7c7838a1c9ef64494"
   }
 }
