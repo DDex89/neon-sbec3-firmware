@@ -88,7 +88,7 @@ def execute(t, gitdir, log, result):
     rows=[]
     class Trace(Bench):
         active=False
-        def snapshot(self):
+        def observe_iac_fields(self):
             data={k:self.ram_byte(a) for k,a in FIELDS.items()}
             data.update({k:self.ram_word(a) for k,a in WORDS.items()})
             return data
@@ -96,7 +96,7 @@ def execute(t, gitdir, log, result):
             rows.append(dict(seq=len(rows),clock=self.clk,active=int(self.active),
                 event=event,pc=pc,previous_target=previous,mnemonic=mnemonic,
                 map_input=self.adc_in["MapRaw"],tps_input=self.adc_in["ThrottleRaw"],
-                **self.snapshot()))
+                **self.observe_iac_fields()))
         def step(self,pc):
             before=self.ram_byte(FIELDS["target"])
             if self.active and pc in SITES:
