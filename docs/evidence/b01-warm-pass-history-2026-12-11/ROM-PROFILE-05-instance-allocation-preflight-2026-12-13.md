@@ -1,0 +1,11 @@
+# ROM-PROFILE-05 — instance allocation preflight
+
+Inspected owner HEAD 05d8638c1fd70cbf08ac9919e3c2a3d8840d7646. Stock main a12746d82580438387eb2fbb419f24ff79db10bb. Previous host metadata gate remains valid in its narrow scope.
+
+Reviewed the pinned Stock CPU constructor and RawFrameCPU subclass at 804af3afbc053940aba680dd3c234df2c558ce55. CPU constructor allocates per-instance memory and access sets, and initializes registers. RawFrameCPU inherits the constructor. These are static observations, not runtime isolation evidence.
+
+Added tools/qualification/group03_cpu_instance_isolation.py at edfdd6d1514369536ce9333d7c82985f5d81f7d3. Git blob 368dd6b9a8ed4e256b5d724d93900efd01b7358d, 5945 bytes, SHA-256 e396bde379964b208299f9eaca02da9fbbea3812a0ac8f9bb8bd66660fcbb26a. Remote readback matches local tested blob. Local Python compilation PASS. Synthetic harness self-test: 64/64 checks pass against two independent toy classes; deliberately shared memory negative control detected. Self-test JSON SHA-256 035fd564dd6ced21a152f205748af0856c621fe5a5ca2854373e5fcde050613c.
+
+Actual pinned model allocation test: PREPARED_NOT_EXECUTED. Local Git fetch failed DNS resolution for github.com; GitHub connector read source and published code but is not a local Python execution environment. Owner runner accepts a local Git repository containing the pinned commit, verifies four exact dependency blobs, extracts only those files to a temporary directory, and runs constructor-only probes in a separate isolated Python process. Four ordered class combinations and 16 checks per combination planned. Uses 64-byte synthetic patterns, no original ROMs, no CPU instruction execution, no hardware, no firmware modifications. Results distinguish real model constructor allocation from harness self-test. A positive result will establish selected host memory/register/access-set isolation only, not full peripheral, retained EEPROM, snapshot restoration, or live ECU isolation.
+
+No new historical coverage. 417 independent historical, 15238 directed B01 and 156 series 15 registered; eight 15C04 consistency suffixes pending group 01. ROM-PROFILE-05 runtime isolation and 15C05 natural scheduling remain OPEN. No common registry, main, core, calibration or other group changes.
