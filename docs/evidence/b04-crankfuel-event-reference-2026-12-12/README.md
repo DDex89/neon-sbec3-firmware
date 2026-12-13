@@ -94,3 +94,13 @@ Local reproducibility package B04_METADATA_ACCOUNTING_20261213.zip, 2562 bytes, 
 ## 2026-12-13 — machine-readable results publication
 
 The three existing local archives were independently reopened and verified: 11/11 ZIP members CRC and 8/8 declared member SHA-256 digests. Exact original machine-readable result members are now published: [observation summary](metadata_observation_summary.json), [cross-variant result](metadata_cross_variant_result.json), [accounting result](metadata_accounting_result.json). Their Git blob identities match locally calculated originals (3/3), and connector readback matches. These are exact result members, not reconstructed test outcomes. The raw observation log, row-level JSON, verifier sources and original ZIP containers remain separately archived locally; full raw publication is OPEN. Zero new native executions and zero new unique trajectories. Event arithmetic remains OPEN; no new prediction or full lifecycle claim. Only group 04 evidence files updated.
+
+## 2026-12-13 — original metadata archive publication closed
+
+Evidence ID B04-METADATA-PUBLICATION-20261213. Owner WSL receipt B04_METADATA_PUBLICATION_20261213_035804_671446.zip (publication.json and publication.log, ZIP CRC clean) reports PUBLICATION_COMPLETE, exit 0, base 23a700005bf420fa7bb6e54a6ad1c6f03301f528, remote commit 0e268be945ddcfd666757ac5ffc0154ba57cd09a. All three exact original ZIPs were locally validated and remotely read back byte-for-byte by the publisher (3/3). All Git network operations succeeded on their first attempt. GitHub connector independently confirmed the publication commit and its three changed paths on the owner branch:
+
+- [Observation ZIP](B04_METADATA_OBSERVATION_20261213.zip), 246894 bytes, SHA-256 1483ae9942b177678199971f68fcb5eaf15dae0eac1888f823d62074391ed472.
+- [Cross-variant ZIP](B04_METADATA_CROSS_VARIANT_20261213.zip), 2535 bytes, SHA-256 8ffa764f1e914552df4f5972324ea2c4c3e288762564c95b8355ac79fbd79359.
+- [Accounting ZIP](B04_METADATA_ACCOUNTING_20261213.zip), 2562 bytes, SHA-256 402921593177592073010df4ee1c1f6bf9bf689089779f47cf2777707cac0fa3.
+
+Archive publication CLOSED; supersedes prior local-only publication status. Remote byte equality is attested by the WSL publisher receipt, not a second independent connector byte download. Zero new native executions, zero new unique trajectories. Independent event arithmetic and B03/B04 lifecycle qualification remain OPEN; physical DEFERRED. Only group 04 evidence documentation changed; central registry, firmware, common model and main untouched.
