@@ -53,3 +53,15 @@ An executed JavaScript enumeration checked the presence of the corresponding sou
 | G | 256 | 0 | 0 | 0 | 0 |
 
 1024 source-derived cross-fixture comparisons, not native trajectories. Result: DISJOINT_DECLARED_FIXTURES; the old E2 fixture grid cannot be used as evidence of actual ADC-produced state continuity. For G, the declared battery input domain is also disjoint from the selected ADC output domain. This is a test-fixture compatibility finding, not a firmware defect, proof of unreachable original states or a requirement to make the old fixture sets agree. A new continuous observation must preserve the original producer output and use an appropriate independent check, rather than replace actual state with the synthetic downstream fixture. No new numerical, lifecycle or hardware qualification. B03/B04 OPEN. Group 04 evidence documentation only.
+
+## 2026-12-13 — final ADC historical source and logs recovered
+
+Evidence ID B04-ADC-SOURCE-RECOVERY-20261213. Owner receipt B04_ADC_SOURCE_RECOVERY_20261213_081857_584341.zip, 5642 bytes, SHA-256 5a6eb08569466acc764dd9472c1d6547039f8670b8c7433303a52f8646a28c7e, directly opened; CRC clean for all five members. Recovered from ECU_RECOVERED_3_OF_12_20261213.zip. Three payload SHA-256 hashes independently recomputed and matched the historical report. Python AST parse of final runner passed; runner not executed. All three exact payloads published directly to the group 04 branch, with Git blob identities verified before publication and after connector readback:
+
+| Original | SHA-256 | Git blob |
+|---|---|---|
+| [Final ADC runner](b04-historical-recovery-2026-12-13/b04_four_startup_adc.py) | 587e6c567d0c7715faf42e9253e99b4dcec85e427fc51476898b866a02b658a5 | acdcd02278c79911a74f7285bacbbc66913f8b3a |
+| [Initial execution log](b04-historical-recovery-2026-12-13/B04_FOUR_STARTUP_ADC_INITIAL_2026-12-10.log) | ecef2cbbd215bd51e9350bd936929e9bf4ce54fa9e90e186e4286d83e53855b3 | 03c826c3d63f12984fe76c31b1b8fb1a8dd7247b |
+| [G-tail execution log](b04-historical-recovery-2026-12-13/B04_FOUR_STARTUP_ADC_G_TAIL_2026-12-10.log) | 6830b6f17989f8e6e0594075616537749df0ec8363267ee36c628d322438e6be | dd6cd792bae363c53f92f5c3280618d81789fca5 |
+
+Independent local Python log parsing identified 18 distinct successful case keys in the initial process (exit 1 on the subsequent G case) and two remaining keys in the tail process (exit 0); 20 unique keys total, 16 completions and four bounded waits. Summed successful-row instruction counts 1391673, excluding the interrupted case. Per-ROM sums AI/AJ/F 338546 each, G 376035. This is recovery and reconciliation of old executions, not a new run. Missing-final-runner blocker CLOSED; same-instance ADC-to-E2 qualification OPEN. The receipt container itself is not claimed published; its three original payloads are published and byte identities verified. No ROM, EEPROM, common model, firmware, main or other group changes.
