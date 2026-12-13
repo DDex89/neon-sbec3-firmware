@@ -1,0 +1,246 @@
+{
+  "id": "GROUP03-ORIGINALS-INTEGRATION-20261213",
+  "date": "2026-12-13",
+  "inspectionHead": "cc2d43efd329f34d124502fe00ede925da634564",
+  "tree": "a2b8e089ae771f582951696553b3298800231588",
+  "archives": [
+    {
+      "id": "15C03-original-blocked",
+      "path": "docs/evidence/b01-eeprom-producer-intersection-2026-12-12/originals/B01_EEPROM_15C03_PRODUCER_DEFERRAL_20261212_221947_456000.zip",
+      "blob": "eef8d6678f34cebd41a04c86d2b6101d4c02b0f3",
+      "bytes": 6503,
+      "sha256": "2ff9e83654a2cb88fda7c473ec9ea9b0926a12693fbbd06f475a5aed434d9a8e",
+      "ownerLocalBytesRehashedThisCycle": false,
+      "remoteTreeIdentityVerified": true,
+      "sourceUrl": "https://github.com/DDex89/neon-sbec3-firmware/blob/cc2d43efd329f34d124502fe00ede925da634564/docs/evidence/b01-eeprom-producer-intersection-2026-12-12/originals/B01_EEPROM_15C03_PRODUCER_DEFERRAL_20261212_221947_456000.zip"
+    },
+    {
+      "id": "15C03-recovery",
+      "path": "docs/evidence/b01-eeprom-producer-intersection-2026-12-12/originals/B01_EEPROM_15C03_PRODUCER_DEFERRAL_20261212_231826_747443.zip",
+      "blob": "5f7916464156fcf5e68356c082f581d7761e0d69",
+      "bytes": 41982,
+      "sha256": "1b62f4862227afd819b28c406331da3008df01942be10b4627e50465b7a53932",
+      "ownerLocalBytesRehashedThisCycle": true,
+      "remoteTreeIdentityVerified": true,
+      "sourceUrl": "https://github.com/DDex89/neon-sbec3-firmware/blob/cc2d43efd329f34d124502fe00ede925da634564/docs/evidence/b01-eeprom-producer-intersection-2026-12-12/originals/B01_EEPROM_15C03_PRODUCER_DEFERRAL_20261212_231826_747443.zip"
+    },
+    {
+      "id": "15D01",
+      "path": "docs/evidence/b01-eeprom-producer-intersection-2026-12-12/originals/B01_EEPROM_15D01_20261212_205246_856490.zip",
+      "blob": "20de66efaf001f1598372d08513d1ab8f6250ccc",
+      "bytes": 23265,
+      "sha256": "5010e69990efad92dcb4f0bab63a126c02fda4d56b1f7e5196333bf283160316",
+      "ownerLocalBytesRehashedThisCycle": true,
+      "remoteTreeIdentityVerified": true,
+      "sourceUrl": "https://github.com/DDex89/neon-sbec3-firmware/blob/cc2d43efd329f34d124502fe00ede925da634564/docs/evidence/b01-eeprom-producer-intersection-2026-12-12/originals/B01_EEPROM_15D01_20261212_205246_856490.zip"
+    },
+    {
+      "id": "15D02A-original-failed",
+      "path": "docs/evidence/b01-eeprom-producer-intersection-2026-12-12/originals/B01_EEPROM_15D02A_20261212_210416_145989.zip",
+      "blob": "8a08bdbc35f2b168d9370ea0c6990038c9aa2b08",
+      "bytes": 28790,
+      "sha256": "6c2ea775efc05014f48b557dc8f7c7da1f6ab73351d3cb607474ec94cfc36c82",
+      "ownerLocalBytesRehashedThisCycle": true,
+      "remoteTreeIdentityVerified": true,
+      "sourceUrl": "https://github.com/DDex89/neon-sbec3-firmware/blob/cc2d43efd329f34d124502fe00ede925da634564/docs/evidence/b01-eeprom-producer-intersection-2026-12-12/originals/B01_EEPROM_15D02A_20261212_210416_145989.zip"
+    },
+    {
+      "id": "15D02A-R1",
+      "path": "docs/evidence/b01-eeprom-producer-intersection-2026-12-12/originals/B01_EEPROM_15D02A_R1_20261212_211109_844609.zip",
+      "blob": "38eb159c2ba45b2cbaf1f1f3257f1e45630ea065",
+      "bytes": 33455,
+      "sha256": "86caa63dc0ef7c2c9125f612a1eb36face3ea87076d76a14d2e190a81a3aab53",
+      "ownerLocalBytesRehashedThisCycle": true,
+      "remoteTreeIdentityVerified": true,
+      "sourceUrl": "https://github.com/DDex89/neon-sbec3-firmware/blob/cc2d43efd329f34d124502fe00ede925da634564/docs/evidence/b01-eeprom-producer-intersection-2026-12-12/originals/B01_EEPROM_15D02A_R1_20261212_211109_844609.zip"
+    },
+    {
+      "id": "15D02B-original-blocked",
+      "path": "docs/evidence/b01-eeprom-producer-intersection-2026-12-12/originals/B01_EEPROM_15D02B_20261212_213845_020046.zip",
+      "blob": "709685e39af0cd86ea3d0b5ac0730f14f3eaab33",
+      "bytes": 12768,
+      "sha256": "72bcbcec60b2bf61549ca9c6019a033b22d056773d2d9ed7d316cf9df4a6c43a",
+      "ownerLocalBytesRehashedThisCycle": true,
+      "remoteTreeIdentityVerified": true,
+      "sourceUrl": "https://github.com/DDex89/neon-sbec3-firmware/blob/cc2d43efd329f34d124502fe00ede925da634564/docs/evidence/b01-eeprom-producer-intersection-2026-12-12/originals/B01_EEPROM_15D02B_20261212_213845_020046.zip"
+    },
+    {
+      "id": "15D02B-recovery",
+      "path": "docs/evidence/b01-eeprom-producer-intersection-2026-12-12/originals/B01_EEPROM_15D02B_20261213_003115_308003.zip",
+      "blob": "874d8d589fbfdef15f37a841a475e72bbb34376d",
+      "bytes": 49574,
+      "sha256": "ae2eacc1f66ef8659d3aa847dab2c94671dc31c192828fbee5eee8ab7c474cba",
+      "ownerLocalBytesRehashedThisCycle": true,
+      "remoteTreeIdentityVerified": true,
+      "sourceUrl": "https://github.com/DDex89/neon-sbec3-firmware/blob/cc2d43efd329f34d124502fe00ede925da634564/docs/evidence/b01-eeprom-producer-intersection-2026-12-12/originals/B01_EEPROM_15D02B_20261213_003115_308003.zip"
+    },
+    {
+      "id": "15D02C",
+      "path": "docs/evidence/b01-eeprom-producer-intersection-2026-12-12/originals/B01_EEPROM_15D02C_20261212_231716_132655.zip",
+      "blob": "bf71cdab1fe60b4f56415abbf5a9252b4214bb8c",
+      "bytes": 47538,
+      "sha256": "85020f0d411884d3e4d5ba7364947eead1c4766e415394f09788ee4de57bf269",
+      "ownerLocalBytesRehashedThisCycle": true,
+      "remoteTreeIdentityVerified": true,
+      "sourceUrl": "https://github.com/DDex89/neon-sbec3-firmware/blob/cc2d43efd329f34d124502fe00ede925da634564/docs/evidence/b01-eeprom-producer-intersection-2026-12-12/originals/B01_EEPROM_15D02C_20261212_231716_132655.zip"
+    },
+    {
+      "id": "B01-recovery-v2",
+      "path": "docs/evidence/b01-warm-pass-history-2026-12-11/originals/B01_EVIDENCE_RECOVERY_V2_20261212_143841_985717.zip",
+      "blob": "4b79c370c5479c9be371a374311535dc77c4dcea",
+      "bytes": 275882,
+      "sha256": "e5c32d8a0a2c9966e75a6976298a87a7b57bb9b54a167535e912162ae18be2c7",
+      "ownerLocalBytesRehashedThisCycle": true,
+      "remoteTreeIdentityVerified": true,
+      "sourceUrl": "https://github.com/DDex89/neon-sbec3-firmware/blob/cc2d43efd329f34d124502fe00ede925da634564/docs/evidence/b01-warm-pass-history-2026-12-11/originals/B01_EVIDENCE_RECOVERY_V2_20261212_143841_985717.zip"
+    },
+    {
+      "id": "14C-14F-historical-partial",
+      "path": "docs/evidence/b01-warm-pass-history-2026-12-11/originals/B01_FREEZE_FRAME_14C_14F_PACKAGE_20261212_133242_458513.zip",
+      "blob": "3faa88dac95fe23d90cfe4c581e435867c0cd57b",
+      "bytes": 149320,
+      "sha256": "1ddd7145fd1d73ba98043d767e8e902aa6270d7deea9bd973bc77e31b4b2157e",
+      "ownerLocalBytesRehashedThisCycle": true,
+      "remoteTreeIdentityVerified": true,
+      "sourceUrl": "https://github.com/DDex89/neon-sbec3-firmware/blob/cc2d43efd329f34d124502fe00ede925da634564/docs/evidence/b01-warm-pass-history-2026-12-11/originals/B01_FREEZE_FRAME_14C_14F_PACKAGE_20261212_133242_458513.zip"
+    },
+    {
+      "id": "14C-14F-final",
+      "path": "docs/evidence/b01-warm-pass-history-2026-12-11/originals/B01_FREEZE_FRAME_14C_14F_PACKAGE_20261212_134120_250135.zip",
+      "blob": "e1ae8e57c8279964ea01c47ec5989450a55f513f",
+      "bytes": 246633,
+      "sha256": "435348443abdcef01564c98a354eb0fa9c3a3fa3273a2a4a200b4b7e251ef31f",
+      "ownerLocalBytesRehashedThisCycle": true,
+      "remoteTreeIdentityVerified": true,
+      "sourceUrl": "https://github.com/DDex89/neon-sbec3-firmware/blob/cc2d43efd329f34d124502fe00ede925da634564/docs/evidence/b01-warm-pass-history-2026-12-11/originals/B01_FREEZE_FRAME_14C_14F_PACKAGE_20261212_134120_250135.zip"
+    },
+    {
+      "id": "B02-history",
+      "path": "docs/evidence/b02-lifecycle-history-2026-12-09/originals/B02.rar",
+      "blob": "12716ebeaffa26ebce4c0a2c65513ce85702e20f",
+      "bytes": 114197,
+      "sha256": "a50aade13831972d371627ef8b5246f00c819a82055f2970612739ce82a8ab98",
+      "ownerLocalBytesRehashedThisCycle": true,
+      "remoteTreeIdentityVerified": true,
+      "sourceUrl": "https://github.com/DDex89/neon-sbec3-firmware/blob/cc2d43efd329f34d124502fe00ede925da634564/docs/evidence/b02-lifecycle-history-2026-12-09/originals/B02.rar"
+    }
+  ],
+  "nestedRecovered": [
+    {
+      "id": "12A",
+      "member": "originals/B01_12A_ddc174c590686854.zip",
+      "bytes": 50035,
+      "sha256": "ddc174c5906868543875e5a839741883e25661290c1a6543737f684c03031163",
+      "localCRC": true
+    },
+    {
+      "id": "12B",
+      "member": "originals/B01_12B_17ebd010349b1b08.zip",
+      "bytes": 83063,
+      "sha256": "17ebd010349b1b08ba4168e50bed3a7c02861f2d1328dd9b1434bbf1aac868c1",
+      "localCRC": true
+    },
+    {
+      "id": "12C",
+      "member": "originals/B01_12C_1827f0d719b50e24.zip",
+      "bytes": 85100,
+      "sha256": "1827f0d719b50e2457816d58d6c0dac0008ce34e08c56b733bf9607d38265952",
+      "localCRC": true
+    },
+    {
+      "id": "10A",
+      "member": "originals/B01_10A_d11d92b660082d0b.zip",
+      "bytes": 13769,
+      "sha256": "d11d92b660082d0b44f2db83a2d6517822fa2c9142762e6dad2c5aa1931d214d",
+      "localCRC": true
+    },
+    {
+      "id": "11B",
+      "member": "originals/B01_11B_512a8a533469da64.zip",
+      "bytes": 20373,
+      "sha256": "512a8a533469da64ad7b74d5f12d18c47d0bedadd4680b4fd2ecd7b5fc09d6de",
+      "localCRC": true
+    },
+    {
+      "id": "11C",
+      "member": "originals/B01_11C_b1960ff8b37f4d50.zip",
+      "bytes": 21888,
+      "sha256": "b1960ff8b37f4d50b206330ba558062d4027fb538d7c327f8f1900ddab1fce19",
+      "localCRC": true
+    },
+    {
+      "id": "09B",
+      "member": "originals/B01_09B_31633f4f56064b35.zip",
+      "bytes": 13530,
+      "sha256": "31633f4f56064b355b1223041f5e1685f0953b1d67c508850cf2a431b7465357",
+      "localCRC": true
+    }
+  ],
+  "nestedFinalFreeze": [
+    {
+      "id": "14C",
+      "member": "14C/B01_DTC_FREEZE_FRAME_14C_RECOVERED_03efa06432658d9c.zip",
+      "bytes": 57084,
+      "sha256": "03efa06432658d9c345ab943818f1c737dd4fb575818d86433d0d496955cb3a9",
+      "localCRC": true
+    },
+    {
+      "id": "14D",
+      "member": "14D/B01_DTC_FREEZE_FRAME_14D_NATIVE_20261212_134117_037441.zip",
+      "bytes": 69626,
+      "sha256": "1495f0601b52b6b04495466278f6b3fa7dde20d7f225d58cc0cdaca7daf40e7d",
+      "localCRC": true
+    },
+    {
+      "id": "14E",
+      "member": "14E/B01_DTC_FREEZE_FRAME_14E_NATIVE_20261212_134117_593993.zip",
+      "bytes": 28804,
+      "sha256": "6853d6dcbd1e6187c170155a0ac9bc0603469962c82b6a6410b4e0892b44cca2",
+      "localCRC": true
+    },
+    {
+      "id": "14F",
+      "member": "14F/B01_DTC_FREEZE_FRAME_14F_NATIVE_20261212_134119_793230.zip",
+      "bytes": 218029,
+      "sha256": "eff3587a4d2edba44c332895c9fd789cdaf430a57645451fd57e8c2ffbc53a1c",
+      "localCRC": true
+    }
+  ],
+  "b02NestedZipCount": 14,
+  "localNestedCRC": true,
+  "verificationBoundary": "Group 03 local bytes and pinned remote Git tree blob identity; not a new independent group 01 remote byte download. Prior blocked 15C03 original tree only checked this cycle. No fresh ROM or runtime.",
+  "missing": [
+    {
+      "id": "15C01",
+      "file": "B01_EEPROM_15C01_DIRECTED_SERIALIZATION_20261212_164616_911210.zip",
+      "status": "not present in this chat or inspected branch"
+    },
+    {
+      "id": "15C02",
+      "file": "B01_EEPROM_15C02_VERIFICATION_RECOVERY_20261212_165924_903878.zip",
+      "status": "not present in this chat or inspected branch"
+    }
+  ],
+  "ledger": {
+    "historicalB01": 148,
+    "historicalB02": 269,
+    "independentTotal": 417,
+    "directedReportedB01": 15222,
+    "series15Pass": 140,
+    "reviewerNewNative": 0,
+    "aggregateUniqueCoverageIncrement": 0
+  },
+  "next": {
+    "task": "15D02D",
+    "state": "RUNNING_REPORTED_BY_OWNER",
+    "planned": 16,
+    "accepted": 0
+  },
+  "open": [
+    "15D02D result intake",
+    "Natural deferred producer completion",
+    "Physical EEPROM/HIL",
+    "Exact profile and peripheral qualification",
+    "Group 01 independent archive review"
+  ]
+}
