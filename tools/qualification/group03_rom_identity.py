@@ -12,6 +12,8 @@ LANES = {
     '05293013AC': 'B01', '05293014AC': 'B01', '05269854': 'B02',
 }
 SIZE = 128 * 1024
+CATALOGUE_COMMIT = "16e7e1e461672872e23bf2ffefcbec71cf9d3918"
+CATALOGUE_SHA256 = "30ca2d3e9936c29f12548b09faac7913f4aa3a30d4b61da20d22c5b50228cc6b"
 ROW = re.compile(r'^\|\s*`([A-Z0-9]+)\.bin`\s*\|\s*(\d+)\s*KB\s*\|\s*`([0-9a-f]{64})`\s*\|\s*$')
 
 
@@ -28,6 +30,12 @@ def inventory(text):
     if set(entries) != set(LANES) or len(set(entries.values())) != len(LANES):
         raise ValueError('missing or ambiguous group 03 inventory')
     return entries
+
+
+def verified_inventory(raw):
+    if hashlib.sha256(raw).hexdigest() != CATALOGUE_SHA256:
+        raise ValueError("CATALOGUE_DIGEST_MISMATCH")
+    return inventory(raw.decode("utf-8"))
 
 
 def identify(path, entries, expected=None):
@@ -47,7 +55,7 @@ def identify(path, entries, expected=None):
             'bytes': SIZE, 'sha256': digest, 'runtime_qualified': False}
 
 
-def self_test():
+def self_test(catalogue=None):
     # Synthetic identities only; no original ROMs or CPU execution.
     samples = {pn: bytes([i]) * SIZE for i, pn in enumerate(LANES, 1)}
     rows = [f'| `{pn}.bin` | 128 KB | `{hashlib.sha256(data).hexdigest()}` |'
@@ -75,7 +83,17 @@ def self_test():
             checks.append(True)
         else:
             checks.append(False)
-    print(json.dumps({'scope': 'synthetic host checks', 'passed': sum(checks),
+    if catalogue is not None:
+        raw = catalogue.read_bytes()
+        checks.append(set(verified_inventory(raw)) == set(LANES))
+        for invalid in (b'!' + raw[1:], raw + b'\n', raw.replace(b'\n', b'\r\n')):
+            try:
+                verified_inventory(invalid)
+            except ValueError as exc:
+                checks.append(str(exc) == 'CATALOGUE_DIGEST_MISMATCH')
+            else:
+                checks.append(False)
+    print(json.dumps({'scope': 'host checks; no original ROMs', 'passed': sum(checks),
                       'total': len(checks), 'native_executions': 0}))
     return 0 if all(checks) else 1
 
@@ -88,12 +106,14 @@ def main():
     parser.add_argument('image', nargs='?', type=Path)
     args = parser.parse_args()
     if args.self_test:
-        return self_test()
+        return self_test(args.inventory)
     if args.inventory is None or args.image is None:
         parser.error('--inventory and image are required')
     try:
-        entries = inventory(args.inventory.read_text(encoding='utf-8'))
+        entries = verified_inventory(args.inventory.read_bytes())
         result = identify(args.image, entries, args.expected)
+        result['catalogue_commit'] = CATALOGUE_COMMIT
+        result['catalogue_sha256'] = CATALOGUE_SHA256
     except (OSError, ValueError) as exc:
         result = {'status': 'BLOCKED', 'reason': str(exc)}
     print(json.dumps(result, sort_keys=True))
