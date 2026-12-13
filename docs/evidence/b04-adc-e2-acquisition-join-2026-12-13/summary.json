@@ -1,0 +1,45 @@
+{
+  "id": "B04-ADC-E2-ACQUISITION-JOIN-20261213",
+  "baseline": "488c86bf1f3b4ab9de0b36b4886739c672cc4f2e",
+  "python": "3.13.5",
+  "historical_adc_replay_instructions": 1391673,
+  "prior_conversion_replay_instructions": 464,
+  "prior_conversion_rows_equal": 20,
+  "new_same_instance_acquisition_cases": 16,
+  "prior_waits_not_continued": 4,
+  "additional_instructions": 252,
+  "polls": 60,
+  "checks": {
+    "nonstack_ram": 16,
+    "stack": 16,
+    "z_preserved": 16,
+    "ipl7": 16,
+    "flash": 16,
+    "polls": 16,
+    "read_order": 16,
+    "write_order": 16
+  },
+  "variants": {
+    "AI": {
+      "cases": 4,
+      "steps": 63,
+      "polls": 15
+    },
+    "AJ": {
+      "cases": 4,
+      "steps": 63,
+      "polls": 15
+    },
+    "F": {
+      "cases": 4,
+      "steps": 63,
+      "polls": 15
+    },
+    "G": {
+      "cases": 4,
+      "steps": 63,
+      "polls": 15
+    }
+  },
+  "scope": "Offline selected synthetic ADC samples and completion delays; actual prior CPU and RAM state preserved. No additional E2 stages, EEPROM, First Main, or physical validation. Upper 32 RAM bytes excluded from equality. No new independent standalone ADC or conversion credit."
+}
