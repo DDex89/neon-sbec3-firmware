@@ -1,0 +1,398 @@
+{
+  "id": "GROUP03-ROM-PROFILE-EVIDENCE-CROSSWALK-20261213",
+  "scope": "Documentary index only; not a runtime configuration, new identity authority or executable dispatch table.",
+  "inspectionHead": "28c9f6bc32cb3a63169f4f7c73c4bdd47d876de4",
+  "sourceReferences": {
+    "inventory": {
+      "path": "roms/README.md",
+      "blob": "15e1b33b1b4506e1db919eae96b637aac0ca9807",
+      "commit": "28c9f6bc32cb3a63169f4f7c73c4bdd47d876de4"
+    },
+    "audit": {
+      "path": "docs/en/eeprom-128k-audit.md",
+      "blob": "a43154673fcdb2d7c50c693a565c1e91ee88d182",
+      "commit": "28c9f6bc32cb3a63169f4f7c73c4bdd47d876de4"
+    },
+    "variants": {
+      "path": "tools/variants.json",
+      "blob": "e5cead655c90cdac57c6ca1ba98438218b63825d",
+      "commit": "28c9f6bc32cb3a63169f4f7c73c4bdd47d876de4"
+    },
+    "baseline": {
+      "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-02-recovery-delta.json",
+      "blob": "a509dea2d6a101c2a859f495d55bd34f9bc0b1b6",
+      "commit": "28c9f6bc32cb3a63169f4f7c73c4bdd47d876de4"
+    },
+    "closure": {
+      "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-02-primary10-closure-2026-12-13.json",
+      "blob": "a0b0b1d351a2ee122270d9eaebe2285ad0745c3e",
+      "commit": "28c9f6bc32cb3a63169f4f7c73c4bdd47d876de4"
+    },
+    "dependencies": {
+      "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-03-model-dependency-delta-2026-12-12.md",
+      "blob": "9c0fecbf80edc124b163cfaf8b933b8f032efcdd",
+      "commit": "28c9f6bc32cb3a63169f4f7c73c4bdd47d876de4"
+    },
+    "c01": {
+      "path": "docs/evidence/b01-eeprom-producer-intersection-2026-12-12/15C01-intake.md",
+      "blob": "54a91904adfb53730bdfa911d19896cf75b345ec",
+      "commit": "28c9f6bc32cb3a63169f4f7c73c4bdd47d876de4"
+    },
+    "c02": {
+      "path": "docs/evidence/b01-eeprom-producer-intersection-2026-12-12/15C02-intake.md",
+      "blob": "0511b957d34cdd016f3849e831f9e8bf8bac9e99",
+      "commit": "28c9f6bc32cb3a63169f4f7c73c4bdd47d876de4"
+    },
+    "c03": {
+      "path": "docs/evidence/b01-eeprom-producer-intersection-2026-12-12/15C03-recovery-intake.md",
+      "blob": "d67657d6952d35dd35741b86568a8c9039bce664",
+      "commit": "28c9f6bc32cb3a63169f4f7c73c4bdd47d876de4"
+    },
+    "c04": {
+      "path": "docs/evidence/b01-eeprom-producer-intersection-2026-12-12/15C04-result-intake-2026-12-13.md",
+      "blob": "e88a360eff461909720fed0a763d84a655ba57d7",
+      "commit": "28c9f6bc32cb3a63169f4f7c73c4bdd47d876de4"
+    },
+    "d01": {
+      "path": "docs/evidence/b01-eeprom-producer-intersection-2026-12-12/15D01-intake.md",
+      "blob": "562ca7e43654ea3d8acc075f7a6947461d6c41d8",
+      "commit": "28c9f6bc32cb3a63169f4f7c73c4bdd47d876de4"
+    },
+    "d02d": {
+      "path": "docs/evidence/b01-eeprom-producer-intersection-2026-12-12/15C01-runner-recovery-and-15D02D-intake-2026-12-13.md",
+      "blob": "66f020ee375ae84b94d73ef16a40c2aa956f95d8",
+      "commit": "28c9f6bc32cb3a63169f4f7c73c4bdd47d876de4"
+    },
+    "b02": {
+      "path": "docs/evidence/b02-lifecycle-history-2026-12-09/B02-full-archive-audit.json",
+      "blob": "407a3d10501a4780f00b1859d0cf043316ed0654",
+      "commit": "28c9f6bc32cb3a63169f4f7c73c4bdd47d876de4"
+    },
+    "b02catalogue": {
+      "path": "docs/catalogue/05269854.md",
+      "blob": "3655d783935e10d9db6cd1ac656324ac8e7f5cc0",
+      "commit": "28c9f6bc32cb3a63169f4f7c73c4bdd47d876de4"
+    },
+    "natural": {
+      "path": "docs/evidence/b01-eeprom-producer-intersection-2026-12-12/15C05-natural-evidence-inventory-2026-12-13.md",
+      "blob": "5ce7f905760cd3d11b05493ed6fcf541177ec34a",
+      "commit": "28c9f6bc32cb3a63169f4f7c73c4bdd47d876de4"
+    }
+  },
+  "profiles": [
+    {
+      "partNumber": "04887050",
+      "identitySource": "inventory",
+      "family": "A",
+      "lane": "B01",
+      "baseline": {
+        "source": "closure",
+        "distinctHistoricalKeys": 4,
+        "modelSourceCommit": "804af3afbc053940aba680dd3c234df2c558ce55",
+        "scope": "selected quiet lifecycle history only"
+      },
+      "directedEvidenceRefs": [
+        "c01",
+        "c02",
+        "c03",
+        "c04",
+        "d01",
+        "d02d"
+      ],
+      "directedModelSource": "historical ReCore 4a426d6b0c7ed3193f4f6c0f95e2f3a85dce7e2b for 15C reports; do not infer current runtime compatibility",
+      "naturalEvidence": {
+        "source": "natural",
+        "state": "OPEN"
+      },
+      "runtimeProfile": "OPEN",
+      "physicalQualification": "OPEN"
+    },
+    {
+      "partNumber": "04887051",
+      "identitySource": "inventory",
+      "family": "A",
+      "lane": "B01",
+      "baseline": {
+        "source": "closure",
+        "distinctHistoricalKeys": 4,
+        "modelSourceCommit": "804af3afbc053940aba680dd3c234df2c558ce55",
+        "scope": "selected quiet lifecycle history only"
+      },
+      "directedEvidenceRefs": [
+        "c01",
+        "c02",
+        "c03",
+        "c04",
+        "d01",
+        "d02d"
+      ],
+      "directedModelSource": "historical ReCore 4a426d6b0c7ed3193f4f6c0f95e2f3a85dce7e2b for 15C reports; do not infer current runtime compatibility",
+      "naturalEvidence": {
+        "source": "natural",
+        "state": "OPEN"
+      },
+      "runtimeProfile": "OPEN",
+      "physicalQualification": "OPEN"
+    },
+    {
+      "partNumber": "05293013AC",
+      "identitySource": "inventory",
+      "family": "B",
+      "lane": "B01",
+      "baseline": {
+        "source": "closure",
+        "distinctHistoricalKeys": 4,
+        "modelSourceCommit": "804af3afbc053940aba680dd3c234df2c558ce55",
+        "scope": "selected quiet lifecycle history only"
+      },
+      "directedEvidenceRefs": [
+        "c01",
+        "c02",
+        "c03",
+        "c04",
+        "d01",
+        "d02d"
+      ],
+      "directedModelSource": "historical ReCore 4a426d6b0c7ed3193f4f6c0f95e2f3a85dce7e2b for 15C reports; do not infer current runtime compatibility",
+      "naturalEvidence": {
+        "source": "natural",
+        "state": "OPEN"
+      },
+      "runtimeProfile": "OPEN",
+      "physicalQualification": "OPEN"
+    },
+    {
+      "partNumber": "05293014AC",
+      "identitySource": "inventory",
+      "family": "B",
+      "lane": "B01",
+      "baseline": {
+        "source": "closure",
+        "distinctHistoricalKeys": 4,
+        "modelSourceCommit": "804af3afbc053940aba680dd3c234df2c558ce55",
+        "scope": "selected quiet lifecycle history only"
+      },
+      "directedEvidenceRefs": [
+        "c01",
+        "c02",
+        "c03",
+        "c04",
+        "d01",
+        "d02d"
+      ],
+      "directedModelSource": "historical ReCore 4a426d6b0c7ed3193f4f6c0f95e2f3a85dce7e2b for 15C reports; do not infer current runtime compatibility",
+      "naturalEvidence": {
+        "source": "natural",
+        "state": "OPEN"
+      },
+      "runtimeProfile": "OPEN",
+      "physicalQualification": "OPEN"
+    },
+    {
+      "partNumber": "05269854",
+      "identitySource": "inventory",
+      "family": "A",
+      "lane": "B02",
+      "baseline": {
+        "source": "b02",
+        "scope": "independent B02 historical archive series",
+        "reportedPass": 270,
+        "seriesCredit": 269,
+        "archiveEntries": 14
+      },
+      "evidenceRefs": [
+        "b02",
+        "b02catalogue"
+      ],
+      "runtimeProfile": "OPEN; model dependency review remains separate",
+      "physicalQualification": "OPEN"
+    }
+  ],
+  "checks": {
+    "total": 43,
+    "passed": 43,
+    "items": [
+      {
+        "name": "exactly five unique catalogue identities",
+        "pass": true
+      },
+      {
+        "name": "exactly five audit identities",
+        "pass": true
+      },
+      {
+        "name": "04887050 size",
+        "pass": true
+      },
+      {
+        "name": "04887050 catalogue/audit digest",
+        "pass": true
+      },
+      {
+        "name": "04887050 variants digest/size",
+        "pass": true
+      },
+      {
+        "name": "04887050 previous baseline digest",
+        "pass": true
+      },
+      {
+        "name": "04887050 four documented baseline keys",
+        "pass": true
+      },
+      {
+        "name": "04887050 c01 reported digest",
+        "pass": true
+      },
+      {
+        "name": "04887050 c02 reported digest",
+        "pass": true
+      },
+      {
+        "name": "04887050 c03 reported digest",
+        "pass": true
+      },
+      {
+        "name": "04887050 d01 reported digest",
+        "pass": true
+      },
+      {
+        "name": "04887051 size",
+        "pass": true
+      },
+      {
+        "name": "04887051 catalogue/audit digest",
+        "pass": true
+      },
+      {
+        "name": "04887051 previous baseline digest",
+        "pass": true
+      },
+      {
+        "name": "04887051 four documented baseline keys",
+        "pass": true
+      },
+      {
+        "name": "04887051 c01 reported digest",
+        "pass": true
+      },
+      {
+        "name": "04887051 c02 reported digest",
+        "pass": true
+      },
+      {
+        "name": "04887051 c03 reported digest",
+        "pass": true
+      },
+      {
+        "name": "04887051 d01 reported digest",
+        "pass": true
+      },
+      {
+        "name": "05293013AC size",
+        "pass": true
+      },
+      {
+        "name": "05293013AC catalogue/audit digest",
+        "pass": true
+      },
+      {
+        "name": "05293013AC variants digest/size",
+        "pass": true
+      },
+      {
+        "name": "05293013AC previous baseline digest",
+        "pass": true
+      },
+      {
+        "name": "05293013AC four documented baseline keys",
+        "pass": true
+      },
+      {
+        "name": "05293013AC c01 reported digest",
+        "pass": true
+      },
+      {
+        "name": "05293013AC c02 reported digest",
+        "pass": true
+      },
+      {
+        "name": "05293013AC c03 reported digest",
+        "pass": true
+      },
+      {
+        "name": "05293013AC d01 reported digest",
+        "pass": true
+      },
+      {
+        "name": "05293014AC size",
+        "pass": true
+      },
+      {
+        "name": "05293014AC catalogue/audit digest",
+        "pass": true
+      },
+      {
+        "name": "05293014AC previous baseline digest",
+        "pass": true
+      },
+      {
+        "name": "05293014AC four documented baseline keys",
+        "pass": true
+      },
+      {
+        "name": "05293014AC c01 reported digest",
+        "pass": true
+      },
+      {
+        "name": "05293014AC c02 reported digest",
+        "pass": true
+      },
+      {
+        "name": "05293014AC c03 reported digest",
+        "pass": true
+      },
+      {
+        "name": "05293014AC d01 reported digest",
+        "pass": true
+      },
+      {
+        "name": "05269854 size",
+        "pass": true
+      },
+      {
+        "name": "05269854 catalogue/audit digest",
+        "pass": true
+      },
+      {
+        "name": "05269854 variants digest/size",
+        "pass": true
+      },
+      {
+        "name": "05269854 independent catalogue digest",
+        "pass": true
+      },
+      {
+        "name": "05269854 credit accounting",
+        "pass": true
+      },
+      {
+        "name": "four B01 and one B02 lanes",
+        "pass": true
+      },
+      {
+        "name": "16 B01 historical keys",
+        "pass": true
+      }
+    ]
+  },
+  "disposition": "DOCUMENTARY_EVIDENCE_BINDING_PASS",
+  "limits": [
+    "No ROM bytes read, new CPU execution, or live hardware operations.",
+    "The canonical ROM catalogue remains the authority for identity. No alternative hash catalogue is created.",
+    "References c01/c02/c03/c04/d01/d02d describe selected directed results; not natural scheduling or blanket runtime compatibility.",
+    "B02 credit remains independent and must not be assigned to the other four images.",
+    "Full runtime profile selection, 15C05 and physical qualification remain open.",
+    "Historical B01 148 and B02 269 remain 417, no new independent coverage; 15238 directed and 156 series 15 registered, eight 15C04 consistency results pending coordinator."
+  ]
+}
