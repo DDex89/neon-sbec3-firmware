@@ -21,3 +21,19 @@ Three excluded fields / four bytes. The new pure reference addresses event-numbe
 tools/b04_crankfuel_event_reference.py: SHA-256 4129c13eeebcfd8033c172677e38bbbcf89e439ccb9b2d9413f3e27825f40115; Git blob 31af0146da29cd8300aa3dc6ba7718333b3d4f66. Executed exact file locally with Python: four synthetic six-word patterns x all 256 hold codes x all 256 offset codes = 262144 cases. Compared two arithmetic formulations, five output components per case, 1310720 component comparisons, zero discrepancies. This is mathematical cross-check only: no proof of original packed table contents, no original instruction retirement, no assertion of stock reachability. Output saved in REFERENCE_CHECK.log.
 
 Next native step: admit original data words, collect passive metadata checkpoints on existing unmodified same-instance paths, compare event-number values with reference and independently verify retention and actual store footprint. Preserve prior complete path and RAM checks, do not force unobserved paths or change any authorization state. Native observer not yet prepared in this commit. Full event semantics OPEN, full CrankFuel semantic closure OPEN; B03/B04/S01 OPEN; physical DEFERRED. Existing native totals unchanged (45056 cases / 4312231 retired for CrankFuel section matrices). Group 01 owns integration.
+
+## 2026-12-13 — paired cross-variant evidence and observability audit
+
+Evidence ID B04-CRANKFUEL-JOIN-PAIRED-LOG-AUDIT-20261213. Baseline 4d58cb7c0f1e7a37e2b597aa86e5594e9d169490. Independent local Python parsing of the original owner ZIP, without executing any archived code. Archive SHA-256 9362a806c8cf6f1a9e47e3250bc4625d864dc11c3b9b1c0c57295a8126b4a4a0; CRC clean, manifest 14/14 matches; primary log SHA-256 611a0f634769b99c39fa2ac10b0a3963281e0eaff1c61d8aae50bc7c5e4fdd34. Primary archival CLOSED by publication 3c9a8dd79247bd1d423868538af70f9e74c3a4ff; see [updated acceptance](../b04-crankfuel-join-native-2026-12-12/README.md).
+
+| Documentary comparison | Result |
+|---|---:|
+| Adjacent prefix/join pairs with matching ROM, fixture key and digest continuity | 1024/1024 |
+| Distinct fixture keys with all four ROMs represented | 256/256 |
+| Four-ROM agreement of recorded outcome category per paired key | 256/256 |
+| AI/AJ/F agreement of recorded category, incremental retirement and both lookup counts per paired key | 256/256 |
+| Agreement of all four ROMs on that complete recorded tuple | 0/256 |
+| Join records with explicit named excluded-field observations | 0/1024 |
+| Join records with distinct before/after whole-RAM digests | 1024/1024 |
+
+All 1024 prefix records have 19 whitespace-separated fields; all 1024 join records have nine. There are 694 distinct before-digest strings and 694 distinct after-digest strings across the joined rows; these are not counts of unique physical states or unique instruction coverage. The observed category/tuple comparisons establish paired agreement only on recorded summaries; G's tuple differences do not by themselves establish a defect. No field-level value, retention or store trace is recoverable from a whole-RAM digest alone. The three excluded fields/four bytes therefore remain unqualified. Original ROM payloads are not included in the audited archive. The exact original images and appropriate explicit observations are still required for native semantic qualification; no substitute inputs accepted. Zero new CPU executions, zero new unique native cases. B03/B04/S01 remain OPEN, physical DEFERRED. Central registry and main unchanged; group 01 may register this documentary delta separately from the native matrix.
