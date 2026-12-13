@@ -1,0 +1,157 @@
+{
+  "id": "B01-ROM-PROFILE-02-PRIMARY10-CLOSURE-20261213",
+  "scope": "Documentary baseline completeness for group 03; no new execution",
+  "inspectionHead": "4b9adbd3c0b8c7141e29eb2744df5e62fe35da8f",
+  "stockMain": "a12746d82580438387eb2fbb419f24ff79db10bb",
+  "historicalStockPin": "804af3afbc053940aba680dd3c234df2c558ce55",
+  "previousDelta": {
+    "path": "ROM-PROFILE-02-recovery-delta.json",
+    "blob": "a509dea2d6a101c2a859f495d55bd34f9bc0b1b6",
+    "observations": 22,
+    "predicates": 308,
+    "distinctBaselineKeys": 13
+  },
+  "primary10": {
+    "artifacts": [
+      {
+        "path": "primary-10/result.json",
+        "blob": "1f8c4c67bf52dd43a5121b157780e79fec8242d4",
+        "bytes": 17959,
+        "sha256": "7d8095eed630eaed30545c15c621eb1657b25ff91e56b425476b2c3f26c9f68b"
+      },
+      {
+        "path": "primary-10/full.log",
+        "blob": "a64496929e40826dcee8d7ab772f3f586c30271c",
+        "bytes": 6766,
+        "sha256": "d31a346796e6cadf522d0817aa3dbbf1692cc50bf43d780118b25de31935851f"
+      },
+      {
+        "path": "primary-10/runner.py",
+        "blob": "56aa52ada1487c1a75a1f2dade0af97184030be2",
+        "bytes": 17456,
+        "sha256": "107be0f02c4918fa6df1698bbee83540fd2241b60ffb2e47d4c57e6217fd7bd2"
+      },
+      {
+        "path": "primary-10/original.zip",
+        "blob": "094c5a5a68db22050b5a682806774c6b2874b147",
+        "bytes": 13714,
+        "sha256": "b009b0029b8c0da97a3b820ea5411cc088b546d8475e15b11b4dc92d348a6472"
+      }
+    ],
+    "sha256Matches": 4,
+    "planned": 8,
+    "pass": 4,
+    "blocked": 4,
+    "blockedRom": "05293013AC",
+    "blockedDisposition": "Historical pre-execution block; selected four cases superseded by 10A.",
+    "structuredPassLogRows": 4,
+    "exactLogJsonMatches": 4,
+    "declaredRunnerAndLogHashesMatch": true,
+    "reviewPredicates": [
+      "status",
+      "reported ROM identity",
+      "option byte",
+      "cold/warm markers",
+      "seed membership",
+      "four retention boundaries",
+      "VSS publication at quiet foreground boundaries",
+      "foreground counter",
+      "queue flags",
+      "ResetF09 observation",
+      "rekey count",
+      "early/held reported hold and ADC counts",
+      "two checksum observations with difference four",
+      "positive foreground model clocks"
+    ],
+    "predicatesPassed": 56,
+    "predicatesEvaluated": 56,
+    "rows": [
+      {
+        "rom": "04887050",
+        "scenario": "early",
+        "syntheticSeed": 815,
+        "predicatesPassed": 14,
+        "newlyRepresentedBaselineKey": false
+      },
+      {
+        "rom": "04887050",
+        "scenario": "early",
+        "syntheticSeed": 912,
+        "predicatesPassed": 14,
+        "newlyRepresentedBaselineKey": true
+      },
+      {
+        "rom": "04887050",
+        "scenario": "held",
+        "syntheticSeed": 815,
+        "predicatesPassed": 14,
+        "newlyRepresentedBaselineKey": true
+      },
+      {
+        "rom": "04887050",
+        "scenario": "held",
+        "syntheticSeed": 912,
+        "predicatesPassed": 14,
+        "newlyRepresentedBaselineKey": true
+      }
+    ]
+  },
+  "combinedBaseline": {
+    "observationsAcrossDocuments": 26,
+    "distinctKeys": 16,
+    "newlyRepresentedKeys": 3,
+    "profiles": [
+      {
+        "rom": "04887050",
+        "distinctKeys": 4,
+        "expectedKeys": 4,
+        "checkpoint10_11": "PASS_SCOPED_HISTORICAL",
+        "checkpoint12": "PARTIAL",
+        "hardware": "OPEN"
+      },
+      {
+        "rom": "04887051",
+        "distinctKeys": 4,
+        "expectedKeys": 4,
+        "checkpoint10_11": "PASS_SCOPED_HISTORICAL",
+        "checkpoint12": "PARTIAL",
+        "hardware": "OPEN"
+      },
+      {
+        "rom": "05293013AC",
+        "distinctKeys": 4,
+        "expectedKeys": 4,
+        "checkpoint10_11": "PASS_SCOPED_HISTORICAL",
+        "checkpoint12": "PARTIAL",
+        "hardware": "OPEN"
+      },
+      {
+        "rom": "05293014AC",
+        "distinctKeys": 4,
+        "expectedKeys": 4,
+        "checkpoint10_11": "PASS_SCOPED_HISTORICAL",
+        "checkpoint12": "PARTIAL",
+        "hardware": "OPEN"
+      }
+    ],
+    "status": "CLOSED_DOCUMENTARY_BASELINE_MATRIX_ONLY"
+  },
+  "ledger": {
+    "historicalB01": 148,
+    "historicalB02": 269,
+    "independentTotal": 417,
+    "registeredDirectedB01": 15238,
+    "registeredSeries15": 156,
+    "pending15C04ConsistencySuffixes": 8,
+    "newNativeExecutions": 0,
+    "newIndependentCoverage": 0
+  },
+  "limitations": [
+    "Original primary-10 ZIP is a separately published historical artifact outside the two 27-container catalog lists. Its remote SHA-256 was recomputed; nested ZIP members were not reopened during this cycle. Published separate JSON/log/runner bytes were verified.",
+    "Previous recovery delta retained unchanged. The 56 new documentary predicates are not native runs and are not globally unique coverage.",
+    "Synthetic initial SRI context and ideal QSPI do not qualify natural competing producer admission, physical persistence, or automatic individual profile selection.",
+    "No new ROM byte rehash; checksum difference checked, not full RAM checksum reconstruction.",
+    "15C05 NATURAL_OPEN / FIXTURE_QUALIFICATION_PENDING. Reuse these selected quiet lifecycle controls; no repeat runs for archival bookkeeping.",
+    "No changes to main, common register, other groups, firmware, calibration or emulator."
+  ]
+}
