@@ -1,0 +1,19 @@
+# 15C05 recovered originals — evidence reconciliation
+
+Date 2026-12-13. Group 03 only. Inspection HEAD 5eb22fb00ce6a96d6aca6347aaf593e767d69d8a. Owner wrapper B01_15C05_RECOVERED_20261213_041244.zip, 104997 bytes, SHA-256 959716299c2e950d24a1b9aadbcfcf7611d79ba8645d03ee5ddbccda31fad256. Direct local review: outer CRC 9/9, declared SHA-256 8/8; five first-level ZIPs (18 total members) and two further nested ZIPs (6 members) pass CRC. Three separately supplied Python sources parse as AST without execution. All five first-level runner hashes and four declared log hashes match; both nested child archive digests and their runner/log hashes match.
+
+| Original | SHA-256 | Disposition |
+|---|---|---|
+|B01_COMBINED_NATIVE_20261210_070858_424606.zip|ec3841dedd319e7f17995176a46625e9348be291f21277f595b651a5344f9ad9|0/84, BLOCKED before CPU execution; child shutdown 0/10 and EEPROM 0/74|
+|B01_SIBLING_EEPROM_NATIVE_20261210_070659_514727.zip|6d2ccf72dbf25cd0d8908a2b53dfecff9bec90f01125848739a6fa51bd458620|0/74 BLOCKED|
+|B01_SIBLING_SHUTDOWN_NATIVE_20261210_070658_554089.zip|a9b02a3d25861a1261ed6fd251688a75eeec96ff19896332c4fb98ce197bb21d|0/10 BLOCKED|
+|B01_SIBLING_SRI_NATIVE_20261211_074037_378333.zip|122eab107018ab1de21a33632935cceb4675532cc326fec84aee04c7f2deb563|62/62 mixed reported units, 44/44 directed histories, two siblings|
+|B01_WARM_MAIN_08A_NATIVE_20261211_082116_497828.zip|2ac2f2a99f3372b433ec711158c272b49c12413c9d9f965d345aeef6e1c886c1|4/4 historical warm MainLoop-entry PASS|
+
+The COMBINED and standalone blocked archives report missing pinned ReCore checkout (no fetch attempted), no ROMs in result, no native execution. These are historical acquisition failures, not firmware failures. The two nested blocked attempts are distinct archive objects, not additional coverage. The prior documentary claim of 42 mixed units per sibling for successful COMBINED-06 is NOT supported by this recovered wrapper; a later successful original remains missing. Do not erase or reinterpret the reported historical count solely on this basis; flag for Group 01 reconciliation.
+
+SRI-07: 04887051 and 05293014AC each report 12 nominal two-write histories, 6 isolated failure histories, 3 last-poll histories and 10 attempts in one consecutive-failure history: 22 histories / 31 mixed units per ROM. Eight structured suite rows match JSON exactly. ReCore pin d01d98e53a0d13a4a6b364bf6552df9f3c18e4c2 and 123 verified files reported, not independently rehashed. Archived runner SHA-256 842785adf25cf2337c9a97bfd9506b2f3f26820602458d35bb8bf1ca16985538 matches supplied standalone source and result declaration. Actual Git blob 568d24b5d20425a21a24ca89c8af7d6c804c287a differs from the result's reported runner_blob c4c5b25839881ede25422761679f833cc0219265: provenance mismatch OPEN, no claim of exact remote execution identity. No natural scheduling proof.
+
+08A: archived runner and separately supplied source match SHA-256 9d03c84f7721d01fe0185f0ed58cf60b2352eaca2b2cd041fe6ebc0e70571d7b and remote Git blob 093a9a8af71213c2a519da87970c57e37e12a060. Four JSON/log rows match. Full original now locally reviewed; closes previous 08A original availability gap, not its remote binary publication. COMBINED archived runner SHA-256 b4ecda16ba48bb9dfd70511b291d263da6900a22a91c93729151ee2b1e8cd1b0 matches supplied standalone source. No new ROM rehash, no reviewer CPU execution.
+
+15C05 NATURAL_OPEN. Next: locate later successful COMBINED result by inspecting summary/status rather than filenames; reconcile SRI-07 provenance separately. No repeated successful runs for bookkeeping. Existing historical ledger 417 and directed ledger 15238 unchanged pending group 01 reconciliation, eight 15C04 directed consistency results pending registration. No changes to firmware, calibration, core, CI or central registry. Original binaries not published by this commit.
