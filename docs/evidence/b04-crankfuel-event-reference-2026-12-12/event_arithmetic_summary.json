@@ -1,0 +1,42 @@
+{
+  "id": "B04-EVENT-ARITHMETIC-20261213",
+  "baseline": "181b7aac9372a66c833531e4ef23e95c8e0aef61",
+  "python": "3.13.5",
+  "status": "PASS_OBSERVED_FOUR_CYLINDER_ARITHMETIC",
+  "replayed_trajectories": 1024,
+  "new_unique_trajectories": 0,
+  "original_historical_rows_exact": 2048,
+  "input_manifest_matches": 14,
+  "arithmetic_intermediate_comparisons": 5120,
+  "event_store_comparisons": 512,
+  "total_comparisons": 5632,
+  "previous_event_store_match": 512,
+  "failures": 0,
+  "per_variant": {
+    "AI": {
+      "arithmetic_cases": 256,
+      "event_stores": 128,
+      "distinct_input_tuples": 4
+    },
+    "AJ": {
+      "arithmetic_cases": 256,
+      "event_stores": 128,
+      "distinct_input_tuples": 4
+    },
+    "F": {
+      "arithmetic_cases": 256,
+      "event_stores": 128,
+      "distinct_input_tuples": 4
+    },
+    "G": {
+      "arithmetic_cases": 256,
+      "event_stores": 128,
+      "distinct_input_tuples": 4
+    }
+  },
+  "distinct_input_tuples_all": 8,
+  "observed_divisors": {
+    "180": 1024
+  },
+  "scope": "Existing offline synthetic trajectories only. No new unique paths, alternative numerical mode or physical measurement. No firmware or common model changes."
+}
