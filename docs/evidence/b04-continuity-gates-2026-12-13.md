@@ -126,3 +126,19 @@ Evidence ID B04-ADC-E2-ACQUISITION-JOIN-20261213. Baseline 488c86bf1f3b4ab9de0b3
 Each of eight checks passes 16/16: non-stack RAM equality, stack restoration, Z preserved, IPL7 at endpoint, unchanged FLASH, expected completion polling, expected read order, expected write order. 128/128 check instances, not independent trajectories. Upper 32 RAM bytes excluded from equality. Four selected samples paired with four completion latencies per ROM, not a Cartesian sweep. No subsequent E2 stage exercised. Only previously completed producer states are continued, not waits. No further credit for the previously isolated acquisition matrix. Full ADC-to-E2, E2-to-temperature, paired EEPROM and Reset-to-First-Main remain OPEN.
 
 [Exact summary](b04-adc-e2-acquisition-join-2026-12-13/summary.json), Git blob 6e783c1ea7a9000486d96ff39e8d063c9a4b5d91, published in 0508f0eb99b19dffb23a1967dfa586d23a03509d. Local full archive B04_ADC_E2_ACQUISITION_JOIN_20261213.zip, 6659 bytes, SHA-256 be14ef97f5d8e37fb52870400f27c712960045fe7051e1b8836d1e720f9cf5f9, Git blob computed locally 9ca01f20188e70fafd36674002502797bab0751d; CRC 6/6 and member SHA-256 5/5 checked. Full ZIP publication OPEN. No physical validation or changes to canonical firmware, model, CI, main, central registry or other groups. B03/B04/S01 OPEN; physical DEFERRED.
+
+## 2026-12-13 — continuous ADC-to-E2 third-stage state observation
+
+Evidence ID B04-ADC-E2-STATE-JOIN-20261213. Baseline f3f954b9e0aa7c744d78c8fa6960a961226bd8f9. Actual local Python 3.13.5 offline process, exit 0. Reused the accepted acquisition runner with a bounded observation of the next original stage. All 20 prior ADC/conversion rows and all 16 prior acquisition rows match the archived rows exactly. All 16 third-stage entry RAM digests match the corresponding archived acquisition endpoint digests; no intermediate replacement of the CPU or RAM, and no extra peripheral responses in the third stage. Original historical waits (four) not continued. Third-stage reads limited to ROM/RAM and writes to RAM; stop before the subsequent QSPI stage. Existing source-derived reference, blob 232335afe06eaa436c21a224cb6d578ac3daf767, evaluated on actual producer state without forcing any condition or altering firmware.
+
+| Variant | Reached / expected | Additional instructions |
+|---|---:|---:|
+| AI | 4/4 | 680 |
+| AJ | 4/4 | 680 |
+| F | 4/4 | 680 |
+| G | 4/4 | 688 |
+| Total | 16/16 | 2728 |
+
+Seven checks each pass 16/16: non-stack RAM equality, stack/Z preservation, endpoint IPL7, FLASH unchanged, reference output equality, prior port preservation, original call counts. 112/112 check instances, not additional independent trajectories. Top 32 stack bytes excluded from RAM equality. A separate local parser verifies unique keys, exact prior row equality, entry digest continuity, all check results and per-variant instruction sums. Prior replay 1392389 instructions (1391673 + 464 + 252), not new independent credit. The three incremental stages total 3444 instructions over the same 16 completed trajectories, not 48 unique trajectories. Third-stage composition PASS on the selected previous producer states. Full ADC-to-E2 remains PARTIAL (three of six previously defined stages); subsequent stages, EEPROM composition and First Main remain OPEN. No physical validation.
+
+[Exact summary](b04-adc-e2-state-join-2026-12-13/summary.json), blob 1d0f47380edc2b0277493f91b0f6fbdac83f8b09, published at 95752ca695c71655001c22584cd64129e7634a32. Local primary archive B04_ADC_E2_STATE_JOIN_20261213.zip, 8718 bytes, SHA-256 0c6a1ea5d92b09684afd469521b83bf290b92270850b4314d9fe6f6c92489546, Git blob 4634407990941e5eec84f6665d8445d68243cbed, contains runner, log, rows and summary with manifest. ZIP CRC clean. Full archive publication OPEN. No changes to firmware, common CPU model, CI, main, shared registry or other groups. B03/B04/S01 OPEN; physical DEFERRED.
