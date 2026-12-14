@@ -1,0 +1,40 @@
+{
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "result": {
+    "checks": {
+      "adc_in_initial_equal": true,
+      "adc_in_isolated": true,
+      "adc_in_owned": true,
+      "caller_mutation_isolated": true,
+      "different_models": true,
+      "different_segments": true,
+      "different_timeline": true,
+      "edges_initial_equal": true,
+      "edges_isolated": true,
+      "edges_owned": true,
+      "eq_initial_equal": true,
+      "eq_isolated": true,
+      "eq_owned": true,
+      "fresh_inputs": true,
+      "fresh_model": true,
+      "fresh_timeline": true,
+      "invalid_0": true,
+      "invalid_1": true,
+      "invalid_2": true,
+      "invalid_3": true,
+      "invalid_never_constructed": true,
+      "pin_initial_equal": true,
+      "pin_isolated": true,
+      "pin_owned": true,
+      "same_initial_segments": true,
+      "timeline_mutation_isolated": true,
+      "zero_steps": true
+    },
+    "cpu_steps": 0,
+    "passed": 27,
+    "total": 27
+  },
+  "scope": "toy constructor only",
+  "script_sha256": "4ac5ce858b0aaa7f38937a62def01bb562f61ac01babc390cb340f3defb3ce03",
+  "status": "PASS"
+}
