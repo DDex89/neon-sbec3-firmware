@@ -1,0 +1,1478 @@
+{
+  "id": "GROUP03-ROM-PROFILE-02-ORDERED-EVIDENCE-V1",
+  "scope": "Documentary per-image regression evidence manifest, not executable dispatch or complete test definitions",
+  "inspectionHead": "b9f95b020014361a15d5457f250b5f8d8cb59abd",
+  "sourceReferences": {
+    "index": {
+      "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-01-individual-profile-index-2026-12-15.json",
+      "blob": "3aba5ed715a2130cdb5d1651dc0ecebf63e1b648",
+      "commit": "b9f95b020014361a15d5457f250b5f8d8cb59abd"
+    },
+    "delta": {
+      "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-02-recovery-delta.json",
+      "blob": "a509dea2d6a101c2a859f495d55bd34f9bc0b1b6",
+      "commit": "b9f95b020014361a15d5457f250b5f8d8cb59abd"
+    },
+    "closure": {
+      "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-02-primary10-closure-2026-12-13.json",
+      "blob": "a0b0b1d351a2ee122270d9eaebe2285ad0745c3e",
+      "commit": "b9f95b020014361a15d5457f250b5f8d8cb59abd"
+    },
+    "b02": {
+      "path": "docs/evidence/b02-lifecycle-history-2026-12-09/B02-full-archive-audit.json",
+      "blob": "407a3d10501a4780f00b1859d0cf043316ed0654",
+      "commit": "b9f95b020014361a15d5457f250b5f8d8cb59abd"
+    },
+    "audit": {
+      "path": "docs/en/eeprom-128k-audit.md",
+      "blob": "a43154673fcdb2d7c50c693a565c1e91ee88d182",
+      "commit": "b9f95b020014361a15d5457f250b5f8d8cb59abd"
+    },
+    "siblingRecovery": {
+      "path": "docs/evidence/b01-eeprom-producer-intersection-2026-12-12/15C05-recovered-originals-intake-2026-12-13.md",
+      "blob": "fbea619f308cfee32f8c14097263a4ab6a15eed3",
+      "commit": "b9f95b020014361a15d5457f250b5f8d8cb59abd"
+    },
+    "combinedRecovery": {
+      "path": "docs/evidence/b01-eeprom-producer-intersection-2026-12-12/15C05-combined-success-recovery-2026-12-13.md",
+      "blob": "f51d58882561b4d80aa8d2833bd5cc16f6d3d594",
+      "commit": "b9f95b020014361a15d5457f250b5f8d8cb59abd"
+    },
+    "consistency": {
+      "path": "docs/evidence/b01-eeprom-producer-intersection-2026-12-12/15C04-result-intake-2026-12-13.md",
+      "blob": "e88a360eff461909720fed0a763d84a655ba57d7",
+      "commit": "b9f95b020014361a15d5457f250b5f8d8cb59abd"
+    },
+    "directed": {
+      "path": "docs/evidence/b01-eeprom-producer-intersection-2026-12-12/15C01-runner-recovery-and-15D02D-intake-2026-12-13.md",
+      "blob": "66f020ee375ae84b94d73ef16a40c2aa956f95d8",
+      "commit": "b9f95b020014361a15d5457f250b5f8d8cb59abd"
+    },
+    "natural": {
+      "path": "docs/evidence/b01-eeprom-producer-intersection-2026-12-12/GROUP03-sha256-and-15C05-readiness-20261213.md",
+      "blob": "ce68592f0592147794571a2042d0921d3c5d9c46",
+      "commit": "b9f95b020014361a15d5457f250b5f8d8cb59abd"
+    }
+  },
+  "profiles": [
+    {
+      "partNumber": "04887050",
+      "lane": "B01",
+      "profile": {
+        "partNumber": "04887050",
+        "path": "docs/evidence/b01-warm-pass-history-2026-12-11/individual-profiles/04887050.v1.json",
+        "blob": "8955fb1e203d8b0706f65b59b62e0bf21af0cd44"
+      },
+      "orderedCheckpoints": [
+        {
+          "id": "B01-01",
+          "label": "Exact identity and selected options",
+          "status": "DOCUMENTED_STATIC",
+          "evidence": [
+            "index",
+            "audit"
+          ],
+          "remaining": "No fresh raw image check this cycle."
+        },
+        {
+          "id": "B01-02",
+          "label": "Reset clear and cold/warm pairs",
+          "status": "HISTORICAL_SOURCE_SUMMARY",
+          "evidence": [
+            "audit"
+          ],
+          "remaining": "Exact original case mapping not complete."
+        },
+        {
+          "id": "B01-03",
+          "label": "Nominal SRI progression and wrap",
+          "status": "HISTORICAL_SOURCE_SUMMARY",
+          "evidence": [
+            "audit"
+          ],
+          "remaining": "Full individual oracle mapping remains."
+        },
+        {
+          "id": "B01-04",
+          "label": "Failure, final poll and consecutive faults",
+          "status": "HISTORICAL_SOURCE_SUMMARY",
+          "evidence": [
+            "audit"
+          ],
+          "remaining": "Preserve attempts vs distinct histories."
+        },
+        {
+          "id": "B01-05",
+          "label": "Ordinary PIT and ring controls",
+          "status": "HISTORICAL_SOURCE_SUMMARY",
+          "evidence": [
+            "audit"
+          ],
+          "remaining": "Exact case mapping remains."
+        },
+        {
+          "id": "B01-06",
+          "label": "All readback rows",
+          "status": "HISTORICAL_SOURCE_SUMMARY",
+          "evidence": [
+            "audit"
+          ],
+          "remaining": "Exact case mapping remains."
+        },
+        {
+          "id": "B01-07",
+          "label": "Address boundaries, selected readback, power-down write",
+          "status": "HISTORICAL_SOURCE_SUMMARY",
+          "evidence": [
+            "audit"
+          ],
+          "remaining": "No additive credit for duplicate run sets."
+        },
+        {
+          "id": "B01-08",
+          "label": "Shutdown and early/full rekey",
+          "status": "HISTORICAL_SOURCE_SUMMARY",
+          "evidence": [
+            "audit"
+          ],
+          "remaining": "Full profile qualification remains."
+        },
+        {
+          "id": "B01-09",
+          "label": "Conditional flex save",
+          "status": "DIRECTED_CONDITIONAL_ONLY",
+          "evidence": [
+            "audit"
+          ],
+          "remaining": "No natural stock admission claim."
+        },
+        {
+          "id": "B01-10",
+          "label": "Cold boot through warm MainLoop entry",
+          "status": "PASS_SCOPED_HISTORICAL",
+          "evidence": [
+            "delta",
+            "closure"
+          ],
+          "remaining": "Historical synthetic initial conditions; current model compatibility open."
+        },
+        {
+          "id": "B01-11",
+          "label": "First complete warm MainLoop",
+          "status": "PASS_SCOPED_HISTORICAL",
+          "evidence": [
+            "delta",
+            "closure"
+          ],
+          "remaining": "Same four keys as checkpoint 10; do not count twice."
+        },
+        {
+          "id": "B01-12",
+          "label": "Ordinary producer/interruption intersections",
+          "status": "PARTIAL_NATURAL_OPEN",
+          "evidence": [
+            "consistency",
+            "directed",
+            "natural"
+          ],
+          "remaining": "15C05 fixture qualification pending; directed outcomes are not natural histories."
+        },
+        {
+          "id": "B01-13",
+          "label": "Physical persistence/timing",
+          "status": "HIL_PENDING",
+          "evidence": [
+            "audit"
+          ],
+          "remaining": "No physical acceptance."
+        }
+      ],
+      "baseline": {
+        "modelPin": "804af3afbc053940aba680dd3c234df2c558ce55",
+        "observations": [
+          {
+            "task": "B01-DTC-LIFECYCLE-12A",
+            "partNumber": "04887050",
+            "scenario": "early",
+            "syntheticSeed": 815,
+            "disposition": "PASS_REPORTED_HISTORICAL",
+            "archiveSha256": "ddc174c5906868543875e5a839741883e25661290c1a6543737f684c03031163",
+            "source": "delta"
+          },
+          {
+            "task": "B01-DTC-LIFECYCLE-12B",
+            "partNumber": "04887050",
+            "scenario": "early",
+            "syntheticSeed": 815,
+            "disposition": "PASS_REPORTED_HISTORICAL",
+            "archiveSha256": "17ebd010349b1b08ba4168e50bed3a7c02861f2d1328dd9b1434bbf1aac868c1",
+            "source": "delta"
+          },
+          {
+            "task": "B01-WARM-DTC-PROVENANCE-11B",
+            "partNumber": "04887050",
+            "scenario": "early",
+            "syntheticSeed": 815,
+            "disposition": "PASS_REPORTED_HISTORICAL",
+            "archiveSha256": "512a8a533469da64ad7b74d5f12d18c47d0bedadd4680b4fd2ecd7b5fc09d6de",
+            "source": "delta"
+          },
+          {
+            "task": "B01-AB-PRIMARY-WARM-PASS-10",
+            "partNumber": "04887050",
+            "scenario": "early",
+            "syntheticSeed": 815,
+            "disposition": "PASS_REPORTED_HISTORICAL",
+            "archiveSha256": "b009b0029b8c0da97a3b820ea5411cc088b546d8475e15b11b4dc92d348a6472",
+            "source": "closure"
+          },
+          {
+            "task": "B01-AB-PRIMARY-WARM-PASS-10",
+            "partNumber": "04887050",
+            "scenario": "early",
+            "syntheticSeed": 912,
+            "disposition": "PASS_REPORTED_HISTORICAL",
+            "archiveSha256": "b009b0029b8c0da97a3b820ea5411cc088b546d8475e15b11b4dc92d348a6472",
+            "source": "closure"
+          },
+          {
+            "task": "B01-AB-PRIMARY-WARM-PASS-10",
+            "partNumber": "04887050",
+            "scenario": "held",
+            "syntheticSeed": 815,
+            "disposition": "PASS_REPORTED_HISTORICAL",
+            "archiveSha256": "b009b0029b8c0da97a3b820ea5411cc088b546d8475e15b11b4dc92d348a6472",
+            "source": "closure"
+          },
+          {
+            "task": "B01-AB-PRIMARY-WARM-PASS-10",
+            "partNumber": "04887050",
+            "scenario": "held",
+            "syntheticSeed": 912,
+            "disposition": "PASS_REPORTED_HISTORICAL",
+            "archiveSha256": "b009b0029b8c0da97a3b820ea5411cc088b546d8475e15b11b4dc92d348a6472",
+            "source": "closure"
+          }
+        ],
+        "distinctKeys": [
+          "early:815",
+          "early:912",
+          "held:815",
+          "held:912"
+        ],
+        "scope": "selected historical synthetic initial conditions only"
+      },
+      "siblingRecoveredEvidence": null,
+      "fullyQualified": false
+    },
+    {
+      "partNumber": "04887051",
+      "lane": "B01",
+      "profile": {
+        "partNumber": "04887051",
+        "path": "docs/evidence/b01-warm-pass-history-2026-12-11/individual-profiles/04887051.v1.json",
+        "blob": "9379a61a894e5a25a7e5d7c095e7781ea374b25d"
+      },
+      "orderedCheckpoints": [
+        {
+          "id": "B01-01",
+          "label": "Exact identity and selected options",
+          "status": "DOCUMENTED_STATIC",
+          "evidence": [
+            "index",
+            "audit"
+          ],
+          "remaining": "No fresh raw image check this cycle."
+        },
+        {
+          "id": "B01-02",
+          "label": "Reset clear and cold/warm pairs",
+          "status": "HISTORICAL_SOURCE_SUMMARY",
+          "evidence": [
+            "audit"
+          ],
+          "remaining": "Exact original case mapping not complete."
+        },
+        {
+          "id": "B01-03",
+          "label": "Nominal SRI progression and wrap",
+          "status": "HISTORICAL_SCOPED_RECOVERED",
+          "evidence": [
+            "siblingRecovery"
+          ],
+          "remaining": "Full individual oracle mapping remains."
+        },
+        {
+          "id": "B01-04",
+          "label": "Failure, final poll and consecutive faults",
+          "status": "HISTORICAL_SCOPED_RECOVERED",
+          "evidence": [
+            "siblingRecovery"
+          ],
+          "remaining": "Preserve attempts vs distinct histories."
+        },
+        {
+          "id": "B01-05",
+          "label": "Ordinary PIT and ring controls",
+          "status": "HISTORICAL_SOURCE_SUMMARY",
+          "evidence": [
+            "audit"
+          ],
+          "remaining": "Exact case mapping remains."
+        },
+        {
+          "id": "B01-06",
+          "label": "All readback rows",
+          "status": "HISTORICAL_SOURCE_SUMMARY",
+          "evidence": [
+            "audit"
+          ],
+          "remaining": "Exact case mapping remains."
+        },
+        {
+          "id": "B01-07",
+          "label": "Address boundaries, selected readback, power-down write",
+          "status": "HISTORICAL_SCOPED_RECOVERED",
+          "evidence": [
+            "combinedRecovery"
+          ],
+          "remaining": "No additive credit for duplicate run sets."
+        },
+        {
+          "id": "B01-08",
+          "label": "Shutdown and early/full rekey",
+          "status": "HISTORICAL_SCOPED_RECOVERED",
+          "evidence": [
+            "combinedRecovery"
+          ],
+          "remaining": "Full profile qualification remains."
+        },
+        {
+          "id": "B01-09",
+          "label": "Conditional flex save",
+          "status": "DIRECTED_CONDITIONAL_ONLY",
+          "evidence": [
+            "combinedRecovery"
+          ],
+          "remaining": "No natural stock admission claim."
+        },
+        {
+          "id": "B01-10",
+          "label": "Cold boot through warm MainLoop entry",
+          "status": "PASS_SCOPED_HISTORICAL",
+          "evidence": [
+            "delta",
+            "closure"
+          ],
+          "remaining": "Historical synthetic initial conditions; current model compatibility open."
+        },
+        {
+          "id": "B01-11",
+          "label": "First complete warm MainLoop",
+          "status": "PASS_SCOPED_HISTORICAL",
+          "evidence": [
+            "delta",
+            "closure"
+          ],
+          "remaining": "Same four keys as checkpoint 10; do not count twice."
+        },
+        {
+          "id": "B01-12",
+          "label": "Ordinary producer/interruption intersections",
+          "status": "PARTIAL_NATURAL_OPEN",
+          "evidence": [
+            "consistency",
+            "directed",
+            "natural"
+          ],
+          "remaining": "15C05 fixture qualification pending; directed outcomes are not natural histories."
+        },
+        {
+          "id": "B01-13",
+          "label": "Physical persistence/timing",
+          "status": "HIL_PENDING",
+          "evidence": [
+            "audit"
+          ],
+          "remaining": "No physical acceptance."
+        }
+      ],
+      "baseline": {
+        "modelPin": "804af3afbc053940aba680dd3c234df2c558ce55",
+        "observations": [
+          {
+            "task": "B01-DTC-LIFECYCLE-12C",
+            "partNumber": "04887051",
+            "scenario": "early",
+            "syntheticSeed": 815,
+            "disposition": "PASS_REPORTED_HISTORICAL",
+            "archiveSha256": "1827f0d719b50e2457816d58d6c0dac0008ce34e08c56b733bf9607d38265952",
+            "source": "delta"
+          },
+          {
+            "task": "B01-WARM-DTC-PROVENANCE-11C",
+            "partNumber": "04887051",
+            "scenario": "early",
+            "syntheticSeed": 815,
+            "disposition": "PASS_REPORTED_HISTORICAL",
+            "archiveSha256": "b1960ff8b37f4d50b206330ba558062d4027fb538d7c327f8f1900ddab1fce19",
+            "source": "delta"
+          },
+          {
+            "task": "B01-AB-WARM-PASS-09B",
+            "partNumber": "04887051",
+            "scenario": "early",
+            "syntheticSeed": 815,
+            "disposition": "PASS_REPORTED_HISTORICAL",
+            "archiveSha256": "31633f4f56064b355b1223041f5e1685f0953b1d67c508850cf2a431b7465357",
+            "source": "delta"
+          },
+          {
+            "task": "B01-AB-WARM-PASS-09B",
+            "partNumber": "04887051",
+            "scenario": "early",
+            "syntheticSeed": 912,
+            "disposition": "PASS_REPORTED_HISTORICAL",
+            "archiveSha256": "31633f4f56064b355b1223041f5e1685f0953b1d67c508850cf2a431b7465357",
+            "source": "delta"
+          },
+          {
+            "task": "B01-AB-WARM-PASS-09B",
+            "partNumber": "04887051",
+            "scenario": "held",
+            "syntheticSeed": 815,
+            "disposition": "PASS_REPORTED_HISTORICAL",
+            "archiveSha256": "31633f4f56064b355b1223041f5e1685f0953b1d67c508850cf2a431b7465357",
+            "source": "delta"
+          },
+          {
+            "task": "B01-AB-WARM-PASS-09B",
+            "partNumber": "04887051",
+            "scenario": "held",
+            "syntheticSeed": 912,
+            "disposition": "PASS_REPORTED_HISTORICAL",
+            "archiveSha256": "31633f4f56064b355b1223041f5e1685f0953b1d67c508850cf2a431b7465357",
+            "source": "delta"
+          }
+        ],
+        "distinctKeys": [
+          "early:815",
+          "early:912",
+          "held:815",
+          "held:912"
+        ],
+        "scope": "selected historical synthetic initial conditions only"
+      },
+      "siblingRecoveredEvidence": {
+        "modelPin": "d01d98e53a0d13a4a6b364bf6552df9f3c18e4c2",
+        "sri07": {
+          "histories": 22,
+          "mixedUnits": 31
+        },
+        "combined06": {
+          "units": 42,
+          "conditionalUnits": 20,
+          "successfulMatchingRunSets": 2,
+          "blockedPredecessorPreserved": true
+        }
+      },
+      "fullyQualified": false
+    },
+    {
+      "partNumber": "05293013AC",
+      "lane": "B01",
+      "profile": {
+        "partNumber": "05293013AC",
+        "path": "docs/evidence/b01-warm-pass-history-2026-12-11/individual-profiles/05293013AC.v1.json",
+        "blob": "e1716a708008a34878a7382582b65a8d3fb4432c"
+      },
+      "orderedCheckpoints": [
+        {
+          "id": "B01-01",
+          "label": "Exact identity and selected options",
+          "status": "DOCUMENTED_STATIC",
+          "evidence": [
+            "index",
+            "audit"
+          ],
+          "remaining": "No fresh raw image check this cycle."
+        },
+        {
+          "id": "B01-02",
+          "label": "Reset clear and cold/warm pairs",
+          "status": "HISTORICAL_SOURCE_SUMMARY",
+          "evidence": [
+            "audit"
+          ],
+          "remaining": "Exact original case mapping not complete."
+        },
+        {
+          "id": "B01-03",
+          "label": "Nominal SRI progression and wrap",
+          "status": "HISTORICAL_SOURCE_SUMMARY",
+          "evidence": [
+            "audit"
+          ],
+          "remaining": "Full individual oracle mapping remains."
+        },
+        {
+          "id": "B01-04",
+          "label": "Failure, final poll and consecutive faults",
+          "status": "HISTORICAL_SOURCE_SUMMARY",
+          "evidence": [
+            "audit"
+          ],
+          "remaining": "Preserve attempts vs distinct histories."
+        },
+        {
+          "id": "B01-05",
+          "label": "Ordinary PIT and ring controls",
+          "status": "HISTORICAL_SOURCE_SUMMARY",
+          "evidence": [
+            "audit"
+          ],
+          "remaining": "Exact case mapping remains."
+        },
+        {
+          "id": "B01-06",
+          "label": "All readback rows",
+          "status": "HISTORICAL_SOURCE_SUMMARY",
+          "evidence": [
+            "audit"
+          ],
+          "remaining": "Exact case mapping remains."
+        },
+        {
+          "id": "B01-07",
+          "label": "Address boundaries, selected readback, power-down write",
+          "status": "HISTORICAL_SOURCE_SUMMARY",
+          "evidence": [
+            "audit"
+          ],
+          "remaining": "No additive credit for duplicate run sets."
+        },
+        {
+          "id": "B01-08",
+          "label": "Shutdown and early/full rekey",
+          "status": "HISTORICAL_SOURCE_SUMMARY",
+          "evidence": [
+            "audit"
+          ],
+          "remaining": "Full profile qualification remains."
+        },
+        {
+          "id": "B01-09",
+          "label": "Conditional flex save",
+          "status": "DIRECTED_CONDITIONAL_ONLY",
+          "evidence": [
+            "audit"
+          ],
+          "remaining": "No natural stock admission claim."
+        },
+        {
+          "id": "B01-10",
+          "label": "Cold boot through warm MainLoop entry",
+          "status": "PASS_SCOPED_HISTORICAL",
+          "evidence": [
+            "delta",
+            "closure"
+          ],
+          "remaining": "Historical synthetic initial conditions; current model compatibility open."
+        },
+        {
+          "id": "B01-11",
+          "label": "First complete warm MainLoop",
+          "status": "PASS_SCOPED_HISTORICAL",
+          "evidence": [
+            "delta",
+            "closure"
+          ],
+          "remaining": "Same four keys as checkpoint 10; do not count twice."
+        },
+        {
+          "id": "B01-12",
+          "label": "Ordinary producer/interruption intersections",
+          "status": "PARTIAL_NATURAL_OPEN",
+          "evidence": [
+            "consistency",
+            "directed",
+            "natural"
+          ],
+          "remaining": "15C05 fixture qualification pending; directed outcomes are not natural histories."
+        },
+        {
+          "id": "B01-13",
+          "label": "Physical persistence/timing",
+          "status": "HIL_PENDING",
+          "evidence": [
+            "audit"
+          ],
+          "remaining": "No physical acceptance."
+        }
+      ],
+      "baseline": {
+        "modelPin": "804af3afbc053940aba680dd3c234df2c558ce55",
+        "observations": [
+          {
+            "task": "B01-DTC-LIFECYCLE-12A",
+            "partNumber": "05293013AC",
+            "scenario": "early",
+            "syntheticSeed": 815,
+            "disposition": "PASS_REPORTED_HISTORICAL",
+            "archiveSha256": "ddc174c5906868543875e5a839741883e25661290c1a6543737f684c03031163",
+            "source": "delta"
+          },
+          {
+            "task": "B01-DTC-LIFECYCLE-12B",
+            "partNumber": "05293013AC",
+            "scenario": "early",
+            "syntheticSeed": 815,
+            "disposition": "PASS_REPORTED_HISTORICAL",
+            "archiveSha256": "17ebd010349b1b08ba4168e50bed3a7c02861f2d1328dd9b1434bbf1aac868c1",
+            "source": "delta"
+          },
+          {
+            "task": "B01-AB-PRIMARY-WARM-PASS-10A",
+            "partNumber": "05293013AC",
+            "scenario": "early",
+            "syntheticSeed": 815,
+            "disposition": "PASS_REPORTED_HISTORICAL",
+            "archiveSha256": "d11d92b660082d0b44f2db83a2d6517822fa2c9142762e6dad2c5aa1931d214d",
+            "source": "delta"
+          },
+          {
+            "task": "B01-AB-PRIMARY-WARM-PASS-10A",
+            "partNumber": "05293013AC",
+            "scenario": "early",
+            "syntheticSeed": 912,
+            "disposition": "PASS_REPORTED_HISTORICAL",
+            "archiveSha256": "d11d92b660082d0b44f2db83a2d6517822fa2c9142762e6dad2c5aa1931d214d",
+            "source": "delta"
+          },
+          {
+            "task": "B01-AB-PRIMARY-WARM-PASS-10A",
+            "partNumber": "05293013AC",
+            "scenario": "held",
+            "syntheticSeed": 815,
+            "disposition": "PASS_REPORTED_HISTORICAL",
+            "archiveSha256": "d11d92b660082d0b44f2db83a2d6517822fa2c9142762e6dad2c5aa1931d214d",
+            "source": "delta"
+          },
+          {
+            "task": "B01-AB-PRIMARY-WARM-PASS-10A",
+            "partNumber": "05293013AC",
+            "scenario": "held",
+            "syntheticSeed": 912,
+            "disposition": "PASS_REPORTED_HISTORICAL",
+            "archiveSha256": "d11d92b660082d0b44f2db83a2d6517822fa2c9142762e6dad2c5aa1931d214d",
+            "source": "delta"
+          },
+          {
+            "task": "B01-WARM-DTC-PROVENANCE-11B",
+            "partNumber": "05293013AC",
+            "scenario": "early",
+            "syntheticSeed": 815,
+            "disposition": "PASS_REPORTED_HISTORICAL",
+            "archiveSha256": "512a8a533469da64ad7b74d5f12d18c47d0bedadd4680b4fd2ecd7b5fc09d6de",
+            "source": "delta"
+          }
+        ],
+        "distinctKeys": [
+          "early:815",
+          "early:912",
+          "held:815",
+          "held:912"
+        ],
+        "scope": "selected historical synthetic initial conditions only"
+      },
+      "siblingRecoveredEvidence": null,
+      "fullyQualified": false
+    },
+    {
+      "partNumber": "05293014AC",
+      "lane": "B01",
+      "profile": {
+        "partNumber": "05293014AC",
+        "path": "docs/evidence/b01-warm-pass-history-2026-12-11/individual-profiles/05293014AC.v1.json",
+        "blob": "b00f89f27f664b84b60eb5bc5dafe04f03ea21be"
+      },
+      "orderedCheckpoints": [
+        {
+          "id": "B01-01",
+          "label": "Exact identity and selected options",
+          "status": "DOCUMENTED_STATIC",
+          "evidence": [
+            "index",
+            "audit"
+          ],
+          "remaining": "No fresh raw image check this cycle."
+        },
+        {
+          "id": "B01-02",
+          "label": "Reset clear and cold/warm pairs",
+          "status": "HISTORICAL_SOURCE_SUMMARY",
+          "evidence": [
+            "audit"
+          ],
+          "remaining": "Exact original case mapping not complete."
+        },
+        {
+          "id": "B01-03",
+          "label": "Nominal SRI progression and wrap",
+          "status": "HISTORICAL_SCOPED_RECOVERED",
+          "evidence": [
+            "siblingRecovery"
+          ],
+          "remaining": "Full individual oracle mapping remains."
+        },
+        {
+          "id": "B01-04",
+          "label": "Failure, final poll and consecutive faults",
+          "status": "HISTORICAL_SCOPED_RECOVERED",
+          "evidence": [
+            "siblingRecovery"
+          ],
+          "remaining": "Preserve attempts vs distinct histories."
+        },
+        {
+          "id": "B01-05",
+          "label": "Ordinary PIT and ring controls",
+          "status": "HISTORICAL_SOURCE_SUMMARY",
+          "evidence": [
+            "audit"
+          ],
+          "remaining": "Exact case mapping remains."
+        },
+        {
+          "id": "B01-06",
+          "label": "All readback rows",
+          "status": "HISTORICAL_SOURCE_SUMMARY",
+          "evidence": [
+            "audit"
+          ],
+          "remaining": "Exact case mapping remains."
+        },
+        {
+          "id": "B01-07",
+          "label": "Address boundaries, selected readback, power-down write",
+          "status": "HISTORICAL_SCOPED_RECOVERED",
+          "evidence": [
+            "combinedRecovery"
+          ],
+          "remaining": "No additive credit for duplicate run sets."
+        },
+        {
+          "id": "B01-08",
+          "label": "Shutdown and early/full rekey",
+          "status": "HISTORICAL_SCOPED_RECOVERED",
+          "evidence": [
+            "combinedRecovery"
+          ],
+          "remaining": "Full profile qualification remains."
+        },
+        {
+          "id": "B01-09",
+          "label": "Conditional flex save",
+          "status": "DIRECTED_CONDITIONAL_ONLY",
+          "evidence": [
+            "combinedRecovery"
+          ],
+          "remaining": "No natural stock admission claim."
+        },
+        {
+          "id": "B01-10",
+          "label": "Cold boot through warm MainLoop entry",
+          "status": "PASS_SCOPED_HISTORICAL",
+          "evidence": [
+            "delta",
+            "closure"
+          ],
+          "remaining": "Historical synthetic initial conditions; current model compatibility open."
+        },
+        {
+          "id": "B01-11",
+          "label": "First complete warm MainLoop",
+          "status": "PASS_SCOPED_HISTORICAL",
+          "evidence": [
+            "delta",
+            "closure"
+          ],
+          "remaining": "Same four keys as checkpoint 10; do not count twice."
+        },
+        {
+          "id": "B01-12",
+          "label": "Ordinary producer/interruption intersections",
+          "status": "PARTIAL_NATURAL_OPEN",
+          "evidence": [
+            "consistency",
+            "directed",
+            "natural"
+          ],
+          "remaining": "15C05 fixture qualification pending; directed outcomes are not natural histories."
+        },
+        {
+          "id": "B01-13",
+          "label": "Physical persistence/timing",
+          "status": "HIL_PENDING",
+          "evidence": [
+            "audit"
+          ],
+          "remaining": "No physical acceptance."
+        }
+      ],
+      "baseline": {
+        "modelPin": "804af3afbc053940aba680dd3c234df2c558ce55",
+        "observations": [
+          {
+            "task": "B01-DTC-LIFECYCLE-12C",
+            "partNumber": "05293014AC",
+            "scenario": "early",
+            "syntheticSeed": 815,
+            "disposition": "PASS_REPORTED_HISTORICAL",
+            "archiveSha256": "1827f0d719b50e2457816d58d6c0dac0008ce34e08c56b733bf9607d38265952",
+            "source": "delta"
+          },
+          {
+            "task": "B01-WARM-DTC-PROVENANCE-11C",
+            "partNumber": "05293014AC",
+            "scenario": "early",
+            "syntheticSeed": 815,
+            "disposition": "PASS_REPORTED_HISTORICAL",
+            "archiveSha256": "b1960ff8b37f4d50b206330ba558062d4027fb538d7c327f8f1900ddab1fce19",
+            "source": "delta"
+          },
+          {
+            "task": "B01-AB-WARM-PASS-09B",
+            "partNumber": "05293014AC",
+            "scenario": "early",
+            "syntheticSeed": 815,
+            "disposition": "PASS_REPORTED_HISTORICAL",
+            "archiveSha256": "31633f4f56064b355b1223041f5e1685f0953b1d67c508850cf2a431b7465357",
+            "source": "delta"
+          },
+          {
+            "task": "B01-AB-WARM-PASS-09B",
+            "partNumber": "05293014AC",
+            "scenario": "early",
+            "syntheticSeed": 912,
+            "disposition": "PASS_REPORTED_HISTORICAL",
+            "archiveSha256": "31633f4f56064b355b1223041f5e1685f0953b1d67c508850cf2a431b7465357",
+            "source": "delta"
+          },
+          {
+            "task": "B01-AB-WARM-PASS-09B",
+            "partNumber": "05293014AC",
+            "scenario": "held",
+            "syntheticSeed": 815,
+            "disposition": "PASS_REPORTED_HISTORICAL",
+            "archiveSha256": "31633f4f56064b355b1223041f5e1685f0953b1d67c508850cf2a431b7465357",
+            "source": "delta"
+          },
+          {
+            "task": "B01-AB-WARM-PASS-09B",
+            "partNumber": "05293014AC",
+            "scenario": "held",
+            "syntheticSeed": 912,
+            "disposition": "PASS_REPORTED_HISTORICAL",
+            "archiveSha256": "31633f4f56064b355b1223041f5e1685f0953b1d67c508850cf2a431b7465357",
+            "source": "delta"
+          }
+        ],
+        "distinctKeys": [
+          "early:815",
+          "early:912",
+          "held:815",
+          "held:912"
+        ],
+        "scope": "selected historical synthetic initial conditions only"
+      },
+      "siblingRecoveredEvidence": {
+        "modelPin": "d01d98e53a0d13a4a6b364bf6552df9f3c18e4c2",
+        "sri07": {
+          "histories": 22,
+          "mixedUnits": 31
+        },
+        "combined06": {
+          "units": 42,
+          "conditionalUnits": 20,
+          "successfulMatchingRunSets": 2,
+          "blockedPredecessorPreserved": true
+        }
+      },
+      "fullyQualified": false
+    },
+    {
+      "partNumber": "05269854",
+      "lane": "B02",
+      "profile": {
+        "partNumber": "05269854",
+        "path": "docs/evidence/b01-warm-pass-history-2026-12-11/individual-profiles/05269854.v1.json",
+        "blob": "cab0e19bc30bfe9ab477c8f7c7b8f018e8c73f76"
+      },
+      "orderedCheckpoints": [
+        {
+          "id": "B02-01",
+          "label": "Identity/options and reset/restore",
+          "status": "DOCUMENTED_PARTIAL",
+          "evidence": [
+            "audit",
+            "index"
+          ],
+          "remaining": "Full individual profile and model configuration."
+        },
+        {
+          "id": "B02-02",
+          "label": "Shutdown and rekey",
+          "status": "HISTORICAL_EVIDENCE_PARTIAL",
+          "evidence": [
+            "audit",
+            "b02"
+          ],
+          "remaining": "Remaining lifecycle intersections; exact checkpoint-to-case mapping not complete."
+        },
+        {
+          "id": "B02-03",
+          "label": "SRI and retained state",
+          "status": "HISTORICAL_EVIDENCE_PARTIAL",
+          "evidence": [
+            "audit",
+            "b02"
+          ],
+          "remaining": "Residual persistence and per-case oracle mapping."
+        },
+        {
+          "id": "B02-04",
+          "label": "EEPROM failure and producer ordering",
+          "status": "HISTORICAL_EVIDENCE_PARTIAL",
+          "evidence": [
+            "audit",
+            "b02"
+          ],
+          "remaining": "Unresolved full matrix; retain failed 04 and diagnostic 04A without extra credit."
+        },
+        {
+          "id": "B02-05",
+          "label": "ASD lifecycle",
+          "status": "HISTORICAL_EVIDENCE_PARTIAL",
+          "evidence": [
+            "audit",
+            "b02"
+          ],
+          "remaining": "Reuse B02-ASD-LIFECYCLE-09; full individual mapping remains."
+        },
+        {
+          "id": "B02-06",
+          "label": "Cam learning, retained tally and trim",
+          "status": "HISTORICAL_EVIDENCE_PARTIAL",
+          "evidence": [
+            "audit",
+            "b02"
+          ],
+          "remaining": "Reuse existing cam/trim evidence; distinguish blocked and successful attempts."
+        },
+        {
+          "id": "B02-07",
+          "label": "Watchdog and shutdown/restart",
+          "status": "HISTORICAL_EVIDENCE_PARTIAL",
+          "evidence": [
+            "audit"
+          ],
+          "remaining": "Current model acceptance and exact-case provenance."
+        },
+        {
+          "id": "B02-08",
+          "label": "Physical persistence/timing",
+          "status": "HIL_PENDING",
+          "evidence": [
+            "audit"
+          ],
+          "remaining": "No physical acceptance."
+        }
+      ],
+      "historicalArchiveAttempts": [
+        {
+          "archiveOrdinal": 1,
+          "id": null,
+          "file": "B02_TRIM_WARM_RUN_PACKAGE.zip",
+          "archiveSha256": "c274ee9531720bc143a3b14c6fe72beb5ea1714fcbcfb1b5eb892e64fa9a9087",
+          "status": "PREPARATION",
+          "modelPin": null,
+          "reportedImageSha256": null,
+          "planned": null,
+          "reportedPass": null,
+          "seriesCredit": 0,
+          "memberHashes": [
+            {
+              "name": "run_b02_trim_warm.py",
+              "sha256": "11253cb26c90de5be3272ee9308cf24bcec3dcea2b9b514309d8b426a3d469a9"
+            },
+            {
+              "name": "stock_05269854_trim_warm_audit.py",
+              "sha256": "02fcae4f4743bef776abf2fccc7665a237a861f2cf73a6fc15a6f00649fc98cb"
+            },
+            {
+              "name": "B02_TRIM_WARM_LAUNCH_README.txt",
+              "sha256": "0d086de819eafe571422112d660ef1bd8126f4082f7629fe5b270af7e1acaad7"
+            }
+          ]
+        },
+        {
+          "archiveOrdinal": 2,
+          "id": "B02-WRITER-COMPETE-BATCH-06",
+          "file": "B02_WRITER_COMPETE_NATIVE_20261209_214416_858481.zip",
+          "archiveSha256": "75b84021f0d4dce5da2882b777091c761e3c540942853d37b55306cc3095dbb2",
+          "status": "PASS",
+          "modelPin": "804af3afbc053940aba680dd3c234df2c558ce55",
+          "reportedImageSha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38",
+          "planned": 48,
+          "reportedPass": 48,
+          "seriesCredit": 48,
+          "memberHashes": [
+            {
+              "name": "full.log",
+              "sha256": "20f6b29eb523b1ccbcb9a95233a7315631026a9509ded13b43cf55946e1efa4e"
+            },
+            {
+              "name": "result.json",
+              "sha256": "778a38ef8373cd36e02b83e1a162a111afe83eb74fd7121910b969fa42bf3df7"
+            },
+            {
+              "name": "run_b02_writer_compete_batch.py",
+              "sha256": "cbbce81f4c79c29b2e7326bd7fcf74cfae0782c3c28bf18223f5d2fd2cf2b545"
+            }
+          ]
+        },
+        {
+          "archiveOrdinal": 3,
+          "id": "B02-WRITER-KEYOFF-BATCH-07A",
+          "file": "B02_WRITER_KEYOFF_07A_NATIVE_20261209_221423_120624.zip",
+          "archiveSha256": "3e821d06698142a81e5bc2409cad013c3691fb8a15da87591c83edf388d20e0a",
+          "status": "PASS",
+          "modelPin": "804af3afbc053940aba680dd3c234df2c558ce55",
+          "reportedImageSha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38",
+          "planned": 48,
+          "reportedPass": 48,
+          "seriesCredit": 48,
+          "memberHashes": [
+            {
+              "name": "full.log",
+              "sha256": "c54a2f2b391efbda9cabff8961a2d47bdecaf87baf84f17b1102a515f070e951"
+            },
+            {
+              "name": "result.json",
+              "sha256": "a3b2f599b6f78e9a877c9111a9964a65917b2eaf9d1d8ddda7493950fe42af24"
+            },
+            {
+              "name": "run_b02_writer_keyoff_batch_07a.py",
+              "sha256": "9e0fa9eeb5751a40f3f17fe5bea0d2e091205219fd0fef1cae6d8d10cda304ca"
+            }
+          ]
+        },
+        {
+          "archiveOrdinal": 4,
+          "id": "B02-ARBITRATION-BATCH-04",
+          "file": "B02_ARBITRATION_BATCH_NATIVE_20261209_211541_534494.zip",
+          "archiveSha256": "52d125c0a50969ccc406888edfa44b0b3a0a711830cb8bb977f7dcf335c3a060",
+          "status": "RUN_FAILED",
+          "modelPin": "804af3afbc053940aba680dd3c234df2c558ce55",
+          "reportedImageSha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38",
+          "planned": 39,
+          "reportedPass": 38,
+          "seriesCredit": 38,
+          "memberHashes": [
+            {
+              "name": "full.log",
+              "sha256": "beed8c4ec7d86310c19f65abbd7ea2ff59620469741c343e9a1f610f8ad685f3"
+            },
+            {
+              "name": "result.json",
+              "sha256": "15a1068fb7747f8965b6a1669ba4673eb06a3fc1c3718faa3990241be243ccaa"
+            },
+            {
+              "name": "run_b02_arbitration_batch.py",
+              "sha256": "af6fdafebfe79ae2956c845aa8253f013010c68aec46bfb273ac60a851e63720"
+            }
+          ]
+        },
+        {
+          "archiveOrdinal": 5,
+          "id": "B02-ARBITRATION-TRACE-04A",
+          "file": "B02_ARBITRATION_TRACE_NATIVE_20261209_212135_826171.zip",
+          "archiveSha256": "97f3ecf771383e521105abf4980510271eeebd12cc248f09b3c05c4bae10fbc5",
+          "status": "PASS",
+          "modelPin": "804af3afbc053940aba680dd3c234df2c558ce55",
+          "reportedImageSha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38",
+          "planned": 1,
+          "reportedPass": 1,
+          "seriesCredit": 0,
+          "memberHashes": [
+            {
+              "name": "full.log",
+              "sha256": "9988dc579176743c0c6ce97465349fe96017c4d8ceb33de23500f4958ba80eb8"
+            },
+            {
+              "name": "result.json",
+              "sha256": "a2105c45044acdffc97240475e5148d85af277b6486a6f291a5cc21ed42d6897"
+            },
+            {
+              "name": "run_b02_arbitration_trace.py",
+              "sha256": "4525b91476b5fd8dd8600c9e847461d57af471e37b10f9a99cd3e9d6e70fd3d9"
+            }
+          ]
+        },
+        {
+          "archiveOrdinal": 6,
+          "id": "B02-ASD-LIFECYCLE-09",
+          "file": "B02_ASD_LIFECYCLE_NATIVE_20261210_063116_409939.zip",
+          "archiveSha256": "ccda423498bff653443af2da2a7e7bc6d072662af99e5bcbbff583a4ddb5dd64",
+          "status": "PASS",
+          "modelPin": "804af3afbc053940aba680dd3c234df2c558ce55",
+          "reportedImageSha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38",
+          "planned": 15,
+          "reportedPass": 15,
+          "seriesCredit": 15,
+          "memberHashes": [
+            {
+              "name": "full.log",
+              "sha256": "c25a45dd112c155d4da83c993dfb98997fec6fdb14bff892fdd80193f95bd678"
+            },
+            {
+              "name": "result.json",
+              "sha256": "eb555c564f52959241920ee50f5d24fbbd6d59ef5ddad8e1751d35e5d23e2de7"
+            },
+            {
+              "name": "run_b02_asd_lifecycle.py",
+              "sha256": "6ea745a73f5d92e940ff7078dc78cda5bbd35786aa2b8d993adffd8a9c3efbe2"
+            }
+          ]
+        },
+        {
+          "archiveOrdinal": 7,
+          "id": "B02-CAM-CLEAR-WARM-08",
+          "file": "B02_CAM_CLEAR_WARM_NATIVE_20261209_223750_991620.zip",
+          "archiveSha256": "2b311b2955ea2fda5881786e844c63f5a1c4472b6935b0f501a46757cfc50ae7",
+          "status": "PASS",
+          "modelPin": "804af3afbc053940aba680dd3c234df2c558ce55",
+          "reportedImageSha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38",
+          "planned": 25,
+          "reportedPass": 25,
+          "seriesCredit": 25,
+          "memberHashes": [
+            {
+              "name": "full.log",
+              "sha256": "844f3c6d65632cb32e5bd77f26819b5423a9dbbc78975e95f2363d3d8aecd07a"
+            },
+            {
+              "name": "result.json",
+              "sha256": "c6ab37a169e699a02433c347e08b8ae79884fc2ee901d65a510546bb788860ea"
+            },
+            {
+              "name": "run_b02_cam_clear_warm.py",
+              "sha256": "237e291b3cbea7f05d23fcc940f512195a36e490b188811c02baf86de0477c52"
+            }
+          ]
+        },
+        {
+          "archiveOrdinal": 8,
+          "id": "B02-LIFECYCLE-BATCH-03",
+          "file": "B02_LIFECYCLE_BATCH_NATIVE_20261209_205811_241647.zip",
+          "archiveSha256": "90b0164d5d59f7d06aba6babdaf9e1a130078d2452c5f931e545b53e46ffdbac",
+          "status": "PASS",
+          "modelPin": "804af3afbc053940aba680dd3c234df2c558ce55",
+          "reportedImageSha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38",
+          "planned": 35,
+          "reportedPass": 35,
+          "seriesCredit": 35,
+          "memberHashes": [
+            {
+              "name": "full.log",
+              "sha256": "9bd68a54679b8acbcc8480909b85f5ae4f6d3429911a925c01210a72dc667a94"
+            },
+            {
+              "name": "result.json",
+              "sha256": "7a8001388e14d3dbe125e709d13daa1377f1b649111eec4ff2f9acbdf2033303"
+            },
+            {
+              "name": "run_b02_lifecycle_batch.py",
+              "sha256": "0dba8905d3692f3e4355fae6e0f9ec6c9178e2fab0b31f41ed510505a185b5b3"
+            }
+          ]
+        },
+        {
+          "archiveOrdinal": 9,
+          "id": "B02-OUTPUT-COUNTER-01",
+          "file": "B02_OUTPUT_COUNTER_NATIVE_20261209_194732_575200.zip",
+          "archiveSha256": "1866dfa8ea069eea2a49f1e676f4de835aaf428b94e1df9882cf8bf9f31450ef",
+          "status": "PASS",
+          "modelPin": "804af3afbc053940aba680dd3c234df2c558ce55",
+          "reportedImageSha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38",
+          "planned": null,
+          "reportedPass": 7,
+          "seriesCredit": 7,
+          "memberHashes": [
+            {
+              "name": "full.log",
+              "sha256": "c1db11492f0d19e8e2720ecacbf09c3eb0a753a928bfd01262086e9365d2998a"
+            },
+            {
+              "name": "result.json",
+              "sha256": "9d9424274c1c0641d1cd79dad2e38c10c217050d4cf6467ee41e35c8a0c1b234"
+            },
+            {
+              "name": "run_b02_output_counter.py",
+              "sha256": "701b040cd87b2e066b6790354f7c71c6de5ed39eef2beaf852bbd59eee02f2de"
+            }
+          ]
+        },
+        {
+          "archiveOrdinal": 10,
+          "id": "B02-OUTPUT-EEEE-01",
+          "file": "B02_OUTPUT_EEEE_NATIVE_20261209_201944_243521.zip",
+          "archiveSha256": "c4cbde5d087a59152a228916eec282384ea0af300d026569a64e77ee5545dae2",
+          "status": "PASS",
+          "modelPin": "804af3afbc053940aba680dd3c234df2c558ce55",
+          "reportedImageSha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38",
+          "planned": null,
+          "reportedPass": 3,
+          "seriesCredit": 3,
+          "memberHashes": [
+            {
+              "name": "full.log",
+              "sha256": "bc7717fdb5028f7c337881d8dd9f31333b6d5e9a4718b53fa73fa6f5ebfe23c9"
+            },
+            {
+              "name": "result.json",
+              "sha256": "d9bf44cf3698b69d8def9342dd175ea1ac8ae30d67c98506c8994f9fe8116a14"
+            },
+            {
+              "name": "run_b02_output_eeee.py",
+              "sha256": "a31393b33f5275db788202a44956e68b1fa5304a5f2880286d605ab708c0ff5a"
+            }
+          ]
+        },
+        {
+          "archiveOrdinal": 11,
+          "id": "B02-OUTPUT-EEEE-WARM-02",
+          "file": "B02_OUTPUT_EEEE_WARM_NATIVE_20261209_203926_297283.zip",
+          "archiveSha256": "fb530ea57dc52e51508e30ece3c839bb4f9a3c3d507a0e1223a5542a8055f8cc",
+          "status": "PASS",
+          "modelPin": "804af3afbc053940aba680dd3c234df2c558ce55",
+          "reportedImageSha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38",
+          "planned": null,
+          "reportedPass": 4,
+          "seriesCredit": 4,
+          "memberHashes": [
+            {
+              "name": "full.log",
+              "sha256": "c789f385bfdd1e3abc869de261fca91f3badae7e7d5afee7cd052ad6c5c7b8e8"
+            },
+            {
+              "name": "result.json",
+              "sha256": "18247f50dffd1a668c61ff43e60e5e2709ed5f588d47d717724dd62bb8a22021"
+            },
+            {
+              "name": "run_b02_output_eeee_warm.py",
+              "sha256": "a7a12500ea70ea25ea34a87e5a2ad0efd468a556ba904adc691cfcfe334cca95"
+            }
+          ]
+        },
+        {
+          "archiveOrdinal": 12,
+          "id": "B02-TRIM-PHASE-BATCH-05",
+          "file": "B02_TRIM_PHASE_NATIVE_20261209_212907_682375.zip",
+          "archiveSha256": "0e1c6d201737e99fc1ae6e27933851276ce4e599e777c46e71e0f7fcf8e381e2",
+          "status": "PASS",
+          "modelPin": "804af3afbc053940aba680dd3c234df2c558ce55",
+          "reportedImageSha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38",
+          "planned": 42,
+          "reportedPass": 42,
+          "seriesCredit": 42,
+          "memberHashes": [
+            {
+              "name": "full.log",
+              "sha256": "e88d268dc534e7b8ecc3ed0affc28c112f6f83c9b3518cedc1bedf542ad7fa7e"
+            },
+            {
+              "name": "result.json",
+              "sha256": "6a6efdfe7d3a6efc789472090a607ba781cd6df694816e41808e3b907bb9f3c5"
+            },
+            {
+              "name": "run_b02_trim_phase_batch.py",
+              "sha256": "bc35d555a271e81cf882d47f4047b37d63baf8a74372f8f43faeb3427d314feb"
+            }
+          ]
+        },
+        {
+          "archiveOrdinal": 13,
+          "id": "B02-TRIM-WARM-02",
+          "file": "B02_TRIM_WARM_NATIVE_20261209_193523_950969.zip",
+          "archiveSha256": "2533dae37bf403dd082c2a2d8a92ef7b781a0ff5c3af2eb9705c0479023e8395",
+          "status": "BLOCKED",
+          "modelPin": "804af3afbc053940aba680dd3c234df2c558ce55",
+          "reportedImageSha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38",
+          "planned": null,
+          "reportedPass": 0,
+          "seriesCredit": 0,
+          "memberHashes": [
+            {
+              "name": "full.log",
+              "sha256": "768810f70a95941fdf69071103fc5a33dc237fb4c3f32f50093cfd42348844b9"
+            },
+            {
+              "name": "result.json",
+              "sha256": "3bed9149f1cf95b8ebe06a3933d755515850a2e0404962a05570240ddfce70fd"
+            }
+          ]
+        },
+        {
+          "archiveOrdinal": 14,
+          "id": "B02-TRIM-WARM-02",
+          "file": "B02_TRIM_WARM_NATIVE_20261209_193801_400101.zip",
+          "archiveSha256": "3f9bce90a89baf0fdc60a22d437043d284f87f840561f96336d1e831a7367028",
+          "status": "PASS",
+          "modelPin": "804af3afbc053940aba680dd3c234df2c558ce55",
+          "reportedImageSha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38",
+          "planned": null,
+          "reportedPass": 4,
+          "seriesCredit": 4,
+          "memberHashes": [
+            {
+              "name": "full.log",
+              "sha256": "51fbfb1a4b4405e552ededc4ee4d459fcfd8905b51f2ce974a981ca5959ee88b"
+            },
+            {
+              "name": "native.log",
+              "sha256": "1da03434003509dd30b4121d185a9e4712999d22b8e585bc9a51c6dbb2fd4dfa"
+            },
+            {
+              "name": "result.json",
+              "sha256": "addd5147edfd899ef31e2c70a8771e06b8e93e13cd2b9908c8d6ba5559f5b07a"
+            }
+          ]
+        }
+      ],
+      "modelPin": "804af3afbc053940aba680dd3c234df2c558ce55",
+      "fullyQualified": false
+    }
+  ],
+  "historicalBlockedPrimary10": {
+    "partNumber": "05293013AC",
+    "planned": 4,
+    "executed": 0,
+    "status": "BLOCKED_BEFORE_EXECUTION",
+    "supersededBy": "B01-AB-PRIMARY-WARM-PASS-10A"
+  },
+  "checks": [
+    {
+      "name": "04887050 all four historical baseline keys",
+      "pass": true
+    },
+    {
+      "name": "04887050 historical observations link archive hashes",
+      "pass": true
+    },
+    {
+      "name": "04887050 closure agrees with derived distinct keys",
+      "pass": true
+    },
+    {
+      "name": "04887051 all four historical baseline keys",
+      "pass": true
+    },
+    {
+      "name": "04887051 historical observations link archive hashes",
+      "pass": true
+    },
+    {
+      "name": "04887051 closure agrees with derived distinct keys",
+      "pass": true
+    },
+    {
+      "name": "05293013AC all four historical baseline keys",
+      "pass": true
+    },
+    {
+      "name": "05293013AC historical observations link archive hashes",
+      "pass": true
+    },
+    {
+      "name": "05293013AC closure agrees with derived distinct keys",
+      "pass": true
+    },
+    {
+      "name": "05293014AC all four historical baseline keys",
+      "pass": true
+    },
+    {
+      "name": "05293014AC historical observations link archive hashes",
+      "pass": true
+    },
+    {
+      "name": "05293014AC closure agrees with derived distinct keys",
+      "pass": true
+    },
+    {
+      "name": "B02 fourteen archive records",
+      "pass": true
+    },
+    {
+      "name": "B02 unique original filenames",
+      "pass": true
+    },
+    {
+      "name": "B02 series credit preserved",
+      "pass": true
+    },
+    {
+      "name": "B02 reported counts preserved",
+      "pass": true
+    },
+    {
+      "name": "B02 diagnostic repeat has zero credit",
+      "pass": true
+    },
+    {
+      "name": "B02 failed predecessor preserved",
+      "pass": true
+    },
+    {
+      "name": "B02 blocked and PASS trim attempts separate",
+      "pass": true
+    },
+    {
+      "name": "five independent profile references",
+      "pass": true
+    },
+    {
+      "name": "B01 26 observations",
+      "pass": true
+    },
+    {
+      "name": "B01 16 distinct baseline keys",
+      "pass": true
+    },
+    {
+      "name": "60 ordered checkpoint dispositions",
+      "pass": true
+    },
+    {
+      "name": "all checkpoint evidence references exist",
+      "pass": true
+    },
+    {
+      "name": "no full profile qualification inferred",
+      "pass": true
+    }
+  ],
+  "passed": 25,
+  "total": 25,
+  "newExecutions": 0,
+  "additiveCoverage": 0,
+  "disposition": "PARTIAL_ORDERED_EVIDENCE_INDEX",
+  "next": "Complete exact primary-artifact and per-case oracle links for source-summary checkpoints; qualify missing individual runtime/profile and ordinary-input fixture prerequisites, not repeat archived successful cases.",
+  "limitations": [
+    "Historical counts are preserved from cited reports, not recalculated globally. 16 keys and 26 observations are the selected baseline only.",
+    "Older checkpoints marked source summary are not independently reopened primary runs in this cycle. B02 archive-to-checkpoint exact mapping remains partial.",
+    "No new original ROM reads, model execution, calibration changes or physical qualification. No changes to shared register or other groups."
+  ]
+}
