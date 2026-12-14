@@ -33,3 +33,13 @@ Current status: E2.1–3 PASS on selected continuous sample; E2.4 diagnostic bou
 The conversion archive is already present in the repository. Acquisition, state and admission original ZIPs are still pending remote publication; their local checks passed. The exact admission summary is available [here](summary.json). Direct Git access in the local environment failed DNS resolution; connector text publication works. An exact-copy bundle of the three pending ZIPs was prepared locally: B04_E2_PENDING_ARCHIVES_20261213.zip, 22902 bytes, SHA-256 f236700189d4ba5abe62980ef7b5bcd6e4ea23203b49764238cbf57554f100dd. It is not claimed to have been published.
 
 Group 04 evidence only. No firmware, canonical CPU model, CI, main, shared registry or other group changes.
+
+## 2026-12-14 — primary archive publication CLOSED
+
+Evidence ID B04-E2-PRIMARY-PUBLICATION-20261214. Owner WSL receipt B04_E2_PUBLICATION_20261214_184126_749717.zip (992 bytes, SHA-256 32054393c28ef576cd01aa0c20375690d742c83ed6320d69a44efc61691285e1), both members CRC clean, directly inspected. Receipt reports PUBLICATION_COMPLETE, exit 0, remote byte equality 3/3, native_runs=0. Publication commit dc79a482fa12e9fede5bb8119905143d5d98ff92, parent 9d90a310ddee513b1c9f6bff7c9c57ca60301f2a. Connector independently confirms the diff contains exactly three added archive paths and all three Git blob identities match the previously recorded originals:
+
+- [Acquisition](../b04-adc-e2-acquisition-join-2026-12-13/B04_ADC_E2_ACQUISITION_JOIN_20261213.zip): 9ca01f20188e70fafd36674002502797bab0751d.
+- [State](../b04-adc-e2-state-join-2026-12-13/B04_ADC_E2_STATE_JOIN_20261213.zip): 4634407990941e5eec84f6665d8445d68243cbed.
+- [Admission](B04_E2_STAGE4_ADMISSION_20261213.zip): da471b8c139c0ed6651fa2cad4b6379a39c8ba7d.
+
+This supersedes all earlier pending-publication statements for these three original archives. Remote byte equality and summary matching are attested by the WSL receipt and publication script; connector blob identity verified independently. No new CPU executions or trajectory credit. E2.1–3 PASS on selected sample; E2.4 completion remains OPEN (0/16), E2.5–6 OPEN. B03/B04/S01 OPEN; physical DEFERRED. Group 05 model dependency unchanged. No firmware, core, CI, main or other group modifications.
