@@ -1,0 +1,183 @@
+{
+  "scope": "Group 03 documentary per-image requirements; not an alternate ROM authority, runtime loader, or qualification manifest",
+  "inspectionHead": "d1d2d8061b83a3c095ed0e3d5ef4f8c8c26a2fce",
+  "records": [
+    {
+      "partNumber": "04887050",
+      "path": "docs/evidence/b01-warm-pass-history-2026-12-11/individual-profiles/04887050.v1.json",
+      "blob": "8955fb1e203d8b0706f65b59b62e0bf21af0cd44"
+    },
+    {
+      "partNumber": "04887051",
+      "path": "docs/evidence/b01-warm-pass-history-2026-12-11/individual-profiles/04887051.v1.json",
+      "blob": "9379a61a894e5a25a7e5d7c095e7781ea374b25d"
+    },
+    {
+      "partNumber": "05293013AC",
+      "path": "docs/evidence/b01-warm-pass-history-2026-12-11/individual-profiles/05293013AC.v1.json",
+      "blob": "e1716a708008a34878a7382582b65a8d3fb4432c"
+    },
+    {
+      "partNumber": "05293014AC",
+      "path": "docs/evidence/b01-warm-pass-history-2026-12-11/individual-profiles/05293014AC.v1.json",
+      "blob": "b00f89f27f664b84b60eb5bc5dafe04f03ea21be"
+    },
+    {
+      "partNumber": "05269854",
+      "path": "docs/evidence/b01-warm-pass-history-2026-12-11/individual-profiles/05269854.v1.json",
+      "blob": "cab0e19bc30bfe9ab477c8f7c7b8f018e8c73f76"
+    }
+  ],
+  "documentaryReview": {
+    "passed": 34,
+    "total": 34,
+    "checks": [
+      {
+        "name": "04887050 exact catalogue identity",
+        "pass": true
+      },
+      {
+        "name": "04887050 same previous provenance",
+        "pass": true
+      },
+      {
+        "name": "04887050 survey memory and family",
+        "pass": true
+      },
+      {
+        "name": "04887050 audit options match independent source",
+        "pass": true
+      },
+      {
+        "name": "04887050 evidence lane",
+        "pass": true
+      },
+      {
+        "name": "04887050 historical scope and pin",
+        "pass": true
+      },
+      {
+        "name": "04887051 exact catalogue identity",
+        "pass": true
+      },
+      {
+        "name": "04887051 same previous provenance",
+        "pass": true
+      },
+      {
+        "name": "04887051 survey memory and family",
+        "pass": true
+      },
+      {
+        "name": "04887051 audit options match independent source",
+        "pass": true
+      },
+      {
+        "name": "04887051 evidence lane",
+        "pass": true
+      },
+      {
+        "name": "04887051 historical scope and pin",
+        "pass": true
+      },
+      {
+        "name": "05293013AC exact catalogue identity",
+        "pass": true
+      },
+      {
+        "name": "05293013AC same previous provenance",
+        "pass": true
+      },
+      {
+        "name": "05293013AC survey memory and family",
+        "pass": true
+      },
+      {
+        "name": "05293013AC audit options match independent source",
+        "pass": true
+      },
+      {
+        "name": "05293013AC evidence lane",
+        "pass": true
+      },
+      {
+        "name": "05293013AC historical scope and pin",
+        "pass": true
+      },
+      {
+        "name": "05293014AC exact catalogue identity",
+        "pass": true
+      },
+      {
+        "name": "05293014AC same previous provenance",
+        "pass": true
+      },
+      {
+        "name": "05293014AC survey memory and family",
+        "pass": true
+      },
+      {
+        "name": "05293014AC audit options match independent source",
+        "pass": true
+      },
+      {
+        "name": "05293014AC evidence lane",
+        "pass": true
+      },
+      {
+        "name": "05293014AC historical scope and pin",
+        "pass": true
+      },
+      {
+        "name": "05269854 exact catalogue identity",
+        "pass": true
+      },
+      {
+        "name": "05269854 same previous provenance",
+        "pass": true
+      },
+      {
+        "name": "05269854 survey memory and family",
+        "pass": true
+      },
+      {
+        "name": "05269854 audit options match independent source",
+        "pass": true
+      },
+      {
+        "name": "05269854 evidence lane",
+        "pass": true
+      },
+      {
+        "name": "05269854 historical scope and pin",
+        "pass": true
+      },
+      {
+        "name": "five independently versioned records",
+        "pass": true
+      },
+      {
+        "name": "distinct exact ROM identities",
+        "pass": true
+      },
+      {
+        "name": "B02 remains separate",
+        "pass": true
+      },
+      {
+        "name": "no unsupported runtime promotion",
+        "pass": true
+      }
+    ],
+    "method": "Source comparisons executed during this review against exact pinned files; publication retried after tool call limit, using the verified source values."
+  },
+  "runtimeQualified": 0,
+  "newExecutions": 0,
+  "limitations": [
+    "No new binary reads or model runs. Static option evidence is partial.",
+    "Existing candidate waveform provenance is research-only, not a qualified individual configuration; do not assign its digest as a runtime profile.",
+    "No build inventory, common registry or other group modifications.",
+    "Historical ledger unchanged; checks are documentary and overlap earlier provenance reviews."
+  ],
+  "next": "ROM-PROFILE-02: per-image ordered evidence and missing-only qualification manifest, preserving distinct historical attempts."
+}

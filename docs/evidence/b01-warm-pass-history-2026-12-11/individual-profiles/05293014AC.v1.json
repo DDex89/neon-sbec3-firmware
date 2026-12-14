@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "recordVersion": 1,
+  "recordKind": "DOCUMENTARY_PROFILE_REQUIREMENTS",
+  "partNumber": "05293014AC",
+  "lane": "B01",
+  "architecture": "CPU16",
+  "family": "B",
+  "identity": {
+    "size": 131072,
+    "sha256": "504d2b0cd16be82dc8590188b55885e74e5107e45736d8d2d40fead4c373b487",
+    "authority": {
+      "path": "roms/README.md",
+      "blob": "15e1b33b1b4506e1db919eae96b637aac0ca9807",
+      "commit": "d1d2d8061b83a3c095ed0e3d5ef4f8c8c26a2fce"
+    },
+    "secondary": {
+      "kind": "port stats",
+      "path": "annotations/ports/05293014AC/stats.json",
+      "stockBlob": "ff2ccdcd9c5edbf80c05503693a8cfba1cf4ac52",
+      "recoreBlob": "ff2ccdcd9c5edbf80c05503693a8cfba1cf4ac52",
+      "recorePin": "b15be82d554c99a2c83444aa83eebfb6aad1347e",
+      "sizeSource": "roms/README.md"
+    },
+    "reconciliation": {
+      "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-01-identity-source-reconciliation-2026-12-15.json",
+      "blob": "b59c95a27a78882d0593fef8458c1f4ac2ac85f9",
+      "commit": "d1d2d8061b83a3c095ed0e3d5ef4f8c8c26a2fce"
+    }
+  },
+  "documentedConfiguration": {
+    "flashBytes": 131072,
+    "sramBytes": 2048,
+    "vehicleDescription": "1997 Mitsubishi Eclipse [source]",
+    "buildStamp": "961211",
+    "source": {
+      "path": "docs/en/images.md",
+      "blob": "17ea4aa6d69527735631888d7da01d93036ba8af",
+      "commit": "d1d2d8061b83a3c095ed0e3d5ef4f8c8c26a2fce"
+    },
+    "architectureSource": {
+      "path": "docs/en/eeprom-128k-audit.md",
+      "blob": "a43154673fcdb2d7c50c693a565c1e91ee88d182",
+      "commit": "d1d2d8061b83a3c095ed0e3d5ef4f8c8c26a2fce"
+    },
+    "stockOptionEvidence": {
+      "values": {
+        "Options0323": "81",
+        "Options0324": "72"
+      },
+      "source": {
+        "path": "docs/diffs/05293013AC_05293014AC.md",
+        "blob": "83d7631c6f3008d1865bceacb98b7e447a6340f9",
+        "commit": "d1d2d8061b83a3c095ed0e3d5ef4f8c8c26a2fce"
+      },
+      "scope": "selected static documented values only; not complete calibration or verified operational behavior"
+    }
+  },
+  "historicalEvidence": {
+    "scope": "selected historical quiet lifecycle baseline only",
+    "source": {
+      "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-02-primary10-closure-2026-12-13.json",
+      "blob": "a0b0b1d351a2ee122270d9eaebe2285ad0745c3e",
+      "commit": "d1d2d8061b83a3c095ed0e3d5ef4f8c8c26a2fce"
+    },
+    "distinctKeys": 4,
+    "modelPin": "804af3afbc053940aba680dd3c234df2c558ce55",
+    "checkpoint10_11": "PASS_SCOPED_HISTORICAL",
+    "checkpoint12": "PARTIAL"
+  },
+  "relatedEvidence": {
+    "crosswalk": {
+      "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-03-evidence-crosswalk-2026-12-13.json",
+      "blob": "abf668a14a89403e652adeee69a4b2622e373f42",
+      "commit": "d1d2d8061b83a3c095ed0e3d5ef4f8c8c26a2fce"
+    },
+    "modelDependencyReview": {
+      "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-03-model-dependency-delta-2026-12-12.md",
+      "blob": "9c0fecbf80edc124b163cfaf8b933b8f032efcdd",
+      "commit": "d1d2d8061b83a3c095ed0e3d5ef4f8c8c26a2fce"
+    },
+    "constructorQualification": {
+      "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-05-session-factory-result-2026-12-14.md",
+      "blob": "3b480a614c5fa7b85ed24a0d77aaec1456934390",
+      "commit": "d1d2d8061b83a3c095ed0e3d5ef4f8c8c26a2fce"
+    },
+    "provenance": {
+      "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-05-profile-provenance-2026-12-15.json",
+      "blob": "d86fbde070b6b642c5a40cc483120cd175b5f88e",
+      "commit": "d1d2d8061b83a3c095ed0e3d5ef4f8c8c26a2fce"
+    },
+    "directedReferences": [
+      {
+        "path": "docs/evidence/b01-eeprom-producer-intersection-2026-12-12/15C01-intake.md",
+        "blob": "54a91904adfb53730bdfa911d19896cf75b345ec",
+        "commit": "28c9f6bc32cb3a63169f4f7c73c4bdd47d876de4"
+      },
+      {
+        "path": "docs/evidence/b01-eeprom-producer-intersection-2026-12-12/15C02-intake.md",
+        "blob": "0511b957d34cdd016f3849e831f9e8bf8bac9e99",
+        "commit": "28c9f6bc32cb3a63169f4f7c73c4bdd47d876de4"
+      },
+      {
+        "path": "docs/evidence/b01-eeprom-producer-intersection-2026-12-12/15C03-recovery-intake.md",
+        "blob": "d67657d6952d35dd35741b86568a8c9039bce664",
+        "commit": "28c9f6bc32cb3a63169f4f7c73c4bdd47d876de4"
+      },
+      {
+        "path": "docs/evidence/b01-eeprom-producer-intersection-2026-12-12/15C04-result-intake-2026-12-13.md",
+        "blob": "e88a360eff461909720fed0a763d84a655ba57d7",
+        "commit": "28c9f6bc32cb3a63169f4f7c73c4bdd47d876de4"
+      },
+      {
+        "path": "docs/evidence/b01-eeprom-producer-intersection-2026-12-12/15D01-intake.md",
+        "blob": "562ca7e43654ea3d8acc075f7a6947461d6c41d8",
+        "commit": "28c9f6bc32cb3a63169f4f7c73c4bdd47d876de4"
+      },
+      {
+        "path": "docs/evidence/b01-eeprom-producer-intersection-2026-12-12/15C01-runner-recovery-and-15D02D-intake-2026-12-13.md",
+        "blob": "66f020ee375ae84b94d73ef16a40c2aa956f95d8",
+        "commit": "28c9f6bc32cb3a63169f4f7c73c4bdd47d876de4"
+      }
+    ]
+  },
+  "unresolved": {
+    "completeIndividualRuntimeConfiguration": null,
+    "individualRuntimeProfileDigest": null,
+    "validatedCurrentModelRevision": null,
+    "validatedPeripheralConfiguration": null,
+    "completeCalibrationSemantics": null,
+    "orderedRegressionManifest": null,
+    "approvedRetainedStateCompatibility": null,
+    "ordinaryLifecycleQualification": "PARTIAL",
+    "physicalQualification": "OPEN"
+  },
+  "acceptance": {
+    "automaticSelection": "OPEN",
+    "stateRestore": "OPEN",
+    "runnable": false,
+    "scope": "documentary only; no implicit family transfer; no permission to run or restore"
+  }
+}

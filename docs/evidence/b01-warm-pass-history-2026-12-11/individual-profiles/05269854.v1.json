@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "recordVersion": 1,
+  "recordKind": "DOCUMENTARY_PROFILE_REQUIREMENTS",
+  "partNumber": "05269854",
+  "lane": "B02",
+  "architecture": "CPU16",
+  "family": "A",
+  "identity": {
+    "size": 131072,
+    "sha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38",
+    "authority": {
+      "path": "roms/README.md",
+      "blob": "15e1b33b1b4506e1db919eae96b637aac0ca9807",
+      "commit": "d1d2d8061b83a3c095ed0e3d5ef4f8c8c26a2fce"
+    },
+    "secondary": {
+      "kind": "build inventory",
+      "path": "tools/variants.json",
+      "blob": "e5cead655c90cdac57c6ca1ba98438218b63825d"
+    },
+    "reconciliation": {
+      "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-01-identity-source-reconciliation-2026-12-15.json",
+      "blob": "b59c95a27a78882d0593fef8458c1f4ac2ac85f9",
+      "commit": "d1d2d8061b83a3c095ed0e3d5ef4f8c8c26a2fce"
+    }
+  },
+  "documentedConfiguration": {
+    "flashBytes": 131072,
+    "sramBytes": 2048,
+    "vehicleDescription": "1996 PL 2.0 SOHC, 3-speed ATX FWD, BUX/ECE [owner-read configuration; research]",
+    "buildStamp": null,
+    "source": {
+      "path": "docs/en/images.md",
+      "blob": "17ea4aa6d69527735631888d7da01d93036ba8af",
+      "commit": "d1d2d8061b83a3c095ed0e3d5ef4f8c8c26a2fce"
+    },
+    "architectureSource": {
+      "path": "docs/en/eeprom-128k-audit.md",
+      "blob": "a43154673fcdb2d7c50c693a565c1e91ee88d182",
+      "commit": "d1d2d8061b83a3c095ed0e3d5ef4f8c8c26a2fce"
+    },
+    "stockOptionEvidence": {
+      "values": {
+        "Options0323": "0D",
+        "Options0324": "64"
+      },
+      "source": {
+        "path": "docs/catalogue/05269854.md",
+        "blob": "3655d783935e10d9db6cd1ac656324ac8e7f5cc0",
+        "commit": "d1d2d8061b83a3c095ed0e3d5ef4f8c8c26a2fce"
+      },
+      "scope": "selected static documented values only; not complete calibration or verified operational behavior"
+    }
+  },
+  "historicalEvidence": {
+    "scope": "historical B02 archive series only",
+    "source": {
+      "path": "docs/evidence/b02-lifecycle-history-2026-12-09/B02-full-archive-audit.json",
+      "blob": "407a3d10501a4780f00b1859d0cf043316ed0654",
+      "commit": "d1d2d8061b83a3c095ed0e3d5ef4f8c8c26a2fce"
+    },
+    "reportedPass": 270,
+    "seriesCredit": 269,
+    "archiveEntries": 14,
+    "modelPin": "804af3afbc053940aba680dd3c234df2c558ce55"
+  },
+  "relatedEvidence": {
+    "crosswalk": {
+      "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-03-evidence-crosswalk-2026-12-13.json",
+      "blob": "abf668a14a89403e652adeee69a4b2622e373f42",
+      "commit": "d1d2d8061b83a3c095ed0e3d5ef4f8c8c26a2fce"
+    },
+    "modelDependencyReview": {
+      "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-03-model-dependency-delta-2026-12-12.md",
+      "blob": "9c0fecbf80edc124b163cfaf8b933b8f032efcdd",
+      "commit": "d1d2d8061b83a3c095ed0e3d5ef4f8c8c26a2fce"
+    },
+    "constructorQualification": {
+      "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-05-session-factory-result-2026-12-14.md",
+      "blob": "3b480a614c5fa7b85ed24a0d77aaec1456934390",
+      "commit": "d1d2d8061b83a3c095ed0e3d5ef4f8c8c26a2fce"
+    },
+    "provenance": {
+      "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-05-profile-provenance-2026-12-15.json",
+      "blob": "d86fbde070b6b642c5a40cc483120cd175b5f88e",
+      "commit": "d1d2d8061b83a3c095ed0e3d5ef4f8c8c26a2fce"
+    },
+    "directedReferences": []
+  },
+  "unresolved": {
+    "completeIndividualRuntimeConfiguration": null,
+    "individualRuntimeProfileDigest": null,
+    "validatedCurrentModelRevision": null,
+    "validatedPeripheralConfiguration": null,
+    "completeCalibrationSemantics": null,
+    "orderedRegressionManifest": null,
+    "approvedRetainedStateCompatibility": null,
+    "ordinaryLifecycleQualification": "PARTIAL",
+    "physicalQualification": "OPEN"
+  },
+  "acceptance": {
+    "automaticSelection": "OPEN",
+    "stateRestore": "OPEN",
+    "runnable": false,
+    "scope": "documentary only; no implicit family transfer; no permission to run or restore"
+  }
+}
