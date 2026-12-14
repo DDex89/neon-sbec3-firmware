@@ -1,0 +1,246 @@
+{
+  "scope": "documentary profile provenance; no dispatch or restore",
+  "inspectionHead": "751a613454d4e94d3741ff0eb03b440774d37545",
+  "benchHead": "a4c99e614dd7d69fbaa5a2050acb9d56919884c7",
+  "sources": {
+    "catalogue": {
+      "blob": "15e1b33b1b4506e1db919eae96b637aac0ca9807",
+      "sha256": "30ca2d3e9936c29f12548b09faac7913f4aa3a30d4b61da20d22c5b50228cc6b"
+    },
+    "variants": {
+      "blob": "e5cead655c90cdac57c6ca1ba98438218b63825d"
+    },
+    "crosswalk": {
+      "blob": "abf668a14a89403e652adeee69a4b2622e373f42"
+    },
+    "b02Audit": {
+      "blob": "407a3d10501a4780f00b1859d0cf043316ed0654"
+    },
+    "stockCandidate": {
+      "blob": "47399df4e92b60eaaba2f3d7fe7594f48b8c7c9c",
+      "sha256": "86fc21fc7cf67406366552f23c18ba0fdd943200b98f192d51243c883f4012c5",
+      "bytes": 2983
+    },
+    "benchCandidate": {
+      "blob": "871b4bc3e744a8e79d1b9dbb78d709c1a030a873",
+      "sha256": "9c1bf30cbf9e8a40a83ed69d9cac0b3db613c4e10de4dadef2462e79de29c26b",
+      "bytes": 2982
+    }
+  },
+  "profiles": [
+    {
+      "partNumber": "04887050",
+      "lane": "B01",
+      "family": "A",
+      "identity": {
+        "size": 131072,
+        "sha256": "4d564f3b3a49b4e3eba838562c7001fe5fa10b82756cf4e57aae0019ed3138ef"
+      },
+      "variantsRecord": true,
+      "historicalModelPin": "804af3afbc053940aba680dd3c234df2c558ce55",
+      "individualRuntimeProfileDigest": null,
+      "disposition": "OPEN_NO_QUALIFIED_INDIVIDUAL_RUNTIME_PROFILE"
+    },
+    {
+      "partNumber": "04887051",
+      "lane": "B01",
+      "family": "A",
+      "identity": {
+        "size": 131072,
+        "sha256": "5bcb410b08030ba24973e72e352bfb7e1b456b28546cecba8d1de40c32aba8ec"
+      },
+      "variantsRecord": false,
+      "historicalModelPin": "804af3afbc053940aba680dd3c234df2c558ce55",
+      "individualRuntimeProfileDigest": null,
+      "disposition": "OPEN_NO_QUALIFIED_INDIVIDUAL_RUNTIME_PROFILE"
+    },
+    {
+      "partNumber": "05293013AC",
+      "lane": "B01",
+      "family": "B",
+      "identity": {
+        "size": 131072,
+        "sha256": "e2cd98527a32d0618d0c3f0bc0b637440d3a10e3447f93a51ae2fff49e539f23"
+      },
+      "variantsRecord": true,
+      "historicalModelPin": "804af3afbc053940aba680dd3c234df2c558ce55",
+      "individualRuntimeProfileDigest": null,
+      "disposition": "OPEN_NO_QUALIFIED_INDIVIDUAL_RUNTIME_PROFILE"
+    },
+    {
+      "partNumber": "05293014AC",
+      "lane": "B01",
+      "family": "B",
+      "identity": {
+        "size": 131072,
+        "sha256": "504d2b0cd16be82dc8590188b55885e74e5107e45736d8d2d40fead4c373b487"
+      },
+      "variantsRecord": false,
+      "historicalModelPin": "804af3afbc053940aba680dd3c234df2c558ce55",
+      "individualRuntimeProfileDigest": null,
+      "disposition": "OPEN_NO_QUALIFIED_INDIVIDUAL_RUNTIME_PROFILE"
+    },
+    {
+      "partNumber": "05269854",
+      "lane": "B02",
+      "family": "A",
+      "identity": {
+        "size": 131072,
+        "sha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38"
+      },
+      "variantsRecord": true,
+      "historicalModelPin": "804af3afbc053940aba680dd3c234df2c558ce55",
+      "individualRuntimeProfileDigest": null,
+      "disposition": "OPEN_NO_QUALIFIED_INDIVIDUAL_RUNTIME_PROFILE"
+    }
+  ],
+  "candidateDifferences": [
+    {
+      "path": "/gates/stockSbec3Executed",
+      "stock": false,
+      "bench": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "five distinct catalogue identities",
+      "pass": true
+    },
+    {
+      "name": "04887050 size",
+      "pass": true
+    },
+    {
+      "name": "04887050 variants identity",
+      "pass": true
+    },
+    {
+      "name": "04887050 historical pin",
+      "pass": true
+    },
+    {
+      "name": "04887051 size",
+      "pass": true
+    },
+    {
+      "name": "04887051 historical pin",
+      "pass": true
+    },
+    {
+      "name": "05293013AC size",
+      "pass": true
+    },
+    {
+      "name": "05293013AC variants identity",
+      "pass": true
+    },
+    {
+      "name": "05293013AC historical pin",
+      "pass": true
+    },
+    {
+      "name": "05293014AC size",
+      "pass": true
+    },
+    {
+      "name": "05293014AC historical pin",
+      "pass": true
+    },
+    {
+      "name": "05269854 size",
+      "pass": true
+    },
+    {
+      "name": "05269854 variants identity",
+      "pass": true
+    },
+    {
+      "name": "B02 13 pinned records",
+      "pass": true
+    },
+    {
+      "name": "B02 B02_WRITER_COMPETE_NATIVE_20261209_214416_858481.zip pin and identity",
+      "pass": true
+    },
+    {
+      "name": "B02 B02_WRITER_KEYOFF_07A_NATIVE_20261209_221423_120624.zip pin and identity",
+      "pass": true
+    },
+    {
+      "name": "B02 B02_ARBITRATION_BATCH_NATIVE_20261209_211541_534494.zip pin and identity",
+      "pass": true
+    },
+    {
+      "name": "B02 B02_ARBITRATION_TRACE_NATIVE_20261209_212135_826171.zip pin and identity",
+      "pass": true
+    },
+    {
+      "name": "B02 B02_ASD_LIFECYCLE_NATIVE_20261210_063116_409939.zip pin and identity",
+      "pass": true
+    },
+    {
+      "name": "B02 B02_CAM_CLEAR_WARM_NATIVE_20261209_223750_991620.zip pin and identity",
+      "pass": true
+    },
+    {
+      "name": "B02 B02_LIFECYCLE_BATCH_NATIVE_20261209_205811_241647.zip pin and identity",
+      "pass": true
+    },
+    {
+      "name": "B02 B02_OUTPUT_COUNTER_NATIVE_20261209_194732_575200.zip pin and identity",
+      "pass": true
+    },
+    {
+      "name": "B02 B02_OUTPUT_EEEE_NATIVE_20261209_201944_243521.zip pin and identity",
+      "pass": true
+    },
+    {
+      "name": "B02 B02_OUTPUT_EEEE_WARM_NATIVE_20261209_203926_297283.zip pin and identity",
+      "pass": true
+    },
+    {
+      "name": "B02 B02_TRIM_PHASE_NATIVE_20261209_212907_682375.zip pin and identity",
+      "pass": true
+    },
+    {
+      "name": "B02 B02_TRIM_WARM_NATIVE_20261209_193523_950969.zip pin and identity",
+      "pass": true
+    },
+    {
+      "name": "B02 B02_TRIM_WARM_NATIVE_20261209_193801_400101.zip pin and identity",
+      "pass": true
+    },
+    {
+      "name": "B02 credit sum",
+      "pass": true
+    },
+    {
+      "name": "B02 reported count",
+      "pass": true
+    },
+    {
+      "name": "candidate id same",
+      "pass": true
+    },
+    {
+      "name": "both candidates explicitly research-only",
+      "pass": true
+    },
+    {
+      "name": "both non-runnable",
+      "pass": true
+    },
+    {
+      "name": "candidate gate delta only",
+      "pass": true
+    },
+    {
+      "name": "physical gates remain false",
+      "pass": true
+    }
+  ],
+  "passed": 34,
+  "total": 34,
+  "qualifiedRuntimeProfiles": 0,
+  "newExecutions": 0
+}
