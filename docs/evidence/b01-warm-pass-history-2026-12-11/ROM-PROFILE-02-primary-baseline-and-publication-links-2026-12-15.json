@@ -1,0 +1,670 @@
+{
+  "id": "GROUP03-ROM-PROFILE-02-PRIMARY-BASELINE-LINKS-20261215",
+  "scope": "Documentary artifact linkage and publication reconciliation only",
+  "inspectionHead": "a4f01d97da055d9341bb34a21da6fb2ac99a040a",
+  "originalPublication": {
+    "sourceIndex": {
+      "path": "docs/evidence/b01-eeprom-producer-intersection-2026-12-12/originals/GROUP03-originals-15C04-15C05-publication-20261213.json",
+      "blob": "25a7a6b1e647c0767db2c0acf80f29407c2dacbd"
+    },
+    "verifiedThisCycle": 12,
+    "verifiedBytes": 168717,
+    "verification": "Re-fetched exact base64 payloads, recomputed SHA-256, compared Git blob and decoded length for all twelve; SHA implementation abc vector passed",
+    "files": [
+      {
+        "path": "docs/evidence/b01-eeprom-producer-intersection-2026-12-12/originals/B01_COMBINED_NATIVE_20261210_070858_424606.zip",
+        "sha256": "ec3841dedd319e7f17995176a46625e9348be291f21277f595b651a5344f9ad9",
+        "bytes": 23371,
+        "blob": "576796faeeb3aa3cd62ca877a3a74013d1785b07"
+      },
+      {
+        "path": "docs/evidence/b01-eeprom-producer-intersection-2026-12-12/originals/B01_COMBINED_NATIVE_RECOVERED_410e8311b78978db48939c6d451cbaf74c534bbda5eb05755a197e2de2e200a0.zip",
+        "sha256": "410e8311b78978db48939c6d451cbaf74c534bbda5eb05755a197e2de2e200a0",
+        "bytes": 29379,
+        "blob": "9c5d4b7be19434b25f83daa7eac5e16222f37af0"
+      },
+      {
+        "path": "docs/evidence/b01-eeprom-producer-intersection-2026-12-12/originals/B01_COMBINED_NATIVE_RECOVERED_6c90f9f7991acb00f1fb3a0fc1a6308ca83a94bf755e4569b7a4c7054b40cd1a.zip",
+        "sha256": "6c90f9f7991acb00f1fb3a0fc1a6308ca83a94bf755e4569b7a4c7054b40cd1a",
+        "bytes": 29407,
+        "blob": "1aa07040d4c426af7db8fe856feb61f27c0e767a"
+      },
+      {
+        "path": "docs/evidence/b01-eeprom-producer-intersection-2026-12-12/originals/B01_EEPROM_15C04_20261213_032519_663522.zip",
+        "sha256": "495a75deb9789aa59322908d971317e75e8acbea3f2fe83ce8279c941a5fc1db",
+        "bytes": 27108,
+        "blob": "d81fb49e2a1cfe0980446832fb402d6142990589"
+      },
+      {
+        "path": "docs/evidence/b01-eeprom-producer-intersection-2026-12-12/originals/B01_SIBLING_EEPROM_NATIVE_20261210_070659_514727.zip",
+        "sha256": "6d2ccf72dbf25cd0d8908a2b53dfecff9bec90f01125848739a6fa51bd458620",
+        "bytes": 4480,
+        "blob": "4ba58cfc66d83e060c117e9fe59ad36d5de7ea99"
+      },
+      {
+        "path": "docs/evidence/b01-eeprom-producer-intersection-2026-12-12/originals/B01_SIBLING_EEPROM_NATIVE_20261210_072218_635305.zip",
+        "sha256": "1b21207b8d2d1f058f88eade1b535194d08d3b4810f37e4bb2f9ee0974c3e178",
+        "bytes": 9406,
+        "blob": "6a54a0bcf8667c5220bd97e6575a69f9ad025d18"
+      },
+      {
+        "path": "docs/evidence/b01-eeprom-producer-intersection-2026-12-12/originals/B01_SIBLING_EEPROM_NATIVE_20261210_220538_532826.zip",
+        "sha256": "d207f224f594fceccecde7fd4fb7be9421b68e7a4f17893eba9b3fe980423807",
+        "bytes": 9413,
+        "blob": "3850a9282f0094b95971fa8f8bcc2d662911c7f1"
+      },
+      {
+        "path": "docs/evidence/b01-eeprom-producer-intersection-2026-12-12/originals/B01_SIBLING_SHUTDOWN_NATIVE_20261210_070658_554089.zip",
+        "sha256": "a9b02a3d25861a1261ed6fd251688a75eeec96ff19896332c4fb98ce197bb21d",
+        "bytes": 4746,
+        "blob": "5f6cfc7d22bcbf61dd0c887e02142ac694c4cb35"
+      },
+      {
+        "path": "docs/evidence/b01-eeprom-producer-intersection-2026-12-12/originals/B01_SIBLING_SHUTDOWN_NATIVE_20261210_072215_073345.zip",
+        "sha256": "42ecc9f6552e3af1a32ce0eb1ea5539d7c4c23bcb0ec64477497ec4eeb0df67a",
+        "bytes": 5492,
+        "blob": "abb78604eaa6f6a74e9b5dfab266c26bec91f4ec"
+      },
+      {
+        "path": "docs/evidence/b01-eeprom-producer-intersection-2026-12-12/originals/B01_SIBLING_SHUTDOWN_NATIVE_20261210_220534_846267.zip",
+        "sha256": "5a75360f0a9339bdeec7389bcb20b54e69889369fb4e878c3644a8990a5cd906",
+        "bytes": 5496,
+        "blob": "41460dec79fdf7a5b9062ea762d078856fab5c9c"
+      },
+      {
+        "path": "docs/evidence/b01-eeprom-producer-intersection-2026-12-12/originals/B01_SIBLING_SRI_NATIVE_20261211_074037_378333.zip",
+        "sha256": "122eab107018ab1de21a33632935cceb4675532cc326fec84aee04c7f2deb563",
+        "bytes": 9604,
+        "blob": "38b550dd34dc85f2bd07c9593a4a1dc295e6c985"
+      },
+      {
+        "path": "docs/evidence/b01-eeprom-producer-intersection-2026-12-12/originals/B01_WARM_MAIN_08A_NATIVE_20261211_082116_497828.zip",
+        "sha256": "2ac2f2a99f3372b433ec711158c272b49c12413c9d9f965d345aeef6e1c886c1",
+        "bytes": 10815,
+        "blob": "c3335907bc52ec26418a3827d964b3f110e2c934"
+      }
+    ],
+    "siblingLinks": [
+      {
+        "archiveSha256": "122eab107018ab1de21a33632935cceb4675532cc326fec84aee04c7f2deb563",
+        "path": "docs/evidence/b01-eeprom-producer-intersection-2026-12-12/originals/B01_SIBLING_SRI_NATIVE_20261211_074037_378333.zip",
+        "blob": "38b550dd34dc85f2bd07c9593a4a1dc295e6c985",
+        "bytes": 9604,
+        "verification": "REMOTE_BYTES_SHA256_BLOB_LENGTH_MATCH"
+      },
+      {
+        "archiveSha256": "42ecc9f6552e3af1a32ce0eb1ea5539d7c4c23bcb0ec64477497ec4eeb0df67a",
+        "path": "docs/evidence/b01-eeprom-producer-intersection-2026-12-12/originals/B01_SIBLING_SHUTDOWN_NATIVE_20261210_072215_073345.zip",
+        "blob": "abb78604eaa6f6a74e9b5dfab266c26bec91f4ec",
+        "bytes": 5492,
+        "verification": "REMOTE_BYTES_SHA256_BLOB_LENGTH_MATCH"
+      },
+      {
+        "archiveSha256": "1b21207b8d2d1f058f88eade1b535194d08d3b4810f37e4bb2f9ee0974c3e178",
+        "path": "docs/evidence/b01-eeprom-producer-intersection-2026-12-12/originals/B01_SIBLING_EEPROM_NATIVE_20261210_072218_635305.zip",
+        "blob": "6a54a0bcf8667c5220bd97e6575a69f9ad025d18",
+        "bytes": 9406,
+        "verification": "REMOTE_BYTES_SHA256_BLOB_LENGTH_MATCH"
+      },
+      {
+        "archiveSha256": "5a75360f0a9339bdeec7389bcb20b54e69889369fb4e878c3644a8990a5cd906",
+        "path": "docs/evidence/b01-eeprom-producer-intersection-2026-12-12/originals/B01_SIBLING_SHUTDOWN_NATIVE_20261210_220534_846267.zip",
+        "blob": "41460dec79fdf7a5b9062ea762d078856fab5c9c",
+        "bytes": 5496,
+        "verification": "REMOTE_BYTES_SHA256_BLOB_LENGTH_MATCH"
+      },
+      {
+        "archiveSha256": "d207f224f594fceccecde7fd4fb7be9421b68e7a4f17893eba9b3fe980423807",
+        "path": "docs/evidence/b01-eeprom-producer-intersection-2026-12-12/originals/B01_SIBLING_EEPROM_NATIVE_20261210_220538_532826.zip",
+        "blob": "3850a9282f0094b95971fa8f8bcc2d662911c7f1",
+        "bytes": 9413,
+        "verification": "REMOTE_BYTES_SHA256_BLOB_LENGTH_MATCH"
+      }
+    ],
+    "supersedes": "Remote publication NOT_ESTABLISHED_IN_THIS_CYCLE in previous sibling link index; all five originals already exist. No duplicate binary uploads."
+  },
+  "primaryArtifacts": [
+    {
+      "path": "docs/evidence/b01-warm-pass-history-2026-12-11/primary-10/result.json",
+      "blob": "1f8c4c67bf52dd43a5121b157780e79fec8242d4",
+      "bytes": 17959,
+      "sha256": "7d8095eed630eaed30545c15c621eb1657b25ff91e56b425476b2c3f26c9f68b"
+    },
+    {
+      "path": "docs/evidence/b01-warm-pass-history-2026-12-11/primary-10/full.log",
+      "blob": "a64496929e40826dcee8d7ab772f3f586c30271c",
+      "bytes": 6766,
+      "sha256": "d31a346796e6cadf522d0817aa3dbbf1692cc50bf43d780118b25de31935851f"
+    },
+    {
+      "path": "docs/evidence/b01-warm-pass-history-2026-12-11/primary-10/runner.py",
+      "blob": "56aa52ada1487c1a75a1f2dade0af97184030be2",
+      "bytes": 17456,
+      "sha256": "107be0f02c4918fa6df1698bbee83540fd2241b60ffb2e47d4c57e6217fd7bd2"
+    },
+    {
+      "path": "docs/evidence/b01-warm-pass-history-2026-12-11/primary-10/original.zip",
+      "blob": "094c5a5a68db22050b5a682806774c6b2874b147",
+      "bytes": 13714,
+      "sha256": "b009b0029b8c0da97a3b820ea5411cc088b546d8475e15b11b4dc92d348a6472"
+    }
+  ],
+  "recoveryContainer": {
+    "path": "docs/evidence/b01-warm-pass-history-2026-12-11/originals/B01_EVIDENCE_RECOVERY_V2_20261212_143841_985717.zip",
+    "blob": "4b79c370c5479c9be371a374311535dc77c4dcea",
+    "sha256": "e5c32d8a0a2c9966e75a6976298a87a7b57bb9b54a167535e912162ae18be2c7",
+    "bytes": 275882,
+    "verification": "Remote blob and decoded length checked this cycle; SHA-256 previously verified, not recomputed here"
+  },
+  "profiles": [
+    {
+      "partNumber": "04887050",
+      "modelPin": "804af3afbc053940aba680dd3c234df2c558ce55",
+      "checkpoints": [
+        "B01-10",
+        "B01-11"
+      ],
+      "observations": [
+        {
+          "task": "B01-AB-PRIMARY-WARM-PASS-10",
+          "status": "PASS",
+          "source": {
+            "path": "docs/evidence/b01-warm-pass-history-2026-12-11/primary-10/result.json",
+            "blob": "1f8c4c67bf52dd43a5121b157780e79fec8242d4",
+            "jsonPointer": "/cases/0"
+          },
+          "archive": {
+            "path": "docs/evidence/b01-warm-pass-history-2026-12-11/primary-10/original.zip",
+            "blob": "094c5a5a68db22050b5a682806774c6b2874b147",
+            "bytes": 13714,
+            "sha256": "b009b0029b8c0da97a3b820ea5411cc088b546d8475e15b11b4dc92d348a6472"
+          },
+          "scenario": "early",
+          "syntheticSeed": 815,
+          "qualificationScope": "historical selected baseline only"
+        },
+        {
+          "task": "B01-AB-PRIMARY-WARM-PASS-10",
+          "status": "PASS",
+          "source": {
+            "path": "docs/evidence/b01-warm-pass-history-2026-12-11/primary-10/result.json",
+            "blob": "1f8c4c67bf52dd43a5121b157780e79fec8242d4",
+            "jsonPointer": "/cases/1"
+          },
+          "archive": {
+            "path": "docs/evidence/b01-warm-pass-history-2026-12-11/primary-10/original.zip",
+            "blob": "094c5a5a68db22050b5a682806774c6b2874b147",
+            "bytes": 13714,
+            "sha256": "b009b0029b8c0da97a3b820ea5411cc088b546d8475e15b11b4dc92d348a6472"
+          },
+          "scenario": "early",
+          "syntheticSeed": 912,
+          "qualificationScope": "historical selected baseline only"
+        },
+        {
+          "task": "B01-AB-PRIMARY-WARM-PASS-10",
+          "status": "PASS",
+          "source": {
+            "path": "docs/evidence/b01-warm-pass-history-2026-12-11/primary-10/result.json",
+            "blob": "1f8c4c67bf52dd43a5121b157780e79fec8242d4",
+            "jsonPointer": "/cases/2"
+          },
+          "archive": {
+            "path": "docs/evidence/b01-warm-pass-history-2026-12-11/primary-10/original.zip",
+            "blob": "094c5a5a68db22050b5a682806774c6b2874b147",
+            "bytes": 13714,
+            "sha256": "b009b0029b8c0da97a3b820ea5411cc088b546d8475e15b11b4dc92d348a6472"
+          },
+          "scenario": "held",
+          "syntheticSeed": 815,
+          "qualificationScope": "historical selected baseline only"
+        },
+        {
+          "task": "B01-AB-PRIMARY-WARM-PASS-10",
+          "status": "PASS",
+          "source": {
+            "path": "docs/evidence/b01-warm-pass-history-2026-12-11/primary-10/result.json",
+            "blob": "1f8c4c67bf52dd43a5121b157780e79fec8242d4",
+            "jsonPointer": "/cases/3"
+          },
+          "archive": {
+            "path": "docs/evidence/b01-warm-pass-history-2026-12-11/primary-10/original.zip",
+            "blob": "094c5a5a68db22050b5a682806774c6b2874b147",
+            "bytes": 13714,
+            "sha256": "b009b0029b8c0da97a3b820ea5411cc088b546d8475e15b11b4dc92d348a6472"
+          },
+          "scenario": "held",
+          "syntheticSeed": 912,
+          "qualificationScope": "historical selected baseline only"
+        },
+        {
+          "task": "B01-DTC-LIFECYCLE-12A",
+          "status": "PASS_REPORTED_HISTORICAL",
+          "source": {
+            "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-02-recovery-delta.json",
+            "blob": "a509dea2d6a101c2a859f495d55bd34f9bc0b1b6",
+            "jsonPointer": "/rows/0"
+          },
+          "archive": {
+            "outerPath": "docs/evidence/b01-warm-pass-history-2026-12-11/originals/B01_EVIDENCE_RECOVERY_V2_20261212_143841_985717.zip",
+            "outerBlob": "4b79c370c5479c9be371a374311535dc77c4dcea",
+            "outerSha256": "e5c32d8a0a2c9966e75a6976298a87a7b57bb9b54a167535e912162ae18be2c7",
+            "member": "originals/B01_12A_ddc174c590686854.zip",
+            "memberSha256": "ddc174c5906868543875e5a839741883e25661290c1a6543737f684c03031163",
+            "memberBytes": 50035
+          },
+          "scenario": "early",
+          "syntheticSeed": 815,
+          "qualificationScope": "historical selected baseline only; exact nested primary row not re-read this cycle"
+        },
+        {
+          "task": "B01-DTC-LIFECYCLE-12B",
+          "status": "PASS_REPORTED_HISTORICAL",
+          "source": {
+            "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-02-recovery-delta.json",
+            "blob": "a509dea2d6a101c2a859f495d55bd34f9bc0b1b6",
+            "jsonPointer": "/rows/2"
+          },
+          "archive": {
+            "outerPath": "docs/evidence/b01-warm-pass-history-2026-12-11/originals/B01_EVIDENCE_RECOVERY_V2_20261212_143841_985717.zip",
+            "outerBlob": "4b79c370c5479c9be371a374311535dc77c4dcea",
+            "outerSha256": "e5c32d8a0a2c9966e75a6976298a87a7b57bb9b54a167535e912162ae18be2c7",
+            "member": "originals/B01_12B_17ebd010349b1b08.zip",
+            "memberSha256": "17ebd010349b1b08ba4168e50bed3a7c02861f2d1328dd9b1434bbf1aac868c1",
+            "memberBytes": 83063
+          },
+          "scenario": "early",
+          "syntheticSeed": 815,
+          "qualificationScope": "historical selected baseline only; exact nested primary row not re-read this cycle"
+        },
+        {
+          "task": "B01-WARM-DTC-PROVENANCE-11B",
+          "status": "PASS_REPORTED_HISTORICAL",
+          "source": {
+            "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-02-recovery-delta.json",
+            "blob": "a509dea2d6a101c2a859f495d55bd34f9bc0b1b6",
+            "jsonPointer": "/rows/10"
+          },
+          "archive": {
+            "outerPath": "docs/evidence/b01-warm-pass-history-2026-12-11/originals/B01_EVIDENCE_RECOVERY_V2_20261212_143841_985717.zip",
+            "outerBlob": "4b79c370c5479c9be371a374311535dc77c4dcea",
+            "outerSha256": "e5c32d8a0a2c9966e75a6976298a87a7b57bb9b54a167535e912162ae18be2c7",
+            "member": "originals/B01_11B_512a8a533469da64.zip",
+            "memberSha256": "512a8a533469da64ad7b74d5f12d18c47d0bedadd4680b4fd2ecd7b5fc09d6de",
+            "memberBytes": 20373
+          },
+          "scenario": "early",
+          "syntheticSeed": 815,
+          "qualificationScope": "historical selected baseline only; exact nested primary row not re-read this cycle"
+        }
+      ],
+      "distinctSuccessfulBaselineKeys": [
+        "early:815",
+        "early:912",
+        "held:815",
+        "held:912"
+      ],
+      "otherCheckpointDisposition": "Earlier source-summary checkpoints remain partial; no additional runtime or full qualification inferred"
+    },
+    {
+      "partNumber": "05293013AC",
+      "modelPin": "804af3afbc053940aba680dd3c234df2c558ce55",
+      "checkpoints": [
+        "B01-10",
+        "B01-11"
+      ],
+      "observations": [
+        {
+          "task": "B01-AB-PRIMARY-WARM-PASS-10",
+          "status": "BLOCKED",
+          "source": {
+            "path": "docs/evidence/b01-warm-pass-history-2026-12-11/primary-10/result.json",
+            "blob": "1f8c4c67bf52dd43a5121b157780e79fec8242d4",
+            "jsonPointer": "/cases/4"
+          },
+          "archive": {
+            "path": "docs/evidence/b01-warm-pass-history-2026-12-11/primary-10/original.zip",
+            "blob": "094c5a5a68db22050b5a682806774c6b2874b147",
+            "bytes": 13714,
+            "sha256": "b009b0029b8c0da97a3b820ea5411cc088b546d8475e15b11b4dc92d348a6472"
+          },
+          "scenario": "early",
+          "syntheticSeed": 815,
+          "qualificationScope": "historical selected baseline only"
+        },
+        {
+          "task": "B01-AB-PRIMARY-WARM-PASS-10",
+          "status": "BLOCKED",
+          "source": {
+            "path": "docs/evidence/b01-warm-pass-history-2026-12-11/primary-10/result.json",
+            "blob": "1f8c4c67bf52dd43a5121b157780e79fec8242d4",
+            "jsonPointer": "/cases/5"
+          },
+          "archive": {
+            "path": "docs/evidence/b01-warm-pass-history-2026-12-11/primary-10/original.zip",
+            "blob": "094c5a5a68db22050b5a682806774c6b2874b147",
+            "bytes": 13714,
+            "sha256": "b009b0029b8c0da97a3b820ea5411cc088b546d8475e15b11b4dc92d348a6472"
+          },
+          "scenario": "early",
+          "syntheticSeed": 912,
+          "qualificationScope": "historical selected baseline only"
+        },
+        {
+          "task": "B01-AB-PRIMARY-WARM-PASS-10",
+          "status": "BLOCKED",
+          "source": {
+            "path": "docs/evidence/b01-warm-pass-history-2026-12-11/primary-10/result.json",
+            "blob": "1f8c4c67bf52dd43a5121b157780e79fec8242d4",
+            "jsonPointer": "/cases/6"
+          },
+          "archive": {
+            "path": "docs/evidence/b01-warm-pass-history-2026-12-11/primary-10/original.zip",
+            "blob": "094c5a5a68db22050b5a682806774c6b2874b147",
+            "bytes": 13714,
+            "sha256": "b009b0029b8c0da97a3b820ea5411cc088b546d8475e15b11b4dc92d348a6472"
+          },
+          "scenario": "held",
+          "syntheticSeed": 815,
+          "qualificationScope": "historical selected baseline only"
+        },
+        {
+          "task": "B01-AB-PRIMARY-WARM-PASS-10",
+          "status": "BLOCKED",
+          "source": {
+            "path": "docs/evidence/b01-warm-pass-history-2026-12-11/primary-10/result.json",
+            "blob": "1f8c4c67bf52dd43a5121b157780e79fec8242d4",
+            "jsonPointer": "/cases/7"
+          },
+          "archive": {
+            "path": "docs/evidence/b01-warm-pass-history-2026-12-11/primary-10/original.zip",
+            "blob": "094c5a5a68db22050b5a682806774c6b2874b147",
+            "bytes": 13714,
+            "sha256": "b009b0029b8c0da97a3b820ea5411cc088b546d8475e15b11b4dc92d348a6472"
+          },
+          "scenario": "held",
+          "syntheticSeed": 912,
+          "qualificationScope": "historical selected baseline only"
+        },
+        {
+          "task": "B01-DTC-LIFECYCLE-12A",
+          "status": "PASS_REPORTED_HISTORICAL",
+          "source": {
+            "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-02-recovery-delta.json",
+            "blob": "a509dea2d6a101c2a859f495d55bd34f9bc0b1b6",
+            "jsonPointer": "/rows/1"
+          },
+          "archive": {
+            "outerPath": "docs/evidence/b01-warm-pass-history-2026-12-11/originals/B01_EVIDENCE_RECOVERY_V2_20261212_143841_985717.zip",
+            "outerBlob": "4b79c370c5479c9be371a374311535dc77c4dcea",
+            "outerSha256": "e5c32d8a0a2c9966e75a6976298a87a7b57bb9b54a167535e912162ae18be2c7",
+            "member": "originals/B01_12A_ddc174c590686854.zip",
+            "memberSha256": "ddc174c5906868543875e5a839741883e25661290c1a6543737f684c03031163",
+            "memberBytes": 50035
+          },
+          "scenario": "early",
+          "syntheticSeed": 815,
+          "qualificationScope": "historical selected baseline only; exact nested primary row not re-read this cycle"
+        },
+        {
+          "task": "B01-DTC-LIFECYCLE-12B",
+          "status": "PASS_REPORTED_HISTORICAL",
+          "source": {
+            "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-02-recovery-delta.json",
+            "blob": "a509dea2d6a101c2a859f495d55bd34f9bc0b1b6",
+            "jsonPointer": "/rows/3"
+          },
+          "archive": {
+            "outerPath": "docs/evidence/b01-warm-pass-history-2026-12-11/originals/B01_EVIDENCE_RECOVERY_V2_20261212_143841_985717.zip",
+            "outerBlob": "4b79c370c5479c9be371a374311535dc77c4dcea",
+            "outerSha256": "e5c32d8a0a2c9966e75a6976298a87a7b57bb9b54a167535e912162ae18be2c7",
+            "member": "originals/B01_12B_17ebd010349b1b08.zip",
+            "memberSha256": "17ebd010349b1b08ba4168e50bed3a7c02861f2d1328dd9b1434bbf1aac868c1",
+            "memberBytes": 83063
+          },
+          "scenario": "early",
+          "syntheticSeed": 815,
+          "qualificationScope": "historical selected baseline only; exact nested primary row not re-read this cycle"
+        },
+        {
+          "task": "B01-AB-PRIMARY-WARM-PASS-10A",
+          "status": "PASS_REPORTED_HISTORICAL",
+          "source": {
+            "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-02-recovery-delta.json",
+            "blob": "a509dea2d6a101c2a859f495d55bd34f9bc0b1b6",
+            "jsonPointer": "/rows/6"
+          },
+          "archive": {
+            "outerPath": "docs/evidence/b01-warm-pass-history-2026-12-11/originals/B01_EVIDENCE_RECOVERY_V2_20261212_143841_985717.zip",
+            "outerBlob": "4b79c370c5479c9be371a374311535dc77c4dcea",
+            "outerSha256": "e5c32d8a0a2c9966e75a6976298a87a7b57bb9b54a167535e912162ae18be2c7",
+            "member": "originals/B01_10A_d11d92b660082d0b.zip",
+            "memberSha256": "d11d92b660082d0b44f2db83a2d6517822fa2c9142762e6dad2c5aa1931d214d",
+            "memberBytes": 13769
+          },
+          "scenario": "early",
+          "syntheticSeed": 815,
+          "qualificationScope": "historical selected baseline only; exact nested primary row not re-read this cycle"
+        },
+        {
+          "task": "B01-AB-PRIMARY-WARM-PASS-10A",
+          "status": "PASS_REPORTED_HISTORICAL",
+          "source": {
+            "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-02-recovery-delta.json",
+            "blob": "a509dea2d6a101c2a859f495d55bd34f9bc0b1b6",
+            "jsonPointer": "/rows/7"
+          },
+          "archive": {
+            "outerPath": "docs/evidence/b01-warm-pass-history-2026-12-11/originals/B01_EVIDENCE_RECOVERY_V2_20261212_143841_985717.zip",
+            "outerBlob": "4b79c370c5479c9be371a374311535dc77c4dcea",
+            "outerSha256": "e5c32d8a0a2c9966e75a6976298a87a7b57bb9b54a167535e912162ae18be2c7",
+            "member": "originals/B01_10A_d11d92b660082d0b.zip",
+            "memberSha256": "d11d92b660082d0b44f2db83a2d6517822fa2c9142762e6dad2c5aa1931d214d",
+            "memberBytes": 13769
+          },
+          "scenario": "early",
+          "syntheticSeed": 912,
+          "qualificationScope": "historical selected baseline only; exact nested primary row not re-read this cycle"
+        },
+        {
+          "task": "B01-AB-PRIMARY-WARM-PASS-10A",
+          "status": "PASS_REPORTED_HISTORICAL",
+          "source": {
+            "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-02-recovery-delta.json",
+            "blob": "a509dea2d6a101c2a859f495d55bd34f9bc0b1b6",
+            "jsonPointer": "/rows/8"
+          },
+          "archive": {
+            "outerPath": "docs/evidence/b01-warm-pass-history-2026-12-11/originals/B01_EVIDENCE_RECOVERY_V2_20261212_143841_985717.zip",
+            "outerBlob": "4b79c370c5479c9be371a374311535dc77c4dcea",
+            "outerSha256": "e5c32d8a0a2c9966e75a6976298a87a7b57bb9b54a167535e912162ae18be2c7",
+            "member": "originals/B01_10A_d11d92b660082d0b.zip",
+            "memberSha256": "d11d92b660082d0b44f2db83a2d6517822fa2c9142762e6dad2c5aa1931d214d",
+            "memberBytes": 13769
+          },
+          "scenario": "held",
+          "syntheticSeed": 815,
+          "qualificationScope": "historical selected baseline only; exact nested primary row not re-read this cycle"
+        },
+        {
+          "task": "B01-AB-PRIMARY-WARM-PASS-10A",
+          "status": "PASS_REPORTED_HISTORICAL",
+          "source": {
+            "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-02-recovery-delta.json",
+            "blob": "a509dea2d6a101c2a859f495d55bd34f9bc0b1b6",
+            "jsonPointer": "/rows/9"
+          },
+          "archive": {
+            "outerPath": "docs/evidence/b01-warm-pass-history-2026-12-11/originals/B01_EVIDENCE_RECOVERY_V2_20261212_143841_985717.zip",
+            "outerBlob": "4b79c370c5479c9be371a374311535dc77c4dcea",
+            "outerSha256": "e5c32d8a0a2c9966e75a6976298a87a7b57bb9b54a167535e912162ae18be2c7",
+            "member": "originals/B01_10A_d11d92b660082d0b.zip",
+            "memberSha256": "d11d92b660082d0b44f2db83a2d6517822fa2c9142762e6dad2c5aa1931d214d",
+            "memberBytes": 13769
+          },
+          "scenario": "held",
+          "syntheticSeed": 912,
+          "qualificationScope": "historical selected baseline only; exact nested primary row not re-read this cycle"
+        },
+        {
+          "task": "B01-WARM-DTC-PROVENANCE-11B",
+          "status": "PASS_REPORTED_HISTORICAL",
+          "source": {
+            "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-02-recovery-delta.json",
+            "blob": "a509dea2d6a101c2a859f495d55bd34f9bc0b1b6",
+            "jsonPointer": "/rows/11"
+          },
+          "archive": {
+            "outerPath": "docs/evidence/b01-warm-pass-history-2026-12-11/originals/B01_EVIDENCE_RECOVERY_V2_20261212_143841_985717.zip",
+            "outerBlob": "4b79c370c5479c9be371a374311535dc77c4dcea",
+            "outerSha256": "e5c32d8a0a2c9966e75a6976298a87a7b57bb9b54a167535e912162ae18be2c7",
+            "member": "originals/B01_11B_512a8a533469da64.zip",
+            "memberSha256": "512a8a533469da64ad7b74d5f12d18c47d0bedadd4680b4fd2ecd7b5fc09d6de",
+            "memberBytes": 20373
+          },
+          "scenario": "early",
+          "syntheticSeed": 815,
+          "qualificationScope": "historical selected baseline only; exact nested primary row not re-read this cycle"
+        }
+      ],
+      "distinctSuccessfulBaselineKeys": [
+        "early:815",
+        "early:912",
+        "held:815",
+        "held:912"
+      ],
+      "otherCheckpointDisposition": "Earlier source-summary checkpoints remain partial; no additional runtime or full qualification inferred"
+    }
+  ],
+  "checks": [
+    {
+      "name": "sibling original published B01-AB-SIBLING-SRI-07 122eab107018",
+      "pass": true
+    },
+    {
+      "name": "sibling original published B01-AB-SIBLING-SHUTDOWN-03 42ecc9f6552e",
+      "pass": true
+    },
+    {
+      "name": "sibling original published B01-AB-SIBLING-EEPROM-04 1b21207b8d2d",
+      "pass": true
+    },
+    {
+      "name": "sibling original published B01-AB-SIBLING-SHUTDOWN-03 5a75360f0a93",
+      "pass": true
+    },
+    {
+      "name": "sibling original published B01-AB-SIBLING-EEPROM-04 d207f224f594",
+      "pass": true
+    },
+    {
+      "name": "all twelve original entries distinct",
+      "pass": true
+    },
+    {
+      "name": "all twelve verified payload total",
+      "pass": true
+    },
+    {
+      "name": "recovery outer remote identity and length",
+      "pass": true
+    },
+    {
+      "name": "recovery outer hash agrees with prior delta",
+      "pass": true
+    },
+    {
+      "name": "primary10 primary-10/result.json remote blob and length",
+      "pass": true
+    },
+    {
+      "name": "primary10 primary-10/full.log remote blob and length",
+      "pass": true
+    },
+    {
+      "name": "primary10 primary-10/runner.py remote blob and length",
+      "pass": true
+    },
+    {
+      "name": "primary10 primary-10/original.zip remote blob and length",
+      "pass": true
+    },
+    {
+      "name": "primary10 result pin matches closure",
+      "pass": true
+    },
+    {
+      "name": "primary10 result declared hashes agree",
+      "pass": true
+    },
+    {
+      "name": "04887050 B01-DTC-LIFECYCLE-12A row 0 nested archive link",
+      "pass": true
+    },
+    {
+      "name": "04887050 B01-DTC-LIFECYCLE-12B row 2 nested archive link",
+      "pass": true
+    },
+    {
+      "name": "04887050 B01-WARM-DTC-PROVENANCE-11B row 10 nested archive link",
+      "pass": true
+    },
+    {
+      "name": "04887050 four baseline keys",
+      "pass": true
+    },
+    {
+      "name": "04887050 direct primary10 status",
+      "pass": true
+    },
+    {
+      "name": "05293013AC B01-DTC-LIFECYCLE-12A row 1 nested archive link",
+      "pass": true
+    },
+    {
+      "name": "05293013AC B01-DTC-LIFECYCLE-12B row 3 nested archive link",
+      "pass": true
+    },
+    {
+      "name": "05293013AC B01-AB-PRIMARY-WARM-PASS-10A row 6 nested archive link",
+      "pass": true
+    },
+    {
+      "name": "05293013AC B01-AB-PRIMARY-WARM-PASS-10A row 7 nested archive link",
+      "pass": true
+    },
+    {
+      "name": "05293013AC B01-AB-PRIMARY-WARM-PASS-10A row 8 nested archive link",
+      "pass": true
+    },
+    {
+      "name": "05293013AC B01-AB-PRIMARY-WARM-PASS-10A row 9 nested archive link",
+      "pass": true
+    },
+    {
+      "name": "05293013AC B01-WARM-DTC-PROVENANCE-11B row 11 nested archive link",
+      "pass": true
+    },
+    {
+      "name": "05293013AC four baseline keys",
+      "pass": true
+    },
+    {
+      "name": "05293013AC direct primary10 status",
+      "pass": true
+    },
+    {
+      "name": "14 successful observations, 4 blocked records",
+      "pass": true
+    }
+  ],
+  "passed": 30,
+  "total": 30,
+  "newExecutions": 0,
+  "additiveCoverage": 0,
+  "limitations": [
+    "This supplements existing ordered manifest; exact nested primary rows were not reopened this cycle; links for those rows cite the previous verified delta and archive membership.",
+    "Primary10 separate artifacts checked for remote blob/length; hashes are prior independently verified values. No claim of current-model equivalence, complete oracle coverage, physical qualification or new ROM execution.",
+    "Earlier checkpoints and B02 detailed mapping remain open. No shared register or other group edits."
+  ]
+}
