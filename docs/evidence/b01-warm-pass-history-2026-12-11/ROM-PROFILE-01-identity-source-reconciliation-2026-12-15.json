@@ -1,0 +1,192 @@
+{
+  "scope": "documentary identity source reconciliation; not a runtime profile or build list",
+  "inspectionHead": "621034969ae8aec9f939679aa7831fa5a36d7730",
+  "previousProvenanceBlob": "d86fbde070b6b642c5a40cc483120cd175b5f88e",
+  "profiles": [
+    {
+      "partNumber": "04887050",
+      "lane": "B01",
+      "family": "A",
+      "identitySource": {
+        "path": "roms/README.md",
+        "blob": "15e1b33b1b4506e1db919eae96b637aac0ca9807"
+      },
+      "identity": {
+        "size": 131072,
+        "sha256": "4d564f3b3a49b4e3eba838562c7001fe5fa10b82756cf4e57aae0019ed3138ef"
+      },
+      "secondaryIdentitySource": {
+        "kind": "build inventory",
+        "path": "tools/variants.json",
+        "blob": "e5cead655c90cdac57c6ca1ba98438218b63825d"
+      },
+      "individualRuntimeProfileDigest": null,
+      "status": "IDENTITY_RECONCILED_RUNTIME_OPEN"
+    },
+    {
+      "partNumber": "04887051",
+      "lane": "B01",
+      "family": "A",
+      "identitySource": {
+        "path": "roms/README.md",
+        "blob": "15e1b33b1b4506e1db919eae96b637aac0ca9807"
+      },
+      "identity": {
+        "size": 131072,
+        "sha256": "5bcb410b08030ba24973e72e352bfb7e1b456b28546cecba8d1de40c32aba8ec"
+      },
+      "secondaryIdentitySource": {
+        "kind": "port stats",
+        "path": "annotations/ports/04887051/stats.json",
+        "stockBlob": "76edd582570d64642e4edbf7da31c14cc14b316b",
+        "recoreBlob": "76edd582570d64642e4edbf7da31c14cc14b316b",
+        "recorePin": "b15be82d554c99a2c83444aa83eebfb6aad1347e",
+        "sizeSource": "roms/README.md"
+      },
+      "individualRuntimeProfileDigest": null,
+      "status": "IDENTITY_RECONCILED_RUNTIME_OPEN"
+    },
+    {
+      "partNumber": "05293013AC",
+      "lane": "B01",
+      "family": "B",
+      "identitySource": {
+        "path": "roms/README.md",
+        "blob": "15e1b33b1b4506e1db919eae96b637aac0ca9807"
+      },
+      "identity": {
+        "size": 131072,
+        "sha256": "e2cd98527a32d0618d0c3f0bc0b637440d3a10e3447f93a51ae2fff49e539f23"
+      },
+      "secondaryIdentitySource": {
+        "kind": "build inventory",
+        "path": "tools/variants.json",
+        "blob": "e5cead655c90cdac57c6ca1ba98438218b63825d"
+      },
+      "individualRuntimeProfileDigest": null,
+      "status": "IDENTITY_RECONCILED_RUNTIME_OPEN"
+    },
+    {
+      "partNumber": "05293014AC",
+      "lane": "B01",
+      "family": "B",
+      "identitySource": {
+        "path": "roms/README.md",
+        "blob": "15e1b33b1b4506e1db919eae96b637aac0ca9807"
+      },
+      "identity": {
+        "size": 131072,
+        "sha256": "504d2b0cd16be82dc8590188b55885e74e5107e45736d8d2d40fead4c373b487"
+      },
+      "secondaryIdentitySource": {
+        "kind": "port stats",
+        "path": "annotations/ports/05293014AC/stats.json",
+        "stockBlob": "ff2ccdcd9c5edbf80c05503693a8cfba1cf4ac52",
+        "recoreBlob": "ff2ccdcd9c5edbf80c05503693a8cfba1cf4ac52",
+        "recorePin": "b15be82d554c99a2c83444aa83eebfb6aad1347e",
+        "sizeSource": "roms/README.md"
+      },
+      "individualRuntimeProfileDigest": null,
+      "status": "IDENTITY_RECONCILED_RUNTIME_OPEN"
+    },
+    {
+      "partNumber": "05269854",
+      "lane": "B02",
+      "family": "A",
+      "identitySource": {
+        "path": "roms/README.md",
+        "blob": "15e1b33b1b4506e1db919eae96b637aac0ca9807"
+      },
+      "identity": {
+        "size": 131072,
+        "sha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38"
+      },
+      "secondaryIdentitySource": {
+        "kind": "build inventory",
+        "path": "tools/variants.json",
+        "blob": "e5cead655c90cdac57c6ca1ba98438218b63825d"
+      },
+      "individualRuntimeProfileDigest": null,
+      "status": "IDENTITY_RECONCILED_RUNTIME_OPEN"
+    }
+  ],
+  "checks": [
+    {
+      "name": "04887050 catalogue equals prior provenance",
+      "pass": true
+    },
+    {
+      "name": "04887050 build inventory agrees",
+      "pass": true
+    },
+    {
+      "name": "04887051 catalogue equals prior provenance",
+      "pass": true
+    },
+    {
+      "name": "04887051 Stock port digest",
+      "pass": true
+    },
+    {
+      "name": "04887051 ReCore port digest",
+      "pass": true
+    },
+    {
+      "name": "04887051 same port blob",
+      "pass": true
+    },
+    {
+      "name": "04887051 no size in port stats",
+      "pass": true
+    },
+    {
+      "name": "05293013AC catalogue equals prior provenance",
+      "pass": true
+    },
+    {
+      "name": "05293013AC build inventory agrees",
+      "pass": true
+    },
+    {
+      "name": "05293014AC catalogue equals prior provenance",
+      "pass": true
+    },
+    {
+      "name": "05293014AC Stock port digest",
+      "pass": true
+    },
+    {
+      "name": "05293014AC ReCore port digest",
+      "pass": true
+    },
+    {
+      "name": "05293014AC same port blob",
+      "pass": true
+    },
+    {
+      "name": "05293014AC no size in port stats",
+      "pass": true
+    },
+    {
+      "name": "05269854 catalogue equals prior provenance",
+      "pass": true
+    },
+    {
+      "name": "05269854 build inventory agrees",
+      "pass": true
+    },
+    {
+      "name": "exactly five distinct identities",
+      "pass": true
+    },
+    {
+      "name": "three build entries two port entries",
+      "pass": true
+    }
+  ],
+  "passed": 18,
+  "total": 18,
+  "newExecutions": 0,
+  "runtimeQualified": 0,
+  "decision": "Retain build inventory unchanged: build.py enumerates every entry by default. Port-only identities are not missing ROM identities. No automatic promotion to buildable or runnable."
+}
