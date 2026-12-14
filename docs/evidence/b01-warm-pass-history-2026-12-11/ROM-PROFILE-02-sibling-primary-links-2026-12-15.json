@@ -1,0 +1,819 @@
+{
+  "id": "GROUP03-ROM-PROFILE-02-SIBLING-PRIMARY-LINKS-V1",
+  "scope": "Documentary mapping of historical owner suite-group evidence, not individual executable test definitions",
+  "inspectionHead": "c77aa47bb5539f3db54458150a841e678c96261b",
+  "parentManifest": {
+    "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-02-ordered-evidence-manifest-v1-2026-12-15.json",
+    "blob": "75913cba14d8f14a93a02ebc76b9d33fd9b0e18a"
+  },
+  "sources": [
+    {
+      "id": "B01-AB-SIBLING-SRI-07",
+      "archiveSha256": "122eab107018ab1de21a33632935cceb4675532cc326fec84aee04c7f2deb563",
+      "container": "B01_15C05_RECOVERED_20261213_041244.zip",
+      "containerSha256": "959716299c2e950d24a1b9aadbcfcf7611d79ba8645d03ee5ddbccda31fad256",
+      "member": "B01_SIBLING_SRI_NATIVE_20261211_074037_378333.zip",
+      "members": {
+        "result.json": "1a20d1b3e6fbb698e6a964c224512a3608f57c9d45e9e6bcec6096467244312d",
+        "full.log": "cba8bb73903122f2c14fc133084bb83804272485893470113b180b5ce02d1db3",
+        "runner.py": "842785adf25cf2337c9a97bfd9506b2f3f26820602458d35bb8bf1ca16985538"
+      },
+      "recorePin": "d01d98e53a0d13a4a6b364bf6552df9f3c18e4c2",
+      "localReview": {
+        "crc": true,
+        "declaredLogDigestMatches": true,
+        "declaredRunnerDigestMatches": true,
+        "reportedRomDigestMatchesExpected": true
+      },
+      "remoteOriginalPublication": "NOT_ESTABLISHED_IN_THIS_CYCLE"
+    },
+    {
+      "id": "B01-AB-SIBLING-SHUTDOWN-03",
+      "archiveSha256": "42ecc9f6552e3af1a32ce0eb1ea5539d7c4c23bcb0ec64477497ec4eeb0df67a",
+      "container": "B01_COMBINED_RECOVERY_REPAIRED_20261213.zip",
+      "containerSha256": "497188b925dc6fe4b618c4a8ca17f8fbcfc0b966a3c7a9ff3035ce81378dd175",
+      "member": "originals/42ecc9f6552e3af1a32ce0eb1ea5539d7c4c23bcb0ec64477497ec4eeb0df67a.zip",
+      "members": {
+        "result.json": "64092a8bdbd161bb1a2e235ac7be01c702ab021ae7c19a34514e84458388d4ce",
+        "full.log": "64c6ddd0b4ff280cea31465662a2fc5363b4040b2709dcdbf0e415a89567831a",
+        "runner.py": "78cf734fb8a98251c3ca2688b0877a1e36c7fab68fa51353d92f5c1a2b4546ab"
+      },
+      "recorePin": "d01d98e53a0d13a4a6b364bf6552df9f3c18e4c2",
+      "localReview": {
+        "crc": true,
+        "declaredLogDigestMatches": true,
+        "declaredRunnerDigestMatches": true,
+        "reportedRomDigestMatchesExpected": true
+      },
+      "remoteOriginalPublication": "NOT_ESTABLISHED_IN_THIS_CYCLE"
+    },
+    {
+      "id": "B01-AB-SIBLING-EEPROM-04",
+      "archiveSha256": "1b21207b8d2d1f058f88eade1b535194d08d3b4810f37e4bb2f9ee0974c3e178",
+      "container": "B01_COMBINED_RECOVERY_REPAIRED_20261213.zip",
+      "containerSha256": "497188b925dc6fe4b618c4a8ca17f8fbcfc0b966a3c7a9ff3035ce81378dd175",
+      "member": "originals/1b21207b8d2d1f058f88eade1b535194d08d3b4810f37e4bb2f9ee0974c3e178.zip",
+      "members": {
+        "result.json": "051ecd72881b8225cbb441695b7368b4fa059a8853ab312ec1c892785ff01e55",
+        "full.log": "5f3c4367c9bded449f5292d8ccd4c8e8726f4ab0dd92c485ef42b87fdc9f5503",
+        "runner.py": "8ef7182044c753522e0f8fd18d7bff69c8a71e5a88cc31df3be634f1e17dcbee"
+      },
+      "recorePin": "d01d98e53a0d13a4a6b364bf6552df9f3c18e4c2",
+      "localReview": {
+        "crc": true,
+        "declaredLogDigestMatches": true,
+        "declaredRunnerDigestMatches": true,
+        "reportedRomDigestMatchesExpected": true
+      },
+      "remoteOriginalPublication": "NOT_ESTABLISHED_IN_THIS_CYCLE"
+    },
+    {
+      "id": "B01-AB-SIBLING-SHUTDOWN-03",
+      "archiveSha256": "5a75360f0a9339bdeec7389bcb20b54e69889369fb4e878c3644a8990a5cd906",
+      "container": "B01_COMBINED_RECOVERY_REPAIRED_20261213.zip",
+      "containerSha256": "497188b925dc6fe4b618c4a8ca17f8fbcfc0b966a3c7a9ff3035ce81378dd175",
+      "member": "originals/5a75360f0a9339bdeec7389bcb20b54e69889369fb4e878c3644a8990a5cd906.zip",
+      "members": {
+        "result.json": "7f342e3227e53244b2f89e11d1a1f963027ac0be34a4a26ebfb7e35189aaa899",
+        "full.log": "f4489560db03801007aa86347bb676051815a08b4c9e38f53cd01ef708ea2034",
+        "runner.py": "78cf734fb8a98251c3ca2688b0877a1e36c7fab68fa51353d92f5c1a2b4546ab"
+      },
+      "recorePin": "d01d98e53a0d13a4a6b364bf6552df9f3c18e4c2",
+      "localReview": {
+        "crc": true,
+        "declaredLogDigestMatches": true,
+        "declaredRunnerDigestMatches": true,
+        "reportedRomDigestMatchesExpected": true
+      },
+      "remoteOriginalPublication": "NOT_ESTABLISHED_IN_THIS_CYCLE"
+    },
+    {
+      "id": "B01-AB-SIBLING-EEPROM-04",
+      "archiveSha256": "d207f224f594fceccecde7fd4fb7be9421b68e7a4f17893eba9b3fe980423807",
+      "container": "B01_COMBINED_RECOVERY_REPAIRED_20261213.zip",
+      "containerSha256": "497188b925dc6fe4b618c4a8ca17f8fbcfc0b966a3c7a9ff3035ce81378dd175",
+      "member": "originals/d207f224f594fceccecde7fd4fb7be9421b68e7a4f17893eba9b3fe980423807.zip",
+      "members": {
+        "result.json": "24d3800dd53e38ba8b33a2f6f71be981d4ee26954e72061b3b407eba5c9085ac",
+        "full.log": "01f6b46bd37cfd2c2e2ab2de1839244c437dc220014438a960503abc11d4bb55",
+        "runner.py": "8ef7182044c753522e0f8fd18d7bff69c8a71e5a88cc31df3be634f1e17dcbee"
+      },
+      "recorePin": "d01d98e53a0d13a4a6b364bf6552df9f3c18e4c2",
+      "localReview": {
+        "crc": true,
+        "declaredLogDigestMatches": true,
+        "declaredRunnerDigestMatches": true,
+        "reportedRomDigestMatchesExpected": true
+      },
+      "remoteOriginalPublication": "NOT_ESTABLISHED_IN_THIS_CYCLE"
+    }
+  ],
+  "profiles": [
+    {
+      "partNumber": "04887051",
+      "reportedRomSha256": "5bcb410b08030ba24973e72e352bfb7e1b456b28546cecba8d1de40c32aba8ec",
+      "profileReference": {
+        "partNumber": "04887051",
+        "path": "docs/evidence/b01-warm-pass-history-2026-12-11/individual-profiles/04887051.v1.json",
+        "blob": "9379a61a894e5a25a7e5d7c095e7781ea374b25d"
+      },
+      "groups": [
+        {
+          "checkpoint": "B01-03",
+          "caseGroup": "nominal_two_write",
+          "scope": "directed_sri_history",
+          "reportedUnits": 12,
+          "directedHistories": 12,
+          "status": "PASS_REPORTED_HISTORICAL",
+          "artifactRefs": [
+            {
+              "archiveSha256": "122eab107018ab1de21a33632935cceb4675532cc326fec84aee04c7f2deb563",
+              "member": "result.json",
+              "jsonSelector": {
+                "rom": "04887051",
+                "case": "nominal_two_write"
+              }
+            }
+          ],
+          "repeatRunSets": 0,
+          "individualOracleStatus": "NOT_EXPOSED_IN_SUMMARY"
+        },
+        {
+          "checkpoint": "B01-04",
+          "caseGroup": "isolated_failure",
+          "scope": "directed_sri_history",
+          "reportedUnits": 6,
+          "directedHistories": 6,
+          "status": "PASS_REPORTED_HISTORICAL",
+          "artifactRefs": [
+            {
+              "archiveSha256": "122eab107018ab1de21a33632935cceb4675532cc326fec84aee04c7f2deb563",
+              "member": "result.json",
+              "jsonSelector": {
+                "rom": "04887051",
+                "case": "isolated_failure"
+              }
+            }
+          ],
+          "repeatRunSets": 0,
+          "individualOracleStatus": "NOT_EXPOSED_IN_SUMMARY"
+        },
+        {
+          "checkpoint": "B01-04",
+          "caseGroup": "last_poll_completion",
+          "scope": "directed_sri_history",
+          "reportedUnits": 3,
+          "directedHistories": 3,
+          "status": "PASS_REPORTED_HISTORICAL",
+          "artifactRefs": [
+            {
+              "archiveSha256": "122eab107018ab1de21a33632935cceb4675532cc326fec84aee04c7f2deb563",
+              "member": "result.json",
+              "jsonSelector": {
+                "rom": "04887051",
+                "case": "last_poll_completion"
+              }
+            }
+          ],
+          "repeatRunSets": 0,
+          "individualOracleStatus": "NOT_EXPOSED_IN_SUMMARY"
+        },
+        {
+          "checkpoint": "B01-04",
+          "caseGroup": "consecutive_failures",
+          "scope": "attempts_in_one_directed_sri_history",
+          "reportedUnits": 10,
+          "directedHistories": 1,
+          "status": "PASS_REPORTED_HISTORICAL",
+          "artifactRefs": [
+            {
+              "archiveSha256": "122eab107018ab1de21a33632935cceb4675532cc326fec84aee04c7f2deb563",
+              "member": "result.json",
+              "jsonSelector": {
+                "rom": "04887051",
+                "case": "consecutive_failures"
+              }
+            }
+          ],
+          "repeatRunSets": 0,
+          "individualOracleStatus": "NOT_EXPOSED_IN_SUMMARY"
+        },
+        {
+          "checkpoint": "B01-08",
+          "caseGroup": "key_on",
+          "scope": "selected_shutdown_case",
+          "reportedUnits": 1,
+          "directedHistories": null,
+          "status": "PASS_REPORTED_HISTORICAL",
+          "artifactRefs": [
+            {
+              "archiveSha256": "42ecc9f6552e3af1a32ce0eb1ea5539d7c4c23bcb0ec64477497ec4eeb0df67a",
+              "member": "result.json",
+              "jsonSelector": {
+                "rom": "04887051",
+                "case": "key_on"
+              }
+            },
+            {
+              "archiveSha256": "5a75360f0a9339bdeec7389bcb20b54e69889369fb4e878c3644a8990a5cd906",
+              "member": "result.json",
+              "jsonSelector": {
+                "rom": "04887051",
+                "case": "key_on"
+              }
+            }
+          ],
+          "repeatRunSets": 1,
+          "individualOracleStatus": "NOT_EXPOSED_IN_SUMMARY"
+        },
+        {
+          "checkpoint": "B01-08",
+          "caseGroup": "ref_below_boundary",
+          "scope": "selected_shutdown_case",
+          "reportedUnits": 1,
+          "directedHistories": null,
+          "status": "PASS_REPORTED_HISTORICAL",
+          "artifactRefs": [
+            {
+              "archiveSha256": "42ecc9f6552e3af1a32ce0eb1ea5539d7c4c23bcb0ec64477497ec4eeb0df67a",
+              "member": "result.json",
+              "jsonSelector": {
+                "rom": "04887051",
+                "case": "ref_below_boundary"
+              }
+            },
+            {
+              "archiveSha256": "5a75360f0a9339bdeec7389bcb20b54e69889369fb4e878c3644a8990a5cd906",
+              "member": "result.json",
+              "jsonSelector": {
+                "rom": "04887051",
+                "case": "ref_below_boundary"
+              }
+            }
+          ],
+          "repeatRunSets": 1,
+          "individualOracleStatus": "NOT_EXPOSED_IN_SUMMARY"
+        },
+        {
+          "checkpoint": "B01-08",
+          "caseGroup": "ref_at_boundary",
+          "scope": "selected_shutdown_case",
+          "reportedUnits": 1,
+          "directedHistories": null,
+          "status": "PASS_REPORTED_HISTORICAL",
+          "artifactRefs": [
+            {
+              "archiveSha256": "42ecc9f6552e3af1a32ce0eb1ea5539d7c4c23bcb0ec64477497ec4eeb0df67a",
+              "member": "result.json",
+              "jsonSelector": {
+                "rom": "04887051",
+                "case": "ref_at_boundary"
+              }
+            },
+            {
+              "archiveSha256": "5a75360f0a9339bdeec7389bcb20b54e69889369fb4e878c3644a8990a5cd906",
+              "member": "result.json",
+              "jsonSelector": {
+                "rom": "04887051",
+                "case": "ref_at_boundary"
+              }
+            }
+          ],
+          "repeatRunSets": 1,
+          "individualOracleStatus": "NOT_EXPOSED_IN_SUMMARY"
+        },
+        {
+          "checkpoint": "B01-08",
+          "caseGroup": "early_rekey",
+          "scope": "selected_shutdown_case",
+          "reportedUnits": 1,
+          "directedHistories": null,
+          "status": "PASS_REPORTED_HISTORICAL",
+          "artifactRefs": [
+            {
+              "archiveSha256": "42ecc9f6552e3af1a32ce0eb1ea5539d7c4c23bcb0ec64477497ec4eeb0df67a",
+              "member": "result.json",
+              "jsonSelector": {
+                "rom": "04887051",
+                "case": "early_rekey"
+              }
+            },
+            {
+              "archiveSha256": "5a75360f0a9339bdeec7389bcb20b54e69889369fb4e878c3644a8990a5cd906",
+              "member": "result.json",
+              "jsonSelector": {
+                "rom": "04887051",
+                "case": "early_rekey"
+              }
+            }
+          ],
+          "repeatRunSets": 1,
+          "individualOracleStatus": "NOT_EXPOSED_IN_SUMMARY"
+        },
+        {
+          "checkpoint": "B01-08",
+          "caseGroup": "held_keyoff",
+          "scope": "selected_shutdown_case",
+          "reportedUnits": 1,
+          "directedHistories": null,
+          "status": "PASS_REPORTED_HISTORICAL",
+          "artifactRefs": [
+            {
+              "archiveSha256": "42ecc9f6552e3af1a32ce0eb1ea5539d7c4c23bcb0ec64477497ec4eeb0df67a",
+              "member": "result.json",
+              "jsonSelector": {
+                "rom": "04887051",
+                "case": "held_keyoff"
+              }
+            },
+            {
+              "archiveSha256": "5a75360f0a9339bdeec7389bcb20b54e69889369fb4e878c3644a8990a5cd906",
+              "member": "result.json",
+              "jsonSelector": {
+                "rom": "04887051",
+                "case": "held_keyoff"
+              }
+            }
+          ],
+          "repeatRunSets": 1,
+          "individualOracleStatus": "NOT_EXPOSED_IN_SUMMARY"
+        },
+        {
+          "checkpoint": "B01-07",
+          "caseGroup": "address_boundary",
+          "scope": "selected_service",
+          "reportedUnits": 7,
+          "directedHistories": null,
+          "status": "PASS_REPORTED_HISTORICAL",
+          "artifactRefs": [
+            {
+              "archiveSha256": "1b21207b8d2d1f058f88eade1b535194d08d3b4810f37e4bb2f9ee0974c3e178",
+              "member": "result.json",
+              "jsonSelector": {
+                "rom": "04887051",
+                "case": "address_boundary"
+              }
+            },
+            {
+              "archiveSha256": "d207f224f594fceccecde7fd4fb7be9421b68e7a4f17893eba9b3fe980423807",
+              "member": "result.json",
+              "jsonSelector": {
+                "rom": "04887051",
+                "case": "address_boundary"
+              }
+            }
+          ],
+          "repeatRunSets": 1,
+          "individualOracleStatus": "NOT_EXPOSED_IN_SUMMARY"
+        },
+        {
+          "checkpoint": "B01-07",
+          "caseGroup": "table_readback",
+          "scope": "selected_service",
+          "reportedUnits": 3,
+          "directedHistories": null,
+          "status": "PASS_REPORTED_HISTORICAL",
+          "artifactRefs": [
+            {
+              "archiveSha256": "1b21207b8d2d1f058f88eade1b535194d08d3b4810f37e4bb2f9ee0974c3e178",
+              "member": "result.json",
+              "jsonSelector": {
+                "rom": "04887051",
+                "case": "table_readback"
+              }
+            },
+            {
+              "archiveSha256": "d207f224f594fceccecde7fd4fb7be9421b68e7a4f17893eba9b3fe980423807",
+              "member": "result.json",
+              "jsonSelector": {
+                "rom": "04887051",
+                "case": "table_readback"
+              }
+            }
+          ],
+          "repeatRunSets": 1,
+          "individualOracleStatus": "NOT_EXPOSED_IN_SUMMARY"
+        },
+        {
+          "checkpoint": "B01-07",
+          "caseGroup": "power_down_write",
+          "scope": "selected_service",
+          "reportedUnits": 7,
+          "directedHistories": null,
+          "status": "PASS_REPORTED_HISTORICAL",
+          "artifactRefs": [
+            {
+              "archiveSha256": "1b21207b8d2d1f058f88eade1b535194d08d3b4810f37e4bb2f9ee0974c3e178",
+              "member": "result.json",
+              "jsonSelector": {
+                "rom": "04887051",
+                "case": "power_down_write"
+              }
+            },
+            {
+              "archiveSha256": "d207f224f594fceccecde7fd4fb7be9421b68e7a4f17893eba9b3fe980423807",
+              "member": "result.json",
+              "jsonSelector": {
+                "rom": "04887051",
+                "case": "power_down_write"
+              }
+            }
+          ],
+          "repeatRunSets": 1,
+          "individualOracleStatus": "NOT_EXPOSED_IN_SUMMARY"
+        },
+        {
+          "checkpoint": "B01-09",
+          "caseGroup": "conditional_ethanol_save",
+          "scope": "conditional_unreachable_stock",
+          "reportedUnits": 20,
+          "directedHistories": null,
+          "status": "PASS_REPORTED_HISTORICAL",
+          "artifactRefs": [
+            {
+              "archiveSha256": "1b21207b8d2d1f058f88eade1b535194d08d3b4810f37e4bb2f9ee0974c3e178",
+              "member": "result.json",
+              "jsonSelector": {
+                "rom": "04887051",
+                "case": "conditional_ethanol_save"
+              }
+            },
+            {
+              "archiveSha256": "d207f224f594fceccecde7fd4fb7be9421b68e7a4f17893eba9b3fe980423807",
+              "member": "result.json",
+              "jsonSelector": {
+                "rom": "04887051",
+                "case": "conditional_ethanol_save"
+              }
+            }
+          ],
+          "repeatRunSets": 1,
+          "individualOracleStatus": "NOT_EXPOSED_IN_SUMMARY"
+        }
+      ]
+    },
+    {
+      "partNumber": "05293014AC",
+      "reportedRomSha256": "504d2b0cd16be82dc8590188b55885e74e5107e45736d8d2d40fead4c373b487",
+      "profileReference": {
+        "partNumber": "05293014AC",
+        "path": "docs/evidence/b01-warm-pass-history-2026-12-11/individual-profiles/05293014AC.v1.json",
+        "blob": "b00f89f27f664b84b60eb5bc5dafe04f03ea21be"
+      },
+      "groups": [
+        {
+          "checkpoint": "B01-03",
+          "caseGroup": "nominal_two_write",
+          "scope": "directed_sri_history",
+          "reportedUnits": 12,
+          "directedHistories": 12,
+          "status": "PASS_REPORTED_HISTORICAL",
+          "artifactRefs": [
+            {
+              "archiveSha256": "122eab107018ab1de21a33632935cceb4675532cc326fec84aee04c7f2deb563",
+              "member": "result.json",
+              "jsonSelector": {
+                "rom": "05293014AC",
+                "case": "nominal_two_write"
+              }
+            }
+          ],
+          "repeatRunSets": 0,
+          "individualOracleStatus": "NOT_EXPOSED_IN_SUMMARY"
+        },
+        {
+          "checkpoint": "B01-04",
+          "caseGroup": "isolated_failure",
+          "scope": "directed_sri_history",
+          "reportedUnits": 6,
+          "directedHistories": 6,
+          "status": "PASS_REPORTED_HISTORICAL",
+          "artifactRefs": [
+            {
+              "archiveSha256": "122eab107018ab1de21a33632935cceb4675532cc326fec84aee04c7f2deb563",
+              "member": "result.json",
+              "jsonSelector": {
+                "rom": "05293014AC",
+                "case": "isolated_failure"
+              }
+            }
+          ],
+          "repeatRunSets": 0,
+          "individualOracleStatus": "NOT_EXPOSED_IN_SUMMARY"
+        },
+        {
+          "checkpoint": "B01-04",
+          "caseGroup": "last_poll_completion",
+          "scope": "directed_sri_history",
+          "reportedUnits": 3,
+          "directedHistories": 3,
+          "status": "PASS_REPORTED_HISTORICAL",
+          "artifactRefs": [
+            {
+              "archiveSha256": "122eab107018ab1de21a33632935cceb4675532cc326fec84aee04c7f2deb563",
+              "member": "result.json",
+              "jsonSelector": {
+                "rom": "05293014AC",
+                "case": "last_poll_completion"
+              }
+            }
+          ],
+          "repeatRunSets": 0,
+          "individualOracleStatus": "NOT_EXPOSED_IN_SUMMARY"
+        },
+        {
+          "checkpoint": "B01-04",
+          "caseGroup": "consecutive_failures",
+          "scope": "attempts_in_one_directed_sri_history",
+          "reportedUnits": 10,
+          "directedHistories": 1,
+          "status": "PASS_REPORTED_HISTORICAL",
+          "artifactRefs": [
+            {
+              "archiveSha256": "122eab107018ab1de21a33632935cceb4675532cc326fec84aee04c7f2deb563",
+              "member": "result.json",
+              "jsonSelector": {
+                "rom": "05293014AC",
+                "case": "consecutive_failures"
+              }
+            }
+          ],
+          "repeatRunSets": 0,
+          "individualOracleStatus": "NOT_EXPOSED_IN_SUMMARY"
+        },
+        {
+          "checkpoint": "B01-08",
+          "caseGroup": "key_on",
+          "scope": "selected_shutdown_case",
+          "reportedUnits": 1,
+          "directedHistories": null,
+          "status": "PASS_REPORTED_HISTORICAL",
+          "artifactRefs": [
+            {
+              "archiveSha256": "42ecc9f6552e3af1a32ce0eb1ea5539d7c4c23bcb0ec64477497ec4eeb0df67a",
+              "member": "result.json",
+              "jsonSelector": {
+                "rom": "05293014AC",
+                "case": "key_on"
+              }
+            },
+            {
+              "archiveSha256": "5a75360f0a9339bdeec7389bcb20b54e69889369fb4e878c3644a8990a5cd906",
+              "member": "result.json",
+              "jsonSelector": {
+                "rom": "05293014AC",
+                "case": "key_on"
+              }
+            }
+          ],
+          "repeatRunSets": 1,
+          "individualOracleStatus": "NOT_EXPOSED_IN_SUMMARY"
+        },
+        {
+          "checkpoint": "B01-08",
+          "caseGroup": "ref_below_boundary",
+          "scope": "selected_shutdown_case",
+          "reportedUnits": 1,
+          "directedHistories": null,
+          "status": "PASS_REPORTED_HISTORICAL",
+          "artifactRefs": [
+            {
+              "archiveSha256": "42ecc9f6552e3af1a32ce0eb1ea5539d7c4c23bcb0ec64477497ec4eeb0df67a",
+              "member": "result.json",
+              "jsonSelector": {
+                "rom": "05293014AC",
+                "case": "ref_below_boundary"
+              }
+            },
+            {
+              "archiveSha256": "5a75360f0a9339bdeec7389bcb20b54e69889369fb4e878c3644a8990a5cd906",
+              "member": "result.json",
+              "jsonSelector": {
+                "rom": "05293014AC",
+                "case": "ref_below_boundary"
+              }
+            }
+          ],
+          "repeatRunSets": 1,
+          "individualOracleStatus": "NOT_EXPOSED_IN_SUMMARY"
+        },
+        {
+          "checkpoint": "B01-08",
+          "caseGroup": "ref_at_boundary",
+          "scope": "selected_shutdown_case",
+          "reportedUnits": 1,
+          "directedHistories": null,
+          "status": "PASS_REPORTED_HISTORICAL",
+          "artifactRefs": [
+            {
+              "archiveSha256": "42ecc9f6552e3af1a32ce0eb1ea5539d7c4c23bcb0ec64477497ec4eeb0df67a",
+              "member": "result.json",
+              "jsonSelector": {
+                "rom": "05293014AC",
+                "case": "ref_at_boundary"
+              }
+            },
+            {
+              "archiveSha256": "5a75360f0a9339bdeec7389bcb20b54e69889369fb4e878c3644a8990a5cd906",
+              "member": "result.json",
+              "jsonSelector": {
+                "rom": "05293014AC",
+                "case": "ref_at_boundary"
+              }
+            }
+          ],
+          "repeatRunSets": 1,
+          "individualOracleStatus": "NOT_EXPOSED_IN_SUMMARY"
+        },
+        {
+          "checkpoint": "B01-08",
+          "caseGroup": "early_rekey",
+          "scope": "selected_shutdown_case",
+          "reportedUnits": 1,
+          "directedHistories": null,
+          "status": "PASS_REPORTED_HISTORICAL",
+          "artifactRefs": [
+            {
+              "archiveSha256": "42ecc9f6552e3af1a32ce0eb1ea5539d7c4c23bcb0ec64477497ec4eeb0df67a",
+              "member": "result.json",
+              "jsonSelector": {
+                "rom": "05293014AC",
+                "case": "early_rekey"
+              }
+            },
+            {
+              "archiveSha256": "5a75360f0a9339bdeec7389bcb20b54e69889369fb4e878c3644a8990a5cd906",
+              "member": "result.json",
+              "jsonSelector": {
+                "rom": "05293014AC",
+                "case": "early_rekey"
+              }
+            }
+          ],
+          "repeatRunSets": 1,
+          "individualOracleStatus": "NOT_EXPOSED_IN_SUMMARY"
+        },
+        {
+          "checkpoint": "B01-08",
+          "caseGroup": "held_keyoff",
+          "scope": "selected_shutdown_case",
+          "reportedUnits": 1,
+          "directedHistories": null,
+          "status": "PASS_REPORTED_HISTORICAL",
+          "artifactRefs": [
+            {
+              "archiveSha256": "42ecc9f6552e3af1a32ce0eb1ea5539d7c4c23bcb0ec64477497ec4eeb0df67a",
+              "member": "result.json",
+              "jsonSelector": {
+                "rom": "05293014AC",
+                "case": "held_keyoff"
+              }
+            },
+            {
+              "archiveSha256": "5a75360f0a9339bdeec7389bcb20b54e69889369fb4e878c3644a8990a5cd906",
+              "member": "result.json",
+              "jsonSelector": {
+                "rom": "05293014AC",
+                "case": "held_keyoff"
+              }
+            }
+          ],
+          "repeatRunSets": 1,
+          "individualOracleStatus": "NOT_EXPOSED_IN_SUMMARY"
+        },
+        {
+          "checkpoint": "B01-07",
+          "caseGroup": "address_boundary",
+          "scope": "selected_service",
+          "reportedUnits": 7,
+          "directedHistories": null,
+          "status": "PASS_REPORTED_HISTORICAL",
+          "artifactRefs": [
+            {
+              "archiveSha256": "1b21207b8d2d1f058f88eade1b535194d08d3b4810f37e4bb2f9ee0974c3e178",
+              "member": "result.json",
+              "jsonSelector": {
+                "rom": "05293014AC",
+                "case": "address_boundary"
+              }
+            },
+            {
+              "archiveSha256": "d207f224f594fceccecde7fd4fb7be9421b68e7a4f17893eba9b3fe980423807",
+              "member": "result.json",
+              "jsonSelector": {
+                "rom": "05293014AC",
+                "case": "address_boundary"
+              }
+            }
+          ],
+          "repeatRunSets": 1,
+          "individualOracleStatus": "NOT_EXPOSED_IN_SUMMARY"
+        },
+        {
+          "checkpoint": "B01-07",
+          "caseGroup": "table_readback",
+          "scope": "selected_service",
+          "reportedUnits": 3,
+          "directedHistories": null,
+          "status": "PASS_REPORTED_HISTORICAL",
+          "artifactRefs": [
+            {
+              "archiveSha256": "1b21207b8d2d1f058f88eade1b535194d08d3b4810f37e4bb2f9ee0974c3e178",
+              "member": "result.json",
+              "jsonSelector": {
+                "rom": "05293014AC",
+                "case": "table_readback"
+              }
+            },
+            {
+              "archiveSha256": "d207f224f594fceccecde7fd4fb7be9421b68e7a4f17893eba9b3fe980423807",
+              "member": "result.json",
+              "jsonSelector": {
+                "rom": "05293014AC",
+                "case": "table_readback"
+              }
+            }
+          ],
+          "repeatRunSets": 1,
+          "individualOracleStatus": "NOT_EXPOSED_IN_SUMMARY"
+        },
+        {
+          "checkpoint": "B01-07",
+          "caseGroup": "power_down_write",
+          "scope": "selected_service",
+          "reportedUnits": 7,
+          "directedHistories": null,
+          "status": "PASS_REPORTED_HISTORICAL",
+          "artifactRefs": [
+            {
+              "archiveSha256": "1b21207b8d2d1f058f88eade1b535194d08d3b4810f37e4bb2f9ee0974c3e178",
+              "member": "result.json",
+              "jsonSelector": {
+                "rom": "05293014AC",
+                "case": "power_down_write"
+              }
+            },
+            {
+              "archiveSha256": "d207f224f594fceccecde7fd4fb7be9421b68e7a4f17893eba9b3fe980423807",
+              "member": "result.json",
+              "jsonSelector": {
+                "rom": "05293014AC",
+                "case": "power_down_write"
+              }
+            }
+          ],
+          "repeatRunSets": 1,
+          "individualOracleStatus": "NOT_EXPOSED_IN_SUMMARY"
+        },
+        {
+          "checkpoint": "B01-09",
+          "caseGroup": "conditional_ethanol_save",
+          "scope": "conditional_unreachable_stock",
+          "reportedUnits": 20,
+          "directedHistories": null,
+          "status": "PASS_REPORTED_HISTORICAL",
+          "artifactRefs": [
+            {
+              "archiveSha256": "1b21207b8d2d1f058f88eade1b535194d08d3b4810f37e4bb2f9ee0974c3e178",
+              "member": "result.json",
+              "jsonSelector": {
+                "rom": "05293014AC",
+                "case": "conditional_ethanol_save"
+              }
+            },
+            {
+              "archiveSha256": "d207f224f594fceccecde7fd4fb7be9421b68e7a4f17893eba9b3fe980423807",
+              "member": "result.json",
+              "jsonSelector": {
+                "rom": "05293014AC",
+                "case": "conditional_ethanol_save"
+              }
+            }
+          ],
+          "repeatRunSets": 1,
+          "individualOracleStatus": "NOT_EXPOSED_IN_SUMMARY"
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "sourceChildArchives": 5,
+    "uniqueSuiteGroups": 26,
+    "observedSuiteRows": 44,
+    "repeatSuiteRows": 18,
+    "sriHistoricalDirectedHistories": 44,
+    "sriMixedUnits": 62,
+    "combinedDistinctMatrixUnits": 84,
+    "combinedReportedUnitsAcrossTwoRunSets": 168,
+    "combinedConditionalUnits": 40,
+    "newNativeCredit": 0
+  },
+  "disposition": "PRIMARY_LINKS_SCOPED_PARTIAL",
+  "limitations": [
+    "Local nested primary result JSON and member bytes inspected, no code execution. Archive integrity checks are repeated only to bind the primary links, not added to functional coverage.",
+    "Shutdown rows have no planned/passed counters in their source; one reported case per row is a documentary normalization. SRI consecutive failures are ten attempts in one history, not ten independent histories.",
+    "Suite-group labels and reported counts are not complete per-case expected results; no natural admission inferred. Two COMBINED run sets remain distinct historical observations of the same matrix, not additive coverage.",
+    "Original archives remain in owner-provided local containers; remote original publication not independently established here. This publication adds only the index.",
+    "Primary-ROM source-summary checkpoints and B02 case-to-checkpoint mapping are outside this delta. No current-model, firmware, HIL or common registry changes."
+  ]
+}
