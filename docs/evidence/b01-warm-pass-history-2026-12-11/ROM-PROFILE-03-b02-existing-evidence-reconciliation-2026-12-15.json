@@ -1,0 +1,149 @@
+{
+  "id": "GROUP03-ROM-PROFILE-03-B02-EXISTING-EVIDENCE-RECONCILIATION",
+  "scope": "Read-only documentary provenance of previously registered B02 evidence; no replay or operational instructions",
+  "inspectionHead": "c1a62b4f3d9f1d32e5584bfc22023d93d516af19",
+  "stockMain": "a12746d82580438387eb2fbb419f24ff79db10bb",
+  "evidenceCommit": "443f7d9afa8c28fd87615e26b569e6d2b9f24ce8",
+  "registry": {
+    "repository": "DDex89/ECU-Test-Bench",
+    "commit": "a4c99e614dd7d69fbaa5a2050acb9d56919884c7",
+    "path": "profiles/ECU_RESEARCH_REGISTER.json",
+    "blob": "d24e300f51ee359e1db01cda69ec2e6f8a5000fc",
+    "id": "SBEC3-stock/05269854/CAM-CLEAR-19",
+    "open": [
+      "remaining EEPROM writer predecessors and interruption cases",
+      "physical EEPROM durability and board timing"
+    ]
+  },
+  "references": [
+    {
+      "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-03-substantive-delta-review-2026-12-15.json",
+      "blob": "5dcc2c9ac1aa2dbbc4fb2797ead989d7e121eb9a"
+    },
+    {
+      "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-03-historical-inventory-closure-2026-12-15.json",
+      "blob": "b3919fd73c8d73d1a0567a350c3a68dafee3369a"
+    }
+  ],
+  "selectedComparisons": [
+    {
+      "path": "tools/stock_05269854_eeprom_producer_audit.py",
+      "evidenceBlob": "611f7c031db7596654c21b8d24326e59281175c2",
+      "currentBlob": "611f7c031db7596654c21b8d24326e59281175c2",
+      "identical": true
+    },
+    {
+      "path": "tools/crank_cam_fixture.py",
+      "evidenceBlob": "d7a0543a9dc427ccf768d5a93d2e177f3edce901",
+      "currentBlob": "095e72114092887429cb8c0abbbee068cd15514f",
+      "identical": false
+    },
+    {
+      "path": "tools/cpu16.py",
+      "evidenceBlob": "9da4a5068bda97cd35f7b0f7556c166edeee2085",
+      "currentBlob": "9da4a5068bda97cd35f7b0f7556c166edeee2085",
+      "identical": true
+    },
+    {
+      "path": "tools/cpu16frames.py",
+      "evidenceBlob": "2fb85ac8b83fe8a4d273b88a4c53fc2bfc3c8ae7",
+      "currentBlob": "2fb85ac8b83fe8a4d273b88a4c53fc2bfc3c8ae7",
+      "identical": true
+    },
+    {
+      "path": "tools/cpu16_isa.json",
+      "evidenceBlob": "7cc7427ae08bd042e4ec007aab8f3458257d5742",
+      "currentBlob": "7cc7427ae08bd042e4ec007aab8f3458257d5742",
+      "identical": true
+    },
+    {
+      "path": "third_party/ecu-test-bench/NEON_420A_CANDIDATE_01.json",
+      "evidenceBlob": "47399df4e92b60eaaba2f3d7fe7594f48b8c7c9c",
+      "currentBlob": "47399df4e92b60eaaba2f3d7fe7594f48b8c7c9c",
+      "identical": true
+    },
+    {
+      "path": "docs/catalogue/05269854.md",
+      "evidenceBlob": "3655d783935e10d9db6cd1ac656324ac8e7f5cc0",
+      "currentBlob": "3655d783935e10d9db6cd1ac656324ac8e7f5cc0",
+      "identical": true
+    }
+  ],
+  "comparisonProvenance": "Seven paths were fetched at the exact evidence commit and Stock main in the preceding read batch; this record consolidates those observed blob identities, not a fresh second comparison.",
+  "checks": [
+    {
+      "name": "exact registry ID unique",
+      "pass": true
+    },
+    {
+      "name": "registry evidence commit matches",
+      "pass": true
+    },
+    {
+      "name": "registry ROM scope exact",
+      "pass": true
+    },
+    {
+      "name": "registry owner matches",
+      "pass": true
+    },
+    {
+      "name": "registry catalogue path matches",
+      "pass": true
+    },
+    {
+      "name": "catalogue pinned source matches",
+      "pass": true
+    },
+    {
+      "name": "registry latest B02 ID agrees",
+      "pass": true
+    },
+    {
+      "name": "registry open scope preserved",
+      "pass": true
+    },
+    {
+      "name": "substantive delta references closure",
+      "pass": true
+    },
+    {
+      "name": "new commit documentation only",
+      "pass": true
+    },
+    {
+      "name": "selected comparison 6 identical 1 changed",
+      "pass": true
+    },
+    {
+      "name": "producer audit matches reviewed current blob",
+      "pass": true
+    },
+    {
+      "name": "fixture differs at evidence vs current revision",
+      "pass": true
+    },
+    {
+      "name": "fixture identities agree with substantive review",
+      "pass": true
+    }
+  ],
+  "passed": 14,
+  "total": 14,
+  "disposition": {
+    "existingEvidence": "REGISTERED_REUSE_AT_EVIDENCE_REVISION",
+    "producerAuditSourceIdentity": "MATCH",
+    "currentFixtureCompatibility": "OPEN",
+    "currentConstructorQualification": "OPEN",
+    "primaryRunArtifacts": "NOT_REOPENED",
+    "runtimeProfilesQualified": 0,
+    "physicalQualification": "OPEN"
+  },
+  "newExecutions": 0,
+  "additiveCoverage": 0,
+  "limitations": [
+    "The registry evidence commit is a publication/source reference, not an independently proven execution checkout. No primary log/archive was reopened for this specific evidence ID.",
+    "Only selected source identities compared. The changed fixture prevents assuming full current environment equivalence. No new coverage, no automatic runtime configuration promotion.",
+    "Previous additional commit verified as documentary only. No changes to common registry, main, firmware, calibration, core or other groups."
+  ]
+}
