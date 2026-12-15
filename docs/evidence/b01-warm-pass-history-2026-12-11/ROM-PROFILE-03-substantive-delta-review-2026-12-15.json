@@ -1,0 +1,167 @@
+{
+  "id": "GROUP03-ROM-PROFILE-03-SUBSTANTIVE-DELTA-REVIEW-V1",
+  "scope": "read-only structural source comparison and qualification scope reconciliation",
+  "inspectionHead": "55570c6f5b604b2f493b2dab9cb957b6ab0dcd49",
+  "historicalPin": "804af3afbc053940aba680dd3c234df2c558ce55",
+  "currentStockMain": "a12746d82580438387eb2fbb419f24ff79db10bb",
+  "inventoryReference": {
+    "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-03-historical-inventory-closure-2026-12-15.json",
+    "blob": "b3919fd73c8d73d1a0567a350c3a68dafee3369a"
+  },
+  "sources": [
+    {
+      "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-05-session-factory-result-2026-12-14.md",
+      "blob": "3b480a614c5fa7b85ed24a0d77aaec1456934390",
+      "commit": "55570c6f5b604b2f493b2dab9cb957b6ab0dcd49"
+    },
+    {
+      "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-05-peripheral-allocation-result-2026-12-13.md",
+      "blob": "37551b06a8cda7d54eaa3fd945a9ba48d1590b61",
+      "commit": "55570c6f5b604b2f493b2dab9cb957b6ab0dcd49"
+    },
+    {
+      "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-03-model-dependency-delta-2026-12-12.md",
+      "blob": "9c0fecbf80edc124b163cfaf8b933b8f032efcdd",
+      "commit": "55570c6f5b604b2f493b2dab9cb957b6ab0dcd49"
+    },
+    {
+      "path": "docs/catalogue/05269854.md",
+      "blob": "3655d783935e10d9db6cd1ac656324ac8e7f5cc0",
+      "commit": "55570c6f5b604b2f493b2dab9cb957b6ab0dcd49"
+    }
+  ],
+  "reviews": [
+    {
+      "path": "tools/crank_cam_fixture.py",
+      "historicalBlob": "d7a0543a9dc427ccf768d5a93d2e177f3edce901",
+      "currentBlob": "095e72114092887429cb8c0abbbee068cd15514f",
+      "counts": {
+        "unchanged": 39,
+        "changed": 3,
+        "added": 1,
+        "removed": 0
+      },
+      "changedBlocks": [
+        "thermistor_tables",
+        "Bench.__init__",
+        "relay_run"
+      ],
+      "addedBlocks": [
+        "apply_image_profile"
+      ],
+      "removedBlocks": [],
+      "constructors": [
+        {
+          "name": "Timeline.__init__",
+          "exact": true,
+          "signatureSame": true
+        },
+        {
+          "name": "Bench.__init__",
+          "exact": false,
+          "signatureSame": true
+        }
+      ],
+      "scope": "indentation-based selected text spans; excludes top-level data and decorators; not AST or runtime equivalence",
+      "constructorDelta": {
+        "singleLineSubstitution": true,
+        "disposition": "CURRENT_CONSTRUCTOR_COMPATIBILITY_NOT_EXECUTED"
+      },
+      "requiredEvidence": "Current pinned host-only constructor and allocation qualification; compare populated non-operational synthetic inputs separately. Do not transfer historical constructor qualification automatically."
+    },
+    {
+      "path": "tools/stock_05269854_eeprom_producer_audit.py",
+      "historicalBlob": "856ed5e6a09fabc0e16931c43a79e1631d0716b9",
+      "currentBlob": "611f7c031db7596654c21b8d24326e59281175c2",
+      "counts": {
+        "unchanged": 10,
+        "changed": 2,
+        "added": 1,
+        "removed": 0
+      },
+      "changedBlocks": [
+        "first_two_votes",
+        "main"
+      ],
+      "addedBlocks": [
+        "check_cam_clear_faults"
+      ],
+      "removedBlocks": [],
+      "constructors": [
+        {
+          "name": "ProducerBench.__init__",
+          "exact": true,
+          "signatureSame": true
+        }
+      ],
+      "scope": "indentation-based selected text spans; excludes top-level data and decorators; not AST or runtime equivalence",
+      "requiredEvidence": "Review existing CAM-CLEAR-19 evidence at its actual model pin before deciding on any additional scope; do not infer ordinary lifecycle or physical qualification."
+    }
+  ],
+  "checks": [
+    {
+      "name": "tools/crank_cam_fixture.py exact inventory pins",
+      "pass": true
+    },
+    {
+      "name": "tools/crank_cam_fixture.py disjoint block partition",
+      "pass": true
+    },
+    {
+      "name": "tools/crank_cam_fixture.py no removed block",
+      "pass": true
+    },
+    {
+      "name": "Bench constructor signature unchanged",
+      "pass": true
+    },
+    {
+      "name": "Timeline constructor text unchanged",
+      "pass": true
+    },
+    {
+      "name": "Bench constructor text delta limited to thermistor helper call",
+      "pass": true
+    },
+    {
+      "name": "tools/stock_05269854_eeprom_producer_audit.py exact inventory pins",
+      "pass": true
+    },
+    {
+      "name": "tools/stock_05269854_eeprom_producer_audit.py disjoint block partition",
+      "pass": true
+    },
+    {
+      "name": "tools/stock_05269854_eeprom_producer_audit.py no removed block",
+      "pass": true
+    },
+    {
+      "name": "ProducerBench constructor text unchanged",
+      "pass": true
+    },
+    {
+      "name": "historical constructor qualification explicitly scoped",
+      "pass": true
+    },
+    {
+      "name": "existing CAM-CLEAR-19 catalogue entry",
+      "pass": true
+    }
+  ],
+  "passed": 12,
+  "total": 12,
+  "decision": {
+    "historicalEvidence": "PRESERVE_AT_ORIGINAL_PIN",
+    "currentHostConstructor": "OPEN",
+    "currentProducerAudit": "OPEN_EXISTING_EVIDENCE_RECONCILIATION",
+    "runtimeProfilesQualified": 0,
+    "physicalQualification": "OPEN"
+  },
+  "newExecutions": 0,
+  "additiveCoverage": 0,
+  "limitations": [
+    "Text spans extracted by indentation, not a complete Python parse or transitive call graph; top-level values, decorators and imported behavior are not covered by block counts. No claim of full semantic equivalence.",
+    "Historical allocation and factory checks are not new tests on current Stock. Existing CAM-CLEAR-19 reference verified, primary run artifacts not reopened in this cycle.",
+    "No firmware, core, calibration, main or other group modifications."
+  ]
+}
