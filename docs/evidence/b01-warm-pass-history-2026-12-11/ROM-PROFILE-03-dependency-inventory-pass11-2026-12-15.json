@@ -1,0 +1,65 @@
+{
+  "id": "GROUP03-ROM-PROFILE-03-DEPENDENCY-INVENTORY-PASS11",
+  "scope": "Read-only comparison of historical artifact identities, not model qualification",
+  "inspectionHead": "7e3d70e64efa03a11ba4f3f1885934d410349c55",
+  "stockMain": "a12746d82580438387eb2fbb419f24ff79db10bb",
+  "historicalStockPin": "804af3afbc053940aba680dd3c234df2c558ce55",
+  "previous": {
+    "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-03-dependency-inventory-pass10-2026-12-15.json",
+    "blob": "6d3615868221500dafc19c59fd249a4e8b886c3c"
+  },
+  "historicalManifest": {
+    "path": "docs/evidence/b01-warm-pass-history-2026-12-11/primary-10/result.json",
+    "blob": "1f8c4c67bf52dd43a5121b157780e79fec8242d4"
+  },
+  "counts": {
+    "historicalManifestPaths": 122,
+    "reviewedPaths": 122,
+    "identical": 114,
+    "changed": 8,
+    "notReviewed": 0,
+    "newReviewed": 5,
+    "newIdentical": 5,
+    "newChanged": 0,
+    "unavailable": 0
+  },
+  "rows": [
+    {
+      "path": "tools/stock_s01_keyoff_admission_audit.py",
+      "historicalBlob": "13daa6ac4dc7e5d8069b64f78af368856f8e2a18",
+      "currentBlob": "13daa6ac4dc7e5d8069b64f78af368856f8e2a18",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "tools/stock_s01_shutdown_hold_audit.py",
+      "historicalBlob": "b3afd0c7336d4a80d0786c6518b179890c7245e2",
+      "currentBlob": "b3afd0c7336d4a80d0786c6518b179890c7245e2",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "tools/stock_s01_shutdown_output_off_audit.py",
+      "historicalBlob": "77e39ec64ff85ffebe74ac9a561485176eb748ab",
+      "currentBlob": "77e39ec64ff85ffebe74ac9a561485176eb748ab",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "tools/stock_s01_shutdown_rekey_audit.py",
+      "historicalBlob": "72bbe0e828c23290f2c4569ec9c4174df69fdc53",
+      "currentBlob": "72bbe0e828c23290f2c4569ec9c4174df69fdc53",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "tools/stock_xdf_options.py",
+      "historicalBlob": "886ee8441b508c3935c61735427da891b09098ab",
+      "currentBlob": "886ee8441b508c3935c61735427da891b09098ab",
+      "disposition": "SAME_BLOB"
+    }
+  ],
+  "unavailable": [],
+  "unreviewedPaths": [],
+  "newExecutions": 0,
+  "additiveCoverage": 0,
+  "limitations": [
+    "Git blob identity only. No model execution, semantic equivalence or additional historical credit. The recorded inventory is not a proven dependency graph. Full inventory comparison does not establish current runtime qualification."
+  ]
+}
