@@ -1,0 +1,371 @@
+{
+  "id": "GROUP03-ROM-PROFILE-03-MODEL-DEPENDENCY-IDENTITY-EXTENSION-20261215",
+  "scope": "Metadata-only comparison of selected historical manifest entries against current Stock main. No runtime dependency tracing or execution.",
+  "inspectionHead": "adc8bc1664d07c35742ee789c453571c1530be39",
+  "stockMain": "a12746d82580438387eb2fbb419f24ff79db10bb",
+  "historicalStockPin": "804af3afbc053940aba680dd3c234df2c558ce55",
+  "sourceReferences": [
+    {
+      "path": "docs/evidence/b01-warm-pass-history-2026-12-11/primary-10/result.json",
+      "blob": "1f8c4c67bf52dd43a5121b157780e79fec8242d4"
+    },
+    {
+      "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-03-model-dependency-delta-2026-12-12.md",
+      "blob": "9c0fecbf80edc124b163cfaf8b933b8f032efcdd"
+    },
+    {
+      "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-03-documentary-linkage-and-gaps-2026-12-15.json",
+      "blob": "285880d9ff23cfc53f79e148870f445c06d46559"
+    }
+  ],
+  "method": "Each of 28 current paths was fetched independently from pinned Stock main in two read batches; returned Git blob compared with the historical 122-entry result map. This report records those observed values, not a new third fetch. Historical side uses previously published result manifest, not fresh historical byte reads.",
+  "counts": {
+    "historicalManifestPaths": 122,
+    "reviewedPaths": 28,
+    "identical": 21,
+    "changed": 7,
+    "reconfirmedPriorPaths": 13,
+    "newPaths": 15,
+    "newIdentical": 12,
+    "newChanged": 3,
+    "notReviewed": 94,
+    "missingAmongSelected": 0
+  },
+  "rows": [
+    {
+      "path": "tools/cpu16.py",
+      "historicalBlob": "9da4a5068bda97cd35f7b0f7556c166edeee2085",
+      "currentBlob": "9da4a5068bda97cd35f7b0f7556c166edeee2085",
+      "disposition": "SAME_BLOB",
+      "reviewStage": "RECONFIRMED_PRIOR_13",
+      "scope": "CORE_IDENTITY"
+    },
+    {
+      "path": "tools/cpu16frames.py",
+      "historicalBlob": "2fb85ac8b83fe8a4d273b88a4c53fc2bfc3c8ae7",
+      "currentBlob": "2fb85ac8b83fe8a4d273b88a4c53fc2bfc3c8ae7",
+      "disposition": "SAME_BLOB",
+      "reviewStage": "RECONFIRMED_PRIOR_13",
+      "scope": "CORE_IDENTITY"
+    },
+    {
+      "path": "tools/cpu16sim.py",
+      "historicalBlob": "6d3b53e241085d4f686af59a06cb5a3c05315d37",
+      "currentBlob": "6d3b53e241085d4f686af59a06cb5a3c05315d37",
+      "disposition": "SAME_BLOB",
+      "reviewStage": "RECONFIRMED_PRIOR_13",
+      "scope": "CORE_IDENTITY"
+    },
+    {
+      "path": "tools/cpu16_isa.json",
+      "historicalBlob": "7cc7427ae08bd042e4ec007aab8f3458257d5742",
+      "currentBlob": "7cc7427ae08bd042e4ec007aab8f3458257d5742",
+      "disposition": "SAME_BLOB",
+      "reviewStage": "RECONFIRMED_PRIOR_13",
+      "scope": "CORE_IDENTITY"
+    },
+    {
+      "path": "tools/build.py",
+      "historicalBlob": "76ca08951e21a5f2e41dad7a9702cff89e97dde3",
+      "currentBlob": "76ca08951e21a5f2e41dad7a9702cff89e97dde3",
+      "disposition": "SAME_BLOB",
+      "reviewStage": "RECONFIRMED_PRIOR_13",
+      "scope": "SUPPORTING_ARTIFACT_IDENTITY"
+    },
+    {
+      "path": "tools/crank_cam_fixture.py",
+      "historicalBlob": "d7a0543a9dc427ccf768d5a93d2e177f3edce901",
+      "currentBlob": "095e72114092887429cb8c0abbbee068cd15514f",
+      "disposition": "DIFFERENT_BLOB_REVIEW_REQUIRED",
+      "reviewStage": "RECONFIRMED_PRIOR_13",
+      "scope": "SUPPORTING_ARTIFACT_IDENTITY"
+    },
+    {
+      "path": "tools/stock_05269854_eeprom_boundary_audit.py",
+      "historicalBlob": "eae6bd6a9ec94e74c279b3c664772478a99ad7a7",
+      "currentBlob": "eae6bd6a9ec94e74c279b3c664772478a99ad7a7",
+      "disposition": "SAME_BLOB",
+      "reviewStage": "RECONFIRMED_PRIOR_13",
+      "scope": "B02_HISTORICAL_AUDIT_TOOL_IDENTITY"
+    },
+    {
+      "path": "tools/stock_05269854_eeprom_producer_audit.py",
+      "historicalBlob": "856ed5e6a09fabc0e16931c43a79e1631d0716b9",
+      "currentBlob": "611f7c031db7596654c21b8d24326e59281175c2",
+      "disposition": "DIFFERENT_BLOB_REVIEW_REQUIRED",
+      "reviewStage": "RECONFIRMED_PRIOR_13",
+      "scope": "B02_HISTORICAL_AUDIT_TOOL_IDENTITY"
+    },
+    {
+      "path": "tools/stock_05269854_eeprom_fault_audit.py",
+      "historicalBlob": "0b77bbf8880e78e8bdadb3408edae72268119a2c",
+      "currentBlob": "0b77bbf8880e78e8bdadb3408edae72268119a2c",
+      "disposition": "SAME_BLOB",
+      "reviewStage": "RECONFIRMED_PRIOR_13",
+      "scope": "B02_HISTORICAL_AUDIT_TOOL_IDENTITY"
+    },
+    {
+      "path": "tools/stock_05269854_shutdown_audit.py",
+      "historicalBlob": "c84dd67f8c62a0b49096c6689bd377d2f385e2b8",
+      "currentBlob": "d6a001b3896f1f1db82e4ed54aa66bf071fd8f12",
+      "disposition": "DIFFERENT_BLOB_REVIEW_REQUIRED",
+      "reviewStage": "RECONFIRMED_PRIOR_13",
+      "scope": "B02_HISTORICAL_AUDIT_TOOL_IDENTITY"
+    },
+    {
+      "path": "tools/stock_05269854_watchdog_audit.py",
+      "historicalBlob": "f07ffd6ba4360b64a2351b75dce5cdee4cf5678e",
+      "currentBlob": "ec93814476bccc0e1f46d4a908e1f5cdbc328ad9",
+      "disposition": "DIFFERENT_BLOB_REVIEW_REQUIRED",
+      "reviewStage": "RECONFIRMED_PRIOR_13",
+      "scope": "B02_HISTORICAL_AUDIT_TOOL_IDENTITY"
+    },
+    {
+      "path": "tools/stock_05269854_sri_audit.py",
+      "historicalBlob": "22fbdbfbc1c2857397b1f04ba2fc3f948e03a6e7",
+      "currentBlob": "22fbdbfbc1c2857397b1f04ba2fc3f948e03a6e7",
+      "disposition": "SAME_BLOB",
+      "reviewStage": "RECONFIRMED_PRIOR_13",
+      "scope": "B02_HISTORICAL_AUDIT_TOOL_IDENTITY"
+    },
+    {
+      "path": "tools/stock_05269854_trim_store_audit.py",
+      "historicalBlob": "dda9c1b158cb78d48303f587774021e199de00a2",
+      "currentBlob": "dda9c1b158cb78d48303f587774021e199de00a2",
+      "disposition": "SAME_BLOB",
+      "reviewStage": "RECONFIRMED_PRIOR_13",
+      "scope": "B02_HISTORICAL_AUDIT_TOOL_IDENTITY"
+    },
+    {
+      "path": "tools/cpu16_alu8_exhaustive.py",
+      "historicalBlob": "77ae203382105dd2bac3e00019116bc46b4c4065",
+      "currentBlob": "77ae203382105dd2bac3e00019116bc46b4c4065",
+      "disposition": "SAME_BLOB",
+      "reviewStage": "EXTENSION_15",
+      "scope": "CORE_TEST_OR_REFERENCE_IDENTITY"
+    },
+    {
+      "path": "tools/cpu16_alu_regression.py",
+      "historicalBlob": "bc778d3222e36b8ef35215fb91e67a2cd4c3748b",
+      "currentBlob": "bc778d3222e36b8ef35215fb91e67a2cd4c3748b",
+      "disposition": "SAME_BLOB",
+      "reviewStage": "EXTENSION_15",
+      "scope": "CORE_TEST_OR_REFERENCE_IDENTITY"
+    },
+    {
+      "path": "tools/cpu16_memory_regression.py",
+      "historicalBlob": "7f079fa8199903f355c207a448244f459d8318fe",
+      "currentBlob": "7f079fa8199903f355c207a448244f459d8318fe",
+      "disposition": "SAME_BLOB",
+      "reviewStage": "EXTENSION_15",
+      "scope": "CORE_TEST_OR_REFERENCE_IDENTITY"
+    },
+    {
+      "path": "tools/cpu16_reference_document_validator.py",
+      "historicalBlob": "7e442a8d4d7b512d4730c0fde7bd813c9b069646",
+      "currentBlob": "7e442a8d4d7b512d4730c0fde7bd813c9b069646",
+      "disposition": "SAME_BLOB",
+      "reviewStage": "EXTENSION_15",
+      "scope": "CORE_TEST_OR_REFERENCE_IDENTITY"
+    },
+    {
+      "path": "tools/cpu16_rmw_halfcarry_regression.py",
+      "historicalBlob": "358388032087cf4cf1b9f9e4230a852634038a7c",
+      "currentBlob": "358388032087cf4cf1b9f9e4230a852634038a7c",
+      "disposition": "SAME_BLOB",
+      "reviewStage": "EXTENSION_15",
+      "scope": "CORE_TEST_OR_REFERENCE_IDENTITY"
+    },
+    {
+      "path": "tools/cpu16_shift_mul_regression.py",
+      "historicalBlob": "a6db53a79f737e26e5eb378bd44972cc30a7b298",
+      "currentBlob": "a6db53a79f737e26e5eb378bd44972cc30a7b298",
+      "disposition": "SAME_BLOB",
+      "reviewStage": "EXTENSION_15",
+      "scope": "CORE_TEST_OR_REFERENCE_IDENTITY"
+    },
+    {
+      "path": "tools/cpu16_transfer_exchange_regression.py",
+      "historicalBlob": "3b39b5a4d2181f76ea84376f07f2205868f32adf",
+      "currentBlob": "3b39b5a4d2181f76ea84376f07f2205868f32adf",
+      "disposition": "SAME_BLOB",
+      "reviewStage": "EXTENSION_15",
+      "scope": "CORE_TEST_OR_REFERENCE_IDENTITY"
+    },
+    {
+      "path": "tools/bench_io_report.py",
+      "historicalBlob": "4f14c3040f78bffd33b2e66f3e5d1cec33eebede",
+      "currentBlob": "4f14c3040f78bffd33b2e66f3e5d1cec33eebede",
+      "disposition": "SAME_BLOB",
+      "reviewStage": "EXTENSION_15",
+      "scope": "SUPPORTING_ARTIFACT_IDENTITY"
+    },
+    {
+      "path": "tools/nominal_observation_contract.py",
+      "historicalBlob": "9901d3b91ad02ac4743cc51a956f9da34aac7eab",
+      "currentBlob": "9901d3b91ad02ac4743cc51a956f9da34aac7eab",
+      "disposition": "SAME_BLOB",
+      "reviewStage": "EXTENSION_15",
+      "scope": "SUPPORTING_ARTIFACT_IDENTITY"
+    },
+    {
+      "path": "tools/stock_05269854_asd_audit.py",
+      "historicalBlob": "2e5a6e6e63d650583655c117758d80918bf4ba70",
+      "currentBlob": "2dddad13b9b4042a2a6b38408f797d6af694e383",
+      "disposition": "DIFFERENT_BLOB_REVIEW_REQUIRED",
+      "reviewStage": "EXTENSION_15",
+      "scope": "B02_HISTORICAL_AUDIT_TOOL_IDENTITY"
+    },
+    {
+      "path": "tools/stock_05269854_cam_full_cycle.py",
+      "historicalBlob": "79c2c65c7011e546dcc0fe065c612e31f31f2dca",
+      "currentBlob": "9bb7bb842ea6274ec0e69d978600aaa44dd7f843",
+      "disposition": "DIFFERENT_BLOB_REVIEW_REQUIRED",
+      "reviewStage": "EXTENSION_15",
+      "scope": "B02_HISTORICAL_AUDIT_TOOL_IDENTITY"
+    },
+    {
+      "path": "tools/stock_05269854_cam_learning_audit.py",
+      "historicalBlob": "d677688ff86ba3dce4e44116f56caef12316789e",
+      "currentBlob": "a79dd8de1cac594f7283e3e342c8ad904125a47c",
+      "disposition": "DIFFERENT_BLOB_REVIEW_REQUIRED",
+      "reviewStage": "EXTENSION_15",
+      "scope": "B02_HISTORICAL_AUDIT_TOOL_IDENTITY"
+    },
+    {
+      "path": "tools/stock_05269854_reset_audit.py",
+      "historicalBlob": "93c6f84f55519c737e4ae4b90f319a6f4ea14b04",
+      "currentBlob": "93c6f84f55519c737e4ae4b90f319a6f4ea14b04",
+      "disposition": "SAME_BLOB",
+      "reviewStage": "EXTENSION_15",
+      "scope": "B02_HISTORICAL_AUDIT_TOOL_IDENTITY"
+    },
+    {
+      "path": "tools/stock_05269854_irq_audit.py",
+      "historicalBlob": "66055ba0dd9924d8a20fbf86dde2f77bfb8cc7e8",
+      "currentBlob": "66055ba0dd9924d8a20fbf86dde2f77bfb8cc7e8",
+      "disposition": "SAME_BLOB",
+      "reviewStage": "EXTENSION_15",
+      "scope": "B02_HISTORICAL_AUDIT_TOOL_IDENTITY"
+    },
+    {
+      "path": "tools/variants.json",
+      "historicalBlob": "e5cead655c90cdac57c6ca1ba98438218b63825d",
+      "currentBlob": "e5cead655c90cdac57c6ca1ba98438218b63825d",
+      "disposition": "SAME_BLOB",
+      "reviewStage": "EXTENSION_15",
+      "scope": "SUPPORTING_ARTIFACT_IDENTITY"
+    }
+  ],
+  "unreviewedPaths": [
+    "src/04887050/00_equates.asm",
+    "src/04887050/bank0.asm",
+    "src/04887050/bank1.asm",
+    "src/05293013AC/00_equates.asm",
+    "src/05293013AC/bank0.asm",
+    "src/05293013AC/bank1.asm",
+    "tools/analyse.py",
+    "tools/asm16.py",
+    "tools/autoname.py",
+    "tools/caldiff.py",
+    "tools/caltables.py",
+    "tools/catalogue.py",
+    "tools/constants.py",
+    "tools/dumpcheck.py",
+    "tools/dumpmatch.py",
+    "tools/edittest.py",
+    "tools/fault_helpers.py",
+    "tools/fault_rows.py",
+    "tools/filter_settling_reference.py",
+    "tools/fixsum.py",
+    "tools/flag_xref.py",
+    "tools/gen_source.py",
+    "tools/isr_races.py",
+    "tools/isr_races_report.py",
+    "tools/lookup2d_compare.py",
+    "tools/lookup2d_reference_dataset.py",
+    "tools/newimage.py",
+    "tools/obd_enablement.py",
+    "tools/port.py",
+    "tools/ram_map_128k.py",
+    "tools/research_caltables_05269854.py",
+    "tools/research_xdf_class_geometry_05269854.py",
+    "tools/research_xdf_envelope_05269854.py",
+    "tools/research_xdf_full_geometry_05269854.py",
+    "tools/research_xdf_geometry_05269854.py",
+    "tools/research_xdf_identity.py",
+    "tools/rev_limit_audit.py",
+    "tools/revision.py",
+    "tools/sci_peek.py",
+    "tools/simtest.py",
+    "tools/stock_05269854_delay_nominal.py",
+    "tools/stock_05269854_idle_rate_audit.py",
+    "tools/stock_05269854_lookup_contract.py",
+    "tools/stock_05269854_lookup_nominal.py",
+    "tools/stock_05269854_lookup_rational_review.py",
+    "tools/stock_05269854_lookup_signed_review.py",
+    "tools/stock_05269854_o2_audit.py",
+    "tools/stock_05269854_option_gates_audit.py",
+    "tools/stock_family_c_eeprom_fault_audit.py",
+    "tools/stock_family_c_eeprom_write_audit.py",
+    "tools/stock_family_c_rekey_audit.py",
+    "tools/stock_family_c_s01_audit.py",
+    "tools/stock_family_c_sri_restart_audit.py",
+    "tools/stock_family_g_lookup_audit.py",
+    "tools/stock_main39_pressure_audit.py",
+    "tools/stock_main40_filter_extension.py",
+    "tools/stock_main42_nominal_map_audit.py",
+    "tools/stock_main46_filter_nominal_audit.py",
+    "tools/stock_main46_g_nominal_map_audit.py",
+    "tools/stock_main61_scale_nominal.py",
+    "tools/stock_main70_delay_short_nominal.py",
+    "tools/stock_main71_delay_nominal.py",
+    "tools/stock_s01_ccd_climate_audit.py",
+    "tools/stock_s01_ccd_continuity_audit.py",
+    "tools/stock_s01_ccd_main_qspi_audit.py",
+    "tools/stock_s01_ccd_nominal_audit.py",
+    "tools/stock_s01_ccd_receive_byte_lifecycle.py",
+    "tools/stock_s01_ccd_receive_irq2_audit.py",
+    "tools/stock_s01_ccd_receive_main_slice.py",
+    "tools/stock_s01_ccd_sensor_audit.py",
+    "tools/stock_s01_keyoff_admission_audit.py",
+    "tools/stock_s01_shutdown_hold_audit.py",
+    "tools/stock_s01_shutdown_output_off_audit.py",
+    "tools/stock_s01_shutdown_rekey_audit.py",
+    "tools/stock_xdf_options.py",
+    "tools/subsystems.py",
+    "tools/survey.py",
+    "tools/syntax16.py",
+    "tools/test_fault_helpers.py",
+    "tools/test_lookup2d_cli.py",
+    "tools/test_research_xdf_class_geometry_05269854.py",
+    "tools/test_research_xdf_envelope_05269854.py",
+    "tools/test_research_xdf_full_geometry_05269854.py",
+    "tools/test_research_xdf_geometry_05269854.py",
+    "tools/test_research_xdf_identity_05269854.py",
+    "tools/test_research_xdf_identity_integration.py",
+    "tools/test_research_xdf_identity_portability.py",
+    "tools/test_research_xdf_publication_lifecycle.py",
+    "tools/test_research_xdf_publication_paths.py",
+    "tools/test_verify_cal81_snapshot.py",
+    "tools/verify_cal81_snapshot.py",
+    "tools/xdf.py",
+    "tools/xdfcheck.py",
+    "tools/xref.py"
+  ],
+  "decisions": {
+    "core": "Four core/ISA blobs remain identical; seven selected historical CPU test/reference artifacts also identical. Do not infer current separate CPU16 development branch equivalence.",
+    "fixture": "Historical constructor result applies only to old pin. Changed fixture remains compatibility OPEN.",
+    "B02": "Three newly reviewed audit files differ; retain historical results and request provenance of changed test scopes before deciding on missing-only regression.",
+    "B01": "No transfer of B02 qualification to B01. Review actual dependency use before any new run.",
+    "currentRuntimeProfilesQualified": 0
+  },
+  "newExecutions": 0,
+  "additiveCoverage": 0,
+  "limitations": [
+    "Git blob identity is not behavioral equivalence of a whole model or environment.",
+    "The historical 122-entry map is a recorded file inventory, not a demonstrated transitive dependency graph; 94 paths not individually reviewed this cycle.",
+    "Three newly detected changed blobs were not semantically analyzed in this cycle; no claim of regressions or new functionality.",
+    "No main, shared register, model, firmware, calibration or other group edits."
+  ]
+}
