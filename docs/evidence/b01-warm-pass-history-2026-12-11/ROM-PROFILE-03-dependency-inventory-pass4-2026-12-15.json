@@ -1,0 +1,155 @@
+{
+  "id": "GROUP03-ROM-PROFILE-03-DEPENDENCY-INVENTORY-PASS4",
+  "scope": "Read-only comparison of historical artifact identities, not model qualification",
+  "inspectionHead": "9597bbc69d24e79848989ce82f3d1cab879d593c",
+  "stockMain": "a12746d82580438387eb2fbb419f24ff79db10bb",
+  "historicalStockPin": "804af3afbc053940aba680dd3c234df2c558ce55",
+  "previous": {
+    "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-03-dependency-inventory-pass3-2026-12-15.json",
+    "blob": "62e472fb8b0e8123525cd60ef1049254704fa39f"
+  },
+  "historicalManifest": {
+    "path": "docs/evidence/b01-warm-pass-history-2026-12-11/primary-10/result.json",
+    "blob": "1f8c4c67bf52dd43a5121b157780e79fec8242d4"
+  },
+  "counts": {
+    "historicalManifestPaths": 122,
+    "reviewedPaths": 57,
+    "identical": 49,
+    "changed": 8,
+    "notReviewed": 65,
+    "newReviewed": 9,
+    "newIdentical": 9,
+    "newChanged": 0,
+    "unavailable": 0
+  },
+  "rows": [
+    {
+      "path": "tools/catalogue.py",
+      "historicalBlob": "c2099f6529cba1a64fe74ca67a899ad155b5f375",
+      "currentBlob": "c2099f6529cba1a64fe74ca67a899ad155b5f375",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "tools/constants.py",
+      "historicalBlob": "015f829506456b07f1abfcf7a2e2a459bc899241",
+      "currentBlob": "015f829506456b07f1abfcf7a2e2a459bc899241",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "tools/test_research_xdf_identity_portability.py",
+      "historicalBlob": "f04a8139b9c6b3dcb1c4943576f44e1314007ca9",
+      "currentBlob": "f04a8139b9c6b3dcb1c4943576f44e1314007ca9",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "tools/test_research_xdf_publication_lifecycle.py",
+      "historicalBlob": "d4bbc18912f1775d0a28caf9b614c1d0f406895e",
+      "currentBlob": "d4bbc18912f1775d0a28caf9b614c1d0f406895e",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "tools/test_research_xdf_publication_paths.py",
+      "historicalBlob": "510a6e8718ae4d4d26a267b886a460af11740a6f",
+      "currentBlob": "510a6e8718ae4d4d26a267b886a460af11740a6f",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "tools/test_verify_cal81_snapshot.py",
+      "historicalBlob": "60397fee99430c386fe675c774c7d4fde167938c",
+      "currentBlob": "60397fee99430c386fe675c774c7d4fde167938c",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "tools/verify_cal81_snapshot.py",
+      "historicalBlob": "87021942fa01ae395d3f8e1596e17aa275b85baa",
+      "currentBlob": "87021942fa01ae395d3f8e1596e17aa275b85baa",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "tools/xdf.py",
+      "historicalBlob": "8861d97dba4038d4cf9c5688d69c52ae0135c4e8",
+      "currentBlob": "8861d97dba4038d4cf9c5688d69c52ae0135c4e8",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "tools/xdfcheck.py",
+      "historicalBlob": "fdd41c9933ebf86f06e74b3cc3a3a5729977e018",
+      "currentBlob": "fdd41c9933ebf86f06e74b3cc3a3a5729977e018",
+      "disposition": "SAME_BLOB"
+    }
+  ],
+  "unavailable": [],
+  "unreviewedPaths": [
+    "src/04887050/00_equates.asm",
+    "src/04887050/bank0.asm",
+    "src/04887050/bank1.asm",
+    "src/05293013AC/00_equates.asm",
+    "src/05293013AC/bank0.asm",
+    "src/05293013AC/bank1.asm",
+    "tools/analyse.py",
+    "tools/asm16.py",
+    "tools/autoname.py",
+    "tools/caldiff.py",
+    "tools/caltables.py",
+    "tools/dumpcheck.py",
+    "tools/dumpmatch.py",
+    "tools/edittest.py",
+    "tools/fault_helpers.py",
+    "tools/fault_rows.py",
+    "tools/filter_settling_reference.py",
+    "tools/fixsum.py",
+    "tools/flag_xref.py",
+    "tools/gen_source.py",
+    "tools/isr_races.py",
+    "tools/isr_races_report.py",
+    "tools/lookup2d_compare.py",
+    "tools/lookup2d_reference_dataset.py",
+    "tools/newimage.py",
+    "tools/obd_enablement.py",
+    "tools/port.py",
+    "tools/ram_map_128k.py",
+    "tools/rev_limit_audit.py",
+    "tools/revision.py",
+    "tools/sci_peek.py",
+    "tools/simtest.py",
+    "tools/stock_family_c_eeprom_fault_audit.py",
+    "tools/stock_family_c_eeprom_write_audit.py",
+    "tools/stock_family_c_rekey_audit.py",
+    "tools/stock_family_c_s01_audit.py",
+    "tools/stock_family_c_sri_restart_audit.py",
+    "tools/stock_family_g_lookup_audit.py",
+    "tools/stock_main39_pressure_audit.py",
+    "tools/stock_main40_filter_extension.py",
+    "tools/stock_main42_nominal_map_audit.py",
+    "tools/stock_main46_filter_nominal_audit.py",
+    "tools/stock_main46_g_nominal_map_audit.py",
+    "tools/stock_main61_scale_nominal.py",
+    "tools/stock_main70_delay_short_nominal.py",
+    "tools/stock_main71_delay_nominal.py",
+    "tools/stock_s01_ccd_climate_audit.py",
+    "tools/stock_s01_ccd_continuity_audit.py",
+    "tools/stock_s01_ccd_main_qspi_audit.py",
+    "tools/stock_s01_ccd_nominal_audit.py",
+    "tools/stock_s01_ccd_receive_byte_lifecycle.py",
+    "tools/stock_s01_ccd_receive_irq2_audit.py",
+    "tools/stock_s01_ccd_receive_main_slice.py",
+    "tools/stock_s01_ccd_sensor_audit.py",
+    "tools/stock_s01_keyoff_admission_audit.py",
+    "tools/stock_s01_shutdown_hold_audit.py",
+    "tools/stock_s01_shutdown_output_off_audit.py",
+    "tools/stock_s01_shutdown_rekey_audit.py",
+    "tools/stock_xdf_options.py",
+    "tools/subsystems.py",
+    "tools/survey.py",
+    "tools/syntax16.py",
+    "tools/test_fault_helpers.py",
+    "tools/test_lookup2d_cli.py",
+    "tools/xref.py"
+  ],
+  "newExecutions": 0,
+  "additiveCoverage": 0,
+  "limitations": [
+    "Git blob identity only. No calibration interpretation, model execution, semantic equivalence or additional historical credit. The recorded inventory is not a proven dependency graph."
+  ]
+}
