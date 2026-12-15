@@ -1,0 +1,121 @@
+{
+  "id": "GROUP03-ROM-PROFILE-03-DEPENDENCY-INVENTORY-PASS8",
+  "scope": "Read-only comparison of historical artifact identities, not model qualification",
+  "inspectionHead": "15301d7095480929c16c6d281b760045e50561c3",
+  "stockMain": "a12746d82580438387eb2fbb419f24ff79db10bb",
+  "historicalStockPin": "804af3afbc053940aba680dd3c234df2c558ce55",
+  "previous": {
+    "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-03-dependency-inventory-pass7-2026-12-15.json",
+    "blob": "fa2d0fb96ec932a2fe71c6ec520efa27d27f2bc2"
+  },
+  "historicalManifest": {
+    "path": "docs/evidence/b01-warm-pass-history-2026-12-11/primary-10/result.json",
+    "blob": "1f8c4c67bf52dd43a5121b157780e79fec8242d4"
+  },
+  "counts": {
+    "historicalManifestPaths": 122,
+    "reviewedPaths": 97,
+    "identical": 89,
+    "changed": 8,
+    "notReviewed": 25,
+    "newReviewed": 10,
+    "newIdentical": 10,
+    "newChanged": 0,
+    "unavailable": 0
+  },
+  "rows": [
+    {
+      "path": "tools/stock_main46_g_nominal_map_audit.py",
+      "historicalBlob": "1cc0f17212df71a1372c656ae2991f595cbddc7d",
+      "currentBlob": "1cc0f17212df71a1372c656ae2991f595cbddc7d",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "tools/stock_main61_scale_nominal.py",
+      "historicalBlob": "b54953896fe6183ad81d5f7a8228c287ca65b275",
+      "currentBlob": "b54953896fe6183ad81d5f7a8228c287ca65b275",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "tools/stock_main70_delay_short_nominal.py",
+      "historicalBlob": "a5e521d95b75e2407b7be883dd86625236f91a0c",
+      "currentBlob": "a5e521d95b75e2407b7be883dd86625236f91a0c",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "tools/stock_main71_delay_nominal.py",
+      "historicalBlob": "559b9e3a1cd74b959c58b25a811b49fccd3826d9",
+      "currentBlob": "559b9e3a1cd74b959c58b25a811b49fccd3826d9",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "tools/stock_s01_ccd_climate_audit.py",
+      "historicalBlob": "8499707c644248253be3f6907463471dfb777bf3",
+      "currentBlob": "8499707c644248253be3f6907463471dfb777bf3",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "tools/stock_s01_ccd_continuity_audit.py",
+      "historicalBlob": "8a107e840be72d5d8485331c21787c14fa10814b",
+      "currentBlob": "8a107e840be72d5d8485331c21787c14fa10814b",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "tools/stock_s01_ccd_main_qspi_audit.py",
+      "historicalBlob": "b5b100a415e06a6dba543eea376afee951bafed1",
+      "currentBlob": "b5b100a415e06a6dba543eea376afee951bafed1",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "tools/stock_s01_ccd_nominal_audit.py",
+      "historicalBlob": "cf79fc7e2282551d2e0eb25dc8932dc5df7a8dc8",
+      "currentBlob": "cf79fc7e2282551d2e0eb25dc8932dc5df7a8dc8",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "tools/stock_s01_ccd_receive_byte_lifecycle.py",
+      "historicalBlob": "e6a7f4872439853e63d61bfad6cf268ce90aa9fa",
+      "currentBlob": "e6a7f4872439853e63d61bfad6cf268ce90aa9fa",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "tools/stock_s01_ccd_receive_irq2_audit.py",
+      "historicalBlob": "f8c495a1aa5c1faf103ec588a2a7f69e8bc5624c",
+      "currentBlob": "f8c495a1aa5c1faf103ec588a2a7f69e8bc5624c",
+      "disposition": "SAME_BLOB"
+    }
+  ],
+  "unavailable": [],
+  "unreviewedPaths": [
+    "src/04887050/00_equates.asm",
+    "src/04887050/bank0.asm",
+    "src/04887050/bank1.asm",
+    "src/05293013AC/00_equates.asm",
+    "src/05293013AC/bank0.asm",
+    "src/05293013AC/bank1.asm",
+    "tools/fault_rows.py",
+    "tools/fixsum.py",
+    "tools/flag_xref.py",
+    "tools/gen_source.py",
+    "tools/isr_races.py",
+    "tools/isr_races_report.py",
+    "tools/newimage.py",
+    "tools/obd_enablement.py",
+    "tools/port.py",
+    "tools/ram_map_128k.py",
+    "tools/rev_limit_audit.py",
+    "tools/sci_peek.py",
+    "tools/stock_s01_ccd_receive_main_slice.py",
+    "tools/stock_s01_ccd_sensor_audit.py",
+    "tools/stock_s01_keyoff_admission_audit.py",
+    "tools/stock_s01_shutdown_hold_audit.py",
+    "tools/stock_s01_shutdown_output_off_audit.py",
+    "tools/stock_s01_shutdown_rekey_audit.py",
+    "tools/stock_xdf_options.py"
+  ],
+  "newExecutions": 0,
+  "additiveCoverage": 0,
+  "limitations": [
+    "Git blob identity only. No model execution, semantic equivalence or additional historical credit. The recorded inventory is not a proven dependency graph. No qualification transfer between groups."
+  ]
+}
