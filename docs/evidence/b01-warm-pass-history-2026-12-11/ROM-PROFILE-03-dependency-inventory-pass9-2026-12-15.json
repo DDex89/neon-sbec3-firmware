@@ -1,0 +1,111 @@
+{
+  "id": "GROUP03-ROM-PROFILE-03-DEPENDENCY-INVENTORY-PASS9",
+  "scope": "Read-only comparison of historical artifact identities, not model qualification",
+  "inspectionHead": "b4ede9bcc6b90a7ee46fa3111e989fd4e993f674",
+  "stockMain": "a12746d82580438387eb2fbb419f24ff79db10bb",
+  "historicalStockPin": "804af3afbc053940aba680dd3c234df2c558ce55",
+  "previous": {
+    "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-03-dependency-inventory-pass8-2026-12-15.json",
+    "blob": "e0ce40e938e285e8dd058c0b933d55e4e31a6baf"
+  },
+  "historicalManifest": {
+    "path": "docs/evidence/b01-warm-pass-history-2026-12-11/primary-10/result.json",
+    "blob": "1f8c4c67bf52dd43a5121b157780e79fec8242d4"
+  },
+  "counts": {
+    "historicalManifestPaths": 122,
+    "reviewedPaths": 107,
+    "identical": 99,
+    "changed": 8,
+    "notReviewed": 15,
+    "newReviewed": 10,
+    "newIdentical": 10,
+    "newChanged": 0,
+    "unavailable": 0
+  },
+  "rows": [
+    {
+      "path": "tools/fault_rows.py",
+      "historicalBlob": "7a85f6568e9c7dc9a215ef676eec2c0d5368493d",
+      "currentBlob": "7a85f6568e9c7dc9a215ef676eec2c0d5368493d",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "tools/fixsum.py",
+      "historicalBlob": "3d5ab34fe698db986f5478bb165081209a975c82",
+      "currentBlob": "3d5ab34fe698db986f5478bb165081209a975c82",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "tools/flag_xref.py",
+      "historicalBlob": "31690e11385cd966a37e8ff37bfb591b04cb9498",
+      "currentBlob": "31690e11385cd966a37e8ff37bfb591b04cb9498",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "tools/gen_source.py",
+      "historicalBlob": "99fc644acf90f072d7495779510bc32b597f6a85",
+      "currentBlob": "99fc644acf90f072d7495779510bc32b597f6a85",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "tools/isr_races.py",
+      "historicalBlob": "0d4b60048d702367f22f8a74827dcec58366fb36",
+      "currentBlob": "0d4b60048d702367f22f8a74827dcec58366fb36",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "tools/isr_races_report.py",
+      "historicalBlob": "be0286545c789417bf4542616a1a696df1fa1a7c",
+      "currentBlob": "be0286545c789417bf4542616a1a696df1fa1a7c",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "tools/newimage.py",
+      "historicalBlob": "d805764b0ae7939037347b4c89989f762ec9e62a",
+      "currentBlob": "d805764b0ae7939037347b4c89989f762ec9e62a",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "tools/obd_enablement.py",
+      "historicalBlob": "cd96c612369cd4d32f0a8f27c5f5122361ef8628",
+      "currentBlob": "cd96c612369cd4d32f0a8f27c5f5122361ef8628",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "tools/port.py",
+      "historicalBlob": "4e347207b0da57ab4673482cadd34b83b2e386af",
+      "currentBlob": "4e347207b0da57ab4673482cadd34b83b2e386af",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "tools/ram_map_128k.py",
+      "historicalBlob": "c50ce3092c893f7fc32a9a43bc343e8feac4748c",
+      "currentBlob": "c50ce3092c893f7fc32a9a43bc343e8feac4748c",
+      "disposition": "SAME_BLOB"
+    }
+  ],
+  "unavailable": [],
+  "unreviewedPaths": [
+    "src/04887050/00_equates.asm",
+    "src/04887050/bank0.asm",
+    "src/04887050/bank1.asm",
+    "src/05293013AC/00_equates.asm",
+    "src/05293013AC/bank0.asm",
+    "src/05293013AC/bank1.asm",
+    "tools/rev_limit_audit.py",
+    "tools/sci_peek.py",
+    "tools/stock_s01_ccd_receive_main_slice.py",
+    "tools/stock_s01_ccd_sensor_audit.py",
+    "tools/stock_s01_keyoff_admission_audit.py",
+    "tools/stock_s01_shutdown_hold_audit.py",
+    "tools/stock_s01_shutdown_output_off_audit.py",
+    "tools/stock_s01_shutdown_rekey_audit.py",
+    "tools/stock_xdf_options.py"
+  ],
+  "newExecutions": 0,
+  "additiveCoverage": 0,
+  "limitations": [
+    "Git blob identity only. No model execution, semantic equivalence or additional historical credit. The recorded inventory is not a proven dependency graph."
+  ]
+}
