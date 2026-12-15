@@ -1,0 +1,583 @@
+{
+  "id": "GROUP03-ROM-PROFILE-03-DOCUMENTARY-CROSSCHECK-V1",
+  "scope": "Documentary completeness review of existing identity helper, catalogue, individual profile records and ordered evidence index; no runtime selection or execution",
+  "inspectionHead": "fe93f35bd51cb794ae86cfcad9e0bfb9dc95ebe7",
+  "sources": [
+    {
+      "path": "roms/README.md",
+      "blob": "15e1b33b1b4506e1db919eae96b637aac0ca9807"
+    },
+    {
+      "path": "tools/qualification/group03_rom_identity.py",
+      "blob": "52204a618fe99a58eac28bbbc247331afe6c9b63"
+    },
+    {
+      "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-01-individual-profile-index-2026-12-15.json",
+      "blob": "3aba5ed715a2130cdb5d1651dc0ecebf63e1b648"
+    },
+    {
+      "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-02-ordered-evidence-manifest-v1-2026-12-15.json",
+      "blob": "75913cba14d8f14a93a02ebc76b9d33fd9b0e18a"
+    }
+  ],
+  "profiles": [
+    {
+      "partNumber": "04887050",
+      "profile": {
+        "path": "docs/evidence/b01-warm-pass-history-2026-12-11/individual-profiles/04887050.v1.json",
+        "blob": "8955fb1e203d8b0706f65b59b62e0bf21af0cd44"
+      },
+      "documentedIdentity": {
+        "bytes": 131072,
+        "sha256": "4d564f3b3a49b4e3eba838562c7001fe5fa10b82756cf4e57aae0019ed3138ef"
+      },
+      "lane": "B01",
+      "architecture": "CPU16",
+      "documentaryManifest": {
+        "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-02-ordered-evidence-manifest-v1-2026-12-15.json",
+        "blob": "75913cba14d8f14a93a02ebc76b9d33fd9b0e18a",
+        "checkpoints": 13
+      },
+      "gaps": [
+        {
+          "field": "completeIndividualRuntimeConfiguration",
+          "value": null,
+          "disposition": "UNRESOLVED"
+        },
+        {
+          "field": "individualRuntimeProfileDigest",
+          "value": null,
+          "disposition": "UNRESOLVED"
+        },
+        {
+          "field": "validatedCurrentModelRevision",
+          "value": null,
+          "disposition": "UNRESOLVED"
+        },
+        {
+          "field": "validatedPeripheralConfiguration",
+          "value": null,
+          "disposition": "UNRESOLVED"
+        },
+        {
+          "field": "completeCalibrationSemantics",
+          "value": null,
+          "disposition": "UNRESOLVED"
+        },
+        {
+          "field": "orderedRegressionManifest",
+          "value": null,
+          "disposition": "DOCUMENTARY_INDEX_EXISTS_NOT_EXECUTABLE"
+        },
+        {
+          "field": "approvedRetainedStateCompatibility",
+          "value": null,
+          "disposition": "UNRESOLVED"
+        },
+        {
+          "field": "ordinaryLifecycleQualification",
+          "value": "PARTIAL",
+          "disposition": "PARTIAL"
+        },
+        {
+          "field": "physicalQualification",
+          "value": "OPEN",
+          "disposition": "OPEN"
+        }
+      ],
+      "documentaryLinkStatus": "PASS",
+      "runtimeQualification": "OPEN"
+    },
+    {
+      "partNumber": "04887051",
+      "profile": {
+        "path": "docs/evidence/b01-warm-pass-history-2026-12-11/individual-profiles/04887051.v1.json",
+        "blob": "9379a61a894e5a25a7e5d7c095e7781ea374b25d"
+      },
+      "documentedIdentity": {
+        "bytes": 131072,
+        "sha256": "5bcb410b08030ba24973e72e352bfb7e1b456b28546cecba8d1de40c32aba8ec"
+      },
+      "lane": "B01",
+      "architecture": "CPU16",
+      "documentaryManifest": {
+        "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-02-ordered-evidence-manifest-v1-2026-12-15.json",
+        "blob": "75913cba14d8f14a93a02ebc76b9d33fd9b0e18a",
+        "checkpoints": 13
+      },
+      "gaps": [
+        {
+          "field": "completeIndividualRuntimeConfiguration",
+          "value": null,
+          "disposition": "UNRESOLVED"
+        },
+        {
+          "field": "individualRuntimeProfileDigest",
+          "value": null,
+          "disposition": "UNRESOLVED"
+        },
+        {
+          "field": "validatedCurrentModelRevision",
+          "value": null,
+          "disposition": "UNRESOLVED"
+        },
+        {
+          "field": "validatedPeripheralConfiguration",
+          "value": null,
+          "disposition": "UNRESOLVED"
+        },
+        {
+          "field": "completeCalibrationSemantics",
+          "value": null,
+          "disposition": "UNRESOLVED"
+        },
+        {
+          "field": "orderedRegressionManifest",
+          "value": null,
+          "disposition": "DOCUMENTARY_INDEX_EXISTS_NOT_EXECUTABLE"
+        },
+        {
+          "field": "approvedRetainedStateCompatibility",
+          "value": null,
+          "disposition": "UNRESOLVED"
+        },
+        {
+          "field": "ordinaryLifecycleQualification",
+          "value": "PARTIAL",
+          "disposition": "PARTIAL"
+        },
+        {
+          "field": "physicalQualification",
+          "value": "OPEN",
+          "disposition": "OPEN"
+        }
+      ],
+      "documentaryLinkStatus": "PASS",
+      "runtimeQualification": "OPEN"
+    },
+    {
+      "partNumber": "05293013AC",
+      "profile": {
+        "path": "docs/evidence/b01-warm-pass-history-2026-12-11/individual-profiles/05293013AC.v1.json",
+        "blob": "e1716a708008a34878a7382582b65a8d3fb4432c"
+      },
+      "documentedIdentity": {
+        "bytes": 131072,
+        "sha256": "e2cd98527a32d0618d0c3f0bc0b637440d3a10e3447f93a51ae2fff49e539f23"
+      },
+      "lane": "B01",
+      "architecture": "CPU16",
+      "documentaryManifest": {
+        "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-02-ordered-evidence-manifest-v1-2026-12-15.json",
+        "blob": "75913cba14d8f14a93a02ebc76b9d33fd9b0e18a",
+        "checkpoints": 13
+      },
+      "gaps": [
+        {
+          "field": "completeIndividualRuntimeConfiguration",
+          "value": null,
+          "disposition": "UNRESOLVED"
+        },
+        {
+          "field": "individualRuntimeProfileDigest",
+          "value": null,
+          "disposition": "UNRESOLVED"
+        },
+        {
+          "field": "validatedCurrentModelRevision",
+          "value": null,
+          "disposition": "UNRESOLVED"
+        },
+        {
+          "field": "validatedPeripheralConfiguration",
+          "value": null,
+          "disposition": "UNRESOLVED"
+        },
+        {
+          "field": "completeCalibrationSemantics",
+          "value": null,
+          "disposition": "UNRESOLVED"
+        },
+        {
+          "field": "orderedRegressionManifest",
+          "value": null,
+          "disposition": "DOCUMENTARY_INDEX_EXISTS_NOT_EXECUTABLE"
+        },
+        {
+          "field": "approvedRetainedStateCompatibility",
+          "value": null,
+          "disposition": "UNRESOLVED"
+        },
+        {
+          "field": "ordinaryLifecycleQualification",
+          "value": "PARTIAL",
+          "disposition": "PARTIAL"
+        },
+        {
+          "field": "physicalQualification",
+          "value": "OPEN",
+          "disposition": "OPEN"
+        }
+      ],
+      "documentaryLinkStatus": "PASS",
+      "runtimeQualification": "OPEN"
+    },
+    {
+      "partNumber": "05293014AC",
+      "profile": {
+        "path": "docs/evidence/b01-warm-pass-history-2026-12-11/individual-profiles/05293014AC.v1.json",
+        "blob": "b00f89f27f664b84b60eb5bc5dafe04f03ea21be"
+      },
+      "documentedIdentity": {
+        "bytes": 131072,
+        "sha256": "504d2b0cd16be82dc8590188b55885e74e5107e45736d8d2d40fead4c373b487"
+      },
+      "lane": "B01",
+      "architecture": "CPU16",
+      "documentaryManifest": {
+        "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-02-ordered-evidence-manifest-v1-2026-12-15.json",
+        "blob": "75913cba14d8f14a93a02ebc76b9d33fd9b0e18a",
+        "checkpoints": 13
+      },
+      "gaps": [
+        {
+          "field": "completeIndividualRuntimeConfiguration",
+          "value": null,
+          "disposition": "UNRESOLVED"
+        },
+        {
+          "field": "individualRuntimeProfileDigest",
+          "value": null,
+          "disposition": "UNRESOLVED"
+        },
+        {
+          "field": "validatedCurrentModelRevision",
+          "value": null,
+          "disposition": "UNRESOLVED"
+        },
+        {
+          "field": "validatedPeripheralConfiguration",
+          "value": null,
+          "disposition": "UNRESOLVED"
+        },
+        {
+          "field": "completeCalibrationSemantics",
+          "value": null,
+          "disposition": "UNRESOLVED"
+        },
+        {
+          "field": "orderedRegressionManifest",
+          "value": null,
+          "disposition": "DOCUMENTARY_INDEX_EXISTS_NOT_EXECUTABLE"
+        },
+        {
+          "field": "approvedRetainedStateCompatibility",
+          "value": null,
+          "disposition": "UNRESOLVED"
+        },
+        {
+          "field": "ordinaryLifecycleQualification",
+          "value": "PARTIAL",
+          "disposition": "PARTIAL"
+        },
+        {
+          "field": "physicalQualification",
+          "value": "OPEN",
+          "disposition": "OPEN"
+        }
+      ],
+      "documentaryLinkStatus": "PASS",
+      "runtimeQualification": "OPEN"
+    },
+    {
+      "partNumber": "05269854",
+      "profile": {
+        "path": "docs/evidence/b01-warm-pass-history-2026-12-11/individual-profiles/05269854.v1.json",
+        "blob": "cab0e19bc30bfe9ab477c8f7c7b8f018e8c73f76"
+      },
+      "documentedIdentity": {
+        "bytes": 131072,
+        "sha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38"
+      },
+      "lane": "B02",
+      "architecture": "CPU16",
+      "documentaryManifest": {
+        "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-02-ordered-evidence-manifest-v1-2026-12-15.json",
+        "blob": "75913cba14d8f14a93a02ebc76b9d33fd9b0e18a",
+        "checkpoints": 8
+      },
+      "gaps": [
+        {
+          "field": "completeIndividualRuntimeConfiguration",
+          "value": null,
+          "disposition": "UNRESOLVED"
+        },
+        {
+          "field": "individualRuntimeProfileDigest",
+          "value": null,
+          "disposition": "UNRESOLVED"
+        },
+        {
+          "field": "validatedCurrentModelRevision",
+          "value": null,
+          "disposition": "UNRESOLVED"
+        },
+        {
+          "field": "validatedPeripheralConfiguration",
+          "value": null,
+          "disposition": "UNRESOLVED"
+        },
+        {
+          "field": "completeCalibrationSemantics",
+          "value": null,
+          "disposition": "UNRESOLVED"
+        },
+        {
+          "field": "orderedRegressionManifest",
+          "value": null,
+          "disposition": "DOCUMENTARY_INDEX_EXISTS_NOT_EXECUTABLE"
+        },
+        {
+          "field": "approvedRetainedStateCompatibility",
+          "value": null,
+          "disposition": "UNRESOLVED"
+        },
+        {
+          "field": "ordinaryLifecycleQualification",
+          "value": "PARTIAL",
+          "disposition": "PARTIAL"
+        },
+        {
+          "field": "physicalQualification",
+          "value": "OPEN",
+          "disposition": "OPEN"
+        }
+      ],
+      "documentaryLinkStatus": "PASS",
+      "runtimeQualification": "OPEN"
+    }
+  ],
+  "checks": [
+    {
+      "name": "index five distinct known IDs",
+      "pass": true
+    },
+    {
+      "name": "manifest five exact IDs",
+      "pass": true
+    },
+    {
+      "name": "catalogue contains all helper IDs",
+      "pass": true
+    },
+    {
+      "name": "catalogue exact pinned blob",
+      "pass": true
+    },
+    {
+      "name": "identity helper exact reviewed blob",
+      "pass": true
+    },
+    {
+      "name": "04887050 profile reference exact",
+      "pass": true
+    },
+    {
+      "name": "04887050 documentary schema revision",
+      "pass": true
+    },
+    {
+      "name": "04887050 catalogue identity exact",
+      "pass": true
+    },
+    {
+      "name": "04887050 lane and architecture",
+      "pass": true
+    },
+    {
+      "name": "04887050 documentary memory agrees",
+      "pass": true
+    },
+    {
+      "name": "04887050 manifest reference exact",
+      "pass": true
+    },
+    {
+      "name": "04887050 mandatory gap fields explicit",
+      "pass": true
+    },
+    {
+      "name": "04887050 static evidence provenance present",
+      "pass": true
+    },
+    {
+      "name": "04887050 runtime and restore not qualified",
+      "pass": true
+    },
+    {
+      "name": "04887051 profile reference exact",
+      "pass": true
+    },
+    {
+      "name": "04887051 documentary schema revision",
+      "pass": true
+    },
+    {
+      "name": "04887051 catalogue identity exact",
+      "pass": true
+    },
+    {
+      "name": "04887051 lane and architecture",
+      "pass": true
+    },
+    {
+      "name": "04887051 documentary memory agrees",
+      "pass": true
+    },
+    {
+      "name": "04887051 manifest reference exact",
+      "pass": true
+    },
+    {
+      "name": "04887051 mandatory gap fields explicit",
+      "pass": true
+    },
+    {
+      "name": "04887051 static evidence provenance present",
+      "pass": true
+    },
+    {
+      "name": "04887051 runtime and restore not qualified",
+      "pass": true
+    },
+    {
+      "name": "05293013AC profile reference exact",
+      "pass": true
+    },
+    {
+      "name": "05293013AC documentary schema revision",
+      "pass": true
+    },
+    {
+      "name": "05293013AC catalogue identity exact",
+      "pass": true
+    },
+    {
+      "name": "05293013AC lane and architecture",
+      "pass": true
+    },
+    {
+      "name": "05293013AC documentary memory agrees",
+      "pass": true
+    },
+    {
+      "name": "05293013AC manifest reference exact",
+      "pass": true
+    },
+    {
+      "name": "05293013AC mandatory gap fields explicit",
+      "pass": true
+    },
+    {
+      "name": "05293013AC static evidence provenance present",
+      "pass": true
+    },
+    {
+      "name": "05293013AC runtime and restore not qualified",
+      "pass": true
+    },
+    {
+      "name": "05293014AC profile reference exact",
+      "pass": true
+    },
+    {
+      "name": "05293014AC documentary schema revision",
+      "pass": true
+    },
+    {
+      "name": "05293014AC catalogue identity exact",
+      "pass": true
+    },
+    {
+      "name": "05293014AC lane and architecture",
+      "pass": true
+    },
+    {
+      "name": "05293014AC documentary memory agrees",
+      "pass": true
+    },
+    {
+      "name": "05293014AC manifest reference exact",
+      "pass": true
+    },
+    {
+      "name": "05293014AC mandatory gap fields explicit",
+      "pass": true
+    },
+    {
+      "name": "05293014AC static evidence provenance present",
+      "pass": true
+    },
+    {
+      "name": "05293014AC runtime and restore not qualified",
+      "pass": true
+    },
+    {
+      "name": "05269854 profile reference exact",
+      "pass": true
+    },
+    {
+      "name": "05269854 documentary schema revision",
+      "pass": true
+    },
+    {
+      "name": "05269854 catalogue identity exact",
+      "pass": true
+    },
+    {
+      "name": "05269854 lane and architecture",
+      "pass": true
+    },
+    {
+      "name": "05269854 documentary memory agrees",
+      "pass": true
+    },
+    {
+      "name": "05269854 manifest reference exact",
+      "pass": true
+    },
+    {
+      "name": "05269854 mandatory gap fields explicit",
+      "pass": true
+    },
+    {
+      "name": "05269854 static evidence provenance present",
+      "pass": true
+    },
+    {
+      "name": "05269854 runtime and restore not qualified",
+      "pass": true
+    },
+    {
+      "name": "distinct ROM digests",
+      "pass": true
+    },
+    {
+      "name": "exact 60 checkpoint links",
+      "pass": true
+    }
+  ],
+  "passed": 52,
+  "total": 52,
+  "documentaryProfilesLinked": 5,
+  "runtimeProfilesQualified": 0,
+  "newExecutions": 0,
+  "additiveCoverage": 0,
+  "disposition": "DOCUMENTARY_LINKAGE_PASS_RUNTIME_OPEN",
+  "limitations": [
+    "Helper source inspected only; no invocation on ROMs or synthetic fixtures this cycle.",
+    "Documentary profile blob is not a qualified runtime configuration digest. The manifest exists as an evidence index; orderedRegressionManifest remains unresolved for executable qualification.",
+    "Static memory/options evidence reused, not independently measured here. No verified runtime peripheral/model configuration or full per-case oracles.",
+    "No changes to main, shared registry, core, firmware, calibration, or other group work."
+  ]
+}
