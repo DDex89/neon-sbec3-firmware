@@ -1,0 +1,1104 @@
+{
+  "id": "GROUP03-B02-PRIMARY-ARTIFACT-LINKS-V1",
+  "scope": "read-only historical artifact integrity and topic-level checkpoint mapping",
+  "inspectionHead": "27098855f32afeb8e06f1e93f61ffd066becb877",
+  "profile": {
+    "partNumber": "05269854",
+    "path": "docs/evidence/b01-warm-pass-history-2026-12-11/individual-profiles/05269854.v1.json",
+    "blob": "cab0e19bc30bfe9ab477c8f7c7b8f018e8c73f76"
+  },
+  "sourceReferences": [
+    {
+      "path": "docs/evidence/b02-lifecycle-history-2026-12-09/B02-full-archive-audit.json",
+      "blob": "407a3d10501a4780f00b1859d0cf043316ed0654"
+    },
+    {
+      "path": "docs/evidence/b02-lifecycle-history-2026-12-09/B02-archive-index.json",
+      "blob": "d07606c4a7acdff254913bdadcf8861e057f2000"
+    },
+    {
+      "path": "docs/evidence/b02-lifecycle-history-2026-12-09/B02-archive-intake.md",
+      "blob": "189f20dbb6ef96192d695ea57e8e2827b15aa008"
+    },
+    {
+      "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-02-ordered-evidence-manifest-v1-2026-12-15.json",
+      "blob": "75913cba14d8f14a93a02ebc76b9d33fd9b0e18a"
+    }
+  ],
+  "original": {
+    "path": "docs/evidence/b02-lifecycle-history-2026-12-09/originals/B02.rar",
+    "blob": "12716ebeaffa26ebce4c0a2c65513ce85702e20f",
+    "sha256": "a50aade13831972d371627ef8b5246f00c819a82055f2970612739ce82a8ab98",
+    "bytes": 114197
+  },
+  "headers": [
+    {
+      "type": 1,
+      "crcOK": true
+    },
+    {
+      "type": 2,
+      "crcOK": true
+    },
+    {
+      "type": 2,
+      "crcOK": true
+    },
+    {
+      "type": 2,
+      "crcOK": true
+    },
+    {
+      "type": 2,
+      "crcOK": true
+    },
+    {
+      "type": 2,
+      "crcOK": true
+    },
+    {
+      "type": 2,
+      "crcOK": true
+    },
+    {
+      "type": 2,
+      "crcOK": true
+    },
+    {
+      "type": 2,
+      "crcOK": true
+    },
+    {
+      "type": 2,
+      "crcOK": true
+    },
+    {
+      "type": 2,
+      "crcOK": true
+    },
+    {
+      "type": 2,
+      "crcOK": true
+    },
+    {
+      "type": 2,
+      "crcOK": true
+    },
+    {
+      "type": 2,
+      "crcOK": true
+    },
+    {
+      "type": 2,
+      "crcOK": true
+    },
+    {
+      "type": 3,
+      "crcOK": true
+    },
+    {
+      "type": 5,
+      "crcOK": true
+    }
+  ],
+  "records": [
+    {
+      "id": "B02-TRIM-WARM-PREPARATION",
+      "archiveMember": "B02_TRIM_WARM_RUN_PACKAGE.zip",
+      "sha256": "c274ee9531720bc143a3b14c6fe72beb5ea1714fcbcfb1b5eb892e64fa9a9087",
+      "bytes": 7113,
+      "rarHeaderCRC": true,
+      "storedPayloadCRC": "1cbc7f26",
+      "memberDirectory": [
+        {
+          "name": "run_b02_trim_warm.py",
+          "bytes": 11326
+        },
+        {
+          "name": "stock_05269854_trim_warm_audit.py",
+          "bytes": 5176
+        },
+        {
+          "name": "B02_TRIM_WARM_LAUNCH_README.txt",
+          "bytes": 1456
+        }
+      ],
+      "priorMemberAudit": [
+        {
+          "name": "run_b02_trim_warm.py",
+          "bytes": 11326,
+          "sha256": "11253cb26c90de5be3272ee9308cf24bcec3dcea2b9b514309d8b426a3d469a9",
+          "syntax": "PASS"
+        },
+        {
+          "name": "stock_05269854_trim_warm_audit.py",
+          "bytes": 5176,
+          "sha256": "02fcae4f4743bef776abf2fccc7665a237a861f2cf73a6fc15a6f00649fc98cb",
+          "syntax": "PASS"
+        },
+        {
+          "name": "B02_TRIM_WARM_LAUNCH_README.txt",
+          "bytes": 1456,
+          "sha256": "0d086de819eafe571422112d660ef1bd8126f4082f7629fe5b270af7e1acaad7"
+        }
+      ],
+      "status": "PREPARATION",
+      "reportedPass": 0,
+      "seriesCredit": 0,
+      "recordCheck": null,
+      "relatedCheckpoints": [
+        "B02-06"
+      ],
+      "mappingScope": "topic-level index only; not per-case qualification",
+      "modelPin": null
+    },
+    {
+      "id": "B02-WRITER-COMPETE-BATCH-06",
+      "archiveMember": "B02_WRITER_COMPETE_NATIVE_20261209_214416_858481.zip",
+      "sha256": "75b84021f0d4dce5da2882b777091c761e3c540942853d37b55306cc3095dbb2",
+      "bytes": 21376,
+      "rarHeaderCRC": true,
+      "storedPayloadCRC": "86597528",
+      "memberDirectory": [
+        {
+          "name": "full.log",
+          "bytes": 317401
+        },
+        {
+          "name": "result.json",
+          "bytes": 45188
+        },
+        {
+          "name": "run_b02_writer_compete_batch.py",
+          "bytes": 10904
+        }
+      ],
+      "priorMemberAudit": [
+        {
+          "name": "full.log",
+          "bytes": 317401,
+          "sha256": "20f6b29eb523b1ccbcb9a95233a7315631026a9509ded13b43cf55946e1efa4e"
+        },
+        {
+          "name": "result.json",
+          "bytes": 45188,
+          "sha256": "778a38ef8373cd36e02b83e1a162a111afe83eb74fd7121910b969fa42bf3df7"
+        },
+        {
+          "name": "run_b02_writer_compete_batch.py",
+          "bytes": 10904,
+          "sha256": "cbbce81f4c79c29b2e7326bd7fcf74cfae0782c3c28bf18223f5d2fd2cf2b545",
+          "syntax": "PASS"
+        }
+      ],
+      "status": "PASS",
+      "reportedPass": 48,
+      "seriesCredit": 48,
+      "recordCheck": "exact structured JSON/log equality",
+      "relatedCheckpoints": [
+        "B02-04"
+      ],
+      "mappingScope": "topic-level index only; not per-case qualification",
+      "modelPin": "804af3afbc053940aba680dd3c234df2c558ce55"
+    },
+    {
+      "id": "B02-WRITER-KEYOFF-BATCH-07A",
+      "archiveMember": "B02_WRITER_KEYOFF_07A_NATIVE_20261209_221423_120624.zip",
+      "sha256": "3e821d06698142a81e5bc2409cad013c3691fb8a15da87591c83edf388d20e0a",
+      "bytes": 16755,
+      "rarHeaderCRC": true,
+      "storedPayloadCRC": "ab22ea6b",
+      "memberDirectory": [
+        {
+          "name": "full.log",
+          "bytes": 188242
+        },
+        {
+          "name": "result.json",
+          "bytes": 210575
+        },
+        {
+          "name": "run_b02_writer_keyoff_batch_07a.py",
+          "bytes": 11301
+        }
+      ],
+      "priorMemberAudit": [
+        {
+          "name": "full.log",
+          "bytes": 188242,
+          "sha256": "c54a2f2b391efbda9cabff8961a2d47bdecaf87baf84f17b1102a515f070e951"
+        },
+        {
+          "name": "result.json",
+          "bytes": 210575,
+          "sha256": "a3b2f599b6f78e9a877c9111a9964a65917b2eaf9d1d8ddda7493950fe42af24"
+        },
+        {
+          "name": "run_b02_writer_keyoff_batch_07a.py",
+          "bytes": 11301,
+          "sha256": "9e0fa9eeb5751a40f3f17fe5bea0d2e091205219fd0fef1cae6d8d10cda304ca",
+          "syntax": "PASS"
+        }
+      ],
+      "status": "PASS",
+      "reportedPass": 48,
+      "seriesCredit": 48,
+      "recordCheck": "exact structured JSON/log equality",
+      "relatedCheckpoints": [
+        "B02-02",
+        "B02-04"
+      ],
+      "mappingScope": "topic-level index only; not per-case qualification",
+      "modelPin": "804af3afbc053940aba680dd3c234df2c558ce55"
+    },
+    {
+      "id": "B02-ARBITRATION-BATCH-04",
+      "archiveMember": "B02_ARBITRATION_BATCH_NATIVE_20261209_211541_534494.zip",
+      "sha256": "52d125c0a50969ccc406888edfa44b0b3a0a711830cb8bb977f7dcf335c3a060",
+      "bytes": 6219,
+      "rarHeaderCRC": true,
+      "storedPayloadCRC": "f01842bf",
+      "memberDirectory": [
+        {
+          "name": "full.log",
+          "bytes": 11335
+        },
+        {
+          "name": "result.json",
+          "bytes": 4647
+        },
+        {
+          "name": "run_b02_arbitration_batch.py",
+          "bytes": 9511
+        }
+      ],
+      "priorMemberAudit": [
+        {
+          "name": "full.log",
+          "bytes": 11335,
+          "sha256": "beed8c4ec7d86310c19f65abbd7ea2ff59620469741c343e9a1f610f8ad685f3"
+        },
+        {
+          "name": "result.json",
+          "bytes": 4647,
+          "sha256": "15a1068fb7747f8965b6a1669ba4673eb06a3fc1c3718faa3990241be243ccaa"
+        },
+        {
+          "name": "run_b02_arbitration_batch.py",
+          "bytes": 9511,
+          "sha256": "af6fdafebfe79ae2956c845aa8253f013010c68aec46bfb273ac60a851e63720",
+          "syntax": "PASS"
+        }
+      ],
+      "status": "RUN_FAILED",
+      "reportedPass": 38,
+      "seriesCredit": 38,
+      "recordCheck": "exact case/group/status log lines",
+      "relatedCheckpoints": [
+        "B02-04"
+      ],
+      "mappingScope": "topic-level index only; not per-case qualification",
+      "modelPin": "804af3afbc053940aba680dd3c234df2c558ce55"
+    },
+    {
+      "id": "B02-ARBITRATION-TRACE-04A",
+      "archiveMember": "B02_ARBITRATION_TRACE_NATIVE_20261209_212135_826171.zip",
+      "sha256": "97f3ecf771383e521105abf4980510271eeebd12cc248f09b3c05c4bae10fbc5",
+      "bytes": 7434,
+      "rarHeaderCRC": true,
+      "storedPayloadCRC": "0fb5b551",
+      "memberDirectory": [
+        {
+          "name": "full.log",
+          "bytes": 43720
+        },
+        {
+          "name": "result.json",
+          "bytes": 814
+        },
+        {
+          "name": "run_b02_arbitration_trace.py",
+          "bytes": 9278
+        }
+      ],
+      "priorMemberAudit": [
+        {
+          "name": "full.log",
+          "bytes": 43720,
+          "sha256": "9988dc579176743c0c6ce97465349fe96017c4d8ceb33de23500f4958ba80eb8"
+        },
+        {
+          "name": "result.json",
+          "bytes": 814,
+          "sha256": "a2105c45044acdffc97240475e5148d85af277b6486a6f291a5cc21ed42d6897"
+        },
+        {
+          "name": "run_b02_arbitration_trace.py",
+          "bytes": 9278,
+          "sha256": "4525b91476b5fd8dd8600c9e847461d57af471e37b10f9a99cd3e9d6e70fd3d9",
+          "syntax": "PASS"
+        }
+      ],
+      "status": "PASS",
+      "reportedPass": 1,
+      "seriesCredit": 0,
+      "recordCheck": "exact case/group/status log lines",
+      "relatedCheckpoints": [
+        "B02-04"
+      ],
+      "mappingScope": "topic-level index only; not per-case qualification",
+      "modelPin": "804af3afbc053940aba680dd3c234df2c558ce55"
+    },
+    {
+      "id": "B02-ASD-LIFECYCLE-09",
+      "archiveMember": "B02_ASD_LIFECYCLE_NATIVE_20261210_063116_409939.zip",
+      "sha256": "ccda423498bff653443af2da2a7e7bc6d072662af99e5bcbbff583a4ddb5dd64",
+      "bytes": 11290,
+      "rarHeaderCRC": true,
+      "storedPayloadCRC": "4c8ac3b2",
+      "memberDirectory": [
+        {
+          "name": "full.log",
+          "bytes": 187152
+        },
+        {
+          "name": "result.json",
+          "bytes": 64184
+        },
+        {
+          "name": "run_b02_asd_lifecycle.py",
+          "bytes": 10600
+        }
+      ],
+      "priorMemberAudit": [
+        {
+          "name": "full.log",
+          "bytes": 187152,
+          "sha256": "c25a45dd112c155d4da83c993dfb98997fec6fdb14bff892fdd80193f95bd678"
+        },
+        {
+          "name": "result.json",
+          "bytes": 64184,
+          "sha256": "eb555c564f52959241920ee50f5d24fbbd6d59ef5ddad8e1751d35e5d23e2de7"
+        },
+        {
+          "name": "run_b02_asd_lifecycle.py",
+          "bytes": 10600,
+          "sha256": "6ea745a73f5d92e940ff7078dc78cda5bbd35786aa2b8d993adffd8a9c3efbe2",
+          "syntax": "PASS"
+        }
+      ],
+      "status": "PASS",
+      "reportedPass": 15,
+      "seriesCredit": 15,
+      "recordCheck": "exact structured JSON/log equality",
+      "relatedCheckpoints": [
+        "B02-05"
+      ],
+      "mappingScope": "topic-level index only; not per-case qualification",
+      "modelPin": "804af3afbc053940aba680dd3c234df2c558ce55"
+    },
+    {
+      "id": "B02-CAM-CLEAR-WARM-08",
+      "archiveMember": "B02_CAM_CLEAR_WARM_NATIVE_20261209_223750_991620.zip",
+      "sha256": "2b311b2955ea2fda5881786e844c63f5a1c4472b6935b0f501a46757cfc50ae7",
+      "bytes": 9687,
+      "rarHeaderCRC": true,
+      "storedPayloadCRC": "bdd4444f",
+      "memberDirectory": [
+        {
+          "name": "full.log",
+          "bytes": 130759
+        },
+        {
+          "name": "result.json",
+          "bytes": 75782
+        },
+        {
+          "name": "run_b02_cam_clear_warm.py",
+          "bytes": 10191
+        }
+      ],
+      "priorMemberAudit": [
+        {
+          "name": "full.log",
+          "bytes": 130759,
+          "sha256": "844f3c6d65632cb32e5bd77f26819b5423a9dbbc78975e95f2363d3d8aecd07a"
+        },
+        {
+          "name": "result.json",
+          "bytes": 75782,
+          "sha256": "c6ab37a169e699a02433c347e08b8ae79884fc2ee901d65a510546bb788860ea"
+        },
+        {
+          "name": "run_b02_cam_clear_warm.py",
+          "bytes": 10191,
+          "sha256": "237e291b3cbea7f05d23fcc940f512195a36e490b188811c02baf86de0477c52",
+          "syntax": "PASS"
+        }
+      ],
+      "status": "PASS",
+      "reportedPass": 25,
+      "seriesCredit": 25,
+      "recordCheck": "exact structured JSON/log equality",
+      "relatedCheckpoints": [
+        "B02-06"
+      ],
+      "mappingScope": "topic-level index only; not per-case qualification",
+      "modelPin": "804af3afbc053940aba680dd3c234df2c558ce55"
+    },
+    {
+      "id": "B02-LIFECYCLE-BATCH-03",
+      "archiveMember": "B02_LIFECYCLE_BATCH_NATIVE_20261209_205811_241647.zip",
+      "sha256": "90b0164d5d59f7d06aba6babdaf9e1a130078d2452c5f931e545b53e46ffdbac",
+      "bytes": 6642,
+      "rarHeaderCRC": true,
+      "storedPayloadCRC": "d8c099d4",
+      "memberDirectory": [
+        {
+          "name": "full.log",
+          "bytes": 25520
+        },
+        {
+          "name": "result.json",
+          "bytes": 4040
+        },
+        {
+          "name": "run_b02_lifecycle_batch.py",
+          "bytes": 11058
+        }
+      ],
+      "priorMemberAudit": [
+        {
+          "name": "full.log",
+          "bytes": 25520,
+          "sha256": "9bd68a54679b8acbcc8480909b85f5ae4f6d3429911a925c01210a72dc667a94"
+        },
+        {
+          "name": "result.json",
+          "bytes": 4040,
+          "sha256": "7a8001388e14d3dbe125e709d13daa1377f1b649111eec4ff2f9acbdf2033303"
+        },
+        {
+          "name": "run_b02_lifecycle_batch.py",
+          "bytes": 11058,
+          "sha256": "0dba8905d3692f3e4355fae6e0f9ec6c9178e2fab0b31f41ed510505a185b5b3",
+          "syntax": "PASS"
+        }
+      ],
+      "status": "PASS",
+      "reportedPass": 35,
+      "seriesCredit": 35,
+      "recordCheck": "exact case/group/status log lines",
+      "relatedCheckpoints": [
+        "B02-02",
+        "B02-03"
+      ],
+      "mappingScope": "topic-level index only; not per-case qualification",
+      "modelPin": "804af3afbc053940aba680dd3c234df2c558ce55"
+    },
+    {
+      "id": "B02-OUTPUT-COUNTER-01",
+      "archiveMember": "B02_OUTPUT_COUNTER_NATIVE_20261209_194732_575200.zip",
+      "sha256": "1866dfa8ea069eea2a49f1e676f4de835aaf428b94e1df9882cf8bf9f31450ef",
+      "bytes": 3601,
+      "rarHeaderCRC": true,
+      "storedPayloadCRC": "c4f123c4",
+      "memberDirectory": [
+        {
+          "name": "full.log",
+          "bytes": 848
+        },
+        {
+          "name": "result.json",
+          "bytes": 663
+        },
+        {
+          "name": "run_b02_output_counter.py",
+          "bytes": 5780
+        }
+      ],
+      "priorMemberAudit": [
+        {
+          "name": "full.log",
+          "bytes": 848,
+          "sha256": "c1db11492f0d19e8e2720ecacbf09c3eb0a753a928bfd01262086e9365d2998a"
+        },
+        {
+          "name": "result.json",
+          "bytes": 663,
+          "sha256": "9d9424274c1c0641d1cd79dad2e38c10c217050d4cf6467ee41e35c8a0c1b234"
+        },
+        {
+          "name": "run_b02_output_counter.py",
+          "bytes": 5780,
+          "sha256": "701b040cd87b2e066b6790354f7c71c6de5ed39eef2beaf852bbd59eee02f2de",
+          "syntax": "PASS"
+        }
+      ],
+      "status": "PASS",
+      "reportedPass": 7,
+      "seriesCredit": 7,
+      "recordCheck": "text-only individual PASS count; no case array",
+      "relatedCheckpoints": [],
+      "mappingScope": "topic-level index only; not per-case qualification",
+      "modelPin": "804af3afbc053940aba680dd3c234df2c558ce55"
+    },
+    {
+      "id": "B02-OUTPUT-EEEE-01",
+      "archiveMember": "B02_OUTPUT_EEEE_NATIVE_20261209_201944_243521.zip",
+      "sha256": "c4cbde5d087a59152a228916eec282384ea0af300d026569a64e77ee5545dae2",
+      "bytes": 3984,
+      "rarHeaderCRC": true,
+      "storedPayloadCRC": "34addb43",
+      "memberDirectory": [
+        {
+          "name": "full.log",
+          "bytes": 1258
+        },
+        {
+          "name": "result.json",
+          "bytes": 660
+        },
+        {
+          "name": "run_b02_output_eeee.py",
+          "bytes": 7147
+        }
+      ],
+      "priorMemberAudit": [
+        {
+          "name": "full.log",
+          "bytes": 1258,
+          "sha256": "bc7717fdb5028f7c337881d8dd9f31333b6d5e9a4718b53fa73fa6f5ebfe23c9"
+        },
+        {
+          "name": "result.json",
+          "bytes": 660,
+          "sha256": "d9bf44cf3698b69d8def9342dd175ea1ac8ae30d67c98506c8994f9fe8116a14"
+        },
+        {
+          "name": "run_b02_output_eeee.py",
+          "bytes": 7147,
+          "sha256": "a31393b33f5275db788202a44956e68b1fa5304a5f2880286d605ab708c0ff5a",
+          "syntax": "PASS"
+        }
+      ],
+      "status": "PASS",
+      "reportedPass": 3,
+      "seriesCredit": 3,
+      "recordCheck": "text-only individual PASS count; no case array",
+      "relatedCheckpoints": [],
+      "mappingScope": "topic-level index only; not per-case qualification",
+      "modelPin": "804af3afbc053940aba680dd3c234df2c558ce55"
+    },
+    {
+      "id": "B02-OUTPUT-EEEE-WARM-02",
+      "archiveMember": "B02_OUTPUT_EEEE_WARM_NATIVE_20261209_203926_297283.zip",
+      "sha256": "fb530ea57dc52e51508e30ece3c839bb4f9a3c3d507a0e1223a5542a8055f8cc",
+      "bytes": 4953,
+      "rarHeaderCRC": true,
+      "storedPayloadCRC": "cc69bd34",
+      "memberDirectory": [
+        {
+          "name": "full.log",
+          "bytes": 4712
+        },
+        {
+          "name": "result.json",
+          "bytes": 665
+        },
+        {
+          "name": "run_b02_output_eeee_warm.py",
+          "bytes": 8947
+        }
+      ],
+      "priorMemberAudit": [
+        {
+          "name": "full.log",
+          "bytes": 4712,
+          "sha256": "c789f385bfdd1e3abc869de261fca91f3badae7e7d5afee7cd052ad6c5c7b8e8"
+        },
+        {
+          "name": "result.json",
+          "bytes": 665,
+          "sha256": "18247f50dffd1a668c61ff43e60e5e2709ed5f588d47d717724dd62bb8a22021"
+        },
+        {
+          "name": "run_b02_output_eeee_warm.py",
+          "bytes": 8947,
+          "sha256": "a7a12500ea70ea25ea34a87e5a2ad0efd468a556ba904adc691cfcfe334cca95",
+          "syntax": "PASS"
+        }
+      ],
+      "status": "PASS",
+      "reportedPass": 4,
+      "seriesCredit": 4,
+      "recordCheck": "text-only individual PASS count; no case array",
+      "relatedCheckpoints": [],
+      "mappingScope": "topic-level index only; not per-case qualification",
+      "modelPin": "804af3afbc053940aba680dd3c234df2c558ce55"
+    },
+    {
+      "id": "B02-TRIM-PHASE-BATCH-05",
+      "archiveMember": "B02_TRIM_PHASE_NATIVE_20261209_212907_682375.zip",
+      "sha256": "0e1c6d201737e99fc1ae6e27933851276ce4e599e777c46e71e0f7fcf8e381e2",
+      "bytes": 8255,
+      "rarHeaderCRC": true,
+      "storedPayloadCRC": "4b5ee8e2",
+      "memberDirectory": [
+        {
+          "name": "full.log",
+          "bytes": 90249
+        },
+        {
+          "name": "result.json",
+          "bytes": 26568
+        },
+        {
+          "name": "run_b02_trim_phase_batch.py",
+          "bytes": 8090
+        }
+      ],
+      "priorMemberAudit": [
+        {
+          "name": "full.log",
+          "bytes": 90249,
+          "sha256": "e88d268dc534e7b8ecc3ed0affc28c112f6f83c9b3518cedc1bedf542ad7fa7e"
+        },
+        {
+          "name": "result.json",
+          "bytes": 26568,
+          "sha256": "6a6efdfe7d3a6efc789472090a607ba781cd6df694816e41808e3b907bb9f3c5"
+        },
+        {
+          "name": "run_b02_trim_phase_batch.py",
+          "bytes": 8090,
+          "sha256": "bc35d555a271e81cf882d47f4047b37d63baf8a74372f8f43faeb3427d314feb",
+          "syntax": "PASS"
+        }
+      ],
+      "status": "PASS",
+      "reportedPass": 42,
+      "seriesCredit": 42,
+      "recordCheck": "exact structured JSON/log equality",
+      "relatedCheckpoints": [
+        "B02-06"
+      ],
+      "mappingScope": "topic-level index only; not per-case qualification",
+      "modelPin": "804af3afbc053940aba680dd3c234df2c558ce55"
+    },
+    {
+      "id": "B02-TRIM-WARM-02",
+      "archiveMember": "B02_TRIM_WARM_NATIVE_20261209_193523_950969.zip",
+      "sha256": "2533dae37bf403dd082c2a2d8a92ef7b781a0ff5c3af2eb9705c0479023e8395",
+      "bytes": 1446,
+      "rarHeaderCRC": true,
+      "storedPayloadCRC": "070ce69b",
+      "memberDirectory": [
+        {
+          "name": "full.log",
+          "bytes": 1762
+        },
+        {
+          "name": "result.json",
+          "bytes": 793
+        }
+      ],
+      "priorMemberAudit": [
+        {
+          "name": "full.log",
+          "bytes": 1762,
+          "sha256": "768810f70a95941fdf69071103fc5a33dc237fb4c3f32f50093cfd42348844b9"
+        },
+        {
+          "name": "result.json",
+          "bytes": 793,
+          "sha256": "3bed9149f1cf95b8ebe06a3933d755515850a2e0404962a05570240ddfce70fd"
+        }
+      ],
+      "status": "BLOCKED",
+      "reportedPass": 0,
+      "seriesCredit": 0,
+      "recordCheck": "blocked preflight; zero native cases",
+      "relatedCheckpoints": [
+        "B02-06"
+      ],
+      "mappingScope": "topic-level index only; not per-case qualification",
+      "modelPin": "804af3afbc053940aba680dd3c234df2c558ce55"
+    },
+    {
+      "id": "B02-TRIM-WARM-02",
+      "archiveMember": "B02_TRIM_WARM_NATIVE_20261209_193801_400101.zip",
+      "sha256": "3f9bce90a89baf0fdc60a22d437043d284f87f840561f96336d1e831a7367028",
+      "bytes": 3276,
+      "rarHeaderCRC": true,
+      "storedPayloadCRC": "ca8d5ede",
+      "memberDirectory": [
+        {
+          "name": "full.log",
+          "bytes": 8572
+        },
+        {
+          "name": "native.log",
+          "bytes": 5390
+        },
+        {
+          "name": "result.json",
+          "bytes": 1074
+        }
+      ],
+      "priorMemberAudit": [
+        {
+          "name": "full.log",
+          "bytes": 8572,
+          "sha256": "51fbfb1a4b4405e552ededc4ee4d459fcfd8905b51f2ce974a981ca5959ee88b"
+        },
+        {
+          "name": "native.log",
+          "bytes": 5390,
+          "sha256": "1da03434003509dd30b4121d185a9e4712999d22b8e585bc9a51c6dbb2fd4dfa"
+        },
+        {
+          "name": "result.json",
+          "bytes": 1074,
+          "sha256": "addd5147edfd899ef31e2c70a8771e06b8e93e13cd2b9908c8d6ba5559f5b07a"
+        }
+      ],
+      "status": "PASS",
+      "reportedPass": 4,
+      "seriesCredit": 4,
+      "recordCheck": "text-only individual PASS count; no case array",
+      "relatedCheckpoints": [
+        "B02-06"
+      ],
+      "mappingScope": "topic-level index only; not per-case qualification",
+      "modelPin": "804af3afbc053940aba680dd3c234df2c558ce55"
+    }
+  ],
+  "checkpointDispositions": [
+    {
+      "id": "B02-01",
+      "label": "Identity/options and reset/restore",
+      "status": "DOCUMENTED_PARTIAL",
+      "evidence": [
+        "audit",
+        "index"
+      ],
+      "remaining": "Full individual profile and model configuration.",
+      "relatedOriginals": [],
+      "qualificationStatusUnchanged": true
+    },
+    {
+      "id": "B02-02",
+      "label": "Shutdown and rekey",
+      "status": "HISTORICAL_EVIDENCE_PARTIAL",
+      "evidence": [
+        "audit",
+        "b02"
+      ],
+      "remaining": "Remaining lifecycle intersections; exact checkpoint-to-case mapping not complete.",
+      "relatedOriginals": [
+        "3e821d06698142a81e5bc2409cad013c3691fb8a15da87591c83edf388d20e0a",
+        "90b0164d5d59f7d06aba6babdaf9e1a130078d2452c5f931e545b53e46ffdbac"
+      ],
+      "qualificationStatusUnchanged": true
+    },
+    {
+      "id": "B02-03",
+      "label": "SRI and retained state",
+      "status": "HISTORICAL_EVIDENCE_PARTIAL",
+      "evidence": [
+        "audit",
+        "b02"
+      ],
+      "remaining": "Residual persistence and per-case oracle mapping.",
+      "relatedOriginals": [
+        "90b0164d5d59f7d06aba6babdaf9e1a130078d2452c5f931e545b53e46ffdbac"
+      ],
+      "qualificationStatusUnchanged": true
+    },
+    {
+      "id": "B02-04",
+      "label": "EEPROM failure and producer ordering",
+      "status": "HISTORICAL_EVIDENCE_PARTIAL",
+      "evidence": [
+        "audit",
+        "b02"
+      ],
+      "remaining": "Unresolved full matrix; retain failed 04 and diagnostic 04A without extra credit.",
+      "relatedOriginals": [
+        "75b84021f0d4dce5da2882b777091c761e3c540942853d37b55306cc3095dbb2",
+        "3e821d06698142a81e5bc2409cad013c3691fb8a15da87591c83edf388d20e0a",
+        "52d125c0a50969ccc406888edfa44b0b3a0a711830cb8bb977f7dcf335c3a060",
+        "97f3ecf771383e521105abf4980510271eeebd12cc248f09b3c05c4bae10fbc5"
+      ],
+      "qualificationStatusUnchanged": true
+    },
+    {
+      "id": "B02-05",
+      "label": "ASD lifecycle",
+      "status": "HISTORICAL_EVIDENCE_PARTIAL",
+      "evidence": [
+        "audit",
+        "b02"
+      ],
+      "remaining": "Reuse B02-ASD-LIFECYCLE-09; full individual mapping remains.",
+      "relatedOriginals": [
+        "ccda423498bff653443af2da2a7e7bc6d072662af99e5bcbbff583a4ddb5dd64"
+      ],
+      "qualificationStatusUnchanged": true
+    },
+    {
+      "id": "B02-06",
+      "label": "Cam learning, retained tally and trim",
+      "status": "HISTORICAL_EVIDENCE_PARTIAL",
+      "evidence": [
+        "audit",
+        "b02"
+      ],
+      "remaining": "Reuse existing cam/trim evidence; distinguish blocked and successful attempts.",
+      "relatedOriginals": [
+        "c274ee9531720bc143a3b14c6fe72beb5ea1714fcbcfb1b5eb892e64fa9a9087",
+        "2b311b2955ea2fda5881786e844c63f5a1c4472b6935b0f501a46757cfc50ae7",
+        "0e1c6d201737e99fc1ae6e27933851276ce4e599e777c46e71e0f7fcf8e381e2",
+        "2533dae37bf403dd082c2a2d8a92ef7b781a0ff5c3af2eb9705c0479023e8395",
+        "3f9bce90a89baf0fdc60a22d437043d284f87f840561f96336d1e831a7367028"
+      ],
+      "qualificationStatusUnchanged": true
+    },
+    {
+      "id": "B02-07",
+      "label": "Watchdog and shutdown/restart",
+      "status": "HISTORICAL_EVIDENCE_PARTIAL",
+      "evidence": [
+        "audit"
+      ],
+      "remaining": "Current model acceptance and exact-case provenance.",
+      "relatedOriginals": [],
+      "qualificationStatusUnchanged": true
+    },
+    {
+      "id": "B02-08",
+      "label": "Physical persistence/timing",
+      "status": "HIL_PENDING",
+      "evidence": [
+        "audit"
+      ],
+      "remaining": "No physical acceptance.",
+      "relatedOriginals": [],
+      "qualificationStatusUnchanged": true
+    }
+  ],
+  "auxiliaryOutputs": [
+    "1866dfa8ea069eea2a49f1e676f4de835aaf428b94e1df9882cf8bf9f31450ef",
+    "c4cbde5d087a59152a228916eec282384ea0af300d026569a64e77ee5545dae2",
+    "fb530ea57dc52e51508e30ece3c839bb4f9a3c3d507a0e1223a5542a8055f8cc"
+  ],
+  "checks": [
+    {
+      "name": "remote outer identity",
+      "pass": true
+    },
+    {
+      "name": "B02_TRIM_WARM_RUN_PACKAGE.zip stored ZIP exact bytes",
+      "pass": true
+    },
+    {
+      "name": "B02_TRIM_WARM_RUN_PACKAGE.zip ZIP central directory matches prior member names and sizes",
+      "pass": true
+    },
+    {
+      "name": "B02_TRIM_WARM_RUN_PACKAGE.zip historical disposition agrees",
+      "pass": true
+    },
+    {
+      "name": "B02_WRITER_COMPETE_NATIVE_20261209_214416_858481.zip stored ZIP exact bytes",
+      "pass": true
+    },
+    {
+      "name": "B02_WRITER_COMPETE_NATIVE_20261209_214416_858481.zip ZIP central directory matches prior member names and sizes",
+      "pass": true
+    },
+    {
+      "name": "B02_WRITER_COMPETE_NATIVE_20261209_214416_858481.zip historical disposition agrees",
+      "pass": true
+    },
+    {
+      "name": "B02_WRITER_KEYOFF_07A_NATIVE_20261209_221423_120624.zip stored ZIP exact bytes",
+      "pass": true
+    },
+    {
+      "name": "B02_WRITER_KEYOFF_07A_NATIVE_20261209_221423_120624.zip ZIP central directory matches prior member names and sizes",
+      "pass": true
+    },
+    {
+      "name": "B02_WRITER_KEYOFF_07A_NATIVE_20261209_221423_120624.zip historical disposition agrees",
+      "pass": true
+    },
+    {
+      "name": "B02_ARBITRATION_BATCH_NATIVE_20261209_211541_534494.zip stored ZIP exact bytes",
+      "pass": true
+    },
+    {
+      "name": "B02_ARBITRATION_BATCH_NATIVE_20261209_211541_534494.zip ZIP central directory matches prior member names and sizes",
+      "pass": true
+    },
+    {
+      "name": "B02_ARBITRATION_BATCH_NATIVE_20261209_211541_534494.zip historical disposition agrees",
+      "pass": true
+    },
+    {
+      "name": "B02_ARBITRATION_TRACE_NATIVE_20261209_212135_826171.zip stored ZIP exact bytes",
+      "pass": true
+    },
+    {
+      "name": "B02_ARBITRATION_TRACE_NATIVE_20261209_212135_826171.zip ZIP central directory matches prior member names and sizes",
+      "pass": true
+    },
+    {
+      "name": "B02_ARBITRATION_TRACE_NATIVE_20261209_212135_826171.zip historical disposition agrees",
+      "pass": true
+    },
+    {
+      "name": "B02_ASD_LIFECYCLE_NATIVE_20261210_063116_409939.zip stored ZIP exact bytes",
+      "pass": true
+    },
+    {
+      "name": "B02_ASD_LIFECYCLE_NATIVE_20261210_063116_409939.zip ZIP central directory matches prior member names and sizes",
+      "pass": true
+    },
+    {
+      "name": "B02_ASD_LIFECYCLE_NATIVE_20261210_063116_409939.zip historical disposition agrees",
+      "pass": true
+    },
+    {
+      "name": "B02_CAM_CLEAR_WARM_NATIVE_20261209_223750_991620.zip stored ZIP exact bytes",
+      "pass": true
+    },
+    {
+      "name": "B02_CAM_CLEAR_WARM_NATIVE_20261209_223750_991620.zip ZIP central directory matches prior member names and sizes",
+      "pass": true
+    },
+    {
+      "name": "B02_CAM_CLEAR_WARM_NATIVE_20261209_223750_991620.zip historical disposition agrees",
+      "pass": true
+    },
+    {
+      "name": "B02_LIFECYCLE_BATCH_NATIVE_20261209_205811_241647.zip stored ZIP exact bytes",
+      "pass": true
+    },
+    {
+      "name": "B02_LIFECYCLE_BATCH_NATIVE_20261209_205811_241647.zip ZIP central directory matches prior member names and sizes",
+      "pass": true
+    },
+    {
+      "name": "B02_LIFECYCLE_BATCH_NATIVE_20261209_205811_241647.zip historical disposition agrees",
+      "pass": true
+    },
+    {
+      "name": "B02_OUTPUT_COUNTER_NATIVE_20261209_194732_575200.zip stored ZIP exact bytes",
+      "pass": true
+    },
+    {
+      "name": "B02_OUTPUT_COUNTER_NATIVE_20261209_194732_575200.zip ZIP central directory matches prior member names and sizes",
+      "pass": true
+    },
+    {
+      "name": "B02_OUTPUT_COUNTER_NATIVE_20261209_194732_575200.zip historical disposition agrees",
+      "pass": true
+    },
+    {
+      "name": "B02_OUTPUT_EEEE_NATIVE_20261209_201944_243521.zip stored ZIP exact bytes",
+      "pass": true
+    },
+    {
+      "name": "B02_OUTPUT_EEEE_NATIVE_20261209_201944_243521.zip ZIP central directory matches prior member names and sizes",
+      "pass": true
+    },
+    {
+      "name": "B02_OUTPUT_EEEE_NATIVE_20261209_201944_243521.zip historical disposition agrees",
+      "pass": true
+    },
+    {
+      "name": "B02_OUTPUT_EEEE_WARM_NATIVE_20261209_203926_297283.zip stored ZIP exact bytes",
+      "pass": true
+    },
+    {
+      "name": "B02_OUTPUT_EEEE_WARM_NATIVE_20261209_203926_297283.zip ZIP central directory matches prior member names and sizes",
+      "pass": true
+    },
+    {
+      "name": "B02_OUTPUT_EEEE_WARM_NATIVE_20261209_203926_297283.zip historical disposition agrees",
+      "pass": true
+    },
+    {
+      "name": "B02_TRIM_PHASE_NATIVE_20261209_212907_682375.zip stored ZIP exact bytes",
+      "pass": true
+    },
+    {
+      "name": "B02_TRIM_PHASE_NATIVE_20261209_212907_682375.zip ZIP central directory matches prior member names and sizes",
+      "pass": true
+    },
+    {
+      "name": "B02_TRIM_PHASE_NATIVE_20261209_212907_682375.zip historical disposition agrees",
+      "pass": true
+    },
+    {
+      "name": "B02_TRIM_WARM_NATIVE_20261209_193523_950969.zip stored ZIP exact bytes",
+      "pass": true
+    },
+    {
+      "name": "B02_TRIM_WARM_NATIVE_20261209_193523_950969.zip ZIP central directory matches prior member names and sizes",
+      "pass": true
+    },
+    {
+      "name": "B02_TRIM_WARM_NATIVE_20261209_193523_950969.zip historical disposition agrees",
+      "pass": true
+    },
+    {
+      "name": "B02_TRIM_WARM_NATIVE_20261209_193801_400101.zip stored ZIP exact bytes",
+      "pass": true
+    },
+    {
+      "name": "B02_TRIM_WARM_NATIVE_20261209_193801_400101.zip ZIP central directory matches prior member names and sizes",
+      "pass": true
+    },
+    {
+      "name": "B02_TRIM_WARM_NATIVE_20261209_193801_400101.zip historical disposition agrees",
+      "pass": true
+    },
+    {
+      "name": "all RAR headers CRC and complete traversal",
+      "pass": true
+    },
+    {
+      "name": "14 exact child archives",
+      "pass": true
+    },
+    {
+      "name": "41 ZIP directory entries",
+      "pass": true
+    },
+    {
+      "name": "reported PASS preserved",
+      "pass": true
+    },
+    {
+      "name": "series credit preserved",
+      "pass": true
+    },
+    {
+      "name": "all checkpoint pointers valid",
+      "pass": true
+    }
+  ],
+  "passed": 49,
+  "total": 49,
+  "newExecutions": 0,
+  "additiveCoverage": 0,
+  "limitations": [
+    "RAR file payloads are stored, verified exact bytes without decompression. ZIP central directory names/sizes checked, inner compressed members not decompressed or rehashed this cycle; prior per-member digests retained as historical evidence.",
+    "Topic associations are documentary classifications, not proof that every case meets a checkpoint or natural reachability. Output archives remain auxiliary; no forced checkpoint mapping.",
+    "No new execution or independent history credit, no current-model equivalence, no physical acceptance. Original already published; no duplicate upload."
+  ]
+}
