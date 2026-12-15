@@ -1,0 +1,131 @@
+{
+  "id": "GROUP03-ROM-PROFILE-03-DEPENDENCY-INVENTORY-PASS7",
+  "scope": "Read-only comparison of historical artifact identities, not model qualification",
+  "inspectionHead": "09b3b55674f6bb2332e3d6abc1750d291c91fc18",
+  "stockMain": "a12746d82580438387eb2fbb419f24ff79db10bb",
+  "historicalStockPin": "804af3afbc053940aba680dd3c234df2c558ce55",
+  "previous": {
+    "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-03-dependency-inventory-pass6-2026-12-15.json",
+    "blob": "207e8cc9016e0f312cc36d25087c8f5c3d3ef017"
+  },
+  "historicalManifest": {
+    "path": "docs/evidence/b01-warm-pass-history-2026-12-11/primary-10/result.json",
+    "blob": "1f8c4c67bf52dd43a5121b157780e79fec8242d4"
+  },
+  "counts": {
+    "historicalManifestPaths": 122,
+    "reviewedPaths": 87,
+    "identical": 79,
+    "changed": 8,
+    "notReviewed": 35,
+    "newReviewed": 10,
+    "newIdentical": 10,
+    "newChanged": 0,
+    "unavailable": 0
+  },
+  "rows": [
+    {
+      "path": "tools/stock_family_c_eeprom_fault_audit.py",
+      "historicalBlob": "2d5fc6bdbbb6e708f9be51c3944c2572f721c4b5",
+      "currentBlob": "2d5fc6bdbbb6e708f9be51c3944c2572f721c4b5",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "tools/stock_family_c_eeprom_write_audit.py",
+      "historicalBlob": "7a8db53eaa39202cf6501fe21785d539beeed6c1",
+      "currentBlob": "7a8db53eaa39202cf6501fe21785d539beeed6c1",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "tools/stock_family_c_rekey_audit.py",
+      "historicalBlob": "12583d900a9b233c1f3411f0bce9babeacd88395",
+      "currentBlob": "12583d900a9b233c1f3411f0bce9babeacd88395",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "tools/stock_family_c_s01_audit.py",
+      "historicalBlob": "04cdabcd8b1c40b7765ace4279574729c20e5235",
+      "currentBlob": "04cdabcd8b1c40b7765ace4279574729c20e5235",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "tools/stock_family_c_sri_restart_audit.py",
+      "historicalBlob": "6fa7f6c1725d92b221309a86d6674a45def0d60e",
+      "currentBlob": "6fa7f6c1725d92b221309a86d6674a45def0d60e",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "tools/stock_family_g_lookup_audit.py",
+      "historicalBlob": "0c00e84e25b27ba0a8b8240718cf251bb5822eb2",
+      "currentBlob": "0c00e84e25b27ba0a8b8240718cf251bb5822eb2",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "tools/stock_main39_pressure_audit.py",
+      "historicalBlob": "87a79e7493ff52d5bd92050acac6bc163054be9a",
+      "currentBlob": "87a79e7493ff52d5bd92050acac6bc163054be9a",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "tools/stock_main40_filter_extension.py",
+      "historicalBlob": "4b8aef2077e4ce9b9ec1319cb4a9897e942f8dbc",
+      "currentBlob": "4b8aef2077e4ce9b9ec1319cb4a9897e942f8dbc",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "tools/stock_main42_nominal_map_audit.py",
+      "historicalBlob": "68636e5d6fd6c343027411e8d4ba10f1216e7a51",
+      "currentBlob": "68636e5d6fd6c343027411e8d4ba10f1216e7a51",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "tools/stock_main46_filter_nominal_audit.py",
+      "historicalBlob": "52d2e01c0c6f36a531dba071c380e9a49a5d7f5d",
+      "currentBlob": "52d2e01c0c6f36a531dba071c380e9a49a5d7f5d",
+      "disposition": "SAME_BLOB"
+    }
+  ],
+  "unavailable": [],
+  "unreviewedPaths": [
+    "src/04887050/00_equates.asm",
+    "src/04887050/bank0.asm",
+    "src/04887050/bank1.asm",
+    "src/05293013AC/00_equates.asm",
+    "src/05293013AC/bank0.asm",
+    "src/05293013AC/bank1.asm",
+    "tools/fault_rows.py",
+    "tools/fixsum.py",
+    "tools/flag_xref.py",
+    "tools/gen_source.py",
+    "tools/isr_races.py",
+    "tools/isr_races_report.py",
+    "tools/newimage.py",
+    "tools/obd_enablement.py",
+    "tools/port.py",
+    "tools/ram_map_128k.py",
+    "tools/rev_limit_audit.py",
+    "tools/sci_peek.py",
+    "tools/stock_main46_g_nominal_map_audit.py",
+    "tools/stock_main61_scale_nominal.py",
+    "tools/stock_main70_delay_short_nominal.py",
+    "tools/stock_main71_delay_nominal.py",
+    "tools/stock_s01_ccd_climate_audit.py",
+    "tools/stock_s01_ccd_continuity_audit.py",
+    "tools/stock_s01_ccd_main_qspi_audit.py",
+    "tools/stock_s01_ccd_nominal_audit.py",
+    "tools/stock_s01_ccd_receive_byte_lifecycle.py",
+    "tools/stock_s01_ccd_receive_irq2_audit.py",
+    "tools/stock_s01_ccd_receive_main_slice.py",
+    "tools/stock_s01_ccd_sensor_audit.py",
+    "tools/stock_s01_keyoff_admission_audit.py",
+    "tools/stock_s01_shutdown_hold_audit.py",
+    "tools/stock_s01_shutdown_output_off_audit.py",
+    "tools/stock_s01_shutdown_rekey_audit.py",
+    "tools/stock_xdf_options.py"
+  ],
+  "newExecutions": 0,
+  "additiveCoverage": 0,
+  "limitations": [
+    "Git blob identity only. No model execution, semantic equivalence or additional historical credit. The recorded inventory is not a proven dependency graph. Other-family files are included solely because they occur in the historical inventory; no work or qualification is transferred to other groups."
+  ]
+}
