@@ -1,0 +1,101 @@
+{
+  "id": "GROUP03-ROM-PROFILE-03-DEPENDENCY-INVENTORY-PASS10",
+  "scope": "Read-only comparison of historical artifact identities, not model qualification",
+  "inspectionHead": "1ce2736dcb30964cc2f98cd457b9e25ba475ef1d",
+  "stockMain": "a12746d82580438387eb2fbb419f24ff79db10bb",
+  "historicalStockPin": "804af3afbc053940aba680dd3c234df2c558ce55",
+  "previous": {
+    "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-03-dependency-inventory-pass9-2026-12-15.json",
+    "blob": "b5076c8ef1dde3baa0215e017fad4b58ac208d33"
+  },
+  "historicalManifest": {
+    "path": "docs/evidence/b01-warm-pass-history-2026-12-11/primary-10/result.json",
+    "blob": "1f8c4c67bf52dd43a5121b157780e79fec8242d4"
+  },
+  "counts": {
+    "historicalManifestPaths": 122,
+    "reviewedPaths": 117,
+    "identical": 109,
+    "changed": 8,
+    "notReviewed": 5,
+    "newReviewed": 10,
+    "newIdentical": 10,
+    "newChanged": 0,
+    "unavailable": 0
+  },
+  "rows": [
+    {
+      "path": "src/04887050/00_equates.asm",
+      "historicalBlob": "cedff41fb8b96f4d65f51382d6d3362b3626e269",
+      "currentBlob": "cedff41fb8b96f4d65f51382d6d3362b3626e269",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "src/04887050/bank0.asm",
+      "historicalBlob": "4b588fa332115c59ed2ec72bea10d6ed20ff3084",
+      "currentBlob": "4b588fa332115c59ed2ec72bea10d6ed20ff3084",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "src/04887050/bank1.asm",
+      "historicalBlob": "acb4b0098910df5926d04e63c2bb121c0c3bfc66",
+      "currentBlob": "acb4b0098910df5926d04e63c2bb121c0c3bfc66",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "src/05293013AC/00_equates.asm",
+      "historicalBlob": "eb48e2530ff17ebb127b374e372753e246b85844",
+      "currentBlob": "eb48e2530ff17ebb127b374e372753e246b85844",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "src/05293013AC/bank0.asm",
+      "historicalBlob": "051bb694603e73b9fbbb5d63f6fc37ca7a1f4211",
+      "currentBlob": "051bb694603e73b9fbbb5d63f6fc37ca7a1f4211",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "src/05293013AC/bank1.asm",
+      "historicalBlob": "c40f669dd32dcec886a14ce53d43b35a8b41d49b",
+      "currentBlob": "c40f669dd32dcec886a14ce53d43b35a8b41d49b",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "tools/rev_limit_audit.py",
+      "historicalBlob": "159f25225691fdd0026540cccf35b9b676910fe2",
+      "currentBlob": "159f25225691fdd0026540cccf35b9b676910fe2",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "tools/sci_peek.py",
+      "historicalBlob": "1d25b9e17fba306c07d6241d774a40d5b8ecbb86",
+      "currentBlob": "1d25b9e17fba306c07d6241d774a40d5b8ecbb86",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "tools/stock_s01_ccd_receive_main_slice.py",
+      "historicalBlob": "30b39351fde5f44e904087b151a12d2e0ca72e3b",
+      "currentBlob": "30b39351fde5f44e904087b151a12d2e0ca72e3b",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "tools/stock_s01_ccd_sensor_audit.py",
+      "historicalBlob": "3aa7f6946b8b149875d61afd62f4528fefcfd59b",
+      "currentBlob": "3aa7f6946b8b149875d61afd62f4528fefcfd59b",
+      "disposition": "SAME_BLOB"
+    }
+  ],
+  "unavailable": [],
+  "unreviewedPaths": [
+    "tools/stock_s01_keyoff_admission_audit.py",
+    "tools/stock_s01_shutdown_hold_audit.py",
+    "tools/stock_s01_shutdown_output_off_audit.py",
+    "tools/stock_s01_shutdown_rekey_audit.py",
+    "tools/stock_xdf_options.py"
+  ],
+  "newExecutions": 0,
+  "additiveCoverage": 0,
+  "limitations": [
+    "Git blob identity only. No model execution, semantic equivalence or additional historical credit. The recorded inventory is not a proven dependency graph. No source modification."
+  ]
+}
