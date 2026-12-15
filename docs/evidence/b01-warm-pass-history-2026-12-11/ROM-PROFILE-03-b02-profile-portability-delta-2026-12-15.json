@@ -1,0 +1,68 @@
+{
+  "id": "GROUP03-ROM-PROFILE-03-B02-PROFILE-PORTABILITY-DELTA",
+  "scope": "Read-only source comparison, no model execution",
+  "inspectionHead": "28a5cf42e8eebb248ba1ac47d4a911a89a0d2a0d",
+  "stockMain": "a12746d82580438387eb2fbb419f24ff79db10bb",
+  "historicalPin": "804af3afbc053940aba680dd3c234df2c558ce55",
+  "rows": [
+    {
+      "path": "tools/stock_05269854_idle_rate_audit.py",
+      "historicalBlob": "a23a652b1e80663323f8be692b69d811a4345ad8",
+      "currentBlob": "b5c05345cd9dd40521e65428bfaed8158ab47c56",
+      "oldLines": 184,
+      "newLines": 188,
+      "recognizedDelta": true,
+      "exactWholeTextReconstruction": true,
+      "profileReferenceLines": [],
+      "disposition": "PROFILE_DIGEST_PORTABILITY_ONLY_TEXT_DELTA"
+    },
+    {
+      "path": "tools/stock_05269854_asd_audit.py",
+      "historicalBlob": "2e5a6e6e63d650583655c117758d80918bf4ba70",
+      "currentBlob": "2dddad13b9b4042a2a6b38408f797d6af694e383",
+      "oldLines": 241,
+      "newLines": 241,
+      "recognizedDelta": true,
+      "exactWholeTextReconstruction": true,
+      "profileReferenceLines": [],
+      "disposition": "PROFILE_DIGEST_PORTABILITY_ONLY_TEXT_DELTA"
+    },
+    {
+      "path": "tools/stock_05269854_cam_full_cycle.py",
+      "historicalBlob": "79c2c65c7011e546dcc0fe065c612e31f31f2dca",
+      "currentBlob": "9bb7bb842ea6274ec0e69d978600aaa44dd7f843",
+      "oldLines": 278,
+      "newLines": 278,
+      "recognizedDelta": true,
+      "exactWholeTextReconstruction": true,
+      "profileReferenceLines": [],
+      "disposition": "PROFILE_DIGEST_PORTABILITY_ONLY_TEXT_DELTA"
+    },
+    {
+      "path": "tools/stock_05269854_cam_learning_audit.py",
+      "historicalBlob": "d677688ff86ba3dce4e44116f56caef12316789e",
+      "currentBlob": "a79dd8de1cac594f7283e3e342c8ad904125a47c",
+      "oldLines": 182,
+      "newLines": 182,
+      "recognizedDelta": true,
+      "exactWholeTextReconstruction": true,
+      "profileReferenceLines": [],
+      "disposition": "PROFILE_DIGEST_PORTABILITY_ONLY_TEXT_DELTA"
+    }
+  ],
+  "exactReconstructionCount": 4,
+  "reviewed": 4,
+  "profileDigestEvidence": {
+    "LF": "86fc21fc7cf67406366552f23c18ba0fdd943200b98f192d51243c883f4012c5",
+    "CRLF": "fdb95a64bf9d476a5570b9234d0b7c9447ea5c4f5f608e997985487537f8556d",
+    "source": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-03-model-dependency-delta-2026-12-12.md",
+    "sourceBlob": "9c0fecbf80edc124b163cfaf8b933b8f032efcdd"
+  },
+  "decision": "Classify only exact reconstructed textual changes as profile digest portability. Historical behavior remains evidence at its original pin; no current runtime pass. Do not schedule standalone historical reruns solely because these files have different blob IDs. Verify caller dependencies and current model separately.",
+  "newExecutions": 0,
+  "additiveCoverage": 0,
+  "limitations": [
+    "Compared complete connector-returned source text, not a fresh binary SHA-256 review of the model. No inference that other files or call paths are equivalent. Four earlier changed artifacts remain separate. Actual runtime effects and current-model qualification remain open.",
+    "No changes to firmware, calibration, emulator core, main or shared registry."
+  ]
+}
