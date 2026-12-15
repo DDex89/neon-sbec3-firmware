@@ -1,0 +1,170 @@
+{
+  "id": "GROUP03-ROM-PROFILE-03-DEPENDENCY-INVENTORY-PASS3",
+  "scope": "Read-only artifact identity comparison, not model qualification",
+  "inspectionHead": "9f7d61b345aefd7bb938031452dc976ee41ca2c8",
+  "stockMain": "a12746d82580438387eb2fbb419f24ff79db10bb",
+  "historicalStockPin": "804af3afbc053940aba680dd3c234df2c558ce55",
+  "previous": {
+    "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-03-dependency-inventory-pass2-2026-12-15.json",
+    "blob": "ede722660ca4be67ddede8e145d6395b5d8d86d8"
+  },
+  "historicalManifest": {
+    "path": "docs/evidence/b01-warm-pass-history-2026-12-11/primary-10/result.json",
+    "blob": "1f8c4c67bf52dd43a5121b157780e79fec8242d4"
+  },
+  "counts": {
+    "historicalManifestPaths": 122,
+    "reviewedPaths": 48,
+    "identical": 40,
+    "changed": 8,
+    "notReviewed": 74,
+    "newReviewed": 10,
+    "newIdentical": 10,
+    "newChanged": 0,
+    "unavailable": 0
+  },
+  "rows": [
+    {
+      "path": "tools/stock_05269854_lookup_rational_review.py",
+      "historicalBlob": "0cddf97e89151f35973fb1d8ae1bdeb48b0dc852",
+      "currentBlob": "0cddf97e89151f35973fb1d8ae1bdeb48b0dc852",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "tools/stock_05269854_lookup_signed_review.py",
+      "historicalBlob": "6c5b0fbad4bf5592cbe80171d11fcffec9b61234",
+      "currentBlob": "6c5b0fbad4bf5592cbe80171d11fcffec9b61234",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "tools/stock_05269854_o2_audit.py",
+      "historicalBlob": "df4c73e7451e7b5211c4fb6c3c805c6054b0e285",
+      "currentBlob": "df4c73e7451e7b5211c4fb6c3c805c6054b0e285",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "tools/stock_05269854_option_gates_audit.py",
+      "historicalBlob": "34e562e97d2e24136f56de451b1b0a9b55572c54",
+      "currentBlob": "34e562e97d2e24136f56de451b1b0a9b55572c54",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "tools/test_research_xdf_class_geometry_05269854.py",
+      "historicalBlob": "f69c5d040f9ddf454c8a7a720901e8d09ee2cc16",
+      "currentBlob": "f69c5d040f9ddf454c8a7a720901e8d09ee2cc16",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "tools/test_research_xdf_envelope_05269854.py",
+      "historicalBlob": "805a3ec86f4f9496eb417fb40b2d92e673045a87",
+      "currentBlob": "805a3ec86f4f9496eb417fb40b2d92e673045a87",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "tools/test_research_xdf_full_geometry_05269854.py",
+      "historicalBlob": "8a4588a8162f287e04a6a7faa6c101432d82137a",
+      "currentBlob": "8a4588a8162f287e04a6a7faa6c101432d82137a",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "tools/test_research_xdf_geometry_05269854.py",
+      "historicalBlob": "a2c4229a7861d3f60569f1d13919104ee1cfa9b6",
+      "currentBlob": "a2c4229a7861d3f60569f1d13919104ee1cfa9b6",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "tools/test_research_xdf_identity_05269854.py",
+      "historicalBlob": "84c881579faf32889195723635f42281fbf3d345",
+      "currentBlob": "84c881579faf32889195723635f42281fbf3d345",
+      "disposition": "SAME_BLOB"
+    },
+    {
+      "path": "tools/test_research_xdf_identity_integration.py",
+      "historicalBlob": "cb7a82435e9262fcdf499d687d043faa6f243ff4",
+      "currentBlob": "cb7a82435e9262fcdf499d687d043faa6f243ff4",
+      "disposition": "SAME_BLOB"
+    }
+  ],
+  "unavailable": [],
+  "unreviewedPaths": [
+    "src/04887050/00_equates.asm",
+    "src/04887050/bank0.asm",
+    "src/04887050/bank1.asm",
+    "src/05293013AC/00_equates.asm",
+    "src/05293013AC/bank0.asm",
+    "src/05293013AC/bank1.asm",
+    "tools/analyse.py",
+    "tools/asm16.py",
+    "tools/autoname.py",
+    "tools/caldiff.py",
+    "tools/caltables.py",
+    "tools/catalogue.py",
+    "tools/constants.py",
+    "tools/dumpcheck.py",
+    "tools/dumpmatch.py",
+    "tools/edittest.py",
+    "tools/fault_helpers.py",
+    "tools/fault_rows.py",
+    "tools/filter_settling_reference.py",
+    "tools/fixsum.py",
+    "tools/flag_xref.py",
+    "tools/gen_source.py",
+    "tools/isr_races.py",
+    "tools/isr_races_report.py",
+    "tools/lookup2d_compare.py",
+    "tools/lookup2d_reference_dataset.py",
+    "tools/newimage.py",
+    "tools/obd_enablement.py",
+    "tools/port.py",
+    "tools/ram_map_128k.py",
+    "tools/rev_limit_audit.py",
+    "tools/revision.py",
+    "tools/sci_peek.py",
+    "tools/simtest.py",
+    "tools/stock_family_c_eeprom_fault_audit.py",
+    "tools/stock_family_c_eeprom_write_audit.py",
+    "tools/stock_family_c_rekey_audit.py",
+    "tools/stock_family_c_s01_audit.py",
+    "tools/stock_family_c_sri_restart_audit.py",
+    "tools/stock_family_g_lookup_audit.py",
+    "tools/stock_main39_pressure_audit.py",
+    "tools/stock_main40_filter_extension.py",
+    "tools/stock_main42_nominal_map_audit.py",
+    "tools/stock_main46_filter_nominal_audit.py",
+    "tools/stock_main46_g_nominal_map_audit.py",
+    "tools/stock_main61_scale_nominal.py",
+    "tools/stock_main70_delay_short_nominal.py",
+    "tools/stock_main71_delay_nominal.py",
+    "tools/stock_s01_ccd_climate_audit.py",
+    "tools/stock_s01_ccd_continuity_audit.py",
+    "tools/stock_s01_ccd_main_qspi_audit.py",
+    "tools/stock_s01_ccd_nominal_audit.py",
+    "tools/stock_s01_ccd_receive_byte_lifecycle.py",
+    "tools/stock_s01_ccd_receive_irq2_audit.py",
+    "tools/stock_s01_ccd_receive_main_slice.py",
+    "tools/stock_s01_ccd_sensor_audit.py",
+    "tools/stock_s01_keyoff_admission_audit.py",
+    "tools/stock_s01_shutdown_hold_audit.py",
+    "tools/stock_s01_shutdown_output_off_audit.py",
+    "tools/stock_s01_shutdown_rekey_audit.py",
+    "tools/stock_xdf_options.py",
+    "tools/subsystems.py",
+    "tools/survey.py",
+    "tools/syntax16.py",
+    "tools/test_fault_helpers.py",
+    "tools/test_lookup2d_cli.py",
+    "tools/test_research_xdf_identity_portability.py",
+    "tools/test_research_xdf_publication_lifecycle.py",
+    "tools/test_research_xdf_publication_paths.py",
+    "tools/test_verify_cal81_snapshot.py",
+    "tools/verify_cal81_snapshot.py",
+    "tools/xdf.py",
+    "tools/xdfcheck.py",
+    "tools/xref.py"
+  ],
+  "newExecutions": 0,
+  "additiveCoverage": 0,
+  "limitations": [
+    "Only returned Git blob identities compared. No new binary or emulator tests, no semantic equivalence claim. The historical inventory is not a proven dependency graph. Earlier changed-artifact triage remains valid at its recorded scope."
+  ]
+}
