@@ -1,0 +1,68 @@
+{
+  "id": "GROUP03-ROM-PROFILE-03-CHANGED-ARTIFACT-TRIAGE",
+  "scope": "Read-only source identity and structural classification, not behavioral qualification",
+  "inspectionHead": "a20bb2d0c20587f4fdd7b992e34885c82e922852",
+  "stockMain": "a12746d82580438387eb2fbb419f24ff79db10bb",
+  "historicalStockPin": "804af3afbc053940aba680dd3c234df2c558ce55",
+  "previousReview": {
+    "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-03-b02-profile-portability-delta-2026-12-15.json",
+    "blob": "7b5940aa23407fb65f293da9368ae1b2c4eda54b"
+  },
+  "newPortabilityReview": [
+    {
+      "path": "tools/stock_05269854_shutdown_audit.py",
+      "historicalBlob": "c84dd67f8c62a0b49096c6689bd377d2f385e2b8",
+      "currentBlob": "d6a001b3896f1f1db82e4ed54aa66bf071fd8f12",
+      "exactWholeTextReconstruction": true,
+      "disposition": "PROFILE_DIGEST_PORTABILITY_ONLY_TEXT_DELTA"
+    },
+    {
+      "path": "tools/stock_05269854_watchdog_audit.py",
+      "historicalBlob": "f07ffd6ba4360b64a2351b75dce5cdee4cf5678e",
+      "currentBlob": "ec93814476bccc0e1f46d4a908e1f5cdbc328ad9",
+      "exactWholeTextReconstruction": true,
+      "disposition": "PROFILE_DIGEST_PORTABILITY_ONLY_TEXT_DELTA"
+    }
+  ],
+  "structuralReview": [
+    {
+      "path": "tools/crank_cam_fixture.py",
+      "historicalBlob": "d7a0543a9dc427ccf768d5a93d2e177f3edce901",
+      "currentBlob": "095e72114092887429cb8c0abbbee068cd15514f",
+      "historicalLines": 1243,
+      "currentLines": 1292,
+      "removedLineOccurrences": 4,
+      "addedLineOccurrences": 45,
+      "definitionsUnchanged": false,
+      "importsUnchanged": true,
+      "disposition": "FUNCTIONAL_SCOPE_DELTA_RUNTIME_COMPATIBILITY_OPEN",
+      "scopeNote": "Existing source documentation describes an additional image-specific input profile. Constructor qualification remains limited to historical revision; do not infer equivalence."
+    },
+    {
+      "path": "tools/stock_05269854_eeprom_producer_audit.py",
+      "historicalBlob": "856ed5e6a09fabc0e16931c43a79e1631d0716b9",
+      "currentBlob": "611f7c031db7596654c21b8d24326e59281175c2",
+      "historicalLines": 201,
+      "currentLines": 252,
+      "removedLineOccurrences": 4,
+      "addedLineOccurrences": 51,
+      "definitionsUnchanged": false,
+      "importsUnchanged": false,
+      "disposition": "FUNCTIONAL_SCOPE_DELTA_RUNTIME_COMPATIBILITY_OPEN",
+      "scopeNote": "Audit tool changed in addition to profile portability; retain historical results and the separately published current-scope evidence, without transferring qualification."
+    }
+  ],
+  "summary": {
+    "changedArtifacts": 8,
+    "priorExactPortability": 4,
+    "newExactPortability": 2,
+    "behavioralReviewOpen": 2
+  },
+  "decision": "No standalone reruns solely for exact digest portability text changes. Preserve the historical model pin; two substantive changes remain open. No runtime profile promotion.",
+  "limitations": [
+    "Structural line counts and declaration comparison do not establish semantic equivalence. No execution, no firmware changes, no physical qualification, no other groups or main changes.",
+    "The source comparisons concern Stock only, not the current separate emulator development branch."
+  ],
+  "newExecutions": 0,
+  "additiveCoverage": 0
+}
