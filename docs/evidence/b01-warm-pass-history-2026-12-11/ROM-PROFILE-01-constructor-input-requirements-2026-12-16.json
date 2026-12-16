@@ -1,0 +1,587 @@
+{
+  "id": "GROUP03-INDIVIDUAL-CONSTRUCTOR-INPUT-REQUIREMENTS-V1",
+  "scope": "Non-runnable per-image evidence requirements, not a runtime profile or executable configuration",
+  "date": "2026-12-16",
+  "inspectionHead": "4f86062deddd672550b4c1ee579f4d03fc25faa7",
+  "stockMain": "a12746d82580438387eb2fbb419f24ff79db10bb",
+  "sources": {
+    "individualProfileIndex": {
+      "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-01-individual-profile-index-2026-12-15.json",
+      "blob": "3aba5ed715a2130cdb5d1651dc0ecebf63e1b648"
+    },
+    "currentConstructor": {
+      "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-05-current-session-constructor-result-2026-12-16.json",
+      "blob": "419f9c43b4e5ea625fe46bf467d1b7c8aaf75267"
+    },
+    "populatedOwnership": {
+      "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-05-populated-ownership-result-2026-12-16.json",
+      "blob": "efee833d8ffd0de4931eee797f317ba903053aee"
+    },
+    "factory": {
+      "path": "tools/qualification/group03_session_factory_current.py",
+      "blob": "40fe6d2ee4a6b7051734a3dd6c77e3265d7897f5"
+    },
+    "ownershipProbe": {
+      "path": "tools/qualification/group03_populated_ownership.py",
+      "blob": "60bb611897e948ca4f1aa961658f9a29a6b74aab"
+    },
+    "stockCandidate": {
+      "path": "third_party/ecu-test-bench/NEON_420A_CANDIDATE_01.json",
+      "blob": "47399df4e92b60eaaba2f3d7fe7594f48b8c7c9c"
+    }
+  },
+  "requiredConstructorFields": [
+    "image",
+    "eq",
+    "init_pins",
+    "edges",
+    "timeline_points",
+    "start_deg",
+    "adc",
+    "fsys"
+  ],
+  "optionalConstructorFields": [
+    "cost"
+  ],
+  "profiles": [
+    {
+      "partNumber": "04887050",
+      "lane": "B01",
+      "family": "A",
+      "profile": {
+        "path": "docs/evidence/b01-warm-pass-history-2026-12-11/individual-profiles/04887050.v1.json",
+        "blob": "8955fb1e203d8b0706f65b59b62e0bf21af0cd44"
+      },
+      "identity": {
+        "bytes": 131072,
+        "sha256": "4d564f3b3a49b4e3eba838562c7001fe5fa10b82756cf4e57aae0019ed3138ef"
+      },
+      "constructorInputRequirements": {
+        "image": {
+          "status": "IDENTITY_DOCUMENTED_BYTES_NOT_ADMITTED",
+          "documented": {
+            "size": 131072,
+            "sha256": "4d564f3b3a49b4e3eba838562c7001fe5fa10b82756cf4e57aae0019ed3138ef"
+          },
+          "next": "Verify exact original image against catalogue separately; no image payload in this record."
+        },
+        "eq": {
+          "status": "OPEN",
+          "next": "Independent image-specific symbol/configuration provenance; populated symbol map not exercised by owner host test."
+        },
+        "init_pins": {
+          "status": "OPEN",
+          "next": "Image-specific peripheral input provenance and validated configuration; test-only markers are not accepted values."
+        },
+        "edges": {
+          "status": "OPEN",
+          "next": "Individual evidence for input sequence semantics; research candidate is not a qualified profile."
+        },
+        "timeline_points": {
+          "status": "OPEN",
+          "next": "Individual validated configuration and qualification scope; synthetic test values are not accepted."
+        },
+        "start_deg": {
+          "status": "OPEN",
+          "next": "Documented individual reference and validation; no inference from shared candidate."
+        },
+        "adc": {
+          "status": "OPEN",
+          "next": "Individual peripheral mapping and calibrated input provenance; inert container ownership only is proven."
+        },
+        "fsys": {
+          "status": "OPEN",
+          "next": "Validated individual clock/model configuration; host probe clock is not a qualified runtime parameter."
+        }
+      },
+      "documentedOptions": {
+        "Options0323": "81",
+        "Options0324": "72"
+      },
+      "sharedHostEvidence": {
+        "modelPin": "a12746d82580438387eb2fbb419f24ff79db10bb",
+        "constructor": "HOST_PASS_SCOPED",
+        "inertPopulatedOwnership": "HOST_PASS_SCOPED",
+        "imageSpecificQualification": "OPEN"
+      },
+      "unresolved": {
+        "completeIndividualRuntimeConfiguration": null,
+        "individualRuntimeProfileDigest": null,
+        "validatedCurrentModelRevision": null,
+        "validatedPeripheralConfiguration": null,
+        "completeCalibrationSemantics": null,
+        "orderedRegressionManifest": null,
+        "approvedRetainedStateCompatibility": null,
+        "ordinaryLifecycleQualification": "PARTIAL",
+        "physicalQualification": "OPEN"
+      },
+      "runnable": false
+    },
+    {
+      "partNumber": "04887051",
+      "lane": "B01",
+      "family": "A",
+      "profile": {
+        "path": "docs/evidence/b01-warm-pass-history-2026-12-11/individual-profiles/04887051.v1.json",
+        "blob": "9379a61a894e5a25a7e5d7c095e7781ea374b25d"
+      },
+      "identity": {
+        "bytes": 131072,
+        "sha256": "5bcb410b08030ba24973e72e352bfb7e1b456b28546cecba8d1de40c32aba8ec"
+      },
+      "constructorInputRequirements": {
+        "image": {
+          "status": "IDENTITY_DOCUMENTED_BYTES_NOT_ADMITTED",
+          "documented": {
+            "size": 131072,
+            "sha256": "5bcb410b08030ba24973e72e352bfb7e1b456b28546cecba8d1de40c32aba8ec"
+          },
+          "next": "Verify exact original image against catalogue separately; no image payload in this record."
+        },
+        "eq": {
+          "status": "OPEN",
+          "next": "Independent image-specific symbol/configuration provenance; populated symbol map not exercised by owner host test."
+        },
+        "init_pins": {
+          "status": "OPEN",
+          "next": "Image-specific peripheral input provenance and validated configuration; test-only markers are not accepted values."
+        },
+        "edges": {
+          "status": "OPEN",
+          "next": "Individual evidence for input sequence semantics; research candidate is not a qualified profile."
+        },
+        "timeline_points": {
+          "status": "OPEN",
+          "next": "Individual validated configuration and qualification scope; synthetic test values are not accepted."
+        },
+        "start_deg": {
+          "status": "OPEN",
+          "next": "Documented individual reference and validation; no inference from shared candidate."
+        },
+        "adc": {
+          "status": "OPEN",
+          "next": "Individual peripheral mapping and calibrated input provenance; inert container ownership only is proven."
+        },
+        "fsys": {
+          "status": "OPEN",
+          "next": "Validated individual clock/model configuration; host probe clock is not a qualified runtime parameter."
+        }
+      },
+      "documentedOptions": {
+        "Options0323": "05",
+        "Options0324": "32"
+      },
+      "sharedHostEvidence": {
+        "modelPin": "a12746d82580438387eb2fbb419f24ff79db10bb",
+        "constructor": "HOST_PASS_SCOPED",
+        "inertPopulatedOwnership": "HOST_PASS_SCOPED",
+        "imageSpecificQualification": "OPEN"
+      },
+      "unresolved": {
+        "completeIndividualRuntimeConfiguration": null,
+        "individualRuntimeProfileDigest": null,
+        "validatedCurrentModelRevision": null,
+        "validatedPeripheralConfiguration": null,
+        "completeCalibrationSemantics": null,
+        "orderedRegressionManifest": null,
+        "approvedRetainedStateCompatibility": null,
+        "ordinaryLifecycleQualification": "PARTIAL",
+        "physicalQualification": "OPEN"
+      },
+      "runnable": false
+    },
+    {
+      "partNumber": "05293013AC",
+      "lane": "B01",
+      "family": "B",
+      "profile": {
+        "path": "docs/evidence/b01-warm-pass-history-2026-12-11/individual-profiles/05293013AC.v1.json",
+        "blob": "e1716a708008a34878a7382582b65a8d3fb4432c"
+      },
+      "identity": {
+        "bytes": 131072,
+        "sha256": "e2cd98527a32d0618d0c3f0bc0b637440d3a10e3447f93a51ae2fff49e539f23"
+      },
+      "constructorInputRequirements": {
+        "image": {
+          "status": "IDENTITY_DOCUMENTED_BYTES_NOT_ADMITTED",
+          "documented": {
+            "size": 131072,
+            "sha256": "e2cd98527a32d0618d0c3f0bc0b637440d3a10e3447f93a51ae2fff49e539f23"
+          },
+          "next": "Verify exact original image against catalogue separately; no image payload in this record."
+        },
+        "eq": {
+          "status": "OPEN",
+          "next": "Independent image-specific symbol/configuration provenance; populated symbol map not exercised by owner host test."
+        },
+        "init_pins": {
+          "status": "OPEN",
+          "next": "Image-specific peripheral input provenance and validated configuration; test-only markers are not accepted values."
+        },
+        "edges": {
+          "status": "OPEN",
+          "next": "Individual evidence for input sequence semantics; research candidate is not a qualified profile."
+        },
+        "timeline_points": {
+          "status": "OPEN",
+          "next": "Individual validated configuration and qualification scope; synthetic test values are not accepted."
+        },
+        "start_deg": {
+          "status": "OPEN",
+          "next": "Documented individual reference and validation; no inference from shared candidate."
+        },
+        "adc": {
+          "status": "OPEN",
+          "next": "Individual peripheral mapping and calibrated input provenance; inert container ownership only is proven."
+        },
+        "fsys": {
+          "status": "OPEN",
+          "next": "Validated individual clock/model configuration; host probe clock is not a qualified runtime parameter."
+        }
+      },
+      "documentedOptions": {
+        "Options0323": "05",
+        "Options0324": "32"
+      },
+      "sharedHostEvidence": {
+        "modelPin": "a12746d82580438387eb2fbb419f24ff79db10bb",
+        "constructor": "HOST_PASS_SCOPED",
+        "inertPopulatedOwnership": "HOST_PASS_SCOPED",
+        "imageSpecificQualification": "OPEN"
+      },
+      "unresolved": {
+        "completeIndividualRuntimeConfiguration": null,
+        "individualRuntimeProfileDigest": null,
+        "validatedCurrentModelRevision": null,
+        "validatedPeripheralConfiguration": null,
+        "completeCalibrationSemantics": null,
+        "orderedRegressionManifest": null,
+        "approvedRetainedStateCompatibility": null,
+        "ordinaryLifecycleQualification": "PARTIAL",
+        "physicalQualification": "OPEN"
+      },
+      "runnable": false
+    },
+    {
+      "partNumber": "05293014AC",
+      "lane": "B01",
+      "family": "B",
+      "profile": {
+        "path": "docs/evidence/b01-warm-pass-history-2026-12-11/individual-profiles/05293014AC.v1.json",
+        "blob": "b00f89f27f664b84b60eb5bc5dafe04f03ea21be"
+      },
+      "identity": {
+        "bytes": 131072,
+        "sha256": "504d2b0cd16be82dc8590188b55885e74e5107e45736d8d2d40fead4c373b487"
+      },
+      "constructorInputRequirements": {
+        "image": {
+          "status": "IDENTITY_DOCUMENTED_BYTES_NOT_ADMITTED",
+          "documented": {
+            "size": 131072,
+            "sha256": "504d2b0cd16be82dc8590188b55885e74e5107e45736d8d2d40fead4c373b487"
+          },
+          "next": "Verify exact original image against catalogue separately; no image payload in this record."
+        },
+        "eq": {
+          "status": "OPEN",
+          "next": "Independent image-specific symbol/configuration provenance; populated symbol map not exercised by owner host test."
+        },
+        "init_pins": {
+          "status": "OPEN",
+          "next": "Image-specific peripheral input provenance and validated configuration; test-only markers are not accepted values."
+        },
+        "edges": {
+          "status": "OPEN",
+          "next": "Individual evidence for input sequence semantics; research candidate is not a qualified profile."
+        },
+        "timeline_points": {
+          "status": "OPEN",
+          "next": "Individual validated configuration and qualification scope; synthetic test values are not accepted."
+        },
+        "start_deg": {
+          "status": "OPEN",
+          "next": "Documented individual reference and validation; no inference from shared candidate."
+        },
+        "adc": {
+          "status": "OPEN",
+          "next": "Individual peripheral mapping and calibrated input provenance; inert container ownership only is proven."
+        },
+        "fsys": {
+          "status": "OPEN",
+          "next": "Validated individual clock/model configuration; host probe clock is not a qualified runtime parameter."
+        }
+      },
+      "documentedOptions": {
+        "Options0323": "81",
+        "Options0324": "72"
+      },
+      "sharedHostEvidence": {
+        "modelPin": "a12746d82580438387eb2fbb419f24ff79db10bb",
+        "constructor": "HOST_PASS_SCOPED",
+        "inertPopulatedOwnership": "HOST_PASS_SCOPED",
+        "imageSpecificQualification": "OPEN"
+      },
+      "unresolved": {
+        "completeIndividualRuntimeConfiguration": null,
+        "individualRuntimeProfileDigest": null,
+        "validatedCurrentModelRevision": null,
+        "validatedPeripheralConfiguration": null,
+        "completeCalibrationSemantics": null,
+        "orderedRegressionManifest": null,
+        "approvedRetainedStateCompatibility": null,
+        "ordinaryLifecycleQualification": "PARTIAL",
+        "physicalQualification": "OPEN"
+      },
+      "runnable": false
+    },
+    {
+      "partNumber": "05269854",
+      "lane": "B02",
+      "family": "A",
+      "profile": {
+        "path": "docs/evidence/b01-warm-pass-history-2026-12-11/individual-profiles/05269854.v1.json",
+        "blob": "cab0e19bc30bfe9ab477c8f7c7b8f018e8c73f76"
+      },
+      "identity": {
+        "bytes": 131072,
+        "sha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38"
+      },
+      "constructorInputRequirements": {
+        "image": {
+          "status": "IDENTITY_DOCUMENTED_BYTES_NOT_ADMITTED",
+          "documented": {
+            "size": 131072,
+            "sha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38"
+          },
+          "next": "Verify exact original image against catalogue separately; no image payload in this record."
+        },
+        "eq": {
+          "status": "OPEN",
+          "next": "Independent image-specific symbol/configuration provenance; populated symbol map not exercised by owner host test."
+        },
+        "init_pins": {
+          "status": "OPEN",
+          "next": "Image-specific peripheral input provenance and validated configuration; test-only markers are not accepted values."
+        },
+        "edges": {
+          "status": "OPEN",
+          "next": "Individual evidence for input sequence semantics; research candidate is not a qualified profile."
+        },
+        "timeline_points": {
+          "status": "OPEN",
+          "next": "Individual validated configuration and qualification scope; synthetic test values are not accepted."
+        },
+        "start_deg": {
+          "status": "OPEN",
+          "next": "Documented individual reference and validation; no inference from shared candidate."
+        },
+        "adc": {
+          "status": "OPEN",
+          "next": "Individual peripheral mapping and calibrated input provenance; inert container ownership only is proven."
+        },
+        "fsys": {
+          "status": "OPEN",
+          "next": "Validated individual clock/model configuration; host probe clock is not a qualified runtime parameter."
+        }
+      },
+      "documentedOptions": {
+        "Options0323": "0D",
+        "Options0324": "64"
+      },
+      "sharedHostEvidence": {
+        "modelPin": "a12746d82580438387eb2fbb419f24ff79db10bb",
+        "constructor": "HOST_PASS_SCOPED",
+        "inertPopulatedOwnership": "HOST_PASS_SCOPED",
+        "imageSpecificQualification": "OPEN"
+      },
+      "unresolved": {
+        "completeIndividualRuntimeConfiguration": null,
+        "individualRuntimeProfileDigest": null,
+        "validatedCurrentModelRevision": null,
+        "validatedPeripheralConfiguration": null,
+        "completeCalibrationSemantics": null,
+        "orderedRegressionManifest": null,
+        "approvedRetainedStateCompatibility": null,
+        "ordinaryLifecycleQualification": "PARTIAL",
+        "physicalQualification": "OPEN"
+      },
+      "runnable": false
+    }
+  ],
+  "optionCollisions": [
+    {
+      "parts": [
+        "04887050",
+        "05293014AC"
+      ],
+      "sameDocumentedOptions": true,
+      "distinctImageIdentity": true
+    },
+    {
+      "parts": [
+        "04887051",
+        "05293013AC"
+      ],
+      "sameDocumentedOptions": true,
+      "distinctImageIdentity": true
+    }
+  ],
+  "counts": {
+    "profiles": 5,
+    "requiredFields": 8,
+    "fieldDispositions": 40,
+    "documentedIdentitySlots": 5,
+    "openConfigurationSlots": 35,
+    "runtimeProfilesQualified": 0
+  },
+  "checks": [
+    {
+      "name": "eight distinct required constructor fields",
+      "pass": true
+    },
+    {
+      "name": "two actual owner constructor reports at current pin",
+      "pass": true
+    },
+    {
+      "name": "zero CPU steps in both owner results",
+      "pass": true
+    },
+    {
+      "name": "populated test deliberately empty symbol map",
+      "pass": true
+    },
+    {
+      "name": "candidate remains non-runnable and unverified for hardware",
+      "pass": true
+    },
+    {
+      "name": "profile index exactly five records and no runtime qualification",
+      "pass": true
+    },
+    {
+      "name": "04887050 immutable profile reference and identity",
+      "pass": true
+    },
+    {
+      "name": "04887050 no complete runtime or peripheral data",
+      "pass": true
+    },
+    {
+      "name": "04887050 current model qualification not yet asserted",
+      "pass": true
+    },
+    {
+      "name": "04887050 no run or restore promotion",
+      "pass": true
+    },
+    {
+      "name": "04887050 exact constructor field coverage",
+      "pass": true
+    },
+    {
+      "name": "04887051 immutable profile reference and identity",
+      "pass": true
+    },
+    {
+      "name": "04887051 no complete runtime or peripheral data",
+      "pass": true
+    },
+    {
+      "name": "04887051 current model qualification not yet asserted",
+      "pass": true
+    },
+    {
+      "name": "04887051 no run or restore promotion",
+      "pass": true
+    },
+    {
+      "name": "04887051 exact constructor field coverage",
+      "pass": true
+    },
+    {
+      "name": "05293013AC immutable profile reference and identity",
+      "pass": true
+    },
+    {
+      "name": "05293013AC no complete runtime or peripheral data",
+      "pass": true
+    },
+    {
+      "name": "05293013AC current model qualification not yet asserted",
+      "pass": true
+    },
+    {
+      "name": "05293013AC no run or restore promotion",
+      "pass": true
+    },
+    {
+      "name": "05293013AC exact constructor field coverage",
+      "pass": true
+    },
+    {
+      "name": "05293014AC immutable profile reference and identity",
+      "pass": true
+    },
+    {
+      "name": "05293014AC no complete runtime or peripheral data",
+      "pass": true
+    },
+    {
+      "name": "05293014AC current model qualification not yet asserted",
+      "pass": true
+    },
+    {
+      "name": "05293014AC no run or restore promotion",
+      "pass": true
+    },
+    {
+      "name": "05293014AC exact constructor field coverage",
+      "pass": true
+    },
+    {
+      "name": "05269854 immutable profile reference and identity",
+      "pass": true
+    },
+    {
+      "name": "05269854 no complete runtime or peripheral data",
+      "pass": true
+    },
+    {
+      "name": "05269854 current model qualification not yet asserted",
+      "pass": true
+    },
+    {
+      "name": "05269854 no run or restore promotion",
+      "pass": true
+    },
+    {
+      "name": "05269854 exact constructor field coverage",
+      "pass": true
+    },
+    {
+      "name": "five distinct ROM identities",
+      "pass": true
+    },
+    {
+      "name": "documented option collisions do not imply same image",
+      "pass": true
+    },
+    {
+      "name": "B02 separate from B01",
+      "pass": true
+    }
+  ],
+  "passed": 34,
+  "total": 34,
+  "newExecutions": 0,
+  "additiveCoverage": 0,
+  "decision": "Keep current constructor and inert ownership evidence shared as host infrastructure evidence only. Do not fill individual operational inputs from synthetic defaults or from same-family or same-option images. Record all outstanding inputs explicitly and retain non-runnable profiles.",
+  "limitations": [
+    "This review maps recorded requirements to the current adapter interface; it does not read original ROM bytes, prove physical or runtime behavior, or execute the model. Optional cost remains unqualified.",
+    "All five profiles require individual configuration evidence. The two owner runs qualify their exact synthetic host scopes, not five individual profiles.",
+    "No changes to model, firmware, calibration, main, other groups or shared registry."
+  ]
+}
