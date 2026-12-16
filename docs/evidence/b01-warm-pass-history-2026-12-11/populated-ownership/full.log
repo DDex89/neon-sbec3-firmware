@@ -1,0 +1,76 @@
+MODEL=a12746d82580438387eb2fbb419f24ff79db10bb RUNNER=135f60017bb7e878bc299481fb8b4a3baf802ade
+Fetching exact commit 135f60017bb7e878bc299481fb8b4a3baf802ade (attempt 1)
+From https://github.com/DDex89/neon-sbec3-firmware
+ * branch            135f60017bb7e878bc299481fb8b4a3baf802ade -> FETCH_HEAD
+Fetching exact commit a12746d82580438387eb2fbb419f24ff79db10bb (attempt 1)
+From https://github.com/DDex89/neon-sbec3-firmware
+ * branch            a12746d82580438387eb2fbb419f24ff79db10bb -> FETCH_HEAD
+/tmp/tmp.512O8BF1wE/result/runner.py: OK
+/tmp/tmp.512O8BF1wE/result/group03_input_ownership.py: OK
+/tmp/tmp.512O8BF1wE/result/group03_session_factory_current.py: OK
+{
+  "factory_sha256": "a908700801140acf1fd0d9d1bb22db1d0f0836908b4dc23c649419050ea648a8",
+  "pin": "a12746d82580438387eb2fbb419f24ff79db10bb",
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "result": {
+    "checks": {
+      "adc_in_equal": true,
+      "adc_in_owned": true,
+      "caller_adc_isolated": true,
+      "caller_edge_isolated": true,
+      "distinct_models": true,
+      "distinct_segments": true,
+      "distinct_timelines": true,
+      "edges_equal": true,
+      "edges_owned": true,
+      "eq_equal": true,
+      "eq_owned": true,
+      "fresh_adc": true,
+      "fresh_model": true,
+      "fresh_nested_values": true,
+      "fresh_pin_eq": true,
+      "fresh_timeline": true,
+      "left_adc_isolated": true,
+      "left_edge_isolated": true,
+      "left_eq_isolated": true,
+      "left_pin_isolated": true,
+      "left_timeline_isolated": true,
+      "nested_edge_owned": true,
+      "nonempty_equal_segments": true,
+      "pin_equal": true,
+      "pin_owned": true,
+      "populated_adc": true,
+      "populated_edges": true,
+      "right_edge_isolated": true,
+      "zero_steps": true
+    },
+    "cpu_steps": 0,
+    "passed": 29,
+    "total": 29
+  },
+  "scope": "pinned populated inert host constructor only",
+  "script_sha256": "93901375f830fa97299f635e985ec39fd401750c5e3e78f99df48ebed2e97e00",
+  "sources": {
+    "cpu16.py": {
+      "blob": "9da4a5068bda97cd35f7b0f7556c166edeee2085",
+      "sha256": "b4f2055a5c6beb8e3e8428bfd698806967778ee0251c32931803bf4dd173554b"
+    },
+    "cpu16_isa.json": {
+      "blob": "7cc7427ae08bd042e4ec007aab8f3458257d5742",
+      "sha256": "5bf6ed07b3119568add9095577be23844a4555117dd4c9e6c635612e68f6b6b3"
+    },
+    "cpu16frames.py": {
+      "blob": "2fb85ac8b83fe8a4d273b88a4c53fc2bfc3c8ae7",
+      "sha256": "14983e26975db80c9a75cf3a0263add070b6aca746c6644394151b9b8eca2f91"
+    },
+    "cpu16sim.py": {
+      "blob": "6d3b53e241085d4f686af59a06cb5a3c05315d37",
+      "sha256": "4b9a98a78d52b0a02cd6a5a7200fe2e5973cbe0cc2c93040f11a635a97d76639"
+    },
+    "crank_cam_fixture.py": {
+      "blob": "095e72114092887429cb8c0abbbee068cd15514f",
+      "sha256": "7b125f6aa3cf07f5e4017b18e921e9905179bd797c9f3ba82e4af82726c84466"
+    }
+  },
+  "status": "PASS"
+}

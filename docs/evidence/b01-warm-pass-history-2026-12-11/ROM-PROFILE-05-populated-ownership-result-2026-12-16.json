@@ -1,0 +1,91 @@
+{
+  "id": "GROUP03-POPULATED-OWNERSHIP-OWNER-HOST-PASS",
+  "date": "2026-12-16",
+  "inspectionHead": "135f60017bb7e878bc299481fb8b4a3baf802ade",
+  "modelPin": "a12746d82580438387eb2fbb419f24ff79db10bb",
+  "preflight": {
+    "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-05-populated-ownership-preflight-2026-12-16.json",
+    "blob": "67d4305d7a7ce55410894a214ea8207ab434c672"
+  },
+  "original": {
+    "path": "docs/evidence/b01-warm-pass-history-2026-12-11/originals/GROUP03_POPULATED_OWNERSHIP_20261216_084140_735.zip",
+    "bytes": 9094,
+    "sha256": "1a0923a46c3092b504eeb0f29f2ee2e9d32fc5e0fc1919a754eedb4b4140b121",
+    "blob": "d806660107e334de67fb928dce49e04d441646b6"
+  },
+  "log": {
+    "path": "docs/evidence/b01-warm-pass-history-2026-12-11/populated-ownership/full.log",
+    "bytes": 2895,
+    "sha256": "94442b12ec0dec32e8ca4b1071b9fbff54432b0249e534eb4e1c9591a516c1c8",
+    "blob": "1857cb3ee75069fdc7b83690a5f825e6bcefc8f2"
+  },
+  "result": {
+    "path": "docs/evidence/b01-warm-pass-history-2026-12-11/populated-ownership/result.json",
+    "bytes": 2231,
+    "sha256": "d05bbafe7e3e7e980061dc4883952bfd8e5022155c43a92f16ccd9bffd379b7b",
+    "blob": "55997a190d2718e2faa497e7777a0e4cead85fd8"
+  },
+  "intake": {
+    "archiveCRC": "7/7",
+    "declaredSHA256": "6/6",
+    "pythonAST": "3/3",
+    "scriptBlobs": "3/3",
+    "structuredLogEqualsResult": true,
+    "launcherStatusCountExitAgree": true,
+    "reportedDependencyPairsMatchPreviouslyVerified": "5/5"
+  },
+  "ownerResult": {
+    "checks": {
+      "adc_in_equal": true,
+      "adc_in_owned": true,
+      "caller_adc_isolated": true,
+      "caller_edge_isolated": true,
+      "distinct_models": true,
+      "distinct_segments": true,
+      "distinct_timelines": true,
+      "edges_equal": true,
+      "edges_owned": true,
+      "eq_equal": true,
+      "eq_owned": true,
+      "fresh_adc": true,
+      "fresh_model": true,
+      "fresh_nested_values": true,
+      "fresh_pin_eq": true,
+      "fresh_timeline": true,
+      "left_adc_isolated": true,
+      "left_edge_isolated": true,
+      "left_eq_isolated": true,
+      "left_pin_isolated": true,
+      "left_timeline_isolated": true,
+      "nested_edge_owned": true,
+      "nonempty_equal_segments": true,
+      "pin_equal": true,
+      "pin_owned": true,
+      "populated_adc": true,
+      "populated_edges": true,
+      "right_edge_isolated": true,
+      "zero_steps": true
+    },
+    "cpu_steps": 0,
+    "passed": 29,
+    "total": 29
+  },
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "disposition": {
+    "currentPopulatedInertOwnership": "HOST_PASS",
+    "populatedRealProfiles": "OPEN",
+    "runtimeIsolation": "OPEN",
+    "stateRestore": "OPEN",
+    "runtimeProfilesQualified": 0,
+    "physical": "OPEN"
+  },
+  "newNativeExecutions": 0,
+  "additiveCoverage": 0,
+  "limitations": [
+    "Actual owner constructor tested with inert populated edge and ADC containers; symbol map deliberately empty. Reviewer did not rerun constructor. Dependency hashes agree with prior independently verified same-pin evidence, not newly hashed in this intake.",
+    "Repeated and overlapping host checks are not additive independent native coverage.",
+    "Direct local DNS resolution for github.com and api.github.com failed. Connected GitHub API supports reading and publishing; archive bytes transferred through connector and exact Git blob identity checked against original local bytes.",
+    "First reconstructed log had an extra newline and was rejected by exact blob check before publication; corrected bytes matched original.",
+    "No main, shared register, core, firmware, calibration or other group changes."
+  ]
+}
