@@ -1,0 +1,263 @@
+{
+  "id": "GROUP03-ROM-PROFILE-01-HISTORICAL-CONSTRUCTOR-PROVENANCE",
+  "date": "2026-12-16",
+  "scope": "Source provenance for historical constructor configuration, not an executable configuration",
+  "inspectionHead": "21889b0c78c6fe1994e1f52e4bca1524173f9cf1",
+  "stockMain": "a12746d82580438387eb2fbb419f24ff79db10bb",
+  "requirements": {
+    "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-01-constructor-input-requirements-2026-12-16.json",
+    "blob": "075e38ccb9efdc972892bb7f417a05a311105931"
+  },
+  "local08AReview": {
+    "wrapper": "B01_15C05_RECOVERED_20261213_041244.zip",
+    "wrapperSha256": "959716299c2e950d24a1b9aadbcfcf7611d79ba8645d03ee5ddbccda31fad256",
+    "child": "docs/evidence/b01-eeprom-producer-intersection-2026-12-12/originals/B01_WARM_MAIN_08A_NATIVE_20261211_082116_497828.zip",
+    "childBytes": 10815,
+    "childSha256": "2ac2f2a99f3372b433ec711158c272b49c12413c9d9f965d345aeef6e1c886c1",
+    "childBlob": "c3335907bc52ec26418a3827d964b3f110e2c934",
+    "members": {
+      "runner.py": {
+        "sha256": "9d03c84f7721d01fe0185f0ed58cf60b2352eaca2b2cd041fe6ebc0e70571d7b",
+        "blob": "093a9a8af71213c2a519da87970c57e37e12a060"
+      },
+      "result.json": {
+        "sha256": "cca254394e0dd53b8be1195f2aa7f3f994f6f3cc74beae262e641b7a6cd9cac1",
+        "blob": "b61215efe0c3afadd69822780ed35ff6260a7d9e"
+      },
+      "full.log": {
+        "sha256": "aacf9b8533a9fab68c8fcdc6a3b2ab49f1ef22f051ab66d2d5759316e738e753",
+        "blob": "da77c2f8836cbeab4968c27624d6c8a570dac285"
+      }
+    },
+    "constructorLine": 96,
+    "clockDeclarationLine": 23,
+    "symbolSourceLine": 93,
+    "localChecks": {
+      "outerCRC": true,
+      "innerCRC": true,
+      "runnerHashMatchesDeclared": true,
+      "logHashMatchesDeclared": true,
+      "runnerAstParsed": true
+    },
+    "reportedPass": 4,
+    "reportedPlanned": 4,
+    "pin": "804af3afbc053940aba680dd3c234df2c558ce55"
+  },
+  "profiles": [
+    {
+      "partNumber": "04887050",
+      "lane": "B01",
+      "profile": {
+        "path": "docs/evidence/b01-warm-pass-history-2026-12-11/individual-profiles/04887050.v1.json",
+        "blob": "8955fb1e203d8b0706f65b59b62e0bf21af0cd44"
+      },
+      "identity": {
+        "bytes": 131072,
+        "sha256": "4d564f3b3a49b4e3eba838562c7001fe5fa10b82756cf4e57aae0019ed3138ef"
+      },
+      "historicalConstructorEvidence": {
+        "status": "DIRECT_HISTORICAL_CONSTRUCTOR_PROVENANCE",
+        "modelPin": "804af3afbc053940aba680dd3c234df2c558ce55",
+        "runner": {
+          "path": "docs/evidence/b01-warm-pass-history-2026-12-11/primary-10/runner.py",
+          "blob": "56aa52ada1487c1a75a1f2dade0af97184030be2",
+          "constructorLine": 144,
+          "clockDeclarationLine": 31,
+          "symbolSourceLine": 137
+        },
+        "result": {
+          "path": "docs/evidence/b01-warm-pass-history-2026-12-11/primary-10/result.json",
+          "blob": "1f8c4c67bf52dd43a5121b157780e79fec8242d4",
+          "pointers": [
+            "/cases/0",
+            "/cases/1",
+            "/cases/2",
+            "/cases/3"
+          ]
+        },
+        "symbolMapSource": "same part number",
+        "scope": "selected historical synthetic baseline only"
+      },
+      "individualCurrentConfiguration": "OPEN",
+      "runnable": false
+    },
+    {
+      "partNumber": "04887051",
+      "lane": "B01",
+      "profile": {
+        "path": "docs/evidence/b01-warm-pass-history-2026-12-11/individual-profiles/04887051.v1.json",
+        "blob": "9379a61a894e5a25a7e5d7c095e7781ea374b25d"
+      },
+      "identity": {
+        "bytes": 131072,
+        "sha256": "5bcb410b08030ba24973e72e352bfb7e1b456b28546cecba8d1de40c32aba8ec"
+      },
+      "historicalConstructorEvidence": {
+        "status": "DIRECT_HISTORICAL_CONSTRUCTOR_PROVENANCE_FAMILY_SYMBOL_SOURCE",
+        "modelPin": "804af3afbc053940aba680dd3c234df2c558ce55",
+        "archive": "docs/evidence/b01-eeprom-producer-intersection-2026-12-12/originals/B01_WARM_MAIN_08A_NATIVE_20261211_082116_497828.zip",
+        "archiveBlob": "c3335907bc52ec26418a3827d964b3f110e2c934",
+        "resultMember": "result.json",
+        "resultPointers": [
+          "/cases/0",
+          "/cases/1"
+        ],
+        "runnerMember": "runner.py",
+        "constructorLine": 96,
+        "symbolSourceLine": 93,
+        "clockDeclarationLine": 23,
+        "symbolMapSource": "04887050",
+        "scope": "two reported first-MainLoop-entry cases per ROM, no subsequent foreground pass; historical family-derived symbol map, not individually qualified"
+      },
+      "individualCurrentConfiguration": "OPEN",
+      "runnable": false
+    },
+    {
+      "partNumber": "05293013AC",
+      "lane": "B01",
+      "profile": {
+        "path": "docs/evidence/b01-warm-pass-history-2026-12-11/individual-profiles/05293013AC.v1.json",
+        "blob": "e1716a708008a34878a7382582b65a8d3fb4432c"
+      },
+      "identity": {
+        "bytes": 131072,
+        "sha256": "e2cd98527a32d0618d0c3f0bc0b637440d3a10e3447f93a51ae2fff49e539f23"
+      },
+      "historicalConstructorEvidence": {
+        "status": "HISTORICAL_RECOVERY_REFERENCES_ONLY",
+        "modelPin": "804af3afbc053940aba680dd3c234df2c558ce55",
+        "blockedDirectAttempts": 4,
+        "recovery": {
+          "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-02-recovery-delta.json",
+          "blob": "a509dea2d6a101c2a859f495d55bd34f9bc0b1b6",
+          "pointers": [
+            "/rows/1",
+            "/rows/3",
+            "/rows/6",
+            "/rows/7",
+            "/rows/8",
+            "/rows/9",
+            "/rows/11"
+          ]
+        },
+        "scope": "Do not attribute executed constructor configuration from blocked direct run; successful recovery runner bytes not reopened this cycle."
+      },
+      "individualCurrentConfiguration": "OPEN",
+      "runnable": false
+    },
+    {
+      "partNumber": "05293014AC",
+      "lane": "B01",
+      "profile": {
+        "path": "docs/evidence/b01-warm-pass-history-2026-12-11/individual-profiles/05293014AC.v1.json",
+        "blob": "b00f89f27f664b84b60eb5bc5dafe04f03ea21be"
+      },
+      "identity": {
+        "bytes": 131072,
+        "sha256": "504d2b0cd16be82dc8590188b55885e74e5107e45736d8d2d40fead4c373b487"
+      },
+      "historicalConstructorEvidence": {
+        "status": "DIRECT_HISTORICAL_CONSTRUCTOR_PROVENANCE_FAMILY_SYMBOL_SOURCE",
+        "modelPin": "804af3afbc053940aba680dd3c234df2c558ce55",
+        "archive": "docs/evidence/b01-eeprom-producer-intersection-2026-12-12/originals/B01_WARM_MAIN_08A_NATIVE_20261211_082116_497828.zip",
+        "archiveBlob": "c3335907bc52ec26418a3827d964b3f110e2c934",
+        "resultMember": "result.json",
+        "resultPointers": [
+          "/cases/2",
+          "/cases/3"
+        ],
+        "runnerMember": "runner.py",
+        "constructorLine": 96,
+        "symbolSourceLine": 93,
+        "clockDeclarationLine": 23,
+        "symbolMapSource": "05293013AC",
+        "scope": "two reported first-MainLoop-entry cases per ROM, no subsequent foreground pass; historical family-derived symbol map, not individually qualified"
+      },
+      "individualCurrentConfiguration": "OPEN",
+      "runnable": false
+    },
+    {
+      "partNumber": "05269854",
+      "lane": "B02",
+      "profile": {
+        "path": "docs/evidence/b01-warm-pass-history-2026-12-11/individual-profiles/05269854.v1.json",
+        "blob": "cab0e19bc30bfe9ab477c8f7c7b8f018e8c73f76"
+      },
+      "identity": {
+        "bytes": 131072,
+        "sha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38"
+      },
+      "historicalConstructorEvidence": {
+        "status": "SEPARATE_B02_PUBLICATION_SOURCE_ONLY",
+        "source": {
+          "path": "tools/stock_05269854_eeprom_producer_audit.py",
+          "commit": "443f7d9afa8c28fd87615e26b569e6d2b9f24ce8",
+          "blob": "611f7c031db7596654c21b8d24326e59281175c2",
+          "constructorLine": 38
+        },
+        "scope": "Different constructor contract; source publication is not proof of execution checkout; no primary artifact reopened for this evidence ID."
+      },
+      "individualCurrentConfiguration": "OPEN",
+      "runnable": false
+    }
+  ],
+  "counts": {
+    "profiles": 5,
+    "directHistoricalSourceLinkages": 3,
+    "indirectOrSeparateSourceLinkages": 2,
+    "newIndividualRuntimeFieldsClosed": 0,
+    "individualRuntimeProfilesQualified": 0
+  },
+  "checks": [
+    {
+      "name": "08A local child identity agrees with remote publication",
+      "pass": true
+    },
+    {
+      "name": "primary historical source pin",
+      "pass": true
+    },
+    {
+      "name": "primary source constructor and clock declarations located",
+      "pass": true
+    },
+    {
+      "name": "08A evidence four historical reported passes",
+      "pass": true
+    },
+    {
+      "name": "B02 audit publication source matches previously reconciled source",
+      "pass": true
+    },
+    {
+      "name": "B02 source uses separate constructor contract",
+      "pass": true
+    },
+    {
+      "name": "primary exact identity and four scoped passes",
+      "pass": true
+    },
+    {
+      "name": "primary 05293013AC blocked and recovery rows preserved",
+      "pass": true
+    },
+    {
+      "name": "five profiles with no unsupported promotion",
+      "pass": true
+    },
+    {
+      "name": "three direct historical source linkages and two non-direct",
+      "pass": true
+    }
+  ],
+  "passed": 10,
+  "total": 10,
+  "newExecutions": 0,
+  "additiveCoverage": 0,
+  "decision": "Preserve the original run context and identify its constructor source without copying historical synthetic inputs into individual current runtime profiles. Prioritize exact individual symbol-map provenance for the two sibling images; do not treat family-derived labels as an independent qualification.",
+  "limitations": [
+    "08A archive and runner were inspected locally in this turn: wrapper and child CRC, actual child SHA and declared runner/log hashes matched, Python AST parsed. Remote archive Git blob and length matched local child; remote SHA was not recomputed this turn.",
+    "Primary runner and result reopened through API. 05293013AC recovery source is documentary only in this turn. B02 source uses a separate constructor interface and no primary run artifact was reopened.",
+    "No model execution or new native credit, no physical qualification. No changes to firmware, calibration, model, main or other groups."
+  ]
+}
