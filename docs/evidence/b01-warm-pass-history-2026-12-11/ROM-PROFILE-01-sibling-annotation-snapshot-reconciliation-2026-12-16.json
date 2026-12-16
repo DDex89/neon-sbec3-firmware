@@ -1,0 +1,261 @@
+{
+  "id": "GROUP03-SIBLING-ANNOTATION-SNAPSHOT-RECONCILIATION",
+  "date": "2026-12-16",
+  "scope": "Documentary annotation snapshot identity and aggregate inventory reconciliation",
+  "inspectionHead": "4493ce99268a8149334dc5e131f4195e44af3663",
+  "stockMain": "a12746d82580438387eb2fbb419f24ff79db10bb",
+  "historicalStockPin": "804af3afbc053940aba680dd3c234df2c558ce55",
+  "recorePin": "b15be82d554c99a2c83444aa83eebfb6aad1347e",
+  "previous": {
+    "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-01-sibling-annotation-provenance-2026-12-16.json",
+    "blob": "f82f286a6fe007e7ef1572d3b3e465105ecfe574"
+  },
+  "generator": {
+    "path": "tools/port.py",
+    "commit": "a12746d82580438387eb2fbb419f24ff79db10bb",
+    "blob": "4e347207b0da57ab4673482cadd34b83b2e386af",
+    "serializationLines": [
+      618,
+      624
+    ],
+    "statisticsLines": [
+      635,
+      647
+    ]
+  },
+  "profiles": [
+    {
+      "partNumber": "04887051",
+      "artifacts": [
+        {
+          "path": "annotations/ports/04887051/labels.json",
+          "historicalBlob": "ed5208f39e01fe9e5320beb8af7cb060f6053502",
+          "currentBlob": "ed5208f39e01fe9e5320beb8af7cb060f6053502",
+          "recoreBlob": "ed5208f39e01fe9e5320beb8af7cb060f6053502",
+          "recoreSource": "previous cross-repository review"
+        },
+        {
+          "path": "annotations/ports/04887051/ram.json",
+          "historicalBlob": "40c8750e2be1eec42ee3e59538d1bc1bfa0327b2",
+          "currentBlob": "40c8750e2be1eec42ee3e59538d1bc1bfa0327b2",
+          "recoreBlob": "40c8750e2be1eec42ee3e59538d1bc1bfa0327b2",
+          "recoreSource": "previous cross-repository review"
+        },
+        {
+          "path": "annotations/ports/04887051/stats.json",
+          "historicalBlob": "76edd582570d64642e4edbf7da31c14cc14b316b",
+          "currentBlob": "76edd582570d64642e4edbf7da31c14cc14b316b",
+          "recoreBlob": "76edd582570d64642e4edbf7da31c14cc14b316b",
+          "recoreSource": "previous cross-repository review"
+        },
+        {
+          "path": "annotations/ports/04887051/bits.json",
+          "historicalBlob": "e5d4babe5d21f931c3039fadfe35b5ed430e6f0f",
+          "currentBlob": "e5d4babe5d21f931c3039fadfe35b5ed430e6f0f",
+          "recoreBlob": "e5d4babe5d21f931c3039fadfe35b5ed430e6f0f",
+          "recoreSource": "exact three-pin fetches in preceding batches"
+        },
+        {
+          "path": "annotations/ports/04887051/tables.json",
+          "historicalBlob": "b95a4bf04795edbf816eeba0b3da7b282beb5cf7",
+          "currentBlob": "b95a4bf04795edbf816eeba0b3da7b282beb5cf7",
+          "recoreBlob": "b95a4bf04795edbf816eeba0b3da7b282beb5cf7",
+          "recoreSource": "exact three-pin fetches in preceding batches"
+        },
+        {
+          "path": "annotations/ports/04887051/analysis.json",
+          "historicalBlob": "c051300189ff454c365bb0a96acdd4539e1bd471",
+          "currentBlob": "c051300189ff454c365bb0a96acdd4539e1bd471",
+          "recoreBlob": "c051300189ff454c365bb0a96acdd4539e1bd471",
+          "recoreSource": "exact three-pin fetches in preceding batches"
+        }
+      ],
+      "counts": {
+        "tables": {
+          "actual": 247,
+          "reported": 247,
+          "difference": 0
+        },
+        "scalars": {
+          "actual": 696,
+          "reported": 696,
+          "difference": 0
+        }
+      },
+      "labels": {
+        "actual": 398,
+        "reported": 397,
+        "reference": 680,
+        "difference": 1,
+        "metadataKeys": [
+          "_comment"
+        ],
+        "uniqueNames": 398
+      },
+      "disposition": "ANNOTATION_JSON_SNAPSHOT_IDENTITY_ESTABLISHED_SEMANTICS_OPEN"
+    },
+    {
+      "partNumber": "05293014AC",
+      "artifacts": [
+        {
+          "path": "annotations/ports/05293014AC/labels.json",
+          "historicalBlob": "a8636d7ca637fee44aca3e1f5157352dd1cc0e86",
+          "currentBlob": "a8636d7ca637fee44aca3e1f5157352dd1cc0e86",
+          "recoreBlob": "a8636d7ca637fee44aca3e1f5157352dd1cc0e86",
+          "recoreSource": "previous cross-repository review"
+        },
+        {
+          "path": "annotations/ports/05293014AC/ram.json",
+          "historicalBlob": "bb8df273afef508e2237ccbb4789cd912dde823a",
+          "currentBlob": "bb8df273afef508e2237ccbb4789cd912dde823a",
+          "recoreBlob": "bb8df273afef508e2237ccbb4789cd912dde823a",
+          "recoreSource": "previous cross-repository review"
+        },
+        {
+          "path": "annotations/ports/05293014AC/stats.json",
+          "historicalBlob": "ff2ccdcd9c5edbf80c05503693a8cfba1cf4ac52",
+          "currentBlob": "ff2ccdcd9c5edbf80c05503693a8cfba1cf4ac52",
+          "recoreBlob": "ff2ccdcd9c5edbf80c05503693a8cfba1cf4ac52",
+          "recoreSource": "previous cross-repository review"
+        },
+        {
+          "path": "annotations/ports/05293014AC/bits.json",
+          "historicalBlob": "e92e8b2a7fcf4ad3ee3dca6d367fc6c34102d29c",
+          "currentBlob": "e92e8b2a7fcf4ad3ee3dca6d367fc6c34102d29c",
+          "recoreBlob": "e92e8b2a7fcf4ad3ee3dca6d367fc6c34102d29c",
+          "recoreSource": "exact three-pin fetches in preceding batches"
+        },
+        {
+          "path": "annotations/ports/05293014AC/tables.json",
+          "historicalBlob": "928ab4c8aed10bbd65d3bac8856eeaeef18464cf",
+          "currentBlob": "928ab4c8aed10bbd65d3bac8856eeaeef18464cf",
+          "recoreBlob": "928ab4c8aed10bbd65d3bac8856eeaeef18464cf",
+          "recoreSource": "exact three-pin fetches in preceding batches"
+        },
+        {
+          "path": "annotations/ports/05293014AC/analysis.json",
+          "historicalBlob": "10d066702a3877396cce7281d6f1954680cc7d50",
+          "currentBlob": "10d066702a3877396cce7281d6f1954680cc7d50",
+          "recoreBlob": "10d066702a3877396cce7281d6f1954680cc7d50",
+          "recoreSource": "exact three-pin fetches in preceding batches"
+        }
+      ],
+      "counts": {
+        "tables": {
+          "actual": 241,
+          "reported": 241,
+          "difference": 0
+        },
+        "scalars": {
+          "actual": 702,
+          "reported": 702,
+          "difference": 0
+        }
+      },
+      "labels": {
+        "actual": 357,
+        "reported": 357,
+        "reference": 681,
+        "difference": 0,
+        "metadataKeys": [
+          "_comment"
+        ],
+        "uniqueNames": 357
+      },
+      "disposition": "ANNOTATION_JSON_SNAPSHOT_IDENTITY_ESTABLISHED_SEMANTICS_OPEN"
+    }
+  ],
+  "counts": {
+    "jsonArtifacts": 12,
+    "identicalAcrossThreePinnedRevisions": 12,
+    "labelCountDiscrepancies": 1
+  },
+  "discrepancy": {
+    "partNumber": "04887051",
+    "actualNonMetadataEntries": 398,
+    "recordedStatistics": 397,
+    "firstEstablishedAt": "804af3afbc053940aba680dd3c234df2c558ce55",
+    "disposition": "HISTORICAL_COUNT_INCONSISTENCY_CONFIRMED_ROOT_CAUSE_OPEN",
+    "commentExplanationExcluded": true,
+    "decision": "Report observed and declared counts separately. Do not alter generated annotation files or infer which entry caused the discrepancy."
+  },
+  "checks": [
+    {
+      "name": "annotations/ports/04887051/labels.json historical/current/previous identity",
+      "pass": true
+    },
+    {
+      "name": "annotations/ports/04887051/ram.json historical/current/previous identity",
+      "pass": true
+    },
+    {
+      "name": "annotations/ports/04887051/stats.json historical/current/previous identity",
+      "pass": true
+    },
+    {
+      "name": "04887051 table artifact agrees with observed three-pin comparison",
+      "pass": true
+    },
+    {
+      "name": "04887051 tables count recorded consistently",
+      "pass": true
+    },
+    {
+      "name": "04887051 scalars count recorded consistently",
+      "pass": true
+    },
+    {
+      "name": "annotations/ports/05293014AC/labels.json historical/current/previous identity",
+      "pass": true
+    },
+    {
+      "name": "annotations/ports/05293014AC/ram.json historical/current/previous identity",
+      "pass": true
+    },
+    {
+      "name": "annotations/ports/05293014AC/stats.json historical/current/previous identity",
+      "pass": true
+    },
+    {
+      "name": "05293014AC table artifact agrees with observed three-pin comparison",
+      "pass": true
+    },
+    {
+      "name": "05293014AC tables count recorded consistently",
+      "pass": true
+    },
+    {
+      "name": "05293014AC scalars count recorded consistently",
+      "pass": true
+    },
+    {
+      "name": "generator adds separate comment metadata",
+      "pass": true
+    },
+    {
+      "name": "generator statistics use collection length excluding separate comment",
+      "pass": true
+    },
+    {
+      "name": "generator writes labels before stats",
+      "pass": true
+    },
+    {
+      "name": "historical discrepancy one entry not comment",
+      "pass": true
+    },
+    {
+      "name": "second image label count consistent",
+      "pass": true
+    }
+  ],
+  "passed": 17,
+  "total": 17,
+  "newExecutions": 0,
+  "additiveCoverage": 0,
+  "limitations": [
+    "Six previously reviewed ReCore references reused; six additional JSON artifacts fetched at all three pins in this cycle. Twelve-file set covers the six named JSON categories per sibling, not all annotation material.",
+    "Generator source demonstrates intended counting convention, not the actual historical generation history. Root cause of one-entry discrepancy is unproven. No generator execution, ROM reads, semantic validation or profile promotion.",
+    "No main, shared registry, firmware, calibration or other group modifications."
+  ]
+}
