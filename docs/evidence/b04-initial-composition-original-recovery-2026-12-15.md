@@ -31,3 +31,18 @@ Independent local Python parser read all 77 log lines, validated 64 distinct PAS
 Also independently summed: 47360 checksum reads, 256 RSR reads, 256 bus reads, 96 modeled transfers, 8288 polls, 32 expected timeout observations, 124896 writes. All match historical report. Historical selected initial Reset composition primary evidence now verified; local original package recovery CLOSED. This is not a new CPU run or new unique coverage; no paired EEPROM, actual peripheral timing, full startup or HIL qualification.
 
 Publication: this manifest and recount only. Direct git ls-remote failed DNS resolution for github.com in this environment; binary ZIP and exact runner/log payloads have not been transferred to GitHub in this pass. Preserve original ZIP without repacking. Remote primary package publication remains OPEN. No firmware, calibration, shared model, CI, main, other group or central registry modifications.
+
+
+## 2026-12-16 — original primary publication CLOSED
+
+Evidence ID B04-INITIAL-COMPOSITION-PRIMARY-PUBLICATION-20261216. Owner PowerShell receipt B04_INITIAL_COMPOSITION_PUBLICATION.json (1385 bytes, SHA-256 ee92eda2a109a185b181d951bdf08a91edfc170fd5080fecf33ee4bf2fa01cb4) parsed locally. Receipt reports PUBLICATION_COMPLETE, native_runs=0, three verified files, commit c168c9af4e7663313d3c449915dc054f2fff3fff. Independent connector comparison against parent be33edbd7ac30d2b65d609516d7ff9688f7ae816 confirms exactly three added paths and no other changes. Current branch HEAD matched the receipt before this update.
+
+Retrieved all three remote files using base64 encoding, decoded the actual bytes and independently computed SHA-256 (implementation self-test on abc passed). All three original recorded digests and Git blob identities match:
+
+| Original payload | Bytes | SHA-256 | Git blob |
+|---|---:|---|---|
+| [Original ZIP](b04-initial-composition-original-recovery-2026-12-15/B04_FOUR_INITIAL_COMPOSITION_REPLAY_2026-12-10.zip) | 25063 | 6d101f400229f193e71c505f9fba641df7c635844d4063d673f5230878cbc3d7 | 5fceb4e1e025a36bba6cca798716aaba6ef11193 |
+| [Original runner](b04-initial-composition-original-recovery-2026-12-15/b04_four_initial_composition.py) | 5981 | ae31fc0dbdfd392e9d103e33a0676e2e42eae3b8fc1702ea42ab77a179da606a | 5c1edc817b25f0fbe8460e01adccc35b2bc7fa57 |
+| [Original log](b04-initial-composition-original-recovery-2026-12-15/B04_FOUR_INITIAL_COMPOSITION_2026-12-10.log) | 22207 | 85c17c6c587aa5491973949b1b6dcba1c084c14c69511ddf35f33842faf2bf57 | 199c186ca740541f1e3dd8d4f0808291f20824dc |
+
+This supersedes the earlier pending publication status. Original archive recovered and published; remote SHA-256 3/3 and blob identity 3/3 independently verified. Historical 64 selected initial compositions retain their existing scope; no rerun and no additional native coverage. Full Reset-to-First-Main, E2.4–6, matched EEPROM and complete lifecycle remain OPEN. No firmware, model, calibration, CI, main, registry or other-group changes.
