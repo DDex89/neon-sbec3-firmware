@@ -1,0 +1,36 @@
+{
+  "id": "GROUP03-POPULATED-OWNERSHIP-PREFLIGHT",
+  "inspectionHead": "0a6ae9e7bcca49fc6a027ae45377deee5de1d2a2",
+  "modelPin": "a12746d82580438387eb2fbb419f24ff79db10bb",
+  "scope": "Non-operational host data ownership; no instruction execution",
+  "runner": {
+    "path": "tools/qualification/group03_populated_ownership.py",
+    "blob": "60bb611897e948ca4f1aa961658f9a29a6b74aab",
+    "sha256": "93901375f830fa97299f635e985ec39fd401750c5e3e78f99df48ebed2e97e00"
+  },
+  "factory": {
+    "path": "tools/qualification/group03_session_factory_current.py",
+    "blob": "40fe6d2ee4a6b7051734a3dd6c77e3265d7897f5",
+    "sha256": "a908700801140acf1fd0d9d1bb22db1d0f0836908b4dc23c649419050ea648a8"
+  },
+  "ownershipHelper": {
+    "blob": "d641f967cddb26d912c28b6d04240a31994b241a",
+    "sha256": "7ca68615689fbdceef883165b7dcf85656c6815d55d899085ba8e222ba7051f2"
+  },
+  "localToy": {
+    "path": "docs/evidence/b01-warm-pass-history-2026-12-11/populated-ownership/toy-result.json",
+    "blob": "d46427a1db0c7301e3784f68c33bfa69e5108142",
+    "sha256": "f198afff48e916a154fd8094474ae34992194a1d72c7a7291a48e32f46405934",
+    "passed": 29,
+    "total": 29,
+    "syntaxCheck": "PASS"
+  },
+  "currentActual": "OPEN",
+  "limitations": [
+    "Populated edge and ADC inputs are inert markers, not operational configurations. Symbol map remains empty deliberately; no real profile or runtime behavior qualified.",
+    "Local actual model acquisition blocked by DNS. Toy test ran on Python 3.13.5 using exact archived factory and ownership helper. Actual constructor probe requires separate owner result.",
+    "Overlapping host assertions; no new native or independent historical coverage."
+  ],
+  "newNativeExecutions": 0,
+  "additiveCoverage": 0
+}
