@@ -1,0 +1,63 @@
+{
+  "pin": "a12746d82580438387eb2fbb419f24ff79db10bb",
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "result": {
+    "checks": {
+      "adc_in_initial_equal": true,
+      "adc_in_isolated": true,
+      "adc_in_owned": true,
+      "caller_mutation_isolated": true,
+      "different_models": true,
+      "different_segments": true,
+      "different_timeline": true,
+      "edges_initial_equal": true,
+      "edges_isolated": true,
+      "edges_owned": true,
+      "eq_initial_equal": true,
+      "eq_isolated": true,
+      "eq_owned": true,
+      "fresh_inputs": true,
+      "fresh_model": true,
+      "fresh_timeline": true,
+      "invalid_0": true,
+      "invalid_1": true,
+      "invalid_2": true,
+      "invalid_3": true,
+      "invalid_never_constructed": true,
+      "pin_initial_equal": true,
+      "pin_isolated": true,
+      "pin_owned": true,
+      "same_initial_segments": true,
+      "timeline_mutation_isolated": true,
+      "zero_steps": true
+    },
+    "cpu_steps": 0,
+    "passed": 27,
+    "total": 27
+  },
+  "scope": "pinned model constructor only",
+  "script_sha256": "a908700801140acf1fd0d9d1bb22db1d0f0836908b4dc23c649419050ea648a8",
+  "sources": {
+    "cpu16.py": {
+      "blob": "9da4a5068bda97cd35f7b0f7556c166edeee2085",
+      "sha256": "b4f2055a5c6beb8e3e8428bfd698806967778ee0251c32931803bf4dd173554b"
+    },
+    "cpu16_isa.json": {
+      "blob": "7cc7427ae08bd042e4ec007aab8f3458257d5742",
+      "sha256": "5bf6ed07b3119568add9095577be23844a4555117dd4c9e6c635612e68f6b6b3"
+    },
+    "cpu16frames.py": {
+      "blob": "2fb85ac8b83fe8a4d273b88a4c53fc2bfc3c8ae7",
+      "sha256": "14983e26975db80c9a75cf3a0263add070b6aca746c6644394151b9b8eca2f91"
+    },
+    "cpu16sim.py": {
+      "blob": "6d3b53e241085d4f686af59a06cb5a3c05315d37",
+      "sha256": "4b9a98a78d52b0a02cd6a5a7200fe2e5973cbe0cc2c93040f11a635a97d76639"
+    },
+    "crank_cam_fixture.py": {
+      "blob": "095e72114092887429cb8c0abbbee068cd15514f",
+      "sha256": "7b125f6aa3cf07f5e4017b18e921e9905179bd797c9f3ba82e4af82726c84466"
+    }
+  },
+  "status": "PASS"
+}
