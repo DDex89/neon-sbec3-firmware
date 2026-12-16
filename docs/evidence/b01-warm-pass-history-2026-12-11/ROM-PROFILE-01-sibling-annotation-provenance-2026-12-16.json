@@ -1,0 +1,281 @@
+{
+  "id": "GROUP03-ROM-PROFILE-01-SIBLING-ANNOTATION-PROVENANCE",
+  "date": "2026-12-16",
+  "scope": "Read-only individual annotation provenance and inventory consistency; no executable symbol-map construction",
+  "inspectionHead": "6adb34438a58b56844d964221c20f697dc531a6b",
+  "stockMain": "a12746d82580438387eb2fbb419f24ff79db10bb",
+  "recorePin": "b15be82d554c99a2c83444aa83eebfb6aad1347e",
+  "previous": {
+    "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-01-historical-constructor-provenance-2026-12-16.json",
+    "blob": "790deac9b3efdd9b1f646a692dccbf383e39bbcc"
+  },
+  "profiles": [
+    {
+      "partNumber": "04887051",
+      "historicalFamilySource": "04887050",
+      "individualProfile": {
+        "path": "docs/evidence/b01-warm-pass-history-2026-12-11/individual-profiles/04887051.v1.json",
+        "blob": "9379a61a894e5a25a7e5d7c095e7781ea374b25d"
+      },
+      "reportedRomSha256": "5bcb410b08030ba24973e72e352bfb7e1b456b28546cecba8d1de40c32aba8ec",
+      "artifacts": [
+        {
+          "path": "annotations/ports/04887051/labels.json",
+          "stockBlob": "ed5208f39e01fe9e5320beb8af7cb060f6053502",
+          "recoreBlob": "ed5208f39e01fe9e5320beb8af7cb060f6053502",
+          "identical": true
+        },
+        {
+          "path": "annotations/ports/04887051/ram.json",
+          "stockBlob": "40c8750e2be1eec42ee3e59538d1bc1bfa0327b2",
+          "recoreBlob": "40c8750e2be1eec42ee3e59538d1bc1bfa0327b2",
+          "identical": true
+        },
+        {
+          "path": "annotations/ports/04887051/stats.json",
+          "stockBlob": "76edd582570d64642e4edbf7da31c14cc14b316b",
+          "recoreBlob": "76edd582570d64642e4edbf7da31c14cc14b316b",
+          "identical": true
+        }
+      ],
+      "annotationCounts": {
+        "labels": {
+          "actual": 398,
+          "reported": 397,
+          "reference": 680,
+          "difference": 1,
+          "metadataKeys": [
+            "_comment"
+          ],
+          "uniqueNames": 398
+        },
+        "ram": {
+          "actual": 877,
+          "reported": 877,
+          "reference": 1871,
+          "difference": 0,
+          "metadataKeys": [
+            "_comment"
+          ],
+          "uniqueNames": 877
+        }
+      },
+      "reportedPortCoverage": {
+        "routinesMatched": 297,
+        "routinesReference": 657,
+        "instructionsMapped": 15417,
+        "instructionsReference": 43370
+      },
+      "calibrationDiffSummary": {
+        "path": "docs/diffs/04887050_04887051.md",
+        "blob": "ca1dbcfc1612f6846bd102d446833470460b9a73",
+        "total": 939,
+        "tableBytes": 620,
+        "tables": 58,
+        "constantBytes": 118,
+        "constants": 118,
+        "codeBytes": 0,
+        "elsewhere": 201
+      },
+      "disposition": "INDIVIDUAL_ANNOTATION_ARTIFACTS_LOCATED_IDENTITY_VERIFIED_SEMANTICS_OPEN",
+      "runnable": false
+    },
+    {
+      "partNumber": "05293014AC",
+      "historicalFamilySource": "05293013AC",
+      "individualProfile": {
+        "path": "docs/evidence/b01-warm-pass-history-2026-12-11/individual-profiles/05293014AC.v1.json",
+        "blob": "b00f89f27f664b84b60eb5bc5dafe04f03ea21be"
+      },
+      "reportedRomSha256": "504d2b0cd16be82dc8590188b55885e74e5107e45736d8d2d40fead4c373b487",
+      "artifacts": [
+        {
+          "path": "annotations/ports/05293014AC/labels.json",
+          "stockBlob": "a8636d7ca637fee44aca3e1f5157352dd1cc0e86",
+          "recoreBlob": "a8636d7ca637fee44aca3e1f5157352dd1cc0e86",
+          "identical": true
+        },
+        {
+          "path": "annotations/ports/05293014AC/ram.json",
+          "stockBlob": "bb8df273afef508e2237ccbb4789cd912dde823a",
+          "recoreBlob": "bb8df273afef508e2237ccbb4789cd912dde823a",
+          "identical": true
+        },
+        {
+          "path": "annotations/ports/05293014AC/stats.json",
+          "stockBlob": "ff2ccdcd9c5edbf80c05503693a8cfba1cf4ac52",
+          "recoreBlob": "ff2ccdcd9c5edbf80c05503693a8cfba1cf4ac52",
+          "identical": true
+        }
+      ],
+      "annotationCounts": {
+        "labels": {
+          "actual": 357,
+          "reported": 357,
+          "reference": 681,
+          "difference": 0,
+          "metadataKeys": [
+            "_comment"
+          ],
+          "uniqueNames": 357
+        },
+        "ram": {
+          "actual": 955,
+          "reported": 955,
+          "reference": 1871,
+          "difference": 0,
+          "metadataKeys": [
+            "_comment"
+          ],
+          "uniqueNames": 955
+        }
+      },
+      "reportedPortCoverage": {
+        "routinesMatched": 320,
+        "routinesReference": 657,
+        "instructionsMapped": 16963,
+        "instructionsReference": 43370
+      },
+      "calibrationDiffSummary": {
+        "path": "docs/diffs/05293013AC_05293014AC.md",
+        "blob": "83d7631c6f3008d1865bceacb98b7e447a6340f9",
+        "total": 955,
+        "tableBytes": 633,
+        "tables": 58,
+        "constantBytes": 121,
+        "constants": 121,
+        "codeBytes": 0,
+        "elsewhere": 201
+      },
+      "disposition": "INDIVIDUAL_ANNOTATION_ARTIFACTS_LOCATED_IDENTITY_VERIFIED_SEMANTICS_OPEN",
+      "runnable": false
+    }
+  ],
+  "counts": {
+    "profiles": 2,
+    "crossRepositoryArtifactPairs": 6,
+    "identicalPairs": 6,
+    "annotationCountDiscrepancies": 1,
+    "individualRuntimeFieldsClosed": 0
+  },
+  "checks": [
+    {
+      "name": "04887051 labels.json exact cross-repository blob",
+      "pass": true
+    },
+    {
+      "name": "04887051 ram.json exact cross-repository blob",
+      "pass": true
+    },
+    {
+      "name": "04887051 stats.json exact cross-repository blob",
+      "pass": true
+    },
+    {
+      "name": "04887051 reported ROM identity",
+      "pass": true
+    },
+    {
+      "name": "04887051 historical parent agrees with hand annotation source",
+      "pass": true
+    },
+    {
+      "name": "04887051 labels string-only distinct names",
+      "pass": true
+    },
+    {
+      "name": "04887051 labels only expected metadata",
+      "pass": true
+    },
+    {
+      "name": "04887051 labels count gap explicitly identified",
+      "pass": true
+    },
+    {
+      "name": "04887051 ram string-only distinct names",
+      "pass": true
+    },
+    {
+      "name": "04887051 ram only expected metadata",
+      "pass": true
+    },
+    {
+      "name": "04887051 ram count gap explicitly identified",
+      "pass": true
+    },
+    {
+      "name": "04887051 published difference partition",
+      "pass": true
+    },
+    {
+      "name": "04887051 published code difference zero",
+      "pass": true
+    },
+    {
+      "name": "05293014AC labels.json exact cross-repository blob",
+      "pass": true
+    },
+    {
+      "name": "05293014AC ram.json exact cross-repository blob",
+      "pass": true
+    },
+    {
+      "name": "05293014AC stats.json exact cross-repository blob",
+      "pass": true
+    },
+    {
+      "name": "05293014AC reported ROM identity",
+      "pass": true
+    },
+    {
+      "name": "05293014AC historical parent agrees with hand annotation source",
+      "pass": true
+    },
+    {
+      "name": "05293014AC labels string-only distinct names",
+      "pass": true
+    },
+    {
+      "name": "05293014AC labels only expected metadata",
+      "pass": true
+    },
+    {
+      "name": "05293014AC labels count gap explicitly identified",
+      "pass": true
+    },
+    {
+      "name": "05293014AC ram string-only distinct names",
+      "pass": true
+    },
+    {
+      "name": "05293014AC ram only expected metadata",
+      "pass": true
+    },
+    {
+      "name": "05293014AC ram count gap explicitly identified",
+      "pass": true
+    },
+    {
+      "name": "05293014AC published difference partition",
+      "pass": true
+    },
+    {
+      "name": "05293014AC published code difference zero",
+      "pass": true
+    },
+    {
+      "name": "exactly two sibling profiles",
+      "pass": true
+    }
+  ],
+  "passed": 27,
+  "total": 27,
+  "newExecutions": 0,
+  "additiveCoverage": 0,
+  "decision": "Use the separately published annotation artifacts as documentary provenance, not as verified constructor inputs. Preserve the one-entry label-count discrepancy for review. Shared artifact bytes do not supply independent semantic validation. Do not promote either runtime profile.",
+  "limitations": [
+    "The comparison concerns exact Stock group branch and pinned ReCore annotation files; no fresh original ROM hash or independent annotation-address validation. Published calibration comparison counts are quoted from existing reports, not recomputed from ROMs.",
+    "The 04887051 labels count differs by one from stats; not silently corrected. Port coverage is partial. No symbol map or operational parameters exported here.",
+    "No model execution, firmware, calibration, main, other group or shared registry modification."
+  ]
+}
