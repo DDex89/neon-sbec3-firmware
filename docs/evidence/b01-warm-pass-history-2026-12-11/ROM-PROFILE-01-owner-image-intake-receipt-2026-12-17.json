@@ -1,0 +1,88 @@
+{
+  "id": "GROUP03-OWNER-IMAGE-INTAKE-RECEIPT",
+  "date": "2026-12-17",
+  "inspectionHead": "52703c7891c662445c1d7afd39b8a88068c21327",
+  "scope": "Owner-local exact-image identity evidence, sanitized receipt; not a ROM upload or runtime qualification",
+  "archive": {
+    "name": "GROUP03_ROM_IDENTITY_20261217_060630_763280Z.zip",
+    "bytes": 1774,
+    "sha256": "48999a6d2ed8744b57ed99923189b89c3762a6a98e049a0895fdd55e9c621c2f",
+    "crcVerified": true,
+    "resultSha256": "fae25ba1e57e49f818079787887b12d197e2eadb6edc8ead040dafd8b4fe769d",
+    "resultDigestMatchesManifest": true,
+    "utc": "2026-12-17T06:06:30.762773+00:00"
+  },
+  "script": {
+    "sha256": "e09e5344fa84d2cd37f121129467cd190db0722450b2795dcdffc26e4e601bff",
+    "matchesDeliveredScript": true
+  },
+  "catalogue": {
+    "path": "roms/README.md",
+    "blob": "15e1b33b1b4506e1db919eae96b637aac0ca9807"
+  },
+  "images": [
+    {
+      "partNumber": "04887050",
+      "bytes": 131072,
+      "sha256": "4d564f3b3a49b4e3eba838562c7001fe5fa10b82756cf4e57aae0019ed3138ef",
+      "reportedMatchingLocations": 2,
+      "reportedLooseFileAvailable": true,
+      "ownerReportedHashMatchesCatalogue": true
+    },
+    {
+      "partNumber": "04887051",
+      "bytes": 131072,
+      "sha256": "5bcb410b08030ba24973e72e352bfb7e1b456b28546cecba8d1de40c32aba8ec",
+      "reportedMatchingLocations": 2,
+      "reportedLooseFileAvailable": true,
+      "ownerReportedHashMatchesCatalogue": true
+    },
+    {
+      "partNumber": "05293013AC",
+      "bytes": 131072,
+      "sha256": "e2cd98527a32d0618d0c3f0bc0b637440d3a10e3447f93a51ae2fff49e539f23",
+      "reportedMatchingLocations": 2,
+      "reportedLooseFileAvailable": true,
+      "ownerReportedHashMatchesCatalogue": true
+    },
+    {
+      "partNumber": "05293014AC",
+      "bytes": 131072,
+      "sha256": "504d2b0cd16be82dc8590188b55885e74e5107e45736d8d2d40fead4c373b487",
+      "reportedMatchingLocations": 2,
+      "reportedLooseFileAvailable": true,
+      "ownerReportedHashMatchesCatalogue": true
+    },
+    {
+      "partNumber": "05269854",
+      "bytes": 131072,
+      "sha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38",
+      "reportedMatchingLocations": 4,
+      "reportedLooseFileAvailable": true,
+      "ownerReportedHashMatchesCatalogue": true
+    }
+  ],
+  "counts": {
+    "profilesFound": 5,
+    "locations": 12,
+    "candidatesHashed": 492,
+    "zipArchivesRead": 438,
+    "skippedArchives": 19,
+    "errors": 0,
+    "wrongNamed": 0,
+    "missing": 0
+  },
+  "disposition": {
+    "ownerLocalIdentityEvidence": "PASS_5_OF_5",
+    "independentCloudBinaryRehash": "NOT_PERFORMED",
+    "runtimeProfilesQualified": 0,
+    "physical": "OPEN",
+    "nativeExecutions": 0,
+    "additiveCoverage": 0
+  },
+  "limitations": [
+    "Receipt contents checked against the pinned catalogue and original report manifest; no ROM payload present, no independent cloud rehash of original images.",
+    "Local absolute paths and skipped non-project materials omitted intentionally from publication. Skipped archives do not prevent five exact identities from being found.",
+    "No automatic runtime admission or state restore authorization; main and other groups untouched."
+  ]
+}
