@@ -34,3 +34,7 @@ read from your own controller with SBECBootLoader works as well.
 `05269854.bin`: owner-read 1996 PL 2.0 SOHC, ATX 3-speed FWD, BUX/ECE, family A. [Byte-identical stock build and limited XDF](../docs/catalogue/05269854.md) for static research. Original FLASH, EEPROM and the diagnostic report are kept in a private archive.
 
 `05269854.bin`: считан с ЭБУ PL 1996, 2.0 SOHC, ATX 3-ступ., FWD, BUX/ECE, семейство A. [Побайтно идентичная сборка и ограниченный XDF](../docs/catalogue/05269854.md) для статического анализа. Оригиналы FLASH, EEPROM и отчёт хранятся в закрытом архиве.
+
+## Reference identity and profile intake
+
+[Machine-readable identity and profile status](reference-identities.json) / [guide](REFERENCE_CATALOGUE.md). The owner-local host receipts do not qualify operational runtime profiles. ROM images remain excluded.

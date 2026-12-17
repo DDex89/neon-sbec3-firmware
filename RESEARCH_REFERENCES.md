@@ -533,3 +533,7 @@ See [consolidated CAL status](docs/en/05269854-calibration-discovery-status.md) 
 - [CPU16-NOMINAL-REMAINING-INVENTORY-20261207](https://github.com/DDex89/ECU-Test-Bench/commit/74bb7a0c4aac88545ded1d840cd6393443c521eb): pinned remaining evidence inventory, 7010 reconciliation checks PASS; 842 historical matrix rows, 793 fixed forms, 130 admitted, 663 pending in 16 disjoint reporting groups. ALU 324, memory 128, Q03 RMW 121. No new CPU executions, admission, semantic proof or measured timing. [JSON registry](https://github.com/DDex89/ECU-Test-Bench/commit/eea3f5edd566a66cd26172c4b8c6580a5876f09a). Inventory closed for the pinned snapshot.
 
 - [CPU16-NOMINAL-ALU-324-PREPARED-20261207](https://github.com/DDex89/ECU-Test-Bench/commit/51f3faa09a647c5d623f405b17bede9026747c4f): 324 disjoint fixed forms, exact historical ALU and numerical oracle source identities, 209952 planned completions / 1254528 nominal CLT, offline runner compiled and source blob verified. Current 130/793; prospective 454/793 after native admission. [JSON registry](https://github.com/DDex89/ECU-Test-Bench/commit/7f90d64d10764e0fae1df030bfd1b3067d3230d5). Native replay pending; no changes to core, firmware, calibration, CI or hardware.
+
+## Research intake supplement — 2026-12-17
+
+[Repository-specific reference supplement](docs/en/research-intake-2026-12-17.md) — additive documentary references and applicability limits; no new firmware or hardware qualification.

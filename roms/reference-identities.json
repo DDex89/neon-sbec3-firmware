@@ -1,0 +1,247 @@
+{
+  "schema": 1,
+  "architecture": "CPU16",
+  "catalogue": {
+    "ref": "a12746d82580438387eb2fbb419f24ff79db10bb",
+    "path": "roms/README.md",
+    "blob": "15e1b33b1b4506e1db919eae96b637aac0ca9807"
+  },
+  "receiptCommit": "8aceb503811e94151c1c9a357a65a2078ac130d9",
+  "receiptSources": [
+    {
+      "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-01-owner-image-intake-receipt-2026-12-17.json",
+      "blob": "1100a6db3fc94e353400ff446be4dc2edc946a6a"
+    },
+    {
+      "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-05-owner-constructor-admission-receipt-2026-12-17.json",
+      "blob": "a7d3b60a9a87ca49b78e89546d4ced7e828c1250"
+    },
+    {
+      "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-06-sibling-candidate-admission-owner-receipt-2026-12-17.json",
+      "blob": "2d60c707dbae7f5e584ad55ea4524763076b3290"
+    }
+  ],
+  "rows": [
+    {
+      "partNumber": "04887050",
+      "bytes": 131072,
+      "sha256": "4d564f3b3a49b4e3eba838562c7001fe5fa10b82756cf4e57aae0019ed3138ef",
+      "filename": "04887050.bin",
+      "ownerIdentityReceipt": "MATCH_REPORTED",
+      "inertBaseConstructor": {
+        "status": "HOST_PASS",
+        "symbolCount": 988,
+        "symbolScope": "INDIVIDUAL_PINNED_EQUATES",
+        "cpuSteps": 0
+      },
+      "siblingCandidate": null,
+      "operationalRuntimeProfile": "OPEN"
+    },
+    {
+      "partNumber": "04887051",
+      "bytes": 131072,
+      "sha256": "5bcb410b08030ba24973e72e352bfb7e1b456b28546cecba8d1de40c32aba8ec",
+      "filename": "04887051.bin",
+      "ownerIdentityReceipt": "MATCH_REPORTED",
+      "inertBaseConstructor": {
+        "status": "HOST_PASS",
+        "symbolCount": 0,
+        "symbolScope": "EMPTY_NO_FAMILY_TRANSFER",
+        "cpuSteps": 0
+      },
+      "siblingCandidate": {
+        "status": "CANDIDATE_HOST_PASS",
+        "parent": "04887050",
+        "symbolCountIncludingMetadata": 878,
+        "unknownMux": [
+          {
+            "offset": 790,
+            "channel": 1,
+            "select": 4
+          },
+          {
+            "offset": 798,
+            "channel": 2,
+            "select": 6
+          },
+          {
+            "offset": 837,
+            "channel": 1,
+            "select": 3
+          },
+          {
+            "offset": 838,
+            "channel": 2,
+            "select": 3
+          },
+          {
+            "offset": 808,
+            "channel": 2,
+            "select": 7
+          }
+        ],
+        "matchingSpans": 5,
+        "differingSpans": [
+          "fault_table"
+        ],
+        "cpuSteps": 0
+      },
+      "operationalRuntimeProfile": "OPEN"
+    },
+    {
+      "partNumber": "05007038",
+      "bytes": 131072,
+      "sha256": "82581758ea9cfbe3f45e01e27b425a1569caa99b6170c1f88fd6cdab9694f651",
+      "filename": "05007038.bin",
+      "ownerIdentityReceipt": "NOT_IN_THIS_RECEIPT",
+      "inertBaseConstructor": null,
+      "siblingCandidate": null,
+      "operationalRuntimeProfile": "NOT_ASSESSED_BY_THIS_INTAKE"
+    },
+    {
+      "partNumber": "05032017AA",
+      "bytes": 262144,
+      "sha256": "0b6be604c5220be79236bfa92bbccf1e87c4726a52a09708e733f39fa3e980a4",
+      "filename": "05032017AA.bin",
+      "ownerIdentityReceipt": "NOT_IN_THIS_RECEIPT",
+      "inertBaseConstructor": null,
+      "siblingCandidate": null,
+      "operationalRuntimeProfile": "NOT_ASSESSED_BY_THIS_INTAKE"
+    },
+    {
+      "partNumber": "05269833AH",
+      "bytes": 262144,
+      "sha256": "91cb7e264c3cc657153ccab9c8137ef2ae12d96ce5dae670ed29a4a3ed6af9da",
+      "filename": "05269833AH.bin",
+      "ownerIdentityReceipt": "NOT_IN_THIS_RECEIPT",
+      "inertBaseConstructor": null,
+      "siblingCandidate": null,
+      "operationalRuntimeProfile": "NOT_ASSESSED_BY_THIS_INTAKE"
+    },
+    {
+      "partNumber": "05269833AI",
+      "bytes": 262144,
+      "sha256": "37101ef3beed81f736004091597991b0876fd4085f91479fbaec2b69561d66fd",
+      "filename": "05269833AI.bin",
+      "ownerIdentityReceipt": "NOT_IN_THIS_RECEIPT",
+      "inertBaseConstructor": null,
+      "siblingCandidate": null,
+      "operationalRuntimeProfile": "NOT_ASSESSED_BY_THIS_INTAKE"
+    },
+    {
+      "partNumber": "05269834AJ",
+      "bytes": 262144,
+      "sha256": "936d4a4fb642824c13a29b67d426ec562623260f4b1c072c557891f4d4e991d3",
+      "filename": "05269834AJ.bin",
+      "ownerIdentityReceipt": "NOT_IN_THIS_RECEIPT",
+      "inertBaseConstructor": null,
+      "siblingCandidate": null,
+      "operationalRuntimeProfile": "NOT_ASSESSED_BY_THIS_INTAKE"
+    },
+    {
+      "partNumber": "05269854",
+      "bytes": 131072,
+      "sha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38",
+      "filename": "05269854.bin",
+      "ownerIdentityReceipt": "MATCH_REPORTED",
+      "inertBaseConstructor": {
+        "status": "HOST_PASS",
+        "symbolCount": 124,
+        "symbolScope": "INDIVIDUAL_PINNED_EQUATES",
+        "cpuSteps": 0
+      },
+      "siblingCandidate": null,
+      "operationalRuntimeProfile": "OPEN"
+    },
+    {
+      "partNumber": "05293013AC",
+      "bytes": 131072,
+      "sha256": "e2cd98527a32d0618d0c3f0bc0b637440d3a10e3447f93a51ae2fff49e539f23",
+      "filename": "05293013AC.bin",
+      "ownerIdentityReceipt": "MATCH_REPORTED",
+      "inertBaseConstructor": {
+        "status": "HOST_PASS",
+        "symbolCount": 1066,
+        "symbolScope": "INDIVIDUAL_PINNED_EQUATES",
+        "cpuSteps": 0
+      },
+      "siblingCandidate": null,
+      "operationalRuntimeProfile": "OPEN"
+    },
+    {
+      "partNumber": "05293014AC",
+      "bytes": 131072,
+      "sha256": "504d2b0cd16be82dc8590188b55885e74e5107e45736d8d2d40fead4c373b487",
+      "filename": "05293014AC.bin",
+      "ownerIdentityReceipt": "MATCH_REPORTED",
+      "inertBaseConstructor": {
+        "status": "HOST_PASS",
+        "symbolCount": 0,
+        "symbolScope": "EMPTY_NO_FAMILY_TRANSFER",
+        "cpuSteps": 0
+      },
+      "siblingCandidate": {
+        "status": "CANDIDATE_HOST_PASS",
+        "parent": "05293013AC",
+        "symbolCountIncludingMetadata": 956,
+        "unknownMux": [
+          {
+            "offset": 813,
+            "channel": 1,
+            "select": 4
+          },
+          {
+            "offset": 821,
+            "channel": 2,
+            "select": 6
+          },
+          {
+            "offset": 863,
+            "channel": 1,
+            "select": 3
+          },
+          {
+            "offset": 864,
+            "channel": 2,
+            "select": 3
+          },
+          {
+            "offset": 831,
+            "channel": 2,
+            "select": 7
+          }
+        ],
+        "matchingSpans": 5,
+        "differingSpans": [
+          "fault_table"
+        ],
+        "cpuSteps": 0
+      },
+      "operationalRuntimeProfile": "OPEN"
+    },
+    {
+      "partNumber": "05293148AA",
+      "bytes": 131072,
+      "sha256": "1c39aaef1f4702d2c4aeb1c35612083495a25a243705c62e99df11ba4ecb3951",
+      "filename": "05293148AA.bin",
+      "ownerIdentityReceipt": "NOT_IN_THIS_RECEIPT",
+      "inertBaseConstructor": null,
+      "siblingCandidate": null,
+      "operationalRuntimeProfile": "NOT_ASSESSED_BY_THIS_INTAKE"
+    },
+    {
+      "partNumber": "05293190AC",
+      "bytes": 262144,
+      "sha256": "f7d154bebd58973b2e57dfca394391320c7d60e7af79af1cd1ad83e829d505ea",
+      "filename": "05293190AC.bin",
+      "ownerIdentityReceipt": "NOT_IN_THIS_RECEIPT",
+      "inertBaseConstructor": null,
+      "siblingCandidate": null,
+      "operationalRuntimeProfile": "NOT_ASSESSED_BY_THIS_INTAKE"
+    }
+  ],
+  "scope": "Catalogue metadata and owner-reported inert constructor status only; no independent raw byte rehash or native execution. Historical/native evidence for other ROMs not assessed by this intake.",
+  "rawImagesIncluded": false,
+  "newNativeExecutions": 0,
+  "newUniqueCoverage": 0
+}
