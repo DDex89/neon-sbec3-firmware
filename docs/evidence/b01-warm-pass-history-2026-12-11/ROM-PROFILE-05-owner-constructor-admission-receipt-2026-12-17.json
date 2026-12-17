@@ -1,0 +1,152 @@
+{
+  "id": "GROUP03-CURRENT-BASE-CONSTRUCTOR-ADMISSION-RECEIPT",
+  "date": "2026-12-17",
+  "inspectionHead": "bf458702fd35a5b9a64def2b41cdb07ca8286961",
+  "scope": "Owner-local pinned base Bench host constructor, inert synthetic fixture with original exact images; not operational runtime or subclass qualification",
+  "modelPin": "a12746d82580438387eb2fbb419f24ff79db10bb",
+  "factoryPin": "52703c7891c662445c1d7afd39b8a88068c21327",
+  "archive": {
+    "name": "GROUP03_ROM_CONSTRUCTOR_ADMISSION_20261217_061250_073705Z.zip",
+    "bytes": 2626,
+    "sha256": "33bf612f80101e46de8b20820c58ecf280f59206a0b0df4bbda3c642cb7ea0ec",
+    "resultSha256": "a4693be9936830dd9137c2a2f23918766815686cebeca26f951008c92b9482d8",
+    "crcVerified": true,
+    "manifestVerified": true,
+    "reportedUtc": "2026-12-17T06:12:50.073526+00:00"
+  },
+  "script": {
+    "sha256": "7a7cedb353f8ebbed3b7582955b1c34974021c1d2dc62b2cbe490c3c4d9dcdf1",
+    "localFileHashMatches": true,
+    "rerunSyntheticStub": {
+      "passed": 22,
+      "total": 22
+    }
+  },
+  "priorReceipt": {
+    "sha256": "48999a6d2ed8744b57ed99923189b89c3762a6a98e049a0895fdd55e9c621c2f",
+    "localReadAndValidation": true
+  },
+  "sourceVerification": {
+    "reportedCount": 16,
+    "reportMatchesDeliveredScript": 16,
+    "remotePinnedBlobMetadataMatches": 16,
+    "remoteSha256Recomputed": 0,
+    "sourceMode": "temporary_pinned_fetch"
+  },
+  "checks": [
+    "distinct_instances",
+    "zero_steps",
+    "exact_initial_rom_bytes",
+    "different_memory",
+    "different_timeline",
+    "eq_initial_equal",
+    "eq_isolation",
+    "pin_distinct_and_equal",
+    "edges_distinct_and_equal",
+    "adc_in_distinct_and_equal",
+    "adc_mux_distinct_and_equal",
+    "therm_distinct_and_equal",
+    "fault_names_distinct_and_equal",
+    "oc_log_distinct_and_equal",
+    "events_distinct_and_equal",
+    "memory_mutation_isolated",
+    "symbol_mutation_isolated",
+    "edge_mutation_isolated",
+    "zero_steps_after_probe"
+  ],
+  "profiles": [
+    {
+      "partNumber": "04887050",
+      "symbolCount": 988,
+      "romSha256": "4d564f3b3a49b4e3eba838562c7001fe5fa10b82756cf4e57aae0019ed3138ef",
+      "bytes": 131072,
+      "reportedRehashMatches": true,
+      "symbolScope": "INDIVIDUAL_PINNED_EQUATES",
+      "reportedPassed": 19,
+      "reportedTotal": 19,
+      "allReportedChecksTrue": true,
+      "reportedCpuSteps": 0,
+      "baseConstructor": "HOST_PASS",
+      "runtimeQualified": false
+    },
+    {
+      "partNumber": "04887051",
+      "symbolCount": 0,
+      "romSha256": "5bcb410b08030ba24973e72e352bfb7e1b456b28546cecba8d1de40c32aba8ec",
+      "bytes": 131072,
+      "reportedRehashMatches": true,
+      "symbolScope": "EMPTY_NO_FAMILY_TRANSFER",
+      "reportedPassed": 19,
+      "reportedTotal": 19,
+      "allReportedChecksTrue": true,
+      "reportedCpuSteps": 0,
+      "baseConstructor": "HOST_PASS",
+      "runtimeQualified": false
+    },
+    {
+      "partNumber": "05293013AC",
+      "symbolCount": 1066,
+      "romSha256": "e2cd98527a32d0618d0c3f0bc0b637440d3a10e3447f93a51ae2fff49e539f23",
+      "bytes": 131072,
+      "reportedRehashMatches": true,
+      "symbolScope": "INDIVIDUAL_PINNED_EQUATES",
+      "reportedPassed": 19,
+      "reportedTotal": 19,
+      "allReportedChecksTrue": true,
+      "reportedCpuSteps": 0,
+      "baseConstructor": "HOST_PASS",
+      "runtimeQualified": false
+    },
+    {
+      "partNumber": "05293014AC",
+      "symbolCount": 0,
+      "romSha256": "504d2b0cd16be82dc8590188b55885e74e5107e45736d8d2d40fead4c373b487",
+      "bytes": 131072,
+      "reportedRehashMatches": true,
+      "symbolScope": "EMPTY_NO_FAMILY_TRANSFER",
+      "reportedPassed": 19,
+      "reportedTotal": 19,
+      "allReportedChecksTrue": true,
+      "reportedCpuSteps": 0,
+      "baseConstructor": "HOST_PASS",
+      "runtimeQualified": false
+    },
+    {
+      "partNumber": "05269854",
+      "symbolCount": 124,
+      "romSha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38",
+      "bytes": 131072,
+      "reportedRehashMatches": true,
+      "symbolScope": "INDIVIDUAL_PINNED_EQUATES",
+      "reportedPassed": 19,
+      "reportedTotal": 19,
+      "allReportedChecksTrue": true,
+      "reportedCpuSteps": 0,
+      "baseConstructor": "HOST_PASS",
+      "runtimeQualified": false
+    }
+  ],
+  "counts": {
+    "profilesHostPass": 5,
+    "individualNonemptySymbolMaps": 3,
+    "emptyMapProfiles": 2,
+    "reportedHostChecksPassed": 95,
+    "reportedHostChecksTotal": 95,
+    "reportedCpuSteps": 0,
+    "newNativeExecutions": 0,
+    "additiveNativeCoverage": 0,
+    "runtimeProfilesQualified": 0
+  },
+  "decision": {
+    "baseConstructor": "HOST_PASS_5_OF_5",
+    "individualOperationalProfile": "OPEN",
+    "stateRestore": "OPEN",
+    "physical": "OPEN"
+  },
+  "limitations": [
+    "Uploaded report archive CRC, manifest and delivered script digest verified locally; all profile rows, counts, source pin/blob declarations and prior intake receipt checked against script. Reported owner checks not independently rerun on original ROM bytes in cloud.",
+    "Remote GitHub source blob identities checked at both immutable pins; remote source SHA-256 not recomputed. Original ROMs are not present in uploaded archive.",
+    "Base Bench only, deliberately inert timeline and zero steps. Three profiles with individual labels and two with empty maps; not a B02 BoundaryBench/ProducerBench qualification, no physical or lifecycle acceptance.",
+    "No source code, ROM, calibration, main, shared registry or other group changes."
+  ]
+}
