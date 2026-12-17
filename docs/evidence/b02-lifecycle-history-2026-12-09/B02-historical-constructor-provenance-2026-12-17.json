@@ -1,0 +1,241 @@
+{
+  "id": "GROUP03-B02-HISTORICAL-CONSTRUCTOR-PROVENANCE",
+  "date": "2026-12-17",
+  "scope": "Historical source linkage and archive integrity; not current individual configuration",
+  "inspectionHead": "b12c6631915d0249e0bf787786fa5a36c9e7428a",
+  "stockMain": "a12746d82580438387eb2fbb419f24ff79db10bb",
+  "historicalModelPin": "804af3afbc053940aba680dd3c234df2c558ce55",
+  "previous": {
+    "path": "docs/evidence/b02-lifecycle-history-2026-12-09/B02-primary-artifact-links-2026-12-15.json",
+    "blob": "9f7130c5f715059372dcec6a3cbde1eca75e32e6"
+  },
+  "profile": {
+    "partNumber": "05269854",
+    "path": "docs/evidence/b01-warm-pass-history-2026-12-11/individual-profiles/05269854.v1.json",
+    "blob": "cab0e19bc30bfe9ab477c8f7c7b8f018e8c73f76"
+  },
+  "original": {
+    "path": "docs/evidence/b02-lifecycle-history-2026-12-09/originals/B02.rar",
+    "blob": "12716ebeaffa26ebce4c0a2c65513ce85702e20f",
+    "sha256": "a50aade13831972d371627ef8b5246f00c819a82055f2970612739ce82a8ab98",
+    "bytes": 114197
+  },
+  "records": [
+    {
+      "id": "B02-LIFECYCLE-BATCH-03",
+      "archiveMember": "B02_LIFECYCLE_BATCH_NATIVE_20261209_205811_241647.zip",
+      "archiveBytes": 6642,
+      "archiveSha256": "90b0164d5d59f7d06aba6babdaf9e1a130078d2452c5f931e545b53e46ffdbac",
+      "storedPayloadCRC": "d8c099d4",
+      "storedPayloadOffset": 80573,
+      "members": [
+        {
+          "name": "full.log",
+          "bytes": 25520,
+          "sha256": "9bd68a54679b8acbcc8480909b85f5ae4f6d3429911a925c01210a72dc667a94",
+          "crcVerified": true,
+          "sha256RecomputedAndMatched": true
+        },
+        {
+          "name": "result.json",
+          "bytes": 4040,
+          "sha256": "7a8001388e14d3dbe125e709d13daa1377f1b649111eec4ff2f9acbdf2033303",
+          "crcVerified": true,
+          "sha256RecomputedAndMatched": true
+        },
+        {
+          "name": "run_b02_lifecycle_batch.py",
+          "bytes": 11058,
+          "sha256": "0dba8905d3692f3e4355fae6e0f9ec6c9178e2fab0b31f41ed510505a185b5b3",
+          "crcVerified": true,
+          "sha256RecomputedAndMatched": true
+        }
+      ],
+      "reportedCases": 35,
+      "reportedAllPass": true,
+      "reportedModelPin": "804af3afbc053940aba680dd3c234df2c558ce55",
+      "reportedRomSha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38",
+      "reportedTrackedFilesVerified": 122,
+      "declaredLogAndRunnerHashesMatch": true,
+      "logStructuredExactMatches": null,
+      "constructorSourceScope": "Direct runner call site plus pinned dependency chain"
+    },
+    {
+      "id": "B02-WRITER-COMPETE-BATCH-06",
+      "archiveMember": "B02_WRITER_COMPETE_NATIVE_20261209_214416_858481.zip",
+      "archiveBytes": 21376,
+      "archiveSha256": "75b84021f0d4dce5da2882b777091c761e3c540942853d37b55306cc3095dbb2",
+      "storedPayloadCRC": "86597528",
+      "storedPayloadOffset": 7287,
+      "members": [
+        {
+          "name": "full.log",
+          "bytes": 317401,
+          "sha256": "20f6b29eb523b1ccbcb9a95233a7315631026a9509ded13b43cf55946e1efa4e",
+          "crcVerified": true,
+          "sha256RecomputedAndMatched": true
+        },
+        {
+          "name": "result.json",
+          "bytes": 45188,
+          "sha256": "778a38ef8373cd36e02b83e1a162a111afe83eb74fd7121910b969fa42bf3df7",
+          "crcVerified": true,
+          "sha256RecomputedAndMatched": true
+        },
+        {
+          "name": "run_b02_writer_compete_batch.py",
+          "bytes": 10904,
+          "sha256": "cbbce81f4c79c29b2e7326bd7fcf74cfae0782c3c28bf18223f5d2fd2cf2b545",
+          "crcVerified": true,
+          "sha256RecomputedAndMatched": true
+        }
+      ],
+      "reportedCases": 48,
+      "reportedAllPass": true,
+      "reportedModelPin": "804af3afbc053940aba680dd3c234df2c558ce55",
+      "reportedRomSha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38",
+      "reportedTrackedFilesVerified": 122,
+      "declaredLogAndRunnerHashesMatch": true,
+      "logStructuredExactMatches": 48,
+      "constructorSourceScope": "Primary archive integrity and result linkage only; exact constructor call site not established in this review"
+    },
+    {
+      "id": "B02-ASD-LIFECYCLE-09",
+      "archiveMember": "B02_ASD_LIFECYCLE_NATIVE_20261210_063116_409939.zip",
+      "archiveBytes": 11290,
+      "archiveSha256": "ccda423498bff653443af2da2a7e7bc6d072662af99e5bcbbff583a4ddb5dd64",
+      "storedPayloadCRC": "4c8ac3b2",
+      "storedPayloadOffset": 59423,
+      "members": [
+        {
+          "name": "full.log",
+          "bytes": 187152,
+          "sha256": "c25a45dd112c155d4da83c993dfb98997fec6fdb14bff892fdd80193f95bd678",
+          "crcVerified": true,
+          "sha256RecomputedAndMatched": true
+        },
+        {
+          "name": "result.json",
+          "bytes": 64184,
+          "sha256": "eb555c564f52959241920ee50f5d24fbbd6d59ef5ddad8e1751d35e5d23e2de7",
+          "crcVerified": true,
+          "sha256RecomputedAndMatched": true
+        },
+        {
+          "name": "run_b02_asd_lifecycle.py",
+          "bytes": 10600,
+          "sha256": "6ea745a73f5d92e940ff7078dc78cda5bbd35786aa2b8d993adffd8a9c3efbe2",
+          "crcVerified": true,
+          "sha256RecomputedAndMatched": true
+        }
+      ],
+      "reportedCases": 15,
+      "reportedAllPass": true,
+      "reportedModelPin": "804af3afbc053940aba680dd3c234df2c558ce55",
+      "reportedRomSha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38",
+      "reportedTrackedFilesVerified": 122,
+      "declaredLogAndRunnerHashesMatch": true,
+      "logStructuredExactMatches": 15,
+      "constructorSourceScope": "Primary archive integrity and result linkage only; exact constructor call site not established in this review"
+    }
+  ],
+  "sourceChain": [
+    {
+      "source": "run_b02_lifecycle_batch.py",
+      "archive": "B02_LIFECYCLE_BATCH_NATIVE_20261209_205811_241647.zip",
+      "line": 74,
+      "role": "Direct BoundaryBench constructor call",
+      "runnerCheckoutVerificationLines": [
+        163,
+        164,
+        166,
+        168
+      ]
+    },
+    {
+      "source": "tools/stock_05269854_eeprom_boundary_audit.py",
+      "blob": "eae6bd6a9ec94e74c279b3c664772478a99ad7a7",
+      "lines": [
+        21,
+        22,
+        23
+      ],
+      "role": "BoundaryBench derives from MileageBench"
+    },
+    {
+      "source": "tools/stock_05269854_sri_audit.py",
+      "blob": "22fbdbfbc1c2857397b1f04ba2fc3f948e03a6e7",
+      "lines": [
+        24,
+        25,
+        26,
+        27
+      ],
+      "role": "MileageBench derives from ShutdownBench"
+    },
+    {
+      "source": "tools/stock_05269854_shutdown_audit.py",
+      "blob": "c84dd67f8c62a0b49096c6689bd377d2f385e2b8",
+      "lines": [
+        13,
+        16,
+        28,
+        29,
+        30
+      ],
+      "role": "ShutdownBench passes individual labels(PN) to Bench"
+    },
+    {
+      "source": "tools/crank_cam_fixture.py",
+      "blob": "d7a0543a9dc427ccf768d5a93d2e177f3edce901",
+      "lines": [
+        175,
+        176,
+        178,
+        185,
+        186,
+        314,
+        315,
+        316
+      ],
+      "role": "Individual equates loader and base constructor"
+    },
+    {
+      "source": "src/05269854/00_equates.asm",
+      "blob": "e510d3e87bda0bd149d810dd883fd147888086f1",
+      "role": "Pinned individual source identity; full contents not reviewed"
+    }
+  ],
+  "checks": {
+    "sha256KnownVector": true,
+    "outerDigestLengthBlobMatch": true,
+    "selectedStoredZipDigestsAndCRC": "3/3",
+    "innerMemberCRC": "9/9",
+    "innerMemberSHA256": "9/9",
+    "declaredRunnerAndLogSHA256": "6/6",
+    "reportedCaseCounts": [
+      35,
+      48,
+      15
+    ],
+    "reportedPassTotal": 98,
+    "exactStructuredLogRowsReconciled": 63,
+    "directConstructorSiteAndPinnedSourceChain": true
+  },
+  "disposition": {
+    "historicalConstructorSource": "DIRECT_HISTORICAL_CONSTRUCTOR_PROVENANCE_VIA_PINNED_DEPENDENCIES",
+    "historicalSourceLinkagesAcrossFiveProfiles": 5,
+    "currentRuntimeProfilesQualified": 0,
+    "individualCurrentConfiguration": "OPEN",
+    "runnable": false,
+    "physical": "OPEN"
+  },
+  "newNativeExecutions": 0,
+  "additiveCoverage": 0,
+  "limitations": [
+    "Selected three of fourteen ZIP members in RAR; outer SHA-256 and length verified, selected ZIP payload SHA-256/CRC and all nine member CRC/SHA-256 verified. RAR headers not revalidated in this cycle.",
+    "35 lifecycle rows status and summary checked, not individual text log equality in this cycle; 63 structured rows in other two packages matched JSON case records. 98 are historical reported cases, not new or necessarily mutually independent coverage.",
+    "Direct historical constructor path established for lifecycle batch 03, not all cases of all B02 runs; pinned dependencies read from GitHub and archived runner reports verifying 122 tracked files. No independent verification of the old checkout or current execution.",
+    "No fresh ROM binary hash, no fixture promotion, current runtime configuration, model portability and HIL remain open. No firmware, calibration, model, main, shared registry or other group changes."
+  ]
+}
