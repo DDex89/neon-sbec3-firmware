@@ -100,7 +100,8 @@ ADC_DEFAULT = {"MapRaw": 77, "O2DownBank1Raw": 23, "O2DownBank2Raw": 23, "O2UpBa
 # Thermistor inputs given as a temperature: RAM name -> (input name, IoCtl12 byte bit of its range)
 THERMISTOR_INPUT = {"CoolantRaw": ("CoolantC", 0x08), "AirTempRaw": ("AirC", 0x10)}
 # Input profiles for images whose source leaves names unset that a mode needs. A profile is applied
-# only by the modes that ask for it (--relays) and only to the exact FLASH it was checked on, so it
+# only by the modes that ask for it (--relays) and only to the exact FLASH it was checked on (its
+# SHA-256 in roms/README.md), so it
 # cannot change the inputs of another image, of another mode or of scripts that import this module.
 # 05269854 (ReCore references/05269854): checked against this FLASH on 2026-12-11. AsdRelayControl
 # sets and clears bits 4/3 of $047E; ReadAnalogInputs stores coolant and intake air at $0314/$0312;
@@ -108,11 +109,35 @@ THERMISTOR_INPUT = {"CoolantRaw": ("CoolantC", 0x08), "AirTempRaw": ("AirC", 0x1
 # 04887050 byte for byte and are loaded by the same 14 LDX sites.
 IMAGE_PROFILES = {
     "05269854": {
-        "sha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38",
         "ram": {"ControlFlags943": 0x047E, "CoolantRaw": 0x0314, "AirTempRaw": 0x0312, "IoCtl12": 0x0812},
         "thermistor": {"ThermistorHot": 0x4034, "ThermistorCold": 0x4024},
     },
 }
+
+
+def rom_identities():
+    """Exact identities (part number -> size, SHA-256) from the table in roms/README.md, the single
+    identity source of this repository."""
+    out = {}
+    text = open(os.path.join(ROOT, "roms", "README.md"), encoding="utf-8").read()
+    for m in re.finditer(r"^\| `(\w+)\.bin` \| (\d+) KB \| `([0-9a-f]{64})` \|", text, re.M):
+        out[m.group(1)] = (int(m.group(2)) * 1024, m.group(3))
+    return out
+
+
+def identify_image(image, claimed=None, explicit=False):
+    """Return the part number of an exact known image. A file name or --pn is a claim, not an
+    identity: an unknown image, or a known image named as another known part number (or under an
+    explicit --pn that differs), stops the run; a file name that is no part number is ignored."""
+    digest = hashlib.sha256(image).hexdigest()
+    known = [pn for pn, (size, sha) in rom_identities().items() if sha == digest and size == len(image)]
+    if not known:
+        raise ValueError("unknown image (%d bytes, SHA-256 %s...): not in roms/README.md; give --unlisted "
+                         "with --pn to run it as an unqualified image" % (len(image), digest[:16]))
+    if claimed and claimed != known[0] and (explicit or claimed in rom_identities()):
+        raise ValueError("image is %s by its SHA-256, not %s as named; rename it or drop --pn"
+                         % (known[0], claimed))
+    return known[0]
 
 
 def apply_image_profile(image, eq):
@@ -122,10 +147,11 @@ def apply_image_profile(image, eq):
     if prof is None:
         return False
     digest = hashlib.sha256(image).hexdigest()
-    if digest != prof["sha256"]:
+    pinned = rom_identities().get(pn, (None, ""))[1]
+    if digest != pinned:
         raise ValueError("%s: the input profile was checked on FLASH %s... only, this image is %s...; "
                          "verify the addresses on this image and add a profile for it"
-                         % (pn, prof["sha256"][:16], digest[:16]))
+                         % (pn, pinned[:16], digest[:16]))
     for name, address in prof["ram"].items():
         eq.setdefault(name, address)
     eq["__thermistor__"] = dict(prof["thermistor"])
@@ -1164,7 +1190,11 @@ def verdict(r):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("image")
-    ap.add_argument("--pn", help="part number (default: image file name)")
+    ap.add_argument("--pn", help="claimed part number (default: image file name); the image's SHA-256 "
+                                 "in roms/README.md decides")
+    ap.add_argument("--unlisted", action="store_true",
+                    help="run an image that is not in roms/README.md (patched or new) under --pn; no input "
+                         "profile, no recorded result and no --check")
     ap.add_argument("--profile", default=DEFAULT_PROFILE)
     ap.add_argument("--rpm", default="150,300,800,3000,6000")
     ap.add_argument("--starts", default="0,250,500")
@@ -1192,7 +1222,23 @@ def main():
                     help="exit 1 unless the verdicts match the recorded result for the vendored profile")
     ap.add_argument("-j", type=int, default=os.cpu_count())
     a = ap.parse_args()
-    pn = a.pn or os.path.splitext(os.path.basename(a.image))[0]
+    claimed = a.pn or os.path.splitext(os.path.basename(a.image))[0]
+    image_bytes = open(a.image, "rb").read()
+    if a.unlisted:
+        if not a.pn or a.check:
+            ap.error("--unlisted needs --pn and excludes --check")
+        if any(sha == hashlib.sha256(image_bytes).hexdigest() for _, sha in rom_identities().values()):
+            ap.error("this image is listed in roms/README.md; run it without --unlisted")
+        pn = a.pn
+        print("UNQUALIFIED image %s (SHA-256 %s...), run under the labels of %s"
+              % (a.image, hashlib.sha256(image_bytes).hexdigest()[:16], pn))
+    else:
+        try:
+            pn = identify_image(image_bytes, claimed, explicit=bool(a.pn))
+        except ValueError as e:
+            ap.error(str(e))
+        if pn != claimed:
+            print("identified as %s by SHA-256 (file name %s)" % (pn, os.path.basename(a.image)))
     a.adc = {k: int(v, 0) for k, v in (x.split("=") for x in a.inputs.split(",") if x)}
     raw = open(a.profile, "rb").read()
     prof = json.loads(raw)
