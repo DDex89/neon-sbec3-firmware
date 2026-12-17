@@ -1,0 +1,57 @@
+{
+  "id": "GROUP03-ROM-PROFILE-06-SIBLING-CANDIDATE-ADMISSION-PREP",
+  "date": "2026-12-17",
+  "inspectionHead": "c9ebb397192e8c5ce93f4a4f09e45890fd0fee33",
+  "stockMain": "a12746d82580438387eb2fbb419f24ff79db10bb",
+  "factoryPin": "52703c7891c662445c1d7afd39b8a88068c21327",
+  "scope": "Prepare explicit per-image metadata extraction and isolated test-only host constructor adapter, not production dispatch",
+  "candidateScript": {
+    "filename": "group03_sibling_candidate_admission.py",
+    "sha256": "9ba0b50e48ab4b4f93fd396cc5e8306fe15b71080c1437d21b475dc441ab0f58",
+    "delivery": "conversation attachment; source not committed in this change",
+    "pinnedFiles": 24,
+    "syntheticMetadataChecks": "11/11",
+    "syntheticAdapterStubChecks": "9/9",
+    "syntheticBaseConstructorStubChecks": "19/19",
+    "pythonCompile": "PASS",
+    "previousOwnerReceiptRead": "PASS_5_OF_5"
+  },
+  "profiles": [
+    {
+      "partNumber": "04887051",
+      "parent": "04887050",
+      "ramEntries": 877,
+      "routineEntries": 398,
+      "validUniqueRamAddressesAndNames": 877,
+      "validUniqueRoutineAddressesAndNames": 398
+    },
+    {
+      "partNumber": "05293014AC",
+      "parent": "05293013AC",
+      "ramEntries": 955,
+      "routineEntries": 357,
+      "validUniqueRamAddressesAndNames": 955,
+      "validUniqueRoutineAddressesAndNames": 357
+    }
+  ],
+  "testContract": {
+    "identity": "exact sibling and parent SHA-256 from original owner intake",
+    "source": "verify all pinned Git blobs before use",
+    "metadata": "own annotation names only; bounded static decoding of ADC MUX table pointers, thermistor shape and fault rows; no generated assembly tree",
+    "crosscheck": "same-image comparison to pinned family helper only; compare raw spans between sibling and parent without assuming equality",
+    "constructor": "temporary test-only injected metadata into current base Bench, isolation and zero CPU steps; no production loader edits",
+    "unknown": "retain unresolved mux offsets and count discrepancy, no implicit family fallback"
+  },
+  "disposition": {
+    "candidateHarness": "PREPARED_SYNTHETIC_PASS_OWNER_RUN_REQUIRED",
+    "productionLoader": "OPEN",
+    "runtimeProfilesQualified": 0,
+    "nativeExecutions": 0,
+    "physical": "OPEN"
+  },
+  "limitations": [
+    "No original ROM bytes accessible in current cloud session; actual two-image candidate test not performed. All 39 checks are synthetic and do not count as native coverage.",
+    "Temporary patched metadata functions test a candidate adapter only, not the unmodified sibling loader. Family data is a cross-check and is not independent semantic evidence.",
+    "Only name/address format and uniqueness for four actual annotation maps checked through pinned GitHub. 397/398 remains unresolved; no firmware, main, model or other group modifications."
+  ]
+}
