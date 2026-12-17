@@ -1,0 +1,111 @@
+{
+  "id": "GROUP03-ROM-PROFILE-CURRENT-SOURCE-CHAIN-AND-IMAGE-INTAKE",
+  "date": "2026-12-17",
+  "inspectionHead": "1a2df8f58e5432238cd57d4ccddc240ed60d98f9",
+  "historicalPin": "804af3afbc053940aba680dd3c234df2c558ce55",
+  "currentStockMain": "a12746d82580438387eb2fbb419f24ff79db10bb",
+  "scope": "Historical source chain portability and original image intake readiness; no execution of firmware",
+  "rows": [
+    {
+      "path": "tools/stock_05269854_eeprom_boundary_audit.py",
+      "historicalBlob": "eae6bd6a9ec94e74c279b3c664772478a99ad7a7",
+      "currentBlob": "eae6bd6a9ec94e74c279b3c664772478a99ad7a7",
+      "disposition": "EXACT"
+    },
+    {
+      "path": "tools/stock_05269854_sri_audit.py",
+      "historicalBlob": "22fbdbfbc1c2857397b1f04ba2fc3f948e03a6e7",
+      "currentBlob": "22fbdbfbc1c2857397b1f04ba2fc3f948e03a6e7",
+      "disposition": "EXACT"
+    },
+    {
+      "path": "tools/stock_05269854_shutdown_audit.py",
+      "historicalBlob": "c84dd67f8c62a0b49096c6689bd377d2f385e2b8",
+      "currentBlob": "d6a001b3896f1f1db82e4ed54aa66bf071fd8f12",
+      "disposition": "PROFILE_DIGEST_PORTABILITY_ONLY_EXACT_TEXT_RECONSTRUCTION"
+    },
+    {
+      "path": "tools/crank_cam_fixture.py",
+      "historicalBlob": "d7a0543a9dc427ccf768d5a93d2e177f3edce901",
+      "currentBlob": "095e72114092887429cb8c0abbbee068cd15514f",
+      "disposition": "SUBSTANTIVE_DELTA_PREVIOUSLY_REVIEWED_RUNTIME_OPEN"
+    },
+    {
+      "path": "src/05269854/00_equates.asm",
+      "historicalBlob": "e510d3e87bda0bd149d810dd883fd147888086f1",
+      "currentBlob": "e510d3e87bda0bd149d810dd883fd147888086f1",
+      "disposition": "EXACT"
+    },
+    {
+      "path": "src/04887050/00_equates.asm",
+      "historicalBlob": "cedff41fb8b96f4d65f51382d6d3362b3626e269",
+      "currentBlob": "cedff41fb8b96f4d65f51382d6d3362b3626e269",
+      "disposition": "EXACT"
+    },
+    {
+      "path": "src/05293013AC/00_equates.asm",
+      "historicalBlob": "eb48e2530ff17ebb127b374e372753e246b85844",
+      "currentBlob": "eb48e2530ff17ebb127b374e372753e246b85844",
+      "disposition": "EXACT"
+    }
+  ],
+  "shutdownAuditReview": {
+    "exactWholeTextReconstruction": true,
+    "scope": "two substitutions only: accepted profile digest constant and membership assertion; old and new EOL representations retained",
+    "runtimeEquivalence": "NOT_CLAIMED"
+  },
+  "originalImageIntake": {
+    "catalogue": "roms/README.md",
+    "catalogueBlob": "15e1b33b1b4506e1db919eae96b637aac0ca9807",
+    "catalogueStatesImagesExcluded": true,
+    "partNumbers": [
+      "04887050",
+      "04887051",
+      "05293013AC",
+      "05293014AC",
+      "05269854"
+    ],
+    "githubPathChecks": [
+      {
+        "repo": "DDex89/neon-sbec3-firmware",
+        "ref": "a12746d82580438387eb2fbb419f24ff79db10bb",
+        "paths": "roms/<part>.bin",
+        "notFound": 5
+      },
+      {
+        "repo": "DDex89/recore-sbec3",
+        "ref": "b15be82d554c99a2c83444aa83eebfb6aad1347e",
+        "paths": "roms/<part>.bin",
+        "notFound": 5
+      }
+    ],
+    "projectLibrarySearch": "No exact original binary file returned",
+    "localCloudGit": "DNS resolution of github.com failed",
+    "ownerFilesystem": "NOT_ACCESSIBLE_FROM_CURRENT_SESSION",
+    "freshOriginalHashes": 0,
+    "helper": {
+      "name": "group03_rom_intake.py",
+      "sha256": "e09e5344fa84d2cd37f121129467cd190db0722450b2795dcdffc26e4e601bff",
+      "syntheticPassed": 9,
+      "syntheticTotal": 9,
+      "delivery": "conversation attachment; not a repository file in this commit",
+      "scope": "read-only exact-size SHA-256 matching, recursive candidate paths and selected nested ZIP, JSON report only",
+      "limitations": "RAR/7z and oversized/deep nested ZIP reported as skipped; not proof of absence"
+    }
+  },
+  "disposition": {
+    "historicalSourcesLinked": 5,
+    "documentaryImageIdentities": 5,
+    "currentRuntimeProfilesQualified": 0,
+    "originalImageAdmission": "OPEN_OWNER_INTAKE_REQUIRED",
+    "physical": "OPEN"
+  },
+  "newNativeExecutions": 0,
+  "additiveCoverage": 0,
+  "limitations": [
+    "Seven specific source paths compared at immutable pins, not all transitive dependencies. No new runtime equivalence established.",
+    "404 results refer to ten exact paths only, not every archive or repository; owner filesystem inaccessible.",
+    "Synthetic test of intake utility executed in cloud container; no actual ROM inspected or native CPU run. No binary payload exported by intake utility.",
+    "No main, firmware, calibration, emulator core, other group or shared registry changes."
+  ]
+}
