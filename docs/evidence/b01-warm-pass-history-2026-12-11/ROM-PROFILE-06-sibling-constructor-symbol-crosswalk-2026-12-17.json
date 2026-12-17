@@ -1,0 +1,938 @@
+{
+  "id": "GROUP03-ROM-PROFILE-06-SIBLING-CONSTRUCTOR-SYMBOL-CROSSWALK",
+  "date": "2026-12-17",
+  "inspectionHead": "3168ee5663f293bdca16b40c8b73268e44491cb5",
+  "stockMain": "a12746d82580438387eb2fbb419f24ff79db10bb",
+  "scope": "Documentary symbol reconciliation with existing pinned individual annotations and family assembly; no executable map or model execution",
+  "profiles": [
+    {
+      "partNumber": "04887051",
+      "parent": "04887050",
+      "reportedRomSha256": "5bcb410b08030ba24973e72e352bfb7e1b456b28546cecba8d1de40c32aba8ec",
+      "sources": [
+        {
+          "path": "annotations/ports/04887051/ram.json",
+          "blob": "40c8750e2be1eec42ee3e59538d1bc1bfa0327b2",
+          "commit": "a12746d82580438387eb2fbb419f24ff79db10bb"
+        },
+        {
+          "path": "annotations/ports/04887051/labels.json",
+          "blob": "ed5208f39e01fe9e5320beb8af7cb060f6053502",
+          "commit": "a12746d82580438387eb2fbb419f24ff79db10bb"
+        },
+        {
+          "path": "annotations/ports/04887051/tables.json",
+          "blob": "b95a4bf04795edbf816eeba0b3da7b282beb5cf7",
+          "commit": "a12746d82580438387eb2fbb419f24ff79db10bb"
+        },
+        {
+          "path": "annotations/ports/04887051/stats.json",
+          "blob": "76edd582570d64642e4edbf7da31c14cc14b316b",
+          "commit": "a12746d82580438387eb2fbb419f24ff79db10bb"
+        },
+        {
+          "path": "src/04887050/00_equates.asm",
+          "blob": "cedff41fb8b96f4d65f51382d6d3362b3626e269",
+          "commit": "a12746d82580438387eb2fbb419f24ff79db10bb"
+        },
+        {
+          "path": "src/04887050/bank0.asm",
+          "blob": "4b588fa332115c59ed2ec72bea10d6ed20ff3084",
+          "commit": "a12746d82580438387eb2fbb419f24ff79db10bb"
+        },
+        {
+          "path": "src/04887050/bank1.asm",
+          "blob": "acb4b0098910df5926d04e63c2bb121c0c3bfc66",
+          "commit": "a12746d82580438387eb2fbb419f24ff79db10bb"
+        }
+      ],
+      "ram": {
+        "individualCount": 877,
+        "parentParsedCount": 987,
+        "matchingNameAddress": 877,
+        "individualOnly": 0,
+        "parentOnly": 110,
+        "parentOnlyBelow0x1000": 0,
+        "selected": [
+          {
+            "name": "CamCrankCount689",
+            "individual": 359,
+            "parent": 359
+          },
+          {
+            "name": "CrankSyncFlags",
+            "individual": 929,
+            "parent": 929
+          },
+          {
+            "name": "CylinderIndex",
+            "individual": 932,
+            "parent": 932
+          },
+          {
+            "name": "CamCrankFaultCounter",
+            "individual": 1751,
+            "parent": 1751
+          },
+          {
+            "name": "CoolantRaw",
+            "individual": 788,
+            "parent": 788
+          },
+          {
+            "name": "AirTempRaw",
+            "individual": 786,
+            "parent": 786
+          },
+          {
+            "name": "IoCtl12",
+            "individual": 2066,
+            "parent": 2066
+          },
+          {
+            "name": "MapRaw",
+            "individual": null,
+            "parent": null
+          },
+          {
+            "name": "BatteryVolts",
+            "individual": 823,
+            "parent": 823
+          },
+          {
+            "name": "ThrottleRaw",
+            "individual": 794,
+            "parent": 794
+          }
+        ]
+      },
+      "labels": {
+        "actualCount": 398,
+        "matchedParentHeader": 378,
+        "conflicts": [],
+        "unmatchedParentHeader": [
+          {
+            "name": "DiagWriteRamByte",
+            "address": 77888,
+            "parent": null
+          },
+          {
+            "name": "EgrOutputTest",
+            "address": 79988,
+            "parent": null
+          },
+          {
+            "name": "UnexpectedInterrupt",
+            "address": 50876,
+            "parent": null
+          },
+          {
+            "name": "MainLoop",
+            "address": 53422,
+            "parent": null
+          },
+          {
+            "name": "OutputTest3",
+            "address": 77322,
+            "parent": null
+          },
+          {
+            "name": "DiagRunRamCode",
+            "address": 77964,
+            "parent": null
+          },
+          {
+            "name": "OutputTestDispatch",
+            "address": 79930,
+            "parent": null
+          },
+          {
+            "name": "CcdTxNone",
+            "address": 84738,
+            "parent": null
+          },
+          {
+            "name": "CcdTxE4Map",
+            "address": 84746,
+            "parent": null
+          },
+          {
+            "name": "CcdTx42SpeedCtl",
+            "address": 84762,
+            "parent": null
+          },
+          {
+            "name": "CcdTx6DVin",
+            "address": 84780,
+            "parent": null
+          },
+          {
+            "name": "CcdTx6CTrans",
+            "address": 84828,
+            "parent": null
+          },
+          {
+            "name": "CcdTx84FuelUsed",
+            "address": 84888,
+            "parent": null
+          },
+          {
+            "name": "CcdTxACAcData",
+            "address": 84938,
+            "parent": null
+          },
+          {
+            "name": "CcdTx8CTemps",
+            "address": 84950,
+            "parent": null
+          },
+          {
+            "name": "CcdTx75AcSensor",
+            "address": 84966,
+            "parent": null
+          },
+          {
+            "name": "CcdTxD4Charge",
+            "address": 84980,
+            "parent": null
+          },
+          {
+            "name": "CcdTxCCRpmIdle",
+            "address": 84996,
+            "parent": null
+          },
+          {
+            "name": "CcdTx54BaroAir",
+            "address": 85038,
+            "parent": null
+          },
+          {
+            "name": "SciHandshakeSendKeyByte2",
+            "address": 121592,
+            "parent": null
+          }
+        ],
+        "reportedCount": 397
+      },
+      "tables": [
+        {
+          "name": "ThermistorCold",
+          "address": 16420,
+          "parentAddress": 16420,
+          "rows": null,
+          "rowSize": null
+        },
+        {
+          "name": "ThermistorHot",
+          "address": 16436,
+          "parentAddress": 16436,
+          "rows": null,
+          "rowSize": null
+        },
+        {
+          "name": "FaultTable",
+          "address": 13573,
+          "parentAddress": 13573,
+          "rows": 208,
+          "rowSize": 10
+        }
+      ],
+      "constructorGap": {
+        "individualRamAnnotations": "AVAILABLE_MATCHING_PARENT_SUBSET",
+        "individualRoutineAnnotations": "PARTIAL_HEADER_MATCH",
+        "faultTableAndThermistorAnnotations": "AVAILABLE_DOCUMENTARY",
+        "stockIndividualAsmTree": "NOT_FOUND_PREVIOUS_CHECK",
+        "runtimeQualification": "OPEN",
+        "automaticFamilyFallback": false
+      }
+    },
+    {
+      "partNumber": "05293014AC",
+      "parent": "05293013AC",
+      "reportedRomSha256": "504d2b0cd16be82dc8590188b55885e74e5107e45736d8d2d40fead4c373b487",
+      "sources": [
+        {
+          "path": "annotations/ports/05293014AC/ram.json",
+          "blob": "bb8df273afef508e2237ccbb4789cd912dde823a",
+          "commit": "a12746d82580438387eb2fbb419f24ff79db10bb"
+        },
+        {
+          "path": "annotations/ports/05293014AC/labels.json",
+          "blob": "a8636d7ca637fee44aca3e1f5157352dd1cc0e86",
+          "commit": "a12746d82580438387eb2fbb419f24ff79db10bb"
+        },
+        {
+          "path": "annotations/ports/05293014AC/tables.json",
+          "blob": "928ab4c8aed10bbd65d3bac8856eeaeef18464cf",
+          "commit": "a12746d82580438387eb2fbb419f24ff79db10bb"
+        },
+        {
+          "path": "annotations/ports/05293014AC/stats.json",
+          "blob": "ff2ccdcd9c5edbf80c05503693a8cfba1cf4ac52",
+          "commit": "a12746d82580438387eb2fbb419f24ff79db10bb"
+        },
+        {
+          "path": "src/05293013AC/00_equates.asm",
+          "blob": "eb48e2530ff17ebb127b374e372753e246b85844",
+          "commit": "a12746d82580438387eb2fbb419f24ff79db10bb"
+        },
+        {
+          "path": "src/05293013AC/bank0.asm",
+          "blob": "051bb694603e73b9fbbb5d63f6fc37ca7a1f4211",
+          "commit": "a12746d82580438387eb2fbb419f24ff79db10bb"
+        },
+        {
+          "path": "src/05293013AC/bank1.asm",
+          "blob": "c40f669dd32dcec886a14ce53d43b35a8b41d49b",
+          "commit": "a12746d82580438387eb2fbb419f24ff79db10bb"
+        }
+      ],
+      "ram": {
+        "individualCount": 955,
+        "parentParsedCount": 1065,
+        "matchingNameAddress": 955,
+        "individualOnly": 0,
+        "parentOnly": 110,
+        "parentOnlyBelow0x1000": 0,
+        "selected": [
+          {
+            "name": "CamCrankCount689",
+            "individual": 413,
+            "parent": 413
+          },
+          {
+            "name": "CrankSyncFlags",
+            "individual": 955,
+            "parent": 955
+          },
+          {
+            "name": "CylinderIndex",
+            "individual": 958,
+            "parent": 958
+          },
+          {
+            "name": "CamCrankFaultCounter",
+            "individual": 431,
+            "parent": 431
+          },
+          {
+            "name": "CoolantRaw",
+            "individual": 811,
+            "parent": 811
+          },
+          {
+            "name": "AirTempRaw",
+            "individual": 809,
+            "parent": 809
+          },
+          {
+            "name": "IoCtl12",
+            "individual": 2066,
+            "parent": 2066
+          },
+          {
+            "name": "MapRaw",
+            "individual": 643,
+            "parent": 643
+          },
+          {
+            "name": "BatteryVolts",
+            "individual": 849,
+            "parent": 849
+          },
+          {
+            "name": "ThrottleRaw",
+            "individual": 817,
+            "parent": 817
+          }
+        ]
+      },
+      "labels": {
+        "actualCount": 357,
+        "matchedParentHeader": 341,
+        "conflicts": [],
+        "unmatchedParentHeader": [
+          {
+            "name": "DiagWriteRamByte",
+            "address": 90720,
+            "parent": null
+          },
+          {
+            "name": "CcdTxE4Map",
+            "address": 103508,
+            "parent": null
+          },
+          {
+            "name": "CcdTx42SpeedCtl",
+            "address": 103524,
+            "parent": null
+          },
+          {
+            "name": "CcdTx6DVin",
+            "address": 103542,
+            "parent": null
+          },
+          {
+            "name": "CcdTxACAcData",
+            "address": 103700,
+            "parent": null
+          },
+          {
+            "name": "CcdTx8CTemps",
+            "address": 103712,
+            "parent": null
+          },
+          {
+            "name": "CcdTx75AcSensor",
+            "address": 103728,
+            "parent": null
+          },
+          {
+            "name": "CcdTx54BaroAir",
+            "address": 103800,
+            "parent": null
+          },
+          {
+            "name": "UnexpectedInterrupt",
+            "address": 51132,
+            "parent": null
+          },
+          {
+            "name": "MainLoop",
+            "address": 53742,
+            "parent": null
+          },
+          {
+            "name": "DiagRunRamCode",
+            "address": 90796,
+            "parent": null
+          },
+          {
+            "name": "CcdTxNone",
+            "address": 103500,
+            "parent": null
+          },
+          {
+            "name": "CcdTx6CTrans",
+            "address": 103590,
+            "parent": null
+          },
+          {
+            "name": "CcdTx84FuelUsed",
+            "address": 103650,
+            "parent": null
+          },
+          {
+            "name": "CcdTxD4Charge",
+            "address": 103742,
+            "parent": null
+          },
+          {
+            "name": "CcdTxCCRpmIdle",
+            "address": 103758,
+            "parent": null
+          }
+        ],
+        "reportedCount": 357
+      },
+      "tables": [
+        {
+          "name": "ThermistorCold",
+          "address": 16420,
+          "parentAddress": 16420,
+          "rows": null,
+          "rowSize": null
+        },
+        {
+          "name": "ThermistorHot",
+          "address": 16436,
+          "parentAddress": 16436,
+          "rows": null,
+          "rowSize": null
+        },
+        {
+          "name": "FaultTable",
+          "address": 13616,
+          "parentAddress": 13616,
+          "rows": 208,
+          "rowSize": 10
+        }
+      ],
+      "constructorGap": {
+        "individualRamAnnotations": "AVAILABLE_MATCHING_PARENT_SUBSET",
+        "individualRoutineAnnotations": "PARTIAL_HEADER_MATCH",
+        "faultTableAndThermistorAnnotations": "AVAILABLE_DOCUMENTARY",
+        "stockIndividualAsmTree": "NOT_FOUND_PREVIOUS_CHECK",
+        "runtimeQualification": "OPEN",
+        "automaticFamilyFallback": false
+      }
+    }
+  ],
+  "commonParentOnly": {
+    "count": 110,
+    "identicalNameAddressSets": true,
+    "minAddress": 30464,
+    "maxAddress": 32073,
+    "below0x1000": 0,
+    "disposition": "Shared high-offset equates excluded from individual RAM annotations; preserve distinct namespace, do not automatically import",
+    "entries": [
+      {
+        "name": "ADCMCR",
+        "address": 30464
+      },
+      {
+        "name": "ADCSTAT",
+        "address": 30478
+      },
+      {
+        "name": "ADCSTAT_L",
+        "address": 30479
+      },
+      {
+        "name": "ADCTL0_L",
+        "address": 30475
+      },
+      {
+        "name": "ADCTL1_L",
+        "address": 30477
+      },
+      {
+        "name": "CFORC",
+        "address": 31012
+      },
+      {
+        "name": "CR6",
+        "address": 32070
+      },
+      {
+        "name": "CR9",
+        "address": 32073
+      },
+      {
+        "name": "CSBAR0",
+        "address": 31308
+      },
+      {
+        "name": "CSBAR1",
+        "address": 31312
+      },
+      {
+        "name": "CSBAR10",
+        "address": 31348
+      },
+      {
+        "name": "CSBAR2",
+        "address": 31316
+      },
+      {
+        "name": "CSBAR3",
+        "address": 31320
+      },
+      {
+        "name": "CSBAR4",
+        "address": 31324
+      },
+      {
+        "name": "CSBAR5",
+        "address": 31328
+      },
+      {
+        "name": "CSBAR6",
+        "address": 31332
+      },
+      {
+        "name": "CSBAR7",
+        "address": 31336
+      },
+      {
+        "name": "CSBAR8",
+        "address": 31340
+      },
+      {
+        "name": "CSBAR9",
+        "address": 31344
+      },
+      {
+        "name": "CSBARBT",
+        "address": 31304
+      },
+      {
+        "name": "CSOR0",
+        "address": 31310
+      },
+      {
+        "name": "CSOR1",
+        "address": 31314
+      },
+      {
+        "name": "CSOR10",
+        "address": 31350
+      },
+      {
+        "name": "CSOR2",
+        "address": 31318
+      },
+      {
+        "name": "CSOR3",
+        "address": 31322
+      },
+      {
+        "name": "CSOR4",
+        "address": 31326
+      },
+      {
+        "name": "CSOR5",
+        "address": 31330
+      },
+      {
+        "name": "CSOR6",
+        "address": 31334
+      },
+      {
+        "name": "CSOR7",
+        "address": 31338
+      },
+      {
+        "name": "CSOR8",
+        "address": 31342
+      },
+      {
+        "name": "CSOR9",
+        "address": 31346
+      },
+      {
+        "name": "CSORBT",
+        "address": 31306
+      },
+      {
+        "name": "CSPAR0",
+        "address": 31300
+      },
+      {
+        "name": "CSPAR1",
+        "address": 31302
+      },
+      {
+        "name": "DDRE",
+        "address": 31253
+      },
+      {
+        "name": "DDRF",
+        "address": 31261
+      },
+      {
+        "name": "DDRGP",
+        "address": 30982
+      },
+      {
+        "name": "DDRQS",
+        "address": 31766
+      },
+      {
+        "name": "DDRQS_L",
+        "address": 31767
+      },
+      {
+        "name": "GPTMCR",
+        "address": 30976
+      },
+      {
+        "name": "ICR",
+        "address": 30980
+      },
+      {
+        "name": "OC1D",
+        "address": 30985
+      },
+      {
+        "name": "OC1M",
+        "address": 30984
+      },
+      {
+        "name": "PACNT",
+        "address": 30989
+      },
+      {
+        "name": "PACTL",
+        "address": 30988
+      },
+      {
+        "name": "PEPAR",
+        "address": 31255
+      },
+      {
+        "name": "PFPAR",
+        "address": 31263
+      },
+      {
+        "name": "PICR",
+        "address": 31266
+      },
+      {
+        "name": "PITR",
+        "address": 31268
+      },
+      {
+        "name": "PORTC",
+        "address": 31297
+      },
+      {
+        "name": "PORTGP",
+        "address": 30983
+      },
+      {
+        "name": "PORTQS",
+        "address": 31765
+      },
+      {
+        "name": "PWMC",
+        "address": 31013
+      },
+      {
+        "name": "QILR",
+        "address": 31748
+      },
+      {
+        "name": "QIVR",
+        "address": 31749
+      },
+      {
+        "name": "QSMCR",
+        "address": 31744
+      },
+      {
+        "name": "RAMBAH_L",
+        "address": 31493
+      },
+      {
+        "name": "RAMBAL",
+        "address": 31494
+      },
+      {
+        "name": "RAMMCR",
+        "address": 31488
+      },
+      {
+        "name": "RJURR0_L",
+        "address": 30481
+      },
+      {
+        "name": "RJURR1_L",
+        "address": 30483
+      },
+      {
+        "name": "RJURR2_L",
+        "address": 30485
+      },
+      {
+        "name": "RJURR3_L",
+        "address": 30487
+      },
+      {
+        "name": "RJURR4_L",
+        "address": 30489
+      },
+      {
+        "name": "RJURR5_L",
+        "address": 30491
+      },
+      {
+        "name": "RJURR6_L",
+        "address": 30493
+      },
+      {
+        "name": "RJURR7_L",
+        "address": 30495
+      },
+      {
+        "name": "RR0",
+        "address": 32000
+      },
+      {
+        "name": "RR1",
+        "address": 32002
+      },
+      {
+        "name": "RR9",
+        "address": 32018
+      },
+      {
+        "name": "RRC",
+        "address": 32024
+      },
+      {
+        "name": "SCCR0",
+        "address": 31752
+      },
+      {
+        "name": "SCCR1",
+        "address": 31754
+      },
+      {
+        "name": "SCCR1_L",
+        "address": 31755
+      },
+      {
+        "name": "SCDR",
+        "address": 31758
+      },
+      {
+        "name": "SCDR_L",
+        "address": 31759
+      },
+      {
+        "name": "SCSR",
+        "address": 31756
+      },
+      {
+        "name": "SCSR_L",
+        "address": 31757
+      },
+      {
+        "name": "SIMCR",
+        "address": 31232
+      },
+      {
+        "name": "SPCR0",
+        "address": 31768
+      },
+      {
+        "name": "SPCR1",
+        "address": 31770
+      },
+      {
+        "name": "SPCR2",
+        "address": 31772
+      },
+      {
+        "name": "SPCR3",
+        "address": 31774
+      },
+      {
+        "name": "SPSR",
+        "address": 31775
+      },
+      {
+        "name": "SWSR",
+        "address": 31271
+      },
+      {
+        "name": "SYNCR",
+        "address": 31236
+      },
+      {
+        "name": "SYNCR_L",
+        "address": 31237
+      },
+      {
+        "name": "SYPCR",
+        "address": 31265
+      },
+      {
+        "name": "TCNT",
+        "address": 30986
+      },
+      {
+        "name": "TCTL1",
+        "address": 31006
+      },
+      {
+        "name": "TCTL2",
+        "address": 31007
+      },
+      {
+        "name": "TFLG1",
+        "address": 31010
+      },
+      {
+        "name": "TFLG2",
+        "address": 31011
+      },
+      {
+        "name": "TI4O5",
+        "address": 31004
+      },
+      {
+        "name": "TIC1",
+        "address": 30990
+      },
+      {
+        "name": "TIC2",
+        "address": 30992
+      },
+      {
+        "name": "TIC3",
+        "address": 30994
+      },
+      {
+        "name": "TMSK1",
+        "address": 31008
+      },
+      {
+        "name": "TMSK2",
+        "address": 31009
+      },
+      {
+        "name": "TOC1",
+        "address": 30996
+      },
+      {
+        "name": "TOC2",
+        "address": 30998
+      },
+      {
+        "name": "TR0",
+        "address": 32032
+      },
+      {
+        "name": "TR1",
+        "address": 32034
+      },
+      {
+        "name": "TR2",
+        "address": 32036
+      },
+      {
+        "name": "TR4",
+        "address": 32040
+      },
+      {
+        "name": "TR5",
+        "address": 32042
+      },
+      {
+        "name": "TR6",
+        "address": 32044
+      },
+      {
+        "name": "TR7",
+        "address": 32046
+      },
+      {
+        "name": "TR8",
+        "address": 32048
+      },
+      {
+        "name": "TRB",
+        "address": 32054
+      }
+    ]
+  },
+  "counts": {
+    "ramNameAddressMatches": 1832,
+    "ramConflicts": 0,
+    "routineHeaderMatches": 719,
+    "routineHeaderConflicts": 0,
+    "routineUnmatchedHeaders": 36,
+    "selectedTableMatches": 6,
+    "individualRuntimeProfilesQualified": 0,
+    "newNativeExecutions": 0,
+    "additiveCoverage": 0
+  },
+  "decision": "Use individually identified annotation sets as candidates for subsequent explicit per-ROM constructor metadata verification. Keep unmatched routine names, missing MapRaw alias for family A and 398/397 historical statistics discrepancy open. Do not fabricate an individual asm tree or silently substitute sibling labels.",
+  "limitations": [
+    "Text comparison of unique parsed names and addresses only; matching family artifacts are not independent confirmation of ROM semantics.",
+    "Routine header parser recognizes only exact comment pattern; unmatched entries are not asserted incorrect. No ROM byte access, opcode execution, independent model invocation or HIL in this cycle.",
+    "No firmware, calibration, main, emulator or shared registry changes."
+  ]
+}
