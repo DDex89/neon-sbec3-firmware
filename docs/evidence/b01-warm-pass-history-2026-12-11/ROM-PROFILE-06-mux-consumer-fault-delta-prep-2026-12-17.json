@@ -1,0 +1,232 @@
+{
+  "id": "GROUP03-ROM-PROFILE-06-MUX-CONSUMER-AND-FAULT-DELTA-PREP",
+  "date": "2026-12-17",
+  "inspectionHead": "ef86e95b2f1aff1bd81dbb822ff59c546897d38d",
+  "stockMain": "a12746d82580438387eb2fbb419f24ff79db10bb",
+  "previous": {
+    "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-06-sibling-candidate-admission-owner-receipt-2026-12-17.json",
+    "blob": "2d60c707dbae7f5e584ad55ea4524763076b3290"
+  },
+  "scope": "Read-only static consumer-role evidence and preparation of aligned diagnostic table comparison; no production symbol changes or physical sensor identification",
+  "profiles": [
+    {
+      "partNumber": "04887051",
+      "parent": "04887050",
+      "sourcePin": "a12746d82580438387eb2fbb419f24ff79db10bb",
+      "sources": [
+        {
+          "path": "src/04887050/bank0.asm",
+          "blob": "4b588fa332115c59ed2ec72bea10d6ed20ff3084"
+        },
+        {
+          "path": "src/04887050/bank1.asm",
+          "blob": "acb4b0098910df5926d04e63c2bb121c0c3bfc66"
+        },
+        {
+          "path": "src/04887050/00_equates.asm",
+          "blob": "cedff41fb8b96f4d65f51382d6d3362b3626e269"
+        },
+        {
+          "path": "annotations/ports/04887051/tables.json",
+          "blob": "b95a4bf04795edbf816eeba0b3da7b282beb5cf7"
+        }
+      ],
+      "mux": [
+        {
+          "offset": 790,
+          "channel": 1,
+          "select": 4,
+          "candidateRole": "Battery-temperature processing raw input candidate",
+          "evidenceLines": {
+            "resetWriteBank0": 18408,
+            "consumerBank0": [
+              18588,
+              18601
+            ],
+            "consumerBank1": [
+              2899,
+              2921
+            ]
+          },
+          "disposition": "STATIC_CONSUMER_ROLE_CANDIDATE"
+        },
+        {
+          "offset": 798,
+          "channel": 2,
+          "select": 6,
+          "candidateRole": "Flex-fuel sensor processing raw input candidate",
+          "evidenceLines": {
+            "resetWriteBank0": 18380,
+            "consumerBank0": [],
+            "consumerBank1": [
+              1629,
+              1654
+            ]
+          },
+          "disposition": "STATIC_CONSUMER_ROLE_CANDIDATE"
+        },
+        {
+          "offset": 837,
+          "channel": 1,
+          "select": 3,
+          "disposition": "OPEN_NO_DIRECT_Z_RELATIVE_CONSUMER_LOCATED"
+        },
+        {
+          "offset": 838,
+          "channel": 2,
+          "select": 3,
+          "disposition": "OPEN_NO_DIRECT_Z_RELATIVE_CONSUMER_LOCATED"
+        },
+        {
+          "offset": 808,
+          "channel": 2,
+          "select": 7,
+          "candidateRole": "Fuel sender processing raw input candidate",
+          "evidenceLines": {
+            "resetWriteBank0": null,
+            "consumerBank0": [],
+            "consumerBank1": [
+              1415,
+              1421,
+              1441,
+              1447,
+              7001
+            ]
+          },
+          "disposition": "STATIC_CONSUMER_ROLE_CANDIDATE"
+        }
+      ],
+      "faultTable": {
+        "name": "fault_table",
+        "start": 13573,
+        "length": 2080,
+        "candidateSha256": "3f8db900deaed3496a2f9ccd5ce64c9b3e8641f3e4b5d1a361875c1eb084e129",
+        "parentSha256": "eb0d6ae8abfbc7304a840e6cf63f8112bec3650b006ef929089d115e6aa3d4f4",
+        "reportedExactBytesEqual": false
+      }
+    },
+    {
+      "partNumber": "05293014AC",
+      "parent": "05293013AC",
+      "sourcePin": "a12746d82580438387eb2fbb419f24ff79db10bb",
+      "sources": [
+        {
+          "path": "src/05293013AC/bank0.asm",
+          "blob": "051bb694603e73b9fbbb5d63f6fc37ca7a1f4211"
+        },
+        {
+          "path": "src/05293013AC/bank1.asm",
+          "blob": "c40f669dd32dcec886a14ce53d43b35a8b41d49b"
+        },
+        {
+          "path": "src/05293013AC/00_equates.asm",
+          "blob": "eb48e2530ff17ebb127b374e372753e246b85844"
+        },
+        {
+          "path": "annotations/ports/05293014AC/tables.json",
+          "blob": "928ab4c8aed10bbd65d3bac8856eeaeef18464cf"
+        }
+      ],
+      "mux": [
+        {
+          "offset": 813,
+          "channel": 1,
+          "select": 4,
+          "candidateRole": "Battery-temperature processing raw input candidate",
+          "evidenceLines": {
+            "resetWriteBank0": 18616,
+            "consumerBank0": [
+              18797,
+              18810
+            ],
+            "consumerBank1": [
+              2926,
+              2948
+            ]
+          },
+          "disposition": "STATIC_CONSUMER_ROLE_CANDIDATE"
+        },
+        {
+          "offset": 821,
+          "channel": 2,
+          "select": 6,
+          "candidateRole": "Flex-fuel sensor processing raw input candidate",
+          "evidenceLines": {
+            "resetWriteBank0": 18588,
+            "consumerBank0": [],
+            "consumerBank1": [
+              1644,
+              1669
+            ]
+          },
+          "disposition": "STATIC_CONSUMER_ROLE_CANDIDATE"
+        },
+        {
+          "offset": 863,
+          "channel": 1,
+          "select": 3,
+          "disposition": "OPEN_NO_DIRECT_Z_RELATIVE_CONSUMER_LOCATED"
+        },
+        {
+          "offset": 864,
+          "channel": 2,
+          "select": 3,
+          "disposition": "OPEN_NO_DIRECT_Z_RELATIVE_CONSUMER_LOCATED"
+        },
+        {
+          "offset": 831,
+          "channel": 2,
+          "select": 7,
+          "candidateRole": "Fuel sender processing raw input candidate",
+          "evidenceLines": {
+            "resetWriteBank0": null,
+            "consumerBank0": [],
+            "consumerBank1": [
+              1432,
+              1438,
+              1458,
+              1464,
+              13864
+            ]
+          },
+          "disposition": "STATIC_CONSUMER_ROLE_CANDIDATE"
+        }
+      ],
+      "faultTable": {
+        "name": "fault_table",
+        "start": 13616,
+        "length": 2080,
+        "candidateSha256": "d313537402acb598bc764ff5f5bb439475fdfa5a734af70684fbb21be21eb28a",
+        "parentSha256": "7ac40b03c4513cf9f9f819307fb5d61262f5203d9cd252d09ca83083008c509c",
+        "reportedExactBytesEqual": false
+      }
+    }
+  ],
+  "counts": {
+    "rawMuxDestinations": 10,
+    "staticConsumerRoleCandidates": 6,
+    "noDirectZRelativeConsumerLocated": 4,
+    "approvedNewRuntimeAliases": 0,
+    "originalFaultTablePairsDifferPreviouslyReported": 2,
+    "actualFaultRowDeltaRunsThisCycle": 0,
+    "newNativeExecutions": 0,
+    "additiveCoverage": 0
+  },
+  "faultDeltaTool": {
+    "filename": "group03_fault_table_delta.py",
+    "sha256": "827fc01e5f68aa3abf281c991be702445b87eddbad4ec5745fb0605b799a7c0f",
+    "syntheticPassed": 11,
+    "syntheticTotal": 11,
+    "pythonCompile": "PASS",
+    "intakeReceiptRead": "PASS",
+    "candidateReceiptRead": "PASS",
+    "delivery": "conversation attachment, source not published in this commit",
+    "contract": "Read exact original ROMs from pinned intake receipt; independently rehash images and prior reported 2080-byte spans; report per-row and per-field difference counts without raw binary payload; no writes to ROM or source trees."
+  },
+  "decision": "Six raw offsets have static consumer evidence; leave production aliases unchanged and coordinate any semantic/physical sensor qualification with group 07. Four raw offsets have no direct Z-relative use located in reviewed parent bank text; indirect accesses remain possible. Fault-table delta needs owner-local original bytes, not inferred from digest differences.",
+  "limitations": [
+    "Static evidence from parent assembly at immutable stock pin plus previously reported identical sibling ADC spans; not independent runtime evidence for sibling consumer behavior.",
+    "Consumer role does not prove physical sensor pin or transfer function; candidate role must not automatically change ADC defaults. No absolute non-Z literal accesses treated as RAM reads.",
+    "Original images unavailable in current container. Synthetic comparison tests and existing receipt validation executed locally; actual row-level delta not yet run. No changes to firmware, calibration, main, other groups or shared registry."
+  ]
+}
