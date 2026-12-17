@@ -1,0 +1,515 @@
+{
+  "id": "GROUP03-ROM-PROFILE-06-SIBLING-LABEL-DEFINITION-CLOSURE",
+  "date": "2026-12-17",
+  "inspectionHead": "b895513a0215f8ce3c639ebb98c5fa8eaab16c47",
+  "stockMain": "a12746d82580438387eb2fbb419f24ff79db10bb",
+  "previous": {
+    "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-06-sibling-constructor-symbol-crosswalk-2026-12-17.json",
+    "blob": "29591251e4f5616e9158bb96a73ce57e0eabcad7"
+  },
+  "scope": "Static documentary review of missing label definitions and sibling/parent annotation independence",
+  "profiles": [
+    {
+      "partNumber": "04887051",
+      "parent": "04887050",
+      "sourcePin": "a12746d82580438387eb2fbb419f24ff79db10bb",
+      "sourceAsm": [
+        {
+          "path": "src/04887050/bank0.asm",
+          "blob": "4b588fa332115c59ed2ec72bea10d6ed20ff3084",
+          "commit": "a12746d82580438387eb2fbb419f24ff79db10bb"
+        },
+        {
+          "path": "src/04887050/bank1.asm",
+          "blob": "acb4b0098910df5926d04e63c2bb121c0c3bfc66",
+          "commit": "a12746d82580438387eb2fbb419f24ff79db10bb"
+        }
+      ],
+      "artifactComparison": [
+        {
+          "name": "labels.json",
+          "parentBlob": "ed5208f39e01fe9e5320beb8af7cb060f6053502",
+          "siblingBlob": "ed5208f39e01fe9e5320beb8af7cb060f6053502",
+          "identical": true
+        },
+        {
+          "name": "ram.json",
+          "parentBlob": "40c8750e2be1eec42ee3e59538d1bc1bfa0327b2",
+          "siblingBlob": "40c8750e2be1eec42ee3e59538d1bc1bfa0327b2",
+          "identical": true
+        },
+        {
+          "name": "bits.json",
+          "parentBlob": "e5d4babe5d21f931c3039fadfe35b5ed430e6f0f",
+          "siblingBlob": "e5d4babe5d21f931c3039fadfe35b5ed430e6f0f",
+          "identical": true
+        },
+        {
+          "name": "analysis.json",
+          "parentBlob": "c051300189ff454c365bb0a96acdd4539e1bd471",
+          "siblingBlob": "c051300189ff454c365bb0a96acdd4539e1bd471",
+          "identical": true
+        },
+        {
+          "name": "stats.json",
+          "siblingBlob": "76edd582570d64642e4edbf7da31c14cc14b316b",
+          "parentBlob": "19d009e89946314fcdc2631b1e2dd62727b4c06c",
+          "identical": false,
+          "observedDifferentField": "sha256"
+        },
+        {
+          "name": "tables.json",
+          "siblingBlob": "b95a4bf04795edbf816eeba0b3da7b282beb5cf7",
+          "parentBlob": "e6c9639ef9f04253914c6f3c2d6ce9dcfcfbd4c8",
+          "identical": false,
+          "changedRecords": [
+            {
+              "key": "1A1F",
+              "name": "AfterStartSparkCoolantWeight",
+              "fields": [
+                "desc",
+                "x"
+              ]
+            },
+            {
+              "key": "227E",
+              "name": "SpeedCtlEngageBaro",
+              "fields": [
+                "desc",
+                "x"
+              ]
+            }
+          ]
+        }
+      ],
+      "reportedLabelCount": 397,
+      "actualLabelCount": 398,
+      "previousExactHeaderMatches": 378,
+      "additionalDefinitions": [
+        {
+          "name": "DiagWriteRamByte",
+          "addressReportedInBothAnnotationFiles": 77888,
+          "bank": 1,
+          "parentAsmDefinitionLine": 4439,
+          "uniqueExactNameDefinition": true,
+          "parentAnnotationAddressMatches": true,
+          "independentAssembledAddressVerified": false
+        },
+        {
+          "name": "EgrOutputTest",
+          "addressReportedInBothAnnotationFiles": 79988,
+          "bank": 1,
+          "parentAsmDefinitionLine": 5299,
+          "uniqueExactNameDefinition": true,
+          "parentAnnotationAddressMatches": true,
+          "independentAssembledAddressVerified": false
+        },
+        {
+          "name": "UnexpectedInterrupt",
+          "addressReportedInBothAnnotationFiles": 50876,
+          "bank": 0,
+          "parentAsmDefinitionLine": 17912,
+          "uniqueExactNameDefinition": true,
+          "parentAnnotationAddressMatches": true,
+          "independentAssembledAddressVerified": false
+        },
+        {
+          "name": "MainLoop",
+          "addressReportedInBothAnnotationFiles": 53422,
+          "bank": 0,
+          "parentAsmDefinitionLine": 18772,
+          "uniqueExactNameDefinition": true,
+          "parentAnnotationAddressMatches": true,
+          "independentAssembledAddressVerified": false
+        },
+        {
+          "name": "OutputTest3",
+          "addressReportedInBothAnnotationFiles": 77322,
+          "bank": 1,
+          "parentAsmDefinitionLine": 4206,
+          "uniqueExactNameDefinition": true,
+          "parentAnnotationAddressMatches": true,
+          "independentAssembledAddressVerified": false
+        },
+        {
+          "name": "DiagRunRamCode",
+          "addressReportedInBothAnnotationFiles": 77964,
+          "bank": 1,
+          "parentAsmDefinitionLine": 4467,
+          "uniqueExactNameDefinition": true,
+          "parentAnnotationAddressMatches": true,
+          "independentAssembledAddressVerified": false
+        },
+        {
+          "name": "OutputTestDispatch",
+          "addressReportedInBothAnnotationFiles": 79930,
+          "bank": 1,
+          "parentAsmDefinitionLine": 5275,
+          "uniqueExactNameDefinition": true,
+          "parentAnnotationAddressMatches": true,
+          "independentAssembledAddressVerified": false
+        },
+        {
+          "name": "CcdTxNone",
+          "addressReportedInBothAnnotationFiles": 84738,
+          "bank": 1,
+          "parentAsmDefinitionLine": 6940,
+          "uniqueExactNameDefinition": true,
+          "parentAnnotationAddressMatches": true,
+          "independentAssembledAddressVerified": false
+        },
+        {
+          "name": "CcdTxE4Map",
+          "addressReportedInBothAnnotationFiles": 84746,
+          "bank": 1,
+          "parentAsmDefinitionLine": 6944,
+          "uniqueExactNameDefinition": true,
+          "parentAnnotationAddressMatches": true,
+          "independentAssembledAddressVerified": false
+        },
+        {
+          "name": "CcdTx42SpeedCtl",
+          "addressReportedInBothAnnotationFiles": 84762,
+          "bank": 1,
+          "parentAsmDefinitionLine": 6950,
+          "uniqueExactNameDefinition": true,
+          "parentAnnotationAddressMatches": true,
+          "independentAssembledAddressVerified": false
+        },
+        {
+          "name": "CcdTx6DVin",
+          "addressReportedInBothAnnotationFiles": 84780,
+          "bank": 1,
+          "parentAsmDefinitionLine": 6957,
+          "uniqueExactNameDefinition": true,
+          "parentAnnotationAddressMatches": true,
+          "independentAssembledAddressVerified": false
+        },
+        {
+          "name": "CcdTx6CTrans",
+          "addressReportedInBothAnnotationFiles": 84828,
+          "bank": 1,
+          "parentAsmDefinitionLine": 6978,
+          "uniqueExactNameDefinition": true,
+          "parentAnnotationAddressMatches": true,
+          "independentAssembledAddressVerified": false
+        },
+        {
+          "name": "CcdTx84FuelUsed",
+          "addressReportedInBothAnnotationFiles": 84888,
+          "bank": 1,
+          "parentAsmDefinitionLine": 7005,
+          "uniqueExactNameDefinition": true,
+          "parentAnnotationAddressMatches": true,
+          "independentAssembledAddressVerified": false
+        },
+        {
+          "name": "CcdTxACAcData",
+          "addressReportedInBothAnnotationFiles": 84938,
+          "bank": 1,
+          "parentAsmDefinitionLine": 7024,
+          "uniqueExactNameDefinition": true,
+          "parentAnnotationAddressMatches": true,
+          "independentAssembledAddressVerified": false
+        },
+        {
+          "name": "CcdTx8CTemps",
+          "addressReportedInBothAnnotationFiles": 84950,
+          "bank": 1,
+          "parentAsmDefinitionLine": 7029,
+          "uniqueExactNameDefinition": true,
+          "parentAnnotationAddressMatches": true,
+          "independentAssembledAddressVerified": false
+        },
+        {
+          "name": "CcdTx75AcSensor",
+          "addressReportedInBothAnnotationFiles": 84966,
+          "bank": 1,
+          "parentAsmDefinitionLine": 7035,
+          "uniqueExactNameDefinition": true,
+          "parentAnnotationAddressMatches": true,
+          "independentAssembledAddressVerified": false
+        },
+        {
+          "name": "CcdTxD4Charge",
+          "addressReportedInBothAnnotationFiles": 84980,
+          "bank": 1,
+          "parentAsmDefinitionLine": 7041,
+          "uniqueExactNameDefinition": true,
+          "parentAnnotationAddressMatches": true,
+          "independentAssembledAddressVerified": false
+        },
+        {
+          "name": "CcdTxCCRpmIdle",
+          "addressReportedInBothAnnotationFiles": 84996,
+          "bank": 1,
+          "parentAsmDefinitionLine": 7047,
+          "uniqueExactNameDefinition": true,
+          "parentAnnotationAddressMatches": true,
+          "independentAssembledAddressVerified": false
+        },
+        {
+          "name": "CcdTx54BaroAir",
+          "addressReportedInBothAnnotationFiles": 85038,
+          "bank": 1,
+          "parentAsmDefinitionLine": 7063,
+          "uniqueExactNameDefinition": true,
+          "parentAnnotationAddressMatches": true,
+          "independentAssembledAddressVerified": false
+        },
+        {
+          "name": "SciHandshakeSendKeyByte2",
+          "addressReportedInBothAnnotationFiles": 121592,
+          "bank": 1,
+          "parentAsmDefinitionLine": 20357,
+          "uniqueExactNameDefinition": true,
+          "parentAnnotationAddressMatches": true,
+          "independentAssembledAddressVerified": false
+        }
+      ],
+      "disposition": "ALL_LABEL_NAMES_LOCATED_IN_PARENT_SOURCE; SHARED_ANNOTATION_ADDRESSES_NOT_INDEPENDENTLY_VERIFIED"
+    },
+    {
+      "partNumber": "05293014AC",
+      "parent": "05293013AC",
+      "sourcePin": "a12746d82580438387eb2fbb419f24ff79db10bb",
+      "sourceAsm": [
+        {
+          "path": "src/05293013AC/bank0.asm",
+          "blob": "051bb694603e73b9fbbb5d63f6fc37ca7a1f4211",
+          "commit": "a12746d82580438387eb2fbb419f24ff79db10bb"
+        },
+        {
+          "path": "src/05293013AC/bank1.asm",
+          "blob": "c40f669dd32dcec886a14ce53d43b35a8b41d49b",
+          "commit": "a12746d82580438387eb2fbb419f24ff79db10bb"
+        }
+      ],
+      "artifactComparison": [
+        {
+          "name": "labels.json",
+          "parentBlob": "a8636d7ca637fee44aca3e1f5157352dd1cc0e86",
+          "siblingBlob": "a8636d7ca637fee44aca3e1f5157352dd1cc0e86",
+          "identical": true
+        },
+        {
+          "name": "ram.json",
+          "parentBlob": "bb8df273afef508e2237ccbb4789cd912dde823a",
+          "siblingBlob": "bb8df273afef508e2237ccbb4789cd912dde823a",
+          "identical": true
+        },
+        {
+          "name": "bits.json",
+          "parentBlob": "e92e8b2a7fcf4ad3ee3dca6d367fc6c34102d29c",
+          "siblingBlob": "e92e8b2a7fcf4ad3ee3dca6d367fc6c34102d29c",
+          "identical": true
+        },
+        {
+          "name": "analysis.json",
+          "parentBlob": "10d066702a3877396cce7281d6f1954680cc7d50",
+          "siblingBlob": "10d066702a3877396cce7281d6f1954680cc7d50",
+          "identical": true
+        },
+        {
+          "name": "stats.json",
+          "siblingBlob": "ff2ccdcd9c5edbf80c05503693a8cfba1cf4ac52",
+          "parentBlob": "41dfc40ef56c31dc8095e21ba6e56e0a21b6473d",
+          "identical": false,
+          "observedDifferentField": "sha256"
+        },
+        {
+          "name": "tables.json",
+          "siblingBlob": "928ab4c8aed10bbd65d3bac8856eeaeef18464cf",
+          "parentBlob": "c8a7c5573bfa621f6c6e623e76455ed6e39f8bd1",
+          "identical": false,
+          "changedRecords": [
+            {
+              "key": "1A37",
+              "name": "AfterStartSparkCoolantWeight",
+              "fields": [
+                "desc",
+                "x"
+              ]
+            },
+            {
+              "key": "22A5",
+              "name": "SpeedCtlEngageBaro",
+              "fields": [
+                "desc",
+                "x"
+              ]
+            }
+          ]
+        }
+      ],
+      "reportedLabelCount": 357,
+      "actualLabelCount": 357,
+      "previousExactHeaderMatches": 341,
+      "additionalDefinitions": [
+        {
+          "name": "DiagWriteRamByte",
+          "addressReportedInBothAnnotationFiles": 90720,
+          "bank": 1,
+          "parentAsmDefinitionLine": 9215,
+          "uniqueExactNameDefinition": true,
+          "parentAnnotationAddressMatches": true,
+          "independentAssembledAddressVerified": false
+        },
+        {
+          "name": "CcdTxE4Map",
+          "addressReportedInBothAnnotationFiles": 103508,
+          "bank": 1,
+          "parentAsmDefinitionLine": 13807,
+          "uniqueExactNameDefinition": true,
+          "parentAnnotationAddressMatches": true,
+          "independentAssembledAddressVerified": false
+        },
+        {
+          "name": "CcdTx42SpeedCtl",
+          "addressReportedInBothAnnotationFiles": 103524,
+          "bank": 1,
+          "parentAsmDefinitionLine": 13813,
+          "uniqueExactNameDefinition": true,
+          "parentAnnotationAddressMatches": true,
+          "independentAssembledAddressVerified": false
+        },
+        {
+          "name": "CcdTx6DVin",
+          "addressReportedInBothAnnotationFiles": 103542,
+          "bank": 1,
+          "parentAsmDefinitionLine": 13820,
+          "uniqueExactNameDefinition": true,
+          "parentAnnotationAddressMatches": true,
+          "independentAssembledAddressVerified": false
+        },
+        {
+          "name": "CcdTxACAcData",
+          "addressReportedInBothAnnotationFiles": 103700,
+          "bank": 1,
+          "parentAsmDefinitionLine": 13887,
+          "uniqueExactNameDefinition": true,
+          "parentAnnotationAddressMatches": true,
+          "independentAssembledAddressVerified": false
+        },
+        {
+          "name": "CcdTx8CTemps",
+          "addressReportedInBothAnnotationFiles": 103712,
+          "bank": 1,
+          "parentAsmDefinitionLine": 13892,
+          "uniqueExactNameDefinition": true,
+          "parentAnnotationAddressMatches": true,
+          "independentAssembledAddressVerified": false
+        },
+        {
+          "name": "CcdTx75AcSensor",
+          "addressReportedInBothAnnotationFiles": 103728,
+          "bank": 1,
+          "parentAsmDefinitionLine": 13898,
+          "uniqueExactNameDefinition": true,
+          "parentAnnotationAddressMatches": true,
+          "independentAssembledAddressVerified": false
+        },
+        {
+          "name": "CcdTx54BaroAir",
+          "addressReportedInBothAnnotationFiles": 103800,
+          "bank": 1,
+          "parentAsmDefinitionLine": 13926,
+          "uniqueExactNameDefinition": true,
+          "parentAnnotationAddressMatches": true,
+          "independentAssembledAddressVerified": false
+        },
+        {
+          "name": "UnexpectedInterrupt",
+          "addressReportedInBothAnnotationFiles": 51132,
+          "bank": 0,
+          "parentAsmDefinitionLine": 18103,
+          "uniqueExactNameDefinition": true,
+          "parentAnnotationAddressMatches": true,
+          "independentAssembledAddressVerified": false
+        },
+        {
+          "name": "MainLoop",
+          "addressReportedInBothAnnotationFiles": 53742,
+          "bank": 0,
+          "parentAsmDefinitionLine": 18984,
+          "uniqueExactNameDefinition": true,
+          "parentAnnotationAddressMatches": true,
+          "independentAssembledAddressVerified": false
+        },
+        {
+          "name": "DiagRunRamCode",
+          "addressReportedInBothAnnotationFiles": 90796,
+          "bank": 1,
+          "parentAsmDefinitionLine": 9243,
+          "uniqueExactNameDefinition": true,
+          "parentAnnotationAddressMatches": true,
+          "independentAssembledAddressVerified": false
+        },
+        {
+          "name": "CcdTxNone",
+          "addressReportedInBothAnnotationFiles": 103500,
+          "bank": 1,
+          "parentAsmDefinitionLine": 13803,
+          "uniqueExactNameDefinition": true,
+          "parentAnnotationAddressMatches": true,
+          "independentAssembledAddressVerified": false
+        },
+        {
+          "name": "CcdTx6CTrans",
+          "addressReportedInBothAnnotationFiles": 103590,
+          "bank": 1,
+          "parentAsmDefinitionLine": 13841,
+          "uniqueExactNameDefinition": true,
+          "parentAnnotationAddressMatches": true,
+          "independentAssembledAddressVerified": false
+        },
+        {
+          "name": "CcdTx84FuelUsed",
+          "addressReportedInBothAnnotationFiles": 103650,
+          "bank": 1,
+          "parentAsmDefinitionLine": 13868,
+          "uniqueExactNameDefinition": true,
+          "parentAnnotationAddressMatches": true,
+          "independentAssembledAddressVerified": false
+        },
+        {
+          "name": "CcdTxD4Charge",
+          "addressReportedInBothAnnotationFiles": 103742,
+          "bank": 1,
+          "parentAsmDefinitionLine": 13904,
+          "uniqueExactNameDefinition": true,
+          "parentAnnotationAddressMatches": true,
+          "independentAssembledAddressVerified": false
+        },
+        {
+          "name": "CcdTxCCRpmIdle",
+          "addressReportedInBothAnnotationFiles": 103758,
+          "bank": 1,
+          "parentAsmDefinitionLine": 13910,
+          "uniqueExactNameDefinition": true,
+          "parentAnnotationAddressMatches": true,
+          "independentAssembledAddressVerified": false
+        }
+      ],
+      "disposition": "ALL_LABEL_NAMES_LOCATED_IN_PARENT_SOURCE; SHARED_ANNOTATION_ADDRESSES_NOT_INDEPENDENTLY_VERIFIED"
+    }
+  ],
+  "counts": {
+    "priorHeaderMatches": 719,
+    "additionalExactNameDefinitions": 36,
+    "totalDocumentaryNameLinks": 755,
+    "remainingMissingNames": 0,
+    "additionalIndependentlyAssembledAddressChecks": 0,
+    "identicalFamilyArtifactPairs": 8,
+    "differentFamilyArtifactPairs": 4,
+    "tableMetadataChanges": 4,
+    "newNativeExecutions": 0,
+    "additiveCoverage": 0,
+    "runtimeProfilesQualified": 0
+  },
+  "decision": "Close missing-name lookup only. Parent/sibling labels, RAM, bits and analysis are shared blobs, not independent evidence. Preserve family A count discrepancy 397 versus 398, now observed in both parent and sibling. Preserve per-image table description and x metadata differences; no blanket interchange of tables or operational profiles.",
+  "limitations": [
+    "36 labels are exact unique colon definitions in parent assembly; previous regex matched only address-bearing comment headers. The additional addresses agree with identical parent/sibling annotation blobs, not independently assembled addresses.",
+    "No original ROM byte inspection, actual assembly, current model runtime or HIL. Count discrepancy origin remains unknown. No changes to main, firmware, calibration, other groups or shared registry."
+  ]
+}
