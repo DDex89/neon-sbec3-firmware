@@ -1,0 +1,122 @@
+{
+  "id": "GROUP03-ROM-PROFILE-01-PRIMARY10A-CONSTRUCTOR-PROVENANCE",
+  "date": "2026-12-17",
+  "scope": "Read-only recovery of historical 05293013AC constructor provenance from exact archived source, not runtime configuration",
+  "inspectionHead": "edd5dd9b22a64e9c83eeac2c3f3646dfb52fa383",
+  "stockMain": "a12746d82580438387eb2fbb419f24ff79db10bb",
+  "historicalModelPin": "804af3afbc053940aba680dd3c234df2c558ce55",
+  "previous": {
+    "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-01-historical-constructor-provenance-2026-12-16.json",
+    "blob": "790deac9b3efdd9b1f646a692dccbf383e39bbcc"
+  },
+  "links": {
+    "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-02-primary-baseline-and-publication-links-2026-12-15.json",
+    "blob": "2a9099fb0a172c2a8b45e712a9b27281651b95a5"
+  },
+  "profile": {
+    "partNumber": "05293013AC",
+    "path": "docs/evidence/b01-warm-pass-history-2026-12-11/individual-profiles/05293013AC.v1.json",
+    "blob": "e1716a708008a34878a7382582b65a8d3fb4432c",
+    "reportedRomSha256": "e2cd98527a32d0618d0c3f0bc0b637440d3a10e3447f93a51ae2fff49e539f23"
+  },
+  "outer": {
+    "path": "docs/evidence/b01-warm-pass-history-2026-12-11/originals/B01_EVIDENCE_RECOVERY_V2_20261212_143841_985717.zip",
+    "blob": "4b79c370c5479c9be371a374311535dc77c4dcea",
+    "bytes": 275882,
+    "sha256": "e5c32d8a0a2c9966e75a6976298a87a7b57bb9b54a167535e912162ae18be2c7"
+  },
+  "child": {
+    "member": "originals/B01_10A_d11d92b660082d0b.zip",
+    "bytes": 13769,
+    "sha256": "d11d92b660082d0b44f2db83a2d6517822fa2c9142762e6dad2c5aa1931d214d",
+    "crcVerified": true
+  },
+  "members": [
+    {
+      "name": "full.log",
+      "bytes": 6414,
+      "sha256": "874ac4b984892e91649ab6f0d157b93bde9618bd7432e1081ed2b72283ee0683",
+      "crcVerified": true,
+      "declaredHashMatches": true
+    },
+    {
+      "name": "result.json",
+      "bytes": 16562,
+      "sha256": "b59ad44f4a31b9c39de754cd7fdc7c1c73ba3c8f5795d38b20e6d3db4922333f",
+      "crcVerified": true
+    },
+    {
+      "name": "runner.py",
+      "bytes": 18796,
+      "sha256": "cfe2eb88eae9bbd5efdefcf6504c74ea8b115e0c734077338c514daa8a56d743",
+      "crcVerified": true,
+      "declaredHashMatches": true
+    }
+  ],
+  "historicalConstructorEvidence": {
+    "status": "DIRECT_HISTORICAL_CONSTRUCTOR_PROVENANCE",
+    "runnerMember": "runner.py",
+    "constructorLine": 167,
+    "symbolSourceLine": 160,
+    "clockDeclarationLine": 30,
+    "symbolMapSource": "same part number reported in all four result rows",
+    "resultMember": "result.json",
+    "resultPointers": [
+      "/cases/0",
+      "/cases/1",
+      "/cases/2",
+      "/cases/3"
+    ],
+    "deltaPointers": [
+      "/rows/6",
+      "/rows/7",
+      "/rows/8",
+      "/rows/9"
+    ],
+    "parentTask": "B01-AB-PRIMARY-WARM-PASS-10",
+    "task": "B01-AB-PRIMARY-WARM-PASS-10A",
+    "executionMode": "read_only_git_blob_snapshot",
+    "reportedPython": "3.14.4",
+    "planned": 4,
+    "reportedPassed": 4,
+    "reportedStatus": "PASS",
+    "reportedDistinctKeys": [
+      "early:815",
+      "early:912",
+      "held:815",
+      "held:912"
+    ],
+    "scope": "Historical synthetic SRI seed, ideal QSPI, second MainLoop entry after one complete foreground pass; no physical persistence assertion"
+  },
+  "checks": {
+    "sha256KnownVector": true,
+    "outerDigestAndLengthMatch": true,
+    "childDigestAndLengthMatch": true,
+    "childAndThreeMembersCRC": "4/4",
+    "declaredRunnerAndLogSHA256": "2/2",
+    "resultPinMatches": true,
+    "allFourRowsReportExpectedRomAndDigest": true,
+    "allFourRowsReportSamePartNumberSymbolSource": true,
+    "allFourRowsPass": true,
+    "fourDistinctHistoricalKeys": true
+  },
+  "disposition": {
+    "previous": "HISTORICAL_RECOVERY_REFERENCES_ONLY",
+    "now": "DIRECT_HISTORICAL_CONSTRUCTOR_PROVENANCE",
+    "directHistoricalSourceLinkagesAcrossFiveProfiles": 4,
+    "remainingIndirect": "05269854",
+    "individualCurrentConfiguration": "OPEN",
+    "runnable": false,
+    "checkpoint12": "PARTIAL",
+    "fixture15C05": "OPEN",
+    "physical": "OPEN"
+  },
+  "newExecutions": 0,
+  "additiveCoverage": 0,
+  "limitations": [
+    "Extracted selected child and all three members directly from pinned GitHub base64 bytes with ZIP CRC checks and SHA-256; not an audit of every member in the outer archive.",
+    "Runner source inspected as text, not executed or parsed with Python AST. Reported ROM SHA-256 and execution provenance are historical claims from archived results; ROM not newly hashed. Full structured log/result equality and verified file list not independently rechecked in this pass.",
+    "Four historical cases already counted; direct source provenance closes an evidence gap only, not current runtime configuration or model portability.",
+    "No firmware, calibration, model, main, other group or shared register changes."
+  ]
+}
