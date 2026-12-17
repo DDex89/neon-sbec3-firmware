@@ -1,0 +1,595 @@
+{
+  "id": "GROUP03-ROM-PROFILE-06-FAULT-TABLE-DELTA-OWNER-RECEIPT",
+  "date": "2026-12-17",
+  "inspectionHead": "8aceb503811e94151c1c9a357a65a2078ac130d9",
+  "stockPin": "a12746d82580438387eb2fbb419f24ff79db10bb",
+  "previous": {
+    "preparation": {
+      "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-06-mux-consumer-fault-delta-prep-2026-12-17.json",
+      "blob": "d3e293c97078a4439fe9bc86aa254bd5e79eae09"
+    },
+    "candidate": {
+      "path": "docs/evidence/b01-warm-pass-history-2026-12-11/ROM-PROFILE-06-sibling-candidate-admission-owner-receipt-2026-12-17.json",
+      "blob": "2d60c707dbae7f5e584ad55ea4524763076b3290"
+    }
+  },
+  "archive": {
+    "name": "GROUP03_FAULT_TABLE_DELTA_20261217_194659_951819Z.zip",
+    "path": "docs/evidence/b01-warm-pass-history-2026-12-11/originals/GROUP03_FAULT_TABLE_DELTA_20261217_194659_951819Z.zip",
+    "bytes": 1282,
+    "sha256": "6685b3746c7be37c3dc0d913ace6ee7e43af556db3f0b431810930ef01a62dc4",
+    "gitBlob": "105b6e95d7e89dc56219c2ea2bfa1d6193d87a18",
+    "resultSha256": "15fee92ed158c44a96d716a0034580a73c2a5d5d8a80229d73267da272f3aada",
+    "crcAndManifestVerified": true
+  },
+  "receiptChecks": {
+    "pin": true,
+    "intake": true,
+    "candidate": true,
+    "script": true,
+    "scope": true,
+    "profiles": true,
+    "04887051_identities": true,
+    "04887051_spans": true,
+    "04887051_counts": true,
+    "05293014AC_identities": true,
+    "05293014AC_spans": true,
+    "05293014AC_counts": true,
+    "same_changed_positions": true
+  },
+  "ownerResult": {
+    "scope": "read-only aligned FaultTable byte comparison; no semantic or physical qualification",
+    "pin": "a12746d82580438387eb2fbb419f24ff79db10bb",
+    "intake_sha256": "48999a6d2ed8744b57ed99923189b89c3762a6a98e049a0895fdd55e9c621c2f",
+    "candidate_receipt_sha256": "ae23d3979ad600c1486d9710fceb6f169dfc8c34780dbaf8fa5972cb4dc412fe",
+    "script_sha256": "827fc01e5f68aa3abf281c991be702445b87eddbad4ec5745fb0605b799a7c0f",
+    "native_executions": 0,
+    "profiles": {
+      "04887051": {
+        "parent": "04887050",
+        "status": "PASS",
+        "rows": 208,
+        "changed_rows": 5,
+        "unchanged_rows": 203,
+        "changed_bytes": 5,
+        "field_change_counts": {
+          "id": 0,
+          "trigger_count": 0,
+          "blink_code": 0,
+          "attributes": 5,
+          "bit_mask": 0,
+          "byte_offset": 0,
+          "pcode_bcd": 0,
+          "spare": 0
+        },
+        "row_changes": [
+          {
+            "row_index": 96,
+            "changed_columns": [
+              3
+            ],
+            "changed_fields": [
+              "attributes"
+            ]
+          },
+          {
+            "row_index": 114,
+            "changed_columns": [
+              3
+            ],
+            "changed_fields": [
+              "attributes"
+            ]
+          },
+          {
+            "row_index": 137,
+            "changed_columns": [
+              3
+            ],
+            "changed_fields": [
+              "attributes"
+            ]
+          },
+          {
+            "row_index": 139,
+            "changed_columns": [
+              3
+            ],
+            "changed_fields": [
+              "attributes"
+            ]
+          },
+          {
+            "row_index": 152,
+            "changed_columns": [
+              3
+            ],
+            "changed_fields": [
+              "attributes"
+            ]
+          }
+        ],
+        "address": 13573,
+        "parent_rom_sha256": "4d564f3b3a49b4e3eba838562c7001fe5fa10b82756cf4e57aae0019ed3138ef",
+        "rom_sha256": "5bcb410b08030ba24973e72e352bfb7e1b456b28546cecba8d1de40c32aba8ec",
+        "parent_table_sha256": "eb0d6ae8abfbc7304a840e6cf63f8112bec3650b006ef929089d115e6aa3d4f4",
+        "sibling_table_sha256": "3f8db900deaed3496a2f9ccd5ce64c9b3e8641f3e4b5d1a361875c1eb084e129"
+      },
+      "05293014AC": {
+        "parent": "05293013AC",
+        "status": "PASS",
+        "rows": 208,
+        "changed_rows": 5,
+        "unchanged_rows": 203,
+        "changed_bytes": 5,
+        "field_change_counts": {
+          "id": 0,
+          "trigger_count": 0,
+          "blink_code": 0,
+          "attributes": 5,
+          "bit_mask": 0,
+          "byte_offset": 0,
+          "pcode_bcd": 0,
+          "spare": 0
+        },
+        "row_changes": [
+          {
+            "row_index": 96,
+            "changed_columns": [
+              3
+            ],
+            "changed_fields": [
+              "attributes"
+            ]
+          },
+          {
+            "row_index": 114,
+            "changed_columns": [
+              3
+            ],
+            "changed_fields": [
+              "attributes"
+            ]
+          },
+          {
+            "row_index": 137,
+            "changed_columns": [
+              3
+            ],
+            "changed_fields": [
+              "attributes"
+            ]
+          },
+          {
+            "row_index": 139,
+            "changed_columns": [
+              3
+            ],
+            "changed_fields": [
+              "attributes"
+            ]
+          },
+          {
+            "row_index": 152,
+            "changed_columns": [
+              3
+            ],
+            "changed_fields": [
+              "attributes"
+            ]
+          }
+        ],
+        "address": 13616,
+        "parent_rom_sha256": "e2cd98527a32d0618d0c3f0bc0b637440d3a10e3447f93a51ae2fff49e539f23",
+        "rom_sha256": "504d2b0cd16be82dc8590188b55885e74e5107e45736d8d2d40fead4c373b487",
+        "parent_table_sha256": "7ac40b03c4513cf9f9f819307fb5d61262f5203d9cd252d09ca83083008c509c",
+        "sibling_table_sha256": "d313537402acb598bc764ff5f5bb439475fdfa5a734af70684fbb21be21eb28a"
+      }
+    },
+    "errors": [],
+    "status": "PASS",
+    "utc": "2026-12-17T19:46:59.951499+00:00"
+  },
+  "independentReconstruction": {
+    "status": "PASS",
+    "method": "Extract all 208 dc.b rows (10 bytes each, row ID equals row index) from each pinned parent bank0.asm FaultTable label; verify SHA-256 of 2080-byte table against prior receipt. Toggle 0xC0 at byte offset 10*row+3 for exactly rows 96, 114, 137, 139, 152; verify full reconstructed table SHA-256 against candidate digest. Verify changed byte positions exactly match owner report. This is exact table reconstruction against prior reported digests, not execution or independent original-ROM image validation.",
+    "profiles": [
+      {
+        "partNumber": "04887051",
+        "parent": "04887050",
+        "source": {
+          "path": "src/04887050/bank0.asm",
+          "blob": "4b588fa332115c59ed2ec72bea10d6ed20ff3084",
+          "faultTableLabelLine": 5914
+        },
+        "parent_sha256": "eb0d6ae8abfbc7304a840e6cf63f8112bec3650b006ef929089d115e6aa3d4f4",
+        "reconstructed_sha256": "3f8db900deaed3496a2f9ccd5ce64c9b3e8641f3e4b5d1a361875c1eb084e129",
+        "bytes": 2080,
+        "changed": [
+          {
+            "row_index": 96,
+            "parent_attribute": 195,
+            "candidate_attribute": 3,
+            "xor": 192,
+            "pcode_bcd": "1698",
+            "row_id": 96,
+            "blink_code_byte": 102
+          },
+          {
+            "row_index": 114,
+            "parent_attribute": 195,
+            "candidate_attribute": 3,
+            "xor": 192,
+            "pcode_bcd": "1899",
+            "row_id": 114,
+            "blink_code_byte": 69
+          },
+          {
+            "row_index": 137,
+            "parent_attribute": 195,
+            "candidate_attribute": 3,
+            "xor": 192,
+            "pcode_bcd": "0700",
+            "row_id": 137,
+            "blink_code_byte": 69
+          },
+          {
+            "row_index": 139,
+            "parent_attribute": 195,
+            "candidate_attribute": 3,
+            "xor": 192,
+            "pcode_bcd": "1487",
+            "row_id": 139,
+            "blink_code_byte": 53
+          },
+          {
+            "row_index": 152,
+            "parent_attribute": 195,
+            "candidate_attribute": 3,
+            "xor": 192,
+            "pcode_bcd": "0703",
+            "row_id": 152,
+            "blink_code_byte": 101
+          }
+        ],
+        "directLiteralReferences": [
+          {
+            "row": 96,
+            "addr": "38C5",
+            "hits": [
+              {
+                "bank": 1,
+                "line": 6778,
+                "func": "CcdReceive",
+                "text": "LDY     #$38C5",
+                "following": [
+                  "JSR     ReportFault",
+                  "BCC     L14986",
+                  "BCLR    >GearStateFlags,Z,#$40",
+                  "LDAB    #$80"
+                ]
+              }
+            ]
+          },
+          {
+            "row": 114,
+            "addr": "3979",
+            "hits": [
+              {
+                "bank": 1,
+                "line": 16481,
+                "func": "PnSwitchMonitor",
+                "text": "LDY     #$3979",
+                "following": [
+                  "JSR     ReportFault",
+                  "BRA     L1B3FA",
+                  "L1B3F0:",
+                  "BSET    >CamCrankFlags,Z,#$80"
+                ]
+              },
+              {
+                "bank": 1,
+                "line": 16529,
+                "func": "PnSwitchMonitor2",
+                "text": "LDY     #$3979",
+                "following": [
+                  "JSR     ReportFault",
+                  "BRA     L1B480",
+                  "L1B47C:",
+                  "STAA    $015B,Z"
+                ]
+              }
+            ]
+          },
+          {
+            "row": 137,
+            "addr": "3A5F",
+            "hits": [
+              {
+                "bank": 1,
+                "line": 16658,
+                "func": "TransMilRequest",
+                "text": "LDY     #$3A5F",
+                "following": [
+                  "JSR     ReportFault",
+                  "BCC     L1B5D4",
+                  "ANDB    #$F9",
+                  "ORAB    #$09"
+                ]
+              }
+            ]
+          },
+          {
+            "row": 139,
+            "addr": "3A73",
+            "hits": [
+              {
+                "bank": 1,
+                "line": 5763,
+                "func": "QspiOutputStatus",
+                "text": "CPY     #$3A73",
+                "following": [
+                  "BNE     L13DF4",
+                  "BRSET   >Options031D,#$01,L13E30",
+                  "BRA     L13E26",
+                  "L13DF4:"
+                ]
+              }
+            ]
+          },
+          {
+            "row": 152,
+            "addr": "3AF5",
+            "hits": [
+              {
+                "bank": 1,
+                "line": 16971,
+                "func": "BrakeSwitchMonitor",
+                "text": "LDY     #$3AF5",
+                "following": [
+                  "JSR     ReportFault",
+                  "L1B91A:",
+                  "CLR     $0037,Z",
+                  "L1B91E:"
+                ]
+              },
+              {
+                "bank": 1,
+                "line": 17001,
+                "func": "BrakeSwitchMonitor",
+                "text": "LDY     #$3AF5",
+                "following": [
+                  "JSR     ReportFault",
+                  "L1B97A:",
+                  "CLR     $0038,Z",
+                  "L1B97E:"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "partNumber": "05293014AC",
+        "parent": "05293013AC",
+        "source": {
+          "path": "src/05293013AC/bank0.asm",
+          "blob": "051bb694603e73b9fbbb5d63f6fc37ca7a1f4211",
+          "faultTableLabelLine": 5925
+        },
+        "parent_sha256": "7ac40b03c4513cf9f9f819307fb5d61262f5203d9cd252d09ca83083008c509c",
+        "reconstructed_sha256": "d313537402acb598bc764ff5f5bb439475fdfa5a734af70684fbb21be21eb28a",
+        "bytes": 2080,
+        "changed": [
+          {
+            "row_index": 96,
+            "parent_attribute": 3,
+            "candidate_attribute": 195,
+            "xor": 192,
+            "pcode_bcd": "1698",
+            "row_id": 96,
+            "blink_code_byte": 102
+          },
+          {
+            "row_index": 114,
+            "parent_attribute": 3,
+            "candidate_attribute": 195,
+            "xor": 192,
+            "pcode_bcd": "1899",
+            "row_id": 114,
+            "blink_code_byte": 69
+          },
+          {
+            "row_index": 137,
+            "parent_attribute": 3,
+            "candidate_attribute": 195,
+            "xor": 192,
+            "pcode_bcd": "0700",
+            "row_id": 137,
+            "blink_code_byte": 69
+          },
+          {
+            "row_index": 139,
+            "parent_attribute": 3,
+            "candidate_attribute": 195,
+            "xor": 192,
+            "pcode_bcd": "1487",
+            "row_id": 139,
+            "blink_code_byte": 53
+          },
+          {
+            "row_index": 152,
+            "parent_attribute": 3,
+            "candidate_attribute": 195,
+            "xor": 192,
+            "pcode_bcd": "0703",
+            "row_id": 152,
+            "blink_code_byte": 101
+          }
+        ],
+        "directLiteralReferences": [
+          {
+            "row": 96,
+            "addr": "38F0",
+            "hits": [
+              {
+                "bank": 1,
+                "line": 13636,
+                "func": "CcdReceive",
+                "text": "LDY     #$38F0",
+                "following": [
+                  "JSR     ReportFault",
+                  "BCC     L192D0",
+                  "BCLR    >GearStateFlags,Z,#$40",
+                  "LDAB    #$80"
+                ]
+              }
+            ]
+          },
+          {
+            "row": 114,
+            "addr": "39A4",
+            "hits": [
+              {
+                "bank": 1,
+                "line": 20561,
+                "func": "Sub_1DC56",
+                "text": "LDY     #$39A4",
+                "following": [
+                  "JSR     ReportFault",
+                  "BRA     L1DCC8",
+                  "L1DCBE:",
+                  "BSET    >CamCrankFlags,Z,#$80"
+                ]
+              },
+              {
+                "bank": 1,
+                "line": 20609,
+                "func": "Sub_1DCD2",
+                "text": "LDY     #$39A4",
+                "following": [
+                  "JSR     ReportFault",
+                  "BRA     L1DD4E",
+                  "L1DD4A:",
+                  "STAA    $0191,Z"
+                ]
+              }
+            ]
+          },
+          {
+            "row": 137,
+            "addr": "3A8A",
+            "hits": [
+              {
+                "bank": 1,
+                "line": 20736,
+                "func": "TransMilRequest",
+                "text": "LDY     #$3A8A",
+                "following": [
+                  "JSR     ReportFault",
+                  "BCC     L1DEA2",
+                  "ANDB    #$F9",
+                  "ORAB    #$09"
+                ]
+              }
+            ]
+          },
+          {
+            "row": 139,
+            "addr": "3A9E",
+            "hits": [
+              {
+                "bank": 1,
+                "line": 10530,
+                "func": "QspiOutputStatus",
+                "text": "CPY     #$3A9E",
+                "following": [
+                  "BNE     L17016",
+                  "BRSET   >Options031D,#$01,L17052",
+                  "BRA     L17048",
+                  "L17016:"
+                ]
+              }
+            ]
+          },
+          {
+            "row": 152,
+            "addr": "3B20",
+            "hits": [
+              {
+                "bank": 1,
+                "line": 21060,
+                "func": "BrakeSwitchMonitor",
+                "text": "LDY     #$3B20",
+                "following": [
+                  "JSR     ReportFault",
+                  "L1E236:",
+                  "CLR     $0039,Z",
+                  "L1E23A:"
+                ]
+              },
+              {
+                "bank": 1,
+                "line": 21090,
+                "func": "BrakeSwitchMonitor",
+                "text": "LDY     #$3B20",
+                "following": [
+                  "JSR     ReportFault",
+                  "L1E296:",
+                  "CLR     $003A,Z",
+                  "L1E29A:"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "staticInterpretation": {
+    "scope": "Pinned parent source only; no sibling runtime qualification.",
+    "bit7": "ReportFault tests row+3 mask 0x80 and skips fault-processing path if clear; returns with carry clear on that path.",
+    "bit6": "ReportFault tests row+3 mask 0x40 before new MilFaultCount increment and later freeze-frame handling, subject to other conditions.",
+    "sources": [
+      {
+        "path": "src/04887050/bank1.asm",
+        "blob": "acb4b0098910df5926d04e63c2bb121c0c3bfc66",
+        "reportFaultLine": 17444,
+        "bit7Line": 17448,
+        "bit6Lines": [
+          17487,
+          17499
+        ]
+      },
+      {
+        "path": "src/05293013AC/bank1.asm",
+        "blob": "c40f669dd32dcec886a14ce53d43b35a8b41d49b",
+        "reportFaultLine": 21543,
+        "bit7Line": 21547,
+        "bit6Lines": [
+          21586,
+          21598
+        ]
+      }
+    ],
+    "note": "Five P-code values 1698, 1899, 0700, 1487, 0703 remain byte-identical; the differing attributes are 0xC3 -> 0x03 in 04887050 -> 04887051, and 0x03 -> 0xC3 in 05293013AC -> 05293014AC. Do not infer vehicle/transmission configuration or actual monitor reachability from this evidence alone. QspiOutputStatus contains a comparison rather than a direct ReportFault call for row 139."
+  },
+  "counts": {
+    "ownerPairsPass": 2,
+    "rowsCompared": 416,
+    "changedRows": 10,
+    "unchangedRows": 406,
+    "changedBytes": 10,
+    "distinctChangedRowIndices": 5,
+    "parentTableDigestMatches": 2,
+    "reconstructedCandidateTableDigestMatches": 2,
+    "nativeExecutions": 0,
+    "additiveCoverage": 0
+  },
+  "decision": "Accept aligned FaultTable byte-delta gate only. Mandatory ROM-specific fault table extraction in any production loader; never share constant parent table based on sibling family. Preserve previously established raw MUX status (6 static-role candidates, 4 open). Do not promote runtime qualification, HIL, or change calibration.",
+  "next": "Use exact per-ROM metadata in production loader gate; test constructor without monkey-patched helper, then separate native runtime qualification with unchanged originals.",
+  "limitations": [
+    "Original full ROMs not directly present in this workspace; exact original image SHA-256 values are owner-reported and matched to previous receipt. Independent reconstruction checked full table bytes against owner digests, not full ROM identity or actual sibling code execution.",
+    "No native, HIL or fault injection tests in this turn. No production firmware, shared model, calibration, registry or other group edits."
+  ]
+}
