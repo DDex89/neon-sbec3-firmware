@@ -1,0 +1,237 @@
+{
+  "id": "GROUP03-SIBLING-CANDIDATE-ADMISSION-OWNER-RECEIPT",
+  "date": "2026-12-17",
+  "inspectionHead": "0c61a9b0a2c952a905370de70f6c00ed589bb2df",
+  "modelPin": "a12746d82580438387eb2fbb419f24ff79db10bb",
+  "factoryPin": "52703c7891c662445c1d7afd39b8a88068c21327",
+  "archive": {
+    "name": "GROUP03_SIBLING_CANDIDATE_ADMISSION_20261217_063207_532488Z.zip",
+    "bytes": 3959,
+    "sha256": "ae23d3979ad600c1486d9710fceb6f169dfc8c34780dbaf8fa5972cb4dc412fe",
+    "resultSha256": "7b8e36db86cb7c9c330abd47656f9ce77a788aef6683bcfd2b6d8be437437f6f",
+    "crcAndManifestVerified": true
+  },
+  "script": {
+    "sha256": "9ba0b50e48ab4b4f93fd396cc5e8306fe15b71080c1437d21b475dc441ab0f58",
+    "localDigestMatches": true,
+    "rerunMetadataSelfTest": "11/11"
+  },
+  "checks": {
+    "sourceDeclarationsMatchScript": "24/24",
+    "priorReceiptValidated": true,
+    "reportedRomDigestsMatchCatalogue": true,
+    "allSpanEqualityFlagsConsistentWithDigests": true
+  },
+  "profiles": [
+    {
+      "partNumber": "04887051",
+      "parent": "04887050",
+      "romSha256": "5bcb410b08030ba24973e72e352bfb7e1b456b28546cecba8d1de40c32aba8ec",
+      "parentSha256": "4d564f3b3a49b4e3eba838562c7001fe5fa10b82756cf4e57aae0019ed3138ef",
+      "symbolCountIncludingMetadata": 878,
+      "reportedCandidateChecks": "9/9",
+      "reportedHostChecks": "19/19",
+      "reportedCpuSteps": 0,
+      "muxCount": 10,
+      "unknownMux": [
+        {
+          "offset": 790,
+          "channel": 1,
+          "select": 4
+        },
+        {
+          "offset": 798,
+          "channel": 2,
+          "select": 6
+        },
+        {
+          "offset": 837,
+          "channel": 1,
+          "select": 3
+        },
+        {
+          "offset": 838,
+          "channel": 2,
+          "select": 3
+        },
+        {
+          "offset": 808,
+          "channel": 2,
+          "select": 7
+        }
+      ],
+      "thermistorCounts": {
+        "hot": 4,
+        "cold": 7
+      },
+      "faultRows": 208,
+      "spans": [
+        {
+          "name": "adc_scan",
+          "start": 69416,
+          "length": 146,
+          "candidateSha256": "c4d4181ca5d99c299d5de7cf892a8dcc785f429538e3be21f650cc04cef140ca",
+          "parentSha256": "c4d4181ca5d99c299d5de7cf892a8dcc785f429538e3be21f650cc04cef140ca",
+          "reportedExactBytesEqual": true
+        },
+        {
+          "name": "adc_masks",
+          "start": 69376,
+          "length": 8,
+          "candidateSha256": "169ebc0157fe902ee4c1356f874aab95a4a6f8dc95c73f5bfde8a1a634c7360e",
+          "parentSha256": "169ebc0157fe902ee4c1356f874aab95a4a6f8dc95c73f5bfde8a1a634c7360e",
+          "reportedExactBytesEqual": true
+        },
+        {
+          "name": "adc_destinations",
+          "start": 69384,
+          "length": 32,
+          "candidateSha256": "45afd198f1120828d7d7e780b32118fa2f6c16959ce583de16c68e2d3e4b4914",
+          "parentSha256": "45afd198f1120828d7d7e780b32118fa2f6c16959ce583de16c68e2d3e4b4914",
+          "reportedExactBytesEqual": true
+        },
+        {
+          "name": "ThermistorHot",
+          "start": 16436,
+          "length": 10,
+          "candidateSha256": "fbc7802579a31db38a84ad867aa02a0d3a9ff9ed77965a233bef2993d72106f0",
+          "parentSha256": "fbc7802579a31db38a84ad867aa02a0d3a9ff9ed77965a233bef2993d72106f0",
+          "reportedExactBytesEqual": true
+        },
+        {
+          "name": "ThermistorCold",
+          "start": 16420,
+          "length": 16,
+          "candidateSha256": "7b67a5891e39f165a2b5a9aba8d01a12619719c6d6850f61c9322c55d1a8f4eb",
+          "parentSha256": "7b67a5891e39f165a2b5a9aba8d01a12619719c6d6850f61c9322c55d1a8f4eb",
+          "reportedExactBytesEqual": true
+        },
+        {
+          "name": "fault_table",
+          "start": 13573,
+          "length": 2080,
+          "candidateSha256": "3f8db900deaed3496a2f9ccd5ce64c9b3e8641f3e4b5d1a361875c1eb084e129",
+          "parentSha256": "eb0d6ae8abfbc7304a840e6cf63f8112bec3650b006ef929089d115e6aa3d4f4",
+          "reportedExactBytesEqual": false
+        }
+      ],
+      "status": "CANDIDATE_HOST_PASS",
+      "runtimeQualified": false,
+      "productionLoaderQualified": false
+    },
+    {
+      "partNumber": "05293014AC",
+      "parent": "05293013AC",
+      "romSha256": "504d2b0cd16be82dc8590188b55885e74e5107e45736d8d2d40fead4c373b487",
+      "parentSha256": "e2cd98527a32d0618d0c3f0bc0b637440d3a10e3447f93a51ae2fff49e539f23",
+      "symbolCountIncludingMetadata": 956,
+      "reportedCandidateChecks": "9/9",
+      "reportedHostChecks": "19/19",
+      "reportedCpuSteps": 0,
+      "muxCount": 10,
+      "unknownMux": [
+        {
+          "offset": 813,
+          "channel": 1,
+          "select": 4
+        },
+        {
+          "offset": 821,
+          "channel": 2,
+          "select": 6
+        },
+        {
+          "offset": 863,
+          "channel": 1,
+          "select": 3
+        },
+        {
+          "offset": 864,
+          "channel": 2,
+          "select": 3
+        },
+        {
+          "offset": 831,
+          "channel": 2,
+          "select": 7
+        }
+      ],
+      "thermistorCounts": {
+        "hot": 4,
+        "cold": 7
+      },
+      "faultRows": 208,
+      "spans": [
+        {
+          "name": "adc_scan",
+          "start": 69160,
+          "length": 146,
+          "candidateSha256": "7a6f610e62d7bbf1e86b471892af7e954d8ba77f5bb2431d88cd76f1213685a8",
+          "parentSha256": "7a6f610e62d7bbf1e86b471892af7e954d8ba77f5bb2431d88cd76f1213685a8",
+          "reportedExactBytesEqual": true
+        },
+        {
+          "name": "adc_masks",
+          "start": 69120,
+          "length": 8,
+          "candidateSha256": "169ebc0157fe902ee4c1356f874aab95a4a6f8dc95c73f5bfde8a1a634c7360e",
+          "parentSha256": "169ebc0157fe902ee4c1356f874aab95a4a6f8dc95c73f5bfde8a1a634c7360e",
+          "reportedExactBytesEqual": true
+        },
+        {
+          "name": "adc_destinations",
+          "start": 69128,
+          "length": 32,
+          "candidateSha256": "712863d01afe02b351f6a25d0a451af46a25437e13bf43fe3dd861049b70547b",
+          "parentSha256": "712863d01afe02b351f6a25d0a451af46a25437e13bf43fe3dd861049b70547b",
+          "reportedExactBytesEqual": true
+        },
+        {
+          "name": "ThermistorHot",
+          "start": 16436,
+          "length": 10,
+          "candidateSha256": "fbc7802579a31db38a84ad867aa02a0d3a9ff9ed77965a233bef2993d72106f0",
+          "parentSha256": "fbc7802579a31db38a84ad867aa02a0d3a9ff9ed77965a233bef2993d72106f0",
+          "reportedExactBytesEqual": true
+        },
+        {
+          "name": "ThermistorCold",
+          "start": 16420,
+          "length": 16,
+          "candidateSha256": "7b67a5891e39f165a2b5a9aba8d01a12619719c6d6850f61c9322c55d1a8f4eb",
+          "parentSha256": "7b67a5891e39f165a2b5a9aba8d01a12619719c6d6850f61c9322c55d1a8f4eb",
+          "reportedExactBytesEqual": true
+        },
+        {
+          "name": "fault_table",
+          "start": 13616,
+          "length": 2080,
+          "candidateSha256": "d313537402acb598bc764ff5f5bb439475fdfa5a734af70684fbb21be21eb28a",
+          "parentSha256": "7ac40b03c4513cf9f9f819307fb5d61262f5203d9cd252d09ca83083008c509c",
+          "reportedExactBytesEqual": false
+        }
+      ],
+      "status": "CANDIDATE_HOST_PASS",
+      "runtimeQualified": false,
+      "productionLoaderQualified": false
+    }
+  ],
+  "counts": {
+    "candidateChecks": 18,
+    "hostChecks": 38,
+    "totalReportedPassed": 56,
+    "totalReported": 56,
+    "matchingSpans": 10,
+    "differingSpans": 2,
+    "unknownMuxDestinations": 10,
+    "newNativeExecutions": 0,
+    "additiveCoverage": 0,
+    "runtimeProfilesQualified": 0
+  },
+  "decision": "Scoped candidate metadata host acceptance for both siblings. Fault tables demonstrably differ according to owner reports; use individual image extraction, never copy parent fault table. Keep unknown ADC destinations raw and unresolved. No promotion to production loader or runtime qualification.",
+  "limitations": [
+    "CRC, report digest, delivered script, source declarations and previous intake archive checked locally. Original binaries and source checkout not included; reported hashes and actual model checks not independently rerun here.",
+    "Same-image helper cross-check and temporary injection are not independent semantic validation or production loader test. 38 host checks overlap earlier base checks; do not add as independent native coverage.",
+    "No firmware, model, main, other group or shared registry changes."
+  ]
+}
