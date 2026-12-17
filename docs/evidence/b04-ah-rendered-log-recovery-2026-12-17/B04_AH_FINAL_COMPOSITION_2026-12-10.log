@@ -1,0 +1,61 @@
+Python 3.13.5 ROM 91cb7e264c3cc657153ccab9c8137ef2ae12d96ce5dae670ed29a4a3ed6af9da
+pin cpu16sim.py 6d3b53e241085d4f686af59a06cb5a3c05315d37
+pin cpu16.py 9da4a5068bda97cd35f7b0f7556c166edeee2085
+pin cpu16_isa.json 7cc7427ae08bd042e4ec007aab8f3458257d5742
+PASS seed=00 variant=0 TCNT=1 SLOCK=1 value=0001 NV=0064 stop=0DCA6 steps=1220
+PASS seed=00 variant=0 TCNT=2 SLOCK=2 value=0100 NV=0064 stop=0DCA6 steps=1264
+PASS seed=00 variant=0 TCNT=17 SLOCK=8 value=FFFF NV=0064 stop=0DCA6 steps=1546
+PASS seed=00 variant=1 TCNT=1 SLOCK=1 value=0001 NV=9C3F stop=0DCA6 steps=1223
+PASS seed=00 variant=1 TCNT=2 SLOCK=2 value=0100 NV=9C3F stop=0DCA6 steps=1267
+PASS seed=00 variant=1 TCNT=17 SLOCK=8 value=FFFF NV=9C3F stop=0DCA6 steps=1549
+PASS seed=00 variant=2 TCNT=1 SLOCK=1 value=0001 NV=9C40 stop=0DCA6 steps=1344
+PASS seed=00 variant=2 TCNT=2 SLOCK=2 value=0100 NV=9C40 stop=0DCA6 steps=1388
+PASS seed=00 variant=2 TCNT=17 SLOCK=8 value=FFFF NV=9C40 stop=0DCA6 steps=1670
+PASS seed=00 variant=3 TCNT=1 SLOCK=1 value=0001 NV=0000 stop=0DCA6 steps=1217
+PASS seed=00 variant=3 TCNT=2 SLOCK=2 value=0100 NV=0000 stop=0DCA6 steps=1261
+PASS seed=00 variant=3 TCNT=17 SLOCK=8 value=FFFF NV=0000 stop=0DCA6 steps=1543
+PASS seed=00 variant=1 TCNT=None SLOCK=1 value=7FFF NV=9C3F stop=0DC26 steps=1210
+PASS seed=00 variant=1 TCNT=2 SLOCK=None value=7FFF NV=9C3F stop=0DC34 steps=1896
+PASS seed=55 variant=0 TCNT=1 SLOCK=1 value=0001 NV=0064 stop=0DCA6 steps=1221
+PASS seed=55 variant=0 TCNT=2 SLOCK=2 value=0100 NV=0064 stop=0DCA6 steps=1292
+PASS seed=55 variant=0 TCNT=17 SLOCK=8 value=FFFF NV=0064 stop=0DCA6 steps=1736
+PASS seed=55 variant=1 TCNT=1 SLOCK=1 value=0001 NV=9C3F stop=0DCA6 steps=1363
+PASS seed=55 variant=1 TCNT=2 SLOCK=2 value=0100 NV=9C3F stop=0DCA6 steps=1434
+PASS seed=55 variant=1 TCNT=17 SLOCK=8 value=FFFF NV=9C3F stop=0DCA6 steps=1878
+PASS seed=55 variant=2 TCNT=1 SLOCK=1 value=0001 NV=9C40 stop=0DCA6 steps=1292
+PASS seed=55 variant=2 TCNT=2 SLOCK=2 value=0100 NV=9C40 stop=0DCA6 steps=1363
+PASS seed=55 variant=2 TCNT=17 SLOCK=8 value=FFFF NV=9C40 stop=0DCA6 steps=1807
+PASS seed=55 variant=3 TCNT=1 SLOCK=1 value=0001 NV=5555 stop=0DCA6 steps=1135
+PASS seed=55 variant=3 TCNT=2 SLOCK=2 value=0100 NV=5555 stop=0DCA6 steps=1206
+PASS seed=55 variant=3 TCNT=17 SLOCK=8 value=FFFF NV=5555 stop=0DCA6 steps=1650
+PASS seed=55 variant=1 TCNT=None SLOCK=1 value=7FFF NV=9C3F stop=0DC26 steps=1350
+PASS seed=55 variant=1 TCNT=2 SLOCK=None value=7FFF NV=9C3F stop=0DC34 steps=2468
+PASS seed=AA variant=0 TCNT=1 SLOCK=1 value=0001 NV=0064 stop=0DCA6 steps=1365
+PASS seed=AA variant=0 TCNT=2 SLOCK=2 value=0100 NV=0064 stop=0DCA6 steps=1409
+PASS seed=AA variant=0 TCNT=17 SLOCK=8 value=FFFF NV=0064 stop=0DCA6 steps=1691
+PASS seed=AA variant=1 TCNT=1 SLOCK=1 value=0001 NV=9C3F stop=0DCA6 steps=1249
+PASS seed=AA variant=1 TCNT=2 SLOCK=2 value=0100 NV=9C3F stop=0DCA6 steps=1293
+PASS seed=AA variant=1 TCNT=17 SLOCK=8 value=FFFF NV=9C3F stop=0DCA6 steps=1575
+PASS seed=AA variant=2 TCNT=1 SLOCK=1 value=0001 NV=9C40 stop=0DCA6 steps=1222
+PASS seed=AA variant=2 TCNT=2 SLOCK=2 value=0100 NV=9C40 stop=0DCA6 steps=1266
+PASS seed=AA variant=2 TCNT=17 SLOCK=8 value=FFFF NV=9C40 stop=0DCA6 steps=1548
+PASS seed=AA variant=3 TCNT=1 SLOCK=1 value=0001 NV=AAAA stop=0DCA6 steps=1266
+PASS seed=AA variant=3 TCNT=2 SLOCK=2 value=0100 NV=AAAA stop=0DCA6 steps=1310
+PASS seed=AA variant=3 TCNT=17 SLOCK=8 value=FFFF NV=AAAA stop=0DCA6 steps=1592
+PASS seed=AA variant=1 TCNT=None SLOCK=1 value=7FFF NV=9C3F stop=0DC26 steps=1236
+PASS seed=AA variant=1 TCNT=2 SLOCK=None value=7FFF NV=9C3F stop=0DC34 steps=1922
+PASS seed=FF variant=0 TCNT=1 SLOCK=1 value=0001 NV=0064 stop=0DCA6 steps=1251
+PASS seed=FF variant=0 TCNT=2 SLOCK=2 value=0100 NV=0064 stop=0DCA6 steps=1322
+PASS seed=FF variant=0 TCNT=17 SLOCK=8 value=FFFF NV=0064 stop=0DCA6 steps=1766
+PASS seed=FF variant=1 TCNT=1 SLOCK=1 value=0001 NV=9C3F stop=0DCA6 steps=1223
+PASS seed=FF variant=1 TCNT=2 SLOCK=2 value=0100 NV=9C3F stop=0DCA6 steps=1294
+PASS seed=FF variant=1 TCNT=17 SLOCK=8 value=FFFF NV=9C3F stop=0DCA6 steps=1738
+PASS seed=FF variant=2 TCNT=1 SLOCK=1 value=0001 NV=9C40 stop=0DCA6 steps=1366
+PASS seed=FF variant=2 TCNT=2 SLOCK=2 value=0100 NV=9C40 stop=0DCA6 steps=1437
+PASS seed=FF variant=2 TCNT=17 SLOCK=8 value=FFFF NV=9C40 stop=0DCA6 steps=1881
+PASS seed=FF variant=3 TCNT=1 SLOCK=1 value=0001 NV=FFFF stop=0DCA6 steps=1239
+PASS seed=FF variant=3 TCNT=2 SLOCK=2 value=0100 NV=FFFF stop=0DCA6 steps=1310
+PASS seed=FF variant=3 TCNT=17 SLOCK=8 value=FFFF NV=FFFF stop=0DCA6 steps=1754
+PASS seed=FF variant=1 TCNT=None SLOCK=1 value=7FFF NV=9C3F stop=0DC26 steps=1210
+PASS seed=FF variant=1 TCNT=2 SLOCK=None value=7FFF NV=9C3F stop=0DC34 steps=2328
+TOTAL {'obd_calls': 56, 'o2_calls': 56, 'iac_calls': 56, 'misfire_calls': 56, 'nv_calls': 56, 'knock_calls': 56, 'flex_calls': 52, 'watchdogs': 192, 'cases': 56, 'steps': 81856, 'tcnt_polls': 456, 'slock_polls': 240, 'main_entry': 48, 'tcnt_wait': 4, 'slock_wait': 4}
