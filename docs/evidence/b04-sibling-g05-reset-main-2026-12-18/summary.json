@@ -1,0 +1,187 @@
+{
+  "roms": {
+    "05032017AA": {
+      "family": "G",
+      "modes": {
+        "cold": {
+          "cases": 105,
+          "first_main": "0xdc50",
+          "lded_pc": [
+            "0xd4b0",
+            "0xd4ba"
+          ],
+          "main_busy_values": [
+            0,
+            32
+          ],
+          "main_hwerror_values": [
+            0,
+            2
+          ],
+          "max_steps": 134457,
+          "min_steps": 51668,
+          "nominal_steps": 51668,
+          "prefix_steps": 46248
+        },
+        "warm": {
+          "cases": 105,
+          "first_main": "0xdc50",
+          "lded_pc": [],
+          "main_busy_values": [
+            0,
+            32
+          ],
+          "main_hwerror_values": [
+            0,
+            2
+          ],
+          "max_steps": 132002,
+          "min_steps": 49213,
+          "nominal_steps": 49213,
+          "prefix_steps": 43793
+        }
+      },
+      "rows": 103
+    },
+    "05269833AH": {
+      "family": "D",
+      "modes": {
+        "cold": {
+          "cases": 103,
+          "first_main": "0xdca6",
+          "lded_pc": [
+            "0xd53c",
+            "0xd546"
+          ],
+          "main_busy_values": [
+            0,
+            32
+          ],
+          "main_hwerror_values": [
+            0,
+            2
+          ],
+          "max_steps": 130826,
+          "min_steps": 49644,
+          "nominal_steps": 49644,
+          "prefix_steps": 44182
+        },
+        "warm": {
+          "cases": 103,
+          "first_main": "0xdca6",
+          "lded_pc": [],
+          "main_busy_values": [
+            0,
+            32
+          ],
+          "main_hwerror_values": [
+            0,
+            2
+          ],
+          "max_steps": 128537,
+          "min_steps": 47355,
+          "nominal_steps": 47355,
+          "prefix_steps": 41893
+        }
+      },
+      "rows": 101
+    },
+    "05269833AI": {
+      "family": "E",
+      "modes": {
+        "cold": {
+          "cases": 104,
+          "first_main": "0xdc18",
+          "lded_pc": [
+            "0xd49c",
+            "0xd4a6"
+          ],
+          "main_busy_values": [
+            0,
+            32
+          ],
+          "main_hwerror_values": [
+            0,
+            2
+          ],
+          "max_steps": 131931,
+          "min_steps": 49945,
+          "nominal_steps": 49945,
+          "prefix_steps": 44441
+        },
+        "warm": {
+          "cases": 104,
+          "first_main": "0xdc18",
+          "lded_pc": [],
+          "main_busy_values": [
+            0,
+            32
+          ],
+          "main_hwerror_values": [
+            0,
+            2
+          ],
+          "max_steps": 129644,
+          "min_steps": 47658,
+          "nominal_steps": 47658,
+          "prefix_steps": 42154
+        }
+      },
+      "rows": 102
+    },
+    "05293190AC": {
+      "family": "F",
+      "modes": {
+        "cold": {
+          "cases": 107,
+          "first_main": "0xdc36",
+          "lded_pc": [
+            "0xd49c",
+            "0xd4a6"
+          ],
+          "main_busy_values": [
+            0,
+            32
+          ],
+          "main_hwerror_values": [
+            0,
+            2
+          ],
+          "max_steps": 134471,
+          "min_steps": 50071,
+          "nominal_steps": 50071,
+          "prefix_steps": 44445
+        },
+        "warm": {
+          "cases": 107,
+          "first_main": "0xdc36",
+          "lded_pc": [],
+          "main_busy_values": [
+            0,
+            32
+          ],
+          "main_hwerror_values": [
+            0,
+            2
+          ],
+          "max_steps": 132184,
+          "min_steps": 47784,
+          "nominal_steps": 47784,
+          "prefix_steps": 42158
+        }
+      },
+      "rows": 105
+    }
+  },
+  "status": "VERIFIED",
+  "totals": {
+    "actual_steps": 6282910,
+    "all_timeout": 8,
+    "cases": 838,
+    "lded": 8,
+    "mapped_bytes": 86122,
+    "nominal": 8,
+    "prefixes": 8,
+    "single_timeout": 822
+  }
+}
