@@ -1,0 +1,2629 @@
+{
+  "archive": {
+    "bytes": 289927,
+    "crcAndManifestVerified": true,
+    "memberManifest": [
+      "dd28645cbf864ddaac9d99a2d30bc5aee2b8b5b4ec65a750d139ed447bb0c0fd  result.json",
+      "15a58cfb561ee40dd5134bd1d093b82ea1e983d02b12eeb18564676a9e8ede27  watched_events.json"
+    ],
+    "path": "docs/evidence/b01-warm-pass-history-2026-12-11/originals/GROUP03_PROFILE_ADC_CADENCE_20261218_112546_057743Z.zip",
+    "resultSha256": "dd28645cbf864ddaac9d99a2d30bc5aee2b8b5b4ec65a750d139ed447bb0c0fd",
+    "sha256": "1c55bd6e5fb51038567e15b43e74bd85af2cb2398fccbd368d844de12f04bf92"
+  },
+  "artifactSha256": {
+    "tools/qualification/group03_profile_loader.py": "ef6867967a5d74239e9d8a6ef75177fb29b81ea22cae0978e2e55c188b364efe",
+    "tools/qualification/group03_rom_catalogue.json": "c64f8478d1d3f03acc43864bccd811b2e1705382a49c3014b8384cd9d034be78",
+    "tools/qualification/run_group03_profile_adc_cadence.py": "1e0003ddee6cbf688394a4b9e2b59f1018f594ba7d473b9f2d4d235a45c1f612",
+    "tools/qualification/run_group03_profile_loader.py": "12362dc503eea69443a7ebfc6c315ce905f6ad43f8168c0487bde6102da8d359",
+    "tools/qualification/run_group03_profile_mainloop.py": "ec2f3ecd69e9b520dfff05f8f7b9effb927663b7b5b404a0cf72aa6f3c48a674",
+    "tools/qualification/run_group03_profile_reset_entry.py": "c9ecfed03961e38a8dc1c316fd45b0a7b265e6433b11c4f3ba35c3741054c9b4"
+  },
+  "coreBlobs": {
+    "tools/cpu16.py": "9da4a5068bda97cd35f7b0f7556c166edeee2085",
+    "tools/cpu16_isa.json": "7cc7427ae08bd042e4ec007aab8f3458257d5742",
+    "tools/cpu16frames.py": "2fb85ac8b83fe8a4d273b88a4c53fc2bfc3c8ae7",
+    "tools/cpu16sim.py": "6d3b53e241085d4f686af59a06cb5a3c05315d37",
+    "tools/crank_cam_fixture.py": "e116d33500ac4a1e0f95b43d99cc029bea532bcf",
+    "tools/qualification/group03_input_ownership.py": "d641f967cddb26d912c28b6d04240a31994b241a",
+    "tools/qualification/group03_session_factory_current.py": "40fe6d2ee4a6b7051734a3dd6c77e3265d7897f5",
+    "tools/qualification/run_group03_profile_mainloop.py": "f00b8021ce8e4009a48d05a7ac829e1f552d18b7"
+  },
+  "counts": {
+    "additiveCoverage": 0,
+    "historicalNativeCoverage": 417,
+    "runtimeProfilesQualified": 0
+  },
+  "date": "2026-12-18",
+  "decision": "PASS: two natural eight-index sweeps on each exact owner ROM; 3/10 mux pairs with observed read-before-overwrite sites under default no-edge model inputs, 7/10 unobserved in this bounded path; no semantic renaming, distinct cases not historical coverage additions.",
+  "formal": {
+    "candidateTracedPasses": 80,
+    "distinctCases": 5,
+    "legacyPasses": 48,
+    "mainloopPasses": 208,
+    "passed": 1179,
+    "sessionInstances": 13,
+    "total": 1179,
+    "untracedPasses": 80
+  },
+  "handoffGroup07": "Exact raw channel 1 selector 4 consumer witness is available for semantic review; do not change Group03 loader names or assume physical pin/function. Other mux destinations remain bounded/unresolved.",
+  "id": "GROUP03-ROM-PROFILE-10-NATURAL-ADC-CADENCE",
+  "inspectionHead": "2a91347d531844c73ca6e797edc025ae0565b01b",
+  "next": "Bounded variation of model inputs/conditions to reach unobserved consumers; verify thermistor behavior and fault attribute consumption in exact stock paths; no group07 semantic promotion.",
+  "profiles": {
+    "04887050": {
+      "legacyCompared": true,
+      "lifetime": {
+        "cross_pass_reads": 8,
+        "mux_pairs_with_observed_reads": 3,
+        "mux_pairs_without_observed_reads": 7,
+        "producer_events": 180,
+        "read_events": 82,
+        "read_value_mismatches": 0,
+        "rows": [
+          {
+            "channel": 1,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 837,
+            "phase": 32,
+            "producer_writes": 2,
+            "select": 3,
+            "sites": []
+          },
+          {
+            "channel": 2,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 838,
+            "phase": 32,
+            "producer_writes": 2,
+            "select": 3,
+            "sites": []
+          },
+          {
+            "channel": 1,
+            "consumer_reads": 4,
+            "cross_pass_reads": 4,
+            "mismatches": 0,
+            "offset": 790,
+            "phase": 32,
+            "producer_writes": 2,
+            "select": 4,
+            "sites": [
+              {
+                "cross_pass_reads": 2,
+                "first": {
+                  "consumer_event": 3154,
+                  "consumer_pass": 3,
+                  "producer_event": 38,
+                  "producer_pass": 0,
+                  "stored": 128,
+                  "value": 128
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 73694,
+                "reads": 2
+              },
+              {
+                "cross_pass_reads": 2,
+                "first": {
+                  "consumer_event": 3189,
+                  "consumer_pass": 3,
+                  "producer_event": 38,
+                  "producer_pass": 0,
+                  "stored": 128,
+                  "value": 128
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 73756,
+                "reads": 2
+              }
+            ]
+          },
+          {
+            "channel": 2,
+            "consumer_reads": 2,
+            "cross_pass_reads": 2,
+            "mismatches": 0,
+            "offset": 786,
+            "phase": 32,
+            "producer_writes": 2,
+            "select": 4,
+            "sites": [
+              {
+                "cross_pass_reads": 2,
+                "first": {
+                  "consumer_event": 3051,
+                  "consumer_pass": 3,
+                  "producer_event": 42,
+                  "producer_pass": 0,
+                  "stored": 130,
+                  "value": 130
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 69990,
+                "reads": 2
+              }
+            ]
+          },
+          {
+            "channel": 1,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 1324,
+            "phase": 32,
+            "producer_writes": 2,
+            "select": 5,
+            "sites": []
+          },
+          {
+            "channel": 2,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 944,
+            "phase": 32,
+            "producer_writes": 2,
+            "select": 5,
+            "sites": []
+          },
+          {
+            "channel": 1,
+            "consumer_reads": 2,
+            "cross_pass_reads": 2,
+            "mismatches": 0,
+            "offset": 788,
+            "phase": 32,
+            "producer_writes": 2,
+            "select": 6,
+            "sites": [
+              {
+                "cross_pass_reads": 2,
+                "first": {
+                  "consumer_event": 3008,
+                  "consumer_pass": 3,
+                  "producer_event": 38,
+                  "producer_pass": 1,
+                  "stored": 129,
+                  "value": 129
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 69814,
+                "reads": 2
+              }
+            ]
+          },
+          {
+            "channel": 2,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 798,
+            "phase": 32,
+            "producer_writes": 2,
+            "select": 6,
+            "sites": []
+          },
+          {
+            "channel": 1,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 944,
+            "phase": 32,
+            "producer_writes": 2,
+            "select": 7,
+            "sites": []
+          },
+          {
+            "channel": 2,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 808,
+            "phase": 32,
+            "producer_writes": 2,
+            "select": 7,
+            "sites": []
+          },
+          {
+            "channel": 0,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 617,
+            "phase": 48,
+            "producer_writes": 16,
+            "select": 0,
+            "sites": []
+          },
+          {
+            "channel": 1,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 1291,
+            "phase": 48,
+            "producer_writes": 16,
+            "select": 0,
+            "sites": []
+          },
+          {
+            "channel": 2,
+            "consumer_reads": 2,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 793,
+            "phase": 48,
+            "producer_writes": 16,
+            "select": 0,
+            "sites": [
+              {
+                "cross_pass_reads": 0,
+                "first": {
+                  "consumer_event": 3107,
+                  "consumer_pass": 3,
+                  "producer_event": 14,
+                  "producer_pass": 3,
+                  "stored": 77,
+                  "value": 77
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 70650,
+                "reads": 2
+              }
+            ]
+          },
+          {
+            "channel": 3,
+            "consumer_reads": 8,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 823,
+            "phase": 48,
+            "producer_writes": 16,
+            "select": 0,
+            "sites": [
+              {
+                "cross_pass_reads": 0,
+                "first": {
+                  "consumer_event": 2999,
+                  "consumer_pass": 1,
+                  "producer_event": 16,
+                  "producer_pass": 1,
+                  "stored": 224,
+                  "value": 224
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 74134,
+                "reads": 4
+              },
+              {
+                "cross_pass_reads": 0,
+                "first": {
+                  "consumer_event": 3000,
+                  "consumer_pass": 1,
+                  "producer_event": 16,
+                  "producer_pass": 1,
+                  "stored": 224,
+                  "value": 224
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 74154,
+                "reads": 4
+              }
+            ]
+          },
+          {
+            "channel": 4,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 1281,
+            "phase": 48,
+            "producer_writes": 16,
+            "select": 0,
+            "sites": []
+          },
+          {
+            "channel": 4,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 1738,
+            "phase": 48,
+            "producer_writes": 16,
+            "select": 0,
+            "sites": []
+          },
+          {
+            "channel": 5,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 1314,
+            "phase": 48,
+            "producer_writes": 16,
+            "select": 0,
+            "sites": []
+          },
+          {
+            "channel": 5,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 1739,
+            "phase": 48,
+            "producer_writes": 16,
+            "select": 0,
+            "sites": []
+          },
+          {
+            "channel": 6,
+            "consumer_reads": 32,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 794,
+            "phase": 48,
+            "producer_writes": 16,
+            "select": 0,
+            "sites": [
+              {
+                "cross_pass_reads": 0,
+                "first": {
+                  "consumer_event": 370,
+                  "consumer_pass": 0,
+                  "producer_event": 24,
+                  "producer_pass": 0,
+                  "stored": 40,
+                  "value": 40
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 72176,
+                "reads": 16
+              },
+              {
+                "cross_pass_reads": 0,
+                "first": {
+                  "consumer_event": 387,
+                  "consumer_pass": 0,
+                  "producer_event": 24,
+                  "producer_pass": 0,
+                  "stored": 40,
+                  "value": 40
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 72338,
+                "reads": 16
+              }
+            ]
+          },
+          {
+            "channel": 7,
+            "consumer_reads": 32,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 807,
+            "phase": 48,
+            "producer_writes": 16,
+            "select": 0,
+            "sites": [
+              {
+                "cross_pass_reads": 0,
+                "first": {
+                  "consumer_event": 548,
+                  "consumer_pass": 0,
+                  "producer_event": 26,
+                  "producer_pass": 0,
+                  "stored": 240,
+                  "value": 240
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 70766,
+                "reads": 16
+              },
+              {
+                "cross_pass_reads": 0,
+                "first": {
+                  "consumer_event": 565,
+                  "consumer_pass": 0,
+                  "producer_event": 26,
+                  "producer_pass": 0,
+                  "stored": 240,
+                  "value": 240
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 70930,
+                "reads": 16
+              }
+            ]
+          }
+        ],
+        "unknown_origin_reads": 52
+      },
+      "naturalClocks": 3172092,
+      "naturalSteps": 401764,
+      "passed": 237,
+      "rawMuxConsumerCandidate": {
+        "exactInstructions": [
+          {
+            "bytes": "17650316",
+            "mnemonic": "LDAA",
+            "mode": "IND16, Z",
+            "operand": {
+              "gggg": 790
+            },
+            "pc": 73694
+          },
+          {
+            "bytes": "17650316",
+            "mnemonic": "LDAA",
+            "mode": "IND16, Z",
+            "operand": {
+              "gggg": 790
+            },
+            "pc": 73756
+          },
+          {
+            "bytes": "fa00e400",
+            "mnemonic": "JSR",
+            "mode": "EXT20",
+            "operand": {
+              "zbhhll": 58368
+            },
+            "pc": 73764
+          },
+          {
+            "bytes": "17e00315",
+            "mnemonic": "SUBB",
+            "mode": "IND16, Z",
+            "operand": {
+              "gggg": 789
+            },
+            "pc": 73768
+          },
+          {
+            "bytes": "176a0315",
+            "mnemonic": "STAA",
+            "mode": "IND16, Z",
+            "operand": {
+              "gggg": 789
+            },
+            "pc": 73804
+          }
+        ],
+        "existingLabel": "$0316",
+        "interpretation": "battery-temperature processing path candidate; physical input, calibration and hardware mapping not admitted",
+        "observedReadSites": [
+          {
+            "cross_pass_reads": 2,
+            "first": {
+              "consumer_event": 3154,
+              "consumer_pass": 3,
+              "producer_event": 38,
+              "producer_pass": 0,
+              "stored": 128,
+              "value": 128
+            },
+            "irq_depth": 0,
+            "mismatches": 0,
+            "pc": 73694,
+            "reads": 2
+          },
+          {
+            "cross_pass_reads": 2,
+            "first": {
+              "consumer_event": 3189,
+              "consumer_pass": 3,
+              "producer_event": 38,
+              "producer_pass": 0,
+              "stored": 128,
+              "value": 128
+            },
+            "irq_depth": 0,
+            "mismatches": 0,
+            "pc": 73756,
+            "reads": 2
+          }
+        ],
+        "offset": 790,
+        "pair": [
+          1,
+          4
+        ],
+        "processedLabelFromOwnMap": 789,
+        "processedOffset": 789
+      },
+      "sha256": "4d564f3b3a49b4e3eba838562c7001fe5fa10b82756cf4e57aae0019ed3138ef",
+      "sweeps": [
+        {
+          "covered_pairs": 10,
+          "expected_pairs": 10,
+          "match": true,
+          "start": 0
+        },
+        {
+          "covered_pairs": 10,
+          "expected_pairs": 10,
+          "match": true,
+          "start": 8
+        }
+      ],
+      "total": 237
+    },
+    "04887051": {
+      "legacyCompared": false,
+      "lifetime": {
+        "cross_pass_reads": 8,
+        "mux_pairs_with_observed_reads": 3,
+        "mux_pairs_without_observed_reads": 7,
+        "producer_events": 180,
+        "read_events": 82,
+        "read_value_mismatches": 0,
+        "rows": [
+          {
+            "channel": 1,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 837,
+            "phase": 32,
+            "producer_writes": 2,
+            "select": 3,
+            "sites": []
+          },
+          {
+            "channel": 2,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 838,
+            "phase": 32,
+            "producer_writes": 2,
+            "select": 3,
+            "sites": []
+          },
+          {
+            "channel": 1,
+            "consumer_reads": 4,
+            "cross_pass_reads": 4,
+            "mismatches": 0,
+            "offset": 790,
+            "phase": 32,
+            "producer_writes": 2,
+            "select": 4,
+            "sites": [
+              {
+                "cross_pass_reads": 2,
+                "first": {
+                  "consumer_event": 3311,
+                  "consumer_pass": 3,
+                  "producer_event": 38,
+                  "producer_pass": 0,
+                  "stored": 128,
+                  "value": 128
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 73694,
+                "reads": 2
+              },
+              {
+                "cross_pass_reads": 2,
+                "first": {
+                  "consumer_event": 3346,
+                  "consumer_pass": 3,
+                  "producer_event": 38,
+                  "producer_pass": 0,
+                  "stored": 128,
+                  "value": 128
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 73756,
+                "reads": 2
+              }
+            ]
+          },
+          {
+            "channel": 2,
+            "consumer_reads": 2,
+            "cross_pass_reads": 2,
+            "mismatches": 0,
+            "offset": 786,
+            "phase": 32,
+            "producer_writes": 2,
+            "select": 4,
+            "sites": [
+              {
+                "cross_pass_reads": 2,
+                "first": {
+                  "consumer_event": 3208,
+                  "consumer_pass": 3,
+                  "producer_event": 42,
+                  "producer_pass": 0,
+                  "stored": 130,
+                  "value": 130
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 69990,
+                "reads": 2
+              }
+            ]
+          },
+          {
+            "channel": 1,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 1324,
+            "phase": 32,
+            "producer_writes": 2,
+            "select": 5,
+            "sites": []
+          },
+          {
+            "channel": 2,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 944,
+            "phase": 32,
+            "producer_writes": 2,
+            "select": 5,
+            "sites": []
+          },
+          {
+            "channel": 1,
+            "consumer_reads": 2,
+            "cross_pass_reads": 2,
+            "mismatches": 0,
+            "offset": 788,
+            "phase": 32,
+            "producer_writes": 2,
+            "select": 6,
+            "sites": [
+              {
+                "cross_pass_reads": 2,
+                "first": {
+                  "consumer_event": 3165,
+                  "consumer_pass": 3,
+                  "producer_event": 38,
+                  "producer_pass": 1,
+                  "stored": 129,
+                  "value": 129
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 69814,
+                "reads": 2
+              }
+            ]
+          },
+          {
+            "channel": 2,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 798,
+            "phase": 32,
+            "producer_writes": 2,
+            "select": 6,
+            "sites": []
+          },
+          {
+            "channel": 1,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 944,
+            "phase": 32,
+            "producer_writes": 2,
+            "select": 7,
+            "sites": []
+          },
+          {
+            "channel": 2,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 808,
+            "phase": 32,
+            "producer_writes": 2,
+            "select": 7,
+            "sites": []
+          },
+          {
+            "channel": 0,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 617,
+            "phase": 48,
+            "producer_writes": 16,
+            "select": 0,
+            "sites": []
+          },
+          {
+            "channel": 1,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 1291,
+            "phase": 48,
+            "producer_writes": 16,
+            "select": 0,
+            "sites": []
+          },
+          {
+            "channel": 2,
+            "consumer_reads": 2,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 793,
+            "phase": 48,
+            "producer_writes": 16,
+            "select": 0,
+            "sites": [
+              {
+                "cross_pass_reads": 0,
+                "first": {
+                  "consumer_event": 3264,
+                  "consumer_pass": 3,
+                  "producer_event": 14,
+                  "producer_pass": 3,
+                  "stored": 77,
+                  "value": 77
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 70650,
+                "reads": 2
+              }
+            ]
+          },
+          {
+            "channel": 3,
+            "consumer_reads": 8,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 823,
+            "phase": 48,
+            "producer_writes": 16,
+            "select": 0,
+            "sites": [
+              {
+                "cross_pass_reads": 0,
+                "first": {
+                  "consumer_event": 3156,
+                  "consumer_pass": 1,
+                  "producer_event": 16,
+                  "producer_pass": 1,
+                  "stored": 224,
+                  "value": 224
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 74134,
+                "reads": 4
+              },
+              {
+                "cross_pass_reads": 0,
+                "first": {
+                  "consumer_event": 3157,
+                  "consumer_pass": 1,
+                  "producer_event": 16,
+                  "producer_pass": 1,
+                  "stored": 224,
+                  "value": 224
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 74154,
+                "reads": 4
+              }
+            ]
+          },
+          {
+            "channel": 4,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 1281,
+            "phase": 48,
+            "producer_writes": 16,
+            "select": 0,
+            "sites": []
+          },
+          {
+            "channel": 4,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 1738,
+            "phase": 48,
+            "producer_writes": 16,
+            "select": 0,
+            "sites": []
+          },
+          {
+            "channel": 5,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 1314,
+            "phase": 48,
+            "producer_writes": 16,
+            "select": 0,
+            "sites": []
+          },
+          {
+            "channel": 5,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 1739,
+            "phase": 48,
+            "producer_writes": 16,
+            "select": 0,
+            "sites": []
+          },
+          {
+            "channel": 6,
+            "consumer_reads": 32,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 794,
+            "phase": 48,
+            "producer_writes": 16,
+            "select": 0,
+            "sites": [
+              {
+                "cross_pass_reads": 0,
+                "first": {
+                  "consumer_event": 370,
+                  "consumer_pass": 0,
+                  "producer_event": 24,
+                  "producer_pass": 0,
+                  "stored": 40,
+                  "value": 40
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 72176,
+                "reads": 16
+              },
+              {
+                "cross_pass_reads": 0,
+                "first": {
+                  "consumer_event": 387,
+                  "consumer_pass": 0,
+                  "producer_event": 24,
+                  "producer_pass": 0,
+                  "stored": 40,
+                  "value": 40
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 72338,
+                "reads": 16
+              }
+            ]
+          },
+          {
+            "channel": 7,
+            "consumer_reads": 32,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 807,
+            "phase": 48,
+            "producer_writes": 16,
+            "select": 0,
+            "sites": [
+              {
+                "cross_pass_reads": 0,
+                "first": {
+                  "consumer_event": 548,
+                  "consumer_pass": 0,
+                  "producer_event": 26,
+                  "producer_pass": 0,
+                  "stored": 240,
+                  "value": 240
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 70766,
+                "reads": 16
+              },
+              {
+                "cross_pass_reads": 0,
+                "first": {
+                  "consumer_event": 565,
+                  "consumer_pass": 0,
+                  "producer_event": 26,
+                  "producer_pass": 0,
+                  "stored": 240,
+                  "value": 240
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 70930,
+                "reads": 16
+              }
+            ]
+          }
+        ],
+        "unknown_origin_reads": 52
+      },
+      "naturalClocks": 3172076,
+      "naturalSteps": 402038,
+      "passed": 234,
+      "rawMuxConsumerCandidate": {
+        "exactInstructions": [
+          {
+            "bytes": "17650316",
+            "mnemonic": "LDAA",
+            "mode": "IND16, Z",
+            "operand": {
+              "gggg": 790
+            },
+            "pc": 73694
+          },
+          {
+            "bytes": "17650316",
+            "mnemonic": "LDAA",
+            "mode": "IND16, Z",
+            "operand": {
+              "gggg": 790
+            },
+            "pc": 73756
+          },
+          {
+            "bytes": "fa00e400",
+            "mnemonic": "JSR",
+            "mode": "EXT20",
+            "operand": {
+              "zbhhll": 58368
+            },
+            "pc": 73764
+          },
+          {
+            "bytes": "17e00315",
+            "mnemonic": "SUBB",
+            "mode": "IND16, Z",
+            "operand": {
+              "gggg": 789
+            },
+            "pc": 73768
+          },
+          {
+            "bytes": "176a0315",
+            "mnemonic": "STAA",
+            "mode": "IND16, Z",
+            "operand": {
+              "gggg": 789
+            },
+            "pc": 73804
+          }
+        ],
+        "existingLabel": "$0316",
+        "interpretation": "battery-temperature processing path candidate; physical input, calibration and hardware mapping not admitted",
+        "observedReadSites": [
+          {
+            "cross_pass_reads": 2,
+            "first": {
+              "consumer_event": 3311,
+              "consumer_pass": 3,
+              "producer_event": 38,
+              "producer_pass": 0,
+              "stored": 128,
+              "value": 128
+            },
+            "irq_depth": 0,
+            "mismatches": 0,
+            "pc": 73694,
+            "reads": 2
+          },
+          {
+            "cross_pass_reads": 2,
+            "first": {
+              "consumer_event": 3346,
+              "consumer_pass": 3,
+              "producer_event": 38,
+              "producer_pass": 0,
+              "stored": 128,
+              "value": 128
+            },
+            "irq_depth": 0,
+            "mismatches": 0,
+            "pc": 73756,
+            "reads": 2
+          }
+        ],
+        "offset": 790,
+        "pair": [
+          1,
+          4
+        ],
+        "processedLabelFromOwnMap": 789,
+        "processedOffset": 789
+      },
+      "sha256": "5bcb410b08030ba24973e72e352bfb7e1b456b28546cecba8d1de40c32aba8ec",
+      "sweeps": [
+        {
+          "covered_pairs": 10,
+          "expected_pairs": 10,
+          "match": true,
+          "start": 0
+        },
+        {
+          "covered_pairs": 10,
+          "expected_pairs": 10,
+          "match": true,
+          "start": 8
+        }
+      ],
+      "total": 234
+    },
+    "05269854": {
+      "legacyCompared": true,
+      "lifetime": {
+        "cross_pass_reads": 8,
+        "mux_pairs_with_observed_reads": 3,
+        "mux_pairs_without_observed_reads": 7,
+        "producer_events": 180,
+        "read_events": 82,
+        "read_value_mismatches": 0,
+        "rows": [
+          {
+            "channel": 1,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 837,
+            "phase": 32,
+            "producer_writes": 2,
+            "select": 3,
+            "sites": []
+          },
+          {
+            "channel": 2,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 838,
+            "phase": 32,
+            "producer_writes": 2,
+            "select": 3,
+            "sites": []
+          },
+          {
+            "channel": 1,
+            "consumer_reads": 4,
+            "cross_pass_reads": 4,
+            "mismatches": 0,
+            "offset": 790,
+            "phase": 32,
+            "producer_writes": 2,
+            "select": 4,
+            "sites": [
+              {
+                "cross_pass_reads": 2,
+                "first": {
+                  "consumer_event": 3514,
+                  "consumer_pass": 3,
+                  "producer_event": 38,
+                  "producer_pass": 0,
+                  "stored": 128,
+                  "value": 128
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 73694,
+                "reads": 2
+              },
+              {
+                "cross_pass_reads": 2,
+                "first": {
+                  "consumer_event": 3549,
+                  "consumer_pass": 3,
+                  "producer_event": 38,
+                  "producer_pass": 0,
+                  "stored": 128,
+                  "value": 128
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 73756,
+                "reads": 2
+              }
+            ]
+          },
+          {
+            "channel": 2,
+            "consumer_reads": 2,
+            "cross_pass_reads": 2,
+            "mismatches": 0,
+            "offset": 786,
+            "phase": 32,
+            "producer_writes": 2,
+            "select": 4,
+            "sites": [
+              {
+                "cross_pass_reads": 2,
+                "first": {
+                  "consumer_event": 3327,
+                  "consumer_pass": 3,
+                  "producer_event": 42,
+                  "producer_pass": 0,
+                  "stored": 130,
+                  "value": 130
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 69990,
+                "reads": 2
+              }
+            ]
+          },
+          {
+            "channel": 1,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 1324,
+            "phase": 32,
+            "producer_writes": 2,
+            "select": 5,
+            "sites": []
+          },
+          {
+            "channel": 2,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 944,
+            "phase": 32,
+            "producer_writes": 2,
+            "select": 5,
+            "sites": []
+          },
+          {
+            "channel": 1,
+            "consumer_reads": 2,
+            "cross_pass_reads": 2,
+            "mismatches": 0,
+            "offset": 788,
+            "phase": 32,
+            "producer_writes": 2,
+            "select": 6,
+            "sites": [
+              {
+                "cross_pass_reads": 2,
+                "first": {
+                  "consumer_event": 3284,
+                  "consumer_pass": 3,
+                  "producer_event": 38,
+                  "producer_pass": 1,
+                  "stored": 129,
+                  "value": 129
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 69814,
+                "reads": 2
+              }
+            ]
+          },
+          {
+            "channel": 2,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 798,
+            "phase": 32,
+            "producer_writes": 2,
+            "select": 6,
+            "sites": []
+          },
+          {
+            "channel": 1,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 944,
+            "phase": 32,
+            "producer_writes": 2,
+            "select": 7,
+            "sites": []
+          },
+          {
+            "channel": 2,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 808,
+            "phase": 32,
+            "producer_writes": 2,
+            "select": 7,
+            "sites": []
+          },
+          {
+            "channel": 0,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 617,
+            "phase": 48,
+            "producer_writes": 16,
+            "select": 0,
+            "sites": []
+          },
+          {
+            "channel": 1,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 1291,
+            "phase": 48,
+            "producer_writes": 16,
+            "select": 0,
+            "sites": []
+          },
+          {
+            "channel": 2,
+            "consumer_reads": 2,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 793,
+            "phase": 48,
+            "producer_writes": 16,
+            "select": 0,
+            "sites": [
+              {
+                "cross_pass_reads": 0,
+                "first": {
+                  "consumer_event": 3383,
+                  "consumer_pass": 3,
+                  "producer_event": 14,
+                  "producer_pass": 3,
+                  "stored": 77,
+                  "value": 77
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 70650,
+                "reads": 2
+              }
+            ]
+          },
+          {
+            "channel": 3,
+            "consumer_reads": 8,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 823,
+            "phase": 48,
+            "producer_writes": 16,
+            "select": 0,
+            "sites": [
+              {
+                "cross_pass_reads": 0,
+                "first": {
+                  "consumer_event": 3106,
+                  "consumer_pass": 1,
+                  "producer_event": 16,
+                  "producer_pass": 1,
+                  "stored": 224,
+                  "value": 224
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 74134,
+                "reads": 4
+              },
+              {
+                "cross_pass_reads": 0,
+                "first": {
+                  "consumer_event": 3107,
+                  "consumer_pass": 1,
+                  "producer_event": 16,
+                  "producer_pass": 1,
+                  "stored": 224,
+                  "value": 224
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 74154,
+                "reads": 4
+              }
+            ]
+          },
+          {
+            "channel": 4,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 1281,
+            "phase": 48,
+            "producer_writes": 16,
+            "select": 0,
+            "sites": []
+          },
+          {
+            "channel": 4,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 1738,
+            "phase": 48,
+            "producer_writes": 16,
+            "select": 0,
+            "sites": []
+          },
+          {
+            "channel": 5,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 1314,
+            "phase": 48,
+            "producer_writes": 16,
+            "select": 0,
+            "sites": []
+          },
+          {
+            "channel": 5,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 1739,
+            "phase": 48,
+            "producer_writes": 16,
+            "select": 0,
+            "sites": []
+          },
+          {
+            "channel": 6,
+            "consumer_reads": 32,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 794,
+            "phase": 48,
+            "producer_writes": 16,
+            "select": 0,
+            "sites": [
+              {
+                "cross_pass_reads": 0,
+                "first": {
+                  "consumer_event": 370,
+                  "consumer_pass": 0,
+                  "producer_event": 24,
+                  "producer_pass": 0,
+                  "stored": 40,
+                  "value": 40
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 72176,
+                "reads": 16
+              },
+              {
+                "cross_pass_reads": 0,
+                "first": {
+                  "consumer_event": 387,
+                  "consumer_pass": 0,
+                  "producer_event": 24,
+                  "producer_pass": 0,
+                  "stored": 40,
+                  "value": 40
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 72338,
+                "reads": 16
+              }
+            ]
+          },
+          {
+            "channel": 7,
+            "consumer_reads": 32,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 807,
+            "phase": 48,
+            "producer_writes": 16,
+            "select": 0,
+            "sites": [
+              {
+                "cross_pass_reads": 0,
+                "first": {
+                  "consumer_event": 549,
+                  "consumer_pass": 0,
+                  "producer_event": 26,
+                  "producer_pass": 0,
+                  "stored": 240,
+                  "value": 240
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 71028,
+                "reads": 16
+              },
+              {
+                "cross_pass_reads": 0,
+                "first": {
+                  "consumer_event": 562,
+                  "consumer_pass": 0,
+                  "producer_event": 26,
+                  "producer_pass": 0,
+                  "stored": 240,
+                  "value": 240
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 71240,
+                "reads": 16
+              }
+            ]
+          }
+        ],
+        "unknown_origin_reads": 52
+      },
+      "naturalClocks": 3171514,
+      "naturalSteps": 402237,
+      "passed": 237,
+      "rawMuxConsumerCandidate": {
+        "exactInstructions": [
+          {
+            "bytes": "17650316",
+            "mnemonic": "LDAA",
+            "mode": "IND16, Z",
+            "operand": {
+              "gggg": 790
+            },
+            "pc": 73694
+          },
+          {
+            "bytes": "17650316",
+            "mnemonic": "LDAA",
+            "mode": "IND16, Z",
+            "operand": {
+              "gggg": 790
+            },
+            "pc": 73756
+          },
+          {
+            "bytes": "fa00e400",
+            "mnemonic": "JSR",
+            "mode": "EXT20",
+            "operand": {
+              "zbhhll": 58368
+            },
+            "pc": 73764
+          },
+          {
+            "bytes": "17e00315",
+            "mnemonic": "SUBB",
+            "mode": "IND16, Z",
+            "operand": {
+              "gggg": 789
+            },
+            "pc": 73768
+          },
+          {
+            "bytes": "176a0315",
+            "mnemonic": "STAA",
+            "mode": "IND16, Z",
+            "operand": {
+              "gggg": 789
+            },
+            "pc": 73804
+          }
+        ],
+        "existingLabel": "$0316",
+        "interpretation": "battery-temperature processing path candidate; physical input, calibration and hardware mapping not admitted",
+        "observedReadSites": [
+          {
+            "cross_pass_reads": 2,
+            "first": {
+              "consumer_event": 3514,
+              "consumer_pass": 3,
+              "producer_event": 38,
+              "producer_pass": 0,
+              "stored": 128,
+              "value": 128
+            },
+            "irq_depth": 0,
+            "mismatches": 0,
+            "pc": 73694,
+            "reads": 2
+          },
+          {
+            "cross_pass_reads": 2,
+            "first": {
+              "consumer_event": 3549,
+              "consumer_pass": 3,
+              "producer_event": 38,
+              "producer_pass": 0,
+              "stored": 128,
+              "value": 128
+            },
+            "irq_depth": 0,
+            "mismatches": 0,
+            "pc": 73756,
+            "reads": 2
+          }
+        ],
+        "offset": 790,
+        "pair": [
+          1,
+          4
+        ],
+        "processedLabelFromOwnMap": null,
+        "processedOffset": 789
+      },
+      "sha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38",
+      "sweeps": [
+        {
+          "covered_pairs": 10,
+          "expected_pairs": 10,
+          "match": true,
+          "start": 0
+        },
+        {
+          "covered_pairs": 10,
+          "expected_pairs": 10,
+          "match": true,
+          "start": 8
+        }
+      ],
+      "total": 237
+    },
+    "05293013AC": {
+      "legacyCompared": true,
+      "lifetime": {
+        "cross_pass_reads": 8,
+        "mux_pairs_with_observed_reads": 3,
+        "mux_pairs_without_observed_reads": 7,
+        "producer_events": 180,
+        "read_events": 82,
+        "read_value_mismatches": 0,
+        "rows": [
+          {
+            "channel": 1,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 863,
+            "phase": 32,
+            "producer_writes": 2,
+            "select": 3,
+            "sites": []
+          },
+          {
+            "channel": 2,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 864,
+            "phase": 32,
+            "producer_writes": 2,
+            "select": 3,
+            "sites": []
+          },
+          {
+            "channel": 1,
+            "consumer_reads": 4,
+            "cross_pass_reads": 4,
+            "mismatches": 0,
+            "offset": 813,
+            "phase": 32,
+            "producer_writes": 2,
+            "select": 4,
+            "sites": [
+              {
+                "cross_pass_reads": 2,
+                "first": {
+                  "consumer_event": 3322,
+                  "consumer_pass": 3,
+                  "producer_event": 38,
+                  "producer_pass": 0,
+                  "stored": 128,
+                  "value": 128
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 73468,
+                "reads": 2
+              },
+              {
+                "cross_pass_reads": 2,
+                "first": {
+                  "consumer_event": 3357,
+                  "consumer_pass": 3,
+                  "producer_event": 38,
+                  "producer_pass": 0,
+                  "stored": 128,
+                  "value": 128
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 73530,
+                "reads": 2
+              }
+            ]
+          },
+          {
+            "channel": 2,
+            "consumer_reads": 2,
+            "cross_pass_reads": 2,
+            "mismatches": 0,
+            "offset": 809,
+            "phase": 32,
+            "producer_writes": 2,
+            "select": 4,
+            "sites": [
+              {
+                "cross_pass_reads": 2,
+                "first": {
+                  "consumer_event": 3219,
+                  "consumer_pass": 3,
+                  "producer_event": 42,
+                  "producer_pass": 0,
+                  "stored": 130,
+                  "value": 130
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 69734,
+                "reads": 2
+              }
+            ]
+          },
+          {
+            "channel": 1,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 1339,
+            "phase": 32,
+            "producer_writes": 2,
+            "select": 5,
+            "sites": []
+          },
+          {
+            "channel": 2,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 766,
+            "phase": 32,
+            "producer_writes": 2,
+            "select": 5,
+            "sites": []
+          },
+          {
+            "channel": 1,
+            "consumer_reads": 2,
+            "cross_pass_reads": 2,
+            "mismatches": 0,
+            "offset": 811,
+            "phase": 32,
+            "producer_writes": 2,
+            "select": 6,
+            "sites": [
+              {
+                "cross_pass_reads": 2,
+                "first": {
+                  "consumer_event": 3176,
+                  "consumer_pass": 3,
+                  "producer_event": 38,
+                  "producer_pass": 1,
+                  "stored": 129,
+                  "value": 129
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 69558,
+                "reads": 2
+              }
+            ]
+          },
+          {
+            "channel": 2,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 821,
+            "phase": 32,
+            "producer_writes": 2,
+            "select": 6,
+            "sites": []
+          },
+          {
+            "channel": 1,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 766,
+            "phase": 32,
+            "producer_writes": 2,
+            "select": 7,
+            "sites": []
+          },
+          {
+            "channel": 2,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 831,
+            "phase": 32,
+            "producer_writes": 2,
+            "select": 7,
+            "sites": []
+          },
+          {
+            "channel": 0,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 643,
+            "phase": 48,
+            "producer_writes": 16,
+            "select": 0,
+            "sites": []
+          },
+          {
+            "channel": 1,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 1306,
+            "phase": 48,
+            "producer_writes": 16,
+            "select": 0,
+            "sites": []
+          },
+          {
+            "channel": 2,
+            "consumer_reads": 2,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 816,
+            "phase": 48,
+            "producer_writes": 16,
+            "select": 0,
+            "sites": [
+              {
+                "cross_pass_reads": 0,
+                "first": {
+                  "consumer_event": 3275,
+                  "consumer_pass": 3,
+                  "producer_event": 14,
+                  "producer_pass": 3,
+                  "stored": 77,
+                  "value": 77
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 70394,
+                "reads": 2
+              }
+            ]
+          },
+          {
+            "channel": 3,
+            "consumer_reads": 8,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 849,
+            "phase": 48,
+            "producer_writes": 16,
+            "select": 0,
+            "sites": [
+              {
+                "cross_pass_reads": 0,
+                "first": {
+                  "consumer_event": 3167,
+                  "consumer_pass": 1,
+                  "producer_event": 16,
+                  "producer_pass": 1,
+                  "stored": 224,
+                  "value": 224
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 73914,
+                "reads": 4
+              },
+              {
+                "cross_pass_reads": 0,
+                "first": {
+                  "consumer_event": 3168,
+                  "consumer_pass": 1,
+                  "producer_event": 16,
+                  "producer_pass": 1,
+                  "stored": 224,
+                  "value": 224
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 73934,
+                "reads": 4
+              }
+            ]
+          },
+          {
+            "channel": 4,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 1296,
+            "phase": 48,
+            "producer_writes": 16,
+            "select": 0,
+            "sites": []
+          },
+          {
+            "channel": 4,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 1752,
+            "phase": 48,
+            "producer_writes": 16,
+            "select": 0,
+            "sites": []
+          },
+          {
+            "channel": 5,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 1329,
+            "phase": 48,
+            "producer_writes": 16,
+            "select": 0,
+            "sites": []
+          },
+          {
+            "channel": 5,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 1753,
+            "phase": 48,
+            "producer_writes": 16,
+            "select": 0,
+            "sites": []
+          },
+          {
+            "channel": 6,
+            "consumer_reads": 32,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 817,
+            "phase": 48,
+            "producer_writes": 16,
+            "select": 0,
+            "sites": [
+              {
+                "cross_pass_reads": 0,
+                "first": {
+                  "consumer_event": 286,
+                  "consumer_pass": 0,
+                  "producer_event": 24,
+                  "producer_pass": 0,
+                  "stored": 40,
+                  "value": 40
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 71920,
+                "reads": 16
+              },
+              {
+                "cross_pass_reads": 0,
+                "first": {
+                  "consumer_event": 303,
+                  "consumer_pass": 0,
+                  "producer_event": 24,
+                  "producer_pass": 0,
+                  "stored": 40,
+                  "value": 40
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 72082,
+                "reads": 16
+              }
+            ]
+          },
+          {
+            "channel": 7,
+            "consumer_reads": 32,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 830,
+            "phase": 48,
+            "producer_writes": 16,
+            "select": 0,
+            "sites": [
+              {
+                "cross_pass_reads": 0,
+                "first": {
+                  "consumer_event": 466,
+                  "consumer_pass": 0,
+                  "producer_event": 26,
+                  "producer_pass": 0,
+                  "stored": 240,
+                  "value": 240
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 70510,
+                "reads": 16
+              },
+              {
+                "cross_pass_reads": 0,
+                "first": {
+                  "consumer_event": 483,
+                  "consumer_pass": 0,
+                  "producer_event": 26,
+                  "producer_pass": 0,
+                  "stored": 240,
+                  "value": 240
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 70674,
+                "reads": 16
+              }
+            ]
+          }
+        ],
+        "unknown_origin_reads": 52
+      },
+      "naturalClocks": 3164158,
+      "naturalSteps": 400753,
+      "passed": 237,
+      "rawMuxConsumerCandidate": {
+        "exactInstructions": [
+          {
+            "bytes": "1765032d",
+            "mnemonic": "LDAA",
+            "mode": "IND16, Z",
+            "operand": {
+              "gggg": 813
+            },
+            "pc": 73468
+          },
+          {
+            "bytes": "1765032d",
+            "mnemonic": "LDAA",
+            "mode": "IND16, Z",
+            "operand": {
+              "gggg": 813
+            },
+            "pc": 73530
+          },
+          {
+            "bytes": "fa00e500",
+            "mnemonic": "JSR",
+            "mode": "EXT20",
+            "operand": {
+              "zbhhll": 58624
+            },
+            "pc": 73538
+          },
+          {
+            "bytes": "17e0032c",
+            "mnemonic": "SUBB",
+            "mode": "IND16, Z",
+            "operand": {
+              "gggg": 812
+            },
+            "pc": 73542
+          },
+          {
+            "bytes": "176a032c",
+            "mnemonic": "STAA",
+            "mode": "IND16, Z",
+            "operand": {
+              "gggg": 812
+            },
+            "pc": 73578
+          }
+        ],
+        "existingLabel": "$032D",
+        "interpretation": "battery-temperature processing path candidate; physical input, calibration and hardware mapping not admitted",
+        "observedReadSites": [
+          {
+            "cross_pass_reads": 2,
+            "first": {
+              "consumer_event": 3322,
+              "consumer_pass": 3,
+              "producer_event": 38,
+              "producer_pass": 0,
+              "stored": 128,
+              "value": 128
+            },
+            "irq_depth": 0,
+            "mismatches": 0,
+            "pc": 73468,
+            "reads": 2
+          },
+          {
+            "cross_pass_reads": 2,
+            "first": {
+              "consumer_event": 3357,
+              "consumer_pass": 3,
+              "producer_event": 38,
+              "producer_pass": 0,
+              "stored": 128,
+              "value": 128
+            },
+            "irq_depth": 0,
+            "mismatches": 0,
+            "pc": 73530,
+            "reads": 2
+          }
+        ],
+        "offset": 813,
+        "pair": [
+          1,
+          4
+        ],
+        "processedLabelFromOwnMap": 812,
+        "processedOffset": 812
+      },
+      "sha256": "e2cd98527a32d0618d0c3f0bc0b637440d3a10e3447f93a51ae2fff49e539f23",
+      "sweeps": [
+        {
+          "covered_pairs": 10,
+          "expected_pairs": 10,
+          "match": true,
+          "start": 0
+        },
+        {
+          "covered_pairs": 10,
+          "expected_pairs": 10,
+          "match": true,
+          "start": 8
+        }
+      ],
+      "total": 237
+    },
+    "05293014AC": {
+      "legacyCompared": false,
+      "lifetime": {
+        "cross_pass_reads": 8,
+        "mux_pairs_with_observed_reads": 3,
+        "mux_pairs_without_observed_reads": 7,
+        "producer_events": 180,
+        "read_events": 82,
+        "read_value_mismatches": 0,
+        "rows": [
+          {
+            "channel": 1,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 863,
+            "phase": 32,
+            "producer_writes": 2,
+            "select": 3,
+            "sites": []
+          },
+          {
+            "channel": 2,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 864,
+            "phase": 32,
+            "producer_writes": 2,
+            "select": 3,
+            "sites": []
+          },
+          {
+            "channel": 1,
+            "consumer_reads": 4,
+            "cross_pass_reads": 4,
+            "mismatches": 0,
+            "offset": 813,
+            "phase": 32,
+            "producer_writes": 2,
+            "select": 4,
+            "sites": [
+              {
+                "cross_pass_reads": 2,
+                "first": {
+                  "consumer_event": 3165,
+                  "consumer_pass": 3,
+                  "producer_event": 38,
+                  "producer_pass": 0,
+                  "stored": 128,
+                  "value": 128
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 73468,
+                "reads": 2
+              },
+              {
+                "cross_pass_reads": 2,
+                "first": {
+                  "consumer_event": 3200,
+                  "consumer_pass": 3,
+                  "producer_event": 38,
+                  "producer_pass": 0,
+                  "stored": 128,
+                  "value": 128
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 73530,
+                "reads": 2
+              }
+            ]
+          },
+          {
+            "channel": 2,
+            "consumer_reads": 2,
+            "cross_pass_reads": 2,
+            "mismatches": 0,
+            "offset": 809,
+            "phase": 32,
+            "producer_writes": 2,
+            "select": 4,
+            "sites": [
+              {
+                "cross_pass_reads": 2,
+                "first": {
+                  "consumer_event": 3062,
+                  "consumer_pass": 3,
+                  "producer_event": 42,
+                  "producer_pass": 0,
+                  "stored": 130,
+                  "value": 130
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 69734,
+                "reads": 2
+              }
+            ]
+          },
+          {
+            "channel": 1,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 1339,
+            "phase": 32,
+            "producer_writes": 2,
+            "select": 5,
+            "sites": []
+          },
+          {
+            "channel": 2,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 766,
+            "phase": 32,
+            "producer_writes": 2,
+            "select": 5,
+            "sites": []
+          },
+          {
+            "channel": 1,
+            "consumer_reads": 2,
+            "cross_pass_reads": 2,
+            "mismatches": 0,
+            "offset": 811,
+            "phase": 32,
+            "producer_writes": 2,
+            "select": 6,
+            "sites": [
+              {
+                "cross_pass_reads": 2,
+                "first": {
+                  "consumer_event": 3019,
+                  "consumer_pass": 3,
+                  "producer_event": 38,
+                  "producer_pass": 1,
+                  "stored": 129,
+                  "value": 129
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 69558,
+                "reads": 2
+              }
+            ]
+          },
+          {
+            "channel": 2,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 821,
+            "phase": 32,
+            "producer_writes": 2,
+            "select": 6,
+            "sites": []
+          },
+          {
+            "channel": 1,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 766,
+            "phase": 32,
+            "producer_writes": 2,
+            "select": 7,
+            "sites": []
+          },
+          {
+            "channel": 2,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 831,
+            "phase": 32,
+            "producer_writes": 2,
+            "select": 7,
+            "sites": []
+          },
+          {
+            "channel": 0,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 643,
+            "phase": 48,
+            "producer_writes": 16,
+            "select": 0,
+            "sites": []
+          },
+          {
+            "channel": 1,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 1306,
+            "phase": 48,
+            "producer_writes": 16,
+            "select": 0,
+            "sites": []
+          },
+          {
+            "channel": 2,
+            "consumer_reads": 2,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 816,
+            "phase": 48,
+            "producer_writes": 16,
+            "select": 0,
+            "sites": [
+              {
+                "cross_pass_reads": 0,
+                "first": {
+                  "consumer_event": 3118,
+                  "consumer_pass": 3,
+                  "producer_event": 14,
+                  "producer_pass": 3,
+                  "stored": 77,
+                  "value": 77
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 70394,
+                "reads": 2
+              }
+            ]
+          },
+          {
+            "channel": 3,
+            "consumer_reads": 8,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 849,
+            "phase": 48,
+            "producer_writes": 16,
+            "select": 0,
+            "sites": [
+              {
+                "cross_pass_reads": 0,
+                "first": {
+                  "consumer_event": 3010,
+                  "consumer_pass": 1,
+                  "producer_event": 16,
+                  "producer_pass": 1,
+                  "stored": 224,
+                  "value": 224
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 73914,
+                "reads": 4
+              },
+              {
+                "cross_pass_reads": 0,
+                "first": {
+                  "consumer_event": 3011,
+                  "consumer_pass": 1,
+                  "producer_event": 16,
+                  "producer_pass": 1,
+                  "stored": 224,
+                  "value": 224
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 73934,
+                "reads": 4
+              }
+            ]
+          },
+          {
+            "channel": 4,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 1296,
+            "phase": 48,
+            "producer_writes": 16,
+            "select": 0,
+            "sites": []
+          },
+          {
+            "channel": 4,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 1752,
+            "phase": 48,
+            "producer_writes": 16,
+            "select": 0,
+            "sites": []
+          },
+          {
+            "channel": 5,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 1329,
+            "phase": 48,
+            "producer_writes": 16,
+            "select": 0,
+            "sites": []
+          },
+          {
+            "channel": 5,
+            "consumer_reads": 0,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 1753,
+            "phase": 48,
+            "producer_writes": 16,
+            "select": 0,
+            "sites": []
+          },
+          {
+            "channel": 6,
+            "consumer_reads": 32,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 817,
+            "phase": 48,
+            "producer_writes": 16,
+            "select": 0,
+            "sites": [
+              {
+                "cross_pass_reads": 0,
+                "first": {
+                  "consumer_event": 286,
+                  "consumer_pass": 0,
+                  "producer_event": 24,
+                  "producer_pass": 0,
+                  "stored": 40,
+                  "value": 40
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 71920,
+                "reads": 16
+              },
+              {
+                "cross_pass_reads": 0,
+                "first": {
+                  "consumer_event": 303,
+                  "consumer_pass": 0,
+                  "producer_event": 24,
+                  "producer_pass": 0,
+                  "stored": 40,
+                  "value": 40
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 72082,
+                "reads": 16
+              }
+            ]
+          },
+          {
+            "channel": 7,
+            "consumer_reads": 32,
+            "cross_pass_reads": 0,
+            "mismatches": 0,
+            "offset": 830,
+            "phase": 48,
+            "producer_writes": 16,
+            "select": 0,
+            "sites": [
+              {
+                "cross_pass_reads": 0,
+                "first": {
+                  "consumer_event": 466,
+                  "consumer_pass": 0,
+                  "producer_event": 26,
+                  "producer_pass": 0,
+                  "stored": 240,
+                  "value": 240
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 70510,
+                "reads": 16
+              },
+              {
+                "cross_pass_reads": 0,
+                "first": {
+                  "consumer_event": 483,
+                  "consumer_pass": 0,
+                  "producer_event": 26,
+                  "producer_pass": 0,
+                  "stored": 240,
+                  "value": 240
+                },
+                "irq_depth": 0,
+                "mismatches": 0,
+                "pc": 70674,
+                "reads": 16
+              }
+            ]
+          }
+        ],
+        "unknown_origin_reads": 52
+      },
+      "naturalClocks": 3164150,
+      "naturalSteps": 400479,
+      "passed": 234,
+      "rawMuxConsumerCandidate": {
+        "exactInstructions": [
+          {
+            "bytes": "1765032d",
+            "mnemonic": "LDAA",
+            "mode": "IND16, Z",
+            "operand": {
+              "gggg": 813
+            },
+            "pc": 73468
+          },
+          {
+            "bytes": "1765032d",
+            "mnemonic": "LDAA",
+            "mode": "IND16, Z",
+            "operand": {
+              "gggg": 813
+            },
+            "pc": 73530
+          },
+          {
+            "bytes": "fa00e500",
+            "mnemonic": "JSR",
+            "mode": "EXT20",
+            "operand": {
+              "zbhhll": 58624
+            },
+            "pc": 73538
+          },
+          {
+            "bytes": "17e0032c",
+            "mnemonic": "SUBB",
+            "mode": "IND16, Z",
+            "operand": {
+              "gggg": 812
+            },
+            "pc": 73542
+          },
+          {
+            "bytes": "176a032c",
+            "mnemonic": "STAA",
+            "mode": "IND16, Z",
+            "operand": {
+              "gggg": 812
+            },
+            "pc": 73578
+          }
+        ],
+        "existingLabel": "$032D",
+        "interpretation": "battery-temperature processing path candidate; physical input, calibration and hardware mapping not admitted",
+        "observedReadSites": [
+          {
+            "cross_pass_reads": 2,
+            "first": {
+              "consumer_event": 3165,
+              "consumer_pass": 3,
+              "producer_event": 38,
+              "producer_pass": 0,
+              "stored": 128,
+              "value": 128
+            },
+            "irq_depth": 0,
+            "mismatches": 0,
+            "pc": 73468,
+            "reads": 2
+          },
+          {
+            "cross_pass_reads": 2,
+            "first": {
+              "consumer_event": 3200,
+              "consumer_pass": 3,
+              "producer_event": 38,
+              "producer_pass": 0,
+              "stored": 128,
+              "value": 128
+            },
+            "irq_depth": 0,
+            "mismatches": 0,
+            "pc": 73530,
+            "reads": 2
+          }
+        ],
+        "offset": 813,
+        "pair": [
+          1,
+          4
+        ],
+        "processedLabelFromOwnMap": 812,
+        "processedOffset": 812
+      },
+      "sha256": "504d2b0cd16be82dc8590188b55885e74e5107e45736d8d2d40fead4c373b487",
+      "sweeps": [
+        {
+          "covered_pairs": 10,
+          "expected_pairs": 10,
+          "match": true,
+          "start": 0
+        },
+        {
+          "covered_pairs": 10,
+          "expected_pairs": 10,
+          "match": true,
+          "start": 8
+        }
+      ],
+      "total": 234
+    }
+  }
+}
