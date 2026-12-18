@@ -1,0 +1,462 @@
+{
+  "archive": {
+    "bytes": 2424,
+    "crcAndManifestVerified": true,
+    "path": "docs/evidence/b01-warm-pass-history-2026-12-11/originals/GROUP03_PROFILE_LOADER_20261218_064746_672392Z.zip",
+    "resultSha256": "ca1647e6d6b25c31b3fe8888758aa4f28dde8c6daf35a723622705cb60c67e52",
+    "sha256": "94d173e84b73ef1815baf6ca2042a7097b75d3904caa25fff40cdcf16ec3daa4"
+  },
+  "date": "2026-12-18",
+  "decision": "PARTIAL: three exact-image constructor qualifications on reconstructed hash-identical ROMs; two siblings await exact original inputs; no runtime promotion.",
+  "id": "GROUP03-ROM-PROFILE-07-EXPLICIT-LOADER-CANDIDATE",
+  "inspectionHead": "74dc28bfd82ad1b5c20449768898f059d957b16d",
+  "legacyComparison": {
+    "candidateFixtureBlob": "e116d33500ac4a1e0f95b43d99cc029bea532bcf",
+    "comparison": {
+      "04887050": {
+        "different_values_excluding_timeline": [],
+        "same_keys": true,
+        "same_timeline": true,
+        "zero_steps": true
+      },
+      "05269854": {
+        "different_values_excluding_timeline": [],
+        "same_keys": true,
+        "same_timeline": true,
+        "zero_steps": true
+      },
+      "05293013AC": {
+        "different_values_excluding_timeline": [],
+        "same_keys": true,
+        "same_timeline": true,
+        "zero_steps": true
+      },
+      "new_empty_eq_probe": {
+        "checks": {
+          "adc_in_initial_equal": true,
+          "adc_in_isolated": true,
+          "adc_in_owned": true,
+          "caller_mutation_isolated": true,
+          "different_models": true,
+          "different_segments": true,
+          "different_timeline": true,
+          "edges_initial_equal": true,
+          "edges_isolated": true,
+          "edges_owned": true,
+          "eq_initial_equal": true,
+          "eq_isolated": true,
+          "eq_owned": true,
+          "fresh_inputs": true,
+          "fresh_model": true,
+          "fresh_timeline": true,
+          "invalid_0": true,
+          "invalid_1": true,
+          "invalid_2": true,
+          "invalid_3": true,
+          "invalid_never_constructed": true,
+          "pin_initial_equal": true,
+          "pin_isolated": true,
+          "pin_owned": true,
+          "same_initial_segments": true,
+          "timeline_mutation_isolated": true,
+          "zero_steps": true
+        },
+        "cpu_steps": 0,
+        "passed": 27,
+        "total": 27
+      },
+      "old_empty_eq_probe": {
+        "checks": {
+          "adc_in_initial_equal": true,
+          "adc_in_isolated": true,
+          "adc_in_owned": true,
+          "caller_mutation_isolated": true,
+          "different_models": true,
+          "different_segments": true,
+          "different_timeline": true,
+          "edges_initial_equal": true,
+          "edges_isolated": true,
+          "edges_owned": true,
+          "eq_initial_equal": true,
+          "eq_isolated": true,
+          "eq_owned": true,
+          "fresh_inputs": true,
+          "fresh_model": true,
+          "fresh_timeline": true,
+          "invalid_0": true,
+          "invalid_1": true,
+          "invalid_2": true,
+          "invalid_3": true,
+          "invalid_never_constructed": true,
+          "pin_initial_equal": true,
+          "pin_isolated": true,
+          "pin_owned": true,
+          "same_initial_segments": true,
+          "timeline_mutation_isolated": true,
+          "zero_steps": true
+        },
+        "cpu_steps": 0,
+        "passed": 27,
+        "total": 27
+      }
+    },
+    "originalFixtureBlob": "095e72114092887429cb8c0abbbee068cd15514f"
+  },
+  "next": "Run the exact-image runner on the two local sibling ROMs; accept a verified receipt before considering execution gates. Preserve unresolved ADC offsets and sparse 854 mapping.",
+  "result": {
+    "additive_coverage": 0,
+    "artifact_sha256": {
+      "tools/qualification/group03_profile_loader.py": "ef6867967a5d74239e9d8a6ef75177fb29b81ea22cae0978e2e55c188b364efe",
+      "tools/qualification/group03_rom_catalogue.json": "c64f8478d1d3f03acc43864bccd811b2e1705382a49c3014b8384cd9d034be78",
+      "tools/qualification/run_group03_profile_loader.py": "12362dc503eea69443a7ebfc6c315ce905f6ad43f8168c0487bde6102da8d359"
+    },
+    "build_stdout": "04887050     OK - byte-identical  4d564f3b3a49b4e3eba838562c7001fe5fa10b82756cf4e57aae0019ed3138ef\n05293013AC   OK - byte-identical  e2cd98527a32d0618d0c3f0bc0b637440d3a10e3447f93a51ae2fff49e539f23\n05269854     OK - byte-identical  aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38\n",
+    "core_blobs": {
+      "tools/cpu16.py": "9da4a5068bda97cd35f7b0f7556c166edeee2085",
+      "tools/cpu16_isa.json": "7cc7427ae08bd042e4ec007aab8f3458257d5742",
+      "tools/cpu16frames.py": "2fb85ac8b83fe8a4d273b88a4c53fc2bfc3c8ae7",
+      "tools/cpu16sim.py": "6d3b53e241085d4f686af59a06cb5a3c05315d37",
+      "tools/crank_cam_fixture.py": "e116d33500ac4a1e0f95b43d99cc029bea532bcf",
+      "tools/qualification/group03_input_ownership.py": "d641f967cddb26d912c28b6d04240a31994b241a",
+      "tools/qualification/group03_session_factory_current.py": "40fe6d2ee4a6b7051734a3dd6c77e3265d7897f5"
+    },
+    "global_checks": {
+      "04887051_fault_delta_reconstructed": true,
+      "04887051_patched_parent_rejected": true,
+      "05293014AC_fault_delta_reconstructed": true,
+      "05293014AC_patched_parent_rejected": true,
+      "catalogue_tamper_rejected": true,
+      "cross_rom_distinct_fault_metadata": true,
+      "cross_rom_fault_mutation_isolated": true,
+      "cross_rom_wrong_pn_rejected": true,
+      "helpers_not_replaced": true,
+      "legacy_empty_eq_factory": true,
+      "nested_archive_identity_search": true,
+      "source_tamper_rejected": true
+    },
+    "historical_native_coverage_unchanged": 417,
+    "legacy_factory_probe": {
+      "checks": {
+        "adc_in_initial_equal": true,
+        "adc_in_isolated": true,
+        "adc_in_owned": true,
+        "caller_mutation_isolated": true,
+        "different_models": true,
+        "different_segments": true,
+        "different_timeline": true,
+        "edges_initial_equal": true,
+        "edges_isolated": true,
+        "edges_owned": true,
+        "eq_initial_equal": true,
+        "eq_isolated": true,
+        "eq_owned": true,
+        "fresh_inputs": true,
+        "fresh_model": true,
+        "fresh_timeline": true,
+        "invalid_0": true,
+        "invalid_1": true,
+        "invalid_2": true,
+        "invalid_3": true,
+        "invalid_never_constructed": true,
+        "pin_initial_equal": true,
+        "pin_isolated": true,
+        "pin_owned": true,
+        "same_initial_segments": true,
+        "timeline_mutation_isolated": true,
+        "zero_steps": true
+      },
+      "cpu_steps": 0,
+      "passed": 27,
+      "total": 27
+    },
+    "new_native_executions": 0,
+    "passed_checks": 114,
+    "profiles": {
+      "04887050": {
+        "checks": {
+          "auto_selection": true,
+          "caller_equates_rejected": true,
+          "cam_count": true,
+          "exact_flash": true,
+          "exact_mux": true,
+          "exact_symbol_map": true,
+          "exact_thermistor": true,
+          "fault_names": true,
+          "fault_own_bytes": true,
+          "fault_own_digest": true,
+          "fresh_session": true,
+          "fresh_zero_steps": true,
+          "identity": true,
+          "invalid_timeline_rejected": true,
+          "legacy_analog_equivalence": true,
+          "legacy_constructor_state_equivalence": true,
+          "legacy_fault_equivalence": true,
+          "legacy_zero_steps": true,
+          "mutations_isolated": true,
+          "raw_unknown_preserved": true,
+          "real_bench": true,
+          "report_fault_entry": true,
+          "same_initial_ram": true,
+          "separate_edges": true,
+          "separate_fault_names": true,
+          "separate_memory": true,
+          "separate_mux": true,
+          "separate_symbols": true,
+          "separate_thermistor": true,
+          "separate_timeline": true,
+          "single_byte_corruption_rejected": true,
+          "wrong_pn_rejected": true,
+          "wrong_size_rejected": true,
+          "zero_steps": true
+        },
+        "cpu_steps": 0,
+        "fault_rows": 208,
+        "fault_start": 13573,
+        "fault_table_sha256": "eb0d6ae8abfbc7304a840e6cf63f8112bec3650b006ef929089d115e6aa3d4f4",
+        "passed": 34,
+        "provenance": "reconstructed_hash_verified",
+        "sha256": "4d564f3b3a49b4e3eba838562c7001fe5fa10b82756cf4e57aae0019ed3138ef",
+        "source_kind": "own_assembly",
+        "status": "PASS",
+        "symbols": 988,
+        "total": 34,
+        "unknown_mux": [
+          {
+            "channel": 1,
+            "raw": "$0316",
+            "select": 4
+          },
+          {
+            "channel": 2,
+            "raw": "$031E",
+            "select": 6
+          },
+          {
+            "channel": 1,
+            "raw": "$0345",
+            "select": 3
+          },
+          {
+            "channel": 2,
+            "raw": "$0346",
+            "select": 3
+          },
+          {
+            "channel": 2,
+            "raw": "$0328",
+            "select": 7
+          }
+        ]
+      },
+      "04887051": {
+        "status": "BLOCKED_EXACT_ROM_MISSING"
+      },
+      "05269854": {
+        "checks": {
+          "854_explicit_fault_extension": true,
+          "auto_selection": true,
+          "caller_equates_rejected": true,
+          "cam_count": true,
+          "exact_flash": true,
+          "exact_mux": true,
+          "exact_symbol_map": true,
+          "exact_thermistor": true,
+          "fault_names": true,
+          "fault_own_bytes": true,
+          "fault_own_digest": true,
+          "fresh_session": true,
+          "fresh_zero_steps": true,
+          "identity": true,
+          "invalid_timeline_rejected": true,
+          "legacy_analog_equivalence": true,
+          "legacy_constructor_state_equivalence": true,
+          "legacy_zero_steps": true,
+          "mutations_isolated": true,
+          "raw_unknown_preserved": true,
+          "real_bench": true,
+          "report_fault_entry": true,
+          "same_initial_ram": true,
+          "separate_edges": true,
+          "separate_fault_names": true,
+          "separate_memory": true,
+          "separate_mux": true,
+          "separate_symbols": true,
+          "separate_thermistor": true,
+          "separate_timeline": true,
+          "single_byte_corruption_rejected": true,
+          "wrong_pn_rejected": true,
+          "wrong_size_rejected": true,
+          "zero_steps": true
+        },
+        "cpu_steps": 0,
+        "fault_rows": 208,
+        "fault_start": 13573,
+        "fault_table_sha256": "afa82f81f015a3ffc3db5273f25999801c486565fa92d1518780a011546bc975",
+        "passed": 34,
+        "provenance": "reconstructed_hash_verified",
+        "sha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38",
+        "source_kind": "own_assembly_static_854_fault_candidate",
+        "status": "PASS",
+        "symbols": 129,
+        "total": 34,
+        "unknown_mux": [
+          {
+            "channel": 1,
+            "raw": "$0316",
+            "select": 4
+          },
+          {
+            "channel": 2,
+            "raw": "$031E",
+            "select": 6
+          },
+          {
+            "channel": 1,
+            "raw": "$0345",
+            "select": 3
+          },
+          {
+            "channel": 2,
+            "raw": "$0346",
+            "select": 3
+          },
+          {
+            "channel": 1,
+            "raw": "$052C",
+            "select": 5
+          },
+          {
+            "channel": 2,
+            "raw": "$03B0",
+            "select": 5
+          },
+          {
+            "channel": 1,
+            "raw": "$03B0",
+            "select": 7
+          },
+          {
+            "channel": 2,
+            "raw": "$0328",
+            "select": 7
+          }
+        ]
+      },
+      "05293013AC": {
+        "checks": {
+          "auto_selection": true,
+          "caller_equates_rejected": true,
+          "cam_count": true,
+          "exact_flash": true,
+          "exact_mux": true,
+          "exact_symbol_map": true,
+          "exact_thermistor": true,
+          "fault_names": true,
+          "fault_own_bytes": true,
+          "fault_own_digest": true,
+          "fresh_session": true,
+          "fresh_zero_steps": true,
+          "identity": true,
+          "invalid_timeline_rejected": true,
+          "legacy_analog_equivalence": true,
+          "legacy_constructor_state_equivalence": true,
+          "legacy_fault_equivalence": true,
+          "legacy_zero_steps": true,
+          "mutations_isolated": true,
+          "raw_unknown_preserved": true,
+          "real_bench": true,
+          "report_fault_entry": true,
+          "same_initial_ram": true,
+          "separate_edges": true,
+          "separate_fault_names": true,
+          "separate_memory": true,
+          "separate_mux": true,
+          "separate_symbols": true,
+          "separate_thermistor": true,
+          "separate_timeline": true,
+          "single_byte_corruption_rejected": true,
+          "wrong_pn_rejected": true,
+          "wrong_size_rejected": true,
+          "zero_steps": true
+        },
+        "cpu_steps": 0,
+        "fault_rows": 208,
+        "fault_start": 13616,
+        "fault_table_sha256": "7ac40b03c4513cf9f9f819307fb5d61262f5203d9cd252d09ca83083008c509c",
+        "passed": 34,
+        "provenance": "reconstructed_hash_verified",
+        "sha256": "e2cd98527a32d0618d0c3f0bc0b637440d3a10e3447f93a51ae2fff49e539f23",
+        "source_kind": "own_assembly",
+        "status": "PASS",
+        "symbols": 1066,
+        "total": 34,
+        "unknown_mux": [
+          {
+            "channel": 1,
+            "raw": "$032D",
+            "select": 4
+          },
+          {
+            "channel": 2,
+            "raw": "$0335",
+            "select": 6
+          },
+          {
+            "channel": 1,
+            "raw": "$035F",
+            "select": 3
+          },
+          {
+            "channel": 2,
+            "raw": "$0360",
+            "select": 3
+          },
+          {
+            "channel": 2,
+            "raw": "$033F",
+            "select": 7
+          }
+        ]
+      },
+      "05293014AC": {
+        "status": "BLOCKED_EXACT_ROM_MISSING"
+      }
+    },
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "runtime_profiles_qualified": 0,
+    "scope": "constructor qualification only, no reset or native execution",
+    "search": {
+      "archive_limits": 0,
+      "archives_opened": 0,
+      "exact_size_candidates": 0,
+      "unreadable": 0
+    },
+    "status": "PARTIAL",
+    "total_checks": 114
+  },
+  "static854": {
+    "bcdValid": true,
+    "changedBytesVersus04887050": 57,
+    "changedColumns": [
+      3
+    ],
+    "changedRowsVersus04887050": 57,
+    "decodeWitnesses": [
+      "0x1DF38 LDAB #$0A",
+      "0x1DF3C ADDD #$06",
+      "0x1DF44 LDX #$3505",
+      "0x1E092 LDAB #$0A",
+      "0x1E096 ADDD #$3505",
+      "0x1E09E ANDA $03,X",
+      "0x1E0C6 LDD $06,X",
+      "0x1E0D8 CMPA #$CF"
+    ],
+    "rowBytes": 10,
+    "rowIdsSequential": true,
+    "rows": 208,
+    "tableEndExclusive": "0x3D25",
+    "tableSha256": "afa82f81f015a3ffc3db5273f25999801c486565fa92d1518780a011546bc975",
+    "tableStart": "0x3505"
+  },
+  "stockPin": "a12746d82580438387eb2fbb419f24ff79db10bb"
+}

@@ -346,6 +346,13 @@ def edges_from_profile(prof, inv_crank, inv_cam, shift, timeline, start_deg, cyc
 
 
 class Bench(RawFrameCPU):
+    def _analog_profile(self, image, eq):
+        """Legacy source-backed metadata; explicit profile subclasses may override."""
+        return (adc_mux(image, eq["__pn__"], eq), thermistor_tables(image, eq["__pn__"], eq)) if eq else ({}, {})
+
+    def _fault_profile(self, image, eq):
+        return fault_rows(image, eq["__pn__"]) if eq else (None, {})
+
     def __init__(self, image, eq, init_pins, edges, timeline, start_deg, adc, fsys, cost=1.0):
         super().__init__(image, 0x1000)
         self.cost = cost
@@ -358,8 +365,7 @@ class Bench(RawFrameCPU):
         self.adc_in = dict(ADC_DEFAULT)
         if isinstance(adc, dict):
             self.adc_in.update(adc)
-        self.adc_mux = adc_mux(image, eq["__pn__"], eq) if eq else {}
-        self.therm = thermistor_tables(image, eq["__pn__"], eq) if eq else {}
+        self.adc_mux, self.therm = self._analog_profile(image, eq)
         self.tflg1 = self.tflg2 = 0
         self.tic = {1: 0, 2: 0, 3: 0}
         self.pacnt, self.pa_t = 0, 0
@@ -373,7 +379,7 @@ class Bench(RawFrameCPU):
         # CamCrankFaultCounter every 4th pass and clears it), so its increments are counted here.
         self.cce_addr = RAM_BASE + eq["CamCrankCount689"] if eq else None
         self.cam_err_events = 0
-        self.rf_addr, self.fault_names = fault_rows(image, eq["__pn__"]) if eq else (None, {})
+        self.rf_addr, self.fault_names = self._fault_profile(image, eq)
         self.faults = {}                  # ReportFault calls: name -> first clock
         self.div_policy = "keep"
         self.div_overflows = []
