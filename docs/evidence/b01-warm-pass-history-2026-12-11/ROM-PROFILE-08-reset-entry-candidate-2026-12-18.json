@@ -1,0 +1,560 @@
+{
+  "archive": {
+    "bytes": 2596,
+    "crcAndManifestVerified": true,
+    "path": "docs/evidence/b01-warm-pass-history-2026-12-11/originals/GROUP03_PROFILE_RESET_ENTRY_20261218_065257_943828Z.zip",
+    "resultSha256": "f5d0c66098f67137b579d00577b32f2e81fd5dc2d692fe6f2e47edf3de83a5e3",
+    "sha256": "49e2c3ba8fea93a4dfe99a95211b4424f707e8f1152d02081e3bd39fc784e9f5"
+  },
+  "date": "2026-12-18",
+  "decision": "PASS limited exact-ROM reset-to-pre-MainLoop model entry candidate; 5 distinct test cases. Do not promote full runtime or add historical native count until central reconciliation.",
+  "exploratoryExecutions": 5,
+  "formalExecutions": 13,
+  "id": "GROUP03-ROM-PROFILE-08-RESET-ENTRY-CANDIDATE",
+  "inspectionHead": "36e27fa8f279018b1c6c63abd8202d86c805c669",
+  "next": "Bounded first MainLoop iteration / ADC consumer trace; compare old/new baseline and preserve sibling-specific table provenance; do not guess raw mux meanings.",
+  "prior": "ROM-PROFILE-07-explicit-loader-full-qualification-2026-12-18.json",
+  "result": {
+    "additive_coverage": 0,
+    "artifact_sha256": {
+      "tools/qualification/group03_profile_loader.py": "ef6867967a5d74239e9d8a6ef75177fb29b81ea22cae0978e2e55c188b364efe",
+      "tools/qualification/group03_rom_catalogue.json": "c64f8478d1d3f03acc43864bccd811b2e1705382a49c3014b8384cd9d034be78",
+      "tools/qualification/run_group03_profile_loader.py": "12362dc503eea69443a7ebfc6c315ce905f6ad43f8168c0487bde6102da8d359",
+      "tools/qualification/run_group03_profile_reset_entry.py": "c9ecfed03961e38a8dc1c316fd45b0a7b265e6433b11c4f3ba35c3741054c9b4"
+    },
+    "completed_execution_instances": 13,
+    "core_blobs": {
+      "tools/cpu16.py": "9da4a5068bda97cd35f7b0f7556c166edeee2085",
+      "tools/cpu16_isa.json": "7cc7427ae08bd042e4ec007aab8f3458257d5742",
+      "tools/cpu16frames.py": "2fb85ac8b83fe8a4d273b88a4c53fc2bfc3c8ae7",
+      "tools/cpu16sim.py": "6d3b53e241085d4f686af59a06cb5a3c05315d37",
+      "tools/crank_cam_fixture.py": "e116d33500ac4a1e0f95b43d99cc029bea532bcf",
+      "tools/qualification/group03_input_ownership.py": "d641f967cddb26d912c28b6d04240a31994b241a",
+      "tools/qualification/group03_session_factory_current.py": "40fe6d2ee4a6b7051734a3dd6c77e3265d7897f5"
+    },
+    "distinct_candidate_cases": 5,
+    "fsys": 16777216,
+    "historical_native_coverage": 417,
+    "max_model_clocks": 8388608,
+    "passed_checks": 56,
+    "profiles": {
+      "04887050": {
+        "candidate_boot_1": {
+          "clocks": 350254,
+          "div_overflows": [],
+          "edges": 0,
+          "entry": 53422,
+          "faults": {},
+          "flags": {
+            "pacnt": 130,
+            "pit_flag": false,
+            "tflg1": 0,
+            "tflg2": 32
+          },
+          "full_memory_sha256": "b22f338af58c5d7f0fbe06e1d117566caa3da09230bdde5009fd88bc6ed83833",
+          "isr_stack_depth": 0,
+          "pc": 53422,
+          "ram_sha256": "554309375eb2822d9a8a10f9d60f807cb0648cb83f2fe8691dd7c44e1a97867c",
+          "registers": {
+            "a": 85,
+            "b": 128,
+            "ccr": 8192,
+            "e": 0,
+            "ix": 24,
+            "iy": 34520,
+            "iz": 32768,
+            "k": 271,
+            "sp": 34814
+          },
+          "steps": 40521,
+          "t0": 350254
+        },
+        "candidate_boot_2": {
+          "clocks": 350254,
+          "div_overflows": [],
+          "edges": 0,
+          "entry": 53422,
+          "faults": {},
+          "flags": {
+            "pacnt": 130,
+            "pit_flag": false,
+            "tflg1": 0,
+            "tflg2": 32
+          },
+          "full_memory_sha256": "b22f338af58c5d7f0fbe06e1d117566caa3da09230bdde5009fd88bc6ed83833",
+          "isr_stack_depth": 0,
+          "pc": 53422,
+          "ram_sha256": "554309375eb2822d9a8a10f9d60f807cb0648cb83f2fe8691dd7c44e1a97867c",
+          "registers": {
+            "a": 85,
+            "b": 128,
+            "ccr": 8192,
+            "e": 0,
+            "ix": 24,
+            "iy": 34520,
+            "iz": 32768,
+            "k": 271,
+            "sp": 34814
+          },
+          "steps": 40521,
+          "t0": 350254
+        },
+        "checks": {
+          "bounded_clocks": true,
+          "distinct_memory": true,
+          "exact_repeat_state": true,
+          "exact_reset_vector": true,
+          "legacy_cpu_state_equal": true,
+          "legacy_fault_observation_equal": true,
+          "no_active_isr": true,
+          "no_crank_cam_edges": true,
+          "positive_cpu_steps": true,
+          "reaches_exact_pre_mainloop": true,
+          "time_origin_set_at_entry": true,
+          "zero_steps_before_boot": true
+        },
+        "executions": 3,
+        "expected_mainloop": 53422,
+        "legacy_boot": {
+          "clocks": 350254,
+          "div_overflows": [],
+          "edges": 0,
+          "entry": 53422,
+          "faults": {},
+          "flags": {
+            "pacnt": 130,
+            "pit_flag": false,
+            "tflg1": 0,
+            "tflg2": 32
+          },
+          "full_memory_sha256": "b22f338af58c5d7f0fbe06e1d117566caa3da09230bdde5009fd88bc6ed83833",
+          "isr_stack_depth": 0,
+          "pc": 53422,
+          "ram_sha256": "554309375eb2822d9a8a10f9d60f807cb0648cb83f2fe8691dd7c44e1a97867c",
+          "registers": {
+            "a": 85,
+            "b": 128,
+            "ccr": 8192,
+            "e": 0,
+            "ix": 24,
+            "iy": 34520,
+            "iz": 32768,
+            "k": 271,
+            "sp": 34814
+          },
+          "steps": 40521,
+          "t0": 350254
+        },
+        "passed": 12,
+        "provenance": "provided_file",
+        "reset_vector": 51040,
+        "sha256": "4d564f3b3a49b4e3eba838562c7001fe5fa10b82756cf4e57aae0019ed3138ef",
+        "status": "PASS",
+        "total": 12
+      },
+      "04887051": {
+        "candidate_boot_1": {
+          "clocks": 350264,
+          "div_overflows": [],
+          "edges": 0,
+          "entry": 53422,
+          "faults": {},
+          "flags": {
+            "pacnt": 131,
+            "pit_flag": false,
+            "tflg1": 0,
+            "tflg2": 32
+          },
+          "full_memory_sha256": "a78d713e571d1111d3752e727865d075713a0c7fcc604398195d82ac11c71039",
+          "isr_stack_depth": 0,
+          "pc": 53422,
+          "ram_sha256": "320d4f3e56043c581ba2c24948adececf83f472207b274c449eeac66d41cdaf7",
+          "registers": {
+            "a": 85,
+            "b": 129,
+            "ccr": 8192,
+            "e": 0,
+            "ix": 24,
+            "iy": 34520,
+            "iz": 32768,
+            "k": 271,
+            "sp": 34814
+          },
+          "steps": 40524,
+          "t0": 350264
+        },
+        "candidate_boot_2": {
+          "clocks": 350264,
+          "div_overflows": [],
+          "edges": 0,
+          "entry": 53422,
+          "faults": {},
+          "flags": {
+            "pacnt": 131,
+            "pit_flag": false,
+            "tflg1": 0,
+            "tflg2": 32
+          },
+          "full_memory_sha256": "a78d713e571d1111d3752e727865d075713a0c7fcc604398195d82ac11c71039",
+          "isr_stack_depth": 0,
+          "pc": 53422,
+          "ram_sha256": "320d4f3e56043c581ba2c24948adececf83f472207b274c449eeac66d41cdaf7",
+          "registers": {
+            "a": 85,
+            "b": 129,
+            "ccr": 8192,
+            "e": 0,
+            "ix": 24,
+            "iy": 34520,
+            "iz": 32768,
+            "k": 271,
+            "sp": 34814
+          },
+          "steps": 40524,
+          "t0": 350264
+        },
+        "checks": {
+          "bounded_clocks": true,
+          "distinct_memory": true,
+          "exact_repeat_state": true,
+          "exact_reset_vector": true,
+          "no_active_isr": true,
+          "no_crank_cam_edges": true,
+          "positive_cpu_steps": true,
+          "reaches_exact_pre_mainloop": true,
+          "time_origin_set_at_entry": true,
+          "zero_steps_before_boot": true
+        },
+        "executions": 2,
+        "expected_mainloop": 53422,
+        "passed": 10,
+        "provenance": "provided_file",
+        "reset_vector": 51040,
+        "sha256": "5bcb410b08030ba24973e72e352bfb7e1b456b28546cecba8d1de40c32aba8ec",
+        "status": "PASS",
+        "total": 10
+      },
+      "05269854": {
+        "candidate_boot_1": {
+          "clocks": 350838,
+          "div_overflows": [],
+          "edges": 0,
+          "entry": 53422,
+          "faults": {},
+          "flags": {
+            "pacnt": 167,
+            "pit_flag": false,
+            "tflg1": 0,
+            "tflg2": 32
+          },
+          "full_memory_sha256": "9139af3847139e5873112ab772b45fe12d4b2eec2c7e1c493c49548660965a41",
+          "isr_stack_depth": 0,
+          "pc": 53422,
+          "ram_sha256": "794d743fffe2999647e519e360f1bfb9a44c8c4895250113bf5112d59f5348b5",
+          "registers": {
+            "a": 85,
+            "b": 164,
+            "ccr": 8192,
+            "e": 0,
+            "ix": 27,
+            "iy": 34520,
+            "iz": 32768,
+            "k": 271,
+            "sp": 34814
+          },
+          "steps": 40603,
+          "t0": 350838
+        },
+        "candidate_boot_2": {
+          "clocks": 350838,
+          "div_overflows": [],
+          "edges": 0,
+          "entry": 53422,
+          "faults": {},
+          "flags": {
+            "pacnt": 167,
+            "pit_flag": false,
+            "tflg1": 0,
+            "tflg2": 32
+          },
+          "full_memory_sha256": "9139af3847139e5873112ab772b45fe12d4b2eec2c7e1c493c49548660965a41",
+          "isr_stack_depth": 0,
+          "pc": 53422,
+          "ram_sha256": "794d743fffe2999647e519e360f1bfb9a44c8c4895250113bf5112d59f5348b5",
+          "registers": {
+            "a": 85,
+            "b": 164,
+            "ccr": 8192,
+            "e": 0,
+            "ix": 27,
+            "iy": 34520,
+            "iz": 32768,
+            "k": 271,
+            "sp": 34814
+          },
+          "steps": 40603,
+          "t0": 350838
+        },
+        "checks": {
+          "bounded_clocks": true,
+          "distinct_memory": true,
+          "exact_repeat_state": true,
+          "exact_reset_vector": true,
+          "legacy_cpu_state_equal": true,
+          "legacy_fault_observation_equal": true,
+          "no_active_isr": true,
+          "no_crank_cam_edges": true,
+          "positive_cpu_steps": true,
+          "reaches_exact_pre_mainloop": true,
+          "time_origin_set_at_entry": true,
+          "zero_steps_before_boot": true
+        },
+        "executions": 3,
+        "expected_mainloop": 53422,
+        "legacy_boot": {
+          "clocks": 350838,
+          "div_overflows": [],
+          "edges": 0,
+          "entry": 53422,
+          "faults": {},
+          "flags": {
+            "pacnt": 167,
+            "pit_flag": false,
+            "tflg1": 0,
+            "tflg2": 32
+          },
+          "full_memory_sha256": "9139af3847139e5873112ab772b45fe12d4b2eec2c7e1c493c49548660965a41",
+          "isr_stack_depth": 0,
+          "pc": 53422,
+          "ram_sha256": "794d743fffe2999647e519e360f1bfb9a44c8c4895250113bf5112d59f5348b5",
+          "registers": {
+            "a": 85,
+            "b": 164,
+            "ccr": 8192,
+            "e": 0,
+            "ix": 27,
+            "iy": 34520,
+            "iz": 32768,
+            "k": 271,
+            "sp": 34814
+          },
+          "steps": 40603,
+          "t0": 350838
+        },
+        "passed": 12,
+        "provenance": "provided_file",
+        "reset_vector": 51040,
+        "sha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38",
+        "status": "PASS",
+        "total": 12
+      },
+      "05293013AC": {
+        "candidate_boot_1": {
+          "clocks": 359802,
+          "div_overflows": [],
+          "edges": 0,
+          "entry": 53742,
+          "faults": {},
+          "flags": {
+            "pacnt": 215,
+            "pit_flag": false,
+            "tflg1": 0,
+            "tflg2": 32
+          },
+          "full_memory_sha256": "8cb81ce9cef2376774a9e37cd95b61648bc818d7039ecd227afda02a8149323b",
+          "isr_stack_depth": 0,
+          "pc": 53742,
+          "ram_sha256": "e9f073fa874a5d8b4e3ffd66a535dd1e73cadc61b533b265b2c337d582f7bc61",
+          "registers": {
+            "a": 87,
+            "b": 213,
+            "ccr": 8192,
+            "e": 0,
+            "ix": 24,
+            "iy": 34758,
+            "iz": 32768,
+            "k": 271,
+            "sp": 34814
+          },
+          "steps": 41763,
+          "t0": 359802
+        },
+        "candidate_boot_2": {
+          "clocks": 359802,
+          "div_overflows": [],
+          "edges": 0,
+          "entry": 53742,
+          "faults": {},
+          "flags": {
+            "pacnt": 215,
+            "pit_flag": false,
+            "tflg1": 0,
+            "tflg2": 32
+          },
+          "full_memory_sha256": "8cb81ce9cef2376774a9e37cd95b61648bc818d7039ecd227afda02a8149323b",
+          "isr_stack_depth": 0,
+          "pc": 53742,
+          "ram_sha256": "e9f073fa874a5d8b4e3ffd66a535dd1e73cadc61b533b265b2c337d582f7bc61",
+          "registers": {
+            "a": 87,
+            "b": 213,
+            "ccr": 8192,
+            "e": 0,
+            "ix": 24,
+            "iy": 34758,
+            "iz": 32768,
+            "k": 271,
+            "sp": 34814
+          },
+          "steps": 41763,
+          "t0": 359802
+        },
+        "checks": {
+          "bounded_clocks": true,
+          "distinct_memory": true,
+          "exact_repeat_state": true,
+          "exact_reset_vector": true,
+          "legacy_cpu_state_equal": true,
+          "legacy_fault_observation_equal": true,
+          "no_active_isr": true,
+          "no_crank_cam_edges": true,
+          "positive_cpu_steps": true,
+          "reaches_exact_pre_mainloop": true,
+          "time_origin_set_at_entry": true,
+          "zero_steps_before_boot": true
+        },
+        "executions": 3,
+        "expected_mainloop": 53742,
+        "legacy_boot": {
+          "clocks": 359802,
+          "div_overflows": [],
+          "edges": 0,
+          "entry": 53742,
+          "faults": {},
+          "flags": {
+            "pacnt": 215,
+            "pit_flag": false,
+            "tflg1": 0,
+            "tflg2": 32
+          },
+          "full_memory_sha256": "8cb81ce9cef2376774a9e37cd95b61648bc818d7039ecd227afda02a8149323b",
+          "isr_stack_depth": 0,
+          "pc": 53742,
+          "ram_sha256": "e9f073fa874a5d8b4e3ffd66a535dd1e73cadc61b533b265b2c337d582f7bc61",
+          "registers": {
+            "a": 87,
+            "b": 213,
+            "ccr": 8192,
+            "e": 0,
+            "ix": 24,
+            "iy": 34758,
+            "iz": 32768,
+            "k": 271,
+            "sp": 34814
+          },
+          "steps": 41763,
+          "t0": 359802
+        },
+        "passed": 12,
+        "provenance": "provided_file",
+        "reset_vector": 51296,
+        "sha256": "e2cd98527a32d0618d0c3f0bc0b637440d3a10e3447f93a51ae2fff49e539f23",
+        "status": "PASS",
+        "total": 12
+      },
+      "05293014AC": {
+        "candidate_boot_1": {
+          "clocks": 359792,
+          "div_overflows": [],
+          "edges": 0,
+          "entry": 53742,
+          "faults": {},
+          "flags": {
+            "pacnt": 215,
+            "pit_flag": false,
+            "tflg1": 0,
+            "tflg2": 32
+          },
+          "full_memory_sha256": "b8282ae359d3174a225506fea3c490ee849e0e1175f8190461626ba70a469634",
+          "isr_stack_depth": 0,
+          "pc": 53742,
+          "ram_sha256": "d3125f46e106d5810b886b301e9372fdb71a4bec1f0d9dee52b3cf919bbe60ca",
+          "registers": {
+            "a": 87,
+            "b": 212,
+            "ccr": 8192,
+            "e": 0,
+            "ix": 24,
+            "iy": 34758,
+            "iz": 32768,
+            "k": 271,
+            "sp": 34814
+          },
+          "steps": 41760,
+          "t0": 359792
+        },
+        "candidate_boot_2": {
+          "clocks": 359792,
+          "div_overflows": [],
+          "edges": 0,
+          "entry": 53742,
+          "faults": {},
+          "flags": {
+            "pacnt": 215,
+            "pit_flag": false,
+            "tflg1": 0,
+            "tflg2": 32
+          },
+          "full_memory_sha256": "b8282ae359d3174a225506fea3c490ee849e0e1175f8190461626ba70a469634",
+          "isr_stack_depth": 0,
+          "pc": 53742,
+          "ram_sha256": "d3125f46e106d5810b886b301e9372fdb71a4bec1f0d9dee52b3cf919bbe60ca",
+          "registers": {
+            "a": 87,
+            "b": 212,
+            "ccr": 8192,
+            "e": 0,
+            "ix": 24,
+            "iy": 34758,
+            "iz": 32768,
+            "k": 271,
+            "sp": 34814
+          },
+          "steps": 41760,
+          "t0": 359792
+        },
+        "checks": {
+          "bounded_clocks": true,
+          "distinct_memory": true,
+          "exact_repeat_state": true,
+          "exact_reset_vector": true,
+          "no_active_isr": true,
+          "no_crank_cam_edges": true,
+          "positive_cpu_steps": true,
+          "reaches_exact_pre_mainloop": true,
+          "time_origin_set_at_entry": true,
+          "zero_steps_before_boot": true
+        },
+        "executions": 2,
+        "expected_mainloop": 53742,
+        "passed": 10,
+        "provenance": "provided_file",
+        "reset_vector": 51296,
+        "sha256": "504d2b0cd16be82dc8590188b55885e74e5107e45736d8d2d40fead4c373b487",
+        "status": "PASS",
+        "total": 10
+      }
+    },
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "runtime_profiles_qualified": 0,
+    "scope": "CPU16 model reset prefix to exact pre-MainLoop entry; no main loop or hardware qualification",
+    "search": {
+      "archive_limits": 0,
+      "archives_opened": 0,
+      "exact_size_candidates": 10,
+      "unreadable": 0
+    },
+    "status": "PASS",
+    "total_checks": 56
+  }
+}
