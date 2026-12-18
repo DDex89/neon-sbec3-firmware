@@ -387,6 +387,7 @@ class Bench(RawFrameCPU):
         self.adc_mux = adc_mux(image, eq["__pn__"], eq) if eq else {}
         self.therm = thermistor_tables(image, eq["__pn__"], eq) if eq else {}
         self.tflg1 = self.tflg2 = 0
+        self.tflg_read = [0, 0]                    # TFLG1/TFLG2 bits read as 1 since the last write
         self.tic = {1: 0, 2: 0, 3: 0}
         self.pacnt, self.pa_t = 0, 0
         self.oc_pins = {n: 0 for n in range(1, 6)}
@@ -567,9 +568,13 @@ class Bench(RawFrameCPU):
             ra = R["TIC%d" % k]
             if a in (ra, ra + 1):
                 return self.tic[k] >> 8 if a == ra else self.tic[k] & 0xFF
+        # GPT RM / EB265: a flag clears when it was read as 1 and is then written 0; remember the
+        # bits read as 1 since the last write of the register.
         if a == R["TFLG1"]:
+            self.tflg_read[0] |= self.tflg1
             return self.tflg1
         if a == R["TFLG2"]:
+            self.tflg_read[1] |= self.tflg2
             return self.tflg2
         if a == ADC + 0x0E:
             return 0x80
@@ -596,10 +601,12 @@ class Bench(RawFrameCPU):
             return super().wb(a, v)
         self.writes.add(a)
         if a == R["TFLG1"]:
-            self.tflg1 &= v | ~self.tflg1 & 0xFF
+            self.tflg1 &= ~(self.tflg_read[0] & ~v) & 0xFF
+            self.tflg_read[0] = 0
             return
         if a == R["TFLG2"]:
-            self.tflg2 &= v | ~self.tflg2 & 0xFF
+            self.tflg2 &= ~(self.tflg_read[1] & ~v) & 0xFF
+            self.tflg_read[1] = 0
             return
         if a == R["PACTL"]:
             self.pa_account(self.clk)
@@ -1036,7 +1043,7 @@ RELAY_CASES = [("key-on, no cranking", 3.0, 200, 1, 0.0, {}, False),
 RELAY_EXPECTED = {
     "04887050": [[(22.9, "00"), (702.9, "18"), (3062.8, "00")],
                  [(18.2, "00"), (1416.2, "18"), (3058.1, "00")],
-                 [(22.9, "00"), (702.9, "18"), (1688.9, "00"), (7042.8, "18")],
+                 [(22.9, "00"), (702.9, "18"), (1562.9, "00"), (7042.8, "18")],
                  [(22.9, "00"), (702.9, "18")],
                  [(22.9, "00"), (702.9, "18"), (1032.9, "00"), (10764.7, "18")],
                  [(22.9, "00"), (702.9, "18"), (1026.9, "00"), (33530.4, "18")],
@@ -1045,7 +1052,7 @@ RELAY_EXPECTED = {
     # IMAGE_PROFILES["05269854"]
     "05269854": [[(22.9, "00"), (702.9, "18"), (3062.9, "00")],
                  [(18.2, "00"), (1416.1, "18"), (3058.1, "00")],
-                 [(22.9, "00"), (702.9, "18"), (1688.9, "00"), (7042.8, "18")],
+                 [(22.9, "00"), (702.9, "18"), (1562.9, "00"), (7042.8, "18")],
                  [(22.9, "00"), (702.9, "18")],
                  [(22.9, "00"), (702.9, "18"), (1032.9, "00"), (10764.8, "18")],
                  [(22.9, "00"), (702.9, "18"), (1026.9, "00"), (33530.5, "18")],

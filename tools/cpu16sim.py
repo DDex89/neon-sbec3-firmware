@@ -306,13 +306,15 @@ class CPU:
         # read-modify-write memory and accumulators
         rmw = ("CLR", "COM", "NEG", "INC", "DEC", "TST", "ASL", "ASR", "LSR", "ROL", "ROR")
         for op in rmw:
+            # CPU16RM 8.2.2.2: CLR/CLRW are not read-modify-write, the operand is only written
+            # (no read cycle, so no read side effects on peripheral registers).
             if mn == op:                      # byte in memory
-                a = self.ea(ins); v = self.rmw(op, self.rb(a), 8)
+                a = self.ea(ins); v = self.rmw(op, 0 if op == "CLR" else self.rb(a), 8)
                 if op != "TST":
                     self.wb(a, v)
                 return
             if mn == op + "W":                # word in memory
-                a = self.ea(ins); v = self.rmw(op, self.rw(a), 16)
+                a = self.ea(ins); v = self.rmw(op, 0 if op == "CLR" else self.rw(a), 16)
                 if op != "TST":
                     self.ww(a, v)
                 return
