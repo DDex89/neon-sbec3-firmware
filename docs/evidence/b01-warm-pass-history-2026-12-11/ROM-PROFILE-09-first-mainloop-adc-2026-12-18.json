@@ -1,0 +1,529 @@
+{
+  "archive": {
+    "bytes": 38052,
+    "crcAndManifestVerified": true,
+    "memberManifest": [
+      "08c3947cc17d2068bedb92988ccf1a3e2c3bc5557b1508bb914af7989692cad6  result.json",
+      "52136c81b7af3c32bfdf1822c41c0b7438b486ad63a28881cc39300d4c17af6c  watched_events.json"
+    ],
+    "path": "docs/evidence/b01-warm-pass-history-2026-12-11/originals/GROUP03_PROFILE_MAINLOOP_20261218_112153_546415Z.zip",
+    "resultSha256": "08c3947cc17d2068bedb92988ccf1a3e2c3bc5557b1508bb914af7989692cad6",
+    "sha256": "8939b3d868ae3d464f14cd0de175b84ff829403df0c0e289562367fd62001a9d"
+  },
+  "artifactSha256": {
+    "tools/qualification/group03_profile_loader.py": "ef6867967a5d74239e9d8a6ef75177fb29b81ea22cae0978e2e55c188b364efe",
+    "tools/qualification/group03_rom_catalogue.json": "c64f8478d1d3f03acc43864bccd811b2e1705382a49c3014b8384cd9d034be78",
+    "tools/qualification/run_group03_profile_loader.py": "12362dc503eea69443a7ebfc6c315ce905f6ad43f8168c0487bde6102da8d359",
+    "tools/qualification/run_group03_profile_mainloop.py": "ec2f3ecd69e9b520dfff05f8f7b9effb927663b7b5b404a0cf72aa6f3c48a674",
+    "tools/qualification/run_group03_profile_reset_entry.py": "c9ecfed03961e38a8dc1c316fd45b0a7b265e6433b11c4f3ba35c3741054c9b4"
+  },
+  "coreBlobs": {
+    "tools/cpu16.py": "9da4a5068bda97cd35f7b0f7556c166edeee2085",
+    "tools/cpu16_isa.json": "7cc7427ae08bd042e4ec007aab8f3458257d5742",
+    "tools/cpu16frames.py": "2fb85ac8b83fe8a4d273b88a4c53fc2bfc3c8ae7",
+    "tools/cpu16sim.py": "6d3b53e241085d4f686af59a06cb5a3c05315d37",
+    "tools/crank_cam_fixture.py": "e116d33500ac4a1e0f95b43d99cc029bea532bcf",
+    "tools/qualification/group03_input_ownership.py": "d641f967cddb26d912c28b6d04240a31994b241a",
+    "tools/qualification/group03_session_factory_current.py": "40fe6d2ee4a6b7051734a3dd6c77e3265d7897f5"
+  },
+  "counts": {
+    "additiveCoverage": 0,
+    "historicalNativeCoverage": 417,
+    "runtimeProfilesQualified": 0
+  },
+  "date": "2026-12-18",
+  "decision": "PASS bounded first natural MainLoop and controlled first ADC call for all exact owner ROMs. No whole-runtime, sensor semantics, DTC latch or hardware qualification.",
+  "formal": {
+    "checks": 699,
+    "controlledDistinctCases": 40,
+    "controlledExecutionInstances": 40,
+    "executionInstances": 53,
+    "naturalDistinctCases": 5,
+    "naturalExecutionInstances": 13,
+    "observedMuxPairs": 50,
+    "passed": 699
+  },
+  "id": "GROUP03-ROM-PROFILE-09-FIRST-MAINLOOP-ADC",
+  "inspectionHead": "17cb9038109900cf933338ca3535861a3a308e49",
+  "next": "Natural multi-pass selector cadence and address-level read-before-overwrite lifetime, without seeding counter or changing input values.",
+  "profiles": {
+    "04887050": {
+      "adcStores": 12,
+      "consumers": [
+        {
+          "channel": 6,
+          "offset": 794,
+          "phase": 48,
+          "producer_event": 24,
+          "select": 0,
+          "sites": [
+            {
+              "count": 1,
+              "event": 370,
+              "expected": 40,
+              "irq": 0,
+              "mismatches": 0,
+              "pc": 72176,
+              "value": 40
+            },
+            {
+              "count": 1,
+              "event": 387,
+              "expected": 40,
+              "irq": 0,
+              "mismatches": 0,
+              "pc": 72338,
+              "value": 40
+            }
+          ]
+        },
+        {
+          "channel": 7,
+          "offset": 807,
+          "phase": 48,
+          "producer_event": 26,
+          "select": 0,
+          "sites": [
+            {
+              "count": 1,
+              "event": 548,
+              "expected": 240,
+              "irq": 0,
+              "mismatches": 0,
+              "pc": 70766,
+              "value": 240
+            },
+            {
+              "count": 1,
+              "event": 565,
+              "expected": 240,
+              "irq": 0,
+              "mismatches": 0,
+              "pc": 70930,
+              "value": 240
+            }
+          ]
+        }
+      ],
+      "faultCalls": [
+        {
+          "attributes": 131,
+          "clock": 24224,
+          "pc": 113992,
+          "pcode": "P1495",
+          "row": 15403,
+          "step": 3187,
+          "valid_row": true,
+          "yk": 15
+        },
+        {
+          "attributes": 3,
+          "clock": 49278,
+          "pc": 113992,
+          "pcode": "P0412",
+          "row": 14083,
+          "step": 6528,
+          "valid_row": true,
+          "yk": 1
+        }
+      ],
+      "legacy": true,
+      "legacyFaultLabels": {
+        "P0412": 399532,
+        "P1495": 374478
+      },
+      "matrixCase": true,
+      "muxPairs": 10,
+      "naturalChecks": 20,
+      "naturalClocks": 161478,
+      "naturalSteps": 20475,
+      "observedCounter": 0,
+      "selector": 4,
+      "selectorChecks": 120,
+      "sha256": "4d564f3b3a49b4e3eba838562c7001fe5fa10b82756cf4e57aae0019ed3138ef",
+      "traceHashes": {
+        "bus_sha256": "5009052e7787e5a59e88a36269bf7f5324334ee9a67a74001236b37581fbe86c",
+        "instruction_sha256": "9b6af983f761b0deab36f7cdb349162c0f4357eaf188756c0f9e728742b6c8b1"
+      }
+    },
+    "04887051": {
+      "adcStores": 12,
+      "consumers": [
+        {
+          "channel": 6,
+          "offset": 794,
+          "phase": 48,
+          "producer_event": 24,
+          "select": 0,
+          "sites": [
+            {
+              "count": 1,
+              "event": 370,
+              "expected": 40,
+              "irq": 0,
+              "mismatches": 0,
+              "pc": 72176,
+              "value": 40
+            },
+            {
+              "count": 1,
+              "event": 387,
+              "expected": 40,
+              "irq": 0,
+              "mismatches": 0,
+              "pc": 72338,
+              "value": 40
+            }
+          ]
+        },
+        {
+          "channel": 7,
+          "offset": 807,
+          "phase": 48,
+          "producer_event": 26,
+          "select": 0,
+          "sites": [
+            {
+              "count": 1,
+              "event": 548,
+              "expected": 240,
+              "irq": 0,
+              "mismatches": 0,
+              "pc": 70766,
+              "value": 240
+            },
+            {
+              "count": 1,
+              "event": 565,
+              "expected": 240,
+              "irq": 0,
+              "mismatches": 0,
+              "pc": 70930,
+              "value": 240
+            }
+          ]
+        }
+      ],
+      "faultCalls": [
+        {
+          "attributes": 131,
+          "clock": 24884,
+          "pc": 113992,
+          "pcode": "P1495",
+          "row": 15403,
+          "step": 3285,
+          "valid_row": true,
+          "yk": 15
+        },
+        {
+          "attributes": 3,
+          "clock": 49686,
+          "pc": 113992,
+          "pcode": "P0412",
+          "row": 14083,
+          "step": 6594,
+          "valid_row": true,
+          "yk": 1
+        }
+      ],
+      "legacy": false,
+      "legacyFaultLabels": null,
+      "matrixCase": true,
+      "muxPairs": 10,
+      "naturalChecks": 17,
+      "naturalClocks": 161454,
+      "naturalSteps": 20489,
+      "observedCounter": 0,
+      "selector": 4,
+      "selectorChecks": 120,
+      "sha256": "5bcb410b08030ba24973e72e352bfb7e1b456b28546cecba8d1de40c32aba8ec",
+      "traceHashes": {
+        "bus_sha256": "6a3058f4e0d8a5a19aabe32f5bcb9757a133b8ca54aa1cecd7982c1de57579a2",
+        "instruction_sha256": "be7f67c4f1d152439ff3585a01eb7bea9619e3e3af85b8b378239c6dd7658059"
+      }
+    },
+    "05269854": {
+      "adcStores": 12,
+      "consumers": [
+        {
+          "channel": 6,
+          "offset": 794,
+          "phase": 48,
+          "producer_event": 24,
+          "select": 0,
+          "sites": [
+            {
+              "count": 1,
+              "event": 370,
+              "expected": 40,
+              "irq": 0,
+              "mismatches": 0,
+              "pc": 72176,
+              "value": 40
+            },
+            {
+              "count": 1,
+              "event": 387,
+              "expected": 40,
+              "irq": 0,
+              "mismatches": 0,
+              "pc": 72338,
+              "value": 40
+            }
+          ]
+        },
+        {
+          "channel": 7,
+          "offset": 807,
+          "phase": 48,
+          "producer_event": 26,
+          "select": 0,
+          "sites": [
+            {
+              "count": 1,
+              "event": 549,
+              "expected": 240,
+              "irq": 0,
+              "mismatches": 0,
+              "pc": 71028,
+              "value": 240
+            },
+            {
+              "count": 1,
+              "event": 562,
+              "expected": 240,
+              "irq": 0,
+              "mismatches": 0,
+              "pc": 71240,
+              "value": 240
+            }
+          ]
+        }
+      ],
+      "faultCalls": [
+        {
+          "attributes": 3,
+          "clock": 49878,
+          "pc": 113992,
+          "pcode": "P0412",
+          "row": 14083,
+          "step": 6632,
+          "valid_row": true,
+          "yk": 1
+        }
+      ],
+      "legacy": true,
+      "legacyFaultLabels": {
+        "row $3703": 400716
+      },
+      "matrixCase": true,
+      "muxPairs": 10,
+      "naturalChecks": 20,
+      "naturalClocks": 160894,
+      "naturalSteps": 20431,
+      "observedCounter": 0,
+      "selector": 4,
+      "selectorChecks": 120,
+      "sha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38",
+      "traceHashes": {
+        "bus_sha256": "7a7a132907d2549f79eaaa0b9f3cd00253125f8cec3d862db9a7aeef59f1e7db",
+        "instruction_sha256": "c08b69db3b115a0eb92bb63c743a6e6badf74298fe04895311ee98f60139ca85"
+      }
+    },
+    "05293013AC": {
+      "adcStores": 12,
+      "consumers": [
+        {
+          "channel": 6,
+          "offset": 817,
+          "phase": 48,
+          "producer_event": 24,
+          "select": 0,
+          "sites": [
+            {
+              "count": 1,
+              "event": 286,
+              "expected": 40,
+              "irq": 0,
+              "mismatches": 0,
+              "pc": 71920,
+              "value": 40
+            },
+            {
+              "count": 1,
+              "event": 303,
+              "expected": 40,
+              "irq": 0,
+              "mismatches": 0,
+              "pc": 72082,
+              "value": 40
+            }
+          ]
+        },
+        {
+          "channel": 7,
+          "offset": 830,
+          "phase": 48,
+          "producer_event": 26,
+          "select": 0,
+          "sites": [
+            {
+              "count": 1,
+              "event": 466,
+              "expected": 240,
+              "irq": 0,
+              "mismatches": 0,
+              "pc": 70510,
+              "value": 240
+            },
+            {
+              "count": 1,
+              "event": 483,
+              "expected": 240,
+              "irq": 0,
+              "mismatches": 0,
+              "pc": 70674,
+              "value": 240
+            }
+          ]
+        }
+      ],
+      "faultCalls": [
+        {
+          "attributes": 195,
+          "clock": 25170,
+          "pc": 124556,
+          "pcode": "P1495",
+          "row": 15446,
+          "step": 3314,
+          "valid_row": true,
+          "yk": 15
+        },
+        {
+          "attributes": 3,
+          "clock": 49452,
+          "pc": 124556,
+          "pcode": "P0412",
+          "row": 14126,
+          "step": 6559,
+          "valid_row": true,
+          "yk": 1
+        }
+      ],
+      "legacy": true,
+      "legacyFaultLabels": {
+        "P0412": 409254,
+        "P1495": 384972
+      },
+      "matrixCase": true,
+      "muxPairs": 10,
+      "naturalChecks": 20,
+      "naturalClocks": 153560,
+      "naturalSteps": 19500,
+      "observedCounter": 0,
+      "selector": 4,
+      "selectorChecks": 120,
+      "sha256": "e2cd98527a32d0618d0c3f0bc0b637440d3a10e3447f93a51ae2fff49e539f23",
+      "traceHashes": {
+        "bus_sha256": "53021bc5643d93f2d7c685a3248a972530309593f0844d63388f8c01bd80dd3b",
+        "instruction_sha256": "94d7e753c945c6541ae6114463d97381d4a2ebec551286339deb8e176339cccd"
+      }
+    },
+    "05293014AC": {
+      "adcStores": 12,
+      "consumers": [
+        {
+          "channel": 6,
+          "offset": 817,
+          "phase": 48,
+          "producer_event": 24,
+          "select": 0,
+          "sites": [
+            {
+              "count": 1,
+              "event": 286,
+              "expected": 40,
+              "irq": 0,
+              "mismatches": 0,
+              "pc": 71920,
+              "value": 40
+            },
+            {
+              "count": 1,
+              "event": 303,
+              "expected": 40,
+              "irq": 0,
+              "mismatches": 0,
+              "pc": 72082,
+              "value": 40
+            }
+          ]
+        },
+        {
+          "channel": 7,
+          "offset": 830,
+          "phase": 48,
+          "producer_event": 26,
+          "select": 0,
+          "sites": [
+            {
+              "count": 1,
+              "event": 466,
+              "expected": 240,
+              "irq": 0,
+              "mismatches": 0,
+              "pc": 70510,
+              "value": 240
+            },
+            {
+              "count": 1,
+              "event": 483,
+              "expected": 240,
+              "irq": 0,
+              "mismatches": 0,
+              "pc": 70674,
+              "value": 240
+            }
+          ]
+        }
+      ],
+      "faultCalls": [
+        {
+          "attributes": 195,
+          "clock": 23824,
+          "pc": 124556,
+          "pcode": "P1495",
+          "row": 15446,
+          "step": 3141,
+          "valid_row": true,
+          "yk": 15
+        },
+        {
+          "attributes": 3,
+          "clock": 49044,
+          "pc": 124556,
+          "pcode": "P0412",
+          "row": 14126,
+          "step": 6493,
+          "valid_row": true,
+          "yk": 1
+        }
+      ],
+      "legacy": false,
+      "legacyFaultLabels": null,
+      "matrixCase": true,
+      "muxPairs": 10,
+      "naturalChecks": 17,
+      "naturalClocks": 153552,
+      "naturalSteps": 19482,
+      "observedCounter": 0,
+      "selector": 4,
+      "selectorChecks": 120,
+      "sha256": "504d2b0cd16be82dc8590188b55885e74e5107e45736d8d2d40fead4c373b487",
+      "traceHashes": {
+        "bus_sha256": "968a0234eca670b7ceda6837565bf642084412317327364b77dbdb5a6df51b4e",
+        "instruction_sha256": "9886dec293a2da6648ca31f3ee214c24bcb8ccbff03d86a43e86a29cdfbb4099"
+      }
+    }
+  }
+}
