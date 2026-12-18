@@ -1,0 +1,361 @@
+{
+  "family_c": {
+    "cases": 2240,
+    "first_failed": 1600,
+    "groups": [
+      {
+        "cases": 112,
+        "cold": false,
+        "first_failed": 80,
+        "kind": "summary",
+        "native_suffix_steps": 177764,
+        "restore_fail": -1,
+        "rom": "05007038",
+        "second_success": 112,
+        "status": "CANDIDATE_PASS"
+      },
+      {
+        "cases": 112,
+        "cold": false,
+        "first_failed": 80,
+        "kind": "summary",
+        "native_suffix_steps": 177764,
+        "restore_fail": 0,
+        "rom": "05007038",
+        "second_success": 112,
+        "status": "CANDIDATE_PASS"
+      },
+      {
+        "cases": 112,
+        "cold": false,
+        "first_failed": 80,
+        "kind": "summary",
+        "native_suffix_steps": 177764,
+        "restore_fail": 2,
+        "rom": "05007038",
+        "second_success": 112,
+        "status": "CANDIDATE_PASS"
+      },
+      {
+        "cases": 112,
+        "cold": false,
+        "first_failed": 80,
+        "kind": "summary",
+        "native_suffix_steps": 177764,
+        "restore_fail": 44,
+        "rom": "05007038",
+        "second_success": 112,
+        "status": "CANDIDATE_PASS"
+      },
+      {
+        "cases": 112,
+        "cold": false,
+        "first_failed": 80,
+        "kind": "summary",
+        "native_suffix_steps": 177764,
+        "restore_fail": 87,
+        "rom": "05007038",
+        "second_success": 112,
+        "status": "CANDIDATE_PASS"
+      },
+      {
+        "cases": 112,
+        "cold": true,
+        "first_failed": 80,
+        "kind": "summary",
+        "native_suffix_steps": 177764,
+        "restore_fail": -1,
+        "rom": "05007038",
+        "second_success": 112,
+        "status": "CANDIDATE_PASS"
+      },
+      {
+        "cases": 112,
+        "cold": true,
+        "first_failed": 80,
+        "kind": "summary",
+        "native_suffix_steps": 177764,
+        "restore_fail": 0,
+        "rom": "05007038",
+        "second_success": 112,
+        "status": "CANDIDATE_PASS"
+      },
+      {
+        "cases": 112,
+        "cold": true,
+        "first_failed": 80,
+        "kind": "summary",
+        "native_suffix_steps": 177764,
+        "restore_fail": 2,
+        "rom": "05007038",
+        "second_success": 112,
+        "status": "CANDIDATE_PASS"
+      },
+      {
+        "cases": 112,
+        "cold": true,
+        "first_failed": 80,
+        "kind": "summary",
+        "native_suffix_steps": 177764,
+        "restore_fail": 44,
+        "rom": "05007038",
+        "second_success": 112,
+        "status": "CANDIDATE_PASS"
+      },
+      {
+        "cases": 112,
+        "cold": true,
+        "first_failed": 80,
+        "kind": "summary",
+        "native_suffix_steps": 177764,
+        "restore_fail": 87,
+        "rom": "05007038",
+        "second_success": 112,
+        "status": "CANDIDATE_PASS"
+      },
+      {
+        "cases": 112,
+        "cold": false,
+        "first_failed": 80,
+        "kind": "summary",
+        "native_suffix_steps": 177764,
+        "restore_fail": -1,
+        "rom": "05293148AA",
+        "second_success": 112,
+        "status": "CANDIDATE_PASS"
+      },
+      {
+        "cases": 112,
+        "cold": false,
+        "first_failed": 80,
+        "kind": "summary",
+        "native_suffix_steps": 177764,
+        "restore_fail": 0,
+        "rom": "05293148AA",
+        "second_success": 112,
+        "status": "CANDIDATE_PASS"
+      },
+      {
+        "cases": 112,
+        "cold": false,
+        "first_failed": 80,
+        "kind": "summary",
+        "native_suffix_steps": 177764,
+        "restore_fail": 2,
+        "rom": "05293148AA",
+        "second_success": 112,
+        "status": "CANDIDATE_PASS"
+      },
+      {
+        "cases": 112,
+        "cold": false,
+        "first_failed": 80,
+        "kind": "summary",
+        "native_suffix_steps": 177764,
+        "restore_fail": 44,
+        "rom": "05293148AA",
+        "second_success": 112,
+        "status": "CANDIDATE_PASS"
+      },
+      {
+        "cases": 112,
+        "cold": false,
+        "first_failed": 80,
+        "kind": "summary",
+        "native_suffix_steps": 177764,
+        "restore_fail": 87,
+        "rom": "05293148AA",
+        "second_success": 112,
+        "status": "CANDIDATE_PASS"
+      },
+      {
+        "cases": 112,
+        "cold": true,
+        "first_failed": 80,
+        "kind": "summary",
+        "native_suffix_steps": 177764,
+        "restore_fail": -1,
+        "rom": "05293148AA",
+        "second_success": 112,
+        "status": "CANDIDATE_PASS"
+      },
+      {
+        "cases": 112,
+        "cold": true,
+        "first_failed": 80,
+        "kind": "summary",
+        "native_suffix_steps": 177764,
+        "restore_fail": 0,
+        "rom": "05293148AA",
+        "second_success": 112,
+        "status": "CANDIDATE_PASS"
+      },
+      {
+        "cases": 112,
+        "cold": true,
+        "first_failed": 80,
+        "kind": "summary",
+        "native_suffix_steps": 177764,
+        "restore_fail": 2,
+        "rom": "05293148AA",
+        "second_success": 112,
+        "status": "CANDIDATE_PASS"
+      },
+      {
+        "cases": 112,
+        "cold": true,
+        "first_failed": 80,
+        "kind": "summary",
+        "native_suffix_steps": 177764,
+        "restore_fail": 44,
+        "rom": "05293148AA",
+        "second_success": 112,
+        "status": "CANDIDATE_PASS"
+      },
+      {
+        "cases": 112,
+        "cold": true,
+        "first_failed": 80,
+        "kind": "summary",
+        "native_suffix_steps": 177764,
+        "restore_fail": 87,
+        "rom": "05293148AA",
+        "second_success": 112,
+        "status": "CANDIDATE_PASS"
+      }
+    ],
+    "native_suffix_steps": 3555280,
+    "pending_cases": 80,
+    "second_success": 2240,
+    "split_cases": 40,
+    "supplement_steps": 1186080,
+    "supplementary": 120
+  },
+  "log_sha256": {
+    "composition.jsonl": "e7a2edda73c2202045186cb3cf780e9f7a642252a441f64c03b9c9081f01d1b6",
+    "pending.jsonl": "27433b8034c89951be4c0e71c0e9a1426284236140eeed6a9cccc87899d434e8",
+    "sibling.jsonl": "a0b1d3544e4af3968a6d2664518b1c228dd1741b76e5bc928a54d58de7cfd855",
+    "sibling_restore.jsonl": "fee8fb2940784dbe107e19d8271ed8207b2018dc6bec39621a6fbdf27513bec2"
+  },
+  "siblings": {
+    "admission": [
+      {
+        "admission": 57198,
+        "admission_cases": 2048,
+        "admitted": 4,
+        "busy_offset": 2373,
+        "commit": 53650,
+        "family": "D",
+        "gate_cases": 0,
+        "kind": "summary",
+        "marker_cases": 238,
+        "native_steps": 924676,
+        "post_gate": null,
+        "ref_offset": 2749,
+        "reset": 53554,
+        "return_pc": 57612,
+        "rom": "05269833AH",
+        "shutdown": 57150,
+        "status": "SCOPED_PASS"
+      },
+      {
+        "admission": 57040,
+        "admission_cases": 2048,
+        "admitted": 4,
+        "busy_offset": 2373,
+        "commit": 53484,
+        "family": "E",
+        "gate_cases": 8,
+        "kind": "summary",
+        "marker_cases": 238,
+        "native_steps": 922912,
+        "post_gate": 57052,
+        "ref_offset": 2749,
+        "reset": 53388,
+        "return_pc": 57098,
+        "rom": "05269833AI",
+        "shutdown": 57006,
+        "status": "SCOPED_PASS"
+      },
+      {
+        "admission": 57074,
+        "admission_cases": 2048,
+        "admitted": 4,
+        "busy_offset": 2373,
+        "commit": 53484,
+        "family": "F",
+        "gate_cases": 8,
+        "kind": "summary",
+        "marker_cases": 238,
+        "native_steps": 922912,
+        "post_gate": 57086,
+        "ref_offset": 2749,
+        "reset": 53388,
+        "return_pc": 57132,
+        "rom": "05293190AC",
+        "shutdown": 57040,
+        "status": "SCOPED_PASS"
+      },
+      {
+        "admission": 57112,
+        "admission_cases": 2048,
+        "admitted": 4,
+        "busy_offset": 2375,
+        "commit": 53484,
+        "family": "G",
+        "gate_cases": 8,
+        "kind": "summary",
+        "marker_cases": 238,
+        "native_steps": 922912,
+        "post_gate": 57124,
+        "ref_offset": 2753,
+        "reset": 53388,
+        "return_pc": 57170,
+        "rom": "05032017AA",
+        "shutdown": 57078,
+        "status": "SCOPED_PASS"
+      }
+    ],
+    "cases": 9168,
+    "restore": [
+      {
+        "cases": 104,
+        "entry": 231002,
+        "kind": "summary",
+        "rom": "05269833AH",
+        "status": "SCOPED_PASS",
+        "steps": 580566,
+        "table_rows": 101
+      },
+      {
+        "cases": 105,
+        "entry": 231016,
+        "kind": "summary",
+        "rom": "05269833AI",
+        "status": "SCOPED_PASS",
+        "steps": 590394,
+        "table_rows": 102
+      },
+      {
+        "cases": 108,
+        "entry": 231028,
+        "kind": "summary",
+        "rom": "05293190AC",
+        "status": "SCOPED_PASS",
+        "steps": 620358,
+        "table_rows": 105
+      },
+      {
+        "cases": 106,
+        "entry": 231028,
+        "kind": "summary",
+        "rom": "05032017AA",
+        "status": "SCOPED_PASS",
+        "steps": 600302,
+        "table_rows": 103
+      }
+    ],
+    "restore_cases": 423
+  },
+  "status": "SCOPED_PASS"
+}
