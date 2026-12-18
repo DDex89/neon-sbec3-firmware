@@ -1,0 +1,1097 @@
+{
+  "coreBlobs": {
+    "tools/cpu16.py": "9da4a5068bda97cd35f7b0f7556c166edeee2085",
+    "tools/cpu16_isa.json": "7cc7427ae08bd042e4ec007aab8f3458257d5742",
+    "tools/cpu16frames.py": "2fb85ac8b83fe8a4d273b88a4c53fc2bfc3c8ae7",
+    "tools/cpu16sim.py": "6d3b53e241085d4f686af59a06cb5a3c05315d37",
+    "tools/crank_cam_fixture.py": "e116d33500ac4a1e0f95b43d99cc029bea532bcf",
+    "tools/qualification/group03_input_ownership.py": "d641f967cddb26d912c28b6d04240a31994b241a",
+    "tools/qualification/group03_session_factory_current.py": "40fe6d2ee4a6b7051734a3dd6c77e3265d7897f5",
+    "tools/qualification/run_group03_profile_adc_cadence.py": "87fd0ec81c22d958aaf8ec762db60e5e2d8d1778",
+    "tools/qualification/run_group03_profile_mainloop.py": "f00b8021ce8e4009a48d05a7ac829e1f552d18b7"
+  },
+  "counts": {
+    "additiveCoverage": 0,
+    "historicalNativeCoverage": 417,
+    "runtimeProfilesQualified": 0
+  },
+  "date": "2026-12-18",
+  "decision": "PASS: actual 40 natural passes under three independent model inputs on all five exact ROMs; 4/10 ADC mux pairs read before observed overwrite in every case; fuel sender processing candidate added; no semantic promotion.",
+  "formal": {
+    "completedMainloopPasses": 1200,
+    "completedSessions": 30,
+    "distinctCases": 15,
+    "passed": 8530,
+    "total": 8530,
+    "tracedPasses": 600,
+    "untracedPasses": 600
+  },
+  "id": "GROUP03-ROM-PROFILE-11-ADC-CONDITIONS",
+  "inspectionHead": "4e08e732ffba2df8aac7c166a94ad2f4d698278d",
+  "profiles": {
+    "04887050": {
+      "cold_low_raw_battery": {
+        "crossPassReads": 22,
+        "evidence": {
+          "crcAndManifestVerified": true,
+          "filename": "GROUP03_PROFILE_ADC_CONDITIONS_20261218_165238_090671Z_04887050_cold_low_raw_battery.zip",
+          "path": "docs/evidence/b01-warm-pass-history-2026-12-11/originals/GROUP03_PROFILE_ADC_CONDITIONS_20261218_165238_090671Z_04887050_cold_low_raw_battery.zip",
+          "resultSha256": "99098c64d5a2cb79c7d099cac231b4234098a6bdc7069167ecba0a2f55202239",
+          "sha256": "022bf01ba1b20d4bb70540d16516c4cea6f447a79f17f23b95d91d104a210dc4",
+          "size": 77007,
+          "watchedEventsSha256": "fc521f036bc423cf67f8d2ced6bdf8539a8c2949826ef47436bea667694fbeab"
+        },
+        "fuelSenderCandidate": {
+          "channel": 2,
+          "consumer_reads": 2,
+          "cross_pass_reads": 2,
+          "mismatches": 0,
+          "offset": 808,
+          "phase": 32,
+          "producer_writes": 5,
+          "select": 7,
+          "sites": [
+            {
+              "cross_pass_reads": 1,
+              "first": {
+                "consumer_event": 3220,
+                "consumer_pass": 31,
+                "producer_event": 42,
+                "producer_pass": 28,
+                "stored": 128,
+                "value": 128
+              },
+              "irq_depth": 0,
+              "mismatches": 0,
+              "pc": 69644,
+              "reads": 1
+            },
+            {
+              "cross_pass_reads": 1,
+              "first": {
+                "consumer_event": 3463,
+                "consumer_pass": 31,
+                "producer_event": 42,
+                "producer_pass": 28,
+                "stored": 128,
+                "value": 128
+              },
+              "irq_depth": 0,
+              "mismatches": 0,
+              "pc": 69716,
+              "reads": 1
+            }
+          ]
+        },
+        "inputs": {
+          "AirC": -5,
+          "BatteryVolts": 168,
+          "CoolantC": -10,
+          "MapRaw": 64
+        },
+        "muxPairsObserved": 4,
+        "muxPairsUnobserved": 6,
+        "passed": 569,
+        "rawMarkerWrites": 0,
+        "readEvents": 207,
+        "total": 569,
+        "unknownOriginReads": 136
+      },
+      "nominal": {
+        "crossPassReads": 22,
+        "evidence": {
+          "crcAndManifestVerified": true,
+          "filename": "GROUP03_PROFILE_ADC_CONDITIONS_20261218_165238_090671Z_04887050_nominal.zip",
+          "path": "docs/evidence/b01-warm-pass-history-2026-12-11/originals/GROUP03_PROFILE_ADC_CONDITIONS_20261218_165238_090671Z_04887050_nominal.zip",
+          "resultSha256": "4c8d8760df16e154f1d43b82d445d83c4eb4dcdb59cfed08ed4722680024f199",
+          "sha256": "f8ca3d5c84044cc739d66c56eab1a8a46546bf77d7a33ca4887a859a83052c72",
+          "size": 77270,
+          "watchedEventsSha256": "e1ed29ed5f37f15f47e0f40d58151409dd3c3bc093bea4e3beffd52b81da9194"
+        },
+        "fuelSenderCandidate": {
+          "channel": 2,
+          "consumer_reads": 2,
+          "cross_pass_reads": 2,
+          "mismatches": 0,
+          "offset": 808,
+          "phase": 32,
+          "producer_writes": 5,
+          "select": 7,
+          "sites": [
+            {
+              "cross_pass_reads": 1,
+              "first": {
+                "consumer_event": 3188,
+                "consumer_pass": 31,
+                "producer_event": 42,
+                "producer_pass": 28,
+                "stored": 128,
+                "value": 128
+              },
+              "irq_depth": 0,
+              "mismatches": 0,
+              "pc": 69632,
+              "reads": 1
+            },
+            {
+              "cross_pass_reads": 1,
+              "first": {
+                "consumer_event": 3346,
+                "consumer_pass": 31,
+                "producer_event": 42,
+                "producer_pass": 28,
+                "stored": 128,
+                "value": 128
+              },
+              "irq_depth": 0,
+              "mismatches": 0,
+              "pc": 69704,
+              "reads": 1
+            }
+          ]
+        },
+        "inputs": {
+          "MapRaw": 77
+        },
+        "muxPairsObserved": 4,
+        "muxPairsUnobserved": 6,
+        "passed": 568,
+        "rawMarkerWrites": 0,
+        "readEvents": 207,
+        "total": 568,
+        "unknownOriginReads": 136
+      },
+      "unresolved_mux_markers": {
+        "crossPassReads": 22,
+        "evidence": {
+          "crcAndManifestVerified": true,
+          "filename": "GROUP03_PROFILE_ADC_CONDITIONS_20261218_165238_090671Z_04887050_unresolved_mux_markers.zip",
+          "path": "docs/evidence/b01-warm-pass-history-2026-12-11/originals/GROUP03_PROFILE_ADC_CONDITIONS_20261218_165238_090671Z_04887050_unresolved_mux_markers.zip",
+          "resultSha256": "a590ba7c8de32524100d7177ca5adb0026face4ea18f88cb09f1049d6e6be6a8",
+          "sha256": "9f6f33d64cfb0c0b3fb549c922fa083b0d3bc3502ba5c96ec1f01b2170b6cdf2",
+          "size": 77774,
+          "watchedEventsSha256": "3f4f7e81ee81d7824e7d3ea4086e25125cce481495d91d955dd1cac5a2d248d8"
+        },
+        "fuelSenderCandidate": {
+          "channel": 2,
+          "consumer_reads": 2,
+          "cross_pass_reads": 2,
+          "mismatches": 0,
+          "offset": 808,
+          "phase": 32,
+          "producer_writes": 5,
+          "select": 7,
+          "sites": [
+            {
+              "cross_pass_reads": 1,
+              "first": {
+                "consumer_event": 3176,
+                "consumer_pass": 31,
+                "producer_event": 42,
+                "producer_pass": 28,
+                "stored": 111,
+                "value": 111
+              },
+              "irq_depth": 0,
+              "mismatches": 0,
+              "pc": 69632,
+              "reads": 1
+            },
+            {
+              "cross_pass_reads": 1,
+              "first": {
+                "consumer_event": 3334,
+                "consumer_pass": 31,
+                "producer_event": 42,
+                "producer_pass": 28,
+                "stored": 111,
+                "value": 111
+              },
+              "irq_depth": 0,
+              "mismatches": 0,
+              "pc": 69704,
+              "reads": 1
+            }
+          ]
+        },
+        "inputs": {
+          "$0316": 97,
+          "$031E": 104,
+          "$0328": 111,
+          "$0345": 118,
+          "$0346": 125,
+          "MapRaw": 77
+        },
+        "muxPairsObserved": 4,
+        "muxPairsUnobserved": 6,
+        "passed": 569,
+        "rawMarkerWrites": 25,
+        "readEvents": 207,
+        "total": 569,
+        "unknownOriginReads": 136
+      }
+    },
+    "04887051": {
+      "cold_low_raw_battery": {
+        "crossPassReads": 22,
+        "evidence": {
+          "crcAndManifestVerified": true,
+          "filename": "GROUP03_PROFILE_ADC_CONDITIONS_20261218_165238_090671Z_04887051_cold_low_raw_battery.zip",
+          "path": "docs/evidence/b01-warm-pass-history-2026-12-11/originals/GROUP03_PROFILE_ADC_CONDITIONS_20261218_165238_090671Z_04887051_cold_low_raw_battery.zip",
+          "resultSha256": "f519efe3453c2ff35df51c22ba6ff68bc9f4527c2ec785638a97ed3a8f896d8a",
+          "sha256": "cd20167a6a6aaf07b4e1a1c3b61ffb25c161ca70f9c4d3ffc1e1e787efdbaed5",
+          "size": 76858,
+          "watchedEventsSha256": "edf8b3152eba5e7f650f8491549dbda4b05851c1a11079aa175648ab441cfb1f"
+        },
+        "fuelSenderCandidate": {
+          "channel": 2,
+          "consumer_reads": 2,
+          "cross_pass_reads": 2,
+          "mismatches": 0,
+          "offset": 808,
+          "phase": 32,
+          "producer_writes": 5,
+          "select": 7,
+          "sites": [
+            {
+              "cross_pass_reads": 1,
+              "first": {
+                "consumer_event": 3375,
+                "consumer_pass": 31,
+                "producer_event": 42,
+                "producer_pass": 28,
+                "stored": 128,
+                "value": 128
+              },
+              "irq_depth": 0,
+              "mismatches": 0,
+              "pc": 69644,
+              "reads": 1
+            },
+            {
+              "cross_pass_reads": 1,
+              "first": {
+                "consumer_event": 3618,
+                "consumer_pass": 31,
+                "producer_event": 42,
+                "producer_pass": 28,
+                "stored": 128,
+                "value": 128
+              },
+              "irq_depth": 0,
+              "mismatches": 0,
+              "pc": 69716,
+              "reads": 1
+            }
+          ]
+        },
+        "inputs": {
+          "AirC": -5,
+          "BatteryVolts": 168,
+          "CoolantC": -10,
+          "MapRaw": 64
+        },
+        "muxPairsObserved": 4,
+        "muxPairsUnobserved": 6,
+        "passed": 569,
+        "rawMarkerWrites": 0,
+        "readEvents": 207,
+        "total": 569,
+        "unknownOriginReads": 136
+      },
+      "nominal": {
+        "crossPassReads": 22,
+        "evidence": {
+          "crcAndManifestVerified": true,
+          "filename": "GROUP03_PROFILE_ADC_CONDITIONS_20261218_165238_090671Z_04887051_nominal.zip",
+          "path": "docs/evidence/b01-warm-pass-history-2026-12-11/originals/GROUP03_PROFILE_ADC_CONDITIONS_20261218_165238_090671Z_04887051_nominal.zip",
+          "resultSha256": "b8d84bc5bcf5c4511104d85cd50ae23c16ad01259c90c841a85c732b78cb329b",
+          "sha256": "a58360f99fbfc86e4907ff3bb3c8036ce39a961d3730cf5c12a09da2c8cc49f1",
+          "size": 77238,
+          "watchedEventsSha256": "08e8280d720a8920ce9f9192ea0056d40d9bc10439a276fc25daf88b7ce8b92a"
+        },
+        "fuelSenderCandidate": {
+          "channel": 2,
+          "consumer_reads": 2,
+          "cross_pass_reads": 2,
+          "mismatches": 0,
+          "offset": 808,
+          "phase": 32,
+          "producer_writes": 5,
+          "select": 7,
+          "sites": [
+            {
+              "cross_pass_reads": 1,
+              "first": {
+                "consumer_event": 3341,
+                "consumer_pass": 31,
+                "producer_event": 42,
+                "producer_pass": 28,
+                "stored": 128,
+                "value": 128
+              },
+              "irq_depth": 0,
+              "mismatches": 0,
+              "pc": 69632,
+              "reads": 1
+            },
+            {
+              "cross_pass_reads": 1,
+              "first": {
+                "consumer_event": 3583,
+                "consumer_pass": 31,
+                "producer_event": 42,
+                "producer_pass": 28,
+                "stored": 128,
+                "value": 128
+              },
+              "irq_depth": 0,
+              "mismatches": 0,
+              "pc": 69704,
+              "reads": 1
+            }
+          ]
+        },
+        "inputs": {
+          "MapRaw": 77
+        },
+        "muxPairsObserved": 4,
+        "muxPairsUnobserved": 6,
+        "passed": 568,
+        "rawMarkerWrites": 0,
+        "readEvents": 207,
+        "total": 568,
+        "unknownOriginReads": 136
+      },
+      "unresolved_mux_markers": {
+        "crossPassReads": 22,
+        "evidence": {
+          "crcAndManifestVerified": true,
+          "filename": "GROUP03_PROFILE_ADC_CONDITIONS_20261218_165238_090671Z_04887051_unresolved_mux_markers.zip",
+          "path": "docs/evidence/b01-warm-pass-history-2026-12-11/originals/GROUP03_PROFILE_ADC_CONDITIONS_20261218_165238_090671Z_04887051_unresolved_mux_markers.zip",
+          "resultSha256": "18715022178fea3e087bf770bbd6a5293ff32b14b4c1acc6256bd6994ff9175a",
+          "sha256": "d14e5315d7fb72f88c88fff75130a3cff348e4173f519b2ca231c855493ce316",
+          "size": 77805,
+          "watchedEventsSha256": "c7343cac3b7914c2b9ac2ad02dc4c4c07f84445d66349ca1a3be0ec3ec0bea5b"
+        },
+        "fuelSenderCandidate": {
+          "channel": 2,
+          "consumer_reads": 2,
+          "cross_pass_reads": 2,
+          "mismatches": 0,
+          "offset": 808,
+          "phase": 32,
+          "producer_writes": 5,
+          "select": 7,
+          "sites": [
+            {
+              "cross_pass_reads": 1,
+              "first": {
+                "consumer_event": 3331,
+                "consumer_pass": 31,
+                "producer_event": 42,
+                "producer_pass": 28,
+                "stored": 111,
+                "value": 111
+              },
+              "irq_depth": 0,
+              "mismatches": 0,
+              "pc": 69632,
+              "reads": 1
+            },
+            {
+              "cross_pass_reads": 1,
+              "first": {
+                "consumer_event": 3489,
+                "consumer_pass": 31,
+                "producer_event": 42,
+                "producer_pass": 28,
+                "stored": 111,
+                "value": 111
+              },
+              "irq_depth": 0,
+              "mismatches": 0,
+              "pc": 69704,
+              "reads": 1
+            }
+          ]
+        },
+        "inputs": {
+          "$0316": 97,
+          "$031E": 104,
+          "$0328": 111,
+          "$0345": 118,
+          "$0346": 125,
+          "MapRaw": 77
+        },
+        "muxPairsObserved": 4,
+        "muxPairsUnobserved": 6,
+        "passed": 569,
+        "rawMarkerWrites": 25,
+        "readEvents": 207,
+        "total": 569,
+        "unknownOriginReads": 136
+      }
+    },
+    "05269854": {
+      "cold_low_raw_battery": {
+        "crossPassReads": 22,
+        "evidence": {
+          "crcAndManifestVerified": true,
+          "filename": "GROUP03_PROFILE_ADC_CONDITIONS_20261218_165238_090671Z_05269854_cold_low_raw_battery.zip",
+          "path": "docs/evidence/b01-warm-pass-history-2026-12-11/originals/GROUP03_PROFILE_ADC_CONDITIONS_20261218_165238_090671Z_05269854_cold_low_raw_battery.zip",
+          "resultSha256": "dde4a4e98c092f3b701bf08aa7881aa5ba416a79e3a90593450f2b0abe045135",
+          "sha256": "60f486bc60fd5eabee6d2d0a813477572e00c898091fea5aa365a3ccf02e959e",
+          "size": 77395,
+          "watchedEventsSha256": "f21e618db0c0d1342b95c02773c8dd97a4ca311449951430d4886facf727089e"
+        },
+        "fuelSenderCandidate": {
+          "channel": 2,
+          "consumer_reads": 3,
+          "cross_pass_reads": 2,
+          "mismatches": 0,
+          "offset": 808,
+          "phase": 32,
+          "producer_writes": 5,
+          "select": 7,
+          "sites": [
+            {
+              "cross_pass_reads": 1,
+              "first": {
+                "consumer_event": 3335,
+                "consumer_pass": 31,
+                "producer_event": 42,
+                "producer_pass": 28,
+                "stored": 128,
+                "value": 128
+              },
+              "irq_depth": 0,
+              "mismatches": 0,
+              "pc": 69644,
+              "reads": 1
+            },
+            {
+              "cross_pass_reads": 1,
+              "first": {
+                "consumer_event": 3562,
+                "consumer_pass": 31,
+                "producer_event": 42,
+                "producer_pass": 28,
+                "stored": 128,
+                "value": 128
+              },
+              "irq_depth": 0,
+              "mismatches": 0,
+              "pc": 69716,
+              "reads": 1
+            },
+            {
+              "cross_pass_reads": 0,
+              "first": {
+                "consumer_event": 8854,
+                "consumer_pass": 28,
+                "producer_event": 42,
+                "producer_pass": 28,
+                "stored": 128,
+                "value": 128
+              },
+              "irq_depth": 1,
+              "mismatches": 0,
+              "pc": 84880,
+              "reads": 1
+            }
+          ]
+        },
+        "inputs": {
+          "AirC": -5,
+          "BatteryVolts": 168,
+          "CoolantC": -10,
+          "MapRaw": 64
+        },
+        "muxPairsObserved": 4,
+        "muxPairsUnobserved": 6,
+        "passed": 569,
+        "rawMarkerWrites": 0,
+        "readEvents": 208,
+        "total": 569,
+        "unknownOriginReads": 136
+      },
+      "nominal": {
+        "crossPassReads": 22,
+        "evidence": {
+          "crcAndManifestVerified": true,
+          "filename": "GROUP03_PROFILE_ADC_CONDITIONS_20261218_165238_090671Z_05269854_nominal.zip",
+          "path": "docs/evidence/b01-warm-pass-history-2026-12-11/originals/GROUP03_PROFILE_ADC_CONDITIONS_20261218_165238_090671Z_05269854_nominal.zip",
+          "resultSha256": "e3e3e96a6e416a12da8ffee9f2ba9aaca25471f9c7e4a290342f2779d1ea35cf",
+          "sha256": "3a21cf7223bf85435f4cb0ef39402fe00767c45df619bf0ec62d4452d56c052c",
+          "size": 78093,
+          "watchedEventsSha256": "19983fa417b0c336493e2c56c95cc7bf7e10b2960add38bc14e1aeff4e887e42"
+        },
+        "fuelSenderCandidate": {
+          "channel": 2,
+          "consumer_reads": 3,
+          "cross_pass_reads": 2,
+          "mismatches": 0,
+          "offset": 808,
+          "phase": 32,
+          "producer_writes": 5,
+          "select": 7,
+          "sites": [
+            {
+              "cross_pass_reads": 1,
+              "first": {
+                "consumer_event": 3306,
+                "consumer_pass": 31,
+                "producer_event": 42,
+                "producer_pass": 28,
+                "stored": 128,
+                "value": 128
+              },
+              "irq_depth": 0,
+              "mismatches": 0,
+              "pc": 69644,
+              "reads": 1
+            },
+            {
+              "cross_pass_reads": 1,
+              "first": {
+                "consumer_event": 3548,
+                "consumer_pass": 31,
+                "producer_event": 42,
+                "producer_pass": 28,
+                "stored": 128,
+                "value": 128
+              },
+              "irq_depth": 0,
+              "mismatches": 0,
+              "pc": 69716,
+              "reads": 1
+            },
+            {
+              "cross_pass_reads": 0,
+              "first": {
+                "consumer_event": 8850,
+                "consumer_pass": 28,
+                "producer_event": 42,
+                "producer_pass": 28,
+                "stored": 128,
+                "value": 128
+              },
+              "irq_depth": 1,
+              "mismatches": 0,
+              "pc": 84880,
+              "reads": 1
+            }
+          ]
+        },
+        "inputs": {
+          "MapRaw": 77
+        },
+        "muxPairsObserved": 4,
+        "muxPairsUnobserved": 6,
+        "passed": 568,
+        "rawMarkerWrites": 0,
+        "readEvents": 208,
+        "total": 568,
+        "unknownOriginReads": 136
+      },
+      "unresolved_mux_markers": {
+        "crossPassReads": 22,
+        "evidence": {
+          "crcAndManifestVerified": true,
+          "filename": "GROUP03_PROFILE_ADC_CONDITIONS_20261218_165238_090671Z_05269854_unresolved_mux_markers.zip",
+          "path": "docs/evidence/b01-warm-pass-history-2026-12-11/originals/GROUP03_PROFILE_ADC_CONDITIONS_20261218_165238_090671Z_05269854_unresolved_mux_markers.zip",
+          "resultSha256": "d334e608277450a7098f0932129ec342f6585f8cc5570cdb5273967d2384a3e6",
+          "sha256": "9efee5f41a4e6d0dffe6fb23211dcb5550402bfe028c01f858072762b0cfd9f8",
+          "size": 78730,
+          "watchedEventsSha256": "d92e0afa2665dfe77eecad9396a2aeaafea0ff01c1e4c58212d1bf1849b47461"
+        },
+        "fuelSenderCandidate": {
+          "channel": 2,
+          "consumer_reads": 3,
+          "cross_pass_reads": 2,
+          "mismatches": 0,
+          "offset": 808,
+          "phase": 32,
+          "producer_writes": 5,
+          "select": 7,
+          "sites": [
+            {
+              "cross_pass_reads": 1,
+              "first": {
+                "consumer_event": 3287,
+                "consumer_pass": 31,
+                "producer_event": 42,
+                "producer_pass": 28,
+                "stored": 111,
+                "value": 111
+              },
+              "irq_depth": 0,
+              "mismatches": 0,
+              "pc": 69644,
+              "reads": 1
+            },
+            {
+              "cross_pass_reads": 1,
+              "first": {
+                "consumer_event": 3445,
+                "consumer_pass": 31,
+                "producer_event": 42,
+                "producer_pass": 28,
+                "stored": 111,
+                "value": 111
+              },
+              "irq_depth": 0,
+              "mismatches": 0,
+              "pc": 69716,
+              "reads": 1
+            },
+            {
+              "cross_pass_reads": 0,
+              "first": {
+                "consumer_event": 8844,
+                "consumer_pass": 28,
+                "producer_event": 42,
+                "producer_pass": 28,
+                "stored": 111,
+                "value": 111
+              },
+              "irq_depth": 1,
+              "mismatches": 0,
+              "pc": 84880,
+              "reads": 1
+            }
+          ]
+        },
+        "inputs": {
+          "$0316": 97,
+          "$031E": 104,
+          "$0328": 111,
+          "$0345": 118,
+          "$0346": 125,
+          "$03B0": 132,
+          "$052C": 139,
+          "MapRaw": 77
+        },
+        "muxPairsObserved": 4,
+        "muxPairsUnobserved": 6,
+        "passed": 569,
+        "rawMarkerWrites": 40,
+        "readEvents": 208,
+        "total": 569,
+        "unknownOriginReads": 136
+      }
+    },
+    "05293013AC": {
+      "cold_low_raw_battery": {
+        "crossPassReads": 22,
+        "evidence": {
+          "crcAndManifestVerified": true,
+          "filename": "GROUP03_PROFILE_ADC_CONDITIONS_20261218_165238_090671Z_05293013AC_cold_low_raw_battery.zip",
+          "path": "docs/evidence/b01-warm-pass-history-2026-12-11/originals/GROUP03_PROFILE_ADC_CONDITIONS_20261218_165238_090671Z_05293013AC_cold_low_raw_battery.zip",
+          "resultSha256": "74b2b0e0d684c7b3eeb24e0055695eafd6e5ba3c71592d81b7f04a313399036c",
+          "sha256": "cda0f201ab8e8a549e3c0d2b0870ca15ab3e98e91b9b96e1bba347877060bfcc",
+          "size": 76779,
+          "watchedEventsSha256": "8361135d16399504a09e1b14d0525de62ac5ddd9a91b16efab0861a5d5caac67"
+        },
+        "fuelSenderCandidate": {
+          "channel": 2,
+          "consumer_reads": 2,
+          "cross_pass_reads": 2,
+          "mismatches": 0,
+          "offset": 831,
+          "phase": 32,
+          "producer_writes": 5,
+          "select": 7,
+          "sites": [
+            {
+              "cross_pass_reads": 1,
+              "first": {
+                "consumer_event": 3376,
+                "consumer_pass": 31,
+                "producer_event": 42,
+                "producer_pass": 28,
+                "stored": 128,
+                "value": 128
+              },
+              "irq_depth": 0,
+              "mismatches": 0,
+              "pc": 69388,
+              "reads": 1
+            },
+            {
+              "cross_pass_reads": 1,
+              "first": {
+                "consumer_event": 3618,
+                "consumer_pass": 31,
+                "producer_event": 42,
+                "producer_pass": 28,
+                "stored": 128,
+                "value": 128
+              },
+              "irq_depth": 0,
+              "mismatches": 0,
+              "pc": 69460,
+              "reads": 1
+            }
+          ]
+        },
+        "inputs": {
+          "AirC": -5,
+          "BatteryVolts": 168,
+          "CoolantC": -10,
+          "MapRaw": 64
+        },
+        "muxPairsObserved": 4,
+        "muxPairsUnobserved": 6,
+        "passed": 569,
+        "rawMarkerWrites": 0,
+        "readEvents": 207,
+        "total": 569,
+        "unknownOriginReads": 136
+      },
+      "nominal": {
+        "crossPassReads": 22,
+        "evidence": {
+          "crcAndManifestVerified": true,
+          "filename": "GROUP03_PROFILE_ADC_CONDITIONS_20261218_165238_090671Z_05293013AC_nominal.zip",
+          "path": "docs/evidence/b01-warm-pass-history-2026-12-11/originals/GROUP03_PROFILE_ADC_CONDITIONS_20261218_165238_090671Z_05293013AC_nominal.zip",
+          "resultSha256": "7023e285838bdf546dbef66bef226b3d7c27cfeb55c0bd546823ff5960c82e9c",
+          "sha256": "257fa812ba61ea973895f80a38f9f3330c4ec275240fc10f3860009942a897c7",
+          "size": 76822,
+          "watchedEventsSha256": "bba2e2a44ef006c7d826c2dfd4079d5681ae11448b29a006bb9e7620ad276fa4"
+        },
+        "fuelSenderCandidate": {
+          "channel": 2,
+          "consumer_reads": 2,
+          "cross_pass_reads": 2,
+          "mismatches": 0,
+          "offset": 831,
+          "phase": 32,
+          "producer_writes": 5,
+          "select": 7,
+          "sites": [
+            {
+              "cross_pass_reads": 1,
+              "first": {
+                "consumer_event": 3342,
+                "consumer_pass": 31,
+                "producer_event": 42,
+                "producer_pass": 28,
+                "stored": 128,
+                "value": 128
+              },
+              "irq_depth": 0,
+              "mismatches": 0,
+              "pc": 69376,
+              "reads": 1
+            },
+            {
+              "cross_pass_reads": 1,
+              "first": {
+                "consumer_event": 3500,
+                "consumer_pass": 31,
+                "producer_event": 42,
+                "producer_pass": 28,
+                "stored": 128,
+                "value": 128
+              },
+              "irq_depth": 0,
+              "mismatches": 0,
+              "pc": 69448,
+              "reads": 1
+            }
+          ]
+        },
+        "inputs": {
+          "MapRaw": 77
+        },
+        "muxPairsObserved": 4,
+        "muxPairsUnobserved": 6,
+        "passed": 568,
+        "rawMarkerWrites": 0,
+        "readEvents": 207,
+        "total": 568,
+        "unknownOriginReads": 136
+      },
+      "unresolved_mux_markers": {
+        "crossPassReads": 22,
+        "evidence": {
+          "crcAndManifestVerified": true,
+          "filename": "GROUP03_PROFILE_ADC_CONDITIONS_20261218_165238_090671Z_05293013AC_unresolved_mux_markers.zip",
+          "path": "docs/evidence/b01-warm-pass-history-2026-12-11/originals/GROUP03_PROFILE_ADC_CONDITIONS_20261218_165238_090671Z_05293013AC_unresolved_mux_markers.zip",
+          "resultSha256": "c2e4116d08417d1b8dd16da91a75ea5da733e9754197bd48b54f950bf299b91e",
+          "sha256": "151726ec3a0ae2f82c5ec86f64f6f2f1f748aefa1d282fbc38d5ab7c3225f83b",
+          "size": 77451,
+          "watchedEventsSha256": "3c66eae881c73b65bd731d0b0ec8047a0e5c4452fbb438a2132f1db6e40379ba"
+        },
+        "fuelSenderCandidate": {
+          "channel": 2,
+          "consumer_reads": 2,
+          "cross_pass_reads": 2,
+          "mismatches": 0,
+          "offset": 831,
+          "phase": 32,
+          "producer_writes": 5,
+          "select": 7,
+          "sites": [
+            {
+              "cross_pass_reads": 1,
+              "first": {
+                "consumer_event": 3342,
+                "consumer_pass": 31,
+                "producer_event": 42,
+                "producer_pass": 28,
+                "stored": 111,
+                "value": 111
+              },
+              "irq_depth": 0,
+              "mismatches": 0,
+              "pc": 69376,
+              "reads": 1
+            },
+            {
+              "cross_pass_reads": 1,
+              "first": {
+                "consumer_event": 3500,
+                "consumer_pass": 31,
+                "producer_event": 42,
+                "producer_pass": 28,
+                "stored": 111,
+                "value": 111
+              },
+              "irq_depth": 0,
+              "mismatches": 0,
+              "pc": 69448,
+              "reads": 1
+            }
+          ]
+        },
+        "inputs": {
+          "$032D": 97,
+          "$0335": 104,
+          "$033F": 111,
+          "$035F": 118,
+          "$0360": 125,
+          "MapRaw": 77
+        },
+        "muxPairsObserved": 4,
+        "muxPairsUnobserved": 6,
+        "passed": 569,
+        "rawMarkerWrites": 25,
+        "readEvents": 207,
+        "total": 569,
+        "unknownOriginReads": 136
+      }
+    },
+    "05293014AC": {
+      "cold_low_raw_battery": {
+        "crossPassReads": 22,
+        "evidence": {
+          "crcAndManifestVerified": true,
+          "filename": "GROUP03_PROFILE_ADC_CONDITIONS_20261218_165238_090671Z_05293014AC_cold_low_raw_battery.zip",
+          "path": "docs/evidence/b01-warm-pass-history-2026-12-11/originals/GROUP03_PROFILE_ADC_CONDITIONS_20261218_165238_090671Z_05293014AC_cold_low_raw_battery.zip",
+          "resultSha256": "4afc38daf0a1dbd0bdb0c223d5f2220b83da9a1169129da99c19c96e9d4484a1",
+          "sha256": "23a8b7f08c916b819e12fa7e4a674795b2336539b6d93f12e681dc39caa7b949",
+          "size": 76734,
+          "watchedEventsSha256": "91b97b34fd802348607b592e4f3901e3fe6bf4dd1a473d39391e2be52b8056a4"
+        },
+        "fuelSenderCandidate": {
+          "channel": 2,
+          "consumer_reads": 2,
+          "cross_pass_reads": 2,
+          "mismatches": 0,
+          "offset": 831,
+          "phase": 32,
+          "producer_writes": 5,
+          "select": 7,
+          "sites": [
+            {
+              "cross_pass_reads": 1,
+              "first": {
+                "consumer_event": 3221,
+                "consumer_pass": 31,
+                "producer_event": 42,
+                "producer_pass": 28,
+                "stored": 128,
+                "value": 128
+              },
+              "irq_depth": 0,
+              "mismatches": 0,
+              "pc": 69388,
+              "reads": 1
+            },
+            {
+              "cross_pass_reads": 1,
+              "first": {
+                "consumer_event": 3380,
+                "consumer_pass": 31,
+                "producer_event": 42,
+                "producer_pass": 28,
+                "stored": 128,
+                "value": 128
+              },
+              "irq_depth": 0,
+              "mismatches": 0,
+              "pc": 69460,
+              "reads": 1
+            }
+          ]
+        },
+        "inputs": {
+          "AirC": -5,
+          "BatteryVolts": 168,
+          "CoolantC": -10,
+          "MapRaw": 64
+        },
+        "muxPairsObserved": 4,
+        "muxPairsUnobserved": 6,
+        "passed": 569,
+        "rawMarkerWrites": 0,
+        "readEvents": 207,
+        "total": 569,
+        "unknownOriginReads": 136
+      },
+      "nominal": {
+        "crossPassReads": 22,
+        "evidence": {
+          "crcAndManifestVerified": true,
+          "filename": "GROUP03_PROFILE_ADC_CONDITIONS_20261218_165238_090671Z_05293014AC_nominal.zip",
+          "path": "docs/evidence/b01-warm-pass-history-2026-12-11/originals/GROUP03_PROFILE_ADC_CONDITIONS_20261218_165238_090671Z_05293014AC_nominal.zip",
+          "resultSha256": "b2d9dfbfa9ab7257b851d17e30e2b44668ab3bdc777a6c354b10f101ee3b8f6f",
+          "sha256": "5fe56ee26bb1bf8c0b8ed2ad2faf7cec9b2145de01f79fa280a4ffa2b9089ca7",
+          "size": 77048,
+          "watchedEventsSha256": "48ac88db3616d1d53a27b383fa625898b04d02ce04424547029ba5fd9b7047f3"
+        },
+        "fuelSenderCandidate": {
+          "channel": 2,
+          "consumer_reads": 2,
+          "cross_pass_reads": 2,
+          "mismatches": 0,
+          "offset": 831,
+          "phase": 32,
+          "producer_writes": 5,
+          "select": 7,
+          "sites": [
+            {
+              "cross_pass_reads": 1,
+              "first": {
+                "consumer_event": 3187,
+                "consumer_pass": 31,
+                "producer_event": 42,
+                "producer_pass": 28,
+                "stored": 128,
+                "value": 128
+              },
+              "irq_depth": 0,
+              "mismatches": 0,
+              "pc": 69376,
+              "reads": 1
+            },
+            {
+              "cross_pass_reads": 1,
+              "first": {
+                "consumer_event": 3345,
+                "consumer_pass": 31,
+                "producer_event": 42,
+                "producer_pass": 28,
+                "stored": 128,
+                "value": 128
+              },
+              "irq_depth": 0,
+              "mismatches": 0,
+              "pc": 69448,
+              "reads": 1
+            }
+          ]
+        },
+        "inputs": {
+          "MapRaw": 77
+        },
+        "muxPairsObserved": 4,
+        "muxPairsUnobserved": 6,
+        "passed": 568,
+        "rawMarkerWrites": 0,
+        "readEvents": 207,
+        "total": 568,
+        "unknownOriginReads": 136
+      },
+      "unresolved_mux_markers": {
+        "crossPassReads": 22,
+        "evidence": {
+          "crcAndManifestVerified": true,
+          "filename": "GROUP03_PROFILE_ADC_CONDITIONS_20261218_165238_090671Z_05293014AC_unresolved_mux_markers.zip",
+          "path": "docs/evidence/b01-warm-pass-history-2026-12-11/originals/GROUP03_PROFILE_ADC_CONDITIONS_20261218_165238_090671Z_05293014AC_unresolved_mux_markers.zip",
+          "resultSha256": "8203d630feb4a39cbd3c4b226940bdd4a3a98c616a2809c44efb8155f9c3a134",
+          "sha256": "2e536ee182ae7e184f91aa6ff01552d4530fe7817e2103ce37bed0ea59557933",
+          "size": 77649,
+          "watchedEventsSha256": "bc905a1dbb22d899b52ee3b728d2207e0d6d9faac8dbaf4723983e6174f19739"
+        },
+        "fuelSenderCandidate": {
+          "channel": 2,
+          "consumer_reads": 2,
+          "cross_pass_reads": 2,
+          "mismatches": 0,
+          "offset": 831,
+          "phase": 32,
+          "producer_writes": 5,
+          "select": 7,
+          "sites": [
+            {
+              "cross_pass_reads": 1,
+              "first": {
+                "consumer_event": 3187,
+                "consumer_pass": 31,
+                "producer_event": 42,
+                "producer_pass": 28,
+                "stored": 111,
+                "value": 111
+              },
+              "irq_depth": 0,
+              "mismatches": 0,
+              "pc": 69376,
+              "reads": 1
+            },
+            {
+              "cross_pass_reads": 1,
+              "first": {
+                "consumer_event": 3345,
+                "consumer_pass": 31,
+                "producer_event": 42,
+                "producer_pass": 28,
+                "stored": 111,
+                "value": 111
+              },
+              "irq_depth": 0,
+              "mismatches": 0,
+              "pc": 69448,
+              "reads": 1
+            }
+          ]
+        },
+        "inputs": {
+          "$032D": 97,
+          "$0335": 104,
+          "$033F": 111,
+          "$035F": 118,
+          "$0360": 125,
+          "MapRaw": 77
+        },
+        "muxPairsObserved": 4,
+        "muxPairsUnobserved": 6,
+        "passed": 569,
+        "rawMarkerWrites": 25,
+        "readEvents": 207,
+        "total": 569,
+        "unknownOriginReads": 136
+      }
+    }
+  },
+  "runnerSha256": "d564c02b5dbc0cf9ae11cedb7e3e276d18431adb14fc65aac5c67f579ce31628",
+  "summary": {
+    "path": "docs/evidence/b01-warm-pass-history-2026-12-11/originals/GROUP03_PROFILE_ADC_CONDITIONS_20261218_165238_090671Z_SUMMARY.zip",
+    "rawName": "GROUP03_PROFILE_ADC_CONDITIONS_20261218_165238_090671Z_SUMMARY.json",
+    "rawSha256": "fa71f939f26bdbc99522a439976df18d422ef4b5ce9151148daf75aab3127ab1",
+    "sha256": "51e1edc95fbac8a2ce58ff467b22c7cab0e52a8146586047584a5abfd9f0a393"
+  }
+}

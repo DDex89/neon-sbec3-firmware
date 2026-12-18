@@ -1,0 +1,2091 @@
+{
+  "archive": {
+    "bytes": 24093,
+    "crcAndManifestVerified": true,
+    "memberManifest": [
+      "670329fe6724a4080cf01f152bf5ca927b7506c384d456cc688e07ead7ffc5ed  result.json"
+    ],
+    "path": "docs/evidence/b01-warm-pass-history-2026-12-11/originals/GROUP03_PROFILE_FAULT_CONSUMER_20261218_165003_002747Z.zip",
+    "sha256": "633d58c3166abfe688908324f76ad8cbb558f3fdc4fd7e7259b3056484884b58"
+  },
+  "coreBlobs": {
+    "tools/cpu16.py": "9da4a5068bda97cd35f7b0f7556c166edeee2085",
+    "tools/cpu16_isa.json": "7cc7427ae08bd042e4ec007aab8f3458257d5742",
+    "tools/cpu16frames.py": "2fb85ac8b83fe8a4d273b88a4c53fc2bfc3c8ae7",
+    "tools/cpu16sim.py": "6d3b53e241085d4f686af59a06cb5a3c05315d37",
+    "tools/crank_cam_fixture.py": "e116d33500ac4a1e0f95b43d99cc029bea532bcf",
+    "tools/qualification/group03_input_ownership.py": "d641f967cddb26d912c28b6d04240a31994b241a",
+    "tools/qualification/group03_session_factory_current.py": "40fe6d2ee4a6b7051734a3dd6c77e3265d7897f5"
+  },
+  "counts": {
+    "additiveCoverage": 0,
+    "historicalNativeCoverage": 417,
+    "runtimeProfilesQualified": 0
+  },
+  "date": "2026-12-18",
+  "decision": "PASS: controlled post-reset native instruction execution of own exact ReportFault rows; five sibling attribute differences cause real gate, threshold, MIL counter and freeze-frame-path changes; no natural monitor or hardware qualification.",
+  "exploratoryRepeat": {
+    "excluded": true,
+    "identicalRawCallObservations": true,
+    "passed": 495,
+    "total": 495
+  },
+  "formal": {
+    "distinctRowsPerRom": 8,
+    "exactRomCount": 5,
+    "passed": 615,
+    "routineCalls": 275,
+    "sessionInstances": 40,
+    "total": 615
+  },
+  "id": "GROUP03-ROM-PROFILE-12-FAULT-TABLE-CONSUMER",
+  "inspectionHead": "4e08e732ffba2df8aac7c166a94ad2f4d698278d",
+  "profiles": {
+    "04887050": {
+      "calls": 55,
+      "passed": 126,
+      "rows": [
+        {
+          "attribute": 195,
+          "before": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicateSteps": 21,
+          "enabled": true,
+          "freezeCalls": 1,
+          "gate": {
+            "operand": {
+              "gggg": 3,
+              "mm": 128,
+              "rrrr": 200
+            },
+            "pc": 113998,
+            "raw": "1a80000300c8"
+          },
+          "index": 96,
+          "mil_requested": true,
+          "pcode": "P1698",
+          "row_hex": "600166c3010d16980000",
+          "threshold": 1,
+          "thresholdAfter": {
+            "active": 1,
+            "diag": 132,
+            "ff": 96,
+            "last": 96,
+            "latched": 1,
+            "mil": 1,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "thresholdCarry": 1,
+          "thresholdSteps": 177
+        },
+        {
+          "attribute": 195,
+          "before": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicateSteps": 21,
+          "enabled": true,
+          "freezeCalls": 1,
+          "gate": {
+            "operand": {
+              "gggg": 3,
+              "mm": 128,
+              "rrrr": 200
+            },
+            "pc": 113998,
+            "raw": "1a80000300c8"
+          },
+          "index": 114,
+          "mil_requested": true,
+          "pcode": "P1899",
+          "row_hex": "720145c3040f18990000",
+          "threshold": 1,
+          "thresholdAfter": {
+            "active": 4,
+            "diag": 132,
+            "ff": 114,
+            "last": 114,
+            "latched": 4,
+            "mil": 1,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "thresholdCarry": 1,
+          "thresholdSteps": 177
+        },
+        {
+          "attribute": 195,
+          "before": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicateSteps": 21,
+          "enabled": true,
+          "freezeCalls": 1,
+          "gate": {
+            "operand": {
+              "gggg": 3,
+              "mm": 128,
+              "rrrr": 200
+            },
+            "pc": 113998,
+            "raw": "1a80000300c8"
+          },
+          "index": 137,
+          "mil_requested": true,
+          "pcode": "P0700",
+          "row_hex": "890145c3021007000000",
+          "threshold": 1,
+          "thresholdAfter": {
+            "active": 2,
+            "diag": 4,
+            "ff": 137,
+            "last": 137,
+            "latched": 2,
+            "mil": 1,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "thresholdCarry": 1,
+          "thresholdSteps": 175
+        },
+        {
+          "attribute": 195,
+          "before": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicateSteps": 21,
+          "enabled": true,
+          "freezeCalls": 1,
+          "gate": {
+            "operand": {
+              "gggg": 3,
+              "mm": 128,
+              "rrrr": 200
+            },
+            "pc": 113998,
+            "raw": "1a80000300c8"
+          },
+          "index": 139,
+          "mil_requested": true,
+          "pcode": "P1487",
+          "row_hex": "8b1b35c3081014870000",
+          "threshold": 27,
+          "thresholdAfter": {
+            "active": 8,
+            "diag": 132,
+            "ff": 139,
+            "last": 139,
+            "latched": 8,
+            "mil": 1,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "thresholdCarry": 1,
+          "thresholdSteps": 186
+        },
+        {
+          "attribute": 195,
+          "before": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicateSteps": 21,
+          "enabled": true,
+          "freezeCalls": 1,
+          "gate": {
+            "operand": {
+              "gggg": 3,
+              "mm": 128,
+              "rrrr": 200
+            },
+            "pc": 113998,
+            "raw": "1a80000300c8"
+          },
+          "index": 152,
+          "mil_requested": true,
+          "pcode": "P0703",
+          "row_hex": "980165c3011207030000",
+          "threshold": 1,
+          "thresholdAfter": {
+            "active": 1,
+            "diag": 132,
+            "ff": 152,
+            "last": 152,
+            "latched": 1,
+            "mil": 1,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "thresholdCarry": 1,
+          "thresholdSteps": 177
+        },
+        {
+          "attribute": 131,
+          "before": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicateSteps": 21,
+          "enabled": true,
+          "freezeCalls": 0,
+          "gate": {
+            "operand": {
+              "gggg": 3,
+              "mm": 128,
+              "rrrr": 200
+            },
+            "pc": 113998,
+            "raw": "1a80000300c8"
+          },
+          "index": 33,
+          "mil_requested": false,
+          "pcode": null,
+          "row_hex": "21011783020500000000",
+          "threshold": 1,
+          "thresholdAfter": {
+            "active": 2,
+            "diag": 0,
+            "ff": 0,
+            "last": 33,
+            "latched": 2,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "thresholdCarry": 1,
+          "thresholdSteps": 52
+        },
+        {
+          "attribute": 195,
+          "before": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicateSteps": 21,
+          "enabled": true,
+          "freezeCalls": 1,
+          "gate": {
+            "operand": {
+              "gggg": 3,
+              "mm": 128,
+              "rrrr": 200
+            },
+            "pc": 113998,
+            "raw": "1a80000300c8"
+          },
+          "index": 19,
+          "mil_requested": true,
+          "pcode": "P0203",
+          "row_hex": "130e27c3080302030000",
+          "threshold": 14,
+          "thresholdAfter": {
+            "active": 8,
+            "diag": 132,
+            "ff": 19,
+            "last": 19,
+            "latched": 8,
+            "mil": 1,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "thresholdCarry": 1,
+          "thresholdSteps": 186
+        },
+        {
+          "attribute": 3,
+          "before": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicateSteps": 7,
+          "enabled": false,
+          "freezeCalls": 0,
+          "gate": {
+            "operand": {
+              "gggg": 3,
+              "mm": 128,
+              "rrrr": 200
+            },
+            "pc": 113998,
+            "raw": "1a80000300c8"
+          },
+          "index": 65,
+          "mil_requested": false,
+          "pcode": "P0154",
+          "row_hex": "41012103020901540000",
+          "threshold": 1,
+          "thresholdAfter": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "thresholdCarry": 0,
+          "thresholdSteps": 7
+        }
+      ],
+      "sessions": 8,
+      "sha256": "4d564f3b3a49b4e3eba838562c7001fe5fa10b82756cf4e57aae0019ed3138ef",
+      "total": 126
+    },
+    "04887051": {
+      "calls": 55,
+      "passed": 121,
+      "rows": [
+        {
+          "attribute": 3,
+          "before": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicateSteps": 7,
+          "enabled": false,
+          "freezeCalls": 0,
+          "gate": {
+            "operand": {
+              "gggg": 3,
+              "mm": 128,
+              "rrrr": 200
+            },
+            "pc": 113998,
+            "raw": "1a80000300c8"
+          },
+          "index": 96,
+          "mil_requested": false,
+          "pcode": "P1698",
+          "row_hex": "60016603010d16980000",
+          "threshold": 1,
+          "thresholdAfter": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "thresholdCarry": 0,
+          "thresholdSteps": 7
+        },
+        {
+          "attribute": 3,
+          "before": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicateSteps": 7,
+          "enabled": false,
+          "freezeCalls": 0,
+          "gate": {
+            "operand": {
+              "gggg": 3,
+              "mm": 128,
+              "rrrr": 200
+            },
+            "pc": 113998,
+            "raw": "1a80000300c8"
+          },
+          "index": 114,
+          "mil_requested": false,
+          "pcode": "P1899",
+          "row_hex": "72014503040f18990000",
+          "threshold": 1,
+          "thresholdAfter": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "thresholdCarry": 0,
+          "thresholdSteps": 7
+        },
+        {
+          "attribute": 3,
+          "before": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicateSteps": 7,
+          "enabled": false,
+          "freezeCalls": 0,
+          "gate": {
+            "operand": {
+              "gggg": 3,
+              "mm": 128,
+              "rrrr": 200
+            },
+            "pc": 113998,
+            "raw": "1a80000300c8"
+          },
+          "index": 137,
+          "mil_requested": false,
+          "pcode": "P0700",
+          "row_hex": "89014503021007000000",
+          "threshold": 1,
+          "thresholdAfter": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "thresholdCarry": 0,
+          "thresholdSteps": 7
+        },
+        {
+          "attribute": 3,
+          "before": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicateSteps": 7,
+          "enabled": false,
+          "freezeCalls": 0,
+          "gate": {
+            "operand": {
+              "gggg": 3,
+              "mm": 128,
+              "rrrr": 200
+            },
+            "pc": 113998,
+            "raw": "1a80000300c8"
+          },
+          "index": 139,
+          "mil_requested": false,
+          "pcode": "P1487",
+          "row_hex": "8b1b3503081014870000",
+          "threshold": 27,
+          "thresholdAfter": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "thresholdCarry": 0,
+          "thresholdSteps": 7
+        },
+        {
+          "attribute": 3,
+          "before": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicateSteps": 7,
+          "enabled": false,
+          "freezeCalls": 0,
+          "gate": {
+            "operand": {
+              "gggg": 3,
+              "mm": 128,
+              "rrrr": 200
+            },
+            "pc": 113998,
+            "raw": "1a80000300c8"
+          },
+          "index": 152,
+          "mil_requested": false,
+          "pcode": "P0703",
+          "row_hex": "98016503011207030000",
+          "threshold": 1,
+          "thresholdAfter": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "thresholdCarry": 0,
+          "thresholdSteps": 7
+        },
+        {
+          "attribute": 131,
+          "before": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicateSteps": 21,
+          "enabled": true,
+          "freezeCalls": 0,
+          "gate": {
+            "operand": {
+              "gggg": 3,
+              "mm": 128,
+              "rrrr": 200
+            },
+            "pc": 113998,
+            "raw": "1a80000300c8"
+          },
+          "index": 33,
+          "mil_requested": false,
+          "pcode": null,
+          "row_hex": "21011783020500000000",
+          "threshold": 1,
+          "thresholdAfter": {
+            "active": 2,
+            "diag": 0,
+            "ff": 0,
+            "last": 33,
+            "latched": 2,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "thresholdCarry": 1,
+          "thresholdSteps": 52
+        },
+        {
+          "attribute": 195,
+          "before": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicateSteps": 21,
+          "enabled": true,
+          "freezeCalls": 1,
+          "gate": {
+            "operand": {
+              "gggg": 3,
+              "mm": 128,
+              "rrrr": 200
+            },
+            "pc": 113998,
+            "raw": "1a80000300c8"
+          },
+          "index": 19,
+          "mil_requested": true,
+          "pcode": "P0203",
+          "row_hex": "130e27c3080302030000",
+          "threshold": 14,
+          "thresholdAfter": {
+            "active": 8,
+            "diag": 132,
+            "ff": 19,
+            "last": 19,
+            "latched": 8,
+            "mil": 1,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "thresholdCarry": 1,
+          "thresholdSteps": 186
+        },
+        {
+          "attribute": 3,
+          "before": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicateSteps": 7,
+          "enabled": false,
+          "freezeCalls": 0,
+          "gate": {
+            "operand": {
+              "gggg": 3,
+              "mm": 128,
+              "rrrr": 200
+            },
+            "pc": 113998,
+            "raw": "1a80000300c8"
+          },
+          "index": 65,
+          "mil_requested": false,
+          "pcode": "P0154",
+          "row_hex": "41012103020901540000",
+          "threshold": 1,
+          "thresholdAfter": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "thresholdCarry": 0,
+          "thresholdSteps": 7
+        }
+      ],
+      "sessions": 8,
+      "sha256": "5bcb410b08030ba24973e72e352bfb7e1b456b28546cecba8d1de40c32aba8ec",
+      "total": 121
+    },
+    "05269854": {
+      "calls": 55,
+      "passed": 121,
+      "rows": [
+        {
+          "attribute": 3,
+          "before": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicateSteps": 7,
+          "enabled": false,
+          "freezeCalls": 0,
+          "gate": {
+            "operand": {
+              "gggg": 3,
+              "mm": 128,
+              "rrrr": 200
+            },
+            "pc": 113998,
+            "raw": "1a80000300c8"
+          },
+          "index": 96,
+          "mil_requested": false,
+          "pcode": "P1698",
+          "row_hex": "60016603010d16980000",
+          "threshold": 1,
+          "thresholdAfter": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "thresholdCarry": 0,
+          "thresholdSteps": 7
+        },
+        {
+          "attribute": 3,
+          "before": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicateSteps": 7,
+          "enabled": false,
+          "freezeCalls": 0,
+          "gate": {
+            "operand": {
+              "gggg": 3,
+              "mm": 128,
+              "rrrr": 200
+            },
+            "pc": 113998,
+            "raw": "1a80000300c8"
+          },
+          "index": 114,
+          "mil_requested": false,
+          "pcode": "P1899",
+          "row_hex": "72014503040f18990000",
+          "threshold": 1,
+          "thresholdAfter": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "thresholdCarry": 0,
+          "thresholdSteps": 7
+        },
+        {
+          "attribute": 3,
+          "before": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicateSteps": 7,
+          "enabled": false,
+          "freezeCalls": 0,
+          "gate": {
+            "operand": {
+              "gggg": 3,
+              "mm": 128,
+              "rrrr": 200
+            },
+            "pc": 113998,
+            "raw": "1a80000300c8"
+          },
+          "index": 137,
+          "mil_requested": false,
+          "pcode": "P0700",
+          "row_hex": "89014503021007000000",
+          "threshold": 1,
+          "thresholdAfter": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "thresholdCarry": 0,
+          "thresholdSteps": 7
+        },
+        {
+          "attribute": 3,
+          "before": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicateSteps": 7,
+          "enabled": false,
+          "freezeCalls": 0,
+          "gate": {
+            "operand": {
+              "gggg": 3,
+              "mm": 128,
+              "rrrr": 200
+            },
+            "pc": 113998,
+            "raw": "1a80000300c8"
+          },
+          "index": 139,
+          "mil_requested": false,
+          "pcode": "P1487",
+          "row_hex": "8b1b3503081014870000",
+          "threshold": 27,
+          "thresholdAfter": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "thresholdCarry": 0,
+          "thresholdSteps": 7
+        },
+        {
+          "attribute": 3,
+          "before": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicateSteps": 7,
+          "enabled": false,
+          "freezeCalls": 0,
+          "gate": {
+            "operand": {
+              "gggg": 3,
+              "mm": 128,
+              "rrrr": 200
+            },
+            "pc": 113998,
+            "raw": "1a80000300c8"
+          },
+          "index": 152,
+          "mil_requested": false,
+          "pcode": "P0703",
+          "row_hex": "98016503011207030000",
+          "threshold": 1,
+          "thresholdAfter": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "thresholdCarry": 0,
+          "thresholdSteps": 7
+        },
+        {
+          "attribute": 131,
+          "before": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicateSteps": 21,
+          "enabled": true,
+          "freezeCalls": 0,
+          "gate": {
+            "operand": {
+              "gggg": 3,
+              "mm": 128,
+              "rrrr": 200
+            },
+            "pc": 113998,
+            "raw": "1a80000300c8"
+          },
+          "index": 33,
+          "mil_requested": false,
+          "pcode": null,
+          "row_hex": "21011783020500000000",
+          "threshold": 1,
+          "thresholdAfter": {
+            "active": 2,
+            "diag": 0,
+            "ff": 0,
+            "last": 33,
+            "latched": 2,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "thresholdCarry": 1,
+          "thresholdSteps": 52
+        },
+        {
+          "attribute": 195,
+          "before": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicateSteps": 21,
+          "enabled": true,
+          "freezeCalls": 1,
+          "gate": {
+            "operand": {
+              "gggg": 3,
+              "mm": 128,
+              "rrrr": 200
+            },
+            "pc": 113998,
+            "raw": "1a80000300c8"
+          },
+          "index": 19,
+          "mil_requested": true,
+          "pcode": "P0203",
+          "row_hex": "130e27c3080302030000",
+          "threshold": 14,
+          "thresholdAfter": {
+            "active": 8,
+            "diag": 132,
+            "ff": 19,
+            "last": 19,
+            "latched": 8,
+            "mil": 1,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "thresholdCarry": 1,
+          "thresholdSteps": 186
+        },
+        {
+          "attribute": 3,
+          "before": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicateSteps": 7,
+          "enabled": false,
+          "freezeCalls": 0,
+          "gate": {
+            "operand": {
+              "gggg": 3,
+              "mm": 128,
+              "rrrr": 200
+            },
+            "pc": 113998,
+            "raw": "1a80000300c8"
+          },
+          "index": 65,
+          "mil_requested": false,
+          "pcode": "P0154",
+          "row_hex": "41012103020901540000",
+          "threshold": 1,
+          "thresholdAfter": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "thresholdCarry": 0,
+          "thresholdSteps": 7
+        }
+      ],
+      "sessions": 8,
+      "sha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38",
+      "total": 121
+    },
+    "05293013AC": {
+      "calls": 55,
+      "passed": 121,
+      "rows": [
+        {
+          "attribute": 3,
+          "before": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicateSteps": 7,
+          "enabled": false,
+          "freezeCalls": 0,
+          "gate": {
+            "operand": {
+              "gggg": 3,
+              "mm": 128,
+              "rrrr": 202
+            },
+            "pc": 124562,
+            "raw": "1a80000300ca"
+          },
+          "index": 96,
+          "mil_requested": false,
+          "pcode": "P1698",
+          "row_hex": "60016603010d16980000",
+          "threshold": 1,
+          "thresholdAfter": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "thresholdCarry": 0,
+          "thresholdSteps": 7
+        },
+        {
+          "attribute": 3,
+          "before": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicateSteps": 7,
+          "enabled": false,
+          "freezeCalls": 0,
+          "gate": {
+            "operand": {
+              "gggg": 3,
+              "mm": 128,
+              "rrrr": 202
+            },
+            "pc": 124562,
+            "raw": "1a80000300ca"
+          },
+          "index": 114,
+          "mil_requested": false,
+          "pcode": "P1899",
+          "row_hex": "72014503040f18990000",
+          "threshold": 1,
+          "thresholdAfter": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "thresholdCarry": 0,
+          "thresholdSteps": 7
+        },
+        {
+          "attribute": 3,
+          "before": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicateSteps": 7,
+          "enabled": false,
+          "freezeCalls": 0,
+          "gate": {
+            "operand": {
+              "gggg": 3,
+              "mm": 128,
+              "rrrr": 202
+            },
+            "pc": 124562,
+            "raw": "1a80000300ca"
+          },
+          "index": 137,
+          "mil_requested": false,
+          "pcode": "P0700",
+          "row_hex": "89014503021007000000",
+          "threshold": 1,
+          "thresholdAfter": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "thresholdCarry": 0,
+          "thresholdSteps": 7
+        },
+        {
+          "attribute": 3,
+          "before": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicateSteps": 7,
+          "enabled": false,
+          "freezeCalls": 0,
+          "gate": {
+            "operand": {
+              "gggg": 3,
+              "mm": 128,
+              "rrrr": 202
+            },
+            "pc": 124562,
+            "raw": "1a80000300ca"
+          },
+          "index": 139,
+          "mil_requested": false,
+          "pcode": "P1487",
+          "row_hex": "8b1b3503081014870000",
+          "threshold": 27,
+          "thresholdAfter": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "thresholdCarry": 0,
+          "thresholdSteps": 7
+        },
+        {
+          "attribute": 3,
+          "before": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicateSteps": 7,
+          "enabled": false,
+          "freezeCalls": 0,
+          "gate": {
+            "operand": {
+              "gggg": 3,
+              "mm": 128,
+              "rrrr": 202
+            },
+            "pc": 124562,
+            "raw": "1a80000300ca"
+          },
+          "index": 152,
+          "mil_requested": false,
+          "pcode": "P0703",
+          "row_hex": "98016503011207030000",
+          "threshold": 1,
+          "thresholdAfter": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "thresholdCarry": 0,
+          "thresholdSteps": 7
+        },
+        {
+          "attribute": 131,
+          "before": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicateSteps": 21,
+          "enabled": true,
+          "freezeCalls": 0,
+          "gate": {
+            "operand": {
+              "gggg": 3,
+              "mm": 128,
+              "rrrr": 202
+            },
+            "pc": 124562,
+            "raw": "1a80000300ca"
+          },
+          "index": 33,
+          "mil_requested": false,
+          "pcode": null,
+          "row_hex": "21011783020500000000",
+          "threshold": 1,
+          "thresholdAfter": {
+            "active": 2,
+            "diag": 0,
+            "ff": 0,
+            "last": 33,
+            "latched": 2,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "thresholdCarry": 1,
+          "thresholdSteps": 52
+        },
+        {
+          "attribute": 195,
+          "before": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicateSteps": 21,
+          "enabled": true,
+          "freezeCalls": 1,
+          "gate": {
+            "operand": {
+              "gggg": 3,
+              "mm": 128,
+              "rrrr": 202
+            },
+            "pc": 124562,
+            "raw": "1a80000300ca"
+          },
+          "index": 19,
+          "mil_requested": true,
+          "pcode": "P0203",
+          "row_hex": "130e27c3080302030000",
+          "threshold": 14,
+          "thresholdAfter": {
+            "active": 8,
+            "diag": 132,
+            "ff": 19,
+            "last": 19,
+            "latched": 8,
+            "mil": 1,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "thresholdCarry": 1,
+          "thresholdSteps": 192
+        },
+        {
+          "attribute": 3,
+          "before": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicateSteps": 7,
+          "enabled": false,
+          "freezeCalls": 0,
+          "gate": {
+            "operand": {
+              "gggg": 3,
+              "mm": 128,
+              "rrrr": 202
+            },
+            "pc": 124562,
+            "raw": "1a80000300ca"
+          },
+          "index": 65,
+          "mil_requested": false,
+          "pcode": "P0154",
+          "row_hex": "41012103020901540000",
+          "threshold": 1,
+          "thresholdAfter": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "thresholdCarry": 0,
+          "thresholdSteps": 7
+        }
+      ],
+      "sessions": 8,
+      "sha256": "e2cd98527a32d0618d0c3f0bc0b637440d3a10e3447f93a51ae2fff49e539f23",
+      "total": 121
+    },
+    "05293014AC": {
+      "calls": 55,
+      "passed": 126,
+      "rows": [
+        {
+          "attribute": 195,
+          "before": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicateSteps": 21,
+          "enabled": true,
+          "freezeCalls": 1,
+          "gate": {
+            "operand": {
+              "gggg": 3,
+              "mm": 128,
+              "rrrr": 202
+            },
+            "pc": 124562,
+            "raw": "1a80000300ca"
+          },
+          "index": 96,
+          "mil_requested": true,
+          "pcode": "P1698",
+          "row_hex": "600166c3010d16980000",
+          "threshold": 1,
+          "thresholdAfter": {
+            "active": 1,
+            "diag": 132,
+            "ff": 96,
+            "last": 96,
+            "latched": 1,
+            "mil": 1,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "thresholdCarry": 1,
+          "thresholdSteps": 183
+        },
+        {
+          "attribute": 195,
+          "before": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicateSteps": 21,
+          "enabled": true,
+          "freezeCalls": 1,
+          "gate": {
+            "operand": {
+              "gggg": 3,
+              "mm": 128,
+              "rrrr": 202
+            },
+            "pc": 124562,
+            "raw": "1a80000300ca"
+          },
+          "index": 114,
+          "mil_requested": true,
+          "pcode": "P1899",
+          "row_hex": "720145c3040f18990000",
+          "threshold": 1,
+          "thresholdAfter": {
+            "active": 4,
+            "diag": 132,
+            "ff": 114,
+            "last": 114,
+            "latched": 4,
+            "mil": 1,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "thresholdCarry": 1,
+          "thresholdSteps": 183
+        },
+        {
+          "attribute": 195,
+          "before": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicateSteps": 21,
+          "enabled": true,
+          "freezeCalls": 1,
+          "gate": {
+            "operand": {
+              "gggg": 3,
+              "mm": 128,
+              "rrrr": 202
+            },
+            "pc": 124562,
+            "raw": "1a80000300ca"
+          },
+          "index": 137,
+          "mil_requested": true,
+          "pcode": "P0700",
+          "row_hex": "890145c3021007000000",
+          "threshold": 1,
+          "thresholdAfter": {
+            "active": 2,
+            "diag": 4,
+            "ff": 137,
+            "last": 137,
+            "latched": 2,
+            "mil": 1,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "thresholdCarry": 1,
+          "thresholdSteps": 181
+        },
+        {
+          "attribute": 195,
+          "before": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicateSteps": 21,
+          "enabled": true,
+          "freezeCalls": 1,
+          "gate": {
+            "operand": {
+              "gggg": 3,
+              "mm": 128,
+              "rrrr": 202
+            },
+            "pc": 124562,
+            "raw": "1a80000300ca"
+          },
+          "index": 139,
+          "mil_requested": true,
+          "pcode": "P1487",
+          "row_hex": "8b1b35c3081014870000",
+          "threshold": 27,
+          "thresholdAfter": {
+            "active": 8,
+            "diag": 132,
+            "ff": 139,
+            "last": 139,
+            "latched": 8,
+            "mil": 1,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "thresholdCarry": 1,
+          "thresholdSteps": 192
+        },
+        {
+          "attribute": 195,
+          "before": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicateSteps": 21,
+          "enabled": true,
+          "freezeCalls": 1,
+          "gate": {
+            "operand": {
+              "gggg": 3,
+              "mm": 128,
+              "rrrr": 202
+            },
+            "pc": 124562,
+            "raw": "1a80000300ca"
+          },
+          "index": 152,
+          "mil_requested": true,
+          "pcode": "P0703",
+          "row_hex": "980165c3011207030000",
+          "threshold": 1,
+          "thresholdAfter": {
+            "active": 1,
+            "diag": 132,
+            "ff": 152,
+            "last": 152,
+            "latched": 1,
+            "mil": 1,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "thresholdCarry": 1,
+          "thresholdSteps": 183
+        },
+        {
+          "attribute": 131,
+          "before": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicateSteps": 21,
+          "enabled": true,
+          "freezeCalls": 0,
+          "gate": {
+            "operand": {
+              "gggg": 3,
+              "mm": 128,
+              "rrrr": 202
+            },
+            "pc": 124562,
+            "raw": "1a80000300ca"
+          },
+          "index": 33,
+          "mil_requested": false,
+          "pcode": null,
+          "row_hex": "21011783020500000000",
+          "threshold": 1,
+          "thresholdAfter": {
+            "active": 2,
+            "diag": 0,
+            "ff": 0,
+            "last": 33,
+            "latched": 2,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "thresholdCarry": 1,
+          "thresholdSteps": 52
+        },
+        {
+          "attribute": 195,
+          "before": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicateSteps": 21,
+          "enabled": true,
+          "freezeCalls": 1,
+          "gate": {
+            "operand": {
+              "gggg": 3,
+              "mm": 128,
+              "rrrr": 202
+            },
+            "pc": 124562,
+            "raw": "1a80000300ca"
+          },
+          "index": 19,
+          "mil_requested": true,
+          "pcode": "P0203",
+          "row_hex": "130e27c3080302030000",
+          "threshold": 14,
+          "thresholdAfter": {
+            "active": 8,
+            "diag": 132,
+            "ff": 19,
+            "last": 19,
+            "latched": 8,
+            "mil": 1,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "thresholdCarry": 1,
+          "thresholdSteps": 192
+        },
+        {
+          "attribute": 3,
+          "before": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "duplicateSteps": 7,
+          "enabled": false,
+          "freezeCalls": 0,
+          "gate": {
+            "operand": {
+              "gggg": 3,
+              "mm": 128,
+              "rrrr": 202
+            },
+            "pc": 124562,
+            "raw": "1a80000300ca"
+          },
+          "index": 65,
+          "mil_requested": false,
+          "pcode": "P0154",
+          "row_hex": "41012103020901540000",
+          "threshold": 1,
+          "thresholdAfter": {
+            "active": 0,
+            "diag": 0,
+            "ff": 0,
+            "last": 0,
+            "latched": 0,
+            "mil": 0,
+            "pending": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "thresholdCarry": 0,
+          "thresholdSteps": 7
+        }
+      ],
+      "sessions": 8,
+      "sha256": "504d2b0cd16be82dc8590188b55885e74e5107e45736d8d2d40fead4c373b487",
+      "total": 126
+    }
+  },
+  "runnerSha256": "a9dff3434b0bc303e04a15594a7cbe28727045cd4148c551758003c8c1c5e1ed"
+}
