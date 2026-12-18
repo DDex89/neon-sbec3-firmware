@@ -1,0 +1,496 @@
+{
+  "roms": {
+    "05032017AA": {
+      "ccf": [
+        {
+          "irq_returns": 0,
+          "main_steps": 18000,
+          "mode": "warm",
+          "period": null,
+          "status": "BOUND_WAIT"
+        },
+        {
+          "irq_returns": 51,
+          "main_steps": 13236,
+          "mode": "warm",
+          "period": 256,
+          "status": "MAIN_RETURN"
+        },
+        {
+          "irq_returns": 14,
+          "main_steps": 14402,
+          "mode": "warm",
+          "period": 1024,
+          "status": "MAIN_RETURN"
+        },
+        {
+          "irq_returns": 14,
+          "main_steps": 57412,
+          "mode": "warm",
+          "period": 4096,
+          "status": "MAIN_RETURN"
+        },
+        {
+          "irq_returns": 0,
+          "main_steps": 18000,
+          "mode": "cold",
+          "period": null,
+          "status": "BOUND_WAIT"
+        },
+        {
+          "irq_returns": 54,
+          "main_steps": 14039,
+          "mode": "cold",
+          "period": 256,
+          "status": "MAIN_RETURN"
+        },
+        {
+          "irq_returns": 14,
+          "main_steps": 14401,
+          "mode": "cold",
+          "period": 1024,
+          "status": "MAIN_RETURN"
+        },
+        {
+          "irq_returns": 14,
+          "main_steps": 57411,
+          "mode": "cold",
+          "period": 4096,
+          "status": "MAIN_RETURN"
+        }
+      ],
+      "main": [
+        {
+          "irq_returns": 0,
+          "main_steps": 18000,
+          "mode": "warm",
+          "period": null,
+          "status": "BOUND_OTHER"
+        },
+        {
+          "irq_returns": 46,
+          "main_steps": 149954,
+          "mode": "warm",
+          "period": 256,
+          "status": "BOUND_OTHER"
+        },
+        {
+          "irq_returns": 8,
+          "main_steps": 149992,
+          "mode": "warm",
+          "period": 1024,
+          "status": "BOUND_OTHER"
+        },
+        {
+          "irq_returns": 2,
+          "main_steps": 149998,
+          "mode": "warm",
+          "period": 4096,
+          "status": "BOUND_OTHER"
+        },
+        {
+          "irq_returns": 0,
+          "main_steps": 18000,
+          "mode": "cold",
+          "period": null,
+          "status": "BOUND_OTHER"
+        },
+        {
+          "irq_returns": 48,
+          "main_steps": 149952,
+          "mode": "cold",
+          "period": 256,
+          "status": "BOUND_OTHER"
+        },
+        {
+          "irq_returns": 9,
+          "main_steps": 149991,
+          "mode": "cold",
+          "period": 1024,
+          "status": "BOUND_OTHER"
+        },
+        {
+          "irq_returns": 2,
+          "main_steps": 149998,
+          "mode": "cold",
+          "period": 4096,
+          "status": "BOUND_OTHER"
+        }
+      ]
+    },
+    "05269833AH": {
+      "ccf": [
+        {
+          "irq_returns": 0,
+          "main_steps": 18000,
+          "mode": "warm",
+          "period": null,
+          "status": "BOUND_WAIT"
+        },
+        {
+          "irq_returns": 55,
+          "main_steps": 14297,
+          "mode": "warm",
+          "period": 256,
+          "status": "MAIN_RETURN"
+        },
+        {
+          "irq_returns": 14,
+          "main_steps": 14416,
+          "mode": "warm",
+          "period": 1024,
+          "status": "MAIN_RETURN"
+        },
+        {
+          "irq_returns": 14,
+          "main_steps": 57425,
+          "mode": "warm",
+          "period": 4096,
+          "status": "MAIN_RETURN"
+        },
+        {
+          "irq_returns": 0,
+          "main_steps": 18000,
+          "mode": "cold",
+          "period": null,
+          "status": "BOUND_WAIT"
+        },
+        {
+          "irq_returns": 55,
+          "main_steps": 14256,
+          "mode": "cold",
+          "period": 256,
+          "status": "MAIN_RETURN"
+        },
+        {
+          "irq_returns": 14,
+          "main_steps": 14417,
+          "mode": "cold",
+          "period": 1024,
+          "status": "MAIN_RETURN"
+        },
+        {
+          "irq_returns": 14,
+          "main_steps": 57426,
+          "mode": "cold",
+          "period": 4096,
+          "status": "MAIN_RETURN"
+        }
+      ],
+      "main": [
+        {
+          "irq_returns": 0,
+          "main_steps": 18000,
+          "mode": "warm",
+          "period": null,
+          "status": "BOUND_OTHER"
+        },
+        {
+          "irq_returns": 49,
+          "main_steps": 149951,
+          "mode": "warm",
+          "period": 256,
+          "status": "BOUND_OTHER"
+        },
+        {
+          "irq_returns": 9,
+          "main_steps": 149991,
+          "mode": "warm",
+          "period": 1024,
+          "status": "BOUND_OTHER"
+        },
+        {
+          "irq_returns": 2,
+          "main_steps": 149998,
+          "mode": "warm",
+          "period": 4096,
+          "status": "BOUND_OTHER"
+        },
+        {
+          "irq_returns": 0,
+          "main_steps": 18000,
+          "mode": "cold",
+          "period": null,
+          "status": "BOUND_OTHER"
+        },
+        {
+          "irq_returns": 49,
+          "main_steps": 149951,
+          "mode": "cold",
+          "period": 256,
+          "status": "BOUND_OTHER"
+        },
+        {
+          "irq_returns": 9,
+          "main_steps": 149991,
+          "mode": "cold",
+          "period": 1024,
+          "status": "BOUND_OTHER"
+        },
+        {
+          "irq_returns": 2,
+          "main_steps": 149998,
+          "mode": "cold",
+          "period": 4096,
+          "status": "BOUND_OTHER"
+        }
+      ]
+    },
+    "05269833AI": {
+      "ccf": [
+        {
+          "irq_returns": 0,
+          "main_steps": 18000,
+          "mode": "warm",
+          "period": null,
+          "status": "BOUND_WAIT"
+        },
+        {
+          "irq_returns": 57,
+          "main_steps": 14813,
+          "mode": "warm",
+          "period": 256,
+          "status": "MAIN_RETURN"
+        },
+        {
+          "irq_returns": 14,
+          "main_steps": 14414,
+          "mode": "warm",
+          "period": 1024,
+          "status": "MAIN_RETURN"
+        },
+        {
+          "irq_returns": 14,
+          "main_steps": 57423,
+          "mode": "warm",
+          "period": 4096,
+          "status": "MAIN_RETURN"
+        },
+        {
+          "irq_returns": 0,
+          "main_steps": 18000,
+          "mode": "cold",
+          "period": null,
+          "status": "BOUND_WAIT"
+        },
+        {
+          "irq_returns": 57,
+          "main_steps": 14772,
+          "mode": "cold",
+          "period": 256,
+          "status": "MAIN_RETURN"
+        },
+        {
+          "irq_returns": 14,
+          "main_steps": 14415,
+          "mode": "cold",
+          "period": 1024,
+          "status": "MAIN_RETURN"
+        },
+        {
+          "irq_returns": 14,
+          "main_steps": 57424,
+          "mode": "cold",
+          "period": 4096,
+          "status": "MAIN_RETURN"
+        }
+      ],
+      "main": [
+        {
+          "irq_returns": 0,
+          "main_steps": 18000,
+          "mode": "warm",
+          "period": null,
+          "status": "BOUND_OTHER"
+        },
+        {
+          "irq_returns": 53,
+          "main_steps": 149947,
+          "mode": "warm",
+          "period": 256,
+          "status": "BOUND_OTHER"
+        },
+        {
+          "irq_returns": 10,
+          "main_steps": 149990,
+          "mode": "warm",
+          "period": 1024,
+          "status": "BOUND_OTHER"
+        },
+        {
+          "irq_returns": 2,
+          "main_steps": 149998,
+          "mode": "warm",
+          "period": 4096,
+          "status": "BOUND_OTHER"
+        },
+        {
+          "irq_returns": 0,
+          "main_steps": 18000,
+          "mode": "cold",
+          "period": null,
+          "status": "BOUND_OTHER"
+        },
+        {
+          "irq_returns": 53,
+          "main_steps": 149947,
+          "mode": "cold",
+          "period": 256,
+          "status": "BOUND_OTHER"
+        },
+        {
+          "irq_returns": 10,
+          "main_steps": 149990,
+          "mode": "cold",
+          "period": 1024,
+          "status": "BOUND_OTHER"
+        },
+        {
+          "irq_returns": 2,
+          "main_steps": 149998,
+          "mode": "cold",
+          "period": 4096,
+          "status": "BOUND_OTHER"
+        }
+      ]
+    },
+    "05293190AC": {
+      "ccf": [
+        {
+          "irq_returns": 0,
+          "main_steps": 18000,
+          "mode": "warm",
+          "period": null,
+          "status": "BOUND_WAIT"
+        },
+        {
+          "irq_returns": 58,
+          "main_steps": 14955,
+          "mode": "warm",
+          "period": 256,
+          "status": "MAIN_RETURN"
+        },
+        {
+          "irq_returns": 14,
+          "main_steps": 14420,
+          "mode": "warm",
+          "period": 1024,
+          "status": "MAIN_RETURN"
+        },
+        {
+          "irq_returns": 14,
+          "main_steps": 57429,
+          "mode": "warm",
+          "period": 4096,
+          "status": "MAIN_RETURN"
+        },
+        {
+          "irq_returns": 0,
+          "main_steps": 18000,
+          "mode": "cold",
+          "period": null,
+          "status": "BOUND_WAIT"
+        },
+        {
+          "irq_returns": 57,
+          "main_steps": 14848,
+          "mode": "cold",
+          "period": 256,
+          "status": "MAIN_RETURN"
+        },
+        {
+          "irq_returns": 14,
+          "main_steps": 14421,
+          "mode": "cold",
+          "period": 1024,
+          "status": "MAIN_RETURN"
+        },
+        {
+          "irq_returns": 14,
+          "main_steps": 57430,
+          "mode": "cold",
+          "period": 4096,
+          "status": "MAIN_RETURN"
+        }
+      ],
+      "main": [
+        {
+          "irq_returns": 0,
+          "main_steps": 18000,
+          "mode": "warm",
+          "period": null,
+          "status": "BOUND_OTHER"
+        },
+        {
+          "irq_returns": 53,
+          "main_steps": 149947,
+          "mode": "warm",
+          "period": 256,
+          "status": "BOUND_OTHER"
+        },
+        {
+          "irq_returns": 10,
+          "main_steps": 149990,
+          "mode": "warm",
+          "period": 1024,
+          "status": "BOUND_OTHER"
+        },
+        {
+          "irq_returns": 2,
+          "main_steps": 149998,
+          "mode": "warm",
+          "period": 4096,
+          "status": "BOUND_OTHER"
+        },
+        {
+          "irq_returns": 0,
+          "main_steps": 18000,
+          "mode": "cold",
+          "period": null,
+          "status": "BOUND_OTHER"
+        },
+        {
+          "irq_returns": 53,
+          "main_steps": 149947,
+          "mode": "cold",
+          "period": 256,
+          "status": "BOUND_OTHER"
+        },
+        {
+          "irq_returns": 10,
+          "main_steps": 149990,
+          "mode": "cold",
+          "period": 1024,
+          "status": "BOUND_OTHER"
+        },
+        {
+          "irq_returns": 2,
+          "main_steps": 149998,
+          "mode": "cold",
+          "period": 4096,
+          "status": "BOUND_OTHER"
+        }
+      ]
+    }
+  },
+  "status": "VERIFIED_SCOPED",
+  "totals": {
+    "BOUND_OTHER": 32,
+    "BOUND_WAIT": 8,
+    "MAIN_RETURN": 24,
+    "all_timeout_cases": 8,
+    "delayed_success_cases": 88,
+    "early_cases": 148,
+    "early_failed_transfers": 84,
+    "early_steps": 7417376,
+    "early_transfers": 860,
+    "irq_returns": 1163,
+    "main_boot_steps": 3146704,
+    "main_cases": 64,
+    "main_steps": 4577407,
+    "nominal_cases": 8,
+    "single_timeout_cases": 44,
+    "timeout_flag_cleared": 20,
+    "timeout_flag_preserved": 24
+  }
+}
