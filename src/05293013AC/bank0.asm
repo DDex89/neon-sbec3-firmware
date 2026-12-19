@@ -19069,7 +19069,7 @@ L0D30C:
         JSR     Sub_1D2B4
         JSR     ProcessCoolantTemp
         JSR     AcPressureSensor
-        JSR     Sub_11EFC
+        JSR     BatteryTempInputs
         JSR     Sub_11112
         JSR     Sub_1D41A
         JSR     SystemTestCheck

@@ -356,5 +356,6 @@
  "1FD26": "MonitorFlagsClear",
  "1FE30": "ObdClearRecordBits",
  "1FE52": "ObdFaultAging",
- "1FF4C": "FuelSysConditions"
+ "1FF4C": "FuelSysConditions",
+ "11EFC": "BatteryTempInputs"
 }

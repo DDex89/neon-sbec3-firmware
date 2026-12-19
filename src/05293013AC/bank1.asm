@@ -2919,10 +2919,10 @@ L11EFA:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_11EFC ($11EFC)
+; BatteryTempInputs ($11EFC)
 ; Called from: Reset
 ;---------------------------------------------------------------------------------------------------
-Sub_11EFC:
+BatteryTempInputs:
         LDAA    $032D,Z
         LDY     #$3B34
         CMPA    $3DCA
@@ -10674,7 +10674,7 @@ L17166:
 
 ;---------------------------------------------------------------------------------------------------
 ; EepromReadByte ($1716E)
-; Called from: Reset, Sub_11EFC, SciSendByte, EepromPowerDownWrite, EepromReadInit (7 calls)
+; Called from: Reset, BatteryTempInputs, SciSendByte, EepromPowerDownWrite, EepromReadInit (7 calls)
 ;---------------------------------------------------------------------------------------------------
 EepromReadByte:
         CLR     >EepromFlags,Z
