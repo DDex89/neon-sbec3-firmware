@@ -1221,7 +1221,7 @@
    "name": "KnockNoiseFilterWeightRpm",
    "category": "Knock",
    "desc": "A/B: old-sample coefficient for the learned background knock noise filter versus EngineRpm; stored in KnockNoiseFilterWeight. Complementary coefficient weights KnockSignal. Not a direct sampling-window duration.",
-   "x": "raw",
+   "x": "rpm32",
    "y": "mult256",
    "auto": false
   },
@@ -1849,7 +1849,7 @@
    "category": "Knock",
    "desc": "A/B: MAP threshold versus EngineRpm; stored in KnockMapThreshold. Used by KnockSample, KnockLearn, KnockLearnUpdate and KnockCylinderRetard with consumer-specific equality behavior.",
    "x": "rpm32",
-   "y": "raw",
+   "y": "kpa",
    "auto": false
   },
   "409C": {
@@ -1945,7 +1945,7 @@
    "name": "KnockNoiseMax",
    "category": "Knock",
    "desc": "A/B: upper bound of learned background knock noise versus EngineRpm; stored in KnockNoiseUpperBound and used as the upper clamp in KnockCylinderRetard.",
-   "x": "raw",
+   "x": "rpm32",
    "y": "raw",
    "auto": false
   },
@@ -4640,7 +4640,7 @@
   },
   "1C71": {
    "name": "KnockLearnRpmBand",
-   "desc": "Knock noise learning: half width of an rpm band around each band centre ($2435-$2459)",
+   "desc": "Knock noise learning (KnockCylinderRetard): half width of the rpm band around each break point of KnockRpmSteps ($1C75), subtracted and added with saturation",
    "unit": "rpmw",
    "size": 2,
    "category": "Knock"
@@ -5965,13 +5965,13 @@
   },
   "3DAB": {
    "name": "KnockHighLoadValue",
-   "desc": "Knock (KnockSample, Options032F bit 1): value used above the knock MAP threshold",
+   "desc": "KnockSample: reload value of KnockSensorCheckCounter while Map is at or above KnockMapThreshold; below it the counter counts down and the channel filters update when it reaches zero (no option bit is tested here in families A and B)",
    "category": "Knock",
    "size": 1
   },
   "3DAC": {
    "name": "KnockSignalMax",
-   "desc": "Knock sensor check: filtered knock signal above this value counts as a fault",
+   "desc": "KnockSample sensor check: a filtered channel value at or above this, or below KnockSensorSignalMin, enters fault qualification (HwErrorFlags bit 6)",
    "size": 1,
    "category": "Knock"
   },

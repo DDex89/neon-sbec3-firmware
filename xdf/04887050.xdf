@@ -6455,10 +6455,10 @@
   </XDFAXIS>
   <XDFAXIS id="z">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1C66" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
-   <units />
-   <decimalpl>0</decimalpl>
+   <units>kPa</units>
+   <decimalpl>1</decimalpl>
    <outputtype>1</outputtype>
-   <MATH equation="X">
+   <MATH equation="X/2.428">
     <VAR id="X" />
    </MATH>
   </XDFAXIS>
@@ -6518,13 +6518,13 @@
   </XDFAXIS>
   <XDFAXIS id="y" uniqueid="0x0">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1C81" mmedelementsizebits="8" mmedcolcount="2" mmedmajorstridebits="16" mmedminorstridebits="0" />
-   <units />
+   <units>rpm</units>
    <indexcount>2</indexcount>
    <decimalpl>0</decimalpl>
    <embedinfo type="1" />
    <outputtype>1</outputtype>
    <DALINK index="0" />
-   <MATH equation="X">
+   <MATH equation="X*32">
     <VAR id="X" />
    </MATH>
   </XDFAXIS>
@@ -6590,13 +6590,13 @@
   </XDFAXIS>
   <XDFAXIS id="y" uniqueid="0x0">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1C99" mmedelementsizebits="8" mmedcolcount="5" mmedmajorstridebits="16" mmedminorstridebits="0" />
-   <units />
+   <units>rpm</units>
    <indexcount>5</indexcount>
    <decimalpl>0</decimalpl>
    <embedinfo type="1" />
    <outputtype>1</outputtype>
    <DALINK index="0" />
-   <MATH equation="X">
+   <MATH equation="X*32">
     <VAR id="X" />
    </MATH>
   </XDFAXIS>
@@ -16716,7 +16716,7 @@
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x3AE" flags="0x0">
   <title>KnockLearnRpmBand</title>
-  <description>Knock noise learning: half width of an rpm band around each band centre ($2435-$2459) $1C71</description>
+  <description>Knock noise learning (KnockCylinderRetard): half width of the rpm band around each break point of KnockRpmSteps ($1C75), subtracted and added with saturation $1C71</description>
   <CATEGORYMEM index="0" category="22" />
   <EMBEDDEDDATA mmedaddress="0x1C71" mmedelementsizebits="16" mmedtypeflags="0x00" />
   <units>rpm</units>
@@ -20809,7 +20809,7 @@
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x506" flags="0x0">
   <title>KnockHighLoadValue</title>
-  <description>Knock (KnockSample, Options032F bit 1): value used above the knock MAP threshold $3DAB</description>
+  <description>KnockSample: reload value of KnockSensorCheckCounter while Map is at or above KnockMapThreshold; below it the counter counts down and the channel filters update when it reaches zero (no option bit is tested here in families A and B) $3DAB</description>
   <CATEGORYMEM index="0" category="22" />
   <EMBEDDEDDATA mmedaddress="0x3DAB" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
@@ -20821,7 +20821,7 @@
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x507" flags="0x0">
   <title>KnockSignalMax</title>
-  <description>Knock sensor check: filtered knock signal above this value counts as a fault $3DAC</description>
+  <description>KnockSample sensor check: a filtered channel value at or above this, or below KnockSensorSignalMin, enters fault qualification (HwErrorFlags bit 6) $3DAC</description>
   <CATEGORYMEM index="0" category="22" />
   <EMBEDDEDDATA mmedaddress="0x3DAC" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />

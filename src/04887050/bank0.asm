@@ -3351,7 +3351,7 @@ KnockLearnCoolantMin:
 ;---------------------------------------------------------------------------------------------------
 ; KnockMapThresholdRpm ($1C63): 2D table, 1 points, unsigned
 ; A/B: MAP threshold versus EngineRpm; stored in KnockMapThreshold. Used by KnockSample, KnockLearn, KnockLearnUpdate and KnockCylinderRetard with consumer-specific equality behavior.
-; x: rpm32, y: raw (units: docs/en/calibration.md)
+; x: rpm32, y: kpa (units: docs/en/calibration.md)
 ; Inputs: EngineRpm
 ; Read at $1D452
 ;---------------------------------------------------------------------------------------------------
@@ -3361,7 +3361,7 @@ KnockMapThresholdRpm:
 
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
 KnockLearnRpmBand:
-        dc.b    $03,$20                                  ; Knock noise learning: half width of an rpm band around each band centre ($2435-$2459)
+        dc.b    $03,$20                                  ; Knock noise learning (KnockCylinderRetard): half width of the rpm band around each break point of KnockRpmSteps ($1C75), subtracted and added with saturation
 KnockLearnTimeMin:
         dc.b    $13                                      ; Knock noise learning runs after this time since start
 KnockLearnAirTempMax:
@@ -3382,7 +3382,7 @@ KnockRpmSteps:
 ;---------------------------------------------------------------------------------------------------
 ; KnockNoiseFilterWeightRpm ($1C7F): 2D table, 2 points, unsigned
 ; A/B: old-sample coefficient for the learned background knock noise filter versus EngineRpm; stored in KnockNoiseFilterWeight. Complementary coefficient weights KnockSignal. Not a direct sampling-window duration.
-; x: raw, y: mult256 (units: docs/en/calibration.md)
+; x: rpm32, y: mult256 (units: docs/en/calibration.md)
 ; Inputs: EngineRpm
 ; Read at $1D462
 ;---------------------------------------------------------------------------------------------------
@@ -3407,7 +3407,7 @@ KnockNoiseMin:
 ;---------------------------------------------------------------------------------------------------
 ; KnockNoiseMax ($1C97): 2D table, 5 points, unsigned
 ; A/B: upper bound of learned background knock noise versus EngineRpm; stored in KnockNoiseUpperBound and used as the upper clamp in KnockCylinderRetard.
-; x: raw, y: raw (units: docs/en/calibration.md)
+; x: rpm32, y: raw (units: docs/en/calibration.md)
 ; Inputs: EngineRpm
 ; Read at $1D432
 ;---------------------------------------------------------------------------------------------------
@@ -6252,9 +6252,9 @@ MapRawHighLimit:
 MapRationalThrottleMax:
         dc.b    $1A                                      ; MAP rationality (MapCircuitCheck, ReadMap): throttle opening below this value for the rpm/MAP check
 KnockHighLoadValue:
-        dc.b    $FF                                      ; Knock (KnockSample, Options032F bit 1): value used above the knock MAP threshold
+        dc.b    $FF                                      ; KnockSample: reload value of KnockSensorCheckCounter while Map is at or above KnockMapThreshold; below it the counter counts down and the channel filters update when it reaches zero (no option bit is tested here in families A and B)
 KnockSignalMax:
-        dc.b    $F0                                      ; Knock sensor check: filtered knock signal above this value counts as a fault
+        dc.b    $F0                                      ; KnockSample sensor check: a filtered channel value at or above this, or below KnockSensorSignalMin, enters fault qualification (HwErrorFlags bit 6)
 
 ;---------------------------------------------------------------------------------------------------
 ; KnockSensorSignalMinRpm ($3DAD): 2D table, 1 points, unsigned

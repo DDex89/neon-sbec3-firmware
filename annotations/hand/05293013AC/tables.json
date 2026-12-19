@@ -17,7 +17,8 @@
   "1C97": {
    "name": "KnockNoiseFilterWeightRpm",
    "desc": "A/B: old-sample coefficient for the learned background knock noise filter versus EngineRpm; stored in KnockNoiseFilterWeight. Complementary coefficient weights KnockSignal. Not a direct sampling-window duration.",
-   "y": "mult256"
+   "y": "mult256",
+   "x": "rpm32"
   },
   "3DD8": {
    "name": "KnockSensorSignalMinRpm",
@@ -27,12 +28,13 @@
   "1C7B": {
    "name": "KnockMapThresholdRpm",
    "desc": "A/B: MAP threshold versus EngineRpm; stored in KnockMapThreshold. Used by KnockSample, KnockLearn, KnockLearnUpdate and KnockCylinderRetard with consumer-specific equality behavior.",
-   "y": "raw"
+   "y": "kpa"
   },
   "1CAF": {
    "name": "KnockNoiseMax",
    "desc": "A/B: upper bound of learned background knock noise versus EngineRpm; stored in KnockNoiseUpperBound and used as the upper clamp in KnockCylinderRetard.",
-   "y": "raw"
+   "y": "raw",
+   "x": "rpm32"
   },
   "2299": {
    "name": "SpeedCtlEngagePosAtx",
@@ -117,6 +119,18 @@
    "desc": "Reset start value of the learned knock noise KnockLearnedNoise0, first of the five bytes $1D11-$1D15 that Reset copies to KnockLearnedNoise0 and the four bytes after it (KnockThresholdCalc reads them, KnockCylinderRetard updates them by rpm band); formerly labeled EgrZeroPositionInit",
    "category": "Knock",
    "size": 1
+  },
+  "3DD6": {
+   "name": "KnockHighLoadValue",
+   "desc": "KnockSample: reload value of KnockSensorCheckCounter while Map is at or above KnockMapThreshold; below it the counter counts down and the channel filters update when it reaches zero (no option bit is tested here in families A and B)"
+  },
+  "1C89": {
+   "name": "KnockLearnRpmBand",
+   "desc": "Knock noise learning (KnockCylinderRetard): half width of the rpm band around each break point of KnockRpmSteps ($1C8D), subtracted and added with saturation"
+  },
+  "3DD7": {
+   "name": "KnockSignalMax",
+   "desc": "KnockSample sensor check: a filtered channel value at or above this, or below KnockSensorSignalMin, enters fault qualification (HwErrorFlags bit 6)"
   }
  }
 }
