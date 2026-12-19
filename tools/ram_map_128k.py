@@ -23,8 +23,9 @@ LAYOUTS = {
     ("05293013AC", "05293014AC"): (0x13A, 0x034, 0x726, 0x171A6, 80, (0x0078, 0x0163)),
 }
 DIRECT_Z = {"IND8, Z", "IND16, Z"}
-WRITE_ONLY = {"STAA", "STAB", "STD", "STE", "STX", "STY", "STZ", "STS"}
-MODIFY = {op + suffix for op in ("ASL", "ASR", "LSR", "LSL", "CLR", "COM", "DEC", "INC", "NEG", "ROL", "ROR",
+# CLR/CLRW only write their operand (CPU16 Reference Manual 8.2.2.2), like the stores.
+WRITE_ONLY = {"STAA", "STAB", "STD", "STE", "STX", "STY", "STZ", "STS", "CLR", "CLRW"}
+MODIFY = {op + suffix for op in ("ASL", "ASR", "LSR", "LSL", "COM", "DEC", "INC", "NEG", "ROL", "ROR",
                                  "BCLR", "BSET") for suffix in ("", "W")}
 READ_ONLY = WORD - WRITE_ONLY | {
     "ADCA", "ADCB", "ADDA", "ADDB", "ANDA", "ANDB", "BITA", "BITB", "BRCLR", "BRSET",
