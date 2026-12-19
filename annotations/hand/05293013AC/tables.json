@@ -12,7 +12,7 @@
   "1CA3": {
    "name": "KnockNoiseMin",
    "desc": "A/B: lower bound of learned background knock noise versus EngineRpm; stored in KnockNoiseLowerBound and used as the lower clamp in KnockCylinderRetard.",
-   "y": "raw"
+   "y": "volt51"
   },
   "1C97": {
    "name": "KnockNoiseFilterWeightRpm",
@@ -23,7 +23,7 @@
   "3DD8": {
    "name": "KnockSensorSignalMinRpm",
    "desc": "A/B: lower unsigned filtered knock-signal diagnostic threshold versus EngineRpm; stored in KnockSensorSignalMin. A filtered value below this or at/above KnockSignalMax enters fault qualification. Not a retard angle.",
-   "y": "raw"
+   "y": "volt51"
   },
   "1C7B": {
    "name": "KnockMapThresholdRpm",
@@ -33,7 +33,7 @@
   "1CAF": {
    "name": "KnockNoiseMax",
    "desc": "A/B: upper bound of learned background knock noise versus EngineRpm; stored in KnockNoiseUpperBound and used as the upper clamp in KnockCylinderRetard.",
-   "y": "raw",
+   "y": "volt51",
    "x": "rpm32"
   },
   "2299": {
@@ -130,7 +130,12 @@
   },
   "3DD7": {
    "name": "KnockSignalMax",
-   "desc": "KnockSample sensor check: a filtered channel value at or above this, or below KnockSensorSignalMin, enters fault qualification (HwErrorFlags bit 6)"
+   "desc": "KnockSample sensor check: a filtered channel value at or above this, or below KnockSensorSignalMin, enters fault qualification (HwErrorFlags bit 6)",
+   "unit": "volt51"
+  },
+  "1CF3": {
+   "name": "KnockSignalMin",
+   "unit": "volt51"
   }
  }
 }

@@ -1214,7 +1214,7 @@
    "category": "Knock",
    "desc": "A/B: lower bound of learned background knock noise versus EngineRpm; stored in KnockNoiseLowerBound and used as the lower clamp in KnockCylinderRetard.",
    "x": "rpm32",
-   "y": "raw",
+   "y": "volt51",
    "auto": false
   },
   "1C7F": {
@@ -1253,7 +1253,7 @@
    "category": "Knock",
    "desc": "A/B: lower unsigned filtered knock-signal diagnostic threshold versus EngineRpm; stored in KnockSensorSignalMin. A filtered value below this or at/above KnockSignalMax enters fault qualification. Not a retard angle.",
    "x": "rpm32",
-   "y": "raw",
+   "y": "volt51",
    "auto": false
   },
   "1D96": {
@@ -1946,7 +1946,7 @@
    "category": "Knock",
    "desc": "A/B: upper bound of learned background knock noise versus EngineRpm; stored in KnockNoiseUpperBound and used as the upper clamp in KnockCylinderRetard.",
    "x": "rpm32",
-   "y": "raw",
+   "y": "volt51",
    "auto": false
   },
   "1E20": {
@@ -4720,7 +4720,8 @@
    "name": "KnockSignalMin",
    "desc": "Knock learning: knock signal (KnockSignalLearn) at or above this value with KnockEventsMin events",
    "category": "Knock",
-   "size": 1
+   "size": 1,
+   "unit": "volt51"
   },
   "1CD4": {
    "name": "KnockDecayMask",
@@ -5973,7 +5974,8 @@
    "name": "KnockSignalMax",
    "desc": "KnockSample sensor check: a filtered channel value at or above this, or below KnockSensorSignalMin, enters fault qualification (HwErrorFlags bit 6)",
    "size": 1,
-   "category": "Knock"
+   "category": "Knock",
+   "unit": "volt51"
   },
   "3DBF": {
    "name": "BattLowVolts",

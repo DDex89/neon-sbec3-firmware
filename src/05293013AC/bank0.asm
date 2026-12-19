@@ -3385,7 +3385,7 @@ KnockNoiseFilterWeightRpm:
 ;---------------------------------------------------------------------------------------------------
 ; KnockNoiseMin ($1CA3): 2D table, 5 points, unsigned
 ; A/B: lower bound of learned background knock noise versus EngineRpm; stored in KnockNoiseLowerBound and used as the lower clamp in KnockCylinderRetard.
-; x: rpm32, y: raw (units: docs/en/calibration.md)
+; x: rpm32, y: volt51 (units: docs/en/calibration.md)
 ; Inputs: EngineRpm
 ; Read at $155A4
 ;---------------------------------------------------------------------------------------------------
@@ -3397,7 +3397,7 @@ KnockNoiseMin:
 ;---------------------------------------------------------------------------------------------------
 ; KnockNoiseMax ($1CAF): 2D table, 5 points, unsigned
 ; A/B: upper bound of learned background knock noise versus EngineRpm; stored in KnockNoiseUpperBound and used as the upper clamp in KnockCylinderRetard.
-; x: rpm32, y: raw (units: docs/en/calibration.md)
+; x: rpm32, y: volt51 (units: docs/en/calibration.md)
 ; Inputs: EngineRpm
 ; Read at $15594
 ;---------------------------------------------------------------------------------------------------
@@ -6270,7 +6270,7 @@ KnockSignalMax:
 ;---------------------------------------------------------------------------------------------------
 ; KnockSensorSignalMinRpm ($3DD8): 2D table, 1 points, unsigned
 ; A/B: lower unsigned filtered knock-signal diagnostic threshold versus EngineRpm; stored in KnockSensorSignalMin. A filtered value below this or at/above KnockSignalMax enters fault qualification. Not a retard angle.
-; x: rpm32, y: raw (units: docs/en/calibration.md)
+; x: rpm32, y: volt51 (units: docs/en/calibration.md)
 ; Inputs: EngineRpm
 ; Read at $155D4
 ;---------------------------------------------------------------------------------------------------
