@@ -18486,11 +18486,11 @@ L0B6DA:
         BRA     L0B70E
 L0B6E0:
         BRCLR   >Options0329,#$20,L0B70E                 ; bit 5: downstream O2 sensor 1 fitted
-        BRSET   $0228,Z,#$01,L0B70A
-        BRSET   $022A,Z,#$40,L0B70A
+        BRSET   >FaultSet0C,Z,#$01,L0B70A                ; bit 0: P0139
+        BRSET   >FaultSet0E,Z,#$40,L0B70A                ; bit 6: P0138
         BRSET   >MonFlags09D,Z,#$02,L0B70A               ; bit 1: P0138: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
         BRSET   >O2MonFlags,Z,#$08,L0B70A                ; bit 3: P0137: per-cycle failure latch set by O2LowVoltMonitor, including on the first failure.
-        BRSET   $022D,Z,#$02,L0B70A
+        BRSET   >FaultSet11,Z,#$02,L0B70A                ; bit 1: P0140
         BRCLR   >SensorFaultFlags2,Z,#$10,L0B710
 L0B70A:
         BCLR    >O2ActiveFlags,Z,#$22                    ; bit 5: downstream O2 sensor 1 active: output passed O2DownActiveLow; bit 1: sensor of bit 5 active now: set with bit 5, cleared with it on a circuit fault (SensorFaultFlags2 bit 1), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
@@ -18506,12 +18506,12 @@ L0B728:
         BRA     L0B758
 L0B72E:
         BRCLR   >Options0329,#$10,L0B758                 ; bit 4: downstream O2 sensor 2 fitted
-        LDAA    $022A,Z
+        LDAA    >FaultSet0E,Z
         BITA    #$88
         BNE     L0B754
         BRSET   >MonFlags09D,Z,#$01,L0B754               ; bit 0: P0158: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
         BRSET   >O2MonFlags,Z,#$04,L0B754                ; bit 2: P0157: per-cycle failure latch set by O2LowVoltMonitor, including on the first failure.
-        BRSET   $022D,Z,#$04,L0B754
+        BRSET   >FaultSet11,Z,#$04,L0B754                ; bit 2: P0160
         BRCLR   >FaultSet17,Z,#$40,L0B75A                ; bit 6: P0157
 L0B754:
         BCLR    >O2ActiveFlags,Z,#$11                    ; bit 4: downstream O2 sensor 2 active (as bit 5); bit 0: sensor of bit 4 active now: set with bit 4, cleared with it on a circuit fault (SensorFaultFlags2 bit 0), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
@@ -18800,7 +18800,7 @@ L0BA6A:
         LDAA    <MonFlags09D,Z
         ANDA    #$03
         BNE     L0BAA0
-        LDAA    $022A,Z
+        LDAA    >FaultSet0E,Z
         ANDA    #$C0
         BNE     L0BAA0
         LDAA    >O2MonFlags,Z
@@ -21214,10 +21214,10 @@ L0D176:
         BNE     L0D20E
         BRSET   >FaultSet05,Z,#$01,L0D20E                ; bit 0: P0134
         BRSET   >FaultSet06,Z,#$40,L0D20E                ; bit 6: P0132
-        LDAA    $022A,Z
+        LDAA    >FaultSet0E,Z
         BITA    #$C0
         BNE     L0D20E
-        LDAA    $022D,Z
+        LDAA    >FaultSet11,Z
         BITA    #$06
         BNE     L0D20E
         LDAA    >SensorFaultFlags2,Z

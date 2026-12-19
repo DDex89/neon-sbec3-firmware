@@ -1048,14 +1048,14 @@ FanRelayControl:
 L10BD2:
         BRCLR   >FaultSet0A,Z,#$10,L10BF2                ; bit 4: P1490
         BRSET   >FaultSet0A,Z,#$20,L10BEA                ; bit 5: P1489
-        BRSET   $022C,Z,#$08,L10BEA
+        BRSET   >FaultSet10,Z,#$08,L10BEA                ; bit 3: P1487
         BRCLR   >FaultSet19,Z,#$20,L10BF2                ; bit 5: P1498
 L10BEA:
         LDE     #$0008
         LBRA    L10DFA
 L10BF2:
         BRSET   >FaultSet0A,Z,#$20,L10C04                ; bit 5: P1489
-        BRSET   $022C,Z,#$08,L10C04
+        BRSET   >FaultSet10,Z,#$08,L10C04                ; bit 3: P1487
         BRCLR   >FaultSet19,Z,#$20,L10C0C                ; bit 5: P1498
 L10C04:
         LDE     #$0004
@@ -3037,10 +3037,10 @@ L12050:
         BRCLR   >SensorFaultFlags2,Z,#$06,L12066         ; bit 2: upstream O2 sensor 2 circuit fault (P0151 or P0152); bit 1: downstream O2 sensor 1 failed (O2CheckEnable)
         ORAA    #$80
 L12066:
-        BRCLR   $022D,Z,#$10,L1206E
+        BRCLR   >FaultSet11,Z,#$10,L1206E                ; bit 4: P0121
         ORAA    #$02
 L1206E:
-        BRCLR   $022D,Z,#$01,L12076
+        BRCLR   >FaultSet11,Z,#$01,L12076                ; bit 0: P0125
         ORAA    #$01
 L12076:
         LDAB    $0322
@@ -4864,7 +4864,7 @@ L13260:
 L1327C:
         BRSET   >FaultSet02,Z,#$80,L13294                ; bit 7: P0118
         BRSET   >FaultSet02,Z,#$40,L13294                ; bit 6: P0117
-        BRSET   $022D,Z,#$01,L13294
+        BRSET   >FaultSet11,Z,#$01,L13294                ; bit 0: P0125
         BCLR    <SensorFaultFlags,Z,#$80                 ; bit 7: coolant sensor fault (P0117, P0118 or P0125 set): coolant default in use
         BRA     L13298
 L13294:
@@ -5915,7 +5915,7 @@ L13D4E:
         LDAA    >ThrottleAboveClosed,Z
         STAA    $054A,Z
 L13D56:
-        BRSET   $022D,Z,#$10,L13D62
+        BRSET   >FaultSet11,Z,#$10,L13D62                ; bit 4: P0121
         BRCLR   >FaultSet02,Z,#$0C,L13D68                ; bit 3: P0123; bit 2: P0122
 L13D62:
         BSET    <SensorFaultFlags,Z,#$10                 ; bit 4: throttle sensor fault (ProcessThrottle, P0121 and the circuit codes)
@@ -6769,7 +6769,7 @@ L145D8:
         BRSET   >FaultSet13,Z,#$40,L145FC                ; bit 6: fault row $96, no P-code
         BRSET   >FaultSet13,Z,#$20,L145FC                ; bit 5: fault row $95, no P-code
         BRSET   >FaultSet13,Z,#$80,L145FC                ; bit 7: fault row $97, no P-code
-        BRCLR   $0160,Z,#$80,L14604
+        BRCLR   >FaultMem13,Z,#$80,L14604                ; bit 7: fault row $97, no P-code
         BRSET   >FuelLevelFlags2,Z,#$80,L14604           ; bit 7: fuel sender fault reported this drive cycle (FuelSenderMonitor)
 L145FC:
         BCLR    <MonitorDisableFlags,Z,#$0C              ; bit 3: fuel level outside the monitor window (MonEnableFuelLow); bit 2: battery voltage at or below MonEnableVoltsMin
@@ -7747,7 +7747,7 @@ L1502E:
         LDAA    $13,X
         ANDA    $014C,Z
         BEQ     L15080
-        LDAA    $015B,Z
+        LDAA    >FaultMem0E,Z
         BITA    $0B,X
         BNE     L15060
         LDE     $000C,X
@@ -7782,14 +7782,14 @@ L15080:
         ANDA    #$0F
         LBNE    L15242
         BRCLR   >Options0329,#$80,L150C8                 ; bit 7: upstream O2 sensor 1 fitted (ClosedLoopManager, FuelSysTooRich1Monitor, FuelSysTooLean1Monitor, O2HeaterMonitor, O2HighVoltMonitor)
-        BRSET   $0153,Z,#$40,L150C8
+        BRSET   >FaultMem06,Z,#$40,L150C8                ; bit 6: P0132
         LDY     #$3ACB
         LDAA    >O2UpBank1Raw,Z
         CMPA    >O2RawHigh
         BCC     L150E2
 L150C8:
         BRCLR   >Options0329,#$40,L150E6                 ; bit 6: upstream O2 sensor 2 fitted (second bank)
-        BRSET   $0156,Z,#$04,L150E6
+        BRSET   >FaultMem09,Z,#$04,L150E6                ; bit 2: P0152
         LDY     #$3AF3
         LDAA    >O2UpBank2Raw,Z
         CMPA    >O2RawHigh
@@ -8278,7 +8278,7 @@ L15610:
         BRA     L15632
 L15616:
         BRCLR   >IdleMonFlags,Z,#$80,L1563A
-        BRSET   $015D,Z,#$04,L1562A
+        BRSET   >FaultMem10,Z,#$04,L1562A                ; bit 2: P1294
         LDAA    $3DC3
         JSR     FreezeFrameStore
 L1562A:
@@ -8398,7 +8398,7 @@ L15754:
         BRSET   >FaultSet01,Z,#$02,L15788                ; bit 1: P0340
         BRSET   >FaultSet04,Z,#$01,L15788                ; bit 0: fault row $28, no P-code
         BRSET   >SensorFaultFlags2,Z,#$20,L15788
-        BRSET   $022D,Z,#$20,L15788
+        BRSET   >FaultSet11,Z,#$20,L15788                ; bit 5: P1390
         BSET    >CamCrankFlags,Z,#$02                    ; bit 1: engine steady long enough to measure the cam/crank relation (MonSteadyTimeMin)
         BRA     L1578E
 L15788:
@@ -8656,7 +8656,7 @@ L15A4A:
 L15A5E:
         BCLR    <MonFlags09D,Z,#$40                      ; bit 6: P1899: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
         BCLR    >SwitchMonFlags,Z,#$40                   ; bit 6: P1899: park/neutral switch monitor: fault reported (PnSwitchMonitor)
-        BRSET   $015C,Z,#$04,L15A74
+        BRSET   >FaultMem0F,Z,#$04,L15A74                ; bit 2: P1899
         LDAA    $3CD3
         JSR     FreezeFrameStore
 L15A74:
@@ -8694,7 +8694,7 @@ L15AC6:
         JSR     ReportFault
         BRA     L15AE6
 L15AD0:
-        BRSET   $015E,Z,#$01,L15ADE
+        BRSET   >FaultMem11,Z,#$01,L15ADE                ; bit 0: P0125
         LDAA    $3D5F
         JSR     FreezeFrameStore
 L15ADE:
@@ -8814,7 +8814,7 @@ L15BCA:
         BNE     L15BDC
         JSR     FreezeFrameStore
 L15BDC:
-        BCLR    $022C,Z,#$02
+        BCLR    >FaultSet10,Z,#$02                       ; bit 1: P0700
         CLRW    $0112,Z
         ANDB    #$E4
         ORAB    #$04
@@ -9203,7 +9203,7 @@ L16046:
 L1605A:
         BCLR    <MonFlags09D,Z,#$20                      ; bit 5: P0703: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
         BCLR    >SwitchMonFlags,Z,#$20                   ; bit 5: P0703: brake switch monitor: fault reported (BrakeSwitchMonitor)
-        BRSET   $015F,Z,#$01,L16070
+        BRSET   >FaultMem12,Z,#$01,L16070                ; bit 0: P0703
         LDAA    $3E4F
         JSR     FreezeFrameStore
 L16070:
@@ -9471,7 +9471,7 @@ L163C0:
 L163C8:
         BRSET   >PurgeFlowTestFlags,Z,#$20,L16784        ; bit 5: purge flow test ramp phase (PurgeFlowTest, PurgeRampControl); O2 learning and idle O2 monitor wait
         BRSET   >FaultSet02,Z,#$02,L16784                ; bit 1: P0505
-        BRSET   $022C,Z,#$04,L16784
+        BRSET   >FaultSet10,Z,#$04,L16784                ; bit 2: P1294
         BRSET   >FaultSet05,Z,#$08,L16784                ; bit 3: P0500
         BRSET   >FaultSet03,Z,#$04,L16784                ; bit 2: P0443
         BRCLR   >EngineStateFlags,Z,#$80,L16784          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
@@ -10897,7 +10897,7 @@ L1739A:
         COMB
         ANDB    <MonFlags09E,Z
         STAB    <MonFlags09E,Z
-        LDAB    $0166,Z
+        LDAB    >FaultMem19,Z
         BITB    $38,Y
         BNE     L173B2
         LDX     $30,Y
@@ -11799,9 +11799,9 @@ L17D28:
         BSET    $AE,Z,#$80
 L17DA8:
         BRCLR   >Options0329,#$40,L17DCA                 ; bit 6: upstream O2 sensor 2 fitted (second bank)
-        BRSET   $022D,Z,#$02,L17DCA
-        BRSET   $022A,Z,#$40,L17DCA
-        BRSET   $0228,Z,#$01,L17DCA
+        BRSET   >FaultSet11,Z,#$02,L17DCA                ; bit 1: P0140
+        BRSET   >FaultSet0E,Z,#$40,L17DCA                ; bit 6: P0138
+        BRSET   >FaultSet0C,Z,#$01,L17DCA                ; bit 0: P0139
         BRSET   >SensorFaultFlags2,Z,#$10,L17DCA
         BSET    $AE,Z,#$40
 L17DCA:
@@ -11809,15 +11809,15 @@ L17DCA:
         LDAA    >FaultSet09,Z
         BITA    #$06
         BNE     L17DE8
-        BRSET   $022A,Z,#$04,L17DE8
+        BRSET   >FaultSet0E,Z,#$04,L17DE8                ; bit 2: P0153
         BRSET   >FaultSet17,Z,#$20,L17DE8                ; bit 5: P0151
         BSET    $AE,Z,#$20
 L17DE8:
         BRCLR   >Options0329,#$10,L17E06                 ; bit 4: downstream O2 sensor 2 fitted
-        LDAA    $022A,Z
+        LDAA    >FaultSet0E,Z
         BITA    #$88
         BNE     L17E06
-        BRSET   $022D,Z,#$04,L17E06
+        BRSET   >FaultSet11,Z,#$04,L17E06                ; bit 2: P0160
         BRSET   >FaultSet17,Z,#$40,L17E06                ; bit 6: P0157
         BSET    $AE,Z,#$10
 L17E06:
@@ -15676,7 +15676,7 @@ L1A4B0:
         BSET    >Tcc65C,Z,#$80
         BCLR    >SwitchMonFlags,Z,#$80                   ; bit 7: P0740: torque converter clutch monitor: fault reported (TccMonitor)
         BCLR    <MonFlags09D,Z,#$80                      ; bit 7: P0740: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
-        BRSET   $0160,Z,#$10,L1A4CA
+        BRSET   >FaultMem13,Z,#$10,L1A4CA                ; bit 4: P0740
         LDAA    $3E27
         JSR     FreezeFrameStore
 L1A4CA:
@@ -24047,12 +24047,12 @@ L1FCE8:
         TBXK
         BRA     L1FC94
 L1FCF0:
-        BRSET   $0162,Z,#$02,L1FD1A
-        BRSET   $0162,Z,#$01,L1FD1A
-        BRSET   $0164,Z,#$80,L1FD1A
-        BRSET   $0163,Z,#$01,L1FD1A
-        BRSET   $0163,Z,#$08,L1FD1A
-        BRSET   $015C,Z,#$02,L1FD1A
+        BRSET   >FaultMem15,Z,#$02,L1FD1A                ; bit 1: P0455
+        BRSET   >FaultMem15,Z,#$01,L1FD1A                ; bit 0: P0442
+        BRSET   >FaultMem17,Z,#$80,L1FD1A                ; bit 7: P1495
+        BRSET   >FaultMem16,Z,#$01,L1FD1A                ; bit 0: P1494
+        BRSET   >FaultMem16,Z,#$08,L1FD1A                ; bit 3: P1486
+        BRSET   >FaultMem0F,Z,#$02,L1FD1A                ; bit 1: P0441
         BRCLR   >FaultMem03,Z,#$04,L1FD1E                ; bit 2: P0443
 L1FD1A:
         BCLR    <ReadinessIncomplete,Z,#$04

@@ -433,6 +433,15 @@ FaultMem05       equ $0152        ; $F8152
 ;                 bit 2: fault row $22, no P-code
 ;                 bit 1: fault row $21, no P-code
 ;                 bit 0: P0134
+FaultMem06       equ $0153        ; $F8153
+;                 bit 7: fault row $3F, no P-code
+;                 bit 6: P0132
+;                 bit 5: P0204
+;                 bit 4: P0106
+;                 bit 3: fault row $3B, no P-code
+;                 bit 2: P0113
+;                 bit 1: P0112
+;                 bit 0: P0210
 FaultMem07       equ $0154        ; $F8154
 ;                 bit 7: P0209
 ;                 bit 6: fault row $36, no P-code
@@ -442,6 +451,105 @@ FaultMem07       equ $0154        ; $F8154
 ;                 bit 2: P0753
 ;                 bit 1: P1696
 ;                 bit 0: P1697
+FaultMem09       equ $0156        ; $F8156
+;                 bit 7: fault row $47, no P-code
+;                 bit 6: P0206
+;                 bit 5: P0205
+;                 bit 4: P0600
+;                 bit 3: fault row $43, no P-code
+;                 bit 2: P0152
+;                 bit 1: P0154
+;                 bit 0: fault row $40, no P-code
+FaultMem0E       equ $015B        ; $F815B
+;                 bit 7: P0158
+;                 bit 6: P0138
+;                 bit 5: P0161
+;                 bit 4: P0155
+;                 bit 3: P0159
+;                 bit 2: P0153
+;                 bit 1: P0174
+;                 bit 0: P0175
+FaultMem0F       equ $015C        ; $F815C
+;                 bit 7: P0171
+;                 bit 6: P0172
+;                 bit 5: fault row $75, no P-code
+;                 bit 4: fault row $74, no P-code
+;                 bit 3: P0551
+;                 bit 2: P1899
+;                 bit 1: P0441
+;                 bit 0: P0420
+FaultMem10       equ $015D        ; $F815D
+;                 bit 7: fault row $8F, no P-code
+;                 bit 6: fault row $8E, no P-code
+;                 bit 5: fault row $8D, no P-code
+;                 bit 4: fault row $8C, no P-code
+;                 bit 3: P1487
+;                 bit 2: P1294
+;                 bit 1: P0700
+;                 bit 0: P1295
+FaultMem11       equ $015E        ; $F815E
+;                 bit 7: P1296
+;                 bit 6: fault row $86, no P-code
+;                 bit 5: P1390
+;                 bit 4: P0121
+;                 bit 3: P1298
+;                 bit 2: P0160
+;                 bit 1: P0140
+;                 bit 0: P0125
+FaultMem12       equ $015F        ; $F815F
+;                 bit 7: fault row $9F, no P-code
+;                 bit 6: fault row $9E, no P-code
+;                 bit 5: P1391
+;                 bit 4: P0137
+;                 bit 3: P0131
+;                 bit 2: P1492
+;                 bit 1: P1493
+;                 bit 0: P0703
+FaultMem13       equ $0160        ; $F8160
+;                 bit 7: fault row $97, no P-code
+;                 bit 6: fault row $96, no P-code
+;                 bit 5: fault row $95, no P-code
+;                 bit 4: P0740
+;                 bit 3: fault row $93, no P-code
+;                 bit 2: P1496
+;                 bit 1: P1299
+;                 bit 0: fault row $90, no P-code
+FaultMem15       equ $0162        ; $F8162
+;                 bit 7: P1764
+;                 bit 6: P0720
+;                 bit 5: P0783
+;                 bit 4: P0711
+;                 bit 3: P1399
+;                 bit 2: P1291
+;                 bit 1: P0455
+;                 bit 0: P0442
+FaultMem16       equ $0163        ; $F8163
+;                 bit 7: fault row $BF, no P-code
+;                 bit 6: P1290
+;                 bit 5: P0147
+;                 bit 4: fault row $BC, no P-code
+;                 bit 3: P1486
+;                 bit 2: P1398
+;                 bit 1: fault row $B9, no P-code
+;                 bit 0: P1494
+FaultMem17       equ $0164        ; $F8164
+;                 bit 7: P1495
+;                 bit 6: P0157
+;                 bit 5: P0151
+;                 bit 4: P0432
+;                 bit 3: P0310
+;                 bit 2: P0309
+;                 bit 1: P0308
+;                 bit 0: P0307
+FaultMem19       equ $0166        ; $F8166
+;                 bit 7: fault row $C7, no P-code
+;                 bit 6: fault row $C6, no P-code
+;                 bit 5: P1498
+;                 bit 4: fault row $C4, no P-code
+;                 bit 3: P1484
+;                 bit 2: P0139
+;                 bit 1: P0153
+;                 bit 0: P0133
 FaultList5       equ $016E        ; $F816E
 FaultList6       equ $016F        ; $F816F
 FaultListLast    equ $0170        ; $F8170
@@ -764,11 +872,29 @@ FaultSet0B       equ $0227        ; $F8227
 ;                 bit 2: fault row $52, no P-code
 ;                 bit 1: fault row $51, no P-code
 ;                 bit 0: P0208
+FaultSet0C       equ $0228        ; $F8228
+;                 bit 7: P0411
+;                 bit 6: P0304
+;                 bit 5: P0303
+;                 bit 4: P0302
+;                 bit 3: P0301
+;                 bit 2: P0300
+;                 bit 1: P0141
+;                 bit 0: P0139
 BusModuleFlags   equ $0229        ; $F8229
 ;                 bit 7: transmission module message seen on the bus (CcdReceive, PciReceive)
 ;                 bit 6: new transmission status received (TransBusStatus), not handled yet by TransMilRequest
 ;                 bit 1: body/transmission bus message timed out (BodyBusTimeout); cleared by each received message
 ;                 bit 0: transmission fault with a MIL request pending (TransMilRequest, TransFaultStore)
+FaultSet0E       equ $022A        ; $F822A
+;                 bit 7: P0158
+;                 bit 6: P0138
+;                 bit 5: P0161
+;                 bit 4: P0155
+;                 bit 3: P0159
+;                 bit 2: P0153
+;                 bit 1: P0174
+;                 bit 0: P0175
 FaultSet0F       equ $022B        ; $F822B
 ;                 bit 7: P0171
 ;                 bit 6: P0172
@@ -778,6 +904,24 @@ FaultSet0F       equ $022B        ; $F822B
 ;                 bit 2: P1899
 ;                 bit 1: P0441
 ;                 bit 0: P0420
+FaultSet10       equ $022C        ; $F822C
+;                 bit 7: fault row $8F, no P-code
+;                 bit 6: fault row $8E, no P-code
+;                 bit 5: fault row $8D, no P-code
+;                 bit 4: fault row $8C, no P-code
+;                 bit 3: P1487
+;                 bit 2: P1294
+;                 bit 1: P0700
+;                 bit 0: P1295
+FaultSet11       equ $022D        ; $F822D
+;                 bit 7: P1296
+;                 bit 6: fault row $86, no P-code
+;                 bit 5: P1390
+;                 bit 4: P0121
+;                 bit 3: P1298
+;                 bit 2: P0160
+;                 bit 1: P0140
+;                 bit 0: P0125
 SensorFaultFlags2 equ $022E        ; $F822E
 ;                 bit 7: fuel level sender fault (FuelSenderMonitor)
 ;                 bit 3: upstream O2 sensor 1 circuit fault (P0131 or P0132): sensor not used
