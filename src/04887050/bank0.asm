@@ -3504,8 +3504,8 @@ KnockCylRetardMaxSteps:
         dc.b    $BA
 KnockCylRetardOffset:
         dc.b    $01                                      ; Per-cylinder knock retard: offset subtracted from the half-value
-EgrZeroPositionInit:
-        dc.b    $1C                                      ; Start value of the learned EGR closed position EgrZeroPos
+KnockNoiseInit0:
+        dc.b    $1C                                      ; Reset start value of the learned knock noise KnockLearnedNoise0, first of the five bytes $1CF9-$1CFD that Reset copies to KnockLearnedNoise0 and the four bytes after it (KnockThresholdCalc reads them, KnockCylinderRetard updates them by rpm band); formerly labeled EgrZeroPositionInit
         dc.b    $1C,$1C,$3A,$3A,$FF,$FF,$FF,$0E,$00
 
 ;---------------------------------------------------------------------------------------------------
@@ -18266,8 +18266,8 @@ L0CA8E:
         CLR     $003A,Z
         CLR     $003B,Z
         CLR     $003C,Z
-        LDAA    >EgrZeroPositionInit
-        STAA    <EgrZeroPos,Z
+        LDAA    >KnockNoiseInit0
+        STAA    <KnockLearnedNoise0,Z
         LDAA    $1CFA
         STAA    $12,Z
         LDAA    $1CFB

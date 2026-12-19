@@ -29,7 +29,7 @@ IacBaroRef       equ $000C        ; $F800C
 Baro             equ $000D        ; $F800D
 FlexEthanol      equ $000E        ; $F800E
 CamCrankSyncCount equ $0010        ; $F8010
-EgrZeroPos       equ $0011        ; $F8011
+KnockLearnedNoise0 equ $0011        ; $F8011
 SegmentTimePair2 equ $0016        ; $F8016
 MisfirePeriod11  equ $0018        ; $F8018
 SegmentTimePair3 equ $001A        ; $F801A
@@ -441,9 +441,9 @@ StartFlags       equ $0153        ; $F8153
 ;                 bit 0: air temperature sensor reading out of range at start, second kind (ProcessAirTemp)
 PspSwitch668     equ $015A        ; $F815A
 O2InactiveTimer  equ $015D        ; $F815D
-KnockSample6CE   equ $0161        ; $F8161
-KnockSample6CF   equ $0162        ; $F8162
-KnockSample6D0   equ $0163        ; $F8163
+KnockChannel1Filtered equ $0161        ; $F8161
+KnockChannel2Filtered equ $0162        ; $F8162
+KnockSensorCheckCounter equ $0163        ; $F8163
 HwErrorFlags     equ $0165        ; $F8165
 CamCrankCount689 equ $0167        ; $F8167
 CalcSpark6D3     equ $0168        ; $F8168
@@ -720,8 +720,8 @@ ThrottleState    equ $031F        ; $F831F
 ;                 bit 3: closed position taken from the calibration default, probably (ThrottleClosedLearn only)
 ;                 bit 1: set by a diagnostic bus request (BusDataRequest), cleared by IdleRpmTarget or another request; probably a test hold of idle and spark
 ;                 bit 0: idle: closed throttle and vehicle speed below IdleRollSpeed (IdleStateUpdate)
-KnockSampleA89   equ $0320        ; $F8320
-KnockSampleA8A   equ $0321        ; $F8321
+KnockChannel1Raw equ $0320        ; $F8320
+KnockChannel2Raw equ $0321        ; $F8321
 KnockSignal      equ $0322        ; $F8322
 KnockThresholdNow equ $0323        ; $F8323
 ManifoldVacuum   equ $0324        ; $F8324
@@ -779,12 +779,12 @@ KnockNoiseLowerBound equ $0371        ; $F8371
 KnockEventCount  equ $0372        ; $F8372
 KnockRetardMax   equ $0374        ; $F8374
 KnockSignalLearn equ $0375        ; $F8375
-KnockSampleDAC   equ $0376        ; $F8376
-KnockSampleDAD   equ $0377        ; $F8377
-KnockSampleDAE   equ $0378        ; $F8378
-KnockSampleDAF   equ $0379        ; $F8379
-KnockSampleDB0   equ $037A        ; $F837A
-KnockSampleDB1   equ $037B        ; $F837B
+KnockRetardSlot0 equ $0376        ; $F8376
+KnockRetardSlot1 equ $0377        ; $F8377
+KnockRetardSlot2 equ $0378        ; $F8378
+KnockRetardSlot3 equ $0379        ; $F8379
+KnockRetardSlot4 equ $037A        ; $F837A
+KnockRetardSlot5 equ $037B        ; $F837B
 KnockLearnCellIndex equ $037C        ; $F837C
 KnockSensorSignalMin equ $037D        ; $F837D
 MtvFlags         equ $037E        ; $F837E

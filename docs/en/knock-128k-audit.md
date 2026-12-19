@@ -24,6 +24,8 @@ Scope includes exact stock 04887050 (1996) and 05293013AC (1997). The source rev
 | SparkAdvanceD11 | F8612 | F8620 | spark angle input to timer calculation |
 | KnockSensorCheck | F837D | F8397 | lower filtered-signal diagnostic threshold; produced by misleadingly named KnockRetardMaxRpm |
 
+Applied 2026-12-19 for 04887050, 04887051, 05293013AC and 05293014AC (hand annotations of families A and B in neon-sbec3-firmware, carried by `tools/port.py`; regenerated sources rebuild byte-identical): KnockChannel1Filtered, KnockChannel2Filtered, KnockSensorCheckCounter, KnockChannel1Raw, KnockChannel2Raw and KnockRetardSlot0..5 replace the reference-suffix labels in the first column. The reference image, family C and the other part numbers keep their labels; these roles were not checked there.
+
 Direct symbol cross-references in both bank0/bank1 sources: raw and filtered bytes and countdown accessed by KnockSample; limits written by KnockNoiseCalc and read by KnockCylinderRetard. Slot bytes cleared explicitly by KnockSample and accessed via indexed operations by KnockSample and KnockLearn (clear, sum with signed-overflow clamp, decrement toward zero). Filter update is ADD B followed by ROR B, i.e. floor((raw+old)/2) with carry retained. Countdown value 1 is not written back on the check path: repeated checks can occur until high-load reload. Fault flags and indirect aliases need lifecycle review. Names are proposals, not changes to symbols.
 
 ## Indexed domains
@@ -142,7 +144,7 @@ Reset initializes five background-noise bytes from contiguous ROM bytes:
 | RAM learned noise | F8011..F8015 | F8013..F8017 |
 | bytes | 1C 1C 1C 3A 3A | 1C 1C 1C 3A 3A |
 
-The first byte of each ROM/RAM range is currently labeled EgrZeroPositionInit/EgrZeroPos. Direct source references in each bank0/bank1 pair show EgrZeroPos only written at Reset; KnockThresholdCalc reads the five-byte array and KnockCylinderRetard updates it by RPM-band selection. Candidate names KnockNoiseInit0 / KnockLearnedNoise0 and array KnockLearnedNoise[5]. This is a confirmed knock role; exclusive ownership and other family EGR semantics require indirect-access and variant review. Do not globally rename all EgrZeroPos symbols. Check XDF/category/hand annotations for the mislabeled first ROM byte and four neighboring unlabeled bytes; document stock initializer values without changing them. Distinguish these positive background-noise samples from the ten signed retard cells.
+The first byte of each ROM/RAM range was labeled EgrZeroPositionInit/EgrZeroPos until 2026-12-19; on the four A/B images it is now KnockNoiseInit0/KnockLearnedNoise0 (scalar category Knock in the XDF). Direct source references in each bank0/bank1 pair show EgrZeroPos only written at Reset; KnockThresholdCalc reads the five-byte array and KnockCylinderRetard updates it by RPM-band selection. Candidate names KnockNoiseInit0 / KnockLearnedNoise0 and array KnockLearnedNoise[5]. This is a confirmed knock role; exclusive ownership and other family EGR semantics require indirect-access and variant review. Do not globally rename all EgrZeroPos symbols. Check XDF/category/hand annotations for the mislabeled first ROM byte and four neighboring unlabeled bytes; document stock initializer values without changing them. Distinguish these positive background-noise samples from the ten signed retard cells.
 
 - [ ] Verify reset cold/warm branch entry and indirect aliases, including diagnostic descriptors and EEPROM/NV lifecycle for both arrays.
 - [ ] Check all KnockRpmBand callers and Scratch6 interrupt liveness; add exact-ROM counter threshold, recovery/clamp, index 0..9 and noise initialization/read/update fixtures to the consolidated pending test batch. CI held.
@@ -267,3 +269,19 @@ At 18054..18085 the source contains 25 (test ID, dispatch byte offset) pairs; of
 
 - [ ] Reconcile ConditionBelow and success-polarity labels across metadata, engineering docs and relevant XDF descriptions; verify other condition families independently.
 - [ ] Verify 1997 mode 06 boundary in exact-ROM isolated fixtures, including normal descriptor matches and rejection of unsupported values; no hardware testing of malformed requests. Continue bounded indexed-write provenance, prioritizing unreviewed PIT/OBD stores. CI held.
+
+## Documentation audit checklist (TODO 118-120)
+
+Cross-project pass on the knock subsystem, started 2026-12-19. Sources compared: ReCore
+dinofuel-128k 6f52552, neon-sbec3-firmware main 7a0e3a4, turbonator-wiki 9b60711, the annotation
+port tables and XDFs of neon-sbec3-firmware. Scripts were run locally and not committed.
+
+| Check | Scope | Result | Status |
+|---|---|---|---|
+| Symbol name followed by a $ address in prose (`Name ... $addr`, within 24 characters) | Markdown in all three repositories, DokuWiki pages | 9 pairs flagged. All of them are instruction addresses inside another routine, RAM data next to a routine name, or values (for example $2000 rpm). No wrong address. | done |
+| ReCore and neon annotation tables (labels, ram, by part number) | 11 parts plus the reference | Identical, except `05269854` ram.json: neon had 214 more names, 4 of them knock (`KnockSample6D0`, `KnockSampleA89`, `KnockSampleA8A`, `KnockLearnCellIndex`); copied to ReCore 2026-12-19 (owner decision) | done |
+| XDF knock items against annotation tables | 04887050, 04887051, 05293013AC, 05293014AC, 05007038, 05293148AA | 49/49/49/49/53/53 items. Every name exists in the part's annotations. Data addresses follow the table header (1D +3, 2D +12) on all six parts. | done |
+| Knock names in prose missing from every annotation table | all three repositories | Only the proposed names of this document (KnockChannel1/2Raw, KnockChannel1/2Filtered, KnockSensorCheckCounter, KnockRetardSlot0..5, KnockLearnedNoise0, KnockNoiseInit0), and `KnockRetardIncrProduct` on an FCC wiki page (other controller, out of scope) | see next row |
+| Proposed renames applied to the annotations | 04887050, 04887051, 05293013AC, 05293014AC | Applied 2026-12-19 (owner decision): hand ram/tables annotations of families A and B, ports, sources, XDFs and catalogues regenerated; the only source changes are the renamed symbols, and all images rebuild byte-identical. Family C, the reference and the 256 KB images keep their labels (roles not checked there). | done |
+| Units, scaling, signedness, bit definitions | knock tables, scalars and RAM | not checked yet | open |
+| Call relationships and descriptions | knock routines | not checked yet | open |

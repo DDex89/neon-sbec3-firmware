@@ -6246,9 +6246,9 @@
    "size": 1
   },
   "1D11": {
-   "name": "EgrZeroPositionInit",
-   "desc": "Start value of the learned EGR closed position EgrZeroPos",
-   "category": "EGR",
+   "name": "KnockNoiseInit0",
+   "desc": "Reset start value of the learned knock noise KnockLearnedNoise0, first of the five bytes $1D11-$1D15 that Reset copies to KnockLearnedNoise0 and the four bytes after it (KnockThresholdCalc reads them, KnockCylinderRetard updates them by rpm band); formerly labeled EgrZeroPositionInit",
+   "category": "Knock",
    "size": 1
   },
   "066B": {

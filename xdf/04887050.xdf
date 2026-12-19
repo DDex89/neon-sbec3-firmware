@@ -16955,9 +16955,9 @@
   </MATH>
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x3C2" flags="0x0">
-  <title>EgrZeroPositionInit</title>
-  <description>Start value of the learned EGR closed position EgrZeroPos $1CF9</description>
-  <CATEGORYMEM index="0" category="48" />
+  <title>KnockNoiseInit0</title>
+  <description>Reset start value of the learned knock noise KnockLearnedNoise0, first of the five bytes $1CF9-$1CFD that Reset copies to KnockLearnedNoise0 and the four bytes after it (KnockThresholdCalc reads them, KnockCylinderRetard updates them by rpm band); formerly labeled EgrZeroPositionInit $1CF9</description>
+  <CATEGORYMEM index="0" category="22" />
   <EMBEDDEDDATA mmedaddress="0x1CF9" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>

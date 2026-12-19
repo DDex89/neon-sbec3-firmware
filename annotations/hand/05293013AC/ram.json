@@ -11,5 +11,17 @@
  "038A": "KnockNoiseUpperBound",
  "038B": "KnockNoiseLowerBound",
  "0389": "KnockNoiseFilterWeight",
- "0397": "KnockSensorSignalMin"
+ "0397": "KnockSensorSignalMin",
+ "0013": "KnockLearnedNoise0",
+ "0197": "KnockChannel1Filtered",
+ "0198": "KnockChannel2Filtered",
+ "0199": "KnockSensorCheckCounter",
+ "0337": "KnockChannel1Raw",
+ "0338": "KnockChannel2Raw",
+ "0390": "KnockRetardSlot0",
+ "0391": "KnockRetardSlot1",
+ "0392": "KnockRetardSlot2",
+ "0393": "KnockRetardSlot3",
+ "0394": "KnockRetardSlot4",
+ "0395": "KnockRetardSlot5"
 }

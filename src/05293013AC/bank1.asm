@@ -8047,9 +8047,9 @@ KnockSample:
 L155F2:
         BRCLR   >ADCSTAT_L,Z,#$04,L155F2
         LDAA    >RJURR1_L,Z
-        STAA    >KnockSampleA89,Z
+        STAA    >KnockChannel1Raw,Z
         LDAB    >RJURR2_L,Z
-        STAB    >KnockSampleA8A,Z
+        STAB    >KnockChannel2Raw,Z
         BRCLR   $031F,#$40,L15614
         CBA
         BCC     L15614
@@ -8060,17 +8060,17 @@ L15614:
         LDAB    >Map,Z
         CMPB    >KnockMapThreshold,Z
         BCC     L1562E
-        LDAA    >KnockSample6D0,Z
+        LDAA    >KnockSensorCheckCounter,Z
         DECA
         BEQ     L15634
 L1562E:
-        STAA    >KnockSample6D0,Z
+        STAA    >KnockSensorCheckCounter,Z
         BRA     L15682
 L15634:
-        LDAB    >KnockSampleA89,Z
-        ADDB    >KnockSample6CE,Z
+        LDAB    >KnockChannel1Raw,Z
+        ADDB    >KnockChannel1Filtered,Z
         RORB
-        STAB    >KnockSample6CE,Z
+        STAB    >KnockChannel1Filtered,Z
         CMPB    >KnockSignalMax
         BCC     L1564E
         CMPB    >KnockSensorSignalMin,Z
@@ -8080,10 +8080,10 @@ L1564E:
         BSET    >HwErrorFlags,Z,#$40
 L15658:
         BRCLR   $031F,#$40,L15682
-        LDAB    >KnockSampleA8A,Z
-        ADDB    >KnockSample6CF,Z
+        LDAB    >KnockChannel2Raw,Z
+        ADDB    >KnockChannel2Filtered,Z
         RORB
-        STAB    >KnockSample6CF,Z
+        STAB    >KnockChannel2Filtered,Z
         CMPB    >KnockSignalMax
         BCC     L15678
         CMPB    >KnockSensorSignalMin,Z
@@ -8101,12 +8101,12 @@ L15682:
         BRSET   >FaultSet06,Z,#$08,L156A6                ; bit 3: fault row $3B, no P-code
         BRCLR   >FaultSet0B,Z,#$08,L156C2                ; bit 3: fault row $53, no P-code
 L156A6:
-        CLR     >KnockSampleDAC,Z
-        CLR     >KnockSampleDAD,Z
-        CLR     >KnockSampleDAE,Z
-        CLR     >KnockSampleDAF,Z
-        CLR     >KnockSampleDB0,Z
-        CLR     >KnockSampleDB1,Z
+        CLR     >KnockRetardSlot0,Z
+        CLR     >KnockRetardSlot1,Z
+        CLR     >KnockRetardSlot2,Z
+        CLR     >KnockRetardSlot3,Z
+        CLR     >KnockRetardSlot4,Z
+        CLR     >KnockRetardSlot5,Z
         LBRA    L1575C
 L156C2:
         LDAA    >KnockSignal,Z

@@ -190,6 +190,12 @@
   "03D1": {
    "name": "FanIdleBusTempMax",
    "desc": "Fan at idle (FanIdleState): unless Options0325 bit 5, Options0321 bit 5 or BusModuleFlags bit 0 is set, the bus temperature must be below this value; no EquipmentFlags test in families A and B"
+  },
+  "1CF9": {
+   "name": "KnockNoiseInit0",
+   "desc": "Reset start value of the learned knock noise KnockLearnedNoise0, first of the five bytes $1CF9-$1CFD that Reset copies to KnockLearnedNoise0 and the four bytes after it (KnockThresholdCalc reads them, KnockCylinderRetard updates them by rpm band); formerly labeled EgrZeroPositionInit",
+   "category": "Knock",
+   "size": 1
   }
  }
 }
