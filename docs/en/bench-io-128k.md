@@ -56,6 +56,22 @@ the O2 sensors out of closed loop (`O2ActiveFlags`); air temperature reports P01
   ICR = $B340 moves PAIF to the top (`Isr_GPT_PAI`, $05114). Reset writes $65 (the other edge)
   instead when the pin is high at power-up; the interrupt writes $75 again. The interrupt only
   acts when the accumulator has overflowed (PAOVF, TFLG2 bit 5) since it was last cleared.
+- Stopped engine: `CalcEngineRpm` ends every main-loop pass while the engine is stopped with
+  `CLR PACNT` and `CLRW TFLG1`, and `OcOutputsReset` ends with `CLRW TFLG1`. `CLRW` only writes
+  (CPU16 Reference Manual 8.2.2.2), and a GPT flag clears only when it was read as 1 and then
+  written 0 (Motorola EB265). So these writes clear only flags already read since the last write
+  of the register; PAOVF, which only the cam interrupt reads, stays set. After any stop longer
+  than 256 TCNT counts (about 244 µs) of active level, the first cam edge therefore finds PAOVF
+  set and synchronises at once (about 42 ms after the first crank edge in the bench model).
+  The same two `CLRW TFLG1` are in 04887050/04887051, 05007038, 05269854, 05293013AC/05293014AC
+  and 05293148AA; 05269833AH has the one in `OcOutputsReset`. 05269833AI/AJ replace it with
+  `BCLR TFLG1,#$70`, a read-modify-write that does clear OC2F-OC4F, and the 1997 images clear
+  PAIF in the stopped path with `BCLR TFLG2,#$10`. All other writes to TFLG1/TFLG2 in all twelve
+  images read the register first (`LDAA`/`EORA`/`STAA` or `BCLR`). The re-enable of OC2-OC4 in
+  `Isr_GPT_IC1` ($04A0A on 04887050) sets the TMSK1 bit and then clears the flag by read and
+  write; in the bench model the OC4 flag is already set there at the first enable after a start
+  (once per run in the 800 and 1500 rpm relay cases), inside the IC1 interrupt, where it cannot
+  be taken before the clear.
 - `CylinderCount` = 4; `EngineRpm` = `RpmPeriodConstant` ($000E4E1C) / `RefPeriod`.
 - Synchronisation: at a cam edge with no sync yet, `CrankSyncFlags` becomes $84 (synchronised).
   At every cam edge the crank pin level (PORTGP bit 0) sets the cylinder index (low 0, high 2)
