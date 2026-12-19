@@ -72,6 +72,15 @@ PurgeCellRichFlags equ $0061        ; $F8061
 ;                 bit 0: read by PurgeCellCheck
 SparkOcTime2     equ $0064        ; $F8064
 SparkOcTime3     equ $0065        ; $F8065
+FaultMem13       equ $008A        ; $F808A
+;                 bit 7: fault row $97, no P-code
+;                 bit 6: fault row $96, no P-code
+;                 bit 5: fault row $95, no P-code
+;                 bit 4: P0740
+;                 bit 3: P0144
+;                 bit 2: P1496
+;                 bit 1: P1299
+;                 bit 0: P0143
 MonStatusO2Sensor4 equ $00A4        ; $F80A4
 ;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 10) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
 ;                 bit 4: P0161 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
@@ -370,11 +379,29 @@ FaultSet0B       equ $013E        ; $F813E
 ;                 bit 2: fault row $52, no P-code
 ;                 bit 1: fault row $51, no P-code
 ;                 bit 0: P0208
+FaultSet0C       equ $013F        ; $F813F
+;                 bit 7: P0411
+;                 bit 6: P0304
+;                 bit 5: P0303
+;                 bit 4: P0302
+;                 bit 3: P0301
+;                 bit 2: P0300
+;                 bit 1: P0141
+;                 bit 0: P0139
 BusModuleFlags   equ $0140        ; $F8140
 ;                 bit 7: transmission module message seen on the bus (CcdReceive, PciReceive)
 ;                 bit 6: new transmission status received (TransBusStatus), not handled yet by TransMilRequest
 ;                 bit 1: body/transmission bus message timed out (BodyBusTimeout); cleared by each received message
 ;                 bit 0: transmission fault with a MIL request pending (TransMilRequest, TransFaultStore)
+FaultSet0E       equ $0141        ; $F8141
+;                 bit 7: P0158
+;                 bit 6: P0138
+;                 bit 5: P0161
+;                 bit 4: P0155
+;                 bit 3: P0159
+;                 bit 2: P0153
+;                 bit 1: P0174
+;                 bit 0: P0175
 FaultSet0F       equ $0142        ; $F8142
 ;                 bit 7: P0171
 ;                 bit 6: P0172
@@ -393,6 +420,15 @@ FaultSet10       equ $0143        ; $F8143
 ;                 bit 2: P1294
 ;                 bit 1: P0700
 ;                 bit 0: P1295
+FaultSet11       equ $0144        ; $F8144
+;                 bit 7: P1296
+;                 bit 6: fault row $86, no P-code
+;                 bit 5: P1390
+;                 bit 4: P0121
+;                 bit 3: P1298
+;                 bit 2: P0160
+;                 bit 1: P0140
+;                 bit 0: P0125
 SensorFaultFlags2 equ $0145        ; $F8145
 ;                 bit 7: fuel level sender fault (FuelSenderMonitor)
 ;                 bit 3: upstream O2 sensor 1 circuit fault (P0131 or P0132): sensor not used
@@ -408,6 +444,15 @@ FaultSet13       equ $0146        ; $F8146
 ;                 bit 2: P1496
 ;                 bit 1: P1299
 ;                 bit 0: P0143
+FaultSet16       equ $0149        ; $F8149
+;                 bit 7: fault row $BF, no P-code
+;                 bit 6: P1290
+;                 bit 5: P0147
+;                 bit 4: fault row $BC, no P-code
+;                 bit 3: P1486
+;                 bit 2: P1398
+;                 bit 1: P1488
+;                 bit 0: P1494
 FaultSet17       equ $014A        ; $F814A
 ;                 bit 7: P1495
 ;                 bit 6: P0157

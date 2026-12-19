@@ -8909,7 +8909,7 @@ L064BA:
         LDAA    >FaultSet06,Z
         BITA    #$10
         BNE     L06578
-        LDAA    $0174,Z
+        LDAA    >FaultSet11,Z
         BITA    #$10
         BNE     L06578
         STAB    >Scratch0,Z
@@ -9033,7 +9033,7 @@ L0663C:
         LDAA    >FaultSet06,Z
         BITA    #$10
         BNE     L06706
-        LDAA    $0174,Z
+        LDAA    >FaultSet11,Z
         BITA    #$10
         BNE     L06706
         BRSET   >Scratch1,Z,#$FF,L066BA
@@ -10310,7 +10310,7 @@ L073AE:
         LDAA    >FaultSet02,Z
         BITA    #$CC
         LBNE    L074FC
-        LDAA    $0174,Z
+        LDAA    >FaultSet11,Z
         BITA    #$10
         LBNE    L074FC
         LDAA    >FaultSet06,Z
@@ -10439,7 +10439,7 @@ HotEngineEnrichCalc:
         LDAA    >FaultSet06,Z
         BITA    #$10
         BNE     L0756E
-        LDAA    $0174,Z
+        LDAA    >FaultSet11,Z
         BITA    #$10
         BNE     L0756E
         BRSET   >O2ActiveFlags,Z,#$80,L0756E             ; bit 7: upstream O2 sensor 1 active: output passed O2ActiveLow (latched, cleared when closed loop restarts)
@@ -12924,9 +12924,9 @@ L08FAC:
         BRA     L08FD4
 L08FB2:
         BRCLR   >Options031E,#$20,L08FD4                 ; bit 5: downstream O2 sensor 2 fitted (ClosedLoopManager, O2HeaterMonitor, O2DownResponseMonitor, O2UpdateDownstream)
-        BRSET   $016F,Z,#$01,L08FD0
-        BRSET   $0171,Z,#$40,L08FD0
-        BRSET   $0174,Z,#$02,L08FD0
+        BRSET   >FaultSet0C,Z,#$01,L08FD0                ; bit 0: P0139
+        BRSET   >FaultSet0E,Z,#$40,L08FD0                ; bit 6: P0138
+        BRSET   >FaultSet11,Z,#$02,L08FD0                ; bit 1: P0140
         BRCLR   >SensorFaultFlags2,Z,#$10,L08FD6
 L08FD0:
         BCLR    >O2ActiveFlags,Z,#$22                    ; bit 5: downstream O2 sensor 1 active: output passed O2DownActiveLow; bit 1: sensor of bit 5 active now: set with bit 5, cleared with it on a circuit fault (SensorFaultFlags2 bit 1), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
@@ -12942,10 +12942,10 @@ L08FEE:
         BRA     L09012
 L08FF4:
         BRCLR   >Options031E,#$10,L09012                 ; bit 4: downstream O2 sensor 1 fitted (ClosedLoopManager, O2HeaterMonitor, O2UpdateDownstream)
-        LDAA    $0171,Z
+        LDAA    >FaultSet0E,Z
         BITA    #$88
         BNE     L0900E
-        BRSET   $0174,Z,#$04,L0900E
+        BRSET   >FaultSet11,Z,#$04,L0900E                ; bit 2: P0160
         BRCLR   >FaultSet17,Z,#$40,L09014                ; bit 6: P0157
 L0900E:
         BCLR    >O2ActiveFlags,Z,#$11                    ; bit 4: downstream O2 sensor 2 active (as bit 5); bit 0: sensor of bit 4 active now: set with bit 4, cleared with it on a circuit fault (SensorFaultFlags2 bit 0), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
@@ -16640,7 +16640,7 @@ IdleMapLoop:
         LDAB    >FaultSet02,Z
         ANDB    #$CC
         LBNE    L0B7DA
-        BRSET   $0174,Z,#$10,L0B7DA
+        BRSET   >FaultSet11,Z,#$10,L0B7DA                ; bit 4: P0121
         BRSET   >Scratch8,Z,#$01,L0B7DA
         BRSET   >Options0325,#$20,L0B7A0                 ; bit 5: manual transmission: the gear state, park/neutral and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, IdleRpmTarget and others); set in 05293013AC
         BRCLR   >DriveFlags,Z,#$20,L0B7DA                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
@@ -17379,7 +17379,7 @@ IdleStateFlags:
 L0BEF2:
         BSET    >Scratch8,Z,#$01
 L0BEF6:
-        BRSET   $0174,Z,#$40,L0BF04
+        BRSET   >FaultSet11,Z,#$40,L0BF04                ; bit 6: fault row $86, no P-code
         LDAA    >FaultSet0A,Z
         ANDA    #$0C
         BEQ     L0BF08
@@ -21966,7 +21966,7 @@ L0F23E:
         LDAB    >FaultSet12,Z
         BITB    #$F0
         BNE     L0F2C4
-        BRSET   $0174,Z,#$10,L0F2C4
+        BRSET   >FaultSet11,Z,#$10,L0F2C4                ; bit 4: P0121
         LDAA    >FaultSet09,Z
         BITA    #$06
         BNE     L0F2C4
@@ -21974,10 +21974,10 @@ L0F23E:
         LDAA    >FaultSet06,Z
         BITA    #$50
         BNE     L0F2C4
-        LDAA    $0171,Z
+        LDAA    >FaultSet0E,Z
         BITA    #$C0
         BNE     L0F2C4
-        LDAA    $0174,Z
+        LDAA    >FaultSet11,Z
         BITA    #$06
         BNE     L0F2C4
         LDAA    >SensorFaultFlags2,Z

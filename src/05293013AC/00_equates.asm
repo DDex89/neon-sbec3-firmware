@@ -72,6 +72,15 @@ PurgeCellRichFlags equ $0062        ; $F8062
 ;                 bit 0: read by PurgeCellCheck
 SparkOcTime2     equ $0065        ; $F8065
 SparkOcTime3     equ $0066        ; $F8066
+FaultMem03       equ $007B        ; $F807B
+;                 bit 7: fault row $17, no P-code
+;                 bit 6: fault row $16, no P-code
+;                 bit 5: P0201
+;                 bit 4: P0202
+;                 bit 3: P0203
+;                 bit 2: P0443
+;                 bit 1: P0403
+;                 bit 0: fault row $10, no P-code
 FaultMem05       equ $007D        ; $F807D
 ;                 bit 7: P1297
 ;                 bit 6: fault row $26, no P-code
@@ -90,6 +99,24 @@ FaultMem07       equ $007F        ; $F807F
 ;                 bit 2: P0753
 ;                 bit 1: P1696
 ;                 bit 0: P1697
+FaultMem13       equ $008B        ; $F808B
+;                 bit 7: fault row $97, no P-code
+;                 bit 6: fault row $96, no P-code
+;                 bit 5: fault row $95, no P-code
+;                 bit 4: P0740
+;                 bit 3: P0144
+;                 bit 2: P1496
+;                 bit 1: P1299
+;                 bit 0: P0143
+FaultMem17       equ $008F        ; $F808F
+;                 bit 7: P1495
+;                 bit 6: P0157
+;                 bit 5: P0151
+;                 bit 4: P0432
+;                 bit 3: P0310
+;                 bit 2: P0309
+;                 bit 1: P0308
+;                 bit 0: P0307
 MonStatusO2Sensor4 equ $00AC        ; $F80AC
 ;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 10) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
 ;                 bit 4: P0161 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
@@ -412,11 +439,29 @@ FaultSet0B       equ $016E        ; $F816E
 ;                 bit 2: fault row $52, no P-code
 ;                 bit 1: fault row $51, no P-code
 ;                 bit 0: P0208
+FaultSet0C       equ $016F        ; $F816F
+;                 bit 7: P0411
+;                 bit 6: P0304
+;                 bit 5: P0303
+;                 bit 4: P0302
+;                 bit 3: P0301
+;                 bit 2: P0300
+;                 bit 1: P0141
+;                 bit 0: P0139
 BusModuleFlags   equ $0170        ; $F8170
 ;                 bit 7: transmission module message seen on the bus (CcdReceive, PciReceive)
 ;                 bit 6: new transmission status received (TransBusStatus), not handled yet by TransMilRequest
 ;                 bit 1: body/transmission bus message timed out (BodyBusTimeout); cleared by each received message
 ;                 bit 0: transmission fault with a MIL request pending (TransMilRequest, TransFaultStore)
+FaultSet0E       equ $0171        ; $F8171
+;                 bit 7: P0158
+;                 bit 6: P0138
+;                 bit 5: P0161
+;                 bit 4: P0155
+;                 bit 3: P0159
+;                 bit 2: P0153
+;                 bit 1: P0174
+;                 bit 0: P0175
 FaultSet0F       equ $0172        ; $F8172
 ;                 bit 7: P0171
 ;                 bit 6: P0172
@@ -435,6 +480,15 @@ FaultSet10       equ $0173        ; $F8173
 ;                 bit 2: P1294
 ;                 bit 1: P0700
 ;                 bit 0: P1295
+FaultSet11       equ $0174        ; $F8174
+;                 bit 7: P1296
+;                 bit 6: fault row $86, no P-code
+;                 bit 5: P1390
+;                 bit 4: P0121
+;                 bit 3: P1298
+;                 bit 2: P0160
+;                 bit 1: P0140
+;                 bit 0: P0125
 SensorFaultFlags2 equ $0175        ; $F8175
 ;                 bit 7: fuel level sender fault (FuelSenderMonitor)
 ;                 bit 3: upstream O2 sensor 1 circuit fault (P0131 or P0132): sensor not used
@@ -450,6 +504,15 @@ FaultSet13       equ $0176        ; $F8176
 ;                 bit 2: P1496
 ;                 bit 1: P1299
 ;                 bit 0: P0143
+FaultSet16       equ $0179        ; $F8179
+;                 bit 7: fault row $BF, no P-code
+;                 bit 6: P1290
+;                 bit 5: P0147
+;                 bit 4: fault row $BC, no P-code
+;                 bit 3: P1486
+;                 bit 2: P1398
+;                 bit 1: P1488
+;                 bit 0: P1494
 FaultSet17       equ $017A        ; $F817A
 ;                 bit 7: P1495
 ;                 bit 6: P0157
