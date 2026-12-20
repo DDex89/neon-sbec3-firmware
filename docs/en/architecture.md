@@ -44,8 +44,11 @@ main-loop pass and checked at reset to tell a warm restart from a cold start.
 Single bits of RAM flag bytes are described in `annotations/bits.json`. The generator writes the
 meaning after every `BSET`/`BCLR`/`BRSET`/`BRCLR` on such a bit and under the byte in
 `00_equates.asm`. The bits of `FaultSet00-1B` and `FaultMem00-1B` come from the fault table itself:
-each row gives its byte, its bit and its P-code. The byte is found by its address (FaultSet00/FaultMem00
-+ offset in this image's RAM names), not by its name. On every image each bitmap byte is named
+each row gives its byte, its bit and its P-code. The byte is found by its address, not by its name: the generator
+reads FaultSet00/FaultMem00 from the ReportFault code (`LDE #mem` ... `ADDE #set`, `SUBE #mem`) and
+finds the fault table by its row structure; the annotations are only a cross-check, and a
+disagreement is printed as a warning (`tools/fault_helpers.py` `resolve_fault_layout`). An image
+without that code form falls back to the annotated table and the RAM names FaultSet00/FaultMem00. On every image each bitmap byte is named
 `FaultSetNN`/`FaultMemNN` by its offset; on the 128 KiB images the bytes at offsets 5, $0D and $12
 carried reference names (`FaultSet12`, `BusModuleFlags`, `SensorFaultFlags2`) until 2026-12-20.
 

@@ -25,7 +25,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 from analyse import Analysis
 from syntax16 import format_insn
 import caltables
-from fault_helpers import fault_table_bounds, fault_row_code, fault_bits
+from fault_helpers import resolve_fault_layout, fault_row_code, fault_bits
 
 BANK = 0x10000
 ANN = os.path.join(ROOT, "annotations")
@@ -150,8 +150,10 @@ class Names:
                     for b, value in values.items()
                 })
             self.bits = bits
-        self.fault_table = fault_table_bounds(data, own("tables.json"))
-        self.bits.update(fault_bits(data, self.fault_table, self.ram))
+        self.fault_table, fault_bases, fault_warnings = resolve_fault_layout(data, own("tables.json"), self.ram)
+        for w in fault_warnings:
+            print("warning: %s" % w, file=sys.stderr)
+        self.bits.update(fault_bits(data, self.fault_table, self.ram, fault_bases))
 
     def name(self, a):
         if a in self.labels_ann:

@@ -1,5 +1,6 @@
 import unittest
-from fault_helpers import fault_table_bounds, fault_row_code, fault_bits
+from fault_helpers import (fault_table_bounds, fault_row_code, fault_bits, code_bitmap_bases,
+                           code_fault_table, resolve_fault_layout)
 
 
 def image(start, rows):
@@ -55,6 +56,46 @@ class FaultTableTests(unittest.TestCase):
         self.assertEqual(bits["FaultSet12"], {"0": "P0703"})
         self.assertEqual(bits["FaultMem05"], {"0": "P0107"})
         self.assertNotIn("FaultSet05", bits)
+
+
+def report_fault(set_base, mem_base):
+    # LDE #mem ... ADDE #set ; SUBE #mem
+    m = mem_base.to_bytes(2, "big")
+    return b"\x37\x35" + m + bytes(18) + b"\x37\x31" + set_base.to_bytes(2, "big") + b"\x37\x30" + m
+
+
+class CodeLayoutTests(unittest.TestCase):
+    def table(self, start, n):
+        return image(start, [row(i, 1 << (i % 8), i // 8, 0x0100 + (3 * i) % 256) for i in range(n)])
+
+    def test_bases_from_code(self):
+        d = bytes(100) + report_fault(0x0163, 0x0078) + bytes(20)
+        self.assertEqual(code_bitmap_bases(d), (0x0163, 0x0078))
+        self.assertIsNone(code_bitmap_bases(d + d))           # two forms: ambiguous
+        self.assertIsNone(code_bitmap_bases(bytes(30) + d[122:]))  # no LDE #mem before it
+
+    def test_table_from_code(self):
+        d = self.table(0x40, 80)
+        self.assertEqual(code_fault_table(d), (0x40, 80))
+        self.assertEqual(code_fault_table(self.table(0x40, 20)), (0, 0))  # too short
+        self.assertEqual(code_fault_table(d + d), (0, 0))                 # two runs
+
+    def test_code_wins_and_warns(self):
+        d = self.table(0x40, 80) + report_fault(0x0163, 0x0078)
+        ram = {0x0133: "FaultSet00", 0x0077: "FaultMem00", 0x0163: "Moved"}
+        table, bases, warnings = resolve_fault_layout(d, annotation(0x40), ram)
+        self.assertEqual((table, bases), ((0x40, 80), {"FaultSet": 0x0163, "FaultMem": 0x0078}))
+        self.assertEqual(len(warnings), 2)
+        self.assertEqual(fault_bits(d, table, ram, bases)["Moved"]["0"], "P0100")
+        table, bases, warnings = resolve_fault_layout(d, annotation(0x40),
+                                                      {0x0163: "FaultSet00", 0x0078: "FaultMem00"})
+        self.assertEqual(warnings, [])
+
+    def test_fallback_to_annotations(self):
+        d = image(16, [row(0, code=0x0703)])
+        table, bases, warnings = resolve_fault_layout(d, annotation(16), {0x0133: "FaultSet00"})
+        self.assertEqual((table, bases), ((16, 1), {"FaultSet": 0x0133}))
+        self.assertEqual(len(warnings), 2)
 
 
 if __name__ == "__main__":
