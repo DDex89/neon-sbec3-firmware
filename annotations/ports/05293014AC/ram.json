@@ -695,6 +695,7 @@
  "055E": "CrankEthanolFactor",
  "055F": "CrankPulse",
  "0561": "CrankCoolant",
+ "0562": "CrankDecayIndex",
  "0563": "FuelEventCount76A",
  "0564": "CrankPulseCoolant",
  "0566": "CrankEventCount",

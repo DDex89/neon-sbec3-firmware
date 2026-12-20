@@ -283,17 +283,17 @@
    "auto": false
   },
   "4070": {
-   "name": "FlexLearnEthanolCurve",
-   "category": "Fuel",
-   "desc": "Flex-fuel learning: curve from FlexLearnLevel1/FlexLearnLevel2 to FlexLearnEthanol1/FlexLearnEthanol2",
+   "name": "AcSensorCurve",
+   "category": "Sensors",
+   "desc": "A/C sensor (probably refrigerant pressure): ADC AcSensorRaw to AcSensor; read at Reset and in AcPressureSensor. Carried over as FlexLearnEthanolCurve before 2026-12-20",
    "x": "raw",
    "y": "raw",
    "auto": false
   },
   "4088": {
-   "name": "AcSensorCurve",
-   "category": "Sensors",
-   "desc": "A/C sensor (probably refrigerant pressure): ADC AcSensorRaw to AcSensor",
+   "name": "FlexEthanolScaleCurve",
+   "category": "Fuel",
+   "desc": "Flex fuel: FlexEthanol (sensor reading) to FlexEthanolScaled, the ethanol position used by the fuel and spark tables; read at Reset and in FlexSensorCheck. Carried over as AcSensorCurve before 2026-12-20",
    "x": "raw",
    "y": "raw",
    "auto": false
@@ -493,8 +493,8 @@
   "058A": {
    "name": "CrankPulseCoolantFactor",
    "category": "Fuel",
-   "desc": "Factor on the cranking pulse against the cranking coolant, result into CrankPulseCoolant; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Factor on the cranking pulse against the cranking coolant, result into CrankPulseCoolant; input CoolantTemp",
+   "x": "tempc",
    "y": "mult256",
    "auto": false
   },
@@ -524,18 +524,18 @@
    "auto": false
   },
   "057A": {
-   "name": "CrankRpmDecayWeight",
+   "name": "CrankBaroDecay",
    "category": "Fuel",
-   "desc": "Weight of the rpm reduction against the cranking coolant; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Cranking pulse reduction against barometric pressure; weighted by CrankBaroDecayWeight. Carried over as CrankRpmDecayWeight before 2026-12-20",
+   "x": "kpa",
    "y": "raw",
    "auto": false
   },
   "0582": {
-   "name": "CrankV0769Decay",
+   "name": "CrankBaroDecayWeight",
    "category": "Fuel",
-   "desc": "Cranking pulse reduction against CrankDecayIndex; weighted by CrankV0769DecayWeight",
-   "x": "raw",
+   "desc": "Weight of CrankBaroDecay against coolant (CoolantTemp). Carried over as CrankV0769Decay before 2026-12-20",
+   "x": "tempc",
    "y": "raw",
    "auto": false
   },
@@ -795,8 +795,8 @@
   "0F7B": {
    "name": "DecelLeanBaroFactor",
    "category": "Fuel",
-   "desc": "Deceleration enleanment: factor against barometric pressure; the result, limited by $158A, is DecelLeanFuel; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Deceleration enleanment: factor against barometric pressure; the result, limited by $158A, is DecelLeanFuel; input Baro",
+   "x": "kpa",
    "y": "mult256",
    "auto": false
   },
@@ -1920,8 +1920,8 @@
   "0EA4": {
    "name": "AccelTpsCoolantFactor",
    "category": "Fuel",
-   "desc": "Throttle-rate acceleration enrichment: amount per throttle step against coolant; product into AccelTpsFuel; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Throttle-rate acceleration enrichment: amount per throttle step against coolant; product into AccelTpsFuel; input CoolantTemp",
+   "x": "tempc",
    "y": "raw",
    "auto": false
   },
@@ -2034,6 +2034,38 @@
    "x": "rpm32",
    "y": "pos256",
    "z": "spark",
+   "auto": false
+  },
+  "056E": {
+   "name": "CrankRpmDecayWeight",
+   "category": "Fuel",
+   "desc": "Weight of the rpm reduction (CrankRpmDecay) against coolant (CoolantTemp)",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "0542": {
+   "name": "CrankV0769Decay",
+   "category": "Fuel",
+   "desc": "Cranking pulse reduction against CrankDecayIndex; weighted by CrankV0769DecayWeight",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "054E": {
+   "name": "CrankV0769DecayWeight",
+   "category": "Fuel",
+   "desc": "Weight of CrankV0769Decay against coolant (CoolantTemp)",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "0ED6": {
+   "name": "MapFilterRiseCoolant",
+   "category": "Fuel",
+   "desc": "Filter coefficient for MapLast (MapFilterCoef) while MAP rises, against coolant at start (StartCoolantTemp); this family has no PurgeLoad branch",
+   "x": "tempc",
+   "y": "raw",
    "auto": false
   }
  },

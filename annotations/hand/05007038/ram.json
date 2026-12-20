@@ -1,9 +1,9 @@
 {
  "_comment": "Hand names for 05007038 (family C; also used for 05293148AA, same code), read from the code. tools/port.py lays them over the names carried over from 05293190AC.",
- "000A": "StartCoolantTemp2",
+ "000A": "StartCoolantTemp",
  "000C": "CoolantTemp",
  "000E": "CoolantRaw",
- "000F": "StartCoolantTemp",
+ "000F": "StartCoolantTemp2",
  "0016": "BatteryTemp",
  "0017": "BatteryVolts2",
  "0018": "VehicleSpeed",
@@ -55,5 +55,6 @@
  "0168": "FaultMem1B",
  "0237": "FaultSet1B",
  "0229": "FaultSet0D",
- "022E": "FaultSet12"
+ "022E": "FaultSet12",
+ "04AA": "BaroFuelAdder"
 }

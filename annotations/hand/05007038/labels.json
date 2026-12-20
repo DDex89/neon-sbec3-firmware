@@ -59,5 +59,7 @@
  "1DECC": "SparkOcTimeRamp",
  "1DF30": "EmptyHook1DF30",
  "1EC9C": "QspiStartupConfig",
- "1FC8A": "ObdReadiness"
+ "1FC8A": "ObdReadiness",
+ "07F0A": "CalcDeadTime",
+ "0849A": "CalcBaroFuelAdder"
 }

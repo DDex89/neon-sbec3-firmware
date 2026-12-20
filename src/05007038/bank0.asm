@@ -621,7 +621,7 @@ EgrMapMinRpm:
 ; EgrStartDelayCoolant ($0574): 2D table, 2 points, unsigned
 ; EGR delay after start (EgrStartDelay) against start coolant temperature; read here with another input than in 05293190AC, so the x unit is not carried
 ; x: raw, y: raw (units: docs/en/calibration.md)
-; Inputs: StartCoolantTemp
+; Inputs: StartCoolantTemp2
 ; Read at $10718
 ;---------------------------------------------------------------------------------------------------
 EgrStartDelayCoolant:
@@ -750,11 +750,13 @@ CoolantSparkMapScale:
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_0603 ($0603): 2D table, 3 points, unsigned
+; WarmupRpmScaleIdle ($0603): 2D table, 3 points, unsigned
+; Rpm to row position of WarmupRpmCoolantIdle
+; x: rpm32, y: pos256 (units: docs/en/calibration.md)
 ; Inputs: EngineRpm
 ; Read at $08AA4
 ;---------------------------------------------------------------------------------------------------
-Tab2D_0603:
+WarmupRpmScaleIdle:
         dc.b    3,$80                                    ; points, flags
         dc.b    19,0, 35,128, 59,255                     ; x, y
 
@@ -1076,8 +1078,8 @@ CrankFuelBattTempMax:
 
 ;---------------------------------------------------------------------------------------------------
 ; CrankPulseCoolantFactor ($0758): 2D table, 1 points, unsigned
-; Factor on the cranking pulse against the cranking coolant, result into CrankPulseCoolant; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: mult256 (units: docs/en/calibration.md)
+; Factor on the cranking pulse against the cranking coolant, result into CrankPulseCoolant; input CoolantTemp
+; x: tempc, y: mult256 (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $09CA4
 ;---------------------------------------------------------------------------------------------------
@@ -1109,11 +1111,13 @@ CrankBasePulse:
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_07C1 ($07C1): 2D table, 3 points, unsigned
+; CrankRpmDecay ($07C1): 2D table, 3 points, unsigned
+; Cranking pulse reduction against rpm, throttle not closed; weighted by CrankRpmDecayWeight
+; x: rpm32, y: raw (units: docs/en/calibration.md)
 ; Inputs: EngineRpm
 ; Read at $09BA2
 ;---------------------------------------------------------------------------------------------------
-Tab2D_07C1:
+CrankRpmDecay:
         dc.b    3,$80                                    ; points, flags
         dc.b    4,1, 16,51, 20,77                        ; x, y
 
@@ -1134,8 +1138,8 @@ CrankRpmDecayClosed:
 
 ;---------------------------------------------------------------------------------------------------
 ; CrankRpmDecayWeight ($07D5): 2D table, 1 points, unsigned
-; Weight of the rpm reduction against the cranking coolant; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
+; Weight of the rpm reduction against the cranking coolant; input CoolantTemp
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $09BAE
 ;---------------------------------------------------------------------------------------------------
@@ -1160,8 +1164,8 @@ CrankV0769Decay:
 
 ;---------------------------------------------------------------------------------------------------
 ; CrankV0769DecayWeight ($07ED): 2D table, 2 points, unsigned
-; Weight of CrankV0769Decay against the cranking coolant; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
+; Weight of CrankV0769Decay against the cranking coolant; input CoolantTemp
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $09BCE
 ;---------------------------------------------------------------------------------------------------
@@ -1173,8 +1177,8 @@ CrankV0769DecayWeight:
 
 ;---------------------------------------------------------------------------------------------------
 ; CrankCoolantAdder2 ($07F9): 2D table, 1 points, unsigned
-; Cranking pulse addition against the cranking coolant, used while BatteryTemp is not above the raw MAP; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
+; Cranking pulse addition against the cranking coolant, used while BatteryTemp is not above the raw MAP; input CoolantTemp
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $09C16
 ;---------------------------------------------------------------------------------------------------
@@ -1186,8 +1190,8 @@ CrankCoolantAdder2:
 
 ;---------------------------------------------------------------------------------------------------
 ; CrankBaroDecay ($0803): 2D table, 2 points, unsigned
-; Cranking pulse reduction against barometric pressure; weighted by CrankBaroDecayWeight; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
+; Cranking pulse reduction against barometric pressure; weighted by CrankBaroDecayWeight; input Baro
+; x: kpa, y: raw (units: docs/en/calibration.md)
 ; Inputs: Baro
 ; Read at $09BE0
 ;---------------------------------------------------------------------------------------------------
@@ -1199,8 +1203,8 @@ CrankBaroDecay:
 
 ;---------------------------------------------------------------------------------------------------
 ; CrankBaroDecayWeight ($080B): 2D table, 1 points, unsigned
-; Weight of CrankBaroDecay against the cranking coolant; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
+; Weight of CrankBaroDecay against the cranking coolant; input CoolantTemp
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $09BEC
 ;---------------------------------------------------------------------------------------------------
@@ -1255,13 +1259,13 @@ CrankFuelCoolantMax:
         dc.b    $A0                                      ; Cranking fuel: coolant above which the crank-event count is not used
 
 ;---------------------------------------------------------------------------------------------------
-; BaroFuel ($0849): 2D table, 5 points, unsigned
-; Pulse width added to the fuel pulse against barometric pressure (result x 8); read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
+; InjectorDeadTime ($0849): 2D table, 5 points, unsigned
+; Injector dead time against battery voltage (BatteryVolts2), read in CalcDeadTime into InjectorFuel80A. Carried over as BaroFuel before 2026-12-20
+; x: volt16, y: pwus32 (units: docs/en/calibration.md)
 ; Inputs: BatteryVolts2
 ; Read at $07F10
 ;---------------------------------------------------------------------------------------------------
-BaroFuel:
+InjectorDeadTime:
         dc.b    5,$80                                    ; points, flags
         dc.b    97,101, 142,47, 194,27, 227,20, 255,15   ; x, y
 
@@ -1564,8 +1568,8 @@ WotFuel:
 
 ;---------------------------------------------------------------------------------------------------
 ; WarmupCoolantAdder ($0CD6): 2D table, 6 points, unsigned
-; Warm-up enrichment against coolant, used instead of the tables while ThrottleState bit 6 is set; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
+; Warm-up enrichment against coolant, used instead of the tables while ThrottleState bit 6 is set; input CoolantTemp
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $08AF2
 ;---------------------------------------------------------------------------------------------------
@@ -1597,11 +1601,13 @@ AfterStartDecay:
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_0D45 ($0D45): 2D table, 1 points, unsigned
+; WarmupRpmFactor ($0D45): 2D table, 1 points, unsigned
+; Factor on the warm-up enrichment against rpm
+; x: rpm32, y: mult256 (units: docs/en/calibration.md)
 ; Inputs: EngineRpm
 ; Read at $08B50
 ;---------------------------------------------------------------------------------------------------
-Tab2D_0D45:
+WarmupRpmFactor:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,255                                  ; x, y
 
@@ -1642,11 +1648,13 @@ WarmupMapCoolantLowSpeed:
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_0DB4 ($0DB4): 2D table, 1 points, unsigned
+; WarmupRpmFactorIdle ($0DB4): 2D table, 1 points, unsigned
+; Factor on the warm-up enrichment against rpm while ThrottleState bit 7 is set
+; x: rpm32, y: mult256 (units: docs/en/calibration.md)
 ; Inputs: EngineRpm
 ; Read at $08B50
 ;---------------------------------------------------------------------------------------------------
-Tab2D_0DB4:
+WarmupRpmFactorIdle:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,255                                  ; x, y
 
@@ -1722,13 +1730,13 @@ WarmupBaroFactor:
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; InjectorDeadTime ($0E8F): 2D table, 4 points, unsigned
-; Injector dead time against battery voltage; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: pwus32 (units: docs/en/calibration.md)
+; BaroFuel ($0E8F): 2D table, 4 points, unsigned
+; Pulse width added to the fuel pulse against barometric pressure (result x 8); read in CalcBaroFuelAdder into BaroFuelAdder. Carried over as InjectorDeadTime before 2026-12-20
+; x: kpa, y: raw (units: docs/en/calibration.md)
 ; Inputs: Baro
 ; Read at $084A0
 ;---------------------------------------------------------------------------------------------------
-InjectorDeadTime:
+BaroFuel:
         dc.b    4,$80                                    ; points, flags
         dc.b    146,47, 178,31, 202,16, 227,0            ; x, y
 
@@ -1840,48 +1848,52 @@ Tab2D_10EA:
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; AccelMapBaro ($10F4): 2D table, 3 points, unsigned
-; MAP-rate acceleration enrichment term against barometric pressure into AccelMapBaroFactor; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
+; AccelMapCoolant2 ($10F4): 2D table, 3 points, unsigned
+; MAP-rate acceleration enrichment term against coolant into AccelMapCoolantFactor. Carried over as AccelMapBaro before 2026-12-20
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $085A2
 ;---------------------------------------------------------------------------------------------------
-AccelMapBaro:
+AccelMapCoolant2:
         dc.b    3,$80                                    ; points, flags
         dc.b    99,65, 144,32, 216,16                    ; x, y
 
         dc.b    $FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; AccelMapCoolant2 ($1100): 2D table, 4 points, unsigned
-; MAP-rate acceleration enrichment term against coolant into AccelMapCoolantFactor; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
+; AccelMapGainCoolant ($1100): 2D table, 4 points, unsigned
+; MAP-rate acceleration enrichment gain against coolant into AccelMapGain (this family has no AccelMapGainAdder). Carried over as AccelMapCoolant2 before 2026-12-20
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $08594
 ;---------------------------------------------------------------------------------------------------
-AccelMapCoolant2:
+AccelMapGainCoolant:
         dc.b    4,$80                                    ; points, flags
         dc.b    99,32, 121,26, 144,25, 216,4             ; x, y
 
         dc.b    $FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_110C ($110C): 2D table, 4 points, unsigned, y = 0 counts as 256
-; Inputs: StartCoolantTemp2
+; MapFilterRiseCoolant ($110C): 2D table, 4 points, unsigned, y = 0 counts as 256
+; Filter coefficient for MapLast (MapFilterCoef) while MAP rises, against coolant at start (StartCoolantTemp); this family has no PurgeLoad branch
+; x: tempc, y: raw (units: docs/en/calibration.md)
+; Inputs: StartCoolantTemp
 ; Read at $0971A
 ;---------------------------------------------------------------------------------------------------
-Tab2D_110C:
+MapFilterRiseCoolant:
         dc.b    4,$40                                    ; points, flags
         dc.b    99,6, 121,7, 144,8, 216,33               ; x, y
 
         dc.b    $FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1118 ($1118): 2D table, 1 points, unsigned
+; AccelMapBaro ($1118): 2D table, 1 points, unsigned
+; MAP-rate acceleration enrichment term against barometric pressure into AccelMapBaroFactor
+; x: kpa, y: raw (units: docs/en/calibration.md)
 ; Inputs: Baro
 ; Read at $085B0
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1118:
+AccelMapBaro:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,128                                  ; x, y
 
@@ -1891,8 +1903,8 @@ AccelThrottleDeadband:
 
 ;---------------------------------------------------------------------------------------------------
 ; AccelTpsRateLimit ($1125): 2D table, 3 points, unsigned
-; Throttle-rate acceleration enrichment: the throttle step above $14B5 is limited to this value, against coolant; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
+; Throttle-rate acceleration enrichment: the throttle step above $14B5 is limited to this value, against coolant; input CoolantTemp
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $085BE
 ;---------------------------------------------------------------------------------------------------
@@ -1904,8 +1916,8 @@ AccelTpsRateLimit:
 
 ;---------------------------------------------------------------------------------------------------
 ; AccelTpsCoolantFactor ($1131): 2D table, 3 points, unsigned
-; Throttle-rate acceleration enrichment: amount per throttle step against coolant; product into AccelTpsFuel; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
+; Throttle-rate acceleration enrichment: amount per throttle step against coolant; product into AccelTpsFuel; input CoolantTemp
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $085E0
 ;---------------------------------------------------------------------------------------------------
@@ -1917,9 +1929,9 @@ AccelTpsCoolantFactor:
 
 ;---------------------------------------------------------------------------------------------------
 ; TpsFilterRiseCoolant ($113D): 2D table, 3 points, unsigned, y = 0 counts as 256
-; Filter coefficient for ThrottleLast (TpsFilterCoef) while the throttle opens, against coolant at start; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
-; Inputs: StartCoolantTemp2
+; Filter coefficient for ThrottleLast (TpsFilterCoef) while the throttle opens, against coolant at start; input StartCoolantTemp
+; x: tempc, y: raw (units: docs/en/calibration.md)
+; Inputs: StartCoolantTemp
 ; Read at $09756
 ;---------------------------------------------------------------------------------------------------
 TpsFilterRiseCoolant:
@@ -1930,8 +1942,8 @@ TpsFilterRiseCoolant:
 
 ;---------------------------------------------------------------------------------------------------
 ; AccelTpsBaro ($1149): 2D table, 2 points, unsigned
-; Throttle-rate acceleration enrichment term against barometric pressure into AccelTpsBaroFactor; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
+; Throttle-rate acceleration enrichment term against barometric pressure into AccelTpsBaroFactor; input Baro
+; x: kpa, y: raw (units: docs/en/calibration.md)
 ; Inputs: Baro
 ; Read at $08622
 ;---------------------------------------------------------------------------------------------------
@@ -1956,8 +1968,8 @@ AccelMapAdder:
 
 ;---------------------------------------------------------------------------------------------------
 ; AccelRpmFactor ($1161): 2D table, 3 points, unsigned, y = 0 counts as 256
-; Acceleration enrichment factor against rpm; plus AccelMapAdder, limited to 1.0, into AccelFactor; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: mult256 (units: docs/en/calibration.md)
+; Acceleration enrichment factor against rpm; plus AccelMapAdder, limited to 1.0, into AccelFactor; input EngineRpm
+; x: rpm32, y: mult256 (units: docs/en/calibration.md)
 ; Inputs: EngineRpm
 ; Read at $08630
 ;---------------------------------------------------------------------------------------------------
@@ -1989,8 +2001,8 @@ TipInMode:
 
 ;---------------------------------------------------------------------------------------------------
 ; TipInCoolantFactor ($117C): 2D table, 3 points, unsigned
-; Tip-in enrichment factor against coolant; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
+; Tip-in enrichment factor against coolant; input CoolantTemp
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $08718
 ;---------------------------------------------------------------------------------------------------
@@ -2054,9 +2066,9 @@ O2ColdCoolantMax:
 
 ;---------------------------------------------------------------------------------------------------
 ; DecelLeanThrottleCoolantFactor ($11FB): 2D table, 4 points, unsigned
-; Deceleration enleanment: factor on the throttle-closing term against coolant at start, into DecelLeanThrottleFactor; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
-; Inputs: StartCoolantTemp2
+; Deceleration enleanment: factor on the throttle-closing term against coolant at start, into DecelLeanThrottleFactor; input StartCoolantTemp
+; x: tempc, y: raw (units: docs/en/calibration.md)
+; Inputs: StartCoolantTemp
 ; Read at $0990A
 ;---------------------------------------------------------------------------------------------------
 DecelLeanThrottleCoolantFactor:
@@ -2067,9 +2079,9 @@ DecelLeanThrottleCoolantFactor:
 
 ;---------------------------------------------------------------------------------------------------
 ; DecelLeanMapCoolantFactor ($120D): 2D table, 3 points, unsigned
-; Deceleration enleanment: factor on the MAP-drop term against coolant at start, into DecelLeanMapFactor; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
-; Inputs: StartCoolantTemp2
+; Deceleration enleanment: factor on the MAP-drop term against coolant at start, into DecelLeanMapFactor; input StartCoolantTemp
+; x: tempc, y: raw (units: docs/en/calibration.md)
+; Inputs: StartCoolantTemp
 ; Read at $098AC
 ;---------------------------------------------------------------------------------------------------
 DecelLeanMapCoolantFactor:
@@ -2079,20 +2091,22 @@ DecelLeanMapCoolantFactor:
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_121F ($121F): 2D table, 3 points, unsigned, y = 0 counts as 256
-; Inputs: StartCoolantTemp2
+; MapFilterFallCoolant ($121F): 2D table, 3 points, unsigned, y = 0 counts as 256
+; Filter coefficient for MapLast (MapFilterCoef) while MAP falls, against coolant at start
+; x: tempc, y: raw (units: docs/en/calibration.md)
+; Inputs: StartCoolantTemp
 ; Read at $0972A
 ;---------------------------------------------------------------------------------------------------
-Tab2D_121F:
+MapFilterFallCoolant:
         dc.b    3,$40                                    ; points, flags
         dc.b    99,5, 144,6, 216,7                       ; x, y
 
 
 ;---------------------------------------------------------------------------------------------------
 ; TpsFilterFallCoolant ($1227): 2D table, 3 points, unsigned, y = 0 counts as 256
-; Filter coefficient for ThrottleLast (TpsFilterCoef) while the throttle closes, against coolant at start; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
-; Inputs: StartCoolantTemp2
+; Filter coefficient for ThrottleLast (TpsFilterCoef) while the throttle closes, against coolant at start; input StartCoolantTemp
+; x: tempc, y: raw (units: docs/en/calibration.md)
+; Inputs: StartCoolantTemp
 ; Read at $09766
 ;---------------------------------------------------------------------------------------------------
 TpsFilterFallCoolant:
@@ -2113,8 +2127,8 @@ Tab2D_122F:
 
 ;---------------------------------------------------------------------------------------------------
 ; DecelLeanBaroFactor ($1239): 2D table, 3 points, unsigned
-; Deceleration enleanment: factor against barometric pressure; the result, limited by $158A, is DecelLeanFuel; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: mult256 (units: docs/en/calibration.md)
+; Deceleration enleanment: factor against barometric pressure; the result, limited by $158A, is DecelLeanFuel; input Baro
+; x: kpa, y: mult256 (units: docs/en/calibration.md)
 ; Inputs: Baro
 ; Read at $099C4
 ;---------------------------------------------------------------------------------------------------
@@ -2179,7 +2193,7 @@ DecelLeanDropMin:
 ; DecelLeanTimeCoolant ($130D): 3D table, 9 rows x 9 columns, unsigned
 ; Deceleration enleanment shortly after start: time x coolant at start, into DecelLeanTimeFactor; read here with another input than in 05293190AC, so the x unit is not carried
 ; columns: raw, rows: pos256, values: raw (units: docs/en/calibration.md)
-; Inputs: result of Lookup2D x StartCoolantTemp
+; Inputs: result of Lookup2D x StartCoolantTemp2
 ; Read at $0994C
 ;---------------------------------------------------------------------------------------------------
 DecelLeanTimeCoolant:
@@ -2198,8 +2212,8 @@ DecelLeanTimeCoolant:
 
 ;---------------------------------------------------------------------------------------------------
 ; IacFuelCoolantLimit ($136A): 2D table, 2 points, unsigned
-; Above this (against coolant) the extra idle air (IacTargetCmd minus IacPosition) sets FuelModeFlags bit 7 instead of adding fuel; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
+; Above this (against coolant) the extra idle air (IacTargetCmd minus IacPosition) sets FuelModeFlags bit 7 instead of adding fuel; input CoolantTemp
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $08896
 ;---------------------------------------------------------------------------------------------------
@@ -2211,8 +2225,8 @@ IacFuelCoolantLimit:
 
 ;---------------------------------------------------------------------------------------------------
 ; EventFuelCoolantSub ($1374): 2D table, 2 points, unsigned
-; Per-event fuel: amount subtracted from FuelPulseAdder against coolant while FuelModeFlags bit 7 is set; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: pwus32 (units: docs/en/calibration.md)
+; Per-event fuel: amount subtracted from FuelPulseAdder against coolant while FuelModeFlags bit 7 is set; input CoolantTemp
+; x: tempc, y: pwus32 (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $0FC48
 ;---------------------------------------------------------------------------------------------------
@@ -3055,7 +3069,7 @@ AfterStartSparkRpmBand:
 ; AfterStartSparkCoolant ($1A82): 2D table, 10 points, unsigned
 ; Spark change after start against the coolant temperature at start, into AfterStartSparkStart; read here with another input than in 05293190AC, so the x unit is not carried
 ; x: raw, y: spark (units: docs/en/calibration.md)
-; Inputs: StartCoolantTemp
+; Inputs: StartCoolantTemp2
 ; Read at $1D962
 ;---------------------------------------------------------------------------------------------------
 AfterStartSparkCoolant:
@@ -6463,7 +6477,7 @@ PnSwitchCount:
 ; ThermostatTimeLimit ($2CDB): 2D table, 6 points, unsigned
 ; Warm-up monitor: time since start allowed to reach coolant $1743, against start coolant temperature; read here with another input than in 05293190AC, so the x unit is not carried
 ; x: raw, y: raw (units: docs/en/calibration.md)
-; Inputs: StartCoolantTemp
+; Inputs: StartCoolantTemp2
 ; Read at $15AA4
 ;---------------------------------------------------------------------------------------------------
 ThermostatTimeLimit:
@@ -11548,7 +11562,7 @@ L07274:
         LDAA    <CoolantTemp,Z
         JSR     Lookup2D
         STAA    >ResetCoolantFuel,Z
-        JSR     CalcBaroFuelAdder
+        JSR     CalcDeadTime
         JSR     CrankFuel
         JSR     PurgeReset
         LDAA    >PurgeCell1
@@ -11568,8 +11582,8 @@ L07274:
         STAB    $06DF,Z
         LDAA    <CoolantTemp,Z
         STAA    $06E0,Z
-        STAA    <StartCoolantTemp,Z
         STAA    <StartCoolantTemp2,Z
+        STAA    <StartCoolantTemp,Z
         LDX     #Tab2D_122F
         JSR     Lookup2D
         STAA    $0D,Z
@@ -11648,7 +11662,7 @@ MainLoop:
         JSR     SpeedCtlCancelMonitor
         JSR     SpeedCtlRpmJumpCheck
         JSR     SpeedCtlControl
-        JSR     CalcBaroFuelAdder
+        JSR     CalcDeadTime
         JSR     CalcEngineRpm
         JSR     GearStateUpdate
         JSR     IdleControl
@@ -11758,7 +11772,7 @@ L07510:
         JSR     AccelEnrichFactors
         JSR     IacFuelControl
         JSR     DecelFuelRampControl
-        JSR     CalcDeadTime
+        JSR     CalcBaroFuelAdder
         JSR     PurgeEnable
         JSR     PurgeVaporLearn
         JSR     PurgeCellCheck
@@ -12602,12 +12616,12 @@ L07EFE:
         dc.b    $08,$11,$12,$14,$18,$21,$22,$24,$28,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; CalcBaroFuelAdder ($07F0A)
+; CalcDeadTime ($07F0A)
 ; Called from: Reset (2 calls)
 ;---------------------------------------------------------------------------------------------------
-CalcBaroFuelAdder:
+CalcDeadTime:
         LDAA    <BatteryVolts2,Z
-        LDX     #BaroFuel
+        LDX     #InjectorDeadTime
         JSR     Lookup2D
         CLRA
         ASLD
@@ -12789,7 +12803,7 @@ L080DA:
         LDAA    <CoolantTemp,Z
         CMPA    $158A
         LBCS    L0816A
-        LDAA    <StartCoolantTemp,Z
+        LDAA    <StartCoolantTemp2,Z
         CMPA    $158B
         BCC     L08106
         LDAA    $158C
@@ -13158,17 +13172,17 @@ L08494:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; CalcDeadTime ($0849A)
+; CalcBaroFuelAdder ($0849A)
 ; Called from: Reset
 ;---------------------------------------------------------------------------------------------------
-CalcDeadTime:
+CalcBaroFuelAdder:
         LDAA    <Baro,Z
-        LDX     #InjectorDeadTime
+        LDX     #BaroFuel
         JSR     Lookup2D
         CLRA
         ASLD
         ASLD
-        STD     $04AA,Z
+        STD     >BaroFuelAdder,Z
         RTS
 
 ;---------------------------------------------------------------------------------------------------
@@ -13273,15 +13287,15 @@ AccelEnrichFactors:
         BRCLR   >EngineStateFlags,Z,#$80,L08614          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
         BRCLR   <MainLoopPhaseMask,Z,#$04,L085B8         ; bit 2: one pass in 8 (about 96 ms)
         LDAA    <CoolantTemp,Z
-        LDX     #AccelMapCoolant2
+        LDX     #AccelMapGainCoolant
         JSR     Lookup2D
         STAA    >AccelMapGain,Z
         LDAA    <CoolantTemp,Z
-        LDX     #AccelMapBaro
+        LDX     #AccelMapCoolant2
         JSR     Lookup2D
         STAA    >AccelMapCoolantFactor,Z
         LDAA    <Baro,Z
-        LDX     #Tab2D_1118
+        LDX     #AccelMapBaro
         JSR     Lookup2D
         STAA    >AccelMapBaroFactor,Z
 L085B8:
@@ -13805,7 +13819,7 @@ L08A88:
         BRA     L08AE4
 L08A9E:
         LDAA    <EngineRpm,Z
-        LDX     #Tab2D_0603
+        LDX     #WarmupRpmScaleIdle
         JSR     Lookup2D
         LDAB    <CoolantTemp,Z
         LDX     #WarmupRpmCoolantIdle
@@ -13865,9 +13879,9 @@ L08AF6:
 L08B3E:
         BRSET   <ThrottleState,Z,#$40,L08B58             ; bit 6: wide-open throttle (DetectWot)
         LDAA    <EngineRpm,Z
-        LDX     #Tab2D_0DB4
+        LDX     #WarmupRpmFactorIdle
         BRSET   <ThrottleState,Z,#$80,L08B50             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
-        LDX     #Tab2D_0D45
+        LDX     #WarmupRpmFactor
 L08B50:
         JSR     Lookup2D
         CLRB
@@ -15027,7 +15041,7 @@ L096B0:
         BEQ     L096CE
         JSR     ScaleByFraction
 L096CE:
-        ADDE    $04AA,Z
+        ADDE    >BaroFuelAdder,Z
         BCC     L096D8
         LDE     #$FFFF
 L096D8:
@@ -15065,14 +15079,14 @@ MapTpsFilters:
         CMPA    >Map,Z
         BEQ     L09744
         BCC     L09724
-        LDX     #Tab2D_110C
-        LDAA    <StartCoolantTemp2,Z
+        LDX     #MapFilterRiseCoolant
+        LDAA    <StartCoolantTemp,Z
         JSR     Lookup2D
         STAA    >MapFilterCoef,Z
         BRA     L09744
 L09724:
-        LDX     #Tab2D_121F
-        LDAA    <StartCoolantTemp2,Z
+        LDX     #MapFilterFallCoolant
+        LDAA    <StartCoolantTemp,Z
         JSR     Lookup2D
         STAA    >MapFilterCoef,Z
         TZX
@@ -15086,13 +15100,13 @@ L09744:
         BEQ     L09780
         BCC     L09760
         LDX     #TpsFilterRiseCoolant
-        LDAA    <StartCoolantTemp2,Z
+        LDAA    <StartCoolantTemp,Z
         JSR     Lookup2D
         STAA    >TpsFilterCoef,Z
         BRA     L09780
 L09760:
         LDX     #TpsFilterFallCoolant
-        LDAA    <StartCoolantTemp2,Z
+        LDAA    <StartCoolantTemp,Z
         JSR     Lookup2D
         STAA    >TpsFilterCoef,Z
         TZX
@@ -15109,7 +15123,7 @@ L09780:
 L0978E:
         CLR     >MapTps805,Z
         LDAA    <CoolantTemp,Z
-        CMPA    <StartCoolantTemp2,Z
+        CMPA    <StartCoolantTemp,Z
         BEQ     L097D4
         TZX
         LDX     #$800A
@@ -15209,7 +15223,7 @@ L0989A:
         LDAB    >DecelLeanGain
         MUL
         TDE
-        LDAA    <StartCoolantTemp2,Z
+        LDAA    <StartCoolantTemp,Z
         LDX     #DecelLeanMapCoolantFactor
         JSR     Lookup2D
         CLRB
@@ -15246,7 +15260,7 @@ L098FC:
         LDAA    >DecelLeanGainPN
         MUL
         TDE
-        LDAA    <StartCoolantTemp2,Z
+        LDAA    <StartCoolantTemp,Z
         LDX     #DecelLeanThrottleCoolantFactor
         JSR     Lookup2D
         CLRB
@@ -15272,7 +15286,7 @@ L0991E:
         ASLA
         LDX     #DecelLeanTimeScale
         JSR     Lookup2D
-        LDAB    <StartCoolantTemp,Z
+        LDAB    <StartCoolantTemp2,Z
         LDX     #DecelLeanTimeCoolant
         JSR     Lookup3D
         STAA    >DecelLeanTimeFactor,Z
@@ -15512,7 +15526,7 @@ L09B84:
         STD     <Scratch0,Z
         LDX     #CrankRpmDecayClosed
         BRSET   <ThrottleState,Z,#$80,L09BA0             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
-        LDX     #Tab2D_07C1
+        LDX     #CrankRpmDecay
 L09BA0:
         LDAA    <EngineRpm,Z
         JSR     Lookup2D
@@ -18311,7 +18325,7 @@ L0B4FA:
         AEY
         TPD
         TBYK
-        LDAA    <StartCoolantTemp,Z
+        LDAA    <StartCoolantTemp2,Z
         LDX     $00,Y
         JSR     Lookup2D
         LDE     $0002,Y
@@ -18376,7 +18390,7 @@ L0B56E:
         BCC     L0B592
         LDAA    #$FF
 L0B592:
-        LDAB    <StartCoolantTemp,Z
+        LDAB    <StartCoolantTemp2,Z
         CMPB    >O2ColdStartCoolant
         BCC     L0B5A2
         ADDA    >O2ColdStartAdder
@@ -19090,7 +19104,7 @@ L0BD9C:
         BCLR    <Scratch0,Z,#$40
         BCLR    <Scratch2,Z,#$01
 L0BDA4:
-        LDAB    <StartCoolantTemp,Z
+        LDAB    <StartCoolantTemp2,Z
         CMPB    >O2ColdStartCoolant
         BCC     L0BDD8
         LDAB    >O2ColdStartTimer,Z
@@ -19111,7 +19125,7 @@ L0BDD0:
 L0BDD8:
         BCLR    <O2CrossFlags,Z,#$02
 L0BDDC:
-        LDAB    <StartCoolantTemp,Z
+        LDAB    <StartCoolantTemp2,Z
         CMPB    >O2ColdStartCoolant
         LBCC    L0BEFC
         BRSET   >O2ResetFlags2,Z,#$03,L0BEF0             ; bit 1: bank 1 cold trim reset (ClosedLoopTiming); bit 0: bank 2 cold trim reset (ClosedLoopTiming)
@@ -21198,7 +21212,7 @@ L0D176:
         LDAA    >PurgeRamp,Z
         CMPA    $16AD
         BLS     L0D20E
-        LDAA    <StartCoolantTemp,Z
+        LDAA    <StartCoolantTemp2,Z
         CMPA    $16AC
         BCC     L0D20E
         LDAA    >PurgeFlags,Z
@@ -22419,7 +22433,7 @@ L0DE46:
         AIY     #$02
         BRA     L0DE46
 L0DE56:
-        LDX     #AccelMapCoolant2
+        LDX     #AccelMapGainCoolant
         LDY     #$1300
         CLRA
 L0DE60:

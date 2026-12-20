@@ -8,10 +8,10 @@ UnexpectedIrqStack6 equ $0004        ; $F8004
 ResetCheckWord   equ $0006        ; $F8006
 ResetCountsExtSw equ $0008        ; $F8008
 ResetCountsHltPow equ $0009        ; $F8009
-StartCoolantTemp2 equ $000A        ; $F800A
+StartCoolantTemp equ $000A        ; $F800A
 CoolantTemp      equ $000C        ; $F800C
 CoolantRaw       equ $000E        ; $F800E
-StartCoolantTemp equ $000F        ; $F800F
+StartCoolantTemp2 equ $000F        ; $F800F
 Count3s          equ $0010        ; $F8010
 MainLoopCounter  equ $0011        ; $F8011
 EngineRpm        equ $0012        ; $F8012
@@ -1578,6 +1578,7 @@ DecelLeanAir     equ $04A3        ; $F84A3
 MapTps805        equ $04A4        ; $F84A4
 InjectorFuel80A  equ $04A6        ; $F84A6
 FuelPulseAdder   equ $04A8        ; $F84A8
+BaroFuelAdder    equ $04AA        ; $F84AA
 HotEnrich        equ $04AD        ; $F84AD
 EngineOffTimeStart equ $04AE        ; $F84AE
 IdleEnrichment813 equ $04AF        ; $F84AF

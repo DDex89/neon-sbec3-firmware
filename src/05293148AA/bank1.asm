@@ -636,7 +636,7 @@ L106F0:
 ;---------------------------------------------------------------------------------------------------
 EgrEnable:
         BRSET   >EngineStateFlags,Z,#$80,L10724          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
-        LDAA    <StartCoolantTemp,Z
+        LDAA    <StartCoolantTemp2,Z
         CMPA    $0523
         BHI     L10708
         BSET    <EgrFlags,Z,#$04                         ; bit 2: cold start: start coolant at or below EgrStartColdMax, waits for the O2 warm-up delay
@@ -1372,7 +1372,7 @@ FanWarmupState:
         LDAA    >FanWarmupCount,Z
         CMPA    $04B8
         BCC     L10F76
-        LDAA    <StartCoolantTemp,Z
+        LDAA    <StartCoolantTemp2,Z
         CMPA    $04B9
         BCC     L10F76
         LDAA    <BatteryTemp,Z
@@ -1412,7 +1412,7 @@ L10F7E:
 FanWarmupTimer:
         BRCLR   >MainLoopPhaseMask,Z,#$80,L10FB2         ; bit 7: one pass in 256 (about 3.1 s); the mask holds the trailing one bits of MainLoopCounter
         PSHM    D
-        LDAB    <StartCoolantTemp,Z
+        LDAB    <StartCoolantTemp2,Z
         CMPB    $04B9
         BCC     L10FB0
         LDAB    <BatteryTemp,Z
@@ -7947,7 +7947,7 @@ O2LowVoltMonitor:
         LDAA    >Count191ms,Z
         CMPA    $4177
         LBCC    L15312
-        LDAA    <StartCoolantTemp,Z
+        LDAA    <StartCoolantTemp2,Z
         CMPA    $4175
         LBCC    L15502
         SUBA    <BatteryTemp,Z
@@ -8677,7 +8677,7 @@ L15A96:
         LDAA    <CoolantTemp,Z
         CMPA    >ThermostatCoolant
         BCC     L15AD0
-        LDAA    <StartCoolantTemp,Z
+        LDAA    <StartCoolantTemp2,Z
         LDX     #ThermostatTimeLimit
         JSR     Lookup2D
         CMPA    <Count3s,Z
@@ -9218,7 +9218,7 @@ EgrFlowMonitor:
         BRSET   >MonStatusEgrFlow,Z,#$02,L16306
         BRCLR   >MonStatusEgrFlow,Z,#$80,L162F6          ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 5) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
         BRSET   >DiagStatusFlags,Z,#$01,L162F6           ; bit 0: current OBD monitor descriptor condition list at +$0A failed (ObdMonitorMain)
-        LDAA    <StartCoolantTemp,Z
+        LDAA    <StartCoolantTemp2,Z
         CMPA    $2AD8
         BCC     L1609A
         BCLR    <MonStatusEgrFlow,Z,#$80                 ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 5) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
@@ -13392,7 +13392,7 @@ MisfireEnableCheck:
         BRSET   >MonitorDisableFlags,Z,#$01,L18DBA       ; bit 0: battery (ambient) temperature below MonEnableBattTempMin
 L18D66:
         LDAA    <CoolantTemp,Z
-        LDAB    <StartCoolantTemp,Z
+        LDAB    <StartCoolantTemp2,Z
         CMPB    >MisfireColdStartMax
         BHI     L18D84
         CMPB    >MisfireColdStartMin
@@ -20678,7 +20678,7 @@ L1D934:
         BRSET   >AfterStartSparkFlags,Z,#$02,L1D972
 L1D95C:
         LDX     #AfterStartSparkCoolant
-        LDAA    <StartCoolantTemp,Z
+        LDAA    <StartCoolantTemp2,Z
         JSR     Lookup2D
         STAA    >AfterStartSparkStart,Z
         BSET    >AfterStartSparkFlags,Z,#$02
@@ -22959,7 +22959,7 @@ L1F2F8:
         BCC     L1F32C
         BRSET   $0111,Z,#$80,L1F36C
         LDAA    <CoolantTemp,Z
-        LDAB    <StartCoolantTemp,Z
+        LDAB    <StartCoolantTemp2,Z
         ADDB    #$16
         BCC     L1F312
         LDAB    #$FF

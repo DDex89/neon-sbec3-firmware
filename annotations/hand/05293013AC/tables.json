@@ -51,6 +51,94 @@
   "1FB7": {
    "name": "IacGearStepCoolantPNAtx",
    "desc": "Used instead of IacDroopStepCoolant while DriveFlags bit 5 is set (GearStateUpdate, from the park/neutral switch input); families A and B test no EquipmentFlags bit here"
+  },
+  "0580": {
+   "name": "CrankRpmDecayWeight",
+   "category": "Fuel",
+   "desc": "Weight of the rpm reduction (CrankRpmDecay) against coolant (CoolantTemp)",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "0554": {
+   "name": "CrankV0769Decay",
+   "category": "Fuel",
+   "desc": "Cranking pulse reduction against CrankDecayIndex; weighted by CrankV0769DecayWeight",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "0560": {
+   "name": "CrankV0769DecayWeight",
+   "category": "Fuel",
+   "desc": "Weight of CrankV0769Decay against coolant (CoolantTemp)",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "058C": {
+   "name": "CrankBaroDecay",
+   "category": "Fuel",
+   "desc": "Cranking pulse reduction against barometric pressure; weighted by CrankBaroDecayWeight. Carried over as CrankRpmDecayWeight before 2026-12-20",
+   "x": "kpa",
+   "y": "raw",
+   "auto": false
+  },
+  "0594": {
+   "name": "CrankBaroDecayWeight",
+   "category": "Fuel",
+   "desc": "Weight of CrankBaroDecay against coolant (CoolantTemp). Carried over as CrankV0769Decay before 2026-12-20",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "0EE9": {
+   "name": "MapFilterRiseCoolant",
+   "category": "Fuel",
+   "desc": "Filter coefficient for MapLast (MapFilterCoef) while MAP rises, against coolant at start (StartCoolantTemp); this family has no PurgeLoad branch",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "4070": {
+   "name": "AcSensorCurve",
+   "category": "Sensors",
+   "desc": "A/C sensor (probably refrigerant pressure): ADC AcSensorRaw to AcSensor; read at Reset and in AcPressureSensor. Carried over as FlexLearnEthanolCurve before 2026-12-20",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "4088": {
+   "name": "FlexEthanolScaleCurve",
+   "category": "Fuel",
+   "desc": "Flex fuel: FlexEthanol (sensor reading) to FlexEthanolScaled, the ethanol position used by the fuel and spark tables; read at Reset and in FlexSensorCheck. Carried over as AcSensorCurve before 2026-12-20",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "059C": {
+   "name": "CrankPulseCoolantFactor",
+   "category": "Fuel",
+   "desc": "Factor on the cranking pulse against the cranking coolant, result into CrankPulseCoolant; input CoolantTemp",
+   "x": "tempc",
+   "y": "mult256",
+   "auto": false
+  },
+  "0F8E": {
+   "name": "DecelLeanBaroFactor",
+   "category": "Fuel",
+   "desc": "Deceleration enleanment: factor against barometric pressure; the result, limited by $158A, is DecelLeanFuel; input Baro",
+   "x": "kpa",
+   "y": "mult256",
+   "auto": false
+  },
+  "0EB7": {
+   "name": "AccelTpsCoolantFactor",
+   "category": "Fuel",
+   "desc": "Throttle-rate acceleration enrichment: amount per throttle step against coolant; product into AccelTpsFuel; input CoolantTemp",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
   }
  },
  "scalars": {

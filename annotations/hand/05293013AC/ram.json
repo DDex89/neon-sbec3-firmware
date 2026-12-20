@@ -58,5 +58,6 @@
  "0091": "FaultMem19",
  "0168": "FaultSet05",
  "0170": "FaultSet0D",
- "0175": "FaultSet12"
+ "0175": "FaultSet12",
+ "0562": "CrankDecayIndex"
 }

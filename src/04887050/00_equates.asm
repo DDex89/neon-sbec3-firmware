@@ -1252,6 +1252,7 @@ FuelPulseFlags   equ $054E        ; $F854E
 CrankEthanolFactor equ $054F        ; $F854F
 CrankPulse       equ $0550        ; $F8550
 CrankCoolant     equ $0552        ; $F8552
+CrankDecayIndex  equ $0553        ; $F8553
 FuelEventCount76A equ $0554        ; $F8554
 CrankPulseCoolant equ $0555        ; $F8555
 CrankEventCount  equ $0557        ; $F8557

@@ -740,22 +740,26 @@ HotRestartCoolantMin:
         dc.b    $58                                      ; Coolant at or above which EngineStateFlags bit 4 (warm engine for the per-event fuel) sets
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_0554 ($0554): 2D table, 3 points, unsigned
-; Inputs: $0562,Z
+; CrankV0769Decay ($0554): 2D table, 3 points, unsigned
+; Cranking pulse reduction against CrankDecayIndex; weighted by CrankV0769DecayWeight
+; x: raw, y: raw (units: docs/en/calibration.md)
+; Inputs: CrankDecayIndex
 ; Read at $08386
 ;---------------------------------------------------------------------------------------------------
-Tab2D_0554:
+CrankV0769Decay:
         dc.b    3,$80                                    ; points, flags
         dc.b    4,0, 9,26, 200,51                        ; x, y
 
         dc.b    $FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_0560 ($0560): 2D table, 2 points, unsigned
+; CrankV0769DecayWeight ($0560): 2D table, 2 points, unsigned
+; Weight of CrankV0769Decay against coolant (CoolantTemp)
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $08396
 ;---------------------------------------------------------------------------------------------------
-Tab2D_0560:
+CrankV0769DecayWeight:
         dc.b    2,$80                                    ; points, flags
         dc.b    99,255, 160,0                            ; x, y
 
@@ -788,37 +792,39 @@ CrankRpmDecayClosed:
         dc.b    $FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_0580 ($0580): 2D table, 1 points, unsigned
+; CrankRpmDecayWeight ($0580): 2D table, 1 points, unsigned
+; Weight of the rpm reduction (CrankRpmDecay) against coolant (CoolantTemp)
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $0836E
 ;---------------------------------------------------------------------------------------------------
-Tab2D_0580:
+CrankRpmDecayWeight:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,255                                  ; x, y
 
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; CrankRpmDecayWeight ($058C): 2D table, 1 points, unsigned
-; Weight of the rpm reduction against the cranking coolant; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
+; CrankBaroDecay ($058C): 2D table, 1 points, unsigned
+; Cranking pulse reduction against barometric pressure; weighted by CrankBaroDecayWeight. Carried over as CrankRpmDecayWeight before 2026-12-20
+; x: kpa, y: raw (units: docs/en/calibration.md)
 ; Inputs: Baro
 ; Read at $083AC
 ;---------------------------------------------------------------------------------------------------
-CrankRpmDecayWeight:
+CrankBaroDecay:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,0                                    ; x, y
 
         dc.b    $FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; CrankV0769Decay ($0594): 2D table, 1 points, unsigned
-; Cranking pulse reduction against CrankDecayIndex; weighted by CrankV0769DecayWeight
-; x: raw, y: raw (units: docs/en/calibration.md)
+; CrankBaroDecayWeight ($0594): 2D table, 1 points, unsigned
+; Weight of CrankBaroDecay against coolant (CoolantTemp). Carried over as CrankV0769Decay before 2026-12-20
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $083BC
 ;---------------------------------------------------------------------------------------------------
-CrankV0769Decay:
+CrankBaroDecayWeight:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,255                                  ; x, y
 
@@ -826,8 +832,8 @@ CrankV0769Decay:
 
 ;---------------------------------------------------------------------------------------------------
 ; CrankPulseCoolantFactor ($059C): 2D table, 1 points, unsigned
-; Factor on the cranking pulse against the cranking coolant, result into CrankPulseCoolant; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: mult256 (units: docs/en/calibration.md)
+; Factor on the cranking pulse against the cranking coolant, result into CrankPulseCoolant; input CoolantTemp
+; x: tempc, y: mult256 (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $0845C
 ;---------------------------------------------------------------------------------------------------
@@ -1506,8 +1512,8 @@ AccelTpsRateLimit:
 
 ;---------------------------------------------------------------------------------------------------
 ; AccelTpsCoolantFactor ($0EB7): 2D table, 3 points, unsigned
-; Throttle-rate acceleration enrichment: amount per throttle step against coolant; product into AccelTpsFuel; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
+; Throttle-rate acceleration enrichment: amount per throttle step against coolant; product into AccelTpsFuel; input CoolantTemp
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $06BD2
 ;---------------------------------------------------------------------------------------------------
@@ -1559,11 +1565,13 @@ AccelMapGainCoolant:
         dc.b    $FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_0EE9 ($0EE9): 2D table, 2 points, unsigned, y = 0 counts as 256
+; MapFilterRiseCoolant ($0EE9): 2D table, 2 points, unsigned, y = 0 counts as 256
+; Filter coefficient for MapLast (MapFilterCoef) while MAP rises, against coolant at start (StartCoolantTemp); this family has no PurgeLoad branch
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: StartCoolantTemp
 ; Read at $07E9A
 ;---------------------------------------------------------------------------------------------------
-Tab2D_0EE9:
+MapFilterRiseCoolant:
         dc.b    2,$40                                    ; points, flags
         dc.b    160,11, 199,64                           ; x, y
 
@@ -1748,8 +1756,8 @@ MapFilterFallCoolant:
 
 ;---------------------------------------------------------------------------------------------------
 ; DecelLeanBaroFactor ($0F8E): 2D table, 3 points, unsigned
-; Deceleration enleanment: factor against barometric pressure; the result, limited by $158A, is DecelLeanFuel; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: mult256 (units: docs/en/calibration.md)
+; Deceleration enleanment: factor against barometric pressure; the result, limited by $158A, is DecelLeanFuel; input Baro
+; x: kpa, y: mult256 (units: docs/en/calibration.md)
 ; Inputs: Baro
 ; Read at $0817C
 ;---------------------------------------------------------------------------------------------------
@@ -6406,13 +6414,13 @@ ResetCoolantInit:
 
 
 ;---------------------------------------------------------------------------------------------------
-; FlexLearnEthanolCurve ($4070): 2D table, 2 points, unsigned
-; Flex-fuel learning: curve from FlexLearnLevel1/FlexLearnLevel2 to FlexLearnEthanol1/FlexLearnEthanol2
+; AcSensorCurve ($4070): 2D table, 2 points, unsigned
+; A/C sensor (probably refrigerant pressure): ADC AcSensorRaw to AcSensor; read at Reset and in AcPressureSensor. Carried over as FlexLearnEthanolCurve before 2026-12-20
 ; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: AcSensorRaw
 ; Read at $0CFAC, $1132E
 ;---------------------------------------------------------------------------------------------------
-FlexLearnEthanolCurve:
+AcSensorCurve:
         dc.b    2,$80                                    ; points, flags
         dc.b    9,0, 240,255                             ; x, y
 
@@ -6430,13 +6438,13 @@ Tab2D_407C:
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; AcSensorCurve ($4088): 2D table, 2 points, unsigned
-; A/C sensor (probably refrigerant pressure): ADC AcSensorRaw to AcSensor
+; FlexEthanolScaleCurve ($4088): 2D table, 2 points, unsigned
+; Flex fuel: FlexEthanol (sensor reading) to FlexEthanolScaled, the ethanol position used by the fuel and spark tables; read at Reset and in FlexSensorCheck. Carried over as AcSensorCurve before 2026-12-20
 ; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: FlexEthanol; ?; #$AA
 ; Read at $0D094, $11202
 ;---------------------------------------------------------------------------------------------------
-AcSensorCurve:
+FlexEthanolScaleCurve:
         dc.b    2,$80                                    ; points, flags
         dc.b    0,0, 200,255                             ; x, y
 
@@ -11358,7 +11366,7 @@ MapTpsFilters:
         CMPA    >Map,Z
         BEQ     L07EC6
         BCC     L07EA4
-        LDX     #Tab2D_0EE9
+        LDX     #MapFilterRiseCoolant
         LDAA    >StartCoolantTemp,Z
         JSR     Lookup2D
         STAA    >MapFilterCoef,Z
@@ -11807,29 +11815,29 @@ L0835A:
         LDAA    >EngineRpm,Z
         JSR     Lookup2D
         STAA    >ScratchE,Z
-        LDX     #Tab2D_0580
+        LDX     #CrankRpmDecayWeight
         LDAA    >CoolantTemp,Z
         JSR     Lookup2D
         LDAA    >ScratchE,Z
         MUL
         NEGD
         STD     >Scratch2,Z
-        LDX     #Tab2D_0554
-        LDAA    $0562,Z
+        LDX     #CrankV0769Decay
+        LDAA    >CrankDecayIndex,Z
         JSR     Lookup2D
         STAA    >ScratchE,Z
-        LDX     #Tab2D_0560
+        LDX     #CrankV0769DecayWeight
         LDAA    >CoolantTemp,Z
         JSR     Lookup2D
         LDAA    >ScratchE,Z
         MUL
         NEGD
         STD     >Scratch4,Z
-        LDX     #CrankRpmDecayWeight
+        LDX     #CrankBaroDecay
         LDAA    <Baro,Z
         JSR     Lookup2D
         STAA    >ScratchE,Z
-        LDX     #CrankV0769Decay
+        LDX     #CrankBaroDecayWeight
         LDAA    >CoolantTemp,Z
         JSR     Lookup2D
         LDAA    >ScratchE,Z
@@ -18789,7 +18797,7 @@ L0CF94:
         BCC     L0CFB0
         CMPA    >AcSensorRawLow
         BCS     L0CFB0
-        LDX     #FlexLearnEthanolCurve
+        LDX     #AcSensorCurve
         JSR     Lookup2D
 L0CFB0:
         STAB    >AcSensor,Z
@@ -18874,7 +18882,7 @@ L0D084:
 L0D088:
         BRCLR   >Options0324,#$01,L0D0BC                 ; bit 0: flex fuel on: ethanol content, flex factors and flex spark are used (FuelCorrections, FlexSensorCheck, FlexSparkCalc, O2FlexOffset and others)
         LDAA    <FlexEthanol,Z
-        LDX     #AcSensorCurve
+        LDX     #FlexEthanolScaleCurve
         JSR     Lookup2D
         STAA    >FlexEthanolScaled,Z
         LDD     <SriMileage,Z
@@ -21251,7 +21259,7 @@ L0EAEC:
 ;---------------------------------------------------------------------------------------------------
 IncSaturateList:
         dc.b    $05,$D9,$00,$FF,$05,$DA,$00,$FF          ; O2CellWork, $00FF, O2LearnTimer2, $00FF
-        dc.b    $05,$62,$00,$FF,$01,$D1,$00,$FF          ; $0562, $00FF, $01D1, $00FF
+        dc.b    $05,$62,$00,$FF,$01,$D1,$00,$FF          ; CrankDecayIndex, $00FF, $01D1, $00FF
         dc.b    $05,$C1,$00,$FF,$05,$C0,$00,$FF          ; $05C1, $00FF, SparkStartRampValue, $00FF
         dc.b    $05,$9E,$00,$FF,$06,$03,$00,$FF          ; DecelRampTimer, $00FF, PurgeLearnCount, $00FF
         dc.b    $01,$CB,$01,$CC,$01,$CD,$01,$CE          ; $01CB, $01CC, $01CD, $01CE

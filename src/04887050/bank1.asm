@@ -1706,7 +1706,7 @@ L112F4:
 L112FC:
         LDAA    <FlexEthanol,Z
 L112FE:
-        LDX     #AcSensorCurve
+        LDX     #FlexEthanolScaleCurve
         JSR     Lookup2D
         STAA    >FlexEthanolScaled,Z
 L1130A:
@@ -1821,7 +1821,7 @@ L11414:
         JSR     ReportPass
         BRA     L1144C
 L1142A:
-        LDX     #FlexLearnEthanolCurve
+        LDX     #AcSensorCurve
         JSR     Lookup2D
         STAA    >AcSensor,Z
         BRA     L1144C
@@ -16464,7 +16464,7 @@ PnSwitchMonitor:
         BRSET   >Options0325,#$20,L1B3FE                 ; bit 5: manual transmission: the gear state, park/neutral and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, IdleRpmTarget and others); set in 04887051
         BRSET   >CamCrankFlags,Z,#$08,L1B3FE             ; bit 3: power steering switch fault reported (PspSwitchMonitor)
         BRSET   >ControlFlags943,Z,#$10,L1B3FA           ; bit 4: ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip
-        BRCLR   $0553,Z,#$FF,L1B3FE
+        BRCLR   >CrankDecayIndex,Z,#$FF,L1B3FE
         BRSET   >EngineStateFlags,Z,#$80,L1B3F0          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
         BRSET   >CamCrankFlags,Z,#$80,L1B3FE             ; bit 7: park/neutral switch monitor done this drive cycle (PnSwitchMonitor)
         BRCLR   >SwitchInputs2,Z,#$20,L1B3FE             ; bit 5: park/neutral switch (gear state, starter cut, park/neutral monitor)
