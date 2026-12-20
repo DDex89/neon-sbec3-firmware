@@ -1300,7 +1300,11 @@ O2AdaptValue2    equ $0562        ; $F8562
 O2CellIndex      equ $0563        ; $F8563
 TipIn802         equ $0567        ; $F8567
 O2MemCell        equ $0568        ; $F8568
+FlexFactorEthanol equ $0569        ; $F8569
+FlexFactorCoolant2 equ $056A        ; $F856A
+FlexFactorCoolant1 equ $056B        ; $F856B
 FlexFactorCoolant3 equ $056C        ; $F856C
+FlexRpmValue     equ $056D        ; $F856D
 KnockFuel        equ $056E        ; $F856E
 FuelEventHoldCount equ $056F        ; $F856F
 InjectorIndex    equ $0570        ; $F8570
@@ -1364,6 +1368,7 @@ TipIn7D3         equ $05C7        ; $F85C7
 AccelMapGain     equ $05C8        ; $F85C8
 O2CellWork       equ $05C9        ; $F85C9
 O2LearnTimer2    equ $05CA        ; $F85CA
+TimeSinceStart   equ $05CB        ; $F85CB
 ColdEnrich       equ $05CC        ; $F85CC
 AccelMapCoolantFactor equ $05CD        ; $F85CD
 EventCorrWork1   equ $05CF        ; $F85CF

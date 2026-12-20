@@ -139,6 +139,174 @@
    "x": "tempc",
    "y": "raw",
    "auto": false
+  },
+  "0C24": {
+   "name": "FlexEthanolCoolantFactor1",
+   "category": "Fuel",
+   "desc": "Flex fuel: factor against ethanol content (rows) and coolant, first of the three coolant factors read in FuelCorrections (order as in 05293190AC)",
+   "x": "tempc",
+   "y": "pos256",
+   "z": "mult256",
+   "auto": false
+  },
+  "0BC7": {
+   "name": "FlexEthanolCoolantFactor2",
+   "category": "Fuel",
+   "desc": "Flex fuel: second coolant factor against ethanol content and coolant (FuelCorrections)",
+   "x": "tempc",
+   "y": "pos256",
+   "z": "mult256",
+   "auto": false
+  },
+  "070E": {
+   "name": "FlexEthanolFactor",
+   "category": "Fuel",
+   "desc": "Flex-fuel: factor against ethanol position into FlexFactorEthanol; input FlexEthanolScaled here (FlexEthanol in 05293190AC)",
+   "x": "raw",
+   "y": "mult256",
+   "auto": false
+  },
+  "0CD5": {
+   "name": "FlexEthanolCoolantFactor3",
+   "category": "Fuel",
+   "desc": "Flex fuel: third coolant factor against ethanol content and coolant (FuelCorrections)",
+   "x": "tempc",
+   "y": "pos256",
+   "z": "mult256",
+   "auto": false
+  },
+  "0B2B": {
+   "name": "FlexEthanolRpm",
+   "category": "Fuel",
+   "desc": "Flex fuel: value against ethanol content (rows) and RpmCurveValue (columns), both as positions; read in FuelCorrections like FlexEthanolRpm in 05293190AC",
+   "x": "pos256",
+   "y": "pos256",
+   "z": "raw",
+   "auto": false
+  },
+  "04B9": {
+   "name": "AfterStartTimeScale",
+   "category": "Fuel",
+   "desc": "Time since start (TimeSinceStart, counted every 32 main-loop passes) to row position of AfterStartDecay",
+   "x": "raw",
+   "y": "pos256",
+   "auto": false
+  },
+  "09C4": {
+   "name": "AfterStartDecay",
+   "category": "Fuel",
+   "desc": "After-start enrichment against time since start (rows) and CrankCoolant (columns); part of the warm-up factor in FuelCorrections",
+   "x": "raw",
+   "y": "pos256",
+   "z": "raw",
+   "auto": false
+  },
+  "412A": {
+   "name": "WarmupMapScaleClosed",
+   "category": "Fuel",
+   "desc": "MAP to row position of WarmupMapCoolantClosed; families A/B only, used while ThrottleState bits 7 and 0 are clear (throttle closed and not idle; 05293190AC has no such pair)",
+   "x": "kpa",
+   "y": "pos256",
+   "auto": false
+  },
+  "090A": {
+   "name": "WarmupMapCoolantClosed",
+   "category": "Fuel",
+   "desc": "Warm-up enrichment, MAP (through WarmupMapScaleClosed) x coolant, while ThrottleState bits 7 and 0 are clear; families A/B only",
+   "x": "tempc",
+   "y": "pos256",
+   "z": "raw",
+   "auto": false
+  },
+  "0967": {
+   "name": "WarmupMapCoolant",
+   "category": "Fuel",
+   "desc": "Warm-up enrichment, MAP (through CoolantSparkMapScale, shared with CoolantSparkCalc) x coolant, while ThrottleState bit 7 or bit 0 is set",
+   "x": "tempc",
+   "y": "pos256",
+   "z": "raw",
+   "auto": false
+  },
+  "06A7": {
+   "name": "WarmupCoolantAdder",
+   "category": "Fuel",
+   "desc": "Warm-up enrichment against coolant, used instead of the tables while ThrottleState bit 6 is set",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "0637": {
+   "name": "WarmupBaroFactor",
+   "category": "Fuel",
+   "desc": "Factor on the warm-up enrichment against barometric pressure",
+   "x": "kpa",
+   "y": "mult256",
+   "auto": false
+  },
+  "0643": {
+   "name": "WarmupRpmFactor",
+   "category": "Fuel",
+   "desc": "Factor on the warm-up enrichment against rpm; not applied while ThrottleState bit 6 is set",
+   "x": "rpm32",
+   "y": "mult256",
+   "auto": false
+  },
+  "062B": {
+   "name": "MapBaroOffset",
+   "category": "Fuel",
+   "desc": "Added to MAP against barometric pressure before PartThrottleMapScale for EgrFuelCorrection (skipped while FaultSet05 bits 7-4 hold a MAP or baro fault)",
+   "x": "kpa",
+   "y": "kpa",
+   "auto": false
+  },
+  "0D32": {
+   "name": "EgrFuelCorrection",
+   "category": "Fuel",
+   "desc": "17 x 17 fuel correction against MAP (rows, through PartThrottleMapScale) and rpm, applied in FuelCorrections only while the EGR solenoid is on (ControlFlags944 bit 2); in 05293190AC EgrControl reads PartThrottleFuelMain for this; its rpm axis is the same as that of PartThrottleFuelMain in 05293190AC",
+   "x": "rpm32",
+   "y": "pos256",
+   "z": "raw",
+   "auto": false
+  },
+  "0F36": {
+   "name": "FuelAirTempCorr",
+   "category": "Fuel",
+   "desc": "Fuel multiplier against intake air temperature (scaled by the rpm and MAP weights)",
+   "x": "tempc",
+   "y": "mult256",
+   "auto": false
+  },
+  "0F4C": {
+   "name": "FuelAirTempRpmWeight",
+   "category": "Fuel",
+   "desc": "Weight of the air-temperature fuel correction against rpm",
+   "x": "rpm32",
+   "y": "mult256",
+   "auto": false
+  },
+  "0F44": {
+   "name": "FuelAirTempMapWeight",
+   "category": "Fuel",
+   "desc": "Weight of the air-temperature fuel correction against MAP",
+   "x": "kpa",
+   "y": "mult256",
+   "auto": false
+  },
+  "0692": {
+   "name": "FuelTrimAdjust",
+   "category": "Fuel",
+   "desc": "Signed fuel adjustment (centred on 128) against FuelTrimAdjustValue (input left from the calibration while ControlFlagsC33 bit 4 is set)",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "069C": {
+   "name": "FuelTrimAdjustMapWeight",
+   "category": "Fuel",
+   "desc": "Weight of FuelTrimAdjust against MAP; the product goes to $06C6 here",
+   "x": "kpa",
+   "y": "mult256",
+   "auto": false
   }
  },
  "scalars": {

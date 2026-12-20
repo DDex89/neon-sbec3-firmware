@@ -357,5 +357,6 @@
  "1FE30": "ObdClearRecordBits",
  "1FE52": "ObdFaultAging",
  "1FF4C": "FuelSysConditions",
- "11EFC": "BatteryTempInputs"
+ "11EFC": "BatteryTempInputs",
+ "06F14": "FuelCorrections"
 }

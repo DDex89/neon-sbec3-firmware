@@ -581,11 +581,13 @@ SurgeDecayGearScale:
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_04B9 ($04B9): 2D table, 5 points, unsigned
-; Inputs: $05DB,Z
+; AfterStartTimeScale ($04B9): 2D table, 5 points, unsigned
+; Time since start (TimeSinceStart, counted every 32 main-loop passes) to row position of AfterStartDecay
+; x: raw, y: pos256 (units: docs/en/calibration.md)
+; Inputs: TimeSinceStart
 ; Read at $06FF4
 ;---------------------------------------------------------------------------------------------------
-Tab2D_04B9:
+AfterStartTimeScale:
         dc.b    5,$80                                    ; points, flags
         dc.b    0,0, 5,64, 35,160, 74,224, 255,255       ; x, y
 
@@ -890,33 +892,39 @@ CrankBasePulse:
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_062B ($062B): 2D table, 2 points, unsigned
+; MapBaroOffset ($062B): 2D table, 2 points, unsigned
+; Added to MAP against barometric pressure before PartThrottleMapScale for EgrFuelCorrection (skipped while FaultSet05 bits 7-4 hold a MAP or baro fault)
+; x: kpa, y: kpa (units: docs/en/calibration.md)
 ; Inputs: Baro
 ; Read at $0711A, $14A0A
 ;---------------------------------------------------------------------------------------------------
-Tab2D_062B:
+MapBaroOffset:
         dc.b    2,$80                                    ; points, flags
         dc.b    162,78, 240,0                            ; x, y
 
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_0637 ($0637): 2D table, 2 points, unsigned
+; WarmupBaroFactor ($0637): 2D table, 2 points, unsigned
+; Factor on the warm-up enrichment against barometric pressure
+; x: kpa, y: mult256 (units: docs/en/calibration.md)
 ; Inputs: Baro
 ; Read at $07070
 ;---------------------------------------------------------------------------------------------------
-Tab2D_0637:
+WarmupBaroFactor:
         dc.b    2,$80                                    ; points, flags
         dc.b    170,180, 240,128                         ; x, y
 
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_0643 ($0643): 2D table, 1 points, unsigned
+; WarmupRpmFactor ($0643): 2D table, 1 points, unsigned
+; Factor on the warm-up enrichment against rpm; not applied while ThrottleState bit 6 is set
+; x: rpm32, y: mult256 (units: docs/en/calibration.md)
 ; Inputs: EngineRpm
 ; Read at $07092
 ;---------------------------------------------------------------------------------------------------
-Tab2D_0643:
+WarmupRpmFactor:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,255                                  ; x, y
 
@@ -1006,22 +1014,26 @@ FlexStartValue:
         dc.b    $80                                      ; Start value of FlexStartFuel (flex start fuel)
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_0692 ($0692): 2D table, 1 points, unsigned
+; FuelTrimAdjust ($0692): 2D table, 1 points, unsigned
+; Signed fuel adjustment (centred on 128) against FuelTrimAdjustValue (input left from the calibration while ControlFlagsC33 bit 4 is set)
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: $0691; FuelTrimAdjustValue
 ; Read at $071D4
 ;---------------------------------------------------------------------------------------------------
-Tab2D_0692:
+FuelTrimAdjust:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,128                                  ; x, y
 
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_069C ($069C): 2D table, 1 points, unsigned
+; FuelTrimAdjustMapWeight ($069C): 2D table, 1 points, unsigned
+; Weight of FuelTrimAdjust against MAP; the product goes to $06C6 here
+; x: kpa, y: mult256 (units: docs/en/calibration.md)
 ; Inputs: Map
 ; Read at $071E6
 ;---------------------------------------------------------------------------------------------------
-Tab2D_069C:
+FuelTrimAdjustMapWeight:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,255                                  ; x, y
 
@@ -1030,11 +1042,13 @@ AccelFuelOptions:
         dc.b    $80                                      ; Accel fuel option byte (bit 7: WOT fuel branch in TipInFuelControl; bit 6: index shift in CalcFuelPulse)
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_06A7 ($06A7): 2D table, 3 points, unsigned
+; WarmupCoolantAdder ($06A7): 2D table, 3 points, unsigned
+; Warm-up enrichment against coolant, used instead of the tables while ThrottleState bit 6 is set
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $0705A
 ;---------------------------------------------------------------------------------------------------
-Tab2D_06A7:
+WarmupCoolantAdder:
         dc.b    3,$80                                    ; points, flags
         dc.b    96,56, 171,28, 205,0                     ; x, y
 
@@ -1124,11 +1138,13 @@ BaroFuel:
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_070E ($070E): 2D table, 5 points, unsigned
+; FlexEthanolFactor ($070E): 2D table, 5 points, unsigned
+; Flex-fuel: factor against ethanol position into FlexFactorEthanol; input FlexEthanolScaled here (FlexEthanol in 05293190AC)
+; x: raw, y: mult256 (units: docs/en/calibration.md)
 ; Inputs: FlexEthanolScaled
 ; Read at $06F78
 ;---------------------------------------------------------------------------------------------------
-Tab2D_070E:
+FlexEthanolFactor:
         dc.b    5,$80                                    ; points, flags
         dc.b    0,0, 87,0, 127,0, 217,0, 255,0           ; x, y
 
@@ -1206,11 +1222,13 @@ PartThrottleFuel:
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab3D_090A ($090A): 3D table, 9 rows x 9 columns, unsigned
+; WarmupMapCoolantClosed ($090A): 3D table, 9 rows x 9 columns, unsigned
+; Warm-up enrichment, MAP (through WarmupMapScaleClosed) x coolant, while ThrottleState bits 7 and 0 are clear; families A/B only
+; columns: tempc, rows: pos256, values: raw (units: docs/en/calibration.md)
 ; Inputs: result of Lookup2D x CoolantTemp
 ; Read at $0704C
 ;---------------------------------------------------------------------------------------------------
-Tab3D_090A:
+WarmupMapCoolantClosed:
         dc.b    9,9,$00                                  ; rows, columns, signed
         dc.b    96,105,118,132,144,155,171,188,205       ; column axis
         dc.b    38,34,28,22,18,8,4,0,0                   ; row 0
@@ -1225,11 +1243,13 @@ Tab3D_090A:
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab3D_0967 ($0967): 3D table, 9 rows x 9 columns, unsigned
+; WarmupMapCoolant ($0967): 3D table, 9 rows x 9 columns, unsigned
+; Warm-up enrichment, MAP (through CoolantSparkMapScale, shared with CoolantSparkCalc) x coolant, while ThrottleState bit 7 or bit 0 is set
+; columns: tempc, rows: pos256, values: raw (units: docs/en/calibration.md)
 ; Inputs: result of Lookup2D x CoolantTemp
 ; Read at $0704C
 ;---------------------------------------------------------------------------------------------------
-Tab3D_0967:
+WarmupMapCoolant:
         dc.b    9,9,$00                                  ; rows, columns, signed
         dc.b    96,105,118,132,144,155,171,188,205       ; column axis
         dc.b    38,35,32,22,18,16,14,14,0                ; row 0
@@ -1244,11 +1264,13 @@ Tab3D_0967:
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab3D_09C4 ($09C4): 3D table, 9 rows x 9 columns, unsigned
+; AfterStartDecay ($09C4): 3D table, 9 rows x 9 columns, unsigned
+; After-start enrichment against time since start (rows) and CrankCoolant (columns); part of the warm-up factor in FuelCorrections
+; columns: raw, rows: pos256, values: raw (units: docs/en/calibration.md)
 ; Inputs: result of Lookup2D x CrankCoolant
 ; Read at $07000
 ;---------------------------------------------------------------------------------------------------
-Tab3D_09C4:
+AfterStartDecay:
         dc.b    9,9,$00                                  ; rows, columns, signed
         dc.b    96,121,144,155,166,194,221,232,238       ; column axis
         dc.b    120,73,44,29,28,17,14,13,23              ; row 0
@@ -1305,11 +1327,13 @@ IdleEnrichEthanolAirTemp:
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab3DN_0B2B ($0B2B): 3D table, 9 rows x 17 columns, unsigned, columns by position 0-255
+; FlexEthanolRpm ($0B2B): 3D table, 9 rows x 17 columns, unsigned, columns by position 0-255
+; Flex fuel: value against ethanol content (rows) and RpmCurveValue (columns), both as positions; read in FuelCorrections like FlexEthanolRpm in 05293190AC
+; columns: pos256, rows: pos256, values: raw (units: docs/en/calibration.md)
 ; Inputs: FlexEthanolScaled
 ; Read at $06FA0
 ;---------------------------------------------------------------------------------------------------
-Tab3DN_0B2B:
+FlexEthanolRpm:
         dc.b    9,17,$00                                 ; rows, columns, signed
         dc.b    128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128 ; row 0
         dc.b    128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128 ; row 1
@@ -1323,11 +1347,13 @@ Tab3DN_0B2B:
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab3D_0BC7 ($0BC7): 3D table, 9 rows x 9 columns, unsigned
+; FlexEthanolCoolantFactor2 ($0BC7): 3D table, 9 rows x 9 columns, unsigned
+; Flex fuel: second coolant factor against ethanol content and coolant (FuelCorrections)
+; columns: tempc, rows: pos256, values: mult256 (units: docs/en/calibration.md)
 ; Inputs: FlexEthanolScaled x CoolantTemp
 ; Read at $06F68
 ;---------------------------------------------------------------------------------------------------
-Tab3D_0BC7:
+FlexEthanolCoolantFactor2:
         dc.b    9,9,$00                                  ; rows, columns, signed
         dc.b    99,110,121,146,163,188,213,232,238       ; column axis
         dc.b    0,0,0,0,0,0,0,0,0                        ; row 0
@@ -1342,11 +1368,13 @@ Tab3D_0BC7:
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab3D_0C24 ($0C24): 3D table, 9 rows x 9 columns, unsigned
+; FlexEthanolCoolantFactor1 ($0C24): 3D table, 9 rows x 9 columns, unsigned
+; Flex fuel: factor against ethanol content (rows) and coolant, first of the three coolant factors read in FuelCorrections (order as in 05293190AC)
+; columns: tempc, rows: pos256, values: mult256 (units: docs/en/calibration.md)
 ; Inputs: FlexEthanolScaled x CoolantTemp
 ; Read at $06F54
 ;---------------------------------------------------------------------------------------------------
-Tab3D_0C24:
+FlexEthanolCoolantFactor1:
         dc.b    9,9,$00                                  ; rows, columns, signed
         dc.b    99,104,108,112,117,121,146,213,232       ; column axis
         dc.b    0,0,0,0,0,0,0,0,0                        ; row 0
@@ -1367,11 +1395,13 @@ Tab3D_0C24:
         dc.b    $06,$06,$06,$07
 
 ;---------------------------------------------------------------------------------------------------
-; Tab3D_0CD5 ($0CD5): 3D table, 9 rows x 9 columns, unsigned
+; FlexEthanolCoolantFactor3 ($0CD5): 3D table, 9 rows x 9 columns, unsigned
+; Flex fuel: third coolant factor against ethanol content and coolant (FuelCorrections)
+; columns: tempc, rows: pos256, values: mult256 (units: docs/en/calibration.md)
 ; Inputs: FlexEthanolScaled x CoolantTemp
 ; Read at $06F8C
 ;---------------------------------------------------------------------------------------------------
-Tab3D_0CD5:
+FlexEthanolCoolantFactor3:
         dc.b    9,9,$00                                  ; rows, columns, signed
         dc.b    99,104,108,112,117,121,146,213,232       ; column axis
         dc.b    64,64,64,64,64,64,64,64,64               ; row 0
@@ -1386,11 +1416,13 @@ Tab3D_0CD5:
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab3D_0D32 ($0D32): 3D table, 17 rows x 17 columns, unsigned
+; EgrFuelCorrection ($0D32): 3D table, 17 rows x 17 columns, unsigned
+; 17 x 17 fuel correction against MAP (rows, through PartThrottleMapScale) and rpm, applied in FuelCorrections only while the EGR solenoid is on (ControlFlags944 bit 2); in 05293190AC EgrControl reads PartThrottleFuelMain for this; its rpm axis is the same as that of PartThrottleFuelMain in 05293190AC
+; columns: rpm32, rows: pos256, values: raw (units: docs/en/calibration.md)
 ; Inputs: result of Lookup2D x EngineRpm
 ; Read at $07138
 ;---------------------------------------------------------------------------------------------------
-Tab3D_0D32:
+EgrFuelCorrection:
         dc.b    17,17,$00                                ; rows, columns, signed
         dc.b    25,28,31,38,44,50,56,63,78,94,109,125,141,156,172,188,203 ; column axis
         dc.b    191,191,191,191,191,191,191,191,204,223,223,223,223,223,223,223,223 ; row 0
@@ -1638,32 +1670,38 @@ EventFuelCoolantSub:
         dc.b    $FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_0F36 ($0F36): 2D table, 4 points, unsigned
+; FuelAirTempCorr ($0F36): 2D table, 4 points, unsigned
+; Fuel multiplier against intake air temperature (scaled by the rpm and MAP weights)
+; x: tempc, y: mult256 (units: docs/en/calibration.md)
 ; Inputs: AirTemp
 ; Read at $0715C
 ;---------------------------------------------------------------------------------------------------
-Tab2D_0F36:
+FuelAirTempCorr:
         dc.b    4,$80                                    ; points, flags
         dc.b    110,64, 132,48, 160,33, 199,22           ; x, y
 
         dc.b    $FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_0F44 ($0F44): 2D table, 3 points, unsigned
+; FuelAirTempMapWeight ($0F44): 2D table, 3 points, unsigned
+; Weight of the air-temperature fuel correction against MAP
+; x: kpa, y: mult256 (units: docs/en/calibration.md)
 ; Inputs: Map
 ; Read at $07186
 ;---------------------------------------------------------------------------------------------------
-Tab2D_0F44:
+FuelAirTempMapWeight:
         dc.b    3,$80                                    ; points, flags
         dc.b    44,221, 130,248, 152,255                 ; x, y
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_0F4C ($0F4C): 2D table, 3 points, unsigned
+; FuelAirTempRpmWeight ($0F4C): 2D table, 3 points, unsigned
+; Weight of the air-temperature fuel correction against rpm
+; x: rpm32, y: mult256 (units: docs/en/calibration.md)
 ; Inputs: EngineRpm
 ; Read at $0716E
 ;---------------------------------------------------------------------------------------------------
-Tab2D_0F4C:
+FuelAirTempRpmWeight:
         dc.b    3,$80                                    ; points, flags
         dc.b    94,255, 125,153, 203,113                 ; x, y
 
@@ -6523,11 +6561,13 @@ CoolantSparkMapScale:
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$02,$80,$1F,$00,$9C,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_412A ($412A): 2D table, 2 points, unsigned
+; WarmupMapScaleClosed ($412A): 2D table, 2 points, unsigned
+; MAP to row position of WarmupMapCoolantClosed; families A/B only, used while ThrottleState bits 7 and 0 are clear (throttle closed and not idle; 05293190AC has no such pair)
+; x: kpa, y: pos256 (units: docs/en/calibration.md)
 ; Inputs: Map
 ; Read at $07032
 ;---------------------------------------------------------------------------------------------------
-Tab2D_412A:
+WarmupMapScaleClosed:
         dc.b    2,$80                                    ; points, flags
         dc.b    49,0, 241,255                            ; x, y
 
@@ -9888,18 +9928,18 @@ L06F12:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_06F14 ($06F14)
+; FuelCorrections ($06F14)
 ; Called from: Reset
 ;---------------------------------------------------------------------------------------------------
-Sub_06F14:
+FuelCorrections:
         BRSET   >Options0324,#$01,L06F40                 ; bit 0: flex fuel on: ethanol content, flex factors and flex spark are used (FuelCorrections, FlexSensorCheck, FlexSparkCalc, O2FlexOffset and others)
         LDD     #$0040
-        STAA    $057A,Z
-        STAA    $0579,Z
-        STAA    $0578,Z
+        STAA    >FlexFactorCoolant1,Z
+        STAA    >FlexFactorCoolant2,Z
+        STAA    >FlexFactorEthanol,Z
         STAB    >FlexFactorCoolant3,Z
         LDAA    #$80
-        STAA    $057C,Z
+        STAA    >FlexRpmValue,Z
         LDD     #$0100
         STD     >FlexFuelFactor,Z
         JMP     L06FC6
@@ -9909,44 +9949,44 @@ L06F40:
         BNE     L06F94
         LDAA    >FlexEthanolScaled,Z
         LDAB    >CoolantTemp,Z
-        LDX     #Tab3D_0C24
+        LDX     #FlexEthanolCoolantFactor1
         JSR     Lookup3D
-        STAA    $057A,Z
+        STAA    >FlexFactorCoolant1,Z
         LDAA    >FlexEthanolScaled,Z
         LDAB    >CoolantTemp,Z
-        LDX     #Tab3D_0BC7
+        LDX     #FlexEthanolCoolantFactor2
         JSR     Lookup3D
-        STAA    $0579,Z
-        LDX     #Tab2D_070E
+        STAA    >FlexFactorCoolant2,Z
+        LDX     #FlexEthanolFactor
         LDAA    >FlexEthanolScaled,Z
         JSR     Lookup2D
-        STAA    $0578,Z
-        LDX     #Tab3D_0CD5
+        STAA    >FlexFactorEthanol,Z
+        LDX     #FlexEthanolCoolantFactor3
         LDAA    >FlexEthanolScaled,Z
         LDAB    >CoolantTemp,Z
         JSR     Lookup3D
         STAA    >FlexFactorCoolant3,Z
 L06F94:
-        LDX     #Tab3DN_0B2B
+        LDX     #FlexEthanolRpm
         LDAA    >FlexEthanolScaled,Z
         LDAB    >RpmCurveValue,Z
         JSR     Lookup3DNorm
-        STAB    $057C,Z
+        STAB    >FlexRpmValue,Z
         CLRA
         ASLD
         TDE
-        LDAA    $057A,Z
+        LDAA    >FlexFactorCoolant1,Z
         BEQ     L06FB8
         JSR     ScaleByFraction
 L06FB8:
-        LDAA    $0578,Z
+        LDAA    >FlexFactorEthanol,Z
         BEQ     L06FC2
         JSR     ScaleByFraction
 L06FC2:
         STE     >FlexFuelFactor,Z
 L06FC6:
         CLRW    >Scratch4,Z
-        LDAA    $05DB,Z
+        LDAA    >TimeSinceStart,Z
         CMPA    #$FF
         BEQ     L07018
         BRCLR   >EngineStateFlags,Z,#$80,L06FE6          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
@@ -9954,19 +9994,19 @@ L06FC6:
         BITB    #$1F
         BNE     L06FE6
         INCA
-        STAA    $05DB,Z
+        STAA    >TimeSinceStart,Z
 L06FE6:
         BRSET   >ThrottleState,Z,#$40,L07052             ; bit 6: wide-open throttle (DetectWot)
-        LDAA    $05DB,Z
-        LDX     #Tab2D_04B9
+        LDAA    >TimeSinceStart,Z
+        LDX     #AfterStartTimeScale
         JSR     Lookup2D
         LDAB    >CrankCoolant,Z
-        LDX     #Tab3D_09C4
+        LDX     #AfterStartDecay
         JSR     Lookup3D
         CLRA
         ASLD
         TDE
-        LDAA    $0579,Z
+        LDAA    >FlexFactorCoolant2,Z
         BEQ     L07014
         JSR     ScaleByFraction
 L07014:
@@ -9976,21 +10016,21 @@ L07018:
         LDAA    >Map,Z
         BRSET   >ThrottleState,Z,#$80,L0703C             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         BRSET   >ThrottleState,Z,#$01,L0703C             ; bit 0: idle: closed throttle and vehicle speed below IdleRollSpeed (IdleStateUpdate)
-        LDX     #Tab2D_412A
+        LDX     #WarmupMapScaleClosed
         JSR     Lookup2D
-        LDX     #Tab3D_090A
+        LDX     #WarmupMapCoolantClosed
         BRA     L07048
 L0703C:
         LDX     #CoolantSparkMapScale
         JSR     Lookup2D
-        LDX     #Tab3D_0967
+        LDX     #WarmupMapCoolant
 L07048:
         LDAB    >CoolantTemp,Z
         JSR     Lookup3D
         BRA     L0705E
 L07052:
         LDAA    >CoolantTemp,Z
-        LDX     #Tab2D_06A7
+        LDX     #WarmupCoolantAdder
         JSR     Lookup2D
 L0705E:
         CLRA
@@ -9998,7 +10038,7 @@ L0705E:
         ASLD
         STD     >Scratch4,Z
         LDAA    <Baro,Z
-        LDX     #Tab2D_0637
+        LDX     #WarmupBaroFactor
         JSR     Lookup2D
         LDE     >Scratch4,Z
         CLRB
@@ -10007,7 +10047,7 @@ L0705E:
         ADDE    >Scratch4,Z
         BRSET   >ThrottleState,Z,#$40,L0709A             ; bit 6: wide-open throttle (DetectWot)
         LDAA    >EngineRpm,Z
-        LDX     #Tab2D_0643
+        LDX     #WarmupRpmFactor
         JSR     Lookup2D
         CLRB
         EMUL
@@ -10058,7 +10098,7 @@ L07108:
         BITB    #$F0
         BNE     L07128
         LDAA    <Baro,Z
-        LDX     #Tab2D_062B
+        LDX     #MapBaroOffset
         JSR     Lookup2D
         LDAB    >Map,Z
         ABA
@@ -10068,7 +10108,7 @@ L07128:
         LDX     #PartThrottleMapScale
         JSR     Lookup2D
         LDAB    >EngineRpm,Z
-        LDX     #Tab3D_0D32
+        LDX     #EgrFuelCorrection
         JSR     Lookup3D
         JSR     ScaleByFraction
         LSRE
@@ -10081,19 +10121,19 @@ L07142:
         EMUL
 L07154:
         LDAA    >AirTemp,Z
-        LDX     #Tab2D_0F36
+        LDX     #FuelAirTempCorr
         JSR     Lookup2D
         BEQ     L07196
         STAA    $01FA,Z
         LDAA    >EngineRpm,Z
-        LDX     #Tab2D_0F4C
+        LDX     #FuelAirTempRpmWeight
         JSR     Lookup2D
         LDAB    $01FA,Z
         MUL
         ADCA    #$00
         STAA    $01FA,Z
         LDAA    >Map,Z
-        LDX     #Tab2D_0F44
+        LDX     #FuelAirTempMapWeight
         JSR     Lookup2D
         LDAB    $01FA,Z
         MUL
@@ -10118,11 +10158,11 @@ L071BC:
         BRSET   >ControlFlagsC33,Z,#$10,L071D0           ; bit 4: fuel trim adjust value differs from the stored copy (Reset, FuelTrimAdjustStore)
         LDAA    >FuelTrimAdjustValue,Z
 L071D0:
-        LDX     #Tab2D_0692
+        LDX     #FuelTrimAdjust
         JSR     Lookup2D
         ADDA    #$80
         STAA    >Scratch0,Z
-        LDX     #Tab2D_069C
+        LDX     #FuelTrimAdjustMapWeight
         LDAA    >Map,Z
         JSR     Lookup2D
         STAB    $06D4,Z
@@ -10266,7 +10306,7 @@ L07354:
 
 ;---------------------------------------------------------------------------------------------------
 ; ScaleByFraction ($0735A)
-; Called from: Sub_06F14, FinishFuelPulse, CalcFuelPulse, EventFuelScaleApply, IdleTargetControl (21 calls)
+; Called from: FuelCorrections, FinishFuelPulse, CalcFuelPulse, EventFuelScaleApply, IdleTargetControl (21 calls)
 ;---------------------------------------------------------------------------------------------------
 ScaleByFraction:
         CLRB
@@ -19134,7 +19174,7 @@ L0D3B6:
         JSR     PurgeCellUpdateGate
         JSR     FuelCutControl
         JSR     IdleFlareCheck
-        JSR     Sub_06F14
+        JSR     FuelCorrections
         JSR     CamSensorMonitor
         JSR     MonEnableTasks
         JSR     Sub_1E570
@@ -20617,7 +20657,7 @@ L0E64C:
 
 ;---------------------------------------------------------------------------------------------------
 ; Lookup3D ($0E64E)
-; Called from: DecelFuelRampControl, IacFuelControl, Sub_06F14, IdleEnrichment, CalcFuelPulse, DecelLeanControl, CrankFuel, IdleTargetControl and 14 more routines (39 calls)
+; Called from: DecelFuelRampControl, IacFuelControl, FuelCorrections, IdleEnrichment, CalcFuelPulse, DecelLeanControl, CrankFuel, IdleTargetControl and 14 more routines (39 calls)
 ;---------------------------------------------------------------------------------------------------
 Lookup3D:
         PSHM    E,Y,K
@@ -20675,7 +20715,7 @@ L0E698:
 
 ;---------------------------------------------------------------------------------------------------
 ; Lookup3DNorm ($0E6AE)
-; Called from: Sub_06F14, DecelLeanControl, PurgeFuelCalc, DwellCalc (5 calls)
+; Called from: FuelCorrections, DecelLeanControl, PurgeFuelCalc, DwellCalc (5 calls)
 ;---------------------------------------------------------------------------------------------------
 Lookup3DNorm:
         PSHM    E,Y,K

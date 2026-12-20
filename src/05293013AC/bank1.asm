@@ -6841,7 +6841,7 @@ L149F8:
         BITB    #$F0
         BNE     L14A18
         LDAA    <Baro,Z
-        LDX     #Tab2D_062B
+        LDX     #MapBaroOffset
         JSR     Lookup2D
         LDAB    >Map,Z
         ABA

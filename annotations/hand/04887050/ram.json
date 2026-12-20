@@ -62,5 +62,10 @@
  "0138": "FaultSet05",
  "0140": "FaultSet0D",
  "0145": "FaultSet12",
- "0553": "CrankDecayIndex"
+ "0553": "CrankDecayIndex",
+ "05CB": "TimeSinceStart",
+ "056B": "FlexFactorCoolant1",
+ "056A": "FlexFactorCoolant2",
+ "0569": "FlexFactorEthanol",
+ "056D": "FlexRpmValue"
 }

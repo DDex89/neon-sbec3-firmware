@@ -18545,7 +18545,7 @@ L1C896:
         BITB    #$F0
         BNE     L1C8B6
         LDAA    <Baro,Z
-        LDX     #Tab2D_0619
+        LDX     #MapBaroOffset
         JSR     Lookup2D
         LDAB    >Map,Z
         ABA
