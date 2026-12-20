@@ -3100,7 +3100,7 @@
   },
   "03E3": {
    "name": "FanIdleBusTempMax",
-   "desc": "Fan at idle (FanIdleState): unless Options0325 bit 5, Options0321 bit 5 or BusModuleFlags bit 0 is set, the bus temperature must be below this value; no EquipmentFlags test in families A and B",
+   "desc": "Fan at idle (FanIdleState): unless Options0325 bit 5, Options0321 bit 5 or FaultSet0D bit 0 (P1698, no bus message from the transmission module) is set, the bus temperature must be below this value; no EquipmentFlags test in families A and B",
    "category": "Cooling fan",
    "size": 1
   },

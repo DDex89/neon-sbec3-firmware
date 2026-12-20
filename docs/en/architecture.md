@@ -44,7 +44,10 @@ main-loop pass and checked at reset to tell a warm restart from a cold start.
 Single bits of RAM flag bytes are described in `annotations/bits.json`. The generator writes the
 meaning after every `BSET`/`BCLR`/`BRSET`/`BRCLR` on such a bit and under the byte in
 `00_equates.asm`. The bits of `FaultSet00-1B` and `FaultMem00-1B` come from the fault table itself:
-each row gives its byte, its bit and its P-code.
+each row gives its byte, its bit and its P-code. The byte is found by its address (FaultSet00/FaultMem00
++ offset in this image's RAM names), not by its name. On every image each bitmap byte is named
+`FaultSetNN`/`FaultMemNN` by its offset; on the 128 KiB images the bytes at offsets 5, $0D and $12
+carried reference names (`FaultSet12`, `BusModuleFlags`, `SensorFaultFlags2`) until 2026-12-20.
 
 Configuration bits of the calibration live around $0328-$0338 and are tested with `BRSET`/`BRCLR`
 on extended addresses, for example `BRSET $032E,#$04,...` (see below). The meaning of each used bit

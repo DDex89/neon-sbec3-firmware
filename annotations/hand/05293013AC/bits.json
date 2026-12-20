@@ -97,5 +97,14 @@
   "5": "write in progress (EepromWriteService)",
   "6": "word write: two bytes to write (set with bit 7 by NvWriteRequest, SriMileageStore)",
   "7": "EEPROM write requested: EepromData to EepromAddr (callers wait while it is set)"
+ },
+ "ControlFlagsC39": {
+  "4": "set at reset and by Sub_1F504 together with DiagStatusFlags bit 3; cleared by Sub_1F504 when DiagModeFlags bit 7 is set and by ClearFaultHistoryAndCurrentState. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family."
+ },
+ "O2ActiveFlags": {
+  "3": "sensor of bit 7 active now: set with bit 7, cleared with it on the sensor's low-voltage fault (P0131: FaultSet12 bit 3), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)",
+  "2": "sensor of bit 6 active now: set with bit 6, cleared with it on the sensor's low-voltage fault (P0151: FaultSet17 bit 5), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)",
+  "1": "sensor of bit 5 active now: set with bit 5, cleared with it on the sensor's low-voltage fault (P0137: FaultSet12 bit 4), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)",
+  "0": "sensor of bit 4 active now: set with bit 4, cleared with it on the sensor's low-voltage fault (P0157: FaultSet17 bit 6), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)"
  }
 }

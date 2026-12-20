@@ -45,6 +45,17 @@ class FaultTableTests(unittest.TestCase):
         bits = fault_bits(d, t)
         self.assertEqual(dict(bits), {"FaultSet03": {"2": "P0203"}, "FaultMem03": {"2": "P0203"}})
 
+    def test_names_from_ram(self):
+        # a bitmap byte carrying another name gets the rows of its real offset
+        d = image(16, [row(0, 1, 5, 0x0107), row(1, 1, 0x12, 0x0703)])
+        t = fault_table_bounds(d, annotation(16))
+        ram = {0x133: "FaultSet00", 0x138: "OtherName", 0x77: "FaultMem00"}
+        bits = fault_bits(d, t, ram)
+        self.assertEqual(bits["OtherName"], {"0": "P0107"})
+        self.assertEqual(bits["FaultSet12"], {"0": "P0703"})
+        self.assertEqual(bits["FaultMem05"], {"0": "P0107"})
+        self.assertNotIn("FaultSet05", bits)
+
 
 if __name__ == "__main__":
     unittest.main()

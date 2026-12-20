@@ -231,7 +231,7 @@ ControlFlagsC39  equ $0110        ; $F8110
 ;                 bit 7: PCI link variant: set at reset from the bus configuration, cleared when the link check fails
 ;                 bit 6: diagnostic mode request (DiagModeUpdate)
 ;                 bit 5: diagnostic mode set (DiagModeInit)
-;                 bit 4: transmission MIL request (BusModuleFlags bit 0, DiagModeUpdate); EGR and OBD code read it
+;                 bit 4: set at reset and by ObdMonitorRecords together with DiagStatusFlags bit 3; cleared by ObdMonitorRecords when DiagModeFlags bit 7 is set and by ClearFaultHistoryAndCurrentState. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.
 ;                 bit 3: diagnostic mode bit mirrored into ControlFlags944 bit 7 (DiagModeInit)
 ;                 bit 2: set and cleared with bit 7
 SpeedCtlRpmAvg   equ $0112        ; $F8112
@@ -325,15 +325,15 @@ FaultSet04       equ $0137        ; $F8137
 ;                 bit 2: P0352
 ;                 bit 1: P0353
 ;                 bit 0: fault row $28, no P-code
-FaultSet12       equ $0138        ; $F8138
-;                 bit 7: P0145
-;                 bit 6: P0411
-;                 bit 5: P1391
-;                 bit 4: P0137
-;                 bit 3: P0131
-;                 bit 2: P1492
-;                 bit 1: P1493
-;                 bit 0: P0703
+FaultSet05       equ $0138        ; $F8138
+;                 bit 7: P1297
+;                 bit 6: fault row $26, no P-code
+;                 bit 5: P0108
+;                 bit 4: P0107
+;                 bit 3: P0500
+;                 bit 2: fault row $22, no P-code
+;                 bit 1: fault row $21, no P-code
+;                 bit 0: P0134
 FaultSet06       equ $0139        ; $F8139
 ;                 bit 7: fault row $3F, no P-code
 ;                 bit 6: P0132
@@ -388,11 +388,15 @@ FaultSet0C       equ $013F        ; $F813F
 ;                 bit 2: P0300
 ;                 bit 1: P0141
 ;                 bit 0: P0139
-BusModuleFlags   equ $0140        ; $F8140
-;                 bit 7: transmission module message seen on the bus (CcdReceive, PciReceive)
-;                 bit 6: new transmission status received (TransBusStatus), not handled yet by TransMilRequest
-;                 bit 1: body/transmission bus message timed out (BodyBusTimeout); cleared by each received message
-;                 bit 0: transmission fault with a MIL request pending (TransMilRequest, TransFaultStore)
+FaultSet0D       equ $0140        ; $F8140
+;                 bit 7: P0135
+;                 bit 6: P0133
+;                 bit 5: fault row $65, no P-code
+;                 bit 4: P0176
+;                 bit 3: P1293
+;                 bit 2: P1292
+;                 bit 1: P1695
+;                 bit 0: P1698
 FaultSet0E       equ $0141        ; $F8141
 ;                 bit 7: P0158
 ;                 bit 6: P0138
@@ -429,12 +433,15 @@ FaultSet11       equ $0144        ; $F8144
 ;                 bit 2: P0160
 ;                 bit 1: P0140
 ;                 bit 0: P0125
-SensorFaultFlags2 equ $0145        ; $F8145
-;                 bit 7: fuel level sender fault (FuelSenderMonitor)
-;                 bit 3: upstream O2 sensor 1 circuit fault (P0131 or P0132): sensor not used
-;                 bit 2: upstream O2 sensor 2 circuit fault (P0151 or P0152)
-;                 bit 1: downstream O2 sensor 1 failed (O2CheckEnable)
-;                 bit 0: downstream O2 sensor 2 failed (O2CheckEnable)
+FaultSet12       equ $0145        ; $F8145
+;                 bit 7: P0145
+;                 bit 6: P0411
+;                 bit 5: P1391
+;                 bit 4: P0137
+;                 bit 3: P0131
+;                 bit 2: P1492
+;                 bit 1: P1493
+;                 bit 0: P0703
 FaultSet13       equ $0146        ; $F8146
 ;                 bit 7: fault row $97, no P-code
 ;                 bit 6: fault row $96, no P-code
@@ -1201,10 +1208,10 @@ O2ActiveFlags    equ $0549        ; $F8549
 ;                 bit 6: upstream O2 sensor 2 active (as bit 7)
 ;                 bit 5: downstream O2 sensor 1 active: output passed O2DownActiveLow
 ;                 bit 4: downstream O2 sensor 2 active (as bit 5)
-;                 bit 3: sensor of bit 7 active now: set with bit 7, cleared with it on a circuit fault (SensorFaultFlags2 bit 3), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
-;                 bit 2: sensor of bit 6 active now: set with bit 6, cleared with it on a circuit fault (SensorFaultFlags2 bit 2), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
-;                 bit 1: sensor of bit 5 active now: set with bit 5, cleared with it on a circuit fault (SensorFaultFlags2 bit 1), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
-;                 bit 0: sensor of bit 4 active now: set with bit 4, cleared with it on a circuit fault (SensorFaultFlags2 bit 0), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
+;                 bit 3: sensor of bit 7 active now: set with bit 7, cleared with it on the sensor's low-voltage fault (P0131: FaultSet12 bit 3), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
+;                 bit 2: sensor of bit 6 active now: set with bit 6, cleared with it on the sensor's low-voltage fault (P0151: FaultSet17 bit 5), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
+;                 bit 1: sensor of bit 5 active now: set with bit 5, cleared with it on the sensor's low-voltage fault (P0137: FaultSet12 bit 4), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
+;                 bit 0: sensor of bit 4 active now: set with bit 4, cleared with it on the sensor's low-voltage fault (P0157: FaultSet17 bit 6), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
 O2SwitchFlags    equ $054A        ; $F854A
 ;                 bit 6: read by ClosedLoopManager
 ;                 bit 5: read by ClosedLoopManager

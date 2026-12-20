@@ -34,8 +34,13 @@ def fault_row_code(data, address, table):
     return "fault row $%02X, no P-code" % row[0]
 
 
-def fault_bits(data, table):
-    """FaultSetNN / FaultMemNN bit -> image-local DTC; omit ambiguous mappings."""
+def fault_bits(data, table, ram=None):
+    """Bitmap byte name -> bit -> image-local DTC; omit ambiguous mappings.
+
+    With `ram` (Z offset -> name) the byte at FaultSet00/FaultMem00 + offset is named by the
+    image's own RAM annotation, so a byte carrying another name (FaultSet12 at offset 5 on the
+    128 KiB images) gets the rows of its real offset. Without it the names are FaultSetNN /
+    FaultMemNN by offset."""
     start, count = table
     candidates = collections.defaultdict(list)
     for r in range(count):
@@ -45,10 +50,22 @@ def fault_bits(data, table):
                 or bin(row[4]).count("1") != 1 or row[5] >= FAULT_BITMAP_BYTES):
             continue
         candidates[(row[5], row[4].bit_length() - 1)].append(fault_row_code(data, address, table))
+    bases = {}
+    for off, n in (ram or {}).items():
+        if n in ("FaultSet00", "FaultMem00"):
+            bases[n[:8]] = off
+
+    def byte_name(arr, offset):
+        if arr in bases:
+            n = (ram or {}).get(bases[arr] + offset)
+            if isinstance(n, str) and n:
+                return n
+        return "%s%02X" % (arr, offset)
+
     out = collections.defaultdict(dict)
     for (offset, bit), codes in candidates.items():
         if len(codes) != 1:
             continue
         for arr in ("FaultSet", "FaultMem"):
-            out["%s%02X" % (arr, offset)][str(bit)] = codes[0]
+            out[byte_name(arr, offset)][str(bit)] = codes[0]
     return out

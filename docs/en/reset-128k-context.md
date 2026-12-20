@@ -118,7 +118,7 @@ table and wrote one byte at each resolved address.
 With `FaultSet17.5` set, X at bank 1 flag publication was $F805E or
 $F805F. The following `CLR $06,X` and `CLR $07,X` zeroed `SparkOcTime2`
 and `SparkOcTime3` after IPL had dropped to zero. With both reset flags
-clear, or with only `SensorFaultFlags2.3` set, the same instructions
+clear, or with only `FaultSet12.3` (P0131; named `SensorFaultFlags2` before 2026-12-20) set, the same instructions
 preserved the spark delay bytes. All tested paths avoided
 $F85F2–$F85FF.
 

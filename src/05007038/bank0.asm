@@ -7449,7 +7449,7 @@ BitCollectMaps:
         dc.b    $05,$26,$80,$02                          ; out bit 1 <- FanBusFlags & $80 (torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs ($FF) and when a lock-up condition fails, cleared after the apply delay (lock-up applied); sent to the output driver (map 6 bit 0, SciSendByte), read by TccMonitor and AcClutchSpark. In 05293190AC this flag is ControlFlags943 bit 7)
         dc.b    $05,$26,$40,$01                          ; out bit 0 <- FanBusFlags & $40 (bit 6)
 ; map 21 ($45DB): used by CcdA4StatusBytes
-        dc.b    $02,$2E,$06,$80                          ; out bit 7 <- SensorFaultFlags2 & $06 (upstream O2 sensor 2 circuit fault (P0151 or P0152); downstream O2 sensor 1 failed (O2CheckEnable))
+        dc.b    $02,$2E,$06,$80                          ; out bit 7 <- FaultSet12 & $06 (P1492; P1493)
         dc.b    $02,$22,$06,$40                          ; out bit 6 <- FaultSet06 & $06 (P0113; P0112)
         dc.b    $02,$27,$30,$20                          ; out bit 5 <- FaultSet0B & $30 (P0178; P0179)
         dc.b    $02,$26,$0C,$10                          ; out bit 4 <- FaultSet0A & $0C (fault row $5B, no P-code; fault row $5A, no P-code)
@@ -7469,7 +7469,7 @@ BitCollectMaps:
 ; map 23 ($461B): used by CcdA4StatusBytes
         dc.b    $00,$00,$00,$80                          ; unused
         dc.b    $00,$1D,$20,$40                          ; out bit 6 <- DriveFlags & $20 (transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear))
-        dc.b    $06,$10,$10,$20                          ; out bit 5 <- ControlFlagsC39 & $10 (transmission MIL request (BusModuleFlags bit 0, DiagModeUpdate); EGR and OBD code read it)
+        dc.b    $06,$10,$10,$20                          ; out bit 5 <- ControlFlagsC39 & $10 (set at reset and by MilRequestControl and DiagModeTimer; cleared at reset, by ClearMilRequestState, MilRequestControl and DiagModeTimer. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.)
         dc.b    $00,$00,$00,$10                          ; unused
         dc.b    $05,$27,$01,$08                          ; out bit 3 <- ControlFlags943 & $01 (A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it)
         dc.b    $05,$31,$01,$04                          ; out bit 2 <- SwitchInputs & $01 (brake switch (BrakeSwitchMonitor, idle, speed damping, purge test))
@@ -8225,7 +8225,7 @@ L04E0E:
         BRCLR   >Options032B,#$10,L04E50                 ; bit 4: selects a branch in IdleTargetControl
         BRSET   >IacAcFlags,Z,#$08,L04E44                ; bit 3: A/C request from the transmission module on the bus (IdleTargetControl)
         BRCLR   >EquipmentFlags,Z,#$20,L04E50            ; bit 5: automatic transmission: set at reset with Options0324 bit 1, or by CcdReceive when the transmission module is seen on the bus
-        BRSET   >BusModuleFlags,Z,#$01,L04E50            ; bit 0: transmission fault with a MIL request pending (TransMilRequest, TransFaultStore)
+        BRSET   >FaultSet0D,Z,#$01,L04E50                ; bit 0: P1698
         BRCLR   >BusFlags9CE,Z,#$C0,L04E50
         BSET    >IacAcFlags,Z,#$08                       ; bit 3: A/C request from the transmission module on the bus (IdleTargetControl)
         LDAA    >IacAcBusDelay
@@ -11299,7 +11299,7 @@ L06F6C:
         BNE     L06FA2
         LDAB    #$0A
         STAB    >DiagCommand,Z
-        BCLR    >ControlFlagsC39,Z,#$10                  ; bit 4: transmission MIL request (BusModuleFlags bit 0, DiagModeUpdate); EGR and OBD code read it
+        BCLR    >ControlFlagsC39,Z,#$10                  ; bit 4: set at reset and by MilRequestControl and DiagModeTimer; cleared at reset, by ClearMilRequestState, MilRequestControl and DiagModeTimer. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.
         BSET    >ControlFlagsC39,Z,#$80                  ; bit 7: PCI link variant: set at reset from the bus configuration, cleared when the link check fails
 L06F9E:
         LDAA    #$FF
@@ -18366,7 +18366,7 @@ O2StartDelays:
 L0B56E:
         STAB    >O2WarmDelay,Z
         BCLR    >O2ActiveFlags,Z,#$F0                    ; bit 7: upstream O2 sensor 1 active: output passed O2ActiveLow (latched, cleared when closed loop restarts); bit 6: upstream O2 sensor 2 active (as bit 7); bit 5: downstream O2 sensor 1 active: output passed O2DownActiveLow; bit 4: downstream O2 sensor 2 active (as bit 5)
-        BCLR    >O2ActiveFlags,Z,#$0F                    ; bit 3: sensor of bit 7 active now: set with bit 7, cleared with it on a circuit fault (SensorFaultFlags2 bit 3), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags); bit 2: sensor of bit 6 active now: set with bit 6, cleared with it on a circuit fault (SensorFaultFlags2 bit 2), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags); bit 1: sensor of bit 5 active now: set with bit 5, cleared with it on a circuit fault (SensorFaultFlags2 bit 1), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags); bit 0: sensor of bit 4 active now: set with bit 4, cleared with it on a circuit fault (SensorFaultFlags2 bit 0), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
+        BCLR    >O2ActiveFlags,Z,#$0F                    ; bit 3: sensor of bit 7 active now: set with bit 7, cleared with it on the sensor's low-voltage fault (P0131: FaultSet12 bit 3), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags); bit 2: sensor of bit 6 active now: set with bit 6, cleared with it on the sensor's low-voltage fault (P0151: FaultSet17 bit 5), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags); bit 1: sensor of bit 5 active now: set with bit 5, cleared with it on the sensor's low-voltage fault (P0137: FaultSet12 bit 4), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags); bit 0: sensor of bit 4 active now: set with bit 4, cleared with it on the sensor's low-voltage fault (P0157: FaultSet17 bit 6), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
         PSHM    X,K
         LDX     #O2StartDelayCoolant
         JSR     Lookup2D
@@ -18441,7 +18441,7 @@ L0B64C:
         CMPA    >O2ActiveLow
         BCC     L0B660
 L0B65C:
-        BSET    >O2ActiveFlags,Z,#$88                    ; bit 7: upstream O2 sensor 1 active: output passed O2ActiveLow (latched, cleared when closed loop restarts); bit 3: sensor of bit 7 active now: set with bit 7, cleared with it on a circuit fault (SensorFaultFlags2 bit 3), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
+        BSET    >O2ActiveFlags,Z,#$88                    ; bit 7: upstream O2 sensor 1 active: output passed O2ActiveLow (latched, cleared when closed loop restarts); bit 3: sensor of bit 7 active now: set with bit 7, cleared with it on the sensor's low-voltage fault (P0131: FaultSet12 bit 3), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
 L0B660:
         BRCLR   >Options0329,#$40,L0B686                 ; bit 6: upstream O2 sensor 2 fitted (second bank)
         TST     >O2ColdTrim2,Z
@@ -18455,7 +18455,7 @@ L0B672:
         CMPA    >O2ActiveLow
         BCC     L0B686
 L0B682:
-        BSET    >O2ActiveFlags,Z,#$44                    ; bit 6: upstream O2 sensor 2 active (as bit 7); bit 2: sensor of bit 6 active now: set with bit 6, cleared with it on a circuit fault (SensorFaultFlags2 bit 2), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
+        BSET    >O2ActiveFlags,Z,#$44                    ; bit 6: upstream O2 sensor 2 active (as bit 7); bit 2: sensor of bit 6 active now: set with bit 6, cleared with it on the sensor's low-voltage fault (P0151: FaultSet17 bit 5), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
 L0B686:
         TST     >O2DownDelay,Z
         LBNE    L0B6C2
@@ -18466,7 +18466,7 @@ L0B686:
         CMPA    >O2DownActiveLow
         BCC     L0B6A8
 L0B6A4:
-        BSET    >O2ActiveFlags,Z,#$22                    ; bit 5: downstream O2 sensor 1 active: output passed O2DownActiveLow; bit 1: sensor of bit 5 active now: set with bit 5, cleared with it on a circuit fault (SensorFaultFlags2 bit 1), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
+        BSET    >O2ActiveFlags,Z,#$22                    ; bit 5: downstream O2 sensor 1 active: output passed O2DownActiveLow; bit 1: sensor of bit 5 active now: set with bit 5, cleared with it on the sensor's low-voltage fault (P0137: FaultSet12 bit 4), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
 L0B6A8:
         BRCLR   >Options0329,#$10,L0B6C2                 ; bit 4: downstream O2 sensor 2 fitted
         LDAA    >O2DownBank2Raw,Z
@@ -18475,14 +18475,14 @@ L0B6A8:
         CMPA    >O2DownActiveLow
         BCC     L0B6C2
 L0B6BE:
-        BSET    >O2ActiveFlags,Z,#$11                    ; bit 4: downstream O2 sensor 2 active (as bit 5); bit 0: sensor of bit 4 active now: set with bit 4, cleared with it on a circuit fault (SensorFaultFlags2 bit 0), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
+        BSET    >O2ActiveFlags,Z,#$11                    ; bit 4: downstream O2 sensor 2 active (as bit 5); bit 0: sensor of bit 4 active now: set with bit 4, cleared with it on the sensor's low-voltage fault (P0157: FaultSet17 bit 6), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
 L0B6C2:
         BRCLR   >Options0329,#$80,L0B6E0                 ; bit 7: upstream O2 sensor 1 fitted (ClosedLoopManager, FuelSysTooRich1Monitor, FuelSysTooLean1Monitor, O2HeaterMonitor, O2HighVoltMonitor)
         BRSET   >FaultSet05,Z,#$01,L0B6DA                ; bit 0: P0134
         BRSET   >FaultSet06,Z,#$40,L0B6DA                ; bit 6: P0132
-        BRCLR   >SensorFaultFlags2,Z,#$08,L0B6E0         ; bit 3: upstream O2 sensor 1 circuit fault (P0131 or P0132): sensor not used
+        BRCLR   >FaultSet12,Z,#$08,L0B6E0                ; bit 3: P0131
 L0B6DA:
-        BCLR    >O2ActiveFlags,Z,#$88                    ; bit 7: upstream O2 sensor 1 active: output passed O2ActiveLow (latched, cleared when closed loop restarts); bit 3: sensor of bit 7 active now: set with bit 7, cleared with it on a circuit fault (SensorFaultFlags2 bit 3), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
+        BCLR    >O2ActiveFlags,Z,#$88                    ; bit 7: upstream O2 sensor 1 active: output passed O2ActiveLow (latched, cleared when closed loop restarts); bit 3: sensor of bit 7 active now: set with bit 7, cleared with it on the sensor's low-voltage fault (P0131: FaultSet12 bit 3), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
         BRA     L0B70E
 L0B6E0:
         BRCLR   >Options0329,#$20,L0B70E                 ; bit 5: downstream O2 sensor 1 fitted
@@ -18491,9 +18491,9 @@ L0B6E0:
         BRSET   >MonFlags09D,Z,#$02,L0B70A               ; bit 1: P0138: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
         BRSET   >O2MonFlags,Z,#$08,L0B70A                ; bit 3: P0137: per-cycle failure latch set by O2LowVoltMonitor, including on the first failure.
         BRSET   >FaultSet11,Z,#$02,L0B70A                ; bit 1: P0140
-        BRCLR   >SensorFaultFlags2,Z,#$10,L0B710
+        BRCLR   >FaultSet12,Z,#$10,L0B710                ; bit 4: P0137
 L0B70A:
-        BCLR    >O2ActiveFlags,Z,#$22                    ; bit 5: downstream O2 sensor 1 active: output passed O2DownActiveLow; bit 1: sensor of bit 5 active now: set with bit 5, cleared with it on a circuit fault (SensorFaultFlags2 bit 1), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
+        BCLR    >O2ActiveFlags,Z,#$22                    ; bit 5: downstream O2 sensor 1 active: output passed O2DownActiveLow; bit 1: sensor of bit 5 active now: set with bit 5, cleared with it on the sensor's low-voltage fault (P0137: FaultSet12 bit 4), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
 L0B70E:
         CLR     $11,X
 L0B710:
@@ -18502,7 +18502,7 @@ L0B710:
         BRSET   >FaultSet09,Z,#$04,L0B728                ; bit 2: P0152
         BRCLR   >FaultSet17,Z,#$20,L0B72E                ; bit 5: P0151
 L0B728:
-        BCLR    >O2ActiveFlags,Z,#$44                    ; bit 6: upstream O2 sensor 2 active (as bit 7); bit 2: sensor of bit 6 active now: set with bit 6, cleared with it on a circuit fault (SensorFaultFlags2 bit 2), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
+        BCLR    >O2ActiveFlags,Z,#$44                    ; bit 6: upstream O2 sensor 2 active (as bit 7); bit 2: sensor of bit 6 active now: set with bit 6, cleared with it on the sensor's low-voltage fault (P0151: FaultSet17 bit 5), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
         BRA     L0B758
 L0B72E:
         BRCLR   >Options0329,#$10,L0B758                 ; bit 4: downstream O2 sensor 2 fitted
@@ -18514,7 +18514,7 @@ L0B72E:
         BRSET   >FaultSet11,Z,#$04,L0B754                ; bit 2: P0160
         BRCLR   >FaultSet17,Z,#$40,L0B75A                ; bit 6: P0157
 L0B754:
-        BCLR    >O2ActiveFlags,Z,#$11                    ; bit 4: downstream O2 sensor 2 active (as bit 5); bit 0: sensor of bit 4 active now: set with bit 4, cleared with it on a circuit fault (SensorFaultFlags2 bit 0), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
+        BCLR    >O2ActiveFlags,Z,#$11                    ; bit 4: downstream O2 sensor 2 active (as bit 5); bit 0: sensor of bit 4 active now: set with bit 4, cleared with it on the sensor's low-voltage fault (P0157: FaultSet17 bit 6), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
 L0B758:
         CLR     $11,Y
 L0B75A:
@@ -18581,9 +18581,9 @@ L0B7E6:
         LBRA    L0B75E
 L0B7EE:
         PULM    K,Y,X
-        BRCLR   >SensorFaultFlags2,Z,#$08,L0B816         ; bit 3: upstream O2 sensor 1 circuit fault (P0131 or P0132): sensor not used
+        BRCLR   >FaultSet12,Z,#$08,L0B816                ; bit 3: P0131
         BSET    <Scratch0,Z,#$F0
-        BCLR    >O2ActiveFlags,Z,#$08                    ; bit 3: sensor of bit 7 active now: set with bit 7, cleared with it on a circuit fault (SensorFaultFlags2 bit 3), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
+        BCLR    >O2ActiveFlags,Z,#$08                    ; bit 3: sensor of bit 7 active now: set with bit 7, cleared with it on the sensor's low-voltage fault (P0131: FaultSet12 bit 3), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
         TZX
         LDX     #$8061
         LDAA    >O2MemResetValue
@@ -18596,7 +18596,7 @@ L0B808:
 L0B816:
         BRCLR   >FaultSet17,Z,#$20,L0B83C                ; bit 5: P0151
         BSET    <Scratch1,Z,#$F0
-        BCLR    >O2ActiveFlags,Z,#$04                    ; bit 2: sensor of bit 6 active now: set with bit 6, cleared with it on a circuit fault (SensorFaultFlags2 bit 2), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
+        BCLR    >O2ActiveFlags,Z,#$04                    ; bit 2: sensor of bit 6 active now: set with bit 6, cleared with it on the sensor's low-voltage fault (P0151: FaultSet17 bit 5), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
         TZX
         LDX     #$8074
         LDAA    >O2MemResetValue
@@ -18607,13 +18607,13 @@ L0B82E:
         BCS     L0B82E
         BSET    >O2ResetFlags,Z,#$01                     ; bit 0: restart closed-loop learning, bank 2 (O2LearnEnable)
 L0B83C:
-        BRCLR   >SensorFaultFlags2,Z,#$10,L0B84A
+        BRCLR   >FaultSet12,Z,#$10,L0B84A                ; bit 4: P0137
         BSET    <Scratch0,Z,#$50
-        BCLR    >O2ActiveFlags,Z,#$02                    ; bit 1: sensor of bit 5 active now: set with bit 5, cleared with it on a circuit fault (SensorFaultFlags2 bit 1), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
+        BCLR    >O2ActiveFlags,Z,#$02                    ; bit 1: sensor of bit 5 active now: set with bit 5, cleared with it on the sensor's low-voltage fault (P0137: FaultSet12 bit 4), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
 L0B84A:
         BRCLR   >FaultSet17,Z,#$40,L0B858                ; bit 6: P0157
         BSET    <Scratch1,Z,#$50
-        BCLR    >O2ActiveFlags,Z,#$01                    ; bit 0: sensor of bit 4 active now: set with bit 4, cleared with it on a circuit fault (SensorFaultFlags2 bit 0), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
+        BCLR    >O2ActiveFlags,Z,#$01                    ; bit 0: sensor of bit 4 active now: set with bit 4, cleared with it on the sensor's low-voltage fault (P0157: FaultSet17 bit 6), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
 L0B858:
         LDAA    >O2ActiveFlags,Z
         BITA    #$0C
@@ -18623,7 +18623,7 @@ L0B858:
         LBRA    L0BB98
 L0B86C:
         BRCLR   >Options0329,#$80,L0B878                 ; bit 7: upstream O2 sensor 1 fitted (ClosedLoopManager, FuelSysTooRich1Monitor, FuelSysTooLean1Monitor, O2HeaterMonitor, O2HighVoltMonitor)
-        BRSET   >O2ActiveFlags,Z,#$08,L0B898             ; bit 3: sensor of bit 7 active now: set with bit 7, cleared with it on a circuit fault (SensorFaultFlags2 bit 3), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
+        BRSET   >O2ActiveFlags,Z,#$08,L0B898             ; bit 3: sensor of bit 7 active now: set with bit 7, cleared with it on the sensor's low-voltage fault (P0131: FaultSet12 bit 3), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
 L0B878:
         BSET    >O2ResetFlags,Z,#$02                     ; bit 1: restart closed-loop learning, bank 1 (O2LearnEnable)
         BSET    <Scratch0,Z,#$70
@@ -18641,7 +18641,7 @@ L0B878:
         STAA    $07,X
 L0B898:
         BRCLR   >Options0329,#$40,L0B8A4                 ; bit 6: upstream O2 sensor 2 fitted (second bank)
-        BRSET   >O2ActiveFlags,Z,#$04,L0B8C4             ; bit 2: sensor of bit 6 active now: set with bit 6, cleared with it on a circuit fault (SensorFaultFlags2 bit 2), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
+        BRSET   >O2ActiveFlags,Z,#$04,L0B8C4             ; bit 2: sensor of bit 6 active now: set with bit 6, cleared with it on the sensor's low-voltage fault (P0151: FaultSet17 bit 5), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
 L0B8A4:
         BSET    >O2ResetFlags,Z,#$01                     ; bit 0: restart closed-loop learning, bank 2 (O2LearnEnable)
         BSET    <Scratch1,Z,#$70
@@ -18659,12 +18659,12 @@ L0B8A4:
         STAA    $07,Y
 L0B8C4:
         BRCLR   >Options0329,#$20,L0B8D0                 ; bit 5: downstream O2 sensor 1 fitted
-        BRSET   >O2ActiveFlags,Z,#$02,L0B8D4             ; bit 1: sensor of bit 5 active now: set with bit 5, cleared with it on a circuit fault (SensorFaultFlags2 bit 1), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
+        BRSET   >O2ActiveFlags,Z,#$02,L0B8D4             ; bit 1: sensor of bit 5 active now: set with bit 5, cleared with it on the sensor's low-voltage fault (P0137: FaultSet12 bit 4), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
 L0B8D0:
         BSET    <Scratch0,Z,#$50
 L0B8D4:
         BRCLR   >Options0329,#$10,L0B8E0                 ; bit 4: downstream O2 sensor 2 fitted
-        BRSET   >O2ActiveFlags,Z,#$01,L0B8E4             ; bit 0: sensor of bit 4 active now: set with bit 4, cleared with it on a circuit fault (SensorFaultFlags2 bit 0), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
+        BRSET   >O2ActiveFlags,Z,#$01,L0B8E4             ; bit 0: sensor of bit 4 active now: set with bit 4, cleared with it on the sensor's low-voltage fault (P0157: FaultSet17 bit 6), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
 L0B8E0:
         BSET    <Scratch1,Z,#$50
 L0B8E4:
@@ -20053,7 +20053,7 @@ L0C6D4:
         ANDA    #$08
         STAA    <Scratch6,Z
         JSR     O2LearnEnable
-        BRCLR   >O2ActiveFlags,Z,#$04,L0C716             ; bit 2: sensor of bit 6 active now: set with bit 6, cleared with it on a circuit fault (SensorFaultFlags2 bit 2), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
+        BRCLR   >O2ActiveFlags,Z,#$04,L0C716             ; bit 2: sensor of bit 6 active now: set with bit 6, cleared with it on the sensor's low-voltage fault (P0151: FaultSet17 bit 5), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
         TZY
         LDY     #$8444
         LDAA    >ShortTermTrim2,Z
@@ -20187,8 +20187,8 @@ L0C842:
         BSET    >O2ResetFlags2,Z,#$40                    ; bit 6: adaptive cell selection: the last cell reached (O2LearnEnable)
 L0C846:
         BRSET   >Options0325,#$80,L0C8D6                 ; bit 7: closed loop off: ClosedLoopMain clears the O2 state and the short-term trim
-        BRSET   >O2ActiveFlags,Z,#$08,L0C85C             ; bit 3: sensor of bit 7 active now: set with bit 7, cleared with it on a circuit fault (SensorFaultFlags2 bit 3), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
-        BRSET   >O2ActiveFlags,Z,#$04,L0C8A0             ; bit 2: sensor of bit 6 active now: set with bit 6, cleared with it on a circuit fault (SensorFaultFlags2 bit 2), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
+        BRSET   >O2ActiveFlags,Z,#$08,L0C85C             ; bit 3: sensor of bit 7 active now: set with bit 7, cleared with it on the sensor's low-voltage fault (P0131: FaultSet12 bit 3), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
+        BRSET   >O2ActiveFlags,Z,#$04,L0C8A0             ; bit 2: sensor of bit 6 active now: set with bit 6, cleared with it on the sensor's low-voltage fault (P0151: FaultSet17 bit 5), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
         BSET    >O2ResetFlags2,Z,#$C0                    ; bit 7: adaptive cell selection: not the last cell (O2LearnEnable); bit 6: adaptive cell selection: the last cell reached (O2LearnEnable)
 L0C85C:
         TZX
@@ -20202,14 +20202,14 @@ L0C85C:
         LDAA    >ClosedLoop704,Z
         STAA    <Scratch3,Z
         JSR     O2CellUpdate
-        BRCLR   >O2ActiveFlags,Z,#$08,L0C894             ; bit 3: sensor of bit 7 active now: set with bit 7, cleared with it on a circuit fault (SensorFaultFlags2 bit 3), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
-        BRSET   >O2ActiveFlags,Z,#$04,L0C8A0             ; bit 2: sensor of bit 6 active now: set with bit 6, cleared with it on a circuit fault (SensorFaultFlags2 bit 2), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
+        BRCLR   >O2ActiveFlags,Z,#$08,L0C894             ; bit 3: sensor of bit 7 active now: set with bit 7, cleared with it on the sensor's low-voltage fault (P0131: FaultSet12 bit 3), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
+        BRSET   >O2ActiveFlags,Z,#$04,L0C8A0             ; bit 2: sensor of bit 6 active now: set with bit 6, cleared with it on the sensor's low-voltage fault (P0151: FaultSet17 bit 5), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
         LDAA    >O2AdaptValue1,Z
         STAA    >O2AdaptValue2,Z
         LBRA    L0C918
 L0C894:
-        BRSET   >O2ActiveFlags,Z,#$04,L0C8A0             ; bit 2: sensor of bit 6 active now: set with bit 6, cleared with it on a circuit fault (SensorFaultFlags2 bit 2), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
-        BRSET   >O2ActiveFlags,Z,#$08,L0C918             ; bit 3: sensor of bit 7 active now: set with bit 7, cleared with it on a circuit fault (SensorFaultFlags2 bit 3), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
+        BRSET   >O2ActiveFlags,Z,#$04,L0C8A0             ; bit 2: sensor of bit 6 active now: set with bit 6, cleared with it on the sensor's low-voltage fault (P0151: FaultSet17 bit 5), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
+        BRSET   >O2ActiveFlags,Z,#$08,L0C918             ; bit 3: sensor of bit 7 active now: set with bit 7, cleared with it on the sensor's low-voltage fault (P0131: FaultSet12 bit 3), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
 L0C8A0:
         TZX
         LDX     #$8074
@@ -20222,8 +20222,8 @@ L0C8A0:
         LDAA    >ClosedLoop72C,Z
         STAA    <Scratch3,Z
         JSR     O2CellUpdate
-        BRCLR   >O2ActiveFlags,Z,#$04,L0C918             ; bit 2: sensor of bit 6 active now: set with bit 6, cleared with it on a circuit fault (SensorFaultFlags2 bit 2), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
-        BRSET   >O2ActiveFlags,Z,#$08,L0C918             ; bit 3: sensor of bit 7 active now: set with bit 7, cleared with it on a circuit fault (SensorFaultFlags2 bit 3), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
+        BRCLR   >O2ActiveFlags,Z,#$04,L0C918             ; bit 2: sensor of bit 6 active now: set with bit 6, cleared with it on the sensor's low-voltage fault (P0151: FaultSet17 bit 5), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
+        BRSET   >O2ActiveFlags,Z,#$08,L0C918             ; bit 3: sensor of bit 7 active now: set with bit 7, cleared with it on the sensor's low-voltage fault (P0131: FaultSet12 bit 3), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
         LDAA    >O2AdaptValue2,Z
         STAA    >O2AdaptValue1,Z
         BRA     L0C918
@@ -21220,7 +21220,7 @@ L0D176:
         LDAA    >FaultSet11,Z
         BITA    #$06
         BNE     L0D20E
-        LDAA    >SensorFaultFlags2,Z
+        LDAA    >FaultSet12,Z
         BITA    #$18
         BNE     L0D20E
         LDAA    >FaultSet17,Z
@@ -21585,7 +21585,7 @@ L0D5F4:
         LDAA    >FaultSet0B,Z
         BITA    #$30
         BNE     L0D628
-        BRSET   >BusModuleFlags,Z,#$10,L0D628
+        BRSET   >FaultSet0D,Z,#$10,L0D628                ; bit 4: P0176
         LDAA    >ShortTermTrim1,Z
         CMPA    >PurgeLearnTrimMin
         BGT     L0D61A
@@ -21633,7 +21633,7 @@ PurgeRampControl:
         CPD     #$FFFF
         LBNE    L0D7EA
 L0D684:
-        BRCLR   >O2ActiveFlags,Z,#$08,L0D6C6             ; bit 3: sensor of bit 7 active now: set with bit 7, cleared with it on a circuit fault (SensorFaultFlags2 bit 3), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
+        BRCLR   >O2ActiveFlags,Z,#$08,L0D6C6             ; bit 3: sensor of bit 7 active now: set with bit 7, cleared with it on the sensor's low-voltage fault (P0131: FaultSet12 bit 3), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
         LDAB    >ShortTermTrim1,Z
         LDAA    >O2AdaptValue1,Z
         JSR     FuelSysScaleMul
@@ -21876,7 +21876,7 @@ L0D92A:
 L0D932:
         JSR     Lookup2D
         BRCLR   >FaultSet0B,Z,#$30,L0D944                ; bit 5: P0178; bit 4: P0179
-        BRCLR   >BusModuleFlags,Z,#$10,L0D944
+        BRCLR   >FaultSet0D,Z,#$10,L0D944                ; bit 4: P0176
         CLRA
 L0D944:
         BRSET   >EgrMonFlags,Z,#$04,L0D94E               ; bit 2: EGR flow test phase running; EGR, closed loop and purge wait (EgrFlowMonitor)

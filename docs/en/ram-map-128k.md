@@ -319,7 +319,7 @@ instruction left the watched bits clear.
 For each computed writer, the primary-ROM graph now checks both the
 destination byte and whether the operation can set a watched bit from
 zero. Among the sites that could address the byte, 136/141 cannot set
-`FaultSet0B & $30` and 142/147 cannot set `BusModuleFlags & $10` on
+`FaultSet0B & $30` and 142/147 cannot set `FaultSet0D & $10` (P0176; named `BusModuleFlags` before 2026-12-20) on
 04887050/05293013AC. Address and value bounds still allow other sites.
 Some already have individual guards. The caller tests cover synchronous
 execution with supplied stock state. Async producers and the global

@@ -66,7 +66,7 @@ FuelModeFlags2.0 is clear. It adds EngineOffTimeStart to that accumulator
 with saturation at $FF. With two queued $A9 frames the older frame supplied
 the final received byte and the accumulator updated once.
 
-For $A1, CcdReceive clears the transmission timeout and BusModuleFlags.0,
+For $A1, CcdReceive clears the transmission timeout and FaultSet0D.0 (P1698; named BusModuleFlags before 2026-12-20),
 then stores the first payload byte in BusIdleByte. The second byte's $08
 branch takes priority over $10 when both are set. The resulting gear flags
 and shift delay also depend on the local in-gear bit in DriveFlags. The

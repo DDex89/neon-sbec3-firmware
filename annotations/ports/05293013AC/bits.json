@@ -1,5 +1,13 @@
 {
  "_comment": "Carried over from 05293190AC (gaps filled through 05007038) by tools/port.py; do not edit by hand, edit the reference annotations and re-run.",
+ "ControlFlagsC39": {
+  "7": "PCI link variant: set at reset from the bus configuration, cleared when the link check fails",
+  "6": "diagnostic mode request (DiagModeUpdate)",
+  "5": "diagnostic mode set (DiagModeInit)",
+  "4": "set at reset and by Sub_1F504 together with DiagStatusFlags bit 3; cleared by Sub_1F504 when DiagModeFlags bit 7 is set and by ClearFaultHistoryAndCurrentState. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.",
+  "3": "diagnostic mode bit mirrored into ControlFlags944 bit 7 (DiagModeInit)",
+  "2": "set and cleared with bit 7"
+ },
  "EepromFlags": {
   "0": "unresolved; no single-bit 01 access found in reviewed A/B banks",
   "1": "readback-table work pending; EepromReadbackTableOffset is the table byte offset (EepromWriteService / EepromWriteQueue)",
@@ -19,6 +27,16 @@
   "5": "automatic transmission: set at reset unless Options0325 bit 5 (manual) or Options0321 bit 5; never tested in family B",
   "6": "speed control fitted (EquipmentDetect, EquipmentProbe)",
   "7": "A/C fitted (EquipmentDetect)"
+ },
+ "O2ActiveFlags": {
+  "7": "upstream O2 sensor 1 active: output passed O2ActiveLow (latched, cleared when closed loop restarts)",
+  "6": "upstream O2 sensor 2 active (as bit 7)",
+  "5": "downstream O2 sensor 1 active: output passed O2DownActiveLow",
+  "4": "downstream O2 sensor 2 active (as bit 5)",
+  "3": "sensor of bit 7 active now: set with bit 7, cleared with it on the sensor's low-voltage fault (P0131: FaultSet12 bit 3), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)",
+  "2": "sensor of bit 6 active now: set with bit 6, cleared with it on the sensor's low-voltage fault (P0151: FaultSet17 bit 5), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)",
+  "1": "sensor of bit 5 active now: set with bit 5, cleared with it on the sensor's low-voltage fault (P0137: FaultSet12 bit 4), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)",
+  "0": "sensor of bit 4 active now: set with bit 4, cleared with it on the sensor's low-voltage fault (P0157: FaultSet17 bit 6), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)"
  },
  "Options031D": {
   "0": "hardware variant bit (HardwareCheck, GptRegisterCheck3, SparkEventCalc, StartInjectorPulse, KnockSample, QspiOutputStatus and others)",

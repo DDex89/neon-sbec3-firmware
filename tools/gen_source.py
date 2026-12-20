@@ -151,7 +151,7 @@ class Names:
                 })
             self.bits = bits
         self.fault_table = fault_table_bounds(data, own("tables.json"))
-        self.bits.update(fault_bits(data, self.fault_table))
+        self.bits.update(fault_bits(data, self.fault_table, self.ram))
 
     def name(self, a):
         if a in self.labels_ann:

@@ -55,5 +55,8 @@
  "008F": "FaultMem17",
  "0090": "FaultMem18",
  "017B": "FaultSet18",
- "0091": "FaultMem19"
+ "0091": "FaultMem19",
+ "0168": "FaultSet05",
+ "0170": "FaultSet0D",
+ "0175": "FaultSet12"
 }

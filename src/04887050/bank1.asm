@@ -1193,7 +1193,7 @@ SpeedCtlShift:
         BLS     L10C1A
         BHI     L10C2A
 L10C0C:
-        BRSET   >BusModuleFlags,Z,#$01,L10CB6            ; bit 0: transmission fault with a MIL request pending (TransMilRequest, TransFaultStore)
+        BRSET   >FaultSet0D,Z,#$01,L10CB6                ; bit 0: P1698
         LDAA    >BusFlags9CE,Z
         BITA    #$20
         BEQ     L10C26
@@ -1540,7 +1540,7 @@ L11148:
         BCC     L11166
         LDAA    >CoolantFaultValue
         STAA    >CoolantTemp,Z
-        BCLR    >O2ActiveFlags,Z,#$CC                    ; bit 7: upstream O2 sensor 1 active: output passed O2ActiveLow (latched, cleared when closed loop restarts); bit 6: upstream O2 sensor 2 active (as bit 7); bit 3: sensor of bit 7 active now: set with bit 7, cleared with it on a circuit fault (SensorFaultFlags2 bit 3), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags); bit 2: sensor of bit 6 active now: set with bit 6, cleared with it on a circuit fault (SensorFaultFlags2 bit 2), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
+        BCLR    >O2ActiveFlags,Z,#$CC                    ; bit 7: upstream O2 sensor 1 active: output passed O2ActiveLow (latched, cleared when closed loop restarts); bit 6: upstream O2 sensor 2 active (as bit 7); bit 3: sensor of bit 7 active now: set with bit 7, cleared with it on the sensor's low-voltage fault (P0131: FaultSet12 bit 3), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags); bit 2: sensor of bit 6 active now: set with bit 6, cleared with it on the sensor's low-voltage fault (P0151: FaultSet17 bit 5), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
         CLR     >O2ColdTrim1,Z
         CLR     >O2ColdTrim2,Z
         CLR     $0160,Z
@@ -1643,7 +1643,7 @@ L11252:
         ANDA    #$03
         CMPA    #$02
         LBNE    L1130A
-        BRSET   >BusModuleFlags,Z,#$10,L112FC
+        BRSET   >FaultSet0D,Z,#$10,L112FC                ; bit 4: P0176
         LDY     #$38ED
         JSR     ReportFault
         JMP     L112FC
@@ -1665,7 +1665,7 @@ L11272:
         LDAA    >FaultSet0B,Z
         BITA    #$30
         BNE     L112DE
-        BRSET   >BusModuleFlags,Z,#$10,L112DE
+        BRSET   >FaultSet0D,Z,#$10,L112DE                ; bit 4: P0176
         LDX     #Tab2D_407C
         TBA
         JSR     Lookup2D
@@ -2342,7 +2342,7 @@ L1198A:
         BCLR    >GearStateFlags,Z,#$40                   ; bit 6: start: no gear message from the bus yet (set at start by IacResetHold, cleared by GearStateUpdate or a bus timeout)
         BRA     L119AC
 L1199E:
-        BRSET   >BusModuleFlags,Z,#$01,L119A8            ; bit 0: transmission fault with a MIL request pending (TransMilRequest, TransFaultStore)
+        BRSET   >FaultSet0D,Z,#$01,L119A8                ; bit 0: P1698
         BSET    >GearStateFlags,Z,#$40                   ; bit 6: start: no gear message from the bus yet (set at start by IacResetHold, cleared by GearStateUpdate or a bus timeout)
 L119A8:
         BCLR    >DriveFlags,Z,#$20                       ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
@@ -2945,8 +2945,8 @@ L12050:
         BRCLR   $031F,#$02,L12170
         LDAA    #$98
         BRSET   >FaultSet09,Z,#$80,L1216E                ; bit 7: fault row $47, no P-code
-        BRSET   >SensorFaultFlags2,Z,#$02,L1216E         ; bit 1: downstream O2 sensor 1 failed (O2CheckEnable)
-        BRSET   >SensorFaultFlags2,Z,#$04,L1216E         ; bit 2: upstream O2 sensor 2 circuit fault (P0151 or P0152)
+        BRSET   >FaultSet12,Z,#$02,L1216E                ; bit 1: P1493
+        BRSET   >FaultSet12,Z,#$04,L1216E                ; bit 2: P1492
         BRSET   >ChargeMonFlags,Z,#$02,L12134            ; bit 1: battery temperature model started (BatteryTempModel)
         BRSET   >BusMsgFlags,Z,#$01,L1208E               ; bit 0: engine-off time received from the bus (BusEngineOffTime); BatteryTempModel reads it
         LDAA    $39,Z
@@ -3367,7 +3367,7 @@ ReadMap:
         BCS     L12446
 L12438:
         BRSET   >FaultSet11,Z,#$80,L12446                ; bit 7: P1296
-        LDAB    >FaultSet12,Z
+        LDAB    >FaultSet05,Z
         BITB    #$F0
         BEQ     L1244C
 L12446:
@@ -6532,7 +6532,7 @@ L146C2:
         CMPA    #$7E
         BNE     L146F6
         CLR     $0460,Z
-        BCLR    >BusModuleFlags,Z,#$02                   ; bit 1: body/transmission bus message timed out (BodyBusTimeout); cleared by each received message
+        BCLR    >FaultSet0D,Z,#$02                       ; bit 1: P1695
         LDAB    $01,Y
         BITB    #$04
         BNE     L146DE
@@ -6554,7 +6554,7 @@ L146F6:
         CMPA    #$A1
         BNE     L1474C
         CLR     $0461,Z
-        BCLR    >BusModuleFlags,Z,#$01                   ; bit 0: transmission fault with a MIL request pending (TransMilRequest, TransFaultStore)
+        BCLR    >FaultSet0D,Z,#$01                       ; bit 0: P1698
         LDAB    $01,Y
         STAB    >BusIdleByte,Z
         LDAB    $02,Y
@@ -6759,7 +6759,7 @@ L14920:
         CMPB    #$C9
         BCS     L14952
 L1493C:
-        BRSET   >BusModuleFlags,Z,#$02,L14952            ; bit 1: body/transmission bus message timed out (BodyBusTimeout); cleared by each received message
+        BRSET   >FaultSet0D,Z,#$02,L14952                ; bit 1: P1695
         LDY     #$38CF
         JSR     ReportFault
         BCC     L14952
@@ -6774,7 +6774,7 @@ L14952:
         CMPB    #$65
         BCS     L14986
 L14968:
-        BRSET   >BusModuleFlags,Z,#$01,L14986            ; bit 0: transmission fault with a MIL request pending (TransMilRequest, TransFaultStore)
+        BRSET   >FaultSet0D,Z,#$01,L14986                ; bit 0: P1698
         LDY     #$38C5
         JSR     ReportFault
         BCC     L14986
@@ -7247,7 +7247,7 @@ L14DDC:
         STAA    >CcdTxId,Z
         LDX     #$41CE
         JSR     CollectBits
-        BRCLR   >SensorFaultFlags2,Z,#$06,L14DF2         ; bit 2: upstream O2 sensor 2 circuit fault (P0151 or P0152); bit 1: downstream O2 sensor 1 failed (O2CheckEnable)
+        BRCLR   >FaultSet12,Z,#$06,L14DF2                ; bit 2: P1492; bit 1: P1493
         ORAA    #$80
 L14DF2:
         BRCLR   >FaultSet10,Z,#$01,L14DFA                ; bit 0: P1295
@@ -7896,7 +7896,7 @@ L15480:
 L1549A:
         BRSET   >Options0325,#$20,L154B6                 ; bit 5: manual transmission: the gear state, park/neutral and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, IdleRpmTarget and others); set in 04887051
         BRSET   >Options0321,#$20,L154B6                 ; bit 5: transmission-related variant (GearStateUpdate, TccMonitor, SpeedCtlShift, IdleRpmTarget, TccLockupControl, CcdTransmit and others)
-        BRSET   >BusModuleFlags,Z,#$01,L154B6            ; bit 0: transmission fault with a MIL request pending (TransMilRequest, TransFaultStore)
+        BRSET   >FaultSet0D,Z,#$01,L154B6                ; bit 0: P1698
         LDAA    >BusTemp,Z
         CMPA    >FanIdleBusTempMax
         BCC     L154D4
@@ -8019,7 +8019,7 @@ L155E8:
         LBRA    L15728
 L155F6:
         BRSET   >SensorFaultFlags,Z,#$10,L15728          ; bit 4: throttle sensor fault (ProcessThrottle, P0121 and the circuit codes)
-        BRSET   >FaultSet12,Z,#$08,L15728                ; bit 3: P0131
+        BRSET   >FaultSet05,Z,#$08,L15728                ; bit 3: P0500
         BRCLR   >Options0321,#$08,L15622                 ; bit 3: fan control variant (FanMain, AcCutLogic)
         LDAA    >CoolantTemp,Z
         CMPA    $040A
@@ -8271,7 +8271,7 @@ L15910:
         BCLR    $0270,Z,#$80
         BRSET   >Options0325,#$40,L15946                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrFlowMonitor and others); clear in 04887050/51. In reviewed 04887050, bit 6 set also blocks ObdRequest at entry
         BRCLR   >MonStatusEgrFlow,Z,#$20,L15946
-        BRCLR   >ControlFlagsC39,Z,#$10,L15946           ; bit 4: transmission MIL request (BusModuleFlags bit 0, DiagModeUpdate); EGR and OBD code read it
+        BRCLR   >ControlFlagsC39,Z,#$10,L15946           ; bit 4: set at reset and by ObdMonitorRecords together with DiagStatusFlags bit 3; cleared by ObdMonitorRecords when DiagModeFlags bit 7 is set and by ClearFaultHistoryAndCurrentState. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.
         BRCLR   >EgrMonFlags,Z,#$20,L15942               ; bit 5: EGR flow result below the pass window this test
         BRCLR   >EgrMonFlags,Z,#$02,L15946               ; bit 1: EGR flow test conditions met, test started (EgrFlowMonitor)
         BRSET   <DiagStatusFlags,Z,#$02,L15946           ; bit 1: current OBD monitor descriptor condition list at +$0C failed when evaluated (ObdMonitorMain)
@@ -8279,7 +8279,7 @@ L15942:
         BSET    $0270,Z,#$80
 L15946:
         BRSET   >FaultSet09,Z,#$80,L15A26                ; bit 7: fault row $47, no P-code
-        LDAA    >SensorFaultFlags2,Z
+        LDAA    >FaultSet12,Z
         BITA    #$06
         LBNE    L15A26
         LDAA    >BatteryTemp,Z
@@ -8655,7 +8655,7 @@ L15D2C:
         LDAB    >FaultSet02,Z
         BITB    #$CC
         LBNE    L15F84
-        LDAB    >FaultSet12,Z
+        LDAB    >FaultSet05,Z
         BITB    #$F0
         LBNE    L15F84
         LDAB    >FaultSet06,Z
@@ -8981,7 +8981,7 @@ L16108:
         STAB    >Scratch0,Z
         CLRB
         BRSET   >Options0325,#$20,L1613E                 ; bit 5: manual transmission: the gear state, park/neutral and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, IdleRpmTarget and others); set in 04887051
-        BRSET   >BusModuleFlags,Z,#$01,L1613E            ; bit 0: transmission fault with a MIL request pending (TransMilRequest, TransFaultStore)
+        BRSET   >FaultSet0D,Z,#$01,L1613E                ; bit 0: P1698
         LDAA    >BusTemp,Z
         CMPA    >FanBusTempStage3
         BLT     L16126
@@ -9618,7 +9618,7 @@ L16846:
         BRCLR   >FaultSet02,Z,#$0C,L16868                ; bit 3: P0123; bit 2: P0122
         LBRA    L167BC
 L16868:
-        BRCLR   >FaultSet12,Z,#$F8,L16872                ; bit 7: P0145; bit 6: P0411; bit 5: P1391; bit 4: P0137; bit 3: P0131
+        BRCLR   >FaultSet05,Z,#$F8,L16872                ; bit 7: P1297; bit 6: fault row $26, no P-code; bit 5: P0108; bit 4: P0107; bit 3: P0500
         LBRA    L167BC
 L16872:
         BRSET   >FaultSet0F,Z,#$04,L167BC                ; bit 2: P1899
@@ -9668,10 +9668,10 @@ TccMonitor:
         BRSET   >FaultSet02,Z,#$04,L16A32                ; bit 2: P0122
         BRSET   >FaultSet02,Z,#$08,L16A32                ; bit 3: P0123
         BRSET   >FaultSet04,Z,#$01,L16A32                ; bit 0: fault row $28, no P-code
-        BRSET   >FaultSet12,Z,#$08,L16A32                ; bit 3: P0131
+        BRSET   >FaultSet05,Z,#$08,L16A32                ; bit 3: P0500
         BRSET   >FaultSet11,Z,#$10,L16A32                ; bit 4: P0121
         BRSET   >FaultSet10,Z,#$01,L16A32                ; bit 0: P1295
-        BRSET   >SensorFaultFlags2,Z,#$20,L16A32
+        BRSET   >FaultSet12,Z,#$20,L16A32                ; bit 5: P1391
         LDAA    >BatteryVolts2,Z
         CMPA    $297B
         LBCS    L16A36
@@ -10671,7 +10671,7 @@ L1750E:
         LDAA    >FaultSet00,Z
         BITA    #$04
         BNE     L1756A
-        LDAA    >BusModuleFlags,Z
+        LDAA    >FaultSet0D,Z
         BITA    #$20
         BNE     L1756A
         LDAA    >FaultSet04,Z
@@ -10725,17 +10725,17 @@ L17572:
         BSET    <O2HeaterWork,Z,#$80
         BSET    $AF,Z,#$04
         BRCLR   >Options031E,#$80,L175F6                 ; bit 7: upstream O2 sensor 1 fitted (ClosedLoopManager, FuelSysTooRich1Monitor, FuelSysTooLean1Monitor, O2HeaterMonitor, PurgeCellTrimFilter)
-        BRSET   >FaultSet12,Z,#$01,L175F6                ; bit 0: P0703
+        BRSET   >FaultSet05,Z,#$01,L175F6                ; bit 0: P0134
         BRSET   >FaultSet06,Z,#$40,L175F6                ; bit 6: P0132
-        BRSET   >BusModuleFlags,Z,#$40,L175F6            ; bit 6: new transmission status received (TransBusStatus), not handled yet by TransMilRequest
-        BRSET   >SensorFaultFlags2,Z,#$08,L175F6         ; bit 3: upstream O2 sensor 1 circuit fault (P0131 or P0132): sensor not used
+        BRSET   >FaultSet0D,Z,#$40,L175F6                ; bit 6: P0133
+        BRSET   >FaultSet12,Z,#$08,L175F6                ; bit 3: P0131
         BSET    <MonStatusO2Sensor4,Z,#$80               ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 10) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
 L175F6:
         BRCLR   >Options031E,#$40,L17618                 ; bit 6: upstream O2 sensor 2 fitted, second bank (ClosedLoopManager, FuelSysTooRich2Monitor, FuelSysTooLean2Monitor, PurgeVaporLearn and others)
         BRSET   >FaultSet11,Z,#$02,L17618                ; bit 1: P0140
         BRSET   >FaultSet0E,Z,#$40,L17618                ; bit 6: P0138
         BRSET   >FaultSet0C,Z,#$01,L17618                ; bit 0: P0139
-        BRSET   >SensorFaultFlags2,Z,#$10,L17618
+        BRSET   >FaultSet12,Z,#$10,L17618                ; bit 4: P0137
         BSET    <MonStatusO2Sensor4,Z,#$40
 L17618:
         BRCLR   >Options031E,#$20,L17636                 ; bit 5: downstream O2 sensor 2 fitted (ClosedLoopManager, O2HeaterMonitor, O2DownResponseMonitor, O2UpdateDownstream)
@@ -12115,7 +12115,7 @@ O2DownResponseMonitor:
         LDAA    >FaultSet02,Z
         BITA    #$CC
         LBNE    L18608
-        LDAA    >FaultSet12,Z
+        LDAA    >FaultSet05,Z
         BITA    #$39
         LBNE    L18608
         LDAA    >FaultSet04,Z
@@ -12130,7 +12130,7 @@ O2DownResponseMonitor:
         LDAA    >FaultSet0B,Z
         BITA    #$30
         LBNE    L18608
-        LDAA    >BusModuleFlags,Z
+        LDAA    >FaultSet0D,Z
         BITA    #$50
         LBNE    L18608
         BRSET   >FaultSet0C,Z,#$01,L18608                ; bit 0: P0139
@@ -12146,7 +12146,7 @@ O2DownResponseMonitor:
         LDAA    >FaultSet13,Z
         BITA    #$04
         LBNE    L18608
-        LDAA    >SensorFaultFlags2,Z
+        LDAA    >FaultSet12,Z
         BITA    #$18
         LBNE    L18608
         LDAA    >FaultSet17,Z
@@ -12476,7 +12476,7 @@ CatMonitorBank1:
         BRSET   >CatMonFlags,Z,#$08,L189F4               ; bit 3: catalyst monitor window met (CatMonConditions)
         BRSET   >DiagStatusFlags,Z,#$01,L189F4           ; bit 0: current OBD monitor descriptor condition list at +$0A failed (ObdMonitorMain)
         BRSET   >O2Bank1Flags,Z,#$20,L189F4              ; bit 5: bank 1 closed-loop state read by the flex learning and trim averaging, byte writes only
-        BRSET   >O2ActiveFlags,Z,#$88,L18894             ; bit 7: upstream O2 sensor 1 active: output passed O2ActiveLow (latched, cleared when closed loop restarts); bit 3: sensor of bit 7 active now: set with bit 7, cleared with it on a circuit fault (SensorFaultFlags2 bit 3), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
+        BRSET   >O2ActiveFlags,Z,#$88,L18894             ; bit 7: upstream O2 sensor 1 active: output passed O2ActiveLow (latched, cleared when closed loop restarts); bit 3: sensor of bit 7 active now: set with bit 7, cleared with it on the sensor's low-voltage fault (P0131: FaultSet12 bit 3), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
         LBRA    L189F4
 L18894:
         BRCLR   >CatMonFlags,Z,#$10,L189F4               ; bit 4: catalyst monitor condition bit (CatMonConditions)
@@ -12643,7 +12643,7 @@ L18A30:
         BRSET   >CatMonFlags,Z,#$08,L18BB6               ; bit 3: catalyst monitor window met (CatMonConditions)
         BRSET   >DiagStatusFlags,Z,#$01,L18BB6           ; bit 0: current OBD monitor descriptor condition list at +$0A failed (ObdMonitorMain)
         BRSET   >O2Bank2Flags,Z,#$20,L18BB6
-        BRSET   >O2ActiveFlags,Z,#$44,L18A56             ; bit 6: upstream O2 sensor 2 active (as bit 7); bit 2: sensor of bit 6 active now: set with bit 6, cleared with it on a circuit fault (SensorFaultFlags2 bit 2), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
+        BRSET   >O2ActiveFlags,Z,#$44,L18A56             ; bit 6: upstream O2 sensor 2 active (as bit 7); bit 2: sensor of bit 6 active now: set with bit 6, cleared with it on the sensor's low-voltage fault (P0151: FaultSet17 bit 5), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
         LBRA    L18BB6
 L18A56:
         BRCLR   >CatMonFlags,Z,#$10,L18BB6               ; bit 4: catalyst monitor condition bit (CatMonConditions)
@@ -12800,7 +12800,7 @@ FuelSenderMonitor:
         LDAA    >Options031D
         BITA    #$0B
         BNE     L18BDE
-        BRSET   >BusModuleFlags,Z,#$02,L18D10            ; bit 1: body/transmission bus message timed out (BodyBusTimeout); cleared by each received message
+        BRSET   >FaultSet0D,Z,#$02,L18D10                ; bit 1: P1695
         BRCLR   >FuelLevelFlags2,Z,#$20,L18D1C
 L18BDE:
         LDAA    >Count3s,Z
@@ -12847,7 +12847,7 @@ L18C54:
 L18C60:
         BRSET   >FuelLevelFlags2,Z,#$40,L18D1C
         BRCLR   >EngineStateFlags,Z,#$80,L18D1C          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
-        BRSET   >FaultSet12,Z,#$08,L18D14                ; bit 3: P0131
+        BRSET   >FaultSet05,Z,#$08,L18D14                ; bit 3: P0500
         BRCLR   >SparkFlags,Z,#$20,L18D1C                ; bit 5: reference period short enough for running spark (RefPeriod below $00FF): surge and after-start spark, dwell
         LDAB    >FuelSenderFiltered,Z
         CMPB    $3D37
@@ -15198,7 +15198,7 @@ VacuumLeakMonitor:
 L1A564:
         BRSET   >SensorFaultFlags,Z,#$10,L1A6F2          ; bit 4: throttle sensor fault (ProcessThrottle, P0121 and the circuit codes)
         BCLR    >LimpFlags,Z,#$40                        ; bit 6: limp rpm limit taken from LimpRpmMapFault (VacuumLeakMonitor)
-        LDAA    >FaultSet12,Z
+        LDAA    >FaultSet05,Z
         BITA    #$F0
         BEQ     L1A58A
         LDAA    >ThrottleAboveClosed,Z
@@ -15317,7 +15317,7 @@ L1A6DE:
         CLR     >VacLeakRecoverCounter,Z
         BRA     L1A73E
 L1A6F2:
-        LDAA    >FaultSet12,Z
+        LDAA    >FaultSet05,Z
         BITA    #$F0
         BNE     L1A75C
         LDAA    >VehicleSpeed,Z
@@ -15491,7 +15491,7 @@ L1A8D0:
 ;---------------------------------------------------------------------------------------------------
 VssMonitor:
         BRCLR   >EngineStateFlags,Z,#$80,L1A970          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
-        LDAA    >FaultSet12,Z
+        LDAA    >FaultSet05,Z
         BITA    #$F0
         LBNE    L1A970
         LDAA    >FaultSet02,Z
@@ -15527,7 +15527,7 @@ L1A93E:
         BLS     L1A970
         BRSET   >VacLeakFlags,Z,#$08,L1A970              ; bit 3: VSS pulse calculation hit a zero step (VssPulseCalc)
         BRSET   >FuelLevelFlags2,Z,#$02,L1A970           ; bit 1: bus fuel level counted (FuelLevelProcess)
-        BRSET   >FaultSet12,Z,#$08,L1A970                ; bit 3: P0131
+        BRSET   >FaultSet05,Z,#$08,L1A970                ; bit 3: P0500
         LDY     #$3663
         JSR     ReportFault
         BRA     L1A970
@@ -15741,7 +15741,7 @@ MapSensorMonitor:
         LBEQ    L1AC58
         LDAA    >MonStartDelay,Z
         LBNE    L1AC58
-        BRSET   >FaultSet12,Z,#$80,L1ABC8                ; bit 7: P0145
+        BRSET   >FaultSet05,Z,#$80,L1ABC8                ; bit 7: P1297
         TST     >VehicleSpeed,Z
         BNE     L1ABC8
         BRSET   >ThrottleState,Z,#$80,L1ABC8             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
@@ -15805,9 +15805,9 @@ L1AC3A:
         JSR     ReportFault
         BRA     L1AC58
 L1AC40:
-        BRCLR   >FaultSet12,Z,#$30,L1AC58                ; bit 5: P1391; bit 4: P0137
+        BRCLR   >FaultSet05,Z,#$30,L1AC58                ; bit 5: P0108; bit 4: P0107
         LDY     #$366D
-        BRSET   >FaultSet12,Z,#$10,L1AC54                ; bit 4: P0137
+        BRSET   >FaultSet05,Z,#$10,L1AC54                ; bit 4: P0107
         LDY     #$3677
 L1AC54:
         JSR     ReportPass
@@ -16040,10 +16040,10 @@ L1AEB6:
         ANDA    >O2ActiveFlags,Z
         STAA    >O2ActiveFlags,Z
 L1AECE:
-        BRCLR   >FaultSet12,Z,#$01,L1AEE2                ; bit 0: P0703
+        BRCLR   >FaultSet05,Z,#$01,L1AEE2                ; bit 0: P0134
         JSR     O2MemClearLeanBank1
         BRCLR   >FaultSet09,Z,#$02,L1AEE2                ; bit 1: P0154
-        BCLR    >O2ActiveFlags,Z,#$CC                    ; bit 7: upstream O2 sensor 1 active: output passed O2ActiveLow (latched, cleared when closed loop restarts); bit 6: upstream O2 sensor 2 active (as bit 7); bit 3: sensor of bit 7 active now: set with bit 7, cleared with it on a circuit fault (SensorFaultFlags2 bit 3), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags); bit 2: sensor of bit 6 active now: set with bit 6, cleared with it on a circuit fault (SensorFaultFlags2 bit 2), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
+        BCLR    >O2ActiveFlags,Z,#$CC                    ; bit 7: upstream O2 sensor 1 active: output passed O2ActiveLow (latched, cleared when closed loop restarts); bit 6: upstream O2 sensor 2 active (as bit 7); bit 3: sensor of bit 7 active now: set with bit 7, cleared with it on the sensor's low-voltage fault (P0131: FaultSet12 bit 3), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags); bit 2: sensor of bit 6 active now: set with bit 6, cleared with it on the sensor's low-voltage fault (P0151: FaultSet17 bit 5), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
 L1AEE2:
         BRCLR   >FaultSet09,Z,#$02,L1AEEC                ; bit 1: P0154
         JSR     O2MemClearLeanBank2
@@ -16108,15 +16108,15 @@ L1AFA6:
         CPX     #$AF40
         BCS     L1AF70
         BRCLR   >FaultSet06,Z,#$40,L1AFCC                ; bit 6: P0132
-        BRCLR   >O2ActiveFlags,Z,#$08,L1AFCC             ; bit 3: sensor of bit 7 active now: set with bit 7, cleared with it on a circuit fault (SensorFaultFlags2 bit 3), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
-        BCLR    >O2ActiveFlags,Z,#$08                    ; bit 3: sensor of bit 7 active now: set with bit 7, cleared with it on a circuit fault (SensorFaultFlags2 bit 3), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
+        BRCLR   >O2ActiveFlags,Z,#$08,L1AFCC             ; bit 3: sensor of bit 7 active now: set with bit 7, cleared with it on the sensor's low-voltage fault (P0131: FaultSet12 bit 3), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
+        BCLR    >O2ActiveFlags,Z,#$08                    ; bit 3: sensor of bit 7 active now: set with bit 7, cleared with it on the sensor's low-voltage fault (P0131: FaultSet12 bit 3), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
         JSR     O2MemClearLeanBank1
         BRCLR   >FaultSet09,Z,#$04,L1AFCC                ; bit 2: P0152
-        BCLR    >O2ActiveFlags,Z,#$CC                    ; bit 7: upstream O2 sensor 1 active: output passed O2ActiveLow (latched, cleared when closed loop restarts); bit 6: upstream O2 sensor 2 active (as bit 7); bit 3: sensor of bit 7 active now: set with bit 7, cleared with it on a circuit fault (SensorFaultFlags2 bit 3), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags); bit 2: sensor of bit 6 active now: set with bit 6, cleared with it on a circuit fault (SensorFaultFlags2 bit 2), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
+        BCLR    >O2ActiveFlags,Z,#$CC                    ; bit 7: upstream O2 sensor 1 active: output passed O2ActiveLow (latched, cleared when closed loop restarts); bit 6: upstream O2 sensor 2 active (as bit 7); bit 3: sensor of bit 7 active now: set with bit 7, cleared with it on the sensor's low-voltage fault (P0131: FaultSet12 bit 3), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags); bit 2: sensor of bit 6 active now: set with bit 6, cleared with it on the sensor's low-voltage fault (P0151: FaultSet17 bit 5), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
 L1AFCC:
         BRCLR   >FaultSet09,Z,#$04,L1AFE0                ; bit 2: P0152
-        BRCLR   >O2ActiveFlags,Z,#$04,L1AFE0             ; bit 2: sensor of bit 6 active now: set with bit 6, cleared with it on a circuit fault (SensorFaultFlags2 bit 2), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
-        BCLR    >O2ActiveFlags,Z,#$04                    ; bit 2: sensor of bit 6 active now: set with bit 6, cleared with it on a circuit fault (SensorFaultFlags2 bit 2), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
+        BRCLR   >O2ActiveFlags,Z,#$04,L1AFE0             ; bit 2: sensor of bit 6 active now: set with bit 6, cleared with it on the sensor's low-voltage fault (P0151: FaultSet17 bit 5), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
+        BCLR    >O2ActiveFlags,Z,#$04                    ; bit 2: sensor of bit 6 active now: set with bit 6, cleared with it on the sensor's low-voltage fault (P0151: FaultSet17 bit 5), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
         JSR     O2MemClearLeanBank2
 L1AFE0:
         RTS
@@ -16296,7 +16296,7 @@ L1B1A6:
 IdleMonitorEnable:
         BRCLR   >EngineStateFlags,Z,#$80,L1B24A          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
         BRSET   >FaultSet10,Z,#$04,L1B24A                ; bit 2: P1294
-        LDAA    >FaultSet12,Z
+        LDAA    >FaultSet05,Z
         BITA    #$F0
         LBNE    L1B24A
         LDAA    >FaultSet02,Z
@@ -16312,7 +16312,7 @@ IdleMonitorEnable:
         BRSET   >SwitchInputs2,Z,#$40,L1B24A             ; bit 6: power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 7 in family A)
 L1B1E8:
         BRSET   >ThrottleState,Z,#$02,L1B24A             ; bit 1: set by a diagnostic bus request (BusDataRequest), cleared by IdleRpmTarget or another request; probably a test hold of idle and spark
-        BRSET   >FaultSet12,Z,#$08,L1B24A                ; bit 3: P0131
+        BRSET   >FaultSet05,Z,#$08,L1B24A                ; bit 3: P0500
         BRSET   >FaultSet11,Z,#$10,L1B24A                ; bit 4: P0121
         BRCLR   >SparkFlags,Z,#$20,L1B24A                ; bit 5: reference period short enough for running spark (RefPeriod below $00FF): surge and after-start spark, dwell
         BRSET   $019C,Z,#$08,L1B24A
@@ -16393,7 +16393,7 @@ L1B2B4:
         BCS     L1B2EC
         BRSET   >FaultSet01,Z,#$02,L1B2EC                ; bit 1: P0340
         BRSET   >FaultSet04,Z,#$01,L1B2EC                ; bit 0: fault row $28, no P-code
-        BRSET   >SensorFaultFlags2,Z,#$20,L1B2EC
+        BRSET   >FaultSet12,Z,#$20,L1B2EC                ; bit 5: P1391
         BRSET   >FaultSet11,Z,#$20,L1B2EC                ; bit 5: P1390
         BSET    >CamCrankFlags,Z,#$02                    ; bit 1: engine steady long enough to measure the cam/crank relation (MonSteadyTimeMin)
         BRA     L1B2F2
@@ -16841,7 +16841,7 @@ L1B79E:
         BSET    >CamCrankFlags,Z,#$10                    ; bit 4: cam/crank sync monitor done (CamCrankSyncMonitor)
 L1B7A2:
         BRCLR   >Options032B,#$04,L1B7C8                 ; bit 2: cam/crank sync monitor on (CamCrankSyncMonitor)
-        BRSET   >SensorFaultFlags2,Z,#$20,L1B7C8
+        BRSET   >FaultSet12,Z,#$20,L1B7C8                ; bit 5: P1391
         LDAA    >CamCrankFaultCounter,Z
         CMPA    $2462
         BCS     L1B7C8
@@ -16864,9 +16864,9 @@ L1B7D6:
         BRCLR   >MisfireOptions,#$80,L1B7E2              ; bit 7: MisfireFlags2 bit 4 handling in ClosedLoopManager and FuelSystemStatus
         BRSET   >MisfireFlags2,Z,#$10,L1B7F4             ; bit 4: misfire count limit reached (MisfireCountLimit, MisfireCount); closed loop and fuel system status read it
 L1B7E2:
-        BRSET   >O2ActiveFlags,Z,#$08,L1B7F8             ; bit 3: sensor of bit 7 active now: set with bit 7, cleared with it on a circuit fault (SensorFaultFlags2 bit 3), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
+        BRSET   >O2ActiveFlags,Z,#$08,L1B7F8             ; bit 3: sensor of bit 7 active now: set with bit 7, cleared with it on the sensor's low-voltage fault (P0131: FaultSet12 bit 3), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
         BRCLR   >Options031E,#$40,L1B7F4                 ; bit 6: upstream O2 sensor 2 fitted, second bank (ClosedLoopManager, FuelSysTooRich2Monitor, FuelSysTooLean2Monitor, PurgeVaporLearn and others)
-        BRSET   >O2ActiveFlags,Z,#$04,L1B7F8             ; bit 2: sensor of bit 6 active now: set with bit 6, cleared with it on a circuit fault (SensorFaultFlags2 bit 2), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
+        BRSET   >O2ActiveFlags,Z,#$04,L1B7F8             ; bit 2: sensor of bit 6 active now: set with bit 6, cleared with it on the sensor's low-voltage fault (P0151: FaultSet17 bit 5), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
 L1B7F4:
         LDAA    #$08
         BRA     L1B86C
@@ -16885,9 +16885,9 @@ L1B814:
 L1B818:
         BRSET   >FaultSet01,Z,#$08,L1B856                ; bit 3: fault row $03, no P-code
         BRSET   >FaultSet01,Z,#$10,L1B856                ; bit 4: fault row $04, no P-code
-        BRSET   >FaultSet12,Z,#$01,L1B856                ; bit 0: P0703
+        BRSET   >FaultSet05,Z,#$01,L1B856                ; bit 0: P0134
         BRSET   >FaultSet06,Z,#$40,L1B856                ; bit 6: P0132
-        BRSET   >SensorFaultFlags2,Z,#$08,L1B856         ; bit 3: upstream O2 sensor 1 circuit fault (P0131 or P0132): sensor not used
+        BRSET   >FaultSet12,Z,#$08,L1B856                ; bit 3: P0131
         BRSET   >FaultSet00,Z,#$01,L1B866                ; bit 0: fault row $08, no P-code
         BRSET   >FaultSet00,Z,#$02,L1B866                ; bit 1: fault row $09, no P-code
         BRSET   >FaultSet09,Z,#$02,L1B866                ; bit 1: P0154
@@ -16912,19 +16912,19 @@ L1B876:
         STAA    >FuelSystem529,Z
 L1B87A:
         LDAA    >ClosedLoop7B4,Z
-        BRCLR   >O2ActiveFlags,Z,#$08,L1B888             ; bit 3: sensor of bit 7 active now: set with bit 7, cleared with it on a circuit fault (SensorFaultFlags2 bit 3), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
+        BRCLR   >O2ActiveFlags,Z,#$08,L1B888             ; bit 3: sensor of bit 7 active now: set with bit 7, cleared with it on the sensor's low-voltage fault (P0131: FaultSet12 bit 3), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
         ORAA    #$20
         BRA     L1B88A
 L1B888:
         ANDA    #$DF
 L1B88A:
-        BRCLR   >O2ActiveFlags,Z,#$04,L1B894             ; bit 2: sensor of bit 6 active now: set with bit 6, cleared with it on a circuit fault (SensorFaultFlags2 bit 2), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
+        BRCLR   >O2ActiveFlags,Z,#$04,L1B894             ; bit 2: sensor of bit 6 active now: set with bit 6, cleared with it on the sensor's low-voltage fault (P0151: FaultSet17 bit 5), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
         ORAA    #$10
         BRA     L1B896
 L1B894:
         ANDA    #$EF
 L1B896:
-        BRCLR   >O2ActiveFlags,Z,#$0C,L1B8A6             ; bit 3: sensor of bit 7 active now: set with bit 7, cleared with it on a circuit fault (SensorFaultFlags2 bit 3), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags); bit 2: sensor of bit 6 active now: set with bit 6, cleared with it on a circuit fault (SensorFaultFlags2 bit 2), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
+        BRCLR   >O2ActiveFlags,Z,#$0C,L1B8A6             ; bit 3: sensor of bit 7 active now: set with bit 7, cleared with it on the sensor's low-voltage fault (P0131: FaultSet12 bit 3), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags); bit 2: sensor of bit 6 active now: set with bit 6, cleared with it on the sensor's low-voltage fault (P0151: FaultSet17 bit 5), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
         BRSET   >FuelSystemStatusPid,Z,#$04,L1B8A6
         ORAA    #$40
         BRA     L1B8A8
@@ -16950,7 +16950,7 @@ EmptyHook10898:
 ;---------------------------------------------------------------------------------------------------
 BrakeSwitchMonitor:
         BRCLR   $032C,#$02,L1B992
-        BRSET   >SensorFaultFlags2,Z,#$01,L1B992         ; bit 0: downstream O2 sensor 2 failed (O2CheckEnable)
+        BRSET   >FaultSet12,Z,#$01,L1B992                ; bit 0: P0703
         TST     >MonStartDelay,Z
         LBNE    L1B992
         BRCLR   >EngineStateFlags,Z,#$80,L1B992          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
@@ -17208,7 +17208,7 @@ L1BB32:
 ClearFaultHistoryAndCurrentState:
         PSHM    X,K
         BCLR    >CamCrankFlags,Z,#$01
-        BCLR    >ControlFlagsC39,Z,#$10                  ; bit 4: transmission MIL request (BusModuleFlags bit 0, DiagModeUpdate); EGR and OBD code read it
+        BCLR    >ControlFlagsC39,Z,#$10                  ; bit 4: set at reset and by ObdMonitorRecords together with DiagStatusFlags bit 3; cleared by ObdMonitorRecords when DiagModeFlags bit 7 is set and by ClearFaultHistoryAndCurrentState. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.
         TZX
         LDX     #$8077
 L1BB44:
@@ -17889,7 +17889,7 @@ L1C18E:
         LDX     >EngineRpm,Z
         CPX     $1A3C
         BCS     L1C1CE
-        LDAB    >FaultSet12,Z
+        LDAB    >FaultSet05,Z
         BITB    #$F0
         BNE     L1C1CE
         BRSET   >FaultSet11,Z,#$80,L1C1CE                ; bit 7: P1296
@@ -18541,7 +18541,7 @@ L1C886:
         BRCLR   >ControlFlags944,Z,#$04,L1C8CC           ; bit 2: EGR on when set (EgrEnable): the driver output (QSPI driver bit, active low) is then off, so the EGR solenoid is de-energized and passes vacuum to the EGR valve, probably; cleared with the engine stopped, before EgrOnDelay and on the EGR faults
 L1C896:
         LDAA    >Map,Z
-        LDAB    >FaultSet12,Z
+        LDAB    >FaultSet05,Z
         BITB    #$F0
         BNE     L1C8B6
         LDAA    <Baro,Z
@@ -18761,7 +18761,7 @@ SurgeSparkControl:
         BRCLR   >Options0323,#$10,L1CB9E                 ; bit 4: surge spark control variant (SurgeSparkControl, Reset)
         BRSET   >EventSparkFlags,Z,#$08,L1CB9E           ; bit 3: pairs with bit 7 (EventCorrections, EventSparkControl, SpeedDampControl)
         BRSET   >EventSparkFlags,Z,#$04,L1CB9E           ; bit 2: pairs with bit 6 (EventCorrections, EventSparkControl, SpeedDampControl)
-        BRSET   >FaultSet12,Z,#$08,L1CB74                ; bit 3: P0131
+        BRSET   >FaultSet05,Z,#$08,L1CB74                ; bit 3: P0500
         BRCLR   >DriveFlags,Z,#$20,L1CB74                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         LDAA    >ThrottleAboveClosed,Z
         CMPA    $1CFE
@@ -19956,7 +19956,7 @@ L1D68E:
         LDAA    >KnockMapThreshold,Z
         CMPA    >Map,Z
         LBLS    L1D74C
-        LDAA    >FaultSet12,Z
+        LDAA    >FaultSet05,Z
         BITA    #$F0
         LBNE    L1D74C
         BRSET   >FaultSet11,Z,#$80,L1D74C                ; bit 7: P1296
@@ -20534,7 +20534,7 @@ L1DCD8:
         LDAA    #$7F
         STAA    >MilFaultCount,Z
 L1DCE4:
-        BRCLR   >ControlFlagsC39,Z,#$10,L1DCEC           ; bit 4: transmission MIL request (BusModuleFlags bit 0, DiagModeUpdate); EGR and OBD code read it
+        BRCLR   >ControlFlagsC39,Z,#$10,L1DCEC           ; bit 4: set at reset and by ObdMonitorRecords together with DiagStatusFlags bit 3; cleared by ObdMonitorRecords when DiagModeFlags bit 7 is set and by ClearFaultHistoryAndCurrentState. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.
         ORAA    #$80
 L1DCEC:
         STAA    >ObdResponse,Z
@@ -21503,7 +21503,7 @@ L1F182:
         ANDB    #$3F
         ANDB    >MainLoopCounter,Z
         LBNE    L1F220
-        BRSET   >ControlFlagsC39,Z,#$10,L1F1B4           ; bit 4: transmission MIL request (BusModuleFlags bit 0, DiagModeUpdate); EGR and OBD code read it
+        BRSET   >ControlFlagsC39,Z,#$10,L1F1B4           ; bit 4: set at reset and by ObdMonitorRecords together with DiagStatusFlags bit 3; cleared by ObdMonitorRecords when DiagModeFlags bit 7 is set and by ClearFaultHistoryAndCurrentState. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.
         BRCLR   <DiagStatusFlags,Z,#$80,L1F1D0           ; bit 7: fault with a MIL request being processed, probably (ObdFaultProcess, cleared by the MIL status reset)
 L1F1B4:
         CLRB
@@ -21719,7 +21719,7 @@ MisfireFaultRecord:
         TST     <FreezeFrameFault,Z
         LBEQ    L1F42C
         BRSET   <DiagStatusFlags,Z,#$80,L1F3BA           ; bit 7: fault with a MIL request being processed, probably (ObdFaultProcess, cleared by the MIL status reset)
-        BRCLR   >ControlFlagsC39,Z,#$10,L1F3C2           ; bit 4: transmission MIL request (BusModuleFlags bit 0, DiagModeUpdate); EGR and OBD code read it
+        BRCLR   >ControlFlagsC39,Z,#$10,L1F3C2           ; bit 4: set at reset and by ObdMonitorRecords together with DiagStatusFlags bit 3; cleared by ObdMonitorRecords when DiagModeFlags bit 7 is set and by ClearFaultHistoryAndCurrentState. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.
 L1F3BA:
         LDAB    #$80
         STAB    <MisfireRecordD9,Z
@@ -21874,7 +21874,7 @@ L1F4EC:
         BRCLR   <DiagStatusFlags,Z,#$80,L1F54E           ; bit 7: fault with a MIL request being processed, probably (ObdFaultProcess, cleared by the MIL status reset)
         BRCLR   >DiagModeFlags,Z,#$80,L1F504
         BCLR    <DiagStatusFlags,Z,#$08                  ; bit 3: misfire record taken (MisfireCount), cleared by the MIL status reset and DiagModeTimer
-        BCLR    >ControlFlagsC39,Z,#$10                  ; bit 4: transmission MIL request (BusModuleFlags bit 0, DiagModeUpdate); EGR and OBD code read it
+        BCLR    >ControlFlagsC39,Z,#$10                  ; bit 4: set at reset and by ObdMonitorRecords together with DiagStatusFlags bit 3; cleared by ObdMonitorRecords when DiagModeFlags bit 7 is set and by ClearFaultHistoryAndCurrentState. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.
         JSR     EmptyHook1BCFA
         BRA     L1F54E
 L1F504:
@@ -21903,7 +21903,7 @@ L1F514:
         BRA     L1F54E
 L1F542:
         BSET    <DiagStatusFlags,Z,#$08                  ; bit 3: misfire record taken (MisfireCount), cleared by the MIL status reset and DiagModeTimer
-        BSET    >ControlFlagsC39,Z,#$10                  ; bit 4: transmission MIL request (BusModuleFlags bit 0, DiagModeUpdate); EGR and OBD code read it
+        BSET    >ControlFlagsC39,Z,#$10                  ; bit 4: set at reset and by ObdMonitorRecords together with DiagStatusFlags bit 3; cleared by ObdMonitorRecords when DiagModeFlags bit 7 is set and by ClearFaultHistoryAndCurrentState. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.
         JSR     EmptyHook1BCFA
 L1F54E:
         RTS
@@ -22438,7 +22438,7 @@ L1F9A4:
         STAB    $01F5,Z
         PULM    K,Y
         BRCLR   $0000,Y,#$08,L1FA04
-        BRSET   >ControlFlagsC39,Z,#$10,L1F9C0           ; bit 4: transmission MIL request (BusModuleFlags bit 0, DiagModeUpdate); EGR and OBD code read it
+        BRSET   >ControlFlagsC39,Z,#$10,L1F9C0           ; bit 4: set at reset and by ObdMonitorRecords together with DiagStatusFlags bit 3; cleared by ObdMonitorRecords when DiagModeFlags bit 7 is set and by ClearFaultHistoryAndCurrentState. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.
         BRCLR   <DiagStatusFlags,Z,#$80,L1F9CC           ; bit 7: fault with a MIL request being processed, probably (ObdFaultProcess, cleared by the MIL status reset)
 L1F9C0:
         BRCLR   $0000,Y,#$20,L1F9CC
