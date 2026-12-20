@@ -29,7 +29,7 @@ python3 tools/survey.py roms/*.bin  # заголовок, контрольная
 | `tools/syntax16.py` | Синтаксис ассемблера, общий для генератора и ассемблера |
 | `tools/asm16.py` | Двухпроходный ассемблер |
 | `tools/analyse.py` | Анализ потока управления: что код, а что данные |
-| `tools/gen_source.py` | Пишет `00_equates.asm` и по одному файлу исходника на каждый банк 64 КБ, с именами и заметками из `annotations/` |
+| `tools/gen_source.py` | Пишет `00_equates.asm` и по одному файлу исходника на каждый банк 64 КБ, с именами и заметками из `annotations/`. Биты карты неисправностей (FaultSet/FaultMem) получают DTC из FaultTable через `tools/fault_helpers.py`, который находит байт карты по адресу (FaultSet00/FaultMem00 + смещение), а не по имени. С 20.12.2026 байты карты 128 КиБ со смещениями 5/$0D/$12 называются FaultSet05/FaultSet0D/FaultSet12 (были FaultSet12/BusModuleFlags/SensorFaultFlags2); задачи для раннеров и отчётов со старыми именами: [ECU-Test-Bench TODO, SBEC3-FAULT-BITMAP-NAMES-20261220](https://github.com/DDex89/ECU-Test-Bench/blob/main/TODO.md#fault-bitmap-renames-on-the-128-kib-images--sbec3-fault-bitmap-names-20261220-owner-decision-2026-12-20) |
 | `tools/caltables.py` | Находит калибровочные таблицы по вызовам подпрограмм выборки |
 | `tools/catalogue.py` | Пишет каталог калибровки (`docs/catalogue/`) |
 | `tools/xref.py` | Перекрёстные ссылки на переменные ОЗУ и адреса калибровки: кто читает и пишет |
