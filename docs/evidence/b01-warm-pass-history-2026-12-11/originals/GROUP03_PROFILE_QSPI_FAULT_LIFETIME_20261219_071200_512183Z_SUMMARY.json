@@ -1,0 +1,274 @@
+{
+  "additive_coverage": 0,
+  "core_blobs": {
+    "tools/cpu16.py": "9da4a5068bda97cd35f7b0f7556c166edeee2085",
+    "tools/cpu16_isa.json": "7cc7427ae08bd042e4ec007aab8f3458257d5742",
+    "tools/cpu16frames.py": "2fb85ac8b83fe8a4d273b88a4c53fc2bfc3c8ae7",
+    "tools/cpu16sim.py": "6d3b53e241085d4f686af59a06cb5a3c05315d37",
+    "tools/crank_cam_fixture.py": "e116d33500ac4a1e0f95b43d99cc029bea532bcf",
+    "tools/qualification/fixtures/NEON_420A_CANDIDATE_01.json": "871b4bc3e744a8e79d1b9dbb78d709c1a030a873",
+    "tools/qualification/group03_input_ownership.py": "d641f967cddb26d912c28b6d04240a31994b241a",
+    "tools/qualification/group03_session_factory_current.py": "40fe6d2ee4a6b7051734a3dd6c77e3265d7897f5",
+    "tools/qualification/run_group03_profile_adc_cadence.py": "87fd0ec81c22d958aaf8ec762db60e5e2d8d1778",
+    "tools/qualification/run_group03_profile_crank_running.py": "066e3012296bc3b4c79bc4a72a0f2bf0988cd1d1",
+    "tools/qualification/run_group03_profile_fault_consumer.py": "f9cb6b2f01baf49a0c5be2fc3c973f4fe368d0fa",
+    "tools/qualification/run_group03_profile_mainloop.py": "f00b8021ce8e4009a48d05a7ac829e1f552d18b7"
+  },
+  "historical_native_coverage": 417,
+  "passed": 55,
+  "passes": 1395,
+  "profiles": {
+    "04887050": {
+      "all_fault_calls": 376,
+      "archive": {
+        "filename": "GROUP03_PROFILE_QSPI_FAULT_LIFETIME_20261219_071200_512183Z_04887050.zip",
+        "sha256": "88afda889ce4bdfadbd9daab9d5deff76ea21f8bfc07a26b25dc1928225bcc07",
+        "size": 45218
+      },
+      "checks": {
+        "all_edges_delivered": true,
+        "all_natural_fault_frames_return": true,
+        "carry_agrees_with_own_target_active_latched": true,
+        "exact_prefix_actual_event_digests": false,
+        "exact_prefix_memory_steps_clocks": true,
+        "own_variant_branch_actual": true,
+        "prefix_passes_equal": true,
+        "prefix_target_calls_equal": true,
+        "target_call_count_matches_open_variant_gate": true,
+        "target_own_callsite_frame_returns": true,
+        "target_row_gate_actual_branch": true,
+        "time_bound_natural_completion": true
+      },
+      "enabled": true,
+      "end_target": {
+        "active": 0,
+        "diag": 173,
+        "ff": 18,
+        "last": 44,
+        "latched": 0,
+        "mil": 1,
+        "pending": [
+          139,
+          92,
+          23,
+          7
+        ]
+      },
+      "passed": 11,
+      "passes": 279,
+      "prefix_target_calls": 6,
+      "status": "FAIL",
+      "target_active_end": false,
+      "target_count": 35,
+      "target_latched_end": false,
+      "target_pending_max": 23,
+      "target_successful_calls": 0,
+      "total": 12,
+      "variant_gate_visits": 35,
+      "variant_option": 2
+    },
+    "04887051": {
+      "all_fault_calls": 376,
+      "archive": {
+        "filename": "GROUP03_PROFILE_QSPI_FAULT_LIFETIME_20261219_071200_512183Z_04887051.zip",
+        "sha256": "aa59aa91ed159a1a84b5f7b3db610d34f2677b4cb5f14d22809dbdc3c75c20af",
+        "size": 45014
+      },
+      "checks": {
+        "all_edges_delivered": true,
+        "all_natural_fault_frames_return": true,
+        "disabled_entries_return_no_target_state_change": true,
+        "exact_prefix_actual_event_digests": false,
+        "exact_prefix_memory_steps_clocks": true,
+        "own_variant_branch_actual": true,
+        "prefix_passes_equal": true,
+        "prefix_target_calls_equal": true,
+        "target_call_count_matches_open_variant_gate": true,
+        "target_own_callsite_frame_returns": true,
+        "target_row_gate_actual_branch": true,
+        "time_bound_natural_completion": true
+      },
+      "enabled": false,
+      "end_target": {
+        "active": 0,
+        "diag": 173,
+        "ff": 18,
+        "last": 44,
+        "latched": 0,
+        "mil": 1,
+        "pending": [
+          92,
+          11,
+          23,
+          7
+        ]
+      },
+      "passed": 11,
+      "passes": 279,
+      "prefix_target_calls": 6,
+      "status": "FAIL",
+      "target_active_end": false,
+      "target_count": 35,
+      "target_latched_end": false,
+      "target_pending_max": 0,
+      "target_successful_calls": 0,
+      "total": 12,
+      "variant_gate_visits": 35,
+      "variant_option": 2
+    },
+    "05269854": {
+      "all_fault_calls": 270,
+      "archive": {
+        "filename": "GROUP03_PROFILE_QSPI_FAULT_LIFETIME_20261219_071200_512183Z_05269854.zip",
+        "sha256": "683dbaeef26aaeef274b83e7a9737c0cb7451af173f89d9dccaa6e3cb128045f",
+        "size": 42118
+      },
+      "checks": {
+        "all_edges_delivered": true,
+        "all_natural_fault_frames_return": true,
+        "disabled_entries_return_no_target_state_change": true,
+        "exact_prefix_actual_event_digests": false,
+        "exact_prefix_memory_steps_clocks": true,
+        "own_variant_branch_actual": true,
+        "prefix_passes_equal": true,
+        "prefix_target_calls_equal": true,
+        "target_call_count_matches_open_variant_gate": true,
+        "target_own_callsite_frame_returns": true,
+        "target_row_gate_actual_branch": true,
+        "time_bound_natural_completion": true
+      },
+      "enabled": false,
+      "end_target": {
+        "active": 0,
+        "diag": 33,
+        "ff": 0,
+        "last": 12,
+        "latched": 0,
+        "mil": 0,
+        "pending": [
+          92,
+          11,
+          7,
+          3
+        ]
+      },
+      "passed": 11,
+      "passes": 279,
+      "prefix_target_calls": 0,
+      "status": "FAIL",
+      "target_active_end": false,
+      "target_count": 0,
+      "target_latched_end": false,
+      "target_pending_max": 0,
+      "target_successful_calls": 0,
+      "total": 12,
+      "variant_gate_visits": 35,
+      "variant_option": 1
+    },
+    "05293013AC": {
+      "all_fault_calls": 342,
+      "archive": {
+        "filename": "GROUP03_PROFILE_QSPI_FAULT_LIFETIME_20261219_071200_512183Z_05293013AC.zip",
+        "sha256": "090cc7c13c8cf61af4ef447c8fd515726fed7161dced37f767cf17fd42bd2715",
+        "size": 42688
+      },
+      "checks": {
+        "all_edges_delivered": true,
+        "all_natural_fault_frames_return": true,
+        "disabled_entries_return_no_target_state_change": true,
+        "exact_prefix_actual_event_digests": false,
+        "exact_prefix_memory_steps_clocks": true,
+        "own_variant_branch_actual": true,
+        "prefix_passes_equal": true,
+        "prefix_target_calls_equal": true,
+        "target_call_count_matches_open_variant_gate": true,
+        "target_own_callsite_frame_returns": true,
+        "target_row_gate_actual_branch": true,
+        "time_bound_natural_completion": true
+      },
+      "enabled": false,
+      "end_target": {
+        "active": 0,
+        "diag": 173,
+        "ff": 18,
+        "last": 18,
+        "latched": 0,
+        "mil": 2,
+        "pending": [
+          92,
+          44,
+          23,
+          17
+        ]
+      },
+      "passed": 11,
+      "passes": 279,
+      "prefix_target_calls": 6,
+      "status": "FAIL",
+      "target_active_end": false,
+      "target_count": 35,
+      "target_latched_end": false,
+      "target_pending_max": 0,
+      "target_successful_calls": 0,
+      "total": 12,
+      "variant_gate_visits": 35,
+      "variant_option": 2
+    },
+    "05293014AC": {
+      "all_fault_calls": 342,
+      "archive": {
+        "filename": "GROUP03_PROFILE_QSPI_FAULT_LIFETIME_20261219_071200_512183Z_05293014AC.zip",
+        "sha256": "491ec9f05e40a01c2fc6190b5433086c42839eef78959402f1564a21b929196c",
+        "size": 42796
+      },
+      "checks": {
+        "all_edges_delivered": true,
+        "all_natural_fault_frames_return": true,
+        "carry_agrees_with_own_target_active_latched": true,
+        "exact_prefix_actual_event_digests": false,
+        "exact_prefix_memory_steps_clocks": true,
+        "own_variant_branch_actual": true,
+        "prefix_passes_equal": true,
+        "prefix_target_calls_equal": true,
+        "target_call_count_matches_open_variant_gate": true,
+        "target_own_callsite_frame_returns": true,
+        "target_row_gate_actual_branch": true,
+        "time_bound_natural_completion": true
+      },
+      "enabled": true,
+      "end_target": {
+        "active": 0,
+        "diag": 173,
+        "ff": 18,
+        "last": 18,
+        "latched": 0,
+        "mil": 2,
+        "pending": [
+          139,
+          44,
+          23,
+          17
+        ]
+      },
+      "passed": 11,
+      "passes": 279,
+      "prefix_target_calls": 6,
+      "status": "FAIL",
+      "target_active_end": false,
+      "target_count": 35,
+      "target_latched_end": false,
+      "target_pending_max": 23,
+      "target_successful_calls": 0,
+      "total": 12,
+      "variant_gate_visits": 35,
+      "variant_option": 2
+    }
+  },
+  "runner_sha256": "163542bde1099fdfea36317b317aaf985c9be1f12ae782891a62aae7536c7345",
+  "runtime_profiles_qualified": 0,
+  "scope": "Natural P1487 lifetime during an extended candidate run, not hardware DTC proof.\n\nObserve exact ReportFault entries, actual frame returns, option branch, row gate,\nand target/pending RAM transitions. No direct call, RAM/ROM edits or fast-forward.\nThe initial five-cycle prefix is compared to immutable ROM-PROFILE-13 observations.\n",
+  "sessions": 5,
+  "source_head": "da1767ddd6690b3823257e72de47f3850be827c1",
+  "status": "PARTIAL_OR_FAIL",
+  "total": 60
+}

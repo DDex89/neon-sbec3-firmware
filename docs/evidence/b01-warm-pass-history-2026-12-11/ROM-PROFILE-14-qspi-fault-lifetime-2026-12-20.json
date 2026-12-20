@@ -1,0 +1,1081 @@
+{
+  "exploratory_excluded": {
+    "reason": "invalid natural ReportFault row assertion required YK=0 at entry; stock procedure clears YK before row gate; no completed sessions",
+    "summary_sha256": "ab42e479f6bd39eaa14a847cc04d6d51dd79417de3d33d28839918d46bd16130"
+  },
+  "files": {
+    "docs/evidence/b01-warm-pass-history-2026-12-11/originals/GROUP03_PROFILE_QSPI_FAULT_LIFETIME_20261219_071200_512183Z_04887050.zip": {
+      "sha256": "88afda889ce4bdfadbd9daab9d5deff76ea21f8bfc07a26b25dc1928225bcc07",
+      "size": 45218
+    },
+    "docs/evidence/b01-warm-pass-history-2026-12-11/originals/GROUP03_PROFILE_QSPI_FAULT_LIFETIME_20261219_071200_512183Z_04887051.zip": {
+      "sha256": "aa59aa91ed159a1a84b5f7b3db610d34f2677b4cb5f14d22809dbdc3c75c20af",
+      "size": 45014
+    },
+    "docs/evidence/b01-warm-pass-history-2026-12-11/originals/GROUP03_PROFILE_QSPI_FAULT_LIFETIME_20261219_071200_512183Z_05269854.zip": {
+      "sha256": "683dbaeef26aaeef274b83e7a9737c0cb7451af173f89d9dccaa6e3cb128045f",
+      "size": 42118
+    },
+    "docs/evidence/b01-warm-pass-history-2026-12-11/originals/GROUP03_PROFILE_QSPI_FAULT_LIFETIME_20261219_071200_512183Z_05293013AC.zip": {
+      "sha256": "090cc7c13c8cf61af4ef447c8fd515726fed7161dced37f767cf17fd42bd2715",
+      "size": 42688
+    },
+    "docs/evidence/b01-warm-pass-history-2026-12-11/originals/GROUP03_PROFILE_QSPI_FAULT_LIFETIME_20261219_071200_512183Z_05293014AC.zip": {
+      "sha256": "491ec9f05e40a01c2fc6190b5433086c42839eef78959402f1564a21b929196c",
+      "size": 42796
+    },
+    "docs/evidence/b01-warm-pass-history-2026-12-11/originals/GROUP03_PROFILE_QSPI_FAULT_LIFETIME_20261219_071200_512183Z_SUMMARY.json": {
+      "sha256": "26e4a027b37dffb6989e3ce05a847c3f8753946cf23c17f4d49417a4a7a3b10b",
+      "size": 9291
+    },
+    "docs/evidence/b01-warm-pass-history-2026-12-11/originals/GROUP03_PROFILE_QSPI_FAULT_REVALIDATION_20261219_230449_970229Z.zip": {
+      "sha256": "24d9ff4516d3442126f05f30bdcf900c1fea340d550ea44e98a87e8aa10e8efa",
+      "size": 59587
+    }
+  },
+  "original": {
+    "additive_coverage": 0,
+    "core_blobs": {
+      "tools/cpu16.py": "9da4a5068bda97cd35f7b0f7556c166edeee2085",
+      "tools/cpu16_isa.json": "7cc7427ae08bd042e4ec007aab8f3458257d5742",
+      "tools/cpu16frames.py": "2fb85ac8b83fe8a4d273b88a4c53fc2bfc3c8ae7",
+      "tools/cpu16sim.py": "6d3b53e241085d4f686af59a06cb5a3c05315d37",
+      "tools/crank_cam_fixture.py": "e116d33500ac4a1e0f95b43d99cc029bea532bcf",
+      "tools/qualification/fixtures/NEON_420A_CANDIDATE_01.json": "871b4bc3e744a8e79d1b9dbb78d709c1a030a873",
+      "tools/qualification/group03_input_ownership.py": "d641f967cddb26d912c28b6d04240a31994b241a",
+      "tools/qualification/group03_session_factory_current.py": "40fe6d2ee4a6b7051734a3dd6c77e3265d7897f5",
+      "tools/qualification/run_group03_profile_adc_cadence.py": "87fd0ec81c22d958aaf8ec762db60e5e2d8d1778",
+      "tools/qualification/run_group03_profile_crank_running.py": "066e3012296bc3b4c79bc4a72a0f2bf0988cd1d1",
+      "tools/qualification/run_group03_profile_fault_consumer.py": "f9cb6b2f01baf49a0c5be2fc3c973f4fe368d0fa",
+      "tools/qualification/run_group03_profile_mainloop.py": "f00b8021ce8e4009a48d05a7ac829e1f552d18b7"
+    },
+    "historical_native_coverage": 417,
+    "passed": 55,
+    "passes": 1395,
+    "profiles": {
+      "04887050": {
+        "all_fault_calls": 376,
+        "archive": {
+          "filename": "GROUP03_PROFILE_QSPI_FAULT_LIFETIME_20261219_071200_512183Z_04887050.zip",
+          "sha256": "88afda889ce4bdfadbd9daab9d5deff76ea21f8bfc07a26b25dc1928225bcc07",
+          "size": 45218
+        },
+        "checks": {
+          "all_edges_delivered": true,
+          "all_natural_fault_frames_return": true,
+          "carry_agrees_with_own_target_active_latched": true,
+          "exact_prefix_actual_event_digests": false,
+          "exact_prefix_memory_steps_clocks": true,
+          "own_variant_branch_actual": true,
+          "prefix_passes_equal": true,
+          "prefix_target_calls_equal": true,
+          "target_call_count_matches_open_variant_gate": true,
+          "target_own_callsite_frame_returns": true,
+          "target_row_gate_actual_branch": true,
+          "time_bound_natural_completion": true
+        },
+        "enabled": true,
+        "end_target": {
+          "active": 0,
+          "diag": 173,
+          "ff": 18,
+          "last": 44,
+          "latched": 0,
+          "mil": 1,
+          "pending": [
+            139,
+            92,
+            23,
+            7
+          ]
+        },
+        "passed": 11,
+        "passes": 279,
+        "prefix_target_calls": 6,
+        "status": "FAIL",
+        "target_active_end": false,
+        "target_count": 35,
+        "target_latched_end": false,
+        "target_pending_max": 23,
+        "target_successful_calls": 0,
+        "total": 12,
+        "variant_gate_visits": 35,
+        "variant_option": 2
+      },
+      "04887051": {
+        "all_fault_calls": 376,
+        "archive": {
+          "filename": "GROUP03_PROFILE_QSPI_FAULT_LIFETIME_20261219_071200_512183Z_04887051.zip",
+          "sha256": "aa59aa91ed159a1a84b5f7b3db610d34f2677b4cb5f14d22809dbdc3c75c20af",
+          "size": 45014
+        },
+        "checks": {
+          "all_edges_delivered": true,
+          "all_natural_fault_frames_return": true,
+          "disabled_entries_return_no_target_state_change": true,
+          "exact_prefix_actual_event_digests": false,
+          "exact_prefix_memory_steps_clocks": true,
+          "own_variant_branch_actual": true,
+          "prefix_passes_equal": true,
+          "prefix_target_calls_equal": true,
+          "target_call_count_matches_open_variant_gate": true,
+          "target_own_callsite_frame_returns": true,
+          "target_row_gate_actual_branch": true,
+          "time_bound_natural_completion": true
+        },
+        "enabled": false,
+        "end_target": {
+          "active": 0,
+          "diag": 173,
+          "ff": 18,
+          "last": 44,
+          "latched": 0,
+          "mil": 1,
+          "pending": [
+            92,
+            11,
+            23,
+            7
+          ]
+        },
+        "passed": 11,
+        "passes": 279,
+        "prefix_target_calls": 6,
+        "status": "FAIL",
+        "target_active_end": false,
+        "target_count": 35,
+        "target_latched_end": false,
+        "target_pending_max": 0,
+        "target_successful_calls": 0,
+        "total": 12,
+        "variant_gate_visits": 35,
+        "variant_option": 2
+      },
+      "05269854": {
+        "all_fault_calls": 270,
+        "archive": {
+          "filename": "GROUP03_PROFILE_QSPI_FAULT_LIFETIME_20261219_071200_512183Z_05269854.zip",
+          "sha256": "683dbaeef26aaeef274b83e7a9737c0cb7451af173f89d9dccaa6e3cb128045f",
+          "size": 42118
+        },
+        "checks": {
+          "all_edges_delivered": true,
+          "all_natural_fault_frames_return": true,
+          "disabled_entries_return_no_target_state_change": true,
+          "exact_prefix_actual_event_digests": false,
+          "exact_prefix_memory_steps_clocks": true,
+          "own_variant_branch_actual": true,
+          "prefix_passes_equal": true,
+          "prefix_target_calls_equal": true,
+          "target_call_count_matches_open_variant_gate": true,
+          "target_own_callsite_frame_returns": true,
+          "target_row_gate_actual_branch": true,
+          "time_bound_natural_completion": true
+        },
+        "enabled": false,
+        "end_target": {
+          "active": 0,
+          "diag": 33,
+          "ff": 0,
+          "last": 12,
+          "latched": 0,
+          "mil": 0,
+          "pending": [
+            92,
+            11,
+            7,
+            3
+          ]
+        },
+        "passed": 11,
+        "passes": 279,
+        "prefix_target_calls": 0,
+        "status": "FAIL",
+        "target_active_end": false,
+        "target_count": 0,
+        "target_latched_end": false,
+        "target_pending_max": 0,
+        "target_successful_calls": 0,
+        "total": 12,
+        "variant_gate_visits": 35,
+        "variant_option": 1
+      },
+      "05293013AC": {
+        "all_fault_calls": 342,
+        "archive": {
+          "filename": "GROUP03_PROFILE_QSPI_FAULT_LIFETIME_20261219_071200_512183Z_05293013AC.zip",
+          "sha256": "090cc7c13c8cf61af4ef447c8fd515726fed7161dced37f767cf17fd42bd2715",
+          "size": 42688
+        },
+        "checks": {
+          "all_edges_delivered": true,
+          "all_natural_fault_frames_return": true,
+          "disabled_entries_return_no_target_state_change": true,
+          "exact_prefix_actual_event_digests": false,
+          "exact_prefix_memory_steps_clocks": true,
+          "own_variant_branch_actual": true,
+          "prefix_passes_equal": true,
+          "prefix_target_calls_equal": true,
+          "target_call_count_matches_open_variant_gate": true,
+          "target_own_callsite_frame_returns": true,
+          "target_row_gate_actual_branch": true,
+          "time_bound_natural_completion": true
+        },
+        "enabled": false,
+        "end_target": {
+          "active": 0,
+          "diag": 173,
+          "ff": 18,
+          "last": 18,
+          "latched": 0,
+          "mil": 2,
+          "pending": [
+            92,
+            44,
+            23,
+            17
+          ]
+        },
+        "passed": 11,
+        "passes": 279,
+        "prefix_target_calls": 6,
+        "status": "FAIL",
+        "target_active_end": false,
+        "target_count": 35,
+        "target_latched_end": false,
+        "target_pending_max": 0,
+        "target_successful_calls": 0,
+        "total": 12,
+        "variant_gate_visits": 35,
+        "variant_option": 2
+      },
+      "05293014AC": {
+        "all_fault_calls": 342,
+        "archive": {
+          "filename": "GROUP03_PROFILE_QSPI_FAULT_LIFETIME_20261219_071200_512183Z_05293014AC.zip",
+          "sha256": "491ec9f05e40a01c2fc6190b5433086c42839eef78959402f1564a21b929196c",
+          "size": 42796
+        },
+        "checks": {
+          "all_edges_delivered": true,
+          "all_natural_fault_frames_return": true,
+          "carry_agrees_with_own_target_active_latched": true,
+          "exact_prefix_actual_event_digests": false,
+          "exact_prefix_memory_steps_clocks": true,
+          "own_variant_branch_actual": true,
+          "prefix_passes_equal": true,
+          "prefix_target_calls_equal": true,
+          "target_call_count_matches_open_variant_gate": true,
+          "target_own_callsite_frame_returns": true,
+          "target_row_gate_actual_branch": true,
+          "time_bound_natural_completion": true
+        },
+        "enabled": true,
+        "end_target": {
+          "active": 0,
+          "diag": 173,
+          "ff": 18,
+          "last": 18,
+          "latched": 0,
+          "mil": 2,
+          "pending": [
+            139,
+            44,
+            23,
+            17
+          ]
+        },
+        "passed": 11,
+        "passes": 279,
+        "prefix_target_calls": 6,
+        "status": "FAIL",
+        "target_active_end": false,
+        "target_count": 35,
+        "target_latched_end": false,
+        "target_pending_max": 23,
+        "target_successful_calls": 0,
+        "total": 12,
+        "variant_gate_visits": 35,
+        "variant_option": 2
+      }
+    },
+    "runner_sha256": "163542bde1099fdfea36317b317aaf985c9be1f12ae782891a62aae7536c7345",
+    "runtime_profiles_qualified": 0,
+    "scope": "Natural P1487 lifetime during an extended candidate run, not hardware DTC proof.\n\nObserve exact ReportFault entries, actual frame returns, option branch, row gate,\nand target/pending RAM transitions. No direct call, RAM/ROM edits or fast-forward.\nThe initial five-cycle prefix is compared to immutable ROM-PROFILE-13 observations.\n",
+    "sessions": 5,
+    "source_head": "da1767ddd6690b3823257e72de47f3850be827c1",
+    "status": "PARTIAL_OR_FAIL",
+    "total": 60
+  },
+  "revalidation": {
+    "added_observation_checks": 56,
+    "added_observation_checks_passed": 56,
+    "additive_coverage": 0,
+    "corrected_passed": 60,
+    "corrected_total": 60,
+    "historic_native_coverage": 417,
+    "input_summary_sha256": "26e4a027b37dffb6989e3ce05a847c3f8753946cf23c17f4d49417a4a7a3b10b",
+    "profiles": {
+      "04887050": {
+        "corrected": {
+          "passed": 12,
+          "total": 12
+        },
+        "original": {
+          "archive": "GROUP03_PROFILE_QSPI_FAULT_LIFETIME_20261219_071200_512183Z_04887050.zip",
+          "passed": 11,
+          "sha256": "88afda889ce4bdfadbd9daab9d5deff76ea21f8bfc07a26b25dc1928225bcc07",
+          "status": "FAIL",
+          "total": 12
+        },
+        "pending": {
+          "age_pc_witnesses": [
+            113186,
+            113192,
+            113200,
+            113206
+          ],
+          "all_age_events": [
+            {
+              "after": 6,
+              "before": 7,
+              "clock": 29066696,
+              "fault_frame": null,
+              "irq_depth": 0,
+              "offset": 335,
+              "opcode": "DEC",
+              "pc": 113186,
+              "raw": "1721014f",
+              "requested": 6,
+              "slot_before": [
+                139,
+                44,
+                7,
+                26
+              ],
+              "step": 3705457
+            },
+            {
+              "after": 25,
+              "before": 26,
+              "clock": 29066724,
+              "fault_frame": null,
+              "irq_depth": 0,
+              "offset": 336,
+              "opcode": "DEC",
+              "pc": 113200,
+              "raw": "17210150",
+              "requested": 25,
+              "slot_before": [
+                139,
+                44,
+                6,
+                26
+              ],
+              "step": 3705461
+            }
+          ],
+          "blocked": 11,
+          "call_snapshots_checked": 752,
+          "calls": 35,
+          "checks": {
+            "all_call_entry_return_snapshots_replay": true,
+            "all_enabled_entries_explained": true,
+            "all_watched_byte_writes_continuous": true,
+            "blocked_entries_full_two_slot_queue": true,
+            "final_target_unlatched": true,
+            "increment_minus_decay_accounts_for_end_pending": true,
+            "no_successful_target_carry_or_latched_in_exact_observations": true,
+            "own_pending_aging_writes_decode_and_match": true,
+            "replay_final_target_snapshot": true,
+            "target_aging_decrement_observed": true,
+            "target_count_matches": true,
+            "target_increment_opcode_witnesses": true,
+            "target_pending_max_matches": true
+          },
+          "enabled": true,
+          "end_pending": 23,
+          "increments": 24,
+          "other_entries": 0,
+          "pending_writes": 278,
+          "status": "PASS",
+          "target_age_events": [
+            {
+              "after": 6,
+              "before": 7,
+              "clock": 29066696,
+              "fault_frame": null,
+              "irq_depth": 0,
+              "offset": 335,
+              "opcode": "DEC",
+              "pc": 113186,
+              "raw": "1721014f",
+              "requested": 6,
+              "slot_before": [
+                139,
+                44,
+                7,
+                26
+              ],
+              "step": 3705457
+            }
+          ],
+          "target_pending_max": 23,
+          "writes": 1972
+        },
+        "prefix": {
+          "actual": {
+            "clocks": 9342768,
+            "ei": 181,
+            "event_sha256": "3968cf14892360115f827b46f30b3728a866d994ff80edd6c760556ecd20c00d",
+            "fields": {
+              "CamCrankCount689": 0,
+              "CamCrankFaultCounter": 0,
+              "ControlFlags943": 231,
+              "CrankSyncFlags": 228,
+              "CylinderIndex": 1,
+              "EngineRpm": 11443,
+              "RefPeriod": 81
+            },
+            "full_memory_sha256": "0e5b0edc25923f3e63ba44055b47f81b275e9c9ac19f6d89a7d628eaad6a9bc9",
+            "hash": "9421593b3f38959b321ccbed9d998b39c8769e537f12dcf56a21fe715648b4bc",
+            "irq_count": 735,
+            "isr_sha256": "af978a1b5a407c1fe8b6218b85078f2100a926082e0e935135cb5d0656e31314",
+            "oc_sha256": "4c56266da3f73c3e47a17925e851f67c13a71cb718e5576d7022e9a462fa08aa",
+            "passes": 45,
+            "pc": 53422,
+            "ram_sha256": "4192aa0b45d1f019a52c86e614fbdc2e3c2f13eb876a90847d8915553a2ce856",
+            "steps": 1184468
+          },
+          "baseline": {
+            "filename": "GROUP03_PROFILE_CRANK_RUNNING_20261218_222843_502258Z_04887050_crank_ramp_150_1500.zip",
+            "sha256": "237c49e22b594095c0d9ba4faeb918f120cd7654badd1c975ce57758e909a5a3"
+          },
+          "checks": {
+            "all_remaining_events_equal_except_bounded_float_roundoff": true,
+            "exact_IRQ_OC_digests_equal_reference": true,
+            "exact_boundary_memory_register_observations": true,
+            "exact_extended_prefix_digest_reproduced": true,
+            "extra_edges_are_exactly_future_schedule": true,
+            "no_unreturned_fault_frames": true,
+            "original_reference_event_digest_reproduced": true
+          },
+          "differing_angles": 14,
+          "long_event_count": 1007,
+          "max_angle_delta": 4.547473508864641e-13,
+          "old_event_count": 1006,
+          "removed_extra_edges": [
+            [
+              "edge",
+              3650,
+              "cam",
+              0
+            ]
+          ],
+          "replayed_passes": 45,
+          "status": "PASS"
+        },
+        "status": "PASS"
+      },
+      "04887051": {
+        "corrected": {
+          "passed": 12,
+          "total": 12
+        },
+        "original": {
+          "archive": "GROUP03_PROFILE_QSPI_FAULT_LIFETIME_20261219_071200_512183Z_04887051.zip",
+          "passed": 11,
+          "sha256": "aa59aa91ed159a1a84b5f7b3db610d34f2677b4cb5f14d22809dbdc3c75c20af",
+          "status": "FAIL",
+          "total": 12
+        },
+        "pending": {
+          "age_pc_witnesses": [
+            113186,
+            113192,
+            113200,
+            113206
+          ],
+          "all_age_events": [
+            {
+              "after": 6,
+              "before": 7,
+              "clock": 29067402,
+              "fault_frame": null,
+              "irq_depth": 0,
+              "offset": 335,
+              "opcode": "DEC",
+              "pc": 113186,
+              "raw": "1721014f",
+              "requested": 6,
+              "slot_before": [
+                92,
+                44,
+                7,
+                26
+              ],
+              "step": 3708252
+            },
+            {
+              "after": 25,
+              "before": 26,
+              "clock": 29067430,
+              "fault_frame": null,
+              "irq_depth": 0,
+              "offset": 336,
+              "opcode": "DEC",
+              "pc": 113200,
+              "raw": "17210150",
+              "requested": 25,
+              "slot_before": [
+                92,
+                44,
+                6,
+                26
+              ],
+              "step": 3708256
+            }
+          ],
+          "blocked": 0,
+          "call_snapshots_checked": 752,
+          "calls": 35,
+          "checks": {
+            "all_call_entry_return_snapshots_replay": true,
+            "all_watched_byte_writes_continuous": true,
+            "disabled_target_no_pending_or_watched_writes": true,
+            "final_target_unlatched": true,
+            "no_successful_target_carry_or_latched_in_exact_observations": true,
+            "own_pending_aging_writes_decode_and_match": true,
+            "replay_final_target_snapshot": true,
+            "target_count_matches": true,
+            "target_increment_opcode_witnesses": true,
+            "target_pending_max_matches": true
+          },
+          "enabled": false,
+          "end_pending": 0,
+          "increments": 0,
+          "other_entries": 35,
+          "pending_writes": 278,
+          "status": "PASS",
+          "target_age_events": [],
+          "target_pending_max": 0,
+          "writes": 1972
+        },
+        "prefix": {
+          "actual": {
+            "clocks": 9342760,
+            "ei": 181,
+            "event_sha256": "a6a7187a6e7b263162198acae22e5cf5399e11e13a9f8e6efd765c0b28301c0d",
+            "fields": {
+              "CamCrankCount689": 0,
+              "CamCrankFaultCounter": 0,
+              "ControlFlags943": 231,
+              "CrankSyncFlags": 228,
+              "CylinderIndex": 1,
+              "EngineRpm": 11444,
+              "RefPeriod": 81
+            },
+            "full_memory_sha256": "d0e09fc551108b4ec7d3441d8af23e68311d6253ef4b939c4c3b6626134b379d",
+            "hash": "fae1281e38c7c7eaadafc238db778a9e04a166fe2b992b36184418653e7d75a5",
+            "irq_count": 735,
+            "isr_sha256": "582ee33abf98ffe0ea6befffef7adf327875559e13cc6af83697a4c998c62cdd",
+            "oc_sha256": "d6b5fc84ea826374142b8db20459990c2592149b5db88cfeff34fd82eeb1a00b",
+            "passes": 45,
+            "pc": 53422,
+            "ram_sha256": "1114c1176d046f6f2cdbadb329c7d9202286b316cde15681a81e49cd132bb7aa",
+            "steps": 1185322
+          },
+          "baseline": {
+            "filename": "GROUP03_PROFILE_CRANK_RUNNING_20261218_222843_502258Z_04887051_crank_ramp_150_1500.zip",
+            "sha256": "c741a4e3187cd4ff57bfc5f8cc7b560a38f374721ce7ee23344a5e582f149e68"
+          },
+          "checks": {
+            "all_remaining_events_equal_except_bounded_float_roundoff": true,
+            "exact_IRQ_OC_digests_equal_reference": true,
+            "exact_boundary_memory_register_observations": true,
+            "exact_extended_prefix_digest_reproduced": true,
+            "extra_edges_are_exactly_future_schedule": true,
+            "no_unreturned_fault_frames": true,
+            "original_reference_event_digest_reproduced": true
+          },
+          "differing_angles": 14,
+          "long_event_count": 1007,
+          "max_angle_delta": 4.547473508864641e-13,
+          "old_event_count": 1006,
+          "removed_extra_edges": [
+            [
+              "edge",
+              3650,
+              "cam",
+              0
+            ]
+          ],
+          "replayed_passes": 45,
+          "status": "PASS"
+        },
+        "status": "PASS"
+      },
+      "05269854": {
+        "corrected": {
+          "passed": 12,
+          "total": 12
+        },
+        "original": {
+          "archive": "GROUP03_PROFILE_QSPI_FAULT_LIFETIME_20261219_071200_512183Z_05269854.zip",
+          "passed": 11,
+          "sha256": "683dbaeef26aaeef274b83e7a9737c0cb7451af173f89d9dccaa6e3cb128045f",
+          "status": "FAIL",
+          "total": 12
+        },
+        "pending": {
+          "age_pc_witnesses": [
+            113186,
+            113192,
+            113200,
+            113206
+          ],
+          "all_age_events": [
+            {
+              "after": 25,
+              "before": 26,
+              "clock": 29066324,
+              "fault_frame": null,
+              "irq_depth": 0,
+              "offset": 335,
+              "opcode": "DEC",
+              "pc": 113186,
+              "raw": "1721014f",
+              "requested": 25,
+              "slot_before": [
+                44,
+                12,
+                26,
+                13
+              ],
+              "step": 3725299
+            },
+            {
+              "after": 12,
+              "before": 13,
+              "clock": 29066352,
+              "fault_frame": null,
+              "irq_depth": 0,
+              "offset": 336,
+              "opcode": "DEC",
+              "pc": 113200,
+              "raw": "17210150",
+              "requested": 12,
+              "slot_before": [
+                44,
+                12,
+                25,
+                13
+              ],
+              "step": 3725303
+            }
+          ],
+          "blocked": 0,
+          "call_snapshots_checked": 540,
+          "calls": 0,
+          "checks": {
+            "all_call_entry_return_snapshots_replay": true,
+            "all_variant_visits_skip": true,
+            "all_watched_byte_writes_continuous": true,
+            "final_target_unlatched": true,
+            "no_successful_target_carry_or_latched_in_exact_observations": true,
+            "own_pending_aging_writes_decode_and_match": true,
+            "replay_final_target_snapshot": true,
+            "target_count_matches": true,
+            "target_increment_opcode_witnesses": true,
+            "target_pending_max_matches": true
+          },
+          "enabled": false,
+          "end_pending": 0,
+          "increments": 0,
+          "other_entries": 0,
+          "pending_writes": 238,
+          "status": "PASS",
+          "target_age_events": [],
+          "target_pending_max": 0,
+          "writes": 2050
+        },
+        "prefix": {
+          "actual": {
+            "clocks": 9342760,
+            "ei": 181,
+            "event_sha256": "a9d2753989f9177bc37caef29d8e4133aa73c190fdb34f96032916249914a324",
+            "fields": {
+              "CamCrankCount689": 0,
+              "CamCrankFaultCounter": 0,
+              "ControlFlags943": 231,
+              "CrankSyncFlags": 228,
+              "CylinderIndex": 1,
+              "EngineRpm": 11444,
+              "RefPeriod": 81
+            },
+            "full_memory_sha256": "5250090f9f3e4d90338f9be00bb93655dccea993e701b199cdcec319a5d7abe1",
+            "hash": "4fe2e5abb99ed9eca907eb2ccdac5d3d916bd4351fed4e0561ff6f73fbc5fdd2",
+            "irq_count": 734,
+            "isr_sha256": "450b85c45d1834a6a779eeb861765200b419f256999657cfc80b4834e89f643d",
+            "oc_sha256": "613cd2cd656026983adec68da943024464986f041c5d280b8a74573f384d9c9a",
+            "passes": 45,
+            "pc": 53422,
+            "ram_sha256": "1f6e228d82a97f86107f547d14826823509dc08cbf453df335988a1f4c5f08e7",
+            "steps": 1192082
+          },
+          "baseline": {
+            "filename": "GROUP03_PROFILE_CRANK_RUNNING_20261218_222843_502258Z_05269854_crank_ramp_150_1500.zip",
+            "sha256": "7b05ec1bc357b45276367e6aecba9e1d1c1c50adc5aeeb4a5fca7481ecb46642"
+          },
+          "checks": {
+            "all_remaining_events_equal_except_bounded_float_roundoff": true,
+            "exact_IRQ_OC_digests_equal_reference": true,
+            "exact_boundary_memory_register_observations": true,
+            "exact_extended_prefix_digest_reproduced": true,
+            "extra_edges_are_exactly_future_schedule": true,
+            "no_unreturned_fault_frames": true,
+            "original_reference_event_digest_reproduced": true
+          },
+          "differing_angles": 14,
+          "long_event_count": 1006,
+          "max_angle_delta": 4.547473508864641e-13,
+          "old_event_count": 1005,
+          "removed_extra_edges": [
+            [
+              "edge",
+              3650,
+              "cam",
+              0
+            ]
+          ],
+          "replayed_passes": 45,
+          "status": "PASS"
+        },
+        "status": "PASS"
+      },
+      "05293013AC": {
+        "corrected": {
+          "passed": 12,
+          "total": 12
+        },
+        "original": {
+          "archive": "GROUP03_PROFILE_QSPI_FAULT_LIFETIME_20261219_071200_512183Z_05293013AC.zip",
+          "passed": 11,
+          "sha256": "090cc7c13c8cf61af4ef447c8fd515726fed7161dced37f767cf17fd42bd2715",
+          "status": "FAIL",
+          "total": 12
+        },
+        "pending": {
+          "age_pc_witnesses": [
+            123710,
+            123716,
+            123724,
+            123730
+          ],
+          "all_age_events": [
+            {
+              "after": 6,
+              "before": 7,
+              "clock": 29068156,
+              "fault_frame": null,
+              "irq_depth": 0,
+              "offset": 389,
+              "opcode": "DEC",
+              "pc": 123710,
+              "raw": "17210185",
+              "requested": 6,
+              "slot_before": [
+                92,
+                44,
+                7,
+                10
+              ],
+              "step": 3706033
+            },
+            {
+              "after": 9,
+              "before": 10,
+              "clock": 29068184,
+              "fault_frame": null,
+              "irq_depth": 0,
+              "offset": 390,
+              "opcode": "DEC",
+              "pc": 123724,
+              "raw": "17210186",
+              "requested": 9,
+              "slot_before": [
+                92,
+                44,
+                6,
+                10
+              ],
+              "step": 3706037
+            }
+          ],
+          "blocked": 0,
+          "call_snapshots_checked": 684,
+          "calls": 35,
+          "checks": {
+            "all_call_entry_return_snapshots_replay": true,
+            "all_watched_byte_writes_continuous": true,
+            "disabled_target_no_pending_or_watched_writes": true,
+            "final_target_unlatched": true,
+            "no_successful_target_carry_or_latched_in_exact_observations": true,
+            "own_pending_aging_writes_decode_and_match": true,
+            "replay_final_target_snapshot": true,
+            "target_count_matches": true,
+            "target_increment_opcode_witnesses": true,
+            "target_pending_max_matches": true
+          },
+          "enabled": false,
+          "end_pending": 0,
+          "increments": 0,
+          "other_entries": 35,
+          "pending_writes": 216,
+          "status": "PASS",
+          "target_age_events": [],
+          "target_pending_max": 0,
+          "writes": 1912
+        },
+        "prefix": {
+          "actual": {
+            "clocks": 9344384,
+            "ei": 181,
+            "event_sha256": "7de0bb1660fa83287adb011d21b686844c25e0761f8ba61677e3abea58e26418",
+            "fields": {
+              "CamCrankCount689": 0,
+              "CamCrankFaultCounter": 0,
+              "ControlFlags943": 231,
+              "CrankSyncFlags": 228,
+              "CylinderIndex": 1,
+              "EngineRpm": 11444,
+              "RefPeriod": 81
+            },
+            "full_memory_sha256": "b9c23d18761c282bd5950b8a2404679110176aa2fb548e7df7833bd2e5e7102a",
+            "hash": "bc7d6309dc6e3d4a371b255f67b8b2208205d5b0782ce79d7a0b4addd6ea3f70",
+            "irq_count": 734,
+            "isr_sha256": "9af45214dd4ca8d10c018405742115d3aa4af90e01e46dbe8853a9dcc0f1d65e",
+            "oc_sha256": "ca757c3c33d19b55d74ef19954037e505ac365922eb9856ef8bd7e80b6d77bd3",
+            "passes": 45,
+            "pc": 53742,
+            "ram_sha256": "e326337cbcf03f35ff4fccd7ed5acbdc5c8c76a489f3076c5dfff6869788f7f1",
+            "steps": 1184384
+          },
+          "baseline": {
+            "filename": "GROUP03_PROFILE_CRANK_RUNNING_20261218_222843_502258Z_05293013AC_crank_ramp_150_1500.zip",
+            "sha256": "dcfbd94baec68aaf847d6683987529966840c79bf27dfa819624737e9b361672"
+          },
+          "checks": {
+            "all_remaining_events_equal_except_bounded_float_roundoff": true,
+            "exact_IRQ_OC_digests_equal_reference": true,
+            "exact_boundary_memory_register_observations": true,
+            "exact_extended_prefix_digest_reproduced": true,
+            "extra_edges_are_exactly_future_schedule": true,
+            "no_unreturned_fault_frames": true,
+            "original_reference_event_digest_reproduced": true
+          },
+          "differing_angles": 13,
+          "long_event_count": 1006,
+          "max_angle_delta": 4.547473508864641e-13,
+          "old_event_count": 1005,
+          "removed_extra_edges": [
+            [
+              "edge",
+              3650,
+              "cam",
+              0
+            ]
+          ],
+          "replayed_passes": 45,
+          "status": "PASS"
+        },
+        "status": "PASS"
+      },
+      "05293014AC": {
+        "corrected": {
+          "passed": 12,
+          "total": 12
+        },
+        "original": {
+          "archive": "GROUP03_PROFILE_QSPI_FAULT_LIFETIME_20261219_071200_512183Z_05293014AC.zip",
+          "passed": 11,
+          "sha256": "491ec9f05e40a01c2fc6190b5433086c42839eef78959402f1564a21b929196c",
+          "status": "FAIL",
+          "total": 12
+        },
+        "pending": {
+          "age_pc_witnesses": [
+            123710,
+            123716,
+            123724,
+            123730
+          ],
+          "all_age_events": [
+            {
+              "after": 6,
+              "before": 7,
+              "clock": 29067466,
+              "fault_frame": null,
+              "irq_depth": 0,
+              "offset": 389,
+              "opcode": "DEC",
+              "pc": 123710,
+              "raw": "17210185",
+              "requested": 6,
+              "slot_before": [
+                139,
+                44,
+                7,
+                10
+              ],
+              "step": 3703364
+            },
+            {
+              "after": 9,
+              "before": 10,
+              "clock": 29067494,
+              "fault_frame": null,
+              "irq_depth": 0,
+              "offset": 390,
+              "opcode": "DEC",
+              "pc": 123724,
+              "raw": "17210186",
+              "requested": 9,
+              "slot_before": [
+                139,
+                44,
+                6,
+                10
+              ],
+              "step": 3703368
+            }
+          ],
+          "blocked": 11,
+          "call_snapshots_checked": 684,
+          "calls": 35,
+          "checks": {
+            "all_call_entry_return_snapshots_replay": true,
+            "all_enabled_entries_explained": true,
+            "all_watched_byte_writes_continuous": true,
+            "blocked_entries_full_two_slot_queue": true,
+            "final_target_unlatched": true,
+            "increment_minus_decay_accounts_for_end_pending": true,
+            "no_successful_target_carry_or_latched_in_exact_observations": true,
+            "own_pending_aging_writes_decode_and_match": true,
+            "replay_final_target_snapshot": true,
+            "target_aging_decrement_observed": true,
+            "target_count_matches": true,
+            "target_increment_opcode_witnesses": true,
+            "target_pending_max_matches": true
+          },
+          "enabled": true,
+          "end_pending": 23,
+          "increments": 24,
+          "other_entries": 0,
+          "pending_writes": 216,
+          "status": "PASS",
+          "target_age_events": [
+            {
+              "after": 6,
+              "before": 7,
+              "clock": 29067466,
+              "fault_frame": null,
+              "irq_depth": 0,
+              "offset": 389,
+              "opcode": "DEC",
+              "pc": 123710,
+              "raw": "17210185",
+              "requested": 6,
+              "slot_before": [
+                139,
+                44,
+                7,
+                10
+              ],
+              "step": 3703364
+            }
+          ],
+          "target_pending_max": 23,
+          "writes": 1912
+        },
+        "prefix": {
+          "actual": {
+            "clocks": 9344370,
+            "ei": 181,
+            "event_sha256": "bab90699cd0a065f9fd1d11ddc69d478f017af0592294ed0ce4afb8a2eef8a66",
+            "fields": {
+              "CamCrankCount689": 0,
+              "CamCrankFaultCounter": 0,
+              "ControlFlags943": 231,
+              "CrankSyncFlags": 228,
+              "CylinderIndex": 1,
+              "EngineRpm": 11443,
+              "RefPeriod": 81
+            },
+            "full_memory_sha256": "6ba39a3f4615ea8fe691e0912ddc46cc33b5ef25aee4d38b77e37e16d7835084",
+            "hash": "cff345e8f0357e5e4499890e8220f69c4d79e284468ac852f107b3b70de40cd8",
+            "irq_count": 734,
+            "isr_sha256": "085b1b4968b346122572257cdf9e948218015ea6751c87c6e51c75d2be963222",
+            "oc_sha256": "2c49ea8fb1ef1f1f254b0a845fab8474ac0a5e751084157048d1861587875668",
+            "passes": 45,
+            "pc": 53742,
+            "ram_sha256": "7fe8eec19365567ecef7e99da6e77e0fb1ab3b986b53043e5f4fcaee10e4eb59",
+            "steps": 1183541
+          },
+          "baseline": {
+            "filename": "GROUP03_PROFILE_CRANK_RUNNING_20261218_222843_502258Z_05293014AC_crank_ramp_150_1500.zip",
+            "sha256": "2398d54569d73c9392cb00b65a3aa896103c86b70f1e076eff3c8269c504aade"
+          },
+          "checks": {
+            "all_remaining_events_equal_except_bounded_float_roundoff": true,
+            "exact_IRQ_OC_digests_equal_reference": true,
+            "exact_boundary_memory_register_observations": true,
+            "exact_extended_prefix_digest_reproduced": true,
+            "extra_edges_are_exactly_future_schedule": true,
+            "no_unreturned_fault_frames": true,
+            "original_reference_event_digest_reproduced": true
+          },
+          "differing_angles": 13,
+          "long_event_count": 1006,
+          "max_angle_delta": 4.547473508864641e-13,
+          "old_event_count": 1005,
+          "removed_extra_edges": [
+            [
+              "edge",
+              3650,
+              "cam",
+              0
+            ]
+          ],
+          "replayed_passes": 45,
+          "status": "PASS"
+        },
+        "status": "PASS"
+      }
+    },
+    "replay_sessions": 5,
+    "replayed_passes": 225,
+    "runner_sha256": "5193be077fe30f3910180baef60aaf6fd32143c57b1bbf3fadecbbc7bf8b8583",
+    "runtime_profiles_qualified": 0,
+    "scope": "Validate immutable extended natural QSPI evidence and replay its 5-cycle boundary.\n\nThe previous short reference stops scheduling edges at 3600 degrees; the\nlong run may deliver an extra edge before the next MainLoop entry. Compare\nexact state, IRQ and OC digests, prove the full event-list difference against\nthe original long-run digest, and replay pending/call observation writes.\nNo longer run repeated, ROM edits or physical QSPI proof.\n",
+    "status": "PASS"
+  },
+  "scope": "Group 03 research-only natural P1487 model evidence; no new runtime qualification or hardware claim",
+  "source_head": "da1767ddd6690b3823257e72de47f3850be827c1",
+  "sources": {
+    "tools/qualification/run_group03_profile_qspi_fault_lifetime.py": "163542bde1099fdfea36317b317aaf985c9be1f12ae782891a62aae7536c7345",
+    "tools/qualification/verify_group03_profile_qspi_fault_lifetime.py": "5193be077fe30f3910180baef60aaf6fd32143c57b1bbf3fadecbbc7bf8b8583"
+  },
+  "totals": {
+    "additive_coverage": 0,
+    "all_long_natural_fault_entries": 1706,
+    "historic_native_coverage": 417,
+    "long_native_mainloop_passes": 1395,
+    "long_native_sessions": 5,
+    "prefix_replay_mainloop_passes": 225,
+    "prefix_replay_native_sessions": 5,
+    "runtime_profiles_qualified": 0,
+    "target_entries": 140,
+    "variant_gate_visits": 175
+  }
+}
