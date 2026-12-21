@@ -1425,7 +1425,7 @@ FuelLevelProcess:
         BITA    #$0B
         BEQ     L10F68
         LDAA    >BatteryVolts2,Z
-        LDX     #Tab2D_3D78
+        LDX     #FuelSenderVoltageCorrectionPrimaryPath
         JSR     Lookup2D
         BPL     L10F0C
         NEGB
@@ -1451,7 +1451,7 @@ L10F14:
         AIS     #$04
         STAB    >FuelSenderFiltered,Z
         LDAA    >BatteryVolts2,Z
-        LDX     #Tab2D_3D6C
+        LDX     #FuelSenderVoltageCorrectionFilteredPath
         JSR     Lookup2D
         BPL     L10F54
         NEGB
@@ -2943,7 +2943,7 @@ BatteryTempInputs:
         CMPA    #$0A
         BCC     L11F3A
 L11F36:
-        LDX     #ResetCoolantInit2
+        LDX     #BatteryTempAlternateCurve
 L11F3A:
         LDAA    $032D,Z
         ANDP    #$FF1F
@@ -6130,11 +6130,11 @@ L14274:
         BRSET   >Options0325,#$20,L14284                 ; bit 5: manual transmission: the gear state, park/neutral and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, IdleRpmTarget and others); set in 05293013AC
         BRSET   >DriveFlags,Z,#$20,L1428E                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
 L14284:
-        LDX     #Tab2D_1AA0
+        LDX     #SparkLowSpeedCoolantDefault
         JSR     Lookup2D
         BRA     L1429A
 L1428E:
-        LDX     #Tab2D_1AAA
+        LDX     #SparkLowSpeedCoolantDrive
         JSR     Lookup2D
         BRA     L1429A
 L14298:
@@ -6851,7 +6851,7 @@ L14A18:
         LDX     #PartThrottleMapScale
         JSR     Lookup2D
         LDAB    >EngineRpm,Z
-        LDX     #Tab3D_1823
+        LDX     #EgrSpark
         JSR     Lookup3D
         BRA     L14A30
 L14A2E:
@@ -10433,10 +10433,10 @@ L16EDA:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_16EDC ($16EDC)
+; DiagStatusBits ($16EDC)
 ; Called from: Reset
 ;---------------------------------------------------------------------------------------------------
-Sub_16EDC:
+DiagStatusBits:
         LDX     #$428E
         JSR     CollectBits
         STAA    $02EE,Z
@@ -14789,10 +14789,10 @@ L19E18:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_19E1A ($19E1A)
+; FuelSysTooLean1Monitor ($19E1A)
 ; Called from: ObdRunMonitors
 ;---------------------------------------------------------------------------------------------------
-Sub_19E1A:
+FuelSysTooLean1Monitor:
         BRCLR   <DiagStatusFlags,Z,#$01,L19E2E           ; bit 0: current OBD monitor descriptor condition list at +$0A failed (ObdMonitorMain)
         LDAA    $25FA
         STAA    $01CB,Z
@@ -14902,10 +14902,10 @@ L19F5E:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_19F60 ($19F60)
+; FuelSysTooLean2Monitor ($19F60)
 ; Called from: ObdRunMonitors
 ;---------------------------------------------------------------------------------------------------
-Sub_19F60:
+FuelSysTooLean2Monitor:
         BRCLR   <DiagStatusFlags,Z,#$01,L19F74           ; bit 0: current OBD monitor descriptor condition list at +$0A failed (ObdMonitorMain)
         LDAA    $25FA
         STAA    $01CC,Z
@@ -15016,7 +15016,7 @@ L1A0A4:
 
 ;---------------------------------------------------------------------------------------------------
 ; FuelSysMonStep ($1A0A6)
-; Called from: FuelSysTooRich1Monitor, FuelSysTooRich2Monitor, Sub_19E1A, Sub_19F60
+; Called from: FuelSysTooRich1Monitor, FuelSysTooRich2Monitor, FuelSysTooLean1Monitor, FuelSysTooLean2Monitor
 ;---------------------------------------------------------------------------------------------------
 FuelSysMonStep:
         PSHM    E
@@ -23347,7 +23347,7 @@ L1F99A:
 
 ;---------------------------------------------------------------------------------------------------
 ; FuelSysConditions2 ($1F99E)
-; Called from: FuelSysTooRich1Monitor, FuelSysTooRich2Monitor, Sub_19E1A, Sub_19F60, MisfireThreshold (9 calls)
+; Called from: FuelSysTooRich1Monitor, FuelSysTooRich2Monitor, FuelSysTooLean1Monitor, FuelSysTooLean2Monitor, MisfireThreshold (9 calls)
 ;---------------------------------------------------------------------------------------------------
 FuelSysConditions2:
         PSHM    D,E,Y,K
@@ -23658,10 +23658,10 @@ L1FC46:
         JSR     LdpMonitor
         BRA     L1FC64
 L1FC4C:
-        JSR     Sub_19E1A
+        JSR     FuelSysTooLean1Monitor
         BRA     L1FC64
 L1FC52:
-        JSR     Sub_19F60
+        JSR     FuelSysTooLean2Monitor
         BRA     L1FC64
 L1FC58:
         JSR     FuelSysTooRich1Monitor
@@ -23978,7 +23978,7 @@ L1FF4A:
 
 ;---------------------------------------------------------------------------------------------------
 ; FuelSysConditions ($1FF4C)
-; Called from: FuelSysTooRich1Monitor, FuelSysTooRich2Monitor, Sub_19E1A, Sub_19F60, MisfireTransient
+; Called from: FuelSysTooRich1Monitor, FuelSysTooRich2Monitor, FuelSysTooLean1Monitor, FuelSysTooLean2Monitor, MisfireTransient
 ;---------------------------------------------------------------------------------------------------
 FuelSysConditions:
         PSHM    D,E,Y,K

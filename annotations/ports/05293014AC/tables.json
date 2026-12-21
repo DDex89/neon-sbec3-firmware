@@ -213,9 +213,9 @@
    "category": "Sensors"
   },
   "4054": {
-   "name": "ResetCoolantInit2",
-   "category": "Startup",
-   "desc": "At reset: ResetCoolant2 against coolant temperature; read here with another input than in 05293190AC, so the x unit is not carried",
+   "name": "BatteryTempAlternateCurve",
+   "category": "Sensors",
+   "desc": "Same table as 04887050 $4054, read by the same code (name from the 05269854 research); see the 04887050 description",
    "x": "raw",
    "y": "raw",
    "auto": false
@@ -2204,6 +2204,70 @@
    "x": "tempc",
    "y": "raw",
    "auto": false
+  },
+  "1AA0": {
+   "name": "SparkLowSpeedCoolantDefault",
+   "category": "Spark",
+   "x": "tempc",
+   "y": "spark",
+   "desc": "Same table as 04887050 $1A88, read by the same code (name from the 05269854 research); see the 04887050 description"
+  },
+  "1AAA": {
+   "name": "SparkLowSpeedCoolantDrive",
+   "category": "Spark",
+   "x": "tempc",
+   "y": "spark",
+   "desc": "Same table as 04887050 $1A92, read by the same code (name from the 05269854 research); see the 04887050 description"
+  },
+  "1D7D": {
+   "name": "IdleRateStepPositiveDrive",
+   "category": "Idle",
+   "x": "raw",
+   "y": "raw",
+   "desc": "Same table as 04887050 $1D64, read by the same code (name from the 05269854 research); see the 04887050 description"
+  },
+  "1D89": {
+   "name": "IdleRateStepNegativeDrive",
+   "category": "Idle",
+   "x": "raw",
+   "y": "raw",
+   "desc": "Same table as 04887050 $1D70, read by the same code (name from the 05269854 research); see the 04887050 description"
+  },
+  "1D95": {
+   "name": "IdleRateStepPositiveDefault",
+   "category": "Idle",
+   "x": "raw",
+   "y": "raw",
+   "desc": "Same table as 04887050 $1D7C, read by the same code (name from the 05269854 research); see the 04887050 description"
+  },
+  "1DA1": {
+   "name": "IdleRateStepNegativeDefault",
+   "category": "Idle",
+   "x": "raw",
+   "y": "raw",
+   "desc": "Same table as 04887050 $1D88, read by the same code (name from the 05269854 research); see the 04887050 description"
+  },
+  "3D6C": {
+   "name": "FuelSenderVoltageCorrectionFilteredPath",
+   "category": "Sensors",
+   "x": "raw",
+   "y": "raw",
+   "desc": "Same table as 04887050 $3D41, read by the same code (name from the 05269854 research); see the 04887050 description"
+  },
+  "3D78": {
+   "name": "FuelSenderVoltageCorrectionPrimaryPath",
+   "category": "Sensors",
+   "x": "raw",
+   "y": "raw",
+   "desc": "Same table as 04887050 $3D4D, read by the same code (name from the 05269854 research); see the 04887050 description"
+  },
+  "1823": {
+   "name": "EgrSpark",
+   "category": "Spark",
+   "x": "rpm32",
+   "y": "pos256",
+   "z": "spark",
+   "desc": "Same table as 04887050 $180B, read by the same code (name from 04887050); see the 04887050 description"
   }
  },
  "scalars": {

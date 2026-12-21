@@ -1408,7 +1408,7 @@ FuelLevelProcess:
         BITA    #$0B
         BEQ     L11068
         LDAA    >BatteryVolts2,Z
-        LDX     #Tab2D_3D4D
+        LDX     #FuelSenderVoltageCorrectionPrimaryPath
         JSR     Lookup2D
         BPL     L1100C
         NEGB
@@ -1434,7 +1434,7 @@ L11014:
         AIS     #$04
         STAB    >FuelSenderFiltered,Z
         LDAA    >BatteryVolts2,Z
-        LDX     #Tab2D_3D41
+        LDX     #FuelSenderVoltageCorrectionFilteredPath
         JSR     Lookup2D
         BPL     L11054
         NEGB
@@ -2916,7 +2916,7 @@ BatteryTempInputs:
         CMPA    #$0A
         BCC     L1201C
 L12018:
-        LDX     #ResetCoolantInit2
+        LDX     #BatteryTempAlternateCurve
 L1201C:
         LDAA    $0316,Z
         ANDP    #$FF1F
@@ -17837,11 +17837,11 @@ L1C112:
         BRSET   >Options0325,#$20,L1C122                 ; bit 5: manual transmission: the gear state, park/neutral and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, IdleRpmTarget and others); set in 04887051
         BRSET   >DriveFlags,Z,#$20,L1C12C                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
 L1C122:
-        LDX     #Tab2D_1A88
+        LDX     #SparkLowSpeedCoolantDefault
         JSR     Lookup2D
         BRA     L1C138
 L1C12C:
-        LDX     #Tab2D_1A92
+        LDX     #SparkLowSpeedCoolantDrive
         JSR     Lookup2D
         BRA     L1C138
 L1C136:

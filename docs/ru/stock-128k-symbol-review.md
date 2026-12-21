@@ -170,5 +170,8 @@ IRQ и завершение полного кадра остаются откр�
   SciSendByte/DiagOptionCode, как на 04887050) и 236 записей таблиц и скаляров (те же адреса, тот же
   код чтения); ограниченный XDF 05269854 не менялся. Открыто: 05269854 называет восемь таблиц, которые
   на 04887050 без имён (например SparkLowSpeedCoolantDefault, IdleRateStepPositiveDrive), а
-  ResetCoolantInit2 04887050 читает как BatteryTempAlternateCurve; перенос этого на A/B — позже.
+  ResetCoolantInit2 04887050 читает как BatteryTempAlternateCurve; в тот же день перенесено обратно: 04887050/04887051 получили девять
+  имён 05269854, 05293013AC/05293014AC — по своим адресам (тот же код чтения), вместе с EgrSpark
+  ($1823) и четырьмя именами подпрограмм (PurgeCellCheck, DiagStatusBits, FuelSysTooLean1/2Monitor).
+  $4054 на A/B — BatteryTempAlternateCurve (было ResetCoolantInit2).
 Все образы собираются байт в байт. Меняются только комментарии и имена операндов.

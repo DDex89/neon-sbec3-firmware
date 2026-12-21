@@ -404,5 +404,9 @@
  "1DA76": "IdleMonitorEnable",
  "1DC56": "PnSwitchMonitor",
  "1DCD2": "PnSwitchMonitor2",
- "1DD50": "CoolantWarmupMonitor"
+ "1DD50": "CoolantWarmupMonitor",
+ "0FA02": "PurgeCellCheck",
+ "16EDC": "DiagStatusBits",
+ "19E1A": "FuelSysTooLean1Monitor",
+ "19F60": "FuelSysTooLean2Monitor"
 }

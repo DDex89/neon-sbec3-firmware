@@ -2672,11 +2672,13 @@ FlexSparkMapRpm:
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab3D_1823 ($1823): 3D table, 17 rows x 17 columns, unsigned
+; EgrSpark ($1823): 3D table, 17 rows x 17 columns, unsigned
+; Same table as 04887050 $180B, read by the same code (name from 04887050); see the 04887050 description
+; columns: rpm32, rows: pos256, values: spark (units: docs/en/calibration.md)
 ; Inputs: result of Lookup2D x EngineRpm
 ; Read at $14A28
 ;---------------------------------------------------------------------------------------------------
-Tab3D_1823:
+EgrSpark:
         dc.b    17,17,$00                                ; rows, columns, signed
         dc.b    16,19,22,25,28,37,47,54,63,82,101,119,138,152,180,194,225 ; column axis
         dc.b    10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10 ; row 0
@@ -2957,21 +2959,25 @@ FlexSparkEthanolWeight:
         dc.b    $FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1AA0 ($1AA0): 2D table, 4 points, signed
+; SparkLowSpeedCoolantDefault ($1AA0): 2D table, 4 points, signed
+; Same table as 04887050 $1A88, read by the same code (name from the 05269854 research); see the 04887050 description
+; x: tempc, y: spark (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $14288
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1AA0:
+SparkLowSpeedCoolantDefault:
         dc.b    4,$20                                    ; points, flags
         dc.b    110,12, 144,-16, 177,-18, 210,-20        ; x, y
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1AAA ($1AAA): 2D table, 4 points, signed
+; SparkLowSpeedCoolantDrive ($1AAA): 2D table, 4 points, signed
+; Same table as 04887050 $1A92, read by the same code (name from the 05269854 research); see the 04887050 description
+; x: tempc, y: spark (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $14292
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1AAA:
+SparkLowSpeedCoolantDrive:
         dc.b    4,$20                                    ; points, flags
         dc.b    110,18, 144,-2, 177,-6, 210,-10          ; x, y
 
@@ -3633,44 +3639,52 @@ EventSparkThrottle2:
         dc.b    $75,$00,$AD,$01,$04
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1D7D ($1D7D): 2D table, 4 points, signed
+; IdleRateStepPositiveDrive ($1D7D): 2D table, 4 points, signed
+; Same table as 04887050 $1D64, read by the same code (name from the 05269854 research); see the 04887050 description
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: IdleErrorNet
 ; Read at $0A5E4
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1D7D:
+IdleRateStepPositiveDrive:
         dc.b    4,$20                                    ; points, flags
         dc.b    104,20, 118,8, 123,4, 126,0              ; x, y
 
         dc.b    $FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1D89 ($1D89): 2D table, 4 points, signed
+; IdleRateStepNegativeDrive ($1D89): 2D table, 4 points, signed
+; Same table as 04887050 $1D70, read by the same code (name from the 05269854 research); see the 04887050 description
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: IdleErrorNet
 ; Read at $0A5E4
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1D89:
+IdleRateStepNegativeDrive:
         dc.b    4,$20                                    ; points, flags
         dc.b    130,0, 133,-4, 138,-6, 144,-12           ; x, y
 
         dc.b    $FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1D95 ($1D95): 2D table, 4 points, signed
+; IdleRateStepPositiveDefault ($1D95): 2D table, 4 points, signed
+; Same table as 04887050 $1D7C, read by the same code (name from the 05269854 research); see the 04887050 description
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: IdleErrorNet
 ; Read at $0A5E4
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1D95:
+IdleRateStepPositiveDefault:
         dc.b    4,$20                                    ; points, flags
         dc.b    104,20, 118,8, 123,4, 126,0              ; x, y
 
         dc.b    $FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1DA1 ($1DA1): 2D table, 4 points, signed
+; IdleRateStepNegativeDefault ($1DA1): 2D table, 4 points, signed
+; Same table as 04887050 $1D88, read by the same code (name from the 05269854 research); see the 04887050 description
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: IdleErrorNet
 ; Read at $0A5E4
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1DA1:
+IdleRateStepNegativeDefault:
         dc.b    4,$20                                    ; points, flags
         dc.b    130,0, 133,-4, 138,-6, 144,-12           ; x, y
 
@@ -6214,21 +6228,25 @@ FuelSenderReadTime:
         dc.b    $05,$E6,$6D,$6D,$09,$0C,$7A,$0C,$13,$80,$70,$6D
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_3D6C ($3D6C): 2D table, 5 points, signed
+; FuelSenderVoltageCorrectionFilteredPath ($3D6C): 2D table, 5 points, signed
+; Same table as 04887050 $3D41, read by the same code (name from the 05269854 research); see the 04887050 description
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: BatteryVolts2
 ; Read at $10F40
 ;---------------------------------------------------------------------------------------------------
-Tab2D_3D6C:
+FuelSenderVoltageCorrectionFilteredPath:
         dc.b    5,$20                                    ; points, flags
         dc.b    123,7, 154,5, 189,0, 202,0, 227,-5       ; x, y
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_3D78 ($3D78): 2D table, 5 points, signed
+; FuelSenderVoltageCorrectionPrimaryPath ($3D78): 2D table, 5 points, signed
+; Same table as 04887050 $3D4D, read by the same code (name from the 05269854 research); see the 04887050 description
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: BatteryVolts2
 ; Read at $10EF8
 ;---------------------------------------------------------------------------------------------------
-Tab2D_3D78:
+FuelSenderVoltageCorrectionPrimaryPath:
         dc.b    5,$20                                    ; points, flags
         dc.b    123,7, 154,5, 189,0, 202,0, 227,-5       ; x, y
 
@@ -6434,13 +6452,13 @@ ThermistorHot:
         dc.b    $DE,$67,$F1,$58,$FF,$47
 
 ;---------------------------------------------------------------------------------------------------
-; ResetCoolantInit2 ($4054): 2D table, 7 points, unsigned
-; At reset: ResetCoolant2 against coolant temperature; read here with another input than in 05293190AC, so the x unit is not carried
+; BatteryTempAlternateCurve ($4054): 2D table, 7 points, unsigned
+; Same table as 04887050 $4054, read by the same code (name from the 05269854 research); see the 04887050 description
 ; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: $032D,Z
 ; Read at $0CFDC, $11F42
 ;---------------------------------------------------------------------------------------------------
-ResetCoolantInit2:
+BatteryTempAlternateCurve:
         dc.b    7,$80                                    ; points, flags
         dc.b    23,228, 40,208, 69,188, 112,168, 211,128, 239,108, 251,88 ; x, y
 
@@ -6698,7 +6716,7 @@ BitCollectMaps:
         dc.b    $00,$B8,$02,$04                          ; out bit 2 <- MonStatusPurge & $02 (read by ObdReadiness and PurgeFlowTest)
         dc.b    $00,$00,$00,$02                          ; unused
         dc.b    $00,$B3,$02,$01                          ; out bit 0 <- MonStatusCatBank1 & $02 (bit 1)
-; map 10 ($428E): used by DiagCommandMain
+; map 10 ($428E): used by DiagStatusBits
         dc.b    $02,$5D,$01,$80                          ; out bit 7 <- MisfireFlags4 & $01 (bit 0)
         dc.b    $03,$E1,$08,$40                          ; out bit 6 <- PurgeLearnFlags & $08 (purge vapour learning step state (PurgeVaporLearn))
         dc.b    $00,$37,$08,$20                          ; out bit 5 <- VacLeakFlags & $08 (VSS pulse calculation hit a zero step (VssPulseCalc))
@@ -15140,16 +15158,16 @@ L0A5B2:
         LDAA    >IdleErrorNet,Z
         ADDA    #$80
         BMI     L0A5D0
-        LDX     #Tab2D_1D95
+        LDX     #IdleRateStepPositiveDefault
         BRSET   >Options0325,#$20,L0A5E4                 ; bit 5: manual transmission: the gear state, park/neutral and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, IdleRpmTarget and others); set in 05293013AC
         BRCLR   >DriveFlags,Z,#$20,L0A5E4                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
-        LDX     #Tab2D_1D7D
+        LDX     #IdleRateStepPositiveDrive
         BRA     L0A5E4
 L0A5D0:
-        LDX     #Tab2D_1DA1
+        LDX     #IdleRateStepNegativeDefault
         BRSET   >Options0325,#$20,L0A5E4                 ; bit 5: manual transmission: the gear state, park/neutral and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, IdleRpmTarget and others); set in 05293013AC
         BRCLR   >DriveFlags,Z,#$20,L0A5E4                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
-        LDX     #Tab2D_1D89
+        LDX     #IdleRateStepNegativeDrive
 L0A5E4:
         JSR     Lookup2D
 L0A5E8:
@@ -18859,7 +18877,7 @@ L0CFB0:
         BCS     L0CFD8
         TSTA
         BNE     L0CFD8
-        LDX     #ResetCoolantInit2
+        LDX     #BatteryTempAlternateCurve
 L0CFD8:
         LDAA    $032D,Z
         JSR     Lookup2D
@@ -19093,7 +19111,7 @@ MainLoop:
         JSR     SriMileageStore
         JSR     FaultPendingAge
         JSR     KnockLearnUpdate
-        JSR     Sub_16EDC
+        JSR     DiagStatusBits
         LBRA    L0D378
 L0D2C0:
         JSR     FanOutputControl
@@ -19176,7 +19194,7 @@ L0D3B6:
         JSR     CalcBaroFuelAdder
         JSR     PurgeEnable
         JSR     PurgeVaporLearn
-        JSR     Sub_0FA02
+        JSR     PurgeCellCheck
         JSR     PurgeCellUpdateGate
         JSR     FuelCutControl
         JSR     IdleFlareCheck
@@ -20976,7 +20994,7 @@ L0E882:
 
 ;---------------------------------------------------------------------------------------------------
 ; CollectBits ($0E888)
-; Called from: FuelCutControl, SciSendByte, Sub_16EDC, CcdA4StatusBytes, SensorFaultCollect (11 calls)
+; Called from: FuelCutControl, SciSendByte, DiagStatusBits, CcdA4StatusBytes, SensorFaultCollect (11 calls)
 ;---------------------------------------------------------------------------------------------------
 CollectBits:
         PSHM    E,Y
@@ -22698,10 +22716,10 @@ L0F9F8:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_0FA02 ($0FA02)
+; PurgeCellCheck ($0FA02)
 ; Called from: Reset
 ;---------------------------------------------------------------------------------------------------
-Sub_0FA02:
+PurgeCellCheck:
         BRSET   >PurgeCellFlags,Z,#$40,L0FB00
         TZX
         BRCLR   <PurgeCellRichFlags,Z,#$04,L0FA58        ; bit 2: read by PurgeCellCheck

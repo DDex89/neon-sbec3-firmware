@@ -48,5 +48,9 @@
  "1DD50": "CoolantWarmupMonitor",
  "142D6": "O2SparkTrimCalc",
  "1499A": "EgrSparkCalc",
- "14BC6": "SurgeSparkControl"
+ "14BC6": "SurgeSparkControl",
+ "0FA02": "PurgeCellCheck",
+ "16EDC": "DiagStatusBits",
+ "19E1A": "FuelSysTooLean1Monitor",
+ "19F60": "FuelSysTooLean2Monitor"
 }

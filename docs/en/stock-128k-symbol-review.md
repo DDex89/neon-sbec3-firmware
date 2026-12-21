@@ -105,5 +105,8 @@ it (neon 3d8d8c2, 66102e9 and the family C commit after them):
   were copied the same way (same addresses, identical readers); the limited 05269854 XDF is unchanged.
   Open: 05269854 names eight tables that 04887050 leaves generic (for example
   SparkLowSpeedCoolantDefault, IdleRateStepPositiveDrive) and reads 04887050 ResetCoolantInit2 as
-  BatteryTempAlternateCurve; carrying these back to A/B is a later step.
+  BatteryTempAlternateCurve; carried back the same day: 04887050/04887051 take the nine 05269854
+  names, 05293013AC/05293014AC take them at their own addresses (same readers), with EgrSpark
+  ($1823) and four routine names (PurgeCellCheck, DiagStatusBits, FuelSysTooLean1/2Monitor).
+  $4054 on A/B is BatteryTempAlternateCurve (was ResetCoolantInit2).
 Every image rebuilds byte for byte. Comments and operand names only.

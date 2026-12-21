@@ -267,9 +267,9 @@
    "category": "Sensors"
   },
   "4054": {
-   "name": "ResetCoolantInit2",
-   "category": "Startup",
-   "desc": "At reset: ResetCoolant2 against coolant temperature; read here with another input than in 05293190AC, so the x unit is not carried",
+   "name": "BatteryTempAlternateCurve",
+   "category": "Sensors",
+   "desc": "CAL-UNITS-15: raw ADC $0316, result used in $0315 battery-temperature path at reset and BatteryTempInputs; seven-point curve identical to reference. Retain raw until separate battery temperature encoding is qualified. (name and text from the 05269854 research; the same code reads it on 04887050)",
    "x": "raw",
    "y": "raw",
    "auto": false
@@ -2205,6 +2205,62 @@
    "x": "tempc",
    "y": "raw",
    "auto": false
+  },
+  "1A88": {
+   "name": "SparkLowSpeedCoolantDefault",
+   "category": "Spark",
+   "x": "tempc",
+   "y": "spark",
+   "desc": "CAL-UNITS-15: SparkSpeedFlags admission at $0602 mask $60; coolant $0333, default/manual branch, signed output returned to CalcSpark. (name and text from the 05269854 research; the same code reads it on 04887050)"
+  },
+  "1A92": {
+   "name": "SparkLowSpeedCoolantDrive",
+   "category": "Spark",
+   "x": "tempc",
+   "y": "spark",
+   "desc": "CAL-UNITS-15: SparkSpeedFlags alternative automatic-in-gear selection via Options0325.5 and DriveFlags.5; signed coolant-based output returned to CalcSpark. (name and text from the 05269854 research; the same code reads it on 04887050)"
+  },
+  "1D64": {
+   "name": "IdleRateStepPositiveDrive",
+   "category": "Idle",
+   "x": "raw",
+   "y": "raw",
+   "desc": "CAL-UNITS-15: source-defined selector on biased $068D (plus $80), Options0325.5 and DriveFlags.5; signed result at $0696. Raw role name, not a calibrated physical unit. (name and text from the 05269854 research; the same code reads it on 04887050)"
+  },
+  "1D70": {
+   "name": "IdleRateStepNegativeDrive",
+   "category": "Idle",
+   "x": "raw",
+   "y": "raw",
+   "desc": "CAL-UNITS-15: biased $068D high-half selection and drive condition; signed result at $0696. (name and text from the 05269854 research; the same code reads it on 04887050)"
+  },
+  "1D7C": {
+   "name": "IdleRateStepPositiveDefault",
+   "category": "Idle",
+   "x": "raw",
+   "y": "raw",
+   "desc": "CAL-UNITS-15: biased $068D low-half default selection; signed result at $0696. (name and text from the 05269854 research; the same code reads it on 04887050)"
+  },
+  "1D88": {
+   "name": "IdleRateStepNegativeDefault",
+   "category": "Idle",
+   "x": "raw",
+   "y": "raw",
+   "desc": "CAL-UNITS-15: biased $068D high-half default selection; signed result at $0696. (name and text from the 05269854 research; the same code reads it on 04887050)"
+  },
+  "3D41": {
+   "name": "FuelSenderVoltageCorrectionFilteredPath",
+   "category": "Sensors",
+   "x": "raw",
+   "y": "raw",
+   "desc": "CAL-UNITS-15: signed flag $20; corrected battery byte $0317 input, signed result adds/subtracts from fuel sender ADC $0328 with saturation 0..255 before $3D59 lookup and $046B publication. (name and text from the 05269854 research; the same code reads it on 04887050)"
+  },
+  "3D4D": {
+   "name": "FuelSenderVoltageCorrectionPrimaryPath",
+   "category": "Sensors",
+   "x": "raw",
+   "y": "raw",
+   "desc": "CAL-UNITS-15: signed flag $20; corrected battery byte $0317 input, signed result adds/subtracts from fuel sender ADC $0328 with saturation 0..255 before $3D65 lookup and $046C publication. (name and text from the 05269854 research; the same code reads it on 04887050)"
   }
  },
  "scalars": {

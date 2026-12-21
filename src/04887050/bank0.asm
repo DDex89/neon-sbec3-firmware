@@ -2951,21 +2951,25 @@ FlexSparkEthanolWeight:
         dc.b    $FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1A88 ($1A88): 2D table, 4 points, signed
+; SparkLowSpeedCoolantDefault ($1A88): 2D table, 4 points, signed
+; CAL-UNITS-15: SparkSpeedFlags admission at $0602 mask $60; coolant $0333, default/manual branch, signed output returned to CalcSpark. (name and text from the 05269854 research; the same code reads it on 04887050)
+; x: tempc, y: spark (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $1C126
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1A88:
+SparkLowSpeedCoolantDefault:
         dc.b    4,$20                                    ; points, flags
         dc.b    110,12, 144,-16, 177,-18, 210,-20        ; x, y
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1A92 ($1A92): 2D table, 4 points, signed
+; SparkLowSpeedCoolantDrive ($1A92): 2D table, 4 points, signed
+; CAL-UNITS-15: SparkSpeedFlags alternative automatic-in-gear selection via Options0325.5 and DriveFlags.5; signed coolant-based output returned to CalcSpark. (name and text from the 05269854 research; the same code reads it on 04887050)
+; x: tempc, y: spark (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $1C130
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1A92:
+SparkLowSpeedCoolantDrive:
         dc.b    4,$20                                    ; points, flags
         dc.b    110,18, 144,-2, 177,-6, 210,-10          ; x, y
 
@@ -3627,44 +3631,52 @@ EventSparkThrottle2:
         dc.b    $75,$00,$AD,$01,$04
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1D64 ($1D64): 2D table, 4 points, signed
+; IdleRateStepPositiveDrive ($1D64): 2D table, 4 points, signed
+; CAL-UNITS-15: source-defined selector on biased $068D (plus $80), Options0325.5 and DriveFlags.5; signed result at $0696. Raw role name, not a calibrated physical unit. (name and text from the 05269854 research; the same code reads it on 04887050)
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: IdleErrorNet
 ; Read at $0A4E4
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1D64:
+IdleRateStepPositiveDrive:
         dc.b    4,$20                                    ; points, flags
         dc.b    104,20, 118,8, 123,4, 126,0              ; x, y
 
         dc.b    $FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1D70 ($1D70): 2D table, 4 points, signed
+; IdleRateStepNegativeDrive ($1D70): 2D table, 4 points, signed
+; CAL-UNITS-15: biased $068D high-half selection and drive condition; signed result at $0696. (name and text from the 05269854 research; the same code reads it on 04887050)
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: IdleErrorNet
 ; Read at $0A4E4
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1D70:
+IdleRateStepNegativeDrive:
         dc.b    4,$20                                    ; points, flags
         dc.b    130,0, 133,-4, 138,-6, 144,-12           ; x, y
 
         dc.b    $FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1D7C ($1D7C): 2D table, 4 points, signed
+; IdleRateStepPositiveDefault ($1D7C): 2D table, 4 points, signed
+; CAL-UNITS-15: biased $068D low-half default selection; signed result at $0696. (name and text from the 05269854 research; the same code reads it on 04887050)
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: IdleErrorNet
 ; Read at $0A4E4
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1D7C:
+IdleRateStepPositiveDefault:
         dc.b    4,$20                                    ; points, flags
         dc.b    104,20, 118,8, 123,4, 126,0              ; x, y
 
         dc.b    $FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1D88 ($1D88): 2D table, 4 points, signed
+; IdleRateStepNegativeDefault ($1D88): 2D table, 4 points, signed
+; CAL-UNITS-15: biased $068D high-half default selection; signed result at $0696. (name and text from the 05269854 research; the same code reads it on 04887050)
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: IdleErrorNet
 ; Read at $0A4E4
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1D88:
+IdleRateStepNegativeDefault:
         dc.b    4,$20                                    ; points, flags
         dc.b    130,0, 133,-4, 138,-6, 144,-12           ; x, y
 
@@ -6191,21 +6203,25 @@ FuelSenderReadTime:
         dc.b    $05,$E6,$6D,$6D,$09,$0C,$7A,$0C,$13,$80,$70,$6D
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_3D41 ($3D41): 2D table, 5 points, signed
+; FuelSenderVoltageCorrectionFilteredPath ($3D41): 2D table, 5 points, signed
+; CAL-UNITS-15: signed flag $20; corrected battery byte $0317 input, signed result adds/subtracts from fuel sender ADC $0328 with saturation 0..255 before $3D59 lookup and $046B publication. (name and text from the 05269854 research; the same code reads it on 04887050)
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: BatteryVolts2
 ; Read at $11040
 ;---------------------------------------------------------------------------------------------------
-Tab2D_3D41:
+FuelSenderVoltageCorrectionFilteredPath:
         dc.b    5,$20                                    ; points, flags
         dc.b    123,7, 154,5, 189,0, 202,0, 227,-5       ; x, y
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_3D4D ($3D4D): 2D table, 5 points, signed
+; FuelSenderVoltageCorrectionPrimaryPath ($3D4D): 2D table, 5 points, signed
+; CAL-UNITS-15: signed flag $20; corrected battery byte $0317 input, signed result adds/subtracts from fuel sender ADC $0328 with saturation 0..255 before $3D65 lookup and $046C publication. (name and text from the 05269854 research; the same code reads it on 04887050)
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: BatteryVolts2
 ; Read at $10FF8
 ;---------------------------------------------------------------------------------------------------
-Tab2D_3D4D:
+FuelSenderVoltageCorrectionPrimaryPath:
         dc.b    5,$20                                    ; points, flags
         dc.b    123,7, 154,5, 189,0, 202,0, 227,-5       ; x, y
 
@@ -6414,13 +6430,13 @@ ThermistorHot:
         dc.b    $DE,$67,$F1,$58,$FF,$47
 
 ;---------------------------------------------------------------------------------------------------
-; ResetCoolantInit2 ($4054): 2D table, 7 points, unsigned
-; At reset: ResetCoolant2 against coolant temperature; read here with another input than in 05293190AC, so the x unit is not carried
+; BatteryTempAlternateCurve ($4054): 2D table, 7 points, unsigned
+; CAL-UNITS-15: raw ADC $0316, result used in $0315 battery-temperature path at reset and BatteryTempInputs; seven-point curve identical to reference. Retain raw until separate battery temperature encoding is qualified. (name and text from the 05269854 research; the same code reads it on 04887050)
 ; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: $0316,Z
 ; Read at $0CEA2, $12024
 ;---------------------------------------------------------------------------------------------------
-ResetCoolantInit2:
+BatteryTempAlternateCurve:
         dc.b    7,$80                                    ; points, flags
         dc.b    23,228, 40,208, 69,188, 112,168, 211,128, 239,108, 251,88 ; x, y
 
@@ -14919,16 +14935,16 @@ L0A4B2:
         LDAA    >IdleErrorNet,Z
         ADDA    #$80
         BMI     L0A4D0
-        LDX     #Tab2D_1D7C
+        LDX     #IdleRateStepPositiveDefault
         BRSET   >Options0325,#$20,L0A4E4                 ; bit 5: manual transmission: the gear state, park/neutral and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, IdleRpmTarget and others); set in 04887051
         BRCLR   >DriveFlags,Z,#$20,L0A4E4                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
-        LDX     #Tab2D_1D64
+        LDX     #IdleRateStepPositiveDrive
         BRA     L0A4E4
 L0A4D0:
-        LDX     #Tab2D_1D88
+        LDX     #IdleRateStepNegativeDefault
         BRSET   >Options0325,#$20,L0A4E4                 ; bit 5: manual transmission: the gear state, park/neutral and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, IdleRpmTarget and others); set in 04887051
         BRCLR   >DriveFlags,Z,#$20,L0A4E4                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
-        LDX     #Tab2D_1D70
+        LDX     #IdleRateStepNegativeDrive
 L0A4E4:
         JSR     Lookup2D
 L0A4E8:
@@ -18638,7 +18654,7 @@ L0CE76:
         BCS     L0CE9E
         TSTA
         BNE     L0CE9E
-        LDX     #ResetCoolantInit2
+        LDX     #BatteryTempAlternateCurve
 L0CE9E:
         LDAA    $0316,Z
         JSR     Lookup2D
