@@ -1626,10 +1626,10 @@ L11110:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_11112 ($11112)
+; FlexSensorCheck ($11112)
 ; Called from: Reset
 ;---------------------------------------------------------------------------------------------------
-Sub_11112:
+FlexSensorCheck:
         BRSET   >Options0324,#$01,L1111E                 ; bit 0: flex fuel on: ethanol content, flex factors and flex spark are used (FuelCorrections, FlexSensorCheck, FlexSparkCalc, O2FlexOffset and others)
         CLRA
         JMP     L111D6
@@ -2641,10 +2641,10 @@ L11BCE:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_11BD4 ($11BD4)
+; CalcVehicleSpeed ($11BD4)
 ; Called from: Reset
 ;---------------------------------------------------------------------------------------------------
-Sub_11BD4:
+CalcVehicleSpeed:
         BRCLR   $0325,Z,#$10,L11C00
         ORP     #$00E0
         LDD     >VehicleSpeedRaw,Z
@@ -2902,7 +2902,7 @@ L11E5C:
         BRCLR   <FlexStartFlags,Z,#$28,L11ECC            ; bit 5: cold flex start mileage passed: cold start handling over (CheckPowerDown, FlexColdStartMiles); bit 3: high ethanol at reset (FlexEthanol at or above FlexColdStartEthanolMin): flex cold start
         BRA     L11ED0
 L11ECC:
-        JSR     Sub_0EEA4
+        JSR     PurgeCellRefCheck
 L11ED0:
         ORP     #$00E0
         BCLR    >TMSK1,Z,#$70                            ; bit 6: OC4I: OC4 interrupt enable; bit 5: OC3I: OC3 interrupt enable; bit 4: OC2I: OC2 interrupt enable
@@ -3120,10 +3120,10 @@ L120D6:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_120DC ($120DC)
+; SriMileageStore ($120DC)
 ; Called from: Reset
 ;---------------------------------------------------------------------------------------------------
-Sub_120DC:
+SriMileageStore:
         BRSET   >EepromFlags,Z,#$80,L1218E               ; bit 7: EEPROM write requested: EepromData to EepromAddr (callers wait while it is set)
         BRCLR   $0325,Z,#$04,L1218E
         BRCLR   >SystemFlags00A,Z,#$08,L120F0            ; bit 3: fuel sender reading taken at shutdown (FuelSenderMonitor); SriMileageStore reads it
@@ -3795,10 +3795,10 @@ L127D2:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_127D4 ($127D4)
+; AcClutchControl ($127D4)
 ; Called from: Reset
 ;---------------------------------------------------------------------------------------------------
-Sub_127D4:
+AcClutchControl:
         BRCLR   >MainLoopPhaseMask,Z,#$01,L128A8         ; bit 0: one pass in 2 (about 24 ms)
         BRCLR   >Options031E,#$02,L127EE                 ; bit 1: A/C detection variant (AcClutchControl, FanRelayControl)
         BRCLR   >SwitchInputs2,Z,#$80,L12846             ; bit 7: A/C request switch (AcClutchControl, EquipmentDetect)
@@ -4764,10 +4764,10 @@ L13302:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_13304 ($13304)
+; KeyOnOutputTimer ($13304)
 ; Called from: Reset
 ;---------------------------------------------------------------------------------------------------
-Sub_13304:
+KeyOnOutputTimer:
         BRCLR   >Options031D,#$0B,L13328                 ; bit 3: hardware variant bit (HardwareCheck, GptRegisterCheck2, SparkEventCalc, FinishFuelPulse, RefPeriodUpdate, IdleTargetControl and others); bit 1: hardware variant bit (HardwareCheck, GptRegisterCheck3, SparkEventCalc, StartInjectorPulse, IdleTargetControl, SpeedCtlControl and others); bit 0: hardware variant bit (HardwareCheck, GptRegisterCheck3, SparkEventCalc, StartInjectorPulse, KnockSample, QspiOutputStatus and others)
         BRSET   >EngineStateFlags,Z,#$80,L13322          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
         LDD     >Count3s,Z
@@ -5414,10 +5414,10 @@ L13A5A:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_13A5C ($13A5C)
+; TccLockupControl ($13A5C)
 ; Called from: Reset
 ;---------------------------------------------------------------------------------------------------
-Sub_13A5C:
+TccLockupControl:
         BRCLR   >Options0321,#$20,L13BA6                 ; bit 5: transmission variant: at reset an automatic gets EquipmentFlags bit 4 instead of bit 5 and transmission type 3 instead of 4; also GearStateUpdate, TccMonitor, SpeedCtlShift, IdleRpmTarget and others
         LDAA    $02A8,Z
         STAA    >Scratch0,Z
@@ -5887,7 +5887,7 @@ L13FE4:
 ; Called from: Reset
 ;---------------------------------------------------------------------------------------------------
 CalcSpark:
-        JSR     Sub_142D6
+        JSR     O2SparkTrimCalc
         BRCLR   >Options0323,#$40,L14010                 ; bit 6: spark/dwell variant (CalcSpark, DwellCalc, Isr_GPT_OC2, CalcEngineRpm, OcOutputsReset, Reset)
         JSR     DwellCalc
         STAA    $67,Z
@@ -5898,7 +5898,7 @@ L14010:
         STAA    >CalcSparkD05,Z
         JSR     SparkBaroCorr
         STAA    >CalcSparkD06,Z
-        JSR     Sub_1499A
+        JSR     EgrSparkCalc
         STAA    >CalcSparkD08,Z
         JSR     CoolantSparkCalc
         STAA    >CalcSparkD07,Z
@@ -6170,10 +6170,10 @@ L142CC:
         dc.b    $1A,$68,$1A,$76,$1A,$84,$1A,$92
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_142D6 ($142D6)
+; O2SparkTrimCalc ($142D6)
 ; Called from: CalcSpark
 ;---------------------------------------------------------------------------------------------------
-Sub_142D6:
+O2SparkTrimCalc:
         BRCLR   >EngineStateFlags,Z,#$80,L14330          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
         BRSET   >ThrottleState,Z,#$80,L14330             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         BRSET   >ThrottleState,Z,#$01,L14330             ; bit 0: idle: closed throttle and vehicle speed below IdleRollSpeed (IdleStateUpdate)
@@ -6797,10 +6797,10 @@ L14998:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_1499A ($1499A)
+; EgrSparkCalc ($1499A)
 ; Called from: CalcSpark
 ;---------------------------------------------------------------------------------------------------
-Sub_1499A:
+EgrSparkCalc:
         LDAA    $028A,Z
         BITA    #$20
         BEQ     L149AA
@@ -7027,10 +7027,10 @@ L14BC0:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_14BC6 ($14BC6)
+; SurgeSparkControl ($14BC6)
 ; Called from: Reset
 ;---------------------------------------------------------------------------------------------------
-Sub_14BC6:
+SurgeSparkControl:
         BRCLR   >Options0323,#$10,L14D00                 ; bit 4: surge spark control variant (SurgeSparkControl, Reset)
         BRSET   >EventSparkFlags,Z,#$08,L14D00           ; bit 3: pairs with bit 7 (EventCorrections, EventSparkControl, SpeedDampControl)
         BRSET   >EventSparkFlags,Z,#$04,L14D00           ; bit 2: pairs with bit 6 (EventCorrections, EventSparkControl, SpeedDampControl)
@@ -14508,10 +14508,10 @@ L19AC8:
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_19AE0 ($19AE0)
+; FuelSysTooRich1Monitor ($19AE0)
 ; Called from: ObdRunMonitors
 ;---------------------------------------------------------------------------------------------------
-Sub_19AE0:
+FuelSysTooRich1Monitor:
         TST     >FuelSys5A5,Z
         BEQ     L19AEE
         DEC     >FuelSys5A5,Z
@@ -14575,7 +14575,7 @@ L19B96:
         BRCLR   $032A,#$20,L19C72
         LDAA    >O2AdaptValue1,Z
         LDAB    >ShortTermTrim1,Z
-        JSR     Sub_1A0A6
+        JSR     FuelSysMonStep
         LDE     $0574,Z
         EMUL
         STE     >Scratch3,Z
@@ -14648,10 +14648,10 @@ L19C72:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_19C74 ($19C74)
+; FuelSysTooRich2Monitor ($19C74)
 ; Called from: ObdRunMonitors
 ;---------------------------------------------------------------------------------------------------
-Sub_19C74:
+FuelSysTooRich2Monitor:
         TST     >O2MemChangeHold2,Z
         BEQ     L19C82
         DEC     >O2MemChangeHold2,Z
@@ -14716,7 +14716,7 @@ L19D30:
         BRSET   $01C6,Z,#$80,L19E18
         LDAA    >O2AdaptValue2,Z
         LDAB    >ShortTermTrim2,Z
-        JSR     Sub_1A0A6
+        JSR     FuelSysMonStep
         LDE     $0574,Z
         EMUL
         STE     >Scratch3,Z
@@ -14839,7 +14839,7 @@ L19EA4:
         BRCLR   $032A,#$02,L19F5E
         LDAB    >ShortTermTrim1,Z
         LDAA    >O2AdaptValue1,Z
-        JSR     Sub_1A0A6
+        JSR     FuelSysMonStep
         STD     $01C7,Z
         LDAA    >PurgeRamp,Z
         LDX     #Tab2D_25DB
@@ -14952,7 +14952,7 @@ L19FEA:
         BRCLR   $032A,#$01,L1A0A4
         LDAB    >ShortTermTrim2,Z
         LDAA    >O2AdaptValue2,Z
-        JSR     Sub_1A0A6
+        JSR     FuelSysMonStep
         STD     $01C9,Z
         LDAA    >PurgeRamp,Z
         LDX     #Tab2D_25DB
@@ -15015,10 +15015,10 @@ L1A0A4:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_1A0A6 ($1A0A6)
-; Called from: Sub_19AE0, Sub_19C74, Sub_19E1A, Sub_19F60
+; FuelSysMonStep ($1A0A6)
+; Called from: FuelSysTooRich1Monitor, FuelSysTooRich2Monitor, Sub_19E1A, Sub_19F60
 ;---------------------------------------------------------------------------------------------------
-Sub_1A0A6:
+FuelSysMonStep:
         PSHM    E
         STAA    >Scratch2,Z
         CLRA
@@ -15989,7 +15989,7 @@ L1AB64:
         BCC     L1AB82
         LDAA    $2485
         LDAB    $2484
-        JSR     Sub_1AD42
+        JSR     O2ActivityCountUp
         LBRA    L1AD40
 L1AB82:
         CLRW    >Scratch6,Z
@@ -16124,7 +16124,7 @@ L1ACD6:
 L1ACFA:
         LDAA    $248D
         LDAB    $248C
-        JSR     Sub_1AD6C
+        JSR     O2ActivityCountDown
         TST     >O2Activity545,Z
         BNE     L1AD40
         BCLR    <MonStatusPurge,Z,#$04                   ; bit 2: purge flow test running: idle, closed loop, fan and A/C hold (PurgeFlowTest)
@@ -16145,10 +16145,10 @@ L1AD40:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_1AD42 ($1AD42)
+; O2ActivityCountUp ($1AD42)
 ; Called from: PurgeFlowTest
 ;---------------------------------------------------------------------------------------------------
-Sub_1AD42:
+O2ActivityCountUp:
         CMPA    $01D1,Z
         BCC     L1AD6A
         BRCLR   >O2Post71E,Z,#$40,L1AD5A
@@ -16165,10 +16165,10 @@ L1AD6A:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_1AD6C ($1AD6C)
+; O2ActivityCountDown ($1AD6C)
 ; Called from: PurgeFlowTest, ChargeLampRequest
 ;---------------------------------------------------------------------------------------------------
-Sub_1AD6C:
+O2ActivityCountDown:
         CMPA    $01D1,Z
         BCC     L1AD84
         CLR     $01D1,Z
@@ -16191,7 +16191,7 @@ ChargeLampRequest:
         BEQ     L1ADA0
         LDAA    $248D
         LDAB    $248C
-        JSR     Sub_1AD6C
+        JSR     O2ActivityCountDown
         BRA     L1ADA4
 L1ADA0:
         BCLR    <MonStatusPurge,Z,#$04                   ; bit 2: purge flow test running: idle, closed loop, fan and A/C hold (PurgeFlowTest)
@@ -19671,10 +19671,10 @@ L1D2B2:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_1D2B4 ($1D2B4)
+; FieldCircuitCheck ($1D2B4)
 ; Called from: Reset
 ;---------------------------------------------------------------------------------------------------
-Sub_1D2B4:
+FieldCircuitCheck:
         LDAA    >ActuatorTest,Z
         CMPA    #$0D
         LBEQ    L1D35A
@@ -20293,7 +20293,7 @@ L1D98E:
 ;---------------------------------------------------------------------------------------------------
 IdleRpmMonitor:
         BRCLR   >Options032D,#$80,L1D9E8                 ; bit 7: idle rpm monitor on (IdleRpmMonitor)
-        JSR     Sub_1DA76
+        JSR     IdleMonitorEnable
         BCC     L1D9E8
         LDE     >EngineRpm,Z
         SUBE    >IdleTarget,Z
@@ -20330,7 +20330,7 @@ L1D9E8:
         CLRW    $018C,Z
 L1D9F0:
         BRCLR   $032E,#$01,L1DA70
-        JSR     Sub_1DA76
+        JSR     IdleMonitorEnable
         BCC     L1DA70
         TST     >DashpotTimer,Z
         BNE     L1DA70
@@ -20372,10 +20372,10 @@ L1DA74:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_1DA76 ($1DA76)
+; IdleMonitorEnable ($1DA76)
 ; Called from: IdleRpmMonitor (2 calls)
 ;---------------------------------------------------------------------------------------------------
-Sub_1DA76:
+IdleMonitorEnable:
         BRCLR   >EngineStateFlags,Z,#$80,L1DB18          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
         BRSET   >FaultSet10,Z,#$04,L1DB18                ; bit 2: P1294
         LDAA    >FaultSet05,Z
@@ -20536,10 +20536,10 @@ L1DC54:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_1DC56 ($1DC56)
+; PnSwitchMonitor ($1DC56)
 ; Called from: Reset
 ;---------------------------------------------------------------------------------------------------
-Sub_1DC56:
+PnSwitchMonitor:
         BRCLR   >Options032D,#$40,L1DCBE                 ; bit 6: park/neutral switch monitor on (PnSwitchMonitor, PnSwitchMonitor2); set in 05293014AC (automatic)
         BRSET   >Options0325,#$20,L1DCCC                 ; bit 5: manual transmission: the gear state, park/neutral and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, IdleRpmTarget and others); set in 05293013AC
         BRSET   >CamCrankFlags,Z,#$08,L1DCCC             ; bit 3: power steering switch fault reported (PspSwitchMonitor)
@@ -20572,10 +20572,10 @@ L1DCCC:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_1DCD2 ($1DCD2)
+; PnSwitchMonitor2 ($1DCD2)
 ; Called from: Reset
 ;---------------------------------------------------------------------------------------------------
-Sub_1DCD2:
+PnSwitchMonitor2:
         BRCLR   >Options032D,#$40,L1DD4E                 ; bit 6: park/neutral switch monitor on (PnSwitchMonitor, PnSwitchMonitor2); set in 05293014AC (automatic)
         BRSET   >Options0325,#$20,L1DD4E                 ; bit 5: manual transmission: the gear state, park/neutral and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, IdleRpmTarget and others); set in 05293013AC
         BRCLR   >EngineStateFlags,Z,#$80,L1DD4E          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
@@ -20615,10 +20615,10 @@ L1DD4E:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_1DD50 ($1DD50)
+; CoolantWarmupMonitor ($1DD50)
 ; Called from: Reset
 ;---------------------------------------------------------------------------------------------------
-Sub_1DD50:
+CoolantWarmupMonitor:
         BRCLR   >Options032D,#$10,L1DDA4                 ; bit 4: closed-loop temperature (coolant warm-up) monitor on (CoolantWarmupMonitor, P0125)
         BRSET   >CamCrankFlags,Z,#$40,L1DDA4             ; bit 6: thermostat warm-up fault reported (ThermostatWarmCheck)
         BRCLR   >EngineStateFlags,Z,#$80,L1DDA8          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
@@ -21538,7 +21538,7 @@ L1E68A:
 
 ;---------------------------------------------------------------------------------------------------
 ; ReportFault ($1E68C)
-; Called from: CheckPowerDown, SpeedCtlCancelMonitor, SpeedCtlSwitchCheck, ProcessCoolantTemp, Sub_11112, AcPressureSensor, SpeedCtlSwitchRead, ThrottleInputs and 39 more routines (64 calls)
+; Called from: CheckPowerDown, SpeedCtlCancelMonitor, SpeedCtlSwitchCheck, ProcessCoolantTemp, FlexSensorCheck, AcPressureSensor, SpeedCtlSwitchRead, ThrottleInputs and 39 more routines (64 calls)
 ;---------------------------------------------------------------------------------------------------
 ReportFault:
         PSHM    D,E,X,K
@@ -23347,7 +23347,7 @@ L1F99A:
 
 ;---------------------------------------------------------------------------------------------------
 ; FuelSysConditions2 ($1F99E)
-; Called from: Sub_19AE0, Sub_19C74, Sub_19E1A, Sub_19F60, MisfireThreshold (9 calls)
+; Called from: FuelSysTooRich1Monitor, FuelSysTooRich2Monitor, Sub_19E1A, Sub_19F60, MisfireThreshold (9 calls)
 ;---------------------------------------------------------------------------------------------------
 FuelSysConditions2:
         PSHM    D,E,Y,K
@@ -23664,10 +23664,10 @@ L1FC52:
         JSR     Sub_19F60
         BRA     L1FC64
 L1FC58:
-        JSR     Sub_19AE0
+        JSR     FuelSysTooRich1Monitor
         BRA     L1FC64
 L1FC5E:
-        JSR     Sub_19C74
+        JSR     FuelSysTooRich2Monitor
         BRA     L1FC64
 L1FC64:
         PULM    K,Y,X,E,D
@@ -23978,7 +23978,7 @@ L1FF4A:
 
 ;---------------------------------------------------------------------------------------------------
 ; FuelSysConditions ($1FF4C)
-; Called from: Sub_19AE0, Sub_19C74, Sub_19E1A, Sub_19F60, MisfireTransient
+; Called from: FuelSysTooRich1Monitor, FuelSysTooRich2Monitor, Sub_19E1A, Sub_19F60, MisfireTransient
 ;---------------------------------------------------------------------------------------------------
 FuelSysConditions:
         PSHM    D,E,Y,K

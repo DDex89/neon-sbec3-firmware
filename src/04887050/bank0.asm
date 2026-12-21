@@ -6588,7 +6588,7 @@ IdleEnrichEthanolScale:
 ; Bit maps for CollectBits: 8 entries of RAM offset, mask and output bit build one status byte (switch inputs for SwitchInputsRead and SwitchBitsCollect, output and fault status bytes for the SCI and bus messages)
 ;---------------------------------------------------------------------------------------------------
 BitCollectMaps:
-; map 0 ($414E): used by SciSendByte
+; map 0 ($414E): used by DiagOptionCode
         dc.b    $03,$04,$40,$80                          ; out bit 7 <- SwitchInputs2 & $40 (power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 7 in family A))
         dc.b    $08,$01,$80,$40                          ; out bit 6 <- $0801,Z & $80 (bit 7)
         dc.b    $03,$03,$01,$20                          ; out bit 5 <- SwitchInputs & $01 (brake switch (BrakeSwitchMonitor, idle, speed damping, purge test))
@@ -6597,7 +6597,7 @@ BitCollectMaps:
         dc.b    $03,$04,$10,$04                          ; out bit 2 <- SwitchInputs2 & $10 (speed control on/off switch (speed control code, lamp state, EquipmentDetect))
         dc.b    $03,$04,$04,$02                          ; out bit 1 <- SwitchInputs2 & $04 (speed control switch (set at reset))
         dc.b    $03,$04,$01,$01                          ; out bit 0 <- SwitchInputs2 & $01 (speed control switch)
-; map 1 ($416E): used by SciSendByte
+; map 1 ($416E): used by DiagOptionCode
         dc.b    $04,$7E,$80,$80                          ; out bit 7 <- ControlFlags943 & $80 (speed control solenoid output: SpeedCtlControl sets it with bit 6, sets it alone, or clears both; actuator test steps toggle it (05293190AC uses this bit for the torque converter lock-up output and bit 6 for speed control))
         dc.b    $04,$7E,$40,$40                          ; out bit 6 <- ControlFlags943 & $40 (output toggled by actuator test steps (ActuatorTestMain, OutputTestOcFire); QSPI driver bit, active low, off when set)
         dc.b    $08,$02,$08,$20                          ; out bit 5 <- IoStatus2 & $08 (bit 3)
@@ -6606,7 +6606,7 @@ BitCollectMaps:
         dc.b    $04,$7E,$08,$04                          ; out bit 2 <- ControlFlags943 & $08 (fuel pump relay off when set, probably (active low like bit 4, set and cleared with it; own actuator test step))
         dc.b    $04,$7F,$04,$02                          ; out bit 1 <- ControlFlags944 & $04 (EGR on when set (EgrEnable): the driver output (QSPI driver bit, active low) is then off, so the EGR solenoid is de-energized and passes vacuum to the EGR valve, probably; cleared with the engine stopped, before EgrOnDelay and on the EGR faults)
         dc.b    $04,$7E,$01,$01                          ; out bit 0 <- ControlFlags943 & $01 (A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it)
-; map 2 ($418E): used by SciSendByte
+; map 2 ($418E): used by DiagOptionCode
         dc.b    $04,$7F,$08,$80                          ; out bit 7 <- ControlFlags944 & $08 (second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted)
         dc.b    $04,$7F,$10,$40                          ; out bit 6 <- ControlFlags944 & $10 (radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test)
         dc.b    $04,$7F,$80,$20                          ; out bit 5 <- ControlFlags944 & $80 (speed control lamp output (QSPI driver bit, active low, lamp on when clear): CruiseLampOutput clears it while IoCtl13 bit 7 is set, SpeedCtlState bit 7 is clear and SpeedCtlSetSpeed is non-zero, and sets it otherwise)
@@ -6615,7 +6615,7 @@ BitCollectMaps:
         dc.b    $04,$7F,$02,$04                          ; out bit 2 <- ControlFlags944 & $02 (QSPI driver output (active low, on when clear) driven by MilRequestControl from Count3s and EngineStateFlags bit 7, probably a timed lamp check; the output is not identified)
         dc.b    $04,$7F,$01,$02                          ; out bit 1 <- ControlFlags944 & $01 (lamp output of MilLampOutput (QSPI driver bit, active low, lamp on when clear), changed together with ControlFlagsC39 bit 3 while Options031D bits 0, 1 or 3 are set (otherwise the state goes on the bus through CcdTxA4); probably the check-engine lamp)
         dc.b    $04,$7E,$02,$01                          ; out bit 0 <- ControlFlags943 & $02 (used by MtvTiming and MtvRateLookup (manifold tuning valve output, probably) and by the actuator test (ActuatorTestMain))
-; map 3 ($41AE): used by SciSendByte
+; map 3 ($41AE): used by DiagOptionCode
         dc.b    $00,$00,$00,$80                          ; unused
         dc.b    $08,$00,$08,$40                          ; out bit 6 <- IoInputs0 & $08 (key off, probably: the monitors skip while it is set and CheckPowerDown starts the power-down path)
         dc.b    $79,$07,$80,$20                          ; out bit 5 <- PORTGP & $80 (GPT port pin 7 level (IC4/OC5))
@@ -20762,7 +20762,7 @@ L0E782:
 
 ;---------------------------------------------------------------------------------------------------
 ; CollectBits ($0E788)
-; Called from: FuelCutControl, SciSendByte, DiagStatusBits, CcdA4StatusBytes, SensorFaultCollect (10 calls)
+; Called from: FuelCutControl, DiagOptionCode, DiagStatusBits, CcdA4StatusBytes, SensorFaultCollect (10 calls)
 ;---------------------------------------------------------------------------------------------------
 CollectBits:
         PSHM    E,Y

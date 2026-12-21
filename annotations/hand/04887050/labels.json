@@ -14,7 +14,7 @@
  "11FDE": "BatteryTempInputs",
  "121B8": "SriMileageStore",
  "1255C": "EquipmentProbe",
- "12F36": "SciPutByte",
+ "12F36": "SciSendByte",
  "136C8": "OutputTestIacToggle",
  "13C88": "DiagStatusBits",
  "154E2": "AcClutchControl",
@@ -61,5 +61,6 @@
  "1D27E": "KnockLearnUpdate",
  "1F63E": "ObdMonitorAllEntry",
  "1DAF8": "SciHandshakeSendKeyByte2",
- "1B8AE": "SensorFaultCollect"
+ "1B8AE": "SensorFaultCollect",
+ "12FA2": "DiagOptionCode"
 }

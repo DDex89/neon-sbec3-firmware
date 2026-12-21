@@ -10524,10 +10524,10 @@ L07574:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_0757A ($0757A)
+; PurgeCellTrimFilter ($0757A)
 ; Called from: Reset
 ;---------------------------------------------------------------------------------------------------
-Sub_0757A:
+PurgeCellTrimFilter:
         LDAA    >O2MemCell,Z
         CMPA    >PurgeCell1
         BNE     L075BC
@@ -10535,24 +10535,24 @@ Sub_0757A:
         LDAB    $248B
         LDAA    >ShortTermTrim1,Z
         SUBA    $01D8,Z
-        BSR     Sub_075BE
+        BSR     SignedScaleStep
         ADDA    $01D8,Z
         STAA    $01D8,Z
         BRCLR   >Options031E,#$40,L075BC                 ; bit 6: upstream O2 sensor 2 fitted, second bank (ClosedLoopManager, FuelSysTooRich2Monitor, FuelSysTooLean2Monitor, PurgeVaporLearn and others)
         LDAB    $248B
         LDAA    >ShortTermTrim2,Z
         SUBA    $01D9,Z
-        BSR     Sub_075BE
+        BSR     SignedScaleStep
         ADDA    $01D9,Z
         STAA    $01D9,Z
 L075BC:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_075BE ($075BE)
-; Called from: Sub_0757A (2 calls)
+; SignedScaleStep ($075BE)
+; Called from: PurgeCellTrimFilter (2 calls)
 ;---------------------------------------------------------------------------------------------------
-Sub_075BE:
+SignedScaleStep:
         BVC     L075C4
         BMI     L075C6
         BRA     L075CC
@@ -18959,7 +18959,7 @@ L0D0CA:
         BCLR    <FlexStartFlags,Z,#$10                   ; bit 4: flex adaptive cell raised (FlexCellCheck); O2CellUpdate reads it
         BRA     L0D0FC
 L0D0F8:
-        JSR     Sub_0EEA4
+        JSR     PurgeCellRefCheck
 L0D0FC:
         BCLR    <FlexStartFlags,Z,#$20                   ; bit 5: cold flex start mileage passed: cold start handling over (CheckPowerDown, FlexColdStartMiles)
         LDAA    #$36
@@ -19056,8 +19056,8 @@ MainLoop:
         JSR     IdleControl
         JSR     FanMain
         JSR     IdleStateUpdate
-        JSR     Sub_127D4
-        JSR     Sub_11BD4
+        JSR     AcClutchControl
+        JSR     CalcVehicleSpeed
         JSR     ChargeLowMonitor
         JSR     CrankFuel
         JSR     AsdRelayControl
@@ -19066,7 +19066,7 @@ MainLoop:
         JSR     MisfireEnableMain
         JSR     ObdMonitorMain
         JSR     CalcLoadValue
-        JSR     Sub_13A5C
+        JSR     TccLockupControl
         JSR     LdpCircuitCheck
         JSR     KnockEnrichment
         JSR     O2NoActivityCold
@@ -19090,16 +19090,16 @@ MainLoop:
         LSRA
         LBCC    L0D378
         JSR     CatMonO2Activity
-        JSR     Sub_120DC
+        JSR     SriMileageStore
         JSR     FaultPendingAge
         JSR     KnockLearnUpdate
         JSR     Sub_16EDC
         LBRA    L0D378
 L0D2C0:
-        JSR     Sub_0ED20
+        JSR     FanOutputControl
         LBRA    L0D378
 L0D2C8:
-        JSR     Sub_1DCD2
+        JSR     PnSwitchMonitor2
         JSR     SensorSupplyCheck
         JSR     FuelSenderMonitor
         JSR     SensorFaultCollect
@@ -19109,7 +19109,7 @@ L0D2E0:
         JSR     SparkOcTimeRamp
         JSR     ChargeHighMonitor
         JSR     MilLampUpdate
-        JSR     Sub_13304
+        JSR     KeyOnOutputTimer
         JSR     VssMonitor
         BRA     L0D378
 L0D2F6:
@@ -19120,18 +19120,18 @@ L0D2F6:
         JSR     PspSwitchMonitor
         BRA     L0D378
 L0D30C:
-        JSR     Sub_1D2B4
+        JSR     FieldCircuitCheck
         JSR     ProcessCoolantTemp
         JSR     AcPressureSensor
         JSR     BatteryTempInputs
-        JSR     Sub_11112
+        JSR     FlexSensorCheck
         JSR     MapSensorMonitor
         JSR     SystemTestCheck
         JSR     MonSteadyRateCalc
         JSR     HotEngineEnrichCalc
         JSR     IdleRpmMonitor
-        JSR     Sub_1DC56
-        JSR     Sub_1DD50
+        JSR     PnSwitchMonitor
+        JSR     CoolantWarmupMonitor
         JSR     FuelSystemStatus
         JSR     CamCrankRelation
         JSR     SparkStartTimer
@@ -19159,7 +19159,7 @@ L0D378:
         JSR     EventSparkControl
 L0D392:
         BRCLR   >Options0323,#$10,L0D39C                 ; bit 4: surge spark control variant (SurgeSparkControl, Reset)
-        JSR     Sub_14BC6
+        JSR     SurgeSparkControl
 L0D39C:
         BRCLR   $031F,#$C0,L0D3B6
         JSR     KnockNoiseCalc
@@ -19203,7 +19203,7 @@ L0D3B6:
         JSR     HighRpmTimerUpdate
         JSR     BrakeSwitchMonitor
         JSR     O2HighVoltMonitor
-        JSR     Sub_0757A
+        JSR     PurgeCellTrimFilter
         JSR     O2DownResponseMonitor
         LDAA    <VssQualifiedEventCounterLow,Z
         TAB
@@ -19686,7 +19686,7 @@ L0D9AA:
         BRA     L0D9CC
 L0D9B6:
         BRCLR   >Options031D,#$18,L0D9C2                 ; bit 4: hardware variant bit (HardwareCheck, GptRegisterCheck2, SparkEventCalc, FinishFuelPulse, RefPeriodUpdate, KnockSample); bit 3: hardware variant bit (HardwareCheck, GptRegisterCheck2, SparkEventCalc, FinishFuelPulse, RefPeriodUpdate, IdleTargetControl and others)
-        JSR     Sub_0DE88
+        JSR     GptRegisterCheck2
         BRA     L0D9CC
 L0D9C2:
         BRCLR   >Options031D,#$87,L0D9CC                 ; bit 7: engine/ignition variant (HardwareCheck, SparkEventCalc, StartInjectorPulse, KnockSample, InjectorFuelAccount); bit 2: hardware variant bit (HardwareCheck, Isr_GPT_IC1, FinishFuelPulse, MisfireSegmentTime, QspiOutputStatus); bit 1: hardware variant bit (HardwareCheck, GptRegisterCheck3, SparkEventCalc, StartInjectorPulse, IdleTargetControl, SpeedCtlControl and others); bit 0: hardware variant bit (HardwareCheck, GptRegisterCheck3, SparkEventCalc, StartInjectorPulse, KnockSample, QspiOutputStatus and others)
@@ -20084,10 +20084,10 @@ L0DE86:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_0DE88 ($0DE88)
+; GptRegisterCheck2 ($0DE88)
 ; Called from: HardwareCheck
 ;---------------------------------------------------------------------------------------------------
-Sub_0DE88:
+GptRegisterCheck2:
         LDD     #$0007
         CPD     >GPTMCR,Z
         BEQ     L0DE9E
@@ -20628,7 +20628,7 @@ L0E60C:
 
 ;---------------------------------------------------------------------------------------------------
 ; PeriodChangeTrack ($0E616)
-; Called from: Isr_GPT_IC1, Isr_GPT_IC3, Isr_GPT_IC4OC5, RefPeriodUpdate, Sub_11BD4, CalcEngineRpm, CamSignalCheck (9 calls)
+; Called from: Isr_GPT_IC1, Isr_GPT_IC3, Isr_GPT_IC4OC5, RefPeriodUpdate, CalcVehicleSpeed, CalcEngineRpm, CamSignalCheck (9 calls)
 ;---------------------------------------------------------------------------------------------------
 PeriodChangeTrack:
         PSHM    X,Y
@@ -20949,7 +20949,7 @@ L0E83A:
 
 ;---------------------------------------------------------------------------------------------------
 ; DelayLoop ($0E85E)
-; Called from: Isr_GPT_IC3, IacStepperDrive, Reset, EepromPowerDownWrite, OutputDriverCheck, Sub_1D2B4 (10 calls)
+; Called from: Isr_GPT_IC3, IacStepperDrive, Reset, EepromPowerDownWrite, OutputDriverCheck, FieldCircuitCheck (10 calls)
 ;---------------------------------------------------------------------------------------------------
 DelayLoop:
         PSHM    D
@@ -21502,10 +21502,10 @@ L0ED14:
         dc.b    $27,$4C
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_0ED20 ($0ED20)
+; FanOutputControl ($0ED20)
 ; Called from: Reset
 ;---------------------------------------------------------------------------------------------------
-Sub_0ED20:
+FanOutputControl:
         BRCLR   >Options0321,#$80,L0EEA2                 ; bit 7: fan output control on (FanOutputControl)
         LDAA    >SystemTestMode,Z
         CMPA    #$03
@@ -21637,10 +21637,10 @@ L0EEA2:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_0EEA4 ($0EEA4)
+; PurgeCellRefCheck ($0EEA4)
 ; Called from: Reset, CalcEngineRpm
 ;---------------------------------------------------------------------------------------------------
-Sub_0EEA4:
+PurgeCellRefCheck:
         LDAA    >FaultSet01,Z
         BITA    #$18
         LBNE    L0EF8A
@@ -21719,7 +21719,7 @@ L0EF6C:
 
 ;---------------------------------------------------------------------------------------------------
 ; PurgeCellRichCheck ($0EF78)
-; Called from: Sub_0EEA4 (6 calls)
+; Called from: PurgeCellRefCheck (6 calls)
 ;---------------------------------------------------------------------------------------------------
 PurgeCellRichCheck:
         SUBA    $00,X

@@ -4032,7 +4032,7 @@ L12C5E:
 
 ;---------------------------------------------------------------------------------------------------
 ; SystemTestStart ($12C72)
-; Called from: SciSendByte
+; Called from: DiagOptionCode
 ;---------------------------------------------------------------------------------------------------
 SystemTestStart:
         LDAA    >CoolantTemp,Z
@@ -4084,7 +4084,7 @@ SystemTestCheck:
 
 ;---------------------------------------------------------------------------------------------------
 ; FieldTestStart ($12CEA)
-; Called from: SciSendByte
+; Called from: DiagOptionCode
 ;---------------------------------------------------------------------------------------------------
 FieldTestStart:
         LDAB    >BatteryVolts2,Z
@@ -4155,14 +4155,14 @@ L12D60:
         TAB
         ADDB    >DiagParam2,Z
         STAB    >DiagParam2,Z
-        LBRA    SciPutByte
+        LBRA    SciSendByte
 L12D8A:
         CLR     >DiagCommand,Z
         LDAA    #$FE
-        JSR     SciPutByte
+        JSR     SciSendByte
         ADDA    >DiagParam2,Z
         ADDA    #$10
-        JMP     SciPutByte
+        JMP     SciSendByte
 L12D9E:
         LDAA    >FaultPending1,Z
         BRCLR   >DiagParam1,Z,#$FF,L12DB0
@@ -4170,7 +4170,7 @@ L12D9E:
         CLR     >DiagCommand,Z
 L12DB0:
         INC     >DiagParam1,Z
-        JMP     SciPutByte
+        JMP     SciSendByte
 L12DB8:
         BSET    >DiagFlags,Z,#$80                        ; bit 7: bus data request answered (BusDataRequest); cleared by the SCI receive code
         CLR     >DiagCommand,Z
@@ -4206,21 +4206,21 @@ L12DD0:
 OutputTest3:
         CLRA
         STAA    >ActuatorTest,Z
-        JMP     SciPutByte
+        JMP     SciSendByte
 L12E14:
         CLRA
         STAA    >DiagCommand,Z
         STAA    >DiagParam1,Z
 L12E1E:
         CMPA    >ActuatorTest,Z
-        LBEQ    SciPutByte
+        LBEQ    SciSendByte
         LDAA    >DiagParam1,Z
         STAA    >ActuatorTest,Z
         LDAB    #$02
         STAB    >Count3s,Z
         LDAB    #$00
         STAB    >MainLoopCounter,Z
-        JMP     SciPutByte
+        JMP     SciSendByte
 L12E3E:
         CLR     >DiagCommand,Z
         LDAB    >DiagParam1,Z
@@ -4259,7 +4259,7 @@ L12E7E:
         CPE     #$FFFF
         BEQ     L12EA0
         LDAA    E,Z
-        JMP     SciPutByte
+        JMP     SciSendByte
 L12EA0:
         RTS
 L12EA2:
@@ -4282,10 +4282,10 @@ L12EC2:
         BPL     L12EC2
         LDAA    >RJURR0_L,Z
         ANDP    #$FF1F
-        BRA     SciPutByte
+        BRA     SciSendByte
 L12ED2:
         LDAA    >VehicleSpeed,Z
-        BRA     SciPutByte
+        BRA     SciSendByte
 L12ED8:
         LDAB    >O2UpBank1Raw,Z
         BRA     L12EEE
@@ -4307,14 +4307,14 @@ L12EEE:
 L12EFE:
         ANDA    #$B1
 L12F00:
-        BRA     SciPutByte
+        BRA     SciSendByte
 L12F02:
         BRA     L12EA0
 L12F04:
         BRA     L12EA0
 L12F06:
         LDAA    >ManifoldVacuum,Z
-        BRA     SciPutByte
+        BRA     SciSendByte
 L12F0C:
         LDAA    >Throttle,Z
         SUBA    <ThrottleClosed,Z
@@ -4328,20 +4328,20 @@ L12F16:
         BCC     L12F28
         LDAA    #$FF
 L12F28:
-        BRA     SciPutByte
+        BRA     SciSendByte
 L12F2A:
         LDAA    >SparkAdvanceD11,Z
-        BRA     SciPutByte
+        BRA     SciSendByte
 L12F30:
         LDAA    >O2DownBank2Raw,Z
-        BRA     SciPutByte
+        BRA     SciSendByte
 
 ;---------------------------------------------------------------------------------------------------
-; SciPutByte ($12F36)
-; Called from: BusDataRequest, SciSendByte, DiagRamSession1, DiagRamSession2, DiagCommandMain, AsdRelayControl (9 calls)
+; SciSendByte ($12F36)
+; Called from: BusDataRequest, DiagOptionCode, DiagRamSession1, DiagRamSession2, DiagCommandMain, AsdRelayControl (9 calls)
 ;---------------------------------------------------------------------------------------------------
-SciPutByte:
-        BRCLR   >SCSR,Z,#$01,SciPutByte                  ; bit 0: TDRE: SCI transmit data register empty
+SciSendByte:
+        BRCLR   >SCSR,Z,#$01,SciSendByte                 ; bit 0: TDRE: SCI transmit data register empty
         STAA    >SCDR_L,Z
         RTS
         dc.b    $3D,$DD,$3D,$DE,$3D,$DF,$3D,$E0,$3D,$E1,$03,$00,$03,$01,$03,$02
@@ -4366,17 +4366,17 @@ L12F6E:
         LDAA    E,X
         BRA     L12F9C
 L12F9A:
-        BSR     SciSendByte
+        BSR     DiagOptionCode
 L12F9C:
-        JMP     SciPutByte
+        JMP     SciSendByte
 L12FA0:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; SciSendByte ($12FA2)
-; Called from: SciPutByte
+; DiagOptionCode ($12FA2)
+; Called from: SciSendByte
 ;---------------------------------------------------------------------------------------------------
-SciSendByte:
+DiagOptionCode:
         BRCLR   $0325,X,#$20,L12FAC
         LDAA    #$02
         BRA     L12FB8
@@ -4392,12 +4392,12 @@ L12FBA:
         CLRA
         LDAB    >RefPeriod,Z
         CMPB    #$30
-        LBLS    SciPutByte
+        LBLS    SciSendByte
         CLR     >DiagCommand,Z
         JSR     ClearFaultHistoryAndCurrentState
         JSR     MonitorFlagsClear
         LDAA    #$E0
-        JMP     SciPutByte
+        JMP     SciSendByte
 L12FD8:
         RTS
 L12FDA:
@@ -4417,21 +4417,21 @@ L12FDA:
 L13002:
         LDX     #BitCollectMaps
         JSR     CollectBits
-        JMP     SciPutByte
+        JMP     SciSendByte
 L1300E:
         LDX     #$416E
         JSR     CollectBits
         EORA    #$20
-        JMP     SciPutByte
+        JMP     SciSendByte
 L1301C:
         LDX     #$418E
         JSR     CollectBits
         EORA    #$10
-        JMP     SciPutByte
+        JMP     SciSendByte
 L1302A:
         LDX     #$41AE
         JSR     CollectBits
-        JMP     SciPutByte
+        JMP     SciSendByte
 L13036:
         BSET    >DiagFlags,Z,#$40                        ; bit 6: SCI security exchange passed (SciSecurityReceive, code $1B)
         CLR     >DiagCommand,Z
@@ -4454,7 +4454,7 @@ DiagWriteRamByte:
         CLRA
 L1306A:
         CLR     >DiagCommand,Z
-        JMP     SciPutByte
+        JMP     SciSendByte
 L13072:
         LDX     #$8700
         CLR     >DiagCommand,Z
@@ -4463,7 +4463,7 @@ L13072:
         ABX
         STAA    $00,X
         LDAA    #$E5
-        JMP     SciPutByte
+        JMP     SciSendByte
 DiagRunRamCode:
         TZX
         LDX     #$8700
@@ -4499,7 +4499,7 @@ L130BA:
 L130DA:
         COM     >DiagParam1,Z
         LDAA    #$E4
-        JMP     SciPutByte
+        JMP     SciSendByte
 L130E4:
         CLRA
         BRA     L130EE
@@ -4510,7 +4510,7 @@ L130EC:
         LDAA    #$02
 L130EE:
         CLR     >DiagCommand,Z
-        JMP     SciPutByte
+        JMP     SciSendByte
 L130F6:
         LDAA    >DiagParam1,Z
         BNE     L13102
@@ -4527,7 +4527,7 @@ L1311A:
         STAA    >DiagParam2,Z
         LDAA    #$01
         BSET    >SparkFaultFlags,Z,#$20                  ; bit 5: idle spark hold: cleared when the throttle closes, on a gear change or by a diagnostic command; read by the spark and idle code
-        JMP     SciPutByte
+        JMP     SciSendByte
 L1312A:
         CLRA
         BRA     L13134
@@ -4538,7 +4538,7 @@ L13132:
         LDAA    #$03
 L13134:
         CLR     >DiagCommand,Z
-        JMP     SciPutByte
+        JMP     SciSendByte
 L1313C:
         BRSET   >ThrottleState,Z,#$80,L1314E             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         BRSET   >Options0325,#$20,L13152                 ; bit 5: manual transmission: the gear state, park/neutral and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, IdleRpmTarget and others); set in 04887051
@@ -4566,10 +4566,10 @@ L1315C:
         LDE     $0000,X
         LDD     E,Z
         STAB    >DiagParam3,Z
-        JMP     SciPutByte
+        JMP     SciSendByte
 L1318E:
         LDAA    >DiagParam3,Z
-        JSR     SciPutByte
+        JSR     SciSendByte
 L13196:
         CLR     >DiagCommand,Z
         RTS
@@ -4605,13 +4605,13 @@ L131D0:
         CMPB    #$30
         BHI     L131E2
         CLRA
-        JMP     SciPutByte
+        JMP     SciSendByte
 L131E2:
         LDAB    >DiagParam1,Z
         BNE     L131EE
 L131E8:
         LDAA    #$01
-        JMP     SciPutByte
+        JMP     SciSendByte
 L131EE:
         ASLB
         ASLB
@@ -4653,7 +4653,7 @@ L1324C:
         STAA    <ThrottleClosed,Z
 L13252:
         LDAA    #$F0
-        JMP     SciPutByte
+        JMP     SciSendByte
 L13258:
         LDE     #$000C
         LDAB    #$00
@@ -4686,7 +4686,7 @@ L13290:
         BRA     L1329A
         dc.b    $27,$F7
 L1329A:
-        BRSET   >EepromFlags,Z,#$80,SciPutByte           ; bit 7: EEPROM write requested: EepromData to EepromAddr (callers wait while it is set)
+        BRSET   >EepromFlags,Z,#$80,SciSendByte          ; bit 7: EEPROM write requested: EepromData to EepromAddr (callers wait while it is set)
         BSET    >EepromFlags,Z,#$80                      ; bit 7: EEPROM write requested: EepromData to EepromAddr (callers wait while it is set)
         STE     >EepromAddr,Z
         STAB    >EepromData,Z
@@ -4804,10 +4804,10 @@ L133CA:
         BEQ     L133D6
         BCLR    $0270,Z,#$20
 L133D6:
-        JMP     SciPutByte
+        JMP     SciSendByte
 L133DA:
         LDAA    #$FF
-        JMP     SciPutByte
+        JMP     SciSendByte
 L133E0:
         CLR     >DiagCommand,Z
         LDAB    >DiagParam3,Z
@@ -4821,13 +4821,13 @@ L133F0:
         XGAB
         XGDX
         LDAA    $00,X
-        JMP     SciPutByte
+        JMP     SciSendByte
 L13400:
         RTS
 L13402:
         CLRA
         STAA    >DiagCommand,Z
-        BRSET   >EepromFlags,Z,#$80,SciPutByte           ; bit 7: EEPROM write requested: EepromData to EepromAddr (callers wait while it is set)
+        BRSET   >EepromFlags,Z,#$80,SciSendByte          ; bit 7: EEPROM write requested: EepromData to EepromAddr (callers wait while it is set)
         BSET    >EepromFlags,Z,#$80                      ; bit 7: EEPROM write requested: EepromData to EepromAddr (callers wait while it is set)
         LDAA    >DiagParam3,Z
         LDAB    >DiagParam2,Z
@@ -4842,10 +4842,10 @@ L13402:
         LDAA    >DiagParam1,Z
         STAA    >EepromData,Z
         LDAA    #$E2
-        JMP     SciPutByte
+        JMP     SciSendByte
 L1343C:
         BCLR    >EepromFlags,Z,#$80                      ; bit 7: EEPROM write requested: EepromData to EepromAddr (callers wait while it is set)
-        JMP     SciPutByte
+        JMP     SciSendByte
 L13444:
         BRSET   >EepromFlags,Z,#$80,L1346A               ; bit 7: EEPROM write requested: EepromData to EepromAddr (callers wait while it is set)
         CLR     >DiagCommand,Z
@@ -4856,7 +4856,7 @@ L13444:
         ORP     #$00E0
         JSR     EepromReadByte
         ANDP    #$FF1F
-        LBCC    SciPutByte
+        LBCC    SciSendByte
 L1346A:
         RTS
 L1346C:
@@ -4873,7 +4873,7 @@ L1346C:
         LDAA    #$E5
 L1348C:
         CLR     >DiagCommand,Z
-        JMP     SciPutByte
+        JMP     SciSendByte
 
 ;---------------------------------------------------------------------------------------------------
 ; ActuatorTestMain ($13494)
@@ -5422,21 +5422,21 @@ L1398C:
         BEQ     L1399E
         BCLR    >DiagRamFlags,Z,#$08                     ; bit 3: reply byte 1 pending (DiagRamSession1)
         LDAA    >DiagRam9B9,Z
-        JSR     SciPutByte
+        JSR     SciSendByte
         BRA     L139C0
 L1399E:
         BITB    #$04
         BEQ     L139B0
         BCLR    >DiagRamFlags,Z,#$04                     ; bit 2: reply byte 2 pending (DiagRamSession1)
         LDAA    >DiagRam9BA,Z
-        JSR     SciPutByte
+        JSR     SciSendByte
         BRA     L139C0
 L139B0:
         BCLR    >DiagRamFlags,Z,#$02                     ; bit 1: reply word pending (DiagRamSession1)
         LDD     >DiagRam9B9,Z
         ABA
         ADDA    #$2B
-        JSR     SciPutByte
+        JSR     SciSendByte
 L139C0:
         RTS
 
@@ -5496,7 +5496,7 @@ L13A36:
         LDAA    #$01
 L13A3E:
         CLR     >DiagCommand,Z
-        JSR     SciPutByte
+        JSR     SciSendByte
 L13A46:
         RTS
         dc.b    $13,$00,$00,$00,$00,$00,$00,$00,$00,$00,$FF,$FF,$00,$03,$FF,$F8
@@ -5508,7 +5508,7 @@ L13A46:
 
 ;---------------------------------------------------------------------------------------------------
 ; DiagRamAddrAllowed ($13AA8)
-; Called from: SciSendByte
+; Called from: DiagOptionCode
 ;---------------------------------------------------------------------------------------------------
 DiagRamAddrAllowed:
         PSHM    D,E,X,Y,K
@@ -5633,13 +5633,13 @@ L13C52:
         BEQ     L13C66
         LDAB    $00,Y
         STAB    >DiagParam2,Z
-        JMP     SciPutByte
+        JMP     SciSendByte
 L13C66:
         STAA    >DiagParam2,Z
-        JMP     SciPutByte
+        JMP     SciSendByte
 L13C6E:
         LDAA    >DiagParam2,Z
-        JSR     SciPutByte
+        JSR     SciSendByte
 L13C76:
         CLR     >DiagCommand,Z
         CLR     >DiagParam1,Z
@@ -5907,7 +5907,7 @@ L13F44:
 
 ;---------------------------------------------------------------------------------------------------
 ; EepromReadByte ($13F4C)
-; Called from: Reset, BatteryTempInputs, SciSendByte, EepromPowerDownWrite, EepromReadInit (7 calls)
+; Called from: Reset, BatteryTempInputs, DiagOptionCode, EepromPowerDownWrite, EepromReadInit (7 calls)
 ;---------------------------------------------------------------------------------------------------
 EepromReadByte:
         CLR     >EepromFlags,Z
@@ -7738,7 +7738,7 @@ L152C0:
         STAA    >DiagParam1,Z
 L152D8:
         LDAA    #$E1
-        JSR     SciPutByte
+        JSR     SciSendByte
         BRA     L15338
 L152E0:
         CLRA
@@ -7746,7 +7746,7 @@ L152E2:
         BCLR    >OutputTestFlags,Z,#$04                  ; bit 2: key-on output check phase (MonTaskB, AsdRelayControl); OutputTestDispatch reads it
         CLR     >DiagCommand,Z
         CLR     >ActuatorTest,Z
-        JSR     SciPutByte
+        JSR     SciSendByte
 L152F2:
         LDE     >AsdOffTimeWarm
         LDAA    >CoolantTemp,Z
@@ -17206,7 +17206,7 @@ L1BB32:
 
 ;---------------------------------------------------------------------------------------------------
 ; ClearFaultHistoryAndCurrentState ($1BB34)
-; Called from: SciSendByte, MilLampUpdate, ObdRequest, MisfireFaultRecord (5 calls)
+; Called from: DiagOptionCode, MilLampUpdate, ObdRequest, MisfireFaultRecord (5 calls)
 ;---------------------------------------------------------------------------------------------------
 ClearFaultHistoryAndCurrentState:
         PSHM    X,K
@@ -22667,7 +22667,7 @@ L1FBAE:
 
 ;---------------------------------------------------------------------------------------------------
 ; MonitorFlagsClear ($1FBE6)
-; Called from: Reset, SciSendByte, ObdRequest (4 calls)
+; Called from: Reset, DiagOptionCode, ObdRequest (4 calls)
 ;---------------------------------------------------------------------------------------------------
 MonitorFlagsClear:
         CLR     <FreezeFrameCount,Z
