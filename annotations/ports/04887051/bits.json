@@ -43,7 +43,7 @@
   "3": "fuel pump relay off when set, probably (active low like bit 4, set and cleared with it; own actuator test step)",
   "2": "output toggled by EgrOutputTest, not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set",
   "0": "A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it",
-  "5": "set and tested by TccLockupControl (selects the second set of lock-up tables when set), also set and cleared by FanOutputControl; meaning open (05293190AC has the torque converter lock-up output in bit 7)",
+  "5": "torque converter lock-up state, as bit 7 in 05293190AC: TccLockupControl sets and tests it and reads the apply tables (TccApplyThrottleMax/Min) while set, the hold tables while clear; FanOutputControl also sets and clears it",
   "1": "used by MtvTiming and MtvRateLookup (manifold tuning valve output, probably) and by the actuator test (ActuatorTestMain)"
  },
  "ControlFlags944": {

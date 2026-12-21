@@ -241,7 +241,7 @@
  },
  "ControlFlags943": {
   "7": "speed control solenoid output: SpeedCtlControl sets it with bit 6, sets it alone, or clears both; actuator test steps toggle it (05293190AC uses this bit for the torque converter lock-up output and bit 6 for speed control)",
-  "5": "set and tested by TccLockupControl (selects the second set of lock-up tables when set), also set and cleared by FanOutputControl; meaning open (05293190AC has the torque converter lock-up output in bit 7)",
+  "5": "torque converter lock-up state, as bit 7 in 05293190AC: TccLockupControl sets and tests it and reads the apply tables (TccApplyThrottleMax/Min) while set, the hold tables while clear; FanOutputControl also sets and clears it",
   "1": "used by MtvTiming and MtvRateLookup (manifold tuning valve output, probably) and by the actuator test (ActuatorTestMain)"
  },
  "SensorFaultFlags": {

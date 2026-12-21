@@ -1985,11 +1985,13 @@ TipInFuelDecay:
         dc.b    $0A                                      ; Tip-in fuel: decrease of the timer TipInTimer
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_116F ($116F): 2D table, 4 points, unsigned
+; ResetCoolantFuelInit ($116F): 2D table, 4 points, unsigned
+; At reset: ResetCoolantFuel (cranking fuel set-up) against coolant (same role as 05293190AC $1500, same code around the read)
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $0727A
 ;---------------------------------------------------------------------------------------------------
-Tab2D_116F:
+ResetCoolantFuelInit:
         dc.b    4,$80                                    ; points, flags
         dc.b    110,48, 146,42, 177,26, 205,1            ; x, y
 
@@ -2116,11 +2118,13 @@ TpsFilterFallCoolant:
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_122F ($122F): 2D table, 1 points, unsigned
+; ResetCoolantInit2 ($122F): 2D table, 1 points, unsigned
+; At reset: ResetCoolant2 against coolant temperature (same role as 05293190AC $15C0; result into ResetCoolant2 $000D, same code around the read)
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $072D4
 ;---------------------------------------------------------------------------------------------------
-Tab2D_122F:
+ResetCoolantInit2:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,13                                   ; x, y
 
@@ -2752,32 +2756,38 @@ PurgeCommandVacuum:
         dc.b    $FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1672 ($1672): 2D table, 8 points, unsigned
+; PurgeDutyClosed ($1672): 2D table, 8 points, unsigned
+; As PurgeDutyPart with the throttle closed when PurgeDutyAlt is not selected; same role as 05293190AC $1A7D
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: Scratch0; #$FF
 ; Read at $0D932
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1672:
+PurgeDutyClosed:
         dc.b    8,$80                                    ; points, flags
         dc.b    0,0, 2,7, 24,12, 30,16, 37,17, 42,18, 77,19, 144,100 ; x, y
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1684 ($1684): 2D table, 8 points, unsigned
+; PurgeDutyPart ($1684): 2D table, 8 points, unsigned
+; Purge solenoid duty (PurgeDuty) against the purge command while the throttle is open (ThrottleState bit 7 set; PurgeRampControl); same role as 05293190AC $1A8F
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: Scratch0; #$FF
 ; Read at $0D932
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1684:
+PurgeDutyPart:
         dc.b    8,$80                                    ; points, flags
         dc.b    0,0, 2,8, 16,15, 63,40, 77,50, 91,60, 121,80, 162,100 ; x, y
 
         dc.b    $FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_169A ($169A): 2D table, 8 points, unsigned
+; PurgeDutyAlt ($169A): 2D table, 8 points, unsigned
+; As PurgeDutyClosed, selected with the throttle closed by Options032A bit 2 (bit 3 while ThrottleState bit 0, idle, is set); same role as 05293190AC $1AA5
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: ?; #$FF; Scratch0
 ; Read at $0D932
 ;---------------------------------------------------------------------------------------------------
-Tab2D_169A:
+PurgeDutyAlt:
         dc.b    8,$80                                    ; points, flags
         dc.b    0,0, 2,7, 24,12, 30,16, 37,17, 42,18, 48,19, 255,100 ; x, y
 
@@ -4259,11 +4269,13 @@ IacGearRpmEnd:
         dc.b    $19,$00                                  ; Gear-change IAC ends above this segment rpm
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_2120 ($2120): 2D table, 2 points, unsigned
+; IdleTargetRunTimeAdder ($2120): 2D table, 2 points, unsigned
+; Idle target rpm addition against RunTime (IdleRpmTarget); no counterpart table in 05293190AC
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: RunTime
 ; Read at $06646
 ;---------------------------------------------------------------------------------------------------
-Tab2D_2120:
+IdleTargetRunTimeAdder:
         dc.b    2,$80                                    ; points, flags
         dc.b    9,13, 19,0                               ; x, y
 
@@ -5446,11 +5458,13 @@ SpeedCtlApplyPulseMin:
         dc.b    $78,$FF,$80,$80,$88,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_25F9 ($25F9): 2D table, 1 points, unsigned
+; SpeedCtlSpeedMin2 ($25F9): 2D table, 1 points, unsigned
+; Throttle limit against vehicle speed while BusFlags9CE bits 4-2 are set (SpeedCtlControl); 05293190AC reads SpeedCtlSpeedMin at this check
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: VehicleSpeed
 ; Read at $12C04
 ;---------------------------------------------------------------------------------------------------
-Tab2D_25F9:
+SpeedCtlSpeedMin2:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,0                                    ; x, y
 
@@ -5679,22 +5693,26 @@ MisfireEnableCoolant:
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_26C7 ($26C7): 2D table, 2 points, unsigned
+; MisfireEnableTime ($26C7): 2D table, 2 points, unsigned
+; Misfire monitor enable weight term against time since start (same role as 05293190AC $2CE5, same code around the read)
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: Count3s
 ; Read at $19550
 ;---------------------------------------------------------------------------------------------------
-Tab2D_26C7:
+MisfireEnableTime:
         dc.b    2,$80                                    ; points, flags
         dc.b    8,2, 16,0                                ; x, y
 
         dc.b    $FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_26D1 ($26D1): 2D table, 6 points, unsigned
+; MisfireEnableRpm ($26D1): 2D table, 6 points, unsigned
+; Misfire monitor enable weight term against engine rpm (same role as 05293190AC $2CEF, same code around the read)
+; x: rpm32, y: raw (units: docs/en/calibration.md)
 ; Inputs: EngineRpm
 ; Read at $1955C
 ;---------------------------------------------------------------------------------------------------
-Tab2D_26D1:
+MisfireEnableRpm:
         dc.b    6,$80                                    ; points, flags
         dc.b    19,59, 31,59, 47,59, 63,56, 94,58, 125,56 ; x, y
 
@@ -6176,11 +6194,13 @@ FuelSysCellMin:
         dc.b    $9A                                      ; Fuel system monitor: learned purge cells (PurgeCellTrim1/PurgeCellTrim2) at or below this (signed) value count as saturated
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_2B14 ($2B14): 2D table, 1 points, unsigned
+; FuelSysLimitPurge ($2B14): 2D table, 1 points, unsigned
+; Fuel system lean limit against PurgeRamp (FuelSysTooLean1Check, FuelSysTooLean2Check); 05293190AC uses FuelSysLimitScale2 with FuelSysLimit2 here
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: PurgeRamp
 ; Read at $187C6, $18958
 ;---------------------------------------------------------------------------------------------------
-Tab2D_2B14:
+FuelSysLimitPurge:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,175                                  ; x, y
 
@@ -10492,7 +10512,7 @@ L06638:
         JSR     Lookup2D
         STAA    <ScratchE,Z
         LDAA    >RunTime,Z
-        LDX     #Tab2D_2120
+        LDX     #IdleTargetRunTimeAdder
         JSR     Lookup2D
         ADDA    <ScratchE,Z
         BCC     L06650
@@ -11593,7 +11613,7 @@ L07264:
         BCS     L07274
         BSET    <EngineStateFlags,Z,#$10                 ; bit 4: start fuel prime done, or hot restart (coolant at reset at or above HotRestartCoolantMin); read by CrankFuel
 L07274:
-        LDX     #Tab2D_116F
+        LDX     #ResetCoolantFuelInit
         LDAA    <CoolantTemp,Z
         JSR     Lookup2D
         STAA    >ResetCoolantFuel,Z
@@ -11619,9 +11639,9 @@ L07274:
         STAA    $06E0,Z
         STAA    <StartCoolantTemp2,Z
         STAA    <StartCoolantTemp,Z
-        LDX     #Tab2D_122F
+        LDX     #ResetCoolantInit2
         JSR     Lookup2D
-        STAA    $0D,Z
+        STAA    <ResetCoolant2,Z
         LDX     #$1388
 L072DE:
         BRSET   >IoInputs0,Z,#$04,L072EA                 ; bit 2: ASD relay output present, probably (AsdRelayCheck, the reference-event code)
@@ -21907,7 +21927,7 @@ L0D8F8:
         STAA    <Scratch0,Z
         BRCLR   <ThrottleState,Z,#$80,L0D90C             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         BSET    >SciLogFlags,Z,#$40                      ; bit 6: alternative purge duty table in use (PurgeDutySelect)
-        LDX     #Tab2D_1684
+        LDX     #PurgeDutyPart
         BRA     L0D932
 L0D90C:
         BRSET   >ThrottleState,Z,#$01,L0D91A             ; bit 0: idle: closed throttle and vehicle speed below IdleRollSpeed (IdleStateUpdate)
@@ -21916,11 +21936,11 @@ L0D90C:
 L0D91A:
         BRCLR   >Options0330,#$08,L0D92A                 ; bit 3: alternative purge duty table off closed throttle (PurgeRampControl)
 L0D920:
-        LDX     #Tab2D_169A
+        LDX     #PurgeDutyAlt
         BSET    >SciLogFlags,Z,#$40                      ; bit 6: alternative purge duty table in use (PurgeDutySelect)
         BRA     L0D932
 L0D92A:
-        LDX     #Tab2D_1672
+        LDX     #PurgeDutyClosed
         BCLR    >SciLogFlags,Z,#$40                      ; bit 6: alternative purge duty table in use (PurgeDutySelect)
 L0D932:
         JSR     Lookup2D

@@ -8,6 +8,7 @@
  "0009": "ResetCountsHltPow",
  "000A": "StartCoolantTemp",
  "000C": "CoolantTemp",
+ "000D": "ResetCoolant2",
  "000E": "CoolantRaw",
  "000F": "StartCoolantTemp2",
  "0010": "Count3s",

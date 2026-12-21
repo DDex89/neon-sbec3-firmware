@@ -142,4 +142,15 @@ it (neon 3d8d8c2, 66102e9 and the family C commit after them):
   reference descriptions had the bit 0 condition inverted and are corrected. A/B $4064 is
   ChargeVoltsBattTemp (charging voltage target against battery temperature, held at $D8 or above;
   was ResetCoolantInit).
+- Structurally different routines (2026-12-21): tables still generic in routines whose table reads
+  differ from the reference were named by their role in the code. A/B (and 05269854):
+  FlexEthanolCurve, FuelSenderCurve/FuelSenderCurve2, MisfireDevCurve, MisfireEnableTime/Rpm,
+  SpeedCtlSpeedMin, TccHold/ApplyThrottleMax/Min (the apply set is selected by ControlFlags943 bit 5,
+  the lock-up bit that the reference keeps in bit 7), and two tables with no reference counterpart:
+  IdleTargetRunTimeAdder and IacDriveBaroFactor. Family C: IdleTargetRunTimeAdder,
+  MisfireEnableTime/Rpm, SpeedCtlSpeedMin2, ResetCoolantFuelInit, ResetCoolantInit2 (RAM $000D
+  ResetCoolant2) and FuelSysLimitPurge. Purge duty: the reference had PurgeDutyPart and
+  PurgeDutyClosed swapped (PurgeDutySelect reads the "closed" table while ThrottleState bit 7,
+  throttle open, is set); swapped back on the reference and named on A/B/C/05269854 the same way.
+  Left generic: O2SparkTrimCalc reads a raw address ($C16C on A) that is not a lookup table.
 Every image rebuilds byte for byte. Comments and operand names only.

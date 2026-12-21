@@ -2310,6 +2310,118 @@
    "x": "rpm32",
    "y": "raw",
    "desc": "Deceleration fuel cut-off: decel timer value (DecelTimer) needed against rpm (same role as 05293190AC $195C in FuelCutControl)"
+  },
+  "407C": {
+   "name": "FlexEthanolCurve",
+   "category": "Fuel",
+   "x": "raw",
+   "y": "raw",
+   "desc": "Flex-fuel: learned ratio to ethanol content (0-170) (same role as 05293190AC $70A1, same code around the read)"
+  },
+  "3D90": {
+   "name": "FuelSenderCurve",
+   "category": "Sensors",
+   "x": "raw",
+   "y": "raw",
+   "desc": "Corrected analog input FuelSenderRaw to FuelSenderScaled (filtered into FuelSenderFiltered) (same role as 05293190AC $32D5, same code around the read)"
+  },
+  "3D84": {
+   "name": "FuelSenderCurve2",
+   "category": "Sensors",
+   "x": "raw",
+   "y": "raw",
+   "desc": "Corrected analog input FuelSenderRaw to FuelLevelScaled (read by the flex-fuel learning) (same role as 05293190AC $32C9, same code around the read)"
+  },
+  "1E1B": {
+   "name": "IdleTargetRunTimeAdder",
+   "category": "Idle",
+   "x": "raw",
+   "y": "raw",
+   "desc": "Idle target rpm addition against Count3s (time since start) while EngineStateFlags bit 7 is set (IdleRpmTarget); no counterpart table in 05293190AC"
+  },
+  "222D": {
+   "name": "IacDriveBaroFactor",
+   "category": "Idle",
+   "x": "kpa",
+   "y": "raw",
+   "desc": "Factor against Baro on the IAC step term Scratch4 in drive while IdleFlags bit 6 is set (IdleTargetControl); 05293190AC uses IacKickBaroFactor for both kick terms"
+  },
+  "267B": {
+   "name": "MisfireDevCurve",
+   "category": "Diagnostics",
+   "x": "raw",
+   "y": "raw",
+   "desc": "Misfire monitor: curve on the segment-time deviation Temp4F6 (calibration bit $2CC1.3) (same role as 05293190AC $2FA9, same code around the read)"
+  },
+  "26BE": {
+   "name": "MisfireEnableTime",
+   "category": "Diagnostics",
+   "x": "raw",
+   "y": "raw",
+   "desc": "Misfire monitor enable weight term against time since start (same role as 05293190AC $2CE5, same code around the read)"
+  },
+  "269D": {
+   "name": "MisfireEnableRpm",
+   "category": "Diagnostics",
+   "x": "rpm32",
+   "y": "raw",
+   "desc": "Misfire monitor enable weight term against engine rpm (same role as 05293190AC $2CEF, same code around the read)"
+  },
+  "22DD": {
+   "name": "SpeedCtlSpeedMin",
+   "category": "Speed control",
+   "x": "raw",
+   "y": "raw",
+   "desc": "Limit against vehicle speed compared with the servo term Scratch1 (same role as 05293190AC $2C12, same code around the read)"
+  },
+  "0387": {
+   "name": "TccHoldThrottleMax",
+   "category": "Transmission",
+   "x": "raw",
+   "y": "raw",
+   "desc": "Torque converter lock-up (TccLockupControl), lock-up applied: throttle at or above this value against vehicle speed releases it (here the second table set is selected by ControlFlags943 bit 5 (05293190AC: bit 7); same role as 05293190AC $04F7)"
+  },
+  "0393": {
+   "name": "TccHoldThrottleMin",
+   "category": "Transmission",
+   "x": "raw",
+   "y": "raw",
+   "desc": "As TccHoldThrottleMax: throttle below this value releases it too (here the second table set is selected by ControlFlags943 bit 5 (05293190AC: bit 7); same role as 05293190AC $0503)"
+  },
+  "039F": {
+   "name": "TccApplyThrottleMax",
+   "category": "Transmission",
+   "x": "raw",
+   "y": "raw",
+   "desc": "Lock-up released: throttle at or above this value against vehicle speed keeps it released (here the second table set is selected by ControlFlags943 bit 5 (05293190AC: bit 7); same role as 05293190AC $050F)"
+  },
+  "03AB": {
+   "name": "TccApplyThrottleMin",
+   "category": "Transmission",
+   "x": "raw",
+   "y": "raw",
+   "desc": "Lock-up released: throttle below this value keeps it released; between this and TccApplyThrottleMax the lock-up is applied after the delay TccApplyDelay or TccApplyDelayLow (TccApplyTimer) (here the second table set is selected by ControlFlags943 bit 5 (05293190AC: bit 7); same role as 05293190AC $051B)"
+  },
+  "1367": {
+   "name": "PurgeDutyPart",
+   "category": "EVAP purge",
+   "x": "raw",
+   "y": "raw",
+   "desc": "Purge solenoid duty (PurgeDuty) against the purge command while the throttle is open (ThrottleState bit 7 set; PurgeRampControl); same role as 05293190AC $1A8F"
+  },
+  "1355": {
+   "name": "PurgeDutyClosed",
+   "category": "EVAP purge",
+   "x": "raw",
+   "y": "raw",
+   "desc": "As PurgeDutyPart with the throttle closed when PurgeDutyAlt is not selected; same role as 05293190AC $1A7D"
+  },
+  "137D": {
+   "name": "PurgeDutyAlt",
+   "category": "EVAP purge",
+   "x": "raw",
+   "y": "raw",
+   "desc": "As PurgeDutyClosed, selected with the throttle closed by Options0325 bit 2 (bit 3 while ThrottleState bit 0, idle, is set); same role as 05293190AC $1AA5"
   }
  },
  "scalars": {

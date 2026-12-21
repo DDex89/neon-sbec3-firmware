@@ -839,7 +839,7 @@ L10896:
         BRA     L108FE
 L108B8:
         STD     >Scratch0,Z
-        LDX     #Tab2D_22B6
+        LDX     #SpeedCtlSpeedMin
         LDAA    >VehicleSpeed,Z
         JSR     Lookup2D
         LDAA    >Scratch0,Z
@@ -1422,7 +1422,7 @@ L1100C:
         BCC     L11014
         LDAA    #$FF
 L11014:
-        LDX     #Tab2D_3D65
+        LDX     #FuelSenderCurve
         JSR     Lookup2D
         STAB    >FuelSenderScaled,Z
         CLRA
@@ -1448,7 +1448,7 @@ L11054:
         BCC     L1105C
         LDAA    #$FF
 L1105C:
-        LDX     #Tab2D_3D59
+        LDX     #FuelSenderCurve2
         JSR     Lookup2D
         STAA    >FuelLevelScaled,Z
 L11068:
@@ -1664,7 +1664,7 @@ L11272:
         BITA    #$30
         BNE     L112DE
         BRSET   >FaultSet0D,Z,#$10,L112DE                ; bit 4: P0176
-        LDX     #Tab2D_407C
+        LDX     #FlexEthanolCurve
         TBA
         JSR     Lookup2D
         LDAA    <FlexEthanol,Z
@@ -9583,17 +9583,17 @@ L16808:
         STAA    $028D,Z
         LBRA    L168A6
 L1681A:
-        LDX     #Tab2D_038D
+        LDX     #TccApplyThrottleMax
         BRSET   >ControlFlags943,Z,#$20,L16828
-        LDX     #Tab2D_0375
+        LDX     #TccHoldThrottleMax
 L16828:
         LDAA    >VehicleSpeed,Z
         JSR     Lookup2D
         CMPA    >ThrottleAboveClosed,Z
         LBLS    L167BC
-        LDX     #Tab2D_0399
+        LDX     #TccApplyThrottleMin
         BRSET   >ControlFlags943,Z,#$20,L16846
-        LDX     #Tab2D_0381
+        LDX     #TccHoldThrottleMin
 L16846:
         LDAA    >VehicleSpeed,Z
         JSR     Lookup2D
@@ -14023,11 +14023,11 @@ MisfireEnableMain:
         LDAA    >CoolantTemp,Z
         JSR     Lookup2D
         STAA    >Scratch1,Z
-        LDX     #Tab2D_269E
+        LDX     #MisfireEnableTime
         LDAA    >Count3s,Z
         JSR     Lookup2D
         STAA    >Scratch3,Z
-        LDX     #Tab2D_267D
+        LDX     #MisfireEnableRpm
         LDAA    >EngineRpm,Z
         JSR     Lookup2D
         STAA    $01F5,Z
@@ -14354,7 +14354,7 @@ L19C30:
         LDD     #$00FF
 L19C3A:
         TBA
-        LDX     #Tab2D_265B
+        LDX     #MisfireDevCurve
         JSR     Lookup2D
         LDAA    $265A
         MUL

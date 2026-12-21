@@ -4198,7 +4198,7 @@ L12BEE:
         BITA    #$1C
         BEQ     L12C12
         LDAA    <VehicleSpeed,Z
-        LDX     #Tab2D_25F9
+        LDX     #SpeedCtlSpeedMin2
         JSR     Lookup2D
         CMPA    >ThrottleAboveClosed,Z
         BLS     L12C12
@@ -12830,7 +12830,7 @@ FuelSysTooLean1Check:
         JSR     FuelSysWarmupScale
         STAB    >FuelSys59F,Z
         LDAA    >PurgeRamp,Z
-        LDX     #Tab2D_2B14
+        LDX     #FuelSysLimitPurge
         JSR     Lookup2D
         BRCLR   >FuelSysFlags1,Z,#$01,L187D4             ; bit 0: lean condition counted in the current window, bank 1
         SUBB    >FuelSysTooLeanHyst
@@ -12981,7 +12981,7 @@ FuelSysTooLean2Check:
         JSR     FuelSysWarmupScale
         STAB    >FuelSys5A0,Z
         LDAA    >PurgeRamp,Z
-        LDX     #Tab2D_2B14
+        LDX     #FuelSysLimitPurge
         JSR     Lookup2D
         BRCLR   >FuelSysFlags2,Z,#$01,L18966             ; bit 0: lean condition counted in the current window, bank 2
         SUBB    >FuelSysTooLeanHyst
@@ -14145,11 +14145,11 @@ MisfireEnableMain:
         LDAA    <CoolantTemp,Z
         JSR     Lookup2D
         STAA    <Scratch1,Z
-        LDX     #Tab2D_26C7
+        LDX     #MisfireEnableTime
         LDAA    <Count3s,Z
         JSR     Lookup2D
         STAA    <Scratch3,Z
-        LDX     #Tab2D_26D1
+        LDX     #MisfireEnableRpm
         LDAA    <EngineRpm,Z
         JSR     Lookup2D
         STAA    <Scratch5,Z

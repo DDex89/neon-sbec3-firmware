@@ -464,6 +464,76 @@
    "x": "rpm32",
    "y": "raw",
    "desc": "Deceleration fuel cut-off: decel timer value (DecelTimer) needed against rpm (same role as 05293190AC $195C in FuelCutControl)"
+  },
+  "2120": {
+   "name": "IdleTargetRunTimeAdder",
+   "category": "Idle",
+   "x": "raw",
+   "y": "raw",
+   "desc": "Idle target rpm addition against RunTime (IdleRpmTarget); no counterpart table in 05293190AC"
+  },
+  "26C7": {
+   "name": "MisfireEnableTime",
+   "category": "Diagnostics",
+   "x": "raw",
+   "y": "raw",
+   "desc": "Misfire monitor enable weight term against time since start (same role as 05293190AC $2CE5, same code around the read)"
+  },
+  "26D1": {
+   "name": "MisfireEnableRpm",
+   "category": "Diagnostics",
+   "x": "rpm32",
+   "y": "raw",
+   "desc": "Misfire monitor enable weight term against engine rpm (same role as 05293190AC $2CEF, same code around the read)"
+  },
+  "25F9": {
+   "name": "SpeedCtlSpeedMin2",
+   "category": "Speed control",
+   "x": "raw",
+   "y": "raw",
+   "desc": "Throttle limit against vehicle speed while BusFlags9CE bits 4-2 are set (SpeedCtlControl); 05293190AC reads SpeedCtlSpeedMin at this check"
+  },
+  "116F": {
+   "name": "ResetCoolantFuelInit",
+   "category": "Startup",
+   "x": "tempc",
+   "y": "raw",
+   "desc": "At reset: ResetCoolantFuel (cranking fuel set-up) against coolant (same role as 05293190AC $1500, same code around the read)"
+  },
+  "122F": {
+   "name": "ResetCoolantInit2",
+   "category": "Startup",
+   "x": "tempc",
+   "y": "raw",
+   "desc": "At reset: ResetCoolant2 against coolant temperature (same role as 05293190AC $15C0; result into ResetCoolant2 $000D, same code around the read)"
+  },
+  "2B14": {
+   "name": "FuelSysLimitPurge",
+   "category": "Diagnostics",
+   "x": "raw",
+   "y": "raw",
+   "desc": "Fuel system lean limit against PurgeRamp (FuelSysTooLean1Check, FuelSysTooLean2Check); 05293190AC uses FuelSysLimitScale2 with FuelSysLimit2 here"
+  },
+  "1684": {
+   "name": "PurgeDutyPart",
+   "category": "EVAP purge",
+   "x": "raw",
+   "y": "raw",
+   "desc": "Purge solenoid duty (PurgeDuty) against the purge command while the throttle is open (ThrottleState bit 7 set; PurgeRampControl); same role as 05293190AC $1A8F"
+  },
+  "1672": {
+   "name": "PurgeDutyClosed",
+   "category": "EVAP purge",
+   "x": "raw",
+   "y": "raw",
+   "desc": "As PurgeDutyPart with the throttle closed when PurgeDutyAlt is not selected; same role as 05293190AC $1A7D"
+  },
+  "169A": {
+   "name": "PurgeDutyAlt",
+   "category": "EVAP purge",
+   "x": "raw",
+   "y": "raw",
+   "desc": "As PurgeDutyClosed, selected with the throttle closed by Options0330 bit 2 (bit 3 while ThrottleState bit 0, idle, is set); same role as 05293190AC $1AA5"
   }
  }
 }

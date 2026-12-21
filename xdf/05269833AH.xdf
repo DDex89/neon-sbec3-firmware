@@ -6190,8 +6190,8 @@
   </XDFAXIS>
  </XDFTABLE>
  <XDFTABLE uniqueid="0x1A5" flags="0x0">
-  <title>PurgeDutyPart</title>
-  <description>Purge solenoid duty (PurgeDuty) against the purge command, part throttle $19F1, 2D; inputs: PurgeCommand</description>
+  <title>PurgeDutyClosed</title>
+  <description>As PurgeDutyPart with the throttle closed (ThrottleState bit 7 clear) when PurgeDutyAlt is not selected; named PurgeDutyPart before 2026-12-21 $19F1, 2D; inputs: PurgeCommand</description>
   <CATEGORYMEM index="0" category="9" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -6226,8 +6226,8 @@
   </XDFAXIS>
  </XDFTABLE>
  <XDFTABLE uniqueid="0x1A6" flags="0x0">
-  <title>PurgeDutyClosed</title>
-  <description>As PurgeDutyPart, closed throttle $1A03, 2D; inputs: PurgeCommand</description>
+  <title>PurgeDutyPart</title>
+  <description>Purge solenoid duty (PurgeDuty) against the purge command PurgeCommand while the throttle is open (ThrottleState bit 7 set; PurgeDutySelect); named PurgeDutyClosed before 2026-12-21 $1A03, 2D; inputs: PurgeCommand</description>
   <CATEGORYMEM index="0" category="9" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -6263,7 +6263,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x1A7" flags="0x0">
   <title>PurgeDutyAlt</title>
-  <description>As PurgeDutyPart with calibration bits Options0339 bit 2/Options0339 bit 3 (by ThrottleState bit 0) $1A19, 2D; inputs: PurgeCommand</description>
+  <description>As PurgeDutyClosed, selected with the throttle closed by calibration bit Options0339 bit 2 (bit 3 while ThrottleState bit 0, idle, is set) $1A19, 2D; inputs: PurgeCommand</description>
   <CATEGORYMEM index="0" category="9" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />

@@ -3798,25 +3798,25 @@ PurgeCommandVacuum:
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; PurgeDutyPart ($19F1): 2D table, 8 points, unsigned
-; Purge solenoid duty (PurgeDuty) against the purge command, part throttle
-; x: raw, y: raw (units: docs/en/calibration.md)
-; Inputs: PurgeCommand
-; Read at $3DB7A
-;---------------------------------------------------------------------------------------------------
-PurgeDutyPart:
-        dc.b    8,$80                                    ; points, flags
-        dc.b    0,0, 2,7, 24,12, 30,13, 37,18, 42,21, 48,25, 108,100 ; x, y
-
-
-;---------------------------------------------------------------------------------------------------
-; PurgeDutyClosed ($1A03): 2D table, 7 points, unsigned
-; As PurgeDutyPart, closed throttle
+; PurgeDutyClosed ($19F1): 2D table, 8 points, unsigned
+; As PurgeDutyPart with the throttle closed (ThrottleState bit 7 clear) when PurgeDutyAlt is not selected; named PurgeDutyPart before 2026-12-21
 ; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: PurgeCommand
 ; Read at $3DB7A
 ;---------------------------------------------------------------------------------------------------
 PurgeDutyClosed:
+        dc.b    8,$80                                    ; points, flags
+        dc.b    0,0, 2,7, 24,12, 30,13, 37,18, 42,21, 48,25, 108,100 ; x, y
+
+
+;---------------------------------------------------------------------------------------------------
+; PurgeDutyPart ($1A03): 2D table, 7 points, unsigned
+; Purge solenoid duty (PurgeDuty) against the purge command PurgeCommand while the throttle is open (ThrottleState bit 7 set; PurgeDutySelect); named PurgeDutyClosed before 2026-12-21
+; x: raw, y: raw (units: docs/en/calibration.md)
+; Inputs: PurgeCommand
+; Read at $3DB7A
+;---------------------------------------------------------------------------------------------------
+PurgeDutyPart:
         dc.b    7,$80                                    ; points, flags
         dc.b    0,0, 2,11, 35,28, 53,43, 78,80, 91,98, 102,100 ; x, y
 
@@ -3824,7 +3824,7 @@ PurgeDutyClosed:
 
 ;---------------------------------------------------------------------------------------------------
 ; PurgeDutyAlt ($1A19): 2D table, 7 points, unsigned
-; As PurgeDutyPart with calibration bits Options0339 bit 2/Options0339 bit 3 (by ThrottleState bit 0)
+; As PurgeDutyClosed, selected with the throttle closed by calibration bit Options0339 bit 2 (bit 3 while ThrottleState bit 0, idle, is set)
 ; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: PurgeCommand
 ; Read at $3DB7A

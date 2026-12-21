@@ -10,6 +10,7 @@ ResetCountsExtSw equ $0008        ; $F8008
 ResetCountsHltPow equ $0009        ; $F8009
 StartCoolantTemp equ $000A        ; $F800A
 CoolantTemp      equ $000C        ; $F800C
+ResetCoolant2    equ $000D        ; $F800D
 CoolantRaw       equ $000E        ; $F800E
 StartCoolantTemp2 equ $000F        ; $F800F
 Count3s          equ $0010        ; $F8010

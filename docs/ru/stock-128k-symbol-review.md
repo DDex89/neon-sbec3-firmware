@@ -207,4 +207,15 @@ IRQ и завершение полного кадра остаются откр�
   $044E/$044F); в описаниях эталона условие по биту 0 было перевёрнуто, исправлено. $4064 на A/B —
   ChargeVoltsBattTemp (целевое напряжение зарядки от температуры аккумулятора, не ниже $D8; было
   ResetCoolantInit).
+- Подпрограммы с другой структурой (21.12.2026): оставшиеся без имён таблицы в подпрограммах, где
+  чтения таблиц отличаются от эталона, названы по роли в коде. A/B (и 05269854): FlexEthanolCurve,
+  FuelSenderCurve/FuelSenderCurve2, MisfireDevCurve, MisfireEnableTime/Rpm, SpeedCtlSpeedMin,
+  TccHold/ApplyThrottleMax/Min (набор apply выбирается битом 5 ControlFlags943 — битом блокировки,
+  который у эталона лежит в бите 7) и две таблицы без аналога в эталоне: IdleTargetRunTimeAdder и
+  IacDriveBaroFactor. Семейство C: IdleTargetRunTimeAdder, MisfireEnableTime/Rpm, SpeedCtlSpeedMin2,
+  ResetCoolantFuelInit, ResetCoolantInit2 (RAM $000D ResetCoolant2) и FuelSysLimitPurge. Скважность
+  продувки: в эталоне PurgeDutyPart и PurgeDutyClosed были перепутаны (PurgeDutySelect читает
+  «закрытую» таблицу при установленном бите 7 ThrottleState, дроссель открыт); в эталоне имена
+  возвращены на место и так же даны на A/B/C/05269854. Без имени оставлено: O2SparkTrimCalc читает
+  по сырому адресу ($C16C на A), это не таблица.
 Все образы собираются байт в байт. Меняются только комментарии и имена операндов.

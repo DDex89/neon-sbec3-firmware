@@ -322,42 +322,50 @@ MtvCoolantMin:
         dc.b    $00,$00,$80,$80,$80,$B9,$37,$37,$40,$07,$C8,$34,$20,$20,$1F
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_0375 ($0375): 2D table, 5 points, unsigned
+; TccHoldThrottleMax ($0375): 2D table, 5 points, unsigned
+; Torque converter lock-up (TccLockupControl), lock-up applied: throttle at or above this value against vehicle speed releases it (here the second table set is selected by ControlFlags943 bit 5 (05293190AC: bit 7); same role as 05293190AC $04F7)
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: VehicleSpeed
 ; Read at $1682C
 ;---------------------------------------------------------------------------------------------------
-Tab2D_0375:
+TccHoldThrottleMax:
         dc.b    5,$80                                    ; points, flags
         dc.b    70,5, 76,28, 90,56, 110,92, 180,197      ; x, y
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_0381 ($0381): 2D table, 1 points, unsigned
+; TccHoldThrottleMin ($0381): 2D table, 1 points, unsigned
+; As TccHoldThrottleMax: throttle below this value releases it too (here the second table set is selected by ControlFlags943 bit 5 (05293190AC: bit 7); same role as 05293190AC $0503)
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: VehicleSpeed
 ; Read at $1684A
 ;---------------------------------------------------------------------------------------------------
-Tab2D_0381:
+TccHoldThrottleMin:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,4                                    ; x, y
 
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_038D ($038D): 2D table, 5 points, unsigned
+; TccApplyThrottleMax ($038D): 2D table, 5 points, unsigned
+; Lock-up released: throttle at or above this value against vehicle speed keeps it released (here the second table set is selected by ControlFlags943 bit 5 (05293190AC: bit 7); same role as 05293190AC $050F)
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: VehicleSpeed
 ; Read at $1682C
 ;---------------------------------------------------------------------------------------------------
-Tab2D_038D:
+TccApplyThrottleMax:
         dc.b    5,$80                                    ; points, flags
         dc.b    76,6, 80,10, 90,33, 110,77, 200,192      ; x, y
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_0399 ($0399): 2D table, 1 points, unsigned
+; TccApplyThrottleMin ($0399): 2D table, 1 points, unsigned
+; Lock-up released: throttle below this value keeps it released; between this and TccApplyThrottleMax the lock-up is applied after the delay TccApplyDelay or TccApplyDelayLow (TccApplyTimer) (here the second table set is selected by ControlFlags943 bit 5 (05293190AC: bit 7); same role as 05293190AC $051B)
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: VehicleSpeed
 ; Read at $1684A
 ;---------------------------------------------------------------------------------------------------
-Tab2D_0399:
+TccApplyThrottleMin:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,6                                    ; x, y
 
@@ -1928,32 +1936,38 @@ O2VoltageScale2:
         dc.b    $E4,$E4,$E4,$05,$2B,$1F,$32,$0A
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_133E ($133E): 2D table, 8 points, unsigned
+; PurgeDutyClosed ($133E): 2D table, 8 points, unsigned
+; As PurgeDutyPart with the throttle closed when PurgeDutyAlt is not selected; same role as 05293190AC $1A7D
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: #$FF; ?; TBA
 ; Read at $0F6E8
 ;---------------------------------------------------------------------------------------------------
-Tab2D_133E:
+PurgeDutyClosed:
         dc.b    8,$80                                    ; points, flags
         dc.b    0,0, 2,7, 24,12, 30,16, 37,17, 42,18, 48,19, 255,100 ; x, y
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1350 ($1350): 2D table, 8 points, unsigned
+; PurgeDutyPart ($1350): 2D table, 8 points, unsigned
+; Purge solenoid duty (PurgeDuty) against the purge command while the throttle is open (ThrottleState bit 7 set; PurgeRampControl); same role as 05293190AC $1A8F
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: #$FF; ?; TBA
 ; Read at $0F6E8
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1350:
+PurgeDutyPart:
         dc.b    8,$80                                    ; points, flags
         dc.b    0,0, 2,8, 16,15, 63,40, 77,50, 91,60, 120,80, 161,100 ; x, y
 
         dc.b    $FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1366 ($1366): 2D table, 8 points, unsigned
+; PurgeDutyAlt ($1366): 2D table, 8 points, unsigned
+; As PurgeDutyClosed, selected with the throttle closed by Options0325 bit 2 (bit 3 while ThrottleState bit 0, idle, is set); same role as 05293190AC $1AA5
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: #$FF; ?; TBA
 ; Read at $0F6E8
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1366:
+PurgeDutyAlt:
         dc.b    8,$80                                    ; points, flags
         dc.b    0,0, 2,7, 24,12, 30,16, 37,17, 42,18, 48,19, 255,100 ; x, y
 
@@ -3140,11 +3154,13 @@ IdleTargetRpm:
         dc.b    $FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1E00 ($1E00): 2D table, 2 points, unsigned
+; IdleTargetRunTimeAdder ($1E00): 2D table, 2 points, unsigned
+; Idle target rpm addition against Count3s (time since start) while EngineStateFlags bit 7 is set (IdleRpmTarget); no counterpart table in 05293190AC
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: Count3s
 ; Read at $0C2C4
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1E00:
+IdleTargetRunTimeAdder:
         dc.b    2,$80                                    ; points, flags
         dc.b    9,13, 19,0                               ; x, y
 
@@ -4010,11 +4026,13 @@ IacKickBaroFactor:
         dc.b    $FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_2206 ($2206): 2D table, 3 points, unsigned
+; IacDriveBaroFactor ($2206): 2D table, 3 points, unsigned
+; Factor against Baro on the IAC step term Scratch4 in drive while IdleFlags bit 6 is set (IdleTargetControl); 05293190AC uses IacKickBaroFactor for both kick terms
+; x: kpa, y: raw (units: docs/en/calibration.md)
 ; Inputs: Baro
 ; Read at $0B0C4
 ;---------------------------------------------------------------------------------------------------
-Tab2D_2206:
+IacDriveBaroFactor:
         dc.b    3,$80                                    ; points, flags
         dc.b    146,64, 203,20, 235,0                    ; x, y
 
@@ -4129,11 +4147,13 @@ SpeedCtlCancelStep:
         dc.b    $FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_22B6 ($22B6): 2D table, 4 points, unsigned
+; SpeedCtlSpeedMin ($22B6): 2D table, 4 points, unsigned
+; Limit against vehicle speed compared with the servo term Scratch1 (same role as 05293190AC $2C12, same code around the read)
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: VehicleSpeed
 ; Read at $108C4
 ;---------------------------------------------------------------------------------------------------
-Tab2D_22B6:
+SpeedCtlSpeedMin:
         dc.b    4,$80                                    ; points, flags
         dc.b    60,61, 100,89, 120,120, 160,132          ; x, y
 
@@ -4329,11 +4349,13 @@ Tab2D_25C9:
         dc.b    $00,$17,$54,$38,$00,$0C,$00,$08,$00,$FF,$03,$02,$10,$02
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_265B ($265B): 2D table, 5 points, unsigned
+; MisfireDevCurve ($265B): 2D table, 5 points, unsigned
+; Misfire monitor: curve on the segment-time deviation Temp4F6 (calibration bit $2CC1.3) (same role as 05293190AC $2FA9, same code around the read)
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: TBA
 ; Read at $19C40
 ;---------------------------------------------------------------------------------------------------
-Tab2D_265B:
+MisfireDevCurve:
         dc.b    5,$80                                    ; points, flags
         dc.b    0,0, 2,2, 4,4, 12,48, 24,255             ; x, y
 
@@ -4341,11 +4363,13 @@ Tab2D_265B:
         dc.b    $0D,$03,$01,$00,$00,$00
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_267D ($267D): 2D table, 6 points, unsigned
+; MisfireEnableRpm ($267D): 2D table, 6 points, unsigned
+; Misfire monitor enable weight term against engine rpm (same role as 05293190AC $2CEF, same code around the read)
+; x: rpm32, y: raw (units: docs/en/calibration.md)
 ; Inputs: EngineRpm
 ; Read at $198AC
 ;---------------------------------------------------------------------------------------------------
-Tab2D_267D:
+MisfireEnableRpm:
         dc.b    6,$80                                    ; points, flags
         dc.b    19,59, 31,59, 47,59, 63,56, 94,58, 125,56 ; x, y
 
@@ -4364,11 +4388,13 @@ MisfireEnableCoolant:
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_269E ($269E): 2D table, 2 points, unsigned
+; MisfireEnableTime ($269E): 2D table, 2 points, unsigned
+; Misfire monitor enable weight term against time since start (same role as 05293190AC $2CE5, same code around the read)
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: Count3s
 ; Read at $1989C
 ;---------------------------------------------------------------------------------------------------
-Tab2D_269E:
+MisfireEnableTime:
         dc.b    2,$80                                    ; points, flags
         dc.b    8,2, 16,0                                ; x, y
 
@@ -5051,22 +5077,26 @@ FuelSenderVoltageCorrectionPrimaryPath:
         dc.b    $FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_3D59 ($3D59): 2D table, 2 points, unsigned
+; FuelSenderCurve2 ($3D59): 2D table, 2 points, unsigned
+; Corrected analog input FuelSenderRaw to FuelLevelScaled (read by the flex-fuel learning) (same role as 05293190AC $32C9, same code around the read)
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: FuelSenderAdcRaw; result of Lookup2D; #$FF
 ; Read at $11060
 ;---------------------------------------------------------------------------------------------------
-Tab2D_3D59:
+FuelSenderCurve2:
         dc.b    2,$80                                    ; points, flags
         dc.b    0,0, 255,255                             ; x, y
 
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_3D65 ($3D65): 2D table, 2 points, unsigned
+; FuelSenderCurve ($3D65): 2D table, 2 points, unsigned
+; Corrected analog input FuelSenderRaw to FuelSenderScaled (filtered into FuelSenderFiltered) (same role as 05293190AC $32D5, same code around the read)
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: FuelSenderAdcRaw; result of Lookup2D; #$FF
 ; Read at $11018
 ;---------------------------------------------------------------------------------------------------
-Tab2D_3D65:
+FuelSenderCurve:
         dc.b    2,$80                                    ; points, flags
         dc.b    0,0, 255,255                             ; x, y
 
@@ -5218,11 +5248,13 @@ AcSensorCurve:
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_407C ($407C): 2D table, 2 points, unsigned
+; FlexEthanolCurve ($407C): 2D table, 2 points, unsigned
+; Flex-fuel: learned ratio to ethanol content (0-170) (same role as 05293190AC $70A1, same code around the read)
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: TBA
 ; Read at $112AC
 ;---------------------------------------------------------------------------------------------------
-Tab2D_407C:
+FlexEthanolCurve:
         dc.b    2,$80                                    ; points, flags
         dc.b    27,0, 227,170                            ; x, y
 
@@ -14599,7 +14631,7 @@ L0B098:
         BRCLR   >IdleFlags,Z,#$40,L0B0E4                 ; bit 6: set and cleared by IdleRpmTarget, read by idle, closed-loop trim and purge test; meaning not settled
         PSHM    D
         LDAA    <Baro,Z
-        LDX     #Tab2D_2206
+        LDX     #IacDriveBaroFactor
         JSR     Lookup2D
         LDAA    #$01
         TDE
@@ -16269,7 +16301,7 @@ L0C2AE:
         STAA    >ScratchE,Z
         BRCLR   >EngineStateFlags,Z,#$80,L0C2D4          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
         LDAA    >Count3s,Z
-        LDX     #Tab2D_1E00
+        LDX     #IdleTargetRunTimeAdder
         JSR     Lookup2D
         ADDA    >ScratchE,Z
         BCC     L0C2D0
@@ -20919,7 +20951,7 @@ L0F6AA:
         STAA    >Scratch0,Z
         BRCLR   >ThrottleState,Z,#$80,L0F6C2             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         BSET    >SciLogFlags,Z,#$40                      ; bit 6: alternative purge duty table in use (PurgeDutySelect)
-        LDX     #Tab2D_1350
+        LDX     #PurgeDutyPart
         BRA     L0F6E8
 L0F6C2:
         BRSET   >ThrottleState,Z,#$01,L0F6D0             ; bit 0: idle: closed throttle and vehicle speed below IdleRollSpeed (IdleStateUpdate)
@@ -20928,11 +20960,11 @@ L0F6C2:
 L0F6D0:
         BRCLR   >Options0325,#$08,L0F6E0
 L0F6D6:
-        LDX     #Tab2D_1366
+        LDX     #PurgeDutyAlt
         BSET    >SciLogFlags,Z,#$40                      ; bit 6: alternative purge duty table in use (PurgeDutySelect)
         BRA     L0F6E8
 L0F6E0:
-        LDX     #Tab2D_133E
+        LDX     #PurgeDutyClosed
         BCLR    >SciLogFlags,Z,#$40                      ; bit 6: alternative purge duty table in use (PurgeDutySelect)
 L0F6E8:
         JSR     Lookup2D

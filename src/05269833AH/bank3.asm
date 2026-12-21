@@ -14460,7 +14460,7 @@ PurgeDutySelect:
         LDAA    >PurgeCommand,Z
         BRCLR   >ThrottleState,Z,#$80,L3DB54             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         BSET    >SciLogFlags,Z,#$40                      ; bit 6: alternative purge duty table in use (PurgeDutySelect)
-        LDX     #PurgeDutyClosed
+        LDX     #PurgeDutyPart
         BRA     L3DB7A
 L3DB54:
         BRSET   >ThrottleState,Z,#$01,L3DB62             ; bit 0: idle: closed throttle and vehicle speed below IdleRollSpeed (IdleStateUpdate)
@@ -14473,7 +14473,7 @@ L3DB68:
         BSET    >SciLogFlags,Z,#$40                      ; bit 6: alternative purge duty table in use (PurgeDutySelect)
         BRA     L3DB7A
 L3DB72:
-        LDX     #PurgeDutyPart
+        LDX     #PurgeDutyClosed
         BCLR    >SciLogFlags,Z,#$40                      ; bit 6: alternative purge duty table in use (PurgeDutySelect)
 L3DB7A:
         JSR     Lookup2D

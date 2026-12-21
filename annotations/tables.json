@@ -1398,17 +1398,17 @@
    "auto": false
   },
   "1A7D": {
-   "name": "PurgeDutyPart",
+   "name": "PurgeDutyClosed",
    "category": "EVAP purge",
-   "desc": "Purge solenoid duty (PurgeDuty) against the purge command, part throttle",
+   "desc": "As PurgeDutyPart with the throttle closed (ThrottleState bit 7 clear) when PurgeDutyAlt is not selected; named PurgeDutyPart before 2026-12-21",
    "x": "raw",
    "y": "raw",
    "auto": false
   },
   "1A8F": {
-   "name": "PurgeDutyClosed",
+   "name": "PurgeDutyPart",
    "category": "EVAP purge",
-   "desc": "As PurgeDutyPart, closed throttle",
+   "desc": "Purge solenoid duty (PurgeDuty) against the purge command PurgeCommand while the throttle is open (ThrottleState bit 7 set; PurgeDutySelect); named PurgeDutyClosed before 2026-12-21",
    "x": "raw",
    "y": "raw",
    "auto": false
@@ -1416,7 +1416,7 @@
   "1AA5": {
    "name": "PurgeDutyAlt",
    "category": "EVAP purge",
-   "desc": "As PurgeDutyPart with calibration bits Options0339 bit 2/Options0339 bit 3 (by ThrottleState bit 0)",
+   "desc": "As PurgeDutyClosed, selected with the throttle closed by calibration bit Options0339 bit 2 (bit 3 while ThrottleState bit 0, idle, is set)",
    "x": "raw",
    "y": "raw",
    "auto": false

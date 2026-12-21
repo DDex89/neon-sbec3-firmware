@@ -107,5 +107,6 @@
  "065E": "SparkTermHighSpeed",
  "023E": "SparkAdvanceSum",
  "044E": "DecelTimer",
- "044F": "DecelResumeTimer"
+ "044F": "DecelResumeTimer",
+ "000D": "ResetCoolant2"
 }

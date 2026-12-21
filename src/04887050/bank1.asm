@@ -839,7 +839,7 @@ L10896:
         BRA     L108FE
 L108B8:
         STD     >Scratch0,Z
-        LDX     #Tab2D_22B6
+        LDX     #SpeedCtlSpeedMin
         LDAA    >VehicleSpeed,Z
         JSR     Lookup2D
         LDAA    >Scratch0,Z
@@ -1422,7 +1422,7 @@ L1100C:
         BCC     L11014
         LDAA    #$FF
 L11014:
-        LDX     #Tab2D_3D65
+        LDX     #FuelSenderCurve
         JSR     Lookup2D
         STAB    >FuelSenderScaled,Z
         CLRA
@@ -1448,7 +1448,7 @@ L11054:
         BCC     L1105C
         LDAA    #$FF
 L1105C:
-        LDX     #Tab2D_3D59
+        LDX     #FuelSenderCurve2
         JSR     Lookup2D
         STAA    >FuelLevelScaled,Z
 L11068:
@@ -1666,7 +1666,7 @@ L11272:
         BITA    #$30
         BNE     L112DE
         BRSET   >FaultSet0D,Z,#$10,L112DE                ; bit 4: P0176
-        LDX     #Tab2D_407C
+        LDX     #FlexEthanolCurve
         TBA
         JSR     Lookup2D
         LDAA    <FlexEthanol,Z
@@ -5110,9 +5110,9 @@ L136A4:
 L136B6:
         RTS
 L136B8:
-        BSET    >ControlFlags943,Z,#$20                  ; bit 5: set and tested by TccLockupControl (selects the second set of lock-up tables when set), also set and cleared by FanOutputControl; meaning open (05293190AC has the torque converter lock-up output in bit 7)
+        BSET    >ControlFlags943,Z,#$20                  ; bit 5: torque converter lock-up state, as bit 7 in 05293190AC: TccLockupControl sets and tests it and reads the apply tables (TccApplyThrottleMax/Min) while set, the hold tables while clear; FanOutputControl also sets and clears it
         BRSET   >MainLoopCounter,Z,#$80,L136C6
-        BCLR    >ControlFlags943,Z,#$20                  ; bit 5: set and tested by TccLockupControl (selects the second set of lock-up tables when set), also set and cleared by FanOutputControl; meaning open (05293190AC has the torque converter lock-up output in bit 7)
+        BCLR    >ControlFlags943,Z,#$20                  ; bit 5: torque converter lock-up state, as bit 7 in 05293190AC: TccLockupControl sets and tests it and reads the apply tables (TccApplyThrottleMax/Min) while set, the hold tables while clear; FanOutputControl also sets and clears it
 L136C6:
         RTS
 
@@ -9564,7 +9564,7 @@ L167A2:
         CMPA    $036E
         BCS     L16804
 L167BC:
-        BSET    >ControlFlags943,Z,#$20                  ; bit 5: set and tested by TccLockupControl (selects the second set of lock-up tables when set), also set and cleared by FanOutputControl; meaning open (05293190AC has the torque converter lock-up output in bit 7)
+        BSET    >ControlFlags943,Z,#$20                  ; bit 5: torque converter lock-up state, as bit 7 in 05293190AC: TccLockupControl sets and tests it and reads the apply tables (TccApplyThrottleMax/Min) while set, the hold tables while clear; FanOutputControl also sets and clears it
         BCLR    >TccMapDropFlags,Z,#$C0
         CLR     $028D,Z
         JMP     L168A6
@@ -9599,17 +9599,17 @@ L16808:
         STAA    $028D,Z
         LBRA    L168A6
 L1681A:
-        LDX     #Tab2D_038D
-        BRSET   >ControlFlags943,Z,#$20,L16828           ; bit 5: set and tested by TccLockupControl (selects the second set of lock-up tables when set), also set and cleared by FanOutputControl; meaning open (05293190AC has the torque converter lock-up output in bit 7)
-        LDX     #Tab2D_0375
+        LDX     #TccApplyThrottleMax
+        BRSET   >ControlFlags943,Z,#$20,L16828           ; bit 5: torque converter lock-up state, as bit 7 in 05293190AC: TccLockupControl sets and tests it and reads the apply tables (TccApplyThrottleMax/Min) while set, the hold tables while clear; FanOutputControl also sets and clears it
+        LDX     #TccHoldThrottleMax
 L16828:
         LDAA    >VehicleSpeed,Z
         JSR     Lookup2D
         CMPA    >ThrottleAboveClosed,Z
         LBLS    L167BC
-        LDX     #Tab2D_0399
-        BRSET   >ControlFlags943,Z,#$20,L16846           ; bit 5: set and tested by TccLockupControl (selects the second set of lock-up tables when set), also set and cleared by FanOutputControl; meaning open (05293190AC has the torque converter lock-up output in bit 7)
-        LDX     #Tab2D_0381
+        LDX     #TccApplyThrottleMin
+        BRSET   >ControlFlags943,Z,#$20,L16846           ; bit 5: torque converter lock-up state, as bit 7 in 05293190AC: TccLockupControl sets and tests it and reads the apply tables (TccApplyThrottleMax/Min) while set, the hold tables while clear; FanOutputControl also sets and clears it
+        LDX     #TccHoldThrottleMin
 L16846:
         LDAA    >VehicleSpeed,Z
         JSR     Lookup2D
@@ -9628,7 +9628,7 @@ L16872:
         BRSET   >FaultSet11,Z,#$80,L167BC                ; bit 7: P1296
         BRSET   >FaultSet10,Z,#$01,L167BC                ; bit 0: P1295
         BRSET   >FaultSet00,Z,#$10,L167BC                ; bit 4: P0743
-        BCLR    >ControlFlags943,Z,#$20                  ; bit 5: set and tested by TccLockupControl (selects the second set of lock-up tables when set), also set and cleared by FanOutputControl; meaning open (05293190AC has the torque converter lock-up output in bit 7)
+        BCLR    >ControlFlags943,Z,#$20                  ; bit 5: torque converter lock-up state, as bit 7 in 05293190AC: TccLockupControl sets and tests it and reads the apply tables (TccApplyThrottleMax/Min) while set, the hold tables while clear; FanOutputControl also sets and clears it
         BRA     L168A6
 L16890:
         LDAB    $036C
@@ -9680,7 +9680,7 @@ TccMonitor:
         LBCS    L16A36
         BRSET   >VacLeakFlags,Z,#$08,L16A36              ; bit 3: VSS pulse calculation hit a zero step (VssPulseCalc)
         BRSET   >FuelLevelFlags2,Z,#$02,L16A36           ; bit 1: barometric pressure at or below $B5, high altitude (set and cleared by BaroUpdate); the throttle, TCC, idle rpm, brake switch, MAP sensor and P/N or power steering switch monitors skip while set
-        BRSET   >ControlFlags943,Z,#$20,L169EE           ; bit 5: set and tested by TccLockupControl (selects the second set of lock-up tables when set), also set and cleared by FanOutputControl; meaning open (05293190AC has the torque converter lock-up output in bit 7)
+        BRSET   >ControlFlags943,Z,#$20,L169EE           ; bit 5: torque converter lock-up state, as bit 7 in 05293190AC: TccLockupControl sets and tests it and reads the apply tables (TccApplyThrottleMax/Min) while set, the hold tables while clear; FanOutputControl also sets and clears it
         BRCLR   >TccMapDropFlags,Z,#$20,L1696A
         CLRB
         LDAA    >RpmSpeedRatio,Z
@@ -9784,12 +9784,12 @@ FanOutputControl:
         LDAA    >SystemTestValue,Z
         CMPA    #$02
         BNE     L16A5E
-        BSET    >ControlFlags943,Z,#$20                  ; bit 5: set and tested by TccLockupControl (selects the second set of lock-up tables when set), also set and cleared by FanOutputControl; meaning open (05293190AC has the torque converter lock-up output in bit 7)
+        BSET    >ControlFlags943,Z,#$20                  ; bit 5: torque converter lock-up state, as bit 7 in 05293190AC: TccLockupControl sets and tests it and reads the apply tables (TccApplyThrottleMax/Min) while set, the hold tables while clear; FanOutputControl also sets and clears it
         LBRA    L16BC2
 L16A5E:
         CMPA    #$01
         BNE     L16A6A
-        BCLR    >ControlFlags943,Z,#$20                  ; bit 5: set and tested by TccLockupControl (selects the second set of lock-up tables when set), also set and cleared by FanOutputControl; meaning open (05293190AC has the torque converter lock-up output in bit 7)
+        BCLR    >ControlFlags943,Z,#$20                  ; bit 5: torque converter lock-up state, as bit 7 in 05293190AC: TccLockupControl sets and tests it and reads the apply tables (TccApplyThrottleMax/Min) while set, the hold tables while clear; FanOutputControl also sets and clears it
         LBRA    L16BC2
 L16A6A:
         LDAA    >ActuatorTest,Z
@@ -9897,13 +9897,13 @@ L16BA6:
         BEQ     L16BB6
         DEC     $03D7,Z
 L16BB0:
-        BCLR    >ControlFlags943,Z,#$20                  ; bit 5: set and tested by TccLockupControl (selects the second set of lock-up tables when set), also set and cleared by FanOutputControl; meaning open (05293190AC has the torque converter lock-up output in bit 7)
+        BCLR    >ControlFlags943,Z,#$20                  ; bit 5: torque converter lock-up state, as bit 7 in 05293190AC: TccLockupControl sets and tests it and reads the apply tables (TccApplyThrottleMax/Min) while set, the hold tables while clear; FanOutputControl also sets and clears it
         BRA     L16BC2
 L16BB6:
         LDAA    $047A
         STAA    $03D7,Z
 L16BBE:
-        BSET    >ControlFlags943,Z,#$20                  ; bit 5: set and tested by TccLockupControl (selects the second set of lock-up tables when set), also set and cleared by FanOutputControl; meaning open (05293190AC has the torque converter lock-up output in bit 7)
+        BSET    >ControlFlags943,Z,#$20                  ; bit 5: torque converter lock-up state, as bit 7 in 05293190AC: TccLockupControl sets and tests it and reads the apply tables (TccApplyThrottleMax/Min) while set, the hold tables while clear; FanOutputControl also sets and clears it
 L16BC2:
         RTS
 
@@ -14048,11 +14048,11 @@ MisfireEnableMain:
         LDAA    >CoolantTemp,Z
         JSR     Lookup2D
         STAA    >Scratch1,Z
-        LDX     #Tab2D_269E
+        LDX     #MisfireEnableTime
         LDAA    >Count3s,Z
         JSR     Lookup2D
         STAA    >Scratch3,Z
-        LDX     #Tab2D_267D
+        LDX     #MisfireEnableRpm
         LDAA    >EngineRpm,Z
         JSR     Lookup2D
         STAA    $01F5,Z
@@ -14379,7 +14379,7 @@ L19C30:
         LDD     #$00FF
 L19C3A:
         TBA
-        LDX     #Tab2D_265B
+        LDX     #MisfireDevCurve
         JSR     Lookup2D
         LDAA    $265A
         MUL
@@ -18420,7 +18420,7 @@ L1C720:
         BRSET   >BusFlags9CE,Z,#$80,L1C75C
         BRA     L1C740
 L1C73A:
-        BRCLR   >ControlFlags943,Z,#$20,L1C75C           ; bit 5: set and tested by TccLockupControl (selects the second set of lock-up tables when set), also set and cleared by FanOutputControl; meaning open (05293190AC has the torque converter lock-up output in bit 7)
+        BRCLR   >ControlFlags943,Z,#$20,L1C75C           ; bit 5: torque converter lock-up state, as bit 7 in 05293190AC: TccLockupControl sets and tests it and reads the apply tables (TccApplyThrottleMax/Min) while set, the hold tables while clear; FanOutputControl also sets and clears it
 L1C740:
         CLR     >AcSparkWindow,Z
         CLR     >AcSparkWork,Z
