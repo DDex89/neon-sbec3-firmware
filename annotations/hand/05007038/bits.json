@@ -185,5 +185,41 @@
   "2": "sensor of bit 6 active now: set with bit 6, cleared with it on the sensor's low-voltage fault (P0151: FaultSet17 bit 5), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)",
   "1": "sensor of bit 5 active now: set with bit 5, cleared with it on the sensor's low-voltage fault (P0137: FaultSet12 bit 4), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)",
   "0": "sensor of bit 4 active now: set with bit 4, cleared with it on the sensor's low-voltage fault (P0157: FaultSet17 bit 6), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)"
+ },
+ "BusMsgFlags": {
+  "7": "bus EEPROM write: second kind stored (set by BusEepromWrite; sent and cleared by CcdTransmit)",
+  "5": "bus message $12 request taken (CcdReceive); cleared by CcdTransmit",
+  "4": "bus message $B2 sent: answer awaited (set by BusTxStart, cleared and tested by Irq4BusHandler); bit 1 in 05293190AC",
+  "2": "not used in family C: no instruction sets, clears or tests it",
+  "1": "bus security exchange step (SecurityExchange; also cleared by CcdReceive): set when the received security byte is taken (SecurityFlags bit 7, or a value from $C9), cleared when an exchange starts and on each SecurityMsgTimer step; tested before the next step",
+  "0": "engine-off time received from the bus: set by CcdReceive, never tested in family C"
+ },
+ "DiagRamFlags": {
+  "4": "not used in family C: no instruction sets, clears or tests it (one RAM session only; the session-type and key bits of 05293190AC are absent)",
+  "5": "not used in family C: no instruction sets, clears or tests it (one RAM session only; the session-type and key bits of 05293190AC are absent)",
+  "6": "not used in family C: no instruction sets, clears or tests it (one RAM session only; the session-type and key bits of 05293190AC are absent)",
+  "7": "not used in family C: no instruction sets, clears or tests it (one RAM session only; the session-type and key bits of 05293190AC are absent)"
+ },
+ "SciLogFlags": {
+  "1": "not used in family C: no instruction sets, clears or tests it"
+ },
+ "EventSparkFlags": {
+  "7": "not used in family C: no instruction sets, clears or tests it (no per-event spark report on the bus)",
+  "6": "not used in family C: no instruction sets, clears or tests it (no per-event spark report on the bus)",
+  "0": "not used in family C: no instruction sets, clears or tests it (no per-event spark report on the bus)"
+ },
+ "IacAcFlags": {
+  "1": "used only by BusRpmHold, which sets, clears and tests it (RpmIdleFilter of 05293190AC is not in this family)",
+  "0": "not used in family C: no instruction sets, clears or tests it"
+ },
+ "FuelLevelFlags2": {
+  "4": "not used in family C: no instruction sets, clears or tests it",
+  "3": "not used in family C: no instruction sets, clears or tests it",
+  "6": "second fuel sender check done (set and tested by FuelSenderMonitor after the level difference check)"
+ },
+ "ControlFlags944": {
+  "7": "not used in family C: no instruction sets, clears or tests it",
+  "1": "charge lamp output (QSPI driver bit, active low, lamp on when clear): ChargeLampRequest clears it when ChargeMonFlags bit 2 or bit 0 is set and sets it otherwise",
+  "0": "lamp output of MilLampOutput (QSPI driver bit, active low, lamp on when clear): follows ControlFlagsC39 bit 4, with ControlFlagsC39 bit 3 holding the lamp state; the change is also sent by CcdTxA4; probably the check-engine lamp"
  }
 }

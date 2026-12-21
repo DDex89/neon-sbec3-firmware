@@ -1,5 +1,12 @@
 {
  "153E0": "KnockLearnUpdate",
  "11EFC": "BatteryTempInputs",
- "06F14": "FuelCorrections"
+ "06F14": "FuelCorrections",
+ "132CC": "CruiseLampOutput",
+ "1E570": "MilRequestControl",
+ "1E63C": "MilLampOutput",
+ "1F504": "ObdMonitorRecords",
+ "10EE8": "FuelLevelProcess",
+ "1D990": "IdleRpmMonitor",
+ "1D41A": "MapSensorMonitor"
 }

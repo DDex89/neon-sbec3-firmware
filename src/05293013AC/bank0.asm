@@ -6638,11 +6638,11 @@ BitCollectMaps:
 ; map 3 ($41AE): used by SciSendByte
         dc.b    $04,$99,$08,$80                          ; out bit 7 <- ControlFlags944 & $08 (second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted)
         dc.b    $04,$99,$10,$40                          ; out bit 6 <- ControlFlags944 & $10 (radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test)
-        dc.b    $04,$99,$80,$20                          ; out bit 5 <- ControlFlags944 & $80 (set and cleared by DiagModeInit from ControlFlagsC39 bit 3 (opposite of PciFlags6 bit 7); QSPI driver bit, active low, output off when set; QSPI driver bit, active low, output off when set)
+        dc.b    $04,$99,$80,$20                          ; out bit 5 <- ControlFlags944 & $80 (speed control lamp output (QSPI driver bit, active low, lamp on when clear): CruiseLampOutput clears it while IoCtl13 bit 7 is set, SpeedCtlState bit 7 is clear and SpeedCtlSetSpeed is non-zero, and sets it otherwise)
         dc.b    $08,$13,$80,$10                          ; out bit 4 <- IoCtl13 & $80 (bit 7)
         dc.b    $08,$02,$10,$08                          ; out bit 3 <- IoStatus2 & $10 (bit 4)
-        dc.b    $04,$99,$02,$04                          ; out bit 2 <- ControlFlags944 & $02 (toggled by ActuatorTestMain, not read; QSPI driver bit, active low, output off when set; QSPI driver bit, active low, output off when set)
-        dc.b    $04,$99,$01,$02                          ; out bit 1 <- ControlFlags944 & $01 (starter relay output off when set (StarterCut, QSPI driver bit, active low): set while the engine runs or with the transmission in gear, cleared below StarterCutRpm so the starter can crank)
+        dc.b    $04,$99,$02,$04                          ; out bit 2 <- ControlFlags944 & $02 (QSPI driver output (active low, on when clear) driven by MilRequestControl from Count3s and EngineStateFlags bit 7, probably a timed lamp check; the output is not identified)
+        dc.b    $04,$99,$01,$02                          ; out bit 1 <- ControlFlags944 & $01 (lamp output of MilLampOutput (QSPI driver bit, active low, lamp on when clear), changed together with ControlFlagsC39 bit 3 while Options031D bits 0, 1 or 3 are set (otherwise the state goes on the bus through CcdTxA4); probably the check-engine lamp)
         dc.b    $04,$98,$02,$01                          ; out bit 0 <- ControlFlags943 & $02 (bit 1)
 ; map 4 ($41CE): used by SciSendByte
         dc.b    $00,$00,$00,$80                          ; unused
@@ -6674,7 +6674,7 @@ BitCollectMaps:
 ; map 7 ($422E): used by CcdA4StatusBytes
         dc.b    $00,$00,$00,$80                          ; unused
         dc.b    $03,$1C,$20,$40                          ; out bit 6 <- DriveFlags & $20 (transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear))
-        dc.b    $01,$40,$10,$20                          ; out bit 5 <- ControlFlagsC39 & $10 (set at reset and by Sub_1F504 together with DiagStatusFlags bit 3; cleared by Sub_1F504 when DiagModeFlags bit 7 is set and by ClearFaultHistoryAndCurrentState. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.)
+        dc.b    $01,$40,$10,$20                          ; out bit 5 <- ControlFlagsC39 & $10 (set at reset and by ObdMonitorRecords together with DiagStatusFlags bit 3; cleared by ObdMonitorRecords when DiagModeFlags bit 7 is set and by ClearFaultHistoryAndCurrentState. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.)
         dc.b    $00,$00,$00,$10                          ; unused
         dc.b    $04,$98,$01,$08                          ; out bit 3 <- ControlFlags943 & $01 (A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it)
         dc.b    $03,$1A,$01,$04                          ; out bit 2 <- SwitchInputs & $01 (brake switch (BrakeSwitchMonitor, idle, speed damping, purge test))
@@ -6889,7 +6889,7 @@ L04872:
         TST     >MonStartDelay,Z
         BNE     L04892
         BSET    >CrankSyncFlags2,Z,#$20                  ; bit 5: reference event after the QSPI status read (Isr_GPT_IC1)
-        BCLR    >SciLogFlags,Z,#$02                      ; bit 1: SCI log mode bit (SciLogReceive)
+        BCLR    >SciLogFlags,Z,#$02                      ; bit 1: not an SCI log bit here: set at Reset, cleared by Isr_GPT_IC1 (with CrankSyncFlags2 bit 5) on the first crank edge after MonStartDelay has run out; CalcEngineRpm and CamSensorMonitor wait for it to clear
         INC     >CamWindowCount,Z
         CLR     >Cam693,Z
 L04892:
@@ -18720,7 +18720,7 @@ L0CDE4:
         BSET    >ThrottleFilterState,Z,#$03
         LDAA    #$7F
         STAA    >SparkStartRamp,Z
-        BSET    >SciLogFlags,Z,#$02                      ; bit 1: SCI log mode bit (SciLogReceive)
+        BSET    >SciLogFlags,Z,#$02                      ; bit 1: not an SCI log bit here: set at Reset, cleared by Isr_GPT_IC1 (with CrankSyncFlags2 bit 5) on the first crank edge after MonStartDelay has run out; CalcEngineRpm and CamSensorMonitor wait for it to clear
         BSET    $0325,Z,#$10
         BSET    >ThrottleState,Z,#$10                    ; bit 4: closed position stepped to a new minimum, probably (ThrottleClosedLearn only)
         BSET    >AcFlags,Z,#$B0                          ; bit 7: A/C off when set (AcClutchControl): the debounced copy of bit 6, which it follows after AcClutchTimer; set at once with bit 6 for a refrigerant pressure or battery temperature fault and at reset; AcCutLogic switches the clutch relay on only while it is clear; bit 5: A/C held off by the idle code when set (IdleTargetControl sets it, for example while SegmentRpm is below IacLowRpm; set at reset); AcCutLogic then sets ControlFlags943 bit 0 (clutch relay off); bit 4: A/C idle bump pending, probably (IdleTargetControl); set at reset
@@ -18867,7 +18867,7 @@ L0CFE0:
         STAB    >BatteryTemp,Z
         CMPB    #$79
         BCC     L0CFEC
-        BSET    >FuelLevelFlags2,Z,#$04                  ; bit 2: fuel level outside the monitor window (MonitorEnable)
+        BSET    >FuelLevelFlags2,Z,#$04                  ; bit 2: battery temperature below $79 at reset (set by Reset); IdleRpmMonitor does not report while set
 L0CFEC:
         LDE     >ResetCheckWord,Z
         CPE     #$4AB6
@@ -19045,7 +19045,7 @@ MainLoop:
         JSR     BaroUpdate
         JSR     ClosedLoopMain
         JSR     SpeedCtlSwitchRead
-        JSR     Sub_132CC
+        JSR     CruiseLampOutput
         JSR     SpeedCtlCancelMonitor
         JSR     SpeedCtlRpmJumpCheck
         JSR     SpeedCtlControl
@@ -19103,7 +19103,7 @@ L0D2C8:
         JSR     SensorSupplyCheck
         JSR     FuelSenderMonitor
         JSR     EmptyHook10898
-        JSR     Sub_10EE8
+        JSR     FuelLevelProcess
         LBRA    L0D378
 L0D2E0:
         JSR     SparkOcTimeRamp
@@ -19125,11 +19125,11 @@ L0D30C:
         JSR     AcPressureSensor
         JSR     BatteryTempInputs
         JSR     Sub_11112
-        JSR     Sub_1D41A
+        JSR     MapSensorMonitor
         JSR     SystemTestCheck
         JSR     MonSteadyRateCalc
         JSR     HotEngineEnrichCalc
-        JSR     Sub_1D990
+        JSR     IdleRpmMonitor
         JSR     Sub_1DC56
         JSR     Sub_1DD50
         JSR     FuelSystemStatus
@@ -19183,7 +19183,7 @@ L0D3B6:
         JSR     FuelCorrections
         JSR     CamSensorMonitor
         JSR     MonEnableTasks
-        JSR     Sub_1E570
+        JSR     MilRequestControl
         JSR     OutputFaultReport
         JSR     ThermostatMonitor
         JSR     O2ActivityWarm
@@ -21057,7 +21057,7 @@ L0E922:
 
 ;---------------------------------------------------------------------------------------------------
 ; Blend16 ($0E924)
-; Called from: IdleMapLoop, IacBaseCalc, SpeedCtlRpmJumpCheck, Sub_10EE8, TccMonitor, TipInSparkControl, SurgeFilters, CcdReceive and 3 more routines (19 calls)
+; Called from: IdleMapLoop, IacBaseCalc, SpeedCtlRpmJumpCheck, FuelLevelProcess, TccMonitor, TipInSparkControl, SurgeFilters, CcdReceive and 3 more routines (19 calls)
 ;---------------------------------------------------------------------------------------------------
 Blend16:
         PSHM    E,X,Y,K,CCR

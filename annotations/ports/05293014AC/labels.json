@@ -358,5 +358,12 @@
  "1FE52": "ObdFaultAging",
  "1FF4C": "FuelSysConditions",
  "11EFC": "BatteryTempInputs",
- "06F14": "FuelCorrections"
+ "06F14": "FuelCorrections",
+ "10EE8": "FuelLevelProcess",
+ "132CC": "CruiseLampOutput",
+ "1D41A": "MapSensorMonitor",
+ "1D990": "IdleRpmMonitor",
+ "1E570": "MilRequestControl",
+ "1E63C": "MilLampOutput",
+ "1F504": "ObdMonitorRecords"
 }

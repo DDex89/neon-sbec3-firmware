@@ -169,7 +169,7 @@ DiagStatusFlags  equ $00DF        ; $F80DF
 ;                 bit 6: a fault aged out this pass, probably (ObdFaultAging)
 ;                 bit 5: readiness: every supported monitor complete (ObdReadiness)
 ;                 bit 4: misfire record taken (MisfireCount), cleared by DiagModeTimer
-;                 bit 3: misfire record taken (MisfireCount), cleared by the MIL status reset and DiagModeTimer
+;                 bit 3: set by ObdMonitorRecords together with ControlFlagsC39 bit 4, cleared there and by MonitorFlagsClear and ObdResetInit; read by MilRequestControl (not MisfireCount, which uses bit 4)
 ;                 bit 2: freeze frame to be updated (ObdFaultProcess)
 ;                 bit 1: current OBD monitor descriptor condition list at +$0C failed when evaluated (ObdMonitorMain)
 ;                 bit 0: current OBD monitor descriptor condition list at +$0A failed (ObdMonitorMain)
@@ -218,7 +218,7 @@ SciLogFlags      equ $010E        ; $F810E
 ;                 bit 6: alternative purge duty table in use (PurgeDutySelect)
 ;                 bit 3: SCI log mode bit (SciLogReceive, commands $F2-$F6)
 ;                 bit 2: SCI log mode bit (SciLogReceive)
-;                 bit 1: SCI log mode bit (SciLogReceive)
+;                 bit 1: not an SCI log bit here: set at Reset, cleared by Isr_GPT_IC1 (with CrankSyncFlags2 bit 5) on the first crank edge after MonStartDelay has run out; CalcEngineRpm and CamSensorMonitor wait for it to clear
 ;                 bit 0: SCI log mode $F6 selected (SciLogReceive)
 ControlFlagsC33  equ $010F        ; $F810F
 ;                 bit 7: knock learn decay pass armed (KnockLearnDecayFlag)
@@ -504,12 +504,14 @@ AcPresentCounter equ $016B        ; $F816B
 SpeedCtlPresentCounter equ $016C        ; $F816C
 PspPresentCounter equ $016D        ; $F816D
 FuelLevelFlags2  equ $016E        ; $F816E
-;                 bit 7: fuel sender fault reported this drive cycle (FuelSenderMonitor)
+;                 bit 7: not used in family A: no instruction sets, clears or tests it
+;                 bit 6: fuel sender check done for this drive cycle (set by FuelSenderMonitor; it and FuelLevelProcess skip while set); bit 7 in 05293190AC
+;                 bit 5: fuel level received from the bus (CcdReceive, when Options031D bits 0, 1 and 3 are clear); FuelSenderMonitor waits for it; bit 0 in 05293190AC
 ;                 bit 4: fuel level change at shutdown under FuelSenderShutdownDiff (FuelSenderMonitor)
 ;                 bit 3: filtered fuel sender value available (FuelLevelProcess)
-;                 bit 2: fuel level outside the monitor window (MonitorEnable)
-;                 bit 1: bus fuel level counted (FuelLevelProcess)
-;                 bit 0: fuel level received from the bus (CcdReceive message $95, PciReceive; calibration bit $0331.4)
+;                 bit 2: battery temperature below $79 at reset (set by Reset); IdleRpmMonitor does not report while set
+;                 bit 1: barometric pressure at or below $B5, high altitude (set and cleared by BaroUpdate); the throttle, TCC, idle rpm, brake switch, MAP sensor and P/N or power steering switch monitors skip while set
+;                 bit 0: not used in family A: no instruction sets, clears or tests it
 Cam693           equ $016F        ; $F816F
 CamWindowCount   equ $0171        ; $F8171
 Cam691           equ $0172        ; $F8172
@@ -986,13 +988,13 @@ MonStatusBits3   equ $03ED        ; $F83ED
 LoadValue        equ $03EF        ; $F83EF
 Ic4Flags         equ $0400        ; $F8400
 EventSparkFlags  equ $0401        ; $F8401
-;                 bit 7: per-event spark state A, set with bit 3 by Isr_GPT_IC4OC5 when SwitchInputs2 bit 5 is set; reported on the bus
-;                 bit 6: per-event spark state B, set with bit 2 (the opposite of bit 7); reported on the bus
+;                 bit 7: not used in family A: no instruction sets, clears or tests it (no per-event spark report on the bus)
+;                 bit 6: not used in family A: no instruction sets, clears or tests it (no per-event spark report on the bus)
 ;                 bit 5: per-event history to be refilled (Isr_GPT_IC4OC5, cleared by EventTableCheck)
 ;                 bit 4: per-event spark restart: timers cleared (Isr_GPT_IC4OC5); EventSparkControl reads it
 ;                 bit 3: pairs with bit 7 (EventCorrections, EventSparkControl, SpeedDampControl)
 ;                 bit 2: pairs with bit 6 (EventCorrections, EventSparkControl, SpeedDampControl)
-;                 bit 0: input capture 4 edge was the first kind (TCTL2 bit 7 clear) (Isr_GPT_IC4OC5)
+;                 bit 0: not used in family A: no instruction sets, clears or tests it (no per-event spark report on the bus)
 EventSparkFlags2 equ $0402        ; $F8402
 ;                 bit 7: reference event since the last rpm update (CalcEngineRpm); SpeedDampControl reads it
 ;                 bit 6: input capture 4 edge of the second kind seen (Isr_GPT_IC4OC5); reported on the bus
@@ -1073,12 +1075,13 @@ SecurityFlags    equ $0459        ; $F8459
 ;                 bit 0: security status to be sent (CcdReceive, SecurityStatusCalc)
 SecurityMsgTimer equ $045A        ; $F845A
 BusMsgFlags      equ $045B        ; $F845B
-;                 bit 7: bus EEPROM write: second kind stored (set by BusEepromWrite; sent and cleared by CcdTxEepromMsg, cleared by PciBuildMessage)
+;                 bit 7: bus EEPROM write: second kind stored (set by BusEepromWrite; sent and cleared by CcdTransmit)
 ;                 bit 6: bus EEPROM write: first kind stored (BusEepromWrite)
-;                 bit 5: bus message $12 request taken (CcdReceive, PciReceive)
-;                 bit 2: bus receive acknowledged (BusRxAck)
-;                 bit 1: bus message $B2 sent: answer awaited (BusTxStart, Irq4BusHandler)
-;                 bit 0: engine-off time received from the bus (BusEngineOffTime); BatteryTempModel reads it
+;                 bit 5: bus message $12 request taken (CcdReceive); cleared by CcdTransmit
+;                 bit 4: bus message $B2 sent: answer awaited (set by BusTxStart, cleared by Irq4BusHandler); bit 1 in 05293190AC
+;                 bit 2: not used in family A: no instruction sets, clears or tests it
+;                 bit 1: bus security exchange step (CcdReceive): set when the received security byte is taken (SecurityFlags bit 7, or a value from $C9), cleared when an exchange starts and on each SecurityMsgTimer step; tested there before the next step
+;                 bit 0: engine-off time received from the bus (CcdReceive); BatteryTempInputs reads it
 BusMsg91Byte1    equ $045C        ; $F845C
 BusMsg91Byte2    equ $045D        ; $F845D
 CcdTxIndex       equ $0462        ; $F8462
@@ -1113,13 +1116,13 @@ ControlFlags943  equ $047E        ; $F847E
 ;                 bit 2: output toggled by EgrOutputTest, not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set
 ;                 bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
 ControlFlags944  equ $047F        ; $F847F
-;                 bit 7: set and cleared by DiagModeInit from ControlFlagsC39 bit 3 (opposite of PciFlags6 bit 7); QSPI driver bit, active low, output off when set; QSPI driver bit, active low, output off when set
+;                 bit 7: speed control lamp output (QSPI driver bit, active low, lamp on when clear): CruiseLampOutput clears it while IoCtl13 bit 7 is set, SpeedCtlState bit 7 is clear and SpeedCtlSetSpeed is non-zero, and sets it otherwise
 ;                 bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set
 ;                 bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test
 ;                 bit 3: second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted
 ;                 bit 2: EGR on when set (EgrEnable): the driver output (QSPI driver bit, active low) is then off, so the EGR solenoid is de-energized and passes vacuum to the EGR valve, probably; cleared with the engine stopped, before EgrOnDelay and on the EGR faults
-;                 bit 1: toggled by ActuatorTestMain, not read; QSPI driver bit, active low, output off when set; QSPI driver bit, active low, output off when set
-;                 bit 0: starter relay output off when set (StarterCut, QSPI driver bit, active low): set while the engine runs or with the transmission in gear, cleared below StarterCutRpm so the starter can crank
+;                 bit 1: QSPI driver output (active low, on when clear) driven by MilRequestControl from Count3s and EngineStateFlags bit 7, probably a timed lamp check; the output is not identified
+;                 bit 0: lamp output of MilLampOutput (QSPI driver bit, active low, lamp on when clear), changed together with ControlFlagsC39 bit 3 while Options031D bits 0, 1 or 3 are set (otherwise the state goes on the bus through CcdTxA4); probably the check-engine lamp
 OutputStatusWord equ $0480        ; $F8480
 OutputStatusPrev equ $0482        ; $F8482
 AsdRelay940      equ $0484        ; $F8484
@@ -1149,10 +1152,10 @@ SciRxIndex       equ $04BA        ; $F84BA
 SciLogByte       equ $04BB        ; $F84BB
 SciErrors        equ $04BC        ; $F84BC
 DiagRamFlags     equ $04BD        ; $F84BD
-;                 bit 7: RAM session of type 1 open (DiagRamSession1, parameter 1)
-;                 bit 6: RAM session of type 2 open: seed sent (DiagRamSession1, DiagSeedSend)
-;                 bit 5: key accepted for session 1 (DiagRamSession2)
-;                 bit 4: key accepted for session 2 (DiagRamSession2)
+;                 bit 7: not used in family A: no instruction sets, clears or tests it (one RAM session only; the session-type and key bits of 05293190AC are absent)
+;                 bit 6: not used in family A: no instruction sets, clears or tests it (one RAM session only; the session-type and key bits of 05293190AC are absent)
+;                 bit 5: not used in family A: no instruction sets, clears or tests it (one RAM session only; the session-type and key bits of 05293190AC are absent)
+;                 bit 4: not used in family A: no instruction sets, clears or tests it (one RAM session only; the session-type and key bits of 05293190AC are absent)
 ;                 bit 3: reply byte 1 pending (DiagRamSession1)
 ;                 bit 2: reply byte 2 pending (DiagRamSession1)
 ;                 bit 1: reply word pending (DiagRamSession1)
@@ -1471,10 +1474,10 @@ IacAcFlags       equ $0649        ; $F8649
 ;                 bit 6: A/C clutch spark hold time reached (AcClutchSpark)
 ;                 bit 5: A/C clutch spark correction active (AcClutchSpark)
 ;                 bit 4: idle air A/C step applied (IdleTargetControl, AcCutLogic)
-;                 bit 3: A/C request from the transmission module on the bus (IdleTargetControl)
-;                 bit 2: bus message bit 5 (CcdReceive, PciReceive), read by IdleTargetControl
-;                 bit 1: rpm filter from the bus value (RpmIdleFilter, BusFlags9CE bit 6)
-;                 bit 0: A/C clutch spark rate step (AcClutchSpark, read by AcSparkRate)
+;                 bit 3: not used in family A: no instruction sets, clears or tests it (no bus A/C or rpm request)
+;                 bit 2: not used in family A: no instruction sets, clears or tests it (no bus A/C or rpm request)
+;                 bit 1: not used in family A: no instruction sets, clears or tests it (no bus A/C or rpm request)
+;                 bit 0: not used in family A: no instruction sets, clears or tests it (no bus A/C or rpm request)
 ShiftIdleDelay   equ $064A        ; $F864A
 TipInThrottleRef equ $064E        ; $F864E
 SparkStartTime   equ $0650        ; $F8650

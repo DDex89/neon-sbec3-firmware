@@ -1417,10 +1417,10 @@ L10EE6:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_10EE8 ($10EE8)
+; FuelLevelProcess ($10EE8)
 ; Called from: Reset
 ;---------------------------------------------------------------------------------------------------
-Sub_10EE8:
+FuelLevelProcess:
         LDAA    >Options031D
         BITA    #$0B
         BEQ     L10F68
@@ -1473,7 +1473,7 @@ L10F68:
         BITA    #$E0
         BNE     L10FAC
         BRCLR   >FaultMem13,Z,#$80,L10F7C                ; bit 7: fault row $97, no P-code
-        BRCLR   >FuelLevelFlags2,Z,#$40,L10FAC
+        BRCLR   >FuelLevelFlags2,Z,#$40,L10FAC           ; bit 6: fuel sender check done for this drive cycle (set by FuelSenderMonitor; it and FuelLevelProcess skip while set); bit 7 in 05293190AC
 L10F7C:
         LDAA    >FuelSenderFiltered,Z
         CMPA    $3D6A
@@ -2243,10 +2243,10 @@ L1173C:
         LDAB    <Baro,Z
         CMPB    #$B5
         BHI     L11748
-        BSET    >FuelLevelFlags2,Z,#$02                  ; bit 1: bus fuel level counted (FuelLevelProcess)
+        BSET    >FuelLevelFlags2,Z,#$02                  ; bit 1: barometric pressure at or below $B5, high altitude (set and cleared by BaroUpdate); the throttle, TCC, idle rpm, brake switch, MAP sensor and P/N or power steering switch monitors skip while set
         BRA     L1174C
 L11748:
-        BCLR    >FuelLevelFlags2,Z,#$02                  ; bit 1: bus fuel level counted (FuelLevelProcess)
+        BCLR    >FuelLevelFlags2,Z,#$02                  ; bit 1: barometric pressure at or below $B5, high altitude (set and cleared by BaroUpdate); the throttle, TCC, idle rpm, brake switch, MAP sensor and P/N or power steering switch monitors skip while set
 L1174C:
         RTS
 
@@ -2442,7 +2442,7 @@ L11986:
         BRA     L119DC
 L1199C:
         BRSET   >VacLeakFlags,Z,#$08,L119DC              ; bit 3: VSS pulse calculation hit a zero step (VssPulseCalc)
-        BRSET   >FuelLevelFlags2,Z,#$02,L119DC           ; bit 1: bus fuel level counted (FuelLevelProcess)
+        BRSET   >FuelLevelFlags2,Z,#$02,L119DC           ; bit 1: barometric pressure at or below $B5, high altitude (set and cleared by BaroUpdate); the throttle, TCC, idle rpm, brake switch, MAP sensor and P/N or power steering switch monitors skip while set
 L119A8:
         LDE     $0002,X
         LDAB    E,Z
@@ -2842,7 +2842,7 @@ L11DD2:
 L11DE0:
         LDAA    >RunTime,Z
         STAA    >CrankEvents,Z
-        BRSET   >SciLogFlags,Z,#$02,L11DFA               ; bit 1: SCI log mode bit (SciLogReceive)
+        BRSET   >SciLogFlags,Z,#$02,L11DFA               ; bit 1: not an SCI log bit here: set at Reset, cleared by Isr_GPT_IC1 (with CrankSyncFlags2 bit 5) on the first crank edge after MonStartDelay has run out; CalcEngineRpm and CamSensorMonitor wait for it to clear
         LDAB    >RefPeriod,Z
         CMPB    #$7F
         BCC     L11DFA
@@ -2975,7 +2975,7 @@ L11F6E:
         BRSET   >FaultSet12,Z,#$02,L1208C                ; bit 1: P1493
         BRSET   >FaultSet12,Z,#$04,L1208C                ; bit 2: P1492
         BRSET   >ChargeMonFlags,Z,#$02,L12052            ; bit 1: battery temperature model started (BatteryTempModel)
-        BRSET   >BusMsgFlags,Z,#$01,L11FAC               ; bit 0: engine-off time received from the bus (BusEngineOffTime); BatteryTempModel reads it
+        BRSET   >BusMsgFlags,Z,#$01,L11FAC               ; bit 0: engine-off time received from the bus (CcdReceive); BatteryTempInputs reads it
         LDAA    $3B,Z
         LDAB    >Count3s,Z
         CMPB    #$38
@@ -4142,7 +4142,7 @@ L12BEA:
         BCLR    $028A,Z,#$80
         BRSET   >Options0325,#$40,L12C20                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrFlowMonitor and others); clear in 05293013AC/14AC. In reviewed 05293013AC, ObdRequest has no direct Options0325 bit 6 entry gate
         BRCLR   >MonStatusEgrFlow,Z,#$20,L12C20
-        BRCLR   >ControlFlagsC39,Z,#$10,L12C20           ; bit 4: set at reset and by Sub_1F504 together with DiagStatusFlags bit 3; cleared by Sub_1F504 when DiagModeFlags bit 7 is set and by ClearFaultHistoryAndCurrentState. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.
+        BRCLR   >ControlFlagsC39,Z,#$10,L12C20           ; bit 4: set at reset and by ObdMonitorRecords together with DiagStatusFlags bit 3; cleared by ObdMonitorRecords when DiagModeFlags bit 7 is set and by ClearFaultHistoryAndCurrentState. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.
         BRCLR   >EgrMonFlags,Z,#$20,L12C1C               ; bit 5: EGR flow result below the pass window this test
         BRCLR   >EgrMonFlags,Z,#$02,L12C20               ; bit 1: EGR flow test conditions met, test started (EgrFlowMonitor)
         BRSET   <DiagStatusFlags,Z,#$02,L12C20           ; bit 1: current OBD monitor descriptor condition list at +$0C failed when evaluated (ObdMonitorMain)
@@ -4740,10 +4740,10 @@ Sub_132B4:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_132CC ($132CC)
+; CruiseLampOutput ($132CC)
 ; Called from: Reset
 ;---------------------------------------------------------------------------------------------------
-Sub_132CC:
+CruiseLampOutput:
         BRCLR   >Options031D,#$0A,L13302                 ; bit 3: hardware variant bit (HardwareCheck, GptRegisterCheck2, SparkEventCalc, FinishFuelPulse, RefPeriodUpdate, IdleTargetControl and others); bit 1: hardware variant bit (HardwareCheck, GptRegisterCheck3, SparkEventCalc, StartInjectorPulse, IdleTargetControl, SpeedCtlControl and others)
         BRCLR   >EquipmentFlags,Z,#$40,L132FE            ; bit 6: speed control fitted (EquipmentDetect, EquipmentProbe)
         BRSET   >EngineStateFlags,Z,#$80,L132E6          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
@@ -4756,10 +4756,10 @@ L132E6:
         LDAB    >SpeedCtlSetSpeed,Z
         BEQ     L132FE
 L132F8:
-        BCLR    >ControlFlags944,Z,#$80                  ; bit 7: set and cleared by DiagModeInit from ControlFlagsC39 bit 3 (opposite of PciFlags6 bit 7); QSPI driver bit, active low, output off when set; QSPI driver bit, active low, output off when set
+        BCLR    >ControlFlags944,Z,#$80                  ; bit 7: speed control lamp output (QSPI driver bit, active low, lamp on when clear): CruiseLampOutput clears it while IoCtl13 bit 7 is set, SpeedCtlState bit 7 is clear and SpeedCtlSetSpeed is non-zero, and sets it otherwise
         BRA     L13302
 L132FE:
-        BSET    >ControlFlags944,Z,#$80                  ; bit 7: set and cleared by DiagModeInit from ControlFlagsC39 bit 3 (opposite of PciFlags6 bit 7); QSPI driver bit, active low, output off when set; QSPI driver bit, active low, output off when set
+        BSET    >ControlFlags944,Z,#$80                  ; bit 7: speed control lamp output (QSPI driver bit, active low, lamp on when clear): CruiseLampOutput clears it while IoCtl13 bit 7 is set, SpeedCtlState bit 7 is clear and SpeedCtlSetSpeed is non-zero, and sets it otherwise
 L13302:
         RTS
 
@@ -5560,7 +5560,7 @@ TccMonitor:
         CMPA    $299E
         LBCS    L13D30
         BRSET   >VacLeakFlags,Z,#$08,L13D30              ; bit 3: VSS pulse calculation hit a zero step (VssPulseCalc)
-        BRSET   >FuelLevelFlags2,Z,#$02,L13D30           ; bit 1: bus fuel level counted (FuelLevelProcess)
+        BRSET   >FuelLevelFlags2,Z,#$02,L13D30           ; bit 1: barometric pressure at or below $B5, high altitude (set and cleared by BaroUpdate); the throttle, TCC, idle rpm, brake switch, MAP sensor and P/N or power steering switch monitors skip while set
         BRSET   >ControlFlags943,Z,#$20,L13CE8
         BRCLR   >TccMapDropFlags,Z,#$20,L13C64
         CLRB
@@ -11660,7 +11660,7 @@ L17C00:
         LDAA    #$7F
         STAA    >MilFaultCount,Z
 L17C0C:
-        BRCLR   >ControlFlagsC39,Z,#$10,L17C1A           ; bit 4: set at reset and by Sub_1F504 together with DiagStatusFlags bit 3; cleared by Sub_1F504 when DiagModeFlags bit 7 is set and by ClearFaultHistoryAndCurrentState. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.
+        BRCLR   >ControlFlagsC39,Z,#$10,L17C1A           ; bit 4: set at reset and by ObdMonitorRecords together with DiagStatusFlags bit 3; cleared by ObdMonitorRecords when DiagModeFlags bit 7 is set and by ClearFaultHistoryAndCurrentState. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.
         BRSET   $0284,Z,#$08,L17C1A
         ORAA    #$80
 L17C1A:
@@ -13365,7 +13365,7 @@ L18FB0:
 L18FB6:
         CLR     >SecurityMsgTimer,Z
 L18FBA:
-        BCLR    >BusMsgFlags,Z,#$02                      ; bit 1: bus message $B2 sent: answer awaited (BusTxStart, Irq4BusHandler)
+        BCLR    >BusMsgFlags,Z,#$02                      ; bit 1: bus security exchange step (CcdReceive): set when the received security byte is taken (SecurityFlags bit 7, or a value from $C9), cleared when an exchange starts and on each SecurityMsgTimer step; tested there before the next step
 L18FBE:
         BSET    >SecurityFlags,Z,#$41                    ; bit 6: security/SKIM message received recently (CcdReceive, PciReceive; cleared by SkimState); bit 0: security status to be sent (CcdReceive, SecurityStatusCalc)
         BRCLR   >SecurityStatus,Z,#$01,L1918A
@@ -13377,8 +13377,8 @@ L18FD0:
         LDAB    $0478,Z
         CMPB    #$12
         LBNE    L1918A
-        BRSET   >BusMsgFlags,Z,#$20,L1918A               ; bit 5: bus message $12 request taken (CcdReceive, PciReceive)
-        BSET    >BusMsgFlags,Z,#$20                      ; bit 5: bus message $12 request taken (CcdReceive, PciReceive)
+        BRSET   >BusMsgFlags,Z,#$20,L1918A               ; bit 5: bus message $12 request taken (CcdReceive); cleared by CcdTransmit
+        BSET    >BusMsgFlags,Z,#$20                      ; bit 5: bus message $12 request taken (CcdReceive); cleared by CcdTransmit
         LDAB    $01,Y
         STAB    >BusMsg91Byte1,Z
         LDAB    $02,Y
@@ -13473,7 +13473,7 @@ L190D6:
         LDAB    >Options031D
         BITB    #$0B
         LBNE    L1918A
-        BSET    >FuelLevelFlags2,Z,#$20
+        BSET    >FuelLevelFlags2,Z,#$20                  ; bit 5: fuel level received from the bus (CcdReceive, when Options031D bits 0, 1 and 3 are clear); FuelSenderMonitor waits for it; bit 0 in 05293190AC
         LDD     $01,Y
         STAA    >FuelSenderScaled,Z
         BRSET   >FaultSet13,Z,#$40,L19104                ; bit 6: fault row $96, no P-code
@@ -13497,7 +13497,7 @@ L19120:
         CLR     $047A,Z
         LDD     $01,Y
         STD     $0489,Z
-        BSET    >BusMsgFlags,Z,#$01                      ; bit 0: engine-off time received from the bus (BusEngineOffTime); BatteryTempModel reads it
+        BSET    >BusMsgFlags,Z,#$01                      ; bit 0: engine-off time received from the bus (CcdReceive); BatteryTempInputs reads it
         BRA     L1918A
 L19134:
         CMPA    #$7C
@@ -13564,7 +13564,7 @@ L191CA:
         BCS     L191FE
         BCLR    >SecurityFlags,Z,#$40                    ; bit 6: security/SKIM message received recently (CcdReceive, PciReceive; cleared by SkimState)
 L191F2:
-        BSET    >BusMsgFlags,Z,#$02                      ; bit 1: bus message $B2 sent: answer awaited (BusTxStart, Irq4BusHandler)
+        BSET    >BusMsgFlags,Z,#$02                      ; bit 1: bus security exchange step (CcdReceive): set when the received security byte is taken (SecurityFlags bit 7, or a value from $C9), cleared when an exchange starts and on each SecurityMsgTimer step; tested there before the next step
 L191F6:
         BITA    #$02
         BNE     L19256
@@ -13592,7 +13592,7 @@ L1921A:
 L1922E:
         BITA    #$02
         BNE     L19256
-        BRSET   >BusMsgFlags,Z,#$02,L191FA               ; bit 1: bus message $B2 sent: answer awaited (BusTxStart, Irq4BusHandler)
+        BRSET   >BusMsgFlags,Z,#$02,L191FA               ; bit 1: bus security exchange step (CcdReceive): set when the received security byte is taken (SecurityFlags bit 7, or a value from $C9), cleared when an exchange starts and on each SecurityMsgTimer step; tested there before the next step
 L19238:
         CMPB    #$14
         BCS     L1925A
@@ -13600,7 +13600,7 @@ L19238:
         BRA     L1925A
 L19242:
         BRSET   >SecurityFlags,Z,#$10,L19256             ; bit 4: security timer expired (SecurityState)
-        BCLR    >BusMsgFlags,Z,#$02                      ; bit 1: bus message $B2 sent: answer awaited (BusTxStart, Irq4BusHandler)
+        BCLR    >BusMsgFlags,Z,#$02                      ; bit 1: bus security exchange step (CcdReceive): set when the received security byte is taken (SecurityFlags bit 7, or a value from $C9), cleared when an exchange starts and on each SecurityMsgTimer step; tested there before the next step
         INC     >SecurityMsgTimer,Z
         BPL     L19256
         BSET    >SecurityFlags,Z,#$10                    ; bit 4: security timer expired (SecurityState)
@@ -13680,7 +13680,7 @@ L19312:
 ; Called from: Reset
 ;---------------------------------------------------------------------------------------------------
 BusEepromWrite:
-        BRCLR   >BusMsgFlags,Z,#$20,L193BA               ; bit 5: bus message $12 request taken (CcdReceive, PciReceive)
+        BRCLR   >BusMsgFlags,Z,#$20,L193BA               ; bit 5: bus message $12 request taken (CcdReceive); cleared by CcdTransmit
         BRSET   >BusMsg91Byte1,Z,#$40,L193B6
         BRSET   >BusMsg91Byte1,Z,#$80,L193B0
         BRSET   >EepromFlags,Z,#$80,L193BA               ; bit 7: EEPROM write requested: EepromData to EepromAddr (callers wait while it is set)
@@ -13738,7 +13738,7 @@ L193B0:
         BSET    >BusMsgFlags,Z,#$40                      ; bit 6: bus EEPROM write: first kind stored (BusEepromWrite)
         BRA     L193BA
 L193B6:
-        BSET    >BusMsgFlags,Z,#$80                      ; bit 7: bus EEPROM write: second kind stored (set by BusEepromWrite; sent and cleared by CcdTxEepromMsg, cleared by PciBuildMessage)
+        BSET    >BusMsgFlags,Z,#$80                      ; bit 7: bus EEPROM write: second kind stored (set by BusEepromWrite; sent and cleared by CcdTransmit)
 L193BA:
         RTS
 
@@ -14002,9 +14002,9 @@ L19606:
         SUBB    #$09
         BRA     L1964A
 L19630:
-        BRSET   >BusMsgFlags,Z,#$80,L19650               ; bit 7: bus EEPROM write: second kind stored (set by BusEepromWrite; sent and cleared by CcdTxEepromMsg, cleared by PciBuildMessage)
+        BRSET   >BusMsgFlags,Z,#$80,L19650               ; bit 7: bus EEPROM write: second kind stored (set by BusEepromWrite; sent and cleared by CcdTransmit)
         BRCLR   >BusMsgFlags,Z,#$40,L195B0               ; bit 6: bus EEPROM write: first kind stored (BusEepromWrite)
-        BCLR    >BusMsgFlags,Z,#$60                      ; bit 6: bus EEPROM write: first kind stored (BusEepromWrite); bit 5: bus message $12 request taken (CcdReceive, PciReceive)
+        BCLR    >BusMsgFlags,Z,#$60                      ; bit 6: bus EEPROM write: first kind stored (BusEepromWrite); bit 5: bus message $12 request taken (CcdReceive); cleared by CcdTransmit
         LDAB    >BusMsg91Byte1,Z
         ANDB    #$0F
         LSRB
@@ -14014,7 +14014,7 @@ L1964A:
         ABX
         BRA     L1965A
 L19650:
-        BCLR    >BusMsgFlags,Z,#$A0                      ; bit 7: bus EEPROM write: second kind stored (set by BusEepromWrite; sent and cleared by CcdTxEepromMsg, cleared by PciBuildMessage); bit 5: bus message $12 request taken (CcdReceive, PciReceive)
+        BCLR    >BusMsgFlags,Z,#$A0                      ; bit 7: bus EEPROM write: second kind stored (set by BusEepromWrite; sent and cleared by CcdTransmit); bit 5: bus message $12 request taken (CcdReceive); cleared by CcdTransmit
         LDX     #$84CE
         AIY     #$08
 L1965A:
@@ -14035,7 +14035,7 @@ L1966C:
 
 ;---------------------------------------------------------------------------------------------------
 ; CcdTxA4 ($19682)
-; Called from: SpeedCtlSwitchRead, Sub_1E63C (4 calls)
+; Called from: SpeedCtlSwitchRead, MilLampOutput (4 calls)
 ;---------------------------------------------------------------------------------------------------
 CcdTxA4:
         PSHM    CCR
@@ -14308,10 +14308,10 @@ L198A0:
         ORAA    #$40
         STAA    >CcdBusFlags,Z
         BRCLR   >CcdRxFlags,Z,#$80,L198D0                ; bit 7: CCD message sent with a receive copy pending (BusTxStart, Irq4BusHandler)
-        BSET    >BusMsgFlags,Z,#$10
+        BSET    >BusMsgFlags,Z,#$10                      ; bit 4: bus message $B2 sent: answer awaited (set by BusTxStart, cleared by Irq4BusHandler); bit 1 in 05293190AC
         BRA     L198D4
 L198D0:
-        BCLR    >BusMsgFlags,Z,#$10
+        BCLR    >BusMsgFlags,Z,#$10                      ; bit 4: bus message $B2 sent: answer awaited (set by BusTxStart, cleared by Irq4BusHandler); bit 1 in 05293190AC
 L198D4:
         BITA    #$02
         BNE     L198DE
@@ -14345,7 +14345,7 @@ Irq4BusHandler:
         BRSET   >CcdBusFlags,Z,#$10,L19A12               ; bit 4: echo mismatch or receive error: arbitration lost (Irq4BusHandler)
         LBRA    L19A0A
 L1993A:
-        BRCLR   >BusMsgFlags,Z,#$10,L19946
+        BRCLR   >BusMsgFlags,Z,#$10,L19946               ; bit 4: bus message $B2 sent: answer awaited (set by BusTxStart, cleared by Irq4BusHandler); bit 1 in 05293190AC
         LDY     #$8442
         BRA     L1994A
 L19946:
@@ -14371,8 +14371,8 @@ L19972:
         BNE     L19994
 L19978:
         BCLR    >CcdBusFlags,Z,#$02                      ; bit 1: message transmission running (Irq4BusHandler)
-        BRCLR   >BusMsgFlags,Z,#$10,L1998C
-        BCLR    >BusMsgFlags,Z,#$10
+        BRCLR   >BusMsgFlags,Z,#$10,L1998C               ; bit 4: bus message $B2 sent: answer awaited (set by BusTxStart, cleared by Irq4BusHandler); bit 1 in 05293190AC
+        BCLR    >BusMsgFlags,Z,#$10                      ; bit 4: bus message $B2 sent: answer awaited (set by BusTxStart, cleared by Irq4BusHandler); bit 1 in 05293190AC
         BCLR    >CcdRxFlags,Z,#$80                       ; bit 7: CCD message sent with a receive copy pending (BusTxStart, Irq4BusHandler)
         BRA     L19990
 L1998C:
@@ -17525,7 +17525,7 @@ FuelSenderMonitor:
         BITA    #$0B
         BNE     L1BBFA
         BRSET   >FaultSet0D,Z,#$02,L1BD2C                ; bit 1: P1695
-        BRCLR   >FuelLevelFlags2,Z,#$20,L1BD38
+        BRCLR   >FuelLevelFlags2,Z,#$20,L1BD38           ; bit 5: fuel level received from the bus (CcdReceive, when Options031D bits 0, 1 and 3 are clear); FuelSenderMonitor waits for it; bit 0 in 05293190AC
 L1BBFA:
         LDAA    >Count3s,Z
         CMPA    >FuelSenderReadTime
@@ -17569,7 +17569,7 @@ L1BC70:
         JSR     ReportFault
         LBRA    L1BD38
 L1BC7C:
-        BRSET   >FuelLevelFlags2,Z,#$40,L1BD38
+        BRSET   >FuelLevelFlags2,Z,#$40,L1BD38           ; bit 6: fuel sender check done for this drive cycle (set by FuelSenderMonitor; it and FuelLevelProcess skip while set); bit 7 in 05293190AC
         BRCLR   >EngineStateFlags,Z,#$80,L1BD38          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
         BRSET   >FaultSet05,Z,#$08,L1BD30                ; bit 3: P0500
         BRCLR   >SparkFlags,Z,#$20,L1BD38                ; bit 5: reference period short enough for running spark (RefPeriod below $00FF): surge and after-start spark, dwell
@@ -17624,17 +17624,17 @@ L1BD02:
         BCS     L1BD38
         BRA     L1BD1C
 L1BD14:
-        BSET    >FuelLevelFlags2,Z,#$40
+        BSET    >FuelLevelFlags2,Z,#$40                  ; bit 6: fuel sender check done for this drive cycle (set by FuelSenderMonitor; it and FuelLevelProcess skip while set); bit 7 in 05293190AC
         CLR     $3D,Z
         BRA     L1BD34
 L1BD1C:
-        BSET    >FuelLevelFlags2,Z,#$40
+        BSET    >FuelLevelFlags2,Z,#$40                  ; bit 6: fuel sender check done for this drive cycle (set by FuelSenderMonitor; it and FuelLevelProcess skip while set); bit 7 in 05293190AC
         CLR     $3D,Z
         LDY     #$3B16
         JSR     ReportFault
         BRA     L1BD34
 L1BD2C:
-        BSET    >FuelLevelFlags2,Z,#$40
+        BSET    >FuelLevelFlags2,Z,#$40                  ; bit 6: fuel sender check done for this drive cycle (set by FuelSenderMonitor; it and FuelLevelProcess skip while set); bit 7 in 05293190AC
 L1BD30:
         BCLR    >FaultSet13,Z,#$80                       ; bit 7: fault row $97, no P-code
 L1BD34:
@@ -19506,7 +19506,7 @@ L1D0DC:
 ; Called from: Reset
 ;---------------------------------------------------------------------------------------------------
 CamSensorMonitor:
-        BRCLR   >SciLogFlags,Z,#$02,L1D146               ; bit 1: SCI log mode bit (SciLogReceive)
+        BRCLR   >SciLogFlags,Z,#$02,L1D146               ; bit 1: not an SCI log bit here: set at Reset, cleared by Isr_GPT_IC1 (with CrankSyncFlags2 bit 5) on the first crank edge after MonStartDelay has run out; CalcEngineRpm and CamSensorMonitor wait for it to clear
         LDAA    #$20
         ORP     #$00E0
         STAA    >ADCTL1_L,Z
@@ -19606,7 +19606,7 @@ L1D1F6:
         CMPA    >VssCheckCount
         BLS     L1D228
         BRSET   >VacLeakFlags,Z,#$08,L1D228              ; bit 3: VSS pulse calculation hit a zero step (VssPulseCalc)
-        BRSET   >FuelLevelFlags2,Z,#$02,L1D228           ; bit 1: bus fuel level counted (FuelLevelProcess)
+        BRSET   >FuelLevelFlags2,Z,#$02,L1D228           ; bit 1: barometric pressure at or below $B5, high altitude (set and cleared by BaroUpdate); the throttle, TCC, idle rpm, brake switch, MAP sensor and P/N or power steering switch monitors skip while set
         BRSET   >FaultSet05,Z,#$08,L1D228                ; bit 3: P0500
         LDY     #$368E
         JSR     ReportFault
@@ -19808,10 +19808,10 @@ L1D414:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_1D41A ($1D41A)
+; MapSensorMonitor ($1D41A)
 ; Called from: Reset
 ;---------------------------------------------------------------------------------------------------
-Sub_1D41A:
+MapSensorMonitor:
         CLRB
         TBXK
         BRCLR   >EngineStateFlags,Z,#$80,L1D510          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
@@ -19840,7 +19840,7 @@ L1D468:
         CMPA    $01,X
         BCC     L1D480
         BRSET   >VacLeakFlags,Z,#$08,L1D480              ; bit 3: VSS pulse calculation hit a zero step (VssPulseCalc)
-        BRSET   >FuelLevelFlags2,Z,#$02,L1D480           ; bit 1: bus fuel level counted (FuelLevelProcess)
+        BRSET   >FuelLevelFlags2,Z,#$02,L1D480           ; bit 1: barometric pressure at or below $B5, high altitude (set and cleared by BaroUpdate); the throttle, TCC, idle rpm, brake switch, MAP sensor and P/N or power steering switch monitors skip while set
         LDY     #$36B6
         JSR     ReportFault
 L1D480:
@@ -20288,10 +20288,10 @@ L1D98E:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_1D990 ($1D990)
+; IdleRpmMonitor ($1D990)
 ; Called from: Reset
 ;---------------------------------------------------------------------------------------------------
-Sub_1D990:
+IdleRpmMonitor:
         BRCLR   >Options032D,#$80,L1D9E8                 ; bit 7: idle rpm monitor on (IdleRpmMonitor)
         JSR     Sub_1DA76
         BCC     L1D9E8
@@ -20361,8 +20361,8 @@ L1DA32:
         BRA     L1DA74
 L1DA54:
         BRSET   >VacLeakFlags,Z,#$08,L1DA70              ; bit 3: VSS pulse calculation hit a zero step (VssPulseCalc)
-        BRSET   >FuelLevelFlags2,Z,#$02,L1DA70           ; bit 1: bus fuel level counted (FuelLevelProcess)
-        BRSET   >FuelLevelFlags2,Z,#$04,L1DA70           ; bit 2: fuel level outside the monitor window (MonitorEnable)
+        BRSET   >FuelLevelFlags2,Z,#$02,L1DA70           ; bit 1: barometric pressure at or below $B5, high altitude (set and cleared by BaroUpdate); the throttle, TCC, idle rpm, brake switch, MAP sensor and P/N or power steering switch monitors skip while set
+        BRSET   >FuelLevelFlags2,Z,#$04,L1DA70           ; bit 2: battery temperature below $79 at reset (set by Reset); IdleRpmMonitor does not report while set
         LDY     #$3A94
         JSR     ReportFault
         BRA     L1DA74
@@ -20373,7 +20373,7 @@ L1DA74:
 
 ;---------------------------------------------------------------------------------------------------
 ; Sub_1DA76 ($1DA76)
-; Called from: Sub_1D990 (2 calls)
+; Called from: IdleRpmMonitor (2 calls)
 ;---------------------------------------------------------------------------------------------------
 Sub_1DA76:
         BRCLR   >EngineStateFlags,Z,#$80,L1DB18          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
@@ -20549,7 +20549,7 @@ Sub_1DC56:
         BRSET   >CamCrankFlags,Z,#$80,L1DCCC             ; bit 7: park/neutral switch monitor done this drive cycle (PnSwitchMonitor)
         BRCLR   >SwitchInputs2,Z,#$20,L1DCCC             ; bit 5: park/neutral switch (gear state, starter cut, park/neutral monitor)
         BRSET   >VacLeakFlags,Z,#$08,L1DCC8              ; bit 3: VSS pulse calculation hit a zero step (VssPulseCalc)
-        BRSET   >FuelLevelFlags2,Z,#$02,L1DCC8           ; bit 1: bus fuel level counted (FuelLevelProcess)
+        BRSET   >FuelLevelFlags2,Z,#$02,L1DCC8           ; bit 1: barometric pressure at or below $B5, high altitude (set and cleared by BaroUpdate); the throttle, TCC, idle rpm, brake switch, MAP sensor and P/N or power steering switch monitors skip while set
         BRSET   >SystemFlags00A,Z,#$20,L1DCCC            ; bit 5: power-down EEPROM work running (CheckPowerDown); MapKeyOnCheck and PnSwitchMonitor read it
         CLRA
         LDAB    >VehicleSpeedCoarse,Z
@@ -20580,7 +20580,7 @@ Sub_1DCD2:
         BRSET   >Options0325,#$20,L1DD4E                 ; bit 5: manual transmission: the gear state, park/neutral and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, IdleRpmTarget and others); set in 05293013AC
         BRCLR   >EngineStateFlags,Z,#$80,L1DD4E          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
         BRSET   >VacLeakFlags,Z,#$08,L1DD4E              ; bit 3: VSS pulse calculation hit a zero step (VssPulseCalc)
-        BRSET   >FuelLevelFlags2,Z,#$02,L1DD4E           ; bit 1: bus fuel level counted (FuelLevelProcess)
+        BRSET   >FuelLevelFlags2,Z,#$02,L1DD4E           ; bit 1: barometric pressure at or below $B5, high altitude (set and cleared by BaroUpdate); the throttle, TCC, idle rpm, brake switch, MAP sensor and P/N or power steering switch monitors skip while set
         CLRA
         BRSET   >SwitchInputs2,Z,#$20,L1DD4A             ; bit 5: park/neutral switch (gear state, starter cut, park/neutral monitor)
         BRSET   >FaultSet0F,Z,#$04,L1DD4A                ; bit 2: P1899
@@ -20698,7 +20698,7 @@ PspSwitchMonitor:
         CMPB    $25D8
         BCS     L1DE44
         BRSET   >VacLeakFlags,Z,#$08,L1DE3C              ; bit 3: VSS pulse calculation hit a zero step (VssPulseCalc)
-        BRSET   >FuelLevelFlags2,Z,#$02,L1DE3C           ; bit 1: bus fuel level counted (FuelLevelProcess)
+        BRSET   >FuelLevelFlags2,Z,#$02,L1DE3C           ; bit 1: barometric pressure at or below $B5, high altitude (set and cleared by BaroUpdate); the throttle, TCC, idle rpm, brake switch, MAP sensor and P/N or power steering switch monitors skip while set
         LDY     #$39AE
         JSR     ReportFault
         BRA     L1DE48
@@ -21045,7 +21045,7 @@ BrakeSwitchMonitor:
         BRCLR   >EngineStateFlags,Z,#$80,L1E2AE          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
         BRCLR   >DriveFlags,Z,#$20,L1E2AE                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         BRSET   >VacLeakFlags,Z,#$08,L1E2AE              ; bit 3: VSS pulse calculation hit a zero step (VssPulseCalc)
-        BRSET   >FuelLevelFlags2,Z,#$02,L1E2AE           ; bit 1: bus fuel level counted (FuelLevelProcess)
+        BRSET   >FuelLevelFlags2,Z,#$02,L1E2AE           ; bit 1: barometric pressure at or below $B5, high altitude (set and cleared by BaroUpdate); the throttle, TCC, idle rpm, brake switch, MAP sensor and P/N or power steering switch monitors skip while set
         BRSET   >SwitchInputs,Z,#$01,L1E236              ; bit 0: brake switch (BrakeSwitchMonitor, idle, speed damping, purge test)
         LDAA    >VehicleSpeed,Z
         CMPA    $25AE
@@ -21222,7 +21222,7 @@ L1E3CA:
 
 ;---------------------------------------------------------------------------------------------------
 ; ReportPass ($1E3CC)
-; Called from: ProcessCoolantTemp, AcPressureSensor, ThrottleInputs, VssMonitor, Sub_1D41A (11 calls)
+; Called from: ProcessCoolantTemp, AcPressureSensor, ThrottleInputs, VssMonitor, MapSensorMonitor (11 calls)
 ;---------------------------------------------------------------------------------------------------
 ReportPass:
         PSHM    D
@@ -21297,7 +21297,7 @@ L1E44E:
 ClearFaultHistoryAndCurrentState:
         PSHM    X,K
         BCLR    >CamCrankFlags,Z,#$01
-        BCLR    >ControlFlagsC39,Z,#$10                  ; bit 4: set at reset and by Sub_1F504 together with DiagStatusFlags bit 3; cleared by Sub_1F504 when DiagModeFlags bit 7 is set and by ClearFaultHistoryAndCurrentState. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.
+        BCLR    >ControlFlagsC39,Z,#$10                  ; bit 4: set at reset and by ObdMonitorRecords together with DiagStatusFlags bit 3; cleared by ObdMonitorRecords when DiagModeFlags bit 7 is set and by ClearFaultHistoryAndCurrentState. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.
         TZX
         LDX     #$8078
 L1E460:
@@ -21331,7 +21331,7 @@ L1E490:
         EORB    #$10
         STAB    >ControlFlagsC39,Z
         PULM    CCR
-        JSR     Sub_1E63C
+        JSR     MilLampOutput
         LDAA    $019C,Z
         DECA
         BITA    #$0F
@@ -21419,10 +21419,10 @@ L1E56E:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_1E570 ($1E570)
+; MilRequestControl ($1E570)
 ; Called from: Reset
 ;---------------------------------------------------------------------------------------------------
-Sub_1E570:
+MilRequestControl:
         LDAB    >ControlFlagsC39,Z
         BRCLR   >MilRequestFlags,Z,#$03,L1E594
         BRCLR   >MilRequestFlags,Z,#$01,L1E630
@@ -21431,12 +21431,12 @@ Sub_1E570:
         LDAA    #$28
         STAA    >DiagModeFlags,Z
         EORB    #$10
-        LBRA    Sub_1E63C
+        LBRA    MilLampOutput
 L1E594:
         BRSET   >EngineStateFlags,Z,#$80,L1E5E8          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
         TST     >Count3s,Z
         BEQ     L1E5E2
-        BSET    >ControlFlags944,Z,#$02                  ; bit 1: toggled by ActuatorTestMain, not read; QSPI driver bit, active low, output off when set; QSPI driver bit, active low, output off when set
+        BSET    >ControlFlags944,Z,#$02                  ; bit 1: QSPI driver output (active low, on when clear) driven by MilRequestControl from Count3s and EngineStateFlags bit 7, probably a timed lamp check; the output is not identified
         BITB    #$80
         BEQ     L1E5B2
         LDAA    #$02
@@ -21460,29 +21460,29 @@ L1E5CC:
         LDAA    #$36
         STAA    >DiagModeFlags,Z
         EORB    #$10
-        BRA     Sub_1E63C
+        BRA     MilLampOutput
 L1E5E2:
-        BCLR    >ControlFlags944,Z,#$02                  ; bit 1: toggled by ActuatorTestMain, not read; QSPI driver bit, active low, output off when set; QSPI driver bit, active low, output off when set
+        BCLR    >ControlFlags944,Z,#$02                  ; bit 1: QSPI driver output (active low, on when clear) driven by MilRequestControl from Count3s and EngineStateFlags bit 7, probably a timed lamp check; the output is not identified
         BRA     L1E630
 L1E5E8:
         LDE     >Count3s,Z
         CPE     #$0003
         BHI     L1E5FC
-        BSET    >ControlFlags944,Z,#$02                  ; bit 1: toggled by ActuatorTestMain, not read; QSPI driver bit, active low, output off when set; QSPI driver bit, active low, output off when set
+        BSET    >ControlFlags944,Z,#$02                  ; bit 1: QSPI driver output (active low, on when clear) driven by MilRequestControl from Count3s and EngineStateFlags bit 7, probably a timed lamp check; the output is not identified
         BRA     L1E62C
         dc.b    $17,$28,$C0,$08
 L1E5FC:
         BRSET   >ChargeMonFlags,Z,#$04,L1E608            ; bit 2: battery voltage low (BattLowVolts for BattLowSetCount passes, BatteryLowFlag); charge lamp
         BRCLR   >ChargeMonFlags,Z,#$01,L1E60E            ; bit 0: a fault with the charge-lamp flag was reported (ReportFault); charge lamp request
 L1E608:
-        BCLR    >ControlFlags944,Z,#$02                  ; bit 1: toggled by ActuatorTestMain, not read; QSPI driver bit, active low, output off when set; QSPI driver bit, active low, output off when set
+        BCLR    >ControlFlags944,Z,#$02                  ; bit 1: QSPI driver output (active low, on when clear) driven by MilRequestControl from Count3s and EngineStateFlags bit 7, probably a timed lamp check; the output is not identified
         BRA     L1E612
 L1E60E:
-        BSET    >ControlFlags944,Z,#$02                  ; bit 1: toggled by ActuatorTestMain, not read; QSPI driver bit, active low, output off when set; QSPI driver bit, active low, output off when set
+        BSET    >ControlFlags944,Z,#$02                  ; bit 1: QSPI driver output (active low, on when clear) driven by MilRequestControl from Count3s and EngineStateFlags bit 7, probably a timed lamp check; the output is not identified
 L1E612:
         BRSET   >Options0325,#$40,L1E620                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrFlowMonitor and others); clear in 05293013AC/14AC. In reviewed 05293013AC, ObdRequest has no direct Options0325 bit 6 entry gate
         BRSET   <DiagStatusFlags,Z,#$80,L1E670           ; bit 7: fault with a MIL request being processed, probably (ObdFaultProcess, cleared by the MIL status reset)
-        BRSET   <DiagStatusFlags,Z,#$08,L1E630           ; bit 3: misfire record taken (MisfireCount), cleared by the MIL status reset and DiagModeTimer
+        BRSET   <DiagStatusFlags,Z,#$08,L1E630           ; bit 3: set by ObdMonitorRecords together with ControlFlagsC39 bit 4, cleared there and by MonitorFlagsClear and ObdResetInit; read by MilRequestControl (not MisfireCount, which uses bit 4)
 L1E620:
         BRSET   $0284,Z,#$08,L1E630
         BRSET   >CamCrankFlags,Z,#$01,L1E630
@@ -21493,20 +21493,20 @@ L1E630:
         ORAB    #$10
 L1E632:
         STAB    >ControlFlagsC39,Z
-        BRA     Sub_1E63C
+        BRA     MilLampOutput
 
 ;---------------------------------------------------------------------------------------------------
 ; Sub_1E638 ($1E638)
-; Called from: Reset, Sub_1F504 (3 calls)
+; Called from: Reset, ObdMonitorRecords (3 calls)
 ;---------------------------------------------------------------------------------------------------
 Sub_1E638:
         LDAB    >ControlFlagsC39,Z
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_1E63C ($1E63C)
+; MilLampOutput ($1E63C)
 ; Called from: ClearFaultHistoryAndCurrentState
 ;---------------------------------------------------------------------------------------------------
-Sub_1E63C:
+MilLampOutput:
         BITB    #$10
         BNE     L1E656
         BITB    #$08
@@ -21514,7 +21514,7 @@ Sub_1E63C:
         ANDB    #$F7
         STAB    >ControlFlagsC39,Z
         BRCLR   >Options031D,#$0B,L1E66C                 ; bit 3: hardware variant bit (HardwareCheck, GptRegisterCheck2, SparkEventCalc, FinishFuelPulse, RefPeriodUpdate, IdleTargetControl and others); bit 1: hardware variant bit (HardwareCheck, GptRegisterCheck3, SparkEventCalc, StartInjectorPulse, IdleTargetControl, SpeedCtlControl and others); bit 0: hardware variant bit (HardwareCheck, GptRegisterCheck3, SparkEventCalc, StartInjectorPulse, KnockSample, QspiOutputStatus and others)
-        BSET    >ControlFlags944,Z,#$01                  ; bit 0: starter relay output off when set (StarterCut, QSPI driver bit, active low): set while the engine runs or with the transmission in gear, cleared below StarterCutRpm so the starter can crank
+        BSET    >ControlFlags944,Z,#$01                  ; bit 0: lamp output of MilLampOutput (QSPI driver bit, active low, lamp on when clear), changed together with ControlFlagsC39 bit 3 while Options031D bits 0, 1 or 3 are set (otherwise the state goes on the bus through CcdTxA4); probably the check-engine lamp
         BRA     L1E670
 L1E656:
         BITB    #$08
@@ -21522,7 +21522,7 @@ L1E656:
         ORAB    #$08
         STAB    >ControlFlagsC39,Z
         BRCLR   >Options031D,#$0B,L1E66C                 ; bit 3: hardware variant bit (HardwareCheck, GptRegisterCheck2, SparkEventCalc, FinishFuelPulse, RefPeriodUpdate, IdleTargetControl and others); bit 1: hardware variant bit (HardwareCheck, GptRegisterCheck3, SparkEventCalc, StartInjectorPulse, IdleTargetControl, SpeedCtlControl and others); bit 0: hardware variant bit (HardwareCheck, GptRegisterCheck3, SparkEventCalc, StartInjectorPulse, KnockSample, QspiOutputStatus and others)
-        BCLR    >ControlFlags944,Z,#$01                  ; bit 0: starter relay output off when set (StarterCut, QSPI driver bit, active low): set while the engine runs or with the transmission in gear, cleared below StarterCutRpm so the starter can crank
+        BCLR    >ControlFlags944,Z,#$01                  ; bit 0: lamp output of MilLampOutput (QSPI driver bit, active low, lamp on when clear), changed together with ControlFlagsC39 bit 3 while Options031D bits 0, 1 or 3 are set (otherwise the state goes on the bus through CcdTxA4); probably the check-engine lamp
         BRA     L1E670
 L1E66C:
         JSR     CcdTxA4
@@ -21532,7 +21532,7 @@ L1E670:
         BRCLR   >EngineStateFlags,Z,#$80,L1E68A          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
         TST     $9F,Z
         BNE     L1E68A
-        BSET    >ControlFlags944,Z,#$01                  ; bit 0: starter relay output off when set (StarterCut, QSPI driver bit, active low): set while the engine runs or with the transmission in gear, cleared below StarterCutRpm so the starter can crank
+        BSET    >ControlFlags944,Z,#$01                  ; bit 0: lamp output of MilLampOutput (QSPI driver bit, active low, lamp on when clear), changed together with ControlFlagsC39 bit 3 while Options031D bits 0, 1 or 3 are set (otherwise the state goes on the bus through CcdTxA4); probably the check-engine lamp
 L1E68A:
         RTS
 
@@ -22472,7 +22472,7 @@ ObdMonitorMain:
         LDD     >Count3s,Z
         CPD     #$0008
         LBCS    L1F25C
-        LBSR    Sub_1F504
+        LBSR    ObdMonitorRecords
         TPD
         TBXK
         LDX     #$F006
@@ -22500,7 +22500,7 @@ L1F19E:
         CPX     #$F10A
         BCS     L1F230
 L1F1E8:
-        BRSET   >ControlFlagsC39,Z,#$10,L1F1F2           ; bit 4: set at reset and by Sub_1F504 together with DiagStatusFlags bit 3; cleared by Sub_1F504 when DiagModeFlags bit 7 is set and by ClearFaultHistoryAndCurrentState. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.
+        BRSET   >ControlFlagsC39,Z,#$10,L1F1F2           ; bit 4: set at reset and by ObdMonitorRecords together with DiagStatusFlags bit 3; cleared by ObdMonitorRecords when DiagModeFlags bit 7 is set and by ClearFaultHistoryAndCurrentState. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.
         BRCLR   <DiagStatusFlags,Z,#$80,L1F20E           ; bit 7: fault with a MIL request being processed, probably (ObdFaultProcess, cleared by the MIL status reset)
 L1F1F2:
         CLRB
@@ -22734,7 +22734,7 @@ MisfireFaultRecord:
         TST     <FreezeFrameFault,Z
         LBEQ    L1F4A6
         BRSET   <DiagStatusFlags,Z,#$80,L1F430           ; bit 7: fault with a MIL request being processed, probably (ObdFaultProcess, cleared by the MIL status reset)
-        BRCLR   >ControlFlagsC39,Z,#$10,L1F438           ; bit 4: set at reset and by Sub_1F504 together with DiagStatusFlags bit 3; cleared by Sub_1F504 when DiagModeFlags bit 7 is set and by ClearFaultHistoryAndCurrentState. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.
+        BRCLR   >ControlFlagsC39,Z,#$10,L1F438           ; bit 4: set at reset and by ObdMonitorRecords together with DiagStatusFlags bit 3; cleared by ObdMonitorRecords when DiagModeFlags bit 7 is set and by ClearFaultHistoryAndCurrentState. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.
 L1F430:
         LDAB    #$80
         STAB    <MisfireRecordD9,Z
@@ -22844,10 +22844,10 @@ L1F4F8:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_1F504 ($1F504)
+; ObdMonitorRecords ($1F504)
 ; Called from: ObdMonitorMain
 ;---------------------------------------------------------------------------------------------------
-Sub_1F504:
+ObdMonitorRecords:
         BRSET   >MonEnableFlags2,Z,#$80,L1F5CE           ; bit 7: monitor data valid for this drive cycle (MonEnableCheck); read by many monitors
         BRCLR   <MonRecordB7,Z,#$02,L1F54E
         LDAA    >DiagModeFlags,Z
@@ -22890,8 +22890,8 @@ L1F560:
 L1F56C:
         BRCLR   <DiagStatusFlags,Z,#$80,L1F5CE           ; bit 7: fault with a MIL request being processed, probably (ObdFaultProcess, cleared by the MIL status reset)
         BRCLR   >DiagModeFlags,Z,#$80,L1F584
-        BCLR    <DiagStatusFlags,Z,#$08                  ; bit 3: misfire record taken (MisfireCount), cleared by the MIL status reset and DiagModeTimer
-        BCLR    >ControlFlagsC39,Z,#$10                  ; bit 4: set at reset and by Sub_1F504 together with DiagStatusFlags bit 3; cleared by Sub_1F504 when DiagModeFlags bit 7 is set and by ClearFaultHistoryAndCurrentState. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.
+        BCLR    <DiagStatusFlags,Z,#$08                  ; bit 3: set by ObdMonitorRecords together with ControlFlagsC39 bit 4, cleared there and by MonitorFlagsClear and ObdResetInit; read by MilRequestControl (not MisfireCount, which uses bit 4)
+        BCLR    >ControlFlagsC39,Z,#$10                  ; bit 4: set at reset and by ObdMonitorRecords together with DiagStatusFlags bit 3; cleared by ObdMonitorRecords when DiagModeFlags bit 7 is set and by ClearFaultHistoryAndCurrentState. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.
         JSR     Sub_1E638
         BRA     L1F5CE
 L1F584:
@@ -22919,8 +22919,8 @@ L1F594:
         BCLR    <MonRecordB7,Z,#$08
         BRA     L1F5CE
 L1F5C2:
-        BSET    <DiagStatusFlags,Z,#$08                  ; bit 3: misfire record taken (MisfireCount), cleared by the MIL status reset and DiagModeTimer
-        BSET    >ControlFlagsC39,Z,#$10                  ; bit 4: set at reset and by Sub_1F504 together with DiagStatusFlags bit 3; cleared by Sub_1F504 when DiagModeFlags bit 7 is set and by ClearFaultHistoryAndCurrentState. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.
+        BSET    <DiagStatusFlags,Z,#$08                  ; bit 3: set by ObdMonitorRecords together with ControlFlagsC39 bit 4, cleared there and by MonitorFlagsClear and ObdResetInit; read by MilRequestControl (not MisfireCount, which uses bit 4)
+        BSET    >ControlFlagsC39,Z,#$10                  ; bit 4: set at reset and by ObdMonitorRecords together with DiagStatusFlags bit 3; cleared by ObdMonitorRecords when DiagModeFlags bit 7 is set and by ClearFaultHistoryAndCurrentState. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.
         JSR     Sub_1E638
 L1F5CE:
         RTS
@@ -23477,7 +23477,7 @@ ObdFaultProcess:
         LBRA    L1FB92
 L1FA72:
         BRSET   >MonEnableFlags2,Z,#$80,L1FAF4           ; bit 7: monitor data valid for this drive cycle (MonEnableCheck); read by many monitors
-        BRSET   >ControlFlagsC39,Z,#$10,L1FA82           ; bit 4: set at reset and by Sub_1F504 together with DiagStatusFlags bit 3; cleared by Sub_1F504 when DiagModeFlags bit 7 is set and by ClearFaultHistoryAndCurrentState. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.
+        BRSET   >ControlFlagsC39,Z,#$10,L1FA82           ; bit 4: set at reset and by ObdMonitorRecords together with DiagStatusFlags bit 3; cleared by ObdMonitorRecords when DiagModeFlags bit 7 is set and by ClearFaultHistoryAndCurrentState. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.
         BRCLR   <DiagStatusFlags,Z,#$80,L1FA8E           ; bit 7: fault with a MIL request being processed, probably (ObdFaultProcess, cleared by the MIL status reset)
 L1FA82:
         BRCLR   $0000,Y,#$20,L1FA8E
@@ -23739,7 +23739,7 @@ L1FCE6:
         LBRA    L1FC70
 L1FCEE:
         LBSR    ObdRecordFlags
-        BCLR    <DiagStatusFlags,Z,#$5F                  ; bit 6: a fault aged out this pass, probably (ObdFaultAging); bit 4: misfire record taken (MisfireCount), cleared by DiagModeTimer; bit 3: misfire record taken (MisfireCount), cleared by the MIL status reset and DiagModeTimer; bit 2: freeze frame to be updated (ObdFaultProcess); bit 1: current OBD monitor descriptor condition list at +$0C failed when evaluated (ObdMonitorMain); bit 0: current OBD monitor descriptor condition list at +$0A failed (ObdMonitorMain)
+        BCLR    <DiagStatusFlags,Z,#$5F                  ; bit 6: a fault aged out this pass, probably (ObdFaultAging); bit 4: misfire record taken (MisfireCount), cleared by DiagModeTimer; bit 3: set by ObdMonitorRecords together with ControlFlagsC39 bit 4, cleared there and by MonitorFlagsClear and ObdResetInit; read by MilRequestControl (not MisfireCount, which uses bit 4); bit 2: freeze frame to be updated (ObdFaultProcess); bit 1: current OBD monitor descriptor condition list at +$0C failed when evaluated (ObdMonitorMain); bit 0: current OBD monitor descriptor condition list at +$0A failed (ObdMonitorMain)
         BCLR    <MonRecordB4,Z,#$80
         BCLR    <MonRecordB8,Z,#$80
         BCLR    <MonRecordBC,Z,#$80
@@ -23840,7 +23840,7 @@ MonitorFlagsClear:
         CLR     $0126,Z
         CLR     >LdpStrokeResult,Z
         CLR     >LdpResultFlags,Z
-        BCLR    <DiagStatusFlags,Z,#$98                  ; bit 7: fault with a MIL request being processed, probably (ObdFaultProcess, cleared by the MIL status reset); bit 4: misfire record taken (MisfireCount), cleared by DiagModeTimer; bit 3: misfire record taken (MisfireCount), cleared by the MIL status reset and DiagModeTimer
+        BCLR    <DiagStatusFlags,Z,#$98                  ; bit 7: fault with a MIL request being processed, probably (ObdFaultProcess, cleared by the MIL status reset); bit 4: misfire record taken (MisfireCount), cleared by DiagModeTimer; bit 3: set by ObdMonitorRecords together with ControlFlagsC39 bit 4, cleared there and by MonitorFlagsClear and ObdResetInit; read by MilRequestControl (not MisfireCount, which uses bit 4)
         CLR     <MisfireRecordD9,Z
         LBSR    ObdReadiness
         RTS

@@ -2129,18 +2129,18 @@ L1167C:
 ; BusRpmHoldTimer).
 ;---------------------------------------------------------------------------------------------------
 BusRpmHold:
-        BRSET   >IacAcFlags,Z,#$02,L1168A                ; bit 1: rpm filter from the bus value (RpmIdleFilter, BusFlags9CE bit 6)
+        BRSET   >IacAcFlags,Z,#$02,L1168A                ; bit 1: used only by BusRpmHold, which sets, clears and tests it (RpmIdleFilter of 05293190AC is not in this family)
         TST     >IacAcBusTimer,Z
         BEQ     L11696
 L1168A:
         BRCLR   >BusFlags9CE,Z,#$40,L11696
-        BSET    >IacAcFlags,Z,#$02                       ; bit 1: rpm filter from the bus value (RpmIdleFilter, BusFlags9CE bit 6)
+        BSET    >IacAcFlags,Z,#$02                       ; bit 1: used only by BusRpmHold, which sets, clears and tests it (RpmIdleFilter of 05293190AC is not in this family)
         BRA     L1169A
 L11696:
-        BCLR    >IacAcFlags,Z,#$02                       ; bit 1: rpm filter from the bus value (RpmIdleFilter, BusFlags9CE bit 6)
+        BCLR    >IacAcFlags,Z,#$02                       ; bit 1: used only by BusRpmHold, which sets, clears and tests it (RpmIdleFilter of 05293190AC is not in this family)
 L1169A:
         LDAA    #$AA
-        BRSET   >IacAcFlags,Z,#$02,L116B2                ; bit 1: rpm filter from the bus value (RpmIdleFilter, BusFlags9CE bit 6)
+        BRSET   >IacAcFlags,Z,#$02,L116B2                ; bit 1: used only by BusRpmHold, which sets, clears and tests it (RpmIdleFilter of 05293190AC is not in this family)
         CLRA
         BRCLR   >BusFlags9CE,Z,#$C0,L116B2
         LDAA    >BusRpmHoldTimer,Z
@@ -2255,7 +2255,7 @@ L118A0:
 L118A6:
         CLR     >SecurityMsgTimer,Z
 L118AA:
-        BCLR    >BusMsgFlags,Z,#$02                      ; bit 1: bus message $B2 sent: answer awaited (BusTxStart, Irq4BusHandler)
+        BCLR    >BusMsgFlags,Z,#$02                      ; bit 1: bus security exchange step (SecurityExchange; also cleared by CcdReceive): set when the received security byte is taken (SecurityFlags bit 7, or a value from $C9), cleared when an exchange starts and on each SecurityMsgTimer step; tested before the next step
 L118AE:
         CLR     $0530,Z
         BSET    >SecurityFlags,Z,#$41                    ; bit 6: security/SKIM message received recently (CcdReceive, PciReceive; cleared by SkimState); bit 0: security status to be sent (CcdReceive, SecurityStatusCalc)
@@ -2266,8 +2266,8 @@ L118BA:
         LDAB    $06D7,Z
         CMPB    #$12
         LBNE    L11A98
-        BRSET   >BusMsgFlags,Z,#$20,L11A98               ; bit 5: bus message $12 request taken (CcdReceive, PciReceive)
-        BSET    >BusMsgFlags,Z,#$20                      ; bit 5: bus message $12 request taken (CcdReceive, PciReceive)
+        BRSET   >BusMsgFlags,Z,#$20,L11A98               ; bit 5: bus message $12 request taken (CcdReceive); cleared by CcdTransmit
+        BSET    >BusMsgFlags,Z,#$20                      ; bit 5: bus message $12 request taken (CcdReceive); cleared by CcdTransmit
         LDAB    $01,Y
         STAB    >BusMsg91Byte1,Z
         LDAB    $02,Y
@@ -2389,7 +2389,7 @@ L11A14:
         CLR     $0530,Z
         LDD     $01,Y
         STD     $06C4,Z
-        BSET    >BusMsgFlags,Z,#$01                      ; bit 0: engine-off time received from the bus (BusEngineOffTime); BatteryTempModel reads it
+        BSET    >BusMsgFlags,Z,#$01                      ; bit 0: engine-off time received from the bus: set by CcdReceive, never tested in family C
         BRA     L11A98
 L11A28:
         CMPA    #$7C
@@ -2557,7 +2557,7 @@ L11BAE:
         BCS     L11BE2
         BCLR    >SecurityFlags,Z,#$40                    ; bit 6: security/SKIM message received recently (CcdReceive, PciReceive; cleared by SkimState)
 L11BD6:
-        BSET    >BusMsgFlags,Z,#$02                      ; bit 1: bus message $B2 sent: answer awaited (BusTxStart, Irq4BusHandler)
+        BSET    >BusMsgFlags,Z,#$02                      ; bit 1: bus security exchange step (SecurityExchange; also cleared by CcdReceive): set when the received security byte is taken (SecurityFlags bit 7, or a value from $C9), cleared when an exchange starts and on each SecurityMsgTimer step; tested before the next step
 L11BDA:
         BITA    #$02
         BNE     L11C50
@@ -2583,7 +2583,7 @@ L11C0A:
 L11C0E:
         BITA    #$02
         BNE     L11C50
-        BRSET   >BusMsgFlags,Z,#$02,L11BDE               ; bit 1: bus message $B2 sent: answer awaited (BusTxStart, Irq4BusHandler)
+        BRSET   >BusMsgFlags,Z,#$02,L11BDE               ; bit 1: bus security exchange step (SecurityExchange; also cleared by CcdReceive): set when the received security byte is taken (SecurityFlags bit 7, or a value from $C9), cleared when an exchange starts and on each SecurityMsgTimer step; tested before the next step
 L11C18:
         CMPB    #$14
         BCS     L11C54
@@ -2600,7 +2600,7 @@ L11C22:
         BRA     L11BE8
 L11C3C:
         BRSET   >SecurityFlags,Z,#$10,L11C50             ; bit 4: security timer expired (SecurityState)
-        BCLR    >BusMsgFlags,Z,#$02                      ; bit 1: bus message $B2 sent: answer awaited (BusTxStart, Irq4BusHandler)
+        BCLR    >BusMsgFlags,Z,#$02                      ; bit 1: bus security exchange step (SecurityExchange; also cleared by CcdReceive): set when the received security byte is taken (SecurityFlags bit 7, or a value from $C9), cleared when an exchange starts and on each SecurityMsgTimer step; tested before the next step
         INC     >SecurityMsgTimer,Z
         BPL     L11C50
         BSET    >SecurityFlags,Z,#$10                    ; bit 4: security timer expired (SecurityState)
@@ -2614,7 +2614,7 @@ L11C54:
 ; Called from: Reset
 ;---------------------------------------------------------------------------------------------------
 BusEepromWrite:
-        BRCLR   >BusMsgFlags,Z,#$20,L11CFE               ; bit 5: bus message $12 request taken (CcdReceive, PciReceive)
+        BRCLR   >BusMsgFlags,Z,#$20,L11CFE               ; bit 5: bus message $12 request taken (CcdReceive); cleared by CcdTransmit
         BRSET   >BusMsg91Byte1,Z,#$40,L11CFA
         BRSET   >BusMsg91Byte1,Z,#$80,L11CF4
         BRSET   >EepromFlags,Z,#$80,L11CFE               ; bit 7: EEPROM write requested: EepromData to EepromAddr (callers wait while it is set)
@@ -2673,7 +2673,7 @@ L11CF4:
         BSET    >BusMsgFlags,Z,#$40                      ; bit 6: bus EEPROM write: first kind stored (BusEepromWrite)
         BRA     L11CFE
 L11CFA:
-        BSET    >BusMsgFlags,Z,#$80                      ; bit 7: bus EEPROM write: second kind stored (set by BusEepromWrite; sent and cleared by CcdTxEepromMsg, cleared by PciBuildMessage)
+        BSET    >BusMsgFlags,Z,#$80                      ; bit 7: bus EEPROM write: second kind stored (set by BusEepromWrite; sent and cleared by CcdTransmit)
 L11CFE:
         RTS
 
@@ -2926,9 +2926,9 @@ L11F30:
         SUBB    #$09
         BRA     L11F74
 L11F5A:
-        BRSET   >BusMsgFlags,Z,#$80,L11F7A               ; bit 7: bus EEPROM write: second kind stored (set by BusEepromWrite; sent and cleared by CcdTxEepromMsg, cleared by PciBuildMessage)
+        BRSET   >BusMsgFlags,Z,#$80,L11F7A               ; bit 7: bus EEPROM write: second kind stored (set by BusEepromWrite; sent and cleared by CcdTransmit)
         BRCLR   >BusMsgFlags,Z,#$40,L11EDA               ; bit 6: bus EEPROM write: first kind stored (BusEepromWrite)
-        BCLR    >BusMsgFlags,Z,#$60                      ; bit 6: bus EEPROM write: first kind stored (BusEepromWrite); bit 5: bus message $12 request taken (CcdReceive, PciReceive)
+        BCLR    >BusMsgFlags,Z,#$60                      ; bit 6: bus EEPROM write: first kind stored (BusEepromWrite); bit 5: bus message $12 request taken (CcdReceive); cleared by CcdTransmit
         LDAB    >BusMsg91Byte1,Z
         ANDB    #$0F
         LSRB
@@ -2938,7 +2938,7 @@ L11F74:
         ABX
         BRA     L11F84
 L11F7A:
-        BCLR    >BusMsgFlags,Z,#$A0                      ; bit 7: bus EEPROM write: second kind stored (set by BusEepromWrite; sent and cleared by CcdTxEepromMsg, cleared by PciBuildMessage); bit 5: bus message $12 request taken (CcdReceive, PciReceive)
+        BCLR    >BusMsgFlags,Z,#$A0                      ; bit 7: bus EEPROM write: second kind stored (set by BusEepromWrite; sent and cleared by CcdTransmit); bit 5: bus message $12 request taken (CcdReceive); cleared by CcdTransmit
         LDX     #$8517
         AIY     #$08
 L11F84:
@@ -3236,10 +3236,10 @@ L121D4:
         ORAA    #$40
         STAA    >CcdBusFlags,Z
         BRCLR   >CcdRxFlags,Z,#$80,L12204                ; bit 7: CCD message sent with a receive copy pending (BusTxStart, Irq4BusHandler)
-        BSET    >BusMsgFlags,Z,#$10
+        BSET    >BusMsgFlags,Z,#$10                      ; bit 4: bus message $B2 sent: answer awaited (set by BusTxStart, cleared and tested by Irq4BusHandler); bit 1 in 05293190AC
         BRA     L12208
 L12204:
-        BCLR    >BusMsgFlags,Z,#$10
+        BCLR    >BusMsgFlags,Z,#$10                      ; bit 4: bus message $B2 sent: answer awaited (set by BusTxStart, cleared and tested by Irq4BusHandler); bit 1 in 05293190AC
 L12208:
         BITA    #$02
         BNE     L12212
@@ -3272,7 +3272,7 @@ Irq4BusHandler:
         LBRA    L12322
 L12254:
         LDY     #$8702
-        BRSET   >BusMsgFlags,Z,#$10,L12262
+        BRSET   >BusMsgFlags,Z,#$10,L12262               ; bit 4: bus message $B2 sent: answer awaited (set by BusTxStart, cleared and tested by Irq4BusHandler); bit 1 in 05293190AC
         LDY     #$8714
 L12262:
         ABY
@@ -3295,8 +3295,8 @@ L1228A:
         BNE     L122AC
 L12290:
         BCLR    >CcdBusFlags,Z,#$02                      ; bit 1: message transmission running (Irq4BusHandler)
-        BRCLR   >BusMsgFlags,Z,#$10,L122A4
-        BCLR    >BusMsgFlags,Z,#$10
+        BRCLR   >BusMsgFlags,Z,#$10,L122A4               ; bit 4: bus message $B2 sent: answer awaited (set by BusTxStart, cleared and tested by Irq4BusHandler); bit 1 in 05293190AC
+        BCLR    >BusMsgFlags,Z,#$10                      ; bit 4: bus message $B2 sent: answer awaited (set by BusTxStart, cleared and tested by Irq4BusHandler); bit 1 in 05293190AC
         BCLR    >CcdRxFlags,Z,#$80                       ; bit 7: CCD message sent with a receive copy pending (BusTxStart, Irq4BusHandler)
         BRA     L122A8
 L122A4:
@@ -9012,7 +9012,7 @@ L15E08:
         LDAB    >FuelSenderFiltered,Z
         CMPB    $2BF4
         LBCS    L15ED6
-        BRSET   >FuelLevelFlags2,Z,#$40,L15E56
+        BRSET   >FuelLevelFlags2,Z,#$40,L15E56           ; bit 6: second fuel sender check done (set and tested by FuelSenderMonitor after the level difference check)
         LDAA    $5F,Z
         LDAB    >FuelSenderScaled,Z
         CBA
@@ -9022,7 +9022,7 @@ L15E4A:
         SBA
         CMPA    $2BF7
         BCC     L15ECA
-        BSET    >FuelLevelFlags2,Z,#$40
+        BSET    >FuelLevelFlags2,Z,#$40                  ; bit 6: second fuel sender check done (set and tested by FuelSenderMonitor after the level difference check)
 L15E56:
         BRSET   >SystemFlags00A,Z,#$08,L15E72            ; bit 3: fuel sender reading taken at shutdown (FuelSenderMonitor); SriMileageStore reads it
         LDAB    >FuelSenderFiltered,Z
@@ -15109,12 +15109,12 @@ MilLampOutput:
         BRSET   >ControlFlagsC39,Z,#$10,L19EB2           ; bit 4: set at reset and by MilRequestControl and DiagModeTimer; cleared at reset, by ClearMilRequestState, MilRequestControl and DiagModeTimer. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.
         BRCLR   >ControlFlagsC39,Z,#$08,L19EC4           ; bit 3: diagnostic mode bit mirrored into ControlFlags944 bit 7 (DiagModeInit)
         BCLR    >ControlFlagsC39,Z,#$08                  ; bit 3: diagnostic mode bit mirrored into ControlFlags944 bit 7 (DiagModeInit)
-        BSET    >ControlFlags944,Z,#$01                  ; bit 0: starter relay output off when set (StarterCut, QSPI driver bit, active low): set while the engine runs or with the transmission in gear, cleared below StarterCutRpm so the starter can crank
+        BSET    >ControlFlags944,Z,#$01                  ; bit 0: lamp output of MilLampOutput (QSPI driver bit, active low, lamp on when clear): follows ControlFlagsC39 bit 4, with ControlFlagsC39 bit 3 holding the lamp state; the change is also sent by CcdTxA4; probably the check-engine lamp
         BRA     L19EC0
 L19EB2:
         BRSET   >ControlFlagsC39,Z,#$08,L19EC4           ; bit 3: diagnostic mode bit mirrored into ControlFlags944 bit 7 (DiagModeInit)
         BSET    >ControlFlagsC39,Z,#$08                  ; bit 3: diagnostic mode bit mirrored into ControlFlags944 bit 7 (DiagModeInit)
-        BCLR    >ControlFlags944,Z,#$01                  ; bit 0: starter relay output off when set (StarterCut, QSPI driver bit, active low): set while the engine runs or with the transmission in gear, cleared below StarterCutRpm so the starter can crank
+        BCLR    >ControlFlags944,Z,#$01                  ; bit 0: lamp output of MilLampOutput (QSPI driver bit, active low, lamp on when clear): follows ControlFlagsC39 bit 4, with ControlFlagsC39 bit 3 holding the lamp state; the change is also sent by CcdTxA4; probably the check-engine lamp
 L19EC0:
         JSR     CcdTxA4
 L19EC4:
@@ -15133,10 +15133,10 @@ L19ED0:
         BRSET   <ChargeMonFlags,Z,#$04,L19ED8            ; bit 2: battery voltage low (BattLowVolts for BattLowSetCount passes, BatteryLowFlag); charge lamp
         BRCLR   <ChargeMonFlags,Z,#$01,L19EDE            ; bit 0: a fault with the charge-lamp flag was reported (ReportFault); charge lamp request
 L19ED8:
-        BCLR    >ControlFlags944,Z,#$02                  ; bit 1: toggled by ActuatorTestMain, not read; QSPI driver bit, active low, output off when set; QSPI driver bit, active low, output off when set
+        BCLR    >ControlFlags944,Z,#$02                  ; bit 1: charge lamp output (QSPI driver bit, active low, lamp on when clear): ChargeLampRequest clears it when ChargeMonFlags bit 2 or bit 0 is set and sets it otherwise
         BRA     L19EE2
 L19EDE:
-        BSET    >ControlFlags944,Z,#$02                  ; bit 1: toggled by ActuatorTestMain, not read; QSPI driver bit, active low, output off when set; QSPI driver bit, active low, output off when set
+        BSET    >ControlFlags944,Z,#$02                  ; bit 1: charge lamp output (QSPI driver bit, active low, lamp on when clear): ChargeLampRequest clears it when ChargeMonFlags bit 2 or bit 0 is set and sets it otherwise
 L19EE2:
         RTS
 

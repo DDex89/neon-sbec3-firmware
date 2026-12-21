@@ -99,12 +99,56 @@
   "7": "EEPROM write requested: EepromData to EepromAddr (callers wait while it is set)"
  },
  "ControlFlagsC39": {
-  "4": "set at reset and by Sub_1F504 together with DiagStatusFlags bit 3; cleared by Sub_1F504 when DiagModeFlags bit 7 is set and by ClearFaultHistoryAndCurrentState. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family."
+  "4": "set at reset and by ObdMonitorRecords together with DiagStatusFlags bit 3; cleared by ObdMonitorRecords when DiagModeFlags bit 7 is set and by ClearFaultHistoryAndCurrentState. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family."
  },
  "O2ActiveFlags": {
   "3": "sensor of bit 7 active now: set with bit 7, cleared with it on the sensor's low-voltage fault (P0131: FaultSet12 bit 3), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)",
   "2": "sensor of bit 6 active now: set with bit 6, cleared with it on the sensor's low-voltage fault (P0151: FaultSet17 bit 5), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)",
   "1": "sensor of bit 5 active now: set with bit 5, cleared with it on the sensor's low-voltage fault (P0137: FaultSet12 bit 4), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)",
   "0": "sensor of bit 4 active now: set with bit 4, cleared with it on the sensor's low-voltage fault (P0157: FaultSet17 bit 6), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)"
+ },
+ "BusMsgFlags": {
+  "7": "bus EEPROM write: second kind stored (set by BusEepromWrite; sent and cleared by CcdTransmit)",
+  "5": "bus message $12 request taken (CcdReceive); cleared by CcdTransmit",
+  "4": "bus message $B2 sent: answer awaited (set by BusTxStart, cleared by Irq4BusHandler); bit 1 in 05293190AC",
+  "2": "not used in family B: no instruction sets, clears or tests it",
+  "1": "bus security exchange step (CcdReceive): set when the received security byte is taken (SecurityFlags bit 7, or a value from $C9), cleared when an exchange starts and on each SecurityMsgTimer step; tested there before the next step",
+  "0": "engine-off time received from the bus (CcdReceive); BatteryTempInputs reads it"
+ },
+ "DiagRamFlags": {
+  "4": "not used in family B: no instruction sets, clears or tests it (one RAM session only; the session-type and key bits of 05293190AC are absent)",
+  "5": "not used in family B: no instruction sets, clears or tests it (one RAM session only; the session-type and key bits of 05293190AC are absent)",
+  "6": "not used in family B: no instruction sets, clears or tests it (one RAM session only; the session-type and key bits of 05293190AC are absent)",
+  "7": "not used in family B: no instruction sets, clears or tests it (one RAM session only; the session-type and key bits of 05293190AC are absent)"
+ },
+ "SciLogFlags": {
+  "1": "not an SCI log bit here: set at Reset, cleared by Isr_GPT_IC1 (with CrankSyncFlags2 bit 5) on the first crank edge after MonStartDelay has run out; CalcEngineRpm and CamSensorMonitor wait for it to clear"
+ },
+ "EventSparkFlags": {
+  "7": "not used in family B: no instruction sets, clears or tests it (no per-event spark report on the bus)",
+  "6": "not used in family B: no instruction sets, clears or tests it (no per-event spark report on the bus)",
+  "0": "not used in family B: no instruction sets, clears or tests it (no per-event spark report on the bus)"
+ },
+ "IacAcFlags": {
+  "3": "not used in family B: no instruction sets, clears or tests it (no bus A/C or rpm request)",
+  "2": "not used in family B: no instruction sets, clears or tests it (no bus A/C or rpm request)",
+  "1": "not used in family B: no instruction sets, clears or tests it (no bus A/C or rpm request)",
+  "0": "not used in family B: no instruction sets, clears or tests it (no bus A/C or rpm request)"
+ },
+ "FuelLevelFlags2": {
+  "7": "not used in family B: no instruction sets, clears or tests it",
+  "0": "not used in family B: no instruction sets, clears or tests it",
+  "6": "fuel sender check done for this drive cycle (set by FuelSenderMonitor; it and FuelLevelProcess skip while set); bit 7 in 05293190AC",
+  "5": "fuel level received from the bus (CcdReceive, when Options031D bits 0, 1 and 3 are clear); FuelSenderMonitor waits for it; bit 0 in 05293190AC",
+  "2": "battery temperature below $79 at reset (set by Reset); IdleRpmMonitor does not report while set",
+  "1": "barometric pressure at or below $B5, high altitude (set and cleared by BaroUpdate); the throttle, TCC, idle rpm, brake switch, MAP sensor and P/N or power steering switch monitors skip while set"
+ },
+ "ControlFlags944": {
+  "7": "speed control lamp output (QSPI driver bit, active low, lamp on when clear): CruiseLampOutput clears it while IoCtl13 bit 7 is set, SpeedCtlState bit 7 is clear and SpeedCtlSetSpeed is non-zero, and sets it otherwise",
+  "1": "QSPI driver output (active low, on when clear) driven by MilRequestControl from Count3s and EngineStateFlags bit 7, probably a timed lamp check; the output is not identified",
+  "0": "lamp output of MilLampOutput (QSPI driver bit, active low, lamp on when clear), changed together with ControlFlagsC39 bit 3 while Options031D bits 0, 1 or 3 are set (otherwise the state goes on the bus through CcdTxA4); probably the check-engine lamp"
+ },
+ "DiagStatusFlags": {
+  "3": "set by ObdMonitorRecords together with ControlFlagsC39 bit 4, cleared there and by MonitorFlagsClear and ObdResetInit; read by MilRequestControl (not MisfireCount, which uses bit 4)"
  }
 }

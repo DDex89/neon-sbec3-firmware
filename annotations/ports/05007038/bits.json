@@ -1,5 +1,14 @@
 {
  "_comment": "Carried over from 05293190AC by tools/port.py; do not edit by hand, edit the reference annotations and re-run.",
+ "BusMsgFlags": {
+  "7": "bus EEPROM write: second kind stored (set by BusEepromWrite; sent and cleared by CcdTransmit)",
+  "6": "bus EEPROM write: first kind stored (BusEepromWrite)",
+  "5": "bus message $12 request taken (CcdReceive); cleared by CcdTransmit",
+  "2": "not used in family C: no instruction sets, clears or tests it",
+  "1": "bus security exchange step (SecurityExchange; also cleared by CcdReceive): set when the received security byte is taken (SecurityFlags bit 7, or a value from $C9), cleared when an exchange starts and on each SecurityMsgTimer step; tested before the next step",
+  "0": "engine-off time received from the bus: set by CcdReceive, never tested in family C",
+  "4": "bus message $B2 sent: answer awaited (set by BusTxStart, cleared and tested by Irq4BusHandler); bit 1 in 05293190AC"
+ },
  "ControlFlags943": {
   "7": "speed control servo output, probably the vacuum solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off (at reset and with speed control off), cleared while the servo command is positive; not the torque converter lock-up, which is FanBusFlags bit 7 in family C",
   "6": "speed control servo output, probably the vent solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off with speed control off, cleared while engaged (servo command zero or positive)",
@@ -8,6 +17,15 @@
   "2": "output toggled by EgrOutputTest, not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set",
   "0": "A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it"
  },
+ "ControlFlags944": {
+  "7": "not used in family C: no instruction sets, clears or tests it",
+  "5": "output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set",
+  "4": "radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test",
+  "3": "second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted",
+  "2": "EGR on when set (EgrEnable): the driver output (QSPI driver bit, active low) is then off, so the EGR solenoid is de-energized and passes vacuum to the EGR valve, probably; cleared with the engine stopped, before EgrOnDelay and on the EGR faults",
+  "1": "charge lamp output (QSPI driver bit, active low, lamp on when clear): ChargeLampRequest clears it when ChargeMonFlags bit 2 or bit 0 is set and sets it otherwise",
+  "0": "lamp output of MilLampOutput (QSPI driver bit, active low, lamp on when clear): follows ControlFlagsC39 bit 4, with ControlFlagsC39 bit 3 holding the lamp state; the change is also sent by CcdTxA4; probably the check-engine lamp"
+ },
  "ControlFlagsC39": {
   "7": "PCI link variant: set at reset from the bus configuration, cleared when the link check fails",
   "6": "diagnostic mode request (DiagModeUpdate)",
@@ -15,6 +33,16 @@
   "4": "set at reset and by MilRequestControl and DiagModeTimer; cleared at reset, by ClearMilRequestState, MilRequestControl and DiagModeTimer. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.",
   "3": "diagnostic mode bit mirrored into ControlFlags944 bit 7 (DiagModeInit)",
   "2": "set and cleared with bit 7"
+ },
+ "DiagRamFlags": {
+  "7": "not used in family C: no instruction sets, clears or tests it (one RAM session only; the session-type and key bits of 05293190AC are absent)",
+  "6": "not used in family C: no instruction sets, clears or tests it (one RAM session only; the session-type and key bits of 05293190AC are absent)",
+  "5": "not used in family C: no instruction sets, clears or tests it (one RAM session only; the session-type and key bits of 05293190AC are absent)",
+  "4": "not used in family C: no instruction sets, clears or tests it (one RAM session only; the session-type and key bits of 05293190AC are absent)",
+  "3": "reply byte 1 pending (DiagRamSession1)",
+  "2": "reply byte 2 pending (DiagRamSession1)",
+  "1": "reply word pending (DiagRamSession1)",
+  "0": "diagnostic RAM access unlocked (DiagRamAddrAllowed, DiagWriteRamByte)"
  },
  "EquipmentFlags": {
   "7": "A/C fitted (EquipmentDetect)",
@@ -26,11 +54,39 @@
   "1": "copy of Options032C bit 0 at reset",
   "0": "copy of Options0329 bit 2 (catalyst temperature sensor) at reset"
  },
+ "EventSparkFlags": {
+  "7": "not used in family C: no instruction sets, clears or tests it (no per-event spark report on the bus)",
+  "6": "not used in family C: no instruction sets, clears or tests it (no per-event spark report on the bus)",
+  "5": "per-event history to be refilled (Isr_GPT_IC4OC5, cleared by EventTableCheck)",
+  "4": "per-event spark restart: timers cleared (Isr_GPT_IC4OC5); EventSparkControl reads it",
+  "3": "pairs with bit 7 (EventCorrections, EventSparkControl, SpeedDampControl)",
+  "2": "pairs with bit 6 (EventCorrections, EventSparkControl, SpeedDampControl)",
+  "0": "not used in family C: no instruction sets, clears or tests it (no per-event spark report on the bus)"
+ },
  "FanBusFlags": {
   "2": "flex idle learning active, reported on the bus (FlexIdleEnable, FlexColdStart)",
   "1": "charge lamp off: no charge fault and battery not low (ChargeLampRequest)",
   "0": "fan request on the bus (BusTempFlag, output test)",
   "7": "torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs ($FF) and when a lock-up condition fails, cleared after the apply delay (lock-up applied); sent to the output driver (map 6 bit 0, SciSendByte), read by TccMonitor and AcClutchSpark. In 05293190AC this flag is ControlFlags943 bit 7"
+ },
+ "FuelLevelFlags2": {
+  "7": "fuel sender fault reported this drive cycle (FuelSenderMonitor)",
+  "4": "not used in family C: no instruction sets, clears or tests it",
+  "3": "not used in family C: no instruction sets, clears or tests it",
+  "2": "fuel level outside the monitor window (MonitorEnable)",
+  "1": "bus fuel level counted (FuelLevelProcess)",
+  "0": "fuel level received from the bus (CcdReceive message $95, PciReceive; calibration bit $0331.4)",
+  "6": "second fuel sender check done (set and tested by FuelSenderMonitor after the level difference check)"
+ },
+ "IacAcFlags": {
+  "7": "A/C clutch spark hold during a shift step (AcClutchSpark)",
+  "6": "A/C clutch spark hold time reached (AcClutchSpark)",
+  "5": "A/C clutch spark correction active (AcClutchSpark)",
+  "4": "idle air A/C step applied (IdleTargetControl, AcCutLogic)",
+  "3": "A/C request from the transmission module on the bus (IdleTargetControl)",
+  "2": "bus message bit 5 (CcdReceive, PciReceive), read by IdleTargetControl",
+  "1": "used only by BusRpmHold, which sets, clears and tests it (RpmIdleFilter of 05293190AC is not in this family)",
+  "0": "not used in family C: no instruction sets, clears or tests it"
  },
  "MonFlags09D": {
   "7": "P0740: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.",
@@ -221,6 +277,14 @@
   "2": "cam/crank sync monitor on (CamCrankSyncMonitor)",
   "1": "brake switch, VSS and purge flow monitors variant",
   "0": "O2 activity checks variant (O2NoActivityCold, O2DownEnable)"
+ },
+ "SciLogFlags": {
+  "7": "knock events counted, knock sample pending (cleared by KnockLearn and KnockEventDecayStep)",
+  "6": "alternative purge duty table in use (PurgeDutySelect)",
+  "3": "SCI log mode bit (SciLogReceive, commands $F2-$F6)",
+  "2": "SCI log mode bit (SciLogReceive)",
+  "1": "not used in family C: no instruction sets, clears or tests it",
+  "0": "SCI log mode $F6 selected (SciLogReceive)"
  },
  "SwitchMonFlags": {
   "7": "P0740: torque converter clutch monitor: fault reported (TccMonitor)",
