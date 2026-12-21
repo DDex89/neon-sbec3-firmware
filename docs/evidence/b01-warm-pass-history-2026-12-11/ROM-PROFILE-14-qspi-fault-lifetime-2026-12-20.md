@@ -14,7 +14,7 @@
 | 05293014AC | C3 | 35 | 35 | 11 | 24 | 1 | 23 / 23 | no |
 | 05269854 | 03 | 35 | 0 | 0 | 0 | 0 | 0 / 0 | no |
 
-Original run: 279 MainLoop passes per ROM, 1395 total across 5 sessions. 1706 natural ReportFault entries overall, 140 target entries, 175 QSPI variant visits. All natural frames returned. Rows 03 return without target mutation; 05269854 skips the target before ReportFault because option `$031D` bit 0 is set. For enabled rows the first 11 attempts meet a full two-slot queue (row 183 and row 44); subsequent 24 increments minus one observed decrement give 23. Actual stock FaultPendingAge decrement from 7 to 6 at A $1BA22 / B $1E33E. Threshold 27 was not reached: no successful target carry, target active/latched transition or target freeze-frame call. General MIL state can reflect other DTCs and is not target proof.
+Original run: 279 MainLoop passes per ROM, 1395 total across 5 sessions. 1706 natural ReportFault entries overall, 140 target entries, 175 QSPI variant visits. All natural frames returned. Rows 03 return without target mutation; 05269854 skips the target before ReportFault because option `$031D` bit 0 is set. For enabled rows the first 11 attempts meet a full two-slot queue (rows 183 and 44 for attempts 1–7, then rows 18 and 44 for attempts 8–11, corrected on 2026-12-21 from the original snapshots); subsequent 24 increments minus one observed decrement give 23. Actual stock FaultPendingAge decrement from 7 to 6 at A $1BA22 / B $1E33E. Threshold 27 was not reached: no successful target carry, target active/latched transition or target freeze-frame call. General MIL state can reflect other DTCs and is not target proof.
 
 ## Independent revalidation and preservation
 
