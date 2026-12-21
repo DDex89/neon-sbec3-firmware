@@ -6,16 +6,16 @@ import csv, datetime, hashlib, json, os, platform, subprocess, sys, tempfile, tr
 from collections import Counter
 from pathlib import Path
 
-BASE = "c1c27611af370f5a1e6a0342215c2caac6e066d6"
+BASE = "ad00ed9cdadcbedd02a4c4e3d37b2f8486296159"
 ROM_REV = "93e9658ba48077c5a859d703110e9eca15de09ad"
 ROM_SHA = "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38"
 PN = "05269854"
 PINS = {
     "tools/cpu16.py": "9da4a5068bda97cd35f7b0f7556c166edeee2085",
-    "tools/cpu16sim.py": "6d3b53e241085d4f686af59a06cb5a3c05315d37",
+    "tools/cpu16sim.py": "fc1b15e450d526cf81a9bdaf00ff4718e1f61e0f",
     "tools/cpu16frames.py": "2fb85ac8b83fe8a4d273b88a4c53fc2bfc3c8ae7",
     "tools/cpu16_isa.json": "7cc7427ae08bd042e4ec007aab8f3458257d5742",
-    "tools/crank_cam_fixture.py": "095e72114092887429cb8c0abbbee068cd15514f",
+    "tools/crank_cam_fixture.py": "0606c72040bd8cf16b8ea544c07c9cc3f644eca7",
     "src/05269854/bank0.asm": "a29905d26d99f79d36cf41ae991b0f764dea5b11",
     "src/05269854/bank1.asm": "d52ae25c07425b84b3b70d4dba4e6aa60cfc4d26",
     "src/05269854/00_equates.asm": "e510d3e87bda0bd149d810dd883fd147888086f1",
@@ -43,16 +43,17 @@ def blob(b): return hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdiges
 def execute(t, gitdir, log, result):
     def emit(*x): print(*x,file=log,flush=True)
     def git(*args): return subprocess.check_output(["git","-C",str(gitdir),*args],stderr=log,timeout=180)
-    check(git("cat-file","-t",BASE).strip()==b"commit","source commit unavailable")
+    local_pins=(gitdir/"05269854.bin").is_file()
+    if not local_pins:check(git("cat-file","-t",BASE).strip()==b"commit","source commit unavailable")
     root=t/"stock"
     for name,pin in PINS.items():
-        b=git("show",BASE+":"+name)
+        b=(gitdir/name).read_bytes() if local_pins else git("show",BASE+":"+name)
         check(blob(b)==pin,"blob mismatch "+name)
         f=root/name;f.parent.mkdir(parents=True,exist_ok=True);f.write_bytes(b)
         emit("PIN",name,pin,"PASS")
     roots=[Path.cwd(),Path.home(),Path.home()/"Downloads",Path("/mnt/c/Users/HellF/Downloads"),Path("/mnt/c/Users/HellF/Desktop/Repo")]
-    image=None
-    for r in roots:
+    image=(gitdir/'05269854.bin').read_bytes() if local_pins else None
+    for r in ([] if local_pins else roots):
         for d in (r,r/"roms",r/"build",r/"neon-sbec3-firmware"/"roms",r/"neon-sbec3-firmware"/"build",r/"recore-sbec3"/"references"/PN/"original"):
             for f in (d/(PN+".bin"),d/("P"+PN+".bin"),d/"flash.bin"):
                 if f.is_file() and f.stat().st_size==131072:
@@ -173,7 +174,7 @@ def main():
             except Exception: traceback.print_exc(file=log)
             print("SUMMARY",result,file=log,flush=True)
         (t/"summary.json").write_text(json.dumps(result,indent=2))
-        archive=desk/("07_TCC_MAIN_OBS_01_"+datetime.datetime.now().strftime("%Y%m%d_%H%M%S_%f")+".zip")
+        archive=desk/("07_TCC_MAIN_OBS_01_CLR_DELTA_"+datetime.datetime.now().strftime("%Y%m%d_%H%M%S_%f")+".zip")
         with zipfile.ZipFile(archive,"w",zipfile.ZIP_DEFLATED) as z:
             for name in ("summary.json","full.log","trace.csv"):
                 if (t/name).is_file():z.write(t/name,name)
@@ -181,3 +182,4 @@ def main():
         print(result["status"],archive,flush=True)
         return int(result["status"]!="NATIVE_MAIN_CADENCE_PASS")
 if __name__=="__main__":sys.exit(main())
+
