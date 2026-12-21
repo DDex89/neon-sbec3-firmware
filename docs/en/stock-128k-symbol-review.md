@@ -100,5 +100,10 @@ it (neon 3d8d8c2, 66102e9 and the family C commit after them):
   MonStatusO2Resp1/2 / MonStatusO2Sensor1/2, IoDriver6E / IoOcChan0, IdleMonTimer / PspSwitch667,
   SwitchMonFlags / MonFlags09D (few or mixed code matches); 04887050 against 05269854: applied on 2026-12-21, 564 RAM
   names carried from A to the same addresses on 05269854 (identical code, at least two agreeing
-  instructions each, no conflicts); the probe now finds 738 same-named bytes and none left unnamed.
+  instructions each, no conflicts); the probe now finds 738 same-named bytes and none left unnamed. The same day 50 routine names
+  (EgrOutputControl and SciSendByte/DiagOptionCode as on 04887050) and 236 table and scalar entries
+  were copied the same way (same addresses, identical readers); the limited 05269854 XDF is unchanged.
+  Open: 05269854 names eight tables that 04887050 leaves generic (for example
+  SparkLowSpeedCoolantDefault, IdleRateStepPositiveDrive) and reads 04887050 ResetCoolantInit2 as
+  BatteryTempAlternateCurve; carrying these back to A/B is a later step.
 Every image rebuilds byte for byte. Comments and operand names only.

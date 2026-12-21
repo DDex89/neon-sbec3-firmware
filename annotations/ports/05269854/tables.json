@@ -1,5 +1,5 @@
 {
- "_comment": "Exact-ROM fuel/spark lookup shapes and operands; BARO tables and rev limiter scalars verified against stock CPU16 execution. Reviewed option scalars added by OPTIONS-XDF-10. CAL-SEMANTICS-13 adds four source-reviewed relocated curves; raw pressure retained pending unit qualification; published XDF not regenerated. CAL-SELECTORS-14 adds eight source-reviewed special-format tables, keeping raw sentinel and pressure inputs. CAL-UNITS-15 adds diagnostic-qualified thermistor units and conservative signed consumer metadata; pressure and battery voltage physical calibration remain separate. Two additional SparkSpeedFlags coolant correction curves included. CAL-SCALARS-16: 45 direct-producer-qualified scalar annotations with SHA-256-pinned stock byte verification. Special battery curve $403E recovered from exact ROM, raw units retained.",
+ "_comment": "Exact-ROM fuel/spark lookup shapes and operands; BARO tables and rev limiter scalars verified against stock CPU16 execution. Reviewed option scalars added by OPTIONS-XDF-10. CAL-SEMANTICS-13 adds four source-reviewed relocated curves; raw pressure retained pending unit qualification; published XDF not regenerated. CAL-SELECTORS-14 adds eight source-reviewed special-format tables, keeping raw sentinel and pressure inputs. CAL-UNITS-15 adds diagnostic-qualified thermistor units and conservative signed consumer metadata; pressure and battery voltage physical calibration remain separate. Two additional SparkSpeedFlags coolant correction curves included. CAL-SCALARS-16: 45 direct-producer-qualified scalar annotations with SHA-256-pinned stock byte verification. Special battery curve $403E recovered from exact ROM, raw units retained. 2026-12-21: 236 table and scalar entries copied from 04887050 at the same addresses (code-identical readers).",
  "tables": {
   "1497": {
    "name": "WotSpark",
@@ -319,6 +319,1902 @@
    "x": "raw",
    "y": "raw",
    "desc": "CAL-SCALARS-16: exact ROM $403E..$4053 header 0A 80, ten unsigned ADC pairs; input $0316, output battery-temperature state $0315 at reset and BatteryTempInputs. EEPROM byte $0099 and running $3DE1 gate select alternative $4054. QspiWaitIdle does not alter X; QspiCommandInit preserves X/K. Physical temperature encoding not separately qualified."
+  },
+  "0440": {
+   "name": "ResetCoolantFuelInit",
+   "category": "Startup",
+   "desc": "At reset: ResetCoolantFuel (cranking fuel set-up) against coolant",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "049B": {
+   "name": "SurgeDecayGearScale",
+   "category": "Spark",
+   "desc": "Driveline surge spark control: rpm/speed ratio (gear) to row position of SurgeDecay",
+   "x": "raw",
+   "y": "pos256",
+   "auto": false
+  },
+  "04A7": {
+   "name": "AfterStartTimeScale",
+   "category": "Fuel",
+   "desc": "Time since start (TimeSinceStart, counted every 32 main-loop passes) to row position of AfterStartDecay",
+   "x": "raw",
+   "y": "pos256",
+   "auto": false
+  },
+  "04B3": {
+   "name": "IacCoastSpeedScale",
+   "category": "Idle",
+   "desc": "Vehicle speed to row position of IacCoastSpeedRpm",
+   "x": "raw",
+   "y": "pos256",
+   "auto": false
+  },
+  "04BF": {
+   "name": "AirTempSparkMapScale",
+   "category": "Spark",
+   "desc": "MAP to row position of AirTempSparkMapRpm",
+   "x": "kpa",
+   "y": "pos256",
+   "auto": false
+  },
+  "04CB": {
+   "name": "DecelLeanTimeScale",
+   "category": "Fuel",
+   "desc": "Deceleration enleanment: time since start to row position of DecelLeanTimeCoolant",
+   "x": "raw",
+   "y": "pos256",
+   "auto": false
+  },
+  "04D7": {
+   "name": "AfterStartSparkMapScale",
+   "category": "Spark",
+   "desc": "MAP to row position of AfterStartSparkMapRpm",
+   "x": "kpa",
+   "y": "pos256",
+   "auto": false
+  },
+  "04E3": {
+   "name": "IacFuelScale",
+   "category": "Fuel",
+   "desc": "Extra idle air (IacTargetCmd minus IacPosition) to row position of IacFuelCoolant",
+   "x": "raw",
+   "y": "pos256",
+   "auto": false
+  },
+  "04EF": {
+   "name": "MisfireCoolantLoadScale",
+   "category": "Diagnostics",
+   "desc": "Load to row position of MisfireThreshCoolant",
+   "x": "raw",
+   "y": "pos256",
+   "auto": false
+  },
+  "04FB": {
+   "name": "ExpectedMapThrottleScale",
+   "category": "Diagnostics",
+   "desc": "Vacuum-leak check (VacuumLeakMonitor, P1299): throttle to row position of ExpectedMap",
+   "x": "raw",
+   "y": "pos256",
+   "auto": false
+  },
+  "0507": {
+   "name": "MisfireLoadScale",
+   "category": "Diagnostics",
+   "desc": "Misfire monitor: load MisfireLoad to row position of the misfire thresholds",
+   "x": "raw",
+   "y": "pos256",
+   "auto": false
+  },
+  "0513": {
+   "name": "IdleBattTempScale",
+   "category": "Idle",
+   "desc": "Battery temperature to row position of IdleBattTempTarget",
+   "x": "tempc",
+   "y": "pos256",
+   "auto": false
+  },
+  "051F": {
+   "name": "IacRollThrottleScale",
+   "category": "Idle",
+   "desc": "IAC target while rolling: throttle opening to row position of IacRollThrottleRpm",
+   "x": "raw",
+   "y": "pos256",
+   "auto": false
+  },
+  "0542": {
+   "name": "CrankV0769Decay",
+   "category": "Fuel",
+   "desc": "Cranking pulse reduction against CrankDecayIndex; weighted by CrankV0769DecayWeight",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "054E": {
+   "name": "CrankV0769DecayWeight",
+   "category": "Fuel",
+   "desc": "Weight of CrankV0769Decay against coolant (CoolantTemp)",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "055A": {
+   "name": "CrankRpmDecay",
+   "category": "Fuel",
+   "desc": "Cranking pulse reduction against rpm, throttle not closed; weighted by CrankRpmDecayWeight",
+   "x": "rpm32",
+   "y": "raw",
+   "auto": false
+  },
+  "0564": {
+   "name": "CrankRpmDecayClosed",
+   "category": "Fuel",
+   "desc": "Cranking pulse reduction against rpm with the throttle closed",
+   "x": "rpm32",
+   "y": "raw",
+   "auto": false
+  },
+  "056E": {
+   "name": "CrankRpmDecayWeight",
+   "category": "Fuel",
+   "desc": "Weight of the rpm reduction (CrankRpmDecay) against coolant (CoolantTemp)",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "057A": {
+   "name": "CrankBaroDecay",
+   "category": "Fuel",
+   "desc": "Cranking pulse reduction against barometric pressure; weighted by CrankBaroDecayWeight. Carried over as CrankRpmDecayWeight before 2026-12-20",
+   "x": "kpa",
+   "y": "raw",
+   "auto": false
+  },
+  "0582": {
+   "name": "CrankBaroDecayWeight",
+   "category": "Fuel",
+   "desc": "Weight of CrankBaroDecay against coolant (CoolantTemp). Carried over as CrankV0769Decay before 2026-12-20",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "058A": {
+   "name": "CrankPulseCoolantFactor",
+   "category": "Fuel",
+   "desc": "Factor on the cranking pulse against the cranking coolant, result into CrankPulseCoolant; input CoolantTemp",
+   "x": "tempc",
+   "y": "mult256",
+   "auto": false
+  },
+  "0619": {
+   "name": "MapBaroOffset",
+   "category": "Fuel",
+   "desc": "Added to MAP against barometric pressure before PartThrottleMapScale for EgrFuelCorrection (skipped while FaultSet05 bits 7-4 hold a MAP or baro fault)",
+   "x": "kpa",
+   "y": "kpa",
+   "auto": false
+  },
+  "0625": {
+   "name": "WarmupBaroFactor",
+   "category": "Fuel",
+   "desc": "Factor on the warm-up enrichment against barometric pressure",
+   "x": "kpa",
+   "y": "mult256",
+   "auto": false
+  },
+  "0631": {
+   "name": "WarmupRpmFactor",
+   "category": "Fuel",
+   "desc": "Factor on the warm-up enrichment against rpm; not applied while ThrottleState bit 6 is set",
+   "x": "rpm32",
+   "y": "mult256",
+   "auto": false
+  },
+  "063D": {
+   "name": "CrankCoolantAdder",
+   "category": "Fuel",
+   "desc": "Cranking: added to the coolant temperature against the number of crank events (CrankEvents), limited to $0B75; result is the cranking coolant CrankCoolant",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "0646": {
+   "name": "InjectorDeadTime",
+   "desc": "Injector dead time against battery voltage",
+   "x": "volt16",
+   "y": "pwus32",
+   "category": "Fuel"
+  },
+  "0661": {
+   "name": "IdleEnrichSoakTime",
+   "category": "Fuel",
+   "desc": "Idle enrichment against the engine-off time EngineOffTime, into IdleEnrichSoak",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "0670": {
+   "name": "IdleEnrichRunTime",
+   "category": "Fuel",
+   "desc": "Idle enrichment against run time (IdleEnrichRun); with the others into IdleEnrichFactor, which multiplies the fuel while FuelModeFlags2 bit 3 is set (low rpm and MAP)",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "067F": {
+   "name": "FuelTrimAdjust",
+   "category": "Fuel",
+   "desc": "Signed fuel adjustment (centred on 128) against FuelTrimAdjustValue (input left from the calibration while ControlFlagsC33 bit 4 is set)",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "0689": {
+   "name": "FuelTrimAdjustMapWeight",
+   "category": "Fuel",
+   "desc": "Weight of FuelTrimAdjust against MAP; the product goes to $06C6 here",
+   "x": "kpa",
+   "y": "mult256",
+   "auto": false
+  },
+  "0694": {
+   "name": "WarmupCoolantAdder",
+   "category": "Fuel",
+   "desc": "Warm-up enrichment against coolant, used instead of the tables while ThrottleState bit 6 is set",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "06CE": {
+   "name": "TipInCoolantFactor",
+   "category": "Fuel",
+   "desc": "Tip-in enrichment factor against coolant",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "06D8": {
+   "name": "TipInAirTempFactor",
+   "category": "Fuel",
+   "desc": "Tip-in enrichment factor against intake air temperature",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "06E2": {
+   "name": "TipInBaroFactor",
+   "category": "Fuel",
+   "desc": "Tip-in enrichment factor against barometric pressure; result (with ReturnlessFuelScale) into TipInFuel and spread over the next injectors",
+   "x": "kpa",
+   "y": "raw",
+   "auto": false
+  },
+  "06FB": {
+   "name": "FlexEthanolFactor",
+   "category": "Fuel",
+   "desc": "Flex-fuel: factor against ethanol position into FlexFactorEthanol; input FlexEthanolScaled here (FlexEthanol in 05293190AC)",
+   "x": "raw",
+   "y": "mult256",
+   "auto": false
+  },
+  "0E5D": {
+   "name": "DecelBaroMapOffset",
+   "category": "Fuel",
+   "desc": "Added to MAP against barometric pressure before DecelMapScale",
+   "x": "kpa",
+   "y": "kpa",
+   "auto": false
+  },
+  "0E67": {
+   "name": "AccelMapAdder",
+   "category": "Fuel",
+   "desc": "Added to AccelRpmFactor against MAP",
+   "x": "kpa",
+   "y": "mult256",
+   "auto": false
+  },
+  "0E73": {
+   "name": "AccelRpmFactor",
+   "category": "Fuel",
+   "desc": "Acceleration enrichment factor against rpm; plus AccelMapAdder, limited to 1.0, into AccelFactor",
+   "x": "rpm32",
+   "y": "mult256",
+   "auto": false
+  },
+  "0E7F": {
+   "name": "AccelMapBaro",
+   "category": "Fuel",
+   "desc": "MAP-rate acceleration enrichment term against barometric pressure into AccelMapBaroFactor",
+   "x": "kpa",
+   "y": "raw",
+   "auto": false
+  },
+  "0E8B": {
+   "name": "AccelTpsBaro",
+   "category": "Fuel",
+   "desc": "Throttle-rate acceleration enrichment term against barometric pressure into AccelTpsBaroFactor",
+   "x": "kpa",
+   "y": "raw",
+   "auto": false
+  },
+  "0E98": {
+   "name": "AccelTpsRateLimit",
+   "category": "Fuel",
+   "desc": "Throttle-rate acceleration enrichment: the throttle step above $14B5 is limited to this value, against coolant",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "0EA4": {
+   "name": "AccelTpsCoolantFactor",
+   "category": "Fuel",
+   "desc": "Throttle-rate acceleration enrichment: amount per throttle step against coolant; product into AccelTpsFuel; input CoolantTemp",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "0EB0": {
+   "name": "TpsFilterRiseCoolant",
+   "category": "Fuel",
+   "desc": "Filter coefficient for ThrottleLast (TpsFilterCoef) while the throttle opens, against coolant at start",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "0EBE": {
+   "name": "AccelMapCoolant2",
+   "category": "Fuel",
+   "desc": "MAP-rate acceleration enrichment term against coolant into AccelMapCoolantFactor",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "0ECA": {
+   "name": "AccelMapGainCoolant",
+   "category": "Fuel",
+   "desc": "MAP-rate acceleration enrichment gain against coolant, plus AccelMapGainAdder, into AccelMapGain",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "0ED6": {
+   "name": "MapFilterRiseCoolant",
+   "category": "Fuel",
+   "desc": "Filter coefficient for MapLast (MapFilterCoef) while MAP rises, against coolant at start (StartCoolantTemp); this family has no PurgeLoad branch",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "0EE2": {
+   "name": "BattTempHeatFactor",
+   "category": "Sensors",
+   "desc": "Battery temperature model: factor on the excess above 110 against coolant (engine heat), into BattTempStored",
+   "x": "tempc",
+   "y": "mult256",
+   "auto": false
+  },
+  "0F0F": {
+   "name": "IacFuelCoolantLimit",
+   "category": "Fuel",
+   "desc": "Above this (against coolant) the extra idle air (IacTargetCmd minus IacPosition) sets FuelModeFlags bit 7 instead of adding fuel",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "0F19": {
+   "name": "EventFuelCoolantSub",
+   "category": "Fuel",
+   "desc": "Per-event fuel: amount subtracted from FuelPulseAdder against coolant while FuelModeFlags bit 7 is set",
+   "x": "tempc",
+   "y": "pwus32",
+   "auto": false
+  },
+  "0F23": {
+   "name": "FuelAirTempCorr",
+   "category": "Fuel",
+   "desc": "Fuel multiplier against intake air temperature (scaled by the rpm and MAP weights)",
+   "x": "tempc",
+   "y": "mult256",
+   "auto": false
+  },
+  "0F31": {
+   "name": "FuelAirTempMapWeight",
+   "category": "Fuel",
+   "desc": "Weight of the air-temperature fuel correction against MAP",
+   "x": "kpa",
+   "y": "mult256",
+   "auto": false
+  },
+  "0F39": {
+   "name": "FuelAirTempRpmWeight",
+   "category": "Fuel",
+   "desc": "Weight of the air-temperature fuel correction against rpm",
+   "x": "rpm32",
+   "y": "mult256",
+   "auto": false
+  },
+  "0F4E": {
+   "name": "WotTimeEnrichMax",
+   "category": "Fuel",
+   "desc": "Maximum of the WOT enrichment that builds up after a sustained WOT (WotTimeEnrich), against rpm",
+   "x": "rpm32",
+   "y": "raw",
+   "auto": false
+  },
+  "0F64": {
+   "name": "TpsFilterFallCoolant",
+   "category": "Fuel",
+   "desc": "Filter coefficient for ThrottleLast (TpsFilterCoef) while the throttle closes, against coolant at start",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "0F73": {
+   "name": "MapFilterFallCoolant",
+   "category": "Fuel",
+   "desc": "Filter coefficient for MapLast (MapFilterCoef) while MAP falls, against coolant at start",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "0F7B": {
+   "name": "DecelLeanBaroFactor",
+   "category": "Fuel",
+   "desc": "Deceleration enleanment: factor against barometric pressure; the result, limited by $158A, is DecelLeanFuel; input Baro",
+   "x": "kpa",
+   "y": "mult256",
+   "auto": false
+  },
+  "0F87": {
+   "name": "DecelLeanRpmScale",
+   "category": "Fuel",
+   "desc": "Deceleration enleanment: rpm to row position of DecelLeanAirflow",
+   "x": "rpm32",
+   "y": "pos256",
+   "auto": false
+  },
+  "0F93": {
+   "name": "DecelLeanThrottleScale",
+   "category": "Fuel",
+   "desc": "Deceleration enleanment: throttle opening to column position of DecelLeanAirflow",
+   "x": "raw",
+   "y": "pos256",
+   "auto": false
+  },
+  "0F9F": {
+   "name": "FlexEthanolScale",
+   "category": "Fuel",
+   "desc": "Flex-fuel: ethanol content (FlexEthanol) to the scaled value FlexEthanolScaled used as table input",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "0FA9": {
+   "name": "DecelLeanThrottleCoolantFactor",
+   "category": "Fuel",
+   "desc": "Deceleration enleanment: factor on the throttle-closing term against coolant at start, into DecelLeanThrottleFactor",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "0FBB": {
+   "name": "DecelLeanMapCoolantFactor",
+   "category": "Fuel",
+   "desc": "Deceleration enleanment: factor on the MAP-drop term against coolant at start, into DecelLeanMapFactor",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "0FCD": {
+   "name": "DecelLeanMapAdder",
+   "category": "Fuel",
+   "desc": "Deceleration enleanment: added to DecelLeanRpmFactor against MAP",
+   "x": "kpa",
+   "y": "raw",
+   "auto": false
+  },
+  "0FE1": {
+   "name": "DecelLeanRpmFactor",
+   "category": "Fuel",
+   "desc": "Deceleration enleanment: factor against rpm (with DecelLeanMapAdder)",
+   "x": "rpm32",
+   "y": "raw",
+   "auto": false
+  },
+  "1186": {
+   "name": "DecelCutRpmFactor",
+   "category": "Fuel",
+   "desc": "Factor on the fuel pulse while the deceleration cut-off flag (FuelModeFlags2 bit 7) is set, against rpm above the idle target",
+   "x": "raw",
+   "y": "mult256",
+   "auto": false
+  },
+  "11C2": {
+   "name": "O2StepScale",
+   "category": "Closed loop",
+   "desc": "Closed loop: trim step against the size of the O2 error Scratch3 (doubled while purge is active and duty is zero)",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "11D6": {
+   "name": "O2StartDelayCoolant",
+   "category": "Closed loop",
+   "desc": "Closed-loop entry (O2StartDelays): delay against coolant (plus $323D with an O2 fault flag)",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "1270": {
+   "name": "O2VoltageScale",
+   "desc": "Upstream O2 sensor ADC counts to the value used by closed loop and its monitor",
+   "category": "Closed loop",
+   "auto": false,
+   "x": "raw",
+   "y": "raw"
+  },
+  "12C8": {
+   "name": "O2VoltageScale2",
+   "desc": "Second copy of the O2 voltage scale (same values as O2VoltageScale)",
+   "category": "Closed loop",
+   "auto": false,
+   "x": "raw",
+   "y": "raw"
+  },
+  "1378": {
+   "name": "PurgeCommandBase",
+   "category": "EVAP purge",
+   "desc": "Purge command base against the purge ramp PurgeRamp, into Scratch0 (then scaled by learning and vacuum, into PurgeCommand)",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "13A1": {
+   "name": "PurgeCommandVacuum",
+   "category": "EVAP purge",
+   "desc": "Factor on the purge command against manifold vacuum",
+   "x": "raw",
+   "y": "mult256",
+   "auto": false
+  },
+  "13DF": {
+   "name": "PurgeLearnUpPart",
+   "category": "EVAP purge",
+   "desc": "Purge vapor learning, part throttle: step added to PurgeVaporPart when the short-term trim is above $1B2C",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "13EB": {
+   "name": "PurgeLearnDownPart",
+   "category": "EVAP purge",
+   "desc": "Purge vapor learning, part throttle: step subtracted from PurgeVaporPart when the trim is below −$1B2D",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "13F7": {
+   "name": "PurgeLearnUpClosed",
+   "category": "EVAP purge",
+   "desc": "Purge vapor learning, closed throttle: step added to PurgeVaporClosed when the trim is above $1B2C",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "1403": {
+   "name": "PurgeLearnDownClosed",
+   "category": "EVAP purge",
+   "desc": "Purge vapor learning, closed throttle: step subtracted from PurgeVaporClosed when the trim is below −$1B2D",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "1466": {
+   "name": "InjectionModeRpmFactor",
+   "category": "Fuel",
+   "desc": "Factor against rpm on the bank pulse (FuelPulseBank1 / FuelPulseBank2) during the change of injection mode in FuelEventSchedule",
+   "x": "rpm32",
+   "y": "mult256",
+   "auto": false
+  },
+  "1489": {
+   "name": "HotEngineEnrich",
+   "category": "Fuel",
+   "desc": "Enrichment against coolant above $0BD9 (with rpm, MAP and time above their limits), into HotEnrich; sets FuelModeFlags2 bit 1",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "19B8": {
+   "name": "TipInRetard",
+   "category": "Spark",
+   "desc": "Tip-in spark retard against throttle rise above its filtered value (ThrottleRise); 2D here (the 3D table of 05293190AC also has an air-temperature row scale, which this family does not have). Replaced by TipInRetardKnock while KnockRetard bit 7 is set. Carried over as TipInRetardAirScale before 2026-12-21",
+   "x": "raw",
+   "y": "spark",
+   "auto": false
+  },
+  "19C0": {
+   "name": "TipInRetardDuration",
+   "category": "Spark",
+   "desc": "Tip-in spark retard near idle (TipInSparkControl): number of steps (TipInSteps) against air temperature",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "19D5": {
+   "name": "TipInRetardKnock",
+   "category": "Spark",
+   "desc": "As TipInRetard while KnockRetard bit 7 is set",
+   "x": "raw",
+   "y": "spark",
+   "auto": false
+  },
+  "19DD": {
+   "name": "TipInRetardDurationKnock",
+   "category": "Spark",
+   "desc": "As TipInRetardDuration while a knock retard is applied (KnockRetard non-zero)",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "19F3": {
+   "name": "HighSpeedSparkRpm",
+   "category": "Spark",
+   "desc": "Spark retard against engine rpm above coarse vehicle speed $1FA6 (hysteresis $1FA5)",
+   "x": "rpm32",
+   "y": "spark",
+   "auto": false
+  },
+  "19FB": {
+   "name": "FuelEventRpmAdder",
+   "category": "Fuel",
+   "desc": "Pulse width added against rpm while SparkFlags2 bit 7 is set (result x 8)",
+   "x": "rpm32",
+   "y": "raw",
+   "auto": false
+  },
+  "1A09": {
+   "name": "AfterStartSparkCoolant",
+   "category": "Spark",
+   "desc": "Spark change after start against the coolant temperature at start, into AfterStartSparkStart",
+   "x": "tempc",
+   "y": "spark",
+   "auto": false
+  },
+  "1A1F": {
+   "name": "AfterStartSparkCoolantWeight",
+   "category": "Spark",
+   "desc": "Weight of AfterStartSparkMapRpm against coolant; input CoolantTemp",
+   "x": "tempc",
+   "y": "mult256",
+   "auto": false
+  },
+  "1A2B": {
+   "name": "BaroSpark",
+   "category": "Spark",
+   "desc": "Spark change against barometric pressure, weighted by BaroSparkRpmWeight",
+   "x": "kpa",
+   "y": "spark",
+   "auto": false
+  },
+  "1A42": {
+   "name": "FlexSparkEthanolWeight",
+   "category": "Spark",
+   "desc": "Weight of FlexSparkMapRpm against ethanol content",
+   "x": "raw",
+   "y": "mult256",
+   "auto": false
+  },
+  "1ADB": {
+   "name": "AirTempSparkFactor2",
+   "category": "Spark",
+   "desc": "Weight of AirTempSparkMap against intake air temperature",
+   "x": "tempc",
+   "y": "mult256",
+   "auto": false
+  },
+  "1AF1": {
+   "name": "AirTempSparkFactor",
+   "category": "Spark",
+   "desc": "Weight of AirTempSparkMapRpm against intake air temperature (or BatteryTemp with calibration bit Options0330 bit 5 clear)",
+   "x": "tempc",
+   "y": "mult256",
+   "auto": false
+  },
+  "1B97": {
+   "name": "SurgeRetardCoolantFactor",
+   "category": "Spark",
+   "desc": "Driveline surge spark control: factor on the retard against coolant",
+   "x": "tempc",
+   "y": "mult256",
+   "auto": false
+  },
+  "1BA3": {
+   "name": "SurgeJerkRetardOpen",
+   "category": "Spark",
+   "desc": "Driveline surge spark control, throttle open: retard against positive rpm jerk (above $2173)",
+   "x": "raw",
+   "y": "spark",
+   "auto": false
+  },
+  "1BAB": {
+   "name": "SurgeJerkAdvanceOpen",
+   "category": "Spark",
+   "desc": "Driveline surge spark control, throttle open: spark against negative rpm jerk (below $2172)",
+   "x": "raw",
+   "y": "spark",
+   "auto": false
+  },
+  "1BC3": {
+   "name": "SurgeRetardRateFactor",
+   "category": "Spark",
+   "desc": "Driveline surge spark control: factor on the retard against rpm acceleration RpmAccel",
+   "x": "raw",
+   "y": "mult256",
+   "auto": false
+  },
+  "1BCF": {
+   "name": "SurgeRetardMapRiseFactor",
+   "category": "Spark",
+   "desc": "Driveline surge spark control: factor on the retard against MAP rise MapRise (MAP minus filtered MAP); result into SurgeRetard",
+   "x": "raw",
+   "y": "mult256",
+   "auto": false
+  },
+  "1BDB": {
+   "name": "SurgeRateThreshold",
+   "category": "Spark",
+   "desc": "Driveline surge spark control: rpm acceleration (RpmAccel) that starts the retard, against the rpm/speed ratio (gear)",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "1BE9": {
+   "name": "SurgeRetardGearFactor",
+   "category": "Spark",
+   "desc": "Driveline surge spark control: factor on the base retard against the rpm/speed ratio (gear)",
+   "x": "raw",
+   "y": "mult256",
+   "auto": false
+  },
+  "1BF7": {
+   "name": "SurgeJerkThreshold",
+   "category": "Spark",
+   "desc": "Driveline surge spark control: rpm jerk (RpmJerk) above which the jerk retard applies, against the rpm/speed ratio",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "1C11": {
+   "name": "AcEngageSparkHoldSensor",
+   "category": "Spark",
+   "desc": "A/C spark compensation: hold count (AcSparkHold) against the A/C sensor (calibration bit Options031E bit 7 set)",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "1C19": {
+   "name": "AcEngageSparkHoldIac",
+   "category": "Spark",
+   "desc": "As AcEngageSparkHoldSensor against the learned IAC position IacLearned (bit Options031E bit 7 clear)",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "1C21": {
+   "name": "AcEngageSparkHoldMap",
+   "category": "Spark",
+   "desc": "Factor on the A/C spark hold count against MAP",
+   "x": "kpa",
+   "y": "mult256",
+   "auto": false
+  },
+  "1C29": {
+   "name": "AcClutchSparkTimeSensor",
+   "category": "Spark",
+   "desc": "A/C clutch engage (AcCutLogic): spark window AcClutchSparkTime against the A/C sensor",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "1C31": {
+   "name": "AcClutchSparkTimeIac",
+   "category": "Spark",
+   "desc": "As AcClutchSparkTimeSensor against the learned IAC position IacLearned",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "1C39": {
+   "name": "AcClutchSparkTimeMap",
+   "category": "Spark",
+   "desc": "Factor on the A/C clutch spark window against MAP",
+   "x": "kpa",
+   "y": "mult256",
+   "auto": false
+  },
+  "1C63": {
+   "name": "KnockMapThresholdRpm",
+   "category": "Knock",
+   "desc": "A/B: MAP threshold versus EngineRpm; stored in KnockMapThreshold. Used by KnockSample, KnockLearn, KnockLearnUpdate and KnockCylinderRetard with consumer-specific equality behavior.",
+   "x": "rpm32",
+   "y": "kpa",
+   "auto": false
+  },
+  "1C7F": {
+   "name": "KnockNoiseFilterWeightRpm",
+   "category": "Knock",
+   "desc": "A/B: old-sample coefficient for the learned background knock noise filter versus EngineRpm; stored in KnockNoiseFilterWeight. Complementary coefficient weights KnockSignal. Not a direct sampling-window duration.",
+   "x": "rpm32",
+   "y": "mult256",
+   "auto": false
+  },
+  "1C8B": {
+   "name": "KnockNoiseMin",
+   "category": "Knock",
+   "desc": "A/B: lower bound of learned background knock noise versus EngineRpm; stored in KnockNoiseLowerBound and used as the lower clamp in KnockCylinderRetard.",
+   "x": "rpm32",
+   "y": "volt51",
+   "auto": false
+  },
+  "1C97": {
+   "name": "KnockNoiseMax",
+   "category": "Knock",
+   "desc": "A/B: upper bound of learned background knock noise versus EngineRpm; stored in KnockNoiseUpperBound and used as the upper clamp in KnockCylinderRetard.",
+   "x": "rpm32",
+   "y": "volt51",
+   "auto": false
+  },
+  "1CA3": {
+   "name": "KnockThreshold",
+   "desc": "Knock sensor voltage threshold against rpm",
+   "x": "rpm32",
+   "y": "volt51",
+   "category": "Spark"
+  },
+  "1CB3": {
+   "name": "KnockRetardMaxMap",
+   "category": "Knock",
+   "desc": "KnockRetardMaxCalc: MAP-indexed retard limit when coolant >= KnockCoolantMin and rpm >= KnockRetardMaxRpmMin, and either throttle above closed < KnockRetardMaxThrottle or rpm >= KnockRetardMaxRpm2; otherwise zero or KnockRetardMaxLow.",
+   "x": "kpa",
+   "y": "spark",
+   "auto": false
+  },
+  "1CBC": {
+   "name": "KnockRetardStep",
+   "category": "Knock",
+   "desc": "Knock retard step against the knock signal above the threshold (KnockSignal minus KnockThresholdNow); the value is multiplied by KnockFirstStepFactor or KnockStepFactor",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "1D31": {
+   "name": "EventSparkThrottle",
+   "category": "Spark",
+   "desc": "Upper limit of the event spark EventSpark against throttle while EventSparkFlags bits 4 and 2 are set (raised by $205D per loop)",
+   "x": "raw",
+   "y": "spark",
+   "auto": false
+  },
+  "1D3B": {
+   "name": "EventSparkThrottle2",
+   "category": "Spark",
+   "desc": "As EventSparkThrottle while EventSparkFlags bit 3 is set (raised by $205E per loop)",
+   "x": "raw",
+   "y": "spark",
+   "auto": false
+  },
+  "1DA8": {
+   "name": "IacCrankCoolant",
+   "category": "Idle",
+   "desc": "IAC position while cranking (engine rpm below $2641) against coolant; scaled by IacStepBaroFactor and limited by $2642",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "1DC0": {
+   "name": "IacCoastMapGain",
+   "category": "Idle",
+   "desc": "Coasting IAC target: gain of the MAP error (MAP minus learned idle MAP IdleMapLearned) against barometric pressure",
+   "x": "kpa",
+   "y": "raw",
+   "auto": false
+  },
+  "1DE8": {
+   "name": "IdleTargetRpmDrive",
+   "category": "Idle",
+   "desc": "Target idle speed against coolant in gear on an automatic (DriveFlags bit 5 set, manual bit clear: Options032E bit 6 in 05293190AC, Options0324 bit 3 in family C); IdleTargetRpm otherwise",
+   "x": "tempc",
+   "y": "rpm8",
+   "auto": false
+  },
+  "1DF4": {
+   "name": "IdleTargetRpm",
+   "desc": "Target idle speed against coolant temperature",
+   "x": "tempc",
+   "y": "rpm8",
+   "x_in": "CoolantTemp",
+   "category": "Idle"
+  },
+  "1E08": {
+   "name": "IdleTargetHotAirAdder",
+   "category": "Idle",
+   "desc": "Idle target addition against air temperature above $265A (hysteresis down to $2659)",
+   "x": "tempc",
+   "y": "rpm8",
+   "auto": false
+  },
+  "1E18": {
+   "name": "IdleRateFilterCoolant",
+   "category": "Idle",
+   "desc": "Idle speed control: filter weight of the rpm rate term (IdleRpmRateFiltered) against coolant",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "1E20": {
+   "name": "IdleErrorTermCoarse",
+   "category": "Idle",
+   "desc": "Idle speed control: proportional term against the coarse rpm error (segment rpm minus target), used for errors above $26EC; result minus 128 into IdleErrorTerm",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "1E32": {
+   "name": "IdleErrorTermFine",
+   "category": "Idle",
+   "desc": "Idle speed control: proportional term against the fine rpm error, used for errors below $26EC",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "1E44": {
+   "name": "IdleErrorTermCoarseDrive",
+   "category": "Idle",
+   "desc": "As IdleErrorTermCoarse, in gear on an automatic (DriveFlags bit 5 set)",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "1E56": {
+   "name": "IdleErrorTermFineDrive",
+   "category": "Idle",
+   "desc": "As IdleErrorTermFine, in gear on an automatic (DriveFlags bit 5 set)",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "1E68": {
+   "name": "IdleDeadbandCoolant",
+   "category": "Idle",
+   "desc": "Idle speed control: part of the action threshold (IdleDeadband) against coolant",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "1E72": {
+   "name": "IdleDeadbandMap",
+   "category": "Idle",
+   "desc": "Idle speed control: part of the action threshold (IdleDeadband) against MAP",
+   "x": "kpa",
+   "y": "raw",
+   "auto": false
+  },
+  "1E9A": {
+   "name": "IdleStepCloseFactor",
+   "category": "Idle",
+   "desc": "Idle speed control: closing step factor against the coarse rpm error, into IdleStepCloseValue",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "1EFE": {
+   "name": "IacStartBattTemp",
+   "category": "Idle",
+   "desc": "IAC hold at start (IacStartHold/IacStartHold2) against battery temperature, scaled by IacStepBaroFactor",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "1F44": {
+   "name": "ShiftIdleDelayCoolant",
+   "category": "Idle",
+   "desc": "Delay (ShiftIdleDelay) on a shift into P/N against coolant (above $279B)",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "1F4E": {
+   "name": "IacGearDelayCoolant",
+   "category": "Idle",
+   "desc": "Delay timer (IacGearDelay) started when DriveFlags bit 7 sets, against coolant",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "1F58": {
+   "name": "IacGearTimeCoolantPN",
+   "category": "Idle",
+   "desc": "As IacGearTimeCoolant in P/N",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "1F62": {
+   "name": "IacGearTimeFactor",
+   "category": "Idle",
+   "desc": "Factor on IacGearTimeCoolant against the time counter IacGearTime",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "1F6C": {
+   "name": "IacDroopStepCoolant",
+   "category": "Idle",
+   "desc": "IAC opening when the rpm drops below the target in gear (IdleFlags3 bit 3, DriveFlags bit 7), against coolant",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "1F76": {
+   "name": "ShiftIdleRateCoolant",
+   "category": "Idle",
+   "desc": "Rpm-rate threshold that ends a shift into drive against coolant (compared with IdleRateTerm + 128) (no automatic-transmission variant in this family)",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "1F7E": {
+   "name": "IacGearTimeCoolantPNAtx",
+   "category": "Idle",
+   "desc": "As IacGearTimeCoolantPN, used instead while DriveFlags bit 5 is set (GearStateUpdate, from the park/neutral switch input); families A and B test no EquipmentFlags bit here",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "1F88": {
+   "name": "IacGearTimeFactorPNAtx",
+   "category": "Idle",
+   "desc": "As IacGearTimeFactor, used instead while DriveFlags bit 5 is set (GearStateUpdate, from the park/neutral switch input); families A and B test no EquipmentFlags bit here",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "1F92": {
+   "name": "IacGearStepCoolantPNAtx",
+   "category": "Idle",
+   "desc": "Used instead of IacDroopStepCoolant while DriveFlags bit 5 is set (GearStateUpdate, from the park/neutral switch input); families A and B test no EquipmentFlags bit here",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "1F9C": {
+   "name": "ShiftIdleRateCoolantPN",
+   "category": "Idle",
+   "desc": "Rpm-rate threshold that ends a shift into P/N against coolant (no automatic-transmission variant in this family)",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "1FA5": {
+   "name": "IacAcKickMap",
+   "category": "Idle",
+   "desc": "IAC step when the A/C clutch engages, against MAP (MAP latched into IacAcKickMapLatch); into IacKick",
+   "x": "kpa",
+   "y": "raw",
+   "auto": false
+  },
+  "1FBB": {
+   "name": "IacChargeStep",
+   "category": "Idle",
+   "desc": "IAC opening step against the charging deficit ChargeDeficit (target charging voltage minus battery voltage)",
+   "x": "volt16",
+   "y": "raw",
+   "auto": false
+  },
+  "1FC7": {
+   "name": "IacRunTimeAdder",
+   "category": "Idle",
+   "desc": "IAC addition against time since start",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "1FCF": {
+   "name": "IacCoastCoolant",
+   "category": "Idle",
+   "desc": "Minimum idle air while coasting against coolant; the higher of this and IacCoastSpeedRpm applies",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "1FDD": {
+   "name": "IacCoastThrottleLimit",
+   "category": "Idle",
+   "desc": "Throttle opening limit for the coasting idle air",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "2069": {
+   "name": "IacRollSpeedBase",
+   "category": "Idle",
+   "desc": "IAC target while rolling: base against vehicle speed",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "2075": {
+   "name": "IacRollFactorAcSensor",
+   "category": "Idle",
+   "desc": "Factor on the rolling IAC target against the filtered A/C sensor AcSensorFiltered (centred on 128), with calibration bit Options031E bit 7",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "2081": {
+   "name": "IacRollFactorBattTemp",
+   "category": "Idle",
+   "desc": "Factor on the rolling IAC target against battery temperature (centred on 128)",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "208B": {
+   "name": "IacRollRpmFactor2",
+   "category": "Idle",
+   "desc": "Second rolling IAC factor against segment rpm",
+   "x": "rpm32",
+   "y": "raw",
+   "auto": false
+  },
+  "2095": {
+   "name": "IacRollRpmFactor",
+   "category": "Idle",
+   "desc": "Factor on the rolling IAC target against segment rpm",
+   "x": "rpm32",
+   "y": "raw",
+   "auto": false
+  },
+  "20C7": {
+   "name": "MisfireEnableBaro",
+   "category": "Diagnostics",
+   "desc": "Misfire monitor enable weight term against barometric pressure (MisfireBaroWeight)",
+   "x": "kpa",
+   "y": "raw",
+   "auto": false
+  },
+  "20D1": {
+   "name": "IdleMapAfterStart",
+   "category": "Idle",
+   "desc": "Idle MAP target addition against time since start",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "20DB": {
+   "name": "IdleMapWarmup",
+   "category": "Idle",
+   "desc": "Idle MAP target addition against coolant",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "20EB": {
+   "name": "IdleMapRpm",
+   "category": "Idle",
+   "desc": "Idle MAP target addition against segment rpm, weighted by IdleMapRpmCoolantWeight",
+   "x": "rpm32",
+   "y": "raw",
+   "auto": false
+  },
+  "20F5": {
+   "name": "IdleMapRpmCoolantWeight",
+   "category": "Idle",
+   "desc": "Weight of IdleMapRpm against coolant",
+   "x": "tempc",
+   "y": "mult256",
+   "auto": false
+  },
+  "20FF": {
+   "name": "IdleMapBaro",
+   "category": "Idle",
+   "desc": "Idle MAP target addition against barometric pressure",
+   "x": "kpa",
+   "y": "raw",
+   "auto": false
+  },
+  "213E": {
+   "name": "IacMapLowStep",
+   "category": "Idle",
+   "desc": "IAC opening step against how far MAP is below the idle MAP target (IdleMapTarget)",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "2148": {
+   "name": "IdleMapAdderIac",
+   "category": "Idle",
+   "desc": "Idle MAP target addition against the learned IAC position IacLearned (without A/C clutch)",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "2152": {
+   "name": "IdleMapAdderIac2",
+   "category": "Idle",
+   "desc": "As IdleMapAdderIac when FuelModeFlags2 bits 7-6 are not both clear and IdleMapIacFlag is zero",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "2180": {
+   "name": "IacDriveOffsetBaro",
+   "category": "Idle",
+   "desc": "IAC offset removed from the IAC target in drive, against barometric pressure, giving IacDriveOffset",
+   "x": "kpa",
+   "y": "raw",
+   "auto": false
+  },
+  "21AD": {
+   "name": "IacStartBaro",
+   "category": "Idle",
+   "desc": "Idle air position at reset against barometric pressure, into IdleMapLearned",
+   "x": "kpa",
+   "y": "raw",
+   "auto": false
+  },
+  "21E8": {
+   "name": "IacStepBaroFactor",
+   "category": "Idle",
+   "desc": "Multiplier on IAC steps and start positions against barometric pressure",
+   "x": "kpa",
+   "y": "raw",
+   "auto": false
+  },
+  "21F2": {
+   "name": "IacShiftBaroFactor",
+   "category": "Idle",
+   "desc": "Multiplier on the gear-change IAC step and the initial IAC value against barometric pressure",
+   "x": "kpa",
+   "y": "raw",
+   "auto": false
+  },
+  "21FC": {
+   "name": "IacKickBaroFactor",
+   "category": "Idle",
+   "desc": "Factor on the A/C and rpm-dip IAC steps against barometric pressure",
+   "x": "kpa",
+   "y": "raw",
+   "auto": false
+  },
+  "2228": {
+   "name": "SpeedCtlErrorGain",
+   "category": "Speed control",
+   "desc": "Servo step against the speed error (one of the error curves of SpeedCtlControl, by SpeedCtlState bits 2-3)",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "2272": {
+   "name": "SpeedCtlEngagePosAtx",
+   "category": "Speed control",
+   "desc": "Speed control engage position against set speed (SpeedCtlEngageCalc). Families A and B have only this table and use it for every transmission (no EquipmentFlags test); the name is carried over from the automatic table of 05293190AC",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "227E": {
+   "name": "SpeedCtlEngageBaro",
+   "category": "Speed control",
+   "desc": "Factor on the engagement position against barometric pressure",
+   "x": "kpa",
+   "y": "mult256",
+   "auto": false
+  },
+  "228C": {
+   "name": "SpeedCtlEngageErrorAdder",
+   "category": "Speed control",
+   "desc": "Correction of the engagement position against the speed error (set speed minus speed, centred on 128)",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "229E": {
+   "name": "SpeedCtlThrottleTerm",
+   "category": "Speed control",
+   "desc": "Servo term against throttle above closed ($03,Y)",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "22A6": {
+   "name": "SpeedCtlSpeedTerm",
+   "category": "Speed control",
+   "desc": "Servo term against raw vehicle speed ×8, added to SpeedCtlThrottleTerm",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "22AE": {
+   "name": "SpeedCtlCancelStep",
+   "category": "Speed control",
+   "desc": "Step against speed plus 4 minus the set speed, when the set speed is replaced by the current speed",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "22F3": {
+   "name": "SpeedCtlOverrideThrottle",
+   "category": "Speed control",
+   "desc": "Value SpeedCtlOverrideCmd against throttle above the level latched in SpeedCtlShiftThrottle (driver override)",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "2494": {
+   "name": "LimpRpmSpeed",
+   "category": "Diagnostics",
+   "desc": "Rpm limit against vehicle speed (MAP fault branch, LimpFlags bit 6)",
+   "x": "raw",
+   "y": "rpm8",
+   "auto": false
+  },
+  "249E": {
+   "name": "LimpRpmThrottle",
+   "category": "Diagnostics",
+   "desc": "Rpm limit (LimpRpmLimit) against throttle while the MAP/throttle fault is set",
+   "x": "raw",
+   "y": "rpm8",
+   "auto": false
+  },
+  "24A8": {
+   "name": "ExpectedMapCoolant",
+   "category": "Diagnostics",
+   "desc": "Expected MAP addition against coolant",
+   "x": "tempc",
+   "y": "kpa",
+   "auto": false
+  },
+  "24AE": {
+   "name": "ExpectedMapFieldDuty",
+   "category": "Diagnostics",
+   "desc": "Expected MAP addition against the raw generator field duty FieldDutyRaw",
+   "x": "raw",
+   "y": "kpa",
+   "auto": false
+  },
+  "2694": {
+   "name": "MisfireEnableCoolant",
+   "category": "Diagnostics",
+   "desc": "Misfire monitor enable weight (MisfireEnable) term against coolant",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "26BA": {
+   "name": "MisfireHoldSegRpm",
+   "category": "Diagnostics",
+   "desc": "Hold-off after a detected misfire (MisfireHold) against segment rpm",
+   "x": "rpm32",
+   "y": "raw",
+   "auto": false
+  },
+  "26DA": {
+   "name": "MisfireLoadScaleDrive",
+   "category": "Diagnostics",
+   "desc": "As MisfireLoadScale for MisfireThreshDrive",
+   "x": "raw",
+   "y": "pos256",
+   "auto": false
+  },
+  "296F": {
+   "name": "LdpPumpTimeByLevel",
+   "category": "EVAP purge",
+   "desc": "Leak detection pump, pump-up state: state time limit (LdpStateTime) against fuel level",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "3D8E": {
+   "name": "VssCheckVacuumRpm",
+   "category": "Diagnostics",
+   "desc": "Vehicle speed sensor check (VssMonitor, P0500): manifold vacuum limit against engine rpm (closed throttle, P/N, warm)",
+   "x": "rpm32",
+   "y": "raw",
+   "auto": false
+  },
+  "3DAD": {
+   "name": "KnockSensorSignalMinRpm",
+   "category": "Knock",
+   "desc": "A/B: lower unsigned filtered knock-signal diagnostic threshold versus EngineRpm; stored in KnockSensorSignalMin. A filtered value below this or at/above KnockSignalMax enters fault qualification. Not a retard angle.",
+   "x": "rpm32",
+   "y": "volt51",
+   "auto": false
+  },
+  "3DCD": {
+   "name": "MapLimpFromThrottle",
+   "category": "Sensors",
+   "desc": "Substitute MAP from the throttle position when the MAP sensor has failed",
+   "x": "raw",
+   "y": "kpa",
+   "auto": false
+  },
+  "4064": {
+   "name": "ResetCoolantInit",
+   "category": "Startup",
+   "desc": "At reset: IdleRpmRefStart against start coolant temperature; read here with another input than in 05293190AC, so the x unit is not carried",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "4070": {
+   "name": "AcSensorCurve",
+   "category": "Sensors",
+   "desc": "A/C sensor (probably refrigerant pressure): ADC AcSensorRaw to AcSensor; read at Reset and in AcPressureSensor. Carried over as FlexLearnEthanolCurve before 2026-12-20",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "4088": {
+   "name": "FlexEthanolScaleCurve",
+   "category": "Fuel",
+   "desc": "Flex fuel: FlexEthanol (sensor reading) to FlexEthanolScaled, the ethanol position used by the fuel and spark tables; read at Reset and in FlexSensorCheck. Carried over as AcSensorCurve before 2026-12-20",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "4094": {
+   "name": "CrankEthanolScale",
+   "category": "Fuel",
+   "desc": "Cranking: flex-fuel ethanol content to row position of CrankEthanolCoolant",
+   "x": "raw",
+   "y": "pos256",
+   "auto": false
+  },
+  "409C": {
+   "name": "DwellRpmScale",
+   "category": "Spark",
+   "desc": "Rpm to column position of DwellTime",
+   "x": "rpm32",
+   "y": "pos256",
+   "auto": false
+  },
+  "40B0": {
+   "name": "DwellVoltsScale",
+   "category": "Spark",
+   "desc": "Battery voltage to row position of DwellTime",
+   "x": "volt16",
+   "y": "pos256",
+   "auto": false
+  },
+  "4118": {
+   "name": "CoolantSparkMapScale",
+   "category": "Spark",
+   "desc": "MAP to row position of CoolantSparkMap",
+   "x": "kpa",
+   "y": "pos256",
+   "auto": false
+  },
+  "412A": {
+   "name": "WarmupMapScaleClosed",
+   "category": "Fuel",
+   "desc": "MAP to row position of WarmupMapCoolantClosed; families A/B only, used while ThrottleState bits 7 and 0 are clear (throttle closed and not idle; 05293190AC has no such pair)",
+   "x": "kpa",
+   "y": "pos256",
+   "auto": false
+  },
+  "4136": {
+   "name": "RpmCurveV0C4A",
+   "category": "Sensors",
+   "desc": "Engine rpm (high byte) to RpmCurveValue; all points 255 in the reference image",
+   "x": "rpm8",
+   "y": "raw",
+   "auto": false
+  },
+  "4142": {
+   "name": "IdleEnrichEthanolScale",
+   "category": "Fuel",
+   "desc": "Flex-fuel ethanol content to row position of IdleEnrichEthanolAirTemp",
+   "x": "raw",
+   "y": "pos256",
+   "auto": false
+  },
+  "51E1": {
+   "name": "EventTimingLimit",
+   "category": "Other",
+   "desc": "Output-compare set-up in the GPT IC1 interrupt: limit against SparkAdvanceD11 compared with RefPeriodLow",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "51F3": {
+   "name": "FuelEventOffset",
+   "category": "Fuel",
+   "desc": "FuelEventCalc: Lookup2D of FuelEventOffsetIn ($059A); stock column 0..2 added to FuelEventCylFactor * CylinderIndex to index 12-byte per-cylinder table at $51E7.",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "059B": {
+   "name": "CrankEthanolCoolant",
+   "category": "Fuel",
+   "desc": "Cranking: value against ethanol content and coolant into CrankEthanolFactor",
+   "x": "tempc",
+   "y": "pos256",
+   "z": "raw",
+   "auto": false
+  },
+  "05BC": {
+   "name": "CrankBasePulse",
+   "category": "Fuel",
+   "desc": "Cranking base pulse width: ethanol content (FlexEthanolScaled, rows) x cranking coolant temperature (columns); squared, then reduced by the decay factors below; into CrankPulse",
+   "x": "tempc",
+   "y": "pos256",
+   "z": "raw",
+   "auto": false
+  },
+  "08F7": {
+   "name": "WarmupMapCoolantClosed",
+   "category": "Fuel",
+   "desc": "Warm-up enrichment, MAP (through WarmupMapScaleClosed) x coolant, while ThrottleState bits 7 and 0 are clear; families A/B only",
+   "x": "tempc",
+   "y": "pos256",
+   "z": "raw",
+   "auto": false
+  },
+  "0954": {
+   "name": "WarmupMapCoolant",
+   "category": "Fuel",
+   "desc": "Warm-up enrichment, MAP (through CoolantSparkMapScale, shared with CoolantSparkCalc) x coolant, while ThrottleState bit 7 or bit 0 is set",
+   "x": "tempc",
+   "y": "pos256",
+   "z": "raw",
+   "auto": false
+  },
+  "09B1": {
+   "name": "AfterStartDecay",
+   "category": "Fuel",
+   "desc": "After-start enrichment against time since start (rows) and CrankCoolant (columns); part of the warm-up factor in FuelCorrections",
+   "x": "raw",
+   "y": "pos256",
+   "z": "raw",
+   "auto": false
+  },
+  "0A0E": {
+   "name": "DecelMapRpmLimit",
+   "category": "Fuel",
+   "desc": "Deceleration fuel reduction: MAP x rpm threshold; with the throttle closed, values under it ramp DecelFuelFactor (DecelFuelFactor) in",
+   "x": "rpm32",
+   "y": "pos256",
+   "z": "raw",
+   "auto": false
+  },
+  "0ABB": {
+   "name": "IdleEnrichEthanolAirTemp",
+   "category": "Fuel",
+   "desc": "Idle enrichment against ethanol content (rows) and intake air temperature at start (StartAirTemp)",
+   "x": "tempc",
+   "y": "pos256",
+   "z": "raw",
+   "auto": false
+  },
+  "0BB4": {
+   "name": "FlexEthanolCoolantFactor2",
+   "category": "Fuel",
+   "desc": "Flex fuel: second coolant factor against ethanol content and coolant (FuelCorrections)",
+   "x": "tempc",
+   "y": "pos256",
+   "z": "mult256",
+   "auto": false
+  },
+  "0C11": {
+   "name": "FlexEthanolCoolantFactor1",
+   "category": "Fuel",
+   "desc": "Flex fuel: factor against ethanol content (rows) and coolant, first of the three coolant factors read in FuelCorrections (order as in 05293190AC)",
+   "x": "tempc",
+   "y": "pos256",
+   "z": "mult256",
+   "auto": false
+  },
+  "0CC2": {
+   "name": "FlexEthanolCoolantFactor3",
+   "category": "Fuel",
+   "desc": "Flex fuel: third coolant factor against ethanol content and coolant (FuelCorrections)",
+   "x": "tempc",
+   "y": "pos256",
+   "z": "mult256",
+   "auto": false
+  },
+  "0D1F": {
+   "name": "EgrFuelCorrection",
+   "category": "Fuel",
+   "desc": "17 x 17 fuel correction against MAP (rows, through PartThrottleMapScale) and rpm, applied in FuelCorrections only while the EGR solenoid is on (ControlFlags944 bit 2); in 05293190AC EgrControl reads PartThrottleFuelMain for this; its rpm axis is the same as that of PartThrottleFuelMain in 05293190AC",
+   "x": "rpm32",
+   "y": "pos256",
+   "z": "raw",
+   "auto": false
+  },
+  "0EEE": {
+   "name": "IacFuelCoolant",
+   "category": "Fuel",
+   "desc": "Fuel pulse added for extra idle air, rows by IacFuelScale, columns coolant; x 16 into FuelPulseAdder",
+   "x": "tempc",
+   "y": "pos256",
+   "z": "raw",
+   "auto": false
+  },
+  "1091": {
+   "name": "DecelLeanTimeCoolant",
+   "category": "Fuel",
+   "desc": "Deceleration enleanment shortly after start: time x coolant at start, into DecelLeanTimeFactor",
+   "x": "tempc",
+   "y": "pos256",
+   "z": "raw",
+   "auto": false
+  },
+  "1679": {
+   "name": "CoolantSparkMap",
+   "category": "Spark",
+   "desc": "Spark change against MAP (rows) and coolant (columns), signed",
+   "x": "tempc",
+   "y": "pos256",
+   "z": "spark",
+   "auto": false
+  },
+  "16D6": {
+   "name": "FlexSparkMapRpm",
+   "category": "Spark",
+   "desc": "Flex-fuel spark change, MAP x rpm, minus FlexSparkValue, weighted by FlexSparkEthanolWeight",
+   "x": "rpm32",
+   "y": "pos256",
+   "z": "spark",
+   "auto": false
+  },
+  "180B": {
+   "name": "EgrSpark",
+   "category": "Spark",
+   "desc": "Spark correction with EGR on, MAP x rpm (EgrSparkCalc), as EgrSpark in 05293190AC",
+   "x": "rpm32",
+   "y": "pos256",
+   "z": "spark",
+   "auto": false
+  },
+  "1940": {
+   "name": "AfterStartSparkMapRpm",
+   "category": "Spark",
+   "desc": "Spark change after start, MAP x rpm (signed), weighted by AfterStartSparkCoolantWeight",
+   "x": "rpm32",
+   "y": "pos256",
+   "z": "spark",
+   "auto": false
+  },
+  "1A9C": {
+   "name": "AirTempSparkMapRpm",
+   "category": "Spark",
+   "desc": "Spark change for intake air temperature, MAP x rpm (signed), scaled by AirTempSparkFactor",
+   "x": "rpm32",
+   "y": "pos256",
+   "z": "spark",
+   "auto": false
+  },
+  "1AFB": {
+   "name": "SurgeJerkLimit",
+   "category": "Spark",
+   "desc": "Driveline surge spark control: limit of the jerk retard against MAP position (rows) and fast rpm (columns), into SurgeJerkRetard",
+   "x": "raw",
+   "y": "pos256",
+   "z": "spark",
+   "auto": false
+  },
+  "1B1C": {
+   "name": "SurgeJerkGain",
+   "category": "Spark",
+   "desc": "Driveline surge spark control: jerk retard gain against MAP position (rows) and fast rpm (columns)",
+   "x": "raw",
+   "y": "pos256",
+   "z": "raw",
+   "auto": false
+  },
+  "1B3D": {
+   "name": "SurgeRetardBase",
+   "category": "Spark",
+   "desc": "Driveline surge spark control: base retard (SurgeRetardRaw) against MAP position (rows) and the fast segment rpm SegmentRpmFast (columns)",
+   "x": "raw",
+   "y": "pos256",
+   "z": "spark",
+   "auto": false
+  },
+  "1B5E": {
+   "name": "SurgeDecay",
+   "category": "Spark",
+   "desc": "Driveline surge spark control: decay factor of the retard against gear (rows) and time in the decay stage SurgeStageTime (columns)",
+   "x": "raw",
+   "y": "pos256",
+   "z": "mult256",
+   "auto": false
+  },
+  "1EAC": {
+   "name": "IdleBattTempTargetDrive",
+   "category": "Idle",
+   "desc": "As IdleBattTempTarget, in gear on an automatic (DriveFlags bit 5 set)",
+   "x": "raw",
+   "y": "pos256",
+   "z": "rpm8",
+   "auto": false
+  },
+  "1ECD": {
+   "name": "IdleBattTempTarget",
+   "category": "Idle",
+   "desc": "Ramped idle target (IdleTargetRamped) against battery temperature (rows) and run time IdleRunTimer (columns)",
+   "x": "raw",
+   "y": "pos256",
+   "z": "rpm8",
+   "auto": false
+  },
+  "1FE7": {
+   "name": "IacCoastSpeedRpm",
+   "category": "Idle",
+   "desc": "Minimum idle air while coasting against vehicle speed (rows) and segment rpm",
+   "x": "rpm32",
+   "y": "pos256",
+   "z": "raw",
+   "auto": false
+  },
+  "2044": {
+   "name": "IacFieldDutyRpm",
+   "category": "Idle",
+   "desc": "IAC addition against field duty (rows) and segment rpm (columns), into Scratch4",
+   "x": "rpm32",
+   "y": "pos256",
+   "z": "raw",
+   "auto": false
+  },
+  "209F": {
+   "name": "IacRollThrottleRpm",
+   "category": "Idle",
+   "desc": "IAC target while rolling: addition against throttle (rows) and segment rpm (signed); result into IacTarget limited by $2642",
+   "x": "rpm32",
+   "y": "pos256",
+   "z": "raw",
+   "auto": false
+  },
+  "2109": {
+   "name": "IacFieldDutyRpm2",
+   "category": "Idle",
+   "desc": "Second field-duty table against segment rpm, into Scratch7 (MAP offset for the learned idle MAP)",
+   "x": "rpm32",
+   "y": "pos256",
+   "z": "raw",
+   "auto": false
+  },
+  "218C": {
+   "name": "IacBaseBaroTarget",
+   "category": "Idle",
+   "desc": "Base idle air (IAC position) against barometric pressure (rows) and the idle target (columns), into IacBase; added to the IAC target",
+   "x": "rpm32",
+   "y": "pos256",
+   "z": "raw",
+   "auto": false
+  },
+  "21B5": {
+   "name": "IdleMapBase",
+   "category": "Idle",
+   "desc": "Base of the idle MAP target (IdleMapTarget, via Scratch5): barometric pressure (rows) and idle target rpm (columns)",
+   "x": "rpm32",
+   "y": "pos256",
+   "z": "raw",
+   "auto": false
+  },
+  "24B4": {
+   "name": "ExpectedMap",
+   "category": "Diagnostics",
+   "desc": "Expected MAP against throttle (rows) and engine rpm (columns); additions for coolant, field duty, A/C",
+   "x": "rpm32",
+   "y": "pos256",
+   "z": "kpa",
+   "auto": false
+  },
+  "26FA": {
+   "name": "MisfireWeight",
+   "category": "Diagnostics",
+   "desc": "Counter weight of a detected misfire (Temp4FE) against load (rows) and segment rpm (columns)",
+   "x": "rpm32",
+   "y": "pos256",
+   "z": "raw",
+   "auto": false
+  },
+  "2757": {
+   "name": "MisfireWeight2",
+   "category": "Diagnostics",
+   "desc": "Second counter weight (Temp4FF) against the first weight and segment rpm",
+   "x": "rpm32",
+   "y": "pos256",
+   "z": "raw",
+   "auto": false
+  },
+  "27B4": {
+   "name": "MisfireThreshCoolant",
+   "category": "Diagnostics",
+   "desc": "Factor on the misfire threshold against load (rows) and coolant (columns), result into MisfireThreshValue",
+   "x": "tempc",
+   "y": "pos256",
+   "z": "raw",
+   "auto": false
+  },
+  "27D5": {
+   "name": "MisfireThresh",
+   "category": "Diagnostics",
+   "desc": "Misfire threshold of the segment-time change against load (rows) and segment rpm MisfireRpmCol (columns), P/N",
+   "x": "rpm32",
+   "y": "pos256",
+   "z": "raw",
+   "auto": false
+  },
+  "2832": {
+   "name": "MisfireNoiseRef",
+   "category": "Diagnostics",
+   "desc": "Reference for the filtered segment-time change (MisfireNoiseLevel) against load and segment rpm; selects MisfireThreshNoisy",
+   "x": "rpm32",
+   "y": "pos256",
+   "z": "raw",
+   "auto": false
+  },
+  "288F": {
+   "name": "MisfireThreshNoisy",
+   "category": "Diagnostics",
+   "desc": "As MisfireThresh when the filtered change MisfireChangeFiltered is at or above MisfireNoiseRef",
+   "x": "rpm32",
+   "y": "pos256",
+   "z": "raw",
+   "auto": false
+  },
+  "28EC": {
+   "name": "MisfireNoiseLimit",
+   "category": "Diagnostics",
+   "desc": "Rough-signal limit against load and segment rpm; the peak MisfireNoisePeak above it sets MisfireFlags bit 4",
+   "x": "rpm32",
+   "y": "pos256",
+   "z": "raw",
+   "auto": false
+  },
+  "0FF5": {
+   "name": "DecelLeanAirflow",
+   "category": "Fuel",
+   "desc": "Deceleration enleanment: airflow value against rpm and throttle position; the drop between last and current throttle goes to DecelLeanAir",
+   "x": "pos256",
+   "y": "pos256",
+   "z": "raw",
+   "auto": false
+  },
+  "0B18": {
+   "name": "FlexEthanolRpm",
+   "category": "Fuel",
+   "desc": "Flex fuel: value against ethanol content (rows) and RpmCurveValue (columns), both as positions; read in FuelCorrections like FlexEthanolRpm in 05293190AC",
+   "x": "pos256",
+   "y": "pos256",
+   "z": "raw",
+   "auto": false
+  },
+  "40C4": {
+   "name": "DwellTime",
+   "category": "Spark",
+   "desc": "Coil dwell against battery voltage and rpm (both as positions)",
+   "x": "pos256",
+   "y": "pos256",
+   "z": "raw",
+   "auto": false
+  },
+  "140F": {
+   "name": "PurgeFuelBase",
+   "category": "EVAP purge",
+   "desc": "Purge vapor fuel correction base against MAP (rows) and rpm (columns, normalised lookup); multiplied by the learned vapor value PurgeVaporClosed",
+   "x": "raw",
+   "y": "pos256",
+   "z": "raw",
+   "auto": false
   }
  },
  "scalars": {
@@ -794,6 +2690,41 @@
    "size": 1,
    "category": "Startup",
    "desc": "CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Reset: air temperature at or above this value for StartFlags bit 3; exact stock bytes FF. Source-qualified; no changed calibration or physical measurement."
+  }
+ },
+ "special": {
+  "119A": {
+   "name": "EventCorrSequenceA",
+   "kind": "grid",
+   "rows": 1,
+   "cols": 10,
+   "row_size": 10,
+   "desc": "Byte sequence read by EventCorrections (first branch, with RAM $87A8): step data for the per-event correction",
+   "category": "Fuel"
+  },
+  "1C75": {
+   "name": "KnockRpmSteps",
+   "kind": "grid",
+   "rows": 5,
+   "cols": 2,
+   "row_size": 2,
+   "desc": "Word list of rpm break points: KnockThresholdCalc and KnockCylinderRetard compare EngineRpm with it to pick the row of their tables",
+   "category": "Spark"
+  },
+  "3505": {
+   "name": "FaultTable",
+   "kind": "fault",
+   "rows": 208,
+   "row_size": 10,
+   "desc": "Fault attributes: id, trigger count, blink code, attributes, bit mask, byte offset, P-code (BCD), 2 spare bytes"
+  },
+  "E9EA": {
+   "name": "IncSaturateList",
+   "kind": "words",
+   "size": 40,
+   "rows": 1,
+   "row_size": 48,
+   "desc": "Pairs of RAM counter address and limit used by EventCounters"
   }
  }
 }
