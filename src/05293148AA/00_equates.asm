@@ -80,10 +80,10 @@ FuelModeFlags2   equ $0021        ; $F8021
 ;                 bit 7: byte writes only; read by the event fuel, spark, misfire and purge code
 ;                 bit 6: byte writes only; read by tip-in fuel, event corrections and purge
 ;                 bit 5: throttle closed quickly: deceleration fuel cut armed (FuelCutControl)
-;                 bit 4: WOT lean fallback active (WotLeanMonitor, FlexSensorCheck)
+;                 bit 4: never set in family C: no instruction sets it, O2CrossCheck tests it with bits 7-6 (BITB #$D0) (in 05293190AC: WOT lean fallback active (WotLeanMonitor, FlexSensorCheck))
 ;                 bit 3: idle enrichment active: MAP below IdleFuelMapMax (IdleEnrichment)
 ;                 bit 2: ethanol content above O2FlexEthanolMin (O2FlexOffset)
-;                 bit 1: hot engine enrichment active (HotEngineEnrichCalc)
+;                 bit 1: not used in family C: FuelCutControl rebuilds the byte without it and no routine reads it (in 05293190AC: hot engine enrichment active (HotEngineEnrichCalc))
 ;                 bit 0: engine-off time received from the bus (CcdReceive, PciReceive)
 ControlFlagsC33  equ $0022        ; $F8022
 ;                 bit 7: knock learn decay pass armed (KnockLearnDecayFlag)
@@ -167,22 +167,22 @@ MisfirePeriod15  equ $003D        ; $F803D
 CamCrankSyncCount equ $003F        ; $F803F
 ReadinessIncomplete equ $0040        ; $F8040
 IacStepFlags     equ $0041        ; $F8041
-;                 bit 7: stepper phase toggle (IacStepperDrive)
+;                 bit 7: not used in family C: IacStepperDrive here has no phase toggle; only the byte write #$40 in IacResetBaro clears it (in 05293190AC: stepper phase toggle (IacStepperDrive))
 ;                 bit 6: stepper hold requested by a diagnostic routine (JumpTable_35BB0), cleared by IacStepperDrive
 ;                 bit 5: start hold of the idle air control active (IacCrankControl, IacResetHold)
 ;                 bit 4: idle air at the fixed target (IacFixedTarget)
 ;                 bit 3: stepper direction: opening, probably (IacStepperDrive)
 ;                 bit 2: diagnostic idle air command active (IdleRpmTarget, DiagCommand)
-;                 bit 1: idle air target from the MAP loop instead of the fixed command (IdleControl)
+;                 bit 1: not used in family C: IacStepperDrive tests bit 6 where 05293190AC tests this bit; only the byte write #$40 in IacResetBaro clears it (in 05293190AC: idle air target from the MAP loop instead of the fixed command (IdleControl))
 ;                 bit 0: rolling idle control active, probably (IacRollingControl); IdleStateUpdate treats it as off-idle
 IacPosition      equ $0042        ; $F8042
 IacBaroRef       equ $0043        ; $F8043
 IdleMapLearned   equ $0054        ; $F8054
 MonitorDisableFlags equ $0055        ; $F8055
-;                 bit 5: flex-fuel learning hold active (FlexLearnHold not zero): misfire, catalyst, O2, EGR, purge and leak monitors wait
-;                 bit 4: fuel level below MonEnableFuelEmpty
-;                 bit 3: fuel level outside the monitor window (MonEnableFuelLow)
-;                 bit 2: battery voltage at or below MonEnableVoltsMin
+;                 bit 5: not used in family C: only the CLR in MonitorEnable writes it (in 05293190AC: flex-fuel learning hold active (FlexLearnHold not zero): misfire, catalyst, O2, EGR, purge and leak monitors wait)
+;                 bit 4: not used in family C: only the CLR in MonitorEnable writes it; the fuel-empty condition is bit 3 here (in 05293190AC: fuel level below MonEnableFuelEmpty)
+;                 bit 3: fuel level below the empty limit at $2BEB (MonEnableFuelEmpty in 05293190AC, where it is bit 4) (MonitorEnable)
+;                 bit 2: fuel level outside the monitor window (MonEnableFuelLow) (MonitorEnable; bit 3 in 05293190AC, which keeps the battery voltage condition here)
 ;                 bit 1: barometric pressure below MonEnableBaroMin (altitude)
 ;                 bit 0: battery (ambient) temperature below MonEnableBattTempMin
 EquipmentFlags   equ $0056        ; $F8056
@@ -307,11 +307,11 @@ MisfireRecordD9  equ $00DB        ; $F80DB
 FlexStartFlags   equ $00DC        ; $F80DC
 ;                 bit 7: reference event handled since the last rpm update (CalcEngineRpm)
 ;                 bit 5: cold flex start mileage passed: cold start handling over (CheckPowerDown, FlexColdStartMiles)
-;                 bit 4: flex adaptive cell raised (FlexCellCheck); O2CellUpdate reads it
+;                 bit 4: never set in family C: only a diagnostic command clears it with bits 5-3 (the code after SciSendByte; DiagRunRamCode in 05293190AC) (in 05293190AC: flex adaptive cell raised (FlexCellCheck); O2CellUpdate reads it)
 ;                 bit 3: high ethanol at reset (FlexEthanol at or above FlexColdStartEthanolMin): flex cold start
 ;                 bit 2: power-down tasks running (CheckPowerDown)
-;                 bit 1: cleared when the flex sensor start value is averaged (FlexSensorCheck)
-;                 bit 0: cleared when the flex sensor start value is averaged (FlexSensorCheck)
+;                 bit 1: with bit 0: count of resets while bit 2 was set, held at 2 (Reset) (in 05293190AC: cleared when the flex sensor start value is averaged (FlexSensorCheck))
+;                 bit 0: with bit 1: count of resets while bit 2 was set, held at 2 (Reset) (in 05293190AC: cleared when the flex sensor start value is averaged (FlexSensorCheck))
 VacLeakFlags     equ $00DD        ; $F80DD
 ;                 bit 4: vacuum leak confirmed (set with LimpFlags bit 7)
 ;                 bit 3: VSS pulse calculation hit a zero step (VssPulseCalc)
@@ -1474,7 +1474,7 @@ Crank76E         equ $0425        ; $F8425
 FuelEvent76F     equ $0426        ; $F8426
 FuelModeFlags    equ $0427        ; $F8427
 ;                 bit 7: idle air fuel adder above its lookup value (IacFuelControl); read by Isr_GPT_IC1
-;                 bit 6: first fuel event calculation done (FuelEventCalc)
+;                 bit 6: WOT with vehicle speed at or above the WotModeDelay speed limit: WOT mode (bit 5) waits for WotDelayTimer; cleared off WOT; no other routine reads it (WotModeDelay). In 05293190AC this bit is: first fuel event calculation done (FuelEventCalc)
 ;                 bit 5: WOT mode: set by DetectWot once the WOT delay (WotFlagTimer) has passed; selects the WOT fuel constants and tables (CalcFuelPulse) and WOT spark (CalcBaseSpark); closed loop and learning stay off
 ;                 bit 4: crank pulse taken from the coolant table (FuelEventCalc)
 ;                 bit 3: per-event spark/fuel history to be updated (set in Isr_GPT_IC4OC5, cleared by EventTableCheck)
@@ -1866,7 +1866,7 @@ ControlFlagsC39  equ $0610        ; $F8610
 ;                 bit 5: diagnostic mode set (DiagModeInit)
 ;                 bit 4: set at reset and by MilRequestControl and DiagModeTimer; cleared at reset, by ClearMilRequestState, MilRequestControl and DiagModeTimer. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.
 ;                 bit 3: diagnostic mode bit mirrored into ControlFlags944 bit 7 (DiagModeInit)
-;                 bit 2: set and cleared with bit 7
+;                 bit 2: not used in family C: no bit instruction tests it and the byte writes (Reset, MilRequestControl, MilFlashCodes) keep it unchanged (in 05293190AC: set and cleared with bit 7)
 CrankSyncFlags2  equ $0611        ; $F8611
 ;                 bit 6: cleared when the cam window count passes 8 and at the cam edge (Isr_GPT_IC1, Isr_GPT_PAI)
 ;                 bit 5: reference event after the QSPI status read (Isr_GPT_IC1)
@@ -1910,12 +1910,12 @@ SciSecurityC5C   equ $0626        ; $F8626
 LookupResult     equ $0627        ; $F8627
 PurgeBattTimer   equ $0629        ; $F8629
 PurgeFlags       equ $062B        ; $F862B
-;                 bit 7: purge vapour learn done for this cycle (PurgeVaporLearn); cleared by PurgeMain
+;                 bit 7: not used in family C: PurgeEnable and PurgeVaporLearn read only bits 1-0 of the byte and no instruction sets it (in 05293190AC: purge vapour learn done for this cycle (PurgeVaporLearn); cleared by PurgeMain)
 ;                 bit 6: purge battery-temperature timer running (PurgeEnable)
 ;                 bit 5: per-event correction asked for purge to stop (EventCorrections)
 ;                 bit 4: purge held off: rev limit or bit 5 (PurgeEnable)
 ;                 bit 3: purge trim counted for the current cell (PurgeRampControl)
-;                 bit 2: battery temperature checked (PurgeEnable)
+;                 bit 2: not used in family C: PurgeEnable and PurgeVaporLearn read only bits 1-0 of the byte and no instruction sets it (in 05293190AC: battery temperature checked (PurgeEnable))
 ;                 bit 1: battery temperature at or above PurgeBattTempMax (PurgeEnable)
 ;                 bit 0: battery temperature between PurgeBattTempMin and PurgeBattTempMax: timer started (PurgeEnable)
 PurgeCellCount   equ $062C        ; $F862C

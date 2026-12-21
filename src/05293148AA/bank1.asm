@@ -5211,7 +5211,7 @@ L135B6:
         BRCLR   >SystemFlags00A,Z,#$08,L135D8            ; bit 3: fuel sender reading taken at shutdown (FuelSenderMonitor); SriMileageStore reads it
         INC     $5E,Z
 L135D8:
-        BRCLR   >MonitorDisableFlags,Z,#$04,L135E0       ; bit 2: battery voltage at or below MonEnableVoltsMin
+        BRCLR   >MonitorDisableFlags,Z,#$04,L135E0       ; bit 2: fuel level outside the monitor window (MonEnableFuelLow) (MonitorEnable; bit 3 in 05293190AC, which keeps the battery voltage condition here)
         INC     $60,Z
 L135E0:
         RTS
@@ -5696,7 +5696,7 @@ L13AFA:
         LDAA    >ThrottleRaw,Z
         BRA     L13B32
 L13B00:
-        BRSET   >MonitorDisableFlags,Z,#$04,L13B32       ; bit 2: battery voltage at or below MonEnableVoltsMin
+        BRSET   >MonitorDisableFlags,Z,#$04,L13B32       ; bit 2: fuel level outside the monitor window (MonEnableFuelLow) (MonitorEnable; bit 3 in 05293190AC, which keeps the battery voltage condition here)
         BRSET   >MonitorDisableFlags,Z,#$02,L13B32       ; bit 1: barometric pressure below MonEnableBaroMin (altitude)
 L13B0C:
         JSR     ReportFault
@@ -6772,14 +6772,14 @@ L145D8:
         BRCLR   >FaultMem13,Z,#$80,L14604                ; bit 7: fault row $97, no P-code
         BRSET   >FuelLevelFlags2,Z,#$80,L14604           ; bit 7: fuel sender fault reported this drive cycle (FuelSenderMonitor)
 L145FC:
-        BCLR    <MonitorDisableFlags,Z,#$0C              ; bit 3: fuel level outside the monitor window (MonEnableFuelLow); bit 2: battery voltage at or below MonEnableVoltsMin
+        BCLR    <MonitorDisableFlags,Z,#$0C              ; bit 3: fuel level below the empty limit at $2BEB (MonEnableFuelEmpty in 05293190AC, where it is bit 4) (MonitorEnable); bit 2: fuel level outside the monitor window (MonEnableFuelLow) (MonitorEnable; bit 3 in 05293190AC, which keeps the battery voltage condition here)
         JMP     L1465A
 L14604:
         LDAA    >FuelSenderFiltered,Z
         BRSET   >FaultSet05,Z,#$08,L14644                ; bit 3: P0500
         BRSET   >FaultSet07,Z,#$02,L14644                ; bit 1: P1696
         BRSET   >FaultSet07,Z,#$01,L14644                ; bit 0: P1697
-        BRCLR   >MonitorDisableFlags,Z,#$04,L14634       ; bit 2: battery voltage at or below MonEnableVoltsMin
+        BRCLR   >MonitorDisableFlags,Z,#$04,L14634       ; bit 2: fuel level outside the monitor window (MonEnableFuelLow) (MonitorEnable; bit 3 in 05293190AC, which keeps the battery voltage condition here)
         CMPA    >MonEnableFuelLowHold
         BHI     L14648
         BRSET   >FuelLevelFlags2,Z,#$04,L14644           ; bit 2: fuel level outside the monitor window (MonitorEnable)
@@ -6790,20 +6790,20 @@ L14604:
 L14634:
         CMPA    >MonEnableFuelLow
         BLS     L14644
-        BSET    <MonitorDisableFlags,Z,#$04              ; bit 2: battery voltage at or below MonEnableVoltsMin
+        BSET    <MonitorDisableFlags,Z,#$04              ; bit 2: fuel level outside the monitor window (MonEnableFuelLow) (MonitorEnable; bit 3 in 05293190AC, which keeps the battery voltage condition here)
         BSET    >FuelLevelFlags2,Z,#$04                  ; bit 2: fuel level outside the monitor window (MonitorEnable)
         BRA     L14648
 L14644:
-        BCLR    <MonitorDisableFlags,Z,#$04              ; bit 2: battery voltage at or below MonEnableVoltsMin
+        BCLR    <MonitorDisableFlags,Z,#$04              ; bit 2: fuel level outside the monitor window (MonEnableFuelLow) (MonitorEnable; bit 3 in 05293190AC, which keeps the battery voltage condition here)
 L14648:
         CLR     $60,Z
 L1464A:
         CMPA    $2BEB
         BCC     L14656
-        BSET    <MonitorDisableFlags,Z,#$08              ; bit 3: fuel level outside the monitor window (MonEnableFuelLow)
+        BSET    <MonitorDisableFlags,Z,#$08              ; bit 3: fuel level below the empty limit at $2BEB (MonEnableFuelEmpty in 05293190AC, where it is bit 4) (MonitorEnable)
         BRA     L1465A
 L14656:
-        BCLR    <MonitorDisableFlags,Z,#$08              ; bit 3: fuel level outside the monitor window (MonEnableFuelLow)
+        BCLR    <MonitorDisableFlags,Z,#$08              ; bit 3: fuel level below the empty limit at $2BEB (MonEnableFuelEmpty in 05293190AC, where it is bit 4) (MonitorEnable)
 L1465A:
         RTS
 
@@ -7127,7 +7127,7 @@ L149C0:
         BCC     L149DA
         BRA     L149E8
 L149C6:
-        BRSET   <MonitorDisableFlags,Z,#$04,L149E8       ; bit 2: battery voltage at or below MonEnableVoltsMin
+        BRSET   <MonitorDisableFlags,Z,#$04,L149E8       ; bit 2: fuel level outside the monitor window (MonEnableFuelLow) (MonitorEnable; bit 3 in 05293190AC, which keeps the battery voltage condition here)
         LDAA    >CamWindowCount,Z
         LDAB    >CylinderCount
         CMPB    #$04
@@ -7148,7 +7148,7 @@ L149E8:
 VssMonitor:
         BRCLR   >EngineStateFlags,Z,#$80,L14ACE          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
         BRCLR   >MonFlags09D,Z,#$10,L149FC               ; bit 4: P0500: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
-        BRSET   >MonitorDisableFlags,Z,#$04,L14ACE       ; bit 2: battery voltage at or below MonEnableVoltsMin
+        BRSET   >MonitorDisableFlags,Z,#$04,L14ACE       ; bit 2: fuel level outside the monitor window (MonEnableFuelLow) (MonitorEnable; bit 3 in 05293190AC, which keeps the battery voltage condition here)
 L149FC:
         BRSET   >MonitorDisableFlags,Z,#$02,L14ACE       ; bit 1: barometric pressure below MonEnableBaroMin (altitude)
         BRCLR   >SensorFaultFlags,Z,#$A0,L14A0C          ; bit 7: coolant sensor fault (P0117, P0118 or P0125 set): coolant default in use; bit 5: MAP sensor fault (P0106, P0107, P0108 or P1297 set): limp MAP in use
@@ -7425,7 +7425,7 @@ L14CC0:
         CMPA    >MapCheckVacuumMin
 L14CC4:
         BCC     L14CD8
-        BRSET   <MonitorDisableFlags,Z,#$04,L14CE0       ; bit 2: battery voltage at or below MonEnableVoltsMin
+        BRSET   <MonitorDisableFlags,Z,#$04,L14CE0       ; bit 2: fuel level outside the monitor window (MonEnableFuelLow) (MonitorEnable; bit 3 in 05293190AC, which keeps the battery voltage condition here)
         BRSET   <MonitorDisableFlags,Z,#$02,L14CE0       ; bit 1: barometric pressure below MonEnableBaroMin (altitude)
         LDY     #$39E5
         JSR     ReportFault
@@ -7515,7 +7515,7 @@ L14D86:
         LDAA    $020A,Z
         CMPA    $4153
         BNE     L14DB0
-        BRSET   <MonitorDisableFlags,Z,#$04,L14DB8       ; bit 2: battery voltage at or below MonEnableVoltsMin
+        BRSET   <MonitorDisableFlags,Z,#$04,L14DB8       ; bit 2: fuel level outside the monitor window (MonEnableFuelLow) (MonitorEnable; bit 3 in 05293190AC, which keeps the battery voltage condition here)
         LDY     #$39A9
         JSR     ReportFault
         BCC     L14DB8
@@ -8305,7 +8305,7 @@ IdleMonitorEnable:
         BRSET   >SensorFaultFlags,Z,#$20,L156EE          ; bit 5: MAP sensor fault (P0106, P0107, P0108 or P1297 set): limp MAP in use
         BRSET   >SensorFaultFlags,Z,#$10,L156EE          ; bit 4: throttle sensor fault (ProcessThrottle, P0121 and the circuit codes)
         BRSET   >FaultSet05,Z,#$08,L156EE                ; bit 3: P0500
-        BRSET   >MonitorDisableFlags,Z,#$04,L156EE       ; bit 2: battery voltage at or below MonEnableVoltsMin
+        BRSET   >MonitorDisableFlags,Z,#$04,L156EE       ; bit 2: fuel level outside the monitor window (MonEnableFuelLow) (MonitorEnable; bit 3 in 05293190AC, which keeps the battery voltage condition here)
         BRSET   >MonitorDisableFlags,Z,#$01,L156EE       ; bit 0: battery (ambient) temperature below MonEnableBattTempMin
         BRSET   >MonitorDisableFlags,Z,#$02,L156EE       ; bit 1: barometric pressure below MonEnableBaroMin (altitude)
         BRCLR   >EquipmentFlags,Z,#$04,L1569C            ; bit 2: power steering pressure switch fitted (EquipmentDetect, PspPresentCounter)
@@ -8356,7 +8356,7 @@ L156F2:
 CamCrankRelation:
         BRSET   >ThrottleState,Z,#$40,L15788             ; bit 6: wide-open throttle (DetectWot)
         BRCLR   >EngineStateFlags,Z,#$80,L15788          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
-        BRSET   >MonitorDisableFlags,Z,#$04,L15788       ; bit 2: battery voltage at or below MonEnableVoltsMin
+        BRSET   >MonitorDisableFlags,Z,#$04,L15788       ; bit 2: fuel level outside the monitor window (MonEnableFuelLow) (MonitorEnable; bit 3 in 05293190AC, which keeps the battery voltage condition here)
         LDAA    >RefPeriod,Z
         LBNE    L15788
         LDAA    <EngineRpm,Z
@@ -8580,7 +8580,7 @@ PnSwitchMonitor:
         CMPA    $2CDA
         BHI     L1597C
         BRSET   >SystemFlags00A,Z,#$20,L1597C            ; bit 5: power-down EEPROM work running (CheckPowerDown); MapKeyOnCheck and PnSwitchMonitor read it
-        BRSET   >MonitorDisableFlags,Z,#$04,L1597C       ; bit 2: battery voltage at or below MonEnableVoltsMin
+        BRSET   >MonitorDisableFlags,Z,#$04,L1597C       ; bit 2: fuel level outside the monitor window (MonEnableFuelLow) (MonitorEnable; bit 3 in 05293190AC, which keeps the battery voltage condition here)
         BRSET   >MonitorDisableFlags,Z,#$02,L1597C       ; bit 1: barometric pressure below MonEnableBaroMin (altitude)
         ORP     #$00E0
         BRCLR   >CrankSyncFlags,Z,#$80,L15980            ; bit 7: crank/cam synchronised (set with bit 2 as $84 by Isr_GPT_PAI)
@@ -8599,7 +8599,7 @@ L15980:
         BRCLR   >EngineStateFlags,Z,#$80,L15A2A          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
         TST     >MonStartDelay,Z
         LBNE    L15A2A
-        BRSET   >MonitorDisableFlags,Z,#$04,L15A2A       ; bit 2: battery voltage at or below MonEnableVoltsMin
+        BRSET   >MonitorDisableFlags,Z,#$04,L15A2A       ; bit 2: fuel level outside the monitor window (MonEnableFuelLow) (MonitorEnable; bit 3 in 05293190AC, which keeps the battery voltage condition here)
         BRSET   >MonitorDisableFlags,Z,#$02,L15A2A       ; bit 1: barometric pressure below MonEnableBaroMin (altitude)
         BRSET   >FaultSet0F,Z,#$04,L15A22                ; bit 2: P1899
         LDAA    <VehicleSpeed,Z
@@ -8670,7 +8670,7 @@ ThermostatWarmCheck:
         BRSET   >CamCrankFlags,Z,#$40,L15AEA             ; bit 6: thermostat warm-up fault reported (ThermostatWarmCheck)
         BRCLR   $0337,#$10,L15AE6
         BRCLR   >EngineStateFlags,Z,#$80,L15AEA          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
-        BRSET   >MonitorDisableFlags,Z,#$04,L15AEA       ; bit 2: battery voltage at or below MonEnableVoltsMin
+        BRSET   >MonitorDisableFlags,Z,#$04,L15AEA       ; bit 2: fuel level outside the monitor window (MonEnableFuelLow) (MonitorEnable; bit 3 in 05293190AC, which keeps the battery voltage condition here)
         BRCLR   >FaultSet02,Z,#$C0,L15A96                ; bit 7: P0118; bit 6: P0117
         BRA     L15AE6
 L15A96:
@@ -8757,7 +8757,7 @@ PspSwitchMonitor:
         INCB
         CMPB    $2CF2
         BCS     L15B80
-        BRSET   <MonitorDisableFlags,Z,#$04,L15B78       ; bit 2: battery voltage at or below MonEnableVoltsMin
+        BRSET   <MonitorDisableFlags,Z,#$04,L15B78       ; bit 2: fuel level outside the monitor window (MonEnableFuelLow) (MonitorEnable; bit 3 in 05293190AC, which keeps the battery voltage condition here)
         BRSET   <MonitorDisableFlags,Z,#$02,L15B78       ; bit 1: barometric pressure below MonEnableBaroMin (altitude)
         LDY     #$3CDD
         JSR     ReportFault
@@ -8891,7 +8891,7 @@ L15C88:
         LDAA    >CamCrankFaultCounter,Z
         CMPA    $2CCE
         BCS     L15CAC
-        BRSET   <MonitorDisableFlags,Z,#$04,L15CAC       ; bit 2: battery voltage at or below MonEnableVoltsMin
+        BRSET   <MonitorDisableFlags,Z,#$04,L15CAC       ; bit 2: fuel level outside the monitor window (MonEnableFuelLow) (MonitorEnable; bit 3 in 05293190AC, which keeps the battery voltage condition here)
         LDY     #$3E81
         JSR     ReportFault
         BCC     L15CAC
@@ -9093,7 +9093,7 @@ BrakeSwitchMonitor:
         BRSET   >Options0324,#$08,L15F04                 ; bit 3: manual transmission: the gear state, park/neutral, starter-cut and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, StarterCut, IdleRpmTarget and others); set in 05007038 and 05293148AA
         BRCLR   >DriveFlags,Z,#$20,L15F12                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
 L15F04:
-        BRSET   >MonitorDisableFlags,Z,#$04,L15F12       ; bit 2: battery voltage at or below MonEnableVoltsMin
+        BRSET   >MonitorDisableFlags,Z,#$04,L15F12       ; bit 2: fuel level outside the monitor window (MonEnableFuelLow) (MonitorEnable; bit 3 in 05293190AC, which keeps the battery voltage condition here)
         BRSET   >MonitorDisableFlags,Z,#$02,L15F12       ; bit 1: barometric pressure below MonEnableBaroMin (altitude)
         BRA     L15F1E
 L15F12:
@@ -9231,7 +9231,7 @@ L1609A:
         BRSET   >SensorFaultFlags,Z,#$08,L162F6          ; bit 3: air temperature sensor fault (P0112 or P0113)
         BRSET   >FaultSet01,Z,#$40,L162F6                ; bit 6: fault row $06, no P-code
         BRCLR   >EngineStateFlags,Z,#$80,L162F6          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
-        BRSET   >MonitorDisableFlags,Z,#$04,L162F6       ; bit 2: battery voltage at or below MonEnableVoltsMin
+        BRSET   >MonitorDisableFlags,Z,#$04,L162F6       ; bit 2: fuel level outside the monitor window (MonEnableFuelLow) (MonitorEnable; bit 3 in 05293190AC, which keeps the battery voltage condition here)
         BRSET   >MonitorDisableFlags,Z,#$02,L162F6       ; bit 1: barometric pressure below MonEnableBaroMin (altitude)
         BRSET   >MonitorDisableFlags,Z,#$01,L162F6       ; bit 0: battery (ambient) temperature below MonEnableBattTempMin
         TST     >SystemTestMode,Z
@@ -9475,7 +9475,7 @@ L163C8:
         BRSET   >FaultSet05,Z,#$08,L16784                ; bit 3: P0500
         BRSET   >FaultSet03,Z,#$04,L16784                ; bit 2: P0443
         BRCLR   >EngineStateFlags,Z,#$80,L16784          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
-        BRSET   >MonitorDisableFlags,Z,#$04,L16784       ; bit 2: battery voltage at or below MonEnableVoltsMin
+        BRSET   >MonitorDisableFlags,Z,#$04,L16784       ; bit 2: fuel level outside the monitor window (MonEnableFuelLow) (MonitorEnable; bit 3 in 05293190AC, which keeps the battery voltage condition here)
         BRSET   >MonitorDisableFlags,Z,#$02,L16784       ; bit 1: barometric pressure below MonEnableBaroMin (altitude)
         BRSET   >MonitorDisableFlags,Z,#$01,L16784       ; bit 0: battery (ambient) temperature below MonEnableBattTempMin
         BRSET   >PurgeFlags,Z,#$40,L1640C                ; bit 6: purge battery-temperature timer running (PurgeEnable)
@@ -9790,8 +9790,8 @@ LdpMonitor:
         TST     >SystemTestMode,Z
         BNE     L16812
         BRSET   >LdpFlags3,Z,#$02,L1681C                 ; bit 1: leak detection monitor restart requested (MonTaskLdp)
-        BRSET   >MonitorDisableFlags,Z,#$04,L16812       ; bit 2: battery voltage at or below MonEnableVoltsMin
-        BRSET   >MonitorDisableFlags,Z,#$08,L16812       ; bit 3: fuel level outside the monitor window (MonEnableFuelLow)
+        BRSET   >MonitorDisableFlags,Z,#$04,L16812       ; bit 2: fuel level outside the monitor window (MonEnableFuelLow) (MonitorEnable; bit 3 in 05293190AC, which keeps the battery voltage condition here)
+        BRSET   >MonitorDisableFlags,Z,#$08,L16812       ; bit 3: fuel level below the empty limit at $2BEB (MonEnableFuelEmpty in 05293190AC, where it is bit 4) (MonitorEnable)
         BRSET   >MonitorDisableFlags,Z,#$02,L16812       ; bit 1: barometric pressure below MonEnableBaroMin (altitude)
         LDAA    <BatteryVolts2,Z
         CMPA    >LdpVoltsMin
@@ -11090,7 +11090,7 @@ L17580:
         BRCLR   >O2ActivityFlags,Z,#$01,L17640
         BRSET   >O2ActivityFlags,Z,#$08,L17640
         BSET    >CatMonFlags,Z,#$04                      ; bit 2: O2 switching suitable for the catalyst test (CatMonConditions)
-        BRSET   >MonitorDisableFlags,Z,#$04,L17644       ; bit 2: battery voltage at or below MonEnableVoltsMin
+        BRSET   >MonitorDisableFlags,Z,#$04,L17644       ; bit 2: fuel level outside the monitor window (MonEnableFuelLow) (MonitorEnable; bit 3 in 05293190AC, which keeps the battery voltage condition here)
         BRSET   >MonitorDisableFlags,Z,#$02,L17644       ; bit 1: barometric pressure below MonEnableBaroMin (altitude)
         BRSET   >MonitorDisableFlags,Z,#$01,L17644       ; bit 0: battery (ambient) temperature below MonEnableBattTempMin
         TST     >SystemTestMode,Z
@@ -11225,7 +11225,7 @@ L1772C:
         BRCLR   >EngineStateFlags,Z,#$80,L1788A          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
         TST     >SystemTestMode,Z
         LBNE    L1788A
-        BRSET   >MonitorDisableFlags,Z,#$04,L1788A       ; bit 2: battery voltage at or below MonEnableVoltsMin
+        BRSET   >MonitorDisableFlags,Z,#$04,L1788A       ; bit 2: fuel level outside the monitor window (MonEnableFuelLow) (MonitorEnable; bit 3 in 05293190AC, which keeps the battery voltage condition here)
         BRSET   >MonitorDisableFlags,Z,#$02,L1788A       ; bit 1: barometric pressure below MonEnableBaroMin (altitude)
         BRSET   >MonitorDisableFlags,Z,#$01,L1788A       ; bit 0: battery (ambient) temperature below MonEnableBattTempMin
         LDAA    >O2ActiveFlags,Z
@@ -12411,7 +12411,7 @@ FuelSysTooRich1Monitor:
         DEC     >FuelSys5A5,Z
         BRA     L183CE
 L18364:
-        BRCLR   >MonitorDisableFlags,Z,#$07,L18370       ; bit 2: battery voltage at or below MonEnableVoltsMin; bit 1: barometric pressure below MonEnableBaroMin (altitude); bit 0: battery (ambient) temperature below MonEnableBattTempMin
+        BRCLR   >MonitorDisableFlags,Z,#$07,L18370       ; bit 2: fuel level outside the monitor window (MonEnableFuelLow) (MonitorEnable; bit 3 in 05293190AC, which keeps the battery voltage condition here); bit 1: barometric pressure below MonEnableBaroMin (altitude); bit 0: battery (ambient) temperature below MonEnableBattTempMin
         CLR     >FuelSysTooRichFaults,Z
         BRA     L183B2
 L18370:
@@ -12585,7 +12585,7 @@ FuelSysTooRich2Monitor:
         DEC     >O2MemChangeHold2,Z
         BRA     L18598
 L1852E:
-        BRCLR   >MonitorDisableFlags,Z,#$07,L1853A       ; bit 2: battery voltage at or below MonEnableVoltsMin; bit 1: barometric pressure below MonEnableBaroMin (altitude); bit 0: battery (ambient) temperature below MonEnableBattTempMin
+        BRCLR   >MonitorDisableFlags,Z,#$07,L1853A       ; bit 2: fuel level outside the monitor window (MonEnableFuelLow) (MonitorEnable; bit 3 in 05293190AC, which keeps the battery voltage condition here); bit 1: barometric pressure below MonEnableBaroMin (altitude); bit 0: battery (ambient) temperature below MonEnableBattTempMin
         CLR     >FuelSysTooRichFaults,Z
         BRA     L1857C
 L1853A:
@@ -12754,7 +12754,7 @@ L186EA:
 ; Called from: ObdRunMonitors
 ;---------------------------------------------------------------------------------------------------
 FuelSysTooLean1Monitor:
-        BRCLR   >MonitorDisableFlags,Z,#$07,L186F8       ; bit 2: battery voltage at or below MonEnableVoltsMin; bit 1: barometric pressure below MonEnableBaroMin (altitude); bit 0: battery (ambient) temperature below MonEnableBattTempMin
+        BRCLR   >MonitorDisableFlags,Z,#$07,L186F8       ; bit 2: fuel level outside the monitor window (MonEnableFuelLow) (MonitorEnable; bit 3 in 05293190AC, which keeps the battery voltage condition here); bit 1: barometric pressure below MonEnableBaroMin (altitude); bit 0: battery (ambient) temperature below MonEnableBattTempMin
         CLR     >FuelSysTooLeanFaults,Z
         BRA     L1873A
 L186F8:
@@ -12905,7 +12905,7 @@ L1887C:
 ; Called from: ObdRunMonitors
 ;---------------------------------------------------------------------------------------------------
 FuelSysTooLean2Monitor:
-        BRCLR   >MonitorDisableFlags,Z,#$07,L1888A       ; bit 2: battery voltage at or below MonEnableVoltsMin; bit 1: barometric pressure below MonEnableBaroMin (altitude); bit 0: battery (ambient) temperature below MonEnableBattTempMin
+        BRCLR   >MonitorDisableFlags,Z,#$07,L1888A       ; bit 2: fuel level outside the monitor window (MonEnableFuelLow) (MonitorEnable; bit 3 in 05293190AC, which keeps the battery voltage condition here); bit 1: barometric pressure below MonEnableBaroMin (altitude); bit 0: battery (ambient) temperature below MonEnableBattTempMin
         CLR     >FuelSysCount2B,Z
         BRA     L188CC
 L1888A:
@@ -13387,7 +13387,7 @@ MisfireEnableCheck:
         TST     >SystemTestMode,Z
         LBNE    L18DBA
         BRSET   >ClosedLoopMonFlags,Z,#$40,L18D66        ; bit 6: run time since start past the stored limit (ClosedLoop641): misfire monitoring allowed (ClosedLoopMonTimer)
-        BRSET   >MonitorDisableFlags,Z,#$04,L18DBA       ; bit 2: battery voltage at or below MonEnableVoltsMin
+        BRSET   >MonitorDisableFlags,Z,#$04,L18DBA       ; bit 2: fuel level outside the monitor window (MonEnableFuelLow) (MonitorEnable; bit 3 in 05293190AC, which keeps the battery voltage condition here)
         BRSET   >MonitorDisableFlags,Z,#$02,L18DBA       ; bit 1: barometric pressure below MonEnableBaroMin (altitude)
         BRSET   >MonitorDisableFlags,Z,#$01,L18DBA       ; bit 0: battery (ambient) temperature below MonEnableBattTempMin
 L18D66:
@@ -15603,7 +15603,7 @@ TccMonitor:
         LDAA    <BatteryVolts2,Z
         CMPA    $2CF5
         LBCS    L1A51C
-        BRSET   >MonitorDisableFlags,Z,#$04,L1A51C       ; bit 2: battery voltage at or below MonEnableVoltsMin
+        BRSET   >MonitorDisableFlags,Z,#$04,L1A51C       ; bit 2: fuel level outside the monitor window (MonEnableFuelLow) (MonitorEnable; bit 3 in 05293190AC, which keeps the battery voltage condition here)
         BRSET   >MonitorDisableFlags,Z,#$02,L1A51C       ; bit 1: barometric pressure below MonEnableBaroMin (altitude)
         LDAA    <VehicleSpeed,Z
         CMPA    >TccMonSpeedMax
@@ -17061,7 +17061,7 @@ L1B290:
         CLR     >O2AdaptValue2,Z
         CLR     >PurgeCellCount,Z
         CLR     >PurgeCellFlags,Z
-        BCLR    <FlexStartFlags,Z,#$38                   ; bit 5: cold flex start mileage passed: cold start handling over (CheckPowerDown, FlexColdStartMiles); bit 4: flex adaptive cell raised (FlexCellCheck); O2CellUpdate reads it; bit 3: high ethanol at reset (FlexEthanol at or above FlexColdStartEthanolMin): flex cold start
+        BCLR    <FlexStartFlags,Z,#$38                   ; bit 5: cold flex start mileage passed: cold start handling over (CheckPowerDown, FlexColdStartMiles); bit 4: never set in family C: only a diagnostic command clears it with bits 5-3 (the code after SciSendByte; DiagRunRamCode in 05293190AC) (in 05293190AC: flex adaptive cell raised (FlexCellCheck); O2CellUpdate reads it); bit 3: high ethanol at reset (FlexEthanol at or above FlexColdStartEthanolMin): flex cold start
         BSET    >O2ResetFlags,Z,#$03                     ; bit 1: restart closed-loop learning, bank 1 (O2LearnEnable); bit 0: restart closed-loop learning, bank 2 (O2LearnEnable)
         BSET    <PurgeCellRichFlags,Z,#$40               ; bit 6: closed-loop learning restarted: purge cells to be relearnt (ClosedLoopMain, ClosedLoopManager, PurgeReset)
         BRA     L1B2D0

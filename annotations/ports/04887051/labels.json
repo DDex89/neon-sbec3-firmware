@@ -318,7 +318,7 @@
  "1B616": "O2NoActivityCold",
  "1B700": "CamCrankSyncMonitor",
  "1B7CA": "FuelSystemStatus",
- "1B8AE": "EmptyHook10898",
+ "1B8AE": "SensorFaultCollect",
  "1B8BC": "BrakeSwitchMonitor",
  "1B9C4": "OutputFaultReport",
  "1BA1A": "FaultPendingAge",

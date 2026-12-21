@@ -16,13 +16,13 @@ SystemFlags00A   equ $0008        ; $F8008
 ;                 bit 0: fuel sender reading below FuelSenderLowLevel (FuelSenderMonitor)
 ThrottleClosed   equ $0009        ; $F8009
 IacStepFlags     equ $000A        ; $F800A
-;                 bit 7: stepper phase toggle (IacStepperDrive)
+;                 bit 7: not used in family A: IacStepperDrive here has no phase toggle; only the byte write #$40 in IacResetBaro clears it (in 05293190AC: stepper phase toggle (IacStepperDrive))
 ;                 bit 6: stepper hold requested by a diagnostic routine (JumpTable_35BB0), cleared by IacStepperDrive
 ;                 bit 5: start hold of the idle air control active (IacCrankControl, IacResetHold)
 ;                 bit 4: idle air at the fixed target (IacFixedTarget)
 ;                 bit 3: stepper direction: opening, probably (IacStepperDrive)
 ;                 bit 2: diagnostic idle air command active (IdleRpmTarget, DiagCommand)
-;                 bit 1: idle air target from the MAP loop instead of the fixed command (IdleControl)
+;                 bit 1: not used in family A: IacStepperDrive tests bit 6 where 05293190AC tests this bit; only the byte write #$40 in IacResetBaro clears it (in 05293190AC: idle air target from the MAP loop instead of the fixed command (IdleControl))
 ;                 bit 0: rolling idle control active, probably (IacRollingControl); IdleStateUpdate treats it as off-idle
 IacPosition      equ $000B        ; $F800B
 IacBaroRef       equ $000C        ; $F800C
@@ -233,7 +233,7 @@ ControlFlagsC39  equ $0110        ; $F8110
 ;                 bit 5: diagnostic mode set (DiagModeInit)
 ;                 bit 4: set at reset and by ObdMonitorRecords together with DiagStatusFlags bit 3; cleared by ObdMonitorRecords when DiagModeFlags bit 7 is set and by ClearFaultHistoryAndCurrentState. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.
 ;                 bit 3: diagnostic mode bit mirrored into ControlFlags944 bit 7 (DiagModeInit)
-;                 bit 2: set and cleared with bit 7
+;                 bit 2: not used in family A: no bit instruction tests it and the byte writes (Reset, MilRequestControl, MilLampOutput) keep it unchanged (in 05293190AC: set and cleared with bit 7)
 SpeedCtlRpmAvg   equ $0112        ; $F8112
 SpeedCtlThrottleAvg equ $0114        ; $F8114
 SpeedCtlRpmJumpTimer equ $0116        ; $F8116
@@ -529,11 +529,12 @@ CamCrankFlags    equ $017B        ; $F817B
 ;                 bit 2: cam/crank relation measured: offset under $0320 (CamCrankRelation)
 ;                 bit 1: engine steady long enough to measure the cam/crank relation (MonSteadyTimeMin)
 SensorFaultFlags equ $017C        ; $F817C
-;                 bit 7: coolant sensor fault (P0117, P0118 or P0125 set): coolant default in use
-;                 bit 5: MAP sensor fault (P0106, P0107, P0108 or P1297 set): limp MAP in use
-;                 bit 4: throttle sensor fault (ProcessThrottle, P0121 and the circuit codes)
-;                 bit 3: air temperature sensor fault (P0112 or P0113)
-;                 bit 0: battery temperature sensor fault (P1492 or P1493)
+;                 bit 7: coolant sensor fault: P0117 or P0118 (SensorFaultCollect builds the byte from the fault bitmap)
+;                 bit 6: MAP sensor fault: P1297 or fault row $26 (SensorFaultCollect)
+;                 bit 5: MAP sensor circuit fault: P0107, P0108 or P1296 (SensorFaultCollect)
+;                 bit 4: throttle sensor fault: P0122, P0123 or P1295 (SensorFaultCollect)
+;                 bit 3: never set in family A: SensorFaultCollect writes 0 here (in 05293190AC: air temperature sensor fault (P0112 or P0113))
+;                 bit 0: never set in family A: SensorFaultCollect writes 0 here (in 05293190AC: battery temperature sensor fault (P1492 or P1493))
 OutputDriverFaults equ $017D        ; $F817D
 FuelSysCount1    equ $017E        ; $F817E
 FuelSysCount2    equ $017F        ; $F817F
@@ -618,9 +619,11 @@ MisfireFlags5    equ $0244        ; $F8244
 ;                 bit 3: per-event spark or fuel event active: hold (MisfireTransient)
 ;                 bit 2: event spark at or above MisfireSparkMin: hold (MisfireTransient)
 ;                 bit 1: MAP below the misfire enable value: hold (MisfireTransient)
-;                 bit 0: SegmentRpm above the misfire rpm limit: hold (MisfireTransient)
+;                 bit 0: not used in family A: only the CLR in MisfireReset writes it; the rpm-limit hold is MisfireFlags4 bit 7 here (in 05293190AC: SegmentRpm above the misfire rpm limit: hold (MisfireTransient))
 MisfireFlags4    equ $0245        ; $F8245
-;                 bit 6: set by IdleTargetControl at the end of a gear idle step; read by MisfireDeviation
+;                 bit 7: SegmentRpm above the misfire rpm limit: hold for MisfireHoldRpm (MisfireTransient); 05293190AC keeps this in MisfireFlags5 bit 0
+;                 bit 6: event hold: set on the pass that first sets MisfireFlags2 bit 6 and loads MisfireHoldEvent, cleared on the next pass (MisfireTransient)
+;                 bit 5: set by IdleTargetControl at the end of a gear idle step; read by MisfireDeviation
 MisfireWork628   equ $0246        ; $F8246
 MisfireHold      equ $0247        ; $F8247
 FuelSenderFiltered equ $024B        ; $F824B
@@ -738,7 +741,7 @@ SwitchInputs2    equ $0304        ; $F8304
 ;                 bit 4: speed control on/off switch (speed control code, lamp state, EquipmentDetect)
 ;                 bit 3: speed control switch
 ;                 bit 2: speed control switch (set at reset)
-;                 bit 1: speed control switch
+;                 bit 1: not used in family A: SpeedCtlSwitchRead never sets or clears it (in 05293190AC: speed control switch)
 ;                 bit 0: speed control switch
 DriveFlags       equ $0305        ; $F8305
 ;                 bit 7: drive engagement handling in progress (GearStateUpdate), probably
@@ -1109,11 +1112,13 @@ SystemTestRejects equ $047A        ; $F847A
 SystemTestMode   equ $047B        ; $F847B
 SystemTestValue  equ $047C        ; $F847C
 ControlFlags943  equ $047E        ; $F847E
-;                 bit 7: torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs and when a lock-up condition fails, cleared after the apply delay (lock-up applied); read by TccMonitor and AcClutchSpark
+;                 bit 7: speed control solenoid output: SpeedCtlControl sets it with bit 6, sets it alone, or clears both; actuator test steps toggle it (05293190AC uses this bit for the torque converter lock-up output and bit 6 for speed control)
 ;                 bit 6: output toggled by actuator test steps (ActuatorTestMain, OutputTestOcFire); QSPI driver bit, active low, off when set
+;                 bit 5: set and tested by TccLockupControl (selects the second set of lock-up tables when set), also set and cleared by FanOutputControl; meaning open (05293190AC has the torque converter lock-up output in bit 7)
 ;                 bit 4: ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip
 ;                 bit 3: fuel pump relay off when set, probably (active low like bit 4, set and cleared with it; own actuator test step)
 ;                 bit 2: output toggled by EgrOutputTest, not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set
+;                 bit 1: used by MtvTiming and MtvRateLookup (manifold tuning valve output, probably) and by the actuator test (ActuatorTestMain)
 ;                 bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
 ControlFlags944  equ $047F        ; $F847F
 ;                 bit 7: speed control lamp output (QSPI driver bit, active low, lamp on when clear): CruiseLampOutput clears it while IoCtl13 bit 7 is set, SpeedCtlState bit 7 is clear and SpeedCtlSetSpeed is non-zero, and sets it otherwise
@@ -1182,7 +1187,7 @@ O2Bank1Flags     equ $051D        ; $F851D
 ;                 bit 7: bank 1 lean adaptive memory cleared (O2MemClearLeanBank1); cleared when closed loop reopens
 ;                 bit 6: set with bit 7; read by O2DownEnable
 ;                 bit 5: bank 1 closed-loop state read by the flex learning and trim averaging, byte writes only
-;                 bit 4: bank 1 state read by ClosedLoopManager and O2DownEnable, byte writes only
+;                 bit 4: bank 1 state written with the byte (ClosedLoopManager); no bit instruction reads it in family A (in 05293190AC: bank 1 state read by ClosedLoopManager and O2DownEnable, byte writes only)
 ;                 bit 3: bank 1 state read by the purge ramp and vapour learning, byte writes only
 O2Post71E        equ $051E        ; $F851E
 ShortTermTrim2   equ $0521        ; $F8521
@@ -1237,12 +1242,12 @@ O2ResetFlags2    equ $054C        ; $F854C
 ;                 bit 1: bank 1 cold trim reset (ClosedLoopTiming)
 ;                 bit 0: bank 2 cold trim reset (ClosedLoopTiming)
 O2ResetFlags     equ $054D        ; $F854D
-;                 bit 5: post-fuel-cut O2 check pending, sensor 1 (O2PostFuelCheck)
-;                 bit 4: post-fuel-cut O2 check pending, sensor 2 (O2PostFuelCheck)
-;                 bit 3: cold enrichment active when closed loop started (ClosedLoopManager)
-;                 bit 2: O2 hold count still rising (ClosedLoopTiming)
-;                 bit 1: restart closed-loop learning, bank 1 (O2LearnEnable)
-;                 bit 0: restart closed-loop learning, bank 2 (O2LearnEnable)
+;                 bit 5: set together with bit 4 by EgrMonReset, EgrMonTest and EgrFlowReport, read by ClosedLoopManager; meaning open (in 05293190AC: post-fuel-cut O2 check pending, sensor 1 (O2PostFuelCheck))
+;                 bit 4: set together with bit 5 by EgrMonReset, EgrMonTest and EgrFlowReport, read by ClosedLoopManager; meaning open (in 05293190AC: post-fuel-cut O2 check pending, sensor 2 (O2PostFuelCheck))
+;                 bit 3: no bit instruction uses it in family A; ClosedLoopManager reads the byte and O2IdleMonitor ORs a descriptor mask into it; meaning open (in 05293190AC: cold enrichment active when closed loop started (ClosedLoopManager))
+;                 bit 2: no bit instruction uses it in family A; ClosedLoopManager reads the byte and O2IdleMonitor ORs a descriptor mask into it; meaning open (in 05293190AC: O2 hold count still rising (ClosedLoopTiming))
+;                 bit 1: no bit instruction uses it in family A; ClosedLoopManager reads the byte and O2IdleMonitor ORs a descriptor mask into it; meaning open (in 05293190AC: restart closed-loop learning, bank 1 (O2LearnEnable))
+;                 bit 0: no bit instruction uses it in family A; ClosedLoopManager reads the byte and O2IdleMonitor ORs a descriptor mask into it; meaning open (in 05293190AC: restart closed-loop learning, bank 2 (O2LearnEnable))
 FuelPulseFlags   equ $054E        ; $F854E
 ;                 bit 7: injector timers loaded for the current event (FuelEventCalc), probably
 ;                 bit 6: set in FuelEventCalc for event code $42, cleared for the others
@@ -1272,7 +1277,7 @@ FuelModeFlags2   equ $055A        ; $F855A
 ;                 bit 0: engine-off time received from the bus (CcdReceive, PciReceive)
 FuelModeFlags    equ $055B        ; $F855B
 ;                 bit 7: idle air fuel adder above its lookup value (IacFuelControl); read by Isr_GPT_IC1
-;                 bit 6: first fuel event calculation done (FuelEventCalc)
+;                 bit 6: WOT with vehicle speed at or above the WotModeDelay speed limit: WOT mode (bit 5) waits for WotDelayTimer; cleared off WOT or on a throttle sensor fault (SensorFaultFlags bit 4); no other routine reads it (WotModeDelay). In 05293190AC this bit is: first fuel event calculation done (FuelEventCalc)
 ;                 bit 5: WOT mode: set by DetectWot once the WOT delay (WotFlagTimer) has passed; selects the WOT fuel constants and tables (CalcFuelPulse) and WOT spark (CalcBaseSpark); closed loop and learning stay off
 ;                 bit 4: crank pulse taken from the coolant table (FuelEventCalc)
 ;                 bit 3: not used in family A: no instruction sets, clears or tests it (in 05293190AC: per-event spark/fuel history to be updated (set in Isr_GPT_IC4OC5, cleared by EventTableCheck))
@@ -1505,8 +1510,8 @@ IdleFlags        equ $0664        ; $F8664
 ;                 bit 1: shift idle step applied (IacShiftStepApply)
 ;                 bit 0: idle rpm loop hold timer started (IdleRpmLoop)
 IdleFlags5       equ $0665        ; $F8665
-;                 bit 7: gear idle step state (IdleTargetControl)
-;                 bit 6: idle MAP target step allowed (IdleMapTargetCalc); IdleRpmLoop watches it
+;                 bit 7: idle MAP target step allowed (IdleMapTargetCalc); IdleRpmLoop watches it
+;                 bit 6: gear idle step state (IdleTargetControl)
 ;                 bit 5: gear idle step state (IdleTargetControl)
 ;                 bit 4: idle step state, cleared with IdleFlags bits 2-3 (IdleTargetControl)
 ;                 bit 3: idle step state, cleared with IdleFlags bits 2-3 (IdleTargetControl)

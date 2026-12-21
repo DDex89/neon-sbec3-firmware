@@ -8,5 +8,6 @@
  "1F504": "ObdMonitorRecords",
  "10EE8": "FuelLevelProcess",
  "1D990": "IdleRpmMonitor",
- "1D41A": "MapSensorMonitor"
+ "1D41A": "MapSensorMonitor",
+ "1E1CA": "SensorFaultCollect"
 }

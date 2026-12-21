@@ -319,7 +319,7 @@
  "1DEE4": "O2NoActivityCold",
  "1DFCE": "CamCrankSyncMonitor",
  "1E098": "FuelSystemStatus",
- "1E1CA": "EmptyHook10898",
+ "1E1CA": "SensorFaultCollect",
  "1E1D8": "BrakeSwitchMonitor",
  "1E2E0": "OutputFaultReport",
  "1E336": "FaultPendingAge",

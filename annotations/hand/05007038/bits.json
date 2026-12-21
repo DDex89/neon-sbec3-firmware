@@ -178,7 +178,8 @@
   "0": "A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it"
  },
  "ControlFlagsC39": {
-  "4": "set at reset and by MilRequestControl and DiagModeTimer; cleared at reset, by ClearMilRequestState, MilRequestControl and DiagModeTimer. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family."
+  "4": "set at reset and by MilRequestControl and DiagModeTimer; cleared at reset, by ClearMilRequestState, MilRequestControl and DiagModeTimer. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.",
+  "2": "not used in family C: no bit instruction tests it and the byte writes (Reset, MilRequestControl, MilFlashCodes) keep it unchanged (in 05293190AC: set and cleared with bit 7)"
  },
  "O2ActiveFlags": {
   "3": "sensor of bit 7 active now: set with bit 7, cleared with it on the sensor's low-voltage fault (P0131: FaultSet12 bit 3), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)",
@@ -233,6 +234,7 @@
   "1": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: battery temperature model started (BatteryTempModel))"
  },
  "FuelModeFlags": {
+  "6": "WOT with vehicle speed at or above the WotModeDelay speed limit: WOT mode (bit 5) waits for WotDelayTimer; cleared off WOT; no other routine reads it (WotModeDelay). In 05293190AC this bit is: first fuel event calculation done (FuelEventCalc)",
   "1": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: deceleration fuel cut active (FuelCutControl))"
  },
  "FuelPulseFlags": {
@@ -272,5 +274,28 @@
  "SpeedCtlFlags2": {
   "0": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: speed control just cancelled (set on cancel, cleared on the next engage) (SpeedCtlControl))",
   "1": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: speed control state bit cleared on cancel (SpeedCtlControl))"
+ },
+ "IacStepFlags": {
+  "7": "not used in family C: IacStepperDrive here has no phase toggle; only the byte write #$40 in IacResetBaro clears it (in 05293190AC: stepper phase toggle (IacStepperDrive))",
+  "1": "not used in family C: IacStepperDrive tests bit 6 where 05293190AC tests this bit; only the byte write #$40 in IacResetBaro clears it (in 05293190AC: idle air target from the MAP loop instead of the fixed command (IdleControl))"
+ },
+ "MonitorDisableFlags": {
+  "5": "not used in family C: only the CLR in MonitorEnable writes it (in 05293190AC: flex-fuel learning hold active (FlexLearnHold not zero): misfire, catalyst, O2, EGR, purge and leak monitors wait)",
+  "4": "not used in family C: only the CLR in MonitorEnable writes it; the fuel-empty condition is bit 3 here (in 05293190AC: fuel level below MonEnableFuelEmpty)",
+  "3": "fuel level below the empty limit at $2BEB (MonEnableFuelEmpty in 05293190AC, where it is bit 4) (MonitorEnable)",
+  "2": "fuel level outside the monitor window (MonEnableFuelLow) (MonitorEnable; bit 3 in 05293190AC, which keeps the battery voltage condition here)"
+ },
+ "PurgeFlags": {
+  "7": "not used in family C: PurgeEnable and PurgeVaporLearn read only bits 1-0 of the byte and no instruction sets it (in 05293190AC: purge vapour learn done for this cycle (PurgeVaporLearn); cleared by PurgeMain)",
+  "2": "not used in family C: PurgeEnable and PurgeVaporLearn read only bits 1-0 of the byte and no instruction sets it (in 05293190AC: battery temperature checked (PurgeEnable))"
+ },
+ "FuelModeFlags2": {
+  "4": "never set in family C: no instruction sets it, O2CrossCheck tests it with bits 7-6 (BITB #$D0) (in 05293190AC: WOT lean fallback active (WotLeanMonitor, FlexSensorCheck))",
+  "1": "not used in family C: FuelCutControl rebuilds the byte without it and no routine reads it (in 05293190AC: hot engine enrichment active (HotEngineEnrichCalc))"
+ },
+ "FlexStartFlags": {
+  "4": "never set in family C: only a diagnostic command clears it with bits 5-3 (the code after SciSendByte; DiagRunRamCode in 05293190AC) (in 05293190AC: flex adaptive cell raised (FlexCellCheck); O2CellUpdate reads it)",
+  "1": "with bit 0: count of resets while bit 2 was set, held at 2 (Reset) (in 05293190AC: cleared when the flex sensor start value is averaged (FlexSensorCheck))",
+  "0": "with bit 1: count of resets while bit 2 was set, held at 2 (Reset) (in 05293190AC: cleared when the flex sensor start value is averaged (FlexSensorCheck))"
  }
 }

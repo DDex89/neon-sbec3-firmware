@@ -875,14 +875,14 @@ L10908:
         BEQ     L10928
         STAB    >SpeedCtlHoldCount,Z
 L10928:
-        BSET    >ControlFlags943,Z,#$C0                  ; bit 7: torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs and when a lock-up condition fails, cleared after the apply delay (lock-up applied); read by TccMonitor and AcClutchSpark; bit 6: output toggled by actuator test steps (ActuatorTestMain, OutputTestOcFire); QSPI driver bit, active low, off when set
+        BSET    >ControlFlags943,Z,#$C0                  ; bit 7: speed control solenoid output: SpeedCtlControl sets it with bit 6, sets it alone, or clears both; actuator test steps toggle it (05293190AC uses this bit for the torque converter lock-up output and bit 6 for speed control); bit 6: output toggled by actuator test steps (ActuatorTestMain, OutputTestOcFire); QSPI driver bit, active low, off when set
         BRA     L1093C
 L1092E:
-        BSET    >ControlFlags943,Z,#$80                  ; bit 7: torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs and when a lock-up condition fails, cleared after the apply delay (lock-up applied); read by TccMonitor and AcClutchSpark
+        BSET    >ControlFlags943,Z,#$80                  ; bit 7: speed control solenoid output: SpeedCtlControl sets it with bit 6, sets it alone, or clears both; actuator test steps toggle it (05293190AC uses this bit for the torque converter lock-up output and bit 6 for speed control)
         BCLR    >ControlFlags943,Z,#$40                  ; bit 6: output toggled by actuator test steps (ActuatorTestMain, OutputTestOcFire); QSPI driver bit, active low, off when set
         BRA     L1093C
 L10938:
-        BCLR    >ControlFlags943,Z,#$C0                  ; bit 7: torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs and when a lock-up condition fails, cleared after the apply delay (lock-up applied); read by TccMonitor and AcClutchSpark; bit 6: output toggled by actuator test steps (ActuatorTestMain, OutputTestOcFire); QSPI driver bit, active low, off when set
+        BCLR    >ControlFlags943,Z,#$C0                  ; bit 7: speed control solenoid output: SpeedCtlControl sets it with bit 6, sets it alone, or clears both; actuator test steps toggle it (05293190AC uses this bit for the torque converter lock-up output and bit 6 for speed control); bit 6: output toggled by actuator test steps (ActuatorTestMain, OutputTestOcFire); QSPI driver bit, active low, off when set
 L1093C:
         LDAB    >SpeedCtlServoCmd,Z
         BEQ     L10954
@@ -1147,7 +1147,7 @@ L10B5A:
         AIS     #$04
         STD     >SpeedCtlThrottleAvg,Z
         BRCLR   >SwitchInputs2,Z,#$10,L10BE6             ; bit 4: speed control on/off switch (speed control code, lamp state, EquipmentDetect)
-        BRSET   >SensorFaultFlags,Z,#$10,L10BE6          ; bit 4: throttle sensor fault (ProcessThrottle, P0121 and the circuit codes)
+        BRSET   >SensorFaultFlags,Z,#$10,L10BE6          ; bit 4: throttle sensor fault: P0122, P0123 or P1295 (SensorFaultCollect)
         LDD     >EngineRpm,Z
         CPD     >SpeedCtlRpmJumpMinRpm
         BCS     L10BE6
@@ -4912,15 +4912,15 @@ L134DC:
 L134E2:
         RTS
 L134E4:
-        BSET    >ControlFlags943,Z,#$C0                  ; bit 7: torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs and when a lock-up condition fails, cleared after the apply delay (lock-up applied); read by TccMonitor and AcClutchSpark; bit 6: output toggled by actuator test steps (ActuatorTestMain, OutputTestOcFire); QSPI driver bit, active low, off when set
+        BSET    >ControlFlags943,Z,#$C0                  ; bit 7: speed control solenoid output: SpeedCtlControl sets it with bit 6, sets it alone, or clears both; actuator test steps toggle it (05293190AC uses this bit for the torque converter lock-up output and bit 6 for speed control); bit 6: output toggled by actuator test steps (ActuatorTestMain, OutputTestOcFire); QSPI driver bit, active low, off when set
         BSETW   >IoCtl12,Z,#$0080
         LDAB    >MainLoopCounter,Z
         CMPB    #$3B
         BCS     L134E2
-        BCLR    >ControlFlags943,Z,#$C0                  ; bit 7: torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs and when a lock-up condition fails, cleared after the apply delay (lock-up applied); read by TccMonitor and AcClutchSpark; bit 6: output toggled by actuator test steps (ActuatorTestMain, OutputTestOcFire); QSPI driver bit, active low, off when set
+        BCLR    >ControlFlags943,Z,#$C0                  ; bit 7: speed control solenoid output: SpeedCtlControl sets it with bit 6, sets it alone, or clears both; actuator test steps toggle it (05293190AC uses this bit for the torque converter lock-up output and bit 6 for speed control); bit 6: output toggled by actuator test steps (ActuatorTestMain, OutputTestOcFire); QSPI driver bit, active low, off when set
         CMPB    #$76
         BCS     L134E2
-        BSET    >ControlFlags943,Z,#$80                  ; bit 7: torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs and when a lock-up condition fails, cleared after the apply delay (lock-up applied); read by TccMonitor and AcClutchSpark
+        BSET    >ControlFlags943,Z,#$80                  ; bit 7: speed control solenoid output: SpeedCtlControl sets it with bit 6, sets it alone, or clears both; actuator test steps toggle it (05293190AC uses this bit for the torque converter lock-up output and bit 6 for speed control)
         BRA     L134E2
 L13504:
         JSR     OcOutputsReset
@@ -4934,9 +4934,9 @@ L1350E:
 L13520:
         RTS
 L13522:
-        BSET    >ControlFlags943,Z,#$02
+        BSET    >ControlFlags943,Z,#$02                  ; bit 1: used by MtvTiming and MtvRateLookup (manifold tuning valve output, probably) and by the actuator test (ActuatorTestMain)
         BRSET   >MainLoopCounter,Z,#$80,L13530
-        BCLR    >ControlFlags943,Z,#$02
+        BCLR    >ControlFlags943,Z,#$02                  ; bit 1: used by MtvTiming and MtvRateLookup (manifold tuning valve output, probably) and by the actuator test (ActuatorTestMain)
 L13530:
         RTS
 L13532:
@@ -5110,9 +5110,9 @@ L136A4:
 L136B6:
         RTS
 L136B8:
-        BSET    >ControlFlags943,Z,#$20
+        BSET    >ControlFlags943,Z,#$20                  ; bit 5: set and tested by TccLockupControl (selects the second set of lock-up tables when set), also set and cleared by FanOutputControl; meaning open (05293190AC has the torque converter lock-up output in bit 7)
         BRSET   >MainLoopCounter,Z,#$80,L136C6
-        BCLR    >ControlFlags943,Z,#$20
+        BCLR    >ControlFlags943,Z,#$20                  ; bit 5: set and tested by TccLockupControl (selects the second set of lock-up tables when set), also set and cleared by FanOutputControl; meaning open (05293190AC has the torque converter lock-up output in bit 7)
 L136C6:
         RTS
 
@@ -5298,16 +5298,16 @@ L1386A:
         RTS
 EgrOutputTest:
         BSETW   >IoCtl12,Z,#$0080
-        BSET    >ControlFlags943,Z,#$C0                  ; bit 7: torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs and when a lock-up condition fails, cleared after the apply delay (lock-up applied); read by TccMonitor and AcClutchSpark; bit 6: output toggled by actuator test steps (ActuatorTestMain, OutputTestOcFire); QSPI driver bit, active low, off when set
+        BSET    >ControlFlags943,Z,#$C0                  ; bit 7: speed control solenoid output: SpeedCtlControl sets it with bit 6, sets it alone, or clears both; actuator test steps toggle it (05293190AC uses this bit for the torque converter lock-up output and bit 6 for speed control); bit 6: output toggled by actuator test steps (ActuatorTestMain, OutputTestOcFire); QSPI driver bit, active low, off when set
         BRSET   >MainLoopCounter,Z,#$80,L13888
         BCLR    >ControlFlags943,Z,#$40                  ; bit 6: output toggled by actuator test steps (ActuatorTestMain, OutputTestOcFire); QSPI driver bit, active low, off when set
 L13888:
         RTS
 L1388A:
         BSETW   >IoCtl12,Z,#$0080
-        BSET    >ControlFlags943,Z,#$C0                  ; bit 7: torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs and when a lock-up condition fails, cleared after the apply delay (lock-up applied); read by TccMonitor and AcClutchSpark; bit 6: output toggled by actuator test steps (ActuatorTestMain, OutputTestOcFire); QSPI driver bit, active low, off when set
+        BSET    >ControlFlags943,Z,#$C0                  ; bit 7: speed control solenoid output: SpeedCtlControl sets it with bit 6, sets it alone, or clears both; actuator test steps toggle it (05293190AC uses this bit for the torque converter lock-up output and bit 6 for speed control); bit 6: output toggled by actuator test steps (ActuatorTestMain, OutputTestOcFire); QSPI driver bit, active low, off when set
         BRSET   >MainLoopCounter,Z,#$80,L1389E
-        BCLR    >ControlFlags943,Z,#$80                  ; bit 7: torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs and when a lock-up condition fails, cleared after the apply delay (lock-up applied); read by TccMonitor and AcClutchSpark
+        BCLR    >ControlFlags943,Z,#$80                  ; bit 7: speed control solenoid output: SpeedCtlControl sets it with bit 6, sets it alone, or clears both; actuator test steps toggle it (05293190AC uses this bit for the torque converter lock-up output and bit 6 for speed control)
 L1389E:
         RTS
 L138A0:
@@ -8018,7 +8018,7 @@ L155E8:
         BRCLR   >FaultSet02,Z,#$C0,L155F6                ; bit 7: P0118; bit 6: P0117
         LBRA    L15728
 L155F6:
-        BRSET   >SensorFaultFlags,Z,#$10,L15728          ; bit 4: throttle sensor fault (ProcessThrottle, P0121 and the circuit codes)
+        BRSET   >SensorFaultFlags,Z,#$10,L15728          ; bit 4: throttle sensor fault: P0122, P0123 or P1295 (SensorFaultCollect)
         BRSET   >FaultSet05,Z,#$08,L15728                ; bit 3: P0500
         BRCLR   >Options0321,#$08,L15622                 ; bit 3: fan control variant (FanMain, AcCutLogic)
         LDAA    >CoolantTemp,Z
@@ -8408,7 +8408,7 @@ L15AAE:
         ANDB    #$7F
         STAB    <MonStatusEgrFlow,Z
 L15AB2:
-        BSET    >O2ResetFlags,Z,#$30                     ; bit 5: post-fuel-cut O2 check pending, sensor 1 (O2PostFuelCheck); bit 4: post-fuel-cut O2 check pending, sensor 2 (O2PostFuelCheck)
+        BSET    >O2ResetFlags,Z,#$30                     ; bit 5: set together with bit 4 by EgrMonReset, EgrMonTest and EgrFlowReport, read by ClosedLoopManager; meaning open (in 05293190AC: post-fuel-cut O2 check pending, sensor 1 (O2PostFuelCheck)); bit 4: set together with bit 5 by EgrMonReset, EgrMonTest and EgrFlowReport, read by ClosedLoopManager; meaning open (in 05293190AC: post-fuel-cut O2 check pending, sensor 2 (O2PostFuelCheck))
         LDAA    $027C,Z
         STAA    $027E,Z
         STAA    $027F,Z
@@ -8608,7 +8608,7 @@ EgrMonReset:
         BSET    <MonStatusEgrFlow,Z,#$40
         BCLR    <MonStatusEgrFlow,Z,#$8C                 ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 5) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
 L15CA4:
-        BSET    >O2ResetFlags,Z,#$30                     ; bit 5: post-fuel-cut O2 check pending, sensor 1 (O2PostFuelCheck); bit 4: post-fuel-cut O2 check pending, sensor 2 (O2PostFuelCheck)
+        BSET    >O2ResetFlags,Z,#$30                     ; bit 5: set together with bit 4 by EgrMonReset, EgrMonTest and EgrFlowReport, read by ClosedLoopManager; meaning open (in 05293190AC: post-fuel-cut O2 check pending, sensor 1 (O2PostFuelCheck)); bit 4: set together with bit 5 by EgrMonReset, EgrMonTest and EgrFlowReport, read by ClosedLoopManager; meaning open (in 05293190AC: post-fuel-cut O2 check pending, sensor 2 (O2PostFuelCheck))
         LDAA    $027C,Z
         STAA    $027E,Z
         STAA    $027F,Z
@@ -8824,7 +8824,7 @@ L15F84:
         BNE     L15FB0
         BITA    #$10
         BEQ     L15FB0
-        BSET    >O2ResetFlags,Z,#$30                     ; bit 5: post-fuel-cut O2 check pending, sensor 1 (O2PostFuelCheck); bit 4: post-fuel-cut O2 check pending, sensor 2 (O2PostFuelCheck)
+        BSET    >O2ResetFlags,Z,#$30                     ; bit 5: set together with bit 4 by EgrMonReset, EgrMonTest and EgrFlowReport, read by ClosedLoopManager; meaning open (in 05293190AC: post-fuel-cut O2 check pending, sensor 1 (O2PostFuelCheck)); bit 4: set together with bit 5 by EgrMonReset, EgrMonTest and EgrFlowReport, read by ClosedLoopManager; meaning open (in 05293190AC: post-fuel-cut O2 check pending, sensor 2 (O2PostFuelCheck))
         LDAA    $027C,Z
         STAA    $027E,Z
         STAA    $027F,Z
@@ -9561,7 +9561,7 @@ L167A2:
         CMPA    $036E
         BCS     L16804
 L167BC:
-        BSET    >ControlFlags943,Z,#$20
+        BSET    >ControlFlags943,Z,#$20                  ; bit 5: set and tested by TccLockupControl (selects the second set of lock-up tables when set), also set and cleared by FanOutputControl; meaning open (05293190AC has the torque converter lock-up output in bit 7)
         BCLR    >TccMapDropFlags,Z,#$C0
         CLR     $028D,Z
         JMP     L168A6
@@ -9597,7 +9597,7 @@ L16808:
         LBRA    L168A6
 L1681A:
         LDX     #Tab2D_038D
-        BRSET   >ControlFlags943,Z,#$20,L16828
+        BRSET   >ControlFlags943,Z,#$20,L16828           ; bit 5: set and tested by TccLockupControl (selects the second set of lock-up tables when set), also set and cleared by FanOutputControl; meaning open (05293190AC has the torque converter lock-up output in bit 7)
         LDX     #Tab2D_0375
 L16828:
         LDAA    >VehicleSpeed,Z
@@ -9605,7 +9605,7 @@ L16828:
         CMPA    >ThrottleAboveClosed,Z
         LBLS    L167BC
         LDX     #Tab2D_0399
-        BRSET   >ControlFlags943,Z,#$20,L16846
+        BRSET   >ControlFlags943,Z,#$20,L16846           ; bit 5: set and tested by TccLockupControl (selects the second set of lock-up tables when set), also set and cleared by FanOutputControl; meaning open (05293190AC has the torque converter lock-up output in bit 7)
         LDX     #Tab2D_0381
 L16846:
         LDAA    >VehicleSpeed,Z
@@ -9625,7 +9625,7 @@ L16872:
         BRSET   >FaultSet11,Z,#$80,L167BC                ; bit 7: P1296
         BRSET   >FaultSet10,Z,#$01,L167BC                ; bit 0: P1295
         BRSET   >FaultSet00,Z,#$10,L167BC                ; bit 4: P0743
-        BCLR    >ControlFlags943,Z,#$20
+        BCLR    >ControlFlags943,Z,#$20                  ; bit 5: set and tested by TccLockupControl (selects the second set of lock-up tables when set), also set and cleared by FanOutputControl; meaning open (05293190AC has the torque converter lock-up output in bit 7)
         BRA     L168A6
 L16890:
         LDAB    $036C
@@ -9677,7 +9677,7 @@ TccMonitor:
         LBCS    L16A36
         BRSET   >VacLeakFlags,Z,#$08,L16A36              ; bit 3: VSS pulse calculation hit a zero step (VssPulseCalc)
         BRSET   >FuelLevelFlags2,Z,#$02,L16A36           ; bit 1: barometric pressure at or below $B5, high altitude (set and cleared by BaroUpdate); the throttle, TCC, idle rpm, brake switch, MAP sensor and P/N or power steering switch monitors skip while set
-        BRSET   >ControlFlags943,Z,#$20,L169EE
+        BRSET   >ControlFlags943,Z,#$20,L169EE           ; bit 5: set and tested by TccLockupControl (selects the second set of lock-up tables when set), also set and cleared by FanOutputControl; meaning open (05293190AC has the torque converter lock-up output in bit 7)
         BRCLR   >TccMapDropFlags,Z,#$20,L1696A
         CLRB
         LDAA    >RpmSpeedRatio,Z
@@ -9781,12 +9781,12 @@ FanOutputControl:
         LDAA    >SystemTestValue,Z
         CMPA    #$02
         BNE     L16A5E
-        BSET    >ControlFlags943,Z,#$20
+        BSET    >ControlFlags943,Z,#$20                  ; bit 5: set and tested by TccLockupControl (selects the second set of lock-up tables when set), also set and cleared by FanOutputControl; meaning open (05293190AC has the torque converter lock-up output in bit 7)
         LBRA    L16BC2
 L16A5E:
         CMPA    #$01
         BNE     L16A6A
-        BCLR    >ControlFlags943,Z,#$20
+        BCLR    >ControlFlags943,Z,#$20                  ; bit 5: set and tested by TccLockupControl (selects the second set of lock-up tables when set), also set and cleared by FanOutputControl; meaning open (05293190AC has the torque converter lock-up output in bit 7)
         LBRA    L16BC2
 L16A6A:
         LDAA    >ActuatorTest,Z
@@ -9894,13 +9894,13 @@ L16BA6:
         BEQ     L16BB6
         DEC     $03D7,Z
 L16BB0:
-        BCLR    >ControlFlags943,Z,#$20
+        BCLR    >ControlFlags943,Z,#$20                  ; bit 5: set and tested by TccLockupControl (selects the second set of lock-up tables when set), also set and cleared by FanOutputControl; meaning open (05293190AC has the torque converter lock-up output in bit 7)
         BRA     L16BC2
 L16BB6:
         LDAA    $047A
         STAA    $03D7,Z
 L16BBE:
-        BSET    >ControlFlags943,Z,#$20
+        BSET    >ControlFlags943,Z,#$20                  ; bit 5: set and tested by TccLockupControl (selects the second set of lock-up tables when set), also set and cleared by FanOutputControl; meaning open (05293190AC has the torque converter lock-up output in bit 7)
 L16BC2:
         RTS
 
@@ -9947,7 +9947,7 @@ L16C2A:
         CPD     >MtvRpmRateMin
         LBCS    L16DA6
         BRCLR   >MtvFlags,Z,#$20,L16DA6                  ; bit 5: engine rpm at or above the switch point at MtvTimingC06 (MtvTiming)
-        BRSET   >ControlFlags943,Z,#$02,L16C8C
+        BRSET   >ControlFlags943,Z,#$02,L16C8C           ; bit 1: used by MtvTiming and MtvRateLookup (manifold tuning valve output, probably) and by the actuator test (ActuatorTestMain)
         LDD     >MtvRpmHigh
         SUBD    >EngineRpm,Z
         JSR     MtvRateLookup
@@ -9996,7 +9996,7 @@ L16CDA:
         SUBD    >MtvRpmLow
         JSR     MtvRateLookup
 L16CE6:
-        BRCLR   >ControlFlags943,Z,#$02,L16D00
+        BRCLR   >ControlFlags943,Z,#$02,L16D00           ; bit 1: used by MtvTiming and MtvRateLookup (manifold tuning valve output, probably) and by the actuator test (ActuatorTestMain)
         SUBD    >MtvDelay2
         LBCS    L16DA6
         STD     >MtvSwitchTime,Z
@@ -10016,7 +10016,7 @@ L16D20:
         CPD     >MtvRpmRateMin
         LBCS    L16DA6
         BRSET   >MtvFlags,Z,#$20,L16DA6                  ; bit 5: engine rpm at or above the switch point at MtvTimingC06 (MtvTiming)
-        BRSET   >ControlFlags943,Z,#$02,L16D82
+        BRSET   >ControlFlags943,Z,#$02,L16D82           ; bit 1: used by MtvTiming and MtvRateLookup (manifold tuning valve output, probably) and by the actuator test (ActuatorTestMain)
         LDD     >EngineRpm,Z
         SUBD    >MtvRpmLow
         JSR     MtvRateLookup
@@ -10115,9 +10115,9 @@ L16E2A:
 L16E38:
         LDD     #$FFFF
         STD     >MtvSwitchTime,Z
-        BRCLR   >ControlFlags943,Z,#$02,L16E5A
+        BRCLR   >ControlFlags943,Z,#$02,L16E5A           ; bit 1: used by MtvTiming and MtvRateLookup (manifold tuning valve output, probably) and by the actuator test (ActuatorTestMain)
         BRSET   >MtvFlags,Z,#$10,L16E6E                  ; bit 4: manifold tuning valve off: below the switch point or not at WOT (MtvTiming, set at reset)
-        BCLR    >ControlFlags943,Z,#$02
+        BCLR    >ControlFlags943,Z,#$02                  ; bit 1: used by MtvTiming and MtvRateLookup (manifold tuning valve output, probably) and by the actuator test (ActuatorTestMain)
         LDAB    $0366
         STAB    >MtvHoldCount,Z
         BRA     L16E6E
@@ -10125,7 +10125,7 @@ L16E5A:
         LDAB    >MtvFlags,Z
         BITB    #$10
         BEQ     L16E6E
-        BSET    >ControlFlags943,Z,#$02
+        BSET    >ControlFlags943,Z,#$02                  ; bit 1: used by MtvTiming and MtvRateLookup (manifold tuning valve output, probably) and by the actuator test (ActuatorTestMain)
         LDAB    $0367
         STAB    >MtvHoldCount,Z
 L16E6E:
@@ -13113,8 +13113,8 @@ L18EDC:
 L18EEA:
         CPD     >SegmentRpm,Z
         LBCC    L1900E
-        BRCLR   >MisfireFlags4,Z,#$20,L18F10
-        BCLR    >MisfireFlags4,Z,#$20
+        BRCLR   >MisfireFlags4,Z,#$20,L18F10             ; bit 5: set by IdleTargetControl at the end of a gear idle step; read by MisfireDeviation
+        BCLR    >MisfireFlags4,Z,#$20                    ; bit 5: set by IdleTargetControl at the end of a gear idle step; read by MisfireDeviation
         LDAB    >MisfireFilterFast
         CMPB    >MisfireFilter,Z
         LBLS    L1900E
@@ -13800,14 +13800,14 @@ L19624:
         LDAA    >SegmentRpm,Z
         CMPA    $26B2
         BLS     L19642
-        BSET    >MisfireFlags4,Z,#$80
+        BSET    >MisfireFlags4,Z,#$80                    ; bit 7: SegmentRpm above the misfire rpm limit: hold for MisfireHoldRpm (MisfireTransient); 05293190AC keeps this in MisfireFlags5 bit 0
         LDAB    >MisfireHoldRpm
         CMPB    >MisfireTransientHold,Z
         BLS     L19646
         STAB    >MisfireTransientHold,Z
         BRA     L19646
 L19642:
-        BCLR    >MisfireFlags4,Z,#$80
+        BCLR    >MisfireFlags4,Z,#$80                    ; bit 7: SegmentRpm above the misfire rpm limit: hold for MisfireHoldRpm (MisfireTransient); 05293190AC keeps this in MisfireFlags5 bit 0
 L19646:
         LDAA    >DecelLeanFuel,Z
         BEQ     L19652
@@ -13882,14 +13882,14 @@ L19710:
         BRSET   >MisfireFlags2,Z,#$40,L1972E             ; bit 6: throttle open state seen by the misfire transient filter (MisfireTransient)
         BSET    >MisfireFlags2,Z,#$40                    ; bit 6: throttle open state seen by the misfire transient filter (MisfireTransient)
 L1971A:
-        BSET    >MisfireFlags4,Z,#$40                    ; bit 6: set by IdleTargetControl at the end of a gear idle step; read by MisfireDeviation
+        BSET    >MisfireFlags4,Z,#$40                    ; bit 6: event hold: set on the pass that first sets MisfireFlags2 bit 6 and loads MisfireHoldEvent, cleared on the next pass (MisfireTransient)
         LDAB    >MisfireHoldEvent
         CMPB    >MisfireTransientHold,Z
         BLS     L19732
         STAB    >MisfireTransientHold,Z
         BRA     L19732
 L1972E:
-        BCLR    >MisfireFlags4,Z,#$40                    ; bit 6: set by IdleTargetControl at the end of a gear idle step; read by MisfireDeviation
+        BCLR    >MisfireFlags4,Z,#$40                    ; bit 6: event hold: set on the pass that first sets MisfireFlags2 bit 6 and loads MisfireHoldEvent, cleared on the next pass (MisfireTransient)
 L19732:
         BRCLR   >MisfireOptions,#$40,L1975C              ; bit 6: selects a branch in MisfireTransient
         BRCLR   >EventSparkFlags,Z,#$10,L1975C           ; bit 4: per-event spark restart: timers cleared (Isr_GPT_IC4OC5); EventSparkControl reads it
@@ -15196,7 +15196,7 @@ VacuumLeakMonitor:
         LDAA    #$FF
         STAA    >Scratch4,Z
 L1A564:
-        BRSET   >SensorFaultFlags,Z,#$10,L1A6F2          ; bit 4: throttle sensor fault (ProcessThrottle, P0121 and the circuit codes)
+        BRSET   >SensorFaultFlags,Z,#$10,L1A6F2          ; bit 4: throttle sensor fault: P0122, P0123 or P1295 (SensorFaultCollect)
         BCLR    >LimpFlags,Z,#$40                        ; bit 6: limp rpm limit taken from LimpRpmMapFault (VacuumLeakMonitor)
         LDAA    >FaultSet05,Z
         BITA    #$F0
@@ -16935,10 +16935,10 @@ L1B8A8:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; EmptyHook10898 ($1B8AE)
+; SensorFaultCollect ($1B8AE)
 ; Called from: Reset
 ;---------------------------------------------------------------------------------------------------
-EmptyHook10898:
+SensorFaultCollect:
         LDX     #$42F2
         JSR     CollectBits
         STAA    >SensorFaultFlags,Z
@@ -18417,7 +18417,7 @@ L1C720:
         BRSET   >BusFlags9CE,Z,#$80,L1C75C
         BRA     L1C740
 L1C73A:
-        BRCLR   >ControlFlags943,Z,#$20,L1C75C
+        BRCLR   >ControlFlags943,Z,#$20,L1C75C           ; bit 5: set and tested by TccLockupControl (selects the second set of lock-up tables when set), also set and cleared by FanOutputControl; meaning open (05293190AC has the torque converter lock-up output in bit 7)
 L1C740:
         CLR     >AcSparkWindow,Z
         CLR     >AcSparkWork,Z

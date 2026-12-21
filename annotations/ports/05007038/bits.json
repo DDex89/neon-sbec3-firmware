@@ -61,7 +61,7 @@
   "5": "diagnostic mode set (DiagModeInit)",
   "4": "set at reset and by MilRequestControl and DiagModeTimer; cleared at reset, by ClearMilRequestState, MilRequestControl and DiagModeTimer. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.",
   "3": "diagnostic mode bit mirrored into ControlFlags944 bit 7 (DiagModeInit)",
-  "2": "set and cleared with bit 7"
+  "2": "not used in family C: no bit instruction tests it and the byte writes (Reset, MilRequestControl, MilFlashCodes) keep it unchanged (in 05293190AC: set and cleared with bit 7)"
  },
  "DiagRamFlags": {
   "7": "not used in family C: no instruction sets, clears or tests it (one RAM session only; the session-type and key bits of 05293190AC are absent)",
@@ -98,6 +98,15 @@
   "0": "fan request on the bus (BusTempFlag, output test)",
   "7": "torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs ($FF) and when a lock-up condition fails, cleared after the apply delay (lock-up applied); sent to the output driver (map 6 bit 0, SciSendByte), read by TccMonitor and AcClutchSpark. In 05293190AC this flag is ControlFlags943 bit 7"
  },
+ "FlexStartFlags": {
+  "7": "reference event handled since the last rpm update (CalcEngineRpm)",
+  "5": "cold flex start mileage passed: cold start handling over (CheckPowerDown, FlexColdStartMiles)",
+  "4": "never set in family C: only a diagnostic command clears it with bits 5-3 (the code after SciSendByte; DiagRunRamCode in 05293190AC) (in 05293190AC: flex adaptive cell raised (FlexCellCheck); O2CellUpdate reads it)",
+  "3": "high ethanol at reset (FlexEthanol at or above FlexColdStartEthanolMin): flex cold start",
+  "2": "power-down tasks running (CheckPowerDown)",
+  "1": "with bit 0: count of resets while bit 2 was set, held at 2 (Reset) (in 05293190AC: cleared when the flex sensor start value is averaged (FlexSensorCheck))",
+  "0": "with bit 1: count of resets while bit 2 was set, held at 2 (Reset) (in 05293190AC: cleared when the flex sensor start value is averaged (FlexSensorCheck))"
+ },
  "FuelLevelFlags2": {
   "7": "fuel sender fault reported this drive cycle (FuelSenderMonitor)",
   "4": "not used in family C: no instruction sets, clears or tests it",
@@ -109,13 +118,23 @@
  },
  "FuelModeFlags": {
   "7": "idle air fuel adder above its lookup value (IacFuelControl); read by Isr_GPT_IC1",
-  "6": "first fuel event calculation done (FuelEventCalc)",
+  "6": "WOT with vehicle speed at or above the WotModeDelay speed limit: WOT mode (bit 5) waits for WotDelayTimer; cleared off WOT; no other routine reads it (WotModeDelay). In 05293190AC this bit is: first fuel event calculation done (FuelEventCalc)",
   "5": "WOT mode: set by DetectWot once the WOT delay (WotFlagTimer) has passed; selects the WOT fuel constants and tables (CalcFuelPulse) and WOT spark (CalcBaseSpark); closed loop and learning stay off",
   "4": "crank pulse taken from the coolant table (FuelEventCalc)",
   "3": "per-event spark/fuel history to be updated (set in Isr_GPT_IC4OC5, cleared by EventTableCheck)",
   "2": "vehicle speed above the warm-up fuel speed limit (WarmupFuel)",
   "1": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: deceleration fuel cut active (FuelCutControl))",
   "0": "WOT enrichment delay elapsed: WOT enrichment on (WotEnrichControl)"
+ },
+ "FuelModeFlags2": {
+  "7": "byte writes only; read by the event fuel, spark, misfire and purge code",
+  "6": "byte writes only; read by tip-in fuel, event corrections and purge",
+  "5": "throttle closed quickly: deceleration fuel cut armed (FuelCutControl)",
+  "4": "never set in family C: no instruction sets it, O2CrossCheck tests it with bits 7-6 (BITB #$D0) (in 05293190AC: WOT lean fallback active (WotLeanMonitor, FlexSensorCheck))",
+  "3": "idle enrichment active: MAP below IdleFuelMapMax (IdleEnrichment)",
+  "2": "ethanol content above O2FlexEthanolMin (O2FlexOffset)",
+  "1": "not used in family C: FuelCutControl rebuilds the byte without it and no routine reads it (in 05293190AC: hot engine enrichment active (HotEngineEnrichCalc))",
+  "0": "engine-off time received from the bus (CcdReceive, PciReceive)"
  },
  "FuelPulseFlags": {
   "7": "injector timers loaded for the current event (FuelEventCalc), probably",
@@ -136,6 +155,16 @@
   "2": "bus message bit 5 (CcdReceive, PciReceive), read by IdleTargetControl",
   "1": "used only by BusRpmHold, which sets, clears and tests it (RpmIdleFilter of 05293190AC is not in this family)",
   "0": "not used in family C: no instruction sets, clears or tests it"
+ },
+ "IacStepFlags": {
+  "7": "not used in family C: IacStepperDrive here has no phase toggle; only the byte write #$40 in IacResetBaro clears it (in 05293190AC: stepper phase toggle (IacStepperDrive))",
+  "6": "stepper hold requested by a diagnostic routine (JumpTable_35BB0), cleared by IacStepperDrive",
+  "5": "start hold of the idle air control active (IacCrankControl, IacResetHold)",
+  "4": "idle air at the fixed target (IacFixedTarget)",
+  "3": "stepper direction: opening, probably (IacStepperDrive)",
+  "2": "diagnostic idle air command active (IdleRpmTarget, DiagCommand)",
+  "1": "not used in family C: IacStepperDrive tests bit 6 where 05293190AC tests this bit; only the byte write #$40 in IacResetBaro clears it (in 05293190AC: idle air target from the MAP loop instead of the fixed command (IdleControl))",
+  "0": "rolling idle control active, probably (IacRollingControl); IdleStateUpdate treats it as off-idle"
  },
  "LdpFlags2": {
   "7": "pump switch closed at the purged check (LdpPurgedCheck)",
@@ -181,6 +210,14 @@
   "2": "P0157: prior failure latch used by the family C monitor. Paired result bit in O2MonFlags. MonitorFlagsClear clears the latch.",
   "1": "P0153: prior failure latch used by the family C monitor. Paired result bit in O2MonFlags. MonitorFlagsClear clears the latch.",
   "0": "P0133: prior failure latch used by the family C monitor. Paired result bit in O2MonFlags. MonitorFlagsClear clears the latch."
+ },
+ "MonitorDisableFlags": {
+  "5": "not used in family C: only the CLR in MonitorEnable writes it (in 05293190AC: flex-fuel learning hold active (FlexLearnHold not zero): misfire, catalyst, O2, EGR, purge and leak monitors wait)",
+  "4": "not used in family C: only the CLR in MonitorEnable writes it; the fuel-empty condition is bit 3 here (in 05293190AC: fuel level below MonEnableFuelEmpty)",
+  "3": "fuel level below the empty limit at $2BEB (MonEnableFuelEmpty in 05293190AC, where it is bit 4) (MonitorEnable)",
+  "2": "fuel level outside the monitor window (MonEnableFuelLow) (MonitorEnable; bit 3 in 05293190AC, which keeps the battery voltage condition here)",
+  "1": "barometric pressure below MonEnableBaroMin (altitude)",
+  "0": "battery (ambient) temperature below MonEnableBattTempMin"
  },
  "MtvFlags": {
   "5": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: engine rpm at or above the switch point at MtvTimingC06 (MtvTiming))",
@@ -355,6 +392,16 @@
   "2": "cam/crank sync monitor on (CamCrankSyncMonitor)",
   "1": "brake switch, VSS and purge flow monitors variant",
   "0": "O2 activity checks variant (O2NoActivityCold, O2DownEnable)"
+ },
+ "PurgeFlags": {
+  "7": "not used in family C: PurgeEnable and PurgeVaporLearn read only bits 1-0 of the byte and no instruction sets it (in 05293190AC: purge vapour learn done for this cycle (PurgeVaporLearn); cleared by PurgeMain)",
+  "6": "purge battery-temperature timer running (PurgeEnable)",
+  "5": "per-event correction asked for purge to stop (EventCorrections)",
+  "4": "purge held off: rev limit or bit 5 (PurgeEnable)",
+  "3": "purge trim counted for the current cell (PurgeRampControl)",
+  "2": "not used in family C: PurgeEnable and PurgeVaporLearn read only bits 1-0 of the byte and no instruction sets it (in 05293190AC: battery temperature checked (PurgeEnable))",
+  "1": "battery temperature at or above PurgeBattTempMax (PurgeEnable)",
+  "0": "battery temperature between PurgeBattTempMin and PurgeBattTempMax: timer started (PurgeEnable)"
  },
  "PurgeFlags2": {
   "7": "read by the adaptive fuel code, byte writes only",

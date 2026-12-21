@@ -101,10 +101,12 @@
   "7": "EEPROM write requested: EepromData to EepromAddr (callers wait while it is set)"
  },
  "SwitchInputs2": {
-  "6": "power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 7 in family A)"
+  "6": "power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 7 in family A)",
+  "1": "not used in family A: SpeedCtlSwitchRead never sets or clears it (in 05293190AC: speed control switch)"
  },
  "ControlFlagsC39": {
-  "4": "set at reset and by ObdMonitorRecords together with DiagStatusFlags bit 3; cleared by ObdMonitorRecords when DiagModeFlags bit 7 is set and by ClearFaultHistoryAndCurrentState. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family."
+  "4": "set at reset and by ObdMonitorRecords together with DiagStatusFlags bit 3; cleared by ObdMonitorRecords when DiagModeFlags bit 7 is set and by ClearFaultHistoryAndCurrentState. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.",
+  "2": "not used in family A: no bit instruction tests it and the byte writes (Reset, MilRequestControl, MilLampOutput) keep it unchanged (in 05293190AC: set and cleared with bit 7)"
  },
  "O2ActiveFlags": {
   "3": "sensor of bit 7 active now: set with bit 7, cleared with it on the sensor's low-voltage fault (P0131: FaultSet12 bit 3), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)",
@@ -169,9 +171,10 @@
   "3": "not used in family A: no instruction sets, clears or tests it (in 05293190AC: OBD reply in progress (SciPitService))"
  },
  "FuelModeFlags": {
-  "1": "not used in family A: no instruction sets, clears or tests it (in 05293190AC: deceleration fuel cut active (FuelCutControl))",
+  "6": "WOT with vehicle speed at or above the WotModeDelay speed limit: WOT mode (bit 5) waits for WotDelayTimer; cleared off WOT or on a throttle sensor fault (SensorFaultFlags bit 4); no other routine reads it (WotModeDelay). In 05293190AC this bit is: first fuel event calculation done (FuelEventCalc)",
+  "3": "not used in family A: no instruction sets, clears or tests it (in 05293190AC: per-event spark/fuel history to be updated (set in Isr_GPT_IC4OC5, cleared by EventTableCheck))",
   "2": "not used in family A: no instruction sets, clears or tests it (in 05293190AC: vehicle speed above the warm-up fuel speed limit (WarmupFuel))",
-  "3": "not used in family A: no instruction sets, clears or tests it (in 05293190AC: per-event spark/fuel history to be updated (set in Isr_GPT_IC4OC5, cleared by EventTableCheck))"
+  "1": "not used in family A: no instruction sets, clears or tests it (in 05293190AC: deceleration fuel cut active (FuelCutControl))"
  },
  "FuelPulseFlags": {
   "0": "not used in family A: no instruction sets, clears or tests it (in 05293190AC: injector sequence step taken (InjectorSequence))",
@@ -208,5 +211,45 @@
   "0": "not used in family A: no instruction sets, clears or tests it (in 05293190AC: speed control just cancelled (set on cancel, cleared on the next engage) (SpeedCtlControl))",
   "1": "not used in family A: no instruction sets, clears or tests it (in 05293190AC: speed control state bit cleared on cancel (SpeedCtlControl))",
   "5": "not used in family A: no instruction sets, clears or tests it (in 05293190AC: speed control engage requested (SpeedCtlControl))"
+ },
+ "IacStepFlags": {
+  "7": "not used in family A: IacStepperDrive here has no phase toggle; only the byte write #$40 in IacResetBaro clears it (in 05293190AC: stepper phase toggle (IacStepperDrive))",
+  "1": "not used in family A: IacStepperDrive tests bit 6 where 05293190AC tests this bit; only the byte write #$40 in IacResetBaro clears it (in 05293190AC: idle air target from the MAP loop instead of the fixed command (IdleControl))"
+ },
+ "IdleFlags5": {
+  "7": "idle MAP target step allowed (IdleMapTargetCalc); IdleRpmLoop watches it",
+  "6": "gear idle step state (IdleTargetControl)"
+ },
+ "MisfireFlags4": {
+  "7": "SegmentRpm above the misfire rpm limit: hold for MisfireHoldRpm (MisfireTransient); 05293190AC keeps this in MisfireFlags5 bit 0",
+  "6": "event hold: set on the pass that first sets MisfireFlags2 bit 6 and loads MisfireHoldEvent, cleared on the next pass (MisfireTransient)",
+  "5": "set by IdleTargetControl at the end of a gear idle step; read by MisfireDeviation"
+ },
+ "MisfireFlags5": {
+  "0": "not used in family A: only the CLR in MisfireReset writes it; the rpm-limit hold is MisfireFlags4 bit 7 here (in 05293190AC: SegmentRpm above the misfire rpm limit: hold (MisfireTransient))"
+ },
+ "O2Bank1Flags": {
+  "4": "bank 1 state written with the byte (ClosedLoopManager); no bit instruction reads it in family A (in 05293190AC: bank 1 state read by ClosedLoopManager and O2DownEnable, byte writes only)"
+ },
+ "O2ResetFlags": {
+  "5": "set together with bit 4 by EgrMonReset, EgrMonTest and EgrFlowReport, read by ClosedLoopManager; meaning open (in 05293190AC: post-fuel-cut O2 check pending, sensor 1 (O2PostFuelCheck))",
+  "4": "set together with bit 5 by EgrMonReset, EgrMonTest and EgrFlowReport, read by ClosedLoopManager; meaning open (in 05293190AC: post-fuel-cut O2 check pending, sensor 2 (O2PostFuelCheck))",
+  "3": "no bit instruction uses it in family A; ClosedLoopManager reads the byte and O2IdleMonitor ORs a descriptor mask into it; meaning open (in 05293190AC: cold enrichment active when closed loop started (ClosedLoopManager))",
+  "2": "no bit instruction uses it in family A; ClosedLoopManager reads the byte and O2IdleMonitor ORs a descriptor mask into it; meaning open (in 05293190AC: O2 hold count still rising (ClosedLoopTiming))",
+  "1": "no bit instruction uses it in family A; ClosedLoopManager reads the byte and O2IdleMonitor ORs a descriptor mask into it; meaning open (in 05293190AC: restart closed-loop learning, bank 1 (O2LearnEnable))",
+  "0": "no bit instruction uses it in family A; ClosedLoopManager reads the byte and O2IdleMonitor ORs a descriptor mask into it; meaning open (in 05293190AC: restart closed-loop learning, bank 2 (O2LearnEnable))"
+ },
+ "ControlFlags943": {
+  "7": "speed control solenoid output: SpeedCtlControl sets it with bit 6, sets it alone, or clears both; actuator test steps toggle it (05293190AC uses this bit for the torque converter lock-up output and bit 6 for speed control)",
+  "5": "set and tested by TccLockupControl (selects the second set of lock-up tables when set), also set and cleared by FanOutputControl; meaning open (05293190AC has the torque converter lock-up output in bit 7)",
+  "1": "used by MtvTiming and MtvRateLookup (manifold tuning valve output, probably) and by the actuator test (ActuatorTestMain)"
+ },
+ "SensorFaultFlags": {
+  "7": "coolant sensor fault: P0117 or P0118 (SensorFaultCollect builds the byte from the fault bitmap)",
+  "6": "MAP sensor fault: P1297 or fault row $26 (SensorFaultCollect)",
+  "5": "MAP sensor circuit fault: P0107, P0108 or P1296 (SensorFaultCollect)",
+  "4": "throttle sensor fault: P0122, P0123 or P1295 (SensorFaultCollect)",
+  "3": "never set in family A: SensorFaultCollect writes 0 here (in 05293190AC: air temperature sensor fault (P0112 or P0113))",
+  "0": "never set in family A: SensorFaultCollect writes 0 here (in 05293190AC: battery temperature sensor fault (P1492 or P1493))"
  }
 }

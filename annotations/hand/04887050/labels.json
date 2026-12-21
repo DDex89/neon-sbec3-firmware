@@ -60,5 +60,6 @@
  "1CA64": "SurgeSparkControl",
  "1D27E": "KnockLearnUpdate",
  "1F63E": "ObdMonitorAllEntry",
- "1DAF8": "SciHandshakeSendKeyByte2"
+ "1DAF8": "SciHandshakeSendKeyByte2",
+ "1B8AE": "SensorFaultCollect"
 }

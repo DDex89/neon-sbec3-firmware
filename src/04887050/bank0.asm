@@ -6598,7 +6598,7 @@ BitCollectMaps:
         dc.b    $03,$04,$04,$02                          ; out bit 1 <- SwitchInputs2 & $04 (speed control switch (set at reset))
         dc.b    $03,$04,$01,$01                          ; out bit 0 <- SwitchInputs2 & $01 (speed control switch)
 ; map 1 ($416E): used by SciSendByte
-        dc.b    $04,$7E,$80,$80                          ; out bit 7 <- ControlFlags943 & $80 (torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs and when a lock-up condition fails, cleared after the apply delay (lock-up applied); read by TccMonitor and AcClutchSpark)
+        dc.b    $04,$7E,$80,$80                          ; out bit 7 <- ControlFlags943 & $80 (speed control solenoid output: SpeedCtlControl sets it with bit 6, sets it alone, or clears both; actuator test steps toggle it (05293190AC uses this bit for the torque converter lock-up output and bit 6 for speed control))
         dc.b    $04,$7E,$40,$40                          ; out bit 6 <- ControlFlags943 & $40 (output toggled by actuator test steps (ActuatorTestMain, OutputTestOcFire); QSPI driver bit, active low, off when set)
         dc.b    $08,$02,$08,$20                          ; out bit 5 <- IoStatus2 & $08 (bit 3)
         dc.b    $04,$7E,$10,$10                          ; out bit 4 <- ControlFlags943 & $10 (ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip)
@@ -6614,7 +6614,7 @@ BitCollectMaps:
         dc.b    $08,$02,$10,$08                          ; out bit 3 <- IoStatus2 & $10 (bit 4)
         dc.b    $04,$7F,$02,$04                          ; out bit 2 <- ControlFlags944 & $02 (QSPI driver output (active low, on when clear) driven by MilRequestControl from Count3s and EngineStateFlags bit 7, probably a timed lamp check; the output is not identified)
         dc.b    $04,$7F,$01,$02                          ; out bit 1 <- ControlFlags944 & $01 (lamp output of MilLampOutput (QSPI driver bit, active low, lamp on when clear), changed together with ControlFlagsC39 bit 3 while Options031D bits 0, 1 or 3 are set (otherwise the state goes on the bus through CcdTxA4); probably the check-engine lamp)
-        dc.b    $04,$7E,$02,$01                          ; out bit 0 <- ControlFlags943 & $02 (bit 1)
+        dc.b    $04,$7E,$02,$01                          ; out bit 0 <- ControlFlags943 & $02 (used by MtvTiming and MtvRateLookup (manifold tuning valve output, probably) and by the actuator test (ActuatorTestMain))
 ; map 3 ($41AE): used by SciSendByte
         dc.b    $00,$00,$00,$80                          ; unused
         dc.b    $08,$00,$08,$40                          ; out bit 6 <- IoInputs0 & $08 (key off, probably: the monitors skip while it is set and CheckPowerDown starts the power-down path)
@@ -9066,7 +9066,7 @@ L066F4:
 ; Called from: Reset
 ;---------------------------------------------------------------------------------------------------
 WotEnrichControl:
-        BRSET   >SensorFaultFlags,Z,#$10,L0675E          ; bit 4: throttle sensor fault (ProcessThrottle, P0121 and the circuit codes)
+        BRSET   >SensorFaultFlags,Z,#$10,L0675E          ; bit 4: throttle sensor fault: P0122, P0123 or P1295 (SensorFaultCollect)
         BRCLR   >ThrottleState,Z,#$40,L06764             ; bit 6: wide-open throttle (DetectWot)
         CLR     >WotEnrichTimer2,Z
         LDAA    >CoolantTemp,Z
@@ -9221,12 +9221,12 @@ L068BC:
 ; Called from: Reset
 ;---------------------------------------------------------------------------------------------------
 WotModeDelay:
-        BRSET   >SensorFaultFlags,Z,#$10,L06916          ; bit 4: throttle sensor fault (ProcessThrottle, P0121 and the circuit codes)
+        BRSET   >SensorFaultFlags,Z,#$10,L06916          ; bit 4: throttle sensor fault: P0122, P0123 or P1295 (SensorFaultCollect)
         BRCLR   >ThrottleState,Z,#$40,L06904             ; bit 6: wide-open throttle (DetectWot)
         LDAA    >VehicleSpeed,Z
         CMPA    $0F41
         BCS     L068F6
-        BSET    >FuelModeFlags,Z,#$40                    ; bit 6: first fuel event calculation done (FuelEventCalc)
+        BSET    >FuelModeFlags,Z,#$40                    ; bit 6: WOT with vehicle speed at or above the WotModeDelay speed limit: WOT mode (bit 5) waits for WotDelayTimer; cleared off WOT or on a throttle sensor fault (SensorFaultFlags bit 4); no other routine reads it (WotModeDelay). In 05293190AC this bit is: first fuel event calculation done (FuelEventCalc)
         LDAA    >WotDelayTimer,Z
         CMPA    $0F43
         BCC     L068EE
@@ -9250,7 +9250,7 @@ L06904:
         DECA
         STAA    >WotDelayTimer,Z
 L06916:
-        BCLR    >FuelModeFlags,Z,#$40                    ; bit 6: first fuel event calculation done (FuelEventCalc)
+        BCLR    >FuelModeFlags,Z,#$40                    ; bit 6: WOT with vehicle speed at or above the WotModeDelay speed limit: WOT mode (bit 5) waits for WotDelayTimer; cleared off WOT or on a throttle sensor fault (SensorFaultFlags bit 4); no other routine reads it (WotModeDelay). In 05293190AC this bit is: first fuel event calculation done (FuelEventCalc)
         BCLR    >FuelModeFlags,Z,#$20                    ; bit 5: WOT mode: set by DetectWot once the WOT delay (WotFlagTimer) has passed; selects the WOT fuel constants and tables (CalcFuelPulse) and WOT spark (CalcBaseSpark); closed loop and learning stay off
 L0691E:
         RTS
@@ -13296,7 +13296,7 @@ L09410:
         BCLR    >O2Bank2Flags,Z,#$C0
         BCLR    >O2InactiveFlags,Z,#$C0                  ; bit 7: bank 1 closed loop held open (O2 inactive, diagnostic hold or new-vehicle mileage under O2NewMileageOpenMax); bit 6: bank 2 closed loop held open (as bit 7)
         BCLR    >O2ResetFlags2,Z,#$3C                    ; bit 5: bank 1 short-term trim reset, memory change hold started (O2CellSelect, FuelCutControl); bit 4: bank 2 short-term trim reset (O2CellSelect, FuelCutControl); bit 3: bank 1 trim at or below PurgeLearnTrimMin during vapour learning (PurgeVaporLearn); bit 2: bank 2 trim at or below PurgeLearnTrimMin (PurgeVaporLearn)
-        BCLR    >O2ResetFlags,Z,#$F0                     ; bit 5: post-fuel-cut O2 check pending, sensor 1 (O2PostFuelCheck); bit 4: post-fuel-cut O2 check pending, sensor 2 (O2PostFuelCheck)
+        BCLR    >O2ResetFlags,Z,#$F0                     ; bit 5: set together with bit 4 by EgrMonReset, EgrMonTest and EgrFlowReport, read by ClosedLoopManager; meaning open (in 05293190AC: post-fuel-cut O2 check pending, sensor 1 (O2PostFuelCheck)); bit 4: set together with bit 5 by EgrMonReset, EgrMonTest and EgrFlowReport, read by ClosedLoopManager; meaning open (in 05293190AC: post-fuel-cut O2 check pending, sensor 2 (O2PostFuelCheck))
         RTS
 
 ;---------------------------------------------------------------------------------------------------
@@ -14841,7 +14841,7 @@ L0A3CA:
 L0A3D4:
         BCLR    >IdleFlags8,Z,#$10                       ; bit 4: idle flare seen (IdleFlareFlags bit 7, IdleRpmLoop)
 L0A3D8:
-        BRCLR   >IdleFlags5,Z,#$80,L0A3E4                ; bit 7: gear idle step state (IdleTargetControl)
+        BRCLR   >IdleFlags5,Z,#$80,L0A3E4                ; bit 7: idle MAP target step allowed (IdleMapTargetCalc); IdleRpmLoop watches it
         BSET    >IdleFlags8,Z,#$08                       ; bit 3: MAP target step allowed (IdleFlags5 bit 6, IdleRpmLoop)
         BRA     L0A3F2
 L0A3E4:
@@ -15405,7 +15405,7 @@ L0A9AE:
         CLR     >IacGearSteps,Z
         CLR     >IacShiftTimer,Z
         CLR     >DashpotTimer2,Z
-        BCLR    >IdleFlags5,Z,#$40                       ; bit 6: idle MAP target step allowed (IdleMapTargetCalc); IdleRpmLoop watches it
+        BCLR    >IdleFlags5,Z,#$40                       ; bit 6: gear idle step state (IdleTargetControl)
         BCLR    >IdleFlags5,Z,#$0C                       ; bit 3: idle step state, cleared with IdleFlags bits 2-3 (IdleTargetControl); bit 2: shift idle step applied (IacShiftStepApply in IdleTargetControl)
         BCLR    >IdleFlags6,Z,#$02                       ; bit 1: gear-step idle air step applied (IdleTargetControl)
         BCLR    >IdleFlags,Z,#$0A                        ; bit 1: shift idle step applied (IacShiftStepApply)
@@ -15449,7 +15449,7 @@ L0AA30:
         BCLR    >IdleFlags,Z,#$0C
         BCLR    >IdleFlags5,Z,#$18                       ; bit 4: idle step state, cleared with IdleFlags bits 2-3 (IdleTargetControl); bit 3: idle step state, cleared with IdleFlags bits 2-3 (IdleTargetControl)
         BCLR    >IdleFlags6,Z,#$06                       ; bit 2: idle step state, cleared with IdleFlags5 bits 3-4 (IdleTargetControl); bit 1: gear-step idle air step applied (IdleTargetControl)
-        BCLR    >IdleFlags5,Z,#$60                       ; bit 6: idle MAP target step allowed (IdleMapTargetCalc); IdleRpmLoop watches it; bit 5: gear idle step state (IdleTargetControl)
+        BCLR    >IdleFlags5,Z,#$60                       ; bit 6: gear idle step state (IdleTargetControl); bit 5: gear idle step state (IdleTargetControl)
         BSET    >IdleAcFlags,Z,#$C0                      ; bit 7: A/C idle step active (IdleTargetControl); AcClutchControl reads it; bit 6: set with bit 7 when the A/C idle step starts
         BSET    >AcFlags,Z,#$20                          ; bit 5: A/C held off by the idle code when set (IdleTargetControl sets it, for example while SegmentRpm is below IacLowRpm; set at reset); AcCutLogic then sets ControlFlags943 bit 0 (clutch relay off)
         BCLR    >IdleFlags3,Z,#$10                       ; bit 4: A/C idle bump waiting for the clutch (IdleTargetControl)
@@ -15492,7 +15492,7 @@ L0AAC0:
         BCLR    >IdleFlags,Z,#$0C
         BCLR    >IdleFlags5,Z,#$18                       ; bit 4: idle step state, cleared with IdleFlags bits 2-3 (IdleTargetControl); bit 3: idle step state, cleared with IdleFlags bits 2-3 (IdleTargetControl)
         BCLR    >IdleFlags6,Z,#$06                       ; bit 2: idle step state, cleared with IdleFlags5 bits 3-4 (IdleTargetControl); bit 1: gear-step idle air step applied (IdleTargetControl)
-        BCLR    >IdleFlags5,Z,#$60                       ; bit 6: idle MAP target step allowed (IdleMapTargetCalc); IdleRpmLoop watches it; bit 5: gear idle step state (IdleTargetControl)
+        BCLR    >IdleFlags5,Z,#$60                       ; bit 6: gear idle step state (IdleTargetControl); bit 5: gear idle step state (IdleTargetControl)
         BRA     L0AB24
 L0AAE2:
         BRCLR   >IdleAcFlags,Z,#$02,L0AB24               ; bit 1: A/C idle state bit (IdleTargetControl, AcCutLogic)
@@ -15705,8 +15705,8 @@ L0AD80:
         LBRA    L0B484
 L0AD98:
         BRSET   >IdleAcFlags,Z,#$04,L0AF72               ; bit 2: A/C idle state bit (IdleTargetControl, AcCutLogic)
-        BRSET   >IdleFlags5,Z,#$40,L0ADD2                ; bit 6: idle MAP target step allowed (IdleMapTargetCalc); IdleRpmLoop watches it
-        BSET    >IdleFlags5,Z,#$40                       ; bit 6: idle MAP target step allowed (IdleMapTargetCalc); IdleRpmLoop watches it
+        BRSET   >IdleFlags5,Z,#$40,L0ADD2                ; bit 6: gear idle step state (IdleTargetControl)
+        BSET    >IdleFlags5,Z,#$40                       ; bit 6: gear idle step state (IdleTargetControl)
         LDD     #$00FF
         JSR     IacShiftKick
         CLR     >IdleTargetB02,Z
@@ -15723,8 +15723,8 @@ L0ADD2:
         LBNE    L0B484
         BCLR    >IdleFlags,Z,#$08
         BCLR    >IdleFlags8,Z,#$02                       ; bit 1: gear idle steps still to apply (IdleTargetControl); FanRelayControl reads it
-        BCLR    >IdleFlags5,Z,#$40                       ; bit 6: idle MAP target step allowed (IdleMapTargetCalc); IdleRpmLoop watches it
-        BSET    >MisfireFlags4,Z,#$20
+        BCLR    >IdleFlags5,Z,#$40                       ; bit 6: gear idle step state (IdleTargetControl)
+        BSET    >MisfireFlags4,Z,#$20                    ; bit 5: set by IdleTargetControl at the end of a gear idle step; read by MisfireDeviation
         LBRA    L0B484
 L0ADF0:
         BRSET   >IdleFlags2,Z,#$80,L0AF72                ; bit 7: shift idle timer running (IacShiftTimer not zero, IdleTargetControl)
@@ -15763,7 +15763,7 @@ L0AE5E:
         BCLR    >IdleFlags,Z,#$04
         BCLR    >IdleFlags8,Z,#$02                       ; bit 1: gear idle steps still to apply (IdleTargetControl); FanRelayControl reads it
         BCLR    >IdleFlags5,Z,#$20                       ; bit 5: gear idle step state (IdleTargetControl)
-        BSET    >MisfireFlags4,Z,#$20
+        BSET    >MisfireFlags4,Z,#$20                    ; bit 5: set by IdleTargetControl at the end of a gear idle step; read by MisfireDeviation
         LBRA    L0B484
 L0AE7C:
         BRCLR   >ThrottleState,Z,#$01,L0AF72             ; bit 0: idle: closed throttle and vehicle speed below IdleRollSpeed (IdleStateUpdate)
@@ -15796,7 +15796,7 @@ L0AEDC:
         BCLR    >IdleFlags5,Z,#$20                       ; bit 5: gear idle step state (IdleTargetControl)
         BCLR    >IdleFlags5,Z,#$10                       ; bit 4: idle step state, cleared with IdleFlags bits 2-3 (IdleTargetControl)
         BCLR    >IdleFlags8,Z,#$02                       ; bit 1: gear idle steps still to apply (IdleTargetControl); FanRelayControl reads it
-        BSET    >MisfireFlags4,Z,#$20
+        BSET    >MisfireFlags4,Z,#$20                    ; bit 5: set by IdleTargetControl at the end of a gear idle step; read by MisfireDeviation
         CLR     >IdleCount0322,Z
         LBRA    L0B484
 L0AEFE:
@@ -15809,8 +15809,8 @@ L0AEFE:
         LBRA    L0B484
 L0AF1E:
         BRSET   >IdleAcFlags,Z,#$04,L0AF72               ; bit 2: A/C idle state bit (IdleTargetControl, AcCutLogic)
-        BRSET   >IdleFlags5,Z,#$40,L0AF54                ; bit 6: idle MAP target step allowed (IdleMapTargetCalc); IdleRpmLoop watches it
-        BSET    >IdleFlags5,Z,#$40                       ; bit 6: idle MAP target step allowed (IdleMapTargetCalc); IdleRpmLoop watches it
+        BRSET   >IdleFlags5,Z,#$40,L0AF54                ; bit 6: gear idle step state (IdleTargetControl)
+        BSET    >IdleFlags5,Z,#$40                       ; bit 6: gear idle step state (IdleTargetControl)
         LDD     #$00FF
         JSR     IacShiftKick
         CLR     >IdleTargetB02,Z
@@ -15824,10 +15824,10 @@ L0AF54:
         LDAA    <IacPosition,Z
         CMPA    >IacTarget,Z
         LBNE    L0B484
-        BCLR    >IdleFlags5,Z,#$40                       ; bit 6: idle MAP target step allowed (IdleMapTargetCalc); IdleRpmLoop watches it
+        BCLR    >IdleFlags5,Z,#$40                       ; bit 6: gear idle step state (IdleTargetControl)
         BCLR    >IdleFlags8,Z,#$02                       ; bit 1: gear idle steps still to apply (IdleTargetControl); FanRelayControl reads it
         BCLR    >IdleFlags5,Z,#$08                       ; bit 3: idle step state, cleared with IdleFlags bits 2-3 (IdleTargetControl)
-        BSET    >MisfireFlags4,Z,#$20
+        BSET    >MisfireFlags4,Z,#$20                    ; bit 5: set by IdleTargetControl at the end of a gear idle step; read by MisfireDeviation
         CLR     >IdleCount0322,Z
 L0AF72:
         BRSET   >Options0325,#$20,L0B12C                 ; bit 5: manual transmission: the gear state, park/neutral and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, IdleRpmTarget and others); set in 04887051
@@ -17092,7 +17092,7 @@ L0BCB8:
         BNE     L0BCCC
         DEC     >IdleCount0322,Z
 L0BCCC:
-        BCLR    >IdleFlags5,Z,#$80                       ; bit 7: gear idle step state (IdleTargetControl)
+        BCLR    >IdleFlags5,Z,#$80                       ; bit 7: idle MAP target step allowed (IdleMapTargetCalc); IdleRpmLoop watches it
         BRCLR   >Scratch8,Z,#$10,L0BD6A
         LDAA    >ThrottleState,Z
         BITA    #$01
@@ -17116,7 +17116,7 @@ L0BD10:
         LDAA    >IdleFlags5,Z
         ANDA    #$1C
         BNE     L0BD6A
-        BSET    >IdleFlags5,Z,#$80                       ; bit 7: gear idle step state (IdleTargetControl)
+        BSET    >IdleFlags5,Z,#$80                       ; bit 7: idle MAP target step allowed (IdleMapTargetCalc); IdleRpmLoop watches it
         LDAA    >IdleCount0322,Z
         CMPA    >IdleMapStepTimeClosed
         BRSET   >IdleFlags5,Z,#$01,L0BD2E                ; bit 0: MAP target in acceleration phase (IdleMapTargetCalc, IdleMapRpmAccelMax)
@@ -18878,7 +18878,7 @@ L0D188:
         JSR     PnSwitchMonitor2
         JSR     SensorSupplyCheck
         JSR     FuelSenderMonitor
-        JSR     EmptyHook10898
+        JSR     SensorFaultCollect
         JSR     FuelLevelProcess
         LBRA    L0D238
 L0D1A0:
@@ -20762,7 +20762,7 @@ L0E782:
 
 ;---------------------------------------------------------------------------------------------------
 ; CollectBits ($0E788)
-; Called from: FuelCutControl, SciSendByte, DiagStatusBits, CcdA4StatusBytes, EmptyHook10898 (10 calls)
+; Called from: FuelCutControl, SciSendByte, DiagStatusBits, CcdA4StatusBytes, SensorFaultCollect (10 calls)
 ;---------------------------------------------------------------------------------------------------
 CollectBits:
         PSHM    E,Y
