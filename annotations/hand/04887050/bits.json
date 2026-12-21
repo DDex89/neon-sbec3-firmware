@@ -155,5 +155,58 @@
  },
  "DiagStatusFlags": {
   "3": "set by ObdMonitorRecords together with ControlFlagsC39 bit 4, cleared there and by MonitorFlagsClear and ObdResetInit; read by MilRequestControl (not MisfireCount, which uses bit 4)"
+ },
+ "AcPressureFlags": {
+  "1": "not used in family A: no instruction sets, clears or tests it (in 05293190AC: A/C clutch cycle time running (AcCycleTimeMin, AcClutchControl))",
+  "3": "not used in family A: no instruction sets, clears or tests it (in 05293190AC: A/C cut for coolant temperature (off below AcCutCoolantOff) (AcCutLogic))",
+  "4": "not used in family A: no instruction sets, clears or tests it (in 05293190AC: A/C pressure low: clutch off until AcPressureLowRestore (AcClutchControl))"
+ },
+ "BusTempFlags": {
+  "0": "not used in family A: no instruction sets, clears or tests it (in 05293190AC: bus temperature high: above BusTempLatchOn, off below BusTempLatchOff (BusTempFlag))",
+  "1": "not used in family A: no instruction sets, clears or tests it (in 05293190AC: fan PWM running (FanPwmMain))"
+ },
+ "DiagBusFlags": {
+  "3": "not used in family A: no instruction sets, clears or tests it (in 05293190AC: OBD reply in progress (SciPitService))"
+ },
+ "FuelModeFlags": {
+  "1": "not used in family A: no instruction sets, clears or tests it (in 05293190AC: deceleration fuel cut active (FuelCutControl))",
+  "2": "not used in family A: no instruction sets, clears or tests it (in 05293190AC: vehicle speed above the warm-up fuel speed limit (WarmupFuel))",
+  "3": "not used in family A: no instruction sets, clears or tests it (in 05293190AC: per-event spark/fuel history to be updated (set in Isr_GPT_IC4OC5, cleared by EventTableCheck))"
+ },
+ "FuelPulseFlags": {
+  "0": "not used in family A: no instruction sets, clears or tests it (in 05293190AC: injector sequence step taken (InjectorSequence))",
+  "1": "not used in family A: no instruction sets, clears or tests it (in 05293190AC: cleared at stall; read by InjectorSequence)",
+  "2": "not used in family A: no instruction sets, clears or tests it (in 05293190AC: sequential fuel started (FuelEventCalc); read by the start and event code)",
+  "3": "not used in family A: no instruction sets, clears or tests it (in 05293190AC: cleared at stall (CalcEngineRpm))"
+ },
+ "GearStateFlags": {
+  "1": "not used in family A: no instruction sets, clears or tests it (in 05293190AC: gear idle step duration finished (GearStateUpdate))"
+ },
+ "IoIrqStatusL": {
+  "3": "not used in family A: no instruction sets, clears or tests it (in 05293190AC: bus event: Isr_IRQ2 calls Irq2Dispatch)"
+ },
+ "LimpFlags": {
+  "4": "not used in family A: no instruction sets, clears or tests it (in 05293190AC: set with bit 5 when the limp rpm limit is reached)"
+ },
+ "MisfireFlags": {
+  "0": "not used in family A: no instruction sets, clears or tests it (in 05293190AC: misfire start delay elapsed (MisfireEnableMain))",
+  "1": "not used in family A: no instruction sets, clears or tests it (in 05293190AC: cleared with the misfire records; read by MisfireCount)"
+ },
+ "SparkFlags2": {
+  "0": "not used in family A: no instruction sets, clears or tests it (in 05293190AC: EGR spark correction applied (EgrSparkCalc, cleared by EgrEnable))",
+  "1": "not used in family A: no instruction sets, clears or tests it (in 05293190AC: low speed and low rpm together (bits 6 and 5): low-speed spark correction (SparkSpeedFlags))",
+  "2": "not used in family A: no instruction sets, clears or tests it (in 05293190AC: cleared in Isr_GPT_IC1 when the period is long; not set by bit instructions)",
+  "3": "not used in family A: no instruction sets, clears or tests it (in 05293190AC: cleared in Isr_GPT_IC1 when the period is long; not set by bit instructions)",
+  "4": "not used in family A: no instruction sets, clears or tests it (in 05293190AC: base spark limited by the value at CalcBaseD3E (CalcBaseSpark))"
+ },
+ "SpeedCtlFlags": {
+  "0": "not used in family A: no instruction sets, clears or tests it (in 05293190AC: switch event handled (SpeedCtlSwitchRead))",
+  "1": "not used in family A: no instruction sets, clears or tests it (in 05293190AC: switch count at 8 or more (SpeedCtlSwitchCheck))",
+  "2": "not used in family A: no instruction sets, clears or tests it (in 05293190AC: cleared on engage (SpeedCtlControl); read by SpeedCtlShift)"
+ },
+ "SpeedCtlFlags2": {
+  "0": "not used in family A: no instruction sets, clears or tests it (in 05293190AC: speed control just cancelled (set on cancel, cleared on the next engage) (SpeedCtlControl))",
+  "1": "not used in family A: no instruction sets, clears or tests it (in 05293190AC: speed control state bit cleared on cancel (SpeedCtlControl))",
+  "5": "not used in family A: no instruction sets, clears or tests it (in 05293190AC: speed control engage requested (SpeedCtlControl))"
  }
 }

@@ -220,8 +220,8 @@ MisfireFlags     equ $00EF        ; $F80EF
 ;                 bit 4: misfire noise peak at or below its limit (MisfireEnableMain)
 ;                 bit 3: misfire monitor enabled for this event (MisfireEnableCheck in MisfireMonitorEvent)
 ;                 bit 2: misfire-driven event correction active (EventCorrections, LimitReasonCode)
-;                 bit 1: cleared with the misfire records; read by MisfireCount
-;                 bit 0: misfire start delay elapsed (MisfireEnableMain)
+;                 bit 1: not used in family B: no instruction sets, clears or tests it (in 05293190AC: cleared with the misfire records; read by MisfireCount)
+;                 bit 0: not used in family B: no instruction sets, clears or tests it (in 05293190AC: misfire start delay elapsed (MisfireEnableMain))
 Temp4F0          equ $00F0        ; $F80F0
 Temp4F2          equ $00F2        ; $F80F2
 FinishFuel4F3    equ $00F3        ; $F80F3
@@ -314,17 +314,17 @@ SpeedCtlFlags    equ $014C        ; $F814C
 ;                 bit 4: switch command accepted (SpeedCtlShift)
 ;                 bit 3: driver override: throttle past SpeedCtlOverrideMargin (SpeedCtlControl)
 ;                 bit 2: cleared on engage (SpeedCtlControl); read by SpeedCtlShift
-;                 bit 1: switch count at 8 or more (SpeedCtlSwitchCheck)
-;                 bit 0: switch event handled (SpeedCtlSwitchRead)
+;                 bit 1: not used in family B: no instruction sets, clears or tests it (in 05293190AC: switch count at 8 or more (SpeedCtlSwitchCheck))
+;                 bit 0: not used in family B: no instruction sets, clears or tests it (in 05293190AC: switch event handled (SpeedCtlSwitchRead))
 SpeedCtl404      equ $014D        ; $F814D
 SpeedCtlFlags2   equ $014E        ; $F814E
 ;                 bit 6: speed control cancel output driven (SpeedCtlCancelMonitor, IoCtl12 bit 7)
-;                 bit 5: speed control engage requested (SpeedCtlControl)
+;                 bit 5: not used in family B: no instruction sets, clears or tests it (in 05293190AC: speed control engage requested (SpeedCtlControl))
 ;                 bit 4: speed control switch held (switch code)
 ;                 bit 3: speed control switch held, first kind (switch code)
 ;                 bit 2: speed control switch held, second kind (switch code)
-;                 bit 1: speed control state bit cleared on cancel (SpeedCtlControl)
-;                 bit 0: speed control just cancelled (set on cancel, cleared on the next engage) (SpeedCtlControl)
+;                 bit 1: not used in family B: no instruction sets, clears or tests it (in 05293190AC: speed control state bit cleared on cancel (SpeedCtlControl))
+;                 bit 0: not used in family B: no instruction sets, clears or tests it (in 05293190AC: speed control just cancelled (set on cancel, cleared on the next engage) (SpeedCtlControl))
 SpeedCtlSetSpeed equ $014F        ; $F814F
 SpeedCtlTimer2   equ $0150        ; $F8150
 SpeedCtlResumeSpeed equ $0151        ; $F8151
@@ -704,7 +704,7 @@ LimpFlags        equ $0285        ; $F8285
 ;                 bit 7: vacuum leak / throttle-MAP disagreement confirmed: limp mode (VacuumLeakMonitor)
 ;                 bit 6: limp rpm limit taken from LimpRpmMapFault (VacuumLeakMonitor)
 ;                 bit 5: engine rpm at or above the limp rpm limit: fuel cut (VacuumLeakMonitor; EventCorrections, LimitReasonCode)
-;                 bit 4: set with bit 5 when the limp rpm limit is reached
+;                 bit 4: not used in family B: no instruction sets, clears or tests it (in 05293190AC: set with bit 5 when the limp rpm limit is reached)
 LimpRpmLimit     equ $0286        ; $F8286
 VacLeakRecoverCounter equ $0287        ; $F8287
 VacLeakCounter   equ $0288        ; $F8288
@@ -910,9 +910,9 @@ AcFlags          equ $03A1        ; $F83A1
 AcPressureFlags  equ $03A2        ; $F83A2
 ;                 bit 7: A/C cut state (AcCutLogic): WOT or coolant cut
 ;                 bit 6: A/C cut state (AcCutLogic), cleared with bit 7
-;                 bit 4: A/C pressure low: clutch off until AcPressureLowRestore (AcClutchControl)
-;                 bit 3: A/C cut for coolant temperature (off below AcCutCoolantOff) (AcCutLogic)
-;                 bit 1: A/C clutch cycle time running (AcCycleTimeMin, AcClutchControl)
+;                 bit 4: not used in family B: no instruction sets, clears or tests it (in 05293190AC: A/C pressure low: clutch off until AcPressureLowRestore (AcClutchControl))
+;                 bit 3: not used in family B: no instruction sets, clears or tests it (in 05293190AC: A/C cut for coolant temperature (off below AcCutCoolantOff) (AcCutLogic))
+;                 bit 1: not used in family B: no instruction sets, clears or tests it (in 05293190AC: A/C clutch cycle time running (AcCycleTimeMin, AcClutchControl))
 OutputTestFlags  equ $03A3        ; $F83A3
 ;                 bit 7: EEPROM self-test started this drive (OutputTestEeprom)
 ;                 bit 6: EEPROM test pattern $4AB5 found (Reset, OutputTestEeprom); AcCutLogic and IdleRpmTarget read it
@@ -960,8 +960,8 @@ BusTempFlags     equ $03BF        ; $F83BF
 ;                 bit 4: fan stage from coolant: stage 2 (FanRelayControl)
 ;                 bit 3: fan stage from coolant: stage 1 (FanRelayControl)
 ;                 bit 2: gear idle steps pending with the fan (FanRelayControl)
-;                 bit 1: fan PWM running (FanPwmMain)
-;                 bit 0: bus temperature high: above BusTempLatchOn, off below BusTempLatchOff (BusTempFlag)
+;                 bit 1: not used in family B: no instruction sets, clears or tests it (in 05293190AC: fan PWM running (FanPwmMain))
+;                 bit 0: not used in family B: no instruction sets, clears or tests it (in 05293190AC: bus temperature high: above BusTempLatchOn, off below BusTempLatchOff (BusTempFlag))
 CalcEngineC4B    equ $03C2        ; $F83C2
 Lookup2DC56      equ $03C4        ; $F83C4
 SciSecurityC59   equ $03C6        ; $F83C6
@@ -1344,10 +1344,10 @@ FuelPulseFlags   equ $055D        ; $F855D
 ;                 bit 6: set in FuelEventCalc for event code $42, cleared for the others
 ;                 bit 5: first pass of the fuel event code done (FuelEventCalc)
 ;                 bit 4: start prime pulse pending (Isr_GPT_IC1, StartInjectorPulse)
-;                 bit 3: cleared at stall (CalcEngineRpm)
-;                 bit 2: sequential fuel started (FuelEventCalc); read by the start and event code
-;                 bit 1: cleared at stall; read by InjectorSequence
-;                 bit 0: injector sequence step taken (InjectorSequence)
+;                 bit 3: not used in family B: no instruction sets, clears or tests it (in 05293190AC: cleared at stall (CalcEngineRpm))
+;                 bit 2: not used in family B: no instruction sets, clears or tests it (in 05293190AC: sequential fuel started (FuelEventCalc); read by the start and event code)
+;                 bit 1: not used in family B: no instruction sets, clears or tests it (in 05293190AC: cleared at stall; read by InjectorSequence)
+;                 bit 0: not used in family B: no instruction sets, clears or tests it (in 05293190AC: injector sequence step taken (InjectorSequence))
 CrankEthanolFactor equ $055E        ; $F855E
 CrankPulse       equ $055F        ; $F855F
 CrankCoolant     equ $0561        ; $F8561
@@ -1372,8 +1372,8 @@ FuelModeFlags    equ $056A        ; $F856A
 ;                 bit 5: WOT mode: set by DetectWot once the WOT delay (WotFlagTimer) has passed; selects the WOT fuel constants and tables (CalcFuelPulse) and WOT spark (CalcBaseSpark); closed loop and learning stay off
 ;                 bit 4: crank pulse taken from the coolant table (FuelEventCalc)
 ;                 bit 3: per-event spark/fuel history to be updated (set in Isr_GPT_IC4OC5, cleared by EventTableCheck)
-;                 bit 2: vehicle speed above the warm-up fuel speed limit (WarmupFuel)
-;                 bit 1: deceleration fuel cut active (FuelCutControl)
+;                 bit 2: not used in family B: no instruction sets, clears or tests it (in 05293190AC: vehicle speed above the warm-up fuel speed limit (WarmupFuel))
+;                 bit 1: not used in family B: no instruction sets, clears or tests it (in 05293190AC: deceleration fuel cut active (FuelCutControl))
 ;                 bit 0: WOT enrichment delay elapsed: WOT enrichment on (WotEnrichControl)
 IdleFlareFlags   equ $056B        ; $F856B
 ;                 bit 7: idle flare: rpm above IdleFlareRpmOn (off below IdleFlareRpmOff) (IdleFlareCheck)
@@ -1510,11 +1510,11 @@ SparkFlags2      equ $0610        ; $F8610
 ;                 bit 7: high vehicle speed spark correction active (HighSpeedSparkFlag, hysteresis HighSpeedSparkOff)
 ;                 bit 6: vehicle speed below SparkSpeedFlagMin (SparkSpeedFlags)
 ;                 bit 5: engine rpm below SparkRpmFlagMin (SparkSpeedFlags)
-;                 bit 4: base spark limited by the value at CalcBaseD3E (CalcBaseSpark)
-;                 bit 3: cleared in Isr_GPT_IC1 when the period is long; not set by bit instructions
-;                 bit 2: cleared in Isr_GPT_IC1 when the period is long; not set by bit instructions
-;                 bit 1: low speed and low rpm together (bits 6 and 5): low-speed spark correction (SparkSpeedFlags)
-;                 bit 0: EGR spark correction applied (EgrSparkCalc, cleared by EgrEnable)
+;                 bit 4: not used in family B: no instruction sets, clears or tests it (in 05293190AC: base spark limited by the value at CalcBaseD3E (CalcBaseSpark))
+;                 bit 3: not used in family B: no instruction sets, clears or tests it (in 05293190AC: cleared in Isr_GPT_IC1 when the period is long; not set by bit instructions)
+;                 bit 2: not used in family B: no instruction sets, clears or tests it (in 05293190AC: cleared in Isr_GPT_IC1 when the period is long; not set by bit instructions)
+;                 bit 1: not used in family B: no instruction sets, clears or tests it (in 05293190AC: low speed and low rpm together (bits 6 and 5): low-speed spark correction (SparkSpeedFlags))
+;                 bit 0: not used in family B: no instruction sets, clears or tests it (in 05293190AC: EGR spark correction applied (EgrSparkCalc, cleared by EgrEnable))
 FlexSparkValue   equ $0611        ; $F8611
 KnockRetard      equ $0612        ; $F8612
 CalcSparkD05     equ $0613        ; $F8613
@@ -1591,7 +1591,7 @@ GearStateFlags   equ $0670        ; $F8670
 ;                 bit 4: bus gear message: in drive (CcdReceive)
 ;                 bit 3: gear message received from the bus (CcdReceive, PciReceive)
 ;                 bit 2: set with bit 7 when the shift idle delay ends (GearStateUpdate)
-;                 bit 1: gear idle step duration finished (GearStateUpdate)
+;                 bit 1: not used in family B: no instruction sets, clears or tests it (in 05293190AC: gear idle step duration finished (GearStateUpdate))
 BusIdleByte      equ $0671        ; $F8671
 IdleFlags        equ $0672        ; $F8672
 ;                 bit 7: closed throttle while rolling at or above IdleRollSpeed (coast), or IacStepFlags bit 0 (IdleStateUpdate)
@@ -1715,22 +1715,22 @@ EventHistory878  equ $070A        ; $F870A
 EventHistory879  equ $070B        ; $F870B
 FuelSysFlags1    equ $070C        ; $F870C
 ;                 bit 7: rich (adaptive at its lower limit, removing fuel) for FuelSysTooRichCount passes: rich monitor armed, bank 1
-;                 bit 6: adaptive at its lower limit (O2AdaptMin) this pass, bank 1
+;                 bit 6: not used in family B: no instruction sets, clears or tests it (in 05293190AC: adaptive at its lower limit (O2AdaptMin) this pass, bank 1)
 ;                 bit 5: rich fault count reached (FuelSysTooRichFaultCount), bank 1
-;                 bit 4: rich condition counted in the current window, bank 1
+;                 bit 4: not used in family B: no instruction sets, clears or tests it (in 05293190AC: rich condition counted in the current window, bank 1)
 ;                 bit 3: lean (adaptive at its upper limit, adding fuel) for FuelSysTooLeanCount passes: lean monitor armed, bank 1
-;                 bit 2: adaptive at its upper limit (O2AdaptMax / O2AdaptCellMax) this pass, bank 1
+;                 bit 2: not used in family B: no instruction sets, clears or tests it (in 05293190AC: adaptive at its upper limit (O2AdaptMax / O2AdaptCellMax) this pass, bank 1)
 ;                 bit 1: lean fault count reached (FuelSysTooLeanFaultCount), bank 1
-;                 bit 0: lean condition counted in the current window, bank 1
+;                 bit 0: not used in family B: no instruction sets, clears or tests it (in 05293190AC: lean condition counted in the current window, bank 1)
 FuelSysFlags2    equ $070D        ; $F870D
 ;                 bit 7: rich (adaptive at its lower limit, removing fuel) for FuelSysTooRichCount passes: rich monitor armed, bank 2
-;                 bit 6: adaptive at its lower limit (O2AdaptMin) this pass, bank 2
+;                 bit 6: not used in family B: no instruction sets, clears or tests it (in 05293190AC: adaptive at its lower limit (O2AdaptMin) this pass, bank 2)
 ;                 bit 5: rich fault count reached (FuelSysTooRichFaultCount), bank 2
-;                 bit 4: rich condition counted in the current window, bank 2
+;                 bit 4: not used in family B: no instruction sets, clears or tests it (in 05293190AC: rich condition counted in the current window, bank 2)
 ;                 bit 3: lean (adaptive at its upper limit, adding fuel) for FuelSysTooLeanCount passes: lean monitor armed, bank 2
-;                 bit 2: adaptive at its upper limit (O2AdaptMax / O2AdaptCellMax) this pass, bank 2
+;                 bit 2: not used in family B: no instruction sets, clears or tests it (in 05293190AC: adaptive at its upper limit (O2AdaptMax / O2AdaptCellMax) this pass, bank 2)
 ;                 bit 1: lean fault count reached (FuelSysTooLeanFaultCount), bank 2
-;                 bit 0: lean condition counted in the current window, bank 2
+;                 bit 0: not used in family B: no instruction sets, clears or tests it (in 05293190AC: lean condition counted in the current window, bank 2)
 MonTask5F0       equ $070F        ; $F870F
 MonTask5F1       equ $0710        ; $F8710
 MonTask5F2       equ $0711        ; $F8711
@@ -1769,7 +1769,7 @@ IoIrqEnable      equ $080C        ; $F880C
 IoIrqStatus      equ $080E        ; $F880E
 ;                 bit 1: timer event: Isr_IRQ2 counts it in Irq2Counter for the misfire segment times
 IoIrqStatusL     equ $080F        ; $F880F
-;                 bit 3: bus event: Isr_IRQ2 calls Irq2Dispatch
+;                 bit 3: not used in family B: no instruction sets, clears or tests it (in 05293190AC: bus event: Isr_IRQ2 calls Irq2Dispatch)
 ;                 bit 1: tested by OutputDriverCheck
 IoTimer10        equ $0810        ; $F8810
 IoCtl12          equ $0812        ; $F8812

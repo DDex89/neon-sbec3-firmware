@@ -9,6 +9,35 @@
   "0": "engine-off time received from the bus: set by CcdReceive, never tested in family C",
   "4": "bus message $B2 sent: answer awaited (set by BusTxStart, cleared and tested by Irq4BusHandler); bit 1 in 05293190AC"
  },
+ "BusTempFlags": {
+  "7": "fan stage from the bus temperature, bit 7 (FanRelayControl)",
+  "6": "fan stage from the bus temperature: stage 2 (FanRelayControl)",
+  "5": "fan stage from the bus temperature: stage 1 (FanRelayControl)",
+  "4": "fan stage from coolant: stage 2 (FanRelayControl)",
+  "3": "fan stage from coolant: stage 1 (FanRelayControl)",
+  "2": "gear idle steps pending with the fan (FanRelayControl)",
+  "1": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: fan PWM running (FanPwmMain))",
+  "0": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: bus temperature high: above BusTempLatchOn, off below BusTempLatchOff (BusTempFlag))"
+ },
+ "CamCrankFlags": {
+  "7": "park/neutral switch monitor done this drive cycle (PnSwitchMonitor)",
+  "6": "thermostat warm-up fault reported (ThermostatWarmCheck)",
+  "5": "park/neutral switch seen in drive at a cam edge (Isr_GPT_PAI; cleared in Isr_GPT_IC1)",
+  "4": "cam/crank sync monitor done (CamCrankSyncMonitor)",
+  "3": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: power steering switch fault reported (PspSwitchMonitor))",
+  "2": "cam/crank relation measured: offset under $0320 (CamCrankRelation)",
+  "1": "engine steady long enough to measure the cam/crank relation (MonSteadyTimeMin)"
+ },
+ "ChargeMonFlags": {
+  "7": "charging voltage short of the target by more than FieldVoltsStep (ChargeControl)",
+  "6": "charging low long enough to fail (ChargeMonFailTime reached, ChargeLowMonitor)",
+  "5": "generator field output on (mirrors IoDriver6E bit 13; Isr_PIT, ChargeControl)",
+  "4": "engine rpm above FieldRpmMin: field ramp started (FieldRampControl)",
+  "3": "charging low for ChargeMonTime: monitor armed (ChargeLowMonitor)",
+  "2": "battery voltage low (BattLowVolts for BattLowSetCount passes, BatteryLowFlag); charge lamp",
+  "1": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: battery temperature model started (BatteryTempModel))",
+  "0": "a fault with the charge-lamp flag was reported (ReportFault); charge lamp request"
+ },
  "ControlFlags943": {
   "7": "speed control servo output, probably the vacuum solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off (at reset and with speed control off), cleared while the servo command is positive; not the torque converter lock-up, which is FanBusFlags bit 7 in family C",
   "6": "speed control servo output, probably the vent solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off with speed control off, cleared while engaged (servo command zero or positive)",
@@ -78,6 +107,26 @@
   "0": "fuel level received from the bus (CcdReceive message $95, PciReceive; calibration bit $0331.4)",
   "6": "second fuel sender check done (set and tested by FuelSenderMonitor after the level difference check)"
  },
+ "FuelModeFlags": {
+  "7": "idle air fuel adder above its lookup value (IacFuelControl); read by Isr_GPT_IC1",
+  "6": "first fuel event calculation done (FuelEventCalc)",
+  "5": "WOT mode: set by DetectWot once the WOT delay (WotFlagTimer) has passed; selects the WOT fuel constants and tables (CalcFuelPulse) and WOT spark (CalcBaseSpark); closed loop and learning stay off",
+  "4": "crank pulse taken from the coolant table (FuelEventCalc)",
+  "3": "per-event spark/fuel history to be updated (set in Isr_GPT_IC4OC5, cleared by EventTableCheck)",
+  "2": "vehicle speed above the warm-up fuel speed limit (WarmupFuel)",
+  "1": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: deceleration fuel cut active (FuelCutControl))",
+  "0": "WOT enrichment delay elapsed: WOT enrichment on (WotEnrichControl)"
+ },
+ "FuelPulseFlags": {
+  "7": "injector timers loaded for the current event (FuelEventCalc), probably",
+  "6": "set in FuelEventCalc for event code $42, cleared for the others",
+  "5": "first pass of the fuel event code done (FuelEventCalc)",
+  "4": "start prime pulse pending (Isr_GPT_IC1, StartInjectorPulse)",
+  "3": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: cleared at stall (CalcEngineRpm))",
+  "2": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: sequential fuel started (FuelEventCalc); read by the start and event code)",
+  "1": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: cleared at stall; read by InjectorSequence)",
+  "0": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: injector sequence step taken (InjectorSequence))"
+ },
  "IacAcFlags": {
   "7": "A/C clutch spark hold during a shift step (AcClutchSpark)",
   "6": "A/C clutch spark hold time reached (AcClutchSpark)",
@@ -87,6 +136,31 @@
   "2": "bus message bit 5 (CcdReceive, PciReceive), read by IdleTargetControl",
   "1": "used only by BusRpmHold, which sets, clears and tests it (RpmIdleFilter of 05293190AC is not in this family)",
   "0": "not used in family C: no instruction sets, clears or tests it"
+ },
+ "LdpFlags2": {
+  "7": "pump switch closed at the purged check (LdpPurgedCheck)",
+  "5": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: leak test window counting (LDP state machine))",
+  "4": "purged time reached (LdpPurgedCheck)",
+  "3": "pump stroke time average taken (LDP state machine)",
+  "2": "stroke time at or above LdpSealedStrokeTime2: system sealed (LDP state machine)",
+  "1": "leak test step started (LDP state machine)",
+  "0": "soak difference under LdpSoakDiffMax (LDP state machine); PurgeRampControl reads it"
+ },
+ "LimpFlags": {
+  "7": "vacuum leak / throttle-MAP disagreement confirmed: limp mode (VacuumLeakMonitor)",
+  "6": "limp rpm limit taken from LimpRpmMapFault (VacuumLeakMonitor)",
+  "5": "engine rpm at or above the limp rpm limit: fuel cut (VacuumLeakMonitor; EventCorrections, LimitReasonCode)",
+  "4": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: set with bit 5 when the limp rpm limit is reached)"
+ },
+ "MisfireFlags": {
+  "7": "misfire deviation armed (MisfireDeviation, from MisfireFlags4 bit 1)",
+  "6": "misfire record active; cleared with the records (MisfireFaultRecord, ObdFaultAging, ObdClearCodes)",
+  "5": "crankshaft change above the noise level while closed-loop monitoring allows it (MisfireTransient)",
+  "4": "misfire noise peak at or below its limit (MisfireEnableMain)",
+  "3": "misfire monitor enabled for this event (MisfireEnableCheck in MisfireMonitorEvent)",
+  "2": "misfire-driven event correction active (EventCorrections, LimitReasonCode)",
+  "1": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: cleared with the misfire records; read by MisfireCount)",
+  "0": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: misfire start delay elapsed (MisfireEnableMain))"
  },
  "MonFlags09D": {
   "7": "P0740: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.",
@@ -107,6 +181,10 @@
   "2": "P0157: prior failure latch used by the family C monitor. Paired result bit in O2MonFlags. MonitorFlagsClear clears the latch.",
   "1": "P0153: prior failure latch used by the family C monitor. Paired result bit in O2MonFlags. MonitorFlagsClear clears the latch.",
   "0": "P0133: prior failure latch used by the family C monitor. Paired result bit in O2MonFlags. MonitorFlagsClear clears the latch."
+ },
+ "MtvFlags": {
+  "5": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: engine rpm at or above the switch point at MtvTimingC06 (MtvTiming))",
+  "4": "manifold tuning valve off: below the switch point or not at WOT (MtvTiming, set at reset)"
  },
  "O2ActiveFlags": {
   "7": "upstream O2 sensor 1 active: output passed O2ActiveLow (latched, cleared when closed loop restarts)",
@@ -278,6 +356,24 @@
   "1": "brake switch, VSS and purge flow monitors variant",
   "0": "O2 activity checks variant (O2NoActivityCold, O2DownEnable)"
  },
+ "PurgeFlags2": {
+  "7": "read by the adaptive fuel code, byte writes only",
+  "5": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: purge reset since the last start (PurgeReset; cleared at stall))",
+  "3": "purge cell 1 reference reached, bank 1 (PurgeCellRefCheck, PurgeCellUpdateGate)",
+  "2": "purge cell 1 reference reached, bank 2",
+  "1": "purge cell 2 reference reached, bank 1",
+  "0": "purge cell 2 reference reached, bank 2"
+ },
+ "PurgeFlowTestFlags2": {
+  "7": "O2 switch state reached the last cell row (O2SwitchState)",
+  "6": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: purge test restore delay running: closed loop waits (PurgeFlowTest, ClosedLoopManager))",
+  "5": "ControlFlags944 bit 3 (second fan relay off) was set when the purge test started; PurgeFlowTest compares it while the test runs",
+  "4": "ControlFlags944 bit 4 (fan relay off) was set when the purge test started; PurgeFlowTest compares it while the test runs",
+  "3": "bus A/C message bit 4 clear during the purge test (AcFlags bit 2)",
+  "2": "AcFlags bit 6 (A/C off request) was set when the purge test started; PurgeFlowTest compares it, and AcClutchControl reads it",
+  "1": "idle target raise active during the purge test (IdleFlags bit 6)",
+  "0": "purge cell rose past PurgeCellFaultRise (PurgeCellCheck)"
+ },
  "SciLogFlags": {
   "7": "knock events counted, knock sample pending (cleared by KnockLearn and KnockEventDecayStep)",
   "6": "alternative purge duty table in use (PurgeDutySelect)",
@@ -285,6 +381,32 @@
   "2": "SCI log mode bit (SciLogReceive)",
   "1": "not used in family C: no instruction sets, clears or tests it",
   "0": "SCI log mode $F6 selected (SciLogReceive)"
+ },
+ "SensorFaultFlags": {
+  "7": "coolant sensor fault (P0117, P0118 or P0125 set): coolant default in use",
+  "5": "MAP sensor fault (P0106, P0107, P0108 or P1297 set): limp MAP in use",
+  "4": "throttle sensor fault (ProcessThrottle, P0121 and the circuit codes)",
+  "3": "air temperature sensor fault (P0112 or P0113)",
+  "0": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: battery temperature sensor fault (P1492 or P1493))"
+ },
+ "SparkFlags2": {
+  "7": "high vehicle speed spark correction active (HighSpeedSparkFlag, hysteresis HighSpeedSparkOff)",
+  "6": "vehicle speed below SparkSpeedFlagMin (SparkSpeedFlags)",
+  "5": "engine rpm below SparkRpmFlagMin (SparkSpeedFlags)",
+  "4": "base spark limited by the value at CalcBaseD3E (CalcBaseSpark)",
+  "3": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: cleared in Isr_GPT_IC1 when the period is long; not set by bit instructions)",
+  "2": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: cleared in Isr_GPT_IC1 when the period is long; not set by bit instructions)",
+  "1": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: low speed and low rpm together (bits 6 and 5): low-speed spark correction (SparkSpeedFlags))",
+  "0": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: EGR spark correction applied (EgrSparkCalc, cleared by EgrEnable))"
+ },
+ "SpeedCtlFlags2": {
+  "6": "speed control cancel output driven (SpeedCtlCancelMonitor, IoCtl12 bit 7)",
+  "5": "speed control engage requested (SpeedCtlControl)",
+  "4": "speed control switch held (switch code)",
+  "3": "speed control switch held, first kind (switch code)",
+  "2": "speed control switch held, second kind (switch code)",
+  "1": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: speed control state bit cleared on cancel (SpeedCtlControl))",
+  "0": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: speed control just cancelled (set on cancel, cleared on the next engage) (SpeedCtlControl))"
  },
  "SwitchMonFlags": {
   "7": "P0740: torque converter clutch monitor: fault reported (TccMonitor)",

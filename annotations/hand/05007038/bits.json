@@ -221,5 +221,56 @@
   "7": "not used in family C: no instruction sets, clears or tests it",
   "1": "charge lamp output (QSPI driver bit, active low, lamp on when clear): ChargeLampRequest clears it when ChargeMonFlags bit 2 or bit 0 is set and sets it otherwise",
   "0": "lamp output of MilLampOutput (QSPI driver bit, active low, lamp on when clear): follows ControlFlagsC39 bit 4, with ControlFlagsC39 bit 3 holding the lamp state; the change is also sent by CcdTxA4; probably the check-engine lamp"
+ },
+ "BusTempFlags": {
+  "0": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: bus temperature high: above BusTempLatchOn, off below BusTempLatchOff (BusTempFlag))",
+  "1": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: fan PWM running (FanPwmMain))"
+ },
+ "CamCrankFlags": {
+  "3": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: power steering switch fault reported (PspSwitchMonitor))"
+ },
+ "ChargeMonFlags": {
+  "1": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: battery temperature model started (BatteryTempModel))"
+ },
+ "FuelModeFlags": {
+  "1": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: deceleration fuel cut active (FuelCutControl))"
+ },
+ "FuelPulseFlags": {
+  "0": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: injector sequence step taken (InjectorSequence))",
+  "1": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: cleared at stall; read by InjectorSequence)",
+  "2": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: sequential fuel started (FuelEventCalc); read by the start and event code)",
+  "3": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: cleared at stall (CalcEngineRpm))"
+ },
+ "LdpFlags2": {
+  "5": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: leak test window counting (LDP state machine))"
+ },
+ "LimpFlags": {
+  "4": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: set with bit 5 when the limp rpm limit is reached)"
+ },
+ "MisfireFlags": {
+  "0": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: misfire start delay elapsed (MisfireEnableMain))",
+  "1": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: cleared with the misfire records; read by MisfireCount)"
+ },
+ "MtvFlags": {
+  "5": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: engine rpm at or above the switch point at MtvTimingC06 (MtvTiming))"
+ },
+ "PurgeFlags2": {
+  "5": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: purge reset since the last start (PurgeReset; cleared at stall))"
+ },
+ "PurgeFlowTestFlags2": {
+  "6": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: purge test restore delay running: closed loop waits (PurgeFlowTest, ClosedLoopManager))"
+ },
+ "SensorFaultFlags": {
+  "0": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: battery temperature sensor fault (P1492 or P1493))"
+ },
+ "SparkFlags2": {
+  "0": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: EGR spark correction applied (EgrSparkCalc, cleared by EgrEnable))",
+  "1": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: low speed and low rpm together (bits 6 and 5): low-speed spark correction (SparkSpeedFlags))",
+  "2": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: cleared in Isr_GPT_IC1 when the period is long; not set by bit instructions)",
+  "3": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: cleared in Isr_GPT_IC1 when the period is long; not set by bit instructions)"
+ },
+ "SpeedCtlFlags2": {
+  "0": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: speed control just cancelled (set on cancel, cleared on the next engage) (SpeedCtlControl))",
+  "1": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: speed control state bit cleared on cancel (SpeedCtlControl))"
  }
 }

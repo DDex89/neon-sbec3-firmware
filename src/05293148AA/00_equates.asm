@@ -44,7 +44,7 @@ ChargeMonFlags   equ $001C        ; $F801C
 ;                 bit 4: engine rpm above FieldRpmMin: field ramp started (FieldRampControl)
 ;                 bit 3: charging low for ChargeMonTime: monitor armed (ChargeLowMonitor)
 ;                 bit 2: battery voltage low (BattLowVolts for BattLowSetCount passes, BatteryLowFlag); charge lamp
-;                 bit 1: battery temperature model started (BatteryTempModel)
+;                 bit 1: not used in family C: no instruction sets, clears or tests it (in 05293190AC: battery temperature model started (BatteryTempModel))
 ;                 bit 0: a fault with the charge-lamp flag was reported (ReportFault); charge lamp request
 DriveFlags       equ $001D        ; $F801D
 ;                 bit 7: drive engagement handling in progress (GearStateUpdate), probably
@@ -97,7 +97,7 @@ SensorFaultFlags equ $0023        ; $F8023
 ;                 bit 5: MAP sensor fault (P0106, P0107, P0108 or P1297 set): limp MAP in use
 ;                 bit 4: throttle sensor fault (ProcessThrottle, P0121 and the circuit codes)
 ;                 bit 3: air temperature sensor fault (P0112 or P0113)
-;                 bit 0: battery temperature sensor fault (P1492 or P1493)
+;                 bit 0: not used in family C: no instruction sets, clears or tests it (in 05293190AC: battery temperature sensor fault (P1492 or P1493))
 SparkFlags       equ $0024        ; $F8024
 ;                 bit 7: set at a reference event while IoInputs0 bit 2 (ASD output present, probably) is high (Isr_GPT_IC1)
 ;                 bit 6: reference event handled, rpm update due (Isr_GPT_IC1 -> CalcEngineRpm)
@@ -237,7 +237,7 @@ MonFlags09E      equ $00B6        ; $F80B6
 ;                 bit 0: P0133: prior failure latch used by the family C monitor. Paired result bit in O2MonFlags. MonitorFlagsClear clears the latch.
 LdpFlags2        equ $00B7        ; $F80B7
 ;                 bit 7: pump switch closed at the purged check (LdpPurgedCheck)
-;                 bit 5: leak test window counting (LDP state machine)
+;                 bit 5: not used in family C: no instruction sets, clears or tests it (in 05293190AC: leak test window counting (LDP state machine))
 ;                 bit 4: purged time reached (LdpPurgedCheck)
 ;                 bit 3: pump stroke time average taken (LDP state machine)
 ;                 bit 2: stroke time at or above LdpSealedStrokeTime2: system sealed (LDP state machine)
@@ -334,8 +334,8 @@ MisfireFlags     equ $00EF        ; $F80EF
 ;                 bit 4: misfire noise peak at or below its limit (MisfireEnableMain)
 ;                 bit 3: misfire monitor enabled for this event (MisfireEnableCheck in MisfireMonitorEvent)
 ;                 bit 2: misfire-driven event correction active (EventCorrections, LimitReasonCode)
-;                 bit 1: cleared with the misfire records; read by MisfireCount
-;                 bit 0: misfire start delay elapsed (MisfireEnableMain)
+;                 bit 1: not used in family C: no instruction sets, clears or tests it (in 05293190AC: cleared with the misfire records; read by MisfireCount)
+;                 bit 0: not used in family C: no instruction sets, clears or tests it (in 05293190AC: misfire start delay elapsed (MisfireEnableMain))
 Scratch0         equ $00F0        ; $F80F0
 Scratch1         equ $00F1        ; $F80F1
 Scratch2         equ $00F2        ; $F80F2
@@ -709,8 +709,8 @@ SpeedCtlFlags2   equ $01DB        ; $F81DB
 ;                 bit 4: speed control switch held (switch code)
 ;                 bit 3: speed control switch held, first kind (switch code)
 ;                 bit 2: speed control switch held, second kind (switch code)
-;                 bit 1: speed control state bit cleared on cancel (SpeedCtlControl)
-;                 bit 0: speed control just cancelled (set on cancel, cleared on the next engage) (SpeedCtlControl)
+;                 bit 1: not used in family C: no instruction sets, clears or tests it (in 05293190AC: speed control state bit cleared on cancel (SpeedCtlControl))
+;                 bit 0: not used in family C: no instruction sets, clears or tests it (in 05293190AC: speed control just cancelled (set on cancel, cleared on the next engage) (SpeedCtlControl))
 SpeedCtlSetSpeed equ $01DC        ; $F81DC
 SpeedCtlResumeSpeed equ $01DE        ; $F81DE
 SpeedCtlTimer    equ $01DF        ; $F81DF
@@ -1009,7 +1009,7 @@ CamCrankFlags    equ $0255        ; $F8255
 ;                 bit 6: thermostat warm-up fault reported (ThermostatWarmCheck)
 ;                 bit 5: park/neutral switch seen in drive at a cam edge (Isr_GPT_PAI; cleared in Isr_GPT_IC1)
 ;                 bit 4: cam/crank sync monitor done (CamCrankSyncMonitor)
-;                 bit 3: power steering switch fault reported (PspSwitchMonitor)
+;                 bit 3: not used in family C: no instruction sets, clears or tests it (in 05293190AC: power steering switch fault reported (PspSwitchMonitor))
 ;                 bit 2: cam/crank relation measured: offset under $0320 (CamCrankRelation)
 ;                 bit 1: engine steady long enough to measure the cam/crank relation (MonSteadyTimeMin)
 PurgeFlowTestFlags equ $0256        ; $F8256
@@ -1024,7 +1024,7 @@ PurgeFlowTestFlags equ $0256        ; $F8256
 PurgeFlowTestResult equ $0257        ; $F8257
 PurgeFlowTestFlags2 equ $0258        ; $F8258
 ;                 bit 7: O2 switch state reached the last cell row (O2SwitchState)
-;                 bit 6: purge test restore delay running: closed loop waits (PurgeFlowTest, ClosedLoopManager)
+;                 bit 6: not used in family C: no instruction sets, clears or tests it (in 05293190AC: purge test restore delay running: closed loop waits (PurgeFlowTest, ClosedLoopManager))
 ;                 bit 5: ControlFlags944 bit 3 (second fan relay off) was set when the purge test started; PurgeFlowTest compares it while the test runs
 ;                 bit 4: ControlFlags944 bit 4 (fan relay off) was set when the purge test started; PurgeFlowTest compares it while the test runs
 ;                 bit 3: bus A/C message bit 4 clear during the purge test (AcFlags bit 2)
@@ -1232,7 +1232,7 @@ LimpFlags        equ $0310        ; $F8310
 ;                 bit 7: vacuum leak / throttle-MAP disagreement confirmed: limp mode (VacuumLeakMonitor)
 ;                 bit 6: limp rpm limit taken from LimpRpmMapFault (VacuumLeakMonitor)
 ;                 bit 5: engine rpm at or above the limp rpm limit: fuel cut (VacuumLeakMonitor; EventCorrections, LimitReasonCode)
-;                 bit 4: set with bit 5 when the limp rpm limit is reached
+;                 bit 4: not used in family C: no instruction sets, clears or tests it (in 05293190AC: set with bit 5 when the limp rpm limit is reached)
 LimpRpmLimit     equ $0311        ; $F8311
 VacLeakRecoverCounter equ $0312        ; $F8312
 VacLeakCounter   equ $0313        ; $F8313
@@ -1459,10 +1459,10 @@ FuelPulseFlags   equ $041B        ; $F841B
 ;                 bit 6: set in FuelEventCalc for event code $42, cleared for the others
 ;                 bit 5: first pass of the fuel event code done (FuelEventCalc)
 ;                 bit 4: start prime pulse pending (Isr_GPT_IC1, StartInjectorPulse)
-;                 bit 3: cleared at stall (CalcEngineRpm)
-;                 bit 2: sequential fuel started (FuelEventCalc); read by the start and event code
-;                 bit 1: cleared at stall; read by InjectorSequence
-;                 bit 0: injector sequence step taken (InjectorSequence)
+;                 bit 3: not used in family C: no instruction sets, clears or tests it (in 05293190AC: cleared at stall (CalcEngineRpm))
+;                 bit 2: not used in family C: no instruction sets, clears or tests it (in 05293190AC: sequential fuel started (FuelEventCalc); read by the start and event code)
+;                 bit 1: not used in family C: no instruction sets, clears or tests it (in 05293190AC: cleared at stall; read by InjectorSequence)
+;                 bit 0: not used in family C: no instruction sets, clears or tests it (in 05293190AC: injector sequence step taken (InjectorSequence))
 CrankEthanolFactor equ $041C        ; $F841C
 CrankPulse       equ $041D        ; $F841D
 CrankCoolant     equ $041F        ; $F841F
@@ -1479,7 +1479,7 @@ FuelModeFlags    equ $0427        ; $F8427
 ;                 bit 4: crank pulse taken from the coolant table (FuelEventCalc)
 ;                 bit 3: per-event spark/fuel history to be updated (set in Isr_GPT_IC4OC5, cleared by EventTableCheck)
 ;                 bit 2: vehicle speed above the warm-up fuel speed limit (WarmupFuel)
-;                 bit 1: deceleration fuel cut active (FuelCutControl)
+;                 bit 1: not used in family C: no instruction sets, clears or tests it (in 05293190AC: deceleration fuel cut active (FuelCutControl))
 ;                 bit 0: WOT enrichment delay elapsed: WOT enrichment on (WotEnrichControl)
 IdleFlareFlags   equ $0428        ; $F8428
 ;                 bit 7: idle flare: rpm above IdleFlareRpmOn (off below IdleFlareRpmOff) (IdleFlareCheck)
@@ -1821,7 +1821,7 @@ IacAcFlags       equ $05CC        ; $F85CC
 IdleRpmRefStart  equ $05CD        ; $F85CD
 StarterCutTimer  equ $05CE        ; $F85CE
 MtvFlags         equ $05CF        ; $F85CF
-;                 bit 5: engine rpm at or above the switch point at MtvTimingC06 (MtvTiming)
+;                 bit 5: not used in family C: no instruction sets, clears or tests it (in 05293190AC: engine rpm at or above the switch point at MtvTimingC06 (MtvTiming))
 ;                 bit 4: manifold tuning valve off: below the switch point or not at WOT (MtvTiming, set at reset)
 MtvPeriodCount   equ $05D0        ; $F85D0
 MtvSwitchTime    equ $05D1        ; $F85D1
@@ -1882,8 +1882,8 @@ BusTempFlags     equ $0617        ; $F8617
 ;                 bit 4: fan stage from coolant: stage 2 (FanRelayControl)
 ;                 bit 3: fan stage from coolant: stage 1 (FanRelayControl)
 ;                 bit 2: gear idle steps pending with the fan (FanRelayControl)
-;                 bit 1: fan PWM running (FanPwmMain)
-;                 bit 0: bus temperature high: above BusTempLatchOn, off below BusTempLatchOff (BusTempFlag)
+;                 bit 1: not used in family C: no instruction sets, clears or tests it (in 05293190AC: fan PWM running (FanPwmMain))
+;                 bit 0: not used in family C: no instruction sets, clears or tests it (in 05293190AC: bus temperature high: above BusTempLatchOn, off below BusTempLatchOff (BusTempFlag))
 VssFlags         equ $0618        ; $F8618
 ;                 bit 4: vehicle speed reading valid (set at reset and by CalcVehicleSpeed)
 ;                 bit 3: new VSS period to process (Isr_GPT_IC3, cleared by CalcVehicleSpeed)
@@ -1933,7 +1933,7 @@ PurgeCell441     equ $063C        ; $F863C
 PurgeCell442     equ $063D        ; $F863D
 PurgeFlags2      equ $063E        ; $F863E
 ;                 bit 7: read by the adaptive fuel code, byte writes only
-;                 bit 5: purge reset since the last start (PurgeReset; cleared at stall)
+;                 bit 5: not used in family C: no instruction sets, clears or tests it (in 05293190AC: purge reset since the last start (PurgeReset; cleared at stall))
 ;                 bit 3: purge cell 1 reference reached, bank 1 (PurgeCellRefCheck, PurgeCellUpdateGate)
 ;                 bit 2: purge cell 1 reference reached, bank 2
 ;                 bit 1: purge cell 2 reference reached, bank 1
@@ -1970,10 +1970,10 @@ SparkFlags2      equ $0653        ; $F8653
 ;                 bit 6: vehicle speed below SparkSpeedFlagMin (SparkSpeedFlags)
 ;                 bit 5: engine rpm below SparkRpmFlagMin (SparkSpeedFlags)
 ;                 bit 4: base spark limited by the value at CalcBaseD3E (CalcBaseSpark)
-;                 bit 3: cleared in Isr_GPT_IC1 when the period is long; not set by bit instructions
-;                 bit 2: cleared in Isr_GPT_IC1 when the period is long; not set by bit instructions
-;                 bit 1: low speed and low rpm together (bits 6 and 5): low-speed spark correction (SparkSpeedFlags)
-;                 bit 0: EGR spark correction applied (EgrSparkCalc, cleared by EgrEnable)
+;                 bit 3: not used in family C: no instruction sets, clears or tests it (in 05293190AC: cleared in Isr_GPT_IC1 when the period is long; not set by bit instructions)
+;                 bit 2: not used in family C: no instruction sets, clears or tests it (in 05293190AC: cleared in Isr_GPT_IC1 when the period is long; not set by bit instructions)
+;                 bit 1: not used in family C: no instruction sets, clears or tests it (in 05293190AC: low speed and low rpm together (bits 6 and 5): low-speed spark correction (SparkSpeedFlags))
+;                 bit 0: not used in family C: no instruction sets, clears or tests it (in 05293190AC: EGR spark correction applied (EgrSparkCalc, cleared by EgrEnable))
 CalcSparkD05     equ $0654        ; $F8654
 CalcBaseD3E      equ $0655        ; $F8655
 SparkTrim1       equ $0656        ; $F8656
