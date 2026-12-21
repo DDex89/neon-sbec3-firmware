@@ -1,0 +1,58 @@
+# Backlog — original SBEC3 firmware
+
+Open tasks on the analysis of the stock firmware: names, bits, tables, routines and documentation.
+Improvements (Spark V2, DinoFuel, OBD backports, a newer firmware as a base) stay in the ReCore TODO.
+Tasks of the Codex groups are kept in ECU-Test-Bench `TODO.md`.
+
+Moved from the ReCore TODO on 2026-12-21 (owner decision). The "Documentation audit checklist
+(TODO 118–120)" sections in the subsystem documents refer to ReCore TODO lines 118–120, the
+cross-project documentation audit that stays there.
+
+## Names and bits
+
+- [ ] Names left disputed by the aligned-code probe (owner: later). Family C $05AC
+  (KnockCylRetardMax) against reference KnockSensorCheck ($0DB3) and 04887050 KnockSensorSignalMin
+  (family C also reads it in KnockCylinderRetard); reference against family C: MonStatusO2Resp1/2
+  vs MonStatusO2Sensor1/2, IoDriver6E vs IoOcChan0, IdleMonTimer vs PspSwitch667, SwitchMonFlags vs
+  MonFlags09D. Details: [stock-128k-symbol-review.md](docs/en/stock-128k-symbol-review.md),
+  "Names carried by aligned code".
+- [ ] Meaning of O2TestFlags bit 2 and EgrMonFlags bit 1 on families A/B (texts say "meaning open").
+- [ ] ControlFlags943 bit 5 on family B: no text yet (on A it is the TCC lock-up bit).
+- [ ] 05269833AH: EgrMonFlags2 against Tcc65C at $065C and LdpFlags3 against
+  LdpPurgeTestFlags; the 12 shifted-layout items reported by `tools/flag_xref.py --all`. Hand files
+  exist since 740d70f.
+- [ ] Three family B routines are still `Sub_…` (no matching family A routine).
+- [ ] O2SparkTrimCalc reads a raw table address that is not a table; find what it points to.
+
+## OBD
+
+- [ ] Review the other OBD condition tables and the remaining indirect paths and writers.
+
+## Documentation revision
+
+- [ ] Perform a full independent stock SBEC3 documentation revision, not merely a copy of ReCore
+  findings. Recheck every documented subsystem, variable, dependency, address, alias, access width,
+  signedness, scaling, condition and cross-reference against its own exact stock ROM. Transfer only
+  findings applicable to stock behavior; distinguish ReCore-specific changes from stock semantics.
+  Correct inaccurate or incomplete descriptions and metadata only.
+- [ ] Keep 1996/1997 and other ROM families separate by exact part number; verify both actual XDF
+  addresses and addresses embedded in prose, table axes, data widths and scaling. Do not copy
+  reference-ROM addresses into another variant or expose runtime RAM as editable ROM calibration.
+  Preserve dormant 4/6-cylinder support and record variant-specific differences.
+- [ ] Routines that exist in one family only: tables are checked in the 25/24/22 structurally
+  different routines of A/B/C, their bits and RAM not yet.
+
+## 05269854 (1996 PL SOHC ATX)
+
+- [ ] R10 delta — [SYNC-MONITOR-01](docs/catalogue/05269854.md#camcrank-monitor-counter-publication-2026-12-04):
+  the source/conditional model confirms stale diagnostic counter/bit publication under IC1; separate
+  $0167 sampling coalesces events, no demonstrated loss of an additional diagnostic bucket. Run
+  exact-ROM accepted-IRQ controls at $1B78A/$1B796/$1B79A and resolve the ordinary predecessor and
+  computed/word aliases.
+- [ ] Validate the remaining calibration and options, selector wiring and wider combined cut
+  behavior. Establish the exact-ROM EEPROM restore and persistence mapping.
+- [ ] The published XDF has 37 entries; many more tables are named now. Extend it after review.
+
+## Coverage gaps
+
+- [ ] 05269834AJ has no source: its names come only from the port of the reference.

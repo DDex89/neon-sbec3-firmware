@@ -114,3 +114,50 @@ ObdFaultProcess was executed with a pending test failure, the aligned primary ro
 The 13,568 calls to ReportFault in that grid selected aligned rows in the stock FaultTable. Outside the call stack, writes stayed in the row-selected primary and secondary status bytes, selected fault-bit bytes, pending/list state, diagnostic and freeze-frame state, and the documented working bytes. The 05293013AC row $F056 sets bit 7 at $F870E through ObdFaultCondition. The trace counted this as a data write, separately from stack pushes. On all applicable ROMs the cases preserved the 1997 history padding $F8092–$F8097, the A/B candidate RAM $F85F2–$F85FF, and family C latches $F80B6/$F82CF. These checks use seeded routine entry states and leave caller reachability, other routine families and asynchronous timing open.
 
 Run `python patches/spark/v2/stock_obd_failure_audit.py` from ReCore with the four stock 128 KiB ROMs in `roms/`. [Regression script](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_obd_failure_audit.py)
+
+## Memory read and RAM download commands
+
+Stock 04887050 and 05293013AC (also checked on 05293148AA). Moved from the ReCore bench validation
+notes on 2026-12-21; the bench procedure that uses these commands stays in ReCore.
+
+**`$26` memory read.** The request is `26 BB HH LL`: bank `BB`, then the address high and low
+bytes. Banks `$00` and `$01` read flash, bank `$0F` reads RAM and registers; other banks get no
+answer. The command does not check the security unlock and writes nothing outside the SCI request
+state. Every received byte is echoed, then the answer byte follows. `BusDataRequest` handles the
+request in the main loop, so one answer takes about one main-loop pass (about 12 ms) after the last
+byte. The same command reads flash, one byte per request.
+
+| ROM | Handler | Receive / dispatch |
+|---|---|---|
+| 04887050 | $133E0 | SciRequestReceive $129BA, BusDataRequest $12D28 |
+| 05293013AC | $16600 | SciRequestReceive $15B8E, BusDataRequest $15EFC |
+
+ReCore `patches/spark/v2/stock_sci_memory_read_audit.py` runs the stock receive and dispatch code
+of both ROMs and of 05293148AA in the CPU16 model with a synthetic SCI register block: 14 RAM bytes,
+two seed values each, unlock bit clear and set (56 requests per image) all answered with the echo
+and the seeded byte; bank $02 got no answer, a bank $00 read returned the flash byte, and RAM writes
+stayed in the SCI request state (local run 2026-12-01, no CI). `tools/sci_peek.py` sends only this
+command through a ChryslerScanner.
+
+**`$2B` / `$2C` unlock.** `$2B` returns a 16-bit seed from TCNT with a checksum. `$2C` takes the key
+and a checksum; the code accepts key = seed × 4 + $9018 (16 bits) and answers $00. A wrong key
+answers $01 and blocks further keys for about 10 s (100 passes of the 96 ms phase; answer $02);
+after three wrong keys every key gets $03 until the next reset. A checksum error answers $02.
+
+**`$1F` RAM write.** After the unlock, `$1F index value` writes one byte at $F8700 + index and
+answers $E5. This is the stack page (SP starts at $87FE and grows down). In the model, seed $1234 →
+key $D8E8 unlocked, 51 pattern bytes were written at $F8701..$F8733 and read back with `$26`.
+Reset clears RAM up to $8700 on 04887050 and up to $8726 on 05293013AC, so only on 05293013AC does a
+reset also clear $F8700..$F8725. `$20` (`DiagRunRamCode`) executes code from this page after its
+checksums.
+
+## Documentation audit checklist (TODO 118-120)
+
+Cross-project quick pass, 2026-12-20 (ReCore dinofuel-128k, neon-sbec3-firmware, turbonator-wiki 9b60711). Scripts were run locally and not committed; generated catalogues are excluded because they are produced from the annotations.
+
+| Check | Scope | Result | Status |
+|---|---|---|---|
+| SCI, CCD, bus and QSPI names followed by a $ address in prose | Markdown of all three repositories, DokuWiki pages | 16 pairs flagged; all are option-byte addresses next to their readers (05269854), RAM operands next to a routine name, the bank 1 data block before SciRequestReceive, QSPI register addresses or a fault descriptor address. No wrong address. | done |
+| Such names in prose missing from the annotations | same | none for SBEC3 | done |
+| Bit meanings of SCI/CCD/bus flags | flag bytes | checked in the per-family row below | done |
+| Bit meanings of SCI, CCD, bus and diagnostic flags, per family (2026-12-21) | bit instructions (BSET/BCLR/BRSET/BRCLR) on every flag byte of 04887050, 05293013AC and 05007038, compared bit by bit with 05293190AC: for each bit with a carried-over text, which routines use it here and in the reference; a bit whose reference routines use another bit here is reported with that bit | The bit texts are carried from the reference, but the bit layout differs on the 128 KiB images. SCI/bus/diagnostic bytes with wrong or stale texts: BusMsgFlags (A/B/C: "$B2 sent, answer awaited" is bit 4 here, set by BusTxStart and cleared by Irq4BusHandler; bit 1 is a CcdReceive state, on C also SecurityExchange; bit 2 unused); DiagRamFlags bits 7-4 (session type 2 and key bits: unused on all three, there is one RAM session); SciLogFlags bit 1 (A/B: not an SCI log bit but set at Reset and cleared by Isr_GPT_IC1 on the first crank edge after MonStartDelay, read by CalcEngineRpm and CamSensorMonitor; C: unused); EventSparkFlags bits 7, 6, 0 (bus spark report bits: unused on all three); IacAcFlags bits 3-0 (bus A/C request bits: unused on A/B; on C bit 1 is set by BusRpmHold, bit 0 unused); FuelLevelFlags2 (A/B: bus level received is bit 5, sender fault reported is bit 6, bit 1 is set by BaroUpdate and read by the brake, MAP, P/N and idle monitors, bit 2 set at Reset and read by IdleRpmMonitor, bits 7 and 0 unused; C: bits 4 and 3 unused, bit 6 a second FuelSenderMonitor state); ControlFlags944 (A/B: bit 7 CruiseLampOutput, bit 1 MilRequestControl, bit 0 MilLampOutput; C: bit 1 ChargeLampRequest, bit 0 MilLampOutput, bit 7 unused; the texts describe the reference DiagModeInit, ActuatorTestMain and StarterCut bits); DiagStatusFlags bit 3 (A/B: set by ObdMonitorRecords with ControlFlagsC39 bit 4, read by MilRequestControl, not by MisfireCount). The same check flags other bytes outside SCI (36 bytes and 58 bits on 04887050, 30/48 on 05293013AC, 24/37 on 05007038 in total, for example AcPressureFlags, CatMonFlags, EgrMonFlags, IdleFlags5, MisfireFlags, O2ResetFlags, O2TestFlags, SpeedCtlFlags, TMSK1/TMSK2); some of these are routines that use several bits and need reading before a text changes. Update, same day: done (owner approval): family texts written in neon-sbec3-firmware 9fa9365, 6895988, e796084 and mirrored here; `tools/flag_xref.py --all` reports both an untouched bit with a carried text and a moved layout (44de99c). Written from the code: the SCI/bus/diagnostic bytes above; 86 bits that no instruction touches marked "not used in family X" with the reference text kept in brackets; SensorFaultFlags of A/B as built by SensorFaultCollect from the fault bitmap (new name for the mis-carried EmptyHook10898 at A $1B8AE / B $1E1CA; A: bit 7 P0117/P0118, bit 6 P1297/row $26, bit 5 P0107/P0108/P1296, bit 4 P0122/P0123/P1295; B: bit 7 coolant, 5 MAP, 4 throttle, 3 air temperature); IdleFlags5 bits 6/7 swapped on A/B; MisfireFlags4 shifted down one bit on A/B (bit 7 is the rpm-limit hold of reference MisfireFlags5 bit 0); FuelModeFlags bit 6 on A/B/C set by WotModeDelay (WOT above the speed limit, waits for WotDelayTimer); MonitorDisableFlags on C (bit 3 fuel empty at $2BEB, bit 2 fuel window, bits 5-4 unused); ControlFlags943 bit 7 on A/B is a speed control output; ControlFlagsC39 bit 2 unused on A/B/C. Closed the same day (neon 4bb11e6, af3ad6a): family A/B EGR monitor (EgrMonFlags, MonStatusEgrFlow, O2ResetFlags 5-4; A $158AE renamed EgrOutputControl, it drives the EGR output and the two monitor phases), catalyst CatMonFlags and LDP LdpFlags2 (on B their RAM bytes $0217 and $02B5 were unnamed and are now named), O2TestFlags (learn-cell reset bits 5-4, edge latch bit 3, monitor-done bits 1-0), MonStatusPurge.1 unused on A. `flag_xref --all` now reports 0 layout items on A/B/C. Still open: ControlFlags943 bit 5 on B (no text), O2TestFlags bit 2 and EgrMonFlags bit 1 meaning (texts say open), 05269833AH (12 layout items; that image has no hand annotation files, adding them needs an owner decision). | done; open items listed |

@@ -51,7 +51,7 @@ of the seeded foreground/diagnostic overlap in service remain open.
 ## Byte inventory export
 
 With the four archived ROMs available under `roms/`, run
-`python tools/ram_map_128k.py ram-map-ab.csv`. The CSV has one row per
+`python tools/ram_map_128k.py ram-map-ab.csv` (`--family-c` maps 05007038 / 05293148AA instead). The CSV has one row per
 physical address and ROM. The direct-reference columns list ROM
 instruction addresses for modeled reads and writes, including both
 lanes of word accesses. The decoder skips the known interval where Z
@@ -76,8 +76,13 @@ address wrap are included. Read-modify-write sites appear in both counts.
 
 | ROMs, counts per image | Computed reads | Reads excluded from candidate | Computed writes | Writes excluded from candidate | Further reads / writes excluded with stack-page premise |
 |---|---:|---:|---:|---:|---:|
-| 04887050 / 04887051 | 1,237 | 379 | 421 | 35 | 35 / 23 |
-| 05293013AC / 05293014AC | 1,336 | 392 | 442 | 34 | 29 / 19 |
+| 04887050 / 04887051 | 1,161 | 369 | 421 | 35 | 32 / 23 |
+| 05293013AC / 05293014AC | 1,258 | 382 | 442 | 34 | 26 / 19 |
+
+Counts as of 2026-12-19. Indexed `CLR`/`CLRW` now count as writes only, because they do not read their operand
+(CPU16 Reference Manual 8.2.2.2). That removed 76 and 78 read sites; the write columns are unchanged. Before,
+the reads were 1,237 / 379 and 1,336 / 392, with 35 and 29 further reads under the stack premise. The 248 below
+comes from the 2026-11-29 run, which still counted them as reads.
 
 The bank-aware pass excludes 248 more read sites and four more write
 sites across the two images. The additional stack column assumes the

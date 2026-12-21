@@ -17,7 +17,7 @@ supplied QSPI replies.
 | EepromAddr word | $F8486 | $F84A2 |
 | EepromData word | $F8488 | $F84A4 |
 | EepromFlags byte | $F848A | $F84A6 |
-| table cursor | $F848B | $F84A7 |
+| table cursor (EepromReadbackTableOffset) | $F848B | $F84A7 |
 
 EepromWrite947 aliases the low byte of EepromAddr (address alignment test), EepromWrite949 aliases the low byte of EepromData (second data byte), and EepromWrite94B is a byte offset into the readback table, not a demonstrated retry counter. Flag bit 1 schedules rereading the matching table entry; both successful and error write completions can enter that path. The three identifiers have since been migrated in the reviewed A/B sources; see the migration note below. Flag bit 0 not established by this service.
 
@@ -482,3 +482,18 @@ Reuse existing [bench I/O documentation](bench-io-128k.md#outputs): the generic 
 
 Next diagnostic acceptance gate: in a separate offline observation trace, record first and subsequent report calls, caller, descriptor attributes, pending/confirmed state and actual output-status feedback provenance; distinguish raw requests from accepted/stored DTC. Keep 10A's remaining native histories as the immediate B01 priority. HIL and full output-driver fidelity remain open; no new native counts, local cumulative 413 (B01 144 / B02 269).
 
+## Documentation audit checklist (TODO 118-120)
+
+Cross-project pass, 2026-12-19, on ReCore dinofuel-128k, neon-sbec3-firmware 2aba2a7 and
+turbonator-wiki 9b60711. Scripts were run locally and not committed.
+
+| Check | Scope | Result | Status |
+|---|---|---|---|
+| `Eeprom*` / `Nv*` name followed by a $ address in prose | Markdown of all three repositories, DokuWiki pages | 66 pairs flagged; all are RAM ranges next to NvChecksum, call sites, EEPROM byte addresses ($00C, $1E0) or values. No wrong address. | done |
+| Address and state contract table above | 04887050, 05293013AC annotations | All six routines and four RAM cells match; the table cursor is EepromReadbackTableOffset (now named in the table) | done |
+| Readback table | exact-ROM code of EepromReadInit | 04887050 LDX #$3F84, LDE $0066,X, CPX #$3FEA: 51 pairs at $13F84/$13FEA; 05293013AC 80 pairs at $171A6/$17246, as stated | done |
+| EepromFlags bit texts | `tools/flag_xref.py --flag EepromFlags` (neon) on both ROMs | ok; bit 0 has no single-bit access, consistent with its "unresolved" text | done |
+| EEPROM names in prose missing from the annotations | all three repositories | none (`EepromMsg` in the S01 CCD note is a builder count label) | done |
+| Wiki rows | sbec3_overview (EepromAddrLow, EepromDataLow, EepromReadbackTableOffset, StoredFlexEthanol) | addresses match both ROMs | done |
+| Call relationships | 04887050, 05293013AC | EepromWriteService, EepromWriteQueue and SriMileageStore from MainLoop; EepromReadInit from Reset; EepromPowerDownWrite from CheckPowerDown; EepromStatusRead from EepromWriteService; NvChecksum from Reset and CheckPowerDown. EepromReadByte direct readers: Reset ($00C, $097, $099), BatteryTempInputs ($099), the diagnostic RAM-code path, EepromPowerDownWrite and EepromReadInit. Fixed: on 05293013AC/05293014AC the routine at $11EFC was unnamed (Sub_11EFC); it is the same code as 04887050 BatteryTempInputs (only addresses differ, plus one extra SUBA $0666 / BCS near the end), so the family B hand label now names it (neon 2aba2a7; byte-identical rebuild; ram_o2_indirect_audit.py and ram_candidate_audit.py updated and passed locally). | done |
+| Copies of this document | ReCore docs/en/eeprom-128k-audit.md | This section came from the ReCore copy (moved 2026-12-21, owner decision); ReCore now links here | moved | done |
