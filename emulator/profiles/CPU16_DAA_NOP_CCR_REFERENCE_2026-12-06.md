@@ -1,0 +1,11 @@
+# CPU16 DAA / NOP defined CCR reference reconciliation — 2026-12-06
+
+Documentation only. Motorola CPU16RM [DAA p. 6-95](https://www.nxp.com/docs/en/reference-manual/CPU16RM.pdf#page=163) and [NOP p. 6-165](https://www.nxp.com/docs/en/reference-manual/CPU16RM.pdf#page=233) visually checked.
+
+DAA: N/Z/C specified, V architecturally undefined, all remaining CCR fields preserved. The Q01 pinned ordinary data fixture (cpu16_gap_data_regression.py, Git blob f00c8f153ddab89673d5a49afb07a2b4f3301e49) compares N/Z/C, BCD A result and preserved CCR mask 0xF0FF, plus B, next PC and ordinary data-access absence. Existing manifest records 40,000 completed DAA steps and six separate model-stop controls. The defined-field mask is 0xFDFF, excluding V only. Credit selected defined-CCR coverage, not literal whole modeled CCR equality or coverage of undefined inputs. Do not count the six model stops as architectural cases. Prior wording that V was a substantive specification gap is corrected; no model policy for V is imposed.
+
+NOP: CPU16RM specifies CCR preservation and PC progression. Q03 matrix records two prior targeted observations but does not certify selected whole modeled CCR. A dedicated ordinary NOP comparison is still pending. Proposed fixture: normal in-bank PC progression, modeled CCR equality over all 4096 upper-12-bit patterns in each of two shared-interpreter frame modes (8192 planned steps). No exception, interrupt, device, boundary or timing tests. No run claimed.
+
+[Q01 manifest](https://github.com/DDex89/neon-sbec3-firmware/blob/aa1984f1721dd60c5e3ed302baf710b3c7124658/docs/en/cpu16-qualification-01-manifest.json); [Q03 matrix](https://github.com/DDex89/neon-sbec3-firmware/blob/136d0ecc936036a99c825054f12b746162805665/docs/en/cpu16-qualification-03-transfer-integer-ccr-opcodes.csv); [prior residual audit](https://github.com/DDex89/ECU-Test-Bench/blob/ba95b85ecb9d9e71071afc48fcad91f65abb2459/profiles/CPU16_CCR_RESIDUAL_ASSERTION_RECONCILIATION_2026-12-06.md).
+
+No new execution counts, no changes to authoritative matrix, firmware, model, CI or hardware. Of prior 13 remaining forms, DAA is a separate candidate for defined-CCR coverage; 12 remain to review after acceptance of the earlier 24-form reconciliation.

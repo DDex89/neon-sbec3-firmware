@@ -1,0 +1,76 @@
+{
+  "id": "CPU16-G05-RESET-HANDLER-01-20261211",
+  "status": "ADAPTER_UNIT_PASS_NATIVE_PENDING",
+  "revision": "afa7bdb4043e2b3341a329a5c1bcca48dba3304e",
+  "firmwareMain": "ff8f9b5327ed5ec8ecf6418742921032935b0592",
+  "benchMain": "eff161c65630c0f1bcf70a1e2436c0074903be0b",
+  "benchGroup05": "81bbf70e6f517ed72dbb5cba0051599977bf1331",
+  "corePins": {
+    "cpu16sim.py": "f5c4cfb51094d65720a95ce361888025dac3b65c",
+    "cpu16frames.py": "eb61ab99665496de6c06d94efd42b32c1cb49e58",
+    "cpu16.py": "9da4a5068bda97cd35f7b0f7556c166edeee2085",
+    "cpu16_isa.json": "63f0b9ba88564ec65ea8768e58d8545180a14047"
+  },
+  "previousReceipt": {
+    "archive": "cpu16_reset_ingress_20261211_095331.zip",
+    "sha256": "5bd4fd0da65e6cfc4cdbede5a50e2298ca47b6d0aacbdb927b2acc6f251bfddf",
+    "verifiedFiles": 3,
+    "prerequisiteCases": 128
+  },
+  "coverage": {
+    "unitTestsPassed": 14,
+    "plannedNativeScenarios": 32,
+    "plannedNativeSteps": 192,
+    "plannedCrossBankScenarios": 16,
+    "actualNativeSteps": 0,
+    "newISAForms": 0,
+    "repeatedNativeRuns": 0
+  },
+  "fixtureForms": [
+    "37B5",
+    "37FA",
+    "3735",
+    "37BC",
+    "37BF",
+    "7A"
+  ],
+  "nominalClt": null,
+  "observedClt": null,
+  "physicalClt": null,
+  "repoChanges": false,
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "files": {
+    "README.md": {
+      "sha256": "7bf1464b91e01af501690695ef30ddf76b46ead609036f3f70a57ef740d006d9",
+      "gitBlob": "e9461a451e3c84f5a5209efdd289b4c4aa3d9d7a"
+    },
+    "cpu16_reset_contract.py": {
+      "sha256": "05ca7a3d78b25fa2956bb2d457b3fd5e82876b41f406d938c643878fd29c5e39",
+      "gitBlob": "0f9f033f5925bc2277e378016ecc6a992cd33098"
+    },
+    "cpu16_reset_ingress.py": {
+      "sha256": "092334c8edb944d7c4f63624508f94f3d6e847c597e31c2c2a244364fb9fbed1",
+      "gitBlob": "37dcc37076cf1471f5492594200b7eb36eb6a23d"
+    },
+    "reset_handler.py": {
+      "sha256": "1f2cd729a49a64995233119f4a726c5670b737af6acb0815d8a5e540761f5bb1",
+      "gitBlob": "8c0b186f887072a8867a5aed7f41061dfe51af7f"
+    },
+    "run_native.py": {
+      "sha256": "5e761f1f0e4837de35f6816cfce32793b1417441ad99d54d06b8a1973d8eb0a1",
+      "gitBlob": "46a95c869388a8748265f829a0d8dbe275926efc"
+    },
+    "run_wsl.sh": {
+      "sha256": "c171e6c09d062c45ba37fe063f1c4d85282e3a78388555e550a665579eac738b",
+      "gitBlob": "ae58161bf4c4f29847d555637cc104b04ec3a593"
+    },
+    "test_handler.py": {
+      "sha256": "1e25414eca534032ac0138cb92e418861bb0a01f344bea3201ed12cc5b996fa1",
+      "gitBlob": "77c6f6c4754a1268df672b1f385a07d4c5b3cbb4"
+    },
+    "validation.log": {
+      "sha256": "3f454e996734c4a2ceb855b000b0202d9fc44c37873c249b603be15f0886a561",
+      "gitBlob": "13c1752e9d90a5974ceb08715659510d54be5a70"
+    }
+  }
+}

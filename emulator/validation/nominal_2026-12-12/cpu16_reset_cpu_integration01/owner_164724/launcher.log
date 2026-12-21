@@ -1,0 +1,100 @@
+=== FETCH PINNED SOURCES ===
+From https://github.com/DDex89/ECU-Test-Bench
+ * branch            5410d2001a45b192e2911b03890f7caf83afccd2 -> FETCH_HEAD
+From https://github.com/DDex89/neon-sbec3-firmware
+ * branch            afa7bdb4043e2b3341a329a5c1bcca48dba3304e -> FETCH_HEAD
+/tmp/cpu16_reset_cpu.A8TYjYop/src/run_reset_cpu.py: OK
+/tmp/cpu16_reset_cpu.A8TYjYop/src/run_reset.py: OK
+/tmp/cpu16_reset_cpu.A8TYjYop/src/run_composite.py: OK
+/tmp/cpu16_reset_cpu.A8TYjYop/src/run_unified.py: OK
+/tmp/cpu16_reset_cpu.A8TYjYop/src/run_ownership.py: OK
+/tmp/cpu16_reset_cpu.A8TYjYop/src/run_iarb.py: OK
+/tmp/cpu16_reset_cpu.A8TYjYop/src/run_arbitration.py: OK
+/tmp/cpu16_reset_cpu.A8TYjYop/src/run_irq.py: OK
+/tmp/cpu16_reset_cpu.A8TYjYop/src/run_irq7_contract.py: OK
+/tmp/cpu16_reset_cpu.A8TYjYop/src/run_requal.py: OK
+/tmp/cpu16_reset_cpu.A8TYjYop/src/run_integration.py: OK
+/tmp/cpu16_reset_cpu.A8TYjYop/src/run_iack.py: OK
+/tmp/cpu16_reset_cpu.A8TYjYop/src/run_entry.py: OK
+STATIC PASS: run_arbitration.py
+STATIC PASS: run_composite.py
+STATIC PASS: run_entry.py
+STATIC PASS: run_iack.py
+STATIC PASS: run_iarb.py
+STATIC PASS: run_integration.py
+STATIC PASS: run_irq.py
+STATIC PASS: run_irq7_contract.py
+STATIC PASS: run_ownership.py
+STATIC PASS: run_requal.py
+STATIC PASS: run_reset.py
+STATIC PASS: run_reset_cpu.py
+STATIC PASS: run_unified.py
+=== RUN ONLY NEW 56 CASES ===
+PASS CPU warm idle
+PASS CPU warm offered
+PASS CPU warm await_iack
+PASS CPU warm await_fetch
+PASS CPU warm handler
+PASS CPU warm retired
+PASS CPU warm blocked
+PASS CPU warm fault0
+PASS CPU warm fault2
+PASS CPU warm fault4
+PASS CPU warm fault6
+PASS CPU warm reserved
+PASS CPU warm odd_pc
+PASS CPU warm odd_sp
+PASS CPU por idle
+PASS CPU por offered
+PASS CPU por await_iack
+PASS CPU por await_fetch
+PASS CPU por handler
+PASS CPU por retired
+PASS CPU por blocked
+PASS CPU por fault0
+PASS CPU por fault2
+PASS CPU por fault4
+PASS CPU por fault6
+PASS CPU por reserved
+PASS CPU por odd_pc
+PASS CPU por odd_sp
+PASS RawFrameCPU warm idle
+PASS RawFrameCPU warm offered
+PASS RawFrameCPU warm await_iack
+PASS RawFrameCPU warm await_fetch
+PASS RawFrameCPU warm handler
+PASS RawFrameCPU warm retired
+PASS RawFrameCPU warm blocked
+PASS RawFrameCPU warm fault0
+PASS RawFrameCPU warm fault2
+PASS RawFrameCPU warm fault4
+PASS RawFrameCPU warm fault6
+PASS RawFrameCPU warm reserved
+PASS RawFrameCPU warm odd_pc
+PASS RawFrameCPU warm odd_sp
+PASS RawFrameCPU por idle
+PASS RawFrameCPU por offered
+PASS RawFrameCPU por await_iack
+PASS RawFrameCPU por await_fetch
+PASS RawFrameCPU por handler
+PASS RawFrameCPU por retired
+PASS RawFrameCPU por blocked
+PASS RawFrameCPU por fault0
+PASS RawFrameCPU por fault2
+PASS RawFrameCPU por fault4
+PASS RawFrameCPU por fault6
+PASS RawFrameCPU por reserved
+PASS RawFrameCPU por odd_pc
+PASS RawFrameCPU por odd_sp
+CPU16-G05-RESET-CPU-INTEGRATION-01-20261212 PASS {'assert': 56, 'reject': 374, 'release': 56, 'vector': 200, 'commit': 28, 'step': 14, 'owner_probe': 20, 'cases': 56, 'events': 748, 'blocked': 28}
+PASS cases 56
+PASS events 748
+PASS assert 56
+PASS release 56
+PASS vector 200
+PASS reject 374
+PASS commit 28
+PASS blocked 28
+PASS step 14
+PASS owner_probe 20
+PASS core pairs 28/28

@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "checks": {
+    "initial memory": 160,
+    "retirement": 2220,
+    "registers": 2220,
+    "trace prefix": 2220,
+    "memory": 2220,
+    "footprint": 2220,
+    "request revision": 2220,
+    "stop entry": 160,
+    "rejection": 1058,
+    "offer oracle": 304,
+    "offer read only": 304,
+    "wake entry": 54,
+    "ack no bus read": 108,
+    "read word": 162,
+    "fetch": 54,
+    "final snapshot": 160,
+    "outcome oracle": 160,
+    "final retirement": 160,
+    "final context": 160,
+    "cross core": 80,
+    "pair cardinality": 1,
+    "case count": 1,
+    "event recount": 1,
+    "event total": 1
+  },
+  "assertions": 16408
+}

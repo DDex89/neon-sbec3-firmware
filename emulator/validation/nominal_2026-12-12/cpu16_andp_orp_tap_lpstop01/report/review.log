@@ -1,0 +1,1 @@
+{'status': 'PASS', 'checks': {'labels': 388, 'unique': 388, 'ccr': 388, 'saved_eligibility': 388, 'outcome': 388, 'decision': 388, 'final_state': 388, 'trace': 388, 'memory': 388, 'pair': 194, 'domain': 1, 'totals': 1, 'steps': 1, 'pair_count': 1, 'runner_check_total': 1}, 'assertions': 3691, 'cases': 388, 'pairs': 194, 'counts': {'returned': 150, 'inhibited': 194, 'masked': 44}}

@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "checks": {
+    "exit": 1,
+    "status": 1,
+    "runner": 1,
+    "input": 7,
+    "domain": 1,
+    "disjoint": 1,
+    "per_form": 14,
+    "per_core": 14,
+    "per_clt": 14,
+    "log_count": 1,
+    "log_row": 14,
+    "log_end": 1,
+    "completed": 1,
+    "nominal": 1,
+    "report_domain": 1,
+    "scope": 1
+  },
+  "assertions": 74,
+  "primarySha256": "364873e7e25c812c2e87befeb8bca59dec3eb1659c2e0cbd8afcf75a14aed529",
+  "scope": "Documentary reconciliation only; no CPU rerun"
+}

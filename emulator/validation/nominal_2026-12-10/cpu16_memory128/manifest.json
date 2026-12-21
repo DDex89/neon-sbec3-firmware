@@ -1,0 +1,38 @@
+{
+  "id": "CPU16-NOMINAL-MEMORY-128-NATIVE-20261210",
+  "exitCode": 0,
+  "report": {
+    "bytes": 13169,
+    "sha256": "1cc60bf028fd1b2b848e28bb4c2cfb1105c742e2c67e170d472ccd37448568d1",
+    "gitBlob": "15bca8ec8d51803d46f7d731d916f15d417327de"
+  },
+  "stdout": {
+    "bytes": 3027,
+    "sha256": "1af132548604a86200850fecbe27ab84f96a2b9a126147961f30f9d2b9c054df",
+    "gitBlob": "9c09146fc168f89c5b5ba0e742d4d3ea55f268e0"
+  },
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+  },
+  "excludedPriorForms": [
+    "3735",
+    "37B5",
+    "75",
+    "F5"
+  ],
+  "cltFormHistogram": {
+    "6": 97,
+    "4": 31
+  },
+  "baselineCommit": "2211a236f96a8679a8b2843bfc223c2a7fe225fb",
+  "priorFixedForms": 454,
+  "newFixedForms": 128,
+  "prospectiveFixedForms": 582,
+  "remainingFixedForms": 211,
+  "prospectiveCompletedSteps": 482428,
+  "prospectiveNominalClt": 3339616,
+  "observedClt": null,
+  "physicalClt": null
+}

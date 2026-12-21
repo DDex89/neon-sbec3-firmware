@@ -1,0 +1,150 @@
+=== FETCH PINNED SOURCES ===
+From https://github.com/DDex89/ECU-Test-Bench
+ * branch            002d5c8f0da9a318c3f342720b8ccc481312f88a -> FETCH_HEAD
+From https://github.com/DDex89/neon-sbec3-firmware
+ * branch            afa7bdb4043e2b3341a329a5c1bcca48dba3304e -> FETCH_HEAD
+/tmp/cpu16_wai_wake.uNIwjKAv/src/run_wai.py: OK
+/tmp/cpu16_wai_wake.uNIwjKAv/src/run_arbitration.py: OK
+/tmp/cpu16_wai_wake.uNIwjKAv/src/run_irq.py: OK
+/tmp/cpu16_wai_wake.uNIwjKAv/src/run_irq7_contract.py: OK
+/tmp/cpu16_wai_wake.uNIwjKAv/src/run_requal.py: OK
+/tmp/cpu16_wai_wake.uNIwjKAv/src/run_integration.py: OK
+/tmp/cpu16_wai_wake.uNIwjKAv/src/run_iack.py: OK
+/tmp/cpu16_wai_wake.uNIwjKAv/src/run_entry.py: OK
+STATIC PASS: run_arbitration.py
+STATIC PASS: run_entry.py
+STATIC PASS: run_iack.py
+STATIC PASS: run_integration.py
+STATIC PASS: run_irq.py
+STATIC PASS: run_irq7_contract.py
+STATIC PASS: run_requal.py
+STATIC PASS: run_wai.py
+/tmp/cpu16_wai_wake.uNIwjKAv/report/sources/core/cpu16sim.py: OK
+/tmp/cpu16_wai_wake.uNIwjKAv/report/sources/core/cpu16frames.py: OK
+/tmp/cpu16_wai_wake.uNIwjKAv/report/sources/core/cpu16.py: OK
+/tmp/cpu16_wai_wake.uNIwjKAv/report/sources/core/cpu16_isa.json: OK
+=== RUN ONLY NEW 112 CASES ===
+PASS CPU 0 1 returned
+PASS CPU 0 2 returned
+PASS CPU 0 3 returned
+PASS CPU 0 4 returned
+PASS CPU 0 5 returned
+PASS CPU 0 6 returned
+PASS CPU 0 7 returned
+PASS CPU 1 1 masked
+PASS CPU 1 2 returned
+PASS CPU 1 3 returned
+PASS CPU 1 4 returned
+PASS CPU 1 5 returned
+PASS CPU 1 6 returned
+PASS CPU 1 7 returned
+PASS CPU 2 1 masked
+PASS CPU 2 2 masked
+PASS CPU 2 3 returned
+PASS CPU 2 4 returned
+PASS CPU 2 5 returned
+PASS CPU 2 6 returned
+PASS CPU 2 7 returned
+PASS CPU 3 1 masked
+PASS CPU 3 2 masked
+PASS CPU 3 3 masked
+PASS CPU 3 4 returned
+PASS CPU 3 5 returned
+PASS CPU 3 6 returned
+PASS CPU 3 7 returned
+PASS CPU 4 1 masked
+PASS CPU 4 2 masked
+PASS CPU 4 3 masked
+PASS CPU 4 4 masked
+PASS CPU 4 5 returned
+PASS CPU 4 6 returned
+PASS CPU 4 7 returned
+PASS CPU 5 1 masked
+PASS CPU 5 2 masked
+PASS CPU 5 3 masked
+PASS CPU 5 4 masked
+PASS CPU 5 5 masked
+PASS CPU 5 6 returned
+PASS CPU 5 7 returned
+PASS CPU 6 1 masked
+PASS CPU 6 2 masked
+PASS CPU 6 3 masked
+PASS CPU 6 4 masked
+PASS CPU 6 5 masked
+PASS CPU 6 6 masked
+PASS CPU 6 7 returned
+PASS CPU 7 1 masked
+PASS CPU 7 2 masked
+PASS CPU 7 3 masked
+PASS CPU 7 4 masked
+PASS CPU 7 5 masked
+PASS CPU 7 6 masked
+PASS CPU 7 7 irq7_ip7_deferred
+PASS RawFrameCPU 0 1 returned
+PASS RawFrameCPU 0 2 returned
+PASS RawFrameCPU 0 3 returned
+PASS RawFrameCPU 0 4 returned
+PASS RawFrameCPU 0 5 returned
+PASS RawFrameCPU 0 6 returned
+PASS RawFrameCPU 0 7 returned
+PASS RawFrameCPU 1 1 masked
+PASS RawFrameCPU 1 2 returned
+PASS RawFrameCPU 1 3 returned
+PASS RawFrameCPU 1 4 returned
+PASS RawFrameCPU 1 5 returned
+PASS RawFrameCPU 1 6 returned
+PASS RawFrameCPU 1 7 returned
+PASS RawFrameCPU 2 1 masked
+PASS RawFrameCPU 2 2 masked
+PASS RawFrameCPU 2 3 returned
+PASS RawFrameCPU 2 4 returned
+PASS RawFrameCPU 2 5 returned
+PASS RawFrameCPU 2 6 returned
+PASS RawFrameCPU 2 7 returned
+PASS RawFrameCPU 3 1 masked
+PASS RawFrameCPU 3 2 masked
+PASS RawFrameCPU 3 3 masked
+PASS RawFrameCPU 3 4 returned
+PASS RawFrameCPU 3 5 returned
+PASS RawFrameCPU 3 6 returned
+PASS RawFrameCPU 3 7 returned
+PASS RawFrameCPU 4 1 masked
+PASS RawFrameCPU 4 2 masked
+PASS RawFrameCPU 4 3 masked
+PASS RawFrameCPU 4 4 masked
+PASS RawFrameCPU 4 5 returned
+PASS RawFrameCPU 4 6 returned
+PASS RawFrameCPU 4 7 returned
+PASS RawFrameCPU 5 1 masked
+PASS RawFrameCPU 5 2 masked
+PASS RawFrameCPU 5 3 masked
+PASS RawFrameCPU 5 4 masked
+PASS RawFrameCPU 5 5 masked
+PASS RawFrameCPU 5 6 returned
+PASS RawFrameCPU 5 7 returned
+PASS RawFrameCPU 6 1 masked
+PASS RawFrameCPU 6 2 masked
+PASS RawFrameCPU 6 3 masked
+PASS RawFrameCPU 6 4 masked
+PASS RawFrameCPU 6 5 masked
+PASS RawFrameCPU 6 6 masked
+PASS RawFrameCPU 6 7 returned
+PASS RawFrameCPU 7 1 masked
+PASS RawFrameCPU 7 2 masked
+PASS RawFrameCPU 7 3 masked
+PASS RawFrameCPU 7 4 masked
+PASS RawFrameCPU 7 5 masked
+PASS RawFrameCPU 7 6 masked
+PASS RawFrameCPU 7 7 irq7_ip7_deferred
+CPU16-G05-WAI-WAKE-INTEGRATION-01-20261212 PASS {'wai': 112, 'reject': 840, 'sample': 392, 'offer': 224, 'wake': 56, 'iack': 112, 'fetch': 56, 'step': 168, 'cases': 112, 'events': 1960, 'outcomes': {'returned': 56, 'masked': 54, 'irq7_ip7_deferred': 2}}
+PASS cases 112
+PASS events 1960
+PASS wai 112
+PASS wake 56
+PASS iack 112
+PASS fetch 56
+PASS step 168
+PASS reject 840
+PASS sample 392
+PASS offer 224
+PASS core pairs 56/56

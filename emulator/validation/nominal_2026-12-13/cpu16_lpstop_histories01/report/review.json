@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "cases": 512,
+  "pairs": 256,
+  "checks": {
+    "unique": 512,
+    "sample_history": 512,
+    "outcome": 512,
+    "stale_count": 512,
+    "final": 512,
+    "trace": 512,
+    "memory": 512,
+    "pair": 256,
+    "domain": 1,
+    "outcome_total": 1,
+    "pair_total": 1,
+    "steps_total": 1,
+    "events_total": 1,
+    "stale_total": 1,
+    "assertion_total": 1
+  },
+  "assertions": 3847,
+  "outcomes": {
+    "returned": 200,
+    "held": 312
+  }
+}

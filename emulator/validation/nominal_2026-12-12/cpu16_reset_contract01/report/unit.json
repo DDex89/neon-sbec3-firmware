@@ -1,0 +1,27 @@
+{
+  "id": "CPU16-G05-RESET-CONTRACT-01-20261212",
+  "status": "CONTRACT_UNIT_PASS",
+  "counts": {
+    "banks": 4096,
+    "warm_ccr": 2048,
+    "por_ccr": 16,
+    "partial_known": 16384,
+    "premature_projection": 4,
+    "wrong_order": 12,
+    "bad_word": 16,
+    "fault_prefix": 4,
+    "blocked_read": 4,
+    "blocked_projection": 7,
+    "fault_payload": 4,
+    "host_admission": 3,
+    "assertion": 1,
+    "before_release": 1,
+    "duplicate_release": 1,
+    "closed_read": 1,
+    "bad_input": 5
+  },
+  "assertions": 22607,
+  "runnerSha256": "3e31af153ced9bf53c126a551d4caac0191ae1abd60d197599b5a33cbd978a9d",
+  "newCPUExecutions": 0,
+  "newISAForms": 0
+}

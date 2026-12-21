@@ -1,0 +1,210 @@
+{
+  "id": "CPU16-NOMINAL-REGISTER22-NATIVE-20261213",
+  "status": "PASS",
+  "firmwareRevision": "afa7bdb4043e2b3341a329a5c1bcca48dba3304e",
+  "runner": {
+    "bytes": 4795,
+    "gitBlob": "cc0a22c45a9d66349e24e09049cd1c5f5b4f75e3",
+    "sha256": "9b678b5b855dd9879f90edf03207ec43ce35fa37b6fdef4e15b29b636de2c12f"
+  },
+  "inputs": {
+    "cpu16sim.py": {
+      "bytes": 34604,
+      "gitBlob": "f5c4cfb51094d65720a95ce361888025dac3b65c",
+      "sha256": "e25e892c6c3335bcdff2a11519dc8727e1ea3d53041223c1eaa7be21f888f479"
+    },
+    "cpu16frames.py": {
+      "bytes": 5544,
+      "gitBlob": "eb61ab99665496de6c06d94efd42b32c1cb49e58",
+      "sha256": "ffd8ab86932565e82c53d6a0ee9687afcf5d64515006efd54a158621c511701a"
+    },
+    "cpu16.py": {
+      "bytes": 3471,
+      "gitBlob": "9da4a5068bda97cd35f7b0f7556c166edeee2085",
+      "sha256": "b4f2055a5c6beb8e3e8428bfd698806967778ee0251c32931803bf4dd173554b"
+    },
+    "cpu16_isa.json": {
+      "bytes": 61963,
+      "gitBlob": "63f0b9ba88564ec65ea8768e58d8545180a14047",
+      "sha256": "21282fd2a52d9b0154bedbe3c6099a89894c5b79b00e6c7f53bca81b8a39d96f"
+    },
+    "cpu16_register_transfer_regression.py": {
+      "bytes": 3817,
+      "gitBlob": "9b5957106f3b681b9b63dffc91295f8b49551480",
+      "sha256": "f8046fba495b668a5af85ff234a9b4e877f913d2b6c5f62a4cad747852fb86f7"
+    },
+    "selection": {
+      "bytes": 11537,
+      "gitBlob": "41d84cbdad151a787f4cdf32ab5413062c0cdcd3",
+      "sha256": "2b8f57f4a20852d04717e1a9e07c48e03c5a4048806109df2c146408a6205885"
+    }
+  },
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "forms": 22,
+  "instructionSteps": 17600,
+  "nominalClt": 35200,
+  "historicalHistogramMatches": 22,
+  "priorForms": 703,
+  "overlap": 0,
+  "prospectiveCumulativeForms": 725,
+  "completedByForm": [
+    {
+      "formId": "274D",
+      "completed": 800,
+      "nominalClt": 1600,
+      "CPU": 400,
+      "RawFrameCPU": 400
+    },
+    {
+      "formId": "274E",
+      "completed": 800,
+      "nominalClt": 1600,
+      "CPU": 400,
+      "RawFrameCPU": 400
+    },
+    {
+      "formId": "274F",
+      "completed": 800,
+      "nominalClt": 1600,
+      "CPU": 400,
+      "RawFrameCPU": 400
+    },
+    {
+      "formId": "275C",
+      "completed": 800,
+      "nominalClt": 1600,
+      "CPU": 400,
+      "RawFrameCPU": 400
+    },
+    {
+      "formId": "275E",
+      "completed": 800,
+      "nominalClt": 1600,
+      "CPU": 400,
+      "RawFrameCPU": 400
+    },
+    {
+      "formId": "275F",
+      "completed": 800,
+      "nominalClt": 1600,
+      "CPU": 400,
+      "RawFrameCPU": 400
+    },
+    {
+      "formId": "276C",
+      "completed": 800,
+      "nominalClt": 1600,
+      "CPU": 400,
+      "RawFrameCPU": 400
+    },
+    {
+      "formId": "276D",
+      "completed": 800,
+      "nominalClt": 1600,
+      "CPU": 400,
+      "RawFrameCPU": 400
+    },
+    {
+      "formId": "276F",
+      "completed": 800,
+      "nominalClt": 1600,
+      "CPU": 400,
+      "RawFrameCPU": 400
+    },
+    {
+      "formId": "27BB",
+      "completed": 800,
+      "nominalClt": 1600,
+      "CPU": 400,
+      "RawFrameCPU": 400
+    },
+    {
+      "formId": "27FA",
+      "completed": 800,
+      "nominalClt": 1600,
+      "CPU": 400,
+      "RawFrameCPU": 400
+    },
+    {
+      "formId": "374E",
+      "completed": 800,
+      "nominalClt": 1600,
+      "CPU": 400,
+      "RawFrameCPU": 400
+    },
+    {
+      "formId": "375E",
+      "completed": 800,
+      "nominalClt": 1600,
+      "CPU": 400,
+      "RawFrameCPU": 400
+    },
+    {
+      "formId": "376E",
+      "completed": 800,
+      "nominalClt": 1600,
+      "CPU": 400,
+      "RawFrameCPU": 400
+    },
+    {
+      "formId": "379C",
+      "completed": 800,
+      "nominalClt": 1600,
+      "CPU": 400,
+      "RawFrameCPU": 400
+    },
+    {
+      "formId": "379D",
+      "completed": 800,
+      "nominalClt": 1600,
+      "CPU": 400,
+      "RawFrameCPU": 400
+    },
+    {
+      "formId": "379E",
+      "completed": 800,
+      "nominalClt": 1600,
+      "CPU": 400,
+      "RawFrameCPU": 400
+    },
+    {
+      "formId": "379F",
+      "completed": 800,
+      "nominalClt": 1600,
+      "CPU": 400,
+      "RawFrameCPU": 400
+    },
+    {
+      "formId": "37AC",
+      "completed": 800,
+      "nominalClt": 1600,
+      "CPU": 400,
+      "RawFrameCPU": 400
+    },
+    {
+      "formId": "37AD",
+      "completed": 800,
+      "nominalClt": 1600,
+      "CPU": 400,
+      "RawFrameCPU": 400
+    },
+    {
+      "formId": "37AE",
+      "completed": 800,
+      "nominalClt": 1600,
+      "CPU": 400,
+      "RawFrameCPU": 400
+    },
+    {
+      "formId": "37AF",
+      "completed": 800,
+      "nominalClt": 1600,
+      "CPU": 400,
+      "RawFrameCPU": 400
+    }
+  ],
+  "observedClt": null,
+  "physicalClt": null,
+  "newUniqueSemanticCoverage": 0,
+  "scope": "register data and bank transfers, PC, no ordinary data access; historical fixture does not assert full CCR"
+}

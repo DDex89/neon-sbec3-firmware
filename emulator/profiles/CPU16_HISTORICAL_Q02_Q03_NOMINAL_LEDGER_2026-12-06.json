@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "scope": "Retrospective aggregate arithmetic of reported historical primary record counts; not execution time, independent clocks, or new CPU coverage. Q02 and Q03 separated; Q03 overlaps prior instruction/state coverage. No cumulative manifest counters or supporting records counted.",
+  "source": {
+    "baseline": "aa1984f1721dd60c5e3ed302baf710b3c7124658",
+    "manifestBlob": "2c4fd09038e22f70fd58418e37c90f563c1611a7",
+    "referenceBlob": "5e7b11c4333fbfa7fd2fd2fb99c96ba800075f14"
+  },
+  "checks": 1340,
+  "distinctFixedIdsAcrossRecords": 248,
+  "records": [
+    {
+      "name": "02-rmw",
+      "phase": "02",
+      "sourceCommit": "7954ff98bd3b6c87aa641644e4c4d75cb6a2d9be",
+      "sourceBlob": "ab0c87050d8177feef2621158fd9d62416bed469",
+      "fixedForms": 99,
+      "nonfixedForms": 0,
+      "fixedRecords": 313632,
+      "nonfixedRecords": 0,
+      "fixedReferenceWeightedSubtotalClt": 2376000,
+      "totalClt": 2376000,
+      "observedClt": null,
+      "referenceCltHistogram": {
+        "4": 9504,
+        "6": 47520,
+        "8": 256608
+      },
+      "nonfixedKinds": {},
+      "supportingRecordsExcluded": 0
+    },
+    {
+      "name": "cpu16_bit_byte_regression",
+      "phase": "02",
+      "sourceCommit": "e2520c2c2110d0c3bf85e21bc0862d630c0f3234",
+      "sourceBlob": "4fdb7a4983048991cee9511f27e90c9c793b7277",
+      "fixedForms": 14,
+      "nonfixedForms": 0,
+      "fixedRecords": 561024,
+      "nonfixedRecords": 0,
+      "fixedReferenceWeightedSubtotalClt": 4488192,
+      "totalClt": 4488192,
+      "observedClt": null,
+      "referenceCltHistogram": {
+        "8": 561024
+      },
+      "nonfixedKinds": {},
+      "supportingRecordsExcluded": 0
+    },
+    {
+      "name": "cpu16_register_unary_regression",
+      "phase": "02",
+      "sourceCommit": "e2520c2c2110d0c3bf85e21bc0862d630c0f3234",
+      "sourceBlob": "4fdb7a4983048991cee9511f27e90c9c793b7277",
+      "fixedForms": 20,
+      "nonfixedForms": 0,
+      "fixedRecords": 25600,
+      "nonfixedRecords": 0,
+      "fixedReferenceWeightedSubtotalClt": 51200,
+      "totalClt": 51200,
+      "observedClt": null,
+      "referenceCltHistogram": {
+        "2": 25600
+      },
+      "nonfixedKinds": {},
+      "supportingRecordsExcluded": 0
+    },
+    {
+      "name": "02-branch",
+      "phase": "02",
+      "sourceCommit": "7e748621b6cb89b1cb923c0f830cd4b6f90c33f9",
+      "sourceBlob": "a5878e9ffcbe5a11a93815430d3135641f665b38",
+      "fixedForms": 4,
+      "nonfixedForms": 42,
+      "fixedRecords": 5376,
+      "nonfixedRecords": 268032,
+      "fixedReferenceWeightedSubtotalClt": 26880,
+      "totalClt": null,
+      "observedClt": null,
+      "referenceCltHistogram": {
+        "2": 1344,
+        "6": 4032
+      },
+      "nonfixedKinds": {
+        "conditional_reference": 37632,
+        "restricted_source_order": 230400
+      },
+      "supportingRecordsExcluded": 0
+    },
+    {
+      "name": "02-arithmetic",
+      "phase": "02",
+      "sourceCommit": "ced5c406592117760944265bd35d31d53a8c8258",
+      "sourceBlob": "d738cb14cd2c817262ed3df6c69ddbac64e242e7",
+      "fixedForms": 22,
+      "nonfixedForms": 0,
+      "fixedRecords": 1585664,
+      "nonfixedRecords": 0,
+      "fixedReferenceWeightedSubtotalClt": 3175424,
+      "totalClt": 3175424,
+      "observedClt": null,
+      "referenceCltHistogram": {
+        "2": 1583616,
+        "4": 2048
+      },
+      "nonfixedKinds": {},
+      "supportingRecordsExcluded": 0
+    },
+    {
+      "name": "02-ccr",
+      "phase": "02",
+      "sourceCommit": "a38cc7f6e990892785f6ba0b5fc9eeea0a5e92d0",
+      "sourceBlob": "38463263bed102cb694d60e14547c3a3faaa0734",
+      "fixedForms": 6,
+      "nonfixedForms": 0,
+      "fixedRecords": 74560,
+      "nonfixedRecords": 0,
+      "fixedReferenceWeightedSubtotalClt": 167168,
+      "totalClt": 167168,
+      "observedClt": null,
+      "referenceCltHistogram": {
+        "2": 65536,
+        "4": 9024
+      },
+      "nonfixedKinds": {},
+      "supportingRecordsExcluded": 0
+    },
+    {
+      "name": "02-stack",
+      "phase": "02",
+      "sourceCommit": "30975e54d83b4d6adeb4aaf3a271fffe0982f7f6",
+      "sourceBlob": "c419205fce76c7c7ea638ebe8903074c595dba1c",
+      "fixedForms": 4,
+      "nonfixedForms": 2,
+      "fixedRecords": 32768,
+      "nonfixedRecords": 8192,
+      "fixedReferenceWeightedSubtotalClt": 163840,
+      "totalClt": null,
+      "observedClt": null,
+      "referenceCltHistogram": {
+        "4": 16384,
+        "6": 16384
+      },
+      "nonfixedKinds": {
+        "parameterized_reference": 8192
+      },
+      "supportingRecordsExcluded": 0
+    },
+    {
+      "name": "02-jump-call",
+      "phase": "02",
+      "sourceCommit": "43583a4c025f06fa76f6eb8e44ea9ca5b7b20f66",
+      "sourceBlob": "c6cf213e4bab4c558e632775a5aafbef2686472c",
+      "fixedForms": 7,
+      "nonfixedForms": 0,
+      "fixedRecords": 1824,
+      "nonfixedRecords": 0,
+      "fixedReferenceWeightedSubtotalClt": 17856,
+      "totalClt": 17856,
+      "observedClt": null,
+      "referenceCltHistogram": {
+        "6": 96,
+        "8": 864,
+        "12": 864
+      },
+      "nonfixedKinds": {},
+      "supportingRecordsExcluded": 864
+    },
+    {
+      "name": "03-rmw-ccr",
+      "phase": "03",
+      "sourceCommit": "b56678e55a8fee28e8fa92152e681eef5945cb78",
+      "sourceBlob": "dfb1f2b1a01f29cd3231cdb39c0b884fa076e6d5",
+      "fixedForms": 141,
+      "nonfixedForms": 0,
+      "fixedRecords": 36096,
+      "nonfixedRecords": 0,
+      "fixedReferenceWeightedSubtotalClt": 245248,
+      "totalClt": 245248,
+      "observedClt": null,
+      "referenceCltHistogram": {
+        "2": 5120,
+        "4": 768,
+        "6": 4864,
+        "8": 25344
+      },
+      "nonfixedKinds": {},
+      "supportingRecordsExcluded": 0
+    },
+    {
+      "name": "03-transfer-integer-ccr",
+      "phase": "03",
+      "sourceCommit": "332d05a3fb41b5b32a46389c476d8acf87d8708c",
+      "sourceBlob": "15bb297b2a9522e0af993c730ac6b41fc215b103",
+      "fixedForms": 50,
+      "nonfixedForms": 0,
+      "fixedRecords": 9472,
+      "nonfixedRecords": 0,
+      "fixedReferenceWeightedSubtotalClt": 38656,
+      "totalClt": 38656,
+      "observedClt": null,
+      "referenceCltHistogram": {
+        "2": 7936,
+        "8": 512,
+        "10": 512,
+        "22": 256,
+        "24": 128,
+        "38": 128
+      },
+      "nonfixedKinds": {},
+      "supportingRecordsExcluded": 0
+    }
+  ],
+  "q02": {
+    "records": 2876672,
+    "fixedRecords": 2600448,
+    "nonfixedRecords": 276224,
+    "fixedSubtotal": 10466560,
+    "supportingRecordsExcluded": 864,
+    "totalClt": null
+  },
+  "q03": {
+    "records": 45568,
+    "fixedRecords": 45568,
+    "nonfixedRecords": 0,
+    "fixedSubtotal": 283904,
+    "supportingRecordsExcluded": 0,
+    "totalClt": 283904
+  },
+  "newCpuExecutions": 0,
+  "newUniqueSemanticCoverage": 0,
+  "nominalIntegrationFormsUnchanged": 41,
+  "observedClt": null
+}

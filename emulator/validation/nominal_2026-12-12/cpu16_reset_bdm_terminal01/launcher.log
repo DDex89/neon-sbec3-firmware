@@ -1,0 +1,1 @@
+CPU16-G05-RESET-BDM-TERMINAL-01-20261212 PASS {'assert': 128, 'reject': 888, 'release': 128, 'vector': 416, 'commit': 16, 'step': 8, 'cases': 128, 'outcomes': {'BDM': 48, 'host_blocked': 48, 'committed': 16, 'HALT': 16}}

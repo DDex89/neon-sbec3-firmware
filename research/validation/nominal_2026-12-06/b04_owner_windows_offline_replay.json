@@ -1,0 +1,86 @@
+{
+  "status": "PASS",
+  "evidence": "Owner-supplied PowerShell stdout and exit code, not an agent-side execution",
+  "platform": "Windows",
+  "python": "3.14.3",
+  "checkout": "e144882f2501e81e5e7acccc484ee7228017003a",
+  "exit_code": 0,
+  "pinned_files": 7,
+  "suites": 4,
+  "histories": 2742,
+  "assertions": 47232,
+  "new_unique_coverage": 0,
+  "reports": {
+    "b04_offline_capture_record.py": {
+      "assertions": 9720,
+      "counts": {
+        "identity": 972,
+        "inclusive_age": 972,
+        "not_yet_visible": 972,
+        "oversize_code": 972,
+        "reverse_time": 972,
+        "stale_by_acquisition": 972,
+        "visible_on_publication": 972,
+        "wrong_basis": 972,
+        "wrong_layer": 972,
+        "wrong_profile": 972
+      },
+      "histories": 972
+    },
+    "test_b04_adc_model.py": {
+      "assertions": 16128,
+      "conversions": 2592,
+      "counts": {
+        "before_publication": 2592,
+        "chunk_invariance": 2592,
+        "completion": 2592,
+        "event_oracle": 2592,
+        "format": 2592,
+        "idle_preservation": 288,
+        "read_retention": 2592,
+        "run_state": 288
+      },
+      "cycles": 1449728,
+      "histories": 288
+    },
+    "test_b04_analog_observation.py": {
+      "assertions": 17496,
+      "counts": {
+        "basis": 1458,
+        "duplicate_time": 1458,
+        "future": 1458,
+        "inclusive_age": 1458,
+        "latest": 1458,
+        "missing": 1458,
+        "old_write": 1458,
+        "other_layer": 1458,
+        "other_quantity": 1458,
+        "profile": 1458,
+        "stale": 1458,
+        "wrong_unit": 1458
+      },
+      "histories": 1458
+    },
+    "test_b04_source_composition.py": {
+      "assertions": 3888,
+      "conversions": 384,
+      "counts": {
+        "ambient_independence": 384,
+        "ambient_not_adc": 384,
+        "capture_not_voltage": 384,
+        "capture_stale": 384,
+        "capture_timestamp": 384,
+        "complete": 24,
+        "held_sample": 384,
+        "input_profile_isolation": 384,
+        "missing_not_zero": 24,
+        "sample_provenance": 384,
+        "source_is_newer": 384,
+        "voltage_unchanged": 384
+      },
+      "histories": 24,
+      "temperature": 96
+    }
+  },
+  "scope": "Offline synthetic component regression only; no native firmware execution or physical qualification."
+}

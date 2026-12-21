@@ -1,0 +1,46 @@
+README.md: OK
+cpu16_reset_contract.py: OK
+cpu16_reset_ingress.py: OK
+first_main_contract.py: OK
+main_execution.py: OK
+reset_handler.py: OK
+run_native.py: OK
+startup_runner.py: OK
+test_main.py: OK
+manifest.json: OK
+run_wsl.sh: OK
+validation.log: OK
+firmware: /tmp/cpu16_clean.L3B4zW/firmware
+PASS CPU 0x22000 warm 0x0 16
+PASS CPU 0x22000 warm 0x7f00 16
+PASS CPU 0x22000 power_on 0x0 16
+PASS CPU 0x22000 power_on 0x7f00 16
+PASS CPU 0x2fffa warm 0x0 16
+PASS CPU 0x2fffa warm 0x7f00 16
+PASS CPU 0x2fffa power_on 0x0 16
+PASS CPU 0x2fffa power_on 0x7f00 16
+PASS CPU 0x8fffc warm 0x0 16
+PASS CPU 0x8fffc warm 0x7f00 16
+PASS CPU 0x8fffc power_on 0x0 16
+PASS CPU 0x8fffc power_on 0x7f00 16
+PASS CPU 0xe1000 warm 0x0 16
+PASS CPU 0xe1000 warm 0x7f00 16
+PASS CPU 0xe1000 power_on 0x0 16
+PASS CPU 0xe1000 power_on 0x7f00 16
+PASS RawFrameCPU 0x22000 warm 0x0 16
+PASS RawFrameCPU 0x22000 warm 0x7f00 16
+PASS RawFrameCPU 0x22000 power_on 0x0 16
+PASS RawFrameCPU 0x22000 power_on 0x7f00 16
+PASS RawFrameCPU 0x2fffa warm 0x0 16
+PASS RawFrameCPU 0x2fffa warm 0x7f00 16
+PASS RawFrameCPU 0x2fffa power_on 0x0 16
+PASS RawFrameCPU 0x2fffa power_on 0x7f00 16
+PASS RawFrameCPU 0x8fffc warm 0x0 16
+PASS RawFrameCPU 0x8fffc warm 0x7f00 16
+PASS RawFrameCPU 0x8fffc power_on 0x0 16
+PASS RawFrameCPU 0x8fffc power_on 0x7f00 16
+PASS RawFrameCPU 0xe1000 warm 0x0 16
+PASS RawFrameCPU 0xe1000 warm 0x7f00 16
+PASS RawFrameCPU 0xe1000 power_on 0x0 16
+PASS RawFrameCPU 0xe1000 power_on 0x7f00 16
+FIRST MAIN PASS 32 cases 128 loops 512 main steps; 192 supporting startup steps

@@ -1,0 +1,38 @@
+{
+  "id": "CPU16-G05-IACK-VECTOR-CONTRACT-01-20261212",
+  "status": "CONTRACT_UNIT_PASS",
+  "counts": {
+    "vector_map": 256,
+    "pending": 7,
+    "ack_matrix": 1806,
+    "admission": 1806,
+    "duplicate_ack": 1806,
+    "blocked_fetch": 385,
+    "fetch_word": 8526,
+    "duplicate_fetch": 8526,
+    "fetch_fault": 1421,
+    "bad_fetch": 14210,
+    "immutable": 1421,
+    "fetch_before_ack": 7,
+    "bad_ack": 56,
+    "bad_level": 6,
+    "bad_vector": 5
+  },
+  "assertions": 40244,
+  "runnerSha256": "560d14f54270c844806728afdc9e169a91a0183c0c5577cfbd8c9f8f390479f4",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "newCPUExecutions": 0,
+  "newISAForms": 0,
+  "physicalIackCount": 0,
+  "nominalClt": null,
+  "observedClt": null,
+  "physicalClt": null,
+  "limits": [
+    "normalized exclusive response",
+    "already selected level and caller-established stack/IP phase",
+    "device vector admission is host policy",
+    "no timeout inference",
+    "fetch fault and odd handler blocked without hardware exception claim",
+    "no IARB, physical bus, wake, or stock ROM"
+  ]
+}

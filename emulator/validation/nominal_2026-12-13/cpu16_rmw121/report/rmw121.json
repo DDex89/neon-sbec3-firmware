@@ -1,0 +1,912 @@
+{
+  "id": "CPU16-NOMINAL-RMW121-NATIVE-20261213",
+  "status": "PASS",
+  "firmwareRevision": "afa7bdb4043e2b3341a329a5c1bcca48dba3304e",
+  "runner": {
+    "bytes": 5252,
+    "gitBlob": "db5ca16a85793b67e6104c72835fd773ee4af38a",
+    "sha256": "ba11072965ce6180f8c848fcd50c186e8c1a9855abf4f403cb7d7490da05dc60"
+  },
+  "inputs": {
+    "cpu16sim.py": {
+      "bytes": 34604,
+      "gitBlob": "f5c4cfb51094d65720a95ce361888025dac3b65c",
+      "sha256": "e25e892c6c3335bcdff2a11519dc8727e1ea3d53041223c1eaa7be21f888f479"
+    },
+    "cpu16frames.py": {
+      "bytes": 5544,
+      "gitBlob": "eb61ab99665496de6c06d94efd42b32c1cb49e58",
+      "sha256": "ffd8ab86932565e82c53d6a0ee9687afcf5d64515006efd54a158621c511701a"
+    },
+    "cpu16.py": {
+      "bytes": 3471,
+      "gitBlob": "9da4a5068bda97cd35f7b0f7556c166edeee2085",
+      "sha256": "b4f2055a5c6beb8e3e8428bfd698806967778ee0251c32931803bf4dd173554b"
+    },
+    "cpu16_isa.json": {
+      "bytes": 61963,
+      "gitBlob": "63f0b9ba88564ec65ea8768e58d8545180a14047",
+      "sha256": "21282fd2a52d9b0154bedbe3c6099a89894c5b79b00e6c7f53bca81b8a39d96f"
+    },
+    "cpu16_q03_rmw_ccr_regression.py": {
+      "bytes": 5133,
+      "gitBlob": "ea155bd27c77e615354c9cf387cd7ca31f62a3e4",
+      "sha256": "bec0e6425097a2efaa181e8e0064b2441dc0900dd83fa15f7f32d623685db513"
+    },
+    "cpu16_rmw_halfcarry_regression.py": {
+      "bytes": 3957,
+      "gitBlob": "358388032087cf4cf1b9f9e4230a852634038a7c",
+      "sha256": "b57da334ba9dabc6a367870788c931601c3683d320987f21e78870b02f9fd1f1"
+    },
+    "cpu16_memory_regression.py": {
+      "bytes": 4872,
+      "gitBlob": "dcb7be8b64589e401dcf19a9725eb3d89d525b84",
+      "sha256": "df8606caa92b86dd645dc177a7bf7d0e46bd237744922ddcdd2180d7ccc48d11"
+    },
+    "selection": {
+      "bytes": 24213,
+      "gitBlob": "a34606f75818e292b56a06163f74fa0b4844e613",
+      "sha256": "4530313b07b18d054484e2377c07a08faa4a58e0d3ae992d6dc548da60a3be58"
+    }
+  },
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "forms": 121,
+  "instructionSteps": 30976,
+  "nominalClt": 235008,
+  "historicalHistogramMatches": 121,
+  "priorForms": 582,
+  "overlap": 0,
+  "prospectiveCumulativeForms": 703,
+  "completedByForm": [
+    {
+      "formId": "00",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "01",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "02",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "03",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "04",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "05",
+      "completed": 256,
+      "nominalClt": 1024,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "06",
+      "completed": 256,
+      "nominalClt": 1536,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "0C",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "0D",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "0E",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "0F",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "10",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "11",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "12",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "13",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "14",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "15",
+      "completed": 256,
+      "nominalClt": 1024,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "16",
+      "completed": 256,
+      "nominalClt": 1536,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "1700",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "1701",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "1702",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "1703",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "1704",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "1705",
+      "completed": 256,
+      "nominalClt": 1536,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "1706",
+      "completed": 256,
+      "nominalClt": 1536,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "170C",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "170D",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "170E",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "170F",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "1710",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "1711",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "1712",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "1713",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "1714",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "1715",
+      "completed": 256,
+      "nominalClt": 1536,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "1716",
+      "completed": 256,
+      "nominalClt": 1536,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "171C",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "171D",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "171E",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "171F",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "1720",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "1721",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "1722",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "1723",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "1724",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "1725",
+      "completed": 256,
+      "nominalClt": 1536,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "1726",
+      "completed": 256,
+      "nominalClt": 1536,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "172C",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "172D",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "172E",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "172F",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "1730",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "1731",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "1732",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "1733",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "1734",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "1735",
+      "completed": 256,
+      "nominalClt": 1536,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "1736",
+      "completed": 256,
+      "nominalClt": 1536,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "173C",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "173D",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "173E",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "173F",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "1C",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "1D",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "1E",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "1F",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "20",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "21",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "22",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "23",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "24",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "25",
+      "completed": 256,
+      "nominalClt": 1024,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "26",
+      "completed": 256,
+      "nominalClt": 1536,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "2700",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "2701",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "2702",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "2703",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "2704",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "2705",
+      "completed": 256,
+      "nominalClt": 1536,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "2706",
+      "completed": 256,
+      "nominalClt": 1536,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "270C",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "270D",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "270E",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "270F",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "2710",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "2711",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "2712",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "2713",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "2714",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "2715",
+      "completed": 256,
+      "nominalClt": 1536,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "2716",
+      "completed": 256,
+      "nominalClt": 1536,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "271C",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "271D",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "271E",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "271F",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "2720",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "2721",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "2722",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "2723",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "2724",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "2725",
+      "completed": 256,
+      "nominalClt": 1536,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "2726",
+      "completed": 256,
+      "nominalClt": 1536,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "272C",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "272D",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "272E",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "272F",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "2730",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "2731",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "2732",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "2733",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "2734",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "2735",
+      "completed": 256,
+      "nominalClt": 1536,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "2736",
+      "completed": 256,
+      "nominalClt": 1536,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "273C",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "273D",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "273E",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "273F",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "2C",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "2D",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "2E",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    },
+    {
+      "formId": "2F",
+      "completed": 256,
+      "nominalClt": 2048,
+      "CPU": 128,
+      "RawFrameCPU": 128
+    }
+  ],
+  "observedClt": null,
+  "physicalClt": null,
+  "newUniqueSemanticCoverage": 0
+}

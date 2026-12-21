@@ -1,0 +1,45 @@
+=== RECOVER LOCAL SOURCES ===
+LOCAL PIN PASS: cpu16.py 05_CPU16_LPSTOP_CPU_INTEGRATION01_LOCAL_20261212.zip
+LOCAL PIN PASS: cpu16_isa.json 05_CPU16_LPSTOP_CPU_INTEGRATION01_LOCAL_20261212.zip
+LOCAL PIN PASS: cpu16frames.py 05_CPU16_LPSTOP_CPU_INTEGRATION01_LOCAL_20261212.zip
+LOCAL PIN PASS: cpu16sim.py 05_CPU16_LPSTOP_CPU_INTEGRATION01_LOCAL_20261212.zip
+LOCAL PIN PASS: run_entry.py 05_CPU16_LPSTOP_CPU_INTEGRATION01_LOCAL_20261212.zip
+LOCAL PIN PASS: run_reset.py 05_CPU16_RESET_EPOCHS_20261212_225957_352194987.zip
+LOCAL PIN PASS: run_reset_epochs.py 05_CPU16_RESET_EPOCHS_20261212_225957_352194987.zip
+=== DOWNLOAD MISSING BENCH FILES ===
+=== DOWNLOAD MISSING CORE FILES ===
+=== SHA256 VERIFICATION ===
+src/run_reset_epochs.py: OK
+src/run_reset.py: OK
+src/run_entry.py: OK
+core/cpu16sim.py: OK
+core/cpu16frames.py: OK
+core/cpu16.py: OK
+core/cpu16_isa.json: OK
+=== STATIC SYNTAX ===
+STATIC PASS: cpu16sim.py
+STATIC PASS: cpu16frames.py
+STATIC PASS: cpu16.py
+STATIC PASS: run_reset_epochs.py
+STATIC PASS: run_reset.py
+STATIC PASS: run_entry.py
+=== RUN RESET LIFECYCLE ===
+PASS RawFrameCPU LPSTOP warm por partial
+PASS RawFrameCPU LPSTOP warm por blocked
+PASS RawFrameCPU LPSTOP warm por ready
+PASS RawFrameCPU LPSTOP por warm partial
+PASS RawFrameCPU LPSTOP por warm blocked
+PASS RawFrameCPU LPSTOP por warm ready
+PASS RawFrameCPU LPSTOP por por partial
+PASS RawFrameCPU LPSTOP por por blocked
+PASS RawFrameCPU LPSTOP por por ready
+CPU16-G05-RESET-EPOCHS-01-20261212 PASS {'suspend': 48, 'assert': 96, 'reject': 396, 'release': 96, 'vector': 336, 'commit': 64, 'step': 20, 'cases': 48}
+=== INDEPENDENT RESULT VERIFICATION ===
+PASS cases 48
+PASS suspend 48
+PASS assert 96
+PASS release 96
+PASS vector 336
+PASS commit 64
+PASS step 20
+CROSS CORE: 24/24 PASS

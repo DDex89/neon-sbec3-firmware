@@ -1,0 +1,42 @@
+INPUT cpu16sim.py f5c4cfb51094d65720a95ce361888025dac3b65c
+INPUT cpu16frames.py eb61ab99665496de6c06d94efd42b32c1cb49e58
+INPUT cpu16.py 9da4a5068bda97cd35f7b0f7556c166edeee2085
+INPUT cpu16_isa.json 63f0b9ba88564ec65ea8768e58d8545180a14047
+INPUT cpu16_memory_regression.py dcb7be8b64589e401dcf19a9725eb3d89d525b84
+08 BCLR IND16, X 43776 PASS
+09 BSET IND16, X 43776 PASS
+1708 BCLR IND8, X 38016 PASS
+1709 BSET IND8, X 38016 PASS
+1718 BCLR IND8, Y 38016 PASS
+1719 BSET IND8, Y 38016 PASS
+1728 BCLR IND8, Z 38016 PASS
+1729 BSET IND8, Z 38016 PASS
+18 BCLR IND16, Y 43776 PASS
+19 BSET IND16, Y 43776 PASS
+28 BCLR IND16, Z 43776 PASS
+29 BSET IND16, Z 43776 PASS
+38 BCLR EXT 35136 PASS
+39 BSET EXT 35136 PASS
+{
+  "status": "PASS",
+  "forms": 14,
+  "executed_steps": 561024,
+  "per_opcode": {
+    "08": 43776,
+    "09": 43776,
+    "1708": 38016,
+    "1709": 38016,
+    "1718": 38016,
+    "1719": 38016,
+    "1728": 38016,
+    "1729": 38016,
+    "18": 43776,
+    "19": 43776,
+    "28": 43776,
+    "29": 43776,
+    "38": 35136,
+    "39": 35136
+  },
+  "scope": "byte result, whole CCR on selected states, ordinary memory access and index preservation; no timing"
+}
+BITBYTE14 PASS 14 561024 4488192

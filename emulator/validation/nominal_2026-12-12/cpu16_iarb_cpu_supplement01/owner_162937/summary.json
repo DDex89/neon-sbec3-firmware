@@ -1,0 +1,33 @@
+{
+  "id": "CPU16-G05-IARB-CPU-SUPPLEMENT-01-20261212",
+  "status": "PASS",
+  "benchRevision": "8a982650d7342ac78cbe1d7f698f4316d8c49914",
+  "firmwareRevision": "afa7bdb4043e2b3341a329a5c1bcca48dba3304e",
+  "expected": {
+    "cases": 42,
+    "entry": 42,
+    "pending": 42,
+    "terminal_iack": 42,
+    "fetch": 42,
+    "blocked": 28,
+    "ready": 14,
+    "retirement": 28,
+    "reject": 322
+  },
+  "nativeExecuted": true,
+  "newISAForms": 0,
+  "nativeExit": 0,
+  "elapsedSeconds": 3.624,
+  "observed": {
+    "entry": 42,
+    "pending": 42,
+    "reject": 322,
+    "terminal_iack": 42,
+    "fetch": 42,
+    "ready": 14,
+    "retirement": 28,
+    "blocked": 28,
+    "cases": 42
+  },
+  "nativeJsonSha256": "35bddda608bfcc679eac8172e5427c29967f4adc7bf274a7ef99cc2090afc125"
+}

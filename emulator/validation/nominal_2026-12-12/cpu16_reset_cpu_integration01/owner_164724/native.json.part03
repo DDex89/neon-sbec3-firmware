@@ -1,0 +1,1129 @@
+e2a26b892355ad459c8a8176b332ae3",
+            "new": null
+          },
+          "address": 4,
+          "word": 8192
+        },
+        {
+          "event": "vector",
+          "state": {
+            "reset": {
+              "epoch": 2,
+              "kind": "por",
+              "ccr": 32992,
+              "known": 33023,
+              "phase": "blocked",
+              "words": [
+                2706,
+                4097,
+                8192,
+                13398
+              ],
+              "reason": "odd_pc_unqualified"
+            },
+            "pc": 65532,
+            "sp": 0,
+            "iz": 32768,
+            "k": 0,
+            "ccr": 32992,
+            "steps": 0,
+            "suspended": null,
+            "registers": [
+              4660,
+              43981,
+              13398,
+              30874
+            ],
+            "trace": [
+              [
+                "read",
+                0,
+                2706
+              ],
+              [
+                "read",
+                2,
+                4097
+              ],
+              [
+                "read",
+                4,
+                8192
+              ],
+              [
+                "read",
+                6,
+                13398
+              ]
+            ],
+            "reads": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "writes": [],
+            "memory": "ad4008638072352b5f118fc9ed50bef08e2a26b892355ad459c8a8176b332ae3",
+            "new": null
+          },
+          "address": 6,
+          "word": 13398
+        },
+        {
+          "event": "reject",
+          "state": {
+            "reset": {
+              "epoch": 2,
+              "kind": "por",
+              "ccr": 32992,
+              "known": 33023,
+              "phase": "blocked",
+              "words": [
+                2706,
+                4097,
+                8192,
+                13398
+              ],
+              "reason": "odd_pc_unqualified"
+            },
+            "pc": 65532,
+            "sp": 0,
+            "iz": 32768,
+            "k": 0,
+            "ccr": 32992,
+            "steps": 0,
+            "suspended": null,
+            "registers": [
+              4660,
+              43981,
+              13398,
+              30874
+            ],
+            "trace": [
+              [
+                "read",
+                0,
+                2706
+              ],
+              [
+                "read",
+                2,
+                4097
+              ],
+              [
+                "read",
+                4,
+                8192
+              ],
+              [
+                "read",
+                6,
+                13398
+              ]
+            ],
+            "reads": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "writes": [],
+            "memory": "ad4008638072352b5f118fc9ed50bef08e2a26b892355ad459c8a8176b332ae3",
+            "new": null
+          },
+          "reason": "blocked_commit"
+        },
+        {
+          "event": "reject",
+          "state": {
+            "reset": {
+              "epoch": 2,
+              "kind": "por",
+              "ccr": 32992,
+              "known": 33023,
+              "phase": "blocked",
+              "words": [
+                2706,
+                4097,
+                8192,
+                13398
+              ],
+              "reason": "odd_pc_unqualified"
+            },
+            "pc": 65532,
+            "sp": 0,
+            "iz": 32768,
+            "k": 0,
+            "ccr": 32992,
+            "steps": 0,
+            "suspended": null,
+            "registers": [
+              4660,
+              43981,
+              13398,
+              30874
+            ],
+            "trace": [
+              [
+                "read",
+                0,
+                2706
+              ],
+              [
+                "read",
+                2,
+                4097
+              ],
+              [
+                "read",
+                4,
+                8192
+              ],
+              [
+                "read",
+                6,
+                13398
+              ]
+            ],
+            "reads": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "writes": [],
+            "memory": "ad4008638072352b5f118fc9ed50bef08e2a26b892355ad459c8a8176b332ae3",
+            "new": null
+          },
+          "reason": "blocked_step"
+        },
+        {
+          "event": "reject",
+          "state": {
+            "reset": {
+              "epoch": 2,
+              "kind": "por",
+              "ccr": 32992,
+              "known": 33023,
+              "phase": "blocked",
+              "words": [
+                2706,
+                4097,
+                8192,
+                13398
+              ],
+              "reason": "odd_pc_unqualified"
+            },
+            "pc": 65532,
+            "sp": 0,
+            "iz": 32768,
+            "k": 0,
+            "ccr": 32992,
+            "steps": 0,
+            "suspended": null,
+            "registers": [
+              4660,
+              43981,
+              13398,
+              30874
+            ],
+            "trace": [
+              [
+                "read",
+                0,
+                2706
+              ],
+              [
+                "read",
+                2,
+                4097
+              ],
+              [
+                "read",
+                4,
+                8192
+              ],
+              [
+                "read",
+                6,
+                13398
+              ]
+            ],
+            "reads": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "writes": [],
+            "memory": "ad4008638072352b5f118fc9ed50bef08e2a26b892355ad459c8a8176b332ae3",
+            "new": null
+          },
+          "reason": "blocked_vector"
+        }
+      ],
+      "final": {
+        "reset": {
+          "epoch": 2,
+          "kind": "por",
+          "ccr": 32992,
+          "known": 33023,
+          "phase": "blocked",
+          "words": [
+            2706,
+            4097,
+            8192,
+            13398
+          ],
+          "reason": "odd_pc_unqualified"
+        },
+        "pc": 65532,
+        "sp": 0,
+        "iz": 32768,
+        "k": 0,
+        "ccr": 32992,
+        "steps": 0,
+        "suspended": null,
+        "registers": [
+          4660,
+          43981,
+          13398,
+          30874
+        ],
+        "trace": [
+          [
+            "read",
+            0,
+            2706
+          ],
+          [
+            "read",
+            2,
+            4097
+          ],
+          [
+            "read",
+            4,
+            8192
+          ],
+          [
+            "read",
+            6,
+            13398
+          ]
+        ],
+        "reads": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "writes": [],
+        "memory": "ad4008638072352b5f118fc9ed50bef08e2a26b892355ad459c8a8176b332ae3",
+        "new": null
+      }
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "kind": "por",
+      "case": "odd_sp",
+      "initial": {
+        "reset": null,
+        "pc": 131068,
+        "sp": 589824,
+        "iz": 32768,
+        "k": 4660,
+        "ccr": 21761,
+        "steps": 0,
+        "suspended": null,
+        "registers": [
+          4660,
+          43981,
+          13398,
+          30874
+        ],
+        "trace": [],
+        "reads": [],
+        "writes": [],
+        "memory": "af31c2179170a7394a057b2d3ba4fcbfa89d7a3511e86f69a77a3dbee1846dcb",
+        "new": null
+      },
+      "archived": {
+        "cpu": {
+          "pc": 131068,
+          "sp": 589824,
+          "ccr": 21761,
+          "steps": 0,
+          "registers": [
+            4660,
+            43981,
+            13398,
+            30874,
+            32768,
+            4660
+          ],
+          "trace": [],
+          "reads": [],
+          "writes": [],
+          "recognition": {
+            "epoch": "e1",
+            "m": {
+              "epoch": "e1",
+              "sample_count": 0,
+              "last_asserted": 0,
+              "qualified": 0,
+              "completed": 0,
+              "post_mask_delay": false
+            },
+            "n": {
+              "epoch": "e1",
+              "ip": 0,
+              "samples": 0,
+              "previous": null,
+              "armed": false,
+              "qualified": false,
+              "pending": false,
+              "retired": 0,
+              "delay": false,
+              "acknowledged": 0
+            },
+            "ccr": 21761,
+            "known": 65535,
+            "mode": "running",
+            "window": "boundary",
+            "fault": false,
+            "lpstop_ip": null
+          },
+          "boundary": 0,
+          "revision": 0,
+          "closed": false,
+          "poisoned": false,
+          "frames": []
+        },
+        "ownership": [],
+        "sealed": false
+      },
+      "events": [
+        {
+          "event": "assert",
+          "state": {
+            "reset": {
+              "epoch": 2,
+              "kind": "por",
+              "ccr": 32992,
+              "known": 33023,
+              "phase": "asserted",
+              "words": [],
+              "reason": null
+            },
+            "pc": 65532,
+            "sp": 0,
+            "iz": 32768,
+            "k": 0,
+            "ccr": 32992,
+            "steps": 0,
+            "suspended": null,
+            "registers": [
+              4660,
+              43981,
+              13398,
+              30874
+            ],
+            "trace": [],
+            "reads": [],
+            "writes": [],
+            "memory": "af31c2179170a7394a057b2d3ba4fcbfa89d7a3511e86f69a77a3dbee1846dcb",
+            "new": null
+          }
+        },
+        {
+          "event": "reject",
+          "state": {
+            "reset": {
+              "epoch": 2,
+              "kind": "por",
+              "ccr": 32992,
+              "known": 33023,
+              "phase": "asserted",
+              "words": [],
+              "reason": null
+            },
+            "pc": 65532,
+            "sp": 0,
+            "iz": 32768,
+            "k": 0,
+            "ccr": 32992,
+            "steps": 0,
+            "suspended": null,
+            "registers": [
+              4660,
+              43981,
+              13398,
+              30874
+            ],
+            "trace": [],
+            "reads": [],
+            "writes": [],
+            "memory": "af31c2179170a7394a057b2d3ba4fcbfa89d7a3511e86f69a77a3dbee1846dcb",
+            "new": null
+          },
+          "reason": "before_release"
+        },
+        {
+          "event": "reject",
+          "state": {
+            "reset": {
+              "epoch": 2,
+              "kind": "por",
+              "ccr": 32992,
+              "known": 33023,
+              "phase": "asserted",
+              "words": [],
+              "reason": null
+            },
+            "pc": 65532,
+            "sp": 0,
+            "iz": 32768,
+            "k": 0,
+            "ccr": 32992,
+            "steps": 0,
+            "suspended": null,
+            "registers": [
+              4660,
+              43981,
+              13398,
+              30874
+            ],
+            "trace": [],
+            "reads": [],
+            "writes": [],
+            "memory": "af31c2179170a7394a057b2d3ba4fcbfa89d7a3511e86f69a77a3dbee1846dcb",
+            "new": null
+          },
+          "reason": "asserted_step"
+        },
+        {
+          "event": "release",
+          "state": {
+            "reset": {
+              "epoch": 2,
+              "kind": "por",
+              "ccr": 32992,
+              "known": 33023,
+              "phase": "vectors",
+              "words": [],
+              "reason": null
+            },
+            "pc": 65532,
+            "sp": 0,
+            "iz": 32768,
+            "k": 0,
+            "ccr": 32992,
+            "steps": 0,
+            "suspended": null,
+            "registers": [
+              4660,
+              43981,
+              13398,
+              30874
+            ],
+            "trace": [],
+            "reads": [],
+            "writes": [],
+            "memory": "af31c2179170a7394a057b2d3ba4fcbfa89d7a3511e86f69a77a3dbee1846dcb",
+            "new": null
+          }
+        },
+        {
+          "event": "reject",
+          "state": {
+            "reset": {
+              "epoch": 2,
+              "kind": "por",
+              "ccr": 32992,
+              "known": 33023,
+              "phase": "vectors",
+              "words": [],
+              "reason": null
+            },
+            "pc": 65532,
+            "sp": 0,
+            "iz": 32768,
+            "k": 0,
+            "ccr": 32992,
+            "steps": 0,
+            "suspended": null,
+            "registers": [
+              4660,
+              43981,
+              13398,
+              30874
+            ],
+            "trace": [],
+            "reads": [],
+            "writes": [],
+            "memory": "af31c2179170a7394a057b2d3ba4fcbfa89d7a3511e86f69a77a3dbee1846dcb",
+            "new": null
+          },
+          "reason": "duplicate_release"
+        },
+        {
+          "event": "reject",
+          "state": {
+            "reset": {
+              "epoch": 2,
+              "kind": "por",
+              "ccr": 32992,
+              "known": 33023,
+              "phase": "vectors",
+              "words": [],
+              "reason": null
+            },
+            "pc": 65532,
+            "sp": 0,
+            "iz": 32768,
+            "k": 0,
+            "ccr": 32992,
+            "steps": 0,
+            "suspended": null,
+            "registers": [
+              4660,
+              43981,
+              13398,
+              30874
+            ],
+            "trace": [],
+            "reads": [],
+            "writes": [],
+            "memory": "af31c2179170a7394a057b2d3ba4fcbfa89d7a3511e86f69a77a3dbee1846dcb",
+            "new": null
+          },
+          "reason": "out_of_order"
+        },
+        {
+          "event": "vector",
+          "state": {
+            "reset": {
+              "epoch": 2,
+              "kind": "por",
+              "ccr": 32992,
+              "known": 33023,
+              "phase": "vectors",
+              "words": [
+                2706
+              ],
+              "reason": null
+            },
+            "pc": 65532,
+            "sp": 0,
+            "iz": 32768,
+            "k": 0,
+            "ccr": 32992,
+            "steps": 0,
+            "suspended": null,
+            "registers": [
+              4660,
+              43981,
+              13398,
+              30874
+            ],
+            "trace": [
+              [
+                "read",
+                0,
+                2706
+              ]
+            ],
+            "reads": [
+              0,
+              1
+            ],
+            "writes": [],
+            "memory": "af31c2179170a7394a057b2d3ba4fcbfa89d7a3511e86f69a77a3dbee1846dcb",
+            "new": null
+          },
+          "address": 0,
+          "word": 2706
+        },
+        {
+          "event": "vector",
+          "state": {
+            "reset": {
+              "epoch": 2,
+              "kind": "por",
+              "ccr": 32992,
+              "known": 33023,
+              "phase": "vectors",
+              "words": [
+                2706,
+                4096
+              ],
+              "reason": null
+            },
+            "pc": 65532,
+            "sp": 0,
+            "iz": 32768,
+            "k": 0,
+            "ccr": 32992,
+            "steps": 0,
+            "suspended": null,
+            "registers": [
+              4660,
+              43981,
+              13398,
+              30874
+            ],
+            "trace": [
+              [
+                "read",
+                0,
+                2706
+              ],
+              [
+                "read",
+                2,
+                4096
+              ]
+            ],
+            "reads": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "writes": [],
+            "memory": "af31c2179170a7394a057b2d3ba4fcbfa89d7a3511e86f69a77a3dbee1846dcb",
+            "new": null
+          },
+          "address": 2,
+          "word": 4096
+        },
+        {
+          "event": "vector",
+          "state": {
+            "reset": {
+              "epoch": 2,
+              "kind": "por",
+              "ccr": 32992,
+              "known": 33023,
+              "phase": "vectors",
+              "words": [
+                2706,
+                4096,
+                8193
+              ],
+              "reason": null
+            },
+            "pc": 65532,
+            "sp": 0,
+            "iz": 32768,
+            "k": 0,
+            "ccr": 32992,
+            "steps": 0,
+            "suspended": null,
+            "registers": [
+              4660,
+              43981,
+              13398,
+              30874
+            ],
+            "trace": [
+              [
+                "read",
+                0,
+                2706
+              ],
+              [
+                "read",
+                2,
+                4096
+              ],
+              [
+                "read",
+                4,
+                8193
+              ]
+            ],
+            "reads": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "writes": [],
+            "memory": "af31c2179170a7394a057b2d3ba4fcbfa89d7a3511e86f69a77a3dbee1846dcb",
+            "new": null
+          },
+          "address": 4,
+          "word": 8193
+        },
+        {
+          "event": "vector",
+          "state": {
+            "reset": {
+              "epoch": 2,
+              "kind": "por",
+              "ccr": 32992,
+              "known": 33023,
+              "phase": "blocked",
+              "words": [
+                2706,
+                4096,
+                8193,
+                13398
+              ],
+              "reason": "odd_sp_unqualified"
+            },
+            "pc": 65532,
+            "sp": 0,
+            "iz": 32768,
+            "k": 0,
+            "ccr": 32992,
+            "steps": 0,
+            "suspended": null,
+            "registers": [
+              4660,
+              43981,
+              13398,
+              30874
+            ],
+            "trace": [
+              [
+                "read",
+                0,
+                2706
+              ],
+              [
+                "read",
+                2,
+                4096
+              ],
+              [
+                "read",
+                4,
+                8193
+              ],
+              [
+                "read",
+                6,
+                13398
+              ]
+            ],
+            "reads": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "writes": [],
+            "memory": "af31c2179170a7394a057b2d3ba4fcbfa89d7a3511e86f69a77a3dbee1846dcb",
+            "new": null
+          },
+          "address": 6,
+          "word": 13398
+        },
+        {
+          "event": "reject",
+          "state": {
+            "reset": {
+              "epoch": 2,
+              "kind": "por",
+              "ccr": 32992,
+              "known": 33023,
+              "phase": "blocked",
+              "words": [
+                2706,
+                4096,
+                8193,
+                13398
+              ],
+              "reason": "odd_sp_unqualified"
+            },
+            "pc": 65532,
+            "sp": 0,
+            "iz": 32768,
+            "k": 0,
+            "ccr": 32992,
+            "steps": 0,
+            "suspended": null,
+            "registers": [
+              4660,
+              43981,
+              13398,
+              30874
+            ],
+            "trace": [
+              [
+                "read",
+                0,
+                2706
+              ],
+              [
+                "read",
+                2,
+                4096
+              ],
+              [
+                "read",
+                4,
+                8193
+              ],
+              [
+                "read",
+                6,
+                13398
+              ]
+            ],
+            "reads": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "writes": [],
+            "memory": "af31c2179170a7394a057b2d3ba4fcbfa89d7a3511e86f69a77a3dbee1846dcb",
+            "new": null
+          },
+          "reason": "blocked_commit"
+        },
+        {
+          "event": "reject",
+          "state": {
+            "reset": {
+              "epoch": 2,
+              "kind": "por",
+              "ccr": 32992,
+              "known": 33023,
+              "phase": "blocked",
+              "words": [
+                2706,
+                4096,
+                8193,
+                13398
+              ],
+              "reason": "odd_sp_unqualified"
+            },
+            "pc": 65532,
+            "sp": 0,
+            "iz": 32768,
+            "k": 0,
+            "ccr": 32992,
+            "steps": 0,
+            "suspended": null,
+            "registers": [
+              4660,
+              43981,
+              13398,
+              30874
+            ],
+            "trace": [
+              [
+                "read",
+                0,
+                2706
+              ],
+              [
+                "read",
+                2,
+                4096
+              ],
+              [
+                "read",
+                4,
+                8193
+              ],
+              [
+                "read",
+                6,
+                13398
+              ]
+            ],
+            "reads": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "writes": [],
+            "memory": "af31c2179170a7394a057b2d3ba4fcbfa89d7a3511e86f69a77a3dbee1846dcb",
+            "new": null
+          },
+          "reason": "blocked_step"
+        },
+        {
+          "event": "reject",
+          "state": {
+            "reset": {
+              "epoch": 2,
+              "kind": "por",
+              "ccr": 32992,
+              "known": 33023,
+              "phase": "blocked",
+              "words": [
+                2706,
+                4096,
+                8193,
+                13398
+              ],
+              "reason": "odd_sp_unqualified"
+            },
+            "pc": 65532,
+            "sp": 0,
+            "iz": 32768,
+            "k": 0,
+            "ccr": 32992,
+            "steps": 0,
+            "suspended": null,
+            "registers": [
+              4660,
+              43981,
+              13398,
+              30874
+            ],
+            "trace": [
+              [
+                "read",
+                0,
+                2706
+              ],
+              [
+                "read",
+                2,
+                4096
+              ],
+              [
+                "read",
+                4,
+                8193
+              ],
+              [
+                "read",
+                6,
+                13398
+              ]
+            ],
+            "reads": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "writes": [],
+            "memory": "af31c2179170a7394a057b2d3ba4fcbfa89d7a3511e86f69a77a3dbee1846dcb",
+            "new": null
+          },
+          "reason": "blocked_vector"
+        }
+      ],
+      "final": {
+        "reset": {
+          "epoch": 2,
+          "kind": "por",
+          "ccr": 32992,
+          "known": 33023,
+          "phase": "blocked",
+          "words": [
+            2706,
+            4096,
+            8193,
+            13398
+          ],
+          "reason": "odd_sp_unqualified"
+        },
+        "pc": 65532,
+        "sp": 0,
+        "iz": 32768,
+        "k": 0,
+        "ccr": 32992,
+        "steps": 0,
+        "suspended": null,
+        "registers": [
+          4660,
+          43981,
+          13398,
+          30874
+        ],
+        "trace": [
+          [
+            "read",
+            0,
+            2706
+          ],
+          [
+            "read",
+            2,
+            4096
+          ],
+          [
+            "read",
+            4,
+            8193
+          ],
+          [
+            "read",
+            6,
+            13398
+          ]
+        ],
+        "reads": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "writes": [],
+        "memory": "af31c2179170a7394a057b2d3ba4fcbfa89d7a3511e86f69a77a3dbee1846dcb",
+        "new": null
+      }
+    }
+  ],
+  "newISAForms": 0,
+  "physicalIackCount": 0,
+  "hardwareWakeCount": 0,
+  "nominalClt": null,
+  "observedClt": null,
+  "physicalClt": null,
+  "rom": null
+}

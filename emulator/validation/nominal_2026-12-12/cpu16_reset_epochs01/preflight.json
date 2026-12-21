@@ -1,0 +1,588 @@
+{
+  "id": "CPU16-G05-RESET-EPOCHS-01-20261212",
+  "status": "PREFLIGHT_PASS",
+  "runnerSha256": "225ae07894bd4f722eb208a03c6ba1c32110d19c6f1a908c6fad805b16cb1bce",
+  "pins": {
+    "run_reset.py": "3e31af153ced9bf53c126a551d4caac0191ae1abd60d197599b5a33cbd978a9d",
+    "run_entry.py": "7efb805b96f741ff216e908b1f7a9b6043f2487b3ec4d848c91ccd479f44de50"
+  },
+  "checks": {
+    "held_assertion": 12,
+    "pre_release": 12,
+    "stale_release": 12,
+    "word": 80,
+    "premature_commit": 8,
+    "epoch": 12,
+    "old_epoch": 12,
+    "foreign_epoch": 12,
+    "commit": 16,
+    "known_gate": 12,
+    "duplicate_commit": 12,
+    "fault": 4
+  },
+  "assertions": 204,
+  "matrix": [
+    {
+      "first": "warm",
+      "second": "warm",
+      "path": "partial",
+      "final": {
+        "epoch": 2,
+        "revision": 11,
+        "committed": true,
+        "reset": {
+          "epoch": 2,
+          "kind": "warm",
+          "ccr": 54754,
+          "known": 65535,
+          "phase": "ready",
+          "words": [
+            2706,
+            4096,
+            8192,
+            13398
+          ],
+          "reason": null
+        },
+        "history": [
+          {
+            "epoch": 1,
+            "kind": "warm",
+            "ccr": 54752,
+            "known": 65535,
+            "phase": "vectors",
+            "words": [
+              2706,
+              4096
+            ],
+            "reason": null
+          }
+        ]
+      },
+      "projection": {
+        "pc": 135168,
+        "sp": 598016,
+        "iz": 13398,
+        "k": 10,
+        "ccr": 54754,
+        "known": 65535
+      }
+    },
+    {
+      "first": "warm",
+      "second": "warm",
+      "path": "blocked",
+      "final": {
+        "epoch": 2,
+        "revision": 12,
+        "committed": true,
+        "reset": {
+          "epoch": 2,
+          "kind": "warm",
+          "ccr": 54754,
+          "known": 65535,
+          "phase": "ready",
+          "words": [
+            2706,
+            4096,
+            8192,
+            13398
+          ],
+          "reason": null
+        },
+        "history": [
+          {
+            "epoch": 1,
+            "kind": "warm",
+            "ccr": 54752,
+            "known": 65535,
+            "phase": "blocked",
+            "words": [
+              2706,
+              4096
+            ],
+            "reason": "reset_vector_fault_unqualified"
+          }
+        ]
+      },
+      "projection": {
+        "pc": 135168,
+        "sp": 598016,
+        "iz": 13398,
+        "k": 10,
+        "ccr": 54754,
+        "known": 65535
+      }
+    },
+    {
+      "first": "warm",
+      "second": "warm",
+      "path": "ready",
+      "final": {
+        "epoch": 2,
+        "revision": 14,
+        "committed": true,
+        "reset": {
+          "epoch": 2,
+          "kind": "warm",
+          "ccr": 54754,
+          "known": 65535,
+          "phase": "ready",
+          "words": [
+            2706,
+            4096,
+            8192,
+            13398
+          ],
+          "reason": null
+        },
+        "history": [
+          {
+            "epoch": 1,
+            "kind": "warm",
+            "ccr": 54754,
+            "known": 65535,
+            "phase": "ready",
+            "words": [
+              2706,
+              4096,
+              8192,
+              13398
+            ],
+            "reason": null
+          }
+        ]
+      },
+      "projection": {
+        "pc": 135168,
+        "sp": 598016,
+        "iz": 13398,
+        "k": 10,
+        "ccr": 54754,
+        "known": 65535
+      }
+    },
+    {
+      "first": "warm",
+      "second": "por",
+      "path": "partial",
+      "final": {
+        "epoch": 2,
+        "revision": 11,
+        "committed": true,
+        "reset": {
+          "epoch": 2,
+          "kind": "por",
+          "ccr": 32994,
+          "known": 33023,
+          "phase": "ready",
+          "words": [
+            2706,
+            4096,
+            8192,
+            13398
+          ],
+          "reason": null
+        },
+        "history": [
+          {
+            "epoch": 1,
+            "kind": "warm",
+            "ccr": 54752,
+            "known": 65535,
+            "phase": "vectors",
+            "words": [
+              2706,
+              4096
+            ],
+            "reason": null
+          }
+        ]
+      },
+      "projection": {
+        "pc": 135168,
+        "sp": 598016,
+        "iz": 13398,
+        "k": 10,
+        "ccr": 32994,
+        "known": 33023
+      }
+    },
+    {
+      "first": "warm",
+      "second": "por",
+      "path": "blocked",
+      "final": {
+        "epoch": 2,
+        "revision": 12,
+        "committed": true,
+        "reset": {
+          "epoch": 2,
+          "kind": "por",
+          "ccr": 32994,
+          "known": 33023,
+          "phase": "ready",
+          "words": [
+            2706,
+            4096,
+            8192,
+            13398
+          ],
+          "reason": null
+        },
+        "history": [
+          {
+            "epoch": 1,
+            "kind": "warm",
+            "ccr": 54752,
+            "known": 65535,
+            "phase": "blocked",
+            "words": [
+              2706,
+              4096
+            ],
+            "reason": "reset_vector_fault_unqualified"
+          }
+        ]
+      },
+      "projection": {
+        "pc": 135168,
+        "sp": 598016,
+        "iz": 13398,
+        "k": 10,
+        "ccr": 32994,
+        "known": 33023
+      }
+    },
+    {
+      "first": "warm",
+      "second": "por",
+      "path": "ready",
+      "final": {
+        "epoch": 2,
+        "revision": 14,
+        "committed": true,
+        "reset": {
+          "epoch": 2,
+          "kind": "por",
+          "ccr": 32994,
+          "known": 33023,
+          "phase": "ready",
+          "words": [
+            2706,
+            4096,
+            8192,
+            13398
+          ],
+          "reason": null
+        },
+        "history": [
+          {
+            "epoch": 1,
+            "kind": "warm",
+            "ccr": 54754,
+            "known": 65535,
+            "phase": "ready",
+            "words": [
+              2706,
+              4096,
+              8192,
+              13398
+            ],
+            "reason": null
+          }
+        ]
+      },
+      "projection": {
+        "pc": 135168,
+        "sp": 598016,
+        "iz": 13398,
+        "k": 10,
+        "ccr": 32994,
+        "known": 33023
+      }
+    },
+    {
+      "first": "por",
+      "second": "warm",
+      "path": "partial",
+      "final": {
+        "epoch": 2,
+        "revision": 11,
+        "committed": true,
+        "reset": {
+          "epoch": 2,
+          "kind": "warm",
+          "ccr": 32994,
+          "known": 33023,
+          "phase": "ready",
+          "words": [
+            2706,
+            4096,
+            8192,
+            13398
+          ],
+          "reason": null
+        },
+        "history": [
+          {
+            "epoch": 1,
+            "kind": "por",
+            "ccr": 32992,
+            "known": 33023,
+            "phase": "vectors",
+            "words": [
+              2706,
+              4096
+            ],
+            "reason": null
+          }
+        ]
+      },
+      "projection": {
+        "pc": 135168,
+        "sp": 598016,
+        "iz": 13398,
+        "k": 10,
+        "ccr": 32994,
+        "known": 33023
+      }
+    },
+    {
+      "first": "por",
+      "second": "warm",
+      "path": "blocked",
+      "final": {
+        "epoch": 2,
+        "revision": 12,
+        "committed": true,
+        "reset": {
+          "epoch": 2,
+          "kind": "warm",
+          "ccr": 32994,
+          "known": 33023,
+          "phase": "ready",
+          "words": [
+            2706,
+            4096,
+            8192,
+            13398
+          ],
+          "reason": null
+        },
+        "history": [
+          {
+            "epoch": 1,
+            "kind": "por",
+            "ccr": 32992,
+            "known": 33023,
+            "phase": "blocked",
+            "words": [
+              2706,
+              4096
+            ],
+            "reason": "reset_vector_fault_unqualified"
+          }
+        ]
+      },
+      "projection": {
+        "pc": 135168,
+        "sp": 598016,
+        "iz": 13398,
+        "k": 10,
+        "ccr": 32994,
+        "known": 33023
+      }
+    },
+    {
+      "first": "por",
+      "second": "warm",
+      "path": "ready",
+      "final": {
+        "epoch": 2,
+        "revision": 14,
+        "committed": true,
+        "reset": {
+          "epoch": 2,
+          "kind": "warm",
+          "ccr": 32994,
+          "known": 33023,
+          "phase": "ready",
+          "words": [
+            2706,
+            4096,
+            8192,
+            13398
+          ],
+          "reason": null
+        },
+        "history": [
+          {
+            "epoch": 1,
+            "kind": "por",
+            "ccr": 32994,
+            "known": 33023,
+            "phase": "ready",
+            "words": [
+              2706,
+              4096,
+              8192,
+              13398
+            ],
+            "reason": null
+          }
+        ]
+      },
+      "projection": {
+        "pc": 135168,
+        "sp": 598016,
+        "iz": 13398,
+        "k": 10,
+        "ccr": 32994,
+        "known": 33023
+      }
+    },
+    {
+      "first": "por",
+      "second": "por",
+      "path": "partial",
+      "final": {
+        "epoch": 2,
+        "revision": 11,
+        "committed": true,
+        "reset": {
+          "epoch": 2,
+          "kind": "por",
+          "ccr": 32994,
+          "known": 33023,
+          "phase": "ready",
+          "words": [
+            2706,
+            4096,
+            8192,
+            13398
+          ],
+          "reason": null
+        },
+        "history": [
+          {
+            "epoch": 1,
+            "kind": "por",
+            "ccr": 32992,
+            "known": 33023,
+            "phase": "vectors",
+            "words": [
+              2706,
+              4096
+            ],
+            "reason": null
+          }
+        ]
+      },
+      "projection": {
+        "pc": 135168,
+        "sp": 598016,
+        "iz": 13398,
+        "k": 10,
+        "ccr": 32994,
+        "known": 33023
+      }
+    },
+    {
+      "first": "por",
+      "second": "por",
+      "path": "blocked",
+      "final": {
+        "epoch": 2,
+        "revision": 12,
+        "committed": true,
+        "reset": {
+          "epoch": 2,
+          "kind": "por",
+          "ccr": 32994,
+          "known": 33023,
+          "phase": "ready",
+          "words": [
+            2706,
+            4096,
+            8192,
+            13398
+          ],
+          "reason": null
+        },
+        "history": [
+          {
+            "epoch": 1,
+            "kind": "por",
+            "ccr": 32992,
+            "known": 33023,
+            "phase": "blocked",
+            "words": [
+              2706,
+              4096
+            ],
+            "reason": "reset_vector_fault_unqualified"
+          }
+        ]
+      },
+      "projection": {
+        "pc": 135168,
+        "sp": 598016,
+        "iz": 13398,
+        "k": 10,
+        "ccr": 32994,
+        "known": 33023
+      }
+    },
+    {
+      "first": "por",
+      "second": "por",
+      "path": "ready",
+      "final": {
+        "epoch": 2,
+        "revision": 14,
+        "committed": true,
+        "reset": {
+          "epoch": 2,
+          "kind": "por",
+          "ccr": 32994,
+          "known": 33023,
+          "phase": "ready",
+          "words": [
+            2706,
+            4096,
+            8192,
+            13398
+          ],
+          "reason": null
+        },
+        "history": [
+          {
+            "epoch": 1,
+            "kind": "por",
+            "ccr": 32994,
+            "known": 33023,
+            "phase": "ready",
+            "words": [
+              2706,
+              4096,
+              8192,
+              13398
+            ],
+            "reason": null
+          }
+        ]
+      },
+      "projection": {
+        "pc": 135168,
+        "sp": 598016,
+        "iz": 13398,
+        "k": 10,
+        "ccr": 32994,
+        "known": 33023
+      }
+    }
+  ],
+  "newCPUExecutions": 0,
+  "newISAForms": 0
+}

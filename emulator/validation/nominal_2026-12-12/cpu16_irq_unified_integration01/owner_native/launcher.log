@@ -1,0 +1,73 @@
+Fetching ECU-Test-Bench @ cf15f62772cea1d27f748172f3a6253316f31923
+From https://github.com/DDex89/ECU-Test-Bench
+ * branch            cf15f62772cea1d27f748172f3a6253316f31923 -> FETCH_HEAD
+Fetching neon-sbec3-firmware @ afa7bdb4043e2b3341a329a5c1bcca48dba3304e
+From https://github.com/DDex89/neon-sbec3-firmware
+ * branch            afa7bdb4043e2b3341a329a5c1bcca48dba3304e -> FETCH_HEAD
+7afa2f4beff41645064b8654fb8bd5b9c7a5569460f82ff8cda2da0ee4b49f46  /mnt/c/Users/HellF/AppData/Local/Temp/cpu16_unified.mengECcZ/src/run_unified.py
+/mnt/c/Users/HellF/AppData/Local/Temp/cpu16_unified.mengECcZ/src/run_arbitration.py: OK
+/mnt/c/Users/HellF/AppData/Local/Temp/cpu16_unified.mengECcZ/src/run_irq.py: OK
+/mnt/c/Users/HellF/AppData/Local/Temp/cpu16_unified.mengECcZ/src/run_irq7_contract.py: OK
+/mnt/c/Users/HellF/AppData/Local/Temp/cpu16_unified.mengECcZ/src/run_requal.py: OK
+/mnt/c/Users/HellF/AppData/Local/Temp/cpu16_unified.mengECcZ/src/run_integration.py: OK
+/mnt/c/Users/HellF/AppData/Local/Temp/cpu16_unified.mengECcZ/src/run_iack.py: OK
+/mnt/c/Users/HellF/AppData/Local/Temp/cpu16_unified.mengECcZ/src/run_entry.py: OK
+PASS CPU irq1_avec
+PASS CPU irq1_device
+PASS CPU irq1_berr
+PASS CPU irq2_avec
+PASS CPU irq2_device
+PASS CPU irq2_berr
+PASS CPU irq3_avec
+PASS CPU irq3_device
+PASS CPU irq3_berr
+PASS CPU irq4_avec
+PASS CPU irq4_device
+PASS CPU irq4_berr
+PASS CPU irq5_avec
+PASS CPU irq5_device
+PASS CPU irq5_berr
+PASS CPU irq6_avec
+PASS CPU irq6_device
+PASS CPU irq6_berr
+PASS CPU irq7_avec
+PASS CPU irq7_device
+PASS CPU irq7_berr
+PASS CPU held_irq7
+PASS CPU nested_irq3_irq7
+PASS CPU stale_priority
+PASS CPU masked
+PASS CPU reserved
+PASS CPU odd
+PASS CPU fetch_fault
+PASS RawFrameCPU irq1_avec
+PASS RawFrameCPU irq1_device
+PASS RawFrameCPU irq1_berr
+PASS RawFrameCPU irq2_avec
+PASS RawFrameCPU irq2_device
+PASS RawFrameCPU irq2_berr
+PASS RawFrameCPU irq3_avec
+PASS RawFrameCPU irq3_device
+PASS RawFrameCPU irq3_berr
+PASS RawFrameCPU irq4_avec
+PASS RawFrameCPU irq4_device
+PASS RawFrameCPU irq4_berr
+PASS RawFrameCPU irq5_avec
+PASS RawFrameCPU irq5_device
+PASS RawFrameCPU irq5_berr
+PASS RawFrameCPU irq6_avec
+PASS RawFrameCPU irq6_device
+PASS RawFrameCPU irq6_berr
+PASS RawFrameCPU irq7_avec
+PASS RawFrameCPU irq7_device
+PASS RawFrameCPU irq7_berr
+PASS RawFrameCPU held_irq7
+PASS RawFrameCPU nested_irq3_irq7
+PASS RawFrameCPU stale_priority
+PASS RawFrameCPU masked
+PASS RawFrameCPU reserved
+PASS RawFrameCPU odd
+PASS RawFrameCPU fetch_fault
+CPU16-G05-IRQ-UNIFIED-INTEGRATION-01-20261212 PASS {'sample': 226, 'offer': 106, 'frame': 58, 'iack': 116, 'fetch': 56, 'step': 104, 'reject': 206, 'cases': 56, 'events': 872, 'ready': 52, 'blocked': 6}
+Independent reconciliation PASS: {'sample': 226, 'offer': 106, 'frame': 58, 'reject': 206, 'iack': 116, 'fetch': 56, 'step': 104}
+28 matched CPU pairs

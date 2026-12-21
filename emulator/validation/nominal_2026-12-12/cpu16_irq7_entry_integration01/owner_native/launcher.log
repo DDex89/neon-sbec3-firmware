@@ -1,0 +1,32 @@
+=== Fetching ECU-Test-Bench @ 7301de70c77565bacee8456a04f3de356d23e30b ===
+From https://github.com/DDex89/ECU-Test-Bench
+ * branch            7301de70c77565bacee8456a04f3de356d23e30b -> FETCH_HEAD
+=== Fetching neon-sbec3-firmware @ afa7bdb4043e2b3341a329a5c1bcca48dba3304e ===
+From https://github.com/DDex89/neon-sbec3-firmware
+ * branch            afa7bdb4043e2b3341a329a5c1bcca48dba3304e -> FETCH_HEAD
+/mnt/c/Users/HellF/AppData/Local/Temp/cpu16_bridge.kpUCR7TP/src/run_entry.py: OK
+/mnt/c/Users/HellF/AppData/Local/Temp/cpu16_bridge.kpUCR7TP/src/run_arbitration.py: OK
+/mnt/c/Users/HellF/AppData/Local/Temp/cpu16_bridge.kpUCR7TP/src/run_irq.py: OK
+/mnt/c/Users/HellF/AppData/Local/Temp/cpu16_bridge.kpUCR7TP/src/run_irq7_contract.py: OK
+/mnt/c/Users/HellF/AppData/Local/Temp/cpu16_bridge.kpUCR7TP/src/run_requal.py: OK
+e207643d86d5e26019b03375a516eab22726825ca05605be9ba2312ce3b653e3  /mnt/c/Users/HellF/AppData/Local/Temp/cpu16_bridge.kpUCR7TP/src/run_bridge.py
+PASS CPU held_ip_drop
+PASS CPU held_ip7
+PASS CPU nested_reassert
+PASS CPU stale_priority
+PASS CPU lower_only
+PASS CPU invalid_handler
+PASS CPU suspended
+PASS CPU fault_guard
+PASS CPU fresh_session
+PASS RawFrameCPU held_ip_drop
+PASS RawFrameCPU held_ip7
+PASS RawFrameCPU nested_reassert
+PASS RawFrameCPU stale_priority
+PASS RawFrameCPU lower_only
+PASS RawFrameCPU invalid_handler
+PASS RawFrameCPU suspended
+PASS RawFrameCPU fault_guard
+PASS RawFrameCPU fresh_session
+CPU16-G05-IRQ7-ENTRY-INTEGRATION-01-20261212 PASS {'entry': 16, 'step': 32, 'reject': 18, 'sample': 72, 'offer': 32, 'fault_guard': 2}
+Independent reconciliation PASS {'sample': 72, 'offer': 32, 'entry': 16, 'reject': 18, 'step': 32, 'fault_guard': 2}

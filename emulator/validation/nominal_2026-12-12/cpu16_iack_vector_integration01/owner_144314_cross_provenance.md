@@ -1,0 +1,9 @@
+# Owner 144314 — complete recoverable evidence cross-provenance
+
+Status: NATIVE PASS / DOCUMENTARY VERIFIED / RECOVERABLE PRIMARY EVIDENCE. No additional coverage credit.
+
+Reopened the actual owner 144314 ZIP (SHA-256 a5fa3a0d53e121a284d4a218b9f8deba8a01c3b6f5b25ce026d4fd3bd65cec8b): CRC and all three manifest entries PASS. Exit 0. Original native.json: 4765639 bytes, SHA-256 d5cbc557261d36db47286a0e477963f7b7f2059d32e38a37c49fce16db456a83. The same JSON was separately published in owner_144937 as six ordered segments. Computed each segment's SHA-256 and Git blob SHA-1 directly from the original 144314 attachment, and compared the SHA-256 to owner_144937/REVIEW.md and blob IDs to GitHub file metadata at 9216b2c300ea2060591f7cad70e694bc6e23cda2. Six of six match; this check used Git blob metadata, not a second full download. Separate full reconstruction is documented in owner_attachment_review_144937_independent.md at 66c3498ccfad90bc633042cddf9c68edecb7f0ca.
+
+Original 144314 launcher.log published and read back with matching Git blob 5410f0039edc69d6e30a673996d1e369f150a878 at 2a343c39ba0320372bf1f37a54d014f4db3d923d. Preserve its own manifest and log; do not substitute the later run's log. In a temporary copy of this directory reconstruct the shared JSON into owner_native using the ordered files ../owner_144937/native.json.part00 through part05 (relative to owner_native), then verify the original owner_native/SHA256SUMS.txt. No single native.json blob claimed.
+
+The two owner archives are different provenance records with identical primary JSON, not two independent coverage matrices. No CPU rerun, no physical qualification, no main or aggregate changes. Next gate per latest independent review: bind previously qualified recognition/arbitration to logical IACK/vector entry; IARB remains a separate open gate.

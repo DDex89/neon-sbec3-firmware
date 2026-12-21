@@ -1,0 +1,57 @@
+test_32_case_plan (test_handler.Tests.test_32_case_plan) ... ok
+test_all_double_fixtures (test_handler.Tests.test_all_double_fixtures) ... ok
+test_bad_budget (test_handler.Tests.test_bad_budget) ... ok
+test_bad_count (test_handler.Tests.test_bad_count) ... ok
+test_bad_flags (test_handler.Tests.test_bad_flags) ... ok
+test_bad_marker (test_handler.Tests.test_bad_marker) ... ok
+test_bad_pc (test_handler.Tests.test_bad_pc) ... ok
+test_bad_stack (test_handler.Tests.test_bad_stack) ... ok
+test_bad_suspend (test_handler.Tests.test_bad_suspend) ... ok
+test_bad_write (test_handler.Tests.test_bad_write) ... FAIL
+test_budget_exhausted (test_handler.Tests.test_budget_exhausted) ... ok
+test_cross_bank (test_handler.Tests.test_cross_bank) ... ok
+test_marker_zero_steps (test_handler.Tests.test_marker_zero_steps) ... ok
+test_trace_example (test_handler.Tests.test_trace_example) ... ok
+
+======================================================================
+FAIL: test_bad_write (test_handler.Tests.test_bad_write)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/group05_reset_handler/test_handler.py", line 76, in test_bad_write
+    with self.assertRaisesRegex(AssertionError,'memory change'):scenario(BadWrite,FIXTURES[0],'warm',0)
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: AssertionError not raised
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.032s
+
+FAILED (failures=1)
+test_32_case_plan (test_handler.Tests.test_32_case_plan) ... ok
+test_all_double_fixtures (test_handler.Tests.test_all_double_fixtures) ... ok
+test_bad_budget (test_handler.Tests.test_bad_budget) ... ok
+test_bad_count (test_handler.Tests.test_bad_count) ... ok
+test_bad_flags (test_handler.Tests.test_bad_flags) ... ok
+test_bad_marker (test_handler.Tests.test_bad_marker) ... ok
+test_bad_pc (test_handler.Tests.test_bad_pc) ... ok
+test_bad_stack (test_handler.Tests.test_bad_stack) ... ok
+test_bad_suspend (test_handler.Tests.test_bad_suspend) ... ok
+test_bad_write (test_handler.Tests.test_bad_write) ... ok
+test_budget_exhausted (test_handler.Tests.test_budget_exhausted) ... ok
+test_cross_bank (test_handler.Tests.test_cross_bank) ... ok
+test_marker_zero_steps (test_handler.Tests.test_marker_zero_steps) ... ok
+test_trace_example (test_handler.Tests.test_trace_example) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.040s
+
+OK
+usage: run_native.py [-h] --firmware-repo FIRMWARE_REPO --report REPORT
+
+options:
+  -h, --help            show this help message and exit
+  --firmware-repo FIRMWARE_REPO
+  --report REPORT
+compile 5 PASS; python 3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]
+previous reset native archive: SHA256 5bd4fd0da65e6cfc4cdbede5a50e2298ca47b6d0aacbdb927b2acc6f251bfddf, result hashes 3/3, exit 0, 128 cases, dependency hashes 2/2 match
+git ls-remote: Could not resolve host: github.com; native runner not executed
+native plan: 32 scenarios, 6 steps each = 192, 16 scenarios cross program bank; zero new ISA forms

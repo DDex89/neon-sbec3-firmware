@@ -1,0 +1,2 @@
+firmware=afa7bdb4043e2b3341a329a5c1bcca48dba3304e
+contract=4c5a72b9237cc93b9702cf082d5c92fee3ee0553

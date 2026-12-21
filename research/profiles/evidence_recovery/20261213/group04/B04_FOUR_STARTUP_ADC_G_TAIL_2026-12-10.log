@@ -1,0 +1,10 @@
+Python 3.13.5
+pin cpu16sim.py 6d3b53e241085d4f686af59a06cb5a3c05315d37
+pin cpu16.py 9da4a5068bda97cd35f7b0f7556c166edeee2085
+pin cpu16_isa.json 7cc7427ae08bd042e4ec007aab8f3458257d5742
+ROM 05032017AA 0b6be604c5220be79236bfa92bbccf1e87c4726a52a09708e733f39fa3e980a4 scale fc034a
+PASS both_below ECT=3F->B3 IAT=3F->C4 MAP=C8->C8/52 BARO=5A polls=[2, 3, 4, 5] delay=[3000, 15000, 15000] steps=165278 stop=0D6B6
+PASS missing_scf bounded wait=0D5CE polls=128 steps=15215
+ROM TOTAL 05032017AA [180493, 5, 142, 4, 1]
+TOTAL expected outcomes 2 [steps,requests,polls,completions,bounded_wait] [180493, 5, 142, 4, 1]
+EXIT=0

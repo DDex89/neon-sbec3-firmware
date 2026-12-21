@@ -1,0 +1,23 @@
+{
+  "id": "CPU16-G05-LPSTOP-ADMISSION-01-20261212",
+  "status": "CONTRACT_UNIT_PASS",
+  "checks": {
+    "stop_entry": 32,
+    "maskable_matrix": 512,
+    "saved_ip_invariance": 4096,
+    "irq7_deferred": 512,
+    "nop_not_wake": 512,
+    "withdrawn_request": 512,
+    "invalid": 10
+  },
+  "outcomes": {
+    "remain_stopped": 191,
+    "wake_admitted": 321
+  },
+  "assertions": 6186,
+  "runnerSha256": "67da68d19cdbcbf51093df24428bfef92fc942f469afcfd990521cfa1d123f5b",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "newCPUExecutions": 0,
+  "newISAForms": 0,
+  "physicalWakeCount": 0
+}

@@ -1,0 +1,171 @@
+PIN OK cpu16.py /mnt/c/Users/HellF/Downloads/neon fcc to sbec/neon-sbec3-firmware-aa1984f1721dd60c5e3ed302baf710b3c7124658.zip!neon-sbec3-firmware-aa1984f1721dd60c5e3ed302baf710b3c7124658/tools/cpu16.py
+PIN OK cpu16_isa.json /mnt/c/Users/HellF/Downloads/neon fcc to sbec/neon-sbec3-firmware-aa1984f1721dd60c5e3ed302baf710b3c7124658.zip!neon-sbec3-firmware-aa1984f1721dd60c5e3ed302baf710b3c7124658/tools/cpu16_isa.json
+PIN OK cpu16frames.py /mnt/c/Users/HellF/Downloads/neon fcc to sbec/neon-sbec3-firmware-aa1984f1721dd60c5e3ed302baf710b3c7124658.zip!neon-sbec3-firmware-aa1984f1721dd60c5e3ed302baf710b3c7124658/tools/cpu16frames.py
+PIN OK cpu16sim.py /mnt/c/Users/HellF/Downloads/neon fcc to sbec/neon-sbec3-firmware-aa1984f1721dd60c5e3ed302baf710b3c7124658.zip!neon-sbec3-firmware-aa1984f1721dd60c5e3ed302baf710b3c7124658/tools/cpu16sim.py
+RUN ['git', '-C', '/mnt/c/Users/HellF/Downloads/ECU testbench/p05269854-audit/ecu-test-bench', 'cat-file', '-e', '0876d1578702a6b3ef26aa133def9b97c4156777^{commit}']
+fatal: Not a valid object name 0876d1578702a6b3ef26aa133def9b97c4156777^{commit}
+
+exit 128
+RUN ['git', '-C', '/mnt/c/Users/HellF/Downloads/ECU testbench/p05269854-audit/recore', 'cat-file', '-e', '0876d1578702a6b3ef26aa133def9b97c4156777^{commit}']
+fatal: Not a valid object name 0876d1578702a6b3ef26aa133def9b97c4156777^{commit}
+
+exit 128
+RUN ['git', '-C', '/mnt/c/Users/HellF/Downloads/ECU testbench/p05269854-audit/sbec3', 'cat-file', '-e', '0876d1578702a6b3ef26aa133def9b97c4156777^{commit}']
+fatal: Not a valid object name 0876d1578702a6b3ef26aa133def9b97c4156777^{commit}
+
+exit 128
+RUN ['git', '-C', '/mnt/c/Users/HellF/Desktop/betaflight-2026.6.2/betaflight-git', 'cat-file', '-e', '0876d1578702a6b3ef26aa133def9b97c4156777^{commit}']
+fatal: Not a valid object name 0876d1578702a6b3ef26aa133def9b97c4156777^{commit}
+
+exit 128
+RUN ['git', '-C', '/mnt/c/Users/HellF/Desktop/betaflight-2026.6.2/betaflight-git/lib/modules/APM32F4', 'cat-file', '-e', '0876d1578702a6b3ef26aa133def9b97c4156777^{commit}']
+fatal: Not a valid object name 0876d1578702a6b3ef26aa133def9b97c4156777^{commit}
+
+exit 128
+RUN ['git', '-C', '/mnt/c/Users/HellF/Desktop/betaflight-2026.6.2/betaflight-git/src/config', 'cat-file', '-e', '0876d1578702a6b3ef26aa133def9b97c4156777^{commit}']
+fatal: Not a valid object name 0876d1578702a6b3ef26aa133def9b97c4156777^{commit}
+
+exit 128
+RUN ['git', 'init', '--bare', '-q', '/mnt/c/Users/HellF/AppData/Local/Temp/cpu16_iarb_cpu_t7t8zg_x/ECU-Test-Bench.git']
+exit 0
+RUN ['git', '-C', '/mnt/c/Users/HellF/AppData/Local/Temp/cpu16_iarb_cpu_t7t8zg_x/ECU-Test-Bench.git', 'fetch', '--no-tags', '--depth=1', 'https://github.com/DDex89/ECU-Test-Bench.git', '0876d1578702a6b3ef26aa133def9b97c4156777']
+From https://github.com/DDex89/ECU-Test-Bench
+ * branch            0876d1578702a6b3ef26aa133def9b97c4156777 -> FETCH_HEAD
+
+exit 0
+RUN ['git', '-C', '/mnt/c/Users/HellF/AppData/Local/Temp/cpu16_iarb_cpu_t7t8zg_x/ECU-Test-Bench.git', 'show', '0876d1578702a6b3ef26aa133def9b97c4156777:validation/nominal_2026-12-12/cpu16_iarb_unified_cpu01/run_composite.py']
+exit 0
+PIN OK run_composite.py ECU-Test-Bench@0876d1578702a6b3ef26aa133def9b97c4156777
+RUN ['git', '-C', '/mnt/c/Users/HellF/AppData/Local/Temp/cpu16_iarb_cpu_t7t8zg_x/ECU-Test-Bench.git', 'show', '0876d1578702a6b3ef26aa133def9b97c4156777:validation/nominal_2026-12-12/cpu16_irq_unified_integration01/run_unified.py']
+exit 0
+PIN OK run_unified.py ECU-Test-Bench@0876d1578702a6b3ef26aa133def9b97c4156777
+RUN ['git', '-C', '/mnt/c/Users/HellF/AppData/Local/Temp/cpu16_iarb_cpu_t7t8zg_x/ECU-Test-Bench.git', 'show', '0876d1578702a6b3ef26aa133def9b97c4156777:validation/nominal_2026-12-12/cpu16_iarb_iack_integration01/run_ownership.py']
+exit 0
+PIN OK run_ownership.py ECU-Test-Bench@0876d1578702a6b3ef26aa133def9b97c4156777
+RUN ['git', '-C', '/mnt/c/Users/HellF/AppData/Local/Temp/cpu16_iarb_cpu_t7t8zg_x/ECU-Test-Bench.git', 'show', '0876d1578702a6b3ef26aa133def9b97c4156777:validation/nominal_2026-12-12/cpu16_iarb_contract01/run_iarb.py']
+exit 0
+PIN OK run_iarb.py ECU-Test-Bench@0876d1578702a6b3ef26aa133def9b97c4156777
+RUN ['git', '-C', '/mnt/c/Users/HellF/AppData/Local/Temp/cpu16_iarb_cpu_t7t8zg_x/ECU-Test-Bench.git', 'show', '0876d1578702a6b3ef26aa133def9b97c4156777:validation/nominal_2026-12-12/cpu16_irq_arbitration_contract01/run_arbitration.py']
+exit 0
+PIN OK run_arbitration.py ECU-Test-Bench@0876d1578702a6b3ef26aa133def9b97c4156777
+RUN ['git', '-C', '/mnt/c/Users/HellF/AppData/Local/Temp/cpu16_iarb_cpu_t7t8zg_x/ECU-Test-Bench.git', 'show', '0876d1578702a6b3ef26aa133def9b97c4156777:validation/nominal_2026-12-12/cpu16_irq_recognition_integration01/run_irq.py']
+exit 0
+PIN OK run_irq.py ECU-Test-Bench@0876d1578702a6b3ef26aa133def9b97c4156777
+RUN ['git', '-C', '/mnt/c/Users/HellF/AppData/Local/Temp/cpu16_iarb_cpu_t7t8zg_x/ECU-Test-Bench.git', 'show', '0876d1578702a6b3ef26aa133def9b97c4156777:validation/nominal_2026-12-12/cpu16_irq7_contract01/run_irq7_contract.py']
+exit 0
+PIN OK run_irq7_contract.py ECU-Test-Bench@0876d1578702a6b3ef26aa133def9b97c4156777
+RUN ['git', '-C', '/mnt/c/Users/HellF/AppData/Local/Temp/cpu16_iarb_cpu_t7t8zg_x/ECU-Test-Bench.git', 'show', '0876d1578702a6b3ef26aa133def9b97c4156777:validation/nominal_2026-12-12/cpu16_mmio_fault_requal01/run_requal.py']
+exit 0
+PIN OK run_requal.py ECU-Test-Bench@0876d1578702a6b3ef26aa133def9b97c4156777
+RUN ['git', '-C', '/mnt/c/Users/HellF/AppData/Local/Temp/cpu16_iarb_cpu_t7t8zg_x/ECU-Test-Bench.git', 'show', '0876d1578702a6b3ef26aa133def9b97c4156777:validation/nominal_2026-12-12/cpu16_iack_vector_integration01/run_integration.py']
+exit 0
+PIN OK run_integration.py ECU-Test-Bench@0876d1578702a6b3ef26aa133def9b97c4156777
+RUN ['git', '-C', '/mnt/c/Users/HellF/AppData/Local/Temp/cpu16_iarb_cpu_t7t8zg_x/ECU-Test-Bench.git', 'show', '0876d1578702a6b3ef26aa133def9b97c4156777:validation/nominal_2026-12-12/cpu16_iack_vector_contract01/run_iack.py']
+exit 0
+PIN OK run_iack.py ECU-Test-Bench@0876d1578702a6b3ef26aa133def9b97c4156777
+RUN ['git', '-C', '/mnt/c/Users/HellF/AppData/Local/Temp/cpu16_iarb_cpu_t7t8zg_x/ECU-Test-Bench.git', 'show', '0876d1578702a6b3ef26aa133def9b97c4156777:validation/nominal_2026-12-12/cpu16_irq7_entry01/run_entry.py']
+exit 0
+PIN OK run_entry.py ECU-Test-Bench@0876d1578702a6b3ef26aa133def9b97c4156777
+All 15 pinned source inputs verified
+PASS CPU 1 owner_device
+PASS CPU 1 withdrawal_avec
+PASS CPU 1 zero_spurious
+PASS CPU 1 duplicate
+PASS CPU 1 mixed
+PASS CPU 1 empty
+PASS CPU 1 reserved
+PASS CPU 2 owner_device
+PASS CPU 2 withdrawal_avec
+PASS CPU 2 zero_spurious
+PASS CPU 2 duplicate
+PASS CPU 2 mixed
+PASS CPU 2 empty
+PASS CPU 2 reserved
+PASS CPU 3 owner_device
+PASS CPU 3 withdrawal_avec
+PASS CPU 3 zero_spurious
+PASS CPU 3 duplicate
+PASS CPU 3 mixed
+PASS CPU 3 empty
+PASS CPU 3 reserved
+PASS CPU 4 owner_device
+PASS CPU 4 withdrawal_avec
+PASS CPU 4 zero_spurious
+PASS CPU 4 duplicate
+PASS CPU 4 mixed
+PASS CPU 4 empty
+PASS CPU 4 reserved
+PASS CPU 5 owner_device
+PASS CPU 5 withdrawal_avec
+PASS CPU 5 zero_spurious
+PASS CPU 5 duplicate
+PASS CPU 5 mixed
+PASS CPU 5 empty
+PASS CPU 5 reserved
+PASS CPU 6 owner_device
+PASS CPU 6 withdrawal_avec
+PASS CPU 6 zero_spurious
+PASS CPU 6 duplicate
+PASS CPU 6 mixed
+PASS CPU 6 empty
+PASS CPU 6 reserved
+PASS CPU 7 owner_device
+PASS CPU 7 withdrawal_avec
+PASS CPU 7 zero_spurious
+PASS CPU 7 duplicate
+PASS CPU 7 mixed
+PASS CPU 7 empty
+PASS CPU 7 reserved
+PASS CPU 7 nested
+PASS RawFrameCPU 1 owner_device
+PASS RawFrameCPU 1 withdrawal_avec
+PASS RawFrameCPU 1 zero_spurious
+PASS RawFrameCPU 1 duplicate
+PASS RawFrameCPU 1 mixed
+PASS RawFrameCPU 1 empty
+PASS RawFrameCPU 1 reserved
+PASS RawFrameCPU 2 owner_device
+PASS RawFrameCPU 2 withdrawal_avec
+PASS RawFrameCPU 2 zero_spurious
+PASS RawFrameCPU 2 duplicate
+PASS RawFrameCPU 2 mixed
+PASS RawFrameCPU 2 empty
+PASS RawFrameCPU 2 reserved
+PASS RawFrameCPU 3 owner_device
+PASS RawFrameCPU 3 withdrawal_avec
+PASS RawFrameCPU 3 zero_spurious
+PASS RawFrameCPU 3 duplicate
+PASS RawFrameCPU 3 mixed
+PASS RawFrameCPU 3 empty
+PASS RawFrameCPU 3 reserved
+PASS RawFrameCPU 4 owner_device
+PASS RawFrameCPU 4 withdrawal_avec
+PASS RawFrameCPU 4 zero_spurious
+PASS RawFrameCPU 4 duplicate
+PASS RawFrameCPU 4 mixed
+PASS RawFrameCPU 4 empty
+PASS RawFrameCPU 4 reserved
+PASS RawFrameCPU 5 owner_device
+PASS RawFrameCPU 5 withdrawal_avec
+PASS RawFrameCPU 5 zero_spurious
+PASS RawFrameCPU 5 duplicate
+PASS RawFrameCPU 5 mixed
+PASS RawFrameCPU 5 empty
+PASS RawFrameCPU 5 reserved
+PASS RawFrameCPU 6 owner_device
+PASS RawFrameCPU 6 withdrawal_avec
+PASS RawFrameCPU 6 zero_spurious
+PASS RawFrameCPU 6 duplicate
+PASS RawFrameCPU 6 mixed
+PASS RawFrameCPU 6 empty
+PASS RawFrameCPU 6 reserved
+PASS RawFrameCPU 7 owner_device
+PASS RawFrameCPU 7 withdrawal_avec
+PASS RawFrameCPU 7 zero_spurious
+PASS RawFrameCPU 7 duplicate
+PASS RawFrameCPU 7 mixed
+PASS RawFrameCPU 7 empty
+PASS RawFrameCPU 7 reserved
+PASS RawFrameCPU 7 nested
+CPU16-G05-IARB-UNIFIED-CPU-01-20261212 PASS {'sample': 364, 'frame': 102, 'iack': 162, 'reject': 458, 'fetch': 46, 'step': 92, 'refresh': 28, 'cases': 100, 'events': 1252, 'terminal': 60, 'ready': 46}
+Independent reconciliation PASS: {'sample': 364, 'frame': 102, 'iack': 162, 'reject': 458, 'fetch': 46, 'step': 92, 'refresh': 28} 50 matched CPU pairs

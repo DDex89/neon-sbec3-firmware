@@ -1,0 +1,1 @@
+CPU16-G05-IACK-VECTOR-CONTRACT-01-20261212 PASS {"ack_matrix": 1806, "admission": 1806, "bad_ack": 56, "bad_fetch": 14210, "bad_level": 6, "bad_vector": 5, "blocked_fetch": 385, "duplicate_ack": 1806, "duplicate_fetch": 8526, "fetch_before_ack": 7, "fetch_fault": 1421, "fetch_word": 8526, "immutable": 1421, "pending": 7, "vector_map": 256} assertions 40244

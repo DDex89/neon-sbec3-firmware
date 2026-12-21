@@ -1,0 +1,41 @@
+{
+  "id": "CPU16-G05-IRQ7-RECOGNITION-CONTRACT-01-20261212",
+  "status": "CONTRACT_UNIT_PASS",
+  "counts": {
+    "sample_sequences": 4599,
+    "ip_transitions": 81,
+    "released_ip_transitions": 81,
+    "hold_no_repeat": 9,
+    "release_reassert": 9,
+    "withdraw_before_ack": 9,
+    "unknown_reset_baseline": 9,
+    "double_accept": 9,
+    "delay": 4,
+    "delay_samples": 4,
+    "delay_release": 4,
+    "delay_chain": 4,
+    "fault_no_retire": 4,
+    "context_matrix": 32,
+    "blocked_accept": 30,
+    "stale_decision": 1,
+    "fresh_epoch": 1,
+    "invalid_input": 9,
+    "null_timing": 1
+  },
+  "assertions": 4900,
+  "runnerSha256": "26fc6eb770aa1ff30b317b43706c5cbb4e3f9b799155d39ee55d2a18e6721f11",
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "reference": "CPU16RM sections 5.11, 9.7.1.4, 9.7.2",
+  "newCPUExecutions": 0,
+  "newISAForms": 0,
+  "nominalClt": null,
+  "observedClt": null,
+  "physicalClt": null,
+  "limits": [
+    "known inactive baseline",
+    "single host token; no physical IACK",
+    "LPSTOP excluded",
+    "IP change during debounce excluded",
+    "no arbitration, entry, or hardware timing"
+  ]
+}

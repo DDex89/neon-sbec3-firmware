@@ -1,0 +1,81 @@
+From https://github.com/DDex89/ECU-Test-Bench
+ * branch            6fddf1708052e56812287dd03886550a05071917 -> FETCH_HEAD
+run_unified.py: OK
+run_integration.py: OK
+run_iack.py: OK
+run_entry.py: OK
+run_arbitration.py: OK
+run_irq.py: OK
+run_irq7_contract.py: OK
+run_requal.py: OK
+From https://github.com/DDex89/neon-sbec3-firmware
+ * branch            afa7bdb4043e2b3341a329a5c1bcca48dba3304e -> FETCH_HEAD
+PASS CPU level_ip {'level': 1, 'ip': 0}
+PASS CPU level_ip {'level': 2, 'ip': 0}
+PASS CPU level_ip {'level': 2, 'ip': 1}
+PASS CPU level_ip {'level': 3, 'ip': 0}
+PASS CPU level_ip {'level': 3, 'ip': 1}
+PASS CPU level_ip {'level': 3, 'ip': 2}
+PASS CPU level_ip {'level': 4, 'ip': 0}
+PASS CPU level_ip {'level': 4, 'ip': 1}
+PASS CPU level_ip {'level': 4, 'ip': 2}
+PASS CPU level_ip {'level': 4, 'ip': 3}
+PASS CPU level_ip {'level': 5, 'ip': 0}
+PASS CPU level_ip {'level': 5, 'ip': 1}
+PASS CPU level_ip {'level': 5, 'ip': 2}
+PASS CPU level_ip {'level': 5, 'ip': 3}
+PASS CPU level_ip {'level': 5, 'ip': 4}
+PASS CPU level_ip {'level': 6, 'ip': 0}
+PASS CPU level_ip {'level': 6, 'ip': 1}
+PASS CPU level_ip {'level': 6, 'ip': 2}
+PASS CPU level_ip {'level': 6, 'ip': 3}
+PASS CPU level_ip {'level': 6, 'ip': 4}
+PASS CPU level_ip {'level': 6, 'ip': 5}
+PASS CPU level_ip {'level': 7, 'ip': 0}
+PASS CPU level_ip {'level': 7, 'ip': 1}
+PASS CPU level_ip {'level': 7, 'ip': 2}
+PASS CPU level_ip {'level': 7, 'ip': 3}
+PASS CPU level_ip {'level': 7, 'ip': 4}
+PASS CPU level_ip {'level': 7, 'ip': 5}
+PASS CPU level_ip {'level': 7, 'ip': 6}
+PASS CPU level_ip {'level': 7, 'ip': 7}
+PASS CPU stale_priority {}
+PASS CPU nested_3_7 {}
+PASS CPU reserved {}
+PASS CPU odd_handler {}
+PASS CPU vector_fault {}
+PASS RawFrameCPU level_ip {'level': 1, 'ip': 0}
+PASS RawFrameCPU level_ip {'level': 2, 'ip': 0}
+PASS RawFrameCPU level_ip {'level': 2, 'ip': 1}
+PASS RawFrameCPU level_ip {'level': 3, 'ip': 0}
+PASS RawFrameCPU level_ip {'level': 3, 'ip': 1}
+PASS RawFrameCPU level_ip {'level': 3, 'ip': 2}
+PASS RawFrameCPU level_ip {'level': 4, 'ip': 0}
+PASS RawFrameCPU level_ip {'level': 4, 'ip': 1}
+PASS RawFrameCPU level_ip {'level': 4, 'ip': 2}
+PASS RawFrameCPU level_ip {'level': 4, 'ip': 3}
+PASS RawFrameCPU level_ip {'level': 5, 'ip': 0}
+PASS RawFrameCPU level_ip {'level': 5, 'ip': 1}
+PASS RawFrameCPU level_ip {'level': 5, 'ip': 2}
+PASS RawFrameCPU level_ip {'level': 5, 'ip': 3}
+PASS RawFrameCPU level_ip {'level': 5, 'ip': 4}
+PASS RawFrameCPU level_ip {'level': 6, 'ip': 0}
+PASS RawFrameCPU level_ip {'level': 6, 'ip': 1}
+PASS RawFrameCPU level_ip {'level': 6, 'ip': 2}
+PASS RawFrameCPU level_ip {'level': 6, 'ip': 3}
+PASS RawFrameCPU level_ip {'level': 6, 'ip': 4}
+PASS RawFrameCPU level_ip {'level': 6, 'ip': 5}
+PASS RawFrameCPU level_ip {'level': 7, 'ip': 0}
+PASS RawFrameCPU level_ip {'level': 7, 'ip': 1}
+PASS RawFrameCPU level_ip {'level': 7, 'ip': 2}
+PASS RawFrameCPU level_ip {'level': 7, 'ip': 3}
+PASS RawFrameCPU level_ip {'level': 7, 'ip': 4}
+PASS RawFrameCPU level_ip {'level': 7, 'ip': 5}
+PASS RawFrameCPU level_ip {'level': 7, 'ip': 6}
+PASS RawFrameCPU level_ip {'level': 7, 'ip': 7}
+PASS RawFrameCPU stale_priority {}
+PASS RawFrameCPU nested_3_7 {}
+PASS RawFrameCPU reserved {}
+PASS RawFrameCPU odd_handler {}
+PASS RawFrameCPU vector_fault {}
+CPU16-G05-UNIFIED-IRQ-INTEGRATION-01-20261212 PASS {'cases': 68, 'events': 1316, 'start': 70, 'iack': 134, 'fetch': 68, 'step': 128, 'reject': 310, 'sample': 294, 'offer': 312, 'terminalIack': 70, 'blocked': 6}

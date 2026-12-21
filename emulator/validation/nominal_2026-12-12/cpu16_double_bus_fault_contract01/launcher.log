@@ -1,0 +1,1 @@
+CPU16-G05-DOUBLE-BUS-FAULT-CONTRACT-01-20261212 PASS 327795 {'oracle_state': 168070, 'rejected_transition': 77342, 'rejected_state': 77342, 'instruction_group': 1020, 'one_exception': 1004, 'first_handler_boundary': 2008, 'new_fault_after_handler': 1004, 'bad_group': 5} {'normal': 6814, 'normal_pending': 3426, 'reset_first': 16564, 'berr_first': 1084, 'BDM': 2863, 'HALT': 2863}

@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "scope": "retrospective weighted documentary reference ledger for selected Q01 historical completed observations; overlapping counts, not duration or independently measured clocks",
+  "source": {
+    "manifestCommit": "aa1984f1721dd60c5e3ed302baf710b3c7124658",
+    "manifestBlob": "2c4fd09038e22f70fd58418e37c90f563c1611a7",
+    "referenceBlob": "5e7b11c4333fbfa7fd2fd2fb99c96ba800075f14"
+  },
+  "checks": 1948,
+  "uniqueFixedIds": 586,
+  "suites": [
+    {
+      "suite": "cpu16_alu_regression",
+      "fixedForms": 17,
+      "historicalFixedCompletedRecords": 531548,
+      "historicalNonfixedCompletedRecords": 0,
+      "raisedRecordsExcluded": 0,
+      "fixedReferenceWeightedSubtotalClt": 1070840,
+      "allCompletedReferenceTotalClt": 1070840,
+      "observedClt": null,
+      "referenceCltHistogram": {
+        "2": 527676,
+        "4": 3872
+      }
+    },
+    {
+      "suite": "cpu16_alu8_exhaustive",
+      "fixedForms": 16,
+      "historicalFixedCompletedRecords": 4194304,
+      "historicalNonfixedCompletedRecords": 0,
+      "raisedRecordsExcluded": 0,
+      "fixedReferenceWeightedSubtotalClt": 8388608,
+      "allCompletedReferenceTotalClt": 8388608,
+      "observedClt": null,
+      "referenceCltHistogram": {
+        "2": 4194304
+      }
+    },
+    {
+      "suite": "cpu16_alu_forms_regression",
+      "fixedForms": 361,
+      "historicalFixedCompletedRecords": 235328,
+      "historicalNonfixedCompletedRecords": 0,
+      "raisedRecordsExcluded": 0,
+      "fixedReferenceWeightedSubtotalClt": 1326016,
+      "allCompletedReferenceTotalClt": 1326016,
+      "observedClt": null,
+      "referenceCltHistogram": {
+        "2": 15008,
+        "4": 12960,
+        "6": 207360
+      }
+    },
+    {
+      "suite": "cpu16_memory_regression",
+      "fixedForms": 132,
+      "historicalFixedCompletedRecords": 53584,
+      "historicalNonfixedCompletedRecords": 0,
+      "raisedRecordsExcluded": 0,
+      "fixedReferenceWeightedSubtotalClt": 301928,
+      "allCompletedReferenceTotalClt": 301928,
+      "observedClt": null,
+      "referenceCltHistogram": {
+        "2": 40,
+        "4": 9708,
+        "6": 43836
+      }
+    },
+    {
+      "suite": "cpu16_rmw_halfcarry_regression",
+      "fixedForms": 26,
+      "historicalFixedCompletedRecords": 44736,
+      "historicalNonfixedCompletedRecords": 0,
+      "raisedRecordsExcluded": 0,
+      "fixedReferenceWeightedSubtotalClt": 156928,
+      "allCompletedReferenceTotalClt": 156928,
+      "observedClt": null,
+      "referenceCltHistogram": {
+        "2": 32768,
+        "6": 2176,
+        "8": 9792
+      }
+    },
+    {
+      "suite": "cpu16_shift_mul_regression",
+      "fixedForms": 28,
+      "historicalFixedCompletedRecords": 151168,
+      "historicalNonfixedCompletedRecords": 0,
+      "raisedRecordsExcluded": 0,
+      "fixedReferenceWeightedSubtotalClt": 1572352,
+      "allCompletedReferenceTotalClt": 1572352,
+      "observedClt": null,
+      "referenceCltHistogram": {
+        "2": 10880,
+        "8": 1024,
+        "10": 131584,
+        "22": 720,
+        "24": 3840,
+        "38": 3120
+      }
+    },
+    {
+      "suite": "cpu16_register_transfer_regression",
+      "fixedForms": 34,
+      "historicalFixedCompletedRecords": 27200,
+      "historicalNonfixedCompletedRecords": 0,
+      "raisedRecordsExcluded": 0,
+      "fixedReferenceWeightedSubtotalClt": 54400,
+      "allCompletedReferenceTotalClt": 54400,
+      "observedClt": null,
+      "referenceCltHistogram": {
+        "2": 27200
+      }
+    },
+    {
+      "suite": "cpu16_transfer_exchange_regression",
+      "fixedForms": 12,
+      "historicalFixedCompletedRecords": 196608,
+      "historicalNonfixedCompletedRecords": 0,
+      "raisedRecordsExcluded": 0,
+      "fixedReferenceWeightedSubtotalClt": 393216,
+      "allCompletedReferenceTotalClt": 393216,
+      "observedClt": null,
+      "referenceCltHistogram": {
+        "2": 196608
+      }
+    },
+    {
+      "suite": "cpu16_gap_data_regression",
+      "fixedForms": 9,
+      "historicalFixedCompletedRecords": 45040,
+      "historicalNonfixedCompletedRecords": 0,
+      "raisedRecordsExcluded": 6,
+      "fixedReferenceWeightedSubtotalClt": 122720,
+      "allCompletedReferenceTotalClt": 122720,
+      "observedClt": null,
+      "referenceCltHistogram": {
+        "2": 40000,
+        "8": 3840,
+        "10": 1200
+      }
+    }
+  ],
+  "aggregate": {
+    "historicalFixedCompletedRecords": 5479516,
+    "raisedRecordsExcluded": 6,
+    "fixedReferenceWeightedSubtotalClt": 13387008,
+    "referenceCltHistogram": {
+      "2": 5044484,
+      "4": 26540,
+      "6": 253372,
+      "8": 14656,
+      "10": 132784,
+      "22": 720,
+      "24": 3840,
+      "38": 3120
+    },
+    "observedClt": null,
+    "newCpuExecutions": 0,
+    "newUniqueSemanticCoverage": 0,
+    "nominalIntegrationFormsUnchanged": 41
+  }
+}

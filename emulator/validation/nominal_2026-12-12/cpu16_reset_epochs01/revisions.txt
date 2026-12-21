@@ -1,0 +1,2 @@
+firmware=afa7bdb4043e2b3341a329a5c1bcca48dba3304e
+runnerSHA256=225ae07894bd4f722eb208a03c6ba1c32110d19c6f1a908c6fad805b16cb1bce

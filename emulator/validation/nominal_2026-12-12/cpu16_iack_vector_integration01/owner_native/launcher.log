@@ -1,0 +1,23 @@
+fatal: unable to access 'https://github.com/DDex89/ECU-Test-Bench.git/': Could not resolve host: github.com
+Standard connection failed. DNS fallback.
+From https://github.com/DDex89/ECU-Test-Bench
+ * branch            16642ed9aa7161b6360e210d620260a853354cc8 -> FETCH_HEAD
+run_integration.py: OK
+run_iack.py: OK
+run_entry.py: OK
+fatal: unable to access 'https://github.com/DDex89/neon-sbec3-firmware.git/': Could not resolve host: github.com
+Standard connection failed. DNS fallback.
+From https://github.com/DDex89/neon-sbec3-firmware
+ * branch            afa7bdb4043e2b3341a329a5c1bcca48dba3304e -> FETCH_HEAD
+PASS cases 50
+PASS cases 100
+PASS cases 150
+PASS cases 200
+PASS cases 250
+PASS cases 300
+PASS cases 350
+PASS cases 400
+PASS cases 450
+PASS cases 500
+PASS cases 550
+CPU16-G05-IACK-VECTOR-INTEGRATION-01-20261212 PASS {'cases': 580, 'guards': 18, 'events': 3596, 'frame': 580, 'iack': 1160, 'fetch': 348, 'fetch_fault': 58, 'transfer': 290, 'step': 580, 'logicalIack': 580, 'logicalFetch': 406, 'blocked': 290}

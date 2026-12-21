@@ -1,0 +1,439 @@
+{
+  "id": "CPU16-G05-DOUBLE-BUS-FAULT-CONTRACT-01-20261212",
+  "status": "CONTRACT_UNIT_PASS",
+  "runnerSha256": "495001ef3d52ee552d2185b29756d0896860aaf8a39d99c0f05389078044304e",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "sequences": 33614,
+  "checks": {
+    "oracle_state": 168070,
+    "rejected_transition": 77342,
+    "rejected_state": 77342,
+    "instruction_group": 1020,
+    "one_exception": 1004,
+    "first_handler_boundary": 2008,
+    "new_fault_after_handler": 1004,
+    "bad_group": 5
+  },
+  "assertions": 327795,
+  "outcomes": {
+    "normal": 6814,
+    "normal_pending": 3426,
+    "reset_first": 16564,
+    "berr_first": 1084,
+    "BDM": 2863,
+    "HALT": 2863
+  },
+  "examples": [
+    {
+      "bdm": false,
+      "events": [
+        "completed_with_berr",
+        "accept_berr",
+        "before_first_berr"
+      ],
+      "states": [
+        {
+          "epoch": 0,
+          "bdm": false,
+          "phase": "normal",
+          "pending": false,
+          "completed": 0,
+          "accepted": 0,
+          "cause": null
+        },
+        {
+          "epoch": 0,
+          "bdm": false,
+          "phase": "normal",
+          "pending": true,
+          "completed": 1,
+          "accepted": 0,
+          "cause": null
+        },
+        {
+          "epoch": 0,
+          "bdm": false,
+          "phase": "berr_first",
+          "pending": false,
+          "completed": 1,
+          "accepted": 1,
+          "cause": null
+        },
+        {
+          "epoch": 0,
+          "bdm": false,
+          "phase": "HALT",
+          "pending": false,
+          "completed": 1,
+          "accepted": 1,
+          "cause": "berr_first"
+        }
+      ]
+    },
+    {
+      "bdm": false,
+      "events": [
+        "reset_disabled",
+        "before_first_berr"
+      ],
+      "states": [
+        {
+          "epoch": 0,
+          "bdm": false,
+          "phase": "normal",
+          "pending": false,
+          "completed": 0,
+          "accepted": 0,
+          "cause": null
+        },
+        {
+          "epoch": 1,
+          "bdm": false,
+          "phase": "reset_first",
+          "pending": false,
+          "completed": 0,
+          "accepted": 0,
+          "cause": null
+        },
+        {
+          "epoch": 1,
+          "bdm": false,
+          "phase": "HALT",
+          "pending": false,
+          "completed": 0,
+          "accepted": 0,
+          "cause": "reset_first"
+        }
+      ]
+    },
+    {
+      "bdm": false,
+      "events": [
+        "completed_with_berr",
+        "accept_berr",
+        "first_clean",
+        "completed_with_berr",
+        "accept_berr"
+      ],
+      "states": [
+        {
+          "epoch": 0,
+          "bdm": false,
+          "phase": "normal",
+          "pending": false,
+          "completed": 0,
+          "accepted": 0,
+          "cause": null
+        },
+        {
+          "epoch": 0,
+          "bdm": false,
+          "phase": "normal",
+          "pending": true,
+          "completed": 1,
+          "accepted": 0,
+          "cause": null
+        },
+        {
+          "epoch": 0,
+          "bdm": false,
+          "phase": "berr_first",
+          "pending": false,
+          "completed": 1,
+          "accepted": 1,
+          "cause": null
+        },
+        {
+          "epoch": 0,
+          "bdm": false,
+          "phase": "normal",
+          "pending": false,
+          "completed": 2,
+          "accepted": 1,
+          "cause": null
+        },
+        {
+          "epoch": 0,
+          "bdm": false,
+          "phase": "normal",
+          "pending": true,
+          "completed": 3,
+          "accepted": 1,
+          "cause": null
+        },
+        {
+          "epoch": 0,
+          "bdm": false,
+          "phase": "berr_first",
+          "pending": false,
+          "completed": 3,
+          "accepted": 2,
+          "cause": null
+        }
+      ]
+    },
+    {
+      "bdm": false,
+      "events": [
+        "reset_disabled",
+        "first_clean",
+        "completed_with_berr",
+        "accept_berr"
+      ],
+      "states": [
+        {
+          "epoch": 0,
+          "bdm": false,
+          "phase": "normal",
+          "pending": false,
+          "completed": 0,
+          "accepted": 0,
+          "cause": null
+        },
+        {
+          "epoch": 1,
+          "bdm": false,
+          "phase": "reset_first",
+          "pending": false,
+          "completed": 0,
+          "accepted": 0,
+          "cause": null
+        },
+        {
+          "epoch": 1,
+          "bdm": false,
+          "phase": "normal",
+          "pending": false,
+          "completed": 1,
+          "accepted": 0,
+          "cause": null
+        },
+        {
+          "epoch": 1,
+          "bdm": false,
+          "phase": "normal",
+          "pending": true,
+          "completed": 2,
+          "accepted": 0,
+          "cause": null
+        },
+        {
+          "epoch": 1,
+          "bdm": false,
+          "phase": "berr_first",
+          "pending": false,
+          "completed": 2,
+          "accepted": 1,
+          "cause": null
+        }
+      ]
+    },
+    {
+      "bdm": true,
+      "events": [
+        "completed_with_berr",
+        "accept_berr",
+        "before_first_berr"
+      ],
+      "states": [
+        {
+          "epoch": 0,
+          "bdm": true,
+          "phase": "normal",
+          "pending": false,
+          "completed": 0,
+          "accepted": 0,
+          "cause": null
+        },
+        {
+          "epoch": 0,
+          "bdm": true,
+          "phase": "normal",
+          "pending": true,
+          "completed": 1,
+          "accepted": 0,
+          "cause": null
+        },
+        {
+          "epoch": 0,
+          "bdm": true,
+          "phase": "berr_first",
+          "pending": false,
+          "completed": 1,
+          "accepted": 1,
+          "cause": null
+        },
+        {
+          "epoch": 0,
+          "bdm": true,
+          "phase": "BDM",
+          "pending": false,
+          "completed": 1,
+          "accepted": 1,
+          "cause": "berr_first"
+        }
+      ]
+    },
+    {
+      "bdm": true,
+      "events": [
+        "reset_enabled",
+        "before_first_berr"
+      ],
+      "states": [
+        {
+          "epoch": 0,
+          "bdm": true,
+          "phase": "normal",
+          "pending": false,
+          "completed": 0,
+          "accepted": 0,
+          "cause": null
+        },
+        {
+          "epoch": 1,
+          "bdm": true,
+          "phase": "reset_first",
+          "pending": false,
+          "completed": 0,
+          "accepted": 0,
+          "cause": null
+        },
+        {
+          "epoch": 1,
+          "bdm": true,
+          "phase": "BDM",
+          "pending": false,
+          "completed": 0,
+          "accepted": 0,
+          "cause": "reset_first"
+        }
+      ]
+    },
+    {
+      "bdm": true,
+      "events": [
+        "completed_with_berr",
+        "accept_berr",
+        "first_clean",
+        "completed_with_berr",
+        "accept_berr"
+      ],
+      "states": [
+        {
+          "epoch": 0,
+          "bdm": true,
+          "phase": "normal",
+          "pending": false,
+          "completed": 0,
+          "accepted": 0,
+          "cause": null
+        },
+        {
+          "epoch": 0,
+          "bdm": true,
+          "phase": "normal",
+          "pending": true,
+          "completed": 1,
+          "accepted": 0,
+          "cause": null
+        },
+        {
+          "epoch": 0,
+          "bdm": true,
+          "phase": "berr_first",
+          "pending": false,
+          "completed": 1,
+          "accepted": 1,
+          "cause": null
+        },
+        {
+          "epoch": 0,
+          "bdm": true,
+          "phase": "normal",
+          "pending": false,
+          "completed": 2,
+          "accepted": 1,
+          "cause": null
+        },
+        {
+          "epoch": 0,
+          "bdm": true,
+          "phase": "normal",
+          "pending": true,
+          "completed": 3,
+          "accepted": 1,
+          "cause": null
+        },
+        {
+          "epoch": 0,
+          "bdm": true,
+          "phase": "berr_first",
+          "pending": false,
+          "completed": 3,
+          "accepted": 2,
+          "cause": null
+        }
+      ]
+    },
+    {
+      "bdm": true,
+      "events": [
+        "reset_enabled",
+        "first_clean",
+        "completed_with_berr",
+        "accept_berr"
+      ],
+      "states": [
+        {
+          "epoch": 0,
+          "bdm": true,
+          "phase": "normal",
+          "pending": false,
+          "completed": 0,
+          "accepted": 0,
+          "cause": null
+        },
+        {
+          "epoch": 1,
+          "bdm": true,
+          "phase": "reset_first",
+          "pending": false,
+          "completed": 0,
+          "accepted": 0,
+          "cause": null
+        },
+        {
+          "epoch": 1,
+          "bdm": true,
+          "phase": "normal",
+          "pending": false,
+          "completed": 1,
+          "accepted": 0,
+          "cause": null
+        },
+        {
+          "epoch": 1,
+          "bdm": true,
+          "phase": "normal",
+          "pending": true,
+          "completed": 2,
+          "accepted": 0,
+          "cause": null
+        },
+        {
+          "epoch": 1,
+          "bdm": true,
+          "phase": "berr_first",
+          "pending": false,
+          "completed": 2,
+          "accepted": 1,
+          "cause": null
+        }
+      ]
+    }
+  ],
+  "newCPUExecutions": 0,
+  "newISAForms": 0,
+  "physicalBusCycles": null
+}

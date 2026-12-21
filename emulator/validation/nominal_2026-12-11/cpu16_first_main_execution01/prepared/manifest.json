@@ -1,0 +1,34 @@
+{
+  "id": "CPU16-G05-FIRST-MAIN-EXECUTION-01-20261211",
+  "status": "ADAPTER_UNIT_PASS_NATIVE_PENDING",
+  "revision": "afa7bdb4043e2b3341a329a5c1bcca48dba3304e",
+  "firmwareMain": "d78d2aadd86b8d3042e30282425c75b705dda7ea",
+  "benchMain": "3b99f5f425b9411e88bb3e600c5d5d3f66eb78ff",
+  "sourceArchives": {
+    "CPU16_FIRST_MAIN_CONTRACT01_20261211.zip": "2204b2f1db867ca6f577777dcb7d1f2d6cfb19853decd415b88312c6050d6e6d",
+    "CPU16_RESET_HANDLER01_20261211.zip": "fa6fdbf498d0b1a7cca604f4419499ddb2ff21c7815f2f8befc31c0450548940",
+    "cpu16_reset_handler_20261211_103022.zip": "5b7cabe1d860c4aee493b422be2c594c0523d80b9c5550316345a6dde11b6842"
+  },
+  "dependencies": {
+    "cpu16_reset_contract.py": "05ca7a3d78b25fa2956bb2d457b3fd5e82876b41f406d938c643878fd29c5e39",
+    "cpu16_reset_ingress.py": "092334c8edb944d7c4f63624508f94f3d6e847c597e31c2c2a244364fb9fbed1",
+    "first_main_contract.py": "14f81e2fabf59f51d5b1739b47269e28c4a6361a978f17ec2e0636be5d95ead1",
+    "reset_handler.py": "1f2cd729a49a64995233119f4a726c5670b737af6acb0815d8a5e540761f5bb1",
+    "startup_runner.py": "5e761f1f0e4837de35f6816cfce32793b1417441ad99d54d06b8a1973d8eb0a1",
+    "main_execution.py": "29c6a342e70d662ff2f781f137a0ce8921677ce4d01607f85250cfbeec6b3885"
+  },
+  "unitTests": 14,
+  "priorNativeCases": 32,
+  "priorNativeSteps": 192,
+  "plannedMainCases": 32,
+  "plannedLoops": 128,
+  "plannedMainSteps": 512,
+  "plannedStartupSupportingSteps": 192,
+  "newNativeSteps": 0,
+  "newISAForms": 0,
+  "nominalClt": null,
+  "observedClt": null,
+  "physicalClt": null,
+  "remoteRepoChanges": false,
+  "scope": "synthetic CPU-only flat RAM; no stock code, no MMIO, no hardware timing"
+}

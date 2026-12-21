@@ -1,0 +1,4 @@
+9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  ./exitcode.txt
+19bdd26ac6338f0bd6f772addb23096702e88e447a6813c934dd263a9e94ff44  ./launcher.log
+7d58b9cc967d8da24641d4ab15fb993a2cb1eb066c450535e13ffcccf88747bf  ./native.json
+63da6b385a8d7f99a1a74ccd5b07d36c9cdb11b469808b56b340dbc89beb7bd0  ./revisions.txt

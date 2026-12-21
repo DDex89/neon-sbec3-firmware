@@ -1,0 +1,158 @@
+{
+  "id": "CPU16-NOMINAL-BITBYTE14-NATIVE-20261213",
+  "status": "PASS",
+  "firmwareRevision": "afa7bdb4043e2b3341a329a5c1bcca48dba3304e",
+  "runner": {
+    "bytes": 3850,
+    "gitBlob": "60c466a215d63aad60025fc026bea14a2860ee9c",
+    "sha256": "e28b91e8a0241c4ea66da4e7576b309187bb4a93313e19e3a97df325587036ce"
+  },
+  "inputs": {
+    "cpu16sim.py": {
+      "bytes": 34604,
+      "gitBlob": "f5c4cfb51094d65720a95ce361888025dac3b65c",
+      "sha256": "e25e892c6c3335bcdff2a11519dc8727e1ea3d53041223c1eaa7be21f888f479"
+    },
+    "cpu16frames.py": {
+      "bytes": 5544,
+      "gitBlob": "eb61ab99665496de6c06d94efd42b32c1cb49e58",
+      "sha256": "ffd8ab86932565e82c53d6a0ee9687afcf5d64515006efd54a158621c511701a"
+    },
+    "cpu16.py": {
+      "bytes": 3471,
+      "gitBlob": "9da4a5068bda97cd35f7b0f7556c166edeee2085",
+      "sha256": "b4f2055a5c6beb8e3e8428bfd698806967778ee0251c32931803bf4dd173554b"
+    },
+    "cpu16_isa.json": {
+      "bytes": 61963,
+      "gitBlob": "63f0b9ba88564ec65ea8768e58d8545180a14047",
+      "sha256": "21282fd2a52d9b0154bedbe3c6099a89894c5b79b00e6c7f53bca81b8a39d96f"
+    },
+    "cpu16_memory_regression.py": {
+      "bytes": 4872,
+      "gitBlob": "dcb7be8b64589e401dcf19a9725eb3d89d525b84",
+      "sha256": "df8606caa92b86dd645dc177a7bf7d0e46bd237744922ddcdd2180d7ccc48d11"
+    },
+    "cpu16_bit_byte_regression.py": {
+      "bytes": 4600,
+      "gitBlob": "d00b6d173549ed5d3362e0007705666a8dd109ae",
+      "sha256": "4d9b056388db07cf91a3f8bd5cba375f6c66ace4bf4d3dd36a24c1c0a55fd38b"
+    },
+    "selection": {
+      "bytes": 10768,
+      "gitBlob": "810088e328e9e24f8dbc997bc9bfcc985390f230",
+      "sha256": "2b87f98131ad9314a67f7f2356e72220132d83b25730af81c40d28cc13541994"
+    }
+  },
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "forms": 14,
+  "instructionSteps": 561024,
+  "nominalClt": 4488192,
+  "historicalHistogramMatches": 14,
+  "priorForms": 725,
+  "overlap": 0,
+  "prospectiveCumulativeForms": 739,
+  "completedByForm": [
+    {
+      "formId": "08",
+      "completed": 43776,
+      "nominalClt": 350208,
+      "CPU": 21888,
+      "RawFrameCPU": 21888
+    },
+    {
+      "formId": "09",
+      "completed": 43776,
+      "nominalClt": 350208,
+      "CPU": 21888,
+      "RawFrameCPU": 21888
+    },
+    {
+      "formId": "1708",
+      "completed": 38016,
+      "nominalClt": 304128,
+      "CPU": 19008,
+      "RawFrameCPU": 19008
+    },
+    {
+      "formId": "1709",
+      "completed": 38016,
+      "nominalClt": 304128,
+      "CPU": 19008,
+      "RawFrameCPU": 19008
+    },
+    {
+      "formId": "1718",
+      "completed": 38016,
+      "nominalClt": 304128,
+      "CPU": 19008,
+      "RawFrameCPU": 19008
+    },
+    {
+      "formId": "1719",
+      "completed": 38016,
+      "nominalClt": 304128,
+      "CPU": 19008,
+      "RawFrameCPU": 19008
+    },
+    {
+      "formId": "1728",
+      "completed": 38016,
+      "nominalClt": 304128,
+      "CPU": 19008,
+      "RawFrameCPU": 19008
+    },
+    {
+      "formId": "1729",
+      "completed": 38016,
+      "nominalClt": 304128,
+      "CPU": 19008,
+      "RawFrameCPU": 19008
+    },
+    {
+      "formId": "18",
+      "completed": 43776,
+      "nominalClt": 350208,
+      "CPU": 21888,
+      "RawFrameCPU": 21888
+    },
+    {
+      "formId": "19",
+      "completed": 43776,
+      "nominalClt": 350208,
+      "CPU": 21888,
+      "RawFrameCPU": 21888
+    },
+    {
+      "formId": "28",
+      "completed": 43776,
+      "nominalClt": 350208,
+      "CPU": 21888,
+      "RawFrameCPU": 21888
+    },
+    {
+      "formId": "29",
+      "completed": 43776,
+      "nominalClt": 350208,
+      "CPU": 21888,
+      "RawFrameCPU": 21888
+    },
+    {
+      "formId": "38",
+      "completed": 35136,
+      "nominalClt": 281088,
+      "CPU": 17568,
+      "RawFrameCPU": 17568
+    },
+    {
+      "formId": "39",
+      "completed": 35136,
+      "nominalClt": 281088,
+      "CPU": 17568,
+      "RawFrameCPU": 17568
+    }
+  ],
+  "observedClt": null,
+  "physicalClt": null,
+  "newUniqueSemanticCoverage": 0
+}

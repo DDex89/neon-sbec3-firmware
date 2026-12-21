@@ -1,0 +1,29 @@
+test_admission (test_main.Tests.test_admission) ... ok
+test_bad_ccr (test_main.Tests.test_bad_ccr) ... ok
+test_bad_memory (test_main.Tests.test_bad_memory) ... ok
+test_bad_read (test_main.Tests.test_bad_read) ... ok
+test_bad_scratch (test_main.Tests.test_bad_scratch) ... ok
+test_bad_stack (test_main.Tests.test_bad_stack) ... ok
+test_bad_step (test_main.Tests.test_bad_step) ... ok
+test_bad_suspend (test_main.Tests.test_bad_suspend) ... ok
+test_budget (test_main.Tests.test_budget) ... ok
+test_encoding (test_main.Tests.test_encoding) ... ok
+test_good (test_main.Tests.test_good) ... ok
+test_oracle_values (test_main.Tests.test_oracle_values) ... ok
+test_overflow (test_main.Tests.test_overflow) ... ok
+test_wrap (test_main.Tests.test_wrap) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.009s
+
+OK
+
+Initial packaging audit failed: relative parent path; corrected to absolute path. No test rerun needed.
+SOURCE SHA256/ZIP PASS CPU16_FIRST_MAIN_CONTRACT01_20261211.zip
+SOURCE SHA256/ZIP PASS CPU16_RESET_HANDLER01_20261211.zip
+SOURCE SHA256/ZIP PASS cpu16_reset_handler_20261211_103022.zip
+DEPENDENCY BYTE PARITY PASS 5/5
+PREVIOUS NATIVE REPORT PASS 32 cases / 192 steps; no rerun
+PYTHON 3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]
+AST PASS 8/8; bash syntax PASS
+NATIVE MAIN PENDING; no local core files present

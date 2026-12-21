@@ -1,0 +1,4 @@
+From https://github.com/DDex89/ECU-Test-Bench
+ * branch            a2caa3027da0b68acee1b8b044aaf02769820870 -> FETCH_HEAD
+/tmp/tmp.EeL5toMwZp/run_irq7_contract.py: OK
+CPU16-G05-IRQ7-RECOGNITION-CONTRACT-01-20261212 PASS {"blocked_accept": 30, "context_matrix": 32, "delay": 4, "delay_chain": 4, "delay_release": 4, "delay_samples": 4, "double_accept": 9, "fault_no_retire": 4, "fresh_epoch": 1, "hold_no_repeat": 9, "invalid_input": 9, "ip_transitions": 81, "null_timing": 1, "release_reassert": 9, "released_ip_transitions": 81, "sample_sequences": 4599, "stale_decision": 1, "unknown_reset_baseline": 9, "withdraw_before_ack": 9} assertions 4900

@@ -1,0 +1,3 @@
+# IRQ arbitration contract — attempt 01: ENVIRONMENT BLOCKED
+
+Owner ZIP 05_CPU16_IRQ_ARBITRATION_CONTRACT_20261212_064428_560170005.zip, 706 bytes, SHA-256 cab782baeb431b5109cf179d07363a26ce429de5e88e52dbbf4780ab5bfe1adb. ZIP CRC PASS; 2/2 listed SHA-256 PASS. Exit code 128. Git fetch failed before runner retrieval: Could not resolve host: github.com. No unit.json, no test execution. 5395 assertions remain pending; no qualification or coverage change. Pinned runner still available via GitHub connector. Next attempt should reuse identical pins and resolve GitHub through Windows DNS if WSL resolver fails, without changing system DNS, disabling TLS, or changing source code. Primary text files published and read back exactly. Original ZIP remains owner attachment.

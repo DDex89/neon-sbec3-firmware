@@ -1,0 +1,38 @@
+From https://github.com/DDex89/ECU-Test-Bench
+ * branch            bac24aaf44bb18f591c1f0c71feddaf6956789cd -> FETCH_HEAD
+run_fault.py: OK
+run_unified.py: OK
+run_integration.py: OK
+run_iack.py: OK
+run_entry.py: OK
+run_arbitration.py: OK
+run_irq.py: OK
+run_irq7_contract.py: OK
+run_requal.py: OK
+From https://github.com/DDex89/neon-sbec3-firmware
+ * branch            afa7bdb4043e2b3341a329a5c1bcca48dba3304e -> FETCH_HEAD
+PASS CPU first_word
+PASS CPU first_partial
+PASS CPU second_word
+PASS CPU second_partial
+PASS CPU ack_runtime
+PASS CPU ack_value
+PASS CPU fetch_runtime
+PASS CPU fetch_value
+PASS CPU step_before
+PASS CPU step_after
+PASS CPU rti_second_read
+PASS CPU ordinary_rejection
+PASS RawFrameCPU first_word
+PASS RawFrameCPU first_partial
+PASS RawFrameCPU second_word
+PASS RawFrameCPU second_partial
+PASS RawFrameCPU ack_runtime
+PASS RawFrameCPU ack_value
+PASS RawFrameCPU fetch_runtime
+PASS RawFrameCPU fetch_value
+PASS RawFrameCPU step_before
+PASS RawFrameCPU step_after
+PASS RawFrameCPU rti_second_read
+PASS RawFrameCPU ordinary_rejection
+CPU16-G05-IRQ-ENTRY-FAULT-INTEGRATION-01-20261212 PASS {'cases': 24, 'events': 556, 'sealed': 22, 'rejected': 166, 'fresh': 22, 'retirements': 50}

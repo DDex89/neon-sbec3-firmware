@@ -1,0 +1,8 @@
+From https://github.com/DDex89/ECU-Test-Bench
+ * branch            8c1467b9d651545c283c0d69c83d7e7c69ca2505 -> FETCH_HEAD
+/tmp/cpu16_arbitration.PfYhkuXQ/src/run_arbitration.py: OK
+/tmp/cpu16_arbitration.PfYhkuXQ/src/run_irq.py: OK
+/tmp/cpu16_arbitration.PfYhkuXQ/src/run_irq7_contract.py: OK
+/tmp/cpu16_arbitration.PfYhkuXQ/src/run_requal.py: OK
+CPU16-G05-IRQ-ARBITRATION-CONTRACT-01-20261212 PASS {"advance_without_retire": 1, "blocked_commit": 62, "closed": 897, "commit": 897, "context_matrix": 64, "duplicate": 897, "duplicate_after_refresh": 1, "empty": 255, "foreign_offer": 1, "held_irq7_ip_drop": 1, "held_maskable": 1, "incoherent_delay": 1, "incoherent_epoch": 1, "incoherent_ip": 1, "incoherent_retire": 1, "incoherent_sample": 1, "losers_retained": 1, "lpstop_conservative": 1, "new_highest": 1, "next_boundary": 1, "priority_matrix": 1152, "read_only": 1152, "refresh_stays_closed": 1, "stale_epoch": 1, "stale_offer": 1, "withdrawn_level": 1, "withdrawn_offer": 1} assertions 5395
+Independent reconciliation PASS: 5395 assertions

@@ -1,0 +1,89 @@
+=== SEARCH EXISTING RESULTS ===
+=== FETCH PINNED SOURCES ===
+From https://github.com/DDex89/ECU-Test-Bench
+ * branch            d6167cd7a111827064cf60d05018efacd5134f34 -> FETCH_HEAD
+From https://github.com/DDex89/neon-sbec3-firmware
+ * branch            afa7bdb4043e2b3341a329a5c1bcca48dba3304e -> FETCH_HEAD
+=== EXTRACT AND VERIFY SOURCES ===
+/tmp/cpu16_iarb_supp.wov5ylkh/src/run_supplement.py: OK
+/tmp/cpu16_iarb_supp.wov5ylkh/src/run_composite.py: OK
+/tmp/cpu16_iarb_supp.wov5ylkh/src/run_unified.py: OK
+/tmp/cpu16_iarb_supp.wov5ylkh/src/run_ownership.py: OK
+/tmp/cpu16_iarb_supp.wov5ylkh/src/run_iarb.py: OK
+/tmp/cpu16_iarb_supp.wov5ylkh/src/run_arbitration.py: OK
+/tmp/cpu16_iarb_supp.wov5ylkh/src/run_irq.py: OK
+/tmp/cpu16_iarb_supp.wov5ylkh/src/run_irq7_contract.py: OK
+/tmp/cpu16_iarb_supp.wov5ylkh/src/run_requal.py: OK
+/tmp/cpu16_iarb_supp.wov5ylkh/src/run_integration.py: OK
+/tmp/cpu16_iarb_supp.wov5ylkh/src/run_iack.py: OK
+/tmp/cpu16_iarb_supp.wov5ylkh/src/run_entry.py: OK
+=== STATIC SYNTAX CHECK ===
+STATIC PASS: run_arbitration.py
+STATIC PASS: run_composite.py
+STATIC PASS: run_entry.py
+STATIC PASS: run_iack.py
+STATIC PASS: run_iarb.py
+STATIC PASS: run_integration.py
+STATIC PASS: run_irq.py
+STATIC PASS: run_irq7_contract.py
+STATIC PASS: run_ownership.py
+STATIC PASS: run_requal.py
+STATIC PASS: run_supplement.py
+STATIC PASS: run_unified.py
+=== RUN ONLY NEW 42 CASES ===
+PASS CPU 1 owner_berr
+PASS CPU 1 odd_handler
+PASS CPU 1 vector_fault
+PASS CPU 2 owner_berr
+PASS CPU 2 odd_handler
+PASS CPU 2 vector_fault
+PASS CPU 3 owner_berr
+PASS CPU 3 odd_handler
+PASS CPU 3 vector_fault
+PASS CPU 4 owner_berr
+PASS CPU 4 odd_handler
+PASS CPU 4 vector_fault
+PASS CPU 5 owner_berr
+PASS CPU 5 odd_handler
+PASS CPU 5 vector_fault
+PASS CPU 6 owner_berr
+PASS CPU 6 odd_handler
+PASS CPU 6 vector_fault
+PASS CPU 7 owner_berr
+PASS CPU 7 odd_handler
+PASS CPU 7 vector_fault
+PASS RawFrameCPU 1 owner_berr
+PASS RawFrameCPU 1 odd_handler
+PASS RawFrameCPU 1 vector_fault
+PASS RawFrameCPU 2 owner_berr
+PASS RawFrameCPU 2 odd_handler
+PASS RawFrameCPU 2 vector_fault
+PASS RawFrameCPU 3 owner_berr
+PASS RawFrameCPU 3 odd_handler
+PASS RawFrameCPU 3 vector_fault
+PASS RawFrameCPU 4 owner_berr
+PASS RawFrameCPU 4 odd_handler
+PASS RawFrameCPU 4 vector_fault
+PASS RawFrameCPU 5 owner_berr
+PASS RawFrameCPU 5 odd_handler
+PASS RawFrameCPU 5 vector_fault
+PASS RawFrameCPU 6 owner_berr
+PASS RawFrameCPU 6 odd_handler
+PASS RawFrameCPU 6 vector_fault
+PASS RawFrameCPU 7 owner_berr
+PASS RawFrameCPU 7 odd_handler
+PASS RawFrameCPU 7 vector_fault
+CPU16-G05-IARB-SUPPLEMENT-01-20261212 PASS {'sample': 140, 'frame': 42, 'iack': 84, 'reject': 238, 'fetch': 42, 'step': 28, 'cases': 42, 'events': 574, 'pending': 42, 'terminal': 42, 'ready': 14, 'blocked': 28}
+=== INDEPENDENT RESULT VERIFICATION ===
+PASS cases 42
+PASS events 574
+PASS frame 42
+PASS pending 42
+PASS terminal 42
+PASS fetch 42
+PASS ready 14
+PASS blocked 28
+PASS step 28
+PASS reject 238
+PASS core pairs 21/21
+RESULT VERIFICATION PASS

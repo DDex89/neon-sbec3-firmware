@@ -1,0 +1,3 @@
+GROUPS {'index_stack': 9600, 'to_bank': 4000, 'from_bank': 4000}
+TOTAL 17600 executions 22 mnemonics PASS
+REGISTER22 PASS 22 17600 35200

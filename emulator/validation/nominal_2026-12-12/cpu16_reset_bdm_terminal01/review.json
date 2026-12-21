@@ -1,0 +1,26 @@
+{
+  "id": "CPU16-G05-RESET-BDM-TERMINAL-01-20261212",
+  "status": "PASS",
+  "matrixComplete": true,
+  "cases": 128,
+  "matchedCrossCorePairs": 64,
+  "events": 1584,
+  "eventCounts": {
+    "assert": 128,
+    "reject": 888,
+    "release": 128,
+    "vector": 416,
+    "commit": 16,
+    "step": 8
+  },
+  "unchangedRejections": 888,
+  "memoryAndWriteFootprintChecks": 1584,
+  "outcomes": {
+    "BDM": 48,
+    "host_blocked": 48,
+    "committed": 16,
+    "HALT": 16
+  },
+  "newISAForms": 0,
+  "scope": "Synthetic fixture only; independent structural recount, not a second execution."
+}

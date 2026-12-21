@@ -1,0 +1,65 @@
+SOURCE PASS run_reset_epochs.py
+SOURCE PASS run_reset.py
+SOURCE PASS run_entry.py
+RECOVERED cpu16.py from /mnt/c/Users/HellF/Downloads/05_CPU16_LPSTOP_CPU_INTEGRATION01_LOCAL_20261212.zip
+RECOVERED cpu16_isa.json from /mnt/c/Users/HellF/Downloads/05_CPU16_LPSTOP_CPU_INTEGRATION01_LOCAL_20261212.zip
+RECOVERED cpu16frames.py from /mnt/c/Users/HellF/Downloads/05_CPU16_LPSTOP_CPU_INTEGRATION01_LOCAL_20261212.zip
+RECOVERED cpu16sim.py from /mnt/c/Users/HellF/Downloads/05_CPU16_LPSTOP_CPU_INTEGRATION01_LOCAL_20261212.zip
+All four core sources recovered and verified.
+cpu16sim.py: OK
+cpu16frames.py: OK
+cpu16.py: OK
+cpu16_isa.json: OK
+STATIC PASS run_entry.py
+STATIC PASS run_reset.py
+STATIC PASS run_reset_epochs.py
+PREFLIGHT PASS 204 {'held_assertion': 12, 'pre_release': 12, 'stale_release': 12, 'word': 80, 'premature_commit': 8, 'epoch': 12, 'old_epoch': 12, 'foreign_epoch': 12, 'commit': 16, 'known_gate': 12, 'duplicate_commit': 12, 'fault': 4}
+PASS CPU WAI warm warm partial
+PASS CPU WAI warm warm blocked
+PASS CPU WAI warm warm ready
+PASS CPU WAI warm por partial
+PASS CPU WAI warm por blocked
+PASS CPU WAI warm por ready
+PASS CPU WAI por warm partial
+PASS CPU WAI por warm blocked
+PASS CPU WAI por warm ready
+PASS CPU WAI por por partial
+PASS CPU WAI por por blocked
+PASS CPU WAI por por ready
+PASS CPU LPSTOP warm warm partial
+PASS CPU LPSTOP warm warm blocked
+PASS CPU LPSTOP warm warm ready
+PASS CPU LPSTOP warm por partial
+PASS CPU LPSTOP warm por blocked
+PASS CPU LPSTOP warm por ready
+PASS CPU LPSTOP por warm partial
+PASS CPU LPSTOP por warm blocked
+PASS CPU LPSTOP por warm ready
+PASS CPU LPSTOP por por partial
+PASS CPU LPSTOP por por blocked
+PASS CPU LPSTOP por por ready
+PASS RawFrameCPU WAI warm warm partial
+PASS RawFrameCPU WAI warm warm blocked
+PASS RawFrameCPU WAI warm warm ready
+PASS RawFrameCPU WAI warm por partial
+PASS RawFrameCPU WAI warm por blocked
+PASS RawFrameCPU WAI warm por ready
+PASS RawFrameCPU WAI por warm partial
+PASS RawFrameCPU WAI por warm blocked
+PASS RawFrameCPU WAI por warm ready
+PASS RawFrameCPU WAI por por partial
+PASS RawFrameCPU WAI por por blocked
+PASS RawFrameCPU WAI por por ready
+PASS RawFrameCPU LPSTOP warm warm partial
+PASS RawFrameCPU LPSTOP warm warm blocked
+PASS RawFrameCPU LPSTOP warm warm ready
+PASS RawFrameCPU LPSTOP warm por partial
+PASS RawFrameCPU LPSTOP warm por blocked
+PASS RawFrameCPU LPSTOP warm por ready
+PASS RawFrameCPU LPSTOP por warm partial
+PASS RawFrameCPU LPSTOP por warm blocked
+PASS RawFrameCPU LPSTOP por warm ready
+PASS RawFrameCPU LPSTOP por por partial
+PASS RawFrameCPU LPSTOP por por blocked
+PASS RawFrameCPU LPSTOP por por ready
+CPU16-G05-RESET-EPOCHS-01-20261212 PASS {'suspend': 48, 'assert': 96, 'reject': 396, 'release': 96, 'vector': 336, 'commit': 64, 'step': 20, 'cases': 48}

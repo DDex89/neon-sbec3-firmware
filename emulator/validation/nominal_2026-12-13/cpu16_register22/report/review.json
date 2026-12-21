@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "checks": 102,
+  "scope": "documentary checks of native report, selection, input pins, cardinalities and Python syntax; no second CPU run",
+  "nativeSha256": "dd75ec243c3be7b003fe1fde024b7b199d2dc1c66f2e46061f0d16d0c06794fd"
+}

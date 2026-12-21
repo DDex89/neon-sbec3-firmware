@@ -1,0 +1,1 @@
+CPU16-G05-LPSTOP-ADMISSION-01-20261212 PASS 6186 {'stop_entry': 32, 'maskable_matrix': 512, 'saved_ip_invariance': 4096, 'irq7_deferred': 512, 'nop_not_wake': 512, 'withdrawn_request': 512, 'invalid': 10} {'remain_stopped': 191, 'wake_admitted': 321}

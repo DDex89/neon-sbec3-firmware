@@ -1,0 +1,8300 @@
+{
+  "id": "CPU16-G05-FIRST-MAIN-EXECUTION-01-20261211",
+  "status": "PASS",
+  "revision": "afa7bdb4043e2b3341a329a5c1bcca48dba3304e",
+  "inputs": {
+    "cpu16sim.py": {
+      "gitBlob": "f5c4cfb51094d65720a95ce361888025dac3b65c",
+      "sha256": "e25e892c6c3335bcdff2a11519dc8727e1ea3d53041223c1eaa7be21f888f479"
+    },
+    "cpu16frames.py": {
+      "gitBlob": "eb61ab99665496de6c06d94efd42b32c1cb49e58",
+      "sha256": "ffd8ab86932565e82c53d6a0ee9687afcf5d64515006efd54a158621c511701a"
+    },
+    "cpu16.py": {
+      "gitBlob": "9da4a5068bda97cd35f7b0f7556c166edeee2085",
+      "sha256": "b4f2055a5c6beb8e3e8428bfd698806967778ee0251c32931803bf4dd173554b"
+    },
+    "cpu16_isa.json": {
+      "gitBlob": "63f0b9ba88564ec65ea8768e58d8545180a14047",
+      "sha256": "21282fd2a52d9b0154bedbe3c6099a89894c5b79b00e6c7f53bca81b8a39d96f"
+    }
+  },
+  "dependencies": {
+    "cpu16_reset_contract.py": "05ca7a3d78b25fa2956bb2d457b3fd5e82876b41f406d938c643878fd29c5e39",
+    "cpu16_reset_ingress.py": "092334c8edb944d7c4f63624508f94f3d6e847c597e31c2c2a244364fb9fbed1",
+    "first_main_contract.py": "14f81e2fabf59f51d5b1739b47269e28c4a6361a978f17ec2e0636be5d95ead1",
+    "reset_handler.py": "1f2cd729a49a64995233119f4a726c5670b737af6acb0815d8a5e540761f5bb1",
+    "startup_runner.py": "5e761f1f0e4837de35f6816cfce32793b1417441ad99d54d06b8a1973d8eb0a1",
+    "main_execution.py": "29c6a342e70d662ff2f781f137a0ce8921677ce4d01607f85250cfbeec6b3885"
+  },
+  "runnerSha256": "6df7e703b15047ebbbac27854dd9400fe5ded07da0ef21e82b387d0c87a1ae01",
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "cases": [
+    {
+      "cpu": "CPU",
+      "entry": 139264,
+      "main": 212992,
+      "kind": "warm",
+      "flags": 0,
+      "startupSteps": 6,
+      "startupTrace": [
+        {
+          "opcode": "37B5",
+          "pc": 139264,
+          "nextPc": 139268,
+          "ccr": 34018,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37FA",
+          "pc": 139268,
+          "nextPc": 139272,
+          "ccr": 34018,
+          "writes": [
+            36864,
+            36865
+          ],
+          "reads": []
+        },
+        {
+          "opcode": "3735",
+          "pc": 139272,
+          "nextPc": 139276,
+          "ccr": 35042,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BC",
+          "pc": 139276,
+          "nextPc": 139280,
+          "ccr": 32994,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BF",
+          "pc": 139280,
+          "nextPc": 139284,
+          "ccr": 32994,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "7A",
+          "pc": 139284,
+          "nextPc": 212992,
+          "ccr": 32995,
+          "writes": [],
+          "reads": []
+        }
+      ],
+      "gate": {
+        "entryReached": true,
+        "mainAdmitted": true,
+        "blockers": [],
+        "nominalClt": null,
+        "observedClt": null,
+        "physicalClt": null
+      },
+      "loopCount": 4,
+      "mainSteps": 16,
+      "trace": [
+        {
+          "iteration": 0,
+          "opcode": "37F5",
+          "pc": 212992,
+          "nextPc": 212996,
+          "ccr": 34019,
+          "d": 0,
+          "reads": [
+            36864,
+            36865
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37B1",
+          "pc": 212996,
+          "nextPc": 213000,
+          "ccr": 32995,
+          "d": 1,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37FA",
+          "pc": 213000,
+          "nextPc": 213004,
+          "ccr": 32995,
+          "d": 1,
+          "reads": [],
+          "writes": [
+            36864,
+            36865
+          ]
+        },
+        {
+          "iteration": 0,
+          "opcode": "B0",
+          "pc": 213004,
+          "nextPc": 212992,
+          "ccr": 32995,
+          "d": 1,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37F5",
+          "pc": 212992,
+          "nextPc": 212996,
+          "ccr": 32995,
+          "d": 1,
+          "reads": [
+            36864,
+            36865
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37B1",
+          "pc": 212996,
+          "nextPc": 213000,
+          "ccr": 32995,
+          "d": 2,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37FA",
+          "pc": 213000,
+          "nextPc": 213004,
+          "ccr": 32995,
+          "d": 2,
+          "reads": [],
+          "writes": [
+            36864,
+            36865
+          ]
+        },
+        {
+          "iteration": 1,
+          "opcode": "B0",
+          "pc": 213004,
+          "nextPc": 212992,
+          "ccr": 32995,
+          "d": 2,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37F5",
+          "pc": 212992,
+          "nextPc": 212996,
+          "ccr": 32995,
+          "d": 2,
+          "reads": [
+            36864,
+            36865
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37B1",
+          "pc": 212996,
+          "nextPc": 213000,
+          "ccr": 32995,
+          "d": 3,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37FA",
+          "pc": 213000,
+          "nextPc": 213004,
+          "ccr": 32995,
+          "d": 3,
+          "reads": [],
+          "writes": [
+            36864,
+            36865
+          ]
+        },
+        {
+          "iteration": 2,
+          "opcode": "B0",
+          "pc": 213004,
+          "nextPc": 212992,
+          "ccr": 32995,
+          "d": 3,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37F5",
+          "pc": 212992,
+          "nextPc": 212996,
+          "ccr": 32995,
+          "d": 3,
+          "reads": [
+            36864,
+            36865
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37B1",
+          "pc": 212996,
+          "nextPc": 213000,
+          "ccr": 32995,
+          "d": 4,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37FA",
+          "pc": 213000,
+          "nextPc": 213004,
+          "ccr": 32995,
+          "d": 4,
+          "reads": [],
+          "writes": [
+            36864,
+            36865
+          ]
+        },
+        {
+          "iteration": 3,
+          "opcode": "B0",
+          "pc": 213004,
+          "nextPc": 212992,
+          "ccr": 32995,
+          "d": 4,
+          "reads": [],
+          "writes": []
+        }
+      ],
+      "finalScratch": 4
+    },
+    {
+      "cpu": "CPU",
+      "entry": 139264,
+      "main": 212992,
+      "kind": "warm",
+      "flags": 32512,
+      "startupSteps": 6,
+      "startupTrace": [
+        {
+          "opcode": "37B5",
+          "pc": 139264,
+          "nextPc": 139268,
+          "ccr": 62946,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37FA",
+          "pc": 139268,
+          "nextPc": 139272,
+          "ccr": 62946,
+          "writes": [
+            36864,
+            36865
+          ],
+          "reads": []
+        },
+        {
+          "opcode": "3735",
+          "pc": 139272,
+          "nextPc": 139276,
+          "ccr": 63970,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BC",
+          "pc": 139276,
+          "nextPc": 139280,
+          "ccr": 61922,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BF",
+          "pc": 139280,
+          "nextPc": 139284,
+          "ccr": 61922,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "7A",
+          "pc": 139284,
+          "nextPc": 212992,
+          "ccr": 61923,
+          "writes": [],
+          "reads": []
+        }
+      ],
+      "gate": {
+        "entryReached": true,
+        "mainAdmitted": true,
+        "blockers": [],
+        "nominalClt": null,
+        "observedClt": null,
+        "physicalClt": null
+      },
+      "loopCount": 4,
+      "mainSteps": 16,
+      "trace": [
+        {
+          "iteration": 0,
+          "opcode": "37F5",
+          "pc": 212992,
+          "nextPc": 212996,
+          "ccr": 62947,
+          "d": 0,
+          "reads": [
+            36864,
+            36865
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37B1",
+          "pc": 212996,
+          "nextPc": 213000,
+          "ccr": 61667,
+          "d": 1,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37FA",
+          "pc": 213000,
+          "nextPc": 213004,
+          "ccr": 61667,
+          "d": 1,
+          "reads": [],
+          "writes": [
+            36864,
+            36865
+          ]
+        },
+        {
+          "iteration": 0,
+          "opcode": "B0",
+          "pc": 213004,
+          "nextPc": 212992,
+          "ccr": 61667,
+          "d": 1,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37F5",
+          "pc": 212992,
+          "nextPc": 212996,
+          "ccr": 61667,
+          "d": 1,
+          "reads": [
+            36864,
+            36865
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37B1",
+          "pc": 212996,
+          "nextPc": 213000,
+          "ccr": 61667,
+          "d": 2,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37FA",
+          "pc": 213000,
+          "nextPc": 213004,
+          "ccr": 61667,
+          "d": 2,
+          "reads": [],
+          "writes": [
+            36864,
+            36865
+          ]
+        },
+        {
+          "iteration": 1,
+          "opcode": "B0",
+          "pc": 213004,
+          "nextPc": 212992,
+          "ccr": 61667,
+          "d": 2,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37F5",
+          "pc": 212992,
+          "nextPc": 212996,
+          "ccr": 61667,
+          "d": 2,
+          "reads": [
+            36864,
+            36865
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37B1",
+          "pc": 212996,
+          "nextPc": 213000,
+          "ccr": 61667,
+          "d": 3,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37FA",
+          "pc": 213000,
+          "nextPc": 213004,
+          "ccr": 61667,
+          "d": 3,
+          "reads": [],
+          "writes": [
+            36864,
+            36865
+          ]
+        },
+        {
+          "iteration": 2,
+          "opcode": "B0",
+          "pc": 213004,
+          "nextPc": 212992,
+          "ccr": 61667,
+          "d": 3,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37F5",
+          "pc": 212992,
+          "nextPc": 212996,
+          "ccr": 61667,
+          "d": 3,
+          "reads": [
+            36864,
+            36865
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37B1",
+          "pc": 212996,
+          "nextPc": 213000,
+          "ccr": 61667,
+          "d": 4,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37FA",
+          "pc": 213000,
+          "nextPc": 213004,
+          "ccr": 61667,
+          "d": 4,
+          "reads": [],
+          "writes": [
+            36864,
+            36865
+          ]
+        },
+        {
+          "iteration": 3,
+          "opcode": "B0",
+          "pc": 213004,
+          "nextPc": 212992,
+          "ccr": 61667,
+          "d": 4,
+          "reads": [],
+          "writes": []
+        }
+      ],
+      "finalScratch": 4
+    },
+    {
+      "cpu": "CPU",
+      "entry": 139264,
+      "main": 212992,
+      "kind": "power_on",
+      "flags": 0,
+      "startupSteps": 6,
+      "startupTrace": [
+        {
+          "opcode": "37B5",
+          "pc": 139264,
+          "nextPc": 139268,
+          "ccr": 34018,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37FA",
+          "pc": 139268,
+          "nextPc": 139272,
+          "ccr": 34018,
+          "writes": [
+            36864,
+            36865
+          ],
+          "reads": []
+        },
+        {
+          "opcode": "3735",
+          "pc": 139272,
+          "nextPc": 139276,
+          "ccr": 35042,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BC",
+          "pc": 139276,
+          "nextPc": 139280,
+          "ccr": 32994,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BF",
+          "pc": 139280,
+          "nextPc": 139284,
+          "ccr": 32994,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "7A",
+          "pc": 139284,
+          "nextPc": 212992,
+          "ccr": 32995,
+          "writes": [],
+          "reads": []
+        }
+      ],
+      "gate": {
+        "entryReached": true,
+        "mainAdmitted": true,
+        "blockers": [],
+        "nominalClt": null,
+        "observedClt": null,
+        "physicalClt": null
+      },
+      "loopCount": 4,
+      "mainSteps": 16,
+      "trace": [
+        {
+          "iteration": 0,
+          "opcode": "37F5",
+          "pc": 212992,
+          "nextPc": 212996,
+          "ccr": 34019,
+          "d": 0,
+          "reads": [
+            36864,
+            36865
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37B1",
+          "pc": 212996,
+          "nextPc": 213000,
+          "ccr": 32995,
+          "d": 1,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37FA",
+          "pc": 213000,
+          "nextPc": 213004,
+          "ccr": 32995,
+          "d": 1,
+          "reads": [],
+          "writes": [
+            36864,
+            36865
+          ]
+        },
+        {
+          "iteration": 0,
+          "opcode": "B0",
+          "pc": 213004,
+          "nextPc": 212992,
+          "ccr": 32995,
+          "d": 1,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37F5",
+          "pc": 212992,
+          "nextPc": 212996,
+          "ccr": 32995,
+          "d": 1,
+          "reads": [
+            36864,
+            36865
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37B1",
+          "pc": 212996,
+          "nextPc": 213000,
+          "ccr": 32995,
+          "d": 2,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37FA",
+          "pc": 213000,
+          "nextPc": 213004,
+          "ccr": 32995,
+          "d": 2,
+          "reads": [],
+          "writes": [
+            36864,
+            36865
+          ]
+        },
+        {
+          "iteration": 1,
+          "opcode": "B0",
+          "pc": 213004,
+          "nextPc": 212992,
+          "ccr": 32995,
+          "d": 2,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37F5",
+          "pc": 212992,
+          "nextPc": 212996,
+          "ccr": 32995,
+          "d": 2,
+          "reads": [
+            36864,
+            36865
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37B1",
+          "pc": 212996,
+          "nextPc": 213000,
+          "ccr": 32995,
+          "d": 3,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37FA",
+          "pc": 213000,
+          "nextPc": 213004,
+          "ccr": 32995,
+          "d": 3,
+          "reads": [],
+          "writes": [
+            36864,
+            36865
+          ]
+        },
+        {
+          "iteration": 2,
+          "opcode": "B0",
+          "pc": 213004,
+          "nextPc": 212992,
+          "ccr": 32995,
+          "d": 3,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37F5",
+          "pc": 212992,
+          "nextPc": 212996,
+          "ccr": 32995,
+          "d": 3,
+          "reads": [
+            36864,
+            36865
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37B1",
+          "pc": 212996,
+          "nextPc": 213000,
+          "ccr": 32995,
+          "d": 4,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37FA",
+          "pc": 213000,
+          "nextPc": 213004,
+          "ccr": 32995,
+          "d": 4,
+          "reads": [],
+          "writes": [
+            36864,
+            36865
+          ]
+        },
+        {
+          "iteration": 3,
+          "opcode": "B0",
+          "pc": 213004,
+          "nextPc": 212992,
+          "ccr": 32995,
+          "d": 4,
+          "reads": [],
+          "writes": []
+        }
+      ],
+      "finalScratch": 4
+    },
+    {
+      "cpu": "CPU",
+      "entry": 139264,
+      "main": 212992,
+      "kind": "power_on",
+      "flags": 32512,
+      "startupSteps": 6,
+      "startupTrace": [
+        {
+          "opcode": "37B5",
+          "pc": 139264,
+          "nextPc": 139268,
+          "ccr": 62946,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37FA",
+          "pc": 139268,
+          "nextPc": 139272,
+          "ccr": 62946,
+          "writes": [
+            36864,
+            36865
+          ],
+          "reads": []
+        },
+        {
+          "opcode": "3735",
+          "pc": 139272,
+          "nextPc": 139276,
+          "ccr": 63970,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BC",
+          "pc": 139276,
+          "nextPc": 139280,
+          "ccr": 61922,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BF",
+          "pc": 139280,
+          "nextPc": 139284,
+          "ccr": 61922,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "7A",
+          "pc": 139284,
+          "nextPc": 212992,
+          "ccr": 61923,
+          "writes": [],
+          "reads": []
+        }
+      ],
+      "gate": {
+        "entryReached": true,
+        "mainAdmitted": true,
+        "blockers": [],
+        "nominalClt": null,
+        "observedClt": null,
+        "physicalClt": null
+      },
+      "loopCount": 4,
+      "mainSteps": 16,
+      "trace": [
+        {
+          "iteration": 0,
+          "opcode": "37F5",
+          "pc": 212992,
+          "nextPc": 212996,
+          "ccr": 62947,
+          "d": 0,
+          "reads": [
+            36864,
+            36865
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37B1",
+          "pc": 212996,
+          "nextPc": 213000,
+          "ccr": 61667,
+          "d": 1,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37FA",
+          "pc": 213000,
+          "nextPc": 213004,
+          "ccr": 61667,
+          "d": 1,
+          "reads": [],
+          "writes": [
+            36864,
+            36865
+          ]
+        },
+        {
+          "iteration": 0,
+          "opcode": "B0",
+          "pc": 213004,
+          "nextPc": 212992,
+          "ccr": 61667,
+          "d": 1,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37F5",
+          "pc": 212992,
+          "nextPc": 212996,
+          "ccr": 61667,
+          "d": 1,
+          "reads": [
+            36864,
+            36865
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37B1",
+          "pc": 212996,
+          "nextPc": 213000,
+          "ccr": 61667,
+          "d": 2,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37FA",
+          "pc": 213000,
+          "nextPc": 213004,
+          "ccr": 61667,
+          "d": 2,
+          "reads": [],
+          "writes": [
+            36864,
+            36865
+          ]
+        },
+        {
+          "iteration": 1,
+          "opcode": "B0",
+          "pc": 213004,
+          "nextPc": 212992,
+          "ccr": 61667,
+          "d": 2,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37F5",
+          "pc": 212992,
+          "nextPc": 212996,
+          "ccr": 61667,
+          "d": 2,
+          "reads": [
+            36864,
+            36865
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37B1",
+          "pc": 212996,
+          "nextPc": 213000,
+          "ccr": 61667,
+          "d": 3,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37FA",
+          "pc": 213000,
+          "nextPc": 213004,
+          "ccr": 61667,
+          "d": 3,
+          "reads": [],
+          "writes": [
+            36864,
+            36865
+          ]
+        },
+        {
+          "iteration": 2,
+          "opcode": "B0",
+          "pc": 213004,
+          "nextPc": 212992,
+          "ccr": 61667,
+          "d": 3,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37F5",
+          "pc": 212992,
+          "nextPc": 212996,
+          "ccr": 61667,
+          "d": 3,
+          "reads": [
+            36864,
+            36865
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37B1",
+          "pc": 212996,
+          "nextPc": 213000,
+          "ccr": 61667,
+          "d": 4,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37FA",
+          "pc": 213000,
+          "nextPc": 213004,
+          "ccr": 61667,
+          "d": 4,
+          "reads": [],
+          "writes": [
+            36864,
+            36865
+          ]
+        },
+        {
+          "iteration": 3,
+          "opcode": "B0",
+          "pc": 213004,
+          "nextPc": 212992,
+          "ccr": 61667,
+          "d": 4,
+          "reads": [],
+          "writes": []
+        }
+      ],
+      "finalScratch": 4
+    },
+    {
+      "cpu": "CPU",
+      "entry": 196602,
+      "main": 81920,
+      "kind": "warm",
+      "flags": 0,
+      "startupSteps": 6,
+      "startupTrace": [
+        {
+          "opcode": "37B5",
+          "pc": 196602,
+          "nextPc": 196606,
+          "ccr": 35042,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37FA",
+          "pc": 196606,
+          "nextPc": 196610,
+          "ccr": 35043,
+          "writes": [
+            37120,
+            37121
+          ],
+          "reads": []
+        },
+        {
+          "opcode": "3735",
+          "pc": 196610,
+          "nextPc": 196614,
+          "ccr": 34019,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BC",
+          "pc": 196614,
+          "nextPc": 196618,
+          "ccr": 35043,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BF",
+          "pc": 196618,
+          "nextPc": 196622,
+          "ccr": 35043,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "7A",
+          "pc": 196622,
+          "nextPc": 81920,
+          "ccr": 35041,
+          "writes": [],
+          "reads": []
+        }
+      ],
+      "gate": {
+        "entryReached": true,
+        "mainAdmitted": true,
+        "blockers": [],
+        "nominalClt": null,
+        "observedClt": null,
+        "physicalClt": null
+      },
+      "loopCount": 4,
+      "mainSteps": 16,
+      "trace": [
+        {
+          "iteration": 0,
+          "opcode": "37F5",
+          "pc": 81920,
+          "nextPc": 81924,
+          "ccr": 35041,
+          "d": 32769,
+          "reads": [
+            37120,
+            37121
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37B1",
+          "pc": 81924,
+          "nextPc": 81928,
+          "ccr": 35041,
+          "d": 32770,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37FA",
+          "pc": 81928,
+          "nextPc": 81932,
+          "ccr": 35041,
+          "d": 32770,
+          "reads": [],
+          "writes": [
+            37120,
+            37121
+          ]
+        },
+        {
+          "iteration": 0,
+          "opcode": "B0",
+          "pc": 81932,
+          "nextPc": 81920,
+          "ccr": 35041,
+          "d": 32770,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37F5",
+          "pc": 81920,
+          "nextPc": 81924,
+          "ccr": 35041,
+          "d": 32770,
+          "reads": [
+            37120,
+            37121
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37B1",
+          "pc": 81924,
+          "nextPc": 81928,
+          "ccr": 35041,
+          "d": 32771,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37FA",
+          "pc": 81928,
+          "nextPc": 81932,
+          "ccr": 35041,
+          "d": 32771,
+          "reads": [],
+          "writes": [
+            37120,
+            37121
+          ]
+        },
+        {
+          "iteration": 1,
+          "opcode": "B0",
+          "pc": 81932,
+          "nextPc": 81920,
+          "ccr": 35041,
+          "d": 32771,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37F5",
+          "pc": 81920,
+          "nextPc": 81924,
+          "ccr": 35041,
+          "d": 32771,
+          "reads": [
+            37120,
+            37121
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37B1",
+          "pc": 81924,
+          "nextPc": 81928,
+          "ccr": 35041,
+          "d": 32772,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37FA",
+          "pc": 81928,
+          "nextPc": 81932,
+          "ccr": 35041,
+          "d": 32772,
+          "reads": [],
+          "writes": [
+            37120,
+            37121
+          ]
+        },
+        {
+          "iteration": 2,
+          "opcode": "B0",
+          "pc": 81932,
+          "nextPc": 81920,
+          "ccr": 35041,
+          "d": 32772,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37F5",
+          "pc": 81920,
+          "nextPc": 81924,
+          "ccr": 35041,
+          "d": 32772,
+          "reads": [
+            37120,
+            37121
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37B1",
+          "pc": 81924,
+          "nextPc": 81928,
+          "ccr": 35041,
+          "d": 32773,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37FA",
+          "pc": 81928,
+          "nextPc": 81932,
+          "ccr": 35041,
+          "d": 32773,
+          "reads": [],
+          "writes": [
+            37120,
+            37121
+          ]
+        },
+        {
+          "iteration": 3,
+          "opcode": "B0",
+          "pc": 81932,
+          "nextPc": 81920,
+          "ccr": 35041,
+          "d": 32773,
+          "reads": [],
+          "writes": []
+        }
+      ],
+      "finalScratch": 32773
+    },
+    {
+      "cpu": "CPU",
+      "entry": 196602,
+      "main": 81920,
+      "kind": "warm",
+      "flags": 32512,
+      "startupSteps": 6,
+      "startupTrace": [
+        {
+          "opcode": "37B5",
+          "pc": 196602,
+          "nextPc": 196606,
+          "ccr": 63970,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37FA",
+          "pc": 196606,
+          "nextPc": 196610,
+          "ccr": 63971,
+          "writes": [
+            37120,
+            37121
+          ],
+          "reads": []
+        },
+        {
+          "opcode": "3735",
+          "pc": 196610,
+          "nextPc": 196614,
+          "ccr": 62947,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BC",
+          "pc": 196614,
+          "nextPc": 196618,
+          "ccr": 63971,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BF",
+          "pc": 196618,
+          "nextPc": 196622,
+          "ccr": 63971,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "7A",
+          "pc": 196622,
+          "nextPc": 81920,
+          "ccr": 63969,
+          "writes": [],
+          "reads": []
+        }
+      ],
+      "gate": {
+        "entryReached": true,
+        "mainAdmitted": true,
+        "blockers": [],
+        "nominalClt": null,
+        "observedClt": null,
+        "physicalClt": null
+      },
+      "loopCount": 4,
+      "mainSteps": 16,
+      "trace": [
+        {
+          "iteration": 0,
+          "opcode": "37F5",
+          "pc": 81920,
+          "nextPc": 81924,
+          "ccr": 63969,
+          "d": 32769,
+          "reads": [
+            37120,
+            37121
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37B1",
+          "pc": 81924,
+          "nextPc": 81928,
+          "ccr": 63713,
+          "d": 32770,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37FA",
+          "pc": 81928,
+          "nextPc": 81932,
+          "ccr": 63713,
+          "d": 32770,
+          "reads": [],
+          "writes": [
+            37120,
+            37121
+          ]
+        },
+        {
+          "iteration": 0,
+          "opcode": "B0",
+          "pc": 81932,
+          "nextPc": 81920,
+          "ccr": 63713,
+          "d": 32770,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37F5",
+          "pc": 81920,
+          "nextPc": 81924,
+          "ccr": 63713,
+          "d": 32770,
+          "reads": [
+            37120,
+            37121
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37B1",
+          "pc": 81924,
+          "nextPc": 81928,
+          "ccr": 63713,
+          "d": 32771,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37FA",
+          "pc": 81928,
+          "nextPc": 81932,
+          "ccr": 63713,
+          "d": 32771,
+          "reads": [],
+          "writes": [
+            37120,
+            37121
+          ]
+        },
+        {
+          "iteration": 1,
+          "opcode": "B0",
+          "pc": 81932,
+          "nextPc": 81920,
+          "ccr": 63713,
+          "d": 32771,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37F5",
+          "pc": 81920,
+          "nextPc": 81924,
+          "ccr": 63713,
+          "d": 32771,
+          "reads": [
+            37120,
+            37121
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37B1",
+          "pc": 81924,
+          "nextPc": 81928,
+          "ccr": 63713,
+          "d": 32772,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37FA",
+          "pc": 81928,
+          "nextPc": 81932,
+          "ccr": 63713,
+          "d": 32772,
+          "reads": [],
+          "writes": [
+            37120,
+            37121
+          ]
+        },
+        {
+          "iteration": 2,
+          "opcode": "B0",
+          "pc": 81932,
+          "nextPc": 81920,
+          "ccr": 63713,
+          "d": 32772,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37F5",
+          "pc": 81920,
+          "nextPc": 81924,
+          "ccr": 63713,
+          "d": 32772,
+          "reads": [
+            37120,
+            37121
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37B1",
+          "pc": 81924,
+          "nextPc": 81928,
+          "ccr": 63713,
+          "d": 32773,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37FA",
+          "pc": 81928,
+          "nextPc": 81932,
+          "ccr": 63713,
+          "d": 32773,
+          "reads": [],
+          "writes": [
+            37120,
+            37121
+          ]
+        },
+        {
+          "iteration": 3,
+          "opcode": "B0",
+          "pc": 81932,
+          "nextPc": 81920,
+          "ccr": 63713,
+          "d": 32773,
+          "reads": [],
+          "writes": []
+        }
+      ],
+      "finalScratch": 32773
+    },
+    {
+      "cpu": "CPU",
+      "entry": 196602,
+      "main": 81920,
+      "kind": "power_on",
+      "flags": 0,
+      "startupSteps": 6,
+      "startupTrace": [
+        {
+          "opcode": "37B5",
+          "pc": 196602,
+          "nextPc": 196606,
+          "ccr": 35042,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37FA",
+          "pc": 196606,
+          "nextPc": 196610,
+          "ccr": 35043,
+          "writes": [
+            37120,
+            37121
+          ],
+          "reads": []
+        },
+        {
+          "opcode": "3735",
+          "pc": 196610,
+          "nextPc": 196614,
+          "ccr": 34019,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BC",
+          "pc": 196614,
+          "nextPc": 196618,
+          "ccr": 35043,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BF",
+          "pc": 196618,
+          "nextPc": 196622,
+          "ccr": 35043,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "7A",
+          "pc": 196622,
+          "nextPc": 81920,
+          "ccr": 35041,
+          "writes": [],
+          "reads": []
+        }
+      ],
+      "gate": {
+        "entryReached": true,
+        "mainAdmitted": true,
+        "blockers": [],
+        "nominalClt": null,
+        "observedClt": null,
+        "physicalClt": null
+      },
+      "loopCount": 4,
+      "mainSteps": 16,
+      "trace": [
+        {
+          "iteration": 0,
+          "opcode": "37F5",
+          "pc": 81920,
+          "nextPc": 81924,
+          "ccr": 35041,
+          "d": 32769,
+          "reads": [
+            37120,
+            37121
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37B1",
+          "pc": 81924,
+          "nextPc": 81928,
+          "ccr": 35041,
+          "d": 32770,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37FA",
+          "pc": 81928,
+          "nextPc": 81932,
+          "ccr": 35041,
+          "d": 32770,
+          "reads": [],
+          "writes": [
+            37120,
+            37121
+          ]
+        },
+        {
+          "iteration": 0,
+          "opcode": "B0",
+          "pc": 81932,
+          "nextPc": 81920,
+          "ccr": 35041,
+          "d": 32770,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37F5",
+          "pc": 81920,
+          "nextPc": 81924,
+          "ccr": 35041,
+          "d": 32770,
+          "reads": [
+            37120,
+            37121
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37B1",
+          "pc": 81924,
+          "nextPc": 81928,
+          "ccr": 35041,
+          "d": 32771,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37FA",
+          "pc": 81928,
+          "nextPc": 81932,
+          "ccr": 35041,
+          "d": 32771,
+          "reads": [],
+          "writes": [
+            37120,
+            37121
+          ]
+        },
+        {
+          "iteration": 1,
+          "opcode": "B0",
+          "pc": 81932,
+          "nextPc": 81920,
+          "ccr": 35041,
+          "d": 32771,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37F5",
+          "pc": 81920,
+          "nextPc": 81924,
+          "ccr": 35041,
+          "d": 32771,
+          "reads": [
+            37120,
+            37121
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37B1",
+          "pc": 81924,
+          "nextPc": 81928,
+          "ccr": 35041,
+          "d": 32772,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37FA",
+          "pc": 81928,
+          "nextPc": 81932,
+          "ccr": 35041,
+          "d": 32772,
+          "reads": [],
+          "writes": [
+            37120,
+            37121
+          ]
+        },
+        {
+          "iteration": 2,
+          "opcode": "B0",
+          "pc": 81932,
+          "nextPc": 81920,
+          "ccr": 35041,
+          "d": 32772,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37F5",
+          "pc": 81920,
+          "nextPc": 81924,
+          "ccr": 35041,
+          "d": 32772,
+          "reads": [
+            37120,
+            37121
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37B1",
+          "pc": 81924,
+          "nextPc": 81928,
+          "ccr": 35041,
+          "d": 32773,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37FA",
+          "pc": 81928,
+          "nextPc": 81932,
+          "ccr": 35041,
+          "d": 32773,
+          "reads": [],
+          "writes": [
+            37120,
+            37121
+          ]
+        },
+        {
+          "iteration": 3,
+          "opcode": "B0",
+          "pc": 81932,
+          "nextPc": 81920,
+          "ccr": 35041,
+          "d": 32773,
+          "reads": [],
+          "writes": []
+        }
+      ],
+      "finalScratch": 32773
+    },
+    {
+      "cpu": "CPU",
+      "entry": 196602,
+      "main": 81920,
+      "kind": "power_on",
+      "flags": 32512,
+      "startupSteps": 6,
+      "startupTrace": [
+        {
+          "opcode": "37B5",
+          "pc": 196602,
+          "nextPc": 196606,
+          "ccr": 63970,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37FA",
+          "pc": 196606,
+          "nextPc": 196610,
+          "ccr": 63971,
+          "writes": [
+            37120,
+            37121
+          ],
+          "reads": []
+        },
+        {
+          "opcode": "3735",
+          "pc": 196610,
+          "nextPc": 196614,
+          "ccr": 62947,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BC",
+          "pc": 196614,
+          "nextPc": 196618,
+          "ccr": 63971,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BF",
+          "pc": 196618,
+          "nextPc": 196622,
+          "ccr": 63971,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "7A",
+          "pc": 196622,
+          "nextPc": 81920,
+          "ccr": 63969,
+          "writes": [],
+          "reads": []
+        }
+      ],
+      "gate": {
+        "entryReached": true,
+        "mainAdmitted": true,
+        "blockers": [],
+        "nominalClt": null,
+        "observedClt": null,
+        "physicalClt": null
+      },
+      "loopCount": 4,
+      "mainSteps": 16,
+      "trace": [
+        {
+          "iteration": 0,
+          "opcode": "37F5",
+          "pc": 81920,
+          "nextPc": 81924,
+          "ccr": 63969,
+          "d": 32769,
+          "reads": [
+            37120,
+            37121
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37B1",
+          "pc": 81924,
+          "nextPc": 81928,
+          "ccr": 63713,
+          "d": 32770,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37FA",
+          "pc": 81928,
+          "nextPc": 81932,
+          "ccr": 63713,
+          "d": 32770,
+          "reads": [],
+          "writes": [
+            37120,
+            37121
+          ]
+        },
+        {
+          "iteration": 0,
+          "opcode": "B0",
+          "pc": 81932,
+          "nextPc": 81920,
+          "ccr": 63713,
+          "d": 32770,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37F5",
+          "pc": 81920,
+          "nextPc": 81924,
+          "ccr": 63713,
+          "d": 32770,
+          "reads": [
+            37120,
+            37121
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37B1",
+          "pc": 81924,
+          "nextPc": 81928,
+          "ccr": 63713,
+          "d": 32771,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37FA",
+          "pc": 81928,
+          "nextPc": 81932,
+          "ccr": 63713,
+          "d": 32771,
+          "reads": [],
+          "writes": [
+            37120,
+            37121
+          ]
+        },
+        {
+          "iteration": 1,
+          "opcode": "B0",
+          "pc": 81932,
+          "nextPc": 81920,
+          "ccr": 63713,
+          "d": 32771,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37F5",
+          "pc": 81920,
+          "nextPc": 81924,
+          "ccr": 63713,
+          "d": 32771,
+          "reads": [
+            37120,
+            37121
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37B1",
+          "pc": 81924,
+          "nextPc": 81928,
+          "ccr": 63713,
+          "d": 32772,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37FA",
+          "pc": 81928,
+          "nextPc": 81932,
+          "ccr": 63713,
+          "d": 32772,
+          "reads": [],
+          "writes": [
+            37120,
+            37121
+          ]
+        },
+        {
+          "iteration": 2,
+          "opcode": "B0",
+          "pc": 81932,
+          "nextPc": 81920,
+          "ccr": 63713,
+          "d": 32772,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37F5",
+          "pc": 81920,
+          "nextPc": 81924,
+          "ccr": 63713,
+          "d": 32772,
+          "reads": [
+            37120,
+            37121
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37B1",
+          "pc": 81924,
+          "nextPc": 81928,
+          "ccr": 63713,
+          "d": 32773,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37FA",
+          "pc": 81928,
+          "nextPc": 81932,
+          "ccr": 63713,
+          "d": 32773,
+          "reads": [],
+          "writes": [
+            37120,
+            37121
+          ]
+        },
+        {
+          "iteration": 3,
+          "opcode": "B0",
+          "pc": 81932,
+          "nextPc": 81920,
+          "ccr": 63713,
+          "d": 32773,
+          "reads": [],
+          "writes": []
+        }
+      ],
+      "finalScratch": 32773
+    },
+    {
+      "cpu": "CPU",
+      "entry": 589820,
+      "main": 397312,
+      "kind": "warm",
+      "flags": 0,
+      "startupSteps": 6,
+      "startupTrace": [
+        {
+          "opcode": "37B5",
+          "pc": 589820,
+          "nextPc": 589824,
+          "ccr": 33001,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37FA",
+          "pc": 589824,
+          "nextPc": 589828,
+          "ccr": 33001,
+          "writes": [
+            37376,
+            37377
+          ],
+          "reads": []
+        },
+        {
+          "opcode": "3735",
+          "pc": 589828,
+          "nextPc": 589832,
+          "ccr": 35049,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BC",
+          "pc": 589832,
+          "nextPc": 589836,
+          "ccr": 34025,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BF",
+          "pc": 589836,
+          "nextPc": 589840,
+          "ccr": 33001,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "7A",
+          "pc": 589840,
+          "nextPc": 397312,
+          "ccr": 32998,
+          "writes": [],
+          "reads": []
+        }
+      ],
+      "gate": {
+        "entryReached": true,
+        "mainAdmitted": true,
+        "blockers": [],
+        "nominalClt": null,
+        "observedClt": null,
+        "physicalClt": null
+      },
+      "loopCount": 4,
+      "mainSteps": 16,
+      "trace": [
+        {
+          "iteration": 0,
+          "opcode": "37F5",
+          "pc": 397312,
+          "nextPc": 397316,
+          "ccr": 32998,
+          "d": 32767,
+          "reads": [
+            37376,
+            37377
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37B1",
+          "pc": 397316,
+          "nextPc": 397320,
+          "ccr": 35558,
+          "d": 32768,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37FA",
+          "pc": 397320,
+          "nextPc": 397324,
+          "ccr": 35046,
+          "d": 32768,
+          "reads": [],
+          "writes": [
+            37376,
+            37377
+          ]
+        },
+        {
+          "iteration": 0,
+          "opcode": "B0",
+          "pc": 397324,
+          "nextPc": 397312,
+          "ccr": 35046,
+          "d": 32768,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37F5",
+          "pc": 397312,
+          "nextPc": 397316,
+          "ccr": 35046,
+          "d": 32768,
+          "reads": [
+            37376,
+            37377
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37B1",
+          "pc": 397316,
+          "nextPc": 397320,
+          "ccr": 35046,
+          "d": 32769,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37FA",
+          "pc": 397320,
+          "nextPc": 397324,
+          "ccr": 35046,
+          "d": 32769,
+          "reads": [],
+          "writes": [
+            37376,
+            37377
+          ]
+        },
+        {
+          "iteration": 1,
+          "opcode": "B0",
+          "pc": 397324,
+          "nextPc": 397312,
+          "ccr": 35046,
+          "d": 32769,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37F5",
+          "pc": 397312,
+          "nextPc": 397316,
+          "ccr": 35046,
+          "d": 32769,
+          "reads": [
+            37376,
+            37377
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37B1",
+          "pc": 397316,
+          "nextPc": 397320,
+          "ccr": 35046,
+          "d": 32770,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37FA",
+          "pc": 397320,
+          "nextPc": 397324,
+          "ccr": 35046,
+          "d": 32770,
+          "reads": [],
+          "writes": [
+            37376,
+            37377
+          ]
+        },
+        {
+          "iteration": 2,
+          "opcode": "B0",
+          "pc": 397324,
+          "nextPc": 397312,
+          "ccr": 35046,
+          "d": 32770,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37F5",
+          "pc": 397312,
+          "nextPc": 397316,
+          "ccr": 35046,
+          "d": 32770,
+          "reads": [
+            37376,
+            37377
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37B1",
+          "pc": 397316,
+          "nextPc": 397320,
+          "ccr": 35046,
+          "d": 32771,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37FA",
+          "pc": 397320,
+          "nextPc": 397324,
+          "ccr": 35046,
+          "d": 32771,
+          "reads": [],
+          "writes": [
+            37376,
+            37377
+          ]
+        },
+        {
+          "iteration": 3,
+          "opcode": "B0",
+          "pc": 397324,
+          "nextPc": 397312,
+          "ccr": 35046,
+          "d": 32771,
+          "reads": [],
+          "writes": []
+        }
+      ],
+      "finalScratch": 32771
+    },
+    {
+      "cpu": "CPU",
+      "entry": 589820,
+      "main": 397312,
+      "kind": "warm",
+      "flags": 32512,
+      "startupSteps": 6,
+      "startupTrace": [
+        {
+          "opcode": "37B5",
+          "pc": 589820,
+          "nextPc": 589824,
+          "ccr": 61929,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37FA",
+          "pc": 589824,
+          "nextPc": 589828,
+          "ccr": 61929,
+          "writes": [
+            37376,
+            37377
+          ],
+          "reads": []
+        },
+        {
+          "opcode": "3735",
+          "pc": 589828,
+          "nextPc": 589832,
+          "ccr": 63977,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BC",
+          "pc": 589832,
+          "nextPc": 589836,
+          "ccr": 62953,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BF",
+          "pc": 589836,
+          "nextPc": 589840,
+          "ccr": 61929,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "7A",
+          "pc": 589840,
+          "nextPc": 397312,
+          "ccr": 61926,
+          "writes": [],
+          "reads": []
+        }
+      ],
+      "gate": {
+        "entryReached": true,
+        "mainAdmitted": true,
+        "blockers": [],
+        "nominalClt": null,
+        "observedClt": null,
+        "physicalClt": null
+      },
+      "loopCount": 4,
+      "mainSteps": 16,
+      "trace": [
+        {
+          "iteration": 0,
+          "opcode": "37F5",
+          "pc": 397312,
+          "nextPc": 397316,
+          "ccr": 61926,
+          "d": 32767,
+          "reads": [
+            37376,
+            37377
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37B1",
+          "pc": 397316,
+          "nextPc": 397320,
+          "ccr": 64230,
+          "d": 32768,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37FA",
+          "pc": 397320,
+          "nextPc": 397324,
+          "ccr": 63718,
+          "d": 32768,
+          "reads": [],
+          "writes": [
+            37376,
+            37377
+          ]
+        },
+        {
+          "iteration": 0,
+          "opcode": "B0",
+          "pc": 397324,
+          "nextPc": 397312,
+          "ccr": 63718,
+          "d": 32768,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37F5",
+          "pc": 397312,
+          "nextPc": 397316,
+          "ccr": 63718,
+          "d": 32768,
+          "reads": [
+            37376,
+            37377
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37B1",
+          "pc": 397316,
+          "nextPc": 397320,
+          "ccr": 63718,
+          "d": 32769,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37FA",
+          "pc": 397320,
+          "nextPc": 397324,
+          "ccr": 63718,
+          "d": 32769,
+          "reads": [],
+          "writes": [
+            37376,
+            37377
+          ]
+        },
+        {
+          "iteration": 1,
+          "opcode": "B0",
+          "pc": 397324,
+          "nextPc": 397312,
+          "ccr": 63718,
+          "d": 32769,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37F5",
+          "pc": 397312,
+          "nextPc": 397316,
+          "ccr": 63718,
+          "d": 32769,
+          "reads": [
+            37376,
+            37377
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37B1",
+          "pc": 397316,
+          "nextPc": 397320,
+          "ccr": 63718,
+          "d": 32770,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37FA",
+          "pc": 397320,
+          "nextPc": 397324,
+          "ccr": 63718,
+          "d": 32770,
+          "reads": [],
+          "writes": [
+            37376,
+            37377
+          ]
+        },
+        {
+          "iteration": 2,
+          "opcode": "B0",
+          "pc": 397324,
+          "nextPc": 397312,
+          "ccr": 63718,
+          "d": 32770,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37F5",
+          "pc": 397312,
+          "nextPc": 397316,
+          "ccr": 63718,
+          "d": 32770,
+          "reads": [
+            37376,
+            37377
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37B1",
+          "pc": 397316,
+          "nextPc": 397320,
+          "ccr": 63718,
+          "d": 32771,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37FA",
+          "pc": 397320,
+          "nextPc": 397324,
+          "ccr": 63718,
+          "d": 32771,
+          "reads": [],
+          "writes": [
+            37376,
+            37377
+          ]
+        },
+        {
+          "iteration": 3,
+          "opcode": "B0",
+          "pc": 397324,
+          "nextPc": 397312,
+          "ccr": 63718,
+          "d": 32771,
+          "reads": [],
+          "writes": []
+        }
+      ],
+      "finalScratch": 32771
+    },
+    {
+      "cpu": "CPU",
+      "entry": 589820,
+      "main": 397312,
+      "kind": "power_on",
+      "flags": 0,
+      "startupSteps": 6,
+      "startupTrace": [
+        {
+          "opcode": "37B5",
+          "pc": 589820,
+          "nextPc": 589824,
+          "ccr": 33001,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37FA",
+          "pc": 589824,
+          "nextPc": 589828,
+          "ccr": 33001,
+          "writes": [
+            37376,
+            37377
+          ],
+          "reads": []
+        },
+        {
+          "opcode": "3735",
+          "pc": 589828,
+          "nextPc": 589832,
+          "ccr": 35049,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BC",
+          "pc": 589832,
+          "nextPc": 589836,
+          "ccr": 34025,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BF",
+          "pc": 589836,
+          "nextPc": 589840,
+          "ccr": 33001,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "7A",
+          "pc": 589840,
+          "nextPc": 397312,
+          "ccr": 32998,
+          "writes": [],
+          "reads": []
+        }
+      ],
+      "gate": {
+        "entryReached": true,
+        "mainAdmitted": true,
+        "blockers": [],
+        "nominalClt": null,
+        "observedClt": null,
+        "physicalClt": null
+      },
+      "loopCount": 4,
+      "mainSteps": 16,
+      "trace": [
+        {
+          "iteration": 0,
+          "opcode": "37F5",
+          "pc": 397312,
+          "nextPc": 397316,
+          "ccr": 32998,
+          "d": 32767,
+          "reads": [
+            37376,
+            37377
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37B1",
+          "pc": 397316,
+          "nextPc": 397320,
+          "ccr": 35558,
+          "d": 32768,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37FA",
+          "pc": 397320,
+          "nextPc": 397324,
+          "ccr": 35046,
+          "d": 32768,
+          "reads": [],
+          "writes": [
+            37376,
+            37377
+          ]
+        },
+        {
+          "iteration": 0,
+          "opcode": "B0",
+          "pc": 397324,
+          "nextPc": 397312,
+          "ccr": 35046,
+          "d": 32768,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37F5",
+          "pc": 397312,
+          "nextPc": 397316,
+          "ccr": 35046,
+          "d": 32768,
+          "reads": [
+            37376,
+            37377
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37B1",
+          "pc": 397316,
+          "nextPc": 397320,
+          "ccr": 35046,
+          "d": 32769,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37FA",
+          "pc": 397320,
+          "nextPc": 397324,
+          "ccr": 35046,
+          "d": 32769,
+          "reads": [],
+          "writes": [
+            37376,
+            37377
+          ]
+        },
+        {
+          "iteration": 1,
+          "opcode": "B0",
+          "pc": 397324,
+          "nextPc": 397312,
+          "ccr": 35046,
+          "d": 32769,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37F5",
+          "pc": 397312,
+          "nextPc": 397316,
+          "ccr": 35046,
+          "d": 32769,
+          "reads": [
+            37376,
+            37377
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37B1",
+          "pc": 397316,
+          "nextPc": 397320,
+          "ccr": 35046,
+          "d": 32770,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37FA",
+          "pc": 397320,
+          "nextPc": 397324,
+          "ccr": 35046,
+          "d": 32770,
+          "reads": [],
+          "writes": [
+            37376,
+            37377
+          ]
+        },
+        {
+          "iteration": 2,
+          "opcode": "B0",
+          "pc": 397324,
+          "nextPc": 397312,
+          "ccr": 35046,
+          "d": 32770,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37F5",
+          "pc": 397312,
+          "nextPc": 397316,
+          "ccr": 35046,
+          "d": 32770,
+          "reads": [
+            37376,
+            37377
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37B1",
+          "pc": 397316,
+          "nextPc": 397320,
+          "ccr": 35046,
+          "d": 32771,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37FA",
+          "pc": 397320,
+          "nextPc": 397324,
+          "ccr": 35046,
+          "d": 32771,
+          "reads": [],
+          "writes": [
+            37376,
+            37377
+          ]
+        },
+        {
+          "iteration": 3,
+          "opcode": "B0",
+          "pc": 397324,
+          "nextPc": 397312,
+          "ccr": 35046,
+          "d": 32771,
+          "reads": [],
+          "writes": []
+        }
+      ],
+      "finalScratch": 32771
+    },
+    {
+      "cpu": "CPU",
+      "entry": 589820,
+      "main": 397312,
+      "kind": "power_on",
+      "flags": 32512,
+      "startupSteps": 6,
+      "startupTrace": [
+        {
+          "opcode": "37B5",
+          "pc": 589820,
+          "nextPc": 589824,
+          "ccr": 61929,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37FA",
+          "pc": 589824,
+          "nextPc": 589828,
+          "ccr": 61929,
+          "writes": [
+            37376,
+            37377
+          ],
+          "reads": []
+        },
+        {
+          "opcode": "3735",
+          "pc": 589828,
+          "nextPc": 589832,
+          "ccr": 63977,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BC",
+          "pc": 589832,
+          "nextPc": 589836,
+          "ccr": 62953,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BF",
+          "pc": 589836,
+          "nextPc": 589840,
+          "ccr": 61929,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "7A",
+          "pc": 589840,
+          "nextPc": 397312,
+          "ccr": 61926,
+          "writes": [],
+          "reads": []
+        }
+      ],
+      "gate": {
+        "entryReached": true,
+        "mainAdmitted": true,
+        "blockers": [],
+        "nominalClt": null,
+        "observedClt": null,
+        "physicalClt": null
+      },
+      "loopCount": 4,
+      "mainSteps": 16,
+      "trace": [
+        {
+          "iteration": 0,
+          "opcode": "37F5",
+          "pc": 397312,
+          "nextPc": 397316,
+          "ccr": 61926,
+          "d": 32767,
+          "reads": [
+            37376,
+            37377
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37B1",
+          "pc": 397316,
+          "nextPc": 397320,
+          "ccr": 64230,
+          "d": 32768,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37FA",
+          "pc": 397320,
+          "nextPc": 397324,
+          "ccr": 63718,
+          "d": 32768,
+          "reads": [],
+          "writes": [
+            37376,
+            37377
+          ]
+        },
+        {
+          "iteration": 0,
+          "opcode": "B0",
+          "pc": 397324,
+          "nextPc": 397312,
+          "ccr": 63718,
+          "d": 32768,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37F5",
+          "pc": 397312,
+          "nextPc": 397316,
+          "ccr": 63718,
+          "d": 32768,
+          "reads": [
+            37376,
+            37377
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37B1",
+          "pc": 397316,
+          "nextPc": 397320,
+          "ccr": 63718,
+          "d": 32769,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37FA",
+          "pc": 397320,
+          "nextPc": 397324,
+          "ccr": 63718,
+          "d": 32769,
+          "reads": [],
+          "writes": [
+            37376,
+            37377
+          ]
+        },
+        {
+          "iteration": 1,
+          "opcode": "B0",
+          "pc": 397324,
+          "nextPc": 397312,
+          "ccr": 63718,
+          "d": 32769,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37F5",
+          "pc": 397312,
+          "nextPc": 397316,
+          "ccr": 63718,
+          "d": 32769,
+          "reads": [
+            37376,
+            37377
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37B1",
+          "pc": 397316,
+          "nextPc": 397320,
+          "ccr": 63718,
+          "d": 32770,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37FA",
+          "pc": 397320,
+          "nextPc": 397324,
+          "ccr": 63718,
+          "d": 32770,
+          "reads": [],
+          "writes": [
+            37376,
+            37377
+          ]
+        },
+        {
+          "iteration": 2,
+          "opcode": "B0",
+          "pc": 397324,
+          "nextPc": 397312,
+          "ccr": 63718,
+          "d": 32770,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37F5",
+          "pc": 397312,
+          "nextPc": 397316,
+          "ccr": 63718,
+          "d": 32770,
+          "reads": [
+            37376,
+            37377
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37B1",
+          "pc": 397316,
+          "nextPc": 397320,
+          "ccr": 63718,
+          "d": 32771,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37FA",
+          "pc": 397320,
+          "nextPc": 397324,
+          "ccr": 63718,
+          "d": 32771,
+          "reads": [],
+          "writes": [
+            37376,
+            37377
+          ]
+        },
+        {
+          "iteration": 3,
+          "opcode": "B0",
+          "pc": 397324,
+          "nextPc": 397312,
+          "ccr": 63718,
+          "d": 32771,
+          "reads": [],
+          "writes": []
+        }
+      ],
+      "finalScratch": 32771
+    },
+    {
+      "cpu": "CPU",
+      "entry": 921600,
+      "main": 73728,
+      "kind": "warm",
+      "flags": 0,
+      "startupSteps": 6,
+      "startupTrace": [
+        {
+          "opcode": "37B5",
+          "pc": 921600,
+          "nextPc": 921604,
+          "ccr": 35054,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37FA",
+          "pc": 921604,
+          "nextPc": 921608,
+          "ccr": 35054,
+          "writes": [
+            37632,
+            37633
+          ],
+          "reads": []
+        },
+        {
+          "opcode": "3735",
+          "pc": 921608,
+          "nextPc": 921612,
+          "ccr": 33006,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BC",
+          "pc": 921612,
+          "nextPc": 921616,
+          "ccr": 35054,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BF",
+          "pc": 921616,
+          "nextPc": 921620,
+          "ccr": 33006,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "7A",
+          "pc": 921620,
+          "nextPc": 73728,
+          "ccr": 32993,
+          "writes": [],
+          "reads": []
+        }
+      ],
+      "gate": {
+        "entryReached": true,
+        "mainAdmitted": true,
+        "blockers": [],
+        "nominalClt": null,
+        "observedClt": null,
+        "physicalClt": null
+      },
+      "loopCount": 4,
+      "mainSteps": 16,
+      "trace": [
+        {
+          "iteration": 0,
+          "opcode": "37F5",
+          "pc": 73728,
+          "nextPc": 73732,
+          "ccr": 35041,
+          "d": 65535,
+          "reads": [
+            37632,
+            37633
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37B1",
+          "pc": 73732,
+          "nextPc": 73736,
+          "ccr": 34273,
+          "d": 0,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37FA",
+          "pc": 73736,
+          "nextPc": 73740,
+          "ccr": 34273,
+          "d": 0,
+          "reads": [],
+          "writes": [
+            37632,
+            37633
+          ]
+        },
+        {
+          "iteration": 0,
+          "opcode": "B0",
+          "pc": 73740,
+          "nextPc": 73728,
+          "ccr": 34273,
+          "d": 0,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37F5",
+          "pc": 73728,
+          "nextPc": 73732,
+          "ccr": 34273,
+          "d": 0,
+          "reads": [
+            37632,
+            37633
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37B1",
+          "pc": 73732,
+          "nextPc": 73736,
+          "ccr": 32993,
+          "d": 1,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37FA",
+          "pc": 73736,
+          "nextPc": 73740,
+          "ccr": 32993,
+          "d": 1,
+          "reads": [],
+          "writes": [
+            37632,
+            37633
+          ]
+        },
+        {
+          "iteration": 1,
+          "opcode": "B0",
+          "pc": 73740,
+          "nextPc": 73728,
+          "ccr": 32993,
+          "d": 1,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37F5",
+          "pc": 73728,
+          "nextPc": 73732,
+          "ccr": 32993,
+          "d": 1,
+          "reads": [
+            37632,
+            37633
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37B1",
+          "pc": 73732,
+          "nextPc": 73736,
+          "ccr": 32993,
+          "d": 2,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37FA",
+          "pc": 73736,
+          "nextPc": 73740,
+          "ccr": 32993,
+          "d": 2,
+          "reads": [],
+          "writes": [
+            37632,
+            37633
+          ]
+        },
+        {
+          "iteration": 2,
+          "opcode": "B0",
+          "pc": 73740,
+          "nextPc": 73728,
+          "ccr": 32993,
+          "d": 2,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37F5",
+          "pc": 73728,
+          "nextPc": 73732,
+          "ccr": 32993,
+          "d": 2,
+          "reads": [
+            37632,
+            37633
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37B1",
+          "pc": 73732,
+          "nextPc": 73736,
+          "ccr": 32993,
+          "d": 3,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37FA",
+          "pc": 73736,
+          "nextPc": 73740,
+          "ccr": 32993,
+          "d": 3,
+          "reads": [],
+          "writes": [
+            37632,
+            37633
+          ]
+        },
+        {
+          "iteration": 3,
+          "opcode": "B0",
+          "pc": 73740,
+          "nextPc": 73728,
+          "ccr": 32993,
+          "d": 3,
+          "reads": [],
+          "writes": []
+        }
+      ],
+      "finalScratch": 3
+    },
+    {
+      "cpu": "CPU",
+      "entry": 921600,
+      "main": 73728,
+      "kind": "warm",
+      "flags": 32512,
+      "startupSteps": 6,
+      "startupTrace": [
+        {
+          "opcode": "37B5",
+          "pc": 921600,
+          "nextPc": 921604,
+          "ccr": 63982,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37FA",
+          "pc": 921604,
+          "nextPc": 921608,
+          "ccr": 63982,
+          "writes": [
+            37632,
+            37633
+          ],
+          "reads": []
+        },
+        {
+          "opcode": "3735",
+          "pc": 921608,
+          "nextPc": 921612,
+          "ccr": 61934,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BC",
+          "pc": 921612,
+          "nextPc": 921616,
+          "ccr": 63982,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BF",
+          "pc": 921616,
+          "nextPc": 921620,
+          "ccr": 61934,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "7A",
+          "pc": 921620,
+          "nextPc": 73728,
+          "ccr": 61921,
+          "writes": [],
+          "reads": []
+        }
+      ],
+      "gate": {
+        "entryReached": true,
+        "mainAdmitted": true,
+        "blockers": [],
+        "nominalClt": null,
+        "observedClt": null,
+        "physicalClt": null
+      },
+      "loopCount": 4,
+      "mainSteps": 16,
+      "trace": [
+        {
+          "iteration": 0,
+          "opcode": "37F5",
+          "pc": 73728,
+          "nextPc": 73732,
+          "ccr": 63969,
+          "d": 65535,
+          "reads": [
+            37632,
+            37633
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37B1",
+          "pc": 73732,
+          "nextPc": 73736,
+          "ccr": 62945,
+          "d": 0,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37FA",
+          "pc": 73736,
+          "nextPc": 73740,
+          "ccr": 62945,
+          "d": 0,
+          "reads": [],
+          "writes": [
+            37632,
+            37633
+          ]
+        },
+        {
+          "iteration": 0,
+          "opcode": "B0",
+          "pc": 73740,
+          "nextPc": 73728,
+          "ccr": 62945,
+          "d": 0,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37F5",
+          "pc": 73728,
+          "nextPc": 73732,
+          "ccr": 62945,
+          "d": 0,
+          "reads": [
+            37632,
+            37633
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37B1",
+          "pc": 73732,
+          "nextPc": 73736,
+          "ccr": 61665,
+          "d": 1,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37FA",
+          "pc": 73736,
+          "nextPc": 73740,
+          "ccr": 61665,
+          "d": 1,
+          "reads": [],
+          "writes": [
+            37632,
+            37633
+          ]
+        },
+        {
+          "iteration": 1,
+          "opcode": "B0",
+          "pc": 73740,
+          "nextPc": 73728,
+          "ccr": 61665,
+          "d": 1,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37F5",
+          "pc": 73728,
+          "nextPc": 73732,
+          "ccr": 61665,
+          "d": 1,
+          "reads": [
+            37632,
+            37633
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37B1",
+          "pc": 73732,
+          "nextPc": 73736,
+          "ccr": 61665,
+          "d": 2,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37FA",
+          "pc": 73736,
+          "nextPc": 73740,
+          "ccr": 61665,
+          "d": 2,
+          "reads": [],
+          "writes": [
+            37632,
+            37633
+          ]
+        },
+        {
+          "iteration": 2,
+          "opcode": "B0",
+          "pc": 73740,
+          "nextPc": 73728,
+          "ccr": 61665,
+          "d": 2,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37F5",
+          "pc": 73728,
+          "nextPc": 73732,
+          "ccr": 61665,
+          "d": 2,
+          "reads": [
+            37632,
+            37633
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37B1",
+          "pc": 73732,
+          "nextPc": 73736,
+          "ccr": 61665,
+          "d": 3,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37FA",
+          "pc": 73736,
+          "nextPc": 73740,
+          "ccr": 61665,
+          "d": 3,
+          "reads": [],
+          "writes": [
+            37632,
+            37633
+          ]
+        },
+        {
+          "iteration": 3,
+          "opcode": "B0",
+          "pc": 73740,
+          "nextPc": 73728,
+          "ccr": 61665,
+          "d": 3,
+          "reads": [],
+          "writes": []
+        }
+      ],
+      "finalScratch": 3
+    },
+    {
+      "cpu": "CPU",
+      "entry": 921600,
+      "main": 73728,
+      "kind": "power_on",
+      "flags": 0,
+      "startupSteps": 6,
+      "startupTrace": [
+        {
+          "opcode": "37B5",
+          "pc": 921600,
+          "nextPc": 921604,
+          "ccr": 35054,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37FA",
+          "pc": 921604,
+          "nextPc": 921608,
+          "ccr": 35054,
+          "writes": [
+            37632,
+            37633
+          ],
+          "reads": []
+        },
+        {
+          "opcode": "3735",
+          "pc": 921608,
+          "nextPc": 921612,
+          "ccr": 33006,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BC",
+          "pc": 921612,
+          "nextPc": 921616,
+          "ccr": 35054,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BF",
+          "pc": 921616,
+          "nextPc": 921620,
+          "ccr": 33006,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "7A",
+          "pc": 921620,
+          "nextPc": 73728,
+          "ccr": 32993,
+          "writes": [],
+          "reads": []
+        }
+      ],
+      "gate": {
+        "entryReached": true,
+        "mainAdmitted": true,
+        "blockers": [],
+        "nominalClt": null,
+        "observedClt": null,
+        "physicalClt": null
+      },
+      "loopCount": 4,
+      "mainSteps": 16,
+      "trace": [
+        {
+          "iteration": 0,
+          "opcode": "37F5",
+          "pc": 73728,
+          "nextPc": 73732,
+          "ccr": 35041,
+          "d": 65535,
+          "reads": [
+            37632,
+            37633
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37B1",
+          "pc": 73732,
+          "nextPc": 73736,
+          "ccr": 34273,
+          "d": 0,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37FA",
+          "pc": 73736,
+          "nextPc": 73740,
+          "ccr": 34273,
+          "d": 0,
+          "reads": [],
+          "writes": [
+            37632,
+            37633
+          ]
+        },
+        {
+          "iteration": 0,
+          "opcode": "B0",
+          "pc": 73740,
+          "nextPc": 73728,
+          "ccr": 34273,
+          "d": 0,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37F5",
+          "pc": 73728,
+          "nextPc": 73732,
+          "ccr": 34273,
+          "d": 0,
+          "reads": [
+            37632,
+            37633
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37B1",
+          "pc": 73732,
+          "nextPc": 73736,
+          "ccr": 32993,
+          "d": 1,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37FA",
+          "pc": 73736,
+          "nextPc": 73740,
+          "ccr": 32993,
+          "d": 1,
+          "reads": [],
+          "writes": [
+            37632,
+            37633
+          ]
+        },
+        {
+          "iteration": 1,
+          "opcode": "B0",
+          "pc": 73740,
+          "nextPc": 73728,
+          "ccr": 32993,
+          "d": 1,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37F5",
+          "pc": 73728,
+          "nextPc": 73732,
+          "ccr": 32993,
+          "d": 1,
+          "reads": [
+            37632,
+            37633
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37B1",
+          "pc": 73732,
+          "nextPc": 73736,
+          "ccr": 32993,
+          "d": 2,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37FA",
+          "pc": 73736,
+          "nextPc": 73740,
+          "ccr": 32993,
+          "d": 2,
+          "reads": [],
+          "writes": [
+            37632,
+            37633
+          ]
+        },
+        {
+          "iteration": 2,
+          "opcode": "B0",
+          "pc": 73740,
+          "nextPc": 73728,
+          "ccr": 32993,
+          "d": 2,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37F5",
+          "pc": 73728,
+          "nextPc": 73732,
+          "ccr": 32993,
+          "d": 2,
+          "reads": [
+            37632,
+            37633
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37B1",
+          "pc": 73732,
+          "nextPc": 73736,
+          "ccr": 32993,
+          "d": 3,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37FA",
+          "pc": 73736,
+          "nextPc": 73740,
+          "ccr": 32993,
+          "d": 3,
+          "reads": [],
+          "writes": [
+            37632,
+            37633
+          ]
+        },
+        {
+          "iteration": 3,
+          "opcode": "B0",
+          "pc": 73740,
+          "nextPc": 73728,
+          "ccr": 32993,
+          "d": 3,
+          "reads": [],
+          "writes": []
+        }
+      ],
+      "finalScratch": 3
+    },
+    {
+      "cpu": "CPU",
+      "entry": 921600,
+      "main": 73728,
+      "kind": "power_on",
+      "flags": 32512,
+      "startupSteps": 6,
+      "startupTrace": [
+        {
+          "opcode": "37B5",
+          "pc": 921600,
+          "nextPc": 921604,
+          "ccr": 63982,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37FA",
+          "pc": 921604,
+          "nextPc": 921608,
+          "ccr": 63982,
+          "writes": [
+            37632,
+            37633
+          ],
+          "reads": []
+        },
+        {
+          "opcode": "3735",
+          "pc": 921608,
+          "nextPc": 921612,
+          "ccr": 61934,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BC",
+          "pc": 921612,
+          "nextPc": 921616,
+          "ccr": 63982,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BF",
+          "pc": 921616,
+          "nextPc": 921620,
+          "ccr": 61934,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "7A",
+          "pc": 921620,
+          "nextPc": 73728,
+          "ccr": 61921,
+          "writes": [],
+          "reads": []
+        }
+      ],
+      "gate": {
+        "entryReached": true,
+        "mainAdmitted": true,
+        "blockers": [],
+        "nominalClt": null,
+        "observedClt": null,
+        "physicalClt": null
+      },
+      "loopCount": 4,
+      "mainSteps": 16,
+      "trace": [
+        {
+          "iteration": 0,
+          "opcode": "37F5",
+          "pc": 73728,
+          "nextPc": 73732,
+          "ccr": 63969,
+          "d": 65535,
+          "reads": [
+            37632,
+            37633
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37B1",
+          "pc": 73732,
+          "nextPc": 73736,
+          "ccr": 62945,
+          "d": 0,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37FA",
+          "pc": 73736,
+          "nextPc": 73740,
+          "ccr": 62945,
+          "d": 0,
+          "reads": [],
+          "writes": [
+            37632,
+            37633
+          ]
+        },
+        {
+          "iteration": 0,
+          "opcode": "B0",
+          "pc": 73740,
+          "nextPc": 73728,
+          "ccr": 62945,
+          "d": 0,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37F5",
+          "pc": 73728,
+          "nextPc": 73732,
+          "ccr": 62945,
+          "d": 0,
+          "reads": [
+            37632,
+            37633
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37B1",
+          "pc": 73732,
+          "nextPc": 73736,
+          "ccr": 61665,
+          "d": 1,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37FA",
+          "pc": 73736,
+          "nextPc": 73740,
+          "ccr": 61665,
+          "d": 1,
+          "reads": [],
+          "writes": [
+            37632,
+            37633
+          ]
+        },
+        {
+          "iteration": 1,
+          "opcode": "B0",
+          "pc": 73740,
+          "nextPc": 73728,
+          "ccr": 61665,
+          "d": 1,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37F5",
+          "pc": 73728,
+          "nextPc": 73732,
+          "ccr": 61665,
+          "d": 1,
+          "reads": [
+            37632,
+            37633
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37B1",
+          "pc": 73732,
+          "nextPc": 73736,
+          "ccr": 61665,
+          "d": 2,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37FA",
+          "pc": 73736,
+          "nextPc": 73740,
+          "ccr": 61665,
+          "d": 2,
+          "reads": [],
+          "writes": [
+            37632,
+            37633
+          ]
+        },
+        {
+          "iteration": 2,
+          "opcode": "B0",
+          "pc": 73740,
+          "nextPc": 73728,
+          "ccr": 61665,
+          "d": 2,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37F5",
+          "pc": 73728,
+          "nextPc": 73732,
+          "ccr": 61665,
+          "d": 2,
+          "reads": [
+            37632,
+            37633
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37B1",
+          "pc": 73732,
+          "nextPc": 73736,
+          "ccr": 61665,
+          "d": 3,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37FA",
+          "pc": 73736,
+          "nextPc": 73740,
+          "ccr": 61665,
+          "d": 3,
+          "reads": [],
+          "writes": [
+            37632,
+            37633
+          ]
+        },
+        {
+          "iteration": 3,
+          "opcode": "B0",
+          "pc": 73740,
+          "nextPc": 73728,
+          "ccr": 61665,
+          "d": 3,
+          "reads": [],
+          "writes": []
+        }
+      ],
+      "finalScratch": 3
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "entry": 139264,
+      "main": 212992,
+      "kind": "warm",
+      "flags": 0,
+      "startupSteps": 6,
+      "startupTrace": [
+        {
+          "opcode": "37B5",
+          "pc": 139264,
+          "nextPc": 139268,
+          "ccr": 34018,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37FA",
+          "pc": 139268,
+          "nextPc": 139272,
+          "ccr": 34018,
+          "writes": [
+            36864,
+            36865
+          ],
+          "reads": []
+        },
+        {
+          "opcode": "3735",
+          "pc": 139272,
+          "nextPc": 139276,
+          "ccr": 35042,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BC",
+          "pc": 139276,
+          "nextPc": 139280,
+          "ccr": 32994,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BF",
+          "pc": 139280,
+          "nextPc": 139284,
+          "ccr": 32994,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "7A",
+          "pc": 139284,
+          "nextPc": 212992,
+          "ccr": 32995,
+          "writes": [],
+          "reads": []
+        }
+      ],
+      "gate": {
+        "entryReached": true,
+        "mainAdmitted": true,
+        "blockers": [],
+        "nominalClt": null,
+        "observedClt": null,
+        "physicalClt": null
+      },
+      "loopCount": 4,
+      "mainSteps": 16,
+      "trace": [
+        {
+          "iteration": 0,
+          "opcode": "37F5",
+          "pc": 212992,
+          "nextPc": 212996,
+          "ccr": 34019,
+          "d": 0,
+          "reads": [
+            36864,
+            36865
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37B1",
+          "pc": 212996,
+          "nextPc": 213000,
+          "ccr": 32995,
+          "d": 1,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37FA",
+          "pc": 213000,
+          "nextPc": 213004,
+          "ccr": 32995,
+          "d": 1,
+          "reads": [],
+          "writes": [
+            36864,
+            36865
+          ]
+        },
+        {
+          "iteration": 0,
+          "opcode": "B0",
+          "pc": 213004,
+          "nextPc": 212992,
+          "ccr": 32995,
+          "d": 1,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37F5",
+          "pc": 212992,
+          "nextPc": 212996,
+          "ccr": 32995,
+          "d": 1,
+          "reads": [
+            36864,
+            36865
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37B1",
+          "pc": 212996,
+          "nextPc": 213000,
+          "ccr": 32995,
+          "d": 2,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37FA",
+          "pc": 213000,
+          "nextPc": 213004,
+          "ccr": 32995,
+          "d": 2,
+          "reads": [],
+          "writes": [
+            36864,
+            36865
+          ]
+        },
+        {
+          "iteration": 1,
+          "opcode": "B0",
+          "pc": 213004,
+          "nextPc": 212992,
+          "ccr": 32995,
+          "d": 2,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37F5",
+          "pc": 212992,
+          "nextPc": 212996,
+          "ccr": 32995,
+          "d": 2,
+          "reads": [
+            36864,
+            36865
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37B1",
+          "pc": 212996,
+          "nextPc": 213000,
+          "ccr": 32995,
+          "d": 3,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37FA",
+          "pc": 213000,
+          "nextPc": 213004,
+          "ccr": 32995,
+          "d": 3,
+          "reads": [],
+          "writes": [
+            36864,
+            36865
+          ]
+        },
+        {
+          "iteration": 2,
+          "opcode": "B0",
+          "pc": 213004,
+          "nextPc": 212992,
+          "ccr": 32995,
+          "d": 3,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37F5",
+          "pc": 212992,
+          "nextPc": 212996,
+          "ccr": 32995,
+          "d": 3,
+          "reads": [
+            36864,
+            36865
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37B1",
+          "pc": 212996,
+          "nextPc": 213000,
+          "ccr": 32995,
+          "d": 4,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37FA",
+          "pc": 213000,
+          "nextPc": 213004,
+          "ccr": 32995,
+          "d": 4,
+          "reads": [],
+          "writes": [
+            36864,
+            36865
+          ]
+        },
+        {
+          "iteration": 3,
+          "opcode": "B0",
+          "pc": 213004,
+          "nextPc": 212992,
+          "ccr": 32995,
+          "d": 4,
+          "reads": [],
+          "writes": []
+        }
+      ],
+      "finalScratch": 4
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "entry": 139264,
+      "main": 212992,
+      "kind": "warm",
+      "flags": 32512,
+      "startupSteps": 6,
+      "startupTrace": [
+        {
+          "opcode": "37B5",
+          "pc": 139264,
+          "nextPc": 139268,
+          "ccr": 62946,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37FA",
+          "pc": 139268,
+          "nextPc": 139272,
+          "ccr": 62946,
+          "writes": [
+            36864,
+            36865
+          ],
+          "reads": []
+        },
+        {
+          "opcode": "3735",
+          "pc": 139272,
+          "nextPc": 139276,
+          "ccr": 63970,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BC",
+          "pc": 139276,
+          "nextPc": 139280,
+          "ccr": 61922,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BF",
+          "pc": 139280,
+          "nextPc": 139284,
+          "ccr": 61922,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "7A",
+          "pc": 139284,
+          "nextPc": 212992,
+          "ccr": 61923,
+          "writes": [],
+          "reads": []
+        }
+      ],
+      "gate": {
+        "entryReached": true,
+        "mainAdmitted": true,
+        "blockers": [],
+        "nominalClt": null,
+        "observedClt": null,
+        "physicalClt": null
+      },
+      "loopCount": 4,
+      "mainSteps": 16,
+      "trace": [
+        {
+          "iteration": 0,
+          "opcode": "37F5",
+          "pc": 212992,
+          "nextPc": 212996,
+          "ccr": 62947,
+          "d": 0,
+          "reads": [
+            36864,
+            36865
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37B1",
+          "pc": 212996,
+          "nextPc": 213000,
+          "ccr": 61667,
+          "d": 1,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37FA",
+          "pc": 213000,
+          "nextPc": 213004,
+          "ccr": 61667,
+          "d": 1,
+          "reads": [],
+          "writes": [
+            36864,
+            36865
+          ]
+        },
+        {
+          "iteration": 0,
+          "opcode": "B0",
+          "pc": 213004,
+          "nextPc": 212992,
+          "ccr": 61667,
+          "d": 1,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37F5",
+          "pc": 212992,
+          "nextPc": 212996,
+          "ccr": 61667,
+          "d": 1,
+          "reads": [
+            36864,
+            36865
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37B1",
+          "pc": 212996,
+          "nextPc": 213000,
+          "ccr": 61667,
+          "d": 2,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37FA",
+          "pc": 213000,
+          "nextPc": 213004,
+          "ccr": 61667,
+          "d": 2,
+          "reads": [],
+          "writes": [
+            36864,
+            36865
+          ]
+        },
+        {
+          "iteration": 1,
+          "opcode": "B0",
+          "pc": 213004,
+          "nextPc": 212992,
+          "ccr": 61667,
+          "d": 2,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37F5",
+          "pc": 212992,
+          "nextPc": 212996,
+          "ccr": 61667,
+          "d": 2,
+          "reads": [
+            36864,
+            36865
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37B1",
+          "pc": 212996,
+          "nextPc": 213000,
+          "ccr": 61667,
+          "d": 3,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37FA",
+          "pc": 213000,
+          "nextPc": 213004,
+          "ccr": 61667,
+          "d": 3,
+          "reads": [],
+          "writes": [
+            36864,
+            36865
+          ]
+        },
+        {
+          "iteration": 2,
+          "opcode": "B0",
+          "pc": 213004,
+          "nextPc": 212992,
+          "ccr": 61667,
+          "d": 3,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37F5",
+          "pc": 212992,
+          "nextPc": 212996,
+          "ccr": 61667,
+          "d": 3,
+          "reads": [
+            36864,
+            36865
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37B1",
+          "pc": 212996,
+          "nextPc": 213000,
+          "ccr": 61667,
+          "d": 4,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37FA",
+          "pc": 213000,
+          "nextPc": 213004,
+          "ccr": 61667,
+          "d": 4,
+          "reads": [],
+          "writes": [
+            36864,
+            36865
+          ]
+        },
+        {
+          "iteration": 3,
+          "opcode": "B0",
+          "pc": 213004,
+          "nextPc": 212992,
+          "ccr": 61667,
+          "d": 4,
+          "reads": [],
+          "writes": []
+        }
+      ],
+      "finalScratch": 4
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "entry": 139264,
+      "main": 212992,
+      "kind": "power_on",
+      "flags": 0,
+      "startupSteps": 6,
+      "startupTrace": [
+        {
+          "opcode": "37B5",
+          "pc": 139264,
+          "nextPc": 139268,
+          "ccr": 34018,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37FA",
+          "pc": 139268,
+          "nextPc": 139272,
+          "ccr": 34018,
+          "writes": [
+            36864,
+            36865
+          ],
+          "reads": []
+        },
+        {
+          "opcode": "3735",
+          "pc": 139272,
+          "nextPc": 139276,
+          "ccr": 35042,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BC",
+          "pc": 139276,
+          "nextPc": 139280,
+          "ccr": 32994,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BF",
+          "pc": 139280,
+          "nextPc": 139284,
+          "ccr": 32994,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "7A",
+          "pc": 139284,
+          "nextPc": 212992,
+          "ccr": 32995,
+          "writes": [],
+          "reads": []
+        }
+      ],
+      "gate": {
+        "entryReached": true,
+        "mainAdmitted": true,
+        "blockers": [],
+        "nominalClt": null,
+        "observedClt": null,
+        "physicalClt": null
+      },
+      "loopCount": 4,
+      "mainSteps": 16,
+      "trace": [
+        {
+          "iteration": 0,
+          "opcode": "37F5",
+          "pc": 212992,
+          "nextPc": 212996,
+          "ccr": 34019,
+          "d": 0,
+          "reads": [
+            36864,
+            36865
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37B1",
+          "pc": 212996,
+          "nextPc": 213000,
+          "ccr": 32995,
+          "d": 1,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37FA",
+          "pc": 213000,
+          "nextPc": 213004,
+          "ccr": 32995,
+          "d": 1,
+          "reads": [],
+          "writes": [
+            36864,
+            36865
+          ]
+        },
+        {
+          "iteration": 0,
+          "opcode": "B0",
+          "pc": 213004,
+          "nextPc": 212992,
+          "ccr": 32995,
+          "d": 1,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37F5",
+          "pc": 212992,
+          "nextPc": 212996,
+          "ccr": 32995,
+          "d": 1,
+          "reads": [
+            36864,
+            36865
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37B1",
+          "pc": 212996,
+          "nextPc": 213000,
+          "ccr": 32995,
+          "d": 2,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37FA",
+          "pc": 213000,
+          "nextPc": 213004,
+          "ccr": 32995,
+          "d": 2,
+          "reads": [],
+          "writes": [
+            36864,
+            36865
+          ]
+        },
+        {
+          "iteration": 1,
+          "opcode": "B0",
+          "pc": 213004,
+          "nextPc": 212992,
+          "ccr": 32995,
+          "d": 2,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37F5",
+          "pc": 212992,
+          "nextPc": 212996,
+          "ccr": 32995,
+          "d": 2,
+          "reads": [
+            36864,
+            36865
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37B1",
+          "pc": 212996,
+          "nextPc": 213000,
+          "ccr": 32995,
+          "d": 3,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37FA",
+          "pc": 213000,
+          "nextPc": 213004,
+          "ccr": 32995,
+          "d": 3,
+          "reads": [],
+          "writes": [
+            36864,
+            36865
+          ]
+        },
+        {
+          "iteration": 2,
+          "opcode": "B0",
+          "pc": 213004,
+          "nextPc": 212992,
+          "ccr": 32995,
+          "d": 3,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37F5",
+          "pc": 212992,
+          "nextPc": 212996,
+          "ccr": 32995,
+          "d": 3,
+          "reads": [
+            36864,
+            36865
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37B1",
+          "pc": 212996,
+          "nextPc": 213000,
+          "ccr": 32995,
+          "d": 4,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37FA",
+          "pc": 213000,
+          "nextPc": 213004,
+          "ccr": 32995,
+          "d": 4,
+          "reads": [],
+          "writes": [
+            36864,
+            36865
+          ]
+        },
+        {
+          "iteration": 3,
+          "opcode": "B0",
+          "pc": 213004,
+          "nextPc": 212992,
+          "ccr": 32995,
+          "d": 4,
+          "reads": [],
+          "writes": []
+        }
+      ],
+      "finalScratch": 4
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "entry": 139264,
+      "main": 212992,
+      "kind": "power_on",
+      "flags": 32512,
+      "startupSteps": 6,
+      "startupTrace": [
+        {
+          "opcode": "37B5",
+          "pc": 139264,
+          "nextPc": 139268,
+          "ccr": 62946,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37FA",
+          "pc": 139268,
+          "nextPc": 139272,
+          "ccr": 62946,
+          "writes": [
+            36864,
+            36865
+          ],
+          "reads": []
+        },
+        {
+          "opcode": "3735",
+          "pc": 139272,
+          "nextPc": 139276,
+          "ccr": 63970,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BC",
+          "pc": 139276,
+          "nextPc": 139280,
+          "ccr": 61922,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BF",
+          "pc": 139280,
+          "nextPc": 139284,
+          "ccr": 61922,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "7A",
+          "pc": 139284,
+          "nextPc": 212992,
+          "ccr": 61923,
+          "writes": [],
+          "reads": []
+        }
+      ],
+      "gate": {
+        "entryReached": true,
+        "mainAdmitted": true,
+        "blockers": [],
+        "nominalClt": null,
+        "observedClt": null,
+        "physicalClt": null
+      },
+      "loopCount": 4,
+      "mainSteps": 16,
+      "trace": [
+        {
+          "iteration": 0,
+          "opcode": "37F5",
+          "pc": 212992,
+          "nextPc": 212996,
+          "ccr": 62947,
+          "d": 0,
+          "reads": [
+            36864,
+            36865
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37B1",
+          "pc": 212996,
+          "nextPc": 213000,
+          "ccr": 61667,
+          "d": 1,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37FA",
+          "pc": 213000,
+          "nextPc": 213004,
+          "ccr": 61667,
+          "d": 1,
+          "reads": [],
+          "writes": [
+            36864,
+            36865
+          ]
+        },
+        {
+          "iteration": 0,
+          "opcode": "B0",
+          "pc": 213004,
+          "nextPc": 212992,
+          "ccr": 61667,
+          "d": 1,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37F5",
+          "pc": 212992,
+          "nextPc": 212996,
+          "ccr": 61667,
+          "d": 1,
+          "reads": [
+            36864,
+            36865
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37B1",
+          "pc": 212996,
+          "nextPc": 213000,
+          "ccr": 61667,
+          "d": 2,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37FA",
+          "pc": 213000,
+          "nextPc": 213004,
+          "ccr": 61667,
+          "d": 2,
+          "reads": [],
+          "writes": [
+            36864,
+            36865
+          ]
+        },
+        {
+          "iteration": 1,
+          "opcode": "B0",
+          "pc": 213004,
+          "nextPc": 212992,
+          "ccr": 61667,
+          "d": 2,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37F5",
+          "pc": 212992,
+          "nextPc": 212996,
+          "ccr": 61667,
+          "d": 2,
+          "reads": [
+            36864,
+            36865
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37B1",
+          "pc": 212996,
+          "nextPc": 213000,
+          "ccr": 61667,
+          "d": 3,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37FA",
+          "pc": 213000,
+          "nextPc": 213004,
+          "ccr": 61667,
+          "d": 3,
+          "reads": [],
+          "writes": [
+            36864,
+            36865
+          ]
+        },
+        {
+          "iteration": 2,
+          "opcode": "B0",
+          "pc": 213004,
+          "nextPc": 212992,
+          "ccr": 61667,
+          "d": 3,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37F5",
+          "pc": 212992,
+          "nextPc": 212996,
+          "ccr": 61667,
+          "d": 3,
+          "reads": [
+            36864,
+            36865
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37B1",
+          "pc": 212996,
+          "nextPc": 213000,
+          "ccr": 61667,
+          "d": 4,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37FA",
+          "pc": 213000,
+          "nextPc": 213004,
+          "ccr": 61667,
+          "d": 4,
+          "reads": [],
+          "writes": [
+            36864,
+            36865
+          ]
+        },
+        {
+          "iteration": 3,
+          "opcode": "B0",
+          "pc": 213004,
+          "nextPc": 212992,
+          "ccr": 61667,
+          "d": 4,
+          "reads": [],
+          "writes": []
+        }
+      ],
+      "finalScratch": 4
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "entry": 196602,
+      "main": 81920,
+      "kind": "warm",
+      "flags": 0,
+      "startupSteps": 6,
+      "startupTrace": [
+        {
+          "opcode": "37B5",
+          "pc": 196602,
+          "nextPc": 196606,
+          "ccr": 35042,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37FA",
+          "pc": 196606,
+          "nextPc": 196610,
+          "ccr": 35043,
+          "writes": [
+            37120,
+            37121
+          ],
+          "reads": []
+        },
+        {
+          "opcode": "3735",
+          "pc": 196610,
+          "nextPc": 196614,
+          "ccr": 34019,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BC",
+          "pc": 196614,
+          "nextPc": 196618,
+          "ccr": 35043,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BF",
+          "pc": 196618,
+          "nextPc": 196622,
+          "ccr": 35043,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "7A",
+          "pc": 196622,
+          "nextPc": 81920,
+          "ccr": 35041,
+          "writes": [],
+          "reads": []
+        }
+      ],
+      "gate": {
+        "entryReached": true,
+        "mainAdmitted": true,
+        "blockers": [],
+        "nominalClt": null,
+        "observedClt": null,
+        "physicalClt": null
+      },
+      "loopCount": 4,
+      "mainSteps": 16,
+      "trace": [
+        {
+          "iteration": 0,
+          "opcode": "37F5",
+          "pc": 81920,
+          "nextPc": 81924,
+          "ccr": 35041,
+          "d": 32769,
+          "reads": [
+            37120,
+            37121
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37B1",
+          "pc": 81924,
+          "nextPc": 81928,
+          "ccr": 35041,
+          "d": 32770,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37FA",
+          "pc": 81928,
+          "nextPc": 81932,
+          "ccr": 35041,
+          "d": 32770,
+          "reads": [],
+          "writes": [
+            37120,
+            37121
+          ]
+        },
+        {
+          "iteration": 0,
+          "opcode": "B0",
+          "pc": 81932,
+          "nextPc": 81920,
+          "ccr": 35041,
+          "d": 32770,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37F5",
+          "pc": 81920,
+          "nextPc": 81924,
+          "ccr": 35041,
+          "d": 32770,
+          "reads": [
+            37120,
+            37121
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37B1",
+          "pc": 81924,
+          "nextPc": 81928,
+          "ccr": 35041,
+          "d": 32771,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37FA",
+          "pc": 81928,
+          "nextPc": 81932,
+          "ccr": 35041,
+          "d": 32771,
+          "reads": [],
+          "writes": [
+            37120,
+            37121
+          ]
+        },
+        {
+          "iteration": 1,
+          "opcode": "B0",
+          "pc": 81932,
+          "nextPc": 81920,
+          "ccr": 35041,
+          "d": 32771,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37F5",
+          "pc": 81920,
+          "nextPc": 81924,
+          "ccr": 35041,
+          "d": 32771,
+          "reads": [
+            37120,
+            37121
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37B1",
+          "pc": 81924,
+          "nextPc": 81928,
+          "ccr": 35041,
+          "d": 32772,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37FA",
+          "pc": 81928,
+          "nextPc": 81932,
+          "ccr": 35041,
+          "d": 32772,
+          "reads": [],
+          "writes": [
+            37120,
+            37121
+          ]
+        },
+        {
+          "iteration": 2,
+          "opcode": "B0",
+          "pc": 81932,
+          "nextPc": 81920,
+          "ccr": 35041,
+          "d": 32772,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37F5",
+          "pc": 81920,
+          "nextPc": 81924,
+          "ccr": 35041,
+          "d": 32772,
+          "reads": [
+            37120,
+            37121
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37B1",
+          "pc": 81924,
+          "nextPc": 81928,
+          "ccr": 35041,
+          "d": 32773,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37FA",
+          "pc": 81928,
+          "nextPc": 81932,
+          "ccr": 35041,
+          "d": 32773,
+          "reads": [],
+          "writes": [
+            37120,
+            37121
+          ]
+        },
+        {
+          "iteration": 3,
+          "opcode": "B0",
+          "pc": 81932,
+          "nextPc": 81920,
+          "ccr": 35041,
+          "d": 32773,
+          "reads": [],
+          "writes": []
+        }
+      ],
+      "finalScratch": 32773
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "entry": 196602,
+      "main": 81920,
+      "kind": "warm",
+      "flags": 32512,
+      "startupSteps": 6,
+      "startupTrace": [
+        {
+          "opcode": "37B5",
+          "pc": 196602,
+          "nextPc": 196606,
+          "ccr": 63970,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37FA",
+          "pc": 196606,
+          "nextPc": 196610,
+          "ccr": 63971,
+          "writes": [
+            37120,
+            37121
+          ],
+          "reads": []
+        },
+        {
+          "opcode": "3735",
+          "pc": 196610,
+          "nextPc": 196614,
+          "ccr": 62947,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BC",
+          "pc": 196614,
+          "nextPc": 196618,
+          "ccr": 63971,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BF",
+          "pc": 196618,
+          "nextPc": 196622,
+          "ccr": 63971,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "7A",
+          "pc": 196622,
+          "nextPc": 81920,
+          "ccr": 63969,
+          "writes": [],
+          "reads": []
+        }
+      ],
+      "gate": {
+        "entryReached": true,
+        "mainAdmitted": true,
+        "blockers": [],
+        "nominalClt": null,
+        "observedClt": null,
+        "physicalClt": null
+      },
+      "loopCount": 4,
+      "mainSteps": 16,
+      "trace": [
+        {
+          "iteration": 0,
+          "opcode": "37F5",
+          "pc": 81920,
+          "nextPc": 81924,
+          "ccr": 63969,
+          "d": 32769,
+          "reads": [
+            37120,
+            37121
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37B1",
+          "pc": 81924,
+          "nextPc": 81928,
+          "ccr": 63713,
+          "d": 32770,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37FA",
+          "pc": 81928,
+          "nextPc": 81932,
+          "ccr": 63713,
+          "d": 32770,
+          "reads": [],
+          "writes": [
+            37120,
+            37121
+          ]
+        },
+        {
+          "iteration": 0,
+          "opcode": "B0",
+          "pc": 81932,
+          "nextPc": 81920,
+          "ccr": 63713,
+          "d": 32770,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37F5",
+          "pc": 81920,
+          "nextPc": 81924,
+          "ccr": 63713,
+          "d": 32770,
+          "reads": [
+            37120,
+            37121
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37B1",
+          "pc": 81924,
+          "nextPc": 81928,
+          "ccr": 63713,
+          "d": 32771,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37FA",
+          "pc": 81928,
+          "nextPc": 81932,
+          "ccr": 63713,
+          "d": 32771,
+          "reads": [],
+          "writes": [
+            37120,
+            37121
+          ]
+        },
+        {
+          "iteration": 1,
+          "opcode": "B0",
+          "pc": 81932,
+          "nextPc": 81920,
+          "ccr": 63713,
+          "d": 32771,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37F5",
+          "pc": 81920,
+          "nextPc": 81924,
+          "ccr": 63713,
+          "d": 32771,
+          "reads": [
+            37120,
+            37121
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37B1",
+          "pc": 81924,
+          "nextPc": 81928,
+          "ccr": 63713,
+          "d": 32772,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37FA",
+          "pc": 81928,
+          "nextPc": 81932,
+          "ccr": 63713,
+          "d": 32772,
+          "reads": [],
+          "writes": [
+            37120,
+            37121
+          ]
+        },
+        {
+          "iteration": 2,
+          "opcode": "B0",
+          "pc": 81932,
+          "nextPc": 81920,
+          "ccr": 63713,
+          "d": 32772,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37F5",
+          "pc": 81920,
+          "nextPc": 81924,
+          "ccr": 63713,
+          "d": 32772,
+          "reads": [
+            37120,
+            37121
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37B1",
+          "pc": 81924,
+          "nextPc": 81928,
+          "ccr": 63713,
+          "d": 32773,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37FA",
+          "pc": 81928,
+          "nextPc": 81932,
+          "ccr": 63713,
+          "d": 32773,
+          "reads": [],
+          "writes": [
+            37120,
+            37121
+          ]
+        },
+        {
+          "iteration": 3,
+          "opcode": "B0",
+          "pc": 81932,
+          "nextPc": 81920,
+          "ccr": 63713,
+          "d": 32773,
+          "reads": [],
+          "writes": []
+        }
+      ],
+      "finalScratch": 32773
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "entry": 196602,
+      "main": 81920,
+      "kind": "power_on",
+      "flags": 0,
+      "startupSteps": 6,
+      "startupTrace": [
+        {
+          "opcode": "37B5",
+          "pc": 196602,
+          "nextPc": 196606,
+          "ccr": 35042,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37FA",
+          "pc": 196606,
+          "nextPc": 196610,
+          "ccr": 35043,
+          "writes": [
+            37120,
+            37121
+          ],
+          "reads": []
+        },
+        {
+          "opcode": "3735",
+          "pc": 196610,
+          "nextPc": 196614,
+          "ccr": 34019,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BC",
+          "pc": 196614,
+          "nextPc": 196618,
+          "ccr": 35043,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BF",
+          "pc": 196618,
+          "nextPc": 196622,
+          "ccr": 35043,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "7A",
+          "pc": 196622,
+          "nextPc": 81920,
+          "ccr": 35041,
+          "writes": [],
+          "reads": []
+        }
+      ],
+      "gate": {
+        "entryReached": true,
+        "mainAdmitted": true,
+        "blockers": [],
+        "nominalClt": null,
+        "observedClt": null,
+        "physicalClt": null
+      },
+      "loopCount": 4,
+      "mainSteps": 16,
+      "trace": [
+        {
+          "iteration": 0,
+          "opcode": "37F5",
+          "pc": 81920,
+          "nextPc": 81924,
+          "ccr": 35041,
+          "d": 32769,
+          "reads": [
+            37120,
+            37121
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37B1",
+          "pc": 81924,
+          "nextPc": 81928,
+          "ccr": 35041,
+          "d": 32770,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37FA",
+          "pc": 81928,
+          "nextPc": 81932,
+          "ccr": 35041,
+          "d": 32770,
+          "reads": [],
+          "writes": [
+            37120,
+            37121
+          ]
+        },
+        {
+          "iteration": 0,
+          "opcode": "B0",
+          "pc": 81932,
+          "nextPc": 81920,
+          "ccr": 35041,
+          "d": 32770,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37F5",
+          "pc": 81920,
+          "nextPc": 81924,
+          "ccr": 35041,
+          "d": 32770,
+          "reads": [
+            37120,
+            37121
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37B1",
+          "pc": 81924,
+          "nextPc": 81928,
+          "ccr": 35041,
+          "d": 32771,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37FA",
+          "pc": 81928,
+          "nextPc": 81932,
+          "ccr": 35041,
+          "d": 32771,
+          "reads": [],
+          "writes": [
+            37120,
+            37121
+          ]
+        },
+        {
+          "iteration": 1,
+          "opcode": "B0",
+          "pc": 81932,
+          "nextPc": 81920,
+          "ccr": 35041,
+          "d": 32771,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37F5",
+          "pc": 81920,
+          "nextPc": 81924,
+          "ccr": 35041,
+          "d": 32771,
+          "reads": [
+            37120,
+            37121
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37B1",
+          "pc": 81924,
+          "nextPc": 81928,
+          "ccr": 35041,
+          "d": 32772,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37FA",
+          "pc": 81928,
+          "nextPc": 81932,
+          "ccr": 35041,
+          "d": 32772,
+          "reads": [],
+          "writes": [
+            37120,
+            37121
+          ]
+        },
+        {
+          "iteration": 2,
+          "opcode": "B0",
+          "pc": 81932,
+          "nextPc": 81920,
+          "ccr": 35041,
+          "d": 32772,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37F5",
+          "pc": 81920,
+          "nextPc": 81924,
+          "ccr": 35041,
+          "d": 32772,
+          "reads": [
+            37120,
+            37121
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37B1",
+          "pc": 81924,
+          "nextPc": 81928,
+          "ccr": 35041,
+          "d": 32773,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37FA",
+          "pc": 81928,
+          "nextPc": 81932,
+          "ccr": 35041,
+          "d": 32773,
+          "reads": [],
+          "writes": [
+            37120,
+            37121
+          ]
+        },
+        {
+          "iteration": 3,
+          "opcode": "B0",
+          "pc": 81932,
+          "nextPc": 81920,
+          "ccr": 35041,
+          "d": 32773,
+          "reads": [],
+          "writes": []
+        }
+      ],
+      "finalScratch": 32773
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "entry": 196602,
+      "main": 81920,
+      "kind": "power_on",
+      "flags": 32512,
+      "startupSteps": 6,
+      "startupTrace": [
+        {
+          "opcode": "37B5",
+          "pc": 196602,
+          "nextPc": 196606,
+          "ccr": 63970,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37FA",
+          "pc": 196606,
+          "nextPc": 196610,
+          "ccr": 63971,
+          "writes": [
+            37120,
+            37121
+          ],
+          "reads": []
+        },
+        {
+          "opcode": "3735",
+          "pc": 196610,
+          "nextPc": 196614,
+          "ccr": 62947,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BC",
+          "pc": 196614,
+          "nextPc": 196618,
+          "ccr": 63971,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BF",
+          "pc": 196618,
+          "nextPc": 196622,
+          "ccr": 63971,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "7A",
+          "pc": 196622,
+          "nextPc": 81920,
+          "ccr": 63969,
+          "writes": [],
+          "reads": []
+        }
+      ],
+      "gate": {
+        "entryReached": true,
+        "mainAdmitted": true,
+        "blockers": [],
+        "nominalClt": null,
+        "observedClt": null,
+        "physicalClt": null
+      },
+      "loopCount": 4,
+      "mainSteps": 16,
+      "trace": [
+        {
+          "iteration": 0,
+          "opcode": "37F5",
+          "pc": 81920,
+          "nextPc": 81924,
+          "ccr": 63969,
+          "d": 32769,
+          "reads": [
+            37120,
+            37121
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37B1",
+          "pc": 81924,
+          "nextPc": 81928,
+          "ccr": 63713,
+          "d": 32770,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37FA",
+          "pc": 81928,
+          "nextPc": 81932,
+          "ccr": 63713,
+          "d": 32770,
+          "reads": [],
+          "writes": [
+            37120,
+            37121
+          ]
+        },
+        {
+          "iteration": 0,
+          "opcode": "B0",
+          "pc": 81932,
+          "nextPc": 81920,
+          "ccr": 63713,
+          "d": 32770,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37F5",
+          "pc": 81920,
+          "nextPc": 81924,
+          "ccr": 63713,
+          "d": 32770,
+          "reads": [
+            37120,
+            37121
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37B1",
+          "pc": 81924,
+          "nextPc": 81928,
+          "ccr": 63713,
+          "d": 32771,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37FA",
+          "pc": 81928,
+          "nextPc": 81932,
+          "ccr": 63713,
+          "d": 32771,
+          "reads": [],
+          "writes": [
+            37120,
+            37121
+          ]
+        },
+        {
+          "iteration": 1,
+          "opcode": "B0",
+          "pc": 81932,
+          "nextPc": 81920,
+          "ccr": 63713,
+          "d": 32771,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37F5",
+          "pc": 81920,
+          "nextPc": 81924,
+          "ccr": 63713,
+          "d": 32771,
+          "reads": [
+            37120,
+            37121
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37B1",
+          "pc": 81924,
+          "nextPc": 81928,
+          "ccr": 63713,
+          "d": 32772,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37FA",
+          "pc": 81928,
+          "nextPc": 81932,
+          "ccr": 63713,
+          "d": 32772,
+          "reads": [],
+          "writes": [
+            37120,
+            37121
+          ]
+        },
+        {
+          "iteration": 2,
+          "opcode": "B0",
+          "pc": 81932,
+          "nextPc": 81920,
+          "ccr": 63713,
+          "d": 32772,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37F5",
+          "pc": 81920,
+          "nextPc": 81924,
+          "ccr": 63713,
+          "d": 32772,
+          "reads": [
+            37120,
+            37121
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37B1",
+          "pc": 81924,
+          "nextPc": 81928,
+          "ccr": 63713,
+          "d": 32773,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37FA",
+          "pc": 81928,
+          "nextPc": 81932,
+          "ccr": 63713,
+          "d": 32773,
+          "reads": [],
+          "writes": [
+            37120,
+            37121
+          ]
+        },
+        {
+          "iteration": 3,
+          "opcode": "B0",
+          "pc": 81932,
+          "nextPc": 81920,
+          "ccr": 63713,
+          "d": 32773,
+          "reads": [],
+          "writes": []
+        }
+      ],
+      "finalScratch": 32773
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "entry": 589820,
+      "main": 397312,
+      "kind": "warm",
+      "flags": 0,
+      "startupSteps": 6,
+      "startupTrace": [
+        {
+          "opcode": "37B5",
+          "pc": 589820,
+          "nextPc": 589824,
+          "ccr": 33001,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37FA",
+          "pc": 589824,
+          "nextPc": 589828,
+          "ccr": 33001,
+          "writes": [
+            37376,
+            37377
+          ],
+          "reads": []
+        },
+        {
+          "opcode": "3735",
+          "pc": 589828,
+          "nextPc": 589832,
+          "ccr": 35049,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BC",
+          "pc": 589832,
+          "nextPc": 589836,
+          "ccr": 34025,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BF",
+          "pc": 589836,
+          "nextPc": 589840,
+          "ccr": 33001,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "7A",
+          "pc": 589840,
+          "nextPc": 397312,
+          "ccr": 32998,
+          "writes": [],
+          "reads": []
+        }
+      ],
+      "gate": {
+        "entryReached": true,
+        "mainAdmitted": true,
+        "blockers": [],
+        "nominalClt": null,
+        "observedClt": null,
+        "physicalClt": null
+      },
+      "loopCount": 4,
+      "mainSteps": 16,
+      "trace": [
+        {
+          "iteration": 0,
+          "opcode": "37F5",
+          "pc": 397312,
+          "nextPc": 397316,
+          "ccr": 32998,
+          "d": 32767,
+          "reads": [
+            37376,
+            37377
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37B1",
+          "pc": 397316,
+          "nextPc": 397320,
+          "ccr": 35558,
+          "d": 32768,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37FA",
+          "pc": 397320,
+          "nextPc": 397324,
+          "ccr": 35046,
+          "d": 32768,
+          "reads": [],
+          "writes": [
+            37376,
+            37377
+          ]
+        },
+        {
+          "iteration": 0,
+          "opcode": "B0",
+          "pc": 397324,
+          "nextPc": 397312,
+          "ccr": 35046,
+          "d": 32768,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37F5",
+          "pc": 397312,
+          "nextPc": 397316,
+          "ccr": 35046,
+          "d": 32768,
+          "reads": [
+            37376,
+            37377
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37B1",
+          "pc": 397316,
+          "nextPc": 397320,
+          "ccr": 35046,
+          "d": 32769,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37FA",
+          "pc": 397320,
+          "nextPc": 397324,
+          "ccr": 35046,
+          "d": 32769,
+          "reads": [],
+          "writes": [
+            37376,
+            37377
+          ]
+        },
+        {
+          "iteration": 1,
+          "opcode": "B0",
+          "pc": 397324,
+          "nextPc": 397312,
+          "ccr": 35046,
+          "d": 32769,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37F5",
+          "pc": 397312,
+          "nextPc": 397316,
+          "ccr": 35046,
+          "d": 32769,
+          "reads": [
+            37376,
+            37377
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37B1",
+          "pc": 397316,
+          "nextPc": 397320,
+          "ccr": 35046,
+          "d": 32770,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37FA",
+          "pc": 397320,
+          "nextPc": 397324,
+          "ccr": 35046,
+          "d": 32770,
+          "reads": [],
+          "writes": [
+            37376,
+            37377
+          ]
+        },
+        {
+          "iteration": 2,
+          "opcode": "B0",
+          "pc": 397324,
+          "nextPc": 397312,
+          "ccr": 35046,
+          "d": 32770,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37F5",
+          "pc": 397312,
+          "nextPc": 397316,
+          "ccr": 35046,
+          "d": 32770,
+          "reads": [
+            37376,
+            37377
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37B1",
+          "pc": 397316,
+          "nextPc": 397320,
+          "ccr": 35046,
+          "d": 32771,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37FA",
+          "pc": 397320,
+          "nextPc": 397324,
+          "ccr": 35046,
+          "d": 32771,
+          "reads": [],
+          "writes": [
+            37376,
+            37377
+          ]
+        },
+        {
+          "iteration": 3,
+          "opcode": "B0",
+          "pc": 397324,
+          "nextPc": 397312,
+          "ccr": 35046,
+          "d": 32771,
+          "reads": [],
+          "writes": []
+        }
+      ],
+      "finalScratch": 32771
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "entry": 589820,
+      "main": 397312,
+      "kind": "warm",
+      "flags": 32512,
+      "startupSteps": 6,
+      "startupTrace": [
+        {
+          "opcode": "37B5",
+          "pc": 589820,
+          "nextPc": 589824,
+          "ccr": 61929,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37FA",
+          "pc": 589824,
+          "nextPc": 589828,
+          "ccr": 61929,
+          "writes": [
+            37376,
+            37377
+          ],
+          "reads": []
+        },
+        {
+          "opcode": "3735",
+          "pc": 589828,
+          "nextPc": 589832,
+          "ccr": 63977,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BC",
+          "pc": 589832,
+          "nextPc": 589836,
+          "ccr": 62953,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BF",
+          "pc": 589836,
+          "nextPc": 589840,
+          "ccr": 61929,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "7A",
+          "pc": 589840,
+          "nextPc": 397312,
+          "ccr": 61926,
+          "writes": [],
+          "reads": []
+        }
+      ],
+      "gate": {
+        "entryReached": true,
+        "mainAdmitted": true,
+        "blockers": [],
+        "nominalClt": null,
+        "observedClt": null,
+        "physicalClt": null
+      },
+      "loopCount": 4,
+      "mainSteps": 16,
+      "trace": [
+        {
+          "iteration": 0,
+          "opcode": "37F5",
+          "pc": 397312,
+          "nextPc": 397316,
+          "ccr": 61926,
+          "d": 32767,
+          "reads": [
+            37376,
+            37377
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37B1",
+          "pc": 397316,
+          "nextPc": 397320,
+          "ccr": 64230,
+          "d": 32768,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37FA",
+          "pc": 397320,
+          "nextPc": 397324,
+          "ccr": 63718,
+          "d": 32768,
+          "reads": [],
+          "writes": [
+            37376,
+            37377
+          ]
+        },
+        {
+          "iteration": 0,
+          "opcode": "B0",
+          "pc": 397324,
+          "nextPc": 397312,
+          "ccr": 63718,
+          "d": 32768,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37F5",
+          "pc": 397312,
+          "nextPc": 397316,
+          "ccr": 63718,
+          "d": 32768,
+          "reads": [
+            37376,
+            37377
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37B1",
+          "pc": 397316,
+          "nextPc": 397320,
+          "ccr": 63718,
+          "d": 32769,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37FA",
+          "pc": 397320,
+          "nextPc": 397324,
+          "ccr": 63718,
+          "d": 32769,
+          "reads": [],
+          "writes": [
+            37376,
+            37377
+          ]
+        },
+        {
+          "iteration": 1,
+          "opcode": "B0",
+          "pc": 397324,
+          "nextPc": 397312,
+          "ccr": 63718,
+          "d": 32769,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37F5",
+          "pc": 397312,
+          "nextPc": 397316,
+          "ccr": 63718,
+          "d": 32769,
+          "reads": [
+            37376,
+            37377
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37B1",
+          "pc": 397316,
+          "nextPc": 397320,
+          "ccr": 63718,
+          "d": 32770,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37FA",
+          "pc": 397320,
+          "nextPc": 397324,
+          "ccr": 63718,
+          "d": 32770,
+          "reads": [],
+          "writes": [
+            37376,
+            37377
+          ]
+        },
+        {
+          "iteration": 2,
+          "opcode": "B0",
+          "pc": 397324,
+          "nextPc": 397312,
+          "ccr": 63718,
+          "d": 32770,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37F5",
+          "pc": 397312,
+          "nextPc": 397316,
+          "ccr": 63718,
+          "d": 32770,
+          "reads": [
+            37376,
+            37377
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37B1",
+          "pc": 397316,
+          "nextPc": 397320,
+          "ccr": 63718,
+          "d": 32771,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37FA",
+          "pc": 397320,
+          "nextPc": 397324,
+          "ccr": 63718,
+          "d": 32771,
+          "reads": [],
+          "writes": [
+            37376,
+            37377
+          ]
+        },
+        {
+          "iteration": 3,
+          "opcode": "B0",
+          "pc": 397324,
+          "nextPc": 397312,
+          "ccr": 63718,
+          "d": 32771,
+          "reads": [],
+          "writes": []
+        }
+      ],
+      "finalScratch": 32771
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "entry": 589820,
+      "main": 397312,
+      "kind": "power_on",
+      "flags": 0,
+      "startupSteps": 6,
+      "startupTrace": [
+        {
+          "opcode": "37B5",
+          "pc": 589820,
+          "nextPc": 589824,
+          "ccr": 33001,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37FA",
+          "pc": 589824,
+          "nextPc": 589828,
+          "ccr": 33001,
+          "writes": [
+            37376,
+            37377
+          ],
+          "reads": []
+        },
+        {
+          "opcode": "3735",
+          "pc": 589828,
+          "nextPc": 589832,
+          "ccr": 35049,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BC",
+          "pc": 589832,
+          "nextPc": 589836,
+          "ccr": 34025,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BF",
+          "pc": 589836,
+          "nextPc": 589840,
+          "ccr": 33001,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "7A",
+          "pc": 589840,
+          "nextPc": 397312,
+          "ccr": 32998,
+          "writes": [],
+          "reads": []
+        }
+      ],
+      "gate": {
+        "entryReached": true,
+        "mainAdmitted": true,
+        "blockers": [],
+        "nominalClt": null,
+        "observedClt": null,
+        "physicalClt": null
+      },
+      "loopCount": 4,
+      "mainSteps": 16,
+      "trace": [
+        {
+          "iteration": 0,
+          "opcode": "37F5",
+          "pc": 397312,
+          "nextPc": 397316,
+          "ccr": 32998,
+          "d": 32767,
+          "reads": [
+            37376,
+            37377
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37B1",
+          "pc": 397316,
+          "nextPc": 397320,
+          "ccr": 35558,
+          "d": 32768,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37FA",
+          "pc": 397320,
+          "nextPc": 397324,
+          "ccr": 35046,
+          "d": 32768,
+          "reads": [],
+          "writes": [
+            37376,
+            37377
+          ]
+        },
+        {
+          "iteration": 0,
+          "opcode": "B0",
+          "pc": 397324,
+          "nextPc": 397312,
+          "ccr": 35046,
+          "d": 32768,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37F5",
+          "pc": 397312,
+          "nextPc": 397316,
+          "ccr": 35046,
+          "d": 32768,
+          "reads": [
+            37376,
+            37377
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37B1",
+          "pc": 397316,
+          "nextPc": 397320,
+          "ccr": 35046,
+          "d": 32769,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37FA",
+          "pc": 397320,
+          "nextPc": 397324,
+          "ccr": 35046,
+          "d": 32769,
+          "reads": [],
+          "writes": [
+            37376,
+            37377
+          ]
+        },
+        {
+          "iteration": 1,
+          "opcode": "B0",
+          "pc": 397324,
+          "nextPc": 397312,
+          "ccr": 35046,
+          "d": 32769,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37F5",
+          "pc": 397312,
+          "nextPc": 397316,
+          "ccr": 35046,
+          "d": 32769,
+          "reads": [
+            37376,
+            37377
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37B1",
+          "pc": 397316,
+          "nextPc": 397320,
+          "ccr": 35046,
+          "d": 32770,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37FA",
+          "pc": 397320,
+          "nextPc": 397324,
+          "ccr": 35046,
+          "d": 32770,
+          "reads": [],
+          "writes": [
+            37376,
+            37377
+          ]
+        },
+        {
+          "iteration": 2,
+          "opcode": "B0",
+          "pc": 397324,
+          "nextPc": 397312,
+          "ccr": 35046,
+          "d": 32770,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37F5",
+          "pc": 397312,
+          "nextPc": 397316,
+          "ccr": 35046,
+          "d": 32770,
+          "reads": [
+            37376,
+            37377
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37B1",
+          "pc": 397316,
+          "nextPc": 397320,
+          "ccr": 35046,
+          "d": 32771,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37FA",
+          "pc": 397320,
+          "nextPc": 397324,
+          "ccr": 35046,
+          "d": 32771,
+          "reads": [],
+          "writes": [
+            37376,
+            37377
+          ]
+        },
+        {
+          "iteration": 3,
+          "opcode": "B0",
+          "pc": 397324,
+          "nextPc": 397312,
+          "ccr": 35046,
+          "d": 32771,
+          "reads": [],
+          "writes": []
+        }
+      ],
+      "finalScratch": 32771
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "entry": 589820,
+      "main": 397312,
+      "kind": "power_on",
+      "flags": 32512,
+      "startupSteps": 6,
+      "startupTrace": [
+        {
+          "opcode": "37B5",
+          "pc": 589820,
+          "nextPc": 589824,
+          "ccr": 61929,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37FA",
+          "pc": 589824,
+          "nextPc": 589828,
+          "ccr": 61929,
+          "writes": [
+            37376,
+            37377
+          ],
+          "reads": []
+        },
+        {
+          "opcode": "3735",
+          "pc": 589828,
+          "nextPc": 589832,
+          "ccr": 63977,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BC",
+          "pc": 589832,
+          "nextPc": 589836,
+          "ccr": 62953,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BF",
+          "pc": 589836,
+          "nextPc": 589840,
+          "ccr": 61929,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "7A",
+          "pc": 589840,
+          "nextPc": 397312,
+          "ccr": 61926,
+          "writes": [],
+          "reads": []
+        }
+      ],
+      "gate": {
+        "entryReached": true,
+        "mainAdmitted": true,
+        "blockers": [],
+        "nominalClt": null,
+        "observedClt": null,
+        "physicalClt": null
+      },
+      "loopCount": 4,
+      "mainSteps": 16,
+      "trace": [
+        {
+          "iteration": 0,
+          "opcode": "37F5",
+          "pc": 397312,
+          "nextPc": 397316,
+          "ccr": 61926,
+          "d": 32767,
+          "reads": [
+            37376,
+            37377
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37B1",
+          "pc": 397316,
+          "nextPc": 397320,
+          "ccr": 64230,
+          "d": 32768,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37FA",
+          "pc": 397320,
+          "nextPc": 397324,
+          "ccr": 63718,
+          "d": 32768,
+          "reads": [],
+          "writes": [
+            37376,
+            37377
+          ]
+        },
+        {
+          "iteration": 0,
+          "opcode": "B0",
+          "pc": 397324,
+          "nextPc": 397312,
+          "ccr": 63718,
+          "d": 32768,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37F5",
+          "pc": 397312,
+          "nextPc": 397316,
+          "ccr": 63718,
+          "d": 32768,
+          "reads": [
+            37376,
+            37377
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37B1",
+          "pc": 397316,
+          "nextPc": 397320,
+          "ccr": 63718,
+          "d": 32769,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37FA",
+          "pc": 397320,
+          "nextPc": 397324,
+          "ccr": 63718,
+          "d": 32769,
+          "reads": [],
+          "writes": [
+            37376,
+            37377
+          ]
+        },
+        {
+          "iteration": 1,
+          "opcode": "B0",
+          "pc": 397324,
+          "nextPc": 397312,
+          "ccr": 63718,
+          "d": 32769,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37F5",
+          "pc": 397312,
+          "nextPc": 397316,
+          "ccr": 63718,
+          "d": 32769,
+          "reads": [
+            37376,
+            37377
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37B1",
+          "pc": 397316,
+          "nextPc": 397320,
+          "ccr": 63718,
+          "d": 32770,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37FA",
+          "pc": 397320,
+          "nextPc": 397324,
+          "ccr": 63718,
+          "d": 32770,
+          "reads": [],
+          "writes": [
+            37376,
+            37377
+          ]
+        },
+        {
+          "iteration": 2,
+          "opcode": "B0",
+          "pc": 397324,
+          "nextPc": 397312,
+          "ccr": 63718,
+          "d": 32770,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37F5",
+          "pc": 397312,
+          "nextPc": 397316,
+          "ccr": 63718,
+          "d": 32770,
+          "reads": [
+            37376,
+            37377
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37B1",
+          "pc": 397316,
+          "nextPc": 397320,
+          "ccr": 63718,
+          "d": 32771,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37FA",
+          "pc": 397320,
+          "nextPc": 397324,
+          "ccr": 63718,
+          "d": 32771,
+          "reads": [],
+          "writes": [
+            37376,
+            37377
+          ]
+        },
+        {
+          "iteration": 3,
+          "opcode": "B0",
+          "pc": 397324,
+          "nextPc": 397312,
+          "ccr": 63718,
+          "d": 32771,
+          "reads": [],
+          "writes": []
+        }
+      ],
+      "finalScratch": 32771
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "entry": 921600,
+      "main": 73728,
+      "kind": "warm",
+      "flags": 0,
+      "startupSteps": 6,
+      "startupTrace": [
+        {
+          "opcode": "37B5",
+          "pc": 921600,
+          "nextPc": 921604,
+          "ccr": 35054,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37FA",
+          "pc": 921604,
+          "nextPc": 921608,
+          "ccr": 35054,
+          "writes": [
+            37632,
+            37633
+          ],
+          "reads": []
+        },
+        {
+          "opcode": "3735",
+          "pc": 921608,
+          "nextPc": 921612,
+          "ccr": 33006,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BC",
+          "pc": 921612,
+          "nextPc": 921616,
+          "ccr": 35054,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BF",
+          "pc": 921616,
+          "nextPc": 921620,
+          "ccr": 33006,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "7A",
+          "pc": 921620,
+          "nextPc": 73728,
+          "ccr": 32993,
+          "writes": [],
+          "reads": []
+        }
+      ],
+      "gate": {
+        "entryReached": true,
+        "mainAdmitted": true,
+        "blockers": [],
+        "nominalClt": null,
+        "observedClt": null,
+        "physicalClt": null
+      },
+      "loopCount": 4,
+      "mainSteps": 16,
+      "trace": [
+        {
+          "iteration": 0,
+          "opcode": "37F5",
+          "pc": 73728,
+          "nextPc": 73732,
+          "ccr": 35041,
+          "d": 65535,
+          "reads": [
+            37632,
+            37633
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37B1",
+          "pc": 73732,
+          "nextPc": 73736,
+          "ccr": 34273,
+          "d": 0,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37FA",
+          "pc": 73736,
+          "nextPc": 73740,
+          "ccr": 34273,
+          "d": 0,
+          "reads": [],
+          "writes": [
+            37632,
+            37633
+          ]
+        },
+        {
+          "iteration": 0,
+          "opcode": "B0",
+          "pc": 73740,
+          "nextPc": 73728,
+          "ccr": 34273,
+          "d": 0,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37F5",
+          "pc": 73728,
+          "nextPc": 73732,
+          "ccr": 34273,
+          "d": 0,
+          "reads": [
+            37632,
+            37633
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37B1",
+          "pc": 73732,
+          "nextPc": 73736,
+          "ccr": 32993,
+          "d": 1,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37FA",
+          "pc": 73736,
+          "nextPc": 73740,
+          "ccr": 32993,
+          "d": 1,
+          "reads": [],
+          "writes": [
+            37632,
+            37633
+          ]
+        },
+        {
+          "iteration": 1,
+          "opcode": "B0",
+          "pc": 73740,
+          "nextPc": 73728,
+          "ccr": 32993,
+          "d": 1,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37F5",
+          "pc": 73728,
+          "nextPc": 73732,
+          "ccr": 32993,
+          "d": 1,
+          "reads": [
+            37632,
+            37633
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37B1",
+          "pc": 73732,
+          "nextPc": 73736,
+          "ccr": 32993,
+          "d": 2,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37FA",
+          "pc": 73736,
+          "nextPc": 73740,
+          "ccr": 32993,
+          "d": 2,
+          "reads": [],
+          "writes": [
+            37632,
+            37633
+          ]
+        },
+        {
+          "iteration": 2,
+          "opcode": "B0",
+          "pc": 73740,
+          "nextPc": 73728,
+          "ccr": 32993,
+          "d": 2,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37F5",
+          "pc": 73728,
+          "nextPc": 73732,
+          "ccr": 32993,
+          "d": 2,
+          "reads": [
+            37632,
+            37633
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37B1",
+          "pc": 73732,
+          "nextPc": 73736,
+          "ccr": 32993,
+          "d": 3,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37FA",
+          "pc": 73736,
+          "nextPc": 73740,
+          "ccr": 32993,
+          "d": 3,
+          "reads": [],
+          "writes": [
+            37632,
+            37633
+          ]
+        },
+        {
+          "iteration": 3,
+          "opcode": "B0",
+          "pc": 73740,
+          "nextPc": 73728,
+          "ccr": 32993,
+          "d": 3,
+          "reads": [],
+          "writes": []
+        }
+      ],
+      "finalScratch": 3
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "entry": 921600,
+      "main": 73728,
+      "kind": "warm",
+      "flags": 32512,
+      "startupSteps": 6,
+      "startupTrace": [
+        {
+          "opcode": "37B5",
+          "pc": 921600,
+          "nextPc": 921604,
+          "ccr": 63982,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37FA",
+          "pc": 921604,
+          "nextPc": 921608,
+          "ccr": 63982,
+          "writes": [
+            37632,
+            37633
+          ],
+          "reads": []
+        },
+        {
+          "opcode": "3735",
+          "pc": 921608,
+          "nextPc": 921612,
+          "ccr": 61934,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BC",
+          "pc": 921612,
+          "nextPc": 921616,
+          "ccr": 63982,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BF",
+          "pc": 921616,
+          "nextPc": 921620,
+          "ccr": 61934,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "7A",
+          "pc": 921620,
+          "nextPc": 73728,
+          "ccr": 61921,
+          "writes": [],
+          "reads": []
+        }
+      ],
+      "gate": {
+        "entryReached": true,
+        "mainAdmitted": true,
+        "blockers": [],
+        "nominalClt": null,
+        "observedClt": null,
+        "physicalClt": null
+      },
+      "loopCount": 4,
+      "mainSteps": 16,
+      "trace": [
+        {
+          "iteration": 0,
+          "opcode": "37F5",
+          "pc": 73728,
+          "nextPc": 73732,
+          "ccr": 63969,
+          "d": 65535,
+          "reads": [
+            37632,
+            37633
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37B1",
+          "pc": 73732,
+          "nextPc": 73736,
+          "ccr": 62945,
+          "d": 0,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37FA",
+          "pc": 73736,
+          "nextPc": 73740,
+          "ccr": 62945,
+          "d": 0,
+          "reads": [],
+          "writes": [
+            37632,
+            37633
+          ]
+        },
+        {
+          "iteration": 0,
+          "opcode": "B0",
+          "pc": 73740,
+          "nextPc": 73728,
+          "ccr": 62945,
+          "d": 0,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37F5",
+          "pc": 73728,
+          "nextPc": 73732,
+          "ccr": 62945,
+          "d": 0,
+          "reads": [
+            37632,
+            37633
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37B1",
+          "pc": 73732,
+          "nextPc": 73736,
+          "ccr": 61665,
+          "d": 1,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37FA",
+          "pc": 73736,
+          "nextPc": 73740,
+          "ccr": 61665,
+          "d": 1,
+          "reads": [],
+          "writes": [
+            37632,
+            37633
+          ]
+        },
+        {
+          "iteration": 1,
+          "opcode": "B0",
+          "pc": 73740,
+          "nextPc": 73728,
+          "ccr": 61665,
+          "d": 1,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37F5",
+          "pc": 73728,
+          "nextPc": 73732,
+          "ccr": 61665,
+          "d": 1,
+          "reads": [
+            37632,
+            37633
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37B1",
+          "pc": 73732,
+          "nextPc": 73736,
+          "ccr": 61665,
+          "d": 2,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37FA",
+          "pc": 73736,
+          "nextPc": 73740,
+          "ccr": 61665,
+          "d": 2,
+          "reads": [],
+          "writes": [
+            37632,
+            37633
+          ]
+        },
+        {
+          "iteration": 2,
+          "opcode": "B0",
+          "pc": 73740,
+          "nextPc": 73728,
+          "ccr": 61665,
+          "d": 2,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37F5",
+          "pc": 73728,
+          "nextPc": 73732,
+          "ccr": 61665,
+          "d": 2,
+          "reads": [
+            37632,
+            37633
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37B1",
+          "pc": 73732,
+          "nextPc": 73736,
+          "ccr": 61665,
+          "d": 3,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37FA",
+          "pc": 73736,
+          "nextPc": 73740,
+          "ccr": 61665,
+          "d": 3,
+          "reads": [],
+          "writes": [
+            37632,
+            37633
+          ]
+        },
+        {
+          "iteration": 3,
+          "opcode": "B0",
+          "pc": 73740,
+          "nextPc": 73728,
+          "ccr": 61665,
+          "d": 3,
+          "reads": [],
+          "writes": []
+        }
+      ],
+      "finalScratch": 3
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "entry": 921600,
+      "main": 73728,
+      "kind": "power_on",
+      "flags": 0,
+      "startupSteps": 6,
+      "startupTrace": [
+        {
+          "opcode": "37B5",
+          "pc": 921600,
+          "nextPc": 921604,
+          "ccr": 35054,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37FA",
+          "pc": 921604,
+          "nextPc": 921608,
+          "ccr": 35054,
+          "writes": [
+            37632,
+            37633
+          ],
+          "reads": []
+        },
+        {
+          "opcode": "3735",
+          "pc": 921608,
+          "nextPc": 921612,
+          "ccr": 33006,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BC",
+          "pc": 921612,
+          "nextPc": 921616,
+          "ccr": 35054,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BF",
+          "pc": 921616,
+          "nextPc": 921620,
+          "ccr": 33006,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "7A",
+          "pc": 921620,
+          "nextPc": 73728,
+          "ccr": 32993,
+          "writes": [],
+          "reads": []
+        }
+      ],
+      "gate": {
+        "entryReached": true,
+        "mainAdmitted": true,
+        "blockers": [],
+        "nominalClt": null,
+        "observedClt": null,
+        "physicalClt": null
+      },
+      "loopCount": 4,
+      "mainSteps": 16,
+      "trace": [
+        {
+          "iteration": 0,
+          "opcode": "37F5",
+          "pc": 73728,
+          "nextPc": 73732,
+          "ccr": 35041,
+          "d": 65535,
+          "reads": [
+            37632,
+            37633
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37B1",
+          "pc": 73732,
+          "nextPc": 73736,
+          "ccr": 34273,
+          "d": 0,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37FA",
+          "pc": 73736,
+          "nextPc": 73740,
+          "ccr": 34273,
+          "d": 0,
+          "reads": [],
+          "writes": [
+            37632,
+            37633
+          ]
+        },
+        {
+          "iteration": 0,
+          "opcode": "B0",
+          "pc": 73740,
+          "nextPc": 73728,
+          "ccr": 34273,
+          "d": 0,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37F5",
+          "pc": 73728,
+          "nextPc": 73732,
+          "ccr": 34273,
+          "d": 0,
+          "reads": [
+            37632,
+            37633
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37B1",
+          "pc": 73732,
+          "nextPc": 73736,
+          "ccr": 32993,
+          "d": 1,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37FA",
+          "pc": 73736,
+          "nextPc": 73740,
+          "ccr": 32993,
+          "d": 1,
+          "reads": [],
+          "writes": [
+            37632,
+            37633
+          ]
+        },
+        {
+          "iteration": 1,
+          "opcode": "B0",
+          "pc": 73740,
+          "nextPc": 73728,
+          "ccr": 32993,
+          "d": 1,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37F5",
+          "pc": 73728,
+          "nextPc": 73732,
+          "ccr": 32993,
+          "d": 1,
+          "reads": [
+            37632,
+            37633
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37B1",
+          "pc": 73732,
+          "nextPc": 73736,
+          "ccr": 32993,
+          "d": 2,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37FA",
+          "pc": 73736,
+          "nextPc": 73740,
+          "ccr": 32993,
+          "d": 2,
+          "reads": [],
+          "writes": [
+            37632,
+            37633
+          ]
+        },
+        {
+          "iteration": 2,
+          "opcode": "B0",
+          "pc": 73740,
+          "nextPc": 73728,
+          "ccr": 32993,
+          "d": 2,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37F5",
+          "pc": 73728,
+          "nextPc": 73732,
+          "ccr": 32993,
+          "d": 2,
+          "reads": [
+            37632,
+            37633
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37B1",
+          "pc": 73732,
+          "nextPc": 73736,
+          "ccr": 32993,
+          "d": 3,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37FA",
+          "pc": 73736,
+          "nextPc": 73740,
+          "ccr": 32993,
+          "d": 3,
+          "reads": [],
+          "writes": [
+            37632,
+            37633
+          ]
+        },
+        {
+          "iteration": 3,
+          "opcode": "B0",
+          "pc": 73740,
+          "nextPc": 73728,
+          "ccr": 32993,
+          "d": 3,
+          "reads": [],
+          "writes": []
+        }
+      ],
+      "finalScratch": 3
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "entry": 921600,
+      "main": 73728,
+      "kind": "power_on",
+      "flags": 32512,
+      "startupSteps": 6,
+      "startupTrace": [
+        {
+          "opcode": "37B5",
+          "pc": 921600,
+          "nextPc": 921604,
+          "ccr": 63982,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37FA",
+          "pc": 921604,
+          "nextPc": 921608,
+          "ccr": 63982,
+          "writes": [
+            37632,
+            37633
+          ],
+          "reads": []
+        },
+        {
+          "opcode": "3735",
+          "pc": 921608,
+          "nextPc": 921612,
+          "ccr": 61934,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BC",
+          "pc": 921612,
+          "nextPc": 921616,
+          "ccr": 63982,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "37BF",
+          "pc": 921616,
+          "nextPc": 921620,
+          "ccr": 61934,
+          "writes": [],
+          "reads": []
+        },
+        {
+          "opcode": "7A",
+          "pc": 921620,
+          "nextPc": 73728,
+          "ccr": 61921,
+          "writes": [],
+          "reads": []
+        }
+      ],
+      "gate": {
+        "entryReached": true,
+        "mainAdmitted": true,
+        "blockers": [],
+        "nominalClt": null,
+        "observedClt": null,
+        "physicalClt": null
+      },
+      "loopCount": 4,
+      "mainSteps": 16,
+      "trace": [
+        {
+          "iteration": 0,
+          "opcode": "37F5",
+          "pc": 73728,
+          "nextPc": 73732,
+          "ccr": 63969,
+          "d": 65535,
+          "reads": [
+            37632,
+            37633
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37B1",
+          "pc": 73732,
+          "nextPc": 73736,
+          "ccr": 62945,
+          "d": 0,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 0,
+          "opcode": "37FA",
+          "pc": 73736,
+          "nextPc": 73740,
+          "ccr": 62945,
+          "d": 0,
+          "reads": [],
+          "writes": [
+            37632,
+            37633
+          ]
+        },
+        {
+          "iteration": 0,
+          "opcode": "B0",
+          "pc": 73740,
+          "nextPc": 73728,
+          "ccr": 62945,
+          "d": 0,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37F5",
+          "pc": 73728,
+          "nextPc": 73732,
+          "ccr": 62945,
+          "d": 0,
+          "reads": [
+            37632,
+            37633
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37B1",
+          "pc": 73732,
+          "nextPc": 73736,
+          "ccr": 61665,
+          "d": 1,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 1,
+          "opcode": "37FA",
+          "pc": 73736,
+          "nextPc": 73740,
+          "ccr": 61665,
+          "d": 1,
+          "reads": [],
+          "writes": [
+            37632,
+            37633
+          ]
+        },
+        {
+          "iteration": 1,
+          "opcode": "B0",
+          "pc": 73740,
+          "nextPc": 73728,
+          "ccr": 61665,
+          "d": 1,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37F5",
+          "pc": 73728,
+          "nextPc": 73732,
+          "ccr": 61665,
+          "d": 1,
+          "reads": [
+            37632,
+            37633
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37B1",
+          "pc": 73732,
+          "nextPc": 73736,
+          "ccr": 61665,
+          "d": 2,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 2,
+          "opcode": "37FA",
+          "pc": 73736,
+          "nextPc": 73740,
+          "ccr": 61665,
+          "d": 2,
+          "reads": [],
+          "writes": [
+            37632,
+            37633
+          ]
+        },
+        {
+          "iteration": 2,
+          "opcode": "B0",
+          "pc": 73740,
+          "nextPc": 73728,
+          "ccr": 61665,
+          "d": 2,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37F5",
+          "pc": 73728,
+          "nextPc": 73732,
+          "ccr": 61665,
+          "d": 2,
+          "reads": [
+            37632,
+            37633
+          ],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37B1",
+          "pc": 73732,
+          "nextPc": 73736,
+          "ccr": 61665,
+          "d": 3,
+          "reads": [],
+          "writes": []
+        },
+        {
+          "iteration": 3,
+          "opcode": "37FA",
+          "pc": 73736,
+          "nextPc": 73740,
+          "ccr": 61665,
+          "d": 3,
+          "reads": [],
+          "writes": [
+            37632,
+            37633
+          ]
+        },
+        {
+          "iteration": 3,
+          "opcode": "B0",
+          "pc": 73740,
+          "nextPc": 73728,
+          "ccr": 61665,
+          "d": 3,
+          "reads": [],
+          "writes": []
+        }
+      ],
+      "finalScratch": 3
+    }
+  ],
+  "mainCases": 32,
+  "mainLoops": 128,
+  "mainSteps": 512,
+  "startupSupportingSteps": 192,
+  "newISAForms": 0,
+  "nominalClt": null,
+  "observedClt": null,
+  "physicalClt": null,
+  "scope": "synthetic flat-RAM CPU-only Main, no peripherals or stock firmware"
+}

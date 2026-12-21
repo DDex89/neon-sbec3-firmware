@@ -1,0 +1,36 @@
+From https://github.com/DDex89/ECU-Test-Bench
+ * branch            2aa2c45e8acff31c7a67bc461d663980c9ad1b98 -> FETCH_HEAD
+From https://github.com/DDex89/ECU-Test-Bench
+ * branch            a2caa3027da0b68acee1b8b044aaf02769820870 -> FETCH_HEAD
+From https://github.com/DDex89/ECU-Test-Bench
+ * branch            223c4197c99ce569ec50c8bb3c85736227074660 -> FETCH_HEAD
+/tmp/tmp.ryEy3Nkrbz/run_irq7.py: OK
+/tmp/tmp.ryEy3Nkrbz/run_irq7_contract.py: OK
+/tmp/tmp.ryEy3Nkrbz/run_requal.py: OK
+From https://github.com/DDex89/neon-sbec3-firmware
+ * branch            afa7bdb4043e2b3341a329a5c1bcca48dba3304e -> FETCH_HEAD
+PASS CPU edge_hold
+PASS CPU ip_drop_ANDP
+PASS CPU ip_drop_TDP
+PASS CPU ip_rise_then_drop
+PASS CPU edge_during_TAP_delay
+PASS CPU rti_drop
+PASS CPU rti_hold
+PASS CPU wai
+PASS CPU bgnd
+PASS CPU lpstop_guard
+PASS CPU fault_retains_pending
+PASS CPU warm_reset_epoch
+PASS RawFrameCPU edge_hold
+PASS RawFrameCPU ip_drop_ANDP
+PASS RawFrameCPU ip_drop_TDP
+PASS RawFrameCPU ip_rise_then_drop
+PASS RawFrameCPU edge_during_TAP_delay
+PASS RawFrameCPU rti_drop
+PASS RawFrameCPU rti_hold
+PASS RawFrameCPU wai
+PASS RawFrameCPU bgnd
+PASS RawFrameCPU lpstop_guard
+PASS RawFrameCPU fault_retains_pending
+PASS RawFrameCPU warm_reset_epoch
+CPU16-G05-IRQ7-INTEGRATION-01-20261212 PASS {'cases': 24, 'samples': 90, 'decisions': 118, 'stepReceipts': 46, 'mockAccepted': 34, 'mockRejected': 10, 'resets': 2, 'completed': 38, 'denied': 4, 'access_fault': 2, 'latched_denial': 2}
