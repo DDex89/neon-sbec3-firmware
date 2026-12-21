@@ -64,5 +64,7 @@
  "057A": "FlexFactorCoolant1",
  "0579": "FlexFactorCoolant2",
  "0578": "FlexFactorEthanol",
- "057C": "FlexRpmValue"
+ "057C": "FlexRpmValue",
+ "0217": "CatMonFlags",
+ "02B5": "LdpFlags2"
 }

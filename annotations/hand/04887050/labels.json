@@ -18,7 +18,7 @@
  "136C8": "OutputTestIacToggle",
  "13C88": "DiagStatusBits",
  "154E2": "AcClutchControl",
- "158AE": "EgrFlowMonitor",
+ "158AE": "EgrOutputControl",
  "15A30": "EgrFlowReport",
  "15AF4": "EgrMonCalc",
  "15C38": "EgrMonitorTask",

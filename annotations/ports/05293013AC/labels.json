@@ -365,5 +365,20 @@
  "1D990": "IdleRpmMonitor",
  "1E570": "MilRequestControl",
  "1E63C": "MilLampOutput",
- "1F504": "ObdMonitorRecords"
+ "1F504": "ObdMonitorRecords",
+ "12B88": "EgrOutputControl",
+ "12D0A": "EgrFlowReport",
+ "12DCE": "EgrMonCalc",
+ "12F12": "EgrMonitorTask",
+ "12F7A": "EgrMonReset",
+ "12FBA": "EgrMonTest",
+ "132B4": "EgrMonStep",
+ "1B360": "O2DownResponseMonitor",
+ "1B536": "CatMonEnableTimer",
+ "1B596": "CatMonO2Activity",
+ "1B664": "CatMonConditions",
+ "1B772": "CatMonitorBank1",
+ "1B9A6": "CatMonitorBank2",
+ "1D806": "O2HighVoltMonitor",
+ "1EE9A": "LdpCircuitCheck"
 }

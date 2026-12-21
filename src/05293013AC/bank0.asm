@@ -5874,7 +5874,7 @@ CondList301C:
         dc.b    $08                                      ; entries
         dc.b    $00,$BD,$00,$04                          ; MonStatusFuelSysTooRich1 needs clear: bit 2
         dc.b    $00,$B8,$00,$04                          ; MonStatusPurge needs clear: purge flow test running: idle, closed loop, fan and A/C hold (PurgeFlowTest)
-        dc.b    $00,$B9,$00,$04                          ; MonStatusEgrFlow needs clear: bit 2
+        dc.b    $00,$B9,$00,$04                          ; MonStatusEgrFlow needs clear: EGR monitor test running (EgrMonTest); cleared at the end of each test (EgrFlowReport, EgrMonReset)
         dc.b    $00,$37,$00,$08                          ; VacLeakFlags needs clear: VSS pulse calculation hit a zero step (VssPulseCalc)
         dc.b    $00,$0D,$04,$B6                          ; Baro needs above $B6
         dc.b    $03,$1D,$04,$13                          ; EngineRpm needs above $13
@@ -12343,7 +12343,7 @@ ClosedLoopMain:
         CLRW    >ClosedLoop734,Z
         CLR     >ClosedLoop736,Z
         CLR     >ClosedLoop739,Z
-        BSET    >O2TestFlags,Z,#$30                      ; bit 4: O2 activity test running: heater/output switched (O2ActivityWarm)
+        BSET    >O2TestFlags,Z,#$30                      ; bit 5: bank 1 O2 learn cells ($803F-$804C on 04887050; other addresses here) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 4 when the learn cells are written again; bit 4: bank 2 O2 learn cells ($8050-$805D on 04887050; other addresses here) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 5 when the learn cells are written again (in 05293190AC: O2 activity test running: heater/output switched (O2ActivityWarm))
         BSET    >PurgeCellRichFlags,Z,#$40               ; bit 6: closed-loop learning restarted: purge cells to be relearnt (ClosedLoopMain, ClosedLoopManager, PurgeReset)
         CLR     >O2CellWork,Z
         CLR     >O2AdaptValue1,Z
@@ -12856,7 +12856,7 @@ L08E38:
 ; Called from: ClosedLoopMain
 ;---------------------------------------------------------------------------------------------------
 O2StartDelays:
-        BSET    >O2TestFlags,Z,#$30                      ; bit 4: O2 activity test running: heater/output switched (O2ActivityWarm)
+        BSET    >O2TestFlags,Z,#$30                      ; bit 5: bank 1 O2 learn cells ($803F-$804C on 04887050; other addresses here) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 4 when the learn cells are written again; bit 4: bank 2 O2 learn cells ($8050-$805D on 04887050; other addresses here) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 5 when the learn cells are written again (in 05293190AC: O2 activity test running: heater/output switched (O2ActivityWarm))
         LDAB    >O2DelayWarm
         LDAA    >CoolantTemp,Z
         CMPA    >O2DelayCoolantMax
@@ -13077,7 +13077,7 @@ L090BE:
         AIX     #$01
         CPX     #$804E
         BCS     L090BE
-        BSET    >O2TestFlags,Z,#$20
+        BSET    >O2TestFlags,Z,#$20                      ; bit 5: bank 1 O2 learn cells ($803F-$804C on 04887050; other addresses here) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 4 when the learn cells are written again
 L090CC:
         BRCLR   >FaultSet17,Z,#$20,L090F2                ; bit 5: P0151
         BSET    >Scratch1,Z,#$F0
@@ -13090,7 +13090,7 @@ L090E4:
         AIX     #$01
         CPX     #$805F
         BCS     L090E4
-        BSET    >O2TestFlags,Z,#$10                      ; bit 4: O2 activity test running: heater/output switched (O2ActivityWarm)
+        BSET    >O2TestFlags,Z,#$10                      ; bit 4: bank 2 O2 learn cells ($8050-$805D on 04887050; other addresses here) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 5 when the learn cells are written again (in 05293190AC: O2 activity test running: heater/output switched (O2ActivityWarm))
 L090F2:
         BRCLR   >FaultSet12,Z,#$10,L09100                ; bit 4: P0137
         BSET    >Scratch0,Z,#$50
@@ -13110,7 +13110,7 @@ L09122:
         BRCLR   >Options031E,#$80,L0912E                 ; bit 7: upstream O2 sensor 1 fitted (ClosedLoopManager, FuelSysTooRich1Monitor, FuelSysTooLean1Monitor, O2HeaterMonitor, PurgeCellTrimFilter)
         BRSET   >O2ActiveFlags,Z,#$08,L0914E             ; bit 3: sensor of bit 7 active now: set with bit 7, cleared with it on the sensor's low-voltage fault (P0131: FaultSet12 bit 3), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
 L0912E:
-        BSET    >O2TestFlags,Z,#$20
+        BSET    >O2TestFlags,Z,#$20                      ; bit 5: bank 1 O2 learn cells ($803F-$804C on 04887050; other addresses here) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 4 when the learn cells are written again
         BSET    >Scratch0,Z,#$70
         LDAA    $00,Y
         STAA    $00,X
@@ -13128,7 +13128,7 @@ L0914E:
         BRCLR   >Options031E,#$40,L0915A                 ; bit 6: upstream O2 sensor 2 fitted, second bank (ClosedLoopManager, FuelSysTooRich2Monitor, FuelSysTooLean2Monitor, PurgeVaporLearn and others)
         BRSET   >O2ActiveFlags,Z,#$04,L0917A             ; bit 2: sensor of bit 6 active now: set with bit 6, cleared with it on the sensor's low-voltage fault (P0151: FaultSet17 bit 5), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
 L0915A:
-        BSET    >O2TestFlags,Z,#$10                      ; bit 4: O2 activity test running: heater/output switched (O2ActivityWarm)
+        BSET    >O2TestFlags,Z,#$10                      ; bit 4: bank 2 O2 learn cells ($8050-$805D on 04887050; other addresses here) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 5 when the learn cells are written again (in 05293190AC: O2 activity test running: heater/output switched (O2ActivityWarm))
         BSET    >Scratch1,Z,#$70
         LDAA    $00,X
         STAA    $00,Y
@@ -13176,7 +13176,7 @@ L091BE:
 L091DA:
         TST     >DecelFuelFactor,Z
         BEQ     L09200
-        BSET    >O2TestFlags,Z,#$30                      ; bit 4: O2 activity test running: heater/output switched (O2ActivityWarm)
+        BSET    >O2TestFlags,Z,#$30                      ; bit 5: bank 1 O2 learn cells ($803F-$804C on 04887050; other addresses here) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 4 when the learn cells are written again; bit 4: bank 2 O2 learn cells ($8050-$805D on 04887050; other addresses here) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 5 when the learn cells are written again (in 05293190AC: O2 activity test running: heater/output switched (O2ActivityWarm))
         BSET    >O2InactiveFlags,Z,#$C0                  ; bit 7: bank 1 closed loop held open (O2 inactive, diagnostic hold or new-vehicle mileage under O2NewMileageOpenMax); bit 6: bank 2 closed loop held open (as bit 7)
         BSET    >Scratch0,Z,#$70
         BSET    >Scratch1,Z,#$70
@@ -13189,7 +13189,7 @@ L091F8:
         BSET    >Scratch1,Z,#$80
 L09200:
         BRCLR   >O2SwitchFlags,Z,#$20,L09220             ; bit 5: read by ClosedLoopManager
-        BSET    >O2TestFlags,Z,#$30                      ; bit 4: O2 activity test running: heater/output switched (O2ActivityWarm)
+        BSET    >O2TestFlags,Z,#$30                      ; bit 5: bank 1 O2 learn cells ($803F-$804C on 04887050; other addresses here) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 4 when the learn cells are written again; bit 4: bank 2 O2 learn cells ($8050-$805D on 04887050; other addresses here) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 5 when the learn cells are written again (in 05293190AC: O2 activity test running: heater/output switched (O2ActivityWarm))
         BSET    >Scratch0,Z,#$20
         BSET    >Scratch1,Z,#$20
         BRSET   >O2SwitchFlags,Z,#$40,L09220             ; bit 6: read by ClosedLoopManager
@@ -13203,12 +13203,12 @@ L09220:
 L09232:
         TST     >ColdEnrich,Z
         BEQ     L09244
-        BSET    >O2TestFlags,Z,#$30                      ; bit 4: O2 activity test running: heater/output switched (O2ActivityWarm)
+        BSET    >O2TestFlags,Z,#$30                      ; bit 5: bank 1 O2 learn cells ($803F-$804C on 04887050; other addresses here) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 4 when the learn cells are written again; bit 4: bank 2 O2 learn cells ($8050-$805D on 04887050; other addresses here) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 5 when the learn cells are written again (in 05293190AC: O2 activity test running: heater/output switched (O2ActivityWarm))
         BSET    >Scratch0,Z,#$70
         BSET    >Scratch1,Z,#$70
 L09244:
         BRCLR   >ThrottleState,Z,#$40,L0925A             ; bit 6: wide-open throttle (DetectWot)
-        BSET    >O2TestFlags,Z,#$30                      ; bit 4: O2 activity test running: heater/output switched (O2ActivityWarm)
+        BSET    >O2TestFlags,Z,#$30                      ; bit 5: bank 1 O2 learn cells ($803F-$804C on 04887050; other addresses here) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 4 when the learn cells are written again; bit 4: bank 2 O2 learn cells ($8050-$805D on 04887050; other addresses here) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 5 when the learn cells are written again (in 05293190AC: O2 activity test running: heater/output switched (O2ActivityWarm))
         BSET    >O2InactiveFlags,Z,#$C0                  ; bit 7: bank 1 closed loop held open (O2 inactive, diagnostic hold or new-vehicle mileage under O2NewMileageOpenMax); bit 6: bank 2 closed loop held open (as bit 7)
         BSET    >Scratch0,Z,#$F0
         BSET    >Scratch1,Z,#$F0
@@ -13221,7 +13221,7 @@ L09268:
         BRCLR   >IdleFlareFlags,Z,#$40,L0927A            ; bit 6: idle flare with the A/C clutch condition met (IdleFlareCheck); event corrections, closed loop and O2 cross check read it
         BSET    >Scratch0,Z,#$A0
         BSET    >Scratch1,Z,#$A0
-        BSET    >O2TestFlags,Z,#$30                      ; bit 4: O2 activity test running: heater/output switched (O2ActivityWarm)
+        BSET    >O2TestFlags,Z,#$30                      ; bit 5: bank 1 O2 learn cells ($803F-$804C on 04887050; other addresses here) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 4 when the learn cells are written again; bit 4: bank 2 O2 learn cells ($8050-$805D on 04887050; other addresses here) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 5 when the learn cells are written again (in 05293190AC: O2 activity test running: heater/output switched (O2ActivityWarm))
 L0927A:
         LDAA    >PurgeRamp,Z
         CMPA    >O2PurgeRampMin
@@ -13240,11 +13240,11 @@ L09292:
         BSET    >O2InactiveFlags,Z,#$C0                  ; bit 7: bank 1 closed loop held open (O2 inactive, diagnostic hold or new-vehicle mileage under O2NewMileageOpenMax); bit 6: bank 2 closed loop held open (as bit 7)
 L092A8:
         BRCLR   $001E,X,#$01,L092B6
-        BSET    >O2TestFlags,Z,#$20
+        BSET    >O2TestFlags,Z,#$20                      ; bit 5: bank 1 O2 learn cells ($803F-$804C on 04887050; other addresses here) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 4 when the learn cells are written again
         BSET    >O2InactiveFlags,Z,#$80                  ; bit 7: bank 1 closed loop held open (O2 inactive, diagnostic hold or new-vehicle mileage under O2NewMileageOpenMax)
 L092B6:
         BRCLR   $001E,Y,#$01,L092C4
-        BSET    >O2TestFlags,Z,#$10                      ; bit 4: O2 activity test running: heater/output switched (O2ActivityWarm)
+        BSET    >O2TestFlags,Z,#$10                      ; bit 4: bank 2 O2 learn cells ($8050-$805D on 04887050; other addresses here) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 5 when the learn cells are written again (in 05293190AC: O2 activity test running: heater/output switched (O2ActivityWarm))
         BSET    >O2InactiveFlags,Z,#$40                  ; bit 6: bank 2 closed loop held open (as bit 7)
 L092C4:
         LDAB    >O2CrossFlags,Z
@@ -13260,10 +13260,10 @@ L092D8:
         BSET    >Scratch0,Z,#$F0
         BSET    >Scratch1,Z,#$F0
         BSET    >O2InactiveFlags,Z,#$C0                  ; bit 7: bank 1 closed loop held open (O2 inactive, diagnostic hold or new-vehicle mileage under O2NewMileageOpenMax); bit 6: bank 2 closed loop held open (as bit 7)
-        BSET    >O2TestFlags,Z,#$30                      ; bit 4: O2 activity test running: heater/output switched (O2ActivityWarm)
+        BSET    >O2TestFlags,Z,#$30                      ; bit 5: bank 1 O2 learn cells ($803F-$804C on 04887050; other addresses here) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 4 when the learn cells are written again; bit 4: bank 2 O2 learn cells ($8050-$805D on 04887050; other addresses here) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 5 when the learn cells are written again (in 05293190AC: O2 activity test running: heater/output switched (O2ActivityWarm))
 L092EE:
         BRCLR   >RevLimitFlags,Z,#$C0,L092F8
-        BSET    >O2TestFlags,Z,#$30                      ; bit 4: O2 activity test running: heater/output switched (O2ActivityWarm)
+        BSET    >O2TestFlags,Z,#$30                      ; bit 5: bank 1 O2 learn cells ($803F-$804C on 04887050; other addresses here) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 4 when the learn cells are written again; bit 4: bank 2 O2 learn cells ($8050-$805D on 04887050; other addresses here) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 5 when the learn cells are written again (in 05293190AC: O2 activity test running: heater/output switched (O2ActivityWarm))
 L092F8:
         LDAA    >O2ResetFlags2,Z
         BITA    #$0C
@@ -13357,12 +13357,12 @@ L093C6:
         BITA    #$20
         BEQ     L093D6
         BSET    >Scratch0,Z,#$A0
-        BSET    >O2TestFlags,Z,#$20
+        BSET    >O2TestFlags,Z,#$20                      ; bit 5: bank 1 O2 learn cells ($803F-$804C on 04887050; other addresses here) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 4 when the learn cells are written again
 L093D6:
         BITA    #$10
         BEQ     L093E2
         BSET    >Scratch1,Z,#$A0
-        BSET    >O2TestFlags,Z,#$10                      ; bit 4: O2 activity test running: heater/output switched (O2ActivityWarm)
+        BSET    >O2TestFlags,Z,#$10                      ; bit 4: bank 2 O2 learn cells ($8050-$805D on 04887050; other addresses here) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 5 when the learn cells are written again (in 05293190AC: O2 activity test running: heater/output switched (O2ActivityWarm))
 L093E2:
         LDD     >Scratch0,Z
         STAA    >O2Bank1Flags,Z
@@ -13377,7 +13377,7 @@ L093E2:
         CLR     $06,X
         CLR     $07,X
         BCLR    $1D,X,#$04
-        BSET    >O2TestFlags,Z,#$20
+        BSET    >O2TestFlags,Z,#$20                      ; bit 5: bank 1 O2 learn cells ($803F-$804C on 04887050; other addresses here) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 4 when the learn cells are written again
         BSET    >PurgeCellRichFlags,Z,#$40               ; bit 6: closed-loop learning restarted: purge cells to be relearnt (ClosedLoopMain, ClosedLoopManager, PurgeReset)
 L09416:
         BRCLR   >O2Bank2Flags,Z,#$80,L0943A
@@ -13389,7 +13389,7 @@ L09416:
         CLR     $06,Y
         CLR     $07,Y
         BCLR    $1D,Y,#$04
-        BSET    >O2TestFlags,Z,#$10                      ; bit 4: O2 activity test running: heater/output switched (O2ActivityWarm)
+        BSET    >O2TestFlags,Z,#$10                      ; bit 4: bank 2 O2 learn cells ($8050-$805D on 04887050; other addresses here) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 5 when the learn cells are written again (in 05293190AC: O2 activity test running: heater/output switched (O2ActivityWarm))
         BSET    >PurgeCellRichFlags,Z,#$40               ; bit 6: closed-loop learning restarted: purge cells to be relearnt (ClosedLoopMain, ClosedLoopManager, PurgeReset)
 L0943A:
         BRCLR   >O2Bank1Flags,Z,#$40,L0949C              ; bit 6: set with bit 7; read by O2DownEnable
@@ -13472,7 +13472,7 @@ L094FE:
         BCLR    >O2Bank2Flags,Z,#$C0
         BCLR    >O2InactiveFlags,Z,#$C0                  ; bit 7: bank 1 closed loop held open (O2 inactive, diagnostic hold or new-vehicle mileage under O2NewMileageOpenMax); bit 6: bank 2 closed loop held open (as bit 7)
         BCLR    >O2ResetFlags2,Z,#$3C                    ; bit 5: bank 1 short-term trim reset, memory change hold started (O2CellSelect, FuelCutControl); bit 4: bank 2 short-term trim reset (O2CellSelect, FuelCutControl); bit 3: bank 1 trim at or below PurgeLearnTrimMin during vapour learning (PurgeVaporLearn); bit 2: bank 2 trim at or below PurgeLearnTrimMin (PurgeVaporLearn)
-        BCLR    >O2ResetFlags,Z,#$F0                     ; bit 5: set together with bit 4 by Sub_12D0A, Sub_12F7A and Sub_12FBA, read by ClosedLoopManager; meaning open (in 05293190AC: post-fuel-cut O2 check pending, sensor 1 (O2PostFuelCheck)); bit 4: set together with bit 5 by Sub_12D0A, Sub_12F7A and Sub_12FBA, read by ClosedLoopManager; meaning open (in 05293190AC: post-fuel-cut O2 check pending, sensor 2 (O2PostFuelCheck))
+        BCLR    >O2ResetFlags,Z,#$F0                     ; bit 5: set with bit 4 at the end of each EGR monitor test (EgrMonReset, EgrFlowReport, EgrMonTest), when the O2 values at $0296 and $029E are copied back; read by ClosedLoopManager (closed-loop restart after the test, probably) (in 05293190AC: post-fuel-cut O2 check pending, sensor 1 (O2PostFuelCheck)); bit 4: set with bit 5 at the end of each EGR monitor test (EgrMonReset, EgrFlowReport, EgrMonTest), when the O2 values at $0296 and $029E are copied back; read by ClosedLoopManager (closed-loop restart after the test, probably) (in 05293190AC: post-fuel-cut O2 check pending, sensor 2 (O2PostFuelCheck))
         RTS
 
 ;---------------------------------------------------------------------------------------------------
@@ -14342,7 +14342,7 @@ O2LearnEnable:
         LDAB    #$FF
 L09D8E:
         STAB    >Scratch4,Z
-        BRSET   >O2TestFlags,Z,#$30,L09E9E               ; bit 4: O2 activity test running: heater/output switched (O2ActivityWarm)
+        BRSET   >O2TestFlags,Z,#$30,L09E9E               ; bit 5: bank 1 O2 learn cells ($803F-$804C on 04887050; other addresses here) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 4 when the learn cells are written again; bit 4: bank 2 O2 learn cells ($8050-$805D on 04887050; other addresses here) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 5 when the learn cells are written again (in 05293190AC: O2 activity test running: heater/output switched (O2ActivityWarm))
         LDAB    >Map,Z
         CMPB    >O2LearnMapMax
         LBHI    L09E9E
@@ -14551,7 +14551,7 @@ L0A004:
         CPX     #$805F
         BNE     L0A004
 L0A00E:
-        BCLR    >O2TestFlags,Z,#$30                      ; bit 4: O2 activity test running: heater/output switched (O2ActivityWarm)
+        BCLR    >O2TestFlags,Z,#$30                      ; bit 5: bank 1 O2 learn cells ($803F-$804C on 04887050; other addresses here) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 4 when the learn cells are written again; bit 4: bank 2 O2 learn cells ($8050-$805D on 04887050; other addresses here) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 5 when the learn cells are written again (in 05293190AC: O2 activity test running: heater/output switched (O2ActivityWarm))
         RTS
 
 ;---------------------------------------------------------------------------------------------------
@@ -14818,7 +14818,7 @@ L0A272:
 
 ;---------------------------------------------------------------------------------------------------
 ; O2MemClearLeanBank1 ($0A27C)
-; Called from: ClosedLoopManager, ClosedLoopMemClear, O2ActivityWarm, Sub_1D806
+; Called from: ClosedLoopManager, ClosedLoopMemClear, O2ActivityWarm, O2HighVoltMonitor
 ;---------------------------------------------------------------------------------------------------
 O2MemClearLeanBank1:
         PSHM    X,K
@@ -14833,18 +14833,18 @@ L0A28E:
         AIX     #$01
         CPX     #$804E
         BCS     L0A288
-        BSET    >O2TestFlags,Z,#$20
+        BSET    >O2TestFlags,Z,#$20                      ; bit 5: bank 1 O2 learn cells ($803F-$804C on 04887050; other addresses here) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 4 when the learn cells are written again
         PULM    K,X
         RTS
 
 ;---------------------------------------------------------------------------------------------------
 ; O2MemClearLeanBank2 ($0A29E)
-; Called from: ClosedLoopManager, ClosedLoopMemClear, O2ActivityWarm, Sub_1D806
+; Called from: ClosedLoopManager, ClosedLoopMemClear, O2ActivityWarm, O2HighVoltMonitor
 ;---------------------------------------------------------------------------------------------------
 O2MemClearLeanBank2:
         PSHM    X,K
         BSET    >O2Bank2Flags,Z,#$C0
-        BSET    >O2TestFlags,Z,#$10                      ; bit 4: O2 activity test running: heater/output switched (O2ActivityWarm)
+        BSET    >O2TestFlags,Z,#$10                      ; bit 4: bank 2 O2 learn cells ($8050-$805D on 04887050; other addresses here) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 5 when the learn cells are written again (in 05293190AC: O2 activity test running: heater/output switched (O2ActivityWarm))
         TZX
         LDX     #$8051
 L0A2AE:
@@ -14874,7 +14874,7 @@ L0A2CE:
         AIX     #$01
         CPX     #$804E
         BCS     L0A2C8
-        BSET    >O2TestFlags,Z,#$20
+        BSET    >O2TestFlags,Z,#$20                      ; bit 5: bank 1 O2 learn cells ($803F-$804C on 04887050; other addresses here) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 4 when the learn cells are written again
         PULM    K,X
         RTS
 
@@ -14884,7 +14884,7 @@ L0A2CE:
 ;---------------------------------------------------------------------------------------------------
 O2MemClearRichBank2:
         PSHM    X,K
-        BSET    >O2TestFlags,Z,#$10                      ; bit 4: O2 activity test running: heater/output switched (O2ActivityWarm)
+        BSET    >O2TestFlags,Z,#$10                      ; bit 4: bank 2 O2 learn cells ($8050-$805D on 04887050; other addresses here) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 5 when the learn cells are written again (in 05293190AC: O2 activity test running: heater/output switched (O2ActivityWarm))
         TZX
         LDX     #$8051
 L0A2EA:
@@ -19067,7 +19067,7 @@ MainLoop:
         JSR     ObdMonitorMain
         JSR     CalcLoadValue
         JSR     Sub_13A5C
-        JSR     Sub_1EE9A
+        JSR     LdpCircuitCheck
         JSR     KnockEnrichment
         JSR     O2NoActivityCold
         JSR     VacuumLeakMonitor
@@ -19089,7 +19089,7 @@ MainLoop:
         BCS     L0D2C0
         LSRA
         LBCC    L0D378
-        JSR     Sub_1B596
+        JSR     CatMonO2Activity
         JSR     Sub_120DC
         JSR     FaultPendingAge
         JSR     KnockLearnUpdate
@@ -19114,7 +19114,7 @@ L0D2E0:
         BRA     L0D378
 L0D2F6:
         JSR     SystemTestRejectCount
-        JSR     Sub_1B536
+        JSR     CatMonEnableTimer
         JSR     BatteryLowFlag
         JSR     WotLeanMonitor
         JSR     PspSwitchMonitor
@@ -19151,7 +19151,7 @@ L0D354:
         JSR     WotEnrichControl
         JSR     WotModeDelay
 L0D378:
-        JSR     Sub_12B88
+        JSR     EgrOutputControl
         JSR     PurgeCircuitCheck
         JSR     ChargeLampRequest
         BRCLR   >Options0323,#$80,L0D392                 ; bit 7: per-event spark on (EventSparkControl, EventCorrections); also the cam signal handling (Isr_GPT_IC4OC5); set in 05293014AC (automatic)
@@ -19202,9 +19202,9 @@ L0D3B6:
         JSR     EepromWriteQueue
         JSR     HighRpmTimerUpdate
         JSR     BrakeSwitchMonitor
-        JSR     Sub_1D806
+        JSR     O2HighVoltMonitor
         JSR     Sub_0757A
-        JSR     Sub_1B360
+        JSR     O2DownResponseMonitor
         LDAA    <VssQualifiedEventCounterLow,Z
         TAB
         COMB
@@ -21362,7 +21362,7 @@ L0EB90:
         BRCLR   >FaultSet04,Z,#$40,L0EBA4                ; bit 6: P0401
         CLR     $0290,Z
         CLR     $0291,Z
-        BCLR    >EgrMonFlags,Z,#$01                      ; bit 0: EGR flow test step done (cleared by EgrFlowMonitor)
+        BCLR    >EgrMonFlags,Z,#$01                      ; bit 0: EGR output on long enough: set after $045E counts with the output on, cleared after $045F counts off or while P0401 is set (EventCounters)
         BRA     L0EBF8
 L0EBA4:
         BRCLR   >ControlFlags944,Z,#$04,L0EBD6           ; bit 2: EGR on when set (EgrEnable): the driver output (QSPI driver bit, active low) is then off, so the EGR solenoid is de-energized and passes vacuum to the EGR valve, probably; cleared with the engine stopped, before EgrOnDelay and on the EGR faults
@@ -21371,26 +21371,26 @@ L0EBA4:
         LDAA    $045E
         STAA    $0290,Z
         CLR     $0291,Z
-        BCLR    >EgrMonFlags,Z,#$01                      ; bit 0: EGR flow test step done (cleared by EgrFlowMonitor)
+        BCLR    >EgrMonFlags,Z,#$01                      ; bit 0: EGR output on long enough: set after $045E counts with the output on, cleared after $045F counts off or while P0401 is set (EventCounters)
 L0EBC0:
         LDAA    $045E
         CMPA    $0290,Z
         BNE     L0EBD0
-        BSET    >EgrMonFlags,Z,#$01                      ; bit 0: EGR flow test step done (cleared by EgrFlowMonitor)
+        BSET    >EgrMonFlags,Z,#$01                      ; bit 0: EGR output on long enough: set after $045E counts with the output on, cleared after $045F counts off or while P0401 is set (EventCounters)
         BRA     L0EBF8
 L0EBD0:
         INC     $0290,Z
         BRA     L0EBF8
 L0EBD6:
         CLR     $0290,Z
-        BRCLR   >EgrMonFlags,Z,#$01,L0EBF4               ; bit 0: EGR flow test step done (cleared by EgrFlowMonitor)
+        BRCLR   >EgrMonFlags,Z,#$01,L0EBF4               ; bit 0: EGR output on long enough: set after $045E counts with the output on, cleared after $045F counts off or while P0401 is set (EventCounters)
         LDAA    $045F
         CMPA    $0291,Z
         BEQ     L0EBF0
         INC     $0291,Z
         BRA     L0EBF8
 L0EBF0:
-        BCLR    >EgrMonFlags,Z,#$01                      ; bit 0: EGR flow test step done (cleared by EgrFlowMonitor)
+        BCLR    >EgrMonFlags,Z,#$01                      ; bit 0: EGR output on long enough: set after $045E counts with the output on, cleared after $045F counts off or while P0401 is set (EventCounters)
 L0EBF4:
         CLR     $0291,Z
 L0EBF8:
@@ -22358,7 +22358,7 @@ L0F62C:
         CMPA    $13F3
         LBCS    L0F6F4
 L0F64C:
-        BRSET   >MonStatusEgrFlow,Z,#$04,L0F6F4
+        BRSET   >MonStatusEgrFlow,Z,#$04,L0F6F4          ; bit 2: EGR monitor test running (EgrMonTest); cleared at the end of each test (EgrFlowReport, EgrMonReset)
         BRSET   >O2Bank1Flags,Z,#$20,L0F6F4              ; bit 5: bank 1 closed-loop state read by the flex learning and trim averaging, byte writes only
         BRCLR   >Options031E,#$40,L0F664                 ; bit 6: upstream O2 sensor 2 fitted, second bank (ClosedLoopManager, FuelSysTooRich2Monitor, FuelSysTooLean2Monitor, PurgeVaporLearn and others)
         BRSET   >O2Bank2Flags,Z,#$20,L0F6F4
@@ -22443,14 +22443,14 @@ L0F722:
         ABA
         STAA    >PurgeTrimLatched,Z
         LDAA    >ShortTermTrim1,Z
-        BRSET   >O2TestFlags,Z,#$08,L0F754               ; bit 3: O2 activity test step bit (O2ActivityWarm)
+        BRSET   >O2TestFlags,Z,#$08,L0F754               ; bit 3: previous state of bit 3 of O2Bank1Flags (O2Bank2Flags for bank 2), kept for edge counting: PurgeRampControl counts PurgeTrimCount on each rising edge (in 05293190AC: O2 activity test step bit (O2ActivityWarm))
         BRCLR   >O2Bank1Flags,Z,#$08,L0F796              ; bit 3: bank 1 state read by the purge ramp and vapour learning, byte writes only
-        BSET    >O2TestFlags,Z,#$08                      ; bit 3: O2 activity test step bit (O2ActivityWarm)
+        BSET    >O2TestFlags,Z,#$08                      ; bit 3: previous state of bit 3 of O2Bank1Flags (O2Bank2Flags for bank 2), kept for edge counting: PurgeRampControl counts PurgeTrimCount on each rising edge (in 05293190AC: O2 activity test step bit (O2ActivityWarm))
         INC     >PurgeTrimCount,Z
         BRA     L0F796
 L0F754:
         BRSET   >O2Bank1Flags,Z,#$08,L0F796              ; bit 3: bank 1 state read by the purge ramp and vapour learning, byte writes only
-        BCLR    >O2TestFlags,Z,#$08                      ; bit 3: O2 activity test step bit (O2ActivityWarm)
+        BCLR    >O2TestFlags,Z,#$08                      ; bit 3: previous state of bit 3 of O2Bank1Flags (O2Bank2Flags for bank 2), kept for edge counting: PurgeRampControl counts PurgeTrimCount on each rising edge (in 05293190AC: O2 activity test step bit (O2ActivityWarm))
         BRA     L0F796
 L0F760:
         LDAA    >ShortTermTrim2,Z
@@ -22460,14 +22460,14 @@ L0F760:
         ABA
         STAA    >PurgeTrimLatched,Z
         LDAA    >ShortTermTrim2,Z
-        BRSET   >O2TestFlags,Z,#$08,L0F78C               ; bit 3: O2 activity test step bit (O2ActivityWarm)
+        BRSET   >O2TestFlags,Z,#$08,L0F78C               ; bit 3: previous state of bit 3 of O2Bank1Flags (O2Bank2Flags for bank 2), kept for edge counting: PurgeRampControl counts PurgeTrimCount on each rising edge (in 05293190AC: O2 activity test step bit (O2ActivityWarm))
         BRCLR   >O2Bank2Flags,Z,#$08,L0F796
-        BSET    >O2TestFlags,Z,#$08                      ; bit 3: O2 activity test step bit (O2ActivityWarm)
+        BSET    >O2TestFlags,Z,#$08                      ; bit 3: previous state of bit 3 of O2Bank1Flags (O2Bank2Flags for bank 2), kept for edge counting: PurgeRampControl counts PurgeTrimCount on each rising edge (in 05293190AC: O2 activity test step bit (O2ActivityWarm))
         INC     >PurgeTrimCount,Z
         BRA     L0F796
 L0F78C:
         BRSET   >O2Bank2Flags,Z,#$08,L0F796
-        BCLR    >O2TestFlags,Z,#$08                      ; bit 3: O2 activity test step bit (O2ActivityWarm)
+        BCLR    >O2TestFlags,Z,#$08                      ; bit 3: previous state of bit 3 of O2Bank1Flags (O2Bank2Flags for bank 2), kept for edge counting: PurgeRampControl counts PurgeTrimCount on each rising edge (in 05293190AC: O2 activity test step bit (O2ActivityWarm))
 L0F796:
         STAA    >Scratch0,Z
         LDAA    >PurgeRamp,Z
@@ -22650,7 +22650,7 @@ L0F98A:
         BRCLR   >FaultSet0D,Z,#$10,L0F99C                ; bit 4: P0176
         CLRA
 L0F99C:
-        BRSET   >EgrMonFlags,Z,#$10,L0F9A6               ; bit 4: EGR flow result above the pass window this test
+        BRSET   >EgrMonFlags,Z,#$10,L0F9A6               ; bit 4: monitor phase 2: EGR output forced off while the second trim sample is taken (EgrMonTest, EgrOutputControl); cleared at the end of each test
         STAA    >PurgeDuty,Z
 L0F9A6:
         ANDP    #$FF1F

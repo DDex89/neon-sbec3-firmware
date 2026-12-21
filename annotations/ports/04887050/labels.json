@@ -222,7 +222,7 @@
  "1544E": "FanIdleState",
  "154E2": "AcClutchControl",
  "155B8": "AcCutLogic",
- "158AE": "EgrFlowMonitor",
+ "158AE": "EgrOutputControl",
  "15A30": "EgrFlowReport",
  "15AF4": "EgrMonCalc",
  "15C38": "EgrMonitorTask",

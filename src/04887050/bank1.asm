@@ -2842,7 +2842,7 @@ L11EDC:
         CLR     >CalcEngine53B,Z
         CLR     >CalcEngine53C,Z
         CLR     >IdleMonTimer,Z
-        BRSET   >O2TestFlags,Z,#$01,L11F3E               ; bit 0: O2 activity test step bit (O2ActivityWarm)
+        BRSET   >O2TestFlags,Z,#$01,L11F3E               ; bit 0: downstream O2 response monitor done: O2DownResponseMonitor sets it and then skips; CalcEngineRpm keeps $02B4/$02B6 while set (in 05293190AC: O2 activity test step bit (O2ActivityWarm))
         CLR     $02B4,Z
         CLR     $02B6,Z
 L11F3E:
@@ -4638,7 +4638,7 @@ L13212:
         CLR     >PurgeCellCount,Z
         CLR     >PurgeCellFlags,Z
         BCLR    <FlexStartFlags,Z,#$38                   ; bit 5: cold flex start mileage passed: cold start handling over (CheckPowerDown, FlexColdStartMiles); bit 4: flex adaptive cell raised (FlexCellCheck); O2CellUpdate reads it; bit 3: high ethanol at reset (FlexEthanol at or above FlexColdStartEthanolMin): flex cold start
-        BSET    >O2TestFlags,Z,#$30                      ; bit 4: O2 activity test running: heater/output switched (O2ActivityWarm)
+        BSET    >O2TestFlags,Z,#$30                      ; bit 5: bank 1 O2 learn cells ($803F-$804C on 04887050) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 4 when the learn cells are written again; bit 4: bank 2 O2 learn cells ($8050-$805D on 04887050) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 5 when the learn cells are written again (in 05293190AC: O2 activity test running: heater/output switched (O2ActivityWarm))
         BSET    <PurgeCellRichFlags,Z,#$40               ; bit 6: closed-loop learning restarted: purge cells to be relearnt (ClosedLoopMain, ClosedLoopManager, PurgeReset)
         BRA     L13252
 L1323A:
@@ -8227,21 +8227,21 @@ L158AC:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; EgrFlowMonitor ($158AE)
+; EgrOutputControl ($158AE)
 ; Called from: Reset
 ;
 ; EGR flow monitor (P0401): EgrMonitorTask runs it from the OBD monitor list, EgrMonTest and
 ; EgrMonCalc measure the change while EGR is switched, EgrFlowReport reports.
 ;---------------------------------------------------------------------------------------------------
-EgrFlowMonitor:
+EgrOutputControl:
         BRSET   >EngineStateFlags,Z,#$80,L158C8          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
         LDAB    >StartCoolantTemp2,Z
         CMPB    $043E
         LBCC    L15A26
-        BSET    >EgrMonFlags,Z,#$80                      ; bit 7: EGR flow monitor passed (result at or below EgrMonResultMax)
+        BSET    >EgrMonFlags,Z,#$80                      ; bit 7: cold start: set while the engine is not running and the start coolant is below $043E, cleared when running once O2WarmDelay has ended; EGR stays off while set (EgrOutputControl)
         LBRA    L15A26
 L158C8:
-        BRCLR   >Options0325,#$40,L158F8                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrFlowMonitor and others); clear in 04887050/51. In reviewed 04887050, bit 6 set also blocks ObdRequest at entry
+        BRCLR   >Options0325,#$40,L158F8                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrOutputControl and others); clear in 04887050/51. In reviewed 04887050, bit 6 set also blocks ObdRequest at entry
         TST     >SystemTestMode,Z
         BNE     L158F8
         JSR     EgrMonTest
@@ -8266,14 +8266,14 @@ L158F8:
         LBEQ    L15A20
         LBRA    L15A2A
 L15910:
-        BRSET   >EgrMonFlags,Z,#$10,L15A2A               ; bit 4: EGR flow result above the pass window this test
-        BRSET   >EgrMonFlags,Z,#$04,L15A20               ; bit 2: EGR flow test phase running; EGR, closed loop and purge wait (EgrFlowMonitor)
+        BRSET   >EgrMonFlags,Z,#$10,L15A2A               ; bit 4: monitor phase 2: EGR output forced off while the second trim sample is taken (EgrMonTest, EgrOutputControl); cleared at the end of each test
+        BRSET   >EgrMonFlags,Z,#$04,L15A20               ; bit 2: monitor phase 1: EGR output forced on while the first trim sample is taken (EgrMonTest, EgrOutputControl); cleared at the end of each test
         BCLR    $0270,Z,#$80
-        BRSET   >Options0325,#$40,L15946                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrFlowMonitor and others); clear in 04887050/51. In reviewed 04887050, bit 6 set also blocks ObdRequest at entry
+        BRSET   >Options0325,#$40,L15946                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrOutputControl and others); clear in 04887050/51. In reviewed 04887050, bit 6 set also blocks ObdRequest at entry
         BRCLR   >MonStatusEgrFlow,Z,#$20,L15946
         BRCLR   >ControlFlagsC39,Z,#$10,L15946           ; bit 4: set at reset and by ObdMonitorRecords together with DiagStatusFlags bit 3; cleared by ObdMonitorRecords when DiagModeFlags bit 7 is set and by ClearFaultHistoryAndCurrentState. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.
-        BRCLR   >EgrMonFlags,Z,#$20,L15942               ; bit 5: EGR flow result below the pass window this test
-        BRCLR   >EgrMonFlags,Z,#$02,L15946               ; bit 1: EGR flow test conditions met, test started (EgrFlowMonitor)
+        BRCLR   >EgrMonFlags,Z,#$20,L15942               ; bit 5: EGR monitor finished this drive cycle: passed (EgrMonReset) or test count $262C reached (EgrFlowReport); EgrMonTest does not run while set
+        BRCLR   >EgrMonFlags,Z,#$02,L15946               ; bit 1: set by EgrMonitorTask after a failing result when MonStatusEgrFlow bit 5, or bit 4 with bit 3 here, is set; EgrOutputControl reads it; meaning open
         BRSET   <DiagStatusFlags,Z,#$02,L15946           ; bit 1: current OBD monitor descriptor condition list at +$0C failed when evaluated (ObdMonitorMain)
 L15942:
         BSET    $0270,Z,#$80
@@ -8286,10 +8286,10 @@ L15946:
         CMPA    $044E
         LBCS    L15A26
         BCLR    $0270,Z,#$40
-        BRCLR   >EgrMonFlags,Z,#$80,L15978               ; bit 7: EGR flow monitor passed (result at or below EgrMonResultMax)
+        BRCLR   >EgrMonFlags,Z,#$80,L15978               ; bit 7: cold start: set while the engine is not running and the start coolant is below $043E, cleared when running once O2WarmDelay has ended; EGR stays off while set (EgrOutputControl)
         TST     >O2WarmDelay,Z
         LBNE    L15A26
-        BCLR    >EgrMonFlags,Z,#$80                      ; bit 7: EGR flow monitor passed (result at or below EgrMonResultMax)
+        BCLR    >EgrMonFlags,Z,#$80                      ; bit 7: cold start: set while the engine is not running and the start coolant is below $043E, cleared when running once O2WarmDelay has ended; EGR stays off while set (EgrOutputControl)
 L15978:
         LDAA    >StartCoolantTemp2,Z
         CMPA    $043E
@@ -8306,7 +8306,7 @@ L1599E:
         LDAA    >EngineRpm,Z
         LDX     #Tab2D_044F
         JSR     Lookup2D
-        BRSET   >EgrMonFlags,Z,#$40,L159B8               ; bit 6: EGR flow monitor failed (fail count reached EgrMonFailCount)
+        BRSET   >EgrMonFlags,Z,#$40,L159B8               ; bit 6: EGR off by the enable conditions: set when they fail, cleared when they are met; while set the MAP and vacuum limits use the offsets $043D and $043C (EgrOutputControl); EgrMonTest clears it when it starts
         CMPA    >Map,Z
         BLS     L159C6
         BRA     L15A26
@@ -8325,7 +8325,7 @@ L159C6:
         BEQ     L15A26
         LDAA    >VehicleSpeed,Z
         LDAB    >ManifoldVacuum,Z
-        BRCLR   >EgrMonFlags,Z,#$40,L159FE               ; bit 6: EGR flow monitor failed (fail count reached EgrMonFailCount)
+        BRCLR   >EgrMonFlags,Z,#$40,L159FE               ; bit 6: EGR off by the enable conditions: set when they fail, cleared when they are met; while set the MAP and vacuum limits use the offsets $043D and $043C (EgrOutputControl); EgrMonTest clears it when it starts
         SUBB    $043C
         BCC     L159E8
         CLRB
@@ -8347,12 +8347,12 @@ L159FE:
 L15A12:
         BSET    $0270,Z,#$40
         BRSET   $0270,Z,#$80,L15A26
-        BCLR    >EgrMonFlags,Z,#$40                      ; bit 6: EGR flow monitor failed (fail count reached EgrMonFailCount)
+        BCLR    >EgrMonFlags,Z,#$40                      ; bit 6: EGR off by the enable conditions: set when they fail, cleared when they are met; while set the MAP and vacuum limits use the offsets $043D and $043C (EgrOutputControl); EgrMonTest clears it when it starts
 L15A20:
         BSET    >ControlFlags944,Z,#$04                  ; bit 2: EGR on when set (EgrEnable): the driver output (QSPI driver bit, active low) is then off, so the EGR solenoid is de-energized and passes vacuum to the EGR valve, probably; cleared with the engine stopped, before EgrOnDelay and on the EGR faults
         BRA     L15A2E
 L15A26:
-        BSET    >EgrMonFlags,Z,#$40                      ; bit 6: EGR flow monitor failed (fail count reached EgrMonFailCount)
+        BSET    >EgrMonFlags,Z,#$40                      ; bit 6: EGR off by the enable conditions: set when they fail, cleared when they are met; while set the MAP and vacuum limits use the offsets $043D and $043C (EgrOutputControl); EgrMonTest clears it when it starts
 L15A2A:
         BCLR    >ControlFlags944,Z,#$04                  ; bit 2: EGR on when set (EgrEnable): the driver output (QSPI driver bit, active low) is then off, so the EGR solenoid is de-energized and passes vacuum to the EGR valve, probably; cleared with the engine stopped, before EgrOnDelay and on the EGR faults
 L15A2E:
@@ -8360,13 +8360,13 @@ L15A2E:
 
 ;---------------------------------------------------------------------------------------------------
 ; EgrFlowReport ($15A30)
-; Called from: EgrFlowMonitor, EgrMonitorTask (3 calls)
+; Called from: EgrOutputControl, EgrMonitorTask (3 calls)
 ;---------------------------------------------------------------------------------------------------
 EgrFlowReport:
         CLRW    >EgrMonPhaseTimer,Z
-        BCLR    >EgrMonFlags,Z,#$14                      ; bit 4: EGR flow result above the pass window this test; bit 2: EGR flow test phase running; EGR, closed loop and purge wait (EgrFlowMonitor)
-        BRSET   >Options0325,#$40,L15A42                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrFlowMonitor and others); clear in 04887050/51. In reviewed 04887050, bit 6 set also blocks ObdRequest at entry
-        BCLR    <MonStatusEgrFlow,Z,#$04
+        BCLR    >EgrMonFlags,Z,#$14                      ; bit 4: monitor phase 2: EGR output forced off while the second trim sample is taken (EgrMonTest, EgrOutputControl); cleared at the end of each test; bit 2: monitor phase 1: EGR output forced on while the first trim sample is taken (EgrMonTest, EgrOutputControl); cleared at the end of each test
+        BRSET   >Options0325,#$40,L15A42                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrOutputControl and others); clear in 04887050/51. In reviewed 04887050, bit 6 set also blocks ObdRequest at entry
+        BCLR    <MonStatusEgrFlow,Z,#$04                 ; bit 2: EGR monitor test running (EgrMonTest); cleared at the end of each test (EgrFlowReport, EgrMonReset)
 L15A42:
         LDAB    >CalcEngine533,Z
         INCB
@@ -8377,9 +8377,9 @@ L15A4E:
         BCS     L15A7C
         CLR     >EgrFlow589,Z
         CLR     >CalcEngine533,Z
-        BSET    >EgrMonFlags,Z,#$08                      ; bit 3: EGR flow monitor result available (set with bit 7 or bit 6)
-        BRSET   >Options0325,#$40,L15A6C                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrFlowMonitor and others); clear in 04887050/51. In reviewed 04887050, bit 6 set also blocks ObdRequest at entry
-        BSET    <MonStatusEgrFlow,Z,#$08
+        BSET    >EgrMonFlags,Z,#$08                      ; bit 3: EGR flow failed: fail count $262B reached (EgrFlowReport); with Options0325 bit 6 set P0401 is reported directly
+        BRSET   >Options0325,#$40,L15A6C                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrOutputControl and others); clear in 04887050/51. In reviewed 04887050, bit 6 set also blocks ObdRequest at entry
+        BSET    <MonStatusEgrFlow,Z,#$08                 ; bit 3: EGR flow failed: fail count $262B reached (EgrFlowReport, used when Options0325 bit 6 is clear instead of reporting P0401 directly)
         BRA     L15A8E
 L15A6C:
         BRSET   >FaultSet04,Z,#$40,L15A8E                ; bit 6: P0401
@@ -8397,9 +8397,9 @@ L15A88:
 L15A8E:
         CLR     >CalcEngine533,Z
         CLR     >EgrFlow589,Z
-        BSET    >EgrMonFlags,Z,#$20                      ; bit 5: EGR flow result below the pass window this test
-        BRSET   >Options0325,#$40,L15AB2                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrFlowMonitor and others); clear in 04887050/51. In reviewed 04887050, bit 6 set also blocks ObdRequest at entry
-        BSET    <MonStatusEgrFlow,Z,#$40
+        BSET    >EgrMonFlags,Z,#$20                      ; bit 5: EGR monitor finished this drive cycle: passed (EgrMonReset) or test count $262C reached (EgrFlowReport); EgrMonTest does not run while set
+        BRSET   >Options0325,#$40,L15AB2                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrOutputControl and others); clear in 04887050/51. In reviewed 04887050, bit 6 set also blocks ObdRequest at entry
+        BSET    <MonStatusEgrFlow,Z,#$40                 ; bit 6: EGR monitor complete this drive cycle (EgrMonReset, EgrFlowReport)
         LDAB    <MonStatusEgrFlow,Z
         BITB    #$08
         BEQ     L15AAE
@@ -8408,7 +8408,7 @@ L15AAE:
         ANDB    #$7F
         STAB    <MonStatusEgrFlow,Z
 L15AB2:
-        BSET    >O2ResetFlags,Z,#$30                     ; bit 5: set together with bit 4 by EgrMonReset, EgrMonTest and EgrFlowReport, read by ClosedLoopManager; meaning open (in 05293190AC: post-fuel-cut O2 check pending, sensor 1 (O2PostFuelCheck)); bit 4: set together with bit 5 by EgrMonReset, EgrMonTest and EgrFlowReport, read by ClosedLoopManager; meaning open (in 05293190AC: post-fuel-cut O2 check pending, sensor 2 (O2PostFuelCheck))
+        BSET    >O2ResetFlags,Z,#$30                     ; bit 5: set with bit 4 at the end of each EGR monitor test (EgrMonReset, EgrFlowReport, EgrMonTest), when the O2 values at $027C and $0284 are copied back; read by ClosedLoopManager (closed-loop restart after the test, probably) (in 05293190AC: post-fuel-cut O2 check pending, sensor 1 (O2PostFuelCheck)); bit 4: set with bit 5 at the end of each EGR monitor test (EgrMonReset, EgrFlowReport, EgrMonTest), when the O2 values at $027C and $0284 are copied back; read by ClosedLoopManager (closed-loop restart after the test, probably) (in 05293190AC: post-fuel-cut O2 check pending, sensor 2 (O2PostFuelCheck))
         LDAA    $027C,Z
         STAA    $027E,Z
         STAA    $027F,Z
@@ -8445,7 +8445,7 @@ L15B10:
         CLRB
         STAB    E,Z
 L15B22:
-        BRSET   >EgrMonFlags,Z,#$10,L15B3A               ; bit 4: EGR flow result above the pass window this test
+        BRSET   >EgrMonFlags,Z,#$10,L15B3A               ; bit 4: monitor phase 2: EGR output forced off while the second trim sample is taken (EgrMonTest, EgrOutputControl); cleared at the end of each test
         CLRB
         LDE     $000C,X
         STAB    E,Z
@@ -8579,9 +8579,9 @@ EgrMonitorTask:
         JSR     EgrFlowReport
         BRSET   <MonStatusEgrFlow,Z,#$20,L15C6A
         BRCLR   <MonStatusEgrFlow,Z,#$10,L15C6E          ; bit 4: P0401 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
-        BRCLR   >EgrMonFlags,Z,#$08,L15C6E               ; bit 3: EGR flow monitor result available (set with bit 7 or bit 6)
+        BRCLR   >EgrMonFlags,Z,#$08,L15C6E               ; bit 3: EGR flow failed: fail count $262B reached (EgrFlowReport); with Options0325 bit 6 set P0401 is reported directly
 L15C6A:
-        BSET    >EgrMonFlags,Z,#$02                      ; bit 1: EGR flow test conditions met, test started (EgrFlowMonitor)
+        BSET    >EgrMonFlags,Z,#$02                      ; bit 1: set by EgrMonitorTask after a failing result when MonStatusEgrFlow bit 5, or bit 4 with bit 3 here, is set; EgrOutputControl reads it; meaning open
 L15C6E:
         BRA     L15C80
 L15C70:
@@ -8596,19 +8596,19 @@ L15C80:
 
 ;---------------------------------------------------------------------------------------------------
 ; EgrMonReset ($15C82)
-; Called from: EgrFlowMonitor, EgrMonitorTask
+; Called from: EgrOutputControl, EgrMonitorTask
 ;---------------------------------------------------------------------------------------------------
 EgrMonReset:
         CLR     >CalcEngine533,Z
         CLRW    >EgrMonPhaseTimer,Z
         CLR     >EgrFlow589,Z
-        BSET    >EgrMonFlags,Z,#$20                      ; bit 5: EGR flow result below the pass window this test
-        BCLR    >EgrMonFlags,Z,#$1C                      ; bit 4: EGR flow result above the pass window this test; bit 3: EGR flow monitor result available (set with bit 7 or bit 6); bit 2: EGR flow test phase running; EGR, closed loop and purge wait (EgrFlowMonitor)
-        BRSET   >Options0325,#$40,L15CA4                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrFlowMonitor and others); clear in 04887050/51. In reviewed 04887050, bit 6 set also blocks ObdRequest at entry
-        BSET    <MonStatusEgrFlow,Z,#$40
-        BCLR    <MonStatusEgrFlow,Z,#$8C                 ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 5) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
+        BSET    >EgrMonFlags,Z,#$20                      ; bit 5: EGR monitor finished this drive cycle: passed (EgrMonReset) or test count $262C reached (EgrFlowReport); EgrMonTest does not run while set
+        BCLR    >EgrMonFlags,Z,#$1C                      ; bit 4: monitor phase 2: EGR output forced off while the second trim sample is taken (EgrMonTest, EgrOutputControl); cleared at the end of each test; bit 3: EGR flow failed: fail count $262B reached (EgrFlowReport); with Options0325 bit 6 set P0401 is reported directly; bit 2: monitor phase 1: EGR output forced on while the first trim sample is taken (EgrMonTest, EgrOutputControl); cleared at the end of each test
+        BRSET   >Options0325,#$40,L15CA4                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrOutputControl and others); clear in 04887050/51. In reviewed 04887050, bit 6 set also blocks ObdRequest at entry
+        BSET    <MonStatusEgrFlow,Z,#$40                 ; bit 6: EGR monitor complete this drive cycle (EgrMonReset, EgrFlowReport)
+        BCLR    <MonStatusEgrFlow,Z,#$8C                 ; bit 7: monitor enabled and not complete: EgrMonTest runs only while set; cleared when the start coolant is at or below $2631 and on completion (EgrMonReset, EgrFlowReport); bit 3: EGR flow failed: fail count $262B reached (EgrFlowReport, used when Options0325 bit 6 is clear instead of reporting P0401 directly); bit 2: EGR monitor test running (EgrMonTest); cleared at the end of each test (EgrFlowReport, EgrMonReset)
 L15CA4:
-        BSET    >O2ResetFlags,Z,#$30                     ; bit 5: set together with bit 4 by EgrMonReset, EgrMonTest and EgrFlowReport, read by ClosedLoopManager; meaning open (in 05293190AC: post-fuel-cut O2 check pending, sensor 1 (O2PostFuelCheck)); bit 4: set together with bit 5 by EgrMonReset, EgrMonTest and EgrFlowReport, read by ClosedLoopManager; meaning open (in 05293190AC: post-fuel-cut O2 check pending, sensor 2 (O2PostFuelCheck))
+        BSET    >O2ResetFlags,Z,#$30                     ; bit 5: set with bit 4 at the end of each EGR monitor test (EgrMonReset, EgrFlowReport, EgrMonTest), when the O2 values at $027C and $0284 are copied back; read by ClosedLoopManager (closed-loop restart after the test, probably) (in 05293190AC: post-fuel-cut O2 check pending, sensor 1 (O2PostFuelCheck)); bit 4: set with bit 5 at the end of each EGR monitor test (EgrMonReset, EgrFlowReport, EgrMonTest), when the O2 values at $027C and $0284 are copied back; read by ClosedLoopManager (closed-loop restart after the test, probably) (in 05293190AC: post-fuel-cut O2 check pending, sensor 2 (O2PostFuelCheck))
         LDAA    $027C,Z
         STAA    $027E,Z
         STAA    $027F,Z
@@ -8619,24 +8619,24 @@ L15CA4:
 
 ;---------------------------------------------------------------------------------------------------
 ; EgrMonTest ($15CC2)
-; Called from: EgrFlowMonitor, EgrMonitorTask
+; Called from: EgrOutputControl, EgrMonitorTask
 ;---------------------------------------------------------------------------------------------------
 EgrMonTest:
         LDAB    >StartCoolantTemp2,Z
         CMPB    $2631
         BHI     L15CDA
-        BRSET   >Options0325,#$40,L15F84                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrFlowMonitor and others); clear in 04887050/51. In reviewed 04887050, bit 6 set also blocks ObdRequest at entry
-        BCLR    <MonStatusEgrFlow,Z,#$80                 ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 5) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
+        BRSET   >Options0325,#$40,L15F84                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrOutputControl and others); clear in 04887050/51. In reviewed 04887050, bit 6 set also blocks ObdRequest at entry
+        BCLR    <MonStatusEgrFlow,Z,#$80                 ; bit 7: monitor enabled and not complete: EgrMonTest runs only while set; cleared when the start coolant is at or below $2631 and on completion (EgrMonReset, EgrFlowReport)
         LBRA    L15F84
 L15CDA:
         LDAB    >Count3s,Z
         CMPB    $2633
         LBCS    L15F84
-        BRSET   >Options0325,#$40,L15CF8                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrFlowMonitor and others); clear in 04887050/51. In reviewed 04887050, bit 6 set also blocks ObdRequest at entry
-        BRCLR   >MonStatusEgrFlow,Z,#$80,L15F84          ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 5) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
+        BRSET   >Options0325,#$40,L15CF8                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrOutputControl and others); clear in 04887050/51. In reviewed 04887050, bit 6 set also blocks ObdRequest at entry
+        BRCLR   >MonStatusEgrFlow,Z,#$80,L15F84          ; bit 7: monitor enabled and not complete: EgrMonTest runs only while set; cleared when the start coolant is at or below $2631 and on completion (EgrMonReset, EgrFlowReport)
         BRSET   >DiagStatusFlags,Z,#$01,L15F84           ; bit 0: current OBD monitor descriptor condition list at +$0A failed (ObdMonitorMain)
 L15CF8:
-        BRSET   >EgrMonFlags,Z,#$20,L15F84               ; bit 5: EGR flow result below the pass window this test
+        BRSET   >EgrMonFlags,Z,#$20,L15F84               ; bit 5: EGR monitor finished this drive cycle: passed (EgrMonReset) or test count $262C reached (EgrFlowReport); EgrMonTest does not run while set
         LDAB    >O2ActiveFlags,Z
         BITB    #$80
         LBEQ    L15F84
@@ -8669,12 +8669,12 @@ L15D2C:
         LDAB    >ManifoldVacuum,Z
         CMPB    $2632
         LBCS    L15F84
-        BRCLR   >EgrMonFlags,Z,#$40,L15D88               ; bit 6: EGR flow monitor failed (fail count reached EgrMonFailCount)
+        BRCLR   >EgrMonFlags,Z,#$40,L15D88               ; bit 6: EGR off by the enable conditions: set when they fail, cleared when they are met; while set the MAP and vacuum limits use the offsets $043D and $043C (EgrOutputControl); EgrMonTest clears it when it starts
         BRCLR   $0270,Z,#$80,L15F84
         BRCLR   $0270,Z,#$40,L15F84
-        BCLR    >EgrMonFlags,Z,#$40                      ; bit 6: EGR flow monitor failed (fail count reached EgrMonFailCount)
+        BCLR    >EgrMonFlags,Z,#$40                      ; bit 6: EGR off by the enable conditions: set when they fail, cleared when they are met; while set the MAP and vacuum limits use the offsets $043D and $043C (EgrOutputControl); EgrMonTest clears it when it starts
 L15D88:
-        BRSET   >EgrMonFlags,Z,#$10,L15EBA               ; bit 4: EGR flow result above the pass window this test
+        BRSET   >EgrMonFlags,Z,#$10,L15EBA               ; bit 4: monitor phase 2: EGR output forced off while the second trim sample is taken (EgrMonTest, EgrOutputControl); cleared at the end of each test
         LDD     >EgrMonPhaseTimer,Z
         CPD     $2614
         LBHI    L15E9E
@@ -8717,14 +8717,14 @@ L15D88:
         CMPA    $2624
         LBCS    L15F84
 L15E30:
-        BRSET   >Options0325,#$40,L15E3A                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrFlowMonitor and others); clear in 04887050/51. In reviewed 04887050, bit 6 set also blocks ObdRequest at entry
-        BSET    <MonStatusEgrFlow,Z,#$04
+        BRSET   >Options0325,#$40,L15E3A                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrOutputControl and others); clear in 04887050/51. In reviewed 04887050, bit 6 set also blocks ObdRequest at entry
+        BSET    <MonStatusEgrFlow,Z,#$04                 ; bit 2: EGR monitor test running (EgrMonTest); cleared at the end of each test (EgrFlowReport, EgrMonReset)
 L15E3A:
         INCW    >EgrMonPhaseTimer,Z
         BNE     L15E44
         DECW    >EgrMonPhaseTimer,Z
 L15E44:
-        BSET    >EgrMonFlags,Z,#$04                      ; bit 2: EGR flow test phase running; EGR, closed loop and purge wait (EgrFlowMonitor)
+        BSET    >EgrMonFlags,Z,#$04                      ; bit 2: monitor phase 1: EGR output forced on while the first trim sample is taken (EgrMonTest, EgrOutputControl); cleared at the end of each test
         LDX     #$5AD0
         JSR     EgrMonCalc
         LDAA    $027E,Z
@@ -8751,8 +8751,8 @@ L15E98:
         LBRA    L15FC0
 L15E9E:
         CLRW    >EgrMonPhaseTimer,Z
-        BSET    >EgrMonFlags,Z,#$10                      ; bit 4: EGR flow result above the pass window this test
-        BCLR    >EgrMonFlags,Z,#$04                      ; bit 2: EGR flow test phase running; EGR, closed loop and purge wait (EgrFlowMonitor)
+        BSET    >EgrMonFlags,Z,#$10                      ; bit 4: monitor phase 2: EGR output forced off while the second trim sample is taken (EgrMonTest, EgrOutputControl); cleared at the end of each test
+        BCLR    >EgrMonFlags,Z,#$04                      ; bit 2: monitor phase 1: EGR output forced on while the first trim sample is taken (EgrMonTest, EgrOutputControl); cleared at the end of each test
         LDAB    $027C,Z
         STAB    $027D,Z
         LDAB    $0284,Z
@@ -8824,7 +8824,7 @@ L15F84:
         BNE     L15FB0
         BITA    #$10
         BEQ     L15FB0
-        BSET    >O2ResetFlags,Z,#$30                     ; bit 5: set together with bit 4 by EgrMonReset, EgrMonTest and EgrFlowReport, read by ClosedLoopManager; meaning open (in 05293190AC: post-fuel-cut O2 check pending, sensor 1 (O2PostFuelCheck)); bit 4: set together with bit 5 by EgrMonReset, EgrMonTest and EgrFlowReport, read by ClosedLoopManager; meaning open (in 05293190AC: post-fuel-cut O2 check pending, sensor 2 (O2PostFuelCheck))
+        BSET    >O2ResetFlags,Z,#$30                     ; bit 5: set with bit 4 at the end of each EGR monitor test (EgrMonReset, EgrFlowReport, EgrMonTest), when the O2 values at $027C and $0284 are copied back; read by ClosedLoopManager (closed-loop restart after the test, probably) (in 05293190AC: post-fuel-cut O2 check pending, sensor 1 (O2PostFuelCheck)); bit 4: set with bit 5 at the end of each EGR monitor test (EgrMonReset, EgrFlowReport, EgrMonTest), when the O2 values at $027C and $0284 are copied back; read by ClosedLoopManager (closed-loop restart after the test, probably) (in 05293190AC: post-fuel-cut O2 check pending, sensor 2 (O2PostFuelCheck))
         LDAA    $027C,Z
         STAA    $027E,Z
         STAA    $027F,Z
@@ -8832,9 +8832,9 @@ L15F84:
         STAA    $0286,Z
         STAA    $0287,Z
 L15FB0:
-        BCLR    >EgrMonFlags,Z,#$14                      ; bit 4: EGR flow result above the pass window this test; bit 2: EGR flow test phase running; EGR, closed loop and purge wait (EgrFlowMonitor)
-        BRSET   >Options0325,#$40,L15FBE                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrFlowMonitor and others); clear in 04887050/51. In reviewed 04887050, bit 6 set also blocks ObdRequest at entry
-        BCLR    <MonStatusEgrFlow,Z,#$04
+        BCLR    >EgrMonFlags,Z,#$14                      ; bit 4: monitor phase 2: EGR output forced off while the second trim sample is taken (EgrMonTest, EgrOutputControl); cleared at the end of each test; bit 2: monitor phase 1: EGR output forced on while the first trim sample is taken (EgrMonTest, EgrOutputControl); cleared at the end of each test
+        BRSET   >Options0325,#$40,L15FBE                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrOutputControl and others); clear in 04887050/51. In reviewed 04887050, bit 6 set also blocks ObdRequest at entry
+        BCLR    <MonStatusEgrFlow,Z,#$04                 ; bit 2: EGR monitor test running (EgrMonTest); cleared at the end of each test (EgrFlowReport, EgrMonReset)
 L15FBE:
         CLRA
 L15FC0:
@@ -12102,7 +12102,7 @@ O2MonData2Step:
 ;---------------------------------------------------------------------------------------------------
 O2DownResponseMonitor:
         BRCLR   >Options031E,#$20,L18608                 ; bit 5: downstream O2 sensor 2 fitted (ClosedLoopManager, O2HeaterMonitor, O2DownResponseMonitor, O2UpdateDownstream)
-        BRSET   >O2TestFlags,Z,#$01,L18608               ; bit 0: O2 activity test step bit (O2ActivityWarm)
+        BRSET   >O2TestFlags,Z,#$01,L18608               ; bit 0: downstream O2 response monitor done: O2DownResponseMonitor sets it and then skips; CalcEngineRpm keeps $02B4/$02B6 while set (in 05293190AC: O2 activity test step bit (O2ActivityWarm))
         LDAA    >FaultSet01,Z
         BITA    #$1E
         LBNE    L18608
@@ -12243,7 +12243,7 @@ L185F0:
         LDAA    $02B5,Z
         STAA    $00EE,Z
 L185F8:
-        BSET    >O2TestFlags,Z,#$01                      ; bit 0: O2 activity test step bit (O2ActivityWarm)
+        BSET    >O2TestFlags,Z,#$01                      ; bit 0: downstream O2 response monitor done: O2DownResponseMonitor sets it and then skips; CalcEngineRpm keeps $02B4/$02B6 while set (in 05293190AC: O2 activity test step bit (O2ActivityWarm))
         BSET    <VacLeakFlags,Z,#$20
         CLR     $02B3,Z
         CLR     $02B5,Z
@@ -12263,7 +12263,7 @@ CatMonEnableTimer:
         LDAB    >VehicleSpeed,Z
         CMPB    $25F1
         BCS     L18648
-        BRSET   >CatMonFlags,Z,#$01,L18650               ; bit 0: coolant at or above CatMonCoolantMin (CatMonConditions)
+        BRSET   >CatMonFlags,Z,#$01,L18650               ; bit 0: cruise held long enough: warm (coolant at or above $25F2), off WOT, vehicle speed at or above $25F1 for $25F5 counts (CatMonEnableTimer); selects the cruise set of O2 activity counters in CatMonO2Activity
         LDAA    $01AD,Z
         CMPA    $25F5
         BCC     L18642
@@ -12271,11 +12271,11 @@ CatMonEnableTimer:
         STAA    $01AD,Z
         BRA     L18650
 L18642:
-        BSET    >CatMonFlags,Z,#$01                      ; bit 0: coolant at or above CatMonCoolantMin (CatMonConditions)
+        BSET    >CatMonFlags,Z,#$01                      ; bit 0: cruise held long enough: warm (coolant at or above $25F2), off WOT, vehicle speed at or above $25F1 for $25F5 counts (CatMonEnableTimer); selects the cruise set of O2 activity counters in CatMonO2Activity
         BRA     L18650
 L18648:
         CLR     $01AD,Z
-        BCLR    >CatMonFlags,Z,#$01                      ; bit 0: coolant at or above CatMonCoolantMin (CatMonConditions)
+        BCLR    >CatMonFlags,Z,#$01                      ; bit 0: cruise held long enough: warm (coolant at or above $25F2), off WOT, vehicle speed at or above $25F1 for $25F5 counts (CatMonEnableTimer); selects the cruise set of O2 activity counters in CatMonO2Activity
 L18650:
         RTS
         dc.b    $02,$EA,$25,$85,$02,$E9,$25,$84,$01,$AA,$25,$F4,$01,$AB,$25,$F3
@@ -12296,7 +12296,7 @@ CatMonO2Activity:
         TBXK
         LDX     #$8652
         LDY     #$0000
-        BRSET   >CatMonFlags,Z,#$01,L186D2               ; bit 0: coolant at or above CatMonCoolantMin (CatMonConditions)
+        BRSET   >CatMonFlags,Z,#$01,L186D2               ; bit 0: cruise held long enough: warm (coolant at or above $25F2), off WOT, vehicle speed at or above $25F1 for $25F5 counts (CatMonEnableTimer); selects the cruise set of O2 activity counters in CatMonO2Activity
         LDAB    >VehicleSpeed,Z
         CMPB    $25F1
         BCS     L186CC
@@ -12372,19 +12372,19 @@ L1871E:
 ; Called from: CatMonitorBank1, CatMonitorBank2
 ;---------------------------------------------------------------------------------------------------
 CatMonConditions:
-        BCLR    >CatMonFlags,Z,#$0C                      ; bit 3: catalyst monitor window met (CatMonConditions); bit 2: O2 switching suitable for the catalyst test (CatMonConditions)
+        BCLR    >CatMonFlags,Z,#$0C                      ; bit 3: conditions broken this pass: not cruising, speed/rpm ratio above $25E1 or acceleration, tip-in or decel fuel active (CatMonConditions); the bank monitors stop the test; bit 2: conditions not ready this pass: engine stopped, O2 delays running, not warm or cruise time not reached (CatMonConditions); the bank monitors skip
         BRCLR   >EngineStateFlags,Z,#$80,L1882E          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
         TST     >O2DownDelay,Z
         LBNE    L18840
         TST     >O2SlowDelay,Z
         LBNE    L18840
-        BRSET   >CatMonFlags,Z,#$80,L18768               ; bit 7: catalyst monitor conditions to be rechecked (CatMonitorSetup, CatMonSwitchRatio)
+        BRSET   >CatMonFlags,Z,#$80,L18768               ; bit 7: warm since start: coolant reached $25DE (CatMonConditions); cleared with the engine stopped
         LDAA    >CoolantTemp,Z
         CMPA    $25DE
         LBCS    L18840
-        BSET    >CatMonFlags,Z,#$80                      ; bit 7: catalyst monitor conditions to be rechecked (CatMonitorSetup, CatMonSwitchRatio)
+        BSET    >CatMonFlags,Z,#$80                      ; bit 7: warm since start: coolant reached $25DE (CatMonConditions); cleared with the engine stopped
 L18768:
-        BRSET   >CatMonFlags,Z,#$40,L187A0
+        BRSET   >CatMonFlags,Z,#$40,L187A0               ; bit 6: steady cruise long enough: off idle with vehicle speed at or above $25DF for $25E0 counts (CatMonConditions)
         BRCLR   >MainLoopPhaseMask,Z,#$10,L18840         ; bit 4: one pass in 32 (about 383 ms)
         BRCLR   >ThrottleState,Z,#$80,L18840             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         LDAA    >VehicleSpeed,Z
@@ -12396,10 +12396,10 @@ L18768:
         INC     >CalcEngine574,Z
         LBRA    L18840
 L18798:
-        BSET    >CatMonFlags,Z,#$40
+        BSET    >CatMonFlags,Z,#$40                      ; bit 6: steady cruise long enough: off idle with vehicle speed at or above $25DF for $25E0 counts (CatMonConditions)
         CLR     >CalcEngine574,Z
 L187A0:
-        BRCLR   >CatMonFlags,Z,#$20,L18832               ; bit 5: catalyst monitor condition bit (CatMonConditions)
+        BRCLR   >CatMonFlags,Z,#$20,L18832               ; bit 5: O2 activity difference ($01AC) at or above $25F6 (CatMonO2Activity); CatMonConditions requires it
         BRCLR   >ThrottleState,Z,#$80,L18832             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         LDAA    >RpmSpeedRatio,Z
         CMPA    $25E1
@@ -12418,7 +12418,7 @@ L187A0:
         CMPA    $25F0
         BCS     L18832
 L187E0:
-        BRCLR   >CatMonFlags,Z,#$10,L18808               ; bit 4: catalyst monitor condition bit (CatMonConditions)
+        BRCLR   >CatMonFlags,Z,#$10,L18808               ; bit 4: inside the MAP and rpm test window: entered within $25E2-$25E3 and $25E6-$25E7, kept within $25E4-$25E5 and $25E8-$25E9 (CatMonConditions)
         LDAA    >Map,Z
         CMPA    $25E5
         BCS     L1883A
@@ -12441,18 +12441,18 @@ L18808:
         BCS     L18844
         CMPA    $25E6
         BHI     L18844
-        BSET    >CatMonFlags,Z,#$10                      ; bit 4: catalyst monitor condition bit (CatMonConditions)
+        BSET    >CatMonFlags,Z,#$10                      ; bit 4: inside the MAP and rpm test window: entered within $25E2-$25E3 and $25E6-$25E7, kept within $25E4-$25E5 and $25E8-$25E9 (CatMonConditions)
         BRA     L18844
 L1882E:
-        BCLR    >CatMonFlags,Z,#$80                      ; bit 7: catalyst monitor conditions to be rechecked (CatMonitorSetup, CatMonSwitchRatio)
+        BCLR    >CatMonFlags,Z,#$80                      ; bit 7: warm since start: coolant reached $25DE (CatMonConditions); cleared with the engine stopped
 L18832:
         CLR     >CalcEngine574,Z
-        BSET    >CatMonFlags,Z,#$08                      ; bit 3: catalyst monitor window met (CatMonConditions)
+        BSET    >CatMonFlags,Z,#$08                      ; bit 3: conditions broken this pass: not cruising, speed/rpm ratio above $25E1 or acceleration, tip-in or decel fuel active (CatMonConditions); the bank monitors stop the test
 L1883A:
-        BCLR    >CatMonFlags,Z,#$10                      ; bit 4: catalyst monitor condition bit (CatMonConditions)
+        BCLR    >CatMonFlags,Z,#$10                      ; bit 4: inside the MAP and rpm test window: entered within $25E2-$25E3 and $25E6-$25E7, kept within $25E4-$25E5 and $25E8-$25E9 (CatMonConditions)
         BRA     L18844
 L18840:
-        BSET    >CatMonFlags,Z,#$04                      ; bit 2: O2 switching suitable for the catalyst test (CatMonConditions)
+        BSET    >CatMonFlags,Z,#$04                      ; bit 2: conditions not ready this pass: engine stopped, O2 delays running, not warm or cruise time not reached (CatMonConditions); the bank monitors skip
 L18844:
         RTS
 
@@ -12471,15 +12471,15 @@ CatMonitorBank1:
         BRSET   >MonStatusCatBank1,Z,#$08,L189C0
         BRSET   >MonStatusCatBank1,Z,#$40,L189E4
         JSR     CatMonConditions
-        BSET    >CatMonFlags,Z,#$02                      ; bit 1: steady cruise long enough (CatMonCruiseTime, CatMonConditions)
-        BRSET   >CatMonFlags,Z,#$04,L18A00               ; bit 2: O2 switching suitable for the catalyst test (CatMonConditions)
-        BRSET   >CatMonFlags,Z,#$08,L189F4               ; bit 3: catalyst monitor window met (CatMonConditions)
+        BSET    >CatMonFlags,Z,#$02                      ; bit 1: CatMonConditions already run this pass: set by CatMonitorBank1, CatMonitorBank2 reuses the result and clears it
+        BRSET   >CatMonFlags,Z,#$04,L18A00               ; bit 2: conditions not ready this pass: engine stopped, O2 delays running, not warm or cruise time not reached (CatMonConditions); the bank monitors skip
+        BRSET   >CatMonFlags,Z,#$08,L189F4               ; bit 3: conditions broken this pass: not cruising, speed/rpm ratio above $25E1 or acceleration, tip-in or decel fuel active (CatMonConditions); the bank monitors stop the test
         BRSET   >DiagStatusFlags,Z,#$01,L189F4           ; bit 0: current OBD monitor descriptor condition list at +$0A failed (ObdMonitorMain)
         BRSET   >O2Bank1Flags,Z,#$20,L189F4              ; bit 5: bank 1 closed-loop state read by the flex learning and trim averaging, byte writes only
         BRSET   >O2ActiveFlags,Z,#$88,L18894             ; bit 7: upstream O2 sensor 1 active: output passed O2ActiveLow (latched, cleared when closed loop restarts); bit 3: sensor of bit 7 active now: set with bit 7, cleared with it on the sensor's low-voltage fault (P0131: FaultSet12 bit 3), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
         LBRA    L189F4
 L18894:
-        BRCLR   >CatMonFlags,Z,#$10,L189F4               ; bit 4: catalyst monitor condition bit (CatMonConditions)
+        BRCLR   >CatMonFlags,Z,#$10,L189F4               ; bit 4: inside the MAP and rpm test window: entered within $25E2-$25E3 and $25E6-$25E7, kept within $25E4-$25E5 and $25E8-$25E9 (CatMonConditions)
         BSET    $01A6,Z,#$20
         BSET    >MonStatusCatBank1,Z,#$04
         BRSET   $01A6,Z,#$10,L188C4
@@ -12635,18 +12635,18 @@ CatMonitorBank2:
         BRSET   $009E,Z,#$80,L18BAE
         BRSET   >MonStatusCatBank2,Z,#$08,L18B82
         BRSET   >MonStatusCatBank2,Z,#$40,L18BA6
-        BRSET   >CatMonFlags,Z,#$02,L18A30               ; bit 1: steady cruise long enough (CatMonCruiseTime, CatMonConditions)
+        BRSET   >CatMonFlags,Z,#$02,L18A30               ; bit 1: CatMonConditions already run this pass: set by CatMonitorBank1, CatMonitorBank2 reuses the result and clears it
         JSR     CatMonConditions
 L18A30:
-        BCLR    >CatMonFlags,Z,#$02                      ; bit 1: steady cruise long enough (CatMonCruiseTime, CatMonConditions)
-        BRSET   >CatMonFlags,Z,#$04,L18BC2               ; bit 2: O2 switching suitable for the catalyst test (CatMonConditions)
-        BRSET   >CatMonFlags,Z,#$08,L18BB6               ; bit 3: catalyst monitor window met (CatMonConditions)
+        BCLR    >CatMonFlags,Z,#$02                      ; bit 1: CatMonConditions already run this pass: set by CatMonitorBank1, CatMonitorBank2 reuses the result and clears it
+        BRSET   >CatMonFlags,Z,#$04,L18BC2               ; bit 2: conditions not ready this pass: engine stopped, O2 delays running, not warm or cruise time not reached (CatMonConditions); the bank monitors skip
+        BRSET   >CatMonFlags,Z,#$08,L18BB6               ; bit 3: conditions broken this pass: not cruising, speed/rpm ratio above $25E1 or acceleration, tip-in or decel fuel active (CatMonConditions); the bank monitors stop the test
         BRSET   >DiagStatusFlags,Z,#$01,L18BB6           ; bit 0: current OBD monitor descriptor condition list at +$0A failed (ObdMonitorMain)
         BRSET   >O2Bank2Flags,Z,#$20,L18BB6
         BRSET   >O2ActiveFlags,Z,#$44,L18A56             ; bit 6: upstream O2 sensor 2 active (as bit 7); bit 2: sensor of bit 6 active now: set with bit 6, cleared with it on the sensor's low-voltage fault (P0151: FaultSet17 bit 5), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
         LBRA    L18BB6
 L18A56:
-        BRCLR   >CatMonFlags,Z,#$10,L18BB6               ; bit 4: catalyst monitor condition bit (CatMonConditions)
+        BRCLR   >CatMonFlags,Z,#$10,L18BB6               ; bit 4: inside the MAP and rpm test window: entered within $25E2-$25E3 and $25E6-$25E7, kept within $25E4-$25E5 and $25E8-$25E9 (CatMonConditions)
         BSET    $01A7,Z,#$20
         BSET    >MonStatusCatBank2,Z,#$04
         BRSET   $01A7,Z,#$10,L18A86
@@ -14769,15 +14769,15 @@ L1A056:
         BCC     L1A072
         CMPA    >LdpLargeLeakStrokeTime
         BCC     L1A06C
-        BSET    >LdpFlags2,Z,#$40
+        BSET    >LdpFlags2,Z,#$40                        ; bit 6: stroke time average below LdpLargeLeakStrokeTime: large leak (LdpMonitor)
         BRA     L1A00A
 L1A06C:
-        BSET    >LdpFlags2,Z,#$80                        ; bit 7: pump switch closed at the purged check (LdpPurgedCheck)
+        BSET    >LdpFlags2,Z,#$80                        ; bit 7: stroke time average between LdpLargeLeakStrokeTime and the small-leak limit at $2965 (LdpSmallLeakStrokeTime on 05293013AC): small leak (LdpMonitor); ObdFaultCondition reads it
         BRA     L1A00A
 L1A072:
         LDAA    #$56
         STAA    >LdpState,Z
-        BCLR    >LdpFlags2,Z,#$C0                        ; bit 7: pump switch closed at the purged check (LdpPurgedCheck)
+        BCLR    >LdpFlags2,Z,#$C0                        ; bit 7: stroke time average between LdpLargeLeakStrokeTime and the small-leak limit at $2965 (LdpSmallLeakStrokeTime on 05293013AC): small leak (LdpMonitor); ObdFaultCondition reads it; bit 6: stroke time average below LdpLargeLeakStrokeTime: large leak (LdpMonitor)
 L1A07C:
         LBRA    L1A19C
 L1A080:
@@ -14876,14 +14876,14 @@ L1A166:
 L1A16C:
         BRA     L1A19C
 L1A16E:
-        BRCLR   >LdpFlags2,Z,#$E0,L1A188                 ; bit 7: pump switch closed at the purged check (LdpPurgedCheck); bit 5: leak test window counting (LDP state machine)
+        BRCLR   >LdpFlags2,Z,#$E0,L1A188                 ; bit 7: stroke time average between LdpLargeLeakStrokeTime and the small-leak limit at $2965 (LdpSmallLeakStrokeTime on 05293013AC): small leak (LdpMonitor); ObdFaultCondition reads it; bit 6: stroke time average below LdpLargeLeakStrokeTime: large leak (LdpMonitor); bit 5: leak test window counting (LDP state machine)
         BRCLR   >LdpFlags2,Z,#$04,L1A188                 ; bit 2: stroke time at or above LdpSealedStrokeTime2: system sealed (LDP state machine)
         BSET    >MonStatusLdp,Z,#$48
         BRSET   <DiagStatusFlags,Z,#$02,L1A19A           ; bit 1: current OBD monitor descriptor condition list at +$0C failed when evaluated (ObdMonitorMain)
         BCLR    >MonStatusLdp,Z,#$80                     ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 6) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
         BRA     L1A19A
 L1A188:
-        BCLR    >LdpFlags2,Z,#$E0                        ; bit 7: pump switch closed at the purged check (LdpPurgedCheck); bit 5: leak test window counting (LDP state machine)
+        BCLR    >LdpFlags2,Z,#$E0                        ; bit 7: stroke time average between LdpLargeLeakStrokeTime and the small-leak limit at $2965 (LdpSmallLeakStrokeTime on 05293013AC): small leak (LdpMonitor); ObdFaultCondition reads it; bit 6: stroke time average below LdpLargeLeakStrokeTime: large leak (LdpMonitor); bit 5: leak test window counting (LDP state machine)
         BCLR    >MonStatusLdp,Z,#$88                     ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 6) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
         BRSET   $029C,Z,#$80,L1A19A
         BSET    >MonStatusLdp,Z,#$40
@@ -15033,10 +15033,10 @@ L1A2EA:
         JSR     ReportFault
 L1A2F8:
         BRCLR   >IoInputs0,Z,#$02,L1A304                 ; bit 1: leak detection pump switch (LdpPumpStroke, LdpPurgedCheck)
-        BSET    >LdpFlags2,Z,#$10                        ; bit 4: purged time reached (LdpPurgedCheck)
+        BSET    >LdpFlags2,Z,#$10                        ; bit 4: copy of the LDP pump switch input, IoInputs0 bit 1 (LdpCircuitCheck)
         BRA     L1A308
 L1A304:
-        BCLR    >LdpFlags2,Z,#$10                        ; bit 4: purged time reached (LdpPurgedCheck)
+        BCLR    >LdpFlags2,Z,#$10                        ; bit 4: copy of the LDP pump switch input, IoInputs0 bit 1 (LdpCircuitCheck)
 L1A308:
         BRSET   >EngineStateFlags,Z,#$80,L1A34C          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
         LDAA    >LdpState,Z
@@ -15890,7 +15890,7 @@ O2ActivityWarm:
         LDAA    >CoolantTemp,Z
         CMPA    #$CD
         LBCS    L1ADF0
-        BRSET   >O2TestFlags,Z,#$04,L1AE38               ; bit 2: O2 activity test step bit (O2ActivityWarm)
+        BRSET   >O2TestFlags,Z,#$04,L1AE38               ; bit 2: set by O2ActivityWarm when an O2 count reaches $15; cleared by O2ActivityWarm when its conditions fail (engine stopped, decel lean, early or cold) and by O2HighVoltMonitor after it reports; both skip their check while set; meaning open (in 05293190AC: O2 activity test step bit (O2ActivityWarm))
         TPD
         TBXK
         LDX     #$ACE2
@@ -15928,7 +15928,7 @@ L1AD94:
 L1ADAA:
         CMPA    #$15
         BCS     L1ADC4
-        BSET    >O2TestFlags,Z,#$04                      ; bit 2: O2 activity test step bit (O2ActivityWarm)
+        BSET    >O2TestFlags,Z,#$04                      ; bit 2: set by O2ActivityWarm when an O2 count reaches $15; cleared by O2ActivityWarm when its conditions fail (engine stopped, decel lean, early or cold) and by O2HighVoltMonitor after it reports; both skip their check while set; meaning open (in 05293190AC: O2 activity test step bit (O2ActivityWarm))
         LDAB    >O2NoActivityFlags2,Z
         ORAB    $0D,X
         STAB    >O2NoActivityFlags2,Z
@@ -15957,7 +15957,7 @@ L1ADE4:
         BRA     L1AE08
 L1ADF0:
         BCLR    >O2NoActivityFlags2,Z,#$0F
-        BCLR    >O2TestFlags,Z,#$04                      ; bit 2: O2 activity test step bit (O2ActivityWarm)
+        BCLR    >O2TestFlags,Z,#$04                      ; bit 2: set by O2ActivityWarm when an O2 count reaches $15; cleared by O2ActivityWarm when its conditions fail (engine stopped, decel lean, early or cold) and by O2HighVoltMonitor after it reports; both skip their check while set; meaning open (in 05293190AC: O2 activity test step bit (O2ActivityWarm))
         CLR     $015E,Z
         CLR     $015F,Z
         CLR     $02B1,Z
@@ -16034,7 +16034,7 @@ L1AEB6:
         LDY     $0E,X
         JSR     ReportFault
         BCC     L1AEFE
-        BCLR    >O2TestFlags,Z,#$04                      ; bit 2: O2 activity test step bit (O2ActivityWarm)
+        BCLR    >O2TestFlags,Z,#$04                      ; bit 2: set by O2ActivityWarm when an O2 count reaches $15; cleared by O2ActivityWarm when its conditions fail (engine stopped, decel lean, early or cold) and by O2HighVoltMonitor after it reports; both skip their check while set; meaning open (in 05293190AC: O2 activity test step bit (O2ActivityWarm))
         LDAA    $0B,X
         COMA
         ANDA    >O2ActiveFlags,Z
@@ -16074,7 +16074,7 @@ O2HighVoltMonitor:
         LDAA    >CoolantTemp,Z
         CMPA    #$CD
         LBCS    L1AFE0
-        BRSET   >O2TestFlags,Z,#$04,L1AFE0               ; bit 2: O2 activity test step bit (O2ActivityWarm)
+        BRSET   >O2TestFlags,Z,#$04,L1AFE0               ; bit 2: set by O2ActivityWarm when an O2 count reaches $15; cleared by O2ActivityWarm when its conditions fail (engine stopped, decel lean, early or cold) and by O2HighVoltMonitor after it reports; both skip their check while set; meaning open (in 05293190AC: O2 activity test step bit (O2ActivityWarm))
         TPD
         TBXK
         LDX     #$AF00
@@ -16693,7 +16693,7 @@ O2NoActivityCold:
         BEQ     L1B628
         STAA    >Count191ms,Z
 L1B628:
-        BRSET   >O2TestFlags,Z,#$02,L1B6F6               ; bit 1: O2 activity test step bit (O2ActivityWarm)
+        BRSET   >O2TestFlags,Z,#$02,L1B6F6               ; bit 1: O2 no-activity check (cold) done: O2NoActivityCold sets it and then skips (in 05293190AC: O2 activity test step bit (O2ActivityWarm))
         BRCLR   >Options032B,#$01,L1B6F6                 ; bit 0: O2 activity check variant (O2NoActivityCold)
         BRCLR   >O2HeaterWork,Z,#$10,L1B6F6
         LDAA    >Count191ms,Z
@@ -16772,7 +16772,7 @@ L1B6EE:
         CPX     #$B616
         BCS     L1B6B2
 L1B6F6:
-        BSET    >O2TestFlags,Z,#$02                      ; bit 1: O2 activity test step bit (O2ActivityWarm)
+        BSET    >O2TestFlags,Z,#$02                      ; bit 1: O2 no-activity check (cold) done: O2NoActivityCold sets it and then skips (in 05293190AC: O2 activity test step bit (O2ActivityWarm))
         BCLR    <O2HeaterWork,Z,#$0F
 L1B6FE:
         RTS
@@ -17382,7 +17382,7 @@ L1BCCA:
 L1BCD0:
         BSET    >ControlFlags944,Z,#$02                  ; bit 1: QSPI driver output (active low, on when clear) driven by MilRequestControl from Count3s and EngineStateFlags bit 7, probably a timed lamp check; the output is not identified
 L1BCD4:
-        BRSET   >Options0325,#$40,L1BCE2                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrFlowMonitor and others); clear in 04887050/51. In reviewed 04887050, bit 6 set also blocks ObdRequest at entry
+        BRSET   >Options0325,#$40,L1BCE2                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrOutputControl and others); clear in 04887050/51. In reviewed 04887050, bit 6 set also blocks ObdRequest at entry
         BRSET   <DiagStatusFlags,Z,#$80,L1BD32           ; bit 7: fault with a MIL request being processed, probably (ObdFaultProcess, cleared by the MIL status reset)
         BRSET   <DiagStatusFlags,Z,#$08,L1BCF2           ; bit 3: set by ObdMonitorRecords together with ControlFlagsC39 bit 4, cleared there and by MonitorFlagsClear and ObdResetInit; read by MilRequestControl (not MisfireCount, which uses bit 4)
 L1BCE2:
@@ -18523,7 +18523,7 @@ L1C848:
         LDAB    >EgrMonFlags,Z
         BITB    #$14
         BNE     L1C896
-        BRCLR   >Options0325,#$40,L1C878                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrFlowMonitor and others); clear in 04887050/51. In reviewed 04887050, bit 6 set also blocks ObdRequest at entry
+        BRCLR   >Options0325,#$40,L1C878                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrOutputControl and others); clear in 04887050/51. In reviewed 04887050, bit 6 set also blocks ObdRequest at entry
         BRSET   >FaultSet04,Z,#$40,L1C8CC                ; bit 6: P0401
         BRSET   >FaultSet03,Z,#$02,L1C8CC                ; bit 1: P0403
         BRA     L1C886
@@ -20171,7 +20171,7 @@ L1D900:
 ; Called from: Isr_PIT
 ;---------------------------------------------------------------------------------------------------
 ObdRequest:
-        BRSET   >Options0325,#$40,L1D996                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrFlowMonitor and others); clear in 04887050/51. In reviewed 04887050, bit 6 set also blocks ObdRequest at entry
+        BRSET   >Options0325,#$40,L1D996                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrOutputControl and others); clear in 04887050/51. In reviewed 04887050, bit 6 set also blocks ObdRequest at entry
         BRSET   >DiagBusFlags,Z,#$10,L1D996              ; bit 4: output-compare test pulse running (diagnostic test, JumpTable_35BB0)
         BRSET   >CrankFlags2,Z,#$02,L1D996               ; bit 1: engine rpm below $1900: HighRpmTimer counting (HighRpmTimerPit); AsdRelayCheck and others read it
         LDAA    >SciReplyState,Z

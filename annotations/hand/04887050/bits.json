@@ -53,7 +53,7 @@
   "3": "alternative purge duty table (PurgeRampControl, with bit 2)",
   "4": "selects a branch in KnockSample",
   "5": "manual transmission: the gear state, park/neutral and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, IdleRpmTarget and others); set in 04887051",
-  "6": "EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrFlowMonitor and others); clear in 04887050/51. In reviewed 04887050, bit 6 set also blocks ObdRequest at entry",
+  "6": "EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrOutputControl and others); clear in 04887050/51. In reviewed 04887050, bit 6 set also blocks ObdRequest at entry",
   "7": "O2 cell selection variant (O2CellSelect3x3, O2CellSelect)"
  },
  "Options0326": {
@@ -232,8 +232,8 @@
   "4": "bank 1 state written with the byte (ClosedLoopManager); no bit instruction reads it in family A (in 05293190AC: bank 1 state read by ClosedLoopManager and O2DownEnable, byte writes only)"
  },
  "O2ResetFlags": {
-  "5": "set together with bit 4 by EgrMonReset, EgrMonTest and EgrFlowReport, read by ClosedLoopManager; meaning open (in 05293190AC: post-fuel-cut O2 check pending, sensor 1 (O2PostFuelCheck))",
-  "4": "set together with bit 5 by EgrMonReset, EgrMonTest and EgrFlowReport, read by ClosedLoopManager; meaning open (in 05293190AC: post-fuel-cut O2 check pending, sensor 2 (O2PostFuelCheck))",
+  "5": "set with bit 4 at the end of each EGR monitor test (EgrMonReset, EgrFlowReport, EgrMonTest), when the O2 values at $027C and $0284 are copied back; read by ClosedLoopManager (closed-loop restart after the test, probably) (in 05293190AC: post-fuel-cut O2 check pending, sensor 1 (O2PostFuelCheck))",
+  "4": "set with bit 5 at the end of each EGR monitor test (EgrMonReset, EgrFlowReport, EgrMonTest), when the O2 values at $027C and $0284 are copied back; read by ClosedLoopManager (closed-loop restart after the test, probably) (in 05293190AC: post-fuel-cut O2 check pending, sensor 2 (O2PostFuelCheck))",
   "3": "no bit instruction uses it in family A; ClosedLoopManager reads the byte and O2IdleMonitor ORs a descriptor mask into it; meaning open (in 05293190AC: cold enrichment active when closed loop started (ClosedLoopManager))",
   "2": "no bit instruction uses it in family A; ClosedLoopManager reads the byte and O2IdleMonitor ORs a descriptor mask into it; meaning open (in 05293190AC: O2 hold count still rising (ClosedLoopTiming))",
   "1": "no bit instruction uses it in family A; ClosedLoopManager reads the byte and O2IdleMonitor ORs a descriptor mask into it; meaning open (in 05293190AC: restart closed-loop learning, bank 1 (O2LearnEnable))",
@@ -251,5 +251,47 @@
   "4": "throttle sensor fault: P0122, P0123 or P1295 (SensorFaultCollect)",
   "3": "never set in family A: SensorFaultCollect writes 0 here (in 05293190AC: air temperature sensor fault (P0112 or P0113))",
   "0": "never set in family A: SensorFaultCollect writes 0 here (in 05293190AC: battery temperature sensor fault (P1492 or P1493))"
+ },
+ "EgrMonFlags": {
+  "7": "cold start: set while the engine is not running and the start coolant is below $043E, cleared when running once O2WarmDelay has ended; EGR stays off while set (EgrOutputControl)",
+  "6": "EGR off by the enable conditions: set when they fail, cleared when they are met; while set the MAP and vacuum limits use the offsets $043D and $043C (EgrOutputControl); EgrMonTest clears it when it starts",
+  "5": "EGR monitor finished this drive cycle: passed (EgrMonReset) or test count $262C reached (EgrFlowReport); EgrMonTest does not run while set",
+  "4": "monitor phase 2: EGR output forced off while the second trim sample is taken (EgrMonTest, EgrOutputControl); cleared at the end of each test",
+  "3": "EGR flow failed: fail count $262B reached (EgrFlowReport); with Options0325 bit 6 set P0401 is reported directly",
+  "2": "monitor phase 1: EGR output forced on while the first trim sample is taken (EgrMonTest, EgrOutputControl); cleared at the end of each test",
+  "1": "set by EgrMonitorTask after a failing result when MonStatusEgrFlow bit 5, or bit 4 with bit 3 here, is set; EgrOutputControl reads it; meaning open",
+  "0": "EGR output on long enough: set after $044C counts with the output on, cleared after $044D counts off or while P0401 is set (EventCounters)"
+ },
+ "MonStatusEgrFlow": {
+  "7": "monitor enabled and not complete: EgrMonTest runs only while set; cleared when the start coolant is at or below $2631 and on completion (EgrMonReset, EgrFlowReport)",
+  "6": "EGR monitor complete this drive cycle (EgrMonReset, EgrFlowReport)",
+  "3": "EGR flow failed: fail count $262B reached (EgrFlowReport, used when Options0325 bit 6 is clear instead of reporting P0401 directly)",
+  "2": "EGR monitor test running (EgrMonTest); cleared at the end of each test (EgrFlowReport, EgrMonReset)"
+ },
+ "CatMonFlags": {
+  "7": "warm since start: coolant reached $25DE (CatMonConditions); cleared with the engine stopped",
+  "6": "steady cruise long enough: off idle with vehicle speed at or above $25DF for $25E0 counts (CatMonConditions)",
+  "5": "O2 activity difference ($01AC) at or above $25F6 (CatMonO2Activity); CatMonConditions requires it",
+  "4": "inside the MAP and rpm test window: entered within $25E2-$25E3 and $25E6-$25E7, kept within $25E4-$25E5 and $25E8-$25E9 (CatMonConditions)",
+  "3": "conditions broken this pass: not cruising, speed/rpm ratio above $25E1 or acceleration, tip-in or decel fuel active (CatMonConditions); the bank monitors stop the test",
+  "2": "conditions not ready this pass: engine stopped, O2 delays running, not warm or cruise time not reached (CatMonConditions); the bank monitors skip",
+  "1": "CatMonConditions already run this pass: set by CatMonitorBank1, CatMonitorBank2 reuses the result and clears it",
+  "0": "cruise held long enough: warm (coolant at or above $25F2), off WOT, vehicle speed at or above $25F1 for $25F5 counts (CatMonEnableTimer); selects the cruise set of O2 activity counters in CatMonO2Activity"
+ },
+ "LdpFlags2": {
+  "7": "stroke time average between LdpLargeLeakStrokeTime and the small-leak limit at $2965 (LdpSmallLeakStrokeTime on 05293013AC): small leak (LdpMonitor); ObdFaultCondition reads it",
+  "6": "stroke time average below LdpLargeLeakStrokeTime: large leak (LdpMonitor)",
+  "4": "copy of the LDP pump switch input, IoInputs0 bit 1 (LdpCircuitCheck)"
+ },
+ "MonStatusPurge": {
+  "1": "not used in family A: only the CLR in MonitorFlagsClear writes it (in 05293190AC: read by ObdReadiness and PurgeFlowTest)"
+ },
+ "O2TestFlags": {
+  "5": "bank 1 O2 learn cells ($803F-$804C on 04887050) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 4 when the learn cells are written again",
+  "4": "bank 2 O2 learn cells ($8050-$805D on 04887050) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 5 when the learn cells are written again (in 05293190AC: O2 activity test running: heater/output switched (O2ActivityWarm))",
+  "3": "previous state of bit 3 of O2Bank1Flags (O2Bank2Flags for bank 2), kept for edge counting: PurgeRampControl counts PurgeTrimCount on each rising edge (in 05293190AC: O2 activity test step bit (O2ActivityWarm))",
+  "2": "set by O2ActivityWarm when an O2 count reaches $15; cleared by O2ActivityWarm when its conditions fail (engine stopped, decel lean, early or cold) and by O2HighVoltMonitor after it reports; both skip their check while set; meaning open (in 05293190AC: O2 activity test step bit (O2ActivityWarm))",
+  "1": "O2 no-activity check (cold) done: O2NoActivityCold sets it and then skips (in 05293190AC: O2 activity test step bit (O2ActivityWarm))",
+  "0": "downstream O2 response monitor done: O2DownResponseMonitor sets it and then skips; CalcEngineRpm keeps $02B4/$02B6 while set (in 05293190AC: O2 activity test step bit (O2ActivityWarm))"
  }
 }

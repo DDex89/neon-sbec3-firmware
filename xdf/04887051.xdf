@@ -11,7 +11,7 @@
   <CATEGORY index="0x1" name="Unidentified" />
   <CATEGORY index="0x2" name="Unidentified: TccLockupControl" />
   <CATEGORY index="0x3" name="Unidentified: BatteryTempInputs" />
-  <CATEGORY index="0x4" name="Unidentified: EgrFlowMonitor" />
+  <CATEGORY index="0x4" name="Unidentified: EgrOutputControl" />
   <CATEGORY index="0x5" name="Startup" />
   <CATEGORY index="0x6" name="Other" />
   <CATEGORY index="0x7" name="Spark" />
@@ -12669,7 +12669,7 @@
  </XDFFLAG>
  <XDFFLAG uniqueid="0x25B" flags="0x0">
   <title>Options0325 bit $40 EGR monitor variant</title>
-  <description>EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrFlowMonitor and others); clear in 04887050/51. In reviewed 04887050, bit 6 set also blocks ObdRequest at entry Stock ROM option $0325 mask $40.</description>
+  <description>EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrOutputControl and others); clear in 04887050/51. In reviewed 04887050, bit 6 set also blocks ObdRequest at entry Stock ROM option $0325 mask $40.</description>
   <CATEGORYMEM index="0" category="39" />
   <EMBEDDEDDATA mmedaddress="0x325" mmedelementsizebits="8" />
   <mask>0x40</mask>

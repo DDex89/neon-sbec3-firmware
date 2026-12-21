@@ -9,5 +9,20 @@
  "10EE8": "FuelLevelProcess",
  "1D990": "IdleRpmMonitor",
  "1D41A": "MapSensorMonitor",
- "1E1CA": "SensorFaultCollect"
+ "1E1CA": "SensorFaultCollect",
+ "12B88": "EgrOutputControl",
+ "12D0A": "EgrFlowReport",
+ "12DCE": "EgrMonCalc",
+ "12F12": "EgrMonitorTask",
+ "12F7A": "EgrMonReset",
+ "12FBA": "EgrMonTest",
+ "132B4": "EgrMonStep",
+ "1D806": "O2HighVoltMonitor",
+ "1B360": "O2DownResponseMonitor",
+ "1B664": "CatMonConditions",
+ "1B536": "CatMonEnableTimer",
+ "1B596": "CatMonO2Activity",
+ "1B772": "CatMonitorBank1",
+ "1B9A6": "CatMonitorBank2",
+ "1EE9A": "LdpCircuitCheck"
 }
