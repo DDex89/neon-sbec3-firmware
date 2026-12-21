@@ -218,6 +218,26 @@
   "5": "engine rpm at or above the limp rpm limit: fuel cut (VacuumLeakMonitor; EventCorrections, LimitReasonCode)",
   "4": "not used in family A: no instruction sets, clears or tests it (in 05293190AC: set with bit 5 when the limp rpm limit is reached)"
  },
+ "MisfireCylFailA": {
+  "7": "window A failed: weighted misfire total minus the recent counts above $26E6 (MisfireCount)",
+  "6": "more than one cylinder marked in bits 5-0 (MisfireCount)",
+  "5": "cylinder index 5: its window A count reached $26E7 (MisfireCylMarkByte)",
+  "4": "cylinder index 4: its window A count reached $26E7 (MisfireCylMarkByte)",
+  "3": "cylinder index 3: its window A count reached $26E7 (MisfireCylMarkByte)",
+  "2": "cylinder index 2: its window A count reached $26E7 (MisfireCylMarkByte)",
+  "1": "cylinder index 1: its window A count reached $26E7 (MisfireCylMarkByte)",
+  "0": "cylinder index 0: its window A count reached $26E7 (MisfireCylMarkByte)"
+ },
+ "MisfireCylFailB": {
+  "7": "window B failed: weighted misfire total minus the recent counts above MisfireCountLimitCat (MisfireCountLimitAlt with MisfireFlags bit 5) (MisfireCount)",
+  "6": "more than one cylinder marked in bits 5-0 (MisfireCount)",
+  "5": "cylinder index 5: its window B count reached MisfireWindowCat (MisfireCylMarkByte)",
+  "4": "cylinder index 4: its window B count reached MisfireWindowCat (MisfireCylMarkByte)",
+  "3": "cylinder index 3: its window B count reached MisfireWindowCat (MisfireCylMarkByte)",
+  "2": "cylinder index 2: its window B count reached MisfireWindowCat (MisfireCylMarkByte)",
+  "1": "cylinder index 1: its window B count reached MisfireWindowCat (MisfireCylMarkByte)",
+  "0": "cylinder index 0: its window B count reached MisfireWindowCat (MisfireCylMarkByte)"
+ },
  "MisfireFlags": {
   "7": "misfire deviation armed (MisfireDeviation, from MisfireFlags4 bit 1)",
   "6": "misfire record active; cleared with the records (MisfireFaultRecord, ObdFaultAging, ObdClearCodes)",
@@ -286,12 +306,12 @@
  "O2TestFlags": {
   "7": "O2 idle monitor pass done this main loop pass (O2IdleMonitor, cleared by ObdMonitorMain)",
   "6": "O2 idle monitor with the idle target raised (O2IdleMonitor)",
-  "4": "bank 2 O2 learn cells ($8050-$805D on 04887050) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 5 when the learn cells are written again (in 05293190AC: O2 activity test running: heater/output switched (O2ActivityWarm))",
+  "4": "bank 2 O2 learn cells ($8050-$805D on 04887050) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 5 when the learn cells are written again (05293190AC keeps this as O2ResetFlags bit 0, restart closed-loop learning; its O2TestFlags bit 4 is: O2 activity test running: heater/output switched (O2ActivityWarm))",
   "3": "previous state of bit 3 of O2Bank1Flags (O2Bank2Flags for bank 2), kept for edge counting: PurgeRampControl counts PurgeTrimCount on each rising edge (in 05293190AC: O2 activity test step bit (O2ActivityWarm))",
   "2": "set by O2ActivityWarm when an O2 count reaches $15; cleared by O2ActivityWarm when its conditions fail (engine stopped, decel lean, early or cold) and by O2HighVoltMonitor after it reports; both skip their check while set; meaning open (in 05293190AC: O2 activity test step bit (O2ActivityWarm))",
   "1": "O2 no-activity check (cold) done: O2NoActivityCold sets it and then skips (in 05293190AC: O2 activity test step bit (O2ActivityWarm))",
   "0": "downstream O2 response monitor done: O2DownResponseMonitor sets it and then skips; CalcEngineRpm keeps $02B4/$02B6 while set (in 05293190AC: O2 activity test step bit (O2ActivityWarm))",
-  "5": "bank 1 O2 learn cells ($803F-$804C on 04887050) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 4 when the learn cells are written again"
+  "5": "bank 1 O2 learn cells ($803F-$804C on 04887050) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 4 when the learn cells are written again (05293190AC keeps this as O2ResetFlags bit 1, restart closed-loop learning)"
  },
  "Options031D": {
   "0": "hardware variant bit (HardwareCheck, GptRegisterCheck3, SparkEventCalc, StartInjectorPulse, KnockSample, QspiOutputStatus and others)",

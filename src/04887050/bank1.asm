@@ -4638,7 +4638,7 @@ L13212:
         CLR     >PurgeCellCount,Z
         CLR     >PurgeCellFlags,Z
         BCLR    <FlexStartFlags,Z,#$38                   ; bit 5: cold flex start mileage passed: cold start handling over (CheckPowerDown, FlexColdStartMiles); bit 4: flex adaptive cell raised (FlexCellCheck); O2CellUpdate reads it; bit 3: high ethanol at reset (FlexEthanol at or above FlexColdStartEthanolMin): flex cold start
-        BSET    >O2TestFlags,Z,#$30                      ; bit 5: bank 1 O2 learn cells ($803F-$804C on 04887050) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 4 when the learn cells are written again; bit 4: bank 2 O2 learn cells ($8050-$805D on 04887050) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 5 when the learn cells are written again (in 05293190AC: O2 activity test running: heater/output switched (O2ActivityWarm))
+        BSET    >O2TestFlags,Z,#$30                      ; bit 5: bank 1 O2 learn cells ($803F-$804C on 04887050) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 4 when the learn cells are written again (05293190AC keeps this as O2ResetFlags bit 1, restart closed-loop learning); bit 4: bank 2 O2 learn cells ($8050-$805D on 04887050) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 5 when the learn cells are written again (05293190AC keeps this as O2ResetFlags bit 0, restart closed-loop learning; its O2TestFlags bit 4 is: O2 activity test running: heater/output switched (O2ActivityWarm))
         BSET    <PurgeCellRichFlags,Z,#$40               ; bit 6: closed-loop learning restarted: purge cells to be relearnt (ClosedLoopMain, ClosedLoopManager, PurgeReset)
         BRA     L13252
 L1323A:
@@ -10699,7 +10699,7 @@ L17572:
         LDAB    #$01
         STAB    >O2HeaterSample,Z
         CLR     $A3,Z
-        CLR     <MonStatusO2Sensor4,Z
+        CLR     <O2HeaterFlags,Z
         LDAB    <O2HeaterWork,Z
         ANDB    #$10
         STAB    <O2HeaterWork,Z
@@ -10732,14 +10732,14 @@ L17572:
         BRSET   >FaultSet06,Z,#$40,L175F6                ; bit 6: P0132
         BRSET   >FaultSet0D,Z,#$40,L175F6                ; bit 6: P0133
         BRSET   >FaultSet12,Z,#$08,L175F6                ; bit 3: P0131
-        BSET    <MonStatusO2Sensor4,Z,#$80               ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 10) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
+        BSET    <O2HeaterFlags,Z,#$80
 L175F6:
         BRCLR   >Options031E,#$40,L17618                 ; bit 6: upstream O2 sensor 2 fitted, second bank (ClosedLoopManager, FuelSysTooRich2Monitor, FuelSysTooLean2Monitor, PurgeVaporLearn and others)
         BRSET   >FaultSet11,Z,#$02,L17618                ; bit 1: P0140
         BRSET   >FaultSet0E,Z,#$40,L17618                ; bit 6: P0138
         BRSET   >FaultSet0C,Z,#$01,L17618                ; bit 0: P0139
         BRSET   >FaultSet12,Z,#$10,L17618                ; bit 4: P0137
-        BSET    <MonStatusO2Sensor4,Z,#$40
+        BSET    <O2HeaterFlags,Z,#$40
 L17618:
         BRCLR   >Options031E,#$20,L17636                 ; bit 5: downstream O2 sensor 2 fitted (ClosedLoopManager, O2HeaterMonitor, O2DownResponseMonitor, O2UpdateDownstream)
         LDAA    >FaultSet09,Z
@@ -10747,7 +10747,7 @@ L17618:
         BNE     L17636
         BRSET   >FaultSet0E,Z,#$04,L17636                ; bit 2: P0153
         BRSET   >FaultSet17,Z,#$20,L17636                ; bit 5: P0151
-        BSET    <MonStatusO2Sensor4,Z,#$20
+        BSET    <O2HeaterFlags,Z,#$20
 L17636:
         BRCLR   >Options031E,#$10,L17654                 ; bit 4: downstream O2 sensor 1 fitted (ClosedLoopManager, O2HeaterMonitor, O2UpdateDownstream)
         LDAA    >FaultSet0E,Z
@@ -10755,7 +10755,7 @@ L17636:
         BNE     L17654
         BRSET   >FaultSet11,Z,#$04,L17654                ; bit 2: P0160
         BRSET   >FaultSet17,Z,#$40,L17654                ; bit 6: P0157
-        BSET    <MonStatusO2Sensor4,Z,#$10               ; bit 4: P0161 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        BSET    <O2HeaterFlags,Z,#$10
 L17654:
         BSETW   >IoCtl12,Z,#$4000
         BCLRW   >IoCtl12,Z,#$2000
@@ -10797,7 +10797,7 @@ L176B8:
         LDAA    >IoInputs0,Z
         BITA    #$04
         BNE     L176E6
-        LDAA    <MonStatusO2Sensor4,Z
+        LDAA    <O2HeaterFlags,Z
         LDY     #$7456
 L176CE:
         BITA    $1A,Y
@@ -10977,15 +10977,15 @@ L1787E:
         BLS     L17898
         LDAB    $1A,Y
         COMB
-        ANDB    <MonStatusO2Sensor4,Z
-        STAB    <MonStatusO2Sensor4,Z
+        ANDB    <O2HeaterFlags,Z
+        STAB    <O2HeaterFlags,Z
         LDE     $000A,Y
         STAA    E,Z
 L17898:
         AIY     #$21
         CPY     #$74B9
         BLS     L1787E
-        LDAB    <MonStatusO2Sensor4,Z
+        LDAB    <O2HeaterFlags,Z
         BITB    #$F0
         BNE     L178AC
         BSET    <O2HeaterWork,Z,#$40
@@ -11012,7 +11012,7 @@ O2HeaterTest:
         LBSR    O2HeaterDiffCalc
         LDY     #$7456
 L178DC:
-        LDAA    <MonStatusO2Sensor4,Z
+        LDAA    <O2HeaterFlags,Z
         BITA    $1A,Y
         BEQ     L17900
         LDE     $0004,Y
@@ -11026,15 +11026,15 @@ L178F4:
         LDX     $12,Y
         CMPA    $00,X
         BCS     L17900
-        LDAA    <MonStatusO2Sensor4,Z
+        LDAA    <O2HeaterFlags,Z
         ORAA    $1C,Y
-        STAA    <MonStatusO2Sensor4,Z
+        STAA    <O2HeaterFlags,Z
 L17900:
         AIY     #$21
         CPY     #$74B9
         BLS     L178DC
         LDY     #$7456
-        LDAA    <MonStatusO2Sensor4,Z
+        LDAA    <O2HeaterFlags,Z
 L1790E:
         BITA    $1A,Y
         BEQ     L17916
@@ -11076,7 +11076,7 @@ L17950:
         ORAB    $1D,Y
         STAB    <O2HeaterWork,Z
 L17974:
-        LDAA    <MonStatusO2Sensor4,Z
+        LDAA    <O2HeaterFlags,Z
         BITA    $1A,Y
         BEQ     L1799E
         BITA    $1C,Y
@@ -11089,8 +11089,8 @@ L17974:
 L1798C:
         LDAB    $1A,Y
         COMB
-        ANDB    <MonStatusO2Sensor4,Z
-        STAB    <MonStatusO2Sensor4,Z
+        ANDB    <O2HeaterFlags,Z
+        STAB    <O2HeaterFlags,Z
         LDE     $000A,Y
         LDAB    >O2HeaterSample,Z
         STAB    E,Z
@@ -11098,7 +11098,7 @@ L1799E:
         AIY     #$21
         CPY     #$74B9
         BLS     L17950
-        LDAB    <MonStatusO2Sensor4,Z
+        LDAB    <O2HeaterFlags,Z
         BITB    #$F0
         BNE     L179B2
         BSET    <O2HeaterWork,Z,#$40
@@ -11124,7 +11124,7 @@ L179D6:
 O2HeaterSampleStore:
         LDY     #$7456
 L179DC:
-        LDAA    <MonStatusO2Sensor4,Z
+        LDAA    <O2HeaterFlags,Z
         BITA    $1A,Y
         BEQ     L17A04
         LDE     $0004,Y
@@ -11148,7 +11148,7 @@ L17A04:
         BRA     L17A32
 L17A0E:
         LDY     #$7456
-        LDAA    <MonStatusO2Sensor4,Z
+        LDAA    <O2HeaterFlags,Z
 L17A14:
         BITA    $1A,Y
         BEQ     L17A24
@@ -11176,7 +11176,7 @@ O2HeaterResult:
 L17A3A:
         LDY     #$7456
 L17A3E:
-        LDAA    <MonStatusO2Sensor4,Z
+        LDAA    <O2HeaterFlags,Z
         BITA    $1A,Y
         BEQ     L17AB0
         LDE     $0000,Y
@@ -11221,8 +11221,8 @@ L17A9A:
         STAA    $A3,Z
         LDAA    $1A,Y
         COMA
-        ANDA    <MonStatusO2Sensor4,Z
-        STAA    <MonStatusO2Sensor4,Z
+        ANDA    <O2HeaterFlags,Z
+        STAA    <O2HeaterFlags,Z
         CLRA
         LDE     $000A,Y
         STAA    E,Z
@@ -11234,7 +11234,7 @@ L17AB0:
         CMPB    $256E
         BLS     L17ADE
         LDY     #$7456
-        LDAA    <MonStatusO2Sensor4,Z
+        LDAA    <O2HeaterFlags,Z
 L17AC8:
         BITA    $1A,Y
         BEQ     L17AD4
@@ -11248,7 +11248,7 @@ L17AD4:
         BLS     L17AC8
         BRA     L17AE4
 L17ADE:
-        LDAB    <MonStatusO2Sensor4,Z
+        LDAB    <O2HeaterFlags,Z
         BITB    #$F0
         BNE     L17AE8
 L17AE4:
@@ -13447,12 +13447,12 @@ L1923E:
         LDAA    #$FF
 L1924E:
         STAA    E,X
-        LDAA    $0229,Z
+        LDAA    >MisfireTotalA,Z
         ABA
         BCC     L1925A
         LDAA    #$FF
 L1925A:
-        STAA    $0229,Z
+        STAA    >MisfireTotalA,Z
         LDAB    $FF,Z
         LDAA    E,Y
         ABA
@@ -13460,27 +13460,27 @@ L1925A:
         LDAA    #$FF
 L19268:
         STAA    E,Y
-        LDAA    >MisfireCount2,Z
+        LDAA    >MisfireTotalB,Z
         ABA
         BCC     L19274
         LDAA    #$FF
 L19274:
-        STAA    >MisfireCount2,Z
+        STAA    >MisfireTotalB,Z
         BRCLR   <MonRecordB7,Z,#$04,L1929C
         LDAB    <Temp4FE,Z
-        LDAA    >MisfireCount61C,Z
+        LDAA    >MisfireTotalC,Z
         ABA
         BCC     L19288
         LDAA    #$FF
 L19288:
-        STAA    >MisfireCount61C,Z
+        STAA    >MisfireTotalC,Z
         LDAB    $FF,Z
-        LDAA    >MisfireCount61D,Z
+        LDAA    >MisfireTotalD,Z
         ABA
         BCC     L19298
         LDAA    #$FF
 L19298:
-        STAA    >MisfireCount61D,Z
+        STAA    >MisfireTotalD,Z
 L1929C:
         LDAB    >MisfireWork628,Z
         ORAB    $F1,Z
@@ -13494,12 +13494,12 @@ L1929C:
 L192B8:
         BRA     L192D2
 L192BA:
-        CLR     $023C,Z
-        CLR     $023D,Z
-        CLR     $023B,Z
+        CLR     >MisfireRecentA,Z
+        CLR     >MisfireRecentB,Z
+        CLR     >MisfireRpmDropCount,Z
         CLR     $023A,Z
-        CLR     $022C,Z
-        CLR     $0238,Z
+        CLR     >MisfireRecentC,Z
+        CLR     >MisfireRecentD,Z
 L192D2:
         RTS
 
@@ -13512,14 +13512,14 @@ MisfireCount:
         CMPA    #$64
         LBCS    L19432
         BCLR    >MisfireFlags2,Z,#$10                    ; bit 4: misfire count limit reached (MisfireCountLimit, MisfireCount); closed loop and fuel system status read it
-        LDAA    $0229,Z
-        SUBA    $023C,Z
+        LDAA    >MisfireTotalA,Z
+        SUBA    >MisfireRecentA,Z
         BCC     L192EE
         CLRA
 L192EE:
         CMPA    $26E6
         BLS     L1934A
-        BSET    >MisfireRecFlags2,Z,#$80
+        BSET    >MisfireCylFailA,Z,#$80                  ; bit 7: window A failed: weighted misfire total minus the recent counts above $26E6 (MisfireCount)
         BSET    >MisfireFlags2,Z,#$10                    ; bit 4: misfire count limit reached (MisfireCountLimit, MisfireCount); closed loop and fuel system status read it
         BSET    <MonStatusMisfire,Z,#$59
         BSET    <DiagStatusFlags,Z,#$10                  ; bit 4: misfire record taken (MisfireCount), cleared by DiagModeTimer
@@ -13527,45 +13527,45 @@ L192EE:
         LDAA    #$80
         STAA    <MonRecordB4,Z
         CLR     >MisfireEvents2,Z
-        CLR     $0236,Z
-        CLR     >MisfireCount61C,Z
-        CLR     >MisfireCount61D,Z
-        CLR     $022C,Z
-        CLR     $0238,Z
+        CLR     >MisfireWindowsD,Z
+        CLR     >MisfireTotalC,Z
+        CLR     >MisfireTotalD,Z
+        CLR     >MisfireRecentC,Z
+        CLR     >MisfireRecentD,Z
         TZX
         LDX     #$8222
         TZY
         LDY     #$822D
         LDAB    $26E7
         JSR     MisfireCylMarkByte
-        LDAB    >MisfireRecFlags2,Z
+        LDAB    >MisfireCylFailA,Z
         ANDB    #$3F
         LBSR    CountBits
         CMPA    #$01
         BEQ     L1934A
-        BSET    >MisfireRecFlags2,Z,#$40
+        BSET    >MisfireCylFailA,Z,#$40                  ; bit 6: more than one cylinder marked in bits 5-0 (MisfireCount)
 L1934A:
-        BRSET   >MisfireRecFlags2,Z,#$80,L19354
+        BRSET   >MisfireCylFailA,Z,#$80,L19354           ; bit 7: window A failed: weighted misfire total minus the recent counts above $26E6 (MisfireCount)
         BCLR    <DiagStatusFlags,Z,#$10                  ; bit 4: misfire record taken (MisfireCount), cleared by DiagModeTimer
 L19354:
         CLR     >MisfireWork628,Z
         CLR     $023A,Z
         CLR     >MisfireEvents,Z
-        CLR     $0229,Z
-        CLR     $023C,Z
-        CLR     >MisfireRecFlags,Z
-        CLR     >Misfire613,Z
-        CLR     >Misfire614,Z
-        CLR     >Misfire615,Z
-        CLR     >Misfire616,Z
-        CLR     >Misfire617,Z
+        CLR     >MisfireTotalA,Z
+        CLR     >MisfireRecentA,Z
+        CLR     >MisfireCylA0,Z
+        CLR     >MisfireCylA1,Z
+        CLR     >MisfireCylA2,Z
+        CLR     >MisfireCylA3,Z
+        CLR     >MisfireCylA4,Z
+        CLR     >MisfireCylA5,Z
         BCLR    <MonRecordB7,Z,#$10
-        INC     >MisfireCount61A,Z
-        LDAB    >MisfireCount61A,Z
+        INC     >MisfireWindowsB,Z
+        LDAB    >MisfireWindowsB,Z
         CMPB    #$05
         LBCS    L19432
-        LDAA    >MisfireCount2,Z
-        SUBA    $023D,Z
+        LDAA    >MisfireTotalB,Z
+        SUBA    >MisfireRecentB,Z
         BCC     L1939E
         CLRA
 L1939E:
@@ -13574,14 +13574,14 @@ L1939E:
         CMPA    >MisfireCountLimitCat
 L193AC:
         BLS     L1940E
-        BSET    $0239,Z,#$80
+        BSET    >MisfireCylFailB,Z,#$80                  ; bit 7: window B failed: weighted misfire total minus the recent counts above MisfireCountLimitCat (MisfireCountLimitAlt with MisfireFlags bit 5) (MisfireCount)
         BSET    <MonRecordB7,Z,#$08
         CLR     >MisfireEvents2,Z
-        CLR     $0236,Z
-        CLR     >MisfireCount61C,Z
-        CLR     >MisfireCount61D,Z
-        CLR     $022C,Z
-        CLR     $0238,Z
+        CLR     >MisfireWindowsD,Z
+        CLR     >MisfireTotalC,Z
+        CLR     >MisfireTotalD,Z
+        CLR     >MisfireRecentC,Z
+        CLR     >MisfireRecentD,Z
         LDAA    #$80
         STAA    <MonRecordB4,Z
         BRSET   >MisfireFlags2,Z,#$20,L1940E
@@ -13596,22 +13596,22 @@ L193E8:
         LDY     #$8239
         LDAB    >MisfireWindowCat
         JSR     MisfireCylMarkByte
-        LDAB    $0239,Z
+        LDAB    >MisfireCylFailB,Z
         ANDB    #$3F
         LBSR    CountBits
         CMPA    #$01
         BEQ     L1940E
-        BSET    $0239,Z,#$40
+        BSET    >MisfireCylFailB,Z,#$40                  ; bit 6: more than one cylinder marked in bits 5-0 (MisfireCount)
 L1940E:
-        CLR     >MisfireCount61A,Z
-        CLR     >MisfireCount2,Z
-        CLR     $023D,Z
-        CLR     $022E,Z
-        CLR     $022F,Z
-        CLR     $0230,Z
-        CLR     $0231,Z
-        CLR     >Misfire618,Z
-        CLR     >MisfireRecFlags3,Z
+        CLR     >MisfireWindowsB,Z
+        CLR     >MisfireTotalB,Z
+        CLR     >MisfireRecentB,Z
+        CLR     >MisfireCylB0,Z
+        CLR     >MisfireCylB1,Z
+        CLR     >MisfireCylB2,Z
+        CLR     >MisfireCylB3,Z
+        CLR     >MisfireCylB4,Z
+        CLR     >MisfireCylB5,Z
 L19432:
         LDAA    <MonRecordB7,Z
         BITA    #$04
@@ -13624,8 +13624,8 @@ L19432:
         LDAA    >MisfireEvents2,Z
         CMPA    #$64
         BCS     L194AE
-        LDAA    >MisfireCount61C,Z
-        SUBA    $022C,Z
+        LDAA    >MisfireTotalC,Z
+        SUBA    >MisfireRecentC,Z
         BCC     L19456
         CLRA
 L19456:
@@ -13635,14 +13635,14 @@ L19456:
         STAA    <MonRecordB4,Z
 L19460:
         CLR     >MisfireEvents2,Z
-        CLR     >MisfireCount61C,Z
-        CLR     $022C,Z
-        INC     $0236,Z
-        LDAA    $0236,Z
+        CLR     >MisfireTotalC,Z
+        CLR     >MisfireRecentC,Z
+        INC     >MisfireWindowsD,Z
+        LDAA    >MisfireWindowsD,Z
         CMPA    #$05
         BCS     L194AE
-        LDAA    >MisfireCount61D,Z
-        SUBA    $0238,Z
+        LDAA    >MisfireTotalD,Z
+        SUBA    >MisfireRecentD,Z
         BCC     L19484
         CLRA
 L19484:
@@ -13663,9 +13663,9 @@ L1949C:
         STAB    <MonRecordB4,Z
         BSET    <MonStatusMisfire,Z,#$40
 L194A2:
-        CLR     $0236,Z
-        CLR     >MisfireCount61D,Z
-        CLR     $0238,Z
+        CLR     >MisfireWindowsD,Z
+        CLR     >MisfireTotalD,Z
+        CLR     >MisfireRecentD,Z
 L194AE:
         RTS
 
@@ -13696,12 +13696,12 @@ L194E4:
         LBLS    L195A6
         CPD     $26C7
         LBLS    L195A6
-        LDAA    $023B,Z
+        LDAA    >MisfireRpmDropCount,Z
         INCA
         BNE     L19502
         LDAA    #$FF
 L19502:
-        STAA    $023B,Z
+        STAA    >MisfireRpmDropCount,Z
         CMPA    $26C6
         LBLS    L195A6
         BRCLR   >Temp4F0,Z,#$01,L195AA
@@ -13717,42 +13717,42 @@ L19502:
         SDE
         BCS     L195A6
         BSET    >MisfireFlags5,Z,#$40                    ; bit 6: throttle opened: misfire transient hold (MisfireTransient)
-        LDAA    $0229,Z
-        SUBA    $023C,Z
+        LDAA    >MisfireTotalA,Z
+        SUBA    >MisfireRecentA,Z
         BCC     L19546
         CLRA
 L19546:
-        STAA    $0229,Z
-        LDAA    >MisfireCount2,Z
-        SUBA    $023D,Z
+        STAA    >MisfireTotalA,Z
+        LDAA    >MisfireTotalB,Z
+        SUBA    >MisfireRecentB,Z
         BCC     L19556
         CLRA
 L19556:
-        STAA    >MisfireCount2,Z
+        STAA    >MisfireTotalB,Z
         BRCLR   <MonRecordB7,Z,#$04,L19586
-        LDAA    >MisfireCount61C,Z
-        SUBA    $022C,Z
+        LDAA    >MisfireTotalC,Z
+        SUBA    >MisfireRecentC,Z
         BCC     L1956A
         CLRA
 L1956A:
-        STAA    >MisfireCount61C,Z
-        LDAA    >MisfireCount61D,Z
-        SUBA    $0238,Z
+        STAA    >MisfireTotalC,Z
+        LDAA    >MisfireTotalD,Z
+        SUBA    >MisfireRecentD,Z
         BCC     L1957A
         CLRA
 L1957A:
-        STAA    >MisfireCount61D,Z
-        CLR     $022C,Z
-        CLR     $0238,Z
+        STAA    >MisfireTotalD,Z
+        CLR     >MisfireRecentC,Z
+        CLR     >MisfireRecentD,Z
 L19586:
         LDAB    $26C9
         CMPB    >MisfireTransientHold,Z
         BLS     L19594
         STAB    >MisfireTransientHold,Z
 L19594:
-        CLR     $023C,Z
-        CLR     $023B,Z
-        CLR     $023D,Z
+        CLR     >MisfireRecentA,Z
+        CLR     >MisfireRpmDropCount,Z
+        CLR     >MisfireRecentB,Z
         CLR     $023A,Z
         BRA     L195AA
 L195A6:
@@ -13866,7 +13866,7 @@ L196D8:
         BRSET   >MisfireFlags,Z,#$20,L196EA              ; bit 5: crankshaft change above the noise level while closed-loop monitoring allows it (MisfireTransient)
         TST     >MisfireEvents,Z
         BNE     L196FA
-        TST     >MisfireCount61A,Z
+        TST     >MisfireWindowsB,Z
         BNE     L196FA
 L196EA:
         LDE     >MisfireChangeFiltered,Z
@@ -14166,34 +14166,34 @@ MisfireReset:
         CLRW    >MisfireReset5DE,Z
         CLRW    >MisfireNoisePeak,Z
         CLRW    >MisfireNoiseLevel,Z
-        CLR     >MisfireRecFlags,Z
-        CLR     >Misfire613,Z
-        CLR     >Misfire614,Z
-        CLR     >Misfire615,Z
-        CLR     >Misfire616,Z
-        CLR     >Misfire617,Z
+        CLR     >MisfireCylA0,Z
+        CLR     >MisfireCylA1,Z
+        CLR     >MisfireCylA2,Z
+        CLR     >MisfireCylA3,Z
+        CLR     >MisfireCylA4,Z
+        CLR     >MisfireCylA5,Z
         CLR     >MisfireEvents,Z
-        CLR     $0229,Z
+        CLR     >MisfireTotalA,Z
         CLR     >MisfireEvents2,Z
-        CLR     >MisfireCount61C,Z
-        CLR     $022C,Z
-        CLR     >MisfireRecFlags2,Z
-        CLR     $022E,Z
-        CLR     $022F,Z
-        CLR     $0230,Z
-        CLR     $0231,Z
-        CLR     >Misfire618,Z
-        CLR     >MisfireRecFlags3,Z
-        CLR     >MisfireCount2,Z
-        CLR     >MisfireCount61A,Z
-        CLR     $0236,Z
-        CLR     >MisfireCount61D,Z
-        CLR     $0238,Z
-        CLR     $0239,Z
+        CLR     >MisfireTotalC,Z
+        CLR     >MisfireRecentC,Z
+        CLR     >MisfireCylFailA,Z
+        CLR     >MisfireCylB0,Z
+        CLR     >MisfireCylB1,Z
+        CLR     >MisfireCylB2,Z
+        CLR     >MisfireCylB3,Z
+        CLR     >MisfireCylB4,Z
+        CLR     >MisfireCylB5,Z
+        CLR     >MisfireTotalB,Z
+        CLR     >MisfireWindowsB,Z
+        CLR     >MisfireWindowsD,Z
+        CLR     >MisfireTotalD,Z
+        CLR     >MisfireRecentD,Z
+        CLR     >MisfireCylFailB,Z
         CLR     $023A,Z
-        CLR     $023B,Z
-        CLR     $023C,Z
-        CLR     $023D,Z
+        CLR     >MisfireRpmDropCount,Z
+        CLR     >MisfireRecentA,Z
+        CLR     >MisfireRecentB,Z
         CLR     >MisfireTransient61F,Z
         CLR     >MisfireLoad,Z
         CLR     >MisfireEnable,Z
@@ -21683,10 +21683,10 @@ L1F354:
         BSET    >Scratch7,Z,#$06
         LDY     #$F14A
         BRSET   >MisfireFlags,Z,#$40,L1F3A2              ; bit 6: misfire record active; cleared with the records (MisfireFaultRecord, ObdFaultAging, ObdClearCodes)
-        LDAA    $0239,Z
+        LDAA    >MisfireCylFailB,Z
         BITA    #$80
         BNE     L1F36E
-        LDAA    >MisfireRecFlags2,Z
+        LDAA    >MisfireCylFailA,Z
 L1F36E:
         LDY     #$F13C
         BITA    #$40

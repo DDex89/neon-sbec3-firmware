@@ -117,9 +117,7 @@ FaultMem17       equ $008F        ; $F808F
 ;                 bit 2: P0309
 ;                 bit 1: P0308
 ;                 bit 0: P0307
-MonStatusO2Sensor4 equ $00AC        ; $F80AC
-;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 10) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
-;                 bit 4: P0161 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+O2HeaterFlags    equ $00AC        ; $F80AC
 O2HeaterWork     equ $00AD        ; $F80AD
 O2HeaterTimer    equ $00AE        ; $F80AE
 O2Heater10C      equ $00B0        ; $F80B0
@@ -650,20 +648,49 @@ MisfireReset5DE  equ $0232        ; $F8232
 IdleMapIacFlag   equ $0234        ; $F8234
 MisfireThreshValue equ $0236        ; $F8236
 MisfireThreshold5E4 equ $0238        ; $F8238
-MisfireRecFlags  equ $023A        ; $F823A
+MisfireCylA0     equ $023A        ; $F823A
+MisfireCylA1     equ $023B        ; $F823B
+MisfireCylA2     equ $023C        ; $F823C
+MisfireCylA3     equ $023D        ; $F823D
+MisfireCylA4     equ $023E        ; $F823E
+MisfireCylA5     equ $023F        ; $F823F
 MisfireEvents    equ $0240        ; $F8240
-MisfireCount2    equ $0241        ; $F8241
+MisfireTotalA    equ $0241        ; $F8241
 MisfireEvents2   equ $0242        ; $F8242
-Misfire614       equ $0246        ; $F8246
-Misfire615       equ $0247        ; $F8247
-Misfire616       equ $0248        ; $F8248
-Misfire617       equ $0249        ; $F8249
-Misfire618       equ $024A        ; $F824A
-MisfireCount61A  equ $024D        ; $F824D
-MisfireCount61C  equ $024E        ; $F824E
-MisfireCount61D  equ $024F        ; $F824F
-MisfireRecFlags2 equ $0251        ; $F8251
-Misfire613       equ $0255        ; $F8255
+MisfireTotalC    equ $0243        ; $F8243
+MisfireRecentC   equ $0244        ; $F8244
+MisfireCylFailA  equ $0245        ; $F8245
+;                 bit 7: window A failed: weighted misfire total minus the recent counts above the window A limit (MisfireCount)
+;                 bit 6: more than one cylinder marked in bits 5-0 (MisfireCount)
+;                 bit 5: cylinder index 5: its window A count reached the window A cylinder limit (MisfireCylMarkByte)
+;                 bit 4: cylinder index 4: its window A count reached the window A cylinder limit (MisfireCylMarkByte)
+;                 bit 3: cylinder index 3: its window A count reached the window A cylinder limit (MisfireCylMarkByte)
+;                 bit 2: cylinder index 2: its window A count reached the window A cylinder limit (MisfireCylMarkByte)
+;                 bit 1: cylinder index 1: its window A count reached the window A cylinder limit (MisfireCylMarkByte)
+;                 bit 0: cylinder index 0: its window A count reached the window A cylinder limit (MisfireCylMarkByte)
+MisfireCylB0     equ $0246        ; $F8246
+MisfireCylB1     equ $0247        ; $F8247
+MisfireCylB2     equ $0248        ; $F8248
+MisfireCylB3     equ $0249        ; $F8249
+MisfireCylB4     equ $024A        ; $F824A
+MisfireCylB5     equ $024B        ; $F824B
+MisfireTotalB    equ $024C        ; $F824C
+MisfireWindowsB  equ $024D        ; $F824D
+MisfireWindowsD  equ $024E        ; $F824E
+MisfireTotalD    equ $024F        ; $F824F
+MisfireRecentD   equ $0250        ; $F8250
+MisfireCylFailB  equ $0251        ; $F8251
+;                 bit 7: window B failed: weighted misfire total minus the recent counts above MisfireCountLimitCat (MisfireCountLimitAlt with MisfireFlags bit 5) (MisfireCount)
+;                 bit 6: more than one cylinder marked in bits 5-0 (MisfireCount)
+;                 bit 5: cylinder index 5: its window B count reached MisfireWindowCat (MisfireCylMarkByte)
+;                 bit 4: cylinder index 4: its window B count reached MisfireWindowCat (MisfireCylMarkByte)
+;                 bit 3: cylinder index 3: its window B count reached MisfireWindowCat (MisfireCylMarkByte)
+;                 bit 2: cylinder index 2: its window B count reached MisfireWindowCat (MisfireCylMarkByte)
+;                 bit 1: cylinder index 1: its window B count reached MisfireWindowCat (MisfireCylMarkByte)
+;                 bit 0: cylinder index 0: its window B count reached MisfireWindowCat (MisfireCylMarkByte)
+MisfireRpmDropCount equ $0253        ; $F8253
+MisfireRecentA   equ $0254        ; $F8254
+MisfireRecentB   equ $0255        ; $F8255
 MisfireTransient61F equ $0256        ; $F8256
 MisfireLoad      equ $0257        ; $F8257
 MisfireEnable    equ $0258        ; $F8258
@@ -766,8 +793,8 @@ LdpVacLowTotal   equ $02C4        ; $F82C4
 O2TestFlags      equ $02C6        ; $F82C6
 ;                 bit 7: O2 idle monitor pass done this main loop pass (O2IdleMonitor, cleared by ObdMonitorMain)
 ;                 bit 6: O2 idle monitor with the idle target raised (O2IdleMonitor)
-;                 bit 5: bank 1 O2 learn cells ($803F-$804C on 04887050; other addresses here) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 4 when the learn cells are written again
-;                 bit 4: bank 2 O2 learn cells ($8050-$805D on 04887050; other addresses here) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 5 when the learn cells are written again (in 05293190AC: O2 activity test running: heater/output switched (O2ActivityWarm))
+;                 bit 5: bank 1 O2 learn cells ($803F-$804C on 04887050; other addresses here) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 4 when the learn cells are written again (05293190AC keeps this as O2ResetFlags bit 1, restart closed-loop learning)
+;                 bit 4: bank 2 O2 learn cells ($8050-$805D on 04887050; other addresses here) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 5 when the learn cells are written again (05293190AC keeps this as O2ResetFlags bit 0, restart closed-loop learning; its O2TestFlags bit 4 is: O2 activity test running: heater/output switched (O2ActivityWarm))
 ;                 bit 3: previous state of bit 3 of O2Bank1Flags (O2Bank2Flags for bank 2), kept for edge counting: PurgeRampControl counts PurgeTrimCount on each rising edge (in 05293190AC: O2 activity test step bit (O2ActivityWarm))
 ;                 bit 2: set by O2ActivityWarm when an O2 count reaches $15; cleared by O2ActivityWarm when its conditions fail (engine stopped, decel lean, early or cold) and by O2HighVoltMonitor after it reports; both skip their check while set, MonTaskC also tests it; meaning open (in 05293190AC: O2 activity test step bit (O2ActivityWarm))
 ;                 bit 1: O2 no-activity check (cold) done: O2NoActivityCold sets it and then skips (in 05293190AC: O2 activity test step bit (O2ActivityWarm))
