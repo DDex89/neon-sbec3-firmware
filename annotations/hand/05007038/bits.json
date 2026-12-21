@@ -297,5 +297,35 @@
   "4": "never set in family C: only a diagnostic command clears it with bits 5-3 (the code after SciSendByte; DiagRunRamCode in 05293190AC) (in 05293190AC: flex adaptive cell raised (FlexCellCheck); O2CellUpdate reads it)",
   "1": "with bit 0: count of resets while bit 2 was set, held at 2 (Reset) (in 05293190AC: cleared when the flex sensor start value is averaged (FlexSensorCheck))",
   "0": "with bit 1: count of resets while bit 2 was set, held at 2 (Reset) (in 05293190AC: cleared when the flex sensor start value is averaged (FlexSensorCheck))"
+ },
+ "MisfireCylFailA": {
+  "7": "window A failed: weighted misfire total above $293D (MisfireCount)",
+  "6": "more than one cylinder marked in bits 5-0 (MisfireCount)",
+  "5": "cylinder index 5: its window A count reached $293E (MisfireCylMarkByte)",
+  "4": "cylinder index 4: its window A count reached $293E (MisfireCylMarkByte)",
+  "3": "cylinder index 3: its window A count reached $293E (MisfireCylMarkByte)",
+  "2": "cylinder index 2: its window A count reached $293E (MisfireCylMarkByte)",
+  "1": "cylinder index 1: its window A count reached $293E (MisfireCylMarkByte)",
+  "0": "cylinder index 0: its window A count reached $293E (MisfireCylMarkByte)"
+ },
+ "MisfireCylFailB": {
+  "7": "window B failed: weighted misfire total above MisfireCountLimitCat (MisfireCountLimitAlt with MisfireFlags bit 5) (MisfireCount)",
+  "6": "more than one cylinder marked in bits 5-0 (MisfireCount)",
+  "5": "cylinder index 5: its window B count reached MisfireWindowCat (MisfireCylMarkByte)",
+  "4": "cylinder index 4: its window B count reached MisfireWindowCat (MisfireCylMarkByte)",
+  "3": "cylinder index 3: its window B count reached MisfireWindowCat (MisfireCylMarkByte)",
+  "2": "cylinder index 2: its window B count reached MisfireWindowCat (MisfireCylMarkByte)",
+  "1": "cylinder index 1: its window B count reached MisfireWindowCat (MisfireCylMarkByte)",
+  "0": "cylinder index 0: its window B count reached MisfireWindowCat (MisfireCylMarkByte)"
+ },
+ "MisfireCylFailAlt": {
+  "7": "set by ClosedLoopMonTimer with MonData645 bit 6 when MisfireThreshold634 is below ClosedLoop639 in its timed window (ClosedLoopMonFlags bit 6 path); meaning open",
+  "6": "more than one cylinder marked in bits 5-0 (MisfireCount, ClosedLoopMonFlags bit 6 path)",
+  "5": "cylinder index 5: its window A count (ClosedLoopMonFlags bit 6 path) reached Misfire63E (MisfireCylMarkByte)",
+  "4": "cylinder index 4: its window A count (ClosedLoopMonFlags bit 6 path) reached Misfire63E (MisfireCylMarkByte)",
+  "3": "cylinder index 3: its window A count (ClosedLoopMonFlags bit 6 path) reached Misfire63E (MisfireCylMarkByte)",
+  "2": "cylinder index 2: its window A count (ClosedLoopMonFlags bit 6 path) reached Misfire63E (MisfireCylMarkByte)",
+  "1": "cylinder index 1: its window A count (ClosedLoopMonFlags bit 6 path) reached Misfire63E (MisfireCylMarkByte)",
+  "0": "cylinder index 0: its window A count (ClosedLoopMonFlags bit 6 path) reached Misfire63E (MisfireCylMarkByte)"
  }
 }

@@ -174,4 +174,12 @@ IRQ и завершение полного кадра остаются откр�
   имён 05269854, 05293013AC/05293014AC — по своим адресам (тот же код чтения), вместе с EgrSpark
   ($1823) и четырьмя именами подпрограмм (PurgeCellCheck, DiagStatusBits, FuelSysTooLean1/2Monitor).
   $4054 на A/B — BatteryTempAlternateCurve (было ResetCoolantInit2).
+- Семейство C (05007038/05293148AA), тот же день: счётчики пропусков названы по его собственному
+  коду (MisfireCylA0-A5 $02AA-$02AF, MisfireTotalA $02B1, MisfireTotalC $02B3, MisfireCylFailA $02B4,
+  MisfireCylB0-B5 $02B5-$02BA, MisfireTotalB/WindowsB/WindowsD/TotalD $02BB-$02BE, MisfireCylFailB
+  $02BF, только у C — MisfireCylFailAlt $0309 для ветки ClosedLoopMonFlags бит 6; «недавних» счётчиков
+  у C нет); шесть таблиц названы как на 04887050 (SparkLowSpeedCoolantDefault/Drive $203A/$2044,
+  IdleRateStep* $2090-$20B4). Не применено: у C остаются EmptyHook08872 и EmptyHook0AE60 (это пустые
+  заглушки там, где 04887050 вызывает FlexFactorApply и MtvTiming); общие имена CalcSparkD* у B и C
+  расходятся и ждут прохода по именам зажигания.
 Все образы собираются байт в байт. Меняются только комментарии и имена операндов.

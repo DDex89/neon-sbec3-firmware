@@ -1101,20 +1101,44 @@ MisfireReset5DE  equ $02A2        ; $F82A2
 IdleMapIacFlag   equ $02A4        ; $F82A4
 MisfireThreshValue equ $02A6        ; $F82A6
 MisfireThreshold5E4 equ $02A8        ; $F82A8
+MisfireCylA0     equ $02AA        ; $F82AA
+MisfireCylA1     equ $02AB        ; $F82AB
+MisfireCylA2     equ $02AC        ; $F82AC
+MisfireCylA3     equ $02AD        ; $F82AD
+MisfireCylA4     equ $02AE        ; $F82AE
+MisfireCylA5     equ $02AF        ; $F82AF
 MisfireEvents    equ $02B0        ; $F82B0
+MisfireTotalA    equ $02B1        ; $F82B1
 MisfireEvents2   equ $02B2        ; $F82B2
-MisfireRecFlags  equ $02B4        ; $F82B4
-Misfire613       equ $02B5        ; $F82B5
-Misfire614       equ $02B6        ; $F82B6
-Misfire615       equ $02B7        ; $F82B7
-Misfire616       equ $02B8        ; $F82B8
-Misfire617       equ $02B9        ; $F82B9
-Misfire618       equ $02BA        ; $F82BA
-MisfireCount2    equ $02BB        ; $F82BB
-MisfireCount61A  equ $02BC        ; $F82BC
-MisfireCount61C  equ $02BD        ; $F82BD
-MisfireCount61D  equ $02BE        ; $F82BE
-MisfireRecFlags2 equ $02BF        ; $F82BF
+MisfireTotalC    equ $02B3        ; $F82B3
+MisfireCylFailA  equ $02B4        ; $F82B4
+;                 bit 7: window A failed: weighted misfire total above $293D (MisfireCount)
+;                 bit 6: more than one cylinder marked in bits 5-0 (MisfireCount)
+;                 bit 5: cylinder index 5: its window A count reached $293E (MisfireCylMarkByte)
+;                 bit 4: cylinder index 4: its window A count reached $293E (MisfireCylMarkByte)
+;                 bit 3: cylinder index 3: its window A count reached $293E (MisfireCylMarkByte)
+;                 bit 2: cylinder index 2: its window A count reached $293E (MisfireCylMarkByte)
+;                 bit 1: cylinder index 1: its window A count reached $293E (MisfireCylMarkByte)
+;                 bit 0: cylinder index 0: its window A count reached $293E (MisfireCylMarkByte)
+MisfireCylB0     equ $02B5        ; $F82B5
+MisfireCylB1     equ $02B6        ; $F82B6
+MisfireCylB2     equ $02B7        ; $F82B7
+MisfireCylB3     equ $02B8        ; $F82B8
+MisfireCylB4     equ $02B9        ; $F82B9
+MisfireCylB5     equ $02BA        ; $F82BA
+MisfireTotalB    equ $02BB        ; $F82BB
+MisfireWindowsB  equ $02BC        ; $F82BC
+MisfireWindowsD  equ $02BD        ; $F82BD
+MisfireTotalD    equ $02BE        ; $F82BE
+MisfireCylFailB  equ $02BF        ; $F82BF
+;                 bit 7: window B failed: weighted misfire total above MisfireCountLimitCat (MisfireCountLimitAlt with MisfireFlags bit 5) (MisfireCount)
+;                 bit 6: more than one cylinder marked in bits 5-0 (MisfireCount)
+;                 bit 5: cylinder index 5: its window B count reached MisfireWindowCat (MisfireCylMarkByte)
+;                 bit 4: cylinder index 4: its window B count reached MisfireWindowCat (MisfireCylMarkByte)
+;                 bit 3: cylinder index 3: its window B count reached MisfireWindowCat (MisfireCylMarkByte)
+;                 bit 2: cylinder index 2: its window B count reached MisfireWindowCat (MisfireCylMarkByte)
+;                 bit 1: cylinder index 1: its window B count reached MisfireWindowCat (MisfireCylMarkByte)
+;                 bit 0: cylinder index 0: its window B count reached MisfireWindowCat (MisfireCylMarkByte)
 MisfireTransient61F equ $02C0        ; $F82C0
 MisfireLoad      equ $02C1        ; $F82C1
 MisfireEnable    equ $02C2        ; $F82C2
@@ -1229,7 +1253,15 @@ EventOption633   equ $0304        ; $F8304
 MisfireThreshold634 equ $0305        ; $F8305
 MisfireThreshold635 equ $0306        ; $F8306
 MisfireThreshold636 equ $0307        ; $F8307
-MisfireRecFlags3 equ $0309        ; $F8309
+MisfireCylFailAlt equ $0309        ; $F8309
+;                 bit 7: set by ClosedLoopMonTimer with MonData645 bit 6 when MisfireThreshold634 is below ClosedLoop639 in its timed window (ClosedLoopMonFlags bit 6 path); meaning open
+;                 bit 6: more than one cylinder marked in bits 5-0 (MisfireCount, ClosedLoopMonFlags bit 6 path)
+;                 bit 5: cylinder index 5: its window A count (ClosedLoopMonFlags bit 6 path) reached Misfire63E (MisfireCylMarkByte)
+;                 bit 4: cylinder index 4: its window A count (ClosedLoopMonFlags bit 6 path) reached Misfire63E (MisfireCylMarkByte)
+;                 bit 3: cylinder index 3: its window A count (ClosedLoopMonFlags bit 6 path) reached Misfire63E (MisfireCylMarkByte)
+;                 bit 2: cylinder index 2: its window A count (ClosedLoopMonFlags bit 6 path) reached Misfire63E (MisfireCylMarkByte)
+;                 bit 1: cylinder index 1: its window A count (ClosedLoopMonFlags bit 6 path) reached Misfire63E (MisfireCylMarkByte)
+;                 bit 0: cylinder index 0: its window A count (ClosedLoopMonFlags bit 6 path) reached Misfire63E (MisfireCylMarkByte)
 ClosedLoop639    equ $030A        ; $F830A
 MisfireThreshold63A equ $030B        ; $F830B
 MisfireHoldRpmValue equ $030C        ; $F830C

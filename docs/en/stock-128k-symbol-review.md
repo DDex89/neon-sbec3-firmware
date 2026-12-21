@@ -109,4 +109,12 @@ it (neon 3d8d8c2, 66102e9 and the family C commit after them):
   names, 05293013AC/05293014AC take them at their own addresses (same readers), with EgrSpark
   ($1823) and four routine names (PurgeCellCheck, DiagStatusBits, FuelSysTooLean1/2Monitor).
   $4054 on A/B is BatteryTempAlternateCurve (was ResetCoolantInit2).
+- Family C (05007038/05293148AA), same day: the misfire counters named from its own code
+  (MisfireCylA0-A5 $02AA-$02AF, MisfireTotalA $02B1, MisfireTotalC $02B3, MisfireCylFailA $02B4,
+  MisfireCylB0-B5 $02B5-$02BA, MisfireTotalB/WindowsB/WindowsD/TotalD $02BB-$02BE, MisfireCylFailB
+  $02BF, C-only MisfireCylFailAlt $0309 for the ClosedLoopMonFlags bit 6 path; C has no recent
+  counts); six tables named as on 04887050 (SparkLowSpeedCoolantDefault/Drive $203A/$2044,
+  IdleRateStep* $2090-$20B4). Not applied: C keeps EmptyHook08872 and EmptyHook0AE60 (they are empty
+  stubs where 04887050 calls FlexFactorApply and MtvTiming); the generic CalcSparkD* names differ
+  between B and C and wait for a spark naming pass.
 Every image rebuilds byte for byte. Comments and operand names only.

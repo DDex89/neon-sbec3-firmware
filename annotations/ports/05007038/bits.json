@@ -181,6 +181,36 @@
   "5": "engine rpm at or above the limp rpm limit: fuel cut (VacuumLeakMonitor; EventCorrections, LimitReasonCode)",
   "4": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: set with bit 5 when the limp rpm limit is reached)"
  },
+ "MisfireCylFailA": {
+  "7": "window A failed: weighted misfire total above $293D (MisfireCount)",
+  "6": "more than one cylinder marked in bits 5-0 (MisfireCount)",
+  "5": "cylinder index 5: its window A count reached $293E (MisfireCylMarkByte)",
+  "4": "cylinder index 4: its window A count reached $293E (MisfireCylMarkByte)",
+  "3": "cylinder index 3: its window A count reached $293E (MisfireCylMarkByte)",
+  "2": "cylinder index 2: its window A count reached $293E (MisfireCylMarkByte)",
+  "1": "cylinder index 1: its window A count reached $293E (MisfireCylMarkByte)",
+  "0": "cylinder index 0: its window A count reached $293E (MisfireCylMarkByte)"
+ },
+ "MisfireCylFailAlt": {
+  "7": "set by ClosedLoopMonTimer with MonData645 bit 6 when MisfireThreshold634 is below ClosedLoop639 in its timed window (ClosedLoopMonFlags bit 6 path); meaning open",
+  "6": "more than one cylinder marked in bits 5-0 (MisfireCount, ClosedLoopMonFlags bit 6 path)",
+  "5": "cylinder index 5: its window A count (ClosedLoopMonFlags bit 6 path) reached Misfire63E (MisfireCylMarkByte)",
+  "4": "cylinder index 4: its window A count (ClosedLoopMonFlags bit 6 path) reached Misfire63E (MisfireCylMarkByte)",
+  "3": "cylinder index 3: its window A count (ClosedLoopMonFlags bit 6 path) reached Misfire63E (MisfireCylMarkByte)",
+  "2": "cylinder index 2: its window A count (ClosedLoopMonFlags bit 6 path) reached Misfire63E (MisfireCylMarkByte)",
+  "1": "cylinder index 1: its window A count (ClosedLoopMonFlags bit 6 path) reached Misfire63E (MisfireCylMarkByte)",
+  "0": "cylinder index 0: its window A count (ClosedLoopMonFlags bit 6 path) reached Misfire63E (MisfireCylMarkByte)"
+ },
+ "MisfireCylFailB": {
+  "7": "window B failed: weighted misfire total above MisfireCountLimitCat (MisfireCountLimitAlt with MisfireFlags bit 5) (MisfireCount)",
+  "6": "more than one cylinder marked in bits 5-0 (MisfireCount)",
+  "5": "cylinder index 5: its window B count reached MisfireWindowCat (MisfireCylMarkByte)",
+  "4": "cylinder index 4: its window B count reached MisfireWindowCat (MisfireCylMarkByte)",
+  "3": "cylinder index 3: its window B count reached MisfireWindowCat (MisfireCylMarkByte)",
+  "2": "cylinder index 2: its window B count reached MisfireWindowCat (MisfireCylMarkByte)",
+  "1": "cylinder index 1: its window B count reached MisfireWindowCat (MisfireCylMarkByte)",
+  "0": "cylinder index 0: its window B count reached MisfireWindowCat (MisfireCylMarkByte)"
+ },
  "MisfireFlags": {
   "7": "misfire deviation armed (MisfireDeviation, from MisfireFlags4 bit 1)",
   "6": "misfire record active; cleared with the records (MisfireFaultRecord, ObdFaultAging, ObdClearCodes)",

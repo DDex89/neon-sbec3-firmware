@@ -13561,12 +13561,12 @@ L18F0E:
         LDAA    #$FF
 L18F20:
         STAA    E,X
-        LDAA    $02B1,Z
+        LDAA    >MisfireTotalA,Z
         ABA
         BCC     L18F2C
         LDAA    #$FF
 L18F2C:
-        STAA    $02B1,Z
+        STAA    >MisfireTotalA,Z
         LDAB    >Temp4FF,Z
         LDAA    E,Y
         ABA
@@ -13574,27 +13574,27 @@ L18F2C:
         LDAA    #$FF
 L18F3C:
         STAA    E,Y
-        LDAA    >MisfireCount2,Z
+        LDAA    >MisfireTotalB,Z
         ABA
         BCC     L18F48
         LDAA    #$FF
 L18F48:
-        STAA    >MisfireCount2,Z
+        STAA    >MisfireTotalB,Z
         BRCLR   <MonRecordB7,Z,#$04,L18F74
         LDAB    >Temp4FE,Z
-        LDAA    $02B3,Z
+        LDAA    >MisfireTotalC,Z
         ABA
         BCC     L18F5E
         LDAA    #$FF
 L18F5E:
-        STAA    $02B3,Z
+        STAA    >MisfireTotalC,Z
         LDAB    >Temp4FF,Z
-        LDAA    >MisfireCount61D,Z
+        LDAA    >MisfireTotalD,Z
         ABA
         BCC     L18F70
         LDAA    #$FF
 L18F70:
-        STAA    >MisfireCount61D,Z
+        STAA    >MisfireTotalD,Z
 L18F74:
         LDAB    >MisfireWork628,Z
         ORAB    >MisfireThreshold4F1,Z
@@ -13657,22 +13657,22 @@ MisfireCount:
         LDY     #$8309
         LDAB    >Misfire63E,Z
         JSR     MisfireCylMarkByte
-        LDAB    >MisfireRecFlags3,Z
+        LDAB    >MisfireCylFailAlt,Z
         ANDB    #$3F
         LBSR    CountBits
         CMPA    #$01
         BLS     L19026
-        BSET    >MisfireRecFlags3,Z,#$40
+        BSET    >MisfireCylFailAlt,Z,#$40                ; bit 6: more than one cylinder marked in bits 5-0 (MisfireCount, ClosedLoopMonFlags bit 6 path)
 L19026:
-        LDAA    >MisfireRecFlags3,Z
+        LDAA    >MisfireCylFailAlt,Z
         STAA    <MisfireRecordDD,Z
         BSET    <MonStatusMisfire,Z,#$49
         BRA     L1909A
 L19032:
-        LDAA    $02B1,Z
+        LDAA    >MisfireTotalA,Z
         CMPA    $293D
         BCS     L19090
-        BSET    >MisfireRecFlags,Z,#$80
+        BSET    >MisfireCylFailA,Z,#$80                  ; bit 7: window A failed: weighted misfire total above $293D (MisfireCount)
         BSET    >MisfireFlags2,Z,#$10                    ; bit 4: misfire count limit reached (MisfireCountLimit, MisfireCount); closed loop and fuel system status read it
         BSET    <MonStatusMisfire,Z,#$49
         BSET    >DiagStatusFlags,Z,#$18                  ; bit 4: misfire record taken (MisfireCount), cleared by DiagModeTimer; bit 3: misfire record taken (MisfireCount), cleared by ClearMilRequestState and DiagModeTimer
@@ -13680,57 +13680,57 @@ L19032:
         LDAA    #$80
         STAA    <MonRecordB4,Z
         CLR     >MisfireEvents2,Z
-        CLR     >MisfireCount61C,Z
-        CLR     $02B3,Z
-        CLR     >MisfireCount61D,Z
+        CLR     >MisfireWindowsD,Z
+        CLR     >MisfireTotalC,Z
+        CLR     >MisfireTotalD,Z
         TZX
         LDX     #$82AA
         TZY
         LDY     #$82B4
         LDAB    $293E
         JSR     MisfireCylMarkByte
-        LDAB    >MisfireRecFlags,Z
+        LDAB    >MisfireCylFailA,Z
         ANDB    #$3F
         LBSR    CountBits
         CMPA    #$01
         BLS     L1908A
-        BSET    >MisfireRecFlags,Z,#$40
+        BSET    >MisfireCylFailA,Z,#$40                  ; bit 6: more than one cylinder marked in bits 5-0 (MisfireCount)
 L1908A:
-        LDAA    >MisfireRecFlags,Z
+        LDAA    >MisfireCylFailA,Z
         STAA    <MisfireRecordDD,Z
 L19090:
-        BRSET   >MisfireRecFlags,Z,#$80,L1909A
+        BRSET   >MisfireCylFailA,Z,#$80,L1909A           ; bit 7: window A failed: weighted misfire total above $293D (MisfireCount)
         BCLR    >DiagStatusFlags,Z,#$18                  ; bit 4: misfire record taken (MisfireCount), cleared by DiagModeTimer; bit 3: misfire record taken (MisfireCount), cleared by ClearMilRequestState and DiagModeTimer
 L1909A:
-        LDAA    $02B1,Z
+        LDAA    >MisfireTotalA,Z
         STAA    $02CD,Z
         CLR     >MisfireWork628,Z
         CLR     >MisfireEvents,Z
-        CLR     $02B1,Z
-        CLR     $02AA,Z
-        CLR     $02AB,Z
-        CLR     $02AC,Z
-        CLR     $02AD,Z
-        CLR     $02AE,Z
-        CLR     $02AF,Z
+        CLR     >MisfireTotalA,Z
+        CLR     >MisfireCylA0,Z
+        CLR     >MisfireCylA1,Z
+        CLR     >MisfireCylA2,Z
+        CLR     >MisfireCylA3,Z
+        CLR     >MisfireCylA4,Z
+        CLR     >MisfireCylA5,Z
         BCLR    <MonRecordB7,Z,#$10
-        INC     >MisfireCount61A,Z
-        LDAB    >MisfireCount61A,Z
+        INC     >MisfireWindowsB,Z
+        LDAB    >MisfireWindowsB,Z
         CMPB    #$05
         LBCS    L19178
         BRSET   >ClosedLoopMonFlags,Z,#$40,L19150        ; bit 6: run time since start past the stored limit (ClosedLoop641): misfire monitoring allowed (ClosedLoopMonTimer)
-        LDAA    >MisfireCount2,Z
+        LDAA    >MisfireTotalB,Z
         CMPA    >MisfireCountLimitAlt
         BRSET   >MisfireFlags,Z,#$20,L190F0              ; bit 5: crankshaft change above the noise level while closed-loop monitoring allows it (MisfireTransient)
         CMPA    >MisfireCountLimitCat
 L190F0:
         BCS     L19150
-        BSET    >MisfireRecFlags2,Z,#$80
+        BSET    >MisfireCylFailB,Z,#$80                  ; bit 7: window B failed: weighted misfire total above MisfireCountLimitCat (MisfireCountLimitAlt with MisfireFlags bit 5) (MisfireCount)
         BSET    <MonRecordB7,Z,#$08
         CLR     >MisfireEvents2,Z
-        CLR     >MisfireCount61C,Z
-        CLR     $02B3,Z
-        CLR     >MisfireCount61D,Z
+        CLR     >MisfireWindowsD,Z
+        CLR     >MisfireTotalC,Z
+        CLR     >MisfireTotalD,Z
         LDAA    #$80
         STAA    <MonRecordB4,Z
         BRSET   >MisfireFlags2,Z,#$20,L19150
@@ -13745,26 +13745,26 @@ L19124:
         LDY     #$82BF
         LDAB    >MisfireWindowCat
         JSR     MisfireCylMarkByte
-        LDAB    >MisfireRecFlags2,Z
+        LDAB    >MisfireCylFailB,Z
         ANDB    #$3F
         LBSR    CountBits
         CMPA    #$01
         BLS     L1914A
-        BSET    >MisfireRecFlags2,Z,#$40
+        BSET    >MisfireCylFailB,Z,#$40                  ; bit 6: more than one cylinder marked in bits 5-0 (MisfireCount)
 L1914A:
-        LDAA    >MisfireRecFlags2,Z
+        LDAA    >MisfireCylFailB,Z
         STAA    <MisfireRecordDD,Z
 L19150:
-        LDAA    >MisfireCount2,Z
+        LDAA    >MisfireTotalB,Z
         STAA    >Misfire62C,Z
-        CLR     >MisfireCount61A,Z
-        CLR     >MisfireCount2,Z
-        CLR     >Misfire613,Z
-        CLR     >Misfire614,Z
-        CLR     >Misfire615,Z
-        CLR     >Misfire616,Z
-        CLR     >Misfire617,Z
-        CLR     >Misfire618,Z
+        CLR     >MisfireWindowsB,Z
+        CLR     >MisfireTotalB,Z
+        CLR     >MisfireCylB0,Z
+        CLR     >MisfireCylB1,Z
+        CLR     >MisfireCylB2,Z
+        CLR     >MisfireCylB3,Z
+        CLR     >MisfireCylB4,Z
+        CLR     >MisfireCylB5,Z
 L19178:
         LDAA    <MonRecordB7,Z
         BITA    #$04
@@ -13777,19 +13777,19 @@ L19178:
         LDAA    >MisfireEvents2,Z
         CMPA    #$64
         BCS     L191DC
-        LDAA    $02B3,Z
+        LDAA    >MisfireTotalC,Z
         CMPA    $293D
         BCS     L1919E
         LDAA    #$80
         STAA    <MonRecordB4,Z
 L1919E:
         CLR     >MisfireEvents2,Z
-        CLR     $02B3,Z
-        INC     >MisfireCount61C,Z
-        LDAA    >MisfireCount61C,Z
+        CLR     >MisfireTotalC,Z
+        INC     >MisfireWindowsD,Z
+        LDAA    >MisfireWindowsD,Z
         CMPA    #$05
         BCS     L191DC
-        LDAA    >MisfireCount61D,Z
+        LDAA    >MisfireTotalD,Z
         CMPA    >MisfireCountLimitCat
         BCS     L191C0
         LDAB    #$80
@@ -13807,8 +13807,8 @@ L191CE:
         STAB    <MonRecordB4,Z
         BSET    <MonStatusMisfire,Z,#$40
 L191D4:
-        CLR     >MisfireCount61C,Z
-        CLR     >MisfireCount61D,Z
+        CLR     >MisfireWindowsD,Z
+        CLR     >MisfireTotalD,Z
 L191DC:
         RTS
 
@@ -13945,7 +13945,7 @@ L19348:
         BRSET   >MisfireFlags,Z,#$20,L1935A              ; bit 5: crankshaft change above the noise level while closed-loop monitoring allows it (MisfireTransient)
         TST     >MisfireEvents,Z
         BNE     L19370
-        TST     >MisfireCount61A,Z
+        TST     >MisfireWindowsB,Z
         BNE     L19370
 L1935A:
         LDE     >MisfireChangeFiltered,Z
@@ -14263,34 +14263,34 @@ MisfireReset:
         CLRW    >MisfireReset5DE,Z
         CLRW    >MisfireNoisePeak,Z
         CLRW    >MisfireNoiseLevel,Z
-        CLR     $02AA,Z
-        CLR     $02AB,Z
-        CLR     $02AC,Z
-        CLR     $02AD,Z
-        CLR     $02AE,Z
-        CLR     $02AF,Z
+        CLR     >MisfireCylA0,Z
+        CLR     >MisfireCylA1,Z
+        CLR     >MisfireCylA2,Z
+        CLR     >MisfireCylA3,Z
+        CLR     >MisfireCylA4,Z
+        CLR     >MisfireCylA5,Z
         CLR     >MisfireEvents,Z
-        CLR     $02B1,Z
+        CLR     >MisfireTotalA,Z
         CLR     >MisfireEvents2,Z
-        CLR     $02B3,Z
-        CLR     >MisfireRecFlags,Z
-        CLR     >Misfire613,Z
-        CLR     >Misfire614,Z
-        CLR     >Misfire615,Z
-        CLR     >Misfire616,Z
-        CLR     >Misfire617,Z
-        CLR     >Misfire618,Z
-        CLR     >MisfireCount2,Z
-        CLR     >MisfireCount61A,Z
-        CLR     >MisfireCount61C,Z
-        CLR     >MisfireCount61D,Z
-        CLR     >MisfireRecFlags2,Z
+        CLR     >MisfireTotalC,Z
+        CLR     >MisfireCylFailA,Z
+        CLR     >MisfireCylB0,Z
+        CLR     >MisfireCylB1,Z
+        CLR     >MisfireCylB2,Z
+        CLR     >MisfireCylB3,Z
+        CLR     >MisfireCylB4,Z
+        CLR     >MisfireCylB5,Z
+        CLR     >MisfireTotalB,Z
+        CLR     >MisfireWindowsB,Z
+        CLR     >MisfireWindowsD,Z
+        CLR     >MisfireTotalD,Z
+        CLR     >MisfireCylFailB,Z
         CLR     >MisfireTransient61F,Z
         CLR     >MisfireLoad,Z
         CLR     >MisfireEnable,Z
         CLR     >MisfireTransientHold,Z
         CLR     >MisfireFilter,Z
-        CLR     >MisfireRecFlags3,Z
+        CLR     >MisfireCylFailAlt,Z
         CLR     >MisfireFlags2,Z
         CLR     >MisfireFlags5,Z
         CLR     >MisfireFlags4,Z
@@ -19711,7 +19711,7 @@ L1CF3E:
         BRSET   >MonEnableFlags2,Z,#$20,L1CF78           ; bit 5: monitor data changed: to be written to the EEPROM (MonDataStore)
         CLR     >MonEnableFlags2,Z
         BSET    >MonEnableFlags2,Z,#$40                  ; bit 6: monitor data to be reset (set at reset and by MonEnableCheck)
-        CLR     >MisfireRecFlags3,Z
+        CLR     >MisfireCylFailAlt,Z
         BCLR    >MilRequestFlags,Z,#$03
         BRA     L1CF78
 L1CF66:
@@ -20205,7 +20205,7 @@ ClosedLoopMonTimer:
         CMPA    >ClosedLoop639,Z
         BCS     L1D4BA
         BSET    >MonData645,Z,#$40
-        BSET    >MisfireRecFlags3,Z,#$80
+        BSET    >MisfireCylFailAlt,Z,#$80                ; bit 7: set by ClosedLoopMonTimer with MonData645 bit 6 when MisfireThreshold634 is below ClosedLoop639 in its timed window (ClosedLoopMonFlags bit 6 path); meaning open
         BRA     L1D4BA
 L1D4B6:
         BCLR    >ClosedLoopMonFlags,Z,#$40               ; bit 6: run time since start past the stored limit (ClosedLoop641): misfire monitoring allowed (ClosedLoopMonTimer)
@@ -20523,11 +20523,11 @@ L1D7CA:
         BRSET   >Options0324,#$08,L1D7D8                 ; bit 3: manual transmission: the gear state, park/neutral, starter-cut and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, StarterCut, IdleRpmTarget and others); set in 05007038 and 05293148AA
         BRSET   >DriveFlags,Z,#$20,L1D7E2                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
 L1D7D8:
-        LDX     #Tab2D_203A
+        LDX     #SparkLowSpeedCoolantDefault
         JSR     Lookup2D
         BRA     L1D7EE
 L1D7E2:
-        LDX     #Tab2D_2044
+        LDX     #SparkLowSpeedCoolantDrive
         JSR     Lookup2D
         BRA     L1D7EE
 L1D7EC:
@@ -23266,7 +23266,7 @@ L1F5EE:
         LBRA    L1F6D2
 L1F5F2:
         BSET    <Scratch7,Z,#$06
-        LDAA    >MisfireRecFlags3,Z
+        LDAA    >MisfireCylFailAlt,Z
         BRSET   >ClosedLoopMonFlags,Z,#$40,L1F626        ; bit 6: run time since start past the stored limit (ClosedLoop641): misfire monitoring allowed (ClosedLoopMonTimer)
         BRCLR   >MisfireFlags,Z,#$40,L1F61A              ; bit 6: misfire record active; cleared with the records (MisfireFaultRecord, ObdFaultAging, ObdClearCodes)
         LDY     #$EFAC
@@ -23277,10 +23277,10 @@ L1F5F2:
         TBYK
         BRSET   $0003,Y,#$80,L1F6D2
 L1F61A:
-        LDAA    >MisfireRecFlags2,Z
+        LDAA    >MisfireCylFailB,Z
         BITA    #$80
         BNE     L1F626
-        LDAA    >MisfireRecFlags,Z
+        LDAA    >MisfireCylFailA,Z
 L1F626:
         BITA    #$40
         BEQ     L1F63E

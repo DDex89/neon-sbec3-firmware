@@ -380,6 +380,48 @@
    "x": "tempc",
    "y": "raw",
    "auto": false
+  },
+  "203A": {
+   "name": "SparkLowSpeedCoolantDefault",
+   "category": "Spark",
+   "x": "tempc",
+   "y": "spark",
+   "desc": "Same table as 04887050 $1A88, read by the same code (name from the 05269854 research); see the 04887050 description"
+  },
+  "2044": {
+   "name": "SparkLowSpeedCoolantDrive",
+   "category": "Spark",
+   "x": "tempc",
+   "y": "spark",
+   "desc": "Same table as 04887050 $1A92, read by the same code (name from the 05269854 research); see the 04887050 description"
+  },
+  "2090": {
+   "name": "IdleRateStepPositiveDefault",
+   "category": "Idle",
+   "x": "raw",
+   "y": "raw",
+   "desc": "Same table as 04887050 $1D7C, read by the same code (name from the 05269854 research); see the 04887050 description"
+  },
+  "209C": {
+   "name": "IdleRateStepNegativeDefault",
+   "category": "Idle",
+   "x": "raw",
+   "y": "raw",
+   "desc": "Same table as 04887050 $1D88, read by the same code (name from the 05269854 research); see the 04887050 description"
+  },
+  "20A8": {
+   "name": "IdleRateStepPositiveDrive",
+   "category": "Idle",
+   "x": "raw",
+   "y": "raw",
+   "desc": "Same table as 04887050 $1D64, read by the same code (name from the 05269854 research); see the 04887050 description"
+  },
+  "20B4": {
+   "name": "IdleRateStepNegativeDrive",
+   "category": "Idle",
+   "x": "raw",
+   "y": "raw",
+   "desc": "Same table as 04887050 $1D70, read by the same code (name from the 05269854 research); see the 04887050 description"
   }
  }
 }

@@ -3977,22 +3977,26 @@ SparkRpmFlagHyst:
         dc.b    $01                                      ; Hysteresis for SparkRpmFlagMin
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_203A ($203A): 2D table, 3 points, signed
+; SparkLowSpeedCoolantDefault ($203A): 2D table, 3 points, signed
+; Same table as 04887050 $1A88, read by the same code (name from the 05269854 research); see the 04887050 description
+; x: tempc, y: spark (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $1D7DC
 ;---------------------------------------------------------------------------------------------------
-Tab2D_203A:
+SparkLowSpeedCoolantDefault:
         dc.b    3,$20                                    ; points, flags
         dc.b    110,6, 188,0, 205,-10                    ; x, y
 
         dc.b    $FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_2044 ($2044): 2D table, 1 points, signed
+; SparkLowSpeedCoolantDrive ($2044): 2D table, 1 points, signed
+; Same table as 04887050 $1A92, read by the same code (name from the 05269854 research); see the 04887050 description
+; x: tempc, y: spark (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $1D7E6
 ;---------------------------------------------------------------------------------------------------
-Tab2D_2044:
+SparkLowSpeedCoolantDrive:
         dc.b    1,$20                                    ; points, flags
         dc.b    255,0                                    ; x, y
 
@@ -4057,44 +4061,52 @@ O2SparkTrimNegPN:
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$75,$00,$AD,$01,$04
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_2090 ($2090): 2D table, 3 points, signed
+; IdleRateStepPositiveDefault ($2090): 2D table, 3 points, signed
+; Same table as 04887050 $1D7C, read by the same code (name from the 05269854 research); see the 04887050 description
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: IdleErrorNet
 ; Read at $04998
 ;---------------------------------------------------------------------------------------------------
-Tab2D_2090:
+IdleRateStepPositiveDefault:
         dc.b    3,$20                                    ; points, flags
         dc.b    64,16, 96,8, 128,0                       ; x, y
 
         dc.b    $FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_209C ($209C): 2D table, 3 points, signed
+; IdleRateStepNegativeDefault ($209C): 2D table, 3 points, signed
+; Same table as 04887050 $1D88, read by the same code (name from the 05269854 research); see the 04887050 description
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: IdleErrorNet
 ; Read at $04998
 ;---------------------------------------------------------------------------------------------------
-Tab2D_209C:
+IdleRateStepNegativeDefault:
         dc.b    3,$20                                    ; points, flags
         dc.b    128,0, 160,-16, 192,-32                  ; x, y
 
         dc.b    $FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_20A8 ($20A8): 2D table, 1 points, signed
+; IdleRateStepPositiveDrive ($20A8): 2D table, 1 points, signed
+; Same table as 04887050 $1D64, read by the same code (name from the 05269854 research); see the 04887050 description
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: IdleErrorNet
 ; Read at $04998
 ;---------------------------------------------------------------------------------------------------
-Tab2D_20A8:
+IdleRateStepPositiveDrive:
         dc.b    1,$20                                    ; points, flags
         dc.b    255,0                                    ; x, y
 
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_20B4 ($20B4): 2D table, 1 points, signed
+; IdleRateStepNegativeDrive ($20B4): 2D table, 1 points, signed
+; Same table as 04887050 $1D70, read by the same code (name from the 05269854 research); see the 04887050 description
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: IdleErrorNet
 ; Read at $04998
 ;---------------------------------------------------------------------------------------------------
-Tab2D_20B4:
+IdleRateStepNegativeDrive:
         dc.b    1,$20                                    ; points, flags
         dc.b    255,0                                    ; x, y
 
@@ -7784,16 +7796,16 @@ L04966:
         LDAA    >IdleErrorNet,Z
         ADDA    #$80
         BMI     L04984
-        LDX     #Tab2D_2090
+        LDX     #IdleRateStepPositiveDefault
         BRSET   >Options0324,#$08,L04998                 ; bit 3: manual transmission: the gear state, park/neutral, starter-cut and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, StarterCut, IdleRpmTarget and others); set in 05007038 and 05293148AA
         BRCLR   >DriveFlags,Z,#$20,L04998                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
-        LDX     #Tab2D_20A8
+        LDX     #IdleRateStepPositiveDrive
         BRA     L04998
 L04984:
-        LDX     #Tab2D_209C
+        LDX     #IdleRateStepNegativeDefault
         BRSET   >Options0324,#$08,L04998                 ; bit 3: manual transmission: the gear state, park/neutral, starter-cut and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, StarterCut, IdleRpmTarget and others); set in 05007038 and 05293148AA
         BRCLR   >DriveFlags,Z,#$20,L04998                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
-        LDX     #Tab2D_20B4
+        LDX     #IdleRateStepNegativeDrive
 L04998:
         JSR     Lookup2D
 L0499C:
