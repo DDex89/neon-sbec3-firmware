@@ -98,6 +98,7 @@ it (neon 3d8d8c2, 66102e9 and the family C commit after them):
 - Open, to be looked at later: family C $05AC (KnockCylRetardMax) against reference
   KnockSensorCheck / 04887050 KnockSensorSignalMin; reference against family C names
   MonStatusO2Resp1/2 / MonStatusO2Sensor1/2, IoDriver6E / IoOcChan0, IdleMonTimer / PspSwitch667,
-  SwitchMonFlags / MonFlags09D (few or mixed code matches); 04887050 against 05269854: 572 RAM
-  bytes named on A are still unnamed on 05269854 at the same address (proposal, not applied).
+  SwitchMonFlags / MonFlags09D (few or mixed code matches); 04887050 against 05269854: applied on 2026-12-21, 564 RAM
+  names carried from A to the same addresses on 05269854 (identical code, at least two agreeing
+  instructions each, no conflicts); the probe now finds 738 same-named bytes and none left unnamed.
 Every image rebuilds byte for byte. Comments and operand names only.
