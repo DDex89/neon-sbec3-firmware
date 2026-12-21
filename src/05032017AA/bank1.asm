@@ -18281,13 +18281,13 @@ L1F4C6:
         BRCLR   >ADCSTAT,Z,#$80,L1F4C6                   ; bit 7: SCF: ADC sequence complete flag
         BRCLR   >Options032F,#$01,L1F4DC                 ; bit 0: knock window variant (KnockWindowInit, KnockWindowUpdate)
         LDAA    >RJURR3_L,Z
-        STAA    >KnockSampleA89,Z
+        STAA    >KnockChannel1Raw,Z
         BRA     L1F4F8
 L1F4DC:
         LDAA    >RJURR1_L,Z
-        STAA    >KnockSampleA89,Z
+        STAA    >KnockChannel1Raw,Z
         LDAB    >RJURR3_L,Z
-        STAB    >KnockSampleA8A,Z
+        STAB    >KnockChannel2Raw,Z
         BRCLR   >Options032F,#$02,L1F4F8                 ; bit 1: knock sensor variant (as bit 2)
         CBA
         BCC     L1F4F8
@@ -18306,17 +18306,17 @@ L1F50A:
         LDAB    >Map,Z
         CMPB    >KnockMapThreshold,Z
         BCC     L1F528
-        LDAA    >KnockSample6D0,Z
+        LDAA    >KnockSensorCheckCounter,Z
         DECA
         BEQ     L1F52E
 L1F528:
-        STAA    >KnockSample6D0,Z
+        STAA    >KnockSensorCheckCounter,Z
         BRA     L1F57C
 L1F52E:
-        LDAB    >KnockSampleA89,Z
-        ADDB    >KnockSample6CE,Z
+        LDAB    >KnockChannel1Raw,Z
+        ADDB    >KnockChannel1Filtered,Z
         RORB
-        STAB    >KnockSample6CE,Z
+        STAB    >KnockChannel1Filtered,Z
         CMPB    >KnockSignalMax
         BCC     L1F548
         CMPB    >KnockSensorCheck,Z
@@ -18326,10 +18326,10 @@ L1F548:
         BSET    >HwErrorFlags,Z,#$40
 L1F552:
         BRCLR   >Options032F,#$02,L1F57C                 ; bit 1: knock sensor variant (as bit 2)
-        LDAB    >KnockSampleA8A,Z
-        ADDB    >KnockSample6CF,Z
+        LDAB    >KnockChannel2Raw,Z
+        ADDB    >KnockChannel2Filtered,Z
         RORB
-        STAB    >KnockSample6CF,Z
+        STAB    >KnockChannel2Filtered,Z
         CMPB    >KnockSignalMax
         BCC     L1F572
         CMPB    >KnockSensorCheck,Z

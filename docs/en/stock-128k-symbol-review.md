@@ -91,4 +91,13 @@ it (neon 3d8d8c2, 66102e9 and the family C commit after them):
   EepromDataLow, EepromReadbackTableOffset); MisfireRecordD9 moves to $0111 (the misfire record,
   as in the race review) and $00DB is MonRecordC7; FreezeFrame00/01/0A/0C, IdleDeadband and
   FuelCorrections7E0 named.
+- Reference 05293190AC and the 256 KiB images: KnockSample6CE/6CF/6D0 and KnockSampleA89/A8A
+  are KnockChannel1/2Filtered, KnockSensorCheckCounter and KnockChannel1/2Raw, as on A/B/C.
+- 05269854: src regenerated from its current annotations (byte-identical); knock $0163/$0320/$0321
+  and the misfire counter region $0222-$023D take the 04887050 names (same layout, identical code).
+- Open, to be looked at later: family C $05AC (KnockCylRetardMax) against reference
+  KnockSensorCheck / 04887050 KnockSensorSignalMin; reference against family C names
+  MonStatusO2Resp1/2 / MonStatusO2Sensor1/2, IoDriver6E / IoOcChan0, IdleMonTimer / PspSwitch667,
+  SwitchMonFlags / MonFlags09D (few or mixed code matches); 04887050 against 05269854: 572 RAM
+  bytes named on A are still unnamed on 05269854 at the same address (proposal, not applied).
 Every image rebuilds byte for byte. Comments and operand names only.

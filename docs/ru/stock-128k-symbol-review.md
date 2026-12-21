@@ -156,4 +156,13 @@ IRQ и завершение полного кадра остаются откр�
   EepromDataLow, EepromReadbackTableOffset); MisfireRecordD9 переходит на $0111 (запись пропусков,
   как в обзоре гонок), $00DB — MonRecordC7; названы FreezeFrame00/01/0A/0C, IdleDeadband и
   FuelCorrections7E0.
+- Эталон 05293190AC и образы 256 КиБ: KnockSample6CE/6CF/6D0 и KnockSampleA89/A8A стали
+  KnockChannel1/2Filtered, KnockSensorCheckCounter и KnockChannel1/2Raw, как на A/B/C.
+- 05269854: src пересобран из текущих аннотаций (байт в байт); детонация $0163/$0320/$0321 и область
+  счётчиков пропусков $0222-$023D получили имена 04887050 (та же раскладка, тот же код).
+- Открыто, разобрать позже: семейство C $05AC (KnockCylRetardMax) против эталонного
+  KnockSensorCheck / KnockSensorSignalMin 04887050; эталон против имён семейства C
+  MonStatusO2Resp1/2 / MonStatusO2Sensor1/2, IoDriver6E / IoOcChan0, IdleMonTimer / PspSwitch667,
+  SwitchMonFlags / MonFlags09D (мало или смешанные совпадения кода); 04887050 против 05269854:
+  572 байта RAM, названные на A, на 05269854 по тому же адресу без имён (предложение, не применено).
 Все образы собираются байт в байт. Меняются только комментарии и имена операндов.

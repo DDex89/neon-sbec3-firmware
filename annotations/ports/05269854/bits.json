@@ -48,5 +48,25 @@
  },
  "Options032C": {
   "1": "VssMonitor and BrakeSwitchMonitor option gate"
+ },
+ "MisfireCylFailA": {
+  "7": "window A failed: weighted misfire total minus the recent counts above the window A limit (MisfireCount)",
+  "6": "more than one cylinder marked in bits 5-0 (MisfireCount)",
+  "5": "cylinder index 5: its window A count reached the window A cylinder limit (MisfireCylMarkByte)",
+  "4": "cylinder index 4: its window A count reached the window A cylinder limit (MisfireCylMarkByte)",
+  "3": "cylinder index 3: its window A count reached the window A cylinder limit (MisfireCylMarkByte)",
+  "2": "cylinder index 2: its window A count reached the window A cylinder limit (MisfireCylMarkByte)",
+  "1": "cylinder index 1: its window A count reached the window A cylinder limit (MisfireCylMarkByte)",
+  "0": "cylinder index 0: its window A count reached the window A cylinder limit (MisfireCylMarkByte)"
+ },
+ "MisfireCylFailB": {
+  "7": "window B failed: weighted misfire total minus the recent counts above MisfireCountLimitCat (MisfireCountLimitAlt with MisfireFlags bit 5) (MisfireCount)",
+  "6": "more than one cylinder marked in bits 5-0 (MisfireCount)",
+  "5": "cylinder index 5: its window B count reached MisfireWindowCat (MisfireCylMarkByte)",
+  "4": "cylinder index 4: its window B count reached MisfireWindowCat (MisfireCylMarkByte)",
+  "3": "cylinder index 3: its window B count reached MisfireWindowCat (MisfireCylMarkByte)",
+  "2": "cylinder index 2: its window B count reached MisfireWindowCat (MisfireCylMarkByte)",
+  "1": "cylinder index 1: its window B count reached MisfireWindowCat (MisfireCylMarkByte)",
+  "0": "cylinder index 0: its window B count reached MisfireWindowCat (MisfireCylMarkByte)"
  }
 }

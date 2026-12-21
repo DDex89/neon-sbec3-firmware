@@ -1633,9 +1633,9 @@ MonSpeedCounter  equ $06C9        ; $F86C9
 O2InactiveTimer  equ $06CB        ; $F86CB
 WotLeanTimer     equ $06CC        ; $F86CC
 WotLeanCounter   equ $06CD        ; $F86CD
-KnockSample6CE   equ $06CE        ; $F86CE
-KnockSample6CF   equ $06CF        ; $F86CF
-KnockSample6D0   equ $06D0        ; $F86D0
+KnockChannel1Filtered equ $06CE        ; $F86CE
+KnockChannel2Filtered equ $06CF        ; $F86CF
+KnockSensorCheckCounter equ $06D0        ; $F86D0
 MapKeyOnCounter  equ $06D1        ; $F86D1
 SpeedCtlSw6D2    equ $06D2        ; $F86D2
 CalcSpark6D3     equ $06D3        ; $F86D3
@@ -2341,8 +2341,8 @@ MapRaw           equ $0A88        ; $F8A88
 ManifoldVacuum   equ $0A89        ; $F8A89
 AcSensorRaw      equ $0A8B        ; $F8A8B
 AcSensor         equ $0A8C        ; $F8A8C
-KnockSampleA89   equ $0A8D        ; $F8A8D
-KnockSampleA8A   equ $0A8E        ; $F8A8E
+KnockChannel1Raw equ $0A8D        ; $F8A8D
+KnockChannel2Raw equ $0A8E        ; $F8A8E
 KnockThresholdNow equ $0A90        ; $F8A90
 EgrPosition      equ $0A91        ; $F8A91
 FlexSensorRaw    equ $0A92        ; $F8A92

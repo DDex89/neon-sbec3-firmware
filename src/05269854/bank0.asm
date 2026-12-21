@@ -276,9 +276,33 @@
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
         dc.b    $05,$08,$01,$04,$01,$06,$0A,$02,$01,$05,$05,$00,$00,$16,$4B,$01
-        dc.b    $55,$AA,$00,$00,$03,$5D,$30,$3D,$08,$02,$01,$85,$03,$01,$A2,$B1
-        dc.b    $00,$28,$00,$0D,$64,$03,$31,$70,$AA,$97,$00,$FF,$02,$BE,$3E,$B8
-        dc.b    $00,$7E,$38,$00,$00,$07,$E1,$03,$00,$00,$00
+        dc.b    $55,$AA,$00,$00,$03,$5D,$30,$3D,$08,$02,$01,$85,$03
+Options031D:
+        dc.b    $01                                      ; Reviewed 05269854 source option gates; not a complete hardware configuration definition.
+Options031E:
+        dc.b    $A2                                      ; Reviewed 05269854 source option gates; not a complete hardware configuration definition.
+        dc.b    $B1,$00
+Options0321:
+        dc.b    $28                                      ; Reviewed 05269854 source option gates; not a complete hardware configuration definition.
+        dc.b    $00
+Options0323:
+        dc.b    $0D                                      ; Reviewed 05269854 source option gates; not a complete hardware configuration definition.
+Options0324:
+        dc.b    $64                                      ; Reviewed 05269854 source option gates; not a complete hardware configuration definition.
+Options0325:
+        dc.b    $03                                      ; Reviewed 05269854 source option gates; not a complete hardware configuration definition.
+Options0326:
+        dc.b    $31                                      ; Reviewed 05269854 source option gates; not a complete hardware configuration definition.
+        dc.b    $70,$AA
+Options0329:
+        dc.b    $97                                      ; Reviewed 05269854 source option gates; not a complete hardware configuration definition.
+Options032A:
+        dc.b    $00                                      ; Reviewed 05269854 source option gates; not a complete hardware configuration definition.
+Options032B:
+        dc.b    $FF                                      ; Reviewed 05269854 source option gates; not a complete hardware configuration definition.
+Options032C:
+        dc.b    $02                                      ; Reviewed 05269854 source option gates; not a complete hardware configuration definition.
+        dc.b    $BE,$3E,$B8,$00,$7E,$38,$00,$00,$07,$E1,$03,$00,$00,$00
 
 ;---------------------------------------------------------------------------------------------------
 ; BaroUpdateMapOffset ($033B): 2D table, 4 points, unsigned
@@ -293,7 +317,9 @@ BaroUpdateMapOffset:
 
         dc.b    $FF,$FF,$5C,$01,$C8,$00,$EF,$01,$DE,$00,$00,$00,$00,$6E,$E2,$0E
         dc.b    $38,$FF,$00,$FF,$00,$FF,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
-        dc.b    $6E,$00,$00,$80,$80,$80,$B9,$37,$37,$40,$07,$C8,$34,$20,$20,$1F
+MtvCoolantMin:
+        dc.b    $6E                                      ; CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Manifold tune valve: coolant at or above this value (at WOT) for the rpm switching; exact stock bytes 6E. Source-qualified; no changed calibration or physical measurement.
+        dc.b    $00,$00,$80,$80,$80,$B9,$37,$37,$40,$07,$C8,$34,$20,$20,$1F
 
 ;---------------------------------------------------------------------------------------------------
 ; Tab2D_0375 ($0375): 2D table, 5 points, unsigned
@@ -338,8 +364,13 @@ Tab2D_0399:
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$00,$00,$00,$00,$6E,$6E,$6E,$6E
         dc.b    $6E,$6E,$6E,$6E,$6E,$6E,$6E,$6E,$3D,$3C,$3F,$3D,$14,$0F,$E8,$E3
         dc.b    $E3,$DE,$E3,$DE,$E8,$E3,$E3,$DE,$E3,$DE,$58,$48,$00,$00,$FE,$FC
-        dc.b    $FA,$F8,$4D,$F1,$7F,$15,$6D,$05,$18,$28,$38,$A6,$A0,$D2,$07,$06
-        dc.b    $0A,$80,$CA,$7F,$36
+        dc.b    $FA,$F8,$4D
+IacHotCoolantMin:
+        dc.b    $F1                                      ; CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Coolant above which the hot-engine IAC handling of IdleTargetControl applies; exact stock bytes F1. Source-qualified; no changed calibration or physical measurement.
+        dc.b    $7F,$15
+FanIdleRpmMax:
+        dc.b    $6D                                      ; CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Fan at idle (FanIdleState): engine rpm below this value; exact stock bytes 6D. Source-qualified; no changed calibration or physical measurement.
+        dc.b    $05,$18,$28,$38,$A6,$A0,$D2,$07,$06,$0A,$80,$CA,$7F,$36
 
 ;---------------------------------------------------------------------------------------------------
 ; Tab2D_03E2 ($03E2): 2D table, 5 points, unsigned
@@ -361,7 +392,10 @@ Tab2D_03EE:
         dc.b    0,0, 2,21, 5,35, 8,45, 12,47, 19,49      ; x, y
 
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$0F,$A0,$CC,$E8,$85,$02,$05,$1F,$F9,$00
-        dc.b    $00,$00,$00,$90,$3D,$5E,$07,$1A,$10,$18,$28
+        dc.b    $00,$00,$00,$90,$3D
+AcLaunchCutRpmMax:
+        dc.b    $5E                                      ; CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: A/C cut-out 2: below this engine rpm; exact stock bytes 5E. Source-qualified; no changed calibration or physical measurement.
+        dc.b    $07,$1A,$10,$18,$28
 
 ;---------------------------------------------------------------------------------------------------
 ; Tab2D_0417 ($0417): 2D table, 4 points, unsigned
@@ -479,7 +513,7 @@ Tab2D_04BF:
 
 ;---------------------------------------------------------------------------------------------------
 ; Tab2D_04CB ($04CB): 2D table, 2 points, unsigned
-; Inputs: $010B,Z
+; Inputs: Count3s
 ; Read at $080CC
 ;---------------------------------------------------------------------------------------------------
 Tab2D_04CB:
@@ -564,15 +598,19 @@ Tab2D_051F:
         dc.b    $00,$80,$00,$CD,$00,$C0,$01,$34
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_0533 ($0533): 2D table, 4 points, unsigned, y = 0 counts as 256
+; CrankVacuumFactor ($0533): 2D table, 4 points, unsigned, y = 0 counts as 256
+; CAL-SELECTORS-14: flag $40; RAM $0324 saturated BARO-minus-MAP; lookup result stored as high byte of $01F8 word, zero skips EMUL. Raw display preserves zero special case; physical pressure conversion not qualified.
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: $0324,Z
 ; Read at $083B4
 ;---------------------------------------------------------------------------------------------------
-Tab2D_0533:
+CrankVacuumFactor:
         dc.b    4,$40                                    ; points, flags
         dc.b    0,255, 65,246, 130,236, 255,223          ; x, y
 
-        dc.b    $FF,$FF,$69,$85,$58
+        dc.b    $FF,$FF,$69,$85
+HotRestartCoolantMin:
+        dc.b    $58                                      ; CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Coolant at or above which EngineStateFlags bit 4 (warm engine for the per-event fuel) sets; exact stock bytes 58. Source-qualified; no changed calibration or physical measurement.
 
 ;---------------------------------------------------------------------------------------------------
 ; Tab2D_0542 ($0542): 2D table, 3 points, unsigned
@@ -660,7 +698,10 @@ Tab2D_058A:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,64                                   ; x, y
 
-        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$02,$84,$70,$76,$06
+        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$02
+FuelEventCoolantMax:
+        dc.b    $84                                      ; CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Per-event fuel: the coolant correction of FuelEventCalc applies below this coolant; exact stock bytes 84. Source-qualified; no changed calibration or physical measurement.
+        dc.b    $70,$76,$06
 
 ;---------------------------------------------------------------------------------------------------
 ; Tab3D_059B ($059B): 3D table, 5 rows x 5 columns, unsigned
@@ -749,7 +790,14 @@ Tab2D_0646:
         dc.b    5,$80                                    ; points, flags
         dc.b    97,101, 142,47, 194,27, 227,20, 255,15   ; x, y
 
-        dc.b    $FF,$FF,$41,$0D,$41,$0D,$FF,$FF,$FF,$FD,$02,$02,$12,$01,$09
+        dc.b    $FF,$FF,$41,$0D,$41,$0D
+HotStartCoolantMin:
+        dc.b    $FF                                      ; CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Reset: coolant at or above this value (with air at or above HotStartAirMin) sets StartFlags bit 3; exact stock bytes FF. Source-qualified; no changed calibration or physical measurement.
+HotStartAirMin:
+        dc.b    $FF                                      ; CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Reset: air temperature at or above this value for StartFlags bit 3; exact stock bytes FF. Source-qualified; no changed calibration or physical measurement.
+IdleFuelRpmMax:
+        dc.b    $FF                                      ; CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Idle enrichment (IdleEnrichment): below this engine rpm; exact stock bytes FF. Source-qualified; no changed calibration or physical measurement.
+        dc.b    $FD,$02,$02,$12,$01,$09
 
 ;---------------------------------------------------------------------------------------------------
 ; Tab2D_0661 ($0661): 2D table, 1 points, unsigned
@@ -807,22 +855,26 @@ Tab2D_0694:
         dc.b    $FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_06A6 ($06A6): 2D table, 9 points, steps, no interpolation
+; TipInThrottleIndex ($06A6): 2D table, 9 points, steps, no interpolation
+; CAL-SELECTORS-14: flag $10 step lookup, throttle-above-closed RAM $031B; result compared with 9. Raw index, not interpolated.
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: $031B,Z
 ; Read at $06C9C
 ;---------------------------------------------------------------------------------------------------
-Tab2D_06A6:
+TipInThrottleIndex:
         dc.b    9,$10                                    ; points, flags
         dc.b    0,1, 9,2, 18,3, 26,4, 34,5, 42,6, 67,7, 92,8 ; x, y
         dc.b    112,9                                    ; x, y
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_06BA ($06BA): 2D table, 9 points, steps, no interpolation
+; TipInRateIndex ($06BA): 2D table, 9 points, steps, no interpolation
+; CAL-SELECTORS-14: flag $10 step lookup, RAM $01F4 input; result compared with 9. Raw index, not interpolated.
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: $01F4,Z
 ; Read at $06CBA
 ;---------------------------------------------------------------------------------------------------
-Tab2D_06BA:
+TipInRateIndex:
         dc.b    9,$10                                    ; points, flags
         dc.b    2,1, 3,2, 4,3, 5,4, 6,5, 7,6, 14,7, 20,8 ; x, y
         dc.b    30,9                                     ; x, y
@@ -858,7 +910,10 @@ Tab2D_06E2:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,128                                  ; x, y
 
-        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$55,$03,$01
+        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
+TipInRpmMax:
+        dc.b    $55                                      ; CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Tip-in fuel runs below this engine rpm (closed throttle start); exact stock bytes 55. Source-qualified; no changed calibration or physical measurement.
+        dc.b    $03,$01
 
 ;---------------------------------------------------------------------------------------------------
 ; BaroFuel ($06F1): 2D table, 3 points, unsigned
@@ -1137,7 +1192,10 @@ Tab3D_0D1F:
         dc.b    255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255 ; row 15
         dc.b    255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255 ; row 16
 
-        dc.b    $03,$01,$2C,$30,$77,$32,$01,$3D,$02
+        dc.b    $03,$01,$2C,$30
+DecelRampRpmMin:
+        dc.b    $77                                      ; CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Decel fuel reduction: below this rpm the ramp starts at DecelRampMin; exact stock bytes 77. Source-qualified; no changed calibration or physical measurement.
+        dc.b    $32,$01,$3D,$02
 
 ;---------------------------------------------------------------------------------------------------
 ; Tab2D_0E5D ($0E5D): 2D table, 2 points, unsigned
@@ -1338,7 +1396,12 @@ Tab2D_0F39:
         dc.b    2,$80                                    ; points, flags
         dc.b    28,128, 38,255                           ; x, y
 
-        dc.b    $FF,$FF,$FE,$00,$00,$FF,$FF,$00,$01,$00,$00,$00,$00,$00,$00
+        dc.b    $FF,$FF,$FE,$00,$00
+WotEnrichCoolantMin:
+        dc.b    $FF                                      ; CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: WOT time enrichment runs at or above this coolant; exact stock bytes FF. Source-qualified; no changed calibration or physical measurement.
+WotEnrichRpmMin:
+        dc.b    $FF                                      ; CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: WOT time enrichment runs at or above this engine rpm; exact stock bytes FF. Source-qualified; no changed calibration or physical measurement.
+        dc.b    $00,$01,$00,$00,$00,$00,$00,$00
 
 ;---------------------------------------------------------------------------------------------------
 ; Tab2D_0F4E ($0F4E): 2D table, 1 points, unsigned
@@ -1349,8 +1412,10 @@ Tab2D_0F4E:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,0                                    ; x, y
 
-        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$00,$00,$FF,$FF,$00,$00,$07,$07,$01,$0B
-        dc.b    $0A,$C0
+        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$00,$00,$FF
+KnockFuelCoolantMin:
+        dc.b    $FF                                      ; CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Knock enrichment: runs at or above this coolant temperature; exact stock bytes FF. Source-qualified; no changed calibration or physical measurement.
+        dc.b    $00,$00,$07,$07,$01,$0B,$0A,$C0
 
 ;---------------------------------------------------------------------------------------------------
 ; Tab2D_0F64 ($0F64): 2D table, 3 points, unsigned, y = 0 counts as 256
@@ -1361,7 +1426,10 @@ Tab2D_0F64:
         dc.b    3,$40                                    ; points, flags
         dc.b    146,24, 177,36, 205,48                   ; x, y
 
-        dc.b    $00,$19,$0B,$08,$0D,$09,$60
+        dc.b    $00
+DecelLeanRpmMin:
+        dc.b    $19                                      ; CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Decel enleanment runs at or above this engine rpm; exact stock bytes 19. Source-qualified; no changed calibration or physical measurement.
+        dc.b    $0B,$08,$0D,$09,$60
 
 ;---------------------------------------------------------------------------------------------------
 ; Tab2D_0F73 ($0F73): 2D table, 3 points, unsigned, y = 0 counts as 256
@@ -1499,11 +1567,13 @@ Tab3D_1091:
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_10EE ($10EE): 2D table, 4 points, unsigned, y = 0 counts as 256
+; ReturnlessFuelScale ($10EE): 2D table, 4 points, unsigned, y = 0 counts as 256
+; CAL-SELECTORS-14: flag $40; input RAM $0324 saturated BARO-minus-MAP. Nonzero result placed in D high byte and EMUL; zero bypasses multiply at both consumers. Raw display preserves sentinel; physical pressure conversion not qualified.
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: $0324,Z
 ; Read at $06D78, $07132
 ;---------------------------------------------------------------------------------------------------
-Tab2D_10EE:
+ReturnlessFuelScale:
         dc.b    4,$40                                    ; points, flags
         dc.b    0,255, 65,246, 130,236, 255,223          ; x, y
 
@@ -1596,10 +1666,15 @@ Tab2D_1186:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,255                                  ; x, y
 
-        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$02,$FF,$24,$15,$24,$13
-        dc.b    $01,$24,$00,$01,$1F,$01,$03,$1B,$02,$02,$16,$03,$01,$11,$04,$00
-        dc.b    $CD,$0A,$13,$CD,$59,$77,$96,$B4,$DC,$06,$40,$03,$03,$06,$02,$82
-        dc.b    $B3,$20,$19,$0A,$0B,$08,$09,$09
+        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$02
+IdleFlareCoolantMin:
+        dc.b    $FF                                      ; CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Idle flare flags: coolant at or above this value; exact stock bytes FF. Source-qualified; no changed calibration or physical measurement.
+        dc.b    $24,$15,$24,$13,$01,$24,$00,$01,$1F,$01,$03,$1B,$02,$02,$16,$03
+        dc.b    $01,$11,$04,$00,$CD,$0A,$13
+O2DelayCoolantMax:
+        dc.b    $CD                                      ; CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Closed loop: below this coolant the entry delay O2DelayCold is used; exact stock bytes CD. Source-qualified; no changed calibration or physical measurement.
+        dc.b    $59,$77,$96,$B4,$DC,$06,$40,$03,$03,$06,$02,$82,$B3,$20,$19,$0A
+        dc.b    $0B,$08,$09,$09
 
 ;---------------------------------------------------------------------------------------------------
 ; Tab2D_11C2 ($11C2): 2D table, 2 points, unsigned
@@ -1621,19 +1696,22 @@ Tab2D_11D6:
         dc.b    6,$80                                    ; points, flags
         dc.b    130,19, 138,14, 144,12, 147,9, 155,8, 203,3 ; x, y
 
-        dc.b    $FF,$FF,$82,$58,$00,$FF,$00,$80,$00,$80,$00,$7F,$80,$00,$00,$26
-        dc.b    $0F,$00,$00,$80,$08,$28,$9F,$0D,$F3,$00,$00,$0D,$F3,$30,$20,$25
-        dc.b    $01,$80,$FF,$00,$FF,$FF,$FF,$FF,$01,$80,$FF,$00,$FF,$FF,$FF,$FF
-        dc.b    $01,$80,$FF,$00,$FF,$FF,$FF,$FF,$01,$80,$FF,$00,$FF,$FF,$FF,$FF
-        dc.b    $02,$80,$79,$10,$8A,$00,$FF,$FF,$01,$80,$FF,$00,$FF,$FF,$FF,$FF
-        dc.b    $20,$30,$30,$30,$30,$30,$30,$30,$30,$30,$20,$20,$04,$04,$04,$04
-        dc.b    $04,$04,$04,$04,$04,$04,$04,$30,$30,$30,$30,$30,$30,$30,$30,$30
-        dc.b    $20,$20,$04,$04,$04,$04,$04,$04,$04,$04,$04,$04,$04,$25,$25,$25
-        dc.b    $25,$25,$25,$25,$25,$25,$15,$15,$7F,$FF,$80,$00
+        dc.b    $FF,$FF
+ThermostatCoolant:
+        dc.b    $82                                      ; CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Coolant the warm-up monitor waits for (also the closed-loop coolant limit); exact stock bytes 82. Source-qualified; no changed calibration or physical measurement.
+        dc.b    $58,$00,$FF,$00,$80,$00,$80,$00,$7F,$80,$00,$00,$26,$0F,$00,$00
+        dc.b    $80,$08,$28,$9F,$0D,$F3,$00,$00,$0D,$F3,$30,$20,$25,$01,$80,$FF
+        dc.b    $00,$FF,$FF,$FF,$FF,$01,$80,$FF,$00,$FF,$FF,$FF,$FF,$01,$80,$FF
+        dc.b    $00,$FF,$FF,$FF,$FF,$01,$80,$FF,$00,$FF,$FF,$FF,$FF,$02,$80,$79
+        dc.b    $10,$8A,$00,$FF,$FF,$01,$80,$FF,$00,$FF,$FF,$FF,$FF,$20,$30,$30
+        dc.b    $30,$30,$30,$30,$30,$30,$30,$20,$20,$04,$04,$04,$04,$04,$04,$04
+        dc.b    $04,$04,$04,$04,$30,$30,$30,$30,$30,$30,$30,$30,$30,$20,$20,$04
+        dc.b    $04,$04,$04,$04,$04,$04,$04,$04,$04,$04,$25,$25,$25,$25,$25,$25
+        dc.b    $25,$25,$25,$15,$15,$7F,$FF,$80,$00
 
 ;---------------------------------------------------------------------------------------------------
 ; Tab2D_1270 ($1270): 2D table, 7 points, unsigned
-; Inputs: LDAA IND8, X; $0501,Z
+; Inputs: LDAA IND8, X; O2UpBank1Raw
 ; Read at $098C0, $0F1C0
 ;---------------------------------------------------------------------------------------------------
 Tab2D_1270:
@@ -1703,8 +1781,11 @@ Tab2D_1378:
         dc.b    5,$80                                    ; points, flags
         dc.b    5,12, 32,46, 64,63, 80,77, 200,108       ; x, y
 
-        dc.b    $FF,$6E,$8A,$02,$31,$90,$CD,$3E,$1A,$0D,$02,$05,$2C,$2C,$2C,$05
-        dc.b    $05,$05,$17,$10,$06,$D7,$00,$FF,$84,$33,$FF,$00,$9F
+        dc.b    $FF,$6E,$8A,$02,$31
+PurgeCoolantMin:
+        dc.b    $90                                      ; CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Purge runs at or above this coolant temperature; exact stock bytes 90. Source-qualified; no changed calibration or physical measurement.
+        dc.b    $CD,$3E,$1A,$0D,$02,$05,$2C,$2C,$2C,$05,$05,$05,$17,$10,$06,$D7
+        dc.b    $00,$FF,$84,$33,$FF,$00,$9F
 
 ;---------------------------------------------------------------------------------------------------
 ; Tab2D_13A1 ($13A1): 2D table, 5 points, unsigned
@@ -1781,7 +1862,9 @@ Tab3DN_140F:
         dc.b    0,0,0,0,0,0,0,0,0                        ; row 7
         dc.b    0,0,0,0,0,0,0,0,0                        ; row 8
 
-        dc.b    $C2,$1F,$14
+FuelEventCoolantMin:
+        dc.b    $C2                                      ; CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Per-event fuel (FuelEventSchedule): runs above this coolant with the throttle not closed; exact stock bytes C2. Source-qualified; no changed calibration or physical measurement.
+        dc.b    $1F,$14
 
 ;---------------------------------------------------------------------------------------------------
 ; Tab2D_1466 ($1466): 2D table, 1 points, unsigned
@@ -1793,7 +1876,12 @@ Tab2D_1466:
         dc.b    255,128                                  ; x, y
 
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$1D,$00,$3F,$00,$61,$E9,$14,$14,$14,$14
-        dc.b    $14,$14,$14,$14,$14,$A0,$00,$0A,$00,$A0,$FF,$FF,$FF,$00,$00
+        dc.b    $14,$14,$14,$14,$14,$A0,$00,$0A,$00,$A0
+HotEngineCoolantMin:
+        dc.b    $FF                                      ; CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Hot-engine enrichment runs at or above this coolant; exact stock bytes FF. Source-qualified; no changed calibration or physical measurement.
+HotEngineRpmMin:
+        dc.b    $FF                                      ; CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Hot-engine enrichment runs at or above this engine rpm; exact stock bytes FF. Source-qualified; no changed calibration or physical measurement.
+        dc.b    $FF,$00,$00
 
 ;---------------------------------------------------------------------------------------------------
 ; Tab2D_1489 ($1489): 2D table, 1 points, unsigned, y = 0 counts as 256
@@ -1950,16 +2038,22 @@ Tab3D_1940:
         dc.b    $82,$35,$00,$C3
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_19A1 ($19A1): 2D table, 1 points, signed
+; AfterStartSparkMin ($19A1): 2D table, 1 points, signed
+; CAL-UNITS-15: signed lookup output sign-extended and compared against calculated advance; stock -32 counts = -16 degrees under PID0E half-degree convention.
+; x: raw, y: spark (units: docs/en/calibration.md)
 ; Inputs: $0650,Z
 ; Read at $1D0AE
 ;---------------------------------------------------------------------------------------------------
-Tab2D_19A1:
+AfterStartSparkMin:
         dc.b    1,$20                                    ; points, flags
         dc.b    255,-32                                  ; x, y
 
-        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$C2,$A0,$D2,$51,$04,$B0,$5D,$C0,$03,$03
-        dc.b    $80,$02,$0A
+        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$C2
+TipInAirTempMin:
+        dc.b    $A0                                      ; CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Tip-in retard runs above this air temperature (with calibration bit Options0330 bit 5); exact stock bytes A0. Source-qualified; no changed calibration or physical measurement.
+TipInCoolantMin:
+        dc.b    $D2                                      ; CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Tip-in retard runs above this coolant temperature; exact stock bytes D2. Source-qualified; no changed calibration or physical measurement.
+        dc.b    $51,$04,$B0,$5D,$C0,$03,$03,$80,$02,$0A
 
 ;---------------------------------------------------------------------------------------------------
 ; Tab2D_19B8 ($19B8): 2D table, 2 points, unsigned
@@ -1981,8 +2075,12 @@ Tab2D_19C0:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,3                                    ; x, y
 
-        dc.b    $FF,$FF,$FF,$FF,$C2,$A0,$D2,$51,$04,$B0,$5D,$C0,$03,$03,$80,$02
-        dc.b    $0A
+        dc.b    $FF,$FF,$FF,$FF,$C2
+TipInAirTempMinKnock:
+        dc.b    $A0                                      ; CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: As TipInAirTempMin while a knock retard is applied; exact stock bytes A0. Source-qualified; no changed calibration or physical measurement.
+TipInCoolantMinKnock:
+        dc.b    $D2                                      ; CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: As TipInCoolantMin while a knock retard is applied; exact stock bytes D2. Source-qualified; no changed calibration or physical measurement.
+        dc.b    $51,$04,$B0,$5D,$C0,$03,$03,$80,$02,$0A
 
 ;---------------------------------------------------------------------------------------------------
 ; Tab2D_19D5 ($19D5): 2D table, 2 points, unsigned
@@ -2007,11 +2105,13 @@ Tab2D_19DD:
         dc.b    $FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_19E5 ($19E5): 2D table, 1 points, signed
+; DecelSpark ($19E5): 2D table, 1 points, signed
+; CAL-UNITS-15: signed lookup in DecelSparkCalc, input $0591; stock zero.
+; x: raw, y: spark (units: docs/en/calibration.md)
 ; Inputs: $0591,Z
 ; Read at $1C418
 ;---------------------------------------------------------------------------------------------------
-Tab2D_19E5:
+DecelSpark:
         dc.b    1,$20                                    ; points, flags
         dc.b    255,0                                    ; x, y
 
@@ -2073,11 +2173,13 @@ Tab2D_1A2B:
         dc.b    $FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1A33 ($1A33): 2D table, 2 points, unsigned, y = 0 counts as 256
+; BaroSparkRpmWeight ($1A33): 2D table, 2 points, unsigned, y = 0 counts as 256
+; CAL-SELECTORS-14: flag $40; raw zero represents 256 in interpolation. Consumer at $1C166 skips MUL on B=0, retaining unweighted BARO correction; nonzero B multiplies. Stock pairs (30,0),(47,1). Display raw to preserve sentinel.
+; x: rpm32, y: raw (units: docs/en/calibration.md)
 ; Inputs: EngineRpm
 ; Read at $1C15A
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1A33:
+BaroSparkRpmWeight:
         dc.b    2,$40                                    ; points, flags
         dc.b    30,0, 47,1                               ; x, y
 
@@ -2098,22 +2200,26 @@ Tab2D_1A42:
         dc.b    $FF,$FF,$03,$20,$00,$00,$0F,$02,$66,$02,$FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1A88 ($1A88): 2D table, 2 points, signed
+; SparkLowSpeedCoolantDefault ($1A88): 2D table, 2 points, signed
+; CAL-UNITS-15: SparkSpeedFlags admission at $0602 mask $60; coolant $0333, default/manual branch, signed output returned to CalcSpark.
+; x: tempc, y: spark (units: docs/en/calibration.md)
 ; Inputs: $0333,Z
 ; Read at $1C126
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1A88:
+SparkLowSpeedCoolantDefault:
         dc.b    2,$20                                    ; points, flags
         dc.b    110,12, 177,-10                          ; x, y
 
         dc.b    $FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1A92 ($1A92): 2D table, 2 points, signed
+; SparkLowSpeedCoolantDrive ($1A92): 2D table, 2 points, signed
+; CAL-UNITS-15: SparkSpeedFlags alternative automatic-in-gear selection via Options0325.5 and DriveFlags.5; signed coolant-based output returned to CalcSpark.
+; x: tempc, y: spark (units: docs/en/calibration.md)
 ; Inputs: $0333,Z
 ; Read at $1C130
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1A92:
+SparkLowSpeedCoolantDrive:
         dc.b    2,$20                                    ; points, flags
         dc.b    110,18, 177,0                            ; x, y
 
@@ -2133,7 +2239,9 @@ Tab3D_1A9C:
         dc.b    -22,-10,-10,-6,-6,-10,-17,-14,-10        ; row 3
         dc.b    -22,-10,-10,-6,-6,-10,-17,-14,-10        ; row 4
 
-        dc.b    $07,$7D,$78,$00,$00,$58
+        dc.b    $07,$7D,$78,$00,$00
+SparkHookCoolantMin:
+        dc.b    $58                                      ; CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Spark hook (SparkHook, bit Options0338 bit 5): coolant at or above this value; exact stock bytes 58. Source-qualified; no changed calibration or physical measurement.
 
 ;---------------------------------------------------------------------------------------------------
 ; Tab2D_1ADB ($1ADB): 2D table, 2 points, unsigned
@@ -2147,11 +2255,13 @@ Tab2D_1ADB:
         dc.b    $FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1AE5 ($1AE5): 2D table, 2 points, signed
+; AirTempSparkMap ($1AE5): 2D table, 2 points, signed
+; CAL-UNITS-15: MAP byte selects signed spark correction, magnitude multiplied by temperature factor, sign restored. Pressure input remains raw; spark output half-degree counts.
+; x: raw, y: spark (units: docs/en/calibration.md)
 ; Inputs: Map
 ; Read at $1C020
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1AE5:
+AirTempSparkMap:
         dc.b    2,$20                                    ; points, flags
         dc.b    146,-16, 162,-22                         ; x, y
 
@@ -2260,7 +2370,10 @@ Tab2D_1BAB:
         dc.b    255,0                                    ; x, y
 
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$58,$36,$00,$00,$00,$3F,$00,$51,$0D
-        dc.b    $00,$27,$C2,$0F
+        dc.b    $00,$27
+SurgeCoolantMin:
+        dc.b    $C2                                      ; CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Driveline surge spark control runs above this coolant temperature; exact stock bytes C2. Source-qualified; no changed calibration or physical measurement.
+        dc.b    $0F
 
 ;---------------------------------------------------------------------------------------------------
 ; Tab2D_1BC3 ($1BC3): 2D table, 1 points, unsigned
@@ -2385,46 +2498,57 @@ Tab2D_1C39:
         dc.b    $FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1C41 ($1C41): 2D table, 1 points, signed
+; AcSparkRateUp ($1C41): 2D table, 1 points, signed
+; CAL-UNITS-15: signed lookup, bounded by $1C59 before $0647 store. Raw signed rate counts; time base not qualified.
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: TBA
 ; Read at $1C6E8
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1C41:
+AcSparkRateUp:
         dc.b    1,$20                                    ; points, flags
         dc.b    255,0                                    ; x, y
 
         dc.b    $FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1C49 ($1C49): 2D table, 3 points, signed
+; AcSparkRateDown ($1C49): 2D table, 3 points, signed
+; CAL-UNITS-15: signed lookup, selected via $047E bit 0 with $1C51 alternative; bounded by $1C59 before $0647 store. Rate time base not qualified.
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: TBA
 ; Read at $1C6E8
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1C49:
+AcSparkRateDown:
         dc.b    3,$20                                    ; points, flags
         dc.b    0,0, 36,0, 40,-20                        ; x, y
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1C51 ($1C51): 2D table, 3 points, signed
+; AcSparkRateDownAcOn ($1C51): 2D table, 3 points, signed
+; CAL-UNITS-15: signed lookup alternative to $1C49; shared $0647 output, raw rate counts.
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: TBA
 ; Read at $1C6E8
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1C51:
+AcSparkRateDownAcOn:
         dc.b    3,$20                                    ; points, flags
         dc.b    0,0, 36,0, 40,-16                        ; x, y
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1C59 ($1C59): 2D table, 2 points, signed
+; AcSparkMapLimit ($1C59): 2D table, 2 points, signed
+; CAL-UNITS-15: MAP byte selects signed bound for $0647 rate result. Raw until time/angle relationship qualified.
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: Map
 ; Read at $1C6F6
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1C59:
+AcSparkMapLimit:
         dc.b    2,$20                                    ; points, flags
         dc.b    178,-9, 227,-5                           ; x, y
 
-        dc.b    $FF,$FF,$A6,$01
+        dc.b    $FF,$FF
+KnockLearnCoolantMin:
+        dc.b    $A6                                      ; CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Knock noise learning and the knock retard limit run above this coolant temperature; exact stock bytes A6. Source-qualified; no changed calibration or physical measurement.
+        dc.b    $01
 
 ;---------------------------------------------------------------------------------------------------
 ; Tab2D_1C63 ($1C63): 2D table, 1 points, unsigned
@@ -2435,8 +2559,10 @@ Tab2D_1C63:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,129                                  ; x, y
 
-        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$03,$20,$13,$C7,$20,$00
-        dc.b    $2F,$00,$3F,$00,$4E,$00,$5E,$00
+        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$03,$20,$13
+KnockLearnAirTempMax:
+        dc.b    $C7                                      ; CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Knock noise learning runs below this air temperature; exact stock bytes C7. Source-qualified; no changed calibration or physical measurement.
+        dc.b    $20,$00,$2F,$00,$3F,$00,$4E,$00,$5E,$00
 
 ;---------------------------------------------------------------------------------------------------
 ; Tab2D_1C7F ($1C7F): 2D table, 1 points, unsigned
@@ -2480,7 +2606,9 @@ Tab2D_1CA3:
         dc.b    5,$80                                    ; points, flags
         dc.b    32,16, 79,18, 125,39, 173,99, 219,200    ; x, y
 
-        dc.b    $20,$53,$20,$00
+KnockRetardMaxRpmMin:
+        dc.b    $20                                      ; CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Below this rpm KnockRetardMaxCalc returns zero; at or above, evaluate the throttle/rpm2 gates after coolant qualification.; exact stock bytes 20. Source-qualified; no changed calibration or physical measurement.
+        dc.b    $53,$20,$00
 
 ;---------------------------------------------------------------------------------------------------
 ; Tab2D_1CB3 ($1CB3): 2D table, 2 points, unsigned
@@ -2503,7 +2631,10 @@ Tab2D_1CBC:
         dc.b    255,255                                  ; x, y
 
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$08,$04,$A2,$30,$50,$70,$90,$0A
-        dc.b    $02,$1F,$0A,$06,$00,$FF,$00,$02,$A6,$01,$00,$0A
+        dc.b    $02,$1F,$0A,$06,$00,$FF,$00,$02
+KnockCoolantMin:
+        dc.b    $A6                                      ; CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: KnockRetardMaxCalc returns zero below this coolant threshold; equality passes this gate. Other callers not reclassified.; exact stock bytes A6. Source-qualified; no changed calibration or physical measurement.
+        dc.b    $01,$00,$0A
 
 ;---------------------------------------------------------------------------------------------------
 ; Tab2D_1CDC ($1CDC): 2D table, 2 points, unsigned
@@ -2577,64 +2708,76 @@ Tab2D_1D3B:
         dc.b    $75,$00,$AD,$01,$04
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1D64 ($1D64): 2D table, 3 points, signed
+; IdleRateStepPositiveDrive ($1D64): 2D table, 3 points, signed
+; CAL-UNITS-15: source-defined selector on biased $068D (plus $80), Options0325.5 and DriveFlags.5; signed result at $0696. Raw role name, not a calibrated physical unit.
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: $068D,Z
 ; Read at $0A4E4
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1D64:
+IdleRateStepPositiveDrive:
         dc.b    3,$20                                    ; points, flags
         dc.b    121,8, 123,4, 126,0                      ; x, y
 
         dc.b    $FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1D70 ($1D70): 2D table, 5 points, signed
+; IdleRateStepNegativeDrive ($1D70): 2D table, 5 points, signed
+; CAL-UNITS-15: biased $068D high-half selection and drive condition; signed result at $0696.
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: $068D,Z
 ; Read at $0A4E4
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1D70:
+IdleRateStepNegativeDrive:
         dc.b    5,$20                                    ; points, flags
         dc.b    130,0, 133,-4, 136,-8, 139,-8, 154,-32   ; x, y
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1D7C ($1D7C): 2D table, 4 points, signed
+; IdleRateStepPositiveDefault ($1D7C): 2D table, 4 points, signed
+; CAL-UNITS-15: biased $068D low-half default selection; signed result at $0696.
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: $068D,Z
 ; Read at $0A4E4
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1D7C:
+IdleRateStepPositiveDefault:
         dc.b    4,$20                                    ; points, flags
         dc.b    105,16, 112,8, 119,4, 123,0              ; x, y
 
         dc.b    $FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1D88 ($1D88): 2D table, 4 points, signed
+; IdleRateStepNegativeDefault ($1D88): 2D table, 4 points, signed
+; CAL-UNITS-15: biased $068D high-half default selection; signed result at $0696.
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: $068D,Z
 ; Read at $0A4E4
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1D88:
+IdleRateStepNegativeDefault:
         dc.b    4,$20                                    ; points, flags
         dc.b    133,0, 139,-4, 144,-8, 151,-16           ; x, y
 
         dc.b    $FF,$FF,$06,$01
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1D96 ($1D96): 2D table, 3 points, signed
+; IdleStepClose ($1D96): 2D table, 3 points, signed
+; CAL-UNITS-15: signed lookup feeds $0697 and signed saturated accumulator $0692. Not direct IAC physical position.
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: $01FE,Z
 ; Read at $0A576
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1D96:
+IdleStepClose:
         dc.b    3,$20                                    ; points, flags
         dc.b    129,0, 130,-2, 131,-2                    ; x, y
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1D9E ($1D9E): 2D table, 3 points, signed
+; IdleStepOpen ($1D9E): 2D table, 3 points, signed
+; CAL-UNITS-15: signed lookup feeds $0697 and signed saturated accumulator $0692. Stock positive/zero knots still signed.
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: $01FE,Z
 ; Read at $0A5E4
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1D9E:
+IdleStepOpen:
         dc.b    3,$20                                    ; points, flags
         dc.b    125,2, 126,2, 127,0                      ; x, y
 
@@ -2687,7 +2830,7 @@ Tab2D_1DF4:
 
 ;---------------------------------------------------------------------------------------------------
 ; Tab2D_1E00 ($1E00): 2D table, 2 points, unsigned
-; Inputs: $010B,Z
+; Inputs: Count3s
 ; Read at $0C2C4
 ;---------------------------------------------------------------------------------------------------
 Tab2D_1E00:
@@ -2783,32 +2926,38 @@ Tab2D_1E72:
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1E7C ($1E7C): 2D table, 3 points, steps, no interpolation
+; IdleStepOpenScale ($1E7C): 2D table, 3 points, steps, no interpolation
+; CAL-SELECTORS-14: flag $10 step lookup, RAM $01FE input; result transferred to E before idle-step factor processing.
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: $01FE,Z
 ; Read at $0A5B4
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1E7C:
+IdleStepOpenScale:
         dc.b    3,$10                                    ; points, flags
         dc.b    0,4, 16,2, 123,0                         ; x, y
 
         dc.b    $FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1E86 ($1E86): 2D table, 4 points, unsigned, y = 0 counts as 256
+; IdleStepOpenFactor ($1E86): 2D table, 4 points, unsigned, y = 0 counts as 256
+; CAL-SELECTORS-14: flag $40; raw zero represents 256 in interpolation. Consumer saves B at $0693, constructs D=$0100 for zero or D=$00BB for nonzero B before EMULS. Stock pairs (57,0),(59,154),(126,154),(152,77). Display raw.
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: $01FC,Z
 ; Read at $0A5C4
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1E86:
+IdleStepOpenFactor:
         dc.b    4,$40                                    ; points, flags
         dc.b    57,0, 59,154, 126,154, 152,77            ; x, y
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1E90 ($1E90): 2D table, 3 points, steps, no interpolation
+; IdleStepCloseScale ($1E90): 2D table, 3 points, steps, no interpolation
+; CAL-SELECTORS-14: flag $10 step lookup, RAM $01FE input; returned value negated before transfer to E.
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: $068D,Z
 ; Read at $0A54A
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1E90:
+IdleStepCloseScale:
         dc.b    3,$10                                    ; points, flags
         dc.b    128,0, 133,1, 255,2                      ; x, y
 
@@ -2900,7 +3049,11 @@ Tab2D_1F22:
         dc.b    10,21, 26,36, 49,59                      ; x, y
 
         dc.b    $FF,$FF,$02,$20,$0A,$F7,$31,$CC,$FF,$FF,$FF,$FF,$02,$20,$0A,$F8
-        dc.b    $31,$D7,$FF,$FF,$FF,$FF,$25,$80,$69,$FF
+        dc.b    $31,$D7,$FF,$FF,$FF,$FF,$25,$80
+IacGearCoolantMax:
+        dc.b    $69                                      ; CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Gear-change IAC: coolant below which the IacGearTimeCoolant tables and the time counter IacGearTime apply; exact stock bytes 69. Source-qualified; no changed calibration or physical measurement.
+ShiftIdleCoolantMin:
+        dc.b    $FF                                      ; CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Shift into P/N: coolant above which ShiftIdleDelayCoolant applies; exact stock bytes FF. Source-qualified; no changed calibration or physical measurement.
 
 ;---------------------------------------------------------------------------------------------------
 ; Tab2D_1F44 ($1F44): 2D table, 1 points, unsigned
@@ -3021,11 +3174,13 @@ Tab2D_1FA5:
         dc.b    $FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1FAD ($1FAD): 2D table, 1 points, signed
+; IacAcKickMapLatched ($1FAD): 2D table, 1 points, signed
+; CAL-UNITS-15: latched MAP byte $0695, signed result extended then multiplied by BARO factor, divided by 256 and saturated to signed byte.
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: $0695,Z
 ; Read at $0B19E
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1FAD:
+IacAcKickMapLatched:
         dc.b    1,$20                                    ; points, flags
         dc.b    255,-16                                  ; x, y
 
@@ -3044,7 +3199,7 @@ Tab2D_1FBB:
 
 ;---------------------------------------------------------------------------------------------------
 ; Tab2D_1FC7 ($1FC7): 2D table, 2 points, unsigned
-; Inputs: $010B,Z
+; Inputs: Count3s
 ; Read at $0C01A
 ;---------------------------------------------------------------------------------------------------
 Tab2D_1FC7:
@@ -3107,7 +3262,9 @@ Tab3D_2044:
         dc.b    7,10,16,20,20                            ; row 3
         dc.b    9,15,21,25,25                            ; row 4
 
-        dc.b    $00,$C0,$CA,$A6
+        dc.b    $00,$C0,$CA
+IacRollCoolantMin:
+        dc.b    $A6                                      ; CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Rolling IAC target: below this coolant the IacLearned value is used instead; exact stock bytes A6. Source-qualified; no changed calibration or physical measurement.
 
 ;---------------------------------------------------------------------------------------------------
 ; Tab2D_2069 ($2069): 2D table, 1 points, unsigned
@@ -3192,7 +3349,7 @@ Tab2D_20C7:
 
 ;---------------------------------------------------------------------------------------------------
 ; Tab2D_20D1 ($20D1): 2D table, 2 points, unsigned
-; Inputs: $010B,Z
+; Inputs: Count3s
 ; Read at $0BBBE
 ;---------------------------------------------------------------------------------------------------
 Tab2D_20D1:
@@ -3260,22 +3417,26 @@ Tab3D_2109:
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_212A ($212A): 2D table, 2 points, signed
+; IacMapHighStepClosed ($212A): 2D table, 2 points, signed
+; CAL-UNITS-15: signed result passed to IAC target adjustment $0B476; selection by $0665 bit0.
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: TBA
 ; Read at $0BD52
 ;---------------------------------------------------------------------------------------------------
-Tab2D_212A:
+IacMapHighStepClosed:
         dc.b    2,$20                                    ; points, flags
         dc.b    4,0, 32,-8                               ; x, y
 
         dc.b    $FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_2134 ($2134): 2D table, 4 points, signed
+; IacMapHighStep ($2134): 2D table, 4 points, signed
+; CAL-UNITS-15: signed result passed to IAC target adjustment $0B476; alternative to $212A.
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: TBA
 ; Read at $0BD52
 ;---------------------------------------------------------------------------------------------------
-Tab2D_2134:
+IacMapHighStep:
         dc.b    4,$20                                    ; points, flags
         dc.b    3,0, 4,-1, 16,-4, 32,-8                  ; x, y
 
@@ -3312,7 +3473,10 @@ Tab2D_2152:
         dc.b    23,23, 41,41                             ; x, y
 
         dc.b    $FF,$FF,$FF,$FF,$07,$EC,$00,$08,$01,$00,$1D,$C0,$03,$20,$2A,$E1
-        dc.b    $03,$20,$13,$CD,$02,$A2,$14,$96,$69,$28,$00,$00
+        dc.b    $03,$20,$13
+IdleStableCoolantMin:
+        dc.b    $CD                                      ; CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Idle state flags (IdleStateFlags): stable idle needs coolant above this value; exact stock bytes CD. Source-qualified; no changed calibration or physical measurement.
+        dc.b    $02,$A2,$14,$96,$69,$28,$00,$00
 
 ;---------------------------------------------------------------------------------------------------
 ; Tab2D_2174 ($2174): 2D table, 5 points, unsigned
@@ -3455,11 +3619,13 @@ Tab2D_2228:
         dc.b    $FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_2244 ($2244): 2D table, 3 points, signed
+; SpeedCtlErrorGainResume ($2244): 2D table, 3 points, signed
+; CAL-UNITS-15: signed table selected by $0119 bit4, input derived from divided error with saturation; raw output, physical gain/time base unqualified.
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: #$FF; TBA
 ; Read at $107B0
 ;---------------------------------------------------------------------------------------------------
-Tab2D_2244:
+SpeedCtlErrorGainResume:
         dc.b    3,$20                                    ; points, flags
         dc.b    0,-2, 64,-48, 175,-128                   ; x, y
 
@@ -3556,32 +3722,47 @@ Tab2D_22F3:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,0                                    ; x, y
 
-        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$14,$0A,$40,$40,$FD,$00,$26,$00,$40,$00
-        dc.b    $00,$FF,$00,$00,$00,$00,$00,$FF,$00,$00,$00,$00,$00,$00,$00,$06
-        dc.b    $FB,$00,$0C,$00,$00,$00,$58,$00,$00,$00,$00,$00,$00,$00,$00,$00
-        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$01,$80,$FF,$00,$FF,$FF,$FF,$FF
-        dc.b    $FF,$FF,$00,$00,$01,$80,$FF,$00,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
-        dc.b    $01,$80,$FF,$00,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$01,$80,$FF,$00
-        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$01,$80,$FF,$00,$FF,$FF,$FF,$FF
-        dc.b    $FF,$FF,$FF,$FF,$01,$80,$FF,$00,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
-        dc.b    $01,$80,$FF,$00,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$01,$80,$FF,$00
-        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$09,$09,$00,$00,$00,$00,$00,$00
+        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$14,$0A,$40,$40,$FD,$00
+SpeedCtlRpmJumpMinRpm:
+        dc.b    $26,$00                                  ; CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Speed control rpm-jump check: engine rpm at or above this value; exact stock bytes 26 00. Source-qualified; no changed calibration or physical measurement.
+        dc.b    $40,$00,$00,$FF,$00,$00,$00,$00,$00,$FF,$00,$00,$00,$00,$00,$00
+        dc.b    $00,$06,$FB,$00,$0C,$00,$00,$00,$58,$00,$00,$00,$00,$00,$00,$00
+        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$80,$FF,$00,$FF,$FF
+        dc.b    $FF,$FF,$FF,$FF,$00,$00,$01,$80,$FF,$00,$FF,$FF,$FF,$FF,$FF,$FF
+        dc.b    $FF,$FF,$01,$80,$FF,$00,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$01,$80
+        dc.b    $FF,$00,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$01,$80,$FF,$00,$FF,$FF
+        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$01,$80,$FF,$00,$FF,$FF,$FF,$FF,$FF,$FF
+        dc.b    $FF,$FF,$01,$80,$FF,$00,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$01,$80
+        dc.b    $FF,$00,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$09,$09,$00,$00,$00,$00
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
-        dc.b    $00,$00,$00,$00,$00,$09,$09,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        dc.b    $00,$00,$00,$00,$00,$00,$00,$09,$09,$00,$00,$00,$00,$00,$00,$00
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
-        dc.b    $00,$00,$13,$CD,$02,$02,$80,$02,$12,$21,$1E,$7D,$C8,$10,$70,$03
-        dc.b    $6A,$3C,$1A,$40,$3F,$C0,$3F,$C0,$FF,$00,$00,$64,$01,$EF,$FF,$03
-        dc.b    $FF,$02,$1D,$1E,$0A,$15,$02,$92,$EF,$02,$02,$10,$05,$0E,$03,$00
-        dc.b    $58,$01,$01,$13,$03,$05,$FB,$05,$FB,$15,$20,$20,$05,$FB,$1C,$E4
-        dc.b    $20,$20,$D0,$24,$10,$A0,$03,$3E,$1F,$A0,$2F,$08,$3F
+        dc.b    $00,$00,$00,$00,$13
+MonSteadyCoolantMin:
+        dc.b    $CD                                      ; CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Steady-state condition: coolant above this value; exact stock bytes CD. Source-qualified; no changed calibration or physical measurement.
+        dc.b    $02,$02,$80,$02
+MonSteadyRpmMin:
+        dc.b    $12                                      ; CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Steady-state condition (CamCrankRelation, P1390): first rpm window, engine rpm above this value; exact stock bytes 12. Source-qualified; no changed calibration or physical measurement.
+        dc.b    $21,$1E,$7D,$C8,$10,$70,$03,$6A,$3C,$1A,$40,$3F,$C0,$3F,$C0,$FF
+        dc.b    $00,$00,$64,$01,$EF,$FF,$03,$FF,$02,$1D,$1E,$0A,$15,$02,$92,$EF
+        dc.b    $02,$02,$10,$05,$0E,$03,$00,$58,$01,$01,$13,$03,$05,$FB,$05,$FB
+        dc.b    $15,$20,$20,$05,$FB,$1C,$E4,$20,$20,$D0,$24,$10,$A0,$03
+VacLeakRpmMin:
+        dc.b    $3E                                      ; CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Vacuum-leak check: engine rpm at or above this value; exact stock bytes 3E. Source-qualified; no changed calibration or physical measurement.
+VacLeakRecoverRpmMax:
+        dc.b    $1F                                      ; CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Vacuum leak monitor: after a fault, rpm below this value off idle counts towards clearing the rpm limit; exact stock bytes 1F. Source-qualified; no changed calibration or physical measurement.
+        dc.b    $A0
+ExpectedMapRpmMin:
+        dc.b    $2F                                      ; CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: MAP/throttle rationality runs above this engine rpm; exact stock bytes 2F. Source-qualified; no changed calibration or physical measurement.
+        dc.b    $08,$3F
 
 ;---------------------------------------------------------------------------------------------------
 ; Tab2D_2494 ($2494): 2D table, 2 points, unsigned
@@ -3644,13 +3825,15 @@ Tab3D_24B4:
 
         dc.b    $01,$14,$CD,$AB,$04,$F0,$F0,$20,$07,$26,$25,$1A,$1C,$04,$02,$80
         dc.b    $40,$05,$05,$01,$04,$00,$88,$7A,$00,$00,$14,$00,$13,$17,$00,$30
-        dc.b    $B1,$85,$7B,$05,$00,$05,$18,$06,$0D,$05,$FB,$05,$FB,$05,$FB,$05
-        dc.b    $FB,$20,$20,$20,$20,$20,$73,$8C,$73,$8C,$00,$00,$00,$0B,$00,$0A
-        dc.b    $00,$20,$00,$00,$00,$00,$00,$F4,$1F,$14,$3C,$14,$03,$03,$1F,$0F
-        dc.b    $95,$13,$0B,$40,$40,$AA,$45,$00,$64,$20,$30,$1B,$F8,$20,$33,$33
-        dc.b    $33,$33,$1A,$1A,$1A,$1A,$01,$01,$01,$01,$0D,$0D,$0D,$0D,$0B,$0B
-        dc.b    $0B,$0B,$50,$81,$81,$25,$0C,$80,$3E,$00,$8B,$10,$19,$A8,$0E,$10
-        dc.b    $10,$28,$28,$01,$02,$80
+O2MonCoolantMin:
+        dc.b    $B1                                      ; CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: O2 sensor monitor at idle: coolant at or above this value; exact stock bytes B1. Source-qualified; no changed calibration or physical measurement.
+        dc.b    $85,$7B,$05,$00,$05,$18,$06,$0D,$05,$FB,$05,$FB,$05,$FB,$05,$FB
+        dc.b    $20,$20,$20,$20,$20,$73,$8C,$73,$8C,$00,$00,$00,$0B,$00,$0A,$00
+        dc.b    $20,$00,$00,$00,$00,$00,$F4,$1F,$14,$3C,$14,$03,$03,$1F,$0F,$95
+        dc.b    $13,$0B,$40,$40,$AA,$45,$00,$64,$20,$30,$1B,$F8,$20,$33,$33,$33
+        dc.b    $33,$1A,$1A,$1A,$1A,$01,$01,$01,$01,$0D,$0D,$0D,$0D,$0B,$0B,$0B
+        dc.b    $0B,$50,$81,$81,$25,$0C,$80,$3E,$00,$8B,$10,$19,$A8,$0E,$10,$10
+        dc.b    $28,$28,$01,$02,$80
 
 ;---------------------------------------------------------------------------------------------------
 ; Tab2D_2597 ($2597): 2D table, 6 points, unsigned
@@ -3739,7 +3922,7 @@ Tab2D_2694:
 
 ;---------------------------------------------------------------------------------------------------
 ; Tab2D_269E ($269E): 2D table, 2 points, unsigned
-; Inputs: $010B,Z
+; Inputs: Count3s
 ; Read at $1989C
 ;---------------------------------------------------------------------------------------------------
 Tab2D_269E:
@@ -3769,7 +3952,9 @@ Tab2D_26CA:
         dc.b    4,$80                                    ; points, flags
         dc.b    25,80, 31,52, 63,36, 94,27               ; x, y
 
-        dc.b    $D0,$06,$61,$7D,$26,$B4
+MisfireIdleCoolantMax:
+        dc.b    $D0                                      ; CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Idle hold-off branch: coolant up to this value; exact stock bytes D0. Source-qualified; no changed calibration or physical measurement.
+        dc.b    $06,$61,$7D,$26,$B4
 
 ;---------------------------------------------------------------------------------------------------
 ; Tab2D_26DA ($26DA): 2D table, 5 points, unsigned
@@ -3927,7 +4112,7 @@ Tab3D_28EC:
 
 ;---------------------------------------------------------------------------------------------------
 ; Tab2D_296F ($296F): 2D table, 1 points, unsigned
-; Inputs: $046B,Z
+; Inputs: FuelLevelScaled
 ; Read at $19F44
 ;---------------------------------------------------------------------------------------------------
 Tab2D_296F:
@@ -4292,22 +4477,26 @@ CondList302E:
         dc.b    $A0,$9A
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_3D41 ($3D41): 2D table, 4 points, signed
+; FuelSenderVoltageCorrectionFilteredPath ($3D41): 2D table, 4 points, signed
+; CAL-UNITS-15: signed flag $20; corrected battery byte $0317 input, signed result adds/subtracts from fuel sender ADC $0328 with saturation 0..255 before $3D59 lookup and $046B publication.
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: $0317,Z
 ; Read at $11040
 ;---------------------------------------------------------------------------------------------------
-Tab2D_3D41:
+FuelSenderVoltageCorrectionFilteredPath:
         dc.b    4,$20                                    ; points, flags
         dc.b    180,47, 204,17, 227,0, 236,-7            ; x, y
 
         dc.b    $FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_3D4D ($3D4D): 2D table, 4 points, signed
+; FuelSenderVoltageCorrectionPrimaryPath ($3D4D): 2D table, 4 points, signed
+; CAL-UNITS-15: signed flag $20; corrected battery byte $0317 input, signed result adds/subtracts from fuel sender ADC $0328 with saturation 0..255 before $3D65 lookup and $046C publication.
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: $0317,Z
 ; Read at $10FF8
 ;---------------------------------------------------------------------------------------------------
-Tab2D_3D4D:
+FuelSenderVoltageCorrectionPrimaryPath:
         dc.b    4,$20                                    ; points, flags
         dc.b    180,47, 204,17, 227,0, 236,-7            ; x, y
 
@@ -4315,7 +4504,7 @@ Tab2D_3D4D:
 
 ;---------------------------------------------------------------------------------------------------
 ; Tab2D_3D59 ($3D59): 2D table, 2 points, unsigned
-; Inputs: $0328,Z; result of Lookup2D; #$FF
+; Inputs: FuelSenderAdcRaw; result of Lookup2D; #$FF
 ; Read at $11060
 ;---------------------------------------------------------------------------------------------------
 Tab2D_3D59:
@@ -4326,7 +4515,7 @@ Tab2D_3D59:
 
 ;---------------------------------------------------------------------------------------------------
 ; Tab2D_3D65 ($3D65): 2D table, 2 points, unsigned
-; Inputs: $0328,Z; result of Lookup2D; #$FF
+; Inputs: FuelSenderAdcRaw; result of Lookup2D; #$FF
 ; Read at $11018
 ;---------------------------------------------------------------------------------------------------
 Tab2D_3D65:
@@ -4358,8 +4547,11 @@ Tab2D_3DAD:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,0                                    ; x, y
 
-        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$04,$10,$24,$3C,$05,$6D,$BA,$B7
-        dc.b    $19,$9A,$03,$79,$E4,$CF,$99,$02,$00,$E3,$07,$01
+        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$04,$10
+ChargeMonRpmMin:
+        dc.b    $24                                      ; CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Charging monitor: engine rpm at or above this value; exact stock bytes 24. Source-qualified; no changed calibration or physical measurement.
+        dc.b    $3C,$05,$6D,$BA,$B7,$19,$9A,$03,$79,$E4,$CF,$99,$02,$00,$E3,$07
+        dc.b    $01
 
 ;---------------------------------------------------------------------------------------------------
 ; Tab2D_3DCD ($3DCD): 2D table, 5 points, unsigned
@@ -4409,21 +4601,25 @@ Tab2D_3DCD:
         dc.b    $00,$20,$00,$40,$00,$80,$00,$60,$50,$90,$A0
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_4024 ($4024): 2D table, 7 points, unsigned
-; Inputs: $0314,Z; $0312,Z; ?
+; ThermistorCold ($4024): 2D table, 7 points, unsigned
+; CAL-UNITS-15: same seven-point bytes as Family A. ECT/IAT range selected by $0812 bits 3/4; Mode 01 PID05/0F subtract $58 from output, saturating at zero; internal T=C+128 confirmed from PID C=A-40.
+; x: raw, y: tempc (units: docs/en/calibration.md)
+; Inputs: CoolantRaw; AirTempRaw; ?
 ; Read at $0CE0C, $0CE36, $11128, $111D6, $1DD3C, $1DDDA, $1F8CA
 ;---------------------------------------------------------------------------------------------------
-Tab2D_4024:
+ThermistorCold:
         dc.b    7,$80                                    ; points, flags
         dc.b    0,211, 83,171, 215,120, 230,110, 241,100, 246,94, 255,73 ; x, y
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_4034 ($4034): 2D table, 4 points, unsigned
-; Inputs: $0314,Z; $0312,Z
+; ThermistorHot ($4034): 2D table, 4 points, unsigned
+; CAL-UNITS-15: identical four-point Family A hot-range curve; same ECT/IAT range and diagnostic conversion as $4024. Physical resistance/pull-up transfer still requires bench.
+; x: raw, y: tempc (units: docs/en/calibration.md)
+; Inputs: CoolantRaw; AirTempRaw
 ; Read at $0CE0C, $0CE36, $11128, $111D6, $1DD3C, $1DDDA, $1F8CA
 ;---------------------------------------------------------------------------------------------------
-Tab2D_4034:
+ThermistorHot:
         dc.b    4,$80                                    ; points, flags
         dc.b    66,255, 87,241, 197,181, 255,141         ; x, y
 
@@ -4431,11 +4627,13 @@ Tab2D_4034:
         dc.b    $DE,$67,$F1,$58,$FF,$47
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_4054 ($4054): 2D table, 7 points, unsigned
-; Inputs: $0316,Z
+; BatteryTempAlternateCurve ($4054): 2D table, 7 points, unsigned
+; CAL-UNITS-15: raw ADC $0316, result used in $0315 battery-temperature path at reset and BatteryTempInputs; seven-point curve identical to reference. Retain raw until separate battery temperature encoding is qualified.
+; x: raw, y: raw (units: docs/en/calibration.md)
+; Inputs: BatteryTempAdcRaw
 ; Read at $0CEA2, $12024
 ;---------------------------------------------------------------------------------------------------
-Tab2D_4054:
+BatteryTempAlternateCurve:
         dc.b    7,$80                                    ; points, flags
         dc.b    23,228, 40,208, 69,188, 112,168, 211,128, 239,108, 251,88 ; x, y
 
@@ -4452,7 +4650,7 @@ Tab2D_4064:
 
 ;---------------------------------------------------------------------------------------------------
 ; Tab2D_4070 ($4070): 2D table, 2 points, unsigned
-; Inputs: $0319,Z
+; Inputs: AcSensorRaw
 ; Read at $0CE72, $1142E
 ;---------------------------------------------------------------------------------------------------
 Tab2D_4070:
@@ -4600,21 +4798,25 @@ Tab2D_4142:
         dc.b    $01,$04,$02,$04,$08,$03,$08,$02
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_42B6 ($42B6): 2D table, 4 points, unsigned
+; PurgeFuelRpm ($42B6): 2D table, 4 points, unsigned
+; CAL-SEMANTICS-13: relocated from 04887050 $42C2; byte-identical curve. EngineRpm high byte enters Lookup2D at $0F850, result staged at $01F0,Z for normalized $140F lookup. Source context and previous exact-ROM relocation evidence; physical behavior not separately tested.
+; x: rpm32, y: pos256 (units: docs/en/calibration.md)
 ; Inputs: EngineRpm
 ; Read at $0F850
 ;---------------------------------------------------------------------------------------------------
-Tab2D_42B6:
+PurgeFuelRpm:
         dc.b    4,$80                                    ; points, flags
         dc.b    31,0, 79,160, 125,224, 155,255           ; x, y
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_42C0 ($42C0): 2D table, 2 points, unsigned
+; PurgeFuelMapScale ($42C0): 2D table, 2 points, unsigned
+; CAL-SEMANTICS-13: relocated from $42CC. MAP raw byte enters Lookup2D at $0F860, then supplies row input to Lookup3DNorm $140F. Reference kPa conversion not independently qualified for this ROM.
+; x: raw, y: pos256 (units: docs/en/calibration.md)
 ; Inputs: Map
 ; Read at $0F860
 ;---------------------------------------------------------------------------------------------------
-Tab2D_42C0:
+PurgeFuelMapScale:
         dc.b    2,$80                                    ; points, flags
         dc.b    49,0, 195,255                            ; x, y
 
@@ -4627,21 +4829,25 @@ Tab2D_42C0:
         dc.b    $38
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_4327 ($4327): 2D table, 5 points, unsigned
+; IacFieldDutyScale ($4327): 2D table, 5 points, unsigned
+; CAL-SEMANTICS-13: relocated from $4333. RAM $0682,Z input, lookup at $0BFFA/$0C07C feeds $2044/$2109 3D maps. Prior exact-ROM curve equivalence; physical generator-duty interpretation remains inherited.
+; x: raw, y: pos256 (units: docs/en/calibration.md)
 ; Inputs: $0682,Z
 ; Read at $0BFFA, $0C07C
 ;---------------------------------------------------------------------------------------------------
-Tab2D_4327:
+IacFieldDutyScale:
         dc.b    5,$80                                    ; points, flags
         dc.b    51,0, 102,64, 153,128, 204,192, 255,255  ; x, y
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_4333 ($4333): 2D table, 5 points, unsigned
+; IacBaroScale ($4333): 2D table, 5 points, unsigned
+; CAL-SEMANTICS-13: relocated from $433F. BARO raw byte enters Lookup2D at $0BF80/$0C0D4, supplies row positions to $218C/$21B5 maps. Prior exact-ROM curve equivalence; reference kPa conversion not independently qualified.
+; x: raw, y: pos256 (units: docs/en/calibration.md)
 ; Inputs: Baro
 ; Read at $0BF80, $0C0D4
 ;---------------------------------------------------------------------------------------------------
-Tab2D_4333:
+IacBaroScale:
         dc.b    5,$80                                    ; points, flags
         dc.b    129,0, 162,64, 194,128, 227,192, 255,255 ; x, y
 
@@ -4772,7 +4978,7 @@ L04872:
         BSET    $03A2,Z,#$20
         BCLR    $010E,Z,#$02
         INC     $0171,Z
-        CLR     $016F,Z
+        CLR     >Cam693,Z
 L04892:
         BSET    $034E,Z,#$80
         CLRA
@@ -4804,10 +5010,10 @@ L048C6:
         BCC     L048FA
         BCLR    $03A2,Z,#$01
         CLR     $10,Z
-        LDAB    $0167,Z
+        LDAB    >CamCrankCount689,Z
         INCB
         BEQ     L048FA
-        STAB    $0167,Z
+        STAB    >CamCrankCount689,Z
         BRA     L048FA
 L048F6:
         ANDA    #$F8
@@ -4857,7 +5063,7 @@ L0496E:
         BRSET   $03A1,Z,#$20,L04980
         INCB
 L04980:
-        BRCLR   $031D,#$04,L04988
+        BRCLR   >Options031D,#$04,L04988
         EORB    #$01
 L04988:
         STAB    $F0,Z
@@ -5068,7 +5274,7 @@ L04BCE:
         BRSET   $03A1,Z,#$20,L04BD8
         INCB
 L04BD8:
-        BRCLR   $031D,#$04,L04BE0
+        BRCLR   >Options031D,#$04,L04BE0
         EORB    #$01
 L04BE0:
         STAB    $F0,Z
@@ -5180,12 +5386,12 @@ L04D00:
 L04D04:
         BRCLR   >ADCSTAT,Z,#$80,L04D04                   ; bit 7: SCF: ADC sequence complete flag
         LDAB    >RJURR4_L,Z
-        STAB    $0501,Z
+        STAB    >O2UpBank1Raw,Z
         LDAB    >RJURR5_L,Z
-        STAB    $0522,Z
+        STAB    >O2UpBank2Raw,Z
         LDAB    >RJURR1_L,Z
-        STAB    $050B,Z
-        BRCLR   $031E,#$10,L04D3A
+        STAB    >O2DownBank1Raw,Z
+        BRCLR   >Options031E,#$10,L04D3A                 ; bit 4: Second downstream oxygen channel configuration gate
         LDAA    >PORTC,Z
         ORAA    #$07
         ANDA    #$FD
@@ -5195,13 +5401,13 @@ L04D04:
 L04D3A:
         LDAB    #$02
         JSR     FuelEventStart
-        BRCLR   $031E,#$10,L04D60
-        BRSET   $0323,#$20,L04D60
+        BRCLR   >Options031E,#$10,L04D60                 ; bit 4: Second downstream oxygen channel configuration gate
+        BRSET   >Options0323,#$20,L04D60
         BRCLR   $0588,Z,#$80,L04D60
 L04D52:
         BRCLR   >ADCSTAT,Z,#$80,L04D52                   ; bit 7: SCF: ADC sequence complete flag
         LDAB    >RJURR1_L,Z
-        STAB    $052C,Z
+        STAB    >O2DownBank2Raw,Z
 L04D60:
         JSR     O2UpdateDownstream
         JMP     L0492C
@@ -5240,7 +5446,7 @@ L04D72:
         BRSET   $03A1,Z,#$20,L04DDE
         INCB
 L04DDE:
-        BRCLR   $031D,#$04,L04DE6
+        BRCLR   >Options031D,#$04,L04DE6
         EORB    #$01
 L04DE6:
         STAB    $F0,Z
@@ -5356,7 +5562,7 @@ L04EFE:
         BRCLR   $03A1,Z,#$20,L04F20
         INCB
 L04F20:
-        BRCLR   $031D,#$04,L04F28
+        BRCLR   >Options031D,#$04,L04F28
         EORB    #$01
 L04F28:
         LDX     #$4810
@@ -5396,7 +5602,7 @@ L04F70:
 L04F92:
         CPE     #$0140
         LBCC    L05028
-        LDAA    $060D,Z
+        LDAA    >CalcSparkD0C,Z
         LBNE    L05028
         LDAA    $0613,Z
         SUBA    $0612,Z
@@ -5416,7 +5622,7 @@ L04FAE:
         BRCLR   $03A1,Z,#$20,L04FD2
         INCB
 L04FD2:
-        BRCLR   $031D,#$04,L04FDA
+        BRCLR   >Options031D,#$04,L04FDA
         EORB    #$01
 L04FDA:
         BRCLR   $0600,Z,#$20,L04FFA
@@ -5480,7 +5686,7 @@ L05070:
         LDD     $057A,Z
         STD     $0550,Z
         BSET    $0588,Z,#$01
-        CLRW    $010B,Z
+        CLRW    >Count3s,Z
         CLR     $03A0,Z
         CLR     $0477,Z
         LDAA    $032F,Z
@@ -5491,9 +5697,9 @@ L050A6:
         BSET    $03A1,Z,#$40
         BRCLR   $0588,Z,#$80,L050FA
         BSET    $054E,Z,#$10
-        TST     $0558,Z
+        TST     >Crank76E,Z
         BEQ     L050C0
-        DEC     $0558,Z
+        DEC     >Crank76E,Z
         BRA     L050C8
 L050C0:
         BSET    $0588,Z,#$10
@@ -5531,11 +5737,11 @@ Isr_GPT_PAI:
         BCLR    >TFLG2,Z,#$20                            ; bit 5: PAOVF: pulse accumulator overflow flag
         CLR     >PACNT,Z
         LDD     >TCNT,Z
-        STD     $0172,Z
+        STD     >Cam691,Z
         BRSET   $03A1,Z,#$84,L0516C
         LDAA    #$84
         STAA    $03A1,Z
-        CLRW    $010B,Z
+        CLRW    >Count3s,Z
         BCLR    $03A2,Z,#$40
         BCLR    $017B,Z,#$20
         BRCLR   $0304,Z,#$20,L05146
@@ -5567,7 +5773,7 @@ L0518A:
         BNE     L0519C
         CLR     $0171,Z
         BSET    $03A2,Z,#$40
-        INC     $016F,Z
+        INC     >Cam693,Z
 L0519C:
         LDAA    #$75
         STAA    >PACTL,Z
@@ -5653,7 +5859,7 @@ Isr_GPT_IC3:
 L05280:
         STE     $036A,Z
         INCW    $0032,Z
-        LDAB    $031D
+        LDAB    >Options031D
         BITB    #$0A
         BNE     L05298
         TSTW    $0032,Z
@@ -5685,8 +5891,8 @@ L052D4:
         CMPA    #$7F
         BCS     L052EC
         BSET    $034E,Z,#$3C
-        CLRW    $0350,Z
-        CLRW    $0352,Z
+        CLRW    >HighRpmTimer,Z
+        CLRW    >HighRpmTimer2,Z
         CLRW    $0354,Z
 L052EC:
         LDD     $030A,Z
@@ -5704,7 +5910,7 @@ L05308:
         CLR     $0356,Z
         LDD     $030A,Z
         ADDD    #$50
-        BRCLR   $031D,#$0A,L05320
+        BRCLR   >Options031D,#$0A,L05320
         ADDD    #$4C
 L05320:
         STD     $030A,Z
@@ -5717,7 +5923,7 @@ L05328:
         CLRA
         LDAB    #$02
         LDE     #$BF20
-        BRCLR   $031D,#$0A,L05346
+        BRCLR   >Options031D,#$0A,L05346
         LDAB    #$05
         LDE     #$5BF0
 L05346:
@@ -5805,7 +6011,7 @@ L0540C:
 Isr_PIT:
         ORP     #$0060
         PSHM    D,E,X,Y,K
-        LDAB    $02D4,Z
+        LDAB    >O2HeaterSample,Z
         BEQ     L0542E
         JSR     SciLogReceive
         LBRA    L054B6
@@ -5841,7 +6047,7 @@ L05470:
         ANDP    #$FF7F
 L05488:
         BRSET   $039C,Z,#$01,L054A2
-        BRCLR   $0321,#$10,L05498
+        BRCLR   >Options0321,#$10,L05498
         JSR     MtvTiming
 L05498:
         JSR     HighRpmTimerPit
@@ -5930,7 +6136,7 @@ L05540:
         LSRA
         LSRA
         LSRA
-        STAA    $066D,Z
+        STAA    >IacStepper31C,Z
         LDE     #$0020
         JSR     DelayLoop
         CLRW    $0804,Z
@@ -5945,7 +6151,7 @@ Sub_0557E:
         TST     >ADCSTAT,Z
         BPL     Sub_0557E
         LDAA    >RJURR3_L,Z
-        STAA    $0337,Z
+        STAA    >BatteryVolts,Z
         LDAB    $0338,Z
         ADDB    #$F8
         BCS     L0559A
@@ -5956,7 +6162,7 @@ L0559A:
         CMPB    #$08
         BHI     L055A8
         MUL
-        ADCA    $0337,Z
+        ADCA    >BatteryVolts,Z
         BCC     L055A8
         LDAA    #$FF
 L055A8:
@@ -5969,7 +6175,7 @@ L055A8:
         JSR     Sub_0B4EA
         BRCLR   $0588,Z,#$80,L0567C
         BRSET   $041F,Z,#$20,L05662
-        LDAA    $010B,Z
+        LDAA    >Count3s,Z
         CMPA    $0355
         BCS     L055DC
         BSET    $041F,Z,#$20
@@ -6095,29 +6301,29 @@ SciLogReceive:
         BITB    #$0E
         BEQ     L0573C
         LDD     >SCDR,Z
-        LDAA    $04BC,Z
+        LDAA    >SciErrors,Z
         INCA
         CMPA    #$06
         LBCC    L057B2
-        STAA    $04BC,Z
+        STAA    >SciErrors,Z
         LBRA    L05850
 L0573C:
         BITB    #$40
         LBEQ    L05850
-        CLR     $04BC,Z
+        CLR     >SciErrors,Z
         LDD     >SCDR,Z
         TBA
         BRSET   $010E,Z,#$04,L057E0
         BRSET   $010E,Z,#$01,L0576E
         BRSET   $010E,Z,#$08,L0576E
-        CMPA    $04B9,Z
+        CMPA    >SciLogLast,Z
         LBEQ    L057EE
-        STAA    $04B9,Z
-        INC     $04B9,Z
+        STAA    >SciLogLast,Z
+        INC     >SciLogLast,Z
 L0576E:
         CMPA    #$F2
         BNE     L0577E
-        CLR     $04BA,Z
+        CLR     >SciRxIndex,Z
         BCLR    $010E,Z,#$0D
         JMP     L0584C
 L0577E:
@@ -6142,34 +6348,34 @@ L057AE:
         CMPA    #$FE
         BNE     L057C2
 L057B2:
-        CLR     $04BC,Z
+        CLR     >SciErrors,Z
         BCLR    $0476,Z,#$B0
         BCLR    $010E,Z,#$0D
         LBRA    L0584C
 L057C2:
         BRSET   $010E,Z,#$01,L05812
         BRSET   $010E,Z,#$08,L05812
-        LDAA    $04BA,Z
+        LDAA    >SciRxIndex,Z
         CMPA    #$09
         BCC     L05806
         TDE
         LDD     E,Z
-        STAB    $04BB,Z
+        STAB    >SciLogByte,Z
         BRA     L0584C
 L057E0:
         CMPA    #$09
         BCC     L057B2
-        STAA    $04BA,Z
+        STAA    >SciRxIndex,Z
         BCLR    $010E,Z,#$04
         BRA     L0584C
 L057EE:
-        LDAA    $04BA,Z
+        LDAA    >SciRxIndex,Z
         INCB
-        STAB    $04B9,Z
+        STAB    >SciLogLast,Z
         TDE
         LDAB    E,Z
-        LDAA    $04BB,Z
-        STAB    $04BB,Z
+        LDAA    >SciLogByte,Z
+        STAB    >SciLogByte,Z
         BRA     L0584C
 L05806:
         LDAA    #$F0
@@ -6276,7 +6482,7 @@ L05850:
 Isr_GPT_OC2:
         ORP     #$00E0
         PSHM    D,E,X,Y,K
-        BRCLR   $0323,#$40,L05C6E
+        BRCLR   >Options0323,#$40,L05C6E
         JSR     SparkOutputOc2
         JMP     L05D2A
 L05C6E:
@@ -6285,7 +6491,7 @@ L05C6E:
         TZX
         LDX     #$F916
         LDY     #$5C4A
-        LDAA    $64,Z
+        LDAA    <SparkOcTime2,Z
         STAA    $F0,Z
         BRA     L05CB4
 
@@ -6301,7 +6507,7 @@ Isr_GPT_OC4:
         TZX
         LDX     #$F91A
         LDY     #$5C4F
-        LDAA    $65,Z
+        LDAA    <SparkOcTime3,Z
         STAA    $F0,Z
         BRA     L05CB4
 
@@ -6330,7 +6536,7 @@ L05CB4:
         LDAB    >TCTL1,Z
         BITB    $01,Y
         BEQ     L05D20
-        LDAA    $031D
+        LDAA    >Options031D
         BITA    #$87
         BNE     L05CEA
         LDAA    $03A1,Z
@@ -6404,14 +6610,14 @@ L05D74:
         ANDA    #$07
         CBA
         BCS     L05D9E
-        LDD     $64,Z
+        LDD     <SparkOcTime2,Z
         ADDD    >TOC2,Z
         STD     >TOC2,Z
         BRA     L05DA8
 L05D8A:
         BCLR    $0600,Z,#$10
         LDD     $0364,Z
-        SUBD    $64,Z
+        SUBD    <SparkOcTime2,Z
         ADDD    >TOC2,Z
         STD     >TOC2,Z
         BRA     L05DA8
@@ -6439,7 +6645,7 @@ Isr_IRQ2:
         STD     $080E,Z
         STD     $0808,Z
         STD     $0806,Z
-        STD     $03B0,Z
+        STD     >LookupResult,Z
         BRA     L05DFC
 L05DD6:
         JSR     Irq2BusHandler
@@ -6505,24 +6711,24 @@ Isr_GPT_IC4OC5:
         ORP     #$00E0
         PSHM    D,E,X,Y,K
         BRCLR   $0588,Z,#$80,L05FAC
-        TST     $010B,Z
+        TST     >Count3s,Z
         LBEQ    L05FAC
-        BRCLR   $0323,#$80,L05FAC
+        BRCLR   >Options0323,#$80,L05FAC                 ; bit 7: EventSparkControl and EventCorrections option gate; clear bypasses option-gated event correction, not ordinary ignition
         LDD     >TI4O5,Z
         TDE
         BRSET   >TCTL2,Z,#$80,L05F84                     ; bit 7: EDGE4B: IC4 edge select
         LDX     #$840E
         LDY     #$80F0
         JSR     PeriodChangeTrack
-        LDAA    $040E,Z
+        LDAA    >Ic4866,Z
         LSRA
-        STAA    $040F,Z
+        STAA    >Ic4867,Z
         TED
-        SUBD    $0412,Z
-        STD     $0410,Z
-        CLR     $040E,Z
-        STE     $0412,Z
-        TST     $040F,Z
+        SUBD    >Ic486A,Z
+        STD     >Ic4868,Z
+        CLR     >Ic4866,Z
+        STE     >Ic486A,Z
+        TST     >Ic4867,Z
         BNE     L05F22
         LDE     #$FFFE
         LDAB    #$00
@@ -6530,7 +6736,7 @@ Isr_GPT_IC4OC5:
         TBYK
         LDX     #$5E26
         LDY     #$5E14
-        LDD     $0410,Z
+        LDD     >Ic4868,Z
 L05EC6:
         ADDE    #$02
         CPD     E,Y
@@ -6607,13 +6813,13 @@ L05F84:
         BRCLR   $0402,Z,#$01,L05F8E
         BCLR    $0401,Z,#$0C
 L05F8E:
-        CLR     $040E,Z
-        STE     $0412,Z
+        CLR     >Ic4866,Z
+        STE     >Ic486A,Z
         BSET    >TCTL2,Z,#$40                            ; bit 6: EDGE4A: IC4 edge select
         BCLR    >TCTL2,Z,#$80                            ; bit 7: EDGE4B: IC4 edge select
         BRA     L05FAC
 L05FA0:
-        CLR     $040C,Z
+        CLR     >CamSignalCount,Z
         BSET    >TCTL2,Z,#$80                            ; bit 7: EDGE4B: IC4 edge select
         BCLR    >TCTL2,Z,#$40                            ; bit 6: EDGE4A: IC4 edge select
 L05FAC:
@@ -6706,7 +6912,7 @@ CalcDeadTime:
         ASLD
         ASLD
         ASLD
-        STD     $0589,Z
+        STD     >InjectorFuel80A,Z
         RTS
 
 ;---------------------------------------------------------------------------------------------------
@@ -6814,7 +7020,7 @@ L06570:
         LBRA    L066F4
 L06576:
         LDAA    >EngineRpm,Z
-        BRCLR   $0323,#$08,L0659A
+        BRCLR   >Options0323,#$08,L0659A                 ; bit 3: FuelCutControl speed limiter option gate
         CMPA    $1162
         BCS     L0659A
         LDAA    $030D,Z
@@ -6844,7 +7050,7 @@ L065CC:
 L065D0:
         LBHI    L066B6
         BCLR    >RevLimitFlags,Z,#$40
-        BRCLR   $0323,#$08,L065F0
+        BRCLR   >Options0323,#$08,L065F0                 ; bit 3: FuelCutControl speed limiter option gate
         CMPA    $1161
         BCS     L065F0
         LDAA    $030D,Z
@@ -6881,7 +7087,7 @@ L06634:
         LDAA    $0333,Z
         CMPA    $10FE
         LBCS    L066F4
-        LDAA    $010B,Z
+        LDAA    >Count3s,Z
         CMPA    $10FF
         LBCS    L066F4
         LDAA    >Map,Z
@@ -6954,10 +7160,10 @@ WotEnrichControl:
         BRCLR   >ThrottleState,Z,#$40,L06764             ; bit 6: wide-open throttle (DetectWot)
         CLR     $05B6,Z
         LDAA    $0333,Z
-        CMPA    $0F44
+        CMPA    >WotEnrichCoolantMin
         LBCS    L0675E
         LDAA    >EngineRpm,Z
-        CMPA    $0F45
+        CMPA    >WotEnrichRpmMin
         LBCS    L0675E
         LDE     $05B4,Z
         CPE     $0F4C
@@ -6985,10 +7191,10 @@ L06770:
         LDAB    $0591,Z
         BNE     L067B8
         LDAA    $0333,Z
-        CMPA    $0F44
+        CMPA    >WotEnrichCoolantMin
         BCS     L0678A
         LDAA    >EngineRpm,Z
-        CMPA    $0F45
+        CMPA    >WotEnrichRpmMin
         BCC     L0679A
 L0678A:
         LDE     $05B4,Z
@@ -7045,7 +7251,7 @@ IdleFlareCheck:
         BRCLR   >ThrottleState,Z,#$80,L06814             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         BSET    $055C,Z,#$08
 L06814:
-        BRSET   $0325,#$20,L06820
+        BRSET   >Options0325,#$20,L06820                 ; bit 5: Manual-transmission bypass in GearStateUpdate and park-neutral monitors
         BRSET   >DriveFlags,Z,#$20,L068B4                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
 L06820:
         BRSET   >ThrottleState,Z,#$80,L068B4             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
@@ -7054,11 +7260,11 @@ L06820:
         CMPA    $215C
         BCC     L068B4
         BRCLR   $0588,Z,#$80,L068B4
-        LDAA    $010B,Z
+        LDAA    >Count3s,Z
         CMPA    $1194
         BCS     L068B4
         LDAA    $0333,Z
-        CMPA    $1195
+        CMPA    >IdleFlareCoolantMin
         BCS     L068B4
         LDAB    >EngineRpm,Z
         SUBB    $0652,Z
@@ -7082,7 +7288,7 @@ L06878:
 L06884:
         CMPB    $1198
         BCS     L0689C
-        BRSET   $0326,#$80,L06896
+        BRSET   >Options0326,#$80,L06896                 ; bit 7: IdleFlareCheck skip option
         BRCLR   $047E,Z,#$01,L068B8
 L06896:
         BSET    $055C,Z,#$40
@@ -7091,7 +7297,7 @@ L0689C:
         BRCLR   $055C,Z,#$40,L068BC
         CMPB    $1199
         BCS     L068B8
-        BRSET   $0326,#$80,L068BC
+        BRSET   >Options0326,#$80,L068BC                 ; bit 7: IdleFlareCheck skip option
         BRSET   $047E,Z,#$01,L068BC
 L068B4:
         BCLR    $055C,Z,#$80
@@ -7111,28 +7317,28 @@ WotModeDelay:
         CMPA    $0F41
         BCS     L068F6
         BSET    $055B,Z,#$40
-        LDAA    $05ED,Z
+        LDAA    >WotDelayTimer,Z
         CMPA    $0F43
         BCC     L068EE
         BRCLR   $010D,Z,#$10,L068EE
         INCA
-        STAA    $05ED,Z
+        STAA    >WotDelayTimer,Z
 L068EE:
         CMPA    $0F42
         BCS     L0691E
         BRA     L068FE
 L068F6:
         LDAA    $0F42
-        STAA    $05ED,Z
+        STAA    >WotDelayTimer,Z
 L068FE:
         BSET    $055B,Z,#$20
         BRA     L0691E
 L06904:
-        LDAA    $05ED,Z
+        LDAA    >WotDelayTimer,Z
         BEQ     L06916
         BRCLR   $010D,Z,#$10,L06916
         DECA
-        STAA    $05ED,Z
+        STAA    >WotDelayTimer,Z
 L06916:
         BCLR    $055B,Z,#$40
         BCLR    $055B,Z,#$20
@@ -7204,7 +7410,7 @@ L069BC:
 L069C6:
         BSET    $058D,Z,#$20
         LDAB    >EngineRpm,Z
-        CMPB    $0E58
+        CMPB    >DecelRampRpmMin
         BCS     L069E4
         LDAB    $0E56
         LDAA    $058F,Z
@@ -7280,7 +7486,7 @@ KnockEnrichment:
         BRCLR   $031F,#$C0,L06AE6
         CLRD
         LDAA    $0333,Z
-        CMPA    $0F5B
+        CMPA    >KnockFuelCoolantMin
         LBCS    L06B52
         LDAA    $0324,Z
         CMPA    $0F5A
@@ -7321,7 +7527,7 @@ L06ADC:
         MUL
         STD     $01F0,Z
 L06AE6:
-        BRCLR   $0324,#$20,L06B0C
+        BRCLR   >Options0324,#$20,L06B0C                 ; bit 5: KnockEnrichment option gate
         BRCLR   >ThrottleState,Z,#$80,L06B0C             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         LDAA    $060A,Z
         BMI     L06AFC
@@ -7336,7 +7542,7 @@ L06B02:
         MUL
         STD     $01F2,Z
 L06B0C:
-        LDAA    $0608,Z
+        LDAA    >CalcSparkD07,Z
         BMI     L06B16
         CLRA
         BRA     L06B1C
@@ -7411,7 +7617,7 @@ L06BB4:
         STD     $01F6,Z
 L06BCE:
         BRCLR   $0595,Z,#$FF,L06BFC
-        LDD     $010B,Z
+        LDD     >Count3s,Z
         ASLD
         BCS     L06BE6
         ASLD
@@ -7464,8 +7670,8 @@ TipInFuelControl:
         CLR     $05C7,Z
 L06C54:
         LDAA    $032F,Z
-        LDAB    $05C6,Z
-        STAA    $05C6,Z
+        LDAB    >TipIn7D2,Z
+        STAA    >TipIn7D2,Z
         SBA
         BCC     L06C66
         LDAA    #$00
@@ -7479,9 +7685,9 @@ L06C66:
         BRCLR   $0588,Z,#$80,L06DD4
         BRSET   >FuelModeFlags2,Z,#$40,L06DD4            ; bit 6: byte writes only; read by tip-in fuel, event corrections and purge
         LDAB    >EngineRpm,Z
-        CMPB    $06EE
+        CMPB    >TipInRpmMax
         LBCC    L06DD4
-        LDX     #Tab2D_06A6
+        LDX     #TipInThrottleIndex
         LDAA    $031B,Z
         JSR     Lookup2D
         BEQ     L06CAE
@@ -7494,7 +7700,7 @@ L06CA8:
         MUL
 L06CAE:
         STAB    $01F0,Z
-        LDX     #Tab2D_06BA
+        LDX     #TipInRateIndex
         LDAA    $01F4,Z
         JSR     Lookup2D
         BEQ     L06CC8
@@ -7565,7 +7771,7 @@ L06D4E:
         STAA    $01F5,Z
         LDE     $01F4,Z
         JSR     FlexFactorApply
-        LDX     #Tab2D_10EE
+        LDX     #ReturnlessFuelScale
         LDAA    $0324,Z
         JSR     Lookup2D
         BEQ     L06D82
@@ -7619,7 +7825,7 @@ InjectorFuelAccount:
         TBYK
         TED
         PSHM    D
-        BRCLR   $031D,#$83,L06DEE
+        BRCLR   >Options031D,#$83,L06DEE                 ; bit 0: Variant gate used by CcdTransmit L14B7A, QspiOutputStatus and diagnostic output tests; exact hardware meaning not established
         DECB
         ANDB    #$03
 L06DEE:
@@ -7630,7 +7836,7 @@ L06DEE:
         LDX     $00,Y
         LDY     #$4800
         ABY
-        LDE     $0589,Z
+        LDE     >InjectorFuel80A,Z
         ADDE    $0592,Z
         LDAA    $00,Y
         ORP     #$00E0
@@ -7644,7 +7850,7 @@ L06DEE:
 L06E20:
         CPE     $0000,X
         BCS     L06E40
-        SUBE    $0589,Z
+        SUBE    >InjectorFuel80A,Z
         STE     $0000,X
         LDE     $0592,Z
         SDE
@@ -7656,7 +7862,7 @@ L06E36:
 L06E40:
         CLRE
 L06E42:
-        ADDE    $0464,Z
+        ADDE    >FuelUsedWord,Z
         BCC     L06E58
         INC     $0463,Z
         BNE     L06E58
@@ -7664,7 +7870,7 @@ L06E42:
         LDE     #$FFFF
         STAA    $0463,Z
 L06E58:
-        STE     $0464,Z
+        STE     >FuelUsedWord,Z
         ANDP    #$FF1F
         PULM    D
         RTS
@@ -7697,7 +7903,7 @@ L06E80:
 IacFuelControl:
         CLRE
         BRSET   >ThrottleState,Z,#$80,L06EF6             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
-        TST     $010B,Z
+        TST     >Count3s,Z
         BNE     L06E9C
         LDAA    $010C,Z
         CMPA    $1E15
@@ -7743,7 +7949,7 @@ L06EFA:
 ; Called from: L0C760
 ;---------------------------------------------------------------------------------------------------
 FuelCorrections:
-        BRSET   $0324,#$01,L06F28
+        BRSET   >Options0324,#$01,L06F28                 ; bit 0: Flex fuel option gate; clear bypasses controlled shutdown flex write
         LDD     #$0040
         STAA    $056B,Z
         STAA    $056A,Z
@@ -7752,7 +7958,7 @@ FuelCorrections:
         LDAA    #$80
         STAA    $056D,Z
         LDD     #$0100
-        STD     $0578,Z
+        STD     >FlexFuelFactor,Z
         JMP     L06FAE
 L06F28:
         LDAA    $010C,Z
@@ -7794,7 +8000,7 @@ L06FA0:
         BEQ     L06FAA
         JSR     ScaleByFraction
 L06FAA:
-        STE     $0578,Z
+        STE     >FlexFuelFactor,Z
 L06FAE:
         CLRW    $01F4,Z
         LDAA    $05CB,Z
@@ -7887,7 +8093,7 @@ L070A6:
         BNE     L0712A
         BITB    #$14
         BNE     L070F0
-        BRCLR   $0325,#$40,L070D2
+        BRCLR   >Options0325,#$40,L070D2
         BRSET   $0137,Z,#$40,L0712A
         BRSET   $0136,Z,#$02,L0712A
         BRA     L070E0
@@ -7924,7 +8130,7 @@ L07110:
         JSR     ScaleByFraction
         LSRE
 L0712A:
-        LDX     #Tab2D_10EE
+        LDX     #ReturnlessFuelScale
         LDAA    $0324,Z
         JSR     Lookup2D
         BEQ     L0713C
@@ -7964,7 +8170,7 @@ L07188:
         LDAA    $056E,Z
         JSR     ScaleByFraction
 L071A4:
-        BRCLR   $0323,#$20,L071FA
+        BRCLR   >Options0323,#$20,L071FA
         LDAA    $067E
         BRSET   $010F,Z,#$10,L071B8
         LDAA    $0347,Z
@@ -7996,7 +8202,7 @@ L071F6:
         EMUL
 L071FA:
         BRCLR   >FuelModeFlags2,Z,#$08,L07220            ; bit 3: idle enrichment active: MAP below IdleFuelMapMax (IdleEnrichment)
-        LDAA    $05D1,Z
+        LDAA    >IdleEnrichFactor,Z
         CLRB
         EMUL
         CPE     #$2000
@@ -8012,7 +8218,7 @@ L0721C:
         LDE     #$FFFF
 L07220:
         STE     $05B8,Z
-        BRSET   $0323,#$20,L072B0
+        BRSET   >Options0323,#$20,L072B0
         BRSET   $03C7,Z,#$0A,L07260
         BRSET   $34,Z,#$28,L07260
         BRSET   $03C7,Z,#$80,L07260
@@ -8023,10 +8229,10 @@ L07220:
         LDAB    $0568,Z
         CMPB    #$0C
         BCC     L07256
-        LDAA    $03C5,Z
+        LDAA    >PurgeCell441,Z
         BRA     L0725A
 L07256:
-        LDAA    $03C3,Z
+        LDAA    >PurgeCell43F,Z
 L0725A:
         LSRA
         JSR     ScaleByFraction
@@ -8064,7 +8270,7 @@ L072AE:
 L072B0:
         STE     $05A3,Z
         LDE     $05B8,Z
-        BRSET   $0323,#$20,L0733C
+        BRSET   >Options0323,#$20,L0733C
         BRSET   $03C7,Z,#$05,L072F4
         BRSET   $34,Z,#$28,L072F4
         BRSET   $03C7,Z,#$80,L072F4
@@ -8075,10 +8281,10 @@ L072B0:
         LDAB    $0568,Z
         CMPB    #$0C
         BCC     L072EA
-        LDAA    $03C6,Z
+        LDAA    >PurgeCell442,Z
         BRA     L072EE
 L072EA:
-        LDAA    $03C4,Z
+        LDAA    >PurgeCell440,Z
 L072EE:
         LSRA
         JSR     ScaleByFraction
@@ -8112,7 +8318,7 @@ L0732A:
 L0733A:
         EMUL
 L0733C:
-        STE     $05AA,Z
+        STE     >FinishFuel796,Z
         RTS
 
 ;---------------------------------------------------------------------------------------------------
@@ -8128,7 +8334,7 @@ ScaleByFraction:
         BCC     L07352
         LDE     #$FFFF
 L07352:
-        STE     $03B0,Z
+        STE     >LookupResult,Z
         RTS
 
 ;---------------------------------------------------------------------------------------------------
@@ -8183,13 +8389,13 @@ L07396:
 L073D4:
         BRSET   >ThrottleState,Z,#$40,L07420             ; bit 6: wide-open throttle (DetectWot)
         LDAA    >EngineRpm,Z
-        CMPA    $065A
+        CMPA    >IdleFuelRpmMax
         BCC     L07420
         LDAA    >Map,Z
         CMPA    $065B
         BCC     L07420
         BSET    >FuelModeFlags2,Z,#$08                   ; bit 3: idle enrichment active: MAP below IdleFuelMapMax (IdleEnrichment)
-        LDD     $010B,Z
+        LDD     >Count3s,Z
         TSTA
         BNE     L07400
         CMPB    $0660
@@ -8208,7 +8414,7 @@ L0741A:
         BRA     L07450
 L07420:
         BCLR    >FuelModeFlags2,Z,#$08                   ; bit 3: idle enrichment active: MAP below IdleFuelMapMax (IdleEnrichment)
-        LDD     $010B,Z
+        LDD     >Count3s,Z
         TSTA
         BNE     L07432
         CMPB    $0660
@@ -8229,7 +8435,7 @@ L07450:
         LDAA    $0574,Z
         JSR     Lookup2D
         STAA    $01F0,Z
-        BRSET   $0324,#$01,L0746A
+        BRSET   >Options0324,#$01,L0746A                 ; bit 0: Flex fuel option gate; clear bypasses controlled shutdown flex write
         CLRA
         BRA     L0747E
 L0746A:
@@ -8273,7 +8479,7 @@ L074CA:
         LSRD
         LSRD
         LSRD
-        STAB    $05D1,Z
+        STAB    >IdleEnrichFactor,Z
         TST     $01F0,Z
         BNE     L074DE
 L074DA:
@@ -8298,17 +8504,17 @@ HotEngineEnrichCalc:
         BRSET   $0549,Z,#$80,L07544
         BRCLR   $1488,#$FF,L07544
         BRCLR   $0588,Z,#$80,L07544
-        LDAA    $010B,Z
+        LDAA    >Count3s,Z
         CMPA    $1487
         BCS     L07544
         LDAA    >EngineRpm,Z
-        CMPA    $1485
+        CMPA    >HotEngineRpmMin
         BCS     L07544
         LDAA    >Map,Z
         CMPA    $1486
         BCS     L07544
         LDAA    $0333,Z
-        CMPA    $1484
+        CMPA    >HotEngineCoolantMin
         BCS     L07544
         LDX     #Tab2D_1489
         JSR     Lookup2D
@@ -8330,14 +8536,14 @@ PurgeCellTrimFilter:
         LDAA    $0568,Z
         CMPA    $138D
         BNE     L07592
-        BRCLR   $031E,#$80,L07592
+        BRCLR   >Options031E,#$80,L07592                 ; bit 7: First upstream oxygen channel configuration gate
         LDAB    $2472
         LDAA    $0500,Z
         SUBA    $019E,Z
         BSR     SignedScaleStep
         ADDA    $019E,Z
         STAA    $019E,Z
-        BRCLR   $031E,#$40,L07592
+        BRCLR   >Options031E,#$40,L07592                 ; bit 6: Second upstream oxygen channel configuration gate
         LDAB    $2472
         LDAA    $0521,Z
         SUBA    $019F,Z
@@ -8375,7 +8581,7 @@ L075AA:
 ;---------------------------------------------------------------------------------------------------
 FuelEventStart:
         BRCLR   $0588,Z,#$80,L07606
-        TST     $0558,Z
+        TST     >Crank76E,Z
         BNE     L07606
         BSET    $0588,Z,#$10
         BCLR    $054E,Z,#$10
@@ -8410,7 +8616,7 @@ L07606:
 ; Called from: Isr_GPT_IC1
 ;---------------------------------------------------------------------------------------------------
 FuelEventSchedule:
-        TST     $010B,Z
+        TST     >Count3s,Z
         BEQ     L07656
         BRSET   $055D,Z,#$08,L07642
         BRSET   $055D,Z,#$80,L07622
@@ -8418,7 +8624,7 @@ FuelEventSchedule:
         BRA     L07642
 L07622:
         LDAA    $0333,Z
-        CMPA    $1463
+        CMPA    >FuelEventCoolantMin
         BCS     L07656
         BRSET   >ThrottleState,Z,#$80,L07656             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         LDAA    >EngineRpm,Z
@@ -8626,7 +8832,7 @@ L0782E:
         ADCA    #$00
         BCS     L07854
 L0784C:
-        ADDE    $0464,Z
+        ADDE    >FuelUsedWord,Z
         ADCA    #$00
         BCC     L0785A
 L07854:
@@ -8634,9 +8840,9 @@ L07854:
         LDAA    #$FF
 L0785A:
         STAA    $0463,Z
-        STE     $0464,Z
+        STE     >FuelUsedWord,Z
         PULM    E
-        LDD     $0589,Z
+        LDD     >InjectorFuel80A,Z
         BRCLR   $054E,Z,#$80,L07872
         LSRD
         LSRD
@@ -8650,7 +8856,7 @@ L0787A:
         TPD
         TBXK
         XGDX
-        BRCLR   $031D,#$83,L0788E
+        BRCLR   >Options031D,#$83,L0788E                 ; bit 0: Variant gate used by CcdTransmit L14B7A, QspiOutputStatus and diagnostic output tests; exact hardware meaning not established
         DECB
         ANDB    #$03
 L0788E:
@@ -8676,10 +8882,10 @@ L078B0:
 FinishFuelPulse:
         LDD     $05A3,Z
         BRCLR   $0570,Z,#$01,L078C0
-        LDD     $05AA,Z
+        LDD     >FinishFuel796,Z
 L078C0:
         CLRW    $00F4,Z
-        LDE     $05BA,Z
+        LDE     >FuelPulse,Z
         LBEQ    L07900
         EMUL
         STE     $00F3,Z
@@ -8716,7 +8922,7 @@ L07926:
         BRA     L07944
 L0792E:
         LDE     #$FFFF
-        LDD     $0578,Z
+        LDD     >FlexFuelFactor,Z
         CPD     #$0100
         LBCC    L07AA4
         LBRA    L07A58
@@ -8759,7 +8965,7 @@ L0798C:
         EMUL
 L07990:
         STE     $00F6,Z
-        BRSET   $0325,#$02,L079AA
+        BRSET   >Options0325,#$02,L079AA                 ; bit 1: FinishFuelPulse branch selector
         LDD     $05C0,Z
         ADE
         BCS     L079A4
@@ -8776,7 +8982,7 @@ L079B4:
         LDD     $05C4,Z
         EMUL
         STE     $00F7,Z
-        STAA    $00F9,Z
+        STAA    >SegmentWork4F9,Z
         LDE     $00F8,Z
         STE     $05C2,Z
         STE     $00F6,Z
@@ -8831,7 +9037,7 @@ L07A50:
         ADDE    $058B,Z
         LBCS    L0792E
 L07A58:
-        LDD     $0578,Z
+        LDD     >FlexFuelFactor,Z
         CPD     #$0100
         BEQ     L07A64
         EMUL
@@ -8841,11 +9047,11 @@ L07A64:
         TPD
         TBXK
         LDX     #$6409
-        BRCLR   $031D,#$78,L07A7E
+        BRCLR   >Options031D,#$78,L07A7E
         BRA     L07A8C
 L07A7E:
         LDX     #$640F
-        BRCLR   $031D,#$04,L07A8C
+        BRCLR   >Options031D,#$04,L07A8C
         LDX     #$6415
 L07A8C:
         LDAB    $0570,Z
@@ -8887,7 +9093,7 @@ L07AE4:
 ; Called from: Isr_GPT_IC1
 ;---------------------------------------------------------------------------------------------------
 EventCorrections:
-        BRCLR   $0323,#$80,L07B74
+        BRCLR   >Options0323,#$80,L07B74                 ; bit 7: EventSparkControl and EventCorrections option gate; clear bypasses option-gated event correction, not ordinary ignition
         BRCLR   $0401,Z,#$0C,L07B74
         LDAA    $1D2F
         STAA    $0587,Z
@@ -8981,9 +9187,9 @@ L07BE2:
         BRCLR   >FuelModeFlags2,Z,#$40,L07D34            ; bit 6: byte writes only; read by tip-in fuel, event corrections and purge
         BRCLR   >FuelModeFlags2,Z,#$80,L07CF0            ; bit 7: byte writes only; read by the event fuel, spark, misfire and purge code
 L07C0E:
-        LDAB    $05D0,Z
+        LDAB    >EventCorrWork2,Z
         LBNE    L07CD8
-        LDAA    $05CF,Z
+        LDAA    >EventCorrWork1,Z
         LBNE    L07CD8
         LDAA    >EngineRpm,Z
         SUBA    $0652,Z
@@ -9031,32 +9237,32 @@ L07C9E:
         BCLR    $03B4,Z,#$20
 L07CAA:
         STD     $021C,Z
-        STAA    $05CF,Z
-        STAB    $05D0,Z
+        STAA    >EventCorrWork1,Z
+        STAB    >EventCorrWork2,Z
         BCLR    $0245,Z,#$08
         BRSET   $0243,Z,#$01,L07CD0
         BRCLR   $0245,Z,#$04,L07CD0
-        TST     $05CF,Z
+        TST     >EventCorrWork1,Z
         BNE     L07CD0
         BSET    $0245,Z,#$08
 L07CD0:
         TSTW    $021C,Z
         LBEQ    L07D34
 L07CD8:
-        LDAB    $05D0,Z
+        LDAB    >EventCorrWork2,Z
         BNE     L07CE8
         DECA
-        STAA    $05CF,Z
+        STAA    >EventCorrWork1,Z
         LBRA    L07D44
 L07CE8:
         DECB
-        STAB    $05D0,Z
+        STAB    >EventCorrWork2,Z
         BRA     L07D26
 L07CF0:
         BCLR    $0245,Z,#$08
         BCLR    $00E7,Z,#$04
-        CLR     $05CF,Z
-        CLR     $05D0,Z
+        CLR     >EventCorrWork1,Z
+        CLR     >EventCorrWork2,Z
         LDAA    $0803,Z
         BITA    #$3F
         BNE     L07D0E
@@ -9077,8 +9283,8 @@ L07D26:
 L07D34:
         BCLR    $0245,Z,#$08
         BCLR    $00E7,Z,#$04
-        CLR     $05CF,Z
-        CLR     $05D0,Z
+        CLR     >EventCorrWork1,Z
+        CLR     >EventCorrWork2,Z
 L07D44:
         BCLR    $03B4,Z,#$20
         ANDP    #$FEFF
@@ -9117,7 +9323,7 @@ CalcFuelPulse:
         LDAB    $0654
         BRA     L07D9E
 L07D82:
-        BRCLR   $0323,#$01,L07D9E
+        BRCLR   >Options0323,#$01,L07D9E
         TDE
         LDAA    >Map,Z
         CMPA    $0491
@@ -9142,7 +9348,7 @@ L07DAA:
         LSRE
         LSRE
         LSRE
-        STE     $03B0,Z
+        STE     >LookupResult,Z
         LDAA    $00F0,Z
         BRSET   $055B,Z,#$20,L07DDA
         LDX     #PartThrottleMapScale
@@ -9171,7 +9377,7 @@ L07E08:
 L07E0E:
         TED
         LSRD
-        STD     $03BF,Z
+        STD     >CalcFuel432,Z
         BRCLR   $055B,Z,#$20,L07E2C
         BRCLR   $055B,Z,#$01,L07E2C
         LDAA    $05B3,Z
@@ -9182,7 +9388,7 @@ L07E2C:
         BCC     L07E36
         LDE     #$FFFF
 L07E36:
-        STE     $05BA,Z
+        STE     >FuelPulse,Z
         STE     $00F6,Z
         RTS
 
@@ -9252,13 +9458,13 @@ L07EC4:
         JSR     FilterWord
         ANDP    #$FF1F
 L07EE6:
-        LDAA    $0577,Z
+        LDAA    >MapTps805,Z
         CMPA    #$80
         BEQ     L07EF4
-        INC     $0577,Z
+        INC     >MapTps805,Z
         BNE     L07F3E
 L07EF4:
-        CLR     $0577,Z
+        CLR     >MapTps805,Z
         LDAA    $0333,Z
         CMPA    $0331,Z
         BEQ     L07F3E
@@ -9293,11 +9499,11 @@ DecelLeanControl:
         LDAB    $030C,Z
         CMPB    $0F6C
         BCS     L07F50
-        TST     $010B,Z
+        TST     >Count3s,Z
         BNE     L07F78
 L07F50:
-        CLR     $0599,Z
-        CLR     $0598,Z
+        CLR     >DecelLeanThrottleFactor,Z
+        CLR     >DecelLeanMapFactor,Z
         CLR     $0582,Z
         CLR     $0583,Z
         CLR     $0584,Z
@@ -9316,14 +9522,14 @@ L07F88:
         BCLR    $055F,Z,#$01
         CLR     $0586,Z
         CLR     $0576,Z
-        CLR     $0599,Z
+        CLR     >DecelLeanThrottleFactor,Z
         LBRA    L0803E
 L07F9C:
         BSET    $055F,Z,#$01
         STAA    $0586,Z
         CMPA    $0F70
         BCS     L07FC4
-        LDAA    $010B,Z
+        LDAA    >Count3s,Z
         CMPA    #$40
         BCC     L07FC4
         BRSET   $055F,Z,#$02,L07FC4
@@ -9370,7 +9576,7 @@ L08016:
         BEQ     L0803A
         LDAB    #$FF
 L0803A:
-        STAB    $0599,Z
+        STAB    >DecelLeanThrottleFactor,Z
 L0803E:
         LDAB    $0329,Z
         SUBB    >Map,Z
@@ -9380,15 +9586,15 @@ L0803E:
 L0804E:
         BCLR    $055F,Z,#$04
         CLR     $0585,Z
-        CLR     $0598,Z
+        CLR     >DecelLeanMapFactor,Z
         BRA     L080A2
 L0805C:
         BSET    $055F,Z,#$04
         STAB    $0585,Z
         LDAA    >EngineRpm,Z
-        CMPA    $0F6D
+        CMPA    >DecelLeanRpmMin
         BCS     L0807A
-        BRSET   $0325,#$20,L0807E
+        BRSET   >Options0325,#$20,L0807E                 ; bit 5: Manual-transmission bypass in GearStateUpdate and park-neutral monitors
         BRSET   >DriveFlags,Z,#$20,L0807E                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
 L0807A:
         CLRB
@@ -9407,7 +9613,7 @@ L0807E:
         BEQ     L0809E
         LDAB    #$FF
 L0809E:
-        STAB    $0598,Z
+        STAB    >DecelLeanMapFactor,Z
 L080A2:
         TST     $0584,Z
         BEQ     L080F2
@@ -9416,7 +9622,7 @@ L080A2:
         ADDD    $0F71
         CPD     >EngineRpm,Z
         BCC     L080F2
-        LDAA    $010B,Z
+        LDAA    >Count3s,Z
         CMPA    #$40
         BCC     L080F2
         ASLA
@@ -9438,10 +9644,10 @@ L080F2:
         CLR     $0584,Z
         BCLR    $055F,Z,#$02
 L080FE:
-        LDAA    $0598,Z
-        CMPA    $0599,Z
+        LDAA    >DecelLeanMapFactor,Z
+        CMPA    >DecelLeanThrottleFactor,Z
         BCC     L0810C
-        LDAA    $0599,Z
+        LDAA    >DecelLeanThrottleFactor,Z
 L0810C:
         TSTA
         BEQ     L08146
@@ -9623,7 +9829,7 @@ L0829E:
 L082B8:
         INCB
 L082BA:
-        STAB    $0559,Z
+        STAB    >FuelEvent76F,Z
         LBRA    L08448
 L082C2:
         BRSET   $0588,Z,#$10,L082D2
@@ -9632,7 +9838,7 @@ L082C2:
         LDAB    #$02
 L082D2:
         INCB
-        STAB    $0558,Z
+        STAB    >Crank76E,Z
         CLRW    $05BE,Z
         LDAA    $032F,Z
         CMPA    #$D0
@@ -9644,7 +9850,7 @@ L082F2:
         CLRW    $0550,Z
         CLRW    $057A,Z
         CLRW    $057C,Z
-        CLRW    $0555,Z
+        CLRW    >CrankPulseCoolant,Z
         LBRA    L08448
 L08306:
         LDAB    $0552,Z
@@ -9694,7 +9900,7 @@ L0833A:
         MUL
         NEGD
         STD     $01F6,Z
-        LDX     #Tab2D_0533
+        LDX     #CrankVacuumFactor
         LDAA    $0324,Z
         JSR     Lookup2D
         CLRB
@@ -9749,7 +9955,7 @@ L0842A:
         JSR     Lookup2D
         CLRB
         EMUL
-        STE     $0555,Z
+        STE     >CrankPulseCoolant,Z
 L08448:
         RTS
 
@@ -9790,7 +9996,7 @@ L084AE:
         BSET    $054E,Z,#$80
         BRCLR   $0588,Z,#$10,L084F4
         LDAA    $0333,Z
-        CMPA    $0597
+        CMPA    >FuelEventCoolantMax
         BCC     L084F4
         LDAB    $0106,Z
         LDAA    $0599
@@ -9819,7 +10025,7 @@ L084EE:
 L084F4:
         BRSET   $055B,Z,#$10,L08524
         BSET    $055B,Z,#$10
-        LDE     $0555,Z
+        LDE     >CrankPulseCoolant,Z
         BRSET   $0588,Z,#$10,L08516
         CLRA
         LDAB    $51D3
@@ -9928,7 +10134,7 @@ L08616:
 L08622:
         LDAB    $00FC,Z
 L08626:
-        TST     $0559,Z
+        TST     >FuelEvent76F,Z
         BEQ     L08652
         TSTB
         BNE     L08634
@@ -9936,7 +10142,7 @@ L08626:
 L08634:
         DECB
         JSR     StartInjectorPulse
-        DEC     $0559,Z
+        DEC     >FuelEvent76F,Z
         BRA     L08626
 L08640:
         LDE     $0550,Z
@@ -10025,29 +10231,29 @@ L086C4:
 ; Called from: L0C760
 ;---------------------------------------------------------------------------------------------------
 ClosedLoopMain:
-        BRCLR   $0323,#$20,L088A8
+        BRCLR   >Options0323,#$20,L088A8
         BCLR    $0549,Z,#$F0
         CLR     $0500,Z
-        CLR     $0502,Z
-        CLR     $0503,Z
-        CLRW    $0504,Z
-        CLR     $0506,Z
-        CLR     $0507,Z
-        CLRW    $050C,Z
-        CLR     $050E,Z
-        CLR     $0511,Z
+        CLR     >ClosedLoop702,Z
+        CLR     >ClosedLoop703,Z
+        CLRW    >ClosedLoop704,Z
+        CLR     >ClosedLoop706,Z
+        CLR     >ClosedLoop707,Z
+        CLRW    >ClosedLoop70C,Z
+        CLR     >ClosedLoop70E,Z
+        CLR     >ClosedLoop711,Z
         CLR     $0521,Z
-        CLR     $0523,Z
-        CLR     $0524,Z
-        CLRW    $0525,Z
-        CLR     $0527,Z
-        CLR     $0528,Z
-        CLRW    $052D,Z
-        CLR     $052F,Z
-        CLR     $0532,Z
+        CLR     >O2DelayWork2,Z
+        CLR     >ClosedLoop74D,Z
+        CLRW    >ClosedLoop72C,Z
+        CLR     >ClosedLoop72E,Z
+        CLR     >ClosedLoop72F,Z
+        CLRW    >ClosedLoop734,Z
+        CLR     >ClosedLoop736,Z
+        CLR     >ClosedLoop739,Z
         BSET    $02AC,Z,#$30
         BSET    $0061,Z,#$40
-        CLR     $05C9,Z
+        CLR     >O2CellWork,Z
         CLR     $0561,Z
         CLR     $004D,Z
         CLR     $004E,Z
@@ -10095,7 +10301,7 @@ L088D6:
 ; Called from: Isr_GPT_IC1
 ;---------------------------------------------------------------------------------------------------
 O2UpdateUpstream:
-        BRSET   $0323,#$20,L0893A
+        BRSET   >Options0323,#$20,L0893A
         BRCLR   $0588,Z,#$80,L0893A
         LDAB    #$0F
         TBXK
@@ -10111,14 +10317,14 @@ L088FA:
         CLR     $0548,Z
         BSET    $054A,Z,#$02
 L0890C:
-        BRSET   $031E,#$20,L0891A
+        BRSET   >Options031E,#$20,L0891A                 ; bit 5: First downstream oxygen channel configuration gate
         LDAA    $11F7
         STAA    $0514,Z
 L0891A:
         JSR     O2UpTrim
-        BRCLR   $031E,#$40,L0893A
+        BRCLR   >Options031E,#$40,L0893A                 ; bit 6: Second upstream oxygen channel configuration gate
         LDX     #$8521
-        BRSET   $031E,#$10,L08936
+        BRSET   >Options031E,#$10,L08936                 ; bit 4: Second downstream oxygen channel configuration gate
         LDAA    $0514,Z
         STAA    $0535,Z
 L08936:
@@ -10131,24 +10337,24 @@ L0893A:
 ; Called from: Isr_GPT_IC1
 ;---------------------------------------------------------------------------------------------------
 O2UpdateDownstream:
-        BRSET   $0323,#$20,L08982
+        BRSET   >Options0323,#$20,L08982
         BRCLR   $0588,Z,#$80,L08982
         BRCLR   $054A,Z,#$02,L08972
-        BRCLR   $031E,#$20,L08960
+        BRCLR   >Options031E,#$20,L08960                 ; bit 5: First downstream oxygen channel configuration gate
         LDAB    #$0F
         TBXK
         LDX     #$8500
         JSR     O2DownTrim
 L08960:
-        BRCLR   $031E,#$10,L08972
+        BRCLR   >Options031E,#$10,L08972                 ; bit 4: Second downstream oxygen channel configuration gate
         LDAB    #$0F
         TBXK
         LDX     #$8521
         JSR     O2DownTrim
 L08972:
-        LDAA    $0511,Z
+        LDAA    >ClosedLoop711,Z
         STAA    $0100,Z
-        LDAA    $0532,Z
+        LDAA    >ClosedLoop739,Z
         STAA    $0101,Z
 L08982:
         RTS
@@ -10164,7 +10370,7 @@ O2CellSelect3x3:
         LDAA    >ThrottleState,Z
         BITA    #$81
         BNE     L089C0
-        BRCLR   $0325,#$80,L089B2
+        BRCLR   >Options0325,#$80,L089B2
         LDAA    $0652,Z
         ADDA    $11B6
         BCC     L089AA
@@ -10423,7 +10629,7 @@ L08C02:
 ; Called from: ClosedLoopMain (2 calls)
 ;---------------------------------------------------------------------------------------------------
 O2CrossCheck:
-        BRCLR   $0326,#$20,L08CD4
+        BRCLR   >Options0326,#$20,L08CD4                 ; bit 5: O2CrossCheck option gate
         BRCLR   $0588,Z,#$80,L08CD4
         LDAB    $00AF,Z
         BITB    #$30
@@ -10518,13 +10724,13 @@ L08CD8:
         ADDE    #$04
         BRA     L08CD8
 L08D00:
-        BRCLR   $0324,#$01,L08D0A
+        BRCLR   >Options0324,#$01,L08D0A                 ; bit 0: Flex fuel option gate; clear bypasses controlled shutdown flex write
         JSR     FlexCellCheck
 L08D0A:
         LDAA    $0100,Z
-        STAA    $0511,Z
+        STAA    >ClosedLoop711,Z
         LDAA    $0101,Z
-        STAA    $0532,Z
+        STAA    >ClosedLoop739,Z
         LDAB    $0104,Z
         BITB    #$30
         BEQ     L08D36
@@ -10540,11 +10746,11 @@ L08D2E:
         CLRA
         BRA     L08D3E
 L08D36:
-        LDAA    $0105,Z
+        LDAA    >O2Reset17E,Z
         INCA
         BEQ     L08D42
 L08D3E:
-        STAA    $0105,Z
+        STAA    >O2Reset17E,Z
 L08D42:
         CMPA    #$28
         BLS     L08D4A
@@ -10561,7 +10767,7 @@ O2StartDelays:
         BSET    $02AC,Z,#$30
         LDAB    $11AC
         LDAA    $0333,Z
-        CMPA    $11AD
+        CMPA    >O2DelayCoolantMax
         BCC     L08D66
         LDAB    $11AB
 L08D66:
@@ -10572,7 +10778,7 @@ L08D66:
         LDX     #Tab2D_11D6
         JSR     Lookup2D
         PULM    K,X
-        BRSET   $0325,#$40,L08D92
+        BRSET   >Options0325,#$40,L08D92
         BRCLR   $00AF,Z,#$20,L08D92
         ADDA    $2586
         BCC     L08D92
@@ -10588,21 +10794,21 @@ L08DA4:
         STAA    $059A,Z
         STAA    $059B,Z
         CLR     $0500,Z
-        CLR     $0502,Z
-        CLR     $0503,Z
-        CLRW    $0504,Z
-        CLR     $0506,Z
-        CLR     $0507,Z
-        CLRW    $050C,Z
-        CLR     $050E,Z
+        CLR     >ClosedLoop702,Z
+        CLR     >ClosedLoop703,Z
+        CLRW    >ClosedLoop704,Z
+        CLR     >ClosedLoop706,Z
+        CLR     >ClosedLoop707,Z
+        CLRW    >ClosedLoop70C,Z
+        CLR     >ClosedLoop70E,Z
         CLR     $0521,Z
-        CLR     $0523,Z
-        CLR     $0524,Z
-        CLRW    $0525,Z
-        CLR     $0527,Z
-        CLR     $0528,Z
-        CLRW    $052D,Z
-        CLR     $052F,Z
+        CLR     >O2DelayWork2,Z
+        CLR     >ClosedLoop74D,Z
+        CLRW    >ClosedLoop72C,Z
+        CLR     >ClosedLoop72E,Z
+        CLR     >ClosedLoop72F,Z
+        CLRW    >ClosedLoop734,Z
+        CLR     >ClosedLoop736,Z
         RTS
 
 ;---------------------------------------------------------------------------------------------------
@@ -10623,13 +10829,13 @@ ClosedLoopManager:
         BRSET   $0812,Z,#$40,L08EA6
         TST     $015D,Z
         LBNE    L08EA6
-        BRCLR   $031E,#$80,L08E44
+        BRCLR   >Options031E,#$80,L08E44                 ; bit 7: First upstream oxygen channel configuration gate
         TST     $059A,Z
         BEQ     L08E30
         BSET    $01F0,Z,#$F0
         BRA     L08E44
 L08E30:
-        LDAA    $0501,Z
+        LDAA    >O2UpBank1Raw,Z
         CMPA    $11F3
         BCC     L08E40
         CMPA    $11F4
@@ -10637,13 +10843,13 @@ L08E30:
 L08E40:
         BSET    $0549,Z,#$88
 L08E44:
-        BRCLR   $031E,#$40,L08E6A
+        BRCLR   >Options031E,#$40,L08E6A                 ; bit 6: Second upstream oxygen channel configuration gate
         TST     $059B,Z
         BEQ     L08E56
         BSET    $01F1,Z,#$F0
         BRA     L08E6A
 L08E56:
-        LDAA    $0522,Z
+        LDAA    >O2UpBank2Raw,Z
         CMPA    $11F3
         BCC     L08E66
         CMPA    $11F4
@@ -10653,8 +10859,8 @@ L08E66:
 L08E6A:
         TST     $0546,Z
         LBNE    L08EA6
-        BRCLR   $031E,#$20,L08E8C
-        LDAA    $050B,Z
+        BRCLR   >Options031E,#$20,L08E8C                 ; bit 5: First downstream oxygen channel configuration gate
+        LDAA    >O2DownBank1Raw,Z
         CMPA    $12C4
         BCC     L08E88
         CMPA    $12C5
@@ -10662,8 +10868,8 @@ L08E6A:
 L08E88:
         BSET    $0549,Z,#$22
 L08E8C:
-        BRCLR   $031E,#$10,L08EA6
-        LDAA    $052C,Z
+        BRCLR   >Options031E,#$10,L08EA6                 ; bit 4: Second downstream oxygen channel configuration gate
+        LDAA    >O2DownBank2Raw,Z
         CMPA    $12C4
         BCC     L08EA2
         CMPA    $12C5
@@ -10671,7 +10877,7 @@ L08E8C:
 L08EA2:
         BSET    $0549,Z,#$11
 L08EA6:
-        BRCLR   $031E,#$80,L08EC4
+        BRCLR   >Options031E,#$80,L08EC4                 ; bit 7: First upstream oxygen channel configuration gate
         BRSET   $0138,Z,#$01,L08EBE
         BRSET   $0139,Z,#$40,L08EBE
         BRCLR   $0145,Z,#$08,L08EC4
@@ -10679,7 +10885,7 @@ L08EBE:
         BCLR    $0549,Z,#$88
         BRA     L08EE6
 L08EC4:
-        BRCLR   $031E,#$20,L08EE6
+        BRCLR   >Options031E,#$20,L08EE6                 ; bit 5: First downstream oxygen channel configuration gate
         BRSET   $013F,Z,#$01,L08EE2
         BRSET   $0141,Z,#$40,L08EE2
         BRSET   $0144,Z,#$02,L08EE2
@@ -10689,7 +10895,7 @@ L08EE2:
 L08EE6:
         CLR     $11,X
 L08EE8:
-        BRCLR   $031E,#$40,L08F06
+        BRCLR   >Options031E,#$40,L08F06                 ; bit 6: Second upstream oxygen channel configuration gate
         BRSET   $013C,Z,#$02,L08F00
         BRSET   $013C,Z,#$04,L08F00
         BRCLR   $014A,Z,#$20,L08F06
@@ -10697,7 +10903,7 @@ L08F00:
         BCLR    $0549,Z,#$44
         BRA     L08F24
 L08F06:
-        BRCLR   $031E,#$10,L08F24
+        BRCLR   >Options031E,#$10,L08F24                 ; bit 4: Second downstream oxygen channel configuration gate
         LDAA    $0141,Z
         BITA    #$88
         BNE     L08F20
@@ -10723,9 +10929,9 @@ L08F2A:
         CLRB
         TBXK
         LDAB    $0D,Y
-        ANDB    $031E
+        ANDB    >Options031E
         BEQ     L08F70
-        LDAA    $010B,Z
+        LDAA    >Count3s,Z
         CMPA    #$25
         BCS     L08F70
         LDE     $0000,Y
@@ -10809,7 +11015,7 @@ L09020:
         BSET    $01F1,Z,#$F0
         LBRA    L092F4
 L09034:
-        BRCLR   $031E,#$80,L09040
+        BRCLR   >Options031E,#$80,L09040                 ; bit 7: First upstream oxygen channel configuration gate
         BRSET   $0549,Z,#$08,L09060
 L09040:
         BSET    $02AC,Z,#$20
@@ -10827,7 +11033,7 @@ L09040:
         LDAA    $07,Y
         STAA    $07,X
 L09060:
-        BRCLR   $031E,#$40,L0906C
+        BRCLR   >Options031E,#$40,L0906C                 ; bit 6: Second upstream oxygen channel configuration gate
         BRSET   $0549,Z,#$04,L0908C
 L0906C:
         BSET    $02AC,Z,#$10
@@ -10845,12 +11051,12 @@ L0906C:
         LDAA    $07,X
         STAA    $07,Y
 L0908C:
-        BRCLR   $031E,#$20,L09098
+        BRCLR   >Options031E,#$20,L09098                 ; bit 5: First downstream oxygen channel configuration gate
         BRSET   $0549,Z,#$02,L0909C
 L09098:
         BSET    $01F0,Z,#$50
 L0909C:
-        BRCLR   $031E,#$10,L090A8
+        BRCLR   >Options031E,#$10,L090A8                 ; bit 4: Second downstream oxygen channel configuration gate
         BRSET   $0549,Z,#$01,L090AC
 L090A8:
         BSET    $01F1,Z,#$50
@@ -10995,13 +11201,13 @@ L09232:
         STAA    $00,Y
         LBRA    L092D8
 L0924C:
-        LDAA    $054D,Z
+        LDAA    >O2ResetFlags,Z
         BITA    #$C0
         BEQ     L09290
         LDAA    $2558
         CLRB
         TDE
-        LDAA    $054D,Z
+        LDAA    >O2ResetFlags,Z
         BITA    #$80
         BEQ     L09274
         CLR     $02,X
@@ -11012,7 +11218,7 @@ L0924C:
         TED
         STAA    $00,X
 L09274:
-        LDAA    $054D,Z
+        LDAA    >O2ResetFlags,Z
         BITA    #$40
         LBEQ    L092D8
         CLR     $02,Y
@@ -11024,10 +11230,10 @@ L09274:
         STAA    $00,Y
         BRA     L092D8
 L09290:
-        LDAA    $054D,Z
+        LDAA    >O2ResetFlags,Z
         BITA    #$30
         BEQ     L092D8
-        LDAA    $054D,Z
+        LDAA    >O2ResetFlags,Z
         BITA    #$20
         BEQ     L092B8
         LDAA    $027C,Z
@@ -11041,7 +11247,7 @@ L09290:
         TED
         STAA    $00,X
 L092B8:
-        LDAA    $054D,Z
+        LDAA    >O2ResetFlags,Z
         BITA    #$10
         BEQ     L092D8
         LDAA    $0284,Z
@@ -11098,7 +11304,7 @@ L0934C:
         BCLR    $1E,X,#$14
         CLRW    $000C,X
         CLR     $0E,X
-        BRCLR   $031E,#$20,L093AE
+        BRCLR   >Options031E,#$20,L093AE                 ; bit 5: First downstream oxygen channel configuration gate
         LDAB    $129B
         STAB    $12,X
         BCLR    $1E,X,#$02
@@ -11136,7 +11342,7 @@ L093AE:
         BCLR    $1E,Y,#$14
         CLRW    $000C,Y
         CLR     $0E,Y
-        BRCLR   $031E,#$10,L09410
+        BRCLR   >Options031E,#$10,L09410                 ; bit 4: Second downstream oxygen channel configuration gate
         LDAB    $129B
         STAB    $12,Y
         BCLR    $1E,Y,#$02
@@ -11174,7 +11380,7 @@ L09410:
         BCLR    $053E,Z,#$C0
         BCLR    $054B,Z,#$C0
         BCLR    $054C,Z,#$3C
-        BCLR    $054D,Z,#$F0
+        BCLR    >O2ResetFlags,Z,#$F0                     ; bit 5: post-fuel-cut O2 check pending, sensor 1 (O2PostFuelCheck); bit 4: post-fuel-cut O2 check pending, sensor 2 (O2PostFuelCheck)
         RTS
 
 ;---------------------------------------------------------------------------------------------------
@@ -11202,7 +11408,7 @@ L0945A:
         LDAA    $11F9
         STAA    $0543,Z
         LDAA    $11FA
-        STAA    $0544,Z
+        STAA    >O2EntryTimer,Z
         BRA     L09490
 L0946C:
         TST     $0543,Z
@@ -11211,9 +11417,9 @@ L0946C:
         BRA     L09490
 L09478:
         BCLR    $01F0,Z,#$20
-        TST     $0544,Z
+        TST     >O2EntryTimer,Z
         BEQ     L09488
-        DEC     $0544,Z
+        DEC     >O2EntryTimer,Z
         BRA     L09490
 L09488:
         BCLR    $01F0,Z,#$40
@@ -11264,17 +11470,17 @@ L09510:
         CLR     $059D,Z
         BCLR    $0104,Z,#$01
 L09518:
-        TST     $010B,Z
+        TST     >Count3s,Z
         BEQ     L0954C
         BRCLR   $010D,Z,#$02,L0954C
-        LDAA    $0501,Z
+        LDAA    >O2UpBank1Raw,Z
         CMPA    $11F5
         BHI     L09538
         INC     $059E,Z
         BNE     L09538
         DEC     $059E,Z
 L09538:
-        LDAA    $0522,Z
+        LDAA    >O2UpBank2Raw,Z
         CMPA    $11F6
         BHI     L0954C
         INC     $059F,Z
@@ -11340,13 +11546,13 @@ L095E8:
         BEQ     L095FA
         BSET    $01F0,Z,#$10
 L095FA:
-        TST     $0542,Z
+        TST     >ClosedLoop751,Z
         BEQ     L09604
         BSET    $01F0,Z,#$08
 L09604:
         BRCLR   $010D,Z,#$80,L096F6
         LDAA    $0333,Z
-        CMPA    $11E6
+        CMPA    >ThermostatCoolant
         BCS     L0962C
         BSET    $05A0,Z,#$80
         TST     $059A,Z
@@ -11391,7 +11597,7 @@ L09666:
 L0967A:
         BITA    #$08
         BEQ     L09682
-        DEC     $0542,Z
+        DEC     >ClosedLoop751,Z
 L09682:
         TST     $0547,Z
         BNE     L09698
@@ -11604,7 +11810,7 @@ L09872:
         JSR     O2FlexOffset
 L0987E:
         CLRB
-        LDAA    $0542,Z
+        LDAA    >ClosedLoop751,Z
         BEQ     L09898
         LDAB    $1D,X
         PSHM    X,K
@@ -11888,18 +12094,18 @@ O2CellSelect:
         LDX     #$11AE
         BRSET   >ThrottleState,Z,#$80,L09B64             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         LDAB    #$0C
-        BRSET   $0325,#$20,L09B0C
+        BRSET   >Options0325,#$20,L09B0C                 ; bit 5: Manual-transmission bypass in GearStateUpdate and park-neutral monitors
         BRCLR   >DriveFlags,Z,#$80,L09B04                ; bit 7: drive engagement handling in progress (GearStateUpdate), probably
         JMP     L09C40
 L09B04:
         BRCLR   >DriveFlags,Z,#$20,L09B0C                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         INCB
 L09B0C:
-        BRSET   $0325,#$80,L09B36
+        BRSET   >Options0325,#$80,L09B36
         LDAA    $030C,Z
         CMPB    $0568,Z
         BNE     L09B2C
-        BRCLR   $031D,#$0A,L09B26
+        BRCLR   >Options031D,#$0A,L09B26
         SUBA    #$05
         BRA     L09B28
 L09B26:
@@ -11983,10 +12189,10 @@ L09BEA:
         STAA    $0187,Z
         BSET    $054C,Z,#$10
 L09C04:
-        CLR     $05C9,Z
+        CLR     >O2CellWork,Z
         CLR     $05CA,Z
         CLR     $03B5,Z
-        BRCLR   $0324,#$01,L09C1C
+        BRCLR   >Options0324,#$01,L09C1C                 ; bit 0: Flex fuel option gate; clear bypasses controlled shutdown flex write
         BRSET   $0034,Z,#$08,L09C3C
 L09C1C:
         LDAA    #$20
@@ -12007,7 +12213,7 @@ L09C40:
         TZY
         LDY     #$85A1
         LDAA    $0500,Z
-        LDAB    $0501,Z
+        LDAB    >O2UpBank1Raw,Z
         STD     $05A1,Z
         LDAA    $051D,Z
         ANDA    #$08
@@ -12017,7 +12223,7 @@ L09C40:
         TZY
         LDY     #$85A8
         LDAA    $0521,Z
-        LDAB    $0522,Z
+        LDAB    >O2UpBank2Raw,Z
         STD     $05A8,Z
         LDAA    $053E,Z
         ANDA    #$08
@@ -12087,7 +12293,7 @@ L09D28:
         LDAA    $047B,Z
         CMPA    #$01
         LBEQ    L09D9C
-        TST     $01A2,Z
+        TST     >O2Activity545,Z
         LBNE    L09D9C
         CLRB
         TBXK
@@ -12145,7 +12351,7 @@ L09DB0:
         BITA    #$30
         LBNE    L09C04
         BRSET   $0140,Z,#$10,L09C04
-        BRSET   $0323,#$20,L09EBE
+        BRSET   >Options0323,#$20,L09EBE
         BRSET   $0549,Z,#$08,L09DD6
         BRSET   $0549,Z,#$04,L09E50
         BSET    $054C,Z,#$C0
@@ -12158,7 +12364,7 @@ L09DD6:
         STY     $01F4,Z
         LDAA    $0500,Z
         STAA    $01F2,Z
-        LDAA    $0504,Z
+        LDAA    >ClosedLoop704,Z
         STAA    $01F3,Z
         JSR     O2CellUpdate
         BRCLR   $0327,#$02,L09E2C
@@ -12193,7 +12399,7 @@ L09E50:
         STY     $01F4,Z
         LDAA    $0521,Z
         STAA    $01F2,Z
-        LDAA    $0525,Z
+        LDAA    >ClosedLoop72C,Z
         STAA    $01F3,Z
         JSR     O2CellUpdate
         BRCLR   $0327,#$02,L09EA6
@@ -12218,7 +12424,7 @@ L09EA6:
         LBRA    L09F0C
 L09EBE:
         CLRA
-        STAA    $05C9,Z
+        STAA    >O2CellWork,Z
         STAA    $05CA,Z
         STAA    $0561,Z
         STAA    $0562,Z
@@ -12274,13 +12480,13 @@ L09F46:
         XGDX
 L09F4A:
         LDAB    $11BE
-        BRCLR   $0324,#$01,L09F5E
+        BRCLR   >Options0324,#$01,L09F5E                 ; bit 0: Flex fuel option gate; clear bypasses controlled shutdown flex write
         BRCLR   $0034,Z,#$10,L09F5E
         LDAB    $0712
 L09F5E:
         BRSET   >ThrottleState,Z,#$80,L09F78             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         LDAB    $11BF
-        BRCLR   $0324,#$01,L09F78
+        BRCLR   >Options0324,#$01,L09F78                 ; bit 0: Flex fuel option gate; clear bypasses controlled shutdown flex write
         BRCLR   $0034,Z,#$10,L09F78
         LDAB    $0713
 L09F78:
@@ -12306,10 +12512,10 @@ L09FA4:
         STAA    $05CA,Z
         BRA     L09FD0
 L09FC2:
-        LDAA    $05C9,Z
+        LDAA    >O2CellWork,Z
         SBA
         LBCS    L0A020
-        STAA    $05C9,Z
+        STAA    >O2CellWork,Z
 L09FD0:
         ANDP    #$FF1F
         LDAA    $01F3,Z
@@ -12386,10 +12592,10 @@ L0A062:
         STAB    $05CA,Z
         BRA     L0A08A
 L0A07E:
-        LDAA    $05C9,Z
+        LDAA    >O2CellWork,Z
         CBA
         BCS     L0A08A
-        STAB    $05C9,Z
+        STAB    >O2CellWork,Z
 L0A08A:
         ANDP    #$FF1F
         RTS
@@ -12400,7 +12606,7 @@ L0A08A:
 ;---------------------------------------------------------------------------------------------------
 O2FlexOffset:
         PSHM    D
-        BRCLR   $0324,#$01,L0A13E
+        BRCLR   >Options0324,#$01,L0A13E                 ; bit 0: Flex fuel option gate; clear bypasses controlled shutdown flex write
         LDAA    $000E,Z
         BRSET   $031F,#$04,L0A0A6
         LDAA    $0707
@@ -12667,14 +12873,14 @@ L0A32E:
         BCS     L0A34E
         LDAA    $01FC,Z
         LDX     #Tab2D_1E20
-        BRSET   $0325,#$20,L0A366
+        BRSET   >Options0325,#$20,L0A366                 ; bit 5: Manual-transmission bypass in GearStateUpdate and park-neutral monitors
         BRCLR   >DriveFlags,Z,#$20,L0A366                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         LDX     #Tab2D_1E44
         BRA     L0A366
 L0A34E:
         LDAA    $01FD,Z
         LDX     #Tab2D_1E32
-        BRSET   $0325,#$20,L0A366
+        BRSET   >Options0325,#$20,L0A366                 ; bit 5: Manual-transmission bypass in GearStateUpdate and park-neutral monitors
         BRCLR   >DriveFlags,Z,#$20,L0A366                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         LDX     #Tab2D_1E56
 L0A366:
@@ -12797,16 +13003,16 @@ L0A4B2:
         LDAA    $068D,Z
         ADDA    #$80
         BMI     L0A4D0
-        LDX     #Tab2D_1D7C
-        BRSET   $0325,#$20,L0A4E4
+        LDX     #IdleRateStepPositiveDefault
+        BRSET   >Options0325,#$20,L0A4E4                 ; bit 5: Manual-transmission bypass in GearStateUpdate and park-neutral monitors
         BRCLR   >DriveFlags,Z,#$20,L0A4E4                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
-        LDX     #Tab2D_1D64
+        LDX     #IdleRateStepPositiveDrive
         BRA     L0A4E4
 L0A4D0:
-        LDX     #Tab2D_1D88
-        BRSET   $0325,#$20,L0A4E4
+        LDX     #IdleRateStepNegativeDefault
+        BRSET   >Options0325,#$20,L0A4E4                 ; bit 5: Manual-transmission bypass in GearStateUpdate and park-neutral monitors
         BRCLR   >DriveFlags,Z,#$20,L0A4E4                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
-        LDX     #Tab2D_1D70
+        LDX     #IdleRateStepNegativeDrive
 L0A4E4:
         JSR     Lookup2D
 L0A4E8:
@@ -12842,7 +13048,7 @@ L0A520:
         LBPL    L0A5AC
         TST     $06AB,Z
         LBNE    L0A624
-        LDX     #Tab2D_1E90
+        LDX     #IdleStepCloseScale
         JSR     Lookup2D
         CLRA
         NEGD
@@ -12856,7 +13062,7 @@ L0A520:
         TSTA
         LBNE    L0A61C
         LDAA    $01FE,Z
-        LDX     #Tab2D_1D96
+        LDX     #IdleStepClose
         JSR     Lookup2D
         STAA    $0697,Z
         ADDA    $0692,Z
@@ -12881,12 +13087,12 @@ L0A598:
         BRA     L0A61C
 L0A5AC:
         LDAA    $01FE,Z
-        LDX     #Tab2D_1E7C
+        LDX     #IdleStepOpenScale
         JSR     Lookup2D
         CLRA
         TDE
         LDAA    $01FC,Z
-        LDX     #Tab2D_1E86
+        LDX     #IdleStepOpenFactor
         JSR     Lookup2D
         STAB    $0693,Z
         BNE     L0A5D2
@@ -12899,7 +13105,7 @@ L0A5D4:
         TSTA
         LBNE    L0A61C
         LDAA    $01FE,Z
-        LDX     #Tab2D_1D9E
+        LDX     #IdleStepOpen
         JSR     Lookup2D
         STAA    $0697,Z
         ADDA    $0692,Z
@@ -12964,7 +13170,7 @@ L0A670:
 L0A674:
         CLRA
         LDAB    $0686,Z
-        BRSET   $0325,#$20,L0A68A
+        BRSET   >Options0325,#$20,L0A68A                 ; bit 5: Manual-transmission bypass in GearStateUpdate and park-neutral monitors
         BRCLR   >DriveFlags,Z,#$20,L0A68A                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         LDAB    $0685,Z
 L0A68A:
@@ -12997,7 +13203,7 @@ L0A6C2:
 L0A6C8:
         TED
         LDAA    #$FF
-        BRSET   $0325,#$20,L0A6DA
+        BRSET   >Options0325,#$20,L0A6DA                 ; bit 5: Manual-transmission bypass in GearStateUpdate and park-neutral monitors
         BRCLR   >DriveFlags,Z,#$20,L0A6DA                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         XGAB
 L0A6DA:
@@ -13015,7 +13221,7 @@ L0A6FA:
         CLRA
         SUBB    $01F3,Z
         SBCA    #$00
-        BRSET   $0325,#$20,L0A716
+        BRSET   >Options0325,#$20,L0A716                 ; bit 5: Manual-transmission bypass in GearStateUpdate and park-neutral monitors
         BRCLR   >DriveFlags,Z,#$20,L0A71E                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
 L0A716:
         SUBB    $01F0,Z
@@ -13034,10 +13240,10 @@ L0A730:
         BPL     L0A736
         CLRB
 L0A736:
-        BRCLR   $031E,#$04,L0A742
+        BRCLR   >Options031E,#$04,L0A742
         BRCLR   $01F8,Z,#$02,L0A76C
 L0A742:
-        BRSET   $0325,#$20,L0A75E
+        BRSET   >Options0325,#$20,L0A75E                 ; bit 5: Manual-transmission bypass in GearStateUpdate and park-neutral monitors
         BRCLR   >DriveFlags,Z,#$20,L0A75E                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         LDAA    $0687,Z
         JSR     Sub_0C564
@@ -13052,7 +13258,7 @@ L0A76C:
         TZY
         PSHM    D
         CLRA
-        BRSET   $0325,#$20,L0A788
+        BRSET   >Options0325,#$20,L0A788                 ; bit 5: Manual-transmission bypass in GearStateUpdate and park-neutral monitors
         BRCLR   >DriveFlags,Z,#$20,L0A788                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         LDY     #$8021
         LDAB    $0685,Z
@@ -13068,10 +13274,10 @@ L0A792:
         STAA    E,Y
         BRA     L0A7EC
 L0A79E:
-        BRCLR   $031E,#$04,L0A7AA
+        BRCLR   >Options031E,#$04,L0A7AA
         BRCLR   $01F8,Z,#$02,L0A7C2
 L0A7AA:
-        BRSET   $0325,#$20,L0A7BC
+        BRSET   >Options0325,#$20,L0A7BC                 ; bit 5: Manual-transmission bypass in GearStateUpdate and park-neutral monitors
         BRCLR   >DriveFlags,Z,#$20,L0A7BC                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         LDAA    $0687,Z
         BRA     L0A7EC
@@ -13082,7 +13288,7 @@ L0A7C2:
         TZY
         PSHM    D
         CLRA
-        BRSET   $0325,#$20,L0A7DE
+        BRSET   >Options0325,#$20,L0A7DE                 ; bit 5: Manual-transmission bypass in GearStateUpdate and park-neutral monitors
         BRCLR   >DriveFlags,Z,#$20,L0A7DE                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         LDY     #$8021
         LDAB    $0685,Z
@@ -13117,7 +13323,7 @@ L0A80C:
         TBXK
         LDAA    $0689,Z
         LDX     $02,Y
-        BRSET   $0325,#$20,L0A82C
+        BRSET   >Options0325,#$20,L0A82C                 ; bit 5: Manual-transmission bypass in GearStateUpdate and park-neutral monitors
         BRCLR   >DriveFlags,Z,#$20,L0A82C                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         LDX     $00,Y
 L0A82C:
@@ -13288,7 +13494,7 @@ L0A9AE:
         BCLR    $0666,Z,#$02
         BCLR    $0664,Z,#$0A
         LDAA    $0333,Z
-        CMPA    $03D0
+        CMPA    >IacHotCoolantMin
         BLS     L0A9D8
         BCLR    $010F,Z,#$44
 L0A9D8:
@@ -13430,10 +13636,10 @@ L0AB9E:
         BCLR    $0667,Z,#$02
         BRSET   $047E,Z,#$01,L0AC86
         BRSET   $0387,Z,#$80,L0AC86
-        BRSET   $031D,#$40,L0AC86
-        BRSET   $031D,#$20,L0AC86
+        BRSET   >Options031D,#$40,L0AC86
+        BRSET   >Options031D,#$20,L0AC86
         LDAA    $0333,Z
-        CMPA    $2068
+        CMPA    >IacRollCoolantMin
         BHI     L0ABD4
         LDAA    $0689,Z
         CLRB
@@ -13462,7 +13668,7 @@ L0AC0A:
         TDE
         LDAA    $0315,Z
         LDX     #Tab2D_2081
-        BRCLR   $031E,#$04,L0AC2C
+        BRCLR   >Options031E,#$04,L0AC2C
         BRSET   $01F8,Z,#$02,L0AC2C
         LDAA    $0699,Z
         LDX     #Tab2D_2075
@@ -13542,7 +13748,7 @@ L0ACF0:
         BCLR    $010F,Z,#$44
         LBRA    L0AF72
 L0ACFC:
-        LDAA    $010B,Z
+        LDAA    >Count3s,Z
         CMPA    $0407
         LBCS    L0AF72
         BRSET   $066B,Z,#$80,L0AF72
@@ -13708,7 +13914,7 @@ L0AF54:
         BSET    $0245,Z,#$20
         CLR     $0673,Z
 L0AF72:
-        BRSET   $0325,#$20,L0B12C
+        BRSET   >Options0325,#$20,L0B12C                 ; bit 5: Manual-transmission bypass in GearStateUpdate and park-neutral monitors
         BRCLR   $0669,Z,#$08,L0AFC4
         BRCLR   >DriveFlags,Z,#$80,L0B12C                ; bit 7: drive engagement handling in progress (GearStateUpdate), probably
         BRSET   >DriveFlags,Z,#$20,L0B12C                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
@@ -13767,7 +13973,7 @@ L0B022:
         LDAA    $0333,Z
         JSR     Lookup2D
         LDAA    $0333,Z
-        CMPA    $1F42
+        CMPA    >IacGearCoolantMax
         BCC     L0B062
         STAB    $01FE,Z
         LDAA    $069C,Z
@@ -13847,7 +14053,7 @@ L0B104:
 L0B112:
         BRCLR   >DriveFlags,Z,#$20,L0B13E                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         LDAA    $0333,Z
-        CMPA    $1F42
+        CMPA    >IacGearCoolantMax
         BCC     L0B12C
         INC     $069C,Z
         BNE     L0B12C
@@ -13884,7 +14090,7 @@ L0B17A:
         LDX     #Tab2D_1FA5
         BRA     L0B19E
 L0B196:
-        LDX     #Tab2D_1FAD
+        LDX     #IacAcKickMapLatched
         LDAA    $0695,Z
 L0B19E:
         JSR     Lookup2D
@@ -13928,7 +14134,7 @@ L0B1F8:
         EMUL
         STAA    $01FA,Z
         LDAA    $0333,Z
-        CMPA    $2068
+        CMPA    >IacRollCoolantMin
         BHI     L0B222
         LDAA    $0689,Z
         BRA     L0B292
@@ -13955,7 +14161,7 @@ L0B258:
         TDE
         LDAA    $0315,Z
         LDX     #Tab2D_2081
-        BRCLR   $031E,#$04,L0B27C
+        BRCLR   >Options031E,#$04,L0B27C
         BRSET   $01F8,Z,#$02,L0B27C
         LDAA    $0699,Z
         LDX     #Tab2D_2075
@@ -13988,7 +14194,7 @@ L0B292:
         LDAA    #$01
         EMUL
         STAA    $01FC,Z
-        LDAA    $010B,Z
+        LDAA    >Count3s,Z
         CMPA    $0407
         LBCS    L0B434
         BRSET   $066B,Z,#$80,L0B434
@@ -14008,7 +14214,7 @@ L0B2F2:
         BSET    $0649,Z,#$10
         LDAB    $01FB,Z
         LDAA    $0333,Z
-        CMPA    $2068
+        CMPA    >IacRollCoolantMin
         BLS     L0B328
         ADDB    $01FC,Z
         BCC     L0B328
@@ -14050,7 +14256,7 @@ L0B374:
         ADCA    #$00
         TDE
         LDAA    $0333,Z
-        CMPA    $2068
+        CMPA    >IacRollCoolantMin
         BLS     L0B3A2
         LDAB    $01FC,Z
         CLRA
@@ -14279,7 +14485,7 @@ Sub_0B5B2:
         LDX     #Tab2D_21AD
         JSR     Lookup2D
         STAA    $0031,Z
-        BRCLR   $031E,#$04,L0B616
+        BRCLR   >Options031E,#$04,L0B616
         LDAA    <Baro,Z
         LDX     #Tab2D_21F2
         JSR     Lookup2D
@@ -14351,7 +14557,7 @@ Sub_0B660:
         BRSET   $0144,Z,#$10,L0B6D6
         BRSET   $0143,Z,#$01,L0B6D6
         BRSET   $01F8,Z,#$01,L0B6D6
-        BRSET   $0325,#$20,L0B69C
+        BRSET   >Options0325,#$20,L0B69C                 ; bit 5: Manual-transmission bypass in GearStateUpdate and park-neutral monitors
         BRCLR   >DriveFlags,Z,#$20,L0B6D6                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
 L0B69C:
         BRSET   >ThrottleState,Z,#$01,L0B6D6             ; bit 0: idle: closed throttle and vehicle speed below IdleRollSpeed (IdleStateUpdate)
@@ -14804,7 +15010,7 @@ L0BB10:
         BRSET   $0387,Z,#$80,L0BB4E
         LDAA    $0689,Z
         LDX     #Tab2D_1F18
-        BRSET   $0325,#$20,L0BB46
+        BRSET   >Options0325,#$20,L0BB46                 ; bit 5: Manual-transmission bypass in GearStateUpdate and park-neutral monitors
         BRCLR   >DriveFlags,Z,#$20,L0BB46                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         LDX     #Tab2D_1F22
 L0BB46:
@@ -14870,7 +15076,7 @@ Sub_0BBA2:
         CLRA
         LDAB    $01F5,Z
         ADE
-        LDAA    $010B,Z
+        LDAA    >Count3s,Z
         LDX     #Tab2D_20D1
         JSR     Lookup2D
         CLRA
@@ -15011,9 +15217,9 @@ L0BD1E:
 L0BD40:
         NEGD
         TBA
-        LDX     #Tab2D_212A
+        LDX     #IacMapHighStepClosed
         BRSET   $0665,Z,#$01,L0BD52
-        LDX     #Tab2D_2134
+        LDX     #IacMapHighStep
 L0BD52:
         JSR     Lookup2D
         JSR     Sub_0B476
@@ -15116,7 +15322,7 @@ L0BE2C:
         BITB    #$80
         BNE     L0BE62
         LDAA    $0333,Z
-        CMPA    $216B
+        CMPA    >IdleStableCoolantMin
         BLS     L0BE62
         LDAA    $0200,Z
         SUBA    $0652,Z
@@ -15127,7 +15333,7 @@ L0BE2C:
 L0BE4E:
         CMPA    $216C
         BCC     L0BE62
-        LDAA    $010B,Z
+        LDAA    >Count3s,Z
         CMPA    $216A
         BLS     L0BE62
         BSET    $01F8,Z,#$04
@@ -15147,7 +15353,7 @@ L0BE94:
         BRCLR   $01F8,Z,#$04,L0BECC
         BRCLR   $01F8,Z,#$10,L0BECC
         BRSET   >ThrottleState,Z,#$01,L0BECC             ; bit 0: idle: closed throttle and vehicle speed below IdleRollSpeed (IdleStateUpdate)
-        BRSET   $0325,#$20,L0BEB2
+        BRSET   >Options0325,#$20,L0BEB2                 ; bit 5: Manual-transmission bypass in GearStateUpdate and park-neutral monitors
         BRCLR   >DriveFlags,Z,#$20,L0BECC                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
 L0BEB2:
         TST     $06A1,Z
@@ -15221,7 +15427,7 @@ L0BF78:
 ;---------------------------------------------------------------------------------------------------
 Sub_0BF7A:
         LDAA    <Baro,Z
-        LDX     #Tab2D_4333
+        LDX     #IacBaroScale
         JSR     Lookup2D
         LDAB    $0652,Z
         LDX     #Tab3D_218C
@@ -15256,7 +15462,7 @@ L0BFEE:
         CLRA
         TDE
         LDAA    $0682,Z
-        LDX     #Tab2D_4327
+        LDX     #IacFieldDutyScale
         JSR     Lookup2D
         LDAB    $0200,Z
         LDX     #Tab3D_2044
@@ -15264,7 +15470,7 @@ L0BFEE:
         STAB    $01F3,Z
         CLRA
         ADE
-        LDAA    $010B,Z
+        LDAA    >Count3s,Z
         LDX     #Tab2D_1FC7
         JSR     Lookup2D
         CLRA
@@ -15275,7 +15481,7 @@ L0BFEE:
         CLRA
         STAB    $01F4,Z
         ADE
-        BRSET   $0325,#$20,L0C04A
+        BRSET   >Options0325,#$20,L0C04A                 ; bit 5: Manual-transmission bypass in GearStateUpdate and park-neutral monitors
         BRSET   >DriveFlags,Z,#$20,L0C04A                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         LDAB    $1FC6
         CLRA
@@ -15295,7 +15501,7 @@ L0C06E:
         TED
         STAB    $01F2,Z
         LDAA    $0682,Z
-        LDX     #Tab2D_4327
+        LDX     #IacFieldDutyScale
         JSR     Lookup2D
         LDAB    $0200,Z
         LDX     #Tab3D_2109
@@ -15322,7 +15528,7 @@ L0C06E:
         STD     $0335,Z
 L0C0CE:
         LDAA    <Baro,Z
-        LDX     #Tab2D_4333
+        LDX     #IacBaroScale
         JSR     Lookup2D
         LDAB    $0652,Z
         LDX     #Tab3D_21B5
@@ -15379,7 +15585,7 @@ L0C15A:
         BLS     L0C16E
         STAA    $069F,Z
 L0C16E:
-        BRSET   $0326,#$40,L0C188
+        BRSET   >Options0326,#$40,L0C188
         BRSET   $047E,Z,#$01,L0C188
         LDAA    $1DDD
         CMPA    $069F,Z
@@ -15475,14 +15681,14 @@ L0C28E:
 L0C296:
         LDAA    $0333,Z
         LDX     #Tab2D_1DF4
-        BRSET   $0325,#$20,L0C2AE
+        BRSET   >Options0325,#$20,L0C2AE                 ; bit 5: Manual-transmission bypass in GearStateUpdate and park-neutral monitors
         BRCLR   >DriveFlags,Z,#$20,L0C2AE                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         LDX     #Tab2D_1DE8
 L0C2AE:
         JSR     Lookup2D
         STAA    $01FE,Z
         BRCLR   $0588,Z,#$80,L0C2D4
-        LDAA    $010B,Z
+        LDAA    >Count3s,Z
         LDX     #Tab2D_1E00
         JSR     Lookup2D
         ADDA    $01FE,Z
@@ -15607,7 +15813,7 @@ L0C428:
         BSET    $0668,Z,#$20
         LBRA    L0C4A8
 L0C43C:
-        BRSET   $0326,#$40,L0C450
+        BRSET   >Options0326,#$40,L0C450
         BRSET   $0387,Z,#$80,L0C450
         BSET    $0669,Z,#$20
         LBRA    L0C4A8
@@ -15618,7 +15824,7 @@ L0C450:
         CMPA    $2312
         LBHI    L0C4A8
         BRSET   $0663,Z,#$80,L0C4A8
-        BRSET   $0325,#$20,L0C476
+        BRSET   >Options0325,#$20,L0C476                 ; bit 5: Manual-transmission bypass in GearStateUpdate and park-neutral monitors
         BRCLR   >DriveFlags,Z,#$20,L0C4A8                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
 L0C476:
         LDD     $1DE4
@@ -15653,8 +15859,8 @@ L0C4D0:
         BCLR    $0668,Z,#$0F
         BSET    $0664,Z,#$40
 L0C4DC:
-        BRSET   $0325,#$20,L0C4FC
-        BRSET   $0321,#$20,L0C4FC
+        BRSET   >Options0325,#$20,L0C4FC                 ; bit 5: Manual-transmission bypass in GearStateUpdate and park-neutral monitors
+        BRSET   >Options0321,#$20,L0C4FC                 ; bit 5: GearStateUpdate selects L1187A when set; Options0324 bit 6 also selects this path
         BRCLR   $0469,Z,#$02,L0C4FC
         LDD     $1DE2
         CPD     $01FE,Z
@@ -15665,7 +15871,7 @@ L0C4FC:
         LDX     #Tab2D_0513
         JSR     Lookup2D
         LDX     #Tab3D_1ECD
-        BRSET   $0325,#$20,L0C51C
+        BRSET   >Options0325,#$20,L0C51C                 ; bit 5: Manual-transmission bypass in GearStateUpdate and park-neutral monitors
         BRCLR   >DriveFlags,Z,#$20,L0C51C                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         LDX     #Tab3D_1EAC
 L0C51C:
@@ -15679,7 +15885,7 @@ L0C51C:
 L0C532:
         BRCLR   $0389,Z,#$40,L0C55A
         BRSET   $0387,Z,#$80,L0C55A
-        LDD     $010B,Z
+        LDD     >Count3s,Z
         CPD     #$063A
         BLS     L0C55A
         BSET    $0667,Z,#$10
@@ -16018,7 +16224,7 @@ L0C7C0:
         STAA    >DDRGP,Z
         LDAA    #$08
         STAA    >OC1M,Z
-        BRCLR   $031D,#$60,L0C8B2
+        BRCLR   >Options031D,#$60,L0C8B2
         LDAA    #$74
         STAA    >PACTL,Z
         BRA     L0C8C6
@@ -16032,17 +16238,17 @@ L0C8C0:
         STAA    >PACTL,Z
 L0C8C6:
         LDAA    #$2A
-        BRCLR   $0323,#$40,L0C8D0
+        BRCLR   >Options0323,#$40,L0C8D0
         ORAA    #$01
 L0C8D0:
         STAA    >TCTL1,Z
         LDAA    #$29
-        BRCLR   $0323,#$80,L0C8DE
+        BRCLR   >Options0323,#$80,L0C8DE                 ; bit 7: EventSparkControl and EventCorrections option gate; clear bypasses option-gated event correction, not ordinary ignition
         LDAA    #$A9
 L0C8DE:
         STAA    >TCTL2,Z
         LDAA    #$05
-        BRCLR   $0323,#$80,L0C8EC
+        BRCLR   >Options0323,#$80,L0C8EC                 ; bit 7: EventSparkControl and EventCorrections option gate; clear bypasses option-gated event correction, not ordinary ignition
         ORAA    #$85
 L0C8EC:
         STAA    >TMSK1,Z
@@ -16160,7 +16366,7 @@ L0CA42:
         LDAA    #$E3
         STAA    $0F,Z
         LDAA    #$CC
-        STAA    $046C,Z
+        STAA    >FuelSenderScaled,Z
         LDD     #$000C
         JSR     EepromReadByte
         CMPA    #$AB
@@ -16214,21 +16420,21 @@ L0CB0A:
         CPX     #$8700
         BCS     L0CB0A
         LDAA    >RJURR7_L,Z
-        STAA    $0327,Z
+        STAA    >ReadAnalogA4B,Z
         LDAA    >RJURR6_L,Z
-        STAA    $031A,Z
+        STAA    >ThrottleRaw,Z
         LDAA    >RJURR5_L,Z
-        STAA    $0522,Z
+        STAA    >O2UpBank2Raw,Z
         LDAA    >RJURR4_L,Z
-        STAA    $0501,Z
+        STAA    >O2UpBank1Raw,Z
         LDAA    >RJURR3_L,Z
-        STAA    $0337,Z
+        STAA    >BatteryVolts,Z
         STAA    $0317,Z
         STAA    $0335,Z
         LDAA    >RJURR2_L,Z
-        STAA    $0319,Z
+        STAA    >AcSensorRaw,Z
         LDAA    >RJURR1_L,Z
-        STAA    $050B,Z
+        STAA    >O2DownBank1Raw,Z
         JSR     KickWatchdogsLong
         LDE     #$0BB8
         JSR     DelayLoop
@@ -16291,9 +16497,9 @@ L0CC12:
         BRCLR   >ADCSTAT,Z,#$80,L0CC12                   ; bit 7: SCF: ADC sequence complete flag
         LDAA    >RJURR1_L,Z
 L0CC1C:
-        STAA    $0314,Z
+        STAA    >CoolantRaw,Z
         LDAA    >RJURR2_L,Z
-        STAA    $031E,Z
+        STAA    >FlexSensorAdcRaw,Z
         LDAA    >PORTC,Z
         ORAA    #$07
         ANDA    #$FC
@@ -16319,9 +16525,9 @@ L0CC6C:
         BRCLR   >ADCSTAT,Z,#$80,L0CC6C                   ; bit 7: SCF: ADC sequence complete flag
         LDAA    >RJURR2_L,Z
 L0CC76:
-        STAA    $0312,Z
+        STAA    >AirTempRaw,Z
         LDAA    >RJURR1_L,Z
-        STAA    $0316,Z
+        STAA    >BatteryTempAdcRaw,Z
         LDAA    >PORTC,Z
         ANDA    #$EF
         ORAA    #$08
@@ -16420,7 +16626,7 @@ L0CD9C:
         ANDA    #$78
         STAA    $9D,Z
 L0CDA0:
-        BRCLR   $031E,#$40,L0CDC2
+        BRCLR   >Options031E,#$40,L0CDC2                 ; bit 6: Second upstream oxygen channel configuration gate
         LDAA    $9E,Z
         BITA    #$80
         BNE     L0CDB4
@@ -16456,42 +16662,42 @@ L0CDDC:
         INC     $34,Z
 L0CDEA:
         LDAB    $3D8B
-        LDAA    $0314,Z
+        LDAA    >CoolantRaw,Z
         CMPA    $3D8A
         BCC     L0CE10
         CMPA    $3D89
         BCS     L0CE10
-        LDX     #Tab2D_4034
+        LDX     #ThermistorHot
         BRCLR   $0812,Z,#$08,L0CE0C
-        LDX     #Tab2D_4024
+        LDX     #ThermistorCold
 L0CE0C:
         JSR     Lookup2D
 L0CE10:
         STAB    $0333,Z
         LDAB    $3D32
-        LDAA    $0312,Z
+        LDAA    >AirTempRaw,Z
         CMPA    $3D31
         BCC     L0CE3A
         CMPA    $3D30
         BCS     L0CE3A
-        LDX     #Tab2D_4034
+        LDX     #ThermistorHot
         BRCLR   $0812,Z,#$10,L0CE36
-        LDX     #Tab2D_4024
+        LDX     #ThermistorCold
 L0CE36:
         JSR     Lookup2D
 L0CE3A:
         STAB    $0311,Z
         STAB    $0575,Z
         LDAA    $0311,Z
-        CMPA    $0659
+        CMPA    >HotStartAirMin
         BCS     L0CE5A
         LDAA    $0333,Z
-        CMPA    $0658
+        CMPA    >HotStartCoolantMin
         BCS     L0CE5A
         BSET    $0153,Z,#$08
 L0CE5A:
         LDAB    $3D86
-        LDAA    $0319,Z
+        LDAA    >AcSensorRaw,Z
         CMPA    $3D82
         BCC     L0CE76
         CMPA    $3D83
@@ -16501,7 +16707,7 @@ L0CE5A:
 L0CE76:
         STAB    $0318,Z
         LDAB    #$BE
-        LDAA    $0316,Z
+        LDAA    >BatteryTempAdcRaw,Z
         CMPA    #$F5
         BCC     L0CEA6
         CMPA    #$04
@@ -16512,9 +16718,9 @@ L0CE76:
         BCS     L0CE9E
         TSTA
         BNE     L0CE9E
-        LDX     #Tab2D_4054
+        LDX     #BatteryTempAlternateCurve
 L0CE9E:
-        LDAA    $0316,Z
+        LDAA    >BatteryTempAdcRaw,Z
         JSR     Lookup2D
 L0CEA6:
         STAB    $0315,Z
@@ -16545,7 +16751,7 @@ L0CED4:
         STAA    $03BB,Z
         LDAA    #$64
         STAA    $03C1,Z
-        LDAA    $031A,Z
+        LDAA    >ThrottleRaw,Z
         STAA    $032F,Z
         STAA    $032D,Z
         LDAB    $09,Z
@@ -16576,7 +16782,7 @@ L0CF34:
 L0CF44:
         BSET    $0153,Z,#$04
 L0CF48:
-        BRCLR   $0324,#$01,L0CF7C
+        BRCLR   >Options0324,#$01,L0CF7C                 ; bit 0: Flex fuel option gate; clear bypasses controlled shutdown flex write
         LDAA    $0E,Z
         LDX     #Tab2D_4088
         JSR     Lookup2D
@@ -16593,7 +16799,7 @@ L0CF48:
         BCLR    $34,Z,#$20
 L0CF7C:
         LDAA    $0333,Z
-        CMPA    $0541
+        CMPA    >HotRestartCoolantMin
         BCS     L0CF8A
         BSET    $0588,Z,#$10
 L0CF8A:
@@ -16603,7 +16809,7 @@ L0CF8A:
         STAA    $0594,Z
         JSR     CalcDeadTime
         JSR     CrankFuel
-        BRCLR   $0324,#$01,L0CFB8
+        BRCLR   >Options0324,#$01,L0CFB8                 ; bit 0: Flex fuel option gate; clear bypasses controlled shutdown flex write
         BRCLR   $34,Z,#$28,L0CFB8
         BRSET   $0034,Z,#$08,L0CFBC
         BCLR    $34,Z,#$10
@@ -16652,7 +16858,7 @@ L0D00C:
         STAA    $0110,Z
         JSR     EmptyHook1BCFA
         JSR     EepromReadInit
-        BRCLR   $0323,#$20,L0D08C
+        BRCLR   >Options0323,#$20,L0D08C
         LDAA    $04B5,Z
         CMPA    #$19
         BNE     L0D07A
@@ -16804,11 +17010,11 @@ L0D238:
         JSR     EgrFlowMonitor
         JSR     PurgeCircuitCheck
         JSR     ChargeLampRequest
-        BRCLR   $0323,#$80,L0D252
+        BRCLR   >Options0323,#$80,L0D252                 ; bit 7: EventSparkControl and EventCorrections option gate; clear bypasses option-gated event correction, not ordinary ignition
         JSR     CamSignalCheck
         JSR     EventSparkControl
 L0D252:
-        BRCLR   $0323,#$10,L0D25C
+        BRCLR   >Options0323,#$10,L0D25C
         JSR     SurgeSparkControl
 L0D25C:
         BRCLR   $031F,#$C0,L0D276
@@ -16902,8 +17108,8 @@ L0D36C:
         BCLR    $00A5,Z,#$10
 L0D370:
         BCLR    $34,Z,#$04
-        CLR     $014D,Z
-        CLR     $014F,Z
+        CLR     >FaultPending1,Z
+        CLR     >FaultPendingCount1,Z
         JSR     KickWatchdogsLong
         JSR     ChecksumCheck
         LDAA    #$20
@@ -16913,7 +17119,7 @@ L0D386:
         BNE     L0D386
         JSR     KickWatchdogsLong
         LDD     #$2B70
-        BRSET   $0323,#$40,L0D3A2
+        BRSET   >Options0323,#$40,L0D3A2
         LDD     #$2A70
 L0D3A2:
         STAA    >TCTL1,Z
@@ -16964,7 +17170,7 @@ L0D42E:
 L0D432:
         BCLR    $08,Z,#$20
 L0D436:
-        BRCLR   $0324,#$01,L0D490
+        BRCLR   >Options0324,#$01,L0D490                 ; bit 0: Flex fuel option gate; clear bypasses controlled shutdown flex write
         BCLR    $34,Z,#$10
         BRCLR   $0034,Z,#$08,L0D466
         LDD     $1E,Z
@@ -16983,18 +17189,18 @@ L0D462:
 L0D466:
         BRSET   $013A,Z,#$02,L0D490
         LDAA    $0E,Z
-        STAA    $0488,Z
-        SUBA    $0344,Z
+        STAA    >EepromData,Z
+        SUBA    >StoredFlexEthanol,Z
         BCC     L0D47A
         NEGA
 L0D47A:
         CMPA    #$18
         BCS     L0D490
         LDD     #$000C
-        STD     $0486,Z
+        STD     >EepromAddr,Z
         JSR     EepromPowerDownWrite
         BCS     L0D490
-        STAA    $0344,Z
+        STAA    >StoredFlexEthanol,Z
 L0D490:
         BRCLR   $0800,Z,#$08,L0D4A4
         JSR     EquipmentProbe
@@ -17017,7 +17223,7 @@ L0D4B4:
         ORAB    #$18
         STAB    $9D,Z
 L0D4CC:
-        BRCLR   $031E,#$40,L0D4EA
+        BRCLR   >Options031E,#$40,L0D4EA                 ; bit 6: Second upstream oxygen channel configuration gate
         BRCLR   $01A7,Z,#$80,L0D4EA
         LDAA    $9E,Z
         BITA    #$C0
@@ -17028,10 +17234,10 @@ L0D4CC:
         ORAA    #$18
         STAA    $9E,Z
 L0D4EA:
-        LDAA    $010B,Z
+        LDAA    >Count3s,Z
         CMPA    $3D34
         BCS     L0D4FA
-        LDAA    $024B,Z
+        LDAA    >FuelSenderFiltered,Z
         STAA    $3C,Z
 L0D4FA:
         JSR     NvChecksum
@@ -17325,15 +17531,15 @@ L0D840:
         LDE     #$0027
         STE     $0179,Z
 L0D854:
-        BRCLR   $031D,#$60,L0D860
+        BRCLR   >Options031D,#$60,L0D860
         JSR     Sub_0DB5A
         BRA     L0D876
 L0D860:
-        BRCLR   $031D,#$18,L0D86C
+        BRCLR   >Options031D,#$18,L0D86C
         JSR     Sub_0DD32
         BRA     L0D876
 L0D86C:
-        BRCLR   $031D,#$87,L0D876
+        BRCLR   >Options031D,#$87,L0D876                 ; bit 0: Variant gate used by CcdTransmit L14B7A, QspiOutputStatus and diagnostic output tests; exact hardware meaning not established
         JSR     Sub_0DF3C
 L0D876:
         LDD     #$4089
@@ -17547,7 +17753,7 @@ L0DB04:
         LDE     #$005B
         STE     $0179,Z
 L0DB16:
-        BRCLR   $0323,#$80,L0DB30
+        BRCLR   >Options0323,#$80,L0DB30                 ; bit 7: EventSparkControl and EventCorrections option gate; clear bypasses option-gated event correction, not ordinary ignition
         BRSET   >TMSK1,Z,#$80,L0DB42                     ; bit 7: I4/O5I: IC4/OC5 interrupt enable
         BSET    >TMSK1,Z,#$80                            ; bit 7: I4/O5I: IC4/OC5 interrupt enable
         LDE     #$005C
@@ -17881,7 +18087,7 @@ L0DEE2:
         LDE     #$004F
         STE     $0179,Z
 L0DEF6:
-        BRCLR   $031D,#$08,L0DF0E
+        BRCLR   >Options031D,#$08,L0DF0E
         LDD     $0864,Z
         ANDD    #$C000
         BEQ     L0DF24
@@ -18051,7 +18257,7 @@ L0E0E0:
         LDE     #$004F
         STE     $0179,Z
 L0E0F4:
-        BRCLR   $031D,#$03,L0E10C
+        BRCLR   >Options031D,#$03,L0E10C                 ; bit 0: Variant gate used by CcdTransmit L14B7A, QspiOutputStatus and diagnostic output tests; exact hardware meaning not established
         LDD     $0864,Z
         ANDD    #$C000
         BEQ     L0E122
@@ -18166,7 +18372,7 @@ L0E44A:
         BRSET   $01,Y,#$40,L0E48E
         BRSET   $01,Y,#$20,L0E4C8
         BRSET   $0001,Y,#$10,L0E48A
-        STX     $03AA,Z
+        STX     >Lookup2DC56,Z
 L0E460:
         TXY
         SUBA    $00,Y
@@ -18272,7 +18478,7 @@ L0E50A:
         ABA
 L0E50C:
         TAB
-        STAA    $03B0,Z
+        STAA    >LookupResult,Z
         PULM    K,Y,E
         RTS
 
@@ -18287,7 +18493,7 @@ PeriodChangeTrack:
         PULM    Y,X
         CPX     #$8362
         BNE     L0E52E
-        BRCLR   $031D,#$87,L0E52E
+        BRCLR   >Options031D,#$87,L0E52E                 ; bit 0: Variant gate used by CcdTransmit L14B7A, QspiOutputStatus and diagnostic output tests; exact hardware meaning not established
         SUBD    $06,X
         BRA     L0E530
 L0E52E:
@@ -18425,7 +18631,7 @@ L0E5C8:
         XGEX
         PULM    K,Y,E
         TBA
-        STAA    $03B0,Z
+        STAA    >LookupResult,Z
         RTS
 
 ;---------------------------------------------------------------------------------------------------
@@ -18509,10 +18715,10 @@ L0E692:
         BHI     L0E6BA
         INC     $010A,Z
         BCLR    $08,Z,#$C0
-        LDAA    $010B,Z
+        LDAA    >Count3s,Z
         INCA
         BEQ     L0E6BA
-        STAA    $010B,Z
+        STAA    >Count3s,Z
         BRCLR   $0588,Z,#$80,L0E6BA
         STAA    $03A0,Z
 L0E6BA:
@@ -18534,7 +18740,7 @@ L0E6C6:
         CPX     #$810A
         BCS     L0E6C6
         TED
-        STD     $03B0,Z
+        STD     >LookupResult,Z
         RTS
 
 ;---------------------------------------------------------------------------------------------------
@@ -19115,7 +19321,7 @@ L0EBCA:
 RefPeriodUpdate:
         LDD     >TIC1,Z
         TDE
-        BRCLR   $031D,#$78,L0EC04
+        BRCLR   >Options031D,#$78,L0EC04
         TZX
         TZY
         LDX     #$8362
@@ -19164,7 +19370,7 @@ PurgeCellRefCheck:
         ABX
         LDAA    $4D,Z
         LBSR    PurgeCellRichCheck
-        STAA    $03C3,Z
+        STAA    >PurgeCell43F,Z
         BNE     L0EC6E
         BSET    $03C7,Z,#$08
 L0EC6E:
@@ -19173,7 +19379,7 @@ L0EC6E:
         ABX
         LDAA    $5E,Z
         BSR     PurgeCellRichCheck
-        STAA    $03C4,Z
+        STAA    >PurgeCell440,Z
         BNE     L0EC86
         BSET    $03C7,Z,#$04
 L0EC86:
@@ -19192,7 +19398,7 @@ L0EC86:
         BCC     L0ECAA
         TBA
 L0ECAA:
-        STAA    $03C5,Z
+        STAA    >PurgeCell441,Z
         BNE     L0ECB4
         BSET    $03C7,Z,#$02
 L0ECB4:
@@ -19211,7 +19417,7 @@ L0ECB4:
         BCC     L0ECD8
         TBA
 L0ECD8:
-        STAA    $03C6,Z
+        STAA    >PurgeCell442,Z
         BNE     L0ECF6
         BSET    $03C7,Z,#$01
         BRA     L0ECF6
@@ -19237,7 +19443,7 @@ L0ECF6:
         BSET    $03B6,Z,#$80
         LDAB    $138B
         LDAA    $0333,Z
-        CMPA    $1389
+        CMPA    >PurgeCoolantMin
         BCS     L0ED1A
         BCLR    $61,Z,#$80
         CMPA    $138A
@@ -19257,7 +19463,7 @@ L0ED1A:
         JSR     PurgeCellMax
         BCLR    $61,Z,#$38
 L0ED40:
-        BRSET   $0325,#$20,L0ED72
+        BRSET   >Options0325,#$20,L0ED72                 ; bit 5: Manual-transmission bypass in GearStateUpdate and park-neutral monitors
         LDX     #$804B
         LDAB    $01,X
         LDAA    $00,X
@@ -19365,37 +19571,37 @@ L0EE0C:
         BCS     L0EE80
         CLR     $03C8,Z
         BRSET   $03C7,Z,#$08,L0EE38
-        LDAA    $03C3,Z
+        LDAA    >PurgeCell43F,Z
         BEQ     L0EE34
         DECA
-        STAA    $03C3,Z
+        STAA    >PurgeCell43F,Z
         BNE     L0EE38
 L0EE34:
         BSET    $03C7,Z,#$08
 L0EE38:
         BRSET   $03C7,Z,#$04,L0EE50
-        LDAA    $03C4,Z
+        LDAA    >PurgeCell440,Z
         BEQ     L0EE4C
         DECA
-        STAA    $03C4,Z
+        STAA    >PurgeCell440,Z
         BNE     L0EE50
 L0EE4C:
         BSET    $03C7,Z,#$04
 L0EE50:
         BRSET   $03C7,Z,#$02,L0EE68
-        LDAA    $03C5,Z
+        LDAA    >PurgeCell441,Z
         BEQ     L0EE64
         DECA
-        STAA    $03C5,Z
+        STAA    >PurgeCell441,Z
         BNE     L0EE68
 L0EE64:
         BSET    $03C7,Z,#$02
 L0EE68:
         BRSET   $03C7,Z,#$01,L0EE80
-        LDAA    $03C6,Z
+        LDAA    >PurgeCell442,Z
         BEQ     L0EE7C
         DECA
-        STAA    $03C6,Z
+        STAA    >PurgeCell442,Z
         BNE     L0EE80
 L0EE7C:
         BSET    $03C7,Z,#$01
@@ -19434,7 +19640,7 @@ L0EEC4:
         LDAA    $03B4,Z
         BITA    #$50
         LBNE    L0F438
-        LDD     $03BF,Z
+        LDD     >CalcFuel432,Z
         LSRD
         LSRD
         LSRD
@@ -19460,7 +19666,7 @@ L0EF04:
         STAB    $03B9,Z
         BRCLR   $61,Z,#$80,L0EF1C
         LDAA    $0333,Z
-        CMPA    $1389
+        CMPA    >PurgeCoolantMin
         LBCS    L0EF46
         BCLR    $61,Z,#$80
 L0EF1C:
@@ -19472,12 +19678,12 @@ L0EF1C:
         STAB    $03B7,Z
         LBRA    L0EF46
 L0EF38:
-        BRCLR   $0324,#$01,L0EF44
+        BRCLR   >Options0324,#$01,L0EF44                 ; bit 0: Flex fuel option gate; clear bypasses controlled shutdown flex write
         BRSET   $0034,Z,#$08,L0F452
 L0EF44:
         BRA     L0EF74
 L0EF46:
-        BRCLR   $0324,#$80,L0F438
+        BRCLR   >Options0324,#$80,L0F438
         BRSET   $03C9,Z,#$80,L0F35A
         LDAB    $0500,Z
         SXT
@@ -19491,7 +19697,7 @@ L0EF46:
         STAB    $03CA,Z
         LBRA    L0F438
 L0EF74:
-        BRCLR   $0324,#$80,L0F35A
+        BRCLR   >Options0324,#$80,L0F35A
         BRSET   $03C9,Z,#$80,L0F35A
         BRCLR   $0588,Z,#$80,L0F33E
         BRSET   >ThrottleState,Z,#$40,L0EF96             ; bit 6: wide-open throttle (DetectWot)
@@ -19580,13 +19786,13 @@ L0F08E:
         LDAB    $0500,Z
         SXT
         TDE
-        LDAB    $03CB,Z
+        LDAB    >PurgeTrimAvgOn,Z
         SXT
         PSHM    D,E
         LDAA    $13C4
         JSR     Blend16Signed
         AIS     #$04
-        STAB    $03CB,Z
+        STAB    >PurgeTrimAvgOn,Z
         BRCLR   $03C9,Z,#$04,L0F336
         TBA
         LDAB    $03CA,Z
@@ -19681,7 +19887,7 @@ L0F1AC:
         LDAA    $03B9,Z
         CMPA    $13D6
         LBCS    L0F33E
-        LDAA    $0501,Z
+        LDAA    >O2UpBank1Raw,Z
         LDX     #Tab2D_1270
         JSR     Lookup2D
         LDAA    $0514,Z
@@ -19855,7 +20061,7 @@ L0F38A:
 L0F3AA:
         BRSET   $00B1,Z,#$04,L0F452
         BRSET   $051D,Z,#$20,L0F452
-        BRCLR   $031E,#$40,L0F3C2
+        BRCLR   >Options031E,#$40,L0F3C2                 ; bit 6: Second upstream oxygen channel configuration gate
         BRSET   $053E,Z,#$20,L0F452
 L0F3C2:
         BRSET   $0061,Z,#$40,L0F452
@@ -19913,7 +20119,7 @@ L0F43E:
 L0F452:
         CLR     $03B5,Z
 L0F456:
-        BRSET   $0323,#$20,L0F462
+        BRSET   >Options0323,#$20,L0F462
         BRCLR   $0549,Z,#$C0,L0F438
 L0F462:
         BRSET   >ThrottleState,Z,#$40,L0F438             ; bit 6: wide-open throttle (DetectWot)
@@ -19927,7 +20133,7 @@ L0F472:
 ; Called from: PurgeVaporLearn
 ;---------------------------------------------------------------------------------------------------
 PurgeRampControl:
-        BRCLR   $0324,#$80,L0F480
+        BRCLR   >Options0324,#$80,L0F480
         BRCLR   $03C9,Z,#$80,L0F5EC
 L0F480:
         BRCLR   $0549,Z,#$08,L0F4BE
@@ -20080,13 +20286,13 @@ L0F61A:
         STAB    $03BB,Z
 L0F638:
         STAA    $03BC,Z
-        BRCLR   $0324,#$80,L0F648
+        BRCLR   >Options0324,#$80,L0F648
         BRCLR   $03C9,Z,#$80,L0F674
 L0F648:
         LDAA    $03BC,Z
         LDAB    $03BB,Z
         BNE     L0F674
-        BRSET   $0323,#$20,L0F674
+        BRSET   >Options0323,#$20,L0F674
         BRSET   >ThrottleState,Z,#$80,L0F664             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         LDAB    $13B5
         BEQ     L0F674
@@ -20111,7 +20317,7 @@ L0F674:
         LDAA    #$FF
 L0F696:
         LDAB    $01A3,Z
-        ADDB    $01A2,Z
+        ADDB    >O2Activity545,Z
         BCC     L0F6A4
         LDAA    #$FF
         BRA     L0F6AA
@@ -20128,10 +20334,10 @@ L0F6AA:
         BRA     L0F6E8
 L0F6C2:
         BRSET   >ThrottleState,Z,#$01,L0F6D0             ; bit 0: idle: closed throttle and vehicle speed below IdleRollSpeed (IdleStateUpdate)
-        BRCLR   $0325,#$04,L0F6E0
+        BRCLR   >Options0325,#$04,L0F6E0
         BRA     L0F6D6
 L0F6D0:
-        BRCLR   $0325,#$08,L0F6E0
+        BRCLR   >Options0325,#$08,L0F6E0
 L0F6D6:
         LDX     #Tab2D_1366
         BSET    $010E,Z,#$40
@@ -20297,11 +20503,11 @@ L0F846:
 ;---------------------------------------------------------------------------------------------------
 Sub_0F848:
         LDAA    >EngineRpm,Z
-        LDX     #Tab2D_42B6
+        LDX     #PurgeFuelRpm
         JSR     Lookup2D
         STAA    $01F0,Z
         LDAA    >Map,Z
-        LDX     #Tab2D_42C0
+        LDX     #PurgeFuelMapScale
         JSR     Lookup2D
         LDAB    $01F0,Z
         LDX     #Tab3DN_140F

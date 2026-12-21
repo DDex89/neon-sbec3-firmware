@@ -6033,7 +6033,7 @@ L35220:
 ;---------------------------------------------------------------------------------------------------
 SciDataGroups1:
         dc.b    $0A,$6A,$0A,$6C,$0A,$74,$00,$0B          ; CoolantTemp, CoolantRaw, ThrottleRaw, ThrottleClosed
-        dc.b    $0A,$89,$0A,$51,$0A,$7E,$00,$18          ; KnockSampleA89, BatteryVolts2, Map, IacPosition
+        dc.b    $0A,$89,$0A,$51,$0A,$7E,$00,$18          ; KnockChannel1Raw, BatteryVolts2, Map, IacPosition
         dc.b    $FF,$FF,$07,$B0,$00,$0C,$0C,$4C          ; end, O2AdaptValue1, Baro, EngineRpm
         dc.b    $0C,$4C,$0C,$36,$01,$4C,$FF,$FF          ; EngineRpm, CrankSyncFlags2, FaultListInfo1, end
         dc.b    $0D,$11,$0D,$AC,$0D,$AD,$0D,$AE          ; SparkAdvanceD11, KnockSampleDAC, KnockSampleDAD, KnockSampleDAE
@@ -6050,7 +6050,7 @@ SciDataGroups1:
 SciDataGroups2:
         dc.b    $09,$BC,$FF,$FF,$0A,$CA,$0C,$46          ; SecurityFlags, end, FuelTrimAdjustValue, CylinderIndex
         dc.b    $FF,$FF,$0A,$4B,$0A,$5A,$FF,$FF          ; end, ReadAnalogA4B, BatteryTemp, end
-        dc.b    $07,$29,$0A,$8A,$07,$B1,$0A,$87          ; O2UpBank2Raw, KnockSampleA8A, O2AdaptValue2, AcSensorRaw
+        dc.b    $07,$29,$0A,$8A,$07,$B1,$0A,$87          ; O2UpBank2Raw, KnockChannel2Raw, O2AdaptValue2, AcSensorRaw
         dc.b    $0A,$88,$0A,$8E,$01,$98                  ; AcSensor, FlexSensorRaw, FlexEthanol
 
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$05,$28,$FF,$FF,$FF,$FF
@@ -8655,7 +8655,7 @@ DiagDataList1:
         dc.b    $0A,$5A,$0A,$74,$00,$0B,$0A,$72          ; BatteryTemp, ThrottleRaw, ThrottleClosed, Throttle
         dc.b    $0A,$6C,$0A,$6A,$0A,$80,$0A,$7E          ; CoolantRaw, CoolantTemp, MapRawStart, Map
         dc.b    $00,$0C,$0A,$85,$07,$01,$07,$29          ; Baro, ManifoldVacuum, O2UpBank1Raw, O2UpBank2Raw
-        dc.b    $0A,$61,$0A,$62,$0A,$89,$0A,$8A          ; AirTempRaw, AirTemp, KnockSampleA89, KnockSampleA8A
+        dc.b    $0A,$61,$0A,$62,$0A,$89,$0A,$8A          ; AirTempRaw, AirTemp, KnockChannel1Raw, KnockChannel2Raw
         dc.b    $0A,$4B,$0A,$1B,$0A,$8E,$01,$98          ; ReadAnalogA4B, BusTempRaw3, FlexSensorRaw, FlexEthanol
         dc.b    $0A,$87,$0A,$88,$07,$80,$07,$81          ; AcSensorRaw, AcSensor, FuelPulseBank1, $0781
         dc.b    $07,$82,$07,$83,$07,$B0,$07,$B1          ; FuelPulseBank2, $0783, O2AdaptValue1, O2AdaptValue2
