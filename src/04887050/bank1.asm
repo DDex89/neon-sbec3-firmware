@@ -2316,9 +2316,9 @@ L1194C:
         BNE     L11984
         BSET    >DriveFlags,Z,#$02                       ; bit 1: reference pulses seen since key-on (Isr_GPT_IC1); MapKeyOnCheck needs it clear
         LDAA    >CoolantTemp,Z
-        LDX     #Tab2D_1F9C
+        LDX     #ShiftIdleRateCoolantPN
         BRSET   >DriveFlags,Z,#$20,L11968                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
-        LDX     #Tab2D_1F76
+        LDX     #ShiftIdleRateCoolant
 L11968:
         JSR     Lookup2D
         BPL     L1197A

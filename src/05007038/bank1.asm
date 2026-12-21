@@ -5591,14 +5591,14 @@ L139D6:
         BNE     L13A1E
         BSET    >GearStateFlags,Z,#$02                   ; bit 1: gear idle step duration finished (GearStateUpdate)
         LDAA    <CoolantTemp,Z
-        LDX     #Tab2D_22D0
+        LDX     #ShiftIdleRateCoolantPN
         BRCLR   >EquipmentFlags,Z,#$20,L139F0            ; bit 5: automatic transmission: set at reset with Options0324 bit 1, or by CcdReceive when the transmission module is seen on the bus
-        LDX     #Tab2D_22D8
+        LDX     #ShiftIdleRateCoolantPNAtx
 L139F0:
         BRSET   <DriveFlags,Z,#$20,L13A02                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
-        LDX     #Tab2D_2284
+        LDX     #ShiftIdleRateCoolant
         BRCLR   >EquipmentFlags,Z,#$20,L13A02            ; bit 5: automatic transmission: set at reset with Options0324 bit 1, or by CcdReceive when the transmission module is seen on the bus
-        LDX     #Tab2D_228C
+        LDX     #ShiftIdleRateCoolantAtx
 L13A02:
         JSR     Lookup2D
         BPL     L13A14

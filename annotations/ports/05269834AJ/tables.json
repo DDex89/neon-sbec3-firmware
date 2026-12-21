@@ -1527,8 +1527,8 @@
   "1E94": {
    "name": "AfterStartSparkCoolantWeight",
    "category": "Spark",
-   "desc": "Weight of AfterStartSparkMapRpm against coolant; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Weight of AfterStartSparkMapRpm against coolant",
+   "x": "tempc",
    "y": "mult256",
    "auto": false
   },
@@ -2729,8 +2729,8 @@
   "2A9C": {
    "name": "SpeedCtlEngageBaro",
    "category": "Speed control",
-   "desc": "Factor on the engagement position against barometric pressure; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Factor on the engagement position against barometric pressure",
+   "x": "kpa",
    "y": "mult256",
    "auto": false
   },

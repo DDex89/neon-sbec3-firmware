@@ -516,8 +516,8 @@ Tab2D_0429:
 
 ;---------------------------------------------------------------------------------------------------
 ; ResetCoolantFuelInit ($0440): 2D table, 1 points, unsigned
-; At reset: ResetCoolantFuel (cranking fuel set-up) against coolant; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
+; At reset: ResetCoolantFuel (cranking fuel set-up) against coolant
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: StartCoolantTemp2
 ; Read at $0CFE6, $11F9A
 ;---------------------------------------------------------------------------------------------------
@@ -1609,8 +1609,8 @@ MapFilterRiseCoolant:
 
 ;---------------------------------------------------------------------------------------------------
 ; BattTempHeatFactor ($0EE2): 2D table, 2 points, unsigned
-; Battery temperature model: factor on the excess above 110 against coolant (engine heat), into BattTempStored; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: mult256 (units: docs/en/calibration.md)
+; Battery temperature model: factor on the excess above 110 against coolant (engine heat), into BattTempStored
+; x: tempc, y: mult256 (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $0CF92
 ;---------------------------------------------------------------------------------------------------
@@ -4161,11 +4161,13 @@ IacDroopStepCoolant:
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1F76 ($1F76): 2D table, 3 points, unsigned
+; ShiftIdleRateCoolant ($1F76): 2D table, 3 points, unsigned
+; Rpm-rate threshold that ends a shift into drive against coolant (compared with IdleRateTerm + 128) (no automatic-transmission variant in this family)
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $11968
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1F76:
+ShiftIdleRateCoolant:
         dc.b    3,$80                                    ; points, flags
         dc.b    99,68, 121,120, 177,120                  ; x, y
 
@@ -4208,11 +4210,13 @@ IacGearStepCoolantPNAtx:
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1F9C ($1F9C): 2D table, 2 points, unsigned
+; ShiftIdleRateCoolantPN ($1F9C): 2D table, 2 points, unsigned
+; Rpm-rate threshold that ends a shift into P/N against coolant (no automatic-transmission variant in this family)
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $11968
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1F9C:
+ShiftIdleRateCoolantPN:
         dc.b    2,$80                                    ; points, flags
         dc.b    99,138, 121,136                          ; x, y
 
@@ -4829,8 +4833,8 @@ SpeedCtlEngagePosAtx:
 
 ;---------------------------------------------------------------------------------------------------
 ; SpeedCtlEngageBaro ($227E): 2D table, 3 points, unsigned
-; Factor on the engagement position against barometric pressure; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: mult256 (units: docs/en/calibration.md)
+; Factor on the engagement position against barometric pressure
+; x: kpa, y: mult256 (units: docs/en/calibration.md)
 ; Inputs: Baro
 ; Read at $10982
 ;---------------------------------------------------------------------------------------------------
@@ -5359,8 +5363,8 @@ MisfireEnableBaroOffset:
 
 ;---------------------------------------------------------------------------------------------------
 ; MisfireEnableCoolant ($2694): 2D table, 4 points, unsigned
-; Misfire monitor enable weight (MisfireEnable) term against coolant; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
+; Misfire monitor enable weight (MisfireEnable) term against coolant
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $1988C
 ;---------------------------------------------------------------------------------------------------

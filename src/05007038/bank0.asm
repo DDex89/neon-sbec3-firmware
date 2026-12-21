@@ -619,8 +619,8 @@ EgrMapMinRpm:
 
 ;---------------------------------------------------------------------------------------------------
 ; EgrStartDelayCoolant ($0574): 2D table, 2 points, unsigned
-; EGR delay after start (EgrStartDelay) against start coolant temperature; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
+; EGR delay after start (EgrStartDelay) against start coolant temperature
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: StartCoolantTemp2
 ; Read at $10718
 ;---------------------------------------------------------------------------------------------------
@@ -634,8 +634,8 @@ StarterCutHold:
 
 ;---------------------------------------------------------------------------------------------------
 ; ResetCoolantInit ($0581): 2D table, 1 points, unsigned
-; At reset: IdleRpmRefStart against start coolant temperature; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
+; At reset: IdleRpmRefStart against start coolant temperature
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $07140
 ;---------------------------------------------------------------------------------------------------
@@ -930,8 +930,8 @@ KnockRetardMapScale:
 
 ;---------------------------------------------------------------------------------------------------
 ; IdleBattTempScale ($06CF): 2D table, 2 points, unsigned
-; Battery temperature to row position of IdleBattTempTarget; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: pos256 (units: docs/en/calibration.md)
+; Battery temperature to row position of IdleBattTempTarget
+; x: tempc, y: pos256 (units: docs/en/calibration.md)
 ; Inputs: BatteryTemp
 ; Read at $06866
 ;---------------------------------------------------------------------------------------------------
@@ -1229,8 +1229,8 @@ CrankVacuumFactor:
 
 ;---------------------------------------------------------------------------------------------------
 ; CrankEthanolCoolant ($081F): 3D table, 5 rows x 5 columns, unsigned
-; Cranking: value against ethanol content and coolant into CrankEthanolFactor; read here with another input than in 05293190AC, so the x unit is not carried
-; columns: raw, rows: pos256, values: raw (units: docs/en/calibration.md)
+; Cranking: value against ethanol content and coolant into CrankEthanolFactor
+; columns: tempc, rows: pos256, values: raw (units: docs/en/calibration.md)
 ; Inputs: result of Lookup2D x CoolantTemp
 ; Read at $09A74
 ;---------------------------------------------------------------------------------------------------
@@ -1628,8 +1628,8 @@ WarmupRunTimeFactor:
 
 ;---------------------------------------------------------------------------------------------------
 ; WarmupMapCoolantLowSpeed ($0D57): 3D table, 9 rows x 9 columns, unsigned
-; Warm-up enrichment, MAP x coolant, used below the vehicle speed $10F8 (with hysteresis); read here with another input than in 05293190AC, so the x unit is not carried
-; columns: raw, rows: pos256, values: raw (units: docs/en/calibration.md)
+; Warm-up enrichment, MAP x coolant, used below the vehicle speed $10F8 (with hysteresis)
+; columns: tempc, rows: pos256, values: raw (units: docs/en/calibration.md)
 ; Inputs: result of Lookup2D x CoolantTemp
 ; Read at $08AE6
 ;---------------------------------------------------------------------------------------------------
@@ -1662,8 +1662,8 @@ WarmupRpmFactorIdle:
 
 ;---------------------------------------------------------------------------------------------------
 ; WarmupMapCoolant ($0DBE): 3D table, 9 rows x 9 columns, unsigned
-; Warm-up enrichment, MAP x coolant (normal case); read here with another input than in 05293190AC, so the x unit is not carried
-; columns: raw, rows: pos256, values: raw (units: docs/en/calibration.md)
+; Warm-up enrichment, MAP x coolant (normal case)
+; columns: tempc, rows: pos256, values: raw (units: docs/en/calibration.md)
 ; Inputs: result of Lookup2D x CoolantTemp
 ; Read at $08AE6
 ;---------------------------------------------------------------------------------------------------
@@ -1697,8 +1697,8 @@ WarmupIdleTimeFactor:
 
 ;---------------------------------------------------------------------------------------------------
 ; WarmupRpmCoolantIdle ($0E26): 3D table, 9 rows x 9 columns, unsigned
-; Warm-up enrichment, rpm x coolant, used while ThrottleState bit 7 is set; scaled by WarmupIdleTimeFactor; read here with another input than in 05293190AC, so the x unit is not carried
-; columns: raw, rows: pos256, values: raw (units: docs/en/calibration.md)
+; Warm-up enrichment, rpm x coolant, used while ThrottleState bit 7 is set; scaled by WarmupIdleTimeFactor
+; columns: tempc, rows: pos256, values: raw (units: docs/en/calibration.md)
 ; Inputs: result of Lookup2D x CoolantTemp
 ; Read at $08AAE
 ;---------------------------------------------------------------------------------------------------
@@ -2191,8 +2191,8 @@ DecelLeanDropMin:
 
 ;---------------------------------------------------------------------------------------------------
 ; DecelLeanTimeCoolant ($130D): 3D table, 9 rows x 9 columns, unsigned
-; Deceleration enleanment shortly after start: time x coolant at start, into DecelLeanTimeFactor; read here with another input than in 05293190AC, so the x unit is not carried
-; columns: raw, rows: pos256, values: raw (units: docs/en/calibration.md)
+; Deceleration enleanment shortly after start: time x coolant at start, into DecelLeanTimeFactor
+; columns: tempc, rows: pos256, values: raw (units: docs/en/calibration.md)
 ; Inputs: result of Lookup2D x StartCoolantTemp2
 ; Read at $0994C
 ;---------------------------------------------------------------------------------------------------
@@ -2238,8 +2238,8 @@ EventFuelCoolantSub:
 
 ;---------------------------------------------------------------------------------------------------
 ; IacFuelCoolant ($137E): 3D table, 5 rows x 5 columns, unsigned
-; Fuel pulse added for extra idle air, rows by IacFuelScale, columns coolant; x 16 into FuelPulseAdder; read here with another input than in 05293190AC, so the x unit is not carried
-; columns: raw, rows: pos256, values: raw (units: docs/en/calibration.md)
+; Fuel pulse added for extra idle air, rows by IacFuelScale, columns coolant; x 16 into FuelPulseAdder
+; columns: tempc, rows: pos256, values: raw (units: docs/en/calibration.md)
 ; Inputs: result of Lookup2D x CoolantTemp
 ; Read at $088B8
 ;---------------------------------------------------------------------------------------------------
@@ -2300,8 +2300,8 @@ O2ColdLeanRaw2:
 
 ;---------------------------------------------------------------------------------------------------
 ; O2StartDelayCoolant ($13B9): 2D table, 6 points, unsigned
-; Closed-loop entry (O2StartDelays): delay against coolant (plus $323D with an O2 fault flag); read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
+; Closed-loop entry (O2StartDelays): delay against coolant (plus $323D with an O2 fault flag)
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $0B580
 ;---------------------------------------------------------------------------------------------------
@@ -4164,11 +4164,13 @@ IacTargetMax:
         dc.b    $96                                      ; Upper limit of the IAC target position
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_20EF ($20EF): 2D table, 7 points, unsigned
+; IacCrankCoolant ($20EF): 2D table, 7 points, unsigned
+; IAC position while cranking against coolant (IacCrankControl); the run-up branch here uses the constant $20EC instead of IacRunUpCoolant
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $06192
 ;---------------------------------------------------------------------------------------------------
-Tab2D_20EF:
+IacCrankCoolant:
         dc.b    7,$80                                    ; points, flags
         dc.b    105,151, 110,117, 121,90, 138,62, 149,52, 210,30, 232,37 ; x, y
 
@@ -4243,8 +4245,8 @@ Tab2D_2120:
 
 ;---------------------------------------------------------------------------------------------------
 ; IdleTargetRpm ($2128): 2D table, 5 points, unsigned
-; Target idle speed against coolant temperature; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: rpm8 (units: docs/en/calibration.md)
+; Target idle speed against coolant temperature
+; x: tempc, y: rpm8 (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $06638
 ;---------------------------------------------------------------------------------------------------
@@ -4255,8 +4257,8 @@ IdleTargetRpm:
 
 ;---------------------------------------------------------------------------------------------------
 ; IdleTargetRpmDrive ($2134): 2D table, 3 points, unsigned
-; Target idle speed against coolant in gear on an automatic (DriveFlags bit 5 set, manual bit clear: Options032E bit 6 in 05293190AC, Options0324 bit 3 in family C); IdleTargetRpm otherwise; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: rpm8 (units: docs/en/calibration.md)
+; Target idle speed against coolant in gear on an automatic (DriveFlags bit 5 set, manual bit clear: Options032E bit 6 in 05293190AC, Options0324 bit 3 in family C); IdleTargetRpm otherwise
+; x: tempc, y: rpm8 (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $06638
 ;---------------------------------------------------------------------------------------------------
@@ -4325,8 +4327,8 @@ IdleErrorCoarseMin:
 
 ;---------------------------------------------------------------------------------------------------
 ; IdleRateFilterCoolant ($2192): 2D table, 2 points, unsigned, y = 0 counts as 256
-; Idle speed control: filter weight of the rpm rate term (IdleRpmRateFiltered) against coolant; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
+; Idle speed control: filter weight of the rpm rate term (IdleRpmRateFiltered) against coolant
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $048DC
 ;---------------------------------------------------------------------------------------------------
@@ -4389,8 +4391,8 @@ IdleErrorTermFineDrive:
 
 ;---------------------------------------------------------------------------------------------------
 ; IdleDeadbandCoolant ($21E2): 2D table, 2 points, unsigned
-; Idle speed control: part of the action threshold (IdleDeadband) against coolant; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
+; Idle speed control: part of the action threshold (IdleDeadband) against coolant
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $04942
 ;---------------------------------------------------------------------------------------------------
@@ -4483,8 +4485,8 @@ ShiftIdleCoolantMin:
 
 ;---------------------------------------------------------------------------------------------------
 ; ShiftIdleDelayCoolant ($222A): 2D table, 1 points, unsigned
-; Delay (ShiftIdleDelay) on a shift into P/N against coolant (above $279B); read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
+; Delay (ShiftIdleDelay) on a shift into P/N against coolant (above $279B)
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $139B4
 ;---------------------------------------------------------------------------------------------------
@@ -4496,8 +4498,8 @@ ShiftIdleDelayCoolant:
 
 ;---------------------------------------------------------------------------------------------------
 ; IacGearDelayCoolant ($2234): 2D table, 1 points, unsigned
-; Delay timer (IacGearDelay) started when DriveFlags bit 7 sets, against coolant; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
+; Delay timer (IacGearDelay) started when DriveFlags bit 7 sets, against coolant
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $054A6
 ;---------------------------------------------------------------------------------------------------
@@ -4509,8 +4511,8 @@ IacGearDelayCoolant:
 
 ;---------------------------------------------------------------------------------------------------
 ; IacGearDelayCoolantAtx ($223E): 2D table, 1 points, unsigned
-; As IacGearDelayCoolant with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus); read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
+; As IacGearDelayCoolant with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $054A6
 ;---------------------------------------------------------------------------------------------------
@@ -4522,8 +4524,8 @@ IacGearDelayCoolantAtx:
 
 ;---------------------------------------------------------------------------------------------------
 ; IacGearTimeCoolant ($2248): 2D table, 1 points, unsigned
-; Duration of the gear-change idle air (IacGearDuration) against coolant, below $279A; scaled by IacGearTimeFactor; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
+; Duration of the gear-change idle air (IacGearDuration) against coolant, below $279A; scaled by IacGearTimeFactor
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $054FE
 ;---------------------------------------------------------------------------------------------------
@@ -4535,8 +4537,8 @@ IacGearTimeCoolant:
 
 ;---------------------------------------------------------------------------------------------------
 ; IacGearTimeCoolantAtx ($2252): 2D table, 1 points, unsigned
-; As IacGearTimeCoolant with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus); read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
+; As IacGearTimeCoolant with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $054FE
 ;---------------------------------------------------------------------------------------------------
@@ -4574,8 +4576,8 @@ IacGearTimeFactorAtx:
 
 ;---------------------------------------------------------------------------------------------------
 ; IacDroopStepCoolant ($2270): 2D table, 1 points, unsigned
-; IAC opening when the rpm drops below the target in gear (IdleFlags3 bit 3, DriveFlags bit 7), against coolant; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
+; IAC opening when the rpm drops below the target in gear (IdleFlags3 bit 3, DriveFlags bit 7), against coolant
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $0545C, $0558C
 ;---------------------------------------------------------------------------------------------------
@@ -4587,8 +4589,8 @@ IacDroopStepCoolant:
 
 ;---------------------------------------------------------------------------------------------------
 ; IacDroopStepCoolantAtx ($227A): 2D table, 1 points, unsigned
-; As IacDroopStepCoolant with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus); read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
+; As IacDroopStepCoolant with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $0545C, $0558C
 ;---------------------------------------------------------------------------------------------------
@@ -4599,22 +4601,26 @@ IacDroopStepCoolantAtx:
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_2284 ($2284): 2D table, 1 points, unsigned
+; ShiftIdleRateCoolant ($2284): 2D table, 1 points, unsigned
+; Rpm-rate threshold that ends a shift into drive against coolant (compared with IdleRateTerm + 128)
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $13A02
 ;---------------------------------------------------------------------------------------------------
-Tab2D_2284:
+ShiftIdleRateCoolant:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,128                                  ; x, y
 
         dc.b    $FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_228C ($228C): 2D table, 1 points, unsigned
+; ShiftIdleRateCoolantAtx ($228C): 2D table, 1 points, unsigned
+; As ShiftIdleRateCoolant with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $13A02
 ;---------------------------------------------------------------------------------------------------
-Tab2D_228C:
+ShiftIdleRateCoolantAtx:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,128                                  ; x, y
 
@@ -4622,8 +4628,8 @@ Tab2D_228C:
 
 ;---------------------------------------------------------------------------------------------------
 ; IacGearTimeCoolantPN ($2294): 2D table, 1 points, unsigned
-; As IacGearTimeCoolant in P/N; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
+; As IacGearTimeCoolant in P/N
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $054FE
 ;---------------------------------------------------------------------------------------------------
@@ -4635,8 +4641,8 @@ IacGearTimeCoolantPN:
 
 ;---------------------------------------------------------------------------------------------------
 ; IacGearTimeCoolantPNAtx ($229E): 2D table, 1 points, unsigned
-; As IacGearTimeCoolant in P/N with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus); read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
+; As IacGearTimeCoolant in P/N with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $054FE
 ;---------------------------------------------------------------------------------------------------
@@ -4674,8 +4680,8 @@ IacGearTimeFactorPNAtx:
 
 ;---------------------------------------------------------------------------------------------------
 ; IacGearStepCoolantPN ($22BC): 2D table, 1 points, unsigned
-; IAC step when the gear-change timer runs out, against coolant (P/N); read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
+; IAC step when the gear-change timer runs out, against coolant (P/N)
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $0558C
 ;---------------------------------------------------------------------------------------------------
@@ -4687,8 +4693,8 @@ IacGearStepCoolantPN:
 
 ;---------------------------------------------------------------------------------------------------
 ; IacGearStepCoolantPNAtx ($22C6): 2D table, 1 points, unsigned
-; As IacGearStepCoolantPN with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus); read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
+; As IacGearStepCoolantPN with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $0558C
 ;---------------------------------------------------------------------------------------------------
@@ -4699,22 +4705,26 @@ IacGearStepCoolantPNAtx:
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_22D0 ($22D0): 2D table, 1 points, unsigned
+; ShiftIdleRateCoolantPN ($22D0): 2D table, 1 points, unsigned
+; Rpm-rate threshold that ends a shift into P/N against coolant
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $13A02
 ;---------------------------------------------------------------------------------------------------
-Tab2D_22D0:
+ShiftIdleRateCoolantPN:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,128                                  ; x, y
 
         dc.b    $FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_22D8 ($22D8): 2D table, 1 points, unsigned
+; ShiftIdleRateCoolantPNAtx ($22D8): 2D table, 1 points, unsigned
+; As ShiftIdleRateCoolantPN with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $13A02
 ;---------------------------------------------------------------------------------------------------
-Tab2D_22D8:
+ShiftIdleRateCoolantPNAtx:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,128                                  ; x, y
 
@@ -4724,8 +4734,8 @@ IacKickRpmMax:
 
 ;---------------------------------------------------------------------------------------------------
 ; IacAcKickMap ($22E1): 2D table, 2 points, unsigned
-; IAC step when the A/C clutch engages, against MAP (MAP latched into IacAcKickMapLatch); into IacKick; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
+; IAC step when the A/C clutch engages, against MAP (MAP latched into IacAcKickMapLatch); into IacKick
+; x: kpa, y: raw (units: docs/en/calibration.md)
 ; Inputs: Map
 ; Read at $05670
 ;---------------------------------------------------------------------------------------------------
@@ -4737,8 +4747,8 @@ IacAcKickMap:
 
 ;---------------------------------------------------------------------------------------------------
 ; IacAcKickMapLatched ($22E9): 2D table, 2 points, signed
-; IAC step when the A/C clutch releases, against the MAP latched at engagement (IacAcKickMapLatch); read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
+; IAC step when the A/C clutch releases, against the MAP latched at engagement (IacAcKickMapLatch)
+; x: kpa, y: raw (units: docs/en/calibration.md)
 ; Inputs: IacAcKickMapLatch
 ; Read at $05670
 ;---------------------------------------------------------------------------------------------------
@@ -4780,8 +4790,8 @@ IacAccelHold:
 
 ;---------------------------------------------------------------------------------------------------
 ; IacStartBattTemp ($2316): 2D table, 3 points, unsigned
-; IAC hold at start (IacStartHold/IacStartHold2) against battery temperature, scaled by IacStepBaroFactor; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
+; IAC hold at start (IacStartHold/IacStartHold2) against battery temperature, scaled by IacStepBaroFactor
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: BatteryTemp
 ; Read at $05B00
 ;---------------------------------------------------------------------------------------------------
@@ -4834,8 +4844,8 @@ IacRunTimeAdder:
 
 ;---------------------------------------------------------------------------------------------------
 ; IacCoastCoolant ($2351): 2D table, 6 points, unsigned
-; Minimum idle air while coasting against coolant; the higher of this and IacCoastSpeedRpm applies; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
+; Minimum idle air while coasting against coolant; the higher of this and IacCoastSpeedRpm applies
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $06366
 ;---------------------------------------------------------------------------------------------------
@@ -4892,8 +4902,8 @@ IacRollFactorAcSensor:
 
 ;---------------------------------------------------------------------------------------------------
 ; IacRollFactorBattTemp ($2385): 2D table, 2 points, unsigned
-; Factor on the rolling IAC target against battery temperature (centred on 128); read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
+; Factor on the rolling IAC target against battery temperature (centred on 128)
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: BatteryTemp
 ; Read at $050EC, $0576E
 ;---------------------------------------------------------------------------------------------------
@@ -4905,8 +4915,8 @@ IacRollFactorBattTemp:
 
 ;---------------------------------------------------------------------------------------------------
 ; IacRollRpmFactor2 ($238F): 2D table, 3 points, unsigned
-; Second rolling IAC factor against segment rpm; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
+; Second rolling IAC factor against segment rpm
+; x: rpm32, y: raw (units: docs/en/calibration.md)
 ; Inputs: SegmentRpm
 ; Read at $057A0
 ;---------------------------------------------------------------------------------------------------
@@ -4918,8 +4928,8 @@ IacRollRpmFactor2:
 
 ;---------------------------------------------------------------------------------------------------
 ; IacRollRpmFactor ($2399): 2D table, 3 points, unsigned
-; Factor on the rolling IAC target against segment rpm; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
+; Factor on the rolling IAC target against segment rpm
+; x: rpm32, y: raw (units: docs/en/calibration.md)
 ; Inputs: SegmentRpm
 ; Read at $05108
 ;---------------------------------------------------------------------------------------------------
@@ -4969,8 +4979,8 @@ IacCoastSpeedRpm:
 
 ;---------------------------------------------------------------------------------------------------
 ; IacStepBaroFactor ($2421): 2D table, 4 points, unsigned
-; Multiplier on IAC steps and start positions against barometric pressure; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
+; Multiplier on IAC steps and start positions against barometric pressure
+; x: kpa, y: raw (units: docs/en/calibration.md)
 ; Inputs: Baro
 ; Read at $05A28, $05AF2, $0635A
 ;---------------------------------------------------------------------------------------------------
@@ -4981,8 +4991,8 @@ IacStepBaroFactor:
 
 ;---------------------------------------------------------------------------------------------------
 ; IacShiftBaroFactor ($242B): 2D table, 4 points, unsigned
-; Multiplier on the gear-change IAC step and the initial IAC value against barometric pressure; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
+; Multiplier on the gear-change IAC step and the initial IAC value against barometric pressure
+; x: kpa, y: raw (units: docs/en/calibration.md)
 ; Inputs: Baro
 ; Read at $04CE8, $05AB6, $05DD0
 ;---------------------------------------------------------------------------------------------------
@@ -5082,8 +5092,8 @@ IdleMapAfterStart:
 
 ;---------------------------------------------------------------------------------------------------
 ; IdleMapWarmup ($2488): 2D table, 7 points, unsigned
-; Idle MAP target addition against coolant; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
+; Idle MAP target addition against coolant
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $05FEC
 ;---------------------------------------------------------------------------------------------------
@@ -5094,8 +5104,8 @@ IdleMapWarmup:
 
 ;---------------------------------------------------------------------------------------------------
 ; IdleMapRpm ($2498): 2D table, 3 points, unsigned
-; Idle MAP target addition against segment rpm, weighted by IdleMapRpmCoolantWeight; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
+; Idle MAP target addition against segment rpm, weighted by IdleMapRpmCoolantWeight
+; x: rpm32, y: raw (units: docs/en/calibration.md)
 ; Inputs: SegmentRpm
 ; Read at $06060
 ;---------------------------------------------------------------------------------------------------
@@ -5107,8 +5117,8 @@ IdleMapRpm:
 
 ;---------------------------------------------------------------------------------------------------
 ; IdleMapRpmCoolantWeight ($24A2): 2D table, 1 points, unsigned
-; Weight of IdleMapRpm against coolant; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: mult256 (units: docs/en/calibration.md)
+; Weight of IdleMapRpm against coolant
+; x: tempc, y: mult256 (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $0606C
 ;---------------------------------------------------------------------------------------------------
@@ -5354,8 +5364,8 @@ SpeedCtlEngagePosAtx:
 
 ;---------------------------------------------------------------------------------------------------
 ; SpeedCtlEngageBaro ($25A5): 2D table, 5 points, unsigned
-; Factor on the engagement position against barometric pressure; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: mult256 (units: docs/en/calibration.md)
+; Factor on the engagement position against barometric pressure
+; x: kpa, y: mult256 (units: docs/en/calibration.md)
 ; Inputs: Baro
 ; Read at $12CCE
 ;---------------------------------------------------------------------------------------------------
@@ -5632,8 +5642,8 @@ MisfireChangeMax:
 
 ;---------------------------------------------------------------------------------------------------
 ; MisfireEnableCoolant ($26BD): 2D table, 4 points, unsigned
-; Misfire monitor enable weight (MisfireEnable) term against coolant; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
+; Misfire monitor enable weight (MisfireEnable) term against coolant
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $19544
 ;---------------------------------------------------------------------------------------------------
@@ -5771,8 +5781,8 @@ MisfireWeight2:
 
 ;---------------------------------------------------------------------------------------------------
 ; MisfireThreshCoolant ($28B4): 3D table, 5 rows x 5 columns, unsigned
-; Factor on the misfire threshold against load (rows) and coolant (columns), result into MisfireThreshValue; read here with another input than in 05293190AC, so the x unit is not carried
-; columns: raw, rows: pos256, values: raw (units: docs/en/calibration.md)
+; Factor on the misfire threshold against load (rows) and coolant (columns), result into MisfireThreshValue
+; columns: tempc, rows: pos256, values: raw (units: docs/en/calibration.md)
 ; Inputs: result of Lookup2D x CoolantTemp
 ; Read at $18E6E
 ;---------------------------------------------------------------------------------------------------
@@ -6298,8 +6308,8 @@ FuelSenderReadTime:
 
 ;---------------------------------------------------------------------------------------------------
 ; FuelSenderVoltsAdder ($2BF8): 2D table, 4 points, signed
-; Correction of analog input FuelSenderRaw against battery voltage; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
+; Correction of analog input FuelSenderRaw against battery voltage
+; x: volt16, y: raw (units: docs/en/calibration.md)
 ; Inputs: BatteryVolts2
 ; Read at $1340C
 ;---------------------------------------------------------------------------------------------------
@@ -6381,8 +6391,8 @@ LimpRpmThrottle:
 
 ;---------------------------------------------------------------------------------------------------
 ; ExpectedMapCoolant ($2C3B): 2D table, 1 points, unsigned
-; Expected MAP addition against coolant; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: kpa (units: docs/en/calibration.md)
+; Expected MAP addition against coolant
+; x: tempc, y: kpa (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $14724
 ;---------------------------------------------------------------------------------------------------
@@ -6477,8 +6487,8 @@ PnSwitchCount:
 
 ;---------------------------------------------------------------------------------------------------
 ; ThermostatTimeLimit ($2CDB): 2D table, 6 points, unsigned
-; Warm-up monitor: time since start allowed to reach coolant $1743, against start coolant temperature; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
+; Warm-up monitor: time since start allowed to reach coolant $1743, against start coolant temperature
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: StartCoolantTemp2
 ; Read at $15AA4
 ;---------------------------------------------------------------------------------------------------
@@ -10048,7 +10058,7 @@ L0617A:
         BCS     L06198
 L0618C:
         LDAA    <CoolantTemp,Z
-        LDX     #Tab2D_20EF
+        LDX     #IacCrankCoolant
         JSR     Lookup2D
         BRA     L0619C
 L06198:

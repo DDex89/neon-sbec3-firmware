@@ -7153,7 +7153,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x1BE" flags="0x0">
   <title>AfterStartSparkCoolantWeight</title>
-  <description>Weight of AfterStartSparkMapRpm against coolant; read here with another input than in 05293190AC, so the x unit is not carried $1E94, 2D; inputs: CoolantTemp</description>
+  <description>Weight of AfterStartSparkMapRpm against coolant $1E94, 2D; inputs: CoolantTemp</description>
   <CATEGORYMEM index="0" category="10" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -7167,13 +7167,13 @@
   </XDFAXIS>
   <XDFAXIS id="y" uniqueid="0x0">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1E96" mmedelementsizebits="8" mmedcolcount="4" mmedmajorstridebits="16" mmedminorstridebits="0" />
-   <units />
+   <units>deg C</units>
    <indexcount>4</indexcount>
    <decimalpl>0</decimalpl>
    <embedinfo type="1" />
    <outputtype>1</outputtype>
    <DALINK index="0" />
-   <MATH equation="X">
+   <MATH equation="X-128">
     <VAR id="X" />
    </MATH>
   </XDFAXIS>
@@ -12754,7 +12754,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x256" flags="0x0">
   <title>SpeedCtlEngageBaro</title>
-  <description>Factor on the engagement position against barometric pressure; read here with another input than in 05293190AC, so the x unit is not carried $2A9C, 2D; inputs: Baro</description>
+  <description>Factor on the engagement position against barometric pressure $2A9C, 2D; inputs: Baro</description>
   <CATEGORYMEM index="0" category="16" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -12768,13 +12768,13 @@
   </XDFAXIS>
   <XDFAXIS id="y" uniqueid="0x0">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x2A9E" mmedelementsizebits="8" mmedcolcount="3" mmedmajorstridebits="16" mmedminorstridebits="0" />
-   <units />
+   <units>kPa</units>
    <indexcount>3</indexcount>
-   <decimalpl>0</decimalpl>
+   <decimalpl>1</decimalpl>
    <embedinfo type="1" />
    <outputtype>1</outputtype>
    <DALINK index="0" />
-   <MATH equation="X">
+   <MATH equation="X/2.428">
     <VAR id="X" />
    </MATH>
   </XDFAXIS>

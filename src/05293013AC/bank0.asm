@@ -518,8 +518,8 @@ Tab2D_043B:
 
 ;---------------------------------------------------------------------------------------------------
 ; ResetCoolantFuelInit ($0452): 2D table, 1 points, unsigned
-; At reset: ResetCoolantFuel (cranking fuel set-up) against coolant; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
+; At reset: ResetCoolantFuel (cranking fuel set-up) against coolant
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: StartCoolantTemp2
 ; Read at $0D126, $11EB8
 ;---------------------------------------------------------------------------------------------------
@@ -1611,8 +1611,8 @@ MapFilterRiseCoolant:
 
 ;---------------------------------------------------------------------------------------------------
 ; BattTempHeatFactor ($0EF5): 2D table, 2 points, unsigned
-; Battery temperature model: factor on the excess above 110 against coolant (engine heat), into BattTempStored; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: mult256 (units: docs/en/calibration.md)
+; Battery temperature model: factor on the excess above 110 against coolant (engine heat), into BattTempStored
+; x: tempc, y: mult256 (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $0D0D2
 ;---------------------------------------------------------------------------------------------------
@@ -4171,11 +4171,13 @@ IacDroopStepCoolant:
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1F9B ($1F9B): 2D table, 3 points, unsigned
+; ShiftIdleRateCoolant ($1F9B): 2D table, 3 points, unsigned
+; Rpm-rate threshold that ends a shift into drive against coolant (compared with IdleRateTerm + 128) (no automatic-transmission variant in this family)
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $11868
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1F9B:
+ShiftIdleRateCoolant:
         dc.b    3,$80                                    ; points, flags
         dc.b    99,68, 121,120, 177,120                  ; x, y
 
@@ -4218,11 +4220,13 @@ IacGearStepCoolantPNAtx:
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1FC1 ($1FC1): 2D table, 2 points, unsigned
+; ShiftIdleRateCoolantPN ($1FC1): 2D table, 2 points, unsigned
+; Rpm-rate threshold that ends a shift into P/N against coolant (no automatic-transmission variant in this family)
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $11868
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1FC1:
+ShiftIdleRateCoolantPN:
         dc.b    2,$80                                    ; points, flags
         dc.b    99,138, 121,136                          ; x, y
 
@@ -5379,8 +5383,8 @@ MisfireEnableBaroOffset:
 
 ;---------------------------------------------------------------------------------------------------
 ; MisfireEnableCoolant ($26B4): 2D table, 4 points, unsigned
-; Misfire monitor enable weight (MisfireEnable) term against coolant; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
+; Misfire monitor enable weight (MisfireEnable) term against coolant
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $1C97A
 ;---------------------------------------------------------------------------------------------------

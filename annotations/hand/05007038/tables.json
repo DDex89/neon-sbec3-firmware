@@ -340,6 +340,46 @@
    "x": "volt16",
    "y": "pos256",
    "auto": false
+  },
+  "22D0": {
+   "name": "ShiftIdleRateCoolantPN",
+   "category": "Idle",
+   "desc": "Rpm-rate threshold that ends a shift into P/N against coolant",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "22D8": {
+   "name": "ShiftIdleRateCoolantPNAtx",
+   "category": "Idle",
+   "desc": "As ShiftIdleRateCoolantPN with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "2284": {
+   "name": "ShiftIdleRateCoolant",
+   "category": "Idle",
+   "desc": "Rpm-rate threshold that ends a shift into drive against coolant (compared with IdleRateTerm + 128)",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "228C": {
+   "name": "ShiftIdleRateCoolantAtx",
+   "category": "Idle",
+   "desc": "As ShiftIdleRateCoolant with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "20EF": {
+   "name": "IacCrankCoolant",
+   "category": "Idle",
+   "desc": "IAC position while cranking against coolant (IacCrankControl); the run-up branch here uses the constant $20EC instead of IacRunUpCoolant",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
   }
  }
 }

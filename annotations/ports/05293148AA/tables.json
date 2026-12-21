@@ -60,8 +60,8 @@
   "0581": {
    "name": "ResetCoolantInit",
    "category": "Startup",
-   "desc": "At reset: IdleRpmRefStart against start coolant temperature; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "At reset: IdleRpmRefStart against start coolant temperature",
+   "x": "tempc",
    "y": "raw",
    "auto": false
   },
@@ -92,8 +92,8 @@
   "0574": {
    "name": "EgrStartDelayCoolant",
    "category": "EGR",
-   "desc": "EGR delay after start (EgrStartDelay) against start coolant temperature; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "EGR delay after start (EgrStartDelay) against start coolant temperature",
+   "x": "tempc",
    "y": "raw",
    "auto": false
   },
@@ -268,8 +268,8 @@
   "06CF": {
    "name": "IdleBattTempScale",
    "category": "Idle",
-   "desc": "Battery temperature to row position of IdleBattTempTarget; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Battery temperature to row position of IdleBattTempTarget",
+   "x": "tempc",
    "y": "pos256",
    "auto": false
   },
@@ -389,8 +389,8 @@
   "081F": {
    "name": "CrankEthanolCoolant",
    "category": "Fuel",
-   "desc": "Cranking: value against ethanol content and coolant into CrankEthanolFactor; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Cranking: value against ethanol content and coolant into CrankEthanolFactor",
+   "x": "tempc",
    "y": "pos256",
    "z": "raw",
    "auto": false
@@ -548,8 +548,8 @@
   "0D57": {
    "name": "WarmupMapCoolantLowSpeed",
    "category": "Fuel",
-   "desc": "Warm-up enrichment, MAP x coolant, used below the vehicle speed $10F8 (with hysteresis); read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Warm-up enrichment, MAP x coolant, used below the vehicle speed $10F8 (with hysteresis)",
+   "x": "tempc",
    "y": "pos256",
    "z": "raw",
    "auto": false
@@ -557,8 +557,8 @@
   "0DBE": {
    "name": "WarmupMapCoolant",
    "category": "Fuel",
-   "desc": "Warm-up enrichment, MAP x coolant (normal case); read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Warm-up enrichment, MAP x coolant (normal case)",
+   "x": "tempc",
    "y": "pos256",
    "z": "raw",
    "auto": false
@@ -574,8 +574,8 @@
   "0E26": {
    "name": "WarmupRpmCoolantIdle",
    "category": "Fuel",
-   "desc": "Warm-up enrichment, rpm x coolant, used while ThrottleState bit 7 is set; scaled by WarmupIdleTimeFactor; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Warm-up enrichment, rpm x coolant, used while ThrottleState bit 7 is set; scaled by WarmupIdleTimeFactor",
+   "x": "tempc",
    "y": "pos256",
    "z": "raw",
    "auto": false
@@ -770,8 +770,8 @@
   "130D": {
    "name": "DecelLeanTimeCoolant",
    "category": "Fuel",
-   "desc": "Deceleration enleanment shortly after start: time x coolant at start, into DecelLeanTimeFactor; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Deceleration enleanment shortly after start: time x coolant at start, into DecelLeanTimeFactor",
+   "x": "tempc",
    "y": "pos256",
    "z": "raw",
    "auto": false
@@ -795,8 +795,8 @@
   "137E": {
    "name": "IacFuelCoolant",
    "category": "Fuel",
-   "desc": "Fuel pulse added for extra idle air, rows by IacFuelScale, columns coolant; x 16 into FuelPulseAdder; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Fuel pulse added for extra idle air, rows by IacFuelScale, columns coolant; x 16 into FuelPulseAdder",
+   "x": "tempc",
    "y": "pos256",
    "z": "raw",
    "auto": false
@@ -804,8 +804,8 @@
   "13B9": {
    "name": "O2StartDelayCoolant",
    "category": "Closed loop",
-   "desc": "Closed-loop entry (O2StartDelays): delay against coolant (plus $323D with an O2 fault flag); read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Closed-loop entry (O2StartDelays): delay against coolant (plus $323D with an O2 fault flag)",
+   "x": "tempc",
    "y": "raw",
    "auto": false
   },
@@ -1432,8 +1432,8 @@
   },
   "2128": {
    "name": "IdleTargetRpm",
-   "desc": "Target idle speed against coolant temperature; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Target idle speed against coolant temperature",
+   "x": "tempc",
    "y": "rpm8",
    "x_in": "CoolantTemp",
    "category": "Idle"
@@ -1441,8 +1441,8 @@
   "2134": {
    "name": "IdleTargetRpmDrive",
    "category": "Idle",
-   "desc": "Target idle speed against coolant in gear on an automatic (DriveFlags bit 5 set, manual bit clear: Options032E bit 6 in 05293190AC, Options0324 bit 3 in family C); IdleTargetRpm otherwise; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Target idle speed against coolant in gear on an automatic (DriveFlags bit 5 set, manual bit clear: Options032E bit 6 in 05293190AC, Options0324 bit 3 in family C); IdleTargetRpm otherwise",
+   "x": "tempc",
    "y": "rpm8",
    "auto": false
   },
@@ -1475,8 +1475,8 @@
   "2192": {
    "name": "IdleRateFilterCoolant",
    "category": "Idle",
-   "desc": "Idle speed control: filter weight of the rpm rate term (IdleRpmRateFiltered) against coolant; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Idle speed control: filter weight of the rpm rate term (IdleRpmRateFiltered) against coolant",
+   "x": "tempc",
    "y": "raw",
    "auto": false
   },
@@ -1515,8 +1515,8 @@
   "21E2": {
    "name": "IdleDeadbandCoolant",
    "category": "Idle",
-   "desc": "Idle speed control: part of the action threshold (IdleDeadband) against coolant; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Idle speed control: part of the action threshold (IdleDeadband) against coolant",
+   "x": "tempc",
    "y": "raw",
    "auto": false
   },
@@ -1563,40 +1563,40 @@
   "222A": {
    "name": "ShiftIdleDelayCoolant",
    "category": "Idle",
-   "desc": "Delay (ShiftIdleDelay) on a shift into P/N against coolant (above $279B); read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Delay (ShiftIdleDelay) on a shift into P/N against coolant (above $279B)",
+   "x": "tempc",
    "y": "raw",
    "auto": false
   },
   "2234": {
    "name": "IacGearDelayCoolant",
    "category": "Idle",
-   "desc": "Delay timer (IacGearDelay) started when DriveFlags bit 7 sets, against coolant; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Delay timer (IacGearDelay) started when DriveFlags bit 7 sets, against coolant",
+   "x": "tempc",
    "y": "raw",
    "auto": false
   },
   "223E": {
    "name": "IacGearDelayCoolantAtx",
    "category": "Idle",
-   "desc": "As IacGearDelayCoolant with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus); read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "As IacGearDelayCoolant with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)",
+   "x": "tempc",
    "y": "raw",
    "auto": false
   },
   "2248": {
    "name": "IacGearTimeCoolant",
    "category": "Idle",
-   "desc": "Duration of the gear-change idle air (IacGearDuration) against coolant, below $279A; scaled by IacGearTimeFactor; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Duration of the gear-change idle air (IacGearDuration) against coolant, below $279A; scaled by IacGearTimeFactor",
+   "x": "tempc",
    "y": "raw",
    "auto": false
   },
   "2252": {
    "name": "IacGearTimeCoolantAtx",
    "category": "Idle",
-   "desc": "As IacGearTimeCoolant with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus); read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "As IacGearTimeCoolant with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)",
+   "x": "tempc",
    "y": "raw",
    "auto": false
   },
@@ -1619,32 +1619,32 @@
   "2270": {
    "name": "IacDroopStepCoolant",
    "category": "Idle",
-   "desc": "IAC opening when the rpm drops below the target in gear (IdleFlags3 bit 3, DriveFlags bit 7), against coolant; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "IAC opening when the rpm drops below the target in gear (IdleFlags3 bit 3, DriveFlags bit 7), against coolant",
+   "x": "tempc",
    "y": "raw",
    "auto": false
   },
   "227A": {
    "name": "IacDroopStepCoolantAtx",
    "category": "Idle",
-   "desc": "As IacDroopStepCoolant with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus); read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "As IacDroopStepCoolant with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)",
+   "x": "tempc",
    "y": "raw",
    "auto": false
   },
   "2294": {
    "name": "IacGearTimeCoolantPN",
    "category": "Idle",
-   "desc": "As IacGearTimeCoolant in P/N; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "As IacGearTimeCoolant in P/N",
+   "x": "tempc",
    "y": "raw",
    "auto": false
   },
   "229E": {
    "name": "IacGearTimeCoolantPNAtx",
    "category": "Idle",
-   "desc": "As IacGearTimeCoolant in P/N with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus); read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "As IacGearTimeCoolant in P/N with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)",
+   "x": "tempc",
    "y": "raw",
    "auto": false
   },
@@ -1667,40 +1667,40 @@
   "22BC": {
    "name": "IacGearStepCoolantPN",
    "category": "Idle",
-   "desc": "IAC step when the gear-change timer runs out, against coolant (P/N); read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "IAC step when the gear-change timer runs out, against coolant (P/N)",
+   "x": "tempc",
    "y": "raw",
    "auto": false
   },
   "22C6": {
    "name": "IacGearStepCoolantPNAtx",
    "category": "Idle",
-   "desc": "As IacGearStepCoolantPN with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus); read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "As IacGearStepCoolantPN with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)",
+   "x": "tempc",
    "y": "raw",
    "auto": false
   },
   "22E1": {
    "name": "IacAcKickMap",
    "category": "Idle",
-   "desc": "IAC step when the A/C clutch engages, against MAP (MAP latched into IacAcKickMapLatch); into IacKick; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "IAC step when the A/C clutch engages, against MAP (MAP latched into IacAcKickMapLatch); into IacKick",
+   "x": "kpa",
    "y": "raw",
    "auto": false
   },
   "22E9": {
    "name": "IacAcKickMapLatched",
    "category": "Idle",
-   "desc": "IAC step when the A/C clutch releases, against the MAP latched at engagement (IacAcKickMapLatch); read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "IAC step when the A/C clutch releases, against the MAP latched at engagement (IacAcKickMapLatch)",
+   "x": "kpa",
    "y": "raw",
    "auto": false
   },
   "2316": {
    "name": "IacStartBattTemp",
    "category": "Idle",
-   "desc": "IAC hold at start (IacStartHold/IacStartHold2) against battery temperature, scaled by IacStepBaroFactor; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "IAC hold at start (IacStartHold/IacStartHold2) against battery temperature, scaled by IacStepBaroFactor",
+   "x": "tempc",
    "y": "raw",
    "auto": false
   },
@@ -1715,8 +1715,8 @@
   "2351": {
    "name": "IacCoastCoolant",
    "category": "Idle",
-   "desc": "Minimum idle air while coasting against coolant; the higher of this and IacCoastSpeedRpm applies; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Minimum idle air while coasting against coolant; the higher of this and IacCoastSpeedRpm applies",
+   "x": "tempc",
    "y": "raw",
    "auto": false
   },
@@ -1747,24 +1747,24 @@
   "2385": {
    "name": "IacRollFactorBattTemp",
    "category": "Idle",
-   "desc": "Factor on the rolling IAC target against battery temperature (centred on 128); read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Factor on the rolling IAC target against battery temperature (centred on 128)",
+   "x": "tempc",
    "y": "raw",
    "auto": false
   },
   "238F": {
    "name": "IacRollRpmFactor2",
    "category": "Idle",
-   "desc": "Second rolling IAC factor against segment rpm; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Second rolling IAC factor against segment rpm",
+   "x": "rpm32",
    "y": "raw",
    "auto": false
   },
   "2399": {
    "name": "IacRollRpmFactor",
    "category": "Idle",
-   "desc": "Factor on the rolling IAC target against segment rpm; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Factor on the rolling IAC target against segment rpm",
+   "x": "rpm32",
    "y": "raw",
    "auto": false
   },
@@ -1789,16 +1789,16 @@
   "2421": {
    "name": "IacStepBaroFactor",
    "category": "Idle",
-   "desc": "Multiplier on IAC steps and start positions against barometric pressure; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Multiplier on IAC steps and start positions against barometric pressure",
+   "x": "kpa",
    "y": "raw",
    "auto": false
   },
   "242B": {
    "name": "IacShiftBaroFactor",
    "category": "Idle",
-   "desc": "Multiplier on the gear-change IAC step and the initial IAC value against barometric pressure; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Multiplier on the gear-change IAC step and the initial IAC value against barometric pressure",
+   "x": "kpa",
    "y": "raw",
    "auto": false
   },
@@ -1838,24 +1838,24 @@
   "2488": {
    "name": "IdleMapWarmup",
    "category": "Idle",
-   "desc": "Idle MAP target addition against coolant; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Idle MAP target addition against coolant",
+   "x": "tempc",
    "y": "raw",
    "auto": false
   },
   "2498": {
    "name": "IdleMapRpm",
    "category": "Idle",
-   "desc": "Idle MAP target addition against segment rpm, weighted by IdleMapRpmCoolantWeight; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Idle MAP target addition against segment rpm, weighted by IdleMapRpmCoolantWeight",
+   "x": "rpm32",
    "y": "raw",
    "auto": false
   },
   "24A2": {
    "name": "IdleMapRpmCoolantWeight",
    "category": "Idle",
-   "desc": "Weight of IdleMapRpm against coolant; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Weight of IdleMapRpm against coolant",
+   "x": "tempc",
    "y": "mult256",
    "auto": false
   },
@@ -1977,8 +1977,8 @@
   "25A5": {
    "name": "SpeedCtlEngageBaro",
    "category": "Speed control",
-   "desc": "Factor on the engagement position against barometric pressure; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Factor on the engagement position against barometric pressure",
+   "x": "kpa",
    "y": "mult256",
    "auto": false
   },
@@ -2097,8 +2097,8 @@
   "26BD": {
    "name": "MisfireEnableCoolant",
    "category": "Diagnostics",
-   "desc": "Misfire monitor enable weight (MisfireEnable) term against coolant; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Misfire monitor enable weight (MisfireEnable) term against coolant",
+   "x": "tempc",
    "y": "raw",
    "auto": false
   },
@@ -2150,8 +2150,8 @@
   "28B4": {
    "name": "MisfireThreshCoolant",
    "category": "Diagnostics",
-   "desc": "Factor on the misfire threshold against load (rows) and coolant (columns), result into MisfireThreshValue; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Factor on the misfire threshold against load (rows) and coolant (columns), result into MisfireThreshValue",
+   "x": "tempc",
    "y": "pos256",
    "z": "raw",
    "auto": false
@@ -2232,8 +2232,8 @@
   "2BF8": {
    "name": "FuelSenderVoltsAdder",
    "category": "Sensors",
-   "desc": "Correction of analog input FuelSenderRaw against battery voltage; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Correction of analog input FuelSenderRaw against battery voltage",
+   "x": "volt16",
    "y": "raw",
    "auto": false
   },
@@ -2272,8 +2272,8 @@
   "2C3B": {
    "name": "ExpectedMapCoolant",
    "category": "Diagnostics",
-   "desc": "Expected MAP addition against coolant; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Expected MAP addition against coolant",
+   "x": "tempc",
    "y": "kpa",
    "auto": false
   },
@@ -2297,8 +2297,8 @@
   "2CDB": {
    "name": "ThermostatTimeLimit",
    "category": "Diagnostics",
-   "desc": "Warm-up monitor: time since start allowed to reach coolant $1743, against start coolant temperature; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Warm-up monitor: time since start allowed to reach coolant $1743, against start coolant temperature",
+   "x": "tempc",
    "y": "raw",
    "auto": false
   },
@@ -2483,6 +2483,46 @@
    "desc": "As TipInRetard while KnockRetard is non-zero (as in 05293190AC)",
    "x": "raw",
    "y": "spark",
+   "auto": false
+  },
+  "22D0": {
+   "name": "ShiftIdleRateCoolantPN",
+   "category": "Idle",
+   "desc": "Rpm-rate threshold that ends a shift into P/N against coolant",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "22D8": {
+   "name": "ShiftIdleRateCoolantPNAtx",
+   "category": "Idle",
+   "desc": "As ShiftIdleRateCoolantPN with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "2284": {
+   "name": "ShiftIdleRateCoolant",
+   "category": "Idle",
+   "desc": "Rpm-rate threshold that ends a shift into drive against coolant (compared with IdleRateTerm + 128)",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "228C": {
+   "name": "ShiftIdleRateCoolantAtx",
+   "category": "Idle",
+   "desc": "As ShiftIdleRateCoolant with EquipmentFlags bit 5 (automatic; in family C a transmission module on the bus)",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "20EF": {
+   "name": "IacCrankCoolant",
+   "category": "Idle",
+   "desc": "IAC position while cranking against coolant (IacCrankControl); the run-up branch here uses the constant $20EC instead of IacRunUpCoolant",
+   "x": "tempc",
+   "y": "raw",
    "auto": false
   }
  },

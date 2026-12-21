@@ -323,6 +323,22 @@
    "x": "raw",
    "y": "spark",
    "auto": false
+  },
+  "1FC1": {
+   "name": "ShiftIdleRateCoolantPN",
+   "category": "Idle",
+   "desc": "Rpm-rate threshold that ends a shift into P/N against coolant (no automatic-transmission variant in this family)",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "1F9B": {
+   "name": "ShiftIdleRateCoolant",
+   "category": "Idle",
+   "desc": "Rpm-rate threshold that ends a shift into drive against coolant (compared with IdleRateTerm + 128) (no automatic-transmission variant in this family)",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
   }
  },
  "scalars": {

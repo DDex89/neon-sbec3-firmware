@@ -148,8 +148,8 @@
   "04CC": {
    "name": "BattTempHeatFactor",
    "category": "Sensors",
-   "desc": "Battery temperature model: factor on the excess above 110 against coolant (engine heat), into BattTempStored; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Battery temperature model: factor on the excess above 110 against coolant (engine heat), into BattTempStored",
+   "x": "tempc",
    "y": "mult256",
    "auto": false
   },
@@ -397,8 +397,8 @@
   "08DA": {
    "name": "WarmupRpmScaleIdle",
    "category": "Fuel",
-   "desc": "Rpm to row position of WarmupRpmCoolantIdle; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Rpm to row position of WarmupRpmCoolantIdle",
+   "x": "rpm32",
    "y": "pos256",
    "auto": false
   },
@@ -541,8 +541,8 @@
   "0A83": {
    "name": "CrankPulseCoolantFactor",
    "category": "Fuel",
-   "desc": "Factor on the cranking pulse against the cranking coolant, result into CrankPulseCoolant; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Factor on the cranking pulse against the cranking coolant, result into CrankPulseCoolant",
+   "x": "tempc",
    "y": "mult256",
    "auto": false
   },
@@ -574,8 +574,8 @@
   "0B00": {
    "name": "CrankRpmDecayWeight",
    "category": "Fuel",
-   "desc": "Weight of the rpm reduction against the cranking coolant; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Weight of the rpm reduction against the cranking coolant",
+   "x": "tempc",
    "y": "raw",
    "auto": false
   },
@@ -606,8 +606,8 @@
   "0B2E": {
    "name": "CrankBaroDecay",
    "category": "Fuel",
-   "desc": "Cranking pulse reduction against barometric pressure; weighted by CrankBaroDecayWeight; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Cranking pulse reduction against barometric pressure; weighted by CrankBaroDecayWeight",
+   "x": "kpa",
    "y": "raw",
    "auto": false
   },
@@ -939,8 +939,8 @@
   "191A": {
    "name": "ThrottleCloseMapOffset",
    "category": "Idle",
-   "desc": "On throttle closing: offset subtracted from MAP into MapLast against coolant; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "On throttle closing: offset subtracted from MAP into MapLast against coolant",
+   "x": "tempc",
    "y": "raw",
    "auto": false
   },
@@ -971,8 +971,8 @@
   "1948": {
    "name": "AccelMapBaro",
    "category": "Fuel",
-   "desc": "MAP-rate acceleration enrichment term against barometric pressure into AccelMapBaroFactor; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "MAP-rate acceleration enrichment term against barometric pressure into AccelMapBaroFactor",
+   "x": "kpa",
    "y": "raw",
    "auto": false
   },
@@ -1003,24 +1003,24 @@
   "1979": {
    "name": "AccelTpsBaro",
    "category": "Fuel",
-   "desc": "Throttle-rate acceleration enrichment term against barometric pressure into AccelTpsBaroFactor; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Throttle-rate acceleration enrichment term against barometric pressure into AccelTpsBaroFactor",
+   "x": "kpa",
    "y": "raw",
    "auto": false
   },
   "1985": {
    "name": "AccelMapAdder",
    "category": "Fuel",
-   "desc": "Added to AccelRpmFactor against MAP; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Added to AccelRpmFactor against MAP",
+   "x": "kpa",
    "y": "mult256",
    "auto": false
   },
   "1991": {
    "name": "AccelRpmFactor",
    "category": "Fuel",
-   "desc": "Acceleration enrichment factor against rpm; plus AccelMapAdder, limited to 1.0, into AccelFactor; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Acceleration enrichment factor against rpm; plus AccelMapAdder, limited to 1.0, into AccelFactor",
+   "x": "rpm32",
    "y": "mult256",
    "auto": false
   },
@@ -1051,8 +1051,8 @@
   "19C0": {
    "name": "TipInBaroFactor",
    "category": "Fuel",
-   "desc": "Tip-in enrichment factor against barometric pressure; result (with ReturnlessFuelScale) into TipInFuel and spread over the next injectors; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Tip-in enrichment factor against barometric pressure; result (with ReturnlessFuelScale) into TipInFuel and spread over the next injectors",
+   "x": "kpa",
    "y": "raw",
    "auto": false
   },
@@ -1099,8 +1099,8 @@
   "1A69": {
    "name": "DecelLeanBaroFactor",
    "category": "Fuel",
-   "desc": "Deceleration enleanment: factor against barometric pressure; the result, limited by $158A, is DecelLeanFuel; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Deceleration enleanment: factor against barometric pressure; the result, limited by $158A, is DecelLeanFuel",
+   "x": "kpa",
    "y": "mult256",
    "auto": false
   },
@@ -1433,8 +1433,8 @@
   "25BB": {
    "name": "AfterStartSparkCoolantWeight",
    "category": "Spark",
-   "desc": "Weight of AfterStartSparkMapRpm against coolant; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Weight of AfterStartSparkMapRpm against coolant",
+   "x": "tempc",
    "y": "mult256",
    "auto": false
   },
@@ -1554,8 +1554,8 @@
   "28AA": {
    "name": "TipInRetardDuration",
    "category": "Spark",
-   "desc": "Tip-in spark retard near idle (TipInSparkControl): number of steps (TipInSteps) against air temperature; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Tip-in spark retard near idle (TipInSparkControl): number of steps (TipInSteps) against air temperature",
+   "x": "tempc",
    "y": "raw",
    "auto": false
   },
@@ -1580,8 +1580,8 @@
   "2905": {
    "name": "TipInRetardDurationKnock",
    "category": "Spark",
-   "desc": "As TipInRetardDuration while a knock retard is applied (KnockRetard non-zero); read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "As TipInRetardDuration while a knock retard is applied (KnockRetard non-zero)",
+   "x": "tempc",
    "y": "raw",
    "auto": false
   },
@@ -1713,8 +1713,8 @@
   "2CE3": {
    "name": "KnockMapThresholdRpm",
    "category": "Knock",
-   "desc": "MAP above which knock control runs (KnockMapThreshold), against engine rpm; multiplied by KnockMapThresholdBaro; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "MAP above which knock control runs (KnockMapThreshold), against engine rpm; multiplied by KnockMapThresholdBaro",
+   "x": "rpm32",
    "y": "raw",
    "auto": false
   },
@@ -1753,8 +1753,8 @@
   "2D1F": {
    "name": "KnockWindowRpm",
    "category": "Knock",
-   "desc": "Knock sampling window length factor (KnockWindowFactor) against engine rpm; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Knock sampling window length factor (KnockWindowFactor) against engine rpm",
+   "x": "rpm32",
    "y": "raw",
    "auto": false
   },
@@ -1978,16 +1978,16 @@
   "3009": {
    "name": "IdleBattTempRampDelay",
    "category": "Idle",
-   "desc": "Delay before the idle target ramp starts, against battery temperature; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Delay before the idle target ramp starts, against battery temperature",
+   "x": "tempc",
    "y": "raw",
    "auto": false
   },
   "3013": {
    "name": "IdleBattTempRampHold",
    "category": "Idle",
-   "desc": "Time the ramped idle target is held after it ends, against battery temperature; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Time the ramped idle target is held after it ends, against battery temperature",
+   "x": "tempc",
    "y": "raw",
    "auto": false
   },
@@ -2242,16 +2242,16 @@
   "318F": {
    "name": "IacAcKickMap",
    "category": "Idle",
-   "desc": "IAC step when the A/C clutch engages, against MAP (MAP latched into IacAcKickMapLatch); into IacKick; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "IAC step when the A/C clutch engages, against MAP (MAP latched into IacAcKickMapLatch); into IacKick",
+   "x": "kpa",
    "y": "raw",
    "auto": false
   },
   "3197": {
    "name": "IacAcKickMapLatched",
    "category": "Idle",
-   "desc": "IAC step when the A/C clutch releases, against the MAP latched at engagement (IacAcKickMapLatch); read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "IAC step when the A/C clutch releases, against the MAP latched at engagement (IacAcKickMapLatch)",
+   "x": "kpa",
    "y": "raw",
    "auto": false
   },
@@ -2330,8 +2330,8 @@
   "3256": {
    "name": "IacRollRpmFactor2",
    "category": "Idle",
-   "desc": "Second rolling IAC factor against segment rpm; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Second rolling IAC factor against segment rpm",
+   "x": "rpm32",
    "y": "raw",
    "auto": false
   },
@@ -2364,16 +2364,16 @@
   "32E8": {
    "name": "IacStepBaroFactor",
    "category": "Idle",
-   "desc": "Multiplier on IAC steps and start positions against barometric pressure; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Multiplier on IAC steps and start positions against barometric pressure",
+   "x": "kpa",
    "y": "raw",
    "auto": false
   },
   "32F2": {
    "name": "IacShiftBaroFactor",
    "category": "Idle",
-   "desc": "Multiplier on the gear-change IAC step and the initial IAC value against barometric pressure; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Multiplier on the gear-change IAC step and the initial IAC value against barometric pressure",
+   "x": "kpa",
    "y": "raw",
    "auto": false
   },
@@ -2453,16 +2453,16 @@
   "3363": {
    "name": "IdleMapRpm",
    "category": "Idle",
-   "desc": "Idle MAP target addition against segment rpm, weighted by IdleMapRpmCoolantWeight; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Idle MAP target addition against segment rpm, weighted by IdleMapRpmCoolantWeight",
+   "x": "rpm32",
    "y": "raw",
    "auto": false
   },
   "336D": {
    "name": "IdleMapRpmCoolantWeight",
    "category": "Idle",
-   "desc": "Weight of IdleMapRpm against coolant; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Weight of IdleMapRpm against coolant",
+   "x": "tempc",
    "y": "mult256",
    "auto": false
   },
@@ -2584,8 +2584,8 @@
   "3487": {
    "name": "SpeedCtlEngageBaro",
    "category": "Speed control",
-   "desc": "Factor on the engagement position against barometric pressure; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Factor on the engagement position against barometric pressure",
+   "x": "kpa",
    "y": "mult256",
    "auto": false
   },
@@ -2664,8 +2664,8 @@
   "3592": {
    "name": "MapHighThresholdBaro",
    "category": "Sensors",
-   "desc": "MAP plausibility: limit against barometric pressure; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "MAP plausibility: limit against barometric pressure",
+   "x": "kpa",
    "y": "raw",
    "auto": false
   },
@@ -2744,8 +2744,8 @@
   "506F": {
    "name": "MisfireStartDelay",
    "category": "Diagnostics",
-   "desc": "Misfire monitor delay after start (MisfireStartTimer) against start coolant temperature; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Misfire monitor delay after start (MisfireStartTimer) against start coolant temperature",
+   "x": "tempc",
    "y": "raw",
    "auto": false
   },
@@ -3020,8 +3020,8 @@
   "57E9": {
    "name": "KnockSensorCheckRpm",
    "category": "Knock",
-   "desc": "Minimum filtered knock signal for the sensor check (KnockSensorCheck) against engine rpm; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Minimum filtered knock signal for the sensor check (KnockSensorCheck) against engine rpm",
+   "x": "rpm32",
    "y": "raw",
    "auto": false
   },

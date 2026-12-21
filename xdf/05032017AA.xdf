@@ -699,7 +699,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x113" flags="0x0">
   <title>BattTempHeatFactor</title>
-  <description>Battery temperature model: factor on the excess above 110 against coolant (engine heat), into BattTempStored; read here with another input than in 05293190AC, so the x unit is not carried $04CC, 2D; inputs: CoolantTemp</description>
+  <description>Battery temperature model: factor on the excess above 110 against coolant (engine heat), into BattTempStored $04CC, 2D; inputs: CoolantTemp</description>
   <CATEGORYMEM index="0" category="6" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -713,13 +713,13 @@
   </XDFAXIS>
   <XDFAXIS id="y" uniqueid="0x0">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x4CE" mmedelementsizebits="8" mmedcolcount="4" mmedmajorstridebits="16" mmedminorstridebits="0" />
-   <units />
+   <units>deg C</units>
    <indexcount>4</indexcount>
    <decimalpl>0</decimalpl>
    <embedinfo type="1" />
    <outputtype>1</outputtype>
    <DALINK index="0" />
-   <MATH equation="X">
+   <MATH equation="X-128">
     <VAR id="X" />
    </MATH>
   </XDFAXIS>
@@ -1871,7 +1871,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x133" flags="0x0">
   <title>WarmupRpmScaleIdle</title>
-  <description>Rpm to row position of WarmupRpmCoolantIdle; read here with another input than in 05293190AC, so the x unit is not carried $08DA, 2D; inputs: EngineRpm</description>
+  <description>Rpm to row position of WarmupRpmCoolantIdle $08DA, 2D; inputs: EngineRpm</description>
   <CATEGORYMEM index="0" category="2" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -1885,13 +1885,13 @@
   </XDFAXIS>
   <XDFAXIS id="y" uniqueid="0x0">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x8DC" mmedelementsizebits="8" mmedcolcount="3" mmedmajorstridebits="16" mmedminorstridebits="0" />
-   <units />
+   <units>rpm</units>
    <indexcount>3</indexcount>
    <decimalpl>0</decimalpl>
    <embedinfo type="1" />
    <outputtype>1</outputtype>
    <DALINK index="0" />
-   <MATH equation="X">
+   <MATH equation="X*32">
     <VAR id="X" />
    </MATH>
   </XDFAXIS>
@@ -3071,7 +3071,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x154" flags="0x0">
   <title>CrankPulseCoolantFactor</title>
-  <description>Factor on the cranking pulse against the cranking coolant, result into CrankPulseCoolant; read here with another input than in 05293190AC, so the x unit is not carried $0A83, 2D; inputs: ScratchC</description>
+  <description>Factor on the cranking pulse against the cranking coolant, result into CrankPulseCoolant $0A83, 2D; inputs: ScratchC</description>
   <CATEGORYMEM index="0" category="2" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -3085,13 +3085,13 @@
   </XDFAXIS>
   <XDFAXIS id="y" uniqueid="0x0">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xA85" mmedelementsizebits="8" mmedcolcount="2" mmedmajorstridebits="16" mmedminorstridebits="0" />
-   <units />
+   <units>deg C</units>
    <indexcount>2</indexcount>
    <decimalpl>0</decimalpl>
    <embedinfo type="1" />
    <outputtype>1</outputtype>
    <DALINK index="0" />
-   <MATH equation="X">
+   <MATH equation="X-128">
     <VAR id="X" />
    </MATH>
   </XDFAXIS>
@@ -3223,7 +3223,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x158" flags="0x0">
   <title>CrankRpmDecayWeight</title>
-  <description>Weight of the rpm reduction against the cranking coolant; read here with another input than in 05293190AC, so the x unit is not carried $0B00, 2D; inputs: ScratchC</description>
+  <description>Weight of the rpm reduction against the cranking coolant $0B00, 2D; inputs: ScratchC</description>
   <CATEGORYMEM index="0" category="2" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -3237,13 +3237,13 @@
   </XDFAXIS>
   <XDFAXIS id="y" uniqueid="0x0">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xB02" mmedelementsizebits="8" mmedcolcount="4" mmedmajorstridebits="16" mmedminorstridebits="0" />
-   <units />
+   <units>deg C</units>
    <indexcount>4</indexcount>
    <decimalpl>0</decimalpl>
    <embedinfo type="1" />
    <outputtype>1</outputtype>
    <DALINK index="0" />
-   <MATH equation="X">
+   <MATH equation="X-128">
     <VAR id="X" />
    </MATH>
   </XDFAXIS>
@@ -3367,7 +3367,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x15C" flags="0x0">
   <title>CrankBaroDecay</title>
-  <description>Cranking pulse reduction against barometric pressure; weighted by CrankBaroDecayWeight; read here with another input than in 05293190AC, so the x unit is not carried $0B2E, 2D; inputs: Baro</description>
+  <description>Cranking pulse reduction against barometric pressure; weighted by CrankBaroDecayWeight $0B2E, 2D; inputs: Baro</description>
   <CATEGORYMEM index="0" category="2" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -3381,13 +3381,13 @@
   </XDFAXIS>
   <XDFAXIS id="y" uniqueid="0x0">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0xB30" mmedelementsizebits="8" mmedcolcount="3" mmedmajorstridebits="16" mmedminorstridebits="0" />
-   <units />
+   <units>kPa</units>
    <indexcount>3</indexcount>
-   <decimalpl>0</decimalpl>
+   <decimalpl>1</decimalpl>
    <embedinfo type="1" />
    <outputtype>1</outputtype>
    <DALINK index="0" />
-   <MATH equation="X">
+   <MATH equation="X/2.428">
     <VAR id="X" />
    </MATH>
   </XDFAXIS>
@@ -4753,22 +4753,22 @@
    </MATH>
   </XDFAXIS>
   <XDFAXIS id="y" uniqueid="0x0">
-   <units> (rows set by WarmupRpmScaleIdle)</units>
+   <units>rpm (rows set by WarmupRpmScaleIdle)</units>
    <indexcount>9</indexcount>
    <outputtype>4</outputtype>
    <DALINK index="0" />
    <MATH equation="X">
     <VAR id="X" />
    </MATH>
-   <LABEL index="0" value="19" />
-   <LABEL index="1" value="23" />
-   <LABEL index="2" value="27" />
-   <LABEL index="3" value="31" />
-   <LABEL index="4" value="35" />
-   <LABEL index="5" value="41" />
-   <LABEL index="6" value="47" />
-   <LABEL index="7" value="53" />
-   <LABEL index="8" value="59" />
+   <LABEL index="0" value="608" />
+   <LABEL index="1" value="736" />
+   <LABEL index="2" value="864" />
+   <LABEL index="3" value="992" />
+   <LABEL index="4" value="1120" />
+   <LABEL index="5" value="1314" />
+   <LABEL index="6" value="1507" />
+   <LABEL index="7" value="1701" />
+   <LABEL index="8" value="1888" />
   </XDFAXIS>
   <XDFAXIS id="z">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x15F5" mmedelementsizebits="8" mmedrowcount="9" mmedcolcount="9" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -5350,7 +5350,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x18D" flags="0x0">
   <title>ThrottleCloseMapOffset</title>
-  <description>On throttle closing: offset subtracted from MAP into MapLast against coolant; read here with another input than in 05293190AC, so the x unit is not carried $191A, 2D; inputs: CoolantTemp</description>
+  <description>On throttle closing: offset subtracted from MAP into MapLast against coolant $191A, 2D; inputs: CoolantTemp</description>
   <CATEGORYMEM index="0" category="1" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -5364,13 +5364,13 @@
   </XDFAXIS>
   <XDFAXIS id="y" uniqueid="0x0">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x191C" mmedelementsizebits="8" mmedcolcount="2" mmedmajorstridebits="16" mmedminorstridebits="0" />
-   <units />
+   <units>deg C</units>
    <indexcount>2</indexcount>
    <decimalpl>0</decimalpl>
    <embedinfo type="1" />
    <outputtype>1</outputtype>
    <DALINK index="0" />
-   <MATH equation="X">
+   <MATH equation="X-128">
     <VAR id="X" />
    </MATH>
   </XDFAXIS>
@@ -5494,7 +5494,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x191" flags="0x0">
   <title>AccelMapBaro</title>
-  <description>MAP-rate acceleration enrichment term against barometric pressure into AccelMapBaroFactor; read here with another input than in 05293190AC, so the x unit is not carried $1948, 2D; inputs: Baro</description>
+  <description>MAP-rate acceleration enrichment term against barometric pressure into AccelMapBaroFactor $1948, 2D; inputs: Baro</description>
   <CATEGORYMEM index="0" category="2" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -5508,13 +5508,13 @@
   </XDFAXIS>
   <XDFAXIS id="y" uniqueid="0x0">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x194A" mmedelementsizebits="8" mmedcolcount="3" mmedmajorstridebits="16" mmedminorstridebits="0" />
-   <units />
+   <units>kPa</units>
    <indexcount>3</indexcount>
-   <decimalpl>0</decimalpl>
+   <decimalpl>1</decimalpl>
    <embedinfo type="1" />
    <outputtype>1</outputtype>
    <DALINK index="0" />
-   <MATH equation="X">
+   <MATH equation="X/2.428">
     <VAR id="X" />
    </MATH>
   </XDFAXIS>
@@ -5638,7 +5638,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x195" flags="0x0">
   <title>AccelTpsBaro</title>
-  <description>Throttle-rate acceleration enrichment term against barometric pressure into AccelTpsBaroFactor; read here with another input than in 05293190AC, so the x unit is not carried $1979, 2D; inputs: Baro</description>
+  <description>Throttle-rate acceleration enrichment term against barometric pressure into AccelTpsBaroFactor $1979, 2D; inputs: Baro</description>
   <CATEGORYMEM index="0" category="2" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -5652,13 +5652,13 @@
   </XDFAXIS>
   <XDFAXIS id="y" uniqueid="0x0">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x197B" mmedelementsizebits="8" mmedcolcount="3" mmedmajorstridebits="16" mmedminorstridebits="0" />
-   <units />
+   <units>kPa</units>
    <indexcount>3</indexcount>
-   <decimalpl>0</decimalpl>
+   <decimalpl>1</decimalpl>
    <embedinfo type="1" />
    <outputtype>1</outputtype>
    <DALINK index="0" />
-   <MATH equation="X">
+   <MATH equation="X/2.428">
     <VAR id="X" />
    </MATH>
   </XDFAXIS>
@@ -5674,7 +5674,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x196" flags="0x0">
   <title>AccelMapAdder</title>
-  <description>Added to AccelRpmFactor against MAP; read here with another input than in 05293190AC, so the x unit is not carried $1985, 2D; inputs: Map</description>
+  <description>Added to AccelRpmFactor against MAP $1985, 2D; inputs: Map</description>
   <CATEGORYMEM index="0" category="2" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -5688,13 +5688,13 @@
   </XDFAXIS>
   <XDFAXIS id="y" uniqueid="0x0">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1987" mmedelementsizebits="8" mmedcolcount="5" mmedmajorstridebits="16" mmedminorstridebits="0" />
-   <units />
+   <units>kPa</units>
    <indexcount>5</indexcount>
-   <decimalpl>0</decimalpl>
+   <decimalpl>1</decimalpl>
    <embedinfo type="1" />
    <outputtype>1</outputtype>
    <DALINK index="0" />
-   <MATH equation="X">
+   <MATH equation="X/2.428">
     <VAR id="X" />
    </MATH>
   </XDFAXIS>
@@ -5710,7 +5710,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x197" flags="0x0">
   <title>AccelRpmFactor</title>
-  <description>Acceleration enrichment factor against rpm; plus AccelMapAdder, limited to 1.0, into AccelFactor; read here with another input than in 05293190AC, so the x unit is not carried $1991, 2D; inputs: EngineRpm</description>
+  <description>Acceleration enrichment factor against rpm; plus AccelMapAdder, limited to 1.0, into AccelFactor $1991, 2D; inputs: EngineRpm</description>
   <CATEGORYMEM index="0" category="2" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -5724,13 +5724,13 @@
   </XDFAXIS>
   <XDFAXIS id="y" uniqueid="0x0">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1993" mmedelementsizebits="8" mmedcolcount="3" mmedmajorstridebits="16" mmedminorstridebits="0" />
-   <units />
+   <units>rpm</units>
    <indexcount>3</indexcount>
    <decimalpl>0</decimalpl>
    <embedinfo type="1" />
    <outputtype>1</outputtype>
    <DALINK index="0" />
-   <MATH equation="X">
+   <MATH equation="X*32">
     <VAR id="X" />
    </MATH>
   </XDFAXIS>
@@ -5854,7 +5854,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x19B" flags="0x0">
   <title>TipInBaroFactor</title>
-  <description>Tip-in enrichment factor against barometric pressure; result (with ReturnlessFuelScale) into TipInFuel and spread over the next injectors; read here with another input than in 05293190AC, so the x unit is not carried $19C0, 2D; inputs: Baro</description>
+  <description>Tip-in enrichment factor against barometric pressure; result (with ReturnlessFuelScale) into TipInFuel and spread over the next injectors $19C0, 2D; inputs: Baro</description>
   <CATEGORYMEM index="0" category="2" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -5868,13 +5868,13 @@
   </XDFAXIS>
   <XDFAXIS id="y" uniqueid="0x0">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x19C2" mmedelementsizebits="8" mmedcolcount="4" mmedmajorstridebits="16" mmedminorstridebits="0" />
-   <units />
+   <units>kPa</units>
    <indexcount>4</indexcount>
-   <decimalpl>0</decimalpl>
+   <decimalpl>1</decimalpl>
    <embedinfo type="1" />
    <outputtype>1</outputtype>
    <DALINK index="0" />
-   <MATH equation="X">
+   <MATH equation="X/2.428">
     <VAR id="X" />
    </MATH>
   </XDFAXIS>
@@ -6070,7 +6070,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x1A1" flags="0x0">
   <title>DecelLeanBaroFactor</title>
-  <description>Deceleration enleanment: factor against barometric pressure; the result, limited by $158A, is DecelLeanFuel; read here with another input than in 05293190AC, so the x unit is not carried $1A69, 2D; inputs: Baro</description>
+  <description>Deceleration enleanment: factor against barometric pressure; the result, limited by $158A, is DecelLeanFuel $1A69, 2D; inputs: Baro</description>
   <CATEGORYMEM index="0" category="2" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -6084,13 +6084,13 @@
   </XDFAXIS>
   <XDFAXIS id="y" uniqueid="0x0">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1A6B" mmedelementsizebits="8" mmedcolcount="4" mmedmajorstridebits="16" mmedminorstridebits="0" />
-   <units />
+   <units>kPa</units>
    <indexcount>4</indexcount>
-   <decimalpl>0</decimalpl>
+   <decimalpl>1</decimalpl>
    <embedinfo type="1" />
    <outputtype>1</outputtype>
    <DALINK index="0" />
-   <MATH equation="X">
+   <MATH equation="X/2.428">
     <VAR id="X" />
    </MATH>
   </XDFAXIS>
@@ -8051,7 +8051,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x1D4" flags="0x0">
   <title>AfterStartSparkCoolantWeight</title>
-  <description>Weight of AfterStartSparkMapRpm against coolant; read here with another input than in 05293190AC, so the x unit is not carried $25BB, 2D; inputs: CoolantTemp</description>
+  <description>Weight of AfterStartSparkMapRpm against coolant $25BB, 2D; inputs: CoolantTemp</description>
   <CATEGORYMEM index="0" category="14" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -8065,13 +8065,13 @@
   </XDFAXIS>
   <XDFAXIS id="y" uniqueid="0x0">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x25BD" mmedelementsizebits="8" mmedcolcount="3" mmedmajorstridebits="16" mmedminorstridebits="0" />
-   <units />
+   <units>deg C</units>
    <indexcount>3</indexcount>
    <decimalpl>0</decimalpl>
    <embedinfo type="1" />
    <outputtype>1</outputtype>
    <DALINK index="0" />
-   <MATH equation="X">
+   <MATH equation="X-128">
     <VAR id="X" />
    </MATH>
   </XDFAXIS>
@@ -8644,7 +8644,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x1E4" flags="0x0">
   <title>TipInRetardDuration</title>
-  <description>Tip-in spark retard near idle (TipInSparkControl): number of steps (TipInSteps) against air temperature; read here with another input than in 05293190AC, so the x unit is not carried $28AA, 2D; inputs: AirTemp</description>
+  <description>Tip-in spark retard near idle (TipInSparkControl): number of steps (TipInSteps) against air temperature $28AA, 2D; inputs: AirTemp</description>
   <CATEGORYMEM index="0" category="14" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -8658,13 +8658,13 @@
   </XDFAXIS>
   <XDFAXIS id="y" uniqueid="0x0">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x28AC" mmedelementsizebits="8" mmedcolcount="2" mmedmajorstridebits="16" mmedminorstridebits="0" />
-   <units />
+   <units>deg C</units>
    <indexcount>2</indexcount>
    <decimalpl>0</decimalpl>
    <embedinfo type="1" />
    <outputtype>1</outputtype>
    <DALINK index="0" />
-   <MATH equation="X">
+   <MATH equation="X-128">
     <VAR id="X" />
    </MATH>
   </XDFAXIS>
@@ -8760,7 +8760,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x1E7" flags="0x0">
   <title>TipInRetardDurationKnock</title>
-  <description>As TipInRetardDuration while a knock retard is applied (KnockRetard non-zero); read here with another input than in 05293190AC, so the x unit is not carried $2905, 2D; inputs: AirTemp</description>
+  <description>As TipInRetardDuration while a knock retard is applied (KnockRetard non-zero) $2905, 2D; inputs: AirTemp</description>
   <CATEGORYMEM index="0" category="14" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -8774,13 +8774,13 @@
   </XDFAXIS>
   <XDFAXIS id="y" uniqueid="0x0">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x2907" mmedelementsizebits="8" mmedcolcount="2" mmedmajorstridebits="16" mmedminorstridebits="0" />
-   <units />
+   <units>deg C</units>
    <indexcount>2</indexcount>
    <decimalpl>0</decimalpl>
    <embedinfo type="1" />
    <outputtype>1</outputtype>
    <DALINK index="0" />
-   <MATH equation="X">
+   <MATH equation="X-128">
     <VAR id="X" />
    </MATH>
   </XDFAXIS>
@@ -9918,7 +9918,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x205" flags="0x0">
   <title>KnockMapThresholdRpm</title>
-  <description>MAP above which knock control runs (KnockMapThreshold), against engine rpm; multiplied by KnockMapThresholdBaro; read here with another input than in 05293190AC, so the x unit is not carried $2CE3, 2D; inputs: EngineRpm</description>
+  <description>MAP above which knock control runs (KnockMapThreshold), against engine rpm; multiplied by KnockMapThresholdBaro $2CE3, 2D; inputs: EngineRpm</description>
   <CATEGORYMEM index="0" category="26" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -9932,13 +9932,13 @@
   </XDFAXIS>
   <XDFAXIS id="y" uniqueid="0x0">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x2CE5" mmedelementsizebits="8" mmedcolcount="6" mmedmajorstridebits="16" mmedminorstridebits="0" />
-   <units />
+   <units>rpm</units>
    <indexcount>6</indexcount>
    <decimalpl>0</decimalpl>
    <embedinfo type="1" />
    <outputtype>1</outputtype>
    <DALINK index="0" />
-   <MATH equation="X">
+   <MATH equation="X*32">
     <VAR id="X" />
    </MATH>
   </XDFAXIS>
@@ -10098,7 +10098,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x20A" flags="0x0">
   <title>KnockWindowRpm</title>
-  <description>Knock sampling window length factor (KnockWindowFactor) against engine rpm; read here with another input than in 05293190AC, so the x unit is not carried $2D1F, 2D; inputs: EngineRpm</description>
+  <description>Knock sampling window length factor (KnockWindowFactor) against engine rpm $2D1F, 2D; inputs: EngineRpm</description>
   <CATEGORYMEM index="0" category="26" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -10112,13 +10112,13 @@
   </XDFAXIS>
   <XDFAXIS id="y" uniqueid="0x0">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x2D21" mmedelementsizebits="8" mmedcolcount="2" mmedmajorstridebits="16" mmedminorstridebits="0" />
-   <units />
+   <units>rpm</units>
    <indexcount>2</indexcount>
    <decimalpl>0</decimalpl>
    <embedinfo type="1" />
    <outputtype>1</outputtype>
    <DALINK index="0" />
-   <MATH equation="X">
+   <MATH equation="X*32">
     <VAR id="X" />
    </MATH>
   </XDFAXIS>
@@ -11396,7 +11396,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x22D" flags="0x0">
   <title>IdleBattTempRampDelay</title>
-  <description>Delay before the idle target ramp starts, against battery temperature; read here with another input than in 05293190AC, so the x unit is not carried $3009, 2D; inputs: BatteryTemp</description>
+  <description>Delay before the idle target ramp starts, against battery temperature $3009, 2D; inputs: BatteryTemp</description>
   <CATEGORYMEM index="0" category="1" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -11410,13 +11410,13 @@
   </XDFAXIS>
   <XDFAXIS id="y" uniqueid="0x0">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x300B" mmedelementsizebits="8" mmedcolcount="2" mmedmajorstridebits="16" mmedminorstridebits="0" />
-   <units />
+   <units>deg C</units>
    <indexcount>2</indexcount>
    <decimalpl>0</decimalpl>
    <embedinfo type="1" />
    <outputtype>1</outputtype>
    <DALINK index="0" />
-   <MATH equation="X">
+   <MATH equation="X-128">
     <VAR id="X" />
    </MATH>
   </XDFAXIS>
@@ -11432,7 +11432,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x22E" flags="0x0">
   <title>IdleBattTempRampHold</title>
-  <description>Time the ramped idle target is held after it ends, against battery temperature; read here with another input than in 05293190AC, so the x unit is not carried $3013, 2D; inputs: BatteryTemp</description>
+  <description>Time the ramped idle target is held after it ends, against battery temperature $3013, 2D; inputs: BatteryTemp</description>
   <CATEGORYMEM index="0" category="1" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -11446,13 +11446,13 @@
   </XDFAXIS>
   <XDFAXIS id="y" uniqueid="0x0">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x3015" mmedelementsizebits="8" mmedcolcount="2" mmedmajorstridebits="16" mmedminorstridebits="0" />
-   <units />
+   <units>deg C</units>
    <indexcount>2</indexcount>
    <decimalpl>0</decimalpl>
    <embedinfo type="1" />
    <outputtype>1</outputtype>
    <DALINK index="0" />
-   <MATH equation="X">
+   <MATH equation="X-128">
     <VAR id="X" />
    </MATH>
   </XDFAXIS>
@@ -12584,7 +12584,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x24E" flags="0x0">
   <title>IacAcKickMap</title>
-  <description>IAC step when the A/C clutch engages, against MAP (MAP latched into IacAcKickMapLatch); into IacKick; read here with another input than in 05293190AC, so the x unit is not carried $318F, 2D; inputs: Map</description>
+  <description>IAC step when the A/C clutch engages, against MAP (MAP latched into IacAcKickMapLatch); into IacKick $318F, 2D; inputs: Map</description>
   <CATEGORYMEM index="0" category="1" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -12598,13 +12598,13 @@
   </XDFAXIS>
   <XDFAXIS id="y" uniqueid="0x0">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x3191" mmedelementsizebits="8" mmedcolcount="3" mmedmajorstridebits="16" mmedminorstridebits="0" />
-   <units />
+   <units>kPa</units>
    <indexcount>3</indexcount>
-   <decimalpl>0</decimalpl>
+   <decimalpl>1</decimalpl>
    <embedinfo type="1" />
    <outputtype>1</outputtype>
    <DALINK index="0" />
-   <MATH equation="X">
+   <MATH equation="X/2.428">
     <VAR id="X" />
    </MATH>
   </XDFAXIS>
@@ -12620,7 +12620,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x24F" flags="0x0">
   <title>IacAcKickMapLatched</title>
-  <description>IAC step when the A/C clutch releases, against the MAP latched at engagement (IacAcKickMapLatch); read here with another input than in 05293190AC, so the x unit is not carried $3197, 2D; inputs: IacAcKickMapLatch</description>
+  <description>IAC step when the A/C clutch releases, against the MAP latched at engagement (IacAcKickMapLatch) $3197, 2D; inputs: IacAcKickMapLatch</description>
   <CATEGORYMEM index="0" category="1" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -12634,13 +12634,13 @@
   </XDFAXIS>
   <XDFAXIS id="y" uniqueid="0x0">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x3199" mmedelementsizebits="8" mmedcolcount="4" mmedmajorstridebits="16" mmedminorstridebits="0" />
-   <units />
+   <units>kPa</units>
    <indexcount>4</indexcount>
-   <decimalpl>0</decimalpl>
+   <decimalpl>1</decimalpl>
    <embedinfo type="1" />
    <outputtype>1</outputtype>
    <DALINK index="0" />
-   <MATH equation="X">
+   <MATH equation="X/2.428">
     <VAR id="X" />
    </MATH>
   </XDFAXIS>
@@ -12980,7 +12980,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x259" flags="0x0">
   <title>IacRollRpmFactor2</title>
-  <description>Second rolling IAC factor against segment rpm; read here with another input than in 05293190AC, so the x unit is not carried $3256, 2D; inputs: SegmentRpm</description>
+  <description>Second rolling IAC factor against segment rpm $3256, 2D; inputs: SegmentRpm</description>
   <CATEGORYMEM index="0" category="1" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -12994,13 +12994,13 @@
   </XDFAXIS>
   <XDFAXIS id="y" uniqueid="0x0">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x3258" mmedelementsizebits="8" mmedcolcount="4" mmedmajorstridebits="16" mmedminorstridebits="0" />
-   <units />
+   <units>rpm</units>
    <indexcount>4</indexcount>
    <decimalpl>0</decimalpl>
    <embedinfo type="1" />
    <outputtype>1</outputtype>
    <DALINK index="0" />
-   <MATH equation="X">
+   <MATH equation="X*32">
     <VAR id="X" />
    </MATH>
   </XDFAXIS>
@@ -13136,7 +13136,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x25D" flags="0x0">
   <title>IacStepBaroFactor</title>
-  <description>Multiplier on IAC steps and start positions against barometric pressure; read here with another input than in 05293190AC, so the x unit is not carried $32E8, 2D; inputs: Baro</description>
+  <description>Multiplier on IAC steps and start positions against barometric pressure $32E8, 2D; inputs: Baro</description>
   <CATEGORYMEM index="0" category="1" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -13150,13 +13150,13 @@
   </XDFAXIS>
   <XDFAXIS id="y" uniqueid="0x0">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x32EA" mmedelementsizebits="8" mmedcolcount="3" mmedmajorstridebits="16" mmedminorstridebits="0" />
-   <units />
+   <units>kPa</units>
    <indexcount>3</indexcount>
-   <decimalpl>0</decimalpl>
+   <decimalpl>1</decimalpl>
    <embedinfo type="1" />
    <outputtype>1</outputtype>
    <DALINK index="0" />
-   <MATH equation="X">
+   <MATH equation="X/2.428">
     <VAR id="X" />
    </MATH>
   </XDFAXIS>
@@ -13172,7 +13172,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x25E" flags="0x0">
   <title>IacShiftBaroFactor</title>
-  <description>Multiplier on the gear-change IAC step and the initial IAC value against barometric pressure; read here with another input than in 05293190AC, so the x unit is not carried $32F2, 2D; inputs: Baro</description>
+  <description>Multiplier on the gear-change IAC step and the initial IAC value against barometric pressure $32F2, 2D; inputs: Baro</description>
   <CATEGORYMEM index="0" category="1" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -13186,13 +13186,13 @@
   </XDFAXIS>
   <XDFAXIS id="y" uniqueid="0x0">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x32F4" mmedelementsizebits="8" mmedcolcount="3" mmedmajorstridebits="16" mmedminorstridebits="0" />
-   <units />
+   <units>kPa</units>
    <indexcount>3</indexcount>
-   <decimalpl>0</decimalpl>
+   <decimalpl>1</decimalpl>
    <embedinfo type="1" />
    <outputtype>1</outputtype>
    <DALINK index="0" />
-   <MATH equation="X">
+   <MATH equation="X/2.428">
     <VAR id="X" />
    </MATH>
   </XDFAXIS>
@@ -13428,7 +13428,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x265" flags="0x0">
   <title>IdleMapRpm</title>
-  <description>Idle MAP target addition against segment rpm, weighted by IdleMapRpmCoolantWeight; read here with another input than in 05293190AC, so the x unit is not carried $3363, 2D; inputs: SegmentRpm</description>
+  <description>Idle MAP target addition against segment rpm, weighted by IdleMapRpmCoolantWeight $3363, 2D; inputs: SegmentRpm</description>
   <CATEGORYMEM index="0" category="1" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -13442,13 +13442,13 @@
   </XDFAXIS>
   <XDFAXIS id="y" uniqueid="0x0">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x3365" mmedelementsizebits="8" mmedcolcount="4" mmedmajorstridebits="16" mmedminorstridebits="0" />
-   <units />
+   <units>rpm</units>
    <indexcount>4</indexcount>
    <decimalpl>0</decimalpl>
    <embedinfo type="1" />
    <outputtype>1</outputtype>
    <DALINK index="0" />
-   <MATH equation="X">
+   <MATH equation="X*32">
     <VAR id="X" />
    </MATH>
   </XDFAXIS>
@@ -13464,7 +13464,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x266" flags="0x0">
   <title>IdleMapRpmCoolantWeight</title>
-  <description>Weight of IdleMapRpm against coolant; read here with another input than in 05293190AC, so the x unit is not carried $336D, 2D; inputs: CoolantTemp</description>
+  <description>Weight of IdleMapRpm against coolant $336D, 2D; inputs: CoolantTemp</description>
   <CATEGORYMEM index="0" category="1" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -13478,13 +13478,13 @@
   </XDFAXIS>
   <XDFAXIS id="y" uniqueid="0x0">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x336F" mmedelementsizebits="8" mmedcolcount="2" mmedmajorstridebits="16" mmedminorstridebits="0" />
-   <units />
+   <units>deg C</units>
    <indexcount>2</indexcount>
    <decimalpl>0</decimalpl>
    <embedinfo type="1" />
    <outputtype>1</outputtype>
    <DALINK index="0" />
-   <MATH equation="X">
+   <MATH equation="X-128">
     <VAR id="X" />
    </MATH>
   </XDFAXIS>
@@ -14124,7 +14124,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x278" flags="0x0">
   <title>SpeedCtlEngageBaro</title>
-  <description>Factor on the engagement position against barometric pressure; read here with another input than in 05293190AC, so the x unit is not carried $3487, 2D; inputs: Baro</description>
+  <description>Factor on the engagement position against barometric pressure $3487, 2D; inputs: Baro</description>
   <CATEGORYMEM index="0" category="28" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -14138,13 +14138,13 @@
   </XDFAXIS>
   <XDFAXIS id="y" uniqueid="0x0">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x3489" mmedelementsizebits="8" mmedcolcount="4" mmedmajorstridebits="16" mmedminorstridebits="0" />
-   <units />
+   <units>kPa</units>
    <indexcount>4</indexcount>
-   <decimalpl>0</decimalpl>
+   <decimalpl>1</decimalpl>
    <embedinfo type="1" />
    <outputtype>1</outputtype>
    <DALINK index="0" />
-   <MATH equation="X">
+   <MATH equation="X/2.428">
     <VAR id="X" />
    </MATH>
   </XDFAXIS>
@@ -14484,7 +14484,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x282" flags="0x0">
   <title>MapHighThresholdBaro</title>
-  <description>MAP plausibility: limit against barometric pressure; read here with another input than in 05293190AC, so the x unit is not carried $3592, 2D; inputs: Baro</description>
+  <description>MAP plausibility: limit against barometric pressure $3592, 2D; inputs: Baro</description>
   <CATEGORYMEM index="0" category="6" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -14498,13 +14498,13 @@
   </XDFAXIS>
   <XDFAXIS id="y" uniqueid="0x0">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x3594" mmedelementsizebits="8" mmedcolcount="3" mmedmajorstridebits="16" mmedminorstridebits="0" />
-   <units />
+   <units>kPa</units>
    <indexcount>3</indexcount>
-   <decimalpl>0</decimalpl>
+   <decimalpl>1</decimalpl>
    <embedinfo type="1" />
    <outputtype>1</outputtype>
    <DALINK index="0" />
-   <MATH equation="X">
+   <MATH equation="X/2.428">
     <VAR id="X" />
    </MATH>
   </XDFAXIS>
@@ -15966,7 +15966,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x2A3" flags="0x0">
   <title>MisfireStartDelay</title>
-  <description>Misfire monitor delay after start (MisfireStartTimer) against start coolant temperature; read here with another input than in 05293190AC, so the x unit is not carried $506F, 2D; inputs: StartCoolantTemp2</description>
+  <description>Misfire monitor delay after start (MisfireStartTimer) against start coolant temperature $506F, 2D; inputs: StartCoolantTemp2</description>
   <CATEGORYMEM index="0" category="29" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -15980,13 +15980,13 @@
   </XDFAXIS>
   <XDFAXIS id="y" uniqueid="0x0">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x5071" mmedelementsizebits="8" mmedcolcount="2" mmedmajorstridebits="16" mmedminorstridebits="0" />
-   <units />
+   <units>deg C</units>
    <indexcount>2</indexcount>
    <decimalpl>0</decimalpl>
    <embedinfo type="1" />
    <outputtype>1</outputtype>
    <DALINK index="0" />
-   <MATH equation="X">
+   <MATH equation="X-128">
     <VAR id="X" />
    </MATH>
   </XDFAXIS>
@@ -17247,7 +17247,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x2C4" flags="0x0">
   <title>KnockSensorCheckRpm</title>
-  <description>Minimum filtered knock signal for the sensor check (KnockSensorCheck) against engine rpm; read here with another input than in 05293190AC, so the x unit is not carried $57E9, 2D; inputs: EngineRpm</description>
+  <description>Minimum filtered knock signal for the sensor check (KnockSensorCheck) against engine rpm $57E9, 2D; inputs: EngineRpm</description>
   <CATEGORYMEM index="0" category="26" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -17261,13 +17261,13 @@
   </XDFAXIS>
   <XDFAXIS id="y" uniqueid="0x0">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x57EB" mmedelementsizebits="8" mmedcolcount="3" mmedmajorstridebits="16" mmedminorstridebits="0" />
-   <units />
+   <units>rpm</units>
    <indexcount>3</indexcount>
    <decimalpl>0</decimalpl>
    <embedinfo type="1" />
    <outputtype>1</outputtype>
    <DALINK index="0" />
-   <MATH equation="X">
+   <MATH equation="X*32">
     <VAR id="X" />
    </MATH>
   </XDFAXIS>

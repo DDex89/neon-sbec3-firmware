@@ -347,6 +347,38 @@ def overlay(base, hand):
     return out
 
 
+INPUT_NOTE = "; read here with another input than in 05293190AC, so the x unit is not carried"
+VAR_UNITS = {}   # RAM variable name -> x unit of every one-input 2D reference table reading it
+
+
+def recheck_inputs(tables_out, ramn):
+    """Undo the 'another input' flag where the image's final RAM names show the same input.
+
+    carry() compares inputs through the automatic reference-to-image RAM pairing; an input named
+    only by the hand annotations is missed there. Under the final names (hand names included) a
+    flagged table gets its reference x unit back when
+      - it is not a one-point reference dummy and one of its inputs has the reference input's
+        name, or
+      - it has one input and every one-input 2D reference table reading a variable of that name
+        uses this same unit (VAR_UNITS), which also covers dummies and a different variable of
+        the same scale (CoolantTemp for StartCoolantTemp2).
+    Returns the names restored."""
+    restored = []
+    for part in ("tables",):
+        for k, v in tables_out[part].items():
+            info = v.pop("_inputs", None)
+            if not info:
+                continue
+            names = {ramn.get(o) for o in info["new"]} - {None}
+            same = not info["dummy"] and names & set(info["ref"])
+            scale = len(info["new"]) == 1 and len(names) == 1 and VAR_UNITS.get(next(iter(names))) == info["x"]
+            if same or scale:
+                v["x"] = info["x"]
+                v["desc"] = v.get("desc", "").replace(INPUT_NOTE, "").replace(INPUT_NOTE.lstrip("; "), "")
+                restored.append(v["name"])
+    return restored
+
+
 def apply_hand(pn, labels, ramn, tables_out):
     code = HAND.get(pn) or HAND.get(OVERRIDE.get("hand"))
     hdir = os.path.join(ANN, "hand", code) if code else None
@@ -354,6 +386,7 @@ def apply_hand(pn, labels, ramn, tables_out):
         return None, {}
     labels = overlay(labels, load("labels.json", hdir))
     ramn = overlay(ramn, load("ram.json", hdir))
+    recheck_inputs(tables_out, ramn)
     ht = load("tables.json", hdir)
     for part in ("tables", "scalars", "special"):
         hp = ht.get(part, {})
@@ -444,10 +477,23 @@ def carry(ref, new, base, routines):
         # ports got CrankPeriodSum on TIC1 and RpmForBus on QSPI RRC this way).
         if o in ram and not 0x7000 <= ram[o] <= 0x7FFF:
             ramn["%04X" % ram[o]] = v
+    refram = {k: (v if isinstance(v, str) else v.get("name")) for k, v in load_("ram.json").items()}
     tab = load_("tables.json")
     tables_out = {"units": tab.get("units", {}), "tables": {}, "scalars": {}, "special": {}}
     reft = caltables.find(ref.data, ref.an)[1]
     newt = caltables.find(new.data, new.an)[1]
+    if base == ANN:
+        # unit of each RAM variable as the reference's own one-input 2D tables give it (one unit only)
+        seen = collections.defaultdict(set)
+        for k, v in tab.get("tables", {}).items():
+            t = reft.get(int(k, 16), {})
+            keys = [x for key in t.get("inputs", {}) for x in key if x]
+            if t.get("kind") in ("2D", "2Dr") and len(set(keys)) == 1 and v.get("x", "raw") != "raw":
+                mo = re.match(r"^\$([0-9A-F]{2,4}),Z$", keys[0])
+                if mo and refram.get("%04X" % int(mo.group(1), 16)):
+                    seen[refram["%04X" % int(mo.group(1), 16)]].add(v["x"])
+        VAR_UNITS.clear()
+        VAR_UNITS.update({n: u.pop() for n, u in seen.items() if len(u) == 1})
     for k, v in tab.get("tables", {}).items():
         a = int(k, 16)
         b = imm.get(a)
@@ -464,7 +510,11 @@ def carry(ref, new, base, routines):
             ri, ni = {ram.get(o, -1) for o in offs(reft.get(a, {}))}, offs(newt[b])
             dummy = reft.get(a, {}).get("kind") in ("2D", "2Dr") and ref.data[a] == 1 and new.data[b] > 1
             if ((ri and ni and not (ri & ni)) or dummy) and v.get("x", "raw") != "raw":
-                v = dict(v, x="raw", desc=(v.get("desc", "") + "; read here with another input than in 05293190AC, so the x unit is not carried").lstrip("; "))
+                # kept for recheck_inputs: the automatic RAM pairing can miss an input that the hand
+                # annotations name (05007038 CoolantTemp at $000C)
+                refnames = sorted({refram.get("%04X" % o) for o in offs(reft.get(a, {}))} - {None})
+                v = dict(v, x="raw", desc=(v.get("desc", "") + INPUT_NOTE).lstrip("; "),
+                         _inputs={"ref": refnames, "new": sorted("%04X" % o for o in ni), "x": v["x"], "dummy": dummy})
             tables_out["tables"]["%04X" % b] = v
     for k, v in tab.get("scalars", {}).items():
         a = int(k, 16)
@@ -598,6 +648,8 @@ def main():
     hand, hand_files = apply_hand(pn, labels, ramn, tables_out)
     if hand:
         labels, ramn, tables_out = hand
+    else:
+        recheck_inputs(tables_out, ramn)
     local_context = json.loads(hand_files.pop("analysis.json", "{}"))
     ranges = analysis["z_not_base"] + local_context.get("z_not_base", [])
     analysis["z_not_base"] = list({tuple(region[:2]): region for region in ranges}.values())
