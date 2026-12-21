@@ -7775,7 +7775,7 @@ L04928:
         BVC     L04952
         LDAA    #$7F
 L04952:
-        STAA    $01AA,Z
+        STAA    >IdleDeadband,Z
         BRSET   >IacStepFlags,Z,#$20,L04962              ; bit 5: start hold of the idle air control active (IacCrankControl, IacResetHold)
         BRSET   >IdleFlags7,Z,#$40,L04966                ; bit 6: reference period long (RefPeriod at $20 or more, low rpm): idle air crank target (CalcEngineRpm, IacCrankControl)
 L04962:
@@ -7820,7 +7820,7 @@ L049C4:
         BVC     L049D4
         LDAA    #$7F
 L049D4:
-        CMPA    $01AA,Z
+        CMPA    >IdleDeadband,Z
         LBCS    L04ACC
         CLR     >IdleErrorSum,Z
         LDAA    >IdleErrorNet,Z
@@ -13758,9 +13758,9 @@ L089E2:
         CLRB
         EMUL
 L089E8:
-        STE     $0492,Z
+        STE     >FuelCorrections7E0,Z
         JSR     AdaptiveFuelBank1
-        LDE     $0492,Z
+        LDE     >FuelCorrections7E0,Z
         JSR     AdaptiveFuelBank2
         RTS
 
@@ -17506,7 +17506,7 @@ KnockNoiseCalc:
         LDAA    <EngineRpm,Z
         LDX     #KnockSensorCheckRpm
         JSR     Lookup2D
-        STAA    $059E,Z
+        STAA    >KnockNoiseLevel,Z
         LDAA    <EngineRpm,Z
         LDX     #KnockRetardMaxRpm
         JSR     Lookup2D
@@ -17523,9 +17523,9 @@ KnockSample:
 L0ABB4:
         BRCLR   >ADCSTAT_L,Z,#$04,L0ABB4
         LDAA    >RJURR1_L,Z
-        STAA    >KnockSampleA89,Z
+        STAA    >KnockChannel1Raw,Z
         LDAB    >RJURR2_L,Z
-        STAB    >KnockSampleA8A,Z
+        STAB    >KnockChannel2Raw,Z
         BRCLR   >Options032A,#$40,L0ABD6                 ; bit 6: knock sensor variant (knock sample, retard, learn and spark code)
         CBA
         BCC     L0ABD6
@@ -17536,17 +17536,17 @@ L0ABD6:
         LDAB    >Map,Z
         CMPB    >KnockMapThreshold,Z
         BCC     L0ABF0
-        LDAA    >KnockSample6D0,Z
+        LDAA    >KnockSensorCheckCounter,Z
         DECA
         BEQ     L0ABF6
 L0ABF0:
-        STAA    >KnockSample6D0,Z
+        STAA    >KnockSensorCheckCounter,Z
         BRA     L0AC44
 L0ABF6:
-        LDAB    >KnockSampleA89,Z
-        ADDB    >KnockSample6CE,Z
+        LDAB    >KnockChannel1Raw,Z
+        ADDB    >KnockChannel1Filtered,Z
         RORB
-        STAB    >KnockSample6CE,Z
+        STAB    >KnockChannel1Filtered,Z
         CMPB    >KnockSignalMax
         BCC     L0AC10
         CMPB    >KnockCylRetardMax,Z
@@ -17556,10 +17556,10 @@ L0AC10:
         BSET    >HwErrorFlags,Z,#$40
 L0AC1A:
         BRCLR   >Options032A,#$40,L0AC44                 ; bit 6: knock sensor variant (knock sample, retard, learn and spark code)
-        LDAB    >KnockSampleA8A,Z
-        ADDB    >KnockSample6CF,Z
+        LDAB    >KnockChannel2Raw,Z
+        ADDB    >KnockChannel2Filtered,Z
         RORB
-        STAB    >KnockSample6CF,Z
+        STAB    >KnockChannel2Filtered,Z
         CMPB    >KnockSignalMax
         BCC     L0AC3A
         CMPB    >KnockCylRetardMax,Z
@@ -17741,12 +17741,12 @@ L0AE14:
         BLS     L0ADEE
         BRA     L0AE5E
 L0AE20:
-        LDAB    $059E,Z
+        LDAB    >KnockNoiseLevel,Z
         LDAA    $00,Y
         MUL
         ADCA    #$00
         STAA    >Temp4F6,Z
-        LDAB    $059E,Z
+        LDAB    >KnockNoiseLevel,Z
         COMB
         ADDB    #$01
         BCC     L0AE3A

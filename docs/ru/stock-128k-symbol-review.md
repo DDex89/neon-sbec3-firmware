@@ -140,3 +140,20 @@ IRQ и завершение полного кадра остаются откр�
 а вычисленная сумма оставалась равной 8. Остаются открытыми момент
 приёма прерывания и наложение внутри обновления отдельного слота.
 [Проверка основного цикла](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_knock_foreground_audit.py)
+
+## Имена, перенесённые по совпадающему коду (21.12.2026)
+
+Проба сопоставила совпадающие подпрограммы разных образов и сравнила их операнды. Изменения по
+ней (neon 3d8d8c2, 66102e9 и следующий коммит для семейства C):
+- 05293013AC: 24 безымянные подпрограммы названы по совпадающим подпрограммам 04887050.
+- 04887050: отправка байта по SCI $12F36 снова SciSendByte (вручную она называлась SciPutByte,
+  а перенесённое имя SciSendByte стояло на $12FA2, теперь DiagOptionCode).
+- 04887050 / 05293013AC: счётчики пропусков зажигания названы по коду (MisfireCylA0-A5 и B0-B5
+  по цилиндрам, MisfireTotalA-D, MisfireRecentA-D, MisfireCylFailA/B, MisfireWindowsB/D,
+  MisfireRpmDropCount); $00A4 / $00AC — O2HeaterFlags, а не MonStatusO2Sensor4.
+- 05007038 / 05293148AA: имена детонации и EEPROM из этого обзора теперь и на семействе C
+  (KnockChannel1/2Filtered, KnockSensorCheckCounter, KnockChannel1/2Raw, KnockNoiseLevel,
+  EepromDataLow, EepromReadbackTableOffset); MisfireRecordD9 переходит на $0111 (запись пропусков,
+  как в обзоре гонок), $00DB — MonRecordC7; названы FreezeFrame00/01/0A/0C, IdleDeadband и
+  FuelCorrections7E0.
+Все образы собираются байт в байт. Меняются только комментарии и имена операндов.

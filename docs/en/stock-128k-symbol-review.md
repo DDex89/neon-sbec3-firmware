@@ -75,3 +75,20 @@ Reference Manual bit 5 is PAOVF/PAOVI and bit 4 PAIF/PAII (consistent with ICR $
 vector $40 and with `Isr_GPT_PAOverflow` clearing bit 5). The `CrankSyncFlags` notes now describe
 bit 5 as the expected cam level and bits 2-0 as the reference counter. All seven tracked sources
 regenerated; every image rebuilds byte for byte. Comments and operand names only.
+
+## Names carried by aligned code (2026-12-21)
+
+A probe aligned code-identical routines between images and compared their operands. Changes from
+it (neon 3d8d8c2, 66102e9 and the family C commit after them):
+- 05293013AC: 24 unnamed routines named after their identical 04887050 routines.
+- 04887050: the SCI byte sender $12F36 is SciSendByte again (it was hand-named SciPutByte while the
+  carried SciSendByte sat on $12FA2, now DiagOptionCode).
+- 04887050 / 05293013AC: misfire counters named from the code (MisfireCylA0-A5 and B0-B5 per
+  cylinder, MisfireTotalA-D, MisfireRecentA-D, MisfireCylFailA/B, MisfireWindowsB/D,
+  MisfireRpmDropCount); $00A4 / $00AC are O2HeaterFlags, not MonStatusO2Sensor4.
+- 05007038 / 05293148AA: the knock and EEPROM names of this review now also apply to family C
+  (KnockChannel1/2Filtered, KnockSensorCheckCounter, KnockChannel1/2Raw, KnockNoiseLevel,
+  EepromDataLow, EepromReadbackTableOffset); MisfireRecordD9 moves to $0111 (the misfire record,
+  as in the race review) and $00DB is MonRecordC7; FreezeFrame00/01/0A/0C, IdleDeadband and
+  FuelCorrections7E0 named.
+Every image rebuilds byte for byte. Comments and operand names only.

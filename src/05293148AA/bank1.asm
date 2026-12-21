@@ -2416,7 +2416,7 @@ L11A50:
         BSET    $030F,Z,#$80
         CLR     $06C9,Z
         LDE     $0002,Y
-        LDAB    $0101,Z
+        LDAB    >FreezeFrame01,Z
         CMPB    $3DB9
         BEQ     L11A74
         STE     $0112,Z
@@ -8809,7 +8809,7 @@ L15BB6:
 L15BCA:
         BITB    #$04
         BNE     L15BEC
-        LDAA    $0101,Z
+        LDAA    >FreezeFrame01,Z
         CMPA    $3DB9
         BNE     L15BDC
         JSR     FreezeFrameStore
@@ -12742,8 +12742,8 @@ FuelSysTooRich2Done:
         STAA    <MonRecordC4,Z
         BSET    <MonStatusFuelSysTooRich2,Z,#$48
         BCLR    <MonStatusFuelSysTooRich2,Z,#$84         ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 14) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
-        BRSET   >MisfireRecordD9,Z,#$08,L186EA
-        BSET    <MisfireRecordD9,Z,#$08
+        BRSET   >MonRecordC7,Z,#$08,L186EA
+        BSET    <MonRecordC7,Z,#$08
         LDX     #$EF3C
         JSR     FuelSysConditions2
 L186EA:
@@ -18807,7 +18807,7 @@ L1C4D0:
         LBNE    L1CDA4
         TSTB
         BEQ     L1C4F8
-        LDAA    $0100,Z
+        LDAA    >FreezeFrame00,Z
         CMPA    #$02
         BLS     L1C4F4
         BSET    >DiagBusFlags,Z,#$20                     ; bit 5: freeze frame holds more than two entries (JumpTable_32600)
@@ -18837,13 +18837,13 @@ L1C51E:
         LBRA    L1C638
 L1C536:
         BRCLR   >ObdPidSupport5,#$40,L1CDA4
-        LDAA    $0101,Z
+        LDAA    >FreezeFrame01,Z
         CMPA    $3DB9
         BNE     L1C54E
         LDD     $0112,Z
         LBRA    L1C650
 L1C54E:
-        LDAA    $0101,Z
+        LDAA    >FreezeFrame01,Z
         LDAB    #$0A
         MUL
         ADDD    #$06
@@ -18904,14 +18904,14 @@ L1C5FC:
         BRA     L1C644
 L1C604:
         BRCLR   >DiagBusFlags,Z,#$20,L1C642              ; bit 5: freeze frame holds more than two entries (JumpTable_32600)
-        LDAA    $010A,Z
+        LDAA    >FreezeFrame0A,Z
         LDAB    #$69
         MUL
         ADCA    #$00
         BRA     L1C644
 L1C616:
         BRCLR   >DiagBusFlags,Z,#$20,L1C64E              ; bit 5: freeze frame holds more than two entries (JumpTable_32600)
-        LDAA    $010C,Z
+        LDAA    >FreezeFrame0C,Z
         CLRB
         LSRD
         BRA     L1C650
@@ -22341,7 +22341,7 @@ L1EBF2:
         TPD
         TBXK
         LDX     #$EA80
-        LDAB    >EepromWrite94B,Z
+        LDAB    >EepromReadbackTableOffset,Z
         BRSET   >EepromFlags,Z,#$02,L1EC2C               ; bit 1: A/B 128 KiB: readback-table work pending; EepromWrite94B is a table byte offset, not a retry count (other ROMs not independently reviewed)
         LDAA    >BusMsg91Byte1,Z
         BRCLR   >EepromFlags,Z,#$08,L1EC1A               ; bit 3: bus message $91 write request, first kind (BusEepromWrite -> EepromWriteQueue)
@@ -22364,7 +22364,7 @@ L1EC30:
         CMPB    #$58
         BCC     L1EC54
 L1EC36:
-        STAB    >EepromWrite94B,Z
+        STAB    >EepromReadbackTableOffset,Z
         CLRA
         ASLD
         ASLD
@@ -22377,7 +22377,7 @@ L1EC36:
         BRA     L1EC76
 L1EC54:
         LDAA    #$FF
-        STAA    >EepromWrite94B,Z
+        STAA    >EepromReadbackTableOffset,Z
         LDD     #$0300
         STD     >TRB,Z
         PSHM    CCR
@@ -22395,7 +22395,7 @@ L1EC76:
 ;---------------------------------------------------------------------------------------------------
 EepromReadInit:
         LDAB    #$FF
-        STAB    >EepromWrite94B,Z
+        STAB    >EepromReadbackTableOffset,Z
         TPD
         TBXK
         LDX     #$EA80
@@ -22483,7 +22483,7 @@ EepromWriteService:
         BRCLR   >EepromFlags,Z,#$10,L1ED36               ; bit 4: second byte of a word write in progress (EepromWriteService)
         BCLR    >EepromFlags,Z,#$10                      ; bit 4: second byte of a word write in progress (EepromWriteService)
         INCW    >EepromAddr,Z
-        LDAA    >EepromWrite949,Z
+        LDAA    >EepromDataLow,Z
         STAA    >EepromData,Z
 L1ED36:
         LDD     #$0006
@@ -22510,7 +22510,7 @@ L1ED36:
         BRCLR   >EepromFlags,Z,#$40,L1EDA0               ; bit 6: word write: two bytes to write (set with bit 7 by NvWriteRequest, SriMileageStore)
         BRSET   >EepromWrite947,Z,#$03,L1ED98
         BSET    >CR6,Z,#$80
-        LDAB    >EepromWrite949,Z
+        LDAB    >EepromDataLow,Z
         STD     >TR7,Z
         LDD     #$0705
         BRA     L1EDA8
@@ -22549,7 +22549,7 @@ L1EDDE:
         BRSET   >EepromFlags,Z,#$10,L1EE2C               ; bit 4: second byte of a word write in progress (EepromWriteService)
         BRCLR   >EepromFlags,Z,#$40,L1EE28               ; bit 6: word write: two bytes to write (set with bit 7 by NvWriteRequest, SriMileageStore)
         BCLR    >EepromFlags,Z,#$40                      ; bit 6: word write: two bytes to write (set with bit 7 by NvWriteRequest, SriMileageStore)
-        CMPB    >EepromWrite949,Z
+        CMPB    >EepromDataLow,Z
         BEQ     L1EE28
 L1EE0A:
         BRSET   >EepromFlags,Z,#$01,L1EE16               ; bit 0: legacy interpretation: write started / waiting; not established by reviewed A/B EepromWriteService
@@ -22578,7 +22578,7 @@ L1EE3A:
         BRA     L1EE54
 L1EE4A:
         DECB
-        STAB    >EepromWrite94B,Z
+        STAB    >EepromReadbackTableOffset,Z
         BSET    >EepromFlags,Z,#$02                      ; bit 1: A/B 128 KiB: readback-table work pending; EepromWrite94B is a table byte offset, not a retry count (other ROMs not independently reviewed)
 L1EE54:
         BCLR    >EepromFlags,Z,#$A1                      ; bit 7: EEPROM write requested: EepromData to EepromAddr (callers wait while it is set); bit 5: write in progress (EepromWriteService); bit 0: legacy interpretation: write started / waiting; not established by reviewed A/B EepromWriteService
@@ -22931,7 +22931,7 @@ L1F2A8:
         BCLR    <MonRecordBB,Z,#$08
         BCLR    <MonRecordBF,Z,#$08
         BCLR    <MonRecordC3,Z,#$08
-        BCLR    <MisfireRecordD9,Z,#$08
+        BCLR    <MonRecordC7,Z,#$08
         BCLR    <MonRecordB7,Z,#$08
         BRA     L1F2DA
 L1F2D6:
@@ -22950,14 +22950,14 @@ MisfireFaultRecord:
         BRCLR   $030F,Z,#$08,L1F2F8
 L1F2EE:
         LDAB    #$80
-        STAB    $0111,Z
+        STAB    >MisfireRecordD9,Z
         LBRA    L1F36C
 L1F2F8:
-        LDAB    $0111,Z
+        LDAB    >MisfireRecordD9,Z
         ANDB    #$7F
         CMPB    #$28
         BCC     L1F32C
-        BRSET   $0111,Z,#$80,L1F36C
+        BRSET   >MisfireRecordD9,Z,#$80,L1F36C
         LDAA    <CoolantTemp,Z
         LDAB    <StartCoolantTemp2,Z
         ADDB    #$16
@@ -22968,13 +22968,13 @@ L1F312:
         BLS     L1F36C
         CMPA    #$C7
         BLS     L1F36C
-        LDAB    $0111,Z
+        LDAB    >MisfireRecordD9,Z
         INCB
         BPL     L1F324
         LDAB    #$7F
 L1F324:
         ORAB    #$80
-        STAB    $0111,Z
+        STAB    >MisfireRecordD9,Z
         BRA     L1F36C
 L1F32C:
         CLR     <FreezeFrameFault,Z
@@ -23381,7 +23381,7 @@ L1F6F4:
         CLRB
         TBXK
         LDAA    $00,X
-        CMPA    $0101,Z
+        CMPA    >FreezeFrame01,Z
         BEQ     L1F712
         AIY     #$02
         BRA     L1F6F4
@@ -23400,7 +23400,7 @@ L1F716:
 ; Called from: VssMonitor, O2HighVoltMonitor, O2LowVoltMonitor, IdleRpmMonitor, PnSwitchMonitor, ThermostatWarmCheck, TransMilRequest, BrakeSwitchMonitor and 3 more routines
 ;---------------------------------------------------------------------------------------------------
 FreezeFrameStore:
-        CMPA    $0101,Z
+        CMPA    >FreezeFrame01,Z
         BNE     L1F724
         JSR     FreezeFrameClear
 L1F724:
@@ -23411,8 +23411,8 @@ L1F724:
 ; Called from: MisfireFaultRecord, FreezeFrameStore, ObdClearCodes
 ;---------------------------------------------------------------------------------------------------
 FreezeFrameClear:
-        CLR     $0100,Z
-        CLR     $0101,Z
+        CLR     >FreezeFrame00,Z
+        CLR     >FreezeFrame01,Z
         CLR     $0102,Z
         CLR     $0103,Z
         CLR     $0104,Z
@@ -23421,9 +23421,9 @@ FreezeFrameClear:
         CLR     $0107,Z
         CLR     $0108,Z
         CLR     $0109,Z
-        CLR     $010A,Z
+        CLR     >FreezeFrame0A,Z
         CLR     $010B,Z
-        CLR     $010C,Z
+        CLR     >FreezeFrame0C,Z
         CLR     $010D,Z
         RTS
 
@@ -23450,7 +23450,7 @@ ObdClearCodes:
         CLR     <MonRecordC4,Z
         CLR     <MonRecordC5,Z
         CLR     <MonRecordC6,Z
-        CLR     <MisfireRecordD9,Z
+        CLR     <MonRecordC7,Z
         CLR     <MonRecordB4,Z
         CLR     <MonRecordB5,Z
         CLR     <MonRecordB6,Z
@@ -23525,7 +23525,7 @@ ObdClearCodes:
         CLR     >PurgeResultFlags,Z
         CLR     >LdpResultFlags,Z
         BCLR    >DiagStatusFlags,Z,#$90                  ; bit 7: fault with a MIL request being processed, probably (ObdFaultProcess, cleared by ClearMilRequestState); bit 4: misfire record taken (MisfireCount), cleared by DiagModeTimer
-        CLR     $0111,Z
+        CLR     >MisfireRecordD9,Z
         LDAA    #$FF
         STAA    <ReadinessIncomplete,Z
         BCLR    >DiagStatusFlags,Z,#$20                  ; bit 5: readiness: every supported monitor complete (ObdReadiness)
@@ -23539,12 +23539,12 @@ FreezeFrameCapture:
         PSHM    X,Y,K
         CMPA    #$05
         LBCC    L1F94E
-        CMPA    $0100,Z
+        CMPA    >FreezeFrame00,Z
         LBLS    L1F94E
-        STAA    $0100,Z
-        CMPB    $0101,Z
+        STAA    >FreezeFrame00,Z
+        CMPB    >FreezeFrame01,Z
         LBEQ    L1F94E
-        STAB    $0101,Z
+        STAB    >FreezeFrame01,Z
         TBA
         CLRB
         TBYK
@@ -23561,19 +23561,19 @@ FreezeFrameCapture:
         BEQ     L1F8DA
         LDE     $0002,Y
         LDAA    E,Z
-        STAA    $010C,Z
+        STAA    >FreezeFrame0C,Z
         LDE     $0004,Y
         LDAA    E,Z
-        STAA    $010A,Z
+        STAA    >FreezeFrame0A,Z
         BRA     L1F8F0
 L1F8DA:
         TPD
         TBYK
         LDAA    <EngineRpm,Z
-        STAA    $010C,Z
+        STAA    >FreezeFrame0C,Z
         LDAA    >MapRaw,Z
         JSR     RawScaleF4
-        STAA    $010A,Z
+        STAA    >FreezeFrame0A,Z
 L1F8F0:
         LDAB    >LoadValue,Z
         STAB    $0104,Z
@@ -23972,8 +23972,8 @@ L1FBE6:
         BCLR    <MonRecordBB,Z,#$04
         BCLR    <MonRecordC3,Z,#$04
         BCLR    <MonRecordBF,Z,#$04
-        BCLR    <MisfireRecordD9,Z,#$04
-        BCLR    $0111,Z,#$80
+        BCLR    <MonRecordC7,Z,#$04
+        BCLR    >MisfireRecordD9,Z,#$80
         BCLR    >DiagModeFlags,Z,#$80
         CLR     <MonStatusO2Heater,Z
         RTS

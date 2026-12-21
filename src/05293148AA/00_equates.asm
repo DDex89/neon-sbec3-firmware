@@ -303,7 +303,7 @@ MonRecordC3      equ $00D7        ; $F80D7
 MonRecordC4      equ $00D8        ; $F80D8
 MonRecordC5      equ $00D9        ; $F80D9
 MonRecordC6      equ $00DA        ; $F80DA
-MisfireRecordD9  equ $00DB        ; $F80DB
+MonRecordC7      equ $00DB        ; $F80DB
 FlexStartFlags   equ $00DC        ; $F80DC
 ;                 bit 7: reference event handled since the last rpm update (CalcEngineRpm)
 ;                 bit 5: cold flex start mileage passed: cold start handling over (CheckPowerDown, FlexColdStartMiles)
@@ -351,6 +351,10 @@ ScratchC         equ $00FC        ; $F80FC
 ScratchD         equ $00FD        ; $F80FD
 ScratchE         equ $00FE        ; $F80FE
 ScratchF         equ $00FF        ; $F80FF
+FreezeFrame00    equ $0100        ; $F8100
+FreezeFrame01    equ $0101        ; $F8101
+FreezeFrame0A    equ $010A        ; $F810A
+FreezeFrame0C    equ $010C        ; $F810C
 DiagStatusFlags  equ $0110        ; $F8110
 ;                 bit 7: fault with a MIL request being processed, probably (ObdFaultProcess, cleared by ClearMilRequestState)
 ;                 bit 6: a fault aged out this pass, probably (ObdFaultAging)
@@ -360,6 +364,7 @@ DiagStatusFlags  equ $0110        ; $F8110
 ;                 bit 2: freeze frame to be updated (ObdFaultProcess)
 ;                 bit 1: current OBD monitor descriptor condition list at +$0C failed when evaluated (ObdMonitorMain)
 ;                 bit 0: current OBD monitor descriptor condition list at +$0A failed (ObdMonitorMain)
+MisfireRecordD9  equ $0111        ; $F8111
 Nv187            equ $011C        ; $F811C
 Nv189            equ $011E        ; $F811E
 NvFlags18A       equ $011F        ; $F811F
@@ -655,6 +660,7 @@ IacStartHold2    equ $01A6        ; $F81A6
 IacStartHold     equ $01A7        ; $F81A7
 IacLearned       equ $01A8        ; $F81A8
 IdleErrorTerm    equ $01A9        ; $F81A9
+IdleDeadband     equ $01AA        ; $F81AA
 IdleErrorSum     equ $01AB        ; $F81AB
 IdleErrorNet     equ $01AC        ; $F81AC
 IdleStepCloseValue equ $01AD        ; $F81AD
@@ -755,9 +761,9 @@ PnSwitch665      equ $0203        ; $F8203
 PnSwitchCounter  equ $0204        ; $F8204
 PnSwitchMonFlags equ $0205        ; $F8205
 O2InactiveTimer  equ $0207        ; $F8207
-KnockSample6CE   equ $020B        ; $F820B
-KnockSample6CF   equ $020C        ; $F820C
-KnockSample6D0   equ $020D        ; $F820D
+KnockChannel1Filtered equ $020B        ; $F820B
+KnockChannel2Filtered equ $020C        ; $F820C
+KnockSensorCheckCounter equ $020D        ; $F820D
 HwErrorFlags     equ $020E        ; $F820E
 MilFlashState    equ $020F        ; $F820F
 FuelLevelFlags2  equ $0211        ; $F8211
@@ -1563,6 +1569,7 @@ IdleFuelUpCount  equ $048E        ; $F848E
 IdleFuelDownCount equ $048F        ; $F848F
 IdleFuelRamp     equ $0490        ; $F8490
 IdleEnrichSoak   equ $0491        ; $F8491
+FuelCorrections7E0 equ $0492        ; $F8492
 FuelPulse        equ $0494        ; $F8494
 WarmupFuelFactor equ $0496        ; $F8496
 TimeSinceStart   equ $0498        ; $F8498
@@ -1709,8 +1716,8 @@ ManifoldVacuum   equ $0556        ; $F8556
 BaroUpdateCount  equ $0557        ; $F8557
 AcSensor         equ $0558        ; $F8558
 AcSensorRaw      equ $0559        ; $F8559
-KnockSampleA89   equ $055A        ; $F855A
-KnockSampleA8A   equ $055B        ; $F855B
+KnockChannel1Raw equ $055A        ; $F855A
+KnockChannel2Raw equ $055B        ; $F855B
 KnockSignal      equ $055C        ; $F855C
 KnockThresholdNow equ $055D        ; $F855D
 PowerDownCount   equ $0560        ; $F8560
@@ -1762,6 +1769,7 @@ O2IdleA4E        equ $059A        ; $F859A
 O2SensorReady2   equ $059B        ; $F859B
 RpmSpeedRatio    equ $059C        ; $F859C
 KnockMapThreshold equ $059D        ; $F859D
+KnockNoiseLevel  equ $059E        ; $F859E
 KnockNoiseDA6    equ $059F        ; $F859F
 KnockNoiseDA7    equ $05A0        ; $F85A0
 KnockEventCount  equ $05A1        ; $F85A1
@@ -1832,7 +1840,7 @@ VssWork6F1       equ $05F1        ; $F85F1
 EepromAddr       equ $05FA        ; $F85FA
 EepromWrite947   equ $05FB        ; $F85FB
 EepromData       equ $05FC        ; $F85FC
-EepromWrite949   equ $05FD        ; $F85FD
+EepromDataLow    equ $05FD        ; $F85FD
 EepromFlags      equ $05FE        ; $F85FE
 ;                 bit 7: EEPROM write requested: EepromData to EepromAddr (callers wait while it is set)
 ;                 bit 6: word write: two bytes to write (set with bit 7 by NvWriteRequest, SriMileageStore)
@@ -1842,7 +1850,7 @@ EepromFlags      equ $05FE        ; $F85FE
 ;                 bit 2: bus message $91 write request, second kind (BusEepromWrite -> EepromWriteQueue)
 ;                 bit 1: A/B 128 KiB: readback-table work pending; EepromWrite94B is a table byte offset, not a retry count (other ROMs not independently reviewed)
 ;                 bit 0: legacy interpretation: write started / waiting; not established by reviewed A/B EepromWriteService
-EepromWrite94B   equ $05FF        ; $F85FF
+EepromReadbackTableOffset equ $05FF        ; $F85FF
 Count191ms       equ $0600        ; $F8600
 RunTime          equ $0601        ; $F8601
 MonStartDelay    equ $0602        ; $F8602
