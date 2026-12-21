@@ -3006,8 +3006,8 @@ EgrSpark:
 
 ;---------------------------------------------------------------------------------------------------
 ; CoolantSparkMap ($19DC): 3D table, 9 rows x 9 columns, signed
-; Spark change against MAP (rows) and coolant (columns), signed; read here with another input than in 05293190AC, so the x unit is not carried
-; columns: raw, rows: pos256, values: spark (units: docs/en/calibration.md)
+; Spark change against MAP (rows) and coolant (columns), signed; input CoolantTemp
+; columns: tempc, rows: pos256, values: spark (units: docs/en/calibration.md)
 ; Inputs: result of Lookup2D x CoolantTemp
 ; Read at $1DC96
 ;---------------------------------------------------------------------------------------------------
@@ -3067,8 +3067,8 @@ AfterStartSparkRpmBand:
 
 ;---------------------------------------------------------------------------------------------------
 ; AfterStartSparkCoolant ($1A82): 2D table, 10 points, unsigned
-; Spark change after start against the coolant temperature at start, into AfterStartSparkStart; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: spark (units: docs/en/calibration.md)
+; Spark change after start against the coolant temperature at start, into AfterStartSparkStart; input StartCoolantTemp2
+; x: tempc, y: spark (units: docs/en/calibration.md)
 ; Inputs: StartCoolantTemp2
 ; Read at $1D962
 ;---------------------------------------------------------------------------------------------------
@@ -3080,8 +3080,8 @@ AfterStartSparkCoolant:
 
 ;---------------------------------------------------------------------------------------------------
 ; AfterStartSparkCoolantWeight ($1A98): 2D table, 5 points, unsigned
-; Weight of AfterStartSparkMapRpm against coolant; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: mult256 (units: docs/en/calibration.md)
+; Weight of AfterStartSparkMapRpm against coolant; input CoolantTemp
+; x: tempc, y: mult256 (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $1DA6C
 ;---------------------------------------------------------------------------------------------------
@@ -3341,13 +3341,13 @@ TipInRetardEnd:
         dc.b    $00                                      ; Tip-in retard: value below which it ends
 
 ;---------------------------------------------------------------------------------------------------
-; TipInRetardAirScale ($1C7E): 2D table, 1 points, unsigned
-; Tip-in spark retard: air temperature to row position; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: pos256 (units: docs/en/calibration.md)
+; TipInRetard ($1C7E): 2D table, 1 points, unsigned
+; Tip-in spark retard against throttle rise above its filtered value (ThrottleRise); 2D here (the 3D table of 05293190AC also has an air-temperature row scale, which this family does not have). Replaced by TipInRetardKnock while KnockRetard is non-zero (as in 05293190AC). Carried over as TipInRetardAirScale before 2026-12-21
+; x: raw, y: spark (units: docs/en/calibration.md)
 ; Inputs: ThrottleRise
 ; Read at $1DBDA
 ;---------------------------------------------------------------------------------------------------
-TipInRetardAirScale:
+TipInRetard:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,0                                    ; x, y
 
@@ -3386,11 +3386,13 @@ TipInRetardEndKnock:
         dc.b    $02                                      ; As TipInRetardEnd while a knock retard is applied
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1C9B ($1C9B): 2D table, 1 points, unsigned
+; TipInRetardKnock ($1C9B): 2D table, 1 points, unsigned
+; As TipInRetard while KnockRetard is non-zero (as in 05293190AC)
+; x: raw, y: spark (units: docs/en/calibration.md)
 ; Inputs: ThrottleRise
 ; Read at $1DBDA
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1C9B:
+TipInRetardKnock:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,0                                    ; x, y
 
@@ -3567,8 +3569,8 @@ SurgeJerkThreshold:
 
 ;---------------------------------------------------------------------------------------------------
 ; SurgeRetardCoolantFactor ($1D6A): 2D table, 3 points, unsigned
-; Driveline surge spark control: factor on the retard against coolant; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: mult256 (units: docs/en/calibration.md)
+; Driveline surge spark control: factor on the retard against coolant; input CoolantTemp
+; x: tempc, y: mult256 (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $1E2CA, $1E350
 ;---------------------------------------------------------------------------------------------------
@@ -7237,8 +7239,8 @@ DwellRpmScale:
 
 ;---------------------------------------------------------------------------------------------------
 ; DwellVoltsScale ($42D3): 2D table, 9 points, unsigned
-; Battery voltage to row position of DwellTime; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: pos256 (units: docs/en/calibration.md)
+; Battery voltage to row position of DwellTime; input BatteryVolts2
+; x: volt16, y: pos256 (units: docs/en/calibration.md)
 ; Inputs: BatteryVolts2
 ; Read at $1DF10
 ;---------------------------------------------------------------------------------------------------

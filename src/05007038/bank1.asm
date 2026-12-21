@@ -20913,10 +20913,10 @@ L1DBBC:
         CBA
         BCS     L1DBEE
         LDAA    >ThrottleRise,Z
-        LDX     #TipInRetardAirScale
+        LDX     #TipInRetard
         LDAB    >KnockRetard,Z
         BEQ     L1DBDA
-        LDX     #Tab2D_1C9B
+        LDX     #TipInRetardKnock
 L1DBDA:
         JSR     Lookup2D
         BRCLR   >Options0330,#$01,L1DC68                 ; bit 0: tip-in retard hold (TipInRetardHold)

@@ -952,8 +952,8 @@
   "19DC": {
    "name": "CoolantSparkMap",
    "category": "Spark",
-   "desc": "Spark change against MAP (rows) and coolant (columns), signed; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Spark change against MAP (rows) and coolant (columns), signed; input CoolantTemp",
+   "x": "tempc",
    "y": "pos256",
    "z": "spark",
    "auto": false
@@ -978,16 +978,16 @@
   "1A82": {
    "name": "AfterStartSparkCoolant",
    "category": "Spark",
-   "desc": "Spark change after start against the coolant temperature at start, into AfterStartSparkStart; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Spark change after start against the coolant temperature at start, into AfterStartSparkStart; input StartCoolantTemp2",
+   "x": "tempc",
    "y": "spark",
    "auto": false
   },
   "1A98": {
    "name": "AfterStartSparkCoolantWeight",
    "category": "Spark",
-   "desc": "Weight of AfterStartSparkMapRpm against coolant; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Weight of AfterStartSparkMapRpm against coolant; input CoolantTemp",
+   "x": "tempc",
    "y": "mult256",
    "auto": false
   },
@@ -1115,11 +1115,11 @@
    "auto": false
   },
   "1C7E": {
-   "name": "TipInRetardAirScale",
+   "name": "TipInRetard",
    "category": "Spark",
-   "desc": "Tip-in spark retard: air temperature to row position; read here with another input than in 05293190AC, so the x unit is not carried",
+   "desc": "Tip-in spark retard against throttle rise above its filtered value (ThrottleRise); 2D here (the 3D table of 05293190AC also has an air-temperature row scale, which this family does not have). Replaced by TipInRetardKnock while KnockRetard is non-zero (as in 05293190AC). Carried over as TipInRetardAirScale before 2026-12-21",
    "x": "raw",
-   "y": "pos256",
+   "y": "spark",
    "auto": false
   },
   "1CAD": {
@@ -1199,8 +1199,8 @@
   "1D6A": {
    "name": "SurgeRetardCoolantFactor",
    "category": "Spark",
-   "desc": "Driveline surge spark control: factor on the retard against coolant; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Driveline surge spark control: factor on the retard against coolant; input CoolantTemp",
+   "x": "tempc",
    "y": "mult256",
    "auto": false
   },
@@ -2391,8 +2391,8 @@
   "42D3": {
    "name": "DwellVoltsScale",
    "category": "Spark",
-   "desc": "Battery voltage to row position of DwellTime; read here with another input than in 05293190AC, so the x unit is not carried",
-   "x": "raw",
+   "desc": "Battery voltage to row position of DwellTime; input BatteryVolts2",
+   "x": "volt16",
    "y": "pos256",
    "auto": false
   },
@@ -2475,6 +2475,14 @@
    "desc": "Factor on the warm-up enrichment against rpm",
    "x": "rpm32",
    "y": "mult256",
+   "auto": false
+  },
+  "1C9B": {
+   "name": "TipInRetardKnock",
+   "category": "Spark",
+   "desc": "As TipInRetard while KnockRetard is non-zero (as in 05293190AC)",
+   "x": "raw",
+   "y": "spark",
    "auto": false
   }
  },

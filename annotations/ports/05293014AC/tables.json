@@ -971,11 +971,11 @@
    "auto": false
   },
   "19D0": {
-   "name": "TipInRetardAirScale",
+   "name": "TipInRetard",
    "category": "Spark",
-   "desc": "Tip-in spark retard: air temperature to row position; read here with another input than in 05293190AC, so the x unit is not carried",
+   "desc": "Tip-in spark retard against throttle rise above its filtered value (ThrottleRise); 2D here (the 3D table of 05293190AC also has an air-temperature row scale, which this family does not have). Replaced by TipInRetardKnock while KnockRetard bit 7 is set. Carried over as TipInRetardAirScale before 2026-12-21",
    "x": "raw",
-   "y": "pos256",
+   "y": "spark",
    "auto": false
   },
   "1BBB": {
@@ -2179,6 +2179,14 @@
    "desc": "Weight of FuelTrimAdjust against MAP; the product goes to $06C6 here",
    "x": "kpa",
    "y": "mult256",
+   "auto": false
+  },
+  "19ED": {
+   "name": "TipInRetardKnock",
+   "category": "Spark",
+   "desc": "As TipInRetard while KnockRetard bit 7 is set",
+   "x": "raw",
+   "y": "spark",
    "auto": false
   }
  },

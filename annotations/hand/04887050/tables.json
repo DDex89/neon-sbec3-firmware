@@ -316,6 +316,30 @@
    "x": "kpa",
    "y": "mult256",
    "auto": false
+  },
+  "19B8": {
+   "name": "TipInRetard",
+   "category": "Spark",
+   "desc": "Tip-in spark retard against throttle rise above its filtered value (ThrottleRise); 2D here (the 3D table of 05293190AC also has an air-temperature row scale, which this family does not have). Replaced by TipInRetardKnock while KnockRetard bit 7 is set. Carried over as TipInRetardAirScale before 2026-12-21",
+   "x": "raw",
+   "y": "spark",
+   "auto": false
+  },
+  "19D5": {
+   "name": "TipInRetardKnock",
+   "category": "Spark",
+   "desc": "As TipInRetard while KnockRetard bit 7 is set",
+   "x": "raw",
+   "y": "spark",
+   "auto": false
+  },
+  "1A1F": {
+   "name": "AfterStartSparkCoolantWeight",
+   "category": "Spark",
+   "desc": "Weight of AfterStartSparkMapRpm against coolant; input CoolantTemp",
+   "x": "tempc",
+   "y": "mult256",
+   "auto": false
   }
  },
  "scalars": {

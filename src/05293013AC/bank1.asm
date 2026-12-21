@@ -6533,10 +6533,10 @@ L146C6:
         CBA
         BCS     L146F6
         LDAA    >ThrottleRise,Z
-        LDX     #TipInRetardAirScale
+        LDX     #TipInRetard
         LDAB    >KnockRetard,Z
         BPL     L146E4
-        LDX     #Tab2D_19ED
+        LDX     #TipInRetardKnock
 L146E4:
         JSR     Lookup2D
         BRCLR   >Options0325,#$01,L14770                 ; bit 0: tip-in retard hold (TipInSparkControl)

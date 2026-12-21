@@ -18237,10 +18237,10 @@ L1C564:
         CBA
         BCS     L1C594
         LDAA    >ThrottleRise,Z
-        LDX     #TipInRetardAirScale
+        LDX     #TipInRetard
         LDAB    >KnockRetard,Z
         BPL     L1C582
-        LDX     #Tab2D_19D5
+        LDX     #TipInRetardKnock
 L1C582:
         JSR     Lookup2D
         BRCLR   >Options0325,#$01,L1C60E                 ; bit 0: tip-in retard hold (TipInSparkControl)

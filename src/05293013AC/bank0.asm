@@ -2758,13 +2758,13 @@ TipInRetardEnd:
         dc.b    $0A                                      ; Tip-in retard: value below which it ends
 
 ;---------------------------------------------------------------------------------------------------
-; TipInRetardAirScale ($19D0): 2D table, 2 points, unsigned
-; Tip-in spark retard: air temperature to row position; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: pos256 (units: docs/en/calibration.md)
+; TipInRetard ($19D0): 2D table, 2 points, unsigned
+; Tip-in spark retard against throttle rise above its filtered value (ThrottleRise); 2D here (the 3D table of 05293190AC also has an air-temperature row scale, which this family does not have). Replaced by TipInRetardKnock while KnockRetard bit 7 is set. Carried over as TipInRetardAirScale before 2026-12-21
+; x: raw, y: spark (units: docs/en/calibration.md)
 ; Inputs: ThrottleRise
 ; Read at $146E4
 ;---------------------------------------------------------------------------------------------------
-TipInRetardAirScale:
+TipInRetard:
         dc.b    2,$80                                    ; points, flags
         dc.b    3,0, 6,10                                ; x, y
 
@@ -2806,11 +2806,13 @@ TipInRetardEndKnock:
         dc.b    $0A                                      ; As TipInRetardEnd while a knock retard is applied
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_19ED ($19ED): 2D table, 2 points, unsigned
+; TipInRetardKnock ($19ED): 2D table, 2 points, unsigned
+; As TipInRetard while KnockRetard bit 7 is set
+; x: raw, y: spark (units: docs/en/calibration.md)
 ; Inputs: ThrottleRise
 ; Read at $146E4
 ;---------------------------------------------------------------------------------------------------
-Tab2D_19ED:
+TipInRetardKnock:
         dc.b    2,$80                                    ; points, flags
         dc.b    3,0, 6,10                                ; x, y
 
