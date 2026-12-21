@@ -1,0 +1,9 @@
+# Group 03 — Fixed-clock Mode 02 stimulus
+
+Base b3bbb65269ea6bd82abd337110031e1f50de88de. Five stock CPU16 runs from reset through model clock 44500000. The test adapter supplies line samples and receive bytes on one fixed timeline across all images. It uses the modeled hardware enables, interrupt mask and vector. No direct firmware calls or firmware-state-based input timing. Transmission is busy for 16000 clocks per byte. Timing is an experimental fixture choice, without physical bus qualification.
+
+Each ROM returned three valid replies (initial, after corrupt checksum, after split request). The corrupted packet and the split packet produced no reply. A 568000-clock gap from byte 3 to byte 4 caused two separate returns to receive readiness. This bounds behavior for the tested gap only. Each run completed 62 SCI interrupts. DTC words were 0443 for 04887050/51, 1495 for 05293013AC/14AC and 0000 for 05269854.
+
+The preserved original runner exits 1 after writing evidence, with 50/55 checks passing. The only failed check on each image applies the 16000-clock SCI slot to the polled handshake byte F7. It was read in state 7 after 20616–22238 clocks before state 8 and before the first SCI interrupt. The separate verifier accepts only this original failure pattern and checks the handshake against those boundaries. It pairs every subsequent byte with a receive interrupt and read in the same slot. All 175 passed with maximum latency 3332 clocks. All five offline audits passed. Historical coverage 417 unchanged, zero new runtime or hardware qualification.
+
+Run from repository root with python tools/qualification/run_group03_irq19.py --rom-dir ROM_DIR --out trace.json and then python tools/qualification/verify_group03_irq19.py trace.json. For archived evidence use originals/G03_IRQ19.json relative to this document. The verifier adds no model sessions.
