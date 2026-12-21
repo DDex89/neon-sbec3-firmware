@@ -31,7 +31,7 @@ NEON_420A synchronisation) stays in ECU-Test-Bench. One copied link points there
 `research/profiles/NEON_SBEC3_RELAY_SEQUENCE.md` → `profiles/NEON_420A_CANDIDATE_01.md` in
 ECU-Test-Bench. Coordination files, the research register and the bench hardware also stay there.
 
-The source files remain in ECU-Test-Bench until the owner accepts this transfer.
+The owner accepted this transfer on 2026-12-22 and both branches were fast-forwarded (neon main f98329e, ReCore dinofuel-128k 4837b9e). The source files remain in ECU-Test-Bench as historical copies; new work goes here.
 
 ### From ReCore (private), branch `dinofuel-128k` at `a92087f769707e9f52d341dcc1f5b2706e021be2`
 
@@ -89,7 +89,7 @@ CPU16. Материалы по оригиналу, которые лежали �
 `research/profiles/NEON_SBEC3_RELAY_SEQUENCE.md` → `profiles/NEON_420A_CANDIDATE_01.md` в
 ECU-Test-Bench. Файлы координации, реестр исследований и аппаратная часть стенда тоже остаются там.
 
-Исходные файлы остаются в ECU-Test-Bench до приёмки переноса владельцем.
+Владелец принял перенос 22.12.2026, обе ветки слиты перемоткой (neon main f98329e, ReCore dinofuel-128k 4837b9e). Исходные файлы остаются в ECU-Test-Bench как исторические копии; новая работа ведётся здесь.
 
 ### Из ReCore (приватный), ветка `dinofuel-128k`, коммит `a92087f769707e9f52d341dcc1f5b2706e021be2`
 
