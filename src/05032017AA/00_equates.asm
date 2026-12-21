@@ -2343,6 +2343,7 @@ AcSensorRaw      equ $0A8B        ; $F8A8B
 AcSensor         equ $0A8C        ; $F8A8C
 KnockChannel1Raw equ $0A8D        ; $F8A8D
 KnockChannel2Raw equ $0A8E        ; $F8A8E
+KnockSignal      equ $0A8F        ; $F8A8F
 KnockThresholdNow equ $0A90        ; $F8A90
 EgrPosition      equ $0A91        ; $F8A91
 FlexSensorRaw    equ $0A92        ; $F8A92
@@ -2697,6 +2698,7 @@ SparkFlags2      equ $0D02        ; $F8D02
 ;                 bit 2: cleared in Isr_GPT_IC1 when the period is long; not set by bit instructions
 ;                 bit 1: low speed and low rpm together (bits 6 and 5): low-speed spark correction (SparkSpeedFlags)
 ;                 bit 0: EGR spark correction applied (EgrSparkCalc, cleared by EgrEnable)
+FlexSparkValue   equ $0D03        ; $F8D03
 KnockRetard      equ $0D04        ; $F8D04
 CalcSparkD06     equ $0D06        ; $F8D06
 CalcSparkD07     equ $0D07        ; $F8D07

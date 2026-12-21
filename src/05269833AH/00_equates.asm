@@ -2138,6 +2138,7 @@ PciFrameCount    equ $0A15        ; $F8A15
 QspiRecoverA16   equ $0A16        ; $F8A16
 PciRxA17         equ $0A17        ; $F8A17
 PciA19           equ $0A19        ; $F8A19
+BusTempRaw3      equ $0A1B        ; $F8A1B
 BattTempBusFlags equ $0A1C        ; $F8A1C
 SkimFlags        equ $0A1E        ; $F8A1E
 ;                 bit 5: SKIM key message received (CcdReceive/PciReceive -> SkimKeyCheck)
@@ -2160,6 +2161,11 @@ BusTxRequest     equ $0A21        ; $F8A21
 ;                 bit 2: switch inputs changed: send them (SwitchInputsRead)
 ;                 bit 1: speed control switch state changed: send it (speed control switch code)
 ;                 bit 0: PCI link data changed: send it (PciLinkCheck)
+PciRxFlags       equ $0A22        ; $F8A22
+;                 bit 4: PCI service: three seconds since key-on passed (PciService); SkimState reads it
+;                 bit 3: spark status message pending, first copy (Isr_GPT_IC4OC5, CamSignalCheck)
+;                 bit 2: spark status message pending, second copy
+;                 bit 1: per-event spark change to report (Isr_GPT_IC4OC5)
 ObdRequestId     equ $0A23        ; $F8A23
 SciObdCount      equ $0A24        ; $F8A24
 SciTimerA25      equ $0A25        ; $F8A25
@@ -2707,6 +2713,7 @@ RpmRateTerm      equ $0D9A        ; $F8D9A
 IdleSparkD9C     equ $0D9C        ; $F8D9C
 IdleSparkD9E     equ $0D9E        ; $F8D9E
 IdleSparkD9F     equ $0D9F        ; $F8D9F
+IdleSparkSteps   equ $0DA0        ; $F8DA0
 IdleSpark        equ $0DA1        ; $F8DA1
 SparkFlags3      equ $0DA2        ; $F8DA2
 ;                 bit 7: spark period at or below $7D00: idle spark range (IdleSparkControl)
@@ -2848,6 +2855,8 @@ IoStatus0A       equ $100A        ; $F900A
 IoStatus0B       equ $100B        ; $F900B
 ;                 bit 5: SCI line status, probably (SciPitService)
 ;                 bit 3: bus transmitter busy: CcdTransmit and the PCI transmit code skip BusTxStart while it is set
+IoIrqEnable      equ $100C        ; $F900C
+;                 bit 3: bus timer interrupt enable (word bit 11; PciTimeoutRestart sets it)
 IoIrqStatus      equ $100E        ; $F900E
 ;                 bit 1: timer event: Isr_IRQ2 counts it in Irq2Counter for the misfire segment times
 IoTimer10        equ $1010        ; $F9010

@@ -9373,7 +9373,7 @@ L28E50:
         ORP     #$00E0
         CLRW    >TMSK1,Z
         BCLRW   >IoCfg18,Z,#$0020
-        BCLRW   $100C,Z,#$0800
+        BCLRW   >IoIrqEnable,Z,#$0800                    ; IoIrqEnable.3: bus timer interrupt enable (word bit 11; PciTimeoutRestart sets it)
         ANDP    #$FF1F
         BSET    >O2HeaterWork,Z,#$80
         BRCLR   >Options032F,#$80,L28ED0                 ; bit 7: upstream O2 sensor 1 fitted (pairs with O2ActiveFlags bits 7/3 and Options033F bit 7)
@@ -13078,7 +13078,7 @@ L2C42C:
         BRSET   >FaultSet12,Z,#$04,L2C468                ; bit 2: P1492
         BRSET   >FaultSet12,Z,#$02,L2C468                ; bit 1: P1493
         BRCLR   >BattTempBusFlags,Z,#$02,L2C468
-        LDAA    $0A1B,Z
+        LDAA    >BusTempRaw3,Z
         LDX     #Thermistor3Curve
         BRCLR   >Options0330,#$04,L2C456                 ; bit 2: alternative battery temperature curve (BattTempCurveAlt)
         LDX     #Thermistor3CurveAlt
@@ -13258,7 +13258,7 @@ L2C624:
         LDAA    >BatteryTempRaw,Z
         BRCLR   >Options0330,#$01,L2C638                 ; bit 0: battery temperature model on (BattTempModelOn); PciReceive also reads it
         BRCLR   >BattTempBusFlags,Z,#$02,L2C666
-        LDAA    $0A1B,Z
+        LDAA    >BusTempRaw3,Z
 L2C638:
         LDY     #$458C
         CMPA    >BatteryTempRawHigh

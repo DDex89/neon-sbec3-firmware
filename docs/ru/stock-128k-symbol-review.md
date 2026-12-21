@@ -182,4 +182,12 @@ IRQ и завершение полного кадра остаются откр�
   IdleRateStep* $2090-$20B4). Не применено: у C остаются EmptyHook08872 и EmptyHook0AE60 (это пустые
   заглушки там, где 04887050 вызывает FlexFactorApply и MtvTiming); общие имена CalcSparkD* у B и C
   расходятся и ждут прохода по именам зажигания.
+- Образы 256 КиБ (решение владельца 21.12.2026, новые ручные файлы `annotations/hand/05269833AH/` и
+  `annotations/hand/05032017AA/`, добавлены в `HAND` в `tools/port.py`): 05269833AH RAM $0A1B
+  BusTempRaw3, $0A22 PciRxFlags, $0DA0 IdleSparkSteps, $100C IoIrqEnable и таблица $21FE
+  AcEngageSparkHoldSensor; 05032017AA RAM $0A8F KnockSignal, $0D03 FlexSparkValue, подпрограммы
+  $0C4A4 DelayLoop и $12AE6 StartPulseCurrent, таблица $09E2 ColdSoakMapScale. Не применено: имя,
+  которое эталон даёт одной таблице, а эти образы читают из нескольких (PartThrottleMapScale),
+  константа в ObdRequestIdSet, совпадающая с адресом таблицы, и пары, где имена есть с обеих сторон
+  (05269833AH $065C EgrMonFlags2 против эталонного Tcc65C, LdpFlags3 против LdpPurgeTestFlags).
 Все образы собираются байт в байт. Меняются только комментарии и имена операндов.

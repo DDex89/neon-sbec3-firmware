@@ -43,9 +43,11 @@ into the code after it.
 **Hand names.** For the images whose code differs most from the reference, the routines the port
 leaves open are named by reading the code: `annotations/hand/05007038/` (also used for
 05293148AA) and `annotations/hand/04887050/` (also 04887051) hold labels, RAM names, bit texts and
-routine notes. `tools/port.py` lays them over the carried-over names (a hand name wins and the
+routine notes; `annotations/hand/05293013AC/` (also 05293014AC) does the same for B, and since
+2026-12-21 `annotations/hand/05269833AH/` and `annotations/hand/05032017AA/` hold the few names that
+code-identical routines prove against the reference (each image only). `tools/port.py` lays them over the carried-over names (a hand name wins and the
 same name elsewhere is dropped), and the chain takes the names of C on to B. In C and A every
-routine now has a name; B still has 56 `Sub_` routines.
+routine now has a name; B still has 3 `Sub_` routines.
 
 A family hand `analysis.json` can add verified `z_not_base` ranges to
 the ported analysis. The generator uses raw Z offsets within those ranges.

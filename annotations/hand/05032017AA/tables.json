@@ -1,0 +1,12 @@
+{
+ "_comment": "Hand annotations for 05032017AA (owner decision 2026-12-21): names proven by code-identical routines against 05293190AC (aligned operands, see docs/en/stock-128k-symbol-review.md). Overrides the carried names; tools/port.py applies them.",
+ "tables": {
+  "09E2": {
+   "name": "ColdSoakMapScale",
+   "category": "Fuel",
+   "x": "kpa",
+   "y": "pos256",
+   "desc": "Same table as 05293190AC $0A68, read by the same code (WarmupFuel); MAP to row position of ColdSoakMapCoolant"
+  }
+ }
+}

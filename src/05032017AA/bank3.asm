@@ -9058,7 +9058,7 @@ EepromPowerDownWrite:
         BEQ     L383EE
         JSR     KickWatchdogsLong
         LDE     #$2710
-        JSR     Sub_0C4A4
+        JSR     DelayLoop
         LDD     >EepromAddr,Z
         JSR     EepromReadByte
         BRSET   >SystemFlags945,Z,#$20,L383FE            ; bit 5: EEPROM transfer on the QSPI in progress (EepromReadByte, EepromPowerDownWrite)

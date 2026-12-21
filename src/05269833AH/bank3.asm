@@ -1258,7 +1258,7 @@ L30CB2:
         BCLR    >CcdBusFlags,Z,#$40                      ; bit 6: byte transmission in progress (BusTxStart, Irq4BusHandler)
         BRA     L30CD2
 L30CC0:
-        BSET    $0A22,Z,#$01
+        BSET    >PciRxFlags,Z,#$01
 L30CC4:
         BSET    >CcdBusFlags,Z,#$10                      ; bit 4: echo mismatch or receive error: arbitration lost (Irq4BusHandler)
         BCLR    >CcdBusFlags,Z,#$20                      ; bit 5: echo of the sent byte matched (Irq4BusHandler)
@@ -1519,7 +1519,7 @@ L3123E:
         LDAA    $00,Y
         BITA    #$20
         BEQ     L31254
-        BSET    $0A22,Z,#$01
+        BSET    >PciRxFlags,Z,#$01
 L31254:
         BITA    #$10
         BEQ     L3125C
@@ -1826,7 +1826,7 @@ L3153E:
         LSRD
         LSRD
         ADCB    #$00
-        STAB    $0A1B,Z
+        STAB    >BusTempRaw3,Z
         BSET    >BattTempBusFlags,Z,#$02
         BCLR    >FaultSet0D,Z,#$02                       ; bit 1: P1698
         CLR     >BusTimeout1,Z
@@ -2766,7 +2766,7 @@ L31DB2:
 ; Called from: Irq2Dispatch
 ;---------------------------------------------------------------------------------------------------
 Sub_31DB4:
-        BCLRW   $100C,Z,#$0800
+        BCLRW   >IoIrqEnable,Z,#$0800                    ; IoIrqEnable.3: bus timer interrupt enable (word bit 11; PciTimeoutRestart sets it)
         BCLR    >PciFlags,Z,#$40
         BCLR    >SystemFlags945,Z,#$01                   ; bit 0: PCI frame timer running, probably (PciTimeoutRestart)
         BRSET   >SystemFlags945,Z,#$80,L31E18            ; bit 7: QSPI transfer running (set by QspiSendFrame, cleared by QspiService)
@@ -2823,7 +2823,7 @@ Sub_31E2C:
         ANDP    #$FEFF
         BRCLR   >IoStatus0B,Z,#$08,L31E5A                ; bit 3: bus transmitter busy: CcdTransmit and the PCI transmit code skip BusTxStart while it is set
         BSET    >PciFlags,Z,#$40
-        BSETW   $100C,Z,#$0800
+        BSETW   >IoIrqEnable,Z,#$0800                    ; IoIrqEnable.3: bus timer interrupt enable (word bit 11; PciTimeoutRestart sets it)
         BRCLR   >IoCtl13,Z,#$08,L31E52
         LDAB    #$03
         TBYK

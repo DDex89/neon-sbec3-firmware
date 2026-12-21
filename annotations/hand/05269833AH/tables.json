@@ -1,0 +1,12 @@
+{
+ "_comment": "Hand annotations for 05269833AH (owner decision 2026-12-21): names proven by code-identical routines against 05293190AC (aligned operands, see docs/en/stock-128k-symbol-review.md). Overrides the carried names; tools/port.py applies them.",
+ "tables": {
+  "21FE": {
+   "name": "AcEngageSparkHoldSensor",
+   "category": "Spark",
+   "x": "raw",
+   "y": "raw",
+   "desc": "Same table as 05293190AC $228A, read by the same code (AcClutchSpark); A/C spark compensation: hold count (AcSparkHold) against the A/C sensor (calibration bit Options0331 bit 7 set)"
+  }
+ }
+}

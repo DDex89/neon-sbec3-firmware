@@ -2182,7 +2182,7 @@ L21C26:
         LDAA    #$06
 L21C38:
         LDE     #$0005
-        JSR     Sub_0C4A4
+        JSR     DelayLoop
         BRSET   $0000,Y,#$02,L21C60
         DECA
         BPL     L21C38
@@ -16471,7 +16471,7 @@ MtvCheck:
 L2FA88:
         ORP     #$00E0
         LDE     #$001E
-        JSR     Sub_0C4A4
+        JSR     DelayLoop
         BRSET   >IoCfg1FL,Z,#$20,L2FAA2                  ; bit 5: manifold tuning valve driver status (MtvCheck)
         BRSET   >IoCfg1FL,Z,#$10,L2FAB6                  ; bit 4: manifold tuning valve driver status (MtvCheck, MtvTiming)
         BRA     L2FAA8

@@ -644,5 +644,7 @@
  "3ECB6": "PurgeVaporLoad",
  "3ED56": "PurgeMonitorArm",
  "3EDDA": "PurgeMonStep",
- "3F800": "SciSecurityReceive"
+ "3F800": "SciSecurityReceive",
+ "0C4A4": "DelayLoop",
+ "12AE6": "StartPulseCurrent"
 }

@@ -117,4 +117,12 @@ it (neon 3d8d8c2, 66102e9 and the family C commit after them):
   IdleRateStep* $2090-$20B4). Not applied: C keeps EmptyHook08872 and EmptyHook0AE60 (they are empty
   stubs where 04887050 calls FlexFactorApply and MtvTiming); the generic CalcSparkD* names differ
   between B and C and wait for a spark naming pass.
+- 256 KiB images (owner decision 2026-12-21, new hand files `annotations/hand/05269833AH/` and
+  `annotations/hand/05032017AA/`, listed in `HAND` of `tools/port.py`): 05269833AH RAM $0A1B
+  BusTempRaw3, $0A22 PciRxFlags, $0DA0 IdleSparkSteps, $100C IoIrqEnable and table $21FE
+  AcEngageSparkHoldSensor; 05032017AA RAM $0A8F KnockSignal, $0D03 FlexSparkValue, routines
+  $0C4A4 DelayLoop and $12AE6 StartPulseCurrent, table $09E2 ColdSoakMapScale. Not applied: names
+  the reference gives one table but these images read from several (PartThrottleMapScale), a
+  constant that equals a table address in ObdRequestIdSet, and pairs where both sides already have
+  names (05269833AH $065C EgrMonFlags2 vs reference Tcc65C, LdpFlags3 vs LdpPurgeTestFlags).
 Every image rebuilds byte for byte. Comments and operand names only.

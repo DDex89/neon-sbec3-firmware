@@ -3143,6 +3143,13 @@
    "x": "raw",
    "y": "raw",
    "auto": false
+  },
+  "09E2": {
+   "name": "ColdSoakMapScale",
+   "category": "Fuel",
+   "x": "kpa",
+   "y": "pos256",
+   "desc": "Same table as 05293190AC $0A68, read by the same code (WarmupFuel); MAP to row position of ColdSoakMapCoolant"
   }
  },
  "scalars": {

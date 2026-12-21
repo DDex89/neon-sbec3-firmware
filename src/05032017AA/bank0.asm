@@ -1810,11 +1810,13 @@ IacBaroScale:
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_09E2 ($09E2): 2D table, 2 points, unsigned
+; ColdSoakMapScale ($09E2): 2D table, 2 points, unsigned
+; Same table as 05293190AC $0A68, read by the same code (WarmupFuel); MAP to row position of ColdSoakMapCoolant
+; x: kpa, y: pos256 (units: docs/en/calibration.md)
 ; Inputs: Map
 ; Read at $10F48
 ;---------------------------------------------------------------------------------------------------
-Tab2D_09E2:
+ColdSoakMapScale:
         dc.b    2,$80                                    ; points, flags
         dc.b    24,0, 121,255                            ; x, y
 
@@ -5650,7 +5652,7 @@ KnockThreshold:
 ; KnockRetardStep ($2D49): 2D table, 2 points, unsigned
 ; Knock retard step against the knock signal above the threshold (KnockSignal minus KnockThresholdNow); the value is multiplied by KnockFirstStepFactor or KnockStepFactor
 ; x: raw, y: raw (units: docs/en/calibration.md)
-; Inputs: $0A8F,Z
+; Inputs: KnockSignal
 ; Read at $1F5CC
 ;---------------------------------------------------------------------------------------------------
 KnockRetardStep:
@@ -11069,7 +11071,7 @@ Isr_GPT_IC3:
         ORP     #$00E0
         PSHM    D,E,X,Y,K
         LDE     #$0010
-        JSR     Sub_0C4A4
+        JSR     DelayLoop
         BRSET   >PORTGP,Z,#$04,L08332                    ; bit 2: GPT port pin 2 level (IC3)
         INC     >DistancePulses,Z
         INCW    >Vss052,Z
@@ -11456,7 +11458,7 @@ L084FE:
         LSRA
         STAA    >IacStepper31C,Z
         LDE     #$0020
-        JSR     Sub_0C4A4
+        JSR     DelayLoop
         CLRW    >IoCtl04,Z
         RTS
 
@@ -14876,10 +14878,10 @@ L0C480:
         dc.b    $27,$F7
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_0C4A4 ($0C4A4)
+; DelayLoop ($0C4A4)
 ; Called from: Isr_GPT_IC3, IacStepperDrive, Reset, OutputDriverCheck, MtvCheck, EepromPowerDownWrite (10 calls)
 ;---------------------------------------------------------------------------------------------------
-Sub_0C4A4:
+DelayLoop:
         BRCLR   >Options032E,#$02,L0C4BE
         SUBE    #$0002
         BLS     L0C4BC
@@ -16346,7 +16348,7 @@ L0D572:
         STAA    >O2DownBank1Raw,Z
         JSR     KickWatchdogsLong
         LDE     #$0BB8
-        JSR     Sub_0C4A4
+        JSR     DelayLoop
         LDAA    >PORTF0,Z
         ANDA    #$1F
         ORAA    #$C0
@@ -16380,7 +16382,7 @@ L0D614:
         BCLRW   >IoCtl12,Z,#$0800
         JSR     KickWatchdogsLong
         LDE     #$3A98
-        JSR     Sub_0C4A4
+        JSR     DelayLoop
         LDAA    >PORTF0,Z
         ANDA    #$1F
         ORAA    #$C0
@@ -16408,7 +16410,7 @@ L0D66E:
         BCLRW   >IoCtl12,Z,#$1000
         JSR     KickWatchdogsLong
         LDE     #$3A98
-        JSR     Sub_0C4A4
+        JSR     DelayLoop
         LDAA    >PORTF0,Z
         ANDA    #$1F
         ORAA    #$80
@@ -16478,7 +16480,7 @@ L0D730:
         JSR     KickWatchdogsLong
         JSR     QspiWaitIdle
         LDE     #$001E
-        JSR     Sub_0C4A4
+        JSR     DelayLoop
         JSR     QspiWaitIdle
         LDD     >RR0,Z
         STD     >OutputStatusWord,Z
@@ -16493,7 +16495,7 @@ L0D730:
         LDD     #$F000
         STD     >IoCtl04,Z
         LDE     #$0050
-        JSR     Sub_0C4A4
+        JSR     DelayLoop
         CLRW    >IoCtl04,Z
         LDAA    <SystemFlags00A,Z
         ADDA    #$40

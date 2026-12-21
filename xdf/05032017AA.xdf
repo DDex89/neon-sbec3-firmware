@@ -2630,10 +2630,9 @@
   </XDFAXIS>
  </XDFTABLE>
  <XDFTABLE uniqueid="0x148" flags="0x0">
-  <title>Tab2D_09E2</title>
-  <description>$09E2, 2D; inputs: Map</description>
-  <CATEGORYMEM index="0" category="10" />
-  <CATEGORYMEM index="1" category="13" />
+  <title>ColdSoakMapScale</title>
+  <description>Same table as 05293190AC $0A68, read by the same code (WarmupFuel); MAP to row position of ColdSoakMapCoolant $09E2, 2D; inputs: Map</description>
+  <CATEGORYMEM index="0" category="2" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -2658,7 +2657,7 @@
   </XDFAXIS>
   <XDFAXIS id="z">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x9E5" mmedelementsizebits="8" mmedrowcount="2" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
-   <units />
+   <units>position 0-255</units>
    <decimalpl>0</decimalpl>
    <outputtype>1</outputtype>
    <MATH equation="X">
@@ -4870,7 +4869,7 @@
    </MATH>
   </XDFAXIS>
   <XDFAXIS id="y" uniqueid="0x0">
-   <units>kPa (rows set by Tab2D_09E2)</units>
+   <units>kPa (rows set by ColdSoakMapScale)</units>
    <indexcount>5</indexcount>
    <outputtype>4</outputtype>
    <DALINK index="0" />
@@ -10170,7 +10169,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x20C" flags="0x0">
   <title>KnockRetardStep</title>
-  <description>Knock retard step against the knock signal above the threshold (KnockSignal minus KnockThresholdNow); the value is multiplied by KnockFirstStepFactor or KnockStepFactor $2D49, 2D; inputs: $0A8F,Z</description>
+  <description>Knock retard step against the knock signal above the threshold (KnockSignal minus KnockThresholdNow); the value is multiplied by KnockFirstStepFactor or KnockStepFactor $2D49, 2D; inputs: KnockSignal</description>
   <CATEGORYMEM index="0" category="26" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />

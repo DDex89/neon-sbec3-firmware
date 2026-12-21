@@ -4828,11 +4828,13 @@ IacAcBusDelay:
         dc.b    $00                                      ; A/C idle bump: delay (IacAcBusTimer) after the transmission module message $DC sets BusFlags9CE bits 6-7; only with EquipmentFlags bit 5 and Options033A bit 3. That these bits are an A/C request is not proven
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_21FE ($21FE): 2D table, 1 points, unsigned
+; AcEngageSparkHoldSensor ($21FE): 2D table, 1 points, unsigned
+; Same table as 05293190AC $228A, read by the same code (AcClutchSpark); A/C spark compensation: hold count (AcSparkHold) against the A/C sensor (calibration bit Options0331 bit 7 set)
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: AcSensor
 ; Read at $1D9A6
 ;---------------------------------------------------------------------------------------------------
-Tab2D_21FE:
+AcEngageSparkHoldSensor:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,0                                    ; x, y
 
@@ -9630,7 +9632,7 @@ ThermistorHot:
 ; Thermistor3Curve ($7061): 2D table, 10 points, unsigned
 ; ADC counts of a third thermistor input (BatteryTempRaw or BusTempRaw3) to temperature, into Temp3
 ; x: raw, y: tempc (units: docs/en/calibration.md)
-; Inputs: BatteryTempRaw; $0A1B,Z
+; Inputs: BatteryTempRaw; BusTempRaw3
 ; Read at $0D9BC, $2C456, $2C48A
 ;---------------------------------------------------------------------------------------------------
 Thermistor3Curve:
@@ -9643,7 +9645,7 @@ Thermistor3Curve:
 ; Thermistor3CurveAlt ($7077): 2D table, 7 points, unsigned
 ; Alternative curve for the third thermistor input, chosen by calibration bit Options0330 bit 2
 ; x: raw, y: tempc (units: docs/en/calibration.md)
-; Inputs: BatteryTempRaw; $0A1B,Z
+; Inputs: BatteryTempRaw; BusTempRaw3
 ; Read at $0D9BC, $2C456, $2C48A
 ;---------------------------------------------------------------------------------------------------
 Thermistor3CurveAlt:
@@ -13179,14 +13181,14 @@ L0AEDC:
         LDE     #$0033
         STE     >ResetCheckCode,Z
 L0AEF4:
-        LDD     $100C,Z
+        LDD     >IoIrqEnable,Z
         ANDD    #$F7FF
         CPD     #$0003
         BEQ     L0AF10
         BRSET   >Options032E,#$04,L0AF0C                 ; bit 2: PCI bus (SAE J1850 VPW) instead of CCD: PciReceive / PciPitTick run instead of CcdReceive / CcdTransmit
         LDD     #$0803
 L0AF0C:
-        STD     $100C,Z
+        STD     >IoIrqEnable,Z
 L0AF10:
         ORP     #$00E0
         LDD     #$C01B
@@ -15420,7 +15422,7 @@ L0D318:
         BRSET   >Options032E,#$04,L0D344                 ; bit 2: PCI bus (SAE J1850 VPW) instead of CCD: PciReceive / PciPitTick run instead of CcdReceive / CcdTransmit
         LDD     #$0803
 L0D344:
-        STD     $100C,Z
+        STD     >IoIrqEnable,Z
         LDD     #$4089
         STD     >QSMCR,Z
         LDAA    #$1B
@@ -17499,8 +17501,8 @@ L0EBEC:
 ;---------------------------------------------------------------------------------------------------
 BusTimeoutCheck:
         BRSET   >PciFlags3,Z,#$04,L0ECFE                 ; bit 2: PCI message $28 received (PciReceive); read by BusTimeoutCheck
-        BRCLR   $0A22,Z,#$01,L0EC02
-        BCLR    $0A22,Z,#$01
+        BRCLR   >PciRxFlags,Z,#$01,L0EC02
+        BCLR    >PciRxFlags,Z,#$01
         LBRA    L0ECFE
 L0EC02:
         BRCLR   >EngineStateFlags,Z,#$80,L0ECFE          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)

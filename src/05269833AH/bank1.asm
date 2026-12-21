@@ -13387,7 +13387,7 @@ IacResetLoop:
         ORP     #$00E0
         CLRW    >TMSK1,Z
         BCLRW   >IoCfg18,Z,#$0020
-        BCLRW   $100C,Z,#$0800
+        BCLRW   >IoIrqEnable,Z,#$0800                    ; IoIrqEnable.3: bus timer interrupt enable (word bit 11; PciTimeoutRestart sets it)
         ANDP    #$FF1F
 L1B65C:
         JSR     KickWatchdogsLong
@@ -14734,7 +14734,7 @@ L1D970:
         BRA     L1D9A6
 L1D99E:
         LDAA    >AcSensor,Z
-        LDX     #Tab2D_21FE
+        LDX     #AcEngageSparkHoldSensor
 L1D9A6:
         JSR     Lookup2D
         STAA    <Scratch2,Z
@@ -16001,10 +16001,10 @@ L1E67A:
         BCLR    >SparkFlags3,Z,#$01                      ; bit 0: spark period above $5DC0: low rpm (Isr_GPT_IC1, SparkEventCalc)
 L1E698:
         BRSET   >SparkFlags3,Z,#$20,L1E6B4
-        LDAA    $0DA0,Z
+        LDAA    >IdleSparkSteps,Z
         ADDA    #$01
         SBCA    #$00
-        STAA    $0DA0,Z
+        STAA    >IdleSparkSteps,Z
         CMPA    >IdleSparkRpmRateMax
         BCS     L1E6B4
         BSET    >SparkFlags3,Z,#$20

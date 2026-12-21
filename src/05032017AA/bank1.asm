@@ -1467,7 +1467,7 @@ L10F34:
         LDAA    >Map,Z
         CMPA    $13DB
         BCC     L10F52
-        LDX     #Tab2D_09E2
+        LDX     #ColdSoakMapScale
         JSR     Lookup2D
         LDX     #Tab3D_165D
         BRA     L10F5E
@@ -1844,7 +1844,7 @@ L11308:
         BRCLR   >InjectorIndex,Z,#$01,L11316
         LDE     >FuelPulseBank2,Z
 L11316:
-        JSR     Sub_12AE6
+        JSR     StartPulseCurrent
 L1131A:
         LDAB    >InjectorIndex,Z
 L1131E:
@@ -1918,13 +1918,13 @@ L113D0:
         STAA    >InjectorIndex,Z
         BSET    >FuelEventFlags,Z,#$02                   ; bit 1: start pulse of the second kind done (FuelEventStart, FuelEventSchedule)
         JSR     FinishFuelPulse
-        JSR     Sub_12AE6
+        JSR     StartPulseCurrent
 L113E0:
         LDAA    >CylinderIndex,Z
         STAA    >InjectorIndex,Z
         JSR     FinishFuelPulse
         BRSET   >FuelEventFlags,Z,#$04,L113F6            ; bit 2: start pulse of the first kind done (FuelEventStart, FuelEventSchedule)
-        JSR     Sub_12AE6
+        JSR     StartPulseCurrent
 L113F6:
         LDAA    #$28
         CMPA    >FuelEventHoldCount,Z
@@ -1965,7 +1965,7 @@ L11446:
         LDAA    >CylinderIndex,Z
         STAA    >InjectorIndex,Z
         JSR     FinishFuelPulse
-        JSR     Sub_12AE6
+        JSR     StartPulseCurrent
 L11460:
         LDAA    >CylinderIndex,Z
         INCA
@@ -1980,7 +1980,7 @@ L1146E:
         LBNE    L11518
         BRSET   >FuelEventFlags,Z,#$02,L11518            ; bit 1: start pulse of the second kind done (FuelEventStart, FuelEventSchedule)
         BSET    >FuelEventFlags,Z,#$02                   ; bit 1: start pulse of the second kind done (FuelEventStart, FuelEventSchedule)
-        JSR     Sub_12AE6
+        JSR     StartPulseCurrent
         JMP     L11518
 L11492:
         LDAA    >CylinderIndex,Z
@@ -2014,7 +2014,7 @@ L114D2:
         BEQ     L114F0
         EMUL
 L114F0:
-        JSR     Sub_12AE6
+        JSR     StartPulseCurrent
         BRA     L11504
 L114F6:
         LDE     >FuelPulseBank1,Z
@@ -2022,14 +2022,14 @@ L114F6:
         BEQ     L11500
         EMUL
 L11500:
-        JSR     Sub_12AE6
+        JSR     StartPulseCurrent
 L11504:
         LDAA    >FuelEventHold
         STAA    >FuelEventHoldCount,Z
         JMP     L11522
 L11510:
         BSET    >FuelEventFlags,Z,#$04                   ; bit 2: start pulse of the first kind done (FuelEventStart, FuelEventSchedule)
-        JSR     Sub_12AE6
+        JSR     StartPulseCurrent
 L11518:
         BRCLR   >FuelEventFlags,Z,#$08,L11522            ; bit 3: start pulse hold running (FuelEventHold, FuelEventSchedule)
         BCLR    >FuelEventFlags,Z,#$F8                   ; bit 7: first reference event after start: start pulses pending (Isr_GPT_IC1, FuelEventSchedule); bit 3: start pulse hold running (FuelEventHold, FuelEventSchedule)
@@ -2038,14 +2038,14 @@ L11522:
 
 ;---------------------------------------------------------------------------------------------------
 ; Sub_11524 ($11524)
-; Called from: Sub_12AE6 (2 calls)
+; Called from: StartPulseCurrent (2 calls)
 ;---------------------------------------------------------------------------------------------------
 Sub_11524:
         LDAB    >InjectorIndex,Z
 
 ;---------------------------------------------------------------------------------------------------
 ; StartInjectorPulse ($11528)
-; Called from: FuelEventStart, FuelEventSchedule, FuelEventCalc, InjectorSequence, Sub_12AE6 (16 calls)
+; Called from: FuelEventStart, FuelEventSchedule, FuelEventCalc, InjectorSequence, StartPulseCurrent (16 calls)
 ;---------------------------------------------------------------------------------------------------
 StartInjectorPulse:
         CMPB    >InjectorKillCyl1,Z
@@ -4048,7 +4048,7 @@ L12A0E:
 
 ;---------------------------------------------------------------------------------------------------
 ; CylinderBit ($12A72)
-; Called from: Isr_GPT_IC4OC5, Sub_12AE6 (3 calls)
+; Called from: Isr_GPT_IC4OC5, StartPulseCurrent (3 calls)
 ;---------------------------------------------------------------------------------------------------
 CylinderBit:
         PSHM    X,K
@@ -4101,10 +4101,10 @@ L12AE4:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_12AE6 ($12AE6)
+; StartPulseCurrent ($12AE6)
 ; Called from: FuelEventStart, FuelEventSchedule (8 calls)
 ;---------------------------------------------------------------------------------------------------
-Sub_12AE6:
+StartPulseCurrent:
         PSHM    E
         BRCLR   >FuelModeFlags,Z,#$08,L12B44             ; bit 3: per-event spark/fuel history to be updated (set in Isr_GPT_IC4OC5, cleared by EventTableCheck)
         LDAA    >InjectorIndex,Z
@@ -15288,7 +15288,7 @@ L1D00C:
         JSR     DwellLookup
 L1D016:
         JSR     CalcBaseSpark
-        STAA    $0D03,Z
+        STAA    >FlexSparkValue,Z
         JSR     SparkCoolantCorr
         STAA    $0D0E,Z
         JSR     FlexSparkCalc
@@ -15319,7 +15319,7 @@ L1D016:
         BRCLR   >SparkFlags3,Z,#$01,L1D094               ; bit 0: spark period above $5DC0: low rpm (Isr_GPT_IC1, SparkEventCalc)
         JSR     IdleSparkCalc
 L1D094:
-        LDAB    $0D03,Z
+        LDAB    >FlexSparkValue,Z
         SXT
         TDE
         LDAB    $0D05,Z
@@ -15587,7 +15587,7 @@ L1D32E:
         LDAA    #$7F
 L1D342:
         ANDP    #$FF1F
-        ADDA    $0D03,Z
+        ADDA    >FlexSparkValue,Z
         BVC     L1D34E
         LDAA    #$7F
 L1D34E:
@@ -16366,7 +16366,7 @@ L1DB64:
         LDAB    >EngineRpm,Z
         LDX     #FlexSparkMapRpm
         JSR     Lookup3D
-        SUBA    $0D03,Z
+        SUBA    >FlexSparkValue,Z
         BMI     L1DB80
         LDAB    $02,Y
         MUL
@@ -18293,7 +18293,7 @@ L1F4DC:
         BCC     L1F4F8
         TBA
 L1F4F8:
-        STAA    $0A8F,Z
+        STAA    >KnockSignal,Z
         LDAA    >RJURR6_L,Z
         TAB
         SUBA    $0404,Z
@@ -18355,7 +18355,7 @@ L1F5A4:
         LDAB    >KnockMapThreshold,Z
         CMPB    >Map,Z
         LBHI    L1F656
-        LDAA    $0A8F,Z
+        LDAA    >KnockSignal,Z
         SUBA    >KnockThresholdNow,Z
         LBCS    L1F656
         LDX     #KnockRetardStep
@@ -18528,7 +18528,7 @@ L1F770:
         BCC     L1F78A
         LDAB    #$FF
 L1F78A:
-        LDAA    $0A8F,Z
+        LDAA    >KnockSignal,Z
         MUL
         ADCA    >Temp4F6,Z
         BCC     L1F798

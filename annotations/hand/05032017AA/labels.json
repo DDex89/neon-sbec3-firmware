@@ -1,0 +1,5 @@
+{
+ "_comment": "Hand annotations for 05032017AA (owner decision 2026-12-21): names proven by code-identical routines against 05293190AC (aligned operands, see docs/en/stock-128k-symbol-review.md). Overrides the carried names; tools/port.py applies them.",
+ "0C4A4": "DelayLoop",
+ "12AE6": "StartPulseCurrent"
+}
