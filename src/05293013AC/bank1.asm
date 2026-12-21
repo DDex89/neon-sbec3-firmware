@@ -4112,7 +4112,7 @@ EgrOutputControl:
         BSET    >EgrMonFlags,Z,#$80                      ; bit 7: cold start: set while the engine is not running and the start coolant is below $0450, cleared when running once O2WarmDelay has ended; EGR stays off while set (EgrOutputControl)
         LBRA    L12D00
 L12BA2:
-        BRCLR   >Options0325,#$40,L12BD2                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrFlowMonitor and others); clear in 05293013AC/14AC. In reviewed 05293013AC, ObdRequest has no direct Options0325 bit 6 entry gate
+        BRCLR   >Options0325,#$40,L12BD2                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrOutputControl and others); clear in 05293013AC/14AC. In reviewed 05293013AC, ObdRequest has no direct Options0325 bit 6 entry gate
         TST     >SystemTestMode,Z
         BNE     L12BD2
         JSR     EgrMonTest
@@ -4140,7 +4140,7 @@ L12BEA:
         BRSET   >EgrMonFlags,Z,#$10,L12D04               ; bit 4: monitor phase 2: EGR output forced off while the second trim sample is taken (EgrMonTest, EgrOutputControl); cleared at the end of each test
         BRSET   >EgrMonFlags,Z,#$04,L12CFA               ; bit 2: monitor phase 1: EGR output forced on while the first trim sample is taken (EgrMonTest, EgrOutputControl); cleared at the end of each test
         BCLR    $028A,Z,#$80
-        BRSET   >Options0325,#$40,L12C20                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrFlowMonitor and others); clear in 05293013AC/14AC. In reviewed 05293013AC, ObdRequest has no direct Options0325 bit 6 entry gate
+        BRSET   >Options0325,#$40,L12C20                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrOutputControl and others); clear in 05293013AC/14AC. In reviewed 05293013AC, ObdRequest has no direct Options0325 bit 6 entry gate
         BRCLR   >MonStatusEgrFlow,Z,#$20,L12C20
         BRCLR   >ControlFlagsC39,Z,#$10,L12C20           ; bit 4: set at reset and by ObdMonitorRecords together with DiagStatusFlags bit 3; cleared by ObdMonitorRecords when DiagModeFlags bit 7 is set and by ClearFaultHistoryAndCurrentState. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.
         BRCLR   >EgrMonFlags,Z,#$20,L12C1C               ; bit 5: EGR monitor finished this drive cycle: passed (EgrMonReset) or test count $264C reached (EgrFlowReport); EgrMonTest does not run while set
@@ -4236,7 +4236,7 @@ L12D08:
 EgrFlowReport:
         CLRW    >EgrMonPhaseTimer,Z
         BCLR    >EgrMonFlags,Z,#$14                      ; bit 4: monitor phase 2: EGR output forced off while the second trim sample is taken (EgrMonTest, EgrOutputControl); cleared at the end of each test; bit 2: monitor phase 1: EGR output forced on while the first trim sample is taken (EgrMonTest, EgrOutputControl); cleared at the end of each test
-        BRSET   >Options0325,#$40,L12D1C                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrFlowMonitor and others); clear in 05293013AC/14AC. In reviewed 05293013AC, ObdRequest has no direct Options0325 bit 6 entry gate
+        BRSET   >Options0325,#$40,L12D1C                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrOutputControl and others); clear in 05293013AC/14AC. In reviewed 05293013AC, ObdRequest has no direct Options0325 bit 6 entry gate
         BCLR    <MonStatusEgrFlow,Z,#$04                 ; bit 2: EGR monitor test running (EgrMonTest); cleared at the end of each test (EgrFlowReport, EgrMonReset)
 L12D1C:
         LDAB    >CalcEngine533,Z
@@ -4249,7 +4249,7 @@ L12D28:
         CLR     >EgrFlow589,Z
         CLR     >CalcEngine533,Z
         BSET    >EgrMonFlags,Z,#$08                      ; bit 3: EGR flow failed: fail count $264B reached (EgrFlowReport); with Options0325 bit 6 set P0401 is reported directly
-        BRSET   >Options0325,#$40,L12D46                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrFlowMonitor and others); clear in 05293013AC/14AC. In reviewed 05293013AC, ObdRequest has no direct Options0325 bit 6 entry gate
+        BRSET   >Options0325,#$40,L12D46                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrOutputControl and others); clear in 05293013AC/14AC. In reviewed 05293013AC, ObdRequest has no direct Options0325 bit 6 entry gate
         BSET    <MonStatusEgrFlow,Z,#$08                 ; bit 3: EGR flow failed: fail count $264B reached (EgrFlowReport, used when Options0325 bit 6 is clear instead of reporting P0401 directly)
         BRA     L12D68
 L12D46:
@@ -4269,7 +4269,7 @@ L12D68:
         CLR     >CalcEngine533,Z
         CLR     >EgrFlow589,Z
         BSET    >EgrMonFlags,Z,#$20                      ; bit 5: EGR monitor finished this drive cycle: passed (EgrMonReset) or test count $264C reached (EgrFlowReport); EgrMonTest does not run while set
-        BRSET   >Options0325,#$40,L12D8C                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrFlowMonitor and others); clear in 05293013AC/14AC. In reviewed 05293013AC, ObdRequest has no direct Options0325 bit 6 entry gate
+        BRSET   >Options0325,#$40,L12D8C                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrOutputControl and others); clear in 05293013AC/14AC. In reviewed 05293013AC, ObdRequest has no direct Options0325 bit 6 entry gate
         BSET    <MonStatusEgrFlow,Z,#$40                 ; bit 6: EGR monitor complete this drive cycle (EgrMonReset, EgrFlowReport)
         LDAB    <MonStatusEgrFlow,Z
         BITB    #$08
@@ -4486,7 +4486,7 @@ EgrMonReset:
         CLR     >EgrFlow589,Z
         BSET    >EgrMonFlags,Z,#$20                      ; bit 5: EGR monitor finished this drive cycle: passed (EgrMonReset) or test count $264C reached (EgrFlowReport); EgrMonTest does not run while set
         BCLR    >EgrMonFlags,Z,#$1C                      ; bit 4: monitor phase 2: EGR output forced off while the second trim sample is taken (EgrMonTest, EgrOutputControl); cleared at the end of each test; bit 3: EGR flow failed: fail count $264B reached (EgrFlowReport); with Options0325 bit 6 set P0401 is reported directly; bit 2: monitor phase 1: EGR output forced on while the first trim sample is taken (EgrMonTest, EgrOutputControl); cleared at the end of each test
-        BRSET   >Options0325,#$40,L12F9C                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrFlowMonitor and others); clear in 05293013AC/14AC. In reviewed 05293013AC, ObdRequest has no direct Options0325 bit 6 entry gate
+        BRSET   >Options0325,#$40,L12F9C                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrOutputControl and others); clear in 05293013AC/14AC. In reviewed 05293013AC, ObdRequest has no direct Options0325 bit 6 entry gate
         BSET    <MonStatusEgrFlow,Z,#$40                 ; bit 6: EGR monitor complete this drive cycle (EgrMonReset, EgrFlowReport)
         BCLR    <MonStatusEgrFlow,Z,#$8C                 ; bit 7: monitor enabled and not complete: EgrMonTest runs only while set; cleared when the start coolant is at or below $2651 and on completion (EgrMonReset, EgrFlowReport); bit 3: EGR flow failed: fail count $264B reached (EgrFlowReport, used when Options0325 bit 6 is clear instead of reporting P0401 directly); bit 2: EGR monitor test running (EgrMonTest); cleared at the end of each test (EgrFlowReport, EgrMonReset)
 L12F9C:
@@ -4507,14 +4507,14 @@ EgrMonTest:
         LDAB    >StartCoolantTemp2,Z
         CMPB    $2651
         BHI     L12FD2
-        BRSET   >Options0325,#$40,L13276                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrFlowMonitor and others); clear in 05293013AC/14AC. In reviewed 05293013AC, ObdRequest has no direct Options0325 bit 6 entry gate
+        BRSET   >Options0325,#$40,L13276                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrOutputControl and others); clear in 05293013AC/14AC. In reviewed 05293013AC, ObdRequest has no direct Options0325 bit 6 entry gate
         BCLR    <MonStatusEgrFlow,Z,#$80                 ; bit 7: monitor enabled and not complete: EgrMonTest runs only while set; cleared when the start coolant is at or below $2651 and on completion (EgrMonReset, EgrFlowReport)
         LBRA    L13276
 L12FD2:
         LDAB    >Count3s,Z
         CMPB    $2653
         LBCS    L13276
-        BRSET   >Options0325,#$40,L12FF0                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrFlowMonitor and others); clear in 05293013AC/14AC. In reviewed 05293013AC, ObdRequest has no direct Options0325 bit 6 entry gate
+        BRSET   >Options0325,#$40,L12FF0                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrOutputControl and others); clear in 05293013AC/14AC. In reviewed 05293013AC, ObdRequest has no direct Options0325 bit 6 entry gate
         BRCLR   >MonStatusEgrFlow,Z,#$80,L13276          ; bit 7: monitor enabled and not complete: EgrMonTest runs only while set; cleared when the start coolant is at or below $2651 and on completion (EgrMonReset, EgrFlowReport)
         BRSET   >DiagStatusFlags,Z,#$01,L13276           ; bit 0: current OBD monitor descriptor condition list at +$0A failed (ObdMonitorMain)
 L12FF0:
@@ -4598,7 +4598,7 @@ L1307A:
         CMPA    $2644
         LBCS    L13276
 L13122:
-        BRSET   >Options0325,#$40,L1312C                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrFlowMonitor and others); clear in 05293013AC/14AC. In reviewed 05293013AC, ObdRequest has no direct Options0325 bit 6 entry gate
+        BRSET   >Options0325,#$40,L1312C                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrOutputControl and others); clear in 05293013AC/14AC. In reviewed 05293013AC, ObdRequest has no direct Options0325 bit 6 entry gate
         BSET    <MonStatusEgrFlow,Z,#$04                 ; bit 2: EGR monitor test running (EgrMonTest); cleared at the end of each test (EgrFlowReport, EgrMonReset)
 L1312C:
         INCW    >EgrMonPhaseTimer,Z
@@ -4714,7 +4714,7 @@ L13276:
         STAA    $02A1,Z
 L132A2:
         BCLR    >EgrMonFlags,Z,#$14                      ; bit 4: monitor phase 2: EGR output forced off while the second trim sample is taken (EgrMonTest, EgrOutputControl); cleared at the end of each test; bit 2: monitor phase 1: EGR output forced on while the first trim sample is taken (EgrMonTest, EgrOutputControl); cleared at the end of each test
-        BRSET   >Options0325,#$40,L132B0                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrFlowMonitor and others); clear in 05293013AC/14AC. In reviewed 05293013AC, ObdRequest has no direct Options0325 bit 6 entry gate
+        BRSET   >Options0325,#$40,L132B0                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrOutputControl and others); clear in 05293013AC/14AC. In reviewed 05293013AC, ObdRequest has no direct Options0325 bit 6 entry gate
         BCLR    <MonStatusEgrFlow,Z,#$04                 ; bit 2: EGR monitor test running (EgrMonTest); cleared at the end of each test (EgrFlowReport, EgrMonReset)
 L132B0:
         CLRA
@@ -6819,7 +6819,7 @@ L149AA:
         LDAB    >EgrMonFlags,Z
         BITB    #$14
         BNE     L149F8
-        BRCLR   >Options0325,#$40,L149DA                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrFlowMonitor and others); clear in 05293013AC/14AC. In reviewed 05293013AC, ObdRequest has no direct Options0325 bit 6 entry gate
+        BRCLR   >Options0325,#$40,L149DA                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrOutputControl and others); clear in 05293013AC/14AC. In reviewed 05293013AC, ObdRequest has no direct Options0325 bit 6 entry gate
         BRSET   >FaultSet04,Z,#$40,L14A2E                ; bit 6: P0401
         BRSET   >FaultSet03,Z,#$02,L14A2E                ; bit 1: P0403
         BRA     L149E8
@@ -21480,7 +21480,7 @@ L1E608:
 L1E60E:
         BSET    >ControlFlags944,Z,#$02                  ; bit 1: QSPI driver output (active low, on when clear) driven by MilRequestControl from Count3s and EngineStateFlags bit 7, probably a timed lamp check; the output is not identified
 L1E612:
-        BRSET   >Options0325,#$40,L1E620                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrFlowMonitor and others); clear in 05293013AC/14AC. In reviewed 05293013AC, ObdRequest has no direct Options0325 bit 6 entry gate
+        BRSET   >Options0325,#$40,L1E620                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrOutputControl and others); clear in 05293013AC/14AC. In reviewed 05293013AC, ObdRequest has no direct Options0325 bit 6 entry gate
         BRSET   <DiagStatusFlags,Z,#$80,L1E670           ; bit 7: fault with a MIL request being processed, probably (ObdFaultProcess, cleared by the MIL status reset)
         BRSET   <DiagStatusFlags,Z,#$08,L1E630           ; bit 3: set by ObdMonitorRecords together with ControlFlagsC39 bit 4, cleared there and by MonitorFlagsClear and ObdResetInit; read by MilRequestControl (not MisfireCount, which uses bit 4)
 L1E620:

@@ -10082,7 +10082,7 @@ L070BE:
         BNE     L07142
         BITB    #$14
         BNE     L07108
-        BRCLR   >Options0325,#$40,L070EA                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrFlowMonitor and others); clear in 05293013AC/14AC. In reviewed 05293013AC, ObdRequest has no direct Options0325 bit 6 entry gate
+        BRCLR   >Options0325,#$40,L070EA                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrOutputControl and others); clear in 05293013AC/14AC. In reviewed 05293013AC, ObdRequest has no direct Options0325 bit 6 entry gate
         BRSET   >FaultSet04,Z,#$40,L07142                ; bit 6: P0401
         BRSET   >FaultSet03,Z,#$02,L07142                ; bit 1: P0403
         BRA     L070F8
@@ -12870,7 +12870,7 @@ L08E54:
         LDX     #O2StartDelayCoolant
         JSR     Lookup2D
         PULM    K,X
-        BRSET   >Options0325,#$40,L08E80                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrFlowMonitor and others); clear in 05293013AC/14AC. In reviewed 05293013AC, ObdRequest has no direct Options0325 bit 6 entry gate
+        BRSET   >Options0325,#$40,L08E80                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrOutputControl and others); clear in 05293013AC/14AC. In reviewed 05293013AC, ObdRequest has no direct Options0325 bit 6 entry gate
         BRCLR   $00B7,Z,#$20,L08E80
         ADDA    >O2ColdTrimHeaterAdder
         BCC     L08E80

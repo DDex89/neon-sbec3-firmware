@@ -18,9 +18,12 @@ GPT register check of HardwareCheck (HwCheckCode). There are three variants of i
 hardware: HardwareCheck calls GptRegisterCheck with Options031D bits 5-6, GptRegisterCheck2 with
 bits 3-4, GptRegisterCheck3 with bits 0-2 or 7.
 
-## 158AE EgrFlowMonitor
-EGR flow monitor (P0401): EgrMonitorTask runs it from the OBD monitor list, EgrMonTest and
-EgrMonCalc measure the change while EGR is switched, EgrFlowReport reports.
+## 158AE EgrOutputControl
+EGR output control (ControlFlags944 bit 2): cold-start hold, rpm/MAP and vacuum/throttle limits
+with hysteresis (EgrMonFlags bit 6); forces the output on or off in the two phases of the EGR flow
+monitor (P0401). With Options0325 bit 6 set it also runs that monitor; otherwise EgrMonitorTask
+runs it from the OBD monitor list. EgrMonTest and EgrMonCalc measure the trim change while EGR is
+switched, EgrFlowReport and EgrMonReset close the test. Was EgrFlowMonitor (carried name).
 
 ## 16F00 FuelSysTooRich1Monitor
 Fuel system monitors, bank 1 and 2, too rich and too lean (FuelSysTooRich1Monitor,

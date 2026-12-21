@@ -8230,8 +8230,11 @@ L158AC:
 ; EgrOutputControl ($158AE)
 ; Called from: Reset
 ;
-; EGR flow monitor (P0401): EgrMonitorTask runs it from the OBD monitor list, EgrMonTest and
-; EgrMonCalc measure the change while EGR is switched, EgrFlowReport reports.
+; EGR output control (ControlFlags944 bit 2): cold-start hold, rpm/MAP and vacuum/throttle limits
+; with hysteresis (EgrMonFlags bit 6); forces the output on or off in the two phases of the EGR flow
+; monitor (P0401). With Options0325 bit 6 set it also runs that monitor; otherwise EgrMonitorTask
+; runs it from the OBD monitor list. EgrMonTest and EgrMonCalc measure the trim change while EGR is
+; switched, EgrFlowReport and EgrMonReset close the test. Was EgrFlowMonitor (carried name).
 ;---------------------------------------------------------------------------------------------------
 EgrOutputControl:
         BRSET   >EngineStateFlags,Z,#$80,L158C8          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
