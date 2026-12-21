@@ -4,7 +4,7 @@
 
 MainLoop calls MainLoopCounters before the phase dispatch in 04887050, 05293013AC, 05007038 and 05293148AA. Exact-ROM tests ran the real counter increment and all 256 dispatch phases on each image. The branch selects FaultPendingAge only at MainLoopCounter = $80, once per regular 256-pass rollover. The two unrelated calls immediately before FaultPendingAge were skipped in the dispatch test. Elapsed time in seconds depends on the main loop on the ECU.
 
-ReportFault increments its pending count toward the descriptor threshold. FaultPendingAge decrements the two active pending counts and clears their IDs at zero. For the separate recovery state used by ReportPass, it increments the age and clears the pair when the incremented value exceeds the descriptor threshold. The 3,047 isolated age cases covered all aligned fault indices on the four images at and around those thresholds. Writes stayed in the six pending and recovery bytes. This mechanism runs periodically within a drive cycle. [Exact-ROM regression script](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_obd_failure_audit.py)
+ReportFault increments its pending count toward the descriptor threshold. FaultPendingAge decrements the two active pending counts and clears their IDs at zero. For the separate recovery state used by ReportPass, it increments the age and clears the pair when the incremented value exceeds the descriptor threshold. The 3,047 isolated age cases covered all aligned fault indices on the four images at and around those thresholds. Writes stayed in the six pending and recovery bytes. This mechanism runs periodically within a drive cycle. [Exact-ROM regression script](../../research/audits/stock/stock_obd_failure_audit.py)
 
 ## Independent OBD qualification mechanism (05293190AC)
 
@@ -34,7 +34,7 @@ SwitchMonitors selects VssMonitor at counter phases $1F, $3F, $5F, $7F, $9F, $BF
 
 The 25 isolated TransMilRequest calls checked its guards and two P0700 paths. The direct branch reached ReportFault without a prior-failure flag when a newly received transmission status satisfied its guards. The exact 05269834AJ and 05032017AA descriptors accepted it and recorded P0700. The other three descriptors rejected it. A separate transmission-status branch entered ObdFaultReport for first-failure qualification.
 
-Run `python patches/spark/v2/stock_obd_reset_retention_audit.py` from ReCore with the five 256 KiB ROMs in `roms/`. [Exact-ROM regression script](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_obd_reset_retention_audit.py)
+Run `python research/audits/stock/stock_obd_reset_retention_audit.py` with the five 256 KiB ROMs in `roms/`. [Exact-ROM regression script](../../research/audits/stock/stock_obd_reset_retention_audit.py)
 
 ## Downstream oxygen and warm activity callers
 
@@ -52,7 +52,7 @@ BodyBusTimeout starts P1698 qualification at timeout count $C8. Only 05269834AJ 
 
 For P0703, the checked BrakeSwitchMonitor failure branch needs Options0340.5 and an enabled FaultTable descriptor. Only 05032017AA passes the option and its P0703 descriptor is disabled. 05269834AJ enables the descriptor and blocks the examined fault branch at the option. The successful-result path clears the paired bits. For P1899, the tested startup state reaches PnSwitchMonitor qualification only on 05269834AJ. A retained prior failure then records P1899. On 05032017AA the descriptor is enabled, Options0333.2 blocks the startup check, and Options0340.6 is clear, disabling the running check.
 
-The local script ran 232 isolated caller invocations, 28 modeled resets and 1,280 phase selections on the five hash-verified ROMs. The model used stock checksum publication, supplied peripheral-ready states, and supplied sensor and bus inputs. [Exact-ROM caller script](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_obd_caller_audit.py)
+The local script ran 232 isolated caller invocations, 28 modeled resets and 1,280 phase selections on the five hash-verified ROMs. The model used stock checksum publication, supplied peripheral-ready states, and supplied sensor and bus inputs. [Exact-ROM caller script](../../research/audits/stock/stock_obd_caller_audit.py)
 
 ## Direct call inventory
 
@@ -90,7 +90,7 @@ For P0460, a fresh baseline captures $6D through $FF on the four enabled ROMs un
 
 SwitchMonitors selects TccMonitor on odd counter phases. On four ROMs the unsigned ratio gate requires a filtered ratio byte below $00. All 256 byte values were exercised, and none reached the P0740 qualification branch. 05269833AH also omits the lock-up enable guard (EquipmentFlags bit 4) at the start of the routine. On 05032017AA the numerical gates admit the supplied states. The branch qualifies a failure after count $03, or marks completion when ratio drop reaches $0403. The P0740 fault descriptor has attributes $03 in all five ROMs, and neither branch recorded P0740. With stock EquipmentInit state, TccEnableUpdate cleared the lock-up enable bit (EquipmentFlags bit 4) on all five. This bit was called the A/C-request bit before 2026-11-29; it enables the PCM torque converter lock-up control, see [open-questions.md](open-questions.md).
 
-The local audit ran 8,926 cases across the five exact ROMs. It includes 3,865 EGR cases, 1,040 TCC caller cases, five lock-up enable controls (TccEnableUpdate), 152 fuel-sender threshold and transition cases, 1,280 fuel baseline samples, 2,560 scheduler phase selections, and 24 modeled warm resets. The tests supply sensor values and intermediate monitor state. [Exact-ROM monitor script](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_obd_monitor_audit.py)
+The local audit ran 8,926 cases across the five exact ROMs. It includes 3,865 EGR cases, 1,040 TCC caller cases, five lock-up enable controls (TccEnableUpdate), 152 fuel-sender threshold and transition cases, 1,280 fuel baseline samples, 2,560 scheduler phase selections, and 24 modeled warm resets. The tests supply sensor values and intermediate monitor state. [Exact-ROM monitor script](../../research/audits/stock/stock_obd_monitor_audit.py)
 
 ## Thermostat, idle speed and power-steering pressure
 
@@ -120,7 +120,7 @@ descriptors are disabled on that ROM.
 
 The audit ran 269 monitor calls, 34 modeled resets, 1,280 dispatch phases
 and five EquipmentInit controls. The tests used supplied inputs and the
-stock routine and reset paths. [Local audit](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_obd_switch_thermal_audit.py)
+stock routine and reset paths. [Local audit](../../research/audits/stock/stock_obd_switch_thermal_audit.py)
 
 ## Cold oxygen activity and slow response
 
@@ -147,11 +147,11 @@ checked paths.
 
 The audit ran 2,867 cold activity, 104 catalyst and 25 idle response cases,
 with 38 modeled resets. Whole-cycle reachability and physical signal timing
-remain open. [Local audit](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_obd_o2_audit.py)
+remain open. [Local audit](../../research/audits/stock/stock_obd_o2_audit.py)
 
 From the ReCore checkout, with the five archived ROMs in `roms/`, run
-`python patches/spark/v2/stock_obd_o2_audit.py` and
-`python patches/spark/v2/stock_obd_switch_thermal_audit.py`.
+`python research/audits/stock/stock_obd_o2_audit.py` and
+`python research/audits/stock/stock_obd_switch_thermal_audit.py`.
 
 ## Upstream warm oxygen activity (P0134)
 
@@ -177,8 +177,8 @@ throughout the five images.
 
 The regression passed 3,400 monitor calls, 1,280 stock main-loop phase
 ticks and ten modeled resets. Run
-`python patches/spark/v2/stock_warm_o2_audit.py` from ReCore with the five
-archived ROMs in `roms/`. [Local audit](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_warm_o2_audit.py)
+`python research/audits/stock/stock_warm_o2_audit.py` with the five
+archived ROMs in `roms/`. [Local audit](../../research/audits/stock/stock_warm_o2_audit.py)
 
 ## Downstream warm oxygen activity (P0140 and P0160)
 
@@ -205,9 +205,9 @@ its channel bit and count until the next observed cleanup call.
 P0160 is disabled in all five images, and 05032017AA also disables P0140.
 The disabled descriptors rejected supplied active test states. The
 regression ran 5,704 monitor calls, 2,048 stock counter steps and 12
-modeled resets. Run `python patches/spark/v2/stock_warm_downstream_o2_audit.py`
+modeled resets. Run `python research/audits/stock/stock_warm_downstream_o2_audit.py`
 from ReCore with the five exact ROMs in `roms/`. Real sensor waveforms and
-drive-cycle timing remain open. [Exact-ROM downstream audit](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_warm_downstream_o2_audit.py)
+drive-cycle timing remain open. [Exact-ROM downstream audit](../../research/audits/stock/stock_warm_downstream_o2_audit.py)
 
 ## Monitor-data EEPROM shadow
 
@@ -244,8 +244,8 @@ The five ROMs passed 150 enable cases, 1,280 monitor-data resets, 6,400
 store cases, 30 serial successes, 100 failed attempts and ten modeled
 restarts. Actual EEPROM persistence and interruption timing remain open.
 
-Run `python patches/spark/v2/stock_obd_eeprom_shadow_audit.py` from ReCore
-with the five archived ROMs in `roms/`. [Exact-ROM EEPROM audit](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_obd_eeprom_shadow_audit.py)
+Run `python research/audits/stock/stock_obd_eeprom_shadow_audit.py`
+with the five archived ROMs in `roms/`. [Exact-ROM EEPROM audit](../../research/audits/stock/stock_obd_eeprom_shadow_audit.py)
 
 ## Fault history and MIL state clearing (05293190AC)
 

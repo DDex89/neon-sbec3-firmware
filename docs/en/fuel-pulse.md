@@ -285,9 +285,9 @@ supplied second-edge state, the $05 option on 05293013AC blocked the setter.
 The $81 option on 05293014AC admitted it with the engine flag, elapsed-count
 and pending-edge guards satisfied. The follow-up below combines those paths
 with supplied capture inputs.
-[Exact-ROM fuel audit](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_fuel_distance_audit.py)
+[Exact-ROM fuel audit](../../research/audits/stock/stock_fuel_distance_audit.py)
 
-From the ReCore checkout, run `python patches/spark/v2/stock_fuel_distance_audit.py`
+Run `python research/audits/stock/stock_fuel_distance_audit.py`
 with `04887050.bin`, `05293013AC.bin` and `05293014AC.bin` in `roms/`.
 
 The follow-up used the same mutable model state for two stock IC4 capture
@@ -313,7 +313,7 @@ two qualifying reference periods.
 The follow-up passed 48 scenarios over both ROMs, three reference periods,
 both P/N values and four initial InjectorIndex values. It supplies cam,
 capture, synchronization and ADC state. The timing and reachability of this
-ordered sequence in an operating vehicle remain open. [Exact-ROM sequence](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_fuel_distance_audit.py)
+ordered sequence in an operating vehicle remain open. [Exact-ROM sequence](../../research/audits/stock/stock_fuel_distance_audit.py)
 
 ### CCD $84 scheduler, local interrupt exclusion, and possible sample loss
 
@@ -350,7 +350,7 @@ values. It verified the first free buffer, the frame and checksum, the fuel
 remainder, and the cleared distance byte. With all three buffers occupied,
 the queue stayed byte-identical after the builder deducted fuel and cleared
 distance. The test kept the transmitter busy to stop before BusTxStart.
-[Exact-ROM queue audit](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_bus_reference_audit.py)
+[Exact-ROM queue audit](../../research/audits/stock/stock_bus_reference_audit.py)
 
 Local mask evidence: CCD builder runs with IPL7; the foreground
 InjectorFuelAccount raises IPL7 before its timer/accumulator RMW;
@@ -374,7 +374,7 @@ supplied release of buffer 1, both paths published `84 01 01 86` at the next
 $84 slot. This second frame carries only fresh fuel and distance counts.
 The model supplies the accepted interrupt frames, ADC-ready state and
 queue release, and holds the transmitter busy. Wire delivery and physical
-timing remain open. [Exact-ROM PIT/IC3 audit](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_bus_reference_audit.py)
+timing remain open. [Exact-ROM PIT/IC3 audit](../../research/audits/stock/stock_bus_reference_audit.py)
 
 ### VSS distance delta versus service-mileage retention (128 KB)
 
@@ -400,7 +400,7 @@ interrupt frames and supplied pin and capture values. A high pin left
 DistancePulses alone. A low pin incremented the byte, including $FF to $00.
 The independent event word and its mileage flag followed the stock $8333
 threshold. Each RTI restored the interrupted context in the frame model.
-[Exact-ROM distance audit](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_fuel_distance_audit.py)
+[Exact-ROM distance audit](../../research/audits/stock/stock_fuel_distance_audit.py)
 
 ## Documentation audit checklist (TODO 118-120)
 

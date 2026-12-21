@@ -132,7 +132,7 @@ ROM также прошёл 32 прогона IC1 и 48 вложенных вх�
 Две другие записи исполнялись на 04887050 и 05293014AC. На 04887051
 и 05293013AC их обходила штатная опция. `MaxStore` сохраняет
 и восстанавливает X через `Scratch0` по $F81F0–$F81F1.
-[Проверка адресов purge](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_purge_ram_domain_audit.py)
+[Проверка адресов purge](../../research/audits/stock/stock_purge_ram_domain_audit.py)
 
 ### Purge при разрешённых прерываниях
 
@@ -143,7 +143,7 @@ $000E < `RefPeriod` < $7F00. Ветки короткого и длинного �
 вектора сброса подтвердили IPL 7 до возврата из purge. В заданном
 тёплом сценарии код сохранил X в `MaxStore`. Холодный сброс
 очистил флаги и обошёл эту подпрограмму.
-[Проверка маски при расчёте оборотов и запуске](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_purge_mask_audit.py)
+[Проверка маски при расчёте оборотов и запуске](../../research/audits/stock/stock_purge_mask_audit.py)
 
 На всех четырёх ROM проверены пять границ между сохранением и
 восстановлением X для обеих баз. В 864 принятых штатных входах
@@ -154,7 +154,7 @@ IC3 или OC2/OC3/OC4. Тесты проверили сохранность а�
 стека при возврате и восстановление 20-битного X. Наблюдавшиеся
 записи прерываний не попадали ни в два байта `Scratch0`, ни
 в диапазон кандидата.
-[Проверка PIT](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_purge_pit_audit.py) · [Проверки остальных прерываний](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_purge_irq_audit.py)
+[Проверка PIT](../../research/audits/stock/stock_purge_pit_audit.py) · [Проверки остальных прерываний](../../research/audits/stock/stock_purge_irq_audit.py)
 
 Ранее проверенный диагностический путь PIT записывает в `Scratch0`
 при активном значении основного цикла. Совпадение этого пути с
@@ -174,7 +174,7 @@ purge требует отдельного доказательства. Новы
 в момент сохранения X. Условия и штатный путь расчёта оборотов
 проверены раздельно. Совпадение диагностического состояния, порядка
 прерываний и самой записи с purge ещё не подтверждено.
-[Проверка периода и блокировки по оборотам](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_purge_mask_audit.py)
+[Проверка периода и блокировки по оборотам](../../research/audits/stock/stock_purge_mask_audit.py)
 
 ## Оставшиеся вычисляемые записи
 
@@ -279,7 +279,7 @@ IPL 3, сочетание IC1 и IRQ4 занимает до 82 байт с уч�
 кадров и диапазона Spark. Возврат проверялся по PC и исходному SP.
 Моменты аппаратного приёма IRQ, повторные исключения и общий предел
 глубины стека ещё открыты.
-[Проверка стека на точных ROM](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_foreground_stack_audit.py)
+[Проверка стека на точных ROM](../../research/audits/stock/stock_foreground_stack_audit.py)
 
 На всех четырёх ROM A/B проверены шесть штатных векторов исключений
 с двумя заданными словами кадра. В 1 728 прогонах код прочитал
@@ -291,7 +291,7 @@ $F87FE при IPL 7. Кадр и диапазон кандидата сохра�
 повторное исключение до переустановки SP и тайминг дальнейшего
 запуска остаются открытыми. Последующая очистка при сбросе по-прежнему
 затрагивает диапазон кандидата.
-[Проверка обработчиков исключений](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_exception_boundary_audit.py) · [Формат кадра CPU16](https://www.nxp.com/docs/en/reference-manual/CPU16RM.pdf#page=384)
+[Проверка обработчиков исключений](../../research/audits/stock/stock_exception_boundary_audit.py) · [Формат кадра CPU16](https://www.nxp.com/docs/en/reference-manual/CPU16RM.pdf#page=384)
 
 Вектор BERR ведёт на $0C6D4 в A и $0C7D4 в B. Декодер насчитал
 30 инструкций до записи SP по $0C746/$0C846. CPU16 сбрасывает

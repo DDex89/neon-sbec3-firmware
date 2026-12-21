@@ -1,0 +1,323 @@
+{
+ "schema": 1,
+ "date": "2026-12-21",
+ "source": {
+  "repository": "DDex89/recore-sbec3",
+  "branch": "migration/stock-to-neon-20261221",
+  "commit": "0da3bf2ba161f3e58dcd7d8c35d9c6a71501a835",
+  "visibility": "private"
+ },
+ "method": "file copy without source history; one usage line updated (modified: true)",
+ "files": [
+  {
+   "destination": "tools/stock_05269854_irq_audit.py",
+   "source_repository": "DDex89/recore-sbec3",
+   "source_commit": "0da3bf2ba161f3e58dcd7d8c35d9c6a71501a835",
+   "source_path": "tools/stock_05269854_irq_audit.py",
+   "git_blob": "66055ba0dd9924d8a20fbf86dde2f77bfb8cc7e8",
+   "sha256": "887276033d82cb6334f757c8ba4fc19d0636f76e1ef3d16f35385e03c33a17e9",
+   "size": 8004,
+   "modified": false
+  },
+  {
+   "destination": "tools/stock_05269854_o2_audit.py",
+   "source_repository": "DDex89/recore-sbec3",
+   "source_commit": "0da3bf2ba161f3e58dcd7d8c35d9c6a71501a835",
+   "source_path": "tools/stock_05269854_o2_audit.py",
+   "git_blob": "df4c73e7451e7b5211c4fb6c3c805c6054b0e285",
+   "sha256": "526c4587d770487932fe0cb43546bd7ecbadc2d7c20354ecf1e88df5e7c93a2f",
+   "size": 2232,
+   "modified": false
+  },
+  {
+   "destination": "tools/stock_05269854_reset_audit.py",
+   "source_repository": "DDex89/recore-sbec3",
+   "source_commit": "0da3bf2ba161f3e58dcd7d8c35d9c6a71501a835",
+   "source_path": "tools/stock_05269854_reset_audit.py",
+   "git_blob": "93c6f84f55519c737e4ae4b90f319a6f4ea14b04",
+   "sha256": "8c783130b1a8f75db2ce434dc19c30dd1cfbf1777075aba408624cec24c834ff",
+   "size": 2185,
+   "modified": false
+  },
+  {
+   "destination": "research/audits/stock/stock_bus_reference_audit.py",
+   "source_repository": "DDex89/recore-sbec3",
+   "source_commit": "0da3bf2ba161f3e58dcd7d8c35d9c6a71501a835",
+   "source_path": "patches/spark/v2/stock_bus_reference_audit.py",
+   "git_blob": "2f0a64351a947cc0ee8f412b3ae8371caeb64e8e",
+   "sha256": "10b731aea78efea357cd6964bfb9006ae5e87f07c8935535a95a2e95e2ef99a2",
+   "size": 9855,
+   "modified": false
+  },
+  {
+   "destination": "research/audits/stock/stock_ccd_receive_audit.py",
+   "source_repository": "DDex89/recore-sbec3",
+   "source_commit": "0da3bf2ba161f3e58dcd7d8c35d9c6a71501a835",
+   "source_path": "patches/spark/v2/stock_ccd_receive_audit.py",
+   "git_blob": "d274c68683eb7733e4ff4f7a87fd105fd1aff2e5",
+   "sha256": "f780065921c6f7a82a6b05c34121f8b0486a63f630179de566fc86b590e4e734",
+   "size": 12983,
+   "modified": false
+  },
+  {
+   "destination": "research/audits/stock/stock_exception_boundary_audit.py",
+   "source_repository": "DDex89/recore-sbec3",
+   "source_commit": "0da3bf2ba161f3e58dcd7d8c35d9c6a71501a835",
+   "source_path": "patches/spark/v2/stock_exception_boundary_audit.py",
+   "git_blob": "b7f95b3ab88355b09e17b0687bbb7ef917bca068",
+   "sha256": "a828f3c55ef740fcf07e10079968c86de513240c3a03d8cb8cbe22506e070db5",
+   "size": 6544,
+   "modified": false
+  },
+  {
+   "destination": "research/audits/stock/stock_foreground_stack_audit.py",
+   "source_repository": "DDex89/recore-sbec3",
+   "source_commit": "0da3bf2ba161f3e58dcd7d8c35d9c6a71501a835",
+   "source_path": "patches/spark/v2/stock_foreground_stack_audit.py",
+   "git_blob": "86209432529699cf2e1f2c04173c37b51e05d0c2",
+   "sha256": "a2a0c1f413a4e3624ad799a233feb9082e207fa8987c3c6a9f97868e22df17bd",
+   "size": 9812,
+   "modified": false
+  },
+  {
+   "destination": "research/audits/stock/stock_freeze_frame_audit.py",
+   "source_repository": "DDex89/recore-sbec3",
+   "source_commit": "0da3bf2ba161f3e58dcd7d8c35d9c6a71501a835",
+   "source_path": "patches/spark/v2/stock_freeze_frame_audit.py",
+   "git_blob": "67385e14f37c9c8feb23a9bf2f82323b541c9e10",
+   "sha256": "d4606f777e999144fffb21e36146ba08ef98f7c0b0a4e57076c1331c51a8d0a0",
+   "size": 9432,
+   "modified": false
+  },
+  {
+   "destination": "research/audits/stock/stock_fuel_distance_audit.py",
+   "source_repository": "DDex89/recore-sbec3",
+   "source_commit": "0da3bf2ba161f3e58dcd7d8c35d9c6a71501a835",
+   "source_path": "patches/spark/v2/stock_fuel_distance_audit.py",
+   "git_blob": "5c1e6fc322a2edd39843ca75350a70723f4c3ebf",
+   "sha256": "93fa9799c3eed6ec1e4295b7e7328db1c03580f6b780bc28ae68f667231bcc98",
+   "size": 16408,
+   "modified": false
+  },
+  {
+   "destination": "research/audits/stock/stock_gpt_clock_audit.py",
+   "source_repository": "DDex89/recore-sbec3",
+   "source_commit": "0da3bf2ba161f3e58dcd7d8c35d9c6a71501a835",
+   "source_path": "patches/spark/v2/stock_gpt_clock_audit.py",
+   "git_blob": "8633fe52530456c77bf66df0ba9522ee24d489ba",
+   "sha256": "05c9f44b655e54c4fcf2e9cbfe4bdb54f223724063e6da428a37e43252edd884",
+   "size": 2740,
+   "modified": false
+  },
+  {
+   "destination": "research/audits/stock/stock_ic1_knock_audit.py",
+   "source_repository": "DDex89/recore-sbec3",
+   "source_commit": "0da3bf2ba161f3e58dcd7d8c35d9c6a71501a835",
+   "source_path": "patches/spark/v2/stock_ic1_knock_audit.py",
+   "git_blob": "1fb73dffe50cb9e3fb32be789f65e539fc54f600",
+   "sha256": "756ba808b6618a819e33df19c4d1d601c9a2b8a8cc56adc455989791d82ec585",
+   "size": 27795,
+   "modified": false
+  },
+  {
+   "destination": "research/audits/stock/stock_knock_foreground_audit.py",
+   "source_repository": "DDex89/recore-sbec3",
+   "source_commit": "0da3bf2ba161f3e58dcd7d8c35d9c6a71501a835",
+   "source_path": "patches/spark/v2/stock_knock_foreground_audit.py",
+   "git_blob": "a6719f61335d39c8dab8a091766df586956ced37",
+   "sha256": "2625f1d0ec01aaa2a3085b3a228e742355e3ee6b11351609b579adf83fb7309a",
+   "size": 12522,
+   "modified": false
+  },
+  {
+   "destination": "research/audits/stock/stock_knock_threshold_audit.py",
+   "source_repository": "DDex89/recore-sbec3",
+   "source_commit": "0da3bf2ba161f3e58dcd7d8c35d9c6a71501a835",
+   "source_path": "patches/spark/v2/stock_knock_threshold_audit.py",
+   "git_blob": "fa291b25185446f53653fd40015f819643c69dd5",
+   "sha256": "5326e455f4950c3de72bc4e903962b1d2068458a93a159187a3bbbcfc8e32470",
+   "size": 8324,
+   "modified": false
+  },
+  {
+   "destination": "research/audits/stock/stock_o2_context_audit.py",
+   "source_repository": "DDex89/recore-sbec3",
+   "source_commit": "0da3bf2ba161f3e58dcd7d8c35d9c6a71501a835",
+   "source_path": "patches/spark/v2/stock_o2_context_audit.py",
+   "git_blob": "187cf618433d4492a7b482b74e069d1751f2914b",
+   "sha256": "8f09e7afd41f1fa2d5c6ce8d2d4f85ece076a8eac405953bd078c64ddecb6ea2",
+   "size": 3888,
+   "modified": false
+  },
+  {
+   "destination": "research/audits/stock/stock_obd_caller_audit.py",
+   "source_repository": "DDex89/recore-sbec3",
+   "source_commit": "0da3bf2ba161f3e58dcd7d8c35d9c6a71501a835",
+   "source_path": "patches/spark/v2/stock_obd_caller_audit.py",
+   "git_blob": "2a00a0019e04f7d50e765c2140059a15d5d78383",
+   "sha256": "006afa9e49003cd8f7d2fe9a7b97ce05f94eabf5165691d3344f5ade64fc98cd",
+   "size": 14969,
+   "modified": false
+  },
+  {
+   "destination": "research/audits/stock/stock_obd_eeprom_shadow_audit.py",
+   "source_repository": "DDex89/recore-sbec3",
+   "source_commit": "0da3bf2ba161f3e58dcd7d8c35d9c6a71501a835",
+   "source_path": "patches/spark/v2/stock_obd_eeprom_shadow_audit.py",
+   "git_blob": "4bb38fa5ec02dfe696ad7d292251f166a02343dc",
+   "sha256": "8e3b4824f726edec8012f6bece5afaf7cf006b2d81365e96d4b40937962d9313",
+   "size": 13850,
+   "modified": false
+  },
+  {
+   "destination": "research/audits/stock/stock_obd_failure_audit.py",
+   "source_repository": "DDex89/recore-sbec3",
+   "source_commit": "0da3bf2ba161f3e58dcd7d8c35d9c6a71501a835",
+   "source_path": "patches/spark/v2/stock_obd_failure_audit.py",
+   "git_blob": "dba027f56466cfef77611a9106f482a6c7aa78c6",
+   "sha256": "5ff1ca427047682461ba1446e4a7866528da837a0f14946f603fd8953ab8a2d5",
+   "size": 12464,
+   "modified": false
+  },
+  {
+   "destination": "research/audits/stock/stock_obd_monitor_audit.py",
+   "source_repository": "DDex89/recore-sbec3",
+   "source_commit": "0da3bf2ba161f3e58dcd7d8c35d9c6a71501a835",
+   "source_path": "patches/spark/v2/stock_obd_monitor_audit.py",
+   "git_blob": "0acd8d976affcf2c70a8cc24bbf01f126aa2c947",
+   "sha256": "6bcb8cec65e2874ffb6129d8cde015d869f1b3b5bbf2871626d3c0ecd6624d63",
+   "size": 22402,
+   "modified": false
+  },
+  {
+   "destination": "research/audits/stock/stock_obd_o2_audit.py",
+   "source_repository": "DDex89/recore-sbec3",
+   "source_commit": "0da3bf2ba161f3e58dcd7d8c35d9c6a71501a835",
+   "source_path": "patches/spark/v2/stock_obd_o2_audit.py",
+   "git_blob": "ca8996f5bf8f00b1ec2c18c306838dc1faa7414b",
+   "sha256": "27bf22a8c46eac03bf57cbfb6b6403efac42885d0bc9a1d143593f27c0aa81b5",
+   "size": 17805,
+   "modified": false
+  },
+  {
+   "destination": "research/audits/stock/stock_obd_reset_retention_audit.py",
+   "source_repository": "DDex89/recore-sbec3",
+   "source_commit": "0da3bf2ba161f3e58dcd7d8c35d9c6a71501a835",
+   "source_path": "patches/spark/v2/stock_obd_reset_retention_audit.py",
+   "git_blob": "11759c31590f9c8aa6c27d1c461334afc6b80736",
+   "sha256": "7efa143123ec4bced02e13ead38da480b4feeed54ee2862566361bcf3ea9b681",
+   "size": 16673,
+   "modified": false
+  },
+  {
+   "destination": "research/audits/stock/stock_obd_switch_thermal_audit.py",
+   "source_repository": "DDex89/recore-sbec3",
+   "source_commit": "0da3bf2ba161f3e58dcd7d8c35d9c6a71501a835",
+   "source_path": "patches/spark/v2/stock_obd_switch_thermal_audit.py",
+   "git_blob": "ebc3bf84380eff21d51c0e8a0164f28b5d38900b",
+   "sha256": "d16830647f4a2a6b49e452599f1c087d037404a37ca178bba8fbcaa329a4666c",
+   "size": 14277,
+   "modified": false
+  },
+  {
+   "destination": "research/audits/stock/stock_power_down_audit.py",
+   "source_repository": "DDex89/recore-sbec3",
+   "source_commit": "0da3bf2ba161f3e58dcd7d8c35d9c6a71501a835",
+   "source_path": "patches/spark/v2/stock_power_down_audit.py",
+   "git_blob": "c4c5b25839881ede25422761679f833cc0219265",
+   "sha256": "35be7f9085a22fa829ff6513ce8f4049a9f436cdf9e437d548d925d74508c42c",
+   "size": 9450,
+   "modified": false
+  },
+  {
+   "destination": "research/audits/stock/stock_purge_irq_audit.py",
+   "source_repository": "DDex89/recore-sbec3",
+   "source_commit": "0da3bf2ba161f3e58dcd7d8c35d9c6a71501a835",
+   "source_path": "patches/spark/v2/stock_purge_irq_audit.py",
+   "git_blob": "025db3cebbeb03769db092900e7ff2b2b6c5016b",
+   "sha256": "13224cb1efea7c3dff6efa9c9d6a3cde81e03b312399197aefd73bd24103661e",
+   "size": 7821,
+   "modified": false
+  },
+  {
+   "destination": "research/audits/stock/stock_purge_mask_audit.py",
+   "source_repository": "DDex89/recore-sbec3",
+   "source_commit": "0da3bf2ba161f3e58dcd7d8c35d9c6a71501a835",
+   "source_path": "patches/spark/v2/stock_purge_mask_audit.py",
+   "git_blob": "d41e96975d5c56d8434eb6639a8e6239cb2ade98",
+   "sha256": "44396beb7ee69c94b0c6349922a84103c282e582cd720a7cc5413b5614285d29",
+   "size": 8861,
+   "modified": false
+  },
+  {
+   "destination": "research/audits/stock/stock_purge_pit_audit.py",
+   "source_repository": "DDex89/recore-sbec3",
+   "source_commit": "0da3bf2ba161f3e58dcd7d8c35d9c6a71501a835",
+   "source_path": "patches/spark/v2/stock_purge_pit_audit.py",
+   "git_blob": "c71f53b4b2d9b78da21c43c9a0bdd334055b5ac7",
+   "sha256": "11235c182b893bbb610707e059388626e7a821185bff1cbd9fa8b6a5fa2881c2",
+   "size": 6166,
+   "modified": false
+  },
+  {
+   "destination": "research/audits/stock/stock_purge_ram_domain_audit.py",
+   "source_repository": "DDex89/recore-sbec3",
+   "source_commit": "0da3bf2ba161f3e58dcd7d8c35d9c6a71501a835",
+   "source_path": "patches/spark/v2/stock_purge_ram_domain_audit.py",
+   "git_blob": "ac75a345406ba5b6c1fa2ee7961a97ddef443d94",
+   "sha256": "0155ce19ea4efadba02bb83df68d4c48bb1df1eb2c5ac838ea4cd245bd03d03f",
+   "size": 5274,
+   "modified": false
+  },
+  {
+   "destination": "research/audits/stock/stock_sci_memory_read_audit.py",
+   "source_repository": "DDex89/recore-sbec3",
+   "source_commit": "0da3bf2ba161f3e58dcd7d8c35d9c6a71501a835",
+   "source_path": "patches/spark/v2/stock_sci_memory_read_audit.py",
+   "git_blob": "96bf5d39e658d76b25139638f50be9f9d1c75630",
+   "sha256": "f1c5da23c9a923016ecf4931e1b8fce4f11811fc4d6da622caa3372f7bfe7c5c",
+   "size": 9935,
+   "modified": true
+  },
+  {
+   "destination": "research/audits/stock/stock_select_cell_frame_audit.py",
+   "source_repository": "DDex89/recore-sbec3",
+   "source_commit": "0da3bf2ba161f3e58dcd7d8c35d9c6a71501a835",
+   "source_path": "patches/spark/v2/stock_select_cell_frame_audit.py",
+   "git_blob": "354c08003e8c2305c6f726566dcf16788aaf83dd",
+   "sha256": "a859ea0669ddfe0efc09536fca71940eb9b6269520e1777d575dd95c7d34edb3",
+   "size": 5750,
+   "modified": false
+  },
+  {
+   "destination": "research/audits/stock/stock_vss_eeprom_audit.py",
+   "source_repository": "DDex89/recore-sbec3",
+   "source_commit": "0da3bf2ba161f3e58dcd7d8c35d9c6a71501a835",
+   "source_path": "patches/spark/v2/stock_vss_eeprom_audit.py",
+   "git_blob": "ae373c92f19b8847088bc536e84304818f7b747c",
+   "sha256": "6f7265843224e64416ff06a1ca393db7def351ff29c9de9ded961b7a1f91c73f",
+   "size": 32597,
+   "modified": false
+  },
+  {
+   "destination": "research/audits/stock/stock_warm_downstream_o2_audit.py",
+   "source_repository": "DDex89/recore-sbec3",
+   "source_commit": "0da3bf2ba161f3e58dcd7d8c35d9c6a71501a835",
+   "source_path": "patches/spark/v2/stock_warm_downstream_o2_audit.py",
+   "git_blob": "02d48bddc4d3aa7fef65352f595498f18dcad91b",
+   "sha256": "a0180dead44d982a520994c757727865e4d72f04a0eec6d907ba7e66d654de0d",
+   "size": 11218,
+   "modified": false
+  },
+  {
+   "destination": "research/audits/stock/stock_warm_o2_audit.py",
+   "source_repository": "DDex89/recore-sbec3",
+   "source_commit": "0da3bf2ba161f3e58dcd7d8c35d9c6a71501a835",
+   "source_path": "patches/spark/v2/stock_warm_o2_audit.py",
+   "git_blob": "9988a9062b07b416fbb9eb3fe81fa7ea1139aff8",
+   "sha256": "0b14be8fff893471954f134057aa70009a22663f10ee1f5d21f7ac95a23fbab3",
+   "size": 7620,
+   "modified": false
+  }
+ ]
+}

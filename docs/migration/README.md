@@ -46,9 +46,16 @@ DinoFuel and target material stays in ReCore.
 | docs/en/ram-map-128k.md, docs/ru/ram-map-128k.md | Read/write counts after the CLR/CLRW correction (2026-12-19) |
 | docs/ru/ram-audit-progress.md | MisfireSegmentStore nesting result (2026-12-19) |
 | [TODO.md](../../TODO.md) | Stock tasks from the ReCore TODO |
+| docs (17 files) | Links and run instructions point to research/audits/stock; links pinned to a ReCore commit stay |
 
-The stock audit scripts `patches/spark/v2/stock_*_audit.py` stay in ReCore for now: the Spark V2
-gates import them. The documents here link to them there.
+28 stock audit scripts moved from ReCore `patches/spark/v2/` to [research/audits/stock/](../../research/audits/stock/)
+(owner decision 2026-12-21), listed with source blobs in [RECORE_20261221.json](RECORE_20261221.json).
+They are copied unchanged except the usage line of `stock_sci_memory_read_audit.py`; the three
+`tools/stock_05269854_*_audit.py` were already here and identical. Run them from the root of this
+repository with the ROMs in `roms/`; all 31 give the same output as in ReCore (2026-12-21, local).
+ReCore loads the pinned copies from here for its Spark V2 checks (`tools/neon_stock.json` there).
+Six stock audits stay in ReCore because they depend on Spark V2 analyses: cell stack provenance,
+closed-loop gate, EGR RAM domain, O2 closed-loop alias, ROM table store, speed control Y frame.
 
 
 ## Русский
@@ -97,6 +104,14 @@ DinoFuel и targets остаются в ReCore.
 | docs/en/ram-map-128k.md, docs/ru/ram-map-128k.md | Число чтений и записей после исправления CLR/CLRW (19.12.2026) |
 | docs/ru/ram-audit-progress.md | Результат по вложенности MisfireSegmentStore (19.12.2026) |
 | [TODO.md](../../TODO.md) | Задачи по стоку из TODO ReCore |
+| документы (17 файлов) | Ссылки и команды запуска ведут в research/audits/stock; ссылки, закреплённые на коммите ReCore, оставлены |
 
-Стоковые проверки `patches/spark/v2/stock_*_audit.py` пока остаются в ReCore: их импортируют
-проверки Spark V2. Документы здесь ссылаются на них туда.
+28 стоковых проверок перенесены из ReCore `patches/spark/v2/` в [research/audits/stock/](../../research/audits/stock/)
+(решение владельца 21.12.2026); список с исходными blob — в [RECORE_20261221.json](RECORE_20261221.json).
+Скопированы без изменений, кроме строки запуска в `stock_sci_memory_read_audit.py`; три
+`tools/stock_05269854_*_audit.py` здесь уже были и совпадают. Запускать из корня этого репозитория с
+ROM в `roms/`; все 31 дают тот же вывод, что в ReCore (21.12.2026, локально). ReCore подключает
+закреплённые копии отсюда для своих проверок Spark V2 (`tools/neon_stock.json` там). Шесть стоковых
+проверок остаются в ReCore, потому что зависят от анализов Spark V2: происхождение кадра стека ячеек,
+условие замкнутого контура, домен RAM EGR, псевдонимы O2 в замкнутом контуре, запись таблиц ROM,
+кадр Y регулятора скорости.

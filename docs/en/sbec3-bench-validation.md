@@ -29,9 +29,9 @@ A compact capture record should include ECU/PCB/MCU identification, ROM hash, st
 ## External protocol references
 
 - **CCD capture and framing.** Chrysler manual PF-8219 describes 7,812.5 baud, frame boundaries, bus bias and termination. Its description of the CCD transceiver's SCI host interface applies to the microcontroller-to-transceiver link. The bench checklist uses SCI for the PCM diagnostic link. CCDLibrary provides monitor and filter examples for an Arduino Mega with a CCD transceiver. [Chrysler PF-8219 manual](https://chryslerccdsci.wordpress.com/wp-content/uploads/2020/05/880586-ccdbususersmanual.pdf) · [CCDLibrary examples](https://github.com/laszlodaniel/CCDLibrary/tree/master/examples)
-- **CCD reference trace.** The local CPU16 check seeded telemetry values from the published trace and scanned all 128 transmit slots on each of `04887050`, `05293013AC` and `05293190AC`. On each ROM the stock RAM transmit queue reproduced frames `$E4`, `$24` and `$8C` byte for byte, including the additive checksum. This verifies the queued bytes in the model. Measuring wire timing and reception remains part of bench capture. [Published CCD trace](https://chryslerccdsci.wordpress.com/2019/09/29/replaying-ccd-bus-messages/) · [Local reference check](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_bus_reference_audit.py)
+- **CCD reference trace.** The local CPU16 check seeded telemetry values from the published trace and scanned all 128 transmit slots on each of `04887050`, `05293013AC` and `05293190AC`. On each ROM the stock RAM transmit queue reproduced frames `$E4`, `$24` and `$8C` byte for byte, including the additive checksum. This verifies the queued bytes in the model. Measuring wire timing and reception remains part of bench capture. [Published CCD trace](https://chryslerccdsci.wordpress.com/2019/09/29/replaying-ccd-bus-messages/) · [Local reference check](../../research/audits/stock/stock_bus_reference_audit.py)
 - **SCI scanner log.** The high-speed SCI example contains millisecond timestamps added by the scanner and shows how it presents returned values. Use it for offline log parsing. Capture the PCM line directly for wire timing and use the exact ROM to identify its addresses. [High-speed SCI log](https://chryslerccdsci.wordpress.com/2019/09/27/sneak-peek-into-the-high-speed-realm-of-the-sci-bus/)
-- **PCI/J1850 VPW.** The stock `Options032E.2` selector chooses PCI on `05032017AA` and CCD on `05293190AC`, `05269833AH`, `05269833AI` and `05269834AJ`. The two 128 KiB bench targets above use CCD and diagnostic SCI. For the PCI bench target, J1850VPWCore offers a receive-only initialization and implements the wire CRC-8/SAE-J1850. The PCM's internal QSPI receive buffer has its own additive checksum. Identify the bench board before choosing the physical interface. [Local ROM check](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_bus_reference_audit.py) · [J1850VPWCore source](https://github.com/laszlodaniel/J1850VPWCore/blob/main/src/J1850VPWCore.cpp)
+- **PCI/J1850 VPW.** The stock `Options032E.2` selector chooses PCI on `05032017AA` and CCD on `05293190AC`, `05269833AH`, `05269833AI` and `05269834AJ`. The two 128 KiB bench targets above use CCD and diagnostic SCI. For the PCI bench target, J1850VPWCore offers a receive-only initialization and implements the wire CRC-8/SAE-J1850. The PCM's internal QSPI receive buffer has its own additive checksum. Identify the bench board before choosing the physical interface. [Local ROM check](../../research/audits/stock/stock_bus_reference_audit.py) · [J1850VPWCore source](https://github.com/laszlodaniel/J1850VPWCore/blob/main/src/J1850VPWCore.cpp)
 - **DRB III metadata.** DRBDBReader can inspect an external `database.mem` offline and obtain field offsets, scales and units from a matching module profile. The reader repository does not provide that database. Verification against the exact PCM profile is pending. [DRBDBReader](https://github.com/MWisBest/DRBDBReader) · [Conversion record format](https://github.com/MWisBest/DRBDBReader/blob/master/DRBDBReader/DB/Records/DADRecord.cs)
 
 ## CCD receive and completion in the CPU16 model
@@ -52,9 +52,9 @@ buffers start at $F844C/$F8452 and the B-family buffers at $F8466/$F846C.
 The tests supply already-accepted interrupts and bytes. Physical
 delivery, frame spacing and arbitration remain bench items.
 
-Run `python patches/spark/v2/stock_ccd_receive_audit.py` from ReCore with
+Run `python research/audits/stock/stock_ccd_receive_audit.py` with
 `04887050.bin`, `04887051.bin`, `05293013AC.bin` and `05293014AC.bin`
-in `roms/`. [Exact-ROM receive audit](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_ccd_receive_audit.py)
+in `roms/`. [Exact-ROM receive audit](../../research/audits/stock/stock_ccd_receive_audit.py)
 
 ### Engine-off time and transmission status
 
@@ -72,7 +72,7 @@ branch takes priority over $10 when both are set. The resulting gear flags
 and shift delay also depend on the local in-gear bit in DriveFlags. The
 test supplied both local states on each ROM. Frame cadence, equipment
 availability and gear-state timing are still bench observations.
-[Exact-ROM receive audit](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_ccd_receive_audit.py)
+[Exact-ROM receive audit](../../research/audits/stock/stock_ccd_receive_audit.py)
 
 ### Single-byte messages $02 and $DC
 
@@ -84,7 +84,7 @@ timeout stayed at its starting value. $DC copied the complete byte to
 BusFlags9CE at $F8469/$F8483 and preserved both timeout bytes in both
 families. The exact-ROM test establishes storage and scaling. Physical
 interpretation of the $02 payload remains open.
-[Exact-ROM receive audit](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_ccd_receive_audit.py)
+[Exact-ROM receive audit](../../research/audits/stock/stock_ccd_receive_audit.py)
 
 ## Spark compare and force-output boundaries
 
@@ -102,7 +102,7 @@ timebase for the identified board.
 **S02 A/B evidence identity reconciliation (2026-12-05).** The linked ReCore audit (blob `8633fe52530456c77bf66df0ba9522ee24d489ba`) identifies four images: 04887050, 04887051, 05293013AC and 05293014AC. The current stock catalogue lists a fifth A/B image, 05269854, whose separately published [GPT-TIMING-01](../catalogue/05269854.md#gpt-clock-and-selected-tcnt-path-timing) provides selected divider evidence. Thus all five currently catalogued A/B identities have a documentary reference for the nominal divider, but the original four-image audit is not a five-image audit. This reconciliation adds no execution cases and does not establish physical clock frequency or broader synchronization coverage.
 
 **S02 nominal timebase reconciliation (2026-12-05).** The values above agree with the stock and ReCore architecture documents and the selected 05269854 GPT report. The nominal arithmetic gives 1,048,576 TCNT counts/s and 0.95367431640625 us/count, conditional on the documented reference frequency and locked PLL. The architecture documents are related evidence, not independent hardware measurements. The existing selected A/B evidence must not be generalized to C–G without separate revision evidence. No additional execution or physical qualification is claimed; S01 remains active. See the [common research register](https://github.com/DDex89/ECU-Test-Bench/blob/main/profiles/ECU_RESEARCH_REGISTER.json).
-[Clock check](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_gpt_clock_audit.py) · [NXP manual §§D.2.3 and D.8.12](https://www.nxp.com/docs/en/data-sheet/MC68HC16ZUM.pdf#page=447)
+[Clock check](../../research/audits/stock/stock_gpt_clock_audit.py) · [NXP manual §§D.2.3 and D.8.12](https://www.nxp.com/docs/en/data-sheet/MC68HC16ZUM.pdf#page=447)
 
 | Evidence available | Fields to capture |
 |---|---|

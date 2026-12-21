@@ -24,6 +24,13 @@ cross-project documentation audit that stays there.
 - [ ] Three family B routines are still `Sub_…` (no matching family A routine).
 - [ ] O2SparkTrimCalc reads a raw table address that is not a table; find what it points to.
 
+## Audits
+
+- [ ] `research/audits/stock/stock_knock_foreground_audit.py` fails in `check_learning_case` (the
+  learned-cell read set) on both ROMs, as it did in ReCore before the move: it still expects the
+  operand reads that indexed CLR/CLRW no longer make since the CPU16 core correction of 2026-12-19.
+  Update the expected read set after checking the routine; do not loosen the check.
+
 ## OBD
 
 - [ ] Review the other OBD condition tables and the remaining indirect paths and writers.

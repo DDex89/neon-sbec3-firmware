@@ -55,9 +55,9 @@ timeouts and a readback mismatch preserved the previous RAM value. The
 conditional paths continued through the stock NvChecksum publication
 and Reset check. Real power hold, device timing and persistence on loss
 of power remain open.
-[Exact-ROM power-down audit](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_power_down_audit.py)
+[Exact-ROM power-down audit](../../research/audits/stock/stock_power_down_audit.py)
 
-Run `python patches/spark/v2/stock_power_down_audit.py` from ReCore with
+Run `python research/audits/stock/stock_power_down_audit.py` with
 both primary 128 KiB ROMs in `roms/`.
 
 ## Follow-up regression gates
@@ -94,9 +94,9 @@ skipped another ReportFault call. A new request was required to attempt
 another write. Neighboring RAM, the candidate RAM range and modeled device
 bytes outside $00–$07 were preserved in the checked cases.
 
-Run `python patches/spark/v2/stock_vss_eeprom_audit.py` from ReCore with
+Run `python research/audits/stock/stock_vss_eeprom_audit.py` with
 the four archived A/B ROMs in `roms/`. The device model supplies QSPI
-replies and a byte store. [Exact-ROM mileage audit](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_vss_eeprom_audit.py)
+replies and a byte store. [Exact-ROM mileage audit](../../research/audits/stock/stock_vss_eeprom_audit.py)
 
 ### SRI restart at a write boundary
 
@@ -171,7 +171,7 @@ the address. A successful readback returned carry clear. A timeout,
 high-byte mismatch or invalid address returned carry set. The new
 regression covered 34 cases across both ROMs. The cases supply QSPI
 responses and do not model power hold-up or actual write durability.
-[Exact-ROM boundary audit](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_vss_eeprom_audit.py)
+[Exact-ROM boundary audit](../../research/audits/stock/stock_vss_eeprom_audit.py)
 
 ## Initialization/readback map
 
@@ -184,7 +184,7 @@ Family B successfully wrote 19 stock mirror bytes in $F870F–$F8720
 and at $F8723. These destinations lie below the active stack in the
 checked queue calls and reinforce the upper-page allocation exclusion.
 No destination intersects $F85F2–$F85FF.
-[Exact-ROM readback audit](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_vss_eeprom_audit.py)
+[Exact-ROM readback audit](../../research/audits/stock/stock_vss_eeprom_audit.py)
 
 ### 04887050: 51 entries
 

@@ -69,9 +69,9 @@ $F8376–$F8379 или $F8390–$F8393. Поданное состояние не
 возврата. Прерванное состояние регистров и банков, CCR, PC и SP
 восстанавливались, а выходы подпрограмм совпадали с контрольными. Другие
 пути IC1, распознавание прерываний, реальное время вытеснения и общее
-владение остаются открытыми. [Проверка детонации на точных ROM](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_ic1_knock_audit.py)
+владение остаются открытыми. [Проверка детонации на точных ROM](../../research/audits/stock/stock_ic1_knock_audit.py)
 
-Из рабочей копии ReCore запустить `python patches/spark/v2/stock_ic1_knock_audit.py`
+Запустить `python research/audits/stock/stock_ic1_knock_audit.py`
 с `04887050.bin` и `05293013AC.bin` в `roms/`.
 
 Полная проверка IC1 добавила 74 трассы от принятого прерывания до RTI на тех
@@ -215,7 +215,7 @@ KnockThresholdCalc так же читает ячейки шума несколь
 ячейки 0, основной цикл использовал старую разность и новое начальное
 значение и публиковал $48. Это смоделированный порядок обычных записей
 прошивки. Физическое время и частота такого порядка остаются открытыми.
-[Проверка порога на точных ROM](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_knock_threshold_audit.py)
+[Проверка порога на точных ROM](../../research/audits/stock/stock_knock_threshold_audit.py)
 
 ### Вложенный IRQ4 шины CCD во время фазы 4 IC1
 
@@ -234,7 +234,7 @@ IPL 3. Поданный IRQ4 входил на уровне 4, а стоковы
 совпали с контрольными. Наименьший SP — $87BE от $87FE, глубина 64 байта.
 Проверенные записи не затрагивали $F85F2–$F85FF. Тест охватывает приём
 байта; приход прерывания и завершение полного кадра вне его охвата.
-[Проверка IC1/IRQ4 на точных ROM](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_ic1_knock_audit.py)
+[Проверка IC1/IRQ4 на точных ROM](../../research/audits/stock/stock_ic1_knock_audit.py)
 
 ### Полоса оборотов в основном цикле и публикация отката
 
@@ -256,11 +256,11 @@ IPL 3. Поданный IRQ4 входил на уровне 4, а стоковы
 сумма оставалась 8. Записи не затрагивали диапазон ОЗУ-кандидата. Это
 охватывает выбранные границы вокруг суммы. Прерывание внутри обновления
 ячейки и физическое время отсчёта остаются открытыми.
-[Проверка основного цикла на точных ROM](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_knock_foreground_audit.py)
+[Проверка основного цикла на точных ROM](../../research/audits/stock/stock_knock_foreground_audit.py)
 
-Из ReCore запустить `python patches/spark/v2/stock_knock_threshold_audit.py`,
-`python patches/spark/v2/stock_knock_foreground_audit.py` и
-`python patches/spark/v2/stock_ic1_knock_audit.py` с обоими основными ROM
+Запустить `python research/audits/stock/stock_knock_threshold_audit.py`,
+`python research/audits/stock/stock_knock_foreground_audit.py` и
+`python research/audits/stock/stock_ic1_knock_audit.py` с обоими основными ROM
 128 КиБ в `roms/`.
 
 ## Продолжение: декодирование сырых байтов ConditionTable и расширенный граф ISR (2026-11-26)

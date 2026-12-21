@@ -130,7 +130,7 @@ on each of the four ROMs. The indexed `MaxStore` writes were at or below
 $F805E. The two other indexed stores executed on 04887050 and 05293014AC
 and were bypassed by the stock option on 04887051 and 05293013AC.
 `MaxStore` saves and restores X through `Scratch0` at $F81F0–$F81F1.
-[Purge address regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_purge_ram_domain_audit.py)
+[Purge address regression](../../research/audits/stock/stock_purge_ram_domain_audit.py)
 
 ### Purge while interrupts are enabled
 
@@ -141,7 +141,7 @@ kept IPL 7. Eight modeled cold and warm starts from the stock reset
 vectors passed the purge call at IPL 7 before the later IPL clear.
 The supplied warm case reached the saved-X window. The cold case
 cleared the rich flags and bypassed `MaxStore`.
-[RPM and startup mask regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_purge_mask_audit.py)
+[RPM and startup mask regression](../../research/audits/stock/stock_purge_mask_audit.py)
 
 Ordinary interrupt fixtures exercised all five live instruction
 boundaries after the save through the reload, for both X bases on
@@ -152,7 +152,7 @@ were rejected by the model. The additional fixtures passed
 2,560 IC1 entries and 320 IC3 or OC2/OC3/OC4 entries. They verified
 live frames at return and the restored 20-bit X. None of the observed
 interrupt stores reached either scratch byte or the candidate.
-[PIT regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_purge_pit_audit.py) · [Other interrupt regressions](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_purge_irq_audit.py)
+[PIT regression](../../research/audits/stock/stock_purge_pit_audit.py) · [Other interrupt regressions](../../research/audits/stock/stock_purge_irq_audit.py)
 
 The stock diagnostic PIT path already shown to write `Scratch0` while
 a foreground value is live remains a separate liveness question at the
@@ -173,7 +173,7 @@ neither the period threshold nor the low-RPM check proves exclusion
 at the live save. The tests exercise guards and the ordinary RPM
 path independently. The diagnostic state, arrival order of interrupts
 and actual overlapping write remain unverified for purge.
-[Period and RPM latch checks](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_purge_mask_audit.py)
+[Period and RPM latch checks](../../research/audits/stock/stock_purge_mask_audit.py)
 
 ## Remaining computed stores
 
@@ -278,7 +278,7 @@ eight supplied IRQ7 frames, the tested paths preserved the live caller
 frames and the Spark candidate. A matching ROM PC and caller SP were
 both required at interrupt return. Actual IRQ acceptance timing,
 recurring exceptions and the global stack limit remain open.
-[Exact-ROM stack regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_foreground_stack_audit.py)
+[Exact-ROM stack regression](../../research/audits/stock/stock_foreground_stack_audit.py)
 
 A follow-up supplied the two raw frame words to each of six stock
 exception vector targets on all four A/B ROMs. In 1,728 runs, the code
@@ -289,7 +289,7 @@ unchanged through the first shared startup store. Complementary
 $4AB4. The four-byte frame is supplied by the test. Hardware entry,
 repeat exceptions before the SP reset, and downstream startup timing
 are outside these results. The later reset clear still touches the candidate.
-[Exception boundary regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_exception_boundary_audit.py) · [CPU16 exception frame](https://www.nxp.com/docs/en/reference-manual/CPU16RM.pdf#page=384)
+[Exception boundary regression](../../research/audits/stock/stock_exception_boundary_audit.py) · [CPU16 exception frame](https://www.nxp.com/docs/en/reference-manual/CPU16RM.pdf#page=384)
 
 The stock BERR vector targets are $0C6D4 in A and $0C7D4 in B.
 The ROM decoder counted 30 instructions before the SP write at

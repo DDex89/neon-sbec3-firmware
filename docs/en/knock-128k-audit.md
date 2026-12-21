@@ -65,9 +65,9 @@ IRQ5 at a selected store boundary. The real IC1 call sites and stock IRQ5/RTI
 executed in the raw-frame model. The interrupted register and bank state, CCR,
 PC and SP were restored and the helper outputs matched the controls. Other IC1
 paths, interrupt recognition, actual preemption timing and global ownership
-remain open. [Exact-ROM knock audit](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_ic1_knock_audit.py)
+remain open. [Exact-ROM knock audit](../../research/audits/stock/stock_ic1_knock_audit.py)
 
-From the ReCore checkout, run `python patches/spark/v2/stock_ic1_knock_audit.py`
+Run `python research/audits/stock/stock_ic1_knock_audit.py`
 with `04887050.bin` and `05293013AC.bin` in `roms/`.
 
 The full IC1 audit added 74 accepted IRQ-to-RTI traces on the same two ROMs.
@@ -210,7 +210,7 @@ or $46 if IC1 finished before the reads. When IC1 was accepted between
 the two reads of cell 0, the foreground used the old difference and
 new starting value and published $48. This is a modeled ordering of
 normal firmware writes. The physical timing and how often this ordering
-occurs are open. [Exact-ROM threshold audit](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_knock_threshold_audit.py)
+occurs are open. [Exact-ROM threshold audit](../../research/audits/stock/stock_knock_threshold_audit.py)
 
 ### Nested CCD IRQ4 during IC1 phase 4
 
@@ -228,7 +228,7 @@ start-of-frame flags. IC1's ordered stores, arithmetic results and final
 outputs matched the controls. The minimum SP was $87BE from $87FE,
 a depth of 64 bytes. The checked writes excluded $F85F2–$F85FF.
 The test covers byte intake, with interrupt arrival and full-frame
-completion outside its scope. [Exact-ROM IC1/IRQ4 audit](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_ic1_knock_audit.py)
+completion outside its scope. [Exact-ROM IC1/IRQ4 audit](../../research/audits/stock/stock_ic1_knock_audit.py)
 
 ### Foreground RPM band and retard publication
 
@@ -250,11 +250,11 @@ supplied sample. A sample before summing changed the calculated sum from
 calculated sum stayed 8. The writes excluded the candidate RAM range.
 This covers the selected boundaries around the sum. Interruption inside
 a slot update and physical sampling time remain open.
-[Exact-ROM foreground audit](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_knock_foreground_audit.py)
+[Exact-ROM foreground audit](../../research/audits/stock/stock_knock_foreground_audit.py)
 
-Run `python patches/spark/v2/stock_knock_threshold_audit.py`,
-`python patches/spark/v2/stock_knock_foreground_audit.py` and
-`python patches/spark/v2/stock_ic1_knock_audit.py` from ReCore with both
+Run `python research/audits/stock/stock_knock_threshold_audit.py`,
+`python research/audits/stock/stock_knock_foreground_audit.py` and
+`python research/audits/stock/stock_ic1_knock_audit.py` with both
 primary 128 KiB ROMs in `roms/`.
 
 ## Follow-up: ConditionTable raw decode and expanded ISR graph (2026-11-26)

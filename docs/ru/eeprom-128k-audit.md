@@ -59,9 +59,9 @@ A и B выполнили 81 366 и 179 299 итераций PowerInputHold, в�
 стоковую публикацию NvChecksum и проверку Reset. Реальное удержание
 питания, время устройства и сохранность при потере питания остаются
 открытыми.
-[Проверка выключения питания на точных ROM](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_power_down_audit.py)
+[Проверка выключения питания на точных ROM](../../research/audits/stock/stock_power_down_audit.py)
 
-Запуск: `python patches/spark/v2/stock_power_down_audit.py` из ReCore с
+Запуск: `python research/audits/stock/stock_power_down_audit.py` с
 обоими основными ROM 128 КиБ в `roms/`.
 
 ## Последующие регрессионные условия
@@ -100,9 +100,9 @@ ReportFault. Для новой попытки записи требовался 
 ОЗУ, диапазон ОЗУ-кандидата и байты смоделированного устройства вне
 $00–$07 в проверенных случаях сохранялись.
 
-Запуск: `python patches/spark/v2/stock_vss_eeprom_audit.py` из ReCore с
+Запуск: `python research/audits/stock/stock_vss_eeprom_audit.py` с
 четырьмя архивными ROM A/B в `roms/`. Модель устройства подаёт ответы QSPI
-и хранит байты. [Проверка пробега на точных ROM](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_vss_eeprom_audit.py)
+и хранит байты. [Проверка пробега на точных ROM](../../research/audits/stock/stock_vss_eeprom_audit.py)
 
 ### Перезапуск SRI на границе записи
 
@@ -184,7 +184,7 @@ EepromPowerDownWrite отправлял старший байт по $00C и $1F
 недопустимый адрес возвращали установленный перенос. Новая регрессия
 охватила 34 случая на обоих ROM. Случаи подают ответы QSPI и не
 моделируют удержание питания и реальную долговечность записи.
-[Проверка границ на точных ROM](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_vss_eeprom_audit.py)
+[Проверка границ на точных ROM](../../research/audits/stock/stock_vss_eeprom_audit.py)
 
 ## Карта инициализации и обратного чтения
 
@@ -198,7 +198,7 @@ EepromPowerDownWrite отправлял старший байт по $00C и $1F
 назначения лежат ниже активного стека и подкрепляют исключение верхней
 страницы из выделения. Ни одно назначение не пересекается с
 $F85F2–$F85FF.
-[Проверка обратного чтения на точных ROM](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_vss_eeprom_audit.py)
+[Проверка обратного чтения на точных ROM](../../research/audits/stock/stock_vss_eeprom_audit.py)
 
 ### 04887050: 51 запись
 

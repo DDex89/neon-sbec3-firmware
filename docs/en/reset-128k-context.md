@@ -28,7 +28,7 @@ condition flags on each image. All 64 cases read five bytes from bank 0,
 published their expected values and restored the saved context. $F8000
 remained outside the access footprint. The hand analysis entries flow through
 port.py to both images of each family. Existing IRQ and reset references retain
-UnexpectedIrqFlags. [Context regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_o2_context_audit.py) · [CPU16 reference manual](https://www.nxp.com/docs/en/reference-manual/CPU16RM.pdf)
+UnexpectedIrqFlags. [Context regression](../../research/audits/stock/stock_o2_context_audit.py) · [CPU16 reference manual](https://www.nxp.com/docs/en/reference-manual/CPU16RM.pdf)
 
 ## Service-mileage restore
 
@@ -93,7 +93,7 @@ with zero in both cases. The 05293013AC routine initializes its locals
 and its 144 seeded caller tests showed no dependence on the old content.
 These are exact-ROM simulator results with supplied inputs. Field
 frequency and impact on engine operation remain open.
-[Cell stack-frame regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_select_cell_frame_audit.py)
+[Cell stack-frame regression](../../research/audits/stock/stock_select_cell_frame_audit.py)
 
 A follow-up kept RAM and the stack intact across 16 consecutive accepted
 IC1 captures per profile. In 04887050, 23 inherited reads per fuel mode

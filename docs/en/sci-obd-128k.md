@@ -105,7 +105,7 @@ On 04887050, 05293013AC, 05007038 and 05293148AA, 2,188 isolated FreezeFrameCapt
 
 ObdMonitorMain calls MisfireFaultRecord before ObdFaultAging on all four images. In 44 isolated calls, the threshold path took effect with a pending freeze-frame fault, both MIL guards clear, and the low seven age bits at $28. It cleared the frame and ran ClearFaultHistoryAndCurrentState, which zeroed $F8092–$F8097 on 05293013AC. Its descriptor loop cleared bit 5 in 13 primary status bytes and bit 3 in six secondary bytes per ROM. On family C the subsequent MonitorFlagsClear also zeroed $F80B6 and $F82CF. Other tested misfire branches preserved the watched bytes, and all 44 calls preserved the ReCore candidate on A/B. The simulator used supplied inputs and intact descriptors. It leaves full drive-cycle reachability, untested producers and interrupt timing open.
 
-Run `python patches/spark/v2/stock_freeze_frame_audit.py` from a ReCore checkout with the four stock ROMs in `roms/`. [Regression script](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_freeze_frame_audit.py)
+Run `python research/audits/stock/stock_freeze_frame_audit.py` with the four stock ROMs in `roms/`. [Regression script](../../research/audits/stock/stock_freeze_frame_audit.py)
 
 ### Failure-side writes with stock descriptors
 
@@ -113,7 +113,7 @@ ObdFaultProcess was executed with a pending test failure, the aligned primary ro
 
 The 13,568 calls to ReportFault in that grid selected aligned rows in the stock FaultTable. Outside the call stack, writes stayed in the row-selected primary and secondary status bytes, selected fault-bit bytes, pending/list state, diagnostic and freeze-frame state, and the documented working bytes. The 05293013AC row $F056 sets bit 7 at $F870E through ObdFaultCondition. The trace counted this as a data write, separately from stack pushes. On all applicable ROMs the cases preserved the 1997 history padding $F8092–$F8097, the A/B candidate RAM $F85F2–$F85FF, and family C latches $F80B6/$F82CF. These checks use seeded routine entry states and leave caller reachability, other routine families and asynchronous timing open.
 
-Run `python patches/spark/v2/stock_obd_failure_audit.py` from ReCore with the four stock 128 KiB ROMs in `roms/`. [Regression script](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_obd_failure_audit.py)
+Run `python research/audits/stock/stock_obd_failure_audit.py` with the four stock 128 KiB ROMs in `roms/`. [Regression script](../../research/audits/stock/stock_obd_failure_audit.py)
 
 ## Memory read and RAM download commands
 
@@ -132,7 +132,7 @@ byte. The same command reads flash, one byte per request.
 | 04887050 | $133E0 | SciRequestReceive $129BA, BusDataRequest $12D28 |
 | 05293013AC | $16600 | SciRequestReceive $15B8E, BusDataRequest $15EFC |
 
-ReCore `patches/spark/v2/stock_sci_memory_read_audit.py` runs the stock receive and dispatch code
+`research/audits/stock/stock_sci_memory_read_audit.py` runs the stock receive and dispatch code
 of both ROMs and of 05293148AA in the CPU16 model with a synthetic SCI register block: 14 RAM bytes,
 two seed values each, unlock bit clear and set (56 requests per image) all answered with the echo
 and the seeded byte; bank $02 got no answer, a bank $00 read returned the flash byte, and RAM writes

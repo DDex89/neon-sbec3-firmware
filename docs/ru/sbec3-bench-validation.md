@@ -27,9 +27,9 @@
 ## Внешние источники по протоколам
 
 - **Захват и формат CCD.** Руководство Chrysler PF-8219 описывает скорость 7 812,5 бод, границы кадров, смещение и согласование шины. Описанный там интерфейс SCI связывает микроконтроллер с трансивером CCD. В стендовом чек-листе SCI обозначает диагностическую линию ЭБУ. В CCDLibrary есть примеры мониторинга и фильтрации для Arduino Mega с трансивером CCD. [Руководство Chrysler PF-8219](https://chryslerccdsci.wordpress.com/wp-content/uploads/2020/05/880586-ccdbususersmanual.pdf) · [Примеры CCDLibrary](https://github.com/laszlodaniel/CCDLibrary/tree/master/examples)
-- **Опубликованная запись CCD.** На `04887050`, `05293013AC` и `05293190AC` локальная модель CPU16 получила входные значения из записи и прошла все 128 слотов передачи каждого ROM. В каждом случае штатная очередь передачи в RAM побайтно воспроизвела кадры `$E4`, `$24` и `$8C` вместе с аддитивной контрольной суммой. Тайминг на линии и приём остаются за стендовым захватом. [Запись CCD](https://chryslerccdsci.wordpress.com/2019/09/29/replaying-ccd-bus-messages/) · [Локальная проверка](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_bus_reference_audit.py)
+- **Опубликованная запись CCD.** На `04887050`, `05293013AC` и `05293190AC` локальная модель CPU16 получила входные значения из записи и прошла все 128 слотов передачи каждого ROM. В каждом случае штатная очередь передачи в RAM побайтно воспроизвела кадры `$E4`, `$24` и `$8C` вместе с аддитивной контрольной суммой. Тайминг на линии и приём остаются за стендовым захватом. [Запись CCD](https://chryslerccdsci.wordpress.com/2019/09/29/replaying-ccd-bus-messages/) · [Локальная проверка](../../research/audits/stock/stock_bus_reference_audit.py)
 - **Журнал сканера SCI.** В примере высокоскоростного SCI миллисекундные отметки добавляет сканер. Журнал подходит для проверки парсера формата. Тайминг измеряем по сигналу на диагностической линии, а адреса сверяем с точным ROM. [Журнал высокоскоростного SCI](https://chryslerccdsci.wordpress.com/2019/09/27/sneak-peek-into-the-high-speed-realm-of-the-sci-bus/)
-- **PCI/J1850 VPW.** По штатному `Options032E.2` калибровка `05032017AA` выбирает PCI, а `05293190AC`, `05269833AH`, `05269833AI` и `05269834AJ` выбирают CCD. Обе 128-КиБ цели в чек-листе используют CCD и диагностический SCI. Для стенда с PCI у J1850VPWCore есть режим только приёма и CRC-8/SAE-J1850 для кадров на линии. У внутреннего приёмного буфера QSPI своя аддитивная контрольная сумма. Физический интерфейс выбираем после идентификации платы. [Локальная проверка ROM](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_bus_reference_audit.py) · [Исходник J1850VPWCore](https://github.com/laszlodaniel/J1850VPWCore/blob/main/src/J1850VPWCore.cpp)
+- **PCI/J1850 VPW.** По штатному `Options032E.2` калибровка `05032017AA` выбирает PCI, а `05293190AC`, `05269833AH`, `05269833AI` и `05269834AJ` выбирают CCD. Обе 128-КиБ цели в чек-листе используют CCD и диагностический SCI. Для стенда с PCI у J1850VPWCore есть режим только приёма и CRC-8/SAE-J1850 для кадров на линии. У внутреннего приёмного буфера QSPI своя аддитивная контрольная сумма. Физический интерфейс выбираем после идентификации платы. [Локальная проверка ROM](../../research/audits/stock/stock_bus_reference_audit.py) · [Исходник J1850VPWCore](https://github.com/laszlodaniel/J1850VPWCore/blob/main/src/J1850VPWCore.cpp)
 - **Метаданные DRB III.** DRBDBReader разбирает внешний `database.mem` офлайн. Из подходящего профиля модуля можно извлечь смещения полей, коэффициенты и единицы. Для сверки с точным профилем ЭБУ нужен файл базы, который в репозитории программы отсутствует. [DRBDBReader](https://github.com/MWisBest/DRBDBReader) · [Формат записей преобразования](https://github.com/MWisBest/DRBDBReader/blob/master/DRBDBReader/DB/Records/DADRecord.cs)
 
 ## Приём и завершение кадра CCD в модели CPU16
@@ -48,7 +48,7 @@ CcdBusFlags.5 и складывал байты в буфер. IRQ2 отмеча�
 $F844C/$F8452, в B с $F8466/$F846C. Модель использует заданные байты и
 уже принятые прерывания. Физическая доставка, интервалы кадров и
 арбитраж остаются за стендом.
-[Проверка приёма на точных ROM](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_ccd_receive_audit.py)
+[Проверка приёма на точных ROM](../../research/audits/stock/stock_ccd_receive_audit.py)
 
 ### Время после выключения и статус коробки
 
@@ -66,7 +66,7 @@ CcdReceive обнуляет таймер блока кузова и сохран
 DriveFlags. Проверены оба состояния на каждом ROM. Наличие кадров на
 конкретной машине, интервалы и фактический тайминг остаются стендовыми
 проверками.
-[Проверка приёма на точных ROM](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_ccd_receive_audit.py)
+[Проверка приёма на точных ROM](../../research/audits/stock/stock_ccd_receive_audit.py)
 
 ### Однобайтовые сообщения $02 и $DC
 
@@ -77,7 +77,7 @@ DriveFlags. Проверены оба состояния на каждом ROM. 
 таймер сохраняет прежнее значение. Для $DC обработчик копирует весь байт
 в BusFlags9CE по $F8469/$F8483 и сохраняет оба таймера. Физический смысл
 поля $02 пока открыт.
-[Проверка приёма на точных ROM](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_ccd_receive_audit.py)
+[Проверка приёма на точных ROM](../../research/audits/stock/stock_ccd_receive_audit.py)
 
 ## Границы сравнения таймера и принудительного выхода зажигания
 
@@ -92,7 +92,7 @@ DriveFlags. Проверены оба состояния на каждом ROM. 
 составляет 16,777216 МГц, шаг TCNT — 0,953674 мкс, а переполнение
 происходит через 62,5 мс. Для конкретной платы используется
 измеренная шкала времени.
-[Проверка частоты](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_gpt_clock_audit.py) · [Руководство NXP, §§D.2.3 и D.8.12](https://www.nxp.com/docs/en/data-sheet/MC68HC16ZUM.pdf#page=447)
+[Проверка частоты](../../research/audits/stock/stock_gpt_clock_audit.py) · [Руководство NXP, §§D.2.3 и D.8.12](https://www.nxp.com/docs/en/data-sheet/MC68HC16ZUM.pdf#page=447)
 
 | Доступные наблюдения | Что записать |
 |---|---|
