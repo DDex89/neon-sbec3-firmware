@@ -93,5 +93,17 @@
  "02BD": "MisfireWindowsD",
  "02BE": "MisfireTotalD",
  "02BF": "MisfireCylFailB",
- "0309": "MisfireCylFailAlt"
+ "0309": "MisfireCylFailAlt",
+ "0654": "SparkTermBase",
+ "0659": "SparkTermBaro",
+ "065B": "SparkTermEgr",
+ "065A": "SparkTermCoolant",
+ "065D": "SparkTermAfterStart",
+ "065C": "SparkTermHook",
+ "065F": "SparkTermSurge",
+ "0660": "SparkTermDecel",
+ "0661": "SparkTermSpeed",
+ "0663": "SparkTermTipIn",
+ "065E": "SparkTermHighSpeed",
+ "023E": "SparkAdvanceSum"
 }

@@ -5210,7 +5210,7 @@ AcSparkMapLimit:
 
 ;---------------------------------------------------------------------------------------------------
 ; FlexSparkMapRpm ($22DA): 3D table, 17 rows x 17 columns, unsigned
-; Flex-fuel spark change, MAP x rpm, minus FlexSparkValue, weighted by FlexSparkEthanolWeight
+; Flex-fuel spark change, MAP x rpm, minus SparkTermBase (the base spark), weighted by FlexSparkEthanolWeight
 ; columns: rpm32, rows: pos256, values: spark (units: docs/en/calibration.md)
 ; Inputs: result of Lookup2D x EngineRpm
 ; Read at $1DAF8
@@ -13840,7 +13840,7 @@ L0A94E:
 L0A962:
         CMPA    #$0A
         LBCC    L0A9EA
-        LDAA    >CalcSparkD0C,Z
+        LDAA    >SparkTermSurge,Z
         LBNE    L0A9EA
         LDAA    >PORTGP,Z
         BITA    #$70

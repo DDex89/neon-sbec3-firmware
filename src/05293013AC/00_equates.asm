@@ -559,7 +559,7 @@ KnockChannel2Filtered equ $0198        ; $F8198
 KnockSensorCheckCounter equ $0199        ; $F8199
 HwErrorFlags     equ $019B        ; $F819B
 CamCrankCount689 equ $019D        ; $F819D
-CalcSpark6D3     equ $019E        ; $F819E
+SparkAdvanceSum  equ $019E        ; $F819E
 FinishFuel6D4    equ $019F        ; $F819F
 AcPresentCounter equ $01A1        ; $F81A1
 SpeedCtlPresentCounter equ $01A2        ; $F81A2
@@ -1567,18 +1567,20 @@ SparkFlags2      equ $0610        ; $F8610
 ;                 bit 2: not used in family B: no instruction sets, clears or tests it (in 05293190AC: cleared in Isr_GPT_IC1 when the period is long; not set by bit instructions)
 ;                 bit 1: not used in family B: no instruction sets, clears or tests it (in 05293190AC: low speed and low rpm together (bits 6 and 5): low-speed spark correction (SparkSpeedFlags))
 ;                 bit 0: not used in family B: no instruction sets, clears or tests it (in 05293190AC: EGR spark correction applied (EgrSparkCalc, cleared by EgrEnable))
-FlexSparkValue   equ $0611        ; $F8611
+SparkTermBase    equ $0611        ; $F8611
 KnockRetard      equ $0612        ; $F8612
-CalcSparkD05     equ $0613        ; $F8613
-CalcSparkD06     equ $0615        ; $F8615
-CalcSparkD07     equ $0616        ; $F8616
-CalcSparkD08     equ $0617        ; $F8617
-CalcSparkD09     equ $0618        ; $F8618
-CalcSparkD0A     equ $0619        ; $F8619
-CalcSparkD0C     equ $061B        ; $F861B
-CalcSparkD0E     equ $061C        ; $F861C
+SparkTermFlex    equ $0613        ; $F8613
+SparkTermBaro    equ $0615        ; $F8615
+SparkTermCoolant equ $0616        ; $F8616
+SparkTermEgr     equ $0617        ; $F8617
+SparkTermHook    equ $0618        ; $F8618
+SparkTermAfterStart equ $0619        ; $F8619
+SparkTermHighSpeed equ $061A        ; $F861A
+SparkTermSurge   equ $061B        ; $F861B
+SparkTermDecel   equ $061C        ; $F861C
+SparkTermSpeed   equ $061D        ; $F861D
 SparkValueD0F    equ $061E        ; $F861E
-CalcSparkD0B     equ $061F        ; $F861F
+SparkTermTipIn   equ $061F        ; $F861F
 SparkAdvanceD11  equ $0620        ; $F8620
 TipInSteps       equ $0622        ; $F8622
 ThrottleRise     equ $0623        ; $F8623

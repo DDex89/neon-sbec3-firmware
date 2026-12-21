@@ -2644,7 +2644,7 @@ CoolantSparkMap:
 
 ;---------------------------------------------------------------------------------------------------
 ; FlexSparkMapRpm ($16EE): 3D table, 17 rows x 17 columns, unsigned
-; Flex-fuel spark change, MAP x rpm, minus FlexSparkValue, weighted by FlexSparkEthanolWeight
+; Flex-fuel spark change, MAP x rpm, minus SparkTermBase (the base spark), weighted by FlexSparkEthanolWeight
 ; columns: rpm32, rows: pos256, values: spark (units: docs/en/calibration.md)
 ; Inputs: result of Lookup2D x EngineRpm
 ; Read at $14A74
@@ -7533,7 +7533,7 @@ L04F70:
 L04F92:
         CPE     #$0140
         LBCC    L05028
-        LDAA    >CalcSparkD0C,Z
+        LDAA    >SparkTermSurge,Z
         LBNE    L05028
         LDAA    $0621,Z
         SUBA    >SparkAdvanceD11,Z
@@ -9535,7 +9535,7 @@ L06AEE:
 L06AF8:
         BRCLR   >Options0324,#$20,L06B1E                 ; bit 5: knock enrichment on (KnockEnrichment, SparkHook)
         BRCLR   >ThrottleState,Z,#$80,L06B1E             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
-        LDAA    >CalcSparkD09,Z
+        LDAA    >SparkTermHook,Z
         BMI     L06B0E
         CLRA
         BRA     L06B14
@@ -9548,7 +9548,7 @@ L06B14:
         MUL
         STD     >Scratch2,Z
 L06B1E:
-        LDAA    >CalcSparkD07,Z
+        LDAA    >SparkTermCoolant,Z
         BMI     L06B28
         CLRA
         BRA     L06B2E

@@ -1,5 +1,17 @@
 {
  "_comment": "Hand annotations for 05032017AA (owner decision 2026-12-21): names proven by code-identical routines against 05293190AC (aligned operands, see docs/en/stock-128k-symbol-review.md). Overrides the carried names; tools/port.py applies them.",
  "0A8F": "KnockSignal",
- "0D03": "FlexSparkValue"
+ "0D03": "SparkTermBase",
+ "0D0E": "SparkTermCoolantCorr",
+ "0D05": "SparkTermFlex",
+ "0D06": "SparkTermBaro",
+ "0D08": "SparkTermEgr",
+ "0D07": "SparkTermCoolant",
+ "0D0A": "SparkTermAfterStart",
+ "0D09": "SparkTermHook",
+ "0D0C": "SparkTermSurge",
+ "0D0D": "SparkTermDecel",
+ "0D10": "SparkTermTipIn",
+ "0D0B": "SparkTermHighSpeed",
+ "06D3": "SparkAdvanceSum"
 }

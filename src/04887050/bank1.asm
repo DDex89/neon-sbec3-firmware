@@ -17588,59 +17588,59 @@ CalcSpark:
         STAA    $66,Z
 L1BE90:
         JSR     CheckedSparkTrim
-        STAA    $0606,Z
+        STAA    >SparkTermTrim,Z
         JSR     CalcBaseSpark
-        STAA    >FlexSparkValue,Z
+        STAA    >SparkTermBase,Z
         JSR     FlexSparkCalc
-        STAA    >CalcSparkD05,Z
+        STAA    >SparkTermFlex,Z
         JSR     SparkBaroCorr
-        STAA    >CalcSparkD06,Z
+        STAA    >SparkTermBaro,Z
         JSR     EgrSparkCalc
-        STAA    >CalcSparkD08,Z
+        STAA    >SparkTermEgr,Z
         JSR     CoolantSparkCalc
-        STAA    >CalcSparkD07,Z
+        STAA    >SparkTermCoolant,Z
         JSR     AfterStartSpark
-        STAA    >CalcSparkD0A,Z
+        STAA    >SparkTermAfterStart,Z
         JSR     SparkHook
-        STAA    >CalcSparkD09,Z
+        STAA    >SparkTermHook,Z
         JSR     SurgeControl
-        STAA    >CalcSparkD0C,Z
+        STAA    >SparkTermSurge,Z
         JSR     AcClutchSpark
         JSR     KnockLearn
         STAA    >KnockRetard,Z
         JSR     DecelSparkCalc
-        STAA    >CalcSparkD0E,Z
+        STAA    >SparkTermDecel,Z
         JSR     SparkSpeedFlags
-        STAA    $060F,Z
+        STAA    >SparkTermSpeed,Z
         JSR     TipInSparkControl
-        STAA    >CalcSparkD0B,Z
+        STAA    >SparkTermTipIn,Z
         JSR     HighSpeedSparkFlag
-        STAA    $060C,Z
-        LDAB    $0606,Z
+        STAA    >SparkTermHighSpeed,Z
+        LDAB    >SparkTermTrim,Z
         SXT
         TDE
-        LDAB    >FlexSparkValue,Z
+        LDAB    >SparkTermBase,Z
         SXT
         ADE
-        LDAB    >CalcSparkD05,Z
+        LDAB    >SparkTermFlex,Z
         SXT
         ADE
-        LDAB    >CalcSparkD06,Z
+        LDAB    >SparkTermBaro,Z
         SXT
         ADE
-        LDAB    >CalcSparkD08,Z
+        LDAB    >SparkTermEgr,Z
         SXT
         ADE
-        LDAB    >CalcSparkD07,Z
+        LDAB    >SparkTermCoolant,Z
         SXT
         ADE
-        LDAB    >CalcSparkD0A,Z
+        LDAB    >SparkTermAfterStart,Z
         SXT
         ADE
-        LDAB    >CalcSparkD09,Z
+        LDAB    >SparkTermHook,Z
         SXT
         ADE
-        LDAB    >CalcSparkD0C,Z
+        LDAB    >SparkTermSurge,Z
         SXT
         ADE
         LDAB    >AcClutchSparkTime,Z
@@ -17652,19 +17652,19 @@ L1BE90:
         LDAB    >KnockRetard,Z
         SXT
         ADE
-        LDAB    >CalcSparkD0E,Z
+        LDAB    >SparkTermDecel,Z
         SXT
         ADE
-        LDAB    $060F,Z
+        LDAB    >SparkTermSpeed,Z
         SXT
         ADE
-        LDAB    >CalcSparkD0B,Z
+        LDAB    >SparkTermTipIn,Z
         SXT
         ADE
         LDAB    $0696,Z
         SXT
         ADE
-        LDAB    $060C,Z
+        LDAB    >SparkTermHighSpeed,Z
         SXT
         ADE
         LDAB    >IacStepSum,Z
@@ -17681,7 +17681,7 @@ L1BFA0:
         LDAB    #$80
 L1BFA8:
         TBA
-        STAA    >CalcSpark6D3,Z
+        STAA    >SparkAdvanceSum,Z
         BRCLR   >FuelPulseOptFlags,Z,#$02,L1BFBA
         LDAA    >CalcSparkC51,Z
         BRA     L1BFE8
@@ -17698,7 +17698,7 @@ L1BFD0:
         BRCLR   >SparkFaultFlags,Z,#$20,L1BFE8           ; bit 5: idle spark hold: cleared when the throttle closes, on a gear change or by a diagnostic command; read by the spark and idle code
 L1BFD6:
         LDAA    >SparkFaultValue
-        ADDA    $0606,Z
+        ADDA    >SparkTermTrim,Z
         BVC     L1BFE8
         BMI     L1BFE6
         LDAA    #$80
@@ -17989,7 +17989,7 @@ L1C29A:
         LDAB    >AfterStartSparkStep,Z
         CMPB    >AfterStartSparkStart,Z
         BCC     L1C2B2
-        LDAA    >CalcSparkD0A,Z
+        LDAA    >SparkTermAfterStart,Z
         LBRA    L1C3C2
 L1C2B2:
         BSET    >AfterStartSparkFlags,Z,#$20
@@ -18260,7 +18260,7 @@ L1C59E:
         CLR     >TipInSteps,Z
 L1C5B0:
         LDAB    >TipInSteps,Z
-        LDAA    >CalcSparkD0B,Z
+        LDAA    >SparkTermTipIn,Z
         NEGA
 L1C5BA:
         DECB
@@ -18592,7 +18592,7 @@ L1C8F4:
         LDAB    >EngineRpm,Z
         LDX     #FlexSparkMapRpm
         JSR     Lookup3D
-        SUBA    >FlexSparkValue,Z
+        SUBA    >SparkTermBase,Z
         BMI     L1C922
         LDAB    $02,Y
         MUL
@@ -18645,7 +18645,7 @@ SparkOcTimeRamp:
 L1C962:
         CPE     #$0140
         BCC     L1C98C
-        LDAA    >CalcSparkD0C,Z
+        LDAA    >SparkTermSurge,Z
         BNE     L1C98C
         LDAA    <SparkOcTime2,Z
         SUBA    #$04

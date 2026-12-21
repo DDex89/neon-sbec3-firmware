@@ -1872,7 +1872,7 @@
   "224E": {
    "name": "FlexSparkMapRpm",
    "category": "Spark",
-   "desc": "Flex-fuel spark change, MAP x rpm, minus FlexSparkValue, weighted by FlexSparkEthanolWeight",
+   "desc": "Flex-fuel spark change, MAP x rpm, minus SparkTermBase (the base spark), weighted by FlexSparkEthanolWeight",
    "x": "rpm32",
    "y": "pos256",
    "z": "spark",

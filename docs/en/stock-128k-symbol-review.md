@@ -115,14 +115,24 @@ it (neon 3d8d8c2, 66102e9 and the family C commit after them):
   $02BF, C-only MisfireCylFailAlt $0309 for the ClosedLoopMonFlags bit 6 path; C has no recent
   counts); six tables named as on 04887050 (SparkLowSpeedCoolantDefault/Drive $203A/$2044,
   IdleRateStep* $2090-$20B4). Not applied: C keeps EmptyHook08872 and EmptyHook0AE60 (they are empty
-  stubs where 04887050 calls FlexFactorApply and MtvTiming); the generic CalcSparkD* names differ
-  between B and C and wait for a spark naming pass.
+  stubs where 04887050 calls FlexFactorApply and MtvTiming); the generic CalcSparkD* names differed
+  between B and C; fixed in the spark pass below.
 - 256 KiB images (owner decision 2026-12-21, new hand files `annotations/hand/05269833AH/` and
   `annotations/hand/05032017AA/`, listed in `HAND` of `tools/port.py`): 05269833AH RAM $0A1B
   BusTempRaw3, $0A22 PciRxFlags, $0DA0 IdleSparkSteps, $100C IoIrqEnable and table $21FE
-  AcEngageSparkHoldSensor; 05032017AA RAM $0A8F KnockSignal, $0D03 FlexSparkValue, routines
+  AcEngageSparkHoldSensor; 05032017AA RAM $0A8F KnockSignal, $0D03 (now SparkTermBase, see below), routines
   $0C4A4 DelayLoop and $12AE6 StartPulseCurrent, table $09E2 ColdSoakMapScale. Not applied: names
   the reference gives one table but these images read from several (PartThrottleMapScale), a
   constant that equals a table address in ObdRequestIdSet, and pairs where both sides already have
   names (05269833AH $065C EgrMonFlags2 vs reference Tcc65C, LdpFlags3 vs LdpPurgeTestFlags).
+- Spark terms (owner decision 2026-12-21): every byte that CalcSpark adds into the spark advance is
+  named after the routine that writes it, the same on every image: SparkTermBase (CalcBaseSpark;
+  was FlexSparkValue), SparkTermFlex, SparkTermBaro, SparkTermEgr, SparkTermCoolant
+  (CoolantSparkCalc), SparkTermCoolantCorr (SparkCoolantCorr), SparkTermAfterStart, SparkTermHook,
+  SparkTermSurge, SparkTermDecel, SparkTermTipIn, SparkTermHighSpeed, on A also SparkTermTrim and on
+  A/B/C SparkTermSpeed; the clamped sum is SparkAdvanceSum (was CalcSpark6D3). The old address names
+  (CalcSparkD05-D10) were shuffled on A/B/C/05269854: there CalcSparkD0E held the decel term and
+  CalcSparkD0B the tip-in term (on C CalcSparkD05 was the base and CalcSparkD0E the tip-in term).
+  Reference, ports, family hand files, 05032017AA and 05269854 were changed and checked against the
+  STAA after each producer call in CalcSpark; ReCore Spark V2 checks use the new names.
 Every image rebuilds byte for byte. Comments and operand names only.

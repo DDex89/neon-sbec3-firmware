@@ -20260,48 +20260,48 @@ CalcSpark:
         STAA    $8A,Z
 L1D532:
         JSR     CalcBaseSpark
-        STAA    >CalcSparkD05,Z
+        STAA    >SparkTermBase,Z
         JSR     SparkBaroCorr
-        STAA    >CalcSparkD06,Z
+        STAA    >SparkTermBaro,Z
         JSR     EgrSparkCalc
-        STAA    >CalcSparkD08,Z
+        STAA    >SparkTermEgr,Z
         JSR     CoolantSparkCalc
-        STAA    >CalcSparkD07,Z
+        STAA    >SparkTermCoolant,Z
         JSR     AfterStartSpark
-        STAA    >CalcSparkD0A,Z
+        STAA    >SparkTermAfterStart,Z
         JSR     SparkHook
-        STAA    >CalcSparkD09,Z
+        STAA    >SparkTermHook,Z
         JSR     SurgeControl
-        STAA    >CalcSparkD0C,Z
+        STAA    >SparkTermSurge,Z
         JSR     AcClutchSpark
         JSR     KnockLearn
         JSR     DecelSparkCalc
-        STAA    $0660,Z
+        STAA    >SparkTermDecel,Z
         JSR     SparkSpeedFlags
-        STAA    $0661,Z
+        STAA    >SparkTermSpeed,Z
         JSR     TipInSparkControl
-        STAA    >CalcSparkD0E,Z
+        STAA    >SparkTermTipIn,Z
         JSR     HighSpeedSparkFlag
-        STAA    $065E,Z
-        LDAB    >CalcSparkD05,Z
+        STAA    >SparkTermHighSpeed,Z
+        LDAB    >SparkTermBase,Z
         SXT
         TDE
-        LDAB    >CalcSparkD06,Z
+        LDAB    >SparkTermBaro,Z
         SXT
         ADE
-        LDAB    >CalcSparkD08,Z
+        LDAB    >SparkTermEgr,Z
         SXT
         ADE
-        LDAB    >CalcSparkD07,Z
+        LDAB    >SparkTermCoolant,Z
         SXT
         ADE
-        LDAB    >CalcSparkD0A,Z
+        LDAB    >SparkTermAfterStart,Z
         SXT
         ADE
-        LDAB    >CalcSparkD09,Z
+        LDAB    >SparkTermHook,Z
         SXT
         ADE
-        LDAB    >CalcSparkD0C,Z
+        LDAB    >SparkTermSurge,Z
         SXT
         ADE
         LDAB    >AcClutchSparkTime,Z
@@ -20313,19 +20313,19 @@ L1D532:
         LDAB    >KnockRetard,Z
         CLRA
         SDE
-        LDAB    $0660,Z
+        LDAB    >SparkTermDecel,Z
         SXT
         ADE
-        LDAB    $0661,Z
+        LDAB    >SparkTermSpeed,Z
         SXT
         ADE
-        LDAB    >CalcSparkD0E,Z
+        LDAB    >SparkTermTipIn,Z
         SXT
         ADE
         LDAB    $01B5,Z
         SXT
         ADE
-        LDAB    $065E,Z
+        LDAB    >SparkTermHighSpeed,Z
         SXT
         ADE
         LDAB    >IacStepSum,Z
@@ -20342,7 +20342,7 @@ L1D61E:
         LDAB    #$80
 L1D626:
         TBA
-        STAA    >CalcSpark6D3,Z
+        STAA    >SparkAdvanceSum,Z
         BRCLR   >FuelPulseOptFlags,Z,#$02,L1D638
         LDAA    >CalcSparkC51,Z
         BRA     L1D656
@@ -20470,7 +20470,7 @@ L1D75C:
         BRA     L1D740
 L1D75E:
         ANDP    #$FF1F
-        ADDA    >CalcSparkD05,Z
+        ADDA    >SparkTermBase,Z
         BCC     L1D76A
         LDAA    #$FF
 L1D76A:
@@ -20662,7 +20662,7 @@ L1D914:
         LDAB    >AfterStartSparkStep,Z
         CMPB    >AfterStartSparkStart,Z
         BCC     L1D92C
-        LDAA    >CalcSparkD0A,Z
+        LDAA    >SparkTermAfterStart,Z
         LBRA    L1DA34
 L1D92C:
         BSET    >AfterStartSparkFlags,Z,#$20
@@ -20933,7 +20933,7 @@ L1DBF8:
         CLR     >TipInSteps,Z
 L1DC0A:
         LDAB    >TipInSteps,Z
-        LDAA    >CalcSparkD0E,Z
+        LDAA    >SparkTermTipIn,Z
         NEGA
 L1DC14:
         DECB

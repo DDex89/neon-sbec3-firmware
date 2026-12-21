@@ -8900,7 +8900,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x1ED" flags="0x0">
   <title>FlexSparkMapRpm</title>
-  <description>Flex-fuel spark change, MAP x rpm, minus FlexSparkValue, weighted by FlexSparkEthanolWeight $22DA, 3D; inputs: result of Lookup2D x EngineRpm</description>
+  <description>Flex-fuel spark change, MAP x rpm, minus SparkTermBase (the base spark), weighted by FlexSparkEthanolWeight $22DA, 3D; inputs: result of Lookup2D x EngineRpm</description>
   <CATEGORYMEM index="0" category="11" />
   <XDFAXIS id="x" uniqueid="0x0">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x22DD" mmedelementsizebits="8" mmedcolcount="17" mmedmajorstridebits="8" mmedminorstridebits="0" />

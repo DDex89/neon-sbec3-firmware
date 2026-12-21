@@ -1563,7 +1563,7 @@ KnockChannel2Filtered equ $06CF        ; $F86CF
 KnockSensorCheckCounter equ $06D0        ; $F86D0
 MapKeyOnCounter  equ $06D1        ; $F86D1
 SpeedCtlSw6D2    equ $06D2        ; $F86D2
-CalcSpark6D3     equ $06D3        ; $F86D3
+SparkAdvanceSum  equ $06D3        ; $F86D3
 FinishFuel6D4    equ $06D4        ; $F86D4
 TransBusWord     equ $06D6        ; $F86D6
 AcPresentCounter equ $06E2        ; $F86E2
@@ -2612,20 +2612,20 @@ SparkFlags2      equ $0D02        ; $F8D02
 ;                 bit 2: cleared in Isr_GPT_IC1 when the period is long; not set by bit instructions
 ;                 bit 1: low speed and low rpm together (bits 6 and 5): low-speed spark correction (SparkSpeedFlags)
 ;                 bit 0: EGR spark correction applied (EgrSparkCalc, cleared by EgrEnable)
-FlexSparkValue   equ $0D03        ; $F8D03
+SparkTermBase    equ $0D03        ; $F8D03
 KnockRetard      equ $0D04        ; $F8D04
-CalcSparkD05     equ $0D05        ; $F8D05
-CalcSparkD06     equ $0D06        ; $F8D06
-CalcSparkD07     equ $0D07        ; $F8D07
-CalcSparkD08     equ $0D08        ; $F8D08
-CalcSparkD09     equ $0D09        ; $F8D09
-CalcSparkD0A     equ $0D0A        ; $F8D0A
-CalcSparkD0B     equ $0D0B        ; $F8D0B
-CalcSparkD0C     equ $0D0C        ; $F8D0C
-CalcSparkD0D     equ $0D0D        ; $F8D0D
-CalcSparkD0E     equ $0D0E        ; $F8D0E
+SparkTermFlex    equ $0D05        ; $F8D05
+SparkTermBaro    equ $0D06        ; $F8D06
+SparkTermCoolant equ $0D07        ; $F8D07
+SparkTermEgr     equ $0D08        ; $F8D08
+SparkTermHook    equ $0D09        ; $F8D09
+SparkTermAfterStart equ $0D0A        ; $F8D0A
+SparkTermHighSpeed equ $0D0B        ; $F8D0B
+SparkTermSurge   equ $0D0C        ; $F8D0C
+SparkTermDecel   equ $0D0D        ; $F8D0D
+SparkTermCoolantCorr equ $0D0E        ; $F8D0E
 SparkValueD0F    equ $0D0F        ; $F8D0F
-CalcSparkD10     equ $0D10        ; $F8D10
+SparkTermTipIn   equ $0D10        ; $F8D10
 SparkAdvanceD11  equ $0D11        ; $F8D11
 CrankD12         equ $0D12        ; $F8D12
 TipInSteps       equ $0D14        ; $F8D14

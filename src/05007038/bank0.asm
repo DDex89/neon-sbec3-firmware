@@ -13256,7 +13256,7 @@ L08512:
 L0851A:
         BRCLR   >Options032F,#$20,L0853C                 ; bit 5: knock enrichment on (KnockEnrichment, SparkHook)
         BRCLR   <ThrottleState,Z,#$80,L0853C             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
-        LDAA    >CalcSparkD09,Z
+        LDAA    >SparkTermHook,Z
         BMI     L0852E
         CLRA
         BRA     L08534
@@ -13269,7 +13269,7 @@ L08534:
         MUL
         STD     <Scratch2,Z
 L0853C:
-        LDAA    >CalcSparkD07,Z
+        LDAA    >SparkTermCoolant,Z
         BMI     L08546
         CLRA
         BRA     L0854C
@@ -24853,7 +24853,7 @@ L0FAE8:
 L0FAFC:
         CMPA    #$0A
         LBCC    L0FB92
-        LDAA    >CalcSparkD0C,Z
+        LDAA    >SparkTermSurge,Z
         LBNE    L0FB92
         LDAA    >PORTGP,Z
         BITA    #$70

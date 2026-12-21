@@ -92,5 +92,18 @@
  "0253": "MisfireRpmDropCount",
  "0254": "MisfireRecentA",
  "0255": "MisfireRecentB",
- "00AC": "O2HeaterFlags"
+ "00AC": "O2HeaterFlags",
+ "0611": "SparkTermBase",
+ "0613": "SparkTermFlex",
+ "0615": "SparkTermBaro",
+ "0617": "SparkTermEgr",
+ "0616": "SparkTermCoolant",
+ "0619": "SparkTermAfterStart",
+ "0618": "SparkTermHook",
+ "061B": "SparkTermSurge",
+ "061C": "SparkTermDecel",
+ "061D": "SparkTermSpeed",
+ "061F": "SparkTermTipIn",
+ "061A": "SparkTermHighSpeed",
+ "019E": "SparkAdvanceSum"
 }

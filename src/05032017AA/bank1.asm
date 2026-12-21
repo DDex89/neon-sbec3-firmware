@@ -615,7 +615,7 @@ L106A6:
 L106AE:
         BRCLR   >Options0338,#$20,L106D2                 ; bit 5: knock enrichment on (KnockEnrichment, SparkHook)
         BRCLR   >ThrottleState,Z,#$80,L106D2             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
-        LDAA    >CalcSparkD09,Z
+        LDAA    >SparkTermHook,Z
         BMI     L106C4
         CLRA
         BRA     L106CA
@@ -628,7 +628,7 @@ L106CA:
         MUL
         STD     <Scratch2,Z
 L106D2:
-        LDAA    >CalcSparkD07,Z
+        LDAA    >SparkTermCoolant,Z
         BMI     L106DC
         CLRA
         BRA     L106E2
@@ -15288,62 +15288,62 @@ L1D00C:
         JSR     DwellLookup
 L1D016:
         JSR     CalcBaseSpark
-        STAA    >FlexSparkValue,Z
+        STAA    >SparkTermBase,Z
         JSR     SparkCoolantCorr
-        STAA    $0D0E,Z
+        STAA    >SparkTermCoolantCorr,Z
         JSR     FlexSparkCalc
-        STAA    $0D05,Z
+        STAA    >SparkTermFlex,Z
         JSR     SparkBaroCorr
-        STAA    >CalcSparkD06,Z
+        STAA    >SparkTermBaro,Z
         JSR     EgrSparkCalc
-        STAA    >CalcSparkD08,Z
+        STAA    >SparkTermEgr,Z
         JSR     CoolantSparkCalc
-        STAA    >CalcSparkD07,Z
+        STAA    >SparkTermCoolant,Z
         JSR     AfterStartSpark
-        STAA    >CalcSparkD0A,Z
+        STAA    >SparkTermAfterStart,Z
         JSR     SparkHook
-        STAA    >CalcSparkD09,Z
+        STAA    >SparkTermHook,Z
         JSR     Sub_1F13E
         STAA    $0405,Z
         JSR     SurgeControl
-        STAA    >CalcSparkD0C,Z
+        STAA    >SparkTermSurge,Z
         JSR     AcClutchSpark
         JSR     KnockLearn
         JSR     DecelSparkCalc
-        STAA    >CalcSparkD0D,Z
+        STAA    >SparkTermDecel,Z
         JSR     TipInSparkControl
-        STAA    >CalcSparkD10,Z
+        STAA    >SparkTermTipIn,Z
         JSR     HighSpeedSparkFlag
-        STAA    >CalcSparkD0B,Z
+        STAA    >SparkTermHighSpeed,Z
         JSR     IdleSparkControl
         BRCLR   >SparkFlags3,Z,#$01,L1D094               ; bit 0: spark period above $5DC0: low rpm (Isr_GPT_IC1, SparkEventCalc)
         JSR     IdleSparkCalc
 L1D094:
-        LDAB    >FlexSparkValue,Z
+        LDAB    >SparkTermBase,Z
         SXT
         TDE
-        LDAB    $0D05,Z
+        LDAB    >SparkTermFlex,Z
         SXT
         ADE
-        LDAB    >CalcSparkD06,Z
+        LDAB    >SparkTermBaro,Z
         SXT
         ADE
-        LDAB    >CalcSparkD08,Z
+        LDAB    >SparkTermEgr,Z
         SXT
         ADE
-        LDAB    >CalcSparkD07,Z
+        LDAB    >SparkTermCoolant,Z
         SXT
         ADE
-        LDAB    >CalcSparkD0A,Z
+        LDAB    >SparkTermAfterStart,Z
         SXT
         ADE
-        LDAB    >CalcSparkD09,Z
+        LDAB    >SparkTermHook,Z
         SXT
         ADE
         LDAB    $0405,Z
         SXT
         ADE
-        LDAB    >CalcSparkD0C,Z
+        LDAB    >SparkTermSurge,Z
         SXT
         ADE
         LDAB    $0F58,Z
@@ -15352,16 +15352,16 @@ L1D094:
         LDAB    >AcSparkWork,Z
         SXT
         SDE
-        LDAB    >CalcSparkD0D,Z
+        LDAB    >SparkTermDecel,Z
         SXT
         ADE
-        LDAB    $0D0E,Z
+        LDAB    >SparkTermCoolantCorr,Z
         SXT
         ADE
-        LDAB    >CalcSparkD10,Z
+        LDAB    >SparkTermTipIn,Z
         SXT
         ADE
-        LDAB    >CalcSparkD0B,Z
+        LDAB    >SparkTermHighSpeed,Z
         SXT
         ADE
         LDAB    >IacStepSum,Z
@@ -15378,7 +15378,7 @@ L1D120:
         LDAB    #$80
 L1D128:
         TBA
-        STAA    >CalcSpark6D3,Z
+        STAA    >SparkAdvanceSum,Z
         BRCLR   >FuelPulseOptFlags,Z,#$02,L1D13A
         LDAA    >CalcSparkC51,Z
         BRA     L1D15A
@@ -15587,7 +15587,7 @@ L1D32E:
         LDAA    #$7F
 L1D342:
         ANDP    #$FF1F
-        ADDA    >FlexSparkValue,Z
+        ADDA    >SparkTermBase,Z
         BVC     L1D34E
         LDAA    #$7F
 L1D34E:
@@ -15740,7 +15740,7 @@ L1D4BA:
         LDAB    >AfterStartSparkStep,Z
         CMPB    >AfterStartSparkStart,Z
         BCC     L1D4D2
-        LDAA    >CalcSparkD0A,Z
+        LDAA    >SparkTermAfterStart,Z
         LBRA    L1D5DC
 L1D4D2:
         BSET    >AfterStartSparkFlags,Z,#$20
@@ -16022,7 +16022,7 @@ L1D7D6:
         CLR     >TipInSteps,Z
 L1D7E8:
         LDAB    >TipInSteps,Z
-        LDAA    >CalcSparkD10,Z
+        LDAA    >SparkTermTipIn,Z
         NEGA
 L1D7F2:
         DECB
@@ -16308,7 +16308,7 @@ L1DAB4:
         BRSET   >SparkFlags2,Z,#$01,L1DB20               ; bit 0: EGR spark correction applied (EgrSparkCalc, cleared by EgrEnable)
         TST     >SparkTrimStep2
         BEQ     L1DB06
-        LDAA    >CalcSparkD08,Z
+        LDAA    >SparkTermEgr,Z
         LDAB    >SparkTrim2,Z
         SUBB    >SparkTrimStep2
         BCS     L1DB20
@@ -16366,7 +16366,7 @@ L1DB64:
         LDAB    >EngineRpm,Z
         LDX     #FlexSparkMapRpm
         JSR     Lookup3D
-        SUBA    >FlexSparkValue,Z
+        SUBA    >SparkTermBase,Z
         BMI     L1DB80
         LDAB    $02,Y
         MUL
