@@ -135,4 +135,11 @@ it (neon 3d8d8c2, 66102e9 and the family C commit after them):
   CalcSparkD0B the tip-in term (on C CalcSparkD05 was the base and CalcSparkD0E the tip-in term).
   Reference, ports, family hand files, 05032017AA and 05269854 were changed and checked against the
   STAA after each producer call in CalcSpark; ReCore Spark V2 checks use the new names.
+- Decel fuel cut-off and charging tables (2026-12-21): the six FuelCutControl tables of A/B/C (and
+  05269854) were generic; named by their role in the code (DecelCutMapThreshold, DecelCutDelay,
+  DecelCutMinRpmCoolant/FieldDuty for ControlFlags943 bit 0 clear, ...Coolant2/FieldDuty2 for bit 0
+  set) with DecelTimer and DecelResumeTimer (A $05B2/$05CE, B $05C2/$05DE, C $044E/$044F); the
+  reference descriptions had the bit 0 condition inverted and are corrected. A/B $4064 is
+  ChargeVoltsBattTemp (charging voltage target against battery temperature, held at $D8 or above;
+  was ResetCoolantInit).
 Every image rebuilds byte for byte. Comments and operand names only.

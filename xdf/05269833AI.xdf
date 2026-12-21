@@ -6070,7 +6070,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x1A3" flags="0x0">
   <title>DecelCutMinRpmCoolant2</title>
-  <description>Deceleration fuel cut-off: minimum rpm against coolant (variant with ControlFlags943 bit 0 clear) $18ED, 2D; inputs: CoolantTemp</description>
+  <description>Deceleration fuel cut-off: minimum rpm against coolant (variant with ControlFlags943 bit 0 set) $18ED, 2D; inputs: CoolantTemp</description>
   <CATEGORYMEM index="0" category="2" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -6106,7 +6106,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x1A4" flags="0x0">
   <title>DecelCutMinRpmCoolant</title>
-  <description>Deceleration fuel cut-off: minimum rpm against coolant (variant with ControlFlags943 bit 0 set); the higher of this and DecelCutMinRpmFieldDuty applies $18F9, 2D; inputs: CoolantTemp</description>
+  <description>Deceleration fuel cut-off: minimum rpm against coolant (variant with ControlFlags943 bit 0 clear); the higher of this and DecelCutMinRpmFieldDuty applies $18F9, 2D; inputs: CoolantTemp</description>
   <CATEGORYMEM index="0" category="2" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -6142,7 +6142,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x1A5" flags="0x0">
   <title>DecelCutMinRpmFieldDuty2</title>
-  <description>Deceleration fuel cut-off: minimum rpm against FieldDuty (variant with ControlFlags943 bit 0 clear) $1905, 2D; inputs: FieldDuty</description>
+  <description>Deceleration fuel cut-off: minimum rpm against FieldDuty (variant with ControlFlags943 bit 0 set) $1905, 2D; inputs: FieldDuty</description>
   <CATEGORYMEM index="0" category="2" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -6178,7 +6178,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x1A6" flags="0x0">
   <title>DecelCutMinRpmFieldDuty</title>
-  <description>Deceleration fuel cut-off: minimum rpm against FieldDuty (variant with ControlFlags943 bit 0 set) $1911, 2D; inputs: FieldDuty</description>
+  <description>Deceleration fuel cut-off: minimum rpm against FieldDuty (variant with ControlFlags943 bit 0 clear) $1911, 2D; inputs: FieldDuty</description>
   <CATEGORYMEM index="0" category="2" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />

@@ -1957,66 +1957,78 @@ EventFuelMapMin:
         dc.b    $20                                      ; Event fuel (EventCorrections): MAP at or above this value
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1104 ($1104): 2D table, 3 points, unsigned
+; DecelCutMinRpmCoolant2 ($1104): 2D table, 3 points, unsigned
+; Deceleration fuel cut-off: minimum rpm against coolant (variant with ControlFlags943 bit 0 set) (same role as 05293190AC $1979 in FuelCutControl)
+; x: tempc, y: rpm32 (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $06546
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1104:
+DecelCutMinRpmCoolant2:
         dc.b    3,$80                                    ; points, flags
         dc.b    127,44, 155,41, 205,32                   ; x, y
 
         dc.b    $FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1110 ($1110): 2D table, 1 points, unsigned
+; DecelCutMinRpmCoolant ($1110): 2D table, 1 points, unsigned
+; Deceleration fuel cut-off: minimum rpm against coolant (variant with ControlFlags943 bit 0 clear); the higher of this and DecelCutMinRpmFieldDuty applies (same role as 05293190AC $1985 in FuelCutControl)
+; x: tempc, y: rpm32 (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $0650C
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1110:
+DecelCutMinRpmCoolant:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,225                                  ; x, y
 
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_111C ($111C): 2D table, 3 points, unsigned
+; DecelCutMinRpmFieldDuty2 ($111C): 2D table, 3 points, unsigned
+; Deceleration fuel cut-off: minimum rpm against FieldDuty (variant with ControlFlags943 bit 0 set) (same role as 05293190AC $1991 in FuelCutControl)
+; x: raw, y: rpm32 (units: docs/en/calibration.md)
 ; Inputs: FieldDuty
 ; Read at $06556
 ;---------------------------------------------------------------------------------------------------
-Tab2D_111C:
+DecelCutMinRpmFieldDuty2:
         dc.b    3,$80                                    ; points, flags
         dc.b    64,32, 84,40, 112,44                     ; x, y
 
         dc.b    $FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1128 ($1128): 2D table, 1 points, unsigned
+; DecelCutMinRpmFieldDuty ($1128): 2D table, 1 points, unsigned
+; Deceleration fuel cut-off: minimum rpm against FieldDuty (variant with ControlFlags943 bit 0 clear) (same role as 05293190AC $199D in FuelCutControl)
+; x: raw, y: rpm32 (units: docs/en/calibration.md)
 ; Inputs: FieldDuty
 ; Read at $0651C
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1128:
+DecelCutMinRpmFieldDuty:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,225                                  ; x, y
 
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1134 ($1134): 2D table, 1 points, unsigned
+; DecelCutMapThreshold ($1134): 2D table, 1 points, unsigned
+; Deceleration fuel cut-off: MAP threshold against rpm; while MAP is under it the decel timer DecelTimer counts up (same role as 05293190AC $1952 in FuelCutControl)
+; x: rpm32, y: kpa (units: docs/en/calibration.md)
 ; Inputs: EngineRpm
 ; Read at $0644A
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1134:
+DecelCutMapThreshold:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,48                                   ; x, y
 
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_113E ($113E): 2D table, 2 points, unsigned
+; DecelCutDelay ($113E): 2D table, 2 points, unsigned
+; Deceleration fuel cut-off: decel timer value (DecelTimer) needed against rpm (same role as 05293190AC $195C in FuelCutControl)
+; x: rpm32, y: raw (units: docs/en/calibration.md)
 ; Inputs: EngineRpm
 ; Read at $06610
 ;---------------------------------------------------------------------------------------------------
-Tab2D_113E:
+DecelCutDelay:
         dc.b    2,$80                                    ; points, flags
         dc.b    94,94, 156,3                             ; x, y
 
@@ -6442,13 +6454,13 @@ BatteryTempAlternateCurve:
 
 
 ;---------------------------------------------------------------------------------------------------
-; ResetCoolantInit ($4064): 2D table, 5 points, unsigned
-; At reset: IdleRpmRefStart against start coolant temperature; read here with another input than in 05293190AC, so the x unit is not carried
-; x: raw, y: raw (units: docs/en/calibration.md)
+; ChargeVoltsBattTemp ($4064): 2D table, 5 points, unsigned
+; Charging voltage target (ChargeTargetVolts) against battery temperature; read at reset and in BatteryTempInputs, result held at $D8 or above (05293190AC: ChargeVoltsBattTemp $7089). Was ResetCoolantInit (carried name)
+; x: tempc, y: volt16 (units: docs/en/calibration.md)
 ; Inputs: BatteryTemp; $39,Z; #$98
 ; Read at $0CECA, $12174
 ;---------------------------------------------------------------------------------------------------
-ResetCoolantInit:
+ChargeVoltsBattTemp:
         dc.b    5,$80                                    ; points, flags
         dc.b    108,236, 128,233, 148,228, 168,221, 190,216 ; x, y
 
@@ -8849,21 +8861,21 @@ FuelCutControl:
         BRCLR   >MainLoopPhaseMask,Z,#$80,L06470         ; bit 7: one pass in 256 (about 3.1 s); the mask holds the trailing one bits of MainLoopCounter
         BRSET   >ThrottleState,Z,#$80,L06464             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         LDAA    >EngineRpm,Z
-        LDX     #Tab2D_1134
+        LDX     #DecelCutMapThreshold
         JSR     Lookup2D
         LDAA    >Map,Z
         CBA
         BCC     L06464
-        LDAA    $05B2,Z
+        LDAA    >DecelTimer,Z
         INCA
         BEQ     L06470
-        STAA    $05B2,Z
+        STAA    >DecelTimer,Z
         BRA     L06470
 L06464:
-        LDAA    $05B2,Z
+        LDAA    >DecelTimer,Z
         BEQ     L06484
         DECA
-        STAA    $05B2,Z
+        STAA    >DecelTimer,Z
 L06470:
         LDAA    >ThrottleLast,Z
         SUBA    >Throttle,Z
@@ -8875,7 +8887,7 @@ L06484:
         LDAB    >FuelModeFlags2,Z
         BRCLR   >ThrottleState,Z,#$80,L06496             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         LDAA    $115B
-        STAA    $05CE,Z
+        STAA    >DecelResumeTimer,Z
 L06496:
         BRCLR   >RefPeriod,Z,#$FF,L064A2
         ANDB    #$3F
@@ -8910,11 +8922,11 @@ L064BA:
         STAB    >Scratch0,Z
         LDAA    >CoolantTemp,Z
         BRSET   >ControlFlags943,Z,#$01,L06542           ; bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
-        LDX     #Tab2D_1110
+        LDX     #DecelCutMinRpmCoolant
         JSR     Lookup2D
         STAA    >Scratch2,Z
         LDAA    >FieldDuty,Z
-        LDX     #Tab2D_1128
+        LDX     #DecelCutMinRpmFieldDuty
         JSR     Lookup2D
         CMPA    >Scratch2,Z
         BCC     L0652A
@@ -8928,11 +8940,11 @@ L0652A:
         LBHI    L066EE
         BRA     L06570
 L06542:
-        LDX     #Tab2D_1104
+        LDX     #DecelCutMinRpmCoolant2
         JSR     Lookup2D
         STAA    >Scratch2,Z
         LDAA    >FieldDuty,Z
-        LDX     #Tab2D_111C
+        LDX     #DecelCutMinRpmFieldDuty2
         JSR     Lookup2D
         LDAB    >Scratch0,Z
         CMPA    >Scratch2,Z
@@ -8991,10 +9003,10 @@ L06600:
         CLR     >Scratch1,Z
         STAB    >Scratch0,Z
         LDAA    >EngineRpm,Z
-        LDX     #Tab2D_113E
+        LDX     #DecelCutDelay
         JSR     Lookup2D
         LDAB    >Scratch0,Z
-        CMPA    $05B2,Z
+        CMPA    >DecelTimer,Z
         BCC     L06624
         COM     >Scratch1,Z
         BRA     L06634
@@ -9038,10 +9050,10 @@ L06634:
 L066A2:
         BRCLR   >ControlFlags943,Z,#$01,L066F4           ; bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
 L066A8:
-        LDAA    $05CE,Z
+        LDAA    >DecelResumeTimer,Z
         BEQ     L066C6
         DECA
-        STAA    $05CE,Z
+        STAA    >DecelResumeTimer,Z
         BRA     L066F4
 L066B6:
         ANDB    #$7F
@@ -18671,7 +18683,7 @@ L0CEB2:
         JSR     IacResetBaro
 L0CEC2:
         LDAA    >BatteryTemp,Z
-        LDX     #ResetCoolantInit
+        LDX     #ChargeVoltsBattTemp
         JSR     Lookup2D
         CMPA    #$D8
         BCC     L0CED4

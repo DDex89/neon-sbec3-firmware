@@ -3076,7 +3076,7 @@ L12088:
 L1208C:
         STAA    $3B,Z
 L1208E:
-        LDX     #ResetCoolantInit
+        LDX     #ChargeVoltsBattTemp
         JSR     Lookup2D
         SUBA    $0666
         BCS     L120A0

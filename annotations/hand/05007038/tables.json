@@ -422,6 +422,48 @@
    "x": "raw",
    "y": "raw",
    "desc": "Same table as 04887050 $1D70, read by the same code (name from the 05269854 research); see the 04887050 description"
+  },
+  "1599": {
+   "name": "DecelCutMapThreshold",
+   "category": "Fuel",
+   "x": "rpm32",
+   "y": "kpa",
+   "desc": "Deceleration fuel cut-off: MAP threshold against rpm; while MAP is under it the decel timer DecelTimer counts up (same role as 05293190AC $1952 in FuelCutControl)"
+  },
+  "15CC": {
+   "name": "DecelCutMinRpmCoolant",
+   "category": "Fuel",
+   "x": "tempc",
+   "y": "rpm32",
+   "desc": "Deceleration fuel cut-off: minimum rpm against coolant (variant with ControlFlags943 bit 0 clear); the higher of this and DecelCutMinRpmFieldDuty applies (same role as 05293190AC $1985 in FuelCutControl)"
+  },
+  "15E4": {
+   "name": "DecelCutMinRpmFieldDuty",
+   "category": "Fuel",
+   "x": "raw",
+   "y": "rpm32",
+   "desc": "Deceleration fuel cut-off: minimum rpm against FieldDuty (variant with ControlFlags943 bit 0 clear) (same role as 05293190AC $199D in FuelCutControl)"
+  },
+  "15C0": {
+   "name": "DecelCutMinRpmCoolant2",
+   "category": "Fuel",
+   "x": "tempc",
+   "y": "rpm32",
+   "desc": "Deceleration fuel cut-off: minimum rpm against coolant (variant with ControlFlags943 bit 0 set) (same role as 05293190AC $1979 in FuelCutControl)"
+  },
+  "15D8": {
+   "name": "DecelCutMinRpmFieldDuty2",
+   "category": "Fuel",
+   "x": "raw",
+   "y": "rpm32",
+   "desc": "Deceleration fuel cut-off: minimum rpm against FieldDuty (variant with ControlFlags943 bit 0 set) (same role as 05293190AC $1991 in FuelCutControl)"
+  },
+  "15A3": {
+   "name": "DecelCutDelay",
+   "category": "Fuel",
+   "x": "rpm32",
+   "y": "raw",
+   "desc": "Deceleration fuel cut-off: decel timer value (DecelTimer) needed against rpm (same role as 05293190AC $195C in FuelCutControl)"
   }
  }
 }

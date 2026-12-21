@@ -3711,7 +3711,7 @@ DecelCutDelay:
 
 ;---------------------------------------------------------------------------------------------------
 ; DecelCutMinRpmCoolant2 ($18ED): 2D table, 2 points, unsigned
-; Deceleration fuel cut-off: minimum rpm against coolant (variant with ControlFlags943 bit 0 clear)
+; Deceleration fuel cut-off: minimum rpm against coolant (variant with ControlFlags943 bit 0 set)
 ; x: tempc, y: rpm32 (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $102A4
@@ -3724,7 +3724,7 @@ DecelCutMinRpmCoolant2:
 
 ;---------------------------------------------------------------------------------------------------
 ; DecelCutMinRpmCoolant ($18F9): 2D table, 1 points, unsigned
-; Deceleration fuel cut-off: minimum rpm against coolant (variant with ControlFlags943 bit 0 set); the higher of this and DecelCutMinRpmFieldDuty applies
+; Deceleration fuel cut-off: minimum rpm against coolant (variant with ControlFlags943 bit 0 clear); the higher of this and DecelCutMinRpmFieldDuty applies
 ; x: tempc, y: rpm32 (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $10272
@@ -3737,7 +3737,7 @@ DecelCutMinRpmCoolant:
 
 ;---------------------------------------------------------------------------------------------------
 ; DecelCutMinRpmFieldDuty2 ($1905): 2D table, 4 points, unsigned
-; Deceleration fuel cut-off: minimum rpm against FieldDuty (variant with ControlFlags943 bit 0 clear)
+; Deceleration fuel cut-off: minimum rpm against FieldDuty (variant with ControlFlags943 bit 0 set)
 ; x: raw, y: rpm32 (units: docs/en/calibration.md)
 ; Inputs: FieldDuty
 ; Read at $102B2
@@ -3750,7 +3750,7 @@ DecelCutMinRpmFieldDuty2:
 
 ;---------------------------------------------------------------------------------------------------
 ; DecelCutMinRpmFieldDuty ($1911): 2D table, 1 points, unsigned
-; Deceleration fuel cut-off: minimum rpm against FieldDuty (variant with ControlFlags943 bit 0 set)
+; Deceleration fuel cut-off: minimum rpm against FieldDuty (variant with ControlFlags943 bit 0 clear)
 ; x: raw, y: rpm32 (units: docs/en/calibration.md)
 ; Inputs: FieldDuty
 ; Read at $10280

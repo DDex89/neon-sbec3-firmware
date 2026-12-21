@@ -726,6 +726,8 @@
  "0446": "FinishFuel796",
  "044B": "SparkStartRamp",
  "044C": "SparkStartRampValue",
+ "044E": "DecelTimer",
+ "044F": "DecelResumeTimer",
  "0450": "EventCorrWork1",
  "0451": "EventCorrWork2",
  "0452": "WotTimeEnrich",

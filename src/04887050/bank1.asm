@@ -3049,7 +3049,7 @@ L1216A:
 L1216E:
         STAA    $39,Z
 L12170:
-        LDX     #ResetCoolantInit
+        LDX     #ChargeVoltsBattTemp
         JSR     Lookup2D
         CMPA    #$D8
         BCC     L1217E

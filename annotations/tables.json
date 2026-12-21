@@ -268,7 +268,7 @@
   "06B7": {
    "name": "EgrPressureRatio",
    "category": "EGR",
-   "desc": "EGR flow estimate: factor against the ratio ($0684 \u2212 MAP)/(baro \u2212 MAP), into EgrPressureFactor",
+   "desc": "EGR flow estimate: factor against the ratio ($0684 − MAP)/(baro − MAP), into EgrPressureFactor",
    "x": "raw",
    "y": "mult256",
    "auto": false
@@ -1336,7 +1336,7 @@
   "1979": {
    "name": "DecelCutMinRpmCoolant2",
    "category": "Fuel",
-   "desc": "Deceleration fuel cut-off: minimum rpm against coolant (variant with ControlFlags943 bit 0 clear)",
+   "desc": "Deceleration fuel cut-off: minimum rpm against coolant (variant with ControlFlags943 bit 0 set)",
    "x": "tempc",
    "y": "rpm32",
    "auto": false
@@ -1344,7 +1344,7 @@
   "1985": {
    "name": "DecelCutMinRpmCoolant",
    "category": "Fuel",
-   "desc": "Deceleration fuel cut-off: minimum rpm against coolant (variant with ControlFlags943 bit 0 set); the higher of this and DecelCutMinRpmFieldDuty applies",
+   "desc": "Deceleration fuel cut-off: minimum rpm against coolant (variant with ControlFlags943 bit 0 clear); the higher of this and DecelCutMinRpmFieldDuty applies",
    "x": "tempc",
    "y": "rpm32",
    "auto": false
@@ -1352,7 +1352,7 @@
   "1991": {
    "name": "DecelCutMinRpmFieldDuty2",
    "category": "Fuel",
-   "desc": "Deceleration fuel cut-off: minimum rpm against FieldDuty (variant with ControlFlags943 bit 0 clear)",
+   "desc": "Deceleration fuel cut-off: minimum rpm against FieldDuty (variant with ControlFlags943 bit 0 set)",
    "x": "raw",
    "y": "rpm32",
    "auto": false
@@ -1360,7 +1360,7 @@
   "199D": {
    "name": "DecelCutMinRpmFieldDuty",
    "category": "Fuel",
-   "desc": "Deceleration fuel cut-off: minimum rpm against FieldDuty (variant with ControlFlags943 bit 0 set)",
+   "desc": "Deceleration fuel cut-off: minimum rpm against FieldDuty (variant with ControlFlags943 bit 0 clear)",
    "x": "raw",
    "y": "rpm32",
    "auto": false
@@ -1441,7 +1441,7 @@
   "1B3D": {
    "name": "PurgeLearnDownClosed",
    "category": "EVAP purge",
-   "desc": "Purge vapor learning, closed throttle: step subtracted from PurgeVaporClosed when the trim is below \u2212$1B2D",
+   "desc": "Purge vapor learning, closed throttle: step subtracted from PurgeVaporClosed when the trim is below −$1B2D",
    "x": "raw",
    "y": "raw",
    "auto": false
@@ -1457,7 +1457,7 @@
   "1B55": {
    "name": "PurgeLearnDownPart",
    "category": "EVAP purge",
-   "desc": "Purge vapor learning, part throttle: step subtracted from PurgeVaporPart when the trim is below \u2212$1B2D",
+   "desc": "Purge vapor learning, part throttle: step subtracted from PurgeVaporPart when the trim is below −$1B2D",
    "x": "raw",
    "y": "raw",
    "auto": false
@@ -2817,7 +2817,7 @@
   "2BD4": {
    "name": "SpeedCtlSpeedTerm",
    "category": "Speed control",
-   "desc": "Servo term against raw vehicle speed \u00d78, added to SpeedCtlThrottleTerm",
+   "desc": "Servo term against raw vehicle speed ×8, added to SpeedCtlThrottleTerm",
    "x": "raw",
    "y": "raw",
    "auto": false
@@ -3324,7 +3324,7 @@
   "7564": {
    "name": "DwellBattery",
    "category": "Spark",
-   "desc": "Coil dwell against filtered battery voltage BatteryVoltsDwell (\u00d732 into DwellLookup0E8)",
+   "desc": "Coil dwell against filtered battery voltage BatteryVoltsDwell (×32 into DwellLookup0E8)",
    "x": "volt16",
    "y": "raw",
    "auto": false
@@ -5026,7 +5026,7 @@
   },
   "0684": {
    "name": "EgrExhaustPressRef",
-   "desc": "EGR (EgrControl): reference pressure for the ratio (ref \u2212 MAP)/(baro \u2212 MAP) looked up in EgrPressureRatio (0 = factor $FF)",
+   "desc": "EGR (EgrControl): reference pressure for the ratio (ref − MAP)/(baro − MAP) looked up in EgrPressureRatio (0 = factor $FF)",
    "unit": "kpa",
    "category": "EGR",
    "size": 1
@@ -5341,7 +5341,7 @@
   },
   "0840": {
    "name": "FlexLevelDiffMin",
-   "desc": "FlexLevelTrack: difference $01BC \u2212 FlexLearnLevel1 at or above this value",
+   "desc": "FlexLevelTrack: difference $01BC − FlexLearnLevel1 at or above this value",
    "category": "Fuel",
    "size": 1
   },
@@ -5481,7 +5481,7 @@
   },
   "0860": {
    "name": "FlexDevChangeMin",
-   "desc": "FlexMisfireCheck: change $0F43 \u2212 FlexDevFiltered (word) at or above this value",
+   "desc": "FlexMisfireCheck: change $0F43 − FlexDevFiltered (word) at or above this value",
    "category": "Fuel",
    "size": 2
   },
@@ -6783,7 +6783,7 @@
   },
   "18AE": {
    "name": "O2PropGain",
-   "desc": "O2 feedback (O2DownTrim): gain of the proportional term $0E,X (error \u00d7 gain \u00d7 4 / 51, limited to \u00b1127)",
+   "desc": "O2 feedback (O2DownTrim): gain of the proportional term $0E,X (error × gain × 4 / 51, limited to ±127)",
    "category": "Closed loop",
    "size": 1
   },
@@ -8771,7 +8771,7 @@
   },
   "25D8": {
    "name": "RpmEventFilter",
-   "desc": "Per-event rpm filter weight (\u00d7 128 into RpmEventWeight, its complement in RpmEventWeightInv); $FF turns the per-event rpm path off",
+   "desc": "Per-event rpm filter weight (× 128 into RpmEventWeight, its complement in RpmEventWeightInv); $FF turns the per-event rpm path off",
    "category": "Startup",
    "size": 1
   },
@@ -8846,7 +8846,7 @@
   },
   "2654": {
    "name": "IdleTargetFault",
-   "desc": "Idle target used with a fault (SparkFaultFlags bit 5 or FaultSet02 bits 7-6), \u00d764",
+   "desc": "Idle target used with a fault (SparkFaultFlags bit 5 or FaultSet02 bits 7-6), ×64",
    "unit": "rpm32",
    "size": 1,
    "category": "Idle"
@@ -9187,7 +9187,7 @@
   },
   "2872": {
    "name": "IacShiftTime",
-   "desc": "Gear-change IAC step: time added to IacShiftTimer (with the step \u00d7 0.57)",
+   "desc": "Gear-change IAC step: time added to IacShiftTimer (with the step × 0.57)",
    "category": "Idle",
    "size": 1
   },
@@ -9591,7 +9591,7 @@
   },
   "2B80": {
    "name": "SpeedCtlErrorBias",
-   "desc": "Speed control: bias added to the speed error term (set speed \u00d7 4 \u2212 speed) kept in SpeedCtlErrorPeak",
+   "desc": "Speed control: bias added to the speed error term (set speed × 4 − speed) kept in SpeedCtlErrorPeak",
    "category": "Speed control",
    "size": 1
   },
@@ -9858,7 +9858,7 @@
   },
   "2C20": {
    "name": "SpeedCtlShiftThrottleBase",
-   "desc": "Speed control shift handling: throttle reference = this + slope \u00d7 speed (SpeedCtlThrottleRef), first event",
+   "desc": "Speed control shift handling: throttle reference = this + slope × speed (SpeedCtlThrottleRef), first event",
    "category": "Speed control",
    "size": 1
   },
@@ -10576,14 +10576,14 @@
   },
   "312B": {
    "name": "IdleTargetTest",
-   "desc": "Idle target used while LdpPurgeTestFlags bit 7 is set (\u00d764; test mode)",
+   "desc": "Idle target used while LdpPurgeTestFlags bit 7 is set (×64; test mode)",
    "unit": "rpm8",
    "size": 1,
    "category": "Idle"
   },
   "312C": {
    "name": "LdpIdleRpmBand",
-   "desc": "LDP purge test at idle (LdpPurgeTest): rpm off the idle target above this value \u00d7 8 rpm marks the idle unstable",
+   "desc": "LDP purge test at idle (LdpPurgeTest): rpm off the idle target above this value × 8 rpm marks the idle unstable",
    "category": "EVAP purge",
    "size": 1
   },
@@ -10664,7 +10664,7 @@
   },
   "313A": {
    "name": "PurgeFlowSettleStart",
-   "desc": "EVAP purge flow test: start value of the settle count = PurgeFlowSettleCount \u00d7 (256 \u2212 this)/256 (0 = start at zero)",
+   "desc": "EVAP purge flow test: start value of the settle count = PurgeFlowSettleCount × (256 − this)/256 (0 = start at zero)",
    "category": "EVAP purge",
    "size": 1
   },
@@ -11720,7 +11720,7 @@
   },
   "339A": {
    "name": "PnSwitchMapFactor",
-   "desc": "P/N switch monitor: MAP above baro \u00d7 this / 256 (engine under load)",
+   "desc": "P/N switch monitor: MAP above baro × this / 256 (engine under load)",
    "category": "Diagnostics",
    "size": 1
   },
@@ -11925,7 +11925,7 @@
   },
   "4A56": {
    "name": "BusDataThrottleScale",
-   "desc": "Diagnostic bus data: throttle opening is sent as opening \u00d7 (1 + this / 256)",
+   "desc": "Diagnostic bus data: throttle opening is sent as opening × (1 + this / 256)",
    "category": "Diagnostics",
    "size": 1
   },
@@ -12278,7 +12278,7 @@
   },
   "4AC1": {
    "name": "FlexSensorRatioHigh",
-   "desc": "Flex sensor check (FlexSensorCheck): ratio of the reading to the start reading (\u00d7227) at or above this value is a fault (P0179)",
+   "desc": "Flex sensor check (FlexSensorCheck): ratio of the reading to the start reading (×227) at or above this value is a fault (P0179)",
    "category": "Fuel",
    "size": 1
   },
@@ -12488,7 +12488,7 @@
   },
   "74E7": {
    "name": "PurgePwmPeriod",
-   "desc": "Proportional purge PWM period (Options0333 bit 7): value \u00d7 250 into PurgePwmPeriodCount; the duty comes from PurgePwmDuty",
+   "desc": "Proportional purge PWM period (Options0333 bit 7): value × 250 into PurgePwmPeriodCount; the duty comes from PurgePwmDuty",
    "category": "EVAP purge",
    "size": 1
   },
@@ -12604,7 +12604,7 @@
   },
   "ABB6": {
    "name": "AsdOffTimeWarm",
-   "desc": "ASD and fuel pump shut-off (AsdRelayControl): main-loop passes (Count3s:MainLoopCounter as a word, about 12 ms each) since reset, the first cam/crank sync or the engine start before ControlFlags943 bits 3-4 may be set (relays off), with coolant at or above 15 \u00b0C; without crank signal this is the key-on prime time",
+   "desc": "ASD and fuel pump shut-off (AsdRelayControl): main-loop passes (Count3s:MainLoopCounter as a word, about 12 ms each) since reset, the first cam/crank sync or the engine start before ControlFlags943 bits 3-4 may be set (relays off), with coolant at or above 15 °C; without crank signal this is the key-on prime time",
    "category": "Startup",
    "size": 2
   },
@@ -12640,7 +12640,7 @@
   },
   "ABE4": {
    "name": "RpmRateDivisor",
-   "desc": "Divisor of the rpm rate terms (IdleRpmRate, RpmRateTerm): rpm change \u00d7 segment rpm / this value (word)",
+   "desc": "Divisor of the rpm rate terms (IdleRpmRate, RpmRateTerm): rpm change × segment rpm / this value (word)",
    "category": "Sensors",
    "size": 2
   }

@@ -1320,7 +1320,7 @@
   "18ED": {
    "name": "DecelCutMinRpmCoolant2",
    "category": "Fuel",
-   "desc": "Deceleration fuel cut-off: minimum rpm against coolant (variant with ControlFlags943 bit 0 clear)",
+   "desc": "Deceleration fuel cut-off: minimum rpm against coolant (variant with ControlFlags943 bit 0 set)",
    "x": "tempc",
    "y": "rpm32",
    "auto": false
@@ -1328,7 +1328,7 @@
   "18F9": {
    "name": "DecelCutMinRpmCoolant",
    "category": "Fuel",
-   "desc": "Deceleration fuel cut-off: minimum rpm against coolant (variant with ControlFlags943 bit 0 set); the higher of this and DecelCutMinRpmFieldDuty applies",
+   "desc": "Deceleration fuel cut-off: minimum rpm against coolant (variant with ControlFlags943 bit 0 clear); the higher of this and DecelCutMinRpmFieldDuty applies",
    "x": "tempc",
    "y": "rpm32",
    "auto": false
@@ -1336,7 +1336,7 @@
   "1905": {
    "name": "DecelCutMinRpmFieldDuty2",
    "category": "Fuel",
-   "desc": "Deceleration fuel cut-off: minimum rpm against FieldDuty (variant with ControlFlags943 bit 0 clear)",
+   "desc": "Deceleration fuel cut-off: minimum rpm against FieldDuty (variant with ControlFlags943 bit 0 set)",
    "x": "raw",
    "y": "rpm32",
    "auto": false
@@ -1344,7 +1344,7 @@
   "1911": {
    "name": "DecelCutMinRpmFieldDuty",
    "category": "Fuel",
-   "desc": "Deceleration fuel cut-off: minimum rpm against FieldDuty (variant with ControlFlags943 bit 0 set)",
+   "desc": "Deceleration fuel cut-off: minimum rpm against FieldDuty (variant with ControlFlags943 bit 0 clear)",
    "x": "raw",
    "y": "rpm32",
    "auto": false

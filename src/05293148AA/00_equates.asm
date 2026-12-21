@@ -1548,6 +1548,8 @@ O2Cell794        equ $0444        ; $F8444
 FinishFuel796    equ $0446        ; $F8446
 SparkStartRamp   equ $044B        ; $F844B
 SparkStartRampValue equ $044C        ; $F844C
+DecelTimer       equ $044E        ; $F844E
+DecelResumeTimer equ $044F        ; $F844F
 EventCorrWork1   equ $0450        ; $F8450
 EventCorrWork2   equ $0451        ; $F8451
 WotTimeEnrich    equ $0452        ; $F8452

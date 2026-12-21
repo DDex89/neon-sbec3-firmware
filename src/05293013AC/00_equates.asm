@@ -1505,6 +1505,7 @@ O2Cell794        equ $05B8        ; $F85B8
 FinishFuel796    equ $05BA        ; $F85BA
 SparkStartRamp   equ $05BF        ; $F85BF
 SparkStartRampValue equ $05C0        ; $F85C0
+DecelTimer       equ $05C2        ; $F85C2
 WotTimeEnrich    equ $05C3        ; $F85C3
 WotTimer         equ $05C4        ; $F85C4
 WotEnrichTimer2  equ $05C6        ; $F85C6
@@ -1522,6 +1523,7 @@ O2LearnTimer2    equ $05DA        ; $F85DA
 TimeSinceStart   equ $05DB        ; $F85DB
 ColdEnrich       equ $05DC        ; $F85DC
 AccelMapCoolantFactor equ $05DD        ; $F85DD
+DecelResumeTimer equ $05DE        ; $F85DE
 EventCorrWork1   equ $05DF        ; $F85DF
 EventCorrWork2   equ $05E0        ; $F85E0
 IdleEnrichFactor equ $05E1        ; $F85E1
