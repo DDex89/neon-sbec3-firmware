@@ -1,0 +1,49 @@
+{
+  "additive_coverage": 0,
+  "archives": {
+    "G03_MODE02_17.zip": "0cc19026efeb455fab68d3f588c786c433bd9ef04230e13e03c2d6f8b658e157",
+    "G03_MODE02_17_REPEAT.zip": "b9946e2a030a522efc25a186fac828145ba3ecfe972f36d6235b103f8bb58927"
+  },
+  "head": "f9b1eb7605f64e519f9ff7b340bb0e0d9f190b28",
+  "historical_coverage": 417,
+  "profiles": {
+    "04887050": {
+      "cases": 264,
+      "handshake_calls": 1266,
+      "positive": 12,
+      "reply": "486b4042020004437e",
+      "transmitted_bytes": 104
+    },
+    "04887051": {
+      "cases": 264,
+      "handshake_calls": 1266,
+      "positive": 12,
+      "reply": "486b4042020004437e",
+      "transmitted_bytes": 104
+    },
+    "05269854": {
+      "cases": 264,
+      "handshake_calls": 1266,
+      "positive": 12,
+      "reply": "486b40420200000037",
+      "transmitted_bytes": 104
+    },
+    "05293013AC": {
+      "cases": 264,
+      "handshake_calls": 1266,
+      "positive": 12,
+      "reply": "486b404202001495e0",
+      "transmitted_bytes": 104
+    },
+    "05293014AC": {
+      "cases": 264,
+      "handshake_calls": 1266,
+      "positive": 12,
+      "reply": "486b404202001495e0",
+      "transmitted_bytes": 104
+    }
+  },
+  "runtime_profiles_qualified": 0,
+  "status": "PASS",
+  "trace_sha256": "09237cf8a428466ab3316cb840cd0843dcf7bbc1908b8c0f6f9d766cd42bbd89"
+}
