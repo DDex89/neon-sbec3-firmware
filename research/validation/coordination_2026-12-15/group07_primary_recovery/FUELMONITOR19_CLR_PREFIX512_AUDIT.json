@@ -1,0 +1,20 @@
+{
+  "status": "INDEPENDENT_FUELMONITOR19_ARCHIVE_PASS",
+  "native_status": "INCOMPLETE_PREFIX",
+  "archive_sha256": "67caf6bb11c046b5bab6a2a87d827ceb3fddce17f3b1a7fd891f05d3f34aa5f1",
+  "manifest": {
+    "observations.json": "5866d0285c7b05fe803b05c04cc498ae3cd481dfa0e38021c0e3d6d79528c67c",
+    "runner.py": "fdeceb7bb6d0b2f4be10caed904e8608566505c01d61e7cf09b7e6734d272de4",
+    "summary.json": "07424520f1f1e67aeb20f1c07869db565bdd70b737f83fe3cddcedd0282ec4aa"
+  },
+  "passes": 512,
+  "counter_writes": 2,
+  "admitted": 0,
+  "rejected": 8,
+  "first_admitted_pass": null,
+  "low_report_calls": 0,
+  "high_report_calls": 0,
+  "first_low_pass": null,
+  "physical": "DEFERRED",
+  "additive_global_coverage": 0
+}

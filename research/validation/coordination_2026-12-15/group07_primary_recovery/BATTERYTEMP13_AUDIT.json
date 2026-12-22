@@ -1,0 +1,65 @@
+{
+  "status": "INDEPENDENT_BATTERYTEMP13_PASS",
+  "archive_sha256": "19c473d5ea95dac284735736d2b18a54eca55f3de7dc9b66d70b684fcb5b5a09",
+  "member_hashes": {
+    "observations.json": "7926968d2df29c08353b0a6f8b73b706bbf7ed033c39a2c3dd152e7a3d52c67f",
+    "runner.py": "b9699148ac969b5fb40c37dfe869896bb0d31f1f9add9610b0a9ce049bd90ca7",
+    "summary.json": "b0fabce9b59f1d8d2954d96df9ab2b5caab1267aadc878271732d4aad09d3707"
+  },
+  "boundary_equal": 40,
+  "cases": [
+    {
+      "input": 16,
+      "raw_publication_pass": 0,
+      "processing_pass": 3,
+      "route": "normal",
+      "lookup": 200,
+      "processed": 201,
+      "correction": 216
+    },
+    {
+      "input": 128,
+      "raw_publication_pass": 8,
+      "processing_pass": 11,
+      "route": "normal",
+      "lookup": 139,
+      "processed": 138,
+      "correction": 231
+    },
+    {
+      "input": 240,
+      "raw_publication_pass": 16,
+      "processing_pass": 19,
+      "route": "normal",
+      "lookup": 89,
+      "processed": 88,
+      "correction": 236
+    },
+    {
+      "input": 0,
+      "raw_publication_pass": 24,
+      "processing_pass": 27,
+      "route": "diagnostic_calls_no_default",
+      "lookup": null,
+      "processed": 0,
+      "correction": 236
+    },
+    {
+      "input": 255,
+      "raw_publication_pass": 32,
+      "processing_pass": 35,
+      "route": "diagnostic_calls_no_default",
+      "lookup": null,
+      "processed": 255,
+      "correction": 216
+    }
+  ],
+  "actual_mux_publications": 5,
+  "normal_table_checks": 3,
+  "correction_checks": 5,
+  "diagnostic_call_sites": 4,
+  "default_path_visits": 0,
+  "physical": "DEFERRED",
+  "semantic_role": "battery-temperature processing candidate, not physical pin or calibration",
+  "additive_global_coverage": 0
+}

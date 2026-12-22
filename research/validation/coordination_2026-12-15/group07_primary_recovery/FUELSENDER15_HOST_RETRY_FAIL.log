@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/d05a04bd692c/run_07_fuelsender15.py", line 136, in <module>
+    experiment(*(Path(x).resolve() for x in a.pinned_local),a.code)
+  File "/workspace/scratch/d05a04bd692c/run_07_fuelsender15.py", line 87, in experiment
+    traced=run(True);print('traced 40 passes',flush=True)
+           ^^^^^^^^^
+  File "/workspace/scratch/d05a04bd692c/run_07_fuelsender15.py", line 79, in run
+    code=code;c.adc_in['$0328']=code
+         ^^^^
+UnboundLocalError: cannot access local variable 'code' where it is not associated with a value

@@ -1,0 +1,156 @@
+{
+  "id": "GROUP07-PRIMARY-RECOVERY-MANIFEST-20261215",
+  "scope": "documentary recovery of selected historical originals; not a global census",
+  "inspection": {
+    "stock": {
+      "revision": "4c69df90ea8633547ed569cc3fdbd00758d8c186",
+      "treeEntries": 1112,
+      "truncated": false
+    },
+    "bench": {
+      "revision": "f9492bfe4a6f97640349378bfdede44e134526ba",
+      "treeEntries": 1876,
+      "truncated": false
+    },
+    "fccAdditionalSearch": [
+      {
+        "revision": "3ca45b9bb5b78ae5e46e72b4e94433ac1b73333d",
+        "treeEntries": 583,
+        "truncated": false
+      },
+      {
+        "revision": "0b7958ef4356380294ff70af3cd4e54b306e02f4",
+        "treeEntries": 582,
+        "truncated": false
+      }
+    ],
+    "fccV9FilenameMatches": 0,
+    "libraryExactTitleSearch": {
+      "names": [
+        "07_TCC_MAIN_OBS_01_20261212_015202_357348.zip",
+        "07_TEMP_HISTORY05_20261215_020827_589021.zip",
+        "07_VBAT02_20261213_235124_904013.zip"
+      ],
+      "hits": 0
+    }
+  },
+  "historicalImage": {
+    "part": "05269854",
+    "sha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38",
+    "freshBinaryReadback": false
+  },
+  "records": [
+    {
+      "filename": "07_TCC_MAIN_OBS_01_20261212_015202_357348.zip",
+      "expectedSha256": "9dfb509b18dd9157aa3231b9084166e9602318c21ddfc52afedec03867bb1954",
+      "priority": "priority_1",
+      "reportRepository": "DDex89/neon-sbec3-firmware",
+      "report": "docs/en/tcc-stock-reconciliation-46.md",
+      "reportBlob": "ec34f8a87d6cda78e2942ec70eb6a8d4c0104b5b",
+      "status": "NOT_FOUND_BY_FILENAME_IN_INSPECTED_GROUP07_TREES",
+      "purpose": "Inspect original recorded downward word coverage; preserve historical continuity failure."
+    },
+    {
+      "filename": "07_TEMP_HISTORY05_20261215_020827_589021.zip",
+      "expectedSha256": "b2444ce763d5dd7484d853c51c3e9c1c0bec9c0cddccd07c088eaad7a4bdedca",
+      "priority": "priority_1",
+      "reportRepository": "DDex89/neon-sbec3-firmware",
+      "report": "docs/en/main74-temp-history-05.md",
+      "reportBlob": "a6e762c020d1807fec0a67dcd6caab6dfa9d85a6",
+      "status": "NOT_FOUND_BY_FILENAME_IN_INSPECTED_GROUP07_TREES",
+      "purpose": "Independent thermal publication/entry reanalysis for this additional trajectory; no assumption of actual loads."
+    },
+    {
+      "filename": "07_IAC_REGULATION07_20261215_013759_672101.zip",
+      "expectedSha256": "673ab37eeccb4620fdf45b50f03e675374fde5ae6c0bfee5f229e2ecdfac1b3a",
+      "priority": "priority_1",
+      "reportRepository": "DDex89/neon-sbec3-firmware",
+      "report": "docs/en/main74-iac-regulation-07-intake.md",
+      "reportBlob": "8e6f7df9f51bee73c7429db7559d5073dfc9efb6",
+      "status": "NOT_FOUND_BY_FILENAME_IN_INSPECTED_GROUP07_TREES",
+      "purpose": "Durable incident record for group05; original interrupted verdict retained; missing fault operands not reconstructable."
+    },
+    {
+      "filename": "fcc_s01_native_v9_20261207_113215.zip",
+      "expectedSha256": "85bfa9672d7435d1be1307926cf2fbe201a043d3498f5fb39704f0af14b4cedd",
+      "priority": "priority_1",
+      "reportRepository": "DDex89/ECU-Test-Bench",
+      "report": "profiles/GROUP07_FCC_ADC_V9_V10_SENSOR_CROSSWALK_2026-12-13.md",
+      "reportBlob": "e83961ac7b08f7117716f0546c4a3eec829f3f0f",
+      "status": "NOT_FOUND_BY_FILENAME_IN_INSPECTED_GROUP07_TREES",
+      "purpose": "Separate FCC historical primary reanalysis; no transfer to SBEC3."
+    },
+    {
+      "filename": "07_VBAT02_20261213_235124_904013.zip",
+      "expectedSha256": "68edc0e45f8f017d7f3caa087a000da24414047e275a40916e0ce64d2ad85cc8",
+      "priority": "priority_2",
+      "reportRepository": "DDex89/ECU-Test-Bench",
+      "report": "profiles/GROUP07_SBEC3_VBAT_02_2026-12-13.md",
+      "reportBlob": "9697a2130dae55d9ffafc3c53160993d351e6b83",
+      "status": "NOT_FOUND_BY_FILENAME_IN_INSPECTED_GROUP07_TREES",
+      "purpose": "Durable primary publication for existing neutral scope; non-neutral runtime remains open."
+    },
+    {
+      "filename": "07_TCC38_20261213_031706_295192.zip",
+      "expectedSha256": "d419e1e8af996c68dcbc1f374b61cfb7ce583c887a1433f844137544ea223a36",
+      "priority": "priority_2",
+      "reportRepository": "DDex89/neon-sbec3-firmware",
+      "report": "docs/en/tcc-stock-reconciliation-46.md",
+      "reportBlob": "ec34f8a87d6cda78e2942ec70eb6a8d4c0104b5b",
+      "status": "NOT_FOUND_BY_FILENAME_IN_INSPECTED_GROUP07_TREES",
+      "purpose": "Durable primary publication; do not repeat rising trajectory."
+    },
+    {
+      "filename": "07_TCC41_20261213_035033_334092.zip",
+      "expectedSha256": "81f758b5e3991466a17913118be0dcff7a2b3c069027b8e61fa26d9ee6bd495c",
+      "priority": "priority_2",
+      "reportRepository": "DDex89/neon-sbec3-firmware",
+      "report": "docs/en/tcc-stock-reconciliation-43.md",
+      "reportBlob": "706c47408d7d23b9e5116f4f1e24002ff44f0fcd",
+      "status": "NOT_FOUND_BY_FILENAME_IN_INSPECTED_GROUP07_TREES",
+      "purpose": "Durable primary publication; do not repeat existing trajectory."
+    },
+    {
+      "filename": "07_TEMP_HISTORY02_20261213_084044_643906.zip",
+      "expectedSha256": "bfb6529230b643335e3d11cd2db77155c2871b2da9c4dab0a907e58d85746de0",
+      "priority": "priority_2",
+      "reportRepository": "DDex89/neon-sbec3-firmware",
+      "report": "docs/en/main74-temp-consumer-crosswalk-02.md",
+      "reportBlob": "6aef50cc8cd1531b636c0dd6f94cf924ea84e5a7",
+      "status": "NOT_FOUND_BY_FILENAME_IN_INSPECTED_GROUP07_TREES",
+      "purpose": "Durable primary publication of existing thermal boundary scope."
+    },
+    {
+      "filename": "07_TEMP_HISTORY04_20261213_090349_946013.zip",
+      "expectedSha256": "c250f8098add1f75ff1b85f31b47722a4b3e6c6749a9a379c49ceea67f748417",
+      "priority": "priority_2",
+      "reportRepository": "DDex89/neon-sbec3-firmware",
+      "report": "docs/en/main74-temp-consumer-crosswalk-02.md",
+      "reportBlob": "6aef50cc8cd1531b636c0dd6f94cf924ea84e5a7",
+      "status": "NOT_FOUND_BY_FILENAME_IN_INSPECTED_GROUP07_TREES",
+      "purpose": "Durable primary publication of existing thermal boundary scope."
+    }
+  ],
+  "available": [
+    {
+      "filename": "07_TCC_MAIN_COMPOSITION_01_20261212_062451_633077.zip",
+      "repository": "DDex89/ECU-Test-Bench",
+      "path": "validation/coordination_2026-12-12/tcc_main_composition01/07_TCC_MAIN_COMPOSITION_01_20261212_062451_633077.zip",
+      "blob": "5c591a41ce271a4b3fb7f9c759012061205fefdf",
+      "sha256": "c9a8af79238b88d3a76e610a51a99fcc514ad33521603a28afc3e906e2229a4f",
+      "status": "PUBLISHED_PREVIOUSLY_REHASHED_NO_REPEAT_REQUIRED"
+    }
+  ],
+  "correction": {
+    "report": "profiles/GROUP07_TCC_SETTLING_REFERENCE_2026-12-15.md",
+    "reportBlob": "ddf56379d03bfd5bc51f4494877cb4afa3d2beef",
+    "note": "TCC43 stage target42 starts at9464, target10752; actual distance1288, not1280. Mathematical calculation for both1288 and1280 yields16 updates within256 and53 exact. Final stage distance1280 remains correct. Initial distance9472 exact72 is mathematical only; original trajectory never reached exact equality in that stage. No changed native verdict."
+  },
+  "limitations": [
+    "Expected hashes from historical reports, no new hash of missing bytes.",
+    "Filename absence is not proof of global absence; other names, branches, or unindexed storage possible.",
+    "Recovered archive cannot qualify unrecorded fields. Preserve original outcomes and avoid duplicate executions.",
+    "No firmware, calibration, CI, hardware, emulator, other-group, or registry changes.",
+    "No new native execution or additive independent coverage."
+  ]
+}

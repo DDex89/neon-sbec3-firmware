@@ -1,0 +1,99 @@
+{
+  "status": "INDEPENDENT_DEPENDENCY_DELTA_AUDIT",
+  "historical": {
+    "archive_sha256": "9dfb509b18dd9157aa3231b9084166e9602318c21ddfc52afedec03867bb1954",
+    "status": "BLOCKED_OR_FAIL",
+    "boot_ok": true,
+    "run_ok": true,
+    "cam_errors": 0,
+    "division_overflows": [],
+    "events": {
+      "BOOT": 1,
+      "INPUT": 3,
+      "CONTROL_IN": 485,
+      "CONTROL_OUT": 485,
+      "MONITOR_IN": 243,
+      "MONITOR_OUT": 243,
+      "END": 1
+    },
+    "normal_phase_pairs": 482,
+    "phase_anomalies": [
+      {
+        "clock": 653548,
+        "phase": 3,
+        "next_phase": 1,
+        "next_clock": 854408
+      },
+      {
+        "clock": 1455698,
+        "phase": 4,
+        "next_phase": 0,
+        "next_clock": 1674022
+      }
+    ],
+    "call_order_anomalies": [],
+    "stages": {
+      "0": 168,
+      "1": 167,
+      "2": 150
+    },
+    "control_tuples": {
+      "95/40/3/37/0": 168,
+      "95/65/3/62/0": 2,
+      "74/65/3/62/0": 165,
+      "74/40/3/37/0": 1,
+      "112/40/3/37/0": 149
+    },
+    "boot_clock": 271032,
+    "end_clock": 97578896
+  },
+  "corrected": {
+    "archive_sha256": "9220f4841acafdfd3ac8bfb114f49f4483bee71dcf841b9e518f5fd2dbc2e01a",
+    "status": "BLOCKED_OR_FAIL",
+    "boot_ok": true,
+    "run_ok": true,
+    "cam_errors": 0,
+    "division_overflows": [],
+    "events": {
+      "BOOT": 1,
+      "INPUT": 3,
+      "CONTROL_IN": 485,
+      "CONTROL_OUT": 485,
+      "MONITOR_IN": 243,
+      "MONITOR_OUT": 243,
+      "END": 1
+    },
+    "normal_phase_pairs": 482,
+    "phase_anomalies": [
+      {
+        "clock": 653548,
+        "phase": 3,
+        "next_phase": 1,
+        "next_clock": 854408
+      },
+      {
+        "clock": 1455698,
+        "phase": 4,
+        "next_phase": 0,
+        "next_clock": 1674022
+      }
+    ],
+    "call_order_anomalies": [],
+    "stages": {
+      "0": 168,
+      "1": 167,
+      "2": 150
+    },
+    "control_tuples": {
+      "95/40/3/37/0": 168,
+      "95/65/3/62/0": 2,
+      "74/65/3/62/0": 165,
+      "74/40/3/37/0": 1,
+      "112/40/3/37/0": 149
+    },
+    "boot_clock": 271032,
+    "end_clock": 97578896
+  },
+  "physical": "DEFERRED",
+  "additive_global_coverage": 0
+}

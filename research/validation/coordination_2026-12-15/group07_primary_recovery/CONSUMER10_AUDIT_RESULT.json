@@ -1,0 +1,336 @@
+{
+  "status": "INDEPENDENT_CONSUMER10_AUDIT_PASS",
+  "archive_sha256": "bfa7c5772ab2285fd8b60791b35dad395abceec5260d357c0ac9f10fdce8631c",
+  "baseline_sha256": "690225c702e546a43fba32b29f916cc4b0c532a41f29530da8099d78f50d5b7e",
+  "source_commit": "c1c27611af370f5a1e6a0342215c2caac6e066d6",
+  "rom_sha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38",
+  "runner_sha256": "e99263a678ec92d7a9d15d2221a25f52e5df58e2b36059d05125ad6998f802b8",
+  "member_hashes": {
+    "summary.json": "21d3dd7531069727e7a4bf50899c38b81ab92293044be27752cbbc6d058f039d",
+    "full.log": "0e12ff9ca89d25bfe7d168abda56258d9ee15c2cc362ffd5f6b35c4dafc55f60",
+    "trace.csv": "91c52753ec6bb3d7aa84cff08c70cc61f2b47dec2e77a56195806d84a238f991",
+    "maptps07_observations.json": "3d651338f31b5549f97ce9fd29515f59ed4e3787c4fa6608dbbeb9296804ca06",
+    "consumer10_observations.json": "bc274f7004f7ec4b9e3edfc02a14dc71183d833067477c4a3bb5beefe385cd3e",
+    "runner.py": "e99263a678ec92d7a9d15d2221a25f52e5df58e2b36059d05125ad6998f802b8"
+  },
+  "baseline_byte_equal": {
+    "trace.csv": true,
+    "maptps07_observations.json": true
+  },
+  "trace_rows": 2624,
+  "selected_observations": 5489,
+  "read_count": 4769,
+  "write_count": 720,
+  "observed_sites": 11,
+  "total_selected_sites": 16,
+  "required_sites_observed": 9,
+  "zero_sites": [
+    "0x167ac",
+    "0x167d0",
+    "0x167e2",
+    "0x16830",
+    "0x1684e"
+  ],
+  "tps_publication_sequences": 720,
+  "filter_compare_unequal_operands": {
+    "0x7e6a": 251,
+    "0x7eaa": 89
+  },
+  "sites": {
+    "0x16774": {
+      "mn": "LDAA",
+      "offset": "0x32b",
+      "count": 89,
+      "stages": {
+        "0": 6,
+        "1": 15,
+        "2": 14,
+        "3": 17,
+        "4": 16,
+        "5": 21
+      },
+      "values": [
+        74,
+        95,
+        112
+      ]
+    },
+    "0x167ac": {
+      "mn": "LDAA",
+      "offset": "0x32b",
+      "count": 0,
+      "stages": {},
+      "values": []
+    },
+    "0x167d0": {
+      "mn": "SUBA",
+      "offset": "0x32b",
+      "count": 0,
+      "stages": {},
+      "values": []
+    },
+    "0x167e2": {
+      "mn": "LDAB",
+      "offset": "0x31b",
+      "count": 0,
+      "stages": {},
+      "values": []
+    },
+    "0x16830": {
+      "mn": "CMPA",
+      "offset": "0x31b",
+      "count": 0,
+      "stages": {},
+      "values": []
+    },
+    "0x1684e": {
+      "mn": "CMPA",
+      "offset": "0x31b",
+      "count": 0,
+      "stages": {},
+      "values": []
+    },
+    "0x168ae": {
+      "mn": "LDAA",
+      "offset": "0x31b",
+      "count": 360,
+      "stages": {
+        "0": 26,
+        "1": 58,
+        "2": 59,
+        "3": 66,
+        "4": 63,
+        "5": 88
+      },
+      "values": [
+        32,
+        37,
+        62
+      ]
+    },
+    "0x11c86": {
+      "mn": "CMPA",
+      "offset": "0x32f",
+      "count": 720,
+      "stages": {
+        "0": 51,
+        "1": 117,
+        "2": 117,
+        "3": 134,
+        "4": 125,
+        "5": 176
+      },
+      "values": [
+        35,
+        40,
+        65
+      ]
+    },
+    "0x11c90": {
+      "mn": "LDAA",
+      "offset": "0x32f",
+      "count": 720,
+      "stages": {
+        "0": 51,
+        "1": 117,
+        "2": 117,
+        "3": 134,
+        "4": 125,
+        "5": 176
+      },
+      "values": [
+        35,
+        40,
+        65
+      ]
+    },
+    "0x11c94": {
+      "mn": "SUBA",
+      "offset": "0x9",
+      "count": 720,
+      "stages": {
+        "0": 51,
+        "1": 117,
+        "2": 117,
+        "3": 134,
+        "4": 125,
+        "5": 176
+      },
+      "values": [
+        3
+      ]
+    },
+    "0x11c9a": {
+      "mn": "STAA",
+      "offset": "0x31b",
+      "count": 720,
+      "stages": {
+        "0": 51,
+        "1": 117,
+        "2": 117,
+        "3": 134,
+        "4": 125,
+        "5": 176
+      },
+      "values": [
+        32,
+        37,
+        62
+      ]
+    },
+    "0x11c9e": {
+      "mn": "LDAA",
+      "offset": "0x32f",
+      "count": 720,
+      "stages": {
+        "0": 51,
+        "1": 117,
+        "2": 117,
+        "3": 134,
+        "4": 125,
+        "5": 176
+      },
+      "values": [
+        35,
+        40,
+        65
+      ]
+    },
+    "0x7e66": {
+      "mn": "LDAA",
+      "offset": "0x329",
+      "count": 360,
+      "stages": {
+        "0": 26,
+        "1": 58,
+        "2": 59,
+        "3": 66,
+        "4": 63,
+        "5": 88
+      },
+      "values": [
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109
+      ]
+    },
+    "0x7e6a": {
+      "mn": "CMPA",
+      "offset": "0x32b",
+      "count": 360,
+      "stages": {
+        "0": 26,
+        "1": 58,
+        "2": 59,
+        "3": 66,
+        "4": 63,
+        "5": 88
+      },
+      "values": [
+        74,
+        95,
+        112
+      ]
+    },
+    "0x7ea6": {
+      "mn": "LDAA",
+      "offset": "0x32d",
+      "count": 360,
+      "stages": {
+        "0": 26,
+        "1": 58,
+        "2": 59,
+        "3": 66,
+        "4": 63,
+        "5": 88
+      },
+      "values": [
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        54,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65
+      ]
+    },
+    "0x7eaa": {
+      "mn": "CMPA",
+      "offset": "0x32f",
+      "count": 360,
+      "stages": {
+        "0": 26,
+        "1": 58,
+        "2": 59,
+        "3": 66,
+        "4": 63,
+        "5": 88
+      },
+      "values": [
+        35,
+        40,
+        65
+      ]
+    }
+  },
+  "flags_verified": false,
+  "physical": "DEFERRED",
+  "acquisition_identity": "UNKNOWN",
+  "new_native_executions_by_audit": 0,
+  "additive_global_coverage": 0
+}

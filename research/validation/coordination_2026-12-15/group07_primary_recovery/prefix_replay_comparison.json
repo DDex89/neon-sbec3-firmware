@@ -1,0 +1,6 @@
+{
+  "passes": 512,
+  "bounds_identical": true,
+  "events_identical": true,
+  "writes_identical": true
+}

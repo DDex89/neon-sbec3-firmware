@@ -1,0 +1,212 @@
+{
+  "status": "ARCHIVE_AUDIT_PASS",
+  "archiveCount": 9,
+  "totalBytes": 742226,
+  "totals": {
+    "outerCrc": 82,
+    "manifestChecks": 70,
+    "nestedIdentities": 28,
+    "traceRows": 20772,
+    "adcQueries": 1807,
+    "acquisitionIds": 0,
+    "acquisitionClocks": 0,
+    "monitorPairs": 809
+  },
+  "ratioInputs": [
+    255
+  ],
+  "ratioDirections": {
+    "up": 273,
+    "down": 0,
+    "hold": 536
+  },
+  "archives": [
+    {
+      "filename": "07_IAC_REGULATION07_20261215_013759_672101.zip",
+      "sha256": "673ab37eeccb4620fdf45b50f03e675374fde5ae6c0bfee5f229e2ecdfac1b3a",
+      "gitBlob": "d67399eac3d105e1fcc977fbfe75db32d8de3ee8",
+      "bytes": 100077,
+      "outerCrc": 10,
+      "manifestChecks": 9,
+      "nestedIdentities": 4,
+      "ownerStatus": "BLOCKED_OR_FAIL",
+      "traceRows": 3445,
+      "adcQueries": 0,
+      "acquisitionIds": 0,
+      "acquisitionClocks": 0,
+      "monitorPairs": 0,
+      "ratioInputs": [],
+      "ratioDirections": {
+        "up": 0,
+        "down": 0,
+        "hold": 0
+      }
+    },
+    {
+      "filename": "07_TCC38_20261213_031706_295192.zip",
+      "sha256": "d419e1e8af996c68dcbc1f374b61cfb7ce583c887a1433f844137544ea223a36",
+      "gitBlob": "68cec541b16e267238cb0bc35208b6724ee42c0c",
+      "bytes": 58448,
+      "outerCrc": 10,
+      "manifestChecks": 9,
+      "nestedIdentities": 4,
+      "ownerStatus": "NATIVE_OBSERVATION_PASS",
+      "traceRows": 1909,
+      "adcQueries": 0,
+      "acquisitionIds": 0,
+      "acquisitionClocks": 0,
+      "monitorPairs": 314,
+      "ratioInputs": [
+        255
+      ],
+      "ratioDirections": {
+        "up": 91,
+        "down": 0,
+        "hold": 223
+      }
+    },
+    {
+      "filename": "07_TCC41_20261213_035033_334092.zip",
+      "sha256": "81f758b5e3991466a17913118be0dcff7a2b3c069027b8e61fa26d9ee6bd495c",
+      "gitBlob": "a68392b99547f26a02c6ea6776c435e5dae1f83c",
+      "bytes": 98562,
+      "outerCrc": 10,
+      "manifestChecks": 9,
+      "nestedIdentities": 4,
+      "ownerStatus": "NATIVE_OBSERVATION_PASS",
+      "traceRows": 4528,
+      "adcQueries": 0,
+      "acquisitionIds": 0,
+      "acquisitionClocks": 0,
+      "monitorPairs": 252,
+      "ratioInputs": [
+        255
+      ],
+      "ratioDirections": {
+        "up": 91,
+        "down": 0,
+        "hold": 161
+      }
+    },
+    {
+      "filename": "07_TCC_MAIN_OBS_01_20261212_015202_357348.zip",
+      "sha256": "9dfb509b18dd9157aa3231b9084166e9602318c21ddfc52afedec03867bb1954",
+      "gitBlob": "180ef109d9017b5b908d029e84508b1cb88ec945",
+      "bytes": 20773,
+      "outerCrc": 4,
+      "manifestChecks": 0,
+      "nestedIdentities": 0,
+      "ownerStatus": "BLOCKED_OR_FAIL",
+      "traceRows": 1461,
+      "adcQueries": 0,
+      "acquisitionIds": 0,
+      "acquisitionClocks": 0,
+      "monitorPairs": 243,
+      "ratioInputs": [
+        255
+      ],
+      "ratioDirections": {
+        "up": 91,
+        "down": 0,
+        "hold": 152
+      }
+    },
+    {
+      "filename": "07_TEMP_HISTORY02_20261213_084044_643906.zip",
+      "sha256": "bfb6529230b643335e3d11cd2db77155c2871b2da9c4dab0a907e58d85746de0",
+      "gitBlob": "474e6d0b32c1f55fb6a5f86640430f38d1aede0c",
+      "bytes": 41882,
+      "outerCrc": 10,
+      "manifestChecks": 9,
+      "nestedIdentities": 4,
+      "ownerStatus": "NATIVE_TEMPERATURE_HISTORY_OBSERVATION_PASS",
+      "traceRows": 821,
+      "adcQueries": 80,
+      "acquisitionIds": 0,
+      "acquisitionClocks": 0,
+      "monitorPairs": 0,
+      "ratioInputs": [],
+      "ratioDirections": {
+        "up": 0,
+        "down": 0,
+        "hold": 0
+      }
+    },
+    {
+      "filename": "07_TEMP_HISTORY04_20261213_090349_946013.zip",
+      "sha256": "c250f8098add1f75ff1b85f31b47722a4b3e6c6749a9a379c49ceea67f748417",
+      "gitBlob": "3c10e0a39285b15d6501878a90f687a4f903977c",
+      "bytes": 87707,
+      "outerCrc": 10,
+      "manifestChecks": 9,
+      "nestedIdentities": 4,
+      "ownerStatus": "NATIVE_REVERSE_HISTORY_OBSERVATION_PASS",
+      "traceRows": 3118,
+      "adcQueries": 186,
+      "acquisitionIds": 0,
+      "acquisitionClocks": 0,
+      "monitorPairs": 0,
+      "ratioInputs": [],
+      "ratioDirections": {
+        "up": 0,
+        "down": 0,
+        "hold": 0
+      }
+    },
+    {
+      "filename": "07_TEMP_HISTORY05_20261215_020827_589021.zip",
+      "sha256": "b2444ce763d5dd7484d853c51c3e9c1c0bec9c0cddccd07c088eaad7a4bdedca",
+      "gitBlob": "c07557e08cb0cda379c30c04bb6f8a1d617b6374",
+      "bytes": 85278,
+      "outerCrc": 10,
+      "manifestChecks": 9,
+      "nestedIdentities": 4,
+      "ownerStatus": "NATIVE_RISING_HISTORY_OBSERVATION_PASS",
+      "traceRows": 3063,
+      "adcQueries": 184,
+      "acquisitionIds": 0,
+      "acquisitionClocks": 0,
+      "monitorPairs": 0,
+      "ratioInputs": [],
+      "ratioDirections": {
+        "up": 0,
+        "down": 0,
+        "hold": 0
+      }
+    },
+    {
+      "filename": "07_VBAT02_20261213_235124_904013.zip",
+      "sha256": "68edc0e45f8f017d7f3caa087a000da24414047e275a40916e0ce64d2ad85cc8",
+      "gitBlob": "597b34462034fe0dbea9fd162aabcab82240dc0c",
+      "bytes": 63520,
+      "outerCrc": 10,
+      "manifestChecks": 9,
+      "nestedIdentities": 4,
+      "ownerStatus": "NATIVE_VBAT_OBSERVATION_PASS",
+      "traceRows": 2427,
+      "adcQueries": 1357,
+      "acquisitionIds": 0,
+      "acquisitionClocks": 0,
+      "monitorPairs": 0,
+      "ratioInputs": [],
+      "ratioDirections": {
+        "up": 0,
+        "down": 0,
+        "hold": 0
+      }
+    },
+    {
+      "filename": "fcc_s01_native_v9_20261207_113215.zip",
+      "sha256": "85bfa9672d7435d1be1307926cf2fbe201a043d3498f5fb39704f0af14b4cedd",
+      "gitBlob": "3fa2eaff364a07a6967e9960267f7465a2dcf612",
+      "bytes": 185979,
+      "outerCrc": 8,
+      "manifestChecks": 7,
+      "nestedIdentities": 0,
+      "ownerStatus": "observation_complete"
+    }
+  ],
+  "newNativeExecutions": 0,
+  "additiveGlobalCoverage": 0,
+  "scope": "Integrity and recorded observations only; preserve each ownerStatus; no acquisition, physical or functional qualification."
+}

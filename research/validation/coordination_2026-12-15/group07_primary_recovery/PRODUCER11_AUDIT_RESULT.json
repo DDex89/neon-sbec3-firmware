@@ -1,0 +1,91 @@
+{
+  "status": "INDEPENDENT_PRODUCER11_PASS",
+  "archive_sha256": "2f249fed34bd199b88efbce07796c50989c8c10a7f26920dbae00a071696dbcf",
+  "prior_sha256": "bfa7c5772ab2285fd8b60791b35dad395abceec5260d357c0ac9f10fdce8631c",
+  "member_sha256": {
+    "consumer10_observations.json": "6826e075e6253f9ba4a9e4e7113cdcd7dc423de96fdd8fa8c5f2b7e04b4277e7",
+    "full.log": "7196bf978ec4367e85726e6b97f3cc1d7014c246176e7e6547f8047f163a993d",
+    "maptps07_observations.json": "444255af6d6804db58be1ccfd540e12e60acd74c0256d9c98107bbb100816b1a",
+    "producer11_observations.json": "caf4d6f8cd56c89555f48da1d570c2468cc6f3f9fa423240476bd32c38bc1872",
+    "runner.py": "8312908c4629fbae45449025c12750488bdac41bbb7f9479120def00a0068d39",
+    "summary.json": "978091c73589e40d15664cfac219470f8a1cddd191ff0ecb9c4ed2373889f439",
+    "trace.csv": "91c52753ec6bb3d7aa84cff08c70cc61f2b47dec2e77a56195806d84a238f991"
+  },
+  "baseline": {
+    "trace.csv": {
+      "byte_equal": true,
+      "newline_normalized_equal": true
+    },
+    "maptps07_observations.json": {
+      "byte_equal": false,
+      "newline_normalized_equal": true
+    },
+    "consumer10_observations.json": {
+      "byte_equal": false,
+      "newline_normalized_equal": true
+    }
+  },
+  "selected_rows": 6076,
+  "adc_result_rows": 1178,
+  "observed_write_rows": 1898,
+  "last_write_snapshot_checks": 24251,
+  "site_counts": {
+    "0x4946": 229,
+    "0x494a": 229,
+    "0x10f74": 720,
+    "0x10f78": 720,
+    "0x119f0": 720,
+    "0x11a6a": 415,
+    "0x11a92": 720,
+    "0x11adc": 720,
+    "0x12412": 229,
+    "0x1244c": 229,
+    "0x12450": 229,
+    "0x12452": 229,
+    "0x12454": 229,
+    "0x12458": 229,
+    "0x1246a": 229
+  },
+  "map_episodes": 229,
+  "normal": 229,
+  "limp": 0,
+  "optional": 0,
+  "map_input_to_published": [
+    {
+      "input": 55,
+      "published": 74,
+      "count": 77
+    },
+    {
+      "input": 77,
+      "published": 95,
+      "count": 109
+    },
+    {
+      "input": 95,
+      "published": 112,
+      "count": 43
+    }
+  ],
+  "tps_raw_to_working": [
+    {
+      "raw": 35,
+      "working": 35,
+      "count": 134
+    },
+    {
+      "raw": 40,
+      "working": 40,
+      "count": 344
+    },
+    {
+      "raw": 65,
+      "working": 65,
+      "count": 242
+    }
+  ],
+  "acquisition_identity": "UNKNOWN",
+  "physical": "DEFERRED",
+  "new_native_by_audit": 0,
+  "additive_global_coverage": 0
+}

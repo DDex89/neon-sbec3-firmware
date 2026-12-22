@@ -1,0 +1,505 @@
+{
+  "status": "NATIVE_TCC_STARTUP_COUNTER_RESET_SCOPED_PASS",
+  "source_commit": "ad00ed9cdadcbedd02a4c4e3d37b2f8486296159",
+  "source_pins": {
+    "roms/README.md": "15e1b33b1b4506e1db919eae96b637aac0ca9807",
+    "tools/cpu16.py": "9da4a5068bda97cd35f7b0f7556c166edeee2085",
+    "tools/cpu16sim.py": "fc1b15e450d526cf81a9bdaf00ff4718e1f61e0f",
+    "tools/cpu16frames.py": "2fb85ac8b83fe8a4d273b88a4c53fc2bfc3c8ae7",
+    "tools/cpu16_isa.json": "7cc7427ae08bd042e4ec007aab8f3458257d5742",
+    "tools/crank_cam_fixture.py": "0606c72040bd8cf16b8ea544c07c9cc3f644eca7",
+    "src/05269854/bank0.asm": "a29905d26d99f79d36cf41ae991b0f764dea5b11",
+    "src/05269854/bank1.asm": "d52ae25c07425b84b3b70d4dba4e6aa60cfc4d26",
+    "src/05269854/00_equates.asm": "e510d3e87bda0bd149d810dd883fd147888086f1",
+    "third_party/ecu-test-bench/NEON_420A_CANDIDATE_01.json": "47399df4e92b60eaaba2f3d7fe7594f48b8c7c9c"
+  },
+  "rom_sha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38",
+  "boot": 271032,
+  "end": 3962026,
+  "writes": [
+    {
+      "clock": 274282,
+      "pc": 59008,
+      "address": 1016076,
+      "value": 1,
+      "before": 0,
+      "after": 1
+    },
+    {
+      "clock": 428592,
+      "pc": 59008,
+      "address": 1016076,
+      "value": 2,
+      "before": 1,
+      "after": 2
+    },
+    {
+      "clock": 630240,
+      "pc": 59008,
+      "address": 1016076,
+      "value": 3,
+      "before": 2,
+      "after": 3
+    },
+    {
+      "clock": 690582,
+      "pc": 20784,
+      "address": 1016075,
+      "value": 0,
+      "before": 3,
+      "after": 3
+    },
+    {
+      "clock": 690582,
+      "pc": 20784,
+      "address": 1016076,
+      "value": 0,
+      "before": 3,
+      "after": 0
+    },
+    {
+      "clock": 829994,
+      "pc": 59008,
+      "address": 1016076,
+      "value": 1,
+      "before": 0,
+      "after": 1
+    },
+    {
+      "clock": 1030704,
+      "pc": 59008,
+      "address": 1016076,
+      "value": 2,
+      "before": 1,
+      "after": 2
+    },
+    {
+      "clock": 1231446,
+      "pc": 59008,
+      "address": 1016076,
+      "value": 3,
+      "before": 2,
+      "after": 3
+    },
+    {
+      "clock": 1432716,
+      "pc": 59008,
+      "address": 1016076,
+      "value": 4,
+      "before": 3,
+      "after": 4
+    },
+    {
+      "clock": 1632826,
+      "pc": 59008,
+      "address": 1016076,
+      "value": 5,
+      "before": 4,
+      "after": 5
+    },
+    {
+      "clock": 1644076,
+      "pc": 20618,
+      "address": 1016075,
+      "value": 0,
+      "before": 5,
+      "after": 5
+    },
+    {
+      "clock": 1644076,
+      "pc": 20618,
+      "address": 1016076,
+      "value": 0,
+      "before": 5,
+      "after": 0
+    },
+    {
+      "clock": 1833530,
+      "pc": 59008,
+      "address": 1016076,
+      "value": 1,
+      "before": 0,
+      "after": 1
+    },
+    {
+      "clock": 2034216,
+      "pc": 59008,
+      "address": 1016076,
+      "value": 2,
+      "before": 1,
+      "after": 2
+    },
+    {
+      "clock": 2234904,
+      "pc": 59008,
+      "address": 1016076,
+      "value": 3,
+      "before": 2,
+      "after": 3
+    },
+    {
+      "clock": 2436546,
+      "pc": 59008,
+      "address": 1016076,
+      "value": 4,
+      "before": 3,
+      "after": 4
+    },
+    {
+      "clock": 2636336,
+      "pc": 59008,
+      "address": 1016076,
+      "value": 5,
+      "before": 4,
+      "after": 5
+    },
+    {
+      "clock": 2836880,
+      "pc": 59008,
+      "address": 1016076,
+      "value": 6,
+      "before": 5,
+      "after": 6
+    },
+    {
+      "clock": 3037576,
+      "pc": 59008,
+      "address": 1016076,
+      "value": 7,
+      "before": 6,
+      "after": 7
+    },
+    {
+      "clock": 3238248,
+      "pc": 59008,
+      "address": 1016076,
+      "value": 8,
+      "before": 7,
+      "after": 8
+    },
+    {
+      "clock": 3439128,
+      "pc": 59008,
+      "address": 1016076,
+      "value": 9,
+      "before": 8,
+      "after": 9
+    },
+    {
+      "clock": 3639858,
+      "pc": 59008,
+      "address": 1016076,
+      "value": 10,
+      "before": 9,
+      "after": 10
+    },
+    {
+      "clock": 3840570,
+      "pc": 59008,
+      "address": 1016076,
+      "value": 11,
+      "before": 10,
+      "after": 11
+    }
+  ],
+  "calls": [
+    {
+      "clock": 297700,
+      "pc": 91996,
+      "counter": 1
+    },
+    {
+      "clock": 297840,
+      "pc": 92326,
+      "counter": 1
+    },
+    {
+      "clock": 299786,
+      "pc": 92328,
+      "counter": 1
+    },
+    {
+      "clock": 300826,
+      "pc": 92734,
+      "counter": 1
+    },
+    {
+      "clock": 450980,
+      "pc": 91996,
+      "counter": 2
+    },
+    {
+      "clock": 451120,
+      "pc": 92326,
+      "counter": 2
+    },
+    {
+      "clock": 653548,
+      "pc": 91996,
+      "counter": 3
+    },
+    {
+      "clock": 653688,
+      "pc": 92326,
+      "counter": 3
+    },
+    {
+      "clock": 656002,
+      "pc": 92328,
+      "counter": 3
+    },
+    {
+      "clock": 657062,
+      "pc": 92734,
+      "counter": 3
+    },
+    {
+      "clock": 854408,
+      "pc": 91996,
+      "counter": 1
+    },
+    {
+      "clock": 854548,
+      "pc": 92326,
+      "counter": 1
+    },
+    {
+      "clock": 856888,
+      "pc": 92328,
+      "counter": 1
+    },
+    {
+      "clock": 857948,
+      "pc": 92734,
+      "counter": 1
+    },
+    {
+      "clock": 1053626,
+      "pc": 91996,
+      "counter": 2
+    },
+    {
+      "clock": 1053766,
+      "pc": 92326,
+      "counter": 2
+    },
+    {
+      "clock": 1254490,
+      "pc": 91996,
+      "counter": 3
+    },
+    {
+      "clock": 1254630,
+      "pc": 92326,
+      "counter": 3
+    },
+    {
+      "clock": 1256448,
+      "pc": 92328,
+      "counter": 3
+    },
+    {
+      "clock": 1257902,
+      "pc": 92734,
+      "counter": 3
+    },
+    {
+      "clock": 1455698,
+      "pc": 91996,
+      "counter": 4
+    },
+    {
+      "clock": 1455838,
+      "pc": 92326,
+      "counter": 4
+    },
+    {
+      "clock": 1674022,
+      "pc": 91996,
+      "counter": 0
+    },
+    {
+      "clock": 1674182,
+      "pc": 92326,
+      "counter": 0
+    },
+    {
+      "clock": 1865442,
+      "pc": 91996,
+      "counter": 1
+    },
+    {
+      "clock": 1865582,
+      "pc": 92326,
+      "counter": 1
+    },
+    {
+      "clock": 1867582,
+      "pc": 92328,
+      "counter": 1
+    },
+    {
+      "clock": 1868642,
+      "pc": 92734,
+      "counter": 1
+    },
+    {
+      "clock": 2068270,
+      "pc": 91996,
+      "counter": 2
+    },
+    {
+      "clock": 2068410,
+      "pc": 92326,
+      "counter": 2
+    },
+    {
+      "clock": 2279546,
+      "pc": 91996,
+      "counter": 3
+    },
+    {
+      "clock": 2279686,
+      "pc": 92326,
+      "counter": 3
+    },
+    {
+      "clock": 2281686,
+      "pc": 92328,
+      "counter": 3
+    },
+    {
+      "clock": 2282746,
+      "pc": 92734,
+      "counter": 3
+    },
+    {
+      "clock": 2469626,
+      "pc": 91996,
+      "counter": 4
+    },
+    {
+      "clock": 2469766,
+      "pc": 92326,
+      "counter": 4
+    },
+    {
+      "clock": 2668962,
+      "pc": 91996,
+      "counter": 5
+    },
+    {
+      "clock": 2669102,
+      "pc": 92326,
+      "counter": 5
+    },
+    {
+      "clock": 2671102,
+      "pc": 92328,
+      "counter": 5
+    },
+    {
+      "clock": 2672162,
+      "pc": 92734,
+      "counter": 5
+    },
+    {
+      "clock": 2867892,
+      "pc": 91996,
+      "counter": 6
+    },
+    {
+      "clock": 2868032,
+      "pc": 92326,
+      "counter": 6
+    },
+    {
+      "clock": 3072618,
+      "pc": 91996,
+      "counter": 7
+    },
+    {
+      "clock": 3072758,
+      "pc": 92326,
+      "counter": 7
+    },
+    {
+      "clock": 3074790,
+      "pc": 92328,
+      "counter": 7
+    },
+    {
+      "clock": 3075850,
+      "pc": 92734,
+      "counter": 7
+    },
+    {
+      "clock": 3280798,
+      "pc": 91996,
+      "counter": 8
+    },
+    {
+      "clock": 3280958,
+      "pc": 92326,
+      "counter": 8
+    },
+    {
+      "clock": 3487478,
+      "pc": 91996,
+      "counter": 9
+    },
+    {
+      "clock": 3487618,
+      "pc": 92326,
+      "counter": 9
+    },
+    {
+      "clock": 3489618,
+      "pc": 92328,
+      "counter": 9
+    },
+    {
+      "clock": 3490678,
+      "pc": 92734,
+      "counter": 9
+    },
+    {
+      "clock": 3685112,
+      "pc": 91996,
+      "counter": 10
+    },
+    {
+      "clock": 3685252,
+      "pc": 92326,
+      "counter": 10
+    },
+    {
+      "clock": 3885618,
+      "pc": 91996,
+      "counter": 11
+    },
+    {
+      "clock": 3885758,
+      "pc": 92326,
+      "counter": 11
+    },
+    {
+      "clock": 3887758,
+      "pc": 92328,
+      "counter": 11
+    },
+    {
+      "clock": 3888818,
+      "pc": 92734,
+      "counter": 11
+    }
+  ],
+  "writer_decodes": {
+    "0x508a": "0508A CLRW   IND16, Z   gggg=10B",
+    "0x5130": "05130 CLRW   IND16, Z   gggg=10B",
+    "0xe680": "0E680 INC    IND16, Z   gggg=10C"
+  },
+  "reset_pairs": 2,
+  "physical": "DEFERRED",
+  "additive_global_coverage": 0
+}

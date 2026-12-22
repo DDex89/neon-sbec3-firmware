@@ -1,0 +1,275 @@
+{
+  "status": "PASS",
+  "source_commit": "c1c27611af370f5a1e6a0342215c2caac6e066d6",
+  "rom_sha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38",
+  "pin_verification": {
+    "tools/cpu16.py": {
+      "git_blob": "9da4a5068bda97cd35f7b0f7556c166edeee2085",
+      "sha256": "b4f2055a5c6beb8e3e8428bfd698806967778ee0251c32931803bf4dd173554b"
+    },
+    "tools/cpu16sim.py": {
+      "git_blob": "6d3b53e241085d4f686af59a06cb5a3c05315d37",
+      "sha256": "4b9a98a78d52b0a02cd6a5a7200fe2e5973cbe0cc2c93040f11a635a97d76639"
+    },
+    "tools/cpu16frames.py": {
+      "git_blob": "2fb85ac8b83fe8a4d273b88a4c53fc2bfc3c8ae7",
+      "sha256": "14983e26975db80c9a75cf3a0263add070b6aca746c6644394151b9b8eca2f91"
+    },
+    "tools/cpu16_isa.json": {
+      "git_blob": "7cc7427ae08bd042e4ec007aab8f3458257d5742",
+      "sha256": "5bf6ed07b3119568add9095577be23844a4555117dd4c9e6c635612e68f6b6b3"
+    },
+    "tools/crank_cam_fixture.py": {
+      "git_blob": "095e72114092887429cb8c0abbbee068cd15514f",
+      "sha256": "7b125f6aa3cf07f5e4017b18e921e9905179bd797c9f3ba82e4af82726c84466"
+    },
+    "src/05269854/bank0.asm": {
+      "git_blob": "a29905d26d99f79d36cf41ae991b0f764dea5b11",
+      "sha256": "e487024144afb83ad77196ab344dc67f35a2836e3cff01008d49036c6b6b9f3e"
+    },
+    "src/05269854/bank1.asm": {
+      "git_blob": "d52ae25c07425b84b3b70d4dba4e6aa60cfc4d26",
+      "sha256": "83db5ca645b29967abcd42bf7b443a2750e7567a7b11686c1958fd58419a5f34"
+    },
+    "src/05269854/00_equates.asm": {
+      "git_blob": "e510d3e87bda0bd149d810dd883fd147888086f1",
+      "sha256": "49c3d0d6edb6a70a18ac992076a98476598d5b70b8b3e24c3f25df14c37b7737"
+    },
+    "third_party/ecu-test-bench/NEON_420A_CANDIDATE_01.json": {
+      "git_blob": "47399df4e92b60eaaba2f3d7fe7594f48b8c7c9c",
+      "sha256": "86fc21fc7cf67406366552f23c18ba0fdd943200b98f192d51243c883f4012c5"
+    }
+  },
+  "site_count": 20,
+  "sites": [
+    {
+      "pc": "0x4946",
+      "mnemonic": "LDAA",
+      "mode": "IND16, Z",
+      "operands": [
+        [
+          "gggg",
+          30481
+        ]
+      ],
+      "bytes": "17657711"
+    },
+    {
+      "pc": "0x494a",
+      "mnemonic": "STAA",
+      "mode": "IND16, Z",
+      "operands": [
+        [
+          "gggg",
+          830
+        ]
+      ],
+      "bytes": "176a033e"
+    },
+    {
+      "pc": "0x10f74",
+      "mnemonic": "LDAB",
+      "mode": "IND16, Z",
+      "operands": [
+        [
+          "gggg",
+          30493
+        ]
+      ],
+      "bytes": "17e5771d"
+    },
+    {
+      "pc": "0x10f78",
+      "mnemonic": "STAB",
+      "mode": "IND16, Z",
+      "operands": [
+        [
+          "gggg",
+          794
+        ]
+      ],
+      "bytes": "17ea031a"
+    },
+    {
+      "pc": "0x119f0",
+      "mnemonic": "LDAA",
+      "mode": "IND16, Z",
+      "operands": [
+        [
+          "gggg",
+          794
+        ]
+      ],
+      "bytes": "1765031a"
+    },
+    {
+      "pc": "0x11a6a",
+      "mnemonic": "LDAA",
+      "mode": "IND16, Z",
+      "operands": [
+        [
+          "gggg",
+          794
+        ]
+      ],
+      "bytes": "1765031a"
+    },
+    {
+      "pc": "0x11a92",
+      "mnemonic": "LDAA",
+      "mode": "IND16, Z",
+      "operands": [
+        [
+          "gggg",
+          794
+        ]
+      ],
+      "bytes": "1765031a"
+    },
+    {
+      "pc": "0x11adc",
+      "mnemonic": "STAA",
+      "mode": "IND16, Z",
+      "operands": [
+        [
+          "gggg",
+          815
+        ]
+      ],
+      "bytes": "176a032f"
+    },
+    {
+      "pc": "0x12412",
+      "mnemonic": "LDAA",
+      "mode": "IND16, Z",
+      "operands": [
+        [
+          "gggg",
+          30481
+        ]
+      ],
+      "bytes": "17657711"
+    },
+    {
+      "pc": "0x12446",
+      "mnemonic": "JSR",
+      "mode": "EXT20",
+      "operands": [
+        [
+          "zbhhll",
+          113402
+        ]
+      ],
+      "bytes": "fa01bafa"
+    },
+    {
+      "pc": "0x1244c",
+      "mnemonic": "LDAB",
+      "mode": "IND16, Z",
+      "operands": [
+        [
+          "gggg",
+          830
+        ]
+      ],
+      "bytes": "17e5033e"
+    },
+    {
+      "pc": "0x12450",
+      "mnemonic": "ABA",
+      "mode": "INH",
+      "operands": [],
+      "bytes": "370b"
+    },
+    {
+      "pc": "0x12452",
+      "mnemonic": "RORA",
+      "mode": "INH",
+      "operands": [],
+      "bytes": "370e"
+    },
+    {
+      "pc": "0x12454",
+      "mnemonic": "JSR",
+      "mode": "EXT20",
+      "operands": [
+        [
+          "zbhhll",
+          74538
+        ]
+      ],
+      "bytes": "fa01232a"
+    },
+    {
+      "pc": "0x12458",
+      "mnemonic": "BRCLR",
+      "mode": "EXT",
+      "operands": [
+        [
+          "mm",
+          2
+        ],
+        [
+          "hhll",
+          803
+        ],
+        [
+          "rrrr",
+          12
+        ]
+      ],
+      "bytes": "3a020323000c"
+    },
+    {
+      "pc": "0x1245e",
+      "mnemonic": "TAB",
+      "mode": "INH",
+      "operands": [],
+      "bytes": "3717"
+    },
+    {
+      "pc": "0x12460",
+      "mnemonic": "ADDA",
+      "mode": "IND16, Z",
+      "operands": [
+        [
+          "gggg",
+          831
+        ]
+      ],
+      "bytes": "1761033f"
+    },
+    {
+      "pc": "0x12464",
+      "mnemonic": "RORA",
+      "mode": "INH",
+      "operands": [],
+      "bytes": "370e"
+    },
+    {
+      "pc": "0x12466",
+      "mnemonic": "STAB",
+      "mode": "IND16, Z",
+      "operands": [
+        [
+          "gggg",
+          831
+        ]
+      ],
+      "bytes": "17ea033f"
+    },
+    {
+      "pc": "0x1246a",
+      "mnemonic": "STAA",
+      "mode": "IND16, Z",
+      "operands": [
+        [
+          "gggg",
+          811
+        ]
+      ],
+      "bytes": "176a032b"
+    }
+  ],
+  "native_executions": 0
+}

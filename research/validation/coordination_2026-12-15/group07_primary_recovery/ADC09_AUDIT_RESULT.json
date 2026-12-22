@@ -1,0 +1,110 @@
+{
+  "status": "INDEPENDENT_COMMAND_READ_PASS",
+  "archive_sha256": "869eda4a4100865a8284e10d7c42fac61f02c9285e58753e424649b69d846731",
+  "members_crc": 7,
+  "manifest_matches": 6,
+  "event_rows": 21400,
+  "counts": {
+    "MUX_PORT_WRITE": 5511,
+    "ADC_COMMAND_WRITE": 9413,
+    "ADC_RESULT_READ": 4539,
+    "ADC_STATUS_READ": 1937
+  },
+  "active_counts": {
+    "MUX_PORT_WRITE": {
+      "0": 18,
+      "1": 5493
+    },
+    "ADC_COMMAND_WRITE": {
+      "0": 9,
+      "1": 9404
+    },
+    "ADC_RESULT_READ": {
+      "0": 13,
+      "1": 4526
+    },
+    "ADC_STATUS_READ": {
+      "0": 3,
+      "1": 1934
+    }
+  },
+  "command_values": {
+    "48": 4806,
+    "32": 4607
+  },
+  "commands_with_observed_reads": 1843,
+  "commands_without_observed_reads": 7570,
+  "reads_per_command_histogram": {
+    "1": 1155,
+    "2": 194,
+    "3": 191,
+    "7": 1,
+    "8": 302
+  },
+  "result_layouts": {
+    "right_low": 4539
+  },
+  "channel_ready_counts": {
+    "0": {
+      "ready": 303,
+      "no_ready": 191
+    },
+    "1": {
+      "ready": 592,
+      "no_ready": 96
+    },
+    "2": {
+      "ready": 497,
+      "no_ready": 101
+    },
+    "3": {
+      "ready": 1356,
+      "no_ready": 1
+    },
+    "4": {
+      "ready": 397,
+      "no_ready": 1
+    },
+    "5": {
+      "ready": 397,
+      "no_ready": 1
+    },
+    "6": {
+      "ready": 302,
+      "no_ready": 1
+    },
+    "7": {
+      "ready": 302,
+      "no_ready": 1
+    }
+  },
+  "no_ready_by_pc": {
+    "0xcb16": 1,
+    "0xcb1e": 1,
+    "0xcb26": 1,
+    "0xcb2e": 1,
+    "0xcb36": 1,
+    "0xcb46": 1,
+    "0xcb4e": 1,
+    "0x4946": 96,
+    "0x12412": 95,
+    "0x1d496": 95,
+    "0x1d49e": 95,
+    "0x1b508": 5
+  },
+  "command_to_read_model_clocks": [
+    24,
+    164,
+    24572
+  ],
+  "changing_query_groups": 0,
+  "channel3_legacy_matches": 1357,
+  "prior_byte_identity": {
+    "trace.csv": true,
+    "vbat06_observations.json": true
+  },
+  "conversion_identity": "UNMODELED",
+  "completion_clock": "UNMODELED",
+  "new_reviewer_native_executions": 0,
+  "additive_global_coverage": 0
+}

@@ -1,0 +1,126 @@
+{
+  "priorComparison": {
+    "traceExact": true,
+    "monitorPairsExact": 377,
+    "commonBlendRecordsExact": 754,
+    "fieldsPerBlend": 15
+  },
+  "status": "INDEPENDENT_R2_OPERAND_STORE_PASS",
+  "originalStatus": "NATIVE_TCC_RATIO_DOWNWARD_OBSERVATION_PASS",
+  "originalRunOk": true,
+  "archiveSHA256": "87829338fbfb564d04f7b11acc2eda795b75d63aa05ab82f59d9222b1a0680fd",
+  "archiveBlob": "c667cf7c425a95d8ba1646472fcc97a091496a83",
+  "archiveBytes": 70520,
+  "crcMembers": 6,
+  "manifestMembers": 5,
+  "traceRows": 2266,
+  "monitorPairs": 377,
+  "outputComparisons": 754,
+  "laterRatioStores": 0,
+  "channels": {
+    "ratio": {
+      "comparisons": 377,
+      "directions": {
+        "up": 85,
+        "down": 98,
+        "hold": 194
+      },
+      "originalComparable": 377,
+      "originalMatches": 377,
+      "aliasPatternMatches": 377,
+      "continuity": 376,
+      "inputs": [
+        13,
+        14,
+        15,
+        16,
+        19,
+        23,
+        32,
+        36,
+        38,
+        44,
+        57,
+        74,
+        107,
+        208,
+        255
+      ],
+      "firstDown": {
+        "clock": 34283438,
+        "stage": 1,
+        "old_memory": 65274,
+        "target": 53248,
+        "coefficient": 25,
+        "stored": 64099
+      },
+      "stageDirections": {
+        "0": {
+          "up": 64
+        },
+        "1": {
+          "up": 21,
+          "down": 98,
+          "hold": 40
+        },
+        "2": {
+          "hold": 75
+        },
+        "3": {
+          "hold": 37
+        },
+        "4": {
+          "hold": 42
+        }
+      }
+    },
+    "tps": {
+      "comparisons": 377,
+      "directions": {
+        "up": 146,
+        "hold": 189,
+        "down": 42
+      },
+      "originalComparable": 377,
+      "originalMatches": 377,
+      "aliasPatternMatches": 377,
+      "continuity": 376,
+      "inputs": [
+        37,
+        82
+      ],
+      "firstDown": {
+        "clock": 134642030,
+        "stage": 4,
+        "old_memory": 20992,
+        "target": 9472,
+        "coefficient": 25,
+        "stored": 19867
+      },
+      "stageDirections": {
+        "0": {
+          "up": 64
+        },
+        "1": {
+          "up": 8,
+          "hold": 151
+        },
+        "2": {
+          "up": 74,
+          "hold": 1
+        },
+        "3": {
+          "hold": 37
+        },
+        "4": {
+          "down": 42
+        }
+      }
+    }
+  },
+  "ownerCompletedModelTrajectories": 1,
+  "originalReportedNativeExecutions": 1,
+  "reviewerNativeExecutions": 0,
+  "additiveGlobalCoverage": 0,
+  "scope": "Uses actual recorded pre-push D/E and pre/post-store values; not a direct stack memory capture. No new unique scenario or physical qualification."
+}

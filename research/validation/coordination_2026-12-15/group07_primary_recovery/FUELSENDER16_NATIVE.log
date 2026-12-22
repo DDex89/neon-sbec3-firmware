@@ -1,0 +1,4 @@
+traced 256 passes
+untraced 256 passes
+observed transitions [{'pass_index': 31, 'raw': 240, 'battery_work': 180, 'signed_correction': 47, 'first_corrected': 255, 'second_corrected': 255, 'old_filtered': 0, 'filtered': 32, 'coef': 32}, {'pass_index': 95, 'raw': 0, 'battery_work': 236, 'signed_correction': -7, 'first_corrected': 0, 'second_corrected': 0, 'old_filtered': 32, 'filtered': 28, 'coef': 32}, {'pass_index': 159, 'raw': 128, 'battery_work': 227, 'signed_correction': 0, 'first_corrected': 128, 'second_corrected': 128, 'old_filtered': 28, 'filtered': 41, 'coef': 32}, {'pass_index': 223, 'raw': 100, 'battery_work': 232, 'signed_correction': -3, 'first_corrected': 97, 'second_corrected': 97, 'old_filtered': 41, 'filtered': 48, 'coef': 32}]
+NATIVE_FUELSENDER16_SCOPED_PASS /workspace/scratch/d05a04bd692c/output16/07_FUELSENDER16_20261219_071043_922383.zip 0c1717232548b704767b88460748cab0646ea99bf1f8fb6e6be1bf17221ee886

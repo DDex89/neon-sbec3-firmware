@@ -1,0 +1,145 @@
+{
+  "status": "STATIC_AND_ARCHIVED_OBSERVATION_AUDIT_PASS",
+  "rom_sha256": "aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38",
+  "owner_calibration_commit": "b9a5857d0844303a58a79f442d3651c0ae73b612",
+  "tables": {
+    "0x1f76": {
+      "bytes": "028063737975",
+      "points": [
+        {
+          "x_raw": 99,
+          "x_degC": -29,
+          "y_raw": 115,
+          "rate_signed_code": -13
+        },
+        {
+          "x_raw": 121,
+          "x_degC": -7,
+          "y_raw": 117,
+          "rate_signed_code": -11
+        }
+      ]
+    },
+    "0x1f9c": {
+      "bytes": "0180ff88",
+      "points": [
+        {
+          "x_raw": 255,
+          "x_degC": 127,
+          "y_raw": 136,
+          "rate_signed_code": 8
+        }
+      ]
+    },
+    "0xee2": {
+      "bytes": "048063609228b110cd01",
+      "points": [
+        {
+          "x_raw": 99,
+          "x_degC": -29,
+          "y_raw": 96,
+          "factor": 0.375
+        },
+        {
+          "x_raw": 146,
+          "x_degC": 18,
+          "y_raw": 40,
+          "factor": 0.15625
+        },
+        {
+          "x_raw": 177,
+          "x_degC": 49,
+          "y_raw": 16,
+          "factor": 0.0625
+        },
+        {
+          "x_raw": 205,
+          "x_degC": 77,
+          "y_raw": 1,
+          "factor": 0.00390625
+        }
+      ]
+    }
+  },
+  "decoded": {
+    "0x1194c": [
+      "1194C LDAA   IND16, Z   gggg=69E",
+      "11950 BNE    REL8       rr=2E",
+      "11952 BSET   IND16, Z   mm=2 gggg=305",
+      "11956 LDAA   IND16, Z   gggg=333",
+      "1195A LDX    IMM16      jjkk=1F9C",
+      "1195E BRSET  IND16, Z   mm=20 gggg=305 rrrr=4",
+      "11964 LDX    IMM16      jjkk=1F76",
+      "11968 JSR    EXT20      zbhhll=E400",
+      "1196C BPL    REL8       rr=8",
+      "1196E LDAA   IND16, Z   gggg=690",
+      "11972 ADDA   IMM8       ii=80",
+      "11974 CBA    INH        ",
+      "11976 BCC    REL8       rr=E",
+      "11978 BRA    REL8       rr=6",
+      "1197A LDAA   IND16, Z   gggg=690",
+      "1197E ADDA   IMM8       ii=80",
+      "11980 CBA    INH        ",
+      "11982 BCS    REL8       rr=2"
+    ],
+    "0x11128": [
+      "11128 JSR    EXT20      zbhhll=E400",
+      "1112C LDAB   IND16, Z   gggg=333",
+      "11130 SBA    INH        ",
+      "11132 BCC    REL8       rr=4",
+      "11134 DECB   INH        ",
+      "11136 STAB   IND16, Z   gggg=333",
+      "1113A BRA    REL8       rr=26",
+      "1113C CMPA   IMM8       ii=3",
+      "1113E BCS    REL8       rr=22",
+      "11140 INCB   INH        ",
+      "11142 STAB   IND16, Z   gggg=333",
+      "11146 BRA    REL8       rr=1A",
+      "11148 JSR    EXT20      zbhhll=1BD48",
+      "1114C BCC    REL8       rr=14",
+      "1114E LDAA   EXT        hhll=3D8B",
+      "11152 STAA   IND16, Z   gggg=333",
+      "11156 BCLR   IND16, Z   mm=CC gggg=549",
+      "1115A CLR    IND16, Z   gggg=59A",
+      "1115E CLR    IND16, Z   gggg=59B",
+      "11162 CLR    IND16, Z   gggg=160"
+    ],
+    "0xa45c": [
+      "0A45C STAB   IND16, Z   gggg=690"
+    ],
+    "0xcf8a": [
+      "0CF8A LDX    IMM16      jjkk=EE2",
+      "0CF8E LDAA   IND16, Z   gggg=333",
+      "0CF92 JSR    EXT20      zbhhll=E400",
+      "0CF96 STAA   IND16, Z   gggg=594"
+    ]
+  },
+  "iac": {
+    "status": "BLOCKED_OR_FAIL",
+    "rows": 3445,
+    "post_boot_rows": 3444,
+    "coolant_raw": 154,
+    "coolant_degC": 26,
+    "rate_candidate_address": "0x065e",
+    "rate_filtered_candidate_address": "0x065c",
+    "comparator_address": "0x0690",
+    "comparator_observed": false,
+    "division_overflows": [
+      42004
+    ]
+  },
+  "battery": {
+    "status": "NATIVE_BATTERYTEMP13_SCOPED_PASS",
+    "passes": 40,
+    "correction_boundary_matches": 5,
+    "observed_tables": [
+      "0x403e",
+      "0x4054",
+      "0x4064"
+    ],
+    "heat_factor_0ee2_observed": false
+  },
+  "native_requalification": false,
+  "physical": "DEFERRED",
+  "additive_global_coverage": 0
+}

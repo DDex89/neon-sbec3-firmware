@@ -1,0 +1,22 @@
+{
+  "status": "HOST_OBSERVER_SELF_TEST_PASS",
+  "passed": 14,
+  "checks": [
+    "(0, 65280, 25)",
+    "(65280, 3328, 25)",
+    "(3328, 3328, 25)",
+    "(1, 0, 25)",
+    "(0, 1, 25)",
+    "(1000, 0, 0)",
+    "A/D alias preserves pre-push operand",
+    "downward store matches",
+    "later overwrite separated",
+    "wrong blend rejected",
+    "incomplete monitor retained",
+    "incomplete pre-push retained",
+    "wrong call low byte rejected",
+    "TPS alias path matches"
+  ],
+  "cpu_steps": 0,
+  "newNativeExecutions": 0
+}

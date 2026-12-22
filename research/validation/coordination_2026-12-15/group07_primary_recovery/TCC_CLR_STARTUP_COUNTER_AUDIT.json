@@ -1,0 +1,30 @@
+{
+  "status": "INDEPENDENT_TCC_STARTUP_COUNTER_RESET_PASS",
+  "input_sha256": "654f02bf127ad7a8253c8d15124513e0abc6290e23d90e4f37fdbd89b2f20e79",
+  "writes": 23,
+  "TCC_observations": 58,
+  "control_entries": 19,
+  "reset_pairs": 2,
+  "jumps": [
+    {
+      "before": 3,
+      "after": 1,
+      "writer": {
+        "pc": "0x5130",
+        "clock": 690582,
+        "before": 3
+      }
+    },
+    {
+      "before": 4,
+      "after": 0,
+      "writer": {
+        "pc": "0x508a",
+        "clock": 1644076,
+        "before": 5
+      }
+    }
+  ],
+  "physical": "DEFERRED",
+  "additive_global_coverage": 0
+}

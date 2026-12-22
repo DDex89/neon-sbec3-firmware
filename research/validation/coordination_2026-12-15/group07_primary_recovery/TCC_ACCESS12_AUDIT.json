@@ -1,0 +1,115 @@
+{
+  "status": "INDEPENDENT_TCC_ACCESS12_PASS",
+  "archive_sha256": "28edba19f81f6f236949bb4e34cf669a6b0aac23eaf28ef3e4387834a8d31d74",
+  "prior": "87829338fbfb564d04f7b11acc2eda795b75d63aa05ab82f59d9222b1a0680fd",
+  "member_hashes": {
+    "full.log": "8be700d73501b7de3dc6043962cd1e0cf62b9074d7761e63075312149ed8aee0",
+    "runner.py": "5073c9e88d8d276f09fef20b65de5ab5724add4d8d43f0cc1a74cdc8f1c2548f",
+    "summary.json": "73d9adddd703972bac362893e81538f933fec9d208f5f33fd0fbb3d5777ec937",
+    "tcc_access12.json": "67ac456e3d169256b22553f857c8aba7612ebdb19568fc95bf982f42056ab923",
+    "tcc_ratio08_observations.json": "185fa94a3f6de6742aa95b4fab9b4d4ce5d3c58cd2e3a4507a6c617bca2c00bf",
+    "trace.csv": "44a8c8d8d4e0735dc9d249e323df800eefb625772a25daf08078b7ea9aadbfb8"
+  },
+  "baseline": {
+    "trace.csv": {
+      "byte_equal": true,
+      "newline_normalized_equal": true
+    },
+    "tcc_ratio08_observations.json": {
+      "byte_equal": false,
+      "newline_normalized_equal": true
+    }
+  },
+  "reads": 1667,
+  "site_counts": {
+    "0x16774": 93,
+    "0x167ac": 468,
+    "0x167d0": 0,
+    "0x167e2": 0,
+    "0x16830": 414,
+    "0x1684e": 315,
+    "0x168ae": 377
+  },
+  "stages": {
+    "0x168ae": {
+      "0": 64,
+      "1": 159,
+      "2": 75,
+      "3": 37,
+      "4": 42
+    },
+    "0x16774": {
+      "0": 14,
+      "1": 40,
+      "2": 19,
+      "3": 9,
+      "4": 11
+    },
+    "0x167ac": {
+      "1": 314,
+      "2": 150,
+      "3": 4
+    },
+    "0x16830": {
+      "1": 260,
+      "2": 150,
+      "3": 4
+    },
+    "0x1684e": {
+      "1": 161,
+      "2": 150,
+      "3": 4
+    }
+  },
+  "branches": {
+    "0x1675c->0x16762": 753,
+    "0x16772->0x16774": 93,
+    "0x16772->0x1677c": 660,
+    "0x1677c->0x16782": 753,
+    "0x1678a->0x1678c": 753,
+    "0x1678c->0x16792": 468,
+    "0x1678c->0x167bc": 285,
+    "0x16792->0x167a2": 468,
+    "0x167aa->0x167ac": 468,
+    "0x167b4->0x167b6": 468,
+    "0x167ba->0x16804": 468,
+    "0x1680c->0x1680e": 368,
+    "0x1680c->0x1681a": 100,
+    "0x16810->0x16812": 54,
+    "0x16810->0x1681a": 314,
+    "0x1681e->0x16824": 313,
+    "0x1681e->0x16828": 101,
+    "0x16834->0x167bc": 99,
+    "0x16834->0x16838": 315,
+    "0x16852->0x16856": 315,
+    "0x1685c->0x1685e": 314,
+    "0x1685c->0x16890": 1,
+    "0x1685e->0x16868": 314,
+    "0x16868->0x16872": 314,
+    "0x16872->0x16878": 314,
+    "0x16878->0x1687e": 314,
+    "0x1687e->0x16884": 314,
+    "0x16884->0x1688a": 314,
+    "0x1689c->0x1689e": 1,
+    "0x168a8->0x168ae": 377
+  },
+  "branch_records": 10193,
+  "control_calls": 753,
+  "command_transitions": {
+    "231->231": 438,
+    "231->199": 1,
+    "199->199": 313,
+    "199->231": 1
+  },
+  "newly_reached": [
+    "0x167ac",
+    "0x16830",
+    "0x1684e"
+  ],
+  "zero": [
+    "0x167d0",
+    "0x167e2"
+  ],
+  "physical": "DEFERRED",
+  "additive_global_coverage": 0
+}

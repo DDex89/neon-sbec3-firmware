@@ -1,0 +1,19 @@
+{
+  "status": "HOST_OBSERVER_SELF_TEST_PASS",
+  "checks": [
+    "synthetic PIT (224, 8)",
+    "synthetic PIT (200, 8)",
+    "synthetic PIT (255, 16)",
+    "synthetic PIT (128, 0)",
+    "synthetic PIT (200, 17)",
+    "synthetic downstream word",
+    "wrong PIT result rejected by comparison",
+    "wrong downstream result rejected by comparison",
+    "incomplete tail retained",
+    "legitimate ADC polling repeat retained",
+    "overlap after raw load rejected"
+  ],
+  "passed": 11,
+  "cpu_steps": 0,
+  "newNativeExecutions": 0
+}

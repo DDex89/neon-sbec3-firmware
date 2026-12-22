@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "passed": 7,
+  "tests": [
+    "reject incorrect ADC channel",
+    "reject invented acquisition identity",
+    "reject wrong TPS raw store",
+    "reject missing raw ADC access",
+    "reject wrong MAP scaling return",
+    "reject wrong MAP averaging input",
+    "reject wrong working TPS register"
+  ],
+  "scope": "host mutation tests of actual recorded rows, no CPU execution"
+}

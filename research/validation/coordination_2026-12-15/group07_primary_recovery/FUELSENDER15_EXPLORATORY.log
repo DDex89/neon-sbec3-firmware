@@ -1,0 +1,11 @@
+traced 160 passes
+untraced 160 passes
+Traceback (most recent call last):
+  File "/workspace/scratch/d05a04bd692c/run_07_fuelsender15.py", line 135, in <module>
+    experiment(*(Path(x).resolve() for x in a.pinned_local))
+  File "/workspace/scratch/d05a04bd692c/run_07_fuelsender15.py", line 120, in experiment
+    req(set(t['raw'] for t in transitions)==set(CODES),'five code fuel consumer coverage')
+  File "/workspace/scratch/d05a04bd692c/run_07_fuelsender15.py", line 27, in req
+    if not ok:raise AssertionError(msg)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: five code fuel consumer coverage

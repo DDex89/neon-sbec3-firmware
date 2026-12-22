@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "passed": 10,
+  "tests": [
+    "reject history substitution",
+    "reject incorrect memory byte",
+    "reject wrong A load",
+    "reject wrong CMPA A",
+    "reject wrong SUBA result",
+    "reject wrong store kind",
+    "reject wrong publication",
+    "reject missing access",
+    "reject duplicate access",
+    "reject wrong timestamp"
+  ],
+  "runner_ast": "PASS",
+  "cpu_steps": 0
+}

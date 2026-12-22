@@ -1,0 +1,23 @@
+{
+  "status": "HOST_ADC_OBSERVER_SELF_TEST_PASS",
+  "checks": [
+    "pre-command read kept unassociated",
+    "command ID only",
+    "ready status observation retained",
+    "changed read within same command not rejected",
+    "both byte layouts",
+    "live mux separated from latched select",
+    "new command clears status association",
+    "command captures actual selected mux",
+    "wrong byte detected",
+    "unexpected status detected",
+    "unbound query retained",
+    "no fabricated conversion identity or clock",
+    "command and status chronology",
+    "within-command query variation retained",
+    "wrong command association detected"
+  ],
+  "passed": 15,
+  "cpu_steps": 0,
+  "newNativeExecutions": 0
+}

@@ -1,0 +1,62 @@
+{
+  "status": "INDEPENDENT_FUELSENDER16_PASS",
+  "archive_sha256": "0c1717232548b704767b88460748cab0646ea99bf1f8fb6e6be1bf17221ee886",
+  "member_hashes": {
+    "observations.json": "e2589c75a439ec388adf8ca74c70c8036ca3aaa964d3a6e5ca4e237452c03986",
+    "runner.py": "abc9ca64110c91db79d15ce6d52d0aa696b8b3a4bc4700b84fbc0595aa7cf15c",
+    "summary.json": "849cf6784869ffdaec143fca87ad03a1067e9e5ae87a8538af218f2cf64ce97d"
+  },
+  "paired_boundaries": 256,
+  "raw_producers": 32,
+  "battery_raw_producers": 1151,
+  "battery_main_adc_producers": 256,
+  "battery_irq_writes": 895,
+  "battery_work_producers": 64,
+  "actual_fuel_reads": {
+    "0x14b90": 9,
+    "0x1100c": 2,
+    "0x11054": 2,
+    "0x11000": 2,
+    "0x11048": 2
+  },
+  "transitions": [
+    [
+      31,
+      240,
+      180,
+      47,
+      255,
+      0,
+      32
+    ],
+    [
+      95,
+      0,
+      236,
+      -7,
+      0,
+      32,
+      28
+    ],
+    [
+      159,
+      128,
+      227,
+      0,
+      128,
+      28,
+      41
+    ],
+    [
+      223,
+      100,
+      232,
+      -3,
+      97,
+      41,
+      48
+    ]
+  ],
+  "physical": "DEFERRED",
+  "additive_global_coverage": 0
+}

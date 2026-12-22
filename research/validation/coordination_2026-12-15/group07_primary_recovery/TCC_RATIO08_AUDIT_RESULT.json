@@ -1,0 +1,120 @@
+{
+  "status": "RETROSPECTIVE_MEMORY_STORE_PASS",
+  "originalStatus": "BLOCKED_OR_FAIL",
+  "originalRunOk": true,
+  "archiveSHA256": "0622690d2cffccfbc6531083c6c17670a581c26ff9b7223b6c365763ea1f77e1",
+  "archiveBlob": "90922352667ebc33829b33e10c1ca8cacddc42a2",
+  "archiveBytes": 62451,
+  "crcMembers": 6,
+  "manifestMembers": 5,
+  "traceRows": 2266,
+  "monitorPairs": 377,
+  "outputComparisons": 754,
+  "laterRatioStores": 0,
+  "channels": {
+    "ratio": {
+      "comparisons": 377,
+      "directions": {
+        "up": 85,
+        "down": 98,
+        "hold": 194
+      },
+      "originalComparable": 1,
+      "originalMatches": 1,
+      "aliasPatternMatches": 377,
+      "continuity": 376,
+      "inputs": [
+        13,
+        14,
+        15,
+        16,
+        19,
+        23,
+        32,
+        36,
+        38,
+        44,
+        57,
+        74,
+        107,
+        208,
+        255
+      ],
+      "firstDown": {
+        "clock": 34283438,
+        "stage": 1,
+        "old_memory": 65274,
+        "target": 53248,
+        "coefficient": 25,
+        "stored": 64099
+      },
+      "stageDirections": {
+        "0": {
+          "up": 64
+        },
+        "1": {
+          "up": 21,
+          "down": 98,
+          "hold": 40
+        },
+        "2": {
+          "hold": 75
+        },
+        "3": {
+          "hold": 37
+        },
+        "4": {
+          "hold": 42
+        }
+      }
+    },
+    "tps": {
+      "comparisons": 377,
+      "directions": {
+        "up": 146,
+        "hold": 189,
+        "down": 42
+      },
+      "originalComparable": 1,
+      "originalMatches": 1,
+      "aliasPatternMatches": 377,
+      "continuity": 376,
+      "inputs": [
+        37,
+        82
+      ],
+      "firstDown": {
+        "clock": 134642030,
+        "stage": 4,
+        "old_memory": 20992,
+        "target": 9472,
+        "coefficient": 25,
+        "stored": 19867
+      },
+      "stageDirections": {
+        "0": {
+          "up": 64
+        },
+        "1": {
+          "up": 8,
+          "hold": 151
+        },
+        "2": {
+          "up": 74,
+          "hold": 1
+        },
+        "3": {
+          "hold": 37
+        },
+        "4": {
+          "down": 42
+        }
+      }
+    }
+  },
+  "ownerCompletedModelTrajectories": 1,
+  "originalReportedNativeExecutions": 0,
+  "reviewerNativeExecutions": 0,
+  "additiveGlobalCoverage": 0,
+  "scope": "Uses recorded memory old word and pre/post-store data, not captured stack operand; original runner verdict unchanged. No new unique scenario or physical qualification."
+}

@@ -1,0 +1,20 @@
+{
+  "status": "ARCHIVE_AUDIT_PASS_NATIVE_BLOCKED",
+  "temperature_stimuli": [
+    -29,
+    26,
+    90
+  ],
+  "producer_rows_per_case": 39,
+  "comparator_rows": 0,
+  "overflow_pc": "0x0a414",
+  "clock": 27547532,
+  "dividend": 64176121,
+  "divisor": 1920,
+  "quotient": 33425,
+  "signed_limit": 32767,
+  "ram_0200": 8011,
+  "ram_0202": 0,
+  "native_coverage_increment": 0,
+  "physical": "DEFERRED"
+}

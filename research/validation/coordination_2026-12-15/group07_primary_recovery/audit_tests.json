@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "passed": 14,
+  "checks": [
+    "all nine archive identities",
+    "all historical integrity counts",
+    "ratio direction gap preserved",
+    "original non-PASS verdicts preserved",
+    "no new native credit",
+    "repository layout equals flat archive audit",
+    "truncated archive rejected",
+    "same-length altered archive rejected",
+    "missing archive rejected",
+    "incorrect Git blob rejected",
+    "duplicate archive entry rejected",
+    "path outside root rejected",
+    "incorrect aggregate rejected",
+    "original data restored after negative checks"
+  ],
+  "newNativeExecutions": 0,
+  "additiveGlobalCoverage": 0
+}

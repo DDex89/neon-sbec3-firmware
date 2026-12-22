@@ -1,0 +1,173 @@
+{
+  "id": "GROUP07-SBEC3-OBSERVABILITY-GAPS-01",
+  "scope": "Exact 05269854; eight published SBEC3 historical archive CSVs, excluding FCC V9 (different architecture). Inert data audit only; no archived code or ECU execution.",
+  "inspectionHead": "f541f26ca32ad64c414b3366c9817327b317f332",
+  "primaryPublicationCommit": "30af14362253f370ffda1c8494b92b17fa3a0fc6",
+  "method": "Local Python zipfile.testzip, hashlib SHA-256, csv.DictReader. Count rows and columns; select ADC_RESULT_QUERY events and test both acquisition fields for empty strings; pair MONITOR_IN/OUT in ordinal order and count signs of filtered_ratio word differences and simultaneous zero values of five selected fields. No source modification or interpolation.",
+  "archives": [
+    {
+      "profile": "IAC07",
+      "rows": 3445,
+      "columns": 40,
+      "adcQueryRows": 0,
+      "monitorPairs": 0,
+      "sha256": "673ab37eeccb4620fdf45b50f03e675374fde5ae6c0bfee5f229e2ecdfac1b3a",
+      "zipCrc": "PASS"
+    },
+    {
+      "profile": "TCC38",
+      "rows": 1909,
+      "columns": 32,
+      "adcQueryRows": 0,
+      "monitorPairs": 314,
+      "sha256": "d419e1e8af996c68dcbc1f374b61cfb7ce583c887a1433f844137544ea223a36",
+      "zipCrc": "PASS"
+    },
+    {
+      "profile": "TCC41",
+      "rows": 4528,
+      "columns": 44,
+      "adcQueryRows": 0,
+      "monitorPairs": 252,
+      "sha256": "81f758b5e3991466a17913118be0dcff7a2b3c069027b8e61fa26d9ee6bd495c",
+      "zipCrc": "PASS"
+    },
+    {
+      "profile": "TCC_OBS01",
+      "rows": 1461,
+      "columns": 32,
+      "adcQueryRows": 0,
+      "monitorPairs": 243,
+      "sha256": "9dfb509b18dd9157aa3231b9084166e9602318c21ddfc52afedec03867bb1954",
+      "zipCrc": "PASS"
+    },
+    {
+      "profile": "TEMP02",
+      "rows": 821,
+      "columns": 25,
+      "adcQueryRows": 80,
+      "monitorPairs": 0,
+      "sha256": "bfb6529230b643335e3d11cd2db77155c2871b2da9c4dab0a907e58d85746de0",
+      "zipCrc": "PASS"
+    },
+    {
+      "profile": "TEMP04",
+      "rows": 3118,
+      "columns": 29,
+      "adcQueryRows": 186,
+      "monitorPairs": 0,
+      "sha256": "c250f8098add1f75ff1b85f31b47722a4b3e6c6749a9a379c49ceea67f748417",
+      "zipCrc": "PASS"
+    },
+    {
+      "profile": "TEMP05",
+      "rows": 3063,
+      "columns": 29,
+      "adcQueryRows": 184,
+      "monitorPairs": 0,
+      "sha256": "b2444ce763d5dd7484d853c51c3e9c1c0bec9c0cddccd07c088eaad7a4bdedca",
+      "zipCrc": "PASS"
+    },
+    {
+      "profile": "VBAT02",
+      "rows": 2427,
+      "columns": 14,
+      "adcQueryRows": 1357,
+      "monitorPairs": 0,
+      "sha256": "68edc0e45f8f017d7f3caa087a000da24414047e275a40916e0ce64d2ad85cc8",
+      "zipCrc": "PASS"
+    }
+  ],
+  "totals": {
+    "rows": 20772,
+    "archives": 8,
+    "adcQueries": 1807,
+    "queriesWithAcquisitionId": 0,
+    "queriesWithAcquisitionClock": 0,
+    "monitorPairs": 809
+  },
+  "monitorObservations": {
+    "allInputRatioCodes": [
+      255
+    ],
+    "profiles": [
+      {
+        "id": "TCC38",
+        "up": 91,
+        "down": 0,
+        "hold": 223,
+        "fiveFieldsZeroBoundaryRows": 628
+      },
+      {
+        "id": "TCC41",
+        "up": 91,
+        "down": 0,
+        "hold": 161,
+        "fiveFieldsZeroBoundaryRows": 504
+      },
+      {
+        "id": "TCC_OBS01",
+        "up": 91,
+        "down": 0,
+        "hold": 152,
+        "fiveFieldsZeroBoundaryRows": 486
+      }
+    ],
+    "total": {
+      "up": 273,
+      "down": 0,
+      "hold": 536,
+      "fiveFieldsZeroBoundaryRows": 1618,
+      "boundaryRows": 1618
+    },
+    "fiveFields": [
+      "ratio_peak",
+      "saved_tps",
+      "test_timer",
+      "fail_count",
+      "stable_count"
+    ],
+    "interpretation": "All selected sampled fields zero; not proof of globally dormant paths or absence of intermediate writes. Prior ratio directions aggregated without additive coverage. OBS01 original failed phase assertion unchanged."
+  },
+  "openGates": [
+    {
+      "topic": "MAP/TPS primary filter",
+      "status": "OPEN",
+      "existing": "Boundary tuples and TPS processing snapshots; separate temperature reference history.",
+      "missingEvidence": "Simultaneous primary filter word and coefficient observations and actual consumer reads in the same ordinary offline episode."
+    },
+    {
+      "topic": "ADC provenance",
+      "status": "OPEN",
+      "existing": "1807 query records; prior temporal associations.",
+      "missingEvidence": "Independent conversion identity and acquisition clock linked to raw publication; query clock alone insufficient."
+    },
+    {
+      "topic": "VBAT PIT",
+      "status": "OPEN",
+      "existing": "Neutral MAIN correction and selected consumer loads.",
+      "missingEvidence": "Separate PIT-local corrected value and its provenance, non-neutral ordinary observation."
+    },
+    {
+      "topic": "TCC downward ratio",
+      "status": "OPEN",
+      "existing": "809 pairs at input code255; 273 increasing,536 equal,0 decreasing.",
+      "missingEvidence": "Actual decreasing filtered-word observation in a qualified ordinary offline episode; no synthetic state substitution."
+    },
+    {
+      "topic": "TPS retention",
+      "status": "BLOCKED_DEPENDENCY",
+      "existing": "Startup and hold only; no accepted naturally learned value.",
+      "missingEvidence": "Qualified lifecycle and state provenance from group03; ordinary naturally learned value before and after restart."
+    },
+    {
+      "topic": "IAC active regulation",
+      "status": "BLOCKED_DEPENDENCY",
+      "existing": "Interrupted IAC07 prefix, no adjustment entries.",
+      "missingEvidence": "Group05 incident review and qualified model provenance; original halt retained. No repeat without new information."
+    }
+  ],
+  "disposition": "Archive availability closed. Reuse previous arithmetic and visibility results without counting again. Do not infer missing state, generate artificial qualification, or repeat unchanged profiles solely to increase counts. No firmware, calibration, XDF, emulator, CI, hardware, other group or registry changes.",
+  "newNativeExecutions": 0,
+  "additiveGlobalCoverage": 0
+}

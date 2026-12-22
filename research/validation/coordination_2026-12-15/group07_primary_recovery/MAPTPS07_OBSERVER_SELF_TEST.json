@@ -1,0 +1,18 @@
+{
+  "status": "HOST_OBSERVER_SELF_TEST_PASS",
+  "passed": 10,
+  "checks": [
+    "reference (4608, 20, 8)",
+    "reference (5120, 18, 8)",
+    "reference (4660, 18, 8)",
+    "reference (4660, 255, 0)",
+    "reference (0, 255, 255)",
+    "matched filter capture",
+    "wrong result detected",
+    "inconsistent operand snapshot not credited",
+    "coefficient store match",
+    "incomplete call retained"
+  ],
+  "cpu_steps": 0,
+  "newNativeExecutions": 0
+}

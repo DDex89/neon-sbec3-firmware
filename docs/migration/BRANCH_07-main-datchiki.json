@@ -1,0 +1,1064 @@
+{
+ "schema": 1,
+ "date": "2026-12-22",
+ "source": {
+  "repository": "DDex89/ECU-Test-Bench",
+  "branch": "ecu/07-main-datchiki",
+  "commit": "adaf8afdb3ca5136d57da4a40b85583ab8519c2e",
+  "merge_base": "a4c99e614dd7d69fbaa5a2050acb9d56919884c7"
+ },
+ "method": "files changed on the branch since its merge base, copied (or three-way merged with main) into the new layout; bench-only files stay on the bench branch",
+ "left_in_bench": [],
+ "files": [
+  {
+   "source_path": "profiles/GROUP07_DEPENDENCY_CROSSWALK_01_2026-12-15.md",
+   "source_blob": "8c8219f282a7c82d74bda4442bb462be19116f1d",
+   "destination": "research/profiles/GROUP07_DEPENDENCY_CROSSWALK_01_2026-12-15.md",
+   "action": "taken from branch",
+   "sha256": "94c22f80540838ef37edbd4717f2f8340010fb990886760f0ecfe081f54041e5"
+  },
+  {
+   "source_path": "profiles/GROUP07_IAC_FUEL_CHECKPOINT_20261221.md",
+   "source_blob": "04ed874fe1d9a5967761ae33a542df7da1174cd4",
+   "destination": "research/profiles/GROUP07_IAC_FUEL_CHECKPOINT_20261221.md",
+   "action": "taken from branch",
+   "sha256": "7e996e935bf38649a36ff4d4d0f788715afa2cf034f924e72b647532695a08b7"
+  },
+  {
+   "source_path": "profiles/GROUP07_PRIMARY_RECOVERY_MANIFEST_2026-12-15.json",
+   "source_blob": "8793f055fb426849950021e21c9065952793e9f0",
+   "destination": "research/profiles/GROUP07_PRIMARY_RECOVERY_MANIFEST_2026-12-15.json",
+   "action": "taken from branch",
+   "sha256": "9ae70bb08d2bdb4ed1188f1a2eb222a128d56eef6bec1392b7532d77661a4852"
+  },
+  {
+   "source_path": "profiles/GROUP07_PRIMARY_RECOVERY_PREFLIGHT_02_2026-12-15.md",
+   "source_blob": "2d670e567e928ac9c8ed9e1d78fe511c648183a3",
+   "destination": "research/profiles/GROUP07_PRIMARY_RECOVERY_PREFLIGHT_02_2026-12-15.md",
+   "action": "taken from branch",
+   "sha256": "a7d45ed4b63862d3bebfe8bcd24f063a1fa759b7772101aa4fa916bced54bbe7"
+  },
+  {
+   "source_path": "profiles/GROUP07_SBEC3_VBAT_01_2026-12-13.md",
+   "source_blob": "dcc5f4f2868e5539416b14f270ea66933995fda5",
+   "destination": "research/profiles/GROUP07_SBEC3_VBAT_01_2026-12-13.md",
+   "action": "taken from branch",
+   "sha256": "59d91948376b67f1c50315c5ec00b6086a2fd46d82868a423ec162bfbea30822"
+  },
+  {
+   "source_path": "profiles/GROUP07_SBEC3_VBAT_02_2026-12-13.md",
+   "source_blob": "9697a2130dae55d9ffafc3c53160993d351e6b83",
+   "destination": "research/profiles/GROUP07_SBEC3_VBAT_02_2026-12-13.md",
+   "action": "taken from branch",
+   "sha256": "2f72619358c32f489ef7ec17428daaa2d07a52d42d22608de659b0f4ead6d0bd"
+  },
+  {
+   "source_path": "profiles/GROUP07_SBEC3_VBAT_03_2026-12-15.md",
+   "source_blob": "730e3ad315c5a6257922d6690781bffd55eeb3c8",
+   "destination": "research/profiles/GROUP07_SBEC3_VBAT_03_2026-12-15.md",
+   "action": "taken from branch",
+   "sha256": "9036e2c1a7fe7e6e2943c010c44b1b899c586312bd44fe14e5f7451f20a35b8d"
+  },
+  {
+   "source_path": "profiles/GROUP07_SENSOR_HANDOFF_01_2026-12-14.md",
+   "source_blob": "09e6f653206e06382934ba778a43f4f2cbda117f",
+   "destination": "research/profiles/GROUP07_SENSOR_HANDOFF_01_2026-12-14.md",
+   "action": "taken from branch",
+   "sha256": "f501befad0303ba3a57022056cea9ed7a23270e0786a91f91a01f2a0ed1138c6"
+  },
+  {
+   "source_path": "profiles/GROUP07_SENSOR_HANDOFF_02_2026-12-15.md",
+   "source_blob": "08431cdfdec184ecbba98acf98357903f0c3e22b",
+   "destination": "research/profiles/GROUP07_SENSOR_HANDOFF_02_2026-12-15.md",
+   "action": "taken from branch",
+   "sha256": "d87f820f90f0da7a9765bd135745615ad2e0b765ada9701575a6077bb9b78efc"
+  },
+  {
+   "source_path": "profiles/GROUP07_TCC_COMPOSITION_SENSOR_AUDIT_2026-12-15.md",
+   "source_blob": "03749e275b18e73cc45fc70bb263a803590aec48",
+   "destination": "research/profiles/GROUP07_TCC_COMPOSITION_SENSOR_AUDIT_2026-12-15.md",
+   "action": "taken from branch",
+   "sha256": "ff50dc02a7d48da0f6b4c6abba67f7fca1af28107a6e62631e6aeec17fa6cf58"
+  },
+  {
+   "source_path": "profiles/GROUP07_TCC_SETTLING_REFERENCE_2026-12-15.md",
+   "source_blob": "ddf56379d03bfd5bc51f4494877cb4afa3d2beef",
+   "destination": "research/profiles/GROUP07_TCC_SETTLING_REFERENCE_2026-12-15.md",
+   "action": "taken from branch",
+   "sha256": "9ff2d6c9db3cc68eec471e7cbbf528032ffc57e60fc3fa64cc8b07cd04b72b6c"
+  },
+  {
+   "source_path": "profiles/GROUP07_TRANSFER_MANIFEST.json",
+   "source_blob": "8b6f3b3d7143531d11f39d0573ca2b5b3bf78d99",
+   "destination": "research/profiles/GROUP07_TRANSFER_MANIFEST.json",
+   "action": "taken from branch",
+   "sha256": "6fa0721629539ad7bb5b855b1b8a46b23ddab031bc6604d9272cdc5bab95ea09"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/07_TCC_HIGHSPEED17_20261221_005317_712784.zip",
+   "source_blob": "e99fb984054178c95eb09b7e9ecb4942afc480b3",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/07_TCC_HIGHSPEED17_20261221_005317_712784.zip",
+   "action": "taken from branch",
+   "sha256": "041446cb950a7fe228c3794198c3c8a5cefb318fea655d97cda88dabfd73218b"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/ADC09_AUDIT_RESULT.json",
+   "source_blob": "1da53e190b06100a73a7fb63af25d3b691ea9a9a",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/ADC09_AUDIT_RESULT.json",
+   "action": "taken from branch",
+   "sha256": "a77a6ee106e4e3dc6637b3a673af7d5b03f4ba960ed19c0bd9986c3f015effe2"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/ADC09_COMMAND_READ_PREFLIGHT.md",
+   "source_blob": "9106a25446a8494bd4741c2dab719eab4158eebc",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/ADC09_COMMAND_READ_PREFLIGHT.md",
+   "action": "taken from branch",
+   "sha256": "2ac24dafbc358a44ad9f6fc49d05c16c7601c72e811eb2d115e4926da136412e"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/ADC09_NATIVE_RESULT.md",
+   "source_blob": "ce15fd0edcd3645b2c3f8d1bbf168dca267cec3b",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/ADC09_NATIVE_RESULT.md",
+   "action": "taken from branch",
+   "sha256": "b4697c6bee9f4e19b32c813ccd1b5661882930e68922d25718e2bb2833915be3"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/ADC09_OBSERVER_SELF_TEST.json",
+   "source_blob": "326035af13a38007eb0c66337d3d56b0a27498ad",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/ADC09_OBSERVER_SELF_TEST.json",
+   "action": "taken from branch",
+   "sha256": "192f5b9b7b5f2021105906cd542eee31ebea5d0f5a970376c8b7329175f31b42"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/AUDIT_PRIMARY_README.md",
+   "source_blob": "3cb9227bd9f634ea1164bc4a9adfb2128598bc69",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/AUDIT_PRIMARY_README.md",
+   "action": "taken from branch",
+   "sha256": "d602e0b071c28b88b6f1e04312ce1102543188636a0eb6999fdc480d5afe7c21"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/BATTERYTEMP13_AUDIT.json",
+   "source_blob": "87041cfde8f34e3c8b84adec834c731984b0c5b2",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/BATTERYTEMP13_AUDIT.json",
+   "action": "taken from branch",
+   "sha256": "7023fc1351387f8eda77c7baff885cfd2080ea9c27934c76009e1ad47ac0af83"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/BATTERYTEMP13_NATIVE_RESULT.md",
+   "source_blob": "53e856ff1b70d3997cc4e4a48d239fa1d676a9ba",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/BATTERYTEMP13_NATIVE_RESULT.md",
+   "action": "taken from branch",
+   "sha256": "cb9a5f5d192c47b548371fb5dee19513f37e8f3a30fe7888636af8565999ab32"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/CONSUMER10_AUDIT_RESULT.json",
+   "source_blob": "256d7d7da13d33dd98f83d7bd2bf052497e48585",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/CONSUMER10_AUDIT_RESULT.json",
+   "action": "taken from branch",
+   "sha256": "85e49fc7b91d5a44f67bca89282701d7e8a29207928384be9bf231403442433f"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/CONSUMER10_AUDIT_TESTS.json",
+   "source_blob": "4867d9db8604bceac91c8a73f8779a4fd042c714",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/CONSUMER10_AUDIT_TESTS.json",
+   "action": "taken from branch",
+   "sha256": "2155cb66502ff05d7ee5eec2c9337bea80b15d7bca9516e67523a1ba5cb328de"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/CONSUMER10_NATIVE_RESULT.md",
+   "source_blob": "10c973791d68a5a0ac823e0d92532fa8f95c8bbb",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/CONSUMER10_NATIVE_RESULT.md",
+   "action": "taken from branch",
+   "sha256": "428857561b5d6ee3437dfdfa4a2b18421780aaadff9639d1e8d2b5369c18ee7e"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/CONSUMER10_PREFLIGHT.md",
+   "source_blob": "44a6d70b25888c56d90acf94b3f40fe8e0f73797",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/CONSUMER10_PREFLIGHT.md",
+   "action": "taken from branch",
+   "sha256": "a48f646223133247b835e5c62f9b16e8b9064f9adec90bcd8bcff6e2e9b93653"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/CONSUMER10_SELF_TEST.json",
+   "source_blob": "fcda96e17fec71b686885dd9a631ccbef79329ef",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/CONSUMER10_SELF_TEST.json",
+   "action": "taken from branch",
+   "sha256": "aa87463a03cf44f0e34147f10f39a0399d02037cbd94e4b9b1b34e708e9975f0"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/DEPENDENCY_RECHECK_20261218.md",
+   "source_blob": "52553c5df2159c37a9786dc41bdc40b5b5efc2a0",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/DEPENDENCY_RECHECK_20261218.md",
+   "action": "taken from branch",
+   "sha256": "654bd34a44670123d35a5d1e043550d706a6b97a95c03af374d8341e1aecbfea"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/DEPENDENCY_RECHECK_20261218_R2.md",
+   "source_blob": "7b863f27da62d7ce986a2604b7b4199dfc2211ba",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/DEPENDENCY_RECHECK_20261218_R2.md",
+   "action": "taken from branch",
+   "sha256": "3e7c3c5bd7d38446cea361ced7b23033976eebe1cc38a65213cc3654d1f401e8"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/FUELMONITOR19_CLR_FINAL_ADMISSION_20261221.md",
+   "source_blob": "0f99abad7f98a24ebc3e59727852544de042ba15",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/FUELMONITOR19_CLR_FINAL_ADMISSION_20261221.md",
+   "action": "taken from branch",
+   "sha256": "94badda77a224d6cf3e7efb73d1c1e2a8b1ef65ad847f8a81330024632c4584b"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/FUELMONITOR19_CLR_PREFIX1024_AUDIT.json",
+   "source_blob": "0939227ec61b8f72575101aa954805df2bd9be1c",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/FUELMONITOR19_CLR_PREFIX1024_AUDIT.json",
+   "action": "taken from branch",
+   "sha256": "d1a8d2b83e8a3c299429d1626d5d178d9dd0c1e4f20d6bb82074d4bc9552b51d"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/FUELMONITOR19_CLR_PREFIX2304.zip",
+   "source_blob": "902ba6257fb740265b40b26744d03af247c53180",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/FUELMONITOR19_CLR_PREFIX2304.zip",
+   "action": "taken from branch",
+   "sha256": "fd9633a2c5af1b3e11746007863edc36c652385a50772e7c4eec867522752462"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/FUELMONITOR19_CLR_PREFIX2304_AUDIT.json",
+   "source_blob": "ed096deed08a8a6e8c3434e58792ee4cba47232e",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/FUELMONITOR19_CLR_PREFIX2304_AUDIT.json",
+   "action": "taken from branch",
+   "sha256": "18c13d97c9d4f9cdb2cdb8c2d732b240db1558d81d514800265da20ae3fdd7a5"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/FUELMONITOR19_CLR_PREFIX256.zip",
+   "source_blob": "f44899c9e0d3f46266c37d0dbc98d66680eb84ea",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/FUELMONITOR19_CLR_PREFIX256.zip",
+   "action": "taken from branch",
+   "sha256": "5c149502254316015b2aca3cb5ae5009ecbc25be31ce7dc50fadf70d1594d6e2"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/FUELMONITOR19_CLR_PREFIX256_AUDIT.json",
+   "source_blob": "a4d847d00ce9a9bf397948f4610de05c0f0b2132",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/FUELMONITOR19_CLR_PREFIX256_AUDIT.json",
+   "action": "taken from branch",
+   "sha256": "0661ed77c1974c6bb9f010f5f5840bcbdfd88a8d89e3fa3ff6bcc1a0c2f1e9a5"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/FUELMONITOR19_CLR_PREFIX512.zip",
+   "source_blob": "44e015658e1a6d1cb50697406de43ddcebe2ad6c",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/FUELMONITOR19_CLR_PREFIX512.zip",
+   "action": "taken from branch",
+   "sha256": "67caf6bb11c046b5bab6a2a87d827ceb3fddce17f3b1a7fd891f05d3f34aa5f1"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/FUELMONITOR19_CLR_PREFIX512_AUDIT.json",
+   "source_blob": "c194e5e0cd959d72c3f21b18a2158f577c404cac",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/FUELMONITOR19_CLR_PREFIX512_AUDIT.json",
+   "action": "taken from branch",
+   "sha256": "a3d306419fb498cc36b33afb3738aa09042b98d69ce05d5d91e76573feccc4da"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/FUELMONITOR19_HISTORICAL_INTERRUPTED.log",
+   "source_blob": "570c0a861bff9ae9e5d223d92694518b7d0ec3fa",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/FUELMONITOR19_HISTORICAL_INTERRUPTED.log",
+   "action": "taken from branch",
+   "sha256": "0180982bfa5fda596ca693d6e8d58d280529c405677f6c84aa204cb9fa7d0b10"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/FUELMONITOR20_21_OBSERVATION_20261221.md",
+   "source_blob": "9f12c90e2b1c341b9532ecdce404a1107fc206af",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/FUELMONITOR20_21_OBSERVATION_20261221.md",
+   "action": "taken from branch",
+   "sha256": "43a00a334405dd681e9cf2df14eca7fe24bdddc114643200ec84c208b8ca8c59"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/FUELMONITOR22_AGING_STATIC_20261221.md",
+   "source_blob": "26587c5feb5ea9240ff5bf5c4d4bf8d4028874d1",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/FUELMONITOR22_AGING_STATIC_20261221.md",
+   "action": "taken from branch",
+   "sha256": "94f745439f3ff0170e2d5cd0086fd9bc26a4744e78104a2d6aae02c95cdfe162"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/FUELMONITOR22_DTC_STATIC_20261221.md",
+   "source_blob": "659291476964a57a229644270b722a925c7bc246",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/FUELMONITOR22_DTC_STATIC_20261221.md",
+   "action": "taken from branch",
+   "sha256": "99b4bbe429ab3a6a57642c4d3da7881ab87cab1eef88a5d8d4824b5a576faa25"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/FUELSENDER15_AUDIT.json",
+   "source_blob": "10b4e29a648309c610aaf610afb4b97231897216",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/FUELSENDER15_AUDIT.json",
+   "action": "taken from branch",
+   "sha256": "c12e022213ce336bf449a96b0937b931653bba21aa7cceebb4b94c9a747d272d"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/FUELSENDER15_EXPLORATORY.log",
+   "source_blob": "8c447477dd5b0e7ee93d3d18afab59e8b2cb49b8",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/FUELSENDER15_EXPLORATORY.log",
+   "action": "taken from branch",
+   "sha256": "495cbeddfc3fe6036c647fe5a5f3df811f2b90bf25c5b8e9961832e447ad3098"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/FUELSENDER15_HOST_RETRY_FAIL.log",
+   "source_blob": "8b82663a16e8200d0832df7b45ccff1a50c57c8e",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/FUELSENDER15_HOST_RETRY_FAIL.log",
+   "action": "taken from branch",
+   "sha256": "94dff5decfadebc35293fef36182eea44f9ecbc3cb1f6515a77a98d14fef907a"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/FUELSENDER15_NATIVE_RESULT.md",
+   "source_blob": "d38b826a86cd282cb3725f785e7bad06b469977d",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/FUELSENDER15_NATIVE_RESULT.md",
+   "action": "taken from branch",
+   "sha256": "564ff118e09c39eed8ed0d1ad0c5899fe39663354382212e7d76da20ad7d5b69"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/FUELSENDER16_AUDIT.json",
+   "source_blob": "1badfee700aa8913c02f70e0d16b517886e81c70",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/FUELSENDER16_AUDIT.json",
+   "action": "taken from branch",
+   "sha256": "e982dea178ba195e2d600ed85d6cd147024cc57ddb1486cebbce4c7aaa0a1a6c"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/FUELSENDER16_NATIVE.log",
+   "source_blob": "c0bdadde065e775fcfeca9c59c3d66dae0a34d75",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/FUELSENDER16_NATIVE.log",
+   "action": "taken from branch",
+   "sha256": "62a202112a11511a4f28d30b646ab03149069f6353c6f78b360b529b1b609bf1"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/FUELSENDER16_NATIVE_RESULT.md",
+   "source_blob": "0dd45a872d9f76fc67c9ee413945041bdab07344",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/FUELSENDER16_NATIVE_RESULT.md",
+   "action": "taken from branch",
+   "sha256": "69a554a2608f8d4b2ddefd57dda7c0455a2c43fa71c3d39e0c167ec6d6f132c3"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/G07_CLR_DEPENDENCY_DELTA_20261221.md",
+   "source_blob": "95cbefd2ef45d10a5a19208962b76676c0d11809",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/G07_CLR_DEPENDENCY_DELTA_20261221.md",
+   "action": "taken from branch",
+   "sha256": "49b91e3bec791eda22ed8df105760ca12ae284b7be69e1c3de364f9fb71be720"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/G07_CLR_DEPENDENCY_DELTA_20261221.zip",
+   "source_blob": "e1bc0204cb138f4bd6e1f7ff776170d529fd6e3a",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/G07_CLR_DEPENDENCY_DELTA_20261221.zip",
+   "action": "taken from branch",
+   "sha256": "f009396da19c0ee9a12b43d39e74fea521985e9c04d91bc0c6d7a9d5431c4731"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/G07_IAC_EDIVS_BLOCKER_20261221.md",
+   "source_blob": "71d5d86ec15ba3fdcce74aa926cfab6ada58309f",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/G07_IAC_EDIVS_BLOCKER_20261221.md",
+   "action": "taken from branch",
+   "sha256": "284d4245e41c8e44bb9f75da67ef45fe46094b50b6c7c67afb283afba8e4f48b"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/G07_IAC_EDIVS_BLOCKER_20261221.zip",
+   "source_blob": "874b3fcaa59f93ea3c8c78278d1310cff2d4f018",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/G07_IAC_EDIVS_BLOCKER_20261221.zip",
+   "action": "taken from branch",
+   "sha256": "d7eb6f45968b440aa08c57105fd69d7cde42835691b697ad2bcbd3a2687ac197"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/G07_IDLE_AND_FUEL_PREFIX_20261221.md",
+   "source_blob": "d6546b83e11871110ed3e486e0cebad3becda5a8",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/G07_IDLE_AND_FUEL_PREFIX_20261221.md",
+   "action": "taken from branch",
+   "sha256": "5cdcfe01f30c4ca04b3d26d2033604bd9e2d235d0d0f768b488063f20d4cd15c"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/G07_TPSLEARN18_HANDOFF_20261221.zip",
+   "source_blob": "fd90b720df94e2905cf993b6f528690632b222bc",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/G07_TPSLEARN18_HANDOFF_20261221.zip",
+   "action": "taken from branch",
+   "sha256": "56737b4b4f97945826bd456a76a17d1e3ad4eb39de5bc4500a7c91bb38a28469"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/HIGHSPEED17_AUDIT.json",
+   "source_blob": "46ea4580b2bf1930161c2ccf52a7a281775bb092",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/HIGHSPEED17_AUDIT.json",
+   "action": "taken from branch",
+   "sha256": "a12c18751120cde57490043f4e22fee1b383b84fdf7105b94ba020233164942f"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/HIGHSPEED17_NATIVE.log",
+   "source_blob": "e6453e9be417dc4480a5383265b2ce7b52fca98e",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/HIGHSPEED17_NATIVE.log",
+   "action": "taken from branch",
+   "sha256": "a2f53a8a7d2c75791afcfc9d6678c0079df418f28cedca62c656a8e2d397de82"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/HIGHSPEED17_NATIVE_RESULT.md",
+   "source_blob": "76a9d2e9e00b432b4f2a07aa25d455c61071a2d0",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/HIGHSPEED17_NATIVE_RESULT.md",
+   "action": "taken from branch",
+   "sha256": "ad23c54c018831bc77b926f3a55b7a240c24f28add6d7af8a34e8b32f53c5771"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/HIGHSPEED17_RECOVERY_CHECKPOINT.md",
+   "source_blob": "a1a604e9193274af23ee475c3d36eb52c1438255",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/HIGHSPEED17_RECOVERY_CHECKPOINT.md",
+   "action": "taken from branch",
+   "sha256": "94246d116a5fc19bc8bc58ddceb2729af179c8946ee0cf05da2b5df6ebc834a8"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/HIGHSPEED17_REPLAY_STATUS_20261221.md",
+   "source_blob": "5737758b914eadc031e2f56023154528a1c4c3b3",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/HIGHSPEED17_REPLAY_STATUS_20261221.md",
+   "action": "taken from branch",
+   "sha256": "f9277a96c7f5e6109b49cf534ed92d305119e22bda476591af7d14ff50939e2b"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/IAC07_DIVISION_INCIDENT_HANDOFF_02.md",
+   "source_blob": "5d3f6f12e5ec1b6b0f794cc05d879accedf2b8da",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/IAC07_DIVISION_INCIDENT_HANDOFF_02.md",
+   "action": "taken from branch",
+   "sha256": "46bc85c13cb6464594dcf0868994fc4cb025fbe05df25744dc17211f46ce8d94"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/IAC07_DRIVER_CONTINUITY_01.md",
+   "source_blob": "cbd456419f6977c59ae7dd3eb90d0a14fccca815",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/IAC07_DRIVER_CONTINUITY_01.md",
+   "action": "taken from branch",
+   "sha256": "d0552d0593c835b690deb268bbaeb72fa3b57033df26bd3a036539f44b60ac9b"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/MAPDROP14_AUDIT.json",
+   "source_blob": "0b67d50c460ab3d732add3934cc8b3d2b9203022",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/MAPDROP14_AUDIT.json",
+   "action": "taken from branch",
+   "sha256": "3c26671466f1de70225467c06a4aec6d4e6843c379784cda459cb5fe9b571d1c"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/MAPTPS07_FILTER_PREFLIGHT.md",
+   "source_blob": "212a95957e1950bc2cc7c4de5a4ffdab063de7a9",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/MAPTPS07_FILTER_PREFLIGHT.md",
+   "action": "taken from branch",
+   "sha256": "7c981524e7fea402f800c59b0337f6f5322e50950b610c57c6bbfcf4bdab6291"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/MAPTPS07_NATIVE_RESULT.md",
+   "source_blob": "91c6dcd30d06ddbe2a375ca1f533aa8005664008",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/MAPTPS07_NATIVE_RESULT.md",
+   "action": "taken from branch",
+   "sha256": "8fa7f3d4c7f2f10a3a996283973d712ac8d2a16d2203214488b834003191e5b5"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/MAPTPS07_OBSERVER_SELF_TEST.json",
+   "source_blob": "a1a61a59aa90fbff5fcc896d7a21831604a611f9",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/MAPTPS07_OBSERVER_SELF_TEST.json",
+   "action": "taken from branch",
+   "sha256": "d586ffc5b942a8d5b1b50975652ea0cf370750cd9037b34575afc7154da7f7fd"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/MAP_TPS_BOUNDARY_REVIEW_02.md",
+   "source_blob": "2bf24cb992950eb780dcfa10b119622af9c976aa",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/MAP_TPS_BOUNDARY_REVIEW_02.md",
+   "action": "taken from branch",
+   "sha256": "970c07a51ab6258a5bec4e9d60f804e47014563f59017800a8c1a87177e5306d"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/OBSERVABILITY_GAPS_01.json",
+   "source_blob": "d296a50d764081ff876912803d29f484970fd1f0",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/OBSERVABILITY_GAPS_01.json",
+   "action": "taken from branch",
+   "sha256": "4053ab31f0c8f703c554b57c90b1bb70c84ef4bbcb816cb210af239ddf965fe2"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/PRODUCER11_AUDIT_RESULT.json",
+   "source_blob": "e2edf110fbebc7f9cdb51c4bf7c86a53c555cf99",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/PRODUCER11_AUDIT_RESULT.json",
+   "action": "taken from branch",
+   "sha256": "fd6b347156f4903660e3d18a4f5c4629b5532e38a16d3ed6cb8e955daf4e345e"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/PRODUCER11_AUDIT_TESTS.json",
+   "source_blob": "9fdd567f99b58f7ef8cd834bdd2290f00c6d39b7",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/PRODUCER11_AUDIT_TESTS.json",
+   "action": "taken from branch",
+   "sha256": "a8175f22dc64673976682b74a77be0b3b732a3a0b84d47378ac1c143ebae9107"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/PRODUCER11_NATIVE_RESULT.md",
+   "source_blob": "67b4b5a08adc00ae6e337591a2df55ce54bb4d51",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/PRODUCER11_NATIVE_RESULT.md",
+   "action": "taken from branch",
+   "sha256": "4a1028b16bb2fad9ce1a6043083e5f2d506353970ec97c655b6ef87892839377"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/PRODUCER11_STATIC.json",
+   "source_blob": "57af4b34fcefbfa314357a56ce06410bf866fb02",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/PRODUCER11_STATIC.json",
+   "action": "taken from branch",
+   "sha256": "8e2aa8c7b222ec7d6fc349743961f997505cb17773c07b7edf8d0fc45e319438"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/PUBLICATION_MANIFEST.json",
+   "source_blob": "93322d0a01409a0114e59c7f38bc108f5f165069",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/PUBLICATION_MANIFEST.json",
+   "action": "taken from branch",
+   "sha256": "d93a8d2aee1d6cbb61ea3f32c73e573fb82a5bfac2ed8fe16e1110b554a57901"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/REVIEW.md",
+   "source_blob": "318f0eb0216c88922fd04d5f0dcb19aa16152afc",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/REVIEW.md",
+   "action": "taken from branch",
+   "sha256": "73d7533f362e2bb7d4aae2c6e58dbb8c196704625a9b8f3738516f052d370619"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/TCC_ACCESS12_AUDIT.json",
+   "source_blob": "0e9a45f734517a9bbcf413a8c01b0fd7e88da68c",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/TCC_ACCESS12_AUDIT.json",
+   "action": "taken from branch",
+   "sha256": "ddf386326a070684a7d0304c0a581ad02e822fe4e01c3c45cbe2f8950616bcc8"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/TCC_ACCESS12_NATIVE_RESULT.md",
+   "source_blob": "fd09f96f44aea4a9a9c6f0088458f84069bd4932",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/TCC_ACCESS12_NATIVE_RESULT.md",
+   "action": "taken from branch",
+   "sha256": "7dddee45ef273bf7d59f01c60adea65cfee4c25ae3135443b53a3d96fd5ba83b"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/TCC_CLR_STARTUP_COUNTER_AUDIT.json",
+   "source_blob": "de3011b8a124f282f30e59e3044a854a696252b8",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/TCC_CLR_STARTUP_COUNTER_AUDIT.json",
+   "action": "taken from branch",
+   "sha256": "0267232d77096fd8bf5628866c30f4d176e92eb4ba44e431e0ad53c2d26b06bb"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/TCC_CLR_STARTUP_COUNTER_TRACE.json",
+   "source_blob": "8e907d99f9cad546935368ff82ccfcd3b0016a1e",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/TCC_CLR_STARTUP_COUNTER_TRACE.json",
+   "action": "taken from branch",
+   "sha256": "654f02bf127ad7a8253c8d15124513e0abc6290e23d90e4f37fdbd89b2f20e79"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/TCC_MAIN_CLR_DELTA_AUDIT.json",
+   "source_blob": "fb511ba71abb5a7e77cb2b7411e562232009f125",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/TCC_MAIN_CLR_DELTA_AUDIT.json",
+   "action": "taken from branch",
+   "sha256": "ca45e3ba60e09e69295977198f5a527fd3db021a07e7dfce25e16da99c519a96"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/TCC_MAPDROP14_NATIVE_RESULT.md",
+   "source_blob": "a32af7118c13f954767df4bffe5a8b6b5cacd9b4",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/TCC_MAPDROP14_NATIVE_RESULT.md",
+   "action": "taken from branch",
+   "sha256": "489950a1211475d7d32ce47cbe71966a63e0205066385c82ffb8006bde9bd1a1"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/TCC_RATIO08_AUDIT_RESULT.json",
+   "source_blob": "1091cc256e6e7c72f748c1aaaf3b923453c81aff",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/TCC_RATIO08_AUDIT_RESULT.json",
+   "action": "taken from branch",
+   "sha256": "b7bfdfe0645bf72af95f872047fc8507bfff2792f692624a2f2cf22116f318f8"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/TCC_RATIO08_NATIVE_INTAKE_R2.md",
+   "source_blob": "435b685f5ca51c8959bd3f44dd10b351e85845d7",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/TCC_RATIO08_NATIVE_INTAKE_R2.md",
+   "action": "taken from branch",
+   "sha256": "09b23ce4a8762b83ab4f59d3168832bcc4e7bc8b13f2588d4c28c919778e704f"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/TCC_RATIO08_OBSERVER_SELF_TEST.json",
+   "source_blob": "e25d2c7ab374c61ddc4155c2fce111cfc0152413",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/TCC_RATIO08_OBSERVER_SELF_TEST.json",
+   "action": "taken from branch",
+   "sha256": "22812b29ab83ac19f6dc4444e99bb522eb677d84e1956ff66eac2db6a735c8f2"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/TCC_RATIO08_PREFLIGHT.md",
+   "source_blob": "31eed1990650bf30b6f39646e44f4ffbe5e4bec5",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/TCC_RATIO08_PREFLIGHT.md",
+   "action": "taken from branch",
+   "sha256": "a880105b4c55e9c55a5ad737115dc00f2b5ecfb4eaf89c350d687c86778259d9"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/TCC_RATIO08_R2_AUDIT_RESULT.json",
+   "source_blob": "a55c8cb245a2e0099ec47c45ed021b1ad375e2db",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/TCC_RATIO08_R2_AUDIT_RESULT.json",
+   "action": "taken from branch",
+   "sha256": "9f4f93d87f861cd534b7f6446e0a7e5901a4fe7261a98f0609c6d62d1034b843"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/TCC_RATIO08_R2_NATIVE_RESULT.md",
+   "source_blob": "5d19032188c2575a45fd23ecc06d1fcb8ce13f58",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/TCC_RATIO08_R2_NATIVE_RESULT.md",
+   "action": "taken from branch",
+   "sha256": "211a4cca19df3d49c5b2155f83adf0931b723bf5ed6d423f0f723eea24bb53b2"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/TCC_RATIO08_R2_SELF_TEST.json",
+   "source_blob": "2d0f96c66f74b1eaedf4c91dbeee41070d96d890",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/TCC_RATIO08_R2_SELF_TEST.json",
+   "action": "taken from branch",
+   "sha256": "95e9a11bdb4dd4e0f81b7d2f606dc77cac5c33187574c17a87bf447d4fb28e26"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/TEMP_SLOW_COUNTER_CADENCE_05.md",
+   "source_blob": "5658fba82e7224eb22615bf78c86e53d870e59be",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/TEMP_SLOW_COUNTER_CADENCE_05.md",
+   "action": "taken from branch",
+   "sha256": "6baf5cfc7101bc7bd840030802400c0fa2013c5e3b98f70129746bfab4c0d58f"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/TEMP_SLOW_REFERENCE_VISIBILITY_04.md",
+   "source_blob": "b5371c5100a8381d95e34458ed81198f632d5125",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/TEMP_SLOW_REFERENCE_VISIBILITY_04.md",
+   "action": "taken from branch",
+   "sha256": "f7424ce25a014ceba83c7c6c9e092ae54c482c6de3fd5d62579fdee7009d8bd8"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/THERMAL_QUERY_CROSSWALK_03.md",
+   "source_blob": "38a68e8102b9b3c3d534a796160266134ec396ff",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/THERMAL_QUERY_CROSSWALK_03.md",
+   "action": "taken from branch",
+   "sha256": "0fa6b65605cdc2d29d80a4111b289db39e27b4fdaffed050bbbbb03e4976b844"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/THERMAL_RANGE_QUERY_CONSISTENCY_06.md",
+   "source_blob": "f863460ba1a9facf9968505cd32299d26e39edd8",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/THERMAL_RANGE_QUERY_CONSISTENCY_06.md",
+   "action": "taken from branch",
+   "sha256": "4d9c13676f9e830a2e92a1969ad038c5a17bd0e303f56d534029a0c638ddd104"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/TPSLEARN18_HANDOFF_20261221.md",
+   "source_blob": "9b17ac461be6ec3653022daf1b3987782ebe0d75",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/TPSLEARN18_HANDOFF_20261221.md",
+   "action": "taken from branch",
+   "sha256": "ee204a6ec430c00a62a2ba4ca63c0d8f5c4d9f7e1c5b92edd5e8d67a4812a16c"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/VBAT06_NATIVE_RESULT.md",
+   "source_blob": "fcdbc8a433c7ac417a740685a5209c1aa913acb8",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/VBAT06_NATIVE_RESULT.md",
+   "action": "taken from branch",
+   "sha256": "3d1fe4ff7d8117be05bbabf54c5815cebaf71551a454606b1ab5fad5399c50ea"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/VBAT06_OBSERVER_SELF_TEST.json",
+   "source_blob": "ab892c5916548b1be3401af7db9afb16d2186cea",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/VBAT06_OBSERVER_SELF_TEST.json",
+   "action": "taken from branch",
+   "sha256": "70b786086ea9ae739466a43e046c4b4bb5386a89c867ebe3649ed80e709efdbf"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/VBAT06_PIT_OUTPUT_PREFLIGHT.md",
+   "source_blob": "2ccd63486b7130d29059afdea8463eedc0652701",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/VBAT06_PIT_OUTPUT_PREFLIGHT.md",
+   "action": "taken from branch",
+   "sha256": "d22fe1f4c91dedc88b4b38fabc99370cead05f619cba8e53b03e3e90c85ad042"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/VBAT_DUAL_PRODUCER_PROVENANCE_05.md",
+   "source_blob": "6723694a492a67c4a4e47948f20e97f08e49aa10",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/VBAT_DUAL_PRODUCER_PROVENANCE_05.md",
+   "action": "taken from branch",
+   "sha256": "cac890d8427f17f4f6cb3f38ef88bc8fce740bd7cea35e6129c3328cacb41f57"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/VBAT_QUERY_PUBLICATION_CROSSWALK_04.md",
+   "source_blob": "e9cef3c233a22f1ad72fea625facd5aa80f7c565",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/VBAT_QUERY_PUBLICATION_CROSSWALK_04.md",
+   "action": "taken from branch",
+   "sha256": "72b7acda2c6ea13ee5b0ff6136569d4894162426c9af6864ffcc65994413026c"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/audit_adc09.py",
+   "source_blob": "6f7b79a1138407a2ef66920181389521bb39e8c9",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/audit_adc09.py",
+   "action": "taken from branch",
+   "sha256": "8f82c30afb18dad6fe116818e64de8bd8ed098213968212c3536d0329105ab70"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/audit_batterytemp13.py",
+   "source_blob": "0219fb2ab2b0fc5bcd26183811a4f3506bf31e61",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/audit_batterytemp13.py",
+   "action": "taken from branch",
+   "sha256": "5e500b7b8a83c6262603ef325138e2c86a625714118f50f71a6a10ac7e2284aa"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/audit_consumer10.py",
+   "source_blob": "ac8814e77a49e5b531a769d310de6919885933e9",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/audit_consumer10.py",
+   "action": "taken from branch",
+   "sha256": "89bd2eef345a3c97a01168c68bd3a90f4400a642ded8b996cd355d1e6111730a"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/audit_fuelmonitor19.py",
+   "source_blob": "128da7d0df67daab96476a8cfc04340a4272765f",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/audit_fuelmonitor19.py",
+   "action": "taken from branch",
+   "sha256": "567ad9ec0792b978ba8fcdef6ec089ff9d0677d6c3876089cedddb1c4fefd17f"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/audit_fuelmonitor19_clr.py",
+   "source_blob": "a3d96d51f3a3083a1275918b125ed495e64b4ad9",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/audit_fuelmonitor19_clr.py",
+   "action": "taken from branch",
+   "sha256": "a476b3c06c62bf52245f1d78a704c8347f9caae18ddde8a81be11dfc86a8f91c"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/audit_fuelsender15.py",
+   "source_blob": "db53a3059018eec0b3004d772d8971a31e13b122",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/audit_fuelsender15.py",
+   "action": "taken from branch",
+   "sha256": "03d2c4d6ea7e9ced90b5558e04d91f27ad35b0c01ebc07b6b4e61c7972b752f8"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/audit_fuelsender16.py",
+   "source_blob": "fcfd1d2eca4a232994471f294f36eb0aa0d044f0",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/audit_fuelsender16.py",
+   "action": "taken from branch",
+   "sha256": "970b1b97a1c321a76b147d8a8ee4068398d5f92dcd84e4df5833a810c57aee7c"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/audit_idle_calibration_crosswalk.py",
+   "source_blob": "4bd6dec8af0b0a631db4afcf05290da7afb07aa1",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/audit_idle_calibration_crosswalk.py",
+   "action": "taken from branch",
+   "sha256": "87fb092b2669b49f73107cc2f4768f53b07ebd4b31f4d98076213cead6ef09d5"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/audit_primary.py",
+   "source_blob": "d720a32652255c2b3b1da39b31a9badc73db6fce",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/audit_primary.py",
+   "action": "taken from branch",
+   "sha256": "0b2335ca7c5024fcb90f0f0ad3c2f90cd7369e5d29c0ffe21f4700e60ab654cc"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/audit_producer11.py",
+   "source_blob": "e875fe8c5c103ede0314935f6fd2162abdb7cc70",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/audit_producer11.py",
+   "action": "taken from branch",
+   "sha256": "1e2e6f32136c00b8db5530644d2a7333bfcae85bc9e811039c775a6c8d748078"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/audit_ratio08.py",
+   "source_blob": "44e9c7618668ddbe0889c93d16c4f4e013fcbb94",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/audit_ratio08.py",
+   "action": "taken from branch",
+   "sha256": "0e5fc95daf30bb3395ff73e65f5a407dab8edcbf81d9ea7af9d8929fb0db51f6"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/audit_ratio08_r2.py",
+   "source_blob": "9c76253dcd82873eb8d279d344612d478dea564d",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/audit_ratio08_r2.py",
+   "action": "taken from branch",
+   "sha256": "8e1233bfef9027e039af8baaba22c69eb2b2a0fa2048ab616aa643e21cc25fe2"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/audit_result.json",
+   "source_blob": "4aeb06998241a6479938424dfbec58e86c1d2066",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/audit_result.json",
+   "action": "taken from branch",
+   "sha256": "ed06629ecfe71791410d96ad40e14508e7c33d70dcc4e1d3a10f6269d646a771"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/audit_tcc_access12.py",
+   "source_blob": "509261b42673ab4c4cd20f9c50f406cbaa5dc017",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/audit_tcc_access12.py",
+   "action": "taken from branch",
+   "sha256": "53d23d2768fd9fdd9dfdf8bf4cf567d572cb50216399e574533986dc79be77b9"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/audit_tcc_counter_resets_clr.py",
+   "source_blob": "5079287ca41f9e634d15092f1521eda1cd711d58",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/audit_tcc_counter_resets_clr.py",
+   "action": "taken from branch",
+   "sha256": "15e4d7441585c6d891f310ec2cd1c79faedd26f9b3303dd0bb5d0e40584b15d3"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/audit_tcc_highspeed17.py",
+   "source_blob": "38764b2799ce49b6fb2da53aedd40260e6a287e3",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/audit_tcc_highspeed17.py",
+   "action": "taken from branch",
+   "sha256": "8fcfabd3d5768362ba9f09fceb60cb8591e700e20fbcb95c3bf6ee44c4a61b72"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/audit_tcc_main_clr_delta.py",
+   "source_blob": "3e93a38259fb14f85b9f026e314de4304262aec4",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/audit_tcc_main_clr_delta.py",
+   "action": "taken from branch",
+   "sha256": "e56f10ac9f68a145191b3a667ede8b319d1133351dd8b575e72f6baf4f92873d"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/audit_tcc_mapdrop14.py",
+   "source_blob": "2459abc4a4a2b3fb83af7121ef38455feb967967",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/audit_tcc_mapdrop14.py",
+   "action": "taken from branch",
+   "sha256": "c7ca35878a75946375a9be22dabfe8f4ac156e7f6001cb75cf2c79bab4801082"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/audit_tests.json",
+   "source_blob": "9710e62f05b10ce20f530e6e11a62767ca7f1ca8",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/audit_tests.json",
+   "action": "taken from branch",
+   "sha256": "c8b8a966d977fe9a642b938900b4d3a685a6b1c72e18a9beba1944b2bf08c435"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/audit_tpslearn18.py",
+   "source_blob": "a65c60b4fed9b87892a577a28de323d3b9517ac8",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/audit_tpslearn18.py",
+   "action": "taken from branch",
+   "sha256": "05de046c31361416c90ae2402923ee6e3328319ede670564484c27693c1752c2"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/evidence/07_FUELMONITOR20_CLR_20261221_191837_960641.zip",
+   "source_blob": "54dbe6ca80264f21ea6d7332a6057510ec439ed4",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/evidence/07_FUELMONITOR20_CLR_20261221_191837_960641.zip",
+   "action": "taken from branch",
+   "sha256": "adef5fa6e3fc8badce43e33218192d4d5eb3de67840765fa626bebf93694d162"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/evidence/G07_FUELMONITOR21_RUN_20261221_201636.zip",
+   "source_blob": "89e9bd935e291fcc0c2c57ef7a3300310d2ea19b",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/evidence/G07_FUELMONITOR21_RUN_20261221_201636.zip",
+   "action": "taken from branch",
+   "sha256": "3f45e4e20c8f5ac895ee52787fa6af63537883a1663dc900057bb60e5ac625e5"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/iac_divtrace.audit.json",
+   "source_blob": "d3e72fc995b4e025ecf78f42fc182e7e2437c4e9",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/iac_divtrace.audit.json",
+   "action": "taken from branch",
+   "sha256": "10ae8f0c534ea98494e24aee02d596a8f022affc0ac902a6bbb49d673fb78b23"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/idle_calibration_crosswalk.json",
+   "source_blob": "241914a7ab84bd453b9335e1503a9b84f113f2a5",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/idle_calibration_crosswalk.json",
+   "action": "taken from branch",
+   "sha256": "ce2747d14dc8e0225abc6088b1227d5dc9621be0a3eeb15105547f543e0fda20"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/originals/07_ADC09_20261217_083119_278314.zip",
+   "source_blob": "182277962f9ffdcb9da7727a4c691fbbe3bc0915",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/originals/07_ADC09_20261217_083119_278314.zip",
+   "action": "taken from branch",
+   "sha256": "869eda4a4100865a8284e10d7c42fac61f02c9285e58753e424649b69d846731"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/originals/07_BATTERYTEMP13_20261218_165202_105842.zip",
+   "source_blob": "d683276a8b1cf73e3b9f32904f6584105979826c",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/originals/07_BATTERYTEMP13_20261218_165202_105842.zip",
+   "action": "taken from branch",
+   "sha256": "19c473d5ea95dac284735736d2b18a54eca55f3de7dc9b66d70b684fcb5b5a09"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/originals/07_CONSUMER10_20261217_215413_897580.zip",
+   "source_blob": "e72d4ebc71c009d3b591ccbebbb50834dce93e70",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/originals/07_CONSUMER10_20261217_215413_897580.zip",
+   "action": "taken from branch",
+   "sha256": "bfa7c5772ab2285fd8b60791b35dad395abceec5260d357c0ac9f10fdce8631c"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/originals/07_FUELSENDER15_CODE0_20261218_222930_209305.zip",
+   "source_blob": "79404bee3d7448d2513bca780508e4d3aab54185",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/originals/07_FUELSENDER15_CODE0_20261218_222930_209305.zip",
+   "action": "taken from branch",
+   "sha256": "038606b60397551c0614b40cd071714baa0f671e4a5c7a9e1eb24c2bd5fdb860"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/originals/07_FUELSENDER15_CODE128_20261218_222844_144730.zip",
+   "source_blob": "933588ed9998db95aba70c4886f125b8c29b8888",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/originals/07_FUELSENDER15_CODE128_20261218_222844_144730.zip",
+   "action": "taken from branch",
+   "sha256": "e785b4bf5663a5af21226e7ba78ef663ae685d58d4a338e3a0204b2f92c02042"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/originals/07_FUELSENDER15_CODE16_20261218_222836_019135.zip",
+   "source_blob": "033246e1b2fdb92390ae4cb9b7393b1ed11a14dd",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/originals/07_FUELSENDER15_CODE16_20261218_222836_019135.zip",
+   "action": "taken from branch",
+   "sha256": "82ca0a312d318248eab9d00082a0a93bcb2a3adfcaef8bc49b6cb7a5c163f685"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/originals/07_FUELSENDER15_CODE240_20261218_222842_608889.zip",
+   "source_blob": "998c63d96855bee68313869e34d0643ed83ea374",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/originals/07_FUELSENDER15_CODE240_20261218_222842_608889.zip",
+   "action": "taken from branch",
+   "sha256": "c7272dcdc8ef863c22ab5de1cd3548b340fe1a91ff9c80c0562be9f284b0482c"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/originals/07_FUELSENDER15_CODE255_20261218_222945_595489.zip",
+   "source_blob": "32c1571f0823ddb479a2c17d6554cfb156084793",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/originals/07_FUELSENDER15_CODE255_20261218_222945_595489.zip",
+   "action": "taken from branch",
+   "sha256": "a18c89691762a59e68009da07272a89d2cde0837cbbcb0ae55d6513db90c7157"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/originals/07_FUELSENDER16_20261219_071043_922383.zip",
+   "source_blob": "0ba79b34d53469ca0aac18f70e4ef34520b9b724",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/originals/07_FUELSENDER16_20261219_071043_922383.zip",
+   "action": "taken from branch",
+   "sha256": "0c1717232548b704767b88460748cab0646ea99bf1f8fb6e6be1bf17221ee886"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/originals/07_IAC_REGULATION07_20261215_013759_672101.zip",
+   "source_blob": "d67399eac3d105e1fcc977fbfe75db32d8de3ee8",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/originals/07_IAC_REGULATION07_20261215_013759_672101.zip",
+   "action": "taken from branch",
+   "sha256": "673ab37eeccb4620fdf45b50f03e675374fde5ae6c0bfee5f229e2ecdfac1b3a"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/originals/07_MAPTPS07_20261216_091008_424835.zip",
+   "source_blob": "a1c1cb124864a349320a2c2f42ec29237bbe5c47",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/originals/07_MAPTPS07_20261216_091008_424835.zip",
+   "action": "taken from branch",
+   "sha256": "690225c702e546a43fba32b29f916cc4b0c532a41f29530da8099d78f50d5b7e"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/originals/07_PRODUCER11_20261218_065147_163127.zip",
+   "source_blob": "aadefb6b97f5746d58144ef3d9fddbba5c533738",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/originals/07_PRODUCER11_20261218_065147_163127.zip",
+   "action": "taken from branch",
+   "sha256": "2f249fed34bd199b88efbce07796c50989c8c10a7f26920dbae00a071696dbcf"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/originals/07_TCC38_20261213_031706_295192.zip",
+   "source_blob": "68cec541b16e267238cb0bc35208b6724ee42c0c",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/originals/07_TCC38_20261213_031706_295192.zip",
+   "action": "taken from branch",
+   "sha256": "d419e1e8af996c68dcbc1f374b61cfb7ce583c887a1433f844137544ea223a36"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/originals/07_TCC41_20261213_035033_334092.zip",
+   "source_blob": "a68392b99547f26a02c6ea6776c435e5dae1f83c",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/originals/07_TCC41_20261213_035033_334092.zip",
+   "action": "taken from branch",
+   "sha256": "81f758b5e3991466a17913118be0dcff7a2b3c069027b8e61fa26d9ee6bd495c"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/originals/07_TCC_ACCESS12_20261218_165159_530925.zip",
+   "source_blob": "39402a27c903c7cd1ebbd31eeeccbc45bd6360af",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/originals/07_TCC_ACCESS12_20261218_165159_530925.zip",
+   "action": "taken from branch",
+   "sha256": "28edba19f81f6f236949bb4e34cf669a6b0aac23eaf28ef3e4387834a8d31d74"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/originals/07_TCC_MAIN_OBS_01_20261212_015202_357348.zip",
+   "source_blob": "180ef109d9017b5b908d029e84508b1cb88ec945",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/originals/07_TCC_MAIN_OBS_01_20261212_015202_357348.zip",
+   "action": "taken from branch",
+   "sha256": "9dfb509b18dd9157aa3231b9084166e9602318c21ddfc52afedec03867bb1954"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/originals/07_TCC_MAPDROP14_20261218_170227_614329.zip",
+   "source_blob": "38bdf66c06ec17c4ac22ccd6e236f507700e1e03",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/originals/07_TCC_MAPDROP14_20261218_170227_614329.zip",
+   "action": "taken from branch",
+   "sha256": "64481f8c33c68bd49b0764c4ddc7d107e02d92cee2124ec9a3e7cd23c4cba078"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/originals/07_TCC_RATIO08_20261217_075151_799730.zip",
+   "source_blob": "90922352667ebc33829b33e10c1ca8cacddc42a2",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/originals/07_TCC_RATIO08_20261217_075151_799730.zip",
+   "action": "taken from branch",
+   "sha256": "0622690d2cffccfbc6531083c6c17670a581c26ff9b7223b6c365763ea1f77e1"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/originals/07_TCC_RATIO08_R2_20261217_080859_305139.zip",
+   "source_blob": "c667cf7c425a95d8ba1646472fcc97a091496a83",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/originals/07_TCC_RATIO08_R2_20261217_080859_305139.zip",
+   "action": "taken from branch",
+   "sha256": "87829338fbfb564d04f7b11acc2eda795b75d63aa05ab82f59d9222b1a0680fd"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/originals/07_TEMP_HISTORY02_20261213_084044_643906.zip",
+   "source_blob": "474e6d0b32c1f55fb6a5f86640430f38d1aede0c",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/originals/07_TEMP_HISTORY02_20261213_084044_643906.zip",
+   "action": "taken from branch",
+   "sha256": "bfb6529230b643335e3d11cd2db77155c2871b2da9c4dab0a907e58d85746de0"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/originals/07_TEMP_HISTORY04_20261213_090349_946013.zip",
+   "source_blob": "3c10e0a39285b15d6501878a90f687a4f903977c",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/originals/07_TEMP_HISTORY04_20261213_090349_946013.zip",
+   "action": "taken from branch",
+   "sha256": "c250f8098add1f75ff1b85f31b47722a4b3e6c6749a9a379c49ceea67f748417"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/originals/07_TEMP_HISTORY05_20261215_020827_589021.zip",
+   "source_blob": "c07557e08cb0cda379c30c04bb6f8a1d617b6374",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/originals/07_TEMP_HISTORY05_20261215_020827_589021.zip",
+   "action": "taken from branch",
+   "sha256": "b2444ce763d5dd7484d853c51c3e9c1c0bec9c0cddccd07c088eaad7a4bdedca"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/originals/07_VBAT02_20261213_235124_904013.zip",
+   "source_blob": "597b34462034fe0dbea9fd162aabcab82240dc0c",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/originals/07_VBAT02_20261213_235124_904013.zip",
+   "action": "taken from branch",
+   "sha256": "68edc0e45f8f017d7f3caa087a000da24414047e275a40916e0ce64d2ad85cc8"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/originals/07_VBAT06_20261216_085052_929619.zip",
+   "source_blob": "56fc9cb410fc9d97e16eb81201ace87c933a090b",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/originals/07_VBAT06_20261216_085052_929619.zip",
+   "action": "taken from branch",
+   "sha256": "41cc2b878b4e4625f12249dc2bb0fb690394110463501e9a358324df1e9f0a82"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/prefix_replay_comparison.json",
+   "source_blob": "fcc7e7526fb266d1af7ea191a10d19de01a68623",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/prefix_replay_comparison.json",
+   "action": "taken from branch",
+   "sha256": "0f1ba08518f1548b65dc19326db87379e293d15d80337146272f4b4f09fffade"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/replay_fuelmonitor19_clr.py",
+   "source_blob": "d31e46e9e91195929e8ccda3aa3427f6c3ca8e97",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/replay_fuelmonitor19_clr.py",
+   "action": "taken from branch",
+   "sha256": "cca8974a4372cc1e4b4150de4b098f5193e4dde98d7061900d22495c168adda7"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/replay_highspeed17.py",
+   "source_blob": "2388609e69af03f0e11881cf98c8766631d87366",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/replay_highspeed17.py",
+   "action": "taken from branch",
+   "sha256": "f6e641ea74923a67595cb572542bedeb368f5946f37dec1deb343d6bb3b482a9"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/run_07_fuelmonitor19.py",
+   "source_blob": "167d9c4ad971f376dcae0b30fcd0f457c173ef03",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/run_07_fuelmonitor19.py",
+   "action": "taken from branch",
+   "sha256": "de9735953d503d128bab67ed3bc5d81d0d42f3e7ee939c03a2d7381db65b9a63"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/run_07_fuelmonitor19_clr.py",
+   "source_blob": "7e2810291bb4100c617c23c5d579f745f3e7d987",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/run_07_fuelmonitor19_clr.py",
+   "action": "taken from branch",
+   "sha256": "fdeceb7bb6d0b2f4be10caed904e8608566505c01d61e7cf09b7e6734d272de4"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/run_07_tcc_main_observation_01_clr_delta.py",
+   "source_blob": "edea655f0a2fbe9dbabb112b8cff678b1bfaa327",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/run_07_tcc_main_observation_01_clr_delta.py",
+   "action": "taken from branch",
+   "sha256": "f7f948178b3ae121ebc7750ce6aad408941f209a6414db545272743eea79aa8e"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/test_primary.py",
+   "source_blob": "e19b4ee2596a568d8f05cd3b21e016456f9c07e8",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/test_primary.py",
+   "action": "taken from branch",
+   "sha256": "bce1d5853197d4532085b4c8ece85fb68024a37fb387984e4cecca321e4d44c0"
+  },
+  {
+   "source_path": "validation/coordination_2026-12-15/group07_primary_recovery/trace_tcc_counter_resets_clr.py",
+   "source_blob": "d9bbffea50942347400619f72d15ad74984a7e6d",
+   "destination": "research/validation/coordination_2026-12-15/group07_primary_recovery/trace_tcc_counter_resets_clr.py",
+   "action": "taken from branch",
+   "sha256": "854ca0d6af5312f5b43f5f6126ce03829b8fb10309d77dccc71041d4b2f9e91e"
+  }
+ ]
+}

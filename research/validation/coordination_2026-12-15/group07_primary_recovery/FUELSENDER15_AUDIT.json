@@ -1,0 +1,192 @@
+{
+  "status": "INDEPENDENT_FUELSENDER15_MATRIX_PASS",
+  "cases": [
+    {
+      "name": "07_FUELSENDER15_CODE0_20261218_222930_209305.zip",
+      "bytes": 13414,
+      "sha256": "038606b60397551c0614b40cd071714baa0f671e4a5c7a9e1eb24c2bd5fdb860",
+      "git_blob": "79404bee3d7448d2513bca780508e4d3aab54185",
+      "audit": {
+        "status": "INDEPENDENT_FUELSENDER15_PASS",
+        "archive_sha256": "038606b60397551c0614b40cd071714baa0f671e4a5c7a9e1eb24c2bd5fdb860",
+        "member_hashes": {
+          "observations.json": "6b10c77938a4ca18e9296a636e3ba1d11435b535ed80a4f533cd1b736f3fc0de",
+          "runner.py": "319ae99d0df0fab5b8430b5a85bee9de5f10f4b9fb3ef8f8da1b4aba6a7e7534",
+          "summary.json": "6fc8b0e915b1bd6eb343971e26efb2cf24ce8a0f7ee1854c0281a9178e95445f"
+        },
+        "raw_producers": 5,
+        "actual_reads": {
+          "0x14b90": 1,
+          "0x1100c": 1,
+          "0x11054": 1
+        },
+        "transitions": [
+          [
+            31,
+            0,
+            3,
+            3,
+            0,
+            1
+          ]
+        ],
+        "trace_boundary_equal": 40,
+        "physical": "DEFERRED",
+        "additive_global_coverage": 0
+      },
+      "selected_records": 92,
+      "watched_writes": 8
+    },
+    {
+      "name": "07_FUELSENDER15_CODE16_20261218_222836_019135.zip",
+      "bytes": 13542,
+      "sha256": "82ca0a312d318248eab9d00082a0a93bcb2a3adfcaef8bc49b6cb7a5c163f685",
+      "git_blob": "033246e1b2fdb92390ae4cb9b7393b1ed11a14dd",
+      "audit": {
+        "status": "INDEPENDENT_FUELSENDER15_PASS",
+        "archive_sha256": "82ca0a312d318248eab9d00082a0a93bcb2a3adfcaef8bc49b6cb7a5c163f685",
+        "member_hashes": {
+          "observations.json": "e513ef5c970b9ce8496caa294a7191730952e9b92764bd40bd48abb11b04146a",
+          "runner.py": "319ae99d0df0fab5b8430b5a85bee9de5f10f4b9fb3ef8f8da1b4aba6a7e7534",
+          "summary.json": "adb99324a4490f6bb7c7161157f193e28b29a3d2650942d82394b6286b177a62"
+        },
+        "raw_producers": 5,
+        "actual_reads": {
+          "0x14b90": 1,
+          "0x1100c": 1,
+          "0x11054": 1
+        },
+        "transitions": [
+          [
+            31,
+            16,
+            19,
+            19,
+            0,
+            3
+          ]
+        ],
+        "trace_boundary_equal": 40,
+        "physical": "DEFERRED",
+        "additive_global_coverage": 0
+      },
+      "selected_records": 92,
+      "watched_writes": 8
+    },
+    {
+      "name": "07_FUELSENDER15_CODE128_20261218_222844_144730.zip",
+      "bytes": 13549,
+      "sha256": "e785b4bf5663a5af21226e7ba78ef663ae685d58d4a338e3a0204b2f92c02042",
+      "git_blob": "933588ed9998db95aba70c4886f125b8c29b8888",
+      "audit": {
+        "status": "INDEPENDENT_FUELSENDER15_PASS",
+        "archive_sha256": "e785b4bf5663a5af21226e7ba78ef663ae685d58d4a338e3a0204b2f92c02042",
+        "member_hashes": {
+          "observations.json": "07f11dbbd7f9a5cab3344ea389ef78b45e2e90a5eaa808787a462fd8d333b09e",
+          "runner.py": "319ae99d0df0fab5b8430b5a85bee9de5f10f4b9fb3ef8f8da1b4aba6a7e7534",
+          "summary.json": "7e90223e365eb3fda48d5695c20a5dcf19dbc0fc506580eace4c6afe00ecd1ea"
+        },
+        "raw_producers": 5,
+        "actual_reads": {
+          "0x14b90": 1,
+          "0x1100c": 1,
+          "0x11054": 1
+        },
+        "transitions": [
+          [
+            31,
+            128,
+            131,
+            131,
+            0,
+            17
+          ]
+        ],
+        "trace_boundary_equal": 40,
+        "physical": "DEFERRED",
+        "additive_global_coverage": 0
+      },
+      "selected_records": 92,
+      "watched_writes": 8
+    },
+    {
+      "name": "07_FUELSENDER15_CODE240_20261218_222842_608889.zip",
+      "bytes": 13578,
+      "sha256": "c7272dcdc8ef863c22ab5de1cd3548b340fe1a91ff9c80c0562be9f284b0482c",
+      "git_blob": "998c63d96855bee68313869e34d0643ed83ea374",
+      "audit": {
+        "status": "INDEPENDENT_FUELSENDER15_PASS",
+        "archive_sha256": "c7272dcdc8ef863c22ab5de1cd3548b340fe1a91ff9c80c0562be9f284b0482c",
+        "member_hashes": {
+          "observations.json": "b335423c084bfa80f71d433c10eee21fe63b4284d55cd5b48f8ef05c9e264f45",
+          "runner.py": "319ae99d0df0fab5b8430b5a85bee9de5f10f4b9fb3ef8f8da1b4aba6a7e7534",
+          "summary.json": "fba81c356cbe0db2f8b4ee68b2d3844170ca499932cd73ae4e0092052d174e35"
+        },
+        "raw_producers": 5,
+        "actual_reads": {
+          "0x14b90": 1,
+          "0x1100c": 1,
+          "0x11054": 1
+        },
+        "transitions": [
+          [
+            31,
+            240,
+            243,
+            243,
+            0,
+            31
+          ]
+        ],
+        "trace_boundary_equal": 40,
+        "physical": "DEFERRED",
+        "additive_global_coverage": 0
+      },
+      "selected_records": 92,
+      "watched_writes": 8
+    },
+    {
+      "name": "07_FUELSENDER15_CODE255_20261218_222945_595489.zip",
+      "bytes": 13608,
+      "sha256": "a18c89691762a59e68009da07272a89d2cde0837cbbcb0ae55d6513db90c7157",
+      "git_blob": "32c1571f0823ddb479a2c17d6554cfb156084793",
+      "audit": {
+        "status": "INDEPENDENT_FUELSENDER15_PASS",
+        "archive_sha256": "a18c89691762a59e68009da07272a89d2cde0837cbbcb0ae55d6513db90c7157",
+        "member_hashes": {
+          "observations.json": "2c8a0f0dfa2e958a693e97f1485a75768822453959aa1a26135aacf05b2a00b1",
+          "runner.py": "319ae99d0df0fab5b8430b5a85bee9de5f10f4b9fb3ef8f8da1b4aba6a7e7534",
+          "summary.json": "db6ab7bb9b928faa92fab9970e31c481558b4ea9a0b1729906ed3eb9840bd06e"
+        },
+        "raw_producers": 5,
+        "actual_reads": {
+          "0x14b90": 1,
+          "0x1100c": 1,
+          "0x11054": 1
+        },
+        "transitions": [
+          [
+            31,
+            255,
+            255,
+            255,
+            0,
+            32
+          ]
+        ],
+        "trace_boundary_equal": 40,
+        "physical": "DEFERRED",
+        "additive_global_coverage": 0
+      },
+      "selected_records": 92,
+      "watched_writes": 8
+    }
+  ],
+  "native_executions": 10,
+  "paired_boundaries": 200,
+  "total_passes": 400,
+  "raw_producers": 25,
+  "selected_actual_reads": 15,
+  "additive_global_coverage": 0,
+  "physical": "DEFERRED"
+}

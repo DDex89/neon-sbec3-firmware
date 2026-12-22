@@ -1,0 +1,31 @@
+{
+  "status": "HOST_CONSUMER_SELF_TEST_PASS",
+  "passed": 23,
+  "checks": [
+    "selected read 0x16774",
+    "selected read 0x167ac",
+    "selected read 0x167d0",
+    "selected read 0x167e2",
+    "selected read 0x16830",
+    "selected read 0x1684e",
+    "selected read 0x168ae",
+    "selected read 0x11c86",
+    "selected read 0x11c90",
+    "selected read 0x11c94",
+    "selected read 0x11c9e",
+    "selected read 0x7e66",
+    "selected read 0x7e6a",
+    "selected read 0x7ea6",
+    "selected read 0x7eaa",
+    "relative publication",
+    "history cannot substitute MAP",
+    "wrong destination register rejected",
+    "missing read rejected",
+    "duplicate read rejected",
+    "wrong access kind rejected",
+    "unselected instruction ignored",
+    "incomplete selected instruction retained"
+  ],
+  "cpu_steps": 0,
+  "newNativeExecutions": 0
+}
