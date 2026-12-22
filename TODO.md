@@ -59,7 +59,10 @@ cross-project documentation audit that stays there.
   computed/word aliases.
 - [ ] Validate the remaining calibration and options, selector wiring and wider combined cut
   behavior. Establish the exact-ROM EEPROM restore and persistence mapping.
-- [ ] The published XDF has 37 entries; many more tables are named now. Extend it after review.
+- [ ] The published XDF has 37 entries. A generated candidate with 427 elements matches all 347
+  manifest tables ([05269854-generated-xdf-candidate.md](docs/en/05269854-generated-xdf-candidate.md));
+  before it replaces the published XDF: resolve the overlap at $119A, decide on KnockRpmSteps and
+  FaultTable outside the manifest, teach caltables.py the 28 manifest tables, open it in TunerPro.
 
 ## CPU16 emulator
 
@@ -69,4 +72,6 @@ cross-project documentation audit that stays there.
 
 ## Coverage gaps
 
-- [ ] 05269834AJ has no source: its names come only from the port of the reference.
+- [x] 05269834AJ has no source by design: it is the second image of family E, its code is identical
+  to 05269833AI (one source per family, docs/en/porting.md) and its calibration differences are in
+  docs/diffs. Closed 2026-12-22.
