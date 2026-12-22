@@ -1,9 +1,9 @@
 {
  "sha256": "4d564f3b3a49b4e3eba838562c7001fe5fa10b82756cf4e57aae0019ed3138ef",
- "routines_matched": 297,
- "routines_ref": 657,
- "instructions_mapped": 15417,
- "instructions_ref": 43370,
+ "routines_matched": 298,
+ "routines_ref": 658,
+ "instructions_mapped": 15420,
+ "instructions_ref": 43373,
  "options_renamed": {
   "Options032A": "Options031D",
   "Options032B": "Options0329",
@@ -17,10 +17,10 @@
  },
  "via": "05293013AC",
  "hand": "04887050",
- "labels": "397 of 680",
- "ram": "877 of 1871",
- "tables": "247 of 410",
- "scalars": "696 of 1451",
+ "labels": "399 of 681",
+ "ram": "936 of 1871",
+ "tables": "302 of 410",
+ "scalars": "698 of 1451",
  "ram_identity": 44,
  "ram_moved": 780
 }

@@ -52,5 +52,6 @@
  "0FA02": "PurgeCellCheck",
  "16EDC": "DiagStatusBits",
  "19E1A": "FuelSysTooLean1Monitor",
- "19F60": "FuelSysTooLean2Monitor"
+ "19F60": "FuelSysTooLean2Monitor",
+ "142CE": "O2SparkTrimTablePtrs"
 }

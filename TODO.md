@@ -22,7 +22,9 @@ cross-project documentation audit that stays there.
   LdpPurgeTestFlags; the 12 shifted-layout items reported by `tools/flag_xref.py --all`. Hand files
   exist since 740d70f.
 - [ ] Three family B routines are still `Sub_…` (no matching family A routine).
-- [ ] O2SparkTrimCalc reads a raw table address that is not a table; find what it points to.
+- [x] O2SparkTrimCalc on A/B: the raw address is O2SparkTrimTablePtrs, a pointer table to the four
+  O2 spark trim tables; named, and caltables.py follows such pointer tables (2026-12-22). This also
+  covers four of the 28 manifest tables of the 05269854 XDF candidate ($1A50-$1A7A).
 
 ## Audits
 

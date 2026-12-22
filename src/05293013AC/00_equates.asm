@@ -1762,6 +1762,8 @@ IacShiftMode     equ $06B5        ; $F86B5
 IacCrank354      equ $06B6        ; $F86B6
 IdleLoopHold     equ $06B9        ; $F86B9
 IdleLowVoltsTimer equ $06BA        ; $F86BA
+O2SparkTrim1     equ $06C6        ; $F86C6
+O2SparkTrim2     equ $06C7        ; $F86C7
 IacKickTimer     equ $06D7        ; $F86D7
 EventHistory874  equ $0706        ; $F8706
 EventHistory875  equ $0707        ; $F8707

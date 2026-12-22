@@ -6201,8 +6201,8 @@ L142F0:
         BCC     L1433E
 L14330:
         CLRB
-        STAB    $06C6,Z
-        STAB    $06C7,Z
+        STAB    >O2SparkTrim1,Z
+        STAB    >O2SparkTrim2,Z
         JMP     L143D0
 L1433E:
         BRCLR   >O2ActiveFlags,Z,#$80,L14330             ; bit 7: upstream O2 sensor 1 active: output passed O2ActiveLow (latched, cleared when closed loop restarts)
@@ -6218,9 +6218,9 @@ L1435C:
         LDX     #$42CE
         CLRB
         LDAA    >ShortTermTrim1,Z
-        CMPA    $1A66
+        CMPA    >O2SparkTrimWindowHigh
         BGE     L14396
-        CMPA    $1A67
+        CMPA    >O2SparkTrimWindowLow
         BLE     L14396
         BRCLR   >DriveFlags,Z,#$20,L14386                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         AIX     #$04
@@ -6234,15 +6234,15 @@ L1438E:
         LDX     $00,X
         JSR     Lookup2D
 L14396:
-        STAB    $06C6,Z
+        STAB    >O2SparkTrim1,Z
         LDAB    #$01
         TBXK
         LDX     #$42CE
         CLRB
         LDAA    >ShortTermTrim2,Z
-        CMPA    $1A66
+        CMPA    >O2SparkTrimWindowHigh
         BGE     L143CC
-        CMPA    $1A67
+        CMPA    >O2SparkTrimWindowLow
         BLE     L143CC
         BRCLR   >DriveFlags,Z,#$20,L143BC                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         AIX     #$04
@@ -6256,7 +6256,7 @@ L143C4:
         LDX     $00,X
         JSR     Lookup2D
 L143CC:
-        STAB    $06C7,Z
+        STAB    >O2SparkTrim2,Z
 L143D0:
         RTS
 
@@ -7568,9 +7568,9 @@ SparkEventCalc:
         LDAB    >EventSpark,Z
         SXT
         STD     <Temp4F4,Z
-        LDAB    $06C6,Z
+        LDAB    >O2SparkTrim1,Z
         BRCLR   >CylinderIndex,Z,#$01,L151BA
-        LDAB    $06C7,Z
+        LDAB    >O2SparkTrim2,Z
 L151BA:
         SXT
         STD     $FA,Z

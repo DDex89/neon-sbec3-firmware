@@ -107,5 +107,7 @@
  "061A": "SparkTermHighSpeed",
  "019E": "SparkAdvanceSum",
  "05C2": "DecelTimer",
- "05DE": "DecelResumeTimer"
+ "05DE": "DecelResumeTimer",
+ "06C6": "O2SparkTrim1",
+ "06C7": "O2SparkTrim2"
 }

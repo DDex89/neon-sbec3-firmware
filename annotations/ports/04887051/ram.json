@@ -933,5 +933,7 @@
  "0874": "IoEvent74",
  "0876": "IoEvent76",
  "0878": "IoEvent78",
- "087A": "IoEvent7A"
+ "087A": "IoEvent7A",
+ "06B8": "O2SparkTrim1",
+ "06B9": "O2SparkTrim2"
 }

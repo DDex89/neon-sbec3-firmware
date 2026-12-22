@@ -397,5 +397,6 @@
  "0F848": "PurgeFuelCalc",
  "18434": "O2DownResponseMonitor",
  "19B10": "MisfireSegmentTime",
- "1B8AE": "SensorFaultCollect"
+ "1B8AE": "SensorFaultCollect",
+ "1C16C": "O2SparkTrimTablePtrs"
 }

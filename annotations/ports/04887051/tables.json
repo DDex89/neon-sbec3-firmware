@@ -2415,6 +2415,38 @@
    "x": "raw",
    "y": "raw",
    "desc": "As PurgeDutyClosed, selected with the throttle closed by Options0325 bit 2 (bit 3 while ThrottleState bit 0, idle, is set); same role as 05293190AC $1AA5"
+  },
+  "1A50": {
+   "name": "O2SparkTrimPos",
+   "category": "Spark",
+   "desc": "Spark change against the short-term trim above its average (closed loop, part throttle). Families A and B pick it through the pointer table at $1C16C (+2 for a negative trim, +4 when DriveFlags bit 5 is set) and look it up only while the short-term trim lies strictly between O2SparkTrimWindowLow and O2SparkTrimWindowHigh ($1A4E/$1A4F); otherwise the result is 0. One lookup per bank (ShortTermTrim1/2).",
+   "x": "raw",
+   "y": "spark",
+   "auto": false
+  },
+  "1A5E": {
+   "name": "O2SparkTrimNeg",
+   "category": "Spark",
+   "desc": "Spark change against the short-term trim below its average. Families A and B pick it through the pointer table at $1C16C (+2 for a negative trim, +4 when DriveFlags bit 5 is set) and look it up only while the short-term trim lies strictly between O2SparkTrimWindowLow and O2SparkTrimWindowHigh ($1A4E/$1A4F); otherwise the result is 0. One lookup per bank (ShortTermTrim1/2).",
+   "x": "raw",
+   "y": "spark",
+   "auto": false
+  },
+  "1A6C": {
+   "name": "O2SparkTrimPosPN",
+   "category": "Spark",
+   "desc": "As O2SparkTrimPos with DriveFlags bit 5 set. Families A and B pick it through the pointer table at $1C16C (+2 for a negative trim, +4 when DriveFlags bit 5 is set) and look it up only while the short-term trim lies strictly between O2SparkTrimWindowLow and O2SparkTrimWindowHigh ($1A4E/$1A4F); otherwise the result is 0. One lookup per bank (ShortTermTrim1/2).",
+   "x": "raw",
+   "y": "spark",
+   "auto": false
+  },
+  "1A7A": {
+   "name": "O2SparkTrimNegPN",
+   "category": "Spark",
+   "desc": "As O2SparkTrimNeg with DriveFlags bit 5 set. Families A and B pick it through the pointer table at $1C16C (+2 for a negative trim, +4 when DriveFlags bit 5 is set) and look it up only while the short-term trim lies strictly between O2SparkTrimWindowLow and O2SparkTrimWindowHigh ($1A4E/$1A4F); otherwise the result is 0. One lookup per bank (ShortTermTrim1/2).",
+   "x": "raw",
+   "y": "spark",
+   "auto": false
   }
  },
  "scalars": {
@@ -6871,6 +6903,22 @@
    "unit": "tempc",
    "category": "Sensors",
    "size": 1
+  },
+  "1A4E": {
+   "name": "O2SparkTrimWindowHigh",
+   "title": "O2 spark trim window, upper limit",
+   "desc": "The O2 spark trim tables are read only while the short-term trim is below this value (signed compare)",
+   "size": 1,
+   "unit": "raw",
+   "category": "Spark"
+  },
+  "1A4F": {
+   "name": "O2SparkTrimWindowLow",
+   "title": "O2 spark trim window, lower limit",
+   "desc": "The O2 spark trim tables are read only while the short-term trim is above this value (signed compare)",
+   "size": 1,
+   "unit": "raw",
+   "category": "Spark"
   }
  },
  "special": {

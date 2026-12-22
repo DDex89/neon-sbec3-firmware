@@ -1652,6 +1652,8 @@ IacShiftMode     equ $06A7        ; $F86A7
 IacCrank354      equ $06A8        ; $F86A8
 IdleLoopHold     equ $06AB        ; $F86AB
 IdleLowVoltsTimer equ $06AC        ; $F86AC
+O2SparkTrim1     equ $06B8        ; $F86B8
+O2SparkTrim2     equ $06B9        ; $F86B9
 IacKickTimer     equ $06C9        ; $F86C9
 CamCrank68B      equ $06D6        ; $F86D6
 CamCrankFaultCounter equ $06D7        ; $F86D7

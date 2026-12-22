@@ -397,5 +397,6 @@
  "1FBE6": "MonitorFlagsClear",
  "1FC40": "ObdClearRecordBits",
  "1FC62": "ObdFaultAging",
- "1FD58": "FuelSysConditions"
+ "1FD58": "FuelSysConditions",
+ "1C16C": "O2SparkTrimTablePtrs"
 }

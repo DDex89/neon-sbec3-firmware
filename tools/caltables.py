@@ -114,6 +114,47 @@ def paths_back(an, pred, a, depth=14):
     return out
 
 
+
+def pointer_tables(data, paths):
+    """Tables reached through a pointer table: LDAB #k, TBXK, LDX #p, AIX steps, LDX ff,X before the
+    lookup call (O2SparkTrimCalc in families A and B selects one of four tables this way). Returns
+    (table, inputs, None) per path, like the direct case; the inputs come from the same path."""
+    out = []
+    for prev in paths:
+        ptr_ff, step, base, bank = None, 0, None, None
+        for i, p in enumerate(prev):
+            if ptr_ff is None:
+                if p.mn == "LDX" and p.mode == "IND8, X":
+                    ptr_ff = dict(p.vals)["ff"]
+                    continue
+                if p.mn in WRITES_X:
+                    break
+                continue
+            if p.mn == "AIX":
+                step += dict(p.vals)["ii"] if "ii" in dict(p.vals) else dict(p.vals).get("jjkk", 0)
+                continue
+            if p.mn == "LDX" and p.mode == "IMM16":
+                base = dict(p.vals)["jjkk"]
+                for q, r in zip(prev[i + 1:], prev[i + 2:] + [None]):
+                    if q.mn == "TBXK":
+                        if r is not None and r.mn == "LDAB" and r.mode == "IMM8":
+                            bank = dict(r.vals)["ii"]
+                        break
+                    if q.mn in ("LDAB", "CLRB", "TAB", "PULM", "LDD"):
+                        break
+                break
+            if p.mn in WRITES_X:
+                break
+        if ptr_ff is None or base is None or bank is None:
+            continue
+        at = (bank << 16 | base) + step + ptr_ff
+        if at + 2 > len(data):
+            continue
+        tab = int.from_bytes(data[at:at + 2], "big")
+        ina = operand(*source_of(prev, "A"))
+        out.append((tab, (ina,), None))
+    return out
+
 def find(data, an=None):
     an = an or Analysis(data).run()
     ROUTINES.clear()
@@ -144,6 +185,8 @@ def find(data, an=None):
             if ina.startswith("result of"):
                 src = next((p.addr for p in prev if p.mn == "JSR"), None)
             found.append((tab, (ina, inb) if inb else (ina,), src))
+        if not found:
+            found = pointer_tables(data, paths_back(an, pred, a, depth=24))
         if not found:
             unresolved.append(a)
             continue

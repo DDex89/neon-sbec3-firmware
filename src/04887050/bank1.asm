@@ -17908,8 +17908,8 @@ L1C18E:
         BCC     L1C1DC
 L1C1CE:
         CLRB
-        STAB    $06B8,Z
-        STAB    $06B9,Z
+        STAB    >O2SparkTrim1,Z
+        STAB    >O2SparkTrim2,Z
         JMP     L1C26E
 L1C1DC:
         BRCLR   >O2ActiveFlags,Z,#$80,L1C1CE             ; bit 7: upstream O2 sensor 1 active: output passed O2ActiveLow (latched, cleared when closed loop restarts)
@@ -17925,9 +17925,9 @@ L1C1FA:
         LDX     #$C16C
         CLRB
         LDAA    >ShortTermTrim1,Z
-        CMPA    $1A4E
+        CMPA    >O2SparkTrimWindowHigh
         BGE     L1C234
-        CMPA    $1A4F
+        CMPA    >O2SparkTrimWindowLow
         BLE     L1C234
         BRCLR   >DriveFlags,Z,#$20,L1C224                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         AIX     #$04
@@ -17941,15 +17941,15 @@ L1C22C:
         LDX     $00,X
         JSR     Lookup2D
 L1C234:
-        STAB    $06B8,Z
+        STAB    >O2SparkTrim1,Z
         LDAB    #$01
         TBXK
         LDX     #$C16C
         CLRB
         LDAA    >ShortTermTrim2,Z
-        CMPA    $1A4E
+        CMPA    >O2SparkTrimWindowHigh
         BGE     L1C26A
-        CMPA    $1A4F
+        CMPA    >O2SparkTrimWindowLow
         BLE     L1C26A
         BRCLR   >DriveFlags,Z,#$20,L1C25A                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         AIX     #$04
@@ -17963,7 +17963,7 @@ L1C262:
         LDX     $00,X
         JSR     Lookup2D
 L1C26A:
-        STAB    $06B9,Z
+        STAB    >O2SparkTrim2,Z
 L1C26E:
         RTS
 
@@ -19298,9 +19298,9 @@ SparkEventCalc:
         LDAB    >EventSpark,Z
         SXT
         STD     <Temp4F4,Z
-        LDAB    $06B8,Z
+        LDAB    >O2SparkTrim1,Z
         BRCLR   >CylinderIndex,Z,#$01,L1D058
-        LDAB    $06B9,Z
+        LDAB    >O2SparkTrim2,Z
 L1D058:
         SXT
         STD     $FA,Z

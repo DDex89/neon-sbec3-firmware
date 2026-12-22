@@ -62,5 +62,6 @@
  "1F63E": "ObdMonitorAllEntry",
  "1DAF8": "SciHandshakeSendKeyByte2",
  "1B8AE": "SensorFaultCollect",
- "12FA2": "DiagOptionCode"
+ "12FA2": "DiagOptionCode",
+ "1C16C": "O2SparkTrimTablePtrs"
 }

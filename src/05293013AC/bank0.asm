@@ -2978,11 +2978,63 @@ FlexSparkEthanolWeight:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,0                                    ; x, y
 
-        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$66,$9A,$03,$20,$00,$00,$0F,$FA
-        dc.b    $66,$FA,$FF,$FF,$FF,$FF,$FF,$FF,$03,$20,$00,$00,$0F,$06,$66,$06
-        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$03,$20,$00,$00,$0F,$FC,$66,$FC,$FF,$FF
-        dc.b    $FF,$FF,$FF,$FF,$03,$20,$00,$00,$0F,$04,$66,$04,$FF,$FF,$FF,$FF
-        dc.b    $FF,$FF
+        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
+O2SparkTrimWindowHigh:
+        dc.b    $66                                      ; The O2 spark trim tables are read only while the short-term trim is below this value (signed compare)
+O2SparkTrimWindowLow:
+        dc.b    $9A                                      ; The O2 spark trim tables are read only while the short-term trim is above this value (signed compare)
+
+;---------------------------------------------------------------------------------------------------
+; O2SparkTrimPos ($1A68): 2D table, 3 points, signed
+; Spark change against the short-term trim above its average (closed loop, part throttle). Families A and B pick it through the pointer table at $142CE (+2 for a negative trim, +4 when DriveFlags bit 5 is set) and look it up only while the short-term trim lies strictly between O2SparkTrimWindowLow and O2SparkTrimWindowHigh ($1A66/$1A67); otherwise the result is 0. One lookup per bank (ShortTermTrim1/2).
+; x: raw, y: spark (units: docs/en/calibration.md)
+; Inputs: ShortTermTrim1; ShortTermTrim2
+; Read at $14392, $143C8
+;---------------------------------------------------------------------------------------------------
+O2SparkTrimPos:
+        dc.b    3,$20                                    ; points, flags
+        dc.b    0,0, 15,-6, 102,-6                       ; x, y
+
+        dc.b    $FF,$FF,$FF,$FF,$FF,$FF
+
+;---------------------------------------------------------------------------------------------------
+; O2SparkTrimNeg ($1A76): 2D table, 3 points, signed
+; Spark change against the short-term trim below its average. Families A and B pick it through the pointer table at $142CE (+2 for a negative trim, +4 when DriveFlags bit 5 is set) and look it up only while the short-term trim lies strictly between O2SparkTrimWindowLow and O2SparkTrimWindowHigh ($1A66/$1A67); otherwise the result is 0. One lookup per bank (ShortTermTrim1/2).
+; x: raw, y: spark (units: docs/en/calibration.md)
+; Inputs: ShortTermTrim1; ShortTermTrim2
+; Read at $14392, $143C8
+;---------------------------------------------------------------------------------------------------
+O2SparkTrimNeg:
+        dc.b    3,$20                                    ; points, flags
+        dc.b    0,0, 15,6, 102,6                         ; x, y
+
+        dc.b    $FF,$FF,$FF,$FF,$FF,$FF
+
+;---------------------------------------------------------------------------------------------------
+; O2SparkTrimPosPN ($1A84): 2D table, 3 points, signed
+; As O2SparkTrimPos with DriveFlags bit 5 set. Families A and B pick it through the pointer table at $142CE (+2 for a negative trim, +4 when DriveFlags bit 5 is set) and look it up only while the short-term trim lies strictly between O2SparkTrimWindowLow and O2SparkTrimWindowHigh ($1A66/$1A67); otherwise the result is 0. One lookup per bank (ShortTermTrim1/2).
+; x: raw, y: spark (units: docs/en/calibration.md)
+; Inputs: ShortTermTrim1; ShortTermTrim2
+; Read at $14392, $143C8
+;---------------------------------------------------------------------------------------------------
+O2SparkTrimPosPN:
+        dc.b    3,$20                                    ; points, flags
+        dc.b    0,0, 15,-4, 102,-4                       ; x, y
+
+        dc.b    $FF,$FF,$FF,$FF,$FF,$FF
+
+;---------------------------------------------------------------------------------------------------
+; O2SparkTrimNegPN ($1A92): 2D table, 3 points, signed
+; As O2SparkTrimNeg with DriveFlags bit 5 set. Families A and B pick it through the pointer table at $142CE (+2 for a negative trim, +4 when DriveFlags bit 5 is set) and look it up only while the short-term trim lies strictly between O2SparkTrimWindowLow and O2SparkTrimWindowHigh ($1A66/$1A67); otherwise the result is 0. One lookup per bank (ShortTermTrim1/2).
+; x: raw, y: spark (units: docs/en/calibration.md)
+; Inputs: ShortTermTrim1; ShortTermTrim2
+; Read at $14392, $143C8
+;---------------------------------------------------------------------------------------------------
+O2SparkTrimNegPN:
+        dc.b    3,$20                                    ; points, flags
+        dc.b    0,0, 15,4, 102,4                         ; x, y
+
+        dc.b    $FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
 ; SparkLowSpeedCoolantDefault ($1AA0): 2D table, 4 points, signed

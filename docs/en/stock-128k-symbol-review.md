@@ -152,5 +152,11 @@ it (neon 3d8d8c2, 66102e9 and the family C commit after them):
   ResetCoolant2) and FuelSysLimitPurge. Purge duty: the reference had PurgeDutyPart and
   PurgeDutyClosed swapped (PurgeDutySelect reads the "closed" table while ThrottleState bit 7,
   throttle open, is set); swapped back on the reference and named on A/B/C/05269854 the same way.
-  Left generic: O2SparkTrimCalc reads a raw address ($C16C on A) that is not a lookup table.
+  O2SparkTrimCalc on families A/B (2026-12-22): $1C16C (A, 05269854) / $142CE (B) is
+  O2SparkTrimTablePtrs, four words pointing to the bank-0 tables O2SparkTrimPos, Neg, PosPN and
+  NegPN ($1A50/$1A5E/$1A6C/$1A7A on A, $1A68-$1A92 on B; +2 for a negative trim, +4 with DriveFlags
+  bit 5). The lookup runs only while the trim lies strictly between O2SparkTrimWindowLow/High
+  ($1A4F/$1A4E on A, $1A67/$1A66 on B), once per bank, into O2SparkTrim1/2 ($06B8/$06B9 on A,
+  $06C6/$06C7 on B). `tools/caltables.py` now follows such pointer tables, so the four tables
+  appear in the A/B XDFs and catalogues (other families unchanged).
 Every image rebuilds byte for byte. Comments and operand names only.
