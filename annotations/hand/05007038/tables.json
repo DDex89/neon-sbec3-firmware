@@ -552,6 +552,31 @@
    "desc": "C: lower filtered knock-signal threshold of the sensor check versus EngineRpm; stored in KnockSensorSignalMin. KnockSample raises a knock sensor error in HwErrorFlags (one bit per channel) when the filtered signal is below it or at/above KnockSignalMax. Was named KnockRetardMaxRpm; not a retard limit.",
    "y": "volt51",
    "x": "rpm32"
+  },
+  "28FF": {
+   "name": "EventCorrStepsMisfire",
+   "desc": "Word-step list for EventCorrections while the misfire-driven correction runs (MisfireFlags bit 2); key: rpm above IdleTarget (EngineRpm - IdleTarget, 0 below the target); the word goes to EventCorrWork1 (high byte) and EventCorrWork2 (low byte) for the per-event correction",
+   "category": "Fuel"
+  },
+  "162C": {
+   "name": "EventCorrStepsIdleFlare",
+   "desc": "Word-step list for EventCorrections during an idle flare with the A/C clutch condition met (IdleFlareFlags bit 6); key: rpm above IdleTarget (EngineRpm - IdleTarget, 0 below the target); the result is used directly; the word goes to EventCorrWork1 (high byte) and EventCorrWork2 (low byte) for the per-event correction. Was named EventCorrSequenceA (a 10-byte grid); the list is 4 bytes",
+   "category": "Fuel"
+  },
+  "15AD": {
+   "name": "EventCorrStepsAcLoad",
+   "desc": "Word-step list for EventCorrections with MAP at or above EventFuelMapMin and the A/C clutch relay on (ControlFlags943 bit 0 clear); key: rpm above IdleTarget (EngineRpm - IdleTarget, 0 below the target); compared with EventCorrStepsAux, the entry with the higher high byte wins; the word goes to EventCorrWork1 (high byte) and EventCorrWork2 (low byte) for the per-event correction",
+   "category": "Fuel"
+  },
+  "15F0": {
+   "name": "EventCorrStepsBase",
+   "desc": "Word-step list for EventCorrections otherwise (MAP below EventFuelMapMin or the A/C clutch relay off); key: rpm above IdleTarget (EngineRpm - IdleTarget, 0 below the target); compared with EventCorrStepsAux, the entry with the higher high byte wins; the word goes to EventCorrWork1 (high byte) and EventCorrWork2 (low byte) for the per-event correction",
+   "category": "Fuel"
+  },
+  "1600": {
+   "name": "EventCorrStepsAux",
+   "desc": "Word-step list for EventCorrections keyed by RAM $044D; its result replaces the EventCorrStepsAcLoad/Base result when its high byte is higher; the word goes to EventCorrWork1 (high byte) and EventCorrWork2 (low byte) for the per-event correction",
+   "category": "Fuel"
   }
  }
 }

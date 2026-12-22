@@ -59,7 +59,7 @@
  "08FDA": "StartInjectorPulse",
  "09134": "FinishFuelPulse",
  "093A8": "EventCorrections",
- "095F2": "LookupStepHyst",
+ "095F2": "LookupWordStep",
  "09606": "CalcFuelPulse",
  "096E2": "InputFilters",
  "09702": "MapTpsFilters",

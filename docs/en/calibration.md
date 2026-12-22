@@ -31,6 +31,7 @@ All values are bytes. The formats follow from the lookup routines:
 | 2D (y, x) | `Lookup2DRev` ($0C36A) | n, unused, then n pairs (y, x) | |
 | 3D | `Lookup3D` ($0C214) | rows, columns, signed flag, column axis (one byte per column), values row by row | A |
 | 3D, no axis | `Lookup3DNorm` ($0C28C) | rows, columns, signed flag, values row by row | B |
+| Word steps (128 KiB) | `LookupWordStep` | n, then n entries (key, word high, word low), keys descending | |
 
 Fault table: see below (2GNT type D).
 
@@ -45,6 +46,17 @@ table may be lengthened into that space has to be checked per table.
 tables use `PartThrottleMapScale`, the WOT tables `WotMapScale`. The column input is searched on the
 stored column axis (`Lookup3D`) or is also a position 0-255 (`Lookup3DNorm`). The result is
 interpolated in both directions. Sizes in this image: 17 x 17, 9 x 17, 9 x 9, 5 x 9 and 5 x 5.
+
+**Word steps.** In the 128 KiB images EventCorrections reads five lists with `LookupWordStep`: the
+first entry whose key is at or below the input (rpm above IdleTarget) gives a word, the last entry
+otherwise; the two bytes go to EventCorrWork1/2. The XDFs show each entry as a row of three bytes.
+The 256 KiB images use a version with 2-byte keys and 4-byte entries, not described as a table here.
+
+**Tables reached indirectly.** `tools/caltables.py` also follows the table address when it is not
+loaded right before the lookup call: through calls that keep X, from a descriptor (`LDX ff,Y` with Y
+set by `LDY #base` in a loop or passed by the caller), or stored by the caller (`STX ff,Y`). Such
+candidates are kept only when the bytes look like a 2D table header (1-32 points, flags $00, $20 or
+$80, clear of code). Inputs then show as `?`.
 
 The signed flag ($FF) makes the values two's complement; the source shows them as negative decimals.
 

@@ -218,7 +218,7 @@ class Names:
 
 
 BIT_OPS = ("BSET", "BCLR", "BRSET", "BRCLR", "BSETW", "BCLRW")
-PREFIX = {"2D": "Tab2D_", "2Dr": "Tab2DR_", "3D": "Tab3D_", "3Dn": "Tab3DN_"}
+PREFIX = {"2D": "Tab2D_", "2Dr": "Tab2DR_", "3D": "Tab3D_", "3Dn": "Tab3DN_", "ws": "TabWS_"}
 FLAGS2D = {0x80: "unsigned", 0x40: "unsigned, y = 0 counts as 256", 0x20: "signed", 0x10: "steps, no interpolation",
            0x00: "unsigned"}
 
@@ -243,6 +243,8 @@ class Calibration:
             self.items[a] = dict(t, name=c.get("name", PREFIX[t["kind"]] + "%04X" % a), cur=c)
         for k, v in cur.get("special", {}).items():
             a = int(k, 16)
+            if self.items.get(a, {}).get("kind") == "ws":
+                continue    # a word-step list read by LookupWordStep: its own form wins over a carried grid
             v = dict(v)
             if v.get("kind") == "fault":
                 # rows are numbered in byte 0; the table ends where the numbering stops
@@ -359,6 +361,9 @@ class Calibration:
             out.append("; %s ($%04X): 3D table, %d rows x %d columns, %s%s" % (
                 t["name"], a, d[a], d[a + 1], "signed" if d[a + 2] else "unsigned",
                 "" if kind == "3D" else ", columns by position 0-255"))
+        elif kind == "ws":
+            out.append("; %s ($%04X): word-step list, %d entries (LookupWordStep: keys descending; the first entry whose key is at or below the input gives the word, the last entry otherwise)" % (
+                t["name"], a, d[a]))
         elif kind == "cond":
             out.append("; %s ($%04X): condition list, %d entries (ConditionTable: the check passes only if every entry holds)" % (
                 t["name"], a, d[a]))
@@ -401,6 +406,12 @@ class Calibration:
                 p += nx
             for r in range(ny):
                 out.append(row(d[p + r * nx:p + (r + 1) * nx], sg != 0, "row %d" % r))
+        elif kind == "ws":
+            out.append("        dc.b    %-40s ; entries" % ("%d" % d[a]))
+            for e in range(d[a]):
+                p = a + 1 + 3 * e
+                out.append("        dc.b    %-40s ; key %d -> $%04X" % ("%d,$%02X,$%02X" % (d[p], d[p + 1], d[p + 2]),
+                                                                     d[p], (d[p + 1] << 8) | d[p + 2]))
         elif kind == "cond":
             out.append("        dc.b    %-40s ; entries" % ("$%02X" % d[a]))
             for e in range(d[a]):

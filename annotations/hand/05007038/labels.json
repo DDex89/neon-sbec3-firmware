@@ -62,5 +62,6 @@
  "1FC8A": "ObdReadiness",
  "07F0A": "CalcDeadTime",
  "0849A": "CalcBaroFuelAdder",
- "19E9A": "MilLampRefresh"
+ "19E9A": "MilLampRefresh",
+ "095F2": "LookupWordStep"
 }

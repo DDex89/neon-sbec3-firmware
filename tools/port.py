@@ -74,7 +74,9 @@ class Program:
             self.body[s] = seq
         self.sig = {s: hashlib.sha1("|".join(x.key for x in b).encode()).hexdigest() for s, b in self.body.items()}
         # the shapes of the 3D tables each routine reads, in call order: survives code changes
-        self.tables = caltables.find(data, an)[1]
+        # the short walk only, without word-step lists: the pairing of calls to tables below needs
+        # the same view of the code in both images (the reference has no word-step lists)
+        self.tables = {a: t for a, t in caltables.find(data, an, deep=False)[1].items() if t["kind"] != "ws"}
         shape = {}
         for a, t in self.tables.items():
             if t["kind"] in ("3D", "3Dn"):
@@ -481,8 +483,8 @@ def carry(ref, new, base, routines):
     refram = {k: (v if isinstance(v, str) else v.get("name")) for k, v in load_("ram.json").items()}
     tab = load_("tables.json")
     tables_out = {"units": tab.get("units", {}), "tables": {}, "scalars": {}, "special": {}}
-    reft = caltables.find(ref.data, ref.an)[1]
-    newt = caltables.find(new.data, new.an)[1]
+    reft = caltables.find(ref.data, ref.an, deep=False)[1]
+    newt = caltables.find(new.data, new.an, deep=False)[1]
     if base == ANN:
         # unit of each RAM variable as the reference's own one-input 2D tables give it (one unit only)
         seen = collections.defaultdict(set)

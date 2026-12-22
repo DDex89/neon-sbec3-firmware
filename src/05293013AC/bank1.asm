@@ -634,9 +634,9 @@ L106C8:
         JSR     SpeedCtlServoCalc
         LBRA    L108D4
 L106D4:
-        LDX     #$2237
+        LDX     #Tab2D_2237
         BRSET   >SpeedCtlFlags,Z,#$80,L106E2             ; bit 7: switch command from bit 5 of the switch byte (SpeedCtlShift)
-        LDX     #$2243
+        LDX     #Tab2D_2243
 L106E2:
         CLRB
         LDAA    >SpeedCtlSetSpeed,Z
@@ -650,9 +650,9 @@ L106F2:
         BCC     L1075C
         BCLR    >SpeedCtlState,Z,#$04
         NOP
-        LDX     #$225B
+        LDX     #Tab2D_225B
         BRSET   >SpeedCtlFlags,Z,#$80,L10712             ; bit 7: switch command from bit 5 of the switch byte (SpeedCtlShift)
-        LDX     #$2263
+        LDX     #Tab2D_2263
 L10712:
         NEGD
         STAB    $00,Y
@@ -809,9 +809,9 @@ L10862:
         CLRA
         CMPB    >SpeedCtlApplyThrottleMin
         BCS     L108CC
-        LDX     #$2285
+        LDX     #Tab2D_2285
         STX     $02,Y
-        LDX     #$228D
+        LDX     #Tab2D_228D
         JSR     SpeedCtlSpeedError
         ORAA    #$80
         LDAB    $04,Y
@@ -833,9 +833,9 @@ L10884:
 L108AE:
         BRSET   >SpeedCtlState,Z,#$04,L108CC
         STAA    $04,Y
-        LDX     #$2275
+        LDX     #Tab2D_2275
         STX     $02,Y
-        LDX     #$227D
+        LDX     #Tab2D_227D
         JSR     SpeedCtlSpeedError
         LDAB    $04,Y
         CBA
@@ -2930,7 +2930,7 @@ BatteryTempInputs:
         LDY     #$3B2A
         CMPA    $3DC9
         BCS     L11F58
-        LDX     #$403E
+        LDX     #Tab2D_403E
         ORP     #$00E0
         LDD     #$0099
         JSR     EepromReadByte

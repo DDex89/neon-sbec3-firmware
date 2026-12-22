@@ -3994,9 +3994,9 @@ L12A06:
         JSR     SpeedCtlServoCalc
         LBRA    L12C30
 L12A12:
-        LDX     #$25D3
+        LDX     #Tab2D_25D3
         BRSET   >SpeedCtlFlags,Z,#$80,L12A20             ; bit 7: switch command from bit 5 of the switch byte (SpeedCtlShift)
-        LDX     #$2684
+        LDX     #Tab2D_2684
 L12A20:
         CLRB
         LDAA    >SpeedCtlSetSpeed,Z
@@ -4011,9 +4011,9 @@ L12A30:
         BCLR    >SpeedCtlState,Z,#$04
         BCLR    <SpeedCtlFlags,Z,#$04                    ; bit 2: cleared on engage (SpeedCtlControl); read by SpeedCtlShift
         NOP
-        LDX     #$25DF
+        LDX     #Tab2D_25DF
         BRSET   >SpeedCtlFlags,Z,#$80,L12A54             ; bit 7: switch command from bit 5 of the switch byte (SpeedCtlShift)
-        LDX     #$2690
+        LDX     #Tab2D_2690
 L12A54:
         NEGD
         STAB    $00,Y
@@ -4170,9 +4170,9 @@ L12BAA:
         CLRA
         CMPB    >SpeedCtlApplyThrottleMin
         BCS     L12C28
-        LDX     #$2603
+        LDX     #Tab2D_2603
         STX     $02,Y
-        LDX     #$260B
+        LDX     #Tab2D_260B
         JSR     SpeedCtlSpeedError
         ORAA    #$80
         LDAB    $04,Y
@@ -4205,9 +4205,9 @@ L12BEE:
         LDAA    $04,Y
         BRA     L12C28
 L12C12:
-        LDX     #$25E9
+        LDX     #Tab2D_25E9
         STX     $02,Y
-        LDX     #$25F1
+        LDX     #Tab2D_25F1
         JSR     SpeedCtlSpeedError
         LDAB    $04,Y
         CBA

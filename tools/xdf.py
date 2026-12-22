@@ -240,6 +240,13 @@ def main():
             X.label_axis(e, "x", [str(i + 1) for i in range(t["cols"])])
             X.label_axis(e, "y", [str(i + 1) for i in range(t["rows"])])
             X.zdata(e, a, t["rows"], t["cols"], "raw", False)
+        elif kind == "ws" and d[a]:
+            n = d[a]
+            e = X.item("XDFTABLE", t["name"], desc + "; word-step list for LookupWordStep: per entry a key, then the "
+                       "word (high, low byte) used while the input is at or above the key, keys descending", cats)
+            X.label_axis(e, "x", ["key", "word hi", "word lo"])
+            X.label_axis(e, "y", [str(r + 1) for r in range(n)])
+            X.zdata(e, a + 1, n, 3, "raw", False)
         elif kind == "cond" and d[a]:
             n = d[a]
             labels = []

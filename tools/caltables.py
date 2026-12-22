@@ -11,6 +11,9 @@ the inputs. The table header then gives the size. Formats (see docs/en/calibrati
   2Dr  Lookup2DRev   n, -,     n x (y, x)                    the same with the pair reversed
   3D   Lookup3D      ny, nx, sign, nx axis bytes, ny x nx    row input 0-255, column input on the axis
   3Dn  Lookup3DNorm  ny, nx, sign, ny x nx                   both inputs 0-255 (no stored axis)
+  ws   LookupWordStep n, n x (key, word hi, word lo)           keys descending: the first entry whose key
+                                                               is at or below the input gives the word,
+                                                               the last entry otherwise (128 KB images)
 """
 import collections, json, os, sys
 
@@ -26,8 +29,9 @@ SIGNATURES = {
     "2Dr": ["34283715379cc500378700463c0248013783003a"],
     "3D": ["342a373ffff6275c274f277b3715379d8d075501", "342a37183715379c37193708275c3d03d800b30c"],
     "3Dn": ["342a373ffff6275c274f34013715379d8d075501", "342a37183715379c37193708450137013724275c"],
+    "ws": ["c5003c014800b4043c033711b6f23cfd850127f7"],
 }
-NAMES = {"2D": "Lookup2D", "2Dr": "Lookup2DRev", "3D": "Lookup3D", "3Dn": "Lookup3DNorm"}
+NAMES = {"2D": "Lookup2D", "2Dr": "Lookup2DRev", "3D": "Lookup3D", "3Dn": "Lookup3DNorm", "ws": "LookupWordStep"}
 ROUTINES = {}
 
 
@@ -44,6 +48,8 @@ WRITES_X = {"LDX", "TZX", "TSX", "TYX", "XGDX", "XGEX", "XGXY", "PULM", "AIX", "
 
 
 def table_size(d, a, kind):
+    if kind == "ws":
+        return 1 + 3 * d[a]
     if kind in ("2D", "2Dr"):
         return 2 + 2 * d[a]
     ny, nx = d[a], d[a + 1]
@@ -155,13 +161,217 @@ def pointer_tables(data, paths):
         out.append((tab, (ina,), None))
     return out
 
-def find(data, an=None):
+WRITES_Y = {"LDY", "TZY", "TSY", "TXY", "XGDY", "XGEY", "XGXY", "PULM", "AIY", "ABY", "ADY", "AEY"}
+
+
+def plausible_2d(d, an, t):
+    """A 2D table header at t: 1-32 points, a known flags byte, in bank 0 and clear of code."""
+    if not 0 < t < 0x8000 or t + 2 > len(d):
+        return False
+    n, fl = d[t], d[t + 1]
+    if not 1 <= n <= 32 or fl not in (0x00, 0x20, 0x80):
+        return False
+    return not any(x in an.insn for x in range(t, t + 2 + 2 * n))
+
+
+class Descriptors:
+    """Tables reached through a descriptor: LDX ff,Y with Y set by LDY #base in the same routine or by
+    the caller (a structure passed in Y), or X set by the caller with LDX #table. Used only for calls
+    that the direct walk cannot resolve; each candidate must look like a table of the call's kind."""
+
+    def __init__(self, data, an, pred):
+        self.d, self.an, self.pred = data, an, pred
+        self.callers = collections.defaultdict(list)
+        for a, ins in an.insn.items():
+            if ins.mn in ("JSR", "BSR", "LBSR") and ins.target() is not None:
+                self.callers[ins.target()].append(ins)
+        self.pure = {}
+
+    def keeps(self, target, regs, depth=3):
+        """True if the routine at target writes none of regs (X/Y) on any path to its RTS. Registers
+        pushed at its start count as restored; calls are followed to depth levels."""
+        key = (target, regs)
+        if key in self.pure:
+            return self.pure[key]
+        self.pure[key] = False              # a call cycle counts as writing
+        saved, seen, todo, ok = set(), set(), [target], True
+        first = self.an.insn.get(target)
+        if first is not None and first.mn == "PSHM":
+            saved = {r for r in regs if self.pushes(first, r)}
+        while todo and ok:
+            a = todo.pop()
+            if a in seen:
+                continue
+            seen.add(a)
+            i = self.an.insn.get(a)
+            if i is None or len(seen) > 400:
+                ok = False
+                break
+            if i.mn in ("RTS",):
+                continue
+            if i.mn in ("JMP", "RTI"):
+                ok = False
+                break
+            if i.mn == "JSR":
+                if not (depth > 0 and i.target() is not None and
+                        (all(r in saved for r in regs) or self.keeps(i.target(), regs, depth - 1))):
+                    ok = False
+                    break
+            elif i.mn == "PULM":
+                if any(self.pulls(i, r) and r not in saved for r in regs):
+                    ok = False
+                    break
+            elif any(r not in saved and i.mn in (WRITES_X if r == "X" else WRITES_Y) and i.mn != "PSHM"
+                     for r in regs):
+                ok = False
+                break
+            if i.falls_through():
+                todo.append(a + i.size)
+            t = i.target()
+            if t is not None and i.mn not in ("JSR", "BSR", "LBSR"):
+                todo.append(t)
+        self.pure[key] = ok
+        return ok
+
+    @staticmethod
+    def pushes(p, reg):        # CPU16 PSHM mask: bit 2 X, bit 3 Y
+        return p.mn == "PSHM" and bool(dict(p.vals).get("ii", 0) & (0x04 if reg == "X" else 0x08))
+
+    @staticmethod
+    def pulls(p, reg):         # CPU16 PULM mask: bit 4 X, bit 3 Y
+        return p.mn == "PULM" and bool(dict(p.vals).get("ii", 0) & (0x10 if reg == "X" else 0x08))
+
+    def scan(self, prev, reg):
+        """prev (newest first) with each PULM that restores reg and the instructions back to its PSHM
+        left out: the register then holds what it held before the PSHM."""
+        out, pending = [], 0
+        for p in prev:
+            if self.pulls(p, reg):
+                pending += 1
+                continue
+            if pending:
+                if self.pushes(p, reg):
+                    pending -= 1
+                continue
+            out.append(p)
+        return out
+
+    @staticmethod
+    def writes(p, reg):
+        if p.mn == "PULM":
+            return bool(dict(p.vals).get("ii", 0) & (0x10 if reg == "X" else 0x08))
+        if p.mn in ("A%s%s" % (r, reg) for r in "BED") or p.mn == "AI" + reg:
+            return False       # index added to the base: handled as a loop or a step
+        return p.mn in (WRITES_X if reg == "X" else WRITES_Y)
+
+    def values(self, addr, reg, depth=3):
+        """Possible values of X or Y right before addr: list of (value, bank of the code that set it)."""
+        out = set()
+        for raw in self.walk(addr, reg):
+            prev = self.scan(raw, reg)
+            hit = None
+            for k, p in enumerate(prev):
+                if p.mn == "LD" + reg and p.mode == "IMM16":
+                    base = dict(p.vals)["jjkk"]
+                    hit = [(base, p.addr >> 16)]
+                    for q in prev[:k]:
+                        if q.mn == "AI" + reg and dict(q.vals).get("ii"):
+                            hit.append((base + dict(q.vals)["ii"], p.addr >> 16))
+                    break
+                if reg == "X" and p.mn == "LDX" and p.mode == "IND8, Y":
+                    ff = dict(p.vals)["ff"]
+                    hit = []
+                    for base, bank in self.values(p.addr, "Y", depth):
+                        for t in self.entries(base, bank, ff, p.addr):
+                            hit.append((t, 0))
+                    if not hit and depth > 0:
+                        hit = list(self.stored(p.addr, ff, depth - 1))
+                    break
+                if self.writes(p, reg):
+                    hit = []
+                    break
+            if hit is None and depth > 0 and raw and raw[-1].addr in self.callers:
+                for c in self.callers[raw[-1].addr]:
+                    out.update(self.values(c.addr, reg, depth - 1))
+            elif hit is None and depth > 0 and not prev and addr in self.callers:
+                for c in self.callers[addr]:
+                    out.update(self.values(c.addr, reg, depth - 1))
+            out.update(hit or [])
+        if not out and depth > 0:
+            # long routine: if nothing between its entry and addr sets the register (pushed and
+            # pulled copies aside), it still holds what each caller passed
+            starts = [k for k in self.callers if k <= addr]
+            start = max(starts) if starts else None
+            if start is not None and addr - start < 0x400:
+                body = [self.an.insn[x] for x in sorted(self.an.insn) if start <= x < addr][::-1]
+                if not any(self.writes(p, reg) or p.mn == "LD" + reg or
+                           p.mn == "JSR" and not (p.target() is not None and self.keeps(p.target(), reg))
+                           for p in self.scan(body, reg)):
+                    for c in self.callers[start]:
+                        out.update(self.values(c.addr, reg, depth - 1))
+        return out
+
+    def stored(self, addr, ff, depth):
+        """X values a caller stored with STX ff,Y before calling the routine that reads LDX ff,Y."""
+        out = set()
+        for raw in self.walk(addr, "Y"):
+            if any(self.writes(p, "Y") for p in self.scan(raw, "Y")) or not raw or raw[-1].addr not in self.callers:
+                continue
+            for c in self.callers[raw[-1].addr]:
+                for cr in self.walk(c.addr, "Y"):
+                    for q in self.scan(cr, "Y"):
+                        if q.mn == "STX" and q.mode == "IND8, Y" and dict(q.vals)["ff"] == ff:
+                            out.update(self.values(q.addr, "X", depth))
+                            break
+                        if self.writes(q, "Y"):
+                            break
+        return out
+
+    def walk(self, addr, reg):
+        """paths_back that steps over calls to routines that keep the register."""
+        out = []
+
+        def go(a, seq):
+            ps = self.pred.get(a, [])
+            if len(seq) >= 40 or not ps:
+                out.append(seq)
+                return
+            for p in ps:
+                if p in seq:
+                    out.append(seq)
+                    continue
+                if p.mn in ("RTS", "RTI"):
+                    out.append(seq + [p])
+                elif p.mn == "JSR" and not (p.target() is not None and self.keeps(p.target(), reg)):
+                    out.append(seq + [p])
+                else:
+                    go(p.addr, seq + [p])
+        go(addr, [])
+        return out
+
+    def entries(self, base, bank, ff, at):
+        """Table addresses in descriptors at base + ff; in a loop (CPE #limit and ADDE #step next to
+        the read) one per step."""
+        near = [self.an.insn[x] for x in self.an.insn if abs(x - at) < 48]
+        step = next((dict(q.vals)["ii"] for q in near if q.mn == "ADDE" and q.mode == "IMM8"), None)
+        loop = next((dict(q.vals)["jjkk"] for q in near if q.mn == "CPE" and q.mode == "IMM16"), None)
+        n = loop // step if step and loop and loop % step == 0 and loop // step <= 32 else 1
+        out = []
+        for k in range(n):
+            a = (bank << 16 | base) + k * (step if n > 1 else 0) + ff
+            if a + 2 <= len(self.d):
+                out.append(int.from_bytes(self.d[a:a + 2], "big"))
+        return out
+
+
+def find(data, an=None, deep=True):
     an = an or Analysis(data).run()
     ROUTINES.clear()
     ROUTINES.update(routines(data))
     pred = predecessors(an)
     tables = {}
     unresolved = []
+    desc = None
     for a in sorted(an.insn):
         ins = an.insn[a]
         if ins.mn != "JSR" or ins.target() not in ROUTINES:
@@ -187,6 +397,14 @@ def find(data, an=None):
             found.append((tab, (ina, inb) if inb else (ina,), src))
         if not found:
             found = pointer_tables(data, paths_back(an, pred, a, depth=24))
+        if deep and kind in ("2D", "2Dr"):
+            # longer paths, calls to routines that keep X, tables passed by the caller or read from
+            # descriptors: only tables the short walk did not find, and only plausible 2D headers
+            desc = desc or Descriptors(data, an, pred)
+            have = {f[0] for f in found}
+            for t, bank in sorted(desc.values(a, "X")):
+                if t not in have and plausible_2d(data, an, t):
+                    found.append((t, ("?",), None))
         if not found:
             unresolved.append(a)
             continue
@@ -227,6 +445,9 @@ def find(data, an=None):
 
 
 def describe(d, a, kind):
+    if kind == "ws":
+        return {"entries": [[d[a + 1 + 3 * i], int.from_bytes(d[a + 2 + 3 * i:a + 4 + 3 * i], "big")]
+                            for i in range(d[a])]}
     if kind in ("2D", "2Dr"):
         n = d[a]
         pts = [(d[a + 2 + 2 * i], d[a + 3 + 2 * i]) for i in range(n)]

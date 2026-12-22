@@ -2040,11 +2040,52 @@ DecelCutDelay:
         dc.b    2,$80                                    ; points, flags
         dc.b    94,94, 156,3                             ; x, y
 
-        dc.b    $FF,$FF,$FF,$FF,$04,$16,$00,$01,$14,$01,$03,$11,$01,$01,$0A,$03
-        dc.b    $01,$00,$00,$00,$00,$00,$00,$01,$10,$7F,$80,$FF,$FE,$53,$4E,$FF
-        dc.b    $FF,$FF,$05,$1F,$00,$01,$1A,$01,$03,$15,$01,$01,$10,$03,$01,$0B
-        dc.b    $05,$01,$03,$0C,$00,$01,$02,$05,$01,$01,$01,$00,$00,$00,$00,$00
-        dc.b    $00,$00
+        dc.b    $FF,$FF,$FF,$FF
+
+;---------------------------------------------------------------------------------------------------
+; EventCorrStepsAcLoad ($1148): word-step list, 4 entries (LookupWordStep: keys descending; the first entry whose key is at or below the input gives the word, the last entry otherwise)
+; Word-step list for EventCorrections with MAP at or above EventFuelMapMin and the A/C clutch relay on (ControlFlags943 bit 0 clear); key: rpm above IdleTarget (EngineRpm - IdleTarget, 0 below the target); compared with EventCorrStepsAux, the entry with the higher high byte wins; the word goes to EventCorrWork1 (high byte) and EventCorrWork2 (low byte) for the per-event correction
+; Inputs: ?
+; Read at $07C80
+;---------------------------------------------------------------------------------------------------
+EventCorrStepsAcLoad:
+        dc.b    4                                        ; entries
+        dc.b    22,$00,$01                               ; key 22 -> $0001
+        dc.b    20,$01,$03                               ; key 20 -> $0103
+        dc.b    17,$01,$01                               ; key 17 -> $0101
+        dc.b    10,$03,$01                               ; key 10 -> $0301
+
+        dc.b    $00,$00,$00,$00,$00,$00,$01,$10,$7F,$80,$FF,$FE,$53,$4E,$FF,$FF
+        dc.b    $FF
+
+;---------------------------------------------------------------------------------------------------
+; EventCorrStepsBase ($1166): word-step list, 5 entries (LookupWordStep: keys descending; the first entry whose key is at or below the input gives the word, the last entry otherwise)
+; Word-step list for EventCorrections otherwise (MAP below EventFuelMapMin or the A/C clutch relay off); key: rpm above IdleTarget (EngineRpm - IdleTarget, 0 below the target); compared with EventCorrStepsAux, the entry with the higher high byte wins; the word goes to EventCorrWork1 (high byte) and EventCorrWork2 (low byte) for the per-event correction
+; Inputs: EngineRpm; ?
+; Read at $07C80
+;---------------------------------------------------------------------------------------------------
+EventCorrStepsBase:
+        dc.b    5                                        ; entries
+        dc.b    31,$00,$01                               ; key 31 -> $0001
+        dc.b    26,$01,$03                               ; key 26 -> $0103
+        dc.b    21,$01,$01                               ; key 21 -> $0101
+        dc.b    16,$03,$01                               ; key 16 -> $0301
+        dc.b    11,$05,$01                               ; key 11 -> $0501
+
+
+;---------------------------------------------------------------------------------------------------
+; EventCorrStepsAux ($1176): word-step list, 3 entries (LookupWordStep: keys descending; the first entry whose key is at or below the input gives the word, the last entry otherwise)
+; Word-step list for EventCorrections keyed by RAM $05B1; its result replaces the EventCorrStepsAcLoad/Base result when its high byte is higher; the word goes to EventCorrWork1 (high byte) and EventCorrWork2 (low byte) for the per-event correction
+; Inputs: $05B1,Z
+; Read at $07C90
+;---------------------------------------------------------------------------------------------------
+EventCorrStepsAux:
+        dc.b    3                                        ; entries
+        dc.b    12,$00,$01                               ; key 12 -> $0001
+        dc.b    2,$05,$01                                ; key 2 -> $0501
+        dc.b    1,$01,$00                                ; key 1 -> $0100
+
+        dc.b    $00,$00,$00,$00,$00,$00
 
 ;---------------------------------------------------------------------------------------------------
 ; DecelCutRpmFactor ($1186): 2D table, 1 points, unsigned
@@ -2072,13 +2113,16 @@ IdleFlareAcRpmOff:
         dc.b    $19                                      ; Idle flare flags: rpm above the target below this value clears bit 6
 
 ;---------------------------------------------------------------------------------------------------
-; EventCorrSequenceA ($119A): 1 rows of 10 bytes
-; Byte sequence read by EventCorrections (first branch, with RAM $87A8): step data for the per-event correction
+; EventCorrStepsIdleFlare ($119A): word-step list, 1 entries (LookupWordStep: keys descending; the first entry whose key is at or below the input gives the word, the last entry otherwise)
+; Word-step list for EventCorrections during an idle flare with the A/C clutch condition met (IdleFlareFlags bit 6); key: rpm above IdleTarget (EngineRpm - IdleTarget, 0 below the target); the result is used directly; the word goes to EventCorrWork1 (high byte) and EventCorrWork2 (low byte) for the per-event correction. Was named EventCorrSequenceA (a 10-byte grid); the list is 4 bytes
+; Inputs: EngineRpm
+; Read at $07C5A
 ;---------------------------------------------------------------------------------------------------
-EventCorrSequenceA:
-        dc.b    $01,$0A,$00,$01,$1F,$02,$03,$1B,$01,$01
+EventCorrStepsIdleFlare:
+        dc.b    1                                        ; entries
+        dc.b    10,$00,$01                               ; key 10 -> $0001
 
-        dc.b    $16,$03,$02,$11,$02,$01
+        dc.b    $1F,$02,$03,$1B,$01,$01,$16,$03,$02,$11,$02,$01
 O2WarmDelayCoolant:
         dc.b    $BD                                      ; Coolant at or above which the warm delay O2WarmDelay counts down (below it the delay is reloaded with O2DelayWarm)
 O2DelayCold:
@@ -2190,10 +2234,69 @@ O2ColdLeanRaw2:
         dc.b    $84
 O2StepPeriod:
         dc.b    $08                                      ; O2UpdateUpstream: count O2StepCount that wraps at this value (O2 step timing)
-        dc.b    $28,$FE,$06,$FA,$06,$FA,$06,$FA,$40,$18,$1F,$03,$80,$00,$00,$1C
-        dc.b    $02,$34,$05,$03,$80,$00,$00,$1C,$02,$34,$05,$03,$80,$00,$00,$1C
-        dc.b    $02,$34,$05,$03,$80,$00,$00,$1C,$02,$34,$05,$02,$80,$A3,$13,$AB
-        dc.b    $00,$FF,$FF,$01,$80,$FF,$00,$FF,$FF,$FF,$FF
+        dc.b    $28,$FE,$06,$FA,$06,$FA,$06,$FA,$40,$18,$1F
+
+;---------------------------------------------------------------------------------------------------
+; Tab2D_1204 ($1204): 2D table, 3 points, unsigned
+; Inputs: ?
+; Read at $09892
+;---------------------------------------------------------------------------------------------------
+Tab2D_1204:
+        dc.b    3,$80                                    ; points, flags
+        dc.b    0,0, 28,2, 52,5                          ; x, y
+
+
+;---------------------------------------------------------------------------------------------------
+; Tab2D_120C ($120C): 2D table, 3 points, unsigned
+; Inputs: ?
+; Read at $09892
+;---------------------------------------------------------------------------------------------------
+Tab2D_120C:
+        dc.b    3,$80                                    ; points, flags
+        dc.b    0,0, 28,2, 52,5                          ; x, y
+
+
+;---------------------------------------------------------------------------------------------------
+; Tab2D_1214 ($1214): 2D table, 3 points, unsigned
+; Inputs: ?
+; Read at $09892
+;---------------------------------------------------------------------------------------------------
+Tab2D_1214:
+        dc.b    3,$80                                    ; points, flags
+        dc.b    0,0, 28,2, 52,5                          ; x, y
+
+
+;---------------------------------------------------------------------------------------------------
+; Tab2D_121C ($121C): 2D table, 3 points, unsigned
+; Inputs: ?
+; Read at $09892
+;---------------------------------------------------------------------------------------------------
+Tab2D_121C:
+        dc.b    3,$80                                    ; points, flags
+        dc.b    0,0, 28,2, 52,5                          ; x, y
+
+
+;---------------------------------------------------------------------------------------------------
+; Tab2D_1224 ($1224): 2D table, 2 points, unsigned
+; Inputs: ?
+; Read at $08CF0
+;---------------------------------------------------------------------------------------------------
+Tab2D_1224:
+        dc.b    2,$80                                    ; points, flags
+        dc.b    163,19, 171,0                            ; x, y
+
+        dc.b    $FF,$FF
+
+;---------------------------------------------------------------------------------------------------
+; Tab2D_122C ($122C): 2D table, 1 points, unsigned
+; Inputs: ?
+; Read at $08CF0
+;---------------------------------------------------------------------------------------------------
+Tab2D_122C:
+        dc.b    1,$80                                    ; points, flags
+        dc.b    255,0                                    ; x, y
+
+        dc.b    $FF,$FF,$FF,$FF
 O2DerivGainDefault:
         dc.b    $01                                      ; O2 feedback: derivative gain $15,X loaded when the gains come from the cell tables
         dc.b    $28,$28,$28,$28,$28,$28,$28,$28,$28,$10,$10,$28,$28,$28,$28,$28
@@ -2225,7 +2328,26 @@ O2DownEnableCoolant:
         dc.b    $B3                                      ; Coolant at or above which the downstream O2 delay O2DownDelay counts down
 O2SlowEnableCoolant:
         dc.b    $CD                                      ; Coolant at or above which the slow-term delay O2SlowDelay counts down
-        dc.b    $03,$80,$79,$18,$95,$0A,$B3,$28,$03,$80,$58,$4B,$95,$30,$CF,$40
+
+;---------------------------------------------------------------------------------------------------
+; Tab2D_1286 ($1286): 2D table, 3 points, unsigned
+; Inputs: ?
+; Read at $08CF0
+;---------------------------------------------------------------------------------------------------
+Tab2D_1286:
+        dc.b    3,$80                                    ; points, flags
+        dc.b    121,24, 149,10, 179,40                   ; x, y
+
+
+;---------------------------------------------------------------------------------------------------
+; Tab2D_128E ($128E): 2D table, 3 points, unsigned
+; Inputs: ?
+; Read at $08CF0
+;---------------------------------------------------------------------------------------------------
+Tab2D_128E:
+        dc.b    3,$80                                    ; points, flags
+        dc.b    88,75, 149,48, 207,64                    ; x, y
+
 O2SlowPurgeRampMin:
         dc.b    $1B                                      ; Purge ramp below this value reloads the slow-term periods (ClosedLoop712/O2SlowPeriod2)
 O2PurgeRampMin:
@@ -4162,8 +4284,8 @@ IacStartBattTemp:
 
 ;---------------------------------------------------------------------------------------------------
 ; Tab2D_1F18 ($1F18): 2D table, 2 points, unsigned
-; Inputs: IacLearned
-; Read at $0BB56
+; Inputs: ?; IacLearned
+; Read at $0A82C, $0BB56
 ;---------------------------------------------------------------------------------------------------
 Tab2D_1F18:
         dc.b    2,$80                                    ; points, flags
@@ -4173,15 +4295,36 @@ Tab2D_1F18:
 
 ;---------------------------------------------------------------------------------------------------
 ; Tab2D_1F22 ($1F22): 2D table, 2 points, unsigned
-; Inputs: IacLearned
-; Read at $0BB56
+; Inputs: ?; IacLearned
+; Read at $0A82C, $0BB56
 ;---------------------------------------------------------------------------------------------------
 Tab2D_1F22:
         dc.b    2,$80                                    ; points, flags
         dc.b    10,15, 49,39                             ; x, y
 
-        dc.b    $FF,$FF,$FF,$FF,$02,$20,$0A,$F6,$31,$CF,$FF,$FF,$FF,$FF,$02,$20
-        dc.b    $0A,$F4,$31,$D5,$FF,$FF,$FF,$FF
+        dc.b    $FF,$FF,$FF,$FF
+
+;---------------------------------------------------------------------------------------------------
+; Tab2D_1F2C ($1F2C): 2D table, 2 points, signed
+; Inputs: ?
+; Read at $0A82C
+;---------------------------------------------------------------------------------------------------
+Tab2D_1F2C:
+        dc.b    2,$20                                    ; points, flags
+        dc.b    10,-10, 49,-49                           ; x, y
+
+        dc.b    $FF,$FF,$FF,$FF
+
+;---------------------------------------------------------------------------------------------------
+; Tab2D_1F36 ($1F36): 2D table, 2 points, signed
+; Inputs: ?
+; Read at $0A82C
+;---------------------------------------------------------------------------------------------------
+Tab2D_1F36:
+        dc.b    2,$20                                    ; points, flags
+        dc.b    10,-12, 49,-43                           ; x, y
+
+        dc.b    $FF,$FF,$FF,$FF
 ShiftIdleRpmMargin:
         dc.b    $FA,$00                                  ; Shift into drive: idle target plus this margin; segment rpm above it ends the transition
 IacGearCoolantMax:
@@ -4880,8 +5023,27 @@ IacDriveBaroFactor:
         dc.b    3,$80                                    ; points, flags
         dc.b    154,51, 179,38, 233,0                    ; x, y
 
-        dc.b    $FF,$FF,$05,$80,$00,$01,$08,$02,$2C,$05,$4D,$10,$FF,$40,$05,$80
-        dc.b    $00,$01,$08,$02,$2C,$05,$4D,$0A,$FF,$10
+        dc.b    $FF,$FF
+
+;---------------------------------------------------------------------------------------------------
+; Tab2D_2210 ($2210): 2D table, 5 points, unsigned
+; Inputs: ?
+; Read at $107B0
+;---------------------------------------------------------------------------------------------------
+Tab2D_2210:
+        dc.b    5,$80                                    ; points, flags
+        dc.b    0,1, 8,2, 44,5, 77,16, 255,64            ; x, y
+
+
+;---------------------------------------------------------------------------------------------------
+; Tab2D_221C ($221C): 2D table, 5 points, unsigned
+; Inputs: ?
+; Read at $107B0
+;---------------------------------------------------------------------------------------------------
+Tab2D_221C:
+        dc.b    5,$80                                    ; points, flags
+        dc.b    0,1, 8,2, 44,5, 77,10, 255,16            ; x, y
+
 
 ;---------------------------------------------------------------------------------------------------
 ; SpeedCtlErrorGain ($2228): 2D table, 3 points, unsigned
@@ -4894,8 +5056,29 @@ SpeedCtlErrorGain:
         dc.b    3,$80                                    ; points, flags
         dc.b    0,0, 16,8, 144,80                        ; x, y
 
-        dc.b    $FF,$FF,$FF,$FF,$02,$20,$33,$00,$80,$F2,$FF,$FF,$02,$20,$33,$00
-        dc.b    $80,$F0,$FF,$FF
+        dc.b    $FF,$FF,$FF,$FF
+
+;---------------------------------------------------------------------------------------------------
+; Tab2D_2234 ($2234): 2D table, 2 points, signed
+; Inputs: ?
+; Read at $107B0
+;---------------------------------------------------------------------------------------------------
+Tab2D_2234:
+        dc.b    2,$20                                    ; points, flags
+        dc.b    51,0, 128,-14                            ; x, y
+
+        dc.b    $FF,$FF
+
+;---------------------------------------------------------------------------------------------------
+; Tab2D_223C ($223C): 2D table, 2 points, signed
+; Inputs: ?
+; Read at $107B0
+;---------------------------------------------------------------------------------------------------
+Tab2D_223C:
+        dc.b    2,$20                                    ; points, flags
+        dc.b    51,0, 128,-16                            ; x, y
+
+        dc.b    $FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
 ; SpeedCtlErrorGainResume ($2244): 2D table, 3 points, signed
@@ -4908,9 +5091,51 @@ SpeedCtlErrorGainResume:
         dc.b    3,$20                                    ; points, flags
         dc.b    0,-2, 64,-48, 255,-80                    ; x, y
 
-        dc.b    $FF,$FF,$02,$80,$93,$01,$9A,$03,$FF,$FF,$02,$80,$78,$80,$80,$FF
-        dc.b    $FF,$FF,$02,$80,$4D,$02,$60,$01,$FF,$FF,$03,$80,$60,$80,$68,$FF
-        dc.b    $88,$40,$FF,$FF,$FF,$FF
+        dc.b    $FF,$FF
+
+;---------------------------------------------------------------------------------------------------
+; Tab2D_224E ($224E): 2D table, 2 points, unsigned
+; Inputs: ?
+; Read at $10ACC
+;---------------------------------------------------------------------------------------------------
+Tab2D_224E:
+        dc.b    2,$80                                    ; points, flags
+        dc.b    147,1, 154,3                             ; x, y
+
+        dc.b    $FF,$FF
+
+;---------------------------------------------------------------------------------------------------
+; Tab2D_2256 ($2256): 2D table, 2 points, unsigned
+; Inputs: ?
+; Read at $10ABA
+;---------------------------------------------------------------------------------------------------
+Tab2D_2256:
+        dc.b    2,$80                                    ; points, flags
+        dc.b    120,128, 128,255                         ; x, y
+
+        dc.b    $FF,$FF
+
+;---------------------------------------------------------------------------------------------------
+; Tab2D_225E ($225E): 2D table, 2 points, unsigned
+; Inputs: ?
+; Read at $10ACC
+;---------------------------------------------------------------------------------------------------
+Tab2D_225E:
+        dc.b    2,$80                                    ; points, flags
+        dc.b    77,2, 96,1                               ; x, y
+
+        dc.b    $FF,$FF
+
+;---------------------------------------------------------------------------------------------------
+; Tab2D_2266 ($2266): 2D table, 3 points, unsigned
+; Inputs: ?
+; Read at $10ABA
+;---------------------------------------------------------------------------------------------------
+Tab2D_2266:
+        dc.b    3,$80                                    ; points, flags
+        dc.b    96,128, 104,255, 136,64                  ; x, y
+
+        dc.b    $FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
 ; SpeedCtlEngagePosAtx ($2272): 2D table, 4 points, unsigned
@@ -5437,8 +5662,22 @@ MisfireDevCurve:
         dc.b    5,$80                                    ; points, flags
         dc.b    0,0, 2,2, 4,4, 12,48, 24,255             ; x, y
 
-        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$05,$1F,$00,$01,$1A,$01,$03,$15,$01,$01
-        dc.b    $10,$03,$01,$0B,$05,$01
+        dc.b    $FF,$FF,$FF,$FF,$FF,$FF
+
+;---------------------------------------------------------------------------------------------------
+; EventCorrStepsMisfire ($266D): word-step list, 5 entries (LookupWordStep: keys descending; the first entry whose key is at or below the input gives the word, the last entry otherwise)
+; Word-step list for EventCorrections while the misfire-driven correction runs (MisfireFlags bit 2); key: rpm above IdleTarget (EngineRpm - IdleTarget, 0 below the target); the word goes to EventCorrWork1 (high byte) and EventCorrWork2 (low byte) for the per-event correction
+; Inputs: EngineRpm
+; Read at $07C80
+;---------------------------------------------------------------------------------------------------
+EventCorrStepsMisfire:
+        dc.b    5                                        ; entries
+        dc.b    31,$00,$01                               ; key 31 -> $0001
+        dc.b    26,$01,$03                               ; key 26 -> $0103
+        dc.b    21,$01,$01                               ; key 21 -> $0101
+        dc.b    16,$03,$01                               ; key 16 -> $0301
+        dc.b    11,$05,$01                               ; key 11 -> $0501
+
 
 ;---------------------------------------------------------------------------------------------------
 ; MisfireEnableRpm ($267D): 2D table, 6 points, unsigned
@@ -6520,8 +6759,17 @@ ThermistorHot:
         dc.b    4,$80                                    ; points, flags
         dc.b    66,255, 87,241, 197,181, 255,141         ; x, y
 
-        dc.b    $0A,$80,$00,$D5,$2F,$AD,$4B,$9E,$64,$94,$82,$8A,$A0,$80,$BD,$76
-        dc.b    $DE,$67,$F1,$58,$FF,$47
+
+;---------------------------------------------------------------------------------------------------
+; Tab2D_403E ($403E): 2D table, 10 points, unsigned
+; Inputs: ?
+; Read at $0CEA2, $12024
+;---------------------------------------------------------------------------------------------------
+Tab2D_403E:
+        dc.b    10,$80                                   ; points, flags
+        dc.b    0,213, 47,173, 75,158, 100,148, 130,138, 160,128, 189,118, 222,103 ; x, y
+        dc.b    241,88, 255,71                           ; x, y
+
 
 ;---------------------------------------------------------------------------------------------------
 ; BatteryTempAlternateCurve ($4054): 2D table, 7 points, unsigned
@@ -11231,12 +11479,12 @@ L07C2A:
         BRCLR   >FuelModeFlags2,Z,#$80,L07C50            ; bit 7: byte writes only; read by the event fuel, spark, misfire and purge code
 L07C40:
         BRSET   >MisfireFlags2,Z,#$01,L07C50             ; bit 0: primary condition list failed; MisfireEnableCheck returns not enabled on this path
-        LDX     #$266D
+        LDX     #EventCorrStepsMisfire
         BSET    >MisfireFlags,Z,#$04                     ; bit 2: misfire-driven event correction active (EventCorrections, LimitReasonCode)
         BRA     L07C80
 L07C50:
         BRCLR   >IdleFlareFlags,Z,#$40,L07C60            ; bit 6: idle flare with the A/C clutch condition met (IdleFlareCheck); event corrections, closed loop and O2 cross check read it
-        LDX     #EventCorrSequenceA
+        LDX     #EventCorrStepsIdleFlare
         JSR     LookupWordStep
         BRA     L07CAA
 L07C60:
@@ -11245,15 +11493,15 @@ L07C60:
         CMPB    >EventFuelMapMin
         BCS     L07C7C
         BRSET   >ControlFlags943,Z,#$01,L07C7C           ; bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
-        LDX     #$1148
+        LDX     #EventCorrStepsAcLoad
         BRA     L07C80
 L07C7C:
-        LDX     #$1166
+        LDX     #EventCorrStepsBase
 L07C80:
         JSR     LookupWordStep
         STD     >Temp4F2,Z
         LDAA    $05B1,Z
-        LDX     #$1176
+        LDX     #EventCorrStepsAux
         JSR     LookupWordStep
         CMPA    >Temp4F2,Z
         BHI     L07C9E
@@ -18744,7 +18992,7 @@ L0CE76:
         BCC     L0CEA6
         CMPA    #$04
         BCS     L0CEA6
-        LDX     #$403E
+        LDX     #Tab2D_403E
         LDD     #$0099
         JSR     EepromReadByte
         BCS     L0CE9E
