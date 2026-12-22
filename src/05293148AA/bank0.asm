@@ -3836,26 +3836,26 @@ KnockRpmSteps:
 
 
 ;---------------------------------------------------------------------------------------------------
-; KnockNoiseLearnWeight ($1F6B): 2D table, 1 points, unsigned
-; Filter weight of the learned knock noise level per rpm band (KnockNoiseLevel)
-; x: rpm32, y: mult256 (units: docs/en/calibration.md)
+; KnockMapThresholdRpm ($1F6B): 2D table, 1 points, unsigned
+; C: MAP threshold versus EngineRpm; stored in KnockMapThreshold (KnockSample compares Map with it before the sensor check). Was named KnockNoiseLearnWeight, carried one table off.
+; x: rpm32, y: kpa (units: docs/en/calibration.md)
 ; Inputs: EngineRpm
 ; Read at $0AB7A
 ;---------------------------------------------------------------------------------------------------
-KnockNoiseLearnWeight:
+KnockMapThresholdRpm:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,129                                  ; x, y
 
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; KnockSensorCheckRpm ($1F79): 2D table, 1 points, unsigned
-; Minimum filtered knock signal for the sensor check (KnockSensorCheck) against engine rpm
-; x: rpm32, y: raw (units: docs/en/calibration.md)
+; KnockNoiseFilterWeightRpm ($1F79): 2D table, 1 points, unsigned
+; C: old-sample coefficient for the learned background knock noise filter versus EngineRpm; stored in KnockNoiseFilterWeight. The complementary coefficient weights KnockSignal. Was named KnockSensorCheckRpm, carried one table off.
+; x: rpm32, y: mult256 (units: docs/en/calibration.md)
 ; Inputs: EngineRpm
 ; Read at $0AB88
 ;---------------------------------------------------------------------------------------------------
-KnockSensorCheckRpm:
+KnockNoiseFilterWeightRpm:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,233                                  ; x, y
 
@@ -7139,13 +7139,13 @@ KnockSignalMax:
         dc.b    $F0                                      ; Knock sensor check: filtered knock signal above this value counts as a fault
 
 ;---------------------------------------------------------------------------------------------------
-; KnockRetardMaxRpm ($417E): 2D table, 1 points, unsigned
-; Limit of the per-cylinder knock retard (KnockCylRetardMax) against engine rpm
-; x: rpm32, y: spark (units: docs/en/calibration.md)
+; KnockSensorSignalMinRpm ($417E): 2D table, 1 points, unsigned
+; C: lower filtered knock-signal threshold of the sensor check versus EngineRpm; stored in KnockSensorSignalMin. KnockSample raises a knock sensor error in HwErrorFlags (one bit per channel) when the filtered signal is below it or at/above KnockSignalMax. Was named KnockRetardMaxRpm; not a retard limit.
+; x: rpm32, y: volt51 (units: docs/en/calibration.md)
 ; Inputs: EngineRpm
 ; Read at $0AB96
 ;---------------------------------------------------------------------------------------------------
-KnockRetardMaxRpm:
+KnockSensorSignalMinRpm:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,0                                    ; x, y
 
@@ -11166,11 +11166,11 @@ L06D14:
         STD     $086A,Z
         CLR     >PurgeDuty,Z
         LDD     #$961B
-        STD     $086C,Z
+        STD     >IoDriver6C,Z
         LDD     #$2000
-        STD     >IoOcChan0,Z
+        STD     >IoDriver6E,Z
         LDE     #$0000
-        STE     $0824,Z
+        STE     >IoOcChan0,Z
         STE     >IoOcChan1,Z
         STE     >IoOcChan2,Z
         STE     >IoOcChan3,Z
@@ -11188,9 +11188,9 @@ L06D5C:
         STD     >IoTimer4C,Z
 L06D6A:
         LDD     #$61A8
-        STD     >IoDriver6C,Z
+        STD     >IoPurgePwmA,Z
         LDD     #$61A8
-        STD     $0850,Z
+        STD     >IoPurgePwmB,Z
         TZX
         TZY
         LDX     #$8174
@@ -11935,7 +11935,7 @@ L07688:
         CLRW    >IoInjector3,Z
         CLRW    >IoInjector4,Z
         CLRW    >IoInjector5,Z
-        BCLRW   >IoOcChan0,Z,#$2000
+        BCLRW   >IoDriver6E,Z,#$2000                     ; IoDriver6E.5: generator field output on (word bit 13; ChargeControl, Isr_PIT)
         LDD     #$FFFF
         STD     >TR0,Z
         STD     >ControlFlags943,Z
@@ -12436,12 +12436,12 @@ L07C74:
         BEQ     L07C9E
         CMPA    #$14
         BEQ     L07C9E
-        LDD     $086C,Z
+        LDD     >IoDriver6C,Z
         ANDD    #$9E3F
         CPD     #$961B
         BEQ     L07C9E
         LDD     #$961B
-        STD     $086C,Z
+        STD     >IoDriver6C,Z
         LDE     #$0054
         STE     >HwCheckCode,Z
 L07C9E:
@@ -12450,12 +12450,12 @@ L07C9E:
         BEQ     L07CC6
         CMPA    #$14
         BEQ     L07CC6
-        BRCLR   >IoOcChan0,Z,#$DE,L07CB2
+        BRCLR   >IoDriver6E,Z,#$DE,L07CB2                ; bit 7: driver status, checked by HardwareCheck; bit 6: driver status, checked by HardwareCheck
         BRA     L07CB8
 L07CB2:
         BRCLR   $086F,Z,#$3F,L07CC6
 L07CB8:
-        BCLRW   >IoOcChan0,Z,#$DE3F
+        BCLRW   >IoDriver6E,Z,#$DE3F                     ; IoDriver6E.7: driver status, checked by HardwareCheck; IoDriver6E.6: driver status, checked by HardwareCheck
         LDE     #$0055
         STE     >HwCheckCode,Z
 L07CC6:
@@ -17537,23 +17537,23 @@ KnockNoiseCalc:
         LDAA    <EngineRpm,Z
         LDX     #KnockNoiseMax
         JSR     Lookup2D
-        STAA    >KnockNoiseDA6,Z
+        STAA    >KnockNoiseUpperBound,Z
         LDAA    <EngineRpm,Z
         LDX     #KnockNoiseMin
         JSR     Lookup2D
-        STAA    >KnockNoiseDA7,Z
+        STAA    >KnockNoiseLowerBound,Z
         LDAA    <EngineRpm,Z
-        LDX     #KnockNoiseLearnWeight
+        LDX     #KnockMapThresholdRpm
         JSR     Lookup2D
         STAA    >KnockMapThreshold,Z
         LDAA    <EngineRpm,Z
-        LDX     #KnockSensorCheckRpm
+        LDX     #KnockNoiseFilterWeightRpm
         JSR     Lookup2D
-        STAA    >KnockNoiseLevel,Z
+        STAA    >KnockNoiseFilterWeight,Z
         LDAA    <EngineRpm,Z
-        LDX     #KnockRetardMaxRpm
+        LDX     #KnockSensorSignalMinRpm
         JSR     Lookup2D
-        STAA    >KnockCylRetardMax,Z
+        STAA    >KnockSensorSignalMin,Z
         RTS
         dc.b    $01,$00,$02,$03,$00,$02,$03,$01,$05,$00,$01,$02,$03,$04
 
@@ -17592,7 +17592,7 @@ L0ABF6:
         STAB    >KnockChannel1Filtered,Z
         CMPB    >KnockSignalMax
         BCC     L0AC10
-        CMPB    >KnockCylRetardMax,Z
+        CMPB    >KnockSensorSignalMin,Z
         BCC     L0AC1A
 L0AC10:
         BRSET   >FaultSet06,Z,#$08,L0AC1A                ; bit 3: fault row $3B, no P-code
@@ -17605,7 +17605,7 @@ L0AC1A:
         STAB    >KnockChannel2Filtered,Z
         CMPB    >KnockSignalMax
         BCC     L0AC3A
-        CMPB    >KnockCylRetardMax,Z
+        CMPB    >KnockSensorSignalMin,Z
         BCC     L0AC44
 L0AC3A:
         BRSET   >FaultSet0B,Z,#$08,L0AC50                ; bit 3: fault row $53, no P-code
@@ -17784,12 +17784,12 @@ L0AE14:
         BLS     L0ADEE
         BRA     L0AE5E
 L0AE20:
-        LDAB    >KnockNoiseLevel,Z
+        LDAB    >KnockNoiseFilterWeight,Z
         LDAA    $00,Y
         MUL
         ADCA    #$00
         STAA    >Temp4F6,Z
-        LDAB    >KnockNoiseLevel,Z
+        LDAB    >KnockNoiseFilterWeight,Z
         COMB
         ADDB    #$01
         BCC     L0AE3A
@@ -17801,10 +17801,10 @@ L0AE3A:
         BCC     L0AE48
         LDAA    #$FF
 L0AE48:
-        LDAB    >KnockNoiseDA6,Z
+        LDAB    >KnockNoiseUpperBound,Z
         CBA
         BCC     L0AE5C
-        LDAB    >KnockNoiseDA7,Z
+        LDAB    >KnockNoiseLowerBound,Z
         CBA
         BCS     L0AE5C
         STAA    $00,Y
@@ -18557,7 +18557,7 @@ L0B6E0:
         BRCLR   >Options0329,#$20,L0B70E                 ; bit 5: downstream O2 sensor 1 fitted
         BRSET   >FaultSet0C,Z,#$01,L0B70A                ; bit 0: P0139
         BRSET   >FaultSet0E,Z,#$40,L0B70A                ; bit 6: P0138
-        BRSET   >MonFlags09D,Z,#$02,L0B70A               ; bit 1: P0138: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
+        BRSET   >ObdPriorFailSwitch,Z,#$02,L0B70A        ; bit 1: P0138: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
         BRSET   >O2MonFlags,Z,#$08,L0B70A                ; bit 3: P0137: per-cycle failure latch set by O2LowVoltMonitor, including on the first failure.
         BRSET   >FaultSet11,Z,#$02,L0B70A                ; bit 1: P0140
         BRCLR   >FaultSet12,Z,#$10,L0B710                ; bit 4: P0137
@@ -18578,7 +18578,7 @@ L0B72E:
         LDAA    >FaultSet0E,Z
         BITA    #$88
         BNE     L0B754
-        BRSET   >MonFlags09D,Z,#$01,L0B754               ; bit 0: P0158: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
+        BRSET   >ObdPriorFailSwitch,Z,#$01,L0B754        ; bit 0: P0158: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
         BRSET   >O2MonFlags,Z,#$04,L0B754                ; bit 2: P0157: per-cycle failure latch set by O2LowVoltMonitor, including on the first failure.
         BRSET   >FaultSet11,Z,#$04,L0B754                ; bit 2: P0160
         BRCLR   >FaultSet17,Z,#$40,L0B75A                ; bit 6: P0157
@@ -18866,7 +18866,7 @@ L0BA6A:
         BSET    <Scratch0,Z,#$50
         BSET    <Scratch1,Z,#$50
         BSET    >O2InactiveFlags,Z,#$C0                  ; bit 7: bank 1 closed loop held open (O2 inactive, diagnostic hold or new-vehicle mileage under O2NewMileageOpenMax); bit 6: bank 2 closed loop held open (as bit 7)
-        LDAA    <MonFlags09D,Z
+        LDAA    <ObdPriorFailSwitch,Z
         ANDA    #$03
         BNE     L0BAA0
         LDAA    >FaultSet0E,Z
@@ -21965,19 +21965,19 @@ PurgeDutyOutput:
         LDE     #$61A8
         LDAA    >PurgeDuty,Z
         BNE     L0D968
-        BCLRW   $086C,Z,#$2000
+        BCLRW   >IoDriver6C,Z,#$2000
         LDAA    #$02
         BRA     L0D974
 L0D968:
-        BSETW   $086C,Z,#$2000
+        BSETW   >IoDriver6C,Z,#$2000
         CMPA    #$64
         BCS     L0D97C
         LDAA    #$62
 L0D974:
-        BCLRW   $086C,Z,#$4000
+        BCLRW   >IoDriver6C,Z,#$4000
         BRA     L0D990
 L0D97C:
-        BSETW   $086C,Z,#$4000
+        BSETW   >IoDriver6C,Z,#$4000
         CMPA    #$02
         BCS     L0D98E
         CMPA    #$63
@@ -21994,8 +21994,8 @@ L0D990:
         ASLE
         ASLD
 L0D9A0:
-        STE     >IoDriver6C,Z
-        STD     $0850,Z
+        STE     >IoPurgePwmA,Z
+        STD     >IoPurgePwmB,Z
         RTS
 
 ;---------------------------------------------------------------------------------------------------
@@ -23136,7 +23136,7 @@ L0E7FE:
         LDAA    #$04
         STAA    $019B,Z
         JSR     DevPortChannel2
-        BRCLR   >IoOcChan0,Z,#$20,L0E838
+        BRCLR   >IoDriver6E,Z,#$20,L0E838                ; bit 5: generator field output on (word bit 13; ChargeControl, Isr_PIT)
         INC     >IdleMap32F,Z
         BNE     L0E838
         DEC     >IdleMap32F,Z
@@ -23275,10 +23275,10 @@ L0E980:
         BRSET   >FaultSet00,Z,#$08,L0E9B6                ; bit 3: fault row $0B, no P-code
         BRCLR   >IoInputs0,Z,#$04,L0E9B6                 ; bit 2: ASD relay output present, probably (AsdRelayCheck, the reference-event code)
         BRCLR   >IoCtl13,Z,#$20,L0E99A
-        BRCLR   >IoOcChan0,Z,#$20,L0E9B6
+        BRCLR   >IoDriver6E,Z,#$20,L0E9B6                ; bit 5: generator field output on (word bit 13; ChargeControl, Isr_PIT)
         BRA     L0E9A0
 L0E99A:
-        BRSET   >IoOcChan0,Z,#$20,L0E9B6
+        BRSET   >IoDriver6E,Z,#$20,L0E9B6                ; bit 5: generator field output on (word bit 13; ChargeControl, Isr_PIT)
 L0E9A0:
         BSET    >HwErrorFlags,Z,#$08
         LDAA    >FieldFaultDuty
@@ -23366,16 +23366,16 @@ L0EA76:
         BNE     L0EA96
         BRA     L0EA84
 L0EA7E:
-        BRSET   >IoOcChan0,Z,#$20,L0EA96
+        BRSET   >IoDriver6E,Z,#$20,L0EA96                ; bit 5: generator field output on (word bit 13; ChargeControl, Isr_PIT)
 L0EA84:
         INC     >FieldPwmCounter,Z
         BEQ     L0EA96
-        BSETW   >IoOcChan0,Z,#$2000
+        BSETW   >IoDriver6E,Z,#$2000                     ; IoDriver6E.5: generator field output on (word bit 13; ChargeControl, Isr_PIT)
         BSET    <ChargeMonFlags,Z,#$20                   ; bit 5: generator field output on (mirrors IoDriver6E bit 13; Isr_PIT, ChargeControl)
         BRA     L0EAA4
 L0EA96:
         CLR     >FieldPwmCounter,Z
-        BCLRW   >IoOcChan0,Z,#$2000
+        BCLRW   >IoDriver6E,Z,#$2000                     ; IoDriver6E.5: generator field output on (word bit 13; ChargeControl, Isr_PIT)
         BCLR    <ChargeMonFlags,Z,#$20                   ; bit 5: generator field output on (mirrors IoDriver6E bit 13; Isr_PIT, ChargeControl)
 L0EAA4:
         RTS

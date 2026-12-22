@@ -790,7 +790,7 @@
  "0838": "IoOcChan5",
  "0848": "IoFanPwmB",
  "084C": "IoTimer4C",
- "084E": "IoDriver6C",
+ "084E": "IoPurgePwmA",
  "0856": "IoInjector0",
  "0858": "IoInjector1",
  "085A": "IoInjector2",
@@ -806,5 +806,8 @@
  "05B2": "DecelTimer",
  "05CE": "DecelResumeTimer",
  "06B8": "O2SparkTrim1",
- "06B9": "O2SparkTrim2"
+ "06B9": "O2SparkTrim2",
+ "0850": "IoPurgePwmB",
+ "086C": "IoDriver6C",
+ "086E": "IoDriver6E"
 }

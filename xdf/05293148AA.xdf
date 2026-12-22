@@ -7000,8 +7000,8 @@
   </XDFAXIS>
  </XDFTABLE>
  <XDFTABLE uniqueid="0x1BC" flags="0x0">
-  <title>KnockNoiseLearnWeight</title>
-  <description>Filter weight of the learned knock noise level per rpm band (KnockNoiseLevel) $1F6B, 2D; inputs: EngineRpm</description>
+  <title>KnockMapThresholdRpm</title>
+  <description>C: MAP threshold versus EngineRpm; stored in KnockMapThreshold (KnockSample compares Map with it before the sensor check). Was named KnockNoiseLearnWeight, carried one table off. $1F6B, 2D; inputs: EngineRpm</description>
   <CATEGORYMEM index="0" category="11" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -7027,17 +7027,17 @@
   </XDFAXIS>
   <XDFAXIS id="z">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1F6E" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
-   <units>factor</units>
-   <decimalpl>3</decimalpl>
+   <units>kPa</units>
+   <decimalpl>1</decimalpl>
    <outputtype>1</outputtype>
-   <MATH equation="X/256">
+   <MATH equation="X/2.428">
     <VAR id="X" />
    </MATH>
   </XDFAXIS>
  </XDFTABLE>
  <XDFTABLE uniqueid="0x1BD" flags="0x0">
-  <title>KnockSensorCheckRpm</title>
-  <description>Minimum filtered knock signal for the sensor check (KnockSensorCheck) against engine rpm $1F79, 2D; inputs: EngineRpm</description>
+  <title>KnockNoiseFilterWeightRpm</title>
+  <description>C: old-sample coefficient for the learned background knock noise filter versus EngineRpm; stored in KnockNoiseFilterWeight. The complementary coefficient weights KnockSignal. Was named KnockSensorCheckRpm, carried one table off. $1F79, 2D; inputs: EngineRpm</description>
   <CATEGORYMEM index="0" category="11" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -7063,10 +7063,10 @@
   </XDFAXIS>
   <XDFAXIS id="z">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1F7C" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
-   <units />
-   <decimalpl>0</decimalpl>
+   <units>factor</units>
+   <decimalpl>3</decimalpl>
    <outputtype>1</outputtype>
-   <MATH equation="X">
+   <MATH equation="X/256">
     <VAR id="X" />
    </MATH>
   </XDFAXIS>
@@ -12528,8 +12528,8 @@
   </XDFAXIS>
  </XDFTABLE>
  <XDFTABLE uniqueid="0x24C" flags="0x0">
-  <title>KnockRetardMaxRpm</title>
-  <description>Limit of the per-cylinder knock retard (KnockCylRetardMax) against engine rpm $417E, 2D; inputs: EngineRpm</description>
+  <title>KnockSensorSignalMinRpm</title>
+  <description>C: lower filtered knock-signal threshold of the sensor check versus EngineRpm; stored in KnockSensorSignalMin. KnockSample raises a knock sensor error in HwErrorFlags (one bit per channel) when the filtered signal is below it or at/above KnockSignalMax. Was named KnockRetardMaxRpm; not a retard limit. $417E, 2D; inputs: EngineRpm</description>
   <CATEGORYMEM index="0" category="11" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -12555,10 +12555,10 @@
   </XDFAXIS>
   <XDFAXIS id="z">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x4181" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
-   <units>deg BTDC</units>
-   <decimalpl>1</decimalpl>
+   <units>V</units>
+   <decimalpl>2</decimalpl>
    <outputtype>1</outputtype>
-   <MATH equation="X/2">
+   <MATH equation="X/51">
     <VAR id="X" />
    </MATH>
   </XDFAXIS>

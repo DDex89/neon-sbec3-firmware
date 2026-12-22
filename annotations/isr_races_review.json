@@ -203,7 +203,7 @@
    "en": "Reviewed on 04887050: MisfireFaultRecord counts the record byte up (LDAB, INCB, ORAB #$80, STAB) while the PIT clear-codes path clears it ($1FC38): diagnostics only.",
    "ru": "Разобрано на 04887050: MisfireFaultRecord увеличивает байт записи (LDAB, INCB, ORAB #$80, STAB), а путь стирания кодов в PIT обнуляет его ($1FC38): только диагностика."
   },
-  "$086C@HardwareCheck": {
+  "IoDriver6C@HardwareCheck": {
    "en": "Reviewed on 04887050: an external output register above RAM. HardwareCheck compares it with $961B under mask $9E3F and, if it differs, rewrites the whole word; IRQ2 (PurgeDutyOutput) sets and clears bit 13, which the mask excludes. The rewrite also clears bit 13, and an IRQ2 change between the read and the write is lost. Happens only when the register has already been found wrong; purge output is off until the next IRQ2.",
    "ru": "Разобрано на 04887050: внешний выходной регистр выше ОЗУ. HardwareCheck сравнивает его с $961B по маске $9E3F и при расхождении переписывает всё слово; IRQ2 (PurgeDutyOutput) устанавливает и сбрасывает бит 13, который маска исключает. Перезапись также сбрасывает бит 13, а изменение в IRQ2 между чтением и записью теряется. Происходит только когда регистр уже найден неверным; выход продувки выключен до следующего IRQ2."
   },
@@ -223,11 +223,11 @@
    "en": "Reviewed on 05293148AA: O2 monitors set and clear bits with LDAB/ANDB or ORAB/STAB; the PIT clear-codes path (MonitorFlagsClear and related loops) clears it; a clear between the read and the store is undone (diagnostics only, same case as MonStatusEgrFlow).",
    "ru": "Разобрано на 05293148AA: мониторы O2 устанавливают и сбрасывают биты через LDAB/ANDB или ORAB/STAB; путь стирания кодов в PIT (MonitorFlagsClear и связанные циклы) обнуляет его; обнуление между чтением и записью отменяется (только диагностика, тот же случай, что MonStatusEgrFlow)."
   },
-  "MonFlags09D": {
+  "ObdPriorFailSwitch": {
    "en": "Reviewed on 05293148AA: O2HighVoltMonitor updates the byte with separate read and write; the PIT clear-codes path (MonitorFlagsClear and related loops) clears it; a clear between the read and the store is undone (diagnostics only, same case as MonStatusEgrFlow).",
    "ru": "Разобрано на 05293148AA: O2HighVoltMonitor обновляет байт раздельными чтением и записью; путь стирания кодов в PIT (MonitorFlagsClear и связанные циклы) обнуляет его; обнуление между чтением и записью отменяется (только диагностика, тот же случай, что MonStatusEgrFlow)."
   },
-  "MonFlags09E": {
+  "ObdPriorFailO2": {
    "en": "Reviewed on 05293148AA: O2LowVoltMonitor updates the byte with separate read and write; the PIT clear-codes path (MonitorFlagsClear and related loops) clears it; a clear between the read and the store is undone (diagnostics only, same case as MonStatusEgrFlow).",
    "ru": "Разобрано на 05293148AA: O2LowVoltMonitor обновляет байт раздельными чтением и записью; путь стирания кодов в PIT (MonitorFlagsClear и связанные циклы) обнуляет его; обнуление между чтением и записью отменяется (только диагностика, тот же случай, что MonStatusEgrFlow)."
   },

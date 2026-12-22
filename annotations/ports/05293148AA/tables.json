@@ -1303,11 +1303,11 @@
    "auto": false
   },
   "1F6B": {
-   "name": "KnockNoiseLearnWeight",
+   "name": "KnockMapThresholdRpm",
    "category": "Knock",
-   "desc": "Filter weight of the learned knock noise level per rpm band (KnockNoiseLevel)",
+   "desc": "C: MAP threshold versus EngineRpm; stored in KnockMapThreshold (KnockSample compares Map with it before the sensor check). Was named KnockNoiseLearnWeight, carried one table off.",
    "x": "rpm32",
-   "y": "mult256",
+   "y": "kpa",
    "auto": false
   },
   "1F85": {
@@ -1359,11 +1359,11 @@
    "z": "spark"
   },
   "417E": {
-   "name": "KnockRetardMaxRpm",
+   "name": "KnockSensorSignalMinRpm",
    "category": "Knock",
-   "desc": "Limit of the per-cylinder knock retard (KnockCylRetardMax) against engine rpm",
+   "desc": "C: lower filtered knock-signal threshold of the sensor check versus EngineRpm; stored in KnockSensorSignalMin. KnockSample raises a knock sensor error in HwErrorFlags (one bit per channel) when the filtered signal is below it or at/above KnockSignalMax. Was named KnockRetardMaxRpm; not a retard limit.",
    "x": "rpm32",
-   "y": "spark",
+   "y": "volt51",
    "auto": false
   },
   "2053": {
@@ -2319,11 +2319,11 @@
    "auto": false
   },
   "1F79": {
-   "name": "KnockSensorCheckRpm",
+   "name": "KnockNoiseFilterWeightRpm",
    "category": "Knock",
-   "desc": "Minimum filtered knock signal for the sensor check (KnockSensorCheck) against engine rpm",
+   "desc": "C: old-sample coefficient for the learned background knock noise filter versus EngineRpm; stored in KnockNoiseFilterWeight. The complementary coefficient weights KnockSignal. Was named KnockSensorCheckRpm, carried one table off.",
    "x": "rpm32",
-   "y": "raw",
+   "y": "mult256",
    "auto": false
   },
   "4247": {

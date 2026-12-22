@@ -919,7 +919,7 @@
  "0848": "IoFanPwmB",
  "084A": "IoTimer4A",
  "084C": "IoTimer4C",
- "084E": "IoDriver6C",
+ "084E": "IoPurgePwmA",
  "0856": "IoInjector0",
  "0858": "IoInjector1",
  "085A": "IoInjector2",
@@ -935,5 +935,8 @@
  "0878": "IoEvent78",
  "087A": "IoEvent7A",
  "06B8": "O2SparkTrim1",
- "06B9": "O2SparkTrim2"
+ "06B9": "O2SparkTrim2",
+ "0850": "IoPurgePwmB",
+ "086C": "IoDriver6C",
+ "086E": "IoDriver6E"
 }

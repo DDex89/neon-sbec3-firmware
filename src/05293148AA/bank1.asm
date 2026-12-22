@@ -6264,7 +6264,7 @@ L14096:
         CLR     >CalcEngine53B,Z
         CLR     >CalcEngine53C,Z
         CLR     $0362,Z
-        CLR     >PspSwitch667,Z
+        CLR     >IdleMonTimer,Z
         CLR     >PspSwitch668,Z
         CLR     >CalcEngine6C8,Z
         CLRW    >CalcEngine570,Z
@@ -7147,7 +7147,7 @@ L149E8:
 ;---------------------------------------------------------------------------------------------------
 VssMonitor:
         BRCLR   >EngineStateFlags,Z,#$80,L14ACE          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
-        BRCLR   >MonFlags09D,Z,#$10,L149FC               ; bit 4: P0500: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
+        BRCLR   >ObdPriorFailSwitch,Z,#$10,L149FC        ; bit 4: P0500: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
         BRSET   >MonitorDisableFlags,Z,#$04,L14ACE       ; bit 2: fuel level outside the monitor window (MonEnableFuelLow) (MonitorEnable; bit 3 in 05293190AC, which keeps the battery voltage condition here)
 L149FC:
         BRSET   >MonitorDisableFlags,Z,#$02,L14ACE       ; bit 1: barometric pressure below MonEnableBaroMin (altitude)
@@ -7183,8 +7183,8 @@ L14A60:
         STAA    >Vss65D,Z
         CMPA    >VssCheckCount
         BLS     L14AD6
-        BRSET   <MonFlags09D,Z,#$10,L14A82               ; bit 4: P0500: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
-        BSET    <MonFlags09D,Z,#$10                      ; bit 4: P0500: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
+        BRSET   <ObdPriorFailSwitch,Z,#$10,L14A82        ; bit 4: P0500: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
+        BSET    <ObdPriorFailSwitch,Z,#$10               ; bit 4: P0500: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
         BSET    >SwitchMonFlags,Z,#$10                   ; bit 4: P0500: per-cycle failure latch set by VssMonitor, including on the first failure.
         LDAB    $39BD
         LDAA    #$01
@@ -7212,7 +7212,7 @@ L14AA4:
 L14ABC:
         LDY     #$39BD
         JSR     ReportPass
-        BCLR    <MonFlags09D,Z,#$10                      ; bit 4: P0500: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
+        BCLR    <ObdPriorFailSwitch,Z,#$10               ; bit 4: P0500: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
         BCLR    >SwitchMonFlags,Z,#$10                   ; bit 4: P0500: per-cycle failure latch set by VssMonitor, including on the first failure.
         BRA     L14AD6
 L14ACE:
@@ -7739,7 +7739,7 @@ L1502E:
         BITB    $01,X
         LBEQ    L15080
         LDAA    $0F,X
-        ANDA    <MonFlags09D,Z
+        ANDA    <ObdPriorFailSwitch,Z
         BEQ     L15080
         LDAA    $15,X
         ANDA    $0760,Z
@@ -7756,8 +7756,8 @@ L1502E:
 L15060:
         LDAA    $0F,X
         COMA
-        ANDA    <MonFlags09D,Z
-        STAA    <MonFlags09D,Z
+        ANDA    <ObdPriorFailSwitch,Z
+        STAA    <ObdPriorFailSwitch,Z
         LDAA    $11,X
         COMA
         ANDA    >SwitchMonFlags,Z
@@ -7864,12 +7864,12 @@ L15180:
         STAA    E,Z
         LBRA    L15206
 L15196:
-        LDAA    <MonFlags09D,Z
+        LDAA    <ObdPriorFailSwitch,Z
         BITA    $0F,X
         BNE     L151D2
-        LDAA    <MonFlags09D,Z
+        LDAA    <ObdPriorFailSwitch,Z
         ORAA    $0F,X
-        STAA    <MonFlags09D,Z
+        STAA    <ObdPriorFailSwitch,Z
         LDAA    >SwitchMonFlags,Z
         ORAA    $11,X
         STAA    >SwitchMonFlags,Z
@@ -8009,7 +8009,7 @@ L1534A:
         LDAB    >Options0329
         BITB    $0B,X
         LBEQ    L153A4
-        LDAB    <MonFlags09E,Z
+        LDAB    <ObdPriorFailO2,Z
         BITB    $0E,X
         BEQ     L153A4
         LDAB    $014C,Z
@@ -8027,8 +8027,8 @@ L1534A:
         STAB    >O2MonFlags,Z
         LDAB    $0E,X
         COMB
-        ANDB    <MonFlags09E,Z
-        STAB    <MonFlags09E,Z
+        ANDB    <ObdPriorFailO2,Z
+        STAB    <ObdPriorFailO2,Z
         LDAB    $11,X
         COMB
         ANDB    $014C,Z
@@ -8143,11 +8143,11 @@ L154B6:
         COMB
         ANDB    $0771,Z
         STAB    $0771,Z
-        LDAB    <MonFlags09E,Z
+        LDAB    <ObdPriorFailO2,Z
         BITB    $0E,X
         BNE     L154F2
         ORAB    $0E,X
-        STAB    <MonFlags09E,Z
+        STAB    <ObdPriorFailO2,Z
         LDY     $04,X
         LDAB    $00,Y
         LDAA    #$01
@@ -8239,10 +8239,10 @@ L1559C:
         LDD     <EngineRpm,Z
         STD     >IdleDropRpmRef,Z
 L155A8:
-        LDAA    >PspSwitch667,Z
+        LDAA    >IdleMonTimer,Z
         ADDA    #$01
         SBCA    #$00
-        STAA    >PspSwitch667,Z
+        STAA    >IdleMonTimer,Z
         CMPA    >IdleMonDelay
         LBCS    L1563A
         LDD     <EngineRpm,Z
@@ -8261,8 +8261,8 @@ L155CA:
         CMPA    >IdleMonCount
         BCS     L15632
         BCLR    >IdleMonFlags,Z,#$80
-        BRSET   >MonFlags09D,Z,#$08,L15602               ; bit 3: P1294: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
-        BSET    <MonFlags09D,Z,#$08                      ; bit 3: P1294: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
+        BRSET   >ObdPriorFailSwitch,Z,#$08,L15602        ; bit 3: P1294: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
+        BSET    <ObdPriorFailSwitch,Z,#$08               ; bit 3: P1294: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
         BSET    >SwitchMonFlags,Z,#$08                   ; bit 3: P1294: idle rpm monitor: fault reported (IdleRpmMonitor)
         LDAA    #$01
         LDAB    $3DC3
@@ -8282,10 +8282,10 @@ L15616:
         LDAA    $3DC3
         JSR     FreezeFrameStore
 L1562A:
-        BCLR    <MonFlags09D,Z,#$08                      ; bit 3: P1294: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
+        BCLR    <ObdPriorFailSwitch,Z,#$08               ; bit 3: P1294: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
         BCLR    >SwitchMonFlags,Z,#$08                   ; bit 3: P1294: idle rpm monitor: fault reported (IdleRpmMonitor)
 L15632:
-        CLR     >PspSwitch667,Z
+        CLR     >IdleMonTimer,Z
         CLRW    >IdleDropRpmRef,Z
 L1563A:
         RTS
@@ -8640,21 +8640,21 @@ L15A22:
         CLR     >PnSwitchCounter,Z
 L15A2A:
         BRCLR   >PnSwitchMonFlags,Z,#$30,L15A74
-        BRCLR   >MonFlags09D,Z,#$40,L15A4A               ; bit 6: P1899: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
+        BRCLR   >ObdPriorFailSwitch,Z,#$40,L15A4A        ; bit 6: P1899: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
         BRSET   >SwitchMonFlags,Z,#$40,L15A74            ; bit 6: P1899: park/neutral switch monitor: fault reported (PnSwitchMonitor)
         BSET    >SwitchMonFlags,Z,#$40                   ; bit 6: P1899: park/neutral switch monitor: fault reported (PnSwitchMonitor)
         LDY     #$3CD3
         JSR     ReportFault
         BRA     L15A74
 L15A4A:
-        BSET    <MonFlags09D,Z,#$40                      ; bit 6: P1899: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
+        BSET    <ObdPriorFailSwitch,Z,#$40               ; bit 6: P1899: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
         BSET    >SwitchMonFlags,Z,#$40                   ; bit 6: P1899: park/neutral switch monitor: fault reported (PnSwitchMonitor)
         LDAA    #$01
         LDAB    $3CD3
         JSR     FreezeFrameCapture
         BRA     L15A74
 L15A5E:
-        BCLR    <MonFlags09D,Z,#$40                      ; bit 6: P1899: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
+        BCLR    <ObdPriorFailSwitch,Z,#$40               ; bit 6: P1899: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
         BCLR    >SwitchMonFlags,Z,#$40                   ; bit 6: P1899: park/neutral switch monitor: fault reported (PnSwitchMonitor)
         BRSET   >FaultMem0F,Z,#$04,L15A74                ; bit 2: P1899
         LDAA    $3CD3
@@ -8683,8 +8683,8 @@ L15A96:
         CMPA    <Count3s,Z
         BCC     L15AEA
         BSET    >SwitchMonFlags,Z,#$04                   ; bit 2: P0125: thermostat warm-up time exceeded: fault reported (ThermostatWarmCheck)
-        BRSET   >MonFlags09D,Z,#$04,L15AC6               ; bit 2: P0125: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
-        BSET    <MonFlags09D,Z,#$04                      ; bit 2: P0125: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
+        BRSET   >ObdPriorFailSwitch,Z,#$04,L15AC6        ; bit 2: P0125: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
+        BSET    <ObdPriorFailSwitch,Z,#$04               ; bit 2: P0125: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
         LDAA    #$01
         LDAB    $3D5F
         JSR     FreezeFrameCapture
@@ -8699,7 +8699,7 @@ L15AD0:
         JSR     FreezeFrameStore
 L15ADE:
         BCLR    >SwitchMonFlags,Z,#$04                   ; bit 2: P0125: thermostat warm-up time exceeded: fault reported (ThermostatWarmCheck)
-        BCLR    <MonFlags09D,Z,#$04                      ; bit 2: P0125: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
+        BCLR    <ObdPriorFailSwitch,Z,#$04               ; bit 2: P0125: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
 L15AE6:
         BSET    >CamCrankFlags,Z,#$40                    ; bit 6: thermostat warm-up fault reported (ThermostatWarmCheck)
 L15AEA:
@@ -9187,21 +9187,21 @@ L16022:
         CLR     >BrakeSwSeenTimer,Z
 L16026:
         BRCLR   >BrakeSwFlags,Z,#$30,L16070              ; bit 5: stop count reached (BrakeSwStopCount); bit 4: drive count reached (BrakeSwDriveCount)
-        BRCLR   >MonFlags09D,Z,#$20,L16046               ; bit 5: P0703: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
+        BRCLR   >ObdPriorFailSwitch,Z,#$20,L16046        ; bit 5: P0703: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
         BRSET   >SwitchMonFlags,Z,#$20,L16070            ; bit 5: P0703: brake switch monitor: fault reported (BrakeSwitchMonitor)
         BSET    >SwitchMonFlags,Z,#$20                   ; bit 5: P0703: brake switch monitor: fault reported (BrakeSwitchMonitor)
         LDY     #$3E4F
         JSR     ReportFault
         BRA     L16070
 L16046:
-        BSET    <MonFlags09D,Z,#$20                      ; bit 5: P0703: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
+        BSET    <ObdPriorFailSwitch,Z,#$20               ; bit 5: P0703: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
         BSET    >SwitchMonFlags,Z,#$20                   ; bit 5: P0703: brake switch monitor: fault reported (BrakeSwitchMonitor)
         LDAA    #$01
         LDAB    $3E4F
         JSR     FreezeFrameCapture
         BRA     L16070
 L1605A:
-        BCLR    <MonFlags09D,Z,#$20                      ; bit 5: P0703: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
+        BCLR    <ObdPriorFailSwitch,Z,#$20               ; bit 5: P0703: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
         BCLR    >SwitchMonFlags,Z,#$20                   ; bit 5: P0703: brake switch monitor: fault reported (BrakeSwitchMonitor)
         BRSET   >FaultMem12,Z,#$01,L16070                ; bit 0: P0703
         LDAA    $3E4F
@@ -10871,11 +10871,11 @@ L1735A:
         LDAB    >O2MonFlags,Z
         ORAB    $36,Y
         STAB    >O2MonFlags,Z
-        LDAB    <MonFlags09E,Z
+        LDAB    <ObdPriorFailO2,Z
         BITB    $37,Y
         BNE     L17384
         ORAB    $37,Y
-        STAB    <MonFlags09E,Z
+        STAB    <ObdPriorFailO2,Z
         LDX     $30,Y
         LDAB    $00,X
         LDAA    #$01
@@ -10889,14 +10889,14 @@ L17384:
         PULM    K,Y
         LDAB    $37,Y
         COMB
-        ANDB    <MonFlags09E,Z
-        STAB    <MonFlags09E,Z
+        ANDB    <ObdPriorFailO2,Z
+        STAB    <ObdPriorFailO2,Z
         BRA     L173B2
 L1739A:
         LDAB    $37,Y
         COMB
-        ANDB    <MonFlags09E,Z
-        STAB    <MonFlags09E,Z
+        ANDB    <ObdPriorFailO2,Z
+        STAB    <ObdPriorFailO2,Z
         LDAB    >FaultMem19,Z
         BITB    $38,Y
         BNE     L173B2
@@ -11787,7 +11787,7 @@ L17D28:
         CLRW    >TMSK1,Z
         BCLRW   >IoCfg18,Z,#$0020
         BCLRW   >IoIrqEnable,Z,#$0800                    ; IoIrqEnable.3: bus timer interrupt enable (word bit 11; PciTimeoutRestart sets it)
-        BCLRW   $086C,Z,#$1000
+        BCLRW   >IoDriver6C,Z,#$1000
         ANDP    #$FF1F
         BSET    <O2HeaterWork,Z,#$80
         BSET    <MonStatusO2Sensor4,Z,#$04
@@ -14871,8 +14871,8 @@ MonitorFlagsClear:
         CLR     >SwitchMonFlags,Z
         CLR     >O2MonFlags,Z
         CLR     >Tcc65C,Z
-        CLR     <MonFlags09D,Z
-        CLR     <MonFlags09E,Z
+        CLR     <ObdPriorFailSwitch,Z
+        CLR     <ObdPriorFailO2,Z
         RTS
 
 ;---------------------------------------------------------------------------------------------------
@@ -15659,8 +15659,8 @@ L1A460:
         STAA    >TccFailCount,Z
         CMPA    $2D00
         BCS     L1A4CE
-        BRSET   >MonFlags09D,Z,#$80,L1A49C               ; bit 7: P0740: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
-        BSET    <MonFlags09D,Z,#$80                      ; bit 7: P0740: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
+        BRSET   >ObdPriorFailSwitch,Z,#$80,L1A49C        ; bit 7: P0740: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
+        BSET    <ObdPriorFailSwitch,Z,#$80               ; bit 7: P0740: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
         BSET    >SwitchMonFlags,Z,#$80                   ; bit 7: P0740: torque converter clutch monitor: fault reported (TccMonitor)
         LDAA    #$01
         LDAB    $3E27
@@ -15675,7 +15675,7 @@ L1A49C:
 L1A4B0:
         BSET    >Tcc65C,Z,#$80
         BCLR    >SwitchMonFlags,Z,#$80                   ; bit 7: P0740: torque converter clutch monitor: fault reported (TccMonitor)
-        BCLR    <MonFlags09D,Z,#$80                      ; bit 7: P0740: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
+        BCLR    <ObdPriorFailSwitch,Z,#$80               ; bit 7: P0740: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
         BRSET   >FaultMem13,Z,#$10,L1A4CA                ; bit 4: P0740
         LDAA    $3E27
         JSR     FreezeFrameStore
@@ -17644,7 +17644,7 @@ L1B82E:
 ;---------------------------------------------------------------------------------------------------
 OutputTestOff:
         BCLR    >ControlFlags943,Z,#$10                  ; bit 4: ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip
-        BCLRW   >IoOcChan0,Z,#$C000
+        BCLRW   >IoDriver6E,Z,#$C000                     ; IoDriver6E.7: driver status, checked by HardwareCheck; IoDriver6E.6: driver status, checked by HardwareCheck
         RTS
 
 ;---------------------------------------------------------------------------------------------------
@@ -17992,7 +17992,7 @@ OcOutputsReset:
         BRSET   >EngineStateFlags,Z,#$80,L1BBEA          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
         PSHM    D
         CLRD
-        STD     $0824,Z
+        STD     >IoOcChan0,Z
         STD     >IoOcChan1,Z
         STD     >IoOcChan2,Z
         STD     >IoOcChan3,Z
@@ -20088,9 +20088,9 @@ L1D37C:
 L1D380:
         TST     >FaultListLast,Z
         BNE     L1D392
-        TST     <MonFlags09D,Z
+        TST     <ObdPriorFailSwitch,Z
         BNE     L1D392
-        TST     <MonFlags09E,Z
+        TST     <ObdPriorFailO2,Z
         BNE     L1D392
         BCLR    >MonData646,Z,#$04
 L1D392:
@@ -20155,9 +20155,9 @@ L1D428:
 L1D438:
         TST     >FaultListLast,Z
         BNE     L1D44C
-        TST     <MonFlags09D,Z
+        TST     <ObdPriorFailSwitch,Z
         BNE     L1D44C
-        TST     <MonFlags09E,Z
+        TST     <ObdPriorFailO2,Z
         BNE     L1D44C
         BCLR    >MilRequestFlags,Z,#$02
         BRA     L1D450
@@ -21281,7 +21281,7 @@ SpeedDampControl:
         BRCLR   >Options032E,#$40,L1E13A                 ; bit 6: speed damping spark on (SpeedDampOn)
         BRSET   >EventSparkFlags,Z,#$08,L1DFD2           ; bit 3: pairs with bit 7 (EventCorrections, EventSparkControl, SpeedDampControl)
         BRSET   >EventSparkFlags,Z,#$04,L1DFD2           ; bit 2: pairs with bit 6 (EventCorrections, EventSparkControl, SpeedDampControl)
-        BRSET   >MonFlags09D,Z,#$10,L1DFAE               ; bit 4: P0500: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
+        BRSET   >ObdPriorFailSwitch,Z,#$10,L1DFAE        ; bit 4: P0500: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
         BRCLR   >EquipmentFlags,Z,#$20,L1DF5E            ; bit 5: automatic transmission: set at reset with Options0324 bit 1, or by CcdReceive when the transmission module is seen on the bus
         BRSET   >FaultSet0D,Z,#$01,L1DF5E                ; bit 0: P1698
         BRSET   >BusFlags9CE,Z,#$01,L1DFAE

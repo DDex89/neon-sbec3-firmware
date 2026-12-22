@@ -10,12 +10,11 @@ cross-project documentation audit that stays there.
 
 ## Names and bits
 
-- [ ] Names left disputed by the aligned-code probe (owner: later). Family C $05AC
-  (KnockCylRetardMax) against reference KnockSensorCheck ($0DB3) and 04887050 KnockSensorSignalMin
-  (family C also reads it in KnockCylinderRetard); reference against family C: MonStatusO2Resp1/2
-  vs MonStatusO2Sensor1/2, IoDriver6E vs IoOcChan0, IdleMonTimer vs PspSwitch667, SwitchMonFlags vs
-  MonFlags09D. Details: [stock-128k-symbol-review.md](docs/en/stock-128k-symbol-review.md),
-  "Names carried by aligned code".
+- [x] Names left disputed by the aligned-code probe, resolved from each image's code (2026-12-22): C $05AC
+  KnockSensorSignalMin with the A/B knock lookup names on C; C MonStatusO2Sensor1/2 kept; IoDriver6E /
+  IoOcChan0 / IoDriver6C / IoPurgePwmA-B placed on A/B/C/05269854; C IdleMonTimer ($02D1); C
+  ObdPriorFailSwitch/O2 ($00B5/$00B6), SwitchMonFlags kept. Details:
+  [stock-128k-symbol-review.md](docs/en/stock-128k-symbol-review.md), "Names carried by aligned code".
 - [x] Meaning of O2TestFlags bit 2 (warm O2 no-activity test, confirmation phase) and EgrMonFlags bit 1 (failed
   EGR monitor result latched for the drive cycle) on families A/B; O2ResetFlags bits 7-0 as well (2026-12-22).
 - [x] ControlFlags943 bit 5 on family B: the TCC lock-up bit, as on A (same code) (2026-12-22).

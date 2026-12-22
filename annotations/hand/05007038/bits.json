@@ -128,7 +128,7 @@
  "Options0338": {
   "1": "brake switch, VSS and purge flow monitors variant"
  },
- "MonFlags09D": {
+ "ObdPriorFailSwitch": {
   "0": "P0158: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.",
   "1": "P0138: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.",
   "2": "P0125: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.",
@@ -138,7 +138,7 @@
   "6": "P1899: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.",
   "7": "P0740: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch."
  },
- "MonFlags09E": {
+ "ObdPriorFailO2": {
   "0": "P0133: prior failure latch used by the family C monitor. Paired result bit in O2MonFlags. MonitorFlagsClear clears the latch.",
   "1": "P0153: prior failure latch used by the family C monitor. Paired result bit in O2MonFlags. MonitorFlagsClear clears the latch.",
   "2": "P0157: prior failure latch used by the family C monitor. Paired result bit in O2MonFlags. MonitorFlagsClear clears the latch.",

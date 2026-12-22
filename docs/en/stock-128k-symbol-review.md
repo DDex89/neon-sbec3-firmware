@@ -188,4 +188,26 @@ it (neon 3d8d8c2, 66102e9 and the family C commit after them):
   (BusMsgFlags 1/2, EgrFlags2 2/4/7, EgrZeroFlags 2, EventSparkFlags 0/6/7, IoDriver6E 7, PciRxFlags 1-4,
   PurgeFlags2 5, PurgeFlowTestFlags2 6, SystemFlags945 2) are marked as not used. The cross-check reports
   none of these items any more.
+  Disputed names resolved (2026-12-22, from each image's own code):
+  - Family C $05AC is KnockSensorSignalMin, as on A/B: KnockSample compares the filtered knock signal of
+    each channel with it (below it, or at/above KnockSignalMax, raises the sensor error in HwErrorFlags);
+    nothing else reads it (the earlier note that KnockCylinderRetard reads it does not hold). C's knock
+    lookup block (KnockNoiseCalc) now carries the A/B names of 2026-11-26: tables $1F6B
+    KnockMapThresholdRpm, $1F79 KnockNoiseFilterWeightRpm, $417E KnockSensorSignalMinRpm (they were one
+    table off: KnockNoiseLearnWeight, KnockSensorCheckRpm, KnockRetardMaxRpm) and RAM $059E
+    KnockNoiseFilterWeight (was KnockNoiseLevel), $059F/$05A0 KnockNoiseUpperBound/LowerBound.
+  - MonStatusO2Sensor1/2 on C ($00BA/$00BB) stay: the ROM monitor table puts them on rows 7/8 with
+    P0135/P0155, as the reference's MonStatusO2Sensor1/2. The probe paired them with the reference's
+    MonStatusO2Resp1/2 only because C's AcClutchControl and ObdMonitorBits test these bytes where the
+    reference tests the response monitor bytes.
+  - IoDriver6E / IoOcChan0: on C $086E was named IoOcChan0, but it is the reference's IoDriver6E
+    (Reset writes $2000, ChargeControl, Isr_PIT, HardwareCheck); $0824, which Reset clears with
+    IoOcChan1-3, is IoOcChan0. Checking the same reset sequence showed that A, B, C and 05269854 had
+    IoDriver6C on $084E: $084E/$0850 are IoPurgePwmA/B (PurgeDutyOutput only, as in the reference) and
+    $086C is IoDriver6C (Reset, HardwareCheck, PurgeDutyOutput). $086E is IoDriver6E on all four.
+  - C $02D1 is IdleMonTimer (was PspSwitch667): IdleRpmMonitor and CalcEngineRpm use it as the
+    reference uses IdleMonTimer, IdleDropCount/IdleDropRpmRef follow it, and C has no PspSwitchMonitor.
+  - C $00B5/$00B6 are ObdPriorFailSwitch/ObdPriorFailO2 (were MonFlags09D/09E): the two-trip latches
+    that pair with SwitchMonFlags and O2MonFlags, the canonical names of
+    [diagnostic-symbol-canonicalization.md](diagnostic-symbol-canonicalization.md). SwitchMonFlags stays.
 Every image rebuilds byte for byte. Comments and operand names only.

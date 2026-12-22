@@ -218,7 +218,7 @@ SparkOcTime3     equ $0089        ; $F8089
 O2HeaterWork     equ $00AF        ; $F80AF
 O2HeaterTimer    equ $00B0        ; $F80B0
 O2Heater10C      equ $00B2        ; $F80B2
-MonFlags09D      equ $00B5        ; $F80B5
+ObdPriorFailSwitch equ $00B5        ; $F80B5
 ;                 bit 7: P0740: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
 ;                 bit 6: P1899: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
 ;                 bit 5: P0703: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
@@ -227,7 +227,7 @@ MonFlags09D      equ $00B5        ; $F80B5
 ;                 bit 2: P0125: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
 ;                 bit 1: P0138: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
 ;                 bit 0: P0158: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
-MonFlags09E      equ $00B6        ; $F80B6
+ObdPriorFailO2   equ $00B6        ; $F80B6
 ;                 bit 7: Meaning unverified for family C.
 ;                 bit 6: Meaning unverified for family C.
 ;                 bit 5: Meaning unverified for family C.
@@ -1187,7 +1187,7 @@ O2MonFlags       equ $02CF        ; $F82CF
 ;                 bit 1: P0153: per-cycle failure latch set by CatMonSwitchRatio, including on the first failure.
 ;                 bit 0: P0133: per-cycle failure latch set by CatMonSwitchRatio, including on the first failure.
 Tcc65C           equ $02D0        ; $F82D0
-PspSwitch667     equ $02D1        ; $F82D1
+IdleMonTimer     equ $02D1        ; $F82D1
 IdleMonFlags     equ $02D2        ; $F82D2
 IdleDropCount    equ $02D3        ; $F82D3
 IdleDropRpmRef   equ $02D4        ; $F82D4
@@ -1804,9 +1804,9 @@ O2IdleA4E        equ $059A        ; $F859A
 O2SensorReady2   equ $059B        ; $F859B
 RpmSpeedRatio    equ $059C        ; $F859C
 KnockMapThreshold equ $059D        ; $F859D
-KnockNoiseLevel  equ $059E        ; $F859E
-KnockNoiseDA6    equ $059F        ; $F859F
-KnockNoiseDA7    equ $05A0        ; $F85A0
+KnockNoiseFilterWeight equ $059E        ; $F859E
+KnockNoiseUpperBound equ $059F        ; $F859F
+KnockNoiseLowerBound equ $05A0        ; $F85A0
 KnockEventCount  equ $05A1        ; $F85A1
 KnockMapCount    equ $05A2        ; $F85A2
 KnockRetardMax   equ $05A3        ; $F85A3
@@ -1818,7 +1818,7 @@ KnockSampleDAF   equ $05A8        ; $F85A8
 KnockSampleDB0   equ $05A9        ; $F85A9
 KnockSampleDB1   equ $05AA        ; $F85AA
 KnockLearnCellIndex equ $05AB        ; $F85AB
-KnockCylRetardMax equ $05AC        ; $F85AC
+KnockSensorSignalMin equ $05AC        ; $F85AC
 TccMapDropFlags  equ $05AD        ; $F85AD
 TccApplyTimer    equ $05AE        ; $F85AE
 TccMapRef        equ $05AF        ; $F85AF
@@ -2232,6 +2232,7 @@ IoBusStatus      equ $081A        ; $F881A
 IoBusStatusL     equ $081B        ; $F881B
 ;                 bit 7: tested by BusTxStart before a byte is sent
 IoCfg1C          equ $081C        ; $F881C
+IoOcChan0        equ $0824        ; $F8824
 IoOcChan1        equ $0828        ; $F8828
 IoOcChan2        equ $082C        ; $F882C
 IoOcChan3        equ $0830        ; $F8830
@@ -2241,7 +2242,8 @@ IoFanPwmA        equ $0842        ; $F8842
 IoFanPwmB        equ $0848        ; $F8848
 IoTimer4A        equ $084A        ; $F884A
 IoTimer4C        equ $084C        ; $F884C
-IoDriver6C       equ $084E        ; $F884E
+IoPurgePwmA      equ $084E        ; $F884E
+IoPurgePwmB      equ $0850        ; $F8850
 IoInjector0      equ $0856        ; $F8856
 IoInjector1      equ $0858        ; $F8858
 IoInjector2      equ $085A        ; $F885A
@@ -2255,7 +2257,11 @@ IoDriver62       equ $0862        ; $F8862
 IoDriver68       equ $0866        ; $F8866
 ;                 bit 5: fan output on (word bit 13; output test)
 IoCfg1E          equ $0868        ; $F8868
-IoOcChan0        equ $086E        ; $F886E
+IoDriver6C       equ $086C        ; $F886C
+IoDriver6E       equ $086E        ; $F886E
+;                 bit 7: driver status, checked by HardwareCheck
+;                 bit 6: driver status, checked by HardwareCheck
+;                 bit 5: generator field output on (word bit 13; ChargeControl, Isr_PIT)
 IoEvent70        equ $0870        ; $F8870
 IoEvent72        equ $0872        ; $F8872
 IoEvent74        equ $0874        ; $F8874

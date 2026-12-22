@@ -534,6 +534,24 @@
    "x": "raw",
    "y": "raw",
    "desc": "As PurgeDutyClosed, selected with the throttle closed by Options0330 bit 2 (bit 3 while ThrottleState bit 0, idle, is set); same role as 05293190AC $1AA5"
+  },
+  "1F6B": {
+   "name": "KnockMapThresholdRpm",
+   "desc": "C: MAP threshold versus EngineRpm; stored in KnockMapThreshold (KnockSample compares Map with it before the sensor check). Was named KnockNoiseLearnWeight, carried one table off.",
+   "y": "kpa",
+   "x": "rpm32"
+  },
+  "1F79": {
+   "name": "KnockNoiseFilterWeightRpm",
+   "desc": "C: old-sample coefficient for the learned background knock noise filter versus EngineRpm; stored in KnockNoiseFilterWeight. The complementary coefficient weights KnockSignal. Was named KnockSensorCheckRpm, carried one table off.",
+   "y": "mult256",
+   "x": "rpm32"
+  },
+  "417E": {
+   "name": "KnockSensorSignalMinRpm",
+   "desc": "C: lower filtered knock-signal threshold of the sensor check versus EngineRpm; stored in KnockSensorSignalMin. KnockSample raises a knock sensor error in HwErrorFlags (one bit per channel) when the filtered signal is below it or at/above KnockSignalMax. Was named KnockRetardMaxRpm; not a retard limit.",
+   "y": "volt51",
+   "x": "rpm32"
   }
  }
 }

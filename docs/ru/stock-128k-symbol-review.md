@@ -253,4 +253,27 @@ IRQ и завершение полного кадра остаются откр�
   ни одна команда (BusMsgFlags 1/2, EgrFlags2 2/4/7, EgrZeroFlags 2, EventSparkFlags 0/6/7, IoDriver6E 7,
   PciRxFlags 1-4, PurgeFlags2 5, PurgeFlowTestFlags2 6, SystemFlags945 2), помечены как неиспользуемые.
   Перекрёстная проверка больше не сообщает ни об одном из этих пунктов.
+  Спорные имена решены (22.12.2026, по коду каждого образа):
+  - $05AC семейства C — KnockSensorSignalMin, как на A/B: KnockSample сравнивает с ним отфильтрованный
+    сигнал детонации каждого канала (ниже него или на/выше KnockSignalMax — ошибка датчика в
+    HwErrorFlags); больше никто его не читает (прежнее замечание, что его читает KnockCylinderRetard,
+    неверно). Блок выборок детонации C (KnockNoiseCalc) получил имена A/B от 26.11.2026: таблицы $1F6B
+    KnockMapThresholdRpm, $1F79 KnockNoiseFilterWeightRpm, $417E KnockSensorSignalMinRpm (были сдвинуты
+    на одну таблицу: KnockNoiseLearnWeight, KnockSensorCheckRpm, KnockRetardMaxRpm) и RAM $059E
+    KnockNoiseFilterWeight (было KnockNoiseLevel), $059F/$05A0 KnockNoiseUpperBound/LowerBound.
+  - MonStatusO2Sensor1/2 на C ($00BA/$00BB) остаются: таблица мониторов в ROM ставит их в строки 7/8 с
+    P0135/P0155, как MonStatusO2Sensor1/2 эталона. Проба сопоставила их с MonStatusO2Resp1/2 эталона
+    только потому, что AcClutchControl и ObdMonitorBits на C проверяют эти байты там, где эталон
+    проверяет байты монитора отклика.
+  - IoDriver6E / IoOcChan0: на C $086E называлось IoOcChan0, а это IoDriver6E эталона (Reset пишет $2000,
+    ChargeControl, Isr_PIT, HardwareCheck); $0824, который Reset очищает вместе с IoOcChan1-3, —
+    IoOcChan0. Сверка той же последовательности сброса показала, что на A, B, C и 05269854 имя IoDriver6C
+    стояло на $084E: $084E/$0850 — IoPurgePwmA/B (только PurgeDutyOutput, как в эталоне), а $086C —
+    IoDriver6C (Reset, HardwareCheck, PurgeDutyOutput). $086E — IoDriver6E на всех четырёх.
+  - $02D1 на C — IdleMonTimer (было PspSwitch667): IdleRpmMonitor и CalcEngineRpm используют его так же,
+    как эталон использует IdleMonTimer, за ним идут IdleDropCount/IdleDropRpmRef, а PspSwitchMonitor на C
+    нет.
+  - $00B5/$00B6 на C — ObdPriorFailSwitch/ObdPriorFailO2 (были MonFlags09D/09E): защёлки второй поездки
+    в паре с SwitchMonFlags и O2MonFlags, канонические имена из
+    [diagnostic-symbol-canonicalization.md](diagnostic-symbol-canonicalization.md). SwitchMonFlags остаётся.
 Все образы собираются байт в байт. Меняются только комментарии и имена операндов.

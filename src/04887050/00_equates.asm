@@ -1702,7 +1702,8 @@ IoOcChan5        equ $0838        ; $F8838
 IoFanPwmB        equ $0848        ; $F8848
 IoTimer4A        equ $084A        ; $F884A
 IoTimer4C        equ $084C        ; $F884C
-IoDriver6C       equ $084E        ; $F884E
+IoPurgePwmA      equ $084E        ; $F884E
+IoPurgePwmB      equ $0850        ; $F8850
 IoInjector0      equ $0856        ; $F8856
 IoInjector1      equ $0858        ; $F8858
 IoInjector2      equ $085A        ; $F885A
@@ -1715,6 +1716,11 @@ IoDriver62       equ $0862        ; $F8862
 ;                 bit 5: leak detection pump solenoid on (word bit 13)
 IoDriver68       equ $0866        ; $F8866
 ;                 bit 5: fan output on (word bit 13; output test)
+IoDriver6C       equ $086C        ; $F886C
+IoDriver6E       equ $086E        ; $F886E
+;                 bit 7: driver status, checked by HardwareCheck
+;                 bit 6: driver status, checked by HardwareCheck
+;                 bit 5: generator field output on (word bit 13; ChargeControl, Isr_PIT)
 IoEvent70        equ $0870        ; $F8870
 IoEvent72        equ $0872        ; $F8872
 IoEvent74        equ $0874        ; $F8874

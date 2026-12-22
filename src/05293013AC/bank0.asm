@@ -8083,7 +8083,7 @@ L0543A:
         BGT     L0546C
         LDAA    #$04
         STAA    $068A,Z
-        BRCLR   $086E,Z,#$20,L0546C
+        BRCLR   >IoDriver6E,Z,#$20,L0546C                ; bit 5: generator field output on (word bit 13; ChargeControl, Isr_PIT)
         INC     >IdleMap32F,Z
         BNE     L0546C
         DEC     >IdleMap32F,Z
@@ -8314,7 +8314,7 @@ L056D6:
         SUBA    >ChargeTargetVolts,Z
         BNE     L056E4
 L056DC:
-        BRCLR   $086E,Z,#$20,L0570A
+        BRCLR   >IoDriver6E,Z,#$20,L0570A                ; bit 5: generator field output on (word bit 13; ChargeControl, Isr_PIT)
         BRA     L05716
 L056E4:
         LDAB    #$0E
@@ -8338,11 +8338,11 @@ L05704:
         ANDB    >PitTickCounter,Z
         BNE     L05716
 L0570A:
-        BSETW   $086E,Z,#$2000
+        BSETW   >IoDriver6E,Z,#$2000                     ; IoDriver6E.5: generator field output on (word bit 13; ChargeControl, Isr_PIT)
         BSET    >ChargeMonFlags,Z,#$20                   ; bit 5: generator field output on (mirrors IoDriver6E bit 13; Isr_PIT, ChargeControl)
         BRA     L05720
 L05716:
-        BCLRW   $086E,Z,#$2000
+        BCLRW   >IoDriver6E,Z,#$2000                     ; IoDriver6E.5: generator field output on (word bit 13; ChargeControl, Isr_PIT)
         BCLR    >ChargeMonFlags,Z,#$20                   ; bit 5: generator field output on (mirrors IoDriver6E bit 13; Isr_PIT, ChargeControl)
 L05720:
         RTS
@@ -18563,9 +18563,9 @@ L0CA26:
         STD     $086A,Z
         CLR     >PurgeDuty,Z
         LDD     #$961B
-        STD     $086C,Z
+        STD     >IoDriver6C,Z
         LDD     #$2000
-        STD     $086E,Z
+        STD     >IoDriver6E,Z
         LDE     #$0000
         STE     >IoOcChan0,Z
         STE     >IoOcChan1,Z
@@ -18585,9 +18585,9 @@ L0CB34:
         STD     >IoTimer4C,Z
 L0CB42:
         LDD     #$61A8
-        STD     >IoDriver6C,Z
+        STD     >IoPurgePwmA,Z
         LDD     #$61A8
-        STD     $0850,Z
+        STD     >IoPurgePwmB,Z
         TZX
         TZY
         LDX     #$813A
@@ -19389,7 +19389,7 @@ L0D4E6:
         CLRW    >IoInjector3,Z
         CLRW    >IoInjector4,Z
         CLRW    >IoInjector5,Z
-        BCLRW   $086E,Z,#$2000
+        BCLRW   >IoDriver6E,Z,#$2000                     ; IoDriver6E.5: generator field output on (word bit 13; ChargeControl, Isr_PIT)
         LDD     #$FFFF
         STD     >TR0,Z
         STD     >ControlFlags943,Z
@@ -19964,12 +19964,12 @@ L0DBAC:
         BEQ     L0DBD6
         CMPA    #$14
         BEQ     L0DBD6
-        LDD     $086C,Z
+        LDD     >IoDriver6C,Z
         ANDD    #$9E3F
         CPD     #$961B
         BEQ     L0DBD6
         LDD     #$961B
-        STD     $086C,Z
+        STD     >IoDriver6C,Z
         LDE     #$0054
         STE     >HwCheckCode,Z
 L0DBD6:
@@ -19978,12 +19978,12 @@ L0DBD6:
         BEQ     L0DBFE
         CMPA    #$14
         BEQ     L0DBFE
-        BRCLR   $086E,Z,#$DE,L0DBEA
+        BRCLR   >IoDriver6E,Z,#$DE,L0DBEA                ; bit 7: driver status, checked by HardwareCheck; bit 6: driver status, checked by HardwareCheck
         BRA     L0DBF0
 L0DBEA:
         BRCLR   $086F,Z,#$3F,L0DBFE
 L0DBF0:
-        BCLRW   $086E,Z,#$DE3F
+        BCLRW   >IoDriver6E,Z,#$DE3F                     ; IoDriver6E.7: driver status, checked by HardwareCheck; IoDriver6E.6: driver status, checked by HardwareCheck
         LDE     #$0055
         STE     >HwCheckCode,Z
 L0DBFE:
@@ -22778,19 +22778,19 @@ PurgeDutyOutput:
         LDE     #$61A8
         LDAA    >PurgeDuty,Z
         BNE     L0F9C0
-        BCLRW   $086C,Z,#$2000
+        BCLRW   >IoDriver6C,Z,#$2000
         LDAA    #$02
         BRA     L0F9CC
 L0F9C0:
-        BSETW   $086C,Z,#$2000
+        BSETW   >IoDriver6C,Z,#$2000
         CMPA    #$64
         BCS     L0F9D4
         LDAA    #$62
 L0F9CC:
-        BCLRW   $086C,Z,#$4000
+        BCLRW   >IoDriver6C,Z,#$4000
         BRA     L0F9E8
 L0F9D4:
-        BSETW   $086C,Z,#$4000
+        BSETW   >IoDriver6C,Z,#$4000
         CMPA    #$02
         BCS     L0F9E6
         CMPA    #$63
@@ -22807,8 +22807,8 @@ L0F9E8:
         ASLE
         ASLD
 L0F9F8:
-        STE     >IoDriver6C,Z
-        STD     $0850,Z
+        STE     >IoPurgePwmA,Z
+        STD     >IoPurgePwmB,Z
         RTS
 
 ;---------------------------------------------------------------------------------------------------

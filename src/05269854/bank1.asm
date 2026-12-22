@@ -5180,12 +5180,12 @@ L1375A:
         BRA     L1376A
 L1376A:
         BCLR    >ControlFlags943,Z,#$10                  ; bit 4: ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip
-        BCLRW   $086E,Z,#$C000
+        BCLRW   >IoDriver6E,Z,#$C000                     ; IoDriver6E.7: driver status, checked by HardwareCheck; IoDriver6E.6: driver status, checked by HardwareCheck
         BRSET   >MainLoopCounter,Z,#$80,L13782
-        BSETW   $086E,Z,#$2000
+        BSETW   >IoDriver6E,Z,#$2000                     ; IoDriver6E.5: generator field output on (word bit 13; ChargeControl, Isr_PIT)
         BRA     L13788
 L13782:
-        BCLRW   $086E,Z,#$2000
+        BCLRW   >IoDriver6E,Z,#$2000                     ; IoDriver6E.5: generator field output on (word bit 13; ChargeControl, Isr_PIT)
 L13788:
         RTS
 
@@ -10703,7 +10703,7 @@ L17572:
         CLRW    >TMSK1,Z
         BCLRW   >IoCfg18,Z,#$0020
         BCLRW   >IoIrqEnable,Z,#$0800                    ; IoIrqEnable.3: bus timer interrupt enable (word bit 11; PciTimeoutRestart sets it)
-        BCLRW   $086C,Z,#$1000
+        BCLRW   >IoDriver6C,Z,#$1000
         ANDP    #$FF1F
         BSET    <O2HeaterWork,Z,#$80
         BSET    $AF,Z,#$04
@@ -15594,9 +15594,9 @@ L1AA34:
         LDY     #$3573
         JSR     ReportFault
 L1AA46:
-        LDE     $086E,Z
+        LDE     >IoDriver6E,Z
         EORE    #$2000
-        STE     $086E,Z
+        STE     >IoDriver6E,Z
         LDE     #$001E
         JSR     DelayLoop
         LDAB    #$23
@@ -15609,14 +15609,14 @@ L1AA6A:
 L1AA70:
         DECB
         BNE     L1AA5C
-        LDE     $086E,Z
+        LDE     >IoDriver6E,Z
         EORE    #$2000
-        STE     $086E,Z
+        STE     >IoDriver6E,Z
         BRA     L1AA90
 L1AA82:
-        LDE     $086E,Z
+        LDE     >IoDriver6E,Z
         EORE    #$2000
-        STE     $086E,Z
+        STE     >IoDriver6E,Z
         BRA     L1AAA2
 L1AA90:
         BRSET   >FaultSet00,Z,#$08,L1AAA2                ; bit 3: fault row $0B, no P-code
