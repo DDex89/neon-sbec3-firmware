@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Strict read-only research geometry, including the separately inventoried condition list."""
+"""Strict read-only research geometry, including the separately inventoried condition list and the
+two structures that are not 2D tables: KnockRpmSteps (word list) and FaultTable (fault rows). Those two
+are optional (the CAL81 snapshot has neither), but when present each must match its geometry."""
 import argparse
 import json
 from pathlib import Path
@@ -10,9 +12,45 @@ from research_xdf_geometry_05269854 import compare, observed, geometry
 BASE = Path(__file__).resolve().parents[1] / 'docs/en'
 TITLE = 'CondList2FF1'
 HEADER = '2FF1'
+ROM = Path(__file__).resolve().parents[1] / 'roms/05269854.bin'
+# Structures outside the 2D-table manifest, with the ROM evidence for their size:
+# KnockRpmSteps: KnockThresholdCalc and KnockCylinderRetard walk it with AIX #2 up to CPX #$1C7D
+# (37 7C 1C 7D, twice), so 5 words from $1C75, ascending. FaultTable: 10-byte rows whose first
+# byte is the row index, 0 to 207, and the byte after the last row is not 208.
+SPECIALS = [('KnockRpmSteps', 0x1C75, 5, 2), ('FaultTable', 0x3505, 208, 10)]
 
 
-def check(root, tables, layout):
+def rom_evidence(rom):
+    errors = []
+    if rom.count(bytes.fromhex('377C1C7D')) != 2:
+        errors.append('KnockRpmSteps end bound CPX #$1C7D not found twice')
+    words = [int.from_bytes(rom[0x1C75 + 2 * i:0x1C77 + 2 * i], 'big') for i in range(5)]
+    if words != sorted(set(words)):
+        errors.append('KnockRpmSteps words not strictly ascending')
+    if any(rom[0x3505 + 10 * r] != r for r in range(208)) or rom[0x3505 + 2080] == 208:
+        errors.append('FaultTable row index bytes do not give 208 rows')
+    return errors
+
+
+def special(root, title, address, rows, cols):
+    nodes = [n for n in root.findall('XDFTABLE') if n.findtext('title') == title]
+    if not nodes:
+        return False
+    if len(nodes) != 1:
+        raise ValueError('expected at most one %s node' % title)
+    axes = {a.get('id'): a for a in nodes[0].findall('XDFAXIS')}
+    if set(axes) != {'x', 'y', 'z'}:
+        raise ValueError('invalid %s axes' % title)
+    for k, n in [('x', cols), ('y', rows)]:
+        if axes[k].findall('EMBEDDEDDATA') or int(axes[k].findtext('indexcount', '-1')) != n:
+            raise ValueError('invalid %s display axis %s' % (title, k))
+    data = axes['z'].findall('EMBEDDEDDATA')
+    if len(data) != 1 or observed(data[0]) != geometry(address, 8, rows, cols, 0, 0, 0):
+        raise ValueError('%s storage geometry mismatch' % title)
+    return True
+
+
+def check(root, tables, layout, rom=None):
     ordinary = compare(root, tables)
     errors = []
     records = [r for r in layout['conditionLists'] if r['address'] == HEADER]
@@ -41,12 +79,22 @@ def check(root, tables, layout):
             raise ValueError('condition-list storage geometry mismatch')
         if any(len(a.findall('MATH')) != 1 or a.find('MATH').get('equation') != 'X' for a in axes):
             raise ValueError('condition-list raw equation mismatch')
-        if ordinary['extra'] != [{'title': TITLE, 'zAddress': hex(address)}]:
+        declared = [{'title': TITLE, 'zAddress': hex(address)}]
+        present = []
+        for title, at, n_rows, n_cols in SPECIALS:
+            if special(root, title, at, n_rows, n_cols):
+                declared.append({'title': title, 'zAddress': hex(at)})
+                present.append(title)
+        key = lambda e: e['zAddress']
+        if sorted(ordinary['extra'], key=key) != sorted(declared, key=key):
             raise ValueError('unexpected extra table inventory')
+        if rom is not None and present:
+            errors.extend(rom_evidence(rom))
     except (ValueError, TypeError, KeyError) as exc:
         errors.append(str(exc))
     ok = ordinary['matched'] == ordinary['expected'] and not ordinary['missing'] and not ordinary['errors'] and not errors
-    return {'pass': ok, 'ordinary': ordinary, 'condition_list': {'expected': 1, 'observed': len(candidates), 'errors': errors}, 'scope': 'research geometry only; not release approval'}
+    return {'pass': ok, 'ordinary': ordinary, 'condition_list': {'expected': 1, 'observed': len(candidates), 'errors': errors},
+            'declared_structures': [t for t, *_ in SPECIALS], 'scope': 'research geometry only; not release approval'}
 
 
 def main():
@@ -54,8 +102,10 @@ def main():
     p.add_argument('xdf', type=Path)
     p.add_argument('--manifest', type=Path, default=BASE/'05269854-calibration-discovery-24-geometry.json')
     p.add_argument('--layout', type=Path, default=BASE/'05269854-calibration-discovery-21-layout.json')
+    p.add_argument('--rom', type=Path, default=ROM)
     args = p.parse_args()
-    result = check(ET.parse(args.xdf).getroot(), json.loads(args.manifest.read_text(encoding='utf-8')), json.loads(args.layout.read_text(encoding='utf-8')))
+    result = check(ET.parse(args.xdf).getroot(), json.loads(args.manifest.read_text(encoding='utf-8')), json.loads(args.layout.read_text(encoding='utf-8')),
+                   args.rom.read_bytes())
     print(json.dumps(result, indent=2))
     return 0 if result['pass'] else 1
 

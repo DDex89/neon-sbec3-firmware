@@ -4,7 +4,7 @@ import copy
 import json
 from pathlib import Path
 from xml.etree import ElementTree as ET
-from research_xdf_full_geometry_05269854 import BASE, TITLE, check
+from research_xdf_full_geometry_05269854 import BASE, ROM, SPECIALS, TITLE, check
 
 
 def main():
@@ -36,6 +36,30 @@ def main():
     reject('wrong label index', lambda r,n,a: a['y'].find('LABEL').set('index','9'))
     reject('wrong raw equation', lambda r,n,a: a['z'].find('MATH').set('equation','X+1'))
     reject('missing ordinary table', lambda r,n,a: r.remove(next(t for t in r.findall('XDFTABLE') if t is not n)))
+    # declared structures outside the manifest (present in the generated candidate, absent in CAL81)
+    titles = {t.findtext('title') for t in root.findall('XDFTABLE')}
+    rom = ROM.read_bytes()
+    for title, *_ in SPECIALS:
+        if title not in titles:
+            continue
+        assert check(root, tables, layout, rom)['pass'], title
+        def special(name, mutate, title=title):
+            candidate = copy.deepcopy(root)
+            node = next(t for t in candidate.findall('XDFTABLE') if t.findtext('title') == title)
+            mutate(candidate, node, {a.get('id'): a for a in node.findall('XDFAXIS')})
+            assert not check(candidate, tables, layout, rom)['pass'], name
+            checks.append(name)
+        special(title + ' duplicate', lambda r,n,a: r.append(copy.deepcopy(n)))
+        special(title + ' wrong address', lambda r,n,a: a['z'].find('EMBEDDEDDATA').set('mmedaddress', '0x10'))
+        special(title + ' wrong row count', lambda r,n,a: a['z'].find('EMBEDDEDDATA').set('mmedrowcount', '4'))
+        special(title + ' wrong display count', lambda r,n,a: setattr(a['y'].find('indexcount'), 'text', '3'))
+    if any(t in titles for t, *_ in SPECIALS):
+        broken = bytearray(rom); broken[0x3505 + 10 * 7] = 0
+        assert not check(root, tables, layout, bytes(broken))['pass']
+        checks.append('ROM evidence: FaultTable row index broken')
+        broken = bytearray(rom); broken[0x1C77] = 0
+        assert not check(root, tables, layout, bytes(broken))['pass']
+        checks.append('ROM evidence: KnockRpmSteps not ascending')
     print(json.dumps({'passed':len(checks),'checks':checks},indent=2))
 
 

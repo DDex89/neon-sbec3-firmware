@@ -11,7 +11,7 @@ this candidate is not approved for flashing.
 | Check | Result |
 |---|---|
 | All 37 published entries | present at the same address with the same title |
-| `tools/research_xdf_full_geometry_05269854.py` | 347 of 347 manifest tables match; fails only on three extra tables: KnockRpmSteps, CondList2FF1, FaultTable (below) |
+| `tools/research_xdf_full_geometry_05269854.py` | passes: 347 of 347 manifest tables match; CondList2FF1, KnockRpmSteps and FaultTable are the declared extras, geometry and ROM evidence checked |
 | `tools/research_xdf_envelope_05269854.py` | no errors |
 | `tools/xdfcheck.py build/05269854.bin` | 432 elements, 0 errors, 0 warnings |
 
@@ -22,9 +22,14 @@ the 19 tables reached indirectly; the 19 still carry generic Tab2D_ names and un
 
 Open before it can replace the published XDF:
 
-1. **Tables outside the manifest.** `KnockRpmSteps` ($1C75), `CondList2FF1` ($2FF2) and `FaultTable`
-   ($3505) are not in the 2D-table manifest, so the strict geometry check counts them as extra; extend
-   the manifest or the check, or keep them out of the research comparison.
+1. **Tables outside the manifest**: done 2026-12-22. The full-geometry check now declares the two
+   structures that are not 2D tables, next to CondList2FF1. They are optional, so the CAL81 snapshot
+   still passes, but when present each must have exactly its geometry:
+   - `KnockRpmSteps`: 5 words at $1C75. KnockThresholdCalc and KnockCylinderRetard walk the list up to
+     `CPX #$1C7D`, an instruction found twice in the ROM; the words are ascending.
+   - `FaultTable`: 208 rows of 10 bytes at $3505. The first byte of each row is its index, 0 to 207.
+   `tools/test_research_xdf_full_geometry_05269854.py` covers both structures with 10 rejection cases
+   on the candidate: duplicate, wrong address, row count, display count and broken ROM evidence.
 2. **Names and units**: done 2026-12-22. All 40 tables that still had generic `Tab2D_` names are now named, together with the same tables on 04887050 and 05293013AC, read from each image's code. This covers the 21 indirect tables and the 19 that are read directly:
    - O2 offsets O2OffsetLean1/Rich1/Lean2/Rich2 from descriptors $8714/$878C. The O2 offset timer that drives them starts at 0 here, so they have no effect in this calibration.
    - Reset start values O2StartTimerCoolant, O2OffsetTimerCoolant, O2DownDelayCoolant and O2SlowDelayCoolant.

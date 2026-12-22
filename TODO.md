@@ -64,8 +64,8 @@ cross-project documentation audit that stays there.
   behavior. Establish the exact-ROM EEPROM restore and persistence mapping.
 - [ ] The published XDF has 37 entries. A candidate generated entirely by tools/xdf.py (428 elements)
   matches all 347 manifest tables with no raw entries ([05269854-generated-xdf-candidate.md](docs/en/05269854-generated-xdf-candidate.md));
-  before it replaces the published XDF: decide on KnockRpmSteps, CondList2FF1 and FaultTable outside
-  the manifest, open it in TunerPro. The tables with generic names (all 40 on 05269854, 04887050 and
+  before it replaces the published XDF: open it in TunerPro. KnockRpmSteps and FaultTable outside
+  the manifest are now declared in the full-geometry check (with CondList2FF1), 2026-12-22. The tables with generic names (all 40 on 05269854, 04887050 and
   05293013AC, the 19 indirect ones included) were named on 2026-12-22.
 - [x] Generic table names in the other images (2026-12-22): family C (27), 05293190AC (20, carried
   to 05269833AH/AI/34AJ), and the 05269833-only tables (hand files, new annotations/hand/05269833AI
