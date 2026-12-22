@@ -7392,6 +7392,23 @@
    "row_size": 4,
    "monitors": 126982,
    "desc": "Option bit of each OBD monitor row: sets bit 7 of the row's status byte when the option bit is set; ObdMonitorMain runs only rows with bit 7 set"
+  },
+  "171A6": {
+   "name": "EepromReadbackList",
+   "kind": "words",
+   "size": 160,
+   "rows": 1,
+   "row_size": 160,
+   "ram_at": 94790,
+   "desc": "EEPROM word indexes restored at reset and written back through EepromWriteQueue (EepromReadInit reads each into its RAM copy; the readback cursor EepromReadbackTableOffset walks the list). The RAM copy addresses are the parallel list EepromReadbackRam (80 entries)"
+  },
+  "17246": {
+   "name": "EepromReadbackRam",
+   "kind": "words",
+   "size": 160,
+   "rows": 1,
+   "row_size": 160,
+   "desc": "RAM copy (offset from Z) of each EEPROM word of EepromReadbackList, same order"
   }
  }
 }

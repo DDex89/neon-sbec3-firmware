@@ -66,7 +66,8 @@ cross-project documentation audit that stays there.
   exact-ROM accepted-IRQ controls at $1B78A/$1B796/$1B79A and resolve the ordinary predecessor and
   computed/word aliases.
 - [ ] Validate the remaining calibration and options, selector wiring and wider combined cut
-  behavior. Establish the exact-ROM EEPROM restore and persistence mapping.
+  behavior. EEPROM restore and write-back mapping: done 2026-12-22, identical to 04887050 (51 entries
+  at $13F84/$13FEA, same RAM names; docs/en/eeprom-128k-audit.md).
 - [ ] The published XDF has 37 entries. A candidate generated entirely by tools/xdf.py (428 elements)
   matches all 347 manifest tables with no raw entries ([05269854-generated-xdf-candidate.md](docs/en/05269854-generated-xdf-candidate.md));
   before it replaces the published XDF: open it in TunerPro. KnockRpmSteps and FaultTable outside

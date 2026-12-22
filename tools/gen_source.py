@@ -475,6 +475,10 @@ class Calibration:
                 ws = [(b[i] << 8) | b[i + 1] for i in range(0, len(b) - 1, 2)]
                 if c.get("pairs"):
                     note = ", ".join("EEPROM $%02X -> %s" % (ws[i], wname(ws[i + 1])) for i in range(0, len(ws) - 1, 2))
+                elif "ram_at" in c:  # EEPROM word list; the RAM copy addresses are a parallel list at ram_at
+                    q = c["ram_at"] + (p - a)
+                    note = ", ".join("EEPROM $%03X -> %s" % (w, wname((d[q + 2 * i] << 8) | d[q + 2 * i + 1]))
+                                     for i, w in enumerate(ws))
                 else:
                     note = ", ".join(wname(w) for w in ws)
                 out.append("        dc.b    %-40s ; %s" % (",".join("$%02X" % x for x in b), note))

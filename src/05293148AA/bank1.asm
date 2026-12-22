@@ -22306,28 +22306,57 @@ L1EA76:
         ORP     #$0100
 L1EA7E:
         RTS
-        dc.b    $00,$08,$05,$00,$00,$09,$05,$01,$00,$97,$05,$B7,$00,$98,$05,$B8
-        dc.b    $00,$0C,$05,$60,$00,$0D,$05,$02,$00,$0F,$05,$04,$00,$62,$05,$05
-        dc.b    $00,$63,$05,$06,$00,$64,$05,$07,$00,$65,$05,$08,$00,$66,$05,$09
-        dc.b    $00,$67,$05,$0A,$00,$68,$05,$0B,$00,$69,$05,$0C,$00,$6A,$05,$0D
-        dc.b    $00,$6B,$05,$0E,$00,$6C,$05,$0F,$00,$6D,$05,$10,$00,$6E,$05,$11
-        dc.b    $00,$6F,$05,$12,$00,$70,$05,$13,$00,$71,$05,$14,$00,$72,$05,$15
-        dc.b    $00,$50,$06,$F0,$00,$51,$06,$F1,$00,$52,$06,$F2,$00,$53,$06,$F3
-        dc.b    $00,$54,$06,$F4,$00,$55,$06,$F5,$00,$56,$06,$F6,$00,$57,$06,$F7
-        dc.b    $00,$58,$06,$F8,$00,$59,$06,$F9,$00,$5A,$06,$FA,$00,$5B,$06,$FB
-        dc.b    $00,$5C,$06,$FC,$00,$5D,$06,$FD,$00,$5E,$06,$FE,$00,$5F,$06,$FF
-        dc.b    $00,$60,$05,$17,$00,$61,$05,$18,$00,$90,$05,$1A,$00,$91,$05,$1B
-        dc.b    $00,$92,$05,$1C,$00,$93,$05,$16,$00,$C4,$01,$14,$00,$C5,$01,$15
-        dc.b    $00,$C6,$01,$16,$00,$C7,$01,$17,$00,$C8,$01,$18,$00,$C9,$01,$19
-        dc.b    $00,$CA,$01,$1A,$00,$CB,$01,$1B,$00,$CC,$02,$E0,$00,$CD,$02,$E1
-        dc.b    $00,$CE,$02,$E2,$00,$CF,$02,$E3,$00,$D0,$02,$E4,$00,$80,$03,$05
-        dc.b    $00,$81,$03,$0B,$00,$82,$03,$0A,$00,$83,$03,$0C,$00,$84,$03,$0D
-        dc.b    $00,$85,$03,$0E,$01,$E0,$05,$3D,$01,$E1,$05,$3E,$01,$EF,$05,$19
-        dc.b    $00,$D1,$04,$F0,$00,$D2,$04,$F1,$00,$D3,$04,$F2,$00,$D4,$04,$F3
-        dc.b    $00,$D5,$04,$F4,$00,$D6,$04,$F5,$00,$D7,$04,$F6,$00,$D8,$04,$F7
-        dc.b    $00,$D9,$04,$F8,$00,$DA,$04,$F9,$00,$DB,$04,$FA,$00,$DC,$04,$FB
-        dc.b    $00,$DD,$04,$FC,$00,$DE,$07,$61,$00,$DF,$07,$62,$00,$E0,$07,$63
-        dc.b    $00,$8A,$07,$70,$00,$8B,$07,$72,$00,$8C,$07,$78,$00,$8F,$07,$79
+
+;---------------------------------------------------------------------------------------------------
+; EepromReadbackPairs ($1EA80): 1 rows of 352 bytes
+; Pairs of EEPROM word index and RAM copy address (offset from Z), 88 entries: EepromReadInit reads each word into its copy (loop to $1EBE0), EepromWriteQueue writes them back
+;---------------------------------------------------------------------------------------------------
+EepromReadbackPairs:
+        dc.b    $00,$08,$05,$00,$00,$09,$05,$01          ; EEPROM $08 -> SecurityStatus, EEPROM $09 -> OutputTest94D
+        dc.b    $00,$97,$05,$B7,$00,$98,$05,$B8          ; EEPROM $97 -> OutputTestC27, EEPROM $98 -> $05B8
+        dc.b    $00,$0C,$05,$60,$00,$0D,$05,$02          ; EEPROM $0C -> PowerDownCount, EEPROM $0D -> $0502
+        dc.b    $00,$0F,$05,$04,$00,$62,$05,$05          ; EEPROM $0F -> CamCrank950, EEPROM $62 -> $0505
+        dc.b    $00,$63,$05,$06,$00,$64,$05,$07          ; EEPROM $63 -> $0506, EEPROM $64 -> $0507
+        dc.b    $00,$65,$05,$08,$00,$66,$05,$09          ; EEPROM $65 -> $0508, EEPROM $66 -> $0509
+        dc.b    $00,$67,$05,$0A,$00,$68,$05,$0B          ; EEPROM $67 -> $050A, EEPROM $68 -> $050B
+        dc.b    $00,$69,$05,$0C,$00,$6A,$05,$0D          ; EEPROM $69 -> $050C, EEPROM $6A -> $050D
+        dc.b    $00,$6B,$05,$0E,$00,$6C,$05,$0F          ; EEPROM $6B -> $050E, EEPROM $6C -> $050F
+        dc.b    $00,$6D,$05,$10,$00,$6E,$05,$11          ; EEPROM $6D -> $0510, EEPROM $6E -> $0511
+        dc.b    $00,$6F,$05,$12,$00,$70,$05,$13          ; EEPROM $6F -> $0512, EEPROM $70 -> $0513
+        dc.b    $00,$71,$05,$14,$00,$72,$05,$15          ; EEPROM $71 -> $0514, EEPROM $72 -> $0515
+        dc.b    $00,$50,$06,$F0,$00,$51,$06,$F1          ; EEPROM $50 -> $06F0, EEPROM $51 -> $06F1
+        dc.b    $00,$52,$06,$F2,$00,$53,$06,$F3          ; EEPROM $52 -> $06F2, EEPROM $53 -> $06F3
+        dc.b    $00,$54,$06,$F4,$00,$55,$06,$F5          ; EEPROM $54 -> $06F4, EEPROM $55 -> $06F5
+        dc.b    $00,$56,$06,$F6,$00,$57,$06,$F7          ; EEPROM $56 -> $06F6, EEPROM $57 -> $06F7
+        dc.b    $00,$58,$06,$F8,$00,$59,$06,$F9          ; EEPROM $58 -> $06F8, EEPROM $59 -> $06F9
+        dc.b    $00,$5A,$06,$FA,$00,$5B,$06,$FB          ; EEPROM $5A -> $06FA, EEPROM $5B -> $06FB
+        dc.b    $00,$5C,$06,$FC,$00,$5D,$06,$FD          ; EEPROM $5C -> $06FC, EEPROM $5D -> $06FD
+        dc.b    $00,$5E,$06,$FE,$00,$5F,$06,$FF          ; EEPROM $5E -> $06FE, EEPROM $5F -> $06FF
+        dc.b    $00,$60,$05,$17,$00,$61,$05,$18          ; EEPROM $60 -> $0517, EEPROM $61 -> $0518
+        dc.b    $00,$90,$05,$1A,$00,$91,$05,$1B          ; EEPROM $90 -> FuelTrim976, EEPROM $91 -> FuelTrim977
+        dc.b    $00,$92,$05,$1C,$00,$93,$05,$16          ; EEPROM $92 -> FuelTrim978, EEPROM $93 -> FuelTrim972
+        dc.b    $00,$C4,$01,$14,$00,$C5,$01,$15          ; EEPROM $C4 -> $0114, EEPROM $C5 -> $0115
+        dc.b    $00,$C6,$01,$16,$00,$C7,$01,$17          ; EEPROM $C6 -> $0116, EEPROM $C7 -> $0117
+        dc.b    $00,$C8,$01,$18,$00,$C9,$01,$19          ; EEPROM $C8 -> $0118, EEPROM $C9 -> $0119
+        dc.b    $00,$CA,$01,$1A,$00,$CB,$01,$1B          ; EEPROM $CA -> $011A, EEPROM $CB -> $011B
+        dc.b    $00,$CC,$02,$E0,$00,$CD,$02,$E1          ; EEPROM $CC -> MonData64C, EEPROM $CD -> MonFlags64D
+        dc.b    $00,$CE,$02,$E2,$00,$CF,$02,$E3          ; EEPROM $CE -> MonFlags64E, EEPROM $CF -> MonData64F
+        dc.b    $00,$D0,$02,$E4,$00,$80,$03,$05          ; EEPROM $D0 -> MonData650, EEPROM $80 -> MisfireThreshold634
+        dc.b    $00,$81,$03,$0B,$00,$82,$03,$0A          ; EEPROM $81 -> MisfireThreshold63A, EEPROM $82 -> ClosedLoop639
+        dc.b    $00,$83,$03,$0C,$00,$84,$03,$0D          ; EEPROM $83 -> MisfireHoldRpmValue, EEPROM $84 -> MonData63C
+        dc.b    $00,$85,$03,$0E,$01,$E0,$05,$3D          ; EEPROM $85 -> $030E, EEPROM $1E0 -> BatteryVoltsA55
+        dc.b    $01,$E1,$05,$3E,$01,$EF,$05,$19          ; EEPROM $1E1 -> $053E, EEPROM $1EF -> $0519
+        dc.b    $00,$D1,$04,$F0,$00,$D2,$04,$F1          ; EEPROM $D1 -> MonTask5F0, EEPROM $D2 -> MonTask5F1
+        dc.b    $00,$D3,$04,$F2,$00,$D4,$04,$F3          ; EEPROM $D3 -> MonTask5F2, EEPROM $D4 -> MonTask5F3
+        dc.b    $00,$D5,$04,$F4,$00,$D6,$04,$F5          ; EEPROM $D5 -> MonData6435F4, EEPROM $D6 -> MonTask5F5
+        dc.b    $00,$D7,$04,$F6,$00,$D8,$04,$F7          ; EEPROM $D7 -> Ldp5F6, EEPROM $D8 -> IdleRpm5F7
+        dc.b    $00,$D9,$04,$F8,$00,$DA,$04,$F9          ; EEPROM $D9 -> MonTask5F8, EEPROM $DA -> MonTask5F9
+        dc.b    $00,$DB,$04,$FA,$00,$DC,$04,$FB          ; EEPROM $DB -> MonEnable5FA, EEPROM $DC -> $04FB
+        dc.b    $00,$DD,$04,$FC,$00,$DE,$07,$61          ; EEPROM $DD -> $04FC, EEPROM $DE -> Misfire63E
+        dc.b    $00,$DF,$07,$62,$00,$E0,$07,$63          ; EEPROM $DF -> MisfireThreshold63F, EEPROM $E0 -> $0763
+        dc.b    $00,$8A,$07,$70,$00,$8B,$07,$72          ; EEPROM $8A -> Ldp59C, EEPROM $8B -> FuelSysWork
+        dc.b    $00,$8C,$07,$78,$00,$8F,$07,$79          ; EEPROM $8C -> $0778, EEPROM $8F -> MonTask657
+
 
 ;---------------------------------------------------------------------------------------------------
 ; EepromWriteQueue ($1EBE0)

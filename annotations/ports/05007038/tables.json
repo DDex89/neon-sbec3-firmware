@@ -8569,6 +8569,15 @@
    "row_size": 4,
    "monitors": 126560,
    "desc": "Option bit of each OBD monitor row: sets bit 7 of the row's status byte when the option bit is set; ObdMonitorMain runs only rows with bit 7 set"
+  },
+  "1EA80": {
+   "name": "EepromReadbackPairs",
+   "kind": "words",
+   "size": 352,
+   "rows": 1,
+   "row_size": 352,
+   "pairs": true,
+   "desc": "Pairs of EEPROM word index and RAM copy address (offset from Z), 88 entries: EepromReadInit reads each word into its copy (loop to $1EBE0), EepromWriteQueue writes them back"
   }
  }
 }

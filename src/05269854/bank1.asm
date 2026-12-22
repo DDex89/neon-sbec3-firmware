@@ -5926,19 +5926,46 @@ L13F7A:
         ORP     #$0100
 L13F82:
         RTS
-        dc.b    $00,$0A,$00,$0B,$00,$08,$00,$09,$00,$97,$00,$98,$00,$0C,$00,$0D
-        dc.b    $00,$0F,$00,$62,$00,$63,$00,$64,$00,$65,$00,$66,$00,$67,$00,$68
-        dc.b    $00,$69,$00,$6A,$00,$6B,$00,$6C,$00,$6D,$00,$6E,$00,$6F,$00,$70
-        dc.b    $00,$71,$00,$72,$00,$50,$00,$51,$00,$52,$00,$53,$00,$54,$00,$55
-        dc.b    $00,$56,$00,$57,$00,$58,$00,$59,$00,$5A,$00,$5B,$00,$5C,$00,$5D
-        dc.b    $00,$5E,$00,$5F,$00,$60,$00,$61,$00,$90,$00,$91,$00,$92,$00,$93
-        dc.b    $01,$E0,$01,$E1,$01,$EF,$00,$62,$00,$63,$04,$8C,$04,$8D,$03,$8D
-        dc.b    $03,$8E,$03,$44,$04,$8E,$04,$90,$04,$91,$04,$92,$04,$93,$04,$94
-        dc.b    $04,$95,$04,$96,$04,$97,$04,$98,$04,$99,$04,$9A,$04,$9B,$04,$9C
-        dc.b    $04,$9D,$04,$9E,$04,$9F,$04,$A0,$04,$A1,$04,$A2,$04,$A3,$04,$A4
-        dc.b    $04,$A5,$04,$A6,$04,$A7,$04,$A8,$04,$A9,$04,$AA,$04,$AB,$04,$AC
-        dc.b    $04,$AD,$04,$AE,$04,$AF,$04,$B0,$04,$B1,$04,$B2,$04,$B3,$04,$B5
-        dc.b    $04,$B6,$04,$B7,$04,$B8,$03,$39,$03,$3A,$04,$B4
+
+;---------------------------------------------------------------------------------------------------
+; EepromReadbackList ($13F84): 1 rows of 102 bytes
+; EEPROM word indexes restored at reset and written back through EepromWriteQueue (EepromReadInit reads each into its RAM copy; the readback cursor EepromReadbackTableOffset walks the list). The RAM copy addresses are the parallel list EepromReadbackRam (51 entries)
+;---------------------------------------------------------------------------------------------------
+EepromReadbackList:
+        dc.b    $00,$0A,$00,$0B,$00,$08,$00,$09          ; EEPROM $00A -> $0062, EEPROM $00B -> $0063, EEPROM $008 -> SecurityStatus, EEPROM $009 -> OutputTest94D
+        dc.b    $00,$97,$00,$98,$00,$0C,$00,$0D          ; EEPROM $097 -> OutputTestC27, EEPROM $098 -> $038E, EEPROM $00C -> StoredFlexEthanol, EEPROM $00D -> $048E
+        dc.b    $00,$0F,$00,$62,$00,$63,$00,$64          ; EEPROM $00F -> CamCrank950, EEPROM $062 -> $0491, EEPROM $063 -> $0492, EEPROM $064 -> $0493
+        dc.b    $00,$65,$00,$66,$00,$67,$00,$68          ; EEPROM $065 -> $0494, EEPROM $066 -> $0495, EEPROM $067 -> $0496, EEPROM $068 -> $0497
+        dc.b    $00,$69,$00,$6A,$00,$6B,$00,$6C          ; EEPROM $069 -> $0498, EEPROM $06A -> $0499, EEPROM $06B -> $049A, EEPROM $06C -> $049B
+        dc.b    $00,$6D,$00,$6E,$00,$6F,$00,$70          ; EEPROM $06D -> $049C, EEPROM $06E -> $049D, EEPROM $06F -> $049E, EEPROM $070 -> $049F
+        dc.b    $00,$71,$00,$72,$00,$50,$00,$51          ; EEPROM $071 -> $04A0, EEPROM $072 -> $04A1, EEPROM $050 -> $04A2, EEPROM $051 -> $04A3
+        dc.b    $00,$52,$00,$53,$00,$54,$00,$55          ; EEPROM $052 -> $04A4, EEPROM $053 -> $04A5, EEPROM $054 -> $04A6, EEPROM $055 -> $04A7
+        dc.b    $00,$56,$00,$57,$00,$58,$00,$59          ; EEPROM $056 -> $04A8, EEPROM $057 -> $04A9, EEPROM $058 -> $04AA, EEPROM $059 -> $04AB
+        dc.b    $00,$5A,$00,$5B,$00,$5C,$00,$5D          ; EEPROM $05A -> $04AC, EEPROM $05B -> $04AD, EEPROM $05C -> $04AE, EEPROM $05D -> $04AF
+        dc.b    $00,$5E,$00,$5F,$00,$60,$00,$61          ; EEPROM $05E -> $04B0, EEPROM $05F -> $04B1, EEPROM $060 -> $04B2, EEPROM $061 -> $04B3
+        dc.b    $00,$90,$00,$91,$00,$92,$00,$93          ; EEPROM $090 -> FuelTrim976, EEPROM $091 -> FuelTrim977, EEPROM $092 -> FuelTrim978, EEPROM $093 -> FuelTrim972
+        dc.b    $01,$E0,$01,$E1,$01,$EF                  ; EEPROM $1E0 -> BatteryVoltsA55, EEPROM $1E1 -> $033A, EEPROM $1EF -> $04B4
+
+
+;---------------------------------------------------------------------------------------------------
+; EepromReadbackRam ($13FEA): 1 rows of 102 bytes
+; RAM copy (offset from Z) of each EEPROM word of EepromReadbackList, same order
+;---------------------------------------------------------------------------------------------------
+EepromReadbackRam:
+        dc.b    $00,$62,$00,$63,$04,$8C,$04,$8D          ; $0062, $0063, SecurityStatus, OutputTest94D
+        dc.b    $03,$8D,$03,$8E,$03,$44,$04,$8E          ; OutputTestC27, $038E, StoredFlexEthanol, $048E
+        dc.b    $04,$90,$04,$91,$04,$92,$04,$93          ; CamCrank950, $0491, $0492, $0493
+        dc.b    $04,$94,$04,$95,$04,$96,$04,$97          ; $0494, $0495, $0496, $0497
+        dc.b    $04,$98,$04,$99,$04,$9A,$04,$9B          ; $0498, $0499, $049A, $049B
+        dc.b    $04,$9C,$04,$9D,$04,$9E,$04,$9F          ; $049C, $049D, $049E, $049F
+        dc.b    $04,$A0,$04,$A1,$04,$A2,$04,$A3          ; $04A0, $04A1, $04A2, $04A3
+        dc.b    $04,$A4,$04,$A5,$04,$A6,$04,$A7          ; $04A4, $04A5, $04A6, $04A7
+        dc.b    $04,$A8,$04,$A9,$04,$AA,$04,$AB          ; $04A8, $04A9, $04AA, $04AB
+        dc.b    $04,$AC,$04,$AD,$04,$AE,$04,$AF          ; $04AC, $04AD, $04AE, $04AF
+        dc.b    $04,$B0,$04,$B1,$04,$B2,$04,$B3          ; $04B0, $04B1, $04B2, $04B3
+        dc.b    $04,$B5,$04,$B6,$04,$B7,$04,$B8          ; FuelTrim976, FuelTrim977, FuelTrim978, FuelTrim972
+        dc.b    $03,$39,$03,$3A,$04,$B4                  ; BatteryVoltsA55, $033A, $04B4
+
 
 ;---------------------------------------------------------------------------------------------------
 ; EepromWriteQueue ($14050)

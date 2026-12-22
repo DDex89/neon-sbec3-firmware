@@ -331,6 +331,17 @@ EEPROM byte address → RAM offset from Z ($F8000); table order preserved. Not a
 | $0DF | $71E |
 | $0E0 | $71F |
 
+### 05269854 and 05007038/05293148AA (2026-12-22)
+
+05269854 has the same 51-entry list at the same address as 04887050: the EEPROM indexes at $13F84 and the RAM copies at $13FEA. The 204 bytes are identical, and so are the RAM names of all 51 copies in the two images' annotations. `EepromWriteQueue` also walks the list the same way in both (`LDX #$3F84`, `CMPB #$66`). The restore and write-back mapping of 05269854 is therefore the 04887050 table above. Its exact-ROM behaviour (SRI, faults, split, restart) stays with the 854 catalogue audits linked above.
+
+Family C keeps one list of pairs instead of two parallel lists: EEPROM index and RAM copy, 88 entries at $1EA80. `EepromReadInit` reads them up to $1EBE0. The order differs from families A and B: it starts with $08 -> SecurityStatus and $09 -> OutputTest94D.
+
+The lists are now declared in every 128 KiB image, so each source shows every entry as `EEPROM $xxx -> RAM name`:
+
+- `EepromReadbackList` and `EepromReadbackRam` in 04887050/51, 05293013AC/14AC and 05269854;
+- `EepromReadbackPairs` in 05007038/05293148AA.
+
 ## Canonical A/B symbol migration
 
 Stock [4e9cfff](https://github.com/DDex89/neon-sbec3-firmware/commit/4e9cfff96a3018d99b125c0ed9bff58f129408b8) and ReCore [9359bc6](https://github.com/DDex89/recore-sbec3/commit/9359bc64a21efbc3de45fe4bc227277b33c38f82) (private ReCore repository) migrate EepromWrite947 -> EepromAddrLow, EepromWrite949 -> EepromDataLow, EepromWrite94B -> EepromReadbackTableOffset in the A/B hand overlays, four port RAM/bit maps, and both checked-in bank1/equates sources. Addresses remain fixed; all 16 changed file blobs match between repositories. Nine instruction references and three stale inline bit comments per ROM updated. Inverse-name normalized source comparison and JSON parsing passed; no ROM/XDF changes. Full generator/build and exact-ROM regression remain pending. Other families retain legacy identifiers until independently audited.
