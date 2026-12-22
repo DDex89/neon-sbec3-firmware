@@ -1353,6 +1353,7 @@ O2Post746        equ $054E        ; $F854E
 ClosedLoop751    equ $0551        ; $F8551
 O2DecelHoldTimer equ $0552        ; $F8552
 O2EntryTimer     equ $0553        ; $F8553
+O2StartTimer     equ $0554        ; $F8554
 O2DownDelay      equ $0555        ; $F8555
 O2SlowDelay      equ $0556        ; $F8556
 O2StepCount      equ $0557        ; $F8557

@@ -628,6 +628,326 @@
    "name": "EventCorrStepsAux",
    "desc": "Word-step list for EventCorrections keyed by RAM $05C1; its result replaces the EventCorrStepsAcLoad/Base result when its high byte is higher; the word goes to EventCorrWork1 (high byte) and EventCorrWork2 (low byte) for the per-event correction",
    "category": "Fuel"
+  },
+  "1217": {
+   "name": "O2OffsetLean1",
+   "category": "Closed loop",
+   "desc": "Upstream O2, bank 1, while the sensor reads lean: offset subtracted from the raw reading before O2VoltageScale (O2SwitchState stores it at $0A,X, O2UpTrim subtracts it), against the O2 offset timer ClosedLoop751 ($0551) (counts down once per 256 main loops, about 3.1 s, while a sensor is active); no offset once the timer is 0. Reached through the bank 1 O2 descriptor $8802 (+$20)",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "121F": {
+   "name": "O2OffsetRich1",
+   "category": "Closed loop",
+   "desc": "As O2OffsetLean1, while the sensor reads rich (descriptor $8802 +$22)",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "1227": {
+   "name": "O2OffsetLean2",
+   "category": "Closed loop",
+   "desc": "As O2OffsetLean1, bank 2 (descriptor $887A +$20); bank 2 is not fitted in these calibrations",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "122F": {
+   "name": "O2OffsetRich2",
+   "category": "Closed loop",
+   "desc": "As O2OffsetRich1, bank 2 (descriptor $887A +$22); bank 2 is not fitted in these calibrations",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "1237": {
+   "name": "O2StartTimerCoolant",
+   "category": "Closed loop",
+   "desc": "Reset (O2ResetStart, descriptor list $87BA): start value of the O2 start timer $0554 against StartCoolantTemp2; the timer counts down once per 256 main loops while a sensor is active and no other reader was found",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "123F": {
+   "name": "O2OffsetTimerCoolant",
+   "category": "Closed loop",
+   "desc": "Reset (O2ResetStart): start value of the O2 offset timer ClosedLoop751 ($0551) against StartCoolantTemp2; this timer is the input of O2OffsetLean1/Rich1/Lean2/Rich2",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "1299": {
+   "name": "O2DownDelayCoolant",
+   "category": "Closed loop",
+   "desc": "Reset (O2ResetStart): start value of O2DownDelay (downstream O2 enable delay, counted down once per 256 main loops at or above O2DownEnableCoolant) against StartCoolantTemp2",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "12A1": {
+   "name": "O2SlowDelayCoolant",
+   "category": "Closed loop",
+   "desc": "Reset (O2ResetStart): start value of O2SlowDelay (slow-term delay, counted down once per 256 main loops at or above O2SlowEnableCoolant) against StartCoolantTemp2",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "1F33": {
+   "name": "IacAcOnSteps",
+   "category": "Idle",
+   "desc": "A/C clutch on: idle air steps against IacLearned, manual or automatic in park/neutral. Read by IacShiftKick (descriptor $A8F2, scaled by IacShiftBaroFactor and $1F31, hold time from $1F0D) and added to the rolling idle target in IacRollingControl",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "1F3D": {
+   "name": "IacAcOnStepsDrive",
+   "category": "Idle",
+   "desc": "As IacAcOnSteps, automatic in gear (DriveFlags bit 5)",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "1F47": {
+   "name": "IacAcOffSteps",
+   "category": "Idle",
+   "desc": "A/C clutch off: idle air steps (negative) against IacLearned, manual or automatic in park/neutral (IacShiftKick, descriptor $A8FA, scale $1F32, hold time from $1F0A)",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "1F51": {
+   "name": "IacAcOffStepsDrive",
+   "category": "Idle",
+   "desc": "As IacAcOffSteps, automatic in gear (DriveFlags bit 5)",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "2237": {
+   "name": "SpeedCtlUnderspeedTermAlt",
+   "category": "Speed control",
+   "desc": "Speed control below the set speed: error term against the speed shortfall (set or resume speed minus VehicleSpeedRaw, /8), stored as a signed word at $00,Y; used with SpeedCtlFlags bit 7 set",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "2243": {
+   "name": "SpeedCtlUnderspeedTerm",
+   "category": "Speed control",
+   "desc": "As SpeedCtlUnderspeedTermAlt, with SpeedCtlFlags bit 7 clear",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "225B": {
+   "name": "SpeedCtlOverspeedTermAlt",
+   "category": "Speed control",
+   "desc": "Speed control above the set speed: error term (negative) against the speed excess; used with SpeedCtlFlags bit 7 set",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "2263": {
+   "name": "SpeedCtlOverspeedTerm",
+   "category": "Speed control",
+   "desc": "As SpeedCtlOverspeedTermAlt, with SpeedCtlFlags bit 7 clear",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "2275": {
+   "name": "SpeedCtlVentPulse",
+   "category": "Speed control",
+   "desc": "Vent pulse against the error term ($00,Y, signed, $80 = 0), multiplied by SpeedCtlVentErrorFactor (SpeedCtlSpeedError)",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "227D": {
+   "name": "SpeedCtlVentErrorFactor",
+   "category": "Speed control",
+   "desc": "Vent pulse factor against the speed error (set speed minus VehicleSpeedRaw, signed, $80 = 0) (SpeedCtlSpeedError)",
+   "x": "raw",
+   "y": "mult256",
+   "auto": false
+  },
+  "2285": {
+   "name": "SpeedCtlApplyPulse",
+   "category": "Speed control",
+   "desc": "Apply pulse against the error term ($00,Y, signed, $80 = 0), multiplied by SpeedCtlApplyErrorFactor (SpeedCtlSpeedError); used at or above SpeedCtlApplyThrottleMin",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "228D": {
+   "name": "SpeedCtlApplyErrorFactor",
+   "category": "Speed control",
+   "desc": "Apply pulse factor against the speed error (set speed minus VehicleSpeedRaw, signed, $80 = 0) (SpeedCtlSpeedError)",
+   "x": "raw",
+   "y": "mult256",
+   "auto": false
+  },
+  "403E": {
+   "name": "BatteryTempDefaultCurve",
+   "category": "Sensors",
+   "desc": "Battery temperature sensor: raw input $0316 to BatteryTemp, at reset and in BatteryTempInputs; BatteryTempAlternateCurve is used instead when EEPROM byte $099 reads 0. Stored in the code area, not in the calibration",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "03F4": {
+   "name": "BattTempSoakDiffMax",
+   "category": "Sensors",
+   "desc": "Battery temperature at start, with the engine-off time received from the bus ($0489, high byte as input; BatteryTempInputs): limit compared with CoolantTemp minus BatteryTemp, which decides between the soak estimate below and the stored value",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "0400": {
+   "name": "BattTempSoakAdder",
+   "category": "Sensors",
+   "desc": "Battery temperature at start: value added to the stored temperature $39,Z against the engine-off time from the bus ($0489); the result is limited to BatteryTemp plus the last y point (BatteryTempInputs)",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "0429": {
+   "name": "EgrThrottleSpeed",
+   "category": "EGR",
+   "desc": "EGR enable (EgrOutputControl) while EGR is on (EgrMonFlags bit 6 clear): throttle limit against VehicleSpeed, compared with ThrottleAboveClosed",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "043B": {
+   "name": "EgrThrottleSpeedOff",
+   "category": "EGR",
+   "desc": "As EgrThrottleSpeed while EGR is off by the enable conditions (EgrMonFlags bit 6 set): the limit to turn it on again",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "0461": {
+   "name": "EgrMapMinRpm",
+   "category": "EGR",
+   "desc": "EGR enable (EgrOutputControl): MAP limit against EngineRpm; while EGR is off (EgrMonFlags bit 6) the offset $044F is added",
+   "x": "rpm32",
+   "y": "raw",
+   "auto": false
+  },
+  "1CF4": {
+   "name": "KnockLearnStepRpm",
+   "category": "Knock",
+   "desc": "Knock learning (KnockLearn): learned retard step against EngineRpm; a cell moves by at most this per learn event; with a knock sensor fault the cells get this value times $1CEE / 256",
+   "x": "rpm32",
+   "y": "raw",
+   "auto": false
+  },
+  "1D1B": {
+   "name": "SpeedRpmRef",
+   "category": "Spark",
+   "desc": "Speed damping (SurgeSparkControl in this family): expected value against VehicleSpeedRaw / 4, compared with the measured value in Scratch6; with the brake switch on, the constant $1D18 is used instead",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "1D27": {
+   "name": "SpeedDampP",
+   "category": "Spark",
+   "desc": "Speed damping: proportional spark term against the deviation from SpeedRpmRef (sign from the direction)",
+   "x": "raw",
+   "y": "spark",
+   "auto": false
+  },
+  "1D31": {
+   "name": "SpeedDampD",
+   "category": "Spark",
+   "desc": "Speed damping: derivative spark term against the change of the deviation since the last pass ($0422,Z)",
+   "x": "raw",
+   "y": "spark",
+   "auto": false
+  },
+  "1EBF": {
+   "name": "DashpotTimeRpm",
+   "category": "Idle",
+   "desc": "Dashpot (ThrottleInputs): start value of DashpotTimer against EngineRpm when the throttle closes at or below IdleRollSpeed",
+   "x": "rpm32",
+   "y": "raw",
+   "auto": false
+  },
+  "2207": {
+   "name": "DashpotTimeRpmRolling",
+   "category": "Idle",
+   "desc": "As DashpotTimeRpm above IdleRollSpeed",
+   "x": "rpm32",
+   "y": "raw",
+   "auto": false
+  },
+  "219A": {
+   "name": "IacIdleTargetAdder",
+   "category": "Idle",
+   "desc": "Base IAC position (IacBaseCalc): addition against IdleTarget (kept in Scratch4)",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "21FD": {
+   "name": "CoastRpmThrottle",
+   "category": "Idle",
+   "desc": "Idle state (IdleStateUpdate), brake released: SegmentRpm limit against ThrottleAboveClosed; above it the closed-throttle coast state (IdleFlags bit 7) is set",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "25B3": {
+   "name": "CoolantWarmupTime",
+   "category": "Diagnostics",
+   "desc": "P0125 closed-loop temperature monitor (CoolantWarmupMonitor): time allowed (Count3s, about 3 s per count) against StartCoolantTemp2 to reach the coolant limit $25D7",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "25CB": {
+   "name": "ThrottleSubstituteVacuum",
+   "category": "Sensors",
+   "desc": "Throttle position fault (ThrottleInputs): substitute throttle value above ThrottleClosed against ManifoldVacuum, limited to $90",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "25DB": {
+   "name": "FuelSysLeanLimitPurge",
+   "category": "Diagnostics",
+   "desc": "Fuel system too lean monitors (FuelSysTooLean1/2Monitor): trim limit against PurgeRamp (times 2, less $25F3 with $01C5 bit 5)",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "25E7": {
+   "name": "FuelSysRichLimitPurge",
+   "category": "Diagnostics",
+   "desc": "Fuel system too rich monitors (FuelSysTooRich1/2Monitor): trim limit against PurgeRamp (times 2, plus $25F4 with $01C5 bit 6)",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "26EA": {
+   "name": "MisfireTransientRpmDrop",
+   "category": "Diagnostics",
+   "desc": "Misfire transient (MisfireTransient): rpm drop (times 8) against SegmentRpm above which the throttle-open transient hold starts (MisfireFlags5 bit 6)",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "270A": {
+   "name": "MisfireRecordHoldRpm",
+   "category": "Diagnostics",
+   "desc": "OBD records (ObdMonitorRecords): hold count $040F,Z set against EngineRpm when a misfire record is taken (DiagStatusFlags bit 4)",
+   "x": "rpm32",
+   "y": "raw",
+   "auto": false
   }
  },
  "scalars": {
@@ -729,6 +1049,34 @@
    "size": 1,
    "unit": "raw",
    "category": "Spark"
+  },
+  "1F31": {
+   "name": "IacAcOnScale",
+   "desc": "A/C clutch on kick (IacShiftKick): multiplier of the IacAcOnSteps result, /256 (descriptor +$04)",
+   "size": 1,
+   "unit": "mult256",
+   "category": "Idle"
+  },
+  "1F32": {
+   "name": "IacAcOffScale",
+   "desc": "A/C clutch off kick (IacShiftKick): multiplier of the IacAcOffSteps result, /256 (descriptor +$04)",
+   "size": 1,
+   "unit": "mult256",
+   "category": "Idle"
+  },
+  "1F0D": {
+   "name": "IacAcOnHoldAdder",
+   "desc": "A/C clutch on kick: added to IacShiftTimer after |steps| x 0.64 (descriptor +$06)",
+   "size": 1,
+   "unit": "raw",
+   "category": "Idle"
+  },
+  "1F0A": {
+   "name": "IacAcOffHoldAdder",
+   "desc": "A/C clutch off kick: added to IacShiftTimer after |steps| x 0.64 (descriptor +$06)",
+   "size": 1,
+   "unit": "raw",
+   "category": "Idle"
   }
  }
 }

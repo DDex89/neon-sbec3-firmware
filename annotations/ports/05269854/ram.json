@@ -811,5 +811,6 @@
  "086C": "IoDriver6C",
  "086E": "IoDriver6E",
  "00AF": "MonStatusO2Heaters",
- "00B2": "MonStatusMisfire"
+ "00B2": "MonStatusMisfire",
+ "0545": "O2StartTimer"
 }

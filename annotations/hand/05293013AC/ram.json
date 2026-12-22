@@ -114,5 +114,6 @@
  "084E": "IoPurgePwmA",
  "0850": "IoPurgePwmB",
  "086C": "IoDriver6C",
- "086E": "IoDriver6E"
+ "086E": "IoDriver6E",
+ "0554": "O2StartTimer"
 }

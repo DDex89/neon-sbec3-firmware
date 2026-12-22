@@ -653,9 +653,9 @@ L106FC:
         JSR     SpeedCtlServoCalc
         LBRA    L10908
 L10708:
-        LDX     #Tab2D_2210
+        LDX     #SpeedCtlUnderspeedTermAlt
         BRSET   >SpeedCtlFlags,Z,#$80,L10716             ; bit 7: switch command from bit 5 of the switch byte (SpeedCtlShift)
-        LDX     #Tab2D_221C
+        LDX     #SpeedCtlUnderspeedTerm
 L10716:
         CLRB
         LDAA    >SpeedCtlSetSpeed,Z
@@ -669,9 +669,9 @@ L10726:
         BCC     L10790
         BCLR    >SpeedCtlState,Z,#$04
         NOP
-        LDX     #Tab2D_2234
+        LDX     #SpeedCtlOverspeedTermAlt
         BRSET   >SpeedCtlFlags,Z,#$80,L10746             ; bit 7: switch command from bit 5 of the switch byte (SpeedCtlShift)
-        LDX     #Tab2D_223C
+        LDX     #SpeedCtlOverspeedTerm
 L10746:
         NEGD
         STAB    $00,Y
@@ -828,9 +828,9 @@ L10896:
         CLRA
         CMPB    >SpeedCtlApplyThrottleMin
         BCS     L10900
-        LDX     #Tab2D_225E
+        LDX     #SpeedCtlApplyPulse
         STX     $02,Y
-        LDX     #Tab2D_2266
+        LDX     #SpeedCtlApplyErrorFactor
         JSR     SpeedCtlSpeedError
         ORAA    #$80
         LDAB    $04,Y
@@ -852,9 +852,9 @@ L108B8:
 L108E2:
         BRSET   >SpeedCtlState,Z,#$04,L10900
         STAA    $04,Y
-        LDX     #Tab2D_224E
+        LDX     #SpeedCtlVentPulse
         STX     $02,Y
-        LDX     #Tab2D_2256
+        LDX     #SpeedCtlVentErrorFactor
         JSR     SpeedCtlSpeedError
         LDAB    $04,Y
         CBA
@@ -1767,7 +1767,7 @@ L11380:
 L1138A:
         BRCLR   >SwitchInputs,Z,#$01,L113A2              ; bit 0: brake switch (BrakeSwitchMonitor, idle, speed damping, purge test)
         LDAA    >ThrottleAboveClosed,Z
-        LDX     #Tab2D_21D6
+        LDX     #CoastRpmThrottle
         JSR     Lookup2D
         CMPA    >SegmentRpm,Z
         BCS     L11380
@@ -2442,7 +2442,7 @@ L11ABE:
         STAA    <ThrottleClosed,Z
         BRCLR   >EngineStateFlags,Z,#$80,L11ADC          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
         LDAA    >ManifoldVacuum,Z
-        LDX     #Tab2D_25AD
+        LDX     #ThrottleSubstituteVacuum
         JSR     Lookup2D
         CMPA    #$90
         BLS     L11ADA
@@ -2547,12 +2547,12 @@ L11BE8:
         CMPB    >IdleRollSpeed
         BLS     L11C00
         LDAA    >EngineRpm,Z
-        LDX     #Tab2D_21E0
+        LDX     #DashpotTimeRpmRolling
         JSR     Lookup2D
         BRA     L11C0C
 L11C00:
         LDAA    >EngineRpm,Z
-        LDX     #Tab2D_1EA4
+        LDX     #DashpotTimeRpm
         JSR     Lookup2D
 L11C0C:
         STAA    >DashpotTimer,Z
@@ -2564,13 +2564,13 @@ L11C0C:
         CMPB    >IdleRollSpeed
         BLS     L11C3E
         CLR     >DashpotTimer2,Z
-        LDX     #Tab2D_21E0
+        LDX     #DashpotTimeRpmRolling
         JSR     Lookup2D
         STAA    >DashpotTimerMoving,Z
         BRA     L11C4E
 L11C3E:
         CLR     >DashpotTimerMoving,Z
-        LDX     #Tab2D_1EA4
+        LDX     #DashpotTimeRpm
         JSR     Lookup2D
         STAA    >DashpotTimer2,Z
 L11C4E:
@@ -2903,7 +2903,7 @@ BatteryTempInputs:
         LDY     #$3AFF
         CMPA    $3D9E
         BCS     L1203A
-        LDX     #Tab2D_403E
+        LDX     #BatteryTempDefaultCurve
         ORP     #$00E0
         LDD     #$0099
         JSR     EepromReadByte
@@ -2958,7 +2958,7 @@ L12050:
 L1208E:
         BSET    >ChargeMonFlags,Z,#$02                   ; bit 1: battery temperature model started (BatteryTempModel)
         LDAA    $046F,Z
-        LDX     #Tab2D_03E2
+        LDX     #BattTempSoakDiffMax
         JSR     Lookup2D
         LDAB    >CoolantTemp,Z
         SUBB    >BatteryTemp,Z
@@ -2968,13 +2968,13 @@ L120AA:
         CBA
         BCC     L120E6
         LDAA    $046F,Z
-        LDX     #Tab2D_03EE
+        LDX     #BattTempSoakAdder
         JSR     Lookup2D
         ADDA    $39,Z
         BCC     L120C0
         LDAA    #$FF
 L120C0:
-        LDY     #Tab2D_03EE
+        LDY     #BattTempSoakAdder
         CLRB
         TBYK
         LDAB    $00,Y
@@ -8307,7 +8307,7 @@ L15978:
         LBRA    L15A26
 L1599E:
         LDAA    >EngineRpm,Z
-        LDX     #Tab2D_044F
+        LDX     #EgrMapMinRpm
         JSR     Lookup2D
         BRSET   >EgrMonFlags,Z,#$40,L159B8               ; bit 6: EGR off by the enable conditions: set when they fail, cleared when they are met; while set the MAP and vacuum limits use the offsets $043D and $043C (EgrOutputControl); EgrMonTest clears it when it starts
         CMPA    >Map,Z
@@ -8335,7 +8335,7 @@ L159C6:
 L159E8:
         CMPB    $043B
         BLS     L15A26
-        LDX     #Tab2D_0429
+        LDX     #EgrThrottleSpeedOff
         JSR     Lookup2D
         CMPB    >ThrottleAboveClosed,Z
         BCS     L15A12
@@ -8343,7 +8343,7 @@ L159E8:
 L159FE:
         CMPB    $043B
         BLS     L15A26
-        LDX     #Tab2D_0417
+        LDX     #EgrThrottleSpeed
         JSR     Lookup2D
         CMPB    >ThrottleAboveClosed,Z
         BHI     L15A26
@@ -10222,7 +10222,7 @@ L16FA0:
         BLT     L17030
 L16FD0:
         LDAA    >PurgeRamp,Z
-        LDX     #Tab2D_25C9
+        LDX     #FuelSysRichLimitPurge
         JSR     Lookup2D
         BRCLR   $018C,Z,#$40,L16FE6
         ADDB    $25D6
@@ -10349,7 +10349,7 @@ L1710E:
         BLT     L171AA
 L1714A:
         LDAA    >PurgeRamp,Z
-        LDX     #Tab2D_25C9
+        LDX     #FuelSysRichLimitPurge
         JSR     Lookup2D
         BRCLR   $018D,Z,#$40,L17160
         ADDB    $25D6
@@ -10448,7 +10448,7 @@ L1725A:
         JSR     FuelSysMonStep
         STD     $018E,Z
         LDAA    >PurgeRamp,Z
-        LDX     #Tab2D_25BD
+        LDX     #FuelSysLeanLimitPurge
         JSR     Lookup2D
         BRCLR   $018C,Z,#$20,L17286
         SUBB    $25D5
@@ -10549,7 +10549,7 @@ L1737C:
         JSR     FuelSysMonStep
         STD     $0190,Z
         LDAA    >PurgeRamp,Z
-        LDX     #Tab2D_25BD
+        LDX     #FuelSysLeanLimitPurge
         JSR     Lookup2D
         BRCLR   $018D,Z,#$20,L173A8
         SUBB    $25D5
@@ -13709,7 +13709,7 @@ L19502:
         SUBD    >SegmentRpm,Z
         TDE
         LBLS    L195A6
-        LDX     #Tab2D_26CA
+        LDX     #MisfireTransientRpmDrop
         LDAA    >SegmentRpm,Z
         JSR     Lookup2D
         LDAB    #$08
@@ -16551,7 +16551,7 @@ CoolantWarmupMonitor:
         BITA    #$C0
         BNE     L1B4D6
         LDAA    >StartCoolantTemp2,Z
-        LDX     #Tab2D_2597
+        LDX     #CoolantWarmupTime
         JSR     Lookup2D
         CMPA    >Count3s,Z
         BHI     L1B4DA
@@ -18798,7 +18798,7 @@ L1CAC4:
         LDAB    #$FF
 L1CAE0:
         TBA
-        LDX     #Tab2D_1D03
+        LDX     #SpeedRpmRef
         JSR     Lookup2D
 L1CAEA:
         LDAB    >Scratch6,Z
@@ -18817,7 +18817,7 @@ L1CB06:
         LDAA    #$7F
 L1CB08:
         STAA    >Scratch6,Z
-        LDX     #Tab2D_1D0F
+        LDX     #SpeedDampP
         JSR     Lookup2D
         BRSET   >EventSparkFlags2,Z,#$08,L1CB1C          ; bit 3: speed damping correction started (SpeedDampControl)
         NEGA
@@ -18828,7 +18828,7 @@ L1CB1C:
         BCC     L1CB2C
         NEGA
 L1CB2C:
-        LDX     #Tab2D_1D19
+        LDX     #SpeedDampD
         JSR     Lookup2D
         BRSET   >EventSparkFlags2,Z,#$02,L1CB3C          ; bit 1: speed damping correction negative (SpeedDampControl)
         NEGA
@@ -19398,7 +19398,7 @@ L1D134:
         CPX     #$8070
         BLS     L1D134
         LDAA    >EngineRpm,Z
-        LDX     #Tab2D_1CDC
+        LDX     #KnockLearnStepRpm
         JSR     Lookup2D
         LDAB    $1CD6
         MUL
@@ -19477,7 +19477,7 @@ L1D1E4:
         BCS     L1D23E
         CLR     >KnockEventCount,Z
         LDAA    >EngineRpm,Z
-        LDX     #Tab2D_1CDC
+        LDX     #KnockLearnStepRpm
         JSR     Lookup2D
         LDAB    $00,Y
         SUBB    $1CD3
@@ -21848,7 +21848,7 @@ L1F49E:
         BRCLR   <DiagStatusFlags,Z,#$10,L1F4C2           ; bit 4: misfire record taken (MisfireCount), cleared by DiagModeTimer
         BCLR    <DiagStatusFlags,Z,#$10                  ; bit 4: misfire record taken (MisfireCount), cleared by DiagModeTimer
         LDAA    >EngineRpm,Z
-        LDX     #Tab2D_26EA
+        LDX     #MisfireRecordHoldRpm
         JSR     Lookup2D
         CMPA    $03E6,Z
         BLS     L1F4C2

@@ -65,7 +65,8 @@ cross-project documentation audit that stays there.
 - [ ] The published XDF has 37 entries. A candidate generated entirely by tools/xdf.py (428 elements)
   matches all 347 manifest tables with no raw entries ([05269854-generated-xdf-candidate.md](docs/en/05269854-generated-xdf-candidate.md));
   before it replaces the published XDF: decide on KnockRpmSteps, CondList2FF1 and FaultTable outside
-  the manifest, name the 19 indirectly found tables, open it in TunerPro.
+  the manifest, open it in TunerPro. The tables with generic names (all 40 on 05269854, 04887050 and
+  05293013AC, the 19 indirect ones included) were named on 2026-12-22.
 - [x] caltables.py: word-step lists (LookupWordStep, 128 KiB) and tables reached indirectly
   (descriptors, callers, calls that keep X); $119A resolved; every image gains 18-20 tables, none lost (2026-12-22).
 

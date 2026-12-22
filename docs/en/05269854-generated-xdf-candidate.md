@@ -13,7 +13,7 @@ this candidate is not approved for flashing.
 | All 37 published entries | present at the same address with the same title |
 | `tools/research_xdf_full_geometry_05269854.py` | 347 of 347 manifest tables match; fails only on three extra tables: KnockRpmSteps, CondList2FF1, FaultTable (below) |
 | `tools/research_xdf_envelope_05269854.py` | no errors |
-| `tools/xdfcheck.py build/05269854.bin` | 428 elements, 0 errors, 0 warnings |
+| `tools/xdfcheck.py build/05269854.bin` | 432 elements, 0 errors, 0 warnings |
 
 Resolved on 2026-12-22: the $119A overlap (EventCorrections reads it with `LookupWordStep`: a count
 byte $01 and one entry, 4 bytes; now EventCorrStepsIdleFlare, together with EventCorrStepsMisfire,
@@ -25,7 +25,11 @@ Open before it can replace the published XDF:
 1. **Tables outside the manifest.** `KnockRpmSteps` ($1C75), `CondList2FF1` ($2FF2) and `FaultTable`
    ($3505) are not in the 2D-table manifest, so the strict geometry check counts them as extra; extend
    the manifest or the check, or keep them out of the research comparison.
-2. **Names and units** for the 19 indirectly found tables (O2ResetStart descriptors $1224/$122C/
-   $1286/$128E, speed control $2210-$2266, the structures at $8714/$878C with $1204-$121C, $1F2C/$1F36,
-   the battery temperature EEPROM fallback $403E).
+2. **Names and units**: done 2026-12-22. All 40 tables that still had generic `Tab2D_` names are now named, together with the same tables on 04887050 and 05293013AC, read from each image's code. This covers the 21 indirect tables and the 19 that are read directly:
+   - O2 offsets O2OffsetLean1/Rich1/Lean2/Rich2 from descriptors $8714/$878C. The O2 offset timer that drives them starts at 0 here, so they have no effect in this calibration.
+   - Reset start values O2StartTimerCoolant, O2OffsetTimerCoolant, O2DownDelayCoolant and O2SlowDelayCoolant.
+   - A/C clutch kick IacAcOnSteps/-Drive and IacAcOffSteps/-Drive, with their scale and hold bytes. IacAcOnSteps/-Drive are also used by IacRollingControl.
+   - Speed control error terms and apply/vent pulse curves.
+   - BatteryTempDefaultCurve, then EGR, knock learning, speed damping, dashpot, coast, P0125 time, throttle substitute, fuel system limits and misfire.
+   Units stay raw where the scaling is not established. The candidate has 432 elements: the four named descriptor bytes are new constants.
 3. **TunerPro.** Open the candidate in TunerPro and compare a few edited cells with `tools/fixsum.py`.

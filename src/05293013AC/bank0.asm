@@ -480,21 +480,25 @@ FanIdleSpeedMaxSet:
         dc.b    $38,$A6,$A0,$FE,$28,$06,$0A,$80,$CA,$7F,$36
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_03F4 ($03F4): 2D table, 5 points, unsigned
+; BattTempSoakDiffMax ($03F4): 2D table, 5 points, unsigned
+; Battery temperature at start, with the engine-off time received from the bus ($0489, high byte as input; BatteryTempInputs): limit compared with CoolantTemp minus BatteryTemp, which decides between the soak estimate below and the stored value
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: $0489,Z
 ; Read at $11FB8
 ;---------------------------------------------------------------------------------------------------
-Tab2D_03F4:
+BattTempSoakDiffMax:
         dc.b    5,$80                                    ; points, flags
         dc.b    0,135, 1,72, 2,45, 4,20, 8,8             ; x, y
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_0400 ($0400): 2D table, 6 points, unsigned
+; BattTempSoakAdder ($0400): 2D table, 6 points, unsigned
+; Battery temperature at start: value added to the stored temperature $39,Z against the engine-off time from the bus ($0489); the result is limited to BatteryTemp plus the last y point (BatteryTempInputs)
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: $0489,Z
 ; Read at $11FD4
 ;---------------------------------------------------------------------------------------------------
-Tab2D_0400:
+BattTempSoakAdder:
         dc.b    6,$80                                    ; points, flags
         dc.b    0,0, 2,21, 5,35, 8,45, 12,47, 19,49      ; x, y
 
@@ -522,22 +526,26 @@ AcLaunchCutSpeedMax:
         dc.b    $28
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_0429 ($0429): 2D table, 1 points, unsigned
+; EgrThrottleSpeed ($0429): 2D table, 1 points, unsigned
+; EGR enable (EgrOutputControl) while EGR is on (EgrMonFlags bit 6 clear): throttle limit against VehicleSpeed, compared with ThrottleAboveClosed
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: VehicleSpeed
 ; Read at $12CE2
 ;---------------------------------------------------------------------------------------------------
-Tab2D_0429:
+EgrThrottleSpeed:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,1                                    ; x, y
 
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_043B ($043B): 2D table, 1 points, unsigned
+; EgrThrottleSpeedOff ($043B): 2D table, 1 points, unsigned
+; As EgrThrottleSpeed while EGR is off by the enable conditions (EgrMonFlags bit 6 set): the limit to turn it on again
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: VehicleSpeed
 ; Read at $12CCC
 ;---------------------------------------------------------------------------------------------------
-Tab2D_043B:
+EgrThrottleSpeedOff:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,3                                    ; x, y
 
@@ -558,11 +566,13 @@ ResetCoolantFuelInit:
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$10,$08,$7C
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_0461 ($0461): 2D table, 2 points, unsigned
+; EgrMapMinRpm ($0461): 2D table, 2 points, unsigned
+; EGR enable (EgrOutputControl): MAP limit against EngineRpm; while EGR is off (EgrMonFlags bit 6) the offset $044F is added
+; x: rpm32, y: raw (units: docs/en/calibration.md)
 ; Inputs: EngineRpm
 ; Read at $12C80
 ;---------------------------------------------------------------------------------------------------
-Tab2D_0461:
+EgrMapMinRpm:
         dc.b    2,$80                                    ; points, flags
         dc.b    49,244, 50,95                            ; x, y
 
@@ -2260,65 +2270,77 @@ O2StepPeriod:
         dc.b    $28,$FE,$06,$FA,$06,$FA,$06,$FA,$40,$10,$1A
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1217 ($1217): 2D table, 1 points, unsigned
+; O2OffsetLean1 ($1217): 2D table, 1 points, unsigned
+; Upstream O2, bank 1, while the sensor reads lean: offset subtracted from the raw reading before O2VoltageScale (O2SwitchState stores it at $0A,X, O2UpTrim subtracts it), against the O2 offset timer ClosedLoop751 ($0551) (counts down once per 256 main loops, about 3.1 s, while a sensor is active); no offset once the timer is 0. Reached through the bank 1 O2 descriptor $8802 (+$20)
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: ?
 ; Read at $0998E
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1217:
+O2OffsetLean1:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,0                                    ; x, y
 
         dc.b    $FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_121F ($121F): 2D table, 1 points, unsigned
+; O2OffsetRich1 ($121F): 2D table, 1 points, unsigned
+; As O2OffsetLean1, while the sensor reads rich (descriptor $8802 +$22)
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: ?
 ; Read at $0998E
 ;---------------------------------------------------------------------------------------------------
-Tab2D_121F:
+O2OffsetRich1:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,0                                    ; x, y
 
         dc.b    $FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1227 ($1227): 2D table, 1 points, unsigned
+; O2OffsetLean2 ($1227): 2D table, 1 points, unsigned
+; As O2OffsetLean1, bank 2 (descriptor $887A +$20); bank 2 is not fitted in these calibrations
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: ?
 ; Read at $0998E
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1227:
+O2OffsetLean2:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,0                                    ; x, y
 
         dc.b    $FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_122F ($122F): 2D table, 1 points, unsigned
+; O2OffsetRich2 ($122F): 2D table, 1 points, unsigned
+; As O2OffsetRich1, bank 2 (descriptor $887A +$22); bank 2 is not fitted in these calibrations
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: ?
 ; Read at $0998E
 ;---------------------------------------------------------------------------------------------------
-Tab2D_122F:
+O2OffsetRich2:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,0                                    ; x, y
 
         dc.b    $FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1237 ($1237): 2D table, 3 points, unsigned
+; O2StartTimerCoolant ($1237): 2D table, 3 points, unsigned
+; Reset (O2ResetStart, descriptor list $87BA): start value of the O2 start timer $0554 against StartCoolantTemp2; the timer counts down once per 256 main loops while a sensor is active and no other reader was found
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: ?
 ; Read at $08DDE
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1237:
+O2StartTimerCoolant:
         dc.b    3,$80                                    ; points, flags
         dc.b    149,16, 210,4, 219,0                     ; x, y
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_123F ($123F): 2D table, 1 points, unsigned
+; O2OffsetTimerCoolant ($123F): 2D table, 1 points, unsigned
+; Reset (O2ResetStart): start value of the O2 offset timer ClosedLoop751 ($0551) against StartCoolantTemp2; this timer is the input of O2OffsetLean1/Rich1/Lean2/Rich2
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: ?
 ; Read at $08DDE
 ;---------------------------------------------------------------------------------------------------
-Tab2D_123F:
+O2OffsetTimerCoolant:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,0                                    ; x, y
 
@@ -2356,21 +2378,25 @@ O2SlowEnableCoolant:
         dc.b    $CD                                      ; Coolant at or above which the slow-term delay O2SlowDelay counts down
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1299 ($1299): 2D table, 3 points, unsigned
+; O2DownDelayCoolant ($1299): 2D table, 3 points, unsigned
+; Reset (O2ResetStart): start value of O2DownDelay (downstream O2 enable delay, counted down once per 256 main loops at or above O2DownEnableCoolant) against StartCoolantTemp2
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: ?
 ; Read at $08DDE
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1299:
+O2DownDelayCoolant:
         dc.b    3,$80                                    ; points, flags
         dc.b    88,31, 121,24, 149,10                    ; x, y
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_12A1 ($12A1): 2D table, 3 points, unsigned
+; O2SlowDelayCoolant ($12A1): 2D table, 3 points, unsigned
+; Reset (O2ResetStart): start value of O2SlowDelay (slow-term delay, counted down once per 256 main loops at or above O2SlowEnableCoolant) against StartCoolantTemp2
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: ?
 ; Read at $08DDE
 ;---------------------------------------------------------------------------------------------------
-Tab2D_12A1:
+O2SlowDelayCoolant:
         dc.b    3,$80                                    ; points, flags
         dc.b    88,75, 149,48, 207,64                    ; x, y
 
@@ -3756,11 +3782,13 @@ KnockSignalMin:
         dc.b    $08                                      ; Knock learning: knock signal (KnockSignalLearn) at or above this value with KnockEventsMin events
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1CF4 ($1CF4): 2D table, 2 points, unsigned
+; KnockLearnStepRpm ($1CF4): 2D table, 2 points, unsigned
+; Knock learning (KnockLearn): learned retard step against EngineRpm; a cell moves by at most this per learn event; with a knock sensor fault the cells get this value times $1CEE / 256
+; x: rpm32, y: raw (units: docs/en/calibration.md)
 ; Inputs: EngineRpm
 ; Read at $152A8, $1537C
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1CF4:
+KnockLearnStepRpm:
         dc.b    2,$80                                    ; points, flags
         dc.b    28,4, 50,6                               ; x, y
 
@@ -3776,32 +3804,38 @@ KnockNoiseInit0:
         dc.b    $1C,$1C,$3A,$3A,$FF,$FF,$FF,$0E,$00
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1D1B ($1D1B): 2D table, 2 points, unsigned
+; SpeedRpmRef ($1D1B): 2D table, 2 points, unsigned
+; Speed damping (SurgeSparkControl in this family): expected value against VehicleSpeedRaw / 4, compared with the measured value in Scratch6; with the brake switch on, the constant $1D18 is used instead
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: TBA
 ; Read at $14C48
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1D1B:
+SpeedRpmRef:
         dc.b    2,$80                                    ; points, flags
         dc.b    0,152, 30,156                            ; x, y
 
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1D27 ($1D27): 2D table, 4 points, unsigned
+; SpeedDampP ($1D27): 2D table, 4 points, unsigned
+; Speed damping: proportional spark term against the deviation from SpeedRpmRef (sign from the direction)
+; x: raw, y: spark (units: docs/en/calibration.md)
 ; Inputs: XGAB; #$7F
 ; Read at $14C72
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1D27:
+SpeedDampP:
         dc.b    4,$80                                    ; points, flags
         dc.b    1,0, 4,0, 6,0, 8,0                       ; x, y
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1D31 ($1D31): 2D table, 4 points, unsigned
+; SpeedDampD ($1D31): 2D table, 4 points, unsigned
+; Speed damping: derivative spark term against the change of the deviation since the last pass ($0422,Z)
+; x: raw, y: spark (units: docs/en/calibration.md)
 ; Inputs: Scratch6
 ; Read at $14C92
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1D31:
+SpeedDampD:
         dc.b    4,$80                                    ; points, flags
         dc.b    0,0, 2,0, 5,0, 9,0                       ; x, y
 
@@ -4231,11 +4265,13 @@ IdleStepCloseFactor:
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1EBF ($1EBF): 2D table, 2 points, unsigned
+; DashpotTimeRpm ($1EBF): 2D table, 2 points, unsigned
+; Dashpot (ThrottleInputs): start value of DashpotTimer against EngineRpm when the throttle closes at or below IdleRollSpeed
+; x: rpm32, y: raw (units: docs/en/calibration.md)
 ; Inputs: EngineRpm; SegmentRpm
 ; Read at $11B26, $11B64
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1EBF:
+DashpotTimeRpm:
         dc.b    2,$80                                    ; points, flags
         dc.b    63,20, 94,27                             ; x, y
 
@@ -4276,10 +4312,13 @@ IdleBattTempTarget:
 
 IacGearStepCount:
         dc.b    $07                                      ; Number of gear-change IAC steps (IacGearSteps)
-        dc.b    $00
+IacAcOffHoldAdder:
+        dc.b    $00                                      ; A/C clutch off kick: added to IacShiftTimer after |steps| x 0.64 (descriptor +$06)
 IacAcOffTimeAdder:
         dc.b    $00                                      ; A/C IAC: added to the hold time IacShiftTimer when the clutch disengages
-        dc.b    $37,$10
+        dc.b    $37
+IacAcOnHoldAdder:
+        dc.b    $10                                      ; A/C clutch on kick: added to IacShiftTimer after |steps| x 0.64 (descriptor +$06)
 IacAcLoadAdder:
         dc.b    $10                                      ; A/C IAC: addition to the A/C sensor term (without IacAcFlags bit 3)
 IacKickHold:
@@ -4314,47 +4353,58 @@ IacStartBattTemp:
         dc.b    138,10, 194,25, 221,40                   ; x, y
 
         dc.b    $08,$10,$18,$20,$28,$30,$38,$40,$25,$45,$65,$85,$A5,$C5,$E5,$09
-        dc.b    $FF,$FF
+IacAcOnScale:
+        dc.b    $FF                                      ; A/C clutch on kick (IacShiftKick): multiplier of the IacAcOnSteps result, /256 (descriptor +$04)
+IacAcOffScale:
+        dc.b    $FF                                      ; A/C clutch off kick (IacShiftKick): multiplier of the IacAcOffSteps result, /256 (descriptor +$04)
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1F33 ($1F33): 2D table, 2 points, unsigned
+; IacAcOnSteps ($1F33): 2D table, 2 points, unsigned
+; A/C clutch on: idle air steps against IacLearned, manual or automatic in park/neutral. Read by IacShiftKick (descriptor $A8F2, scaled by IacShiftBaroFactor and $1F31, hold time from $1F0D) and added to the rolling idle target in IacRollingControl
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: ?; IacLearned
 ; Read at $0A92C, $0BC4A
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1F33:
+IacAcOnSteps:
         dc.b    2,$80                                    ; points, flags
         dc.b    10,10, 49,39                             ; x, y
 
         dc.b    $FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1F3D ($1F3D): 2D table, 2 points, unsigned
+; IacAcOnStepsDrive ($1F3D): 2D table, 2 points, unsigned
+; As IacAcOnSteps, automatic in gear (DriveFlags bit 5)
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: ?; IacLearned
 ; Read at $0A92C, $0BC4A
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1F3D:
+IacAcOnStepsDrive:
         dc.b    2,$80                                    ; points, flags
         dc.b    10,15, 49,39                             ; x, y
 
         dc.b    $FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1F47 ($1F47): 2D table, 2 points, signed
+; IacAcOffSteps ($1F47): 2D table, 2 points, signed
+; A/C clutch off: idle air steps (negative) against IacLearned, manual or automatic in park/neutral (IacShiftKick, descriptor $A8FA, scale $1F32, hold time from $1F0A)
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: ?
 ; Read at $0A92C
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1F47:
+IacAcOffSteps:
         dc.b    2,$20                                    ; points, flags
         dc.b    10,-5, 49,-53                            ; x, y
 
         dc.b    $FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1F51 ($1F51): 2D table, 2 points, signed
+; IacAcOffStepsDrive ($1F51): 2D table, 2 points, signed
+; As IacAcOffSteps, automatic in gear (DriveFlags bit 5)
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: ?
 ; Read at $0A92C
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1F51:
+IacAcOffStepsDrive:
         dc.b    2,$20                                    ; points, flags
         dc.b    10,-12, 49,-43                           ; x, y
 
@@ -4918,11 +4968,13 @@ IdleUnderTargetMargin:
         dc.b    $00,$00                                  ; IdleStateUpdate: below IdleRollSpeed, rpm plus this margin at or below the idle target counts as under target
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_219A ($219A): 2D table, 1 points, unsigned
+; IacIdleTargetAdder ($219A): 2D table, 1 points, unsigned
+; Base IAC position (IacBaseCalc): addition against IdleTarget (kept in Scratch4)
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: IdleTarget
 ; Read at $0C0F8
 ;---------------------------------------------------------------------------------------------------
-Tab2D_219A:
+IacIdleTargetAdder:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,26                                   ; x, y
 
@@ -4989,22 +5041,26 @@ IdleMapBase:
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_21FD ($21FD): 2D table, 1 points, unsigned
+; CoastRpmThrottle ($21FD): 2D table, 1 points, unsigned
+; Idle state (IdleStateUpdate), brake released: SegmentRpm limit against ThrottleAboveClosed; above it the closed-throttle coast state (IdleFlags bit 7) is set
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: ThrottleAboveClosed
 ; Read at $11298
 ;---------------------------------------------------------------------------------------------------
-Tab2D_21FD:
+CoastRpmThrottle:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,255                                  ; x, y
 
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_2207 ($2207): 2D table, 1 points, unsigned
+; DashpotTimeRpmRolling ($2207): 2D table, 1 points, unsigned
+; As DashpotTimeRpm above IdleRollSpeed
+; x: rpm32, y: raw (units: docs/en/calibration.md)
 ; Inputs: EngineRpm; SegmentRpm
 ; Read at $11B18, $11B52
 ;---------------------------------------------------------------------------------------------------
-Tab2D_2207:
+DashpotTimeRpmRolling:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,17                                   ; x, y
 
@@ -5063,21 +5119,25 @@ IacDriveBaroFactor:
         dc.b    $FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_2237 ($2237): 2D table, 5 points, unsigned
+; SpeedCtlUnderspeedTermAlt ($2237): 2D table, 5 points, unsigned
+; Speed control below the set speed: error term against the speed shortfall (set or resume speed minus VehicleSpeedRaw, /8), stored as a signed word at $00,Y; used with SpeedCtlFlags bit 7 set
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: ?
 ; Read at $1077C
 ;---------------------------------------------------------------------------------------------------
-Tab2D_2237:
+SpeedCtlUnderspeedTermAlt:
         dc.b    5,$80                                    ; points, flags
         dc.b    0,1, 8,2, 44,5, 77,16, 255,64            ; x, y
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_2243 ($2243): 2D table, 5 points, unsigned
+; SpeedCtlUnderspeedTerm ($2243): 2D table, 5 points, unsigned
+; As SpeedCtlUnderspeedTermAlt, with SpeedCtlFlags bit 7 clear
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: ?
 ; Read at $1077C
 ;---------------------------------------------------------------------------------------------------
-Tab2D_2243:
+SpeedCtlUnderspeedTerm:
         dc.b    5,$80                                    ; points, flags
         dc.b    0,1, 8,2, 44,5, 77,10, 255,16            ; x, y
 
@@ -5096,22 +5156,26 @@ SpeedCtlErrorGain:
         dc.b    $FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_225B ($225B): 2D table, 2 points, signed
+; SpeedCtlOverspeedTermAlt ($225B): 2D table, 2 points, signed
+; Speed control above the set speed: error term (negative) against the speed excess; used with SpeedCtlFlags bit 7 set
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: ?
 ; Read at $1077C
 ;---------------------------------------------------------------------------------------------------
-Tab2D_225B:
+SpeedCtlOverspeedTermAlt:
         dc.b    2,$20                                    ; points, flags
         dc.b    51,0, 128,-14                            ; x, y
 
         dc.b    $FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_2263 ($2263): 2D table, 2 points, signed
+; SpeedCtlOverspeedTerm ($2263): 2D table, 2 points, signed
+; As SpeedCtlOverspeedTermAlt, with SpeedCtlFlags bit 7 clear
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: ?
 ; Read at $1077C
 ;---------------------------------------------------------------------------------------------------
-Tab2D_2263:
+SpeedCtlOverspeedTerm:
         dc.b    2,$20                                    ; points, flags
         dc.b    51,0, 128,-14                            ; x, y
 
@@ -5131,44 +5195,52 @@ SpeedCtlErrorGainResume:
         dc.b    $FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_2275 ($2275): 2D table, 2 points, unsigned
+; SpeedCtlVentPulse ($2275): 2D table, 2 points, unsigned
+; Vent pulse against the error term ($00,Y, signed, $80 = 0), multiplied by SpeedCtlVentErrorFactor (SpeedCtlSpeedError)
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: ?
 ; Read at $10A9E
 ;---------------------------------------------------------------------------------------------------
-Tab2D_2275:
+SpeedCtlVentPulse:
         dc.b    2,$80                                    ; points, flags
         dc.b    147,1, 154,3                             ; x, y
 
         dc.b    $FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_227D ($227D): 2D table, 2 points, unsigned
+; SpeedCtlVentErrorFactor ($227D): 2D table, 2 points, unsigned
+; Vent pulse factor against the speed error (set speed minus VehicleSpeedRaw, signed, $80 = 0) (SpeedCtlSpeedError)
+; x: raw, y: mult256 (units: docs/en/calibration.md)
 ; Inputs: ?
 ; Read at $10A8C
 ;---------------------------------------------------------------------------------------------------
-Tab2D_227D:
+SpeedCtlVentErrorFactor:
         dc.b    2,$80                                    ; points, flags
         dc.b    120,128, 128,255                         ; x, y
 
         dc.b    $FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_2285 ($2285): 2D table, 2 points, unsigned
+; SpeedCtlApplyPulse ($2285): 2D table, 2 points, unsigned
+; Apply pulse against the error term ($00,Y, signed, $80 = 0), multiplied by SpeedCtlApplyErrorFactor (SpeedCtlSpeedError); used at or above SpeedCtlApplyThrottleMin
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: ?
 ; Read at $10A9E
 ;---------------------------------------------------------------------------------------------------
-Tab2D_2285:
+SpeedCtlApplyPulse:
         dc.b    2,$80                                    ; points, flags
         dc.b    77,2, 96,1                               ; x, y
 
         dc.b    $FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_228D ($228D): 2D table, 3 points, unsigned
+; SpeedCtlApplyErrorFactor ($228D): 2D table, 3 points, unsigned
+; Apply pulse factor against the speed error (set speed minus VehicleSpeedRaw, signed, $80 = 0) (SpeedCtlSpeedError)
+; x: raw, y: mult256 (units: docs/en/calibration.md)
 ; Inputs: ?
 ; Read at $10A8C
 ;---------------------------------------------------------------------------------------------------
-Tab2D_228D:
+SpeedCtlApplyErrorFactor:
         dc.b    3,$80                                    ; points, flags
         dc.b    96,128, 104,255, 136,64                  ; x, y
 
@@ -5612,44 +5684,52 @@ O2ColdTrimHeaterAdder:
         dc.b    $02,$80
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_25B3 ($25B3): 2D table, 6 points, unsigned
+; CoolantWarmupTime ($25B3): 2D table, 6 points, unsigned
+; P0125 closed-loop temperature monitor (CoolantWarmupMonitor): time allowed (Count3s, about 3 s per count) against StartCoolantTemp2 to reach the coolant limit $25D7
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: StartCoolantTemp2
 ; Read at $1DD72
 ;---------------------------------------------------------------------------------------------------
-Tab2D_25B3:
+CoolantWarmupTime:
         dc.b    6,$80                                    ; points, flags
         dc.b    88,255, 99,189, 110,151, 116,94, 121,57, 132,38 ; x, y
 
         dc.b    $C2,$C8,$06,$40,$03,$20,$FF,$01,$E0,$CC
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_25CB ($25CB): 2D table, 4 points, unsigned
+; ThrottleSubstituteVacuum ($25CB): 2D table, 4 points, unsigned
+; Throttle position fault (ThrottleInputs): substitute throttle value above ThrottleClosed against ManifoldVacuum, limited to $90
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: ManifoldVacuum
 ; Read at $119D0
 ;---------------------------------------------------------------------------------------------------
-Tab2D_25CB:
+ThrottleSubstituteVacuum:
         dc.b    4,$80                                    ; points, flags
         dc.b    8,167, 45,84, 78,63, 110,0               ; x, y
 
         dc.b    $90,$90,$82,$C7,$0C,$80
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_25DB ($25DB): 2D table, 1 points, unsigned
+; FuelSysLeanLimitPurge ($25DB): 2D table, 1 points, unsigned
+; Fuel system too lean monitors (FuelSysTooLean1/2Monitor): trim limit against PurgeRamp (times 2, less $25F3 with $01C5 bit 5)
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: PurgeRamp
 ; Read at $19EC2, $1A008
 ;---------------------------------------------------------------------------------------------------
-Tab2D_25DB:
+FuelSysLeanLimitPurge:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,173                                  ; x, y
 
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_25E7 ($25E7): 2D table, 1 points, unsigned
+; FuelSysRichLimitPurge ($25E7): 2D table, 1 points, unsigned
+; Fuel system too rich monitors (FuelSysTooRich1/2Monitor): trim limit against PurgeRamp (times 2, plus $25F4 with $01C5 bit 6)
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: PurgeRamp
 ; Read at $19BD4, $19D7A
 ;---------------------------------------------------------------------------------------------------
-Tab2D_25E7:
+FuelSysRichLimitPurge:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,91                                   ; x, y
 
@@ -5819,11 +5899,13 @@ MisfireHoldSegRpm:
         dc.b    $FF,$07,$F8,$00
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_26EA ($26EA): 2D table, 4 points, unsigned
+; MisfireTransientRpmDrop ($26EA): 2D table, 4 points, unsigned
+; Misfire transient (MisfireTransient): rpm drop (times 8) against SegmentRpm above which the throttle-open transient hold starts (MisfireFlags5 bit 6)
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: SegmentRpm
 ; Read at $1C608
 ;---------------------------------------------------------------------------------------------------
-Tab2D_26EA:
+MisfireTransientRpmDrop:
         dc.b    4,$80                                    ; points, flags
         dc.b    25,80, 31,52, 63,36, 94,27               ; x, y
 
@@ -5858,11 +5940,13 @@ MisfireWindowCat:
         dc.b    $0F                                      ; Misfire monitor: window length for the catalyst counter with MisfireFlags3 bit 7
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_270A ($270A): 2D table, 6 points, unsigned
+; MisfireRecordHoldRpm ($270A): 2D table, 6 points, unsigned
+; OBD records (ObdMonitorRecords): hold count $040F,Z set against EngineRpm when a misfire record is taken (DiagStatusFlags bit 4)
+; x: rpm32, y: raw (units: docs/en/calibration.md)
 ; Inputs: EngineRpm
 ; Read at $1F534
 ;---------------------------------------------------------------------------------------------------
-Tab2D_270A:
+MisfireRecordHoldRpm:
         dc.b    6,$80                                    ; points, flags
         dc.b    16,24, 20,19, 25,15, 38,10, 50,8, 75,5   ; x, y
 
@@ -6806,11 +6890,13 @@ ThermistorHot:
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_403E ($403E): 2D table, 10 points, unsigned
+; BatteryTempDefaultCurve ($403E): 2D table, 10 points, unsigned
+; Battery temperature sensor: raw input $0316 to BatteryTemp, at reset and in BatteryTempInputs; BatteryTempAlternateCurve is used instead when EEPROM byte $099 reads 0. Stored in the code area, not in the calibration
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: ?
 ; Read at $0CFDC, $11F42
 ;---------------------------------------------------------------------------------------------------
-Tab2D_403E:
+BatteryTempDefaultCurve:
         dc.b    10,$80                                   ; points, flags
         dc.b    0,213, 47,173, 75,158, 100,148, 130,138, 160,128, 189,118, 222,103 ; x, y
         dc.b    241,88, 255,71                           ; x, y
@@ -14021,7 +14107,7 @@ L096D0:
 L096DC:
         ORP     #$00E0
         BCLR    >Scratch0,Z,#$18
-        TST     $0554,Z
+        TST     >O2StartTimer,Z
         BEQ     L096EE
         BSET    >Scratch0,Z,#$10
 L096EE:
@@ -14077,7 +14163,7 @@ L09762:
         LDAA    >Scratch0,Z
         BITA    #$10
         BEQ     L09776
-        DEC     $0554,Z
+        DEC     >O2StartTimer,Z
 L09776:
         BITA    #$08
         BEQ     L0977E
@@ -17533,10 +17619,10 @@ L0BC14:
         ADE
         BRSET   >AcFlags,Z,#$80,L0BC52                   ; bit 7: A/C off when set (AcClutchControl): the debounced copy of bit 6, which it follows after AcClutchTimer; set at once with bit 6 for a refrigerant pressure or battery temperature fault and at reset; AcCutLogic switches the clutch relay on only while it is clear
         LDAA    >IacLearned,Z
-        LDX     #Tab2D_1F33
+        LDX     #IacAcOnSteps
         BRSET   >Options0325,#$20,L0BC4A                 ; bit 5: manual transmission: the gear state, park/neutral and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, IdleRpmTarget and others); set in 05293013AC
         BRCLR   >DriveFlags,Z,#$20,L0BC4A                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
-        LDX     #Tab2D_1F3D
+        LDX     #IacAcOnStepsDrive
 L0BC4A:
         JSR     Lookup2D
         CLRA
@@ -17975,7 +18061,7 @@ L0C0BC:
         CLRA
         ADE
         LDAA    >IdleTarget,Z
-        LDX     #Tab2D_219A
+        LDX     #IacIdleTargetAdder
         JSR     Lookup2D
         CLRA
         STAB    >Scratch4,Z
@@ -19238,7 +19324,7 @@ L0CFB0:
         BCC     L0CFE0
         CMPA    #$04
         BCS     L0CFE0
-        LDX     #Tab2D_403E
+        LDX     #BatteryTempDefaultCurve
         LDD     #$0099
         JSR     EepromReadByte
         BCS     L0CFD8
