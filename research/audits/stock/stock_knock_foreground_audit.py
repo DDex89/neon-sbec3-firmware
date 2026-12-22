@@ -145,7 +145,8 @@ def check_learning_case(cpu, cfg, layout, addresses, scratch, *, index, rpm, slo
         # The stock fallback scale is zero on these two images.
         expected_cells = bytearray(10)
         event_count, log = 0, 0x20
-        learned_access.update(range(RAM_BASE + cfg.cells, RAM_BASE + cfg.cells + 10))
+        # The ten cells are cleared by CLR 0,X (04887050 $1D134, 05293013AC $15296). CLR is write-only
+        # (CPU16RM 8.2.2.2), so the fault path reads no learned cell; learned_access stays empty.
         expected_writes.update(range(cfg.cells, cfg.cells + 10))
         expected_writes.update(addresses[name] for name in ("KnockEventCount", "SciLogFlags", "LookupResult"))
     elif coolant < COLD_CUTOFF:
@@ -284,6 +285,8 @@ def main():
         assert decode(image, cfg.load_scratch).mn == "LDAB"
         assert decode(image, cfg.first_slot_read).mn == "ADDA"
         assert decode(image, cfg.publish_sum).mn == "STAA"
+        clear = {"04887050": 0x1D134, "05293013AC": 0x15296}[pn]
+        assert decode(image, clear).mn == "CLR" and dict(decode(image, clear).vals) == {"ff": 0}
         scratch = (addresses["Scratch6"], addresses["Scratch7"])
         assert scratch == (0x01F6, 0x01F7)
 

@@ -50,6 +50,10 @@ docs/diffs/             generated calibration differences inside each family
 xdf/                    generated TunerPro definitions, one per image
 tools/                  CPU16 opcode table, decoder, assembler, analysis, generator, build, survey
 roms/                   place for the flash images (not distributed, see roms/README.md)
+research/               stock research and exact-ROM audits (research/audits/stock/), some moved from ECU-Test-Bench and ReCore
+emulator/               CPU16 emulator runs, regression scripts and notes from ECU-Test-Bench (the core is tools/cpu16sim.py)
+docs/migration/         what was moved here from other repositories, with source hashes
+TODO.md                 open tasks on the original firmware
 third_party/            SBECBootLoader by Dino Yancey: reading and reflashing on the bench
 ```
 

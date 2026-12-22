@@ -26,10 +26,11 @@ cross-project documentation audit that stays there.
 
 ## Audits
 
-- [ ] `research/audits/stock/stock_knock_foreground_audit.py` fails in `check_learning_case` (the
-  learned-cell read set) on both ROMs, as it did in ReCore before the move: it still expects the
-  operand reads that indexed CLR/CLRW no longer make since the CPU16 core correction of 2026-12-19.
-  Update the expected read set after checking the routine; do not loosen the check.
+- [x] `research/audits/stock/stock_knock_foreground_audit.py` failed in `check_learning_case` on both ROMs
+  after the CLR/CLRW core correction of 2026-12-19: only the two fault cases (FaultSet06, FaultSet0B)
+  expected reads of all ten learned cells, which the fallback path clears with `CLR 0,X` ($1D134 /
+  $15296) and never reads. Fixed 2026-12-22: the fault path expects no cell read, and the audit now
+  checks that the clearing instruction is that indexed CLR. Both ROMs pass (646 learning cases each).
 
 ## OBD
 
