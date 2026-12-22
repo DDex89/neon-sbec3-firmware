@@ -1,0 +1,5355 @@
+{
+ "04887050": {
+  "flash": 131072,
+  "setup": {
+   "TMSK1": [
+    "$5",
+    "?"
+   ],
+   "PACTL": [
+    "$65",
+    "$74",
+    "$75",
+    "?"
+   ],
+   "TCTL1": [
+    "?"
+   ],
+   "ADCTL1": [
+    "$20",
+    "$30",
+    "?"
+   ],
+   "PORTC": [
+    "?"
+   ],
+   "SYNCR": [
+    "$7F80"
+   ],
+   "SIMCR": [
+    "$6148"
+   ],
+   "PITR": [
+    "$7"
+   ],
+   "PICR": [
+    "$338"
+   ],
+   "SYPCR": [
+    "$94"
+   ],
+   "CSPAR0": [
+    "$FF"
+   ],
+   "CSPAR1": [
+    "$0"
+   ],
+   "CSBARBT": [
+    "$4"
+   ],
+   "CSBAR0": [
+    "$4"
+   ],
+   "CSBAR2": [
+    "$FF88"
+   ],
+   "CSBAR1": [
+    "$100"
+   ],
+   "CSBAR3": [
+    "$0"
+   ],
+   "CSBAR4": [
+    "$0",
+    "?"
+   ],
+   "CSBAR5": [
+    "$0",
+    "?"
+   ],
+   "CSBAR6": [
+    "$0",
+    "?"
+   ],
+   "CSBAR7": [
+    "$0",
+    "?"
+   ],
+   "CSBAR8": [
+    "$0",
+    "?"
+   ],
+   "CSBAR9": [
+    "$0",
+    "?"
+   ],
+   "CSBAR10": [
+    "$0",
+    "?"
+   ],
+   "CSORBT": [
+    "$6870"
+   ],
+   "CSOR0": [
+    "$7070"
+   ],
+   "CSOR2": [
+    "$7870"
+   ],
+   "CSOR1": [
+    "$0"
+   ],
+   "CSOR3": [
+    "$0",
+    "?"
+   ],
+   "CSOR4": [
+    "$0",
+    "?"
+   ],
+   "CSOR5": [
+    "$0",
+    "?"
+   ],
+   "CSOR6": [
+    "$0",
+    "?"
+   ],
+   "CSOR7": [
+    "$0",
+    "?"
+   ],
+   "CSOR8": [
+    "$0",
+    "?"
+   ],
+   "CSOR9": [
+    "$0",
+    "?"
+   ],
+   "CSOR10": [
+    "$0",
+    "?"
+   ],
+   "PEPAR": [
+    "$FC"
+   ],
+   "DDRE": [
+    "$0"
+   ],
+   "PFPAR": [
+    "$14"
+   ],
+   "DDRF": [
+    "$0"
+   ],
+   "GPTMCR": [
+    "$7"
+   ],
+   "ICR": [
+    "$B340"
+   ],
+   "DDRGP": [
+    "$78"
+   ],
+   "OC1M": [
+    "$8"
+   ],
+   "TCTL2": [
+    "?"
+   ],
+   "TMSK2": [
+    "$12"
+   ],
+   "PWMC": [
+    "$30"
+   ],
+   "QSMCR": [
+    "$4089"
+   ],
+   "QILR": [
+    "$3"
+   ],
+   "QIVR": [
+    "$FE"
+   ],
+   "DDRQS": [
+    "$33",
+    "$B6",
+    "$FE"
+   ],
+   "PORTQS": [
+    "$B0"
+   ],
+   "SPCR0": [
+    "$8108"
+   ],
+   "SPCR1": [
+    "$1000"
+   ],
+   "SPCR2": [
+    "$0",
+    "$101",
+    "$202",
+    "$404",
+    "$605",
+    "$908",
+    "$F0B",
+    "?"
+   ],
+   "SPCR3": [
+    "$0"
+   ],
+   "SCCR0": [
+    "$200",
+    "$30",
+    "$40",
+    "$8"
+   ],
+   "SCCR1": [
+    "$100C"
+   ],
+   "ADCMCR": [
+    "$0"
+   ],
+   "ADCTL0": [
+    "$7"
+   ]
+  },
+  "vectors": {
+   "Exc_Breakpoint": "$C6CE",
+   "Exc_BusError": "$C6D4",
+   "Exc_SoftwareInterrupt": "$C6EC",
+   "Exc_IllegalInstruction": "$C6E6",
+   "Exc_DivideByZero": "$C6DA",
+   "Isr_IRQ1": "$C600",
+   "Isr_IRQ2": "$5DAA",
+   "Isr_IRQ3": "$C616",
+   "Isr_IRQ4": "$5E00",
+   "Isr_IRQ5": "$C62C",
+   "Isr_IRQ6": "$C642",
+   "Isr_IRQ7": "$C658",
+   "Exc_Spurious": "$C6E0",
+   "Isr_PIT": "$541A",
+   "Isr_GPT_PAI": "$5108",
+   "Isr_GPT_IC1": "$482A",
+   "Isr_GPT_IC2": "$C694",
+   "Isr_GPT_IC3": "$520C",
+   "Isr_GPT_OC1": "$C6A8",
+   "Isr_GPT_OC2": "$5C5A",
+   "Isr_GPT_OC3": "$5C9C",
+   "Isr_GPT_OC4": "$5C82",
+   "Isr_GPT_IC4OC5": "$5E5C",
+   "Isr_GPT_Overflow": "$C66C",
+   "Isr_GPT_PAOverflow": "$C680",
+   "Isr_SCI": "$5E0A"
+  },
+  "vector_stubs": [],
+  "adc_reads": {
+   "RJURR0": 10,
+   "RJURR1": 13,
+   "RJURR2": 8,
+   "RJURR3": 3,
+   "RJURR4": 5,
+   "RJURR5": 5,
+   "RJURR6": 2,
+   "RJURR7": 2
+  },
+  "adc_stores": {
+   "RJURR0": [
+    "MapRawStart"
+   ],
+   "RJURR1": [
+    "CoolantRaw",
+    "KnockChannel1Raw",
+    "O2DownBank1Raw",
+    "O2DownBank2Raw",
+    "O2Heater55B",
+    "O2Heater55C",
+    "O2Heater55F",
+    "O2Heater560"
+   ],
+   "RJURR2": [
+    "AcSensorRaw",
+    "AirTempRaw",
+    "KnockChannel2Raw"
+   ],
+   "RJURR3": [
+    "BatteryVolts"
+   ],
+   "RJURR4": [
+    "O2Heater559",
+    "O2Heater55D",
+    "O2UpBank1Raw"
+   ],
+   "RJURR5": [
+    "O2Heater55A",
+    "O2Heater55E",
+    "O2UpBank2Raw"
+   ],
+   "RJURR6": [
+    "ThrottleRaw"
+   ],
+   "RJURR7": [
+    "ReadAnalogA4B"
+   ]
+  },
+  "gpt": {
+   "TIC1": [
+    13,
+    0
+   ],
+   "TIC2": [
+    1,
+    0
+   ],
+   "TIC3": [
+    8,
+    0
+   ],
+   "TOC1": [
+    0,
+    1
+   ],
+   "TOC2": [
+    2,
+    2
+   ],
+   "TOC3": [
+    0,
+    0
+   ],
+   "TOC4": [
+    0,
+    0
+   ],
+   "TI4O5": [
+    1,
+    0
+   ],
+   "PACNT": [
+    1,
+    5
+   ],
+   "PWMA": [
+    0,
+    0
+   ],
+   "PWMB": [
+    0,
+    0
+   ],
+   "PORTGP": [
+    7,
+    0
+   ]
+  },
+  "qspi": {
+   "RR0": [
+    3,
+    0
+   ],
+   "RR1": [
+    1,
+    0
+   ],
+   "RR9": [
+    2,
+    0
+   ],
+   "RRC": [
+    2,
+    0
+   ],
+   "TR0": [
+    0,
+    6
+   ],
+   "TR1": [
+    0,
+    1
+   ],
+   "TR2": [
+    0,
+    1
+   ],
+   "TR4": [
+    0,
+    2
+   ],
+   "TR5": [
+    0,
+    2
+   ],
+   "TR6": [
+    0,
+    2
+   ],
+   "TR7": [
+    0,
+    1
+   ],
+   "TR8": [
+    0,
+    2
+   ],
+   "TRB": [
+    0,
+    2
+   ]
+  },
+  "io_base": "$0800",
+  "io": {
+   "IoBusData": 5,
+   "IoBusStatus": 3,
+   "IoBusStatusL": 1,
+   "IoCfg14": 3,
+   "IoCfg18": 7,
+   "IoCfg1C": 3,
+   "IoCtl04": 7,
+   "IoCtl12": 38,
+   "IoCtl13": 11,
+   "IoDriver62": 23,
+   "IoDriver68": 7,
+   "IoDriver6C": 8,
+   "IoDriver6E": 17,
+   "IoEvent70": 1,
+   "IoEvent72": 1,
+   "IoEvent74": 1,
+   "IoEvent76": 1,
+   "IoEvent78": 1,
+   "IoEvent7A": 1,
+   "IoFanPwmB": 2,
+   "IoInjector0": 11,
+   "IoInjector1": 11,
+   "IoInjector2": 11,
+   "IoInjector3": 11,
+   "IoInjector4": 11,
+   "IoInjector5": 11,
+   "IoInputs0": 30,
+   "IoIrqEnable": 8,
+   "IoIrqStatus": 11,
+   "IoIrqStatusL": 1,
+   "IoOcChan0": 2,
+   "IoOcChan1": 2,
+   "IoOcChan2": 2,
+   "IoOcChan3": 2,
+   "IoOcChan4": 2,
+   "IoOcChan5": 2,
+   "IoPurgePwmA": 2,
+   "IoPurgePwmB": 2,
+   "IoStatus0B": 8,
+   "IoStatus2": 2,
+   "IoStatus3": 4,
+   "IoTimer06": 2,
+   "IoTimer08": 5,
+   "IoTimer10": 4,
+   "IoTimer4A": 1,
+   "IoTimer4C": 2
+  },
+  "eeprom": {
+   "EepromPowerDownWrite": [
+    "$00C"
+   ],
+   "EepromReadByte": [
+    "$00C",
+    "$097",
+    "$099"
+   ]
+  },
+  "bus": [
+   "BusDataO2High",
+   "BusDataO2Mid",
+   "BusDataRequest",
+   "BusDataThrottleScale",
+   "BusEepromWrite",
+   "BusMsgAcData",
+   "BusTxByte",
+   "BusTxEvent",
+   "BusTxQueue",
+   "BusTxStart",
+   "CcdA4StatusBytes",
+   "CcdReceive",
+   "CcdTransmit",
+   "CcdTx42SpeedCtl",
+   "CcdTx54BaroAir",
+   "CcdTx6CTrans",
+   "CcdTx6DVin",
+   "CcdTx75AcSensor",
+   "CcdTx84FuelUsed",
+   "CcdTx8CTemps",
+   "CcdTxA4",
+   "CcdTxA4Queue",
+   "CcdTxACAcData",
+   "CcdTxCCRpmIdle",
+   "CcdTxD4Charge",
+   "CcdTxE4Map",
+   "CcdTxNone",
+   "Exc_BusError",
+   "FanBusTempStage0",
+   "FanBusTempStage1",
+   "FanBusTempStage2",
+   "FanBusTempStage3",
+   "FanIdleBusTempMax",
+   "Irq2BusHandler",
+   "Irq4BusHandler",
+   "SciHandshakeSendKeyByte2",
+   "SciInterrupt",
+   "SciLogReceive",
+   "SciObdSendByte",
+   "SciRequestReceive",
+   "SciSecurityReceive",
+   "SciSendByte",
+   "SpeedCtlBusState"
+  ],
+  "skim": [
+   "SciSecurityReceive",
+   "SecurityTimeoutStore"
+  ],
+  "options": {
+   "Options031E": "$A2",
+   "Options031F": "$B0",
+   "Options0320": "$00",
+   "Options0321": "$08",
+   "Options0322": "$00",
+   "Options0323": "$81",
+   "Options0324": "$72",
+   "Options0325": "$08",
+   "Options0326": "$B4",
+   "Options0327": "$60",
+   "Options0328": "$AA",
+   "Options0329": "$BF",
+   "Options032A": "$80",
+   "Options032B": "$DF",
+   "Options032C": "$02",
+   "Options032D": "$BE",
+   "Options032E": "$3E",
+   "Options032F": "$B8"
+  },
+  "siblings": [
+   "04887051"
+  ]
+ },
+ "05007038": {
+  "flash": 131072,
+  "setup": {
+   "SYNCR": [
+    "$7F80"
+   ],
+   "SIMCR": [
+    "$6148"
+   ],
+   "PITR": [
+    "$7"
+   ],
+   "PICR": [
+    "$338"
+   ],
+   "SYPCR": [
+    "$94"
+   ],
+   "CSPAR0": [
+    "$FF"
+   ],
+   "CSPAR1": [
+    "$0"
+   ],
+   "CSBARBT": [
+    "$4"
+   ],
+   "CSBAR0": [
+    "$4"
+   ],
+   "CSBAR1": [
+    "$203"
+   ],
+   "CSBAR2": [
+    "$FF88"
+   ],
+   "CSBAR3": [
+    "$0"
+   ],
+   "CSBAR4": [
+    "$0",
+    "?"
+   ],
+   "CSBAR5": [
+    "$0",
+    "?"
+   ],
+   "CSBAR6": [
+    "$0",
+    "?"
+   ],
+   "CSBAR7": [
+    "$0",
+    "?"
+   ],
+   "CSBAR8": [
+    "$0",
+    "?"
+   ],
+   "CSBAR9": [
+    "$0",
+    "?"
+   ],
+   "CSBAR10": [
+    "$0",
+    "?"
+   ],
+   "CSORBT": [
+    "$6870"
+   ],
+   "CSOR0": [
+    "$7070"
+   ],
+   "CSOR1": [
+    "$7830"
+   ],
+   "CSOR2": [
+    "$7870"
+   ],
+   "CSOR3": [
+    "$0",
+    "?"
+   ],
+   "CSOR4": [
+    "$0",
+    "?"
+   ],
+   "CSOR5": [
+    "$0",
+    "?"
+   ],
+   "CSOR6": [
+    "$0",
+    "?"
+   ],
+   "CSOR7": [
+    "$0",
+    "?"
+   ],
+   "CSOR8": [
+    "$0",
+    "?"
+   ],
+   "CSOR9": [
+    "$0",
+    "?"
+   ],
+   "CSOR10": [
+    "$0",
+    "?"
+   ],
+   "PEPAR": [
+    "$FC"
+   ],
+   "DDRE": [
+    "$0"
+   ],
+   "PFPAR": [
+    "$14"
+   ],
+   "DDRF": [
+    "$0"
+   ],
+   "GPTMCR": [
+    "$7"
+   ],
+   "ICR": [
+    "$B340"
+   ],
+   "DDRGP": [
+    "$78"
+   ],
+   "OC1M": [
+    "$8"
+   ],
+   "PACTL": [
+    "$54",
+    "$65",
+    "$75",
+    "?"
+   ],
+   "TCTL1": [
+    "?"
+   ],
+   "TCTL2": [
+    "?"
+   ],
+   "TMSK1": [
+    "$7",
+    "?"
+   ],
+   "TMSK2": [
+    "$12"
+   ],
+   "PWMC": [
+    "$30"
+   ],
+   "QSMCR": [
+    "$4089"
+   ],
+   "QILR": [
+    "$3"
+   ],
+   "QIVR": [
+    "$FE"
+   ],
+   "DDRQS": [
+    "$33",
+    "$B6",
+    "$FE"
+   ],
+   "PORTQS": [
+    "$B0"
+   ],
+   "SPCR0": [
+    "$8108"
+   ],
+   "SPCR1": [
+    "$1000"
+   ],
+   "SPCR2": [
+    "$0",
+    "$101",
+    "$202",
+    "$404",
+    "$908",
+    "$F0B",
+    "?"
+   ],
+   "SPCR3": [
+    "$0"
+   ],
+   "SCCR0": [
+    "$200",
+    "$30",
+    "$40",
+    "$8"
+   ],
+   "SCCR1": [
+    "$100C"
+   ],
+   "ADCMCR": [
+    "$0"
+   ],
+   "ADCTL0": [
+    "$7"
+   ],
+   "ADCTL1": [
+    "$20",
+    "$30",
+    "?"
+   ],
+   "PORTC": [
+    "?"
+   ]
+  },
+  "vectors": {
+   "Exc_Breakpoint": "$6972",
+   "Exc_BusError": "$6978",
+   "Exc_SoftwareInterrupt": "$6990",
+   "Exc_IllegalInstruction": "$698A",
+   "Exc_DivideByZero": "$697E",
+   "Isr_IRQ1": "$68CC",
+   "Isr_IRQ2": "$ED66",
+   "Isr_IRQ3": "$68E2",
+   "Isr_IRQ4": "$EDD6",
+   "Isr_IRQ5": "$68F8",
+   "Isr_IRQ6": "$690E",
+   "Isr_IRQ7": "$6924",
+   "Exc_Spurious": "$6984",
+   "Isr_PIT": "$E7E6",
+   "Isr_GPT_PAI": "$FC76",
+   "Isr_GPT_IC1": "$F246",
+   "Isr_GPT_IC2": "$F096",
+   "Isr_GPT_IC3": "$E578",
+   "Isr_GPT_OC1": "$694C",
+   "Isr_GPT_OC2": "$EC16",
+   "Isr_GPT_OC3": "$EC5C",
+   "Isr_GPT_OC4": "$EC40",
+   "Isr_GPT_IC4OC5": "$EE32",
+   "Isr_GPT_Overflow": "$F0D2",
+   "Isr_GPT_PAOverflow": "$6938",
+   "Isr_SCI": "$EDE0"
+  },
+  "vector_stubs": [],
+  "adc_reads": {
+   "RJURR0": 7,
+   "RJURR1": 13,
+   "RJURR2": 8,
+   "RJURR3": 3,
+   "RJURR4": 5,
+   "RJURR5": 5,
+   "RJURR6": 2,
+   "RJURR7": 2
+  },
+  "adc_stores": {
+   "RJURR0": [
+    "MapRaw",
+    "MapRawStart"
+   ],
+   "RJURR1": [
+    "CoolantRaw",
+    "KnockChannel1Raw",
+    "O2DownBank1Raw",
+    "O2DownBank2Raw",
+    "O2Heater55B",
+    "O2Heater55C",
+    "O2Heater55F",
+    "O2Heater560"
+   ],
+   "RJURR2": [
+    "AcSensorRaw",
+    "AirTempRaw",
+    "KnockChannel2Raw"
+   ],
+   "RJURR3": [
+    "BatteryVolts"
+   ],
+   "RJURR4": [
+    "O2Heater559",
+    "O2Heater55D",
+    "O2UpBank1Raw"
+   ],
+   "RJURR5": [
+    "O2Heater55A",
+    "O2Heater55E",
+    "O2UpBank2Raw"
+   ],
+   "RJURR6": [
+    "ThrottleRaw"
+   ],
+   "RJURR7": [
+    "ReadAnalogA4B"
+   ]
+  },
+  "gpt": {
+   "TIC1": [
+    14,
+    0
+   ],
+   "TIC2": [
+    2,
+    0
+   ],
+   "TIC3": [
+    7,
+    0
+   ],
+   "TOC1": [
+    0,
+    1
+   ],
+   "TOC2": [
+    2,
+    2
+   ],
+   "TOC3": [
+    0,
+    0
+   ],
+   "TOC4": [
+    0,
+    0
+   ],
+   "TI4O5": [
+    1,
+    0
+   ],
+   "PACNT": [
+    0,
+    5
+   ],
+   "PWMA": [
+    0,
+    0
+   ],
+   "PWMB": [
+    0,
+    0
+   ],
+   "PORTGP": [
+    7,
+    0
+   ]
+  },
+  "qspi": {
+   "RR0": [
+    4,
+    0
+   ],
+   "RR1": [
+    1,
+    0
+   ],
+   "RR9": [
+    2,
+    0
+   ],
+   "RRC": [
+    1,
+    0
+   ],
+   "TR0": [
+    0,
+    7
+   ],
+   "TR1": [
+    0,
+    1
+   ],
+   "TR2": [
+    0,
+    1
+   ],
+   "TR4": [
+    0,
+    1
+   ],
+   "TR5": [
+    0,
+    1
+   ],
+   "TR6": [
+    0,
+    1
+   ],
+   "TR7": [
+    0,
+    1
+   ],
+   "TR8": [
+    0,
+    2
+   ],
+   "TRB": [
+    0,
+    2
+   ]
+  },
+  "io_base": "$0800",
+  "io": {
+   "IoBusData": 5,
+   "IoBusStatus": 3,
+   "IoBusStatusL": 1,
+   "IoCfg14": 3,
+   "IoCfg18": 7,
+   "IoCfg1C": 3,
+   "IoCfg1E": 17,
+   "IoCtl04": 7,
+   "IoCtl12": 41,
+   "IoCtl13": 6,
+   "IoDriver62": 9,
+   "IoDriver68": 13,
+   "IoDriver6C": 8,
+   "IoDriver6E": 11,
+   "IoEvent70": 1,
+   "IoEvent72": 1,
+   "IoEvent74": 1,
+   "IoEvent76": 1,
+   "IoEvent78": 1,
+   "IoEvent7A": 1,
+   "IoFanPwmA": 2,
+   "IoFanPwmB": 5,
+   "IoFanPwmRead": 1,
+   "IoInjector0": 7,
+   "IoInjector1": 7,
+   "IoInjector2": 7,
+   "IoInjector3": 7,
+   "IoInjector4": 7,
+   "IoInjector5": 7,
+   "IoInputs0": 37,
+   "IoInputs1": 4,
+   "IoIrqEnable": 4,
+   "IoIrqStatus": 17,
+   "IoIrqStatusL": 2,
+   "IoOcChan0": 2,
+   "IoOcChan1": 2,
+   "IoOcChan2": 2,
+   "IoOcChan3": 2,
+   "IoOcChan4": 2,
+   "IoOcChan5": 2,
+   "IoPurgePwmA": 2,
+   "IoPurgePwmB": 2,
+   "IoStatus0B": 8,
+   "IoStatus2": 4,
+   "IoStatus3": 4,
+   "IoTimer06": 2,
+   "IoTimer08": 4,
+   "IoTimer10": 4,
+   "IoTimer4A": 1,
+   "IoTimer4C": 2
+  },
+  "eeprom": {
+   "EepromReadByte": [
+    "$097"
+   ]
+  },
+  "bus": [
+   "BusDataO2High",
+   "BusDataO2Mid",
+   "BusDataRequest",
+   "BusDataThrottleScale",
+   "BusEepromWrite",
+   "BusMsgAcData",
+   "BusRpmHold",
+   "BusTxByte",
+   "BusTxEvent",
+   "BusTxQueue",
+   "BusTxStart",
+   "CcdA4StatusBytes",
+   "CcdReceive",
+   "CcdTransmit",
+   "CcdTx42SpeedCtl",
+   "CcdTx54BaroAir",
+   "CcdTx6CTrans",
+   "CcdTx6DVin",
+   "CcdTx84FuelUsed",
+   "CcdTxA4",
+   "CcdTxA4Queue",
+   "CcdTxACAcData",
+   "CcdTxCCRpmIdle",
+   "CcdTxE4Map",
+   "CcdTxNone",
+   "Exc_BusError",
+   "FanBusTempStage0",
+   "FanBusTempStage1",
+   "FanBusTempStage2",
+   "FanBusTempStage3",
+   "FanIdleBusTempMax",
+   "IacAcBusDelay",
+   "Irq2BusHandler",
+   "Irq4BusHandler",
+   "SciDiagCommand",
+   "SciErrorCount",
+   "SciInterrupt",
+   "SciLogReceive",
+   "SciObdSendByte",
+   "SciRequestReceive",
+   "SciSecurityReceive",
+   "SciSendByte",
+   "SpeedCtlBusState"
+  ],
+  "skim": [
+   "SciSecurityReceive",
+   "SecurityExchange",
+   "SecurityTimeoutStore"
+  ],
+  "options": {
+   "Options031E": "$89",
+   "Options031F": "$04",
+   "Options0320": "$00",
+   "Options0321": "$00",
+   "Options0322": "$00",
+   "Options0323": "$80",
+   "Options0324": "$08",
+   "Options0325": "$00",
+   "Options0326": "$40",
+   "Options0327": "$00",
+   "Options0328": "$00",
+   "Options0329": "$A0",
+   "Options032A": "$B1",
+   "Options032B": "$48",
+   "Options032C": "$03",
+   "Options032D": "$10",
+   "Options032E": "$34",
+   "Options032F": "$30"
+  },
+  "siblings": [
+   "05293148AA"
+  ]
+ },
+ "05032017AA": {
+  "flash": 262144,
+  "setup": {
+   "ADCTL1": [
+    "$20",
+    "$24",
+    "$30",
+    "?"
+   ],
+   "TCTL1": [
+    "?"
+   ],
+   "TMSK1": [
+    "?"
+   ],
+   "PACTL": [
+    "$55",
+    "$65",
+    "$75",
+    "?"
+   ],
+   "PORTF0": [
+    "?"
+   ],
+   "PORTC": [
+    "?"
+   ],
+   "SYNCR": [
+    "$7F80"
+   ],
+   "SIMCR": [
+    "$6148"
+   ],
+   "PITR": [
+    "$7"
+   ],
+   "PICR": [
+    "$338"
+   ],
+   "SYPCR": [
+    "$94"
+   ],
+   "CSPAR0": [
+    "$FF"
+   ],
+   "CSPAR1": [
+    "$0"
+   ],
+   "CSBARBT": [
+    "$5"
+   ],
+   "CSBAR0": [
+    "$5"
+   ],
+   "CSBAR1": [
+    "$400"
+   ],
+   "CSBAR2": [
+    "$FF90"
+   ],
+   "CSBAR3": [
+    "$0"
+   ],
+   "CSBAR4": [
+    "$0",
+    "?"
+   ],
+   "CSBAR5": [
+    "$0",
+    "?"
+   ],
+   "CSBAR6": [
+    "$0",
+    "?"
+   ],
+   "CSBAR7": [
+    "$0",
+    "?"
+   ],
+   "CSBAR8": [
+    "$0",
+    "?"
+   ],
+   "CSBAR9": [
+    "$0",
+    "?"
+   ],
+   "CSBAR10": [
+    "$0",
+    "?"
+   ],
+   "CSORBT": [
+    "?"
+   ],
+   "CSOR0": [
+    "$7030"
+   ],
+   "CSOR2": [
+    "$7870"
+   ],
+   "CSOR1": [
+    "$0"
+   ],
+   "CSOR3": [
+    "$0",
+    "?"
+   ],
+   "CSOR4": [
+    "$0",
+    "?"
+   ],
+   "CSOR5": [
+    "$0",
+    "?"
+   ],
+   "CSOR6": [
+    "$0",
+    "?"
+   ],
+   "CSOR7": [
+    "$0",
+    "?"
+   ],
+   "CSOR8": [
+    "$0",
+    "?"
+   ],
+   "CSOR9": [
+    "$0",
+    "?"
+   ],
+   "CSOR10": [
+    "$0",
+    "?"
+   ],
+   "PEPAR": [
+    "$FC"
+   ],
+   "DDRE": [
+    "$0"
+   ],
+   "PFPAR": [
+    "$14"
+   ],
+   "DDRF": [
+    "$E0"
+   ],
+   "GPTMCR": [
+    "$7"
+   ],
+   "ICR": [
+    "$B340"
+   ],
+   "DDRGP": [
+    "$78"
+   ],
+   "OC1M": [
+    "$8"
+   ],
+   "TCTL2": [
+    "?"
+   ],
+   "TMSK2": [
+    "$12",
+    "?"
+   ],
+   "PWMC": [
+    "$18",
+    "?"
+   ],
+   "PWMA": [
+    "$18",
+    "$80",
+    "?"
+   ],
+   "QSMCR": [
+    "$4089"
+   ],
+   "QILR": [
+    "$1B"
+   ],
+   "QIVR": [
+    "$FE"
+   ],
+   "PORTQS": [
+    "$F8"
+   ],
+   "DDRQS": [
+    "$7B",
+    "$FE"
+   ],
+   "SPCR0": [
+    "$8108"
+   ],
+   "SPCR1": [
+    "$32",
+    "$5",
+    "$50"
+   ],
+   "SPCR2": [
+    "$0",
+    "$101",
+    "$201",
+    "$202",
+    "$301",
+    "$8F04",
+    "$905",
+    "?"
+   ],
+   "SPCR3": [
+    "$0"
+   ],
+   "SCCR0": [
+    "$200",
+    "$30",
+    "$40",
+    "$8"
+   ],
+   "SCCR1": [
+    "$100C"
+   ],
+   "ADCMCR": [
+    "$0"
+   ],
+   "ADCTL0": [
+    "$7"
+   ],
+   "CR1": [
+    "$4B",
+    "$B",
+    "?"
+   ],
+   "CR2": [
+    "$4B"
+   ],
+   "CR3": [
+    "$4B",
+    "$B"
+   ],
+   "CR5": [
+    "$27",
+    "$AE"
+   ],
+   "CR6": [
+    "$27",
+    "$AE"
+   ],
+   "CR7": [
+    "$27",
+    "$AE"
+   ],
+   "CR8": [
+    "$27",
+    "$AE"
+   ],
+   "CR9": [
+    "$7",
+    "$AE"
+   ]
+  },
+  "vectors": {
+   "Exc_Breakpoint": "$D000",
+   "Exc_BusError": "$D006",
+   "Exc_SoftwareInterrupt": "$D01E",
+   "Exc_IllegalInstruction": "$D018",
+   "Exc_DivideByZero": "$D00C",
+   "Isr_IRQ1": "$8000",
+   "Isr_IRQ2": "$89B6",
+   "Isr_IRQ3": "$8016",
+   "Isr_IRQ4": "$8A0A",
+   "Isr_IRQ5": "$802C",
+   "Isr_IRQ6": "$8042",
+   "Isr_IRQ7": "$8058",
+   "Exc_Spurious": "$D012",
+   "Isr_PIT": "$8344",
+   "Isr_GPT_PAI": "$AAF2",
+   "Isr_GPT_IC1": "$A02E",
+   "Isr_GPT_IC2": "$ACDA",
+   "Isr_GPT_IC3": "$80CA",
+   "Isr_GPT_OC1": "$8080",
+   "Isr_GPT_OC2": "$87F0",
+   "Isr_GPT_OC3": "$882E",
+   "Isr_GPT_OC4": "$885E",
+   "Isr_GPT_IC4OC5": "$8A82",
+   "Isr_GPT_Overflow": "$ACF8",
+   "Isr_GPT_PAOverflow": "$806C",
+   "Isr_SCI": "$8A14",
+   "Isr_QSPI": "$8A30"
+  },
+  "vector_stubs": [],
+  "adc_reads": {
+   "RJURR0": 7,
+   "RJURR1": 14,
+   "RJURR2": 14,
+   "RJURR3": 5,
+   "RJURR4": 5,
+   "RJURR5": 5,
+   "RJURR6": 3,
+   "RJURR7": 2
+  },
+  "adc_stores": {
+   "RJURR0": [
+    "MapRaw",
+    "MapRawStart",
+    "O2UpBank1Raw"
+   ],
+   "RJURR1": [
+    "BatteryTempRaw",
+    "CoolantRaw",
+    "EgrPosition",
+    "FlexFaultACB",
+    "KnockChannel1Raw",
+    "O2DownBank1Raw",
+    "O2Heater55B",
+    "O2Heater55F",
+    "O2UpBank2Raw",
+    "ReadAnalogA4B"
+   ],
+   "RJURR2": [
+    "AcSensorRaw",
+    "AirTempRaw",
+    "FlexSensorRaw",
+    "FuelSenderRaw",
+    "O2DownBank2Raw",
+    "O2Heater55C",
+    "O2Heater560",
+    "ReadAnalog470"
+   ],
+   "RJURR3": [
+    "BatteryVolts",
+    "KnockChannel1Raw",
+    "KnockChannel2Raw"
+   ],
+   "RJURR4": [
+    "O2Heater559",
+    "O2Heater55D",
+    "O2UpBank1Raw"
+   ],
+   "RJURR5": [
+    "O2Heater55A",
+    "O2Heater55E",
+    "O2UpBank2Raw"
+   ],
+   "RJURR6": [
+    "ThrottleRaw"
+   ],
+   "RJURR7": [
+    "BatteryVolts"
+   ]
+  },
+  "gpt": {
+   "TIC1": [
+    4,
+    0
+   ],
+   "TIC2": [
+    2,
+    0
+   ],
+   "TIC3": [
+    7,
+    0
+   ],
+   "TOC1": [
+    0,
+    1
+   ],
+   "TOC2": [
+    2,
+    2
+   ],
+   "TOC3": [
+    0,
+    0
+   ],
+   "TOC4": [
+    0,
+    0
+   ],
+   "TI4O5": [
+    1,
+    0
+   ],
+   "PACNT": [
+    1,
+    4
+   ],
+   "PWMA": [
+    3,
+    5
+   ],
+   "PWMB": [
+    0,
+    0
+   ],
+   "PORTGP": [
+    7,
+    0
+   ]
+  },
+  "qspi": {
+   "RR0": [
+    5,
+    0
+   ],
+   "RR1": [
+    1,
+    0
+   ],
+   "RR2": [
+    6,
+    0
+   ],
+   "RR3": [
+    3,
+    0
+   ],
+   "RR4": [
+    2,
+    0
+   ],
+   "TR0": [
+    0,
+    8
+   ],
+   "TR1": [
+    0,
+    11
+   ],
+   "TR2": [
+    0,
+    3
+   ],
+   "TR3": [
+    0,
+    1
+   ],
+   "TR5": [
+    0,
+    1
+   ],
+   "TR6": [
+    0,
+    1
+   ],
+   "TR7": [
+    0,
+    1
+   ],
+   "TR8": [
+    0,
+    1
+   ],
+   "TR9": [
+    0,
+    1
+   ]
+  },
+  "io_base": "$1000",
+  "io": {
+   "IoBusData": 5,
+   "IoBusStatus": 3,
+   "IoBusStatusL": 1,
+   "IoCfg14": 3,
+   "IoCfg18": 7,
+   "IoCfg1C": 3,
+   "IoCfg1DL": 2,
+   "IoCfg1E": 22,
+   "IoCfg1FL": 10,
+   "IoCfg20": 3,
+   "IoCtl04": 7,
+   "IoCtl12": 43,
+   "IoCtl13": 9,
+   "IoDriver62": 10,
+   "IoDriver64": 13,
+   "IoDriver66": 15,
+   "IoDriver68": 12,
+   "IoDriver6A": 4,
+   "IoDriver6C": 8,
+   "IoDriver6E": 18,
+   "IoEvent70": 1,
+   "IoEvent72": 1,
+   "IoEvent74": 1,
+   "IoEvent76": 1,
+   "IoEvent78": 1,
+   "IoEvent7A": 1,
+   "IoFanPwmA": 2,
+   "IoFanPwmB": 4,
+   "IoFanPwmRead": 1,
+   "IoInjector0": 10,
+   "IoInjector1": 10,
+   "IoInjector2": 10,
+   "IoInjector3": 10,
+   "IoInjector4": 10,
+   "IoInjector5": 10,
+   "IoInputs0": 42,
+   "IoInputs1": 11,
+   "IoIrqEnable": 9,
+   "IoIrqStatus": 15,
+   "IoIrqStatusL": 2,
+   "IoKnockRead": 1,
+   "IoOcChan0": 2,
+   "IoOcChan1": 2,
+   "IoOcChan2": 2,
+   "IoOcChan3": 2,
+   "IoOcChan4": 2,
+   "IoOcChan5": 2,
+   "IoPurgePwmA": 2,
+   "IoPurgePwmB": 2,
+   "IoPwmC18A": 4,
+   "IoPwmC18B": 4,
+   "IoPwmC18Read": 4,
+   "IoStatus0A": 1,
+   "IoStatus0B": 12,
+   "IoStatus2": 5,
+   "IoStatus3": 5,
+   "IoTimer06": 2,
+   "IoTimer08": 2,
+   "IoTimer10": 4,
+   "IoTimer4A": 1,
+   "IoTimer4C": 2
+  },
+  "eeprom": {
+   "EepromPowerDownWrite": [
+    "$00C",
+    "$100"
+   ],
+   "EepromReadByte": [
+    "$00C",
+    "$097"
+   ]
+  },
+  "bus": [
+   "BattTempBusCountMax",
+   "BodyBusTimeout",
+   "BusDataO2High",
+   "BusDataO2Mid",
+   "BusDataRequest",
+   "BusDataThrottleScale",
+   "BusEepromWrite",
+   "BusInfoByte1",
+   "BusInfoByte2",
+   "BusInfoByte3",
+   "BusInfoByte4",
+   "BusInfoByte5",
+   "BusLampOutputs",
+   "BusMapHyst",
+   "BusMsg91Build",
+   "BusMsgAcData",
+   "BusMsgEcData",
+   "BusReqHoldTime",
+   "BusReqThrottleMax",
+   "BusReqTimerTick",
+   "BusRxAck",
+   "BusStatusByte",
+   "BusStatusBytes",
+   "BusTempFlag",
+   "BusTempFlagMin",
+   "BusTempLatchOff",
+   "BusTempLatchOn",
+   "BusTimeoutCheck",
+   "BusTxByte",
+   "BusTxEvent",
+   "BusTxMsg91",
+   "BusTxQueue",
+   "BusTxSecurity",
+   "BusTxSparkEvent",
+   "BusTxSparkStatus",
+   "BusTxStart",
+   "BusTxTimer",
+   "CcdReceive",
+   "CcdTransmit",
+   "CcdTx24Speed",
+   "CcdTx42SpeedCtl",
+   "CcdTx54BaroAir",
+   "CcdTx6CTrans",
+   "CcdTx6DVin",
+   "CcdTx75AcSensor",
+   "CcdTx84FuelUsed",
+   "CcdTx8CTemps",
+   "CcdTxA4SparkStatus",
+   "CcdTxA5FanStatus",
+   "CcdTxACAcData",
+   "CcdTxB4Speed",
+   "CcdTxCCRpmIdle",
+   "CcdTxD4Charge",
+   "CcdTxE4Map",
+   "CcdTxECSecurity",
+   "CcdTxEepromMsg",
+   "CcdTxJumpTable",
+   "CcdTxNone",
+   "DiagPciCommand",
+   "Exc_BusError",
+   "FanBusTempStage0",
+   "FanBusTempStage1",
+   "FanBusTempStage2",
+   "FanBusTempStage3",
+   "FanIdleBusTempMax",
+   "FanPwmBusD",
+   "FanPwmBusMax",
+   "FanPwmBusP",
+   "FanPwmBusPid",
+   "FanPwmBusTarget",
+   "FanPwmPeriodBus",
+   "FanPwmStepBusTemp",
+   "IacAcBusDelay",
+   "Irq2BusHandler",
+   "Irq4BusHandler",
+   "MapHighBusFlag",
+   "ObdPciRequest",
+   "ObdSciRequest",
+   "PciBuildMessage",
+   "PciFlagsInit",
+   "PciIrq2Start",
+   "PciLinkCheck",
+   "PciObdReceive",
+   "PciPitTick",
+   "PciReceive",
+   "PciRpmTimeout",
+   "PciRxFrame",
+   "PciRxProcess",
+   "PciService",
+   "PciSparkStatus",
+   "PciStateSet1",
+   "PciStateSet2",
+   "PciStateSet3",
+   "PciStateSet4",
+   "PciStateSet5",
+   "PciStateSet6",
+   "PciStateSet7",
+   "PciTimeoutRestart",
+   "PciTxStep",
+   "SciErrorCount",
+   "SciInterrupt",
+   "SciLogReceive",
+   "SciPitService",
+   "SciRequestReceive",
+   "SciRxIndexMax",
+   "SciSecurityReceive",
+   "SciSendByte",
+   "SciTxByteTimed",
+   "SpeedCtlBusCheck",
+   "SpeedCtlBusCount",
+   "SpeedCtlBusState"
+  ],
+  "skim": [
+   "BusTxSecurity",
+   "CcdTxECSecurity",
+   "EepromSkimRead",
+   "SciSecurityReceive",
+   "SecurityState",
+   "SecurityStatusCalc",
+   "SkimEepromSave",
+   "SkimKeyCheck",
+   "SkimKeyMix",
+   "SkimSeedCalc",
+   "SkimState",
+   "SkimTimerService",
+   "SkimTimerTick"
+  ],
+  "options": {
+   "Options031E": "$12",
+   "Options031F": "$18",
+   "Options0320": "$0D",
+   "Options0321": "$B0",
+   "Options0322": "$64",
+   "Options0323": "$21",
+   "Options0324": "$18",
+   "Options0325": "$44",
+   "Options0326": "$18",
+   "Options0327": "$0B",
+   "Options0328": "$00",
+   "Options0329": "$00",
+   "Options032A": "$40",
+   "Options032B": "$00",
+   "Options032C": "$00",
+   "Options032D": "$04",
+   "Options032E": "$3E",
+   "Options032F": "$84"
+  },
+  "siblings": []
+ },
+ "05269833AH": {
+  "flash": 262144,
+  "setup": {
+   "ADCTL1": [
+    "$20",
+    "$24",
+    "$30",
+    "?"
+   ],
+   "TCTL1": [
+    "?"
+   ],
+   "TMSK1": [
+    "$5",
+    "?"
+   ],
+   "PACTL": [
+    "$55",
+    "$65",
+    "$75",
+    "?"
+   ],
+   "PORTF0": [
+    "?"
+   ],
+   "GPTMCR": [
+    "$7"
+   ],
+   "ICR": [
+    "$B340"
+   ],
+   "DDRGP": [
+    "$78"
+   ],
+   "OC1M": [
+    "$8"
+   ],
+   "TCTL2": [
+    "?"
+   ],
+   "PWMC": [
+    "$18"
+   ],
+   "PORTC": [
+    "?"
+   ],
+   "SYNCR": [
+    "$7F80"
+   ],
+   "SIMCR": [
+    "$6148"
+   ],
+   "PITR": [
+    "$7"
+   ],
+   "PICR": [
+    "$338"
+   ],
+   "SYPCR": [
+    "$94"
+   ],
+   "CSPAR0": [
+    "$FF"
+   ],
+   "CSPAR1": [
+    "$0"
+   ],
+   "CSBARBT": [
+    "$5"
+   ],
+   "CSBAR0": [
+    "$5"
+   ],
+   "CSBAR1": [
+    "$100"
+   ],
+   "CSBAR2": [
+    "$FF90"
+   ],
+   "CSBAR3": [
+    "$0"
+   ],
+   "CSBAR4": [
+    "$0",
+    "?"
+   ],
+   "CSBAR5": [
+    "$0",
+    "?"
+   ],
+   "CSBAR6": [
+    "$0",
+    "?"
+   ],
+   "CSBAR7": [
+    "$0",
+    "?"
+   ],
+   "CSBAR8": [
+    "$0",
+    "?"
+   ],
+   "CSBAR9": [
+    "$0",
+    "?"
+   ],
+   "CSBAR10": [
+    "$0",
+    "?"
+   ],
+   "CSORBT": [
+    "$6830"
+   ],
+   "CSOR0": [
+    "$7030"
+   ],
+   "CSOR2": [
+    "$7870"
+   ],
+   "CSOR1": [
+    "$0"
+   ],
+   "CSOR3": [
+    "$0",
+    "?"
+   ],
+   "CSOR4": [
+    "$0",
+    "?"
+   ],
+   "CSOR5": [
+    "$0",
+    "?"
+   ],
+   "CSOR6": [
+    "$0",
+    "?"
+   ],
+   "CSOR7": [
+    "$0",
+    "?"
+   ],
+   "CSOR8": [
+    "$0",
+    "?"
+   ],
+   "CSOR9": [
+    "$0",
+    "?"
+   ],
+   "CSOR10": [
+    "$0",
+    "?"
+   ],
+   "PEPAR": [
+    "$FC"
+   ],
+   "DDRE": [
+    "$0"
+   ],
+   "PFPAR": [
+    "$14"
+   ],
+   "DDRF": [
+    "$0",
+    "$E0"
+   ],
+   "TMSK2": [
+    "$12"
+   ],
+   "PWMA": [
+    "$18",
+    "$80",
+    "?"
+   ],
+   "QSMCR": [
+    "$4089"
+   ],
+   "QILR": [
+    "$1B"
+   ],
+   "QIVR": [
+    "$FE"
+   ],
+   "PORTQS": [
+    "$F8"
+   ],
+   "DDRQS": [
+    "$7B",
+    "$FE"
+   ],
+   "SPCR0": [
+    "$8108"
+   ],
+   "SPCR1": [
+    "$32",
+    "$5"
+   ],
+   "SPCR2": [
+    "$0",
+    "$101",
+    "$201",
+    "$202",
+    "$301",
+    "$8F04",
+    "$905",
+    "?"
+   ],
+   "SPCR3": [
+    "$0"
+   ],
+   "SCCR0": [
+    "$200",
+    "$30",
+    "$40",
+    "$8"
+   ],
+   "SCCR1": [
+    "$100C"
+   ],
+   "ADCMCR": [
+    "$0"
+   ],
+   "ADCTL0": [
+    "$7"
+   ],
+   "CR1": [
+    "$4B",
+    "$B",
+    "?"
+   ],
+   "CR2": [
+    "$4B"
+   ],
+   "CR3": [
+    "$4B",
+    "$B"
+   ],
+   "CR5": [
+    "$27",
+    "$AE"
+   ],
+   "CR6": [
+    "$27",
+    "$AE"
+   ],
+   "CR7": [
+    "$27",
+    "$AE"
+   ],
+   "CR8": [
+    "$27",
+    "$AE"
+   ],
+   "CR9": [
+    "$7",
+    "$AE"
+   ]
+  },
+  "vectors": {
+   "Exc_Breakpoint": "$D0A6",
+   "Exc_BusError": "$D0AC",
+   "Exc_SoftwareInterrupt": "$D0C4",
+   "Exc_IllegalInstruction": "$D0BE",
+   "Exc_DivideByZero": "$D0B2",
+   "Isr_IRQ1": "$ABD8",
+   "Isr_IRQ2": "$8882",
+   "Isr_IRQ3": "$ABEE",
+   "Isr_IRQ4": "$88F8",
+   "Isr_IRQ5": "$AC04",
+   "Isr_IRQ6": "$AC1A",
+   "Isr_IRQ7": "$AC30",
+   "Exc_Spurious": "$D0B8",
+   "Isr_PIT": "$827A",
+   "Isr_GPT_PAI": "$AAD2",
+   "Isr_GPT_IC1": "$A02E",
+   "Isr_GPT_IC2": "$AB98",
+   "Isr_GPT_IC3": "$8000",
+   "Isr_GPT_OC1": "$AC6C",
+   "Isr_GPT_OC2": "$86BC",
+   "Isr_GPT_OC3": "$86FA",
+   "Isr_GPT_OC4": "$872A",
+   "Isr_GPT_IC4OC5": "$8978",
+   "Isr_GPT_Overflow": "$ABBA",
+   "Isr_GPT_PAOverflow": "$AC58",
+   "Isr_SCI": "$8902",
+   "Isr_QSPI": "$8926"
+  },
+  "vector_stubs": [],
+  "adc_reads": {
+   "RJURR0": 7,
+   "RJURR1": 14,
+   "RJURR2": 14,
+   "RJURR3": 4,
+   "RJURR4": 5,
+   "RJURR5": 5,
+   "RJURR6": 2,
+   "RJURR7": 2
+  },
+  "adc_stores": {
+   "RJURR0": [
+    "MapRaw",
+    "MapRawStart",
+    "O2UpBank1Raw"
+   ],
+   "RJURR1": [
+    "BatteryTempRaw",
+    "CoolantRaw",
+    "EgrPosition",
+    "FlexFaultACB",
+    "KnockChannel1Raw",
+    "O2DownBank1Raw",
+    "O2Heater55B",
+    "O2Heater55F",
+    "O2UpBank2Raw",
+    "ReadAnalogA4B"
+   ],
+   "RJURR2": [
+    "AcSensorRaw",
+    "AirTempRaw",
+    "FlexSensorRaw",
+    "FuelSenderRaw",
+    "O2DownBank2Raw",
+    "O2Heater55C",
+    "O2Heater560",
+    "ReadAnalog470"
+   ],
+   "RJURR3": [
+    "BatteryVolts",
+    "KnockChannel1Raw",
+    "KnockChannel2Raw"
+   ],
+   "RJURR4": [
+    "O2Heater559",
+    "O2Heater55D",
+    "O2UpBank1Raw"
+   ],
+   "RJURR5": [
+    "O2Heater55A",
+    "O2Heater55E",
+    "O2UpBank2Raw"
+   ],
+   "RJURR6": [
+    "ThrottleRaw"
+   ],
+   "RJURR7": [
+    "BatteryVolts"
+   ]
+  },
+  "gpt": {
+   "TIC1": [
+    4,
+    0
+   ],
+   "TIC2": [
+    2,
+    0
+   ],
+   "TIC3": [
+    7,
+    0
+   ],
+   "TOC1": [
+    0,
+    1
+   ],
+   "TOC2": [
+    2,
+    2
+   ],
+   "TOC3": [
+    0,
+    0
+   ],
+   "TOC4": [
+    0,
+    0
+   ],
+   "TI4O5": [
+    1,
+    0
+   ],
+   "PACNT": [
+    0,
+    4
+   ],
+   "PWMA": [
+    3,
+    5
+   ],
+   "PWMB": [
+    0,
+    0
+   ],
+   "PORTGP": [
+    7,
+    0
+   ]
+  },
+  "qspi": {
+   "RR0": [
+    4,
+    0
+   ],
+   "RR1": [
+    1,
+    0
+   ],
+   "RR2": [
+    6,
+    0
+   ],
+   "RR3": [
+    3,
+    0
+   ],
+   "RR4": [
+    2,
+    0
+   ],
+   "TR0": [
+    0,
+    7
+   ],
+   "TR1": [
+    0,
+    11
+   ],
+   "TR2": [
+    0,
+    3
+   ],
+   "TR3": [
+    0,
+    1
+   ],
+   "TR5": [
+    0,
+    1
+   ],
+   "TR6": [
+    0,
+    1
+   ],
+   "TR7": [
+    0,
+    1
+   ],
+   "TR8": [
+    0,
+    1
+   ],
+   "TR9": [
+    0,
+    1
+   ]
+  },
+  "io_base": "$1000",
+  "io": {
+   "IoBusData": 5,
+   "IoBusStatus": 3,
+   "IoBusStatusL": 1,
+   "IoCfg14": 3,
+   "IoCfg18": 8,
+   "IoCfg1C": 3,
+   "IoCfg1DL": 2,
+   "IoCfg1E": 22,
+   "IoCfg1FL": 10,
+   "IoCfg20": 3,
+   "IoCtl04": 7,
+   "IoCtl12": 43,
+   "IoCtl13": 8,
+   "IoDriver62": 9,
+   "IoDriver64": 14,
+   "IoDriver66": 8,
+   "IoDriver68": 14,
+   "IoDriver6A": 3,
+   "IoDriver6C": 7,
+   "IoDriver6E": 12,
+   "IoEvent70": 1,
+   "IoEvent72": 1,
+   "IoEvent74": 1,
+   "IoEvent76": 1,
+   "IoEvent78": 1,
+   "IoEvent7A": 1,
+   "IoFanPwmA": 2,
+   "IoFanPwmB": 4,
+   "IoFanPwmRead": 1,
+   "IoInjector0": 10,
+   "IoInjector1": 10,
+   "IoInjector2": 10,
+   "IoInjector3": 10,
+   "IoInjector4": 10,
+   "IoInjector5": 10,
+   "IoInputs0": 40,
+   "IoInputs1": 10,
+   "IoIrqEnable": 7,
+   "IoIrqStatus": 15,
+   "IoKnockRead": 1,
+   "IoOcChan0": 2,
+   "IoOcChan1": 2,
+   "IoOcChan2": 2,
+   "IoOcChan3": 2,
+   "IoOcChan4": 2,
+   "IoOcChan5": 2,
+   "IoPurgePwmA": 2,
+   "IoPurgePwmB": 2,
+   "IoPwmC18A": 4,
+   "IoPwmC18B": 4,
+   "IoPwmC18Read": 4,
+   "IoStatus0A": 1,
+   "IoStatus0B": 10,
+   "IoStatus2": 4,
+   "IoStatus3": 5,
+   "IoTimer06": 2,
+   "IoTimer08": 4,
+   "IoTimer10": 4,
+   "IoTimer4A": 1
+  },
+  "eeprom": {
+   "EepromPowerDownWrite": [
+    "$00C"
+   ],
+   "EepromReadByte": [
+    "$00C",
+    "$097"
+   ]
+  },
+  "bus": [
+   "BodyBusTimeout",
+   "BusDataO2High",
+   "BusDataO2Mid",
+   "BusDataRequest",
+   "BusDataThrottleScale",
+   "BusEepromWrite",
+   "BusInfoByte3",
+   "BusLampOutputs",
+   "BusMapHyst",
+   "BusMsg91Build",
+   "BusMsgAcData",
+   "BusMsgEcData",
+   "BusReqHoldTime",
+   "BusReqThrottleMax",
+   "BusReqTimerTick",
+   "BusStatusByte",
+   "BusStatusBytes",
+   "BusTempFlag",
+   "BusTempFlagMin",
+   "BusTempLatchOff",
+   "BusTempLatchOn",
+   "BusTimeoutCheck",
+   "BusTxByte",
+   "BusTxEvent",
+   "BusTxMsg91",
+   "BusTxQueue",
+   "BusTxSecurity",
+   "BusTxSparkEvent",
+   "BusTxSparkStatus",
+   "BusTxStart",
+   "BusTxTimer",
+   "CcdReceive",
+   "CcdTransmit",
+   "CcdTx24Speed",
+   "CcdTx42SpeedCtl",
+   "CcdTx54BaroAir",
+   "CcdTx6CTrans",
+   "CcdTx6DVin",
+   "CcdTx75AcSensor",
+   "CcdTx84FuelUsed",
+   "CcdTx8CTemps",
+   "CcdTxA4SparkStatus",
+   "CcdTxA5FanStatus",
+   "CcdTxACAcData",
+   "CcdTxB4Speed",
+   "CcdTxCCRpmIdle",
+   "CcdTxD4Charge",
+   "CcdTxE4Map",
+   "CcdTxECSecurity",
+   "CcdTxEepromMsg",
+   "CcdTxJumpTable",
+   "CcdTxNone",
+   "DiagPciCommand",
+   "Exc_BusError",
+   "FanBusTempStage0",
+   "FanBusTempStage1",
+   "FanBusTempStage2",
+   "FanBusTempStage3",
+   "FanIdleBusTempMax",
+   "FanPwmBusD",
+   "FanPwmBusMax",
+   "FanPwmBusP",
+   "FanPwmBusPid",
+   "FanPwmBusTarget",
+   "FanPwmPeriodBus",
+   "FanPwmStepBusTemp",
+   "IacAcBusDelay",
+   "Irq2BusHandler",
+   "Irq4BusHandler",
+   "MapHighBusFlag",
+   "ObdPciRequest",
+   "ObdSciRequest",
+   "PciFlagsInit",
+   "PciLinkCheck",
+   "PciObdReceive",
+   "PciPitTick",
+   "PciReceive",
+   "PciRpmTimeout",
+   "PciRxFrame",
+   "PciRxProcess",
+   "PciService",
+   "PciStateSet1",
+   "PciStateSet2",
+   "PciStateSet3",
+   "PciStateSet4",
+   "PciStateSet5",
+   "PciStateSet6",
+   "PciTxStep",
+   "SciDiagCommand",
+   "SciErrorCount",
+   "SciInterrupt",
+   "SciLogReceive",
+   "SciPitService",
+   "SciRequestReceive",
+   "SciRxIndexMax",
+   "SciSecurityReceive",
+   "SciSendByte",
+   "SciTxByteTimed",
+   "SpeedCtlBusCheck",
+   "SpeedCtlBusCount",
+   "SpeedCtlBusState"
+  ],
+  "skim": [
+   "BusTxSecurity",
+   "CcdTxECSecurity",
+   "EepromSkimRead",
+   "SciSecurityReceive",
+   "SecurityState",
+   "SecurityStatusCalc",
+   "SkimEepromSave",
+   "SkimKeyCheck",
+   "SkimKeyMix",
+   "SkimSeedCalc",
+   "SkimState",
+   "SkimTimerService",
+   "SkimTimerTick"
+  ],
+  "options": {
+   "Options031E": "$07",
+   "Options031F": "$04",
+   "Options0320": "$00",
+   "Options0321": "$00",
+   "Options0322": "$00",
+   "Options0323": "$01",
+   "Options0324": "$14",
+   "Options0325": "$44",
+   "Options0326": "$28",
+   "Options0327": "$0C",
+   "Options0328": "$00",
+   "Options0329": "$00",
+   "Options032A": "$80",
+   "Options032B": "$00",
+   "Options032C": "$00",
+   "Options032D": "$20",
+   "Options032E": "$40",
+   "Options032F": "$A4"
+  },
+  "siblings": []
+ },
+ "05269833AI": {
+  "flash": 262144,
+  "setup": {
+   "ADCTL1": [
+    "$20",
+    "$24",
+    "$30",
+    "?"
+   ],
+   "TCTL1": [
+    "?"
+   ],
+   "TMSK1": [
+    "?"
+   ],
+   "PACTL": [
+    "$55",
+    "$65",
+    "$75",
+    "?"
+   ],
+   "PORTF0": [
+    "?"
+   ],
+   "PORTC": [
+    "?"
+   ],
+   "SYNCR": [
+    "$7F80"
+   ],
+   "SIMCR": [
+    "$6148"
+   ],
+   "PITR": [
+    "$7"
+   ],
+   "PICR": [
+    "$338"
+   ],
+   "SYPCR": [
+    "$94"
+   ],
+   "CSPAR0": [
+    "$FF"
+   ],
+   "CSPAR1": [
+    "$0"
+   ],
+   "CSBARBT": [
+    "$5"
+   ],
+   "CSBAR0": [
+    "$5"
+   ],
+   "CSBAR1": [
+    "$400"
+   ],
+   "CSBAR2": [
+    "$FF90"
+   ],
+   "CSBAR3": [
+    "$0"
+   ],
+   "CSBAR4": [
+    "$0",
+    "?"
+   ],
+   "CSBAR5": [
+    "$0",
+    "?"
+   ],
+   "CSBAR6": [
+    "$0",
+    "?"
+   ],
+   "CSBAR7": [
+    "$0",
+    "?"
+   ],
+   "CSBAR8": [
+    "$0",
+    "?"
+   ],
+   "CSBAR9": [
+    "$0",
+    "?"
+   ],
+   "CSBAR10": [
+    "$0",
+    "?"
+   ],
+   "CSORBT": [
+    "$6830"
+   ],
+   "CSOR0": [
+    "$7030"
+   ],
+   "CSOR2": [
+    "$7870"
+   ],
+   "CSOR1": [
+    "$0"
+   ],
+   "CSOR3": [
+    "$0",
+    "?"
+   ],
+   "CSOR4": [
+    "$0",
+    "?"
+   ],
+   "CSOR5": [
+    "$0",
+    "?"
+   ],
+   "CSOR6": [
+    "$0",
+    "?"
+   ],
+   "CSOR7": [
+    "$0",
+    "?"
+   ],
+   "CSOR8": [
+    "$0",
+    "?"
+   ],
+   "CSOR9": [
+    "$0",
+    "?"
+   ],
+   "CSOR10": [
+    "$0",
+    "?"
+   ],
+   "PEPAR": [
+    "$FC"
+   ],
+   "DDRE": [
+    "$0"
+   ],
+   "PFPAR": [
+    "$14"
+   ],
+   "DDRF": [
+    "$E0"
+   ],
+   "GPTMCR": [
+    "$7"
+   ],
+   "ICR": [
+    "$B340"
+   ],
+   "DDRGP": [
+    "$78"
+   ],
+   "OC1M": [
+    "$8"
+   ],
+   "TCTL2": [
+    "?"
+   ],
+   "TMSK2": [
+    "$12",
+    "?"
+   ],
+   "PWMC": [
+    "$18",
+    "?"
+   ],
+   "PWMA": [
+    "$18",
+    "$80",
+    "?"
+   ],
+   "QSMCR": [
+    "$4089"
+   ],
+   "QILR": [
+    "$1B"
+   ],
+   "QIVR": [
+    "$FE"
+   ],
+   "PORTQS": [
+    "$F8"
+   ],
+   "DDRQS": [
+    "$7B",
+    "$FE"
+   ],
+   "SPCR0": [
+    "$8108"
+   ],
+   "SPCR1": [
+    "$32",
+    "$5"
+   ],
+   "SPCR2": [
+    "$0",
+    "$101",
+    "$201",
+    "$202",
+    "$301",
+    "$8F04",
+    "$905",
+    "?"
+   ],
+   "SPCR3": [
+    "$0"
+   ],
+   "SCCR0": [
+    "$200",
+    "$30",
+    "$40",
+    "$8"
+   ],
+   "SCCR1": [
+    "$100C"
+   ],
+   "ADCMCR": [
+    "$0"
+   ],
+   "ADCTL0": [
+    "$7"
+   ],
+   "CR1": [
+    "$4B",
+    "$B",
+    "?"
+   ],
+   "CR2": [
+    "$4B"
+   ],
+   "CR3": [
+    "$4B",
+    "$B"
+   ],
+   "CR5": [
+    "$27",
+    "$AE"
+   ],
+   "CR6": [
+    "$27",
+    "$AE"
+   ],
+   "CR7": [
+    "$27",
+    "$AE"
+   ],
+   "CR8": [
+    "$27",
+    "$AE"
+   ],
+   "CR9": [
+    "$7",
+    "$AE"
+   ]
+  },
+  "vectors": {
+   "Exc_Breakpoint": "$D000",
+   "Exc_BusError": "$D006",
+   "Exc_SoftwareInterrupt": "$D01E",
+   "Exc_IllegalInstruction": "$D018",
+   "Exc_DivideByZero": "$D00C",
+   "Isr_IRQ1": "$8000",
+   "Isr_IRQ2": "$899A",
+   "Isr_IRQ3": "$8016",
+   "Isr_IRQ4": "$89EE",
+   "Isr_IRQ5": "$802C",
+   "Isr_IRQ6": "$8042",
+   "Isr_IRQ7": "$8058",
+   "Exc_Spurious": "$D012",
+   "Isr_PIT": "$8344",
+   "Isr_GPT_PAI": "$AAE6",
+   "Isr_GPT_IC1": "$A02E",
+   "Isr_GPT_IC2": "$ACCE",
+   "Isr_GPT_IC3": "$80CA",
+   "Isr_GPT_OC1": "$8080",
+   "Isr_GPT_OC2": "$87D4",
+   "Isr_GPT_OC3": "$8812",
+   "Isr_GPT_OC4": "$8842",
+   "Isr_GPT_IC4OC5": "$8A66",
+   "Isr_GPT_Overflow": "$ACEC",
+   "Isr_GPT_PAOverflow": "$806C",
+   "Isr_SCI": "$89F8",
+   "Isr_QSPI": "$8A14"
+  },
+  "vector_stubs": [],
+  "adc_reads": {
+   "RJURR0": 7,
+   "RJURR1": 14,
+   "RJURR2": 14,
+   "RJURR3": 5,
+   "RJURR4": 5,
+   "RJURR5": 5,
+   "RJURR6": 2,
+   "RJURR7": 2
+  },
+  "adc_stores": {
+   "RJURR0": [
+    "MapRaw",
+    "MapRawStart",
+    "O2UpBank1Raw"
+   ],
+   "RJURR1": [
+    "BatteryTempRaw",
+    "CoolantRaw",
+    "EgrPosition",
+    "FlexFaultACB",
+    "KnockChannel1Raw",
+    "O2DownBank1Raw",
+    "O2Heater55B",
+    "O2Heater55F",
+    "O2UpBank2Raw",
+    "ReadAnalogA4B"
+   ],
+   "RJURR2": [
+    "AcSensorRaw",
+    "AirTempRaw",
+    "FlexSensorRaw",
+    "FuelSenderRaw",
+    "O2DownBank2Raw",
+    "O2Heater55C",
+    "O2Heater560",
+    "ReadAnalog470"
+   ],
+   "RJURR3": [
+    "BatteryVolts",
+    "KnockChannel1Raw",
+    "KnockChannel2Raw"
+   ],
+   "RJURR4": [
+    "O2Heater559",
+    "O2Heater55D",
+    "O2UpBank1Raw"
+   ],
+   "RJURR5": [
+    "O2Heater55A",
+    "O2Heater55E",
+    "O2UpBank2Raw"
+   ],
+   "RJURR6": [
+    "ThrottleRaw"
+   ],
+   "RJURR7": [
+    "BatteryVolts"
+   ]
+  },
+  "gpt": {
+   "TIC1": [
+    4,
+    0
+   ],
+   "TIC2": [
+    2,
+    0
+   ],
+   "TIC3": [
+    7,
+    0
+   ],
+   "TOC1": [
+    0,
+    1
+   ],
+   "TOC2": [
+    2,
+    2
+   ],
+   "TOC3": [
+    0,
+    0
+   ],
+   "TOC4": [
+    0,
+    0
+   ],
+   "TI4O5": [
+    1,
+    0
+   ],
+   "PACNT": [
+    1,
+    4
+   ],
+   "PWMA": [
+    3,
+    5
+   ],
+   "PWMB": [
+    0,
+    0
+   ],
+   "PORTGP": [
+    7,
+    0
+   ]
+  },
+  "qspi": {
+   "RR0": [
+    5,
+    0
+   ],
+   "RR1": [
+    1,
+    0
+   ],
+   "RR2": [
+    6,
+    0
+   ],
+   "RR3": [
+    3,
+    0
+   ],
+   "RR4": [
+    2,
+    0
+   ],
+   "TR0": [
+    0,
+    8
+   ],
+   "TR1": [
+    0,
+    11
+   ],
+   "TR2": [
+    0,
+    3
+   ],
+   "TR3": [
+    0,
+    1
+   ],
+   "TR5": [
+    0,
+    1
+   ],
+   "TR6": [
+    0,
+    1
+   ],
+   "TR7": [
+    0,
+    1
+   ],
+   "TR8": [
+    0,
+    1
+   ],
+   "TR9": [
+    0,
+    1
+   ]
+  },
+  "io_base": "$1000",
+  "io": {
+   "IoBusData": 5,
+   "IoBusStatus": 3,
+   "IoBusStatusL": 1,
+   "IoCfg14": 3,
+   "IoCfg18": 7,
+   "IoCfg1C": 3,
+   "IoCfg1DL": 2,
+   "IoCfg1E": 22,
+   "IoCfg1FL": 10,
+   "IoCfg20": 3,
+   "IoCtl04": 7,
+   "IoCtl12": 43,
+   "IoCtl13": 9,
+   "IoDriver62": 10,
+   "IoDriver64": 13,
+   "IoDriver66": 11,
+   "IoDriver68": 12,
+   "IoDriver6A": 4,
+   "IoDriver6C": 8,
+   "IoDriver6E": 18,
+   "IoEvent70": 1,
+   "IoEvent72": 1,
+   "IoEvent74": 1,
+   "IoEvent76": 1,
+   "IoEvent78": 1,
+   "IoEvent7A": 1,
+   "IoFanPwmA": 2,
+   "IoFanPwmB": 4,
+   "IoFanPwmRead": 1,
+   "IoInjector0": 10,
+   "IoInjector1": 10,
+   "IoInjector2": 10,
+   "IoInjector3": 10,
+   "IoInjector4": 10,
+   "IoInjector5": 10,
+   "IoInputs0": 42,
+   "IoInputs1": 10,
+   "IoIrqEnable": 8,
+   "IoIrqStatus": 15,
+   "IoIrqStatusL": 2,
+   "IoKnockRead": 1,
+   "IoOcChan0": 2,
+   "IoOcChan1": 2,
+   "IoOcChan2": 2,
+   "IoOcChan3": 2,
+   "IoOcChan4": 2,
+   "IoOcChan5": 2,
+   "IoPurgePwmA": 2,
+   "IoPurgePwmB": 2,
+   "IoPwmC18A": 4,
+   "IoPwmC18B": 4,
+   "IoPwmC18Read": 4,
+   "IoStatus0A": 1,
+   "IoStatus0B": 11,
+   "IoStatus2": 4,
+   "IoStatus3": 5,
+   "IoTimer06": 2,
+   "IoTimer08": 2,
+   "IoTimer10": 4,
+   "IoTimer4A": 1,
+   "IoTimer4C": 2
+  },
+  "eeprom": {
+   "EepromPowerDownWrite": [
+    "$00C"
+   ],
+   "EepromReadByte": [
+    "$00C",
+    "$097"
+   ]
+  },
+  "bus": [
+   "BattTempBusCountMax",
+   "BodyBusTimeout",
+   "BusDataO2High",
+   "BusDataO2Mid",
+   "BusDataRequest",
+   "BusDataThrottleScale",
+   "BusEepromWrite",
+   "BusInfoByte1",
+   "BusInfoByte2",
+   "BusInfoByte3",
+   "BusInfoByte4",
+   "BusInfoByte5",
+   "BusLampOutputs",
+   "BusMapHyst",
+   "BusMsg91Build",
+   "BusMsgAcData",
+   "BusMsgEcData",
+   "BusReqHoldTime",
+   "BusReqThrottleMax",
+   "BusReqTimerTick",
+   "BusRxAck",
+   "BusStatusByte",
+   "BusStatusBytes",
+   "BusTempFlag",
+   "BusTempFlagMin",
+   "BusTempLatchOff",
+   "BusTempLatchOn",
+   "BusTimeoutCheck",
+   "BusTxByte",
+   "BusTxEvent",
+   "BusTxMsg91",
+   "BusTxQueue",
+   "BusTxSecurity",
+   "BusTxSparkEvent",
+   "BusTxSparkStatus",
+   "BusTxStart",
+   "BusTxTimer",
+   "CcdReceive",
+   "CcdTransmit",
+   "CcdTx24Speed",
+   "CcdTx42SpeedCtl",
+   "CcdTx54BaroAir",
+   "CcdTx6CTrans",
+   "CcdTx6DVin",
+   "CcdTx75AcSensor",
+   "CcdTx84FuelUsed",
+   "CcdTx8CTemps",
+   "CcdTxA4SparkStatus",
+   "CcdTxA5FanStatus",
+   "CcdTxACAcData",
+   "CcdTxB4Speed",
+   "CcdTxCCRpmIdle",
+   "CcdTxD4Charge",
+   "CcdTxE4Map",
+   "CcdTxECSecurity",
+   "CcdTxEepromMsg",
+   "CcdTxJumpTable",
+   "CcdTxNone",
+   "DiagPciCommand",
+   "Exc_BusError",
+   "FanBusTempStage0",
+   "FanBusTempStage1",
+   "FanBusTempStage2",
+   "FanBusTempStage3",
+   "FanIdleBusTempMax",
+   "FanPwmBusD",
+   "FanPwmBusMax",
+   "FanPwmBusP",
+   "FanPwmBusPid",
+   "FanPwmBusTarget",
+   "FanPwmPeriodBus",
+   "FanPwmStepBusTemp",
+   "IacAcBusDelay",
+   "Irq2BusHandler",
+   "Irq4BusHandler",
+   "MapHighBusFlag",
+   "ObdPciRequest",
+   "ObdSciRequest",
+   "PciBuildMessage",
+   "PciFlagsInit",
+   "PciIrq2Start",
+   "PciLinkCheck",
+   "PciObdReceive",
+   "PciPitTick",
+   "PciReceive",
+   "PciRpmTimeout",
+   "PciRxFrame",
+   "PciRxProcess",
+   "PciService",
+   "PciSparkStatus",
+   "PciStateSet1",
+   "PciStateSet2",
+   "PciStateSet3",
+   "PciStateSet4",
+   "PciStateSet5",
+   "PciStateSet6",
+   "PciStateSet7",
+   "PciTimeoutRestart",
+   "PciTxStep",
+   "SciDiagCommand",
+   "SciErrorCount",
+   "SciInterrupt",
+   "SciLogReceive",
+   "SciPitService",
+   "SciRequestReceive",
+   "SciRxIndexMax",
+   "SciSecurityReceive",
+   "SciSendByte",
+   "SciTxByteTimed",
+   "SpeedCtlBusCheck",
+   "SpeedCtlBusCount",
+   "SpeedCtlBusState"
+  ],
+  "skim": [
+   "BusTxSecurity",
+   "CcdTxECSecurity",
+   "EepromSkimRead",
+   "SciSecurityReceive",
+   "SecurityState",
+   "SecurityStatusCalc",
+   "SkimEepromSave",
+   "SkimKeyCheck",
+   "SkimKeyMix",
+   "SkimSeedCalc",
+   "SkimState",
+   "SkimTimerService",
+   "SkimTimerTick"
+  ],
+  "options": {
+   "Options031E": "$07",
+   "Options031F": "$04",
+   "Options0320": "$00",
+   "Options0321": "$00",
+   "Options0322": "$00",
+   "Options0323": "$01",
+   "Options0324": "$14",
+   "Options0325": "$44",
+   "Options0326": "$28",
+   "Options0327": "$0C",
+   "Options0328": "$00",
+   "Options0329": "$00",
+   "Options032A": "$80",
+   "Options032B": "$00",
+   "Options032C": "$00",
+   "Options032D": "$20",
+   "Options032E": "$40",
+   "Options032F": "$A4"
+  },
+  "siblings": [
+   "05269834AJ"
+  ]
+ },
+ "05269854": {
+  "flash": 131072,
+  "setup": {
+   "TMSK1": [
+    "$5",
+    "?"
+   ],
+   "PACTL": [
+    "$65",
+    "$74",
+    "$75",
+    "?"
+   ],
+   "TCTL1": [
+    "?"
+   ],
+   "ADCTL1": [
+    "$20",
+    "$30",
+    "?"
+   ],
+   "PORTC": [
+    "?"
+   ],
+   "SYNCR": [
+    "$7F80"
+   ],
+   "SIMCR": [
+    "$6148"
+   ],
+   "PITR": [
+    "$7"
+   ],
+   "PICR": [
+    "$338"
+   ],
+   "SYPCR": [
+    "$94"
+   ],
+   "CSPAR0": [
+    "$FF"
+   ],
+   "CSPAR1": [
+    "$0"
+   ],
+   "CSBARBT": [
+    "$4"
+   ],
+   "CSBAR0": [
+    "$4"
+   ],
+   "CSBAR2": [
+    "$FF88"
+   ],
+   "CSBAR1": [
+    "$100"
+   ],
+   "CSBAR3": [
+    "$0"
+   ],
+   "CSBAR4": [
+    "$0",
+    "?"
+   ],
+   "CSBAR5": [
+    "$0",
+    "?"
+   ],
+   "CSBAR6": [
+    "$0",
+    "?"
+   ],
+   "CSBAR7": [
+    "$0",
+    "?"
+   ],
+   "CSBAR8": [
+    "$0",
+    "?"
+   ],
+   "CSBAR9": [
+    "$0",
+    "?"
+   ],
+   "CSBAR10": [
+    "$0",
+    "?"
+   ],
+   "CSORBT": [
+    "$6870"
+   ],
+   "CSOR0": [
+    "$7070"
+   ],
+   "CSOR2": [
+    "$7870"
+   ],
+   "CSOR1": [
+    "$0"
+   ],
+   "CSOR3": [
+    "$0",
+    "?"
+   ],
+   "CSOR4": [
+    "$0",
+    "?"
+   ],
+   "CSOR5": [
+    "$0",
+    "?"
+   ],
+   "CSOR6": [
+    "$0",
+    "?"
+   ],
+   "CSOR7": [
+    "$0",
+    "?"
+   ],
+   "CSOR8": [
+    "$0",
+    "?"
+   ],
+   "CSOR9": [
+    "$0",
+    "?"
+   ],
+   "CSOR10": [
+    "$0",
+    "?"
+   ],
+   "PEPAR": [
+    "$FC"
+   ],
+   "DDRE": [
+    "$0"
+   ],
+   "PFPAR": [
+    "$14"
+   ],
+   "DDRF": [
+    "$0"
+   ],
+   "GPTMCR": [
+    "$7"
+   ],
+   "ICR": [
+    "$B340"
+   ],
+   "DDRGP": [
+    "$78"
+   ],
+   "OC1M": [
+    "$8"
+   ],
+   "TCTL2": [
+    "?"
+   ],
+   "TMSK2": [
+    "$12"
+   ],
+   "PWMC": [
+    "$30"
+   ],
+   "QSMCR": [
+    "$4089"
+   ],
+   "QILR": [
+    "$3"
+   ],
+   "QIVR": [
+    "$FE"
+   ],
+   "DDRQS": [
+    "$33",
+    "$B6",
+    "$FE"
+   ],
+   "PORTQS": [
+    "$B0"
+   ],
+   "SPCR0": [
+    "$8108"
+   ],
+   "SPCR1": [
+    "$1000"
+   ],
+   "SPCR2": [
+    "$0",
+    "$101",
+    "$202",
+    "$404",
+    "$605",
+    "$908",
+    "$F0B",
+    "?"
+   ],
+   "SPCR3": [
+    "$0"
+   ],
+   "SCCR0": [
+    "$200",
+    "$30",
+    "$40",
+    "$8"
+   ],
+   "SCCR1": [
+    "$100C"
+   ],
+   "ADCMCR": [
+    "$0"
+   ],
+   "ADCTL0": [
+    "$7"
+   ]
+  },
+  "vectors": {
+   "Exc_Breakpoint": "$C6CE",
+   "Exc_BusError": "$C6D4",
+   "Exc_SoftwareInterrupt": "$C6EC",
+   "Exc_IllegalInstruction": "$C6E6",
+   "Exc_DivideByZero": "$C6DA",
+   "Isr_IRQ1": "$C600",
+   "Isr_IRQ2": "$5DAA",
+   "Isr_IRQ3": "$C616",
+   "Isr_IRQ4": "$5E00",
+   "Isr_IRQ5": "$C62C",
+   "Isr_IRQ6": "$C642",
+   "Isr_IRQ7": "$C658",
+   "Exc_Spurious": "$C6E0",
+   "Isr_PIT": "$541A",
+   "Isr_GPT_PAI": "$5108",
+   "Isr_GPT_IC1": "$482A",
+   "Isr_GPT_IC2": "$C694",
+   "Isr_GPT_IC3": "$520C",
+   "Isr_GPT_OC1": "$C6A8",
+   "Isr_GPT_OC2": "$5C5A",
+   "Isr_GPT_OC3": "$5C9C",
+   "Isr_GPT_OC4": "$5C82",
+   "Isr_GPT_IC4OC5": "$5E5C",
+   "Isr_GPT_Overflow": "$C66C",
+   "Isr_GPT_PAOverflow": "$C680",
+   "Isr_SCI": "$5E0A"
+  },
+  "vector_stubs": [],
+  "adc_reads": {
+   "RJURR0": 10,
+   "RJURR1": 13,
+   "RJURR2": 8,
+   "RJURR3": 3,
+   "RJURR4": 5,
+   "RJURR5": 5,
+   "RJURR6": 2,
+   "RJURR7": 2
+  },
+  "adc_stores": {
+   "RJURR0": [
+    "AdcSequence0Raw",
+    "MapRawStart"
+   ],
+   "RJURR1": [
+    "BatteryTempAdcRaw",
+    "CoolantRaw",
+    "KnockChannel1Raw",
+    "O2DownBank1Raw",
+    "O2DownBank2Raw",
+    "O2Heater55B",
+    "O2Heater55C",
+    "O2Heater55F",
+    "O2Heater560"
+   ],
+   "RJURR2": [
+    "AcSensorRaw",
+    "AirTempRaw",
+    "FlexSensorAdcRaw",
+    "KnockChannel2Raw"
+   ],
+   "RJURR3": [
+    "BatteryVolts"
+   ],
+   "RJURR4": [
+    "O2Heater559",
+    "O2Heater55D",
+    "O2UpBank1Raw"
+   ],
+   "RJURR5": [
+    "O2Heater55A",
+    "O2Heater55E",
+    "O2UpBank2Raw"
+   ],
+   "RJURR6": [
+    "ThrottleRaw"
+   ],
+   "RJURR7": [
+    "ReadAnalogA4B"
+   ]
+  },
+  "gpt": {
+   "TIC1": [
+    13,
+    0
+   ],
+   "TIC2": [
+    1,
+    0
+   ],
+   "TIC3": [
+    8,
+    0
+   ],
+   "TOC1": [
+    0,
+    1
+   ],
+   "TOC2": [
+    2,
+    2
+   ],
+   "TOC3": [
+    0,
+    0
+   ],
+   "TOC4": [
+    0,
+    0
+   ],
+   "TI4O5": [
+    1,
+    0
+   ],
+   "PACNT": [
+    1,
+    5
+   ],
+   "PWMA": [
+    0,
+    0
+   ],
+   "PWMB": [
+    0,
+    0
+   ],
+   "PORTGP": [
+    7,
+    0
+   ]
+  },
+  "qspi": {
+   "RR0": [
+    3,
+    0
+   ],
+   "RR1": [
+    1,
+    0
+   ],
+   "RR9": [
+    2,
+    0
+   ],
+   "RRC": [
+    2,
+    0
+   ],
+   "TR0": [
+    0,
+    6
+   ],
+   "TR1": [
+    0,
+    1
+   ],
+   "TR2": [
+    0,
+    1
+   ],
+   "TR4": [
+    0,
+    2
+   ],
+   "TR5": [
+    0,
+    2
+   ],
+   "TR6": [
+    0,
+    2
+   ],
+   "TR7": [
+    0,
+    1
+   ],
+   "TR8": [
+    0,
+    2
+   ],
+   "TRB": [
+    0,
+    2
+   ]
+  },
+  "io_base": "$0800",
+  "io": {
+   "IoBusData": 5,
+   "IoBusStatus": 3,
+   "IoCfg14": 3,
+   "IoCfg18": 7,
+   "IoCfg1C": 3,
+   "IoCtl04": 7,
+   "IoCtl12": 38,
+   "IoCtl13": 11,
+   "IoDriver62": 23,
+   "IoDriver68": 7,
+   "IoDriver6C": 8,
+   "IoDriver6E": 17,
+   "IoFanPwmB": 2,
+   "IoInjector0": 11,
+   "IoInjector1": 11,
+   "IoInjector2": 11,
+   "IoInjector3": 11,
+   "IoInjector4": 11,
+   "IoInjector5": 11,
+   "IoInputs0": 30,
+   "IoIrqEnable": 8,
+   "IoIrqStatus": 11,
+   "IoOcChan0": 2,
+   "IoOcChan1": 2,
+   "IoOcChan2": 2,
+   "IoOcChan3": 2,
+   "IoOcChan4": 2,
+   "IoOcChan5": 2,
+   "IoPurgePwmA": 2,
+   "IoPurgePwmB": 2,
+   "IoStatus0B": 8,
+   "IoStatus2": 2,
+   "IoStatus3": 4,
+   "IoTimer06": 2,
+   "IoTimer08": 5,
+   "IoTimer4C": 2
+  },
+  "eeprom": {
+   "EepromPowerDownWrite": [
+    "$00C"
+   ],
+   "EepromReadByte": [
+    "$00C",
+    "$097",
+    "$099"
+   ]
+  },
+  "bus": [
+   "BusDataRequest",
+   "BusEepromWrite",
+   "BusTxByte",
+   "BusTxEvent",
+   "BusTxQueue",
+   "BusTxStart",
+   "CcdA4StatusBytes",
+   "CcdReceive",
+   "CcdTransmit",
+   "CcdTx42SpeedCtl",
+   "CcdTx54BaroAir",
+   "CcdTx6CTrans",
+   "CcdTx6DVin",
+   "CcdTx75AcSensor",
+   "CcdTx84FuelUsed",
+   "CcdTx8CTemps",
+   "CcdTxA4",
+   "CcdTxA4Queue",
+   "CcdTxACAcData",
+   "CcdTxCCRpmIdle",
+   "CcdTxD4Charge",
+   "CcdTxE4Map",
+   "CcdTxNone",
+   "Exc_BusError",
+   "Irq2BusHandler",
+   "Irq4BusHandler",
+   "SciHandshakeSendKeyByte2",
+   "SciInterrupt",
+   "SciLogReceive",
+   "SciObdSendByte",
+   "SciRequestReceive",
+   "SciSecurityReceive",
+   "SciSendByte",
+   "SpeedCtlBusState"
+  ],
+  "skim": [
+   "SciSecurityReceive",
+   "SecurityTimeoutStore"
+  ],
+  "options": {
+   "Options031E": "$A2",
+   "Options031F": "$B1",
+   "Options0320": "$00",
+   "Options0321": "$28",
+   "Options0322": "$00",
+   "Options0323": "$0D",
+   "Options0324": "$64",
+   "Options0325": "$03",
+   "Options0326": "$31",
+   "Options0327": "$70",
+   "Options0328": "$AA",
+   "Options0329": "$97",
+   "Options032A": "$00",
+   "Options032B": "$FF",
+   "Options032C": "$02",
+   "Options032D": "$BE",
+   "Options032E": "$3E",
+   "Options032F": "$B8"
+  },
+  "siblings": []
+ },
+ "05293013AC": {
+  "flash": 131072,
+  "setup": {
+   "TMSK1": [
+    "$5",
+    "?"
+   ],
+   "PACTL": [
+    "$65",
+    "$74",
+    "$75",
+    "?"
+   ],
+   "TCTL1": [
+    "?"
+   ],
+   "ADCTL1": [
+    "$20",
+    "$30",
+    "?"
+   ],
+   "PORTC": [
+    "?"
+   ],
+   "SYNCR": [
+    "$7F80"
+   ],
+   "SIMCR": [
+    "$6148"
+   ],
+   "PITR": [
+    "$7"
+   ],
+   "PICR": [
+    "$338"
+   ],
+   "SYPCR": [
+    "$94"
+   ],
+   "CSPAR0": [
+    "$FF"
+   ],
+   "CSPAR1": [
+    "$0"
+   ],
+   "CSBARBT": [
+    "$4"
+   ],
+   "CSBAR0": [
+    "$4"
+   ],
+   "CSBAR2": [
+    "$FF88"
+   ],
+   "CSBAR1": [
+    "$100"
+   ],
+   "CSBAR3": [
+    "$0"
+   ],
+   "CSBAR4": [
+    "$0",
+    "?"
+   ],
+   "CSBAR5": [
+    "$0",
+    "?"
+   ],
+   "CSBAR6": [
+    "$0",
+    "?"
+   ],
+   "CSBAR7": [
+    "$0",
+    "?"
+   ],
+   "CSBAR8": [
+    "$0",
+    "?"
+   ],
+   "CSBAR9": [
+    "$0",
+    "?"
+   ],
+   "CSBAR10": [
+    "$0",
+    "?"
+   ],
+   "CSORBT": [
+    "$6870"
+   ],
+   "CSOR0": [
+    "$7070"
+   ],
+   "CSOR2": [
+    "$7870"
+   ],
+   "CSOR1": [
+    "$0"
+   ],
+   "CSOR3": [
+    "$0",
+    "?"
+   ],
+   "CSOR4": [
+    "$0",
+    "?"
+   ],
+   "CSOR5": [
+    "$0",
+    "?"
+   ],
+   "CSOR6": [
+    "$0",
+    "?"
+   ],
+   "CSOR7": [
+    "$0",
+    "?"
+   ],
+   "CSOR8": [
+    "$0",
+    "?"
+   ],
+   "CSOR9": [
+    "$0",
+    "?"
+   ],
+   "CSOR10": [
+    "$0",
+    "?"
+   ],
+   "PEPAR": [
+    "$FC"
+   ],
+   "DDRE": [
+    "$0"
+   ],
+   "PFPAR": [
+    "$14"
+   ],
+   "DDRF": [
+    "$0"
+   ],
+   "GPTMCR": [
+    "$7"
+   ],
+   "ICR": [
+    "$B340"
+   ],
+   "DDRGP": [
+    "$78"
+   ],
+   "OC1M": [
+    "$8"
+   ],
+   "TCTL2": [
+    "?"
+   ],
+   "TMSK2": [
+    "$12"
+   ],
+   "PWMC": [
+    "$30"
+   ],
+   "QSMCR": [
+    "$4089"
+   ],
+   "QILR": [
+    "$3"
+   ],
+   "QIVR": [
+    "$FE"
+   ],
+   "DDRQS": [
+    "$33",
+    "$B6",
+    "$FE"
+   ],
+   "PORTQS": [
+    "$B0"
+   ],
+   "SPCR0": [
+    "$8108"
+   ],
+   "SPCR1": [
+    "$1000"
+   ],
+   "SPCR2": [
+    "$0",
+    "$101",
+    "$202",
+    "$404",
+    "$605",
+    "$908",
+    "$F0B",
+    "?"
+   ],
+   "SPCR3": [
+    "$0"
+   ],
+   "SCCR0": [
+    "$200",
+    "$30",
+    "$40",
+    "$8"
+   ],
+   "SCCR1": [
+    "$100C"
+   ],
+   "ADCMCR": [
+    "$0"
+   ],
+   "ADCTL0": [
+    "$7"
+   ]
+  },
+  "vectors": {
+   "Exc_Breakpoint": "$C7CE",
+   "Exc_BusError": "$C7D4",
+   "Exc_SoftwareInterrupt": "$C7EC",
+   "Exc_IllegalInstruction": "$C7E6",
+   "Exc_DivideByZero": "$C7DA",
+   "Isr_IRQ1": "$C700",
+   "Isr_IRQ2": "$5DB6",
+   "Isr_IRQ3": "$C716",
+   "Isr_IRQ4": "$5E0C",
+   "Isr_IRQ5": "$C72C",
+   "Isr_IRQ6": "$C742",
+   "Isr_IRQ7": "$C758",
+   "Exc_Spurious": "$C7E0",
+   "Isr_PIT": "$5426",
+   "Isr_GPT_PAI": "$5114",
+   "Isr_GPT_IC1": "$482A",
+   "Isr_GPT_IC2": "$C794",
+   "Isr_GPT_IC3": "$5218",
+   "Isr_GPT_OC1": "$C7A8",
+   "Isr_GPT_OC2": "$5C66",
+   "Isr_GPT_OC3": "$5CA8",
+   "Isr_GPT_OC4": "$5C8E",
+   "Isr_GPT_IC4OC5": "$5E68",
+   "Isr_GPT_Overflow": "$C76C",
+   "Isr_GPT_PAOverflow": "$C780",
+   "Isr_SCI": "$5E16"
+  },
+  "vector_stubs": [],
+  "adc_reads": {
+   "RJURR0": 10,
+   "RJURR1": 13,
+   "RJURR2": 8,
+   "RJURR3": 3,
+   "RJURR4": 5,
+   "RJURR5": 5,
+   "RJURR6": 2,
+   "RJURR7": 2
+  },
+  "adc_stores": {
+   "RJURR0": [
+    "MapRaw",
+    "MapRawStart"
+   ],
+   "RJURR1": [
+    "CoolantRaw",
+    "KnockChannel1Raw",
+    "O2DownBank1Raw",
+    "O2DownBank2Raw",
+    "O2Heater55B",
+    "O2Heater55C",
+    "O2Heater55F",
+    "O2Heater560"
+   ],
+   "RJURR2": [
+    "AcSensorRaw",
+    "AirTempRaw",
+    "KnockChannel2Raw"
+   ],
+   "RJURR3": [
+    "BatteryVolts"
+   ],
+   "RJURR4": [
+    "O2Heater559",
+    "O2Heater55D",
+    "O2UpBank1Raw"
+   ],
+   "RJURR5": [
+    "O2Heater55A",
+    "O2Heater55E",
+    "O2UpBank2Raw"
+   ],
+   "RJURR6": [
+    "ThrottleRaw"
+   ],
+   "RJURR7": [
+    "ReadAnalogA4B"
+   ]
+  },
+  "gpt": {
+   "TIC1": [
+    13,
+    0
+   ],
+   "TIC2": [
+    1,
+    0
+   ],
+   "TIC3": [
+    8,
+    0
+   ],
+   "TOC1": [
+    0,
+    1
+   ],
+   "TOC2": [
+    2,
+    2
+   ],
+   "TOC3": [
+    0,
+    0
+   ],
+   "TOC4": [
+    0,
+    0
+   ],
+   "TI4O5": [
+    1,
+    0
+   ],
+   "PACNT": [
+    1,
+    5
+   ],
+   "PWMA": [
+    0,
+    0
+   ],
+   "PWMB": [
+    0,
+    0
+   ],
+   "PORTGP": [
+    7,
+    0
+   ]
+  },
+  "qspi": {
+   "RR0": [
+    3,
+    0
+   ],
+   "RR1": [
+    1,
+    0
+   ],
+   "RR9": [
+    2,
+    0
+   ],
+   "RRC": [
+    2,
+    0
+   ],
+   "TR0": [
+    0,
+    6
+   ],
+   "TR1": [
+    0,
+    1
+   ],
+   "TR2": [
+    0,
+    1
+   ],
+   "TR4": [
+    0,
+    2
+   ],
+   "TR5": [
+    0,
+    2
+   ],
+   "TR6": [
+    0,
+    2
+   ],
+   "TR7": [
+    0,
+    1
+   ],
+   "TR8": [
+    0,
+    2
+   ],
+   "TRB": [
+    0,
+    2
+   ]
+  },
+  "io_base": "$0800",
+  "io": {
+   "IoBusData": 5,
+   "IoBusStatus": 3,
+   "IoBusStatusL": 1,
+   "IoCfg14": 3,
+   "IoCfg18": 7,
+   "IoCfg1C": 3,
+   "IoCtl04": 7,
+   "IoCtl12": 40,
+   "IoCtl13": 10,
+   "IoDriver62": 23,
+   "IoDriver68": 7,
+   "IoDriver6C": 8,
+   "IoDriver6E": 17,
+   "IoEvent70": 1,
+   "IoEvent72": 1,
+   "IoEvent74": 1,
+   "IoEvent76": 1,
+   "IoEvent78": 1,
+   "IoEvent7A": 1,
+   "IoFanPwmB": 2,
+   "IoInjector0": 11,
+   "IoInjector1": 11,
+   "IoInjector2": 11,
+   "IoInjector3": 11,
+   "IoInjector4": 11,
+   "IoInjector5": 11,
+   "IoInputs0": 36,
+   "IoIrqEnable": 8,
+   "IoIrqStatus": 11,
+   "IoIrqStatusL": 1,
+   "IoOcChan0": 2,
+   "IoOcChan1": 2,
+   "IoOcChan2": 2,
+   "IoOcChan3": 2,
+   "IoOcChan4": 2,
+   "IoOcChan5": 2,
+   "IoPurgePwmA": 2,
+   "IoPurgePwmB": 2,
+   "IoStatus0B": 8,
+   "IoStatus2": 2,
+   "IoStatus3": 4,
+   "IoTimer06": 2,
+   "IoTimer08": 5,
+   "IoTimer10": 4,
+   "IoTimer4A": 1,
+   "IoTimer4C": 2
+  },
+  "eeprom": {
+   "EepromPowerDownWrite": [
+    "$00C"
+   ],
+   "EepromReadByte": [
+    "$00C",
+    "$097",
+    "$099"
+   ]
+  },
+  "bus": [
+   "BusDataO2High",
+   "BusDataO2Mid",
+   "BusDataRequest",
+   "BusDataThrottleScale",
+   "BusEepromWrite",
+   "BusMsgAcData",
+   "BusTxByte",
+   "BusTxEvent",
+   "BusTxQueue",
+   "BusTxStart",
+   "CcdA4StatusBytes",
+   "CcdReceive",
+   "CcdTransmit",
+   "CcdTx42SpeedCtl",
+   "CcdTx54BaroAir",
+   "CcdTx6CTrans",
+   "CcdTx6DVin",
+   "CcdTx75AcSensor",
+   "CcdTx84FuelUsed",
+   "CcdTx8CTemps",
+   "CcdTxA4",
+   "CcdTxA4Queue",
+   "CcdTxACAcData",
+   "CcdTxCCRpmIdle",
+   "CcdTxD4Charge",
+   "CcdTxE4Map",
+   "CcdTxNone",
+   "Exc_BusError",
+   "FanBusTempStage0",
+   "FanBusTempStage1",
+   "FanBusTempStage2",
+   "FanBusTempStage3",
+   "FanIdleBusTempMax",
+   "Irq2BusHandler",
+   "Irq4BusHandler",
+   "SciInterrupt",
+   "SciLogReceive",
+   "SciObdSendByte",
+   "SciRequestReceive",
+   "SciSecurityReceive",
+   "SciSendByte",
+   "SpeedCtlBusState"
+  ],
+  "skim": [
+   "SciSecurityReceive",
+   "SecurityTimeoutStore"
+  ],
+  "options": {
+   "Options031E": "$A2",
+   "Options031F": "$B0",
+   "Options0320": "$00",
+   "Options0321": "$09",
+   "Options0322": "$00",
+   "Options0323": "$05",
+   "Options0324": "$32",
+   "Options0325": "$28",
+   "Options0326": "$B2",
+   "Options0327": "$60",
+   "Options0328": "$00",
+   "Options0329": "$00",
+   "Options032A": "$AA",
+   "Options032B": "$BF",
+   "Options032C": "$80",
+   "Options032D": "$9F",
+   "Options032E": "$00",
+   "Options032F": "$BE"
+  },
+  "siblings": [
+   "05293014AC"
+  ]
+ },
+ "05293148AA": {
+  "flash": 131072,
+  "setup": {
+   "SYNCR": [
+    "$7F80"
+   ],
+   "SIMCR": [
+    "$6148"
+   ],
+   "PITR": [
+    "$7"
+   ],
+   "PICR": [
+    "$338"
+   ],
+   "SYPCR": [
+    "$94"
+   ],
+   "CSPAR0": [
+    "$FF"
+   ],
+   "CSPAR1": [
+    "$0"
+   ],
+   "CSBARBT": [
+    "$4"
+   ],
+   "CSBAR0": [
+    "$4"
+   ],
+   "CSBAR1": [
+    "$203"
+   ],
+   "CSBAR2": [
+    "$FF88"
+   ],
+   "CSBAR3": [
+    "$0"
+   ],
+   "CSBAR4": [
+    "$0",
+    "?"
+   ],
+   "CSBAR5": [
+    "$0",
+    "?"
+   ],
+   "CSBAR6": [
+    "$0",
+    "?"
+   ],
+   "CSBAR7": [
+    "$0",
+    "?"
+   ],
+   "CSBAR8": [
+    "$0",
+    "?"
+   ],
+   "CSBAR9": [
+    "$0",
+    "?"
+   ],
+   "CSBAR10": [
+    "$0",
+    "?"
+   ],
+   "CSORBT": [
+    "$6870"
+   ],
+   "CSOR0": [
+    "$7070"
+   ],
+   "CSOR1": [
+    "$7830"
+   ],
+   "CSOR2": [
+    "$7870"
+   ],
+   "CSOR3": [
+    "$0",
+    "?"
+   ],
+   "CSOR4": [
+    "$0",
+    "?"
+   ],
+   "CSOR5": [
+    "$0",
+    "?"
+   ],
+   "CSOR6": [
+    "$0",
+    "?"
+   ],
+   "CSOR7": [
+    "$0",
+    "?"
+   ],
+   "CSOR8": [
+    "$0",
+    "?"
+   ],
+   "CSOR9": [
+    "$0",
+    "?"
+   ],
+   "CSOR10": [
+    "$0",
+    "?"
+   ],
+   "PEPAR": [
+    "$FC"
+   ],
+   "DDRE": [
+    "$0"
+   ],
+   "PFPAR": [
+    "$14"
+   ],
+   "DDRF": [
+    "$0"
+   ],
+   "GPTMCR": [
+    "$7"
+   ],
+   "ICR": [
+    "$B340"
+   ],
+   "DDRGP": [
+    "$78"
+   ],
+   "OC1M": [
+    "$8"
+   ],
+   "PACTL": [
+    "$54",
+    "$65",
+    "$75",
+    "?"
+   ],
+   "TCTL1": [
+    "?"
+   ],
+   "TCTL2": [
+    "?"
+   ],
+   "TMSK1": [
+    "$7",
+    "?"
+   ],
+   "TMSK2": [
+    "$12"
+   ],
+   "PWMC": [
+    "$30"
+   ],
+   "QSMCR": [
+    "$4089"
+   ],
+   "QILR": [
+    "$3"
+   ],
+   "QIVR": [
+    "$FE"
+   ],
+   "DDRQS": [
+    "$33",
+    "$B6",
+    "$FE"
+   ],
+   "PORTQS": [
+    "$B0"
+   ],
+   "SPCR0": [
+    "$8108"
+   ],
+   "SPCR1": [
+    "$1000"
+   ],
+   "SPCR2": [
+    "$0",
+    "$101",
+    "$202",
+    "$404",
+    "$908",
+    "$F0B",
+    "?"
+   ],
+   "SPCR3": [
+    "$0"
+   ],
+   "SCCR0": [
+    "$200",
+    "$30",
+    "$40",
+    "$8"
+   ],
+   "SCCR1": [
+    "$100C"
+   ],
+   "ADCMCR": [
+    "$0"
+   ],
+   "ADCTL0": [
+    "$7"
+   ],
+   "ADCTL1": [
+    "$20",
+    "$30",
+    "?"
+   ],
+   "PORTC": [
+    "?"
+   ]
+  },
+  "vectors": {
+   "Exc_Breakpoint": "$6972",
+   "Exc_BusError": "$6978",
+   "Exc_SoftwareInterrupt": "$6990",
+   "Exc_IllegalInstruction": "$698A",
+   "Exc_DivideByZero": "$697E",
+   "Isr_IRQ1": "$68CC",
+   "Isr_IRQ2": "$ED66",
+   "Isr_IRQ3": "$68E2",
+   "Isr_IRQ4": "$EDD6",
+   "Isr_IRQ5": "$68F8",
+   "Isr_IRQ6": "$690E",
+   "Isr_IRQ7": "$6924",
+   "Exc_Spurious": "$6984",
+   "Isr_PIT": "$E7E6",
+   "Isr_GPT_PAI": "$FC76",
+   "Isr_GPT_IC1": "$F246",
+   "Isr_GPT_IC2": "$F096",
+   "Isr_GPT_IC3": "$E578",
+   "Isr_GPT_OC1": "$694C",
+   "Isr_GPT_OC2": "$EC16",
+   "Isr_GPT_OC3": "$EC5C",
+   "Isr_GPT_OC4": "$EC40",
+   "Isr_GPT_IC4OC5": "$EE32",
+   "Isr_GPT_Overflow": "$F0D2",
+   "Isr_GPT_PAOverflow": "$6938",
+   "Isr_SCI": "$EDE0"
+  },
+  "vector_stubs": [],
+  "adc_reads": {
+   "RJURR0": 7,
+   "RJURR1": 13,
+   "RJURR2": 8,
+   "RJURR3": 3,
+   "RJURR4": 5,
+   "RJURR5": 5,
+   "RJURR6": 2,
+   "RJURR7": 2
+  },
+  "adc_stores": {
+   "RJURR0": [
+    "MapRaw",
+    "MapRawStart"
+   ],
+   "RJURR1": [
+    "CoolantRaw",
+    "KnockChannel1Raw",
+    "O2DownBank1Raw",
+    "O2DownBank2Raw",
+    "O2Heater55B",
+    "O2Heater55C",
+    "O2Heater55F",
+    "O2Heater560"
+   ],
+   "RJURR2": [
+    "AcSensorRaw",
+    "AirTempRaw",
+    "KnockChannel2Raw"
+   ],
+   "RJURR3": [
+    "BatteryVolts"
+   ],
+   "RJURR4": [
+    "O2Heater559",
+    "O2Heater55D",
+    "O2UpBank1Raw"
+   ],
+   "RJURR5": [
+    "O2Heater55A",
+    "O2Heater55E",
+    "O2UpBank2Raw"
+   ],
+   "RJURR6": [
+    "ThrottleRaw"
+   ],
+   "RJURR7": [
+    "ReadAnalogA4B"
+   ]
+  },
+  "gpt": {
+   "TIC1": [
+    14,
+    0
+   ],
+   "TIC2": [
+    2,
+    0
+   ],
+   "TIC3": [
+    7,
+    0
+   ],
+   "TOC1": [
+    0,
+    1
+   ],
+   "TOC2": [
+    2,
+    2
+   ],
+   "TOC3": [
+    0,
+    0
+   ],
+   "TOC4": [
+    0,
+    0
+   ],
+   "TI4O5": [
+    1,
+    0
+   ],
+   "PACNT": [
+    0,
+    5
+   ],
+   "PWMA": [
+    0,
+    0
+   ],
+   "PWMB": [
+    0,
+    0
+   ],
+   "PORTGP": [
+    7,
+    0
+   ]
+  },
+  "qspi": {
+   "RR0": [
+    4,
+    0
+   ],
+   "RR1": [
+    1,
+    0
+   ],
+   "RR9": [
+    2,
+    0
+   ],
+   "RRC": [
+    1,
+    0
+   ],
+   "TR0": [
+    0,
+    7
+   ],
+   "TR1": [
+    0,
+    1
+   ],
+   "TR2": [
+    0,
+    1
+   ],
+   "TR4": [
+    0,
+    1
+   ],
+   "TR5": [
+    0,
+    1
+   ],
+   "TR6": [
+    0,
+    1
+   ],
+   "TR7": [
+    0,
+    1
+   ],
+   "TR8": [
+    0,
+    2
+   ],
+   "TRB": [
+    0,
+    2
+   ]
+  },
+  "io_base": "$0800",
+  "io": {
+   "IoBusData": 5,
+   "IoBusStatus": 3,
+   "IoBusStatusL": 1,
+   "IoCfg14": 3,
+   "IoCfg18": 7,
+   "IoCfg1C": 3,
+   "IoCfg1E": 17,
+   "IoCtl04": 7,
+   "IoCtl12": 41,
+   "IoCtl13": 6,
+   "IoDriver62": 9,
+   "IoDriver68": 13,
+   "IoDriver6C": 8,
+   "IoDriver6E": 11,
+   "IoEvent70": 1,
+   "IoEvent72": 1,
+   "IoEvent74": 1,
+   "IoEvent76": 1,
+   "IoEvent78": 1,
+   "IoEvent7A": 1,
+   "IoFanPwmA": 2,
+   "IoFanPwmB": 5,
+   "IoFanPwmRead": 1,
+   "IoInjector0": 7,
+   "IoInjector1": 7,
+   "IoInjector2": 7,
+   "IoInjector3": 7,
+   "IoInjector4": 7,
+   "IoInjector5": 7,
+   "IoInputs0": 37,
+   "IoInputs1": 4,
+   "IoIrqEnable": 4,
+   "IoIrqStatus": 17,
+   "IoIrqStatusL": 2,
+   "IoOcChan0": 2,
+   "IoOcChan1": 2,
+   "IoOcChan2": 2,
+   "IoOcChan3": 2,
+   "IoOcChan4": 2,
+   "IoOcChan5": 2,
+   "IoPurgePwmA": 2,
+   "IoPurgePwmB": 2,
+   "IoStatus0B": 8,
+   "IoStatus2": 4,
+   "IoStatus3": 4,
+   "IoTimer06": 2,
+   "IoTimer08": 4,
+   "IoTimer10": 4,
+   "IoTimer4A": 1,
+   "IoTimer4C": 2
+  },
+  "eeprom": {
+   "EepromReadByte": [
+    "$097"
+   ]
+  },
+  "bus": [
+   "BusDataO2High",
+   "BusDataO2Mid",
+   "BusDataRequest",
+   "BusDataThrottleScale",
+   "BusEepromWrite",
+   "BusMsgAcData",
+   "BusRpmHold",
+   "BusTxByte",
+   "BusTxEvent",
+   "BusTxQueue",
+   "BusTxStart",
+   "CcdA4StatusBytes",
+   "CcdReceive",
+   "CcdTransmit",
+   "CcdTx42SpeedCtl",
+   "CcdTx54BaroAir",
+   "CcdTx6CTrans",
+   "CcdTx6DVin",
+   "CcdTx84FuelUsed",
+   "CcdTxA4",
+   "CcdTxA4Queue",
+   "CcdTxACAcData",
+   "CcdTxCCRpmIdle",
+   "CcdTxE4Map",
+   "CcdTxNone",
+   "Exc_BusError",
+   "FanBusTempStage0",
+   "FanBusTempStage1",
+   "FanBusTempStage2",
+   "FanBusTempStage3",
+   "FanIdleBusTempMax",
+   "IacAcBusDelay",
+   "Irq2BusHandler",
+   "Irq4BusHandler",
+   "SciDiagCommand",
+   "SciErrorCount",
+   "SciInterrupt",
+   "SciLogReceive",
+   "SciObdSendByte",
+   "SciRequestReceive",
+   "SciSecurityReceive",
+   "SciSendByte",
+   "SpeedCtlBusState"
+  ],
+  "skim": [
+   "SciSecurityReceive",
+   "SecurityExchange",
+   "SecurityTimeoutStore"
+  ],
+  "options": {
+   "Options031E": "$69",
+   "Options031F": "$04",
+   "Options0320": "$00",
+   "Options0321": "$00",
+   "Options0322": "$00",
+   "Options0323": "$80",
+   "Options0324": "$08",
+   "Options0325": "$00",
+   "Options0326": "$40",
+   "Options0327": "$00",
+   "Options0328": "$00",
+   "Options0329": "$A0",
+   "Options032A": "$B1",
+   "Options032B": "$48",
+   "Options032C": "$03",
+   "Options032D": "$10",
+   "Options032E": "$34",
+   "Options032F": "$30"
+  },
+  "siblings": []
+ },
+ "05293190AC": {
+  "flash": 262144,
+  "setup": {
+   "ADCTL1": [
+    "$20",
+    "$24",
+    "$30",
+    "?"
+   ],
+   "TCTL1": [
+    "?"
+   ],
+   "TMSK1": [
+    "?"
+   ],
+   "PACTL": [
+    "$55",
+    "$65",
+    "$75",
+    "?"
+   ],
+   "PORTF0": [
+    "?"
+   ],
+   "PORTC": [
+    "?"
+   ],
+   "SYNCR": [
+    "$7F80"
+   ],
+   "SIMCR": [
+    "$6148"
+   ],
+   "PITR": [
+    "$7"
+   ],
+   "PICR": [
+    "$338"
+   ],
+   "SYPCR": [
+    "$94"
+   ],
+   "CSPAR0": [
+    "$FF"
+   ],
+   "CSPAR1": [
+    "$0"
+   ],
+   "CSBARBT": [
+    "$5"
+   ],
+   "CSBAR0": [
+    "$5"
+   ],
+   "CSBAR1": [
+    "$400"
+   ],
+   "CSBAR2": [
+    "$FF90"
+   ],
+   "CSBAR3": [
+    "$0"
+   ],
+   "CSBAR4": [
+    "$0",
+    "?"
+   ],
+   "CSBAR5": [
+    "$0",
+    "?"
+   ],
+   "CSBAR6": [
+    "$0",
+    "?"
+   ],
+   "CSBAR7": [
+    "$0",
+    "?"
+   ],
+   "CSBAR8": [
+    "$0",
+    "?"
+   ],
+   "CSBAR9": [
+    "$0",
+    "?"
+   ],
+   "CSBAR10": [
+    "$0",
+    "?"
+   ],
+   "CSORBT": [
+    "$6830"
+   ],
+   "CSOR0": [
+    "$7030"
+   ],
+   "CSOR2": [
+    "$7870"
+   ],
+   "CSOR1": [
+    "$0"
+   ],
+   "CSOR3": [
+    "$0",
+    "?"
+   ],
+   "CSOR4": [
+    "$0",
+    "?"
+   ],
+   "CSOR5": [
+    "$0",
+    "?"
+   ],
+   "CSOR6": [
+    "$0",
+    "?"
+   ],
+   "CSOR7": [
+    "$0",
+    "?"
+   ],
+   "CSOR8": [
+    "$0",
+    "?"
+   ],
+   "CSOR9": [
+    "$0",
+    "?"
+   ],
+   "CSOR10": [
+    "$0",
+    "?"
+   ],
+   "PEPAR": [
+    "$FC"
+   ],
+   "DDRE": [
+    "$0"
+   ],
+   "PFPAR": [
+    "$14"
+   ],
+   "DDRF": [
+    "$E0"
+   ],
+   "GPTMCR": [
+    "$7"
+   ],
+   "ICR": [
+    "$B340"
+   ],
+   "DDRGP": [
+    "$78"
+   ],
+   "OC1M": [
+    "$8"
+   ],
+   "TCTL2": [
+    "?"
+   ],
+   "TMSK2": [
+    "$12",
+    "?"
+   ],
+   "PWMC": [
+    "$18",
+    "?"
+   ],
+   "PWMA": [
+    "$18",
+    "$80",
+    "?"
+   ],
+   "QSMCR": [
+    "$4089"
+   ],
+   "QILR": [
+    "$1B"
+   ],
+   "QIVR": [
+    "$FE"
+   ],
+   "PORTQS": [
+    "$F8"
+   ],
+   "DDRQS": [
+    "$7B",
+    "$FE"
+   ],
+   "SPCR0": [
+    "$8108"
+   ],
+   "SPCR1": [
+    "$32",
+    "$5",
+    "$50"
+   ],
+   "SPCR2": [
+    "$0",
+    "$101",
+    "$201",
+    "$202",
+    "$301",
+    "$8F04",
+    "$905",
+    "?"
+   ],
+   "SPCR3": [
+    "$0"
+   ],
+   "SCCR0": [
+    "$200",
+    "$30",
+    "$40",
+    "$8"
+   ],
+   "SCCR1": [
+    "$100C"
+   ],
+   "ADCMCR": [
+    "$0"
+   ],
+   "ADCTL0": [
+    "$7"
+   ],
+   "CR1": [
+    "$4B",
+    "$B",
+    "?"
+   ],
+   "CR2": [
+    "$4B"
+   ],
+   "CR3": [
+    "$4B",
+    "$B"
+   ],
+   "CR5": [
+    "$27",
+    "$AE"
+   ],
+   "CR6": [
+    "$27",
+    "$AE"
+   ],
+   "CR7": [
+    "$27",
+    "$AE"
+   ],
+   "CR8": [
+    "$27",
+    "$AE"
+   ],
+   "CR9": [
+    "$7",
+    "$AE"
+   ]
+  },
+  "vectors": {
+   "Exc_Breakpoint": "$D000",
+   "Exc_BusError": "$D006",
+   "Exc_SoftwareInterrupt": "$D01E",
+   "Exc_IllegalInstruction": "$D018",
+   "Exc_DivideByZero": "$D00C",
+   "Isr_IRQ1": "$8000",
+   "Isr_IRQ2": "$89BE",
+   "Isr_IRQ3": "$8016",
+   "Isr_IRQ4": "$8A18",
+   "Isr_IRQ5": "$802C",
+   "Isr_IRQ6": "$8042",
+   "Isr_IRQ7": "$8058",
+   "Exc_Spurious": "$D012",
+   "Isr_PIT": "$8344",
+   "Isr_GPT_PAI": "$AAEA",
+   "Isr_GPT_IC1": "$A02E",
+   "Isr_GPT_IC2": "$ACD2",
+   "Isr_GPT_IC3": "$80CA",
+   "Isr_GPT_OC1": "$8080",
+   "Isr_GPT_OC2": "$87F8",
+   "Isr_GPT_OC3": "$8836",
+   "Isr_GPT_OC4": "$8866",
+   "Isr_GPT_IC4OC5": "$8A90",
+   "Isr_GPT_Overflow": "$ACF0",
+   "Isr_GPT_PAOverflow": "$806C",
+   "Isr_SCI": "$8A22",
+   "Isr_QSPI": "$8A3E"
+  },
+  "vector_stubs": [],
+  "adc_reads": {
+   "RJURR0": 7,
+   "RJURR1": 14,
+   "RJURR2": 14,
+   "RJURR3": 5,
+   "RJURR4": 5,
+   "RJURR5": 5,
+   "RJURR6": 2,
+   "RJURR7": 2
+  },
+  "adc_stores": {
+   "RJURR0": [
+    "MapRaw",
+    "MapRawStart",
+    "O2UpBank1Raw"
+   ],
+   "RJURR1": [
+    "BatteryTempRaw",
+    "CoolantRaw",
+    "EgrPosition",
+    "FlexFaultACB",
+    "KnockChannel1Raw",
+    "O2DownBank1Raw",
+    "O2Heater55B",
+    "O2Heater55F",
+    "O2UpBank2Raw",
+    "ReadAnalogA4B"
+   ],
+   "RJURR2": [
+    "AcSensorRaw",
+    "AirTempRaw",
+    "FlexSensorRaw",
+    "FuelSenderRaw",
+    "O2DownBank2Raw",
+    "O2Heater55C",
+    "O2Heater560",
+    "ReadAnalog470"
+   ],
+   "RJURR3": [
+    "BatteryVolts",
+    "KnockChannel1Raw",
+    "KnockChannel2Raw"
+   ],
+   "RJURR4": [
+    "O2Heater559",
+    "O2Heater55D",
+    "O2UpBank1Raw"
+   ],
+   "RJURR5": [
+    "O2Heater55A",
+    "O2Heater55E",
+    "O2UpBank2Raw"
+   ],
+   "RJURR6": [
+    "ThrottleRaw"
+   ],
+   "RJURR7": [
+    "BatteryVolts"
+   ]
+  },
+  "gpt": {
+   "TIC1": [
+    4,
+    0
+   ],
+   "TIC2": [
+    2,
+    0
+   ],
+   "TIC3": [
+    7,
+    0
+   ],
+   "TOC1": [
+    0,
+    1
+   ],
+   "TOC2": [
+    2,
+    2
+   ],
+   "TOC3": [
+    0,
+    0
+   ],
+   "TOC4": [
+    0,
+    0
+   ],
+   "TI4O5": [
+    1,
+    0
+   ],
+   "PACNT": [
+    1,
+    4
+   ],
+   "PWMA": [
+    3,
+    5
+   ],
+   "PWMB": [
+    0,
+    0
+   ],
+   "PORTGP": [
+    7,
+    0
+   ]
+  },
+  "qspi": {
+   "RR0": [
+    5,
+    0
+   ],
+   "RR1": [
+    1,
+    0
+   ],
+   "RR2": [
+    6,
+    0
+   ],
+   "RR3": [
+    3,
+    0
+   ],
+   "RR4": [
+    2,
+    0
+   ],
+   "TR0": [
+    0,
+    8
+   ],
+   "TR1": [
+    0,
+    11
+   ],
+   "TR2": [
+    0,
+    3
+   ],
+   "TR3": [
+    0,
+    1
+   ],
+   "TR5": [
+    0,
+    1
+   ],
+   "TR6": [
+    0,
+    1
+   ],
+   "TR7": [
+    0,
+    1
+   ],
+   "TR8": [
+    0,
+    1
+   ],
+   "TR9": [
+    0,
+    1
+   ]
+  },
+  "io_base": "$1000",
+  "io": {
+   "IoBusData": 5,
+   "IoBusStatus": 3,
+   "IoBusStatusL": 1,
+   "IoCfg14": 3,
+   "IoCfg18": 7,
+   "IoCfg1C": 3,
+   "IoCfg1DL": 2,
+   "IoCfg1E": 22,
+   "IoCfg1FL": 10,
+   "IoCfg20": 3,
+   "IoCtl04": 7,
+   "IoCtl12": 43,
+   "IoCtl13": 9,
+   "IoDriver62": 10,
+   "IoDriver64": 13,
+   "IoDriver66": 11,
+   "IoDriver68": 12,
+   "IoDriver6A": 4,
+   "IoDriver6C": 8,
+   "IoDriver6E": 18,
+   "IoEvent70": 1,
+   "IoEvent72": 1,
+   "IoEvent74": 1,
+   "IoEvent76": 1,
+   "IoEvent78": 1,
+   "IoEvent7A": 1,
+   "IoFanPwmA": 2,
+   "IoFanPwmB": 4,
+   "IoFanPwmRead": 1,
+   "IoInjector0": 10,
+   "IoInjector1": 10,
+   "IoInjector2": 10,
+   "IoInjector3": 10,
+   "IoInjector4": 10,
+   "IoInjector5": 10,
+   "IoInputs0": 42,
+   "IoInputs1": 10,
+   "IoIrqEnable": 9,
+   "IoIrqStatus": 15,
+   "IoIrqStatusL": 2,
+   "IoKnockRead": 1,
+   "IoOcChan0": 2,
+   "IoOcChan1": 2,
+   "IoOcChan2": 2,
+   "IoOcChan3": 2,
+   "IoOcChan4": 2,
+   "IoOcChan5": 2,
+   "IoPurgePwmA": 2,
+   "IoPurgePwmB": 2,
+   "IoPwmC18A": 4,
+   "IoPwmC18B": 4,
+   "IoPwmC18Read": 4,
+   "IoStatus0A": 1,
+   "IoStatus0B": 11,
+   "IoStatus2": 4,
+   "IoStatus3": 5,
+   "IoTimer06": 2,
+   "IoTimer08": 2,
+   "IoTimer10": 4,
+   "IoTimer4A": 1,
+   "IoTimer4C": 2
+  },
+  "eeprom": {
+   "EepromPowerDownWrite": [
+    "$00C"
+   ],
+   "EepromReadByte": [
+    "$00C",
+    "$097"
+   ]
+  },
+  "bus": [
+   "BattTempBusCountMax",
+   "BodyBusTimeout",
+   "BusDataO2High",
+   "BusDataO2Mid",
+   "BusDataRequest",
+   "BusDataThrottleScale",
+   "BusEepromWrite",
+   "BusInfoByte1",
+   "BusInfoByte2",
+   "BusInfoByte3",
+   "BusInfoByte4",
+   "BusInfoByte5",
+   "BusLampOutputs",
+   "BusMapHyst",
+   "BusMsg91Build",
+   "BusMsgAcData",
+   "BusMsgEcData",
+   "BusReqHoldTime",
+   "BusReqThrottleMax",
+   "BusReqTimerTick",
+   "BusRxAck",
+   "BusStatusByte",
+   "BusStatusBytes",
+   "BusTempFlag",
+   "BusTempFlagMin",
+   "BusTempLatchOff",
+   "BusTempLatchOn",
+   "BusTimeoutCheck",
+   "BusTxByte",
+   "BusTxEvent",
+   "BusTxMsg91",
+   "BusTxQueue",
+   "BusTxSecurity",
+   "BusTxSparkEvent",
+   "BusTxSparkStatus",
+   "BusTxStart",
+   "BusTxTimer",
+   "CcdReceive",
+   "CcdTransmit",
+   "CcdTransmitList",
+   "CcdTx24Speed",
+   "CcdTx42SpeedCtl",
+   "CcdTx54BaroAir",
+   "CcdTx6CTrans",
+   "CcdTx6DVin",
+   "CcdTx75AcSensor",
+   "CcdTx84FuelUsed",
+   "CcdTx8CTemps",
+   "CcdTxA4SparkStatus",
+   "CcdTxA5FanStatus",
+   "CcdTxACAcData",
+   "CcdTxB4Speed",
+   "CcdTxCCRpmIdle",
+   "CcdTxD4Charge",
+   "CcdTxE4Map",
+   "CcdTxECSecurity",
+   "CcdTxEepromMsg",
+   "CcdTxJumpTable",
+   "CcdTxNone",
+   "DiagPciCommand",
+   "Exc_BusError",
+   "FanBusTempStage0",
+   "FanBusTempStage1",
+   "FanBusTempStage2",
+   "FanBusTempStage3",
+   "FanIdleBusTempMax",
+   "FanPwmBusD",
+   "FanPwmBusMax",
+   "FanPwmBusP",
+   "FanPwmBusPid",
+   "FanPwmBusTarget",
+   "FanPwmPeriodBus",
+   "FanPwmStepBusTemp",
+   "IacAcBusDelay",
+   "Irq2BusHandler",
+   "Irq4BusHandler",
+   "MapHighBusFlag",
+   "ObdPciRequest",
+   "ObdSciRequest",
+   "PciBuildMessage",
+   "PciFlagsInit",
+   "PciIrq2Start",
+   "PciLinkCheck",
+   "PciObdReceive",
+   "PciPitTick",
+   "PciReceive",
+   "PciRpmTimeout",
+   "PciRxFrame",
+   "PciRxProcess",
+   "PciService",
+   "PciSparkStatus",
+   "PciStateSet1",
+   "PciStateSet2",
+   "PciStateSet3",
+   "PciStateSet4",
+   "PciStateSet5",
+   "PciStateSet6",
+   "PciStateSet7",
+   "PciTimeoutRestart",
+   "PciTxStep",
+   "SciDataGroups1",
+   "SciDataGroups2",
+   "SciDiagCommand",
+   "SciErrorCount",
+   "SciInterrupt",
+   "SciLogReceive",
+   "SciPitService",
+   "SciRequestReceive",
+   "SciRxIndexMax",
+   "SciSecurityReceive",
+   "SciSendByte",
+   "SciTxByteTimed",
+   "SpeedCtlBusCheck",
+   "SpeedCtlBusCount",
+   "SpeedCtlBusState"
+  ],
+  "skim": [
+   "BusTxSecurity",
+   "CcdTxECSecurity",
+   "EepromSkimRead",
+   "SciSecurityReceive",
+   "SecurityState",
+   "SecurityStatusCalc",
+   "SkimEepromSave",
+   "SkimKeyCheck",
+   "SkimKeyMix",
+   "SkimSeedCalc",
+   "SkimState",
+   "SkimTimerService",
+   "SkimTimerTick"
+  ],
+  "options": {
+   "Options031E": "$07",
+   "Options031F": "$04",
+   "Options0320": "$0B",
+   "Options0321": "$C0",
+   "Options0322": "$A4",
+   "Options0323": "$01",
+   "Options0324": "$14",
+   "Options0325": "$44",
+   "Options0326": "$28",
+   "Options0327": "$0C",
+   "Options0328": "$00",
+   "Options0329": "$00",
+   "Options032A": "$80",
+   "Options032B": "$00",
+   "Options032C": "$00",
+   "Options032D": "$20",
+   "Options032E": "$40",
+   "Options032F": "$A4"
+  },
+  "siblings": []
+ }
+}
