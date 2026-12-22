@@ -29,6 +29,45 @@ The CPU module set-up is the same in all twelve images: SIMCR $6148, SYNCR $7F80
 (watchdog), PICR $338 / PITR $7 (PIT), GPTMCR $7, ICR $B340, OC1M $8, DDRGP $78, QSMCR $4089, QIVR $FE,
 SPCR0 $8108, SCCR1 $100C, PEPAR $FC, PFPAR $14, CSPAR0 $FF. All twelve programs are written for the same MCU.
 
+## Per image: the hardware each calibration is set up for
+
+What each image's option bytes and code expect to find on the car and on the board. The images with the same code can still differ here, because the option bytes are part of the calibration. Read the table as "what this program drives", not as "what this board has" (see the caution above). The cited bits are checked against every image. Each image also carries this list:
+
+- at the top of its `src/<PN>/bank0.asm`;
+- in its catalogue page `docs/catalogue/<PN>.md`.
+
+The data is in `annotations/hardware_profiles.json`.
+
+| Item | 04887050 / 51 (A) | 05293013AC / 14AC (B) | 05269854 | 05007038 / 05293148AA (C) | 05293190AC | 05269833AH | 05269833AI / 05269834AJ | 05032017AA |
+|---|---|---|---|---|---|---|---|---|
+| Code group | H1 | H1 | H1 | H1C | H2 | H2 | H2 | H2 |
+| Engine, vehicle | 1996 FJ 2.0 DOHC | 1997 420A | 1996 PL 2.0 SOHC, export | 1997-99 Neon (Mopar Performance) / 1998-99 PL 2.0 SOHC | 1999 420A | 1998 420A | 1998 420A | 2001 JR 2.4 turbo, Mexico |
+| Transmission | 50 automatic, 51 manual | 13AC manual, 14AC automatic | automatic, 3-speed | manual / manual | manual | manual | AI manual; AJ automatic, controller on the bus | automatic, controller on the bus |
+| **EGR** | solenoid, no position sensor; intrusive test EgrMonitorTask (P0401) | as A | as A | solenoid, no position sensor; flow monitor EgrFlowMonitor (P0401) | **linear valve with position sensor** (ADC ch1): P0404-P0406 plus flow monitor P0401 | as 05293190AC | as 05293190AC | **no EGR** |
+| O2 sensors | 1 upstream + 1 downstream | as A | as A | as A | as A | as A | as A | **upstream only** |
+| Catalyst temperature sensor | no code | no code | no code | code present (P1482-P1484), sensor off in both | code present, sensor off | as 190AC | as 190AC | as 190AC |
+| Leak detection pump / purge flow test | yes / on | yes / on | **no / off** | 038: yes / on; 148AA: **no / off** | yes / on | yes / on (no purge monitor routines) | yes / on | **no / off** |
+| Radiator fan | relay | relay | relay, single fan | **PWM output** | relay | relay | relay | relay |
+| A/C | switch | switch | switch | switch | switch | switch | switch | **pressure sensor** |
+| Power steering pressure switch | monitored | monitored | monitored | monitor off | fitted | fitted | fitted | fitted |
+| Fuel level | sender monitor (rows $95-$97, blink 42), no ADC channel identified | as A | as A | from the bus, probably | **sender on ADC ch2**, P0460/P0462/P0463 | as 190AC | as 190AC | from the bus, probably; monitor off |
+| Vehicle bus | CCD | CCD | CCD | CCD | CCD (PCI code present) | CCD (PCI code present) | CCD (PCI code present) | **PCI (J1850 VPW)** |
+| Immobiliser | none | none | none | none (SCI security exchange) | **SKIM**, handling on | SKIM | SKIM | SKIM |
+| Knock sensing | through the ADC | through the ADC | through the ADC | through the ADC | **knock chip on the QSPI** + ADC ch3 | as 190AC | as 190AC | as 190AC |
+| Other | - | - | battery temperature (ch1) and flex (ch2) inputs read; flex off | development port code, off | battery temperature sensor (ch1, P1478) | as 190AC | as 190AC | boost codes; second tuning valve output, probably boost control; all OBD monitors off |
+
+In short, the items that need different parts on the car are these:
+
+- the linear EGR valve with its position sensor (H2 2.0 L);
+- the catalyst temperature sensor (C and H2 code, fitted in none of these calibrations);
+- the leak detection pump (absent on 05269854, 05293148AA and 05032017AA);
+- the PWM fan (C);
+- the A/C pressure sensor, the PCI bus and the turbo (05032017AA);
+- SKIM (H2);
+- the fuel level sender read by the PCM (H2).
+
+Moving a calibration to a car with other parts needs the matching option bits changed, and the input or output must exist on the board. Neither is checked by the code alone.
+
 ## Memory and chip selects
 
 | Register | H1 | H1C | H2 | Meaning |
@@ -161,7 +200,8 @@ What to record for each unit before any image is moved to another unit:
    knock chip), populated and empty footprints.
 3. **Connectors**: which pins are populated and where they go, against the inputs and outputs in the
    tables above (battery temperature sensor, linear EGR position, fuel level, flex sensor, second
-   fan output, PCI bus line).
+   fan output, PCI bus line, and the per-image items: EGR valve type, leak detection pump,
+   fan relay or PWM, A/C switch or pressure sensor, catalyst temperature sensor, SKIM).
 4. **Read-back**: the CPU chip-select set-up of a running unit can be compared with the table above;
    a program that sets up the I/O chip at $F9000 on a board whose chip answers at $F8800 would not
    run.

@@ -13923,8 +13923,8 @@
   <mask>0x02</mask>
  </XDFFLAG>
  <XDFFLAG uniqueid="0x273" flags="0x0">
-  <title>Options0324 bit $04 (unverified inherited mask)</title>
-  <description>Inherited mask; meaning not independently verified for this ROM family. Do not assume reference-family semantics. Stock ROM option $0324 mask $04.</description>
+  <title>Options0324 bit $04 not tested in family C</title>
+  <description>not tested in family C: the program has no PCI code and drives only the CCD bus (the carried text 'PCI bus instead of CCD' belongs to Options032E bit 2 of the 256 KiB images) Stock ROM option $0324 mask $04.</description>
   <CATEGORYMEM index="0" category="24" />
   <EMBEDDEDDATA mmedaddress="0x324" mmedelementsizebits="8" />
   <mask>0x04</mask>

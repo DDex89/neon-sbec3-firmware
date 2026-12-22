@@ -132,6 +132,19 @@ MonStatusO2Resp1/2; $00B8/$00B9 are MonStatusCatBank1/2, and the row 7 byte of t
 (A/05269854 $00AF, B $00B7, C $00BC) is MonStatusO2Heaters. See
 [stock-128k-symbol-review.md](stock-128k-symbol-review.md).
 
+## Decisions (owner, 2026-12-22)
+
+- **P-codes for the engine-cold, fuel level and battery temperature rows**: added as descriptions.
+  In the 128 KiB images, rows $21 (blink code 17), $47 (44) and $95/$96/$97 (42) now carry the
+  P-code that the 256 KiB images use for the same row: P1281, P1478 and P0462/P0463/P0460. These
+  descriptions are in the source comment of the fault table row and in the catalogue page. The data
+  is `pcodes_from_256k` in `annotations/hardware_profiles.json`. The image bytes are not changed.
+  Writing the codes into the ReCore fault table remains possible later (ReCore TODO).
+- **Key-on MAP check (P0106)**: kept as a possible ReCore improvement. It will be considered if
+  flash and RAM remain free once the planned ReCore scope is done.
+- **Hardware differences per image**: listed in
+  [hardware-compatibility-matrix.md](hardware-compatibility-matrix.md), section "Per image".
+
 ## Next
 
 Proposal for the owner: carry the key-on MAP check (P0106) of family C into a ReCore module for A

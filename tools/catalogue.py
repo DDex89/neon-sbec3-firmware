@@ -11,11 +11,11 @@ import os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 from analyse import Analysis
-from gen_source import Calibration, Names, annotation_set
+from gen_source import Calibration, Names, annotation_set, HW_PROFILES, PCODES_256K
 from xref import Xref
 
 FORMAT = {"2D": "2D", "2Dr": "2D (y, x)", "3D": "3D", "3Dn": "3D, no axis", "fault": "fault rows", "grid": "grid", "cond": "condition list", "bitmaps": "bit maps", "faultmap": "fault map",
-          "words": "word list", "monitors": "monitor rows"}
+          "words": "word list", "monitors": "monitor rows", "ws": "word steps"}
 
 
 def size_text(d, a, t):
@@ -26,6 +26,8 @@ def size_text(d, a, t):
         return "%d x %d%s" % (d[a], d[a + 1], ", signed" if d[a + 2] else "")
     if k == "cond":
         return "%d entries" % d[a]
+    if k == "ws":
+        return "%d steps" % d[a]
     return "%d x %d bytes" % (t["rows"], t["row_size"])
 
 
@@ -53,8 +55,17 @@ def main():
          " ([русский](../ru/calibration.md)). Names in the generated form (`Tab3D_0D2B`) are not",
          "identified yet; names marked * are structural (subsystem + inputs, see calibration.md). \"Inputs\" are the values passed to the lookup routine (RAM variables by name",
          "where known, `result of Lookup2D` for a row position from a scale table).", "",
-         "%d tables, %d constants." % (len(cal.items), len(cal.scalars)), "",
-         "## Tables", "",
+         "%d tables, %d constants." % (len(cal.items), len(cal.scalars)), ""]
+    prof = HW_PROFILES.get("images", {}).get(pn)
+    if prof:
+        L += ["## Hardware this calibration is set up for", "",
+              "Read from the option bytes and the code: the configuration the program uses, not a verified",
+              "board. Groups, inputs and the checks to make on a unit: [hardware-compatibility-matrix.md](../en/hardware-compatibility-matrix.md)",
+              "([русский](../ru/hardware-compatibility-matrix.md)).", "",
+              "| Item | This image |", "|---|---|"]
+        L += ["| %s | %s |" % (HW_PROFILES["labels"][k], prof[k].replace("|", "/")) for k in HW_PROFILES["items"]]
+        L.append("")
+    L += ["## Tables", "",
          "| Address | Name | Category | Format | Size | Bytes | Inputs | Result to | Read in | Read at |",
          "|---|---|---|---|---|---|---|---|---|---|"]
     for a in sorted(cal.items):
@@ -101,6 +112,16 @@ def main():
             b = d[a + r * t["row_size"]:a + (r + 1) * t["row_size"]]
             if b[6] or b[7]:
                 L.append("| %d | P%02X%02X | %02X | $%02X | %d | $%02X | %d |" % (r, b[6], b[7], b[2], b[3], b[5], b[4], b[1]))
+        extra = []
+        for r in range(t["rows"]):
+            b = d[a + r * t["row_size"]:a + (r + 1) * t["row_size"]]
+            eq = PCODES_256K.get("%02X" % b[0])
+            if len(d) <= 0x20000 and not (b[6] or b[7]) and eq and eq["blink"] == "%02X" % b[2]:
+                extra.append("| %d ($%02X) | %s | %02X | %s |" % (r, b[0], eq["pcode"], b[2], eq["what"]))
+        if extra:
+            L += ["", "Rows without a P-code in this image that the 256 KiB images report with one (same row,",
+                  "same blink code, same monitor; description only, the image is not changed):", "",
+                  "| Row | P-code in the 256 KiB images | Blink | Monitor |", "|---|---|---|---|"] + extra
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, "w").write("\n".join(L) + "\n")
     print("%s: %d tables, %d constants" % (out, len(cal.items), len(cal.scalars)))

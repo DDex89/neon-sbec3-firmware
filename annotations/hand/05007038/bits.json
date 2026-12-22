@@ -22,7 +22,8 @@
   "4": "calibration type: adds 4 to CalTypeCopy at reset",
   "5": "spark/dwell variant (CalcSpark, DwellCalc, Isr_GPT_OC2, CalcEngineRpm, OcOutputsReset, Reset)",
   "6": "event layout variant (CylinderBit, InjectorFuelAccount)",
-  "7": "event layout variant: segment times, fuel accounting, spark events (CamCrankMeasure, CylinderBit, InjectorFuelAccount, Isr_GPT_IC2, KnockSample and others)"
+  "7": "event layout variant: segment times, fuel accounting, spark events (CamCrankMeasure, CylinderBit, InjectorFuelAccount, Isr_GPT_IC2, KnockSample and others)",
+  "2": "not tested in family C: the program has no PCI code and drives only the CCD bus (the carried text 'PCI bus instead of CCD' belongs to Options032E bit 2 of the 256 KiB images)"
  },
  "Options0325": {
   "6": "selects a branch in PurgeVaporLearn",

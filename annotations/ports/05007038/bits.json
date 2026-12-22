@@ -268,7 +268,7 @@
   "5": "spark/dwell variant (CalcSpark, DwellCalc, Isr_GPT_OC2, CalcEngineRpm, OcOutputsReset, Reset)",
   "4": "calibration type: adds 4 to CalTypeCopy at reset",
   "3": "manual transmission: the gear state, park/neutral, starter-cut and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, StarterCut, IdleRpmTarget and others); set in 05007038 and 05293148AA",
-  "2": "PCI bus (SAE J1850 VPW) instead of CCD: PciReceive / PciPitTick run instead of CcdReceive / CcdTransmit",
+  "2": "not tested in family C: the program has no PCI code and drives only the CCD bus (the carried text 'PCI bus instead of CCD' belongs to Options032E bit 2 of the 256 KiB images)",
   "1": "automatic transmission: copied to EquipmentFlags bit 5 at reset; clear in 05007038 and 05293148AA"
  },
  "Options0325": {
