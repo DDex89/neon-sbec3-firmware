@@ -42,6 +42,7 @@ Historical ROM space and RAM reference survey. [Revision notes](docs/en/revision
 
 ```
 docs/en, docs/ru        documentation
+registry/               local research register (JSON + generated Markdown, split from the bench register 2026-12-22)
 src/<part number>/      generated source, one file per 64 KB bank; one image per family
 annotations/            names and notes the generator uses: labels, RAM, flag bits, registers, vectors, tables
 annotations/ports/      the same, carried over to the other images by tools/port.py
