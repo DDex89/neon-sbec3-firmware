@@ -37,7 +37,11 @@ cross-project documentation audit that stays there.
 
 ## OBD
 
-- [ ] Review the other OBD condition tables and the remaining indirect paths and writers.
+- [x] OBD condition tables (2026-12-22): monitor and option-bit tables declared in every image, all
+  condition lists decoded with the monitor row that uses them, counts and list roles in
+  docs/en/obd-monitors-by-family.md. Entry-by-entry comparison between families only when a monitor
+  is carried.
+- [ ] Review the remaining indirect paths and writers.
 
 ## Documentation revision
 

@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Strict read-only research geometry, including the separately inventoried condition list and the
 two structures that are not 2D tables: KnockRpmSteps (word list) and FaultTable (fault rows). Those two
-are optional (the CAL81 snapshot has neither), but when present each must match its geometry."""
+are optional (the CAL81 snapshot has neither), but when present each must match its geometry. The
+other condition lists of the layout manifest (those of the OBD monitor table) are optional in the same
+way: each one present must match its manifest record."""
 import argparse
 import json
 from pathlib import Path
@@ -30,6 +32,29 @@ def rom_evidence(rom):
     if any(rom[0x3505 + 10 * r] != r for r in range(208)) or rom[0x3505 + 2080] == 208:
         errors.append('FaultTable row index bytes do not give 208 rows')
     return errors
+
+
+def cond_node(record, node, what):
+    """Check one condition-list node against its manifest record; returns its data address."""
+    rows, cols = record['count'], 4
+    address = int(record['address'], 16) + 1
+    axes = node.findall('XDFAXIS')
+    by_id = {a.get('id'): a for a in axes}
+    if len(axes) != 3 or set(by_id) != {'x', 'y', 'z'}:
+        raise ValueError('invalid %s axes' % what)
+    for k, n in [('x', cols), ('y', rows)]:
+        axis = by_id[k]
+        if axis.findall('EMBEDDEDDATA') or int(axis.findtext('indexcount', '-1')) != n:
+            raise ValueError('invalid display axis ' + k if what == 'condition-list' else 'invalid %s display axis %s' % (what, k))
+        if [int(label.get('index', '-1')) for label in axis.findall('LABEL')] != list(range(n)):
+            raise ValueError('invalid display indexes ' + k if what == 'condition-list' else 'invalid %s display indexes %s' % (what, k))
+    z = by_id['z']
+    data = z.findall('EMBEDDEDDATA')
+    if len(data) != 1 or observed(data[0]) != geometry(address, 8, rows, cols, 0, 0, 0):
+        raise ValueError('%s storage geometry mismatch' % what)
+    if any(len(a.findall('MATH')) != 1 or a.find('MATH').get('equation') != 'X' for a in axes):
+        raise ValueError('%s raw equation mismatch' % what)
+    return address
 
 
 def special(root, title, address, rows, cols):
@@ -61,25 +86,19 @@ def check(root, tables, layout, rom=None):
         record, node = records[0], candidates[0]
         if (record['count'], record['size'], record['valid'], record['overlaps']) != (6, 25, True, []):
             raise ValueError('condition-list manifest shape mismatch')
-        rows, cols = record['count'], 4
-        address = int(record['address'], 16) + 1
-        axes = node.findall('XDFAXIS')
-        by_id = {a.get('id'): a for a in axes}
-        if len(axes) != 3 or set(by_id) != {'x', 'y', 'z'}:
-            raise ValueError('invalid condition-list axes')
-        for k, n in [('x', cols), ('y', rows)]:
-            axis = by_id[k]
-            if axis.findall('EMBEDDEDDATA') or int(axis.findtext('indexcount', '-1')) != n:
-                raise ValueError('invalid display axis ' + k)
-            if [int(label.get('index', '-1')) for label in axis.findall('LABEL')] != list(range(n)):
-                raise ValueError('invalid display indexes ' + k)
-        z = by_id['z']
-        data = z.findall('EMBEDDEDDATA')
-        if len(data) != 1 or observed(data[0]) != geometry(address, 8, rows, cols, 0, 0, 0):
-            raise ValueError('condition-list storage geometry mismatch')
-        if any(len(a.findall('MATH')) != 1 or a.find('MATH').get('equation') != 'X' for a in axes):
-            raise ValueError('condition-list raw equation mismatch')
+        address = cond_node(record, node, 'condition-list')
         declared = [{'title': TITLE, 'zAddress': hex(address)}]
+        by_address = {r['address']: r for r in layout['conditionLists']}
+        for node in root.findall('XDFTABLE'):
+            title = node.findtext('title') or ''
+            if not title.startswith('CondList') or title == TITLE:
+                continue
+            rec = by_address.get(title[8:])
+            if rec is None or not rec['valid'] or rec['overlaps'] or rec['count'] == 0:
+                continue          # not a declared list: stays an unexpected extra
+            if sum(1 for n in root.findall('XDFTABLE') if n.findtext('title') == title) != 1:
+                raise ValueError('duplicate ' + title)
+            declared.append({'title': title, 'zAddress': hex(cond_node(rec, node, title))})
         present = []
         for title, at, n_rows, n_cols in SPECIALS:
             if special(root, title, at, n_rows, n_cols):

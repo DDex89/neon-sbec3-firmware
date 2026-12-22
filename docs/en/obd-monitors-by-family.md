@@ -95,6 +95,40 @@ to (about 40 in each 128 KiB table, for example cylinders 7-10; 2 in the 256 KiB
 - Only in the 128 KiB images: P0139, P0705, P1296.
 - 05293190AC, 05269833AH and 05269833AI differ only in P1602 and P1695.
 
+## Condition lists per monitor (2026-12-22)
+
+Each monitor row points to three condition lists. `ObdMonitorMain` handles them the same way in all families; this was checked in 05293190AC, 04887050 and 05007038:
+
+- **List 1.** If it fails, the row's status bits $C9 are cleared and the monitor is reset for this pass. In practice this is the "no stored fault that would spoil the test" list (`FaultMem*` bytes that must be clear).
+- **List 2.** If it fails, DiagStatusFlags bit 0 is set: the enable conditions are not met.
+- **List 3.** It is checked only while status bit 4 is set or the row's byte 5 bit 6 is set. If it fails, DiagStatusFlags bit 1 is set: the running conditions failed.
+
+Every image's source now lays out these lists with each entry decoded. The 128 KiB images have their monitor table declared at $1F000, $1F006 or $1EE60, and 05269833AH/AI/34AJ and 05032017AA at $20000. The option-bit table is declared too. In the images other than 05293190AC the lists keep the name `CondListXXXX`, and their header says which monitor row and list uses them. The table gives the number of entries in lists 1/2/3:
+
+| Row | 04887050/51 | 05293013AC/14AC | 05269854 | 05007038, 05293148AA | 05293190AC, 05269833AH/AI/34AJ | 05032017AA |
+|---|---|---|---|---|---|---|
+| Catalyst bank 1 | 10/9/3 | 10/9/3 | 14/9/2 | 16/4/8 | 19/4/12 | 0/0/0 |
+| Catalyst bank 2 | 0/0/0 | 0/0/0 | 0/0/0 | 0/0/0 | 19/4/12 | 0/0/0 |
+| O2 response 1 | 10/10/0 | 9/10/0 | 14/9/0 | 16/1/4 | 20/1/5 | 0/0/0 |
+| O2 response 2 | 0/0/0 | 0/0/0 | 0/0/0 | 0/0/0 | 20/1/5 | 0/0/0 |
+| Purge | 10/7/6 | 10/7/6 | 14/13/1 | 19/2/6 | 23/3/15 | 0/0/0 |
+| EGR | 11/12/2 | 11/12/2 | 14/12/1 | 18/4/6 | 21/4/14 | 0/0/0 |
+| Leak detection pump | 10/4/0 | 10/4/0 | 0/0/0 | 5/0/1 | 17/0/2 | 0/0/0 |
+| O2 heaters (128 KiB: one row; 256 KiB: four rows) | 5/0/0 | 5/0/0 | 13/0/0 | 15/0/0 | 15/1/1 each | 0/0/0 |
+| Fuel system lean 1 | 10/6/0 | 10/6/0 | 12/7/0 | 16/2/2 | 20/2/5 | 0/0/0 |
+| Fuel system lean 2 | 0/0/0 | 0/0/0 | 0/0/0 | 0/0/0 | 20/2/5 | 0/0/0 |
+| Fuel system rich 1 | 10/7/0 | 10/7/0 | 12/7/0 | 16/2/5 | 20/2/6 | 0/0/0 |
+| Fuel system rich 2 | 0/0/0 | 0/0/0 | 0/0/0 | 0/0/0 | 19/2/6 | 0/0/0 |
+| Misfire | 6/8/0 | 6/8/0 | 13/6/0 | 15/3/2 | 17/2/7 | 0/0/0 |
+
+What follows from the table:
+
+- **Lists are calibration.** 05269854 shares its code base with 04887050, yet its lists are longer. The newer families hold more conditions in the lists, and their list 2 is shorter. In list 1, more stored faults block each monitor.
+- **The second-bank rows of the 128 KiB images have empty lists.** Those monitors are off anyway (the option bits and the hardware profiles).
+- **05032017AA has every list empty**, which matches its monitor options all being $00.
+
+The detail of every entry is in each image's `src/<PN>/bank0.asm`. Comparing them entry by entry (which P-code blocks which monitor in each family) is a separate step that waits for a use. It matters only when a monitor is carried to another family.
+
 ## Per monitor: what the older families lack and whether it can be carried
 
 Checked again with references through descriptor tables (the strict count above misses them): a

@@ -53,6 +53,21 @@ def main():
         special(title + ' wrong address', lambda r,n,a: a['z'].find('EMBEDDEDDATA').set('mmedaddress', '0x10'))
         special(title + ' wrong row count', lambda r,n,a: a['z'].find('EMBEDDEDDATA').set('mmedrowcount', '4'))
         special(title + ' wrong display count', lambda r,n,a: setattr(a['y'].find('indexcount'), 'text', '3'))
+    # condition lists of the OBD monitor table (layout manifest records), optional like the structures
+    monitor_lists = sorted(t for t in titles if t.startswith('CondList') and t != TITLE)
+    if monitor_lists:
+        title = monitor_lists[0]
+        def mon(name, mutate):
+            candidate = copy.deepcopy(root)
+            node = next(t for t in candidate.findall('XDFTABLE') if t.findtext('title') == title)
+            mutate(candidate, node, {a.get('id'): a for a in node.findall('XDFAXIS')})
+            assert not check(candidate, tables, layout)['pass'], name
+            checks.append(name)
+        mon(title + ' duplicate', lambda r,n,a: r.append(copy.deepcopy(n)))
+        mon(title + ' wrong row count', lambda r,n,a: a['z'].find('EMBEDDEDDATA').set('mmedrowcount', '3'))
+        mon(title + ' wrong display count', lambda r,n,a: setattr(a['y'].find('indexcount'), 'text', '2'))
+        mon(title + ' not in the manifest', lambda r,n,a: setattr(n.find('title'), 'text', 'CondList1234'))
+        checks.append('%d monitor condition lists accepted' % len(monitor_lists))
     if any(t in titles for t, *_ in SPECIALS):
         broken = bytearray(rom); broken[0x3505 + 10 * 7] = 0
         assert not check(root, tables, layout, bytes(broken))['pass']

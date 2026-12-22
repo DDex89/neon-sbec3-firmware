@@ -8453,69 +8453,283 @@ BrakeSwDriveTime:
         dc.b    $00                                      ; Brake switch monitor: time (BrakeSwDriveTimer) of brake-on driving per count
 BrakeSwSeenTime:
         dc.b    $00                                      ; Brake switch monitor: time (BrakeSwitch66B/BrakeSwSeenTimer) each switch state must be seen to pass
-        dc.b    $13,$01,$23,$00,$06,$01,$25,$00,$3E,$01,$24,$00,$CE,$01,$27,$00
-        dc.b    $B9,$01,$26,$00,$4E,$01,$28,$00,$76,$01,$2B,$00,$F0,$01,$2A,$00
-        dc.b    $30,$01,$2F,$00,$C0,$01,$2E,$00,$7E,$01,$31,$00,$C6,$01,$30,$00
-        dc.b    $40,$01,$33,$00,$13,$01,$32,$00,$06,$01,$35,$00,$06,$01,$34,$00
-        dc.b    $3F,$01,$36,$00,$C0,$01,$3D,$00,$F0,$01,$3C,$00,$01,$00,$00,$00
-        dc.b    $00,$04,$0A,$9A,$04,$24,$00,$AA,$00,$04,$07,$7A,$00,$FF,$04,$43
-        dc.b    $00,$88,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+
+;---------------------------------------------------------------------------------------------------
+; CondList3300 ($3300): condition list, 19 entries (ConditionTable: the check passes only if every entry holds)
+; Used by ObdMonitorTable $20000 row 0, list 1 (MonStatusCatBank1)
+;---------------------------------------------------------------------------------------------------
+CondList3300:
+        dc.b    $13                                      ; entries
+        dc.b    $01,$23,$00,$06                          ; $0123,Z needs clear: bit 2; bit 1
+        dc.b    $01,$25,$00,$3E                          ; FaultMem03 needs clear: P0201; P0202; P0203; P0443; P0403
+        dc.b    $01,$24,$00,$CE                          ; $0124,Z needs clear: bit 7; bit 6; bit 3; bit 2; bit 1
+        dc.b    $01,$27,$00,$B9                          ; FaultMem05 needs clear: P1297; P0108; P0107; P0500; P0134
+        dc.b    $01,$26,$00,$4E                          ; FaultMem04 needs clear: P0401; P0351; P0352; P0353
+        dc.b    $01,$28,$00,$76                          ; $0128,Z needs clear: bit 6; bit 5; bit 4; bit 2; bit 1
+        dc.b    $01,$2B,$00,$F0                          ; $012B,Z needs clear: bit 7; bit 6; bit 5; bit 4
+        dc.b    $01,$2A,$00,$30                          ; $012A,Z needs clear: bit 5; bit 4
+        dc.b    $01,$2F,$00,$C0                          ; $012F,Z needs clear: bit 7; bit 6
+        dc.b    $01,$2E,$00,$7E                          ; $012E,Z needs clear: bit 6; bit 5; bit 4; bit 3; bit 2; bit 1
+        dc.b    $01,$31,$00,$C6                          ; FaultMem0F needs clear: P0171; P0172; P1899; P0441
+        dc.b    $01,$30,$00,$40                          ; $0130,Z needs clear: bit 6
+        dc.b    $01,$33,$00,$13                          ; $0133,Z needs clear: bit 4; bit 1; bit 0
+        dc.b    $01,$32,$00,$06                          ; FaultMem10 needs clear: P1294; P0700
+        dc.b    $01,$35,$00,$06                          ; FaultMem13 needs clear: P1496; P1299
+        dc.b    $01,$34,$00,$3F                          ; $0134,Z needs clear: bit 5; bit 4; bit 3; bit 2; bit 1; bit 0
+        dc.b    $01,$36,$00,$C0                          ; $0136,Z needs clear: bit 7; bit 6
+        dc.b    $01,$3D,$00,$F0                          ; FaultMem1B needs clear: P0404; fault row $D6, no P-code; P0406; P0405
+        dc.b    $01,$3C,$00,$01                          ; $013C,Z needs clear: bit 0
+
+        dc.b    $00,$00,$00,$00
+
+;---------------------------------------------------------------------------------------------------
+; CondList3351 ($3351): condition list, 4 entries (ConditionTable: the check passes only if every entry holds)
+; Used by ObdMonitorTable $20000 row 0, list 2 (MonStatusCatBank1)
+;---------------------------------------------------------------------------------------------------
+CondList3351:
+        dc.b    $04                                      ; entries
+        dc.b    $0A,$9A,$04,$24                          ; VehicleSpeed needs above $24
+        dc.b    $00,$AA,$00,$04                          ; MonStatusEgrFlow needs clear: bit 2
+        dc.b    $07,$7A,$00,$FF                          ; DecelFuelFactor needs clear: bit 7; bit 6; bit 5; bit 4; bit 3; bit 2; bit 1; bit 0
+        dc.b    $04,$43,$00,$88                          ; PurgeLearnFlags needs clear: purge vapour learning running (PurgeVaporLearn); purge vapour learning step state (PurgeVaporLearn)
+
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
-        dc.b    $00,$00,$00,$00,$00,$00,$0C,$00,$A3,$00,$90,$00,$A3,$02,$02,$00
-        dc.b    $A5,$00,$10,$00,$A7,$00,$10,$00,$A9,$00,$10,$00,$AA,$00,$10,$00
-        dc.b    $AB,$00,$10,$00,$AC,$00,$10,$00,$AE,$00,$10,$00,$9D,$00,$7C,$00
-        dc.b    $9E,$00,$A9,$00,$9F,$00,$18,$00,$00,$00,$00,$00,$00,$00,$00,$00
-        dc.b    $00,$00,$00,$13,$01,$23,$00,$06,$01,$25,$00,$3E,$01,$24,$00,$CE
-        dc.b    $01,$27,$00,$B8,$01,$26,$00,$4E,$01,$28,$00,$36,$01,$2B,$00,$F6
-        dc.b    $01,$2A,$00,$30,$01,$2E,$00,$7C,$01,$31,$00,$06,$01,$30,$00,$B7
-        dc.b    $01,$33,$00,$15,$01,$32,$00,$06,$01,$35,$00,$06,$01,$34,$00,$27
-        dc.b    $01,$36,$00,$C0,$01,$39,$00,$60,$01,$3D,$00,$F0,$01,$3C,$00,$01
-        dc.b    $00,$00,$00,$00,$04,$0A,$9A,$04,$24,$00,$AA,$00,$04,$07,$7A,$00
-        dc.b    $FF,$04,$43,$00,$88,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        dc.b    $00,$00,$00,$00
+
+;---------------------------------------------------------------------------------------------------
+; CondList33B6 ($33B6): condition list, 12 entries (ConditionTable: the check passes only if every entry holds)
+; Used by ObdMonitorTable $20000 row 0, list 3 (MonStatusCatBank1)
+;---------------------------------------------------------------------------------------------------
+CondList33B6:
+        dc.b    $0C                                      ; entries
+        dc.b    $00,$A3,$00,$90                          ; MonStatusO2Resp1 needs clear: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 2) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set; P0133 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$A3,$02,$02                          ; MonStatusO2Resp1 needs all set: bit 1
+        dc.b    $00,$A5,$00,$10                          ; MonStatusO2Sensor1 needs clear: P0135 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$A7,$00,$10                          ; MonStatusO2Sensor3 needs clear: P0141 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$A9,$00,$10                          ; MonStatusPurge needs clear: read by ObdReadiness; P0441 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$AA,$00,$10                          ; MonStatusEgrFlow needs clear: P0401 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$AB,$00,$10                          ; MonStatusMisfire needs clear: bit 4
+        dc.b    $00,$AC,$00,$10                          ; MonStatusFuelSysTooLean1 needs clear: P0171 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$AE,$00,$10                          ; MonStatusFuelSysTooRich1 needs clear: P0172 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$9D,$00,$7C                          ; ObdPriorFailSwitch needs clear: P1899 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear; P0703 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear; P0500 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear; P1294 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear; P0125 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear
+        dc.b    $00,$9E,$00,$A9                          ; ObdPriorFailO2 needs clear: P0138 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear; P0140 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear; P0137 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear; P0133 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear
+        dc.b    $00,$9F,$00,$18                          ; ObdPriorFailMisc needs clear: P0700 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in ObdResultMisc); cleared by a pass and by MonitorFlagsClear; P0404 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in ObdResultMisc); cleared by a pass and by MonitorFlagsClear
+
+        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+
+;---------------------------------------------------------------------------------------------------
+; CondList33F3 ($33F3): condition list, 19 entries (ConditionTable: the check passes only if every entry holds)
+; Used by ObdMonitorTable $20000 row 1, list 1 (MonStatusCatBank2)
+;---------------------------------------------------------------------------------------------------
+CondList33F3:
+        dc.b    $13                                      ; entries
+        dc.b    $01,$23,$00,$06                          ; $0123,Z needs clear: bit 2; bit 1
+        dc.b    $01,$25,$00,$3E                          ; FaultMem03 needs clear: P0201; P0202; P0203; P0443; P0403
+        dc.b    $01,$24,$00,$CE                          ; $0124,Z needs clear: bit 7; bit 6; bit 3; bit 2; bit 1
+        dc.b    $01,$27,$00,$B8                          ; FaultMem05 needs clear: P1297; P0108; P0107; P0500
+        dc.b    $01,$26,$00,$4E                          ; FaultMem04 needs clear: P0401; P0351; P0352; P0353
+        dc.b    $01,$28,$00,$36                          ; $0128,Z needs clear: bit 5; bit 4; bit 2; bit 1
+        dc.b    $01,$2B,$00,$F6                          ; $012B,Z needs clear: bit 7; bit 6; bit 5; bit 4; bit 2; bit 1
+        dc.b    $01,$2A,$00,$30                          ; $012A,Z needs clear: bit 5; bit 4
+        dc.b    $01,$2E,$00,$7C                          ; $012E,Z needs clear: bit 6; bit 5; bit 4; bit 3; bit 2
+        dc.b    $01,$31,$00,$06                          ; FaultMem0F needs clear: P1899; P0441
+        dc.b    $01,$30,$00,$B7                          ; $0130,Z needs clear: bit 7; bit 5; bit 4; bit 2; bit 1; bit 0
+        dc.b    $01,$33,$00,$15                          ; $0133,Z needs clear: bit 4; bit 2; bit 0
+        dc.b    $01,$32,$00,$06                          ; FaultMem10 needs clear: P1294; P0700
+        dc.b    $01,$35,$00,$06                          ; FaultMem13 needs clear: P1496; P1299
+        dc.b    $01,$34,$00,$27                          ; $0134,Z needs clear: bit 5; bit 2; bit 1; bit 0
+        dc.b    $01,$36,$00,$C0                          ; $0136,Z needs clear: bit 7; bit 6
+        dc.b    $01,$39,$00,$60                          ; FaultMem17 needs clear: P0157; P0151
+        dc.b    $01,$3D,$00,$F0                          ; FaultMem1B needs clear: P0404; fault row $D6, no P-code; P0406; P0405
+        dc.b    $01,$3C,$00,$01                          ; $013C,Z needs clear: bit 0
+
+        dc.b    $00,$00,$00,$00
+
+;---------------------------------------------------------------------------------------------------
+; CondList3444 ($3444): condition list, 4 entries (ConditionTable: the check passes only if every entry holds)
+; Used by ObdMonitorTable $20000 row 1, list 2 (MonStatusCatBank2)
+;---------------------------------------------------------------------------------------------------
+CondList3444:
+        dc.b    $04                                      ; entries
+        dc.b    $0A,$9A,$04,$24                          ; VehicleSpeed needs above $24
+        dc.b    $00,$AA,$00,$04                          ; MonStatusEgrFlow needs clear: bit 2
+        dc.b    $07,$7A,$00,$FF                          ; DecelFuelFactor needs clear: bit 7; bit 6; bit 5; bit 4; bit 3; bit 2; bit 1; bit 0
+        dc.b    $04,$43,$00,$88                          ; PurgeLearnFlags needs clear: purge vapour learning running (PurgeVaporLearn); purge vapour learning step state (PurgeVaporLearn)
+
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
-        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$0C,$00,$A4,$00,$90,$00,$A4
-        dc.b    $02,$02,$00,$A6,$00,$10,$00,$A8,$00,$10,$00,$A9,$00,$10,$00,$AA
-        dc.b    $00,$10,$00,$AB,$00,$10,$00,$AD,$00,$10,$00,$AF,$00,$10,$00,$9D
-        dc.b    $00,$7C,$00,$9E,$00,$56,$00,$9F,$00,$18,$00,$00,$00,$00,$00,$00
-        dc.b    $00,$00,$00,$00,$00,$00,$14,$01,$23,$00,$06,$01,$25,$00,$3E,$01
-        dc.b    $24,$00,$CE,$01,$27,$00,$B9,$01,$26,$00,$4E,$01,$28,$00,$76,$01
-        dc.b    $2B,$00,$F0,$01,$2A,$00,$30,$01,$2C,$00,$0C,$01,$2F,$00,$80,$01
-        dc.b    $2E,$00,$7E,$01,$31,$00,$0C,$01,$30,$00,$40,$01,$33,$00,$13,$01
-        dc.b    $32,$00,$06,$01,$35,$00,$06,$01,$34,$00,$3E,$01,$36,$00,$C0,$01
-        dc.b    $3D,$00,$F0,$01,$3C,$00,$01,$00,$00,$00,$00,$00,$00,$00,$00,$00
-        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$00,$A9,$00,$04
+        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        dc.b    $00,$00,$00,$00
+
+;---------------------------------------------------------------------------------------------------
+; CondList34A9 ($34A9): condition list, 12 entries (ConditionTable: the check passes only if every entry holds)
+; Used by ObdMonitorTable $20000 row 1, list 3 (MonStatusCatBank2)
+;---------------------------------------------------------------------------------------------------
+CondList34A9:
+        dc.b    $0C                                      ; entries
+        dc.b    $00,$A4,$00,$90                          ; MonStatusO2Resp2 needs clear: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 3) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set; P0153 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$A4,$02,$02                          ; MonStatusO2Resp2 needs all set: bit 1
+        dc.b    $00,$A6,$00,$10                          ; MonStatusO2Sensor2 needs clear: P0155 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$A8,$00,$10                          ; MonStatusO2Sensor4 needs clear: P0161 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$A9,$00,$10                          ; MonStatusPurge needs clear: read by ObdReadiness; P0441 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$AA,$00,$10                          ; MonStatusEgrFlow needs clear: P0401 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$AB,$00,$10                          ; MonStatusMisfire needs clear: bit 4
+        dc.b    $00,$AD,$00,$10                          ; MonStatusFuelSysTooLean2 needs clear: P0174 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$AF,$00,$10                          ; MonStatusFuelSysTooRich2 needs clear: P0175 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$9D,$00,$7C                          ; ObdPriorFailSwitch needs clear: P1899 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear; P0703 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear; P0500 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear; P1294 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear; P0125 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear
+        dc.b    $00,$9E,$00,$56                          ; ObdPriorFailO2 needs clear: P0158 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear; P0160 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear; P0157 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear; P0153 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear
+        dc.b    $00,$9F,$00,$18                          ; ObdPriorFailMisc needs clear: P0700 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in ObdResultMisc); cleared by a pass and by MonitorFlagsClear; P0404 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in ObdResultMisc); cleared by a pass and by MonitorFlagsClear
+
+        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+
+;---------------------------------------------------------------------------------------------------
+; CondList34E6 ($34E6): condition list, 20 entries (ConditionTable: the check passes only if every entry holds)
+; Used by ObdMonitorTable $20000 row 2, list 1 (MonStatusO2Resp1)
+;---------------------------------------------------------------------------------------------------
+CondList34E6:
+        dc.b    $14                                      ; entries
+        dc.b    $01,$23,$00,$06                          ; $0123,Z needs clear: bit 2; bit 1
+        dc.b    $01,$25,$00,$3E                          ; FaultMem03 needs clear: P0201; P0202; P0203; P0443; P0403
+        dc.b    $01,$24,$00,$CE                          ; $0124,Z needs clear: bit 7; bit 6; bit 3; bit 2; bit 1
+        dc.b    $01,$27,$00,$B9                          ; FaultMem05 needs clear: P1297; P0108; P0107; P0500; P0134
+        dc.b    $01,$26,$00,$4E                          ; FaultMem04 needs clear: P0401; P0351; P0352; P0353
+        dc.b    $01,$28,$00,$76                          ; $0128,Z needs clear: bit 6; bit 5; bit 4; bit 2; bit 1
+        dc.b    $01,$2B,$00,$F0                          ; $012B,Z needs clear: bit 7; bit 6; bit 5; bit 4
+        dc.b    $01,$2A,$00,$30                          ; $012A,Z needs clear: bit 5; bit 4
+        dc.b    $01,$2C,$00,$0C                          ; $012C,Z needs clear: bit 3; bit 2
+        dc.b    $01,$2F,$00,$80                          ; $012F,Z needs clear: bit 7
+        dc.b    $01,$2E,$00,$7E                          ; $012E,Z needs clear: bit 6; bit 5; bit 4; bit 3; bit 2; bit 1
+        dc.b    $01,$31,$00,$0C                          ; FaultMem0F needs clear: P0551; P1899
+        dc.b    $01,$30,$00,$40                          ; $0130,Z needs clear: bit 6
+        dc.b    $01,$33,$00,$13                          ; $0133,Z needs clear: bit 4; bit 1; bit 0
+        dc.b    $01,$32,$00,$06                          ; FaultMem10 needs clear: P1294; P0700
+        dc.b    $01,$35,$00,$06                          ; FaultMem13 needs clear: P1496; P1299
+        dc.b    $01,$34,$00,$3E                          ; $0134,Z needs clear: bit 5; bit 4; bit 3; bit 2; bit 1
+        dc.b    $01,$36,$00,$C0                          ; $0136,Z needs clear: bit 7; bit 6
+        dc.b    $01,$3D,$00,$F0                          ; FaultMem1B needs clear: P0404; fault row $D6, no P-code; P0406; P0405
+        dc.b    $01,$3C,$00,$01                          ; $013C,Z needs clear: bit 0
+
+        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        dc.b    $00,$00,$00,$00
+
+;---------------------------------------------------------------------------------------------------
+; CondList354B ($354B): condition list, 1 entries (ConditionTable: the check passes only if every entry holds)
+; Used by ObdMonitorTable $20000 row 2, list 2 (MonStatusO2Resp1)
+;---------------------------------------------------------------------------------------------------
+CondList354B:
+        dc.b    $01                                      ; entries
+        dc.b    $00,$A9,$00,$04                          ; MonStatusPurge needs clear: purge flow test running: idle, closed loop, fan and A/C hold (PurgeFlowTest)
+
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
-        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$05,$00,$A5,$00,$10,$00,$AB,$00
-        dc.b    $10,$00,$9D,$00,$5C,$00,$9E,$00,$A9,$00,$9F,$00,$18,$00,$00,$00
+        dc.b    $00,$00,$00,$00,$00,$00,$00,$00
+
+;---------------------------------------------------------------------------------------------------
+; CondList3588 ($3588): condition list, 5 entries (ConditionTable: the check passes only if every entry holds)
+; Used by ObdMonitorTable $20000 row 2, list 3 (MonStatusO2Resp1)
+;---------------------------------------------------------------------------------------------------
+CondList3588:
+        dc.b    $05                                      ; entries
+        dc.b    $00,$A5,$00,$10                          ; MonStatusO2Sensor1 needs clear: P0135 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$AB,$00,$10                          ; MonStatusMisfire needs clear: bit 4
+        dc.b    $00,$9D,$00,$5C                          ; ObdPriorFailSwitch needs clear: P1899 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear; P0500 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear; P1294 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear; P0125 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear
+        dc.b    $00,$9E,$00,$A9                          ; ObdPriorFailO2 needs clear: P0138 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear; P0140 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear; P0137 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear; P0133 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear
+        dc.b    $00,$9F,$00,$18                          ; ObdPriorFailMisc needs clear: P0700 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in ObdResultMisc); cleared by a pass and by MonitorFlagsClear; P0404 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in ObdResultMisc); cleared by a pass and by MonitorFlagsClear
+
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
-        dc.b    $00,$14,$01,$23,$00,$06,$01,$25,$00,$3E,$01,$24,$00,$CE,$01,$27
-        dc.b    $00,$B8,$01,$26,$00,$4E,$01,$28,$00,$36,$01,$2B,$00,$F6,$01,$2A
-        dc.b    $00,$30,$01,$2C,$00,$0C,$01,$2E,$00,$7C,$01,$31,$00,$0C,$01,$30
-        dc.b    $00,$B0,$01,$33,$00,$15,$01,$32,$00,$06,$01,$35,$00,$06,$01,$34
-        dc.b    $00,$26,$01,$36,$00,$C0,$01,$39,$00,$60,$01,$3D,$00,$F0,$01,$3C
-        dc.b    $00,$01,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
-        dc.b    $00,$00,$00,$00,$00,$00,$01,$00,$A9,$00,$04,$00,$00,$00,$00,$00
+        dc.b    $00,$00,$00,$00
+
+;---------------------------------------------------------------------------------------------------
+; CondList35B1 ($35B1): condition list, 20 entries (ConditionTable: the check passes only if every entry holds)
+; Used by ObdMonitorTable $20000 row 3, list 1 (MonStatusO2Resp2)
+;---------------------------------------------------------------------------------------------------
+CondList35B1:
+        dc.b    $14                                      ; entries
+        dc.b    $01,$23,$00,$06                          ; $0123,Z needs clear: bit 2; bit 1
+        dc.b    $01,$25,$00,$3E                          ; FaultMem03 needs clear: P0201; P0202; P0203; P0443; P0403
+        dc.b    $01,$24,$00,$CE                          ; $0124,Z needs clear: bit 7; bit 6; bit 3; bit 2; bit 1
+        dc.b    $01,$27,$00,$B8                          ; FaultMem05 needs clear: P1297; P0108; P0107; P0500
+        dc.b    $01,$26,$00,$4E                          ; FaultMem04 needs clear: P0401; P0351; P0352; P0353
+        dc.b    $01,$28,$00,$36                          ; $0128,Z needs clear: bit 5; bit 4; bit 2; bit 1
+        dc.b    $01,$2B,$00,$F6                          ; $012B,Z needs clear: bit 7; bit 6; bit 5; bit 4; bit 2; bit 1
+        dc.b    $01,$2A,$00,$30                          ; $012A,Z needs clear: bit 5; bit 4
+        dc.b    $01,$2C,$00,$0C                          ; $012C,Z needs clear: bit 3; bit 2
+        dc.b    $01,$2E,$00,$7C                          ; $012E,Z needs clear: bit 6; bit 5; bit 4; bit 3; bit 2
+        dc.b    $01,$31,$00,$0C                          ; FaultMem0F needs clear: P0551; P1899
+        dc.b    $01,$30,$00,$B0                          ; $0130,Z needs clear: bit 7; bit 5; bit 4
+        dc.b    $01,$33,$00,$15                          ; $0133,Z needs clear: bit 4; bit 2; bit 0
+        dc.b    $01,$32,$00,$06                          ; FaultMem10 needs clear: P1294; P0700
+        dc.b    $01,$35,$00,$06                          ; FaultMem13 needs clear: P1496; P1299
+        dc.b    $01,$34,$00,$26                          ; $0134,Z needs clear: bit 5; bit 2; bit 1
+        dc.b    $01,$36,$00,$C0                          ; $0136,Z needs clear: bit 7; bit 6
+        dc.b    $01,$39,$00,$60                          ; FaultMem17 needs clear: P0157; P0151
+        dc.b    $01,$3D,$00,$F0                          ; FaultMem1B needs clear: P0404; fault row $D6, no P-code; P0406; P0405
+        dc.b    $01,$3C,$00,$01                          ; $013C,Z needs clear: bit 0
+
+        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        dc.b    $00,$00,$00,$00
+
+;---------------------------------------------------------------------------------------------------
+; CondList3616 ($3616): condition list, 1 entries (ConditionTable: the check passes only if every entry holds)
+; Used by ObdMonitorTable $20000 row 3, list 2 (MonStatusO2Resp2)
+;---------------------------------------------------------------------------------------------------
+CondList3616:
+        dc.b    $01                                      ; entries
+        dc.b    $00,$A9,$00,$04                          ; MonStatusPurge needs clear: purge flow test running: idle, closed loop, fan and A/C hold (PurgeFlowTest)
+
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
-        dc.b    $00,$00,$00,$05,$00,$A6,$00,$10,$00,$AB,$00,$10,$00,$9D,$00,$5C
-        dc.b    $00,$9E,$00,$56,$00,$9F,$00,$18,$00,$00,$00,$00,$00,$00,$00,$00
-        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$0F,$01,$23,$00
-        dc.b    $04,$01,$25,$00,$38,$01,$24,$00,$C0,$01,$27,$00,$09,$01,$26,$00
-        dc.b    $0E,$01,$28,$00,$60,$01,$2B,$00,$70,$01,$2A,$00,$30,$01,$2E,$00
-        dc.b    $7C,$01,$31,$00,$C0,$01,$33,$00,$01,$01,$35,$00,$04,$01,$34,$00
-        dc.b    $08,$01,$36,$00,$C0,$01,$3C,$00,$01
+        dc.b    $00,$00,$00,$00,$00,$00,$00,$00
+
+;---------------------------------------------------------------------------------------------------
+; CondList3653 ($3653): condition list, 5 entries (ConditionTable: the check passes only if every entry holds)
+; Used by ObdMonitorTable $20000 row 3, list 3 (MonStatusO2Resp2)
+;---------------------------------------------------------------------------------------------------
+CondList3653:
+        dc.b    $05                                      ; entries
+        dc.b    $00,$A6,$00,$10                          ; MonStatusO2Sensor2 needs clear: P0155 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$AB,$00,$10                          ; MonStatusMisfire needs clear: bit 4
+        dc.b    $00,$9D,$00,$5C                          ; ObdPriorFailSwitch needs clear: P1899 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear; P0500 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear; P1294 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear; P0125 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear
+        dc.b    $00,$9E,$00,$56                          ; ObdPriorFailO2 needs clear: P0158 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear; P0160 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear; P0157 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear; P0153 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear
+        dc.b    $00,$9F,$00,$18                          ; ObdPriorFailMisc needs clear: P0700 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in ObdResultMisc); cleared by a pass and by MonitorFlagsClear; P0404 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in ObdResultMisc); cleared by a pass and by MonitorFlagsClear
+
+        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        dc.b    $00,$00,$00,$00
+
+;---------------------------------------------------------------------------------------------------
+; CondList367C ($367C): condition list, 15 entries (ConditionTable: the check passes only if every entry holds)
+; Used by ObdMonitorTable $20000 row 7, list 1 (MonStatusO2Sensor1)
+;---------------------------------------------------------------------------------------------------
+CondList367C:
+        dc.b    $0F                                      ; entries
+        dc.b    $01,$23,$00,$04                          ; $0123,Z needs clear: bit 2
+        dc.b    $01,$25,$00,$38                          ; FaultMem03 needs clear: P0201; P0202; P0203
+        dc.b    $01,$24,$00,$C0                          ; $0124,Z needs clear: bit 7; bit 6
+        dc.b    $01,$27,$00,$09                          ; FaultMem05 needs clear: P0500; P0134
+        dc.b    $01,$26,$00,$0E                          ; FaultMem04 needs clear: P0351; P0352; P0353
+        dc.b    $01,$28,$00,$60                          ; $0128,Z needs clear: bit 6; bit 5
+        dc.b    $01,$2B,$00,$70                          ; $012B,Z needs clear: bit 6; bit 5; bit 4
+        dc.b    $01,$2A,$00,$30                          ; $012A,Z needs clear: bit 5; bit 4
+        dc.b    $01,$2E,$00,$7C                          ; $012E,Z needs clear: bit 6; bit 5; bit 4; bit 3; bit 2
+        dc.b    $01,$31,$00,$C0                          ; FaultMem0F needs clear: P0171; P0172
+        dc.b    $01,$33,$00,$01                          ; $0133,Z needs clear: bit 0
+        dc.b    $01,$35,$00,$04                          ; FaultMem13 needs clear: P1496
+        dc.b    $01,$34,$00,$08                          ; $0134,Z needs clear: bit 3
+        dc.b    $01,$36,$00,$C0                          ; $0136,Z needs clear: bit 7; bit 6
+        dc.b    $01,$3C,$00,$01                          ; $013C,Z needs clear: bit 0
+
 
 ;---------------------------------------------------------------------------------------------------
 ; CondList36B9 ($36B9): condition list, 1 entries (ConditionTable: the check passes only if every entry holds)
+; Used by ObdMonitorTable $20000 row 7, list 2 (MonStatusO2Sensor1)
 ; Read at $28DD4
 ;---------------------------------------------------------------------------------------------------
 CondList36B9:
@@ -8529,6 +8743,7 @@ CondList36B9:
 
 ;---------------------------------------------------------------------------------------------------
 ; CondList36F6 ($36F6): condition list, 1 entries (ConditionTable: the check passes only if every entry holds)
+; Used by ObdMonitorTable $20000 row 7, list 3 (MonStatusO2Sensor1)
 ; Read at $28DA2
 ;---------------------------------------------------------------------------------------------------
 CondList36F6:
@@ -8537,14 +8752,34 @@ CondList36F6:
 
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
-        dc.b    $00,$00,$00,$00,$0F,$01,$23,$00,$04,$01,$25,$00,$38,$01,$24,$00
-        dc.b    $C0,$01,$27,$00,$08,$01,$26,$00,$0E,$01,$28,$00,$20,$01,$2B,$00
-        dc.b    $76,$01,$2A,$00,$30,$01,$2E,$00,$7C,$01,$30,$00,$07,$01,$33,$00
-        dc.b    $01,$01,$35,$00,$04,$01,$36,$00,$C0,$01,$39,$00,$20,$01,$3C,$00
-        dc.b    $01
+        dc.b    $00,$00,$00,$00
+
+;---------------------------------------------------------------------------------------------------
+; CondList371F ($371F): condition list, 15 entries (ConditionTable: the check passes only if every entry holds)
+; Used by ObdMonitorTable $20000 row 8, list 1 (MonStatusO2Sensor2)
+;---------------------------------------------------------------------------------------------------
+CondList371F:
+        dc.b    $0F                                      ; entries
+        dc.b    $01,$23,$00,$04                          ; $0123,Z needs clear: bit 2
+        dc.b    $01,$25,$00,$38                          ; FaultMem03 needs clear: P0201; P0202; P0203
+        dc.b    $01,$24,$00,$C0                          ; $0124,Z needs clear: bit 7; bit 6
+        dc.b    $01,$27,$00,$08                          ; FaultMem05 needs clear: P0500
+        dc.b    $01,$26,$00,$0E                          ; FaultMem04 needs clear: P0351; P0352; P0353
+        dc.b    $01,$28,$00,$20                          ; $0128,Z needs clear: bit 5
+        dc.b    $01,$2B,$00,$76                          ; $012B,Z needs clear: bit 6; bit 5; bit 4; bit 2; bit 1
+        dc.b    $01,$2A,$00,$30                          ; $012A,Z needs clear: bit 5; bit 4
+        dc.b    $01,$2E,$00,$7C                          ; $012E,Z needs clear: bit 6; bit 5; bit 4; bit 3; bit 2
+        dc.b    $01,$30,$00,$07                          ; $0130,Z needs clear: bit 2; bit 1; bit 0
+        dc.b    $01,$33,$00,$01                          ; $0133,Z needs clear: bit 0
+        dc.b    $01,$35,$00,$04                          ; FaultMem13 needs clear: P1496
+        dc.b    $01,$36,$00,$C0                          ; $0136,Z needs clear: bit 7; bit 6
+        dc.b    $01,$39,$00,$20                          ; FaultMem17 needs clear: P0151
+        dc.b    $01,$3C,$00,$01                          ; $013C,Z needs clear: bit 0
+
 
 ;---------------------------------------------------------------------------------------------------
 ; CondList375C ($375C): condition list, 1 entries (ConditionTable: the check passes only if every entry holds)
+; Used by ObdMonitorTable $20000 row 8, list 2 (MonStatusO2Sensor2)
 ; Read at $28DDE
 ;---------------------------------------------------------------------------------------------------
 CondList375C:
@@ -8558,6 +8793,7 @@ CondList375C:
 
 ;---------------------------------------------------------------------------------------------------
 ; CondList3799 ($3799): condition list, 1 entries (ConditionTable: the check passes only if every entry holds)
+; Used by ObdMonitorTable $20000 row 8, list 3 (MonStatusO2Sensor2)
 ; Read at $28DAC
 ;---------------------------------------------------------------------------------------------------
 CondList3799:
@@ -8566,14 +8802,34 @@ CondList3799:
 
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
-        dc.b    $00,$00,$00,$00,$0F,$01,$23,$00,$04,$01,$25,$00,$38,$01,$24,$00
-        dc.b    $C0,$01,$26,$00,$0E,$01,$28,$00,$20,$01,$2B,$00,$70,$01,$2A,$00
-        dc.b    $30,$01,$2E,$00,$7C,$01,$31,$00,$C0,$01,$30,$00,$40,$01,$33,$00
-        dc.b    $03,$01,$35,$00,$04,$01,$34,$00,$10,$01,$36,$00,$C0,$01,$3C,$00
-        dc.b    $01
+        dc.b    $00,$00,$00,$00
+
+;---------------------------------------------------------------------------------------------------
+; CondList37C2 ($37C2): condition list, 15 entries (ConditionTable: the check passes only if every entry holds)
+; Used by ObdMonitorTable $20000 row 9, list 1 (MonStatusO2Sensor3)
+;---------------------------------------------------------------------------------------------------
+CondList37C2:
+        dc.b    $0F                                      ; entries
+        dc.b    $01,$23,$00,$04                          ; $0123,Z needs clear: bit 2
+        dc.b    $01,$25,$00,$38                          ; FaultMem03 needs clear: P0201; P0202; P0203
+        dc.b    $01,$24,$00,$C0                          ; $0124,Z needs clear: bit 7; bit 6
+        dc.b    $01,$26,$00,$0E                          ; FaultMem04 needs clear: P0351; P0352; P0353
+        dc.b    $01,$28,$00,$20                          ; $0128,Z needs clear: bit 5
+        dc.b    $01,$2B,$00,$70                          ; $012B,Z needs clear: bit 6; bit 5; bit 4
+        dc.b    $01,$2A,$00,$30                          ; $012A,Z needs clear: bit 5; bit 4
+        dc.b    $01,$2E,$00,$7C                          ; $012E,Z needs clear: bit 6; bit 5; bit 4; bit 3; bit 2
+        dc.b    $01,$31,$00,$C0                          ; FaultMem0F needs clear: P0171; P0172
+        dc.b    $01,$30,$00,$40                          ; $0130,Z needs clear: bit 6
+        dc.b    $01,$33,$00,$03                          ; $0133,Z needs clear: bit 1; bit 0
+        dc.b    $01,$35,$00,$04                          ; FaultMem13 needs clear: P1496
+        dc.b    $01,$34,$00,$10                          ; $0134,Z needs clear: bit 4
+        dc.b    $01,$36,$00,$C0                          ; $0136,Z needs clear: bit 7; bit 6
+        dc.b    $01,$3C,$00,$01                          ; $013C,Z needs clear: bit 0
+
 
 ;---------------------------------------------------------------------------------------------------
 ; CondList37FF ($37FF): condition list, 1 entries (ConditionTable: the check passes only if every entry holds)
+; Used by ObdMonitorTable $20000 row 9, list 2 (MonStatusO2Sensor3)
 ; Read at $28DE8
 ;---------------------------------------------------------------------------------------------------
 CondList37FF:
@@ -8587,6 +8843,7 @@ CondList37FF:
 
 ;---------------------------------------------------------------------------------------------------
 ; CondList383C ($383C): condition list, 1 entries (ConditionTable: the check passes only if every entry holds)
+; Used by ObdMonitorTable $20000 row 9, list 3 (MonStatusO2Sensor3)
 ; Read at $28DB6
 ;---------------------------------------------------------------------------------------------------
 CondList383C:
@@ -8595,14 +8852,34 @@ CondList383C:
 
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
-        dc.b    $00,$00,$00,$00,$0F,$01,$23,$00,$04,$01,$25,$00,$38,$01,$24,$00
-        dc.b    $C0,$01,$27,$00,$08,$01,$26,$00,$0E,$01,$28,$00,$20,$01,$2B,$00
-        dc.b    $70,$01,$2A,$00,$30,$01,$2E,$00,$7C,$01,$30,$00,$83,$01,$33,$00
-        dc.b    $05,$01,$35,$00,$04,$01,$36,$00,$C0,$01,$39,$00,$40,$01,$3C,$00
-        dc.b    $01
+        dc.b    $00,$00,$00,$00
+
+;---------------------------------------------------------------------------------------------------
+; CondList3865 ($3865): condition list, 15 entries (ConditionTable: the check passes only if every entry holds)
+; Used by ObdMonitorTable $20000 row 10, list 1 (MonStatusO2Sensor4)
+;---------------------------------------------------------------------------------------------------
+CondList3865:
+        dc.b    $0F                                      ; entries
+        dc.b    $01,$23,$00,$04                          ; $0123,Z needs clear: bit 2
+        dc.b    $01,$25,$00,$38                          ; FaultMem03 needs clear: P0201; P0202; P0203
+        dc.b    $01,$24,$00,$C0                          ; $0124,Z needs clear: bit 7; bit 6
+        dc.b    $01,$27,$00,$08                          ; FaultMem05 needs clear: P0500
+        dc.b    $01,$26,$00,$0E                          ; FaultMem04 needs clear: P0351; P0352; P0353
+        dc.b    $01,$28,$00,$20                          ; $0128,Z needs clear: bit 5
+        dc.b    $01,$2B,$00,$70                          ; $012B,Z needs clear: bit 6; bit 5; bit 4
+        dc.b    $01,$2A,$00,$30                          ; $012A,Z needs clear: bit 5; bit 4
+        dc.b    $01,$2E,$00,$7C                          ; $012E,Z needs clear: bit 6; bit 5; bit 4; bit 3; bit 2
+        dc.b    $01,$30,$00,$83                          ; $0130,Z needs clear: bit 7; bit 1; bit 0
+        dc.b    $01,$33,$00,$05                          ; $0133,Z needs clear: bit 2; bit 0
+        dc.b    $01,$35,$00,$04                          ; FaultMem13 needs clear: P1496
+        dc.b    $01,$36,$00,$C0                          ; $0136,Z needs clear: bit 7; bit 6
+        dc.b    $01,$39,$00,$40                          ; FaultMem17 needs clear: P0157
+        dc.b    $01,$3C,$00,$01                          ; $013C,Z needs clear: bit 0
+
 
 ;---------------------------------------------------------------------------------------------------
 ; CondList38A2 ($38A2): condition list, 1 entries (ConditionTable: the check passes only if every entry holds)
+; Used by ObdMonitorTable $20000 row 10, list 2 (MonStatusO2Sensor4)
 ; Read at $28DF2
 ;---------------------------------------------------------------------------------------------------
 CondList38A2:
@@ -8616,6 +8893,7 @@ CondList38A2:
 
 ;---------------------------------------------------------------------------------------------------
 ; CondList38DF ($38DF): condition list, 1 entries (ConditionTable: the check passes only if every entry holds)
+; Used by ObdMonitorTable $20000 row 10, list 3 (MonStatusO2Sensor4)
 ; Read at $28DC0
 ;---------------------------------------------------------------------------------------------------
 CondList38DF:
@@ -8624,48 +8902,180 @@ CondList38DF:
 
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
-        dc.b    $00,$00,$00,$00,$17,$01,$23,$00,$06,$01,$25,$00,$3E,$01,$24,$00
-        dc.b    $CE,$01,$27,$00,$B9,$01,$26,$00,$4E,$01,$28,$00,$76,$01,$2B,$00
-        dc.b    $F6,$01,$2A,$00,$30,$01,$2F,$00,$C0,$01,$2E,$00,$7E,$01,$31,$00
-        dc.b    $C4,$01,$30,$00,$F7,$01,$33,$00,$17,$01,$32,$00,$06,$01,$35,$00
-        dc.b    $06,$01,$34,$00,$3F,$01,$37,$00,$03,$01,$36,$00,$C0,$01,$39,$00
-        dc.b    $E0,$01,$38,$00,$09,$01,$3B,$00,$03,$01,$3D,$00,$F0,$01,$3C,$00
-        dc.b    $01,$00,$00,$00,$00,$00,$00,$00,$00,$03,$00,$A3,$00,$04,$00,$A4
-        dc.b    $00,$04,$00,$AB,$00,$04,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        dc.b    $00,$00,$00,$00
+
+;---------------------------------------------------------------------------------------------------
+; CondList3908 ($3908): condition list, 23 entries (ConditionTable: the check passes only if every entry holds)
+; Used by ObdMonitorTable $20000 row 4, list 1 (MonStatusPurge)
+;---------------------------------------------------------------------------------------------------
+CondList3908:
+        dc.b    $17                                      ; entries
+        dc.b    $01,$23,$00,$06                          ; $0123,Z needs clear: bit 2; bit 1
+        dc.b    $01,$25,$00,$3E                          ; FaultMem03 needs clear: P0201; P0202; P0203; P0443; P0403
+        dc.b    $01,$24,$00,$CE                          ; $0124,Z needs clear: bit 7; bit 6; bit 3; bit 2; bit 1
+        dc.b    $01,$27,$00,$B9                          ; FaultMem05 needs clear: P1297; P0108; P0107; P0500; P0134
+        dc.b    $01,$26,$00,$4E                          ; FaultMem04 needs clear: P0401; P0351; P0352; P0353
+        dc.b    $01,$28,$00,$76                          ; $0128,Z needs clear: bit 6; bit 5; bit 4; bit 2; bit 1
+        dc.b    $01,$2B,$00,$F6                          ; $012B,Z needs clear: bit 7; bit 6; bit 5; bit 4; bit 2; bit 1
+        dc.b    $01,$2A,$00,$30                          ; $012A,Z needs clear: bit 5; bit 4
+        dc.b    $01,$2F,$00,$C0                          ; $012F,Z needs clear: bit 7; bit 6
+        dc.b    $01,$2E,$00,$7E                          ; $012E,Z needs clear: bit 6; bit 5; bit 4; bit 3; bit 2; bit 1
+        dc.b    $01,$31,$00,$C4                          ; FaultMem0F needs clear: P0171; P0172; P1899
+        dc.b    $01,$30,$00,$F7                          ; $0130,Z needs clear: bit 7; bit 6; bit 5; bit 4; bit 2; bit 1; bit 0
+        dc.b    $01,$33,$00,$17                          ; $0133,Z needs clear: bit 4; bit 2; bit 1; bit 0
+        dc.b    $01,$32,$00,$06                          ; FaultMem10 needs clear: P1294; P0700
+        dc.b    $01,$35,$00,$06                          ; FaultMem13 needs clear: P1496; P1299
+        dc.b    $01,$34,$00,$3F                          ; $0134,Z needs clear: bit 5; bit 4; bit 3; bit 2; bit 1; bit 0
+        dc.b    $01,$37,$00,$03                          ; FaultMem15 needs clear: P0455; P0442
+        dc.b    $01,$36,$00,$C0                          ; $0136,Z needs clear: bit 7; bit 6
+        dc.b    $01,$39,$00,$E0                          ; FaultMem17 needs clear: P1495; P0157; P0151
+        dc.b    $01,$38,$00,$09                          ; FaultMem16 needs clear: P1486; P1494
+        dc.b    $01,$3B,$00,$03                          ; $013B,Z needs clear: bit 1; bit 0
+        dc.b    $01,$3D,$00,$F0                          ; FaultMem1B needs clear: P0404; fault row $D6, no P-code; P0406; P0405
+        dc.b    $01,$3C,$00,$01                          ; $013C,Z needs clear: bit 0
+
+        dc.b    $00,$00,$00,$00,$00,$00,$00,$00
+
+;---------------------------------------------------------------------------------------------------
+; CondList396D ($396D): condition list, 3 entries (ConditionTable: the check passes only if every entry holds)
+; Used by ObdMonitorTable $20000 row 4, list 2 (MonStatusPurge)
+;---------------------------------------------------------------------------------------------------
+CondList396D:
+        dc.b    $03                                      ; entries
+        dc.b    $00,$A3,$00,$04                          ; MonStatusO2Resp1 needs clear: bit 2
+        dc.b    $00,$A4,$00,$04                          ; MonStatusO2Resp2 needs clear: bit 2
+        dc.b    $00,$AB,$00,$04                          ; MonStatusMisfire needs clear: bit 2
+
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
-        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$0F,$00
-        dc.b    $A3,$00,$10,$00,$A4,$00,$10,$00,$A3,$02,$02,$00,$A4,$00,$00,$00
-        dc.b    $A5,$00,$10,$00,$A6,$00,$10,$00,$AB,$00,$10,$00,$AC,$00,$10,$00
-        dc.b    $AE,$00,$10,$00,$AD,$00,$10,$00,$AF,$00,$10,$00,$AA,$00,$10,$00
-        dc.b    $9D,$00,$FC,$00,$9E,$00,$FF,$00,$9F,$00,$18,$15,$01,$23,$00,$06
-        dc.b    $01,$25,$00,$3E,$01,$24,$00,$CE,$01,$27,$00,$BB,$01,$26,$00,$0E
-        dc.b    $01,$28,$00,$76,$01,$2B,$00,$F6,$01,$2A,$00,$30,$01,$2F,$00,$C0
-        dc.b    $01,$2E,$00,$7E,$01,$31,$00,$C6,$01,$30,$00,$F7,$01,$33,$00,$17
-        dc.b    $01,$32,$00,$06,$01,$35,$00,$06,$01,$34,$00,$3F,$01,$36,$00,$C0
-        dc.b    $01,$39,$00,$60,$01,$3B,$00,$03,$01,$3D,$00,$F0,$01,$3C,$00,$01
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
-        dc.b    $04,$00,$A1,$00,$04,$00,$A2,$00,$04,$07,$7A,$00,$FF,$04,$43,$00
-        dc.b    $88,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        dc.b    $00,$00,$00,$00,$00,$00,$00,$00
+
+;---------------------------------------------------------------------------------------------------
+; CondList39D2 ($39D2): condition list, 15 entries (ConditionTable: the check passes only if every entry holds)
+; Used by ObdMonitorTable $20000 row 4, list 3 (MonStatusPurge)
+;---------------------------------------------------------------------------------------------------
+CondList39D2:
+        dc.b    $0F                                      ; entries
+        dc.b    $00,$A3,$00,$10                          ; MonStatusO2Resp1 needs clear: P0133 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$A4,$00,$10                          ; MonStatusO2Resp2 needs clear: P0153 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$A3,$02,$02                          ; MonStatusO2Resp1 needs all set: bit 1
+        dc.b    $00,$A4,$00,$00                          ; MonStatusO2Resp2 needs clear $00
+        dc.b    $00,$A5,$00,$10                          ; MonStatusO2Sensor1 needs clear: P0135 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$A6,$00,$10                          ; MonStatusO2Sensor2 needs clear: P0155 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$AB,$00,$10                          ; MonStatusMisfire needs clear: bit 4
+        dc.b    $00,$AC,$00,$10                          ; MonStatusFuelSysTooLean1 needs clear: P0171 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$AE,$00,$10                          ; MonStatusFuelSysTooRich1 needs clear: P0172 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$AD,$00,$10                          ; MonStatusFuelSysTooLean2 needs clear: P0174 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$AF,$00,$10                          ; MonStatusFuelSysTooRich2 needs clear: P0175 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$AA,$00,$10                          ; MonStatusEgrFlow needs clear: P0401 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$9D,$00,$FC                          ; ObdPriorFailSwitch needs clear: P0740 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear; P1899 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear; P0703 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear; P0500 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear; P1294 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear; P0125 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear
+        dc.b    $00,$9E,$00,$FF                          ; ObdPriorFailO2 needs clear: P0138 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear; P0158 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear; P0140 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear; P0160 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear; P0137 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear; P0157 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear; P0153 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear; P0133 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear
+        dc.b    $00,$9F,$00,$18                          ; ObdPriorFailMisc needs clear: P0700 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in ObdResultMisc); cleared by a pass and by MonitorFlagsClear; P0404 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in ObdResultMisc); cleared by a pass and by MonitorFlagsClear
+
+
+;---------------------------------------------------------------------------------------------------
+; CondList3A0F ($3A0F): condition list, 21 entries (ConditionTable: the check passes only if every entry holds)
+; Used by ObdMonitorTable $20000 row 5, list 1 (MonStatusEgrFlow)
+;---------------------------------------------------------------------------------------------------
+CondList3A0F:
+        dc.b    $15                                      ; entries
+        dc.b    $01,$23,$00,$06                          ; $0123,Z needs clear: bit 2; bit 1
+        dc.b    $01,$25,$00,$3E                          ; FaultMem03 needs clear: P0201; P0202; P0203; P0443; P0403
+        dc.b    $01,$24,$00,$CE                          ; $0124,Z needs clear: bit 7; bit 6; bit 3; bit 2; bit 1
+        dc.b    $01,$27,$00,$BB                          ; FaultMem05 needs clear: P1297; P0108; P0107; P0500; P1281; P0134
+        dc.b    $01,$26,$00,$0E                          ; FaultMem04 needs clear: P0351; P0352; P0353
+        dc.b    $01,$28,$00,$76                          ; $0128,Z needs clear: bit 6; bit 5; bit 4; bit 2; bit 1
+        dc.b    $01,$2B,$00,$F6                          ; $012B,Z needs clear: bit 7; bit 6; bit 5; bit 4; bit 2; bit 1
+        dc.b    $01,$2A,$00,$30                          ; $012A,Z needs clear: bit 5; bit 4
+        dc.b    $01,$2F,$00,$C0                          ; $012F,Z needs clear: bit 7; bit 6
+        dc.b    $01,$2E,$00,$7E                          ; $012E,Z needs clear: bit 6; bit 5; bit 4; bit 3; bit 2; bit 1
+        dc.b    $01,$31,$00,$C6                          ; FaultMem0F needs clear: P0171; P0172; P1899; P0441
+        dc.b    $01,$30,$00,$F7                          ; $0130,Z needs clear: bit 7; bit 6; bit 5; bit 4; bit 2; bit 1; bit 0
+        dc.b    $01,$33,$00,$17                          ; $0133,Z needs clear: bit 4; bit 2; bit 1; bit 0
+        dc.b    $01,$32,$00,$06                          ; FaultMem10 needs clear: P1294; P0700
+        dc.b    $01,$35,$00,$06                          ; FaultMem13 needs clear: P1496; P1299
+        dc.b    $01,$34,$00,$3F                          ; $0134,Z needs clear: bit 5; bit 4; bit 3; bit 2; bit 1; bit 0
+        dc.b    $01,$36,$00,$C0                          ; $0136,Z needs clear: bit 7; bit 6
+        dc.b    $01,$39,$00,$60                          ; FaultMem17 needs clear: P0157; P0151
+        dc.b    $01,$3B,$00,$03                          ; $013B,Z needs clear: bit 1; bit 0
+        dc.b    $01,$3D,$00,$F0                          ; FaultMem1B needs clear: P0404; fault row $D6, no P-code; P0406; P0405
+        dc.b    $01,$3C,$00,$01                          ; $013C,Z needs clear: bit 0
+
+        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+
+;---------------------------------------------------------------------------------------------------
+; CondList3A74 ($3A74): condition list, 4 entries (ConditionTable: the check passes only if every entry holds)
+; Used by ObdMonitorTable $20000 row 5, list 2 (MonStatusEgrFlow)
+;---------------------------------------------------------------------------------------------------
+CondList3A74:
+        dc.b    $04                                      ; entries
+        dc.b    $00,$A1,$00,$04                          ; MonStatusCatBank1 needs clear: bit 2
+        dc.b    $00,$A2,$00,$04                          ; MonStatusCatBank2 needs clear: bit 2
+        dc.b    $07,$7A,$00,$FF                          ; DecelFuelFactor needs clear: bit 7; bit 6; bit 5; bit 4; bit 3; bit 2; bit 1; bit 0
+        dc.b    $04,$43,$00,$88                          ; PurgeLearnFlags needs clear: purge vapour learning running (PurgeVaporLearn); purge vapour learning step state (PurgeVaporLearn)
+
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
-        dc.b    $00,$00,$00,$00,$00,$0E,$00,$A3,$00,$90,$00,$A4,$00,$90,$00,$A3
-        dc.b    $02,$02,$00,$A4,$00,$00,$00,$A5,$00,$10,$00,$A6,$00,$10,$00,$AB
-        dc.b    $00,$10,$00,$AC,$00,$10,$00,$AE,$00,$10,$00,$AD,$00,$10,$00,$AF
-        dc.b    $00,$10,$00,$9D,$00,$FC,$00,$9E,$00,$FF,$00,$9F,$00,$18,$00,$00
-        dc.b    $00,$00,$11,$01,$23,$00,$06,$01,$25,$00,$06,$01,$24,$00,$CE,$01
-        dc.b    $27,$00,$B9,$01,$26,$00,$40,$01,$28,$00,$56,$01,$2B,$00,$96,$01
-        dc.b    $2F,$00,$40,$01,$31,$00,$C0,$01,$30,$00,$C7,$01,$33,$00,$11,$01
-        dc.b    $32,$00,$04,$01,$35,$00,$06,$01,$34,$00,$3E,$01,$39,$00,$60,$01
-        dc.b    $3B,$00,$03,$01,$3D,$00,$F0,$00,$00,$00,$00,$00,$00,$00,$00,$00
-        dc.b    $00,$00,$00
+        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        dc.b    $00,$00,$00,$00
+
+;---------------------------------------------------------------------------------------------------
+; CondList3AD9 ($3AD9): condition list, 14 entries (ConditionTable: the check passes only if every entry holds)
+; Used by ObdMonitorTable $20000 row 5, list 3 (MonStatusEgrFlow)
+;---------------------------------------------------------------------------------------------------
+CondList3AD9:
+        dc.b    $0E                                      ; entries
+        dc.b    $00,$A3,$00,$90                          ; MonStatusO2Resp1 needs clear: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 2) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set; P0133 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$A4,$00,$90                          ; MonStatusO2Resp2 needs clear: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 3) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set; P0153 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$A3,$02,$02                          ; MonStatusO2Resp1 needs all set: bit 1
+        dc.b    $00,$A4,$00,$00                          ; MonStatusO2Resp2 needs clear $00
+        dc.b    $00,$A5,$00,$10                          ; MonStatusO2Sensor1 needs clear: P0135 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$A6,$00,$10                          ; MonStatusO2Sensor2 needs clear: P0155 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$AB,$00,$10                          ; MonStatusMisfire needs clear: bit 4
+        dc.b    $00,$AC,$00,$10                          ; MonStatusFuelSysTooLean1 needs clear: P0171 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$AE,$00,$10                          ; MonStatusFuelSysTooRich1 needs clear: P0172 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$AD,$00,$10                          ; MonStatusFuelSysTooLean2 needs clear: P0174 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$AF,$00,$10                          ; MonStatusFuelSysTooRich2 needs clear: P0175 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$9D,$00,$FC                          ; ObdPriorFailSwitch needs clear: P0740 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear; P1899 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear; P0703 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear; P0500 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear; P1294 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear; P0125 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear
+        dc.b    $00,$9E,$00,$FF                          ; ObdPriorFailO2 needs clear: P0138 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear; P0158 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear; P0140 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear; P0160 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear; P0137 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear; P0157 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear; P0153 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear; P0133 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear
+        dc.b    $00,$9F,$00,$18                          ; ObdPriorFailMisc needs clear: P0700 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in ObdResultMisc); cleared by a pass and by MonitorFlagsClear; P0404 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in ObdResultMisc); cleared by a pass and by MonitorFlagsClear
+
+        dc.b    $00,$00,$00,$00
+
+;---------------------------------------------------------------------------------------------------
+; CondList3B16 ($3B16): condition list, 17 entries (ConditionTable: the check passes only if every entry holds)
+; Used by ObdMonitorTable $20000 row 15, list 1 (MonStatusMisfire)
+;---------------------------------------------------------------------------------------------------
+CondList3B16:
+        dc.b    $11                                      ; entries
+        dc.b    $01,$23,$00,$06                          ; $0123,Z needs clear: bit 2; bit 1
+        dc.b    $01,$25,$00,$06                          ; FaultMem03 needs clear: P0443; P0403
+        dc.b    $01,$24,$00,$CE                          ; $0124,Z needs clear: bit 7; bit 6; bit 3; bit 2; bit 1
+        dc.b    $01,$27,$00,$B9                          ; FaultMem05 needs clear: P1297; P0108; P0107; P0500; P0134
+        dc.b    $01,$26,$00,$40                          ; FaultMem04 needs clear: P0401
+        dc.b    $01,$28,$00,$56                          ; $0128,Z needs clear: bit 6; bit 4; bit 2; bit 1
+        dc.b    $01,$2B,$00,$96                          ; $012B,Z needs clear: bit 7; bit 4; bit 2; bit 1
+        dc.b    $01,$2F,$00,$40                          ; $012F,Z needs clear: bit 6
+        dc.b    $01,$31,$00,$C0                          ; FaultMem0F needs clear: P0171; P0172
+        dc.b    $01,$30,$00,$C7                          ; $0130,Z needs clear: bit 7; bit 6; bit 2; bit 1; bit 0
+        dc.b    $01,$33,$00,$11                          ; $0133,Z needs clear: bit 4; bit 0
+        dc.b    $01,$32,$00,$04                          ; FaultMem10 needs clear: P1294
+        dc.b    $01,$35,$00,$06                          ; FaultMem13 needs clear: P1496; P1299
+        dc.b    $01,$34,$00,$3E                          ; $0134,Z needs clear: bit 5; bit 4; bit 3; bit 2; bit 1
+        dc.b    $01,$39,$00,$60                          ; FaultMem17 needs clear: P0157; P0151
+        dc.b    $01,$3B,$00,$03                          ; $013B,Z needs clear: bit 1; bit 0
+        dc.b    $01,$3D,$00,$F0                          ; FaultMem1B needs clear: P0404; fault row $D6, no P-code; P0406; P0405
+
+        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
 
 ;---------------------------------------------------------------------------------------------------
 ; CondList3B67 ($3B67): condition list, 2 entries (ConditionTable: the check passes only if every entry holds)
+; Used by ObdMonitorTable $20000 row 15, list 2 (MonStatusMisfire)
 ; Read at $2AB84
 ;---------------------------------------------------------------------------------------------------
 CondList3B67:
@@ -8680,6 +9090,7 @@ CondList3B67:
 
 ;---------------------------------------------------------------------------------------------------
 ; CondList3BA4 ($3BA4): condition list, 7 entries (ConditionTable: the check passes only if every entry holds)
+; Used by ObdMonitorTable $20000 row 15, list 3 (MonStatusMisfire)
 ; Read at $2AB76
 ;---------------------------------------------------------------------------------------------------
 CondList3BA4:
@@ -8692,67 +9103,288 @@ CondList3BA4:
         dc.b    $00,$9E,$00,$FF                          ; ObdPriorFailO2 needs clear: P0138 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear; P0158 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear; P0140 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear; P0160 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear; P0137 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear; P0157 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear; P0153 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear; P0133 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear
         dc.b    $00,$9F,$00,$08                          ; ObdPriorFailMisc needs clear: P0404 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in ObdResultMisc); cleared by a pass and by MonitorFlagsClear
 
-        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$14,$01,$23,$00
-        dc.b    $06,$01,$25,$00,$3E,$01,$24,$00,$CE,$01,$27,$00,$B9,$01,$26,$00
-        dc.b    $4E,$01,$28,$00,$36,$01,$2B,$00,$F0,$01,$2A,$00,$30,$01,$2F,$00
-        dc.b    $C0,$01,$2E,$00,$7E,$01,$31,$00,$02,$01,$30,$00,$40,$01,$33,$00
-        dc.b    $13,$01,$32,$00,$04,$01,$35,$00,$06,$01,$34,$00,$3E,$01,$36,$00
-        dc.b    $C0,$01,$3B,$00,$01,$01,$3D,$00,$F0,$01,$3C,$00,$01,$02,$00,$AA
-        dc.b    $00,$04,$04,$43,$00,$88,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
-        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
-        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
-        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$05,$00,$A3,$00,$10,$00
-        dc.b    $A5,$00,$10,$00,$9D,$00,$FC,$00,$9E,$00,$A9,$00,$9F,$00,$08,$00
-        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
-        dc.b    $00,$00,$00,$14,$01,$23,$00,$06,$01,$25,$00,$3E,$01,$24,$00,$CE
-        dc.b    $01,$27,$00,$B9,$01,$26,$00,$4E,$01,$28,$00,$76,$01,$2B,$00,$F0
-        dc.b    $01,$2A,$00,$30,$01,$2F,$00,$C0,$01,$2E,$00,$7E,$01,$31,$00,$02
-        dc.b    $01,$30,$00,$40,$01,$33,$00,$13,$01,$32,$00,$04,$01,$35,$00,$06
-        dc.b    $01,$34,$00,$3E,$01,$36,$00,$C0,$01,$3B,$00,$01,$01,$3D,$00,$F0
-        dc.b    $01,$3C,$00,$01,$02,$00,$AA,$00,$04,$04,$43,$00,$88,$00,$00,$00
-        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
-        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
-        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
-        dc.b    $00,$06,$00,$A3,$00,$10,$00,$A5,$00,$10,$00,$AA,$00,$10,$00,$9D
-        dc.b    $00,$FC,$00,$9E,$00,$A9,$00,$9F,$00,$08,$00,$00,$00,$00,$00,$00
-        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$14,$01,$23,$00,$06,$01
-        dc.b    $25,$00,$3E,$01,$24,$00,$CE,$01,$27,$00,$B8,$01,$26,$00,$4E,$01
-        dc.b    $28,$00,$36,$01,$2B,$00,$F2,$01,$2A,$00,$30,$01,$2E,$00,$7C,$01
-        dc.b    $31,$00,$02,$01,$30,$00,$B4,$01,$33,$00,$15,$01,$32,$00,$04,$01
-        dc.b    $35,$00,$06,$01,$34,$00,$26,$01,$36,$00,$C0,$01,$39,$00,$60,$01
-        dc.b    $3B,$00,$02,$01,$3D,$00,$F0,$01,$3C,$00,$01,$02,$00,$AA,$00,$04
-        dc.b    $04,$43,$00,$88,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
-        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
-        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
-        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$05,$00,$A4,$00,$10,$00,$A6,$00
-        dc.b    $10,$00,$9D,$00,$FC,$00,$9E,$00,$56,$00,$9F,$00,$08,$00,$00,$00
-        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
-        dc.b    $00,$13,$01,$23,$00,$06,$01,$25,$00,$3E,$01,$24,$00,$CE,$01,$27
-        dc.b    $00,$B8,$01,$26,$00,$4E,$01,$28,$00,$36,$01,$2B,$00,$F6,$01,$2A
-        dc.b    $00,$30,$01,$2E,$00,$7C,$01,$31,$00,$02,$01,$30,$00,$B4,$01,$33
-        dc.b    $00,$15,$01,$32,$00,$04,$01,$35,$00,$06,$01,$34,$00,$26,$01,$36
-        dc.b    $00,$C0,$01,$3B,$00,$02,$01,$3D,$00,$F0,$01,$3C,$00,$01,$00,$00
-        dc.b    $00,$00,$02,$00,$AA,$00,$04,$04,$43,$00,$88,$00,$00,$00,$00,$00
-        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
-        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
-        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$06
-        dc.b    $00,$A4,$00,$10,$00,$A6,$00,$10,$00,$AA,$00,$10,$00,$9D,$00,$FC
-        dc.b    $00,$9E,$00,$56,$00,$9F,$00,$10,$00,$00,$00,$00,$00,$00,$00,$00
-        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$11,$01,$23,$00,$06,$01,$25,$00
-        dc.b    $3C,$01,$24,$00,$CE,$01,$27,$00,$B0,$01,$26,$00,$0E,$01,$28,$00
-        dc.b    $30,$01,$2B,$00,$F0,$01,$2A,$00,$30,$01,$2E,$00,$7C,$01,$31,$00
-        dc.b    $C0,$01,$30,$00,$03,$01,$33,$00,$11,$01,$35,$00,$06,$01,$34,$00
-        dc.b    $26,$01,$36,$00,$C0,$01,$3D,$00,$F0,$01,$3C,$00,$01,$00,$00,$00
+        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+
+;---------------------------------------------------------------------------------------------------
+; CondList3BCD ($3BCD): condition list, 20 entries (ConditionTable: the check passes only if every entry holds)
+; Used by ObdMonitorTable $20000 row 11, list 1 (MonStatusFuelSysTooLean1)
+;---------------------------------------------------------------------------------------------------
+CondList3BCD:
+        dc.b    $14                                      ; entries
+        dc.b    $01,$23,$00,$06                          ; $0123,Z needs clear: bit 2; bit 1
+        dc.b    $01,$25,$00,$3E                          ; FaultMem03 needs clear: P0201; P0202; P0203; P0443; P0403
+        dc.b    $01,$24,$00,$CE                          ; $0124,Z needs clear: bit 7; bit 6; bit 3; bit 2; bit 1
+        dc.b    $01,$27,$00,$B9                          ; FaultMem05 needs clear: P1297; P0108; P0107; P0500; P0134
+        dc.b    $01,$26,$00,$4E                          ; FaultMem04 needs clear: P0401; P0351; P0352; P0353
+        dc.b    $01,$28,$00,$36                          ; $0128,Z needs clear: bit 5; bit 4; bit 2; bit 1
+        dc.b    $01,$2B,$00,$F0                          ; $012B,Z needs clear: bit 7; bit 6; bit 5; bit 4
+        dc.b    $01,$2A,$00,$30                          ; $012A,Z needs clear: bit 5; bit 4
+        dc.b    $01,$2F,$00,$C0                          ; $012F,Z needs clear: bit 7; bit 6
+        dc.b    $01,$2E,$00,$7E                          ; $012E,Z needs clear: bit 6; bit 5; bit 4; bit 3; bit 2; bit 1
+        dc.b    $01,$31,$00,$02                          ; FaultMem0F needs clear: P0441
+        dc.b    $01,$30,$00,$40                          ; $0130,Z needs clear: bit 6
+        dc.b    $01,$33,$00,$13                          ; $0133,Z needs clear: bit 4; bit 1; bit 0
+        dc.b    $01,$32,$00,$04                          ; FaultMem10 needs clear: P1294
+        dc.b    $01,$35,$00,$06                          ; FaultMem13 needs clear: P1496; P1299
+        dc.b    $01,$34,$00,$3E                          ; $0134,Z needs clear: bit 5; bit 4; bit 3; bit 2; bit 1
+        dc.b    $01,$36,$00,$C0                          ; $0136,Z needs clear: bit 7; bit 6
+        dc.b    $01,$3B,$00,$01                          ; $013B,Z needs clear: bit 0
+        dc.b    $01,$3D,$00,$F0                          ; FaultMem1B needs clear: P0404; fault row $D6, no P-code; P0406; P0405
+        dc.b    $01,$3C,$00,$01                          ; $013C,Z needs clear: bit 0
+
+
+;---------------------------------------------------------------------------------------------------
+; CondList3C1E ($3C1E): condition list, 2 entries (ConditionTable: the check passes only if every entry holds)
+; Used by ObdMonitorTable $20000 row 11, list 2 (MonStatusFuelSysTooLean1)
+;---------------------------------------------------------------------------------------------------
+CondList3C1E:
+        dc.b    $02                                      ; entries
+        dc.b    $00,$AA,$00,$04                          ; MonStatusEgrFlow needs clear: bit 2
+        dc.b    $04,$43,$00,$88                          ; PurgeLearnFlags needs clear: purge vapour learning running (PurgeVaporLearn); purge vapour learning step state (PurgeVaporLearn)
+
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        dc.b    $00,$00,$00,$00
+
+;---------------------------------------------------------------------------------------------------
+; CondList3C5B ($3C5B): condition list, 5 entries (ConditionTable: the check passes only if every entry holds)
+; Used by ObdMonitorTable $20000 row 11, list 3 (MonStatusFuelSysTooLean1)
+;---------------------------------------------------------------------------------------------------
+CondList3C5B:
+        dc.b    $05                                      ; entries
+        dc.b    $00,$A3,$00,$10                          ; MonStatusO2Resp1 needs clear: P0133 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$A5,$00,$10                          ; MonStatusO2Sensor1 needs clear: P0135 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$9D,$00,$FC                          ; ObdPriorFailSwitch needs clear: P0740 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear; P1899 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear; P0703 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear; P0500 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear; P1294 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear; P0125 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear
+        dc.b    $00,$9E,$00,$A9                          ; ObdPriorFailO2 needs clear: P0138 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear; P0140 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear; P0137 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear; P0133 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear
+        dc.b    $00,$9F,$00,$08                          ; ObdPriorFailMisc needs clear: P0404 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in ObdResultMisc); cleared by a pass and by MonitorFlagsClear
+
+        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        dc.b    $00,$00,$00,$00
+
+;---------------------------------------------------------------------------------------------------
+; CondList3C84 ($3C84): condition list, 20 entries (ConditionTable: the check passes only if every entry holds)
+; Used by ObdMonitorTable $20000 row 13, list 1 (MonStatusFuelSysTooRich1)
+;---------------------------------------------------------------------------------------------------
+CondList3C84:
+        dc.b    $14                                      ; entries
+        dc.b    $01,$23,$00,$06                          ; $0123,Z needs clear: bit 2; bit 1
+        dc.b    $01,$25,$00,$3E                          ; FaultMem03 needs clear: P0201; P0202; P0203; P0443; P0403
+        dc.b    $01,$24,$00,$CE                          ; $0124,Z needs clear: bit 7; bit 6; bit 3; bit 2; bit 1
+        dc.b    $01,$27,$00,$B9                          ; FaultMem05 needs clear: P1297; P0108; P0107; P0500; P0134
+        dc.b    $01,$26,$00,$4E                          ; FaultMem04 needs clear: P0401; P0351; P0352; P0353
+        dc.b    $01,$28,$00,$76                          ; $0128,Z needs clear: bit 6; bit 5; bit 4; bit 2; bit 1
+        dc.b    $01,$2B,$00,$F0                          ; $012B,Z needs clear: bit 7; bit 6; bit 5; bit 4
+        dc.b    $01,$2A,$00,$30                          ; $012A,Z needs clear: bit 5; bit 4
+        dc.b    $01,$2F,$00,$C0                          ; $012F,Z needs clear: bit 7; bit 6
+        dc.b    $01,$2E,$00,$7E                          ; $012E,Z needs clear: bit 6; bit 5; bit 4; bit 3; bit 2; bit 1
+        dc.b    $01,$31,$00,$02                          ; FaultMem0F needs clear: P0441
+        dc.b    $01,$30,$00,$40                          ; $0130,Z needs clear: bit 6
+        dc.b    $01,$33,$00,$13                          ; $0133,Z needs clear: bit 4; bit 1; bit 0
+        dc.b    $01,$32,$00,$04                          ; FaultMem10 needs clear: P1294
+        dc.b    $01,$35,$00,$06                          ; FaultMem13 needs clear: P1496; P1299
+        dc.b    $01,$34,$00,$3E                          ; $0134,Z needs clear: bit 5; bit 4; bit 3; bit 2; bit 1
+        dc.b    $01,$36,$00,$C0                          ; $0136,Z needs clear: bit 7; bit 6
+        dc.b    $01,$3B,$00,$01                          ; $013B,Z needs clear: bit 0
+        dc.b    $01,$3D,$00,$F0                          ; FaultMem1B needs clear: P0404; fault row $D6, no P-code; P0406; P0405
+        dc.b    $01,$3C,$00,$01                          ; $013C,Z needs clear: bit 0
+
+
+;---------------------------------------------------------------------------------------------------
+; CondList3CD5 ($3CD5): condition list, 2 entries (ConditionTable: the check passes only if every entry holds)
+; Used by ObdMonitorTable $20000 row 13, list 2 (MonStatusFuelSysTooRich1)
+;---------------------------------------------------------------------------------------------------
+CondList3CD5:
+        dc.b    $02                                      ; entries
+        dc.b    $00,$AA,$00,$04                          ; MonStatusEgrFlow needs clear: bit 2
+        dc.b    $04,$43,$00,$88                          ; PurgeLearnFlags needs clear: purge vapour learning running (PurgeVaporLearn); purge vapour learning step state (PurgeVaporLearn)
+
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
-        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$02,$00,$AB,$00,$04,$00
-        dc.b    $9F,$00,$08,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        dc.b    $00,$00,$00,$00
+
+;---------------------------------------------------------------------------------------------------
+; CondList3D12 ($3D12): condition list, 6 entries (ConditionTable: the check passes only if every entry holds)
+; Used by ObdMonitorTable $20000 row 13, list 3 (MonStatusFuelSysTooRich1)
+;---------------------------------------------------------------------------------------------------
+CondList3D12:
+        dc.b    $06                                      ; entries
+        dc.b    $00,$A3,$00,$10                          ; MonStatusO2Resp1 needs clear: P0133 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$A5,$00,$10                          ; MonStatusO2Sensor1 needs clear: P0135 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$AA,$00,$10                          ; MonStatusEgrFlow needs clear: P0401 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$9D,$00,$FC                          ; ObdPriorFailSwitch needs clear: P0740 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear; P1899 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear; P0703 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear; P0500 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear; P1294 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear; P0125 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear
+        dc.b    $00,$9E,$00,$A9                          ; ObdPriorFailO2 needs clear: P0138 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear; P0140 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear; P0137 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear; P0133 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear
+        dc.b    $00,$9F,$00,$08                          ; ObdPriorFailMisc needs clear: P0404 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in ObdResultMisc); cleared by a pass and by MonitorFlagsClear
+
+        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+
+;---------------------------------------------------------------------------------------------------
+; CondList3D3B ($3D3B): condition list, 20 entries (ConditionTable: the check passes only if every entry holds)
+; Used by ObdMonitorTable $20000 row 12, list 1 (MonStatusFuelSysTooLean2)
+;---------------------------------------------------------------------------------------------------
+CondList3D3B:
+        dc.b    $14                                      ; entries
+        dc.b    $01,$23,$00,$06                          ; $0123,Z needs clear: bit 2; bit 1
+        dc.b    $01,$25,$00,$3E                          ; FaultMem03 needs clear: P0201; P0202; P0203; P0443; P0403
+        dc.b    $01,$24,$00,$CE                          ; $0124,Z needs clear: bit 7; bit 6; bit 3; bit 2; bit 1
+        dc.b    $01,$27,$00,$B8                          ; FaultMem05 needs clear: P1297; P0108; P0107; P0500
+        dc.b    $01,$26,$00,$4E                          ; FaultMem04 needs clear: P0401; P0351; P0352; P0353
+        dc.b    $01,$28,$00,$36                          ; $0128,Z needs clear: bit 5; bit 4; bit 2; bit 1
+        dc.b    $01,$2B,$00,$F2                          ; $012B,Z needs clear: bit 7; bit 6; bit 5; bit 4; bit 1
+        dc.b    $01,$2A,$00,$30                          ; $012A,Z needs clear: bit 5; bit 4
+        dc.b    $01,$2E,$00,$7C                          ; $012E,Z needs clear: bit 6; bit 5; bit 4; bit 3; bit 2
+        dc.b    $01,$31,$00,$02                          ; FaultMem0F needs clear: P0441
+        dc.b    $01,$30,$00,$B4                          ; $0130,Z needs clear: bit 7; bit 5; bit 4; bit 2
+        dc.b    $01,$33,$00,$15                          ; $0133,Z needs clear: bit 4; bit 2; bit 0
+        dc.b    $01,$32,$00,$04                          ; FaultMem10 needs clear: P1294
+        dc.b    $01,$35,$00,$06                          ; FaultMem13 needs clear: P1496; P1299
+        dc.b    $01,$34,$00,$26                          ; $0134,Z needs clear: bit 5; bit 2; bit 1
+        dc.b    $01,$36,$00,$C0                          ; $0136,Z needs clear: bit 7; bit 6
+        dc.b    $01,$39,$00,$60                          ; FaultMem17 needs clear: P0157; P0151
+        dc.b    $01,$3B,$00,$02                          ; $013B,Z needs clear: bit 1
+        dc.b    $01,$3D,$00,$F0                          ; FaultMem1B needs clear: P0404; fault row $D6, no P-code; P0406; P0405
+        dc.b    $01,$3C,$00,$01                          ; $013C,Z needs clear: bit 0
+
+
+;---------------------------------------------------------------------------------------------------
+; CondList3D8C ($3D8C): condition list, 2 entries (ConditionTable: the check passes only if every entry holds)
+; Used by ObdMonitorTable $20000 row 12, list 2 (MonStatusFuelSysTooLean2)
+;---------------------------------------------------------------------------------------------------
+CondList3D8C:
+        dc.b    $02                                      ; entries
+        dc.b    $00,$AA,$00,$04                          ; MonStatusEgrFlow needs clear: bit 2
+        dc.b    $04,$43,$00,$88                          ; PurgeLearnFlags needs clear: purge vapour learning running (PurgeVaporLearn); purge vapour learning step state (PurgeVaporLearn)
+
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
-        dc.b    $00,$00,$00,$00,$00,$00,$00
+        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        dc.b    $00,$00,$00,$00
+
+;---------------------------------------------------------------------------------------------------
+; CondList3DC9 ($3DC9): condition list, 5 entries (ConditionTable: the check passes only if every entry holds)
+; Used by ObdMonitorTable $20000 row 12, list 3 (MonStatusFuelSysTooLean2)
+;---------------------------------------------------------------------------------------------------
+CondList3DC9:
+        dc.b    $05                                      ; entries
+        dc.b    $00,$A4,$00,$10                          ; MonStatusO2Resp2 needs clear: P0153 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$A6,$00,$10                          ; MonStatusO2Sensor2 needs clear: P0155 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$9D,$00,$FC                          ; ObdPriorFailSwitch needs clear: P0740 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear; P1899 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear; P0703 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear; P0500 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear; P1294 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear; P0125 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear
+        dc.b    $00,$9E,$00,$56                          ; ObdPriorFailO2 needs clear: P0158 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear; P0160 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear; P0157 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear; P0153 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear
+        dc.b    $00,$9F,$00,$08                          ; ObdPriorFailMisc needs clear: P0404 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in ObdResultMisc); cleared by a pass and by MonitorFlagsClear
+
+        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        dc.b    $00,$00,$00,$00
+
+;---------------------------------------------------------------------------------------------------
+; CondList3DF2 ($3DF2): condition list, 19 entries (ConditionTable: the check passes only if every entry holds)
+; Used by ObdMonitorTable $20000 row 14, list 1 (MonStatusFuelSysTooRich2)
+;---------------------------------------------------------------------------------------------------
+CondList3DF2:
+        dc.b    $13                                      ; entries
+        dc.b    $01,$23,$00,$06                          ; $0123,Z needs clear: bit 2; bit 1
+        dc.b    $01,$25,$00,$3E                          ; FaultMem03 needs clear: P0201; P0202; P0203; P0443; P0403
+        dc.b    $01,$24,$00,$CE                          ; $0124,Z needs clear: bit 7; bit 6; bit 3; bit 2; bit 1
+        dc.b    $01,$27,$00,$B8                          ; FaultMem05 needs clear: P1297; P0108; P0107; P0500
+        dc.b    $01,$26,$00,$4E                          ; FaultMem04 needs clear: P0401; P0351; P0352; P0353
+        dc.b    $01,$28,$00,$36                          ; $0128,Z needs clear: bit 5; bit 4; bit 2; bit 1
+        dc.b    $01,$2B,$00,$F6                          ; $012B,Z needs clear: bit 7; bit 6; bit 5; bit 4; bit 2; bit 1
+        dc.b    $01,$2A,$00,$30                          ; $012A,Z needs clear: bit 5; bit 4
+        dc.b    $01,$2E,$00,$7C                          ; $012E,Z needs clear: bit 6; bit 5; bit 4; bit 3; bit 2
+        dc.b    $01,$31,$00,$02                          ; FaultMem0F needs clear: P0441
+        dc.b    $01,$30,$00,$B4                          ; $0130,Z needs clear: bit 7; bit 5; bit 4; bit 2
+        dc.b    $01,$33,$00,$15                          ; $0133,Z needs clear: bit 4; bit 2; bit 0
+        dc.b    $01,$32,$00,$04                          ; FaultMem10 needs clear: P1294
+        dc.b    $01,$35,$00,$06                          ; FaultMem13 needs clear: P1496; P1299
+        dc.b    $01,$34,$00,$26                          ; $0134,Z needs clear: bit 5; bit 2; bit 1
+        dc.b    $01,$36,$00,$C0                          ; $0136,Z needs clear: bit 7; bit 6
+        dc.b    $01,$3B,$00,$02                          ; $013B,Z needs clear: bit 1
+        dc.b    $01,$3D,$00,$F0                          ; FaultMem1B needs clear: P0404; fault row $D6, no P-code; P0406; P0405
+        dc.b    $01,$3C,$00,$01                          ; $013C,Z needs clear: bit 0
+
+        dc.b    $00,$00,$00,$00
+
+;---------------------------------------------------------------------------------------------------
+; CondList3E43 ($3E43): condition list, 2 entries (ConditionTable: the check passes only if every entry holds)
+; Used by ObdMonitorTable $20000 row 14, list 2 (MonStatusFuelSysTooRich2)
+;---------------------------------------------------------------------------------------------------
+CondList3E43:
+        dc.b    $02                                      ; entries
+        dc.b    $00,$AA,$00,$04                          ; MonStatusEgrFlow needs clear: bit 2
+        dc.b    $04,$43,$00,$88                          ; PurgeLearnFlags needs clear: purge vapour learning running (PurgeVaporLearn); purge vapour learning step state (PurgeVaporLearn)
+
+        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        dc.b    $00,$00,$00,$00
+
+;---------------------------------------------------------------------------------------------------
+; CondList3E80 ($3E80): condition list, 6 entries (ConditionTable: the check passes only if every entry holds)
+; Used by ObdMonitorTable $20000 row 14, list 3 (MonStatusFuelSysTooRich2)
+;---------------------------------------------------------------------------------------------------
+CondList3E80:
+        dc.b    $06                                      ; entries
+        dc.b    $00,$A4,$00,$10                          ; MonStatusO2Resp2 needs clear: P0153 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$A6,$00,$10                          ; MonStatusO2Sensor2 needs clear: P0155 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$AA,$00,$10                          ; MonStatusEgrFlow needs clear: P0401 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$9D,$00,$FC                          ; ObdPriorFailSwitch needs clear: P0740 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear; P1899 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear; P0703 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear; P0500 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear; P1294 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear; P0125 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear
+        dc.b    $00,$9E,$00,$56                          ; ObdPriorFailO2 needs clear: P0158 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear; P0160 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear; P0157 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear; P0153 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in O2MonFlags); cleared by a pass and by MonitorFlagsClear
+        dc.b    $00,$9F,$00,$10                          ; ObdPriorFailMisc needs clear: P0700 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in ObdResultMisc); cleared by a pass and by MonitorFlagsClear
+
+        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+
+;---------------------------------------------------------------------------------------------------
+; CondList3EA9 ($3EA9): condition list, 17 entries (ConditionTable: the check passes only if every entry holds)
+; Used by ObdMonitorTable $20000 row 6, list 1 (MonStatusLdp)
+;---------------------------------------------------------------------------------------------------
+CondList3EA9:
+        dc.b    $11                                      ; entries
+        dc.b    $01,$23,$00,$06                          ; $0123,Z needs clear: bit 2; bit 1
+        dc.b    $01,$25,$00,$3C                          ; FaultMem03 needs clear: P0201; P0202; P0203; P0443
+        dc.b    $01,$24,$00,$CE                          ; $0124,Z needs clear: bit 7; bit 6; bit 3; bit 2; bit 1
+        dc.b    $01,$27,$00,$B0                          ; FaultMem05 needs clear: P1297; P0108; P0107
+        dc.b    $01,$26,$00,$0E                          ; FaultMem04 needs clear: P0351; P0352; P0353
+        dc.b    $01,$28,$00,$30                          ; $0128,Z needs clear: bit 5; bit 4
+        dc.b    $01,$2B,$00,$F0                          ; $012B,Z needs clear: bit 7; bit 6; bit 5; bit 4
+        dc.b    $01,$2A,$00,$30                          ; $012A,Z needs clear: bit 5; bit 4
+        dc.b    $01,$2E,$00,$7C                          ; $012E,Z needs clear: bit 6; bit 5; bit 4; bit 3; bit 2
+        dc.b    $01,$31,$00,$C0                          ; FaultMem0F needs clear: P0171; P0172
+        dc.b    $01,$30,$00,$03                          ; $0130,Z needs clear: bit 1; bit 0
+        dc.b    $01,$33,$00,$11                          ; $0133,Z needs clear: bit 4; bit 0
+        dc.b    $01,$35,$00,$06                          ; FaultMem13 needs clear: P1496; P1299
+        dc.b    $01,$34,$00,$26                          ; $0134,Z needs clear: bit 5; bit 2; bit 1
+        dc.b    $01,$36,$00,$C0                          ; $0136,Z needs clear: bit 7; bit 6
+        dc.b    $01,$3D,$00,$F0                          ; FaultMem1B needs clear: P0404; fault row $D6, no P-code; P0406; P0405
+        dc.b    $01,$3C,$00,$01                          ; $013C,Z needs clear: bit 0
+
+        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+
+;---------------------------------------------------------------------------------------------------
+; CondList3EFA ($3EFA): condition list, 0 entries (ConditionTable: the check passes only if every entry holds)
+; Used by ObdMonitorTable $20000 row 6, list 2 (MonStatusLdp)
+;---------------------------------------------------------------------------------------------------
+CondList3EFA:
+        dc.b    $00                                      ; entries
+
+        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+
+;---------------------------------------------------------------------------------------------------
+; CondList3F4B ($3F4B): condition list, 2 entries (ConditionTable: the check passes only if every entry holds)
+; Used by ObdMonitorTable $20000 row 6, list 3 (MonStatusLdp)
+;---------------------------------------------------------------------------------------------------
+CondList3F4B:
+        dc.b    $02                                      ; entries
+        dc.b    $00,$AB,$00,$04                          ; MonStatusMisfire needs clear: bit 2
+        dc.b    $00,$9F,$00,$08                          ; ObdPriorFailMisc needs clear: P0404 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in ObdResultMisc); cleared by a pass and by MonitorFlagsClear
+
+        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        dc.b    $00,$00,$00,$00
 
 ;---------------------------------------------------------------------------------------------------
 ; FaultTable ($3F88): 256 rows of 10 bytes

@@ -3,26 +3,45 @@
 
         org     $20000
 
-        dc.b    $00,$00,$00,$A1,$00,$40,$43,$E8,$33,$00,$33,$51,$33,$B6,$00,$01
-        dc.b    $01,$68,$00,$10,$00,$06,$00,$A2,$00,$40,$46,$90,$33,$F3,$34,$44
-        dc.b    $34,$A9,$00,$01,$01,$68,$00,$10,$00,$0C,$00,$A3,$00,$00,$43,$84
-        dc.b    $34,$E6,$35,$4B,$35,$88,$00,$20,$01,$68,$00,$04,$00,$12,$00,$A4
-        dc.b    $00,$00,$44,$4C,$35,$B1,$36,$16,$36,$53,$00,$20,$01,$68,$00,$04
-        dc.b    $00,$18,$00,$A9,$00,$00,$01,$82,$39,$08,$39,$6D,$39,$D2,$00,$04
-        dc.b    $01,$68,$00,$20,$00,$1E,$00,$AA,$00,$00,$41,$54,$3A,$0F,$3A,$74
-        dc.b    $3A,$D9,$00,$80,$01,$68,$00,$02,$00,$24,$00,$B0,$00,$00,$01,$88
-        dc.b    $3E,$A9,$3E,$FA,$3F,$4B,$00,$04,$01,$68,$00,$80,$00,$42,$00,$A5
-        dc.b    $00,$00,$43,$8E,$36,$7C,$36,$B9,$36,$F6,$00,$40,$01,$68,$00,$00
-        dc.b    $00,$42,$00,$A6,$00,$00,$44,$60,$37,$1F,$37,$5C,$37,$99,$00,$40
-        dc.b    $01,$68,$00,$00,$00,$42,$00,$A7,$00,$00,$43,$A2,$37,$C2,$37,$FF
-        dc.b    $38,$3C,$00,$40,$01,$68,$00,$00,$00,$42,$00,$A8,$00,$00,$44,$6A
-        dc.b    $38,$65,$38,$A2,$38,$DF,$00,$40,$01,$68,$00,$00,$00,$2A,$00,$AC
-        dc.b    $00,$9F,$44,$2E,$3B,$CD,$3C,$1E,$3C,$5B,$00,$00,$01,$40,$00,$08
-        dc.b    $00,$30,$00,$AD,$00,$9F,$44,$42,$3D,$3B,$3D,$8C,$3D,$C9,$00,$00
-        dc.b    $01,$48,$00,$08,$00,$36,$00,$AE,$00,$9F,$44,$24,$3C,$84,$3C,$D5
-        dc.b    $3D,$12,$00,$00,$01,$50,$00,$01,$00,$3C,$00,$AF,$00,$9F,$44,$38
-        dc.b    $3D,$F2,$3E,$43,$3E,$80,$00,$00,$01,$58,$00,$01,$00,$42,$00,$AB
-        dc.b    $00,$C0,$01,$70,$3B,$16,$3B,$67,$3B,$A4,$00,$00,$01,$60,$00,$40
+
+;---------------------------------------------------------------------------------------------------
+; ObdMonitorTable ($20000): 16 rows of 20 bytes
+; OBD monitor table read by ObdMonitorMain: per monitor the record offset, the status byte, the run period, the fault table row, three condition lists, and the result byte and bit
+;---------------------------------------------------------------------------------------------------
+ObdMonitorTable:
+        dc.b    $00,$00,$00,$A1,$00,$40,$43,$E8,$33,$00 ; MonStatusCatBank1, P0420, run when MainLoopCounter & $00 = 0; conditions CondList3300, CondList3351, CondList33B6; result Obd168 & $10
+        dc.b    $33,$51,$33,$B6,$00,$01,$01,$68,$00,$10
+        dc.b    $00,$06,$00,$A2,$00,$40,$46,$90,$33,$F3 ; MonStatusCatBank2, P0432, run when MainLoopCounter & $00 = 0; conditions CondList33F3, CondList3444, CondList34A9; result Obd168 & $10
+        dc.b    $34,$44,$34,$A9,$00,$01,$01,$68,$00,$10
+        dc.b    $00,$0C,$00,$A3,$00,$00,$43,$84,$34,$E6 ; MonStatusO2Resp1, P0133, run when MainLoopCounter & $00 = 0; conditions CondList34E6, CondList354B, CondList3588; result Obd168 & $04
+        dc.b    $35,$4B,$35,$88,$00,$20,$01,$68,$00,$04
+        dc.b    $00,$12,$00,$A4,$00,$00,$44,$4C,$35,$B1 ; MonStatusO2Resp2, P0153, run when MainLoopCounter & $00 = 0; conditions CondList35B1, CondList3616, CondList3653; result Obd168 & $04
+        dc.b    $36,$16,$36,$53,$00,$20,$01,$68,$00,$04
+        dc.b    $00,$18,$00,$A9,$00,$00,$01,$82,$39,$08 ; MonStatusPurge, data $0182, run when MainLoopCounter & $00 = 0; conditions CondList3908, CondList396D, CondList39D2; result Obd168 & $20
+        dc.b    $39,$6D,$39,$D2,$00,$04,$01,$68,$00,$20
+        dc.b    $00,$1E,$00,$AA,$00,$00,$41,$54,$3A,$0F ; MonStatusEgrFlow, P0401, run when MainLoopCounter & $00 = 0; conditions CondList3A0F, CondList3A74, CondList3AD9; result Obd168 & $02
+        dc.b    $3A,$74,$3A,$D9,$00,$80,$01,$68,$00,$02
+        dc.b    $00,$24,$00,$B0,$00,$00,$01,$88,$3E,$A9 ; MonStatusLdp, data $0188, run when MainLoopCounter & $00 = 0; conditions CondList3EA9, CondList3EFA, CondList3F4B; result Obd168 & $80
+        dc.b    $3E,$FA,$3F,$4B,$00,$04,$01,$68,$00,$80
+        dc.b    $00,$42,$00,$A5,$00,$00,$43,$8E,$36,$7C ; MonStatusO2Sensor1, P0135, run when MainLoopCounter & $00 = 0; conditions CondList367C, CondList36B9, CondList36F6; result Obd168 & $00
+        dc.b    $36,$B9,$36,$F6,$00,$40,$01,$68,$00,$00
+        dc.b    $00,$42,$00,$A6,$00,$00,$44,$60,$37,$1F ; MonStatusO2Sensor2, P0155, run when MainLoopCounter & $00 = 0; conditions CondList371F, CondList375C, CondList3799; result Obd168 & $00
+        dc.b    $37,$5C,$37,$99,$00,$40,$01,$68,$00,$00
+        dc.b    $00,$42,$00,$A7,$00,$00,$43,$A2,$37,$C2 ; MonStatusO2Sensor3, P0141, run when MainLoopCounter & $00 = 0; conditions CondList37C2, CondList37FF, CondList383C; result Obd168 & $00
+        dc.b    $37,$FF,$38,$3C,$00,$40,$01,$68,$00,$00
+        dc.b    $00,$42,$00,$A8,$00,$00,$44,$6A,$38,$65 ; MonStatusO2Sensor4, P0161, run when MainLoopCounter & $00 = 0; conditions CondList3865, CondList38A2, CondList38DF; result Obd168 & $00
+        dc.b    $38,$A2,$38,$DF,$00,$40,$01,$68,$00,$00
+        dc.b    $00,$2A,$00,$AC,$00,$9F,$44,$2E,$3B,$CD ; MonStatusFuelSysTooLean1, P0171, run when MainLoopCounter & $1F = 0; conditions CondList3BCD, CondList3C1E, CondList3C5B; result $0140 & $08
+        dc.b    $3C,$1E,$3C,$5B,$00,$00,$01,$40,$00,$08
+        dc.b    $00,$30,$00,$AD,$00,$9F,$44,$42,$3D,$3B ; MonStatusFuelSysTooLean2, P0174, run when MainLoopCounter & $1F = 0; conditions CondList3D3B, CondList3D8C, CondList3DC9; result FaultList6 & $08
+        dc.b    $3D,$8C,$3D,$C9,$00,$00,$01,$48,$00,$08
+        dc.b    $00,$36,$00,$AE,$00,$9F,$44,$24,$3C,$84 ; MonStatusFuelSysTooRich1, P0172, run when MainLoopCounter & $1F = 0; conditions CondList3C84, CondList3CD5, CondList3D12; result ObdRec150 & $01
+        dc.b    $3C,$D5,$3D,$12,$00,$00,$01,$50,$00,$01
+        dc.b    $00,$3C,$00,$AF,$00,$9F,$44,$38,$3D,$F2 ; MonStatusFuelSysTooRich2, P0175, run when MainLoopCounter & $1F = 0; conditions CondList3DF2, CondList3E43, CondList3E80; result ObdRec158 & $01
+        dc.b    $3E,$43,$3E,$80,$00,$00,$01,$58,$00,$01
+        dc.b    $00,$42,$00,$AB,$00,$C0,$01,$70,$3B,$16 ; MonStatusMisfire, data LdpResultFlags, run when MainLoopCounter & $00 = 0; conditions CondList3B16, CondList3B67, CondList3BA4; result ObdRec160 & $40
+        dc.b    $3B,$67,$3B,$A4,$00,$00,$01,$60,$00,$40
+
         dc.b    $00,$B8,$00,$B9,$00,$BA,$00,$BB,$00,$BC,$00,$BD,$00,$BE,$00,$BF
         dc.b    $00,$C0,$00,$C1,$00,$C2,$00,$C3,$00,$C4,$00,$C5,$00,$C6,$00,$C7
         dc.b    $00,$B4,$00,$B5,$00,$B6,$00,$B7,$00,$F6,$00,$F6,$00,$F6,$00,$F6
@@ -1266,10 +1285,29 @@ L20C88:
         STAB    >LoadValueObd,Z
         PULM    X,E,D
         RTS
-        dc.b    $03,$3E,$00,$10,$03,$3E,$00,$08,$03,$3E,$00,$80,$03,$3E,$00,$40
-        dc.b    $03,$3E,$00,$20,$03,$3E,$00,$01,$03,$3E,$00,$02,$03,$3F,$00,$80
-        dc.b    $03,$3F,$00,$40,$03,$3F,$00,$20,$03,$3F,$00,$10,$03,$3F,$00,$08
-        dc.b    $03,$3F,$00,$08,$03,$3F,$00,$08,$03,$3F,$00,$08,$03,$3E,$00,$04
+
+;---------------------------------------------------------------------------------------------------
+; ObdMonitorOptionBits ($20C94): 16 rows of 4 bytes
+; Option bit of each OBD monitor row: sets bit 7 of the row's status byte when the option bit is set; ObdMonitorMain runs only rows with bit 7 set
+;---------------------------------------------------------------------------------------------------
+ObdMonitorOptionBits:
+        dc.b    $03,$3E,$00,$10                          ; monitor row 0: Options033E & $10 -> MonStatusCatBank1 bit 7 (catalyst monitor bank 1 (P0420) on: ObdMonitorOptionBits row 0; also readiness (ObdReadiness))
+        dc.b    $03,$3E,$00,$08                          ; monitor row 1: Options033E & $08 -> MonStatusCatBank2 bit 7 (catalyst monitor bank 2 (P0432) on: ObdMonitorOptionBits row 1; also readiness (ObdReadiness))
+        dc.b    $03,$3E,$00,$80                          ; monitor row 2: Options033E & $80 -> MonStatusO2Resp1 bit 7 (O2 response monitor, sensor 1 (P0133) on: ObdMonitorOptionBits row 2; also readiness (ObdReadiness))
+        dc.b    $03,$3E,$00,$40                          ; monitor row 3: Options033E & $40 -> MonStatusO2Resp2 bit 7 (O2 response monitor, sensor 2 (P0153) on: ObdMonitorOptionBits row 3; also readiness (ObdReadiness))
+        dc.b    $03,$3E,$00,$20                          ; monitor row 4: Options033E & $20 -> MonStatusPurge bit 7 (purge flow test on (PurgeFlowTest); purge monitor row 4 of ObdMonitorOptionBits)
+        dc.b    $03,$3E,$00,$01                          ; monitor row 5: Options033E & $01 -> MonStatusEgrFlow bit 7 (EGR flow monitor supported (EgrFlowMonitor, ObdReadiness); row 5 of ObdMonitorOptionBits)
+        dc.b    $03,$3E,$00,$02                          ; monitor row 6: Options033E & $02 -> MonStatusLdp bit 7 (leak detection pump fitted (LDP monitor and tests; start and closed-loop branches); LDP monitor row 6 of ObdMonitorOptionBits)
+        dc.b    $03,$3F,$00,$80                          ; monitor row 7: Options033F & $80 -> MonStatusO2Sensor1 bit 7 (heater monitor for O2 sensor 1 supported (O2HeaterMonitor, ObdReadiness))
+        dc.b    $03,$3F,$00,$40                          ; monitor row 8: Options033F & $40 -> MonStatusO2Sensor2 bit 7 (heater monitor for O2 sensor 2 supported)
+        dc.b    $03,$3F,$00,$20                          ; monitor row 9: Options033F & $20 -> MonStatusO2Sensor3 bit 7 (heater monitor for O2 sensor 3 (downstream 1) supported)
+        dc.b    $03,$3F,$00,$10                          ; monitor row 10: Options033F & $10 -> MonStatusO2Sensor4 bit 7 (heater monitor for O2 sensor 4 (downstream 2) supported)
+        dc.b    $03,$3F,$00,$08                          ; monitor row 11: Options033F & $08 -> MonStatusFuelSysTooLean1 bit 7 (fuel system monitors (P0171/P0172/P0174/P0175) on: ObdMonitorOptionBits rows 11-14)
+        dc.b    $03,$3F,$00,$08                          ; monitor row 12: Options033F & $08 -> MonStatusFuelSysTooLean2 bit 7 (fuel system monitors (P0171/P0172/P0174/P0175) on: ObdMonitorOptionBits rows 11-14)
+        dc.b    $03,$3F,$00,$08                          ; monitor row 13: Options033F & $08 -> MonStatusFuelSysTooRich1 bit 7 (fuel system monitors (P0171/P0172/P0174/P0175) on: ObdMonitorOptionBits rows 11-14)
+        dc.b    $03,$3F,$00,$08                          ; monitor row 14: Options033F & $08 -> MonStatusFuelSysTooRich2 bit 7 (fuel system monitors (P0171/P0172/P0174/P0175) on: ObdMonitorOptionBits rows 11-14)
+        dc.b    $03,$3E,$00,$04                          ; monitor row 15: Options033E & $04 -> MonStatusMisfire bit 7 (misfire monitor variant (MisfireEnableCheck); misfire monitor row 15 of ObdMonitorOptionBits)
+
 
 ;---------------------------------------------------------------------------------------------------
 ; ObdRecordFlags ($20CD4)

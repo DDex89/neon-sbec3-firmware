@@ -276,6 +276,7 @@ class Calibration:
         rev = {v: k for k, v in self.names.labels_ann.items()}
         ct = rev.get("ConditionTable")
         found = {}
+        roles = {}
         if ct is not None:
             order = sorted(an.insn)
             idx = {a: n for n, a in enumerate(order)}
@@ -297,6 +298,8 @@ class Calibration:
                     for n in range(3):
                         y = int.from_bytes(d[row + 8 + 2 * n:row + 10 + 2 * n], "big")
                         found.setdefault(y, ("%sConds%d" % (st.replace("MonStatus", ""), n + 1), []))
+                        roles.setdefault(y, []).append("%s %s row %d, list %d (%s)" % (
+                            t.get("name", "monitor table"), "$%05X" % a, r, n + 1, st))
         used = {}
         for y, (base, calls) in sorted(found.items()):
             if y >= 0x8000 or y + 1 > len(d) or y in self.items:
@@ -311,7 +314,7 @@ class Calibration:
             used[name] = used.get(name, 0) + 1
             if used[name] > 1:
                 name += "%d" % used[name]
-            self.items[y] = dict(kind="cond", size=size, name=name, cur={}, calls=sorted(calls))
+            self.items[y] = dict(kind="cond", size=size, name=name, cur={}, calls=sorted(calls), roles=roles.get(y, []))
 
     def cond_text(self, off, op, m):
         """Meaning of one condition entry."""
@@ -367,6 +370,8 @@ class Calibration:
         elif kind == "cond":
             out.append("; %s ($%04X): condition list, %d entries (ConditionTable: the check passes only if every entry holds)" % (
                 t["name"], a, d[a]))
+            if t.get("roles") and not self.names.is_ref:
+                out.append("; Used by " + "; ".join(t["roles"]))
         else:
             out.append("; %s ($%04X): %d rows of %d bytes" % (t["name"], a, t["rows"], t["row_size"]))
         if c.get("desc"):

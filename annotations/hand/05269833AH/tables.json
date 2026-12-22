@@ -32,5 +32,22 @@
    "y": "raw",
    "auto": false
   }
+ },
+ "special": {
+  "20000": {
+   "name": "ObdMonitorTable",
+   "kind": "monitors",
+   "rows": 16,
+   "row_size": 20,
+   "desc": "OBD monitor table read by ObdMonitorMain: per monitor the record offset, the status byte, the run period, the fault table row, three condition lists, and the result byte and bit"
+  },
+  "20C94": {
+   "name": "ObdMonitorOptionBits",
+   "kind": "optbits",
+   "rows": 16,
+   "row_size": 4,
+   "monitors": 131072,
+   "desc": "Option bit of each OBD monitor row: sets bit 7 of the row's status byte when the option bit is set; ObdMonitorMain runs only rows with bit 7 set"
+  }
  }
 }

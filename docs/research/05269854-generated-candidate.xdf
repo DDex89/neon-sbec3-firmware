@@ -11900,6 +11900,603 @@
   </XDFAXIS>
  </XDFTABLE>
  <XDFTABLE uniqueid="0x240" flags="0x0">
+  <title>CondList2987</title>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $2987</description>
+  <CATEGORYMEM index="0" category="8" />
+  <XDFAXIS id="x" uniqueid="0x0">
+   <units />
+   <indexcount>4</indexcount>
+   <outputtype>4</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+   <LABEL index="0" value="addr hi" />
+   <LABEL index="1" value="addr lo" />
+   <LABEL index="2" value="test" />
+   <LABEL index="3" value="mask" />
+  </XDFAXIS>
+  <XDFAXIS id="y" uniqueid="0x0">
+   <units />
+   <indexcount>14</indexcount>
+   <outputtype>4</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+   <LABEL index="0" value="$0078 clear" />
+   <LABEL index="1" value="$007A clear" />
+   <LABEL index="2" value="$0079 clear" />
+   <LABEL index="3" value="$007C clear" />
+   <LABEL index="4" value="$007B clear" />
+   <LABEL index="5" value="$007D clear" />
+   <LABEL index="6" value="$0084 clear" />
+   <LABEL index="7" value="$0083 clear" />
+   <LABEL index="8" value="$0086 clear" />
+   <LABEL index="9" value="$0085 clear" />
+   <LABEL index="10" value="$0088 clear" />
+   <LABEL index="11" value="$0087 clear" />
+   <LABEL index="12" value="$008A clear" />
+   <LABEL index="13" value="$0089 clear" />
+  </XDFAXIS>
+  <XDFAXIS id="z">
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x2988" mmedelementsizebits="8" mmedrowcount="14" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
+   <units />
+   <decimalpl>0</decimalpl>
+   <outputtype>3</outputtype>
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+  </XDFAXIS>
+ </XDFTABLE>
+ <XDFTABLE uniqueid="0x241" flags="0x0">
+  <title>CondList29D8</title>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $29D8</description>
+  <CATEGORYMEM index="0" category="8" />
+  <XDFAXIS id="x" uniqueid="0x0">
+   <units />
+   <indexcount>4</indexcount>
+   <outputtype>4</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+   <LABEL index="0" value="addr hi" />
+   <LABEL index="1" value="addr lo" />
+   <LABEL index="2" value="test" />
+   <LABEL index="3" value="mask" />
+  </XDFAXIS>
+  <XDFAXIS id="y" uniqueid="0x0">
+   <units />
+   <indexcount>9</indexcount>
+   <outputtype>4</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+   <LABEL index="0" value="MonStatusEgrFlow clear" />
+   <LABEL index="1" value="ThrottleState clear" />
+   <LABEL index="2" value="MonStatusMisfire clear" />
+   <LABEL index="3" value="MonStatusO2Heaters clear" />
+   <LABEL index="4" value="ThrottleState all set" />
+   <LABEL index="5" value="RunTime above" />
+   <LABEL index="6" value="VacLeakFlags clear" />
+   <LABEL index="7" value="BatteryTemp above" />
+   <LABEL index="8" value="Baro above" />
+  </XDFAXIS>
+  <XDFAXIS id="z">
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x29D9" mmedelementsizebits="8" mmedrowcount="9" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
+   <units />
+   <decimalpl>0</decimalpl>
+   <outputtype>3</outputtype>
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+  </XDFAXIS>
+ </XDFTABLE>
+ <XDFTABLE uniqueid="0x242" flags="0x0">
+  <title>CondList2A3D</title>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $2A3D</description>
+  <CATEGORYMEM index="0" category="8" />
+  <XDFAXIS id="x" uniqueid="0x0">
+   <units />
+   <indexcount>4</indexcount>
+   <outputtype>4</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+   <LABEL index="0" value="addr hi" />
+   <LABEL index="1" value="addr lo" />
+   <LABEL index="2" value="test" />
+   <LABEL index="3" value="mask" />
+  </XDFAXIS>
+  <XDFAXIS id="y" uniqueid="0x0">
+   <units />
+   <indexcount>2</indexcount>
+   <outputtype>4</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+   <LABEL index="0" value="MonStatusO2Resp1 clear" />
+   <LABEL index="1" value="$01B2 above" />
+  </XDFAXIS>
+  <XDFAXIS id="z">
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x2A3E" mmedelementsizebits="8" mmedrowcount="2" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
+   <units />
+   <decimalpl>0</decimalpl>
+   <outputtype>3</outputtype>
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+  </XDFAXIS>
+ </XDFTABLE>
+ <XDFTABLE uniqueid="0x243" flags="0x0">
+  <title>CondList2B6D</title>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $2B6D</description>
+  <CATEGORYMEM index="0" category="8" />
+  <XDFAXIS id="x" uniqueid="0x0">
+   <units />
+   <indexcount>4</indexcount>
+   <outputtype>4</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+   <LABEL index="0" value="addr hi" />
+   <LABEL index="1" value="addr lo" />
+   <LABEL index="2" value="test" />
+   <LABEL index="3" value="mask" />
+  </XDFAXIS>
+  <XDFAXIS id="y" uniqueid="0x0">
+   <units />
+   <indexcount>14</indexcount>
+   <outputtype>4</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+   <LABEL index="0" value="$0078 clear" />
+   <LABEL index="1" value="$007A clear" />
+   <LABEL index="2" value="$0079 clear" />
+   <LABEL index="3" value="$007C clear" />
+   <LABEL index="4" value="$007B clear" />
+   <LABEL index="5" value="$007D clear" />
+   <LABEL index="6" value="$0084 clear" />
+   <LABEL index="7" value="$0083 clear" />
+   <LABEL index="8" value="$0086 clear" />
+   <LABEL index="9" value="$0085 clear" />
+   <LABEL index="10" value="$0088 clear" />
+   <LABEL index="11" value="$0087 clear" />
+   <LABEL index="12" value="$008A clear" />
+   <LABEL index="13" value="$0089 clear" />
+  </XDFAXIS>
+  <XDFAXIS id="z">
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x2B6E" mmedelementsizebits="8" mmedrowcount="14" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
+   <units />
+   <decimalpl>0</decimalpl>
+   <outputtype>3</outputtype>
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+  </XDFAXIS>
+ </XDFTABLE>
+ <XDFTABLE uniqueid="0x244" flags="0x0">
+  <title>CondList2BD2</title>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $2BD2</description>
+  <CATEGORYMEM index="0" category="8" />
+  <XDFAXIS id="x" uniqueid="0x0">
+   <units />
+   <indexcount>4</indexcount>
+   <outputtype>4</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+   <LABEL index="0" value="addr hi" />
+   <LABEL index="1" value="addr lo" />
+   <LABEL index="2" value="test" />
+   <LABEL index="3" value="mask" />
+  </XDFAXIS>
+  <XDFAXIS id="y" uniqueid="0x0">
+   <units />
+   <indexcount>9</indexcount>
+   <outputtype>4</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+   <LABEL index="0" value="ThrottleState clear" />
+   <LABEL index="1" value="MonStatusMisfire clear" />
+   <LABEL index="2" value="MonStatusO2Heaters clear" />
+   <LABEL index="3" value="MonStatusPurge clear" />
+   <LABEL index="4" value="RunTime above" />
+   <LABEL index="5" value="Baro above" />
+   <LABEL index="6" value="VacLeakFlags clear" />
+   <LABEL index="7" value="VehicleSpeed below" />
+   <LABEL index="8" value="BatteryTemp above" />
+  </XDFAXIS>
+  <XDFAXIS id="z">
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x2BD3" mmedelementsizebits="8" mmedrowcount="9" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
+   <units />
+   <decimalpl>0</decimalpl>
+   <outputtype>3</outputtype>
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+  </XDFAXIS>
+ </XDFTABLE>
+ <XDFTABLE uniqueid="0x245" flags="0x0">
+  <title>CondList2D03</title>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $2D03</description>
+  <CATEGORYMEM index="0" category="8" />
+  <XDFAXIS id="x" uniqueid="0x0">
+   <units />
+   <indexcount>4</indexcount>
+   <outputtype>4</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+   <LABEL index="0" value="addr hi" />
+   <LABEL index="1" value="addr lo" />
+   <LABEL index="2" value="test" />
+   <LABEL index="3" value="mask" />
+  </XDFAXIS>
+  <XDFAXIS id="y" uniqueid="0x0">
+   <units />
+   <indexcount>13</indexcount>
+   <outputtype>4</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+   <LABEL index="0" value="$0078 clear" />
+   <LABEL index="1" value="$0077 clear" />
+   <LABEL index="2" value="$007A clear" />
+   <LABEL index="3" value="$0079 clear" />
+   <LABEL index="4" value="$007C clear" />
+   <LABEL index="5" value="$007B clear" />
+   <LABEL index="6" value="$007D clear" />
+   <LABEL index="7" value="$0083 clear" />
+   <LABEL index="8" value="$0086 clear" />
+   <LABEL index="9" value="$0085 clear" />
+   <LABEL index="10" value="$0088 clear" />
+   <LABEL index="11" value="$008A clear" />
+   <LABEL index="12" value="$0089 clear" />
+  </XDFAXIS>
+  <XDFAXIS id="z">
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x2D04" mmedelementsizebits="8" mmedrowcount="13" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
+   <units />
+   <decimalpl>0</decimalpl>
+   <outputtype>3</outputtype>
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+  </XDFAXIS>
+ </XDFTABLE>
+ <XDFTABLE uniqueid="0x246" flags="0x0">
+  <title>CondList2DA6</title>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $2DA6</description>
+  <CATEGORYMEM index="0" category="8" />
+  <XDFAXIS id="x" uniqueid="0x0">
+   <units />
+   <indexcount>4</indexcount>
+   <outputtype>4</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+   <LABEL index="0" value="addr hi" />
+   <LABEL index="1" value="addr lo" />
+   <LABEL index="2" value="test" />
+   <LABEL index="3" value="mask" />
+  </XDFAXIS>
+  <XDFAXIS id="y" uniqueid="0x0">
+   <units />
+   <indexcount>14</indexcount>
+   <outputtype>4</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+   <LABEL index="0" value="$0078 clear" />
+   <LABEL index="1" value="$007A clear" />
+   <LABEL index="2" value="$0079 clear" />
+   <LABEL index="3" value="$007C clear" />
+   <LABEL index="4" value="$007B clear" />
+   <LABEL index="5" value="$007D clear" />
+   <LABEL index="6" value="$0084 clear" />
+   <LABEL index="7" value="$0083 clear" />
+   <LABEL index="8" value="$0086 clear" />
+   <LABEL index="9" value="$0085 clear" />
+   <LABEL index="10" value="$0088 clear" />
+   <LABEL index="11" value="$0087 clear" />
+   <LABEL index="12" value="$008A clear" />
+   <LABEL index="13" value="$0089 clear" />
+  </XDFAXIS>
+  <XDFAXIS id="z">
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x2DA7" mmedelementsizebits="8" mmedrowcount="14" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
+   <units />
+   <decimalpl>0</decimalpl>
+   <outputtype>3</outputtype>
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+  </XDFAXIS>
+ </XDFTABLE>
+ <XDFTABLE uniqueid="0x247" flags="0x0">
+  <title>CondList2E0B</title>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $2E0B</description>
+  <CATEGORYMEM index="0" category="8" />
+  <XDFAXIS id="x" uniqueid="0x0">
+   <units />
+   <indexcount>4</indexcount>
+   <outputtype>4</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+   <LABEL index="0" value="addr hi" />
+   <LABEL index="1" value="addr lo" />
+   <LABEL index="2" value="test" />
+   <LABEL index="3" value="mask" />
+  </XDFAXIS>
+  <XDFAXIS id="y" uniqueid="0x0">
+   <units />
+   <indexcount>13</indexcount>
+   <outputtype>4</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+   <LABEL index="0" value="MonStatusEgrFlow clear" />
+   <LABEL index="1" value="MonStatusFuelSysTooRich1 clear" />
+   <LABEL index="2" value="MonStatusFuelSysTooLean1 clear" />
+   <LABEL index="3" value="MonStatusMisfire clear" />
+   <LABEL index="4" value="MonStatusO2Resp1 clear" />
+   <LABEL index="5" value="RunTime above" />
+   <LABEL index="6" value="EngineRpm below" />
+   <LABEL index="7" value="VehicleSpeed below" />
+   <LABEL index="8" value="VacLeakFlags clear" />
+   <LABEL index="9" value="BatteryTemp above" />
+   <LABEL index="10" value="ManifoldVacuum above" />
+   <LABEL index="11" value="BatteryTemp above" />
+   <LABEL index="12" value="Baro above" />
+  </XDFAXIS>
+  <XDFAXIS id="z">
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x2E0C" mmedelementsizebits="8" mmedrowcount="13" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
+   <units />
+   <decimalpl>0</decimalpl>
+   <outputtype>3</outputtype>
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+  </XDFAXIS>
+ </XDFTABLE>
+ <XDFTABLE uniqueid="0x248" flags="0x0">
+  <title>CondList2E70</title>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $2E70</description>
+  <CATEGORYMEM index="0" category="8" />
+  <XDFAXIS id="x" uniqueid="0x0">
+   <units />
+   <indexcount>4</indexcount>
+   <outputtype>4</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+   <LABEL index="0" value="addr hi" />
+   <LABEL index="1" value="addr lo" />
+   <LABEL index="2" value="test" />
+   <LABEL index="3" value="mask" />
+  </XDFAXIS>
+  <XDFAXIS id="y" uniqueid="0x0">
+   <units />
+   <indexcount>1</indexcount>
+   <outputtype>4</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+   <LABEL index="0" value="MonStatusO2Resp1 clear" />
+  </XDFAXIS>
+  <XDFAXIS id="z">
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x2E71" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
+   <units />
+   <decimalpl>0</decimalpl>
+   <outputtype>3</outputtype>
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+  </XDFAXIS>
+ </XDFTABLE>
+ <XDFTABLE uniqueid="0x249" flags="0x0">
+  <title>CondList2EAD</title>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $2EAD</description>
+  <CATEGORYMEM index="0" category="8" />
+  <XDFAXIS id="x" uniqueid="0x0">
+   <units />
+   <indexcount>4</indexcount>
+   <outputtype>4</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+   <LABEL index="0" value="addr hi" />
+   <LABEL index="1" value="addr lo" />
+   <LABEL index="2" value="test" />
+   <LABEL index="3" value="mask" />
+  </XDFAXIS>
+  <XDFAXIS id="y" uniqueid="0x0">
+   <units />
+   <indexcount>14</indexcount>
+   <outputtype>4</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+   <LABEL index="0" value="$0078 clear" />
+   <LABEL index="1" value="$007A clear" />
+   <LABEL index="2" value="$0079 clear" />
+   <LABEL index="3" value="$007C clear" />
+   <LABEL index="4" value="$007B clear" />
+   <LABEL index="5" value="$007D clear" />
+   <LABEL index="6" value="$0084 clear" />
+   <LABEL index="7" value="$0083 clear" />
+   <LABEL index="8" value="$0086 clear" />
+   <LABEL index="9" value="$0085 clear" />
+   <LABEL index="10" value="$0088 clear" />
+   <LABEL index="11" value="$0087 clear" />
+   <LABEL index="12" value="$008A clear" />
+   <LABEL index="13" value="$0089 clear" />
+  </XDFAXIS>
+  <XDFAXIS id="z">
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x2EAE" mmedelementsizebits="8" mmedrowcount="14" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
+   <units />
+   <decimalpl>0</decimalpl>
+   <outputtype>3</outputtype>
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+  </XDFAXIS>
+ </XDFTABLE>
+ <XDFTABLE uniqueid="0x24A" flags="0x0">
+  <title>CondList2F12</title>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $2F12</description>
+  <CATEGORYMEM index="0" category="8" />
+  <XDFAXIS id="x" uniqueid="0x0">
+   <units />
+   <indexcount>4</indexcount>
+   <outputtype>4</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+   <LABEL index="0" value="addr hi" />
+   <LABEL index="1" value="addr lo" />
+   <LABEL index="2" value="test" />
+   <LABEL index="3" value="mask" />
+  </XDFAXIS>
+  <XDFAXIS id="y" uniqueid="0x0">
+   <units />
+   <indexcount>12</indexcount>
+   <outputtype>4</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+   <LABEL index="0" value="MonStatusFuelSysTooRich1 clear" />
+   <LABEL index="1" value="MonStatusCatBank1 clear" />
+   <LABEL index="2" value="MonStatusMisfire clear" />
+   <LABEL index="3" value="MonStatusO2Resp1 clear" />
+   <LABEL index="4" value="MonStatusO2Heaters clear" />
+   <LABEL index="5" value="MonStatusFuelSysTooLean1 clear" />
+   <LABEL index="6" value="MonStatusFuelSysTooRich1 clear" />
+   <LABEL index="7" value="RunTime above" />
+   <LABEL index="8" value="VacLeakFlags clear" />
+   <LABEL index="9" value="BatteryTemp above" />
+   <LABEL index="10" value="Baro above" />
+   <LABEL index="11" value="CoolantTemp above" />
+  </XDFAXIS>
+  <XDFAXIS id="z">
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x2F13" mmedelementsizebits="8" mmedrowcount="12" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
+   <units />
+   <decimalpl>0</decimalpl>
+   <outputtype>3</outputtype>
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+  </XDFAXIS>
+ </XDFTABLE>
+ <XDFTABLE uniqueid="0x24B" flags="0x0">
+  <title>CondList2F77</title>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $2F77</description>
+  <CATEGORYMEM index="0" category="8" />
+  <XDFAXIS id="x" uniqueid="0x0">
+   <units />
+   <indexcount>4</indexcount>
+   <outputtype>4</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+   <LABEL index="0" value="addr hi" />
+   <LABEL index="1" value="addr lo" />
+   <LABEL index="2" value="test" />
+   <LABEL index="3" value="mask" />
+  </XDFAXIS>
+  <XDFAXIS id="y" uniqueid="0x0">
+   <units />
+   <indexcount>1</indexcount>
+   <outputtype>4</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+   <LABEL index="0" value="MonStatusO2Resp1 clear" />
+  </XDFAXIS>
+  <XDFAXIS id="z">
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x2F78" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
+   <units />
+   <decimalpl>0</decimalpl>
+   <outputtype>3</outputtype>
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+  </XDFAXIS>
+ </XDFTABLE>
+ <XDFTABLE uniqueid="0x24C" flags="0x0">
+  <title>CondList2FB4</title>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $2FB4</description>
+  <CATEGORYMEM index="0" category="8" />
+  <XDFAXIS id="x" uniqueid="0x0">
+   <units />
+   <indexcount>4</indexcount>
+   <outputtype>4</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+   <LABEL index="0" value="addr hi" />
+   <LABEL index="1" value="addr lo" />
+   <LABEL index="2" value="test" />
+   <LABEL index="3" value="mask" />
+  </XDFAXIS>
+  <XDFAXIS id="y" uniqueid="0x0">
+   <units />
+   <indexcount>13</indexcount>
+   <outputtype>4</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+   <LABEL index="0" value="$0078 clear" />
+   <LABEL index="1" value="$0077 clear" />
+   <LABEL index="2" value="$007A clear" />
+   <LABEL index="3" value="$0079 clear" />
+   <LABEL index="4" value="$007C clear" />
+   <LABEL index="5" value="$007B clear" />
+   <LABEL index="6" value="$007D clear" />
+   <LABEL index="7" value="$0080 clear" />
+   <LABEL index="8" value="$0084 clear" />
+   <LABEL index="9" value="$0088 clear" />
+   <LABEL index="10" value="$0087 clear" />
+   <LABEL index="11" value="$008A clear" />
+   <LABEL index="12" value="$0089 clear" />
+  </XDFAXIS>
+  <XDFAXIS id="z">
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x2FB5" mmedelementsizebits="8" mmedrowcount="13" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
+   <units />
+   <decimalpl>0</decimalpl>
+   <outputtype>3</outputtype>
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+  </XDFAXIS>
+ </XDFTABLE>
+ <XDFTABLE uniqueid="0x24D" flags="0x0">
   <title>CondList2FF1</title>
   <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $2FF1</description>
   <CATEGORYMEM index="0" category="8" />
@@ -11941,7 +12538,189 @@
    </MATH>
   </XDFAXIS>
  </XDFTABLE>
- <XDFTABLE uniqueid="0x241" flags="0x0">
+ <XDFTABLE uniqueid="0x24E" flags="0x0">
+  <title>CondList3057</title>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $3057</description>
+  <CATEGORYMEM index="0" category="8" />
+  <XDFAXIS id="x" uniqueid="0x0">
+   <units />
+   <indexcount>4</indexcount>
+   <outputtype>4</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+   <LABEL index="0" value="addr hi" />
+   <LABEL index="1" value="addr lo" />
+   <LABEL index="2" value="test" />
+   <LABEL index="3" value="mask" />
+  </XDFAXIS>
+  <XDFAXIS id="y" uniqueid="0x0">
+   <units />
+   <indexcount>12</indexcount>
+   <outputtype>4</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+   <LABEL index="0" value="$0078 clear" />
+   <LABEL index="1" value="$007A clear" />
+   <LABEL index="2" value="$0079 clear" />
+   <LABEL index="3" value="$007C clear" />
+   <LABEL index="4" value="$007B clear" />
+   <LABEL index="5" value="$007D clear" />
+   <LABEL index="6" value="$0084 clear" />
+   <LABEL index="7" value="$0083 clear" />
+   <LABEL index="8" value="$0086 clear" />
+   <LABEL index="9" value="$0088 clear" />
+   <LABEL index="10" value="$008A clear" />
+   <LABEL index="11" value="$0089 clear" />
+  </XDFAXIS>
+  <XDFAXIS id="z">
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x3058" mmedelementsizebits="8" mmedrowcount="12" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
+   <units />
+   <decimalpl>0</decimalpl>
+   <outputtype>3</outputtype>
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+  </XDFAXIS>
+ </XDFTABLE>
+ <XDFTABLE uniqueid="0x24F" flags="0x0">
+  <title>CondList30A8</title>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $30A8</description>
+  <CATEGORYMEM index="0" category="8" />
+  <XDFAXIS id="x" uniqueid="0x0">
+   <units />
+   <indexcount>4</indexcount>
+   <outputtype>4</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+   <LABEL index="0" value="addr hi" />
+   <LABEL index="1" value="addr lo" />
+   <LABEL index="2" value="test" />
+   <LABEL index="3" value="mask" />
+  </XDFAXIS>
+  <XDFAXIS id="y" uniqueid="0x0">
+   <units />
+   <indexcount>7</indexcount>
+   <outputtype>4</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+   <LABEL index="0" value="MonStatusMisfire clear" />
+   <LABEL index="1" value="MonStatusPurge clear" />
+   <LABEL index="2" value="MonStatusO2Heaters clear" />
+   <LABEL index="3" value="MonStatusEgrFlow clear" />
+   <LABEL index="4" value="VacLeakFlags clear" />
+   <LABEL index="5" value="BatteryTemp above" />
+   <LABEL index="6" value="Baro above" />
+  </XDFAXIS>
+  <XDFAXIS id="z">
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x30A9" mmedelementsizebits="8" mmedrowcount="7" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
+   <units />
+   <decimalpl>0</decimalpl>
+   <outputtype>3</outputtype>
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+  </XDFAXIS>
+ </XDFTABLE>
+ <XDFTABLE uniqueid="0x250" flags="0x0">
+  <title>CondList310E</title>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $310E</description>
+  <CATEGORYMEM index="0" category="8" />
+  <XDFAXIS id="x" uniqueid="0x0">
+   <units />
+   <indexcount>4</indexcount>
+   <outputtype>4</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+   <LABEL index="0" value="addr hi" />
+   <LABEL index="1" value="addr lo" />
+   <LABEL index="2" value="test" />
+   <LABEL index="3" value="mask" />
+  </XDFAXIS>
+  <XDFAXIS id="y" uniqueid="0x0">
+   <units />
+   <indexcount>12</indexcount>
+   <outputtype>4</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+   <LABEL index="0" value="$0078 clear" />
+   <LABEL index="1" value="$007A clear" />
+   <LABEL index="2" value="$0079 clear" />
+   <LABEL index="3" value="$007C clear" />
+   <LABEL index="4" value="$007B clear" />
+   <LABEL index="5" value="$007D clear" />
+   <LABEL index="6" value="$0084 clear" />
+   <LABEL index="7" value="$0083 clear" />
+   <LABEL index="8" value="$0086 clear" />
+   <LABEL index="9" value="$0088 clear" />
+   <LABEL index="10" value="$008A clear" />
+   <LABEL index="11" value="$0089 clear" />
+  </XDFAXIS>
+  <XDFAXIS id="z">
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x310F" mmedelementsizebits="8" mmedrowcount="12" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
+   <units />
+   <decimalpl>0</decimalpl>
+   <outputtype>3</outputtype>
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+  </XDFAXIS>
+ </XDFTABLE>
+ <XDFTABLE uniqueid="0x251" flags="0x0">
+  <title>CondList315F</title>
+  <description>Condition list for ConditionTable: per row RAM offset (2 bytes), test (0 = mask bits clear, 2 = all set, 4 = unsigned value strictly above, 6 = unsigned value strictly below), mask or threshold. $315F</description>
+  <CATEGORYMEM index="0" category="8" />
+  <XDFAXIS id="x" uniqueid="0x0">
+   <units />
+   <indexcount>4</indexcount>
+   <outputtype>4</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+   <LABEL index="0" value="addr hi" />
+   <LABEL index="1" value="addr lo" />
+   <LABEL index="2" value="test" />
+   <LABEL index="3" value="mask" />
+  </XDFAXIS>
+  <XDFAXIS id="y" uniqueid="0x0">
+   <units />
+   <indexcount>7</indexcount>
+   <outputtype>4</outputtype>
+   <DALINK index="0" />
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+   <LABEL index="0" value="MonStatusMisfire clear" />
+   <LABEL index="1" value="MonStatusPurge clear" />
+   <LABEL index="2" value="MonStatusO2Heaters clear" />
+   <LABEL index="3" value="MonStatusEgrFlow clear" />
+   <LABEL index="4" value="VacLeakFlags clear" />
+   <LABEL index="5" value="BatteryTemp above" />
+   <LABEL index="6" value="Baro above" />
+  </XDFAXIS>
+  <XDFAXIS id="z">
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x3160" mmedelementsizebits="8" mmedrowcount="7" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
+   <units />
+   <decimalpl>0</decimalpl>
+   <outputtype>3</outputtype>
+   <MATH equation="X">
+    <VAR id="X" />
+   </MATH>
+  </XDFAXIS>
+ </XDFTABLE>
+ <XDFTABLE uniqueid="0x252" flags="0x0">
   <title>FaultTable</title>
   <description>Fault attributes: id, trigger count, blink code, attributes, bit mask, byte offset, P-code (BCD), 2 spare bytes $3505</description>
   <CATEGORYMEM index="0" category="13" />
@@ -12191,7 +12970,7 @@
    </MATH>
   </XDFAXIS>
  </XDFTABLE>
- <XDFTABLE uniqueid="0x242" flags="0x0">
+ <XDFTABLE uniqueid="0x253" flags="0x0">
   <title>FuelSenderVoltageCorrectionFilteredPath</title>
   <description>CAL-UNITS-15: signed flag $20; corrected battery byte $0317 input, signed result adds/subtracts from fuel sender ADC $0328 with saturation 0..255 before $3D59 lookup and $046B publication. $3D41, 2D; inputs: BatteryVolts2</description>
   <CATEGORYMEM index="0" category="1" />
@@ -12227,7 +13006,7 @@
    </MATH>
   </XDFAXIS>
  </XDFTABLE>
- <XDFTABLE uniqueid="0x243" flags="0x0">
+ <XDFTABLE uniqueid="0x254" flags="0x0">
   <title>FuelSenderVoltageCorrectionPrimaryPath</title>
   <description>CAL-UNITS-15: signed flag $20; corrected battery byte $0317 input, signed result adds/subtracts from fuel sender ADC $0328 with saturation 0..255 before $3D65 lookup and $046C publication. $3D4D, 2D; inputs: BatteryVolts2</description>
   <CATEGORYMEM index="0" category="1" />
@@ -12263,7 +13042,7 @@
    </MATH>
   </XDFAXIS>
  </XDFTABLE>
- <XDFTABLE uniqueid="0x244" flags="0x0">
+ <XDFTABLE uniqueid="0x255" flags="0x0">
   <title>FuelSenderCurve2</title>
   <description>Corrected analog input FuelSenderRaw to FuelLevelScaled (read by the flex-fuel learning) (same role as 05293190AC $32C9, same code around the read) $3D59, 2D; inputs: FuelSenderAdcRaw; result of Lookup2D; #$FF</description>
   <CATEGORYMEM index="0" category="1" />
@@ -12299,7 +13078,7 @@
    </MATH>
   </XDFAXIS>
  </XDFTABLE>
- <XDFTABLE uniqueid="0x245" flags="0x0">
+ <XDFTABLE uniqueid="0x256" flags="0x0">
   <title>FuelSenderCurve</title>
   <description>Corrected analog input FuelSenderRaw to FuelSenderScaled (filtered into FuelSenderFiltered) (same role as 05293190AC $32D5, same code around the read) $3D65, 2D; inputs: FuelSenderAdcRaw; result of Lookup2D; #$FF</description>
   <CATEGORYMEM index="0" category="1" />
@@ -12335,7 +13114,7 @@
    </MATH>
   </XDFAXIS>
  </XDFTABLE>
- <XDFTABLE uniqueid="0x246" flags="0x0">
+ <XDFTABLE uniqueid="0x257" flags="0x0">
   <title>VssCheckVacuumRpm</title>
   <description>Vehicle speed sensor check (VssMonitor, P0500): manifold vacuum limit against engine rpm (closed throttle, P/N, warm) $3D8E, 2D; inputs: EngineRpm</description>
   <CATEGORYMEM index="0" category="8" />
@@ -12371,7 +13150,7 @@
    </MATH>
   </XDFAXIS>
  </XDFTABLE>
- <XDFTABLE uniqueid="0x247" flags="0x0">
+ <XDFTABLE uniqueid="0x258" flags="0x0">
   <title>KnockSensorSignalMinRpm</title>
   <description>A/B: lower unsigned filtered knock-signal diagnostic threshold versus EngineRpm; stored in KnockSensorSignalMin. A filtered value below this or at/above KnockSignalMax enters fault qualification. Not a retard angle. $3DAD, 2D; inputs: EngineRpm</description>
   <CATEGORYMEM index="0" category="11" />
@@ -12407,7 +13186,7 @@
    </MATH>
   </XDFAXIS>
  </XDFTABLE>
- <XDFTABLE uniqueid="0x248" flags="0x0">
+ <XDFTABLE uniqueid="0x259" flags="0x0">
   <title>MapLimpFromThrottle</title>
   <description>Substitute MAP from the throttle position when the MAP sensor has failed $3DCD, 2D; inputs: ?; Throttle</description>
   <CATEGORYMEM index="0" category="1" />
@@ -12443,7 +13222,7 @@
    </MATH>
   </XDFAXIS>
  </XDFTABLE>
- <XDFTABLE uniqueid="0x249" flags="0x0">
+ <XDFTABLE uniqueid="0x25A" flags="0x0">
   <title>ThermistorCold</title>
   <description>CAL-UNITS-15: same seven-point bytes as Family A. ECT/IAT range selected by $0812 bits 3/4; Mode 01 PID05/0F subtract $58 from output, saturating at zero; internal T=C+128 confirmed from PID C=A-40. $4024, 2D; inputs: CoolantRaw; AirTempRaw; ?</description>
   <CATEGORYMEM index="0" category="1" />
@@ -12479,7 +13258,7 @@
    </MATH>
   </XDFAXIS>
  </XDFTABLE>
- <XDFTABLE uniqueid="0x24A" flags="0x0">
+ <XDFTABLE uniqueid="0x25B" flags="0x0">
   <title>ThermistorHot</title>
   <description>CAL-UNITS-15: identical four-point Family A hot-range curve; same ECT/IAT range and diagnostic conversion as $4024. Physical resistance/pull-up transfer still requires bench. $4034, 2D; inputs: CoolantRaw; AirTempRaw</description>
   <CATEGORYMEM index="0" category="1" />
@@ -12515,7 +13294,7 @@
    </MATH>
   </XDFAXIS>
  </XDFTABLE>
- <XDFTABLE uniqueid="0x24B" flags="0x0">
+ <XDFTABLE uniqueid="0x25C" flags="0x0">
   <title>BatteryTempDefaultCurve</title>
   <description>CAL-SCALARS-16: exact ROM $403E..$4053 header 0A 80, ten unsigned ADC pairs; input $0316, output battery-temperature state $0315 at reset and BatteryTempInputs. EEPROM byte $0099 and running $3DE1 gate select alternative $4054. QspiWaitIdle does not alter X; QspiCommandInit preserves X/K. Physical temperature encoding not separately qualified. $403E, 2D; inputs: ?</description>
   <CATEGORYMEM index="0" category="1" />
@@ -12551,7 +13330,7 @@
    </MATH>
   </XDFAXIS>
  </XDFTABLE>
- <XDFTABLE uniqueid="0x24C" flags="0x0">
+ <XDFTABLE uniqueid="0x25D" flags="0x0">
   <title>BatteryTempAlternateCurve</title>
   <description>CAL-UNITS-15: raw ADC $0316, result used in $0315 battery-temperature path at reset and BatteryTempInputs; seven-point curve identical to reference. Retain raw until separate battery temperature encoding is qualified. $4054, 2D; inputs: BatteryTempAdcRaw</description>
   <CATEGORYMEM index="0" category="1" />
@@ -12587,7 +13366,7 @@
    </MATH>
   </XDFAXIS>
  </XDFTABLE>
- <XDFTABLE uniqueid="0x24D" flags="0x0">
+ <XDFTABLE uniqueid="0x25E" flags="0x0">
   <title>ResetCoolantInit</title>
   <description>At reset: IdleRpmRefStart against start coolant temperature; read here with another input than in 05293190AC, so the x unit is not carried $4064, 2D; inputs: BatteryTemp; $39,Z; #$98</description>
   <CATEGORYMEM index="0" category="4" />
@@ -12623,7 +13402,7 @@
    </MATH>
   </XDFAXIS>
  </XDFTABLE>
- <XDFTABLE uniqueid="0x24E" flags="0x0">
+ <XDFTABLE uniqueid="0x25F" flags="0x0">
   <title>AcSensorCurve</title>
   <description>A/C sensor (probably refrigerant pressure): ADC AcSensorRaw to AcSensor; read at Reset and in AcPressureSensor. Carried over as FlexLearnEthanolCurve before 2026-12-20 $4070, 2D; inputs: AcSensorRaw</description>
   <CATEGORYMEM index="0" category="1" />
@@ -12659,7 +13438,7 @@
    </MATH>
   </XDFAXIS>
  </XDFTABLE>
- <XDFTABLE uniqueid="0x24F" flags="0x0">
+ <XDFTABLE uniqueid="0x260" flags="0x0">
   <title>FlexEthanolCurve</title>
   <description>Flex-fuel: learned ratio to ethanol content (0-170) (same role as 05293190AC $70A1, same code around the read) $407C, 2D; inputs: TBA</description>
   <CATEGORYMEM index="0" category="5" />
@@ -12695,7 +13474,7 @@
    </MATH>
   </XDFAXIS>
  </XDFTABLE>
- <XDFTABLE uniqueid="0x250" flags="0x0">
+ <XDFTABLE uniqueid="0x261" flags="0x0">
   <title>FlexEthanolScaleCurve</title>
   <description>Flex fuel: FlexEthanol (sensor reading) to FlexEthanolScaled, the ethanol position used by the fuel and spark tables; read at Reset and in FlexSensorCheck. Carried over as AcSensorCurve before 2026-12-20 $4088, 2D; inputs: FlexEthanol; ?; #$AA</description>
   <CATEGORYMEM index="0" category="5" />
@@ -12731,7 +13510,7 @@
    </MATH>
   </XDFAXIS>
  </XDFTABLE>
- <XDFTABLE uniqueid="0x251" flags="0x0">
+ <XDFTABLE uniqueid="0x262" flags="0x0">
   <title>CrankEthanolScale</title>
   <description>Cranking: flex-fuel ethanol content to row position of CrankEthanolCoolant $4094, 2D; inputs: FlexEthanol</description>
   <CATEGORYMEM index="0" category="5" />
@@ -12767,7 +13546,7 @@
    </MATH>
   </XDFAXIS>
  </XDFTABLE>
- <XDFTABLE uniqueid="0x252" flags="0x0">
+ <XDFTABLE uniqueid="0x263" flags="0x0">
   <title>DwellRpmScale</title>
   <description>Rpm to column position of DwellTime $409C, 2D; inputs: EngineRpm</description>
   <CATEGORYMEM index="0" category="6" />
@@ -12803,7 +13582,7 @@
    </MATH>
   </XDFAXIS>
  </XDFTABLE>
- <XDFTABLE uniqueid="0x253" flags="0x0">
+ <XDFTABLE uniqueid="0x264" flags="0x0">
   <title>DwellVoltsScale</title>
   <description>Battery voltage to row position of DwellTime $40B0, 2D; inputs: BatteryVolts2</description>
   <CATEGORYMEM index="0" category="6" />
@@ -12839,7 +13618,7 @@
    </MATH>
   </XDFAXIS>
  </XDFTABLE>
- <XDFTABLE uniqueid="0x254" flags="0x0">
+ <XDFTABLE uniqueid="0x265" flags="0x0">
   <title>DwellTime</title>
   <description>Coil dwell against battery voltage and rpm (both as positions) $40C4, 3Dn; inputs: LDAA IND8, Y</description>
   <CATEGORYMEM index="0" category="6" />
@@ -12889,7 +13668,7 @@
    </MATH>
   </XDFAXIS>
  </XDFTABLE>
- <XDFTABLE uniqueid="0x255" flags="0x0">
+ <XDFTABLE uniqueid="0x266" flags="0x0">
   <title>CoolantSparkMapScale</title>
   <description>MAP to row position of CoolantSparkMap $4118, 2D; inputs: Map</description>
   <CATEGORYMEM index="0" category="6" />
@@ -12925,7 +13704,7 @@
    </MATH>
   </XDFAXIS>
  </XDFTABLE>
- <XDFTABLE uniqueid="0x256" flags="0x0">
+ <XDFTABLE uniqueid="0x267" flags="0x0">
   <title>WarmupMapScaleClosed</title>
   <description>MAP to row position of WarmupMapCoolantClosed; families A/B only, used while ThrottleState bits 7 and 0 are clear (throttle closed and not idle; 05293190AC has no such pair) $412A, 2D; inputs: Map</description>
   <CATEGORYMEM index="0" category="5" />
@@ -12961,7 +13740,7 @@
    </MATH>
   </XDFAXIS>
  </XDFTABLE>
- <XDFTABLE uniqueid="0x257" flags="0x0">
+ <XDFTABLE uniqueid="0x268" flags="0x0">
   <title>RpmCurveV0C4A</title>
   <description>Engine rpm (high byte) to RpmCurveValue; all points 255 in the reference image $4136, 2D; inputs: LDD</description>
   <CATEGORYMEM index="0" category="1" />
@@ -12997,7 +13776,7 @@
    </MATH>
   </XDFAXIS>
  </XDFTABLE>
- <XDFTABLE uniqueid="0x258" flags="0x0">
+ <XDFTABLE uniqueid="0x269" flags="0x0">
   <title>IdleEnrichEthanolScale</title>
   <description>Flex-fuel ethanol content to row position of IdleEnrichEthanolAirTemp $4142, 2D; inputs: FlexEthanol; $0707</description>
   <CATEGORYMEM index="0" category="5" />
@@ -13033,7 +13812,7 @@
    </MATH>
   </XDFAXIS>
  </XDFTABLE>
- <XDFTABLE uniqueid="0x259" flags="0x0">
+ <XDFTABLE uniqueid="0x26A" flags="0x0">
   <title>PurgeFuelRpm</title>
   <description>CAL-SEMANTICS-13: relocated from 04887050 $42C2; byte-identical curve. EngineRpm high byte enters Lookup2D at $0F850, result staged at $01F0,Z for normalized $140F lookup. Source context and previous exact-ROM relocation evidence; physical behavior not separately tested. $42B6, 2D; inputs: EngineRpm</description>
   <CATEGORYMEM index="0" category="10" />
@@ -13069,7 +13848,7 @@
    </MATH>
   </XDFAXIS>
  </XDFTABLE>
- <XDFTABLE uniqueid="0x25A" flags="0x0">
+ <XDFTABLE uniqueid="0x26B" flags="0x0">
   <title>PurgeFuelMapScale</title>
   <description>CAL-SEMANTICS-13: relocated from $42CC. MAP raw byte enters Lookup2D at $0F860, then supplies row input to Lookup3DNorm $140F. Reference kPa conversion not independently qualified for this ROM. $42C0, 2D; inputs: Map</description>
   <CATEGORYMEM index="0" category="10" />
@@ -13105,7 +13884,7 @@
    </MATH>
   </XDFAXIS>
  </XDFTABLE>
- <XDFTABLE uniqueid="0x25B" flags="0x0">
+ <XDFTABLE uniqueid="0x26C" flags="0x0">
   <title>IacFieldDutyScale</title>
   <description>CAL-SEMANTICS-13: relocated from $4333. RAM $0682,Z input, lookup at $0BFFA/$0C07C feeds $2044/$2109 3D maps. Prior exact-ROM curve equivalence; physical generator-duty interpretation remains inherited. $4327, 2D; inputs: FieldDuty</description>
   <CATEGORYMEM index="0" category="7" />
@@ -13141,7 +13920,7 @@
    </MATH>
   </XDFAXIS>
  </XDFTABLE>
- <XDFTABLE uniqueid="0x25C" flags="0x0">
+ <XDFTABLE uniqueid="0x26D" flags="0x0">
   <title>IacBaroScale</title>
   <description>CAL-SEMANTICS-13: relocated from $433F. BARO raw byte enters Lookup2D at $0BF80/$0C0D4, supplies row positions to $218C/$21B5 maps. Prior exact-ROM curve equivalence; reference kPa conversion not independently qualified. $4333, 2D; inputs: Baro</description>
   <CATEGORYMEM index="0" category="7" />
@@ -13177,7 +13956,7 @@
    </MATH>
   </XDFAXIS>
  </XDFTABLE>
- <XDFTABLE uniqueid="0x25D" flags="0x0">
+ <XDFTABLE uniqueid="0x26E" flags="0x0">
   <title>EventTimingLimit</title>
   <description>Output-compare set-up in the GPT IC1 interrupt: limit against SparkAdvanceD11 compared with RefPeriodLow $51E1, 2D; inputs: SparkAdvanceD11</description>
   <CATEGORYMEM index="0" category="14" />
@@ -13213,7 +13992,7 @@
    </MATH>
   </XDFAXIS>
  </XDFTABLE>
- <XDFTABLE uniqueid="0x25E" flags="0x0">
+ <XDFTABLE uniqueid="0x26F" flags="0x0">
   <title>FuelEventOffset</title>
   <description>FuelEventCalc: Lookup2D of FuelEventOffsetIn ($059A); stock column 0..2 added to FuelEventCylFactor * CylinderIndex to index 12-byte per-cylinder table at $51E7. $51F3, 2D; inputs: $059A</description>
   <CATEGORYMEM index="0" category="5" />
@@ -13249,196 +14028,196 @@
    </MATH>
   </XDFAXIS>
  </XDFTABLE>
- <XDFFLAG uniqueid="0x25F" flags="0x0">
+ <XDFFLAG uniqueid="0x270" flags="0x0">
   <title>Options031D bit $01 Variant gate used by CcdTransmit L14B7A, QspiOutputStatus and diagnostic output tests</title>
   <description>Variant gate used by CcdTransmit L14B7A, QspiOutputStatus and diagnostic output tests; exact hardware meaning not established Stock ROM option $031D mask $01.</description>
   <CATEGORYMEM index="0" category="15" />
   <EMBEDDEDDATA mmedaddress="0x31D" mmedelementsizebits="8" />
   <mask>0x01</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x260" flags="0x0">
+ <XDFFLAG uniqueid="0x271" flags="0x0">
   <title>Options031E bit $10 Second downstream oxygen channel configuration gate</title>
   <description>Second downstream oxygen channel configuration gate Stock ROM option $031E mask $10.</description>
   <CATEGORYMEM index="0" category="15" />
   <EMBEDDEDDATA mmedaddress="0x31E" mmedelementsizebits="8" />
   <mask>0x10</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x261" flags="0x0">
+ <XDFFLAG uniqueid="0x272" flags="0x0">
   <title>Options031E bit $20 First downstream oxygen channel configuration gate</title>
   <description>First downstream oxygen channel configuration gate Stock ROM option $031E mask $20.</description>
   <CATEGORYMEM index="0" category="15" />
   <EMBEDDEDDATA mmedaddress="0x31E" mmedelementsizebits="8" />
   <mask>0x20</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x262" flags="0x0">
+ <XDFFLAG uniqueid="0x273" flags="0x0">
   <title>Options031E bit $40 Second upstream oxygen channel configuration gate</title>
   <description>Second upstream oxygen channel configuration gate Stock ROM option $031E mask $40.</description>
   <CATEGORYMEM index="0" category="15" />
   <EMBEDDEDDATA mmedaddress="0x31E" mmedelementsizebits="8" />
   <mask>0x40</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x263" flags="0x0">
+ <XDFFLAG uniqueid="0x274" flags="0x0">
   <title>Options031E bit $80 First upstream oxygen channel configuration gate</title>
   <description>First upstream oxygen channel configuration gate Stock ROM option $031E mask $80.</description>
   <CATEGORYMEM index="0" category="15" />
   <EMBEDDEDDATA mmedaddress="0x31E" mmedelementsizebits="8" />
   <mask>0x80</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x264" flags="0x0">
+ <XDFFLAG uniqueid="0x275" flags="0x0">
   <title>Options0321 bit $20 GearStateUpdate selects L1187A when set</title>
   <description>GearStateUpdate selects L1187A when set; Options0324 bit 6 also selects this path Stock ROM option $0321 mask $20.</description>
   <CATEGORYMEM index="0" category="15" />
   <EMBEDDEDDATA mmedaddress="0x321" mmedelementsizebits="8" />
   <mask>0x20</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x265" flags="0x0">
+ <XDFFLAG uniqueid="0x276" flags="0x0">
   <title>Options0323 bit $04 SurgeControl option gate</title>
   <description>SurgeControl option gate: clear bypasses selected path Stock ROM option $0323 mask $04.</description>
   <CATEGORYMEM index="0" category="15" />
   <EMBEDDEDDATA mmedaddress="0x323" mmedelementsizebits="8" />
   <mask>0x04</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x266" flags="0x0">
+ <XDFFLAG uniqueid="0x277" flags="0x0">
   <title>Options0323 bit $08 FuelCutControl speed limiter option gate</title>
   <description>FuelCutControl speed limiter option gate Stock ROM option $0323 mask $08.</description>
   <CATEGORYMEM index="0" category="15" />
   <EMBEDDEDDATA mmedaddress="0x323" mmedelementsizebits="8" />
   <mask>0x08</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x267" flags="0x0">
+ <XDFFLAG uniqueid="0x278" flags="0x0">
   <title>Options0323 bit $80 EventSparkControl and EventCorrections option gate</title>
   <description>EventSparkControl and EventCorrections option gate; clear bypasses option-gated event correction, not ordinary ignition Stock ROM option $0323 mask $80.</description>
   <CATEGORYMEM index="0" category="15" />
   <EMBEDDEDDATA mmedaddress="0x323" mmedelementsizebits="8" />
   <mask>0x80</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x268" flags="0x0">
+ <XDFFLAG uniqueid="0x279" flags="0x0">
   <title>Options0324 bit $01 Flex fuel option gate</title>
   <description>Flex fuel option gate; clear bypasses controlled shutdown flex write Stock ROM option $0324 mask $01.</description>
   <CATEGORYMEM index="0" category="15" />
   <EMBEDDEDDATA mmedaddress="0x324" mmedelementsizebits="8" />
   <mask>0x01</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x269" flags="0x0">
+ <XDFFLAG uniqueid="0x27A" flags="0x0">
   <title>Options0324 bit $20 KnockEnrichment option gate</title>
   <description>KnockEnrichment option gate Stock ROM option $0324 mask $20.</description>
   <CATEGORYMEM index="0" category="15" />
   <EMBEDDEDDATA mmedaddress="0x324" mmedelementsizebits="8" />
   <mask>0x20</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x26A" flags="0x0">
+ <XDFFLAG uniqueid="0x27B" flags="0x0">
   <title>Options0324 bit $40 GearStateUpdate selects L1187A when set</title>
   <description>GearStateUpdate selects L1187A when set Stock ROM option $0324 mask $40.</description>
   <CATEGORYMEM index="0" category="15" />
   <EMBEDDEDDATA mmedaddress="0x324" mmedelementsizebits="8" />
   <mask>0x40</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x26B" flags="0x0">
+ <XDFFLAG uniqueid="0x27C" flags="0x0">
   <title>Options0325 bit $01 TipInSparkControl branch selector</title>
   <description>TipInSparkControl branch selector Stock ROM option $0325 mask $01.</description>
   <CATEGORYMEM index="0" category="15" />
   <EMBEDDEDDATA mmedaddress="0x325" mmedelementsizebits="8" />
   <mask>0x01</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x26C" flags="0x0">
+ <XDFFLAG uniqueid="0x27D" flags="0x0">
   <title>Options0325 bit $02 FinishFuelPulse branch selector</title>
   <description>FinishFuelPulse branch selector Stock ROM option $0325 mask $02.</description>
   <CATEGORYMEM index="0" category="15" />
   <EMBEDDEDDATA mmedaddress="0x325" mmedelementsizebits="8" />
   <mask>0x02</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x26D" flags="0x0">
+ <XDFFLAG uniqueid="0x27E" flags="0x0">
   <title>Options0325 bit $20 Manual-transmission bypass in GearStateUpdate and park-neutral monitors</title>
   <description>Manual-transmission bypass in GearStateUpdate and park-neutral monitors Stock ROM option $0325 mask $20.</description>
   <CATEGORYMEM index="0" category="15" />
   <EMBEDDEDDATA mmedaddress="0x325" mmedelementsizebits="8" />
   <mask>0x20</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x26E" flags="0x0">
+ <XDFFLAG uniqueid="0x27F" flags="0x0">
   <title>Options0326 bit $01 FanRelayControl branch selector</title>
   <description>FanRelayControl branch selector Stock ROM option $0326 mask $01.</description>
   <CATEGORYMEM index="0" category="15" />
   <EMBEDDEDDATA mmedaddress="0x326" mmedelementsizebits="8" />
   <mask>0x01</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x26F" flags="0x0">
+ <XDFFLAG uniqueid="0x280" flags="0x0">
   <title>Options0326 bit $10 CamCrankRelation option gate</title>
   <description>CamCrankRelation option gate Stock ROM option $0326 mask $10.</description>
   <CATEGORYMEM index="0" category="15" />
   <EMBEDDEDDATA mmedaddress="0x326" mmedelementsizebits="8" />
   <mask>0x10</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x270" flags="0x0">
+ <XDFFLAG uniqueid="0x281" flags="0x0">
   <title>Options0326 bit $20 O2CrossCheck option gate</title>
   <description>O2CrossCheck option gate Stock ROM option $0326 mask $20.</description>
   <CATEGORYMEM index="0" category="15" />
   <EMBEDDEDDATA mmedaddress="0x326" mmedelementsizebits="8" />
   <mask>0x20</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x271" flags="0x0">
+ <XDFFLAG uniqueid="0x282" flags="0x0">
   <title>Options0326 bit $80 IdleFlareCheck skip option</title>
   <description>IdleFlareCheck skip option Stock ROM option $0326 mask $80.</description>
   <CATEGORYMEM index="0" category="15" />
   <EMBEDDEDDATA mmedaddress="0x326" mmedelementsizebits="8" />
   <mask>0x80</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x272" flags="0x0">
+ <XDFFLAG uniqueid="0x283" flags="0x0">
   <title>Options0329 bit $01 EgrMonitorTask option gate</title>
   <description>EgrMonitorTask option gate Stock ROM option $0329 mask $01.</description>
   <CATEGORYMEM index="0" category="15" />
   <EMBEDDEDDATA mmedaddress="0x329" mmedelementsizebits="8" />
   <mask>0x01</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x273" flags="0x0">
+ <XDFFLAG uniqueid="0x284" flags="0x0">
   <title>Options0329 bit $02 O2HeaterMonitor option gate</title>
   <description>O2HeaterMonitor option gate Stock ROM option $0329 mask $02.</description>
   <CATEGORYMEM index="0" category="15" />
   <EMBEDDEDDATA mmedaddress="0x329" mmedelementsizebits="8" />
   <mask>0x02</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x274" flags="0x0">
+ <XDFFLAG uniqueid="0x285" flags="0x0">
   <title>Options0329 bit $08 PurgeFlowTest option branch, also part of combined entry mask 28</title>
   <description>PurgeFlowTest option branch, also part of combined entry mask 28 Stock ROM option $0329 mask $08.</description>
   <CATEGORYMEM index="0" category="15" />
   <EMBEDDEDDATA mmedaddress="0x329" mmedelementsizebits="8" />
   <mask>0x08</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x275" flags="0x0">
+ <XDFFLAG uniqueid="0x286" flags="0x0">
   <title>Options0329 bit $10 CatMonitorBank1 option gate</title>
   <description>CatMonitorBank1 option gate Stock ROM option $0329 mask $10.</description>
   <CATEGORYMEM index="0" category="15" />
   <EMBEDDEDDATA mmedaddress="0x329" mmedelementsizebits="8" />
   <mask>0x10</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x276" flags="0x0">
+ <XDFFLAG uniqueid="0x287" flags="0x0">
   <title>Options0329 bit $20 PurgeFlowTest option branch, also part of combined entry mask 28</title>
   <description>PurgeFlowTest option branch, also part of combined entry mask 28 Stock ROM option $0329 mask $20.</description>
   <CATEGORYMEM index="0" category="15" />
   <EMBEDDEDDATA mmedaddress="0x329" mmedelementsizebits="8" />
   <mask>0x20</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x277" flags="0x0">
+ <XDFFLAG uniqueid="0x288" flags="0x0">
   <title>Options032A bit $80 LdpMonitor, LdpCircuitCheck and OutputTestLdp option gate</title>
   <description>LdpMonitor, LdpCircuitCheck and OutputTestLdp option gate Stock ROM option $032A mask $80.</description>
   <CATEGORYMEM index="0" category="15" />
   <EMBEDDEDDATA mmedaddress="0x32A" mmedelementsizebits="8" />
   <mask>0x80</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x278" flags="0x0">
+ <XDFFLAG uniqueid="0x289" flags="0x0">
   <title>Options032B bit $40 PnSwitchMonitor and PnSwitchMonitor2 option gate</title>
   <description>PnSwitchMonitor and PnSwitchMonitor2 option gate Stock ROM option $032B mask $40.</description>
   <CATEGORYMEM index="0" category="15" />
   <EMBEDDEDDATA mmedaddress="0x32B" mmedelementsizebits="8" />
   <mask>0x40</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x279" flags="0x0">
+ <XDFFLAG uniqueid="0x28A" flags="0x0">
   <title>Options032C bit $02 VssMonitor and BrakeSwitchMonitor option gate</title>
   <description>VssMonitor and BrakeSwitchMonitor option gate Stock ROM option $032C mask $02.</description>
   <CATEGORYMEM index="0" category="15" />
   <EMBEDDEDDATA mmedaddress="0x32C" mmedelementsizebits="8" />
   <mask>0x02</mask>
  </XDFFLAG>
- <XDFCONSTANT uniqueid="0x27A" flags="0x0">
+ <XDFCONSTANT uniqueid="0x28B" flags="0x0">
   <title>MtvCoolantMin</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Manifold tune valve: coolant at or above this value (at WOT) for the rpm switching; exact stock bytes 6E. Source-qualified; no changed calibration or physical measurement. $0365</description>
   <CATEGORYMEM index="0" category="14" />
@@ -13450,7 +14229,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x27B" flags="0x0">
+ <XDFCONSTANT uniqueid="0x28C" flags="0x0">
   <title>IacHotCoolantMin</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Coolant above which the hot-engine IAC handling of IdleTargetControl applies; exact stock bytes F1. Source-qualified; no changed calibration or physical measurement. $03D0</description>
   <CATEGORYMEM index="0" category="7" />
@@ -13462,7 +14241,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x27C" flags="0x0">
+ <XDFCONSTANT uniqueid="0x28D" flags="0x0">
   <title>FanIdleRpmMax</title>
   <description>CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Fan at idle (FanIdleState): engine rpm below this value; exact stock bytes 6D. Source-qualified; no changed calibration or physical measurement. $03D3</description>
   <CATEGORYMEM index="0" category="16" />
@@ -13474,7 +14253,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x27D" flags="0x0">
+ <XDFCONSTANT uniqueid="0x28E" flags="0x0">
   <title>AcLaunchCutRpmMax</title>
   <description>CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: A/C cut-out 2: below this engine rpm; exact stock bytes 5E. Source-qualified; no changed calibration or physical measurement. $0411</description>
   <CATEGORYMEM index="0" category="17" />
@@ -13486,7 +14265,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x27E" flags="0x0">
+ <XDFCONSTANT uniqueid="0x28F" flags="0x0">
   <title>HotRestartCoolantMin</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Coolant at or above which EngineStateFlags bit 4 (warm engine for the per-event fuel) sets; exact stock bytes 58. Source-qualified; no changed calibration or physical measurement. $0541</description>
   <CATEGORYMEM index="0" category="4" />
@@ -13498,7 +14277,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x27F" flags="0x0">
+ <XDFCONSTANT uniqueid="0x290" flags="0x0">
   <title>FuelEventCoolantMax</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Per-event fuel: the coolant correction of FuelEventCalc applies below this coolant; exact stock bytes 84. Source-qualified; no changed calibration or physical measurement. $0597</description>
   <CATEGORYMEM index="0" category="5" />
@@ -13510,7 +14289,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x280" flags="0x0">
+ <XDFCONSTANT uniqueid="0x291" flags="0x0">
   <title>HotStartCoolantMin</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Reset: coolant at or above this value (with air at or above HotStartAirMin) sets StartFlags bit 3; exact stock bytes FF. Source-qualified; no changed calibration or physical measurement. $0658</description>
   <CATEGORYMEM index="0" category="4" />
@@ -13522,7 +14301,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x281" flags="0x0">
+ <XDFCONSTANT uniqueid="0x292" flags="0x0">
   <title>HotStartAirMin</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Reset: air temperature at or above this value for StartFlags bit 3; exact stock bytes FF. Source-qualified; no changed calibration or physical measurement. $0659</description>
   <CATEGORYMEM index="0" category="4" />
@@ -13534,7 +14313,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x282" flags="0x0">
+ <XDFCONSTANT uniqueid="0x293" flags="0x0">
   <title>IdleFuelRpmMax</title>
   <description>CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Idle enrichment (IdleEnrichment): below this engine rpm; exact stock bytes FF. Source-qualified; no changed calibration or physical measurement. $065A</description>
   <CATEGORYMEM index="0" category="5" />
@@ -13546,7 +14325,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x283" flags="0x0">
+ <XDFCONSTANT uniqueid="0x294" flags="0x0">
   <title>TipInRpmMax</title>
   <description>CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Tip-in fuel runs below this engine rpm (closed throttle start); exact stock bytes 55. Source-qualified; no changed calibration or physical measurement. $06EE</description>
   <CATEGORYMEM index="0" category="5" />
@@ -13558,7 +14337,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x284" flags="0x0">
+ <XDFCONSTANT uniqueid="0x295" flags="0x0">
   <title>DecelRampRpmMin</title>
   <description>CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Decel fuel reduction: below this rpm the ramp starts at DecelRampMin; exact stock bytes 77. Source-qualified; no changed calibration or physical measurement. $0E58</description>
   <CATEGORYMEM index="0" category="5" />
@@ -13570,7 +14349,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x285" flags="0x0">
+ <XDFCONSTANT uniqueid="0x296" flags="0x0">
   <title>WotEnrichCoolantMin</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: WOT time enrichment runs at or above this coolant; exact stock bytes FF. Source-qualified; no changed calibration or physical measurement. $0F44</description>
   <CATEGORYMEM index="0" category="5" />
@@ -13582,7 +14361,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x286" flags="0x0">
+ <XDFCONSTANT uniqueid="0x297" flags="0x0">
   <title>WotEnrichRpmMin</title>
   <description>CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: WOT time enrichment runs at or above this engine rpm; exact stock bytes FF. Source-qualified; no changed calibration or physical measurement. $0F45</description>
   <CATEGORYMEM index="0" category="5" />
@@ -13594,7 +14373,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x287" flags="0x0">
+ <XDFCONSTANT uniqueid="0x298" flags="0x0">
   <title>KnockFuelCoolantMin</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Knock enrichment: runs at or above this coolant temperature; exact stock bytes FF. Source-qualified; no changed calibration or physical measurement. $0F5B</description>
   <CATEGORYMEM index="0" category="11" />
@@ -13606,7 +14385,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x288" flags="0x0">
+ <XDFCONSTANT uniqueid="0x299" flags="0x0">
   <title>DecelLeanRpmMin</title>
   <description>CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Decel enleanment runs at or above this engine rpm; exact stock bytes 19. Source-qualified; no changed calibration or physical measurement. $0F6D</description>
   <CATEGORYMEM index="0" category="5" />
@@ -13618,7 +14397,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x289" flags="0x0">
+ <XDFCONSTANT uniqueid="0x29A" flags="0x0">
   <title>Rev Limit Resume (DriveFlags.5 set)</title>
   <description>Resumes fueling below this threshold when DriveFlags bit 5 is set. The byte also has other code references. $10F8</description>
   <CATEGORYMEM index="0" category="5" />
@@ -13630,7 +14409,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x28A" flags="0x0">
+ <XDFCONSTANT uniqueid="0x29B" flags="0x0">
   <title>Rev Limit Cut (DriveFlags.5 set)</title>
   <description>Starts the RPM fuel cut above this threshold when DriveFlags bit 5 is set $10F9</description>
   <CATEGORYMEM index="0" category="5" />
@@ -13642,7 +14421,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x28B" flags="0x0">
+ <XDFCONSTANT uniqueid="0x29C" flags="0x0">
   <title>Rev Limit Resume (DriveFlags.5 clear)</title>
   <description>Resumes fueling below this threshold when DriveFlags bit 5 is clear. The byte also has other code references. $10FA</description>
   <CATEGORYMEM index="0" category="5" />
@@ -13654,7 +14433,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x28C" flags="0x0">
+ <XDFCONSTANT uniqueid="0x29D" flags="0x0">
   <title>Rev Limit Cut (DriveFlags.5 clear)</title>
   <description>Starts the RPM fuel cut above this threshold when DriveFlags bit 5 is clear $10FB</description>
   <CATEGORYMEM index="0" category="5" />
@@ -13666,7 +14445,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x28D" flags="0x0">
+ <XDFCONSTANT uniqueid="0x29E" flags="0x0">
   <title>IdleFlareCoolantMin</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Idle flare flags: coolant at or above this value; exact stock bytes FF. Source-qualified; no changed calibration or physical measurement. $1195</description>
   <CATEGORYMEM index="0" category="7" />
@@ -13678,7 +14457,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x28E" flags="0x0">
+ <XDFCONSTANT uniqueid="0x29F" flags="0x0">
   <title>O2DelayCoolantMax</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Closed loop: below this coolant the entry delay O2DelayCold is used; exact stock bytes CD. Source-qualified; no changed calibration or physical measurement. $11AD</description>
   <CATEGORYMEM index="0" category="9" />
@@ -13690,7 +14469,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x28F" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2A0" flags="0x0">
   <title>ThermostatCoolant</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Coolant the warm-up monitor waits for (also the closed-loop coolant limit); exact stock bytes 82. Source-qualified; no changed calibration or physical measurement. $11E6</description>
   <CATEGORYMEM index="0" category="8" />
@@ -13702,7 +14481,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x290" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2A1" flags="0x0">
   <title>PurgeCoolantMin</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Purge runs at or above this coolant temperature; exact stock bytes 90. Source-qualified; no changed calibration or physical measurement. $1389</description>
   <CATEGORYMEM index="0" category="10" />
@@ -13714,7 +14493,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x291" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2A2" flags="0x0">
   <title>FuelEventCoolantMin</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Per-event fuel (FuelEventSchedule): runs above this coolant with the throttle not closed; exact stock bytes C2. Source-qualified; no changed calibration or physical measurement. $1463</description>
   <CATEGORYMEM index="0" category="5" />
@@ -13726,7 +14505,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x292" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2A3" flags="0x0">
   <title>HotEngineCoolantMin</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Hot-engine enrichment runs at or above this coolant; exact stock bytes FF. Source-qualified; no changed calibration or physical measurement. $1484</description>
   <CATEGORYMEM index="0" category="5" />
@@ -13738,7 +14517,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x293" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2A4" flags="0x0">
   <title>HotEngineRpmMin</title>
   <description>CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Hot-engine enrichment runs at or above this engine rpm; exact stock bytes FF. Source-qualified; no changed calibration or physical measurement. $1485</description>
   <CATEGORYMEM index="0" category="5" />
@@ -13750,7 +14529,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x294" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2A5" flags="0x0">
   <title>TipInAirTempMin</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Tip-in retard runs above this air temperature (with calibration bit Options0330 bit 5); exact stock bytes A0. Source-qualified; no changed calibration or physical measurement. $19AC</description>
   <CATEGORYMEM index="0" category="6" />
@@ -13762,7 +14541,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x295" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2A6" flags="0x0">
   <title>TipInCoolantMin</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Tip-in retard runs above this coolant temperature; exact stock bytes D2. Source-qualified; no changed calibration or physical measurement. $19AD</description>
   <CATEGORYMEM index="0" category="6" />
@@ -13774,7 +14553,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x296" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2A7" flags="0x0">
   <title>TipInAirTempMinKnock</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: As TipInAirTempMin while a knock retard is applied; exact stock bytes A0. Source-qualified; no changed calibration or physical measurement. $19C9</description>
   <CATEGORYMEM index="0" category="6" />
@@ -13786,7 +14565,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x297" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2A8" flags="0x0">
   <title>TipInCoolantMinKnock</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: As TipInCoolantMin while a knock retard is applied; exact stock bytes D2. Source-qualified; no changed calibration or physical measurement. $19CA</description>
   <CATEGORYMEM index="0" category="6" />
@@ -13798,7 +14577,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x298" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2A9" flags="0x0">
   <title>O2 spark trim window, upper limit</title>
   <description>The O2 spark trim tables are read only while the short-term trim is below this value (signed compare) $1A4E</description>
   <CATEGORYMEM index="0" category="6" />
@@ -13810,7 +14589,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x299" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2AA" flags="0x0">
   <title>O2 spark trim window, lower limit</title>
   <description>The O2 spark trim tables are read only while the short-term trim is above this value (signed compare) $1A4F</description>
   <CATEGORYMEM index="0" category="6" />
@@ -13822,7 +14601,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x29A" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2AB" flags="0x0">
   <title>SparkHookCoolantMin</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Spark hook (SparkHook, bit Options0338 bit 5): coolant at or above this value; exact stock bytes 58. Source-qualified; no changed calibration or physical measurement. $1ADA</description>
   <CATEGORYMEM index="0" category="6" />
@@ -13834,7 +14613,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x29B" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2AC" flags="0x0">
   <title>SurgeCoolantMin</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Driveline surge spark control runs above this coolant temperature; exact stock bytes C2. Source-qualified; no changed calibration or physical measurement. $1BC1</description>
   <CATEGORYMEM index="0" category="6" />
@@ -13846,7 +14625,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x29C" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2AD" flags="0x0">
   <title>KnockLearnCoolantMin</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Knock noise learning and the knock retard limit run above this coolant temperature; exact stock bytes A6. Source-qualified; no changed calibration or physical measurement. $1C61</description>
   <CATEGORYMEM index="0" category="11" />
@@ -13858,7 +14637,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x29D" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2AE" flags="0x0">
   <title>KnockLearnAirTempMax</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Knock noise learning runs below this air temperature; exact stock bytes C7. Source-qualified; no changed calibration or physical measurement. $1C74</description>
   <CATEGORYMEM index="0" category="11" />
@@ -13870,7 +14649,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x29E" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2AF" flags="0x0">
   <title>KnockRetardMaxRpmMin</title>
   <description>CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Below this rpm KnockRetardMaxCalc returns zero; at or above, evaluate the throttle/rpm2 gates after coolant qualification.; exact stock bytes 20. Source-qualified; no changed calibration or physical measurement. $1CAF</description>
   <CATEGORYMEM index="0" category="11" />
@@ -13882,7 +14661,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x29F" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2B0" flags="0x0">
   <title>KnockCoolantMin</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: KnockRetardMaxCalc returns zero below this coolant threshold; equality passes this gate. Other callers not reclassified.; exact stock bytes A6. Source-qualified; no changed calibration or physical measurement. $1CD8</description>
   <CATEGORYMEM index="0" category="11" />
@@ -13894,7 +14673,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2A0" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2B1" flags="0x0">
   <title>IacAcOffHoldAdder</title>
   <description>A/C clutch off kick: added to IacShiftTimer after |steps| x 0.64 (descriptor +$06) $1EEF</description>
   <CATEGORYMEM index="0" category="7" />
@@ -13906,7 +14685,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2A1" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2B2" flags="0x0">
   <title>IacAcOnHoldAdder</title>
   <description>A/C clutch on kick: added to IacShiftTimer after |steps| x 0.64 (descriptor +$06) $1EF2</description>
   <CATEGORYMEM index="0" category="7" />
@@ -13918,7 +14697,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2A2" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2B3" flags="0x0">
   <title>IacAcOnScale</title>
   <description>A/C clutch on kick (IacShiftKick): multiplier of the IacAcOnSteps result, /256 (descriptor +$04) $1F16</description>
   <CATEGORYMEM index="0" category="7" />
@@ -13930,7 +14709,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2A3" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2B4" flags="0x0">
   <title>IacAcOffScale</title>
   <description>A/C clutch off kick (IacShiftKick): multiplier of the IacAcOffSteps result, /256 (descriptor +$04) $1F17</description>
   <CATEGORYMEM index="0" category="7" />
@@ -13942,7 +14721,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2A4" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2B5" flags="0x0">
   <title>IacGearCoolantMax</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Gear-change IAC: coolant below which the IacGearTimeCoolant tables and the time counter IacGearTime apply; exact stock bytes 69. Source-qualified; no changed calibration or physical measurement. $1F42</description>
   <CATEGORYMEM index="0" category="7" />
@@ -13954,7 +14733,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2A5" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2B6" flags="0x0">
   <title>ShiftIdleCoolantMin</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Shift into P/N: coolant above which ShiftIdleDelayCoolant applies; exact stock bytes FF. Source-qualified; no changed calibration or physical measurement. $1F43</description>
   <CATEGORYMEM index="0" category="7" />
@@ -13966,7 +14745,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2A6" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2B7" flags="0x0">
   <title>IacRollCoolantMin</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Rolling IAC target: below this coolant the IacLearned value is used instead; exact stock bytes A6. Source-qualified; no changed calibration or physical measurement. $2068</description>
   <CATEGORYMEM index="0" category="7" />
@@ -13978,7 +14757,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2A7" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2B8" flags="0x0">
   <title>IdleStableCoolantMin</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Idle state flags (IdleStateFlags): stable idle needs coolant above this value; exact stock bytes CD. Source-qualified; no changed calibration or physical measurement. $216B</description>
   <CATEGORYMEM index="0" category="7" />
@@ -13990,7 +14769,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2A8" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2B9" flags="0x0">
   <title>SpeedCtlRpmJumpMinRpm</title>
   <description>CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Speed control rpm-jump check: engine rpm at or above this value; exact stock bytes 26 00. Source-qualified; no changed calibration or physical measurement. $2303</description>
   <CATEGORYMEM index="0" category="12" />
@@ -14002,7 +14781,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2A9" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2BA" flags="0x0">
   <title>MonSteadyCoolantMin</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Steady-state condition: coolant above this value; exact stock bytes CD. Source-qualified; no changed calibration or physical measurement. $244A</description>
   <CATEGORYMEM index="0" category="8" />
@@ -14014,7 +14793,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2AA" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2BB" flags="0x0">
   <title>MonSteadyRpmMin</title>
   <description>CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Steady-state condition (CamCrankRelation, P1390): first rpm window, engine rpm above this value; exact stock bytes 12. Source-qualified; no changed calibration or physical measurement. $244F</description>
   <CATEGORYMEM index="0" category="8" />
@@ -14026,7 +14805,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2AB" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2BC" flags="0x0">
   <title>VacLeakRpmMin</title>
   <description>CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Vacuum-leak check: engine rpm at or above this value; exact stock bytes 3E. Source-qualified; no changed calibration or physical measurement. $248E</description>
   <CATEGORYMEM index="0" category="8" />
@@ -14038,7 +14817,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2AC" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2BD" flags="0x0">
   <title>VacLeakRecoverRpmMax</title>
   <description>CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Vacuum leak monitor: after a fault, rpm below this value off idle counts towards clearing the rpm limit; exact stock bytes 1F. Source-qualified; no changed calibration or physical measurement. $248F</description>
   <CATEGORYMEM index="0" category="8" />
@@ -14050,7 +14829,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2AD" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2BE" flags="0x0">
   <title>ExpectedMapRpmMin</title>
   <description>CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: MAP/throttle rationality runs above this engine rpm; exact stock bytes 2F. Source-qualified; no changed calibration or physical measurement. $2491</description>
   <CATEGORYMEM index="0" category="8" />
@@ -14062,7 +14841,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2AE" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2BF" flags="0x0">
   <title>O2MonCoolantMin</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: O2 sensor monitor at idle: coolant at or above this value; exact stock bytes B1. Source-qualified; no changed calibration or physical measurement. $2531</description>
   <CATEGORYMEM index="0" category="8" />
@@ -14074,7 +14853,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2AF" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2C0" flags="0x0">
   <title>MisfireIdleCoolantMax</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Idle hold-off branch: coolant up to this value; exact stock bytes D0. Source-qualified; no changed calibration or physical measurement. $26D4</description>
   <CATEGORYMEM index="0" category="8" />
@@ -14086,7 +14865,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2B0" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2C1" flags="0x0">
   <title>ChargeMonRpmMin</title>
   <description>CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Charging monitor: engine rpm at or above this value; exact stock bytes 24. Source-qualified; no changed calibration or physical measurement. $3DBB</description>
   <CATEGORYMEM index="0" category="8" />
