@@ -1,0 +1,47 @@
+{
+ "_comment": "Hand bit texts for 05269833AH (2026-12-22): bits whose layout differs from 05293190AC, found by tools/flag_xref.py --all and checked against the code. tools/port.py merges them onto the reference texts.",
+ "BusMsgFlags": {
+  "1": "not used in 05269833AH: no instruction touches it (05293190AC: bus message $B2 sent: answer awaited (BusTxStart, Irq4BusHandler))",
+  "2": "not used in 05269833AH: no instruction touches it (05293190AC: bus receive acknowledged (BusRxAck))"
+ },
+ "EgrFlags2": {
+  "2": "not used in 05269833AH: no instruction touches it (05293190AC: EGR position monitor allowed: no catalyst or O2 response monitor running (EgrPositionMonitor))",
+  "4": "not used in 05269833AH: no instruction touches it (05293190AC: EGR position tracking error (EgrPositionMonitor))",
+  "7": "not used in 05269833AH: no instruction touches it (05293190AC: EGR position tracking result being counted (EgrPositionMonitor))",
+  "6": "P0404 tracking count $058D stepped once for this enable period (EgrPositionMonitor: up while |EgrPosError| is at or above $49DC after the $058C delay, down while it is below; P0404 fails when the count reaches $49DE); cleared with bit 5 when the monitor conditions are not met",
+  "5": "P0404 zero-position count $0B53 stepped once for this enable period (EgrPositionMonitor: up while EgrZeroFlags bit 7 is set, failing when it reaches $05FE, otherwise down); cleared with bit 6"
+ },
+ "EgrZeroFlags": {
+  "2": "not used in 05269833AH: no instruction touches it (05293190AC: EGR zero check running (EgrZeroCheck); EgrPositionMonitor waits for it)"
+ },
+ "EventSparkFlags": {
+  "6": "not used in 05269833AH: no instruction touches it (05293190AC: per-event spark state B, set with bit 2 (the opposite of bit 7); reported on the bus)",
+  "7": "not used in 05269833AH: no instruction touches it (05293190AC: per-event spark state A, set with bit 3 by Isr_GPT_IC4OC5 when SwitchInputs2 bit 5 is set; reported on the bus)",
+  "0": "not used in 05269833AH: no instruction touches it (05293190AC: input capture 4 edge was the first kind (TCTL2 bit 7 clear) (Isr_GPT_IC4OC5))",
+  "3": "per-event spark state A: Isr_GPT_IC4OC5 sets it and clears bit 2 when SwitchInputs2 bit 5 is set; EventCorrections, EventSparkControl, SpeedDampControl and MisfireTransient read it and it is reported on the bus (BusTxSparkEvent, BusTxSparkStatus); 05293190AC keeps this state in bit 7",
+  "2": "per-event spark state B, the opposite of bit 3 (Isr_GPT_IC4OC5 sets it and clears bit 3); read and reported like bit 3; 05293190AC keeps this state in bit 6"
+ },
+ "IoDriver6E": {
+  "7": "not used in 05269833AH: no instruction touches it (05293190AC: driver status, checked by HardwareCheck)"
+ },
+ "O2MonFlags": {
+  "4": "P0160 test result handed to ObdFaultReport: set = failed (pending bit in MonFlags09E); O2CheckEnable does not test it in 05269833AH (it tests ObdPriorFailO2 bit 4 instead)",
+  "5": "P0140 test result handed to ObdFaultReport: set = failed (pending bit in MonFlags09E); O2CheckEnable does not test it in 05269833AH (it tests ObdPriorFailO2 bit 5 instead)"
+ },
+ "PciRxFlags": {
+  "1": "not used in 05269833AH: no instruction touches it (05293190AC: per-event spark change to report (Isr_GPT_IC4OC5))",
+  "2": "not used in 05269833AH: no instruction touches it (05293190AC: spark status message pending, second copy)",
+  "3": "not used in 05269833AH: no instruction touches it (05293190AC: spark status message pending, first copy (Isr_GPT_IC4OC5, CamSignalCheck))",
+  "4": "not used in 05269833AH: no instruction touches it (05293190AC: PCI service: three seconds since key-on passed (PciService); SkimState reads it)"
+ },
+ "PurgeFlags2": {
+  "5": "not used in 05269833AH: no instruction touches it (05293190AC: purge reset since the last start (PurgeReset; cleared at stall))"
+ },
+ "PurgeFlowTestFlags2": {
+  "6": "not used in 05269833AH: no instruction touches it (05293190AC: purge test restore delay running: closed loop waits (PurgeFlowTest, ClosedLoopManager))"
+ },
+ "SystemFlags945": {
+  "2": "not used in 05269833AH: no instruction touches it (05293190AC: switch inputs to be collected at the end of the QSPI frame (QspiService))",
+  "0": "PCI poll pending at the end of the QSPI transfer: Sub_31E2C sets it after it has enabled the bus timer interrupt (IoIrqEnable bit 11, PciFlags bit 6) and, with IoCtl13 bit 3, sent the QSPI frame at $10D2; QspiService clears it at the end of the transfer and calls Sub_31E2C again; Sub_31DB4 clears it (05293190AC: PCI frame timer running, PciTimeoutRestart)"
+ }
+}

@@ -176,4 +176,16 @@ it (neon 3d8d8c2, 66102e9 and the family C commit after them):
   that O2MonitorB and O2IdleMonitor request through their descriptor masks; bits 3-0 are not used on A/B.
   A duplicated "QSPI driver bit" phrase was removed from the ControlFlags943 bit 2 / ControlFlags944 bit 5
   texts.
+  05269833AH (2026-12-22): $065B/$065C are ObdRec65B/Tcc65C as in the reference (TccMonitor tests and
+  sets $065C bit 7 and MonitorFlagsClear clears both bytes with the same code; the carried names
+  EgrPosMonFlags2/EgrMonFlags2 were wrong). LdpFlags3 stays: the reference LDP routine has an extra test of
+  LdpPurgeTestFlags bit 4 that 05269833AH lacks, which the aligned-code probe had paired with the
+  neighbouring LdpFlags3 test. The bits that `tools/flag_xref.py --all` reported for this image now have
+  their own texts in annotations/hand/05269833AH/bits.json: EventSparkFlags bits 3/2 hold the per-event spark
+  states A/B (bits 7/6 in the reference); EgrFlags2 bits 6/5 are the step-once flags of the simpler P0404
+  EgrPositionMonitor; SystemFlags945 bit 0 is a PCI poll pending at the end of the QSPI transfer; O2CheckEnable
+  tests ObdPriorFailO2 bits 4/5 instead of O2MonFlags bits 4/5; the bits no instruction touches here
+  (BusMsgFlags 1/2, EgrFlags2 2/4/7, EgrZeroFlags 2, EventSparkFlags 0/6/7, IoDriver6E 7, PciRxFlags 1-4,
+  PurgeFlags2 5, PurgeFlowTestFlags2 6, SystemFlags945 2) are marked as not used. The cross-check reports
+  none of these items any more.
 Every image rebuilds byte for byte. Comments and operand names only.

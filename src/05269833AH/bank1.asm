@@ -2430,7 +2430,7 @@ L11918:
 ;---------------------------------------------------------------------------------------------------
 EventCorrections:
         BRCLR   >Options0337,#$80,L119A0                 ; bit 7: per-event spark on (EventSparkOn); also the cam signal handling (Isr_GPT_IC4OC5, CamSignalCheck)
-        BRCLR   >EventSparkFlags,Z,#$0C,L119A0           ; bit 3: pairs with bit 7 (EventCorrections, EventSparkControl, SpeedDampControl); bit 2: pairs with bit 6 (EventCorrections, EventSparkControl, SpeedDampControl)
+        BRCLR   >EventSparkFlags,Z,#$0C,L119A0           ; bit 3: per-event spark state A: Isr_GPT_IC4OC5 sets it and clears bit 2 when SwitchInputs2 bit 5 is set; EventCorrections, EventSparkControl, SpeedDampControl and MisfireTransient read it and it is reported on the bus (BusTxSparkEvent, BusTxSparkStatus); 05293190AC keeps this state in bit 7; bit 2: per-event spark state B, the opposite of bit 3 (Isr_GPT_IC4OC5 sets it and clears bit 3); read and reported like bit 3; 05293190AC keeps this state in bit 6
         LDAB    >EventSparkPeriodA,Z
         BEQ     L11938
         TST     >EventSparkTimer,Z
@@ -2508,7 +2508,7 @@ L119E4:
         STAA    >EventSpark,Z
         BNE     L11A0A
 L11A06:
-        BCLR    >EventSparkFlags,Z,#$0C                  ; bit 3: pairs with bit 7 (EventCorrections, EventSparkControl, SpeedDampControl); bit 2: pairs with bit 6 (EventCorrections, EventSparkControl, SpeedDampControl)
+        BCLR    >EventSparkFlags,Z,#$0C                  ; bit 3: per-event spark state A: Isr_GPT_IC4OC5 sets it and clears bit 2 when SwitchInputs2 bit 5 is set; EventCorrections, EventSparkControl, SpeedDampControl and MisfireTransient read it and it is reported on the bus (BusTxSparkEvent, BusTxSparkStatus); 05293190AC keeps this state in bit 7; bit 2: per-event spark state B, the opposite of bit 3 (Isr_GPT_IC4OC5 sets it and clears bit 3); read and reported like bit 3; 05293190AC keeps this state in bit 6
 L11A0A:
         TST     >SpeedCtlRpmJumpTimer,Z
         LBNE    L11B64
@@ -14937,7 +14937,7 @@ L1DB7A:
 EventSparkControl:
         BRCLR   >Options0337,#$80,L1DC12                 ; bit 7: per-event spark on (EventSparkOn); also the cam signal handling (Isr_GPT_IC4OC5, CamSignalCheck)
         BRCLR   >EventSparkFlags,Z,#$10,L1DBE0           ; bit 4: per-event spark restart: timers cleared (Isr_GPT_IC4OC5); EventSparkControl reads it
-        BRCLR   >EventSparkFlags,Z,#$04,L1DBB4           ; bit 2: pairs with bit 6 (EventCorrections, EventSparkControl, SpeedDampControl)
+        BRCLR   >EventSparkFlags,Z,#$04,L1DBB4           ; bit 2: per-event spark state B, the opposite of bit 3 (Isr_GPT_IC4OC5 sets it and clears bit 3); read and reported like bit 3; 05293190AC keeps this state in bit 6
         LDAA    >ThrottleAboveClosed,Z
         LDX     #EventSparkThrottle
         JSR     Lookup2D
@@ -14953,7 +14953,7 @@ L1DBAE:
         STAA    >EventSpark,Z
         BRA     L1DC12
 L1DBB4:
-        BRCLR   >EventSparkFlags,Z,#$08,L1DC12           ; bit 3: pairs with bit 7 (EventCorrections, EventSparkControl, SpeedDampControl)
+        BRCLR   >EventSparkFlags,Z,#$08,L1DC12           ; bit 3: per-event spark state A: Isr_GPT_IC4OC5 sets it and clears bit 2 when SwitchInputs2 bit 5 is set; EventCorrections, EventSparkControl, SpeedDampControl and MisfireTransient read it and it is reported on the bus (BusTxSparkEvent, BusTxSparkStatus); 05293190AC keeps this state in bit 7
         LDAA    >ThrottleAboveClosed,Z
         LDX     #EventSparkThrottle2
         JSR     Lookup2D
@@ -14986,7 +14986,7 @@ L1DC02:
         BNE     L1DC12
         TST     >EventSparkPeriodA,Z
         BNE     L1DC12
-        BCLR    >EventSparkFlags,Z,#$0C                  ; bit 3: pairs with bit 7 (EventCorrections, EventSparkControl, SpeedDampControl); bit 2: pairs with bit 6 (EventCorrections, EventSparkControl, SpeedDampControl)
+        BCLR    >EventSparkFlags,Z,#$0C                  ; bit 3: per-event spark state A: Isr_GPT_IC4OC5 sets it and clears bit 2 when SwitchInputs2 bit 5 is set; EventCorrections, EventSparkControl, SpeedDampControl and MisfireTransient read it and it is reported on the bus (BusTxSparkEvent, BusTxSparkStatus); 05293190AC keeps this state in bit 7; bit 2: per-event spark state B, the opposite of bit 3 (Isr_GPT_IC4OC5 sets it and clears bit 3); read and reported like bit 3; 05293190AC keeps this state in bit 6
 L1DC12:
         ANDP    #$FF1F
         RTS
@@ -14997,8 +14997,8 @@ L1DC12:
 ;---------------------------------------------------------------------------------------------------
 SpeedDampControl:
         BRCLR   >Options0337,#$40,L1DE30                 ; bit 6: speed damping spark on (SpeedDampOn)
-        BRSET   >EventSparkFlags,Z,#$08,L1DCC0           ; bit 3: pairs with bit 7 (EventCorrections, EventSparkControl, SpeedDampControl)
-        BRSET   >EventSparkFlags,Z,#$04,L1DCC0           ; bit 2: pairs with bit 6 (EventCorrections, EventSparkControl, SpeedDampControl)
+        BRSET   >EventSparkFlags,Z,#$08,L1DCC0           ; bit 3: per-event spark state A: Isr_GPT_IC4OC5 sets it and clears bit 2 when SwitchInputs2 bit 5 is set; EventCorrections, EventSparkControl, SpeedDampControl and MisfireTransient read it and it is reported on the bus (BusTxSparkEvent, BusTxSparkStatus); 05293190AC keeps this state in bit 7
+        BRSET   >EventSparkFlags,Z,#$04,L1DCC0           ; bit 2: per-event spark state B, the opposite of bit 3 (Isr_GPT_IC4OC5 sets it and clears bit 3); read and reported like bit 3; 05293190AC keeps this state in bit 6
         BRSET   >ObdPriorFailSwitch,Z,#$10,L1DC9C        ; bit 4: P0500 failed once, fault not reported yet: a second failure reports it (two-trip logic in ObdFaultReport, result bit in SwitchMonFlags); cleared by a pass and by MonitorFlagsClear
         BRCLR   >EquipmentFlags,Z,#$20,L1DC4A            ; bit 5: automatic transmission: calibration bit $032E.5, or the transmission module seen on the bus
         BRSET   >BusModuleFlags,Z,#$02,L1DC4A            ; bit 1: body/transmission bus message timed out (BodyBusTimeout); cleared by each received message
@@ -15252,7 +15252,7 @@ L1DE86:
         CMPA    $1FD0
         BCS     L1DE9E
         BCLR    >EventSparkFlags2,Z,#$20                 ; bit 5: cleared by CamSignalCheck
-        BCLR    >EventSparkFlags,Z,#$1C                  ; bit 4: per-event spark restart: timers cleared (Isr_GPT_IC4OC5); EventSparkControl reads it; bit 3: pairs with bit 7 (EventCorrections, EventSparkControl, SpeedDampControl); bit 2: pairs with bit 6 (EventCorrections, EventSparkControl, SpeedDampControl)
+        BCLR    >EventSparkFlags,Z,#$1C                  ; bit 4: per-event spark restart: timers cleared (Isr_GPT_IC4OC5); EventSparkControl reads it; bit 3: per-event spark state A: Isr_GPT_IC4OC5 sets it and clears bit 2 when SwitchInputs2 bit 5 is set; EventCorrections, EventSparkControl, SpeedDampControl and MisfireTransient read it and it is reported on the bus (BusTxSparkEvent, BusTxSparkStatus); 05293190AC keeps this state in bit 7; bit 2: per-event spark state B, the opposite of bit 3 (Isr_GPT_IC4OC5 sets it and clears bit 3); read and reported like bit 3; 05293190AC keeps this state in bit 6
         CMPA    #$FF
         BEQ     L1DEA2
 L1DE9E:

@@ -9963,8 +9963,8 @@ BitCollectMaps:
         dc.b    $09,$42,$01,$10                          ; out bit 4 <- FanBusFlags & $01 (fan request on the bus (BusTempFlag, output test))
         dc.b    $04,$03,$08,$08                          ; out bit 3 <- SpeedCtlFlags & $08 (driver override: throttle past SpeedCtlOverrideMargin (SpeedCtlControl))
         dc.b    $08,$57,$40,$03                          ; out bit 1 <- EventSparkFlags2 & $40 (input capture 4 edge of the second kind seen (Isr_GPT_IC4OC5); reported on the bus)
-        dc.b    $08,$56,$08,$02                          ; out bit 1 <- EventSparkFlags & $08 (pairs with bit 7 (EventCorrections, EventSparkControl, SpeedDampControl))
-        dc.b    $08,$56,$04,$01                          ; out bit 0 <- EventSparkFlags & $04 (pairs with bit 6 (EventCorrections, EventSparkControl, SpeedDampControl))
+        dc.b    $08,$56,$08,$02                          ; out bit 1 <- EventSparkFlags & $08 (per-event spark state A: Isr_GPT_IC4OC5 sets it and clears bit 2 when SwitchInputs2 bit 5 is set; EventCorrections, EventSparkControl, SpeedDampControl and MisfireTransient read it and it is reported on the bus (BusTxSparkEvent, BusTxSparkStatus); 05293190AC keeps this state in bit 7)
+        dc.b    $08,$56,$04,$01                          ; out bit 0 <- EventSparkFlags & $04 (per-event spark state B, the opposite of bit 3 (Isr_GPT_IC4OC5 sets it and clears bit 3); read and reported like bit 3; 05293190AC keeps this state in bit 6)
 ; map 23 ($741B): used by BusStatusBytes
         dc.b    $00,$00,$00,$80                          ; unused
         dc.b    $00,$00,$00,$40                          ; unused
@@ -9981,8 +9981,8 @@ BitCollectMaps:
         dc.b    $09,$42,$01,$10                          ; out bit 4 <- FanBusFlags & $01 (fan request on the bus (BusTempFlag, output test))
         dc.b    $00,$00,$00,$08                          ; unused
         dc.b    $08,$57,$40,$03                          ; out bit 1 <- EventSparkFlags2 & $40 (input capture 4 edge of the second kind seen (Isr_GPT_IC4OC5); reported on the bus)
-        dc.b    $08,$56,$08,$02                          ; out bit 1 <- EventSparkFlags & $08 (pairs with bit 7 (EventCorrections, EventSparkControl, SpeedDampControl))
-        dc.b    $08,$56,$04,$01                          ; out bit 0 <- EventSparkFlags & $04 (pairs with bit 6 (EventCorrections, EventSparkControl, SpeedDampControl))
+        dc.b    $08,$56,$08,$02                          ; out bit 1 <- EventSparkFlags & $08 (per-event spark state A: Isr_GPT_IC4OC5 sets it and clears bit 2 when SwitchInputs2 bit 5 is set; EventCorrections, EventSparkControl, SpeedDampControl and MisfireTransient read it and it is reported on the bus (BusTxSparkEvent, BusTxSparkStatus); 05293190AC keeps this state in bit 7)
+        dc.b    $08,$56,$04,$01                          ; out bit 0 <- EventSparkFlags & $04 (per-event spark state B, the opposite of bit 3 (Isr_GPT_IC4OC5 sets it and clears bit 3); read and reported like bit 3; 05293190AC keeps this state in bit 6)
 ; map 25 ($745B)
         dc.b    $00,$00,$00,$80                          ; unused
         dc.b    $00,$00,$00,$40                          ; unused
@@ -11247,8 +11247,8 @@ L089E4:
 L08A04:
         BRCLR   >SwitchInputs2,Z,#$20,L08A68             ; bit 5: park/neutral switch (gear state, starter cut, park/neutral monitor)
         BCLR    >Ic4Flags,Z,#$10
-        BSET    >EventSparkFlags,Z,#$08                  ; bit 3: pairs with bit 7 (EventCorrections, EventSparkControl, SpeedDampControl)
-        BCLR    >EventSparkFlags,Z,#$04                  ; bit 2: pairs with bit 6 (EventCorrections, EventSparkControl, SpeedDampControl)
+        BSET    >EventSparkFlags,Z,#$08                  ; bit 3: per-event spark state A: Isr_GPT_IC4OC5 sets it and clears bit 2 when SwitchInputs2 bit 5 is set; EventCorrections, EventSparkControl, SpeedDampControl and MisfireTransient read it and it is reported on the bus (BusTxSparkEvent, BusTxSparkStatus); 05293190AC keeps this state in bit 7
+        BCLR    >EventSparkFlags,Z,#$04                  ; bit 2: per-event spark state B, the opposite of bit 3 (Isr_GPT_IC4OC5 sets it and clears bit 3); read and reported like bit 3; 05293190AC keeps this state in bit 6
         BCLR    >EventSparkFlags2,Z,#$50                 ; bit 6: input capture 4 edge of the second kind seen (Isr_GPT_IC4OC5); reported on the bus; bit 4: per-event spark state from the park/neutral switch (Isr_GPT_IC4OC5); EventSparkControl reads it
         LDAB    #$00
         TBXK
@@ -11262,13 +11262,13 @@ L08A24:
 L08A34:
         BCLR    >Ic4Flags,Z,#$10
         BCLR    >EventSparkFlags2,Z,#$01                 ; bit 0: input capture 4 edge pending (Isr_GPT_IC4OC5)
-        BCLR    >EventSparkFlags,Z,#$0C                  ; bit 3: pairs with bit 7 (EventCorrections, EventSparkControl, SpeedDampControl); bit 2: pairs with bit 6 (EventCorrections, EventSparkControl, SpeedDampControl)
+        BCLR    >EventSparkFlags,Z,#$0C                  ; bit 3: per-event spark state A: Isr_GPT_IC4OC5 sets it and clears bit 2 when SwitchInputs2 bit 5 is set; EventCorrections, EventSparkControl, SpeedDampControl and MisfireTransient read it and it is reported on the bus (BusTxSparkEvent, BusTxSparkStatus); 05293190AC keeps this state in bit 7; bit 2: per-event spark state B, the opposite of bit 3 (Isr_GPT_IC4OC5 sets it and clears bit 3); read and reported like bit 3; 05293190AC keeps this state in bit 6
         LBRA    L08BB6
 L08A44:
         BRCLR   >SwitchInputs2,Z,#$20,L08A68             ; bit 5: park/neutral switch (gear state, starter cut, park/neutral monitor)
         BCLR    >Ic4Flags,Z,#$10
-        BSET    >EventSparkFlags,Z,#$04                  ; bit 2: pairs with bit 6 (EventCorrections, EventSparkControl, SpeedDampControl)
-        BCLR    >EventSparkFlags,Z,#$08                  ; bit 3: pairs with bit 7 (EventCorrections, EventSparkControl, SpeedDampControl)
+        BSET    >EventSparkFlags,Z,#$04                  ; bit 2: per-event spark state B, the opposite of bit 3 (Isr_GPT_IC4OC5 sets it and clears bit 3); read and reported like bit 3; 05293190AC keeps this state in bit 6
+        BCLR    >EventSparkFlags,Z,#$08                  ; bit 3: per-event spark state A: Isr_GPT_IC4OC5 sets it and clears bit 2 when SwitchInputs2 bit 5 is set; EventCorrections, EventSparkControl, SpeedDampControl and MisfireTransient read it and it is reported on the bus (BusTxSparkEvent, BusTxSparkStatus); 05293190AC keeps this state in bit 7
         BSET    >EventSparkFlags2,Z,#$10                 ; bit 4: per-event spark state from the park/neutral switch (Isr_GPT_IC4OC5); EventSparkControl reads it
         BCLR    >EventSparkFlags2,Z,#$40                 ; bit 6: input capture 4 edge of the second kind seen (Isr_GPT_IC4OC5); reported on the bus
         LDAB    #$00
@@ -11312,7 +11312,7 @@ L08AC2:
         LBRA    L08BB6
 L08AD0:
         BRCLR   >EventSparkFlags2,Z,#$01,L08BA4          ; bit 0: input capture 4 edge pending (Isr_GPT_IC4OC5)
-        BCLR    >EventSparkFlags,Z,#$0C                  ; bit 3: pairs with bit 7 (EventCorrections, EventSparkControl, SpeedDampControl); bit 2: pairs with bit 6 (EventCorrections, EventSparkControl, SpeedDampControl)
+        BCLR    >EventSparkFlags,Z,#$0C                  ; bit 3: per-event spark state A: Isr_GPT_IC4OC5 sets it and clears bit 2 when SwitchInputs2 bit 5 is set; EventCorrections, EventSparkControl, SpeedDampControl and MisfireTransient read it and it is reported on the bus (BusTxSparkEvent, BusTxSparkStatus); 05293190AC keeps this state in bit 7; bit 2: per-event spark state B, the opposite of bit 3 (Isr_GPT_IC4OC5 sets it and clears bit 3); read and reported like bit 3; 05293190AC keeps this state in bit 6
         LDAA    >EventSparkPeriodB,Z
         BEQ     L08B34
         LDAB    >EventSparkCountMax

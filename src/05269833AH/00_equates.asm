@@ -770,7 +770,7 @@ PurgeCellNum2    equ $043B        ; $F843B
 PurgeCellNum3    equ $043C        ; $F843C
 PurgeFlags2      equ $043D        ; $F843D
 ;                 bit 7: read by the adaptive fuel code, byte writes only
-;                 bit 5: purge reset since the last start (PurgeReset; cleared at stall)
+;                 bit 5: not used in 05269833AH: no instruction touches it (05293190AC: purge reset since the last start (PurgeReset; cleared at stall))
 ;                 bit 3: purge cell 1 reference reached, bank 1 (PurgeCellRefCheck, PurgeCellUpdateGate)
 ;                 bit 2: purge cell 1 reference reached, bank 2
 ;                 bit 1: purge cell 2 reference reached, bank 1
@@ -1234,7 +1234,7 @@ PurgeFlowTestFlags equ $05AE        ; $F85AE
 PurgeFlowTestResult equ $05AF        ; $F85AF
 PurgeFlowTestFlags2 equ $05B0        ; $F85B0
 ;                 bit 7: O2 switch state reached the last cell row (O2SwitchState)
-;                 bit 6: purge test restore delay running: closed loop waits (PurgeFlowTest, ClosedLoopManager)
+;                 bit 6: not used in 05269833AH: no instruction touches it (05293190AC: purge test restore delay running: closed loop waits (PurgeFlowTest, ClosedLoopManager))
 ;                 bit 5: ControlFlags944 bit 3 (second fan relay off) was set when the purge test started; PurgeFlowTest compares it while the test runs
 ;                 bit 4: ControlFlags944 bit 4 (fan relay off) was set when the purge test started; PurgeFlowTest compares it while the test runs
 ;                 bit 3: bus A/C message bit 4 clear during the purge test (AcFlags bit 2)
@@ -1411,8 +1411,8 @@ SwitchMonFlags   equ $0658        ; $F8658
 O2MonFlags       equ $0659        ; $F8659
 ;                 bit 7: P0138 test result handed to ObdFaultReport: set = failed (pending bit in ObdPriorFailO2)
 ;                 bit 6: P0158 test result handed to ObdFaultReport: set = failed (pending bit in ObdPriorFailO2)
-;                 bit 5: P0140 test result handed to ObdFaultReport: set = failed (pending bit in ObdPriorFailO2)
-;                 bit 4: P0160 test result handed to ObdFaultReport: set = failed (pending bit in ObdPriorFailO2)
+;                 bit 5: P0140 test result handed to ObdFaultReport: set = failed (pending bit in ObdPriorFailO2); O2CheckEnable does not test it in 05269833AH (it tests ObdPriorFailO2 bit 5 instead)
+;                 bit 4: P0160 test result handed to ObdFaultReport: set = failed (pending bit in ObdPriorFailO2); O2CheckEnable does not test it in 05269833AH (it tests ObdPriorFailO2 bit 4 instead)
 ;                 bit 3: P0137 test result handed to ObdFaultReport: set = failed (pending bit in ObdPriorFailO2)
 ;                 bit 2: P0157 test result handed to ObdFaultReport: set = failed (pending bit in ObdPriorFailO2)
 ;                 bit 1: P0153 test result handed to ObdFaultReport: set = failed (pending bit in ObdPriorFailO2)
@@ -1424,8 +1424,8 @@ ObdResultMisc    equ $065A        ; $F865A
 ;                 bit 4: P0700: transmission fault reported to the OBD records (TransMilRequest)
 ;                 bit 3: P0404: EGR position monitor result reported (EgrPositionMonitor)
 ;                 bit 2: P1698: body bus timeout fault reported (BodyBusTimeout)
-EgrPosMonFlags2  equ $065B        ; $F865B
-EgrMonFlags2     equ $065C        ; $F865C
+ObdRec65B        equ $065B        ; $F865B
+Tcc65C           equ $065C        ; $F865C
 Vss65D           equ $065D        ; $F865D
 VssCheckCounter  equ $065E        ; $F865E
 IdleMonFlags     equ $065F        ; $F865F
@@ -1857,13 +1857,13 @@ O2LearnFlags     equ $0854        ; $F8854
 ;                 bit 0: adaptive cell update: rich step (O2CellUpdate)
 Ic4Flags         equ $0855        ; $F8855
 EventSparkFlags  equ $0856        ; $F8856
-;                 bit 7: per-event spark state A, set with bit 3 by Isr_GPT_IC4OC5 when SwitchInputs2 bit 5 is set; reported on the bus
-;                 bit 6: per-event spark state B, set with bit 2 (the opposite of bit 7); reported on the bus
+;                 bit 7: not used in 05269833AH: no instruction touches it (05293190AC: per-event spark state A, set with bit 3 by Isr_GPT_IC4OC5 when SwitchInputs2 bit 5 is set; reported on the bus)
+;                 bit 6: not used in 05269833AH: no instruction touches it (05293190AC: per-event spark state B, set with bit 2 (the opposite of bit 7); reported on the bus)
 ;                 bit 5: per-event history to be refilled (Isr_GPT_IC4OC5, cleared by EventTableCheck)
 ;                 bit 4: per-event spark restart: timers cleared (Isr_GPT_IC4OC5); EventSparkControl reads it
-;                 bit 3: pairs with bit 7 (EventCorrections, EventSparkControl, SpeedDampControl)
-;                 bit 2: pairs with bit 6 (EventCorrections, EventSparkControl, SpeedDampControl)
-;                 bit 0: input capture 4 edge was the first kind (TCTL2 bit 7 clear) (Isr_GPT_IC4OC5)
+;                 bit 3: per-event spark state A: Isr_GPT_IC4OC5 sets it and clears bit 2 when SwitchInputs2 bit 5 is set; EventCorrections, EventSparkControl, SpeedDampControl and MisfireTransient read it and it is reported on the bus (BusTxSparkEvent, BusTxSparkStatus); 05293190AC keeps this state in bit 7
+;                 bit 2: per-event spark state B, the opposite of bit 3 (Isr_GPT_IC4OC5 sets it and clears bit 3); read and reported like bit 3; 05293190AC keeps this state in bit 6
+;                 bit 0: not used in 05269833AH: no instruction touches it (05293190AC: input capture 4 edge was the first kind (TCTL2 bit 7 clear) (Isr_GPT_IC4OC5))
 EventSparkFlags2 equ $0857        ; $F8857
 ;                 bit 7: reference event since the last rpm update (CalcEngineRpm); SpeedDampControl reads it
 ;                 bit 6: input capture 4 edge of the second kind seen (Isr_GPT_IC4OC5); reported on the bus
@@ -1967,9 +1967,9 @@ SystemFlags945   equ $0945        ; $F8945
 ;                 bit 6: QSPI command RAM reloaded for an output driver status read, probably (QspiOutputStatus)
 ;                 bit 5: EEPROM transfer on the QSPI in progress (EepromReadByte, EepromPowerDownWrite)
 ;                 bit 4: knock chip configured (KnockChipConfig); cleared before a new window is set
-;                 bit 2: switch inputs to be collected at the end of the QSPI frame (QspiService)
+;                 bit 2: not used in 05269833AH: no instruction touches it (05293190AC: switch inputs to be collected at the end of the QSPI frame (QspiService))
 ;                 bit 1: QSPI frame sent, end not seen yet (QspiSendFrame, QspiCheck)
-;                 bit 0: PCI frame timer running, probably (PciTimeoutRestart)
+;                 bit 0: PCI poll pending at the end of the QSPI transfer: Sub_31E2C sets it after it has enabled the bus timer interrupt (IoIrqEnable bit 11, PciFlags bit 6) and, with IoCtl13 bit 3, sent the QSPI frame at $10D2; QspiService clears it at the end of the transfer and calls Sub_31E2C again; Sub_31DB4 clears it (05293190AC: PCI frame timer running, PciTimeoutRestart)
 EepromAddr       equ $0946        ; $F8946
 EepromWrite947   equ $0947        ; $F8947
 EepromData       equ $0948        ; $F8948
@@ -2076,8 +2076,8 @@ BusMsgFlags      equ $09D5        ; $F89D5
 ;                 bit 7: bus EEPROM write: second kind stored (set by BusEepromWrite; sent and cleared by CcdTxEepromMsg, cleared by PciBuildMessage)
 ;                 bit 6: bus EEPROM write: first kind stored (BusEepromWrite)
 ;                 bit 5: bus message $12 request taken (CcdReceive, PciReceive)
-;                 bit 2: bus receive acknowledged (BusRxAck)
-;                 bit 1: bus message $B2 sent: answer awaited (BusTxStart, Irq4BusHandler)
+;                 bit 2: not used in 05269833AH: no instruction touches it (05293190AC: bus receive acknowledged (BusRxAck))
+;                 bit 1: not used in 05269833AH: no instruction touches it (05293190AC: bus message $B2 sent: answer awaited (BusTxStart, Irq4BusHandler))
 ;                 bit 0: engine-off time received from the bus (BusEngineOffTime); BatteryTempModel reads it
 BusMsg91Byte1    equ $09D6        ; $F89D6
 BusMsg91Byte2    equ $09D7        ; $F89D7
@@ -2162,10 +2162,10 @@ BusTxRequest     equ $0A21        ; $F8A21
 ;                 bit 1: speed control switch state changed: send it (speed control switch code)
 ;                 bit 0: PCI link data changed: send it (PciLinkCheck)
 PciRxFlags       equ $0A22        ; $F8A22
-;                 bit 4: PCI service: three seconds since key-on passed (PciService); SkimState reads it
-;                 bit 3: spark status message pending, first copy (Isr_GPT_IC4OC5, CamSignalCheck)
-;                 bit 2: spark status message pending, second copy
-;                 bit 1: per-event spark change to report (Isr_GPT_IC4OC5)
+;                 bit 4: not used in 05269833AH: no instruction touches it (05293190AC: PCI service: three seconds since key-on passed (PciService); SkimState reads it)
+;                 bit 3: not used in 05269833AH: no instruction touches it (05293190AC: spark status message pending, first copy (Isr_GPT_IC4OC5, CamSignalCheck))
+;                 bit 2: not used in 05269833AH: no instruction touches it (05293190AC: spark status message pending, second copy)
+;                 bit 1: not used in 05269833AH: no instruction touches it (05293190AC: per-event spark change to report (Isr_GPT_IC4OC5))
 ObdRequestId     equ $0A23        ; $F8A23
 SciObdCount      equ $0A24        ; $F8A24
 SciTimerA25      equ $0A25        ; $F8A25
@@ -2367,12 +2367,12 @@ EgrFlags         equ $0B2C        ; $F8B2C
 ;                 bit 1: EGR on long enough (EgrOnTimer past EgrOnDelay): the fuel and spark corrections for EGR apply
 ;                 bit 0: EGR conditions not met (EgrEnable, EgrControl)
 EgrFlags2        equ $0B2D        ; $F8B2D
-;                 bit 7: EGR position tracking result being counted (EgrPositionMonitor)
-;                 bit 6: EGR position monitor: closed-throttle zero check done (EgrPositionMonitor)
-;                 bit 5: EGR position tracking good (EgrPositionMonitor)
-;                 bit 4: EGR position tracking error (EgrPositionMonitor)
+;                 bit 7: not used in 05269833AH: no instruction touches it (05293190AC: EGR position tracking result being counted (EgrPositionMonitor))
+;                 bit 6: P0404 tracking count $058D stepped once for this enable period (EgrPositionMonitor: up while |EgrPosError| is at or above $49DC after the $058C delay, down while it is below; P0404 fails when the count reaches $49DE); cleared with bit 5 when the monitor conditions are not met
+;                 bit 5: P0404 zero-position count $0B53 stepped once for this enable period (EgrPositionMonitor: up while EgrZeroFlags bit 7 is set, failing when it reaches $05FE, otherwise down); cleared with bit 6
+;                 bit 4: not used in 05269833AH: no instruction touches it (05293190AC: EGR position tracking error (EgrPositionMonitor))
 ;                 bit 3: deceleration fuel ramp limited (DecelFuelRampControl); EGR code reads it
-;                 bit 2: EGR position monitor allowed: no catalyst or O2 response monitor running (EgrPositionMonitor)
+;                 bit 2: not used in 05269833AH: no instruction touches it (05293190AC: EGR position monitor allowed: no catalyst or O2 response monitor running (EgrPositionMonitor))
 ;                 bit 1: EGR duty above the position-based limit (EgrControl)
 ;                 bit 0: EGR solenoid check step running (EgrSolenoidCheck)
 EgrOnTimer       equ $0B2E        ; $F8B2E
@@ -2397,7 +2397,7 @@ EgrB4E           equ $0B4A        ; $F8B4A
 EgrSolenoidB4F   equ $0B4B        ; $F8B4B
 EgrZeroFlags     equ $0B4C        ; $F8B4C
 ;                 bit 7: EGR zero position below EgrZeroPosMin (EgrZeroCheck)
-;                 bit 2: EGR zero check running (EgrZeroCheck); EgrPositionMonitor waits for it
+;                 bit 2: not used in 05269833AH: no instruction touches it (05293190AC: EGR zero check running (EgrZeroCheck); EgrPositionMonitor waits for it)
 ;                 bit 1: EGR zero check step started (EgrZeroCheck)
 ;                 bit 0: EGR zero position learnt (EgrZeroPos, EgrZeroCheck)
 EgrZeroTimer     equ $0B4D        ; $F8B4D
@@ -2914,7 +2914,7 @@ IoDriver68       equ $1068        ; $F9068
 IoDriver6A       equ $106A        ; $F906A
 IoDriver6C       equ $106C        ; $F906C
 IoDriver6E       equ $106E        ; $F906E
-;                 bit 7: driver status, checked by HardwareCheck
+;                 bit 7: not used in 05269833AH: no instruction touches it (05293190AC: driver status, checked by HardwareCheck)
 ;                 bit 6: driver status, checked by HardwareCheck
 ;                 bit 5: generator field output on (word bit 13; ChargeControl, Isr_PIT)
 IoEvent70        equ $1070        ; $F9070

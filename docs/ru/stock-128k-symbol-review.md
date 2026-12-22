@@ -241,4 +241,16 @@ IRQ и завершение полного кадра остаются откр�
   FanOutputControl и AcClutchSpark). O2ResetFlags bit 7/6 — сбросы коррекции, которые O2MonitorB и
   O2IdleMonitor запрашивают масками своих дескрипторов; биты 3-0 на A/B не используются. Из текстов
   ControlFlags943 bit 2 / ControlFlags944 bit 5 убрана повторённая фраза «QSPI driver bit».
+  05269833AH (22.12.2026): $065B/$065C — ObdRec65B/Tcc65C, как в эталоне (TccMonitor проверяет и ставит
+  $065C bit 7, а MonitorFlagsClear очищает оба байта тем же кодом; перенесённые имена
+  EgrPosMonFlags2/EgrMonFlags2 были ошибочны). LdpFlags3 остаётся: в процедуре LDP эталона есть лишняя
+  проверка LdpPurgeTestFlags bit 4, которой нет в 05269833AH, и проба по совпадающему коду сопоставила её
+  с соседней проверкой LdpFlags3. Биты, о которых сообщал `tools/flag_xref.py --all` для этого образа,
+  получили собственные тексты в annotations/hand/05269833AH/bits.json: EventSparkFlags bit 3/2 хранят
+  состояния A/B искры по событиям (в эталоне bit 7/6); EgrFlags2 bit 6/5 — флаги «шаг сделан» упрощённого
+  EgrPositionMonitor (P0404); SystemFlags945 bit 0 — опрос PCI, ожидающий конца передачи QSPI;
+  O2CheckEnable проверяет ObdPriorFailO2 bit 4/5 вместо O2MonFlags bit 4/5; биты, которых здесь не касается
+  ни одна команда (BusMsgFlags 1/2, EgrFlags2 2/4/7, EgrZeroFlags 2, EventSparkFlags 0/6/7, IoDriver6E 7,
+  PciRxFlags 1-4, PurgeFlags2 5, PurgeFlowTestFlags2 6, SystemFlags945 2), помечены как неиспользуемые.
+  Перекрёстная проверка больше не сообщает ни об одном из этих пунктов.
 Все образы собираются байт в байт. Меняются только комментарии и имена операндов.

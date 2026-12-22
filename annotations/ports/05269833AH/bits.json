@@ -176,5 +176,86 @@
   "2": "cam/crank sync monitor on (CamCrankSyncMonitor)",
   "1": "fuel sender monitor on (FuelSenderMonitor)",
   "0": "O2 activity checks variant (O2NoActivityCold, O2DownEnable)"
+ },
+ "BusMsgFlags": {
+  "7": "bus EEPROM write: second kind stored (set by BusEepromWrite; sent and cleared by CcdTxEepromMsg, cleared by PciBuildMessage)",
+  "6": "bus EEPROM write: first kind stored (BusEepromWrite)",
+  "5": "bus message $12 request taken (CcdReceive, PciReceive)",
+  "2": "not used in 05269833AH: no instruction touches it (05293190AC: bus receive acknowledged (BusRxAck))",
+  "1": "not used in 05269833AH: no instruction touches it (05293190AC: bus message $B2 sent: answer awaited (BusTxStart, Irq4BusHandler))",
+  "0": "engine-off time received from the bus (BusEngineOffTime); BatteryTempModel reads it"
+ },
+ "EgrFlags2": {
+  "7": "not used in 05269833AH: no instruction touches it (05293190AC: EGR position tracking result being counted (EgrPositionMonitor))",
+  "6": "P0404 tracking count $058D stepped once for this enable period (EgrPositionMonitor: up while |EgrPosError| is at or above $49DC after the $058C delay, down while it is below; P0404 fails when the count reaches $49DE); cleared with bit 5 when the monitor conditions are not met",
+  "5": "P0404 zero-position count $0B53 stepped once for this enable period (EgrPositionMonitor: up while EgrZeroFlags bit 7 is set, failing when it reaches $05FE, otherwise down); cleared with bit 6",
+  "4": "not used in 05269833AH: no instruction touches it (05293190AC: EGR position tracking error (EgrPositionMonitor))",
+  "3": "deceleration fuel ramp limited (DecelFuelRampControl); EGR code reads it",
+  "2": "not used in 05269833AH: no instruction touches it (05293190AC: EGR position monitor allowed: no catalyst or O2 response monitor running (EgrPositionMonitor))",
+  "1": "EGR duty above the position-based limit (EgrControl)",
+  "0": "EGR solenoid check step running (EgrSolenoidCheck)"
+ },
+ "EgrZeroFlags": {
+  "7": "EGR zero position below EgrZeroPosMin (EgrZeroCheck)",
+  "2": "not used in 05269833AH: no instruction touches it (05293190AC: EGR zero check running (EgrZeroCheck); EgrPositionMonitor waits for it)",
+  "1": "EGR zero check step started (EgrZeroCheck)",
+  "0": "EGR zero position learnt (EgrZeroPos, EgrZeroCheck)"
+ },
+ "EventSparkFlags": {
+  "7": "not used in 05269833AH: no instruction touches it (05293190AC: per-event spark state A, set with bit 3 by Isr_GPT_IC4OC5 when SwitchInputs2 bit 5 is set; reported on the bus)",
+  "6": "not used in 05269833AH: no instruction touches it (05293190AC: per-event spark state B, set with bit 2 (the opposite of bit 7); reported on the bus)",
+  "5": "per-event history to be refilled (Isr_GPT_IC4OC5, cleared by EventTableCheck)",
+  "4": "per-event spark restart: timers cleared (Isr_GPT_IC4OC5); EventSparkControl reads it",
+  "3": "per-event spark state A: Isr_GPT_IC4OC5 sets it and clears bit 2 when SwitchInputs2 bit 5 is set; EventCorrections, EventSparkControl, SpeedDampControl and MisfireTransient read it and it is reported on the bus (BusTxSparkEvent, BusTxSparkStatus); 05293190AC keeps this state in bit 7",
+  "2": "per-event spark state B, the opposite of bit 3 (Isr_GPT_IC4OC5 sets it and clears bit 3); read and reported like bit 3; 05293190AC keeps this state in bit 6",
+  "0": "not used in 05269833AH: no instruction touches it (05293190AC: input capture 4 edge was the first kind (TCTL2 bit 7 clear) (Isr_GPT_IC4OC5))"
+ },
+ "IoDriver6E": {
+  "7": "not used in 05269833AH: no instruction touches it (05293190AC: driver status, checked by HardwareCheck)",
+  "6": "driver status, checked by HardwareCheck",
+  "5": "generator field output on (word bit 13; ChargeControl, Isr_PIT)"
+ },
+ "O2MonFlags": {
+  "7": "P0138 test result handed to ObdFaultReport: set = failed (pending bit in MonFlags09E)",
+  "6": "P0158 test result handed to ObdFaultReport: set = failed (pending bit in MonFlags09E)",
+  "5": "P0140 test result handed to ObdFaultReport: set = failed (pending bit in MonFlags09E); O2CheckEnable does not test it in 05269833AH (it tests ObdPriorFailO2 bit 5 instead)",
+  "4": "P0160 test result handed to ObdFaultReport: set = failed (pending bit in MonFlags09E); O2CheckEnable does not test it in 05269833AH (it tests ObdPriorFailO2 bit 4 instead)",
+  "3": "P0137 test result handed to ObdFaultReport: set = failed (pending bit in MonFlags09E)",
+  "2": "P0157 test result handed to ObdFaultReport: set = failed (pending bit in MonFlags09E)",
+  "1": "P0153 test result handed to ObdFaultReport: set = failed (pending bit in MonFlags09E)",
+  "0": "P0133 test result handed to ObdFaultReport: set = failed (pending bit in MonFlags09E)"
+ },
+ "PciRxFlags": {
+  "4": "not used in 05269833AH: no instruction touches it (05293190AC: PCI service: three seconds since key-on passed (PciService); SkimState reads it)",
+  "3": "not used in 05269833AH: no instruction touches it (05293190AC: spark status message pending, first copy (Isr_GPT_IC4OC5, CamSignalCheck))",
+  "2": "not used in 05269833AH: no instruction touches it (05293190AC: spark status message pending, second copy)",
+  "1": "not used in 05269833AH: no instruction touches it (05293190AC: per-event spark change to report (Isr_GPT_IC4OC5))"
+ },
+ "PurgeFlags2": {
+  "7": "read by the adaptive fuel code, byte writes only",
+  "5": "not used in 05269833AH: no instruction touches it (05293190AC: purge reset since the last start (PurgeReset; cleared at stall))",
+  "3": "purge cell 1 reference reached, bank 1 (PurgeCellRefCheck, PurgeCellUpdateGate)",
+  "2": "purge cell 1 reference reached, bank 2",
+  "1": "purge cell 2 reference reached, bank 1",
+  "0": "purge cell 2 reference reached, bank 2"
+ },
+ "PurgeFlowTestFlags2": {
+  "7": "O2 switch state reached the last cell row (O2SwitchState)",
+  "6": "not used in 05269833AH: no instruction touches it (05293190AC: purge test restore delay running: closed loop waits (PurgeFlowTest, ClosedLoopManager))",
+  "5": "ControlFlags944 bit 3 (second fan relay off) was set when the purge test started; PurgeFlowTest compares it while the test runs",
+  "4": "ControlFlags944 bit 4 (fan relay off) was set when the purge test started; PurgeFlowTest compares it while the test runs",
+  "3": "bus A/C message bit 4 clear during the purge test (AcFlags bit 2)",
+  "2": "AcFlags bit 6 (A/C off request) was set when the purge test started; PurgeFlowTest compares it, and AcClutchControl reads it",
+  "1": "idle target raise active during the purge test (IdleFlags bit 6)",
+  "0": "purge cell rose past PurgeCellFaultRise (PurgeCellCheck)"
+ },
+ "SystemFlags945": {
+  "7": "QSPI transfer running (set by QspiSendFrame, cleared by QspiService)",
+  "6": "QSPI command RAM reloaded for an output driver status read, probably (QspiOutputStatus)",
+  "5": "EEPROM transfer on the QSPI in progress (EepromReadByte, EepromPowerDownWrite)",
+  "4": "knock chip configured (KnockChipConfig); cleared before a new window is set",
+  "2": "not used in 05269833AH: no instruction touches it (05293190AC: switch inputs to be collected at the end of the QSPI frame (QspiService))",
+  "1": "QSPI frame sent, end not seen yet (QspiSendFrame, QspiCheck)",
+  "0": "PCI poll pending at the end of the QSPI transfer: Sub_31E2C sets it after it has enabled the bus timer interrupt (IoIrqEnable bit 11, PciFlags bit 6) and, with IoCtl13 bit 3, sent the QSPI frame at $10D2; QspiService clears it at the end of the transfer and calls Sub_31E2C again; Sub_31DB4 clears it (05293190AC: PCI frame timer running, PciTimeoutRestart)"
  }
 }

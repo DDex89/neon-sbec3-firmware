@@ -19,9 +19,9 @@ cross-project documentation audit that stays there.
 - [x] Meaning of O2TestFlags bit 2 (warm O2 no-activity test, confirmation phase) and EgrMonFlags bit 1 (failed
   EGR monitor result latched for the drive cycle) on families A/B; O2ResetFlags bits 7-0 as well (2026-12-22).
 - [x] ControlFlags943 bit 5 on family B: the TCC lock-up bit, as on A (same code) (2026-12-22).
-- [ ] 05269833AH: EgrMonFlags2 against Tcc65C at $065C and LdpFlags3 against
-  LdpPurgeTestFlags; the 12 shifted-layout items reported by `tools/flag_xref.py --all`. Hand files
-  exist since 740d70f.
+- [x] 05269833AH: $065B/$065C are ObdRec65B/Tcc65C; LdpFlags3 stays (the reference's extra
+  LdpPurgeTestFlags test is absent here); the shifted-layout and unused bits reported by
+  `tools/flag_xref.py --all` have hand texts in annotations/hand/05269833AH/bits.json (2026-12-22).
 - [x] The three unnamed family B routines: GptRegisterCheck3 ($0DCB0), MilLampRefresh ($1E638; also A
   $1BCFA, formerly EmptyHook1BCFA, and C $19E9A) and ObdMonitorAllEntry ($1F6A6) (2026-12-22).
 - [x] O2SparkTrimCalc on A/B: the raw address is O2SparkTrimTablePtrs, a pointer table to the four

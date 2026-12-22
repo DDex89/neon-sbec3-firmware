@@ -1,5 +1,7 @@
 {
  "_comment": "Hand annotations for 05269833AH (owner decision 2026-12-21): names proven by code-identical routines against 05293190AC (aligned operands, see docs/en/stock-128k-symbol-review.md). Overrides the carried names; tools/port.py applies them.",
+ "065B": "ObdRec65B",
+ "065C": "Tcc65C",
  "0A1B": "BusTempRaw3",
  "0A22": "PciRxFlags",
  "0DA0": "IdleSparkSteps",

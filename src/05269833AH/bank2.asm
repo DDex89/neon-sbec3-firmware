@@ -3371,8 +3371,8 @@ L2287C:
         INC     $058C,Z
         BRA     L228C6
 L22898:
-        BRSET   >EgrFlags2,Z,#$40,L228C6                 ; bit 6: EGR position monitor: closed-throttle zero check done (EgrPositionMonitor)
-        BSET    >EgrFlags2,Z,#$40                        ; bit 6: EGR position monitor: closed-throttle zero check done (EgrPositionMonitor)
+        BRSET   >EgrFlags2,Z,#$40,L228C6                 ; bit 6: P0404 tracking count $058D stepped once for this enable period (EgrPositionMonitor: up while |EgrPosError| is at or above $49DC after the $058C delay, down while it is below; P0404 fails when the count reaches $49DE); cleared with bit 5 when the monitor conditions are not met
+        BSET    >EgrFlags2,Z,#$40                        ; bit 6: P0404 tracking count $058D stepped once for this enable period (EgrPositionMonitor: up while |EgrPosError| is at or above $49DC after the $058C delay, down while it is below; P0404 fails when the count reaches $49DE); cleared with bit 5 when the monitor conditions are not met
         LDAA    $058D,Z
         CMPA    $49DE
         BCC     L228FC
@@ -3381,20 +3381,20 @@ L22898:
 L228B2:
         TST     $058D,Z
         BEQ     L228C6
-        BRSET   >EgrFlags2,Z,#$40,L228C6                 ; bit 6: EGR position monitor: closed-throttle zero check done (EgrPositionMonitor)
-        BSET    >EgrFlags2,Z,#$40                        ; bit 6: EGR position monitor: closed-throttle zero check done (EgrPositionMonitor)
+        BRSET   >EgrFlags2,Z,#$40,L228C6                 ; bit 6: P0404 tracking count $058D stepped once for this enable period (EgrPositionMonitor: up while |EgrPosError| is at or above $49DC after the $058C delay, down while it is below; P0404 fails when the count reaches $49DE); cleared with bit 5 when the monitor conditions are not met
+        BSET    >EgrFlags2,Z,#$40                        ; bit 6: P0404 tracking count $058D stepped once for this enable period (EgrPositionMonitor: up while |EgrPosError| is at or above $49DC after the $058C delay, down while it is below; P0404 fails when the count reaches $49DE); cleared with bit 5 when the monitor conditions are not met
         DEC     $058D,Z
 L228C6:
         BRSET   >EgrZeroFlags,Z,#$80,L228E2              ; bit 7: EGR zero position below EgrZeroPosMin (EgrZeroCheck)
         TST     $0B53,Z
         BEQ     L2290A
-        BRSET   >EgrFlags2,Z,#$20,L2290A                 ; bit 5: EGR position tracking good (EgrPositionMonitor)
-        BSET    >EgrFlags2,Z,#$20                        ; bit 5: EGR position tracking good (EgrPositionMonitor)
+        BRSET   >EgrFlags2,Z,#$20,L2290A                 ; bit 5: P0404 zero-position count $0B53 stepped once for this enable period (EgrPositionMonitor: up while EgrZeroFlags bit 7 is set, failing when it reaches $05FE, otherwise down); cleared with bit 6
+        BSET    >EgrFlags2,Z,#$20                        ; bit 5: P0404 zero-position count $0B53 stepped once for this enable period (EgrPositionMonitor: up while EgrZeroFlags bit 7 is set, failing when it reaches $05FE, otherwise down); cleared with bit 6
         DEC     $0B53,Z
         BRA     L2290A
 L228E2:
-        BRSET   >EgrFlags2,Z,#$20,L22954                 ; bit 5: EGR position tracking good (EgrPositionMonitor)
-        BSET    >EgrFlags2,Z,#$20                        ; bit 5: EGR position tracking good (EgrPositionMonitor)
+        BRSET   >EgrFlags2,Z,#$20,L22954                 ; bit 5: P0404 zero-position count $0B53 stepped once for this enable period (EgrPositionMonitor: up while EgrZeroFlags bit 7 is set, failing when it reaches $05FE, otherwise down); cleared with bit 6
+        BSET    >EgrFlags2,Z,#$20                        ; bit 5: P0404 zero-position count $0B53 stepped once for this enable period (EgrPositionMonitor: up while EgrZeroFlags bit 7 is set, failing when it reaches $05FE, otherwise down); cleared with bit 6
         LDAA    $0B53,Z
         CMPA    $05FE
         BCC     L228FC
@@ -3421,8 +3421,8 @@ L22936:
         BSET    >MonFlags101,Z,#$40
         BSET    >O2DownFlags,Z,#$40
 L2293E:
-        BCLR    >EgrFlags2,Z,#$40                        ; bit 6: EGR position monitor: closed-throttle zero check done (EgrPositionMonitor)
-        BCLR    >EgrFlags2,Z,#$20                        ; bit 5: EGR position tracking good (EgrPositionMonitor)
+        BCLR    >EgrFlags2,Z,#$40                        ; bit 6: P0404 tracking count $058D stepped once for this enable period (EgrPositionMonitor: up while |EgrPosError| is at or above $49DC after the $058C delay, down while it is below; P0404 fails when the count reaches $49DE); cleared with bit 5 when the monitor conditions are not met
+        BCLR    >EgrFlags2,Z,#$20                        ; bit 5: P0404 zero-position count $0B53 stepped once for this enable period (EgrPositionMonitor: up while EgrZeroFlags bit 7 is set, failing when it reaches $05FE, otherwise down); cleared with bit 6
         CLR     $058C,Z
         BRA     L22954
 L2294C:
@@ -4304,7 +4304,7 @@ L23362:
 ; Called from: SwitchMonitors
 ;---------------------------------------------------------------------------------------------------
 TccMonitor:
-        BRSET   >EgrMonFlags2,Z,#$80,L23508
+        BRSET   >Tcc65C,Z,#$80,L23508
         LDAA    >ThrottleAboveClosed,Z
         CLRB
         TDE
@@ -4393,7 +4393,7 @@ L23462:
         JSR     ObdFaultReport
         BRA     L234AE
 L23498:
-        BSET    >EgrMonFlags2,Z,#$80
+        BSET    >Tcc65C,Z,#$80
         BCLR    >SwitchMonFlags,Z,#$80                   ; bit 7: P0740: torque converter clutch monitor: fault reported (TccMonitor)
         LDAA    $4550
         JSR     ObdFaultReport
@@ -5827,12 +5827,12 @@ MonitorFlagsClear:
         CLR     >SwitchMonFlags,Z
         CLR     >O2MonFlags,Z
         CLR     >ObdResultMisc,Z
-        CLR     >EgrPosMonFlags2,Z
+        CLR     >ObdRec65B,Z
         CLR     <ObdPriorFailSwitch,Z
         CLR     <ObdPriorFailO2,Z
         CLR     <ObdPriorFailMisc,Z
         CLR     <MonTask0A0,Z
-        CLR     >EgrMonFlags2,Z
+        CLR     >Tcc65C,Z
         CLR     >O2DownFlags,Z
         CLR     >MonFlags101,Z
         RTS

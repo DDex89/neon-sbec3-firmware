@@ -820,12 +820,12 @@ BusTxSparkStatus:
         ORP     #$00E0
         LDAA    >BusStatus9D3,Z
         LDAB    >BusStatus9D4,Z
-        BRCLR   >EventSparkFlags,Z,#$04,L30920           ; bit 2: pairs with bit 6 (EventCorrections, EventSparkControl, SpeedDampControl)
+        BRCLR   >EventSparkFlags,Z,#$04,L30920           ; bit 2: per-event spark state B, the opposite of bit 3 (Isr_GPT_IC4OC5 sets it and clears bit 3); read and reported like bit 3; 05293190AC keeps this state in bit 6
         ORAB    #$01
         ANDB    #$FD
         BRA     L3092A
 L30920:
-        BRCLR   >EventSparkFlags,Z,#$08,L3092A           ; bit 3: pairs with bit 7 (EventCorrections, EventSparkControl, SpeedDampControl)
+        BRCLR   >EventSparkFlags,Z,#$08,L3092A           ; bit 3: per-event spark state A: Isr_GPT_IC4OC5 sets it and clears bit 2 when SwitchInputs2 bit 5 is set; EventCorrections, EventSparkControl, SpeedDampControl and MisfireTransient read it and it is reported on the bus (BusTxSparkEvent, BusTxSparkStatus); 05293190AC keeps this state in bit 7
         ORAB    #$02
         ANDB    #$FE
 L3092A:
@@ -1005,12 +1005,12 @@ L30A6E:
 BusTxSparkEvent:
         LDAA    >BusStatus9D3,Z
         LDAB    >BusStatus9D4,Z
-        BRCLR   >EventSparkFlags,Z,#$04,L30A84           ; bit 2: pairs with bit 6 (EventCorrections, EventSparkControl, SpeedDampControl)
+        BRCLR   >EventSparkFlags,Z,#$04,L30A84           ; bit 2: per-event spark state B, the opposite of bit 3 (Isr_GPT_IC4OC5 sets it and clears bit 3); read and reported like bit 3; 05293190AC keeps this state in bit 6
         ORAB    #$01
         ANDB    #$FD
         BRA     L30A8E
 L30A84:
-        BRCLR   >EventSparkFlags,Z,#$08,L30A8E           ; bit 3: pairs with bit 7 (EventCorrections, EventSparkControl, SpeedDampControl)
+        BRCLR   >EventSparkFlags,Z,#$08,L30A8E           ; bit 3: per-event spark state A: Isr_GPT_IC4OC5 sets it and clears bit 2 when SwitchInputs2 bit 5 is set; EventCorrections, EventSparkControl, SpeedDampControl and MisfireTransient read it and it is reported on the bus (BusTxSparkEvent, BusTxSparkStatus); 05293190AC keeps this state in bit 7
         ORAB    #$02
         ANDB    #$FE
 L30A8E:
@@ -2738,12 +2738,12 @@ L31D74:
         LDAB    #$16
         STD     $00,Y
         LDAA    >BusStatusA0E,Z
-        BRCLR   >EventSparkFlags,Z,#$04,L31D8A           ; bit 2: pairs with bit 6 (EventCorrections, EventSparkControl, SpeedDampControl)
+        BRCLR   >EventSparkFlags,Z,#$04,L31D8A           ; bit 2: per-event spark state B, the opposite of bit 3 (Isr_GPT_IC4OC5 sets it and clears bit 3); read and reported like bit 3; 05293190AC keeps this state in bit 6
         ORAA    #$01
         ANDA    #$FD
         BRA     L31D94
 L31D8A:
-        BRCLR   >EventSparkFlags,Z,#$08,L31D94           ; bit 3: pairs with bit 7 (EventCorrections, EventSparkControl, SpeedDampControl)
+        BRCLR   >EventSparkFlags,Z,#$08,L31D94           ; bit 3: per-event spark state A: Isr_GPT_IC4OC5 sets it and clears bit 2 when SwitchInputs2 bit 5 is set; EventCorrections, EventSparkControl, SpeedDampControl and MisfireTransient read it and it is reported on the bus (BusTxSparkEvent, BusTxSparkStatus); 05293190AC keeps this state in bit 7
         ORAA    #$02
         ANDA    #$FE
 L31D94:
@@ -2768,7 +2768,7 @@ L31DB2:
 Sub_31DB4:
         BCLRW   >IoIrqEnable,Z,#$0800                    ; IoIrqEnable.3: bus timer interrupt enable (word bit 11; PciTimeoutRestart sets it)
         BCLR    >PciFlags,Z,#$40
-        BCLR    >SystemFlags945,Z,#$01                   ; bit 0: PCI frame timer running, probably (PciTimeoutRestart)
+        BCLR    >SystemFlags945,Z,#$01                   ; bit 0: PCI poll pending at the end of the QSPI transfer: Sub_31E2C sets it after it has enabled the bus timer interrupt (IoIrqEnable bit 11, PciFlags bit 6) and, with IoCtl13 bit 3, sent the QSPI frame at $10D2; QspiService clears it at the end of the transfer and calls Sub_31E2C again; Sub_31DB4 clears it (05293190AC: PCI frame timer running, PciTimeoutRestart)
         BRSET   >SystemFlags945,Z,#$80,L31E18            ; bit 7: QSPI transfer running (set by QspiSendFrame, cleared by QspiService)
         BRSET   >SystemFlags945,Z,#$02,L31E18            ; bit 1: QSPI frame sent, end not seen yet (QspiSendFrame, QspiCheck)
         TZY
@@ -2830,7 +2830,7 @@ Sub_31E2C:
         LDY     #$10D2
         JSR     QspiSendFrame
 L31E52:
-        BSET    >SystemFlags945,Z,#$01                   ; bit 0: PCI frame timer running, probably (PciTimeoutRestart)
+        BSET    >SystemFlags945,Z,#$01                   ; bit 0: PCI poll pending at the end of the QSPI transfer: Sub_31E2C sets it after it has enabled the bus timer interrupt (IoIrqEnable bit 11, PciFlags bit 6) and, with IoCtl13 bit 3, sent the QSPI frame at $10D2; QspiService clears it at the end of the transfer and calls Sub_31E2C again; Sub_31DB4 clears it (05293190AC: PCI frame timer running, PciTimeoutRestart)
         ORP     #$0100
 L31E5A:
         RTS
@@ -2859,8 +2859,8 @@ L31E88:
 L31E94:
         JSR     PciRxProcess
 L31E98:
-        BRCLR   >SystemFlags945,Z,#$01,L31EB6            ; bit 0: PCI frame timer running, probably (PciTimeoutRestart)
-        BCLR    >SystemFlags945,Z,#$01                   ; bit 0: PCI frame timer running, probably (PciTimeoutRestart)
+        BRCLR   >SystemFlags945,Z,#$01,L31EB6            ; bit 0: PCI poll pending at the end of the QSPI transfer: Sub_31E2C sets it after it has enabled the bus timer interrupt (IoIrqEnable bit 11, PciFlags bit 6) and, with IoCtl13 bit 3, sent the QSPI frame at $10D2; QspiService clears it at the end of the transfer and calls Sub_31E2C again; Sub_31DB4 clears it (05293190AC: PCI frame timer running, PciTimeoutRestart)
+        BCLR    >SystemFlags945,Z,#$01                   ; bit 0: PCI poll pending at the end of the QSPI transfer: Sub_31E2C sets it after it has enabled the bus timer interrupt (IoIrqEnable bit 11, PciFlags bit 6) and, with IoCtl13 bit 3, sent the QSPI frame at $10D2; QspiService clears it at the end of the transfer and calls Sub_31E2C again; Sub_31DB4 clears it (05293190AC: PCI frame timer running, PciTimeoutRestart)
         JSR     Sub_31E2C
         BCS     L31EB6
         TZY
@@ -7434,7 +7434,7 @@ L36234:
 ;---------------------------------------------------------------------------------------------------
 OutputTestOff:
         BCLR    >ControlFlags943,Z,#$10                  ; bit 4: ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip
-        BCLRW   >IoDriver6E,Z,#$C000                     ; IoDriver6E.7: driver status, checked by HardwareCheck; IoDriver6E.6: driver status, checked by HardwareCheck
+        BCLRW   >IoDriver6E,Z,#$C000                     ; IoDriver6E.7: not used in 05269833AH: no instruction touches it (05293190AC: driver status, checked by HardwareCheck); IoDriver6E.6: driver status, checked by HardwareCheck
         RTS
 
 ;---------------------------------------------------------------------------------------------------
