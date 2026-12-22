@@ -5661,7 +5661,22 @@ O2MonTrimResetMin:
         dc.b    $7F                                      ; O2 sensor monitor at idle: trim size at or above which a bank trim reset is requested (O2ResetFlags)
 O2TrimResetValue2:
         dc.b    $00                                      ; Closed-loop manager: value loaded into the bank trim when O2ResetFlags bits 6-7 request a reset
-        dc.b    $01,$33,$FE,$FE,$FF,$FF,$33,$01
+O2DownRichSeen:
+        dc.b    $01                                      ; Downstream O2 response monitor (O2DownResponseMonitor), rich test: O2DownBank1Raw at or above this counts as the response
+O2DownLeanSeen:
+        dc.b    $33                                      ; Downstream O2 response monitor, lean test: O2DownBank1Raw below this counts as the response
+O2DownResponseTimeMax:
+        dc.b    $FE                                      ; Downstream O2 response monitor: test time (counts every 8 main loops) at or above which a test without response fails
+O2DownTestTimeMin:
+        dc.b    $FE                                      ; Downstream O2 response monitor: when the test conditions are lost with the test time below this, the time is cleared
+O2DownRichFailCount:
+        dc.b    $FF                                      ; Downstream O2 response monitor: failed rich tests that report the fault (row $3915 on A)
+O2DownLeanFailCount:
+        dc.b    $FF                                      ; Downstream O2 response monitor: failed lean tests that report the fault
+O2DownRichUpMin:
+        dc.b    $33                                      ; Downstream O2 response monitor, rich test at wide-open throttle: upstream O2 raw readings above this
+O2DownLeanUpMax:
+        dc.b    $01                                      ; Downstream O2 response monitor, lean test at idle: upstream O2 raw readings at or below this
 O2MonWindowMax:
         dc.b    $95                                      ; O2 sensor monitor at idle: window count above which the test restarts (O2MonData2Step)
 O2MonWindowMin:
@@ -5737,8 +5752,20 @@ FuelSysRichLimitPurge:
 O2MemChangeHold:
         dc.b    $48                                      ; Long-term memory cell selection: hold time (FuelSys5A5/O2MemChangeHold2) after the trim is cleared on a cell change
         dc.b    $C8,$81,$58,$28,$FC,$60,$7E,$57,$81,$44,$4D,$31,$4F,$2F,$FF,$DC
-        dc.b    $FF,$DC,$FF,$DC,$00,$28,$CD,$03,$80,$4A,$19,$0B,$F5,$0B,$F5,$24
-        dc.b    $DC,$24,$DC,$28,$28,$28,$28,$1F,$87,$89,$87,$89
+        dc.b    $FF,$DC,$FF,$DC,$00
+CatCruiseSpeedMin:
+        dc.b    $28                                      ; Catalyst activity counters (CatMonO2Activity): VehicleSpeed at or above this with the throttle open counts as cruise
+CatActivityCoolantMin:
+        dc.b    $CD                                      ; Catalyst activity counters: CoolantTemp at or above this; below it the counters are cleared
+CatIdleCountMax:
+        dc.b    $03                                      ; Catalyst activity counters: limit of CatIdleCount
+CatCruiseCountMax:
+        dc.b    $80                                      ; Catalyst activity counters: limit of CatCruiseCount
+        dc.b    $4A
+CatCruiseExcessMin:
+        dc.b    $19                                      ; Catalyst activity counters: CatCruiseExcess at or above this sets CatMonFlags bit 5
+        dc.b    $0B,$F5,$0B,$F5,$24,$DC,$24,$DC,$28,$28,$28,$28,$1F,$87,$89,$87
+        dc.b    $89
 ObdTid21Limit:
         dc.b    $A5                                      ; OBD-II mode $06 test $21: limit sent with the result ObdTid21Result (result only cleared in this code)
 ObdTid21LimitAlt:
@@ -7689,7 +7716,8 @@ PurgeFuelMapScale:
         dc.b    $01,$69,$10,$20,$01,$74,$10,$10,$01,$69,$06,$08,$00,$00,$00,$01
         dc.b    $05,$6D,$80,$80,$05,$6D,$40,$40,$04,$1A,$0C,$20,$05,$69,$80,$10
         dc.b    $00,$00,$00,$08,$00,$00,$00,$04,$00,$00,$00,$02,$00,$00,$00,$01
-        dc.b    $38
+O2DownCruiseExcessMin:
+        dc.b    $38                                      ; Downstream O2 response monitor: CatCruiseCount minus CatIdleCount at or above this before testing
 
 ;---------------------------------------------------------------------------------------------------
 ; IacFieldDutyScale ($4353): 2D table, 5 points, unsigned

@@ -849,5 +849,13 @@
  "050F": "O2DownScaled1",
  "0530": "O2DownScaled2",
  "009D": "CatMonResult1",
- "009E": "CatMonResult2"
+ "009E": "CatMonResult2",
+ "02B3": "O2DownRichTime",
+ "02B4": "O2DownRichFails",
+ "02B5": "O2DownLeanTime",
+ "02B6": "O2DownLeanFails",
+ "00EE": "O2DownResponseTime",
+ "01AA": "CatCruiseCount",
+ "01AB": "CatIdleCount",
+ "01AC": "CatCruiseExcess"
 }

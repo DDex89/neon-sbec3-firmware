@@ -7594,6 +7594,104 @@
    "size": 1,
    "unit": "raw",
    "category": "Diagnostics"
+  },
+  "2573": {
+   "name": "O2DownRichSeen",
+   "desc": "Downstream O2 response monitor (O2DownResponseMonitor), rich test: O2DownBank1Raw at or above this counts as the response",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "2574": {
+   "name": "O2DownLeanSeen",
+   "desc": "Downstream O2 response monitor, lean test: O2DownBank1Raw below this counts as the response",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "2575": {
+   "name": "O2DownResponseTimeMax",
+   "desc": "Downstream O2 response monitor: test time (counts every 8 main loops) at or above which a test without response fails",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "2576": {
+   "name": "O2DownTestTimeMin",
+   "desc": "Downstream O2 response monitor: when the test conditions are lost with the test time below this, the time is cleared",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "2577": {
+   "name": "O2DownRichFailCount",
+   "desc": "Downstream O2 response monitor: failed rich tests that report the fault (row $3915 on A)",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "2578": {
+   "name": "O2DownLeanFailCount",
+   "desc": "Downstream O2 response monitor: failed lean tests that report the fault",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "2579": {
+   "name": "O2DownRichUpMin",
+   "desc": "Downstream O2 response monitor, rich test at wide-open throttle: upstream O2 raw readings above this",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "257A": {
+   "name": "O2DownLeanUpMax",
+   "desc": "Downstream O2 response monitor, lean test at idle: upstream O2 raw readings at or below this",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "4352": {
+   "name": "O2DownCruiseExcessMin",
+   "desc": "Downstream O2 response monitor: CatCruiseCount minus CatIdleCount at or above this before testing",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "260F": {
+   "name": "CatCruiseSpeedMin",
+   "desc": "Catalyst activity counters (CatMonO2Activity): VehicleSpeed at or above this with the throttle open counts as cruise",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "2610": {
+   "name": "CatActivityCoolantMin",
+   "desc": "Catalyst activity counters: CoolantTemp at or above this; below it the counters are cleared",
+   "size": 1,
+   "unit": "tempc",
+   "category": "Diagnostics"
+  },
+  "2614": {
+   "name": "CatCruiseExcessMin",
+   "desc": "Catalyst activity counters: CatCruiseExcess at or above this sets CatMonFlags bit 5",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "2611": {
+   "name": "CatIdleCountMax",
+   "desc": "Catalyst activity counters: limit of CatIdleCount",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "2612": {
+   "name": "CatCruiseCountMax",
+   "desc": "Catalyst activity counters: limit of CatCruiseCount",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
   }
  },
  "special": {

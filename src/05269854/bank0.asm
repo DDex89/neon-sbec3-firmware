@@ -4666,11 +4666,27 @@ O2MonCoolantMin:
         dc.b    $B1                                      ; CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: O2 sensor monitor at idle: coolant at or above this value; exact stock bytes B1. Source-qualified; no changed calibration or physical measurement.
         dc.b    $85,$7B,$05,$00,$05,$18,$06,$0D,$05,$FB,$05,$FB,$05,$FB,$05,$FB
         dc.b    $20,$20,$20,$20,$20,$73,$8C,$73,$8C,$00,$00,$00,$0B,$00,$0A,$00
-        dc.b    $20,$00,$00,$00,$00,$00,$F4,$1F,$14,$3C,$14,$03,$03,$1F,$0F,$95
-        dc.b    $13,$0B,$40,$40,$AA,$45,$00,$64,$20,$30,$1B,$F8,$20,$33,$33,$33
-        dc.b    $33,$1A,$1A,$1A,$1A,$01,$01,$01,$01,$0D,$0D,$0D,$0D,$0B,$0B,$0B
-        dc.b    $0B,$50,$81,$81,$25,$0C,$80,$3E,$00,$8B,$10,$19,$A8,$0E,$10,$10
-        dc.b    $28,$28,$01,$02,$80
+        dc.b    $20,$00,$00,$00,$00,$00,$F4
+O2DownRichSeen:
+        dc.b    $1F                                      ; Downstream O2 response monitor (O2DownResponseMonitor), rich test: O2DownBank1Raw at or above this counts as the response
+O2DownLeanSeen:
+        dc.b    $14                                      ; Downstream O2 response monitor, lean test: O2DownBank1Raw below this counts as the response
+O2DownResponseTimeMax:
+        dc.b    $3C                                      ; Downstream O2 response monitor: test time (counts every 8 main loops) at or above which a test without response fails
+O2DownTestTimeMin:
+        dc.b    $14                                      ; Downstream O2 response monitor: when the test conditions are lost with the test time below this, the time is cleared
+O2DownRichFailCount:
+        dc.b    $03                                      ; Downstream O2 response monitor: failed rich tests that report the fault (row $3915 on A)
+O2DownLeanFailCount:
+        dc.b    $03                                      ; Downstream O2 response monitor: failed lean tests that report the fault
+O2DownRichUpMin:
+        dc.b    $1F                                      ; Downstream O2 response monitor, rich test at wide-open throttle: upstream O2 raw readings above this
+O2DownLeanUpMax:
+        dc.b    $0F                                      ; Downstream O2 response monitor, lean test at idle: upstream O2 raw readings at or below this
+        dc.b    $95,$13,$0B,$40,$40,$AA,$45,$00,$64,$20,$30,$1B,$F8,$20,$33,$33
+        dc.b    $33,$33,$1A,$1A,$1A,$1A,$01,$01,$01,$01,$0D,$0D,$0D,$0D,$0B,$0B
+        dc.b    $0B,$0B,$50,$81,$81,$25,$0C,$80,$3E,$00,$8B,$10,$19,$A8,$0E,$10
+        dc.b    $10,$28,$28,$01,$02,$80
 
 ;---------------------------------------------------------------------------------------------------
 ; CoolantWarmupTime ($2597): 2D table, 6 points, unsigned
@@ -4724,8 +4740,20 @@ FuelSysRichLimitPurge:
 
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$00,$00,$32,$32,$32,$32,$05,$0A
         dc.b    $9A,$CD,$24,$FC,$60,$96,$61,$96,$5E,$3D,$27,$40,$26,$01,$00,$01
-        dc.b    $00,$01,$00,$80,$24,$9B,$80,$80,$4B,$10,$0D,$F3,$0D,$F3,$0D,$F3
-        dc.b    $0D,$F3,$38,$38,$38,$38,$25,$73,$8C,$73,$8C,$C1,$DA,$C1,$DA
+        dc.b    $00,$01,$00,$80
+CatCruiseSpeedMin:
+        dc.b    $24                                      ; Catalyst activity counters (CatMonO2Activity): VehicleSpeed at or above this with the throttle open counts as cruise
+CatActivityCoolantMin:
+        dc.b    $9B                                      ; Catalyst activity counters: CoolantTemp at or above this; below it the counters are cleared
+CatIdleCountMax:
+        dc.b    $80                                      ; Catalyst activity counters: limit of CatIdleCount
+CatCruiseCountMax:
+        dc.b    $80                                      ; Catalyst activity counters: limit of CatCruiseCount
+        dc.b    $4B
+CatCruiseExcessMin:
+        dc.b    $10                                      ; Catalyst activity counters: CatCruiseExcess at or above this sets CatMonFlags bit 5
+        dc.b    $0D,$F3,$0D,$F3,$0D,$F3,$0D,$F3,$38,$38,$38,$38,$25,$73,$8C,$73
+        dc.b    $8C,$C1,$DA,$C1,$DA
 CatMonSampleDelay:
         dc.b    $50                                      ; Catalyst monitor (CatMonitorBank1/2): passes (one in two main loops) after the test window is entered before switches are counted
 CatMonUpLowOffset:
@@ -6338,7 +6366,8 @@ PurgeFuelMapScale:
         dc.b    $01,$44,$80,$20,$01,$43,$01,$10,$00,$00,$00,$02,$00,$00,$00,$01
         dc.b    $05,$5E,$80,$80,$05,$5E,$40,$40,$04,$01,$0C,$20,$05,$5A,$80,$10
         dc.b    $00,$00,$00,$08,$00,$00,$00,$04,$00,$00,$00,$02,$00,$00,$00,$01
-        dc.b    $38
+O2DownCruiseExcessMin:
+        dc.b    $38                                      ; Downstream O2 response monitor: CatCruiseCount minus CatIdleCount at or above this before testing
 
 ;---------------------------------------------------------------------------------------------------
 ; IacFieldDutyScale ($4327): 2D table, 5 points, unsigned

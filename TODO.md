@@ -59,8 +59,9 @@ cross-project documentation audit that stays there.
   different routines of A/B/C, their bits and RAM not yet. Done 2026-12-22: the 128 KiB EGR monitor
   test (EgrMonTest, EgrMonCalc, EgrFlowReport) on A, B and 05269854, 19 RAM bytes and 29 constants;
   the switch-ratio catalyst monitor (CatMonitorBank1/2), 22 RAM bytes and 7 constants (B: 8).
-  Next by unnamed RAM count on A: SciHandshakeSendKeyByte2, Isr_GPT_IC3, O2DownResponseMonitor,
-  CatMonO2Activity.
+  Also the downstream O2 response monitor (rich and lean tests) and the catalyst activity counters,
+  8 RAM bytes and 14 constants. Next by unnamed RAM count on A: SciHandshakeSendKeyByte2,
+  Isr_GPT_IC3, then the shared routines (Reset, CalcEngineRpm, PurgeFlowTest).
 
 ## 05269854 (1996 PL SOHC ATX)
 

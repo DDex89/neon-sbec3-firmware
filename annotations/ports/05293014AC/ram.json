@@ -1055,5 +1055,13 @@
  "06D0": "CatMonUpHigh1",
  "06D1": "CatMonUpHigh2",
  "06D2": "CatMonUpLow1",
- "06D3": "CatMonUpLow2"
+ "06D3": "CatMonUpLow2",
+ "0204": "CatCruiseCount",
+ "0205": "CatIdleCount",
+ "0206": "CatCruiseExcess",
+ "02CD": "O2DownRichTime",
+ "02CE": "O2DownRichFails",
+ "02CF": "O2DownLeanTime",
+ "02D0": "O2DownLeanFails",
+ "06F4": "O2DownResponseTime"
 }

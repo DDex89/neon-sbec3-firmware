@@ -131,6 +131,7 @@ MisfireFlags     equ $00E7        ; $F80E7
 ;                 bit 1: cleared with the misfire records; read by MisfireCount
 ;                 bit 0: misfire start delay elapsed (MisfireEnableMain)
 MilFaultCount    equ $00E9        ; $F80E9
+O2DownResponseTime equ $00EE        ; $F80EE
 Temp4F0          equ $00F0        ; $F80F0
 Temp4F2          equ $00F2        ; $F80F2
 Temp4F4          equ $00F4        ; $F80F4
@@ -483,6 +484,9 @@ CatMonState1     equ $01A6        ; $F81A6
 CatMonState2     equ $01A7        ; $F81A7
 CatMonDelay1     equ $01A8        ; $F81A8
 CatMonDelay2     equ $01A9        ; $F81A9
+CatCruiseCount   equ $01AA        ; $F81AA
+CatIdleCount     equ $01AB        ; $F81AB
+CatCruiseExcess  equ $01AC        ; $F81AC
 CatMonTime1      equ $01AE        ; $F81AE
 CatMonTime2      equ $01B0        ; $F81B0
 CatMonUpSwitches1 equ $01B2        ; $F81B2
@@ -673,6 +677,10 @@ O2TestFlags      equ $02AC        ; $F82AC
 ;                 bit 0: O2 activity test step bit (O2ActivityWarm)
 O2NoActivityFlags2 equ $02AD        ; $F82AD
 O2MonIdleTimer   equ $02B0        ; $F82B0
+O2DownRichTime   equ $02B3        ; $F82B3
+O2DownRichFails  equ $02B4        ; $F82B4
+O2DownLeanTime   equ $02B5        ; $F82B5
+O2DownLeanFails  equ $02B6        ; $F82B6
 WotLeanTimer     equ $02B7        ; $F82B7
 WotLeanCounter   equ $02B8        ; $F82B8
 O2MonData2       equ $02BD        ; $F82BD

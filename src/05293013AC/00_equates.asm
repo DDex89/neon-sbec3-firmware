@@ -625,6 +625,9 @@ CatMonState1     equ $0200        ; $F8200
 CatMonState2     equ $0201        ; $F8201
 CatMonDelay1     equ $0202        ; $F8202
 CatMonDelay2     equ $0203        ; $F8203
+CatCruiseCount   equ $0204        ; $F8204
+CatIdleCount     equ $0205        ; $F8205
+CatCruiseExcess  equ $0206        ; $F8206
 CatMonTime1      equ $0208        ; $F8208
 CatMonTime2      equ $020A        ; $F820A
 CatMonUpSwitches1 equ $020C        ; $F820C
@@ -825,6 +828,10 @@ O2NoActivityFlags2 equ $02C7        ; $F82C7
 CalcEngine53C    equ $02C8        ; $F82C8
 IdleMonTimer     equ $02C9        ; $F82C9
 O2MonIdleTimer   equ $02CA        ; $F82CA
+O2DownRichTime   equ $02CD        ; $F82CD
+O2DownRichFails  equ $02CE        ; $F82CE
+O2DownLeanTime   equ $02CF        ; $F82CF
+O2DownLeanFails  equ $02D0        ; $F82D0
 WotLeanTimer     equ $02D1        ; $F82D1
 WotLeanCounter   equ $02D2        ; $F82D2
 O2MonData2       equ $02D7        ; $F82D7
@@ -1799,6 +1806,7 @@ CatMonUpHigh2    equ $06D1        ; $F86D1
 CatMonUpLow1     equ $06D2        ; $F86D2
 CatMonUpLow2     equ $06D3        ; $F86D3
 IacKickTimer     equ $06D7        ; $F86D7
+O2DownResponseTime equ $06F4        ; $F86F4
 EventHistory874  equ $0706        ; $F8706
 EventHistory875  equ $0707        ; $F8707
 EventHistory876  equ $0708        ; $F8708

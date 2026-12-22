@@ -2822,8 +2822,8 @@ L11EC2:
         STAA    $00E8,Z
 L11EDC:
         CLR     >CamCrankCount689,Z
-        CLR     $01AA,Z
-        CLR     $01AB,Z
+        CLR     >CatCruiseCount,Z
+        CLR     >CatIdleCount,Z
         CLR     $02EA,Z
         CLR     >O2Activity56B,Z
         CLR     >O2Activity56C,Z
@@ -2843,8 +2843,8 @@ L11EDC:
         CLR     >CalcEngine53C,Z
         CLR     >IdleMonTimer,Z
         BRSET   >O2TestFlags,Z,#$01,L11F3E               ; bit 0: downstream O2 response monitor done: O2DownResponseMonitor sets it and then skips; CalcEngineRpm keeps $02B4/$02B6 while set (in 05293190AC: O2 activity test step bit (O2ActivityWarm))
-        CLR     $02B4,Z
-        CLR     $02B6,Z
+        CLR     >O2DownRichFails,Z
+        CLR     >O2DownLeanFails,Z
 L11F3E:
         CLR     $0154,Z
         CLR     $0155,Z
@@ -12182,101 +12182,101 @@ O2DownResponseMonitor:
         LDAA    >FaultSet17,Z
         BITA    #$60
         LBNE    L18608
-        LDAA    $01AA,Z
-        SUBA    $01AB,Z
+        LDAA    >CatCruiseCount,Z
+        SUBA    >CatIdleCount,Z
         LBCS    L18608
-        CMPA    $4332
+        CMPA    >O2DownCruiseExcessMin
         LBCS    L18608
         BRCLR   >ThrottleState,Z,#$40,L18516             ; bit 6: wide-open throttle (DetectWot)
-        LDAB    $255F
+        LDAB    >O2DownRichUpMin
         CMPB    >O2UpBank1Raw,Z
         BCC     L18516
         BRCLR   >Options031E,#$40,L18520                 ; bit 6: upstream O2 sensor 2 fitted, second bank (ClosedLoopManager, FuelSysTooRich2Monitor, FuelSysTooLean2Monitor, PurgeVaporLearn and others)
         CMPB    >O2UpBank2Raw,Z
         BCS     L18520
 L18516:
-        LDAA    $02B3,Z
-        CMPA    $255C
+        LDAA    >O2DownRichTime,Z
+        CMPA    >O2DownTestTimeMin
         BCS     L1856C
 L18520:
         LDAA    >MainLoopCounter,Z
         BITA    #$07
         BNE     L1852C
-        INC     $02B3,Z
+        INC     >O2DownRichTime,Z
 L1852C:
         LDAB    >O2DownBank1Raw,Z
-        CMPB    $2559
+        CMPB    >O2DownRichSeen
         LBCC    L185E6
-        LDAA    $02B3,Z
-        CMPA    $255B
+        LDAA    >O2DownRichTime,Z
+        CMPA    >O2DownResponseTimeMax
         BCS     L18570
-        LDAB    $02B4,Z
+        LDAB    >O2DownRichFails,Z
         INCB
         BEQ     L1856C
-        STAB    $02B4,Z
-        CMPB    $255D
+        STAB    >O2DownRichFails,Z
+        CMPB    >O2DownRichFailCount
         BCS     L1856C
         BRSET   >VacLeakFlags,Z,#$08,L18562              ; bit 3: VSS pulse calculation hit a zero step (VssPulseCalc)
         LDY     #$3915
         JSR     ReportFault
 L18562:
         LDAA    #$FF
-        STAA    $00EE,Z
+        STAA    >O2DownResponseTime,Z
         BSET    <VacLeakFlags,Z,#$20
 L1856C:
-        CLR     $02B3,Z
+        CLR     >O2DownRichTime,Z
 L18570:
         BRCLR   >ThrottleState,Z,#$01,L1858C             ; bit 0: idle: closed throttle and vehicle speed below IdleRollSpeed (IdleStateUpdate)
-        LDAB    $2560
+        LDAB    >O2DownLeanUpMax
         CMPB    >O2UpBank1Raw,Z
         BCS     L1858C
         BRCLR   >Options031E,#$40,L18596                 ; bit 6: upstream O2 sensor 2 fitted, second bank (ClosedLoopManager, FuelSysTooRich2Monitor, FuelSysTooLean2Monitor, PurgeVaporLearn and others)
         BITB    >O2UpBank2Raw,Z
         BCC     L18596
 L1858C:
-        LDAA    $02B5,Z
-        CMPA    $255C
+        LDAA    >O2DownLeanTime,Z
+        CMPA    >O2DownTestTimeMin
         BCS     L185E0
 L18596:
         LDAA    >MainLoopCounter,Z
         BITA    #$07
         BNE     L185A2
-        INC     $02B5,Z
+        INC     >O2DownLeanTime,Z
 L185A2:
         LDAB    >O2DownBank1Raw,Z
-        CMPB    $255A
+        CMPB    >O2DownLeanSeen
         BCS     L185F0
-        LDAA    $02B5,Z
-        CMPA    $255B
+        LDAA    >O2DownLeanTime,Z
+        CMPA    >O2DownResponseTimeMax
         BCS     L18608
-        LDAB    $02B6,Z
+        LDAB    >O2DownLeanFails,Z
         INCB
         BEQ     L185E0
-        STAB    $02B6,Z
-        CMPB    $255E
+        STAB    >O2DownLeanFails,Z
+        CMPB    >O2DownLeanFailCount
         BCS     L185E0
         BRSET   >VacLeakFlags,Z,#$08,L185D6              ; bit 3: VSS pulse calculation hit a zero step (VssPulseCalc)
         LDY     #$3915
         JSR     ReportFault
 L185D6:
         LDAA    #$FF
-        STAA    $00EE,Z
+        STAA    >O2DownResponseTime,Z
         BSET    <VacLeakFlags,Z,#$20
 L185E0:
-        CLR     $02B5,Z
+        CLR     >O2DownLeanTime,Z
         BRA     L18608
 L185E6:
-        LDAA    $02B3,Z
-        STAA    $00EE,Z
+        LDAA    >O2DownRichTime,Z
+        STAA    >O2DownResponseTime,Z
         BRA     L185F8
 L185F0:
-        LDAA    $02B5,Z
-        STAA    $00EE,Z
+        LDAA    >O2DownLeanTime,Z
+        STAA    >O2DownResponseTime,Z
 L185F8:
         BSET    >O2TestFlags,Z,#$01                      ; bit 0: downstream O2 response monitor done: O2DownResponseMonitor sets it and then skips; CalcEngineRpm keeps $02B4/$02B6 while set (in 05293190AC: O2 activity test step bit (O2ActivityWarm))
         BSET    <VacLeakFlags,Z,#$20
-        CLR     $02B3,Z
-        CLR     $02B5,Z
+        CLR     >O2DownRichTime,Z
+        CLR     >O2DownLeanTime,Z
 L18608:
         RTS
 
@@ -12287,11 +12287,11 @@ L18608:
 CatMonEnableTimer:
         BRCLR   >EngineStateFlags,Z,#$80,L18648          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
         LDAA    >CoolantTemp,Z
-        CMPA    $25F2
+        CMPA    >CatActivityCoolantMin
         BCS     L18648
         BRSET   >ThrottleState,Z,#$80,L18648             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         LDAB    >VehicleSpeed,Z
-        CMPB    $25F1
+        CMPB    >CatCruiseSpeedMin
         BCS     L18648
         BRSET   >CatMonFlags,Z,#$01,L18650               ; bit 0: cruise held long enough: warm (coolant at or above $25F2), off WOT, vehicle speed at or above $25F1 for $25F5 counts (CatMonEnableTimer); selects the cruise set of O2 activity counters in CatMonO2Activity
         LDAA    $01AD,Z
@@ -12318,7 +12318,7 @@ L18650:
 CatMonO2Activity:
         BRCLR   >EngineStateFlags,Z,#$80,L1871C          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
         LDAA    >CoolantTemp,Z
-        CMPA    $25F2
+        CMPA    >CatActivityCoolantMin
         LBCS    L1871E
         CLRB
         TBYK
@@ -12328,7 +12328,7 @@ CatMonO2Activity:
         LDY     #$0000
         BRSET   >CatMonFlags,Z,#$01,L186D2               ; bit 0: cruise held long enough: warm (coolant at or above $25F2), off WOT, vehicle speed at or above $25F1 for $25F5 counts (CatMonEnableTimer); selects the cruise set of O2 activity counters in CatMonO2Activity
         LDAB    >VehicleSpeed,Z
-        CMPB    $25F1
+        CMPB    >CatCruiseSpeedMin
         BCS     L186CC
         BRCLR   >ThrottleState,Z,#$80,L1871C             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
 L186A2:
@@ -12373,15 +12373,15 @@ L186F2:
         CPX     #$866A
         BCS     L186D2
 L186FA:
-        LDAA    $01AA,Z
-        SUBA    $01AB,Z
+        LDAA    >CatCruiseCount,Z
+        SUBA    >CatIdleCount,Z
         BCC     L18706
         CLRA
 L18706:
-        STAA    $01AC,Z
+        STAA    >CatCruiseExcess,Z
         LDAB    >CatMonFlags,Z
         ANDB    #$DF
-        CMPA    $25F6
+        CMPA    >CatCruiseExcessMin
         BCS     L18718
         ORAB    #$20
 L18718:
@@ -12391,8 +12391,8 @@ L1871C:
 L1871E:
         CLR     $02EA,Z
         CLR     >O2Activity56B,Z
-        CLR     $01AA,Z
-        CLR     $01AB,Z
+        CLR     >CatCruiseCount,Z
+        CLR     >CatIdleCount,Z
         CLR     >O2Activity56C,Z
         CLR     >O2Activity565,Z
         RTS
@@ -17255,7 +17255,7 @@ L1BB52:
         CLR     <MilFaultCount,Z
         CLRW    $00EA,Z
         CLRW    $00EC,Z
-        CLRW    $00EE,Z
+        CLRW    >O2DownResponseTime,Z
         CLR     $026A,Z
         PULM    K,X
         RTS
@@ -21062,11 +21062,11 @@ L1E1F8:
         BRCLR   <VacLeakFlags,Z,#$20,L1E23C
         BITA    #$02
         BEQ     L1E21E
-        LDAA    $255C
-        LDAB    $255B
+        LDAA    >O2DownTestTimeMin
+        LDAB    >O2DownResponseTimeMax
         DECB
         TDE
-        LDAB    $00EE,Z
+        LDAB    >O2DownResponseTime,Z
         CBA
         BLS     L1E244
         TAB
@@ -21074,8 +21074,8 @@ L1E1F8:
 L1E21E:
         BITA    #$20
         LBEQ    L1E3E8
-        LDAA    $255C
-        LDAB    $255B
+        LDAA    >O2DownTestTimeMin
+        LDAB    >O2DownResponseTimeMax
         DECB
         TDE
         LDAB    $00EF,Z
