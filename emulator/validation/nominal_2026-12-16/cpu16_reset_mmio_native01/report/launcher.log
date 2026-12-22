@@ -1,0 +1,2 @@
+{"actualDispatchDecisions": 160, "assertions": 1361, "blockedProjection": 32, "denials": 256, "newCompleted": 32, "oldCompleted": 96, "oldFaults": 32, "scenarios": 64, "vectorFaults": 32, "vectorReads": 192}
+PASS

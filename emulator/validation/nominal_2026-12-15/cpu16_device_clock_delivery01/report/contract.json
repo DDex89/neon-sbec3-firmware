@@ -1,0 +1,36 @@
+{
+  "id": "CPU16-DEVICE-CLOCK-DELIVERY01-20261215",
+  "status": "CONNECTOR_UNIT_PASS",
+  "baseline": "ebe585b8e66a8153cf33c4beb05bf2ab113ca8bf",
+  "sources": {
+    "epochContract": "b25ae4fe5c85df7c4b7f4b3a940dc5ee9c4385ce",
+    "genericTick": "d1e4e89ceb47c1fae1d847e5b38b5e9a7f8dd45a",
+    "mmioEvidence": "dd15d2f647c0d7d22e267d7af8c788d847c05b51"
+  },
+  "runtime": "Synchronous connector JavaScript",
+  "counts": {
+    "status": "PASS",
+    "histories": 11783,
+    "prefixChecks": 61764,
+    "eventsCompared": 105418,
+    "assertions": 331908,
+    "partitions": 8721,
+    "unknownPrefixes": 3348,
+    "unanchoredPrefixes": 4935,
+    "rejections": 18,
+    "newCpuExecutions": 0,
+    "actualDeviceExecutions": 0,
+    "observedClt": null,
+    "physicalClt": null
+  },
+  "scope": "Pure synthetic delivery of epoch-local periodic nominal events from supplied increments. Explicit fixture phase, not silicon reset behavior. No actual CPU, MMIO, callbacks, timers, device clock domain or observed timing.",
+  "limitations": [
+    "Unknown or unanchored coordinates suppress delivery, not physical device progression; no catch-up or automatic reanchor.",
+    "Bounded fixture increments at most 64; three small configurations and one large-period/phase edge tested, not exhaustive across all sink configurations. No production scheduler or interrupt ordering claim.",
+    "No global cross-epoch time, no claim of independent CPU16 architecture timing."
+  ],
+  "fixedFormCredit": 0,
+  "newUniqueSemanticCoverage": 0,
+  "supersedes": "0587da380a9dd5f6ca176a7b7c8110c616222d64",
+  "arithmeticHardening": "BigInt modular phase calculation avoids unsafe addition of individually safe integers; one large-period/phase edge fixture checked."
+}

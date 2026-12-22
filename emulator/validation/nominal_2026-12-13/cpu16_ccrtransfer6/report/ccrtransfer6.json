@@ -1,0 +1,97 @@
+{
+  "id": "CPU16-NOMINAL-CCRTRANSFER6-NATIVE-20261213",
+  "status": "PASS",
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "firmwareRevision": "afa7bdb4043e2b3341a329a5c1bcca48dba3304e",
+  "forms": 6,
+  "instructionSteps": 74560,
+  "nominalClt": 167168,
+  "priorForms": 754,
+  "overlap": 0,
+  "prospectiveCumulativeForms": 760,
+  "observedClt": null,
+  "physicalClt": null,
+  "newUniqueSemanticCoverage": 0,
+  "inputs": {
+    "core/cpu16.py": {
+      "bytes": 3471,
+      "sha256": "b4f2055a5c6beb8e3e8428bfd698806967778ee0251c32931803bf4dd173554b",
+      "gitBlob": "9da4a5068bda97cd35f7b0f7556c166edeee2085"
+    },
+    "core/cpu16_ccr_transfer_regression.py": {
+      "bytes": 4462,
+      "sha256": "5d9df13a0b03fcbf52cbea8359590eac385a76d4cef4741807189484f8578ef7",
+      "gitBlob": "25cbc2945de65a2d4fccb56a2fa14e5d273b2593"
+    },
+    "core/cpu16_isa.json": {
+      "bytes": 61963,
+      "sha256": "21282fd2a52d9b0154bedbe3c6099a89894c5b79b00e6c7f53bca81b8a39d96f",
+      "gitBlob": "63f0b9ba88564ec65ea8768e58d8545180a14047"
+    },
+    "core/cpu16frames.py": {
+      "bytes": 5544,
+      "sha256": "ffd8ab86932565e82c53d6a0ee9687afcf5d64515006efd54a158621c511701a",
+      "gitBlob": "eb61ab99665496de6c06d94efd42b32c1cb49e58"
+    },
+    "core/cpu16sim.py": {
+      "bytes": 34604,
+      "sha256": "e25e892c6c3335bcdff2a11519dc8727e1ea3d53041223c1eaa7be21f888f479",
+      "gitBlob": "f5c4cfb51094d65720a95ce361888025dac3b65c"
+    }
+  },
+  "runner": {
+    "bytes": 3109,
+    "sha256": "8f845c105a1d9da74240eebd0f8200b80a137b7f07aac50e4e37fcd27a021579",
+    "gitBlob": "2829ba06654020668a00e69ae84bcbbd7ab669f0"
+  },
+  "selection": {
+    "bytes": 10468,
+    "sha256": "97752de3cc504fc989e4cf46fcbe233e812531ff8e0fc08a9e05f867409b5c0e",
+    "gitBlob": "b25e7a7f1e3e32229e0e685d1890a52425502fbb"
+  },
+  "completedByForm": [
+    {
+      "formId": "372C",
+      "CPU": 16384,
+      "RawFrameCPU": 16384,
+      "completed": 32768,
+      "nominalClt": 65536
+    },
+    {
+      "formId": "372D",
+      "CPU": 160,
+      "RawFrameCPU": 160,
+      "completed": 320,
+      "nominalClt": 1280
+    },
+    {
+      "formId": "373A",
+      "CPU": 128,
+      "RawFrameCPU": 128,
+      "completed": 256,
+      "nominalClt": 1024
+    },
+    {
+      "formId": "373B",
+      "CPU": 128,
+      "RawFrameCPU": 128,
+      "completed": 256,
+      "nominalClt": 1024
+    },
+    {
+      "formId": "37FC",
+      "CPU": 16384,
+      "RawFrameCPU": 16384,
+      "completed": 32768,
+      "nominalClt": 65536
+    },
+    {
+      "formId": "37FD",
+      "CPU": 4096,
+      "RawFrameCPU": 4096,
+      "completed": 8192,
+      "nominalClt": 32768
+    }
+  ],
+  "scope": "Synthetic CCR operations; no interrupt recognition or physical timing."
+}

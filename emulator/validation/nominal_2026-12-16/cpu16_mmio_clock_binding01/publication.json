@@ -1,0 +1,84 @@
+{
+  "id": "CPU16-MMIO-CLOCK-BINDING01-PUBLICATION-20261216",
+  "status": "PASS",
+  "branch": "ecu/05-cpu16-emulator",
+  "base": "448ea8e963dd65ed59a76e12a1c394bf763497b3",
+  "remoteHead": "bd33e4aa07e7a3d1e188f2c196d22fe5bbf3cebd",
+  "centralHead": "b68a5eec27c1502da015d8f129cda9d704bdd664",
+  "referenceBlob": "5e7b11c4333fbfa7fd2fd2fb99c96ba800075f14",
+  "verified": 10,
+  "files": [
+    {
+      "path": "dependencies/mmio_routing.py",
+      "bytes": 3844,
+      "gitBlob": "355562da3a1812c59b210fb2a0957e6a22c1f31c",
+      "sha256": "e62e8b2cc51a71ac1733aa0c55fcb31d7569dad9a1e4a626fb641daa3a141310",
+      "match": true
+    },
+    {
+      "path": "dependencies/mmio_integration.py",
+      "bytes": 2759,
+      "gitBlob": "8ca747bd85f17f76391676e123d870cd4e3ec42c",
+      "sha256": "ce6ec09b28fdb91a10989b4a20bb52908e3526649383b91a7ccc0e082af8d63b",
+      "match": true
+    },
+    {
+      "path": "dependencies/mmio_fault.py",
+      "bytes": 1940,
+      "gitBlob": "9bd40fb4a0faff6510f0cc724212eb9588fde89f",
+      "sha256": "3a3e8a37911666652e8e59abf227e67bbb32cb94a265306017585232f5264a86",
+      "match": true
+    },
+    {
+      "path": "run_mmio_clock_binding.py",
+      "bytes": 9563,
+      "gitBlob": "457cfc8db819ba7f3fe641c8a86a60d50a049136",
+      "sha256": "edda5b3942c0857a812ca9df3ff67d7deaad21d295e0ba6dc4b1dc61b87c9631",
+      "match": true
+    },
+    {
+      "path": "report/binding.json",
+      "bytes": 40838,
+      "gitBlob": "aa99e0d8316d2feb2a5f7bd5c9cf0592e69b467d",
+      "sha256": "089a334b27b6dbd53c3bbdd2ddba4fca6562a3e2378ba477f71341d1e2e7727f",
+      "match": true
+    },
+    {
+      "path": "report/launcher.log",
+      "bytes": 309,
+      "gitBlob": "624c0d4d11bdfe91639370c1b8cc5abfdd937e45",
+      "sha256": "7b1693f75125822619bf4f8467ab573dfbd4b1d20f8fe923b35181cd380aacd1",
+      "match": true
+    },
+    {
+      "path": "report/exitcode.txt",
+      "bytes": 2,
+      "gitBlob": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "match": true
+    },
+    {
+      "path": "report/stderr.log",
+      "bytes": 0,
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "match": true
+    },
+    {
+      "path": "SHA256SUMS.txt",
+      "bytes": 1056,
+      "gitBlob": "7aab2b8dc73d844fc77bf0d1d6ba20077aa056f8",
+      "sha256": "a15461c144a5aa17cd8ac20133666b2070e3b37b63431e827f22d07dcf69d86a",
+      "match": true
+    },
+    {
+      "path": "original_archive/05_CPU16_MMIO_CLOCK_BINDING01_NATIVE_20261216.zip",
+      "bytes": 167435,
+      "gitBlob": "d25d7aec3af56456d5b67b2be62f15cadf16a2d5",
+      "sha256": "664febf26058b8e8354938ee55c5682b549d4c3093942542dabc930483a39c1a",
+      "match": true
+    }
+  ],
+  "nativeExit": 0,
+  "method": "Exact local archive reconstructed to matching Git blob, non-force branch update, independently computed remote SHA-256 for all ten primary paths."
+}

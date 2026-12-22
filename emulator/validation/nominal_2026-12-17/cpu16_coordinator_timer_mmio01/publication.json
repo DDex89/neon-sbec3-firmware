@@ -1,0 +1,28 @@
+{
+  "suite": "COORDINATOR_TIMER_MMIO01",
+  "date": "2026-12-17",
+  "environment": "Linux cloud native Python emulator; not Windows/physical hardware",
+  "archive": {
+    "file": "05_CPU16_COORDINATOR_TIMER_MMIO01_NATIVE_20261217.zip",
+    "bytes": 89483,
+    "sha256": "b732f17f1434840b42fa9bba373ee46ff89bce44cc2f6a685702993904fc2fab",
+    "gitBlob": "365067332b09b13fcbb1224616d5573fbd2b93f7",
+    "manifest_payloads": 54,
+    "members": 55
+  },
+  "baseCommit": "138cdbeab1c208a80865f308c75f0b65e9f061ab",
+  "sourceArchiveSHA256": "b725735b6177586aed2e051860408f334fa5d7e488c759ea1d67e436c5fca16d",
+  "originalManifestVerified": 44,
+  "newManifestVerified": 54,
+  "remoteReadback": {
+    "commit": "bac8ca2e6cae552a95ff38f67da373f08f8ace28",
+    "method": "fetch_file base64",
+    "bytesExact": true,
+    "gitBlobExact": true
+  },
+  "status": "PASS",
+  "fixedFormCredit": 0,
+  "newISAForms": 0,
+  "physicalClt": null,
+  "observedClt": null
+}

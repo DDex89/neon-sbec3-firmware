@@ -1,0 +1,43 @@
+{
+  "id": "CPU16-ACCESS-TIME-CONTRACT01-20261215",
+  "status": "NATIVE_STANDALONE_PASS",
+  "baseline": "82afb0c21c88f70adc930e1c5b4178d93f3bf9fc",
+  "runner": {
+    "gitBlob": "eb7ff75f2a1021b0e4b8ae894b6893bc0b7c25a3",
+    "sha256": "168bf1e1061fd1db6085a484c77f0fa1bd70feccec60cd45a6824f19961b8155"
+  },
+  "sources": {
+    "memoryRetirement": "909a450e29011844d5acfb15254da572ea36a20a",
+    "mmioRequalification": "b27b4aff37e61fb558ee94587a5d9f74d9ffa2b6",
+    "mmioOriginalArchive": "ef97bd7f131764fa3e29f1ee3bcb2ab44b3e92cd",
+    "genericProjection": "7304b92aff464614171dfeb0d0e427568b2d795a"
+  },
+  "runtime": "Node v22.16.0, isolated Linux",
+  "exitcode": 0,
+  "stderrBytes": 0,
+  "stdoutSha256": "3b6d08fd31e20e6ae531ffe34248af0e21ca89c14cd4b5024941b6712f461712",
+  "stdoutGitBlob": "4242862f02960f6050c3df23aba132ff33e82db5",
+  "counts": {
+    "status": "PASS",
+    "histories": 11718,
+    "prefixes": 55665,
+    "accesses": 66798,
+    "unknownPrefixes": 39726,
+    "incompletePrefixes": 11133,
+    "deniedPrefixes": 11133,
+    "assertions": 721904,
+    "rejections": 13,
+    "newCpuExecutions": 0,
+    "observedClt": null,
+    "physicalClt": null
+  },
+  "connectorReplayMatched": true,
+  "scope": "Pure supplied-record arithmetic, ordinal access publication, preservation of unknown absolute coordinates and distinction between completed, incomplete and denied records. No CPU execution, live MMIO, device callbacks, rollback, scheduler or physical access timestamp. Synthetic histories are not CPU fault cases.",
+  "fixedFormCredit": 0,
+  "newUniqueSemanticCoverage": 0,
+  "limitations": [
+    "Only supplied access labels retained, not all device effects. Prior MMIO requalification explicitly reports mutations without successful-transfer trace.",
+    "No automatic recovery of time coordinates after an unknown duration; a verified epoch anchor requires a separate contract.",
+    "Existing CPU16 MMIO ZIP present at pinned branch; primary native.json not separately present in that directory, not decompressed during this cycle."
+  ]
+}

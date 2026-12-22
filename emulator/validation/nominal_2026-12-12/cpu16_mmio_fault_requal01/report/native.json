@@ -1,0 +1,6340 @@
+{
+  "id": "CPU16-G05-MMIO-FAULT-REQUAL-01-20261212",
+  "status": "PASS",
+  "revision": "afa7bdb4043e2b3341a329a5c1bcca48dba3304e",
+  "inputs": {
+    "cpu16sim.py": {
+      "gitBlob": "f5c4cfb51094d65720a95ce361888025dac3b65c",
+      "sha256": "e25e892c6c3335bcdff2a11519dc8727e1ea3d53041223c1eaa7be21f888f479"
+    },
+    "cpu16frames.py": {
+      "gitBlob": "eb61ab99665496de6c06d94efd42b32c1cb49e58",
+      "sha256": "ffd8ab86932565e82c53d6a0ee9687afcf5d64515006efd54a158621c511701a"
+    },
+    "cpu16.py": {
+      "gitBlob": "9da4a5068bda97cd35f7b0f7556c166edeee2085",
+      "sha256": "b4f2055a5c6beb8e3e8428bfd698806967778ee0251c32931803bf4dd173554b"
+    },
+    "cpu16_isa.json": {
+      "gitBlob": "63f0b9ba88564ec65ea8768e58d8545180a14047",
+      "sha256": "21282fd2a52d9b0154bedbe3c6099a89894c5b79b00e6c7f53bca81b8a39d96f"
+    }
+  },
+  "dependencies": {
+    "mmio_routing.py": "e62e8b2cc51a71ac1733aa0c55fcb31d7569dad9a1e4a626fb641daa3a141310",
+    "mmio_integration.py": "ce6ec09b28fdb91a10989b4a20bb52908e3526649383b91a7ccc0e082af8d63b",
+    "mmio_lifecycle.py": "2cf16802f191f730248f930ea74ffd6ebf6837a7712bdbc113b61892898f56af",
+    "peripheral_lifecycle.py": "7e62d280cc8cff1b129ad91c61f038586c267a451db9bd35573d112355410060",
+    "fault_fixture.py": "5083dfe364f18cf31d48517f7a9a2f4ada82a02d22e61c71cb3bdb400192a7e1",
+    "cpu16_reset_ingress.py": "092334c8edb944d7c4f63624508f94f3d6e847c597e31c2c2a244364fb9fbed1",
+    "first_main_contract.py": "14f81e2fabf59f51d5b1739b47269e28c4a6361a978f17ec2e0636be5d95ead1",
+    "mmio_fault.py": "3a3e8a37911666652e8e59abf227e67bbb32cb94a265306017585232f5264a86"
+  },
+  "runnerSha256": "7d03de20b52a0ede9086b1ec0c15dd04eab181ceeb2c1b8913bfd9a6e7254bbd",
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "totals": {
+    "decisions": 42,
+    "attempts": 18,
+    "completed": 4,
+    "access_fault": 12,
+    "internal_fault": 2,
+    "denied": 4,
+    "latched_denial": 18,
+    "boundary_fault": 2,
+    "cases": 16,
+    "resetVectorReads": 16
+  },
+  "scenarios": [
+    {
+      "cpu": "CPU",
+      "case": "lifecycle",
+      "fixtureSha256": "133c5d586d8d908db660a8e33bbc697365ad98a53790fab8754e9c4654c576ca",
+      "rows": [
+        {
+          "decision": {
+            "outcome": "denied",
+            "code": "admission_denied",
+            "effects": "no_dispatch",
+            "before": [
+              256,
+              0,
+              4
+            ],
+            "after": [
+              256,
+              0,
+              4
+            ]
+          },
+          "admitted": false,
+          "before": {
+            "pc": 256,
+            "steps": 0,
+            "ccr": 32992,
+            "d": 4660,
+            "e": 43981,
+            "sp": 4094,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "9683ed9f3966405084cd7a4fcdcbb453f547079bf9ac8b9d3982d1824248135a",
+            "reads": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "writes": [],
+            "trace": [
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 0,
+                "width": 2,
+                "value": 240
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 2,
+                "width": 2,
+                "value": 256
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 4,
+                "width": 2,
+                "value": 4094
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 6,
+                "width": 2,
+                "value": 32768
+              }
+            ],
+            "devices": {
+              "word": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          },
+          "after": {
+            "pc": 256,
+            "steps": 0,
+            "ccr": 32992,
+            "d": 4660,
+            "e": 43981,
+            "sp": 4094,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "9683ed9f3966405084cd7a4fcdcbb453f547079bf9ac8b9d3982d1824248135a",
+            "reads": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "writes": [],
+            "trace": [
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 0,
+                "width": 2,
+                "value": 240
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 2,
+                "width": 2,
+                "value": 256
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 4,
+                "width": 2,
+                "value": 4094
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 6,
+                "width": 2,
+                "value": 32768
+              }
+            ],
+            "devices": {
+              "word": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          },
+          "gate": {
+            "entryReached": true,
+            "mainAdmitted": false,
+            "blockers": [
+              "unknown:byte",
+              "unknown:word"
+            ],
+            "nominalClt": null,
+            "observedClt": null,
+            "physicalClt": null
+          },
+          "epoch": "CPU-fault:1"
+        },
+        {
+          "decision": {
+            "outcome": "completed",
+            "code": null,
+            "effects": "completed",
+            "before": [
+              256,
+              0,
+              4
+            ],
+            "after": [
+              260,
+              1,
+              5
+            ]
+          },
+          "admitted": true,
+          "before": {
+            "pc": 256,
+            "steps": 0,
+            "ccr": 32992,
+            "d": 4660,
+            "e": 43981,
+            "sp": 4094,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "9683ed9f3966405084cd7a4fcdcbb453f547079bf9ac8b9d3982d1824248135a",
+            "reads": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "writes": [],
+            "trace": [
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 0,
+                "width": 2,
+                "value": 240
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 2,
+                "width": 2,
+                "value": 256
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 4,
+                "width": 2,
+                "value": 4094
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 6,
+                "width": 2,
+                "value": 32768
+              }
+            ],
+            "devices": {
+              "word": {
+                "data": "0000",
+                "calls": [],
+                "stamp": [
+                  "CPU-fault:1",
+                  1,
+                  "e2ca87a5abb157b1fb680b89a94a8862a2078efe4725a3f2fccc8a9209ceab7d"
+                ]
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": [
+                  "CPU-fault:1",
+                  1,
+                  "0aa927cee6334d5412f4414de2a62c87a5a1a6bd9818873fee755a80c29583bf"
+                ]
+              }
+            }
+          },
+          "after": {
+            "pc": 260,
+            "steps": 1,
+            "ccr": 32992,
+            "d": 4660,
+            "e": 43981,
+            "sp": 4094,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "9683ed9f3966405084cd7a4fcdcbb453f547079bf9ac8b9d3982d1824248135a",
+            "reads": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "writes": [
+              36864,
+              36865
+            ],
+            "trace": [
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 0,
+                "width": 2,
+                "value": 240
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 2,
+                "width": 2,
+                "value": 256
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 4,
+                "width": 2,
+                "value": 4094
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 6,
+                "width": 2,
+                "value": 32768
+              },
+              {
+                "region": "word",
+                "kind": "MMIO",
+                "operation": "write",
+                "address": 36864,
+                "width": 2,
+                "value": 4660
+              }
+            ],
+            "devices": {
+              "word": {
+                "data": "1234",
+                "calls": [
+                  [
+                    "write",
+                    0,
+                    2,
+                    4660
+                  ]
+                ],
+                "stamp": [
+                  "CPU-fault:1",
+                  1,
+                  "e2ca87a5abb157b1fb680b89a94a8862a2078efe4725a3f2fccc8a9209ceab7d"
+                ]
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": [
+                  "CPU-fault:1",
+                  1,
+                  "0aa927cee6334d5412f4414de2a62c87a5a1a6bd9818873fee755a80c29583bf"
+                ]
+              }
+            }
+          },
+          "gate": {
+            "entryReached": true,
+            "mainAdmitted": true,
+            "blockers": [],
+            "nominalClt": null,
+            "observedClt": null,
+            "physicalClt": null
+          },
+          "epoch": "CPU-fault:1"
+        },
+        {
+          "decision": {
+            "outcome": "access_fault",
+            "code": "permission_or_width",
+            "effects": "unknown_or_partial",
+            "before": [
+              260,
+              1,
+              5
+            ],
+            "after": [
+              264,
+              2,
+              5
+            ]
+          },
+          "admitted": true,
+          "before": {
+            "pc": 260,
+            "steps": 1,
+            "ccr": 32992,
+            "d": 4660,
+            "e": 43981,
+            "sp": 4094,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "9683ed9f3966405084cd7a4fcdcbb453f547079bf9ac8b9d3982d1824248135a",
+            "reads": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "writes": [
+              36864,
+              36865
+            ],
+            "trace": [
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 0,
+                "width": 2,
+                "value": 240
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 2,
+                "width": 2,
+                "value": 256
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 4,
+                "width": 2,
+                "value": 4094
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 6,
+                "width": 2,
+                "value": 32768
+              },
+              {
+                "region": "word",
+                "kind": "MMIO",
+                "operation": "write",
+                "address": 36864,
+                "width": 2,
+                "value": 4660
+              }
+            ],
+            "devices": {
+              "word": {
+                "data": "1234",
+                "calls": [
+                  [
+                    "write",
+                    0,
+                    2,
+                    4660
+                  ]
+                ],
+                "stamp": [
+                  "CPU-fault:1",
+                  1,
+                  "e2ca87a5abb157b1fb680b89a94a8862a2078efe4725a3f2fccc8a9209ceab7d"
+                ]
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": [
+                  "CPU-fault:1",
+                  1,
+                  "0aa927cee6334d5412f4414de2a62c87a5a1a6bd9818873fee755a80c29583bf"
+                ]
+              }
+            }
+          },
+          "after": {
+            "pc": 264,
+            "steps": 2,
+            "ccr": 32992,
+            "d": 4660,
+            "e": 43981,
+            "sp": 4094,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "9683ed9f3966405084cd7a4fcdcbb453f547079bf9ac8b9d3982d1824248135a",
+            "reads": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "writes": [
+              36864,
+              36865
+            ],
+            "trace": [
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 0,
+                "width": 2,
+                "value": 240
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 2,
+                "width": 2,
+                "value": 256
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 4,
+                "width": 2,
+                "value": 4094
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 6,
+                "width": 2,
+                "value": 32768
+              },
+              {
+                "region": "word",
+                "kind": "MMIO",
+                "operation": "write",
+                "address": 36864,
+                "width": 2,
+                "value": 4660
+              }
+            ],
+            "devices": {
+              "word": {
+                "data": "1234",
+                "calls": [
+                  [
+                    "write",
+                    0,
+                    2,
+                    4660
+                  ]
+                ],
+                "stamp": [
+                  "CPU-fault:1",
+                  1,
+                  "e2ca87a5abb157b1fb680b89a94a8862a2078efe4725a3f2fccc8a9209ceab7d"
+                ]
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": [
+                  "CPU-fault:1",
+                  1,
+                  "0aa927cee6334d5412f4414de2a62c87a5a1a6bd9818873fee755a80c29583bf"
+                ]
+              }
+            }
+          },
+          "gate": {
+            "entryReached": true,
+            "mainAdmitted": true,
+            "blockers": [],
+            "nominalClt": null,
+            "observedClt": null,
+            "physicalClt": null
+          },
+          "epoch": "CPU-fault:1"
+        },
+        {
+          "decision": {
+            "outcome": "latched_denial",
+            "code": "session_faulted",
+            "effects": "no_dispatch",
+            "before": [
+              264,
+              2,
+              5
+            ],
+            "after": [
+              264,
+              2,
+              5
+            ]
+          },
+          "admitted": true,
+          "before": {
+            "pc": 264,
+            "steps": 2,
+            "ccr": 32992,
+            "d": 4660,
+            "e": 43981,
+            "sp": 4094,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "9683ed9f3966405084cd7a4fcdcbb453f547079bf9ac8b9d3982d1824248135a",
+            "reads": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "writes": [
+              36864,
+              36865
+            ],
+            "trace": [
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 0,
+                "width": 2,
+                "value": 240
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 2,
+                "width": 2,
+                "value": 256
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 4,
+                "width": 2,
+                "value": 4094
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 6,
+                "width": 2,
+                "value": 32768
+              },
+              {
+                "region": "word",
+                "kind": "MMIO",
+                "operation": "write",
+                "address": 36864,
+                "width": 2,
+                "value": 4660
+              }
+            ],
+            "devices": {
+              "word": {
+                "data": "1234",
+                "calls": [
+                  [
+                    "write",
+                    0,
+                    2,
+                    4660
+                  ]
+                ],
+                "stamp": [
+                  "CPU-fault:1",
+                  1,
+                  "e2ca87a5abb157b1fb680b89a94a8862a2078efe4725a3f2fccc8a9209ceab7d"
+                ]
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": [
+                  "CPU-fault:1",
+                  1,
+                  "0aa927cee6334d5412f4414de2a62c87a5a1a6bd9818873fee755a80c29583bf"
+                ]
+              }
+            }
+          },
+          "after": {
+            "pc": 264,
+            "steps": 2,
+            "ccr": 32992,
+            "d": 4660,
+            "e": 43981,
+            "sp": 4094,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "9683ed9f3966405084cd7a4fcdcbb453f547079bf9ac8b9d3982d1824248135a",
+            "reads": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "writes": [
+              36864,
+              36865
+            ],
+            "trace": [
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 0,
+                "width": 2,
+                "value": 240
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 2,
+                "width": 2,
+                "value": 256
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 4,
+                "width": 2,
+                "value": 4094
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 6,
+                "width": 2,
+                "value": 32768
+              },
+              {
+                "region": "word",
+                "kind": "MMIO",
+                "operation": "write",
+                "address": 36864,
+                "width": 2,
+                "value": 4660
+              }
+            ],
+            "devices": {
+              "word": {
+                "data": "1234",
+                "calls": [
+                  [
+                    "write",
+                    0,
+                    2,
+                    4660
+                  ]
+                ],
+                "stamp": [
+                  "CPU-fault:1",
+                  1,
+                  "e2ca87a5abb157b1fb680b89a94a8862a2078efe4725a3f2fccc8a9209ceab7d"
+                ]
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": [
+                  "CPU-fault:1",
+                  1,
+                  "0aa927cee6334d5412f4414de2a62c87a5a1a6bd9818873fee755a80c29583bf"
+                ]
+              }
+            }
+          },
+          "gate": {
+            "entryReached": true,
+            "mainAdmitted": true,
+            "blockers": [],
+            "nominalClt": null,
+            "observedClt": null,
+            "physicalClt": null
+          },
+          "epoch": "CPU-fault:1"
+        },
+        {
+          "decision": {
+            "outcome": "latched_denial",
+            "code": "session_faulted",
+            "effects": "no_dispatch",
+            "before": [
+              256,
+              0,
+              9
+            ],
+            "after": [
+              256,
+              0,
+              9
+            ]
+          },
+          "admitted": true,
+          "before": {
+            "pc": 256,
+            "steps": 0,
+            "ccr": 32992,
+            "d": 4660,
+            "e": 43981,
+            "sp": 4094,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "9683ed9f3966405084cd7a4fcdcbb453f547079bf9ac8b9d3982d1824248135a",
+            "reads": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "writes": [],
+            "trace": [
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 0,
+                "width": 2,
+                "value": 240
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 2,
+                "width": 2,
+                "value": 256
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 4,
+                "width": 2,
+                "value": 4094
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 6,
+                "width": 2,
+                "value": 32768
+              },
+              {
+                "region": "word",
+                "kind": "MMIO",
+                "operation": "write",
+                "address": 36864,
+                "width": 2,
+                "value": 4660
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 0,
+                "width": 2,
+                "value": 240
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 2,
+                "width": 2,
+                "value": 256
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 4,
+                "width": 2,
+                "value": 4094
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 6,
+                "width": 2,
+                "value": 32768
+              }
+            ],
+            "devices": {
+              "word": {
+                "data": "0000",
+                "calls": [
+                  [
+                    "write",
+                    0,
+                    2,
+                    4660
+                  ]
+                ],
+                "stamp": [
+                  "CPU-fault:2",
+                  1,
+                  "a363adb3a17ab05ba74867780f6a30ee8d1eced01e635e669aaa4b1077c16e13"
+                ]
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": [
+                  "CPU-fault:2",
+                  1,
+                  "c062866426998f268ff38169c64ad4bfb28f1963c27da4c1221409d7e3958e90"
+                ]
+              }
+            }
+          },
+          "after": {
+            "pc": 256,
+            "steps": 0,
+            "ccr": 32992,
+            "d": 4660,
+            "e": 43981,
+            "sp": 4094,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "9683ed9f3966405084cd7a4fcdcbb453f547079bf9ac8b9d3982d1824248135a",
+            "reads": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "writes": [],
+            "trace": [
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 0,
+                "width": 2,
+                "value": 240
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 2,
+                "width": 2,
+                "value": 256
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 4,
+                "width": 2,
+                "value": 4094
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 6,
+                "width": 2,
+                "value": 32768
+              },
+              {
+                "region": "word",
+                "kind": "MMIO",
+                "operation": "write",
+                "address": 36864,
+                "width": 2,
+                "value": 4660
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 0,
+                "width": 2,
+                "value": 240
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 2,
+                "width": 2,
+                "value": 256
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 4,
+                "width": 2,
+                "value": 4094
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 6,
+                "width": 2,
+                "value": 32768
+              }
+            ],
+            "devices": {
+              "word": {
+                "data": "0000",
+                "calls": [
+                  [
+                    "write",
+                    0,
+                    2,
+                    4660
+                  ]
+                ],
+                "stamp": [
+                  "CPU-fault:2",
+                  1,
+                  "a363adb3a17ab05ba74867780f6a30ee8d1eced01e635e669aaa4b1077c16e13"
+                ]
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": [
+                  "CPU-fault:2",
+                  1,
+                  "c062866426998f268ff38169c64ad4bfb28f1963c27da4c1221409d7e3958e90"
+                ]
+              }
+            }
+          },
+          "gate": {
+            "entryReached": true,
+            "mainAdmitted": true,
+            "blockers": [],
+            "nominalClt": null,
+            "observedClt": null,
+            "physicalClt": null
+          },
+          "epoch": "CPU-fault:2"
+        },
+        {
+          "decision": {
+            "outcome": "denied",
+            "code": "admission_denied",
+            "effects": "no_dispatch",
+            "before": [
+              256,
+              0,
+              9
+            ],
+            "after": [
+              256,
+              0,
+              9
+            ]
+          },
+          "admitted": false,
+          "before": {
+            "pc": 256,
+            "steps": 0,
+            "ccr": 32992,
+            "d": 4660,
+            "e": 43981,
+            "sp": 4094,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "9683ed9f3966405084cd7a4fcdcbb453f547079bf9ac8b9d3982d1824248135a",
+            "reads": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "writes": [],
+            "trace": [
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 0,
+                "width": 2,
+                "value": 240
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 2,
+                "width": 2,
+                "value": 256
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 4,
+                "width": 2,
+                "value": 4094
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 6,
+                "width": 2,
+                "value": 32768
+              },
+              {
+                "region": "word",
+                "kind": "MMIO",
+                "operation": "write",
+                "address": 36864,
+                "width": 2,
+                "value": 4660
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 0,
+                "width": 2,
+                "value": 240
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 2,
+                "width": 2,
+                "value": 256
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 4,
+                "width": 2,
+                "value": 4094
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 6,
+                "width": 2,
+                "value": 32768
+              }
+            ],
+            "devices": {
+              "word": {
+                "data": "0000",
+                "calls": [
+                  [
+                    "write",
+                    0,
+                    2,
+                    4660
+                  ]
+                ],
+                "stamp": [
+                  "CPU-fault:2",
+                  1,
+                  "a363adb3a17ab05ba74867780f6a30ee8d1eced01e635e669aaa4b1077c16e13"
+                ]
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": [
+                  "CPU-fault:2",
+                  1,
+                  "c062866426998f268ff38169c64ad4bfb28f1963c27da4c1221409d7e3958e90"
+                ]
+              }
+            }
+          },
+          "after": {
+            "pc": 256,
+            "steps": 0,
+            "ccr": 32992,
+            "d": 4660,
+            "e": 43981,
+            "sp": 4094,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "9683ed9f3966405084cd7a4fcdcbb453f547079bf9ac8b9d3982d1824248135a",
+            "reads": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "writes": [],
+            "trace": [
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 0,
+                "width": 2,
+                "value": 240
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 2,
+                "width": 2,
+                "value": 256
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 4,
+                "width": 2,
+                "value": 4094
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 6,
+                "width": 2,
+                "value": 32768
+              },
+              {
+                "region": "word",
+                "kind": "MMIO",
+                "operation": "write",
+                "address": 36864,
+                "width": 2,
+                "value": 4660
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 0,
+                "width": 2,
+                "value": 240
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 2,
+                "width": 2,
+                "value": 256
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 4,
+                "width": 2,
+                "value": 4094
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 6,
+                "width": 2,
+                "value": 32768
+              }
+            ],
+            "devices": {
+              "word": {
+                "data": "0000",
+                "calls": [
+                  [
+                    "write",
+                    0,
+                    2,
+                    4660
+                  ]
+                ],
+                "stamp": [
+                  "CPU-fault:2",
+                  1,
+                  "a363adb3a17ab05ba74867780f6a30ee8d1eced01e635e669aaa4b1077c16e13"
+                ]
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": [
+                  "CPU-fault:2",
+                  1,
+                  "c062866426998f268ff38169c64ad4bfb28f1963c27da4c1221409d7e3958e90"
+                ]
+              }
+            }
+          },
+          "gate": {
+            "entryReached": true,
+            "mainAdmitted": false,
+            "blockers": [
+              "unknown:byte"
+            ],
+            "nominalClt": null,
+            "observedClt": null,
+            "physicalClt": null
+          },
+          "epoch": "CPU-fault:2"
+        },
+        {
+          "decision": {
+            "outcome": "completed",
+            "code": null,
+            "effects": "completed",
+            "before": [
+              256,
+              0,
+              9
+            ],
+            "after": [
+              260,
+              1,
+              10
+            ]
+          },
+          "admitted": true,
+          "before": {
+            "pc": 256,
+            "steps": 0,
+            "ccr": 32992,
+            "d": 4660,
+            "e": 43981,
+            "sp": 4094,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "9683ed9f3966405084cd7a4fcdcbb453f547079bf9ac8b9d3982d1824248135a",
+            "reads": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "writes": [],
+            "trace": [
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 0,
+                "width": 2,
+                "value": 240
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 2,
+                "width": 2,
+                "value": 256
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 4,
+                "width": 2,
+                "value": 4094
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 6,
+                "width": 2,
+                "value": 32768
+              },
+              {
+                "region": "word",
+                "kind": "MMIO",
+                "operation": "write",
+                "address": 36864,
+                "width": 2,
+                "value": 4660
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 0,
+                "width": 2,
+                "value": 240
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 2,
+                "width": 2,
+                "value": 256
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 4,
+                "width": 2,
+                "value": 4094
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 6,
+                "width": 2,
+                "value": 32768
+              }
+            ],
+            "devices": {
+              "word": {
+                "data": "0000",
+                "calls": [
+                  [
+                    "write",
+                    0,
+                    2,
+                    4660
+                  ]
+                ],
+                "stamp": [
+                  "CPU-fault:2",
+                  1,
+                  "a363adb3a17ab05ba74867780f6a30ee8d1eced01e635e669aaa4b1077c16e13"
+                ]
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": [
+                  "CPU-fault:2",
+                  3,
+                  "8eb3318f458f2ed589e9604f510cbf38b908ec6b3cf1f28a15be7dbe91cafe42"
+                ]
+              }
+            }
+          },
+          "after": {
+            "pc": 260,
+            "steps": 1,
+            "ccr": 32992,
+            "d": 4660,
+            "e": 43981,
+            "sp": 4094,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "9683ed9f3966405084cd7a4fcdcbb453f547079bf9ac8b9d3982d1824248135a",
+            "reads": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "writes": [
+              36864,
+              36865
+            ],
+            "trace": [
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 0,
+                "width": 2,
+                "value": 240
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 2,
+                "width": 2,
+                "value": 256
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 4,
+                "width": 2,
+                "value": 4094
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 6,
+                "width": 2,
+                "value": 32768
+              },
+              {
+                "region": "word",
+                "kind": "MMIO",
+                "operation": "write",
+                "address": 36864,
+                "width": 2,
+                "value": 4660
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 0,
+                "width": 2,
+                "value": 240
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 2,
+                "width": 2,
+                "value": 256
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 4,
+                "width": 2,
+                "value": 4094
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 6,
+                "width": 2,
+                "value": 32768
+              },
+              {
+                "region": "word",
+                "kind": "MMIO",
+                "operation": "write",
+                "address": 36864,
+                "width": 2,
+                "value": 4660
+              }
+            ],
+            "devices": {
+              "word": {
+                "data": "1234",
+                "calls": [
+                  [
+                    "write",
+                    0,
+                    2,
+                    4660
+                  ],
+                  [
+                    "write",
+                    0,
+                    2,
+                    4660
+                  ]
+                ],
+                "stamp": [
+                  "CPU-fault:2",
+                  1,
+                  "a363adb3a17ab05ba74867780f6a30ee8d1eced01e635e669aaa4b1077c16e13"
+                ]
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": [
+                  "CPU-fault:2",
+                  3,
+                  "8eb3318f458f2ed589e9604f510cbf38b908ec6b3cf1f28a15be7dbe91cafe42"
+                ]
+              }
+            }
+          },
+          "gate": {
+            "entryReached": true,
+            "mainAdmitted": true,
+            "blockers": [],
+            "nominalClt": null,
+            "observedClt": null,
+            "physicalClt": null
+          },
+          "epoch": "CPU-fault:2"
+        }
+      ],
+      "totals": {
+        "decisions": 7,
+        "attempts": 3,
+        "completed": 2,
+        "access_fault": 1,
+        "internal_fault": 0,
+        "denied": 2,
+        "latched_denial": 2,
+        "boundary_fault": 0
+      },
+      "resets": [
+        {
+          "kind": "power_on",
+          "epoch": "CPU-fault:1",
+          "trace": [
+            {
+              "region": "rom",
+              "kind": "ROM",
+              "operation": "read",
+              "address": 0,
+              "width": 2,
+              "value": 240
+            },
+            {
+              "region": "rom",
+              "kind": "ROM",
+              "operation": "read",
+              "address": 2,
+              "width": 2,
+              "value": 256
+            },
+            {
+              "region": "rom",
+              "kind": "ROM",
+              "operation": "read",
+              "address": 4,
+              "width": 2,
+              "value": 4094
+            },
+            {
+              "region": "rom",
+              "kind": "ROM",
+              "operation": "read",
+              "address": 6,
+              "width": 2,
+              "value": 32768
+            }
+          ]
+        },
+        {
+          "kind": "warm",
+          "epoch": "CPU-fault:2",
+          "trace": [
+            {
+              "region": "rom",
+              "kind": "ROM",
+              "operation": "read",
+              "address": 0,
+              "width": 2,
+              "value": 240
+            },
+            {
+              "region": "rom",
+              "kind": "ROM",
+              "operation": "read",
+              "address": 2,
+              "width": 2,
+              "value": 256
+            },
+            {
+              "region": "rom",
+              "kind": "ROM",
+              "operation": "read",
+              "address": 4,
+              "width": 2,
+              "value": 4094
+            },
+            {
+              "region": "rom",
+              "kind": "ROM",
+              "operation": "read",
+              "address": 6,
+              "width": 2,
+              "value": 32768
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "action": "reset",
+          "epoch": "CPU-fault:1",
+          "name": null,
+          "generation": null,
+          "status": null,
+          "evidence_sha256": null,
+          "reason": null
+        },
+        {
+          "action": "begin",
+          "epoch": "CPU-fault:1",
+          "name": "word",
+          "generation": 1,
+          "status": "initializing",
+          "evidence_sha256": null,
+          "reason": null
+        },
+        {
+          "action": "ready",
+          "epoch": "CPU-fault:1",
+          "name": "word",
+          "generation": 1,
+          "status": "ready",
+          "evidence_sha256": "e2ca87a5abb157b1fb680b89a94a8862a2078efe4725a3f2fccc8a9209ceab7d",
+          "reason": null
+        },
+        {
+          "action": "begin",
+          "epoch": "CPU-fault:1",
+          "name": "byte",
+          "generation": 1,
+          "status": "initializing",
+          "evidence_sha256": null,
+          "reason": null
+        },
+        {
+          "action": "ready",
+          "epoch": "CPU-fault:1",
+          "name": "byte",
+          "generation": 1,
+          "status": "ready",
+          "evidence_sha256": "0aa927cee6334d5412f4414de2a62c87a5a1a6bd9818873fee755a80c29583bf",
+          "reason": null
+        },
+        {
+          "action": "reset",
+          "epoch": "CPU-fault:2",
+          "name": null,
+          "generation": null,
+          "status": null,
+          "evidence_sha256": null,
+          "reason": null
+        },
+        {
+          "action": "begin",
+          "epoch": "CPU-fault:2",
+          "name": "word",
+          "generation": 1,
+          "status": "initializing",
+          "evidence_sha256": null,
+          "reason": null
+        },
+        {
+          "action": "ready",
+          "epoch": "CPU-fault:2",
+          "name": "word",
+          "generation": 1,
+          "status": "ready",
+          "evidence_sha256": "a363adb3a17ab05ba74867780f6a30ee8d1eced01e635e669aaa4b1077c16e13",
+          "reason": null
+        },
+        {
+          "action": "begin",
+          "epoch": "CPU-fault:2",
+          "name": "byte",
+          "generation": 1,
+          "status": "initializing",
+          "evidence_sha256": null,
+          "reason": null
+        },
+        {
+          "action": "ready",
+          "epoch": "CPU-fault:2",
+          "name": "byte",
+          "generation": 1,
+          "status": "ready",
+          "evidence_sha256": "c062866426998f268ff38169c64ad4bfb28f1963c27da4c1221409d7e3958e90",
+          "reason": null
+        },
+        {
+          "action": "invalidate",
+          "epoch": "CPU-fault:2",
+          "name": "byte",
+          "generation": 2,
+          "status": "unknown",
+          "evidence_sha256": null,
+          "reason": null
+        },
+        {
+          "action": "begin",
+          "epoch": "CPU-fault:2",
+          "name": "byte",
+          "generation": 3,
+          "status": "initializing",
+          "evidence_sha256": null,
+          "reason": null
+        },
+        {
+          "action": "ready",
+          "epoch": "CPU-fault:2",
+          "name": "byte",
+          "generation": 3,
+          "status": "ready",
+          "evidence_sha256": "8eb3318f458f2ed589e9604f510cbf38b908ec6b3cf1f28a15be7dbe91cafe42",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "cpu": "CPU",
+      "case": "rom",
+      "fixtureSha256": "7521a37a7470767d8c490e2d597e30355f98fef04cffb2fc61845b5962a454e0",
+      "rows": [
+        {
+          "decision": {
+            "outcome": "access_fault",
+            "code": "permission_or_width",
+            "effects": "unknown_or_partial",
+            "before": [
+              256,
+              0,
+              0
+            ],
+            "after": [
+              260,
+              1,
+              0
+            ]
+          },
+          "admitted": true,
+          "before": {
+            "pc": 256,
+            "steps": 0,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "7219571aa62daf866150048739e7d49151f8561d420d0c98ef50546e92788afd",
+            "reads": [],
+            "writes": [],
+            "trace": [],
+            "devices": {
+              "word": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          },
+          "after": {
+            "pc": 260,
+            "steps": 1,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "7219571aa62daf866150048739e7d49151f8561d420d0c98ef50546e92788afd",
+            "reads": [],
+            "writes": [],
+            "trace": [],
+            "devices": {
+              "word": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          }
+        },
+        {
+          "decision": {
+            "outcome": "latched_denial",
+            "code": "session_faulted",
+            "effects": "no_dispatch",
+            "before": [
+              260,
+              1,
+              0
+            ],
+            "after": [
+              260,
+              1,
+              0
+            ]
+          },
+          "admitted": true,
+          "before": {
+            "pc": 260,
+            "steps": 1,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "7219571aa62daf866150048739e7d49151f8561d420d0c98ef50546e92788afd",
+            "reads": [],
+            "writes": [],
+            "trace": [],
+            "devices": {
+              "word": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          },
+          "after": {
+            "pc": 260,
+            "steps": 1,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "7219571aa62daf866150048739e7d49151f8561d420d0c98ef50546e92788afd",
+            "reads": [],
+            "writes": [],
+            "trace": [],
+            "devices": {
+              "word": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          }
+        }
+      ],
+      "totals": {
+        "decisions": 2,
+        "attempts": 1,
+        "completed": 0,
+        "access_fault": 1,
+        "internal_fault": 0,
+        "denied": 0,
+        "latched_denial": 1,
+        "boundary_fault": 0
+      }
+    },
+    {
+      "cpu": "CPU",
+      "case": "partial_ram",
+      "fixtureSha256": "328d9d8d1aa7cd33fce22b05bd45649c7e058e046556b1861a00c2c345e685f4",
+      "rows": [
+        {
+          "decision": {
+            "outcome": "access_fault",
+            "code": "unmapped",
+            "effects": "unknown_or_partial",
+            "before": [
+              256,
+              0,
+              0
+            ],
+            "after": [
+              260,
+              1,
+              1
+            ]
+          },
+          "admitted": true,
+          "before": {
+            "pc": 256,
+            "steps": 0,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "43d740a8d35b38845b3abd300e0bb3af8acd60372b2cee8db9fa59cb98c5bbad",
+            "reads": [],
+            "writes": [],
+            "trace": [],
+            "devices": {
+              "word": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          },
+          "after": {
+            "pc": 260,
+            "steps": 1,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "0000abcd",
+            "memorySha256": "b795588304590c5d364fc1daff28809ec7152633e6cae31f6e0846fca6747e44",
+            "reads": [],
+            "writes": [
+              32770,
+              32771
+            ],
+            "trace": [
+              {
+                "region": "ram",
+                "kind": "RAM",
+                "operation": "write",
+                "address": 32770,
+                "width": 2,
+                "value": 43981
+              }
+            ],
+            "devices": {
+              "word": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          }
+        },
+        {
+          "decision": {
+            "outcome": "latched_denial",
+            "code": "session_faulted",
+            "effects": "no_dispatch",
+            "before": [
+              260,
+              1,
+              1
+            ],
+            "after": [
+              260,
+              1,
+              1
+            ]
+          },
+          "admitted": true,
+          "before": {
+            "pc": 260,
+            "steps": 1,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "0000abcd",
+            "memorySha256": "b795588304590c5d364fc1daff28809ec7152633e6cae31f6e0846fca6747e44",
+            "reads": [],
+            "writes": [
+              32770,
+              32771
+            ],
+            "trace": [
+              {
+                "region": "ram",
+                "kind": "RAM",
+                "operation": "write",
+                "address": 32770,
+                "width": 2,
+                "value": 43981
+              }
+            ],
+            "devices": {
+              "word": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          },
+          "after": {
+            "pc": 260,
+            "steps": 1,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "0000abcd",
+            "memorySha256": "b795588304590c5d364fc1daff28809ec7152633e6cae31f6e0846fca6747e44",
+            "reads": [],
+            "writes": [
+              32770,
+              32771
+            ],
+            "trace": [
+              {
+                "region": "ram",
+                "kind": "RAM",
+                "operation": "write",
+                "address": 32770,
+                "width": 2,
+                "value": 43981
+              }
+            ],
+            "devices": {
+              "word": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          }
+        }
+      ],
+      "totals": {
+        "decisions": 2,
+        "attempts": 1,
+        "completed": 0,
+        "access_fault": 1,
+        "internal_fault": 0,
+        "denied": 0,
+        "latched_denial": 1,
+        "boundary_fault": 0
+      }
+    },
+    {
+      "cpu": "CPU",
+      "case": "partial_mmio",
+      "fixtureSha256": "a0b4e58b792625947f48b2f7349bc7a997882c1e5859dc98728c4f9748f7aefb",
+      "rows": [
+        {
+          "decision": {
+            "outcome": "access_fault",
+            "code": "permission_or_width",
+            "effects": "unknown_or_partial",
+            "before": [
+              256,
+              0,
+              0
+            ],
+            "after": [
+              260,
+              1,
+              1
+            ]
+          },
+          "admitted": true,
+          "before": {
+            "pc": 256,
+            "steps": 0,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "241a64fa9411bbaa948cff276e3e7685addd1fbf9272c0dd7e86faa1d60660d3",
+            "reads": [],
+            "writes": [],
+            "trace": [],
+            "devices": {
+              "word": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          },
+          "after": {
+            "pc": 260,
+            "steps": 1,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "241a64fa9411bbaa948cff276e3e7685addd1fbf9272c0dd7e86faa1d60660d3",
+            "reads": [],
+            "writes": [
+              36864,
+              36865
+            ],
+            "trace": [
+              {
+                "region": "word",
+                "kind": "MMIO",
+                "operation": "write",
+                "address": 36864,
+                "width": 2,
+                "value": 43981
+              }
+            ],
+            "devices": {
+              "word": {
+                "data": "abcd",
+                "calls": [
+                  [
+                    "write",
+                    0,
+                    2,
+                    43981
+                  ]
+                ],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          }
+        },
+        {
+          "decision": {
+            "outcome": "latched_denial",
+            "code": "session_faulted",
+            "effects": "no_dispatch",
+            "before": [
+              260,
+              1,
+              1
+            ],
+            "after": [
+              260,
+              1,
+              1
+            ]
+          },
+          "admitted": true,
+          "before": {
+            "pc": 260,
+            "steps": 1,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "241a64fa9411bbaa948cff276e3e7685addd1fbf9272c0dd7e86faa1d60660d3",
+            "reads": [],
+            "writes": [
+              36864,
+              36865
+            ],
+            "trace": [
+              {
+                "region": "word",
+                "kind": "MMIO",
+                "operation": "write",
+                "address": 36864,
+                "width": 2,
+                "value": 43981
+              }
+            ],
+            "devices": {
+              "word": {
+                "data": "abcd",
+                "calls": [
+                  [
+                    "write",
+                    0,
+                    2,
+                    43981
+                  ]
+                ],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          },
+          "after": {
+            "pc": 260,
+            "steps": 1,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "241a64fa9411bbaa948cff276e3e7685addd1fbf9272c0dd7e86faa1d60660d3",
+            "reads": [],
+            "writes": [
+              36864,
+              36865
+            ],
+            "trace": [
+              {
+                "region": "word",
+                "kind": "MMIO",
+                "operation": "write",
+                "address": 36864,
+                "width": 2,
+                "value": 43981
+              }
+            ],
+            "devices": {
+              "word": {
+                "data": "abcd",
+                "calls": [
+                  [
+                    "write",
+                    0,
+                    2,
+                    43981
+                  ]
+                ],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          }
+        }
+      ],
+      "totals": {
+        "decisions": 2,
+        "attempts": 1,
+        "completed": 0,
+        "access_fault": 1,
+        "internal_fault": 0,
+        "denied": 0,
+        "latched_denial": 1,
+        "boundary_fault": 0
+      }
+    },
+    {
+      "cpu": "CPU",
+      "case": "mutating_write",
+      "fixtureSha256": "5850d67839cd72e17ee151e3257626f85d3d09e247febfd554902c1c42baf907",
+      "rows": [
+        {
+          "decision": {
+            "outcome": "access_fault",
+            "code": "device_fault",
+            "effects": "unknown_or_partial",
+            "before": [
+              256,
+              0,
+              0
+            ],
+            "after": [
+              260,
+              1,
+              0
+            ]
+          },
+          "admitted": true,
+          "before": {
+            "pc": 256,
+            "steps": 0,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "e08a16666c46b71d4bd33fbf22bd82bbb066fec6c4751e19707a081907a2352a",
+            "reads": [],
+            "writes": [],
+            "trace": [],
+            "devices": {
+              "word": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          },
+          "after": {
+            "pc": 260,
+            "steps": 1,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "e08a16666c46b71d4bd33fbf22bd82bbb066fec6c4751e19707a081907a2352a",
+            "reads": [],
+            "writes": [],
+            "trace": [],
+            "devices": {
+              "word": {
+                "data": "1234",
+                "calls": [
+                  [
+                    "write",
+                    0,
+                    2,
+                    4660
+                  ]
+                ],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          }
+        },
+        {
+          "decision": {
+            "outcome": "latched_denial",
+            "code": "session_faulted",
+            "effects": "no_dispatch",
+            "before": [
+              260,
+              1,
+              0
+            ],
+            "after": [
+              260,
+              1,
+              0
+            ]
+          },
+          "admitted": true,
+          "before": {
+            "pc": 260,
+            "steps": 1,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "e08a16666c46b71d4bd33fbf22bd82bbb066fec6c4751e19707a081907a2352a",
+            "reads": [],
+            "writes": [],
+            "trace": [],
+            "devices": {
+              "word": {
+                "data": "1234",
+                "calls": [
+                  [
+                    "write",
+                    0,
+                    2,
+                    4660
+                  ]
+                ],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          },
+          "after": {
+            "pc": 260,
+            "steps": 1,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "e08a16666c46b71d4bd33fbf22bd82bbb066fec6c4751e19707a081907a2352a",
+            "reads": [],
+            "writes": [],
+            "trace": [],
+            "devices": {
+              "word": {
+                "data": "1234",
+                "calls": [
+                  [
+                    "write",
+                    0,
+                    2,
+                    4660
+                  ]
+                ],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          }
+        }
+      ],
+      "totals": {
+        "decisions": 2,
+        "attempts": 1,
+        "completed": 0,
+        "access_fault": 1,
+        "internal_fault": 0,
+        "denied": 0,
+        "latched_denial": 1,
+        "boundary_fault": 0
+      }
+    },
+    {
+      "cpu": "CPU",
+      "case": "invalid_read",
+      "fixtureSha256": "17b58401cfdea9318a3cc8a5ab87c6cd0b6711b4e63c2dcf4f4b530c7b4417e2",
+      "rows": [
+        {
+          "decision": {
+            "outcome": "access_fault",
+            "code": "device_read_value",
+            "effects": "unknown_or_partial",
+            "before": [
+              256,
+              0,
+              0
+            ],
+            "after": [
+              260,
+              1,
+              0
+            ]
+          },
+          "admitted": true,
+          "before": {
+            "pc": 256,
+            "steps": 0,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "6d277a1381b7bfb10a524bed0809075cde62886b1ff13e20e2cc5b147970344c",
+            "reads": [],
+            "writes": [],
+            "trace": [],
+            "devices": {
+              "word": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          },
+          "after": {
+            "pc": 260,
+            "steps": 1,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "6d277a1381b7bfb10a524bed0809075cde62886b1ff13e20e2cc5b147970344c",
+            "reads": [],
+            "writes": [],
+            "trace": [],
+            "devices": {
+              "word": {
+                "data": "5500",
+                "calls": [
+                  [
+                    "read",
+                    0,
+                    2,
+                    0
+                  ]
+                ],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          }
+        },
+        {
+          "decision": {
+            "outcome": "latched_denial",
+            "code": "session_faulted",
+            "effects": "no_dispatch",
+            "before": [
+              260,
+              1,
+              0
+            ],
+            "after": [
+              260,
+              1,
+              0
+            ]
+          },
+          "admitted": true,
+          "before": {
+            "pc": 260,
+            "steps": 1,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "6d277a1381b7bfb10a524bed0809075cde62886b1ff13e20e2cc5b147970344c",
+            "reads": [],
+            "writes": [],
+            "trace": [],
+            "devices": {
+              "word": {
+                "data": "5500",
+                "calls": [
+                  [
+                    "read",
+                    0,
+                    2,
+                    0
+                  ]
+                ],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          },
+          "after": {
+            "pc": 260,
+            "steps": 1,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "6d277a1381b7bfb10a524bed0809075cde62886b1ff13e20e2cc5b147970344c",
+            "reads": [],
+            "writes": [],
+            "trace": [],
+            "devices": {
+              "word": {
+                "data": "5500",
+                "calls": [
+                  [
+                    "read",
+                    0,
+                    2,
+                    0
+                  ]
+                ],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          }
+        }
+      ],
+      "totals": {
+        "decisions": 2,
+        "attempts": 1,
+        "completed": 0,
+        "access_fault": 1,
+        "internal_fault": 0,
+        "denied": 0,
+        "latched_denial": 1,
+        "boundary_fault": 0
+      }
+    },
+    {
+      "cpu": "CPU",
+      "case": "internal",
+      "fixtureSha256": "5850d67839cd72e17ee151e3257626f85d3d09e247febfd554902c1c42baf907",
+      "rows": [
+        {
+          "decision": {
+            "outcome": "internal_fault",
+            "code": "RuntimeError",
+            "effects": "unknown_or_partial",
+            "before": [
+              256,
+              0,
+              0
+            ],
+            "after": [
+              260,
+              1,
+              0
+            ]
+          },
+          "admitted": true,
+          "before": {
+            "pc": 256,
+            "steps": 0,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "e08a16666c46b71d4bd33fbf22bd82bbb066fec6c4751e19707a081907a2352a",
+            "reads": [],
+            "writes": [],
+            "trace": [],
+            "devices": {
+              "word": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          },
+          "after": {
+            "pc": 260,
+            "steps": 1,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "e08a16666c46b71d4bd33fbf22bd82bbb066fec6c4751e19707a081907a2352a",
+            "reads": [],
+            "writes": [],
+            "trace": [],
+            "devices": {
+              "word": {
+                "data": "1234",
+                "calls": [
+                  [
+                    "write",
+                    0,
+                    2,
+                    4660
+                  ]
+                ],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          }
+        },
+        {
+          "decision": {
+            "outcome": "latched_denial",
+            "code": "session_faulted",
+            "effects": "no_dispatch",
+            "before": [
+              260,
+              1,
+              0
+            ],
+            "after": [
+              260,
+              1,
+              0
+            ]
+          },
+          "admitted": true,
+          "before": {
+            "pc": 260,
+            "steps": 1,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "e08a16666c46b71d4bd33fbf22bd82bbb066fec6c4751e19707a081907a2352a",
+            "reads": [],
+            "writes": [],
+            "trace": [],
+            "devices": {
+              "word": {
+                "data": "1234",
+                "calls": [
+                  [
+                    "write",
+                    0,
+                    2,
+                    4660
+                  ]
+                ],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          },
+          "after": {
+            "pc": 260,
+            "steps": 1,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "e08a16666c46b71d4bd33fbf22bd82bbb066fec6c4751e19707a081907a2352a",
+            "reads": [],
+            "writes": [],
+            "trace": [],
+            "devices": {
+              "word": {
+                "data": "1234",
+                "calls": [
+                  [
+                    "write",
+                    0,
+                    2,
+                    4660
+                  ]
+                ],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          }
+        }
+      ],
+      "totals": {
+        "decisions": 2,
+        "attempts": 1,
+        "completed": 0,
+        "access_fault": 0,
+        "internal_fault": 1,
+        "denied": 0,
+        "latched_denial": 1,
+        "boundary_fault": 0
+      }
+    },
+    {
+      "cpu": "CPU",
+      "case": "external_boundary",
+      "fixtureSha256": "9f798376315059a3c019a42e0e7d7d639f41d22d0e0839faa651ec49aaf2ca78",
+      "rows": [
+        {
+          "decision": {
+            "outcome": "boundary_fault",
+            "code": "external_boundary_change",
+            "effects": "no_dispatch",
+            "before": [
+              258,
+              0,
+              0
+            ],
+            "after": [
+              258,
+              0,
+              0
+            ]
+          },
+          "admitted": true,
+          "before": {
+            "pc": 258,
+            "steps": 0,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "86b5dc63c85268ef8f4f8a27fc52cebc07a83cf1e8e7d2a51cc675ba0c7e4561",
+            "reads": [],
+            "writes": [],
+            "trace": [],
+            "devices": {
+              "word": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          },
+          "after": {
+            "pc": 258,
+            "steps": 0,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "86b5dc63c85268ef8f4f8a27fc52cebc07a83cf1e8e7d2a51cc675ba0c7e4561",
+            "reads": [],
+            "writes": [],
+            "trace": [],
+            "devices": {
+              "word": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          }
+        },
+        {
+          "decision": {
+            "outcome": "latched_denial",
+            "code": "session_faulted",
+            "effects": "no_dispatch",
+            "before": [
+              258,
+              0,
+              0
+            ],
+            "after": [
+              258,
+              0,
+              0
+            ]
+          },
+          "admitted": true,
+          "before": {
+            "pc": 258,
+            "steps": 0,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "86b5dc63c85268ef8f4f8a27fc52cebc07a83cf1e8e7d2a51cc675ba0c7e4561",
+            "reads": [],
+            "writes": [],
+            "trace": [],
+            "devices": {
+              "word": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          },
+          "after": {
+            "pc": 258,
+            "steps": 0,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "86b5dc63c85268ef8f4f8a27fc52cebc07a83cf1e8e7d2a51cc675ba0c7e4561",
+            "reads": [],
+            "writes": [],
+            "trace": [],
+            "devices": {
+              "word": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          }
+        }
+      ],
+      "totals": {
+        "decisions": 2,
+        "attempts": 0,
+        "completed": 0,
+        "access_fault": 0,
+        "internal_fault": 0,
+        "denied": 0,
+        "latched_denial": 1,
+        "boundary_fault": 1
+      }
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "case": "lifecycle",
+      "fixtureSha256": "133c5d586d8d908db660a8e33bbc697365ad98a53790fab8754e9c4654c576ca",
+      "rows": [
+        {
+          "decision": {
+            "outcome": "denied",
+            "code": "admission_denied",
+            "effects": "no_dispatch",
+            "before": [
+              256,
+              0,
+              4
+            ],
+            "after": [
+              256,
+              0,
+              4
+            ]
+          },
+          "admitted": false,
+          "before": {
+            "pc": 256,
+            "steps": 0,
+            "ccr": 32992,
+            "d": 4660,
+            "e": 43981,
+            "sp": 4094,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "9683ed9f3966405084cd7a4fcdcbb453f547079bf9ac8b9d3982d1824248135a",
+            "reads": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "writes": [],
+            "trace": [
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 0,
+                "width": 2,
+                "value": 240
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 2,
+                "width": 2,
+                "value": 256
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 4,
+                "width": 2,
+                "value": 4094
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 6,
+                "width": 2,
+                "value": 32768
+              }
+            ],
+            "devices": {
+              "word": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          },
+          "after": {
+            "pc": 256,
+            "steps": 0,
+            "ccr": 32992,
+            "d": 4660,
+            "e": 43981,
+            "sp": 4094,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "9683ed9f3966405084cd7a4fcdcbb453f547079bf9ac8b9d3982d1824248135a",
+            "reads": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "writes": [],
+            "trace": [
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 0,
+                "width": 2,
+                "value": 240
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 2,
+                "width": 2,
+                "value": 256
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 4,
+                "width": 2,
+                "value": 4094
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 6,
+                "width": 2,
+                "value": 32768
+              }
+            ],
+            "devices": {
+              "word": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          },
+          "gate": {
+            "entryReached": true,
+            "mainAdmitted": false,
+            "blockers": [
+              "unknown:byte",
+              "unknown:word"
+            ],
+            "nominalClt": null,
+            "observedClt": null,
+            "physicalClt": null
+          },
+          "epoch": "RawFrameCPU-fault:1"
+        },
+        {
+          "decision": {
+            "outcome": "completed",
+            "code": null,
+            "effects": "completed",
+            "before": [
+              256,
+              0,
+              4
+            ],
+            "after": [
+              260,
+              1,
+              5
+            ]
+          },
+          "admitted": true,
+          "before": {
+            "pc": 256,
+            "steps": 0,
+            "ccr": 32992,
+            "d": 4660,
+            "e": 43981,
+            "sp": 4094,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "9683ed9f3966405084cd7a4fcdcbb453f547079bf9ac8b9d3982d1824248135a",
+            "reads": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "writes": [],
+            "trace": [
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 0,
+                "width": 2,
+                "value": 240
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 2,
+                "width": 2,
+                "value": 256
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 4,
+                "width": 2,
+                "value": 4094
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 6,
+                "width": 2,
+                "value": 32768
+              }
+            ],
+            "devices": {
+              "word": {
+                "data": "0000",
+                "calls": [],
+                "stamp": [
+                  "RawFrameCPU-fault:1",
+                  1,
+                  "ed4fb9518456c924665c15bc4e82bfde954f4312789c8e7089c9c8c02400d14c"
+                ]
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": [
+                  "RawFrameCPU-fault:1",
+                  1,
+                  "4e8bb608a74f4c6d4b1bc13ab74b6bfd96618c362019b5755a7fad344e5be19c"
+                ]
+              }
+            }
+          },
+          "after": {
+            "pc": 260,
+            "steps": 1,
+            "ccr": 32992,
+            "d": 4660,
+            "e": 43981,
+            "sp": 4094,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "9683ed9f3966405084cd7a4fcdcbb453f547079bf9ac8b9d3982d1824248135a",
+            "reads": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "writes": [
+              36864,
+              36865
+            ],
+            "trace": [
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 0,
+                "width": 2,
+                "value": 240
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 2,
+                "width": 2,
+                "value": 256
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 4,
+                "width": 2,
+                "value": 4094
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 6,
+                "width": 2,
+                "value": 32768
+              },
+              {
+                "region": "word",
+                "kind": "MMIO",
+                "operation": "write",
+                "address": 36864,
+                "width": 2,
+                "value": 4660
+              }
+            ],
+            "devices": {
+              "word": {
+                "data": "1234",
+                "calls": [
+                  [
+                    "write",
+                    0,
+                    2,
+                    4660
+                  ]
+                ],
+                "stamp": [
+                  "RawFrameCPU-fault:1",
+                  1,
+                  "ed4fb9518456c924665c15bc4e82bfde954f4312789c8e7089c9c8c02400d14c"
+                ]
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": [
+                  "RawFrameCPU-fault:1",
+                  1,
+                  "4e8bb608a74f4c6d4b1bc13ab74b6bfd96618c362019b5755a7fad344e5be19c"
+                ]
+              }
+            }
+          },
+          "gate": {
+            "entryReached": true,
+            "mainAdmitted": true,
+            "blockers": [],
+            "nominalClt": null,
+            "observedClt": null,
+            "physicalClt": null
+          },
+          "epoch": "RawFrameCPU-fault:1"
+        },
+        {
+          "decision": {
+            "outcome": "access_fault",
+            "code": "permission_or_width",
+            "effects": "unknown_or_partial",
+            "before": [
+              260,
+              1,
+              5
+            ],
+            "after": [
+              264,
+              2,
+              5
+            ]
+          },
+          "admitted": true,
+          "before": {
+            "pc": 260,
+            "steps": 1,
+            "ccr": 32992,
+            "d": 4660,
+            "e": 43981,
+            "sp": 4094,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "9683ed9f3966405084cd7a4fcdcbb453f547079bf9ac8b9d3982d1824248135a",
+            "reads": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "writes": [
+              36864,
+              36865
+            ],
+            "trace": [
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 0,
+                "width": 2,
+                "value": 240
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 2,
+                "width": 2,
+                "value": 256
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 4,
+                "width": 2,
+                "value": 4094
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 6,
+                "width": 2,
+                "value": 32768
+              },
+              {
+                "region": "word",
+                "kind": "MMIO",
+                "operation": "write",
+                "address": 36864,
+                "width": 2,
+                "value": 4660
+              }
+            ],
+            "devices": {
+              "word": {
+                "data": "1234",
+                "calls": [
+                  [
+                    "write",
+                    0,
+                    2,
+                    4660
+                  ]
+                ],
+                "stamp": [
+                  "RawFrameCPU-fault:1",
+                  1,
+                  "ed4fb9518456c924665c15bc4e82bfde954f4312789c8e7089c9c8c02400d14c"
+                ]
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": [
+                  "RawFrameCPU-fault:1",
+                  1,
+                  "4e8bb608a74f4c6d4b1bc13ab74b6bfd96618c362019b5755a7fad344e5be19c"
+                ]
+              }
+            }
+          },
+          "after": {
+            "pc": 264,
+            "steps": 2,
+            "ccr": 32992,
+            "d": 4660,
+            "e": 43981,
+            "sp": 4094,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "9683ed9f3966405084cd7a4fcdcbb453f547079bf9ac8b9d3982d1824248135a",
+            "reads": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "writes": [
+              36864,
+              36865
+            ],
+            "trace": [
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 0,
+                "width": 2,
+                "value": 240
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 2,
+                "width": 2,
+                "value": 256
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 4,
+                "width": 2,
+                "value": 4094
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 6,
+                "width": 2,
+                "value": 32768
+              },
+              {
+                "region": "word",
+                "kind": "MMIO",
+                "operation": "write",
+                "address": 36864,
+                "width": 2,
+                "value": 4660
+              }
+            ],
+            "devices": {
+              "word": {
+                "data": "1234",
+                "calls": [
+                  [
+                    "write",
+                    0,
+                    2,
+                    4660
+                  ]
+                ],
+                "stamp": [
+                  "RawFrameCPU-fault:1",
+                  1,
+                  "ed4fb9518456c924665c15bc4e82bfde954f4312789c8e7089c9c8c02400d14c"
+                ]
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": [
+                  "RawFrameCPU-fault:1",
+                  1,
+                  "4e8bb608a74f4c6d4b1bc13ab74b6bfd96618c362019b5755a7fad344e5be19c"
+                ]
+              }
+            }
+          },
+          "gate": {
+            "entryReached": true,
+            "mainAdmitted": true,
+            "blockers": [],
+            "nominalClt": null,
+            "observedClt": null,
+            "physicalClt": null
+          },
+          "epoch": "RawFrameCPU-fault:1"
+        },
+        {
+          "decision": {
+            "outcome": "latched_denial",
+            "code": "session_faulted",
+            "effects": "no_dispatch",
+            "before": [
+              264,
+              2,
+              5
+            ],
+            "after": [
+              264,
+              2,
+              5
+            ]
+          },
+          "admitted": true,
+          "before": {
+            "pc": 264,
+            "steps": 2,
+            "ccr": 32992,
+            "d": 4660,
+            "e": 43981,
+            "sp": 4094,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "9683ed9f3966405084cd7a4fcdcbb453f547079bf9ac8b9d3982d1824248135a",
+            "reads": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "writes": [
+              36864,
+              36865
+            ],
+            "trace": [
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 0,
+                "width": 2,
+                "value": 240
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 2,
+                "width": 2,
+                "value": 256
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 4,
+                "width": 2,
+                "value": 4094
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 6,
+                "width": 2,
+                "value": 32768
+              },
+              {
+                "region": "word",
+                "kind": "MMIO",
+                "operation": "write",
+                "address": 36864,
+                "width": 2,
+                "value": 4660
+              }
+            ],
+            "devices": {
+              "word": {
+                "data": "1234",
+                "calls": [
+                  [
+                    "write",
+                    0,
+                    2,
+                    4660
+                  ]
+                ],
+                "stamp": [
+                  "RawFrameCPU-fault:1",
+                  1,
+                  "ed4fb9518456c924665c15bc4e82bfde954f4312789c8e7089c9c8c02400d14c"
+                ]
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": [
+                  "RawFrameCPU-fault:1",
+                  1,
+                  "4e8bb608a74f4c6d4b1bc13ab74b6bfd96618c362019b5755a7fad344e5be19c"
+                ]
+              }
+            }
+          },
+          "after": {
+            "pc": 264,
+            "steps": 2,
+            "ccr": 32992,
+            "d": 4660,
+            "e": 43981,
+            "sp": 4094,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "9683ed9f3966405084cd7a4fcdcbb453f547079bf9ac8b9d3982d1824248135a",
+            "reads": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "writes": [
+              36864,
+              36865
+            ],
+            "trace": [
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 0,
+                "width": 2,
+                "value": 240
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 2,
+                "width": 2,
+                "value": 256
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 4,
+                "width": 2,
+                "value": 4094
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 6,
+                "width": 2,
+                "value": 32768
+              },
+              {
+                "region": "word",
+                "kind": "MMIO",
+                "operation": "write",
+                "address": 36864,
+                "width": 2,
+                "value": 4660
+              }
+            ],
+            "devices": {
+              "word": {
+                "data": "1234",
+                "calls": [
+                  [
+                    "write",
+                    0,
+                    2,
+                    4660
+                  ]
+                ],
+                "stamp": [
+                  "RawFrameCPU-fault:1",
+                  1,
+                  "ed4fb9518456c924665c15bc4e82bfde954f4312789c8e7089c9c8c02400d14c"
+                ]
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": [
+                  "RawFrameCPU-fault:1",
+                  1,
+                  "4e8bb608a74f4c6d4b1bc13ab74b6bfd96618c362019b5755a7fad344e5be19c"
+                ]
+              }
+            }
+          },
+          "gate": {
+            "entryReached": true,
+            "mainAdmitted": true,
+            "blockers": [],
+            "nominalClt": null,
+            "observedClt": null,
+            "physicalClt": null
+          },
+          "epoch": "RawFrameCPU-fault:1"
+        },
+        {
+          "decision": {
+            "outcome": "latched_denial",
+            "code": "session_faulted",
+            "effects": "no_dispatch",
+            "before": [
+              256,
+              0,
+              9
+            ],
+            "after": [
+              256,
+              0,
+              9
+            ]
+          },
+          "admitted": true,
+          "before": {
+            "pc": 256,
+            "steps": 0,
+            "ccr": 32992,
+            "d": 4660,
+            "e": 43981,
+            "sp": 4094,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "9683ed9f3966405084cd7a4fcdcbb453f547079bf9ac8b9d3982d1824248135a",
+            "reads": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "writes": [],
+            "trace": [
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 0,
+                "width": 2,
+                "value": 240
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 2,
+                "width": 2,
+                "value": 256
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 4,
+                "width": 2,
+                "value": 4094
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 6,
+                "width": 2,
+                "value": 32768
+              },
+              {
+                "region": "word",
+                "kind": "MMIO",
+                "operation": "write",
+                "address": 36864,
+                "width": 2,
+                "value": 4660
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 0,
+                "width": 2,
+                "value": 240
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 2,
+                "width": 2,
+                "value": 256
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 4,
+                "width": 2,
+                "value": 4094
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 6,
+                "width": 2,
+                "value": 32768
+              }
+            ],
+            "devices": {
+              "word": {
+                "data": "0000",
+                "calls": [
+                  [
+                    "write",
+                    0,
+                    2,
+                    4660
+                  ]
+                ],
+                "stamp": [
+                  "RawFrameCPU-fault:2",
+                  1,
+                  "85886574e73155f1e65117541e063767e0e40fdda27ad4b4f6e0808a2e7758ba"
+                ]
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": [
+                  "RawFrameCPU-fault:2",
+                  1,
+                  "f8e537277c804902c8ef21b597268deaae7603273a9ab270e78abfd2e4f230e8"
+                ]
+              }
+            }
+          },
+          "after": {
+            "pc": 256,
+            "steps": 0,
+            "ccr": 32992,
+            "d": 4660,
+            "e": 43981,
+            "sp": 4094,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "9683ed9f3966405084cd7a4fcdcbb453f547079bf9ac8b9d3982d1824248135a",
+            "reads": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "writes": [],
+            "trace": [
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 0,
+                "width": 2,
+                "value": 240
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 2,
+                "width": 2,
+                "value": 256
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 4,
+                "width": 2,
+                "value": 4094
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 6,
+                "width": 2,
+                "value": 32768
+              },
+              {
+                "region": "word",
+                "kind": "MMIO",
+                "operation": "write",
+                "address": 36864,
+                "width": 2,
+                "value": 4660
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 0,
+                "width": 2,
+                "value": 240
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 2,
+                "width": 2,
+                "value": 256
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 4,
+                "width": 2,
+                "value": 4094
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 6,
+                "width": 2,
+                "value": 32768
+              }
+            ],
+            "devices": {
+              "word": {
+                "data": "0000",
+                "calls": [
+                  [
+                    "write",
+                    0,
+                    2,
+                    4660
+                  ]
+                ],
+                "stamp": [
+                  "RawFrameCPU-fault:2",
+                  1,
+                  "85886574e73155f1e65117541e063767e0e40fdda27ad4b4f6e0808a2e7758ba"
+                ]
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": [
+                  "RawFrameCPU-fault:2",
+                  1,
+                  "f8e537277c804902c8ef21b597268deaae7603273a9ab270e78abfd2e4f230e8"
+                ]
+              }
+            }
+          },
+          "gate": {
+            "entryReached": true,
+            "mainAdmitted": true,
+            "blockers": [],
+            "nominalClt": null,
+            "observedClt": null,
+            "physicalClt": null
+          },
+          "epoch": "RawFrameCPU-fault:2"
+        },
+        {
+          "decision": {
+            "outcome": "denied",
+            "code": "admission_denied",
+            "effects": "no_dispatch",
+            "before": [
+              256,
+              0,
+              9
+            ],
+            "after": [
+              256,
+              0,
+              9
+            ]
+          },
+          "admitted": false,
+          "before": {
+            "pc": 256,
+            "steps": 0,
+            "ccr": 32992,
+            "d": 4660,
+            "e": 43981,
+            "sp": 4094,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "9683ed9f3966405084cd7a4fcdcbb453f547079bf9ac8b9d3982d1824248135a",
+            "reads": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "writes": [],
+            "trace": [
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 0,
+                "width": 2,
+                "value": 240
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 2,
+                "width": 2,
+                "value": 256
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 4,
+                "width": 2,
+                "value": 4094
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 6,
+                "width": 2,
+                "value": 32768
+              },
+              {
+                "region": "word",
+                "kind": "MMIO",
+                "operation": "write",
+                "address": 36864,
+                "width": 2,
+                "value": 4660
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 0,
+                "width": 2,
+                "value": 240
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 2,
+                "width": 2,
+                "value": 256
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 4,
+                "width": 2,
+                "value": 4094
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 6,
+                "width": 2,
+                "value": 32768
+              }
+            ],
+            "devices": {
+              "word": {
+                "data": "0000",
+                "calls": [
+                  [
+                    "write",
+                    0,
+                    2,
+                    4660
+                  ]
+                ],
+                "stamp": [
+                  "RawFrameCPU-fault:2",
+                  1,
+                  "85886574e73155f1e65117541e063767e0e40fdda27ad4b4f6e0808a2e7758ba"
+                ]
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": [
+                  "RawFrameCPU-fault:2",
+                  1,
+                  "f8e537277c804902c8ef21b597268deaae7603273a9ab270e78abfd2e4f230e8"
+                ]
+              }
+            }
+          },
+          "after": {
+            "pc": 256,
+            "steps": 0,
+            "ccr": 32992,
+            "d": 4660,
+            "e": 43981,
+            "sp": 4094,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "9683ed9f3966405084cd7a4fcdcbb453f547079bf9ac8b9d3982d1824248135a",
+            "reads": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "writes": [],
+            "trace": [
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 0,
+                "width": 2,
+                "value": 240
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 2,
+                "width": 2,
+                "value": 256
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 4,
+                "width": 2,
+                "value": 4094
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 6,
+                "width": 2,
+                "value": 32768
+              },
+              {
+                "region": "word",
+                "kind": "MMIO",
+                "operation": "write",
+                "address": 36864,
+                "width": 2,
+                "value": 4660
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 0,
+                "width": 2,
+                "value": 240
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 2,
+                "width": 2,
+                "value": 256
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 4,
+                "width": 2,
+                "value": 4094
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 6,
+                "width": 2,
+                "value": 32768
+              }
+            ],
+            "devices": {
+              "word": {
+                "data": "0000",
+                "calls": [
+                  [
+                    "write",
+                    0,
+                    2,
+                    4660
+                  ]
+                ],
+                "stamp": [
+                  "RawFrameCPU-fault:2",
+                  1,
+                  "85886574e73155f1e65117541e063767e0e40fdda27ad4b4f6e0808a2e7758ba"
+                ]
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": [
+                  "RawFrameCPU-fault:2",
+                  1,
+                  "f8e537277c804902c8ef21b597268deaae7603273a9ab270e78abfd2e4f230e8"
+                ]
+              }
+            }
+          },
+          "gate": {
+            "entryReached": true,
+            "mainAdmitted": false,
+            "blockers": [
+              "unknown:byte"
+            ],
+            "nominalClt": null,
+            "observedClt": null,
+            "physicalClt": null
+          },
+          "epoch": "RawFrameCPU-fault:2"
+        },
+        {
+          "decision": {
+            "outcome": "completed",
+            "code": null,
+            "effects": "completed",
+            "before": [
+              256,
+              0,
+              9
+            ],
+            "after": [
+              260,
+              1,
+              10
+            ]
+          },
+          "admitted": true,
+          "before": {
+            "pc": 256,
+            "steps": 0,
+            "ccr": 32992,
+            "d": 4660,
+            "e": 43981,
+            "sp": 4094,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "9683ed9f3966405084cd7a4fcdcbb453f547079bf9ac8b9d3982d1824248135a",
+            "reads": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "writes": [],
+            "trace": [
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 0,
+                "width": 2,
+                "value": 240
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 2,
+                "width": 2,
+                "value": 256
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 4,
+                "width": 2,
+                "value": 4094
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 6,
+                "width": 2,
+                "value": 32768
+              },
+              {
+                "region": "word",
+                "kind": "MMIO",
+                "operation": "write",
+                "address": 36864,
+                "width": 2,
+                "value": 4660
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 0,
+                "width": 2,
+                "value": 240
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 2,
+                "width": 2,
+                "value": 256
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 4,
+                "width": 2,
+                "value": 4094
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 6,
+                "width": 2,
+                "value": 32768
+              }
+            ],
+            "devices": {
+              "word": {
+                "data": "0000",
+                "calls": [
+                  [
+                    "write",
+                    0,
+                    2,
+                    4660
+                  ]
+                ],
+                "stamp": [
+                  "RawFrameCPU-fault:2",
+                  1,
+                  "85886574e73155f1e65117541e063767e0e40fdda27ad4b4f6e0808a2e7758ba"
+                ]
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": [
+                  "RawFrameCPU-fault:2",
+                  3,
+                  "60ef6954ed7724f597ddb07bd7e78e6d72e44c1b71b5fd9748e846cda532c168"
+                ]
+              }
+            }
+          },
+          "after": {
+            "pc": 260,
+            "steps": 1,
+            "ccr": 32992,
+            "d": 4660,
+            "e": 43981,
+            "sp": 4094,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "9683ed9f3966405084cd7a4fcdcbb453f547079bf9ac8b9d3982d1824248135a",
+            "reads": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "writes": [
+              36864,
+              36865
+            ],
+            "trace": [
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 0,
+                "width": 2,
+                "value": 240
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 2,
+                "width": 2,
+                "value": 256
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 4,
+                "width": 2,
+                "value": 4094
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 6,
+                "width": 2,
+                "value": 32768
+              },
+              {
+                "region": "word",
+                "kind": "MMIO",
+                "operation": "write",
+                "address": 36864,
+                "width": 2,
+                "value": 4660
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 0,
+                "width": 2,
+                "value": 240
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 2,
+                "width": 2,
+                "value": 256
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 4,
+                "width": 2,
+                "value": 4094
+              },
+              {
+                "region": "rom",
+                "kind": "ROM",
+                "operation": "read",
+                "address": 6,
+                "width": 2,
+                "value": 32768
+              },
+              {
+                "region": "word",
+                "kind": "MMIO",
+                "operation": "write",
+                "address": 36864,
+                "width": 2,
+                "value": 4660
+              }
+            ],
+            "devices": {
+              "word": {
+                "data": "1234",
+                "calls": [
+                  [
+                    "write",
+                    0,
+                    2,
+                    4660
+                  ],
+                  [
+                    "write",
+                    0,
+                    2,
+                    4660
+                  ]
+                ],
+                "stamp": [
+                  "RawFrameCPU-fault:2",
+                  1,
+                  "85886574e73155f1e65117541e063767e0e40fdda27ad4b4f6e0808a2e7758ba"
+                ]
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": [
+                  "RawFrameCPU-fault:2",
+                  3,
+                  "60ef6954ed7724f597ddb07bd7e78e6d72e44c1b71b5fd9748e846cda532c168"
+                ]
+              }
+            }
+          },
+          "gate": {
+            "entryReached": true,
+            "mainAdmitted": true,
+            "blockers": [],
+            "nominalClt": null,
+            "observedClt": null,
+            "physicalClt": null
+          },
+          "epoch": "RawFrameCPU-fault:2"
+        }
+      ],
+      "totals": {
+        "decisions": 7,
+        "attempts": 3,
+        "completed": 2,
+        "access_fault": 1,
+        "internal_fault": 0,
+        "denied": 2,
+        "latched_denial": 2,
+        "boundary_fault": 0
+      },
+      "resets": [
+        {
+          "kind": "power_on",
+          "epoch": "RawFrameCPU-fault:1",
+          "trace": [
+            {
+              "region": "rom",
+              "kind": "ROM",
+              "operation": "read",
+              "address": 0,
+              "width": 2,
+              "value": 240
+            },
+            {
+              "region": "rom",
+              "kind": "ROM",
+              "operation": "read",
+              "address": 2,
+              "width": 2,
+              "value": 256
+            },
+            {
+              "region": "rom",
+              "kind": "ROM",
+              "operation": "read",
+              "address": 4,
+              "width": 2,
+              "value": 4094
+            },
+            {
+              "region": "rom",
+              "kind": "ROM",
+              "operation": "read",
+              "address": 6,
+              "width": 2,
+              "value": 32768
+            }
+          ]
+        },
+        {
+          "kind": "warm",
+          "epoch": "RawFrameCPU-fault:2",
+          "trace": [
+            {
+              "region": "rom",
+              "kind": "ROM",
+              "operation": "read",
+              "address": 0,
+              "width": 2,
+              "value": 240
+            },
+            {
+              "region": "rom",
+              "kind": "ROM",
+              "operation": "read",
+              "address": 2,
+              "width": 2,
+              "value": 256
+            },
+            {
+              "region": "rom",
+              "kind": "ROM",
+              "operation": "read",
+              "address": 4,
+              "width": 2,
+              "value": 4094
+            },
+            {
+              "region": "rom",
+              "kind": "ROM",
+              "operation": "read",
+              "address": 6,
+              "width": 2,
+              "value": 32768
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "action": "reset",
+          "epoch": "RawFrameCPU-fault:1",
+          "name": null,
+          "generation": null,
+          "status": null,
+          "evidence_sha256": null,
+          "reason": null
+        },
+        {
+          "action": "begin",
+          "epoch": "RawFrameCPU-fault:1",
+          "name": "word",
+          "generation": 1,
+          "status": "initializing",
+          "evidence_sha256": null,
+          "reason": null
+        },
+        {
+          "action": "ready",
+          "epoch": "RawFrameCPU-fault:1",
+          "name": "word",
+          "generation": 1,
+          "status": "ready",
+          "evidence_sha256": "ed4fb9518456c924665c15bc4e82bfde954f4312789c8e7089c9c8c02400d14c",
+          "reason": null
+        },
+        {
+          "action": "begin",
+          "epoch": "RawFrameCPU-fault:1",
+          "name": "byte",
+          "generation": 1,
+          "status": "initializing",
+          "evidence_sha256": null,
+          "reason": null
+        },
+        {
+          "action": "ready",
+          "epoch": "RawFrameCPU-fault:1",
+          "name": "byte",
+          "generation": 1,
+          "status": "ready",
+          "evidence_sha256": "4e8bb608a74f4c6d4b1bc13ab74b6bfd96618c362019b5755a7fad344e5be19c",
+          "reason": null
+        },
+        {
+          "action": "reset",
+          "epoch": "RawFrameCPU-fault:2",
+          "name": null,
+          "generation": null,
+          "status": null,
+          "evidence_sha256": null,
+          "reason": null
+        },
+        {
+          "action": "begin",
+          "epoch": "RawFrameCPU-fault:2",
+          "name": "word",
+          "generation": 1,
+          "status": "initializing",
+          "evidence_sha256": null,
+          "reason": null
+        },
+        {
+          "action": "ready",
+          "epoch": "RawFrameCPU-fault:2",
+          "name": "word",
+          "generation": 1,
+          "status": "ready",
+          "evidence_sha256": "85886574e73155f1e65117541e063767e0e40fdda27ad4b4f6e0808a2e7758ba",
+          "reason": null
+        },
+        {
+          "action": "begin",
+          "epoch": "RawFrameCPU-fault:2",
+          "name": "byte",
+          "generation": 1,
+          "status": "initializing",
+          "evidence_sha256": null,
+          "reason": null
+        },
+        {
+          "action": "ready",
+          "epoch": "RawFrameCPU-fault:2",
+          "name": "byte",
+          "generation": 1,
+          "status": "ready",
+          "evidence_sha256": "f8e537277c804902c8ef21b597268deaae7603273a9ab270e78abfd2e4f230e8",
+          "reason": null
+        },
+        {
+          "action": "invalidate",
+          "epoch": "RawFrameCPU-fault:2",
+          "name": "byte",
+          "generation": 2,
+          "status": "unknown",
+          "evidence_sha256": null,
+          "reason": null
+        },
+        {
+          "action": "begin",
+          "epoch": "RawFrameCPU-fault:2",
+          "name": "byte",
+          "generation": 3,
+          "status": "initializing",
+          "evidence_sha256": null,
+          "reason": null
+        },
+        {
+          "action": "ready",
+          "epoch": "RawFrameCPU-fault:2",
+          "name": "byte",
+          "generation": 3,
+          "status": "ready",
+          "evidence_sha256": "60ef6954ed7724f597ddb07bd7e78e6d72e44c1b71b5fd9748e846cda532c168",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "case": "rom",
+      "fixtureSha256": "7521a37a7470767d8c490e2d597e30355f98fef04cffb2fc61845b5962a454e0",
+      "rows": [
+        {
+          "decision": {
+            "outcome": "access_fault",
+            "code": "permission_or_width",
+            "effects": "unknown_or_partial",
+            "before": [
+              256,
+              0,
+              0
+            ],
+            "after": [
+              260,
+              1,
+              0
+            ]
+          },
+          "admitted": true,
+          "before": {
+            "pc": 256,
+            "steps": 0,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "7219571aa62daf866150048739e7d49151f8561d420d0c98ef50546e92788afd",
+            "reads": [],
+            "writes": [],
+            "trace": [],
+            "devices": {
+              "word": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          },
+          "after": {
+            "pc": 260,
+            "steps": 1,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "7219571aa62daf866150048739e7d49151f8561d420d0c98ef50546e92788afd",
+            "reads": [],
+            "writes": [],
+            "trace": [],
+            "devices": {
+              "word": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          }
+        },
+        {
+          "decision": {
+            "outcome": "latched_denial",
+            "code": "session_faulted",
+            "effects": "no_dispatch",
+            "before": [
+              260,
+              1,
+              0
+            ],
+            "after": [
+              260,
+              1,
+              0
+            ]
+          },
+          "admitted": true,
+          "before": {
+            "pc": 260,
+            "steps": 1,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "7219571aa62daf866150048739e7d49151f8561d420d0c98ef50546e92788afd",
+            "reads": [],
+            "writes": [],
+            "trace": [],
+            "devices": {
+              "word": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          },
+          "after": {
+            "pc": 260,
+            "steps": 1,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "7219571aa62daf866150048739e7d49151f8561d420d0c98ef50546e92788afd",
+            "reads": [],
+            "writes": [],
+            "trace": [],
+            "devices": {
+              "word": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          }
+        }
+      ],
+      "totals": {
+        "decisions": 2,
+        "attempts": 1,
+        "completed": 0,
+        "access_fault": 1,
+        "internal_fault": 0,
+        "denied": 0,
+        "latched_denial": 1,
+        "boundary_fault": 0
+      }
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "case": "partial_ram",
+      "fixtureSha256": "328d9d8d1aa7cd33fce22b05bd45649c7e058e046556b1861a00c2c345e685f4",
+      "rows": [
+        {
+          "decision": {
+            "outcome": "access_fault",
+            "code": "unmapped",
+            "effects": "unknown_or_partial",
+            "before": [
+              256,
+              0,
+              0
+            ],
+            "after": [
+              260,
+              1,
+              1
+            ]
+          },
+          "admitted": true,
+          "before": {
+            "pc": 256,
+            "steps": 0,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "43d740a8d35b38845b3abd300e0bb3af8acd60372b2cee8db9fa59cb98c5bbad",
+            "reads": [],
+            "writes": [],
+            "trace": [],
+            "devices": {
+              "word": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          },
+          "after": {
+            "pc": 260,
+            "steps": 1,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "0000abcd",
+            "memorySha256": "b795588304590c5d364fc1daff28809ec7152633e6cae31f6e0846fca6747e44",
+            "reads": [],
+            "writes": [
+              32770,
+              32771
+            ],
+            "trace": [
+              {
+                "region": "ram",
+                "kind": "RAM",
+                "operation": "write",
+                "address": 32770,
+                "width": 2,
+                "value": 43981
+              }
+            ],
+            "devices": {
+              "word": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          }
+        },
+        {
+          "decision": {
+            "outcome": "latched_denial",
+            "code": "session_faulted",
+            "effects": "no_dispatch",
+            "before": [
+              260,
+              1,
+              1
+            ],
+            "after": [
+              260,
+              1,
+              1
+            ]
+          },
+          "admitted": true,
+          "before": {
+            "pc": 260,
+            "steps": 1,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "0000abcd",
+            "memorySha256": "b795588304590c5d364fc1daff28809ec7152633e6cae31f6e0846fca6747e44",
+            "reads": [],
+            "writes": [
+              32770,
+              32771
+            ],
+            "trace": [
+              {
+                "region": "ram",
+                "kind": "RAM",
+                "operation": "write",
+                "address": 32770,
+                "width": 2,
+                "value": 43981
+              }
+            ],
+            "devices": {
+              "word": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          },
+          "after": {
+            "pc": 260,
+            "steps": 1,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "0000abcd",
+            "memorySha256": "b795588304590c5d364fc1daff28809ec7152633e6cae31f6e0846fca6747e44",
+            "reads": [],
+            "writes": [
+              32770,
+              32771
+            ],
+            "trace": [
+              {
+                "region": "ram",
+                "kind": "RAM",
+                "operation": "write",
+                "address": 32770,
+                "width": 2,
+                "value": 43981
+              }
+            ],
+            "devices": {
+              "word": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          }
+        }
+      ],
+      "totals": {
+        "decisions": 2,
+        "attempts": 1,
+        "completed": 0,
+        "access_fault": 1,
+        "internal_fault": 0,
+        "denied": 0,
+        "latched_denial": 1,
+        "boundary_fault": 0
+      }
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "case": "partial_mmio",
+      "fixtureSha256": "a0b4e58b792625947f48b2f7349bc7a997882c1e5859dc98728c4f9748f7aefb",
+      "rows": [
+        {
+          "decision": {
+            "outcome": "access_fault",
+            "code": "permission_or_width",
+            "effects": "unknown_or_partial",
+            "before": [
+              256,
+              0,
+              0
+            ],
+            "after": [
+              260,
+              1,
+              1
+            ]
+          },
+          "admitted": true,
+          "before": {
+            "pc": 256,
+            "steps": 0,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "241a64fa9411bbaa948cff276e3e7685addd1fbf9272c0dd7e86faa1d60660d3",
+            "reads": [],
+            "writes": [],
+            "trace": [],
+            "devices": {
+              "word": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          },
+          "after": {
+            "pc": 260,
+            "steps": 1,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "241a64fa9411bbaa948cff276e3e7685addd1fbf9272c0dd7e86faa1d60660d3",
+            "reads": [],
+            "writes": [
+              36864,
+              36865
+            ],
+            "trace": [
+              {
+                "region": "word",
+                "kind": "MMIO",
+                "operation": "write",
+                "address": 36864,
+                "width": 2,
+                "value": 43981
+              }
+            ],
+            "devices": {
+              "word": {
+                "data": "abcd",
+                "calls": [
+                  [
+                    "write",
+                    0,
+                    2,
+                    43981
+                  ]
+                ],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          }
+        },
+        {
+          "decision": {
+            "outcome": "latched_denial",
+            "code": "session_faulted",
+            "effects": "no_dispatch",
+            "before": [
+              260,
+              1,
+              1
+            ],
+            "after": [
+              260,
+              1,
+              1
+            ]
+          },
+          "admitted": true,
+          "before": {
+            "pc": 260,
+            "steps": 1,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "241a64fa9411bbaa948cff276e3e7685addd1fbf9272c0dd7e86faa1d60660d3",
+            "reads": [],
+            "writes": [
+              36864,
+              36865
+            ],
+            "trace": [
+              {
+                "region": "word",
+                "kind": "MMIO",
+                "operation": "write",
+                "address": 36864,
+                "width": 2,
+                "value": 43981
+              }
+            ],
+            "devices": {
+              "word": {
+                "data": "abcd",
+                "calls": [
+                  [
+                    "write",
+                    0,
+                    2,
+                    43981
+                  ]
+                ],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          },
+          "after": {
+            "pc": 260,
+            "steps": 1,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "241a64fa9411bbaa948cff276e3e7685addd1fbf9272c0dd7e86faa1d60660d3",
+            "reads": [],
+            "writes": [
+              36864,
+              36865
+            ],
+            "trace": [
+              {
+                "region": "word",
+                "kind": "MMIO",
+                "operation": "write",
+                "address": 36864,
+                "width": 2,
+                "value": 43981
+              }
+            ],
+            "devices": {
+              "word": {
+                "data": "abcd",
+                "calls": [
+                  [
+                    "write",
+                    0,
+                    2,
+                    43981
+                  ]
+                ],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          }
+        }
+      ],
+      "totals": {
+        "decisions": 2,
+        "attempts": 1,
+        "completed": 0,
+        "access_fault": 1,
+        "internal_fault": 0,
+        "denied": 0,
+        "latched_denial": 1,
+        "boundary_fault": 0
+      }
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "case": "mutating_write",
+      "fixtureSha256": "5850d67839cd72e17ee151e3257626f85d3d09e247febfd554902c1c42baf907",
+      "rows": [
+        {
+          "decision": {
+            "outcome": "access_fault",
+            "code": "device_fault",
+            "effects": "unknown_or_partial",
+            "before": [
+              256,
+              0,
+              0
+            ],
+            "after": [
+              260,
+              1,
+              0
+            ]
+          },
+          "admitted": true,
+          "before": {
+            "pc": 256,
+            "steps": 0,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "e08a16666c46b71d4bd33fbf22bd82bbb066fec6c4751e19707a081907a2352a",
+            "reads": [],
+            "writes": [],
+            "trace": [],
+            "devices": {
+              "word": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          },
+          "after": {
+            "pc": 260,
+            "steps": 1,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "e08a16666c46b71d4bd33fbf22bd82bbb066fec6c4751e19707a081907a2352a",
+            "reads": [],
+            "writes": [],
+            "trace": [],
+            "devices": {
+              "word": {
+                "data": "1234",
+                "calls": [
+                  [
+                    "write",
+                    0,
+                    2,
+                    4660
+                  ]
+                ],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          }
+        },
+        {
+          "decision": {
+            "outcome": "latched_denial",
+            "code": "session_faulted",
+            "effects": "no_dispatch",
+            "before": [
+              260,
+              1,
+              0
+            ],
+            "after": [
+              260,
+              1,
+              0
+            ]
+          },
+          "admitted": true,
+          "before": {
+            "pc": 260,
+            "steps": 1,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "e08a16666c46b71d4bd33fbf22bd82bbb066fec6c4751e19707a081907a2352a",
+            "reads": [],
+            "writes": [],
+            "trace": [],
+            "devices": {
+              "word": {
+                "data": "1234",
+                "calls": [
+                  [
+                    "write",
+                    0,
+                    2,
+                    4660
+                  ]
+                ],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          },
+          "after": {
+            "pc": 260,
+            "steps": 1,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "e08a16666c46b71d4bd33fbf22bd82bbb066fec6c4751e19707a081907a2352a",
+            "reads": [],
+            "writes": [],
+            "trace": [],
+            "devices": {
+              "word": {
+                "data": "1234",
+                "calls": [
+                  [
+                    "write",
+                    0,
+                    2,
+                    4660
+                  ]
+                ],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          }
+        }
+      ],
+      "totals": {
+        "decisions": 2,
+        "attempts": 1,
+        "completed": 0,
+        "access_fault": 1,
+        "internal_fault": 0,
+        "denied": 0,
+        "latched_denial": 1,
+        "boundary_fault": 0
+      }
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "case": "invalid_read",
+      "fixtureSha256": "17b58401cfdea9318a3cc8a5ab87c6cd0b6711b4e63c2dcf4f4b530c7b4417e2",
+      "rows": [
+        {
+          "decision": {
+            "outcome": "access_fault",
+            "code": "device_read_value",
+            "effects": "unknown_or_partial",
+            "before": [
+              256,
+              0,
+              0
+            ],
+            "after": [
+              260,
+              1,
+              0
+            ]
+          },
+          "admitted": true,
+          "before": {
+            "pc": 256,
+            "steps": 0,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "6d277a1381b7bfb10a524bed0809075cde62886b1ff13e20e2cc5b147970344c",
+            "reads": [],
+            "writes": [],
+            "trace": [],
+            "devices": {
+              "word": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          },
+          "after": {
+            "pc": 260,
+            "steps": 1,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "6d277a1381b7bfb10a524bed0809075cde62886b1ff13e20e2cc5b147970344c",
+            "reads": [],
+            "writes": [],
+            "trace": [],
+            "devices": {
+              "word": {
+                "data": "5500",
+                "calls": [
+                  [
+                    "read",
+                    0,
+                    2,
+                    0
+                  ]
+                ],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          }
+        },
+        {
+          "decision": {
+            "outcome": "latched_denial",
+            "code": "session_faulted",
+            "effects": "no_dispatch",
+            "before": [
+              260,
+              1,
+              0
+            ],
+            "after": [
+              260,
+              1,
+              0
+            ]
+          },
+          "admitted": true,
+          "before": {
+            "pc": 260,
+            "steps": 1,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "6d277a1381b7bfb10a524bed0809075cde62886b1ff13e20e2cc5b147970344c",
+            "reads": [],
+            "writes": [],
+            "trace": [],
+            "devices": {
+              "word": {
+                "data": "5500",
+                "calls": [
+                  [
+                    "read",
+                    0,
+                    2,
+                    0
+                  ]
+                ],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          },
+          "after": {
+            "pc": 260,
+            "steps": 1,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "6d277a1381b7bfb10a524bed0809075cde62886b1ff13e20e2cc5b147970344c",
+            "reads": [],
+            "writes": [],
+            "trace": [],
+            "devices": {
+              "word": {
+                "data": "5500",
+                "calls": [
+                  [
+                    "read",
+                    0,
+                    2,
+                    0
+                  ]
+                ],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          }
+        }
+      ],
+      "totals": {
+        "decisions": 2,
+        "attempts": 1,
+        "completed": 0,
+        "access_fault": 1,
+        "internal_fault": 0,
+        "denied": 0,
+        "latched_denial": 1,
+        "boundary_fault": 0
+      }
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "case": "internal",
+      "fixtureSha256": "5850d67839cd72e17ee151e3257626f85d3d09e247febfd554902c1c42baf907",
+      "rows": [
+        {
+          "decision": {
+            "outcome": "internal_fault",
+            "code": "RuntimeError",
+            "effects": "unknown_or_partial",
+            "before": [
+              256,
+              0,
+              0
+            ],
+            "after": [
+              260,
+              1,
+              0
+            ]
+          },
+          "admitted": true,
+          "before": {
+            "pc": 256,
+            "steps": 0,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "e08a16666c46b71d4bd33fbf22bd82bbb066fec6c4751e19707a081907a2352a",
+            "reads": [],
+            "writes": [],
+            "trace": [],
+            "devices": {
+              "word": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          },
+          "after": {
+            "pc": 260,
+            "steps": 1,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "e08a16666c46b71d4bd33fbf22bd82bbb066fec6c4751e19707a081907a2352a",
+            "reads": [],
+            "writes": [],
+            "trace": [],
+            "devices": {
+              "word": {
+                "data": "1234",
+                "calls": [
+                  [
+                    "write",
+                    0,
+                    2,
+                    4660
+                  ]
+                ],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          }
+        },
+        {
+          "decision": {
+            "outcome": "latched_denial",
+            "code": "session_faulted",
+            "effects": "no_dispatch",
+            "before": [
+              260,
+              1,
+              0
+            ],
+            "after": [
+              260,
+              1,
+              0
+            ]
+          },
+          "admitted": true,
+          "before": {
+            "pc": 260,
+            "steps": 1,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "e08a16666c46b71d4bd33fbf22bd82bbb066fec6c4751e19707a081907a2352a",
+            "reads": [],
+            "writes": [],
+            "trace": [],
+            "devices": {
+              "word": {
+                "data": "1234",
+                "calls": [
+                  [
+                    "write",
+                    0,
+                    2,
+                    4660
+                  ]
+                ],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          },
+          "after": {
+            "pc": 260,
+            "steps": 1,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "e08a16666c46b71d4bd33fbf22bd82bbb066fec6c4751e19707a081907a2352a",
+            "reads": [],
+            "writes": [],
+            "trace": [],
+            "devices": {
+              "word": {
+                "data": "1234",
+                "calls": [
+                  [
+                    "write",
+                    0,
+                    2,
+                    4660
+                  ]
+                ],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          }
+        }
+      ],
+      "totals": {
+        "decisions": 2,
+        "attempts": 1,
+        "completed": 0,
+        "access_fault": 0,
+        "internal_fault": 1,
+        "denied": 0,
+        "latched_denial": 1,
+        "boundary_fault": 0
+      }
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "case": "external_boundary",
+      "fixtureSha256": "9f798376315059a3c019a42e0e7d7d639f41d22d0e0839faa651ec49aaf2ca78",
+      "rows": [
+        {
+          "decision": {
+            "outcome": "boundary_fault",
+            "code": "external_boundary_change",
+            "effects": "no_dispatch",
+            "before": [
+              258,
+              0,
+              0
+            ],
+            "after": [
+              258,
+              0,
+              0
+            ]
+          },
+          "admitted": true,
+          "before": {
+            "pc": 258,
+            "steps": 0,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "86b5dc63c85268ef8f4f8a27fc52cebc07a83cf1e8e7d2a51cc675ba0c7e4561",
+            "reads": [],
+            "writes": [],
+            "trace": [],
+            "devices": {
+              "word": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          },
+          "after": {
+            "pc": 258,
+            "steps": 0,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "86b5dc63c85268ef8f4f8a27fc52cebc07a83cf1e8e7d2a51cc675ba0c7e4561",
+            "reads": [],
+            "writes": [],
+            "trace": [],
+            "devices": {
+              "word": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          }
+        },
+        {
+          "decision": {
+            "outcome": "latched_denial",
+            "code": "session_faulted",
+            "effects": "no_dispatch",
+            "before": [
+              258,
+              0,
+              0
+            ],
+            "after": [
+              258,
+              0,
+              0
+            ]
+          },
+          "admitted": true,
+          "before": {
+            "pc": 258,
+            "steps": 0,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "86b5dc63c85268ef8f4f8a27fc52cebc07a83cf1e8e7d2a51cc675ba0c7e4561",
+            "reads": [],
+            "writes": [],
+            "trace": [],
+            "devices": {
+              "word": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          },
+          "after": {
+            "pc": 258,
+            "steps": 0,
+            "ccr": 224,
+            "d": 4660,
+            "e": 43981,
+            "sp": 36862,
+            "sk": 15,
+            "suspended": null,
+            "ram": "00000000",
+            "memorySha256": "86b5dc63c85268ef8f4f8a27fc52cebc07a83cf1e8e7d2a51cc675ba0c7e4561",
+            "reads": [],
+            "writes": [],
+            "trace": [],
+            "devices": {
+              "word": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              },
+              "byte": {
+                "data": "0000",
+                "calls": [],
+                "stamp": null
+              }
+            }
+          }
+        }
+      ],
+      "totals": {
+        "decisions": 2,
+        "attempts": 0,
+        "completed": 0,
+        "access_fault": 0,
+        "internal_fault": 0,
+        "denied": 0,
+        "latched_denial": 1,
+        "boundary_fault": 1
+      }
+    }
+  ],
+  "newISAForms": 0,
+  "nominalClt": null,
+  "observedClt": null,
+  "physicalClt": null,
+  "rom": null,
+  "historicalOriginalRecovered": false,
+  "reusedHistoricalCoverage": 0
+}

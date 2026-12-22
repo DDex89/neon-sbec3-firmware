@@ -1,0 +1,9 @@
+{
+  "status": "EXACT_ORIGINAL",
+  "gitBlob": "c0bf644745bb16044f89d377c91b7cf28f249c76",
+  "sha256": "adf330ceed9171814528552345bc9bb5bf33c1c0c2be794d506c56eae44da945",
+  "bytes": 132135,
+  "manifestVerified": 11,
+  "localCRC": "PASS",
+  "method": "Deterministic STORE ZIP generated locally and independently generated in connector from pinned archived input members and exact published output/source; Git blob identity matches original."
+}

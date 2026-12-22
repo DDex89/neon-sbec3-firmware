@@ -1,0 +1,132 @@
+{
+  "id": "CPU16-NOMINAL-GAPDATA9-NATIVE-20261213",
+  "status": "PASS",
+  "firmwareRevision": "afa7bdb4043e2b3341a329a5c1bcca48dba3304e",
+  "selectionRevision": "55d6a00a9534c75b076cce3b66305ace4e0c1ca1",
+  "runner": {
+    "bytes": 3786,
+    "gitBlob": "844078a63024d8d2f1413fdbbc385c4c9f068fd1",
+    "sha256": "de87e5f472ef468cc6e7f554dec44b21dbc071e46361fbce377c01c077631edb"
+  },
+  "inputs": {
+    "core/cpu16.py": {
+      "bytes": 3471,
+      "gitBlob": "9da4a5068bda97cd35f7b0f7556c166edeee2085",
+      "sha256": "b4f2055a5c6beb8e3e8428bfd698806967778ee0251c32931803bf4dd173554b"
+    },
+    "core/cpu16sim.py": {
+      "bytes": 34604,
+      "gitBlob": "f5c4cfb51094d65720a95ce361888025dac3b65c",
+      "sha256": "e25e892c6c3335bcdff2a11519dc8727e1ea3d53041223c1eaa7be21f888f479"
+    },
+    "core/cpu16frames.py": {
+      "bytes": 5544,
+      "gitBlob": "eb61ab99665496de6c06d94efd42b32c1cb49e58",
+      "sha256": "ffd8ab86932565e82c53d6a0ee9687afcf5d64515006efd54a158621c511701a"
+    },
+    "core/cpu16_isa.json": {
+      "bytes": 61963,
+      "gitBlob": "63f0b9ba88564ec65ea8768e58d8545180a14047",
+      "sha256": "21282fd2a52d9b0154bedbe3c6099a89894c5b79b00e6c7f53bca81b8a39d96f"
+    },
+    "core/cpu16_gap_data_regression.py": {
+      "bytes": 4703,
+      "gitBlob": "f00c8f153ddab89673d5a49afb07a2b4f3301e49",
+      "sha256": "1d5aa9b316bac27c712ce0b110c114cc5749d666c8ba1ebd840e0b8b719eb2a5"
+    },
+    "selection.json": {
+      "bytes": 10727,
+      "gitBlob": "11cd7ecde483eb39d1b1065f620bf8dd0425c69e",
+      "sha256": "3707a593817448501d0e3c4281cde10ee002e17403a27ec4500ab732e8a89457"
+    }
+  },
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "forms": 9,
+  "instructionSteps": 45040,
+  "nominalClt": 122720,
+  "historicalHistogramMatches": 9,
+  "priorForms": 739,
+  "overlap": 0,
+  "prospectiveCumulativeForms": 748,
+  "completedByForm": [
+    {
+      "formId": "2771",
+      "completed": 720,
+      "nominalClt": 5760,
+      "CPU": 360,
+      "RawFrameCPU": 360
+    },
+    {
+      "formId": "2773",
+      "completed": 720,
+      "nominalClt": 5760,
+      "CPU": 360,
+      "RawFrameCPU": 360
+    },
+    {
+      "formId": "30",
+      "completed": 600,
+      "nominalClt": 4800,
+      "CPU": 300,
+      "RawFrameCPU": 300
+    },
+    {
+      "formId": "31",
+      "completed": 600,
+      "nominalClt": 4800,
+      "CPU": 300,
+      "RawFrameCPU": 300
+    },
+    {
+      "formId": "32",
+      "completed": 600,
+      "nominalClt": 4800,
+      "CPU": 300,
+      "RawFrameCPU": 300
+    },
+    {
+      "formId": "33",
+      "completed": 600,
+      "nominalClt": 4800,
+      "CPU": 300,
+      "RawFrameCPU": 300
+    },
+    {
+      "formId": "3721",
+      "completed": 40000,
+      "nominalClt": 80000,
+      "CPU": 20000,
+      "RawFrameCPU": 20000
+    },
+    {
+      "formId": "37FE",
+      "completed": 600,
+      "nominalClt": 6000,
+      "CPU": 300,
+      "RawFrameCPU": 300
+    },
+    {
+      "formId": "37FF",
+      "completed": 600,
+      "nominalClt": 6000,
+      "CPU": 300,
+      "RawFrameCPU": 300
+    }
+  ],
+  "policyStops": [
+    {
+      "formId": "3721",
+      "core": "CPU",
+      "count": 3
+    },
+    {
+      "formId": "3721",
+      "core": "RawFrameCPU",
+      "count": 3
+    }
+  ],
+  "observedClt": null,
+  "physicalClt": null,
+  "newUniqueSemanticCoverage": 0,
+  "scope": "Exact historical synthetic ordinary-data fixture; DAA V undefined; policy stops excluded from completions and CLT. No ROM, physical timing or hardware qualification."
+}

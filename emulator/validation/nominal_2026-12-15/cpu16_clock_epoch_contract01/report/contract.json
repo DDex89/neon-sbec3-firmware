@@ -1,0 +1,29 @@
+{
+  "id": "CPU16-CLOCK-EPOCH-CONTRACT01-20261215",
+  "status": "CONNECTOR_UNIT_PASS",
+  "baseline": "7ca10b6debed2ad35849eac865a8d76434455479",
+  "sources": {
+    "epochEvidence": "1b63b484b63ee6017a53cc59e79948f7cca94fb1",
+    "accessContract": "89cb6fdd933c77892efc421bf44e299d4873d90d",
+    "resetEpochs": "8b8c67b96fdb195809279fa254c9f6cfb9235f1e"
+  },
+  "runtime": "Connector JavaScript, actual synchronous execution; no separate standalone Node replay",
+  "counts": {
+    "status": "PASS",
+    "histories": 16809,
+    "prefixes": 81234,
+    "assertions": 819968,
+    "epochStarts": 35214,
+    "unanchoredStarts": 17607,
+    "unknownCoordinates": 53709,
+    "unknownDurationPrefixes": 26184,
+    "multiEpochHistories": 12120,
+    "rejections": 19,
+    "newCpuExecutions": 0,
+    "observedClt": null,
+    "physicalClt": null
+  },
+  "scope": "Pure supplied nominal epoch records. Explicit begin creates independent accounting scope, supplied anchor optional and nominal only. No implicit anchor from reset, no mid-epoch reanchor, no global cross-epoch time, no access phase or physical timing. No CPU or peripheral integration.",
+  "newUniqueSemanticCoverage": 0,
+  "fixedFormCredit": 0
+}

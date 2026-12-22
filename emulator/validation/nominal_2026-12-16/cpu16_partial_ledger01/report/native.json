@@ -1,0 +1,1 @@
+{"counts": {"assertions": 5760, "attempts": 288, "completed": 192, "decisions": 608, "events": 188, "ok": 32, "read_fault": 32, "referenceClt": 624, "route": 32, "scenarios": 128, "traceEntries": 128, "write_fault": 32}, "newISAForms": 0, "observedClt": null, "physicalClt": null, "status": "PASS"}

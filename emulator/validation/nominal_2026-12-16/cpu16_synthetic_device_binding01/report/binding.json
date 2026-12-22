@@ -1,0 +1,52 @@
+{
+  "id": "CPU16-SYNTHETIC-DEVICE-BINDING01-20261216",
+  "status": "PASS",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "inputs": {
+    "cpu16.py": {
+      "bytes": 3471,
+      "sha256": "b4f2055a5c6beb8e3e8428bfd698806967778ee0251c32931803bf4dd173554b",
+      "gitBlob": "9da4a5068bda97cd35f7b0f7556c166edeee2085"
+    },
+    "cpu16sim.py": {
+      "bytes": 34604,
+      "sha256": "e25e892c6c3335bcdff2a11519dc8727e1ea3d53041223c1eaa7be21f888f479",
+      "gitBlob": "f5c4cfb51094d65720a95ce361888025dac3b65c"
+    },
+    "cpu16frames.py": {
+      "bytes": 5544,
+      "sha256": "ffd8ab86932565e82c53d6a0ee9687afcf5d64515006efd54a158621c511701a",
+      "gitBlob": "eb61ab99665496de6c06d94efd42b32c1cb49e58"
+    },
+    "cpu16_isa.json": {
+      "bytes": 61963,
+      "sha256": "21282fd2a52d9b0154bedbe3c6099a89894c5b79b00e6c7f53bca81b8a39d96f",
+      "gitBlob": "63f0b9ba88564ec65ea8768e58d8545180a14047"
+    }
+  },
+  "runner": {
+    "bytes": 6036,
+    "sha256": "1e77d00d89536035033a4d55a316fb6bec590fcc56865e6bbba068c093df884e",
+    "gitBlob": "542d7a007ccb5990e697c5c9a61fc5077233412d"
+  },
+  "counts": {
+    "schedules": 3480,
+    "observations": 13920,
+    "assertions": 222720,
+    "completed": 20880,
+    "referenceClt": 97440,
+    "generatedEvents": 66120,
+    "mappedAccesses": 13920,
+    "invalidBudgets": 8
+  },
+  "forms": [
+    "274C",
+    "45",
+    "4A"
+  ],
+  "observedClt": null,
+  "physicalClt": null,
+  "fixedFormCredit": 0,
+  "newUniqueSemanticCoverage": 0,
+  "scope": "Actual pinned CPU instruction steps with toy periodic counters and latch through host byte hooks. Explicit event-before-retirement tie convention; no real MMIO module, hardware clock, IRQ or production scheduler."
+}

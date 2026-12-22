@@ -1,0 +1,14 @@
+{
+  "status": "PRIMARY_TEXT_VERIFIED",
+  "baseline": "6690213ba592d97e922ce7a14c7a5236c0c4007e",
+  "standaloneReplay": "stdout exact match",
+  "archive": {
+    "name": "05_CPU16_PARTIAL_LEDGER01_NATIVE_20261216.zip",
+    "bytes": 28485,
+    "sha256": "30590c14832ee5f45976917703efeb66d6259d6886de997073c93e37c500cbe5",
+    "manifestVerified": 11,
+    "crc": "PASS",
+    "publication": "LOCAL_ONLY"
+  },
+  "scope": "No additional native coverage from repeat. Original owner archive remains unpublished as binary."
+}

@@ -1,0 +1,10 @@
+{
+  "status": "EXACT_ORIGINAL",
+  "gitBlob": "4acf8ad082126dd88326973d5d636aa2272ce26f",
+  "sha256": "833f5a4147e9a57c09c38b338f75b5ee80d98af03e0274f632f348d4b556a3a5",
+  "bytes": 217223,
+  "manifestVerified": 30,
+  "localCRC": "PASS",
+  "freshExtractReplay": "EXACT PASS",
+  "method": "Python ZIP_STORED locally created and reproduced from exact remote member bytes; original blob identity matches."
+}

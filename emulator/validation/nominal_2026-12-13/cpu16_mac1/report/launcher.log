@@ -1,0 +1,3 @@
+{'MAC': 6568, 'iterations': 149162, 'RMAC': 2524, 'undefined mask stops': 12}
+PASS
+MAC1 PASS 6568 78816 RMAC controls 2524 policy stops 12

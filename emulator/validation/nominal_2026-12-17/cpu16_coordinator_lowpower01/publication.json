@@ -1,0 +1,9 @@
+{
+  "status": "EXACT_ORIGINAL",
+  "gitBlob": "a158d95cd8ce8d7b358410bdba8ae8aa5e0e3ba0",
+  "sha256": "d64895ce5f80273fb33306b54784744d4aae99fef5fc2081ded52afdc584c2cb",
+  "bytes": 255770,
+  "manifestVerified": 41,
+  "localCRC": "PASS",
+  "freshExtractReplay": "EXACT PASS (new runner + all seven regression runners; last separately completed after batch timeout)"
+}

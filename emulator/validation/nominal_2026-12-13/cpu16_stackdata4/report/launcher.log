@@ -1,0 +1,25 @@
+INPUT cpu16sim.py f5c4cfb51094d65720a95ce361888025dac3b65c
+INPUT cpu16frames.py eb61ab99665496de6c06d94efd42b32c1cb49e58
+INPUT cpu16.py 9da4a5068bda97cd35f7b0f7556c166edeee2085
+INPUT cpu16_isa.json 63f0b9ba88564ec65ea8768e58d8545180a14047
+3708 PSHA 8192 PASS
+3709 PULA 8192 PASS
+3718 PSHB 8192 PASS
+3719 PULB 8192 PASS
+34 PSHM 4096 PASS
+35 PULM 4096 PASS
+{
+  "status": "PASS",
+  "forms": 6,
+  "executed_steps": 40960,
+  "per_opcode": {
+    "3708": 8192,
+    "3709": 8192,
+    "3718": 8192,
+    "3719": 8192,
+    "34": 4096,
+    "35": 4096
+  },
+  "scope": "bounded ordinary stack data transfers, selected full CCR, SP, register preservation; no prefetch or timing"
+}
+STACKDATA4 PASS 32768 163840 separate controls 8192

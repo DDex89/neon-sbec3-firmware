@@ -1,0 +1,87 @@
+{
+  "id": "CPU16-NOMINAL-FRAMES3-NATIVE-20261213",
+  "status": "PASS",
+  "firmwareRevision": "afa7bdb4043e2b3341a329a5c1bcca48dba3304e",
+  "fixtureRevision": "ab01cd263b74c0a64ab416c1b83d7dfb517203dd",
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "inputs": {
+    "core/cpu16.py": {
+      "bytes": 3471,
+      "sha256": "b4f2055a5c6beb8e3e8428bfd698806967778ee0251c32931803bf4dd173554b",
+      "gitBlob": "9da4a5068bda97cd35f7b0f7556c166edeee2085"
+    },
+    "core/cpu16sim.py": {
+      "bytes": 34604,
+      "sha256": "e25e892c6c3335bcdff2a11519dc8727e1ea3d53041223c1eaa7be21f888f479",
+      "gitBlob": "f5c4cfb51094d65720a95ce361888025dac3b65c"
+    },
+    "core/cpu16frames.py": {
+      "bytes": 5544,
+      "sha256": "ffd8ab86932565e82c53d6a0ee9687afcf5d64515006efd54a158621c511701a",
+      "gitBlob": "eb61ab99665496de6c06d94efd42b32c1cb49e58"
+    },
+    "core/cpu16_isa.json": {
+      "bytes": 61963,
+      "sha256": "21282fd2a52d9b0154bedbe3c6099a89894c5b79b00e6c7f53bca81b8a39d96f",
+      "gitBlob": "63f0b9ba88564ec65ea8768e58d8545180a14047"
+    },
+    "core/cpu16_ordinary_call_ccr_regression.py": {
+      "bytes": 3927,
+      "sha256": "8ae9c90c3e4cc2ffd1fd08bd98b7d78b8eed5baaed1c3a8fe50f5b73969573ba",
+      "gitBlob": "61ce0a4f5088b14e0f3a0aa72ffb5a11c3b660c3"
+    },
+    "selection.json": {
+      "bytes": 10653,
+      "sha256": "6826f531154d2705a2ef578b270f85ab2c35e630442f6cfe68d4fa9b3ecdd0da",
+      "gitBlob": "575259a127984d12b0b1e73fa782d0810239745a"
+    }
+  },
+  "runner": {
+    "bytes": 4026,
+    "sha256": "5c23296d7810319311cc5c5025e0d611421c3adfa66a49677cf007eccaa5ddcf",
+    "gitBlob": "5281c7a2e8d22c5c7ea8ce474e55d125b5011b54"
+  },
+  "forms": 3,
+  "priorForms": 782,
+  "overlap": 0,
+  "prospectiveCumulativeForms": 785,
+  "instructionSteps": 24576,
+  "nominalClt": 245760,
+  "completedByForm": [
+    {
+      "formId": "27F9",
+      "completed": 8192,
+      "CPU": 4096,
+      "RawFrameCPU": 4096,
+      "nominalClt": 81920
+    },
+    {
+      "formId": "36",
+      "completed": 8192,
+      "CPU": 4096,
+      "RawFrameCPU": 4096,
+      "nominalClt": 81920
+    },
+    {
+      "formId": "FA",
+      "completed": 8192,
+      "CPU": 4096,
+      "RawFrameCPU": 4096,
+      "nominalClt": 81920
+    }
+  ],
+  "additionalControls": [
+    {
+      "formId": "27F7",
+      "completed": 24576,
+      "CPU": 12288,
+      "RawFrameCPU": 12288
+    }
+  ],
+  "additionalControlSteps": 24576,
+  "fixtureTotalSteps": 49152,
+  "observedClt": null,
+  "physicalClt": null,
+  "newUniqueSemanticCoverage": 0,
+  "scope": "Ordinary in-bank synthetic calls and returns; shared interpreter. Supporting RTS excluded. No raw-frame selftest, injected frames, hardware or observed timing."
+}

@@ -1,0 +1,37 @@
+{
+  "id": "CPU16-DEVICE-EVENT-CONSUMER01-20261215",
+  "status": "CONNECTOR_UNIT_PASS",
+  "baseline": "7e6804509ec2786ac0bcad05ecba8d658e116caa",
+  "producerBlob": "ad9699237a639e0f6cde7e5ec3de41256d5efab3",
+  "producerFixtures": 6,
+  "counts": {
+    "status": "PASS",
+    "producerFixtures": 6,
+    "histories": 1080,
+    "observations": 1080,
+    "assertions": 46795,
+    "newApplications": 171,
+    "newAcknowledgements": 903,
+    "duplicateApplications": 3954,
+    "duplicateAcknowledgements": 3051,
+    "rejectionControls": 11309,
+    "epochTransitions": 720,
+    "directedBoundaryCases": 1,
+    "newCpuExecutions": 0,
+    "actualDeviceExecutions": 0,
+    "observedClt": null,
+    "physicalClt": null
+  },
+  "runtime": "Synchronous connector JavaScript",
+  "scope": "Bounded in-memory synthetic application and acknowledgement of exact prior producer event fixtures; independent enumeration and prefix state oracle. No actual CPU, MMIO, device callback or persistence.",
+  "limitations": [
+    "Exactly once only for accepted event identities within active in-memory epoch, not durable or distributed delivery. Missing entire events from a different sink cannot be detected without an expected schedule.",
+    "New epoch rejected while acknowledgements pending; no recovery or abandonment policy. Completed test epoch transition only.",
+    "Unknown producer intervals suppress generated events; unanchored consumer rejects event delivery. This is not a physical clock or hardware reset claim.",
+    "No actual peripheral state except synthetic per-sink counters; no independent timing measurement."
+  ],
+  "fixedFormCredit": 0,
+  "newUniqueSemanticCoverage": 0,
+  "supersedes": "afdb9406dc97f9f1d659317d329c78141354e99f",
+  "directedBoundaryCoverage": "Explicit out-of-order events, wrong nominal anchor, unknown sink, conflicting acknowledgement, and input/snapshot alias isolation; directed fixture separate from exhaustive ordered prefix traversal."
+}

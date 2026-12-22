@@ -1,0 +1,25 @@
+INPUT cpu16sim.py f5c4cfb51094d65720a95ce361888025dac3b65c
+INPUT cpu16frames.py eb61ab99665496de6c06d94efd42b32c1cb49e58
+INPUT cpu16.py 9da4a5068bda97cd35f7b0f7556c166edeee2085
+INPUT cpu16_isa.json 63f0b9ba88564ec65ea8768e58d8545180a14047
+372C TPD 32768 PASS
+372D TDP 320 PASS
+373A ANDP 256 PASS
+373B ORP 256 PASS
+37FC TPA 32768 PASS
+37FD TAP 8192 PASS
+{
+  "status": "PASS",
+  "forms": 6,
+  "executed_steps": 74560,
+  "per_opcode": {
+    "372C": 32768,
+    "372D": 320,
+    "373A": 256,
+    "373B": 256,
+    "37FC": 32768,
+    "37FD": 8192
+  },
+  "scope": "synthetic CCR read/write and register preservation; no interrupt recognition or timing"
+}
+CCRTRANSFER6 PASS 74560 167168

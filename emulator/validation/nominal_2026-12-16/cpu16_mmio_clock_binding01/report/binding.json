@@ -1,0 +1,1926 @@
+{
+  "id": "CPU16-MMIO-CLOCK-BINDING01-20261216",
+  "status": "PASS",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "inputs": {
+    "core/cpu16.py": {
+      "bytes": 3471,
+      "sha256": "b4f2055a5c6beb8e3e8428bfd698806967778ee0251c32931803bf4dd173554b",
+      "gitBlob": "9da4a5068bda97cd35f7b0f7556c166edeee2085"
+    },
+    "core/cpu16sim.py": {
+      "bytes": 34604,
+      "sha256": "e25e892c6c3335bcdff2a11519dc8727e1ea3d53041223c1eaa7be21f888f479",
+      "gitBlob": "f5c4cfb51094d65720a95ce361888025dac3b65c"
+    },
+    "core/cpu16frames.py": {
+      "bytes": 5544,
+      "sha256": "ffd8ab86932565e82c53d6a0ee9687afcf5d64515006efd54a158621c511701a",
+      "gitBlob": "eb61ab99665496de6c06d94efd42b32c1cb49e58"
+    },
+    "core/cpu16_isa.json": {
+      "bytes": 61963,
+      "sha256": "21282fd2a52d9b0154bedbe3c6099a89894c5b79b00e6c7f53bca81b8a39d96f",
+      "gitBlob": "63f0b9ba88564ec65ea8768e58d8545180a14047"
+    },
+    "dependencies/mmio_routing.py": {
+      "bytes": 3844,
+      "sha256": "e62e8b2cc51a71ac1733aa0c55fcb31d7569dad9a1e4a626fb641daa3a141310",
+      "gitBlob": "355562da3a1812c59b210fb2a0957e6a22c1f31c"
+    },
+    "dependencies/mmio_integration.py": {
+      "bytes": 2759,
+      "sha256": "ce6ec09b28fdb91a10989b4a20bb52908e3526649383b91a7ccc0e082af8d63b",
+      "gitBlob": "8ca747bd85f17f76391676e123d870cd4e3ec42c"
+    },
+    "dependencies/mmio_fault.py": {
+      "bytes": 1940,
+      "sha256": "3a3e8a37911666652e8e59abf227e67bbb32cb94a265306017585232f5264a86",
+      "gitBlob": "9bd40fb4a0faff6510f0cc724212eb9588fde89f"
+    }
+  },
+  "runner": {
+    "bytes": 9563,
+    "sha256": "edda5b3942c0857a812ca9df3ff67d7deaad21d295e0ba6dc4b1dc61b87c9631",
+    "gitBlob": "457cfc8db819ba7f3fe641c8a86a60d50a049136"
+  },
+  "counts": {
+    "scenarios": 96,
+    "decisions": 512,
+    "assertions": 4464,
+    "dispatchAttempts": 224,
+    "completed": 160,
+    "accessFaults": 48,
+    "internalFaults": 16,
+    "boundaryFaults": 16,
+    "denied": 112,
+    "latchedDenials": 160,
+    "traceEntries": 144,
+    "events": 280,
+    "referenceClt": 832,
+    "untracedMutations": 48
+  },
+  "scenarios": [
+    {
+      "cpu": "CPU",
+      "mode": "normal",
+      "period": 2,
+      "initial": 0,
+      "denialControls": false,
+      "knownSubtotal": 18,
+      "coordinate": 18,
+      "completed": 4,
+      "outcomes": [
+        "completed",
+        "completed",
+        "completed",
+        "completed"
+      ],
+      "events": 9,
+      "traceEntries": 3
+    },
+    {
+      "cpu": "CPU",
+      "mode": "normal",
+      "period": 2,
+      "initial": 0,
+      "denialControls": true,
+      "knownSubtotal": 18,
+      "coordinate": 18,
+      "completed": 4,
+      "outcomes": [
+        "denied",
+        "completed",
+        "denied",
+        "completed",
+        "denied",
+        "completed",
+        "denied",
+        "completed"
+      ],
+      "events": 9,
+      "traceEntries": 3
+    },
+    {
+      "cpu": "CPU",
+      "mode": "normal",
+      "period": 2,
+      "initial": 253,
+      "denialControls": false,
+      "knownSubtotal": 18,
+      "coordinate": 18,
+      "completed": 4,
+      "outcomes": [
+        "completed",
+        "completed",
+        "completed",
+        "completed"
+      ],
+      "events": 9,
+      "traceEntries": 3
+    },
+    {
+      "cpu": "CPU",
+      "mode": "normal",
+      "period": 2,
+      "initial": 253,
+      "denialControls": true,
+      "knownSubtotal": 18,
+      "coordinate": 18,
+      "completed": 4,
+      "outcomes": [
+        "denied",
+        "completed",
+        "denied",
+        "completed",
+        "denied",
+        "completed",
+        "denied",
+        "completed"
+      ],
+      "events": 9,
+      "traceEntries": 3
+    },
+    {
+      "cpu": "CPU",
+      "mode": "normal",
+      "period": 5,
+      "initial": 0,
+      "denialControls": false,
+      "knownSubtotal": 18,
+      "coordinate": 18,
+      "completed": 4,
+      "outcomes": [
+        "completed",
+        "completed",
+        "completed",
+        "completed"
+      ],
+      "events": 3,
+      "traceEntries": 3
+    },
+    {
+      "cpu": "CPU",
+      "mode": "normal",
+      "period": 5,
+      "initial": 0,
+      "denialControls": true,
+      "knownSubtotal": 18,
+      "coordinate": 18,
+      "completed": 4,
+      "outcomes": [
+        "denied",
+        "completed",
+        "denied",
+        "completed",
+        "denied",
+        "completed",
+        "denied",
+        "completed"
+      ],
+      "events": 3,
+      "traceEntries": 3
+    },
+    {
+      "cpu": "CPU",
+      "mode": "normal",
+      "period": 5,
+      "initial": 253,
+      "denialControls": false,
+      "knownSubtotal": 18,
+      "coordinate": 18,
+      "completed": 4,
+      "outcomes": [
+        "completed",
+        "completed",
+        "completed",
+        "completed"
+      ],
+      "events": 3,
+      "traceEntries": 3
+    },
+    {
+      "cpu": "CPU",
+      "mode": "normal",
+      "period": 5,
+      "initial": 253,
+      "denialControls": true,
+      "knownSubtotal": 18,
+      "coordinate": 18,
+      "completed": 4,
+      "outcomes": [
+        "denied",
+        "completed",
+        "denied",
+        "completed",
+        "denied",
+        "completed",
+        "denied",
+        "completed"
+      ],
+      "events": 3,
+      "traceEntries": 3
+    },
+    {
+      "cpu": "CPU",
+      "mode": "route",
+      "period": 2,
+      "initial": 0,
+      "denialControls": false,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "completed",
+        "access_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 3,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "CPU",
+      "mode": "route",
+      "period": 2,
+      "initial": 0,
+      "denialControls": true,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "denied",
+        "completed",
+        "denied",
+        "access_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 3,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "CPU",
+      "mode": "route",
+      "period": 2,
+      "initial": 253,
+      "denialControls": false,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "completed",
+        "access_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 3,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "CPU",
+      "mode": "route",
+      "period": 2,
+      "initial": 253,
+      "denialControls": true,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "denied",
+        "completed",
+        "denied",
+        "access_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 3,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "CPU",
+      "mode": "route",
+      "period": 5,
+      "initial": 0,
+      "denialControls": false,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "completed",
+        "access_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 1,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "CPU",
+      "mode": "route",
+      "period": 5,
+      "initial": 0,
+      "denialControls": true,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "denied",
+        "completed",
+        "denied",
+        "access_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 1,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "CPU",
+      "mode": "route",
+      "period": 5,
+      "initial": 253,
+      "denialControls": false,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "completed",
+        "access_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 1,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "CPU",
+      "mode": "route",
+      "period": 5,
+      "initial": 253,
+      "denialControls": true,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "denied",
+        "completed",
+        "denied",
+        "access_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 1,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "CPU",
+      "mode": "mutating_write",
+      "period": 2,
+      "initial": 0,
+      "denialControls": false,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "completed",
+        "access_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 3,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "CPU",
+      "mode": "mutating_write",
+      "period": 2,
+      "initial": 0,
+      "denialControls": true,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "denied",
+        "completed",
+        "denied",
+        "access_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 3,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "CPU",
+      "mode": "mutating_write",
+      "period": 2,
+      "initial": 253,
+      "denialControls": false,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "completed",
+        "access_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 3,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "CPU",
+      "mode": "mutating_write",
+      "period": 2,
+      "initial": 253,
+      "denialControls": true,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "denied",
+        "completed",
+        "denied",
+        "access_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 3,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "CPU",
+      "mode": "mutating_write",
+      "period": 5,
+      "initial": 0,
+      "denialControls": false,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "completed",
+        "access_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 1,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "CPU",
+      "mode": "mutating_write",
+      "period": 5,
+      "initial": 0,
+      "denialControls": true,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "denied",
+        "completed",
+        "denied",
+        "access_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 1,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "CPU",
+      "mode": "mutating_write",
+      "period": 5,
+      "initial": 253,
+      "denialControls": false,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "completed",
+        "access_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 1,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "CPU",
+      "mode": "mutating_write",
+      "period": 5,
+      "initial": 253,
+      "denialControls": true,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "denied",
+        "completed",
+        "denied",
+        "access_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 1,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "CPU",
+      "mode": "invalid_read",
+      "period": 2,
+      "initial": 0,
+      "denialControls": false,
+      "knownSubtotal": 10,
+      "coordinate": null,
+      "completed": 2,
+      "outcomes": [
+        "completed",
+        "completed",
+        "access_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 5,
+      "traceEntries": 2
+    },
+    {
+      "cpu": "CPU",
+      "mode": "invalid_read",
+      "period": 2,
+      "initial": 0,
+      "denialControls": true,
+      "knownSubtotal": 10,
+      "coordinate": null,
+      "completed": 2,
+      "outcomes": [
+        "denied",
+        "completed",
+        "denied",
+        "completed",
+        "denied",
+        "access_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 5,
+      "traceEntries": 2
+    },
+    {
+      "cpu": "CPU",
+      "mode": "invalid_read",
+      "period": 2,
+      "initial": 253,
+      "denialControls": false,
+      "knownSubtotal": 10,
+      "coordinate": null,
+      "completed": 2,
+      "outcomes": [
+        "completed",
+        "completed",
+        "access_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 5,
+      "traceEntries": 2
+    },
+    {
+      "cpu": "CPU",
+      "mode": "invalid_read",
+      "period": 2,
+      "initial": 253,
+      "denialControls": true,
+      "knownSubtotal": 10,
+      "coordinate": null,
+      "completed": 2,
+      "outcomes": [
+        "denied",
+        "completed",
+        "denied",
+        "completed",
+        "denied",
+        "access_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 5,
+      "traceEntries": 2
+    },
+    {
+      "cpu": "CPU",
+      "mode": "invalid_read",
+      "period": 5,
+      "initial": 0,
+      "denialControls": false,
+      "knownSubtotal": 10,
+      "coordinate": null,
+      "completed": 2,
+      "outcomes": [
+        "completed",
+        "completed",
+        "access_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 2,
+      "traceEntries": 2
+    },
+    {
+      "cpu": "CPU",
+      "mode": "invalid_read",
+      "period": 5,
+      "initial": 0,
+      "denialControls": true,
+      "knownSubtotal": 10,
+      "coordinate": null,
+      "completed": 2,
+      "outcomes": [
+        "denied",
+        "completed",
+        "denied",
+        "completed",
+        "denied",
+        "access_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 2,
+      "traceEntries": 2
+    },
+    {
+      "cpu": "CPU",
+      "mode": "invalid_read",
+      "period": 5,
+      "initial": 253,
+      "denialControls": false,
+      "knownSubtotal": 10,
+      "coordinate": null,
+      "completed": 2,
+      "outcomes": [
+        "completed",
+        "completed",
+        "access_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 2,
+      "traceEntries": 2
+    },
+    {
+      "cpu": "CPU",
+      "mode": "invalid_read",
+      "period": 5,
+      "initial": 253,
+      "denialControls": true,
+      "knownSubtotal": 10,
+      "coordinate": null,
+      "completed": 2,
+      "outcomes": [
+        "denied",
+        "completed",
+        "denied",
+        "completed",
+        "denied",
+        "access_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 2,
+      "traceEntries": 2
+    },
+    {
+      "cpu": "CPU",
+      "mode": "internal",
+      "period": 2,
+      "initial": 0,
+      "denialControls": false,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "completed",
+        "internal_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 3,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "CPU",
+      "mode": "internal",
+      "period": 2,
+      "initial": 0,
+      "denialControls": true,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "denied",
+        "completed",
+        "denied",
+        "internal_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 3,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "CPU",
+      "mode": "internal",
+      "period": 2,
+      "initial": 253,
+      "denialControls": false,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "completed",
+        "internal_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 3,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "CPU",
+      "mode": "internal",
+      "period": 2,
+      "initial": 253,
+      "denialControls": true,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "denied",
+        "completed",
+        "denied",
+        "internal_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 3,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "CPU",
+      "mode": "internal",
+      "period": 5,
+      "initial": 0,
+      "denialControls": false,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "completed",
+        "internal_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 1,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "CPU",
+      "mode": "internal",
+      "period": 5,
+      "initial": 0,
+      "denialControls": true,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "denied",
+        "completed",
+        "denied",
+        "internal_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 1,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "CPU",
+      "mode": "internal",
+      "period": 5,
+      "initial": 253,
+      "denialControls": false,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "completed",
+        "internal_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 1,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "CPU",
+      "mode": "internal",
+      "period": 5,
+      "initial": 253,
+      "denialControls": true,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "denied",
+        "completed",
+        "denied",
+        "internal_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 1,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "CPU",
+      "mode": "boundary",
+      "period": 2,
+      "initial": 0,
+      "denialControls": false,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "completed",
+        "boundary_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 3,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "CPU",
+      "mode": "boundary",
+      "period": 2,
+      "initial": 0,
+      "denialControls": true,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "denied",
+        "completed",
+        "boundary_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 3,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "CPU",
+      "mode": "boundary",
+      "period": 2,
+      "initial": 253,
+      "denialControls": false,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "completed",
+        "boundary_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 3,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "CPU",
+      "mode": "boundary",
+      "period": 2,
+      "initial": 253,
+      "denialControls": true,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "denied",
+        "completed",
+        "boundary_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 3,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "CPU",
+      "mode": "boundary",
+      "period": 5,
+      "initial": 0,
+      "denialControls": false,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "completed",
+        "boundary_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 1,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "CPU",
+      "mode": "boundary",
+      "period": 5,
+      "initial": 0,
+      "denialControls": true,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "denied",
+        "completed",
+        "boundary_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 1,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "CPU",
+      "mode": "boundary",
+      "period": 5,
+      "initial": 253,
+      "denialControls": false,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "completed",
+        "boundary_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 1,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "CPU",
+      "mode": "boundary",
+      "period": 5,
+      "initial": 253,
+      "denialControls": true,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "denied",
+        "completed",
+        "boundary_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 1,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "mode": "normal",
+      "period": 2,
+      "initial": 0,
+      "denialControls": false,
+      "knownSubtotal": 18,
+      "coordinate": 18,
+      "completed": 4,
+      "outcomes": [
+        "completed",
+        "completed",
+        "completed",
+        "completed"
+      ],
+      "events": 9,
+      "traceEntries": 3
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "mode": "normal",
+      "period": 2,
+      "initial": 0,
+      "denialControls": true,
+      "knownSubtotal": 18,
+      "coordinate": 18,
+      "completed": 4,
+      "outcomes": [
+        "denied",
+        "completed",
+        "denied",
+        "completed",
+        "denied",
+        "completed",
+        "denied",
+        "completed"
+      ],
+      "events": 9,
+      "traceEntries": 3
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "mode": "normal",
+      "period": 2,
+      "initial": 253,
+      "denialControls": false,
+      "knownSubtotal": 18,
+      "coordinate": 18,
+      "completed": 4,
+      "outcomes": [
+        "completed",
+        "completed",
+        "completed",
+        "completed"
+      ],
+      "events": 9,
+      "traceEntries": 3
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "mode": "normal",
+      "period": 2,
+      "initial": 253,
+      "denialControls": true,
+      "knownSubtotal": 18,
+      "coordinate": 18,
+      "completed": 4,
+      "outcomes": [
+        "denied",
+        "completed",
+        "denied",
+        "completed",
+        "denied",
+        "completed",
+        "denied",
+        "completed"
+      ],
+      "events": 9,
+      "traceEntries": 3
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "mode": "normal",
+      "period": 5,
+      "initial": 0,
+      "denialControls": false,
+      "knownSubtotal": 18,
+      "coordinate": 18,
+      "completed": 4,
+      "outcomes": [
+        "completed",
+        "completed",
+        "completed",
+        "completed"
+      ],
+      "events": 3,
+      "traceEntries": 3
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "mode": "normal",
+      "period": 5,
+      "initial": 0,
+      "denialControls": true,
+      "knownSubtotal": 18,
+      "coordinate": 18,
+      "completed": 4,
+      "outcomes": [
+        "denied",
+        "completed",
+        "denied",
+        "completed",
+        "denied",
+        "completed",
+        "denied",
+        "completed"
+      ],
+      "events": 3,
+      "traceEntries": 3
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "mode": "normal",
+      "period": 5,
+      "initial": 253,
+      "denialControls": false,
+      "knownSubtotal": 18,
+      "coordinate": 18,
+      "completed": 4,
+      "outcomes": [
+        "completed",
+        "completed",
+        "completed",
+        "completed"
+      ],
+      "events": 3,
+      "traceEntries": 3
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "mode": "normal",
+      "period": 5,
+      "initial": 253,
+      "denialControls": true,
+      "knownSubtotal": 18,
+      "coordinate": 18,
+      "completed": 4,
+      "outcomes": [
+        "denied",
+        "completed",
+        "denied",
+        "completed",
+        "denied",
+        "completed",
+        "denied",
+        "completed"
+      ],
+      "events": 3,
+      "traceEntries": 3
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "mode": "route",
+      "period": 2,
+      "initial": 0,
+      "denialControls": false,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "completed",
+        "access_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 3,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "mode": "route",
+      "period": 2,
+      "initial": 0,
+      "denialControls": true,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "denied",
+        "completed",
+        "denied",
+        "access_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 3,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "mode": "route",
+      "period": 2,
+      "initial": 253,
+      "denialControls": false,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "completed",
+        "access_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 3,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "mode": "route",
+      "period": 2,
+      "initial": 253,
+      "denialControls": true,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "denied",
+        "completed",
+        "denied",
+        "access_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 3,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "mode": "route",
+      "period": 5,
+      "initial": 0,
+      "denialControls": false,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "completed",
+        "access_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 1,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "mode": "route",
+      "period": 5,
+      "initial": 0,
+      "denialControls": true,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "denied",
+        "completed",
+        "denied",
+        "access_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 1,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "mode": "route",
+      "period": 5,
+      "initial": 253,
+      "denialControls": false,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "completed",
+        "access_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 1,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "mode": "route",
+      "period": 5,
+      "initial": 253,
+      "denialControls": true,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "denied",
+        "completed",
+        "denied",
+        "access_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 1,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "mode": "mutating_write",
+      "period": 2,
+      "initial": 0,
+      "denialControls": false,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "completed",
+        "access_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 3,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "mode": "mutating_write",
+      "period": 2,
+      "initial": 0,
+      "denialControls": true,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "denied",
+        "completed",
+        "denied",
+        "access_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 3,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "mode": "mutating_write",
+      "period": 2,
+      "initial": 253,
+      "denialControls": false,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "completed",
+        "access_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 3,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "mode": "mutating_write",
+      "period": 2,
+      "initial": 253,
+      "denialControls": true,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "denied",
+        "completed",
+        "denied",
+        "access_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 3,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "mode": "mutating_write",
+      "period": 5,
+      "initial": 0,
+      "denialControls": false,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "completed",
+        "access_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 1,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "mode": "mutating_write",
+      "period": 5,
+      "initial": 0,
+      "denialControls": true,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "denied",
+        "completed",
+        "denied",
+        "access_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 1,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "mode": "mutating_write",
+      "period": 5,
+      "initial": 253,
+      "denialControls": false,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "completed",
+        "access_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 1,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "mode": "mutating_write",
+      "period": 5,
+      "initial": 253,
+      "denialControls": true,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "denied",
+        "completed",
+        "denied",
+        "access_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 1,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "mode": "invalid_read",
+      "period": 2,
+      "initial": 0,
+      "denialControls": false,
+      "knownSubtotal": 10,
+      "coordinate": null,
+      "completed": 2,
+      "outcomes": [
+        "completed",
+        "completed",
+        "access_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 5,
+      "traceEntries": 2
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "mode": "invalid_read",
+      "period": 2,
+      "initial": 0,
+      "denialControls": true,
+      "knownSubtotal": 10,
+      "coordinate": null,
+      "completed": 2,
+      "outcomes": [
+        "denied",
+        "completed",
+        "denied",
+        "completed",
+        "denied",
+        "access_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 5,
+      "traceEntries": 2
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "mode": "invalid_read",
+      "period": 2,
+      "initial": 253,
+      "denialControls": false,
+      "knownSubtotal": 10,
+      "coordinate": null,
+      "completed": 2,
+      "outcomes": [
+        "completed",
+        "completed",
+        "access_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 5,
+      "traceEntries": 2
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "mode": "invalid_read",
+      "period": 2,
+      "initial": 253,
+      "denialControls": true,
+      "knownSubtotal": 10,
+      "coordinate": null,
+      "completed": 2,
+      "outcomes": [
+        "denied",
+        "completed",
+        "denied",
+        "completed",
+        "denied",
+        "access_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 5,
+      "traceEntries": 2
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "mode": "invalid_read",
+      "period": 5,
+      "initial": 0,
+      "denialControls": false,
+      "knownSubtotal": 10,
+      "coordinate": null,
+      "completed": 2,
+      "outcomes": [
+        "completed",
+        "completed",
+        "access_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 2,
+      "traceEntries": 2
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "mode": "invalid_read",
+      "period": 5,
+      "initial": 0,
+      "denialControls": true,
+      "knownSubtotal": 10,
+      "coordinate": null,
+      "completed": 2,
+      "outcomes": [
+        "denied",
+        "completed",
+        "denied",
+        "completed",
+        "denied",
+        "access_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 2,
+      "traceEntries": 2
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "mode": "invalid_read",
+      "period": 5,
+      "initial": 253,
+      "denialControls": false,
+      "knownSubtotal": 10,
+      "coordinate": null,
+      "completed": 2,
+      "outcomes": [
+        "completed",
+        "completed",
+        "access_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 2,
+      "traceEntries": 2
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "mode": "invalid_read",
+      "period": 5,
+      "initial": 253,
+      "denialControls": true,
+      "knownSubtotal": 10,
+      "coordinate": null,
+      "completed": 2,
+      "outcomes": [
+        "denied",
+        "completed",
+        "denied",
+        "completed",
+        "denied",
+        "access_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 2,
+      "traceEntries": 2
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "mode": "internal",
+      "period": 2,
+      "initial": 0,
+      "denialControls": false,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "completed",
+        "internal_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 3,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "mode": "internal",
+      "period": 2,
+      "initial": 0,
+      "denialControls": true,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "denied",
+        "completed",
+        "denied",
+        "internal_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 3,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "mode": "internal",
+      "period": 2,
+      "initial": 253,
+      "denialControls": false,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "completed",
+        "internal_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 3,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "mode": "internal",
+      "period": 2,
+      "initial": 253,
+      "denialControls": true,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "denied",
+        "completed",
+        "denied",
+        "internal_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 3,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "mode": "internal",
+      "period": 5,
+      "initial": 0,
+      "denialControls": false,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "completed",
+        "internal_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 1,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "mode": "internal",
+      "period": 5,
+      "initial": 0,
+      "denialControls": true,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "denied",
+        "completed",
+        "denied",
+        "internal_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 1,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "mode": "internal",
+      "period": 5,
+      "initial": 253,
+      "denialControls": false,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "completed",
+        "internal_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 1,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "mode": "internal",
+      "period": 5,
+      "initial": 253,
+      "denialControls": true,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "denied",
+        "completed",
+        "denied",
+        "internal_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 1,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "mode": "boundary",
+      "period": 2,
+      "initial": 0,
+      "denialControls": false,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "completed",
+        "boundary_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 3,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "mode": "boundary",
+      "period": 2,
+      "initial": 0,
+      "denialControls": true,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "denied",
+        "completed",
+        "boundary_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 3,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "mode": "boundary",
+      "period": 2,
+      "initial": 253,
+      "denialControls": false,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "completed",
+        "boundary_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 3,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "mode": "boundary",
+      "period": 2,
+      "initial": 253,
+      "denialControls": true,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "denied",
+        "completed",
+        "boundary_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 3,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "mode": "boundary",
+      "period": 5,
+      "initial": 0,
+      "denialControls": false,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "completed",
+        "boundary_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 1,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "mode": "boundary",
+      "period": 5,
+      "initial": 0,
+      "denialControls": true,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "denied",
+        "completed",
+        "boundary_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 1,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "mode": "boundary",
+      "period": 5,
+      "initial": 253,
+      "denialControls": false,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "completed",
+        "boundary_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 1,
+      "traceEntries": 1
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "mode": "boundary",
+      "period": 5,
+      "initial": 253,
+      "denialControls": true,
+      "knownSubtotal": 6,
+      "coordinate": null,
+      "completed": 1,
+      "outcomes": [
+        "denied",
+        "completed",
+        "boundary_fault",
+        "latched_denial",
+        "latched_denial"
+      ],
+      "events": 1,
+      "traceEntries": 1
+    }
+  ],
+  "observedClt": null,
+  "physicalClt": null,
+  "fixedFormCredit": 0,
+  "newUniqueSemanticCoverage": 0,
+  "scope": "Pinned host MMIO routing and replacement fault session, toy byte registers, nominal event delivery after successful dispatch. Fault invalidates coordinate; no inferred access timestamps or rollback. No real devices, reset, IRQ or hardware timing."
+}

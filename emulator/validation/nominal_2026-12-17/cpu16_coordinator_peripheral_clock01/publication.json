@@ -1,0 +1,9 @@
+{
+  "status": "EXACT_ORIGINAL",
+  "gitBlob": "5049bb38450160358c8c91b77151433bcf25326b",
+  "sha256": "b725735b6177586aed2e051860408f334fa5d7e488c759ea1d67e436c5fca16d",
+  "bytes": 264338,
+  "manifestVerified": 44,
+  "localCRC": "PASS",
+  "localReplay": "EXACT PASS (new runner + LOWPOWER and WAI subclass regression)"
+}

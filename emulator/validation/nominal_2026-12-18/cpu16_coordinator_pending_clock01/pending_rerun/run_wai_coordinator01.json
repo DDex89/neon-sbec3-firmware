@@ -1,0 +1,1 @@
+{"counts": {"assertions": 4116, "cases": 168, "completed": 420, "deferred": 1, "fetch": 84, "frame_faults": 56, "masked": 27, "returned": 28, "vector_faults": 56, "waits": 532, "wakes": 84}, "newISAForms": 0, "observedClt": null, "physicalClt": null, "status": "PASS"}

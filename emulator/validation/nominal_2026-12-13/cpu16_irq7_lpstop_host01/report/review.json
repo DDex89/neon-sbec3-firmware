@@ -1,0 +1,24 @@
+{
+  "status": "DOCUMENTARY_PASS",
+  "assertions": 847,
+  "checks": {
+    "unique": 112,
+    "sample_oracle": 112,
+    "stale_count": 112,
+    "outcome": 112,
+    "trace": 112,
+    "memory": 112,
+    "final_state": 112,
+    "pair": 56,
+    "domain": 1,
+    "aggregate_outcomes": 1,
+    "aggregate_steps": 1,
+    "aggregate_pairs": 1,
+    "aggregate_stale": 1,
+    "aggregate_wake": 1,
+    "scope": 1
+  },
+  "cases": 112,
+  "pairs": 56,
+  "nativeSha256": "897943cb6471b8faf507e9d464015fd3533f9cc70b0e25fce701350a084f38bf"
+}

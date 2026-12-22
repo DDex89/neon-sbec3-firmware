@@ -1,0 +1,99 @@
+{
+  "id": "CPU16-NOMINAL-STACKDATA4-NATIVE-20261213",
+  "status": "PASS",
+  "firmwareRevision": "afa7bdb4043e2b3341a329a5c1bcca48dba3304e",
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "inputs": {
+    "core/cpu16.py": {
+      "bytes": 3471,
+      "sha256": "b4f2055a5c6beb8e3e8428bfd698806967778ee0251c32931803bf4dd173554b",
+      "gitBlob": "9da4a5068bda97cd35f7b0f7556c166edeee2085"
+    },
+    "core/cpu16sim.py": {
+      "bytes": 34604,
+      "sha256": "e25e892c6c3335bcdff2a11519dc8727e1ea3d53041223c1eaa7be21f888f479",
+      "gitBlob": "f5c4cfb51094d65720a95ce361888025dac3b65c"
+    },
+    "core/cpu16frames.py": {
+      "bytes": 5544,
+      "sha256": "ffd8ab86932565e82c53d6a0ee9687afcf5d64515006efd54a158621c511701a",
+      "gitBlob": "eb61ab99665496de6c06d94efd42b32c1cb49e58"
+    },
+    "core/cpu16_isa.json": {
+      "bytes": 61963,
+      "sha256": "21282fd2a52d9b0154bedbe3c6099a89894c5b79b00e6c7f53bca81b8a39d96f",
+      "gitBlob": "63f0b9ba88564ec65ea8768e58d8545180a14047"
+    },
+    "core/cpu16_stack_data_regression.py": {
+      "bytes": 6172,
+      "sha256": "eeb9d388e3f8b5b54dd4b969d232422e75e332639d2432eba299985c4fd9e7d9",
+      "gitBlob": "a397b38714d374b019da9c6362e67073b43eae14"
+    },
+    "selection.json": {
+      "bytes": 10525,
+      "sha256": "2e42776623e009ccaf284c41ebdf96634a3420150f9ca1e2c704ce4a8c194a54",
+      "gitBlob": "73683a42b5f4931427b776fa5925b281a630e020"
+    }
+  },
+  "runner": {
+    "bytes": 4195,
+    "sha256": "3bf637397842ee867cb8b7879c288f78b466337b94c575920b68a7b573973cc3",
+    "gitBlob": "68c95b0d9ee31bea7da50000b1561857a59984c2"
+  },
+  "forms": 4,
+  "priorForms": 760,
+  "overlap": 0,
+  "prospectiveCumulativeForms": 764,
+  "instructionSteps": 32768,
+  "nominalClt": 163840,
+  "fixtureTotalSteps": 40960,
+  "additionalControlSteps": 8192,
+  "completedByForm": [
+    {
+      "formId": "3708",
+      "completed": 8192,
+      "CPU": 4096,
+      "RawFrameCPU": 4096,
+      "nominalClt": 32768
+    },
+    {
+      "formId": "3709",
+      "completed": 8192,
+      "CPU": 4096,
+      "RawFrameCPU": 4096,
+      "nominalClt": 49152
+    },
+    {
+      "formId": "3718",
+      "completed": 8192,
+      "CPU": 4096,
+      "RawFrameCPU": 4096,
+      "nominalClt": 32768
+    },
+    {
+      "formId": "3719",
+      "completed": 8192,
+      "CPU": 4096,
+      "RawFrameCPU": 4096,
+      "nominalClt": 49152
+    }
+  ],
+  "additionalControls": [
+    {
+      "formId": "34",
+      "completed": 4096,
+      "CPU": 2048,
+      "RawFrameCPU": 2048
+    },
+    {
+      "formId": "35",
+      "completed": 4096,
+      "CPU": 2048,
+      "RawFrameCPU": 2048
+    }
+  ],
+  "newUniqueSemanticCoverage": 0,
+  "observedClt": null,
+  "physicalClt": null,
+  "scope": "Bounded synthetic ordinary stack data; multi-register controls excluded from fixed-form and nominal aggregate."
+}

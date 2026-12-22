@@ -1,0 +1,8 @@
+00 {'base': 246, 'raw-only': 0, 'absent': 0}
+17 {'base': 186, 'raw-only': 0, 'absent': 0}
+27 {'base': 202, 'raw-only': 0, 'absent': 0}
+37 {'base': 208, 'raw-only': 0, 'absent': 0}
+TOTAL 842 forms 261 mnemonics 4210 decoder comparisons PASS
+1684 single-step dispatch cases PASS
+64 word bit-mask cases PASS
+ISAINVENTORY8 PASS 64 640 dispatch smoke 1684

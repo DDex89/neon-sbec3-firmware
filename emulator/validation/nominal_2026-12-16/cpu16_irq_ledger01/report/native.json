@@ -1,0 +1,1 @@
+{"counts": {"assertions": 600, "denials": 80, "entries": 8, "entry_faults": 8, "mmio_faults": 48, "post_entry_completed": 24, "pre_entry_completed": 80, "scenarios": 64}, "newISAForms": 0, "observedClt": null, "physicalClt": null, "status": "PASS"}

@@ -1,0 +1,114 @@
+{
+  "id": "CPU16-NOMINAL-JUMPCALL7-NATIVE-20261213",
+  "status": "PASS",
+  "firmwareRevision": "afa7bdb4043e2b3341a329a5c1bcca48dba3304e",
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "inputs": {
+    "core/cpu16.py": {
+      "bytes": 3471,
+      "sha256": "b4f2055a5c6beb8e3e8428bfd698806967778ee0251c32931803bf4dd173554b",
+      "gitBlob": "9da4a5068bda97cd35f7b0f7556c166edeee2085"
+    },
+    "core/cpu16sim.py": {
+      "bytes": 34604,
+      "sha256": "e25e892c6c3335bcdff2a11519dc8727e1ea3d53041223c1eaa7be21f888f479",
+      "gitBlob": "f5c4cfb51094d65720a95ce361888025dac3b65c"
+    },
+    "core/cpu16frames.py": {
+      "bytes": 5544,
+      "sha256": "ffd8ab86932565e82c53d6a0ee9687afcf5d64515006efd54a158621c511701a",
+      "gitBlob": "eb61ab99665496de6c06d94efd42b32c1cb49e58"
+    },
+    "core/cpu16_isa.json": {
+      "bytes": 61963,
+      "sha256": "21282fd2a52d9b0154bedbe3c6099a89894c5b79b00e6c7f53bca81b8a39d96f",
+      "gitBlob": "63f0b9ba88564ec65ea8768e58d8545180a14047"
+    },
+    "core/cpu16_jump_call_regression.py": {
+      "bytes": 5135,
+      "sha256": "a84fee1493f8085c31542e33df981b3e4b69ef038485386add9e69c9cf8f0b77",
+      "gitBlob": "9638148a78dc6f233696c4d0976a633da1ae23ce"
+    },
+    "selection.json": {
+      "bytes": 10965,
+      "sha256": "37df18484b9d5037b6c83eaa0b202613872212ebc3978a4d2125ee4d80a6931b",
+      "gitBlob": "eaed6d99bbf55fe3e835987515f463158f3198cb"
+    }
+  },
+  "runner": {
+    "bytes": 3859,
+    "sha256": "517ec86103727d11f2912d076b646b1ce2303f2ac844adeae587c4c0a519b772",
+    "gitBlob": "330f729c429708b438127c862c5ea163d12d49d9"
+  },
+  "forms": 7,
+  "priorForms": 771,
+  "overlap": 0,
+  "prospectiveCumulativeForms": 778,
+  "instructionSteps": 1824,
+  "nominalClt": 17856,
+  "completedByForm": [
+    {
+      "formId": "4B",
+      "completed": 288,
+      "CPU": 144,
+      "RawFrameCPU": 144,
+      "nominalClt": 2304
+    },
+    {
+      "formId": "5B",
+      "completed": 288,
+      "CPU": 144,
+      "RawFrameCPU": 144,
+      "nominalClt": 2304
+    },
+    {
+      "formId": "6B",
+      "completed": 288,
+      "CPU": 144,
+      "RawFrameCPU": 144,
+      "nominalClt": 2304
+    },
+    {
+      "formId": "7A",
+      "completed": 96,
+      "CPU": 48,
+      "RawFrameCPU": 48,
+      "nominalClt": 576
+    },
+    {
+      "formId": "89",
+      "completed": 288,
+      "CPU": 144,
+      "RawFrameCPU": 144,
+      "nominalClt": 3456
+    },
+    {
+      "formId": "99",
+      "completed": 288,
+      "CPU": 144,
+      "RawFrameCPU": 144,
+      "nominalClt": 3456
+    },
+    {
+      "formId": "A9",
+      "completed": 288,
+      "CPU": 144,
+      "RawFrameCPU": 144,
+      "nominalClt": 3456
+    }
+  ],
+  "additionalControls": [
+    {
+      "formId": "27F7",
+      "completed": 864,
+      "CPU": 432,
+      "RawFrameCPU": 432
+    }
+  ],
+  "additionalControlSteps": 864,
+  "fixtureTotalSteps": 2688,
+  "observedClt": null,
+  "physicalClt": null,
+  "newUniqueSemanticCoverage": 0,
+  "scope": "Ordinary synthetic JMP/JSR and normal RTS; separate RTS controls excluded from selected aggregate."
+}

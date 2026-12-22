@@ -1,0 +1,2 @@
+{"accessFaults": 48, "assertions": 4464, "boundaryFaults": 16, "completed": 160, "decisions": 512, "denied": 112, "dispatchAttempts": 224, "events": 280, "internalFaults": 16, "latchedDenials": 160, "referenceClt": 832, "scenarios": 96, "traceEntries": 144, "untracedMutations": 48}
+MMIO_CLOCK_BINDING01 PASS

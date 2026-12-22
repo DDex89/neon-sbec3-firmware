@@ -1,0 +1,19 @@
+{
+  "status": "RECONSTRUCTED_PAYLOAD_VERIFIED",
+  "original": {
+    "name": "05_CPU16_PARTIAL_LEDGER01_NATIVE_20261216.zip",
+    "gitBlob": "438dc66d2c2c1f22dd3c2d7dde8f85886cf2af10",
+    "sha256": "30590c14832ee5f45976917703efeb66d6259d6886de997073c93e37c500cbe5",
+    "publication": "OPEN"
+  },
+  "archive": {
+    "path": "validation/nominal_2026-12-16/cpu16_partial_ledger01/reconstructed_archive/05_CPU16_PARTIAL_LEDGER01_NATIVE_20261216_RECONSTRUCTED.zip",
+    "gitBlob": "fd46965e8291ad707095b55a42cada363a9cb0bd",
+    "sha256": "fdc667faded72d24df243c8aabd8db8ab95a2946e72632e1437a016562867690",
+    "bytes": 132173,
+    "memberCount": 12,
+    "manifestVerified": 11,
+    "originalManifestBlob": "6c0f09bad2ead162a7bdd6e60d3ea3de82e7f7f9"
+  },
+  "note": "All member bytes match original manifest; rebuilt STORE container, not original ZIP."
+}

@@ -1,0 +1,2485 @@
+{
+ "schema": 1,
+ "date": "2026-12-22",
+ "source": {
+  "repository": "DDex89/ECU-Test-Bench",
+  "branch": "ecu/05-cpu16-emulator",
+  "commit": "a9c9e3f621c5977293c4e220632c9392f3a44b59",
+  "merge_base": "fa9b5a5415a9fcae7c3b07ec84371bb3f1ae2f42"
+ },
+ "method": "files changed on the branch since its merge base, copied (or three-way merged with main) into the new layout; bench-only files stay on the bench branch",
+ "left_in_bench": [],
+ "files": [
+  {
+   "source_path": "validation/nominal_2026-12-12/cpu16_mmio_fault_requal01/PRIMARY_PUBLICATION_COMPLETE.md",
+   "source_blob": "5303940cb3a1a6cc6e61f0d9c77cccdd59358722",
+   "destination": "emulator/validation/nominal_2026-12-12/cpu16_mmio_fault_requal01/PRIMARY_PUBLICATION_COMPLETE.md",
+   "action": "taken from branch",
+   "sha256": "54e333f8957e7312f290091d9a739e7ba54bcd8db5f058cb8528e1213dbaa28e"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-12/cpu16_mmio_fault_requal01/report/SHA256SUMS.txt",
+   "source_blob": "1abbf24ba522aac990690f8c4a25563a0cf6a599",
+   "destination": "emulator/validation/nominal_2026-12-12/cpu16_mmio_fault_requal01/report/SHA256SUMS.txt",
+   "action": "taken from branch",
+   "sha256": "8e10f8c98cf2c2994867ab32e0e80e09bb23486384dafefe03272e06a90f7c28"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-12/cpu16_mmio_fault_requal01/report/exitcode.txt",
+   "source_blob": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56",
+   "destination": "emulator/validation/nominal_2026-12-12/cpu16_mmio_fault_requal01/report/exitcode.txt",
+   "action": "taken from branch",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-12/cpu16_mmio_fault_requal01/report/launcher.log",
+   "source_blob": "cb4baa103c95beaf83ce64386b900560ce0d547a",
+   "destination": "emulator/validation/nominal_2026-12-12/cpu16_mmio_fault_requal01/report/launcher.log",
+   "action": "taken from branch",
+   "sha256": "eb47fdeb3291be515e86992d65cd61ee29b30ba557ba05d0ce990bc0e8101e39"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-12/cpu16_mmio_fault_requal01/report/native.json",
+   "source_blob": "b1ab43afea3b60734f9fc9a711f1b1eafe8ce12c",
+   "destination": "emulator/validation/nominal_2026-12-12/cpu16_mmio_fault_requal01/report/native.json",
+   "action": "taken from branch",
+   "sha256": "f2a73c38cd47b3148db23609997ca47b7e942397a623ce8cd487f386e3b8c283"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_ccrtransfer6/RESULT.md",
+   "source_blob": "2b01e8dd275e0b4f2c838512758d3e4257913de1",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_ccrtransfer6/RESULT.md",
+   "action": "taken from branch",
+   "sha256": "f70d49dec0d8136bdbd6af8eece4eeb3e24544c8bde0c4b4eae3103aef956dbc"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_ccrtransfer6/SHA256SUMS.txt",
+   "source_blob": "c4c95b5bf26890af7240caa04e1844a31a980f52",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_ccrtransfer6/SHA256SUMS.txt",
+   "action": "taken from branch",
+   "sha256": "04c44527bb0574b7851e6d845014b59ea19c764afca458b096ae9744e3406e83"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_ccrtransfer6/original_archive/05_CPU16_CCRTRANSFER6_NATIVE_20261213.zip",
+   "source_blob": "2a52bd3f672e367ece7bf661a1b23c20f7228fdc",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_ccrtransfer6/original_archive/05_CPU16_CCRTRANSFER6_NATIVE_20261213.zip",
+   "action": "taken from branch",
+   "sha256": "1fee0edf5281754a66a0e5dfcb365d30ea6a0bfc7dc2e3f9bb3e8dcaad9d41f8"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_ccrtransfer6/report/ccrtransfer6.json",
+   "source_blob": "fc37bde66c969fd2428f305838f1d25ef69e92eb",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_ccrtransfer6/report/ccrtransfer6.json",
+   "action": "taken from branch",
+   "sha256": "3435cc5523264a892d088740ccb79190dc1042a8e6a235ef5bab0553b353fd3c"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_ccrtransfer6/report/exitcode.txt",
+   "source_blob": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_ccrtransfer6/report/exitcode.txt",
+   "action": "taken from branch",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_ccrtransfer6/report/launcher.log",
+   "source_blob": "bc361f0545d5e45b6e7fff58116115a5c5aaf143",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_ccrtransfer6/report/launcher.log",
+   "action": "taken from branch",
+   "sha256": "a3fff2bf11321f8073b8376a496837c6506bf896950fffe659012b52d1850e4f"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_ccrtransfer6/run_ccrtransfer6.py",
+   "source_blob": "2829ba06654020668a00e69ae84bcbbd7ab669f0",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_ccrtransfer6/run_ccrtransfer6.py",
+   "action": "taken from branch",
+   "sha256": "8f845c105a1d9da74240eebd0f8200b80a137b7f07aac50e4e37fcd27a021579"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_ccrtransfer6/selection.json",
+   "source_blob": "b25e7a7f1e3e32229e0e685d1890a52425502fbb",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_ccrtransfer6/selection.json",
+   "action": "taken from branch",
+   "sha256": "97752de3cc504fc989e4cf46fcbe233e812531ff8e0fc08a9e05f867409b5c0e"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_dspstack2/RESULT.md",
+   "source_blob": "e93ce7ae2dfaa15f3245ef1272e662de68807af7",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_dspstack2/RESULT.md",
+   "action": "taken from branch",
+   "sha256": "bcf75b7abaf1f44eaf78f4952f509cd6d017f2a17327eae5583f3f3118abe9b4"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_dspstack2/SHA256SUMS.txt",
+   "source_blob": "98742eb17df1982f07913c2dd7c4b578297ba657",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_dspstack2/SHA256SUMS.txt",
+   "action": "taken from branch",
+   "sha256": "d7e81f88cc3ec1de02fe198cbf67e5b4f5454e85bda2728b6c8f53e3b043bb43"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_dspstack2/original_archive/05_CPU16_DSPSTACK2_NATIVE_20261213.zip",
+   "source_blob": "461a22100581adcc127ce6758cd88f6180dc212b",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_dspstack2/original_archive/05_CPU16_DSPSTACK2_NATIVE_20261213.zip",
+   "action": "taken from branch",
+   "sha256": "92fb7108b9775b1aa2cf66e301768cdea4ff32cf60036c10119f29f4915ca379"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_dspstack2/report/dspstack2.json",
+   "source_blob": "1e98d39770376ffb203f668f90423a5a630d9c00",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_dspstack2/report/dspstack2.json",
+   "action": "taken from branch",
+   "sha256": "e176b995ba4ec69b009b564d3d188cd687ac5c0fe053dcc611ef2b4ca22fa476"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_dspstack2/report/exitcode.txt",
+   "source_blob": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_dspstack2/report/exitcode.txt",
+   "action": "taken from branch",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_dspstack2/report/launcher.log",
+   "source_blob": "87bc16499fbc8686a1f35d6d11a637922c1f6531",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_dspstack2/report/launcher.log",
+   "action": "taken from branch",
+   "sha256": "7aeb7a9f21e3ba6124b84cca604421333d9ac02456eb3de0c04ed98150bf5320"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_dspstack2/run_dspstack2.py",
+   "source_blob": "f811c018b67c91ac727b73e846a0795d4805a1d5",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_dspstack2/run_dspstack2.py",
+   "action": "taken from branch",
+   "sha256": "259cc1d54b129a3673d2620c5a744704adde6f34d66a2616c199a3c0b291b3c6"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_dspstack2/selection.json",
+   "source_blob": "f049c884a03c35e94a77543b52ff5f11d43699c6",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_dspstack2/selection.json",
+   "action": "taken from branch",
+   "sha256": "5c08a892588c5047a7fa14fdf09b9a771256507a9011ecd2f515b2ac1ca8fc92"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_dspstate6/RESULT.md",
+   "source_blob": "3353c47e965f857f0d41e8f9c26b2c945ede643f",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_dspstate6/RESULT.md",
+   "action": "taken from branch",
+   "sha256": "e71b751f992b808d30afa98014ffa47c030023ff740e19d05ca47fbfe38c57ab"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_dspstate6/SHA256SUMS.txt",
+   "source_blob": "e9ee1aa5012189e96dc9960b08c083c0abd00e6a",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_dspstate6/SHA256SUMS.txt",
+   "action": "taken from branch",
+   "sha256": "4d935267620bfba693ca6e0791300d071642e414235960a0c1217e815929b5b5"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_dspstate6/original_archive/05_CPU16_DSPSTATE6_NATIVE_20261213.zip",
+   "source_blob": "807030f992a21eca6ac5ac27b7f4a77008994478",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_dspstate6/original_archive/05_CPU16_DSPSTATE6_NATIVE_20261213.zip",
+   "action": "taken from branch",
+   "sha256": "c5a61559d7341676e9e846a6295cc318f3d958b3e7548f72b2af9d5db5e8730c"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_dspstate6/report/dspstate6.json",
+   "source_blob": "a2240bb488a3dc35b95826b9f1b02d03926ea169",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_dspstate6/report/dspstate6.json",
+   "action": "taken from branch",
+   "sha256": "3e7bbb4c7e11f65e8bfa232b097d4be6290df35c2f44ec7b1c2545867ccfc170"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_dspstate6/report/exitcode.txt",
+   "source_blob": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_dspstate6/report/exitcode.txt",
+   "action": "taken from branch",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_dspstate6/report/launcher.log",
+   "source_blob": "ea64c1c6d5184dd27d7a81d717f89db05dfe2a1f",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_dspstate6/report/launcher.log",
+   "action": "taken from branch",
+   "sha256": "9dc7b9ec58d4bb6975ce1600303683b78cfe0bbb06256e3e2347e226428b4a66"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_dspstate6/run_dspstate6.py",
+   "source_blob": "f6b79118ab2a083b9073399e003b3715e0821649",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_dspstate6/run_dspstate6.py",
+   "action": "taken from branch",
+   "sha256": "7ddf2eacafc1ddeb3896de99730813f56ecfff8c54635ba2a896f7ce922c556c"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_dspstate6/selection.json",
+   "source_blob": "56f5e40a5bfb1fb832c95051038e05abed779b8b",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_dspstate6/selection.json",
+   "action": "taken from branch",
+   "sha256": "9d2909abcc6518780bfbaffd2e9e1f713bd9e1d5d7e09eee03b45e2b4cccb910"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_fixed_handoff01/handoff.json",
+   "source_blob": "b1effc38c4142bbbd501e9f9f88a579ba850ad41",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_fixed_handoff01/handoff.json",
+   "action": "taken from branch",
+   "sha256": "505170d2a7a0d6964ebfd83997a58d82bf33eb807e2bce594c130ed70d2421d1"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_frames3/RESULT.md",
+   "source_blob": "cb2306563b4d03f60f44c89d7bae3238f81a5c62",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_frames3/RESULT.md",
+   "action": "taken from branch",
+   "sha256": "bf959f83bc7d1d19094227ee7662ffed5be6c04999b7fa5b9c932d44ddc559b2"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_frames3/SHA256SUMS.txt",
+   "source_blob": "f5f0ce9f4de23e81f1e2f9312e624aad1bd41ffb",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_frames3/SHA256SUMS.txt",
+   "action": "taken from branch",
+   "sha256": "85a2372de90ad387ce6a3076ecaf8c62f6eae3aef2734a07ed224aa60fbfdb71"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_frames3/original_archive/05_CPU16_FRAMES3_NATIVE_20261213.zip",
+   "source_blob": "916f2c7a85623cde798fe4aedefa21ede6125178",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_frames3/original_archive/05_CPU16_FRAMES3_NATIVE_20261213.zip",
+   "action": "taken from branch",
+   "sha256": "06fc186b2db4bffa9e2baf9aac991e4cccc77fba2e632e500a58d9e5becdb27e"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_frames3/report/exitcode.txt",
+   "source_blob": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_frames3/report/exitcode.txt",
+   "action": "taken from branch",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_frames3/report/frames3.json",
+   "source_blob": "1cf0543638f8886a0ba694c263f2853d0e66ab08",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_frames3/report/frames3.json",
+   "action": "taken from branch",
+   "sha256": "45b7afa0b16961ced62eef33476496137d4ff8cfb368468f23da8f1738b8a9fd"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_frames3/report/launcher.log",
+   "source_blob": "127cda7652df6898ce074dd344236e7ebf2bb74b",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_frames3/report/launcher.log",
+   "action": "taken from branch",
+   "sha256": "5f7dab8c4df8bb76ce88fd366b0b1dd8571113684854155e2d51bd0fe23925d3"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_frames3/run_frames3.py",
+   "source_blob": "5281c7a2e8d22c5c7ea8ce474e55d125b5011b54",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_frames3/run_frames3.py",
+   "action": "taken from branch",
+   "sha256": "5c23296d7810319311cc5c5025e0d611421c3adfa66a49677cf007eccaa5ddcf"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_frames3/selection.json",
+   "source_blob": "575259a127984d12b0b1e73fa782d0810239745a",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_frames3/selection.json",
+   "action": "taken from branch",
+   "sha256": "6826f531154d2705a2ef578b270f85ab2c35e630442f6cfe68d4fa9b3ecdd0da"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_gapdata9/PUBLICATION_COMPLETE.md",
+   "source_blob": "f5123b002302dd2768a48d18befd46c54c8991c5",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_gapdata9/PUBLICATION_COMPLETE.md",
+   "action": "taken from branch",
+   "sha256": "61baff429e54c51238715beb7b27727a2d338a6c8075d14f152d3ad616cef069"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_gapdata9/RESULT.md",
+   "source_blob": "aeaf0325dc518e6a778ef473ea120e3e2ef8c770",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_gapdata9/RESULT.md",
+   "action": "taken from branch",
+   "sha256": "7bd194020e731b54ab21390aa10c4adc073d9ca6c0cca14aa76b70e6347f97e0"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_gapdata9/SHA256SUMS.txt",
+   "source_blob": "d88acc0e40bbc37122bffa9d0ee34f2560c88302",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_gapdata9/SHA256SUMS.txt",
+   "action": "taken from branch",
+   "sha256": "7f723c3805940e6507ffa4bf034b9def9780bc7d324857ccfc908cf52e289736"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_gapdata9/original_archive/05_CPU16_GAPDATA9_NATIVE_20261213.zip",
+   "source_blob": "d88913011c02f08a544c9a056f65e189bf1a08a8",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_gapdata9/original_archive/05_CPU16_GAPDATA9_NATIVE_20261213.zip",
+   "action": "taken from branch",
+   "sha256": "f42283ccaa7d4869eb7832ad1c7e7d00fdac6638851ecc0ea3231d506e794e47"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_gapdata9/report/exitcode.txt",
+   "source_blob": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_gapdata9/report/exitcode.txt",
+   "action": "taken from branch",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_gapdata9/report/gapdata9.json",
+   "source_blob": "0a39b7a28fc0250545280682a94ba4051e9d8a97",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_gapdata9/report/gapdata9.json",
+   "action": "taken from branch",
+   "sha256": "f62c1cefcb3bf5f4bed27a028f9a7b0f123d7793d993d76aeb7a184abd8b7c00"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_gapdata9/report/launcher.log",
+   "source_blob": "6b34d5f6d52d5dde547686cdcaeb2466144ead73",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_gapdata9/report/launcher.log",
+   "action": "taken from branch",
+   "sha256": "b38852efd4e4aaf1590cc4c7f5359f7a5c2c660b41bb0fd47686a073e9c551eb"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_gapdata9/report/review.json",
+   "source_blob": "33a5371500638c9defa55fd224fe52802894c87b",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_gapdata9/report/review.json",
+   "action": "taken from branch",
+   "sha256": "148c1b759f1db0446f429b88d73f6872a0639b42adc4a3bc38aa7977cee1af61"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_gapdata9/run_gapdata9.py",
+   "source_blob": "844078a63024d8d2f1413fdbbc385c4c9f068fd1",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_gapdata9/run_gapdata9.py",
+   "action": "taken from branch",
+   "sha256": "de87e5f472ef468cc6e7f554dec44b21dbc071e46361fbce377c01c077631edb"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_gapdata9/selection.json",
+   "source_blob": "11cd7ecde483eb39d1b1065f620bf8dd0425c69e",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_gapdata9/selection.json",
+   "action": "taken from branch",
+   "sha256": "3707a593817448501d0e3c4281cde10ee002e17403a27ec4500ab732e8a89457"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_irq7_lpstop_host01/REFERENCE_BOUNDARY.md",
+   "source_blob": "458f9952d26fe42c065f1b1ae61e3850548aa87a",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_irq7_lpstop_host01/REFERENCE_BOUNDARY.md",
+   "action": "taken from branch",
+   "sha256": "6d8579fc7291f553bcf762703e5be9111ce2c26cd3fcb069ff25b1a4de0d9b70"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_irq7_lpstop_host01/RESULT.md",
+   "source_blob": "be7fdc253f5d841dfecd0663e197286dccad7a42",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_irq7_lpstop_host01/RESULT.md",
+   "action": "taken from branch",
+   "sha256": "38580b444dabf13299587ffddc9880f24a7d90cb71faf5551351acbc00bac3f0"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_irq7_lpstop_host01/SHA256SUMS.txt",
+   "source_blob": "bfa679cb5399a3a725917bcbed4805fcf2a30d34",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_irq7_lpstop_host01/SHA256SUMS.txt",
+   "action": "taken from branch",
+   "sha256": "7e561b983c926d3d40c04a438ec44e0ef9956e222786041b4b2aa36b6948fa58"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_irq7_lpstop_host01/SOURCE_SHA256SUMS.txt",
+   "source_blob": "bf5f66db22289396000daf4ce7a052586519cd6e",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_irq7_lpstop_host01/SOURCE_SHA256SUMS.txt",
+   "action": "taken from branch",
+   "sha256": "b2ba1dd8e1be108e11fbbf6f2f4be384f0300ec7afe4508558f0c6accb3b2b10"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_irq7_lpstop_host01/original_archive/05_CPU16_IRQ7_LPSTOP_HOST01_20261213.zip",
+   "source_blob": "13b8abaef0615a8aaab2bb7b04ec342dfa4d6da8",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_irq7_lpstop_host01/original_archive/05_CPU16_IRQ7_LPSTOP_HOST01_20261213.zip",
+   "action": "taken from branch",
+   "sha256": "3574f31a38f3daee0858292cdb378b4b9bc12bfe84e2f35410d69bc17facdacf"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_irq7_lpstop_host01/report/exitcode.txt",
+   "source_blob": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_irq7_lpstop_host01/report/exitcode.txt",
+   "action": "taken from branch",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_irq7_lpstop_host01/report/launcher.log",
+   "source_blob": "8bd455e87d97bef2c05a8d76ed78ba58bb87ee0d",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_irq7_lpstop_host01/report/launcher.log",
+   "action": "taken from branch",
+   "sha256": "916c2cccd273260babccd09e6f8b10893936473b8cb8b27e5f3282ae28f6b241"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_irq7_lpstop_host01/report/native.json",
+   "source_blob": "3723533ddcde38f31f71998bf37cd0fe7b0b84d0",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_irq7_lpstop_host01/report/native.json",
+   "action": "taken from branch",
+   "sha256": "897943cb6471b8faf507e9d464015fd3533f9cc70b0e25fce701350a084f38bf"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_irq7_lpstop_host01/report/review.json",
+   "source_blob": "8114093bce162c7ca22939a4ec9f4dce2ae5874d",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_irq7_lpstop_host01/report/review.json",
+   "action": "taken from branch",
+   "sha256": "3bbcfea7c276845216548390c43869527ca75ce8ca9d969dcba9144b28bf9d0d"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_irq7_lpstop_host01/report/review.log",
+   "source_blob": "08910ccbc32af6b786035ef87d002dc11f9f716c",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_irq7_lpstop_host01/report/review.log",
+   "action": "taken from branch",
+   "sha256": "be88d0a79d49980e20cc78f413de80c6731be2526a557728666dcc9095eb3b2e"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_irq7_lpstop_host01/review_irq7_lpstop.py",
+   "source_blob": "f4b5bfce0c372956aa0e714a0f0f9f03469d5b90",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_irq7_lpstop_host01/review_irq7_lpstop.py",
+   "action": "taken from branch",
+   "sha256": "2040458ce7a064aff5a5b747bd35e1683d3b19c0d09ab684472a272ff1ed1b36"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_irq7_lpstop_host01/run_irq7_lpstop.py",
+   "source_blob": "fe996fb0bd23fae93dcb6cce781d9293c1a3d95d",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_irq7_lpstop_host01/run_irq7_lpstop.py",
+   "action": "taken from branch",
+   "sha256": "e5bc2f7c8c89643c291d5373d1e175677ca11063a896974ca5a8277e4e5a6173"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_isainventory8/RESULT.md",
+   "source_blob": "43374a58a43ff4909597a950f19aefccac97c6a6",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_isainventory8/RESULT.md",
+   "action": "taken from branch",
+   "sha256": "886ef2598f7df34c3d2ecba604fbc7e12de124b8cdaca1f897f5a1e00b4fe7b1"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_isainventory8/SHA256SUMS.txt",
+   "source_blob": "8744e32e85a7a98cf306e1dc52584dd6c2981ee4",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_isainventory8/SHA256SUMS.txt",
+   "action": "taken from branch",
+   "sha256": "efa072f6349f63b2d4bdc0314beee2001744cbf8c989dda900d27f4293f5ff12"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_isainventory8/original_archive/05_CPU16_ISAINVENTORY8_NATIVE_20261214.zip",
+   "source_blob": "91f8814ba5b8835c7f4c5b22b46f6fe11f99d839",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_isainventory8/original_archive/05_CPU16_ISAINVENTORY8_NATIVE_20261214.zip",
+   "action": "taken from branch",
+   "sha256": "3406f7c437a7436194d59bae921451d1f49a4f3c4e8252a5c97436e9a1241f3f"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_isainventory8/original_archive/05_CPU16_ISAINVENTORY8_PUBLICATION_20261214.zip",
+   "source_blob": "212f07364cfb00295a9453d18d08de4ea410d6ea",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_isainventory8/original_archive/05_CPU16_ISAINVENTORY8_PUBLICATION_20261214.zip",
+   "action": "taken from branch",
+   "sha256": "dd3c997a94e21e0bb8dba51c52cdc2258a448b62821458410110880d61e2e40e"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_isainventory8/report/exitcode.txt",
+   "source_blob": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_isainventory8/report/exitcode.txt",
+   "action": "taken from branch",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_isainventory8/report/isainventory8.json",
+   "source_blob": "62fce9767265f5287331de34a626964e0890fed8",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_isainventory8/report/isainventory8.json",
+   "action": "taken from branch",
+   "sha256": "6579664784b6cef0b0ebf0f4c30d4352fa12e700b7948d0611a02b82eb0625b8"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_isainventory8/report/launcher.log",
+   "source_blob": "1fcaf5c88c4c599fa4436b94daa421d0a9f9d8bc",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_isainventory8/report/launcher.log",
+   "action": "taken from branch",
+   "sha256": "fd4a2e2f6250f42cb5336cdc8188ba3e11ccdbc55ccbb1f9276698a8337647fe"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_isainventory8/run_isainventory8.py",
+   "source_blob": "e48b3e479e8c516523877d50d8366a4dda8943ac",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_isainventory8/run_isainventory8.py",
+   "action": "taken from branch",
+   "sha256": "3c89b810d4197274241473973c89e82de6f7afc18143df9348c95f3660c1a1a1"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_isainventory8/selection.json",
+   "source_blob": "0bae4c1f580adec32df6e44901850ef8da16d6c3",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_isainventory8/selection.json",
+   "action": "taken from branch",
+   "sha256": "d322d85db54e9c2d56996ee8e1f99117025b88cb602824b2ac8780959a798664"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_jumpcall7/RESULT.md",
+   "source_blob": "74a0d6c642bc021a0fac2cc593a6e35eba282318",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_jumpcall7/RESULT.md",
+   "action": "taken from branch",
+   "sha256": "a73c46977b424d9ecb6dd05c8f3c4ca2b03ec15bd9ac498abae18b80cfaf49d5"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_jumpcall7/SHA256SUMS.txt",
+   "source_blob": "01211838026a8048ba1c394d4ac8cd80fee4a7f3",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_jumpcall7/SHA256SUMS.txt",
+   "action": "taken from branch",
+   "sha256": "9e6e24896d0ff5bdd7049b5ef4cfad46801f8a27b265214d3bc47aab0ace7377"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_jumpcall7/original_archive/05_CPU16_JUMPCALL7_NATIVE_20261213.zip",
+   "source_blob": "3193353f7d898123cf1a81a4676dc1944a3f2bc2",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_jumpcall7/original_archive/05_CPU16_JUMPCALL7_NATIVE_20261213.zip",
+   "action": "taken from branch",
+   "sha256": "6a21909b707617adaaa63f7483cab22b9a194a33bcb7e6339757c4492aab58ba"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_jumpcall7/report/exitcode.txt",
+   "source_blob": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_jumpcall7/report/exitcode.txt",
+   "action": "taken from branch",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_jumpcall7/report/jumpcall7.json",
+   "source_blob": "bd75387a9bd103ba8ba629cd169372d51e81738d",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_jumpcall7/report/jumpcall7.json",
+   "action": "taken from branch",
+   "sha256": "e1219f414c6d6ecebb5879d4995196ee51ab1ea52d70e7db30a0b08411f9b3e3"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_jumpcall7/report/launcher.log",
+   "source_blob": "1f1df2e8490c8aa5ac4b8711702d57c429db63ed",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_jumpcall7/report/launcher.log",
+   "action": "taken from branch",
+   "sha256": "c9aedcc2c4c502eafa932d6942d74cb61fa205e5469f26f65462c9f67dc182a4"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_jumpcall7/run_jumpcall7.py",
+   "source_blob": "330f729c429708b438127c862c5ea163d12d49d9",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_jumpcall7/run_jumpcall7.py",
+   "action": "taken from branch",
+   "sha256": "517ec86103727d11f2912d076b646b1ce2303f2ac844adeae587c4c0a519b772"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_jumpcall7/selection.json",
+   "source_blob": "eaed6d99bbf55fe3e835987515f463158f3198cb",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_jumpcall7/selection.json",
+   "action": "taken from branch",
+   "sha256": "37df18484b9d5037b6c83eaa0b202613872212ebc3978a4d2125ee4d80a6931b"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_mac1/RESULT.md",
+   "source_blob": "6842767d17285c32f00298ffdeed579e78320f99",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_mac1/RESULT.md",
+   "action": "taken from branch",
+   "sha256": "0fda17e146aab58209f895ad1056595640f06306e669ec2e74ebaf7499a8e1d2"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_mac1/SHA256SUMS.txt",
+   "source_blob": "f8d6c559dbf823b19604e12237077a257f1f1f5c",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_mac1/SHA256SUMS.txt",
+   "action": "taken from branch",
+   "sha256": "96ee0557ceb99e645987dc690e8e2ead8b8e3be3314996b50762f3af81e89a02"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_mac1/original_archive/05_CPU16_MAC1_NATIVE_20261213.zip",
+   "source_blob": "6a302876312b1b65381159ac8da53c0275c962b7",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_mac1/original_archive/05_CPU16_MAC1_NATIVE_20261213.zip",
+   "action": "taken from branch",
+   "sha256": "721f3c21c54f3b40141804c461fe04b7aee8d30a1ae108742021527cc3037e82"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_mac1/report/exitcode.txt",
+   "source_blob": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_mac1/report/exitcode.txt",
+   "action": "taken from branch",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_mac1/report/launcher.log",
+   "source_blob": "cf584e79ce35aad7a6bb0b10ff1317b16627f30e",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_mac1/report/launcher.log",
+   "action": "taken from branch",
+   "sha256": "6b74770b3c74bb27b353f942ee2f44f76b32bf1f0c4340094a0afe1e2c990e77"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_mac1/report/mac1.json",
+   "source_blob": "94e970f94b9feef322cb5b2d3660042e91cd81ae",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_mac1/report/mac1.json",
+   "action": "taken from branch",
+   "sha256": "906ec18ed40ec138b4f63e908b8aae8379ca9b6354805524208e490c1cbc5296"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_mac1/run_mac1.py",
+   "source_blob": "831e65ab5a27ac2e8e88e06bdb01edb4380f884e",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_mac1/run_mac1.py",
+   "action": "taken from branch",
+   "sha256": "637b9446000076df55be66a0470b7fbd786e446df92924a412713fa176251f6d"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_mac1/selection.json",
+   "source_blob": "fe559b8880ff6119736345e507b297f603378e4a",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_mac1/selection.json",
+   "action": "taken from branch",
+   "sha256": "d69c9388ece843b0f28dbd7a634107a8aa43c7d39ebad5f426ce69b5fad2778c"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_relbranch4/RESULT.md",
+   "source_blob": "3d9032f0d783630fcc640fb34bd824f9f4223d56",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_relbranch4/RESULT.md",
+   "action": "taken from branch",
+   "sha256": "f5b8e181c5ad9bdb50cac9b1cce2af4d5430d8c3be2a6c2756110d12d55626e2"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_relbranch4/SHA256SUMS.txt",
+   "source_blob": "7341a31fb94dc76e9929e763fa68f43ca52ed337",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_relbranch4/SHA256SUMS.txt",
+   "action": "taken from branch",
+   "sha256": "d8d75209d2ecf8d5eaa7e4a580ebecba8a1245847a28b05ad482387c50f1f771"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_relbranch4/original_archive/05_CPU16_RELBRANCH4_NATIVE_20261213.zip",
+   "source_blob": "b50a57cb328a9e26d9bdc0a953fdc5aeef9b0d36",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_relbranch4/original_archive/05_CPU16_RELBRANCH4_NATIVE_20261213.zip",
+   "action": "taken from branch",
+   "sha256": "b14e33959d3dfe90f07645722aaf8149d8462a19bf506d0f20320a7014f9e5ed"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_relbranch4/report/exitcode.txt",
+   "source_blob": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_relbranch4/report/exitcode.txt",
+   "action": "taken from branch",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_relbranch4/report/launcher.log",
+   "source_blob": "170fdc9db9d9d00b84388474c2fce0bd3b63f999",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_relbranch4/report/launcher.log",
+   "action": "taken from branch",
+   "sha256": "31a3b435440373219c6d79bce855ca03726fe39525a05de775343146938ccea5"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_relbranch4/report/relbranch4.json",
+   "source_blob": "457d605c644120f264a62e74c32761f8982e24d2",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_relbranch4/report/relbranch4.json",
+   "action": "taken from branch",
+   "sha256": "5fd5c4a22ebbcdcf9cb684cf850d1f14e077c95c76d17be61e1ab894086f46a3"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_relbranch4/run_relbranch4.py",
+   "source_blob": "30e40aa4e0743fa87c7100bfa006159474cb9322",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_relbranch4/run_relbranch4.py",
+   "action": "taken from branch",
+   "sha256": "f197de6387baa5200bce30540832528acc32e96290ae2f6535ca6f360091f59a"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_relbranch4/selection.json",
+   "source_blob": "8e2b1a12d617b8f222f83f88ef79b8e2915dc9c8",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_relbranch4/selection.json",
+   "action": "taken from branch",
+   "sha256": "dc2d1f63636c1b39e56d2817cafe9019372b42d03fbf1ffbfcde54ec2cf40f4c"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_stackdata4/RESULT.md",
+   "source_blob": "fd7c2d059e51e725b1799b284936d81720e8809a",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_stackdata4/RESULT.md",
+   "action": "taken from branch",
+   "sha256": "0d920ceccb80dbd53f896815cd5deea990a9c1c21871e9226cc0597200d1e316"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_stackdata4/SHA256SUMS.txt",
+   "source_blob": "a462cf93e8394f2b2570377abaa121ab61b4aee0",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_stackdata4/SHA256SUMS.txt",
+   "action": "taken from branch",
+   "sha256": "3835dbe9dedee0b60163201939d2ed6142e2a3629a20bf3d3ec8b7ce8ba0a486"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_stackdata4/original_archive/05_CPU16_STACKDATA4_NATIVE_20261213.zip",
+   "source_blob": "14bb53b07e04f37f6db8144af06b99e175913089",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_stackdata4/original_archive/05_CPU16_STACKDATA4_NATIVE_20261213.zip",
+   "action": "taken from branch",
+   "sha256": "8b302fed661ea732c2b6789debdf1a81c0fa304d663b56b3755e7c38a4d1953d"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_stackdata4/report/exitcode.txt",
+   "source_blob": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_stackdata4/report/exitcode.txt",
+   "action": "taken from branch",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_stackdata4/report/launcher.log",
+   "source_blob": "e2d8ebf71dab5c4c4d867985e0cef526cff4e4c6",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_stackdata4/report/launcher.log",
+   "action": "taken from branch",
+   "sha256": "8905b38d9c5215a00d829ba2d7e21ead1c2c117f05586ecd7bf99afc2ae0ac32"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_stackdata4/report/stackdata4.json",
+   "source_blob": "c699a6e0ec129a8b20ad0cfbc7689d7a36fc4b8d",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_stackdata4/report/stackdata4.json",
+   "action": "taken from branch",
+   "sha256": "7c7a9ed5dfaac8d5020198add8f3fc169f8ab42e0defbbe5a8a1ac72b55f66b9"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_stackdata4/run_stackdata4.py",
+   "source_blob": "68c95b0d9ee31bea7da50000b1561857a59984c2",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_stackdata4/run_stackdata4.py",
+   "action": "taken from branch",
+   "sha256": "3bf637397842ee867cb8b7879c288f78b466337b94c575920b68a7b573973cc3"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_stackdata4/selection.json",
+   "source_blob": "73683a42b5f4931427b776fa5925b281a630e020",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_stackdata4/selection.json",
+   "action": "taken from branch",
+   "sha256": "2e42776623e009ccaf284c41ebdf96634a3420150f9ca1e2c704ce4a8c194a54"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_system4/RESULT.md",
+   "source_blob": "a4e8b67f24afaf91a7a3fb64bc4e90e7b64d70e4",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_system4/RESULT.md",
+   "action": "taken from branch",
+   "sha256": "a7f078d65d32542afa407186eb29f735dc75935dd915afef80ccdf2f8b8d4e01"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_system4/SHA256SUMS.txt",
+   "source_blob": "00d8bf506f3d63b049538e1324372e4716d58539",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_system4/SHA256SUMS.txt",
+   "action": "taken from branch",
+   "sha256": "d0f0fc2ff20a9f47e161f388f802fda4ef9b4bfb5c95a993c894ef37da34e4ab"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_system4/original_archive/05_CPU16_SYSTEM4_NATIVE_20261213.zip",
+   "source_blob": "3a1f0c8f9f71928a0e96f1185b0f751b4b31189f",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_system4/original_archive/05_CPU16_SYSTEM4_NATIVE_20261213.zip",
+   "action": "taken from branch",
+   "sha256": "ecf4950e7ea9ddf03a1cf3846a3534de9619bbd0f590aae95e8252d37907f62a"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_system4/report/exitcode.txt",
+   "source_blob": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_system4/report/exitcode.txt",
+   "action": "taken from branch",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_system4/report/launcher.log",
+   "source_blob": "7bedf636a9edc166a5b60ece8577e35d366036d8",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_system4/report/launcher.log",
+   "action": "taken from branch",
+   "sha256": "e2d36708bda4e589806475630b64df0037ac50f5eb85b0e7d638eadbacf9943d"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_system4/report/system4.json",
+   "source_blob": "f35225ded4ac21c2f9d03b1ddd0e8f03342d8dc2",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_system4/report/system4.json",
+   "action": "taken from branch",
+   "sha256": "196821ee4a215e08b7b61a5f93fd46d8541cd0556b30a2d2590e75f1a08a6e79"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_system4/run_system4.py",
+   "source_blob": "b6b0a8ae869c373fae3ad41ce557d1bf68779695",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_system4/run_system4.py",
+   "action": "taken from branch",
+   "sha256": "1820a33bd0982a1e54ecf182e4f3a5f3874c6293e1402c57b96ceb755e1c698c"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-13/cpu16_system4/selection.json",
+   "source_blob": "104a093b417e88df62c535e0840124187eb02e64",
+   "destination": "emulator/validation/nominal_2026-12-13/cpu16_system4/selection.json",
+   "action": "taken from branch",
+   "sha256": "0739de201b8e5c47c04f67bf2b6c80bab8c41917e6b8e8c5f1bbee7fbacf946c"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-14/cpu16_conditional30/RESULT.md",
+   "source_blob": "614575b802d29e0ba614ee0aeb97cb1a6cb8b93c",
+   "destination": "emulator/validation/nominal_2026-12-14/cpu16_conditional30/RESULT.md",
+   "action": "taken from branch",
+   "sha256": "d136c34f04f483d1b683a3e31444d73b538089881455819009a0b99db4c06c35"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-14/cpu16_conditional30/SHA256SUMS.txt",
+   "source_blob": "1c315452dcd07f9061e847358c21e51137d69860",
+   "destination": "emulator/validation/nominal_2026-12-14/cpu16_conditional30/SHA256SUMS.txt",
+   "action": "taken from branch",
+   "sha256": "dc115d08d4c0ed52fe296a4bf6004dc6c30ec9047b662a70af94ba5c0656dd49"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-14/cpu16_conditional30/original_archive/05_CPU16_CONDITIONAL30_NATIVE_20261214.zip",
+   "source_blob": "0c61ced2d16d504e06e45694d84774c3c89a3b38",
+   "destination": "emulator/validation/nominal_2026-12-14/cpu16_conditional30/original_archive/05_CPU16_CONDITIONAL30_NATIVE_20261214.zip",
+   "action": "taken from branch",
+   "sha256": "cfd7e083cb79e751bf0aa5687c7194a081e01547c688c4950bd6583cf646da2f"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-14/cpu16_conditional30/original_archive/05_CPU16_CONDITIONAL30_PUBLICATION_20261214.zip",
+   "source_blob": "304738d1e022821e9a426cb96d58f281a8661cd0",
+   "destination": "emulator/validation/nominal_2026-12-14/cpu16_conditional30/original_archive/05_CPU16_CONDITIONAL30_PUBLICATION_20261214.zip",
+   "action": "taken from branch",
+   "sha256": "23cb84de6bcd5b2ece29b8fb982c5b9fd4f2f6b14e96e84898decdf41323b6c8"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-14/cpu16_conditional30/report/conditional30.json",
+   "source_blob": "ca2c31323f7072acbbcd94202cbea04de0f2eb27",
+   "destination": "emulator/validation/nominal_2026-12-14/cpu16_conditional30/report/conditional30.json",
+   "action": "taken from branch",
+   "sha256": "21d7ada4268279ac09195a6d206a0b4a0eacb58654f1b539aa199575fd0265bc"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-14/cpu16_conditional30/report/exitcode.txt",
+   "source_blob": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56",
+   "destination": "emulator/validation/nominal_2026-12-14/cpu16_conditional30/report/exitcode.txt",
+   "action": "taken from branch",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-14/cpu16_conditional30/report/launcher.log",
+   "source_blob": "8df372740f8b4a81730bc1b88cb0ee9c5882c896",
+   "destination": "emulator/validation/nominal_2026-12-14/cpu16_conditional30/report/launcher.log",
+   "action": "taken from branch",
+   "sha256": "58bc8c85caed7f3947d3582f17cd0e93c7845517b24ce589e68112801e9c1056"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-14/cpu16_conditional30/run_conditional30.py",
+   "source_blob": "dfa033f6e71d19fd5df605f7896f08330dbffac6",
+   "destination": "emulator/validation/nominal_2026-12-14/cpu16_conditional30/run_conditional30.py",
+   "action": "taken from branch",
+   "sha256": "fca9034818f85da60db2f533e41984abc0307b50f3e8941680d2b42fd00027d6"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-14/cpu16_conditional30/selection.json",
+   "source_blob": "d7829c8ae72eb6b77f220595d53c54b86a6dab52",
+   "destination": "emulator/validation/nominal_2026-12-14/cpu16_conditional30/selection.json",
+   "action": "taken from branch",
+   "sha256": "86ed17233606d5af1ac231e7fa2e1df6f756bfc07eb99db5445bdbe9c6f1bada"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-14/cpu16_parameterized2/RESULT.md",
+   "source_blob": "b4f0ec04aa5bb9646b0b44168dabdeda4a941575",
+   "destination": "emulator/validation/nominal_2026-12-14/cpu16_parameterized2/RESULT.md",
+   "action": "taken from branch",
+   "sha256": "9b7debed5ed5d982c50652920796dd762f2be591c797bd531723fce8a1834a7b"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-14/cpu16_parameterized2/accounting.json",
+   "source_blob": "dec7db87f6b999137007edba90fe1c6e74b72dff",
+   "destination": "emulator/validation/nominal_2026-12-14/cpu16_parameterized2/accounting.json",
+   "action": "taken from branch",
+   "sha256": "8739e36464f63f6350a748eb231dabc186029cb87cc55ca3daea2ee59b04cda5"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-15/cpu16_access_time_contract01/RESULT.md",
+   "source_blob": "89cb6fdd933c77892efc421bf44e299d4873d90d",
+   "destination": "emulator/validation/nominal_2026-12-15/cpu16_access_time_contract01/RESULT.md",
+   "action": "taken from branch",
+   "sha256": "6f4e58e3f05ab9e3017b1c0b580ced4f61cea83f761c034de6508815e4523472"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-15/cpu16_access_time_contract01/SHA256SUMS.txt",
+   "source_blob": "e837db2676ccd027b609cef3fbc0aa4c4d628f2e",
+   "destination": "emulator/validation/nominal_2026-12-15/cpu16_access_time_contract01/SHA256SUMS.txt",
+   "action": "taken from branch",
+   "sha256": "a7b9a3d748c541cde0a15da8dbff7367e2e17f9d5bdfb851476c105d7254ad29"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-15/cpu16_access_time_contract01/epoch_evidence.json",
+   "source_blob": "1b63b484b63ee6017a53cc59e79948f7cca94fb1",
+   "destination": "emulator/validation/nominal_2026-12-15/cpu16_access_time_contract01/epoch_evidence.json",
+   "action": "taken from branch",
+   "sha256": "224bd26d7a597d5b585354014bcf892c3254ae13f50d7db0fcbdb201ffdf335c"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-15/cpu16_access_time_contract01/mmio_evidence_accounting.json",
+   "source_blob": "dd15d2f647c0d7d22e267d7af8c788d847c05b51",
+   "destination": "emulator/validation/nominal_2026-12-15/cpu16_access_time_contract01/mmio_evidence_accounting.json",
+   "action": "taken from branch",
+   "sha256": "e8e94559c4554f7bbd49db30b0441724a8b109bfb1afea5f02a42e1a94b153ee"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-15/cpu16_access_time_contract01/report/contract.json",
+   "source_blob": "bf3a97717038e946ca6d2097a90332f54f1705e8",
+   "destination": "emulator/validation/nominal_2026-12-15/cpu16_access_time_contract01/report/contract.json",
+   "action": "taken from branch",
+   "sha256": "d4fd1a117d509c726ac389f834ffbb3614d88293c81b73654ba02eff9f437c5a"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-15/cpu16_access_time_contract01/report/exitcode.txt",
+   "source_blob": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56",
+   "destination": "emulator/validation/nominal_2026-12-15/cpu16_access_time_contract01/report/exitcode.txt",
+   "action": "taken from branch",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-15/cpu16_access_time_contract01/report/launcher.log",
+   "source_blob": "4242862f02960f6050c3df23aba132ff33e82db5",
+   "destination": "emulator/validation/nominal_2026-12-15/cpu16_access_time_contract01/report/launcher.log",
+   "action": "taken from branch",
+   "sha256": "3b6d08fd31e20e6ae531ffe34248af0e21ca89c14cd4b5024941b6712f461712"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-15/cpu16_access_time_contract01/report/stderr.log",
+   "source_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+   "destination": "emulator/validation/nominal_2026-12-15/cpu16_access_time_contract01/report/stderr.log",
+   "action": "taken from branch",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-15/cpu16_access_time_contract01/verify_access_time.mjs",
+   "source_blob": "eb7ff75f2a1021b0e4b8ae894b6893bc0b7c25a3",
+   "destination": "emulator/validation/nominal_2026-12-15/cpu16_access_time_contract01/verify_access_time.mjs",
+   "action": "taken from branch",
+   "sha256": "168bf1e1061fd1db6085a484c77f0fa1bd70feccec60cd45a6824f19961b8155"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-15/cpu16_bitbranch14/RESULT.md",
+   "source_blob": "de376f4f609210f143d6445ed989f758aabc1e4c",
+   "destination": "emulator/validation/nominal_2026-12-15/cpu16_bitbranch14/RESULT.md",
+   "action": "taken from branch",
+   "sha256": "a7166441b997145fb788004b1dfa6acf27e24a58e8bb6a5d6064ca152c867b16"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-15/cpu16_bitbranch14/accounting.json",
+   "source_blob": "37a5f1c79eff8b6ecf3170eb1712388f3efb5135",
+   "destination": "emulator/validation/nominal_2026-12-15/cpu16_bitbranch14/accounting.json",
+   "action": "taken from branch",
+   "sha256": "05d6963c8f15c8f1f7b8953136cd9646a37a5ff090cf1ef244ace7e0b2ff2625"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-15/cpu16_clock_epoch_contract01/RESULT.md",
+   "source_blob": "86e4a45f5bf9b18feb5033d2263ed9027fe409e1",
+   "destination": "emulator/validation/nominal_2026-12-15/cpu16_clock_epoch_contract01/RESULT.md",
+   "action": "taken from branch",
+   "sha256": "45f1a1c61ab15d23cf27f86ae65e1fca267cf2b8584e1e3c9b26cb257f78b463"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-15/cpu16_clock_epoch_contract01/report/contract.json",
+   "source_blob": "b25ae4fe5c85df7c4b7f4b3a940dc5ee9c4385ce",
+   "destination": "emulator/validation/nominal_2026-12-15/cpu16_clock_epoch_contract01/report/contract.json",
+   "action": "taken from branch",
+   "sha256": "94d931b31b5f6d228546dd30935b71585c41071523e5ff622068922d26d04fbb"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-15/cpu16_clock_epoch_contract01/report/launcher.log",
+   "source_blob": "95644e4346afbe5b63f1af34dfc363bbaa75df93",
+   "destination": "emulator/validation/nominal_2026-12-15/cpu16_clock_epoch_contract01/report/launcher.log",
+   "action": "taken from branch",
+   "sha256": "5fea31bf89c52c733ec1d2fd880ad6e341e628dde647a19ab6e32bc3e3b48b66"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-15/cpu16_clock_epoch_contract01/verify_clock_epoch.mjs",
+   "source_blob": "07a24a851500c3af3e3e4ad49dc36a9e87ee1d60",
+   "destination": "emulator/validation/nominal_2026-12-15/cpu16_clock_epoch_contract01/verify_clock_epoch.mjs",
+   "action": "taken from branch",
+   "sha256": "38a0d4586dca7cfff19da6fb4adcc702d52439f2923f0687913ca06d4f8a6ff4"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-15/cpu16_device_clock_delivery01/RESULT.md",
+   "source_blob": "5829b35fd35433b7361282a84ef770d4988dd744",
+   "destination": "emulator/validation/nominal_2026-12-15/cpu16_device_clock_delivery01/RESULT.md",
+   "action": "taken from branch",
+   "sha256": "4050d4991d2fa3a24b82cfeb44572dcd37c63affcb6c2f3f62772df50cdbf84d"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-15/cpu16_device_clock_delivery01/report/contract.json",
+   "source_blob": "a030a6ba0f791ce6e0e1ca569d3f3328d00a4869",
+   "destination": "emulator/validation/nominal_2026-12-15/cpu16_device_clock_delivery01/report/contract.json",
+   "action": "taken from branch",
+   "sha256": "c84b5d8b8d1ad30696408bf1bb00e801c6c5d8f79eeee006956b3c3a35ca9da1"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-15/cpu16_device_clock_delivery01/report/launcher.log",
+   "source_blob": "d1c425edc57fb508761f33511df34681453b8c79",
+   "destination": "emulator/validation/nominal_2026-12-15/cpu16_device_clock_delivery01/report/launcher.log",
+   "action": "taken from branch",
+   "sha256": "742ba41363e0b76b3b92e52e6b0b661ba0291973cb87c4acd0e1108b4392a71b"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-15/cpu16_device_clock_delivery01/verify_device_clock_delivery.mjs",
+   "source_blob": "ad9699237a639e0f6cde7e5ec3de41256d5efab3",
+   "destination": "emulator/validation/nominal_2026-12-15/cpu16_device_clock_delivery01/verify_device_clock_delivery.mjs",
+   "action": "taken from branch",
+   "sha256": "53eb6023c9fbd58f5490f28afa788f1ec63e25d803423b0c7911e84bd36be79b"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-15/cpu16_device_event_consumer01/RESULT.md",
+   "source_blob": "3f6e467e3336e155c967357ef72acca313e9100d",
+   "destination": "emulator/validation/nominal_2026-12-15/cpu16_device_event_consumer01/RESULT.md",
+   "action": "taken from branch",
+   "sha256": "a2194fb4cf0fbd68b21845804e8f74eb46c1ca5205fa50cee99687db1e6cb8ec"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-15/cpu16_device_event_consumer01/report/contract.json",
+   "source_blob": "aa6101f77b2242c65e7b67dc81b5a3b446b7da19",
+   "destination": "emulator/validation/nominal_2026-12-15/cpu16_device_event_consumer01/report/contract.json",
+   "action": "taken from branch",
+   "sha256": "608c66702bae4851db5885524af027cf8cd0e41576ea5a862b1962c19206dbbf"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-15/cpu16_device_event_consumer01/report/launcher.log",
+   "source_blob": "09fb82c9f9876656d832dc8eb66583125b4fe2af",
+   "destination": "emulator/validation/nominal_2026-12-15/cpu16_device_event_consumer01/report/launcher.log",
+   "action": "taken from branch",
+   "sha256": "1c84729b98b2f5dc30f9834c8b8a115a433dae8a14bd66ded632bdc83822d7bc"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-15/cpu16_device_event_consumer01/verify_device_event_consumer.mjs",
+   "source_blob": "6596d41a45bc52e2e3ae537f0efa00d848d86ed3",
+   "destination": "emulator/validation/nominal_2026-12-15/cpu16_device_event_consumer01/verify_device_event_consumer.mjs",
+   "action": "taken from branch",
+   "sha256": "16bb8d6400a97ed9668291dfc058d727871d93988c25decba6995b3288d5f413"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-15/cpu16_epoch_transition_gate01/RESULT.md",
+   "source_blob": "2b6ef894acad54df82dcd81dd1b88fe55d1613ba",
+   "destination": "emulator/validation/nominal_2026-12-15/cpu16_epoch_transition_gate01/RESULT.md",
+   "action": "taken from branch",
+   "sha256": "09d36240f7a8c535bb07fcb037bd61ce1c785bf6fd51c28874cd89b67284fef7"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-15/cpu16_epoch_transition_gate01/report/contract.json",
+   "source_blob": "c6e488bfacd68c5d8d22046d7511ea65b7a45886",
+   "destination": "emulator/validation/nominal_2026-12-15/cpu16_epoch_transition_gate01/report/contract.json",
+   "action": "taken from branch",
+   "sha256": "1246481d854bef0fc764560a0efa7f439ff6b6dd58f32325fc81b5a55ea8aed9"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-15/cpu16_epoch_transition_gate01/report/launcher.log",
+   "source_blob": "08cfea9e17b36f44354432eb0709f11019afe4a9",
+   "destination": "emulator/validation/nominal_2026-12-15/cpu16_epoch_transition_gate01/report/launcher.log",
+   "action": "taken from branch",
+   "sha256": "13c1b5cd22a430bfb0a0c89e536eeca025fd66ebaf3a09c0547f086eb3db4cd2"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-15/cpu16_epoch_transition_gate01/verify_epoch_transition_gate.mjs",
+   "source_blob": "ba51206df202489de7b6837ab819e1de7505a8c4",
+   "destination": "emulator/validation/nominal_2026-12-15/cpu16_epoch_transition_gate01/verify_epoch_transition_gate.mjs",
+   "action": "taken from branch",
+   "sha256": "c65ec899f2d0b1c88c43d408f5ba7de3e7c0d1c391f5fee282251c5b3787e5f0"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-15/cpu16_event_domain_closure01/RESULT.md",
+   "source_blob": "5fdb077dddebe73fc2a887264bb6de53e4ad3e2d",
+   "destination": "emulator/validation/nominal_2026-12-15/cpu16_event_domain_closure01/RESULT.md",
+   "action": "taken from branch",
+   "sha256": "996a2d5596c8f2d7044fa648d9e6fe7349632bb5dc9843e5a4c808f7f16da908"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-15/cpu16_event_domain_closure01/report/contract.json",
+   "source_blob": "4e147a3211103a58756e5e18ae1a74bfb2988562",
+   "destination": "emulator/validation/nominal_2026-12-15/cpu16_event_domain_closure01/report/contract.json",
+   "action": "taken from branch",
+   "sha256": "3ae9ae5c98d50c5f8b5bf4b739231de2a193076e7a9ac8a808ce0792c9751141"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-15/cpu16_event_domain_closure01/report/launcher.log",
+   "source_blob": "89aba4ecb8b8a85fcf7057d73946b3a7d0e61ed6",
+   "destination": "emulator/validation/nominal_2026-12-15/cpu16_event_domain_closure01/report/launcher.log",
+   "action": "taken from branch",
+   "sha256": "b6036748b9497283f45f67c231b775b5e1438b20478301c6b7d1a6709a4554af"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-15/cpu16_event_domain_closure01/verify_event_domain_closure.mjs",
+   "source_blob": "81bc092f39f109eaab27634fb2c100347c5b37fb",
+   "destination": "emulator/validation/nominal_2026-12-15/cpu16_event_domain_closure01/verify_event_domain_closure.mjs",
+   "action": "taken from branch",
+   "sha256": "8ae1290b880abb7f05101316dee3770c81aa515a097a79a1ea7f19a837232282"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-15/cpu16_memory_retirement01/RESULT.md",
+   "source_blob": "909a450e29011844d5acfb15254da572ea36a20a",
+   "destination": "emulator/validation/nominal_2026-12-15/cpu16_memory_retirement01/RESULT.md",
+   "action": "taken from branch",
+   "sha256": "b6267e316abb3427e95c148274f0cbc33e5755da2131fa655c7bc01d90363bc7"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-15/cpu16_memory_retirement01/SHA256SUMS.txt",
+   "source_blob": "95663da4d1a877253e2dee8fb70bb78048a7a57d",
+   "destination": "emulator/validation/nominal_2026-12-15/cpu16_memory_retirement01/SHA256SUMS.txt",
+   "action": "taken from branch",
+   "sha256": "629660971afde6bf49ac520ae1e90a97c8e5fd3176437a0bbeff0d498147befe"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-15/cpu16_memory_retirement01/original_archive/05_CPU16_MEMORY_RETIREMENT01_NATIVE_20261215.zip",
+   "source_blob": "6c83d7e598667743d55706524a7d9d51018e64aa",
+   "destination": "emulator/validation/nominal_2026-12-15/cpu16_memory_retirement01/original_archive/05_CPU16_MEMORY_RETIREMENT01_NATIVE_20261215.zip",
+   "action": "taken from branch",
+   "sha256": "5c40f5f0a6feabbf0779fdb431670e8ca528abf87a268a327404a48436dba72a"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-15/cpu16_memory_retirement01/publication.json",
+   "source_blob": "89e06aaded04c52bd20ae3135b23947e6eb3964a",
+   "destination": "emulator/validation/nominal_2026-12-15/cpu16_memory_retirement01/publication.json",
+   "action": "taken from branch",
+   "sha256": "b7773a00c97a9d8fec0bbf1a5bc4725bbf40ddc9966ca6a6e05868f8484a3d83"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-15/cpu16_memory_retirement01/report/exitcode.txt",
+   "source_blob": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56",
+   "destination": "emulator/validation/nominal_2026-12-15/cpu16_memory_retirement01/report/exitcode.txt",
+   "action": "taken from branch",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-15/cpu16_memory_retirement01/report/launcher.log",
+   "source_blob": "e2b15bce42c188b1896315be3023658f06200bec",
+   "destination": "emulator/validation/nominal_2026-12-15/cpu16_memory_retirement01/report/launcher.log",
+   "action": "taken from branch",
+   "sha256": "3ec80d81b07fb79ff49f63df25d81ed07604fe5187a4518c00ad88ee0acf1509"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-15/cpu16_memory_retirement01/report/memory_retirement.json",
+   "source_blob": "6d2bdfb34d7fd62c4c86ab96782f8d5b0c5756e5",
+   "destination": "emulator/validation/nominal_2026-12-15/cpu16_memory_retirement01/report/memory_retirement.json",
+   "action": "taken from branch",
+   "sha256": "381b5eae5726e50d557c63fd0a220c1b08b76e7d40c44cdca721f605ddf704a2"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-15/cpu16_memory_retirement01/run_memory_retirement.py",
+   "source_blob": "45d67b55fd5bb76e138b9d387a494d5d4294f78a",
+   "destination": "emulator/validation/nominal_2026-12-15/cpu16_memory_retirement01/run_memory_retirement.py",
+   "action": "taken from branch",
+   "sha256": "700454c0d20e23bdc218c1b2a17284f3db2b93dbab08b8afb6889bf7877d2191"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-15/cpu16_special3/RESULT.md",
+   "source_blob": "c691ac2046553ceacb4806b2f679497c6fa74eb4",
+   "destination": "emulator/validation/nominal_2026-12-15/cpu16_special3/RESULT.md",
+   "action": "taken from branch",
+   "sha256": "faf5def818e1e4fa1fb7803ee8e2d551bde2725c8bdd5f6ad94af60592040f5b"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-15/cpu16_special3/accounting.json",
+   "source_blob": "09e72c782becfd2190426cf84a0bcd932a1b957c",
+   "destination": "emulator/validation/nominal_2026-12-15/cpu16_special3/accounting.json",
+   "action": "taken from branch",
+   "sha256": "7b6520a0fde7b70d67aaf0a71398af7c792fcf46a808ab81ada0d165a4398e3e"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-15/cpu16_special3/disposition_842.json",
+   "source_blob": "86f75c954e3bf24de8be11fed893ab8074f56ff9",
+   "destination": "emulator/validation/nominal_2026-12-15/cpu16_special3/disposition_842.json",
+   "action": "taken from branch",
+   "sha256": "7634c4dd7adbd5f4a19bd8bcf4d8beeb2f2588db9e399ce360035c2bb65f644f"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/G05_BINARY_ARCHIVE_INDEX.md",
+   "source_blob": "714893ee03d849ed5616e1302d0c9caad58b46a5",
+   "destination": "emulator/validation/nominal_2026-12-16/G05_BINARY_ARCHIVE_INDEX.md",
+   "action": "taken from branch",
+   "sha256": "f41d6d1aefa7ddb688bf3daff2419a46e55a123037587f4d6cbbaa5959e2f43c"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_irq7_ledger01/RESULT.md",
+   "source_blob": "a225855e337909d4a3fb5d0efad3183c7b39050b",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_irq7_ledger01/RESULT.md",
+   "action": "taken from branch",
+   "sha256": "4b1ef15bcddd8a4979bffe002653ce7cfac35af1e79cddd2687cb96db025f383"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_irq7_ledger01/original_archive/05_CPU16_IRQ7_LEDGER01_NATIVE_20261216.zip",
+   "source_blob": "07ac7666714914861300805d5005a0748bc5f7c5",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_irq7_ledger01/original_archive/05_CPU16_IRQ7_LEDGER01_NATIVE_20261216.zip",
+   "action": "taken from branch",
+   "sha256": "0a814e08e850db18ecd299ae82f246cf0fe8040e1b28c9d5a0c6fd8507226bf2"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_irq7_ledger01/publication.json",
+   "source_blob": "6279b0944975efe260de9c468b5be978fc982cce",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_irq7_ledger01/publication.json",
+   "action": "taken from branch",
+   "sha256": "2a2027413ae5879f94cd6a966d78ad26e89ed0700e832bfcff1775da2dee77d2"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_irq7_ledger01/report/native.json",
+   "source_blob": "11130f9a9d13465ca1716d0000be9ec51f43a70f",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_irq7_ledger01/report/native.json",
+   "action": "taken from branch",
+   "sha256": "7e45c2d45f921a808d2a7fef3dec82fb082d36f96458190f9644be9aea78bc0a"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_irq7_ledger01/run_irq7_ledger01.py",
+   "source_blob": "9ca48e482bbbe9f5a9ec58a3dd085f320793cabf",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_irq7_ledger01/run_irq7_ledger01.py",
+   "action": "taken from branch",
+   "sha256": "63f4587721a61c54a3ea37ca7972b64806856fb4404b1319c8ee5f61edabc5ef"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_irq_ledger01/RESULT.md",
+   "source_blob": "5109bc0b553ba03be7f7bf85c258a9d22e833835",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_irq_ledger01/RESULT.md",
+   "action": "taken from branch",
+   "sha256": "b3df3f268adbe7450f8a1740bd5608cfa4b238b5f20d82da3bb6089ec39ab64e"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_irq_ledger01/original_archive/05_CPU16_IRQ_LEDGER01_NATIVE_20261216.zip",
+   "source_blob": "c0bf644745bb16044f89d377c91b7cf28f249c76",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_irq_ledger01/original_archive/05_CPU16_IRQ_LEDGER01_NATIVE_20261216.zip",
+   "action": "taken from branch",
+   "sha256": "adf330ceed9171814528552345bc9bb5bf33c1c0c2be794d506c56eae44da945"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_irq_ledger01/publication.json",
+   "source_blob": "2b10444e8e4bf47c9099f46bcf6cfead86b004e2",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_irq_ledger01/publication.json",
+   "action": "taken from branch",
+   "sha256": "49d21ef7653f3cc7f097c379106a93b9fd432feb3f3ca74e4cadb98bb65c5a19"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_irq_ledger01/report/native.json",
+   "source_blob": "eb9628c3b16a30c48f5667c3d8faba4ac5049d82",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_irq_ledger01/report/native.json",
+   "action": "taken from branch",
+   "sha256": "eee69ec3272426fcafa6539bed5f17c892ad315459ed9aaddc36c079ff822c9e"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_irq_ledger01/run_irq_ledger01.py",
+   "source_blob": "f433514354f9fe021ee76e4d87a6b5ae65790586",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_irq_ledger01/run_irq_ledger01.py",
+   "action": "taken from branch",
+   "sha256": "a4e0fe9ceb36b2e446a8ac1c17e10df33485c9913db28d9bcb37dcfda10b7cdb"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_irq_reset01/RESULT.md",
+   "source_blob": "8c557d6584e212d0110e2fa1b9c7f2c06cc0e3c4",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_irq_reset01/RESULT.md",
+   "action": "taken from branch",
+   "sha256": "aabd45982d47b99df1a99453039df908c9efa25c090bfd0f4c20a791fb62a1e2"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_irq_reset01/original_archive/05_CPU16_IRQ_RESET01_NATIVE_20261216.zip",
+   "source_blob": "6b00e9fb19dfe18edfd52aec538f2178f0bde138",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_irq_reset01/original_archive/05_CPU16_IRQ_RESET01_NATIVE_20261216.zip",
+   "action": "taken from branch",
+   "sha256": "194ae043e9e2c9909ad0017420aacd2c54fb978c953ddca6399a16deaf39e7f8"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_irq_reset01/publication.json",
+   "source_blob": "08ebb7e62850d13b7219f114cc78092c3b099e48",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_irq_reset01/publication.json",
+   "action": "taken from branch",
+   "sha256": "0b85a8613a3e9de55545ddac477f4075532d045dc30f87a7571d63ed23f2c047"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_irq_reset01/report/native.json",
+   "source_blob": "9c50521ab7f1946d795c225a3772a8a8ce4e9aaa",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_irq_reset01/report/native.json",
+   "action": "taken from branch",
+   "sha256": "b45e795b9b73ddeb43d062d9534edd9fa3a2828dd69ad8a540c12c85db414649"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_irq_reset01/run_irq_reset01.py",
+   "source_blob": "462a8fda6696b549d8aab65902f71c78cfcbb31d",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_irq_reset01/run_irq_reset01.py",
+   "action": "taken from branch",
+   "sha256": "26a40d6e7fab590ab066981efd0eb3885ffb71909724758e8d0b01f991d54eb2"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_mmio_clock_binding01/RESULT.md",
+   "source_blob": "1257e0131cf7dd4b04d477b1af9d3a9463675ce5",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_mmio_clock_binding01/RESULT.md",
+   "action": "taken from branch",
+   "sha256": "2c5ead98ba1694e5997955326c6571cf2088501a6c4e666075d75f8f0187ba08"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_mmio_clock_binding01/SHA256SUMS.txt",
+   "source_blob": "7aab2b8dc73d844fc77bf0d1d6ba20077aa056f8",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_mmio_clock_binding01/SHA256SUMS.txt",
+   "action": "taken from branch",
+   "sha256": "a15461c144a5aa17cd8ac20133666b2070e3b37b63431e827f22d07dcf69d86a"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_mmio_clock_binding01/dependencies/mmio_fault.py",
+   "source_blob": "9bd40fb4a0faff6510f0cc724212eb9588fde89f",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_mmio_clock_binding01/dependencies/mmio_fault.py",
+   "action": "taken from branch",
+   "sha256": "3a3e8a37911666652e8e59abf227e67bbb32cb94a265306017585232f5264a86"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_mmio_clock_binding01/dependencies/mmio_integration.py",
+   "source_blob": "8ca747bd85f17f76391676e123d870cd4e3ec42c",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_mmio_clock_binding01/dependencies/mmio_integration.py",
+   "action": "taken from branch",
+   "sha256": "ce6ec09b28fdb91a10989b4a20bb52908e3526649383b91a7ccc0e082af8d63b"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_mmio_clock_binding01/dependencies/mmio_routing.py",
+   "source_blob": "355562da3a1812c59b210fb2a0957e6a22c1f31c",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_mmio_clock_binding01/dependencies/mmio_routing.py",
+   "action": "taken from branch",
+   "sha256": "e62e8b2cc51a71ac1733aa0c55fcb31d7569dad9a1e4a626fb641daa3a141310"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_mmio_clock_binding01/original_archive/05_CPU16_MMIO_CLOCK_BINDING01_NATIVE_20261216.zip",
+   "source_blob": "d25d7aec3af56456d5b67b2be62f15cadf16a2d5",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_mmio_clock_binding01/original_archive/05_CPU16_MMIO_CLOCK_BINDING01_NATIVE_20261216.zip",
+   "action": "taken from branch",
+   "sha256": "664febf26058b8e8354938ee55c5682b549d4c3093942542dabc930483a39c1a"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_mmio_clock_binding01/publication.json",
+   "source_blob": "1f0b19f3f5f95c72b374a62d63b8775faa76aaa7",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_mmio_clock_binding01/publication.json",
+   "action": "taken from branch",
+   "sha256": "446076081cac9252ac8b0fe57a90b5b6f8e9ac31e5d39a08260c945a6be3428b"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_mmio_clock_binding01/report/binding.json",
+   "source_blob": "aa99e0d8316d2feb2a5f7bd5c9cf0592e69b467d",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_mmio_clock_binding01/report/binding.json",
+   "action": "taken from branch",
+   "sha256": "089a334b27b6dbd53c3bbdd2ddba4fca6562a3e2378ba477f71341d1e2e7727f"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_mmio_clock_binding01/report/exitcode.txt",
+   "source_blob": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_mmio_clock_binding01/report/exitcode.txt",
+   "action": "taken from branch",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_mmio_clock_binding01/report/launcher.log",
+   "source_blob": "624c0d4d11bdfe91639370c1b8cc5abfdd937e45",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_mmio_clock_binding01/report/launcher.log",
+   "action": "taken from branch",
+   "sha256": "7b1693f75125822619bf4f8467ab573dfbd4b1d20f8fe923b35181cd380aacd1"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_mmio_clock_binding01/report/stderr.log",
+   "source_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_mmio_clock_binding01/report/stderr.log",
+   "action": "taken from branch",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_mmio_clock_binding01/run_mmio_clock_binding.py",
+   "source_blob": "457cfc8db819ba7f3fe641c8a86a60d50a049136",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_mmio_clock_binding01/run_mmio_clock_binding.py",
+   "action": "taken from branch",
+   "sha256": "edda5b3942c0857a812ca9df3ff67d7deaad21d295e0ba6dc4b1dc61b87c9631"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_partial_ledger01/RESULT.md",
+   "source_blob": "fd1f9e7397a090520d8d0471ec35e99377083726",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_partial_ledger01/RESULT.md",
+   "action": "taken from branch",
+   "sha256": "494d41be364d448770cd4fe54862fd1b927ba51bf7bd266166e439c0e2c340ec"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_partial_ledger01/publication.json",
+   "source_blob": "69d21c9f297d617ad75e9da8f79303af45decb99",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_partial_ledger01/publication.json",
+   "action": "taken from branch",
+   "sha256": "bc1d415de87f1bdac2fd621c6050eea915d53823ca9887084d31b461b32fd39a"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_partial_ledger01/reconstructed_archive/05_CPU16_PARTIAL_LEDGER01_NATIVE_20261216_RECONSTRUCTED.zip",
+   "source_blob": "fd46965e8291ad707095b55a42cada363a9cb0bd",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_partial_ledger01/reconstructed_archive/05_CPU16_PARTIAL_LEDGER01_NATIVE_20261216_RECONSTRUCTED.zip",
+   "action": "taken from branch",
+   "sha256": "fdc667faded72d24df243c8aabd8db8ab95a2946e72632e1437a016562867690"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_partial_ledger01/reconstructed_archive/RECEIPT.json",
+   "source_blob": "4ef4b96f699ca2b244924b39872887b9f308ca72",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_partial_ledger01/reconstructed_archive/RECEIPT.json",
+   "action": "taken from branch",
+   "sha256": "b31c01a7347023565c336b0c7b8f4edca73eed421f8a2c6d81da6cdebd92ad0f"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_partial_ledger01/report/native.json",
+   "source_blob": "22b60bc4f72f54c351dffad1db695eeee200657e",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_partial_ledger01/report/native.json",
+   "action": "taken from branch",
+   "sha256": "0202f339c36ec011480c0400627e2bc478bca553acc30ab03c89218295b79ab1"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_partial_ledger01/run_partial_ledger01.py",
+   "source_blob": "0c42230c701a524c5556649be7850fda3ea56e74",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_partial_ledger01/run_partial_ledger01.py",
+   "action": "taken from branch",
+   "sha256": "874a65656866fe19686607673925191005073f4e78f9b5f14f8868890ec5e02c"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_partial_transfer01/RESULT.md",
+   "source_blob": "eb9efcf6a842d5a2462a6797efb615eb2989bc0a",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_partial_transfer01/RESULT.md",
+   "action": "taken from branch",
+   "sha256": "6584ecc8f8b684bcb50e80965e81ed2e2ab810bacc06f02e5105d81a386b92f3"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_partial_transfer01/report/native.json",
+   "source_blob": "9080b200f8c567afbf9c1f04d9e51934a0a32577",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_partial_transfer01/report/native.json",
+   "action": "taken from branch",
+   "sha256": "24c70a46ba608d5eb82e0b61ac15c543b2a19499375a16a1250770445d9fd1f2"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_partial_transfer01/run_partial_transfer01.py",
+   "source_blob": "8dc6238ab609e095fe4672cec4cb31ebfa56a60c",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_partial_transfer01/run_partial_transfer01.py",
+   "action": "taken from branch",
+   "sha256": "d256abc92f69f59c8905ee9a8ae1db32b2ef8217b04c61fc4015a48d9d271a5d"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_reset_clock_seam_replay01/RESULT.md",
+   "source_blob": "c8c5332bf62041cf40c2d6e02392d776351ce0b9",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_reset_clock_seam_replay01/RESULT.md",
+   "action": "taken from branch",
+   "sha256": "08dc5699e1c01085e6f436e553e038299b687d3b8bf8906bed1a90a69727b8c4"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_reset_clock_seam_replay01/report.json",
+   "source_blob": "811e48f24bed29467991defc28acd097d8f2cb8f",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_reset_clock_seam_replay01/report.json",
+   "action": "taken from branch",
+   "sha256": "88766edafefb230db7cb79b960dab39d8f12209b61c0d030a52c295e753566c5"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_reset_clock_seam_replay01/verify_reset_clock_seam.cjs",
+   "source_blob": "ff4e4d1943edfbc82bffd83cc19c13b477441076",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_reset_clock_seam_replay01/verify_reset_clock_seam.cjs",
+   "action": "taken from branch",
+   "sha256": "b4e0de938eb95bac6d4ce82476b992842493a587fcc854e6f8748ae7c18522e9"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_reset_mmio_native01/PREPARED.md",
+   "source_blob": "d8c0a7088f00e1f7a1864ac5e85917c8e1fbfb11",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_reset_mmio_native01/PREPARED.md",
+   "action": "taken from branch",
+   "sha256": "32d9cde0d748e8a7156a9e8a1e5feab6db20cddd884f6522756f29cca420159f"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_reset_mmio_native01/RESULT.md",
+   "source_blob": "4500e007fd08a81f748ce4ca6aa01a2a1b7119b0",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_reset_mmio_native01/RESULT.md",
+   "action": "taken from branch",
+   "sha256": "939aa8d09a01459445f4eedb0e996a2cff73c5679685fe08f4d8cec37a8108f3"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_reset_mmio_native01/SHA256SUMS.txt",
+   "source_blob": "b4e1ddf0b79b8292e859c051639cd7fb027eca9e",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_reset_mmio_native01/SHA256SUMS.txt",
+   "action": "taken from branch",
+   "sha256": "9eac8e26b3625a82e69f389a9a9454e7b21a12691f1492025b92d50b477ac41d"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_reset_mmio_native01/reconstructed_archive/05_CPU16_RESET_MMIO_NATIVE01_20261216_065233_934879_RECONSTRUCTED.zip",
+   "source_blob": "99f3c572382edae2e82fee1a70345980e6fbe663",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_reset_mmio_native01/reconstructed_archive/05_CPU16_RESET_MMIO_NATIVE01_20261216_065233_934879_RECONSTRUCTED.zip",
+   "action": "taken from branch",
+   "sha256": "f60bad5edc497047373829ea9b94ddf681708cbdd04ee3bffd484266b9cb6923"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_reset_mmio_native01/reconstructed_archive/RECEIPT.json",
+   "source_blob": "e2fdf1b0db5dab440f9cd370ca42e9a4b5604450",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_reset_mmio_native01/reconstructed_archive/RECEIPT.json",
+   "action": "taken from branch",
+   "sha256": "4967780ca66b44c95aac7dc32d12bbd4882618a2045c9f7d6b9749eb49a63b4d"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_reset_mmio_native01/report/exitcode.txt",
+   "source_blob": "18748286e5b8b4de5db905f87cdfed1a7d48fe60",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_reset_mmio_native01/report/exitcode.txt",
+   "action": "taken from branch",
+   "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_reset_mmio_native01/report/launcher.log",
+   "source_blob": "e36623ca1f41988e768c0f9f97459323cde42037",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_reset_mmio_native01/report/launcher.log",
+   "action": "taken from branch",
+   "sha256": "869883b50397516ae1d1b830b9f03299136711c405ecbd219be699eaa3b83803"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_reset_mmio_native01/report/native.json",
+   "source_blob": "a7281edaaf29db6ed99de087d7ad8c4b4119b47d",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_reset_mmio_native01/report/native.json",
+   "action": "taken from branch",
+   "sha256": "01711ebf1d20f5fdc27cf303e06b016b54e0e5e67761dca55b2a48f4264bb18c"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_reset_mmio_native01/run_reset_mmio.py",
+   "source_blob": "34844e5bde08516d97784b9cf3f5fee560c2ee67",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_reset_mmio_native01/run_reset_mmio.py",
+   "action": "taken from branch",
+   "sha256": "1dcfd1e2e669f5dd5458e6d02ff72b42e8a107680e038a267987425df432afc5"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_synthetic_device_binding01/RESULT.md",
+   "source_blob": "9652627e509c61267e1b38af37554d65f83556ef",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_synthetic_device_binding01/RESULT.md",
+   "action": "taken from branch",
+   "sha256": "b0236fc5ce0dfef8cdb97f03110e99a821a2541959c94ac5578c431b428314ed"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_synthetic_device_binding01/SHA256SUMS.txt",
+   "source_blob": "b7dac6fcc7c2e2789d5f1e379423bef57ae1894a",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_synthetic_device_binding01/SHA256SUMS.txt",
+   "action": "taken from branch",
+   "sha256": "47f014815278b8f60e4774465dd80603a307db786d298e675a52d3cdd1c0e35f"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_synthetic_device_binding01/original_archive/05_CPU16_SYNTHETIC_DEVICE_BINDING01_NATIVE_20261216.zip",
+   "source_blob": "38198bf05df515f63467eaacf960a21f381a8a12",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_synthetic_device_binding01/original_archive/05_CPU16_SYNTHETIC_DEVICE_BINDING01_NATIVE_20261216.zip",
+   "action": "taken from branch",
+   "sha256": "6866f7f7990738d6a0fae6f41db4207b70cbc7a1246c2d4fa26b6e12225bceff"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_synthetic_device_binding01/publication.json",
+   "source_blob": "fe7b6e95d1d1f6eb4645e19e9fc8679edf1e3ecd",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_synthetic_device_binding01/publication.json",
+   "action": "taken from branch",
+   "sha256": "3634b29d484670e56a47a9cdf72921eff3bc370153d4f4d834d50b81b6296ba9"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_synthetic_device_binding01/report/binding.json",
+   "source_blob": "56fd6e95f74b6085de30a099ff165bc2039940a1",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_synthetic_device_binding01/report/binding.json",
+   "action": "taken from branch",
+   "sha256": "7ffce12556f14720ec99057b7a4a5f7ef7455c95dfa21abb192639fe09349c51"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_synthetic_device_binding01/report/exitcode.txt",
+   "source_blob": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_synthetic_device_binding01/report/exitcode.txt",
+   "action": "taken from branch",
+   "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_synthetic_device_binding01/report/launcher.log",
+   "source_blob": "400304615b1d2eeab3dac99acd56a8e69904ae35",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_synthetic_device_binding01/report/launcher.log",
+   "action": "taken from branch",
+   "sha256": "21b02453c7dfcdb290e5672432f7de3ada9999d32640bc334562ad39ba1fc674"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_synthetic_device_binding01/report/stderr.log",
+   "source_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_synthetic_device_binding01/report/stderr.log",
+   "action": "taken from branch",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-16/cpu16_synthetic_device_binding01/run_device_binding.py",
+   "source_blob": "542d7a007ccb5990e697c5c9a61fc5077233412d",
+   "destination": "emulator/validation/nominal_2026-12-16/cpu16_synthetic_device_binding01/run_device_binding.py",
+   "action": "taken from branch",
+   "sha256": "1e77d00d89536035033a4d55a316fb6bec590fcc56865e6bbba068c093df884e"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator01/RESULT.md",
+   "source_blob": "f755ee098514662f1ad4d0524cf8f17e81db6bdb",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator01/RESULT.md",
+   "action": "taken from branch",
+   "sha256": "048a102861df863dcc22f7d65fdc4115027e69ece93031a1e8cce3fd6b18d811"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator01/coordinator.py",
+   "source_blob": "0add0324bd86f07e2e2c217dd7fadb04b4c37ffe",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator01/coordinator.py",
+   "action": "taken from branch",
+   "sha256": "e718236e1d15e78cda0f14b4e2d047910352652b1515baec3400258fc8a0b4b4"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator01/original_archive/05_CPU16_COORDINATOR01_NATIVE_20261217.zip",
+   "source_blob": "c28ac85cf0d1b234701fd0708248350a9eca09bd",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator01/original_archive/05_CPU16_COORDINATOR01_NATIVE_20261217.zip",
+   "action": "taken from branch",
+   "sha256": "d3bd3c72732838273cb829c3168c658610c0da7d9254441d91930a644ca38756"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator01/publication.json",
+   "source_blob": "66107ccedb0420b1f45cdb7a3ffd81d58bb8f6b0",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator01/publication.json",
+   "action": "taken from branch",
+   "sha256": "b9492156b33a7f79e9f7f284f2c8da2be548dc73cb26c2b0bfe5f69723d6342f"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator01/report/native.json",
+   "source_blob": "7e94fc99a2ed96113b48e9a5d563ce7f18d847ac",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator01/report/native.json",
+   "action": "taken from branch",
+   "sha256": "c3f0c5d93fce41f341ee65c0e2e30152f61ea998aab3b23a81efee634aa5dc26"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator01/run_coordinator01.py",
+   "source_blob": "4dcc2f25c00e04a385b619f33061cd3eec1fc767",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator01/run_coordinator01.py",
+   "action": "taken from branch",
+   "sha256": "1d76f2a8fb293c96b42a748d0ad1b48496223756f28017234cd78780ba15559e"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_audit01/RESULT.md",
+   "source_blob": "60945888facbe707afb60dbd55fb5d0e37482bec",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_audit01/RESULT.md",
+   "action": "taken from branch",
+   "sha256": "58a6767fc7eaa3d5f567649768d7f71f8f3cc62244bc9b479d8ff0121a008faf"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_audit01/audit.py",
+   "source_blob": "997565e6dec7ea9f419bd527b73f110308eacdbb",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_audit01/audit.py",
+   "action": "taken from branch",
+   "sha256": "4d6b94519ab1b9325a00c6a6bee10bae0887773b05b95a5fd9f34beba6472dc8"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_audit01/original_archive/05_CPU16_COORDINATOR_AUDIT01_NATIVE_20261217.zip",
+   "source_blob": "d9fc3452fee4b5a51ce46fe161757bb5c94f96a7",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_audit01/original_archive/05_CPU16_COORDINATOR_AUDIT01_NATIVE_20261217.zip",
+   "action": "taken from branch",
+   "sha256": "edd6bc5991ffd68b071b65ad26e049eca9f63b9326ea96781f5d7ee655afa231"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_audit01/publication.json",
+   "source_blob": "4e6ec5eacdc9b37fc2ea471c2a001375cb964d6d",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_audit01/publication.json",
+   "action": "taken from branch",
+   "sha256": "e27125405ac71897209106d1269fa79223e6c84ff146d210da9047aab557c3ad"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_audit01/report/audit.json",
+   "source_blob": "6065eedd8c8a588eb4f7fee01fe6a77aea493b2e",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_audit01/report/audit.json",
+   "action": "taken from branch",
+   "sha256": "95692871799eda2303aa1f9d760171d9f811498b5011c64aab58337d50fcf20f"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_audit01/run_audit01.py",
+   "source_blob": "c9a7892bad0d77657d03038e1c01b23217c82108",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_audit01/run_audit01.py",
+   "action": "taken from branch",
+   "sha256": "e059664d0eebe2aa102b80abae0ad7842e2616a1d888f1670f87cebbd14f7d56"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_hardened01/RESULT.md",
+   "source_blob": "3c18e07e9c3a106dd11f2b181f0e82f669a2d44f",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_hardened01/RESULT.md",
+   "action": "taken from branch",
+   "sha256": "46e4b5907c050e1c11ceb779e7b758ee25d049f0264bb9dd7ef519d0e4258a2d"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_hardened01/hardened.py",
+   "source_blob": "08fd09d6ab97cb13c31d75478a2c10b62e10f4b3",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_hardened01/hardened.py",
+   "action": "taken from branch",
+   "sha256": "fdad64c334bf69eddbb619f955befffc8e541ad89c54650499fe4843a066bf1b"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_hardened01/original_archive/05_CPU16_COORDINATOR_HARDENED01_NATIVE_20261217.zip",
+   "source_blob": "10f8f93de8f9a4b2e11e68261a277706f2b7f537",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_hardened01/original_archive/05_CPU16_COORDINATOR_HARDENED01_NATIVE_20261217.zip",
+   "action": "taken from branch",
+   "sha256": "89289979544551d09619611fcf97657b2e9c9260f3890c89ff408cca335a00a0"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_hardened01/publication.json",
+   "source_blob": "9cc5b9e685c884e939633929d20af306b60fe10a",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_hardened01/publication.json",
+   "action": "taken from branch",
+   "sha256": "6182ff5bd5bd99cc7c87c12a5e967c9382e9802e47fc49fcc60cc058ec843ecc"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_hardened01/report/hardened.json",
+   "source_blob": "eb8b2e71b1666f6593fde7630e9df2ade964de63",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_hardened01/report/hardened.json",
+   "action": "taken from branch",
+   "sha256": "0cf8cf2d08ad4646b4bb16ef6eb839ffffc6aacce28f5ea1eb3fcc6aac752a52"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_hardened01/report/regression.json",
+   "source_blob": "7e94fc99a2ed96113b48e9a5d563ce7f18d847ac",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_hardened01/report/regression.json",
+   "action": "taken from branch",
+   "sha256": "c3f0c5d93fce41f341ee65c0e2e30152f61ea998aab3b23a81efee634aa5dc26"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_hardened01/run_hardened01.py",
+   "source_blob": "b303c95bfa8d95a6b5a77c3a0966c96cf9db41b7",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_hardened01/run_hardened01.py",
+   "action": "taken from branch",
+   "sha256": "3aef0510eaa5d9e590a4135bca95dfa9a12d45aa61c57b2b416c8e18e9749728"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_hardened01/run_hardened_regression.py",
+   "source_blob": "81cbfc02cecd60e67b6ee6a50d11044d985067be",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_hardened01/run_hardened_regression.py",
+   "action": "taken from branch",
+   "sha256": "a4d5f576b6a9b4b7e0f3563f309aa5c2f145bcd81f5b102a2b328ef1e7aa9d42"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_iack01/RESULT.md",
+   "source_blob": "67deb8ccb7a6269568565568f09693aea143ff15",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_iack01/RESULT.md",
+   "action": "taken from branch",
+   "sha256": "864da2e9fa15febb8d1f04d6e6d3d06fc61337b5fbd3fa92719cf7691c8b4a2b"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_iack01/dependencies/iack_contract_excerpt.py",
+   "source_blob": "c834d778078cdce245285a83180b1532c71785b0",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_iack01/dependencies/iack_contract_excerpt.py",
+   "action": "taken from branch",
+   "sha256": "0d913513cc68b420792d5edf87c3cf503d0a979cb83e905f882d558da4f2690b"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_iack01/iack_coordinator.py",
+   "source_blob": "968cac9ac1a7bc649ca6ea30ffd5afbba4690459",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_iack01/iack_coordinator.py",
+   "action": "taken from branch",
+   "sha256": "4c9fda7a4b457eb0684966e36e3780345398dd2631a4ac5c3af0dab319eb7b94"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_iack01/original_archive/05_CPU16_COORDINATOR_IACK01_NATIVE_20261217.zip",
+   "source_blob": "386eedd30b5e40bade5b59b0ec0c0cec3151caee",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_iack01/original_archive/05_CPU16_COORDINATOR_IACK01_NATIVE_20261217.zip",
+   "action": "taken from branch",
+   "sha256": "d5ed32145bdce0a9d8a51bcdb1ad0ab4b4895fa226622f653b21c1a9c12a5684"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_iack01/publication.json",
+   "source_blob": "40e92e4ac80130573890700bef781ce0a474cb0a",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_iack01/publication.json",
+   "action": "taken from branch",
+   "sha256": "30c772e701be08d54a485861ede2525bda5fef8694a5374882b469d9d4b9013c"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_iack01/report/iack_coordinator.json",
+   "source_blob": "59dcfc85f758b3c4689c0f01385aa0295923548f",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_iack01/report/iack_coordinator.json",
+   "action": "taken from branch",
+   "sha256": "dc3c6a4a1a847fb9262a1f60dccf84d5a40108a21fd539883cc5167d8ffba796"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_iack01/run_iack_coordinator01.py",
+   "source_blob": "37194994a9b12e01d5b6ec56d689760e884be924",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_iack01/run_iack_coordinator01.py",
+   "action": "taken from branch",
+   "sha256": "8a2b373e6e94c66d5b6839f5e51fa0ca2aabbd6fdea50dccb21a114673f4d491"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_iarb01/RESULT.md",
+   "source_blob": "d41bc1ea5232f4e4db83a44b19941d42bda92353",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_iarb01/RESULT.md",
+   "action": "taken from branch",
+   "sha256": "91b0aeca454a5c63088d567e48ff9356ba5d1cc8177cb9fb78937a425976346a"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_iarb01/dependencies/iarb_contract_excerpt.py",
+   "source_blob": "5419098bfaab0d97d6ba9bfe4fa83a42499d754e",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_iarb01/dependencies/iarb_contract_excerpt.py",
+   "action": "taken from branch",
+   "sha256": "cd22f2316b501eb98003745efd867d7aa40da0e310fe01d62841728ccc1a8e42"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_iarb01/dependencies/ownership_runtime.py",
+   "source_blob": "3319dc78832b3e5363653d9b96afbecf5f5cca95",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_iarb01/dependencies/ownership_runtime.py",
+   "action": "taken from branch",
+   "sha256": "f92eb9e52b92dc920649407fccd816427bd8f2be62581832dc1c9df7ff9550f4"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_iarb01/iarb_coordinator.py",
+   "source_blob": "5683396000adcf38bad43ec0c296cee9c102d3e2",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_iarb01/iarb_coordinator.py",
+   "action": "taken from branch",
+   "sha256": "03bc022de9f70178cca31730ca23bbbd29755d0ea9aa2c07a3cf1f7c70d272f6"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_iarb01/original_archive/05_CPU16_COORDINATOR_IARB01_NATIVE_20261217.zip",
+   "source_blob": "4acf8ad082126dd88326973d5d636aa2272ce26f",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_iarb01/original_archive/05_CPU16_COORDINATOR_IARB01_NATIVE_20261217.zip",
+   "action": "taken from branch",
+   "sha256": "833f5a4147e9a57c09c38b338f75b5ee80d98af03e0274f632f348d4b556a3a5"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_iarb01/publication.json",
+   "source_blob": "3b298d8b357831a19a4328bae323c9ec06106239",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_iarb01/publication.json",
+   "action": "taken from branch",
+   "sha256": "dfcb62689bcb3163fe69393600ac5df254ef97185c9f4c00cbed5e2cd42f9524"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_iarb01/report/iarb_coordinator.json",
+   "source_blob": "048b630df0b87a46a27daded5641faf847cad753",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_iarb01/report/iarb_coordinator.json",
+   "action": "taken from branch",
+   "sha256": "d12c4b91f6bbc1a6b43409e5b53ae94886003156bea630dd5416fbbb5f69a53e"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_iarb01/run_iarb_coordinator01.py",
+   "source_blob": "466c6b9b6b7414017f4000160b47014aafc208ee",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_iarb01/run_iarb_coordinator01.py",
+   "action": "taken from branch",
+   "sha256": "d471931fcab02fc7c91b654434362fcd5857c20a604d125161ea13d495c35dc8"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_lowpower01/RESULT.md",
+   "source_blob": "6fcdb2b59aa2c6540e7cf9b507db9115098098b4",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_lowpower01/RESULT.md",
+   "action": "taken from branch",
+   "sha256": "32381bffb85c8c4200a178de345c26276989ce8ae28e6255e7a74a337e31081f"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_lowpower01/lowpower_coordinator.py",
+   "source_blob": "069cb3a8f9ebfd42714656bb4b1508c2908e0643",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_lowpower01/lowpower_coordinator.py",
+   "action": "taken from branch",
+   "sha256": "8db01f3dbc8c786f454e916f4e940f34baf917dfde02ca22cca5dc8d12d699df"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_lowpower01/original_archive/05_CPU16_COORDINATOR_LOWPOWER01_NATIVE_20261217.zip",
+   "source_blob": "a158d95cd8ce8d7b358410bdba8ae8aa5e0e3ba0",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_lowpower01/original_archive/05_CPU16_COORDINATOR_LOWPOWER01_NATIVE_20261217.zip",
+   "action": "taken from branch",
+   "sha256": "d64895ce5f80273fb33306b54784744d4aae99fef5fc2081ded52afdc584c2cb"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_lowpower01/publication.json",
+   "source_blob": "50d3986d6bb70a408ff0e0cef71006105d38c352",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_lowpower01/publication.json",
+   "action": "taken from branch",
+   "sha256": "ae011846e8d9bb4b7228768ba3f1e16cfcb83a33230d91d7b07b373b8a8a398e"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_lowpower01/report/lowpower.json",
+   "source_blob": "ad5f1c4fd05d490d888cf6f8efbbdff424841b6a",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_lowpower01/report/lowpower.json",
+   "action": "taken from branch",
+   "sha256": "dd3b363a07a960f9a48d7e7d42ce7550570670f9f6e490878da4ee1fa50fdd54"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_lowpower01/report/lowpower_wai_regression.json",
+   "source_blob": "09f0cbd59b7cff1d776aacde745ee2928699584f",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_lowpower01/report/lowpower_wai_regression.json",
+   "action": "taken from branch",
+   "sha256": "844693a777470788cd2774586ac0e42f629fdaa4f0063c056eab5a97db58f42b"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_lowpower01/run_lowpower01.py",
+   "source_blob": "3c9ccbbbb2b9487dfed92f58e585b5925775f133",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_lowpower01/run_lowpower01.py",
+   "action": "taken from branch",
+   "sha256": "0aa69ff253ce9ade924066542a192c89bff08fb07316f8d2d182d804baafa78c"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_lowpower01/run_lowpower_wai_regression.py",
+   "source_blob": "48be06c8e6c9c03cfbfcf99080661bc11fdcd4ab",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_lowpower01/run_lowpower_wai_regression.py",
+   "action": "taken from branch",
+   "sha256": "7047678d808777fc4042257e72eae74b632912ed75f99a3b39071b3e1c812961"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_peripheral_clock01/RESULT.md",
+   "source_blob": "75b7fdf439dcc515740881e71268ee50fc968198",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_peripheral_clock01/RESULT.md",
+   "action": "taken from branch",
+   "sha256": "06f51f0169e37b24553d388038513508d3332d190ae38df4f9163714a4de8e6d"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_peripheral_clock01/original_archive/05_CPU16_COORDINATOR_PERIPHERAL_CLOCK01_NATIVE_20261217.zip",
+   "source_blob": "5049bb38450160358c8c91b77151433bcf25326b",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_peripheral_clock01/original_archive/05_CPU16_COORDINATOR_PERIPHERAL_CLOCK01_NATIVE_20261217.zip",
+   "action": "taken from branch",
+   "sha256": "b725735b6177586aed2e051860408f334fa5d7e488c759ea1d67e436c5fca16d"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_peripheral_clock01/peripheral_clock.py",
+   "source_blob": "c1922dce9ff93210f6997f07992d665df4173652",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_peripheral_clock01/peripheral_clock.py",
+   "action": "taken from branch",
+   "sha256": "e40c72d6230d7d42925ab999b68da854217560020a5b96566a6b1ec99fcb781f"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_peripheral_clock01/publication.json",
+   "source_blob": "d74806a6ec69465a5ea0c73cdaac051f3e1cf08b",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_peripheral_clock01/publication.json",
+   "action": "taken from branch",
+   "sha256": "5ba63e4680260da6dbb24448db71f69118d3a3d76fb75cc995d62c9d854caa9d"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_peripheral_clock01/report/peripheral_clock.json",
+   "source_blob": "35922fe03dce6ed140d6c8745631d27556021f3d",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_peripheral_clock01/report/peripheral_clock.json",
+   "action": "taken from branch",
+   "sha256": "200b3c3b7362a33d522f5607bc82d56aff490a85c513c0ce4cadc9686d73c1dc"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_peripheral_clock01/run_peripheral_clock01.py",
+   "source_blob": "ac56d5d2aa9c37b3235a1f3339b7adc08f7c3a88",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_peripheral_clock01/run_peripheral_clock01.py",
+   "action": "taken from branch",
+   "sha256": "b095cc23cd59709c2b817065357df29cd18aeed1a5ca9ae926b6c6411834f4bf"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_timer_mmio01/RESULT.md",
+   "source_blob": "f67f1fb2ebb17d8c248ecb96107ee6e5c6ef0251",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_timer_mmio01/RESULT.md",
+   "action": "taken from branch",
+   "sha256": "6e55989b49951f97e87101c4e99b19f4595f35f4d864825849453299e523eb84"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_timer_mmio01/SHA256SUMS.txt",
+   "source_blob": "16ee9fd6f186d7a3724544fac8cfecbebce6556f",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_timer_mmio01/SHA256SUMS.txt",
+   "action": "taken from branch",
+   "sha256": "7393be758ccbdce37a76d99da3201918e38543d1ad43b72f39a3afa5df690f65"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_timer_mmio01/original_archive/05_CPU16_COORDINATOR_TIMER_MMIO01_NATIVE_20261217.zip",
+   "source_blob": "365067332b09b13fcbb1224616d5573fbd2b93f7",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_timer_mmio01/original_archive/05_CPU16_COORDINATOR_TIMER_MMIO01_NATIVE_20261217.zip",
+   "action": "taken from branch",
+   "sha256": "b732f17f1434840b42fa9bba373ee46ff89bce44cc2f6a685702993904fc2fab"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_timer_mmio01/publication.json",
+   "source_blob": "bf01ea51db45bbcc4dc9e2cc162cabb4f006c4e0",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_timer_mmio01/publication.json",
+   "action": "taken from branch",
+   "sha256": "8fb9ca5e9e0589e73e121a97b3f973eb853b4fa7afd41be8494fe4e80e4ad8b5"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_timer_mmio01/report/timer_mmio.json",
+   "source_blob": "5911cad0e05032ebc09f2069630f32c4036159aa",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_timer_mmio01/report/timer_mmio.json",
+   "action": "taken from branch",
+   "sha256": "015edf2179a6fc429a910c4859b4a4d3c01010cc4d92342bc7b308efbafab32e"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_timer_mmio01/rerun/environment.json",
+   "source_blob": "e21d0cd0871e9aaffd2ff66db464e94173a05f2b",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_timer_mmio01/rerun/environment.json",
+   "action": "taken from branch",
+   "sha256": "cad9b669fcbde66fe21e310b744111fdd4773340f499efebde059b62a0899518"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_timer_mmio01/rerun/run_lowpower01.json",
+   "source_blob": "ad5f1c4fd05d490d888cf6f8efbbdff424841b6a",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_timer_mmio01/rerun/run_lowpower01.json",
+   "action": "taken from branch",
+   "sha256": "dd3b363a07a960f9a48d7e7d42ce7550570670f9f6e490878da4ee1fa50fdd54"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_timer_mmio01/rerun/run_lowpower_wai_regression.json",
+   "source_blob": "09f0cbd59b7cff1d776aacde745ee2928699584f",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_timer_mmio01/rerun/run_lowpower_wai_regression.json",
+   "action": "taken from branch",
+   "sha256": "844693a777470788cd2774586ac0e42f629fdaa4f0063c056eab5a97db58f42b"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_timer_mmio01/rerun/run_peripheral_clock01.json",
+   "source_blob": "35922fe03dce6ed140d6c8745631d27556021f3d",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_timer_mmio01/rerun/run_peripheral_clock01.json",
+   "action": "taken from branch",
+   "sha256": "200b3c3b7362a33d522f5607bc82d56aff490a85c513c0ce4cadc9686d73c1dc"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_timer_mmio01/rerun/run_wai_coordinator01.json",
+   "source_blob": "09f0cbd59b7cff1d776aacde745ee2928699584f",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_timer_mmio01/rerun/run_wai_coordinator01.json",
+   "action": "taken from branch",
+   "sha256": "844693a777470788cd2774586ac0e42f629fdaa4f0063c056eab5a97db58f42b"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_timer_mmio01/run_timer_mmio01.py",
+   "source_blob": "857d89c7991b31f5071d324fe99bbe04d71825ee",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_timer_mmio01/run_timer_mmio01.py",
+   "action": "taken from branch",
+   "sha256": "3fc183f7232a97d16171dce45ee4e9367c419aefc7700d0dde0d5cfa8842c147"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_timer_mmio01/timer_mmio.py",
+   "source_blob": "4b0a561fdf3c12d2d5de520b8cbccd07bc8ef4fa",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_timer_mmio01/timer_mmio.py",
+   "action": "taken from branch",
+   "sha256": "cd08af794cae07f7a0a63355e64c5db33db7d1505da7ba1d5dbf4b0e3778e245"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_unified_audit01/RESULT.md",
+   "source_blob": "14f6e194ea4e202e4fdeb5c61ce6c6c75934961a",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_unified_audit01/RESULT.md",
+   "action": "taken from branch",
+   "sha256": "8400e78d885e60e74c3df6caf8ed31d710b5ba90d131363a029893a70c985eb0"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_unified_audit01/original_archive/05_CPU16_COORDINATOR_UNIFIED_AUDIT01_NATIVE_20261217.zip",
+   "source_blob": "1e1a039058e6c7cd83114d660adc77fb315d6802",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_unified_audit01/original_archive/05_CPU16_COORDINATOR_UNIFIED_AUDIT01_NATIVE_20261217.zip",
+   "action": "taken from branch",
+   "sha256": "e7563a71deafecf00b0e0a1fe00e2ecfedcab04e8c030120df0665d3ba0a6c46"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_unified_audit01/publication.json",
+   "source_blob": "4e7db4a83651e9111aa68047dd6f288c0a89ea17",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_unified_audit01/publication.json",
+   "action": "taken from branch",
+   "sha256": "b76f3699f65ea4310ebc980323717e6a7865f09a1e61b8ce481a4aeac62d9a36"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_unified_audit01/report/unified_audit.json",
+   "source_blob": "57f813420bb07f32b79e846f00b86ed702b9eff9",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_unified_audit01/report/unified_audit.json",
+   "action": "taken from branch",
+   "sha256": "e05adf88b062f4fbcb5ab07e944de8e7caf799f7f8a7e1d5c5332ee59eaa6ca5"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_unified_audit01/run_unified_audit01.py",
+   "source_blob": "bc9a133ba16d26d7df3bd9a3067df1703d286875",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_unified_audit01/run_unified_audit01.py",
+   "action": "taken from branch",
+   "sha256": "ec46319ed6091569db3d843141e89b14019b3f1904f2e50407944a17b7e32729"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_unified_audit01/unified_audit.py",
+   "source_blob": "8107692c148ba092aafa7cc95ef67745c8df68f5",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_unified_audit01/unified_audit.py",
+   "action": "taken from branch",
+   "sha256": "2da8197fdaca37d3f56242ba0a82f2b899b45e78f0179f80a97da303d46fd5b5"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_wai01/RESULT.md",
+   "source_blob": "1adf523b29878d68c0c70d8ba43f1508727fa28a",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_wai01/RESULT.md",
+   "action": "taken from branch",
+   "sha256": "4ec131243e41f61b31de14d5e492d52dc68c2bc90947eeecc6ee498ef22e54e4"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_wai01/original_archive/05_CPU16_COORDINATOR_WAI01_NATIVE_20261217.zip",
+   "source_blob": "88e73b6b3dc1025939eadea04b22788cf3e1582f",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_wai01/original_archive/05_CPU16_COORDINATOR_WAI01_NATIVE_20261217.zip",
+   "action": "taken from branch",
+   "sha256": "f022043fa217882d5e99ab28193f9fca677ece27d71943048d416d4162e6118b"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_wai01/publication.json",
+   "source_blob": "c053af146b154596b060afd76dbbfd17bb9330ce",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_wai01/publication.json",
+   "action": "taken from branch",
+   "sha256": "338077e07522e5460d60942d18a0e2f7c27f692a40a08687e3efd1bfcdb602da"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_wai01/report/wai_coordinator.json",
+   "source_blob": "09f0cbd59b7cff1d776aacde745ee2928699584f",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_wai01/report/wai_coordinator.json",
+   "action": "taken from branch",
+   "sha256": "844693a777470788cd2774586ac0e42f629fdaa4f0063c056eab5a97db58f42b"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_wai01/run_wai_coordinator01.py",
+   "source_blob": "2eda9521e4960009bb099700fdcaab7ced4d9187",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_wai01/run_wai_coordinator01.py",
+   "action": "taken from branch",
+   "sha256": "6ec1878176ad82046f01cafc85d831dc3430bb990a9c563d80639d1c782f1dcc"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-17/cpu16_coordinator_wai01/wai_coordinator.py",
+   "source_blob": "8665cc0416b6205c6b316d787aec75ca97fd1187",
+   "destination": "emulator/validation/nominal_2026-12-17/cpu16_coordinator_wai01/wai_coordinator.py",
+   "action": "taken from branch",
+   "sha256": "03d9f0cce9762959a20abb0f878e669ffa73eba743ed3f9dceae04a30e9edd5e"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-18/cpu16_coordinator_auto_iack01/AUTO_IACK_RESULT.md",
+   "source_blob": "6789a4f176b46b388b9ddc55fbaa2e99775987ad",
+   "destination": "emulator/validation/nominal_2026-12-18/cpu16_coordinator_auto_iack01/AUTO_IACK_RESULT.md",
+   "action": "taken from branch",
+   "sha256": "a7a3862fb97653b0742717195c7e41a6b4a4850cc2e70ab80c0cfc323e82e168"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-18/cpu16_coordinator_auto_iack01/SHA256SUMS.txt",
+   "source_blob": "ec7a513f753713fdbbf7f6cc94bc092f4ccb0054",
+   "destination": "emulator/validation/nominal_2026-12-18/cpu16_coordinator_auto_iack01/SHA256SUMS.txt",
+   "action": "taken from branch",
+   "sha256": "d965f7d9f47c1b81a3e1a50cd22afb0e3c016427c14522e3e7451a1f18f747b8"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-18/cpu16_coordinator_auto_iack01/TIMER_MMIO01_SHA256SUMS.txt",
+   "source_blob": "16ee9fd6f186d7a3724544fac8cfecbebce6556f",
+   "destination": "emulator/validation/nominal_2026-12-18/cpu16_coordinator_auto_iack01/TIMER_MMIO01_SHA256SUMS.txt",
+   "action": "taken from branch",
+   "sha256": "7393be758ccbdce37a76d99da3201918e38543d1ad43b72f39a3afa5df690f65"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-18/cpu16_coordinator_auto_iack01/auto_iack.py",
+   "source_blob": "431867c51ee40fc77c97d5c43a71b508478c1f69",
+   "destination": "emulator/validation/nominal_2026-12-18/cpu16_coordinator_auto_iack01/auto_iack.py",
+   "action": "taken from branch",
+   "sha256": "cbb3216e05bf9f362d86c6737a71da19d0cbf10ce5f51dea2befb211c883d165"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-18/cpu16_coordinator_auto_iack01/auto_rerun/environment.json",
+   "source_blob": "67364abe766e24bb4d55ff3f2d03a090ccd0e9f4",
+   "destination": "emulator/validation/nominal_2026-12-18/cpu16_coordinator_auto_iack01/auto_rerun/environment.json",
+   "action": "taken from branch",
+   "sha256": "ab6676a2f643a9d62545a359e510e8f202433528c8d39b30f7f94e47dfc59382"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-18/cpu16_coordinator_auto_iack01/auto_rerun/run_lowpower01.json",
+   "source_blob": "ad5f1c4fd05d490d888cf6f8efbbdff424841b6a",
+   "destination": "emulator/validation/nominal_2026-12-18/cpu16_coordinator_auto_iack01/auto_rerun/run_lowpower01.json",
+   "action": "taken from branch",
+   "sha256": "dd3b363a07a960f9a48d7e7d42ce7550570670f9f6e490878da4ee1fa50fdd54"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-18/cpu16_coordinator_auto_iack01/auto_rerun/run_peripheral_clock01.json",
+   "source_blob": "35922fe03dce6ed140d6c8745631d27556021f3d",
+   "destination": "emulator/validation/nominal_2026-12-18/cpu16_coordinator_auto_iack01/auto_rerun/run_peripheral_clock01.json",
+   "action": "taken from branch",
+   "sha256": "200b3c3b7362a33d522f5607bc82d56aff490a85c513c0ce4cadc9686d73c1dc"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-18/cpu16_coordinator_auto_iack01/auto_rerun/run_timer_mmio01.json",
+   "source_blob": "5911cad0e05032ebc09f2069630f32c4036159aa",
+   "destination": "emulator/validation/nominal_2026-12-18/cpu16_coordinator_auto_iack01/auto_rerun/run_timer_mmio01.json",
+   "action": "taken from branch",
+   "sha256": "015edf2179a6fc429a910c4859b4a4d3c01010cc4d92342bc7b308efbafab32e"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-18/cpu16_coordinator_auto_iack01/auto_rerun/run_wai_coordinator01.json",
+   "source_blob": "09f0cbd59b7cff1d776aacde745ee2928699584f",
+   "destination": "emulator/validation/nominal_2026-12-18/cpu16_coordinator_auto_iack01/auto_rerun/run_wai_coordinator01.json",
+   "action": "taken from branch",
+   "sha256": "844693a777470788cd2774586ac0e42f629fdaa4f0063c056eab5a97db58f42b"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-18/cpu16_coordinator_auto_iack01/original_archive/05_CPU16_COORDINATOR_AUTO_IACK01_NATIVE_20261218.zip",
+   "source_blob": "060141849eca2383247771cbb2935a2f1ae80876",
+   "destination": "emulator/validation/nominal_2026-12-18/cpu16_coordinator_auto_iack01/original_archive/05_CPU16_COORDINATOR_AUTO_IACK01_NATIVE_20261218.zip",
+   "action": "taken from branch",
+   "sha256": "ae7c02999ccef7b735241aca2ebfb582e92fed769d60215e6c6c1f55c4bcc1d3"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-18/cpu16_coordinator_auto_iack01/publication.json",
+   "source_blob": "95a99deb1baadb44654de8b4d04675c1dc6e8b5c",
+   "destination": "emulator/validation/nominal_2026-12-18/cpu16_coordinator_auto_iack01/publication.json",
+   "action": "taken from branch",
+   "sha256": "a75e55ef45fc9627a326f0726680d2f693b0fa74747db5692e9a58feb3ed2973"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-18/cpu16_coordinator_auto_iack01/report/auto_iack.json",
+   "source_blob": "f63574063e73db366bc8d7fd95c00bbb9e2eacc9",
+   "destination": "emulator/validation/nominal_2026-12-18/cpu16_coordinator_auto_iack01/report/auto_iack.json",
+   "action": "taken from branch",
+   "sha256": "cb36e114b4b92731d8e863a7f6d57d8f534e2359109fcde6e2ebd9ba4320b8f8"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-18/cpu16_coordinator_auto_iack01/run_auto_iack01.py",
+   "source_blob": "061ce4a6bd512a13af8815b55efb4922e2300a0f",
+   "destination": "emulator/validation/nominal_2026-12-18/cpu16_coordinator_auto_iack01/run_auto_iack01.py",
+   "action": "taken from branch",
+   "sha256": "7d89c93b99bc4218aa42209d1320b4ed441894f60a6697433890bca8e4f9d10a"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-18/cpu16_coordinator_delayed_iack01/DELAYED_IACK_RESULT.md",
+   "source_blob": "88d32f3f0b208af3e25a4c9d69d42a7f6387be4c",
+   "destination": "emulator/validation/nominal_2026-12-18/cpu16_coordinator_delayed_iack01/DELAYED_IACK_RESULT.md",
+   "action": "taken from branch",
+   "sha256": "f5c89fa78643a7853bb649307c2ce1726a0ac2618b8b985bfa0726e11663da8f"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-18/cpu16_coordinator_delayed_iack01/G05_COORDINATOR_HANDOFF.md",
+   "source_blob": "c55dff64a17ffaa824a27b6ad697888b62a48780",
+   "destination": "emulator/validation/nominal_2026-12-18/cpu16_coordinator_delayed_iack01/G05_COORDINATOR_HANDOFF.md",
+   "action": "taken from branch",
+   "sha256": "6e0e69184d79f7c11fef793a52f919b1ddc6e7593d60358a0bb56aaec179651c"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-18/cpu16_coordinator_delayed_iack01/PENDING_CLOCK01_SHA256SUMS.txt",
+   "source_blob": "a22500ae91e8b432b4978656052f61524e3decf5",
+   "destination": "emulator/validation/nominal_2026-12-18/cpu16_coordinator_delayed_iack01/PENDING_CLOCK01_SHA256SUMS.txt",
+   "action": "taken from branch",
+   "sha256": "c0e92804239f8d60d39dd1f5122e43a2aef2427300c46571b4e82c5f88fd5bd1"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-18/cpu16_coordinator_delayed_iack01/SHA256SUMS.txt",
+   "source_blob": "de61c486e754aaf3abec376915d234833c91f77e",
+   "destination": "emulator/validation/nominal_2026-12-18/cpu16_coordinator_delayed_iack01/SHA256SUMS.txt",
+   "action": "taken from branch",
+   "sha256": "40bf36da1dfa6de42b94b8f0eca4228476555824714a1f9b5ef0a5197f8391e5"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-18/cpu16_coordinator_delayed_iack01/delay_rerun/environment.json",
+   "source_blob": "ef944dfcaaf7353a5a0838d12f789ba4493d8e4f",
+   "destination": "emulator/validation/nominal_2026-12-18/cpu16_coordinator_delayed_iack01/delay_rerun/environment.json",
+   "action": "taken from branch",
+   "sha256": "e2f0215644e793b0537b7dd523f7a439129cd92cebf5fc7e2276b403135e76e7"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-18/cpu16_coordinator_delayed_iack01/delay_rerun/run_auto_iack01.json",
+   "source_blob": "f63574063e73db366bc8d7fd95c00bbb9e2eacc9",
+   "destination": "emulator/validation/nominal_2026-12-18/cpu16_coordinator_delayed_iack01/delay_rerun/run_auto_iack01.json",
+   "action": "taken from branch",
+   "sha256": "cb36e114b4b92731d8e863a7f6d57d8f534e2359109fcde6e2ebd9ba4320b8f8"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-18/cpu16_coordinator_delayed_iack01/delay_rerun/run_lowpower01.json",
+   "source_blob": "ad5f1c4fd05d490d888cf6f8efbbdff424841b6a",
+   "destination": "emulator/validation/nominal_2026-12-18/cpu16_coordinator_delayed_iack01/delay_rerun/run_lowpower01.json",
+   "action": "taken from branch",
+   "sha256": "dd3b363a07a960f9a48d7e7d42ce7550570670f9f6e490878da4ee1fa50fdd54"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-18/cpu16_coordinator_delayed_iack01/delay_rerun/run_pending_clock01.json",
+   "source_blob": "23ca16c8e39daf3192817aa979c7519261b0f1d2",
+   "destination": "emulator/validation/nominal_2026-12-18/cpu16_coordinator_delayed_iack01/delay_rerun/run_pending_clock01.json",
+   "action": "taken from branch",
+   "sha256": "f869b9e8c868dc80458f84fc5b0275a8e83912a5fabe65e916e15bcd63921834"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-18/cpu16_coordinator_delayed_iack01/delay_rerun/run_peripheral_clock01.json",
+   "source_blob": "35922fe03dce6ed140d6c8745631d27556021f3d",
+   "destination": "emulator/validation/nominal_2026-12-18/cpu16_coordinator_delayed_iack01/delay_rerun/run_peripheral_clock01.json",
+   "action": "taken from branch",
+   "sha256": "200b3c3b7362a33d522f5607bc82d56aff490a85c513c0ce4cadc9686d73c1dc"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-18/cpu16_coordinator_delayed_iack01/delay_rerun/run_timer_mmio01.json",
+   "source_blob": "5911cad0e05032ebc09f2069630f32c4036159aa",
+   "destination": "emulator/validation/nominal_2026-12-18/cpu16_coordinator_delayed_iack01/delay_rerun/run_timer_mmio01.json",
+   "action": "taken from branch",
+   "sha256": "015edf2179a6fc429a910c4859b4a4d3c01010cc4d92342bc7b308efbafab32e"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-18/cpu16_coordinator_delayed_iack01/delay_rerun/run_wai_coordinator01.json",
+   "source_blob": "09f0cbd59b7cff1d776aacde745ee2928699584f",
+   "destination": "emulator/validation/nominal_2026-12-18/cpu16_coordinator_delayed_iack01/delay_rerun/run_wai_coordinator01.json",
+   "action": "taken from branch",
+   "sha256": "844693a777470788cd2774586ac0e42f629fdaa4f0063c056eab5a97db58f42b"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-18/cpu16_coordinator_delayed_iack01/delayed_iack.py",
+   "source_blob": "64700bbbb0f59f705eb01974417f926c4bc7d624",
+   "destination": "emulator/validation/nominal_2026-12-18/cpu16_coordinator_delayed_iack01/delayed_iack.py",
+   "action": "taken from branch",
+   "sha256": "704f4b4c79052889e05755c6ea77988ed200da2e9917ed4ef9eb41ca3d1e2d0f"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-18/cpu16_coordinator_delayed_iack01/original_archive/05_CPU16_COORDINATOR_DELAYED_IACK01_NATIVE_20261218.zip",
+   "source_blob": "36aafd9791630b97f20fa49a42bf331a8d5d809b",
+   "destination": "emulator/validation/nominal_2026-12-18/cpu16_coordinator_delayed_iack01/original_archive/05_CPU16_COORDINATOR_DELAYED_IACK01_NATIVE_20261218.zip",
+   "action": "taken from branch",
+   "sha256": "c9ce0a566c6fd6f0d91af921917ee700bc45f954279003fd39cffce34961764b"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-18/cpu16_coordinator_delayed_iack01/publication.json",
+   "source_blob": "b01ae6d6177f4ffe1a72f806acf78e3cf2178f29",
+   "destination": "emulator/validation/nominal_2026-12-18/cpu16_coordinator_delayed_iack01/publication.json",
+   "action": "taken from branch",
+   "sha256": "4789b0540a6a3d85fd4d5585c898303216c989d53fdfbf414d1b991ec47a9427"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-18/cpu16_coordinator_delayed_iack01/report/delayed_iack.json",
+   "source_blob": "4cd95aa5b47f51dc24ba5b2553924a35a4eadcf1",
+   "destination": "emulator/validation/nominal_2026-12-18/cpu16_coordinator_delayed_iack01/report/delayed_iack.json",
+   "action": "taken from branch",
+   "sha256": "a4d8bac626ae7df065956f911b97fcf32deafc93173a0c1e67387b5f1834ca7f"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-18/cpu16_coordinator_delayed_iack01/run_delayed_iack01.py",
+   "source_blob": "152c6320f40d762177a76f0b34846833b93a1629",
+   "destination": "emulator/validation/nominal_2026-12-18/cpu16_coordinator_delayed_iack01/run_delayed_iack01.py",
+   "action": "taken from branch",
+   "sha256": "47bcd2987e7693151dbae0344146baa49e6bab490655996da7e9b152c4f72a5d"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-18/cpu16_coordinator_pending_clock01/AUTO_IACK01_SHA256SUMS.txt",
+   "source_blob": "ec7a513f753713fdbbf7f6cc94bc092f4ccb0054",
+   "destination": "emulator/validation/nominal_2026-12-18/cpu16_coordinator_pending_clock01/AUTO_IACK01_SHA256SUMS.txt",
+   "action": "taken from branch",
+   "sha256": "d965f7d9f47c1b81a3e1a50cd22afb0e3c016427c14522e3e7451a1f18f747b8"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-18/cpu16_coordinator_pending_clock01/PENDING_CLOCK_RESULT.md",
+   "source_blob": "74474592df7a909608c71e08c4fcb766d8740142",
+   "destination": "emulator/validation/nominal_2026-12-18/cpu16_coordinator_pending_clock01/PENDING_CLOCK_RESULT.md",
+   "action": "taken from branch",
+   "sha256": "2ebcf26cc651c1b898352cea6fd7ed3c3d931cd3a043b453ca21d55029fdb6ac"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-18/cpu16_coordinator_pending_clock01/SHA256SUMS.txt",
+   "source_blob": "a22500ae91e8b432b4978656052f61524e3decf5",
+   "destination": "emulator/validation/nominal_2026-12-18/cpu16_coordinator_pending_clock01/SHA256SUMS.txt",
+   "action": "taken from branch",
+   "sha256": "c0e92804239f8d60d39dd1f5122e43a2aef2427300c46571b4e82c5f88fd5bd1"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-18/cpu16_coordinator_pending_clock01/original_archive/05_CPU16_COORDINATOR_PENDING_CLOCK01_NATIVE_20261218.zip",
+   "source_blob": "ee4dc243a5028d5238129e46a8bdd101976282c5",
+   "destination": "emulator/validation/nominal_2026-12-18/cpu16_coordinator_pending_clock01/original_archive/05_CPU16_COORDINATOR_PENDING_CLOCK01_NATIVE_20261218.zip",
+   "action": "taken from branch",
+   "sha256": "e08c8795d19428360faa8b6bb9ef7feeb901447ebf9e3322266c5c35a8a2624f"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-18/cpu16_coordinator_pending_clock01/pending_clock.py",
+   "source_blob": "6539861a22eb785c46416bdfba78c77a48e6a67b",
+   "destination": "emulator/validation/nominal_2026-12-18/cpu16_coordinator_pending_clock01/pending_clock.py",
+   "action": "taken from branch",
+   "sha256": "c4483371330808ad3fc70a47cca1b53dca243af5f7cedce5a5d07a6925093d93"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-18/cpu16_coordinator_pending_clock01/pending_rerun/environment.json",
+   "source_blob": "44a0b6e081cd3fb455b7d1fa1df14e8fc9d5b43f",
+   "destination": "emulator/validation/nominal_2026-12-18/cpu16_coordinator_pending_clock01/pending_rerun/environment.json",
+   "action": "taken from branch",
+   "sha256": "0997def74b0d3434214e928ed34827e74e15d354bc66d1eb9ea188918fec63a4"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-18/cpu16_coordinator_pending_clock01/pending_rerun/run_auto_iack01.json",
+   "source_blob": "f63574063e73db366bc8d7fd95c00bbb9e2eacc9",
+   "destination": "emulator/validation/nominal_2026-12-18/cpu16_coordinator_pending_clock01/pending_rerun/run_auto_iack01.json",
+   "action": "taken from branch",
+   "sha256": "cb36e114b4b92731d8e863a7f6d57d8f534e2359109fcde6e2ebd9ba4320b8f8"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-18/cpu16_coordinator_pending_clock01/pending_rerun/run_lowpower01.json",
+   "source_blob": "ad5f1c4fd05d490d888cf6f8efbbdff424841b6a",
+   "destination": "emulator/validation/nominal_2026-12-18/cpu16_coordinator_pending_clock01/pending_rerun/run_lowpower01.json",
+   "action": "taken from branch",
+   "sha256": "dd3b363a07a960f9a48d7e7d42ce7550570670f9f6e490878da4ee1fa50fdd54"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-18/cpu16_coordinator_pending_clock01/pending_rerun/run_peripheral_clock01.json",
+   "source_blob": "35922fe03dce6ed140d6c8745631d27556021f3d",
+   "destination": "emulator/validation/nominal_2026-12-18/cpu16_coordinator_pending_clock01/pending_rerun/run_peripheral_clock01.json",
+   "action": "taken from branch",
+   "sha256": "200b3c3b7362a33d522f5607bc82d56aff490a85c513c0ce4cadc9686d73c1dc"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-18/cpu16_coordinator_pending_clock01/pending_rerun/run_timer_mmio01.json",
+   "source_blob": "5911cad0e05032ebc09f2069630f32c4036159aa",
+   "destination": "emulator/validation/nominal_2026-12-18/cpu16_coordinator_pending_clock01/pending_rerun/run_timer_mmio01.json",
+   "action": "taken from branch",
+   "sha256": "015edf2179a6fc429a910c4859b4a4d3c01010cc4d92342bc7b308efbafab32e"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-18/cpu16_coordinator_pending_clock01/pending_rerun/run_wai_coordinator01.json",
+   "source_blob": "09f0cbd59b7cff1d776aacde745ee2928699584f",
+   "destination": "emulator/validation/nominal_2026-12-18/cpu16_coordinator_pending_clock01/pending_rerun/run_wai_coordinator01.json",
+   "action": "taken from branch",
+   "sha256": "844693a777470788cd2774586ac0e42f629fdaa4f0063c056eab5a97db58f42b"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-18/cpu16_coordinator_pending_clock01/publication.json",
+   "source_blob": "e3dee4ecc7b1e0acdc806f4db9aa3b7abbbff7cb",
+   "destination": "emulator/validation/nominal_2026-12-18/cpu16_coordinator_pending_clock01/publication.json",
+   "action": "taken from branch",
+   "sha256": "54abebfd81c87a905a62e496b2b184c9fb4a867ce337a31c6c8a4abff349d7fe"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-18/cpu16_coordinator_pending_clock01/report/pending_clock.json",
+   "source_blob": "23ca16c8e39daf3192817aa979c7519261b0f1d2",
+   "destination": "emulator/validation/nominal_2026-12-18/cpu16_coordinator_pending_clock01/report/pending_clock.json",
+   "action": "taken from branch",
+   "sha256": "f869b9e8c868dc80458f84fc5b0275a8e83912a5fabe65e916e15bcd63921834"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-18/cpu16_coordinator_pending_clock01/run_pending_clock01.py",
+   "source_blob": "9a3502da7dfa9df0173106a6c8889e03e02dedeb",
+   "destination": "emulator/validation/nominal_2026-12-18/cpu16_coordinator_pending_clock01/run_pending_clock01.py",
+   "action": "taken from branch",
+   "sha256": "468bfe6dc6437198a58da83078621fc934dc4ef386c9aee67f3546ac419872f1"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-19/cpu16_stock_profile_admission01/GIT_BLOBS.txt",
+   "source_blob": "8df859adc097319d1317949aeaa1dd921b849456",
+   "destination": "emulator/validation/nominal_2026-12-19/cpu16_stock_profile_admission01/GIT_BLOBS.txt",
+   "action": "taken from branch",
+   "sha256": "30bae5ef7bbac5744b66b555f647b458cdc6d27d15fd636cb287e218d2129fac"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-19/cpu16_stock_profile_admission01/RESULT.md",
+   "source_blob": "1e6bac13e42ef5afdf4583dd177dbac131b61cd4",
+   "destination": "emulator/validation/nominal_2026-12-19/cpu16_stock_profile_admission01/RESULT.md",
+   "action": "taken from branch",
+   "sha256": "084b82d06dc079c3b4a823857dc29d36a81dd21ae5c41c71b57d82cfba9122c7"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-19/cpu16_stock_profile_admission01/SHA256SUMS.txt",
+   "source_blob": "daffcb7141fb551f8c19594c5b3b83ab0e228f0c",
+   "destination": "emulator/validation/nominal_2026-12-19/cpu16_stock_profile_admission01/SHA256SUMS.txt",
+   "action": "taken from branch",
+   "sha256": "a534a34e077d15e929f51dc3ae8f88f5aaffc93210c9420eb0de12caf34bb710"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-19/cpu16_stock_profile_admission01/admission.json",
+   "source_blob": "f4e17b87463aaa8f1f10663f543334f699d407da",
+   "destination": "emulator/validation/nominal_2026-12-19/cpu16_stock_profile_admission01/admission.json",
+   "action": "taken from branch",
+   "sha256": "8666cf559589331892c01ee22fad20fefe00264d0374a3d95061eb036f215d02"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-19/cpu16_stock_profile_admission01/original_archive/05_CPU16_STOCK_PROFILE_ADMISSION01_NATIVE_20261219.zip",
+   "source_blob": "25e2e28b943b55ecd2ec39af478f07594b2f9170",
+   "destination": "emulator/validation/nominal_2026-12-19/cpu16_stock_profile_admission01/original_archive/05_CPU16_STOCK_PROFILE_ADMISSION01_NATIVE_20261219.zip",
+   "action": "taken from branch",
+   "sha256": "8a83d226a32b22c022b873beebc396f6ec560dbc57eab6cfa7377fd2f4713cae"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-19/cpu16_stock_profile_admission01/provenance.json",
+   "source_blob": "f9f3b6fc5b6e1c21ee9553c02f8d1cbdfdaeeeb7",
+   "destination": "emulator/validation/nominal_2026-12-19/cpu16_stock_profile_admission01/provenance.json",
+   "action": "taken from branch",
+   "sha256": "05cc6d9d622f5a79fe32b002b3309b4c967f0c5a7aa89cbcc36cfdd78d912fef"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-19/cpu16_stock_profile_admission01/publication.json",
+   "source_blob": "3a2b38fd73b9d81d4e8a85f21039825b3c839f33",
+   "destination": "emulator/validation/nominal_2026-12-19/cpu16_stock_profile_admission01/publication.json",
+   "action": "taken from branch",
+   "sha256": "cee3043afbfe1d8e3ebb564a8da3eb2c3b90b88afa61cd6ede74e47d2566c3f8"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-19/cpu16_stock_profile_admission01/replay.sh",
+   "source_blob": "478c432dca3a20588f60a6175b5370474359c8a3",
+   "destination": "emulator/validation/nominal_2026-12-19/cpu16_stock_profile_admission01/replay.sh",
+   "action": "taken from branch",
+   "sha256": "48a4e7110d9a4cc86b7f8e9ee7110732c2c11a0c12a22ab36923c2defccac502"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-19/cpu16_stock_profile_admission01/run_profile_admission01.py",
+   "source_blob": "951b6ee7874dbdfce957ac46cff539c5588d9cb4",
+   "destination": "emulator/validation/nominal_2026-12-19/cpu16_stock_profile_admission01/run_profile_admission01.py",
+   "action": "taken from branch",
+   "sha256": "65fe2d40e198f68631d7e1d80e5669f262aff5566c275bcb8cdddaf2b5c8861c"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-20/cpu16_stock_trace_contract01/contract.ps1",
+   "source_blob": "06cd8490963bcbe04c09f63666a937a7224db653",
+   "destination": "emulator/validation/nominal_2026-12-20/cpu16_stock_trace_contract01/contract.ps1",
+   "action": "taken from branch",
+   "sha256": "cc9317c34f071d6dcbd508ac917d379bbe8da89cd5c6ed35228b536fd4c94ca4"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-21/cpu16_stock_route01/NATIVE.md",
+   "source_blob": "9c4c335bd1b3190367019807ad743362baca3999",
+   "destination": "emulator/validation/nominal_2026-12-21/cpu16_stock_route01/NATIVE.md",
+   "action": "taken from branch",
+   "sha256": "da6e654140a3c2356f696917bbd419dfd56071b2ad2934e1e2420fd36fb2f3e5"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-21/cpu16_stock_route01/batch.py",
+   "source_blob": "83d7e23236fd562cafd244e876053e72c7df4285",
+   "destination": "emulator/validation/nominal_2026-12-21/cpu16_stock_route01/batch.py",
+   "action": "taken from branch",
+   "sha256": "2f2c28ac85530437c09c8b9cfbc5a9380f10c3c7faa74dcca60a1c9344b13bbb"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-21/cpu16_stock_route01/collisions.py",
+   "source_blob": "3f3580c21064a68ec62b28275ec8e18e42a2c8ff",
+   "destination": "emulator/validation/nominal_2026-12-21/cpu16_stock_route01/collisions.py",
+   "action": "taken from branch",
+   "sha256": "cc130a5b9c23b010dcc055c3674515ab886bd057f5f7bf3ccae211d154db76bb"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-21/cpu16_stock_route01/matrix.py",
+   "source_blob": "90da262d67b3eeb6fa281ab176f7aa4cccb4793d",
+   "destination": "emulator/validation/nominal_2026-12-21/cpu16_stock_route01/matrix.py",
+   "action": "taken from branch",
+   "sha256": "17182d5db707835334decdcb43aaae3571e68f998c9b6aa47e25400de8ca6303"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-21/cpu16_stock_route01/native.py",
+   "source_blob": "0a26fa54f84e4c7edfbe85dd00816e7d6a4158a0",
+   "destination": "emulator/validation/nominal_2026-12-21/cpu16_stock_route01/native.py",
+   "action": "taken from branch",
+   "sha256": "2f3a1dc384711ab8caab4ca889f3ae0a9e4f66605f349aa06fb6f9227d6a84f3"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-21/cpu16_stock_route01/routed.py",
+   "source_blob": "b8ccd9633a4b52d54f442ea6f82fffff7a8a9fbb",
+   "destination": "emulator/validation/nominal_2026-12-21/cpu16_stock_route01/routed.py",
+   "action": "taken from branch",
+   "sha256": "640ff61d9c5ccaf25203491139e61c4d2ff6169ab84139bb597844d75f992798"
+  },
+  {
+   "source_path": "validation/nominal_2026-12-21/cpu16_stock_route01/scheduled.py",
+   "source_blob": "3a0c53bd76bc5d377028bd4eb69207afd6981e1b",
+   "destination": "emulator/validation/nominal_2026-12-21/cpu16_stock_route01/scheduled.py",
+   "action": "taken from branch",
+   "sha256": "8f90c99da82ddfadbdcc72029fc4c85b7c5ce5b0a74c2dd8dff6e4f6883e7c2f"
+  }
+ ]
+}

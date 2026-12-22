@@ -1,0 +1,1 @@
+{"counts": {"assertions": 4865, "blocked_wakes": 4, "cases": 78, "cycles": 354, "denials": 261, "entries": 40, "faults": 6, "pending_resets": 16, "ticks": 358}, "newISAForms": 0, "observedClt": null, "physicalClt": null, "status": "PASS"}

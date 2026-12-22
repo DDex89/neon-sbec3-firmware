@@ -1,0 +1,344 @@
+{
+  "id": "CPU16-NOMINAL-RELBRANCH4-NATIVE-20261213",
+  "status": "PASS",
+  "firmwareRevision": "afa7bdb4043e2b3341a329a5c1bcca48dba3304e",
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "inputs": {
+    "core/cpu16.py": {
+      "bytes": 3471,
+      "sha256": "b4f2055a5c6beb8e3e8428bfd698806967778ee0251c32931803bf4dd173554b",
+      "gitBlob": "9da4a5068bda97cd35f7b0f7556c166edeee2085"
+    },
+    "core/cpu16sim.py": {
+      "bytes": 34604,
+      "sha256": "e25e892c6c3335bcdff2a11519dc8727e1ea3d53041223c1eaa7be21f888f479",
+      "gitBlob": "f5c4cfb51094d65720a95ce361888025dac3b65c"
+    },
+    "core/cpu16frames.py": {
+      "bytes": 5544,
+      "sha256": "ffd8ab86932565e82c53d6a0ee9687afcf5d64515006efd54a158621c511701a",
+      "gitBlob": "eb61ab99665496de6c06d94efd42b32c1cb49e58"
+    },
+    "core/cpu16_isa.json": {
+      "bytes": 61963,
+      "sha256": "21282fd2a52d9b0154bedbe3c6099a89894c5b79b00e6c7f53bca81b8a39d96f",
+      "gitBlob": "63f0b9ba88564ec65ea8768e58d8545180a14047"
+    },
+    "core/cpu16_relative_branch_regression.py": {
+      "bytes": 6183,
+      "sha256": "499de31b138b4cc0a60f22e9bb1eb545a232d5629cdf0b277925c5b06ee94853",
+      "gitBlob": "f8a3affcc4f207abf12ab484f08d4ac4ec812840"
+    },
+    "core/cpu16_memory_regression.py": {
+      "bytes": 4872,
+      "sha256": "df8606caa92b86dd645dc177a7bf7d0e46bd237744922ddcdd2180d7ccc48d11",
+      "gitBlob": "dcb7be8b64589e401dcf19a9725eb3d89d525b84"
+    },
+    "selection.json": {
+      "bytes": 11286,
+      "sha256": "dc2d1f63636c1b39e56d2817cafe9019372b42d03fbf1ffbfcde54ec2cf40f4c",
+      "gitBlob": "8e2b1a12d617b8f222f83f88ef79b8e2915dc9c8"
+    }
+  },
+  "runner": {
+    "bytes": 4209,
+    "sha256": "f197de6387baa5200bce30540832528acc32e96290ae2f6535ca6f360091f59a",
+    "gitBlob": "30e40aa4e0743fa87c7100bfa006159474cb9322"
+  },
+  "forms": 4,
+  "priorForms": 767,
+  "overlap": 0,
+  "prospectiveCumulativeForms": 771,
+  "instructionSteps": 5376,
+  "nominalClt": 26880,
+  "completedByForm": [
+    {
+      "formId": "3780",
+      "completed": 1344,
+      "CPU": 672,
+      "RawFrameCPU": 672,
+      "nominalClt": 8064
+    },
+    {
+      "formId": "3781",
+      "completed": 1344,
+      "CPU": 672,
+      "RawFrameCPU": 672,
+      "nominalClt": 8064
+    },
+    {
+      "formId": "B0",
+      "completed": 1344,
+      "CPU": 672,
+      "RawFrameCPU": 672,
+      "nominalClt": 8064
+    },
+    {
+      "formId": "B1",
+      "completed": 1344,
+      "CPU": 672,
+      "RawFrameCPU": 672,
+      "nominalClt": 2688
+    }
+  ],
+  "additionalControls": [
+    {
+      "formId": "0A",
+      "completed": 20160,
+      "CPU": 10080,
+      "RawFrameCPU": 10080
+    },
+    {
+      "formId": "0B",
+      "completed": 20160,
+      "CPU": 10080,
+      "RawFrameCPU": 10080
+    },
+    {
+      "formId": "1A",
+      "completed": 20160,
+      "CPU": 10080,
+      "RawFrameCPU": 10080
+    },
+    {
+      "formId": "1B",
+      "completed": 20160,
+      "CPU": 10080,
+      "RawFrameCPU": 10080
+    },
+    {
+      "formId": "2A",
+      "completed": 20160,
+      "CPU": 10080,
+      "RawFrameCPU": 10080
+    },
+    {
+      "formId": "2B",
+      "completed": 20160,
+      "CPU": 10080,
+      "RawFrameCPU": 10080
+    },
+    {
+      "formId": "3782",
+      "completed": 1344,
+      "CPU": 672,
+      "RawFrameCPU": 672
+    },
+    {
+      "formId": "3783",
+      "completed": 1344,
+      "CPU": 672,
+      "RawFrameCPU": 672
+    },
+    {
+      "formId": "3784",
+      "completed": 1344,
+      "CPU": 672,
+      "RawFrameCPU": 672
+    },
+    {
+      "formId": "3785",
+      "completed": 1344,
+      "CPU": 672,
+      "RawFrameCPU": 672
+    },
+    {
+      "formId": "3786",
+      "completed": 1344,
+      "CPU": 672,
+      "RawFrameCPU": 672
+    },
+    {
+      "formId": "3787",
+      "completed": 1344,
+      "CPU": 672,
+      "RawFrameCPU": 672
+    },
+    {
+      "formId": "3788",
+      "completed": 1344,
+      "CPU": 672,
+      "RawFrameCPU": 672
+    },
+    {
+      "formId": "3789",
+      "completed": 1344,
+      "CPU": 672,
+      "RawFrameCPU": 672
+    },
+    {
+      "formId": "378A",
+      "completed": 1344,
+      "CPU": 672,
+      "RawFrameCPU": 672
+    },
+    {
+      "formId": "378B",
+      "completed": 1344,
+      "CPU": 672,
+      "RawFrameCPU": 672
+    },
+    {
+      "formId": "378C",
+      "completed": 1344,
+      "CPU": 672,
+      "RawFrameCPU": 672
+    },
+    {
+      "formId": "378D",
+      "completed": 1344,
+      "CPU": 672,
+      "RawFrameCPU": 672
+    },
+    {
+      "formId": "378E",
+      "completed": 1344,
+      "CPU": 672,
+      "RawFrameCPU": 672
+    },
+    {
+      "formId": "378F",
+      "completed": 1344,
+      "CPU": 672,
+      "RawFrameCPU": 672
+    },
+    {
+      "formId": "3A",
+      "completed": 11520,
+      "CPU": 5760,
+      "RawFrameCPU": 5760
+    },
+    {
+      "formId": "3B",
+      "completed": 11520,
+      "CPU": 5760,
+      "RawFrameCPU": 5760
+    },
+    {
+      "formId": "8B",
+      "completed": 14400,
+      "CPU": 7200,
+      "RawFrameCPU": 7200
+    },
+    {
+      "formId": "9B",
+      "completed": 14400,
+      "CPU": 7200,
+      "RawFrameCPU": 7200
+    },
+    {
+      "formId": "AB",
+      "completed": 14400,
+      "CPU": 7200,
+      "RawFrameCPU": 7200
+    },
+    {
+      "formId": "B2",
+      "completed": 1344,
+      "CPU": 672,
+      "RawFrameCPU": 672
+    },
+    {
+      "formId": "B3",
+      "completed": 1344,
+      "CPU": 672,
+      "RawFrameCPU": 672
+    },
+    {
+      "formId": "B4",
+      "completed": 1344,
+      "CPU": 672,
+      "RawFrameCPU": 672
+    },
+    {
+      "formId": "B5",
+      "completed": 1344,
+      "CPU": 672,
+      "RawFrameCPU": 672
+    },
+    {
+      "formId": "B6",
+      "completed": 1344,
+      "CPU": 672,
+      "RawFrameCPU": 672
+    },
+    {
+      "formId": "B7",
+      "completed": 1344,
+      "CPU": 672,
+      "RawFrameCPU": 672
+    },
+    {
+      "formId": "B8",
+      "completed": 1344,
+      "CPU": 672,
+      "RawFrameCPU": 672
+    },
+    {
+      "formId": "B9",
+      "completed": 1344,
+      "CPU": 672,
+      "RawFrameCPU": 672
+    },
+    {
+      "formId": "BA",
+      "completed": 1344,
+      "CPU": 672,
+      "RawFrameCPU": 672
+    },
+    {
+      "formId": "BB",
+      "completed": 1344,
+      "CPU": 672,
+      "RawFrameCPU": 672
+    },
+    {
+      "formId": "BC",
+      "completed": 1344,
+      "CPU": 672,
+      "RawFrameCPU": 672
+    },
+    {
+      "formId": "BD",
+      "completed": 1344,
+      "CPU": 672,
+      "RawFrameCPU": 672
+    },
+    {
+      "formId": "BE",
+      "completed": 1344,
+      "CPU": 672,
+      "RawFrameCPU": 672
+    },
+    {
+      "formId": "BF",
+      "completed": 1344,
+      "CPU": 672,
+      "RawFrameCPU": 672
+    },
+    {
+      "formId": "CB",
+      "completed": 14400,
+      "CPU": 7200,
+      "RawFrameCPU": 7200
+    },
+    {
+      "formId": "DB",
+      "completed": 14400,
+      "CPU": 7200,
+      "RawFrameCPU": 7200
+    },
+    {
+      "formId": "EB",
+      "completed": 14400,
+      "CPU": 7200,
+      "RawFrameCPU": 7200
+    }
+  ],
+  "additionalControlSteps": 268032,
+  "fixtureTotalSteps": 273408,
+  "observedClt": null,
+  "physicalClt": null,
+  "newUniqueSemanticCoverage": 0,
+  "scope": "Offline synthetic single-step relative and bit-branch checks, no target execution. Controls excluded from fixed-form and nominal aggregate."
+}

@@ -1,0 +1,427 @@
+{
+  "core_sha256": {
+    "cpu16.py": "b4f2055a5c6beb8e3e8428bfd698806967778ee0251c32931803bf4dd173554b",
+    "cpu16_isa.json": "21282fd2a52d9b0154bedbe3c6099a89894c5b79b00e6c7f53bca81b8a39d96f",
+    "cpu16frames.py": "ffd8ab86932565e82c53d6a0ee9687afcf5d64515006efd54a158621c511701a",
+    "cpu16sim.py": "e25e892c6c3335bcdff2a11519dc8727e1ea3d53041223c1eaa7be21f888f479"
+  },
+  "g05_input_sha256": "c9ce0a566c6fd6f0d91af921917ee700bc45f954279003fd39cffce34961764b",
+  "group03": {
+    "04887051": {
+      "changed_attributes": 5,
+      "fault_table_rows": 208,
+      "host_constructor_checks": 9,
+      "host_isolation_checks": 19,
+      "host_only_prior_evidence": true,
+      "native_executions": 0,
+      "runtime": "NOT_ADMITTED"
+    },
+    "05293014AC": {
+      "changed_attributes": 5,
+      "fault_table_rows": 208,
+      "host_constructor_checks": 9,
+      "host_isolation_checks": 19,
+      "host_only_prior_evidence": true,
+      "native_executions": 0,
+      "runtime": "NOT_ADMITTED"
+    }
+  },
+  "profiles": {
+    "05007038": {
+      "bytes": 131072,
+      "coordinator": "NOT_ADMITTED",
+      "core_candidate": "SCOPED_PASS",
+      "equates_from_pinned_annotations": {
+        "ADCMCR": "0xff700",
+        "ADCSTAT": "0xff70e",
+        "RJURR0_L": "0xff711",
+        "RJURR1_L": "0xff713",
+        "RJURR2_L": "0xff715",
+        "RJURR3_L": "0xff717",
+        "RJURR4_L": "0xff719",
+        "RJURR5_L": "0xff71b",
+        "RJURR6_L": "0xff71d",
+        "RJURR7_L": "0xff71f",
+        "SPCR1": "0xffc1a",
+        "SPCR2": "0xffc1c",
+        "SPSR": "0xffc1f",
+        "SYNCR_L": "0xffa05",
+        "TCNT_L": "0xff90b",
+        "TR1": "0xffd22"
+      },
+      "exact_reference_match": true,
+      "family": "C",
+      "first_main": "0x739a",
+      "image_sha256": "82581758ea9cfbe3f45e01e27b425a1569caa99b6170c1f88fd6cdab9694f651",
+      "modes": {
+        "cold": {
+          "actual_steps_counting_shared_prefix_once": 594675,
+          "cases": 89,
+          "lded": [
+            {
+              "address": 10473,
+              "ccr": 480,
+              "ed": "032dcd55",
+              "opcode": "277128e9",
+              "pc": 28146
+            }
+          ]
+        },
+        "warm": {
+          "actual_steps_counting_shared_prefix_once": 590142,
+          "cases": 89,
+          "lded": []
+        }
+      },
+      "physical": "NOT_ADMITTED",
+      "production_loader": "NOT_ADMITTED",
+      "replay_sha256": "d12e8c7e331f41d7a69c8d87ef224bcb9c12bb649ceef4acc492a708f00b791e",
+      "routing_gate": {
+        "full_fixture": "REJECT_CORE_ROM_CONFLICT",
+        "stack": "REJECT_CORE_ROM_CONFLICT",
+        "timer": "BIND_ONLY_NOT_ADMITTED",
+        "vectors": "REJECT_CORE_ROM_CONFLICT"
+      },
+      "table_rows": 88
+    },
+    "05032017AA": {
+      "bytes": 262144,
+      "coordinator": "NOT_ADMITTED",
+      "core_candidate": "SCOPED_PASS",
+      "equates_from_pinned_annotations": {
+        "ADCMCR": "0xff700",
+        "ADCSTAT": "0xff70e",
+        "RJURR0_L": "0xff711",
+        "RJURR1_L": "0xff713",
+        "RJURR2_L": "0xff715",
+        "RJURR3_L": "0xff717",
+        "RJURR4_L": "0xff719",
+        "RJURR5_L": "0xff71b",
+        "RJURR6_L": "0xff71d",
+        "RJURR7_L": "0xff71f",
+        "RR2": "0xffd04",
+        "RR3": "0xffd06",
+        "SPCR1": "0xffc1a",
+        "SPCR2": "0xffc1c",
+        "SPSR": "0xffc1f",
+        "SYNCR_L": "0xffa05",
+        "TCNT_L": "0xff90b",
+        "TR1": "0xffd22"
+      },
+      "exact_reference_match": true,
+      "family": "G",
+      "first_main": "0xdc50",
+      "image_sha256": "0b6be604c5220be79236bfa92bbccf1e87c4726a52a09708e733f39fa3e980a4",
+      "modes": {
+        "cold": {
+          "actual_steps_counting_shared_prefix_once": 780926,
+          "cases": 105,
+          "lded": [
+            {
+              "address": 21214,
+              "ccr": 224,
+              "ed": 426666666,
+              "op": "277152de",
+              "pc": 54448
+            },
+            {
+              "address": 21218,
+              "ccr": 224,
+              "ed": 426666666,
+              "op": "277152e2",
+              "pc": 54458
+            }
+          ]
+        },
+        "warm": {
+          "actual_steps_counting_shared_prefix_once": 778471,
+          "cases": 105,
+          "lded": []
+        }
+      },
+      "physical": "NOT_ADMITTED",
+      "production_loader": "NOT_ADMITTED",
+      "replay_sha256": "a09140a5e72e69d3e2b9dddd017aed8fbca35947e60ba885eca6f21e514ed7b2",
+      "routing_gate": {
+        "full_fixture": "REJECT_CORE_ROM_CONFLICT",
+        "stack": "REJECT_CORE_ROM_CONFLICT",
+        "timer": "REJECT_CORE_ROM_CONFLICT",
+        "vectors": "REJECT_CORE_ROM_CONFLICT"
+      },
+      "table_rows": 103
+    },
+    "05269833AH": {
+      "bytes": 262144,
+      "coordinator": "NOT_ADMITTED",
+      "core_candidate": "SCOPED_PASS",
+      "equates_from_pinned_annotations": {
+        "ADCMCR": "0xff700",
+        "ADCSTAT": "0xff70e",
+        "RJURR0_L": "0xff711",
+        "RJURR1_L": "0xff713",
+        "RJURR2_L": "0xff715",
+        "RJURR3_L": "0xff717",
+        "RJURR4_L": "0xff719",
+        "RJURR5_L": "0xff71b",
+        "RJURR6_L": "0xff71d",
+        "RJURR7_L": "0xff71f",
+        "RR2": "0xffd04",
+        "RR3": "0xffd06",
+        "SPCR1": "0xffc1a",
+        "SPCR2": "0xffc1c",
+        "SPSR": "0xffc1f",
+        "SYNCR_L": "0xffa05",
+        "TCNT_L": "0xff90b",
+        "TR1": "0xffd22"
+      },
+      "exact_reference_match": true,
+      "family": "D",
+      "first_main": "0xdca6",
+      "image_sha256": "91cb7e264c3cc657153ccab9c8137ef2ae12d96ce5dae670ed29a4a3ed6af9da",
+      "modes": {
+        "cold": {
+          "actual_steps_counting_shared_prefix_once": 769132,
+          "cases": 103,
+          "lded": [
+            {
+              "address": 11950,
+              "ccr": 224,
+              "ed": 53333333,
+              "op": "27712eae",
+              "pc": 54588
+            },
+            {
+              "address": 11954,
+              "ccr": 2272,
+              "ed": 53333333,
+              "op": "27712eb2",
+              "pc": 54598
+            }
+          ]
+        },
+        "warm": {
+          "actual_steps_counting_shared_prefix_once": 766843,
+          "cases": 103,
+          "lded": []
+        }
+      },
+      "physical": "NOT_ADMITTED",
+      "production_loader": "NOT_ADMITTED",
+      "replay_sha256": "659bd15b52960b80c3844d7f9d03b023df4f09c100c873654ee3342ca447ce3e",
+      "routing_gate": {
+        "full_fixture": "REJECT_CORE_ROM_CONFLICT",
+        "stack": "REJECT_CORE_ROM_CONFLICT",
+        "timer": "REJECT_CORE_ROM_CONFLICT",
+        "vectors": "REJECT_CORE_ROM_CONFLICT"
+      },
+      "table_rows": 101
+    },
+    "05269833AI": {
+      "bytes": 262144,
+      "coordinator": "NOT_ADMITTED",
+      "core_candidate": "SCOPED_PASS",
+      "equates_from_pinned_annotations": {
+        "ADCMCR": "0xff700",
+        "ADCSTAT": "0xff70e",
+        "RJURR0_L": "0xff711",
+        "RJURR1_L": "0xff713",
+        "RJURR2_L": "0xff715",
+        "RJURR3_L": "0xff717",
+        "RJURR4_L": "0xff719",
+        "RJURR5_L": "0xff71b",
+        "RJURR6_L": "0xff71d",
+        "RJURR7_L": "0xff71f",
+        "RR2": "0xffd04",
+        "RR3": "0xffd06",
+        "SPCR1": "0xffc1a",
+        "SPCR2": "0xffc1c",
+        "SPSR": "0xffc1f",
+        "SYNCR_L": "0xffa05",
+        "TCNT_L": "0xff90b",
+        "TR1": "0xffd22"
+      },
+      "exact_reference_match": true,
+      "family": "E",
+      "first_main": "0xdc18",
+      "image_sha256": "37101ef3beed81f736004091597991b0876fd4085f91479fbaec2b69561d66fd",
+      "modes": {
+        "cold": {
+          "actual_steps_counting_shared_prefix_once": 780829,
+          "cases": 104,
+          "lded": [
+            {
+              "address": 11950,
+              "ccr": 224,
+              "ed": 53333333,
+              "op": "27712eae",
+              "pc": 54428
+            },
+            {
+              "address": 11954,
+              "ccr": 2272,
+              "ed": 53333333,
+              "op": "27712eb2",
+              "pc": 54438
+            }
+          ]
+        },
+        "warm": {
+          "actual_steps_counting_shared_prefix_once": 778542,
+          "cases": 104,
+          "lded": []
+        }
+      },
+      "physical": "NOT_ADMITTED",
+      "production_loader": "NOT_ADMITTED",
+      "replay_sha256": "77804668c1640460c0043e0fe0599c2f95749f79efc64b9914def288b43f8267",
+      "routing_gate": {
+        "full_fixture": "REJECT_CORE_ROM_CONFLICT",
+        "stack": "REJECT_CORE_ROM_CONFLICT",
+        "timer": "REJECT_CORE_ROM_CONFLICT",
+        "vectors": "REJECT_CORE_ROM_CONFLICT"
+      },
+      "table_rows": 102
+    },
+    "05293148AA": {
+      "bytes": 131072,
+      "coordinator": "NOT_ADMITTED",
+      "core_candidate": "SCOPED_PASS",
+      "equates_from_pinned_annotations": {
+        "ADCMCR": "0xff700",
+        "ADCSTAT": "0xff70e",
+        "RJURR0_L": "0xff711",
+        "RJURR1_L": "0xff713",
+        "RJURR2_L": "0xff715",
+        "RJURR3_L": "0xff717",
+        "RJURR4_L": "0xff719",
+        "RJURR5_L": "0xff71b",
+        "RJURR6_L": "0xff71d",
+        "RJURR7_L": "0xff71f",
+        "SPCR1": "0xffc1a",
+        "SPCR2": "0xffc1c",
+        "SPSR": "0xffc1f",
+        "SYNCR_L": "0xffa05",
+        "TCNT_L": "0xff90b",
+        "TR1": "0xffd22"
+      },
+      "exact_reference_match": true,
+      "family": "C",
+      "first_main": "0x739a",
+      "image_sha256": "1c39aaef1f4702d2c4aeb1c35612083495a25a243705c62e99df11ba4ecb3951",
+      "modes": {
+        "cold": {
+          "actual_steps_counting_shared_prefix_once": 590044,
+          "cases": 89,
+          "lded": [
+            {
+              "address": 10473,
+              "ccr": 480,
+              "ed": "032dcd55",
+              "opcode": "277128e9",
+              "pc": 28146
+            }
+          ]
+        },
+        "warm": {
+          "actual_steps_counting_shared_prefix_once": 585513,
+          "cases": 89,
+          "lded": []
+        }
+      },
+      "physical": "NOT_ADMITTED",
+      "production_loader": "NOT_ADMITTED",
+      "replay_sha256": "d12e8c7e331f41d7a69c8d87ef224bcb9c12bb649ceef4acc492a708f00b791e",
+      "routing_gate": {
+        "full_fixture": "REJECT_CORE_ROM_CONFLICT",
+        "stack": "REJECT_CORE_ROM_CONFLICT",
+        "timer": "BIND_ONLY_NOT_ADMITTED",
+        "vectors": "REJECT_CORE_ROM_CONFLICT"
+      },
+      "table_rows": 88
+    },
+    "05293190AC": {
+      "bytes": 262144,
+      "coordinator": "NOT_ADMITTED",
+      "core_candidate": "SCOPED_PASS",
+      "equates_from_pinned_annotations": {
+        "ADCMCR": "0xff700",
+        "ADCSTAT": "0xff70e",
+        "RJURR0_L": "0xff711",
+        "RJURR1_L": "0xff713",
+        "RJURR2_L": "0xff715",
+        "RJURR3_L": "0xff717",
+        "RJURR4_L": "0xff719",
+        "RJURR5_L": "0xff71b",
+        "RJURR6_L": "0xff71d",
+        "RJURR7_L": "0xff71f",
+        "RR2": "0xffd04",
+        "RR3": "0xffd06",
+        "SPCR1": "0xffc1a",
+        "SPCR2": "0xffc1c",
+        "SPSR": "0xffc1f",
+        "SYNCR_L": "0xffa05",
+        "TCNT_L": "0xff90b",
+        "TR1": "0xffd22"
+      },
+      "exact_reference_match": true,
+      "family": "F",
+      "first_main": "0xdc36",
+      "image_sha256": "f7d154bebd58973b2e57dfca394391320c7d60e7af79af1cd1ad83e829d505ea",
+      "modes": {
+        "cold": {
+          "actual_steps_counting_shared_prefix_once": 815227,
+          "cases": 107,
+          "lded": [
+            {
+              "address": 12144,
+              "ccr": 224,
+              "ed": 53333333,
+              "op": "27712f70",
+              "pc": 54428
+            },
+            {
+              "address": 12148,
+              "ccr": 2272,
+              "ed": 53333333,
+              "op": "27712f74",
+              "pc": 54438
+            }
+          ]
+        },
+        "warm": {
+          "actual_steps_counting_shared_prefix_once": 812940,
+          "cases": 107,
+          "lded": []
+        }
+      },
+      "physical": "NOT_ADMITTED",
+      "production_loader": "NOT_ADMITTED",
+      "replay_sha256": "b73eb4cc65afd4a566f12689b8e9c4f25c9c4982a7eb42ad07c19d00380de5bf",
+      "routing_gate": {
+        "full_fixture": "REJECT_CORE_ROM_CONFLICT",
+        "stack": "REJECT_CORE_ROM_CONFLICT",
+        "timer": "REJECT_CORE_ROM_CONFLICT",
+        "vectors": "REJECT_CORE_ROM_CONFLICT"
+      },
+      "table_rows": 105
+    }
+  },
+  "source_archives": {
+    "04_B04_SIBLING_G05_RESET_MAIN_20261218": "e23b29b29746362cc1ee756f3bf568df575891ac97958d360914c482c521f7b0",
+    "04_FAMILY_C_COMPOSITION_B04_SIBLING_20261218": "075423b75f1fead20158514aa5707efaf617e5df6e8e0c20c505155285a4a6d6",
+    "04_FAMILY_C_REKEY_RESTORE_G05_CANDIDATE_20261218": "2db88bab133e7f5e79f18a922cd33ab81012f17c2628360b580bf18efda050f5",
+    "GROUP03_FAULT_TABLE_DELTA_20261217_194659_951819Z": "6685b3746c7be37c3dc0d913ace6ee7e43af556db3f0b431810930ef01a62dc4",
+    "GROUP03_SIBLING_CANDIDATE_ADMISSION_20261217_063207_532488Z": "ae23d3979ad600c1486d9710fceb6f169dfc8c34780dbaf8fa5972cb4dc412fe"
+  },
+  "status": "SCOPED_PASS",
+  "stock_pin": "5727a09a52372e7e90ea4d02606fefc776e0c22f",
+  "totals": {
+    "actual_steps_counting_shared_prefix_once": 8643284,
+    "cold_lded_events": 10,
+    "new_route_gate_probes": 24,
+    "novel_isa_cases": 0,
+    "replayed_cases": 1194,
+    "roms": 6
+  },
+  "verified_git_blobs": 36
+}

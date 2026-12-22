@@ -1,0 +1,70 @@
+{
+  "id": "CPU16-NOMINAL-DSPSTACK2-NATIVE-20261213",
+  "status": "PASS",
+  "firmwareRevision": "afa7bdb4043e2b3341a329a5c1bcca48dba3304e",
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "inputs": {
+    "core/cpu16.py": {
+      "bytes": 3471,
+      "sha256": "b4f2055a5c6beb8e3e8428bfd698806967778ee0251c32931803bf4dd173554b",
+      "gitBlob": "9da4a5068bda97cd35f7b0f7556c166edeee2085"
+    },
+    "core/cpu16sim.py": {
+      "bytes": 34604,
+      "sha256": "e25e892c6c3335bcdff2a11519dc8727e1ea3d53041223c1eaa7be21f888f479",
+      "gitBlob": "f5c4cfb51094d65720a95ce361888025dac3b65c"
+    },
+    "core/cpu16frames.py": {
+      "bytes": 5544,
+      "sha256": "ffd8ab86932565e82c53d6a0ee9687afcf5d64515006efd54a158621c511701a",
+      "gitBlob": "eb61ab99665496de6c06d94efd42b32c1cb49e58"
+    },
+    "core/cpu16_isa.json": {
+      "bytes": 61963,
+      "sha256": "21282fd2a52d9b0154bedbe3c6099a89894c5b79b00e6c7f53bca81b8a39d96f",
+      "gitBlob": "63f0b9ba88564ec65ea8768e58d8545180a14047"
+    },
+    "core/cpu16_dsp_stack_regression.py": {
+      "bytes": 2210,
+      "sha256": "e28aa9eee22b53c94b19e8cdb6a14064377487e41f46c987482d532c39fa6cf7",
+      "gitBlob": "58ff815600fbe569b00e5f4fd135e5c42f1ef065"
+    },
+    "selection.json": {
+      "bytes": 10075,
+      "sha256": "5c08a892588c5047a7fa14fdf09b9a771256507a9011ecd2f515b2ac1ca8fc92",
+      "gitBlob": "f049c884a03c35e94a77543b52ff5f11d43699c6"
+    }
+  },
+  "runner": {
+    "bytes": 3572,
+    "sha256": "259cc1d54b129a3673d2620c5a744704adde6f34d66a2616c199a3c0b291b3c6",
+    "gitBlob": "f811c018b67c91ac727b73e846a0795d4805a1d5"
+  },
+  "forms": 2,
+  "priorForms": 764,
+  "overlap": 0,
+  "prospectiveCumulativeForms": 766,
+  "instructionSteps": 32768,
+  "nominalClt": 491520,
+  "completedByForm": [
+    {
+      "formId": "27B8",
+      "completed": 16384,
+      "CPU": 8192,
+      "RawFrameCPU": 8192,
+      "nominalClt": 229376
+    },
+    {
+      "formId": "27B9",
+      "completed": 16384,
+      "CPU": 8192,
+      "RawFrameCPU": 8192,
+      "nominalClt": 262144
+    }
+  ],
+  "observedClt": null,
+  "physicalClt": null,
+  "newUniqueSemanticCoverage": 0,
+  "layoutStatus": "PROVISIONAL_MODEL_POLICY",
+  "scope": "Synthetic DSP save/restore consistency; manual diagrams disagree. No independent hardware layout, interrupt or measured timing qualification."
+}

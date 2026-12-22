@@ -1,0 +1,43 @@
+{
+  "id": "CPU16-RESET-CLOCK-SEAM-REPLAY01-20261216",
+  "status": "UNIT_REPLAY_PASS",
+  "counts": {
+    "assertions": 351231,
+    "mmioRows": 96,
+    "resetCases": 48,
+    "resetEvents": 1056,
+    "crossCases": 4608,
+    "assertionsOfReset": 9216,
+    "staleTokenDenials": 9216,
+    "unanchoredCommits": 5184,
+    "localAnchors": 960,
+    "stepObservations": 1920,
+    "blockedOrIncompleteSupersessions": 3072
+  },
+  "resetEventTotals": {
+    "suspend": 48,
+    "assert": 96,
+    "reject": 396,
+    "release": 96,
+    "vector": 336,
+    "commit": 64,
+    "step": 20
+  },
+  "physicalClt": null,
+  "observedClt": null,
+  "newCPUExecutions": 0,
+  "newUniqueSemanticCoverage": 0,
+  "fixedFormCredit": 0,
+  "scope": "Documentary replay of pinned MMIO summaries and reset histories, with two explicit synthetic coordinate policies. Not live CPU/MMIO/reset integration, not device persistence or measured timing.",
+  "baseline": "01fc61a87e3125eab0fefac0cd3f9cb3770473ab",
+  "inputs": [
+    {
+      "path": "validation/nominal_2026-12-16/cpu16_mmio_clock_binding01/report/binding.json",
+      "gitBlob": "aa99e0d8316d2feb2a5f7bd5c9cf0592e69b467d"
+    },
+    {
+      "path": "validation/nominal_2026-12-12/cpu16_reset_epochs01/native.json",
+      "gitBlob": "4d5f8c16e6d39a65d675b82a3074c6a9f25b2537"
+    }
+  ]
+}

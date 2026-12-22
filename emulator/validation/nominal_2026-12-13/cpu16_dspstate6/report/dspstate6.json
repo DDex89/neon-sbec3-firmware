@@ -1,0 +1,96 @@
+{
+  "id": "CPU16-NOMINAL-DSPSTATE6-NATIVE-20261213",
+  "status": "PASS",
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "firmwareRevision": "afa7bdb4043e2b3341a329a5c1bcca48dba3304e",
+  "forms": 6,
+  "instructionSteps": 299008,
+  "nominalClt": 946176,
+  "priorForms": 748,
+  "overlap": 0,
+  "prospectiveCumulativeForms": 754,
+  "observedClt": null,
+  "physicalClt": null,
+  "newUniqueSemanticCoverage": 0,
+  "inputs": {
+    "core/cpu16.py": {
+      "bytes": 3471,
+      "sha256": "b4f2055a5c6beb8e3e8428bfd698806967778ee0251c32931803bf4dd173554b",
+      "gitBlob": "9da4a5068bda97cd35f7b0f7556c166edeee2085"
+    },
+    "core/cpu16_dsp_state_regression.py": {
+      "bytes": 3524,
+      "sha256": "ce50e415fe1ba68bf4faa52d55c084daf9da9b43a1ac33e6c7806f0930dbbf14",
+      "gitBlob": "1976a53eef5c126da1a73a21b040bdbad43f2b3f"
+    },
+    "core/cpu16_isa.json": {
+      "bytes": 61963,
+      "sha256": "21282fd2a52d9b0154bedbe3c6099a89894c5b79b00e6c7f53bca81b8a39d96f",
+      "gitBlob": "63f0b9ba88564ec65ea8768e58d8545180a14047"
+    },
+    "core/cpu16frames.py": {
+      "bytes": 5544,
+      "sha256": "ffd8ab86932565e82c53d6a0ee9687afcf5d64515006efd54a158621c511701a",
+      "gitBlob": "eb61ab99665496de6c06d94efd42b32c1cb49e58"
+    },
+    "core/cpu16sim.py": {
+      "bytes": 34604,
+      "sha256": "e25e892c6c3335bcdff2a11519dc8727e1ea3d53041223c1eaa7be21f888f479",
+      "gitBlob": "f5c4cfb51094d65720a95ce361888025dac3b65c"
+    }
+  },
+  "runner": {
+    "bytes": 2953,
+    "sha256": "7ddf2eacafc1ddeb3896de99730813f56ecfff8c54635ba2a896f7ce922c556c",
+    "gitBlob": "f6b79118ab2a083b9073399e003b3715e0821649"
+  },
+  "selection": {
+    "bytes": 10333,
+    "sha256": "9d2909abcc6518780bfbaffd2e9e1f713bd9e1d5d7e09eee03b45e2b4cccb910",
+    "gitBlob": "56f5e40a5bfb1fb832c95051038e05abed779b8b"
+  },
+  "completedByForm": [
+    {
+      "formId": "27B0",
+      "CPU": 1536,
+      "RawFrameCPU": 1536,
+      "completed": 3072,
+      "nominalClt": 24576
+    },
+    {
+      "formId": "27B1",
+      "CPU": 512,
+      "RawFrameCPU": 512,
+      "completed": 1024,
+      "nominalClt": 4096
+    },
+    {
+      "formId": "27B2",
+      "CPU": 65536,
+      "RawFrameCPU": 65536,
+      "completed": 131072,
+      "nominalClt": 524288
+    },
+    {
+      "formId": "27B3",
+      "CPU": 8192,
+      "RawFrameCPU": 8192,
+      "completed": 16384,
+      "nominalClt": 98304
+    },
+    {
+      "formId": "27B7",
+      "CPU": 8192,
+      "RawFrameCPU": 8192,
+      "completed": 16384,
+      "nominalClt": 32768
+    },
+    {
+      "formId": "372F",
+      "CPU": 65536,
+      "RawFrameCPU": 65536,
+      "completed": 131072,
+      "nominalClt": 262144
+    }
+  ]
+}

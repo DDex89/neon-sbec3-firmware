@@ -1,0 +1,1 @@
+{"counts": {"assertions": 939, "audit_failure_cases": 3, "blocked": 18, "callback_cases": 2, "cases": 66, "completed": 159, "fetch": 42, "receipts": 984, "terminal": 48, "transfers": 30, "unresolved": 18}, "newISAForms": 0, "observedClt": null, "physicalClt": null, "status": "PASS"}

@@ -1,0 +1,95 @@
+{
+  "id": "CPU16-NOMINAL-MAC1-NATIVE-20261213",
+  "status": "PASS",
+  "firmwareRevision": "afa7bdb4043e2b3341a329a5c1bcca48dba3304e",
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "inputs": {
+    "core/cpu16.py": {
+      "bytes": 3471,
+      "sha256": "b4f2055a5c6beb8e3e8428bfd698806967778ee0251c32931803bf4dd173554b",
+      "gitBlob": "9da4a5068bda97cd35f7b0f7556c166edeee2085"
+    },
+    "core/cpu16sim.py": {
+      "bytes": 34604,
+      "sha256": "e25e892c6c3335bcdff2a11519dc8727e1ea3d53041223c1eaa7be21f888f479",
+      "gitBlob": "f5c4cfb51094d65720a95ce361888025dac3b65c"
+    },
+    "core/cpu16frames.py": {
+      "bytes": 5544,
+      "sha256": "ffd8ab86932565e82c53d6a0ee9687afcf5d64515006efd54a158621c511701a",
+      "gitBlob": "eb61ab99665496de6c06d94efd42b32c1cb49e58"
+    },
+    "core/cpu16_isa.json": {
+      "bytes": 61963,
+      "sha256": "21282fd2a52d9b0154bedbe3c6099a89894c5b79b00e6c7f53bca81b8a39d96f",
+      "gitBlob": "63f0b9ba88564ec65ea8768e58d8545180a14047"
+    },
+    "core/cpu16_mac_regression.py": {
+      "bytes": 4097,
+      "sha256": "6a5268b6e51bb1a5dc7b7747f88e0b476fc1ad51620226ec8dc85777755b2fc5",
+      "gitBlob": "cb45c8db095a7421b4d5621e2825cba21b058db6"
+    },
+    "selection.json": {
+      "bytes": 10234,
+      "sha256": "d69c9388ece843b0f28dbd7a634107a8aa43c7d39ebad5f426ce69b5fad2778c",
+      "gitBlob": "fe559b8880ff6119736345e507b297f603378e4a"
+    }
+  },
+  "runner": {
+    "bytes": 4323,
+    "sha256": "637b9446000076df55be66a0470b7fbd786e446df92924a412713fa176251f6d",
+    "gitBlob": "831e65ab5a27ac2e8e88e06bdb01edb4380f884e"
+  },
+  "forms": 1,
+  "priorForms": 766,
+  "overlap": 0,
+  "prospectiveCumulativeForms": 767,
+  "instructionSteps": 6568,
+  "nominalClt": 78816,
+  "completedByForm": [
+    {
+      "formId": "7B",
+      "completed": 6568,
+      "CPU": 3284,
+      "RawFrameCPU": 3284,
+      "nominalClt": 78816
+    }
+  ],
+  "additionalControls": [
+    {
+      "formId": "FB",
+      "completed": 2524,
+      "CPU": 1262,
+      "RawFrameCPU": 1262
+    }
+  ],
+  "additionalControlSteps": 2524,
+  "fixtureTotalSteps": 9092,
+  "policyStopCount": 12,
+  "policyStops": [
+    {
+      "formId": "7B",
+      "core": "CPU",
+      "count": 3
+    },
+    {
+      "formId": "7B",
+      "core": "RawFrameCPU",
+      "count": 3
+    },
+    {
+      "formId": "FB",
+      "core": "CPU",
+      "count": 3
+    },
+    {
+      "formId": "FB",
+      "core": "RawFrameCPU",
+      "count": 3
+    }
+  ],
+  "observedClt": null,
+  "physicalClt": null,
+  "newUniqueSemanticCoverage": 0,
+  "scope": "Synthetic MAC arithmetic and state; RMAC atomic model control excluded from fixed credit, undefined mask stops excluded; no hardware timing or interruptibility claim."
+}

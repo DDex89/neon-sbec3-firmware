@@ -1,0 +1,28 @@
+{
+  "suite": "COORDINATOR_AUTO_IACK01",
+  "date": "2026-12-18",
+  "environment": "Linux cloud native Python emulator; not Windows/physical hardware",
+  "archive": {
+    "file": "05_CPU16_COORDINATOR_AUTO_IACK01_NATIVE_20261218.zip",
+    "bytes": 103473,
+    "sha256": "ae7c02999ccef7b735241aca2ebfb582e92fed769d60215e6c6c1f55c4bcc1d3",
+    "gitBlob": "060141849eca2383247771cbb2935a2f1ae80876",
+    "manifest_payloads": 64,
+    "members": 65
+  },
+  "baseCommit": "1545561054ffef7cb638ba7a481c93f2e32d4a09",
+  "sourceArchiveSHA256": "b732f17f1434840b42fa9bba373ee46ff89bce44cc2f6a685702993904fc2fab",
+  "originalManifestVerified": 54,
+  "newManifestVerified": 64,
+  "remoteReadback": {
+    "commit": "e830b76004e31a442a2237e736b6d19ee2504a1b",
+    "method": "fetch_file base64",
+    "bytesExact": true,
+    "gitBlobExact": true
+  },
+  "status": "PASS",
+  "fixedFormCredit": 0,
+  "newISAForms": 0,
+  "physicalClt": null,
+  "observedClt": null
+}

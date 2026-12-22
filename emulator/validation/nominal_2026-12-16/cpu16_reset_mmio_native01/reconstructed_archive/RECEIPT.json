@@ -1,0 +1,18 @@
+{
+  "status": "RECONSTRUCTED_PAYLOAD_VERIFIED",
+  "original": {
+    "name": "05_CPU16_RESET_MMIO_NATIVE01_20261216_065233_934879.zip",
+    "gitBlob": "dff9bfecb52c445a8acd7882bed6ee3ac7e7c149",
+    "sha256": "d8bb19adb4429f3fadd7c8641e667f33eb1f35a6d768d5ea831d0e56e5ad0a6c",
+    "publication": "OPEN"
+  },
+  "archive": {
+    "gitBlob": "99f3c572382edae2e82fee1a70345980e6fbe663",
+    "sha256": "f60bad5edc497047373829ea9b94ddf681708cbdd04ee3bffd484266b9cb6923",
+    "bytes": 187932,
+    "memberCount": 14,
+    "manifestVerified": 13,
+    "originalManifestBlob": "b4e1ddf0b79b8292e859c051639cd7fb027eca9e"
+  },
+  "note": "All member bytes match original manifest; rebuilt STORE container, not original ZIP."
+}

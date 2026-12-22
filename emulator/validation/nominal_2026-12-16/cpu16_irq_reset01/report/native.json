@@ -1,0 +1,1 @@
+{"counts": {"assertions": 2992, "denials": 864, "epochs": 192, "irq_faults": 96, "post_reset_completed": 64, "projections": 128, "scenarios": 96, "unknown_mask_denials": 64, "vector_faults": 64, "vector_reads": 608}, "newISAForms": 0, "observedClt": null, "physicalClt": null, "status": "PASS"}

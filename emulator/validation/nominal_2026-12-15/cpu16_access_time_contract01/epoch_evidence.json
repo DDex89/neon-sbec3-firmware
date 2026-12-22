@@ -1,0 +1,197 @@
+{
+  "id": "CPU16-MMIO-EPOCH-EVIDENCE-01-20261215",
+  "status": "DOCUMENTARY_EPOCH_BOUNDARY_PASS_CLOCK_ANCHOR_OPEN",
+  "source": {
+    "revision": "6044608fabfe68d22e09b56daa88ceca3d7fd92a",
+    "path": "validation/nominal_2026-12-12/cpu16_mmio_fault_requal01/report/native.json",
+    "gitBlob": "b1ab43afea3b60734f9fc9a711f1b1eafe8ce12c",
+    "sha256": "f2a73c38cd47b3148db23609997ca47b7e942397a623ce8cd487f386e3b8c283"
+  },
+  "checks": 53,
+  "totals": {
+    "scenarios": 16,
+    "taggedDecisions": 14,
+    "untaggedDecisions": 28,
+    "explicitEpochs": 4,
+    "warmTransitions": 2,
+    "resetTraceRecords": 16,
+    "completedAfterWarm": 2,
+    "clockAnchors": 0
+  },
+  "rows": [
+    {
+      "cpu": "CPU",
+      "case": "lifecycle",
+      "epochs": [
+        {
+          "epoch": "CPU-fault:1",
+          "resetKind": "power_on",
+          "decisions": 4,
+          "outcomes": [
+            "denied",
+            "completed",
+            "access_fault",
+            "latched_denial"
+          ],
+          "resetTraceRecords": 4,
+          "clockAnchor": null,
+          "absoluteNominalClt": null,
+          "observedClt": null,
+          "physicalClt": null
+        },
+        {
+          "epoch": "CPU-fault:2",
+          "resetKind": "warm",
+          "decisions": 3,
+          "outcomes": [
+            "latched_denial",
+            "denied",
+            "completed"
+          ],
+          "resetTraceRecords": 4,
+          "clockAnchor": null,
+          "absoluteNominalClt": null,
+          "observedClt": null,
+          "physicalClt": null
+        }
+      ]
+    },
+    {
+      "cpu": "CPU",
+      "case": "rom",
+      "epoch": null,
+      "decisions": 2,
+      "clockAnchor": null
+    },
+    {
+      "cpu": "CPU",
+      "case": "partial_ram",
+      "epoch": null,
+      "decisions": 2,
+      "clockAnchor": null
+    },
+    {
+      "cpu": "CPU",
+      "case": "partial_mmio",
+      "epoch": null,
+      "decisions": 2,
+      "clockAnchor": null
+    },
+    {
+      "cpu": "CPU",
+      "case": "mutating_write",
+      "epoch": null,
+      "decisions": 2,
+      "clockAnchor": null
+    },
+    {
+      "cpu": "CPU",
+      "case": "invalid_read",
+      "epoch": null,
+      "decisions": 2,
+      "clockAnchor": null
+    },
+    {
+      "cpu": "CPU",
+      "case": "internal",
+      "epoch": null,
+      "decisions": 2,
+      "clockAnchor": null
+    },
+    {
+      "cpu": "CPU",
+      "case": "external_boundary",
+      "epoch": null,
+      "decisions": 2,
+      "clockAnchor": null
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "case": "lifecycle",
+      "epochs": [
+        {
+          "epoch": "RawFrameCPU-fault:1",
+          "resetKind": "power_on",
+          "decisions": 4,
+          "outcomes": [
+            "denied",
+            "completed",
+            "access_fault",
+            "latched_denial"
+          ],
+          "resetTraceRecords": 4,
+          "clockAnchor": null,
+          "absoluteNominalClt": null,
+          "observedClt": null,
+          "physicalClt": null
+        },
+        {
+          "epoch": "RawFrameCPU-fault:2",
+          "resetKind": "warm",
+          "decisions": 3,
+          "outcomes": [
+            "latched_denial",
+            "denied",
+            "completed"
+          ],
+          "resetTraceRecords": 4,
+          "clockAnchor": null,
+          "absoluteNominalClt": null,
+          "observedClt": null,
+          "physicalClt": null
+        }
+      ]
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "case": "rom",
+      "epoch": null,
+      "decisions": 2,
+      "clockAnchor": null
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "case": "partial_ram",
+      "epoch": null,
+      "decisions": 2,
+      "clockAnchor": null
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "case": "partial_mmio",
+      "epoch": null,
+      "decisions": 2,
+      "clockAnchor": null
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "case": "mutating_write",
+      "epoch": null,
+      "decisions": 2,
+      "clockAnchor": null
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "case": "invalid_read",
+      "epoch": null,
+      "decisions": 2,
+      "clockAnchor": null
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "case": "internal",
+      "epoch": null,
+      "decisions": 2,
+      "clockAnchor": null
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "case": "external_boundary",
+      "epoch": null,
+      "decisions": 2,
+      "clockAnchor": null
+    }
+  ],
+  "newCpuExecutions": 0,
+  "scope": "Exact retrospective synthetic lifecycle evidence. Reset trace insertions and epoch membership verified; step-counter reset is not a clock anchor. No cross-scenario timeline and no inferred durations. Untagged decisions retain null epoch. No new ISA, scheduler or hardware qualification."
+}

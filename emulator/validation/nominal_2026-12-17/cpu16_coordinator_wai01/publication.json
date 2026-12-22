@@ -1,0 +1,9 @@
+{
+  "status": "EXACT_ORIGINAL",
+  "gitBlob": "88e73b6b3dc1025939eadea04b22788cf3e1582f",
+  "sha256": "f022043fa217882d5e99ab28193f9fca677ece27d71943048d416d4162e6118b",
+  "bytes": 237121,
+  "manifestVerified": 36,
+  "localCRC": "PASS",
+  "freshExtractReplay": "EXACT PASS (new runner)"
+}

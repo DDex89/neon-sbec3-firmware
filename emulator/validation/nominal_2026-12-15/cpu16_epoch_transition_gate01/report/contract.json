@@ -1,0 +1,38 @@
+{
+  "id": "CPU16-EPOCH-TRANSITION-GATE01-20261215",
+  "status": "CONNECTOR_UNIT_PASS",
+  "baseline": "7dce28235071c8a7ee070bedfdd800c051da24c9",
+  "producerBlob": "ad9699237a639e0f6cde7e5ec3de41256d5efab3",
+  "consumerBlob": "6596d41a45bc52e2e3ae537f0efa00d848d86ed3",
+  "closureBlob": "81bc092f39f109eaab27634fb2c100347c5b37fb",
+  "counts": {
+    "status": "PASS",
+    "fixtures": 6,
+    "epochs": 18,
+    "attemptedCases": 366,
+    "acceptedCases": 252,
+    "applicationRejections": 114,
+    "transitionRejections": 480,
+    "missingRejections": 156,
+    "pendingRejections": 156,
+    "domainRejections": 156,
+    "partialPolicyRejections": 12,
+    "knownClosures": 6,
+    "prefixOnlyClosures": 12,
+    "staleRejections": 24,
+    "invalidPolicyRejections": 252,
+    "assertions": 1722,
+    "newCpuExecutions": 0,
+    "actualDeviceExecutions": 0,
+    "observedClt": null,
+    "physicalClt": null
+  },
+  "scope": "Bounded in-memory synthetic transition gate using precomputed producer fixtures. Missing events, non-prefix sets, pending acknowledgements and unapproved partial coverage prevent transition; previous epochs remain separate. Explicit prefix-only transition does not prove elapsed time.",
+  "limitations": [
+    "Precomputed complete fixture is not a live schedule or hardware admission.",
+    "No durable acknowledgements, device callbacks, rollback or actual CPU/MMIO execution.",
+    "No new fixed-form or semantic coverage."
+  ],
+  "fixedFormCredit": 0,
+  "newUniqueSemanticCoverage": 0
+}

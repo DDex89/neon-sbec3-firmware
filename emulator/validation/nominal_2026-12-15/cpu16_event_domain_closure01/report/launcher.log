@@ -1,0 +1,1 @@
+{"status":"PASS","fixtures":6,"epochs":18,"subsets":96,"ackSubsets":252,"assertions":774,"completeKnownPrefixes":18,"missingEvents":156,"pendingAcks":78,"unknownEpochs":6,"unanchoredEpochs":6,"rejections":114,"newCpuExecutions":0,"actualDeviceExecutions":0,"observedClt":null,"physicalClt":null}

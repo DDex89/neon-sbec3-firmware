@@ -1,0 +1,983 @@
+{
+  "id": "CPU16-CONDITIONAL30-NATIVE-20261214",
+  "status": "PASS",
+  "firmwareRevision": "afa7bdb4043e2b3341a329a5c1bcca48dba3304e",
+  "referenceBlob": "5e7b11c4333fbfa7fd2fd2fb99c96ba800075f14",
+  "documentarySelectionBlob": "d7829c8ae72eb6b77f220595d53c54b86a6dab52",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "inputs": {
+    "cpu16.py": {
+      "bytes": 3471,
+      "sha256": "b4f2055a5c6beb8e3e8428bfd698806967778ee0251c32931803bf4dd173554b",
+      "gitBlob": "9da4a5068bda97cd35f7b0f7556c166edeee2085"
+    },
+    "cpu16sim.py": {
+      "bytes": 34604,
+      "sha256": "e25e892c6c3335bcdff2a11519dc8727e1ea3d53041223c1eaa7be21f888f479",
+      "gitBlob": "f5c4cfb51094d65720a95ce361888025dac3b65c"
+    },
+    "cpu16frames.py": {
+      "bytes": 5544,
+      "sha256": "ffd8ab86932565e82c53d6a0ee9687afcf5d64515006efd54a158621c511701a",
+      "gitBlob": "eb61ab99665496de6c06d94efd42b32c1cb49e58"
+    },
+    "cpu16_isa.json": {
+      "bytes": 61963,
+      "sha256": "21282fd2a52d9b0154bedbe3c6099a89894c5b79b00e6c7f53bca81b8a39d96f",
+      "gitBlob": "63f0b9ba88564ec65ea8768e58d8545180a14047"
+    }
+  },
+  "runner": {
+    "bytes": 6603,
+    "sha256": "fca9034818f85da60db2f533e41984abc0307b50f3e8941680d2b42fd00027d6",
+    "gitBlob": "dfa033f6e71d19fd5df605f7896f08330dbffac6"
+  },
+  "forms": 30,
+  "rows": [
+    {
+      "formId": "B2",
+      "mnemonic": "BHI",
+      "mode": "REL8",
+      "variants": {
+        "CPU": {
+          "taken": 96,
+          "notTaken": 288,
+          "distinctPc": 384,
+          "coincidentPc": 0,
+          "coincidentTaken": 0,
+          "coincidentNotTaken": 0
+        },
+        "RawFrameCPU": {
+          "taken": 96,
+          "notTaken": 288,
+          "distinctPc": 384,
+          "coincidentPc": 0,
+          "coincidentTaken": 0,
+          "coincidentNotTaken": 0
+        }
+      },
+      "taken": 192,
+      "notTaken": 576,
+      "distinctPc": 768,
+      "coincidentPc": 0,
+      "coincidentTaken": 0,
+      "coincidentNotTaken": 0,
+      "completed": 768,
+      "referenceDerivedClt": 2304
+    },
+    {
+      "formId": "3782",
+      "mnemonic": "LBHI",
+      "mode": "REL16",
+      "variants": {
+        "CPU": {
+          "taken": 96,
+          "notTaken": 288,
+          "distinctPc": 256,
+          "coincidentPc": 128,
+          "coincidentTaken": 32,
+          "coincidentNotTaken": 96
+        },
+        "RawFrameCPU": {
+          "taken": 96,
+          "notTaken": 288,
+          "distinctPc": 256,
+          "coincidentPc": 128,
+          "coincidentTaken": 32,
+          "coincidentNotTaken": 96
+        }
+      },
+      "taken": 192,
+      "notTaken": 576,
+      "distinctPc": 512,
+      "coincidentPc": 256,
+      "coincidentTaken": 64,
+      "coincidentNotTaken": 192,
+      "completed": 768,
+      "referenceDerivedClt": 3456
+    },
+    {
+      "formId": "B3",
+      "mnemonic": "BLS",
+      "mode": "REL8",
+      "variants": {
+        "CPU": {
+          "taken": 288,
+          "notTaken": 96,
+          "distinctPc": 384,
+          "coincidentPc": 0,
+          "coincidentTaken": 0,
+          "coincidentNotTaken": 0
+        },
+        "RawFrameCPU": {
+          "taken": 288,
+          "notTaken": 96,
+          "distinctPc": 384,
+          "coincidentPc": 0,
+          "coincidentTaken": 0,
+          "coincidentNotTaken": 0
+        }
+      },
+      "taken": 576,
+      "notTaken": 192,
+      "distinctPc": 768,
+      "coincidentPc": 0,
+      "coincidentTaken": 0,
+      "coincidentNotTaken": 0,
+      "completed": 768,
+      "referenceDerivedClt": 3840
+    },
+    {
+      "formId": "3783",
+      "mnemonic": "LBLS",
+      "mode": "REL16",
+      "variants": {
+        "CPU": {
+          "taken": 288,
+          "notTaken": 96,
+          "distinctPc": 256,
+          "coincidentPc": 128,
+          "coincidentTaken": 96,
+          "coincidentNotTaken": 32
+        },
+        "RawFrameCPU": {
+          "taken": 288,
+          "notTaken": 96,
+          "distinctPc": 256,
+          "coincidentPc": 128,
+          "coincidentTaken": 96,
+          "coincidentNotTaken": 32
+        }
+      },
+      "taken": 576,
+      "notTaken": 192,
+      "distinctPc": 512,
+      "coincidentPc": 256,
+      "coincidentTaken": 192,
+      "coincidentNotTaken": 64,
+      "completed": 768,
+      "referenceDerivedClt": 4224
+    },
+    {
+      "formId": "B4",
+      "mnemonic": "BCC",
+      "mode": "REL8",
+      "variants": {
+        "CPU": {
+          "taken": 192,
+          "notTaken": 192,
+          "distinctPc": 384,
+          "coincidentPc": 0,
+          "coincidentTaken": 0,
+          "coincidentNotTaken": 0
+        },
+        "RawFrameCPU": {
+          "taken": 192,
+          "notTaken": 192,
+          "distinctPc": 384,
+          "coincidentPc": 0,
+          "coincidentTaken": 0,
+          "coincidentNotTaken": 0
+        }
+      },
+      "taken": 384,
+      "notTaken": 384,
+      "distinctPc": 768,
+      "coincidentPc": 0,
+      "coincidentTaken": 0,
+      "coincidentNotTaken": 0,
+      "completed": 768,
+      "referenceDerivedClt": 3072
+    },
+    {
+      "formId": "3784",
+      "mnemonic": "LBCC",
+      "mode": "REL16",
+      "variants": {
+        "CPU": {
+          "taken": 192,
+          "notTaken": 192,
+          "distinctPc": 256,
+          "coincidentPc": 128,
+          "coincidentTaken": 64,
+          "coincidentNotTaken": 64
+        },
+        "RawFrameCPU": {
+          "taken": 192,
+          "notTaken": 192,
+          "distinctPc": 256,
+          "coincidentPc": 128,
+          "coincidentTaken": 64,
+          "coincidentNotTaken": 64
+        }
+      },
+      "taken": 384,
+      "notTaken": 384,
+      "distinctPc": 512,
+      "coincidentPc": 256,
+      "coincidentTaken": 128,
+      "coincidentNotTaken": 128,
+      "completed": 768,
+      "referenceDerivedClt": 3840
+    },
+    {
+      "formId": "B5",
+      "mnemonic": "BCS",
+      "mode": "REL8",
+      "variants": {
+        "CPU": {
+          "taken": 192,
+          "notTaken": 192,
+          "distinctPc": 384,
+          "coincidentPc": 0,
+          "coincidentTaken": 0,
+          "coincidentNotTaken": 0
+        },
+        "RawFrameCPU": {
+          "taken": 192,
+          "notTaken": 192,
+          "distinctPc": 384,
+          "coincidentPc": 0,
+          "coincidentTaken": 0,
+          "coincidentNotTaken": 0
+        }
+      },
+      "taken": 384,
+      "notTaken": 384,
+      "distinctPc": 768,
+      "coincidentPc": 0,
+      "coincidentTaken": 0,
+      "coincidentNotTaken": 0,
+      "completed": 768,
+      "referenceDerivedClt": 3072
+    },
+    {
+      "formId": "3785",
+      "mnemonic": "LBCS",
+      "mode": "REL16",
+      "variants": {
+        "CPU": {
+          "taken": 192,
+          "notTaken": 192,
+          "distinctPc": 256,
+          "coincidentPc": 128,
+          "coincidentTaken": 64,
+          "coincidentNotTaken": 64
+        },
+        "RawFrameCPU": {
+          "taken": 192,
+          "notTaken": 192,
+          "distinctPc": 256,
+          "coincidentPc": 128,
+          "coincidentTaken": 64,
+          "coincidentNotTaken": 64
+        }
+      },
+      "taken": 384,
+      "notTaken": 384,
+      "distinctPc": 512,
+      "coincidentPc": 256,
+      "coincidentTaken": 128,
+      "coincidentNotTaken": 128,
+      "completed": 768,
+      "referenceDerivedClt": 3840
+    },
+    {
+      "formId": "B6",
+      "mnemonic": "BNE",
+      "mode": "REL8",
+      "variants": {
+        "CPU": {
+          "taken": 192,
+          "notTaken": 192,
+          "distinctPc": 384,
+          "coincidentPc": 0,
+          "coincidentTaken": 0,
+          "coincidentNotTaken": 0
+        },
+        "RawFrameCPU": {
+          "taken": 192,
+          "notTaken": 192,
+          "distinctPc": 384,
+          "coincidentPc": 0,
+          "coincidentTaken": 0,
+          "coincidentNotTaken": 0
+        }
+      },
+      "taken": 384,
+      "notTaken": 384,
+      "distinctPc": 768,
+      "coincidentPc": 0,
+      "coincidentTaken": 0,
+      "coincidentNotTaken": 0,
+      "completed": 768,
+      "referenceDerivedClt": 3072
+    },
+    {
+      "formId": "3786",
+      "mnemonic": "LBNE",
+      "mode": "REL16",
+      "variants": {
+        "CPU": {
+          "taken": 192,
+          "notTaken": 192,
+          "distinctPc": 256,
+          "coincidentPc": 128,
+          "coincidentTaken": 64,
+          "coincidentNotTaken": 64
+        },
+        "RawFrameCPU": {
+          "taken": 192,
+          "notTaken": 192,
+          "distinctPc": 256,
+          "coincidentPc": 128,
+          "coincidentTaken": 64,
+          "coincidentNotTaken": 64
+        }
+      },
+      "taken": 384,
+      "notTaken": 384,
+      "distinctPc": 512,
+      "coincidentPc": 256,
+      "coincidentTaken": 128,
+      "coincidentNotTaken": 128,
+      "completed": 768,
+      "referenceDerivedClt": 3840
+    },
+    {
+      "formId": "B7",
+      "mnemonic": "BEQ",
+      "mode": "REL8",
+      "variants": {
+        "CPU": {
+          "taken": 192,
+          "notTaken": 192,
+          "distinctPc": 384,
+          "coincidentPc": 0,
+          "coincidentTaken": 0,
+          "coincidentNotTaken": 0
+        },
+        "RawFrameCPU": {
+          "taken": 192,
+          "notTaken": 192,
+          "distinctPc": 384,
+          "coincidentPc": 0,
+          "coincidentTaken": 0,
+          "coincidentNotTaken": 0
+        }
+      },
+      "taken": 384,
+      "notTaken": 384,
+      "distinctPc": 768,
+      "coincidentPc": 0,
+      "coincidentTaken": 0,
+      "coincidentNotTaken": 0,
+      "completed": 768,
+      "referenceDerivedClt": 3072
+    },
+    {
+      "formId": "3787",
+      "mnemonic": "LBEQ",
+      "mode": "REL16",
+      "variants": {
+        "CPU": {
+          "taken": 192,
+          "notTaken": 192,
+          "distinctPc": 256,
+          "coincidentPc": 128,
+          "coincidentTaken": 64,
+          "coincidentNotTaken": 64
+        },
+        "RawFrameCPU": {
+          "taken": 192,
+          "notTaken": 192,
+          "distinctPc": 256,
+          "coincidentPc": 128,
+          "coincidentTaken": 64,
+          "coincidentNotTaken": 64
+        }
+      },
+      "taken": 384,
+      "notTaken": 384,
+      "distinctPc": 512,
+      "coincidentPc": 256,
+      "coincidentTaken": 128,
+      "coincidentNotTaken": 128,
+      "completed": 768,
+      "referenceDerivedClt": 3840
+    },
+    {
+      "formId": "B8",
+      "mnemonic": "BVC",
+      "mode": "REL8",
+      "variants": {
+        "CPU": {
+          "taken": 192,
+          "notTaken": 192,
+          "distinctPc": 384,
+          "coincidentPc": 0,
+          "coincidentTaken": 0,
+          "coincidentNotTaken": 0
+        },
+        "RawFrameCPU": {
+          "taken": 192,
+          "notTaken": 192,
+          "distinctPc": 384,
+          "coincidentPc": 0,
+          "coincidentTaken": 0,
+          "coincidentNotTaken": 0
+        }
+      },
+      "taken": 384,
+      "notTaken": 384,
+      "distinctPc": 768,
+      "coincidentPc": 0,
+      "coincidentTaken": 0,
+      "coincidentNotTaken": 0,
+      "completed": 768,
+      "referenceDerivedClt": 3072
+    },
+    {
+      "formId": "3788",
+      "mnemonic": "LBVC",
+      "mode": "REL16",
+      "variants": {
+        "CPU": {
+          "taken": 192,
+          "notTaken": 192,
+          "distinctPc": 256,
+          "coincidentPc": 128,
+          "coincidentTaken": 64,
+          "coincidentNotTaken": 64
+        },
+        "RawFrameCPU": {
+          "taken": 192,
+          "notTaken": 192,
+          "distinctPc": 256,
+          "coincidentPc": 128,
+          "coincidentTaken": 64,
+          "coincidentNotTaken": 64
+        }
+      },
+      "taken": 384,
+      "notTaken": 384,
+      "distinctPc": 512,
+      "coincidentPc": 256,
+      "coincidentTaken": 128,
+      "coincidentNotTaken": 128,
+      "completed": 768,
+      "referenceDerivedClt": 3840
+    },
+    {
+      "formId": "B9",
+      "mnemonic": "BVS",
+      "mode": "REL8",
+      "variants": {
+        "CPU": {
+          "taken": 192,
+          "notTaken": 192,
+          "distinctPc": 384,
+          "coincidentPc": 0,
+          "coincidentTaken": 0,
+          "coincidentNotTaken": 0
+        },
+        "RawFrameCPU": {
+          "taken": 192,
+          "notTaken": 192,
+          "distinctPc": 384,
+          "coincidentPc": 0,
+          "coincidentTaken": 0,
+          "coincidentNotTaken": 0
+        }
+      },
+      "taken": 384,
+      "notTaken": 384,
+      "distinctPc": 768,
+      "coincidentPc": 0,
+      "coincidentTaken": 0,
+      "coincidentNotTaken": 0,
+      "completed": 768,
+      "referenceDerivedClt": 3072
+    },
+    {
+      "formId": "3789",
+      "mnemonic": "LBVS",
+      "mode": "REL16",
+      "variants": {
+        "CPU": {
+          "taken": 192,
+          "notTaken": 192,
+          "distinctPc": 256,
+          "coincidentPc": 128,
+          "coincidentTaken": 64,
+          "coincidentNotTaken": 64
+        },
+        "RawFrameCPU": {
+          "taken": 192,
+          "notTaken": 192,
+          "distinctPc": 256,
+          "coincidentPc": 128,
+          "coincidentTaken": 64,
+          "coincidentNotTaken": 64
+        }
+      },
+      "taken": 384,
+      "notTaken": 384,
+      "distinctPc": 512,
+      "coincidentPc": 256,
+      "coincidentTaken": 128,
+      "coincidentNotTaken": 128,
+      "completed": 768,
+      "referenceDerivedClt": 3840
+    },
+    {
+      "formId": "BA",
+      "mnemonic": "BPL",
+      "mode": "REL8",
+      "variants": {
+        "CPU": {
+          "taken": 192,
+          "notTaken": 192,
+          "distinctPc": 384,
+          "coincidentPc": 0,
+          "coincidentTaken": 0,
+          "coincidentNotTaken": 0
+        },
+        "RawFrameCPU": {
+          "taken": 192,
+          "notTaken": 192,
+          "distinctPc": 384,
+          "coincidentPc": 0,
+          "coincidentTaken": 0,
+          "coincidentNotTaken": 0
+        }
+      },
+      "taken": 384,
+      "notTaken": 384,
+      "distinctPc": 768,
+      "coincidentPc": 0,
+      "coincidentTaken": 0,
+      "coincidentNotTaken": 0,
+      "completed": 768,
+      "referenceDerivedClt": 3072
+    },
+    {
+      "formId": "378A",
+      "mnemonic": "LBPL",
+      "mode": "REL16",
+      "variants": {
+        "CPU": {
+          "taken": 192,
+          "notTaken": 192,
+          "distinctPc": 256,
+          "coincidentPc": 128,
+          "coincidentTaken": 64,
+          "coincidentNotTaken": 64
+        },
+        "RawFrameCPU": {
+          "taken": 192,
+          "notTaken": 192,
+          "distinctPc": 256,
+          "coincidentPc": 128,
+          "coincidentTaken": 64,
+          "coincidentNotTaken": 64
+        }
+      },
+      "taken": 384,
+      "notTaken": 384,
+      "distinctPc": 512,
+      "coincidentPc": 256,
+      "coincidentTaken": 128,
+      "coincidentNotTaken": 128,
+      "completed": 768,
+      "referenceDerivedClt": 3840
+    },
+    {
+      "formId": "BB",
+      "mnemonic": "BMI",
+      "mode": "REL8",
+      "variants": {
+        "CPU": {
+          "taken": 192,
+          "notTaken": 192,
+          "distinctPc": 384,
+          "coincidentPc": 0,
+          "coincidentTaken": 0,
+          "coincidentNotTaken": 0
+        },
+        "RawFrameCPU": {
+          "taken": 192,
+          "notTaken": 192,
+          "distinctPc": 384,
+          "coincidentPc": 0,
+          "coincidentTaken": 0,
+          "coincidentNotTaken": 0
+        }
+      },
+      "taken": 384,
+      "notTaken": 384,
+      "distinctPc": 768,
+      "coincidentPc": 0,
+      "coincidentTaken": 0,
+      "coincidentNotTaken": 0,
+      "completed": 768,
+      "referenceDerivedClt": 3072
+    },
+    {
+      "formId": "378B",
+      "mnemonic": "LBMI",
+      "mode": "REL16",
+      "variants": {
+        "CPU": {
+          "taken": 192,
+          "notTaken": 192,
+          "distinctPc": 256,
+          "coincidentPc": 128,
+          "coincidentTaken": 64,
+          "coincidentNotTaken": 64
+        },
+        "RawFrameCPU": {
+          "taken": 192,
+          "notTaken": 192,
+          "distinctPc": 256,
+          "coincidentPc": 128,
+          "coincidentTaken": 64,
+          "coincidentNotTaken": 64
+        }
+      },
+      "taken": 384,
+      "notTaken": 384,
+      "distinctPc": 512,
+      "coincidentPc": 256,
+      "coincidentTaken": 128,
+      "coincidentNotTaken": 128,
+      "completed": 768,
+      "referenceDerivedClt": 3840
+    },
+    {
+      "formId": "BC",
+      "mnemonic": "BGE",
+      "mode": "REL8",
+      "variants": {
+        "CPU": {
+          "taken": 192,
+          "notTaken": 192,
+          "distinctPc": 384,
+          "coincidentPc": 0,
+          "coincidentTaken": 0,
+          "coincidentNotTaken": 0
+        },
+        "RawFrameCPU": {
+          "taken": 192,
+          "notTaken": 192,
+          "distinctPc": 384,
+          "coincidentPc": 0,
+          "coincidentTaken": 0,
+          "coincidentNotTaken": 0
+        }
+      },
+      "taken": 384,
+      "notTaken": 384,
+      "distinctPc": 768,
+      "coincidentPc": 0,
+      "coincidentTaken": 0,
+      "coincidentNotTaken": 0,
+      "completed": 768,
+      "referenceDerivedClt": 3072
+    },
+    {
+      "formId": "378C",
+      "mnemonic": "LBGE",
+      "mode": "REL16",
+      "variants": {
+        "CPU": {
+          "taken": 192,
+          "notTaken": 192,
+          "distinctPc": 256,
+          "coincidentPc": 128,
+          "coincidentTaken": 64,
+          "coincidentNotTaken": 64
+        },
+        "RawFrameCPU": {
+          "taken": 192,
+          "notTaken": 192,
+          "distinctPc": 256,
+          "coincidentPc": 128,
+          "coincidentTaken": 64,
+          "coincidentNotTaken": 64
+        }
+      },
+      "taken": 384,
+      "notTaken": 384,
+      "distinctPc": 512,
+      "coincidentPc": 256,
+      "coincidentTaken": 128,
+      "coincidentNotTaken": 128,
+      "completed": 768,
+      "referenceDerivedClt": 3840
+    },
+    {
+      "formId": "BD",
+      "mnemonic": "BLT",
+      "mode": "REL8",
+      "variants": {
+        "CPU": {
+          "taken": 192,
+          "notTaken": 192,
+          "distinctPc": 384,
+          "coincidentPc": 0,
+          "coincidentTaken": 0,
+          "coincidentNotTaken": 0
+        },
+        "RawFrameCPU": {
+          "taken": 192,
+          "notTaken": 192,
+          "distinctPc": 384,
+          "coincidentPc": 0,
+          "coincidentTaken": 0,
+          "coincidentNotTaken": 0
+        }
+      },
+      "taken": 384,
+      "notTaken": 384,
+      "distinctPc": 768,
+      "coincidentPc": 0,
+      "coincidentTaken": 0,
+      "coincidentNotTaken": 0,
+      "completed": 768,
+      "referenceDerivedClt": 3072
+    },
+    {
+      "formId": "378D",
+      "mnemonic": "LBLT",
+      "mode": "REL16",
+      "variants": {
+        "CPU": {
+          "taken": 192,
+          "notTaken": 192,
+          "distinctPc": 256,
+          "coincidentPc": 128,
+          "coincidentTaken": 64,
+          "coincidentNotTaken": 64
+        },
+        "RawFrameCPU": {
+          "taken": 192,
+          "notTaken": 192,
+          "distinctPc": 256,
+          "coincidentPc": 128,
+          "coincidentTaken": 64,
+          "coincidentNotTaken": 64
+        }
+      },
+      "taken": 384,
+      "notTaken": 384,
+      "distinctPc": 512,
+      "coincidentPc": 256,
+      "coincidentTaken": 128,
+      "coincidentNotTaken": 128,
+      "completed": 768,
+      "referenceDerivedClt": 3840
+    },
+    {
+      "formId": "BE",
+      "mnemonic": "BGT",
+      "mode": "REL8",
+      "variants": {
+        "CPU": {
+          "taken": 96,
+          "notTaken": 288,
+          "distinctPc": 384,
+          "coincidentPc": 0,
+          "coincidentTaken": 0,
+          "coincidentNotTaken": 0
+        },
+        "RawFrameCPU": {
+          "taken": 96,
+          "notTaken": 288,
+          "distinctPc": 384,
+          "coincidentPc": 0,
+          "coincidentTaken": 0,
+          "coincidentNotTaken": 0
+        }
+      },
+      "taken": 192,
+      "notTaken": 576,
+      "distinctPc": 768,
+      "coincidentPc": 0,
+      "coincidentTaken": 0,
+      "coincidentNotTaken": 0,
+      "completed": 768,
+      "referenceDerivedClt": 2304
+    },
+    {
+      "formId": "378E",
+      "mnemonic": "LBGT",
+      "mode": "REL16",
+      "variants": {
+        "CPU": {
+          "taken": 96,
+          "notTaken": 288,
+          "distinctPc": 256,
+          "coincidentPc": 128,
+          "coincidentTaken": 32,
+          "coincidentNotTaken": 96
+        },
+        "RawFrameCPU": {
+          "taken": 96,
+          "notTaken": 288,
+          "distinctPc": 256,
+          "coincidentPc": 128,
+          "coincidentTaken": 32,
+          "coincidentNotTaken": 96
+        }
+      },
+      "taken": 192,
+      "notTaken": 576,
+      "distinctPc": 512,
+      "coincidentPc": 256,
+      "coincidentTaken": 64,
+      "coincidentNotTaken": 192,
+      "completed": 768,
+      "referenceDerivedClt": 3456
+    },
+    {
+      "formId": "BF",
+      "mnemonic": "BLE",
+      "mode": "REL8",
+      "variants": {
+        "CPU": {
+          "taken": 288,
+          "notTaken": 96,
+          "distinctPc": 384,
+          "coincidentPc": 0,
+          "coincidentTaken": 0,
+          "coincidentNotTaken": 0
+        },
+        "RawFrameCPU": {
+          "taken": 288,
+          "notTaken": 96,
+          "distinctPc": 384,
+          "coincidentPc": 0,
+          "coincidentTaken": 0,
+          "coincidentNotTaken": 0
+        }
+      },
+      "taken": 576,
+      "notTaken": 192,
+      "distinctPc": 768,
+      "coincidentPc": 0,
+      "coincidentTaken": 0,
+      "coincidentNotTaken": 0,
+      "completed": 768,
+      "referenceDerivedClt": 3840
+    },
+    {
+      "formId": "378F",
+      "mnemonic": "LBLE",
+      "mode": "REL16",
+      "variants": {
+        "CPU": {
+          "taken": 288,
+          "notTaken": 96,
+          "distinctPc": 256,
+          "coincidentPc": 128,
+          "coincidentTaken": 96,
+          "coincidentNotTaken": 32
+        },
+        "RawFrameCPU": {
+          "taken": 288,
+          "notTaken": 96,
+          "distinctPc": 256,
+          "coincidentPc": 128,
+          "coincidentTaken": 96,
+          "coincidentNotTaken": 32
+        }
+      },
+      "taken": 576,
+      "notTaken": 192,
+      "distinctPc": 512,
+      "coincidentPc": 256,
+      "coincidentTaken": 192,
+      "coincidentNotTaken": 64,
+      "completed": 768,
+      "referenceDerivedClt": 4224
+    },
+    {
+      "formId": "3790",
+      "mnemonic": "LBMV",
+      "mode": "REL16",
+      "variants": {
+        "CPU": {
+          "taken": 192,
+          "notTaken": 192,
+          "distinctPc": 256,
+          "coincidentPc": 128,
+          "coincidentTaken": 64,
+          "coincidentNotTaken": 64
+        },
+        "RawFrameCPU": {
+          "taken": 192,
+          "notTaken": 192,
+          "distinctPc": 256,
+          "coincidentPc": 128,
+          "coincidentTaken": 64,
+          "coincidentNotTaken": 64
+        }
+      },
+      "taken": 384,
+      "notTaken": 384,
+      "distinctPc": 512,
+      "coincidentPc": 256,
+      "coincidentTaken": 128,
+      "coincidentNotTaken": 128,
+      "completed": 768,
+      "referenceDerivedClt": 3840
+    },
+    {
+      "formId": "3791",
+      "mnemonic": "LBEV",
+      "mode": "REL16",
+      "variants": {
+        "CPU": {
+          "taken": 192,
+          "notTaken": 192,
+          "distinctPc": 256,
+          "coincidentPc": 128,
+          "coincidentTaken": 64,
+          "coincidentNotTaken": 64
+        },
+        "RawFrameCPU": {
+          "taken": 192,
+          "notTaken": 192,
+          "distinctPc": 256,
+          "coincidentPc": 128,
+          "coincidentTaken": 64,
+          "coincidentNotTaken": 64
+        }
+      },
+      "taken": 384,
+      "notTaken": 384,
+      "distinctPc": 512,
+      "coincidentPc": 256,
+      "coincidentTaken": 128,
+      "coincidentNotTaken": 128,
+      "completed": 768,
+      "referenceDerivedClt": 3840
+    }
+  ],
+  "totals": {
+    "taken": 11520,
+    "notTaken": 11520,
+    "distinctPc": 18944,
+    "coincidentPc": 4096,
+    "coincidentTaken": 2048,
+    "coincidentNotTaken": 2048,
+    "completed": 23040,
+    "referenceDerivedClt": 104448
+  },
+  "observedClt": null,
+  "physicalClt": null,
+  "fixedFormCredit": 0,
+  "newUniqueSemanticCoverage": 0,
+  "scope": "Synthetic model branch-outcome observations: jump trace plus distinct-PC check; coincident PC only distinguished by internal model trace. Both variants share interpreter. Reference-derived CLT only."
+}

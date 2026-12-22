@@ -1,0 +1,1991 @@
+{
+  "id": "CPU16-RESET-MMIO-NATIVE01",
+  "status": "PASS",
+  "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+  "inputs": {
+    "core/cpu16.py": {
+      "gitBlob": "9da4a5068bda97cd35f7b0f7556c166edeee2085",
+      "sha256": "b4f2055a5c6beb8e3e8428bfd698806967778ee0251c32931803bf4dd173554b",
+      "bytes": 3471
+    },
+    "core/cpu16sim.py": {
+      "gitBlob": "f5c4cfb51094d65720a95ce361888025dac3b65c",
+      "sha256": "e25e892c6c3335bcdff2a11519dc8727e1ea3d53041223c1eaa7be21f888f479",
+      "bytes": 34604
+    },
+    "core/cpu16frames.py": {
+      "gitBlob": "eb61ab99665496de6c06d94efd42b32c1cb49e58",
+      "sha256": "ffd8ab86932565e82c53d6a0ee9687afcf5d64515006efd54a158621c511701a",
+      "bytes": 5544
+    },
+    "core/cpu16_isa.json": {
+      "gitBlob": "63f0b9ba88564ec65ea8768e58d8545180a14047",
+      "sha256": "21282fd2a52d9b0154bedbe3c6099a89894c5b79b00e6c7f53bca81b8a39d96f",
+      "bytes": 61963
+    },
+    "dependencies/mmio_routing.py": {
+      "gitBlob": "355562da3a1812c59b210fb2a0957e6a22c1f31c",
+      "sha256": "e62e8b2cc51a71ac1733aa0c55fcb31d7569dad9a1e4a626fb641daa3a141310",
+      "bytes": 3844
+    },
+    "dependencies/mmio_integration.py": {
+      "gitBlob": "8ca747bd85f17f76391676e123d870cd4e3ec42c",
+      "sha256": "ce6ec09b28fdb91a10989b4a20bb52908e3526649383b91a7ccc0e082af8d63b",
+      "bytes": 2759
+    },
+    "dependencies/mmio_fault.py": {
+      "gitBlob": "9bd40fb4a0faff6510f0cc724212eb9588fde89f",
+      "sha256": "3a3e8a37911666652e8e59abf227e67bbb32cb94a265306017585232f5264a86",
+      "bytes": 1940
+    },
+    "dependencies/run_reset.py": {
+      "gitBlob": "8b97b442d916a96b5902772082c9e4bb91982e0d",
+      "sha256": "3e31af153ced9bf53c126a551d4caac0191ae1abd60d197599b5a33cbd978a9d",
+      "bytes": 5751
+    },
+    "dependencies/run_mmio_clock_binding.py": {
+      "gitBlob": "457cfc8db819ba7f3fe641c8a86a60d50a049136",
+      "sha256": "edda5b3942c0857a812ca9df3ff67d7deaad21d295e0ba6dc4b1dc61b87c9631",
+      "bytes": 9563
+    }
+  },
+  "counts": {
+    "actualDispatchDecisions": 160,
+    "assertions": 1361,
+    "denials": 256,
+    "newCompleted": 32,
+    "scenarios": 64,
+    "oldCompleted": 96,
+    "vectorReads": 192,
+    "blockedProjection": 32,
+    "vectorFaults": 32,
+    "oldFaults": 32
+  },
+  "scenarios": [
+    {
+      "cpu": "CPU",
+      "oldFault": false,
+      "reset": "warm",
+      "devicePolicy": "retain",
+      "vectorFault": false,
+      "anchorPolicy": "unanchored",
+      "oldSubtotal": 10,
+      "oldCoordinate": 10,
+      "oldDevice": [
+        3,
+        254
+      ],
+      "finalDevice": [
+        7,
+        254
+      ],
+      "resetPhase": "ready",
+      "knownMask": 65535,
+      "vectorPrefix": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "newSubtotal": 8,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "CPU",
+      "oldFault": false,
+      "reset": "warm",
+      "devicePolicy": "retain",
+      "vectorFault": false,
+      "anchorPolicy": "local-zero",
+      "oldSubtotal": 10,
+      "oldCoordinate": 10,
+      "oldDevice": [
+        3,
+        254
+      ],
+      "finalDevice": [
+        7,
+        254
+      ],
+      "resetPhase": "ready",
+      "knownMask": 65535,
+      "vectorPrefix": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "newSubtotal": 8,
+      "newLocalCoordinate": 8,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "CPU",
+      "oldFault": false,
+      "reset": "warm",
+      "devicePolicy": "retain",
+      "vectorFault": true,
+      "anchorPolicy": "unanchored",
+      "oldSubtotal": 10,
+      "oldCoordinate": 10,
+      "oldDevice": [
+        3,
+        254
+      ],
+      "finalDevice": [
+        3,
+        254
+      ],
+      "resetPhase": "blocked",
+      "knownMask": 65535,
+      "vectorPrefix": [
+        0,
+        2
+      ],
+      "newSubtotal": 0,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "CPU",
+      "oldFault": false,
+      "reset": "warm",
+      "devicePolicy": "retain",
+      "vectorFault": true,
+      "anchorPolicy": "local-zero",
+      "oldSubtotal": 10,
+      "oldCoordinate": 10,
+      "oldDevice": [
+        3,
+        254
+      ],
+      "finalDevice": [
+        3,
+        254
+      ],
+      "resetPhase": "blocked",
+      "knownMask": 65535,
+      "vectorPrefix": [
+        0,
+        2
+      ],
+      "newSubtotal": 0,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "CPU",
+      "oldFault": false,
+      "reset": "warm",
+      "devicePolicy": "clear",
+      "vectorFault": false,
+      "anchorPolicy": "unanchored",
+      "oldSubtotal": 10,
+      "oldCoordinate": 10,
+      "oldDevice": [
+        3,
+        254
+      ],
+      "finalDevice": [
+        4,
+        0
+      ],
+      "resetPhase": "ready",
+      "knownMask": 65535,
+      "vectorPrefix": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "newSubtotal": 8,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "CPU",
+      "oldFault": false,
+      "reset": "warm",
+      "devicePolicy": "clear",
+      "vectorFault": false,
+      "anchorPolicy": "local-zero",
+      "oldSubtotal": 10,
+      "oldCoordinate": 10,
+      "oldDevice": [
+        3,
+        254
+      ],
+      "finalDevice": [
+        4,
+        0
+      ],
+      "resetPhase": "ready",
+      "knownMask": 65535,
+      "vectorPrefix": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "newSubtotal": 8,
+      "newLocalCoordinate": 8,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "CPU",
+      "oldFault": false,
+      "reset": "warm",
+      "devicePolicy": "clear",
+      "vectorFault": true,
+      "anchorPolicy": "unanchored",
+      "oldSubtotal": 10,
+      "oldCoordinate": 10,
+      "oldDevice": [
+        3,
+        254
+      ],
+      "finalDevice": [
+        0,
+        0
+      ],
+      "resetPhase": "blocked",
+      "knownMask": 65535,
+      "vectorPrefix": [
+        0,
+        2
+      ],
+      "newSubtotal": 0,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "CPU",
+      "oldFault": false,
+      "reset": "warm",
+      "devicePolicy": "clear",
+      "vectorFault": true,
+      "anchorPolicy": "local-zero",
+      "oldSubtotal": 10,
+      "oldCoordinate": 10,
+      "oldDevice": [
+        3,
+        254
+      ],
+      "finalDevice": [
+        0,
+        0
+      ],
+      "resetPhase": "blocked",
+      "knownMask": 65535,
+      "vectorPrefix": [
+        0,
+        2
+      ],
+      "newSubtotal": 0,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "CPU",
+      "oldFault": false,
+      "reset": "por",
+      "devicePolicy": "retain",
+      "vectorFault": false,
+      "anchorPolicy": "unanchored",
+      "oldSubtotal": 10,
+      "oldCoordinate": 10,
+      "oldDevice": [
+        3,
+        254
+      ],
+      "finalDevice": [
+        3,
+        254
+      ],
+      "resetPhase": "ready",
+      "knownMask": 33023,
+      "vectorPrefix": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "newSubtotal": 0,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "CPU",
+      "oldFault": false,
+      "reset": "por",
+      "devicePolicy": "retain",
+      "vectorFault": false,
+      "anchorPolicy": "local-zero",
+      "oldSubtotal": 10,
+      "oldCoordinate": 10,
+      "oldDevice": [
+        3,
+        254
+      ],
+      "finalDevice": [
+        3,
+        254
+      ],
+      "resetPhase": "ready",
+      "knownMask": 33023,
+      "vectorPrefix": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "newSubtotal": 0,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "CPU",
+      "oldFault": false,
+      "reset": "por",
+      "devicePolicy": "retain",
+      "vectorFault": true,
+      "anchorPolicy": "unanchored",
+      "oldSubtotal": 10,
+      "oldCoordinate": 10,
+      "oldDevice": [
+        3,
+        254
+      ],
+      "finalDevice": [
+        3,
+        254
+      ],
+      "resetPhase": "blocked",
+      "knownMask": 33023,
+      "vectorPrefix": [
+        0,
+        2
+      ],
+      "newSubtotal": 0,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "CPU",
+      "oldFault": false,
+      "reset": "por",
+      "devicePolicy": "retain",
+      "vectorFault": true,
+      "anchorPolicy": "local-zero",
+      "oldSubtotal": 10,
+      "oldCoordinate": 10,
+      "oldDevice": [
+        3,
+        254
+      ],
+      "finalDevice": [
+        3,
+        254
+      ],
+      "resetPhase": "blocked",
+      "knownMask": 33023,
+      "vectorPrefix": [
+        0,
+        2
+      ],
+      "newSubtotal": 0,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "CPU",
+      "oldFault": false,
+      "reset": "por",
+      "devicePolicy": "clear",
+      "vectorFault": false,
+      "anchorPolicy": "unanchored",
+      "oldSubtotal": 10,
+      "oldCoordinate": 10,
+      "oldDevice": [
+        3,
+        254
+      ],
+      "finalDevice": [
+        0,
+        0
+      ],
+      "resetPhase": "ready",
+      "knownMask": 33023,
+      "vectorPrefix": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "newSubtotal": 0,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "CPU",
+      "oldFault": false,
+      "reset": "por",
+      "devicePolicy": "clear",
+      "vectorFault": false,
+      "anchorPolicy": "local-zero",
+      "oldSubtotal": 10,
+      "oldCoordinate": 10,
+      "oldDevice": [
+        3,
+        254
+      ],
+      "finalDevice": [
+        0,
+        0
+      ],
+      "resetPhase": "ready",
+      "knownMask": 33023,
+      "vectorPrefix": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "newSubtotal": 0,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "CPU",
+      "oldFault": false,
+      "reset": "por",
+      "devicePolicy": "clear",
+      "vectorFault": true,
+      "anchorPolicy": "unanchored",
+      "oldSubtotal": 10,
+      "oldCoordinate": 10,
+      "oldDevice": [
+        3,
+        254
+      ],
+      "finalDevice": [
+        0,
+        0
+      ],
+      "resetPhase": "blocked",
+      "knownMask": 33023,
+      "vectorPrefix": [
+        0,
+        2
+      ],
+      "newSubtotal": 0,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "CPU",
+      "oldFault": false,
+      "reset": "por",
+      "devicePolicy": "clear",
+      "vectorFault": true,
+      "anchorPolicy": "local-zero",
+      "oldSubtotal": 10,
+      "oldCoordinate": 10,
+      "oldDevice": [
+        3,
+        254
+      ],
+      "finalDevice": [
+        0,
+        0
+      ],
+      "resetPhase": "blocked",
+      "knownMask": 33023,
+      "vectorPrefix": [
+        0,
+        2
+      ],
+      "newSubtotal": 0,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "CPU",
+      "oldFault": true,
+      "reset": "warm",
+      "devicePolicy": "retain",
+      "vectorFault": false,
+      "anchorPolicy": "unanchored",
+      "oldSubtotal": 6,
+      "oldCoordinate": null,
+      "oldDevice": [
+        1,
+        254
+      ],
+      "finalDevice": [
+        5,
+        254
+      ],
+      "resetPhase": "ready",
+      "knownMask": 65535,
+      "vectorPrefix": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "newSubtotal": 8,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "CPU",
+      "oldFault": true,
+      "reset": "warm",
+      "devicePolicy": "retain",
+      "vectorFault": false,
+      "anchorPolicy": "local-zero",
+      "oldSubtotal": 6,
+      "oldCoordinate": null,
+      "oldDevice": [
+        1,
+        254
+      ],
+      "finalDevice": [
+        5,
+        254
+      ],
+      "resetPhase": "ready",
+      "knownMask": 65535,
+      "vectorPrefix": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "newSubtotal": 8,
+      "newLocalCoordinate": 8,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "CPU",
+      "oldFault": true,
+      "reset": "warm",
+      "devicePolicy": "retain",
+      "vectorFault": true,
+      "anchorPolicy": "unanchored",
+      "oldSubtotal": 6,
+      "oldCoordinate": null,
+      "oldDevice": [
+        1,
+        254
+      ],
+      "finalDevice": [
+        1,
+        254
+      ],
+      "resetPhase": "blocked",
+      "knownMask": 65535,
+      "vectorPrefix": [
+        0,
+        2
+      ],
+      "newSubtotal": 0,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "CPU",
+      "oldFault": true,
+      "reset": "warm",
+      "devicePolicy": "retain",
+      "vectorFault": true,
+      "anchorPolicy": "local-zero",
+      "oldSubtotal": 6,
+      "oldCoordinate": null,
+      "oldDevice": [
+        1,
+        254
+      ],
+      "finalDevice": [
+        1,
+        254
+      ],
+      "resetPhase": "blocked",
+      "knownMask": 65535,
+      "vectorPrefix": [
+        0,
+        2
+      ],
+      "newSubtotal": 0,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "CPU",
+      "oldFault": true,
+      "reset": "warm",
+      "devicePolicy": "clear",
+      "vectorFault": false,
+      "anchorPolicy": "unanchored",
+      "oldSubtotal": 6,
+      "oldCoordinate": null,
+      "oldDevice": [
+        1,
+        254
+      ],
+      "finalDevice": [
+        4,
+        0
+      ],
+      "resetPhase": "ready",
+      "knownMask": 65535,
+      "vectorPrefix": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "newSubtotal": 8,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "CPU",
+      "oldFault": true,
+      "reset": "warm",
+      "devicePolicy": "clear",
+      "vectorFault": false,
+      "anchorPolicy": "local-zero",
+      "oldSubtotal": 6,
+      "oldCoordinate": null,
+      "oldDevice": [
+        1,
+        254
+      ],
+      "finalDevice": [
+        4,
+        0
+      ],
+      "resetPhase": "ready",
+      "knownMask": 65535,
+      "vectorPrefix": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "newSubtotal": 8,
+      "newLocalCoordinate": 8,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "CPU",
+      "oldFault": true,
+      "reset": "warm",
+      "devicePolicy": "clear",
+      "vectorFault": true,
+      "anchorPolicy": "unanchored",
+      "oldSubtotal": 6,
+      "oldCoordinate": null,
+      "oldDevice": [
+        1,
+        254
+      ],
+      "finalDevice": [
+        0,
+        0
+      ],
+      "resetPhase": "blocked",
+      "knownMask": 65535,
+      "vectorPrefix": [
+        0,
+        2
+      ],
+      "newSubtotal": 0,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "CPU",
+      "oldFault": true,
+      "reset": "warm",
+      "devicePolicy": "clear",
+      "vectorFault": true,
+      "anchorPolicy": "local-zero",
+      "oldSubtotal": 6,
+      "oldCoordinate": null,
+      "oldDevice": [
+        1,
+        254
+      ],
+      "finalDevice": [
+        0,
+        0
+      ],
+      "resetPhase": "blocked",
+      "knownMask": 65535,
+      "vectorPrefix": [
+        0,
+        2
+      ],
+      "newSubtotal": 0,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "CPU",
+      "oldFault": true,
+      "reset": "por",
+      "devicePolicy": "retain",
+      "vectorFault": false,
+      "anchorPolicy": "unanchored",
+      "oldSubtotal": 6,
+      "oldCoordinate": null,
+      "oldDevice": [
+        1,
+        254
+      ],
+      "finalDevice": [
+        1,
+        254
+      ],
+      "resetPhase": "ready",
+      "knownMask": 33023,
+      "vectorPrefix": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "newSubtotal": 0,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "CPU",
+      "oldFault": true,
+      "reset": "por",
+      "devicePolicy": "retain",
+      "vectorFault": false,
+      "anchorPolicy": "local-zero",
+      "oldSubtotal": 6,
+      "oldCoordinate": null,
+      "oldDevice": [
+        1,
+        254
+      ],
+      "finalDevice": [
+        1,
+        254
+      ],
+      "resetPhase": "ready",
+      "knownMask": 33023,
+      "vectorPrefix": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "newSubtotal": 0,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "CPU",
+      "oldFault": true,
+      "reset": "por",
+      "devicePolicy": "retain",
+      "vectorFault": true,
+      "anchorPolicy": "unanchored",
+      "oldSubtotal": 6,
+      "oldCoordinate": null,
+      "oldDevice": [
+        1,
+        254
+      ],
+      "finalDevice": [
+        1,
+        254
+      ],
+      "resetPhase": "blocked",
+      "knownMask": 33023,
+      "vectorPrefix": [
+        0,
+        2
+      ],
+      "newSubtotal": 0,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "CPU",
+      "oldFault": true,
+      "reset": "por",
+      "devicePolicy": "retain",
+      "vectorFault": true,
+      "anchorPolicy": "local-zero",
+      "oldSubtotal": 6,
+      "oldCoordinate": null,
+      "oldDevice": [
+        1,
+        254
+      ],
+      "finalDevice": [
+        1,
+        254
+      ],
+      "resetPhase": "blocked",
+      "knownMask": 33023,
+      "vectorPrefix": [
+        0,
+        2
+      ],
+      "newSubtotal": 0,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "CPU",
+      "oldFault": true,
+      "reset": "por",
+      "devicePolicy": "clear",
+      "vectorFault": false,
+      "anchorPolicy": "unanchored",
+      "oldSubtotal": 6,
+      "oldCoordinate": null,
+      "oldDevice": [
+        1,
+        254
+      ],
+      "finalDevice": [
+        0,
+        0
+      ],
+      "resetPhase": "ready",
+      "knownMask": 33023,
+      "vectorPrefix": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "newSubtotal": 0,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "CPU",
+      "oldFault": true,
+      "reset": "por",
+      "devicePolicy": "clear",
+      "vectorFault": false,
+      "anchorPolicy": "local-zero",
+      "oldSubtotal": 6,
+      "oldCoordinate": null,
+      "oldDevice": [
+        1,
+        254
+      ],
+      "finalDevice": [
+        0,
+        0
+      ],
+      "resetPhase": "ready",
+      "knownMask": 33023,
+      "vectorPrefix": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "newSubtotal": 0,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "CPU",
+      "oldFault": true,
+      "reset": "por",
+      "devicePolicy": "clear",
+      "vectorFault": true,
+      "anchorPolicy": "unanchored",
+      "oldSubtotal": 6,
+      "oldCoordinate": null,
+      "oldDevice": [
+        1,
+        254
+      ],
+      "finalDevice": [
+        0,
+        0
+      ],
+      "resetPhase": "blocked",
+      "knownMask": 33023,
+      "vectorPrefix": [
+        0,
+        2
+      ],
+      "newSubtotal": 0,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "CPU",
+      "oldFault": true,
+      "reset": "por",
+      "devicePolicy": "clear",
+      "vectorFault": true,
+      "anchorPolicy": "local-zero",
+      "oldSubtotal": 6,
+      "oldCoordinate": null,
+      "oldDevice": [
+        1,
+        254
+      ],
+      "finalDevice": [
+        0,
+        0
+      ],
+      "resetPhase": "blocked",
+      "knownMask": 33023,
+      "vectorPrefix": [
+        0,
+        2
+      ],
+      "newSubtotal": 0,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "oldFault": false,
+      "reset": "warm",
+      "devicePolicy": "retain",
+      "vectorFault": false,
+      "anchorPolicy": "unanchored",
+      "oldSubtotal": 10,
+      "oldCoordinate": 10,
+      "oldDevice": [
+        3,
+        254
+      ],
+      "finalDevice": [
+        7,
+        254
+      ],
+      "resetPhase": "ready",
+      "knownMask": 65535,
+      "vectorPrefix": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "newSubtotal": 8,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "oldFault": false,
+      "reset": "warm",
+      "devicePolicy": "retain",
+      "vectorFault": false,
+      "anchorPolicy": "local-zero",
+      "oldSubtotal": 10,
+      "oldCoordinate": 10,
+      "oldDevice": [
+        3,
+        254
+      ],
+      "finalDevice": [
+        7,
+        254
+      ],
+      "resetPhase": "ready",
+      "knownMask": 65535,
+      "vectorPrefix": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "newSubtotal": 8,
+      "newLocalCoordinate": 8,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "oldFault": false,
+      "reset": "warm",
+      "devicePolicy": "retain",
+      "vectorFault": true,
+      "anchorPolicy": "unanchored",
+      "oldSubtotal": 10,
+      "oldCoordinate": 10,
+      "oldDevice": [
+        3,
+        254
+      ],
+      "finalDevice": [
+        3,
+        254
+      ],
+      "resetPhase": "blocked",
+      "knownMask": 65535,
+      "vectorPrefix": [
+        0,
+        2
+      ],
+      "newSubtotal": 0,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "oldFault": false,
+      "reset": "warm",
+      "devicePolicy": "retain",
+      "vectorFault": true,
+      "anchorPolicy": "local-zero",
+      "oldSubtotal": 10,
+      "oldCoordinate": 10,
+      "oldDevice": [
+        3,
+        254
+      ],
+      "finalDevice": [
+        3,
+        254
+      ],
+      "resetPhase": "blocked",
+      "knownMask": 65535,
+      "vectorPrefix": [
+        0,
+        2
+      ],
+      "newSubtotal": 0,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "oldFault": false,
+      "reset": "warm",
+      "devicePolicy": "clear",
+      "vectorFault": false,
+      "anchorPolicy": "unanchored",
+      "oldSubtotal": 10,
+      "oldCoordinate": 10,
+      "oldDevice": [
+        3,
+        254
+      ],
+      "finalDevice": [
+        4,
+        0
+      ],
+      "resetPhase": "ready",
+      "knownMask": 65535,
+      "vectorPrefix": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "newSubtotal": 8,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "oldFault": false,
+      "reset": "warm",
+      "devicePolicy": "clear",
+      "vectorFault": false,
+      "anchorPolicy": "local-zero",
+      "oldSubtotal": 10,
+      "oldCoordinate": 10,
+      "oldDevice": [
+        3,
+        254
+      ],
+      "finalDevice": [
+        4,
+        0
+      ],
+      "resetPhase": "ready",
+      "knownMask": 65535,
+      "vectorPrefix": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "newSubtotal": 8,
+      "newLocalCoordinate": 8,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "oldFault": false,
+      "reset": "warm",
+      "devicePolicy": "clear",
+      "vectorFault": true,
+      "anchorPolicy": "unanchored",
+      "oldSubtotal": 10,
+      "oldCoordinate": 10,
+      "oldDevice": [
+        3,
+        254
+      ],
+      "finalDevice": [
+        0,
+        0
+      ],
+      "resetPhase": "blocked",
+      "knownMask": 65535,
+      "vectorPrefix": [
+        0,
+        2
+      ],
+      "newSubtotal": 0,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "oldFault": false,
+      "reset": "warm",
+      "devicePolicy": "clear",
+      "vectorFault": true,
+      "anchorPolicy": "local-zero",
+      "oldSubtotal": 10,
+      "oldCoordinate": 10,
+      "oldDevice": [
+        3,
+        254
+      ],
+      "finalDevice": [
+        0,
+        0
+      ],
+      "resetPhase": "blocked",
+      "knownMask": 65535,
+      "vectorPrefix": [
+        0,
+        2
+      ],
+      "newSubtotal": 0,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "oldFault": false,
+      "reset": "por",
+      "devicePolicy": "retain",
+      "vectorFault": false,
+      "anchorPolicy": "unanchored",
+      "oldSubtotal": 10,
+      "oldCoordinate": 10,
+      "oldDevice": [
+        3,
+        254
+      ],
+      "finalDevice": [
+        3,
+        254
+      ],
+      "resetPhase": "ready",
+      "knownMask": 33023,
+      "vectorPrefix": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "newSubtotal": 0,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "oldFault": false,
+      "reset": "por",
+      "devicePolicy": "retain",
+      "vectorFault": false,
+      "anchorPolicy": "local-zero",
+      "oldSubtotal": 10,
+      "oldCoordinate": 10,
+      "oldDevice": [
+        3,
+        254
+      ],
+      "finalDevice": [
+        3,
+        254
+      ],
+      "resetPhase": "ready",
+      "knownMask": 33023,
+      "vectorPrefix": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "newSubtotal": 0,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "oldFault": false,
+      "reset": "por",
+      "devicePolicy": "retain",
+      "vectorFault": true,
+      "anchorPolicy": "unanchored",
+      "oldSubtotal": 10,
+      "oldCoordinate": 10,
+      "oldDevice": [
+        3,
+        254
+      ],
+      "finalDevice": [
+        3,
+        254
+      ],
+      "resetPhase": "blocked",
+      "knownMask": 33023,
+      "vectorPrefix": [
+        0,
+        2
+      ],
+      "newSubtotal": 0,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "oldFault": false,
+      "reset": "por",
+      "devicePolicy": "retain",
+      "vectorFault": true,
+      "anchorPolicy": "local-zero",
+      "oldSubtotal": 10,
+      "oldCoordinate": 10,
+      "oldDevice": [
+        3,
+        254
+      ],
+      "finalDevice": [
+        3,
+        254
+      ],
+      "resetPhase": "blocked",
+      "knownMask": 33023,
+      "vectorPrefix": [
+        0,
+        2
+      ],
+      "newSubtotal": 0,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "oldFault": false,
+      "reset": "por",
+      "devicePolicy": "clear",
+      "vectorFault": false,
+      "anchorPolicy": "unanchored",
+      "oldSubtotal": 10,
+      "oldCoordinate": 10,
+      "oldDevice": [
+        3,
+        254
+      ],
+      "finalDevice": [
+        0,
+        0
+      ],
+      "resetPhase": "ready",
+      "knownMask": 33023,
+      "vectorPrefix": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "newSubtotal": 0,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "oldFault": false,
+      "reset": "por",
+      "devicePolicy": "clear",
+      "vectorFault": false,
+      "anchorPolicy": "local-zero",
+      "oldSubtotal": 10,
+      "oldCoordinate": 10,
+      "oldDevice": [
+        3,
+        254
+      ],
+      "finalDevice": [
+        0,
+        0
+      ],
+      "resetPhase": "ready",
+      "knownMask": 33023,
+      "vectorPrefix": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "newSubtotal": 0,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "oldFault": false,
+      "reset": "por",
+      "devicePolicy": "clear",
+      "vectorFault": true,
+      "anchorPolicy": "unanchored",
+      "oldSubtotal": 10,
+      "oldCoordinate": 10,
+      "oldDevice": [
+        3,
+        254
+      ],
+      "finalDevice": [
+        0,
+        0
+      ],
+      "resetPhase": "blocked",
+      "knownMask": 33023,
+      "vectorPrefix": [
+        0,
+        2
+      ],
+      "newSubtotal": 0,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "oldFault": false,
+      "reset": "por",
+      "devicePolicy": "clear",
+      "vectorFault": true,
+      "anchorPolicy": "local-zero",
+      "oldSubtotal": 10,
+      "oldCoordinate": 10,
+      "oldDevice": [
+        3,
+        254
+      ],
+      "finalDevice": [
+        0,
+        0
+      ],
+      "resetPhase": "blocked",
+      "knownMask": 33023,
+      "vectorPrefix": [
+        0,
+        2
+      ],
+      "newSubtotal": 0,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "oldFault": true,
+      "reset": "warm",
+      "devicePolicy": "retain",
+      "vectorFault": false,
+      "anchorPolicy": "unanchored",
+      "oldSubtotal": 6,
+      "oldCoordinate": null,
+      "oldDevice": [
+        1,
+        254
+      ],
+      "finalDevice": [
+        5,
+        254
+      ],
+      "resetPhase": "ready",
+      "knownMask": 65535,
+      "vectorPrefix": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "newSubtotal": 8,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "oldFault": true,
+      "reset": "warm",
+      "devicePolicy": "retain",
+      "vectorFault": false,
+      "anchorPolicy": "local-zero",
+      "oldSubtotal": 6,
+      "oldCoordinate": null,
+      "oldDevice": [
+        1,
+        254
+      ],
+      "finalDevice": [
+        5,
+        254
+      ],
+      "resetPhase": "ready",
+      "knownMask": 65535,
+      "vectorPrefix": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "newSubtotal": 8,
+      "newLocalCoordinate": 8,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "oldFault": true,
+      "reset": "warm",
+      "devicePolicy": "retain",
+      "vectorFault": true,
+      "anchorPolicy": "unanchored",
+      "oldSubtotal": 6,
+      "oldCoordinate": null,
+      "oldDevice": [
+        1,
+        254
+      ],
+      "finalDevice": [
+        1,
+        254
+      ],
+      "resetPhase": "blocked",
+      "knownMask": 65535,
+      "vectorPrefix": [
+        0,
+        2
+      ],
+      "newSubtotal": 0,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "oldFault": true,
+      "reset": "warm",
+      "devicePolicy": "retain",
+      "vectorFault": true,
+      "anchorPolicy": "local-zero",
+      "oldSubtotal": 6,
+      "oldCoordinate": null,
+      "oldDevice": [
+        1,
+        254
+      ],
+      "finalDevice": [
+        1,
+        254
+      ],
+      "resetPhase": "blocked",
+      "knownMask": 65535,
+      "vectorPrefix": [
+        0,
+        2
+      ],
+      "newSubtotal": 0,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "oldFault": true,
+      "reset": "warm",
+      "devicePolicy": "clear",
+      "vectorFault": false,
+      "anchorPolicy": "unanchored",
+      "oldSubtotal": 6,
+      "oldCoordinate": null,
+      "oldDevice": [
+        1,
+        254
+      ],
+      "finalDevice": [
+        4,
+        0
+      ],
+      "resetPhase": "ready",
+      "knownMask": 65535,
+      "vectorPrefix": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "newSubtotal": 8,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "oldFault": true,
+      "reset": "warm",
+      "devicePolicy": "clear",
+      "vectorFault": false,
+      "anchorPolicy": "local-zero",
+      "oldSubtotal": 6,
+      "oldCoordinate": null,
+      "oldDevice": [
+        1,
+        254
+      ],
+      "finalDevice": [
+        4,
+        0
+      ],
+      "resetPhase": "ready",
+      "knownMask": 65535,
+      "vectorPrefix": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "newSubtotal": 8,
+      "newLocalCoordinate": 8,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "oldFault": true,
+      "reset": "warm",
+      "devicePolicy": "clear",
+      "vectorFault": true,
+      "anchorPolicy": "unanchored",
+      "oldSubtotal": 6,
+      "oldCoordinate": null,
+      "oldDevice": [
+        1,
+        254
+      ],
+      "finalDevice": [
+        0,
+        0
+      ],
+      "resetPhase": "blocked",
+      "knownMask": 65535,
+      "vectorPrefix": [
+        0,
+        2
+      ],
+      "newSubtotal": 0,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "oldFault": true,
+      "reset": "warm",
+      "devicePolicy": "clear",
+      "vectorFault": true,
+      "anchorPolicy": "local-zero",
+      "oldSubtotal": 6,
+      "oldCoordinate": null,
+      "oldDevice": [
+        1,
+        254
+      ],
+      "finalDevice": [
+        0,
+        0
+      ],
+      "resetPhase": "blocked",
+      "knownMask": 65535,
+      "vectorPrefix": [
+        0,
+        2
+      ],
+      "newSubtotal": 0,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "oldFault": true,
+      "reset": "por",
+      "devicePolicy": "retain",
+      "vectorFault": false,
+      "anchorPolicy": "unanchored",
+      "oldSubtotal": 6,
+      "oldCoordinate": null,
+      "oldDevice": [
+        1,
+        254
+      ],
+      "finalDevice": [
+        1,
+        254
+      ],
+      "resetPhase": "ready",
+      "knownMask": 33023,
+      "vectorPrefix": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "newSubtotal": 0,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "oldFault": true,
+      "reset": "por",
+      "devicePolicy": "retain",
+      "vectorFault": false,
+      "anchorPolicy": "local-zero",
+      "oldSubtotal": 6,
+      "oldCoordinate": null,
+      "oldDevice": [
+        1,
+        254
+      ],
+      "finalDevice": [
+        1,
+        254
+      ],
+      "resetPhase": "ready",
+      "knownMask": 33023,
+      "vectorPrefix": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "newSubtotal": 0,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "oldFault": true,
+      "reset": "por",
+      "devicePolicy": "retain",
+      "vectorFault": true,
+      "anchorPolicy": "unanchored",
+      "oldSubtotal": 6,
+      "oldCoordinate": null,
+      "oldDevice": [
+        1,
+        254
+      ],
+      "finalDevice": [
+        1,
+        254
+      ],
+      "resetPhase": "blocked",
+      "knownMask": 33023,
+      "vectorPrefix": [
+        0,
+        2
+      ],
+      "newSubtotal": 0,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "oldFault": true,
+      "reset": "por",
+      "devicePolicy": "retain",
+      "vectorFault": true,
+      "anchorPolicy": "local-zero",
+      "oldSubtotal": 6,
+      "oldCoordinate": null,
+      "oldDevice": [
+        1,
+        254
+      ],
+      "finalDevice": [
+        1,
+        254
+      ],
+      "resetPhase": "blocked",
+      "knownMask": 33023,
+      "vectorPrefix": [
+        0,
+        2
+      ],
+      "newSubtotal": 0,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "oldFault": true,
+      "reset": "por",
+      "devicePolicy": "clear",
+      "vectorFault": false,
+      "anchorPolicy": "unanchored",
+      "oldSubtotal": 6,
+      "oldCoordinate": null,
+      "oldDevice": [
+        1,
+        254
+      ],
+      "finalDevice": [
+        0,
+        0
+      ],
+      "resetPhase": "ready",
+      "knownMask": 33023,
+      "vectorPrefix": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "newSubtotal": 0,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "oldFault": true,
+      "reset": "por",
+      "devicePolicy": "clear",
+      "vectorFault": false,
+      "anchorPolicy": "local-zero",
+      "oldSubtotal": 6,
+      "oldCoordinate": null,
+      "oldDevice": [
+        1,
+        254
+      ],
+      "finalDevice": [
+        0,
+        0
+      ],
+      "resetPhase": "ready",
+      "knownMask": 33023,
+      "vectorPrefix": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "newSubtotal": 0,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "oldFault": true,
+      "reset": "por",
+      "devicePolicy": "clear",
+      "vectorFault": true,
+      "anchorPolicy": "unanchored",
+      "oldSubtotal": 6,
+      "oldCoordinate": null,
+      "oldDevice": [
+        1,
+        254
+      ],
+      "finalDevice": [
+        0,
+        0
+      ],
+      "resetPhase": "blocked",
+      "knownMask": 33023,
+      "vectorPrefix": [
+        0,
+        2
+      ],
+      "newSubtotal": 0,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    },
+    {
+      "cpu": "RawFrameCPU",
+      "oldFault": true,
+      "reset": "por",
+      "devicePolicy": "clear",
+      "vectorFault": true,
+      "anchorPolicy": "local-zero",
+      "oldSubtotal": 6,
+      "oldCoordinate": null,
+      "oldDevice": [
+        1,
+        254
+      ],
+      "finalDevice": [
+        0,
+        0
+      ],
+      "resetPhase": "blocked",
+      "knownMask": 33023,
+      "vectorPrefix": [
+        0,
+        2
+      ],
+      "newSubtotal": 0,
+      "newLocalCoordinate": null,
+      "absoluteClt": null,
+      "observedClt": null,
+      "physicalClt": null
+    }
+  ],
+  "observedClt": null,
+  "physicalClt": null,
+  "fixedFormCredit": 0,
+  "newUniqueSemanticCoverage": 0,
+  "scope": "Synthetic host reset projection, routed byte instructions and vector word reads; explicit device and local-anchor policies. Injected vector fault is host policy, not physical bus fault."
+}

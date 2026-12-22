@@ -1,0 +1,9 @@
+# PARAMETERIZED2 — SCOPED REFERENCE ACCOUNTING PASS / REUSED NATIVE EVIDENCE
+
+The existing STACKDATA4 native report already contains 4096 PSHM and 4096 PULM successful control executions, outside the 793 fixed-form aggregate. The exact pinned historical fixture checks all 128 defined seven-bit masks for each instruction across four bounded stack locations, four CCR states and both frame variants. Every case checks SP delta, selected register state, exact byte read/write sets, bounded memory, next PC and unchanged instruction bytes. No rerun is necessary for this scoped reference accounting.
+
+Timing-reference v1 blob 5e7b11c4333fbfa7fd2fd2fb99c96ba800075f14 gives 4+2N for PSHM and 6+2N for PULM, where N is the selected-register count. Exact fixture a397b38714d374b019da9c6362e67073b43eae14; prior report c699a6e0ec129a8b20ad0cfbc7689d7a36fc4b8d; accounting commit 1589e19323643afb6014eef35fddfeddbf0a2be8, blob dec7db87f6b999137007edba90fe1c6e74b72dff.
+
+For N=0..7 the mask-domain multiplicities are 1,7,21,35,35,21,7,1. Per form, 32 completions per mask give 4096 completed steps, 14336 derived register-word transfers. PSHM 45056 and PULM 53248 reference-derived CLT, total 98304; total derived word transfers 28672. These are a separate retrospective accounting of previously executed controls, not new CPU steps or a newly observed per-N histogram. No physical or observed CLT, no reserved masks, top-address or prefetch/interrupt claims. Both variants share interpreter. Zero new fixed-form or unique semantic credit.
+
+Combined scoped nonfixed accounting: CONDITIONAL30 native outcome evidence plus PARAMETERIZED2 reused native reference accounting, 32 of 49 forms; 17 separate dispositions remain (14 restricted bit branches, LPSTOP entry, RMAC iteration, BGND N/A). Fixed-domain group campaign unchanged 793/793; coordinator admission remains separate. No core, firmware, CI, main or central register changes.

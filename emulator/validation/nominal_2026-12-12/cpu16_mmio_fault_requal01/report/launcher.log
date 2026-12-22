@@ -1,0 +1,22 @@
+From https://github.com/DDex89/ECU-Test-Bench
+ * branch            223c4197c99ce569ec50c8bb3c85736227074660 -> FETCH_HEAD
+/tmp/tmp.zYiKfnhiYx/run_requal.py: OK
+From https://github.com/DDex89/neon-sbec3-firmware
+ * branch            afa7bdb4043e2b3341a329a5c1bcca48dba3304e -> FETCH_HEAD
+PASS CPU lifecycle
+PASS CPU rom
+PASS CPU partial_ram
+PASS CPU partial_mmio
+PASS CPU mutating_write
+PASS CPU invalid_read
+PASS CPU internal
+PASS CPU external_boundary
+PASS RawFrameCPU lifecycle
+PASS RawFrameCPU rom
+PASS RawFrameCPU partial_ram
+PASS RawFrameCPU partial_mmio
+PASS RawFrameCPU mutating_write
+PASS RawFrameCPU invalid_read
+PASS RawFrameCPU internal
+PASS RawFrameCPU external_boundary
+CPU16-G05-MMIO-FAULT-REQUAL-01-20261212 PASS {'decisions': 42, 'attempts': 18, 'completed': 4, 'access_fault': 12, 'internal_fault': 2, 'denied': 4, 'latched_denial': 18, 'boundary_fault': 2, 'cases': 16, 'resetVectorReads': 16}

@@ -1,0 +1,10 @@
+INPUT cpu16sim.py f5c4cfb51094d65720a95ce361888025dac3b65c RAW f5c4cfb51094d65720a95ce361888025dac3b65c
+INPUT cpu16frames.py eb61ab99665496de6c06d94efd42b32c1cb49e58 RAW eb61ab99665496de6c06d94efd42b32c1cb49e58
+INPUT cpu16.py 9da4a5068bda97cd35f7b0f7556c166edeee2085 RAW 9da4a5068bda97cd35f7b0f7556c166edeee2085
+INPUT cpu16_isa.json 63f0b9ba88564ec65ea8768e58d8545180a14047 RAW 63f0b9ba88564ec65ea8768e58d8545180a14047
+RUNNER RAW 61ce0a4f5088b14e0f3a0aa72ffb5a11c3b660c3 LF 61ce0a4f5088b14e0f3a0aa72ffb5a11c3b660c3
+BSR 8192 PASS
+LBSR 8192 PASS
+JSR_EXT20 8192 PASS
+{"forms": 3, "per_form": {"BSR": 8192, "JSR_EXT20": 8192, "LBSR": 8192}, "primary_steps": 24576, "scope": "ordinary in-bank synthetic call and return; shared interpreter", "status": "PASS", "supporting_rts_steps": 24576}
+FRAMES3 PASS 24576 245760 separate RTS 24576

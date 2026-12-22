@@ -1,0 +1,26 @@
+{
+  "id": "CPU16-EVENT-DOMAIN-CLOSURE01-20261215",
+  "status": "CONNECTOR_UNIT_PASS",
+  "baseline": "201608cc8f3c0c1ae15e79bc204f194f949f4813",
+  "producerBlob": "ad9699237a639e0f6cde7e5ec3de41256d5efab3",
+  "consumerBlob": "6596d41a45bc52e2e3ae537f0efa00d848d86ed3",
+  "counts": {
+    "status": "PASS",
+    "fixtures": 6,
+    "epochs": 18,
+    "subsets": 96,
+    "ackSubsets": 252,
+    "assertions": 774,
+    "completeKnownPrefixes": 18,
+    "missingEvents": 156,
+    "pendingAcks": 78,
+    "unknownEpochs": 6,
+    "unanchoredEpochs": 6,
+    "rejections": 114,
+    "newCpuExecutions": 0,
+    "actualDeviceExecutions": 0,
+    "observedClt": null,
+    "physicalClt": null
+  },
+  "scope": "Exact existing six synthetic fixtures; offline reconciliation of generated domain, accepted ordered prefix and acknowledgements. Unknown/unanchored epoch only closes generated prefix, not elapsed time. No durable effects, production scheduler or CPU execution."
+}

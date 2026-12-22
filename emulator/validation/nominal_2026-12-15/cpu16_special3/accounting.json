@@ -1,0 +1,158 @@
+{
+  "id": "CPU16-SPECIAL3-DISPOSITION-20261215",
+  "status": "SCOPED_DISPOSITION_COMPLETE",
+  "evidenceRevision": "55ad34edf05f66b1b8873167c17bd44aa4007cfc",
+  "firmwareRevision": "afa7bdb4043e2b3341a329a5c1bcca48dba3304e",
+  "sources": {
+    "reference": "5e7b11c4333fbfa7fd2fd2fb99c96ba800075f14",
+    "systemReport": "f35225ded4ac21c2f9d03b1ddd0e8f03342d8dc2",
+    "macReport": "94e970f94b9feef322cb5b2d3660042e91cd81ae",
+    "systemFixture": "232f74c4f0a81d7f45f243d73d089ebac66259fe",
+    "macFixture": "cb45c8db095a7421b4d5621e2825cba21b058db6",
+    "core": "f5c4cfb51094d65720a95ce361888025dac3b65c",
+    "macLog": "cf584e79ce35aad7a6bb0b10ff1317b16627f30e",
+    "lpstopPublication": "8921b4fc6d1a6230b9bd751c3d8249ca0113408d"
+  },
+  "lpstop": {
+    "formId": "27F1",
+    "status": "ENTRY_ONLY_REFERENCE_ACCOUNTING_PASS_REUSED_NATIVE",
+    "histogramDerivedFromFixture": [
+      {
+        "S": 1,
+        "CPU": 1,
+        "RawFrameCPU": 1,
+        "completed": 2,
+        "cltPerStep": 4,
+        "referenceDerivedClt": 8,
+        "modelState": "running; stop inhibited"
+      },
+      {
+        "S": 0,
+        "CPU": 1,
+        "RawFrameCPU": 9,
+        "completed": 10,
+        "cltPerStep": 20,
+        "referenceDerivedClt": 200,
+        "modelState": "LPSTOP entry"
+      }
+    ],
+    "completed": 12,
+    "referenceDerivedEntryClt": 208,
+    "excludedWakeAndResidence": true,
+    "observedClt": null,
+    "physicalClt": null,
+    "additionalHistoryEvidence": "512 separately published S=0 synthetic histories; not added to entry total or new execution count"
+  },
+  "rmac": {
+    "formId": "FB",
+    "status": "RESTRICTED_ITERATION",
+    "rows": [
+      {
+        "initialE": 0,
+        "completed": 360,
+        "modelIterationsPerStep": 1,
+        "derivedIterations": 360,
+        "modelReferenceProjection": 6480
+      },
+      {
+        "initialE": 1,
+        "completed": 360,
+        "modelIterationsPerStep": 2,
+        "derivedIterations": 720,
+        "modelReferenceProjection": 10800
+      },
+      {
+        "initialE": 2,
+        "completed": 360,
+        "modelIterationsPerStep": 3,
+        "derivedIterations": 1080,
+        "modelReferenceProjection": 15120
+      },
+      {
+        "initialE": 7,
+        "completed": 360,
+        "modelIterationsPerStep": 8,
+        "derivedIterations": 2880,
+        "modelReferenceProjection": 36720
+      },
+      {
+        "initialE": 15,
+        "completed": 360,
+        "modelIterationsPerStep": 16,
+        "derivedIterations": 5760,
+        "modelReferenceProjection": 71280
+      },
+      {
+        "initialE": 65535,
+        "completed": 360,
+        "modelIterationsPerStep": 1,
+        "derivedIterations": 360,
+        "modelReferenceProjection": 6480
+      },
+      {
+        "initialE": 32769,
+        "completed": 360,
+        "modelIterationsPerStep": 1,
+        "derivedIterations": 360,
+        "modelReferenceProjection": 6480
+      },
+      {
+        "initialE": 32767,
+        "completed": 2,
+        "modelIterationsPerStep": 32768,
+        "derivedIterations": 65536,
+        "modelReferenceProjection": 786444
+      },
+      {
+        "initialE": 32768,
+        "completed": 2,
+        "modelIterationsPerStep": 32769,
+        "derivedIterations": 65538,
+        "modelReferenceProjection": 786468
+      }
+    ],
+    "completed": 2524,
+    "derivedIterations": 142594,
+    "modelReferenceProjection": 1726272,
+    "modelPolicy": "decrement/test, E=0x8000 -> 32769 iterations",
+    "sourceConflict": "section 11 cited as 32770 at E=0x8000",
+    "alternativeProjection": 1726296,
+    "alternativeScope": "Only substituting 32770 for 32769 on the two E=0x8000 cases, not a resolution of the source conflict.",
+    "excludedPolicyStops": 6,
+    "acceptedNominalClt": null,
+    "observedClt": null,
+    "physicalClt": null,
+    "atomicModel": true
+  },
+  "bgnd": {
+    "formId": "37A6",
+    "status": "NOT_APPLICABLE_ORDINARY_NOMINAL_CLT",
+    "histogramDerivedFromFixture": [
+      {
+        "mode": "BDM disabled, synchronous exception",
+        "CPU": 80,
+        "RawFrameCPU": 80,
+        "completed": 160
+      },
+      {
+        "mode": "BDM enabled, suspend",
+        "CPU": 1,
+        "RawFrameCPU": 2,
+        "completed": 3
+      }
+    ],
+    "completed": 163,
+    "acceptedNominalClt": null,
+    "observedClt": null,
+    "physicalClt": null
+  },
+  "newCpuExecutions": 0,
+  "newUniqueSemanticCoverage": 0,
+  "fixedFormCredit": 0,
+  "limitations": [
+    "Existing native reports and exact source loops reused; no fresh execution or independent per-case telemetry.",
+    "LPSTOP entry reference arithmetic only; no residence, wake or physical clocks.",
+    "RMAC formula projections remain unaccepted; iteration conflict and interruptibility unresolved.",
+    "BGND no ordinary scalar, not zero cycles; debug and exception timing remain outside scope."
+  ]
+}

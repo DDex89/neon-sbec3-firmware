@@ -1,0 +1,105 @@
+{
+  "id": "CPU16-NOMINAL-SYSTEM4-NATIVE-20261213",
+  "status": "PASS",
+  "firmwareRevision": "afa7bdb4043e2b3341a329a5c1bcca48dba3304e",
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "inputs": {
+    "core/cpu16.py": {
+      "bytes": 3471,
+      "sha256": "b4f2055a5c6beb8e3e8428bfd698806967778ee0251c32931803bf4dd173554b",
+      "gitBlob": "9da4a5068bda97cd35f7b0f7556c166edeee2085"
+    },
+    "core/cpu16sim.py": {
+      "bytes": 34604,
+      "sha256": "e25e892c6c3335bcdff2a11519dc8727e1ea3d53041223c1eaa7be21f888f479",
+      "gitBlob": "f5c4cfb51094d65720a95ce361888025dac3b65c"
+    },
+    "core/cpu16frames.py": {
+      "bytes": 5544,
+      "sha256": "ffd8ab86932565e82c53d6a0ee9687afcf5d64515006efd54a158621c511701a",
+      "gitBlob": "eb61ab99665496de6c06d94efd42b32c1cb49e58"
+    },
+    "core/cpu16_isa.json": {
+      "bytes": 61963,
+      "sha256": "21282fd2a52d9b0154bedbe3c6099a89894c5b79b00e6c7f53bca81b8a39d96f",
+      "gitBlob": "63f0b9ba88564ec65ea8768e58d8545180a14047"
+    },
+    "core/cpu16_system_regression.py": {
+      "bytes": 5667,
+      "sha256": "1ff67bc47a07ab515e4be692bf22357eaabe83a2fe9f1db340af034907e7cf10",
+      "gitBlob": "232f74c4f0a81d7f45f243d73d089ebac66259fe"
+    },
+    "selection.json": {
+      "bytes": 11246,
+      "sha256": "0739de201b8e5c47c04f67bf2b6c80bab8c41917e6b8e8c5f1bbee7fbacf946c",
+      "gitBlob": "104a093b417e88df62c535e0840124187eb02e64"
+    }
+  },
+  "runner": {
+    "bytes": 4179,
+    "sha256": "1820a33bd0982a1e54ecf182e4f3a5f3874c6293e1402c57b96ceb755e1c698c",
+    "gitBlob": "b6b0a8ae869c373fae3ad41ce557d1bf68779695"
+  },
+  "forms": 4,
+  "priorForms": 778,
+  "overlap": 0,
+  "prospectiveCumulativeForms": 782,
+  "instructionSteps": 512,
+  "nominalClt": 6736,
+  "completedByForm": [
+    {
+      "formId": "2777",
+      "completed": 334,
+      "CPU": 161,
+      "RawFrameCPU": 173,
+      "nominalClt": 4008
+    },
+    {
+      "formId": "27F3",
+      "completed": 14,
+      "CPU": 3,
+      "RawFrameCPU": 11,
+      "nominalClt": 112
+    },
+    {
+      "formId": "27F7",
+      "completed": 2,
+      "CPU": 1,
+      "RawFrameCPU": 1,
+      "nominalClt": 24
+    },
+    {
+      "formId": "3720",
+      "completed": 162,
+      "CPU": 81,
+      "RawFrameCPU": 81,
+      "nominalClt": 2592
+    }
+  ],
+  "additionalControls": [
+    {
+      "formId": "274C",
+      "completed": 2,
+      "CPU": 1,
+      "RawFrameCPU": 1
+    },
+    {
+      "formId": "27F1",
+      "completed": 12,
+      "CPU": 2,
+      "RawFrameCPU": 10
+    },
+    {
+      "formId": "37A6",
+      "completed": 163,
+      "CPU": 81,
+      "RawFrameCPU": 82
+    }
+  ],
+  "additionalControlSteps": 177,
+  "fixtureTotalSteps": 689,
+  "observedClt": null,
+  "physicalClt": null,
+  "newUniqueSemanticCoverage": 0,
+  "scope": "Historical synthetic system-model checks; rejected operations excluded. Host accepted IRQ only; no external recognition or physical timing."
+}

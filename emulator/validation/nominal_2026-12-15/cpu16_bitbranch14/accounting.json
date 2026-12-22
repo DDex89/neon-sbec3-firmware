@@ -1,0 +1,454 @@
+{
+  "id": "CPU16-BITBRANCH14-RESTRICTED-ACCOUNTING-20261215",
+  "status": "DOCUMENTARY_DISPOSITION_PASS_SOURCE_ORDER_RESTRICTED",
+  "sources": {
+    "reference": "5e7b11c4333fbfa7fd2fd2fb99c96ba800075f14",
+    "priorNativeReport": "457d605c644120f264a62e74c32761f8982e24d2",
+    "fixture": "f8a3affcc4f207abf12ab484f08d4ac4ec812840",
+    "priorSourceReview": "b0d661c880303e5e121a1065802fed9f06d93573",
+    "priorNativeArchive": "b50a57cb328a9e26d9bdc0a953fdc5aeef9b0d36",
+    "evidenceRevision": "0d312e18b0fa5730365501e6d1eaa9d07bc35197"
+  },
+  "rows": [
+    {
+      "formId": "0A",
+      "mnemonic": "BRCLR",
+      "mode": "IND16, X",
+      "completed": 20160,
+      "derivedTaken": 9660,
+      "derivedNotTaken": 10500,
+      "coincidentPcCases": 4032,
+      "coincidentTaken": 1932,
+      "coincidentNotTaken": 2100,
+      "referencePair": [
+        10,
+        14
+      ],
+      "scenarioA": {
+        "takenClt": 10,
+        "notTakenClt": 14,
+        "derivedTotal": 243600
+      },
+      "scenarioB": {
+        "takenClt": 14,
+        "notTakenClt": 10,
+        "derivedTotal": 240240
+      },
+      "historicalRuleScreen": "REVERSED_ORDER_ONLY_ARITHMETICALLY_CONSISTENT",
+      "acceptedNominalClt": null,
+      "observedOutcomeHistogram": null,
+      "observedClt": null,
+      "status": "RESTRICTED_SOURCE_ORDER"
+    },
+    {
+      "formId": "0B",
+      "mnemonic": "BRSET",
+      "mode": "IND16, X",
+      "completed": 20160,
+      "derivedTaken": 9660,
+      "derivedNotTaken": 10500,
+      "coincidentPcCases": 4032,
+      "coincidentTaken": 1932,
+      "coincidentNotTaken": 2100,
+      "referencePair": [
+        10,
+        14
+      ],
+      "scenarioA": {
+        "takenClt": 10,
+        "notTakenClt": 14,
+        "derivedTotal": 243600
+      },
+      "scenarioB": {
+        "takenClt": 14,
+        "notTakenClt": 10,
+        "derivedTotal": 240240
+      },
+      "historicalRuleScreen": "REVERSED_ORDER_ONLY_ARITHMETICALLY_CONSISTENT",
+      "acceptedNominalClt": null,
+      "observedOutcomeHistogram": null,
+      "observedClt": null,
+      "status": "RESTRICTED_SOURCE_ORDER"
+    },
+    {
+      "formId": "1A",
+      "mnemonic": "BRCLR",
+      "mode": "IND16, Y",
+      "completed": 20160,
+      "derivedTaken": 9660,
+      "derivedNotTaken": 10500,
+      "coincidentPcCases": 4032,
+      "coincidentTaken": 1932,
+      "coincidentNotTaken": 2100,
+      "referencePair": [
+        10,
+        14
+      ],
+      "scenarioA": {
+        "takenClt": 10,
+        "notTakenClt": 14,
+        "derivedTotal": 243600
+      },
+      "scenarioB": {
+        "takenClt": 14,
+        "notTakenClt": 10,
+        "derivedTotal": 240240
+      },
+      "historicalRuleScreen": "REVERSED_ORDER_ONLY_ARITHMETICALLY_CONSISTENT",
+      "acceptedNominalClt": null,
+      "observedOutcomeHistogram": null,
+      "observedClt": null,
+      "status": "RESTRICTED_SOURCE_ORDER"
+    },
+    {
+      "formId": "1B",
+      "mnemonic": "BRSET",
+      "mode": "IND16, Y",
+      "completed": 20160,
+      "derivedTaken": 9660,
+      "derivedNotTaken": 10500,
+      "coincidentPcCases": 4032,
+      "coincidentTaken": 1932,
+      "coincidentNotTaken": 2100,
+      "referencePair": [
+        10,
+        14
+      ],
+      "scenarioA": {
+        "takenClt": 10,
+        "notTakenClt": 14,
+        "derivedTotal": 243600
+      },
+      "scenarioB": {
+        "takenClt": 14,
+        "notTakenClt": 10,
+        "derivedTotal": 240240
+      },
+      "historicalRuleScreen": "REVERSED_ORDER_ONLY_ARITHMETICALLY_CONSISTENT",
+      "acceptedNominalClt": null,
+      "observedOutcomeHistogram": null,
+      "observedClt": null,
+      "status": "RESTRICTED_SOURCE_ORDER"
+    },
+    {
+      "formId": "2A",
+      "mnemonic": "BRCLR",
+      "mode": "IND16, Z",
+      "completed": 20160,
+      "derivedTaken": 9660,
+      "derivedNotTaken": 10500,
+      "coincidentPcCases": 4032,
+      "coincidentTaken": 1932,
+      "coincidentNotTaken": 2100,
+      "referencePair": [
+        10,
+        14
+      ],
+      "scenarioA": {
+        "takenClt": 10,
+        "notTakenClt": 14,
+        "derivedTotal": 243600
+      },
+      "scenarioB": {
+        "takenClt": 14,
+        "notTakenClt": 10,
+        "derivedTotal": 240240
+      },
+      "historicalRuleScreen": "REVERSED_ORDER_ONLY_ARITHMETICALLY_CONSISTENT",
+      "acceptedNominalClt": null,
+      "observedOutcomeHistogram": null,
+      "observedClt": null,
+      "status": "RESTRICTED_SOURCE_ORDER"
+    },
+    {
+      "formId": "2B",
+      "mnemonic": "BRSET",
+      "mode": "IND16, Z",
+      "completed": 20160,
+      "derivedTaken": 9660,
+      "derivedNotTaken": 10500,
+      "coincidentPcCases": 4032,
+      "coincidentTaken": 1932,
+      "coincidentNotTaken": 2100,
+      "referencePair": [
+        10,
+        14
+      ],
+      "scenarioA": {
+        "takenClt": 10,
+        "notTakenClt": 14,
+        "derivedTotal": 243600
+      },
+      "scenarioB": {
+        "takenClt": 14,
+        "notTakenClt": 10,
+        "derivedTotal": 240240
+      },
+      "historicalRuleScreen": "REVERSED_ORDER_ONLY_ARITHMETICALLY_CONSISTENT",
+      "acceptedNominalClt": null,
+      "observedOutcomeHistogram": null,
+      "observedClt": null,
+      "status": "RESTRICTED_SOURCE_ORDER"
+    },
+    {
+      "formId": "3A",
+      "mnemonic": "BRCLR",
+      "mode": "EXT",
+      "completed": 11520,
+      "derivedTaken": 5520,
+      "derivedNotTaken": 6000,
+      "coincidentPcCases": 2304,
+      "coincidentTaken": 1104,
+      "coincidentNotTaken": 1200,
+      "referencePair": [
+        10,
+        14
+      ],
+      "scenarioA": {
+        "takenClt": 10,
+        "notTakenClt": 14,
+        "derivedTotal": 139200
+      },
+      "scenarioB": {
+        "takenClt": 14,
+        "notTakenClt": 10,
+        "derivedTotal": 137280
+      },
+      "historicalRuleScreen": "REVERSED_ORDER_ONLY_ARITHMETICALLY_CONSISTENT",
+      "acceptedNominalClt": null,
+      "observedOutcomeHistogram": null,
+      "observedClt": null,
+      "status": "RESTRICTED_SOURCE_ORDER"
+    },
+    {
+      "formId": "3B",
+      "mnemonic": "BRSET",
+      "mode": "EXT",
+      "completed": 11520,
+      "derivedTaken": 5520,
+      "derivedNotTaken": 6000,
+      "coincidentPcCases": 2304,
+      "coincidentTaken": 1104,
+      "coincidentNotTaken": 1200,
+      "referencePair": [
+        10,
+        14
+      ],
+      "scenarioA": {
+        "takenClt": 10,
+        "notTakenClt": 14,
+        "derivedTotal": 139200
+      },
+      "scenarioB": {
+        "takenClt": 14,
+        "notTakenClt": 10,
+        "derivedTotal": 137280
+      },
+      "historicalRuleScreen": "REVERSED_ORDER_ONLY_ARITHMETICALLY_CONSISTENT",
+      "acceptedNominalClt": null,
+      "observedOutcomeHistogram": null,
+      "observedClt": null,
+      "status": "RESTRICTED_SOURCE_ORDER"
+    },
+    {
+      "formId": "8B",
+      "mnemonic": "BRSET",
+      "mode": "IND8, X",
+      "completed": 14400,
+      "derivedTaken": 6900,
+      "derivedNotTaken": 7500,
+      "coincidentPcCases": 2880,
+      "coincidentTaken": 1380,
+      "coincidentNotTaken": 1500,
+      "referencePair": [
+        10,
+        12
+      ],
+      "scenarioA": {
+        "takenClt": 10,
+        "notTakenClt": 12,
+        "derivedTotal": 159000
+      },
+      "scenarioB": {
+        "takenClt": 12,
+        "notTakenClt": 10,
+        "derivedTotal": 157800
+      },
+      "historicalRuleScreen": "BOTH_ORDERINGS_ARITHMETICALLY_POSSIBLE",
+      "acceptedNominalClt": null,
+      "observedOutcomeHistogram": null,
+      "observedClt": null,
+      "status": "RESTRICTED_SOURCE_ORDER"
+    },
+    {
+      "formId": "9B",
+      "mnemonic": "BRSET",
+      "mode": "IND8, Y",
+      "completed": 14400,
+      "derivedTaken": 6900,
+      "derivedNotTaken": 7500,
+      "coincidentPcCases": 2880,
+      "coincidentTaken": 1380,
+      "coincidentNotTaken": 1500,
+      "referencePair": [
+        10,
+        12
+      ],
+      "scenarioA": {
+        "takenClt": 10,
+        "notTakenClt": 12,
+        "derivedTotal": 159000
+      },
+      "scenarioB": {
+        "takenClt": 12,
+        "notTakenClt": 10,
+        "derivedTotal": 157800
+      },
+      "historicalRuleScreen": "BOTH_ORDERINGS_ARITHMETICALLY_POSSIBLE",
+      "acceptedNominalClt": null,
+      "observedOutcomeHistogram": null,
+      "observedClt": null,
+      "status": "RESTRICTED_SOURCE_ORDER"
+    },
+    {
+      "formId": "AB",
+      "mnemonic": "BRSET",
+      "mode": "IND8, Z",
+      "completed": 14400,
+      "derivedTaken": 6900,
+      "derivedNotTaken": 7500,
+      "coincidentPcCases": 2880,
+      "coincidentTaken": 1380,
+      "coincidentNotTaken": 1500,
+      "referencePair": [
+        10,
+        12
+      ],
+      "scenarioA": {
+        "takenClt": 10,
+        "notTakenClt": 12,
+        "derivedTotal": 159000
+      },
+      "scenarioB": {
+        "takenClt": 12,
+        "notTakenClt": 10,
+        "derivedTotal": 157800
+      },
+      "historicalRuleScreen": "BOTH_ORDERINGS_ARITHMETICALLY_POSSIBLE",
+      "acceptedNominalClt": null,
+      "observedOutcomeHistogram": null,
+      "observedClt": null,
+      "status": "RESTRICTED_SOURCE_ORDER"
+    },
+    {
+      "formId": "CB",
+      "mnemonic": "BRCLR",
+      "mode": "IND8, X",
+      "completed": 14400,
+      "derivedTaken": 6900,
+      "derivedNotTaken": 7500,
+      "coincidentPcCases": 2880,
+      "coincidentTaken": 1380,
+      "coincidentNotTaken": 1500,
+      "referencePair": [
+        10,
+        12
+      ],
+      "scenarioA": {
+        "takenClt": 10,
+        "notTakenClt": 12,
+        "derivedTotal": 159000
+      },
+      "scenarioB": {
+        "takenClt": 12,
+        "notTakenClt": 10,
+        "derivedTotal": 157800
+      },
+      "historicalRuleScreen": "BOTH_ORDERINGS_ARITHMETICALLY_POSSIBLE",
+      "acceptedNominalClt": null,
+      "observedOutcomeHistogram": null,
+      "observedClt": null,
+      "status": "RESTRICTED_SOURCE_ORDER"
+    },
+    {
+      "formId": "DB",
+      "mnemonic": "BRCLR",
+      "mode": "IND8, Y",
+      "completed": 14400,
+      "derivedTaken": 6900,
+      "derivedNotTaken": 7500,
+      "coincidentPcCases": 2880,
+      "coincidentTaken": 1380,
+      "coincidentNotTaken": 1500,
+      "referencePair": [
+        10,
+        12
+      ],
+      "scenarioA": {
+        "takenClt": 10,
+        "notTakenClt": 12,
+        "derivedTotal": 159000
+      },
+      "scenarioB": {
+        "takenClt": 12,
+        "notTakenClt": 10,
+        "derivedTotal": 157800
+      },
+      "historicalRuleScreen": "BOTH_ORDERINGS_ARITHMETICALLY_POSSIBLE",
+      "acceptedNominalClt": null,
+      "observedOutcomeHistogram": null,
+      "observedClt": null,
+      "status": "RESTRICTED_SOURCE_ORDER"
+    },
+    {
+      "formId": "EB",
+      "mnemonic": "BRCLR",
+      "mode": "IND8, Z",
+      "completed": 14400,
+      "derivedTaken": 6900,
+      "derivedNotTaken": 7500,
+      "coincidentPcCases": 2880,
+      "coincidentTaken": 1380,
+      "coincidentNotTaken": 1500,
+      "referencePair": [
+        10,
+        12
+      ],
+      "scenarioA": {
+        "takenClt": 10,
+        "notTakenClt": 12,
+        "derivedTotal": 159000
+      },
+      "scenarioB": {
+        "takenClt": 12,
+        "notTakenClt": 10,
+        "derivedTotal": 157800
+      },
+      "historicalRuleScreen": "BOTH_ORDERINGS_ARITHMETICALLY_POSSIBLE",
+      "acceptedNominalClt": null,
+      "observedOutcomeHistogram": null,
+      "observedClt": null,
+      "status": "RESTRICTED_SOURCE_ORDER"
+    }
+  ],
+  "totals": {
+    "forms": 14,
+    "completed": 230400,
+    "derivedTaken": 110400,
+    "derivedNotTaken": 120000,
+    "coincidentPcCases": 46080,
+    "scenarioA": 2694000,
+    "scenarioB": 2662800
+  },
+  "acceptedNominalClt": null,
+  "observedClt": null,
+  "physicalClt": null,
+  "newCpuExecutions": 0,
+  "fixedFormCredit": 0,
+  "limitations": [
+    "Scenario A and B are hypothetical alternative totals, not measured or accepted nominal CLT; do not sum them or choose based on software results.",
+    "Taken histogram is derived from exact historical inputs, not runtime outcome telemetry; coincident PC cases cannot distinguish outcomes by PC alone.",
+    "Prior source review found eight long-form literal-order arithmetic conflicts and six short forms unresolved. No new authoritative source inspected in this cycle.",
+    "Existing native controls are reused without rerun. Preserve canonical restriction on all fourteen forms."
+  ]
+}

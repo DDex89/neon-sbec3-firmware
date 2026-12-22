@@ -1,0 +1,18 @@
+{
+  "archive": "05_CPU16_STOCK_PROFILE_ADMISSION01_NATIVE_20261219.zip",
+  "archive_bytes": 217659,
+  "sha256": "8a83d226a32b22c022b873beebc396f6ec560dbc57eab6cfa7377fd2f4713cae",
+  "git_blob": "25e2e28b943b55ecd2ec39af478f07594b2f9170",
+  "archive_commit": "be2cb0b73ffe25cffd106a13942f9eccf476e525",
+  "base_head": "02458402a57cf058c4e6c24fa4f1c527ec218b37",
+  "manifest_payloads": 44,
+  "source": "new local reproducible evidence package",
+  "remote_binary_readback": "EXACT_MATCH",
+  "status": "SCOPED_PASS",
+  "stock_replay_cases": 1406,
+  "steps": 23784771,
+  "route_probes": 24,
+  "stock_coordinator": "NOT_ADMITTED",
+  "core_changed": false,
+  "hardware_qualification": false
+}

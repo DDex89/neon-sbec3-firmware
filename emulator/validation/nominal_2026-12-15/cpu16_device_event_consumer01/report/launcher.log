@@ -1,0 +1,1 @@
+{"status":"PASS","producerFixtures":6,"histories":1080,"observations":1080,"assertions":46795,"newApplications":171,"newAcknowledgements":903,"duplicateApplications":3954,"duplicateAcknowledgements":3051,"rejectionControls":11309,"epochTransitions":720,"directedBoundaryCases":1,"newCpuExecutions":0,"actualDeviceExecutions":0,"observedClt":null,"physicalClt":null}

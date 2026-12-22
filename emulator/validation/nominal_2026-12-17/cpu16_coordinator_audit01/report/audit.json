@@ -1,0 +1,1 @@
+{"counts": {"assertions": 548, "callback_cases": 2, "chain_rejections": 108, "completed": 38, "entries": 4, "entry_faults": 8, "integrity_cases": 1, "mmio_faults": 24, "por": 18, "receipts": 200, "scenarios": 36, "vector_cases": 4, "warm": 18}, "newISAForms": 0, "observedClt": null, "physicalClt": null, "status": "PASS"}
