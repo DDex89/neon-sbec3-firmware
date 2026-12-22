@@ -364,6 +364,44 @@ class Descriptors:
         return out
 
 
+
+def y_tables(an, pred, at, depth=24):
+    """Tables passed in Y and moved to X by TYX right before the lookup (05032017AA CalcBaseSpark:
+    LDX #map; TXY; LDX #scale; ...; LDY #map2; JSR Lookup2D; LDAB; TYX; JSR Lookup3D). Walks back
+    from the TYX through calls to the lookup routines, which keep Y; returns the LDY #imm values and
+    the LDX #imm values moved by TXY."""
+    out = set()
+
+    def walk(addr, n, want_x, seen):
+        ps = pred.get(addr, [])
+        if not ps or n >= depth:
+            return
+        for p in ps:
+            key = (p.addr, want_x)
+            if key in seen:
+                continue
+            seen.add(key)
+            if want_x:
+                if p.mn == "LDX" and p.mode == "IMM16":
+                    out.add(dict(p.vals)["jjkk"])
+                    continue
+                if p.mn in WRITES_X or p.mn in ("JSR", "RTS", "RTI"):
+                    continue
+            else:
+                if p.mn == "LDY" and p.mode == "IMM16":
+                    out.add(dict(p.vals)["jjkk"])
+                    continue
+                if p.mn == "TXY":
+                    walk(p.addr, n + 1, True, seen)
+                    continue
+                if p.mn in WRITES_Y or p.mn in ("RTS", "RTI"):
+                    continue
+                if p.mn == "JSR" and p.target() not in ROUTINES:
+                    continue
+            walk(p.addr, n + 1, want_x, seen)
+    walk(at, 0, False, set())
+    return out
+
 def find(data, an=None, deep=True):
     an = an or Analysis(data).run()
     ROUTINES.clear()
@@ -379,14 +417,17 @@ def find(data, an=None, deep=True):
         kind = ROUTINES[ins.target()]
         found = []
         for prev in paths_back(an, pred, a):
-            tab = None
+            tabs = []
             for p in prev:
                 if p.mn == "LDX" and p.mode == "IMM16":
-                    tab = dict(p.vals)["jjkk"]
+                    tabs = [dict(p.vals)["jjkk"]]
+                    break
+                if p.mn == "TYX" and deep:
+                    tabs = [t for t in sorted(y_tables(an, pred, p.addr)) if table_size(data, t, kind) < 0x400]
                     break
                 if p.mn in WRITES_X:
                     break
-            if tab is None:
+            if not tabs:
                 continue
             ina = operand(*source_of(prev, "A"))
             inb = operand(*source_of(prev, "B")) if kind == "3D" else None
@@ -394,7 +435,8 @@ def find(data, an=None, deep=True):
             src = None
             if ina.startswith("result of"):
                 src = next((p.addr for p in prev if p.mn == "JSR"), None)
-            found.append((tab, (ina, inb) if inb else (ina,), src))
+            for tab in tabs:
+                found.append((tab, (ina, inb) if inb else (ina,), src))
         if not found:
             found = pointer_tables(data, paths_back(an, pred, a, depth=24))
         if deep and kind in ("2D", "2Dr"):

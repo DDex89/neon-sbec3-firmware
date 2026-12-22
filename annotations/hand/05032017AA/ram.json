@@ -13,5 +13,17 @@
  "0D0D": "SparkTermDecel",
  "0D10": "SparkTermTipIn",
  "0D0B": "SparkTermHighSpeed",
- "06D3": "SparkAdvanceSum"
+ "06D3": "SparkAdvanceSum",
+ "0DD8": "BoostTargetMap",
+ "0DD3": "BoostTime",
+ "0DCD": "BoostControlActive",
+ "0DE2": "BoostDutyWork",
+ "0DE0": "BoostDutyAirFactor",
+ "0DE1": "BoostDutyBaroFactor",
+ "0DDE": "BoostDutyFeedForward",
+ "0DDF": "BoostDutyAdjust",
+ "0DE3": "BoostMapOffsetWork",
+ "0DE4": "BoostControlMapMin",
+ "0F58": "AcReleaseSparkTime",
+ "0F5C": "AcEngageRpmHeld"
 }

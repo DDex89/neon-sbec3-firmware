@@ -71,8 +71,10 @@ cross-project documentation audit that stays there.
   to 05269833AH/AI/34AJ), and the 05269833-only tables (hand files, new annotations/hand/05269833AI
   for AI/AJ). tools/port.py now places, in the 256 KiB images, tables found only by the deep walk:
   by the paired immediate operand or by the paired descriptor base plus the same offset.
-- [ ] 05032017AA (2.4 turbo): 76 tables still have generic names (turbo and boost tables, flex,
-  transmission); name them from its code.
+- [x] 05032017AA (2.4 turbo), 2026-12-22: all generic tables named. These are the vacuum and boost
+  pairs split at MapBoostSplit, boost target, allowance and wastegate duty, overboost cut, A/C clutch
+  spark, extra knock retard and battery temperature curves. The four base spark maps passed in Y are
+  now found (tools/caltables.py, TYX).
 - [x] caltables.py: word-step lists (LookupWordStep, 128 KiB) and tables reached indirectly
   (descriptors, callers, calls that keep X); $119A resolved; every image gains 18-20 tables, none lost (2026-12-22).
 

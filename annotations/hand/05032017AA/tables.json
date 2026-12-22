@@ -2,11 +2,813 @@
  "_comment": "Hand annotations for 05032017AA (owner decision 2026-12-21): names proven by code-identical routines against 05293190AC (aligned operands, see docs/en/stock-128k-symbol-review.md). Overrides the carried names; tools/port.py applies them.",
  "tables": {
   "09E2": {
-   "name": "ColdSoakMapScale",
    "category": "Fuel",
    "x": "kpa",
    "y": "pos256",
-   "desc": "Same table as 05293190AC $0A68, read by the same code (WarmupFuel); MAP to row position of ColdSoakMapCoolant"
+   "name": "ColdSoakMapScale",
+   "desc": "As ColdSoakMapScale in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (WarmupFuel)",
+   "auto": false
+  },
+  "0872": {
+   "category": "Sensors",
+   "x": "kpa",
+   "y": "pos256",
+   "name": "PartThrottleMapScale",
+   "desc": "As PartThrottleMapScale in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (CalcFuelPulse, PartThrottleFuelCalc, CalcBaseSpark, AcClutchSpark; EgrSparkCalc, FlexSparkCalc and EgrControl use both scales with one map)",
+   "auto": false
+  },
+  "0A06": {
+   "category": "Sensors",
+   "x": "kpa",
+   "y": "pos256",
+   "name": "PartThrottleMapScaleBoost",
+   "desc": "Boost range of PartThrottleMapScale: used while MAP is at or above MapBoostSplit ($13DB) (CalcFuelPulse, PartThrottleFuelCalc, CalcBaseSpark, AcClutchSpark; EgrSparkCalc, FlexSparkCalc and EgrControl use both scales with one map)",
+   "auto": false
+  },
+  "0BF4": {
+   "category": "Fuel",
+   "x": "rpm32",
+   "y": "pos256",
+   "z": "fuelcorr",
+   "name": "PartThrottleFuel",
+   "desc": "As PartThrottleFuel in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (CalcFuelPulse)",
+   "auto": false
+  },
+  "0D29": {
+   "category": "Fuel",
+   "x": "rpm32",
+   "y": "pos256",
+   "z": "fuelcorr",
+   "name": "PartThrottleFuelBoost",
+   "desc": "Boost range of PartThrottleFuel: used while MAP is at or above MapBoostSplit ($13DB) (CalcFuelPulse)",
+   "auto": false
+  },
+  "087E": {
+   "category": "Other",
+   "x": "kpa",
+   "y": "pos256",
+   "name": "WotMapScale",
+   "desc": "As WotMapScale in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (CalcFuelPulse, CalcBaseSpark)",
+   "auto": false
+  },
+  "0A12": {
+   "category": "Other",
+   "x": "kpa",
+   "y": "pos256",
+   "name": "WotMapScaleBoost",
+   "desc": "Boost range of WotMapScale: used while MAP is at or above MapBoostSplit ($13DB) (CalcFuelPulse, CalcBaseSpark)",
+   "auto": false
+  },
+  "1281": {
+   "category": "Fuel",
+   "x": "rpm32",
+   "y": "pos256",
+   "z": "fuelcorr",
+   "name": "WotFuel",
+   "desc": "As WotFuel in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (CalcFuelPulse)",
+   "auto": false
+  },
+  "132E": {
+   "category": "Fuel",
+   "x": "rpm32",
+   "y": "pos256",
+   "z": "fuelcorr",
+   "name": "WotFuelBoost",
+   "desc": "Boost range of WotFuel: used while MAP is at or above MapBoostSplit ($13DB) (CalcFuelPulse)",
+   "auto": false
+  },
+  "0E5E": {
+   "category": "Fuel",
+   "x": "rpm32",
+   "y": "pos256",
+   "z": "fuelcorr",
+   "name": "PartThrottleFuelMain",
+   "desc": "As PartThrottleFuelMain in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (PartThrottleFuelCalc)",
+   "auto": false
+  },
+  "0F93": {
+   "category": "Fuel",
+   "x": "rpm32",
+   "y": "pos256",
+   "z": "fuelcorr",
+   "name": "PartThrottleFuelMainBoost",
+   "desc": "Boost range of PartThrottleFuelMain: used while MAP is at or above MapBoostSplit ($13DB) (PartThrottleFuelCalc)",
+   "auto": false
+  },
+  "20CA": {
+   "category": "Spark",
+   "x": "rpm32",
+   "y": "pos256",
+   "z": "spark",
+   "name": "PartThrottleSpark",
+   "desc": "As PartThrottleSpark in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (CalcBaseSpark; passed in Y)",
+   "auto": false
+  },
+  "21FF": {
+   "category": "Spark",
+   "x": "rpm32",
+   "y": "pos256",
+   "z": "spark",
+   "name": "PartThrottleSparkBoost",
+   "desc": "Boost range of PartThrottleSpark: used while MAP is at or above MapBoostSplit ($13DB) (CalcBaseSpark; passed in Y)",
+   "auto": false
+  },
+  "26A7": {
+   "category": "Spark",
+   "x": "rpm32",
+   "y": "pos256",
+   "z": "spark",
+   "name": "WotSpark",
+   "desc": "As WotSpark in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (CalcBaseSpark; passed in Y)",
+   "auto": false
+  },
+  "2754": {
+   "category": "Spark",
+   "x": "rpm32",
+   "y": "pos256",
+   "z": "spark",
+   "name": "WotSparkBoost",
+   "desc": "Boost range of WotSpark: used while MAP is at or above MapBoostSplit ($13DB) (CalcBaseSpark; passed in Y)",
+   "auto": false
+  },
+  "08C2": {
+   "category": "Fuel",
+   "x": "kpa",
+   "y": "pos256",
+   "name": "WarmupMapScaleLowSpeed",
+   "desc": "As WarmupMapScaleLowSpeed in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (WarmupFuel)",
+   "auto": false
+  },
+  "0A66": {
+   "category": "Fuel",
+   "x": "kpa",
+   "y": "pos256",
+   "name": "WarmupMapScaleLowSpeedBoost",
+   "desc": "Boost range of WarmupMapScaleLowSpeed: used while MAP is at or above MapBoostSplit ($13DB) (WarmupFuel)",
+   "auto": false
+  },
+  "145F": {
+   "category": "Fuel",
+   "x": "tempc",
+   "y": "pos256",
+   "z": "raw",
+   "name": "WarmupMapCoolantLowSpeed",
+   "desc": "As WarmupMapCoolantLowSpeed in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (WarmupFuel)",
+   "auto": false
+  },
+  "14BC": {
+   "category": "Fuel",
+   "x": "tempc",
+   "y": "pos256",
+   "z": "raw",
+   "name": "WarmupMapCoolantLowSpeedBoost",
+   "desc": "Boost range of WarmupMapCoolantLowSpeed: used while MAP is at or above MapBoostSplit ($13DB) (WarmupFuel)",
+   "auto": false
+  },
+  "08CE": {
+   "category": "Fuel",
+   "x": "kpa",
+   "y": "pos256",
+   "name": "WarmupMapScale",
+   "desc": "As WarmupMapScale in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (WarmupFuel)",
+   "auto": false
+  },
+  "0A5A": {
+   "category": "Fuel",
+   "x": "kpa",
+   "y": "pos256",
+   "name": "WarmupMapScaleBoost",
+   "desc": "Boost range of WarmupMapScale: used while MAP is at or above MapBoostSplit ($13DB) (WarmupFuel)",
+   "auto": false
+  },
+  "1524": {
+   "category": "Fuel",
+   "x": "tempc",
+   "y": "pos256",
+   "z": "raw",
+   "name": "WarmupMapCoolant",
+   "desc": "As WarmupMapCoolant in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (WarmupFuel)",
+   "auto": false
+  },
+  "1581": {
+   "category": "Fuel",
+   "x": "tempc",
+   "y": "pos256",
+   "z": "raw",
+   "name": "WarmupMapCoolantBoost",
+   "desc": "Boost range of WarmupMapCoolant: used while MAP is at or above MapBoostSplit ($13DB) (WarmupFuel)",
+   "auto": false
+  },
+  "09FA": {
+   "category": "Fuel",
+   "x": "kpa",
+   "y": "pos256",
+   "name": "ColdSoakMapScaleBoost",
+   "desc": "Boost range of ColdSoakMapScale: used while MAP is at or above MapBoostSplit ($13DB) (WarmupFuel)",
+   "auto": false
+  },
+  "165D": {
+   "category": "Fuel",
+   "x": "tempc",
+   "y": "pos256",
+   "z": "mult256",
+   "name": "ColdSoakMapCoolant",
+   "desc": "As ColdSoakMapCoolant in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (WarmupFuel)",
+   "auto": false
+  },
+  "167E": {
+   "category": "Fuel",
+   "x": "tempc",
+   "y": "pos256",
+   "z": "mult256",
+   "name": "ColdSoakMapCoolantBoost",
+   "desc": "Boost range of ColdSoakMapCoolant: used while MAP is at or above MapBoostSplit ($13DB) (WarmupFuel)",
+   "auto": false
+  },
+  "08A2": {
+   "category": "Fuel",
+   "x": "kpa",
+   "y": "pos256",
+   "name": "DecelMapScale",
+   "desc": "As DecelMapScale in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (DecelFuelRampControl)",
+   "auto": false
+  },
+  "09EE": {
+   "category": "Fuel",
+   "x": "kpa",
+   "y": "pos256",
+   "name": "DecelMapScaleBoost",
+   "desc": "Boost range of DecelMapScale: used while MAP is at or above MapBoostSplit ($13DB) (DecelFuelRampControl)",
+   "auto": false
+  },
+  "1106": {
+   "category": "Fuel",
+   "x": "rpm32",
+   "y": "pos256",
+   "z": "raw",
+   "name": "DecelMapRpmLimit",
+   "desc": "As DecelMapRpmLimit in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (DecelFuelRampControl)",
+   "auto": false
+  },
+  "11B3": {
+   "category": "Fuel",
+   "x": "rpm32",
+   "y": "pos256",
+   "z": "raw",
+   "name": "DecelMapRpmLimitBoost",
+   "desc": "Boost range of DecelMapRpmLimit: used while MAP is at or above MapBoostSplit ($13DB) (DecelFuelRampControl)",
+   "auto": false
+  },
+  "2F39": {
+   "category": "Spark",
+   "x": "kpa",
+   "y": "spark",
+   "name": "AirTempSparkMap",
+   "desc": "As AirTempSparkMap in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (SparkHook)",
+   "auto": false
+  },
+  "2F45": {
+   "category": "Spark",
+   "x": "kpa",
+   "y": "spark",
+   "name": "AirTempSparkMapBoost",
+   "desc": "Boost range of AirTempSparkMap: used while MAP is at or above MapBoostSplit ($13DB) (SparkHook)",
+   "auto": false
+  },
+  "096A": {
+   "category": "Spark",
+   "x": "kpa",
+   "y": "pos256",
+   "name": "AirTempSparkMapScale",
+   "desc": "As AirTempSparkMapScale in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (SparkHook)",
+   "auto": false
+  },
+  "0A36": {
+   "category": "Spark",
+   "x": "kpa",
+   "y": "pos256",
+   "name": "AirTempSparkMapScaleBoost",
+   "desc": "Boost range of AirTempSparkMapScale: used while MAP is at or above MapBoostSplit ($13DB) (SparkHook)",
+   "auto": false
+  },
+  "252D": {
+   "category": "Spark",
+   "x": "rpm32",
+   "y": "pos256",
+   "z": "spark",
+   "name": "AirTempSparkMapRpm",
+   "desc": "As AirTempSparkMapRpm in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (SparkHook)",
+   "auto": false
+  },
+  "2566": {
+   "category": "Spark",
+   "x": "rpm32",
+   "y": "pos256",
+   "z": "spark",
+   "name": "AirTempSparkMapRpmBoost",
+   "desc": "Boost range of AirTempSparkMapRpm: used while MAP is at or above MapBoostSplit ($13DB) (SparkHook)",
+   "auto": false
+  },
+  "0976": {
+   "category": "Spark",
+   "x": "kpa",
+   "y": "pos256",
+   "name": "AfterStartSparkMapScale",
+   "desc": "As AfterStartSparkMapScale in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (AfterStartSparkLookup)",
+   "auto": false
+  },
+  "0A1E": {
+   "category": "Spark",
+   "x": "kpa",
+   "y": "pos256",
+   "name": "AfterStartSparkMapScaleBoost",
+   "desc": "Boost range of AfterStartSparkMapScale: used while MAP is at or above MapBoostSplit ($13DB) (AfterStartSparkLookup)",
+   "auto": false
+  },
+  "25C7": {
+   "category": "Spark",
+   "x": "rpm32",
+   "y": "pos256",
+   "z": "spark",
+   "name": "AfterStartSparkMapRpm",
+   "desc": "As AfterStartSparkMapRpm in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (AfterStartSparkLookup)",
+   "auto": false
+  },
+  "2624": {
+   "category": "Spark",
+   "x": "rpm32",
+   "y": "pos256",
+   "z": "spark",
+   "name": "AfterStartSparkMapRpmBoost",
+   "desc": "Boost range of AfterStartSparkMapRpm: used while MAP is at or above MapBoostSplit ($13DB) (AfterStartSparkLookup)",
+   "auto": false
+  },
+  "095E": {
+   "category": "Spark",
+   "x": "kpa",
+   "y": "pos256",
+   "name": "CoolantSparkMapScale",
+   "desc": "As CoolantSparkMapScale in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (CoolantSparkCalc)",
+   "auto": false
+  },
+  "0A42": {
+   "category": "Spark",
+   "x": "kpa",
+   "y": "pos256",
+   "name": "CoolantSparkMapScaleBoost",
+   "desc": "Boost range of CoolantSparkMapScale: used while MAP is at or above MapBoostSplit ($13DB) (CoolantSparkCalc)",
+   "auto": false
+  },
+  "2469": {
+   "category": "Spark",
+   "x": "tempc",
+   "y": "pos256",
+   "z": "spark",
+   "name": "CoolantSparkMap",
+   "desc": "As CoolantSparkMap in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (CoolantSparkCalc)",
+   "auto": false
+  },
+  "24C6": {
+   "category": "Spark",
+   "x": "tempc",
+   "y": "pos256",
+   "z": "spark",
+   "name": "CoolantSparkMapBoost",
+   "desc": "Boost range of CoolantSparkMap: used while MAP is at or above MapBoostSplit ($13DB) (CoolantSparkCalc)",
+   "auto": false
+  },
+  "099A": {
+   "category": "Knock",
+   "x": "kpa",
+   "y": "pos256",
+   "name": "KnockRetardMapScale",
+   "desc": "As KnockRetardMapScale in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (KnockRetardCalc)",
+   "auto": false
+  },
+  "0A4E": {
+   "category": "Knock",
+   "x": "kpa",
+   "y": "pos256",
+   "name": "KnockRetardMapScaleBoost",
+   "desc": "Boost range of KnockRetardMapScale: used while MAP is at or above MapBoostSplit ($13DB) (KnockRetardCalc)",
+   "auto": false
+  },
+  "2D93": {
+   "category": "Spark",
+   "x": "rpm32",
+   "y": "pos256",
+   "z": "spark",
+   "name": "KnockRetardLimit",
+   "desc": "As KnockRetardLimit in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (KnockRetardCalc)",
+   "auto": false
+  },
+  "2DF0": {
+   "category": "Spark",
+   "x": "rpm32",
+   "y": "pos256",
+   "z": "spark",
+   "name": "KnockRetardLimitBoost",
+   "desc": "Boost range of KnockRetardLimit: used while MAP is at or above MapBoostSplit ($13DB) (KnockRetardCalc)",
+   "auto": false
+  },
+  "2D55": {
+   "category": "Knock",
+   "x": "kpa",
+   "y": "spark",
+   "name": "KnockRetardMaxMap",
+   "desc": "As KnockRetardMaxMap in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (KnockRetardMaxCalc)",
+   "auto": false
+  },
+  "2D75": {
+   "category": "Knock",
+   "x": "kpa",
+   "y": "spark",
+   "name": "KnockRetardMaxMapBoost",
+   "desc": "Boost range of KnockRetardMaxMap: used while MAP is at or above MapBoostSplit ($13DB) (KnockRetardMaxCalc)",
+   "auto": false
+  },
+  "0982": {
+   "category": "Spark",
+   "x": "kpa",
+   "y": "pos256",
+   "name": "SurgeMapScale",
+   "desc": "As SurgeMapScale in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (SurgeControl)",
+   "auto": false
+  },
+  "0A2A": {
+   "category": "Spark",
+   "x": "kpa",
+   "y": "pos256",
+   "name": "SurgeMapScaleBoost",
+   "desc": "Boost range of SurgeMapScale: used while MAP is at or above MapBoostSplit ($13DB) (SurgeControl)",
+   "auto": false
+  },
+  "2A5E": {
+   "category": "Spark",
+   "x": "raw",
+   "y": "spark",
+   "name": "AcSparkRateUp",
+   "desc": "A/C spark compensation (AcSparkRate): spark against positive rpm rate RpmRate, into AcSpark, as in 05293190AC",
+   "auto": false
+  },
+  "2A6A": {
+   "category": "Spark",
+   "x": "raw",
+   "y": "spark",
+   "name": "AcSparkRateDown",
+   "desc": "A/C spark compensation (AcSparkRate): spark against negative rpm rate with the A/C clutch relay off, as in 05293190AC",
+   "auto": false
+  },
+  "2A76": {
+   "category": "Spark",
+   "x": "raw",
+   "y": "spark",
+   "name": "AcSparkRateDownAcOn",
+   "desc": "As AcSparkRateDown with the A/C clutch relay on",
+   "auto": false
+  },
+  "2AB0": {
+   "category": "Spark",
+   "x": "kpa",
+   "y": "spark",
+   "name": "AcSparkMapLimit",
+   "desc": "A/C spark compensation: upper limit against MAP for a positive AcSpark (AcSparkRate)",
+   "auto": false
+  },
+  "2A82": {
+   "category": "Spark",
+   "x": "kpa",
+   "y": "spark",
+   "name": "AcSparkMapLimitNeg",
+   "desc": "A/C spark compensation: lower limit against MAP for a negative AcSpark (AcSparkRate); 05293190AC has no such limit",
+   "auto": false
+  },
+  "2AA4": {
+   "category": "Spark",
+   "x": "raw",
+   "y": "raw",
+   "name": "AcEngageSparkHoldIac",
+   "desc": "A/C clutch engage (AcClutchSpark): factor against IacLearned for the hold count, A/C switch (Options0331 bit 7 clear), as in 05293190AC",
+   "auto": false
+  },
+  "2A98": {
+   "category": "Spark",
+   "x": "raw",
+   "y": "raw",
+   "name": "AcEngageSparkHoldSensor",
+   "desc": "As AcEngageSparkHoldIac against AcSensor, A/C pressure sensor fitted (Options0331 bit 7 set; set in this calibration)",
+   "auto": false
+  },
+  "2B20": {
+   "category": "Spark",
+   "x": "rpm32",
+   "y": "pos256",
+   "z": "raw",
+   "name": "AcEngageSparkHoldMapRpm",
+   "desc": "A/C clutch engage (AcClutchSpark): hold count against MAP (PartThrottleMapScale) and EngineRpm, times the AcEngageSparkHold factor, into $0D4D; 05293190AC uses a 2D table against MAP (AcEngageSparkHoldMap)",
+   "auto": false
+  },
+  "2B41": {
+   "category": "Spark",
+   "x": "rpm32",
+   "y": "pos256",
+   "z": "raw",
+   "name": "AcEngageSparkHoldMapRpmBoost",
+   "desc": "Boost range of AcEngageSparkHoldMapRpm: used while MAP is at or above MapBoostSplit ($13DB) (AcClutchSpark)",
+   "auto": false
+  },
+  "2AFF": {
+   "category": "Spark",
+   "x": "rpm32",
+   "y": "pos256",
+   "z": "raw",
+   "name": "AcReleaseSparkTimeMapRpm",
+   "desc": "A/C clutch release (AcClutchSpark): start value of the count $0F58 against MAP (PartThrottleMapScale) and EngineRpm; the count then runs down once per pass",
+   "auto": false
+  },
+  "2ADE": {
+   "category": "Spark",
+   "x": "rpm32",
+   "y": "pos256",
+   "z": "raw",
+   "name": "AcReleaseSparkTimeMapRpmBoost",
+   "desc": "Boost range of AcReleaseSparkTimeMapRpm: used while MAP is at or above MapBoostSplit ($13DB) (AcClutchSpark)",
+   "auto": false
+  },
+  "35A7": {
+   "name": "BoostBaseBaro",
+   "category": "Boost",
+   "x": "kpa",
+   "y": "raw",
+   "desc": "Boost target base against Baro (larger at low Baro); less BoostBaroRpm x BoostRpmFactor / 256 and less BoostCylinderTerm, not below 0; used in the boost target BoostTargetMap ($0DD8) = Baro + (base + allowance) x BoostThrottleFactor / 256 (BoostTargetCalc)",
+   "auto": false
+  },
+  "35BD": {
+   "name": "BoostBaroRpm",
+   "category": "Boost",
+   "x": "kpa",
+   "y": "raw",
+   "desc": "Boost target base: value against Baro, multiplied by BoostRpmFactor and subtracted (BoostTargetCalc); one point at 0 in this calibration",
+   "auto": false
+  },
+  "35C5": {
+   "name": "BoostRpmFactor",
+   "category": "Boost",
+   "x": "rpm32",
+   "y": "mult256",
+   "desc": "Boost target base: factor against EngineRpm on BoostBaroRpm (BoostTargetCalc); one point at 0",
+   "auto": false
+  },
+  "35CF": {
+   "name": "BoostCylinderTerm",
+   "category": "Boost",
+   "x": "raw",
+   "y": "raw",
+   "desc": "Boost target base: value subtracted against a byte of the list $8DA5 selected by CylinderCount (BoostTargetCalc)",
+   "auto": false
+  },
+  "35D9": {
+   "name": "BoostThrottleFactor",
+   "category": "Boost",
+   "x": "raw",
+   "y": "mult256",
+   "desc": "Boost target: factor (plus 1, / 256) against throttle opening above ThrottleClosed on base plus allowance (BoostTargetCalc)",
+   "auto": false
+  },
+  "35FB": {
+   "name": "BoostAllowRpm",
+   "category": "Boost",
+   "x": "rpm32",
+   "y": "raw",
+   "desc": "Boost allowance (BoostLimitCalc): the smallest of the allowance tables is added to the base of the boost target BoostTargetMap ($0DD8) = Baro + (base + allowance) x BoostThrottleFactor / 256 (BoostTargetCalc); against EngineRpm, less BoostKnockGain x the knock learn cell",
+   "auto": false
+  },
+  "3617": {
+   "name": "BoostAllowRpmAlt",
+   "category": "Boost",
+   "x": "rpm32",
+   "y": "raw",
+   "desc": "As BoostAllowRpm while BusMsg02Value bit 6 is set",
+   "auto": false
+  },
+  "3663": {
+   "name": "BoostKnockGain",
+   "category": "Boost",
+   "x": "rpm32",
+   "y": "raw",
+   "desc": "Boost allowance: factor against EngineRpm on the current knock learn cell (KnockLearnCellIndex, list $8093), subtracted from BoostAllowRpm (BoostLimitCalc)",
+   "auto": false
+  },
+  "3633": {
+   "name": "BoostAllowTime",
+   "category": "Boost",
+   "x": "raw",
+   "y": "raw",
+   "desc": "Boost allowance (BoostLimitCalc): the smallest of the allowance tables is added to the base of the boost target BoostTargetMap ($0DD8) = Baro + (base + allowance) x BoostThrottleFactor / 256 (BoostTargetCalc); against the time in boost BoostTime ($0DD3); with a knock sensor fault (P0325) the constant $35A3 also limits",
+   "auto": false
+  },
+  "363B": {
+   "name": "BoostAllowCoolant",
+   "category": "Boost",
+   "x": "tempc",
+   "y": "raw",
+   "desc": "Boost allowance (BoostLimitCalc): the smallest of the allowance tables is added to the base of the boost target BoostTargetMap ($0DD8) = Baro + (base + allowance) x BoostThrottleFactor / 256 (BoostTargetCalc); against CoolantTemp",
+   "auto": false
+  },
+  "364D": {
+   "name": "BoostAllowAirTemp",
+   "category": "Boost",
+   "x": "tempc",
+   "y": "raw",
+   "desc": "Boost allowance (BoostLimitCalc): the smallest of the allowance tables is added to the base of the boost target BoostTargetMap ($0DD8) = Baro + (base + allowance) x BoostThrottleFactor / 256 (BoostTargetCalc); against AirTemp",
+   "auto": false
+  },
+  "3659": {
+   "name": "BoostAllowThrottle",
+   "category": "Boost",
+   "x": "raw",
+   "y": "raw",
+   "desc": "Boost allowance (BoostLimitCalc): the smallest of the allowance tables is added to the base of the boost target BoostTargetMap ($0DD8) = Baro + (base + allowance) x BoostThrottleFactor / 256 (BoostTargetCalc); against throttle opening above ThrottleClosed, below wide-open throttle",
+   "auto": false
+  },
+  "35EB": {
+   "name": "BoostAllowSpeed",
+   "category": "Boost",
+   "x": "raw",
+   "y": "raw",
+   "desc": "Boost allowance (BoostLimitCalc): the smallest of the allowance tables is added to the base of the boost target BoostTargetMap ($0DD8) = Baro + (base + allowance) x BoostThrottleFactor / 256 (BoostTargetCalc); against VehicleSpeedRaw / 64 (BoostLimitSpeed)",
+   "auto": false
+  },
+  "35E3": {
+   "name": "BoostAllowSpeedAlt",
+   "category": "Boost",
+   "x": "raw",
+   "y": "raw",
+   "desc": "As BoostAllowSpeed while FieldDuty bit 6 is set",
+   "auto": false
+  },
+  "35F3": {
+   "name": "BoostAllowSpeedNoTcm",
+   "category": "Boost",
+   "x": "raw",
+   "y": "raw",
+   "desc": "As BoostAllowSpeed with P1698 set (no bus messages from the transmission controller)",
+   "auto": false
+  },
+  "3672": {
+   "name": "BoostControlMapOffset",
+   "category": "Boost",
+   "x": "rpm32",
+   "y": "raw",
+   "desc": "Boost control (BoostControlStartCheck, BoostControlStopCheck): offset against EngineRpm below Baro; control stays on while Map is at or above Baro minus this minus $366B",
+   "auto": false
+  },
+  "367E": {
+   "name": "BoostDutyTargetScale",
+   "category": "Boost",
+   "x": "kpa",
+   "y": "pos256",
+   "desc": "Wastegate solenoid duty (BoostDutyCalc): BoostTargetMap to row position of BoostDuty and BoostDutyWot",
+   "auto": false
+  },
+  "37D7": {
+   "name": "BoostDuty",
+   "category": "Boost",
+   "x": "rpm32",
+   "y": "pos256",
+   "desc": "Wastegate solenoid duty (BoostDutyCalc): base duty against BoostTargetMap (BoostDutyTargetScale) and EngineRpm, part throttle; 200 = 100 %; times BoostDutyAirTemp and BoostDutyBaro, less $3671 with P0234, into $0DDE",
+   "auto": false,
+   "z": "raw"
+  },
+  "36A2": {
+   "name": "BoostDutyWot",
+   "category": "Boost",
+   "x": "rpm32",
+   "y": "pos256",
+   "desc": "As BoostDuty at wide-open throttle",
+   "auto": false,
+   "z": "raw"
+  },
+  "368A": {
+   "name": "BoostDutyAirTemp",
+   "category": "Boost",
+   "x": "tempc",
+   "y": "raw",
+   "desc": "Wastegate solenoid duty: factor (x 2 / 256) against AirTemp on the base duty (BoostDutyCalc)",
+   "auto": false
+  },
+  "3696": {
+   "name": "BoostDutyBaro",
+   "category": "Boost",
+   "x": "kpa",
+   "y": "raw",
+   "desc": "Wastegate solenoid duty: factor (x 2 / 256) against Baro on the base duty (BoostDutyCalc)",
+   "auto": false
+  },
+  "1EBC": {
+   "name": "OverboostCutLimit",
+   "category": "Boost",
+   "x": "raw",
+   "y": "kpa",
+   "desc": "Overboost fuel cut (OverboostCutCheck): limit for $0DD0 above which the cut (RevLimitFlags bit 2) starts; input is the calibration byte $0C4C; wastegate solenoid circuit good",
+   "auto": false
+  },
+  "1EC8": {
+   "name": "OverboostCutLimitWgFault",
+   "category": "Boost",
+   "x": "raw",
+   "y": "kpa",
+   "desc": "Overboost fuel cut (OverboostCutCheck): limit for $0DD0 above which the cut (RevLimitFlags bit 2) starts; input is the calibration byte $0C4C; with P0243 (wastegate solenoid circuit) set",
+   "auto": false
+  },
+  "1ED4": {
+   "name": "OverboostCutLimit2WgFault",
+   "category": "Boost",
+   "x": "raw",
+   "y": "kpa",
+   "desc": "Overboost fuel cut, P0243 set: second limit for $0DD0 checked when OverboostCutLimitWgFault is not exceeded (OverboostCutCheck)",
+   "auto": false
+  },
+  "1EE0": {
+   "name": "OverboostCutHyst",
+   "category": "Boost",
+   "x": "raw",
+   "y": "kpa",
+   "desc": "Overboost fuel cut: hysteresis below the limit while the cut is on (OverboostCutCheck); one point at 0",
+   "auto": false
+  },
+  "2AC6": {
+   "name": "AcSparkWindowRpm",
+   "category": "Spark",
+   "x": "raw",
+   "y": "raw",
+   "desc": "A/C clutch engage (AcCutLogic): start value of AcSparkWindow against the held engine speed $0F5C (high byte, 256 rpm per count)",
+   "auto": false
+  },
+  "2AD2": {
+   "name": "AcSparkWindowAdj",
+   "category": "Spark",
+   "x": "raw",
+   "y": "raw",
+   "desc": "A/C clutch engage (AcCutLogic): signed adjustment of AcSparkWindowRpm against $002B,Z",
+   "auto": false
+  },
+  "2D5D": {
+   "name": "KnockExtraRetardSpeed",
+   "category": "Knock",
+   "x": "raw",
+   "y": "spark",
+   "desc": "Extra knock retard (KnockExtraRetard), MAP above $2D33: against VehicleSpeedRaw; 0 in this calibration",
+   "auto": false
+  },
+  "2D69": {
+   "name": "KnockExtraRetardLoad",
+   "category": "Knock",
+   "x": "raw",
+   "y": "spark",
+   "desc": "Extra knock retard (KnockExtraRetard), MAP, rpm and throttle above $28E2/$28E1/$28E3 and a nonzero knock learn cell: against $0406,Z x $2D34",
+   "auto": false
+  },
+  "53B8": {
+   "name": "FlexEthanolMap",
+   "category": "Fuel",
+   "x": "kpa",
+   "y": "raw",
+   "desc": "As FlexEthanolMap in 05293190AC (FlexEthanolScaled x Map), used while MAP is below MapBoostSplit ($13DB) (FlexFuelFactors)",
+   "auto": false
+  },
+  "5465": {
+   "name": "FlexEthanolMapBoost",
+   "category": "Fuel",
+   "x": "kpa",
+   "y": "raw",
+   "desc": "Boost range of FlexEthanolMap: used while MAP is at or above MapBoostSplit ($13DB) (FlexFuelFactors)",
+   "auto": false
+  },
+  "7065": {
+   "name": "BatteryTempCurve",
+   "category": "Sensors",
+   "x": "raw",
+   "y": "raw",
+   "desc": "Battery temperature (BatteryTempConvert): BatteryTempRaw to temperature, converted into $0AE2; Options0330 bit 2 clear",
+   "auto": false
+  },
+  "707B": {
+   "name": "BatteryTempCurveAlt",
+   "category": "Sensors",
+   "x": "raw",
+   "y": "raw",
+   "desc": "As BatteryTempCurve with Options0330 bit 2 set",
+   "auto": false
+  }
+ },
+ "scalars": {
+  "13DB": {
+   "name": "MapBoostSplit",
+   "desc": "MAP at which every MAP-indexed fuel and spark table switches from its vacuum-range table (the 05293190AC equivalent) to its boost-range table ...Boost; compared with Map in 20 places",
+   "category": "Sensors",
+   "size": 1,
+   "unit": "kpa"
   }
  }
 }

@@ -9,7 +9,7 @@
   <REGION type="0xFFFFFFFF" startaddress="0x0" size="0x20000" regionflags="0x0" name="Binary" desc="SBEC3 flash image" />
   <CATEGORY index="0x0" name="Sensors" />
   <CATEGORY index="0x1" name="Transmission" />
-  <CATEGORY index="0x2" name="Fan" />
+  <CATEGORY index="0x2" name="Cooling fan" />
   <CATEGORY index="0x3" name="EGR" />
   <CATEGORY index="0x4" name="Startup" />
   <CATEGORY index="0x5" name="Fuel" />
@@ -24,7 +24,6 @@
   <CATEGORY index="0xE" name="Faults" />
   <CATEGORY index="0xF" name="Options" />
   <CATEGORY index="0x10" name="A/C" />
-  <CATEGORY index="0x11" name="Cooling fan" />
  </XDFHEADER>
  <XDFTABLE uniqueid="0x101" flags="0x0">
   <title>BaroUpdateMapOffset</title>
@@ -15012,7 +15011,7 @@
  <XDFCONSTANT uniqueid="0x2E5" flags="0x0">
   <title>FanAcSensorStage1</title>
   <description>Fan with A/C: A/C sensor at or above this value sets stage bit 1 $0486</description>
-  <CATEGORYMEM index="0" category="18" />
+  <CATEGORYMEM index="0" category="3" />
   <EMBEDDEDDATA mmedaddress="0x486" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15024,7 +15023,7 @@
  <XDFCONSTANT uniqueid="0x2E6" flags="0x0">
   <title>FanAcSensorLow</title>
   <description>Fan with A/C: A/C sensor at or below this value starts the low-pressure delay $0487</description>
-  <CATEGORYMEM index="0" category="18" />
+  <CATEGORYMEM index="0" category="3" />
   <EMBEDDEDDATA mmedaddress="0x487" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15036,7 +15035,7 @@
  <XDFCONSTANT uniqueid="0x2E7" flags="0x0">
   <title>FanAcSensorStage3</title>
   <description>Fan with A/C: A/C sensor at or above this value sets stage bit 3 $0488</description>
-  <CATEGORYMEM index="0" category="18" />
+  <CATEGORYMEM index="0" category="3" />
   <EMBEDDEDDATA mmedaddress="0x488" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15048,7 +15047,7 @@
  <XDFCONSTANT uniqueid="0x2E8" flags="0x0">
   <title>FanAcSensorStage2</title>
   <description>Fan with A/C: A/C sensor above this value sets stage bit 2 $0489</description>
-  <CATEGORYMEM index="0" category="18" />
+  <CATEGORYMEM index="0" category="3" />
   <EMBEDDEDDATA mmedaddress="0x489" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15060,7 +15059,7 @@
  <XDFCONSTANT uniqueid="0x2E9" flags="0x0">
   <title>FanBusTempStage1</title>
   <description>Fan: bus temperature at or above this value sets stage bit 1 $0496</description>
-  <CATEGORYMEM index="0" category="18" />
+  <CATEGORYMEM index="0" category="3" />
   <EMBEDDEDDATA mmedaddress="0x496" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15072,7 +15071,7 @@
  <XDFCONSTANT uniqueid="0x2EA" flags="0x0">
   <title>FanBusTempStage0</title>
   <description>Fan: bus temperature above this value sets stage bit 0 $0497</description>
-  <CATEGORYMEM index="0" category="18" />
+  <CATEGORYMEM index="0" category="3" />
   <EMBEDDEDDATA mmedaddress="0x497" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15084,7 +15083,7 @@
  <XDFCONSTANT uniqueid="0x2EB" flags="0x0">
   <title>FanBusTempStage3</title>
   <description>Fan: bus temperature at or above this value sets stage bit 3 $0498</description>
-  <CATEGORYMEM index="0" category="18" />
+  <CATEGORYMEM index="0" category="3" />
   <EMBEDDEDDATA mmedaddress="0x498" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15096,7 +15095,7 @@
  <XDFCONSTANT uniqueid="0x2EC" flags="0x0">
   <title>FanBusTempStage2</title>
   <description>Fan: bus temperature above this value sets stage bit 2 $0499</description>
-  <CATEGORYMEM index="0" category="18" />
+  <CATEGORYMEM index="0" category="3" />
   <EMBEDDEDDATA mmedaddress="0x499" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15108,7 +15107,7 @@
  <XDFCONSTANT uniqueid="0x2ED" flags="0x0">
   <title>FanStageDelay</title>
   <description>Fan stage change: delay (FanStageTimer) before the stage output changes $049A</description>
-  <CATEGORYMEM index="0" category="18" />
+  <CATEGORYMEM index="0" category="3" />
   <EMBEDDEDDATA mmedaddress="0x49A" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15120,7 +15119,7 @@
  <XDFCONSTANT uniqueid="0x2EE" flags="0x0">
   <title>FanStageDelay2</title>
   <description>Fan stage change: shorter delay $049B</description>
-  <CATEGORYMEM index="0" category="18" />
+  <CATEGORYMEM index="0" category="3" />
   <EMBEDDEDDATA mmedaddress="0x49B" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15132,7 +15131,7 @@
  <XDFCONSTANT uniqueid="0x2EF" flags="0x0">
   <title>FanIdleRpmMax</title>
   <description>Fan at idle (FanIdleState): engine rpm below this value $04B0</description>
-  <CATEGORYMEM index="0" category="18" />
+  <CATEGORYMEM index="0" category="3" />
   <EMBEDDEDDATA mmedaddress="0x4B0" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>rpm</units>
   <decimalpl>0</decimalpl>
@@ -15144,7 +15143,7 @@
  <XDFCONSTANT uniqueid="0x2F0" flags="0x0">
   <title>FanIdleBusTempMax</title>
   <description>Fan at idle: with EquipmentFlags bit 5 (automatic) and the module message valid, bus temperature below this value $04B2</description>
-  <CATEGORYMEM index="0" category="18" />
+  <CATEGORYMEM index="0" category="3" />
   <EMBEDDEDDATA mmedaddress="0x4B2" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15168,7 +15167,7 @@
  <XDFCONSTANT uniqueid="0x2F2" flags="0x0">
   <title>FanIdleSpeedMax</title>
   <description>Fan idle state: vehicle speed at or below this value to enter the state $04B6</description>
-  <CATEGORYMEM index="0" category="18" />
+  <CATEGORYMEM index="0" category="3" />
   <EMBEDDEDDATA mmedaddress="0x4B6" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>

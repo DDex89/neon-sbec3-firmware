@@ -1481,21 +1481,25 @@ CrankEthanolScale:
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_0872 ($0872): 2D table, 5 points, unsigned
+; PartThrottleMapScale ($0872): 2D table, 5 points, unsigned
+; As PartThrottleMapScale in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (CalcFuelPulse, PartThrottleFuelCalc, CalcBaseSpark, AcClutchSpark; EgrSparkCalc, FlexSparkCalc and EgrControl use both scales with one map)
+; x: kpa, y: pos256 (units: docs/en/calibration.md)
 ; Inputs: Map; result of Lookup2D; #$FF
 ; Read at $10FB4, $11DB2, $1D2D6, $1D9B2, $1DA48, $1DAB4, $1DB64, $39BB0
 ;---------------------------------------------------------------------------------------------------
-Tab2D_0872:
+PartThrottleMapScale:
         dc.b    5,$80                                    ; points, flags
         dc.b    16,0, 30,64, 60,128, 90,192, 120,255     ; x, y
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_087E ($087E): 2D table, 5 points, unsigned
+; WotMapScale ($087E): 2D table, 5 points, unsigned
+; As WotMapScale in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (CalcFuelPulse, CalcBaseSpark)
+; x: kpa, y: pos256 (units: docs/en/calibration.md)
 ; Inputs: Temp4F0; Map
 ; Read at $11DD4, $1D306
 ;---------------------------------------------------------------------------------------------------
-Tab2D_087E:
+WotMapScale:
         dc.b    5,$80                                    ; points, flags
         dc.b    70,0, 102,128, 106,160, 120,224, 123,255 ; x, y
 
@@ -1527,7 +1531,7 @@ RpmCurveV0C4A:
 
 ;---------------------------------------------------------------------------------------------------
 ; DecelMapScale ($08A2): 2D table, 5 points, unsigned
-; Corrected MAP to row position of DecelMapRpmLimit
+; As DecelMapScale in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (DecelFuelRampControl)
 ; x: kpa, y: pos256 (units: docs/en/calibration.md)
 ; Inputs: result of Lookup2D; #$FF
 ; Read at $104E0
@@ -1551,22 +1555,26 @@ AfterStartTimeScale:
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_08C2 ($08C2): 2D table, 4 points, unsigned
+; WarmupMapScaleLowSpeed ($08C2): 2D table, 4 points, unsigned
+; As WarmupMapScaleLowSpeed in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (WarmupFuel)
+; x: kpa, y: pos256 (units: docs/en/calibration.md)
 ; Inputs: Map
 ; Read at $10E20
 ;---------------------------------------------------------------------------------------------------
-Tab2D_08C2:
+WarmupMapScaleLowSpeed:
         dc.b    4,$80                                    ; points, flags
         dc.b    36,0, 41,32, 49,64, 121,255              ; x, y
 
         dc.b    $FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_08CE ($08CE): 2D table, 2 points, unsigned
+; WarmupMapScale ($08CE): 2D table, 2 points, unsigned
+; As WarmupMapScale in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (WarmupFuel)
+; x: kpa, y: pos256 (units: docs/en/calibration.md)
 ; Inputs: Map
 ; Read at $10E7C
 ;---------------------------------------------------------------------------------------------------
-Tab2D_08CE:
+WarmupMapScale:
         dc.b    2,$80                                    ; points, flags
         dc.b    25,0, 121,255                            ; x, y
 
@@ -1700,7 +1708,7 @@ PurgeFuelRpm:
 
 ;---------------------------------------------------------------------------------------------------
 ; CoolantSparkMapScale ($095E): 2D table, 2 points, unsigned
-; MAP to row position of CoolantSparkMap
+; As CoolantSparkMapScale in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (CoolantSparkCalc)
 ; x: kpa, y: pos256 (units: docs/en/calibration.md)
 ; Inputs: Map
 ; Read at $1D880
@@ -1712,32 +1720,38 @@ CoolantSparkMapScale:
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_096A ($096A): 2D table, 5 points, unsigned
+; AirTempSparkMapScale ($096A): 2D table, 5 points, unsigned
+; As AirTempSparkMapScale in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (SparkHook)
+; x: kpa, y: pos256 (units: docs/en/calibration.md)
 ; Inputs: Map
 ; Read at $1D1EC
 ;---------------------------------------------------------------------------------------------------
-Tab2D_096A:
+AirTempSparkMapScale:
         dc.b    5,$80                                    ; points, flags
         dc.b    16,0, 40,64, 56,128, 81,192, 121,255     ; x, y
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_0976 ($0976): 2D table, 2 points, unsigned
+; AfterStartSparkMapScale ($0976): 2D table, 2 points, unsigned
+; As AfterStartSparkMapScale in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (AfterStartSparkLookup)
+; x: kpa, y: pos256 (units: docs/en/calibration.md)
 ; Inputs: Map
 ; Read at $1D612
 ;---------------------------------------------------------------------------------------------------
-Tab2D_0976:
+AfterStartSparkMapScale:
         dc.b    2,$80                                    ; points, flags
         dc.b    25,0, 121,255                            ; x, y
 
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_0982 ($0982): 2D table, 5 points, unsigned
+; SurgeMapScale ($0982): 2D table, 5 points, unsigned
+; As SurgeMapScale in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (SurgeControl)
+; x: kpa, y: pos256 (units: docs/en/calibration.md)
 ; Inputs: Map
 ; Read at $1E028
 ;---------------------------------------------------------------------------------------------------
-Tab2D_0982:
+SurgeMapScale:
         dc.b    5,$80                                    ; points, flags
         dc.b    65,0, 73,64, 81,128, 97,192, 121,255     ; x, y
 
@@ -1755,11 +1769,13 @@ SurgeDecayGearScale:
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_099A ($099A): 2D table, 2 points, unsigned
+; KnockRetardMapScale ($099A): 2D table, 2 points, unsigned
+; As KnockRetardMapScale in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (KnockRetardCalc)
+; x: kpa, y: pos256 (units: docs/en/calibration.md)
 ; Inputs: Map
 ; Read at $1F226
 ;---------------------------------------------------------------------------------------------------
-Tab2D_099A:
+KnockRetardMapScale:
         dc.b    2,$80                                    ; points, flags
         dc.b    24,0, 121,255                            ; x, y
 
@@ -1829,7 +1845,7 @@ IacBaroScale:
 
 ;---------------------------------------------------------------------------------------------------
 ; ColdSoakMapScale ($09E2): 2D table, 2 points, unsigned
-; Same table as 05293190AC $0A68, read by the same code (WarmupFuel); MAP to row position of ColdSoakMapCoolant
+; As ColdSoakMapScale in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (WarmupFuel)
 ; x: kpa, y: pos256 (units: docs/en/calibration.md)
 ; Inputs: Map
 ; Read at $10F48
@@ -1841,119 +1857,133 @@ ColdSoakMapScale:
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_09EE ($09EE): 2D table, 5 points, unsigned
+; DecelMapScaleBoost ($09EE): 2D table, 5 points, unsigned
+; Boost range of DecelMapScale: used while MAP is at or above MapBoostSplit ($13DB) (DecelFuelRampControl)
+; x: kpa, y: pos256 (units: docs/en/calibration.md)
 ; Inputs: result of Lookup2D; #$FF
 ; Read at $104EE
 ;---------------------------------------------------------------------------------------------------
-Tab2D_09EE:
+DecelMapScaleBoost:
         dc.b    5,$80                                    ; points, flags
         dc.b    120,0, 166,64, 190,128, 206,192, 235,255 ; x, y
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_09FA ($09FA): 2D table, 5 points, unsigned
+; ColdSoakMapScaleBoost ($09FA): 2D table, 5 points, unsigned
+; Boost range of ColdSoakMapScale: used while MAP is at or above MapBoostSplit ($13DB) (WarmupFuel)
+; x: kpa, y: pos256 (units: docs/en/calibration.md)
 ; Inputs: Map
 ; Read at $10F56
 ;---------------------------------------------------------------------------------------------------
-Tab2D_09FA:
+ColdSoakMapScaleBoost:
         dc.b    5,$80                                    ; points, flags
         dc.b    120,0, 166,64, 190,128, 206,192, 235,255 ; x, y
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_0A06 ($0A06): 2D table, 5 points, unsigned
+; PartThrottleMapScaleBoost ($0A06): 2D table, 5 points, unsigned
+; Boost range of PartThrottleMapScale: used while MAP is at or above MapBoostSplit ($13DB) (CalcFuelPulse, PartThrottleFuelCalc, CalcBaseSpark, AcClutchSpark; EgrSparkCalc, FlexSparkCalc and EgrControl use both scales with one map)
+; x: kpa, y: pos256 (units: docs/en/calibration.md)
 ; Inputs: Map; result of Lookup2D; #$FF
 ; Read at $10FC2, $11DC0, $1D2D6, $1D9A8, $1DA3E, $1DAB4, $1DB64
 ;---------------------------------------------------------------------------------------------------
-Tab2D_0A06:
+PartThrottleMapScaleBoost:
         dc.b    5,$80                                    ; points, flags
         dc.b    120,0, 166,64, 190,128, 206,192, 235,255 ; x, y
 
 
 ;---------------------------------------------------------------------------------------------------
-; WotMapScale ($0A12): 2D table, 5 points, unsigned
-; MAP to row position of the WOT spark and fuel tables
+; WotMapScaleBoost ($0A12): 2D table, 5 points, unsigned
+; Boost range of WotMapScale: used while MAP is at or above MapBoostSplit ($13DB) (CalcFuelPulse, CalcBaseSpark)
 ; x: kpa, y: pos256 (units: docs/en/calibration.md)
 ; Inputs: Temp4F0; Map
 ; Read at $11DE2, $1D306
 ;---------------------------------------------------------------------------------------------------
-WotMapScale:
+WotMapScaleBoost:
         dc.b    5,$80                                    ; points, flags
         dc.b    120,0, 166,64, 190,128, 206,192, 235,255 ; x, y
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_0A1E ($0A1E): 2D table, 5 points, unsigned
+; AfterStartSparkMapScaleBoost ($0A1E): 2D table, 5 points, unsigned
+; Boost range of AfterStartSparkMapScale: used while MAP is at or above MapBoostSplit ($13DB) (AfterStartSparkLookup)
+; x: kpa, y: pos256 (units: docs/en/calibration.md)
 ; Inputs: Map
 ; Read at $1D608
 ;---------------------------------------------------------------------------------------------------
-Tab2D_0A1E:
+AfterStartSparkMapScaleBoost:
         dc.b    5,$80                                    ; points, flags
         dc.b    120,0, 166,64, 190,128, 206,192, 235,255 ; x, y
 
 
 ;---------------------------------------------------------------------------------------------------
-; SurgeMapScale ($0A2A): 2D table, 5 points, unsigned
-; Driveline surge spark control (SurgeControl): MAP to row position (Scratch6, SurgeMapPos)
+; SurgeMapScaleBoost ($0A2A): 2D table, 5 points, unsigned
+; Boost range of SurgeMapScale: used while MAP is at or above MapBoostSplit ($13DB) (SurgeControl)
 ; x: kpa, y: pos256 (units: docs/en/calibration.md)
 ; Inputs: Map
 ; Read at $1E028
 ;---------------------------------------------------------------------------------------------------
-SurgeMapScale:
+SurgeMapScaleBoost:
         dc.b    5,$80                                    ; points, flags
         dc.b    120,0, 166,64, 190,128, 206,192, 235,255 ; x, y
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_0A36 ($0A36): 2D table, 5 points, unsigned
+; AirTempSparkMapScaleBoost ($0A36): 2D table, 5 points, unsigned
+; Boost range of AirTempSparkMapScale: used while MAP is at or above MapBoostSplit ($13DB) (SparkHook)
+; x: kpa, y: pos256 (units: docs/en/calibration.md)
 ; Inputs: Map
 ; Read at $1D1DE
 ;---------------------------------------------------------------------------------------------------
-Tab2D_0A36:
+AirTempSparkMapScaleBoost:
         dc.b    5,$80                                    ; points, flags
         dc.b    120,0, 166,64, 190,128, 206,192, 235,255 ; x, y
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_0A42 ($0A42): 2D table, 5 points, unsigned
+; CoolantSparkMapScaleBoost ($0A42): 2D table, 5 points, unsigned
+; Boost range of CoolantSparkMapScale: used while MAP is at or above MapBoostSplit ($13DB) (CoolantSparkCalc)
+; x: kpa, y: pos256 (units: docs/en/calibration.md)
 ; Inputs: Map
 ; Read at $1D876
 ;---------------------------------------------------------------------------------------------------
-Tab2D_0A42:
+CoolantSparkMapScaleBoost:
         dc.b    5,$80                                    ; points, flags
         dc.b    120,0, 166,64, 190,128, 206,192, 235,255 ; x, y
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_0A4E ($0A4E): 2D table, 5 points, unsigned
+; KnockRetardMapScaleBoost ($0A4E): 2D table, 5 points, unsigned
+; Boost range of KnockRetardMapScale: used while MAP is at or above MapBoostSplit ($13DB) (KnockRetardCalc)
+; x: kpa, y: pos256 (units: docs/en/calibration.md)
 ; Inputs: Map
 ; Read at $1F21C
 ;---------------------------------------------------------------------------------------------------
-Tab2D_0A4E:
+KnockRetardMapScaleBoost:
         dc.b    5,$80                                    ; points, flags
         dc.b    120,0, 166,64, 190,128, 206,192, 235,255 ; x, y
 
 
 ;---------------------------------------------------------------------------------------------------
-; WarmupMapScale ($0A5A): 2D table, 5 points, unsigned
-; MAP to row position of WarmupMapCoolant
+; WarmupMapScaleBoost ($0A5A): 2D table, 5 points, unsigned
+; Boost range of WarmupMapScale: used while MAP is at or above MapBoostSplit ($13DB) (WarmupFuel)
 ; x: kpa, y: pos256 (units: docs/en/calibration.md)
 ; Inputs: Map
 ; Read at $10E8A
 ;---------------------------------------------------------------------------------------------------
-WarmupMapScale:
+WarmupMapScaleBoost:
         dc.b    5,$80                                    ; points, flags
         dc.b    120,0, 166,64, 190,128, 206,192, 235,255 ; x, y
 
 
 ;---------------------------------------------------------------------------------------------------
-; WarmupMapScaleLowSpeed ($0A66): 2D table, 5 points, unsigned
-; MAP to row position of WarmupMapCoolantLowSpeed
+; WarmupMapScaleLowSpeedBoost ($0A66): 2D table, 5 points, unsigned
+; Boost range of WarmupMapScaleLowSpeed: used while MAP is at or above MapBoostSplit ($13DB) (WarmupFuel)
 ; x: kpa, y: pos256 (units: docs/en/calibration.md)
 ; Inputs: Map
 ; Read at $10E2E
 ;---------------------------------------------------------------------------------------------------
-WarmupMapScaleLowSpeed:
+WarmupMapScaleLowSpeedBoost:
         dc.b    5,$80                                    ; points, flags
         dc.b    120,0, 166,64, 190,128, 206,192, 235,255 ; x, y
 
@@ -2290,11 +2320,13 @@ InjectionModeRpmFactor:
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab3D_0BF4 ($0BF4): 3D table, 17 rows x 17 columns, signed
+; PartThrottleFuel ($0BF4): 3D table, 17 rows x 17 columns, signed
+; As PartThrottleFuel in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (CalcFuelPulse)
+; columns: rpm32, rows: pos256, values: fuelcorr (units: docs/en/calibration.md)
 ; Inputs: result of Lookup2D x EngineRpm
 ; Read at $11DEE
 ;---------------------------------------------------------------------------------------------------
-Tab3D_0BF4:
+PartThrottleFuel:
         dc.b    17,17,$FF                                ; rows, columns, signed
         dc.b    15,18,23,26,29,38,44,50,56,62,66,75,88,113,138,164,188 ; column axis
         dc.b    75,75,78,78,86,86,91,101,103,105,106,108,111,113,115,117,119 ; row 0
@@ -2317,11 +2349,13 @@ Tab3D_0BF4:
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab3D_0D29 ($0D29): 3D table, 17 rows x 17 columns, signed
+; PartThrottleFuelBoost ($0D29): 3D table, 17 rows x 17 columns, signed
+; Boost range of PartThrottleFuel: used while MAP is at or above MapBoostSplit ($13DB) (CalcFuelPulse)
+; columns: rpm32, rows: pos256, values: fuelcorr (units: docs/en/calibration.md)
 ; Inputs: result of Lookup2D x EngineRpm
 ; Read at $11DEE
 ;---------------------------------------------------------------------------------------------------
-Tab3D_0D29:
+PartThrottleFuelBoost:
         dc.b    17,17,$FF                                ; rows, columns, signed
         dc.b    15,18,23,26,29,38,44,50,56,62,66,75,88,113,138,164,188 ; column axis
         dc.b    -53,-51,-50,-49,-48,-46,-50,-55,-58,-58,-63,-50,-35,-47,-35,-22,-26 ; row 0
@@ -2345,7 +2379,7 @@ Tab3D_0D29:
 
 ;---------------------------------------------------------------------------------------------------
 ; PartThrottleFuelMain ($0E5E): 3D table, 17 rows x 17 columns, unsigned
-; 17 x 17 fuel correction, MAP x rpm, used by the main-loop fuel calculation (PartThrottleFuelCalc) and by EgrControl; PartThrottleFuel is the per-event one
+; As PartThrottleFuelMain in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (PartThrottleFuelCalc)
 ; columns: rpm32, rows: pos256, values: fuelcorr (units: docs/en/calibration.md)
 ; Inputs: result of Lookup2D x EngineRpm
 ; Read at $10FCE, $39BBE
@@ -2373,11 +2407,13 @@ PartThrottleFuelMain:
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab3D_0F93 ($0F93): 3D table, 17 rows x 17 columns, unsigned
+; PartThrottleFuelMainBoost ($0F93): 3D table, 17 rows x 17 columns, unsigned
+; Boost range of PartThrottleFuelMain: used while MAP is at or above MapBoostSplit ($13DB) (PartThrottleFuelCalc)
+; columns: rpm32, rows: pos256, values: fuelcorr (units: docs/en/calibration.md)
 ; Inputs: result of Lookup2D x EngineRpm
 ; Read at $10FCE
 ;---------------------------------------------------------------------------------------------------
-Tab3D_0F93:
+PartThrottleFuelMainBoost:
         dc.b    17,17,$00                                ; rows, columns, signed
         dc.b    17,20,23,26,29,32,38,44,50,56,62,75,88,113,138,163,188 ; column axis
         dc.b    255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255 ; row 0
@@ -2484,11 +2520,13 @@ DecelBaroMapOffset:
         dc.b    $FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab3D_1106 ($1106): 3D table, 9 rows x 17 columns, unsigned
+; DecelMapRpmLimit ($1106): 3D table, 9 rows x 17 columns, unsigned
+; As DecelMapRpmLimit in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (DecelFuelRampControl)
+; columns: rpm32, rows: pos256, values: raw (units: docs/en/calibration.md)
 ; Inputs: result of Lookup2D x EngineRpm
 ; Read at $104FA
 ;---------------------------------------------------------------------------------------------------
-Tab3D_1106:
+DecelMapRpmLimit:
         dc.b    9,17,$00                                 ; rows, columns, signed
         dc.b    75,88,93,97,102,106,111,115,121,128,135,141,148,154,161,167,188 ; column axis
         dc.b    0,0,0,0,0,0,0,0,0,0,0,13,19,19,31,41,49  ; row 0
@@ -2503,11 +2541,13 @@ Tab3D_1106:
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab3D_11B3 ($11B3): 3D table, 9 rows x 17 columns, unsigned
+; DecelMapRpmLimitBoost ($11B3): 3D table, 9 rows x 17 columns, unsigned
+; Boost range of DecelMapRpmLimit: used while MAP is at or above MapBoostSplit ($13DB) (DecelFuelRampControl)
+; columns: rpm32, rows: pos256, values: raw (units: docs/en/calibration.md)
 ; Inputs: result of Lookup2D x EngineRpm
 ; Read at $104FA
 ;---------------------------------------------------------------------------------------------------
-Tab3D_11B3:
+DecelMapRpmLimitBoost:
         dc.b    9,17,$00                                 ; rows, columns, signed
         dc.b    75,88,93,97,102,106,111,115,121,128,135,141,148,154,161,167,188 ; column axis
         dc.b    8,26,26,28,29,32,42,55,56,98,100,110,110,114,118,120,122 ; row 0
@@ -2572,13 +2612,13 @@ WotTimeEnrichMax:
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; PartThrottleFuel ($1281): 3D table, 9 rows x 17 columns, signed
-; Part-throttle fuel correction on the MAP-based pulse width
+; WotFuel ($1281): 3D table, 9 rows x 17 columns, signed
+; As WotFuel in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (CalcFuelPulse)
 ; columns: rpm32, rows: pos256, values: fuelcorr (units: docs/en/calibration.md)
 ; Inputs: result of Lookup2D x EngineRpm
 ; Read at $11DEE
 ;---------------------------------------------------------------------------------------------------
-PartThrottleFuel:
+WotFuel:
         dc.b    9,17,$FF                                 ; rows, columns, signed
         dc.b    12,25,38,50,62,74,87,100,113,126,138,150,163,169,175,188,201 ; column axis
         dc.b    -1,-1,1,5,2,12,7,13,31,31,31,34,38,38,37,38,37 ; row 0
@@ -2593,13 +2633,13 @@ PartThrottleFuel:
 
 
 ;---------------------------------------------------------------------------------------------------
-; WotFuel ($132E): 3D table, 9 rows x 17 columns, signed
-; Wide-open-throttle fuel correction on the MAP-based pulse width
+; WotFuelBoost ($132E): 3D table, 9 rows x 17 columns, signed
+; Boost range of WotFuel: used while MAP is at or above MapBoostSplit ($13DB) (CalcFuelPulse)
 ; columns: rpm32, rows: pos256, values: fuelcorr (units: docs/en/calibration.md)
 ; Inputs: result of Lookup2D x EngineRpm
 ; Read at $11DEE
 ;---------------------------------------------------------------------------------------------------
-WotFuel:
+WotFuelBoost:
         dc.b    9,17,$FF                                 ; rows, columns, signed
         dc.b    12,25,38,50,62,74,87,100,113,126,138,150,163,169,175,188,201 ; column axis
         dc.b    11,18,23,39,-27,-17,-34,-48,-41,-35,-13,11,13,7,4,39,36 ; row 0
@@ -2612,7 +2652,9 @@ WotFuel:
         dc.b    -65,-58,-56,-27,-10,-2,25,25,44,46,56,75,73,75,78,81,83 ; row 7
         dc.b    -67,-66,-65,-34,-19,-4,34,36,85,94,108,54,57,60,62,63,65 ; row 8
 
-        dc.b    $78,$80
+MapBoostSplit:
+        dc.b    $78                                      ; MAP at which every MAP-indexed fuel and spark table switches from its vacuum-range table (the 05293190AC equivalent) to its boost-range table ...Boost; compared with Map in 20 places
+        dc.b    $80
 
 ;---------------------------------------------------------------------------------------------------
 ; WarmupCoolantAdder ($13DD): 2D table, 8 points, unsigned
@@ -2676,11 +2718,13 @@ WarmupRunTimeFactor:
         dc.b    $FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab3D_145F ($145F): 3D table, 9 rows x 9 columns, unsigned
+; WarmupMapCoolantLowSpeed ($145F): 3D table, 9 rows x 9 columns, unsigned
+; As WarmupMapCoolantLowSpeed in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (WarmupFuel)
+; columns: tempc, rows: pos256, values: raw (units: docs/en/calibration.md)
 ; Inputs: result of Lookup2D x CoolantTemp
 ; Read at $10E96
 ;---------------------------------------------------------------------------------------------------
-Tab3D_145F:
+WarmupMapCoolantLowSpeed:
         dc.b    9,9,$00                                  ; rows, columns, signed
         dc.b    96,105,119,124,148,155,171,188,208       ; column axis
         dc.b    32,24,20,16,8,6,3,2,0                    ; row 0
@@ -2695,13 +2739,13 @@ Tab3D_145F:
 
 
 ;---------------------------------------------------------------------------------------------------
-; WarmupMapCoolantLowSpeed ($14BC): 3D table, 9 rows x 9 columns, unsigned
-; Warm-up enrichment, MAP x coolant, used below the vehicle speed $10F8 (with hysteresis)
+; WarmupMapCoolantLowSpeedBoost ($14BC): 3D table, 9 rows x 9 columns, unsigned
+; Boost range of WarmupMapCoolantLowSpeed: used while MAP is at or above MapBoostSplit ($13DB) (WarmupFuel)
 ; columns: tempc, rows: pos256, values: raw (units: docs/en/calibration.md)
 ; Inputs: result of Lookup2D x CoolantTemp
 ; Read at $10E96
 ;---------------------------------------------------------------------------------------------------
-WarmupMapCoolantLowSpeed:
+WarmupMapCoolantLowSpeedBoost:
         dc.b    9,9,$00                                  ; rows, columns, signed
         dc.b    96,105,119,124,148,155,171,188,208       ; column axis
         dc.b    80,62,27,23,11,8,5,2,0                   ; row 0
@@ -2731,11 +2775,13 @@ WarmupRpmFactorIdle:
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab3D_1524 ($1524): 3D table, 9 rows x 9 columns, unsigned
+; WarmupMapCoolant ($1524): 3D table, 9 rows x 9 columns, unsigned
+; As WarmupMapCoolant in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (WarmupFuel)
+; columns: tempc, rows: pos256, values: raw (units: docs/en/calibration.md)
 ; Inputs: result of Lookup2D x CoolantTemp
 ; Read at $10E96
 ;---------------------------------------------------------------------------------------------------
-Tab3D_1524:
+WarmupMapCoolant:
         dc.b    9,9,$00                                  ; rows, columns, signed
         dc.b    96,105,119,124,148,155,171,188,208       ; column axis
         dc.b    32,24,13,10,9,7,5,4,0                    ; row 0
@@ -2750,13 +2796,13 @@ Tab3D_1524:
 
 
 ;---------------------------------------------------------------------------------------------------
-; WarmupMapCoolant ($1581): 3D table, 9 rows x 9 columns, unsigned
-; Warm-up enrichment, MAP x coolant (normal case)
+; WarmupMapCoolantBoost ($1581): 3D table, 9 rows x 9 columns, unsigned
+; Boost range of WarmupMapCoolant: used while MAP is at or above MapBoostSplit ($13DB) (WarmupFuel)
 ; columns: tempc, rows: pos256, values: raw (units: docs/en/calibration.md)
 ; Inputs: result of Lookup2D x CoolantTemp
 ; Read at $10E96
 ;---------------------------------------------------------------------------------------------------
-WarmupMapCoolant:
+WarmupMapCoolantBoost:
         dc.b    9,9,$00                                  ; rows, columns, signed
         dc.b    96,105,119,124,148,155,171,188,208       ; column axis
         dc.b    66,53,16,15,12,11,9,5,0                  ; row 0
@@ -2838,11 +2884,13 @@ WarmupSoakDiffMin:
         dc.b    $00                                      ; Warm-up fuel: difference of start battery temperature and start coolant that selects the soak branch
 
 ;---------------------------------------------------------------------------------------------------
-; Tab3D_165D ($165D): 3D table, 5 rows x 5 columns, unsigned
+; ColdSoakMapCoolant ($165D): 3D table, 5 rows x 5 columns, unsigned
+; As ColdSoakMapCoolant in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (WarmupFuel)
+; columns: tempc, rows: pos256, values: mult256 (units: docs/en/calibration.md)
 ; Inputs: result of Lookup2D x CoolantTemp
 ; Read at $10F62
 ;---------------------------------------------------------------------------------------------------
-Tab3D_165D:
+ColdSoakMapCoolant:
         dc.b    5,5,$00                                  ; rows, columns, signed
         dc.b    144,146,152,160,177                      ; column axis
         dc.b    255,255,255,255,255                      ; row 0
@@ -2853,11 +2901,13 @@ Tab3D_165D:
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab3D_167E ($167E): 3D table, 5 rows x 5 columns, unsigned
+; ColdSoakMapCoolantBoost ($167E): 3D table, 5 rows x 5 columns, unsigned
+; Boost range of ColdSoakMapCoolant: used while MAP is at or above MapBoostSplit ($13DB) (WarmupFuel)
+; columns: tempc, rows: pos256, values: mult256 (units: docs/en/calibration.md)
 ; Inputs: result of Lookup2D x CoolantTemp
 ; Read at $10F62
 ;---------------------------------------------------------------------------------------------------
-Tab3D_167E:
+ColdSoakMapCoolantBoost:
         dc.b    5,5,$00                                  ; rows, columns, signed
         dc.b    144,146,152,160,177                      ; column axis
         dc.b    255,255,255,255,255                      ; row 0
@@ -4162,41 +4212,49 @@ EventCorrSequenceA:
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1EBC ($1EBC): 2D table, 5 points, unsigned
+; OverboostCutLimit ($1EBC): 2D table, 5 points, unsigned
+; Overboost fuel cut (OverboostCutCheck): limit for $0DD0 above which the cut (RevLimitFlags bit 2) starts; input is the calibration byte $0C4C; wastegate solenoid circuit good
+; x: raw, y: kpa (units: docs/en/calibration.md)
 ; Inputs: $0C4C
 ; Read at $12BF8
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1EBC:
+OverboostCutLimit:
         dc.b    5,$80                                    ; points, flags
         dc.b    0,235, 63,235, 125,235, 156,235, 175,235 ; x, y
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1EC8 ($1EC8): 2D table, 5 points, unsigned
+; OverboostCutLimitWgFault ($1EC8): 2D table, 5 points, unsigned
+; Overboost fuel cut (OverboostCutCheck): limit for $0DD0 above which the cut (RevLimitFlags bit 2) starts; input is the calibration byte $0C4C; with P0243 (wastegate solenoid circuit) set
+; x: raw, y: kpa (units: docs/en/calibration.md)
 ; Inputs: $0C4C
 ; Read at $12C2E
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1EC8:
+OverboostCutLimitWgFault:
         dc.b    5,$80                                    ; points, flags
         dc.b    0,235, 63,243, 125,235, 156,235, 175,235 ; x, y
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1ED4 ($1ED4): 2D table, 5 points, unsigned
+; OverboostCutLimit2WgFault ($1ED4): 2D table, 5 points, unsigned
+; Overboost fuel cut, P0243 set: second limit for $0DD0 checked when OverboostCutLimitWgFault is not exceeded (OverboostCutCheck)
+; x: raw, y: kpa (units: docs/en/calibration.md)
 ; Inputs: $0C4C
 ; Read at $12C62
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1ED4:
+OverboostCutLimit2WgFault:
         dc.b    5,$80                                    ; points, flags
         dc.b    0,241, 63,243, 125,243, 156,239, 175,239 ; x, y
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_1EE0 ($1EE0): 2D table, 1 points, unsigned
+; OverboostCutHyst ($1EE0): 2D table, 1 points, unsigned
+; Overboost fuel cut: hysteresis below the limit while the cut is on (OverboostCutCheck); one point at 0
+; x: raw, y: kpa (units: docs/en/calibration.md)
 ; Inputs: $0C4C
 ; Read at $12C14, $12C48
 ;---------------------------------------------------------------------------------------------------
-Tab2D_1EE0:
+OverboostCutHyst:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,0                                    ; x, y
 
@@ -4620,45 +4678,64 @@ SparkTrimStep2:
         dc.b    $03                                      ; Step of the spark trim term SparkTrim2 per update
 SparkTrimBias2:
         dc.b    $02                                      ; Bias added to the spark trim term SparkTrim2 before the 0-127 limit
-        dc.b    $11,$11,$00,$14,$17,$1A,$1D,$20,$26,$2C,$32,$38,$3E,$4B,$58,$71
-        dc.b    $7E,$8A,$A3,$AF,$28,$28,$28,$28,$2C,$2C,$2C,$30,$14,$14,$14,$44
-        dc.b    $44,$44,$44,$44,$44,$28,$28,$28,$28,$2C,$2C,$2C,$30,$14,$14,$14
-        dc.b    $44,$44,$44,$44,$44,$44,$28,$28,$28,$28,$2C,$2C,$2C,$30,$14,$14
-        dc.b    $14,$44,$44,$44,$44,$44,$44,$28,$28,$28,$28,$2C,$2C,$2C,$30,$14
-        dc.b    $14,$14,$44,$44,$44,$44,$44,$44,$28,$28,$28,$28,$2C,$2C,$30,$30
-        dc.b    $1E,$1E,$1E,$44,$44,$44,$44,$44,$44,$28,$28,$28,$28,$2C,$30,$34
-        dc.b    $38,$28,$28,$32,$44,$44,$44,$44,$44,$44,$28,$28,$28,$28,$39,$3E
-        dc.b    $43,$44,$45,$46,$48,$48,$48,$48,$48,$44,$44,$28,$28,$28,$28,$35
-        dc.b    $3D,$3F,$40,$42,$44,$48,$4A,$48,$45,$43,$44,$44,$28,$28,$28,$28
-        dc.b    $30,$38,$3B,$3D,$40,$42,$47,$47,$44,$42,$3E,$44,$44,$24,$24,$24
-        dc.b    $28,$2D,$33,$39,$3C,$3E,$40,$46,$44,$42,$3E,$3C,$40,$42,$1E,$1E
-        dc.b    $1E,$27,$2A,$30,$36,$39,$3B,$3D,$42,$44,$3F,$3D,$3A,$3C,$42,$18
-        dc.b    $18,$18,$1E,$27,$2D,$31,$35,$38,$3B,$3E,$3F,$3C,$3B,$3A,$3C,$42
-        dc.b    $13,$13,$13,$16,$23,$28,$2C,$31,$35,$38,$3D,$3D,$3B,$3A,$39,$3C
-        dc.b    $42,$10,$10,$10,$14,$1E,$23,$27,$2D,$31,$38,$3C,$3C,$3A,$38,$37
-        dc.b    $3C,$42,$0E,$0E,$0E,$0E,$1A,$1E,$23,$25,$2A,$30,$36,$34,$36,$36
-        dc.b    $36,$38,$40,$04,$08,$08,$08,$10,$19,$1E,$24,$2A,$2E,$32,$34,$32
-        dc.b    $34,$34,$38,$40,$02,$02,$02,$02,$04,$19,$14,$16,$20,$28,$32,$32
-        dc.b    $32,$32,$32,$30,$30,$11,$11,$00,$14,$17,$1A,$1D,$20,$26,$2C,$32
-        dc.b    $38,$3E,$4B,$58,$71,$7E,$8A,$A3,$AF,$02,$02,$02,$02,$04,$19,$14
-        dc.b    $16,$20,$28,$30,$32,$34,$34,$32,$32,$30,$02,$02,$02,$02,$04,$07
-        dc.b    $14,$1A,$1C,$26,$2C,$2F,$32,$2F,$2F,$30,$2E,$02,$02,$02,$02,$03
-        dc.b    $0E,$12,$15,$18,$1E,$25,$2D,$2C,$2A,$2A,$2C,$2D,$00,$00,$00,$01
-        dc.b    $02,$06,$0F,$14,$16,$18,$1D,$24,$26,$24,$25,$2B,$2D,$00,$00,$00
-        dc.b    $00,$02,$06,$0C,$08,$16,$16,$1A,$1E,$22,$21,$24,$2A,$2E,$00,$00
-        dc.b    $00,$00,$02,$06,$0B,$10,$14,$14,$18,$1C,$22,$20,$23,$28,$2D,$00
-        dc.b    $00,$00,$00,$02,$06,$0A,$0A,$0A,$0E,$13,$18,$1D,$1E,$1F,$23,$2C
-        dc.b    $00,$00,$00,$00,$02,$02,$02,$04,$07,$0C,$12,$16,$1B,$1C,$1E,$23
-        dc.b    $2A,$00,$00,$00,$00,$02,$02,$02,$04,$04,$0B,$11,$14,$1B,$18,$1C
-        dc.b    $22,$2C,$00,$00,$00,$00,$02,$02,$02,$04,$04,$09,$0E,$13,$1A,$18
-        dc.b    $1D,$23,$2B,$00,$00,$00,$00,$02,$02,$02,$02,$02,$08,$0D,$12,$19
-        dc.b    $19,$1C,$25,$2E,$00,$00,$00,$00,$02,$02,$02,$02,$02,$06,$0D,$11
-        dc.b    $19,$1B,$1A,$25,$2F,$00,$00,$00,$00,$02,$02,$02,$02,$02,$05,$0D
-        dc.b    $11,$19,$1B,$1A,$26,$2C,$00,$00,$00,$00,$02,$02,$02,$02,$02,$03
-        dc.b    $0B,$0F,$17,$18,$1A,$23,$2C,$00,$00,$00,$00,$02,$02,$02,$02,$02
-        dc.b    $02,$09,$0A,$16,$15,$19,$21,$24,$00,$00,$00,$00,$02,$02,$02,$02
-        dc.b    $02,$02,$08,$08,$0E,$0D,$12,$1B,$16,$00,$00,$00,$00,$02,$02,$02
-        dc.b    $02,$02,$02,$08,$08,$0E,$0D,$12,$16,$16
+
+;---------------------------------------------------------------------------------------------------
+; PartThrottleSpark ($20CA): 3D table, 17 rows x 17 columns, unsigned
+; As PartThrottleSpark in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (CalcBaseSpark; passed in Y)
+; columns: rpm32, rows: pos256, values: spark (units: docs/en/calibration.md)
+; Inputs: result of Lookup2D x EngineRpm
+; Read at $1D2E0
+;---------------------------------------------------------------------------------------------------
+PartThrottleSpark:
+        dc.b    17,17,$00                                ; rows, columns, signed
+        dc.b    20,23,26,29,32,38,44,50,56,62,75,88,113,126,138,163,175 ; column axis
+        dc.b    40,40,40,40,44,44,44,48,20,20,20,68,68,68,68,68,68 ; row 0
+        dc.b    40,40,40,40,44,44,44,48,20,20,20,68,68,68,68,68,68 ; row 1
+        dc.b    40,40,40,40,44,44,44,48,20,20,20,68,68,68,68,68,68 ; row 2
+        dc.b    40,40,40,40,44,44,44,48,20,20,20,68,68,68,68,68,68 ; row 3
+        dc.b    40,40,40,40,44,44,48,48,30,30,30,68,68,68,68,68,68 ; row 4
+        dc.b    40,40,40,40,44,48,52,56,40,40,50,68,68,68,68,68,68 ; row 5
+        dc.b    40,40,40,40,57,62,67,68,69,70,72,72,72,72,72,68,68 ; row 6
+        dc.b    40,40,40,40,53,61,63,64,66,68,72,74,72,69,67,68,68 ; row 7
+        dc.b    40,40,40,40,48,56,59,61,64,66,71,71,68,66,62,68,68 ; row 8
+        dc.b    36,36,36,40,45,51,57,60,62,64,70,68,66,62,60,64,66 ; row 9
+        dc.b    30,30,30,39,42,48,54,57,59,61,66,68,63,61,58,60,66 ; row 10
+        dc.b    24,24,24,30,39,45,49,53,56,59,62,63,60,59,58,60,66 ; row 11
+        dc.b    19,19,19,22,35,40,44,49,53,56,61,61,59,58,57,60,66 ; row 12
+        dc.b    16,16,16,20,30,35,39,45,49,56,60,60,58,56,55,60,66 ; row 13
+        dc.b    14,14,14,14,26,30,35,37,42,48,54,52,54,54,54,56,64 ; row 14
+        dc.b    4,8,8,8,16,25,30,36,42,46,50,52,50,52,52,56,64 ; row 15
+        dc.b    2,2,2,2,4,25,20,22,32,40,50,50,50,50,50,48,48 ; row 16
+
+
+;---------------------------------------------------------------------------------------------------
+; PartThrottleSparkBoost ($21FF): 3D table, 17 rows x 17 columns, unsigned
+; Boost range of PartThrottleSpark: used while MAP is at or above MapBoostSplit ($13DB) (CalcBaseSpark; passed in Y)
+; columns: rpm32, rows: pos256, values: spark (units: docs/en/calibration.md)
+; Inputs: result of Lookup2D x EngineRpm
+; Read at $1D2E0
+;---------------------------------------------------------------------------------------------------
+PartThrottleSparkBoost:
+        dc.b    17,17,$00                                ; rows, columns, signed
+        dc.b    20,23,26,29,32,38,44,50,56,62,75,88,113,126,138,163,175 ; column axis
+        dc.b    2,2,2,2,4,25,20,22,32,40,48,50,52,52,50,50,48 ; row 0
+        dc.b    2,2,2,2,4,7,20,26,28,38,44,47,50,47,47,48,46 ; row 1
+        dc.b    2,2,2,2,3,14,18,21,24,30,37,45,44,42,42,44,45 ; row 2
+        dc.b    0,0,0,1,2,6,15,20,22,24,29,36,38,36,37,43,45 ; row 3
+        dc.b    0,0,0,0,2,6,12,8,22,22,26,30,34,33,36,42,46 ; row 4
+        dc.b    0,0,0,0,2,6,11,16,20,20,24,28,34,32,35,40,45 ; row 5
+        dc.b    0,0,0,0,2,6,10,10,10,14,19,24,29,30,31,35,44 ; row 6
+        dc.b    0,0,0,0,2,2,2,4,7,12,18,22,27,28,30,35,42 ; row 7
+        dc.b    0,0,0,0,2,2,2,4,4,11,17,20,27,24,28,34,44 ; row 8
+        dc.b    0,0,0,0,2,2,2,4,4,9,14,19,26,24,29,35,43 ; row 9
+        dc.b    0,0,0,0,2,2,2,2,2,8,13,18,25,25,28,37,46 ; row 10
+        dc.b    0,0,0,0,2,2,2,2,2,6,13,17,25,27,26,37,47 ; row 11
+        dc.b    0,0,0,0,2,2,2,2,2,5,13,17,25,27,26,38,44 ; row 12
+        dc.b    0,0,0,0,2,2,2,2,2,3,11,15,23,24,26,35,44 ; row 13
+        dc.b    0,0,0,0,2,2,2,2,2,2,9,10,22,21,25,33,36  ; row 14
+        dc.b    0,0,0,0,2,2,2,2,2,2,8,8,14,13,18,27,22   ; row 15
+        dc.b    0,0,0,0,2,2,2,2,2,2,8,8,14,13,18,22,22   ; row 16
+
 
 ;---------------------------------------------------------------------------------------------------
 ; EgrSpark ($2334): 3D table, 17 rows x 17 columns, signed
@@ -4690,11 +4767,13 @@ EgrSpark:
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab3D_2469 ($2469): 3D table, 9 rows x 9 columns, signed
+; CoolantSparkMap ($2469): 3D table, 9 rows x 9 columns, signed
+; As CoolantSparkMap in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (CoolantSparkCalc)
+; columns: tempc, rows: pos256, values: spark (units: docs/en/calibration.md)
 ; Inputs: result of Lookup2D x CoolantTemp
 ; Read at $1D88C
 ;---------------------------------------------------------------------------------------------------
-Tab3D_2469:
+CoolantSparkMap:
         dc.b    9,9,$FF                                  ; rows, columns, signed
         dc.b    99,121,138,155,177,219,235,241,255       ; column axis
         dc.b    0,0,0,0,0,0,0,0,0                        ; row 0
@@ -4709,11 +4788,13 @@ Tab3D_2469:
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab3D_24C6 ($24C6): 3D table, 9 rows x 9 columns, signed
+; CoolantSparkMapBoost ($24C6): 3D table, 9 rows x 9 columns, signed
+; Boost range of CoolantSparkMap: used while MAP is at or above MapBoostSplit ($13DB) (CoolantSparkCalc)
+; columns: tempc, rows: pos256, values: spark (units: docs/en/calibration.md)
 ; Inputs: result of Lookup2D x CoolantTemp
 ; Read at $1D88C
 ;---------------------------------------------------------------------------------------------------
-Tab3D_24C6:
+CoolantSparkMapBoost:
         dc.b    9,9,$FF                                  ; rows, columns, signed
         dc.b    99,121,138,155,177,219,235,241,255       ; column axis
         dc.b    16,4,-6,-6,-6,0,0,-2,-4                  ; row 0
@@ -4740,11 +4821,13 @@ AirTempSparkFactor:
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab3D_252D ($252D): 3D table, 5 rows x 9 columns, signed
+; AirTempSparkMapRpm ($252D): 3D table, 5 rows x 9 columns, signed
+; As AirTempSparkMapRpm in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (SparkHook)
+; columns: rpm32, rows: pos256, values: spark (units: docs/en/calibration.md)
 ; Inputs: result of Lookup2D x EngineRpm
 ; Read at $1D1F8
 ;---------------------------------------------------------------------------------------------------
-Tab3D_252D:
+AirTempSparkMapRpm:
         dc.b    5,9,$FF                                  ; rows, columns, signed
         dc.b    25,31,38,50,63,75,94,125,188             ; column axis
         dc.b    0,0,0,0,0,0,0,0,0                        ; row 0
@@ -4755,11 +4838,13 @@ Tab3D_252D:
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab3D_2566 ($2566): 3D table, 5 rows x 9 columns, signed
+; AirTempSparkMapRpmBoost ($2566): 3D table, 5 rows x 9 columns, signed
+; Boost range of AirTempSparkMapRpm: used while MAP is at or above MapBoostSplit ($13DB) (SparkHook)
+; columns: rpm32, rows: pos256, values: spark (units: docs/en/calibration.md)
 ; Inputs: result of Lookup2D x EngineRpm
 ; Read at $1D1F8
 ;---------------------------------------------------------------------------------------------------
-Tab3D_2566:
+AirTempSparkMapRpmBoost:
         dc.b    5,9,$FF                                  ; rows, columns, signed
         dc.b    25,31,38,50,63,75,94,125,188             ; column axis
         dc.b    0,0,0,-8,-8,-8,-8,-6,-6                  ; row 0
@@ -4808,7 +4893,7 @@ AfterStartSparkCoolantWeight:
 
 ;---------------------------------------------------------------------------------------------------
 ; AfterStartSparkMapRpm ($25C7): 3D table, 9 rows x 9 columns, signed
-; Spark change after start, MAP x rpm (signed), weighted by AfterStartSparkCoolantWeight
+; As AfterStartSparkMapRpm in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (AfterStartSparkLookup)
 ; columns: rpm32, rows: pos256, values: spark (units: docs/en/calibration.md)
 ; Inputs: result of Lookup2D x EngineRpm
 ; Read at $1D61E
@@ -4828,11 +4913,13 @@ AfterStartSparkMapRpm:
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab3D_2624 ($2624): 3D table, 9 rows x 9 columns, signed
+; AfterStartSparkMapRpmBoost ($2624): 3D table, 9 rows x 9 columns, signed
+; Boost range of AfterStartSparkMapRpm: used while MAP is at or above MapBoostSplit ($13DB) (AfterStartSparkLookup)
+; columns: rpm32, rows: pos256, values: spark (units: docs/en/calibration.md)
 ; Inputs: result of Lookup2D x EngineRpm
 ; Read at $1D61E
 ;---------------------------------------------------------------------------------------------------
-Tab3D_2624:
+AfterStartSparkMapRpmBoost:
         dc.b    9,9,$FF                                  ; rows, columns, signed
         dc.b    17,26,32,44,56,62,75,88,119              ; column axis
         dc.b    0,0,0,0,0,0,0,0,0                        ; row 0
@@ -4900,28 +4987,49 @@ HighSpeedSparkRpm:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,0                                    ; x, y
 
-        dc.b    $FF,$FF,$FF,$FF,$09,$11,$FF,$14,$19,$26,$32,$3E,$4A,$57,$64,$71
-        dc.b    $7E,$8A,$96,$A3,$AC,$AF,$BC,$C9,$26,$26,$2E,$3C,$40,$46,$44,$44
-        dc.b    $43,$43,$46,$4A,$4E,$50,$52,$54,$56,$20,$20,$2A,$34,$36,$42,$42
-        dc.b    $42,$42,$41,$43,$47,$4A,$4E,$50,$52,$53,$1A,$1C,$28,$32,$35,$40
-        dc.b    $41,$40,$41,$40,$42,$45,$48,$4C,$4E,$50,$51,$16,$18,$27,$30,$34
-        dc.b    $3E,$40,$40,$40,$40,$42,$44,$47,$49,$4C,$4F,$50,$10,$14,$2C,$2C
-        dc.b    $32,$3C,$3D,$3F,$3E,$3F,$41,$44,$46,$49,$4B,$4E,$4E,$0A,$10,$28
-        dc.b    $2A,$31,$3B,$3B,$3E,$3D,$3F,$41,$43,$45,$48,$4A,$4E,$4E,$06,$0D
-        dc.b    $22,$2A,$31,$39,$39,$3D,$3D,$3E,$40,$42,$44,$47,$49,$4D,$4D,$04
-        dc.b    $08,$22,$28,$30,$38,$38,$3C,$3D,$3E,$40,$41,$42,$46,$48,$4C,$4C
-        dc.b    $04,$08,$18,$26,$2C,$34,$35,$35,$36,$38,$3A,$3B,$3C,$40,$42,$46
-        dc.b    $46,$09,$11,$FF,$14,$19,$26,$32,$3E,$4A,$57,$64,$71,$7E,$8A,$96
-        dc.b    $A3,$AC,$AF,$BC,$C9,$04,$08,$0E,$14,$23,$32,$36,$3B,$3C,$36,$34
-        dc.b    $34,$32,$39,$42,$3A,$3A,$03,$05,$0E,$11,$22,$2B,$31,$34,$30,$30
-        dc.b    $31,$30,$34,$38,$31,$3A,$3A,$02,$03,$0C,$0E,$16,$1C,$20,$27,$2A
-        dc.b    $28,$29,$2B,$2E,$32,$32,$3B,$39,$00,$02,$0A,$0C,$12,$17,$1C,$20
-        dc.b    $24,$25,$25,$26,$29,$30,$30,$3A,$39,$00,$02,$08,$08,$0F,$15,$18
-        dc.b    $1C,$20,$21,$22,$22,$28,$2F,$2F,$39,$39,$00,$00,$06,$06,$0C,$11
-        dc.b    $16,$1C,$1C,$1D,$22,$22,$26,$2E,$2C,$34,$38,$00,$00,$02,$04,$0A
-        dc.b    $11,$15,$19,$1B,$1C,$1E,$20,$26,$2B,$2B,$32,$38,$00,$00,$00,$02
-        dc.b    $05,$0D,$0E,$12,$16,$1A,$1A,$1B,$20,$20,$20,$20,$20,$00,$00,$00
-        dc.b    $00,$02,$05,$12,$12,$12,$12,$13,$1A,$1D,$1E,$20,$20,$20
+        dc.b    $FF,$FF,$FF,$FF
+
+;---------------------------------------------------------------------------------------------------
+; WotSpark ($26A7): 3D table, 9 rows x 17 columns, signed
+; As WotSpark in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (CalcBaseSpark; passed in Y)
+; columns: rpm32, rows: pos256, values: spark (units: docs/en/calibration.md)
+; Inputs: result of Lookup2D x EngineRpm
+; Read at $1D310
+;---------------------------------------------------------------------------------------------------
+WotSpark:
+        dc.b    9,17,$FF                                 ; rows, columns, signed
+        dc.b    20,25,38,50,62,74,87,100,113,126,138,150,163,172,175,188,201 ; column axis
+        dc.b    38,38,46,60,64,70,68,68,67,67,70,74,78,80,82,84,86 ; row 0
+        dc.b    32,32,42,52,54,66,66,66,66,65,67,71,74,78,80,82,83 ; row 1
+        dc.b    26,28,40,50,53,64,65,64,65,64,66,69,72,76,78,80,81 ; row 2
+        dc.b    22,24,39,48,52,62,64,64,64,64,66,68,71,73,76,79,80 ; row 3
+        dc.b    16,20,44,44,50,60,61,63,62,63,65,68,70,73,75,78,78 ; row 4
+        dc.b    10,16,40,42,49,59,59,62,61,63,65,67,69,72,74,78,78 ; row 5
+        dc.b    6,13,34,42,49,57,57,61,61,62,64,66,68,71,73,77,77 ; row 6
+        dc.b    4,8,34,40,48,56,56,60,61,62,64,65,66,70,72,76,76 ; row 7
+        dc.b    4,8,24,38,44,52,53,53,54,56,58,59,60,64,66,70,70 ; row 8
+
+
+;---------------------------------------------------------------------------------------------------
+; WotSparkBoost ($2754): 3D table, 9 rows x 17 columns, signed
+; Boost range of WotSpark: used while MAP is at or above MapBoostSplit ($13DB) (CalcBaseSpark; passed in Y)
+; columns: rpm32, rows: pos256, values: spark (units: docs/en/calibration.md)
+; Inputs: result of Lookup2D x EngineRpm
+; Read at $1D310
+;---------------------------------------------------------------------------------------------------
+WotSparkBoost:
+        dc.b    9,17,$FF                                 ; rows, columns, signed
+        dc.b    20,25,38,50,62,74,87,100,113,126,138,150,163,172,175,188,201 ; column axis
+        dc.b    4,8,14,20,35,50,54,59,60,54,52,52,50,57,66,58,58 ; row 0
+        dc.b    3,5,14,17,34,43,49,52,48,48,49,48,52,56,49,58,58 ; row 1
+        dc.b    2,3,12,14,22,28,32,39,42,40,41,43,46,50,50,59,57 ; row 2
+        dc.b    0,2,10,12,18,23,28,32,36,37,37,38,41,48,48,58,57 ; row 3
+        dc.b    0,2,8,8,15,21,24,28,32,33,34,34,40,47,47,57,57 ; row 4
+        dc.b    0,0,6,6,12,17,22,28,28,29,34,34,38,46,44,52,56 ; row 5
+        dc.b    0,0,2,4,10,17,21,25,27,28,30,32,38,43,43,50,56 ; row 6
+        dc.b    0,0,0,2,5,13,14,18,22,26,26,27,32,32,32,32,32 ; row 7
+        dc.b    0,0,0,0,2,5,18,18,18,18,19,26,29,30,32,32,32 ; row 8
+
 CamSignalCountMax:
         dc.b    $DA                                      ; CamSignalCheck: count CamSignalCount limit while PORTGP bit 7 is clear
 EventSparkStep:
@@ -5418,110 +5526,130 @@ IacAcBusDelay:
         dc.b    $02,$80,$59,$FF,$72,$80,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_2A5E ($2A5E): 2D table, 2 points, unsigned
+; AcSparkRateUp ($2A5E): 2D table, 2 points, unsigned
+; A/C spark compensation (AcSparkRate): spark against positive rpm rate RpmRate, into AcSpark, as in 05293190AC
+; x: raw, y: spark (units: docs/en/calibration.md)
 ; Inputs: TBA
 ; Read at $1D8CC
 ;---------------------------------------------------------------------------------------------------
-Tab2D_2A5E:
+AcSparkRateUp:
         dc.b    2,$80                                    ; points, flags
         dc.b    16,0, 40,16                              ; x, y
 
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_2A6A ($2A6A): 2D table, 2 points, signed
+; AcSparkRateDown ($2A6A): 2D table, 2 points, signed
+; A/C spark compensation (AcSparkRate): spark against negative rpm rate with the A/C clutch relay off, as in 05293190AC
+; x: raw, y: spark (units: docs/en/calibration.md)
 ; Inputs: TBA
 ; Read at $1D8CC
 ;---------------------------------------------------------------------------------------------------
-Tab2D_2A6A:
+AcSparkRateDown:
         dc.b    2,$20                                    ; points, flags
         dc.b    24,0, 96,-16                             ; x, y
 
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_2A76 ($2A76): 2D table, 3 points, signed
+; AcSparkRateDownAcOn ($2A76): 2D table, 3 points, signed
+; As AcSparkRateDown with the A/C clutch relay on
+; x: raw, y: spark (units: docs/en/calibration.md)
 ; Inputs: TBA
 ; Read at $1D8CC
 ;---------------------------------------------------------------------------------------------------
-Tab2D_2A76:
+AcSparkRateDownAcOn:
         dc.b    3,$20                                    ; points, flags
         dc.b    28,0, 36,-16, 64,-20                     ; x, y
 
         dc.b    $FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_2A82 ($2A82): 2D table, 2 points, signed
+; AcSparkMapLimitNeg ($2A82): 2D table, 2 points, signed
+; A/C spark compensation: lower limit against MAP for a negative AcSpark (AcSparkRate); 05293190AC has no such limit
+; x: kpa, y: spark (units: docs/en/calibration.md)
 ; Inputs: Map
 ; Read at $1D8F4
 ;---------------------------------------------------------------------------------------------------
-Tab2D_2A82:
+AcSparkMapLimitNeg:
         dc.b    2,$20                                    ; points, flags
         dc.b    89,-32, 114,-8                           ; x, y
 
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_2A98 ($2A98): 2D table, 3 points, unsigned
+; AcEngageSparkHoldSensor ($2A98): 2D table, 3 points, unsigned
+; As AcEngageSparkHoldIac against AcSensor, A/C pressure sensor fitted (Options0331 bit 7 set; set in this calibration)
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: AcSensor
 ; Read at $1D990
 ;---------------------------------------------------------------------------------------------------
-Tab2D_2A98:
+AcEngageSparkHoldSensor:
         dc.b    3,$80                                    ; points, flags
         dc.b    46,128, 71,160, 102,192                  ; x, y
 
         dc.b    $FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_2AA4 ($2AA4): 2D table, 1 points, unsigned
+; AcEngageSparkHoldIac ($2AA4): 2D table, 1 points, unsigned
+; A/C clutch engage (AcClutchSpark): factor against IacLearned for the hold count, A/C switch (Options0331 bit 7 clear), as in 05293190AC
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: IacLearned
 ; Read at $1D990
 ;---------------------------------------------------------------------------------------------------
-Tab2D_2AA4:
+AcEngageSparkHoldIac:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,128                                  ; x, y
 
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_2AB0 ($2AB0): 2D table, 3 points, unsigned
+; AcSparkMapLimit ($2AB0): 2D table, 3 points, unsigned
+; A/C spark compensation: upper limit against MAP for a positive AcSpark (AcSparkRate)
+; x: kpa, y: spark (units: docs/en/calibration.md)
 ; Inputs: Map
 ; Read at $1D8DE
 ;---------------------------------------------------------------------------------------------------
-Tab2D_2AB0:
+AcSparkMapLimit:
         dc.b    3,$80                                    ; points, flags
         dc.b    84,24, 89,12, 110,0                      ; x, y
 
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_2AC6 ($2AC6): 2D table, 2 points, unsigned
+; AcSparkWindowRpm ($2AC6): 2D table, 2 points, unsigned
+; A/C clutch engage (AcCutLogic): start value of AcSparkWindow against the held engine speed $0F5C (high byte, 256 rpm per count)
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: LDD
 ; Read at $396B8
 ;---------------------------------------------------------------------------------------------------
-Tab2D_2AC6:
+AcSparkWindowRpm:
         dc.b    2,$80                                    ; points, flags
         dc.b    100,3, 103,2                             ; x, y
 
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_2AD2 ($2AD2): 2D table, 4 points, signed
+; AcSparkWindowAdj ($2AD2): 2D table, 4 points, signed
+; A/C clutch engage (AcCutLogic): signed adjustment of AcSparkWindowRpm against $002B,Z
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: $002B,Z
 ; Read at $396C6
 ;---------------------------------------------------------------------------------------------------
-Tab2D_2AD2:
+AcSparkWindowAdj:
         dc.b    4,$20                                    ; points, flags
         dc.b    74,-1, 75,0, 96,0, 97,1                  ; x, y
 
         dc.b    $FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab3D_2ADE ($2ADE): 3D table, 5 rows x 5 columns, unsigned
+; AcReleaseSparkTimeMapRpmBoost ($2ADE): 3D table, 5 rows x 5 columns, unsigned
+; Boost range of AcReleaseSparkTimeMapRpm: used while MAP is at or above MapBoostSplit ($13DB) (AcClutchSpark)
+; columns: rpm32, rows: pos256, values: raw (units: docs/en/calibration.md)
 ; Inputs: result of Lookup2D x EngineRpm
 ; Read at $1DA54
 ;---------------------------------------------------------------------------------------------------
-Tab3D_2ADE:
+AcReleaseSparkTimeMapRpmBoost:
         dc.b    5,5,$00                                  ; rows, columns, signed
         dc.b    50,64,78,86,100                          ; column axis
         dc.b    0,0,0,0,0                                ; row 0
@@ -5532,11 +5660,13 @@ Tab3D_2ADE:
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab3D_2AFF ($2AFF): 3D table, 5 rows x 5 columns, unsigned
+; AcReleaseSparkTimeMapRpm ($2AFF): 3D table, 5 rows x 5 columns, unsigned
+; A/C clutch release (AcClutchSpark): start value of the count $0F58 against MAP (PartThrottleMapScale) and EngineRpm; the count then runs down once per pass
+; columns: rpm32, rows: pos256, values: raw (units: docs/en/calibration.md)
 ; Inputs: result of Lookup2D x EngineRpm
 ; Read at $1DA54
 ;---------------------------------------------------------------------------------------------------
-Tab3D_2AFF:
+AcReleaseSparkTimeMapRpm:
         dc.b    5,5,$00                                  ; rows, columns, signed
         dc.b    50,64,78,86,100                          ; column axis
         dc.b    12,12,10,10,0                            ; row 0
@@ -5547,11 +5677,13 @@ Tab3D_2AFF:
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab3D_2B20 ($2B20): 3D table, 5 rows x 5 columns, unsigned
+; AcEngageSparkHoldMapRpm ($2B20): 3D table, 5 rows x 5 columns, unsigned
+; A/C clutch engage (AcClutchSpark): hold count against MAP (PartThrottleMapScale) and EngineRpm, times the AcEngageSparkHold factor, into $0D4D; 05293190AC uses a 2D table against MAP (AcEngageSparkHoldMap)
+; columns: rpm32, rows: pos256, values: raw (units: docs/en/calibration.md)
 ; Inputs: result of Lookup2D x EngineRpm
 ; Read at $1D9BE
 ;---------------------------------------------------------------------------------------------------
-Tab3D_2B20:
+AcEngageSparkHoldMapRpm:
         dc.b    5,5,$00                                  ; rows, columns, signed
         dc.b    50,64,78,86,100                          ; column axis
         dc.b    32,32,40,34,0                            ; row 0
@@ -5562,11 +5694,13 @@ Tab3D_2B20:
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab3D_2B41 ($2B41): 3D table, 5 rows x 5 columns, unsigned
+; AcEngageSparkHoldMapRpmBoost ($2B41): 3D table, 5 rows x 5 columns, unsigned
+; Boost range of AcEngageSparkHoldMapRpm: used while MAP is at or above MapBoostSplit ($13DB) (AcClutchSpark)
+; columns: rpm32, rows: pos256, values: raw (units: docs/en/calibration.md)
 ; Inputs: result of Lookup2D x EngineRpm
 ; Read at $1D9BE
 ;---------------------------------------------------------------------------------------------------
-Tab3D_2B41:
+AcEngageSparkHoldMapRpmBoost:
         dc.b    5,5,$00                                  ; rows, columns, signed
         dc.b    59,64,78,86,100                          ; column axis
         dc.b    0,0,0,0,0                                ; row 0
@@ -5777,7 +5911,7 @@ KnockRetardStep:
 
 ;---------------------------------------------------------------------------------------------------
 ; KnockRetardMaxMap ($2D55): 2D table, 3 points, unsigned
-; Maximum knock retard (KnockRetardMax) against MAP (above throttle $24A5 or below rpm $24A6)
+; As KnockRetardMaxMap in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (KnockRetardMaxCalc)
 ; x: kpa, y: spark (units: docs/en/calibration.md)
 ; Inputs: Map
 ; Read at $1F33A
@@ -5788,32 +5922,38 @@ KnockRetardMaxMap:
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_2D5D ($2D5D): 2D table, 2 points, unsigned
+; KnockExtraRetardSpeed ($2D5D): 2D table, 2 points, unsigned
+; Extra knock retard (KnockExtraRetard), MAP above $2D33: against VehicleSpeedRaw; 0 in this calibration
+; x: raw, y: spark (units: docs/en/calibration.md)
 ; Inputs: VehicleSpeedRaw
 ; Read at $1F152
 ;---------------------------------------------------------------------------------------------------
-Tab2D_2D5D:
+KnockExtraRetardSpeed:
         dc.b    2,$80                                    ; points, flags
         dc.b    0,0, 4,0                                 ; x, y
 
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_2D69 ($2D69): 2D table, 5 points, unsigned
+; KnockExtraRetardLoad ($2D69): 2D table, 5 points, unsigned
+; Extra knock retard (KnockExtraRetard), MAP, rpm and throttle above $28E2/$28E1/$28E3 and a nonzero knock learn cell: against $0406,Z x $2D34
+; x: raw, y: spark (units: docs/en/calibration.md)
 ; Inputs: TBA
 ; Read at $1F1B4
 ;---------------------------------------------------------------------------------------------------
-Tab2D_2D69:
+KnockExtraRetardLoad:
         dc.b    5,$80                                    ; points, flags
         dc.b    5,0, 42,1, 79,2, 116,3, 153,3            ; x, y
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_2D75 ($2D75): 2D table, 3 points, unsigned
+; KnockRetardMaxMapBoost ($2D75): 2D table, 3 points, unsigned
+; Boost range of KnockRetardMaxMap: used while MAP is at or above MapBoostSplit ($13DB) (KnockRetardMaxCalc)
+; x: kpa, y: spark (units: docs/en/calibration.md)
 ; Inputs: Map
 ; Read at $1F33A
 ;---------------------------------------------------------------------------------------------------
-Tab2D_2D75:
+KnockRetardMaxMapBoost:
         dc.b    3,$80                                    ; points, flags
         dc.b    127,10, 192,9, 255,10                    ; x, y
 
@@ -5849,11 +5989,13 @@ KnockBandRpmStep:
         dc.b    $02,$01,$01,$01
 
 ;---------------------------------------------------------------------------------------------------
-; Tab3D_2D93 ($2D93): 3D table, 9 rows x 9 columns, signed
+; KnockRetardLimit ($2D93): 3D table, 9 rows x 9 columns, signed
+; As KnockRetardLimit in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (KnockRetardCalc)
+; columns: rpm32, rows: pos256, values: spark (units: docs/en/calibration.md)
 ; Inputs: result of Lookup2D x EngineRpm
 ; Read at $1F232
 ;---------------------------------------------------------------------------------------------------
-Tab3D_2D93:
+KnockRetardLimit:
         dc.b    9,9,$FF                                  ; rows, columns, signed
         dc.b    31,38,56,75,94,100,113,138,150           ; column axis
         dc.b    6,6,6,6,6,6,6,6,6                        ; row 0
@@ -5868,11 +6010,13 @@ Tab3D_2D93:
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab3D_2DF0 ($2DF0): 3D table, 9 rows x 9 columns, signed
+; KnockRetardLimitBoost ($2DF0): 3D table, 9 rows x 9 columns, signed
+; Boost range of KnockRetardLimit: used while MAP is at or above MapBoostSplit ($13DB) (KnockRetardCalc)
+; columns: rpm32, rows: pos256, values: spark (units: docs/en/calibration.md)
 ; Inputs: result of Lookup2D x EngineRpm
 ; Read at $1F232
 ;---------------------------------------------------------------------------------------------------
-Tab3D_2DF0:
+KnockRetardLimitBoost:
         dc.b    9,9,$FF                                  ; rows, columns, signed
         dc.b    31,38,56,75,94,100,113,138,150           ; column axis
         dc.b    6,6,6,6,6,6,6,6,6                        ; row 0
@@ -6116,24 +6260,26 @@ AirTempSparkFactor2:
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_2F39 ($2F39): 2D table, 3 points, signed
+; AirTempSparkMap ($2F39): 2D table, 3 points, signed
+; As AirTempSparkMap in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (SparkHook)
+; x: kpa, y: spark (units: docs/en/calibration.md)
 ; Inputs: Map
 ; Read at $1D19E
 ;---------------------------------------------------------------------------------------------------
-Tab2D_2F39:
+AirTempSparkMap:
         dc.b    3,$20                                    ; points, flags
         dc.b    34,-5, 57,-8, 113,-18                    ; x, y
 
         dc.b    $FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; AirTempSparkMap ($2F45): 2D table, 3 points, signed
-; Second air-temperature spark term against MAP (signed), scaled by AirTempSparkFactor2
+; AirTempSparkMapBoost ($2F45): 2D table, 3 points, signed
+; Boost range of AirTempSparkMap: used while MAP is at or above MapBoostSplit ($13DB) (SparkHook)
 ; x: kpa, y: spark (units: docs/en/calibration.md)
 ; Inputs: Map
 ; Read at $1D19E
 ;---------------------------------------------------------------------------------------------------
-AirTempSparkMap:
+AirTempSparkMapBoost:
         dc.b    3,$20                                    ; points, flags
         dc.b    120,-16, 192,-20, 255,-24                ; x, y
 
@@ -7902,213 +8048,253 @@ BusMapHyst:
         dc.b    $7E,$1C,$27,$61
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_35A7 ($35A7): 2D table, 7 points, unsigned
+; BoostBaseBaro ($35A7): 2D table, 7 points, unsigned
+; Boost target base against Baro (larger at low Baro); less BoostBaroRpm x BoostRpmFactor / 256 and less BoostCylinderTerm, not below 0; used in the boost target BoostTargetMap ($0DD8) = Baro + (base + allowance) x BoostThrottleFactor / 256 (BoostTargetCalc)
+; x: kpa, y: raw (units: docs/en/calibration.md)
 ; Inputs: Baro
 ; Read at $162FA
 ;---------------------------------------------------------------------------------------------------
-Tab2D_35A7:
+BoostBaseBaro:
         dc.b    7,$80                                    ; points, flags
         dc.b    42,54, 81,45, 93,34, 101,28, 107,17, 113,11, 123,0 ; x, y
 
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_35BD ($35BD): 2D table, 1 points, unsigned
+; BoostBaroRpm ($35BD): 2D table, 1 points, unsigned
+; Boost target base: value against Baro, multiplied by BoostRpmFactor and subtracted (BoostTargetCalc); one point at 0 in this calibration
+; x: kpa, y: raw (units: docs/en/calibration.md)
 ; Inputs: Baro
 ; Read at $16306
 ;---------------------------------------------------------------------------------------------------
-Tab2D_35BD:
+BoostBaroRpm:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,0                                    ; x, y
 
         dc.b    $FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_35C5 ($35C5): 2D table, 1 points, unsigned
+; BoostRpmFactor ($35C5): 2D table, 1 points, unsigned
+; Boost target base: factor against EngineRpm on BoostBaroRpm (BoostTargetCalc); one point at 0
+; x: rpm32, y: mult256 (units: docs/en/calibration.md)
 ; Inputs: EngineRpm
 ; Read at $16314
 ;---------------------------------------------------------------------------------------------------
-Tab2D_35C5:
+BoostRpmFactor:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,0                                    ; x, y
 
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_35CF ($35CF): 2D table, 1 points, unsigned
+; BoostCylinderTerm ($35CF): 2D table, 1 points, unsigned
+; Boost target base: value subtracted against a byte of the list $8DA5 selected by CylinderCount (BoostTargetCalc)
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: LDAA E, Y
 ; Read at $1633E
 ;---------------------------------------------------------------------------------------------------
-Tab2D_35CF:
+BoostCylinderTerm:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,8                                    ; x, y
 
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_35D9 ($35D9): 2D table, 1 points, unsigned
+; BoostThrottleFactor ($35D9): 2D table, 1 points, unsigned
+; Boost target: factor (plus 1, / 256) against throttle opening above ThrottleClosed on base plus allowance (BoostTargetCalc)
+; x: raw, y: mult256 (units: docs/en/calibration.md)
 ; Inputs: Throttle
 ; Read at $16366
 ;---------------------------------------------------------------------------------------------------
-Tab2D_35D9:
+BoostThrottleFactor:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,254                                  ; x, y
 
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_35E3 ($35E3): 2D table, 3 points, unsigned
+; BoostAllowSpeedAlt ($35E3): 2D table, 3 points, unsigned
+; As BoostAllowSpeed while FieldDuty bit 6 is set
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: TBA
 ; Read at $163AC
 ;---------------------------------------------------------------------------------------------------
-Tab2D_35E3:
+BoostAllowSpeedAlt:
         dc.b    3,$80                                    ; points, flags
         dc.b    0,98, 3,98, 6,98                         ; x, y
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_35EB ($35EB): 2D table, 3 points, unsigned
+; BoostAllowSpeed ($35EB): 2D table, 3 points, unsigned
+; Boost allowance (BoostLimitCalc): the smallest of the allowance tables is added to the base of the boost target BoostTargetMap ($0DD8) = Baro + (base + allowance) x BoostThrottleFactor / 256 (BoostTargetCalc); against VehicleSpeedRaw / 64 (BoostLimitSpeed)
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: TBA
 ; Read at $163AC
 ;---------------------------------------------------------------------------------------------------
-Tab2D_35EB:
+BoostAllowSpeed:
         dc.b    3,$80                                    ; points, flags
         dc.b    0,98, 3,98, 6,98                         ; x, y
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_35F3 ($35F3): 2D table, 3 points, unsigned
+; BoostAllowSpeedNoTcm ($35F3): 2D table, 3 points, unsigned
+; As BoostAllowSpeed with P1698 set (no bus messages from the transmission controller)
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: TBA
 ; Read at $163AC
 ;---------------------------------------------------------------------------------------------------
-Tab2D_35F3:
+BoostAllowSpeedNoTcm:
         dc.b    3,$80                                    ; points, flags
         dc.b    0,98, 3,98, 6,98                         ; x, y
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_35FB ($35FB): 2D table, 13 points, unsigned
+; BoostAllowRpm ($35FB): 2D table, 13 points, unsigned
+; Boost allowance (BoostLimitCalc): the smallest of the allowance tables is added to the base of the boost target BoostTargetMap ($0DD8) = Baro + (base + allowance) x BoostThrottleFactor / 256 (BoostTargetCalc); against EngineRpm, less BoostKnockGain x the knock learn cell
+; x: rpm32, y: raw (units: docs/en/calibration.md)
 ; Inputs: EngineRpm
 ; Read at $163EE
 ;---------------------------------------------------------------------------------------------------
-Tab2D_35FB:
+BoostAllowRpm:
         dc.b    13,$80                                   ; points, flags
         dc.b    0,63, 50,67, 63,67, 75,67, 88,67, 100,67, 113,67, 125,81 ; x, y
         dc.b    138,67, 150,67, 163,67, 175,67, 200,64   ; x, y
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_3617 ($3617): 2D table, 13 points, unsigned
+; BoostAllowRpmAlt ($3617): 2D table, 13 points, unsigned
+; As BoostAllowRpm while BusMsg02Value bit 6 is set
+; x: rpm32, y: raw (units: docs/en/calibration.md)
 ; Inputs: EngineRpm
 ; Read at $163EE
 ;---------------------------------------------------------------------------------------------------
-Tab2D_3617:
+BoostAllowRpmAlt:
         dc.b    13,$80                                   ; points, flags
         dc.b    0,63, 50,67, 63,67, 75,67, 88,67, 100,67, 113,67, 125,81 ; x, y
         dc.b    138,67, 150,67, 163,67, 175,67, 200,64   ; x, y
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_3633 ($3633): 2D table, 1 points, unsigned
-; Inputs: $0DD3,Z
+; BoostAllowTime ($3633): 2D table, 1 points, unsigned
+; Boost allowance (BoostLimitCalc): the smallest of the allowance tables is added to the base of the boost target BoostTargetMap ($0DD8) = Baro + (base + allowance) x BoostThrottleFactor / 256 (BoostTargetCalc); against the time in boost BoostTime ($0DD3); with a knock sensor fault (P0325) the constant $35A3 also limits
+; x: raw, y: raw (units: docs/en/calibration.md)
+; Inputs: BoostTime
 ; Read at $16406
 ;---------------------------------------------------------------------------------------------------
-Tab2D_3633:
+BoostAllowTime:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,98                                   ; x, y
 
         dc.b    $FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_363B ($363B): 2D table, 8 points, unsigned
+; BoostAllowCoolant ($363B): 2D table, 8 points, unsigned
+; Boost allowance (BoostLimitCalc): the smallest of the allowance tables is added to the base of the boost target BoostTargetMap ($0DD8) = Baro + (base + allowance) x BoostThrottleFactor / 256 (BoostTargetCalc); against CoolantTemp
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $16424
 ;---------------------------------------------------------------------------------------------------
-Tab2D_363B:
+BoostAllowCoolant:
         dc.b    8,$80                                    ; points, flags
         dc.b    110,41, 155,73, 177,98, 199,98, 235,98, 244,81, 247,74, 249,16 ; x, y
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_364D ($364D): 2D table, 4 points, unsigned
+; BoostAllowAirTemp ($364D): 2D table, 4 points, unsigned
+; Boost allowance (BoostLimitCalc): the smallest of the allowance tables is added to the base of the boost target BoostTargetMap ($0DD8) = Baro + (base + allowance) x BoostThrottleFactor / 256 (BoostTargetCalc); against AirTemp
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: AirTemp
 ; Read at $16434
 ;---------------------------------------------------------------------------------------------------
-Tab2D_364D:
+BoostAllowAirTemp:
         dc.b    4,$80                                    ; points, flags
         dc.b    121,81, 138,98, 196,98, 210,81           ; x, y
 
         dc.b    $FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_3659 ($3659): 2D table, 2 points, unsigned
+; BoostAllowThrottle ($3659): 2D table, 2 points, unsigned
+; Boost allowance (BoostLimitCalc): the smallest of the allowance tables is added to the base of the boost target BoostTargetMap ($0DD8) = Baro + (base + allowance) x BoostThrottleFactor / 256 (BoostTargetCalc); against throttle opening above ThrottleClosed, below wide-open throttle
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: Throttle
 ; Read at $16450
 ;---------------------------------------------------------------------------------------------------
-Tab2D_3659:
+BoostAllowThrottle:
         dc.b    2,$80                                    ; points, flags
         dc.b    77,48, 102,84                            ; x, y
 
         dc.b    $FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_3663 ($3663): 2D table, 1 points, unsigned
+; BoostKnockGain ($3663): 2D table, 1 points, unsigned
+; Boost allowance: factor against EngineRpm on the current knock learn cell (KnockLearnCellIndex, list $8093), subtracted from BoostAllowRpm (BoostLimitCalc)
+; x: rpm32, y: raw (units: docs/en/calibration.md)
 ; Inputs: EngineRpm
 ; Read at $163C2
 ;---------------------------------------------------------------------------------------------------
-Tab2D_3663:
+BoostKnockGain:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,8                                    ; x, y
 
         dc.b    $FF,$FF,$FF,$FF,$04,$20,$FE,$1A,$1B,$A1,$10
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_3672 ($3672): 2D table, 5 points, unsigned
+; BoostControlMapOffset ($3672): 2D table, 5 points, unsigned
+; Boost control (BoostControlStartCheck, BoostControlStopCheck): offset against EngineRpm below Baro; control stays on while Map is at or above Baro minus this minus $366B
+; x: rpm32, y: raw (units: docs/en/calibration.md)
 ; Inputs: EngineRpm
 ; Read at $164B0, $16512
 ;---------------------------------------------------------------------------------------------------
-Tab2D_3672:
+BoostControlMapOffset:
         dc.b    5,$80                                    ; points, flags
         dc.b    0,4, 63,4, 125,6, 188,6, 255,8           ; x, y
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_367E ($367E): 2D table, 5 points, unsigned
-; Inputs: $0DD8,Z
+; BoostDutyTargetScale ($367E): 2D table, 5 points, unsigned
+; Wastegate solenoid duty (BoostDutyCalc): BoostTargetMap to row position of BoostDuty and BoostDutyWot
+; x: kpa, y: pos256 (units: docs/en/calibration.md)
+; Inputs: BoostTargetMap
 ; Read at $16836
 ;---------------------------------------------------------------------------------------------------
-Tab2D_367E:
+BoostDutyTargetScale:
         dc.b    5,$80                                    ; points, flags
         dc.b    120,0, 150,64, 181,128, 212,192, 243,255 ; x, y
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_368A ($368A): 2D table, 5 points, unsigned
+; BoostDutyAirTemp ($368A): 2D table, 5 points, unsigned
+; Wastegate solenoid duty: factor (x 2 / 256) against AirTemp on the base duty (BoostDutyCalc)
+; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: AirTemp
 ; Read at $1685C
 ;---------------------------------------------------------------------------------------------------
-Tab2D_368A:
+BoostDutyAirTemp:
         dc.b    5,$80                                    ; points, flags
         dc.b    105,80, 121,88, 144,96, 176,121, 202,128 ; x, y
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_3696 ($3696): 2D table, 3 points, unsigned
+; BoostDutyBaro ($3696): 2D table, 3 points, unsigned
+; Wastegate solenoid duty: factor (x 2 / 256) against Baro on the base duty (BoostDutyCalc)
+; x: kpa, y: raw (units: docs/en/calibration.md)
 ; Inputs: Baro
 ; Read at $16882
 ;---------------------------------------------------------------------------------------------------
-Tab2D_3696:
+BoostDutyBaro:
         dc.b    3,$80                                    ; points, flags
         dc.b    76,180, 96,157, 120,128                  ; x, y
 
         dc.b    $FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; Tab3D_36A2 ($36A2): 3D table, 17 rows x 17 columns, unsigned
+; BoostDutyWot ($36A2): 3D table, 17 rows x 17 columns, unsigned
+; As BoostDuty at wide-open throttle
+; columns: rpm32, rows: pos256, values: raw (units: docs/en/calibration.md)
 ; Inputs: result of Lookup2D x EngineRpm
 ; Read at $1684C
 ;---------------------------------------------------------------------------------------------------
-Tab3D_36A2:
+BoostDutyWot:
         dc.b    17,17,$00                                ; rows, columns, signed
         dc.b    44,53,63,75,88,100,106,113,119,125,131,138,144,150,156,163,175 ; column axis
         dc.b    184,184,122,98,28,30,32,32,38,44,44,50,50,54,58,60,64 ; row 0
@@ -8131,11 +8317,13 @@ Tab3D_36A2:
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab3D_37D7 ($37D7): 3D table, 17 rows x 17 columns, unsigned
+; BoostDuty ($37D7): 3D table, 17 rows x 17 columns, unsigned
+; Wastegate solenoid duty (BoostDutyCalc): base duty against BoostTargetMap (BoostDutyTargetScale) and EngineRpm, part throttle; 200 = 100 %; times BoostDutyAirTemp and BoostDutyBaro, less $3671 with P0234, into $0DDE
+; columns: rpm32, rows: pos256, values: raw (units: docs/en/calibration.md)
 ; Inputs: result of Lookup2D x EngineRpm
 ; Read at $1684C
 ;---------------------------------------------------------------------------------------------------
-Tab3D_37D7:
+BoostDuty:
         dc.b    17,17,$00                                ; rows, columns, signed
         dc.b    44,53,63,75,88,100,106,113,119,125,131,138,144,150,156,163,175 ; column axis
         dc.b    18,18,18,18,18,18,18,18,18,18,18,18,26,26,26,26,26 ; row 0
@@ -9266,11 +9454,13 @@ PurgeMonCommandArmed:
         dc.b    $00                                      ; Purge monitor arm: purge command limit used once armed (PurgeMonFlags bit 7), instead of PurgeMonCommand
 
 ;---------------------------------------------------------------------------------------------------
-; Tab3D_53B8 ($53B8): 3D table, 9 rows x 17 columns, unsigned
+; FlexEthanolMap ($53B8): 3D table, 9 rows x 17 columns, unsigned
+; As FlexEthanolMap in 05293190AC (FlexEthanolScaled x Map), used while MAP is below MapBoostSplit ($13DB) (FlexFuelFactors)
+; columns: kpa, rows: raw, values: ? (units: docs/en/calibration.md)
 ; Inputs: FlexEthanolScaled x Map
 ; Read at $10C94
 ;---------------------------------------------------------------------------------------------------
-Tab3D_53B8:
+FlexEthanolMap:
         dc.b    9,17,$00                                 ; rows, columns, signed
         dc.b    0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0        ; column axis
         dc.b    64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64 ; row 0
@@ -9285,13 +9475,13 @@ Tab3D_53B8:
 
 
 ;---------------------------------------------------------------------------------------------------
-; FlexEthanolMap ($5465): 3D table, 9 rows x 17 columns, unsigned
-; Flex-fuel: correction against ethanol content (rows) and MAP, weighted by FlexCoolantWeight, into FlexEthanolMapValue
-; columns: kpa, rows: pos256, values: raw (units: docs/en/calibration.md)
+; FlexEthanolMapBoost ($5465): 3D table, 9 rows x 17 columns, unsigned
+; Boost range of FlexEthanolMap: used while MAP is at or above MapBoostSplit ($13DB) (FlexFuelFactors)
+; columns: kpa, rows: raw, values: raw (units: docs/en/calibration.md)
 ; Inputs: FlexEthanolScaled x Map
 ; Read at $10C94
 ;---------------------------------------------------------------------------------------------------
-FlexEthanolMap:
+FlexEthanolMapBoost:
         dc.b    9,17,$00                                 ; rows, columns, signed
         dc.b    0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0        ; column axis
         dc.b    64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64 ; row 0
@@ -10574,22 +10764,26 @@ ThermistorHot:
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_7065 ($7065): 2D table, 10 points, unsigned
+; BatteryTempCurve ($7065): 2D table, 10 points, unsigned
+; Battery temperature (BatteryTempConvert): BatteryTempRaw to temperature, converted into $0AE2; Options0330 bit 2 clear
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: BatteryTempRaw
 ; Read at $2C68E
 ;---------------------------------------------------------------------------------------------------
-Tab2D_7065:
+BatteryTempCurve:
         dc.b    10,$80                                   ; points, flags
         dc.b    0,255, 47,183, 75,156, 100,138, 130,120, 160,102, 189,84, 222,57 ; x, y
         dc.b    241,30, 255,0                            ; x, y
 
 
 ;---------------------------------------------------------------------------------------------------
-; Tab2D_707B ($707B): 2D table, 7 points, unsigned
+; BatteryTempCurveAlt ($707B): 2D table, 7 points, unsigned
+; As BatteryTempCurve with Options0330 bit 2 set
+; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: BatteryTempRaw
 ; Read at $2C68E
 ;---------------------------------------------------------------------------------------------------
-Tab2D_707B:
+BatteryTempCurveAlt:
         dc.b    7,$80                                    ; points, flags
         dc.b    36,255, 40,246, 69,210, 112,174, 211,102, 239,66, 251,30 ; x, y
 
@@ -16680,7 +16874,7 @@ L0D6AA:
         STAA    >AirTempRaw,Z
         LDAA    >RJURR1_L,Z
         STAA    >BatteryTempRaw,Z
-        JSR     Sub_2C67A
+        JSR     BatteryTempConvert
         BRCLR   >Options0330,#$10,L0D6E4                 ; bit 4: catalyst temperature sensor fitted (CatTempMonitor; sets EquipmentFlags bit 0)
         LDAA    >PORTF0,Z
         ANDA    #$1F
@@ -17168,7 +17362,7 @@ L0DC50:
         JSR     RpmIdleFilter
         JSR     KnockWindowUpdate
         JSR     TempInputs
-        JSR     Sub_162C0
+        JSR     BoostControl
         JSR     Sub_168F2
         LDAA    >MainLoopCounter,Z
         LSRA

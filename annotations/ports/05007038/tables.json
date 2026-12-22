@@ -2706,7 +2706,7 @@
   },
   "04CB": {
    "name": "FanPwmCoolantRate",
-   "category": "Fan",
+   "category": "Cooling fan",
    "desc": "Fan PWM (FanPwmMain): step against the change of CoolantTemp since the last pass (signed, $80 = no change), added / 8 to the PWM accumulator $04C6; dead band between the end points",
    "x": "raw",
    "y": "raw",
@@ -2714,7 +2714,7 @@
   },
   "04E4": {
    "name": "FanPwmAcRate",
-   "category": "Fan",
+   "category": "Cooling fan",
    "desc": "As FanPwmCoolantRate, against the change of AcSensorFiltered; one point at 0 in this calibration (off)",
    "x": "raw",
    "y": "raw",
@@ -2722,7 +2722,7 @@
   },
   "04F8": {
    "name": "FanPwmBusTempRate",
-   "category": "Fan",
+   "category": "Cooling fan",
    "desc": "As FanPwmCoolantRate, against the change of BusTemp (temperature received from the bus); one point at 0 in this calibration (off)",
    "x": "raw",
    "y": "raw",

@@ -1805,5 +1805,17 @@
  "107A": "IoEvent7A",
  "107E": "IoPwmC18Read",
  "1082": "IoFanPwmRead",
- "1084": "IoKnockRead"
+ "1084": "IoKnockRead",
+ "0DCD": "BoostControlActive",
+ "0DD3": "BoostTime",
+ "0DD8": "BoostTargetMap",
+ "0DDE": "BoostDutyFeedForward",
+ "0DDF": "BoostDutyAdjust",
+ "0DE0": "BoostDutyAirFactor",
+ "0DE1": "BoostDutyBaroFactor",
+ "0DE2": "BoostDutyWork",
+ "0DE3": "BoostMapOffsetWork",
+ "0DE4": "BoostControlMapMin",
+ "0F58": "AcReleaseSparkTime",
+ "0F5C": "AcEngageRpmHeld"
 }

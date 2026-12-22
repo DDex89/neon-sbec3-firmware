@@ -10196,24 +10196,24 @@ L39666:
         LDAA    >Throttle,Z
         STAA    $0F5B,Z
         LDD     >EngineRpm,Z
-        CPD     $0F5C,Z
+        CPD     >AcEngageRpmHeld,Z
         BHI     L396B0
-        SUBD    $0F5C,Z
+        SUBD    >AcEngageRpmHeld,Z
         NEGD
         CPD     #$0300
         BHI     L396AC
-        LDD     $0F5C,Z
+        LDD     >AcEngageRpmHeld,Z
         BRA     L396B4
 L396AC:
         LDD     >EngineRpm,Z
 L396B0:
-        STD     $0F5C,Z
+        STD     >AcEngageRpmHeld,Z
 L396B4:
-        LDX     #Tab2D_2AC6
+        LDX     #AcSparkWindowRpm
         JSR     Lookup2D
         STAA    <Scratch0,Z
         LDAA    $002B,Z
-        LDX     #Tab2D_2AD2
+        LDX     #AcSparkWindowAdj
         JSR     Lookup2D
         TSTA
         BMI     L396D8
@@ -10633,7 +10633,7 @@ L39B90:
         BCC     L39BAC
         LDAA    #$FF
 L39BAC:
-        LDX     #Tab2D_0872
+        LDX     #PartThrottleMapScale
         JSR     Lookup2D
         STAA    <Scratch0,Z
         LDAB    >EngineRpm,Z

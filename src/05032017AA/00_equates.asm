@@ -2857,6 +2857,16 @@ FieldRampValue   equ $0DC8        ; $F8DC8
 ChargeDeficitPrev equ $0DC9        ; $F8DC9
 FieldDutyAvg     equ $0DCA        ; $F8DCA
 ChargeControl2DD4 equ $0DCC        ; $F8DCC
+BoostControlActive equ $0DCD        ; $F8DCD
+BoostTime        equ $0DD3        ; $F8DD3
+BoostTargetMap   equ $0DD8        ; $F8DD8
+BoostDutyFeedForward equ $0DDE        ; $F8DDE
+BoostDutyAdjust  equ $0DDF        ; $F8DDF
+BoostDutyAirFactor equ $0DE0        ; $F8DE0
+BoostDutyBaroFactor equ $0DE1        ; $F8DE1
+BoostDutyWork    equ $0DE2        ; $F8DE2
+BoostMapOffsetWork equ $0DE3        ; $F8DE3
+BoostControlMapMin equ $0DE4        ; $F8DE4
 Irq2E00          equ $0E00        ; $F8E00
 ThrottleCloseCount equ $0E01        ; $F8E01
 BattTempBusCount equ $0E02        ; $F8E02
@@ -2941,6 +2951,8 @@ QspiF4E          equ $0F52        ; $F8F52
 Ic4F50           equ $0F54        ; $F8F54
 CamSignalF51     equ $0F55        ; $F8F55
 AcClutchSparkHoldTime equ $0F57        ; $F8F57
+AcReleaseSparkTime equ $0F58        ; $F8F58
+AcEngageRpmHeld  equ $0F5C        ; $F8F5C
 AcSparkWindow    equ $0F5D        ; $F8F5D
 IoInputs0        equ $1000        ; $F9000
 ;                 bit 3: key off, probably: the monitors skip while it is set and CheckPowerDown starts the power-down path

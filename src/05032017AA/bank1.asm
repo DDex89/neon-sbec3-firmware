@@ -26,7 +26,7 @@ CalcDeadTime:
 ; Called from: EquipmentInit
 ;---------------------------------------------------------------------------------------------------
 FuelCutControl:
-        JSR     Sub_12BDC
+        JSR     OverboostCutCheck
         LBNE    L102E8
         BCLR    >RevLimitFlags,Z,#$04
         BRCLR   >MainLoopPhaseMask,Z,#$80,L1007C         ; bit 7: one pass in 256 (about 3.1 s); the mask holds the trailing one bits of MainLoopCounter
@@ -430,15 +430,15 @@ DecelFuelRampControl:
         LDAA    #$FF
 L104D6:
         LDX     #DecelMapScale
-        CMPA    $13DB
+        CMPA    >MapBoostSplit
         BCC     L104EA
         JSR     Lookup2D
-        LDX     #Tab3D_1106
+        LDX     #DecelMapRpmLimit
         BRA     L104F6
 L104EA:
-        LDX     #Tab2D_09EE
+        LDX     #DecelMapScaleBoost
         JSR     Lookup2D
-        LDX     #Tab3D_11B3
+        LDX     #DecelMapRpmLimitBoost
 L104F6:
         LDAB    >EngineRpm,Z
         JSR     Lookup3D
@@ -1215,12 +1215,12 @@ L10C4C:
         STAA    >FlexFuelF47,Z
         LDAA    >FlexEthanolScaled,Z
         LDAB    >Map,Z
-        CMPB    $13DB
+        CMPB    >MapBoostSplit
         BCC     L10C90
-        LDX     #Tab3D_53B8
+        LDX     #FlexEthanolMap
         BRA     L10C94
 L10C90:
-        LDX     #FlexEthanolMap
+        LDX     #FlexEthanolMapBoost
 L10C94:
         JSR     Lookup3D
         CLRA
@@ -1368,16 +1368,16 @@ L10E02:
 L10E0E:
         BSET    >FuelModeFlags,Z,#$04                    ; bit 2: vehicle speed above the warm-up fuel speed limit (WarmupFuel)
         LDAA    >Map,Z
-        CMPA    $13DB
+        CMPA    >MapBoostSplit
         BCC     L10E2A
-        LDX     #Tab2D_08C2
-        JSR     Lookup2D
-        LDX     #Tab3D_145F
-        BRA     L10E92
-L10E2A:
         LDX     #WarmupMapScaleLowSpeed
         JSR     Lookup2D
         LDX     #WarmupMapCoolantLowSpeed
+        BRA     L10E92
+L10E2A:
+        LDX     #WarmupMapScaleLowSpeedBoost
+        JSR     Lookup2D
+        LDX     #WarmupMapCoolantLowSpeedBoost
         BRA     L10E92
 L10E38:
         LDAA    >EngineRpm,Z
@@ -1400,16 +1400,16 @@ L10E38:
         STD     <Scratch4,Z
 L10E6E:
         LDAA    >Map,Z
-        CMPA    $13DB
+        CMPA    >MapBoostSplit
         BCC     L10E86
-        LDX     #Tab2D_08CE
-        JSR     Lookup2D
-        LDX     #Tab3D_1524
-        BRA     L10E92
-L10E86:
         LDX     #WarmupMapScale
         JSR     Lookup2D
         LDX     #WarmupMapCoolant
+        BRA     L10E92
+L10E86:
+        LDX     #WarmupMapScaleBoost
+        JSR     Lookup2D
+        LDX     #WarmupMapCoolantBoost
 L10E92:
         LDAB    >CoolantTemp,Z
         JSR     Lookup3D
@@ -1465,16 +1465,16 @@ L10F34:
         CMPA    >WarmupSoakDiffMin
         BCC     L10F70
         LDAA    >Map,Z
-        CMPA    $13DB
+        CMPA    >MapBoostSplit
         BCC     L10F52
         LDX     #ColdSoakMapScale
         JSR     Lookup2D
-        LDX     #Tab3D_165D
+        LDX     #ColdSoakMapCoolant
         BRA     L10F5E
 L10F52:
-        LDX     #Tab2D_09FA
+        LDX     #ColdSoakMapScaleBoost
         JSR     Lookup2D
-        LDX     #Tab3D_167E
+        LDX     #ColdSoakMapCoolantBoost
 L10F5E:
         LDAB    >CoolantTemp,Z
         JSR     Lookup3D
@@ -1507,16 +1507,16 @@ PartThrottleFuelCalc:
         BCC     L10FAA
         LDAA    #$FF
 L10FAA:
-        CMPA    $13DB
+        CMPA    >MapBoostSplit
         BCC     L10FBE
-        LDX     #Tab2D_0872
+        LDX     #PartThrottleMapScale
         JSR     Lookup2D
         LDX     #PartThrottleFuelMain
         BRA     L10FCA
 L10FBE:
-        LDX     #Tab2D_0A06
+        LDX     #PartThrottleMapScaleBoost
         JSR     Lookup2D
-        LDX     #Tab3D_0F93
+        LDX     #PartThrottleFuelMainBoost
 L10FCA:
         LDAB    >EngineRpm,Z
         JSR     Lookup3D
@@ -2853,28 +2853,28 @@ L11D88:
         STE     >LookupResult,Z
         LDAA    >Temp4F0,Z
         BRSET   >FuelModeFlags,Z,#$20,L11DCA             ; bit 5: WOT mode: set by DetectWot once the WOT delay (WotFlagTimer) has passed; selects the WOT fuel constants and tables (CalcFuelPulse) and WOT spark (CalcBaseSpark); closed loop and learning stay off
-        CMPA    $13DB
+        CMPA    >MapBoostSplit
         BCC     L11DBC
-        LDX     #Tab2D_0872
-        JSR     Lookup2D
-        LDX     #Tab3D_0BF4
-        BRA     L11DEA
-L11DBC:
-        LDX     #Tab2D_0A06
-        JSR     Lookup2D
-        LDX     #Tab3D_0D29
-        BRA     L11DEA
-L11DCA:
-        CMPA    $13DB
-        BCC     L11DDE
-        LDX     #Tab2D_087E
+        LDX     #PartThrottleMapScale
         JSR     Lookup2D
         LDX     #PartThrottleFuel
         BRA     L11DEA
-L11DDE:
+L11DBC:
+        LDX     #PartThrottleMapScaleBoost
+        JSR     Lookup2D
+        LDX     #PartThrottleFuelBoost
+        BRA     L11DEA
+L11DCA:
+        CMPA    >MapBoostSplit
+        BCC     L11DDE
         LDX     #WotMapScale
         JSR     Lookup2D
         LDX     #WotFuel
+        BRA     L11DEA
+L11DDE:
+        LDX     #WotMapScaleBoost
+        JSR     Lookup2D
+        LDX     #WotFuelBoost
 L11DEA:
         LDAB    >EngineRpm,Z
         JSR     Lookup3D
@@ -4215,10 +4215,10 @@ L12BDA:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_12BDC ($12BDC)
+; OverboostCutCheck ($12BDC)
 ; Called from: FuelCutControl
 ;---------------------------------------------------------------------------------------------------
-Sub_12BDC:
+OverboostCutCheck:
         PSHM    X
         LDAB    $0DD0,Z
         SUBB    <Baro,Z
@@ -4226,14 +4226,14 @@ Sub_12BDC:
         JMP     L12C92
 L12BEA:
         BRCLR   >FaultSet00,Z,#$20,L12C26                ; bit 5: P0243
-        LDX     #Tab2D_1EBC
+        LDX     #OverboostCutLimit
         LDAA    $0C4C
         JSR     Lookup2D
         CMPA    $0DD0,Z
         LBLS    L12C8A
         BRCLR   >RevLimitFlags,Z,#$04,L12C92
         PSHA
-        LDX     #Tab2D_1EE0
+        LDX     #OverboostCutHyst
         LDAA    $0C4C
         JSR     Lookup2D
         PULA
@@ -4242,14 +4242,14 @@ L12BEA:
         BLS     L12C8A
         LBRA    L12C92
 L12C26:
-        LDX     #Tab2D_1EC8
+        LDX     #OverboostCutLimitWgFault
         LDAA    $0C4C
         JSR     Lookup2D
         CMPA    $0DD0,Z
         BLS     L12C5A
         BRCLR   >RevLimitFlags,Z,#$04,L12C92
         PSHA
-        LDX     #Tab2D_1EE0
+        LDX     #OverboostCutHyst
         LDAA    $0C4C
         JSR     Lookup2D
         PULA
@@ -4258,7 +4258,7 @@ L12C26:
         BLS     L12C7C
         LBRA    L12C92
 L12C5A:
-        LDX     #Tab2D_1ED4
+        LDX     #OverboostCutLimit2WgFault
         LDAA    $0C4C
         JSR     Lookup2D
         CMPA    $0DD0,Z
@@ -7991,42 +7991,42 @@ L162BC:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_162C0 ($162C0)
+; BoostControl ($162C0)
 ; Called from: EquipmentInit
 ;---------------------------------------------------------------------------------------------------
-Sub_162C0:
+BoostControl:
         BRCLR   >EngineStateFlags,Z,#$80,L162F0          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
         JSR     Sub_16732
         BRSET   $0934,Z,#$01,L162F0
-        JSR     Sub_166A2
+        JSR     BoostTimeCount
         JSR     Sub_167FA
-        JSR     Sub_162F2
-        BRSET   $0DCD,Z,#$FF,L162E8
-        JSR     Sub_164E0
+        JSR     BoostTargetCalc
+        BRSET   >BoostControlActive,Z,#$FF,L162E8
+        JSR     BoostControlStartCheck
         BRA     L162EC
 L162E8:
-        JSR     Sub_1646E
+        JSR     BoostControlStopCheck
 L162EC:
-        JSR     Sub_16812
+        JSR     BoostDutyCalc
 L162F0:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_162F2 ($162F2)
-; Called from: Sub_162C0
+; BoostTargetCalc ($162F2)
+; Called from: BoostControl
 ;---------------------------------------------------------------------------------------------------
-Sub_162F2:
+BoostTargetCalc:
         PSHM    D,E,X
         LDAA    <Baro,Z
-        LDX     #Tab2D_35A7
+        LDX     #BoostBaseBaro
         JSR     Lookup2D
         PSHA
         LDAA    <Baro,Z
-        LDX     #Tab2D_35BD
+        LDX     #BoostBaroRpm
         JSR     Lookup2D
         PSHA
         LDAA    >EngineRpm,Z
-        LDX     #Tab2D_35C5
+        LDX     #BoostRpmFactor
         JSR     Lookup2D
         PULB
         MUL
@@ -8044,7 +8044,7 @@ L16326:
         DECB
         TDE
         LDAA    E,Y
-        LDX     #Tab2D_35CF
+        LDX     #BoostCylinderTerm
         JSR     Lookup2D
         PULA
         SBA
@@ -8052,7 +8052,7 @@ L16326:
         CLRA
 L1634A:
         PSHA
-        BSR     Sub_163B2
+        BSR     BoostLimitCalc
         PULB
         ABA
         BCC     L16356
@@ -8064,7 +8064,7 @@ L16356:
         BCC     L16362
         CLRA
 L16362:
-        LDX     #Tab2D_35D9
+        LDX     #BoostThrottleFactor
         JSR     Lookup2D
         ADDB    #$01
         PULA
@@ -8076,20 +8076,20 @@ L16372:
         BCC     L1637A
         LDAA    #$FF
 L1637A:
-        STAA    $0DD8,Z
+        STAA    >BoostTargetMap,Z
         PULM    X,E,D
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_16382 ($16382)
-; Called from: Sub_163B2
+; BoostLimitSpeed ($16382)
+; Called from: BoostLimitCalc
 ;---------------------------------------------------------------------------------------------------
-Sub_16382:
-        LDX     #Tab2D_35E3
+BoostLimitSpeed:
+        LDX     #BoostAllowSpeedAlt
         BRSET   >FieldDuty,Z,#$40,L1639A
-        LDX     #Tab2D_35EB
+        LDX     #BoostAllowSpeed
         BRCLR   >FaultSet0D,Z,#$01,L1639A                ; bit 0: P1698
-        LDX     #Tab2D_35F3
+        LDX     #BoostAllowSpeedNoTcm
 L1639A:
         LDD     >VehicleSpeedRaw,Z
         LSRD
@@ -8103,16 +8103,16 @@ L1639A:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_163B2 ($163B2)
-; Called from: Sub_162F2
+; BoostLimitCalc ($163B2)
+; Called from: BoostTargetCalc
 ;---------------------------------------------------------------------------------------------------
-Sub_163B2:
+BoostLimitCalc:
         PSHM    E,X,Y
         LDAA    #$FF
         PSHA
         TSY
         LDAA    >EngineRpm,Z
-        LDX     #Tab2D_3663
+        LDX     #BoostKnockGain
         JSR     Lookup2D
         PSHB
         TZX
@@ -8123,9 +8123,9 @@ Sub_163B2:
         PULB
         MUL
         PSHA
-        LDX     #Tab2D_35FB
+        LDX     #BoostAllowRpm
         BRCLR   >BusMsg02Value,Z,#$40,L163EA
-        LDX     #Tab2D_3617
+        LDX     #BoostAllowRpmAlt
 L163EA:
         LDAA    >EngineRpm,Z
         JSR     Lookup2D
@@ -8134,44 +8134,44 @@ L163EA:
         BCC     L163FA
         CLRA
 L163FA:
-        JSR     Sub_16466
-        LDX     #Tab2D_3633
-        LDAA    $0DD3,Z
+        JSR     BoostLimitMin
+        LDX     #BoostAllowTime
+        LDAA    >BoostTime,Z
         JSR     Lookup2D
-        JSR     Sub_16466
+        JSR     BoostLimitMin
         BRCLR   >FaultSet06,Z,#$08,L1641C                ; bit 3: P0325
         LDAA    $35A3
-        JSR     Sub_16466
+        JSR     BoostLimitMin
 L1641C:
-        LDX     #Tab2D_363B
+        LDX     #BoostAllowCoolant
         LDAA    >CoolantTemp,Z
         JSR     Lookup2D
-        JSR     Sub_16466
-        LDX     #Tab2D_364D
+        JSR     BoostLimitMin
+        LDX     #BoostAllowAirTemp
         LDAA    >AirTemp,Z
         JSR     Lookup2D
-        JSR     Sub_16466
+        JSR     BoostLimitMin
         BRSET   >ThrottleState,Z,#$40,L16458             ; bit 6: wide-open throttle (DetectWot)
-        LDX     #Tab2D_3659
+        LDX     #BoostAllowThrottle
         LDAA    >Throttle,Z
         SUBA    <ThrottleClosed,Z
         BCC     L16450
         CLRA
 L16450:
         JSR     Lookup2D
-        JSR     Sub_16466
+        JSR     BoostLimitMin
 L16458:
-        JSR     Sub_16382
-        JSR     Sub_16466
+        JSR     BoostLimitSpeed
+        JSR     BoostLimitMin
         PULA
         PULM    Y,X,E
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_16466 ($16466)
-; Called from: Sub_163B2 (7 calls)
+; BoostLimitMin ($16466)
+; Called from: BoostLimitCalc (7 calls)
 ;---------------------------------------------------------------------------------------------------
-Sub_16466:
+BoostLimitMin:
         CMPA    $00,Y
         BCC     L1646C
         STAA    $00,Y
@@ -8179,10 +8179,10 @@ L1646C:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_1646E ($1646E)
-; Called from: Sub_162C0
+; BoostControlStopCheck ($1646E)
+; Called from: BoostControl
 ;---------------------------------------------------------------------------------------------------
-Sub_1646E:
+BoostControlStopCheck:
         BRSET   >FaultSet00,Z,#$20,L164D6                ; bit 5: P0243
         LDAA    >FaultSet05,Z
         ANDA    #$30
@@ -8192,7 +8192,7 @@ Sub_1646E:
         BCC     L16486
         LDAA    #$FF
 L16486:
-        CMPA    $0DD8,Z
+        CMPA    >BoostTargetMap,Z
         BCC     L164D6
         LDAA    >ThrottleState,Z
         BITA    #$01
@@ -8208,16 +8208,16 @@ L164A4:
         BITA    #$40
         BNE     L164DE
         LDAA    >EngineRpm,Z
-        LDX     #Tab2D_3672
+        LDX     #BoostControlMapOffset
         JSR     Lookup2D
-        STAA    $0DE3,Z
+        STAA    >BoostMapOffsetWork,Z
         TAB
         LDAA    <Baro,Z
         SBA
         BCC     L164C2
         CLRA
 L164C2:
-        STAA    $0DE4,Z
+        STAA    >BoostControlMapMin,Z
         SUBA    $366B
         BCC     L164CE
         CLRA
@@ -8226,16 +8226,16 @@ L164CE:
         BHI     L164D6
         RTS
 L164D6:
-        BCLR    $0DCD,Z,#$FF
+        BCLR    >BoostControlActive,Z,#$FF
         CLRW    $0DCE,Z
 L164DE:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_164E0 ($164E0)
-; Called from: Sub_162C0
+; BoostControlStartCheck ($164E0)
+; Called from: BoostControl
 ;---------------------------------------------------------------------------------------------------
-Sub_164E0:
+BoostControlStartCheck:
         LDAA    >FaultSet05,Z
         ANDA    #$30
         BNE     L16538
@@ -8246,24 +8246,24 @@ Sub_164E0:
         BCC     L164FE
         LDAA    #$FF
 L164FE:
-        CMPA    $0DD8,Z
+        CMPA    >BoostTargetMap,Z
         BHI     L16538
         BRSET   >ThrottleState,Z,#$40,L1652E             ; bit 6: wide-open throttle (DetectWot)
         LDAA    >EngineRpm,Z
-        LDX     #Tab2D_3672
+        LDX     #BoostControlMapOffset
         JSR     Lookup2D
-        STAA    $0DE3,Z
+        STAA    >BoostMapOffsetWork,Z
         TAB
         LDAA    <Baro,Z
         SBA
         BCC     L16524
         CLRA
 L16524:
-        STAA    $0DE4,Z
+        STAA    >BoostControlMapMin,Z
         CMPA    >Map,Z
         BHI     L16538
 L1652E:
-        BSET    $0DCD,Z,#$FF
+        BSET    >BoostControlActive,Z,#$FF
         LDAA    #$01
         STAA    $0DDA,Z
 L16538:
@@ -8280,12 +8280,12 @@ Sub_1653A:
         CLR     $0DD9,Z
         LDAA    #$03
         STAA    $0DE9,Z
-        BCLR    $0DCD,Z,#$FF
+        BCLR    >BoostControlActive,Z,#$FF
         LDAA    $391B
         STAA    $0DDA,Z
         LDAA    $35A4
         STAA    $0DD2,Z
-        CLR     $0DD3,Z
+        CLR     >BoostTime,Z
         CLR     $0934,Z
         CLRW    $0DCE,Z
         CLR     $0DD7,Z
@@ -8308,13 +8308,13 @@ L16588:
 
 ;---------------------------------------------------------------------------------------------------
 ; Sub_1659A ($1659A)
-; Called from: Sub_16812 (2 calls)
+; Called from: BoostDutyCalc (2 calls)
 ;---------------------------------------------------------------------------------------------------
 Sub_1659A:
         PSHMAC
         PSHM    E
         CLRA
-        LDAB    $0DD8,Z
+        LDAB    >BoostTargetMap,Z
         TDE
         LDAB    >Map,Z
         SDE
@@ -8391,7 +8391,7 @@ L16654:
         BPL     L1665C
         LDAB    #$9C
 L1665C:
-        STAB    $0DDF,Z
+        STAB    >BoostDutyAdjust,Z
         ADDB    #$80
         STAB    $0DE8,Z
         LDAB    $0DD5,Z
@@ -8404,7 +8404,7 @@ L1665C:
 
 ;---------------------------------------------------------------------------------------------------
 ; Sub_1667A ($1667A)
-; Called from: Sub_1653A, Sub_16812 (3 calls)
+; Called from: Sub_1653A, BoostDutyCalc (3 calls)
 ;---------------------------------------------------------------------------------------------------
 Sub_1667A:
         STAB    $0DDD,Z
@@ -8424,10 +8424,10 @@ L16698:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_166A2 ($166A2)
-; Called from: Sub_162C0
+; BoostTimeCount ($166A2)
+; Called from: BoostControl
 ;---------------------------------------------------------------------------------------------------
-Sub_166A2:
+BoostTimeCount:
         DEC     $0DD2,Z
         BNE     L166E0
         LDAA    $35A4
@@ -8442,16 +8442,16 @@ L166BA:
         LDAA    >EngineRpm,Z
         CMPA    $35A6
         BLS     L166E0
-        LDAA    $0DD3,Z
+        LDAA    >BoostTime,Z
         ADDA    #$01
         SBCA    #$00
         BRA     L166DC
 L166D4:
-        LDAA    $0DD3,Z
+        LDAA    >BoostTime,Z
         SUBA    #$01
         ADCA    #$00
 L166DC:
-        STAA    $0DD3,Z
+        STAA    >BoostTime,Z
 L166E0:
         RTS
 
@@ -8491,7 +8491,7 @@ L16730:
 
 ;---------------------------------------------------------------------------------------------------
 ; Sub_16732 ($16732)
-; Called from: Sub_162C0
+; Called from: BoostControl
 ;---------------------------------------------------------------------------------------------------
 Sub_16732:
         BRCLR   $467E,#$80,L16750
@@ -8521,7 +8521,7 @@ L16760:
 L16770:
         CMPA    $3914
         BLS     L167DE
-        LDAA    $0DD8,Z
+        LDAA    >BoostTargetMap,Z
         CMPA    $3913
         BLS     L167DE
         TST     $0DD5,Z
@@ -8579,7 +8579,7 @@ L167F2:
 
 ;---------------------------------------------------------------------------------------------------
 ; Sub_167FA ($167FA)
-; Called from: Sub_162C0
+; Called from: BoostControl
 ;---------------------------------------------------------------------------------------------------
 Sub_167FA:
         LDAA    $366D
@@ -8592,31 +8592,31 @@ L1680C:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_16812 ($16812)
-; Called from: Sub_162C0
+; BoostDutyCalc ($16812)
+; Called from: BoostControl
 ;---------------------------------------------------------------------------------------------------
-Sub_16812:
-        BRCLR   $0DCD,Z,#$FF,L168E2
+BoostDutyCalc:
+        BRCLR   >BoostControlActive,Z,#$FF,L168E2
         BRCLR   >ThrottleState,Z,#$80,L168D8             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         DEC     $0DDA,Z
         LBNE    L168F0
         LDAA    $391B
         STAA    $0DDA,Z
-        LDAA    $0DD8,Z
-        LDX     #Tab2D_367E
+        LDAA    >BoostTargetMap,Z
+        LDX     #BoostDutyTargetScale
         JSR     Lookup2D
-        LDX     #Tab3D_36A2
+        LDX     #BoostDutyWot
         BRSET   >ThrottleState,Z,#$40,L16848             ; bit 6: wide-open throttle (DetectWot)
-        LDX     #Tab3D_37D7
+        LDX     #BoostDuty
 L16848:
         LDAB    >EngineRpm,Z
         JSR     Lookup3D
-        STAB    $0DE2,Z
+        STAB    >BoostDutyWork,Z
         LDAA    >AirTemp,Z
-        LDX     #Tab2D_368A
+        LDX     #BoostDutyAirTemp
         JSR     Lookup2D
-        STAA    $0DE0,Z
-        LDAB    $0DE2,Z
+        STAA    >BoostDutyAirFactor,Z
+        LDAB    >BoostDutyWork,Z
         MUL
         LDAB    #$02
         MUL
@@ -8627,12 +8627,12 @@ L16848:
 L16876:
         LDAB    #$C8
 L16878:
-        STAB    $0DE2,Z
+        STAB    >BoostDutyWork,Z
         LDAA    <Baro,Z
-        LDX     #Tab2D_3696
+        LDX     #BoostDutyBaro
         JSR     Lookup2D
-        STAA    $0DE1,Z
-        LDAB    $0DE2,Z
+        STAA    >BoostDutyBaroFactor,Z
+        LDAB    >BoostDutyWork,Z
         MUL
         LDAB    #$02
         MUL
@@ -8643,17 +8643,17 @@ L16878:
 L1689C:
         LDAB    #$C8
 L1689E:
-        STAB    $0DE2,Z
+        STAB    >BoostDutyWork,Z
         BRCLR   >FaultSet01,Z,#$80,L168B0                ; bit 7: P0234
         SUBB    $3671
         BCC     L168B0
         CLRB
 L168B0:
-        STAB    $0DDE,Z
+        STAB    >BoostDutyFeedForward,Z
         CLRA
         TDE
         JSR     Sub_1659A
-        LDAB    $0DDF,Z
+        LDAB    >BoostDutyAdjust,Z
         SXT
         ADE
         TED
@@ -8672,8 +8672,8 @@ L168E2:
         CLRB
 L168E4:
         JSR     Sub_1667A
-        CLR     $0DDE,Z
-        CLR     $0DDF,Z
+        CLR     >BoostDutyFeedForward,Z
+        CLR     >BoostDutyAdjust,Z
 L168F0:
         RTS
 
@@ -15303,7 +15303,7 @@ L1D016:
         STAA    >SparkTermAfterStart,Z
         JSR     SparkHook
         STAA    >SparkTermHook,Z
-        JSR     Sub_1F13E
+        JSR     KnockExtraRetard
         STAA    $0405,Z
         JSR     SurgeControl
         STAA    >SparkTermSurge,Z
@@ -15346,7 +15346,7 @@ L1D094:
         LDAB    >SparkTermSurge,Z
         SXT
         ADE
-        LDAB    $0F58,Z
+        LDAB    >AcReleaseSparkTime,Z
         SXT
         ADE
         LDAB    >AcSparkWork,Z
@@ -15420,10 +15420,10 @@ L1D184:
 L1D18A:
         CLR     $02,Y
         LDAA    >Map,Z
-        LDX     #Tab2D_2F39
-        CMPA    $13DB
-        BCS     L1D19E
         LDX     #AirTempSparkMap
+        CMPA    >MapBoostSplit
+        BCS     L1D19E
+        LDX     #AirTempSparkMapBoost
 L1D19E:
         JSR     Lookup2D
         BPL     L1D1A8
@@ -15447,16 +15447,16 @@ L1D1B8:
 L1D1CE:
         CLR     $02,Y
         LDAA    >Map,Z
-        CMPA    $13DB
+        CMPA    >MapBoostSplit
         BCS     L1D1E8
-        LDX     #Tab2D_0A36
+        LDX     #AirTempSparkMapScaleBoost
         JSR     Lookup2D
-        LDX     #Tab3D_2566
+        LDX     #AirTempSparkMapRpmBoost
         BRA     L1D1F4
 L1D1E8:
-        LDX     #Tab2D_096A
+        LDX     #AirTempSparkMapScale
         JSR     Lookup2D
-        LDX     #Tab3D_252D
+        LDX     #AirTempSparkMapRpm
 L1D1F4:
         LDAB    >EngineRpm,Z
         JSR     Lookup3D
@@ -15541,14 +15541,14 @@ L1D2AC:
         BRSET   >FuelModeFlags,Z,#$20,L1D2EA             ; bit 5: WOT mode: set by DetectWot once the WOT delay (WotFlagTimer) has passed; selects the WOT fuel constants and tables (CalcFuelPulse) and WOT spark (CalcBaseSpark); closed loop and learning stay off
         BCLR    >SparkFlags2,Z,#$10                      ; bit 4: base spark limited by the value at CalcBaseD3E (CalcBaseSpark)
         CLR     >SparkTrim1,Z
-        LDX     #$20CA
+        LDX     #PartThrottleSpark
         TXY
-        LDX     #Tab2D_0872
+        LDX     #PartThrottleMapScale
         LDAA    >Map,Z
-        CMPA    $13DB
+        CMPA    >MapBoostSplit
         BCS     L1D2D6
-        LDX     #Tab2D_0A06
-        LDY     #$21FF
+        LDX     #PartThrottleMapScaleBoost
+        LDY     #PartThrottleSparkBoost
 L1D2D6:
         JSR     Lookup2D
         LDAB    >EngineRpm,Z
@@ -15557,14 +15557,14 @@ L1D2D6:
         STAA    >CalcBaseD3E,Z
         BRA     L1D35C
 L1D2EA:
-        LDX     #$26A7
+        LDX     #WotSpark
         TXY
-        LDX     #Tab2D_087E
-        LDAA    >Map,Z
-        CMPA    $13DB
-        BCS     L1D306
         LDX     #WotMapScale
-        LDY     #$2754
+        LDAA    >Map,Z
+        CMPA    >MapBoostSplit
+        BCS     L1D306
+        LDX     #WotMapScaleBoost
+        LDY     #WotSparkBoost
 L1D306:
         JSR     Lookup2D
         LDAB    >EngineRpm,Z
@@ -15847,13 +15847,13 @@ L1D5F4:
 ; Called from: AfterStartSpark (3 calls)
 ;---------------------------------------------------------------------------------------------------
 AfterStartSparkLookup:
-        LDX     #Tab2D_0976
+        LDX     #AfterStartSparkMapScale
         LDAA    >Map,Z
-        CMPA    $13DB
+        CMPA    >MapBoostSplit
         BCS     L1D612
-        LDX     #Tab2D_0A1E
+        LDX     #AfterStartSparkMapScaleBoost
         JSR     Lookup2D
-        LDX     #Tab3D_2624
+        LDX     #AfterStartSparkMapRpmBoost
         BRA     L1D61A
 L1D612:
         JSR     Lookup2D
@@ -16078,15 +16078,15 @@ CoolantSparkCalc:
 L1D864:
         LDX     #CoolantSparkMapScale
         LDAA    >Map,Z
-        CMPA    $13DB
+        CMPA    >MapBoostSplit
         BCS     L1D880
-        LDX     #Tab2D_0A42
+        LDX     #CoolantSparkMapScaleBoost
         JSR     Lookup2D
-        LDX     #Tab3D_24C6
+        LDX     #CoolantSparkMapBoost
         BRA     L1D888
 L1D880:
         JSR     Lookup2D
-        LDX     #Tab3D_2469
+        LDX     #CoolantSparkMap
 L1D888:
         LDAB    >CoolantTemp,Z
         JSR     Lookup3D
@@ -16110,9 +16110,9 @@ AcSparkRate:
         LDAB    #$FF
 L1D8AE:
         TBA
-        LDX     #Tab2D_2A6A
+        LDX     #AcSparkRateDown
         BRCLR   >ControlFlags943,Z,#$01,L1D8CC           ; bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
-        LDX     #Tab2D_2A76
+        LDX     #AcSparkRateDownAcOn
         BRA     L1D8CC
 L1D8C0:
         TSTA
@@ -16120,13 +16120,13 @@ L1D8C0:
         LDAB    #$FF
 L1D8C6:
         TBA
-        LDX     #Tab2D_2A5E
+        LDX     #AcSparkRateUp
 L1D8CC:
         JSR     Lookup2D
         PSHA
         TSTA
         BMI     L1D8EC
-        LDX     #Tab2D_2AB0
+        LDX     #AcSparkMapLimit
         LDAA    >Map,Z
         JSR     Lookup2D
         PULB
@@ -16135,7 +16135,7 @@ L1D8CC:
         TAB
         BRA     L1D900
 L1D8EC:
-        LDX     #Tab2D_2A82
+        LDX     #AcSparkMapLimitNeg
         LDAA    >Map,Z
         JSR     Lookup2D
         PULB
@@ -16183,25 +16183,25 @@ L1D95C:
         BNE     L1D9D0
         BRSET   >Options0331,#$80,L1D988                 ; bit 7: A/C pressure sensor fitted, not a switch (AcPressureSensor): idle A/C steps, clutch, cut and fan
         LDAA    >IacLearned,Z
-        LDX     #Tab2D_2AA4
+        LDX     #AcEngageSparkHoldIac
         BRA     L1D990
 L1D988:
         LDAA    >AcSensor,Z
-        LDX     #Tab2D_2A98
+        LDX     #AcEngageSparkHoldSensor
 L1D990:
         JSR     Lookup2D
         STAA    <Scratch2,Z
-        LDX     #Tab2D_0872
+        LDX     #PartThrottleMapScale
         LDAA    >Map,Z
-        CMPA    $13DB
+        CMPA    >MapBoostSplit
         BCS     L1D9B2
-        LDX     #Tab2D_0A06
+        LDX     #PartThrottleMapScaleBoost
         JSR     Lookup2D
-        LDX     #Tab3D_2B41
+        LDX     #AcEngageSparkHoldMapRpmBoost
         BRA     L1D9BA
 L1D9B2:
         JSR     Lookup2D
-        LDX     #Tab3D_2B20
+        LDX     #AcEngageSparkHoldMapRpm
 L1D9BA:
         LDAB    >EngineRpm,Z
         JSR     Lookup3D
@@ -16243,29 +16243,29 @@ L1DA16:
         CLR     $0D4D,Z
         BCLR    >IacAcFlags,Z,#$C0                       ; bit 7: A/C clutch spark hold during a shift step (AcClutchSpark); bit 6: A/C clutch spark hold time reached (AcClutchSpark)
         LDAA    >Map,Z
-        LDX     #Tab2D_0872
-        CMPA    $13DB
+        LDX     #PartThrottleMapScale
+        CMPA    >MapBoostSplit
         BCS     L1DA48
-        LDX     #Tab2D_0A06
+        LDX     #PartThrottleMapScaleBoost
         JSR     Lookup2D
-        LDX     #Tab3D_2ADE
+        LDX     #AcReleaseSparkTimeMapRpmBoost
         BRA     L1DA50
 L1DA48:
         JSR     Lookup2D
-        LDX     #Tab3D_2AFF
+        LDX     #AcReleaseSparkTimeMapRpm
 L1DA50:
         LDAB    >EngineRpm,Z
         JSR     Lookup3D
-        STAA    $0F58,Z
+        STAA    >AcReleaseSparkTime,Z
         BRA     L1DA88
 L1DA5E:
-        LDAA    $0F58,Z
+        LDAA    >AcReleaseSparkTime,Z
         BEQ     L1DA88
         DECA
-        STAA    $0F58,Z
+        STAA    >AcReleaseSparkTime,Z
         BRA     L1DA88
 L1DA6C:
-        CLR     $0F58,Z
+        CLR     >AcReleaseSparkTime,Z
         CLR     $0F59,Z
         CLR     >AcSparkWindow,Z
         CLR     >AcClutchSparkHoldTime,Z
@@ -16289,10 +16289,10 @@ EgrSparkCalc:
         BCC     L1DAA6
         LDAA    #$FF
 L1DAA6:
-        LDX     #Tab2D_0872
-        CMPA    $13DB
+        LDX     #PartThrottleMapScale
+        CMPA    >MapBoostSplit
         BCS     L1DAB4
-        LDX     #Tab2D_0A06
+        LDX     #PartThrottleMapScaleBoost
 L1DAB4:
         JSR     Lookup2D
         LDAB    >EngineRpm,Z
@@ -16357,10 +16357,10 @@ L1DB48:
         JSR     Lookup2D
         STAA    $02,Y
         LDAA    >Map,Z
-        LDX     #Tab2D_0872
-        CMPA    $13DB
+        LDX     #PartThrottleMapScale
+        CMPA    >MapBoostSplit
         BCS     L1DB64
-        LDX     #Tab2D_0A06
+        LDX     #PartThrottleMapScaleBoost
 L1DB64:
         JSR     Lookup2D
         LDAB    >EngineRpm,Z
@@ -16833,10 +16833,10 @@ L1E000:
         JMP     L1E1CC
 L1E016:
         LDAA    >Map,Z
-        LDX     #Tab2D_0982
-        CMPA    $13DB
-        BCS     L1E028
         LDX     #SurgeMapScale
+        CMPA    >MapBoostSplit
+        BCS     L1E028
+        LDX     #SurgeMapScaleBoost
 L1E028:
         JSR     Lookup2D
         STAA    <Scratch6,Z
@@ -17879,16 +17879,16 @@ L1F13C:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_1F13E ($1F13E)
+; KnockExtraRetard ($1F13E)
 ; Called from: CalcSpark
 ;---------------------------------------------------------------------------------------------------
-Sub_1F13E:
+KnockExtraRetard:
         CLRA
         LDAB    >Map,Z
         CMPB    $2D33
         BLS     L1F156
         LDAA    >VehicleSpeedRaw,Z
-        LDX     #Tab2D_2D5D
+        LDX     #KnockExtraRetardSpeed
         JSR     Lookup2D
 L1F156:
         PSHA
@@ -17924,7 +17924,7 @@ L1F180:
         LDAB    #$FF
 L1F1AE:
         TBA
-        LDX     #Tab2D_2D69
+        LDX     #KnockExtraRetardLoad
         JSR     Lookup2D
         BRA     L1F1CE
 L1F1BA:
@@ -17966,17 +17966,17 @@ KnockRetardCalc:
         TSTA
         BEQ     L1F23C
         PSHA
-        LDX     #Tab2D_099A
+        LDX     #KnockRetardMapScale
         LDAA    >Map,Z
-        CMPA    $13DB
+        CMPA    >MapBoostSplit
         BCS     L1F226
-        LDX     #Tab2D_0A4E
+        LDX     #KnockRetardMapScaleBoost
         JSR     Lookup2D
-        LDX     #Tab3D_2DF0
+        LDX     #KnockRetardLimitBoost
         BRA     L1F22E
 L1F226:
         JSR     Lookup2D
-        LDX     #Tab3D_2D93
+        LDX     #KnockRetardLimit
 L1F22E:
         LDAB    >EngineRpm,Z
         JSR     Lookup3D
@@ -18095,9 +18095,9 @@ KnockRetardMaxCalc:
 L1F328:
         LDX     #KnockRetardMaxMap
         LDAA    >Map,Z
-        CMPA    $13DB
+        CMPA    >MapBoostSplit
         BCS     L1F33A
-        LDX     #Tab2D_2D75
+        LDX     #KnockRetardMaxMapBoost
 L1F33A:
         JSR     Lookup2D
         BRA     L1F348

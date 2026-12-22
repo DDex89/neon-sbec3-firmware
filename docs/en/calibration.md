@@ -58,6 +58,17 @@ set by `LDY #base` in a loop or passed by the caller), or stored by the caller (
 candidates are kept only when the bytes look like a 2D table header (1-32 points, flags $00, $20 or
 $80, clear of code). Inputs then show as `?`.
 
+A table can also be passed in Y and moved to X by `TYX` right before the lookup. 05032017AA does this for
+its four base spark maps (`LDX #map; TXY; LDX #scale; ...; LDY #map2; JSR Lookup2D; ...; TYX; JSR Lookup3D`).
+The walk follows Y back through calls to the lookup routines, which keep Y.
+
+**05032017AA (2.4 turbo): vacuum and boost tables.** Almost every MAP-indexed fuel and spark lookup
+compares Map with `MapBoostSplit` ($13DB). Below it, the code uses the table that matches 05293190AC.
+At or above it, the code uses a second scale and table, named with the suffix `Boost`. The boost
+control (`BoostControl`) builds the target `BoostTargetMap` from Baro plus a base and the smallest
+`BoostAllow...` value. It then sets the wastegate solenoid duty from `BoostDuty`/`BoostDutyWot` with
+air temperature and Baro factors.
+
 The signed flag ($FF) makes the values two's complement; the source shows them as negative decimals.
 
 ## Units

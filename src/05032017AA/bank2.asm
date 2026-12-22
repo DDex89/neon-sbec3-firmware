@@ -1962,7 +1962,7 @@ L219A6:
         BRCLR   >EngineStateFlags,Z,#$80,L21B80          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
         BRSET   >ThrottleState,Z,#$80,L219DE             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         LDAA    <Baro,Z
-        CMPA    $0DD8,Z
+        CMPA    >BoostTargetMap,Z
         BCS     L219DE
         LDAA    >Map,Z
         CMPA    <Scratch0,Z
@@ -2029,7 +2029,7 @@ L21A62:
         CMPA    >Map,Z
         BCS     L21A94
         LDAA    <Baro,Z
-        CMPA    $0DD8,Z
+        CMPA    >BoostTargetMap,Z
         BCS     L21ACC
         BRSET   >ThrottleState,Z,#$80,L21ACC             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         LDAA    >VehicleSpeed,Z
@@ -2090,7 +2090,7 @@ L21B1C:
         CMPA    >LimpMapSpeedMax
         BCC     L21B56
         LDAA    <Baro,Z
-        CMPA    $0DD8,Z
+        CMPA    >BoostTargetMap,Z
         BCS     L21B52
         LDAA    >Map,Z
         CMPA    <Scratch0,Z
@@ -2476,7 +2476,7 @@ L21F00:
 ;---------------------------------------------------------------------------------------------------
 MapCircuitCheck:
         LDAA    <Baro,Z
-        CMPA    $0DD8,Z
+        CMPA    >BoostTargetMap,Z
         BCS     L21F4E
         LDAA    >ThrottleAboveClosed,Z
         CMPA    >MapRationalThrottleMax
@@ -5961,7 +5961,7 @@ MonitorFlagsClear:
 
 ;---------------------------------------------------------------------------------------------------
 ; ReportFault ($245D6)
-; Called from: BusTimeoutCheck, Sub_12BDC, Sub_16732, ObdFaultProcess, ChecksumCheck, VacuumLeakMonitor, OutputDriverCheck, ChargeLowMonitor and 41 more routines (59 calls)
+; Called from: BusTimeoutCheck, OverboostCutCheck, Sub_16732, ObdFaultProcess, ChecksumCheck, VacuumLeakMonitor, OutputDriverCheck, ChargeLowMonitor and 41 more routines (59 calls)
 ;---------------------------------------------------------------------------------------------------
 ReportFault:
         PSHM    D,E,X,Y,K
@@ -12980,7 +12980,7 @@ L2C1DC:
         LDAA    >BatteryTempRaw,Z
         LDAB    >AirTempRaw,Z
         STAA    >BatteryTempRaw,Z
-        JSR     Sub_2C67A
+        JSR     BatteryTempConvert
         RTS
 
 ;---------------------------------------------------------------------------------------------------
@@ -13402,15 +13402,15 @@ L2C678:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_2C67A ($2C67A)
+; BatteryTempConvert ($2C67A)
 ; Called from: Reset, ReadAnalogInputs
 ;---------------------------------------------------------------------------------------------------
-Sub_2C67A:
+BatteryTempConvert:
         PSHM    D
         LDAA    >BatteryTempRaw,Z
-        LDX     #Tab2D_7065
+        LDX     #BatteryTempCurve
         BRCLR   >Options0330,#$04,L2C68E                 ; bit 2: alternative battery temperature curve (BattTempCurveAlt)
-        LDX     #Tab2D_707B
+        LDX     #BatteryTempCurveAlt
 L2C68E:
         JSR     Lookup2D
         CLRB
@@ -13931,7 +13931,7 @@ L2CC26:
 ;---------------------------------------------------------------------------------------------------
 MapHighBusFlag:
         LDAA    <Baro,Z
-        CMPA    $0DD8,Z
+        CMPA    >BoostTargetMap,Z
         BCS     L2CC58
         LDX     #MapHighThresholdBaro
         JSR     Lookup2D
@@ -15474,7 +15474,7 @@ L2DBCA:
         BRCLR   >ADCSTAT_L,Z,#$01,L2DBCA                 ; bit 0: CCF0: ADC conversion 0 complete
         LDAA    >RJURR0_L,Z
         STAA    >MapRaw,Z
-        LDAB    $0DD8,Z
+        LDAB    >BoostTargetMap,Z
         CMPB    <Baro,Z
         BHI     L2DC02
         LDAB    >EngineRpm,Z

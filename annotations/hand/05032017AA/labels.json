@@ -1,5 +1,17 @@
 {
  "_comment": "Hand annotations for 05032017AA (owner decision 2026-12-21): names proven by code-identical routines against 05293190AC (aligned operands, see docs/en/stock-128k-symbol-review.md). Overrides the carried names; tools/port.py applies them.",
  "0C4A4": "DelayLoop",
- "12AE6": "StartPulseCurrent"
+ "12AE6": "StartPulseCurrent",
+ "162C0": "BoostControl",
+ "162F2": "BoostTargetCalc",
+ "163B2": "BoostLimitCalc",
+ "16382": "BoostLimitSpeed",
+ "16466": "BoostLimitMin",
+ "1646E": "BoostControlStopCheck",
+ "164E0": "BoostControlStartCheck",
+ "166A2": "BoostTimeCount",
+ "16812": "BoostDutyCalc",
+ "12BDC": "OverboostCutCheck",
+ "1F13E": "KnockExtraRetard",
+ "2C67A": "BatteryTempConvert"
 }

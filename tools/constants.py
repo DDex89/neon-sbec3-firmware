@@ -45,7 +45,8 @@ WORDNAME = {"EngineRpm": "Rpm", "SegmentRpm": "SegRpm", "CoolantTemp": "Coolant"
             "BatteryVolts": "Volts", "ManifoldVacuum": "Vacuum", "Count3s": "Time", "MainLoopCounter": "Loop"}
 CAT_PREFIX = {"Fuel": "Fuel", "Idle": "Idle", "Spark": "Spark", "Knock": "Knock", "Diagnostics": "Diag",
               "Sensors": "Sensor", "EVAP purge": "Purge", "Speed control": "SpeedCtl", "EGR": "Egr",
-              "Closed loop": "O2", "Cooling fan": "Fan", "A/C": "Ac", "Other": "Cal", "Startup": "Start"}
+              "Closed loop": "O2", "Cooling fan": "Fan", "A/C": "Ac", "Other": "Cal", "Startup": "Start",
+              "Boost": "Boost"}
 
 
 def words(name):
