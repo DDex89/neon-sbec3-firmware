@@ -10644,7 +10644,7 @@ L17442:
 ;---------------------------------------------------------------------------------------------------
 O2HeaterMonitor:
         BRCLR   >Options0329,#$02,L1756A                 ; bit 1: O2 heater monitor supported (O2HeaterMonitor)
-        BRCLR   $00AF,Z,#$80,L1756A
+        BRCLR   >MonStatusO2Heaters,Z,#$80,L1756A
         CLRB
         TBYK
         LDY     #CondList2D7D
@@ -10726,7 +10726,7 @@ L17572:
         BCLRW   >IoDriver6C,Z,#$1000
         ANDP    #$FF1F
         BSET    <O2HeaterWork,Z,#$80
-        BSET    $AF,Z,#$04
+        BSET    <MonStatusO2Heaters,Z,#$04
         BRCLR   >Options031E,#$80,L175F6                 ; bit 7: upstream O2 sensor 1 fitted (ClosedLoopManager, FuelSysTooRich1Monitor, FuelSysTooLean1Monitor, O2HeaterMonitor, PurgeCellTrimFilter)
         BRSET   >FaultSet05,Z,#$01,L175F6                ; bit 0: P0134
         BRSET   >FaultSet06,Z,#$40,L175F6                ; bit 6: P0132
@@ -10858,7 +10858,7 @@ L17750:
         CLRW    >SPCR2,Z
         JSR     QspiWaitIdle
         LDAA    $A3,Z
-        LDAB    $AF,Z
+        LDAB    <MonStatusO2Heaters,Z
         ANDB    #$FB
         BRSET   <MonStatusO2Heater,Z,#$02,L17770         ; bit 1: heater secondary condition group failed; prevents clearing sensor monitor enable bits at completion (O2HeaterMonitor)
         ANDB    #$7F
@@ -10870,7 +10870,7 @@ L17770:
         ORAB    #$08
 L1777A:
         ORAB    #$40
-        STAB    $AF,Z
+        STAB    <MonStatusO2Heaters,Z
 L1777E:
         LDX     #$3FC6
         JSR     PowerInputHold
@@ -22698,7 +22698,7 @@ MonitorFlagsClear:
         CLR     <MonStatusO2Resp1,Z
         CLR     <MonStatusO2Resp2,Z
         CLR     <MonStatusLdp,Z
-        CLR     $AF,Z
+        CLR     <MonStatusO2Heaters,Z
         CLR     <MonStatusPurge,Z
         CLR     <MonStatusEgrFlow,Z
         CLR     <MonStatusMisfire,Z

@@ -261,10 +261,14 @@ IRQ и завершение полного кадра остаются откр�
     KnockMapThresholdRpm, $1F79 KnockNoiseFilterWeightRpm, $417E KnockSensorSignalMinRpm (были сдвинуты
     на одну таблицу: KnockNoiseLearnWeight, KnockSensorCheckRpm, KnockRetardMaxRpm) и RAM $059E
     KnockNoiseFilterWeight (было KnockNoiseLevel), $059F/$05A0 KnockNoiseUpperBound/LowerBound.
-  - MonStatusO2Sensor1/2 на C ($00BA/$00BB) остаются: таблица мониторов в ROM ставит их в строки 7/8 с
-    P0135/P0155, как MonStatusO2Sensor1/2 эталона. Проба сопоставила их с MonStatusO2Resp1/2 эталона
-    только потому, что AcClutchControl и ObdMonitorBits на C проверяют эти байты там, где эталон
-    проверяет байты монитора отклика.
+  - MonStatusO2Resp1/2 на C ($00BA/$00BB), исправлено в тот же день: собственная таблица мониторов OBD
+    семейства C ($1EE60, 13 строк) ставит их в строки 2/3 со строками неисправностей P0133/P0153, как
+    MonStatusO2Resp1/2 эталона, а AcClutchControl и ObdMonitorBits проверяют их так же, как эталон.
+    Первое решение оставило MonStatusO2Sensor1/2 из-за текстов битов, но эти тексты были перенесены из
+    эталона по имени, а не прочитаны из C. По той же таблице: $00B8/$00B9 — MonStatusCatBank1/2 (строки
+    0/1, P0420/P0432), а байт строки 7 (A/05269854 $00AF, B $00B7, C $00BC, на C было MonStatusO2Sensor4)
+    — MonStatusO2Heaters: у семейств на 128 КиБ одна строка монитора подогрева, у образов на 256 КиБ —
+    четыре (MonStatusO2Sensor1-4). $00B2 на 05269854 — MonStatusMisfire (строка 12), как на A.
   - IoDriver6E / IoOcChan0: на C $086E называлось IoOcChan0, а это IoDriver6E эталона (Reset пишет $2000,
     ChargeControl, Isr_PIT, HardwareCheck); $0824, который Reset очищает вместе с IoOcChan1-3, —
     IoOcChan0. Сверка той же последовательности сброса показала, что на A, B, C и 05269854 имя IoDriver6C

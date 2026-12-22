@@ -196,10 +196,15 @@ it (neon 3d8d8c2, 66102e9 and the family C commit after them):
     KnockMapThresholdRpm, $1F79 KnockNoiseFilterWeightRpm, $417E KnockSensorSignalMinRpm (they were one
     table off: KnockNoiseLearnWeight, KnockSensorCheckRpm, KnockRetardMaxRpm) and RAM $059E
     KnockNoiseFilterWeight (was KnockNoiseLevel), $059F/$05A0 KnockNoiseUpperBound/LowerBound.
-  - MonStatusO2Sensor1/2 on C ($00BA/$00BB) stay: the ROM monitor table puts them on rows 7/8 with
-    P0135/P0155, as the reference's MonStatusO2Sensor1/2. The probe paired them with the reference's
-    MonStatusO2Resp1/2 only because C's AcClutchControl and ObdMonitorBits test these bytes where the
-    reference tests the response monitor bytes.
+  - MonStatusO2Resp1/2 on C ($00BA/$00BB), corrected the same day: C's own OBD monitor table ($1EE60,
+    13 rows) puts them on rows 2/3 with the fault rows of P0133/P0153, as the reference's
+    MonStatusO2Resp1/2, and AcClutchControl and ObdMonitorBits test them as the reference tests those.
+    The first resolution kept MonStatusO2Sensor1/2 because of their bit texts, but those texts had been
+    carried from the reference by name, not read from C. Also from the table: $00B8/$00B9 are
+    MonStatusCatBank1/2 (rows 0/1, P0420/P0432), and the row 7 byte (A/05269854 $00AF, B $00B7, C $00BC,
+    was MonStatusO2Sensor4 on C) is MonStatusO2Heaters: the 128 KiB families have one heater monitor
+    row where the 256 KiB images have four (MonStatusO2Sensor1-4). 05269854 $00B2 is MonStatusMisfire
+    (row 12), as on A.
   - IoDriver6E / IoOcChan0: on C $086E was named IoOcChan0, but it is the reference's IoDriver6E
     (Reset writes $2000, ChargeControl, Isr_PIT, HardwareCheck); $0824, which Reset clears with
     IoOcChan1-3, is IoOcChan0. Checking the same reset sequence showed that A, B, C and 05269854 had

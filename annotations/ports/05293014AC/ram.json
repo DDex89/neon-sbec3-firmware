@@ -1016,5 +1016,6 @@
  "06C7": "O2SparkTrim2",
  "0850": "IoPurgePwmB",
  "086C": "IoDriver6C",
- "086E": "IoDriver6E"
+ "086E": "IoDriver6E",
+ "00B7": "MonStatusO2Heaters"
 }

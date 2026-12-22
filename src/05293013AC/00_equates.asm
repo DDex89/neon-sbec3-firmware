@@ -133,6 +133,7 @@ MonStatusO2Resp1 equ $00B5        ; $F80B5
 MonStatusO2Resp2 equ $00B6        ; $F80B6
 ;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 3) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
 ;                 bit 4: P0153 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+MonStatusO2Heaters equ $00B7        ; $F80B7
 MonStatusPurge   equ $00B8        ; $F80B8
 ;                 bit 7: purge flow monitor not passed yet (cleared on a pass by PurgeFlowTest); monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 4) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
 ;                 bit 6: purge flow monitor complete this drive cycle

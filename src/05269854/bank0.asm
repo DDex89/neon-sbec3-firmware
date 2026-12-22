@@ -11551,7 +11551,7 @@ L08C02:
 O2CrossCheck:
         BRCLR   >Options0326,#$20,L08CD4                 ; bit 5: O2CrossCheck option gate
         BRCLR   >EngineStateFlags,Z,#$80,L08CD4          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
-        LDAB    $00AF,Z
+        LDAB    >MonStatusO2Heaters,Z
         BITB    #$30
         LBNE    L08CD4
         LDY     #$8C04
@@ -11699,7 +11699,7 @@ L08D66:
         JSR     Lookup2D
         PULM    K,X
         BRSET   >Options0325,#$40,L08D92
-        BRCLR   $00AF,Z,#$20,L08D92
+        BRCLR   >MonStatusO2Heaters,Z,#$20,L08D92
         ADDA    $2586
         BCC     L08D92
         LDAA    #$FF

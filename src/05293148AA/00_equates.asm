@@ -244,15 +244,19 @@ LdpFlags2        equ $00B7        ; $F80B7
 ;                 bit 2: stroke time at or above LdpSealedStrokeTime2: system sealed (LDP state machine)
 ;                 bit 1: leak test step started (LDP state machine)
 ;                 bit 0: soak difference under LdpSoakDiffMax (LDP state machine); PurgeRampControl reads it
-MonStatusO2Sensor1 equ $00BA        ; $F80BA
-;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 7) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
-;                 bit 4: P0135 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
-MonStatusO2Sensor2 equ $00BB        ; $F80BB
-;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 8) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
-;                 bit 4: P0155 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
-MonStatusO2Sensor4 equ $00BC        ; $F80BC
-;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 10) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
-;                 bit 4: P0161 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+MonStatusCatBank1 equ $00B8        ; $F80B8
+;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 0) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
+;                 bit 4: P0420 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+MonStatusCatBank2 equ $00B9        ; $F80B9
+;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 1) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
+;                 bit 4: P0432 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+MonStatusO2Resp1 equ $00BA        ; $F80BA
+;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 2) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
+;                 bit 4: P0133 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+MonStatusO2Resp2 equ $00BB        ; $F80BB
+;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 3) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
+;                 bit 4: P0153 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+MonStatusO2Heaters equ $00BC        ; $F80BC
 MonStatusPurge   equ $00BD        ; $F80BD
 ;                 bit 7: purge flow monitor not passed yet (cleared on a pass by PurgeFlowTest); monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 4) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
 ;                 bit 6: purge flow monitor complete this drive cycle

@@ -32,6 +32,7 @@
  "008F": "FaultMem18",
  "0090": "FaultMem19",
  "00A4": "O2HeaterFlags",
+ "00AF": "MonStatusO2Heaters",
  "0138": "FaultSet05",
  "013B": "FaultSet08",
  "013F": "FaultSet0C",

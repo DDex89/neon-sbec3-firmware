@@ -7056,7 +7056,7 @@ BitCollectMaps:
         dc.b    $04,$1A,$04,$01                          ; out bit 0 <- EventSparkFlags & $04 (pairs with bit 6 (EventCorrections, EventSparkControl, SpeedDampControl))
 ; map 9 ($426E)
         dc.b    $00,$B9,$02,$80                          ; out bit 7 <- MonStatusEgrFlow & $02 (bit 1)
-        dc.b    $00,$B7,$02,$40                          ; out bit 6 <- $00B7,Z & $02 (bit 1)
+        dc.b    $00,$B7,$02,$40                          ; out bit 6 <- MonStatusO2Heaters & $02 (bit 1)
         dc.b    $00,$B5,$02,$20                          ; out bit 5 <- MonStatusO2Resp1 & $02 (bit 1)
         dc.b    $00,$00,$00,$10                          ; unused
         dc.b    $00,$00,$00,$08                          ; unused
@@ -13088,7 +13088,7 @@ L08CF0:
 O2CrossCheck:
         BRCLR   >Options0326,#$20,L08DC2                 ; bit 5: O2 cross check on (O2CrossCheck)
         BRCLR   >EngineStateFlags,Z,#$80,L08DC2          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
-        LDAB    $00B7,Z
+        LDAB    >MonStatusO2Heaters,Z
         BITB    #$30
         LBNE    L08DC2
         LDY     #$8CF2
@@ -13236,7 +13236,7 @@ L08E54:
         JSR     Lookup2D
         PULM    K,X
         BRSET   >Options0325,#$40,L08E80                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrOutputControl and others); clear in 05293013AC/14AC. In reviewed 05293013AC, ObdRequest has no direct Options0325 bit 6 entry gate
-        BRCLR   $00B7,Z,#$20,L08E80
+        BRCLR   >MonStatusO2Heaters,Z,#$20,L08E80
         ADDA    >O2ColdTrimHeaterAdder
         BCC     L08E80
         LDAA    #$FF

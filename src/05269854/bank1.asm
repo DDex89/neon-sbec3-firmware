@@ -10624,7 +10624,7 @@ L17442:
 ;---------------------------------------------------------------------------------------------------
 O2HeaterMonitor:
         BRCLR   >Options0329,#$02,L1756A                 ; bit 1: O2HeaterMonitor option gate
-        BRCLR   $00AF,Z,#$80,L1756A
+        BRCLR   >MonStatusO2Heaters,Z,#$80,L1756A
         CLRB
         TBYK
         LDY     #CondList2D7D
@@ -10706,7 +10706,7 @@ L17572:
         BCLRW   >IoDriver6C,Z,#$1000
         ANDP    #$FF1F
         BSET    <O2HeaterWork,Z,#$80
-        BSET    $AF,Z,#$04
+        BSET    <MonStatusO2Heaters,Z,#$04
         BRCLR   >Options031E,#$80,L175F6                 ; bit 7: First upstream oxygen channel configuration gate
         BRSET   >FaultSet05,Z,#$01,L175F6                ; bit 0: P0134
         BRSET   >FaultSet06,Z,#$40,L175F6                ; bit 6: P0132
@@ -10838,7 +10838,7 @@ L17750:
         CLRW    >SPCR2,Z
         JSR     QspiWaitIdle
         LDAA    $A3,Z
-        LDAB    $AF,Z
+        LDAB    <MonStatusO2Heaters,Z
         ANDB    #$FB
         BRSET   <MonStatusO2Heater,Z,#$02,L17770         ; bit 1: heater secondary condition group failed; prevents clearing sensor monitor enable bits at completion (O2HeaterMonitor)
         ANDB    #$7F
@@ -10850,7 +10850,7 @@ L17770:
         ORAB    #$08
 L1777A:
         ORAB    #$40
-        STAB    $AF,Z
+        STAB    <MonStatusO2Heaters,Z
 L1777E:
         LDX     #$3FC6
         JSR     PowerInputHold
@@ -13202,7 +13202,7 @@ L1902A:
         BRCLR   >MisfireFlags4,Z,#$02,L1908E
         BCLR    >MisfireFlags4,Z,#$04
         BSET    >MisfireFlags,Z,#$40                     ; bit 6: misfire record active; cleared with the records (MisfireFaultRecord, ObdFaultAging, ObdClearCodes)
-        BSET    $B2,Z,#$59
+        BSET    <MonStatusMisfire,Z,#$59
         LDAB    #$80
         STAB    $BB,Z
         BRA     L1908E
@@ -13228,7 +13228,7 @@ L19068:
 L19074:
         ORAB    #$80
         STAB    $BB,Z
-        BSET    $B2,Z,#$40
+        BSET    <MonStatusMisfire,Z,#$40
         BRA     L1908E
 L1907E:
         BRSET   >MisfireFlags,Z,#$80,L19092              ; bit 7: misfire deviation armed (MisfireDeviation, from MisfireFlags4 bit 1)
@@ -13261,7 +13261,7 @@ L19098:
 ;---------------------------------------------------------------------------------------------------
 MisfireEnableCheck:
         BRCLR   >Options0329,#$04,L19100
-        BRCLR   $00B2,Z,#$80,L19100
+        BRCLR   >MonStatusMisfire,Z,#$80,L19100          ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 15) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
         BRCLR   >MisfireFlags2,Z,#$04,L19100             ; bit 2: misfire transient hold running (MisfireSegmentTime)
         LDAA    >CoolantTemp,Z
         LDAB    >StartCoolantTemp2,Z
@@ -13496,7 +13496,7 @@ L192EE:
         BLS     L1934A
         BSET    >MisfireCylFailA,Z,#$80                  ; bit 7: window A failed: weighted misfire total minus the recent counts above the window A limit (MisfireCount)
         BSET    >MisfireFlags2,Z,#$10                    ; bit 4: misfire count limit reached (MisfireCountLimit, MisfireCount); closed loop and fuel system status read it
-        BSET    $B2,Z,#$59
+        BSET    <MonStatusMisfire,Z,#$59
         BSET    <DiagStatusFlags,Z,#$10                  ; bit 4: misfire record taken (MisfireCount), cleared by DiagModeTimer
         BSET    $BE,Z,#$08
         LDAA    #$80
@@ -13561,9 +13561,9 @@ L193AC:
         STAA    $BB,Z
         BRSET   >MisfireFlags2,Z,#$20,L1940E
         BSET    >MisfireFlags2,Z,#$20
-        BSET    $B2,Z,#$48
-        BRCLR   $B2,Z,#$10,L193E8
-        BSET    $B2,Z,#$01
+        BSET    <MonStatusMisfire,Z,#$48
+        BRCLR   <MonStatusMisfire,Z,#$10,L193E8
+        BSET    <MonStatusMisfire,Z,#$01
 L193E8:
         TZX
         LDX     #$822E
@@ -13636,7 +13636,7 @@ L1949A:
         ORAB    #$80
 L1949C:
         STAB    $BB,Z
-        BSET    $B2,Z,#$40
+        BSET    <MonStatusMisfire,Z,#$40
 L194A2:
         CLR     >MisfireWindowsD,Z
         CLR     >MisfireTotalD,Z
@@ -22658,10 +22658,10 @@ MonitorFlagsClear:
         CLR     <MonStatusO2Resp1,Z
         CLR     <MonStatusO2Resp2,Z
         CLR     <MonStatusLdp,Z
-        CLR     $AF,Z
+        CLR     <MonStatusO2Heaters,Z
         CLR     <MonStatusPurge,Z
         CLR     <MonStatusEgrFlow,Z
-        CLR     $B2,Z
+        CLR     <MonStatusMisfire,Z
         CLR     <MonStatusFuelSysTooLean1,Z
         CLR     <MonStatusFuelSysTooLean2,Z
         CLR     <MonStatusFuelSysTooRich1,Z

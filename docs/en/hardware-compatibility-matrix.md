@@ -8,9 +8,18 @@ produced by `python3 tools/hw_matrix.py --json docs/en/hardware-matrix.json` fro
 sources. Siblings with the same code: 04887051 = 04887050, 05293014AC = 05293013AC,
 05293148AA = 05007038, 05269834AJ = 05269833AI.
 
-## Result: three hardware groups
+## Caution: code groups, not proven boards
 
-| Group | Images | Flash | External I/O chip | QSPI | Bus | SKIM |
+The groups below are groups of **firmware configuration**: what each program sets up and drives.
+Two images that configure the hardware differently may still run on the same board (a program can
+leave a circuit unused), and two that configure it the same may sit on different boards. Whether a
+board differs has to be checked on the units themselves, by their hardware numbers and by opening
+them (see "Verification" below). Until then, every statement about boards in this document is a
+hypothesis from the code.
+
+## Result: three configuration groups
+
+| Group | Images | Flash (as configured) | External I/O chip (as addressed) | QSPI | Bus | SKIM |
 |---|---|---|---|---|---|---|
 | H1 | 04887050/51 (A), 05293013AC/14AC (B), 05269854 | 128 KiB, 1 wait state | at $F8800 (Z+$0800) | one fixed 12-entry queue, polled | CCD | none |
 | H1C | 05007038, 05293148AA (C) | 128 KiB, 1 wait state; CS1 development port | at $F8800, uses part of the newer register set | as H1 | CCD | security exchange over SCI only |
@@ -18,7 +27,7 @@ sources. Siblings with the same code: 04887051 = 04887050, 05293014AC = 05293013
 
 The CPU module set-up is the same in all twelve images: SIMCR $6148, SYNCR $7F80 (clock), SYPCR $94
 (watchdog), PICR $338 / PITR $7 (PIT), GPTMCR $7, ICR $B340, OC1M $8, DDRGP $78, QSMCR $4089, QIVR $FE,
-SPCR0 $8108, SCCR1 $100C, PEPAR $FC, PFPAR $14, CSPAR0 $FF. The same MCU runs all three groups.
+SPCR0 $8108, SCCR1 $100C, PEPAR $FC, PFPAR $14, CSPAR0 $FF. All twelve programs are written for the same MCU.
 
 ## Memory and chip selects
 
@@ -29,8 +38,8 @@ SPCR0 $8108, SCCR1 $100C, PEPAR $FC, PFPAR $14, CSPAR0 $FF. The same MCU runs al
 | CSBAR1 / CSOR1 | $100 / $0 (off) | $203 / $7830 | $400 (AH: $100) / $0 (off) | C: 64 KiB device at $20000 |
 | CSBAR2 / CSOR2 | $FF88 / $7870 | $FF88 / $7870 | $FF90 / $7870 | external I/O chip at $F8800 or $F9000 |
 
-The 128 KiB and 256 KiB programs differ in the boot chip-select block size, the flash wait states
-and the address of the external I/O chip. The I/O chip registers move with it: Z+$08xx in H1/H1C,
+The 128 KiB and 256 KiB programs set a different boot chip-select block size, flash wait states
+and external I/O chip address; whether the boards differ is to be checked (see above). The I/O chip registers move with it: Z+$08xx in H1/H1C,
 Z+$10xx in H2. Family C's CS1 window is a development port: the existing annotation reads it as an
 external device at $20000, probably the dual-port RAM of a calibration tool (DevPortInit,
 DevPortService); the fuel code writes to it only with Options0331 bit 4 set, which is clear ($00) in
@@ -65,7 +74,7 @@ H1/H1C leave it off (PWMC $30).
 | flex-fuel sensor | - (05269854: ch2) | - | ch2 |
 
 Several channels carry more than one signal through the external I/O chip's switch (set before the
-conversion). H2 reads four inputs the 128 KiB programs do not have (battery temperature sensor,
+conversion). H2 code reads four inputs the 128 KiB programs do not read (battery temperature sensor,
 linear EGR position, fuel level, flex sensor; 05269854 reads a battery temperature and a flex input).
 
 ## QSPI
@@ -79,14 +88,14 @@ linear EGR position, fuel level, flex sensor; 05269854 reads a battery temperatu
 | interrupt level | QILR $03 | QILR $1B |
 
 The QSPI carries the output drivers, the EEPROM and in H2 the knock chip. The frame layout and the
-peripheral chip selects differ between the groups.
+peripheral chip selects the programs use differ between the groups.
 
 ## External I/O chip registers
 
 Common to all: bus data/status, configuration $14/$18/$1C, control $04/$12/$13, injector timers
 0-5, output-compare channels 0-5, purge PWM A/B, IoDriver62/68/6C/6E, inputs 0, interrupt
 enable/status, timers $06/$08/$10/$4A/$4C, event registers $70-$7A.
-Only H1C and H2: IoCfg1E, IoFanPwmA, IoFanPwmRead, IoInputs1 (family C already uses this part of the
+Only H1C and H2: IoCfg1E, IoFanPwmA, IoFanPwmRead, IoInputs1 (the C program already addresses this part of the
 newer chip). Only H2: IoCfg1D/1F/20, IoDriver64/66/6A, IoPwmC18A/B/Read, IoKnockRead, IoStatus0A.
 
 ## EEPROM
@@ -98,24 +107,74 @@ the code reads directly.
 
 ## Bus and immobiliser
 
-H1/H1C have the CCD bus only (CcdReceive/CcdTransmit, IRQ4). H2 has CCD and PCI (J1850 VPW:
+H1/H1C code drives only the CCD bus (CcdReceive/CcdTransmit, IRQ4). H2 code drives CCD and PCI (J1850 VPW:
 PciReceive, PciService, the frame state machine) selected by option, the security message on the bus
 (CcdTxECSecurity, BusTxSecurity) and the SKIM exchange (SkimState, SkimSeedCalc, SkimKeyCheck,
 SkimEepromSave). H1 has only an SCI security receive; H1C adds SecurityExchange.
 
+## Which units the images come from
+
+From the part number lists and the option bytes. Sources disagree in places; where the code settles
+it, the code is given.
+
+| Image | Unit (sources) | Hardware number on the case | Code check |
+|---|---|---|---|
+| 04887050 | 1996 FJ 2.0 L DOHC, automatic (Chrysler flash availability list); 2GNT lists it as '96 manual | not found yet | Options0325 bit 5 clear: automatic |
+| 04887051 | 1996 FJ 2.0 L DOHC, manual (flash availability list); 2GNT: '96 automatic | not found yet | Options0325 bit 5 set: manual |
+| 05293013AC / 14AC | '97 420A manual / automatic (2GNT); one reseller lists 05293013AC as 1997 Neon | not found yet | 13AC manual, 14AC automatic (Options0325 bit 5) |
+| 05269854 | 1996 PL 2.0 L SOHC, 3-speed automatic, export (owner's unit) | to read from the owner's unit | Options0325 bit 5 clear: automatic |
+| 05007038 | Mopar Performance PCM P5007038 for 1997-99 Neon (CARB EO D-265-18, Neon FAQ: DOHC) | not found yet | Options0324 bit 3 set: manual |
+| 05293148AA | 1998/99 PL 2.0 L SOHC manual, federal (flash availability list) | 05017961AA (flash availability list, resellers) | Options0324 bit 3 set: manual |
+| 05269833AH / AI | 1998 2.0 L (420A) manual: Sebring, Avenger, Eclipse; "SBECIIIA (MMC)" (resellers) | 05017959AA (resellers) | - |
+| 05269834AJ | 1998 420A automatic (05269834 is the '98 ATX number in the 2GNT list) | not found yet | - |
+| 05293190AC | 1999 2.0 L manual (2GNT '99 MTX; reseller: 1999 Sebring 2.0 L, federal) | not found yet | - |
+| 05032017AA | 2001 JR 2.4 L turbo, automatic, Mexico (flash availability list) | not found yet | all OBD monitor options off |
+
+Two points from these sources. The Chrysler service bulletin on flash recovery (18-037-05) lists PCM
+types by model year: SBEC 3 for most 1996-97 cars, SBEC 3+ for 1997 FJ/JA/JX, and SBEC 3A for most
+1998-99 cars, with the 1998-99 PL 2.0 among the exceptions (the snippet seen does not show which
+type those exceptions use). A diagnostic forum quotes that SBEC III needed different hardware inside
+for 4- and 6-cylinder applications and for different data buses, and that the hardware part number
+is on the case. So the type name (SBEC 3, 3+, 3A) and the hardware number decide the board, not the
+model year.
+
+Under that reading: H1 holds both 1996 FJ (SBEC 3, by the bulletin) and 1997 FJ (SBEC 3+) programs
+and a 1996 PL program; H1C holds 1998/99 PL programs (hardware 05017961AA); H2 holds the 1998/99 FJ
+programs (SBEC 3A, hardware 05017959AA for 05269833AH/AI) and a 2001 JR program.
+
+Sources: [flash availability list (FCA wiTECH, Fedworld)](https://kb.fcawitech.com/assets/J2534-Fedworld%20(9).pdf),
+[2GNT ECU info](https://www.2gnt.com/?d=ECU_Info),
+[CARB EO D-265-18](https://ww2.arb.ca.gov/sites/default/files/aftermarket/devices/eo/d-265-18.pdf),
+[Chrysler TSB 18-037-05](https://www.ertyu.org/steven_nikkel/neontsbs/2005/18-037-05.pdf),
+[diag.net: Chrysler PCMs](https://diag.net/msg/m3w9ykpplptfor0tj7ugn576bd), reseller listings
+(fs1inc.com, cliffordautoparts.com, ebay.com).
+
+## Verification on the units
+
+What to record for each unit before any image is moved to another unit:
+
+1. **Numbers from the case label**: hardware number, software (service) number, PCM type if printed
+   (SBEC 3 / 3+ / 3A), connector colour (black or grey). Two units with the same hardware number
+   should have the same board.
+2. **Board**: board number and revision, the flash chip marking (128 KiB or 256 KiB part, A17
+   routed or not), the external I/O chip marking, the EEPROM, the parts on the QSPI (output drivers,
+   knock chip), populated and empty footprints.
+3. **Connectors**: which pins are populated and where they go, against the inputs and outputs in the
+   tables above (battery temperature sensor, linear EGR position, fuel level, flex sensor, second
+   fan output, PCI bus line).
+4. **Read-back**: the CPU chip-select set-up of a running unit can be compared with the table above;
+   a program that sets up the I/O chip at $F9000 on a board whose chip answers at $F8800 would not
+   run.
+
 ## What this means for step 2 (proposal; decisions are the owner's)
 
-- **Same hardware, carry the logic.** Within H1, A, B and 05269854 run on the same set-up; the newer
-  logic of one can be carried into another, or an image rebuilt from another as reference. H1C
-  differs only by the development port, the IC2 interrupt and some newer I/O chip registers; it is
-  the closest 128 KiB family to H2.
-- **H2 logic into H1 is a port, not a copy.** The H2 programs assume the I/O chip at $F9000, the
-  interrupt-driven QSPI frames, PCI, SKIM and four more analog inputs. A 128 KiB board would need its
-  inputs, outputs and logic mapped to the H1 hardware: possible for logic (fuel, spark, OBD monitors),
-  not for functions that need inputs the board lacks (linear EGR position, fuel level, battery
-  temperature sensor) unless the board has them.
-- **Larger flash (step 3)** is a separate hardware question: the code shows the boot block size and
-  wait states can be set for 256 KiB, but whether the 128 KiB board decodes A17 and takes the larger
-  chip, and the I/O chip address ($F8800 vs $F9000) on that board, need the board and chip data.
+- **Within a configuration group** the programs set up the hardware the same way. Carrying logic
+  between them is the lowest risk, once the hardware numbers show the boards are the same.
+- **Between groups** the programs differ in flash size, I/O chip address, QSPI frames, bus and
+  analog inputs. Whether that is a board difference or only a firmware difference needs the checks
+  above; until then H2 logic in an H1 unit is treated as a port (map inputs, outputs and logic), not
+  a copy.
+- **Larger flash (step 3)**: the code shows the boot block size and wait states can be set for
+  256 KiB; whether a 128 KiB board takes a larger chip needs the board data.
 
-The OBD comparison (which monitors and services the older families lack) is the next ReCore item.
+The OBD comparison is in [obd-monitors-by-family.md](obd-monitors-by-family.md).

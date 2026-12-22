@@ -351,8 +351,8 @@ L10396:
 L1039C:
         BRCLR   >AcCycleCount,Z,#$04,L10432
         BRSET   >AcPressureFlags,Z,#$02,L103BE           ; bit 1: A/C clutch cycle time running (AcCycleTimeMin, AcClutchControl)
-        BRSET   >MonStatusO2Sensor1,Z,#$04,L103B6
-        BRSET   >MonStatusO2Sensor2,Z,#$04,L103B6
+        BRSET   >MonStatusO2Resp1,Z,#$04,L103B6
+        BRSET   >MonStatusO2Resp2,Z,#$04,L103B6
         BRA     L103D8
 L103B6:
         BRSET   <AcFlags,Z,#$40,L103D8                   ; bit 6: A/C off request when set (AcClutchControl): cleared while the A/C switch (or the bus request) asks for A/C, set when it does not, outside the refrigerant pressure window, with bus message bit 4 (bit 2) or held by the purge test; bit 7 follows it after the delay
@@ -11715,7 +11715,7 @@ O2MonData2Step:
 ;---------------------------------------------------------------------------------------------------
 O2HeaterMonitor:
         BRCLR   >Options0336,#$F0,L17D20                 ; bit 7: heater monitor for O2 sensor 1 supported (O2HeaterMonitor); bit 6: heater monitor for O2 sensor 2 supported; bit 5: heater monitor for O2 sensor 3 (downstream 1) supported; bit 4: heater monitor for O2 sensor 4 (downstream 2) supported
-        BRCLR   >MonStatusO2Sensor4,Z,#$80,L17D20        ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 10) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
+        BRCLR   >MonStatusO2Heaters,Z,#$80,L17D20
         CLRB
         TBYK
         LDY     #CondList30FF
@@ -11790,7 +11790,7 @@ L17D28:
         BCLRW   >IoDriver6C,Z,#$1000
         ANDP    #$FF1F
         BSET    <O2HeaterWork,Z,#$80
-        BSET    <MonStatusO2Sensor4,Z,#$04
+        BSET    <MonStatusO2Heaters,Z,#$04
         BRCLR   >Options0329,#$80,L17DA8                 ; bit 7: upstream O2 sensor 1 fitted (ClosedLoopManager, FuelSysTooRich1Monitor, FuelSysTooLean1Monitor, O2HeaterMonitor, O2HighVoltMonitor)
         BRSET   >FaultSet05,Z,#$01,L17DA8                ; bit 0: P0134
         BRSET   >FaultSet06,Z,#$40,L17DA8                ; bit 6: P0132
@@ -11943,7 +11943,7 @@ L17F32:
         CLRW    >SPCR2,Z
         JSR     QspiWaitIdle
         LDAA    $AD,Z
-        LDAB    <MonStatusO2Sensor4,Z
+        LDAB    <MonStatusO2Heaters,Z
         ANDB    #$FB
         BITA    #$F0
         BEQ     L17F64
@@ -11955,7 +11955,7 @@ L17F32:
 L17F60:
         ANDB    #$7F
 L17F62:
-        STAB    <MonStatusO2Sensor4,Z
+        STAB    <MonStatusO2Heaters,Z
 L17F64:
         LDX     #$BF53
         JSR     PowerInputHold
@@ -23468,12 +23468,12 @@ ObdClearCodes:
         CLR     $A6,Z
         CLR     $A7,Z
         CLR     $A8,Z
-        CLR     $B8,Z
-        CLR     $B9,Z
-        CLR     <MonStatusO2Sensor1,Z
-        CLR     <MonStatusO2Sensor2,Z
+        CLR     <MonStatusCatBank1,Z
+        CLR     <MonStatusCatBank2,Z
+        CLR     <MonStatusO2Resp1,Z
+        CLR     <MonStatusO2Resp2,Z
         CLR     <MonStatusLdp,Z
-        CLR     <MonStatusO2Sensor4,Z
+        CLR     <MonStatusO2Heaters,Z
         CLR     <MonStatusPurge,Z
         CLR     <MonStatusEgrFlow,Z
         CLR     <MonStatusMisfire,Z
@@ -24160,8 +24160,8 @@ L1FDDC:
         CPX     #$EE74
         BNE     L1FE28
 L1FDE8:
-        LDAA    $B8,Z
-        LDAB    $B9,Z
+        LDAA    <MonStatusCatBank1,Z
+        LDAB    <MonStatusCatBank2,Z
         BITA    #$04
         BNE     L1FDF4
         BITB    #$04
@@ -24198,8 +24198,8 @@ L1FE28:
         CPX     #$EE9C
         BNE     L1FE70
 L1FE34:
-        LDAA    <MonStatusO2Sensor1,Z
-        LDAB    <MonStatusO2Sensor2,Z
+        LDAA    <MonStatusO2Resp1,Z
+        LDAB    <MonStatusO2Resp2,Z
         BITA    #$04
         BNE     L1FE40
         BITB    #$04

@@ -18536,7 +18536,7 @@ L0B432:
 O2CrossCheck:
         BRCLR   >Options0330,#$40,L0B4F6                 ; bit 6: O2 cross check on (O2CrossCheck)
         BRCLR   >EngineStateFlags,Z,#$80,L0B4F6          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
-        LDAB    <MonStatusO2Sensor4,Z
+        LDAB    <MonStatusO2Heaters,Z
         BITB    #$30
         LBNE    L0B4F6
         LDY     #$B434
@@ -18680,7 +18680,7 @@ L0B56E:
         LDX     #O2StartDelayCoolant
         JSR     Lookup2D
         PULM    K,X
-        BRCLR   <MonStatusO2Sensor4,Z,#$20,L0B592
+        BRCLR   <MonStatusO2Heaters,Z,#$20,L0B592
         ADDA    >O2ColdTrimHeaterAdder
         BCC     L0B592
         LDAA    #$FF

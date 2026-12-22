@@ -71,9 +71,9 @@
  "00B5": "ObdPriorFailSwitch",
  "00B6": "ObdPriorFailO2",
  "00B7": "LdpFlags2",
- "00BA": "MonStatusO2Sensor1",
- "00BB": "MonStatusO2Sensor2",
- "00BC": "MonStatusO2Sensor4",
+ "00BA": "MonStatusO2Resp1",
+ "00BB": "MonStatusO2Resp2",
+ "00BC": "MonStatusO2Heaters",
  "00BD": "MonStatusPurge",
  "00BE": "MonStatusEgrFlow",
  "00BF": "MonStatusMisfire",
@@ -1224,5 +1224,7 @@
  "0880": "IoFanPwmRead",
  "0824": "IoOcChan0",
  "0850": "IoPurgePwmB",
- "086C": "IoDriver6C"
+ "086C": "IoDriver6C",
+ "00B8": "MonStatusCatBank1",
+ "00B9": "MonStatusCatBank2"
 }

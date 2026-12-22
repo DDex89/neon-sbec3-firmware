@@ -11,7 +11,7 @@ cross-project documentation audit that stays there.
 ## Names and bits
 
 - [x] Names left disputed by the aligned-code probe, resolved from each image's code (2026-12-22): C $05AC
-  KnockSensorSignalMin with the A/B knock lookup names on C; C MonStatusO2Sensor1/2 kept; IoDriver6E /
+  KnockSensorSignalMin with the A/B knock lookup names on C; C $00BA/$00BB MonStatusO2Resp1/2 (corrected from the monitor table; first kept as Sensor1/2 by mistake); IoDriver6E /
   IoOcChan0 / IoDriver6C / IoPurgePwmA-B placed on A/B/C/05269854; C IdleMonTimer ($02D1); C
   ObdPriorFailSwitch/O2 ($00B5/$00B6), SwitchMonFlags kept. Details:
   [stock-128k-symbol-review.md](docs/en/stock-128k-symbol-review.md), "Names carried by aligned code".
