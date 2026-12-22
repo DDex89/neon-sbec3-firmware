@@ -56,7 +56,10 @@ cross-project documentation audit that stays there.
   reference-ROM addresses into another variant or expose runtime RAM as editable ROM calibration.
   Preserve dormant 4/6-cylinder support and record variant-specific differences.
 - [ ] Routines that exist in one family only: tables are checked in the 25/24/22 structurally
-  different routines of A/B/C, their bits and RAM not yet.
+  different routines of A/B/C, their bits and RAM not yet. Done 2026-12-22: the 128 KiB EGR monitor
+  test (EgrMonTest, EgrMonCalc, EgrFlowReport) on A, B and 05269854, 19 RAM bytes and 29 constants.
+  Next by unnamed RAM count on A: SciHandshakeSendKeyByte2, CatMonitorBank1/2, Isr_GPT_IC3,
+  O2DownResponseMonitor, CatMonO2Activity.
 
 ## 05269854 (1996 PL SOHC ATX)
 

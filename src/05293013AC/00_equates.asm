@@ -759,9 +759,20 @@ EgrMonFlags      equ $0289        ; $F8289
 ;                 bit 2: monitor phase 1: EGR output forced on while the first trim sample is taken (EgrMonTest, EgrOutputControl); cleared at the end of each test
 ;                 bit 1: EGR monitor failed this drive cycle: EgrMonitorTask sets it after EgrFlowReport when MonStatusEgrFlow bit 5, or bit 4 (P0401 seen) with bit 3 here, is set; no bit instruction clears it; after the monitor has finished (bit 5) EgrOutputControl still sets $0270 bit 7 while it is set, with Options0325 bit 6 clear, MonStatusEgrFlow bit 5 and ControlFlagsC39 bit 4 set and the descriptor conditions met (DiagStatusFlags bit 1 clear)
 ;                 bit 0: EGR output on long enough: set after $045E counts with the output on, cleared after $045F counts off or while P0401 is set (EventCounters)
+EgrMonTrimOnAvg  equ $028B        ; $F828B
 EgrMonPhaseTimer equ $028C        ; $F828C
 CalcEngine533    equ $028E        ; $F828E
 EgrFlow589       equ $028F        ; $F828F
+EgrMonTrimOffAvg equ $0292        ; $F8292
+EgrMonTrimDelta  equ $0293        ; $F8293
+EgrMonTrimOn1    equ $0296        ; $F8296
+EgrMonTrimOff1   equ $0297        ; $F8297
+EgrMonTrimMax1   equ $0298        ; $F8298
+EgrMonTrimMin1   equ $0299        ; $F8299
+EgrMonTrimOn2    equ $029E        ; $F829E
+EgrMonTrimOff2   equ $029F        ; $F829F
+EgrMonTrimMax2   equ $02A0        ; $F82A0
+EgrMonTrimMin2   equ $02A1        ; $F82A1
 TccMapDropFlags  equ $02A6        ; $F82A6
 BrakeOnTime      equ $02A9        ; $F82A9
 RpmSpeedRatioFiltered equ $02AA        ; $F82AA

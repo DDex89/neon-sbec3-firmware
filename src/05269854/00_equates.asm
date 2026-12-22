@@ -611,9 +611,20 @@ EgrMonFlags      equ $026F        ; $F826F
 ;                 bit 2: EGR flow test phase running; EGR, closed loop and purge wait (EgrFlowMonitor)
 ;                 bit 1: EGR flow test conditions met, test started (EgrFlowMonitor)
 ;                 bit 0: EGR flow test step done (cleared by EgrFlowMonitor)
+EgrMonTrimOnAvg  equ $0271        ; $F8271
 EgrMonPhaseTimer equ $0272        ; $F8272
 CalcEngine533    equ $0274        ; $F8274
 EgrFlow589       equ $0275        ; $F8275
+EgrMonTrimOffAvg equ $0278        ; $F8278
+EgrMonTrimDelta  equ $0279        ; $F8279
+EgrMonTrimOn1    equ $027C        ; $F827C
+EgrMonTrimOff1   equ $027D        ; $F827D
+EgrMonTrimMax1   equ $027E        ; $F827E
+EgrMonTrimMin1   equ $027F        ; $F827F
+EgrMonTrimOn2    equ $0284        ; $F8284
+EgrMonTrimOff2   equ $0285        ; $F8285
+EgrMonTrimMax2   equ $0286        ; $F8286
+EgrMonTrimMin2   equ $0287        ; $F8287
 TccMapDropFlags  equ $028C        ; $F828C
 BrakeOnTime      equ $028F        ; $F828F
 RpmSpeedRatioFiltered equ $0290        ; $F8290

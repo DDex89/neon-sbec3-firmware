@@ -4117,14 +4117,14 @@ L12BA2:
         BNE     L12BD2
         JSR     EgrMonTest
         BEQ     L12BD2
-        LDAB    $0293,Z
-        CMPB    $264F
+        LDAB    >EgrMonTrimDelta,Z
+        CMPB    >EgrMonDeltaMin
         BCS     L12BC4
         JSR     EgrMonReset
         BRA     L12BD2
 L12BC4:
         LDD     >EgrMonPhaseTimer,Z
-        CPD     $264D
+        CPD     >EgrMonPhase2Time
         BCS     L12BD2
         JSR     EgrFlowReport
 L12BD2:
@@ -4244,7 +4244,7 @@ L12D1C:
         BEQ     L12D28
         STAB    >CalcEngine533,Z
 L12D28:
-        CMPB    $264B
+        CMPB    >EgrFlowFailCount
         BCS     L12D56
         CLR     >EgrFlow589,Z
         CLR     >CalcEngine533,Z
@@ -4263,7 +4263,7 @@ L12D56:
         BEQ     L12D62
         STAB    >EgrFlow589,Z
 L12D62:
-        CMPB    $264C
+        CMPB    >EgrFlowPassCount
         BCS     L12D8C
 L12D68:
         CLR     >CalcEngine533,Z
@@ -4280,12 +4280,12 @@ L12D88:
         STAB    <MonStatusEgrFlow,Z
 L12D8C:
         BSET    >O2ResetFlags,Z,#$30                     ; bit 5: set with bit 4 at the end of each EGR monitor test (EgrMonReset, EgrFlowReport, EgrMonTest), when the O2 values at $0296 and $029E are copied back; read by ClosedLoopManager (closed-loop restart after the test, probably) (in 05293190AC: post-fuel-cut O2 check pending, sensor 1 (O2PostFuelCheck)); bit 4: set with bit 5 at the end of each EGR monitor test (EgrMonReset, EgrFlowReport, EgrMonTest), when the O2 values at $0296 and $029E are copied back; read by ClosedLoopManager (closed-loop restart after the test, probably) (in 05293190AC: post-fuel-cut O2 check pending, sensor 2 (O2PostFuelCheck))
-        LDAA    $0296,Z
-        STAA    $0298,Z
-        STAA    $0299,Z
-        LDAA    $029E,Z
-        STAA    $02A0,Z
-        STAA    $02A1,Z
+        LDAA    >EgrMonTrimOn1,Z
+        STAA    >EgrMonTrimMax1,Z
+        STAA    >EgrMonTrimMin1,Z
+        LDAA    >EgrMonTrimOn2,Z
+        STAA    >EgrMonTrimMax2,Z
+        STAA    >EgrMonTrimMin2,Z
         RTS
         dc.b    $05,$0F,$05,$2C,$02,$98,$02,$9A,$02,$99,$02,$9B,$02,$9C,$02,$9D
         dc.b    $02,$97,$05,$30,$05,$4D,$02,$A0,$02,$A2,$02,$A1,$02,$A3,$02,$A4
@@ -4344,7 +4344,7 @@ L12E32:
         ANDP    #$FF1F
         LDE     $000C,X
         LDAA    E,Z
-        CMPA    $2656
+        CMPA    >EgrMonSwitchMax
         BCS     L12E72
         CLRA
         STAA    E,Z
@@ -4364,7 +4364,7 @@ L12E32:
 L12E72:
         LDE     $000E,X
         LDAA    E,Z
-        CMPA    $2656
+        CMPA    >EgrMonSwitchMax
         BCS     L12EA0
         CLRA
         STAA    E,Z
@@ -4381,11 +4381,11 @@ L12E72:
 L12EA0:
         LDE     $0006,X
         LDAB    E,Z
-        CMPB    $2655
+        CMPB    >EgrMonTrimHoldCount
         BCS     L12ECC
         LDE     $0004,X
         LDAA    E,Z
-        SUBA    $2654
+        SUBA    >EgrMonTrimStep
         BVC     L12EC0
         BMI     L12EBE
         LDAA    #$80
@@ -4407,11 +4407,11 @@ L12ECC:
 L12ED8:
         LDE     $000A,X
         LDAB    E,Z
-        CMPB    $2655
+        CMPB    >EgrMonTrimHoldCount
         BCS     L12F04
         LDE     $0008,X
         LDAA    E,Z
-        ADDA    $2654
+        ADDA    >EgrMonTrimStep
         BVC     L12EF8
         BPL     L12EF6
         LDAA    #$7F
@@ -4442,10 +4442,10 @@ EgrMonitorTask:
         JSR     EgrMonTest
         BEQ     L12F78
         LDD     >EgrMonPhaseTimer,Z
-        CPD     $264D
+        CPD     >EgrMonPhase2Time
         BCS     L12F78
-        LDAB    $0293,Z
-        CMPB    $264F
+        LDAB    >EgrMonTrimDelta,Z
+        CMPB    >EgrMonDeltaMin
         BCC     L12F4A
         JSR     EgrFlowReport
         BRSET   <MonStatusEgrFlow,Z,#$20,L12F44
@@ -4463,7 +4463,7 @@ L12F4A:
 L12F56:
         JSR     EgrMonReset
 L12F5A:
-        LDAA    $0293,Z
+        LDAA    >EgrMonTrimDelta,Z
         STAA    $0121,Z
         LDAA    $0120,Z
         ANDA    #$20
@@ -4491,12 +4491,12 @@ EgrMonReset:
         BCLR    <MonStatusEgrFlow,Z,#$8C                 ; bit 7: monitor enabled and not complete: EgrMonTest runs only while set; cleared when the start coolant is at or below $2651 and on completion (EgrMonReset, EgrFlowReport); bit 3: EGR flow failed: fail count $264B reached (EgrFlowReport, used when Options0325 bit 6 is clear instead of reporting P0401 directly); bit 2: EGR monitor test running (EgrMonTest); cleared at the end of each test (EgrFlowReport, EgrMonReset)
 L12F9C:
         BSET    >O2ResetFlags,Z,#$30                     ; bit 5: set with bit 4 at the end of each EGR monitor test (EgrMonReset, EgrFlowReport, EgrMonTest), when the O2 values at $0296 and $029E are copied back; read by ClosedLoopManager (closed-loop restart after the test, probably) (in 05293190AC: post-fuel-cut O2 check pending, sensor 1 (O2PostFuelCheck)); bit 4: set with bit 5 at the end of each EGR monitor test (EgrMonReset, EgrFlowReport, EgrMonTest), when the O2 values at $0296 and $029E are copied back; read by ClosedLoopManager (closed-loop restart after the test, probably) (in 05293190AC: post-fuel-cut O2 check pending, sensor 2 (O2PostFuelCheck))
-        LDAA    $0296,Z
-        STAA    $0298,Z
-        STAA    $0299,Z
-        LDAA    $029E,Z
-        STAA    $02A0,Z
-        STAA    $02A1,Z
+        LDAA    >EgrMonTrimOn1,Z
+        STAA    >EgrMonTrimMax1,Z
+        STAA    >EgrMonTrimMin1,Z
+        LDAA    >EgrMonTrimOn2,Z
+        STAA    >EgrMonTrimMax2,Z
+        STAA    >EgrMonTrimMin2,Z
         RTS
 
 ;---------------------------------------------------------------------------------------------------
@@ -4505,14 +4505,14 @@ L12F9C:
 ;---------------------------------------------------------------------------------------------------
 EgrMonTest:
         LDAB    >StartCoolantTemp2,Z
-        CMPB    $2651
+        CMPB    >EgrMonStartCoolantMin
         BHI     L12FD2
         BRSET   >Options0325,#$40,L13276                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrOutputControl and others); clear in 05293013AC/14AC. In reviewed 05293013AC, ObdRequest has no direct Options0325 bit 6 entry gate
         BCLR    <MonStatusEgrFlow,Z,#$80                 ; bit 7: monitor enabled and not complete: EgrMonTest runs only while set; cleared when the start coolant is at or below $2651 and on completion (EgrMonReset, EgrFlowReport)
         LBRA    L13276
 L12FD2:
         LDAB    >Count3s,Z
-        CMPB    $2653
+        CMPB    >EgrMonRunTimeMin
         LBCS    L13276
         BRSET   >Options0325,#$40,L12FF0                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrOutputControl and others); clear in 05293013AC/14AC. In reviewed 05293013AC, ObdRequest has no direct Options0325 bit 6 entry gate
         BRCLR   >MonStatusEgrFlow,Z,#$80,L13276          ; bit 7: monitor enabled and not complete: EgrMonTest runs only while set; cleared when the start coolant is at or below $2651 and on completion (EgrMonReset, EgrFlowReport)
@@ -4548,7 +4548,7 @@ L13024:
         LBNE    L13276
         BRSET   >FaultSet13,Z,#$01,L13276                ; bit 0: P0143
         LDAB    >ManifoldVacuum,Z
-        CMPB    $2652
+        CMPB    >EgrMonVacuumMin
         LBCS    L13276
         BRCLR   >EgrMonFlags,Z,#$40,L1307A               ; bit 6: EGR off by the enable conditions: set when they fail, cleared when they are met; while set the MAP and vacuum limits use the offsets $044F and $044E (EgrOutputControl); EgrMonTest clears it when it starts
         BRCLR   $028A,Z,#$80,L13276
@@ -4557,45 +4557,45 @@ L13024:
 L1307A:
         BRSET   >EgrMonFlags,Z,#$10,L131AC               ; bit 4: monitor phase 2: EGR output forced off while the second trim sample is taken (EgrMonTest, EgrOutputControl); cleared at the end of each test
         LDD     >EgrMonPhaseTimer,Z
-        CPD     $2634
+        CPD     >EgrMonPhase1Time
         LBHI    L13190
         LDAB    >Map,Z
-        CMPB    $2639
+        CMPB    >EgrMonMapMax1
         LBCC    L13276
-        CMPB    $2638
+        CMPB    >EgrMonMapMin1
         LBCS    L13276
         LDAB    >ThrottleAboveClosed,Z
-        CMPB    $263D
+        CMPB    >EgrMonThrottleMax1
         LBCC    L13276
-        CMPB    $263C
+        CMPB    >EgrMonThrottleMin1
         LBCS    L13276
         LDAB    >EngineRpm,Z
-        CMPB    $2648
+        CMPB    >EgrMonRpmMax1
         LBCC    L13276
-        CMPB    $2647
+        CMPB    >EgrMonRpmMin1
         LBCS    L13276
-        LDAB    $2636
+        LDAB    >EgrMonTrimHigh
         CMPB    >ShortTermTrim1,Z
         LBLT    L13276
         CMPB    >ShortTermTrim2,Z
         LBLT    L13276
-        LDAB    $2637
+        LDAB    >EgrMonTrimLow
         CMPB    >ShortTermTrim1,Z
         LBGT    L13276
         CMPB    >ShortTermTrim2,Z
         LBGT    L13276
         LDD     >MapAccelFuel,Z
-        CPD     $263E
+        CPD     >EgrMonMapAccelMax
         LBHI    L13276
         LDD     >AccelTpsFuel,Z
-        CPD     $2640
+        CPD     >EgrMonTpsAccelMax
         LBHI    L13276
         LDD     >TipInFuel,Z
-        CPD     $2642
+        CPD     >EgrMonTipInMax
         LBHI    L13276
         LDAA    >DecelLeanFuel,Z
         BEQ     L13122
-        CMPA    $2644
+        CMPA    >EgrMonDecelLeanMin
         LBCS    L13276
 L13122:
         BRSET   >Options0325,#$40,L1312C                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrOutputControl and others); clear in 05293013AC/14AC. In reviewed 05293013AC, ObdRequest has no direct Options0325 bit 6 entry gate
@@ -4608,25 +4608,25 @@ L13136:
         BSET    >EgrMonFlags,Z,#$04                      ; bit 2: monitor phase 1: EGR output forced on while the first trim sample is taken (EgrMonTest, EgrOutputControl); cleared at the end of each test
         LDX     #$2DAA
         JSR     EgrMonCalc
-        LDAA    $0298,Z
-        LDAB    $0299,Z
+        LDAA    >EgrMonTrimMax1,Z
+        LDAB    >EgrMonTrimMin1,Z
         JSR     EgrMonStep
-        STAB    $0296,Z
+        STAB    >EgrMonTrimOn1,Z
         BRSET   >Options031E,#$40,L13172                 ; bit 6: upstream O2 sensor 2 fitted, second bank (ClosedLoopManager, FuelSysTooRich2Monitor, FuelSysTooLean2Monitor, PurgeVaporLearn and others)
-        LDAA    $0298,Z
-        STAA    $02A0,Z
-        LDAA    $0299,Z
-        STAA    $02A1,Z
-        LDAA    $0296,Z
-        STAA    $029E,Z
+        LDAA    >EgrMonTrimMax1,Z
+        STAA    >EgrMonTrimMax2,Z
+        LDAA    >EgrMonTrimMin1,Z
+        STAA    >EgrMonTrimMin2,Z
+        LDAA    >EgrMonTrimOn1,Z
+        STAA    >EgrMonTrimOn2,Z
         BRA     L1318A
 L13172:
         LDX     #$2DBC
         JSR     EgrMonCalc
-        LDAA    $02A0,Z
-        LDAB    $02A1,Z
+        LDAA    >EgrMonTrimMax2,Z
+        LDAB    >EgrMonTrimMin2,Z
         JSR     EgrMonStep
-        STAB    $029E,Z
+        STAB    >EgrMonTrimOn2,Z
 L1318A:
         CLRA
         LBRA    L132B2
@@ -4634,68 +4634,68 @@ L13190:
         CLRW    >EgrMonPhaseTimer,Z
         BSET    >EgrMonFlags,Z,#$10                      ; bit 4: monitor phase 2: EGR output forced off while the second trim sample is taken (EgrMonTest, EgrOutputControl); cleared at the end of each test
         BCLR    >EgrMonFlags,Z,#$04                      ; bit 2: monitor phase 1: EGR output forced on while the first trim sample is taken (EgrMonTest, EgrOutputControl); cleared at the end of each test
-        LDAB    $0296,Z
-        STAB    $0297,Z
-        LDAB    $029E,Z
-        STAB    $029F,Z
+        LDAB    >EgrMonTrimOn1,Z
+        STAB    >EgrMonTrimOff1,Z
+        LDAB    >EgrMonTrimOn2,Z
+        STAB    >EgrMonTrimOff2,Z
 L131AC:
         INCW    >EgrMonPhaseTimer,Z
         BNE     L131B6
         DECW    >EgrMonPhaseTimer,Z
 L131B6:
         LDAB    >Map,Z
-        CMPB    $263B
+        CMPB    >EgrMonMapMax2
         LBCC    L13276
-        CMPB    $263A
+        CMPB    >EgrMonMapMin2
         LBCS    L13276
         LDAB    >ThrottleAboveClosed,Z
-        CMPB    $2646
+        CMPB    >EgrMonThrottleMax2
         LBCC    L13276
-        CMPB    $2645
+        CMPB    >EgrMonThrottleMin2
         LBCS    L13276
         LDAB    >EngineRpm,Z
-        CMPB    $264A
+        CMPB    >EgrMonRpmMax2
         LBCC    L13276
-        CMPB    $2649
+        CMPB    >EgrMonRpmMin2
         LBCS    L13276
         LDX     #$2DAA
         JSR     EgrMonCalc
-        LDAA    $0298,Z
-        LDAB    $0299,Z
+        LDAA    >EgrMonTrimMax1,Z
+        LDAB    >EgrMonTrimMin1,Z
         JSR     EgrMonStep
-        STAB    $0297,Z
+        STAB    >EgrMonTrimOff1,Z
         BRSET   >Options031E,#$40,L1322A                 ; bit 6: upstream O2 sensor 2 fitted, second bank (ClosedLoopManager, FuelSysTooRich2Monitor, FuelSysTooLean2Monitor, PurgeVaporLearn and others)
-        LDAA    $0298,Z
-        STAA    $02A0,Z
-        LDAA    $0299,Z
-        STAA    $02A1,Z
-        LDAA    $0297,Z
-        STAA    $029F,Z
+        LDAA    >EgrMonTrimMax1,Z
+        STAA    >EgrMonTrimMax2,Z
+        LDAA    >EgrMonTrimMin1,Z
+        STAA    >EgrMonTrimMin2,Z
+        LDAA    >EgrMonTrimOff1,Z
+        STAA    >EgrMonTrimOff2,Z
         BRA     L13242
 L1322A:
         LDX     #$2DBC
         JSR     EgrMonCalc
-        LDAA    $02A0,Z
-        LDAB    $02A1,Z
+        LDAA    >EgrMonTrimMax2,Z
+        LDAB    >EgrMonTrimMin2,Z
         JSR     EgrMonStep
-        STAB    $029F,Z
+        STAB    >EgrMonTrimOff2,Z
 L13242:
-        LDAA    $0297,Z
-        LDAB    $029F,Z
+        LDAA    >EgrMonTrimOff1,Z
+        LDAB    >EgrMonTrimOff2,Z
         JSR     EgrMonStep
-        STAB    $0292,Z
+        STAB    >EgrMonTrimOffAvg,Z
         TDE
-        LDAA    $0296,Z
-        LDAB    $029E,Z
+        LDAA    >EgrMonTrimOn1,Z
+        LDAB    >EgrMonTrimOn2,Z
         JSR     EgrMonStep
-        STAB    $028B,Z
+        STAB    >EgrMonTrimOnAvg,Z
         SDE
         TED
         TSTA
         BEQ     L1326E
         CLRB
 L1326E:
-        STAB    $0293,Z
+        STAB    >EgrMonTrimDelta,Z
         LDAA    #$FF
         BRA     L132B2
 L13276:
@@ -4706,12 +4706,12 @@ L13276:
         BITA    #$10
         BEQ     L132A2
         BSET    >O2ResetFlags,Z,#$30                     ; bit 5: set with bit 4 at the end of each EGR monitor test (EgrMonReset, EgrFlowReport, EgrMonTest), when the O2 values at $0296 and $029E are copied back; read by ClosedLoopManager (closed-loop restart after the test, probably) (in 05293190AC: post-fuel-cut O2 check pending, sensor 1 (O2PostFuelCheck)); bit 4: set with bit 5 at the end of each EGR monitor test (EgrMonReset, EgrFlowReport, EgrMonTest), when the O2 values at $0296 and $029E are copied back; read by ClosedLoopManager (closed-loop restart after the test, probably) (in 05293190AC: post-fuel-cut O2 check pending, sensor 2 (O2PostFuelCheck))
-        LDAA    $0296,Z
-        STAA    $0298,Z
-        STAA    $0299,Z
-        LDAA    $029E,Z
-        STAA    $02A0,Z
-        STAA    $02A1,Z
+        LDAA    >EgrMonTrimOn1,Z
+        STAA    >EgrMonTrimMax1,Z
+        STAA    >EgrMonTrimMin1,Z
+        LDAA    >EgrMonTrimOn2,Z
+        STAA    >EgrMonTrimMax2,Z
+        STAA    >EgrMonTrimMin2,Z
 L132A2:
         BCLR    >EgrMonFlags,Z,#$14                      ; bit 4: monitor phase 2: EGR output forced off while the second trim sample is taken (EgrMonTest, EgrOutputControl); cleared at the end of each test; bit 2: monitor phase 1: EGR output forced on while the first trim sample is taken (EgrMonTest, EgrOutputControl); cleared at the end of each test
         BRSET   >Options0325,#$40,L132B0                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrOutputControl and others); clear in 05293013AC/14AC. In reviewed 05293013AC, ObdRequest has no direct Options0325 bit 6 entry gate
@@ -12405,7 +12405,7 @@ L1839E:
         CLRA
         LDAB    $0121,Z
         TDE
-        LDAB    $264F
+        LDAB    >EgrMonDeltaMin
         INC     $02FC,Z
         LBRA    L184AE
 L183C4:

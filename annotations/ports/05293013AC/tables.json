@@ -7335,6 +7335,209 @@
    "size": 1,
    "unit": "raw",
    "category": "Idle"
+  },
+  "2634": {
+   "name": "EgrMonPhase1Time",
+   "desc": "EGR monitor test (EgrMonTest): length of phase 1 (EGR on), in passes of EgrMonPhaseTimer; above it phase 2 (EGR off) starts",
+   "size": 2,
+   "unit": "raw",
+   "category": "EGR"
+  },
+  "2636": {
+   "name": "EgrMonTrimHigh",
+   "desc": "EGR monitor test: both short-term trims must be at or below this (signed)",
+   "size": 1,
+   "unit": "raw",
+   "category": "EGR"
+  },
+  "2637": {
+   "name": "EgrMonTrimLow",
+   "desc": "EGR monitor test: both short-term trims must be at or above this (signed)",
+   "size": 1,
+   "unit": "raw",
+   "category": "EGR"
+  },
+  "2638": {
+   "name": "EgrMonMapMin1",
+   "desc": "EGR monitor test, phase 1: Map at or above this",
+   "size": 1,
+   "unit": "kpa",
+   "category": "EGR"
+  },
+  "2639": {
+   "name": "EgrMonMapMax1",
+   "desc": "EGR monitor test, phase 1: Map below this",
+   "size": 1,
+   "unit": "kpa",
+   "category": "EGR"
+  },
+  "263A": {
+   "name": "EgrMonMapMin2",
+   "desc": "EGR monitor test, phase 2: Map at or above this",
+   "size": 1,
+   "unit": "kpa",
+   "category": "EGR"
+  },
+  "263B": {
+   "name": "EgrMonMapMax2",
+   "desc": "EGR monitor test, phase 2: Map below this",
+   "size": 1,
+   "unit": "kpa",
+   "category": "EGR"
+  },
+  "263C": {
+   "name": "EgrMonThrottleMin1",
+   "desc": "EGR monitor test, phase 1: ThrottleAboveClosed at or above this",
+   "size": 1,
+   "unit": "raw",
+   "category": "EGR"
+  },
+  "263D": {
+   "name": "EgrMonThrottleMax1",
+   "desc": "EGR monitor test, phase 1: ThrottleAboveClosed below this",
+   "size": 1,
+   "unit": "raw",
+   "category": "EGR"
+  },
+  "2645": {
+   "name": "EgrMonThrottleMin2",
+   "desc": "EGR monitor test, phase 2: ThrottleAboveClosed at or above this",
+   "size": 1,
+   "unit": "raw",
+   "category": "EGR"
+  },
+  "2646": {
+   "name": "EgrMonThrottleMax2",
+   "desc": "EGR monitor test, phase 2: ThrottleAboveClosed below this",
+   "size": 1,
+   "unit": "raw",
+   "category": "EGR"
+  },
+  "2647": {
+   "name": "EgrMonRpmMin1",
+   "desc": "EGR monitor test, phase 1: EngineRpm at or above this",
+   "size": 1,
+   "unit": "rpm32",
+   "category": "EGR"
+  },
+  "2648": {
+   "name": "EgrMonRpmMax1",
+   "desc": "EGR monitor test, phase 1: EngineRpm below this",
+   "size": 1,
+   "unit": "rpm32",
+   "category": "EGR"
+  },
+  "2649": {
+   "name": "EgrMonRpmMin2",
+   "desc": "EGR monitor test, phase 2: EngineRpm at or above this",
+   "size": 1,
+   "unit": "rpm32",
+   "category": "EGR"
+  },
+  "264A": {
+   "name": "EgrMonRpmMax2",
+   "desc": "EGR monitor test, phase 2: EngineRpm below this",
+   "size": 1,
+   "unit": "rpm32",
+   "category": "EGR"
+  },
+  "263E": {
+   "name": "EgrMonMapAccelMax",
+   "desc": "EGR monitor test, phase 1: MapAccelFuel at or below this",
+   "size": 2,
+   "unit": "raw",
+   "category": "EGR"
+  },
+  "2640": {
+   "name": "EgrMonTpsAccelMax",
+   "desc": "EGR monitor test, phase 1: AccelTpsFuel at or below this",
+   "size": 2,
+   "unit": "raw",
+   "category": "EGR"
+  },
+  "2642": {
+   "name": "EgrMonTipInMax",
+   "desc": "EGR monitor test, phase 1: TipInFuel at or below this",
+   "size": 2,
+   "unit": "raw",
+   "category": "EGR"
+  },
+  "2644": {
+   "name": "EgrMonDecelLeanMin",
+   "desc": "EGR monitor test, phase 1: DecelLeanFuel 0 or at or above this",
+   "size": 1,
+   "unit": "raw",
+   "category": "EGR"
+  },
+  "264B": {
+   "name": "EgrFlowFailCount",
+   "desc": "EGR flow report (EgrFlowReport): failed tests that set the EGR flow failure (P0401)",
+   "size": 1,
+   "unit": "raw",
+   "category": "EGR"
+  },
+  "264C": {
+   "name": "EgrFlowPassCount",
+   "desc": "EGR flow report: count after which the monitor is complete for the drive cycle",
+   "size": 1,
+   "unit": "raw",
+   "category": "EGR"
+  },
+  "264D": {
+   "name": "EgrMonPhase2Time",
+   "desc": "EGR monitor (EgrOutputControl): phase timer at which a test whose trim change is below EgrMonDeltaMin is reported by EgrFlowReport",
+   "size": 2,
+   "unit": "raw",
+   "category": "EGR"
+  },
+  "264F": {
+   "name": "EgrMonDeltaMin",
+   "desc": "EGR monitor (EgrOutputControl): change of the averaged trim between EGR on and off (EgrMonTrimDelta) at or above which the test passes (EgrMonReset)",
+   "size": 1,
+   "unit": "raw",
+   "category": "EGR"
+  },
+  "2651": {
+   "name": "EgrMonStartCoolantMin",
+   "desc": "EGR monitor test: StartCoolantTemp2 must be above this; at or below it the monitor is disabled for the drive cycle",
+   "size": 1,
+   "unit": "tempc",
+   "category": "EGR"
+  },
+  "2652": {
+   "name": "EgrMonVacuumMin",
+   "desc": "EGR monitor test: ManifoldVacuum at or above this",
+   "size": 1,
+   "unit": "raw",
+   "category": "EGR"
+  },
+  "2653": {
+   "name": "EgrMonRunTimeMin",
+   "desc": "EGR monitor test: Count3s at or above this (about 3 s per count)",
+   "size": 1,
+   "unit": "raw",
+   "category": "EGR"
+  },
+  "2654": {
+   "name": "EgrMonTrimStep",
+   "desc": "EGR monitor trim tracking (EgrMonCalc): step by which the held maximum or minimum trim moves back once held EgrMonTrimHoldCount passes",
+   "size": 1,
+   "unit": "raw",
+   "category": "EGR"
+  },
+  "2655": {
+   "name": "EgrMonTrimHoldCount",
+   "desc": "EGR monitor trim tracking: passes a maximum or minimum is held before it moves by EgrMonTrimStep",
+   "size": 1,
+   "unit": "raw",
+   "category": "EGR"
+  },
+  "2656": {
+   "name": "EgrMonSwitchMax",
+   "desc": "EGR monitor trim tracking, phase 2: O2 switch count at which the held maximum and minimum restart from the current trim",
+   "size": 1,
+   "unit": "raw",
+   "category": "EGR"
   }
  },
  "special": {

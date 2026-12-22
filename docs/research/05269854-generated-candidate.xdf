@@ -14854,6 +14854,354 @@
   </MATH>
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x2C0" flags="0x0">
+  <title>EgrMonPhase1Time</title>
+  <description>EGR monitor test (EgrMonTest): length of phase 1 (EGR on), in passes of EgrMonPhaseTimer; above it phase 2 (EGR off) starts $2614</description>
+  <CATEGORYMEM index="0" category="3" />
+  <EMBEDDEDDATA mmedaddress="0x2614" mmedelementsizebits="16" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2C1" flags="0x0">
+  <title>EgrMonTrimHigh</title>
+  <description>EGR monitor test: both short-term trims must be at or below this (signed) $2616</description>
+  <CATEGORYMEM index="0" category="3" />
+  <EMBEDDEDDATA mmedaddress="0x2616" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2C2" flags="0x0">
+  <title>EgrMonTrimLow</title>
+  <description>EGR monitor test: both short-term trims must be at or above this (signed) $2617</description>
+  <CATEGORYMEM index="0" category="3" />
+  <EMBEDDEDDATA mmedaddress="0x2617" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2C3" flags="0x0">
+  <title>EgrMonMapMin1</title>
+  <description>EGR monitor test, phase 1: Map at or above this $2618</description>
+  <CATEGORYMEM index="0" category="3" />
+  <EMBEDDEDDATA mmedaddress="0x2618" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units>kPa</units>
+  <decimalpl>1</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X/2.428">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2C4" flags="0x0">
+  <title>EgrMonMapMax1</title>
+  <description>EGR monitor test, phase 1: Map below this $2619</description>
+  <CATEGORYMEM index="0" category="3" />
+  <EMBEDDEDDATA mmedaddress="0x2619" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units>kPa</units>
+  <decimalpl>1</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X/2.428">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2C5" flags="0x0">
+  <title>EgrMonMapMin2</title>
+  <description>EGR monitor test, phase 2: Map at or above this $261A</description>
+  <CATEGORYMEM index="0" category="3" />
+  <EMBEDDEDDATA mmedaddress="0x261A" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units>kPa</units>
+  <decimalpl>1</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X/2.428">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2C6" flags="0x0">
+  <title>EgrMonMapMax2</title>
+  <description>EGR monitor test, phase 2: Map below this $261B</description>
+  <CATEGORYMEM index="0" category="3" />
+  <EMBEDDEDDATA mmedaddress="0x261B" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units>kPa</units>
+  <decimalpl>1</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X/2.428">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2C7" flags="0x0">
+  <title>EgrMonThrottleMin1</title>
+  <description>EGR monitor test, phase 1: ThrottleAboveClosed at or above this $261C</description>
+  <CATEGORYMEM index="0" category="3" />
+  <EMBEDDEDDATA mmedaddress="0x261C" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2C8" flags="0x0">
+  <title>EgrMonThrottleMax1</title>
+  <description>EGR monitor test, phase 1: ThrottleAboveClosed below this $261D</description>
+  <CATEGORYMEM index="0" category="3" />
+  <EMBEDDEDDATA mmedaddress="0x261D" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2C9" flags="0x0">
+  <title>EgrMonMapAccelMax</title>
+  <description>EGR monitor test, phase 1: MapAccelFuel at or below this $261E</description>
+  <CATEGORYMEM index="0" category="3" />
+  <EMBEDDEDDATA mmedaddress="0x261E" mmedelementsizebits="16" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2CA" flags="0x0">
+  <title>EgrMonTpsAccelMax</title>
+  <description>EGR monitor test, phase 1: AccelTpsFuel at or below this $2620</description>
+  <CATEGORYMEM index="0" category="3" />
+  <EMBEDDEDDATA mmedaddress="0x2620" mmedelementsizebits="16" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2CB" flags="0x0">
+  <title>EgrMonTipInMax</title>
+  <description>EGR monitor test, phase 1: TipInFuel at or below this $2622</description>
+  <CATEGORYMEM index="0" category="3" />
+  <EMBEDDEDDATA mmedaddress="0x2622" mmedelementsizebits="16" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2CC" flags="0x0">
+  <title>EgrMonDecelLeanMin</title>
+  <description>EGR monitor test, phase 1: DecelLeanFuel 0 or at or above this $2624</description>
+  <CATEGORYMEM index="0" category="3" />
+  <EMBEDDEDDATA mmedaddress="0x2624" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2CD" flags="0x0">
+  <title>EgrMonThrottleMin2</title>
+  <description>EGR monitor test, phase 2: ThrottleAboveClosed at or above this $2625</description>
+  <CATEGORYMEM index="0" category="3" />
+  <EMBEDDEDDATA mmedaddress="0x2625" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2CE" flags="0x0">
+  <title>EgrMonThrottleMax2</title>
+  <description>EGR monitor test, phase 2: ThrottleAboveClosed below this $2626</description>
+  <CATEGORYMEM index="0" category="3" />
+  <EMBEDDEDDATA mmedaddress="0x2626" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2CF" flags="0x0">
+  <title>EgrMonRpmMin1</title>
+  <description>EGR monitor test, phase 1: EngineRpm at or above this $2627</description>
+  <CATEGORYMEM index="0" category="3" />
+  <EMBEDDEDDATA mmedaddress="0x2627" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units>rpm</units>
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X*32">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2D0" flags="0x0">
+  <title>EgrMonRpmMax1</title>
+  <description>EGR monitor test, phase 1: EngineRpm below this $2628</description>
+  <CATEGORYMEM index="0" category="3" />
+  <EMBEDDEDDATA mmedaddress="0x2628" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units>rpm</units>
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X*32">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2D1" flags="0x0">
+  <title>EgrMonRpmMin2</title>
+  <description>EGR monitor test, phase 2: EngineRpm at or above this $2629</description>
+  <CATEGORYMEM index="0" category="3" />
+  <EMBEDDEDDATA mmedaddress="0x2629" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units>rpm</units>
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X*32">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2D2" flags="0x0">
+  <title>EgrMonRpmMax2</title>
+  <description>EGR monitor test, phase 2: EngineRpm below this $262A</description>
+  <CATEGORYMEM index="0" category="3" />
+  <EMBEDDEDDATA mmedaddress="0x262A" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units>rpm</units>
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X*32">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2D3" flags="0x0">
+  <title>EgrFlowFailCount</title>
+  <description>EGR flow report (EgrFlowReport): failed tests that set the EGR flow failure (P0401) $262B</description>
+  <CATEGORYMEM index="0" category="3" />
+  <EMBEDDEDDATA mmedaddress="0x262B" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2D4" flags="0x0">
+  <title>EgrFlowPassCount</title>
+  <description>EGR flow report: count after which the monitor is complete for the drive cycle $262C</description>
+  <CATEGORYMEM index="0" category="3" />
+  <EMBEDDEDDATA mmedaddress="0x262C" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2D5" flags="0x0">
+  <title>EgrMonPhase2Time</title>
+  <description>EGR monitor (EgrOutputControl): phase timer at which a test whose trim change is below EgrMonDeltaMin is reported by EgrFlowReport $262D</description>
+  <CATEGORYMEM index="0" category="3" />
+  <EMBEDDEDDATA mmedaddress="0x262D" mmedelementsizebits="16" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2D6" flags="0x0">
+  <title>EgrMonDeltaMin</title>
+  <description>EGR monitor (EgrOutputControl): change of the averaged trim between EGR on and off (EgrMonTrimDelta) at or above which the test passes (EgrMonReset) $262F</description>
+  <CATEGORYMEM index="0" category="3" />
+  <EMBEDDEDDATA mmedaddress="0x262F" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2D7" flags="0x0">
+  <title>EgrMonStartCoolantMin</title>
+  <description>EGR monitor test: StartCoolantTemp2 must be above this; at or below it the monitor is disabled for the drive cycle $2631</description>
+  <CATEGORYMEM index="0" category="3" />
+  <EMBEDDEDDATA mmedaddress="0x2631" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units>deg C</units>
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X-128">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2D8" flags="0x0">
+  <title>EgrMonVacuumMin</title>
+  <description>EGR monitor test: ManifoldVacuum at or above this $2632</description>
+  <CATEGORYMEM index="0" category="3" />
+  <EMBEDDEDDATA mmedaddress="0x2632" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2D9" flags="0x0">
+  <title>EgrMonRunTimeMin</title>
+  <description>EGR monitor test: Count3s at or above this (about 3 s per count) $2633</description>
+  <CATEGORYMEM index="0" category="3" />
+  <EMBEDDEDDATA mmedaddress="0x2633" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2DA" flags="0x0">
+  <title>EgrMonTrimStep</title>
+  <description>EGR monitor trim tracking (EgrMonCalc): step by which the held maximum or minimum trim moves back once held EgrMonTrimHoldCount passes $2634</description>
+  <CATEGORYMEM index="0" category="3" />
+  <EMBEDDEDDATA mmedaddress="0x2634" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2DB" flags="0x0">
+  <title>EgrMonTrimHoldCount</title>
+  <description>EGR monitor trim tracking: passes a maximum or minimum is held before it moves by EgrMonTrimStep $2635</description>
+  <CATEGORYMEM index="0" category="3" />
+  <EMBEDDEDDATA mmedaddress="0x2635" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2DC" flags="0x0">
+  <title>EgrMonSwitchMax</title>
+  <description>EGR monitor trim tracking, phase 2: O2 switch count at which the held maximum and minimum restart from the current trim $2636</description>
+  <CATEGORYMEM index="0" category="3" />
+  <EMBEDDEDDATA mmedaddress="0x2636" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2DD" flags="0x0">
   <title>MisfireIdleCoolantMax</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Idle hold-off branch: coolant up to this value; exact stock bytes D0. Source-qualified; no changed calibration or physical measurement. $26D4</description>
   <CATEGORYMEM index="0" category="8" />
@@ -14865,7 +15213,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2C1" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2DE" flags="0x0">
   <title>ChargeMonRpmMin</title>
   <description>CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Charging monitor: engine rpm at or above this value; exact stock bytes 24. Source-qualified; no changed calibration or physical measurement. $3DBB</description>
   <CATEGORYMEM index="0" category="8" />

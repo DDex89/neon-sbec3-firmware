@@ -4726,11 +4726,69 @@ FuelSysRichLimitPurge:
         dc.b    $9A,$CD,$24,$FC,$60,$96,$61,$96,$5E,$3D,$27,$40,$26,$01,$00,$01
         dc.b    $00,$01,$00,$80,$24,$9B,$80,$80,$4B,$10,$0D,$F3,$0D,$F3,$0D,$F3
         dc.b    $0D,$F3,$38,$38,$38,$38,$25,$73,$8C,$73,$8C,$C1,$DA,$C1,$DA,$50
-        dc.b    $7A,$88,$7F,$82,$05,$5F,$02,$00,$41,$1E,$B3,$63,$96,$59,$96,$03
-        dc.b    $3F,$01,$00,$01,$00,$01,$00,$80,$03,$3F,$46,$54,$44,$55,$03,$03
-        dc.b    $00,$8F,$0F,$5C,$58,$31,$41,$0A,$12,$1F,$0D,$F3,$0D,$F3,$0D,$F3
-        dc.b    $0D,$F3,$30,$30,$30,$30,$25,$A8,$03,$2D,$CD,$55,$04,$C4,$B4,$00
-        dc.b    $00,$17,$54,$38,$00,$0C,$00,$08,$00,$FF,$03,$02,$10,$02
+        dc.b    $7A,$88,$7F,$82,$05,$5F,$02
+EgrMonPhase1Time:
+        dc.b    $00,$41                                  ; EGR monitor test (EgrMonTest): length of phase 1 (EGR on), in passes of EgrMonPhaseTimer; above it phase 2 (EGR off) starts
+EgrMonTrimHigh:
+        dc.b    $1E                                      ; EGR monitor test: both short-term trims must be at or below this (signed)
+EgrMonTrimLow:
+        dc.b    $B3                                      ; EGR monitor test: both short-term trims must be at or above this (signed)
+EgrMonMapMin1:
+        dc.b    $63                                      ; EGR monitor test, phase 1: Map at or above this
+EgrMonMapMax1:
+        dc.b    $96                                      ; EGR monitor test, phase 1: Map below this
+EgrMonMapMin2:
+        dc.b    $59                                      ; EGR monitor test, phase 2: Map at or above this
+EgrMonMapMax2:
+        dc.b    $96                                      ; EGR monitor test, phase 2: Map below this
+EgrMonThrottleMin1:
+        dc.b    $03                                      ; EGR monitor test, phase 1: ThrottleAboveClosed at or above this
+EgrMonThrottleMax1:
+        dc.b    $3F                                      ; EGR monitor test, phase 1: ThrottleAboveClosed below this
+EgrMonMapAccelMax:
+        dc.b    $01,$00                                  ; EGR monitor test, phase 1: MapAccelFuel at or below this
+EgrMonTpsAccelMax:
+        dc.b    $01,$00                                  ; EGR monitor test, phase 1: AccelTpsFuel at or below this
+EgrMonTipInMax:
+        dc.b    $01,$00                                  ; EGR monitor test, phase 1: TipInFuel at or below this
+EgrMonDecelLeanMin:
+        dc.b    $80                                      ; EGR monitor test, phase 1: DecelLeanFuel 0 or at or above this
+EgrMonThrottleMin2:
+        dc.b    $03                                      ; EGR monitor test, phase 2: ThrottleAboveClosed at or above this
+EgrMonThrottleMax2:
+        dc.b    $3F                                      ; EGR monitor test, phase 2: ThrottleAboveClosed below this
+EgrMonRpmMin1:
+        dc.b    $46                                      ; EGR monitor test, phase 1: EngineRpm at or above this
+EgrMonRpmMax1:
+        dc.b    $54                                      ; EGR monitor test, phase 1: EngineRpm below this
+EgrMonRpmMin2:
+        dc.b    $44                                      ; EGR monitor test, phase 2: EngineRpm at or above this
+EgrMonRpmMax2:
+        dc.b    $55                                      ; EGR monitor test, phase 2: EngineRpm below this
+EgrFlowFailCount:
+        dc.b    $03                                      ; EGR flow report (EgrFlowReport): failed tests that set the EGR flow failure (P0401)
+EgrFlowPassCount:
+        dc.b    $03                                      ; EGR flow report: count after which the monitor is complete for the drive cycle
+EgrMonPhase2Time:
+        dc.b    $00,$8F                                  ; EGR monitor (EgrOutputControl): phase timer at which a test whose trim change is below EgrMonDeltaMin is reported by EgrFlowReport
+EgrMonDeltaMin:
+        dc.b    $0F                                      ; EGR monitor (EgrOutputControl): change of the averaged trim between EGR on and off (EgrMonTrimDelta) at or above which the test passes (EgrMonReset)
+        dc.b    $5C
+EgrMonStartCoolantMin:
+        dc.b    $58                                      ; EGR monitor test: StartCoolantTemp2 must be above this; at or below it the monitor is disabled for the drive cycle
+EgrMonVacuumMin:
+        dc.b    $31                                      ; EGR monitor test: ManifoldVacuum at or above this
+EgrMonRunTimeMin:
+        dc.b    $41                                      ; EGR monitor test: Count3s at or above this (about 3 s per count)
+EgrMonTrimStep:
+        dc.b    $0A                                      ; EGR monitor trim tracking (EgrMonCalc): step by which the held maximum or minimum trim moves back once held EgrMonTrimHoldCount passes
+EgrMonTrimHoldCount:
+        dc.b    $12                                      ; EGR monitor trim tracking: passes a maximum or minimum is held before it moves by EgrMonTrimStep
+EgrMonSwitchMax:
+        dc.b    $1F                                      ; EGR monitor trim tracking, phase 2: O2 switch count at which the held maximum and minimum restart from the current trim
+        dc.b    $0D,$F3,$0D,$F3,$0D,$F3,$0D,$F3,$30,$30,$30,$30,$25,$A8,$03,$2D
+        dc.b    $CD,$55,$04,$C4,$B4,$00,$00,$17,$54,$38,$00,$0C,$00,$08,$00,$FF
+        dc.b    $03,$02,$10,$02
 
 ;---------------------------------------------------------------------------------------------------
 ; MisfireDevCurve ($265B): 2D table, 5 points, unsigned
@@ -12681,7 +12739,7 @@ L09290:
         LDAA    >O2ResetFlags,Z
         BITA    #$20
         BEQ     L092B8
-        LDAA    $027C,Z
+        LDAA    >EgrMonTrimOn1,Z
         CLRB
         TDE
         CLR     $02,X
@@ -12695,7 +12753,7 @@ L092B8:
         LDAA    >O2ResetFlags,Z
         BITA    #$10
         BEQ     L092D8
-        LDAA    $0284,Z
+        LDAA    >EgrMonTrimOn2,Z
         CLRB
         TDE
         CLR     $02,Y

@@ -8260,14 +8260,14 @@ L158C8:
         BNE     L158F8
         JSR     EgrMonTest
         BEQ     L158F8
-        LDAB    $0279,Z
-        CMPB    $262F
+        LDAB    >EgrMonTrimDelta,Z
+        CMPB    >EgrMonDeltaMin
         BCS     L158EA
         JSR     EgrMonReset
         BRA     L158F8
 L158EA:
         LDD     >EgrMonPhaseTimer,Z
-        CPD     $262D
+        CPD     >EgrMonPhase2Time
         BCS     L158F8
         JSR     EgrFlowReport
 L158F8:
@@ -8387,7 +8387,7 @@ L15A42:
         BEQ     L15A4E
         STAB    >CalcEngine533,Z
 L15A4E:
-        CMPB    $262B
+        CMPB    >EgrFlowFailCount
         BCS     L15A7C
         CLR     >EgrFlow589,Z
         CLR     >CalcEngine533,Z
@@ -8406,7 +8406,7 @@ L15A7C:
         BEQ     L15A88
         STAB    >EgrFlow589,Z
 L15A88:
-        CMPB    $262C
+        CMPB    >EgrFlowPassCount
         BCS     L15AB2
 L15A8E:
         CLR     >CalcEngine533,Z
@@ -8423,12 +8423,12 @@ L15AAE:
         STAB    <MonStatusEgrFlow,Z
 L15AB2:
         BSET    >O2ResetFlags,Z,#$30                     ; bit 5: post-fuel-cut O2 check pending, sensor 1 (O2PostFuelCheck); bit 4: post-fuel-cut O2 check pending, sensor 2 (O2PostFuelCheck)
-        LDAA    $027C,Z
-        STAA    $027E,Z
-        STAA    $027F,Z
-        LDAA    $0284,Z
-        STAA    $0286,Z
-        STAA    $0287,Z
+        LDAA    >EgrMonTrimOn1,Z
+        STAA    >EgrMonTrimMax1,Z
+        STAA    >EgrMonTrimMin1,Z
+        LDAA    >EgrMonTrimOn2,Z
+        STAA    >EgrMonTrimMax2,Z
+        STAA    >EgrMonTrimMin2,Z
         RTS
         dc.b    $05,$00,$05,$1D,$02,$7E,$02,$80,$02,$7F,$02,$81,$02,$82,$02,$83
         dc.b    $02,$7D,$05,$21,$05,$3E,$02,$86,$02,$88,$02,$87,$02,$89,$02,$8A
@@ -8487,7 +8487,7 @@ L15B58:
         ANDP    #$FF1F
         LDE     $000C,X
         LDAA    E,Z
-        CMPA    $2636
+        CMPA    >EgrMonSwitchMax
         BCS     L15B98
         CLRA
         STAA    E,Z
@@ -8507,7 +8507,7 @@ L15B58:
 L15B98:
         LDE     $000E,X
         LDAA    E,Z
-        CMPA    $2636
+        CMPA    >EgrMonSwitchMax
         BCS     L15BC6
         CLRA
         STAA    E,Z
@@ -8524,11 +8524,11 @@ L15B98:
 L15BC6:
         LDE     $0006,X
         LDAB    E,Z
-        CMPB    $2635
+        CMPB    >EgrMonTrimHoldCount
         BCS     L15BF2
         LDE     $0004,X
         LDAA    E,Z
-        SUBA    $2634
+        SUBA    >EgrMonTrimStep
         BVC     L15BE6
         BMI     L15BE4
         LDAA    #$80
@@ -8550,11 +8550,11 @@ L15BF2:
 L15BFE:
         LDE     $000A,X
         LDAB    E,Z
-        CMPB    $2635
+        CMPB    >EgrMonTrimHoldCount
         BCS     L15C2A
         LDE     $0008,X
         LDAA    E,Z
-        ADDA    $2634
+        ADDA    >EgrMonTrimStep
         BVC     L15C1E
         BPL     L15C1C
         LDAA    #$7F
@@ -8585,10 +8585,10 @@ EgrMonitorTask:
         JSR     EgrMonTest
         BEQ     L15C80
         LDD     >EgrMonPhaseTimer,Z
-        CPD     $262D
+        CPD     >EgrMonPhase2Time
         BCS     L15C80
-        LDAB    $0279,Z
-        CMPB    $262F
+        LDAB    >EgrMonTrimDelta,Z
+        CMPB    >EgrMonDeltaMin
         BCC     L15C70
         JSR     EgrFlowReport
         BRSET   <MonStatusEgrFlow,Z,#$20,L15C6A
@@ -8623,12 +8623,12 @@ EgrMonReset:
         BCLR    <MonStatusEgrFlow,Z,#$8C                 ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 5) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
 L15CA4:
         BSET    >O2ResetFlags,Z,#$30                     ; bit 5: post-fuel-cut O2 check pending, sensor 1 (O2PostFuelCheck); bit 4: post-fuel-cut O2 check pending, sensor 2 (O2PostFuelCheck)
-        LDAA    $027C,Z
-        STAA    $027E,Z
-        STAA    $027F,Z
-        LDAA    $0284,Z
-        STAA    $0286,Z
-        STAA    $0287,Z
+        LDAA    >EgrMonTrimOn1,Z
+        STAA    >EgrMonTrimMax1,Z
+        STAA    >EgrMonTrimMin1,Z
+        LDAA    >EgrMonTrimOn2,Z
+        STAA    >EgrMonTrimMax2,Z
+        STAA    >EgrMonTrimMin2,Z
         RTS
 
 ;---------------------------------------------------------------------------------------------------
@@ -8637,14 +8637,14 @@ L15CA4:
 ;---------------------------------------------------------------------------------------------------
 EgrMonTest:
         LDAB    >StartCoolantTemp2,Z
-        CMPB    $2631
+        CMPB    >EgrMonStartCoolantMin
         BHI     L15CDA
         BRSET   >Options0325,#$40,L15F84
         BCLR    <MonStatusEgrFlow,Z,#$80                 ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 5) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
         LBRA    L15F84
 L15CDA:
         LDAB    >Count3s,Z
-        CMPB    $2633
+        CMPB    >EgrMonRunTimeMin
         LBCS    L15F84
         BRSET   >Options0325,#$40,L15CF8
         BRCLR   >MonStatusEgrFlow,Z,#$80,L15F84          ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 5) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
@@ -8681,7 +8681,7 @@ L15D2C:
         BRSET   >FaultSet13,Z,#$01,L15F84                ; bit 0: P0143
         BRSET   >FaultSet10,Z,#$01,L15F84                ; bit 0: P1295
         LDAB    >ManifoldVacuum,Z
-        CMPB    $2632
+        CMPB    >EgrMonVacuumMin
         LBCS    L15F84
         BRCLR   >EgrMonFlags,Z,#$40,L15D88               ; bit 6: EGR flow monitor failed (fail count reached EgrMonFailCount)
         BRCLR   $0270,Z,#$80,L15F84
@@ -8690,45 +8690,45 @@ L15D2C:
 L15D88:
         BRSET   >EgrMonFlags,Z,#$10,L15EBA               ; bit 4: EGR flow result above the pass window this test
         LDD     >EgrMonPhaseTimer,Z
-        CPD     $2614
+        CPD     >EgrMonPhase1Time
         LBHI    L15E9E
         LDAB    >Map,Z
-        CMPB    $2619
+        CMPB    >EgrMonMapMax1
         LBCC    L15F84
-        CMPB    $2618
+        CMPB    >EgrMonMapMin1
         LBCS    L15F84
         LDAB    >ThrottleAboveClosed,Z
-        CMPB    $261D
+        CMPB    >EgrMonThrottleMax1
         LBCC    L15F84
-        CMPB    $261C
+        CMPB    >EgrMonThrottleMin1
         LBCS    L15F84
         LDAB    >EngineRpm,Z
-        CMPB    $2628
+        CMPB    >EgrMonRpmMax1
         LBCC    L15F84
-        CMPB    $2627
+        CMPB    >EgrMonRpmMin1
         LBCS    L15F84
-        LDAB    $2616
+        LDAB    >EgrMonTrimHigh
         CMPB    >ShortTermTrim1,Z
         LBLT    L15F84
         CMPB    >ShortTermTrim2,Z
         LBLT    L15F84
-        LDAB    $2617
+        LDAB    >EgrMonTrimLow
         CMPB    >ShortTermTrim1,Z
         LBGT    L15F84
         CMPB    >ShortTermTrim2,Z
         LBGT    L15F84
         LDD     >MapAccelFuel,Z
-        CPD     $261E
+        CPD     >EgrMonMapAccelMax
         LBHI    L15F84
         LDD     >AccelTpsFuel,Z
-        CPD     $2620
+        CPD     >EgrMonTpsAccelMax
         LBHI    L15F84
         LDD     >TipInFuel,Z
-        CPD     $2622
+        CPD     >EgrMonTipInMax
         LBHI    L15F84
         LDAA    >DecelLeanFuel,Z
         BEQ     L15E30
-        CMPA    $2624
+        CMPA    >EgrMonDecelLeanMin
         LBCS    L15F84
 L15E30:
         BRSET   >Options0325,#$40,L15E3A
@@ -8741,25 +8741,25 @@ L15E44:
         BSET    >EgrMonFlags,Z,#$04                      ; bit 2: EGR flow test phase running; EGR, closed loop and purge wait (EgrFlowMonitor)
         LDX     #$5AD0
         JSR     EgrMonCalc
-        LDAA    $027E,Z
-        LDAB    $027F,Z
+        LDAA    >EgrMonTrimMax1,Z
+        LDAB    >EgrMonTrimMin1,Z
         JSR     EgrMonStep
-        STAB    $027C,Z
+        STAB    >EgrMonTrimOn1,Z
         BRSET   >Options031E,#$40,L15E80                 ; bit 6: Second upstream oxygen channel configuration gate
-        LDAA    $027E,Z
-        STAA    $0286,Z
-        LDAA    $027F,Z
-        STAA    $0287,Z
-        LDAA    $027C,Z
-        STAA    $0284,Z
+        LDAA    >EgrMonTrimMax1,Z
+        STAA    >EgrMonTrimMax2,Z
+        LDAA    >EgrMonTrimMin1,Z
+        STAA    >EgrMonTrimMin2,Z
+        LDAA    >EgrMonTrimOn1,Z
+        STAA    >EgrMonTrimOn2,Z
         BRA     L15E98
 L15E80:
         LDX     #$5AE2
         JSR     EgrMonCalc
-        LDAA    $0286,Z
-        LDAB    $0287,Z
+        LDAA    >EgrMonTrimMax2,Z
+        LDAB    >EgrMonTrimMin2,Z
         JSR     EgrMonStep
-        STAB    $0284,Z
+        STAB    >EgrMonTrimOn2,Z
 L15E98:
         CLRA
         LBRA    L15FC0
@@ -8767,68 +8767,68 @@ L15E9E:
         CLRW    >EgrMonPhaseTimer,Z
         BSET    >EgrMonFlags,Z,#$10                      ; bit 4: EGR flow result above the pass window this test
         BCLR    >EgrMonFlags,Z,#$04                      ; bit 2: EGR flow test phase running; EGR, closed loop and purge wait (EgrFlowMonitor)
-        LDAB    $027C,Z
-        STAB    $027D,Z
-        LDAB    $0284,Z
-        STAB    $0285,Z
+        LDAB    >EgrMonTrimOn1,Z
+        STAB    >EgrMonTrimOff1,Z
+        LDAB    >EgrMonTrimOn2,Z
+        STAB    >EgrMonTrimOff2,Z
 L15EBA:
         INCW    >EgrMonPhaseTimer,Z
         BNE     L15EC4
         DECW    >EgrMonPhaseTimer,Z
 L15EC4:
         LDAB    >Map,Z
-        CMPB    $261B
+        CMPB    >EgrMonMapMax2
         LBCC    L15F84
-        CMPB    $261A
+        CMPB    >EgrMonMapMin2
         LBCS    L15F84
         LDAB    >ThrottleAboveClosed,Z
-        CMPB    $2626
+        CMPB    >EgrMonThrottleMax2
         LBCC    L15F84
-        CMPB    $2625
+        CMPB    >EgrMonThrottleMin2
         LBCS    L15F84
         LDAB    >EngineRpm,Z
-        CMPB    $262A
+        CMPB    >EgrMonRpmMax2
         LBCC    L15F84
-        CMPB    $2629
+        CMPB    >EgrMonRpmMin2
         LBCS    L15F84
         LDX     #$5AD0
         JSR     EgrMonCalc
-        LDAA    $027E,Z
-        LDAB    $027F,Z
+        LDAA    >EgrMonTrimMax1,Z
+        LDAB    >EgrMonTrimMin1,Z
         JSR     EgrMonStep
-        STAB    $027D,Z
+        STAB    >EgrMonTrimOff1,Z
         BRSET   >Options031E,#$40,L15F38                 ; bit 6: Second upstream oxygen channel configuration gate
-        LDAA    $027E,Z
-        STAA    $0286,Z
-        LDAA    $027F,Z
-        STAA    $0287,Z
-        LDAA    $027D,Z
-        STAA    $0285,Z
+        LDAA    >EgrMonTrimMax1,Z
+        STAA    >EgrMonTrimMax2,Z
+        LDAA    >EgrMonTrimMin1,Z
+        STAA    >EgrMonTrimMin2,Z
+        LDAA    >EgrMonTrimOff1,Z
+        STAA    >EgrMonTrimOff2,Z
         BRA     L15F50
 L15F38:
         LDX     #$5AE2
         JSR     EgrMonCalc
-        LDAA    $0286,Z
-        LDAB    $0287,Z
+        LDAA    >EgrMonTrimMax2,Z
+        LDAB    >EgrMonTrimMin2,Z
         JSR     EgrMonStep
-        STAB    $0285,Z
+        STAB    >EgrMonTrimOff2,Z
 L15F50:
-        LDAA    $027D,Z
-        LDAB    $0285,Z
+        LDAA    >EgrMonTrimOff1,Z
+        LDAB    >EgrMonTrimOff2,Z
         JSR     EgrMonStep
-        STAB    $0278,Z
+        STAB    >EgrMonTrimOffAvg,Z
         TDE
-        LDAA    $027C,Z
-        LDAB    $0284,Z
+        LDAA    >EgrMonTrimOn1,Z
+        LDAB    >EgrMonTrimOn2,Z
         JSR     EgrMonStep
-        STAB    $0271,Z
+        STAB    >EgrMonTrimOnAvg,Z
         SDE
         TED
         TSTA
         BEQ     L15F7C
         CLRB
 L15F7C:
-        STAB    $0279,Z
+        STAB    >EgrMonTrimDelta,Z
         LDAA    #$FF
         BRA     L15FC0
 L15F84:
@@ -8839,12 +8839,12 @@ L15F84:
         BITA    #$10
         BEQ     L15FB0
         BSET    >O2ResetFlags,Z,#$30                     ; bit 5: post-fuel-cut O2 check pending, sensor 1 (O2PostFuelCheck); bit 4: post-fuel-cut O2 check pending, sensor 2 (O2PostFuelCheck)
-        LDAA    $027C,Z
-        STAA    $027E,Z
-        STAA    $027F,Z
-        LDAA    $0284,Z
-        STAA    $0286,Z
-        STAA    $0287,Z
+        LDAA    >EgrMonTrimOn1,Z
+        STAA    >EgrMonTrimMax1,Z
+        STAA    >EgrMonTrimMin1,Z
+        LDAA    >EgrMonTrimOn2,Z
+        STAA    >EgrMonTrimMax2,Z
+        STAA    >EgrMonTrimMin2,Z
 L15FB0:
         BCLR    >EgrMonFlags,Z,#$14                      ; bit 4: EGR flow result above the pass window this test; bit 2: EGR flow test phase running; EGR, closed loop and purge wait (EgrFlowMonitor)
         BRSET   >Options0325,#$40,L15FBE
