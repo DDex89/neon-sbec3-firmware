@@ -651,7 +651,7 @@ $85F2–$85FF при любом банке. Этот вывод проверяе
 на компьютере и использует штатные публикации как эталон.
 Согласованность новой публикации при прерываниях и владение RAM
 остаются открытыми.
-[Регрессия ReCore](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/spark_state_lifetime_audit.py)
+[Регрессия ReCore](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/spark_state_lifetime_audit.py) (приватный репозиторий ReCore)
 
 ## Часть 36. Дополнительный IRQ7 в оценке стека
 
@@ -697,7 +697,7 @@ purge с диагностическим PIT остаются открытыми.
 Actions не запускался. Расположение нового состояния в RAM,
 глобальная граница стека, фактическая доставка IRQ и сроки
 обновления GPT требуют отдельных проверок.
-[Регрессия ReCore](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/compact_publication_machine.py)
+[Регрессия ReCore](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/compact_publication_machine.py) (приватный репозиторий ReCore)
 
 ## Часть 38. Точки встраивания Spark на двух основных ROM
 
@@ -724,7 +724,7 @@ Actions не запускался. Расположение нового сос�
 Подтверждена возможность перенести штатные инструкции в модели.
 Размещение полной реализации Q4, владение RAM, IRQ внутри
 временных вызовов и реальные сроки GPT остаются открытыми.
-[Регрессия ReCore](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_detour_audit.py)
+[Регрессия ReCore](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_detour_audit.py) (приватный репозиторий ReCore)
 
 ## Часть 39. Передача Q4 на стеке при штатном CCD IRQ4
 
@@ -748,7 +748,7 @@ Actions не запускался. Расположение нового сос�
 путей. Подготовка аргумента в коде, постоянная публикация Q4,
 другие векторы и сроки обновления GPT остаются открытыми.
 Оба ROM собраны побайтно в обоих репозиториях. CI не запускался.
-[Регрессия ReCore](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_detour_irq_audit.py)
+[Регрессия ReCore](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_detour_irq_audit.py) (приватный репозиторий ReCore)
 
 ## Часть 40. Подготовка аргументов Q4 и обычный PIT
 
@@ -777,7 +777,7 @@ PIT. Пары совпали по записям GPT и конечному со�
 аргумента. Остаются соединение с реальными вычислениями Spark,
 постоянная публикация в RAM, другие прерывания и сроки GPT.
 Оба ROM собраны побайтно в обоих репозиториях. CI не запускался.
-[Регрессия ReCore](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_argument_producer_audit.py)
+[Регрессия ReCore](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_argument_producer_audit.py) (приватный репозиторий ReCore)
 
 ## Часть 41. Расчёт Q4 и передача результата на одном CPU16
 
@@ -830,4 +830,4 @@ PIT. Пары совпали по записям GPT и конечному со�
 обновления GPT на подходящем ЭБУ.
 Команды сводного профиля `audit` ReCore прошли локально.
 GitHub Actions не запускался.
-[Регрессия ReCore](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_live_arguments_audit.py)
+[Регрессия ReCore](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_live_arguments_audit.py) (приватный репозиторий ReCore)

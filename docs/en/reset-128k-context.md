@@ -9,7 +9,7 @@ Marker 4AB5 selects warm startup, 4AB4 bypasses one diagnostic setup and 4AB6
 selects the IacResetBaro path. Ordinary IRQ and exception processing OR a mask
 into UnexpectedIrqFlags F8000. The cold copy can replace it.
 
-Migration: stock [24d85a8](https://github.com/DDex89/neon-sbec3-firmware/commit/24d85a866641cb2b62ab62d8bbc44cacae9d8ff5), ReCore [7e585ad](https://github.com/DDex89/recore-sbec3/commit/7e585ad43d1ddc24b0a951d6cc6898a37fb0cc8d). Twelve direct source operands migrated, four port maps and two hand overlays, equates unchanged in value; exact inverse name substitution restored banks/equates. No binary or XDF edits, no new ROM execution.
+Migration: stock [24d85a8](https://github.com/DDex89/neon-sbec3-firmware/commit/24d85a866641cb2b62ab62d8bbc44cacae9d8ff5), ReCore [7e585ad](https://github.com/DDex89/recore-sbec3/commit/7e585ad43d1ddc24b0a951d6cc6898a37fb0cc8d) (private ReCore repository). Twelve direct source operands migrated, four port maps and two hand overlays, equates unchanged in value; exact inverse name substitution restored banks/equates. No binary or XDF edits, no new ROM execution.
 
 ## O2SwitchState address context
 
@@ -61,7 +61,7 @@ All 16 slices cleared $F85F2–$F85FF and preserved the bytes immediately
 outside the corresponding clear range. The test supplies the marker and
 bank context, and ends before the following reset actions. It establishes
 initialization coverage. Runtime ownership of the range remains open.
-[Exact-ROM reset regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/reset_validity_audit.py)
+[Exact-ROM reset regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/reset_validity_audit.py) (private ReCore repository)
 
 ## Idle oxygen monitor descriptor writes
 
@@ -79,7 +79,7 @@ probes. Neither the GPT compare words nor $F85F2–$F85FF overlaps these
 destinations. Sixteen full wrapper controls confirmed that the entry
 selects the descriptor bank and restores caller X, Y, K and SP. This
 covers the pinned descriptor writes with intact bank and stack context.
-[Descriptor and bank regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_rom_table_store_audit.py)
+[Descriptor and bank regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_rom_table_store_audit.py) (private ReCore repository)
 
 ## SelectCell3x3 local state
 
@@ -102,7 +102,7 @@ Three more reads per mode used a byte from four captures earlier. Stock
 `PSHA` at $0E618 left $0B. The in-memory DinoFuel Q11 `BSR` at $0FCDE
 ($0FCE0 before the 2026-12-01 lookup change) left $60 from the stacked CCR/PK word. All 32 paired `EventCellIndex`
 publications per ROM matched across the two fuel modes.
-[Stack writer regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_cell_stack_provenance_audit.py)
+[Stack writer regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_cell_stack_provenance_audit.py) (private ReCore repository)
 
 ## Closed-loop oxygen reset and OC4
 
@@ -138,4 +138,4 @@ in memory sets the current and retained bits. Two explicit
 `ReportPass` calls with the row supplied clear the current bit and
 preserve history. This identifies the normal reporting gates for the
 conditional OC4 trace. Other ways to reach the live state remain open.
-[Closed-loop and OC4 regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_o2_closed_loop_alias_audit.py)
+[Closed-loop and OC4 regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_o2_closed_loop_alias_audit.py) (private ReCore repository)

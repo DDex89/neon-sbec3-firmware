@@ -27,4 +27,4 @@ For 05269854 the bytes were reconstructed from labelled table boundaries ($0300.
 
 Do not rerun the existing stack and timer-arithmetic proofs. Verify byte-mode cross-channel update timing, other computed RAM writers and actual compare deadlines. For EventSpark prove ordinary nonzero provenance or exclude it, including indirect/overlapping accesses and diagnostic states, before proposing a fix. HighRpmTimer is a separate work package. Preserve stock ROM bytes, no CI or hardware during hold.
 
-[Central register](https://github.com/DDex89/ECU-Test-Bench/blob/main/RESEARCH_REGISTER.md) · [ReCore backlog](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/TODO.md).
+[Central register](https://github.com/DDex89/ECU-Test-Bench/blob/main/RESEARCH_REGISTER.md) (private bench repository) · [ReCore backlog](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/TODO.md) (private ReCore repository).

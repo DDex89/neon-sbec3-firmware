@@ -98,7 +98,7 @@ ranges, and the base and stack-conditional candidate results. The
 possible-overlap group includes the known
 reset clear and sites covered by individual controls. Review that group
 against the ROM tables and caller state when narrowing the bounds.
-[Computed address regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_index_domain_audit.py)
+[Computed address regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_index_domain_audit.py) (private ReCore repository)
 
 Add `--include-siblings` to audit and export all four ROMs. Independent
 decoding and ROM table reads reproduced all 1,536 computed sites in
@@ -123,7 +123,7 @@ descriptor rows. None of those accesses reached the candidate.
 
 The four exact ROMs have `Options031E.6` clear. The second descriptor
 row was exercised by supplying its guarded call sites directly.
-[EGR address regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_egr_ram_domain_audit.py)
+[EGR address regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_egr_ram_domain_audit.py) (private ReCore repository)
 
 Another 2,304 synchronous purge calls covered both stock call sites
 on each of the four ROMs. The indexed `MaxStore` writes were at or below
@@ -244,7 +244,7 @@ including the caller frame, in agreement with the source depth audit.
 The address bound relies on a coherent stack bank and intact saved
 register and return slots. Other pointers and asynchronous writes
 remain outside the walk.
-[Exact-ROM frame regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_speedctl_y_frame_audit.py)
+[Exact-ROM frame regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_speedctl_y_frame_audit.py) (private ReCore repository)
 
 ### Foreground and interrupt depth
 
@@ -257,7 +257,7 @@ paths give conditional totals of 138 bytes on 04887050 and 140 on
 This calculation uses the reviewed stock branch guards, valid tables
 and intact return frames. It ends at paths leading to reset or
 external RAM code.
-[Source stack and priority regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stack_direct_cfg_audit.py)
+[Source stack and priority regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stack_direct_cfg_audit.py) (private ReCore repository)
 
 In each A/B family pair the sibling ROM has byte-identical decoded
 instructions, the same vector and reviewed indexed-transfer targets,
@@ -308,7 +308,7 @@ the conditional startup bound is 22 + 82 = 104 bytes with normal IRQs
 and 114 bytes with one additional IRQ7. Paths that reach `MainLoop`
 arrive with the original startup SP. Unobserved exceptions and
 asynchronous frame changes remain outside the calculation.
-[Startup and IRQ stack audit](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stack_direct_cfg_audit.py)
+[Startup and IRQ stack audit](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stack_direct_cfg_audit.py) (private ReCore repository)
 
 ## Closed-loop restart flags
 
@@ -329,7 +329,7 @@ zero. Among the sites that could address the byte, 136/141 cannot set
 Some already have individual guards. The caller tests cover synchronous
 execution with supplied stock state. Async producers and the global
 stack bound remain open.
-[Flag writer and caller regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_closed_loop_gate_audit.py)
+[Flag writer and caller regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_closed_loop_gate_audit.py) (private ReCore repository)
 
 Remaining checks are computed X/Y/E,Z reads and writes, unresolved
 descriptor consumers and bank assumptions, stack high-water under

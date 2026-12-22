@@ -123,7 +123,7 @@ DriveFlags. Проверены оба состояния на каждом ROM. 
 CFORC и TFLG1. Поправка могла изменить решение о принудительном выходе
 при неизменном решении о замене слова. В прогонах TCNT задаётся моделью,
 а выполнение начинается после выбора канала сравнения.
-[Проверка замены значения и принудительного выхода](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/timer_window_guard.py)
+[Проверка замены значения и принудительного выхода](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/timer_window_guard.py) (приватный репозиторий ReCore)
 
 В первой фазе по $04AA0 настраивается и второй канал сравнения. Штатный
 код использует слово таймера события, `RefPeriodLow` и запас второго
@@ -133,7 +133,7 @@ $007F и TCNT. Знак результата определяет дополни
 сохранении предыдущих ветвлений первой фазы. При стендовой записи первой
 фазы следует захватить оба выхода. В модели оба выхода проверены во всех
 трёх фазах с заданными состояниями порта, регистров сравнения и TCNT.
-[Проверка штатных ветвей записи GPT](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_prewrite_audit.py)
+[Проверка штатных ветвей записи GPT](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_prewrite_audit.py) (приватный репозиторий ReCore)
 
 Проверки замены во второй и третьей фазах зависят от слова сравнения,
 оставленного предыдущей фазой. В 16 связанных прогонах на точных
@@ -144,7 +144,7 @@ ROM увеличение слова первой фазы на один отсч
 заменил значение. Оба случая воспроизвелись на обоих каналах и обоих
 основных ROM A/B с заданными состояниями входов. Достижимость этих
 сценариев при работающем двигателе ещё открыта.
-[Связанный прогон фаз IC1](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_machine_guard_audit.py)
+[Связанный прогон фаз IC1](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_machine_guard_audit.py) (приватный репозиторий ReCore)
 
 При выполнении условий OC3 и OC4 прибавляют `$109A + 8 * байт задержки`
 к предыдущему слову по $FF918 или $FF91A и сбрасывают бит режима выхода
@@ -155,7 +155,7 @@ ROM увеличение слова первой фазы на один отсч
 Оба слова сравнения GPT при этом сохраняются. Для привязки к стендовому
 сигналу полезно зафиксировать обновление OC3/OC4 между фазами IC1 и слово
 сравнения на входе следующей фазы, если эти данные доступны.
-[Проверка записей GPT и сохранения предыдущего слова](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_compare_provenance_audit.py)
+[Проверка записей GPT и сохранения предыдущего слова](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_compare_provenance_audit.py) (приватный репозиторий ReCore)
 
 В проверенных прогонах от вектора до `RTI` четвёртая фаза могла изменить
 TCTL1 и записать CFORC, сохраняя оба слова сравнения GPT. Входы IC1 без
@@ -165,7 +165,7 @@ TCTL1 и записать CFORC, сохраняя оба слова сравне
 сохранялись до записи CFORC включительно. Эти прогоны отражают обращения
 к регистрам с заданными входами. Аппаратный сброс и момент переключения
 катушки требуют отдельных измерений.
-[Проверка перезаписи GPT и путей обхода IC1](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_terminal_overwrite_audit.py)
+[Проверка перезаписи GPT и путей обхода IC1](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_terminal_overwrite_audit.py) (приватный репозиторий ReCore)
 
 Во второй фазе по $04CCC код может записать новое слово сравнения. На
 проверенном штатном пути разрешено зажигание по таймеру, выбранный бит
@@ -174,7 +174,7 @@ PORTGP установлен, бит режима этого канала в TCTL
 канал без чтения прежнего слова. Запись воспроизвелась на обоих каналах
 и обоих ROM. По $04CA0 код прибавляет задержку к предыдущему слову на
 соответствующем пути, поэтому прежнее смещение может сохраниться.
-[Проверка записей GPT во второй фазе](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_compare_recovery_audit.py)
+[Проверка записей GPT во второй фазе](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_compare_recovery_audit.py) (приватный репозиторий ReCore)
 
 Анализ вычисляемых адресов исключил пересечение с обоими словами
 сравнения GPT для 32 из 421 инструкций записи на 04887050 и 31 из 442
@@ -184,7 +184,7 @@ PORTGP установлен, бит режима этого канала в TCTL
 инструкций записи укладывались в расчётные диапазоны. В GPT писали
 по три из этих инструкций на каждом ROM. Остальные вычисляемые адреса
 и код, исполняемый из RAM, требуют отдельной проверки.
-[Аудит вычисляемых адресов](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_index_domain_audit.py)
+[Аудит вычисляемых адресов](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_index_domain_audit.py) (приватный репозиторий ReCore)
 
 Четыре участка выбора канала IC1 читают слово из нулевого банка ROM
 по $04816 или $04818. `TPD` и `TBYK` выбирают банк чтения для Y, а `TZX`
@@ -192,14 +192,14 @@ PORTGP установлен, бит режима этого канала в TCTL
 получаются адреса GPT `$FF91A` и `$FF918`. Оба селектора проверены на
 всех четырёх участках обоих ROM с разными входными банками. Полные
 прогоны IC1 охватили шесть из восьми сочетаний на каждом ROM.
-[Проверка ROM-таблицы и банков](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_rom_table_store_audit.py)
+[Проверка ROM-таблицы и банков](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_rom_table_store_audit.py) (приватный репозиторий ReCore)
 
 На стенде с известным ROM надо связать опорный сигнал коленвала,
 переключение выхода катушки и шкалу времени одной записью. В модели
 значения TCNT задавались контролируемо. Реальное время заряда катушки
 и задержку между решением программы и переключением выхода предстоит
 измерить на ЭБУ.
-[Проверка границ таймера на точных ROM](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_q4_adapter_audit.py)
+[Проверка границ таймера на точных ROM](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_q4_adapter_audit.py) (приватный репозиторий ReCore)
 
 Для ветки сброса кислородного контура сопоставить `FaultSet17.5` и
 состояние передних датчиков со словом сравнения OC4 и фронтом катушки.
@@ -210,4 +210,4 @@ PORTGP установлен, бит режима этого канала в TCTL
 
 ## Входные сценарии стенда ReCore
 
-[Порядок сверки штатной прошивки с Q11 в ReCore](https://github.com/DDex89/recore-sbec3/blob/a1b413d604ae0099fb56d457a588b2b07cabc703/docs/ru/sbec3-bench-validation.md)
+[Порядок сверки штатной прошивки с Q11 в ReCore](https://github.com/DDex89/recore-sbec3/blob/a1b413d604ae0099fb56d457a588b2b07cabc703/docs/ru/sbec3-bench-validation.md) (приватный репозиторий ReCore)

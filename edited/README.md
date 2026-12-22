@@ -19,7 +19,7 @@ part of this repository either, see [roms/README.md](../roms/README.md)).
 
 Planned and possible later work: [TODO.md](TODO.md).
 
-When a variant proves itself, it can move to [ReCore](https://github.com/DDex89/recore-sbec3).
+When a variant proves itself, it can move to [ReCore](https://github.com/DDex89/recore-sbec3) (private ReCore repository).
 ReCore uses its own map formats (DinoFuel V2, Spark V2), so the maps will be converted there, not
 copied.
 

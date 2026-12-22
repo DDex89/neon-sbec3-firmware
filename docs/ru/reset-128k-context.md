@@ -66,7 +66,7 @@ P1697 записывается при непригодном кольце SRI. �
 границами соответствующего диапазона сохранялись. Модель задаёт маркер
 и контекст банков. Прогон заканчивается перед следующими операциями
 сброса. Доступ к этому диапазону при работе ЭБУ ещё предстоит проверить.
-[Проверка очистки на точных ROM](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/reset_validity_audit.py)
+[Проверка очистки на точных ROM](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/reset_validity_audit.py) (приватный репозиторий ReCore)
 
 ## Записи по дескрипторам кислородного монитора на холостом ходу
 
@@ -85,7 +85,7 @@ P1697 записывается при непригодном кольце SRI. �
 В 16 полных прогонах входных обработчиков подтверждены выбор банка
 дескриптора и восстановление X, Y, K и SP. Результат относится к этим
 строкам и штатному контексту банков и стека.
-[Проверка дескрипторов и банков](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_rom_table_store_audit.py)
+[Проверка дескрипторов и банков](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_rom_table_store_audit.py) (приватный репозиторий ReCore)
 
 ## Локальное состояние SelectCell3x3
 
@@ -108,7 +108,7 @@ $07834 тремя входами раньше. Ещё три чтения пол
 В эксперименте с DinoFuel Q11 команда `BSR` по $0FCDE ($0FCE0 до изменения поиска 01.12.2026) оставила $60 из
 сохранённого в стеке слова CCR/PK. Все 32 парные записи `EventCellIndex`
 на каждом из двух ROM совпали между режимами.
-[Проверка источников байта стека](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_cell_stack_provenance_audit.py)
+[Проверка источников байта стека](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_cell_stack_provenance_audit.py) (приватный репозиторий ReCore)
 
 ## Сброс кислородного контура и OC4
 
@@ -146,4 +146,4 @@ $B5). При штатном `Options031E=$A2` холодный кислород�
 и сохранили историю. Для условной ветки OC4 проверены эти два
 ограничения штатного формирования флага. Остальные способы его
 установки ещё открыты.
-[Проверка кислородного контура и OC4](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_o2_closed_loop_alias_audit.py)
+[Проверка кислородного контура и OC4](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_o2_closed_loop_alias_audit.py) (приватный репозиторий ReCore)

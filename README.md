@@ -7,6 +7,8 @@ Talon with the 420A engine uses the same controller family and helps as a refere
 
 [Русская версия](README.ru.md)
 
+Links marked "private … repository" lead to DDex89 repositories that are not public (ECU-Test-Bench, recore-sbec3, dinofuel); only the owner and the research groups can open them.
+
 Companion project: [neon-fcc-firmware](https://github.com/DDex89/neon-fcc-firmware), the fully
 rebuilt and annotated firmware of the 1995 Neon controller (FCC, 68HC11). Much of the SBEC3 control
 logic and the units of its values descend from it.
@@ -90,4 +92,4 @@ at your own risk.
 
 See [RESEARCH_REFERENCES.md](RESEARCH_REFERENCES.md) for architecture-scoped research evidence and the cross-project register.
 
-[Current Stock-first S01 worklist](https://github.com/DDex89/ECU-Test-Bench/blob/main/STOCK_S01_WORKLIST.md#sbec3--cpu16): remaining A/B/854/C/256 KiB software qualification, without duplicating prior exact-ROM evidence.
+[Current Stock-first S01 worklist](https://github.com/DDex89/ECU-Test-Bench/blob/main/STOCK_S01_WORKLIST.md#sbec3--cpu16) (private bench repository): remaining A/B/854/C/256 KiB software qualification, without duplicating prior exact-ROM evidence.

@@ -106,8 +106,8 @@ descriptions per image match; three composite masks per image are not independen
 reviewed here. No changes to those five, unrelated tables, ROM bytes or historical
 DinoFuel XDFs. No new RAM symbol is made editable in a stock ROM XDF.
 
-Synced from [ReCore stock metadata commit 7ea74e5](https://github.com/DDex89/recore-sbec3/commit/7ea74e5ae66f9f1e39f16069705a929bb426816f);
-ReCore CI [45701378266](https://github.com/DDex89/recore-sbec3/actions/runs/45701378266)
+Synced from [ReCore stock metadata commit 7ea74e5](https://github.com/DDex89/recore-sbec3/commit/7ea74e5ae66f9f1e39f16069705a929bb426816f) (private ReCore repository);
+ReCore CI [45701378266](https://github.com/DDex89/recore-sbec3/actions/runs/45701378266) (private ReCore repository)
 build job 139512178237 passed byte-identical build, XML parsing, stock option
 metadata and edit regression. This does not establish full XDF semantics or TunerPro GUI validation.
 This repository remains the stock reference; experimental ReCore code is not imported.

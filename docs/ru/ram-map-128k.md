@@ -98,7 +98,7 @@ $F8700–$F87FE. В 128 прогонах IC1 и 192 вложенных вход�
 В группу возможных пересечений попадают штатная очистка при сбросе и
 участки, уже проверенные отдельными сценариями. Их нужно сверять с
 таблицами ROM и состоянием указателей на входе при уточнении границ.
-[Проверка вычисляемых адресов](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_index_domain_audit.py)
+[Проверка вычисляемых адресов](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_index_domain_audit.py) (приватный репозиторий ReCore)
 
 С параметром `--include-siblings` проверка и выгрузка охватывают
 все четыре ROM. Независимое декодирование и чтение таблиц дали
@@ -125,7 +125,7 @@ ROM также прошёл 32 прогона IC1 и 48 вложенных вх�
 
 На всех четырёх ROM бит `Options031E.6` сброшен. Для проверки
 второй строки тест входил напрямую в условные точки её вызова.
-[Проверка адресов EGR](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_egr_ram_domain_audit.py)
+[Проверка адресов EGR](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_egr_ram_domain_audit.py) (приватный репозиторий ReCore)
 
 Ещё 2 304 синхронных прогона охватили обе точки вызова purge на
 каждом ROM. Адреса вычисляемых записей `MaxStore` не выше $F805E.
@@ -245,7 +245,7 @@ purge требует отдельного доказательства. Новы
 а глубина с кадром вызова — 42 байта. Результат предполагает
 штатный банк стека и целые сохранённые регистры и адреса возврата.
 Другие указатели и асинхронные записи остаются вне этого расчёта.
-[Проверка кадра на точных ROM](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_speedctl_y_frame_audit.py)
+[Проверка кадра на точных ROM](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_speedctl_y_frame_audit.py) (приватный репозиторий ReCore)
 
 ### Основной цикл и прерывания
 
@@ -264,7 +264,7 @@ IPL 3, сочетание IC1 и IRQ4 занимает до 82 байт с уч�
 добавляет 10 байт. Расчёт предполагает проверенные штатные условия
 ветвления, корректные таблицы и целые кадры возврата. Для переходов в
 сброс и внешний код в RAM учтены участки до передачи управления.
-[Проверка стека и приоритетов по исходнику](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stack_direct_cfg_audit.py)
+[Проверка стека и приоритетов по исходнику](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stack_direct_cfg_audit.py) (приватный репозиторий ReCore)
 
 | Сценарий на точном ROM | Самый глубокий SP на обоих ROM | Глубина от $F87FE |
 |---|---|---:|
@@ -309,7 +309,7 @@ $F87FE при IPL 7. Кадр и диапазон кандидата сохра�
 с одним дополнительным IRQ7. При достижении `MainLoop` глубина
 возвращается к исходной. Непроверенные исключения и асинхронные
 изменения кадров остаются вне расчёта.
-[Проверка стека запуска и IRQ](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stack_direct_cfg_audit.py)
+[Проверка стека запуска и IRQ](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stack_direct_cfg_audit.py) (приватный репозиторий ReCore)
 
 ## Флаги перезапуска кислородного контура
 
@@ -330,7 +330,7 @@ $F87FE при IPL 7. Кадр и диапазон кандидата сохра�
 вызывающих процедур. Проверка штатных вызовов охватывает синхронное
 исполнение с заданным состоянием. Асинхронные источники флагов и общий
 предел стека ещё открыты.
-[Проверка записей флагов и вызовов](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_closed_loop_gate_audit.py)
+[Проверка записей флагов и вызовов](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_closed_loop_gate_audit.py) (приватный репозиторий ReCore)
 
 Остаётся проверить вычисляемые чтения и записи через X/Y/E,Z, адреса
 оставшихся дескрипторов и состояние банков, предельную нагрузку на стек

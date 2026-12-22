@@ -113,7 +113,7 @@ and caller were identical in the sibling 05293014AC. The recovery bytes
 and calibration values retain their addresses and names. The local
 source guard resolves Z offsets and ignores the entry label for
 instruction fingerprints. Physical cadence and overlap with IC1 remain
-open. [Exact-ROM recovery audit](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/ram_knock_alias_audit.py)
+open. [Exact-ROM recovery audit](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/ram_knock_alias_audit.py) (private ReCore repository)
 
 KnockLearnDecayFlag separately visits the same ten bytes once when
 SparkFlags.5 is set and ControlFlagsC33.7 is clear. It increments the

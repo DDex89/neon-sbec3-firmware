@@ -8,7 +8,7 @@ covered here.
 Sources: neon-sbec3-firmware commits fe106dae1eafc793ded491ba3c95de75fbb1794a (bit polarity, `AsdRelayControl`) and
 f05e11b57d9bec52a9f010e54f74a326ee4ba527 and 660a3dcf503e256895ac3e7b86985d34910eb16c
 (`tools/crank_cam_fixture.py --relays`, results recorded in `RELAY_EXPECTED`), stock ROMs 04887050 and 05293013AC, candidate pattern
-[NEON_420A_CANDIDATE_01](NEON_420A_CANDIDATE_01.md) with the locking MCU polarity.
+[NEON_420A_CANDIDATE_01](https://github.com/DDex89/ECU-Test-Bench/blob/111bf8121038b48e3d70daafe0e1c80c2b580583/profiles/NEON_420A_CANDIDATE_01.md) (private bench repository) with the locking MCU polarity.
 
 ## How the stock code drives the relays
 

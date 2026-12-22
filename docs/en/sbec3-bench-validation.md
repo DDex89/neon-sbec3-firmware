@@ -101,7 +101,7 @@ timebase for the identified board.
 
 **S02 A/B evidence identity reconciliation (2026-12-05).** The linked ReCore audit (blob `8633fe52530456c77bf66df0ba9522ee24d489ba`) identifies four images: 04887050, 04887051, 05293013AC and 05293014AC. The current stock catalogue lists a fifth A/B image, 05269854, whose separately published [GPT-TIMING-01](../catalogue/05269854.md#gpt-clock-and-selected-tcnt-path-timing) provides selected divider evidence. Thus all five currently catalogued A/B identities have a documentary reference for the nominal divider, but the original four-image audit is not a five-image audit. This reconciliation adds no execution cases and does not establish physical clock frequency or broader synchronization coverage.
 
-**S02 nominal timebase reconciliation (2026-12-05).** The values above agree with the stock and ReCore architecture documents and the selected 05269854 GPT report. The nominal arithmetic gives 1,048,576 TCNT counts/s and 0.95367431640625 us/count, conditional on the documented reference frequency and locked PLL. The architecture documents are related evidence, not independent hardware measurements. The existing selected A/B evidence must not be generalized to C–G without separate revision evidence. No additional execution or physical qualification is claimed; S01 remains active. See the [common research register](https://github.com/DDex89/ECU-Test-Bench/blob/main/profiles/ECU_RESEARCH_REGISTER.json).
+**S02 nominal timebase reconciliation (2026-12-05).** The values above agree with the stock and ReCore architecture documents and the selected 05269854 GPT report. The nominal arithmetic gives 1,048,576 TCNT counts/s and 0.95367431640625 us/count, conditional on the documented reference frequency and locked PLL. The architecture documents are related evidence, not independent hardware measurements. The existing selected A/B evidence must not be generalized to C–G without separate revision evidence. No additional execution or physical qualification is claimed; S01 remains active. See the [common research register](https://github.com/DDex89/ECU-Test-Bench/blob/main/profiles/ECU_RESEARCH_REGISTER.json) (private bench repository).
 [Clock check](../../research/audits/stock/stock_gpt_clock_audit.py) · [NXP manual §§D.2.3 and D.8.12](https://www.nxp.com/docs/en/data-sheet/MC68HC16ZUM.pdf#page=447)
 
 | Evidence available | Fields to capture |
@@ -133,7 +133,7 @@ Tests of both output channels captured the compare, CFORC and TFLG1
 writes. A correction could change the force decision while preserving
 the replacement decision. These slices use a supplied TCNT value and
 start after the compare-channel selection.
-[Compare replacement and force regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/timer_window_guard.py)
+[Compare replacement and force regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/timer_window_guard.py) (private ReCore repository)
 
 Phase one also programs the other output compare at $04AA0 using the
 event timer word, the low reference period and the other channel's lead.
@@ -143,7 +143,7 @@ Four directed exact-ROM cases changed this decision while preserving the
 earlier phase-one branch trace. Capture both channels when measuring the
 phase-one comparison and force sequence. The audit exercised both outputs
 in all three phases with supplied port, compare and timer states.
-[Stock scheduling slices](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_prewrite_audit.py)
+[Stock scheduling slices](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_prewrite_audit.py) (private ReCore repository)
 
 The phase-two and phase-three replacement checks also depend on the
 compare word left by a preceding phase. In 16 linked exact-ROM slice
@@ -154,7 +154,7 @@ kept the programmed value. At zero, the difference wrapped to $FFFF and
 the firmware replaced it. Both channels and both primary A/B ROMs
 reproduced these effects with supplied capture states. Actual exposure
 in running-engine traces is open.
-[Linked phase regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_machine_guard_audit.py)
+[Linked phase regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_machine_guard_audit.py) (private ReCore repository)
 
 The OC3 and OC4 handlers can carry the prior word forward. On the
 qualified path they add `$109A + 8 * timing byte` to the current compare
@@ -165,7 +165,7 @@ stationary-engine path in `OcOutputsReset` clears six words at
 $F8824/$F8828/$F882C/$F8830/$F8834/$F8838 and leaves the two GPT compare
 words intact. For bench correlation, record the OC3/OC4 update between
 IC1 phases and the compare word entering the next phase when observable.
-[Compare writer and retained-word audit](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_compare_provenance_audit.py)
+[Compare writer and retained-word audit](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_compare_provenance_audit.py) (private ReCore repository)
 
 In the tested vector-to-RTI paths, phase four can change TCTL1 and write
 CFORC while retaining both GPT compare words. IC1 entries that bypass
@@ -175,7 +175,7 @@ bypass skips those stores. The tested Reset and CheckPowerDown control
 sequences preserved both words through their CFORC writes. These sequences
 show firmware register accesses with supplied inputs. Hardware reset and
 coil edge timing require separate measurements.
-[IC1 overwrite and bypass audit](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_terminal_overwrite_audit.py)
+[IC1 overwrite and bypass audit](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_terminal_overwrite_audit.py) (private ReCore repository)
 
 Phase two can establish a fresh compare at $04CCC. In the tested stock
 path, timed spark is enabled, the selected PORTGP bit is high, the
@@ -184,7 +184,7 @@ The routine then writes the current TCNT to that channel without reading
 its previous compare. Both channels and both ROMs reproduced the
 overwrite. The store at $04CA0 instead adds the lead to the prior compare
 on its qualified path and can carry an earlier offset forward.
-[Phase-two compare-store audit](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_compare_recovery_audit.py)
+[Phase-two compare-store audit](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_compare_recovery_audit.py) (private ReCore repository)
 
 The decoded address audit excluded 32 of 421 computed-store sites on
 04887050 and 31 of 442 on 05293013AC from overlapping either GPT compare
@@ -194,7 +194,7 @@ vector-to-RTI IC1 captures, all 105 observed computed-store sites agreed
 with the decoded bounds. Six of those sites, three per ROM, wrote the
 reviewed GPT addresses. Remaining computed addresses and RAM-resident
 code require separate coverage.
-[Computed address audit](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_index_domain_audit.py)
+[Computed address audit](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_index_domain_audit.py) (private ReCore repository)
 
 The four IC1 channel loads read a word from bank 0 at $04816 or
 $04818. TPD/TBYK select the ROM bank for Y, and TZX gives X the same
@@ -202,7 +202,7 @@ upper bank as the live Z register. With the stock $F8000 Z base, the
 two loaded X addresses are $FF91A and $FF918. Both selectors passed at
 all four sites on both ROMs with varied incoming index banks. The full
 IC1 captures exercised six of the eight site/selector pairs per ROM.
-[ROM table and bank audit](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_rom_table_store_audit.py)
+[ROM table and bank audit](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_rom_table_store_audit.py) (private ReCore repository)
 
 For a matched stock ECU, capture the relation between the crank
 reference and the actual coil compare/force-output transitions, and
@@ -211,7 +211,7 @@ identify the branch and timer operands if they are observable. The
 model controls use supplied counter values and give conditional
 branch evidence. The dwell time and interval between a software
 decision and the hardware compare remain bench measurements.
-[Exact-ROM timer boundary regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_q4_adapter_audit.py)
+[Exact-ROM timer boundary regression](https://github.com/DDex89/recore-sbec3/blob/dinofuel-128k/patches/spark/v2/stock_spark_q4_adapter_audit.py) (private ReCore repository)
 
 For the oxygen reset case, correlate `FaultSet17.5` and inactive
 upstream status with the programmed OC4 compare and the coil edge.
@@ -260,7 +260,7 @@ Manufacturer MC68HC16ZUM/AD, [sections 5.3.1–5.3.2, printed pp. 5-5 to 5-8](ht
 
 ### S02 nominal angular-resolution comparison (2026-12-05)
 
-Reuse the [FCC nominal timebase record](https://github.com/DDex89/ECU-Test-Bench/commit/958ab456970f9f2cbff0746fa87801cdfb20b110) and the SBEC3 A/B configured nominal clock above. At constant rotational speed, angular increment in crank degrees per timer count is `360 * RPM * tick_us / 60000000`. FCC tick is 2 us; SBEC3 configured nominal tick is 0.95367431640625 us.
+Reuse the [FCC nominal timebase record](https://github.com/DDex89/ECU-Test-Bench/commit/958ab456970f9f2cbff0746fa87801cdfb20b110) (private bench repository) and the SBEC3 A/B configured nominal clock above. At constant rotational speed, angular increment in crank degrees per timer count is `360 * RPM * tick_us / 60000000`. FCC tick is 2 us; SBEC3 configured nominal tick is 0.95367431640625 us.
 
 | RPM | FCC deg/count | SBEC3 deg/count |
 |---:|---:|---:|
@@ -274,4 +274,4 @@ The SBEC3 nominal angular increment is 52.3162841796875% smaller (ratio FCC/SBEC
 
 ## ReCore differential bench inputs
 
-[ReCore stock/Q11 differential procedure](https://github.com/DDex89/recore-sbec3/blob/a1b413d604ae0099fb56d457a588b2b07cabc703/docs/en/sbec3-bench-validation.md)
+[ReCore stock/Q11 differential procedure](https://github.com/DDex89/recore-sbec3/blob/a1b413d604ae0099fb56d457a588b2b07cabc703/docs/en/sbec3-bench-validation.md) (private ReCore repository)
