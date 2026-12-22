@@ -63,10 +63,11 @@ cross-project documentation audit that stays there.
   computed/word aliases.
 - [ ] Validate the remaining calibration and options, selector wiring and wider combined cut
   behavior. Establish the exact-ROM EEPROM restore and persistence mapping.
-- [ ] The published XDF has 37 entries. A generated candidate with 427 elements matches all 347
+- [ ] The published XDF has 37 entries. A generated candidate with 429 elements matches all 347
   manifest tables ([05269854-generated-xdf-candidate.md](docs/en/05269854-generated-xdf-candidate.md));
-  before it replaces the published XDF: resolve the overlap at $119A, decide on KnockRpmSteps and
-  FaultTable outside the manifest, teach caltables.py the 28 manifest tables, open it in TunerPro.
+  before it replaces the published XDF: teach caltables.py the word-step form (5 tables, which also
+  replaces the wrong 10-byte grid at $119A) and the short 2D form (19 tables), decide on KnockRpmSteps,
+  CondList2FF1 and FaultTable outside the manifest, open it in TunerPro.
 
 ## CPU16 emulator
 
