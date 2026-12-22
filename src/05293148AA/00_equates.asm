@@ -1689,11 +1689,11 @@ ControlFlags943  equ $0527        ; $F8527
 ;                 bit 6: speed control servo output, probably the vent solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off with speed control off, cleared while engaged (servo command zero or positive)
 ;                 bit 4: ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip
 ;                 bit 3: fuel pump relay off when set, probably (active low like bit 4, set and cleared with it; own actuator test step)
-;                 bit 2: output toggled by EgrOutputTest, not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set
+;                 bit 2: output toggled by EgrOutputTest, not read; QSPI driver bit, active low, off when set
 ;                 bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
 ControlFlags944  equ $0528        ; $F8528
 ;                 bit 7: not used in family C: no instruction sets, clears or tests it
-;                 bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set
+;                 bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read; QSPI driver bit, active low, off when set
 ;                 bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test
 ;                 bit 3: second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted
 ;                 bit 2: EGR on when set (EgrEnable): the driver output (QSPI driver bit, active low) is then off, so the EGR solenoid is de-energized and passes vacuum to the EGR valve, probably; cleared with the engine stopped, before EgrOnDelay and on the EGR faults

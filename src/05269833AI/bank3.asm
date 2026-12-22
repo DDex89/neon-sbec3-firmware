@@ -7295,9 +7295,9 @@ L3603E:
         BNE     L36058
         BRA     L3606E
 L36050:
-        BSET    >ControlFlags943,Z,#$04                  ; bit 2: output toggled by EgrOutputTest, not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set
+        BSET    >ControlFlags943,Z,#$04                  ; bit 2: output toggled by EgrOutputTest, not read; QSPI driver bit, active low, off when set
 L36054:
-        BSET    >ControlFlags944,Z,#$20                  ; bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set
+        BSET    >ControlFlags944,Z,#$20                  ; bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read; QSPI driver bit, active low, off when set
 L36058:
         BRSET   >Options032D,#$40,L36064                 ; bit 6: fan output variant (FanStatusByte, FanRelayControl, output tests)
         BRCLR   >Options032D,#$20,L3606A                 ; bit 5: A/C clutch logic on (AcClutchLogicOn); also selects the switch-input map, the VSS constants and the speed control lamp
@@ -7326,9 +7326,9 @@ L3608A:
         BNE     L360A4
         BRA     L360BA
 L3609C:
-        BSET    >ControlFlags943,Z,#$04                  ; bit 2: output toggled by EgrOutputTest, not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set
+        BSET    >ControlFlags943,Z,#$04                  ; bit 2: output toggled by EgrOutputTest, not read; QSPI driver bit, active low, off when set
 L360A0:
-        BSET    >ControlFlags944,Z,#$20                  ; bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set
+        BSET    >ControlFlags944,Z,#$20                  ; bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read; QSPI driver bit, active low, off when set
 L360A4:
         BRSET   >Options032D,#$40,L360B0                 ; bit 6: fan output variant (FanStatusByte, FanRelayControl, output tests)
         BRCLR   >Options032D,#$20,L360B6                 ; bit 5: A/C clutch logic on (AcClutchLogicOn); also selects the switch-input map, the VSS constants and the speed control lamp
@@ -7350,9 +7350,9 @@ L360BA:
         BNE     L360E0
         BRA     L360FE
 L360D8:
-        BCLR    >ControlFlags943,Z,#$04                  ; bit 2: output toggled by EgrOutputTest, not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set
+        BCLR    >ControlFlags943,Z,#$04                  ; bit 2: output toggled by EgrOutputTest, not read; QSPI driver bit, active low, off when set
 L360DC:
-        BCLR    >ControlFlags944,Z,#$20                  ; bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set
+        BCLR    >ControlFlags944,Z,#$20                  ; bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read; QSPI driver bit, active low, off when set
 L360E0:
         BRSET   >Options032D,#$40,L360EC                 ; bit 6: fan output variant (FanStatusByte, FanRelayControl, output tests)
         BRCLR   >Options032D,#$20,L360F2                 ; bit 5: A/C clutch logic on (AcClutchLogicOn); also selects the switch-input map, the VSS constants and the speed control lamp
@@ -7423,9 +7423,9 @@ L36168:
         BNE     L36182
         BRA     L36198
 L3617A:
-        BSET    >ControlFlags943,Z,#$04                  ; bit 2: output toggled by EgrOutputTest, not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set
+        BSET    >ControlFlags943,Z,#$04                  ; bit 2: output toggled by EgrOutputTest, not read; QSPI driver bit, active low, off when set
 L3617E:
-        BSET    >ControlFlags944,Z,#$20                  ; bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set
+        BSET    >ControlFlags944,Z,#$20                  ; bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read; QSPI driver bit, active low, off when set
 L36182:
         BRSET   >Options032D,#$40,L3618E                 ; bit 6: fan output variant (FanStatusByte, FanRelayControl, output tests)
         BRCLR   >Options032D,#$20,L36194                 ; bit 5: A/C clutch logic on (AcClutchLogicOn); also selects the switch-input map, the VSS constants and the speed control lamp
@@ -7452,9 +7452,9 @@ L36198:
         BNE     L361CE
         BRA     L361EC
 L361C6:
-        BCLR    >ControlFlags943,Z,#$04                  ; bit 2: output toggled by EgrOutputTest, not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set
+        BCLR    >ControlFlags943,Z,#$04                  ; bit 2: output toggled by EgrOutputTest, not read; QSPI driver bit, active low, off when set
 L361CA:
-        BCLR    >ControlFlags944,Z,#$20                  ; bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set
+        BCLR    >ControlFlags944,Z,#$20                  ; bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read; QSPI driver bit, active low, off when set
 L361CE:
         BRSET   >Options032D,#$40,L361DA                 ; bit 6: fan output variant (FanStatusByte, FanRelayControl, output tests)
         BRCLR   >Options032D,#$20,L361E0                 ; bit 5: A/C clutch logic on (AcClutchLogicOn); also selects the switch-input map, the VSS constants and the speed control lamp
@@ -7849,11 +7849,11 @@ OutputTestLdp:
 L365AC:
         RTS
 L365AE:
-        BSET    >ControlFlags944,Z,#$38                  ; bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test; bit 3: second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted
+        BSET    >ControlFlags944,Z,#$38                  ; bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read; QSPI driver bit, active low, off when set; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test; bit 3: second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted
         LDAB    >MainLoopCounter,Z
         CMPB    #$BA
         BCS     L365BE
-        BCLR    >ControlFlags944,Z,#$20                  ; bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set
+        BCLR    >ControlFlags944,Z,#$20                  ; bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read; QSPI driver bit, active low, off when set
 L365BE:
         RTS
 

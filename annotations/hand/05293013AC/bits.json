@@ -236,15 +236,18 @@
   "4": "bank 1 state written with the byte (ClosedLoopManager); no bit instruction reads it in family B (in 05293190AC: bank 1 state read by ClosedLoopManager and O2DownEnable, byte writes only)"
  },
  "O2ResetFlags": {
+  "7": "trim reset requested by O2MonitorB: it ORs its descriptor mask $80 (row +$38) in when the trim magnitude reaches O2MonTrimResetMin; ClosedLoopManager then loads O2TrimResetValue2 into the X trim block (the block bit 5 restores) and clears its counters; cleared with bits 6-4",
+  "6": "trim reset requested by O2IdleMonitor (descriptor mask $40, row +$38), as bit 7 for the Y trim block (the block bit 4 restores)",
   "5": "set with bit 4 at the end of each EGR monitor test (EgrMonReset, EgrFlowReport, EgrMonTest), when the O2 values at $0296 and $029E are copied back; read by ClosedLoopManager (closed-loop restart after the test, probably) (in 05293190AC: post-fuel-cut O2 check pending, sensor 1 (O2PostFuelCheck))",
   "4": "set with bit 5 at the end of each EGR monitor test (EgrMonReset, EgrFlowReport, EgrMonTest), when the O2 values at $0296 and $029E are copied back; read by ClosedLoopManager (closed-loop restart after the test, probably) (in 05293190AC: post-fuel-cut O2 check pending, sensor 2 (O2PostFuelCheck))",
-  "3": "no bit instruction uses it in family B; ClosedLoopManager reads the byte and O2IdleMonitor ORs a descriptor mask into it; meaning open (in 05293190AC: cold enrichment active when closed loop started (ClosedLoopManager))",
-  "2": "no bit instruction uses it in family B; ClosedLoopManager reads the byte and O2IdleMonitor ORs a descriptor mask into it; meaning open (in 05293190AC: O2 hold count still rising (ClosedLoopTiming))",
-  "1": "no bit instruction uses it in family B; ClosedLoopManager reads the byte and O2IdleMonitor ORs a descriptor mask into it; meaning open (in 05293190AC: restart closed-loop learning, bank 1 (O2LearnEnable))",
-  "0": "no bit instruction uses it in family B; ClosedLoopManager reads the byte and O2IdleMonitor ORs a descriptor mask into it; meaning open (in 05293190AC: restart closed-loop learning, bank 2 (O2LearnEnable))"
+  "3": "not used in family B: no instruction sets it (O2MonitorB and O2IdleMonitor OR in only their descriptor masks $80 and $40) and ClosedLoopManager tests only bits 7-4 (in 05293190AC: cold enrichment active when closed loop started (ClosedLoopManager))",
+  "2": "not used in family B: no instruction sets it (O2MonitorB and O2IdleMonitor OR in only their descriptor masks $80 and $40) and ClosedLoopManager tests only bits 7-4 (in 05293190AC: O2 hold count still rising (ClosedLoopTiming))",
+  "1": "not used in family B: no instruction sets it (O2MonitorB and O2IdleMonitor OR in only their descriptor masks $80 and $40) and ClosedLoopManager tests only bits 7-4 (in 05293190AC: restart closed-loop learning, bank 1 (O2LearnEnable))",
+  "0": "not used in family B: no instruction sets it (O2MonitorB and O2IdleMonitor OR in only their descriptor masks $80 and $40) and ClosedLoopManager tests only bits 7-4 (in 05293190AC: restart closed-loop learning, bank 2 (O2LearnEnable))"
  },
  "ControlFlags943": {
   "7": "speed control solenoid output: SpeedCtlControl sets it with bit 6, sets it alone, or clears both; actuator test steps toggle it (05293190AC uses this bit for the torque converter lock-up output and bit 6 for speed control)",
+  "5": "torque converter lock-up state, as bit 7 in 05293190AC: TccLockupControl sets and tests it and reads the apply tables (TccApplyThrottleMax/Min) while set, the hold tables while clear; FanOutputControl also sets and clears it",
   "1": "used by MtvTiming and MtvRateLookup (manifold tuning valve output, probably) and by the actuator test (ActuatorTestMain)"
  },
  "SensorFaultFlags": {
@@ -261,7 +264,7 @@
   "4": "monitor phase 2: EGR output forced off while the second trim sample is taken (EgrMonTest, EgrOutputControl); cleared at the end of each test",
   "3": "EGR flow failed: fail count $264B reached (EgrFlowReport); with Options0325 bit 6 set P0401 is reported directly",
   "2": "monitor phase 1: EGR output forced on while the first trim sample is taken (EgrMonTest, EgrOutputControl); cleared at the end of each test",
-  "1": "set by EgrMonitorTask after a failing result when MonStatusEgrFlow bit 5, or bit 4 with bit 3 here, is set; EgrOutputControl reads it; meaning open",
+  "1": "EGR monitor failed this drive cycle: EgrMonitorTask sets it after EgrFlowReport when MonStatusEgrFlow bit 5, or bit 4 (P0401 seen) with bit 3 here, is set; no bit instruction clears it; after the monitor has finished (bit 5) EgrOutputControl still sets $0270 bit 7 while it is set, with Options0325 bit 6 clear, MonStatusEgrFlow bit 5 and ControlFlagsC39 bit 4 set and the descriptor conditions met (DiagStatusFlags bit 1 clear)",
   "0": "EGR output on long enough: set after $045E counts with the output on, cleared after $045F counts off or while P0401 is set (EventCounters)"
  },
  "MonStatusEgrFlow": {
@@ -274,7 +277,7 @@
   "5": "bank 1 O2 learn cells ($803F-$804C on 04887050; other addresses here) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 4 when the learn cells are written again (05293190AC keeps this as O2ResetFlags bit 1, restart closed-loop learning)",
   "4": "bank 2 O2 learn cells ($8050-$805D on 04887050; other addresses here) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 5 when the learn cells are written again (05293190AC keeps this as O2ResetFlags bit 0, restart closed-loop learning; its O2TestFlags bit 4 is: O2 activity test running: heater/output switched (O2ActivityWarm))",
   "3": "previous state of bit 3 of O2Bank1Flags (O2Bank2Flags for bank 2), kept for edge counting: PurgeRampControl counts PurgeTrimCount on each rising edge (in 05293190AC: O2 activity test step bit (O2ActivityWarm))",
-  "2": "set by O2ActivityWarm when an O2 count reaches $15; cleared by O2ActivityWarm when its conditions fail (engine stopped, decel lean, early or cold) and by O2HighVoltMonitor after it reports; both skip their check while set, MonTaskC also tests it; meaning open (in 05293190AC: O2 activity test step bit (O2ActivityWarm))",
+  "2": "warm O2 no-activity test in its confirmation phase (P0134/P0154/P0140/P0160): O2ActivityWarm sets it when an O2 sensor has stayed between BusDataO2Mid and BusDataO2High for $15 counts (sensor marked in O2NoActivityFlags2, IoCtl12 bit 14 driven, O2InactiveTimer restarted); once O2InactiveTimer reaches $3D50 a marked sensor at or above $3D51 for $2A counts is reported; cleared on that report, when no sensor stays marked and when the conditions fail (key off, engine stopped, DecelLeanFlags bit 7, early or cold); O2HighVoltMonitor skips its check while set; MonTaskC leaves IoCtl12 bit 14 on while set (in 05293190AC: O2 activity test step bit (O2ActivityWarm))",
   "1": "O2 no-activity check (cold) done: O2NoActivityCold sets it and then skips (in 05293190AC: O2 activity test step bit (O2ActivityWarm))",
   "0": "downstream O2 response monitor done: O2DownResponseMonitor sets it and then skips; CalcEngineRpm keeps its counters while set (in 05293190AC: O2 activity test step bit (O2ActivityWarm))"
  },

@@ -165,4 +165,15 @@ it (neon 3d8d8c2, 66102e9 and the family C commit after them):
   MilLampOutput; called from Reset and ObdMonitorRecords); $1F6A6 is ObdMonitorAllEntry (Scratch2 = $FF,
   then the ObdReadiness body, as on A $1F63E). MilLampRefresh replaces the misleading EmptyHook1BCFA
   on A ($1BCFA, also 05269854) and names L19E9A on family C.
+  Open bit meanings on families A/B (2026-12-22): O2TestFlags bit 2 is the confirmation phase of the warm O2
+  no-activity test (P0134/P0154/P0140/P0160): O2ActivityWarm sets it once a sensor has sat in the mid band
+  for $15 counts, drives IoCtl12 bit 14 and reports the sensor if it then stays at or above a calibrated
+  voltage for $2A counts; O2HighVoltMonitor only skips while it is set (the earlier text had it clearing
+  the bit), and on B MonTaskC leaves IoCtl12 bit 14 on while it is set. EgrMonFlags bit 1 latches a failed
+  EGR monitor result for the drive cycle (no instruction clears it) and keeps $0270 bit 7 set after the
+  monitor has finished. ControlFlags943 bit 5 on B is the same torque converter lock-up bit as on A (same
+  TccLockupControl, FanOutputControl and AcClutchSpark code). O2ResetFlags bits 7/6 are the trim resets
+  that O2MonitorB and O2IdleMonitor request through their descriptor masks; bits 3-0 are not used on A/B.
+  A duplicated "QSPI driver bit" phrase was removed from the ControlFlags943 bit 2 / ControlFlags944 bit 5
+  texts.
 Every image rebuilds byte for byte. Comments and operand names only.

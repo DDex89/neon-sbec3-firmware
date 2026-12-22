@@ -4965,9 +4965,9 @@ L13560:
         BNE     L1357A
         BRA     L13590
 L13572:
-        BSET    >ControlFlags943,Z,#$04                  ; bit 2: output toggled by EgrOutputTest, not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set
+        BSET    >ControlFlags943,Z,#$04                  ; bit 2: output toggled by EgrOutputTest, not read; QSPI driver bit, active low, off when set
 L13576:
-        BSET    >ControlFlags944,Z,#$20                  ; bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set
+        BSET    >ControlFlags944,Z,#$20                  ; bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read; QSPI driver bit, active low, off when set
 L1357A:
         LDAA    >Options031D
         BITA    #$01
@@ -4996,9 +4996,9 @@ L135A2:
         BNE     L135BC
         BRA     L135D2
 L135B4:
-        BSET    >ControlFlags943,Z,#$04                  ; bit 2: output toggled by EgrOutputTest, not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set
+        BSET    >ControlFlags943,Z,#$04                  ; bit 2: output toggled by EgrOutputTest, not read; QSPI driver bit, active low, off when set
 L135B8:
-        BSET    >ControlFlags944,Z,#$20                  ; bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set
+        BSET    >ControlFlags944,Z,#$20                  ; bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read; QSPI driver bit, active low, off when set
 L135BC:
         LDAA    >Options031D
         BITA    #$01
@@ -5023,9 +5023,9 @@ L135D2:
         BNE     L135F8
         BRA     L13616
 L135F0:
-        BCLR    >ControlFlags943,Z,#$04                  ; bit 2: output toggled by EgrOutputTest, not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set
+        BCLR    >ControlFlags943,Z,#$04                  ; bit 2: output toggled by EgrOutputTest, not read; QSPI driver bit, active low, off when set
 L135F4:
-        BCLR    >ControlFlags944,Z,#$20                  ; bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set
+        BCLR    >ControlFlags944,Z,#$20                  ; bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read; QSPI driver bit, active low, off when set
 L135F8:
         LDAA    >Options031D
         BITA    #$01
@@ -5052,9 +5052,9 @@ L1361C:
         BNE     L13636
         BRA     L1364C
 L1362E:
-        BSET    >ControlFlags943,Z,#$04                  ; bit 2: output toggled by EgrOutputTest, not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set
+        BSET    >ControlFlags943,Z,#$04                  ; bit 2: output toggled by EgrOutputTest, not read; QSPI driver bit, active low, off when set
 L13632:
-        BSET    >ControlFlags944,Z,#$20                  ; bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set
+        BSET    >ControlFlags944,Z,#$20                  ; bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read; QSPI driver bit, active low, off when set
 L13636:
         LDAA    >Options031D
         BITA    #$01
@@ -5084,9 +5084,9 @@ L1364C:
         BNE     L13680
         BRA     L1369E
 L13678:
-        BCLR    >ControlFlags943,Z,#$04                  ; bit 2: output toggled by EgrOutputTest, not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set
+        BCLR    >ControlFlags943,Z,#$04                  ; bit 2: output toggled by EgrOutputTest, not read; QSPI driver bit, active low, off when set
 L1367C:
-        BCLR    >ControlFlags944,Z,#$20                  ; bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set
+        BCLR    >ControlFlags944,Z,#$20                  ; bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read; QSPI driver bit, active low, off when set
 L13680:
         LDAA    >Options031D
         BITA    #$01
@@ -5379,11 +5379,11 @@ OutputTestLdp:
 L13934:
         RTS
 L13936:
-        BSET    >ControlFlags944,Z,#$38                  ; bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test; bit 3: second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted
+        BSET    >ControlFlags944,Z,#$38                  ; bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read; QSPI driver bit, active low, off when set; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test; bit 3: second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted
         LDAB    >MainLoopCounter,Z
         CMPB    #$BA
         BCS     L13946
-        BCLR    >ControlFlags944,Z,#$20                  ; bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set
+        BCLR    >ControlFlags944,Z,#$20                  ; bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read; QSPI driver bit, active low, off when set
 L13946:
         RTS
 
@@ -8276,7 +8276,7 @@ L15910:
         BRCLR   >MonStatusEgrFlow,Z,#$20,L15946
         BRCLR   >ControlFlagsC39,Z,#$10,L15946           ; bit 4: set at reset and by ObdMonitorRecords together with DiagStatusFlags bit 3; cleared by ObdMonitorRecords when DiagModeFlags bit 7 is set and by ClearFaultHistoryAndCurrentState. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.
         BRCLR   >EgrMonFlags,Z,#$20,L15942               ; bit 5: EGR monitor finished this drive cycle: passed (EgrMonReset) or test count $262C reached (EgrFlowReport); EgrMonTest does not run while set
-        BRCLR   >EgrMonFlags,Z,#$02,L15946               ; bit 1: set by EgrMonitorTask after a failing result when MonStatusEgrFlow bit 5, or bit 4 with bit 3 here, is set; EgrOutputControl reads it; meaning open
+        BRCLR   >EgrMonFlags,Z,#$02,L15946               ; bit 1: EGR monitor failed this drive cycle: EgrMonitorTask sets it after EgrFlowReport when MonStatusEgrFlow bit 5, or bit 4 (P0401 seen) with bit 3 here, is set; no bit instruction clears it; after the monitor has finished (bit 5) EgrOutputControl still sets $0270 bit 7 while it is set, with Options0325 bit 6 clear, MonStatusEgrFlow bit 5 and ControlFlagsC39 bit 4 set and the descriptor conditions met (DiagStatusFlags bit 1 clear)
         BRSET   <DiagStatusFlags,Z,#$02,L15946           ; bit 1: current OBD monitor descriptor condition list at +$0C failed when evaluated (ObdMonitorMain)
 L15942:
         BSET    $0270,Z,#$80
@@ -8584,7 +8584,7 @@ EgrMonitorTask:
         BRCLR   <MonStatusEgrFlow,Z,#$10,L15C6E          ; bit 4: P0401 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
         BRCLR   >EgrMonFlags,Z,#$08,L15C6E               ; bit 3: EGR flow failed: fail count $262B reached (EgrFlowReport); with Options0325 bit 6 set P0401 is reported directly
 L15C6A:
-        BSET    >EgrMonFlags,Z,#$02                      ; bit 1: set by EgrMonitorTask after a failing result when MonStatusEgrFlow bit 5, or bit 4 with bit 3 here, is set; EgrOutputControl reads it; meaning open
+        BSET    >EgrMonFlags,Z,#$02                      ; bit 1: EGR monitor failed this drive cycle: EgrMonitorTask sets it after EgrFlowReport when MonStatusEgrFlow bit 5, or bit 4 (P0401 seen) with bit 3 here, is set; no bit instruction clears it; after the monitor has finished (bit 5) EgrOutputControl still sets $0270 bit 7 while it is set, with Options0325 bit 6 clear, MonStatusEgrFlow bit 5 and ControlFlagsC39 bit 4 set and the descriptor conditions met (DiagStatusFlags bit 1 clear)
 L15C6E:
         BRA     L15C80
 L15C70:
@@ -15893,7 +15893,7 @@ O2ActivityWarm:
         LDAA    >CoolantTemp,Z
         CMPA    #$CD
         LBCS    L1ADF0
-        BRSET   >O2TestFlags,Z,#$04,L1AE38               ; bit 2: set by O2ActivityWarm when an O2 count reaches $15; cleared by O2ActivityWarm when its conditions fail (engine stopped, decel lean, early or cold) and by O2HighVoltMonitor after it reports; both skip their check while set; meaning open (in 05293190AC: O2 activity test step bit (O2ActivityWarm))
+        BRSET   >O2TestFlags,Z,#$04,L1AE38               ; bit 2: warm O2 no-activity test in its confirmation phase (P0134/P0154/P0140/P0160): O2ActivityWarm sets it when an O2 sensor has stayed between BusDataO2Mid and BusDataO2High for $15 counts (sensor marked in O2NoActivityFlags2, IoCtl12 bit 14 driven, O2InactiveTimer restarted); once O2InactiveTimer reaches $3D25 a marked sensor at or above $3D26 for $2A counts is reported; cleared on that report, when no sensor stays marked and when the conditions fail (key off, engine stopped, DecelLeanFlags bit 7, early or cold); O2HighVoltMonitor skips its check while set (in 05293190AC: O2 activity test step bit (O2ActivityWarm))
         TPD
         TBXK
         LDX     #$ACE2
@@ -15931,7 +15931,7 @@ L1AD94:
 L1ADAA:
         CMPA    #$15
         BCS     L1ADC4
-        BSET    >O2TestFlags,Z,#$04                      ; bit 2: set by O2ActivityWarm when an O2 count reaches $15; cleared by O2ActivityWarm when its conditions fail (engine stopped, decel lean, early or cold) and by O2HighVoltMonitor after it reports; both skip their check while set; meaning open (in 05293190AC: O2 activity test step bit (O2ActivityWarm))
+        BSET    >O2TestFlags,Z,#$04                      ; bit 2: warm O2 no-activity test in its confirmation phase (P0134/P0154/P0140/P0160): O2ActivityWarm sets it when an O2 sensor has stayed between BusDataO2Mid and BusDataO2High for $15 counts (sensor marked in O2NoActivityFlags2, IoCtl12 bit 14 driven, O2InactiveTimer restarted); once O2InactiveTimer reaches $3D25 a marked sensor at or above $3D26 for $2A counts is reported; cleared on that report, when no sensor stays marked and when the conditions fail (key off, engine stopped, DecelLeanFlags bit 7, early or cold); O2HighVoltMonitor skips its check while set (in 05293190AC: O2 activity test step bit (O2ActivityWarm))
         LDAB    >O2NoActivityFlags2,Z
         ORAB    $0D,X
         STAB    >O2NoActivityFlags2,Z
@@ -15960,7 +15960,7 @@ L1ADE4:
         BRA     L1AE08
 L1ADF0:
         BCLR    >O2NoActivityFlags2,Z,#$0F
-        BCLR    >O2TestFlags,Z,#$04                      ; bit 2: set by O2ActivityWarm when an O2 count reaches $15; cleared by O2ActivityWarm when its conditions fail (engine stopped, decel lean, early or cold) and by O2HighVoltMonitor after it reports; both skip their check while set; meaning open (in 05293190AC: O2 activity test step bit (O2ActivityWarm))
+        BCLR    >O2TestFlags,Z,#$04                      ; bit 2: warm O2 no-activity test in its confirmation phase (P0134/P0154/P0140/P0160): O2ActivityWarm sets it when an O2 sensor has stayed between BusDataO2Mid and BusDataO2High for $15 counts (sensor marked in O2NoActivityFlags2, IoCtl12 bit 14 driven, O2InactiveTimer restarted); once O2InactiveTimer reaches $3D25 a marked sensor at or above $3D26 for $2A counts is reported; cleared on that report, when no sensor stays marked and when the conditions fail (key off, engine stopped, DecelLeanFlags bit 7, early or cold); O2HighVoltMonitor skips its check while set (in 05293190AC: O2 activity test step bit (O2ActivityWarm))
         CLR     $015E,Z
         CLR     $015F,Z
         CLR     $02B1,Z
@@ -16037,7 +16037,7 @@ L1AEB6:
         LDY     $0E,X
         JSR     ReportFault
         BCC     L1AEFE
-        BCLR    >O2TestFlags,Z,#$04                      ; bit 2: set by O2ActivityWarm when an O2 count reaches $15; cleared by O2ActivityWarm when its conditions fail (engine stopped, decel lean, early or cold) and by O2HighVoltMonitor after it reports; both skip their check while set; meaning open (in 05293190AC: O2 activity test step bit (O2ActivityWarm))
+        BCLR    >O2TestFlags,Z,#$04                      ; bit 2: warm O2 no-activity test in its confirmation phase (P0134/P0154/P0140/P0160): O2ActivityWarm sets it when an O2 sensor has stayed between BusDataO2Mid and BusDataO2High for $15 counts (sensor marked in O2NoActivityFlags2, IoCtl12 bit 14 driven, O2InactiveTimer restarted); once O2InactiveTimer reaches $3D25 a marked sensor at or above $3D26 for $2A counts is reported; cleared on that report, when no sensor stays marked and when the conditions fail (key off, engine stopped, DecelLeanFlags bit 7, early or cold); O2HighVoltMonitor skips its check while set (in 05293190AC: O2 activity test step bit (O2ActivityWarm))
         LDAA    $0B,X
         COMA
         ANDA    >O2ActiveFlags,Z
@@ -16077,7 +16077,7 @@ O2HighVoltMonitor:
         LDAA    >CoolantTemp,Z
         CMPA    #$CD
         LBCS    L1AFE0
-        BRSET   >O2TestFlags,Z,#$04,L1AFE0               ; bit 2: set by O2ActivityWarm when an O2 count reaches $15; cleared by O2ActivityWarm when its conditions fail (engine stopped, decel lean, early or cold) and by O2HighVoltMonitor after it reports; both skip their check while set; meaning open (in 05293190AC: O2 activity test step bit (O2ActivityWarm))
+        BRSET   >O2TestFlags,Z,#$04,L1AFE0               ; bit 2: warm O2 no-activity test in its confirmation phase (P0134/P0154/P0140/P0160): O2ActivityWarm sets it when an O2 sensor has stayed between BusDataO2Mid and BusDataO2High for $15 counts (sensor marked in O2NoActivityFlags2, IoCtl12 bit 14 driven, O2InactiveTimer restarted); once O2InactiveTimer reaches $3D25 a marked sensor at or above $3D26 for $2A counts is reported; cleared on that report, when no sensor stays marked and when the conditions fail (key off, engine stopped, DecelLeanFlags bit 7, early or cold); O2HighVoltMonitor skips its check while set (in 05293190AC: O2 activity test step bit (O2ActivityWarm))
         TPD
         TBXK
         LDX     #$AF00

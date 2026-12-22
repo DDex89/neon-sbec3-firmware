@@ -16,8 +16,9 @@ cross-project documentation audit that stays there.
   vs MonStatusO2Sensor1/2, IoDriver6E vs IoOcChan0, IdleMonTimer vs PspSwitch667, SwitchMonFlags vs
   MonFlags09D. Details: [stock-128k-symbol-review.md](docs/en/stock-128k-symbol-review.md),
   "Names carried by aligned code".
-- [ ] Meaning of O2TestFlags bit 2 and EgrMonFlags bit 1 on families A/B (texts say "meaning open").
-- [ ] ControlFlags943 bit 5 on family B: no text yet (on A it is the TCC lock-up bit).
+- [x] Meaning of O2TestFlags bit 2 (warm O2 no-activity test, confirmation phase) and EgrMonFlags bit 1 (failed
+  EGR monitor result latched for the drive cycle) on families A/B; O2ResetFlags bits 7-0 as well (2026-12-22).
+- [x] ControlFlags943 bit 5 on family B: the TCC lock-up bit, as on A (same code) (2026-12-22).
 - [ ] 05269833AH: EgrMonFlags2 against Tcc65C at $065C and LdpFlags3 against
   LdpPurgeTestFlags; the 12 shifted-layout items reported by `tools/flag_xref.py --all`. Hand files
   exist since 740d70f.

@@ -4939,7 +4939,7 @@ CamSensorMonitor:
 L23AE6:
         BRCLR   >ADCSTAT_L,Z,#$01,L23AE6                 ; bit 0: CCF0: ADC conversion 0 complete
         ANDP    #$FF1F
-        BRCLR   >ControlFlags943,Z,#$04,L23B2E           ; bit 2: output toggled by EgrOutputTest, not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set
+        BRCLR   >ControlFlags943,Z,#$04,L23B2E           ; bit 2: output toggled by EgrOutputTest, not read; QSPI driver bit, active low, off when set
         TST     $0402,Z
         BNE     L23B2E
         LDAA    >RJURR0_L,Z
@@ -12847,11 +12847,11 @@ L2C03C:
         BEQ     L2C07A
         DEC     $0402,Z
         BNE     L2C07E
-        BRSET   >ControlFlags943,Z,#$04,L2C07A           ; bit 2: output toggled by EgrOutputTest, not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set
+        BRSET   >ControlFlags943,Z,#$04,L2C07A           ; bit 2: output toggled by EgrOutputTest, not read; QSPI driver bit, active low, off when set
         JSR     RawScaleF4
         STAA    <Baro,Z
         BRSET   $0934,Z,#$01,L2C068
-        BSET    >ControlFlags943,Z,#$04                  ; bit 2: output toggled by EgrOutputTest, not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set
+        BSET    >ControlFlags943,Z,#$04                  ; bit 2: output toggled by EgrOutputTest, not read; QSPI driver bit, active low, off when set
 L2C068:
         LDAA    $0437
         STAA    $0402,Z
@@ -13896,12 +13896,12 @@ L2CBB8:
         LDAA    $0439
 L2CBC2:
         STAA    $0403,Z
-        BRSET   >ControlFlags943,Z,#$04,L2CBEC           ; bit 2: output toggled by EgrOutputTest, not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set
+        BRSET   >ControlFlags943,Z,#$04,L2CBEC           ; bit 2: output toggled by EgrOutputTest, not read; QSPI driver bit, active low, off when set
         BRSET   >ThrottleState,Z,#$80,L2CBD8             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         BRSET   >EngineStateFlags,Z,#$80,L2CC26          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
 L2CBD8:
         BRSET   $0934,Z,#$01,L2CBE2
-        BSET    >ControlFlags943,Z,#$04                  ; bit 2: output toggled by EgrOutputTest, not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set
+        BSET    >ControlFlags943,Z,#$04                  ; bit 2: output toggled by EgrOutputTest, not read; QSPI driver bit, active low, off when set
 L2CBE2:
         LDAA    $0437
         STAA    $0402,Z
@@ -13918,7 +13918,7 @@ L2CBEC:
         CMPA    $043A
         BLS     L2CC26
         BRSET   $0934,Z,#$01,L2CC1E
-        BCLR    >ControlFlags943,Z,#$04                  ; bit 2: output toggled by EgrOutputTest, not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set
+        BCLR    >ControlFlags943,Z,#$04                  ; bit 2: output toggled by EgrOutputTest, not read; QSPI driver bit, active low, off when set
 L2CC1E:
         LDAA    $0438
         STAA    $0402,Z
@@ -15467,7 +15467,7 @@ AdcStartF0:
 ; Called from: Isr_GPT_IC1
 ;---------------------------------------------------------------------------------------------------
 ReadMap:
-        BRCLR   >ControlFlags943,Z,#$04,L2DC48           ; bit 2: output toggled by EgrOutputTest, not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set
+        BRCLR   >ControlFlags943,Z,#$04,L2DC48           ; bit 2: output toggled by EgrOutputTest, not read; QSPI driver bit, active low, off when set
         TST     $0402,Z
         BNE     L2DC48
 L2DBCA:

@@ -41,14 +41,14 @@
   "6": "output toggled by actuator test steps (ActuatorTestMain, OutputTestOcFire); QSPI driver bit, active low, off when set",
   "4": "ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip",
   "3": "fuel pump relay off when set, probably (active low like bit 4, set and cleared with it; own actuator test step)",
-  "2": "output toggled by EgrOutputTest, not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set",
+  "2": "output toggled by EgrOutputTest, not read; QSPI driver bit, active low, off when set",
   "0": "A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it",
   "5": "torque converter lock-up state, as bit 7 in 05293190AC: TccLockupControl sets and tests it and reads the apply tables (TccApplyThrottleMax/Min) while set, the hold tables while clear; FanOutputControl also sets and clears it",
   "1": "used by MtvTiming and MtvRateLookup (manifold tuning valve output, probably) and by the actuator test (ActuatorTestMain)"
  },
  "ControlFlags944": {
   "7": "speed control lamp output (QSPI driver bit, active low, lamp on when clear): CruiseLampOutput clears it while IoCtl13 bit 7 is set, SpeedCtlState bit 7 is clear and SpeedCtlSetSpeed is non-zero, and sets it otherwise",
-  "5": "output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read; QSPI driver bit, active low, off when set; QSPI driver bit, active low, off when set",
+  "5": "output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read; QSPI driver bit, active low, off when set",
   "4": "radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test",
   "3": "second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted",
   "2": "EGR on when set (EgrEnable): the driver output (QSPI driver bit, active low) is then off, so the EGR solenoid is de-energized and passes vacuum to the EGR valve, probably; cleared with the engine stopped, before EgrOnDelay and on the EGR faults",
@@ -107,7 +107,7 @@
   "4": "monitor phase 2: EGR output forced off while the second trim sample is taken (EgrMonTest, EgrOutputControl); cleared at the end of each test",
   "3": "EGR flow failed: fail count $262B reached (EgrFlowReport); with Options0325 bit 6 set P0401 is reported directly",
   "2": "monitor phase 1: EGR output forced on while the first trim sample is taken (EgrMonTest, EgrOutputControl); cleared at the end of each test",
-  "1": "set by EgrMonitorTask after a failing result when MonStatusEgrFlow bit 5, or bit 4 with bit 3 here, is set; EgrOutputControl reads it; meaning open",
+  "1": "EGR monitor failed this drive cycle: EgrMonitorTask sets it after EgrFlowReport when MonStatusEgrFlow bit 5, or bit 4 (P0401 seen) with bit 3 here, is set; no bit instruction clears it; after the monitor has finished (bit 5) EgrOutputControl still sets $0270 bit 7 while it is set, with Options0325 bit 6 clear, MonStatusEgrFlow bit 5 and ControlFlagsC39 bit 4 set and the descriptor conditions met (DiagStatusFlags bit 1 clear)",
   "0": "EGR output on long enough: set after $044C counts with the output on, cleared after $044D counts off or while P0401 is set (EventCounters)"
  },
  "EquipmentFlags": {
@@ -298,17 +298,19 @@
  "O2ResetFlags": {
   "5": "set with bit 4 at the end of each EGR monitor test (EgrMonReset, EgrFlowReport, EgrMonTest), when the O2 values at $027C and $0284 are copied back; read by ClosedLoopManager (closed-loop restart after the test, probably) (in 05293190AC: post-fuel-cut O2 check pending, sensor 1 (O2PostFuelCheck))",
   "4": "set with bit 5 at the end of each EGR monitor test (EgrMonReset, EgrFlowReport, EgrMonTest), when the O2 values at $027C and $0284 are copied back; read by ClosedLoopManager (closed-loop restart after the test, probably) (in 05293190AC: post-fuel-cut O2 check pending, sensor 2 (O2PostFuelCheck))",
-  "3": "no bit instruction uses it in family A; ClosedLoopManager reads the byte and O2IdleMonitor ORs a descriptor mask into it; meaning open (in 05293190AC: cold enrichment active when closed loop started (ClosedLoopManager))",
-  "2": "no bit instruction uses it in family A; ClosedLoopManager reads the byte and O2IdleMonitor ORs a descriptor mask into it; meaning open (in 05293190AC: O2 hold count still rising (ClosedLoopTiming))",
-  "1": "no bit instruction uses it in family A; ClosedLoopManager reads the byte and O2IdleMonitor ORs a descriptor mask into it; meaning open (in 05293190AC: restart closed-loop learning, bank 1 (O2LearnEnable))",
-  "0": "no bit instruction uses it in family A; ClosedLoopManager reads the byte and O2IdleMonitor ORs a descriptor mask into it; meaning open (in 05293190AC: restart closed-loop learning, bank 2 (O2LearnEnable))"
+  "3": "not used in family A: no instruction sets it (O2MonitorB and O2IdleMonitor OR in only their descriptor masks $80 and $40) and ClosedLoopManager tests only bits 7-4 (in 05293190AC: cold enrichment active when closed loop started (ClosedLoopManager))",
+  "2": "not used in family A: no instruction sets it (O2MonitorB and O2IdleMonitor OR in only their descriptor masks $80 and $40) and ClosedLoopManager tests only bits 7-4 (in 05293190AC: O2 hold count still rising (ClosedLoopTiming))",
+  "1": "not used in family A: no instruction sets it (O2MonitorB and O2IdleMonitor OR in only their descriptor masks $80 and $40) and ClosedLoopManager tests only bits 7-4 (in 05293190AC: restart closed-loop learning, bank 1 (O2LearnEnable))",
+  "0": "not used in family A: no instruction sets it (O2MonitorB and O2IdleMonitor OR in only their descriptor masks $80 and $40) and ClosedLoopManager tests only bits 7-4 (in 05293190AC: restart closed-loop learning, bank 2 (O2LearnEnable))",
+  "7": "trim reset requested by O2MonitorB: it ORs its descriptor mask $80 (row +$34) in when the trim magnitude reaches O2MonTrimResetMin; ClosedLoopManager then loads O2TrimResetValue2 into the X trim block (the block bit 5 restores) and clears its counters; cleared with bits 6-4",
+  "6": "trim reset requested by O2IdleMonitor (descriptor mask $40, row +$34), as bit 7 for the Y trim block (the block bit 4 restores)"
  },
  "O2TestFlags": {
   "7": "O2 idle monitor pass done this main loop pass (O2IdleMonitor, cleared by ObdMonitorMain)",
   "6": "O2 idle monitor with the idle target raised (O2IdleMonitor)",
   "4": "bank 2 O2 learn cells ($8050-$805D on 04887050) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 5 when the learn cells are written again (05293190AC keeps this as O2ResetFlags bit 0, restart closed-loop learning; its O2TestFlags bit 4 is: O2 activity test running: heater/output switched (O2ActivityWarm))",
   "3": "previous state of bit 3 of O2Bank1Flags (O2Bank2Flags for bank 2), kept for edge counting: PurgeRampControl counts PurgeTrimCount on each rising edge (in 05293190AC: O2 activity test step bit (O2ActivityWarm))",
-  "2": "set by O2ActivityWarm when an O2 count reaches $15; cleared by O2ActivityWarm when its conditions fail (engine stopped, decel lean, early or cold) and by O2HighVoltMonitor after it reports; both skip their check while set; meaning open (in 05293190AC: O2 activity test step bit (O2ActivityWarm))",
+  "2": "warm O2 no-activity test in its confirmation phase (P0134/P0154/P0140/P0160): O2ActivityWarm sets it when an O2 sensor has stayed between BusDataO2Mid and BusDataO2High for $15 counts (sensor marked in O2NoActivityFlags2, IoCtl12 bit 14 driven, O2InactiveTimer restarted); once O2InactiveTimer reaches $3D25 a marked sensor at or above $3D26 for $2A counts is reported; cleared on that report, when no sensor stays marked and when the conditions fail (key off, engine stopped, DecelLeanFlags bit 7, early or cold); O2HighVoltMonitor skips its check while set (in 05293190AC: O2 activity test step bit (O2ActivityWarm))",
   "1": "O2 no-activity check (cold) done: O2NoActivityCold sets it and then skips (in 05293190AC: O2 activity test step bit (O2ActivityWarm))",
   "0": "downstream O2 response monitor done: O2DownResponseMonitor sets it and then skips; CalcEngineRpm keeps $02B4/$02B6 while set (in 05293190AC: O2 activity test step bit (O2ActivityWarm))",
   "5": "bank 1 O2 learn cells ($803F-$804C on 04887050) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 4 when the learn cells are written again (05293190AC keeps this as O2ResetFlags bit 1, restart closed-loop learning)"
