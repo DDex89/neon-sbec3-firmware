@@ -5747,7 +5747,22 @@ ObdTid22Limit:
         dc.b    $A5                                      ; OBD-II mode $06 test $22: limit sent with the result ObdTid22Result (result only cleared in this code)
 ObdTid22LimitAlt:
         dc.b    $BF                                      ; OBD-II mode $06 test $22: second limit, as ObdTid21LimitAlt
-        dc.b    $50,$87,$89,$7F,$89,$0A,$4A,$02,$10
+CatMonSampleDelay:
+        dc.b    $50                                      ; Catalyst monitor (CatMonitorBank1/2): passes (one in two main loops) after the test window is entered before switches are counted
+CatMonUpLowOffset:
+        dc.b    $87                                      ; Catalyst monitor: offset added to ClosedLoop711 for the lower switch threshold of the upstream O2 reading (CatMonUpLow1/2)
+CatMonUpHighOffset:
+        dc.b    $89                                      ; Catalyst monitor: offset added to ClosedLoop711 for the upper switch threshold of the upstream O2 reading (CatMonUpHigh1/2)
+CatMonDownLow:
+        dc.b    $7F                                      ; Catalyst monitor: downstream O2 reading below which a downstream switch ends (hysteresis with CatMonDownHigh)
+CatMonDownHigh:
+        dc.b    $89                                      ; Catalyst monitor: downstream O2 reading above which a downstream switch is counted
+CatMonTestLength:
+        dc.b    $0A,$4A                                  ; Catalyst monitor: length of one test in counted passes (CatMonTime1/2); then the ratio of downstream to upstream switches is taken
+CatMonTestsNeeded:
+        dc.b    $02                                      ; Catalyst monitor: passing tests counted in the low three bits of CatMonResult1/2 before the monitor is complete
+CatMonUpSwitchesMin:
+        dc.b    $10                                      ; Catalyst monitor, family B only: upstream switch count of a finished test compared with this; sets $00A6 bit 7 (above) or bit 5 (not above)
 EgrMonResultMin:
         dc.b    $10                                      ; EGR flow monitor: trim response below this value fails the test
 EgrMonPhase1Time:
@@ -19683,7 +19698,7 @@ L0CDE4:
         BCS     L0CEBE
         BSET    >CrankSyncFlags2,Z,#$01                  ; bit 0: cam/crank sync count at CamCrankSyncCount reached 50 (Reset, CamCrankSyncMonitor)
 L0CEBE:
-        LDAA    $A4,Z
+        LDAA    <CatMonResult1,Z
         BITA    #$80
         BNE     L0CECC
         BITA    #$07
@@ -19696,10 +19711,10 @@ L0CECC:
         SUBA    #$08
 L0CED2:
         ANDA    #$78
-        STAA    $A4,Z
+        STAA    <CatMonResult1,Z
 L0CED6:
         BRCLR   >Options031E,#$40,L0CEF8                 ; bit 6: upstream O2 sensor 2 fitted, second bank (ClosedLoopManager, FuelSysTooRich2Monitor, FuelSysTooLean2Monitor, PurgeVaporLearn and others)
-        LDAA    $A5,Z
+        LDAA    <CatMonResult2,Z
         BITA    #$80
         BNE     L0CEEA
         BITA    #$07
@@ -19712,11 +19727,11 @@ L0CEEA:
         SUBA    #$08
 L0CEF0:
         ANDA    #$78
-        STAA    $A5,Z
+        STAA    <CatMonResult2,Z
 L0CEF4:
-        BSET    $0201,Z,#$80
+        BSET    >CatMonState2,Z,#$80
 L0CEF8:
-        BSET    $0200,Z,#$80
+        BSET    >CatMonState1,Z,#$80
         LDD     #$0097
         JSR     EepromReadByte
         CMPA    #$4A
@@ -20293,26 +20308,26 @@ L0D5F2:
         BCS     L0D602
         CLR     $73,Z
 L0D602:
-        BRCLR   $0200,Z,#$80,L0D61A
-        LDAB    $A4,Z
+        BRCLR   >CatMonState1,Z,#$80,L0D61A
+        LDAB    <CatMonResult1,Z
         BITB    #$C0
         BNE     L0D61A
         BITB    #$07
         BEQ     L0D61A
         BRCLR   <MonStatusCatBank1,Z,#$80,L0D61A         ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 0) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
         ORAB    #$18
-        STAB    $A4,Z
+        STAB    <CatMonResult1,Z
 L0D61A:
         BRCLR   >Options031E,#$40,L0D638                 ; bit 6: upstream O2 sensor 2 fitted, second bank (ClosedLoopManager, FuelSysTooRich2Monitor, FuelSysTooLean2Monitor, PurgeVaporLearn and others)
-        BRCLR   $0201,Z,#$80,L0D638
-        LDAA    $A5,Z
+        BRCLR   >CatMonState2,Z,#$80,L0D638
+        LDAA    <CatMonResult2,Z
         BITA    #$C0
         BNE     L0D638
         BITA    #$07
         BEQ     L0D638
         BRCLR   <MonStatusCatBank2,Z,#$80,L0D638         ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 1) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
         ORAA    #$18
-        STAA    $A5,Z
+        STAA    <CatMonResult2,Z
 L0D638:
         LDAA    >Count3s,Z
         CMPA    >FuelSenderReadTime

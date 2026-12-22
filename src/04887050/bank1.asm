@@ -2851,14 +2851,14 @@ L11F3E:
         CLR     >PspSwitch668,Z
         CLR     $0158,Z
         CLR     $0159,Z
-        CLRW    $01AE,Z
-        CLRW    $01B0,Z
-        CLRW    $01B2,Z
-        CLRW    $01B4,Z
-        CLRW    >CalcEngine570,Z
-        CLRW    >CalcEngine572,Z
-        CLR     >CalcEngine574,Z
-        CLR     >CalcEngine575,Z
+        CLRW    >CatMonTime1,Z
+        CLRW    >CatMonTime2,Z
+        CLRW    >CatMonUpSwitches1,Z
+        CLRW    >CatMonUpSwitches2,Z
+        CLRW    >CatMonDownSwitches1,Z
+        CLRW    >CatMonDownSwitches2,Z
+        CLR     >CatMonDelay1,Z
+        CLR     >CatMonDelay2,Z
         CLR     >CalcEngine576,Z
         CLR     >CalcEngine577,Z
         CLR     >FuelSysCount3,Z
@@ -12420,14 +12420,14 @@ L18768:
         LDAA    >VehicleSpeed,Z
         CMPA    $25DF
         LBCS    L18840
-        LDAA    >CalcEngine574,Z
+        LDAA    >CatMonDelay1,Z
         CMPA    $25E0
         BCC     L18798
-        INC     >CalcEngine574,Z
+        INC     >CatMonDelay1,Z
         LBRA    L18840
 L18798:
         BSET    >CatMonFlags,Z,#$40                      ; bit 6: steady cruise long enough: off idle with vehicle speed at or above $25DF for $25E0 counts (CatMonConditions)
-        CLR     >CalcEngine574,Z
+        CLR     >CatMonDelay1,Z
 L187A0:
         BRCLR   >CatMonFlags,Z,#$20,L18832               ; bit 5: O2 activity difference ($01AC) at or above $25F6 (CatMonO2Activity); CatMonConditions requires it
         BRCLR   >ThrottleState,Z,#$80,L18832             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
@@ -12476,7 +12476,7 @@ L18808:
 L1882E:
         BCLR    >CatMonFlags,Z,#$80                      ; bit 7: warm since start: coolant reached $25DE (CatMonConditions); cleared with the engine stopped
 L18832:
-        CLR     >CalcEngine574,Z
+        CLR     >CatMonDelay1,Z
         BSET    >CatMonFlags,Z,#$08                      ; bit 3: conditions broken this pass: not cruising, speed/rpm ratio above $25E1 or acceleration, tip-in or decel fuel active (CatMonConditions); the bank monitors stop the test
 L1883A:
         BCLR    >CatMonFlags,Z,#$10                      ; bit 4: inside the MAP and rpm test window: entered within $25E2-$25E3 and $25E6-$25E7, kept within $25E4-$25E5 and $25E8-$25E9 (CatMonConditions)
@@ -12494,10 +12494,10 @@ L18844:
 ; checks the entry conditions, CatMonEnableTimer and CatMonO2Activity prepare them.
 ;---------------------------------------------------------------------------------------------------
 CatMonitorBank1:
-        BRCLR   $01A6,Z,#$80,L18A00
+        BRCLR   >CatMonState1,Z,#$80,L18A00
         BRCLR   >Options0329,#$10,L189EC                 ; bit 4: catalyst monitor bank 1 supported (CatMonitorBank1)
         BRCLR   >MonStatusCatBank1,Z,#$80,L189F0         ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 0) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
-        BRSET   $009D,Z,#$80,L189EC
+        BRSET   >CatMonResult1,Z,#$80,L189EC
         BRSET   >MonStatusCatBank1,Z,#$08,L189C0
         BRSET   >MonStatusCatBank1,Z,#$40,L189E4
         JSR     CatMonConditions
@@ -12510,23 +12510,23 @@ CatMonitorBank1:
         LBRA    L189F4
 L18894:
         BRCLR   >CatMonFlags,Z,#$10,L189F4               ; bit 4: inside the MAP and rpm test window: entered within $25E2-$25E3 and $25E6-$25E7, kept within $25E4-$25E5 and $25E8-$25E9 (CatMonConditions)
-        BSET    $01A6,Z,#$20
+        BSET    >CatMonState1,Z,#$20
         BSET    >MonStatusCatBank1,Z,#$04
-        BRSET   $01A6,Z,#$10,L188C4
+        BRSET   >CatMonState1,Z,#$10,L188C4
         BRCLR   >MainLoopPhaseMask,Z,#$01,L18A00         ; bit 0: one pass in 2 (about 24 ms)
-        LDAA    >CalcEngine574,Z
-        CMPA    $260C
+        LDAA    >CatMonDelay1,Z
+        CMPA    >CatMonSampleDelay
         BCC     L188C0
-        INC     >CalcEngine574,Z
+        INC     >CatMonDelay1,Z
         LBRA    L18A00
 L188C0:
-        BSET    $01A6,Z,#$1C
+        BSET    >CatMonState1,Z,#$1C
 L188C4:
-        LDE     $01AE,Z
-        CPE     $2611
+        LDE     >CatMonTime1,Z
+        CPE     >CatMonTestLength
         LBCC    L18968
-        INCW    $01AE,Z
-        LDAB    $260E
+        INCW    >CatMonTime1,Z
+        LDAB    >CatMonUpHighOffset
         CLRA
         TDE
         LDAB    >ClosedLoop711,Z
@@ -12542,8 +12542,8 @@ L188C4:
 L188F4:
         LDAB    #$00
 L188F6:
-        STAB    $06C2,Z
-        LDAB    $260D
+        STAB    >CatMonUpHigh1,Z
+        LDAB    >CatMonUpLowOffset
         CLRA
         TDE
         LDAB    >ClosedLoop711,Z
@@ -12559,45 +12559,45 @@ L188F6:
 L1891A:
         LDAB    #$00
 L1891C:
-        STAB    $06C4,Z
-        LDAB    $01A6,Z
-        LDAA    $0508,Z
+        STAB    >CatMonUpLow1,Z
+        LDAB    >CatMonState1,Z
+        LDAA    >O2Scaled1,Z
         BITB    #$08
         BEQ     L18936
-        CMPA    $06C4,Z
+        CMPA    >CatMonUpLow1,Z
         BCC     L18942
         ANDB    #$F7
         BRA     L18942
 L18936:
-        CMPA    $06C2,Z
+        CMPA    >CatMonUpHigh1,Z
         BLS     L18942
         ORAB    #$08
-        INCW    $01B2,Z
+        INCW    >CatMonUpSwitches1,Z
 L18942:
-        LDAA    $050F,Z
+        LDAA    >O2DownScaled1,Z
         BITB    #$04
         BEQ     L18954
-        CMPA    $260F
+        CMPA    >CatMonDownLow
         BCC     L18960
         ANDB    #$FB
         BRA     L18960
 L18954:
-        CMPA    $2610
+        CMPA    >CatMonDownHigh
         BLS     L18960
         ORAB    #$04
-        INCW    >CalcEngine570,Z
+        INCW    >CatMonDownSwitches1,Z
 L18960:
-        STAB    $01A6,Z
+        STAB    >CatMonState1,Z
         LBRA    L18A00
 L18968:
-        BCLR    $01A6,Z,#$20
+        BCLR    >CatMonState1,Z,#$20
         BCLR    >MonStatusCatBank1,Z,#$04
         CLRD
-        LDE     >CalcEngine570,Z
+        LDE     >CatMonDownSwitches1,Z
         BEQ     L18990
-        CPE     $01B2,Z
+        CPE     >CatMonUpSwitches1,Z
         BCC     L1898E
-        LDX     $01B2,Z
+        LDX     >CatMonUpSwitches1,Z
         BEQ     L1898E
         EDIV
         XGDX
@@ -12607,49 +12607,49 @@ L18968:
 L1898E:
         LDAA    #$FF
 L18990:
-        STAA    $01BA,Z
-        LDAB    $9D,Z
+        STAA    >CatMonRatio1,Z
+        LDAB    <CatMonResult1,Z
         ADDB    #$01
         LDAA    >ObdTid21Limit
-        CMPA    $01BA,Z
+        CMPA    >CatMonRatio1,Z
         BCC     L189DC
         LDAA    >ObdTid21LimitAlt
-        CMPA    $01BA,Z
+        CMPA    >CatMonRatio1,Z
         BCS     L189B0
         BITB    #$60
         BNE     L189DE
 L189B0:
         ANDB    #$DF
-        STAB    $9D,Z
+        STAB    <CatMonResult1,Z
         ANDB    #$07
-        CMPB    $2613
+        CMPB    >CatMonTestsNeeded
         BCS     L189CE
         BSET    >MonStatusCatBank1,Z,#$48
 L189C0:
         BRSET   <DiagStatusFlags,Z,#$02,L18A00           ; bit 1: current OBD monitor descriptor condition list at +$0C failed when evaluated (ObdMonitorMain)
-        BRSET   $9D,Z,#$40,L189EC
-        BSET    $9D,Z,#$18
+        BRSET   <CatMonResult1,Z,#$40,L189EC
+        BSET    <CatMonResult1,Z,#$18
         BRA     L189EC
 L189CE:
-        CLRW    $01B2,Z
-        CLRW    >CalcEngine570,Z
-        CLRW    $01AE,Z
+        CLRW    >CatMonUpSwitches1,Z
+        CLRW    >CatMonDownSwitches1,Z
+        CLRW    >CatMonTime1,Z
         BRA     L189F4
 L189DC:
         ORAB    #$20
 L189DE:
-        STAB    $9D,Z
+        STAB    <CatMonResult1,Z
         BSET    >MonStatusCatBank1,Z,#$40
 L189E4:
         BRSET   <DiagStatusFlags,Z,#$02,L18A00           ; bit 1: current OBD monitor descriptor condition list at +$0C failed when evaluated (ObdMonitorMain)
-        BSET    $9D,Z,#$C0
+        BSET    <CatMonResult1,Z,#$C0
 L189EC:
         BCLR    >MonStatusCatBank1,Z,#$80                ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 0) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
 L189F0:
-        BCLR    $01A6,Z,#$80
+        BCLR    >CatMonState1,Z,#$80
 L189F4:
-        CLR     >CalcEngine574,Z
-        BCLR    $01A6,Z,#$70
+        CLR     >CatMonDelay1,Z
+        BCLR    >CatMonState1,Z,#$70
         BCLR    >MonStatusCatBank1,Z,#$04
 L18A00:
         RTS
@@ -12659,10 +12659,10 @@ L18A00:
 ; Called from: ObdRunMonitors
 ;---------------------------------------------------------------------------------------------------
 CatMonitorBank2:
-        BRCLR   $01A7,Z,#$80,L18BC2
+        BRCLR   >CatMonState2,Z,#$80,L18BC2
         BRCLR   $032A,#$20,L18BAE
         BRCLR   >MonStatusCatBank2,Z,#$80,L18BB2         ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 1) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
-        BRSET   $009E,Z,#$80,L18BAE
+        BRSET   >CatMonResult2,Z,#$80,L18BAE
         BRSET   >MonStatusCatBank2,Z,#$08,L18B82
         BRSET   >MonStatusCatBank2,Z,#$40,L18BA6
         BRSET   >CatMonFlags,Z,#$02,L18A30               ; bit 1: CatMonConditions already run this pass: set by CatMonitorBank1, CatMonitorBank2 reuses the result and clears it
@@ -12677,23 +12677,23 @@ L18A30:
         LBRA    L18BB6
 L18A56:
         BRCLR   >CatMonFlags,Z,#$10,L18BB6               ; bit 4: inside the MAP and rpm test window: entered within $25E2-$25E3 and $25E6-$25E7, kept within $25E4-$25E5 and $25E8-$25E9 (CatMonConditions)
-        BSET    $01A7,Z,#$20
+        BSET    >CatMonState2,Z,#$20
         BSET    >MonStatusCatBank2,Z,#$04
-        BRSET   $01A7,Z,#$10,L18A86
+        BRSET   >CatMonState2,Z,#$10,L18A86
         BRCLR   >MainLoopPhaseMask,Z,#$01,L18BC2         ; bit 0: one pass in 2 (about 24 ms)
-        LDAA    >CalcEngine575,Z
-        CMPA    $260C
+        LDAA    >CatMonDelay2,Z
+        CMPA    >CatMonSampleDelay
         BCC     L18A82
-        INC     >CalcEngine575,Z
+        INC     >CatMonDelay2,Z
         LBRA    L18BC2
 L18A82:
-        BSET    $01A7,Z,#$1C
+        BSET    >CatMonState2,Z,#$1C
 L18A86:
-        LDE     $01B0,Z
-        CPE     $2611
+        LDE     >CatMonTime2,Z
+        CPE     >CatMonTestLength
         LBCC    L18B2A
-        INCW    $01B0,Z
-        LDAB    $260E
+        INCW    >CatMonTime2,Z
+        LDAB    >CatMonUpHighOffset
         CLRA
         TDE
         LDAB    >ClosedLoop739,Z
@@ -12709,8 +12709,8 @@ L18A86:
 L18AB6:
         LDAB    #$00
 L18AB8:
-        STAB    $06C3,Z
-        LDAB    $260D
+        STAB    >CatMonUpHigh2,Z
+        LDAB    >CatMonUpLowOffset
         CLRA
         TDE
         LDAB    >ClosedLoop739,Z
@@ -12726,45 +12726,45 @@ L18AB8:
 L18ADC:
         LDAB    #$00
 L18ADE:
-        STAB    $06C5,Z
-        LDAB    $01A7,Z
-        LDAA    $0529,Z
+        STAB    >CatMonUpLow2,Z
+        LDAB    >CatMonState2,Z
+        LDAA    >O2Scaled2,Z
         BITB    #$08
         BEQ     L18AF8
-        CMPA    $06C5,Z
+        CMPA    >CatMonUpLow2,Z
         BCC     L18B04
         ANDB    #$F7
         BRA     L18B04
 L18AF8:
-        CMPA    $06C3,Z
+        CMPA    >CatMonUpHigh2,Z
         BLS     L18B04
         ORAB    #$08
-        INCW    $01B4,Z
+        INCW    >CatMonUpSwitches2,Z
 L18B04:
-        LDAA    $0530,Z
+        LDAA    >O2DownScaled2,Z
         BITB    #$04
         BEQ     L18B16
-        CMPA    $260F
+        CMPA    >CatMonDownLow
         BCC     L18B22
         ANDB    #$FB
         BRA     L18B22
 L18B16:
-        CMPA    $2610
+        CMPA    >CatMonDownHigh
         BLS     L18B22
         ORAB    #$04
-        INCW    >CalcEngine572,Z
+        INCW    >CatMonDownSwitches2,Z
 L18B22:
-        STAB    $01A7,Z
+        STAB    >CatMonState2,Z
         LBRA    L18BC2
 L18B2A:
-        BCLR    $01A7,Z,#$20
+        BCLR    >CatMonState2,Z,#$20
         BCLR    >MonStatusCatBank2,Z,#$04
         CLRD
-        LDE     >CalcEngine572,Z
+        LDE     >CatMonDownSwitches2,Z
         BEQ     L18B52
-        CPE     $01B4,Z
+        CPE     >CatMonUpSwitches2,Z
         BCC     L18B50
-        LDX     $01B4,Z
+        LDX     >CatMonUpSwitches2,Z
         BEQ     L18B50
         EDIV
         XGDX
@@ -12774,49 +12774,49 @@ L18B2A:
 L18B50:
         LDAA    #$FF
 L18B52:
-        STAA    $01BB,Z
-        LDAB    $9E,Z
+        STAA    >CatMonRatio2,Z
+        LDAB    <CatMonResult2,Z
         ADDB    #$01
         LDAA    >ObdTid22Limit
-        CMPA    $01BB,Z
+        CMPA    >CatMonRatio2,Z
         BCC     L18B9E
         LDAA    >ObdTid22LimitAlt
-        CMPA    $01BB,Z
+        CMPA    >CatMonRatio2,Z
         BCS     L18B72
         BITB    #$60
         BNE     L18BA0
 L18B72:
         ANDB    #$DF
-        STAB    $9E,Z
+        STAB    <CatMonResult2,Z
         ANDB    #$07
-        CMPB    $2613
+        CMPB    >CatMonTestsNeeded
         BCS     L18B90
         BSET    >MonStatusCatBank2,Z,#$48
 L18B82:
         BRSET   <DiagStatusFlags,Z,#$02,L18BC2           ; bit 1: current OBD monitor descriptor condition list at +$0C failed when evaluated (ObdMonitorMain)
-        BRSET   $9E,Z,#$40,L18BAE
-        BSET    $9E,Z,#$18
+        BRSET   <CatMonResult2,Z,#$40,L18BAE
+        BSET    <CatMonResult2,Z,#$18
         BRA     L18BAE
 L18B90:
-        CLRW    $01B4,Z
-        CLRW    >CalcEngine572,Z
-        CLRW    $01B0,Z
+        CLRW    >CatMonUpSwitches2,Z
+        CLRW    >CatMonDownSwitches2,Z
+        CLRW    >CatMonTime2,Z
         BRA     L18BB6
 L18B9E:
         ORAB    #$20
 L18BA0:
-        STAB    $9E,Z
+        STAB    <CatMonResult2,Z
         BSET    >MonStatusCatBank2,Z,#$40
 L18BA6:
         BRSET   <DiagStatusFlags,Z,#$02,L18BC2           ; bit 1: current OBD monitor descriptor condition list at +$0C failed when evaluated (ObdMonitorMain)
-        BSET    $9E,Z,#$C0
+        BSET    <CatMonResult2,Z,#$C0
 L18BAE:
         BCLR    >MonStatusCatBank2,Z,#$80                ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 1) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
 L18BB2:
-        BCLR    $01A7,Z,#$80
+        BCLR    >CatMonState2,Z,#$80
 L18BB6:
-        CLR     >CalcEngine575,Z
-        BCLR    $01A7,Z,#$70
+        CLR     >CatMonDelay2,Z
+        BCLR    >CatMonState2,Z,#$70
         BCLR    >MonStatusCatBank2,Z,#$04
 L18BC2:
         RTS

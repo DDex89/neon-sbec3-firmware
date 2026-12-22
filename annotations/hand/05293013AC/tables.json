@@ -1280,6 +1280,62 @@
    "size": 1,
    "unit": "raw",
    "category": "EGR"
+  },
+  "262A": {
+   "name": "CatMonSampleDelay",
+   "desc": "Catalyst monitor (CatMonitorBank1/2): passes (one in two main loops) after the test window is entered before switches are counted",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "262B": {
+   "name": "CatMonUpLowOffset",
+   "desc": "Catalyst monitor: offset added to ClosedLoop711 for the lower switch threshold of the upstream O2 reading (CatMonUpLow1/2)",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "262C": {
+   "name": "CatMonUpHighOffset",
+   "desc": "Catalyst monitor: offset added to ClosedLoop711 for the upper switch threshold of the upstream O2 reading (CatMonUpHigh1/2)",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "262D": {
+   "name": "CatMonDownLow",
+   "desc": "Catalyst monitor: downstream O2 reading below which a downstream switch ends (hysteresis with CatMonDownHigh)",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "262E": {
+   "name": "CatMonDownHigh",
+   "desc": "Catalyst monitor: downstream O2 reading above which a downstream switch is counted",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "262F": {
+   "name": "CatMonTestLength",
+   "desc": "Catalyst monitor: length of one test in counted passes (CatMonTime1/2); then the ratio of downstream to upstream switches is taken",
+   "size": 2,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "2631": {
+   "name": "CatMonTestsNeeded",
+   "desc": "Catalyst monitor: passing tests counted in the low three bits of CatMonResult1/2 before the monitor is complete",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "2632": {
+   "name": "CatMonUpSwitchesMin",
+   "desc": "Catalyst monitor, family B only: upstream switch count of a finished test compared with this; sets $00A6 bit 7 (above) or bit 5 (not above)",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
   }
  },
  "special": {

@@ -7495,6 +7495,55 @@
    "size": 1,
    "unit": "raw",
    "category": "EGR"
+  },
+  "260C": {
+   "name": "CatMonSampleDelay",
+   "desc": "Catalyst monitor (CatMonitorBank1/2): passes (one in two main loops) after the test window is entered before switches are counted",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "260D": {
+   "name": "CatMonUpLowOffset",
+   "desc": "Catalyst monitor: offset added to ClosedLoop711 for the lower switch threshold of the upstream O2 reading (CatMonUpLow1/2)",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "260E": {
+   "name": "CatMonUpHighOffset",
+   "desc": "Catalyst monitor: offset added to ClosedLoop711 for the upper switch threshold of the upstream O2 reading (CatMonUpHigh1/2)",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "260F": {
+   "name": "CatMonDownLow",
+   "desc": "Catalyst monitor: downstream O2 reading below which a downstream switch ends (hysteresis with CatMonDownHigh)",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "2610": {
+   "name": "CatMonDownHigh",
+   "desc": "Catalyst monitor: downstream O2 reading above which a downstream switch is counted",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "2611": {
+   "name": "CatMonTestLength",
+   "desc": "Catalyst monitor: length of one test in counted passes (CatMonTime1/2); then the ratio of downstream to upstream switches is taken",
+   "size": 2,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "2613": {
+   "name": "CatMonTestsNeeded",
+   "desc": "Catalyst monitor: passing tests counted in the low three bits of CatMonResult1/2 before the monitor is complete",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
   }
  },
  "special": {

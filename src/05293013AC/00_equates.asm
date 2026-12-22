@@ -117,6 +117,8 @@ FaultMem17       equ $008F        ; $F808F
 ;                 bit 2: P0309
 ;                 bit 1: P0308
 ;                 bit 0: P0307
+CatMonResult1    equ $00A4        ; $F80A4
+CatMonResult2    equ $00A5        ; $F80A5
 O2HeaterFlags    equ $00AC        ; $F80AC
 O2HeaterWork     equ $00AD        ; $F80AD
 O2HeaterTimer    equ $00AE        ; $F80AE
@@ -619,10 +621,18 @@ Scratch6         equ $01F6        ; $F81F6
 Scratch7         equ $01F7        ; $F81F7
 Scratch8         equ $01F8        ; $F81F8
 ScratchE         equ $01FE        ; $F81FE
-CalcEngine574    equ $0202        ; $F8202
-CalcEngine575    equ $0203        ; $F8203
-CalcEngine570    equ $0210        ; $F8210
-CalcEngine572    equ $0212        ; $F8212
+CatMonState1     equ $0200        ; $F8200
+CatMonState2     equ $0201        ; $F8201
+CatMonDelay1     equ $0202        ; $F8202
+CatMonDelay2     equ $0203        ; $F8203
+CatMonTime1      equ $0208        ; $F8208
+CatMonTime2      equ $020A        ; $F820A
+CatMonUpSwitches1 equ $020C        ; $F820C
+CatMonUpSwitches2 equ $020E        ; $F820E
+CatMonDownSwitches1 equ $0210        ; $F8210
+CatMonDownSwitches2 equ $0212        ; $F8212
+CatMonRatio1     equ $0214        ; $F8214
+CatMonRatio2     equ $0215        ; $F8215
 CatMonFlags      equ $0217        ; $F8217
 ;                 bit 7: warm since start: coolant reached $25FC (CatMonConditions); cleared with the engine stopped
 ;                 bit 6: steady cruise long enough: off idle with vehicle speed at or above $25FD for $25FE counts (CatMonConditions)
@@ -1333,9 +1343,11 @@ ClosedLoop703    equ $0512        ; $F8512
 ClosedLoop704    equ $0513        ; $F8513
 ClosedLoop706    equ $0515        ; $F8515
 ClosedLoop707    equ $0516        ; $F8516
+O2Scaled1        equ $0517        ; $F8517
 O2DownBank1Raw   equ $051A        ; $F851A
 ClosedLoop70C    equ $051B        ; $F851B
 ClosedLoop70E    equ $051D        ; $F851D
+O2DownScaled1    equ $051E        ; $F851E
 ClosedLoop711    equ $0520        ; $F8520
 ClosedLoop712    equ $0521        ; $F8521
 O2UpBank1        equ $0523        ; $F8523
@@ -1353,9 +1365,11 @@ ClosedLoop74D    equ $0533        ; $F8533
 ClosedLoop72C    equ $0534        ; $F8534
 ClosedLoop72E    equ $0536        ; $F8536
 ClosedLoop72F    equ $0537        ; $F8537
+O2Scaled2        equ $0538        ; $F8538
 O2DownBank2Raw   equ $053B        ; $F853B
 ClosedLoop734    equ $053C        ; $F853C
 ClosedLoop736    equ $053E        ; $F853E
+O2DownScaled2    equ $053F        ; $F853F
 ClosedLoop739    equ $0541        ; $F8541
 O2SlowPeriod2    equ $0542        ; $F8542
 O2UpBank2        equ $0544        ; $F8544
@@ -1780,6 +1794,10 @@ IdleLoopHold     equ $06B9        ; $F86B9
 IdleLowVoltsTimer equ $06BA        ; $F86BA
 O2SparkTrim1     equ $06C6        ; $F86C6
 O2SparkTrim2     equ $06C7        ; $F86C7
+CatMonUpHigh1    equ $06D0        ; $F86D0
+CatMonUpHigh2    equ $06D1        ; $F86D1
+CatMonUpLow1     equ $06D2        ; $F86D2
+CatMonUpLow2     equ $06D3        ; $F86D3
 IacKickTimer     equ $06D7        ; $F86D7
 EventHistory874  equ $0706        ; $F8706
 EventHistory875  equ $0707        ; $F8707

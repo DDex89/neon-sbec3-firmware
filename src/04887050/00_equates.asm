@@ -81,6 +81,8 @@ FaultMem13       equ $008A        ; $F808A
 ;                 bit 2: P1496
 ;                 bit 1: P1299
 ;                 bit 0: P0143
+CatMonResult1    equ $009D        ; $F809D
+CatMonResult2    equ $009E        ; $F809E
 O2HeaterFlags    equ $00A4        ; $F80A4
 O2HeaterWork     equ $00A5        ; $F80A5
 O2HeaterTimer    equ $00A6        ; $F80A6
@@ -556,10 +558,18 @@ CatMonFlags      equ $01A5        ; $F81A5
 ;                 bit 2: conditions not ready this pass: engine stopped, O2 delays running, not warm or cruise time not reached (CatMonConditions); the bank monitors skip
 ;                 bit 1: CatMonConditions already run this pass: set by CatMonitorBank1, CatMonitorBank2 reuses the result and clears it
 ;                 bit 0: cruise held long enough: warm (coolant at or above $25F2), off WOT, vehicle speed at or above $25F1 for $25F5 counts (CatMonEnableTimer); selects the cruise set of O2 activity counters in CatMonO2Activity
-CalcEngine574    equ $01A8        ; $F81A8
-CalcEngine575    equ $01A9        ; $F81A9
-CalcEngine570    equ $01B6        ; $F81B6
-CalcEngine572    equ $01B8        ; $F81B8
+CatMonState1     equ $01A6        ; $F81A6
+CatMonState2     equ $01A7        ; $F81A7
+CatMonDelay1     equ $01A8        ; $F81A8
+CatMonDelay2     equ $01A9        ; $F81A9
+CatMonTime1      equ $01AE        ; $F81AE
+CatMonTime2      equ $01B0        ; $F81B0
+CatMonUpSwitches1 equ $01B2        ; $F81B2
+CatMonUpSwitches2 equ $01B4        ; $F81B4
+CatMonDownSwitches1 equ $01B6        ; $F81B6
+CatMonDownSwitches2 equ $01B8        ; $F81B8
+CatMonRatio1     equ $01BA        ; $F81BA
+CatMonRatio2     equ $01BB        ; $F81BB
 Count191ms       equ $01BD        ; $F81BD
 Scratch0         equ $01F0        ; $F81F0
 Scratch1         equ $01F1        ; $F81F1
@@ -1221,9 +1231,11 @@ ClosedLoop703    equ $0503        ; $F8503
 ClosedLoop704    equ $0504        ; $F8504
 ClosedLoop706    equ $0506        ; $F8506
 ClosedLoop707    equ $0507        ; $F8507
+O2Scaled1        equ $0508        ; $F8508
 O2DownBank1Raw   equ $050B        ; $F850B
 ClosedLoop70C    equ $050C        ; $F850C
 ClosedLoop70E    equ $050E        ; $F850E
+O2DownScaled1    equ $050F        ; $F850F
 ClosedLoop711    equ $0511        ; $F8511
 ClosedLoop712    equ $0512        ; $F8512
 O2UpBank1        equ $0514        ; $F8514
@@ -1241,9 +1253,11 @@ ClosedLoop74D    equ $0524        ; $F8524
 ClosedLoop72C    equ $0525        ; $F8525
 ClosedLoop72E    equ $0527        ; $F8527
 ClosedLoop72F    equ $0528        ; $F8528
+O2Scaled2        equ $0529        ; $F8529
 O2DownBank2Raw   equ $052C        ; $F852C
 ClosedLoop734    equ $052D        ; $F852D
 ClosedLoop736    equ $052F        ; $F852F
+O2DownScaled2    equ $0530        ; $F8530
 ClosedLoop739    equ $0532        ; $F8532
 O2SlowPeriod2    equ $0533        ; $F8533
 O2UpBank2        equ $0535        ; $F8535
@@ -1669,6 +1683,10 @@ IdleLoopHold     equ $06AB        ; $F86AB
 IdleLowVoltsTimer equ $06AC        ; $F86AC
 O2SparkTrim1     equ $06B8        ; $F86B8
 O2SparkTrim2     equ $06B9        ; $F86B9
+CatMonUpHigh1    equ $06C2        ; $F86C2
+CatMonUpHigh2    equ $06C3        ; $F86C3
+CatMonUpLow1     equ $06C4        ; $F86C4
+CatMonUpLow2     equ $06C5        ; $F86C5
 IacKickTimer     equ $06C9        ; $F86C9
 CamCrank68B      equ $06D6        ; $F86D6
 CamCrankFaultCounter equ $06D7        ; $F86D7
