@@ -127,7 +127,14 @@
    "git_blob": "a6719f61335d39c8dab8a091766df586956ced37",
    "sha256": "2625f1d0ec01aaa2a3085b3a228e742355e3ee6b11351609b579adf83fb7309a",
    "size": 12522,
-   "modified": false
+   "modified": false,
+   "later_changes": [
+    {
+     "commit": "181056fd93b62bd7204fb7514086cbae305c7eae",
+     "date": "2026-12-22",
+     "reason": "fault path expects no learned-cell read after the write-only CLR correction; the clearing CLR 0,X is checked"
+    }
+   ]
   },
   {
    "destination": "research/audits/stock/stock_knock_threshold_audit.py",
