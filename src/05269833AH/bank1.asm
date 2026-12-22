@@ -1180,7 +1180,7 @@ L10C08:
         BNE     L10C5C
         LDAA    >FlexEthanolScaled,Z
         LDAB    >CoolantTemp,Z
-        LDX     #Tab3D_1309
+        LDX     #FlexEthanolCoolantFactor1
         JSR     Lookup3D
         STAA    >FlexFactorCoolant1,Z
         LDAA    >FlexEthanolScaled,Z
@@ -2819,7 +2819,7 @@ MapTpsFilters:
         CMPA    >Map,Z
         BEQ     L11D66
         BCC     L11D44
-        LDX     #Tab2D_1411
+        LDX     #MapFilterRiseCoolant
         LDAA    >StartCoolantTemp,Z
         JSR     Lookup2D
         STAA    >MapFilterCoef,Z
@@ -5924,7 +5924,7 @@ L15148:
         CLR     >O2PurgeCount,Z
 L1514C:
         BCLR    <Scratch0,Z,#$10
-        TST     >ClosedLoop755,Z
+        TST     >O2StartTimer,Z
         BEQ     L1515A
         BSET    <Scratch0,Z,#$10
 L1515A:
@@ -5975,7 +5975,7 @@ L151CA:
         BITA    #$C0
         BEQ     L151DC
         BRCLR   >Scratch0,Z,#$10,L151DC
-        DEC     >ClosedLoop755,Z
+        DEC     >O2StartTimer,Z
 L151DC:
         TST     >O2SlowDelay,Z
         BNE     L151F2
@@ -12375,10 +12375,10 @@ L1AADC:
         ADE
         BRSET   >AcFlags,Z,#$80,L1AB26                   ; bit 7: A/C off when set (AcClutchControl): the debounced copy of bit 6, which it follows after AcClutchTimer; set at once with bit 6 for a refrigerant pressure or battery temperature fault and at reset; AcCutLogic switches the clutch relay on only while it is clear
         LDAA    >IacLearned,Z
-        LDX     #Tab2D_27FE
+        LDX     #IacAcOnSteps
         BRSET   >Options032E,#$40,L1AB1E                 ; bit 6: manual transmission: GearStateUpdate and the park/neutral monitor are skipped
         BRCLR   >DriveFlags,Z,#$20,L1AB1E                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
-        LDX     #Tab2D_2808
+        LDX     #IacAcOnStepsDrive
 L1AB1E:
         JSR     Lookup2D
         CLRA
@@ -13025,7 +13025,7 @@ L1B20A:
         JSR     Lookup2D
         STAA    <ScratchE,Z
         LDAA    >RunTime,Z
-        LDX     #Tab2D_25E8
+        LDX     #IdleTargetRunTimeAdder
         JSR     Lookup2D
         ADDA    <ScratchE,Z
         BCC     L1B222

@@ -1,0 +1,21 @@
+{
+ "_comment": "Hand annotations for 05269833AI and 05269834AJ (same code): tables of these images that 05293190AC does not have. Override what tools/port.py carries over.",
+ "tables": {
+  "25E8": {
+   "name": "IdleTargetRunTimeAdder",
+   "category": "Idle",
+   "desc": "Idle target (IdleRpmTarget): addition against RunTime to the IdleTargetRpm/IdleTargetRpmDrive result (limited to $FF); the 05269833 images have it, 05293190AC does not",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "21FE": {
+   "name": "AcEngageSparkHoldSensor",
+   "category": "Spark",
+   "x": "raw",
+   "y": "raw",
+   "desc": "Same table as 05293190AC $228A, read by the same code (AcClutchSpark); A/C spark compensation: hold count (AcSparkHold) against the A/C sensor (calibration bit Options0331 bit 7 set)"
+  }
+ },
+ "scalars": {}
+}

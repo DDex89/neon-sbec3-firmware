@@ -930,7 +930,7 @@
  "0752": "O2PurgeCount",
  "0753": "O2DecelHoldTimer",
  "0754": "O2EntryTimer",
- "0755": "ClosedLoop755",
+ "0755": "O2StartTimer",
  "0756": "O2HoldCount",
  "0757": "O2DownDelay",
  "0758": "O2SlowDelay",

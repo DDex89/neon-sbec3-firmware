@@ -67,6 +67,12 @@ cross-project documentation audit that stays there.
   before it replaces the published XDF: decide on KnockRpmSteps, CondList2FF1 and FaultTable outside
   the manifest, open it in TunerPro. The tables with generic names (all 40 on 05269854, 04887050 and
   05293013AC, the 19 indirect ones included) were named on 2026-12-22.
+- [x] Generic table names in the other images (2026-12-22): family C (27), 05293190AC (20, carried
+  to 05269833AH/AI/34AJ), and the 05269833-only tables (hand files, new annotations/hand/05269833AI
+  for AI/AJ). tools/port.py now places, in the 256 KiB images, tables found only by the deep walk:
+  by the paired immediate operand or by the paired descriptor base plus the same offset.
+- [ ] 05032017AA (2.4 turbo): 76 tables still have generic names (turbo and boost tables, flex,
+  transmission); name them from its code.
 - [x] caltables.py: word-step lists (LookupWordStep, 128 KiB) and tables reached indirectly
   (descriptors, callers, calls that keep X); $119A resolved; every image gains 18-20 tables, none lost (2026-12-22).
 

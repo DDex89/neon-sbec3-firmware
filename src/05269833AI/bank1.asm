@@ -6011,7 +6011,7 @@ L151B4:
         CLR     >O2PurgeCount,Z
 L151B8:
         BCLR    <Scratch0,Z,#$10
-        TST     >ClosedLoop755,Z
+        TST     >O2StartTimer,Z
         BEQ     L151C6
         BSET    <Scratch0,Z,#$10
 L151C6:
@@ -6062,7 +6062,7 @@ L15236:
         BITA    #$C0
         BEQ     L15248
         BRCLR   >Scratch0,Z,#$10,L15248
-        DEC     >ClosedLoop755,Z
+        DEC     >O2StartTimer,Z
 L15248:
         TST     >O2SlowDelay,Z
         BNE     L1525E
@@ -6483,7 +6483,7 @@ L1561C:
         CLRA
         LDAB    $17,X
         BRSET   >ThrottleState,Z,#$80,L15646             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
-        TST     >ClosedLoop755,Z
+        TST     >O2StartTimer,Z
         BNE     L15646
         TST     >PurgeLoad,Z
         BEQ     L15646
@@ -13318,7 +13318,7 @@ L1B252:
         JSR     Lookup2D
         STAA    <ScratchE,Z
         LDAA    >RunTime,Z
-        LDX     #Tab2D_25E8
+        LDX     #IdleTargetRunTimeAdder
         JSR     Lookup2D
         ADDA    <ScratchE,Z
         BCC     L1B26A
@@ -15105,7 +15105,7 @@ L1D984:
         BRA     L1D9BA
 L1D9B2:
         LDAA    >AcSensor,Z
-        LDX     #Tab2D_21FE
+        LDX     #AcEngageSparkHoldSensor
 L1D9BA:
         JSR     Lookup2D
         STAA    <Scratch2,Z

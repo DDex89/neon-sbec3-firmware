@@ -6331,7 +6331,7 @@ L1520A:
         CLR     >O2PurgeCount,Z
 L1520E:
         BCLR    <Scratch0,Z,#$10
-        TST     >ClosedLoop755,Z
+        TST     >O2StartTimer,Z
         BEQ     L1521C
         BSET    <Scratch0,Z,#$10
 L1521C:
@@ -6382,7 +6382,7 @@ L1528C:
         BITA    #$C0
         BEQ     L1529E
         BRCLR   >Scratch0,Z,#$10,L1529E
-        DEC     >ClosedLoop755,Z
+        DEC     >O2StartTimer,Z
 L1529E:
         TST     >O2SlowDelay,Z
         BNE     L152B4
@@ -6803,7 +6803,7 @@ L15672:
         CLRA
         LDAB    $17,X
         BRSET   >ThrottleState,Z,#$80,L1569C             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
-        TST     >ClosedLoop755,Z
+        TST     >O2StartTimer,Z
         BNE     L1569C
         TST     >PurgeLoad,Z
         BEQ     L1569C

@@ -3150,6 +3150,166 @@
    "x": "kpa",
    "y": "pos256",
    "desc": "Same table as 05293190AC $0A68, read by the same code (WarmupFuel); MAP to row position of ColdSoakMapCoolant"
+  },
+  "1C40": {
+   "name": "O2StartTimerCoolant",
+   "category": "Closed loop",
+   "desc": "Reset (O2ResetStart, descriptor list $14000): start value of the O2 start timer O2StartTimer ($0755) against StartCoolantTemp2; the timer counts down while a sensor is active and no other reader was found",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "1C38": {
+   "name": "O2OffsetTimerCoolant",
+   "category": "Closed loop",
+   "desc": "Reset (O2ResetStart): start value of the O2 offset timer ClosedLoop751 against StartCoolantTemp2; the timer is the input of O2OffsetLean1/Rich1/Lean2/Rich2. In 05293190AC never 0 (the last point, 10, holds at higher start temperatures), so the offsets act after every start there",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "1C00": {
+   "name": "O2DownDelayCoolant",
+   "category": "Closed loop",
+   "desc": "Reset (O2ResetStart): start value of O2DownDelay (downstream O2 enable delay) against StartCoolantTemp2",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "1D6F": {
+   "name": "O2SlowDelayCoolant",
+   "category": "Closed loop",
+   "desc": "Reset (O2ResetStart): start value of O2SlowDelay (slow-term delay) against StartCoolantTemp2",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "1C0E": {
+   "name": "O2OffsetLean1",
+   "category": "Closed loop",
+   "desc": "O2 sensor structure 1 (descriptor $14048 +$20), while the sensor reads lean: offset subtracted from the raw reading (O2SwitchState stores it at $0A,X), against the O2 offset timer ClosedLoop751; no offset once the timer is 0",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "1C16": {
+   "name": "O2OffsetRich1",
+   "category": "Closed loop",
+   "desc": "As O2OffsetLean1, while the sensor reads rich (descriptor $14048 +$22)",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "1C1E": {
+   "name": "O2OffsetLean2",
+   "category": "Closed loop",
+   "desc": "As O2OffsetLean1, second sensor structure (descriptor $140D4 +$20); one point at 0",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "1C26": {
+   "name": "O2OffsetRich2",
+   "category": "Closed loop",
+   "desc": "As O2OffsetRich1, second sensor structure (descriptor $140D4 +$22); one point at 0",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "31CD": {
+   "name": "IacAcOnSteps",
+   "category": "Idle",
+   "desc": "A/C clutch on, closed throttle: idle air steps against IacLearned, manual or automatic in park/neutral (IacShiftKick, descriptor $1970A +$02, scaled by IacShiftBaroFactor and IacAcOnScale, hold time from IacAcOnHoldAdder)",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "31D7": {
+   "name": "IacAcOnStepsDrive",
+   "category": "Idle",
+   "desc": "As IacAcOnSteps, automatic in gear (descriptor $1970A +$00)",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "31E1": {
+   "name": "IacAcOffSteps",
+   "category": "Idle",
+   "desc": "A/C clutch off: idle air steps (negative) against IacLearned, manual or automatic in park/neutral (IacShiftKick, descriptor $19712 +$02)",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "31EB": {
+   "name": "IacAcOffStepsDrive",
+   "category": "Idle",
+   "desc": "As IacAcOffSteps, automatic in gear (descriptor $19712 +$00)",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "34B8": {
+   "name": "SpeedCtlUnderspeedTermAlt",
+   "category": "Speed control",
+   "desc": "Speed control below the set speed: error term against the speed shortfall (set or resume speed minus VehicleSpeedRaw, /8), stored as a signed word at $00,Y; used with SpeedCtlFlags bit 7 set",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "3560": {
+   "name": "SpeedCtlUnderspeedTerm",
+   "category": "Speed control",
+   "desc": "As SpeedCtlUnderspeedTermAlt, with SpeedCtlFlags bit 7 clear",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "34C4": {
+   "name": "SpeedCtlOverspeedTermAlt",
+   "category": "Speed control",
+   "desc": "Speed control above the set speed: error term (negative) against the speed excess; used with SpeedCtlFlags bit 7 set",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "356C": {
+   "name": "SpeedCtlOverspeedTerm",
+   "category": "Speed control",
+   "desc": "As SpeedCtlOverspeedTermAlt, with SpeedCtlFlags bit 7 clear",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "34CE": {
+   "name": "SpeedCtlVentPulse",
+   "category": "Speed control",
+   "desc": "Vent pulse against the error term ($00,Y, signed, $80 = 0), multiplied by SpeedCtlVentErrorFactor (SpeedCtlSpeedError)",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "34D6": {
+   "name": "SpeedCtlVentErrorFactor",
+   "category": "Speed control",
+   "desc": "Vent pulse factor against the speed error (set speed minus VehicleSpeedRaw, signed, $80 = 0) (SpeedCtlSpeedError)",
+   "x": "raw",
+   "y": "mult256",
+   "auto": false
+  },
+  "34DE": {
+   "name": "SpeedCtlApplyPulse",
+   "category": "Speed control",
+   "desc": "Apply pulse against the error term ($00,Y, signed, $80 = 0), multiplied by SpeedCtlApplyErrorFactor (SpeedCtlSpeedError); used at or above SpeedCtlApplyThrottleMin",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "34E6": {
+   "name": "SpeedCtlApplyErrorFactor",
+   "category": "Speed control",
+   "desc": "Apply pulse factor against the speed error (set speed minus VehicleSpeedRaw, signed, $80 = 0) (SpeedCtlSpeedError)",
+   "x": "raw",
+   "y": "mult256",
+   "auto": false
   }
  },
  "scalars": {

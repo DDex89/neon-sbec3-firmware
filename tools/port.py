@@ -339,7 +339,8 @@ VIA = {"05293013AC": "05007038", "05293014AC": "05007038",
 HAND = {"05007038": "05007038", "05293148AA": "05007038",
         "04887050": "04887050", "04887051": "04887050",
         "05293013AC": "05293013AC", "05293014AC": "05293013AC",
-        "05269833AH": "05269833AH", "05032017AA": "05032017AA"}
+        "05269833AH": "05269833AH", "05032017AA": "05032017AA",
+        "05269833AI": "05269833AI", "05269834AJ": "05269833AI"}
 
 
 def overlay(base, hand):
@@ -497,6 +498,7 @@ def carry(ref, new, base, routines):
                     seen[refram["%04X" % int(mo.group(1), 16)]].add(v["x"])
         VAR_UNITS.clear()
         VAR_UNITS.update({n: u.pop() for n, u in seen.items() if len(u) == 1})
+    paired_ref = set()
     for k, v in tab.get("tables", {}).items():
         a = int(k, 16)
         b = imm.get(a)
@@ -519,6 +521,38 @@ def carry(ref, new, base, routines):
                 v = dict(v, x="raw", desc=(v.get("desc", "") + INPUT_NOTE).lstrip("; "),
                          _inputs={"ref": refnames, "new": sorted("%04X" % o for o in ni), "x": v["x"], "dummy": dummy})
             tables_out["tables"]["%04X" % b] = v
+            paired_ref.add(a)
+    # Tables the shallow walk does not see: read by one of two LDX #table loads (speed control), or
+    # reached only through descriptor structures (O2ResetStart, O2SwitchState, IacShiftKick) with no
+    # immediate operand of their own. In the 256 KiB images they are placed by the paired immediate
+    # operand, or by the paired LDY #descriptor operand plus the same offset inside the descriptor;
+    # the deep table walk must find a table of the same kind at the result.
+    if len(new.data) > 0x20000 and len(ref.data) > 0x20000:
+        deep_ref = caltables.find(ref.data, ref.an, deep=True)[1]
+        deep_new = None
+        for k, v in tab.get("tables", {}).items():
+            a = int(k, 16)
+            if a in paired_ref or a not in deep_ref:
+                continue
+            if deep_new is None:
+                deep_new = caltables.find(new.data, new.an, deep=True)[1]
+            cands = collections.Counter()
+            if imm.get(a) is not None:
+                cands[imm[a]] += 1
+            word = bytes((a >> 8, a & 0xFF))
+            q = ref.data.find(word)
+            while q >= 0:
+                for d in range(0, 0x100, 2):
+                    b16 = imm.get((q - d) & 0xFFFF)
+                    if b16 is not None:
+                        nq = (q & ~0xFFFF) + b16 + d
+                        if nq + 1 < len(new.data):
+                            cands[(new.data[nq] << 8) | new.data[nq + 1]] += 1
+                q = ref.data.find(word, q + 1)
+            ok = [b for b in cands if b in deep_new and deep_new[b]["kind"] == deep_ref[a]["kind"]
+                  and "%04X" % b not in tables_out["tables"]]
+            if len(ok) == 1:
+                tables_out["tables"]["%04X" % ok[0]] = v
     for k, v in tab.get("scalars", {}).items():
         a = int(k, 16)
         if a in cal:

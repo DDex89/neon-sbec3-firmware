@@ -1717,7 +1717,7 @@ ClosedLoop751    equ $0751        ; $F8751
 O2PurgeCount     equ $0752        ; $F8752
 O2DecelHoldTimer equ $0753        ; $F8753
 O2EntryTimer     equ $0754        ; $F8754
-ClosedLoop755    equ $0755        ; $F8755
+O2StartTimer     equ $0755        ; $F8755
 O2HoldCount      equ $0756        ; $F8756
 O2DownDelay      equ $0757        ; $F8757
 O2SlowDelay      equ $0758        ; $F8758

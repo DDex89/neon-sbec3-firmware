@@ -2365,7 +2365,7 @@ O2DownDelayCoolant:
 
 ;---------------------------------------------------------------------------------------------------
 ; O2OffsetLean1 ($13DC): 2D table, 3 points, unsigned
-; O2 sensor structure $839E (descriptor $AEAA +$20), while the sensor reads lean: offset subtracted from the raw reading (O2SwitchState stores it at $0A,X), against the O2 offset timer ClosedLoop751 ($0401); no offset once the timer is 0. In 05007038 O2OffsetTimerCoolant starts the timer above 0 below about 67 C, so the offsets act after a cold start; in 05293148AA the timer and the offsets are 0
+; O2 sensor structure $839E (descriptor $AEAA +$20), while the sensor reads lean: offset subtracted from the raw reading (O2SwitchState stores it at $0A,X), against the O2 offset timer ClosedLoop751 ($0401); no offset once the timer is 0. In 05007038 O2OffsetTimerCoolant starts the timer above 0 at start temperatures below raw 194, so the offsets act after a cold start; in 05293148AA the timer and the offsets are 0
 ; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: ?
 ; Read at $0C294

@@ -7,6 +7,30 @@
    "x": "raw",
    "y": "raw",
    "desc": "Same table as 05293190AC $228A, read by the same code (AcClutchSpark); A/C spark compensation: hold count (AcSparkHold) against the A/C sensor (calibration bit Options0331 bit 7 set)"
+  },
+  "1309": {
+   "name": "FlexEthanolCoolantFactor1",
+   "category": "Fuel",
+   "desc": "Flex fuel (FlexFuelFactors): factor FlexFactorCoolant1 against FlexEthanolScaled and CoolantTemp, as $1395 in 05293190AC",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
+  },
+  "1411": {
+   "name": "MapFilterRiseCoolant",
+   "category": "Fuel",
+   "desc": "MAP filter (MapTpsFilters): MapFilterCoef against StartCoolantTemp while MAP rises (Map above MapLast); unlike 05293190AC there is no purge-load correction after it",
+   "x": "tempc",
+   "y": "raw",
+   "auto": false
+  },
+  "25E8": {
+   "name": "IdleTargetRunTimeAdder",
+   "category": "Idle",
+   "desc": "Idle target (IdleRpmTarget): addition against RunTime to the IdleTargetRpm/IdleTargetRpmDrive result (limited to $FF); the 05269833 images have it, 05293190AC does not",
+   "x": "raw",
+   "y": "raw",
+   "auto": false
   }
  }
 }
