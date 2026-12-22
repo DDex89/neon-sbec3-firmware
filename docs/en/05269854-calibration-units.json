@@ -5320,7 +5320,7 @@
           "line": 16655,
           "code": [
             "STAA    $0110,Z",
-            "JSR     EmptyHook1BCFA",
+            "JSR     MilLampRefresh",
             "JSR     EepromReadInit",
             "BRCLR   $0323,#$20,L0D08C",
             "LDAA    $04B5,Z",

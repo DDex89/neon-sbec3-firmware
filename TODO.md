@@ -21,7 +21,8 @@ cross-project documentation audit that stays there.
 - [ ] 05269833AH: EgrMonFlags2 against Tcc65C at $065C and LdpFlags3 against
   LdpPurgeTestFlags; the 12 shifted-layout items reported by `tools/flag_xref.py --all`. Hand files
   exist since 740d70f.
-- [ ] Three family B routines are still `Sub_…` (no matching family A routine).
+- [x] The three unnamed family B routines: GptRegisterCheck3 ($0DCB0), MilLampRefresh ($1E638; also A
+  $1BCFA, formerly EmptyHook1BCFA, and C $19E9A) and ObdMonitorAllEntry ($1F6A6) (2026-12-22).
 - [x] O2SparkTrimCalc on A/B: the raw address is O2SparkTrimTablePtrs, a pointer table to the four
   O2 spark trim tables; named, and caltables.py follows such pointer tables (2026-12-22). This also
   covers four of the 28 manifest tables of the 05269854 XDF candidate ($1A50-$1A7A).

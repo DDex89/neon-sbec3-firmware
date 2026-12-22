@@ -17521,7 +17521,7 @@ L0D00C:
         ORAA    #$10
         ANDA    #$F7
         STAA    >ControlFlagsC39,Z
-        JSR     EmptyHook1BCFA
+        JSR     MilLampRefresh
         JSR     EepromReadInit
         BRCLR   >Options0323,#$20,L0D08C
         LDAA    >FuelTrim976,Z

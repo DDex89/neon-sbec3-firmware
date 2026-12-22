@@ -21496,10 +21496,10 @@ L1E632:
         BRA     MilLampOutput
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_1E638 ($1E638)
+; MilLampRefresh ($1E638)
 ; Called from: Reset, ObdMonitorRecords (3 calls)
 ;---------------------------------------------------------------------------------------------------
-Sub_1E638:
+MilLampRefresh:
         LDAB    >ControlFlagsC39,Z
 
 ;---------------------------------------------------------------------------------------------------
@@ -22543,7 +22543,7 @@ L1F248:
         BCLR    >O2TestFlags,Z,#$80                      ; bit 7: O2 idle monitor pass done this main loop pass (O2IdleMonitor, cleared by ObdMonitorMain)
         LBSR    MisfireFaultRecord
         LBSR    ObdFaultAging
-        LBSR    Sub_1F6A6
+        LBSR    ObdMonitorAllEntry
         LBSR    ObdMonitorBits
 L1F25C:
         RTS
@@ -22892,7 +22892,7 @@ L1F56C:
         BRCLR   >DiagModeFlags,Z,#$80,L1F584
         BCLR    <DiagStatusFlags,Z,#$08                  ; bit 3: set by ObdMonitorRecords together with ControlFlagsC39 bit 4, cleared there and by MonitorFlagsClear and ObdResetInit; read by MilRequestControl (not MisfireCount, which uses bit 4)
         BCLR    >ControlFlagsC39,Z,#$10                  ; bit 4: set at reset and by ObdMonitorRecords together with DiagStatusFlags bit 3; cleared by ObdMonitorRecords when DiagModeFlags bit 7 is set and by ClearFaultHistoryAndCurrentState. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.
-        JSR     Sub_1E638
+        JSR     MilLampRefresh
         BRA     L1F5CE
 L1F584:
         LDAA    <FreezeFrameCount,Z
@@ -22921,7 +22921,7 @@ L1F594:
 L1F5C2:
         BSET    <DiagStatusFlags,Z,#$08                  ; bit 3: set by ObdMonitorRecords together with ControlFlagsC39 bit 4, cleared there and by MonitorFlagsClear and ObdResetInit; read by MilRequestControl (not MisfireCount, which uses bit 4)
         BSET    >ControlFlagsC39,Z,#$10                  ; bit 4: set at reset and by ObdMonitorRecords together with DiagStatusFlags bit 3; cleared by ObdMonitorRecords when DiagModeFlags bit 7 is set and by ClearFaultHistoryAndCurrentState. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.
-        JSR     Sub_1E638
+        JSR     MilLampRefresh
 L1F5CE:
         RTS
         dc.b    $03,$2B,$00,$10,$03,$2C,$00,$20,$03,$2B,$00,$80,$03,$2B,$00,$40
@@ -22982,10 +22982,10 @@ L1F65A:
         dc.b    $00,$B7,$00,$02,$00,$40,$00,$00
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_1F6A6 ($1F6A6)
+; ObdMonitorAllEntry ($1F6A6)
 ; Called from: ObdMonitorMain
 ;---------------------------------------------------------------------------------------------------
-Sub_1F6A6:
+ObdMonitorAllEntry:
         LDAA    #$FF
         STAA    >Scratch2,Z
         BRA     L1F6B4

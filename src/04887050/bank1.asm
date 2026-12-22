@@ -17401,10 +17401,10 @@ L1BCF4:
         BRA     MilLampOutput
 
 ;---------------------------------------------------------------------------------------------------
-; EmptyHook1BCFA ($1BCFA)
+; MilLampRefresh ($1BCFA)
 ; Called from: Reset, ObdRequest, ObdMonitorRecords (4 calls)
 ;---------------------------------------------------------------------------------------------------
-EmptyHook1BCFA:
+MilLampRefresh:
         LDAB    >ControlFlagsC39,Z
 
 ;---------------------------------------------------------------------------------------------------
@@ -20948,7 +20948,7 @@ L1E0F4:
         STAA    >SciObdState,Z
         JSR     ClearFaultHistoryAndCurrentState
         JSR     MonitorFlagsClear
-        JSR     EmptyHook1BCFA
+        JSR     MilLampRefresh
         LDAA    #$05
         JMP     L1E420
 L1E120:
@@ -21878,7 +21878,7 @@ L1F4EC:
         BRCLR   >DiagModeFlags,Z,#$80,L1F504
         BCLR    <DiagStatusFlags,Z,#$08                  ; bit 3: set by ObdMonitorRecords together with ControlFlagsC39 bit 4, cleared there and by MonitorFlagsClear and ObdResetInit; read by MilRequestControl (not MisfireCount, which uses bit 4)
         BCLR    >ControlFlagsC39,Z,#$10                  ; bit 4: set at reset and by ObdMonitorRecords together with DiagStatusFlags bit 3; cleared by ObdMonitorRecords when DiagModeFlags bit 7 is set and by ClearFaultHistoryAndCurrentState. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.
-        JSR     EmptyHook1BCFA
+        JSR     MilLampRefresh
         BRA     L1F54E
 L1F504:
         LDAA    <FreezeFrameCount,Z
@@ -21907,7 +21907,7 @@ L1F514:
 L1F542:
         BSET    <DiagStatusFlags,Z,#$08                  ; bit 3: set by ObdMonitorRecords together with ControlFlagsC39 bit 4, cleared there and by MonitorFlagsClear and ObdResetInit; read by MilRequestControl (not MisfireCount, which uses bit 4)
         BSET    >ControlFlagsC39,Z,#$10                  ; bit 4: set at reset and by ObdMonitorRecords together with DiagStatusFlags bit 3; cleared by ObdMonitorRecords when DiagModeFlags bit 7 is set and by ClearFaultHistoryAndCurrentState. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.
-        JSR     EmptyHook1BCFA
+        JSR     MilLampRefresh
 L1F54E:
         RTS
         dc.b    $03,$29,$00,$10,$03,$2A,$00,$20,$03,$29,$00,$80,$03,$29,$00,$40

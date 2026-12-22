@@ -18888,7 +18888,7 @@ L0D00C:
         ORAA    #$10
         ANDA    #$F7
         STAA    >ControlFlagsC39,Z
-        JSR     EmptyHook1BCFA
+        JSR     MilLampRefresh
         JSR     EepromReadInit
         BRCLR   >Options0323,#$20,L0D08C                 ; bit 5: closed loop off: the O2 control and learning are skipped (ClosedLoopMain, O2LearnEnable, O2UpdateUpstream, PurgeVaporLearn, FuelCorrections)
         LDAA    >FuelTrim976,Z

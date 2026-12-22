@@ -15092,10 +15092,10 @@ L19E7E:
         STAB    >DiagModeFlags,Z
         BRCLR   >DiagModeFlags,Z,#$80,L19E96
         BCLR    >ControlFlagsC39,Z,#$10                  ; bit 4: set at reset and by MilRequestControl and DiagModeTimer; cleared at reset, by ClearMilRequestState, MilRequestControl and DiagModeTimer. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.
-        BRA     L19E9A
+        BRA     MilLampRefresh
 L19E96:
         BSET    >ControlFlagsC39,Z,#$10                  ; bit 4: set at reset and by MilRequestControl and DiagModeTimer; cleared at reset, by ClearMilRequestState, MilRequestControl and DiagModeTimer. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.
-L19E9A:
+MilLampRefresh:
         RTS
 
 ;---------------------------------------------------------------------------------------------------

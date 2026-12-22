@@ -159,4 +159,10 @@ it (neon 3d8d8c2, 66102e9 and the family C commit after them):
   ($1A4F/$1A4E on A, $1A67/$1A66 on B), once per bank, into O2SparkTrim1/2 ($06B8/$06B9 on A,
   $06C6/$06C7 on B). `tools/caltables.py` now follows such pointer tables, so the four tables
   appear in the A/B XDFs and catalogues (other families unchanged).
+  The last three unnamed family B routines (2026-12-22): $0DCB0 is GptRegisterCheck3 (HardwareCheck,
+  HwCheckCode $28-$2C, the same check as A's GptRegisterCheck3 except that PACTL is tested with
+  LDAA/ANDA instead of BRSET); $1E638 is MilLampRefresh (LDAB ControlFlagsC39, then falls into
+  MilLampOutput; called from Reset and ObdMonitorRecords); $1F6A6 is ObdMonitorAllEntry (Scratch2 = $FF,
+  then the ObdReadiness body, as on A $1F63E). MilLampRefresh replaces the misleading EmptyHook1BCFA
+  on A ($1BCFA, also 05269854) and names L19E9A on family C.
 Every image rebuilds byte for byte. Comments and operand names only.

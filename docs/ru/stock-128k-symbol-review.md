@@ -224,4 +224,10 @@ IRQ и завершение полного кадра остаются откр�
   ($1A4F/$1A4E на A, $1A67/$1A66 на B), по разу на банк, в O2SparkTrim1/2 ($06B8/$06B9 на A,
   $06C6/$06C7 на B). `tools/caltables.py` теперь проходит через такие таблицы указателей, поэтому
   четыре таблицы появились в XDF и каталогах A/B (остальные семейства не изменились).
+  Последние три безымянные подпрограммы семейства B (22.12.2026): $0DCB0 — GptRegisterCheck3
+  (HardwareCheck, HwCheckCode $28-$2C; та же проверка, что GptRegisterCheck3 на A, только PACTL
+  проверяется через LDAA/ANDA, а не BRSET); $1E638 — MilLampRefresh (LDAB ControlFlagsC39 и переход
+  в MilLampOutput; вызывается из Reset и ObdMonitorRecords); $1F6A6 — ObdMonitorAllEntry (Scratch2 =
+  $FF, затем тело ObdReadiness, как на A $1F63E). MilLampRefresh заменяет вводящее в заблуждение
+  EmptyHook1BCFA на A ($1BCFA, также 05269854) и называет L19E9A на семействе C.
 Все образы собираются байт в байт. Меняются только комментарии и имена операндов.

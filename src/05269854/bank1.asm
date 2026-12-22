@@ -17364,10 +17364,10 @@ L1BCF4:
         BRA     MilLampOutput
 
 ;---------------------------------------------------------------------------------------------------
-; EmptyHook1BCFA ($1BCFA)
+; MilLampRefresh ($1BCFA)
 ; Called from: Reset, ObdRequest, ObdMonitorRecords (4 calls)
 ;---------------------------------------------------------------------------------------------------
-EmptyHook1BCFA:
+MilLampRefresh:
         LDAB    >ControlFlagsC39,Z
 
 ;---------------------------------------------------------------------------------------------------
@@ -20908,7 +20908,7 @@ L1E0F4:
         STAA    >SciObdState,Z
         JSR     ClearFaultHistoryAndCurrentState
         JSR     MonitorFlagsClear
-        JSR     EmptyHook1BCFA
+        JSR     MilLampRefresh
         LDAA    #$05
         JMP     L1E420
 L1E120:
@@ -21838,7 +21838,7 @@ L1F4EC:
         BRCLR   >DiagModeFlags,Z,#$80,L1F504
         BCLR    <DiagStatusFlags,Z,#$08                  ; bit 3: misfire record taken (MisfireCount), cleared by MilRequest and DiagModeTimer
         BCLR    >ControlFlagsC39,Z,#$10                  ; bit 4: transmission MIL request (BusModuleFlags bit 0, DiagModeUpdate); EGR and OBD code read it
-        JSR     EmptyHook1BCFA
+        JSR     MilLampRefresh
         BRA     L1F54E
 L1F504:
         LDAA    $B9,Z
@@ -21867,7 +21867,7 @@ L1F514:
 L1F542:
         BSET    <DiagStatusFlags,Z,#$08                  ; bit 3: misfire record taken (MisfireCount), cleared by MilRequest and DiagModeTimer
         BSET    >ControlFlagsC39,Z,#$10                  ; bit 4: transmission MIL request (BusModuleFlags bit 0, DiagModeUpdate); EGR and OBD code read it
-        JSR     EmptyHook1BCFA
+        JSR     MilLampRefresh
 L1F54E:
         RTS
         dc.b    $03,$29,$00,$10,$03,$2A,$00,$20,$03,$29,$00,$80,$03,$29,$00,$40

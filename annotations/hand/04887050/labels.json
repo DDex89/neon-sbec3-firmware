@@ -52,7 +52,7 @@
  "1B404": "PnSwitchMonitor2",
  "1B482": "CoolantWarmupMonitor",
  "1BC52": "MilRequestControl",
- "1BCFA": "EmptyHook1BCFA",
+ "1BCFA": "MilLampRefresh",
  "1BCFE": "MilLampOutput",
  "1C174": "O2SparkTrimCalc",
  "1C838": "EgrSparkCalc",

@@ -61,5 +61,6 @@
  "1EC9C": "QspiStartupConfig",
  "1FC8A": "ObdReadiness",
  "07F0A": "CalcDeadTime",
- "0849A": "CalcBaroFuelAdder"
+ "0849A": "CalcBaroFuelAdder",
+ "19E9A": "MilLampRefresh"
 }

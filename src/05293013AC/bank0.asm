@@ -19114,7 +19114,7 @@ L0D14C:
         ORAA    #$10
         ANDA    #$F7
         STAA    >ControlFlagsC39,Z
-        JSR     Sub_1E638
+        JSR     MilLampRefresh
         JSR     EepromReadInit
         BRCLR   >Options0323,#$20,L0D1CC                 ; bit 5: closed loop off: the O2 control and learning are skipped (ClosedLoopMain, O2LearnEnable, O2UpdateUpstream, PurgeVaporLearn, FuelCorrections)
         LDAA    >FuelTrim976,Z
@@ -19796,7 +19796,7 @@ L0D996:
         STE     >HwCheckCode,Z
 L0D9AA:
         BRCLR   >Options031D,#$60,L0D9B6                 ; bit 6: hardware set-up variant (Reset, HardwareCheck, GptRegisterCheck; also SparkEventCalc, FinishFuelPulse, KnockSample); bit 5: hardware set-up variant (Reset, HardwareCheck, GptRegisterCheck; also SparkEventCalc, FinishFuelPulse, KnockSample)
-        JSR     Sub_0DCB0
+        JSR     GptRegisterCheck3
         BRA     L0D9CC
 L0D9B6:
         BRCLR   >Options031D,#$18,L0D9C2                 ; bit 4: hardware variant bit (HardwareCheck, GptRegisterCheck2, SparkEventCalc, FinishFuelPulse, RefPeriodUpdate, KnockSample); bit 3: hardware variant bit (HardwareCheck, GptRegisterCheck2, SparkEventCalc, FinishFuelPulse, RefPeriodUpdate, IdleTargetControl and others)
@@ -20039,10 +20039,10 @@ L0DCAE:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; Sub_0DCB0 ($0DCB0)
+; GptRegisterCheck3 ($0DCB0)
 ; Called from: HardwareCheck
 ;---------------------------------------------------------------------------------------------------
-Sub_0DCB0:
+GptRegisterCheck3:
         LDD     #$0007
         CPD     >GPTMCR,Z
         BEQ     L0DCC6

@@ -457,5 +457,6 @@
  "1FB1C": "ObdRecordFlags",
  "1FB68": "ObdResetInit",
  "1FC8A": "ObdReadiness",
- "1FD34": "ObdMonitorBits"
+ "1FD34": "ObdMonitorBits",
+ "19E9A": "MilLampRefresh"
 }

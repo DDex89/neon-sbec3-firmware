@@ -409,5 +409,8 @@
  "16EDC": "DiagStatusBits",
  "19E1A": "FuelSysTooLean1Monitor",
  "19F60": "FuelSysTooLean2Monitor",
- "142CE": "O2SparkTrimTablePtrs"
+ "142CE": "O2SparkTrimTablePtrs",
+ "0DCB0": "GptRegisterCheck3",
+ "1E638": "MilLampRefresh",
+ "1F6A6": "ObdMonitorAllEntry"
 }
