@@ -85,14 +85,43 @@ to (about 40 in each 128 KiB table, for example cylinders 7-10; 2 in the 256 KiB
 
 - 04887050 and 05269854: the same set. A and B differ in P0106, P1296 and the catalyst codes
   (reached through B's record).
-- C against B: C adds P0121-P0123, P0132, P0152, P0705, P0743, P1482-P1484; B has P0139, P0176,
-  P0178, P0179, P1298 that C does not use.
+- C against B: C adds P0705, P0106 (key-on MAP check) and P1482-P1484; the strict count also listed
+  P0121-P0123, P0132, P0152 and P0743, but A and B report those through descriptor tables (see the
+  per-monitor table below). B has P0139, P0176, P0178, P0179, P1298 that C does not use.
 - Only in the 256 KiB images: P0135, P0155, P0141, P0161 (per-sensor heater rows), P0404, P0405,
   P0406 (EGR position), P0460, P0462, P0463 (fuel level circuit), P0645 (A/C clutch relay),
   P0320, P0234, P0243 (05032017AA, turbo), and Chrysler codes P1105, P1243, P1281, P1389, P1478,
   P1479, P1594, P1595, P1597-P1599, P1602, P1682, P1683, P1685-P1687.
 - Only in the 128 KiB images: P0139, P0705, P1296.
 - 05293190AC, 05269833AH and 05269833AI differ only in P1602 and P1695.
+
+## Per monitor: what the older families lack and whether it can be carried
+
+Checked again with references through descriptor tables (the strict count above misses them): a
+code counts when an instruction loads its fault table row, or a table that an instruction loads
+holds the row address or row number. The fault tables of all families share their row numbering,
+which makes rows comparable directly.
+
+| Monitor or code | In 128 KiB families | Carry into A/B/05269854? |
+|---|---|---|
+| O2 heater per sensor (P0135, P0141) | yes: the one heater row reports per-sensor codes through its record ($1F134/$1F138 on A) | nothing to carry; only the readiness row is shared |
+| Engine cold too long (row $21, blink code 17) | yes, same row and routine (ThermostatMonitor); 256 KiB gives it P-code P1281 | only the P-code (fault table bytes); optional |
+| Fuel level sender (rows $95-$97, blink code 42) | yes (FuelSenderMonitor); 256 KiB gives them P0462, P0463, P0460 | only the P-codes; optional |
+| Battery temperature sensor (row $47, blink code 44) | yes; 256 KiB gives it P1478, A also reports P1492/P1493 | only the P-code; optional |
+| MAP check at key-on (P0106) | C only (MapSensorMonitor: MAP against baro before the engine runs, counter $0210) | yes: logic only, inputs exist (MAP, rpm, crank/cam flags, baro); needs a counter byte, two flag bits and three calibration bytes |
+| Catalyst temperature (P1482, P1483, P1484) | C only (CatTempMonitor, curve CatTempSensorCurve on the air temperature input slot) | needs a catalyst temperature sensor on that input; not for the units without it |
+| EGR position (P0404, P0405, P0406) | none | needs a linear EGR valve with a position sensor; the older units drive a vacuum EGR solenoid |
+| Fuel level circuit as an ADC input | the 256 KiB code reads FuelSenderRaw | see fuel level sender above; the input path differs |
+| Transmission fan relay (P1479), SKIM (P1685), bus timeout (P1687) | none | needs the output, the immobiliser or the PCI bus |
+| PCM not programmed (P1602) | none | not needed |
+| 05032017AA (2001 JR turbo) codes: P0234, P0243, P1105, P1243 (boost), P0320, P0645, P1389, P1594, P1595, P1597-P1599, P1682, P1683, P1686 | none | turbo codes need a turbo; the others are another vehicle's hardware and numbering |
+
+Also between the 128 KiB families: A, B and 05269854 report P0139 (O2DownResponseMonitor) and
+P1296/P0106-numbered 5 V supply checks that C does not use; C has P0705 (HardwareCheck, Reset).
+
+Result: apart from the hardware-bound monitors, the older families already run the same monitors as
+the newer images; most differences are P-code numbers in the fault table. The one monitor with
+logic only that A, B and 05269854 lack is the key-on MAP check (P0106) of family C.
 
 ## Correction made with this survey
 
@@ -105,6 +134,7 @@ MonStatusO2Resp1/2; $00B8/$00B9 are MonStatusCatBank1/2, and the row 7 byte of t
 
 ## Next
 
-Per monitor, whether it can be carried into an older image: inputs (the EGR position and fuel
-level monitors need inputs that only the 256 KiB code reads), RAM, timing and fault table room.
-Decisions are the owner's; no patch without approval.
+Proposal for the owner: carry the key-on MAP check (P0106) of family C into a ReCore module for A
+and B (the ReCore targets), with the fault row that A's table already holds for P0106 unused (B already uses its P0106 row for the 5 V supply check, so B needs another row or shares that code), one RAM
+counter, two flag bits and three calibration bytes; optional: P-codes for the engine-cold, fuel
+level and battery temperature rows. No change until the owner approves the RAM and the hook.
