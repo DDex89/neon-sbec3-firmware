@@ -127,7 +127,7 @@ What follows from the table:
 - **The second-bank rows of the 128 KiB images have empty lists.** Those monitors are off anyway (the option bits and the hardware profiles).
 - **05032017AA has every list empty**, which matches its monitor options all being $00.
 
-The detail of every entry is in each image's `src/<PN>/bank0.asm`. Comparing them entry by entry (which P-code blocks which monitor in each family) is a separate step that waits for a use. It matters only when a monitor is carried to another family.
+The detail of every entry is in each image's `src/<PN>/bank0.asm`. Comparing them entry by entry (which P-code blocks which monitor in each family) is planned after the remaining stock work (owner, 2026-12-22; TODO).
 
 ## Per monitor: what the older families lack and whether it can be carried
 
