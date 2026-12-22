@@ -1644,7 +1644,7 @@ L111AE:
         STAA    $04CA,Z
         TBA
         ADDA    #$80
-        LDX     #Tab2D_04CB
+        LDX     #FanPwmCoolantRate
         JSR     Lookup2D
         CLRB
         ASRD
@@ -1792,7 +1792,7 @@ L1131A:
         STAA    $04D0,Z
         TBA
         ADDA    #$80
-        LDX     #Tab2D_04E4
+        LDX     #FanPwmAcRate
         JSR     Lookup2D
         BRA     L11340
 L11334:
@@ -1942,7 +1942,7 @@ L11486:
         STAA    $04DD,Z
         TBA
         ADDA    #$80
-        LDX     #Tab2D_04F8
+        LDX     #FanPwmBusTempRate
         JSR     Lookup2D
         CLRB
         ASRD
@@ -3994,9 +3994,9 @@ L12A06:
         JSR     SpeedCtlServoCalc
         LBRA    L12C30
 L12A12:
-        LDX     #Tab2D_25D3
+        LDX     #SpeedCtlUnderspeedTermAlt
         BRSET   >SpeedCtlFlags,Z,#$80,L12A20             ; bit 7: switch command from bit 5 of the switch byte (SpeedCtlShift)
-        LDX     #Tab2D_2684
+        LDX     #SpeedCtlUnderspeedTerm
 L12A20:
         CLRB
         LDAA    >SpeedCtlSetSpeed,Z
@@ -4011,9 +4011,9 @@ L12A30:
         BCLR    >SpeedCtlState,Z,#$04
         BCLR    <SpeedCtlFlags,Z,#$04                    ; bit 2: cleared on engage (SpeedCtlControl); read by SpeedCtlShift
         NOP
-        LDX     #Tab2D_25DF
+        LDX     #SpeedCtlOverspeedTermAlt
         BRSET   >SpeedCtlFlags,Z,#$80,L12A54             ; bit 7: switch command from bit 5 of the switch byte (SpeedCtlShift)
-        LDX     #Tab2D_2690
+        LDX     #SpeedCtlOverspeedTerm
 L12A54:
         NEGD
         STAB    $00,Y
@@ -4170,9 +4170,9 @@ L12BAA:
         CLRA
         CMPB    >SpeedCtlApplyThrottleMin
         BCS     L12C28
-        LDX     #Tab2D_2603
+        LDX     #SpeedCtlApplyPulse
         STX     $02,Y
-        LDX     #Tab2D_260B
+        LDX     #SpeedCtlApplyErrorFactor
         JSR     SpeedCtlSpeedError
         ORAA    #$80
         LDAB    $04,Y
@@ -4205,9 +4205,9 @@ L12BEE:
         LDAA    $04,Y
         BRA     L12C28
 L12C12:
-        LDX     #Tab2D_25E9
+        LDX     #SpeedCtlVentPulse
         STX     $02,Y
-        LDX     #Tab2D_25F1
+        LDX     #SpeedCtlVentErrorFactor
         JSR     SpeedCtlSpeedError
         LDAB    $04,Y
         CBA
@@ -5707,7 +5707,7 @@ L13B16:
         STAA    <ThrottleClosed,Z
         BRCLR   <EngineStateFlags,Z,#$80,L13B32          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
         LDAA    >ManifoldVacuum,Z
-        LDX     #Tab2D_4127
+        LDX     #ThrottleSubstituteVacuum
         JSR     Lookup2D
         CMPA    #$90
         BLS     L13B30
@@ -5789,7 +5789,7 @@ L13BD6:
         CLR     >ThrottleRelearnCounter,Z
 L13BE4:
         LDAA    <CoolantTemp,Z
-        LDX     #Tab2D_10EA
+        LDX     #MapLastCoolantOffset
         JSR     Lookup2D
         LDAA    >Map,Z
         SBA
@@ -5832,12 +5832,12 @@ L13C60:
         CMPB    >IdleRollSpeed
         BLS     L13C74
         LDAA    <EngineRpm,Z
-        LDX     #Tab2D_2476
+        LDX     #DashpotTimeRpmRolling
         JSR     Lookup2D
         BRA     L13C7E
 L13C74:
         LDAA    <EngineRpm,Z
-        LDX     #Tab2D_221E
+        LDX     #DashpotTimeRpm
         JSR     Lookup2D
 L13C7E:
         STAA    >DashpotTimer,Z
@@ -5849,13 +5849,13 @@ L13C7E:
         CMPB    >IdleRollSpeed
         BLS     L13CAE
         CLR     >DashpotTimer2,Z
-        LDX     #Tab2D_2476
+        LDX     #DashpotTimeRpmRolling
         JSR     Lookup2D
         STAA    >DashpotTimerMoving,Z
         BRA     L13CBE
 L13CAE:
         CLR     >DashpotTimerMoving,Z
-        LDX     #Tab2D_221E
+        LDX     #DashpotTimeRpm
         JSR     Lookup2D
         STAA    >DashpotTimer2,Z
 L13CBE:

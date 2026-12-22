@@ -675,7 +675,7 @@
  "0402": "O2PurgeCount",
  "0403": "O2DecelHoldTimer",
  "0404": "O2EntryTimer",
- "0405": "ClosedLoop755",
+ "0405": "O2StartTimer",
  "0406": "O2DownDelay",
  "0407": "O2SlowDelay",
  "0408": "O2StepCount",

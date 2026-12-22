@@ -1443,7 +1443,7 @@ ClosedLoop751    equ $0401        ; $F8401
 O2PurgeCount     equ $0402        ; $F8402
 O2DecelHoldTimer equ $0403        ; $F8403
 O2EntryTimer     equ $0404        ; $F8404
-ClosedLoop755    equ $0405        ; $F8405
+O2StartTimer     equ $0405        ; $F8405
 O2DownDelay      equ $0406        ; $F8406
 O2SlowDelay      equ $0407        ; $F8407
 O2StepCount      equ $0408        ; $F8408
