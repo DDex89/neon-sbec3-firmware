@@ -7,3 +7,5 @@ owners: [docs/migration](../docs/migration/README.md).
 Прогоны, следы, регрессионные скрипты и заметки по квалификации эмулятора CPU16 (группа 05),
 скопированы из ECU-Test-Bench с исходной раскладкой. Само ядро — `tools/cpu16sim.py`. Источник, хэши
 и владельцы: [docs/migration](../docs/migration/README.md).
+
+Module map / карта модулей: [MODULES.md](MODULES.md).

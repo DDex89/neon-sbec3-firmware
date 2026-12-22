@@ -61,6 +61,12 @@ cross-project documentation audit that stays there.
   behavior. Establish the exact-ROM EEPROM restore and persistence mapping.
 - [ ] The published XDF has 37 entries; many more tables are named now. Extend it after review.
 
+## CPU16 emulator
+
+- [ ] Shared on-chip module models (SIM, GPT, QSM, ADC) are written inside individual audits and
+  bench tests; collect them into one qualified `emulator/peripherals` module without moving the core
+  (see [emulator/MODULES.md](emulator/MODULES.md)).
+
 ## Coverage gaps
 
 - [ ] 05269834AJ has no source: its names come only from the port of the reference.
