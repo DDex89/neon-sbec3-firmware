@@ -5355,7 +5355,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x191" flags="0x0">
   <title>PurgeDutyAlt</title>
-  <description>As PurgeDutyClosed, selected with the throttle closed by Options032A bit 2 (bit 3 while ThrottleState bit 0, idle, is set); same role as 05293190AC $1AA5 $169A, 2D; inputs: ?; #$FF; Scratch0</description>
+  <description>As PurgeDutyClosed, selected with the throttle closed by Options0330 bit 2 (bit 3 while ThrottleState bit 0, idle, is set); same role as 05293190AC $1AA5 $169A, 2D; inputs: ?; #$FF; Scratch0</description>
   <CATEGORYMEM index="0" category="9" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />

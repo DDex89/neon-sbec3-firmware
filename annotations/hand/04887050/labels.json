@@ -33,7 +33,7 @@
  "17068": "FuelSysTooRich2Monitor",
  "171E2": "FuelSysTooLean1Monitor",
  "17304": "FuelSysTooLean2Monitor",
- "17426": "FuelSysMonStep",
+ "17426": "FuelSysTrimCombine",
  "17EC6": "PurgeTestRampUp",
  "17EF0": "PurgeTestRampDown",
  "18434": "O2DownResponseMonitor",

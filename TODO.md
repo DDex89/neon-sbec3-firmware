@@ -69,8 +69,11 @@ cross-project documentation audit that stays there.
   values, filtered trims, test ramp, 16 RAM bytes and 25 constants. Also the key-off O2 heater test
   in every image from its per-sensor descriptors (readings, delta, fall count, stage, result flags,
   20 thresholds per image; A/B/05269854 start counters); O2HeaterRunTimeMin moved off the voltage
-  constant on A/B ([OBD doc](docs/en/obd-monitors-by-family.md)). Unnamed RAM left (below $0800):
-  113 on A, 145 on B, 101 on C, 172 on 05269854.
+  constant on A/B ([OBD doc](docs/en/obd-monitors-by-family.md)). Also the four 128 KiB fuel system
+  monitors (fail, pass, adaptive-at-limit and delay counters, combined trim, limit flags, option
+  byte $0328/$032A, 8 constants) and WarmupFactor; 159 constants and 103 RAM names of A carried to
+  05269854 at identical addresses. Unnamed RAM left (below $0800): 96 on A, 127 on B, 101 on C, 62 on
+  05269854.
 
 ## 05269854 (1996 PL SOHC ATX)
 

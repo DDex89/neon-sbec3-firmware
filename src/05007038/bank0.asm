@@ -2948,7 +2948,7 @@ PurgeDutyPart:
 
 ;---------------------------------------------------------------------------------------------------
 ; PurgeDutyAlt ($169A): 2D table, 8 points, unsigned
-; As PurgeDutyClosed, selected with the throttle closed by Options032A bit 2 (bit 3 while ThrottleState bit 0, idle, is set); same role as 05293190AC $1AA5
+; As PurgeDutyClosed, selected with the throttle closed by Options0330 bit 2 (bit 3 while ThrottleState bit 0, idle, is set); same role as 05293190AC $1AA5
 ; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: ?; #$FF; Scratch0
 ; Read at $0D932

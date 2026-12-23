@@ -634,14 +634,33 @@ SensorFaultFlags equ $01B5        ; $F81B5
 ;                 bit 3: air temperature sensor fault: P0112 or P0113 (SensorFaultCollect)
 ;                 bit 0: never set in family B: SensorFaultCollect writes 0 here (in 05293190AC: battery temperature sensor fault (P1492 or P1493))
 OutputDriverFaults equ $01B6        ; $F81B6
-FuelSysCount1    equ $01B7        ; $F81B7
-FuelSysCount2    equ $01B8        ; $F81B8
-FuelSys5A5       equ $01BB        ; $F81BB
-CalcEngine576    equ $01BC        ; $F81BC
-CalcEngine577    equ $01BD        ; $F81BD
-FuelSysCount3    equ $01BE        ; $F81BE
-FuelSysTooLeanCount2 equ $01BF        ; $F81BF
+FuelSysLeanCount1 equ $01B7        ; $F81B7
+FuelSysRichCount1 equ $01B8        ; $F81B8
+FuelSysLeanCount2 equ $01B9        ; $F81B9
+FuelSysRichCount2 equ $01BA        ; $F81BA
+O2MemChangeHold1 equ $01BB        ; $F81BB
+FuelSysLeanAdaptCount1 equ $01BC        ; $F81BC
+FuelSysRichAdaptCount1 equ $01BD        ; $F81BD
+FuelSysLeanAdaptCount2 equ $01BE        ; $F81BE
+FuelSysRichAdaptCount2 equ $01BF        ; $F81BF
 O2MemChangeHold2 equ $01C0        ; $F81C0
+FuelSysLeanPass1 equ $01C1        ; $F81C1
+FuelSysLeanPass2 equ $01C2        ; $F81C2
+FuelSysRichPass1 equ $01C3        ; $F81C3
+FuelSysRichPass2 equ $01C4        ; $F81C4
+FuelSysLimitFlags1 equ $01C5        ; $F81C5
+;                 bit 6: rich limit reached on this bank (FuelSysTooRichNMonitor): FuelSysRichLimitHyst applies; cleared when a check passes or the monitor ends
+;                 bit 5: lean limit reached on this bank (FuelSysTooLeanNMonitor): FuelSysLeanLimitHyst applies; cleared when a check passes or the monitor ends
+FuelSysLimitFlags2 equ $01C6        ; $F81C6
+;                 bit 7: tested by FuelSysTooRich2Monitor (skips its combined trim check when set); no writer found by address
+;                 bit 6: rich limit reached on this bank (FuelSysTooRichNMonitor): FuelSysRichLimitHyst applies; cleared when a check passes or the monitor ends
+;                 bit 5: lean limit reached on this bank (FuelSysTooLeanNMonitor): FuelSysLeanLimitHyst applies; cleared when a check passes or the monitor ends
+FuelSysTrimFactor1 equ $01C7        ; $F81C7
+FuelSysTrimFactor2 equ $01C9        ; $F81C9
+FuelSysLeanDelay1 equ $01CB        ; $F81CB
+FuelSysLeanDelay2 equ $01CC        ; $F81CC
+FuelSysRichDelay1 equ $01CD        ; $F81CD
+FuelSysRichDelay2 equ $01CE        ; $F81CE
 PurgeTestSparkStart equ $01D0        ; $F81D0
 PurgeTestTick    equ $01D1        ; $F81D1
 PurgeTestDutyStart equ $01D2        ; $F81D2
@@ -669,6 +688,7 @@ Scratch1         equ $01F1        ; $F81F1
 Scratch2         equ $01F2        ; $F81F2
 Scratch3         equ $01F3        ; $F81F3
 Scratch4         equ $01F4        ; $F81F4
+Scratch5         equ $01F5        ; $F81F5
 Scratch6         equ $01F6        ; $F81F6
 Scratch7         equ $01F7        ; $F81F7
 Scratch8         equ $01F8        ; $F81F8
@@ -1585,6 +1605,8 @@ O2WarmDelay      equ $056F        ; $F856F
 O2AdaptValue1    equ $0570        ; $F8570
 O2AdaptValue2    equ $0571        ; $F8571
 O2CellIndex      equ $0572        ; $F8572
+WarmupFactorByte equ $0573        ; $F8573
+WarmupFactor     equ $0574        ; $F8574
 TipIn802         equ $0576        ; $F8576
 O2MemCell        equ $0577        ; $F8577
 FlexFactorEthanol equ $0578        ; $F8578
@@ -1949,6 +1971,7 @@ MonEnable5FA     equ $0719        ; $F8719
 ClosedLoop641    equ $071C        ; $F871C
 Misfire63E       equ $071D        ; $F871D
 MisfireThreshold63F equ $071E        ; $F871E
+FuelSysCountAfterClear equ $0720        ; $F8720
 O2MonData        equ $0722        ; $F8722
 MonTask657       equ $0723        ; $F8723
 O2HtrCountDone   equ $0724        ; $F8724

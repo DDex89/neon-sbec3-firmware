@@ -8029,6 +8029,68 @@
    "size": 1,
    "unit": "raw",
    "category": "Diagnostics"
+  },
+  "25F3": {
+   "name": "FuelSysLeanLimitHyst",
+   "desc": "Fuel system lean monitors: taken off the FuelSysLeanLimitPurge limit once that bank's limit was reached (FuelSysLimitFlags bit 5), so the lean state holds",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "25F4": {
+   "name": "FuelSysRichLimitHyst",
+   "desc": "Fuel system rich monitors: added to the FuelSysRichLimitPurge limit once that bank's limit was reached (FuelSysLimitFlags bit 6)",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "25F5": {
+   "name": "FuelSysLeanAdaptFails",
+   "desc": "Fuel system lean monitors: checks in a row with the adaptive value at O2AdaptMax and the short-term trim at O2AdaptCellMax (FuelSysLeanAdaptCountN) that fail the monitor",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "25F6": {
+   "name": "FuelSysRichAdaptFails",
+   "desc": "Fuel system rich monitors: checks in a row with the adaptive value at O2AdaptMin, the short-term trim at O2AdaptCellMin and a low purge cell trim (FuelSysRichAdaptCountN) that fail the monitor",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "25F7": {
+   "name": "FuelSysLeanFails",
+   "desc": "Fuel system lean monitors: checks with the combined trim (FuelSysTrimFactorN) at or above the lean limit that fail the monitor (FuelSysLeanCountN); the same number of checks below it passes (FuelSysLeanPassN)",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "25F8": {
+   "name": "FuelSysRichFails",
+   "desc": "Fuel system rich monitors: checks with the combined trim times WarmupFactor at or below the rich limit that fail the monitor (FuelSysRichCountN); the same number of checks above it passes (FuelSysRichPassN)",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "25FA": {
+   "name": "FuelSysDelay",
+   "desc": "Fuel system monitors: reference events (EventCounters counts FuelSysLean/RichDelayN down) after the condition list passes before a monitor checks",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "25FB": {
+   "name": "FuelSysRichPurgeTrimMax",
+   "desc": "Fuel system rich monitors: the rich checks run only with a purge cell trim below this (PurgeCellTrim1/2) or at or below it (PurgeCellTrim3)",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "032A": {
+   "name": "Options032A",
+   "desc": "Option byte: enables the checks of the four fuel system monitors (two per monitor and bank)",
+   "size": 1,
+   "category": "Options"
   }
  },
  "special": {

@@ -2886,14 +2886,14 @@ L11E5C:
         CLRW    >CatMonDownSwitches2,Z
         CLR     >CatMonDelay1,Z
         CLR     >CatMonDelay2,Z
-        CLR     >CalcEngine576,Z
-        CLR     >CalcEngine577,Z
-        CLR     >FuelSysCount3,Z
-        CLR     >FuelSysTooLeanCount2,Z
-        CLR     >FuelSysCount1,Z
-        CLR     >FuelSysCount2,Z
-        CLR     $01B9,Z
-        CLR     $01BA,Z
+        CLR     >FuelSysLeanAdaptCount1,Z
+        CLR     >FuelSysRichAdaptCount1,Z
+        CLR     >FuelSysLeanAdaptCount2,Z
+        CLR     >FuelSysRichAdaptCount2,Z
+        CLR     >FuelSysLeanCount1,Z
+        CLR     >FuelSysRichCount1,Z
+        CLR     >FuelSysLeanCount2,Z
+        CLR     >FuelSysRichCount2,Z
         LDX     #ResetCoolantFuelInit
         LDAA    >StartCoolantTemp2,Z
         JSR     Lookup2D
@@ -10721,7 +10721,7 @@ EepromReadbackList:
         dc.b    $00,$D7,$00,$D8,$00,$D9,$00,$DA          ; EEPROM $0D7 -> Ldp5F6, EEPROM $0D8 -> IdleRpm5F7, EEPROM $0D9 -> MonTask5F8, EEPROM $0DA -> MonTask5F9
         dc.b    $00,$DB,$00,$DC,$00,$DD,$00,$80          ; EEPROM $0DB -> MonEnable5FA, EEPROM $0DC -> $071A, EEPROM $0DD -> $071B, EEPROM $080 -> MisfireThreshold634
         dc.b    $00,$81,$00,$82,$00,$83,$00,$84          ; EEPROM $081 -> MisfireThreshold63A, EEPROM $082 -> ClosedLoop639, EEPROM $083 -> $04E8, EEPROM $084 -> MonData63C
-        dc.b    $00,$85,$00,$8A,$00,$8B,$00,$8C          ; EEPROM $085 -> $04EA, EEPROM $08A -> Ldp59C, EEPROM $08B -> $0720, EEPROM $08C -> ClosedLoop641
+        dc.b    $00,$85,$00,$8A,$00,$8B,$00,$8C          ; EEPROM $085 -> $04EA, EEPROM $08A -> Ldp59C, EEPROM $08B -> FuelSysCountAfterClear, EEPROM $08C -> ClosedLoop641
         dc.b    $00,$8F,$00,$DE,$00,$DF,$00,$E0          ; EEPROM $08F -> MonTask657, EEPROM $0DE -> Misfire63E, EEPROM $0DF -> MisfireThreshold63F, EEPROM $0E0 -> $071F
 
 
@@ -10748,7 +10748,7 @@ EepromReadbackRam:
         dc.b    $07,$15,$07,$16,$07,$17,$07,$18          ; Ldp5F6, IdleRpm5F7, MonTask5F8, MonTask5F9
         dc.b    $07,$19,$07,$1A,$07,$1B,$04,$E1          ; MonEnable5FA, $071A, $071B, MisfireThreshold634
         dc.b    $04,$E7,$04,$E6,$04,$E8,$04,$E9          ; MisfireThreshold63A, ClosedLoop639, $04E8, MonData63C
-        dc.b    $04,$EA,$04,$E0,$07,$20,$07,$1C          ; $04EA, Ldp59C, $0720, ClosedLoop641
+        dc.b    $04,$EA,$04,$E0,$07,$20,$07,$1C          ; $04EA, Ldp59C, FuelSysCountAfterClear, ClosedLoop641
         dc.b    $07,$23,$07,$1D,$07,$1E,$07,$1F          ; MonTask657, Misfire63E, MisfireThreshold63F, $071F
 
 
@@ -14546,24 +14546,24 @@ L19AC8:
 ; Called from: ObdRunMonitors
 ;---------------------------------------------------------------------------------------------------
 FuelSysTooRich1Monitor:
-        TST     >FuelSys5A5,Z
+        TST     >O2MemChangeHold1,Z
         BEQ     L19AEE
-        DEC     >FuelSys5A5,Z
+        DEC     >O2MemChangeHold1,Z
         LBRA    L19C72
 L19AEE:
         BRCLR   <MonStatusFuelSysTooRich1,Z,#$80,L19AFE  ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 13) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
         BRCLR   <DiagStatusFlags,Z,#$01,L19B06           ; bit 0: current OBD monitor descriptor condition list at +$0A failed (ObdMonitorMain)
-        LDAA    $25FA
-        STAA    $01CD,Z
+        LDAA    >FuelSysDelay
+        STAA    >FuelSysRichDelay1,Z
 L19AFE:
-        CLR     >CalcEngine577,Z
+        CLR     >FuelSysRichAdaptCount1,Z
         LBRA    L19C6A
 L19B06:
         BRCLR   >EngineStateFlags,Z,#$80,L19AFE          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
         BRCLR   >O2ActiveFlags,Z,#$80,L19AFE             ; bit 7: upstream O2 sensor 1 active: output passed O2ActiveLow (latched, cleared when closed loop restarts)
         BRCLR   >Options031E,#$80,L19AFE                 ; bit 7: upstream O2 sensor 1 fitted (ClosedLoopManager, FuelSysTooRich1Monitor, FuelSysTooLean1Monitor, O2HeaterMonitor, PurgeCellTrimFilter)
-        BRCLR   $032A,#$80,L19B96
-        TST     $01CD,Z
+        BRCLR   >Options032A,#$80,L19B96                 ; bit 7: fuel system too rich monitor, bank 1: adaptive-at-limit check (FuelSysTooRich1Monitor)
+        TST     >FuelSysRichDelay1,Z
         LBNE    L19AFE
         LDAA    >O2AdaptValue1,Z
         CMPA    >O2AdaptMin
@@ -14572,7 +14572,7 @@ L19B06:
         CMPA    >O2AdaptCellMin
         BNE     L19B92
         BRSET   >ClosedLoopMonFlags,Z,#$80,L19B50        ; bit 7: adaptive memory cleared for the fuel system monitors this drive cycle (ClosedLoopMemClear)
-        LDAA    $25FB
+        LDAA    >FuelSysRichPurgeTrimMax
         CMPA    <PurgeCellTrim1,Z
         BGT     L19B50
         CMPA    <PurgeCellTrim2,Z
@@ -14580,14 +14580,14 @@ L19B06:
         CMPA    <PurgeCellTrim3,Z
         BLT     L19B92
 L19B50:
-        CLR     $01C3,Z
-        INC     >CalcEngine577,Z
-        LDAA    >CalcEngine577,Z
+        CLR     >FuelSysRichPass1,Z
+        INC     >FuelSysRichAdaptCount1,Z
+        LDAA    >FuelSysRichAdaptCount1,Z
         BRCLR   >ClosedLoopMonFlags,Z,#$80,L19B68        ; bit 7: adaptive memory cleared for the fuel system monitors this drive cycle (ClosedLoopMemClear)
-        CMPA    $0720,Z
+        CMPA    >FuelSysCountAfterClear,Z
         BRA     L19B6C
 L19B68:
-        CMPA    $25F6
+        CMPA    >FuelSysRichAdaptFails
 L19B6C:
         BCS     L19B96
         LDAA    #$80
@@ -14604,18 +14604,18 @@ L19B6C:
         LDX     #$F0CE
         JSR     FuelSysConditions2
 L19B92:
-        CLR     >CalcEngine577,Z
+        CLR     >FuelSysRichAdaptCount1,Z
 L19B96:
-        BRCLR   $032A,#$20,L19C72
+        BRCLR   >Options032A,#$20,L19C72                 ; bit 5: fuel system too rich monitor, bank 1: combined trim check
         LDAA    >O2AdaptValue1,Z
         LDAB    >ShortTermTrim1,Z
-        JSR     FuelSysMonStep
-        LDE     $0574,Z
+        JSR     FuelSysTrimCombine
+        LDE     >WarmupFactor,Z
         EMUL
         STE     >Scratch3,Z
-        STAA    $01F5,Z
+        STAA    >Scratch5,Z
         BRSET   >ClosedLoopMonFlags,Z,#$80,L19BCC        ; bit 7: adaptive memory cleared for the fuel system monitors this drive cycle (ClosedLoopMemClear)
-        LDAA    $25FB
+        LDAA    >FuelSysRichPurgeTrimMax
         CMPA    <PurgeCellTrim1,Z
         BGT     L19BCC
         CMPA    <PurgeCellTrim2,Z
@@ -14626,23 +14626,23 @@ L19BCC:
         LDAA    >PurgeRamp,Z
         LDX     #FuelSysRichLimitPurge
         JSR     Lookup2D
-        BRCLR   $01C5,Z,#$40,L19BE2
-        ADDB    $25F4
+        BRCLR   >FuelSysLimitFlags1,Z,#$40,L19BE2        ; bit 6: rich limit reached on this bank (FuelSysTooRichNMonitor): FuelSysRichLimitHyst applies; cleared when a check passes or the monitor ends
+        ADDB    >FuelSysRichLimitHyst
 L19BE2:
         CLRA
         ASLD
         STD     >LookupResult,Z
         CPD     >Scratch4,Z
         LBCS    L19C3C
-        CLR     $01C3,Z
-        BSET    $01C5,Z,#$40
-        INC     >FuelSysCount2,Z
-        LDAA    >FuelSysCount2,Z
+        CLR     >FuelSysRichPass1,Z
+        BSET    >FuelSysLimitFlags1,Z,#$40               ; bit 6: rich limit reached on this bank (FuelSysTooRichNMonitor): FuelSysRichLimitHyst applies; cleared when a check passes or the monitor ends
+        INC     >FuelSysRichCount1,Z
+        LDAA    >FuelSysRichCount1,Z
         BRCLR   >ClosedLoopMonFlags,Z,#$80,L19C0E        ; bit 7: adaptive memory cleared for the fuel system monitors this drive cycle (ClosedLoopMemClear)
-        CMPA    $0720,Z
+        CMPA    >FuelSysCountAfterClear,Z
         BRA     L19C12
 L19C0E:
-        CMPA    $25F8
+        CMPA    >FuelSysRichFails
 L19C12:
         LBCS    L19C72
         LDAA    #$80
@@ -14662,10 +14662,10 @@ L19C3C:
         LDX     #$F0CE
         JSR     FuelSysConditions
         BNE     L19C6A
-        LDAA    $01C3,Z
+        LDAA    >FuelSysRichPass1,Z
         INCA
-        STAA    $01C3,Z
-        CMPA    $25F8
+        STAA    >FuelSysRichPass1,Z
+        CMPA    >FuelSysRichFails
         BCS     L19C6A
         BSET    <MonStatusFuelSysTooRich1,Z,#$40
         LDAA    <MonRecordC0,Z
@@ -14676,8 +14676,8 @@ L19C66:
         ORAA    #$80
         STAA    <MonRecordC0,Z
 L19C6A:
-        CLR     >FuelSysCount2,Z
-        BCLR    $01C5,Z,#$40
+        CLR     >FuelSysRichCount1,Z
+        BCLR    >FuelSysLimitFlags1,Z,#$40               ; bit 6: rich limit reached on this bank (FuelSysTooRichNMonitor): FuelSysRichLimitHyst applies; cleared when a check passes or the monitor ends
 L19C72:
         RTS
 
@@ -14693,17 +14693,17 @@ FuelSysTooRich2Monitor:
 L19C82:
         BRCLR   <MonStatusFuelSysTooRich2,Z,#$80,L19C92  ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 14) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
         BRCLR   <DiagStatusFlags,Z,#$01,L19C9A           ; bit 0: current OBD monitor descriptor condition list at +$0A failed (ObdMonitorMain)
-        LDAA    $25FA
-        STAA    $01CE,Z
+        LDAA    >FuelSysDelay
+        STAA    >FuelSysRichDelay2,Z
 L19C92:
-        CLR     >FuelSysTooLeanCount2,Z
+        CLR     >FuelSysRichAdaptCount2,Z
         LBRA    L19E10
 L19C9A:
         BRCLR   >EngineStateFlags,Z,#$80,L19C92          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
         BRCLR   >O2ActiveFlags,Z,#$40,L19C92             ; bit 6: upstream O2 sensor 2 active (as bit 7)
         BRCLR   >Options031E,#$40,L19C92                 ; bit 6: upstream O2 sensor 2 fitted, second bank (ClosedLoopManager, FuelSysTooRich2Monitor, FuelSysTooLean2Monitor, PurgeVaporLearn and others)
-        BRCLR   $032A,#$40,L19D30
-        TST     $01CE,Z
+        BRCLR   >Options032A,#$40,L19D30                 ; bit 6: fuel system too rich monitor, bank 2: adaptive-at-limit check (FuelSysTooRich2Monitor)
+        TST     >FuelSysRichDelay2,Z
         LBNE    L19E10
         LDAA    >O2AdaptValue2,Z
         CMPA    >O2AdaptMin
@@ -14712,7 +14712,7 @@ L19C9A:
         CMPA    >O2AdaptCellMin
         BNE     L19D2C
         BRSET   >ClosedLoopMonFlags,Z,#$80,L19CEA        ; bit 7: adaptive memory cleared for the fuel system monitors this drive cycle (ClosedLoopMemClear)
-        LDAA    $25FB
+        LDAA    >FuelSysRichPurgeTrimMax
         CMPA    >PurgeCellTrim1B2,Z
         BGT     L19CEA
         CMPA    >PurgeCellTrim2B2,Z
@@ -14720,14 +14720,14 @@ L19C9A:
         CMPA    >PurgeCellTrim3B2,Z
         BLT     L19D2C
 L19CEA:
-        CLR     $01C4,Z
-        INC     >FuelSysTooLeanCount2,Z
-        LDAA    >FuelSysTooLeanCount2,Z
+        CLR     >FuelSysRichPass2,Z
+        INC     >FuelSysRichAdaptCount2,Z
+        LDAA    >FuelSysRichAdaptCount2,Z
         BRCLR   >ClosedLoopMonFlags,Z,#$80,L19D02        ; bit 7: adaptive memory cleared for the fuel system monitors this drive cycle (ClosedLoopMemClear)
-        CMPA    $0720,Z
+        CMPA    >FuelSysCountAfterClear,Z
         BRA     L19D06
 L19D02:
-        CMPA    $25F6
+        CMPA    >FuelSysRichAdaptFails
 L19D06:
         BCS     L19D30
         LDAA    #$80
@@ -14744,19 +14744,19 @@ L19D06:
         LDX     #$F0E2
         JSR     FuelSysConditions2
 L19D2C:
-        CLR     >FuelSysTooLeanCount2,Z
+        CLR     >FuelSysRichAdaptCount2,Z
 L19D30:
-        BRCLR   $032A,#$10,L19E18
-        BRSET   $01C6,Z,#$80,L19E18
+        BRCLR   >Options032A,#$10,L19E18                 ; bit 4: fuel system too rich monitor, bank 2: combined trim check
+        BRSET   >FuelSysLimitFlags2,Z,#$80,L19E18        ; bit 7: tested by FuelSysTooRich2Monitor (skips its combined trim check when set); no writer found by address
         LDAA    >O2AdaptValue2,Z
         LDAB    >ShortTermTrim2,Z
-        JSR     FuelSysMonStep
-        LDE     $0574,Z
+        JSR     FuelSysTrimCombine
+        LDE     >WarmupFactor,Z
         EMUL
         STE     >Scratch3,Z
-        STAA    $01F5,Z
+        STAA    >Scratch5,Z
         BRSET   >ClosedLoopMonFlags,Z,#$80,L19D72        ; bit 7: adaptive memory cleared for the fuel system monitors this drive cycle (ClosedLoopMemClear)
-        LDAA    $25FB
+        LDAA    >FuelSysRichPurgeTrimMax
         CMPA    >PurgeCellTrim1B2,Z
         BGT     L19D72
         CMPA    >PurgeCellTrim2B2,Z
@@ -14767,23 +14767,23 @@ L19D72:
         LDAA    >PurgeRamp,Z
         LDX     #FuelSysRichLimitPurge
         JSR     Lookup2D
-        BRCLR   $01C6,Z,#$40,L19D88
-        ADDB    $25F4
+        BRCLR   >FuelSysLimitFlags2,Z,#$40,L19D88        ; bit 6: rich limit reached on this bank (FuelSysTooRichNMonitor): FuelSysRichLimitHyst applies; cleared when a check passes or the monitor ends
+        ADDB    >FuelSysRichLimitHyst
 L19D88:
         CLRA
         ASLD
         STD     >LookupResult,Z
         CPD     >Scratch4,Z
         LBCS    L19DE2
-        CLR     $01C4,Z
-        BSET    $01C6,Z,#$40
-        INC     $01BA,Z
-        LDAA    $01BA,Z
+        CLR     >FuelSysRichPass2,Z
+        BSET    >FuelSysLimitFlags2,Z,#$40               ; bit 6: rich limit reached on this bank (FuelSysTooRichNMonitor): FuelSysRichLimitHyst applies; cleared when a check passes or the monitor ends
+        INC     >FuelSysRichCount2,Z
+        LDAA    >FuelSysRichCount2,Z
         BRCLR   >ClosedLoopMonFlags,Z,#$80,L19DB4        ; bit 7: adaptive memory cleared for the fuel system monitors this drive cycle (ClosedLoopMemClear)
-        CMPA    $0720,Z
+        CMPA    >FuelSysCountAfterClear,Z
         BRA     L19DB8
 L19DB4:
-        CMPA    $25F8
+        CMPA    >FuelSysRichFails
 L19DB8:
         LBCS    L19E18
         LDAA    #$80
@@ -14803,10 +14803,10 @@ L19DE2:
         LDX     #$F0E2
         JSR     FuelSysConditions
         BNE     L19E10
-        LDAA    $01C4,Z
+        LDAA    >FuelSysRichPass2,Z
         INCA
-        STAA    $01C4,Z
-        CMPA    $25F8
+        STAA    >FuelSysRichPass2,Z
+        CMPA    >FuelSysRichFails
         BCS     L19E10
         BSET    <MonStatusFuelSysTooRich2,Z,#$40
         LDAA    <MonRecordC4,Z
@@ -14817,8 +14817,8 @@ L19E0C:
         ORAA    #$80
         STAA    <MonRecordC4,Z
 L19E10:
-        CLR     $01BA,Z
-        BCLR    $01C6,Z,#$40
+        CLR     >FuelSysRichCount2,Z
+        BCLR    >FuelSysLimitFlags2,Z,#$40               ; bit 6: rich limit reached on this bank (FuelSysTooRichNMonitor): FuelSysRichLimitHyst applies; cleared when a check passes or the monitor ends
 L19E18:
         RTS
 
@@ -14828,15 +14828,15 @@ L19E18:
 ;---------------------------------------------------------------------------------------------------
 FuelSysTooLean1Monitor:
         BRCLR   <DiagStatusFlags,Z,#$01,L19E2E           ; bit 0: current OBD monitor descriptor condition list at +$0A failed (ObdMonitorMain)
-        LDAA    $25FA
-        STAA    $01CB,Z
-        CLR     >CalcEngine576,Z
+        LDAA    >FuelSysDelay
+        STAA    >FuelSysLeanDelay1,Z
+        CLR     >FuelSysLeanAdaptCount1,Z
         LBRA    L19F56
 L19E2E:
         BRCLR   >Options031E,#$80,L19F5E                 ; bit 7: upstream O2 sensor 1 fitted (ClosedLoopManager, FuelSysTooRich1Monitor, FuelSysTooLean1Monitor, O2HeaterMonitor, PurgeCellTrimFilter)
         BRCLR   >O2ActiveFlags,Z,#$80,L19F5E             ; bit 7: upstream O2 sensor 1 active: output passed O2ActiveLow (latched, cleared when closed loop restarts)
-        BRCLR   $032A,#$08,L19EA0
-        TST     $01CB,Z
+        BRCLR   >Options032A,#$08,L19EA0                 ; bit 3: fuel system too lean monitor, bank 1: adaptive-at-limit check (FuelSysTooLean1Monitor)
+        TST     >FuelSysLeanDelay1,Z
         LBNE    L19F5E
         LDAA    >O2AdaptValue1,Z
         CMPA    >O2AdaptMax
@@ -14844,14 +14844,14 @@ L19E2E:
         LDAA    >ShortTermTrim1,Z
         CMPA    >O2AdaptCellMax
         BNE     L19EA0
-        CLR     $01C1,Z
-        INC     >CalcEngine576,Z
-        LDAA    >CalcEngine576,Z
+        CLR     >FuelSysLeanPass1,Z
+        INC     >FuelSysLeanAdaptCount1,Z
+        LDAA    >FuelSysLeanAdaptCount1,Z
         BRCLR   >ClosedLoopMonFlags,Z,#$80,L19E74        ; bit 7: adaptive memory cleared for the fuel system monitors this drive cycle (ClosedLoopMemClear)
-        CMPA    $0720,Z
+        CMPA    >FuelSysCountAfterClear,Z
         BRA     L19E78
 L19E74:
-        CMPA    $25F5
+        CMPA    >FuelSysLeanAdaptFails
 L19E78:
         LBCS    L19EA4
         LDAA    #$80
@@ -14868,33 +14868,33 @@ L19E78:
         LDX     #$F0A6
         JSR     FuelSysConditions2
 L19EA0:
-        CLR     >CalcEngine576,Z
+        CLR     >FuelSysLeanAdaptCount1,Z
 L19EA4:
-        BRCLR   $032A,#$02,L19F5E
+        BRCLR   >Options032A,#$02,L19F5E                 ; bit 1: fuel system too lean monitor, bank 1: combined trim check
         LDAB    >ShortTermTrim1,Z
         LDAA    >O2AdaptValue1,Z
-        JSR     FuelSysMonStep
-        STD     $01C7,Z
+        JSR     FuelSysTrimCombine
+        STD     >FuelSysTrimFactor1,Z
         LDAA    >PurgeRamp,Z
         LDX     #FuelSysLeanLimitPurge
         JSR     Lookup2D
-        BRCLR   $01C5,Z,#$20,L19ED0
-        SUBB    $25F3
+        BRCLR   >FuelSysLimitFlags1,Z,#$20,L19ED0        ; bit 5: lean limit reached on this bank (FuelSysTooLeanNMonitor): FuelSysLeanLimitHyst applies; cleared when a check passes or the monitor ends
+        SUBB    >FuelSysLeanLimitHyst
 L19ED0:
         CLRA
         ASLD
         STD     >LookupResult,Z
-        CPD     $01C7,Z
+        CPD     >FuelSysTrimFactor1,Z
         BHI     L19F28
-        CLR     $01C1,Z
-        BSET    $01C5,Z,#$20
-        INC     >FuelSysCount1,Z
-        LDAA    >FuelSysCount1,Z
+        CLR     >FuelSysLeanPass1,Z
+        BSET    >FuelSysLimitFlags1,Z,#$20               ; bit 5: lean limit reached on this bank (FuelSysTooLeanNMonitor): FuelSysLeanLimitHyst applies; cleared when a check passes or the monitor ends
+        INC     >FuelSysLeanCount1,Z
+        LDAA    >FuelSysLeanCount1,Z
         BRCLR   >ClosedLoopMonFlags,Z,#$80,L19EFA        ; bit 7: adaptive memory cleared for the fuel system monitors this drive cycle (ClosedLoopMemClear)
-        CMPA    $0720,Z
+        CMPA    >FuelSysCountAfterClear,Z
         BRA     L19EFE
 L19EFA:
-        CMPA    $25F7
+        CMPA    >FuelSysLeanFails
 L19EFE:
         LBCS    L19F5E
         LDAA    #$80
@@ -14916,10 +14916,10 @@ L19F28:
         LDX     #$F0A6
         JSR     FuelSysConditions
         BNE     L19F56
-        LDAA    $01C1,Z
+        LDAA    >FuelSysLeanPass1,Z
         INCA
-        STAA    $01C1,Z
-        CMPA    $25F7
+        STAA    >FuelSysLeanPass1,Z
+        CMPA    >FuelSysLeanFails
         BCS     L19F56
         BSET    <MonStatusFuelSysTooLean1,Z,#$40
         LDAA    <MonRecordB8,Z
@@ -14930,8 +14930,8 @@ L19F52:
         ORAA    #$80
         STAA    <MonRecordB8,Z
 L19F56:
-        CLR     >FuelSysCount1,Z
-        BCLR    $01C5,Z,#$20
+        CLR     >FuelSysLeanCount1,Z
+        BCLR    >FuelSysLimitFlags1,Z,#$20               ; bit 5: lean limit reached on this bank (FuelSysTooLeanNMonitor): FuelSysLeanLimitHyst applies; cleared when a check passes or the monitor ends
 L19F5E:
         RTS
 
@@ -14941,15 +14941,15 @@ L19F5E:
 ;---------------------------------------------------------------------------------------------------
 FuelSysTooLean2Monitor:
         BRCLR   <DiagStatusFlags,Z,#$01,L19F74           ; bit 0: current OBD monitor descriptor condition list at +$0A failed (ObdMonitorMain)
-        LDAA    $25FA
-        STAA    $01CC,Z
-        CLR     >FuelSysCount3,Z
+        LDAA    >FuelSysDelay
+        STAA    >FuelSysLeanDelay2,Z
+        CLR     >FuelSysLeanAdaptCount2,Z
         LBRA    L1A09C
 L19F74:
         BRCLR   >Options031E,#$40,L1A0A4                 ; bit 6: upstream O2 sensor 2 fitted, second bank (ClosedLoopManager, FuelSysTooRich2Monitor, FuelSysTooLean2Monitor, PurgeVaporLearn and others)
         BRCLR   >O2ActiveFlags,Z,#$40,L1A0A4             ; bit 6: upstream O2 sensor 2 active (as bit 7)
-        BRCLR   $032A,#$04,L19FE6
-        TST     $01CC,Z
+        BRCLR   >Options032A,#$04,L19FE6                 ; bit 2: fuel system too lean monitor, bank 2: adaptive-at-limit check (FuelSysTooLean2Monitor)
+        TST     >FuelSysLeanDelay2,Z
         LBNE    L1A0A4
         LDAA    >O2AdaptValue2,Z
         CMPA    >O2AdaptMax
@@ -14957,14 +14957,14 @@ L19F74:
         LDAA    >ShortTermTrim2,Z
         CMPA    >O2AdaptCellMax
         BNE     L19FE6
-        CLR     $01C2,Z
-        INC     >FuelSysCount3,Z
-        LDAA    >FuelSysCount3,Z
+        CLR     >FuelSysLeanPass2,Z
+        INC     >FuelSysLeanAdaptCount2,Z
+        LDAA    >FuelSysLeanAdaptCount2,Z
         BRCLR   >ClosedLoopMonFlags,Z,#$80,L19FBA        ; bit 7: adaptive memory cleared for the fuel system monitors this drive cycle (ClosedLoopMemClear)
-        CMPA    $0720,Z
+        CMPA    >FuelSysCountAfterClear,Z
         BRA     L19FBE
 L19FBA:
-        CMPA    $25F5
+        CMPA    >FuelSysLeanAdaptFails
 L19FBE:
         LBCS    L19FEA
         LDAA    #$80
@@ -14981,33 +14981,33 @@ L19FBE:
         LDX     #$F0BA
         JSR     FuelSysConditions2
 L19FE6:
-        CLR     >FuelSysCount3,Z
+        CLR     >FuelSysLeanAdaptCount2,Z
 L19FEA:
-        BRCLR   $032A,#$01,L1A0A4
+        BRCLR   >Options032A,#$01,L1A0A4                 ; bit 0: fuel system too lean monitor, bank 2: combined trim check
         LDAB    >ShortTermTrim2,Z
         LDAA    >O2AdaptValue2,Z
-        JSR     FuelSysMonStep
-        STD     $01C9,Z
+        JSR     FuelSysTrimCombine
+        STD     >FuelSysTrimFactor2,Z
         LDAA    >PurgeRamp,Z
         LDX     #FuelSysLeanLimitPurge
         JSR     Lookup2D
-        BRCLR   $01C6,Z,#$20,L1A016
-        SUBB    $25F3
+        BRCLR   >FuelSysLimitFlags2,Z,#$20,L1A016        ; bit 5: lean limit reached on this bank (FuelSysTooLeanNMonitor): FuelSysLeanLimitHyst applies; cleared when a check passes or the monitor ends
+        SUBB    >FuelSysLeanLimitHyst
 L1A016:
         CLRA
         ASLD
         STD     >LookupResult,Z
-        CPD     $01C9,Z
+        CPD     >FuelSysTrimFactor2,Z
         BHI     L1A06E
-        CLR     $01C2,Z
-        BSET    $01C6,Z,#$20
-        INC     $01B9,Z
-        LDAA    $01B9,Z
+        CLR     >FuelSysLeanPass2,Z
+        BSET    >FuelSysLimitFlags2,Z,#$20               ; bit 5: lean limit reached on this bank (FuelSysTooLeanNMonitor): FuelSysLeanLimitHyst applies; cleared when a check passes or the monitor ends
+        INC     >FuelSysLeanCount2,Z
+        LDAA    >FuelSysLeanCount2,Z
         BRCLR   >ClosedLoopMonFlags,Z,#$80,L1A040        ; bit 7: adaptive memory cleared for the fuel system monitors this drive cycle (ClosedLoopMemClear)
-        CMPA    $0720,Z
+        CMPA    >FuelSysCountAfterClear,Z
         BRA     L1A044
 L1A040:
-        CMPA    $25F7
+        CMPA    >FuelSysLeanFails
 L1A044:
         LBCS    L1A0A4
         LDAA    #$80
@@ -15029,10 +15029,10 @@ L1A06E:
         LDX     #$F0BA
         JSR     FuelSysConditions
         BNE     L1A09C
-        LDAA    $01C2,Z
+        LDAA    >FuelSysLeanPass2,Z
         INCA
-        STAA    $01C2,Z
-        CMPA    $25F7
+        STAA    >FuelSysLeanPass2,Z
+        CMPA    >FuelSysLeanFails
         BCS     L1A09C
         BSET    <MonStatusFuelSysTooLean2,Z,#$40
         LDAA    <MonRecordBC,Z
@@ -15043,16 +15043,16 @@ L1A098:
         ORAA    #$80
         STAA    <MonRecordBC,Z
 L1A09C:
-        CLR     $01B9,Z
-        BCLR    $01C6,Z,#$20
+        CLR     >FuelSysLeanCount2,Z
+        BCLR    >FuelSysLimitFlags2,Z,#$20               ; bit 5: lean limit reached on this bank (FuelSysTooLeanNMonitor): FuelSysLeanLimitHyst applies; cleared when a check passes or the monitor ends
 L1A0A4:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; FuelSysMonStep ($1A0A6)
+; FuelSysTrimCombine ($1A0A6)
 ; Called from: FuelSysTooRich1Monitor, FuelSysTooRich2Monitor, FuelSysTooLean1Monitor, FuelSysTooLean2Monitor
 ;---------------------------------------------------------------------------------------------------
-FuelSysMonStep:
+FuelSysTrimCombine:
         PSHM    E
         STAA    >Scratch2,Z
         CLRA
@@ -15070,7 +15070,7 @@ L1A0C2:
         ASRB
         EMUL
         STE     >Scratch3,Z
-        STAA    $01F5,Z
+        STAA    >Scratch5,Z
         LDD     >Scratch4,Z
         PULM    E
         RTS
@@ -16006,7 +16006,7 @@ L1AB38:
         LDAA    >PurgeTestTrim2Start,Z
         SUBA    >PurgeTrimFilt2,Z
         BLT     L1AB64
-        STAA    $01F5,Z
+        STAA    >Scratch5,Z
         BRSET   >IdleFlags,Z,#$40,L1AB58                 ; bit 6: set and cleared by IdleRpmTarget, read by idle, closed-loop trim and purge test; meaning not settled
         CMPA    >PurgeTestTrimDrop
         BRA     L1AB5C
@@ -16071,7 +16071,7 @@ L1ABE6:
         ORAA    #$C0
         BRSET   >PurgeFlowTestResult,Z,#$08,L1AC14
         BRCLR   >Options031E,#$40,L1AC12                 ; bit 6: upstream O2 sensor 2 fitted, second bank (ClosedLoopManager, FuelSysTooRich2Monitor, FuelSysTooLean2Monitor, PurgeVaporLearn and others)
-        LDAB    $01F5,Z
+        LDAB    >Scratch5,Z
         BRSET   >PurgeFlowTestResult,Z,#$10,L1AC14
 L1AC12:
         LDAB    #$FF
@@ -18881,7 +18881,7 @@ MisfireEnableMain:
         LDX     #MisfireEnableRpm
         LDAA    >EngineRpm,Z
         JSR     Lookup2D
-        STAA    $01F5,Z
+        STAA    >Scratch5,Z
         LDD     >MisfireEnableBase
         XGAB
         TSTA
@@ -22989,10 +22989,10 @@ ObdMonitorOptionBits:
         dc.b    $03,$2B,$00,$01                          ; monitor row 5: Options032B & $01 -> MonStatusEgrFlow bit 7 (EGR monitor test supported (EgrMonitorTask))
         dc.b    $03,$2C,$00,$80                          ; monitor row 6: $032C & $80 -> MonStatusLdp bit 7
         dc.b    $03,$2B,$00,$02                          ; monitor row 7: Options032B & $02 -> MonStatusO2Heaters bit 7 (O2 heater monitor supported (O2HeaterMonitor))
-        dc.b    $03,$2A,$00,$0A                          ; monitor row 8: $032A & $0A -> MonStatusFuelSysTooLean1 bit 7
-        dc.b    $03,$2A,$00,$05                          ; monitor row 9: $032A & $05 -> MonStatusFuelSysTooLean2 bit 7
-        dc.b    $03,$2A,$00,$A0                          ; monitor row 10: $032A & $A0 -> MonStatusFuelSysTooRich1 bit 7
-        dc.b    $03,$2A,$00,$50                          ; monitor row 11: $032A & $50 -> MonStatusFuelSysTooRich2 bit 7
+        dc.b    $03,$2A,$00,$0A                          ; monitor row 8: Options032A & $0A -> MonStatusFuelSysTooLean1 bit 7 (fuel system too lean monitor, bank 1: adaptive-at-limit check (FuelSysTooLean1Monitor))
+        dc.b    $03,$2A,$00,$05                          ; monitor row 9: Options032A & $05 -> MonStatusFuelSysTooLean2 bit 7 (fuel system too lean monitor, bank 2: adaptive-at-limit check (FuelSysTooLean2Monitor))
+        dc.b    $03,$2A,$00,$A0                          ; monitor row 10: Options032A & $A0 -> MonStatusFuelSysTooRich1 bit 7 (fuel system too rich monitor, bank 1: adaptive-at-limit check (FuelSysTooRich1Monitor))
+        dc.b    $03,$2A,$00,$50                          ; monitor row 11: Options032A & $50 -> MonStatusFuelSysTooRich2 bit 7 (fuel system too rich monitor, bank 2: adaptive-at-limit check (FuelSysTooRich2Monitor))
         dc.b    $03,$2B,$00,$04                          ; monitor row 12: Options032B & $04 -> MonStatusMisfire bit 7 (misfire monitor variant (MisfireEnableCheck))
 
 
@@ -23571,7 +23571,7 @@ L1FAC8:
         CLRB
         TBYK
         LDAB    $00,Y
-        STAB    $01F5,Z
+        STAB    >Scratch5,Z
         PULM    K,Y
         LDAA    #$02
         BRSET   >Scratch4,Z,#$80,L1FADE
@@ -23598,7 +23598,7 @@ L1FB0C:
         CLRB
         TBYK
         LDAB    $00,Y
-        STAB    $01F5,Z
+        STAB    >Scratch5,Z
         STY     >Scratch8,Z
         JSR     ReportFault
         TZY
@@ -23633,7 +23633,7 @@ L1FB4E:
         PULM    K,Y
         LDAA    #$04
 L1FB86:
-        LDAB    $01F5,Z
+        LDAB    >Scratch5,Z
         STAB    <FreezeFrameFault,Z
         LBSR    FreezeFrameCapture
         BRA     L1FC0A

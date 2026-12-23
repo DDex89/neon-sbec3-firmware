@@ -246,7 +246,7 @@
  "17068": "FuelSysTooRich2Monitor",
  "171E2": "FuelSysTooLean1Monitor",
  "17304": "FuelSysTooLean2Monitor",
- "17426": "FuelSysMonStep",
+ "17426": "FuelSysTrimCombine",
  "174DA": "O2HeaterMonitor",
  "1778C": "O2HeaterDiffCalc",
  "177B0": "O2HeaterAdcSample",

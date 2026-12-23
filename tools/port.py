@@ -682,6 +682,9 @@ def main():
     for symbols in (labels, ramn):
         for address, name in symbols.items():
             symbols[address] = aliases.get(name, legacy.get(name, name))
+    # option bytes take the name of their own address before the hand names apply, so a carried
+    # option named after its reference address cannot collide with a hand option at that address
+    alias = rename_options(tables_out)
     hand, hand_files = apply_hand(pn, labels, ramn, tables_out)
     if hand:
         labels, ramn, tables_out = hand
@@ -693,7 +696,6 @@ def main():
     clamp(new, tables_out)
     hand_bits = json.loads(hand_files.pop("bits.json", "{}"))
     hand_bits.pop("_comment", None)
-    alias = rename_options(tables_out)
     ref_bits = load("bits.json")
     bits = {n: dict(ref_bits.get(o, {})) for o, n in alias.items()}
     for k, v in hand_bits.items():

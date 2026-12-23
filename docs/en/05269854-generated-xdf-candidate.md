@@ -8,12 +8,15 @@ keep X, it finds all tables of the exact-ROM geometry manifest
 entries remain. The published [xdf/05269854.xdf](../../xdf/05269854.xdf) (37 entries) is unchanged;
 this candidate is not approved for flashing.
 
+On 2026-12-23, 159 constants and 103 RAM names of 04887050 were carried to 05269854: each one sits at
+the same address in both images, and aligned identical routines read it there.
+
 | Check | Result |
 |---|---|
 | All 37 published entries | present at the same address with the same title |
 | `tools/research_xdf_full_geometry_05269854.py` | passes: 347 of 347 manifest tables match; CondList2FF1, KnockRpmSteps, FaultTable and the 17 non-empty condition lists of the monitor table are the declared extras; geometry (against the layout manifest) and ROM evidence checked |
 | `tools/research_xdf_envelope_05269854.py` | no errors |
-| `tools/xdfcheck.py build/05269854.bin` | 548 elements, 0 errors, 0 warnings |
+| `tools/xdfcheck.py build/05269854.bin` | 716 elements, 0 errors, 0 warnings |
 
 Resolved on 2026-12-22: the $119A overlap (EventCorrections reads it with `LookupWordStep`: a count
 byte $01 and one entry, 4 bytes; now EventCorrStepsIdleFlare, together with EventCorrStepsMisfire,

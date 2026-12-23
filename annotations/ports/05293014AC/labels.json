@@ -397,7 +397,7 @@
  "14BC6": "SurgeSparkControl",
  "19AE0": "FuelSysTooRich1Monitor",
  "19C74": "FuelSysTooRich2Monitor",
- "1A0A6": "FuelSysMonStep",
+ "1A0A6": "FuelSysTrimCombine",
  "1AD42": "PurgeTestRampUp",
  "1AD6C": "PurgeTestRampDown",
  "1D2B4": "FieldCircuitCheck",

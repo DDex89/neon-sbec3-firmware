@@ -341,5 +341,24 @@
   "6": "O2 heater test: descriptor sensor 2 completed by its fall count (O2HtrFallCountMax2) rather than by the fall (O2HtrDropDone2)",
   "5": "O2 heater test: descriptor sensor 3 completed by its fall count (O2HtrFallCountMax3) rather than by the fall (O2HtrDropDone3)",
   "4": "O2 heater test: descriptor sensor 4 completed by its fall count (O2HtrFallCountMax4) rather than by the fall (O2HtrDropDone4)"
+ },
+ "Options032A": {
+  "7": "fuel system too rich monitor, bank 1: adaptive-at-limit check (FuelSysTooRich1Monitor)",
+  "6": "fuel system too rich monitor, bank 2: adaptive-at-limit check (FuelSysTooRich2Monitor)",
+  "5": "fuel system too rich monitor, bank 1: combined trim check",
+  "4": "fuel system too rich monitor, bank 2: combined trim check",
+  "3": "fuel system too lean monitor, bank 1: adaptive-at-limit check (FuelSysTooLean1Monitor)",
+  "2": "fuel system too lean monitor, bank 2: adaptive-at-limit check (FuelSysTooLean2Monitor)",
+  "1": "fuel system too lean monitor, bank 1: combined trim check",
+  "0": "fuel system too lean monitor, bank 2: combined trim check"
+ },
+ "FuelSysLimitFlags1": {
+  "5": "lean limit reached on this bank (FuelSysTooLeanNMonitor): FuelSysLeanLimitHyst applies; cleared when a check passes or the monitor ends",
+  "6": "rich limit reached on this bank (FuelSysTooRichNMonitor): FuelSysRichLimitHyst applies; cleared when a check passes or the monitor ends"
+ },
+ "FuelSysLimitFlags2": {
+  "5": "lean limit reached on this bank (FuelSysTooLeanNMonitor): FuelSysLeanLimitHyst applies; cleared when a check passes or the monitor ends",
+  "6": "rich limit reached on this bank (FuelSysTooRichNMonitor): FuelSysRichLimitHyst applies; cleared when a check passes or the monitor ends",
+  "7": "tested by FuelSysTooRich2Monitor (skips its combined trim check when set); no writer found by address"
  }
 }

@@ -475,5 +475,24 @@
   "1": "O2 heater test: descriptor sensor 3 failed: still in stage 4 when O2HeaterTestTime ran out, or still in the test after O2HeaterCountMin stage-5 passes",
   "4": "O2 heater test: descriptor sensor 4 tested (completed in stage 5, or marked failed)",
   "0": "O2 heater test: descriptor sensor 4 failed: still in stage 4 when O2HeaterTestTime ran out, or still in the test after O2HeaterCountMin stage-5 passes"
+ },
+ "FuelSysLimitFlags1": {
+  "5": "lean limit reached on this bank (FuelSysTooLeanNMonitor): FuelSysLeanLimitHyst applies; cleared when a check passes or the monitor ends",
+  "6": "rich limit reached on this bank (FuelSysTooRichNMonitor): FuelSysRichLimitHyst applies; cleared when a check passes or the monitor ends"
+ },
+ "FuelSysLimitFlags2": {
+  "5": "lean limit reached on this bank (FuelSysTooLeanNMonitor): FuelSysLeanLimitHyst applies; cleared when a check passes or the monitor ends",
+  "6": "rich limit reached on this bank (FuelSysTooRichNMonitor): FuelSysRichLimitHyst applies; cleared when a check passes or the monitor ends",
+  "7": "tested by FuelSysTooRich2Monitor (skips its combined trim check when set); no writer found by address"
+ },
+ "Options0328": {
+  "1": "fuel system too lean monitor, bank 1: combined trim check",
+  "0": "fuel system too lean monitor, bank 2: combined trim check",
+  "7": "fuel system too rich monitor, bank 1: adaptive-at-limit check (FuelSysTooRich1Monitor)",
+  "6": "fuel system too rich monitor, bank 2: adaptive-at-limit check (FuelSysTooRich2Monitor)",
+  "5": "fuel system too rich monitor, bank 1: combined trim check",
+  "4": "fuel system too rich monitor, bank 2: combined trim check",
+  "3": "fuel system too lean monitor, bank 1: adaptive-at-limit check (FuelSysTooLean1Monitor)",
+  "2": "fuel system too lean monitor, bank 2: adaptive-at-limit check (FuelSysTooLean2Monitor)"
  }
 }

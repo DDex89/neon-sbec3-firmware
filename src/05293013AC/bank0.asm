@@ -319,7 +319,9 @@ Options0325:
         dc.b    $28                                      ; Option byte (global configuration); bits used are listed with their names where known
 Options0326:
         dc.b    $B2                                      ; Option byte (global configuration); bits used are listed with their names where known
-        dc.b    $60,$00,$00,$AA
+        dc.b    $60,$00,$00
+Options032A:
+        dc.b    $AA                                      ; Option byte: enables the checks of the four fuel system monitors (two per monitor and bank)
 Options032B:
         dc.b    $BF                                      ; Option byte copied to Options033FCopy at reset; bits 7-4 enable monitor branches in ObdReadiness and O2HeaterMonitor
         dc.b    $80
@@ -5839,11 +5841,27 @@ FuelSysRichLimitPurge:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,91                                   ; x, y
 
-        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$00,$00,$4B,$4B,$4B,$4B
+        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
+FuelSysLeanLimitHyst:
+        dc.b    $00                                      ; Fuel system lean monitors: taken off the FuelSysLeanLimitPurge limit once that bank's limit was reached (FuelSysLimitFlags bit 5), so the lean state holds
+FuelSysRichLimitHyst:
+        dc.b    $00                                      ; Fuel system rich monitors: added to the FuelSysRichLimitPurge limit once that bank's limit was reached (FuelSysLimitFlags bit 6)
+FuelSysLeanAdaptFails:
+        dc.b    $4B                                      ; Fuel system lean monitors: checks in a row with the adaptive value at O2AdaptMax and the short-term trim at O2AdaptCellMax (FuelSysLeanAdaptCountN) that fail the monitor
+FuelSysRichAdaptFails:
+        dc.b    $4B                                      ; Fuel system rich monitors: checks in a row with the adaptive value at O2AdaptMin, the short-term trim at O2AdaptCellMin and a low purge cell trim (FuelSysRichAdaptCountN) that fail the monitor
+FuelSysLeanFails:
+        dc.b    $4B                                      ; Fuel system lean monitors: checks with the combined trim (FuelSysTrimFactorN) at or above the lean limit that fail the monitor (FuelSysLeanCountN); the same number of checks below it passes (FuelSysLeanPassN)
+FuelSysRichFails:
+        dc.b    $4B                                      ; Fuel system rich monitors: checks with the combined trim times WarmupFactor at or below the rich limit that fail the monitor (FuelSysRichCountN); the same number of checks above it passes (FuelSysRichPassN)
 O2MemChangeHold:
         dc.b    $48                                      ; Long-term memory cell selection: hold time (FuelSys5A5/O2MemChangeHold2) after the trim is cleared on a cell change
-        dc.b    $C8,$81,$58,$28,$FC,$60,$7E,$57,$81,$44,$4D,$31,$4F,$2F,$FF,$DC
-        dc.b    $FF,$DC,$FF,$DC,$00
+FuelSysDelay:
+        dc.b    $C8                                      ; Fuel system monitors: reference events (EventCounters counts FuelSysLean/RichDelayN down) after the condition list passes before a monitor checks
+FuelSysRichPurgeTrimMax:
+        dc.b    $81                                      ; Fuel system rich monitors: the rich checks run only with a purge cell trim below this (PurgeCellTrim1/2) or at or below it (PurgeCellTrim3)
+        dc.b    $58,$28,$FC,$60,$7E,$57,$81,$44,$4D,$31,$4F,$2F,$FF,$DC,$FF,$DC
+        dc.b    $FF,$DC,$00
 CatCruiseSpeedMin:
         dc.b    $28                                      ; Catalyst activity counters (CatMonO2Activity): VehicleSpeed at or above this with the throttle open counts as cruise
 CatActivityCoolantMin:
@@ -10813,7 +10831,7 @@ L06D12:
         ADDD    #$0100
         EMUL
         STE     >Scratch3,Z
-        STAA    $01F5,Z
+        STAA    >Scratch5,Z
         LDE     >Scratch4,Z
 L06D66:
         LDAA    <Baro,Z
@@ -10823,7 +10841,7 @@ L06D66:
         ADDD    #$0080
         EMUL
         STE     >Scratch3,Z
-        STAA    $01F5,Z
+        STAA    >Scratch5,Z
         LDE     >Scratch4,Z
         JSR     FlexFactorApply
         LDX     #ReturnlessFuelScale
@@ -11125,12 +11143,12 @@ L0705E:
         EMUL
 L0709A:
         ADDE    #$0100
-        STE     $0574,Z
+        STE     >WarmupFactor,Z
         TED
         LSRD
         LSRD
         LSRD
-        STAB    $0573,Z
+        STAB    >WarmupFactorByte,Z
         LDAA    $028A,Z
         BITA    #$20
         BEQ     L070BE
@@ -15343,7 +15361,7 @@ L09C8C:
         BGT     L09CE6
         CLR     >ShortTermTrim1,Z
         LDAA    >O2MemChangeHold
-        STAA    >FuelSys5A5,Z
+        STAA    >O2MemChangeHold1,Z
         BSET    >O2ResetFlags2,Z,#$20                    ; bit 5: bank 1 short-term trim reset, memory change hold started (O2CellSelect, FuelCutControl)
 L09CE6:
         LDAA    >ShortTermTrim2,Z
@@ -17988,7 +18006,7 @@ L0B9F8:
         LSRB
         CLRA
         TDE
-        LDAB    $01F5,Z
+        LDAB    >Scratch5,Z
         CLRA
         ADE
         CPE     #$00FF
@@ -18279,7 +18297,7 @@ IdleMapTargetCalc:
         ASRD
         TDE
         CLRA
-        LDAB    $01F5,Z
+        LDAB    >Scratch5,Z
         ADE
         LDAA    >Count3s,Z
         LDX     #IdleMapAfterStart
@@ -18713,7 +18731,7 @@ L0C19C:
         LDAB    >IdleTarget,Z
         LDX     #IdleMapBase
         JSR     Lookup3D
-        STAA    $01F5,Z
+        STAA    >Scratch5,Z
         CLRA
         LDAB    >ChargeIacStep,Z
         TDE
@@ -22374,7 +22392,7 @@ IncSaturateList:
         dc.b    $05,$62,$00,$FF,$01,$D1,$00,$FF          ; CrankDecayIndex, $00FF, PurgeTestTick, $00FF
         dc.b    $05,$C1,$00,$FF,$05,$C0,$00,$FF          ; $05C1, $00FF, SparkStartRampValue, $00FF
         dc.b    $05,$9E,$00,$FF,$06,$03,$00,$FF          ; DecelRampTimer, $00FF, PurgeLearnCount, $00FF
-        dc.b    $01,$CB,$01,$CC,$01,$CD,$01,$CE          ; $01CB, $01CC, $01CD, $01CE
+        dc.b    $01,$CB,$01,$CC,$01,$CD,$01,$CE          ; FuelSysLeanDelay1, FuelSysLeanDelay2, FuelSysRichDelay1, FuelSysRichDelay2
 
 
 ;---------------------------------------------------------------------------------------------------

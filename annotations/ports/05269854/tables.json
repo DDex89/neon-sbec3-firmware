@@ -3950,6 +3950,1040 @@
    "size": 1,
    "unit": "raw",
    "category": "Diagnostics"
+  },
+  "25D5": {
+   "name": "FuelSysLeanLimitHyst",
+   "desc": "Fuel system lean monitors: taken off the FuelSysLeanLimitPurge limit once that bank's limit was reached (FuelSysLimitFlags bit 5), so the lean state holds",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "25D6": {
+   "name": "FuelSysRichLimitHyst",
+   "desc": "Fuel system rich monitors: added to the FuelSysRichLimitPurge limit once that bank's limit was reached (FuelSysLimitFlags bit 6)",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "25D7": {
+   "name": "FuelSysLeanAdaptFails",
+   "desc": "Fuel system lean monitors: checks in a row with the adaptive value at O2AdaptMax and the short-term trim at O2AdaptCellMax (FuelSysLeanAdaptCountN) that fail the monitor",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "25D8": {
+   "name": "FuelSysRichAdaptFails",
+   "desc": "Fuel system rich monitors: checks in a row with the adaptive value at O2AdaptMin, the short-term trim at O2AdaptCellMin and a low purge cell trim (FuelSysRichAdaptCountN) that fail the monitor",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "25D9": {
+   "name": "FuelSysLeanFails",
+   "desc": "Fuel system lean monitors: checks with the combined trim (FuelSysTrimFactorN) at or above the lean limit that fail the monitor (FuelSysLeanCountN); the same number of checks below it passes (FuelSysLeanPassN)",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "25DA": {
+   "name": "FuelSysRichFails",
+   "desc": "Fuel system rich monitors: checks with the combined trim times WarmupFactor at or below the rich limit that fail the monitor (FuelSysRichCountN); the same number of checks above it passes (FuelSysRichPassN)",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "25DC": {
+   "name": "FuelSysDelay",
+   "desc": "Fuel system monitors: reference events (EventCounters counts FuelSysLean/RichDelayN down) after the condition list passes before a monitor checks",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "25DD": {
+   "name": "FuelSysRichPurgeTrimMax",
+   "desc": "Fuel system rich monitors: the rich checks run only with a purge cell trim below this (PurgeCellTrim1/2) or at or below it (PurgeCellTrim3)",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "0328": {
+   "name": "Options0328",
+   "desc": "Option byte: enables the checks of the four fuel system monitors (two per monitor and bank)",
+   "size": 1,
+   "category": "Options"
+  },
+  "51D3": {
+   "name": "CylinderCount",
+   "desc": "Number of cylinders (4): the cylinder index CylinderIndex counts up to it and the per-event code uses it",
+   "size": 1,
+   "category": "Other"
+  },
+  "052F": {
+   "name": "RunPeriodOn",
+   "desc": "Crank ISR (Isr_GPT_IC1): reference period (RefPeriod, word) below which the engine counts as running",
+   "category": "Startup",
+   "size": 2
+  },
+  "0531": {
+   "name": "RunPeriodOff",
+   "desc": "Crank ISR: reference period at or above which the engine counts as stopped",
+   "category": "Startup",
+   "size": 2
+  },
+  "215C": {
+   "name": "IdleRollSpeed",
+   "desc": "Vehicle speed that separates standing from rolling for idle air, dashpot and coast logic",
+   "size": 1,
+   "category": "Idle"
+  },
+  "0E54": {
+   "name": "DecelRampStart",
+   "desc": "Decel fuel reduction (DecelFuelRampControl): starts when the drop sum is at or below this value",
+   "size": 1,
+   "category": "Fuel"
+  },
+  "0E5C": {
+   "name": "DecelRampStepDown",
+   "desc": "Decel fuel reduction: step down of DecelFuelRamp",
+   "size": 1,
+   "category": "Fuel"
+  },
+  "0E56": {
+   "name": "DecelRampMin",
+   "desc": "Decel fuel reduction: start value of DecelFuelRamp",
+   "size": 1,
+   "category": "Fuel"
+  },
+  "0E5A": {
+   "name": "DecelRampStep",
+   "desc": "Decel fuel reduction: step up of DecelFuelRamp",
+   "size": 1,
+   "category": "Fuel"
+  },
+  "0E57": {
+   "name": "DecelRampMax",
+   "desc": "Decel fuel reduction: upper limit of DecelFuelRamp",
+   "size": 1,
+   "category": "Fuel"
+  },
+  "0F59": {
+   "name": "KnockFuelMax",
+   "desc": "Knock enrichment: upper limit of the enrichment KnockFuel",
+   "category": "Knock",
+   "size": 1
+  },
+  "1E15": {
+   "name": "IacStartLoops",
+   "desc": "Main loops after start before the IAC start logic ends (also the IAC start step counter limit)",
+   "category": "Idle",
+   "size": 1
+  },
+  "067E": {
+   "name": "FlexStartValue",
+   "desc": "Start value of FlexStartFuel (flex start fuel)",
+   "size": 1,
+   "category": "Fuel"
+  },
+  "066F": {
+   "name": "EngineOffTimeMin",
+   "desc": "Engine-off time (EngineOffTimeStart) at or above which EngineOffTime is cleared at start (hot restart logic)",
+   "size": 1,
+   "category": "Fuel"
+  },
+  "0660": {
+   "name": "IdleFuelTimeMin",
+   "desc": "Idle enrichment steps run after this time since start",
+   "size": 1,
+   "category": "Fuel"
+  },
+  "065D": {
+   "name": "IdleFuelStepsUp",
+   "desc": "Idle enrichment: counts (IdleFuelUpCount) per step up",
+   "size": 1,
+   "category": "Fuel"
+  },
+  "065C": {
+   "name": "IdleFuelStepsDown",
+   "desc": "Idle enrichment: counts (IdleFuelDownCount) per step down",
+   "size": 1,
+   "category": "Fuel"
+  },
+  "138D": {
+   "name": "PurgeCell1",
+   "desc": "Adaptive cell number (O2MemCell) used for purge learning (copied to PurgeCellNum1); cell 12 also sets DriveFlags bit 0",
+   "category": "EVAP purge",
+   "size": 1
+  },
+  "1465": {
+   "name": "FuelEventHold",
+   "desc": "Per-event fuel: hold count FuelEventHoldCount",
+   "size": 1,
+   "category": "Fuel"
+  },
+  "1D29": {
+   "name": "EventSparkStepDown",
+   "desc": "Event spark: decrease of EventSparkCount per period",
+   "category": "Other",
+   "size": 1
+  },
+  "1D2B": {
+   "name": "EventSparkStepUp",
+   "desc": "Event spark: increase of EventSparkCount2 and EventSparkCount per step",
+   "category": "Other",
+   "size": 1
+  },
+  "0645": {
+   "name": "CrankFuelCoolantMax",
+   "desc": "Cranking fuel: coolant above which the crank-event count is not used",
+   "unit": "tempc",
+   "size": 1,
+   "category": "Fuel"
+  },
+  "059A": {
+   "name": "FuelEventOffsetIn",
+   "desc": "Input event code for FuelEventOffset and other fuel event timing branches. A/B directly read this byte; no alternate input selection established in these reviewed paths."
+  },
+  "053F": {
+   "name": "CrankCoolantFloor",
+   "desc": "Cranking fuel: CrankCoolant is raised to at least this value while the throttle is not closed",
+   "size": 1,
+   "category": "Fuel"
+  },
+  "11B6": {
+   "name": "O2IdleRpmMargin",
+   "desc": "Closed loop: rpm within idle target plus this margin counts as idle (bit Options0339 bit 7)",
+   "unit": "rpm32",
+   "category": "Closed loop",
+   "size": 1
+  },
+  "11B7": {
+   "name": "O2IdleSpeedMax",
+   "desc": "Closed loop: vehicle speed below which the idle cell is used",
+   "category": "Closed loop",
+   "size": 1
+  },
+  "129C": {
+   "name": "O2IntegralHighFlag",
+   "desc": "O2 feedback: integral term $0C,X (word) above this value counts as saturated high",
+   "category": "Closed loop",
+   "size": 2
+  },
+  "129E": {
+   "name": "O2IntegralLowFlag",
+   "desc": "O2 feedback: integral term below this (signed) value counts as saturated low",
+   "category": "Closed loop",
+   "size": 2
+  },
+  "1280": {
+   "name": "O2IntegralMax",
+   "desc": "O2 integrator upper limit (signed word)",
+   "category": "Closed loop",
+   "size": 2
+  },
+  "1282": {
+   "name": "O2IntegralMin",
+   "desc": "O2 integrator lower limit (signed word)",
+   "category": "Closed loop",
+   "size": 2
+  },
+  "129B": {
+   "name": "O2SlowStepPeriod",
+   "desc": "O2 feedback: period ($12,X) between steps of the slow term $11,X while the integral is saturated (also used by ClosedLoopManager, ClosedLoopTiming, O2SwitchState)",
+   "category": "Closed loop",
+   "size": 1
+  },
+  "1297": {
+   "name": "O2PurgeRampMin",
+   "desc": "Closed loop: purge ramp at or above which the purge correction of the trim applies",
+   "category": "Closed loop",
+   "size": 1
+  },
+  "12AC": {
+   "name": "O2TrimMax",
+   "desc": "Short-term trim upper limit (128 = no correction)",
+   "category": "Closed loop",
+   "size": 1
+  },
+  "12AD": {
+   "name": "O2TrimMin",
+   "desc": "Short-term trim lower limit",
+   "category": "Closed loop",
+   "size": 1
+  },
+  "11AC": {
+   "name": "O2DelayWarm",
+   "desc": "Closed-loop entry delay when warm",
+   "category": "Closed loop",
+   "size": 1
+  },
+  "11E7": {
+   "name": "O2ColdStartCoolant",
+   "desc": "Closed loop: start coolant below which the cold-start delay additions apply",
+   "unit": "tempc",
+   "category": "Closed loop",
+   "size": 1
+  },
+  "11E8": {
+   "name": "O2ColdStartAdder",
+   "desc": "Closed loop: addition to the entry delay after a cold start",
+   "category": "Closed loop",
+   "size": 1
+  },
+  "11F3": {
+   "name": "O2ActiveHigh",
+   "desc": "O2 sensor (upstream, both banks): raw value at or above this counts as switching high",
+   "category": "Closed loop",
+   "size": 1
+  },
+  "11F4": {
+   "name": "O2ActiveLow",
+   "desc": "O2 sensor (upstream): raw value below this marks the sensor as active (O2ActiveFlags)",
+   "category": "Closed loop",
+   "size": 1
+  },
+  "12C4": {
+   "name": "O2DownActiveHigh",
+   "desc": "Downstream O2 sensor: raw value at or above this counts as switching high",
+   "category": "Diagnostics",
+   "size": 1
+  },
+  "12C5": {
+   "name": "O2DownActiveLow",
+   "desc": "Downstream O2 sensor: raw value below this marks it as active",
+   "category": "Diagnostics",
+   "size": 1
+  },
+  "3D2F": {
+   "name": "O2MemResetValue",
+   "desc": "Closed-loop manager: value written into the 16 adaptive cells of a bank when its memory is reset after a fault",
+   "category": "Closed loop",
+   "size": 1
+  },
+  "11CF": {
+   "name": "O2MapMin",
+   "desc": "Closed loop and the fuel system monitor: MAP at or above this value",
+   "unit": "kpa",
+   "category": "Closed loop",
+   "size": 1
+  },
+  "11F2": {
+   "name": "O2ColdLeanCount",
+   "desc": "Cold-start O2 logic: lean counts before the cold trim of the bank is reduced (also FlexColdLeanCount)",
+   "category": "Closed loop",
+   "size": 1
+  },
+  "11AA": {
+   "name": "O2WarmDelayCoolant",
+   "desc": "Coolant at or above which the warm delay O2WarmDelay counts down (below it the delay is reloaded with O2DelayWarm)",
+   "unit": "tempc",
+   "category": "Closed loop",
+   "size": 1
+  },
+  "11EB": {
+   "name": "O2ColdTrimMin",
+   "desc": "Upstream O2 trim (O2UpTrim): signed lower limit of the trim with the cold-start flag (O2CrossFlags bit 1)",
+   "category": "Closed loop",
+   "size": 1
+  },
+  "11ED": {
+   "name": "O2ColdTrimMinDrive",
+   "desc": "As O2ColdTrimMin in gear (DriveFlags bit 5)",
+   "category": "Closed loop",
+   "size": 1
+  },
+  "126C": {
+   "name": "O2AdaptIntegralMax",
+   "desc": "Adaptive cell integrator upper limit (signed word)",
+   "category": "Closed loop",
+   "size": 2
+  },
+  "126E": {
+   "name": "O2AdaptIntegralMin",
+   "desc": "Adaptive cell integrator lower limit (signed word)",
+   "category": "Closed loop",
+   "size": 2
+  },
+  "11EF": {
+   "name": "O2AdaptCellMax",
+   "desc": "Adaptive cell value upper limit (signed)",
+   "category": "Closed loop",
+   "size": 1
+  },
+  "11F0": {
+   "name": "O2AdaptCellMin",
+   "desc": "Adaptive cell value lower limit (signed)",
+   "category": "Closed loop",
+   "size": 1
+  },
+  "11B8": {
+   "name": "SparkRpmFlagHyst",
+   "desc": "Hysteresis for SparkRpmFlagMin",
+   "unit": "rpm32",
+   "size": 1,
+   "category": "Spark"
+  },
+  "11BA": {
+   "name": "O2CellResetTrimMax",
+   "desc": "Cell reset: the short-term trim is cleared while it is not above this value",
+   "category": "Closed loop",
+   "size": 1
+  },
+  "25DB": {
+   "name": "O2MemChangeHold",
+   "desc": "Long-term memory cell selection: hold time (FuelSys5A5/O2MemChangeHold2) after the trim is cleared on a cell change",
+   "category": "Closed loop",
+   "size": 1
+  },
+  "138E": {
+   "name": "PurgeCell2",
+   "desc": "Second adaptive cell number for purge learning (PurgeCellNum2)",
+   "category": "EVAP purge",
+   "size": 1
+  },
+  "138F": {
+   "name": "PurgeCell3",
+   "desc": "Third adaptive cell number for purge learning (PurgeCellNum3)",
+   "category": "EVAP purge",
+   "size": 1
+  },
+  "11D2": {
+   "name": "O2PulseWidthMin",
+   "desc": "Closed-loop timing: fuel pulse widths (FuelPulseBank1/FuelPulseBank2, word) at or above this value for closed-loop entry",
+   "category": "Closed loop",
+   "size": 2
+  },
+  "11D4": {
+   "name": "O2AdaptMax",
+   "desc": "Long-term adaptive value (O2AdaptValue1, O2AdaptValue2) upper limit (signed); at the limit the fuel system monitor counts",
+   "category": "Closed loop",
+   "size": 1
+  },
+  "11D5": {
+   "name": "O2AdaptMin",
+   "desc": "Long-term adaptive value lower limit (signed)",
+   "category": "Closed loop",
+   "size": 1
+  },
+  "070A": {
+   "name": "O2FlexEthanolMin",
+   "desc": "Closed loop: ethanol content below which FuelModeFlags2 bit 2 is set (flex fuel)",
+   "category": "Closed loop",
+   "size": 1
+  },
+  "216F": {
+   "name": "IacTargetMax",
+   "desc": "Upper limit of the IAC target position",
+   "size": 1,
+   "category": "Idle"
+  },
+  "1D94": {
+   "name": "IacStepSumMax",
+   "desc": "Idle speed control: limit of the summed IAC steps IacStepSum; beyond it the sum is reset to IacStepSumReset",
+   "size": 1,
+   "category": "Idle"
+  },
+  "1D95": {
+   "name": "IacStepSumReset",
+   "desc": "Idle speed control: value IacStepSum is set to when IacStepSumMax is exceeded",
+   "size": 1,
+   "category": "Idle"
+  },
+  "1E13": {
+   "name": "IacDroopMargin2",
+   "desc": "Rpm droop: idle target minus this smaller margin",
+   "unit": "rpmw",
+   "size": 2,
+   "category": "Idle"
+  },
+  "0402": {
+   "name": "IacLowRpm",
+   "desc": "Segment rpm below which the low-rpm branch of IdleTargetControl applies",
+   "unit": "rpmw",
+   "size": 2,
+   "category": "Idle"
+  },
+  "0407": {
+   "name": "IacStartTimeMin",
+   "desc": "Time since start before the event logic of IdleTargetControl runs",
+   "size": 1,
+   "category": "Idle"
+  },
+  "040D": {
+   "name": "AcPressureHighCut",
+   "desc": "A/C clutch (AcClutchControl): A/C sensor at or above this value cuts the clutch (high pressure); also used by the IAC A/C logic",
+   "category": "A/C",
+   "size": 1
+  },
+  "0404": {
+   "name": "AcRelayRpmLow",
+   "desc": "A/C (AcCutLogic, IdleTargetControl): engine rpm (word) below which the clutch relay is switched on again (ControlFlags943 bit 0 cleared) while the A/C is on (AcFlags bit 7 clear), and below which (SegmentRpm) the idle code applies the A/C idle air step; $FF00 = always below",
+   "unit": "rpmw",
+   "size": 2,
+   "category": "A/C"
+  },
+  "2067": {
+   "name": "IacAcOffFactor",
+   "desc": "A/C IAC: factor on the A/C load term when the clutch disengages (target step down and hold time)",
+   "category": "Idle",
+   "size": 1
+  },
+  "1DBB": {
+   "name": "IdleMapLearnedMin",
+   "desc": "Lower limit of the learned idle MAP IdleMapLearned (outside the range it is reset from IacStartBaro)",
+   "unit": "kpa",
+   "size": 1,
+   "category": "Idle"
+  },
+  "1DBC": {
+   "name": "IdleMapLearnedMax",
+   "desc": "Upper limit of the learned idle MAP",
+   "unit": "kpa",
+   "size": 1,
+   "category": "Idle"
+  },
+  "20C5": {
+   "name": "IacCoastLoopMask",
+   "desc": "Coast IAC: main-loop mask for the update rate of the IAC target",
+   "size": 1,
+   "category": "Idle"
+  },
+  "215E": {
+   "name": "IacRollSpeedHyst",
+   "desc": "Hysteresis on IdleRollSpeed and IacRollSpeedMax",
+   "size": 1,
+   "category": "Idle"
+  },
+  "215D": {
+   "name": "IacRollSpeedMax",
+   "desc": "Rolling IAC target applies up to this vehicle speed",
+   "size": 1,
+   "category": "Idle"
+  },
+  "2164": {
+   "name": "IacRollTargetAdder",
+   "desc": "Rolling: idle target plus this value",
+   "unit": "rpmw",
+   "size": 2,
+   "category": "Idle"
+  },
+  "1FC5": {
+   "name": "IacPsSwitchAdder",
+   "desc": "IAC addition while the power steering pressure switch is on (SwitchInputs2 bit 6; only with the switch fitted and no P0551)",
+   "size": 1,
+   "category": "Idle"
+  },
+  "20C6": {
+   "name": "IdleMapTargetMin",
+   "desc": "Lower limit of the idle MAP target IdleMapTarget",
+   "size": 1,
+   "category": "Idle"
+  },
+  "1DA7": {
+   "name": "IacCrankRpm",
+   "desc": "Engine rpm that ends the cranking IAC position (IacCrankCoolant) and starts IacRunUpCoolant",
+   "unit": "rpm32",
+   "size": 1,
+   "category": "Idle"
+  },
+  "216C": {
+   "name": "IdleStableRpmBand",
+   "desc": "Idle state flags: segment rpm within the idle target plus or minus this value",
+   "unit": "rpm32",
+   "category": "Idle",
+   "size": 1
+  },
+  "216A": {
+   "name": "IdleStableTimeMin",
+   "desc": "Idle state flags (IdleStateFlags): time since start above this value (also used by IdleMonitorEnable)",
+   "category": "Idle",
+   "size": 1
+  },
+  "216D": {
+   "name": "IacCoastMapMax",
+   "desc": "Coast IAC mode runs below this MAP",
+   "unit": "kpa",
+   "size": 1,
+   "category": "Idle"
+  },
+  "1DCE": {
+   "name": "IdleHotAirOn",
+   "desc": "Air temperature above which IdleTargetHotAirAdder applies",
+   "unit": "tempc",
+   "size": 1,
+   "category": "Idle"
+  },
+  "1DCD": {
+   "name": "IdleHotAirOff",
+   "desc": "Air temperature below which IdleTargetHotAirAdder stops (hysteresis)",
+   "unit": "tempc",
+   "size": 1,
+   "category": "Idle"
+  },
+  "0317": {
+   "name": "ThrottleClosedDefault",
+   "desc": "Closed-throttle value at reset and its upper bound",
+   "size": 1,
+   "category": "Sensors"
+  },
+  "2645": {
+   "name": "SegmentRpmConst2",
+   "desc": "Start value of the segment time pair SegmentTimePair2 (long word)",
+   "category": "Sensors",
+   "size": 4
+  },
+  "2649": {
+   "name": "SegmentRpmConst3",
+   "desc": "Start value of the segment time pair SegmentTimePair3 (long word)",
+   "category": "Sensors",
+   "size": 4
+  },
+  "3D8B": {
+   "name": "CoolantFaultValue",
+   "desc": "Coolant value used with a coolant sensor fault",
+   "unit": "tempc",
+   "category": "Sensors",
+   "size": 1
+  },
+  "3D8A": {
+   "name": "CoolantRawHigh",
+   "desc": "Coolant sensor raw value at or above which it counts as open (fault)",
+   "category": "Sensors",
+   "size": 1
+  },
+  "3D89": {
+   "name": "CoolantRawLow",
+   "desc": "Coolant sensor raw value below which it counts as shorted (fault)",
+   "category": "Sensors",
+   "size": 1
+  },
+  "3D32": {
+   "name": "AirTempFaultValue",
+   "desc": "Air temperature used with a sensor fault (otherwise coolant is used)",
+   "unit": "tempc",
+   "category": "Sensors",
+   "size": 1
+  },
+  "3D31": {
+   "name": "AirTempRawHigh",
+   "desc": "Air temperature sensor raw value at or above which it counts as open",
+   "category": "Sensors",
+   "size": 1
+  },
+  "3D30": {
+   "name": "AirTempRawLow",
+   "desc": "Air temperature sensor raw value below which it counts as shorted",
+   "category": "Sensors",
+   "size": 1
+  },
+  "3D86": {
+   "name": "AcSensorFaultValue",
+   "desc": "A/C sensor value used with a sensor fault",
+   "category": "A/C",
+   "size": 1
+  },
+  "3D82": {
+   "name": "AcSensorRawHigh",
+   "desc": "A/C sensor circuit check: raw value above this counts as open/high",
+   "category": "A/C",
+   "size": 1
+  },
+  "3D83": {
+   "name": "AcSensorRawLow",
+   "desc": "A/C sensor circuit check: raw value below this counts as shorted/low",
+   "category": "A/C",
+   "size": 1
+  },
+  "0362": {
+   "name": "MtvPeriod",
+   "desc": "Manifold tune valve: passes per prediction step (MtvPeriodCount; also the start value at reset and the time factor in MtvRateLookup)",
+   "category": "Other",
+   "size": 1
+  },
+  "13C0": {
+   "name": "PurgeDelayInit",
+   "desc": "Start value of the purge delay PurgeStartRamp (reset, PurgeEnable, PurgeReset)",
+   "category": "EVAP purge",
+   "size": 1
+  },
+  "3D34": {
+   "name": "FuelSenderReadTime",
+   "desc": "Time since start after which the fuel level sender ($0A92) is read for FuelLevelScaled",
+   "category": "Sensors",
+   "size": 1
+  },
+  "3D75": {
+   "name": "FlexTrimBand",
+   "desc": "Trim-based ethanol estimate with a flex sensor fault (EventCounters): short-term trim (bank 1 with O2ActiveFlags bit 3, else bank 2) beyond plus or minus this value counts",
+   "category": "Fuel",
+   "size": 1
+  },
+  "139D": {
+   "name": "PurgeCellRefMargin",
+   "desc": "Purge cell reference (PurgeCellRichCheck): margin added to the stored cells $8066/$8079 before compare",
+   "category": "EVAP purge",
+   "size": 1
+  },
+  "13CA": {
+   "name": "PurgeLearnRateMax",
+   "desc": "Purge vapor learning: upper limit of the learning rate",
+   "category": "EVAP purge",
+   "size": 1
+  },
+  "13D0": {
+   "name": "PurgeLearnRateTipMax",
+   "desc": "Purge vapour learning: upper limit of that increase",
+   "category": "EVAP purge",
+   "size": 1
+  },
+  "13DD": {
+   "name": "PurgeLearnTrimBandDown",
+   "desc": "Purge vapour learning: negative trim band (complemented / negated before the compare)",
+   "category": "EVAP purge",
+   "size": 1
+  },
+  "13DC": {
+   "name": "PurgeLearnTrimBandUp",
+   "desc": "Purge vapour learning: positive short-term trim at or below this value changes nothing",
+   "category": "EVAP purge",
+   "size": 1
+  },
+  "13D4": {
+   "name": "PurgeLearnTrimCount",
+   "desc": "Purge vapor learning: trim events before a step",
+   "category": "EVAP purge",
+   "size": 1
+  },
+  "13D7": {
+   "name": "PurgeLearnRampFull",
+   "desc": "Purge vapor learning: ramp at or above which the full step applies",
+   "category": "EVAP purge",
+   "size": 1
+  },
+  "13D5": {
+   "name": "PurgeLearnTrimCount2",
+   "desc": "Purge vapor learning: trim events before a step (second branch)",
+   "category": "EVAP purge",
+   "size": 1
+  },
+  "1399": {
+   "name": "PurgeLearnTrimMin",
+   "desc": "Purge vapor learning: short-term trim at or below this value (signed) marks the rich limit",
+   "category": "EVAP purge",
+   "size": 1
+  },
+  "13B6": {
+   "name": "PurgeLearnTime",
+   "desc": "Purge learning window length (PurgeLearnTimer)",
+   "category": "EVAP purge",
+   "size": 1
+  },
+  "13BA": {
+   "name": "PurgeTrimRichLimit",
+   "desc": "Purge learning: short-term trim limit on the rich side",
+   "category": "EVAP purge",
+   "size": 1
+  },
+  "13B5": {
+   "name": "PurgeRampOffIdle",
+   "desc": "Purge ramp (PurgeRampControl): when zero the ramp step is changed only with ThrottleState bit 7 set",
+   "category": "EVAP purge",
+   "size": 1
+  },
+  "13BD": {
+   "name": "PurgeLearnMask",
+   "desc": "Purge learning: main-loop mask (update rate)",
+   "category": "EVAP purge",
+   "size": 1
+  },
+  "22D1": {
+   "name": "SpeedCtlTapTime",
+   "desc": "Speed control: switch time (SpeedCtlTimer2) below which a press is a tap (also the post-tap hold SpeedCtlTapHold)",
+   "category": "Speed control",
+   "size": 1
+  },
+  "22C9": {
+   "name": "SpeedCtlSetSpeedMin",
+   "desc": "Speed control: lower limit of the set speed (no engagement below it)",
+   "category": "Speed control",
+   "size": 1
+  },
+  "22C8": {
+   "name": "SpeedCtlSetSpeedMax",
+   "desc": "Speed control (probable): upper limit of the set speed",
+   "category": "Speed control",
+   "size": 1
+  },
+  "22E1": {
+   "name": "SpeedCtlServoSplitSpeed",
+   "desc": "Speed control: set speed that selects the servo table at $8190 or $8191",
+   "category": "Speed control",
+   "size": 1
+  },
+  "22E9": {
+   "name": "SpeedCtlAdaptGainMin",
+   "desc": "Speed control gain adaptation: lower (signed) limit of the learned gains",
+   "category": "Speed control",
+   "size": 1
+  },
+  "22E8": {
+   "name": "SpeedCtlAdaptGainMax",
+   "desc": "Speed control gain adaptation: upper limit of the learned gains (SpeedCtlGainLow, SpeedCtlGainHigh)",
+   "category": "Speed control",
+   "size": 1
+  },
+  "3DCB": {
+   "name": "MapCheckVacuumMin",
+   "desc": "MAP checks: manifold vacuum limit (low altitude)",
+   "unit": "kpa",
+   "category": "Diagnostics",
+   "size": 1
+  },
+  "3DCA": {
+   "name": "MapCheckBaroMax",
+   "desc": "MAP checks: barometric pressure above which the high-altitude vacuum limit is not used",
+   "unit": "kpa",
+   "category": "Diagnostics",
+   "size": 1
+  },
+  "3DCC": {
+   "name": "MapCheckVacuumMinAlt",
+   "desc": "MAP checks: manifold vacuum limit (high altitude)",
+   "unit": "kpa",
+   "category": "Diagnostics",
+   "size": 1
+  },
+  "3DAA": {
+   "name": "MapRationalThrottleMax",
+   "desc": "MAP rationality (MapCircuitCheck, ReadMap): throttle opening below this value for the rpm/MAP check",
+   "category": "Diagnostics",
+   "size": 1
+  },
+  "3DA8": {
+   "name": "MapRawHighLimit",
+   "desc": "Raw MAP at or above this value is a high input (P0108; ReadMap, MapCircuitCheck)",
+   "category": "Sensors",
+   "size": 1
+  },
+  "3DA7": {
+   "name": "MapRawLowLimit",
+   "desc": "Raw MAP below this value is a low input (P0107; ReadMap, MapCircuitCheck, MapKeyOnCheck)",
+   "category": "Sensors",
+   "size": 1
+  },
+  "3D28": {
+   "name": "BusDataO2High",
+   "desc": "Diagnostic bus data (BusDataRequest): O2 raw reading above this value is reported as state $B1",
+   "category": "Diagnostics",
+   "size": 1
+  },
+  "3D29": {
+   "name": "BusDataO2Mid",
+   "desc": "Diagnostic bus data: O2 raw reading above this value (and not above BusDataO2High) is reported as $FF, otherwise $A0",
+   "category": "Diagnostics",
+   "size": 1
+  },
+  "51D6": {
+   "name": "AsdOffTimeWarm",
+   "desc": "ASD and fuel pump shut-off (AsdRelayControl): main-loop passes (Count3s:MainLoopCounter as a word, about 12 ms each) since reset, the first cam/crank sync or the engine start before ControlFlags943 bits 3-4 may be set (relays off), with coolant at or above 15 °C; without crank signal this is the key-on prime time",
+   "category": "Startup",
+   "size": 2
+  },
+  "0410": {
+   "name": "AcLaunchCutThrottle",
+   "desc": "A/C cut-out 2: throttle at or above this value",
+   "size": 1,
+   "category": "A/C"
+  },
+  "03A7": {
+   "name": "FanAcSensorStage3",
+   "desc": "Fan with A/C: A/C sensor at or above this value sets stage bit 3",
+   "category": "Cooling fan",
+   "size": 1
+  },
+  "03A8": {
+   "name": "FanAcSensorStage2",
+   "desc": "Fan with A/C: A/C sensor above this value sets stage bit 2",
+   "category": "Cooling fan",
+   "size": 1
+  },
+  "03A5": {
+   "name": "FanAcSensorStage1",
+   "desc": "Fan with A/C: A/C sensor at or above this value sets stage bit 1",
+   "category": "Cooling fan",
+   "size": 1
+  },
+  "03A6": {
+   "name": "FanAcSensorLow",
+   "desc": "Fan with A/C: A/C sensor at or below this value starts the low-pressure delay",
+   "category": "Cooling fan",
+   "size": 1
+  },
+  "03BA": {
+   "name": "FanStageDelay2",
+   "desc": "Fan stage change: shorter delay",
+   "category": "Cooling fan",
+   "size": 1
+  },
+  "0363": {
+   "name": "MtvRpmRateMax",
+   "desc": "Manifold tune valve: upper limit of the rpm change per period (word)",
+   "category": "Other",
+   "size": 2
+  },
+  "0356": {
+   "name": "MtvRpmLow",
+   "desc": "Manifold tune valve (MtvTiming): lower switch rpm (word; $FF00 = off)",
+   "unit": "rpmw",
+   "category": "Other",
+   "size": 2
+  },
+  "0358": {
+   "name": "MtvRpmHigh",
+   "desc": "Manifold tune valve: upper switch rpm (word)",
+   "unit": "rpmw",
+   "category": "Other",
+   "size": 2
+  },
+  "035A": {
+   "name": "MtvRpmRateMin",
+   "desc": "Manifold tune valve: rpm change per period (MtvRpmRate) at or above which the switch time is predicted",
+   "category": "Other",
+   "size": 2
+  },
+  "035C": {
+   "name": "MtvDelay1",
+   "desc": "Manifold tune valve: first actuator delay taken off the predicted switch time (word)",
+   "category": "Other",
+   "size": 2
+  },
+  "0360": {
+   "name": "MtvDelay3",
+   "desc": "Manifold tune valve: third actuator delay (word)",
+   "category": "Other",
+   "size": 2
+  },
+  "035E": {
+   "name": "MtvDelay2",
+   "desc": "Manifold tune valve: second actuator delay (word)",
+   "category": "Other",
+   "size": 2
+  },
+  "256A": {
+   "name": "O2HeaterTestTime",
+   "desc": "O2 heater monitor (run at key-off from CheckPowerDown): timer O2HeaterTimer (word) limit of the test",
+   "category": "Diagnostics",
+   "size": 2
+  },
+  "3D2D": {
+   "name": "O2NoActivityLowRaw",
+   "desc": "O2 no-activity check: a reading below this value for 40 counts marks the sensor inactive (also O2HeaterTest)",
+   "category": "Diagnostics",
+   "size": 1
+  },
+  "2530": {
+   "name": "O2MonSpeedMax",
+   "desc": "O2 sensor monitor at idle: vehicle speed at or below this value",
+   "category": "Diagnostics",
+   "size": 1
+  },
+  "2539": {
+   "name": "O2MonSensorReadyMin",
+   "desc": "O2 sensor monitor at idle: sensor ready counts (O2IdleA4E/O2SensorReady2) at or above this value",
+   "category": "Diagnostics",
+   "size": 1
+  },
+  "2561": {
+   "name": "O2MonWindowMax",
+   "desc": "O2 sensor monitor at idle: window count above which the test restarts (O2MonData2Step)",
+   "category": "Diagnostics",
+   "size": 1
+  },
+  "2562": {
+   "name": "O2MonWindowMin",
+   "desc": "O2 sensor monitor at idle: window count at or above which the switch counts are judged",
+   "category": "Diagnostics",
+   "size": 1
+  },
+  "26D5": {
+   "name": "MisfireHoldSpeedMin",
+   "desc": "Misfire hold-off (MisfireHoldSegRpm) applies above this vehicle speed",
+   "size": 1,
+   "category": "Diagnostics"
+  },
+  "26E8": {
+   "name": "MisfireCountLimitCat",
+   "desc": "Misfire counter limit (catalyst-damage level)",
+   "category": "Diagnostics",
+   "size": 1
+  },
+  "2955": {
+   "name": "LdpVacuumMin",
+   "desc": "EVAP leak test: manifold vacuum at or above this value for the test states",
+   "unit": "kpa",
+   "category": "EVAP purge",
+   "size": 1
+  },
+  "2957": {
+   "name": "LdpPumpOffTime",
+   "desc": "Leak detection pump: pump-off count (LdpPumpOffCount) per stroke",
+   "category": "EVAP purge",
+   "size": 1
+  },
+  "2960": {
+   "name": "LdpPumpTimeMin",
+   "desc": "Leak detection pump, pump-up state: state time limit after refuelling; also taken off the time-out count LdpPumpUpTimer per stroke window",
+   "category": "EVAP purge",
+   "size": 1
+  },
+  "2964": {
+   "name": "LdpSealedStrokeTime2",
+   "desc": "Leak detection pump, recheck state: stroke time at or above which the system holds pressure",
+   "category": "EVAP purge",
+   "size": 1
+  },
+  "2459": {
+   "name": "CamCrankWindow",
+   "desc": "Cam/crank relation monitor: window around the stored relation (CamCrankOffset)",
+   "category": "Diagnostics",
+   "size": 1
+  },
+  "2463": {
+   "name": "CamCrankHold",
+   "desc": "Cam/crank monitor: hold count (CamCrankHoldCount) set on a change",
+   "category": "Diagnostics",
+   "size": 1
+  },
+  "1CD2": {
+   "name": "KnockEventsMin",
+   "desc": "Knock learning: knock events (KnockEventCount) needed before a cylinder retard step",
+   "size": 1,
+   "category": "Knock"
+  },
+  "1CDB": {
+   "name": "KnockSignalMin",
+   "unit": "volt51"
+  },
+  "3DAC": {
+   "name": "KnockSignalMax",
+   "desc": "KnockSample sensor check: a filtered channel value at or above this, or below KnockSensorSignalMin, enters fault qualification (HwErrorFlags bit 6)",
+   "unit": "volt51"
+  },
+  "1CF6": {
+   "name": "KnockCylRetardMaxSteps",
+   "desc": "Per-cylinder knock retard: upper limit of the half-value (Temp4F2)",
+   "category": "Knock",
+   "size": 1
+  },
+  "1C71": {
+   "name": "KnockLearnRpmBand",
+   "desc": "Knock noise learning (KnockCylinderRetard): half width of the rpm band around each break point of KnockRpmSteps ($1C75), subtracted and added with saturation"
+  },
+  "0336": {
+   "name": "ObdMonitorMask",
+   "desc": "OBD-II monitor status: mask applied to the monitor flags ReadinessIncomplete (and sent as the supported monitors)",
+   "category": "Diagnostics",
+   "size": 1
   }
  },
  "special": {
