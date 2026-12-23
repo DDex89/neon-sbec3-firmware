@@ -1222,5 +1222,6 @@
  "018A": "IdleRpmErrorCount",
  "018B": "IdleRpmStableCount",
  "018E": "CoolantWarmupFailCount",
- "03A9": "AcClutchCycleWork"
+ "03A9": "AcClutchCycleWork",
+ "034E": "StartCoolantUnused"
 }

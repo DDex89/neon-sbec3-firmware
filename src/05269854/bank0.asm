@@ -1585,13 +1585,13 @@ MapFilterRiseCoolant:
         dc.b    $FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; BattTempHeatFactor ($0EE2): 2D table, 4 points, unsigned
-; Battery temperature model: factor on the excess above 110 against coolant (engine heat), into BattTempStored
+; ResetCoolantFuelInit ($0EE2): 2D table, 4 points, unsigned
+; At reset: ResetCoolantFuel against coolant; FinishFuelPulse scales the tip-in pulse (TipInTimer) with it, as in 05293190AC. Ported earlier as BattTempHeatFactor
 ; x: tempc, y: mult256 (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $0CF92
 ;---------------------------------------------------------------------------------------------------
-BattTempHeatFactor:
+ResetCoolantFuelInit:
         dc.b    4,$80                                    ; points, flags
         dc.b    99,96, 146,40, 177,16, 205,1             ; x, y
 
@@ -1770,13 +1770,13 @@ DecelLeanThrottleScale:
         dc.b    $FF,$FF,$FF,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; FlexEthanolScale ($0F9F): 2D table, 1 points, unsigned
-; Flex-fuel: ethanol content (FlexEthanol) to the scaled value FlexEthanolScaled used as table input
+; StartCoolantUnusedTable ($0F9F): 2D table, 1 points, unsigned
+; Looked up with the start coolant at reset; the result (StartCoolantUnused) is not read anywhere in this image. Ported earlier as FlexEthanolScale
 ; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: CoolantTemp
 ; Read at $0CFD6
 ;---------------------------------------------------------------------------------------------------
-FlexEthanolScale:
+StartCoolantUnusedTable:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,13                                   ; x, y
 
@@ -5402,13 +5402,13 @@ MisfireHoldSpeedMin:
         dc.b    $61,$7D,$26,$B4
 
 ;---------------------------------------------------------------------------------------------------
-; MisfireLoadScaleDrive ($26DA): 2D table, 5 points, unsigned
-; As MisfireLoadScale for MisfireThreshDrive
+; MisfireThreshRpm ($26DA): 2D table, 5 points, unsigned
+; Misfire threshold against the rpm column (MisfireRpmCol), used instead of the 3D threshold while MisfireFlags bit 5 is set; scaled and corrected for coolant like the others. Ported earlier as MisfireLoadScaleDrive (a load scale in 05293190AC)
 ; x: raw, y: pos256 (units: docs/en/calibration.md)
 ; Inputs: TBA
 ; Read at $19176
 ;---------------------------------------------------------------------------------------------------
-MisfireLoadScaleDrive:
+MisfireThreshRpm:
         dc.b    5,$80                                    ; points, flags
         dc.b    31,19, 47,15, 63,12, 78,11, 125,8        ; x, y
 
@@ -18894,7 +18894,7 @@ L0CF7C:
         BCS     L0CF8A
         BSET    >EngineStateFlags,Z,#$10                 ; bit 4: start fuel prime done, or hot restart (coolant at reset at or above HotRestartCoolantMin); read by CrankFuel
 L0CF8A:
-        LDX     #BattTempHeatFactor
+        LDX     #ResetCoolantFuelInit
         LDAA    >CoolantTemp,Z
         JSR     Lookup2D
         STAA    >ResetCoolantFuel,Z
@@ -18914,9 +18914,9 @@ L0CFBC:
         LDAA    >CoolantTemp,Z
         STAA    >StartCoolantTemp2,Z
         STAA    >StartCoolantTemp,Z
-        LDX     #FlexEthanolScale
+        LDX     #StartCoolantUnusedTable
         JSR     Lookup2D
-        STAA    $0334,Z
+        STAA    >StartCoolantUnused,Z
         LDX     #EgrStartDelayCoolant
         LDAA    >StartCoolantTemp2,Z
         JSR     Lookup2D

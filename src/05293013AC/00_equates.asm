@@ -1060,6 +1060,7 @@ Throttle         equ $0349        ; $F8349
 TpsFilterCoef    equ $034A        ; $F834A
 StartCoolantTemp equ $034B        ; $F834B
 CoolantTemp      equ $034D        ; $F834D
+StartCoolantUnused equ $034E        ; $F834E
 BatteryVoltsFiltered equ $034F        ; $F834F
 BatteryVolts     equ $0351        ; $F8351
 ChargeA54        equ $0352        ; $F8352

@@ -1151,5 +1151,6 @@
  "0154": "IdleRpmErrorCount",
  "0155": "IdleRpmStableCount",
  "0158": "CoolantWarmupFailCount",
- "038F": "AcClutchCycleWork"
+ "038F": "AcClutchCycleWork",
+ "0334": "StartCoolantUnused"
 }

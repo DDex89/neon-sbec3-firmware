@@ -29,6 +29,22 @@ cross-project documentation audit that stays there.
 
 ## Audits
 
+- [x] Ported names checked against the reference (2026-12-23, `tools/port_audit.py`): the use of every
+  name port.py carried into A, B, C and the 256 KiB images was compared with 05293190AC (operands
+  next to it, table input and result). Three mis-pairings on the 128 KiB images were renamed:
+  BattTempHeatFactor ($0EE2 A/05269854, $0EF5 B) is ResetCoolantFuelInit (feeds ResetCoolantFuel for
+  FinishFuelPulse); FlexEthanolScale ($0F9F, $0FB2) is StartCoolantUnusedTable (start coolant in, result
+  StartCoolantUnused never read); MisfireLoadScaleDrive ($26DA, $26FA, C $2950) is MisfireThreshRpm (a
+  threshold by rpm column while MisfireFlags bit 5 is set). On C the fan idle constants were shifted
+  by one: $04B0 FanIdleThrottleMax (was FanIdleRpmMax), $04B1 IacHotCoolantMin (also read by
+  IdleTargetControl), $04B3 FanIdleThrottleHyst, $04B4 FanIdleRpmMax (was IacHotCoolantMin), $04B5
+  FanIdleTimeMax with RAM $04C2 FanIdleTimer, $04B7 FanIdleSpeedMaxSet; and $0751 is
+  HotRestartCoolantMin (was FlexColdStartEthanolMin). Earlier finds of the same kind:
+  O2HeaterRunTimeMin on the voltage constant (A/B), ResetCoolantFuelInit on the EGR start delay table.
+  The other flags (A 30, B 41, C 31, 05269833AH 9, AI 2, 05032017AA 5) were reviewed as structural
+  differences: option bytes named by address, a different store target, an option-selected input or a
+  snapshot of the same value under another name.
+
 - [x] `research/audits/stock/stock_knock_foreground_audit.py` failed in `check_learning_case` on both ROMs
   after the CLR/CLRW core correction of 2026-12-19: only the two fault cases (FaultSet06, FaultSet0B)
   expected reads of all ten learned cells, which the fallback path clears with `CLR 0,X` ($1D134 /

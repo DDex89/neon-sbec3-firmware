@@ -512,19 +512,24 @@ FanStageDelay2:
         dc.b    $0F                                      ; Fan stage change: shorter delay
         dc.b    $E8,$E3,$E3,$DE,$E3,$DE,$E8,$E3,$E3,$DE,$E3,$DE,$58,$48,$00,$00
         dc.b    $FE,$FC,$FA,$F8
-FanIdleRpmMax:
-        dc.b    $4D                                      ; Fan at idle (FanIdleState): engine rpm below this value
-        dc.b    $F1
+FanIdleThrottleMax:
+        dc.b    $4D                                      ; Fan idle state (FanIdleState): throttle opening at or below this value (less FanIdleThrottleHyst once set)
+IacHotCoolantMin:
+        dc.b    $F1                                      ; Coolant above which the hot-engine IAC handling of IdleTargetControl applies
 FanIdleBusTempMax:
         dc.b    $7F                                      ; Fan at idle: with EquipmentFlags bit 5 (automatic) and the module message valid, bus temperature below this value
-        dc.b    $15
-IacHotCoolantMin:
-        dc.b    $6D                                      ; Coolant above which the hot-engine IAC handling of IdleTargetControl applies
-        dc.b    $05
+FanIdleThrottleHyst:
+        dc.b    $15                                      ; Fan idle state: throttle hysteresis while the idle state (FanFlags bit 3) is set
+FanIdleRpmMax:
+        dc.b    $6D                                      ; Fan at idle (FanIdleState): engine rpm below this value
+FanIdleTimeMax:
+        dc.b    $05                                      ; Fan idle state (FanIdleState): FanIdleTimer is loaded with this when the conditions fail and counted down once per 64 passes while they hold; the state ends at 0 (05293190AC counts up to its FanIdleTimeMax)
 FanIdleSpeedMax:
         dc.b    $18                                      ; Fan idle state: vehicle speed at or below this value to enter the state
-        dc.b    $28,$38,$A5,$A0,$CD,$07,$FF,$FE,$00,$FF,$08,$1C,$1E,$E3,$E3,$E8
-        dc.b    $00,$01,$01,$00
+FanIdleSpeedMaxSet:
+        dc.b    $28                                      ; Fan idle state: vehicle speed limit while the state is set
+        dc.b    $38,$A5,$A0,$CD,$07,$FF,$FE,$00,$FF,$08,$1C,$1E,$E3,$E3,$E8,$00
+        dc.b    $01,$01,$00
 
 ;---------------------------------------------------------------------------------------------------
 ; FanPwmCoolantRate ($04CB): 2D table, 4 points, signed
@@ -1088,8 +1093,8 @@ CrankCoolantFloor:
         dc.b    $69                                      ; Cranking fuel: CrankCoolant is raised to at least this value while the throttle is not closed
 CrankClearFloodThrottle:
         dc.b    $85                                      ; Cranking: throttle above this value clears the cranking pulse (clear flood)
-FlexColdStartEthanolMin:
-        dc.b    $58                                      ; Reset: FlexEthanol at or above this value with a cold engine sets the flex cold-start flag (FlexStartFlags bit 3)
+HotRestartCoolantMin:
+        dc.b    $58                                      ; Coolant at or above this at reset sets EngineStateFlags bit 4 (hot restart); CalcEngineRpm clears the bit below it. Ported earlier as FlexColdStartEthanolMin
         dc.b    $02,$84
 FuelEventColdOffset:
         dc.b    $70                                      ; Per-event fuel (FuelEventCalc): value minus 110 gives the cold correction step
@@ -6257,13 +6262,13 @@ MisfireCountLimitAlt:
         dc.b    $B4                                      ; Misfire counter limit while MisfireFlags3 bit 7 is clear
 
 ;---------------------------------------------------------------------------------------------------
-; MisfireLoadScaleDrive ($2950): 2D table, 5 points, unsigned
-; As MisfireLoadScale for MisfireThreshDrive
+; MisfireThreshRpm ($2950): 2D table, 5 points, unsigned
+; Misfire threshold against the rpm column (MisfireRpmCol), used instead of the 3D threshold while MisfireFlags bit 5 is set; scaled and corrected for coolant like the others. Ported earlier as MisfireLoadScaleDrive (a load scale in 05293190AC)
 ; x: raw, y: pos256 (units: docs/en/calibration.md)
 ; Inputs: TBA
 ; Read at $18E38
 ;---------------------------------------------------------------------------------------------------
-MisfireLoadScaleDrive:
+MisfireThreshRpm:
         dc.b    5,$80                                    ; points, flags
         dc.b    31,19, 47,15, 63,12, 78,11, 125,8        ; x, y
 
@@ -9133,7 +9138,7 @@ L04E9A:
         BCLR    >IdleFlags6,Z,#$02                       ; bit 1: gear-step idle air step applied (IdleTargetControl)
         BCLR    >IdleFlags,Z,#$0A                        ; bit 1: shift idle step applied (IacShiftStepApply)
         LDAA    <CoolantTemp,Z
-        CMPA    $04B1
+        CMPA    >IacHotCoolantMin
         BLS     L04EC2
         BCLR    <ControlFlagsC33,Z,#$44                  ; bit 6: hot-coolant idle step active (IdleTargetControl, IacShiftStepApply); read by spark trim and purge test; bit 2: hot-coolant idle state (cleared with bit 6); read by spark trim, purge test, fan PWM
 L04EC2:
@@ -12403,7 +12408,7 @@ L07260:
 L07264:
         JSR     DevPortInit
         LDAA    <CoolantTemp,Z
-        CMPA    >FlexColdStartEthanolMin
+        CMPA    >HotRestartCoolantMin
         BCS     L07274
         BSET    <EngineStateFlags,Z,#$10                 ; bit 4: start fuel prime done, or hot restart (coolant at reset at or above HotRestartCoolantMin); read by CrankFuel
 L07274:

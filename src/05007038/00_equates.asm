@@ -1687,6 +1687,7 @@ FanStageTimer    equ $04B9        ; $F84B9
 IdleTargetB02    equ $04BA        ; $F84BA
 FanB03           equ $04BB        ; $F84BB
 FanState         equ $04BC        ; $F84BC
+FanIdleTimer     equ $04C2        ; $F84C2
 FanWarmupCount   equ $04C3        ; $F84C3
 FanPwmDutyOut    equ $04C4        ; $F84C4
 FanPwmOffDelay   equ $04C5        ; $F84C5

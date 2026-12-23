@@ -230,6 +230,51 @@
    "size": 1,
    "unit": "raw",
    "category": "Diagnostics"
+  },
+  "04B0": {
+   "desc": "Fan idle state (FanIdleState): throttle opening at or below this value (less FanIdleThrottleHyst once set)",
+   "category": "Cooling fan",
+   "size": 1,
+   "name": "FanIdleThrottleMax"
+  },
+  "04B1": {
+   "desc": "Coolant above which the hot-engine IAC handling of IdleTargetControl applies",
+   "unit": "tempc",
+   "size": 1,
+   "category": "Idle",
+   "name": "IacHotCoolantMin"
+  },
+  "04B3": {
+   "desc": "Fan idle state: throttle hysteresis while the idle state (FanFlags bit 3) is set",
+   "category": "Cooling fan",
+   "size": 1,
+   "name": "FanIdleThrottleHyst"
+  },
+  "04B4": {
+   "desc": "Fan at idle (FanIdleState): engine rpm below this value",
+   "unit": "rpm32",
+   "category": "Cooling fan",
+   "size": 1,
+   "name": "FanIdleRpmMax"
+  },
+  "04B5": {
+   "desc": "Fan idle state (FanIdleState): FanIdleTimer is loaded with this when the conditions fail and counted down once per 64 passes while they hold; the state ends at 0 (05293190AC counts up to its FanIdleTimeMax)",
+   "category": "Cooling fan",
+   "size": 1,
+   "name": "FanIdleTimeMax"
+  },
+  "04B7": {
+   "desc": "Fan idle state: vehicle speed limit while the state is set",
+   "category": "Cooling fan",
+   "size": 1,
+   "name": "FanIdleSpeedMaxSet"
+  },
+  "0751": {
+   "desc": "Coolant at or above this at reset sets EngineStateFlags bit 4 (hot restart); CalcEngineRpm clears the bit below it. Ported earlier as FlexColdStartEthanolMin",
+   "unit": "tempc",
+   "category": "Startup",
+   "size": 1,
+   "name": "HotRestartCoolantMin"
   }
  },
  "tables": {
@@ -982,6 +1027,11 @@
    "x": "raw",
    "y": "raw",
    "auto": false
+  },
+  "2950": {
+   "name": "MisfireThreshRpm",
+   "category": "Misfire",
+   "desc": "Misfire threshold against the rpm column (MisfireRpmCol), used instead of the 3D threshold while MisfireFlags bit 5 is set; scaled and corrected for coolant like the others. Ported earlier as MisfireLoadScaleDrive (a load scale in 05293190AC)"
   }
  },
  "special": {

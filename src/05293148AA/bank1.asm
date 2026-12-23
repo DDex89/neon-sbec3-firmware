@@ -227,17 +227,17 @@ L10252:
 ;---------------------------------------------------------------------------------------------------
 FanIdleState:
         LDAA    <CoolantTemp,Z
-        CMPA    $04B1
-        BCC     L102CC
-        LDAA    <EngineRpm,Z
         CMPA    >IacHotCoolantMin
         BCC     L102CC
-        LDAA    >ThrottleAboveClosed,Z
+        LDAA    <EngineRpm,Z
         CMPA    >FanIdleRpmMax
+        BCC     L102CC
+        LDAA    >ThrottleAboveClosed,Z
+        CMPA    >FanIdleThrottleMax
         BCC     L10282
         BRCLR   >FanFlags,Z,#$08,L102CC                  ; bit 3: fan idle state: engine idling, idle timer counting (FanIdleState)
-        LDAA    >FanIdleRpmMax
-        SUBA    $04B3
+        LDAA    >FanIdleThrottleMax
+        SUBA    >FanIdleThrottleHyst
         CMPA    >ThrottleAboveClosed,Z
         BCC     L102CC
 L10282:
@@ -245,7 +245,7 @@ L10282:
         CMPA    <VehicleSpeed,Z
         BCC     L10298
         BRCLR   >FanFlags,Z,#$08,L102CC                  ; bit 3: fan idle state: engine idling, idle timer counting (FanIdleState)
-        LDAA    $04B7
+        LDAA    >FanIdleSpeedMaxSet
         CMPA    <VehicleSpeed,Z
         BCS     L102CC
 L10298:
@@ -255,11 +255,11 @@ L10298:
         CMPA    >FanIdleBusTempMax
         BCC     L102CC
 L102AE:
-        LDAA    $04C2,Z
+        LDAA    >FanIdleTimer,Z
         BEQ     L102C6
         BRCLR   >MainLoopPhaseMask,Z,#$20,L102C0         ; bit 5: one pass in 64 (about 766 ms)
         DECA
-        STAA    $04C2,Z
+        STAA    >FanIdleTimer,Z
 L102C0:
         BSET    >FanFlags,Z,#$08                         ; bit 3: fan idle state: engine idling, idle timer counting (FanIdleState)
         BRA     L102D8
@@ -268,8 +268,8 @@ L102C6:
         BRA     L102D8
 L102CC:
         BCLR    >FanFlags,Z,#$08                         ; bit 3: fan idle state: engine idling, idle timer counting (FanIdleState)
-        LDAA    $04B5
-        STAA    $04C2,Z
+        LDAA    >FanIdleTimeMax
+        STAA    >FanIdleTimer,Z
 L102D8:
         RTS
 
@@ -6234,7 +6234,7 @@ L14066:
         CLR     <EngineOffTime,Z
 L14072:
         LDAA    <CoolantTemp,Z
-        CMPA    >FlexColdStartEthanolMin
+        CMPA    >HotRestartCoolantMin
         BCC     L1407E
         BCLR    <EngineStateFlags,Z,#$10                 ; bit 4: start fuel prime done, or hot restart (coolant at reset at or above HotRestartCoolantMin); read by CrankFuel
 L1407E:
@@ -13479,7 +13479,7 @@ MisfireThreshold:
         LDAB    >MisfireRpmCol,Z
         BRCLR   >MisfireFlags,Z,#$20,L18E3E              ; bit 5: crankshaft change above the noise level while closed-loop monitoring allows it (MisfireTransient)
         TBA
-        LDX     #MisfireLoadScaleDrive
+        LDX     #MisfireThreshRpm
         JSR     Lookup2D
         BRA     L18E56
 L18E3E:

@@ -953,6 +953,21 @@
    "name": "EgrStartDelayCoolant",
    "category": "EGR",
    "desc": "EGR delay after start (EgrStartDelay, counted down once per 256 main loops) against start coolant; set at reset and when the engine starts. 05293190AC uses its own ResetCoolantFuelInit for cranking fuel"
+  },
+  "0EF5": {
+   "name": "ResetCoolantFuelInit",
+   "category": "Startup",
+   "desc": "At reset: ResetCoolantFuel against coolant; FinishFuelPulse scales the tip-in pulse (TipInTimer) with it, as in 05293190AC. Ported earlier as BattTempHeatFactor"
+  },
+  "0FB2": {
+   "name": "StartCoolantUnusedTable",
+   "category": "Startup",
+   "desc": "Looked up with the start coolant at reset; the result (StartCoolantUnused) is not read anywhere in this image. Ported earlier as FlexEthanolScale"
+  },
+  "26FA": {
+   "name": "MisfireThreshRpm",
+   "category": "Misfire",
+   "desc": "Misfire threshold against the rpm column (MisfireRpmCol), used instead of the 3D threshold while MisfireFlags bit 5 is set; scaled and corrected for coolant like the others. Ported earlier as MisfireLoadScaleDrive (a load scale in 05293190AC)"
   }
  },
  "scalars": {

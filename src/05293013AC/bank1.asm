@@ -18131,7 +18131,7 @@ MisfireThreshold:
         LDAB    >MisfireRpmCol,Z
         BRCLR   >MisfireFlags,Z,#$20,L1C1AA              ; bit 5: crankshaft change above the noise level while closed-loop monitoring allows it (MisfireTransient)
         TBA
-        LDX     #MisfireLoadScaleDrive
+        LDX     #MisfireThreshRpm
         JSR     Lookup2D
         BRA     L1C1C2
 L1C1AA:

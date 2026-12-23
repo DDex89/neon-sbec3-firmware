@@ -1295,5 +1295,6 @@
  "04DD": "FanBusTempPrev",
  "04DE": "FanBusTempRateTerm",
  "04DF": "FanBusTempSteps",
- "04E0": "FanBusTempSlope"
+ "04E0": "FanBusTempSlope",
+ "04C2": "FanIdleTimer"
 }

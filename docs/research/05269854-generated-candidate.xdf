@@ -14,16 +14,17 @@
   <CATEGORY index="0x4" name="Spark" />
   <CATEGORY index="0x5" name="Idle" />
   <CATEGORY index="0x6" name="Diagnostics" />
-  <CATEGORY index="0x7" name="Closed loop" />
-  <CATEGORY index="0x8" name="EVAP purge" />
-  <CATEGORY index="0x9" name="Knock" />
-  <CATEGORY index="0xA" name="Speed control" />
-  <CATEGORY index="0xB" name="Faults" />
-  <CATEGORY index="0xC" name="Startup" />
-  <CATEGORY index="0xD" name="Other" />
-  <CATEGORY index="0xE" name="Options" />
-  <CATEGORY index="0xF" name="Cooling fan" />
-  <CATEGORY index="0x10" name="A/C" />
+  <CATEGORY index="0x7" name="Startup" />
+  <CATEGORY index="0x8" name="Closed loop" />
+  <CATEGORY index="0x9" name="EVAP purge" />
+  <CATEGORY index="0xA" name="Knock" />
+  <CATEGORY index="0xB" name="Speed control" />
+  <CATEGORY index="0xC" name="Misfire" />
+  <CATEGORY index="0xD" name="Faults" />
+  <CATEGORY index="0xE" name="Other" />
+  <CATEGORY index="0xF" name="Options" />
+  <CATEGORY index="0x10" name="Cooling fan" />
+  <CATEGORY index="0x11" name="A/C" />
  </XDFHEADER>
  <XDFTABLE uniqueid="0x101" flags="0x0">
   <title>BaroUpdateMapOffset</title>
@@ -2900,9 +2901,9 @@
   </XDFAXIS>
  </XDFTABLE>
  <XDFTABLE uniqueid="0x14D" flags="0x0">
-  <title>BattTempHeatFactor</title>
-  <description>Battery temperature model: factor on the excess above 110 against coolant (engine heat), into BattTempStored $0EE2, 2D; inputs: CoolantTemp</description>
-  <CATEGORYMEM index="0" category="1" />
+  <title>ResetCoolantFuelInit</title>
+  <description>At reset: ResetCoolantFuel against coolant; FinishFuelPulse scales the tip-in pulse (TipInTimer) with it, as in 05293190AC. Ported earlier as BattTempHeatFactor $0EE2, 2D; inputs: CoolantTemp</description>
+  <CATEGORYMEM index="0" category="8" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -3372,9 +3373,9 @@
   </XDFAXIS>
  </XDFTABLE>
  <XDFTABLE uniqueid="0x15A" flags="0x0">
-  <title>FlexEthanolScale</title>
-  <description>Flex-fuel: ethanol content (FlexEthanol) to the scaled value FlexEthanolScaled used as table input $0F9F, 2D; inputs: CoolantTemp</description>
-  <CATEGORYMEM index="0" category="4" />
+  <title>StartCoolantUnusedTable</title>
+  <description>Looked up with the start coolant at reset; the result (StartCoolantUnused) is not read anywhere in this image. Ported earlier as FlexEthanolScale $0F9F, 2D; inputs: CoolantTemp</description>
+  <CATEGORYMEM index="0" category="8" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -4098,7 +4099,7 @@
  <XDFTABLE uniqueid="0x16D" flags="0x0">
   <title>O2StepScale</title>
   <description>Closed loop: trim step against the size of the O2 error Scratch3 (doubled while purge is active and duty is zero) $11C2, 2D; inputs: Scratch3</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="9" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -4134,7 +4135,7 @@
  <XDFTABLE uniqueid="0x16E" flags="0x0">
   <title>O2StartDelayCoolant</title>
   <description>Closed-loop entry (O2StartDelays): delay against coolant (plus $323D with an O2 fault flag) $11D6, 2D; inputs: CoolantTemp</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="9" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -4170,7 +4171,7 @@
  <XDFTABLE uniqueid="0x16F" flags="0x0">
   <title>O2OffsetLean1</title>
   <description>Upstream O2, bank 1, while the sensor reads lean: offset subtracted from the raw reading before O2VoltageScale (O2SwitchState stores it at $0A,X, O2UpTrim subtracts it), against the O2 offset timer ClosedLoop751 ($0542) (counts down once per 256 main loops, about 3.1 s, while a sensor is active); no offset once the timer is 0. Reached through the bank 1 O2 descriptor $8714 (+$20) $1204, 2D; inputs: ?</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="9" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -4206,7 +4207,7 @@
  <XDFTABLE uniqueid="0x170" flags="0x0">
   <title>O2OffsetRich1</title>
   <description>As O2OffsetLean1, while the sensor reads rich (descriptor $8714 +$22) $120C, 2D; inputs: ?</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="9" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -4242,7 +4243,7 @@
  <XDFTABLE uniqueid="0x171" flags="0x0">
   <title>O2OffsetLean2</title>
   <description>As O2OffsetLean1, bank 2 (descriptor $878C +$20); bank 2 is not fitted in these calibrations $1214, 2D; inputs: ?</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="9" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -4278,7 +4279,7 @@
  <XDFTABLE uniqueid="0x172" flags="0x0">
   <title>O2OffsetRich2</title>
   <description>As O2OffsetRich1, bank 2 (descriptor $878C +$22); bank 2 is not fitted in these calibrations $121C, 2D; inputs: ?</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="9" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -4314,7 +4315,7 @@
  <XDFTABLE uniqueid="0x173" flags="0x0">
   <title>O2StartTimerCoolant</title>
   <description>Reset (O2ResetStart, descriptor list $86CC): start value of the O2 start timer $0545 against StartCoolantTemp2; the timer counts down once per 256 main loops while a sensor is active and no other reader was found $1224, 2D; inputs: ?</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="9" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -4350,7 +4351,7 @@
  <XDFTABLE uniqueid="0x174" flags="0x0">
   <title>O2OffsetTimerCoolant</title>
   <description>Reset (O2ResetStart): start value of the O2 offset timer ClosedLoop751 ($0542) against StartCoolantTemp2; this timer is the input of O2OffsetLean1/Rich1/Lean2/Rich2 $122C, 2D; inputs: ?</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="9" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -4386,7 +4387,7 @@
  <XDFTABLE uniqueid="0x175" flags="0x0">
   <title>O2VoltageScale</title>
   <description>Upstream O2 sensor ADC counts to the value used by closed loop and its monitor $1270, 2D; inputs: LDAA IND8, X; O2UpBank1Raw</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="9" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -4422,7 +4423,7 @@
  <XDFTABLE uniqueid="0x176" flags="0x0">
   <title>O2DownDelayCoolant</title>
   <description>Reset (O2ResetStart): start value of O2DownDelay (downstream O2 enable delay, counted down once per 256 main loops at or above O2DownEnableCoolant) against StartCoolantTemp2 $1286, 2D; inputs: ?</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="9" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -4458,7 +4459,7 @@
  <XDFTABLE uniqueid="0x177" flags="0x0">
   <title>O2SlowDelayCoolant</title>
   <description>Reset (O2ResetStart): start value of O2SlowDelay (slow-term delay, counted down once per 256 main loops at or above O2SlowEnableCoolant) against StartCoolantTemp2 $128E, 2D; inputs: ?</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="9" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -4494,7 +4495,7 @@
  <XDFTABLE uniqueid="0x178" flags="0x0">
   <title>O2VoltageScale2</title>
   <description>Second copy of the O2 voltage scale (same values as O2VoltageScale) $12C8, 2D; inputs: LDAA IND8, X</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="9" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -4530,7 +4531,7 @@
  <XDFTABLE uniqueid="0x179" flags="0x0">
   <title>PurgeDutyClosed</title>
   <description>As PurgeDutyPart with the throttle closed when PurgeDutyAlt is not selected; same role as 05293190AC $1A7D $133E, 2D; inputs: #$FF; ?; TBA</description>
-  <CATEGORYMEM index="0" category="9" />
+  <CATEGORYMEM index="0" category="10" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -4566,7 +4567,7 @@
  <XDFTABLE uniqueid="0x17A" flags="0x0">
   <title>PurgeDutyPart</title>
   <description>Purge solenoid duty (PurgeDuty) against the purge command while the throttle is open (ThrottleState bit 7 set; PurgeRampControl); same role as 05293190AC $1A8F $1350, 2D; inputs: #$FF; ?; TBA</description>
-  <CATEGORYMEM index="0" category="9" />
+  <CATEGORYMEM index="0" category="10" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -4602,7 +4603,7 @@
  <XDFTABLE uniqueid="0x17B" flags="0x0">
   <title>PurgeDutyAlt</title>
   <description>As PurgeDutyClosed, selected with the throttle closed by Options0325 bit 2 (bit 3 while ThrottleState bit 0, idle, is set); same role as 05293190AC $1AA5 $1366, 2D; inputs: #$FF; ?; TBA</description>
-  <CATEGORYMEM index="0" category="9" />
+  <CATEGORYMEM index="0" category="10" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -4638,7 +4639,7 @@
  <XDFTABLE uniqueid="0x17C" flags="0x0">
   <title>PurgeCommandBase</title>
   <description>Purge command base against the purge ramp PurgeRamp, into Scratch0 (then scaled by learning and vacuum, into PurgeCommand) $1378, 2D; inputs: PurgeRamp</description>
-  <CATEGORYMEM index="0" category="9" />
+  <CATEGORYMEM index="0" category="10" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -4674,7 +4675,7 @@
  <XDFTABLE uniqueid="0x17D" flags="0x0">
   <title>PurgeCommandVacuum</title>
   <description>Factor on the purge command against manifold vacuum $13A1, 2D; inputs: ManifoldVacuum</description>
-  <CATEGORYMEM index="0" category="9" />
+  <CATEGORYMEM index="0" category="10" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -4710,7 +4711,7 @@
  <XDFTABLE uniqueid="0x17E" flags="0x0">
   <title>PurgeLearnUpPart</title>
   <description>Purge vapor learning, part throttle: step added to PurgeVaporPart when the short-term trim is above $1B2C $13DF, 2D; inputs: ShortTermTrim1</description>
-  <CATEGORYMEM index="0" category="9" />
+  <CATEGORYMEM index="0" category="10" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -4746,7 +4747,7 @@
  <XDFTABLE uniqueid="0x17F" flags="0x0">
   <title>PurgeLearnDownPart</title>
   <description>Purge vapor learning, part throttle: step subtracted from PurgeVaporPart when the trim is below −$1B2D $13EB, 2D; inputs: ShortTermTrim1</description>
-  <CATEGORYMEM index="0" category="9" />
+  <CATEGORYMEM index="0" category="10" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -4782,7 +4783,7 @@
  <XDFTABLE uniqueid="0x180" flags="0x0">
   <title>PurgeLearnUpClosed</title>
   <description>Purge vapor learning, closed throttle: step added to PurgeVaporClosed when the trim is above $1B2C $13F7, 2D; inputs: ShortTermTrim1</description>
-  <CATEGORYMEM index="0" category="9" />
+  <CATEGORYMEM index="0" category="10" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -4818,7 +4819,7 @@
  <XDFTABLE uniqueid="0x181" flags="0x0">
   <title>PurgeLearnDownClosed</title>
   <description>Purge vapor learning, closed throttle: step subtracted from PurgeVaporClosed when the trim is below −$1B2D $1403, 2D; inputs: ShortTermTrim1</description>
-  <CATEGORYMEM index="0" category="9" />
+  <CATEGORYMEM index="0" category="10" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -4854,7 +4855,7 @@
  <XDFTABLE uniqueid="0x182" flags="0x0">
   <title>PurgeFuelBase</title>
   <description>Purge vapor fuel correction base against MAP (rows) and rpm (columns, normalised lookup); multiplied by the learned vapor value PurgeVaporClosed $140F, 3Dn; inputs: result of Lookup2D</description>
-  <CATEGORYMEM index="0" category="9" />
+  <CATEGORYMEM index="0" category="10" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units>position 0-255</units>
    <indexcount>9</indexcount>
@@ -6904,7 +6905,7 @@
  <XDFTABLE uniqueid="0x1B8" flags="0x0">
   <title>KnockMapThresholdRpm</title>
   <description>A/B: MAP threshold versus EngineRpm; stored in KnockMapThreshold. Used by KnockSample, KnockLearn, KnockLearnUpdate and KnockCylinderRetard with consumer-specific equality behavior. $1C63, 2D; inputs: EngineRpm</description>
-  <CATEGORYMEM index="0" category="10" />
+  <CATEGORYMEM index="0" category="11" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -6979,7 +6980,7 @@
  <XDFTABLE uniqueid="0x1BA" flags="0x0">
   <title>KnockNoiseFilterWeightRpm</title>
   <description>A/B: old-sample coefficient for the learned background knock noise filter versus EngineRpm; stored in KnockNoiseFilterWeight. Complementary coefficient weights KnockSignal. Not a direct sampling-window duration. $1C7F, 2D; inputs: EngineRpm</description>
-  <CATEGORYMEM index="0" category="10" />
+  <CATEGORYMEM index="0" category="11" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -7015,7 +7016,7 @@
  <XDFTABLE uniqueid="0x1BB" flags="0x0">
   <title>KnockNoiseMin</title>
   <description>A/B: lower bound of learned background knock noise versus EngineRpm; stored in KnockNoiseLowerBound and used as the lower clamp in KnockCylinderRetard. $1C8B, 2D; inputs: EngineRpm</description>
-  <CATEGORYMEM index="0" category="10" />
+  <CATEGORYMEM index="0" category="11" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -7051,7 +7052,7 @@
  <XDFTABLE uniqueid="0x1BC" flags="0x0">
   <title>KnockNoiseMax</title>
   <description>A/B: upper bound of learned background knock noise versus EngineRpm; stored in KnockNoiseUpperBound and used as the upper clamp in KnockCylinderRetard. $1C97, 2D; inputs: EngineRpm</description>
-  <CATEGORYMEM index="0" category="10" />
+  <CATEGORYMEM index="0" category="11" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -7123,7 +7124,7 @@
  <XDFTABLE uniqueid="0x1BE" flags="0x0">
   <title>KnockRetardMaxMap</title>
   <description>KnockRetardMaxCalc: MAP-indexed retard limit when coolant &gt;= KnockCoolantMin and rpm &gt;= KnockRetardMaxRpmMin, and either throttle above closed &lt; KnockRetardMaxThrottle or rpm &gt;= KnockRetardMaxRpm2; otherwise zero or KnockRetardMaxLow. $1CB3, 2D; inputs: Map</description>
-  <CATEGORYMEM index="0" category="10" />
+  <CATEGORYMEM index="0" category="11" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -7159,7 +7160,7 @@
  <XDFTABLE uniqueid="0x1BF" flags="0x0">
   <title>KnockRetardStep</title>
   <description>Knock retard step against the knock signal above the threshold (KnockSignal minus KnockThresholdNow); the value is multiplied by KnockFirstStepFactor or KnockStepFactor $1CBC, 2D; inputs: KnockSignal</description>
-  <CATEGORYMEM index="0" category="10" />
+  <CATEGORYMEM index="0" category="11" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -7195,7 +7196,7 @@
  <XDFTABLE uniqueid="0x1C0" flags="0x0">
   <title>KnockLearnStepRpm</title>
   <description>Knock learning (KnockLearn): learned retard step against EngineRpm; a cell moves by at most this per learn event; with a knock sensor fault the cells get this value times $1CD6 / 256 $1CDC, 2D; inputs: EngineRpm</description>
-  <CATEGORYMEM index="0" category="10" />
+  <CATEGORYMEM index="0" category="11" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -10255,7 +10256,7 @@
  <XDFTABLE uniqueid="0x214" flags="0x0">
   <title>SpeedCtlUnderspeedTermAlt</title>
   <description>Speed control below the set speed: error term against the speed shortfall (set or resume speed minus VehicleSpeedRaw, /8), stored as a signed word at $00,Y; used with SpeedCtlFlags bit 7 set $2210, 2D; inputs: ?</description>
-  <CATEGORYMEM index="0" category="11" />
+  <CATEGORYMEM index="0" category="12" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -10291,7 +10292,7 @@
  <XDFTABLE uniqueid="0x215" flags="0x0">
   <title>SpeedCtlUnderspeedTerm</title>
   <description>As SpeedCtlUnderspeedTermAlt, with SpeedCtlFlags bit 7 clear $221C, 2D; inputs: ?</description>
-  <CATEGORYMEM index="0" category="11" />
+  <CATEGORYMEM index="0" category="12" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -10327,7 +10328,7 @@
  <XDFTABLE uniqueid="0x216" flags="0x0">
   <title>SpeedCtlErrorGain</title>
   <description>Servo step against the speed error (one of the error curves of SpeedCtlControl, by SpeedCtlState bits 2-3) $2228, 2D; inputs: TBA</description>
-  <CATEGORYMEM index="0" category="11" />
+  <CATEGORYMEM index="0" category="12" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -10363,7 +10364,7 @@
  <XDFTABLE uniqueid="0x217" flags="0x0">
   <title>SpeedCtlOverspeedTermAlt</title>
   <description>Speed control above the set speed: error term (negative) against the speed excess; used with SpeedCtlFlags bit 7 set $2234, 2D; inputs: ?</description>
-  <CATEGORYMEM index="0" category="11" />
+  <CATEGORYMEM index="0" category="12" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -10399,7 +10400,7 @@
  <XDFTABLE uniqueid="0x218" flags="0x0">
   <title>SpeedCtlOverspeedTerm</title>
   <description>As SpeedCtlOverspeedTermAlt, with SpeedCtlFlags bit 7 clear $223C, 2D; inputs: ?</description>
-  <CATEGORYMEM index="0" category="11" />
+  <CATEGORYMEM index="0" category="12" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -10435,7 +10436,7 @@
  <XDFTABLE uniqueid="0x219" flags="0x0">
   <title>SpeedCtlErrorGainResume</title>
   <description>CAL-UNITS-15: signed table selected by $0119 bit4, input derived from divided error with saturation; raw output, physical gain/time base unqualified. $2244, 2D; inputs: #$FF; TBA</description>
-  <CATEGORYMEM index="0" category="11" />
+  <CATEGORYMEM index="0" category="12" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -10471,7 +10472,7 @@
  <XDFTABLE uniqueid="0x21A" flags="0x0">
   <title>SpeedCtlVentPulse</title>
   <description>Vent pulse against the error term ($00,Y, signed, $80 = 0), multiplied by SpeedCtlVentErrorFactor (SpeedCtlSpeedError) $224E, 2D; inputs: ?</description>
-  <CATEGORYMEM index="0" category="11" />
+  <CATEGORYMEM index="0" category="12" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -10507,7 +10508,7 @@
  <XDFTABLE uniqueid="0x21B" flags="0x0">
   <title>SpeedCtlVentErrorFactor</title>
   <description>Vent pulse factor against the speed error (set speed minus VehicleSpeedRaw, signed, $80 = 0) (SpeedCtlSpeedError) $2256, 2D; inputs: ?</description>
-  <CATEGORYMEM index="0" category="11" />
+  <CATEGORYMEM index="0" category="12" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -10543,7 +10544,7 @@
  <XDFTABLE uniqueid="0x21C" flags="0x0">
   <title>SpeedCtlApplyPulse</title>
   <description>Apply pulse against the error term ($00,Y, signed, $80 = 0), multiplied by SpeedCtlApplyErrorFactor (SpeedCtlSpeedError); used at or above SpeedCtlApplyThrottleMin $225E, 2D; inputs: ?</description>
-  <CATEGORYMEM index="0" category="11" />
+  <CATEGORYMEM index="0" category="12" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -10579,7 +10580,7 @@
  <XDFTABLE uniqueid="0x21D" flags="0x0">
   <title>SpeedCtlApplyErrorFactor</title>
   <description>Apply pulse factor against the speed error (set speed minus VehicleSpeedRaw, signed, $80 = 0) (SpeedCtlSpeedError) $2266, 2D; inputs: ?</description>
-  <CATEGORYMEM index="0" category="11" />
+  <CATEGORYMEM index="0" category="12" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -10615,7 +10616,7 @@
  <XDFTABLE uniqueid="0x21E" flags="0x0">
   <title>SpeedCtlEngagePosAtx</title>
   <description>Speed control engage position against set speed (SpeedCtlEngageCalc). Families A and B have only this table and use it for every transmission (no EquipmentFlags test); the name is carried over from the automatic table of 05293190AC $2272, 2D; inputs: SpeedCtlSetSpeed</description>
-  <CATEGORYMEM index="0" category="11" />
+  <CATEGORYMEM index="0" category="12" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -10651,7 +10652,7 @@
  <XDFTABLE uniqueid="0x21F" flags="0x0">
   <title>SpeedCtlEngageBaro</title>
   <description>Factor on the engagement position against barometric pressure $227E, 2D; inputs: Baro</description>
-  <CATEGORYMEM index="0" category="11" />
+  <CATEGORYMEM index="0" category="12" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -10687,7 +10688,7 @@
  <XDFTABLE uniqueid="0x220" flags="0x0">
   <title>SpeedCtlEngageErrorAdder</title>
   <description>Correction of the engagement position against the speed error (set speed minus speed, centred on 128) $228C, 2D; inputs: SpeedCtlSetSpeed; #$80</description>
-  <CATEGORYMEM index="0" category="11" />
+  <CATEGORYMEM index="0" category="12" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -10723,7 +10724,7 @@
  <XDFTABLE uniqueid="0x221" flags="0x0">
   <title>SpeedCtlThrottleTerm</title>
   <description>Servo term against throttle above closed ($03,Y) $229E, 2D; inputs: Throttle</description>
-  <CATEGORYMEM index="0" category="11" />
+  <CATEGORYMEM index="0" category="12" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -10759,7 +10760,7 @@
  <XDFTABLE uniqueid="0x222" flags="0x0">
   <title>SpeedCtlSpeedTerm</title>
   <description>Servo term against raw vehicle speed ×8, added to SpeedCtlThrottleTerm $22A6, 2D; inputs: LDD</description>
-  <CATEGORYMEM index="0" category="11" />
+  <CATEGORYMEM index="0" category="12" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -10795,7 +10796,7 @@
  <XDFTABLE uniqueid="0x223" flags="0x0">
   <title>SpeedCtlCancelStep</title>
   <description>Step against speed plus 4 minus the set speed, when the set speed is replaced by the current speed $22AE, 2D; inputs: VehicleSpeed</description>
-  <CATEGORYMEM index="0" category="11" />
+  <CATEGORYMEM index="0" category="12" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -10831,7 +10832,7 @@
  <XDFTABLE uniqueid="0x224" flags="0x0">
   <title>SpeedCtlSpeedMin</title>
   <description>Limit against vehicle speed compared with the servo term Scratch1 (same role as 05293190AC $2C12, same code around the read) $22B6, 2D; inputs: VehicleSpeed</description>
-  <CATEGORYMEM index="0" category="11" />
+  <CATEGORYMEM index="0" category="12" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -10867,7 +10868,7 @@
  <XDFTABLE uniqueid="0x225" flags="0x0">
   <title>SpeedCtlOverrideThrottle</title>
   <description>Value SpeedCtlOverrideCmd against throttle above the level latched in SpeedCtlShiftThrottle (driver override) $22F3, 2D; inputs: ThrottleAboveClosed</description>
-  <CATEGORYMEM index="0" category="11" />
+  <CATEGORYMEM index="0" category="12" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -11488,9 +11489,9 @@
   </XDFAXIS>
  </XDFTABLE>
  <XDFTABLE uniqueid="0x236" flags="0x0">
-  <title>MisfireLoadScaleDrive</title>
-  <description>As MisfireLoadScale for MisfireThreshDrive $26DA, 2D; inputs: TBA</description>
-  <CATEGORYMEM index="0" category="7" />
+  <title>MisfireThreshRpm</title>
+  <description>Misfire threshold against the rpm column (MisfireRpmCol), used instead of the 3D threshold while MisfireFlags bit 5 is set; scaled and corrected for coolant like the others. Ported earlier as MisfireLoadScaleDrive (a load scale in 05293190AC) $26DA, 2D; inputs: TBA</description>
+  <CATEGORYMEM index="0" category="13" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -11866,7 +11867,7 @@
  <XDFTABLE uniqueid="0x23F" flags="0x0">
   <title>LdpPumpTimeByLevel</title>
   <description>Leak detection pump, pump-up state: state time limit (LdpStateTime) against fuel level $296F, 2D; inputs: FuelLevelScaled</description>
-  <CATEGORYMEM index="0" category="9" />
+  <CATEGORYMEM index="0" category="10" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -12723,7 +12724,7 @@
  <XDFTABLE uniqueid="0x252" flags="0x0">
   <title>FaultTable</title>
   <description>Fault attributes: id, trigger count, blink code, attributes, bit mask, byte offset, P-code (BCD), 2 spare bytes $3505</description>
-  <CATEGORYMEM index="0" category="12" />
+  <CATEGORYMEM index="0" category="14" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>10</indexcount>
@@ -13153,7 +13154,7 @@
  <XDFTABLE uniqueid="0x258" flags="0x0">
   <title>KnockSensorSignalMinRpm</title>
   <description>A/B: lower unsigned filtered knock-signal diagnostic threshold versus EngineRpm; stored in KnockSensorSignalMin. A filtered value below this or at/above KnockSignalMax enters fault qualification. Not a retard angle. $3DAD, 2D; inputs: EngineRpm</description>
-  <CATEGORYMEM index="0" category="10" />
+  <CATEGORYMEM index="0" category="11" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -13369,7 +13370,7 @@
  <XDFTABLE uniqueid="0x25E" flags="0x0">
   <title>ResetCoolantInit</title>
   <description>At reset: IdleRpmRefStart against start coolant temperature; read here with another input than in 05293190AC, so the x unit is not carried $4064, 2D; inputs: BatteryTemp; $39,Z; #$98</description>
-  <CATEGORYMEM index="0" category="13" />
+  <CATEGORYMEM index="0" category="8" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -13815,7 +13816,7 @@
  <XDFTABLE uniqueid="0x26A" flags="0x0">
   <title>PurgeFuelRpm</title>
   <description>CAL-SEMANTICS-13: relocated from 04887050 $42C2; byte-identical curve. EngineRpm high byte enters Lookup2D at $0F850, result staged at $01F0,Z for normalized $140F lookup. Source context and previous exact-ROM relocation evidence; physical behavior not separately tested. $42B6, 2D; inputs: EngineRpm</description>
-  <CATEGORYMEM index="0" category="9" />
+  <CATEGORYMEM index="0" category="10" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -13851,7 +13852,7 @@
  <XDFTABLE uniqueid="0x26B" flags="0x0">
   <title>PurgeFuelMapScale</title>
   <description>CAL-SEMANTICS-13: relocated from $42CC. MAP raw byte enters Lookup2D at $0F860, then supplies row input to Lookup3DNorm $140F. Reference kPa conversion not independently qualified for this ROM. $42C0, 2D; inputs: Map</description>
-  <CATEGORYMEM index="0" category="9" />
+  <CATEGORYMEM index="0" category="10" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -13959,7 +13960,7 @@
  <XDFTABLE uniqueid="0x26E" flags="0x0">
   <title>EventTimingLimit</title>
   <description>Output-compare set-up in the GPT IC1 interrupt: limit against SparkAdvanceD11 compared with RefPeriodLow $51E1, 2D; inputs: SparkAdvanceD11</description>
-  <CATEGORYMEM index="0" category="14" />
+  <CATEGORYMEM index="0" category="15" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
    <indexcount>1</indexcount>
@@ -14043,140 +14044,140 @@
  <XDFFLAG uniqueid="0x271" flags="0x0">
   <title>Options031D bit $01 Variant gate used by CcdTransmit L14B7A, QspiOutputStatus and diagnostic output tests</title>
   <description>Variant gate used by CcdTransmit L14B7A, QspiOutputStatus and diagnostic output tests; exact hardware meaning not established Stock ROM option $031D mask $01.</description>
-  <CATEGORYMEM index="0" category="15" />
+  <CATEGORYMEM index="0" category="16" />
   <EMBEDDEDDATA mmedaddress="0x31D" mmedelementsizebits="8" />
   <mask>0x01</mask>
  </XDFFLAG>
  <XDFFLAG uniqueid="0x272" flags="0x0">
   <title>Options031E bit $10 Second downstream oxygen channel configuration gate</title>
   <description>Second downstream oxygen channel configuration gate Stock ROM option $031E mask $10.</description>
-  <CATEGORYMEM index="0" category="15" />
+  <CATEGORYMEM index="0" category="16" />
   <EMBEDDEDDATA mmedaddress="0x31E" mmedelementsizebits="8" />
   <mask>0x10</mask>
  </XDFFLAG>
  <XDFFLAG uniqueid="0x273" flags="0x0">
   <title>Options031E bit $20 First downstream oxygen channel configuration gate</title>
   <description>First downstream oxygen channel configuration gate Stock ROM option $031E mask $20.</description>
-  <CATEGORYMEM index="0" category="15" />
+  <CATEGORYMEM index="0" category="16" />
   <EMBEDDEDDATA mmedaddress="0x31E" mmedelementsizebits="8" />
   <mask>0x20</mask>
  </XDFFLAG>
  <XDFFLAG uniqueid="0x274" flags="0x0">
   <title>Options031E bit $40 Second upstream oxygen channel configuration gate</title>
   <description>Second upstream oxygen channel configuration gate Stock ROM option $031E mask $40.</description>
-  <CATEGORYMEM index="0" category="15" />
+  <CATEGORYMEM index="0" category="16" />
   <EMBEDDEDDATA mmedaddress="0x31E" mmedelementsizebits="8" />
   <mask>0x40</mask>
  </XDFFLAG>
  <XDFFLAG uniqueid="0x275" flags="0x0">
   <title>Options031E bit $80 First upstream oxygen channel configuration gate</title>
   <description>First upstream oxygen channel configuration gate Stock ROM option $031E mask $80.</description>
-  <CATEGORYMEM index="0" category="15" />
+  <CATEGORYMEM index="0" category="16" />
   <EMBEDDEDDATA mmedaddress="0x31E" mmedelementsizebits="8" />
   <mask>0x80</mask>
  </XDFFLAG>
  <XDFFLAG uniqueid="0x276" flags="0x0">
   <title>Options0321 bit $20 GearStateUpdate selects L1187A when set</title>
   <description>GearStateUpdate selects L1187A when set; Options0324 bit 6 also selects this path Stock ROM option $0321 mask $20.</description>
-  <CATEGORYMEM index="0" category="15" />
+  <CATEGORYMEM index="0" category="16" />
   <EMBEDDEDDATA mmedaddress="0x321" mmedelementsizebits="8" />
   <mask>0x20</mask>
  </XDFFLAG>
  <XDFFLAG uniqueid="0x277" flags="0x0">
   <title>Options0323 bit $04 SurgeControl option gate</title>
   <description>SurgeControl option gate: clear bypasses selected path Stock ROM option $0323 mask $04.</description>
-  <CATEGORYMEM index="0" category="15" />
+  <CATEGORYMEM index="0" category="16" />
   <EMBEDDEDDATA mmedaddress="0x323" mmedelementsizebits="8" />
   <mask>0x04</mask>
  </XDFFLAG>
  <XDFFLAG uniqueid="0x278" flags="0x0">
   <title>Options0323 bit $08 FuelCutControl speed limiter option gate</title>
   <description>FuelCutControl speed limiter option gate Stock ROM option $0323 mask $08.</description>
-  <CATEGORYMEM index="0" category="15" />
+  <CATEGORYMEM index="0" category="16" />
   <EMBEDDEDDATA mmedaddress="0x323" mmedelementsizebits="8" />
   <mask>0x08</mask>
  </XDFFLAG>
  <XDFFLAG uniqueid="0x279" flags="0x0">
   <title>Options0323 bit $80 EventSparkControl and EventCorrections option gate</title>
   <description>EventSparkControl and EventCorrections option gate; clear bypasses option-gated event correction, not ordinary ignition Stock ROM option $0323 mask $80.</description>
-  <CATEGORYMEM index="0" category="15" />
+  <CATEGORYMEM index="0" category="16" />
   <EMBEDDEDDATA mmedaddress="0x323" mmedelementsizebits="8" />
   <mask>0x80</mask>
  </XDFFLAG>
  <XDFFLAG uniqueid="0x27A" flags="0x0">
   <title>Options0324 bit $01 Flex fuel option gate</title>
   <description>Flex fuel option gate; clear bypasses controlled shutdown flex write Stock ROM option $0324 mask $01.</description>
-  <CATEGORYMEM index="0" category="15" />
+  <CATEGORYMEM index="0" category="16" />
   <EMBEDDEDDATA mmedaddress="0x324" mmedelementsizebits="8" />
   <mask>0x01</mask>
  </XDFFLAG>
  <XDFFLAG uniqueid="0x27B" flags="0x0">
   <title>Options0324 bit $20 KnockEnrichment option gate</title>
   <description>KnockEnrichment option gate Stock ROM option $0324 mask $20.</description>
-  <CATEGORYMEM index="0" category="15" />
+  <CATEGORYMEM index="0" category="16" />
   <EMBEDDEDDATA mmedaddress="0x324" mmedelementsizebits="8" />
   <mask>0x20</mask>
  </XDFFLAG>
  <XDFFLAG uniqueid="0x27C" flags="0x0">
   <title>Options0324 bit $40 GearStateUpdate selects L1187A when set</title>
   <description>GearStateUpdate selects L1187A when set Stock ROM option $0324 mask $40.</description>
-  <CATEGORYMEM index="0" category="15" />
+  <CATEGORYMEM index="0" category="16" />
   <EMBEDDEDDATA mmedaddress="0x324" mmedelementsizebits="8" />
   <mask>0x40</mask>
  </XDFFLAG>
  <XDFFLAG uniqueid="0x27D" flags="0x0">
   <title>Options0325 bit $01 TipInSparkControl branch selector</title>
   <description>TipInSparkControl branch selector Stock ROM option $0325 mask $01.</description>
-  <CATEGORYMEM index="0" category="15" />
+  <CATEGORYMEM index="0" category="16" />
   <EMBEDDEDDATA mmedaddress="0x325" mmedelementsizebits="8" />
   <mask>0x01</mask>
  </XDFFLAG>
  <XDFFLAG uniqueid="0x27E" flags="0x0">
   <title>Options0325 bit $02 FinishFuelPulse branch selector</title>
   <description>FinishFuelPulse branch selector Stock ROM option $0325 mask $02.</description>
-  <CATEGORYMEM index="0" category="15" />
+  <CATEGORYMEM index="0" category="16" />
   <EMBEDDEDDATA mmedaddress="0x325" mmedelementsizebits="8" />
   <mask>0x02</mask>
  </XDFFLAG>
  <XDFFLAG uniqueid="0x27F" flags="0x0">
   <title>Options0325 bit $20 Manual-transmission bypass in GearStateUpdate and park-neutral monitors</title>
   <description>Manual-transmission bypass in GearStateUpdate and park-neutral monitors Stock ROM option $0325 mask $20.</description>
-  <CATEGORYMEM index="0" category="15" />
+  <CATEGORYMEM index="0" category="16" />
   <EMBEDDEDDATA mmedaddress="0x325" mmedelementsizebits="8" />
   <mask>0x20</mask>
  </XDFFLAG>
  <XDFFLAG uniqueid="0x280" flags="0x0">
   <title>Options0326 bit $01 FanRelayControl branch selector</title>
   <description>FanRelayControl branch selector Stock ROM option $0326 mask $01.</description>
-  <CATEGORYMEM index="0" category="15" />
+  <CATEGORYMEM index="0" category="16" />
   <EMBEDDEDDATA mmedaddress="0x326" mmedelementsizebits="8" />
   <mask>0x01</mask>
  </XDFFLAG>
  <XDFFLAG uniqueid="0x281" flags="0x0">
   <title>Options0326 bit $10 CamCrankRelation option gate</title>
   <description>CamCrankRelation option gate Stock ROM option $0326 mask $10.</description>
-  <CATEGORYMEM index="0" category="15" />
+  <CATEGORYMEM index="0" category="16" />
   <EMBEDDEDDATA mmedaddress="0x326" mmedelementsizebits="8" />
   <mask>0x10</mask>
  </XDFFLAG>
  <XDFFLAG uniqueid="0x282" flags="0x0">
   <title>Options0326 bit $20 O2CrossCheck option gate</title>
   <description>O2CrossCheck option gate Stock ROM option $0326 mask $20.</description>
-  <CATEGORYMEM index="0" category="15" />
+  <CATEGORYMEM index="0" category="16" />
   <EMBEDDEDDATA mmedaddress="0x326" mmedelementsizebits="8" />
   <mask>0x20</mask>
  </XDFFLAG>
  <XDFFLAG uniqueid="0x283" flags="0x0">
   <title>Options0326 bit $80 IdleFlareCheck skip option</title>
   <description>IdleFlareCheck skip option Stock ROM option $0326 mask $80.</description>
-  <CATEGORYMEM index="0" category="15" />
+  <CATEGORYMEM index="0" category="16" />
   <EMBEDDEDDATA mmedaddress="0x326" mmedelementsizebits="8" />
   <mask>0x80</mask>
  </XDFFLAG>
  <XDFCONSTANT uniqueid="0x284" flags="0x0">
   <title>Options0327</title>
   <description>Option byte: bit 0 selects the filtered learning of the idle MAP (IdleMapLoop) $0327</description>
-  <CATEGORYMEM index="0" category="15" />
+  <CATEGORYMEM index="0" category="16" />
   <EMBEDDEDDATA mmedaddress="0x327" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -14188,7 +14189,7 @@
  <XDFCONSTANT uniqueid="0x285" flags="0x0">
   <title>Options0328</title>
   <description>Option byte: enables the checks of the four fuel system monitors (two per monitor and bank) $0328</description>
-  <CATEGORYMEM index="0" category="15" />
+  <CATEGORYMEM index="0" category="16" />
   <EMBEDDEDDATA mmedaddress="0x328" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -14200,56 +14201,56 @@
  <XDFFLAG uniqueid="0x286" flags="0x0">
   <title>Options0329 bit $01 EgrMonitorTask option gate</title>
   <description>EgrMonitorTask option gate Stock ROM option $0329 mask $01.</description>
-  <CATEGORYMEM index="0" category="15" />
+  <CATEGORYMEM index="0" category="16" />
   <EMBEDDEDDATA mmedaddress="0x329" mmedelementsizebits="8" />
   <mask>0x01</mask>
  </XDFFLAG>
  <XDFFLAG uniqueid="0x287" flags="0x0">
   <title>Options0329 bit $02 O2HeaterMonitor option gate</title>
   <description>O2HeaterMonitor option gate Stock ROM option $0329 mask $02.</description>
-  <CATEGORYMEM index="0" category="15" />
+  <CATEGORYMEM index="0" category="16" />
   <EMBEDDEDDATA mmedaddress="0x329" mmedelementsizebits="8" />
   <mask>0x02</mask>
  </XDFFLAG>
  <XDFFLAG uniqueid="0x288" flags="0x0">
   <title>Options0329 bit $08 PurgeFlowTest option branch, also part of combined entry mask 28</title>
   <description>PurgeFlowTest option branch, also part of combined entry mask 28 Stock ROM option $0329 mask $08.</description>
-  <CATEGORYMEM index="0" category="15" />
+  <CATEGORYMEM index="0" category="16" />
   <EMBEDDEDDATA mmedaddress="0x329" mmedelementsizebits="8" />
   <mask>0x08</mask>
  </XDFFLAG>
  <XDFFLAG uniqueid="0x289" flags="0x0">
   <title>Options0329 bit $10 CatMonitorBank1 option gate</title>
   <description>CatMonitorBank1 option gate Stock ROM option $0329 mask $10.</description>
-  <CATEGORYMEM index="0" category="15" />
+  <CATEGORYMEM index="0" category="16" />
   <EMBEDDEDDATA mmedaddress="0x329" mmedelementsizebits="8" />
   <mask>0x10</mask>
  </XDFFLAG>
  <XDFFLAG uniqueid="0x28A" flags="0x0">
   <title>Options0329 bit $20 PurgeFlowTest option branch, also part of combined entry mask 28</title>
   <description>PurgeFlowTest option branch, also part of combined entry mask 28 Stock ROM option $0329 mask $20.</description>
-  <CATEGORYMEM index="0" category="15" />
+  <CATEGORYMEM index="0" category="16" />
   <EMBEDDEDDATA mmedaddress="0x329" mmedelementsizebits="8" />
   <mask>0x20</mask>
  </XDFFLAG>
  <XDFFLAG uniqueid="0x28B" flags="0x0">
   <title>Options032A bit $80 LdpMonitor, LdpCircuitCheck and OutputTestLdp option gate</title>
   <description>LdpMonitor, LdpCircuitCheck and OutputTestLdp option gate Stock ROM option $032A mask $80.</description>
-  <CATEGORYMEM index="0" category="15" />
+  <CATEGORYMEM index="0" category="16" />
   <EMBEDDEDDATA mmedaddress="0x32A" mmedelementsizebits="8" />
   <mask>0x80</mask>
  </XDFFLAG>
  <XDFFLAG uniqueid="0x28C" flags="0x0">
   <title>Options032B bit $40 PnSwitchMonitor and PnSwitchMonitor2 option gate</title>
   <description>PnSwitchMonitor and PnSwitchMonitor2 option gate Stock ROM option $032B mask $40.</description>
-  <CATEGORYMEM index="0" category="15" />
+  <CATEGORYMEM index="0" category="16" />
   <EMBEDDEDDATA mmedaddress="0x32B" mmedelementsizebits="8" />
   <mask>0x40</mask>
  </XDFFLAG>
  <XDFFLAG uniqueid="0x28D" flags="0x0">
   <title>Options032C bit $02 VssMonitor and BrakeSwitchMonitor option gate</title>
   <description>VssMonitor and BrakeSwitchMonitor option gate Stock ROM option $032C mask $02.</description>
-  <CATEGORYMEM index="0" category="15" />
+  <CATEGORYMEM index="0" category="16" />
   <EMBEDDEDDATA mmedaddress="0x32C" mmedelementsizebits="8" />
   <mask>0x02</mask>
  </XDFFLAG>
@@ -14268,7 +14269,7 @@
  <XDFCONSTANT uniqueid="0x28F" flags="0x0">
   <title>MtvRpmLow</title>
   <description>Manifold tune valve (MtvTiming): lower switch rpm (word; $FF00 = off) $0356</description>
-  <CATEGORYMEM index="0" category="14" />
+  <CATEGORYMEM index="0" category="15" />
   <EMBEDDEDDATA mmedaddress="0x356" mmedelementsizebits="16" mmedtypeflags="0x00" />
   <units>rpm</units>
   <decimalpl>0</decimalpl>
@@ -14280,7 +14281,7 @@
  <XDFCONSTANT uniqueid="0x290" flags="0x0">
   <title>MtvRpmHigh</title>
   <description>Manifold tune valve: upper switch rpm (word) $0358</description>
-  <CATEGORYMEM index="0" category="14" />
+  <CATEGORYMEM index="0" category="15" />
   <EMBEDDEDDATA mmedaddress="0x358" mmedelementsizebits="16" mmedtypeflags="0x00" />
   <units>rpm</units>
   <decimalpl>0</decimalpl>
@@ -14292,7 +14293,7 @@
  <XDFCONSTANT uniqueid="0x291" flags="0x0">
   <title>MtvRpmRateMin</title>
   <description>Manifold tune valve: rpm change per period (MtvRpmRate) at or above which the switch time is predicted $035A</description>
-  <CATEGORYMEM index="0" category="14" />
+  <CATEGORYMEM index="0" category="15" />
   <EMBEDDEDDATA mmedaddress="0x35A" mmedelementsizebits="16" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -14304,7 +14305,7 @@
  <XDFCONSTANT uniqueid="0x292" flags="0x0">
   <title>MtvDelay1</title>
   <description>Manifold tune valve: first actuator delay taken off the predicted switch time (word) $035C</description>
-  <CATEGORYMEM index="0" category="14" />
+  <CATEGORYMEM index="0" category="15" />
   <EMBEDDEDDATA mmedaddress="0x35C" mmedelementsizebits="16" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -14316,7 +14317,7 @@
  <XDFCONSTANT uniqueid="0x293" flags="0x0">
   <title>MtvDelay2</title>
   <description>Manifold tune valve: second actuator delay (word) $035E</description>
-  <CATEGORYMEM index="0" category="14" />
+  <CATEGORYMEM index="0" category="15" />
   <EMBEDDEDDATA mmedaddress="0x35E" mmedelementsizebits="16" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -14328,7 +14329,7 @@
  <XDFCONSTANT uniqueid="0x294" flags="0x0">
   <title>MtvDelay3</title>
   <description>Manifold tune valve: third actuator delay (word) $0360</description>
-  <CATEGORYMEM index="0" category="14" />
+  <CATEGORYMEM index="0" category="15" />
   <EMBEDDEDDATA mmedaddress="0x360" mmedelementsizebits="16" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -14340,7 +14341,7 @@
  <XDFCONSTANT uniqueid="0x295" flags="0x0">
   <title>MtvPeriod</title>
   <description>Manifold tune valve: passes per prediction step (MtvPeriodCount; also the start value at reset and the time factor in MtvRateLookup) $0362</description>
-  <CATEGORYMEM index="0" category="14" />
+  <CATEGORYMEM index="0" category="15" />
   <EMBEDDEDDATA mmedaddress="0x362" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -14352,7 +14353,7 @@
  <XDFCONSTANT uniqueid="0x296" flags="0x0">
   <title>MtvRpmRateMax</title>
   <description>Manifold tune valve: upper limit of the rpm change per period (word) $0363</description>
-  <CATEGORYMEM index="0" category="14" />
+  <CATEGORYMEM index="0" category="15" />
   <EMBEDDEDDATA mmedaddress="0x363" mmedelementsizebits="16" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -14364,7 +14365,7 @@
  <XDFCONSTANT uniqueid="0x297" flags="0x0">
   <title>MtvCoolantMin</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Manifold tune valve: coolant at or above this value (at WOT) for the rpm switching; exact stock bytes 6E. Source-qualified; no changed calibration or physical measurement. $0365</description>
-  <CATEGORYMEM index="0" category="14" />
+  <CATEGORYMEM index="0" category="15" />
   <EMBEDDEDDATA mmedaddress="0x365" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>deg C</units>
   <decimalpl>0</decimalpl>
@@ -14376,7 +14377,7 @@
  <XDFCONSTANT uniqueid="0x298" flags="0x0">
   <title>FanAcSensorStage1</title>
   <description>Fan with A/C: A/C sensor at or above this value sets stage bit 1 $03A5</description>
-  <CATEGORYMEM index="0" category="16" />
+  <CATEGORYMEM index="0" category="17" />
   <EMBEDDEDDATA mmedaddress="0x3A5" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -14388,7 +14389,7 @@
  <XDFCONSTANT uniqueid="0x299" flags="0x0">
   <title>FanAcSensorLow</title>
   <description>Fan with A/C: A/C sensor at or below this value starts the low-pressure delay $03A6</description>
-  <CATEGORYMEM index="0" category="16" />
+  <CATEGORYMEM index="0" category="17" />
   <EMBEDDEDDATA mmedaddress="0x3A6" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -14400,7 +14401,7 @@
  <XDFCONSTANT uniqueid="0x29A" flags="0x0">
   <title>FanAcSensorStage3</title>
   <description>Fan with A/C: A/C sensor at or above this value sets stage bit 3 $03A7</description>
-  <CATEGORYMEM index="0" category="16" />
+  <CATEGORYMEM index="0" category="17" />
   <EMBEDDEDDATA mmedaddress="0x3A7" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -14412,7 +14413,7 @@
  <XDFCONSTANT uniqueid="0x29B" flags="0x0">
   <title>FanAcSensorStage2</title>
   <description>Fan with A/C: A/C sensor above this value sets stage bit 2 $03A8</description>
-  <CATEGORYMEM index="0" category="16" />
+  <CATEGORYMEM index="0" category="17" />
   <EMBEDDEDDATA mmedaddress="0x3A8" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -14424,7 +14425,7 @@
  <XDFCONSTANT uniqueid="0x29C" flags="0x0">
   <title>FanStageDelay2</title>
   <description>Fan stage change: shorter delay $03BA</description>
-  <CATEGORYMEM index="0" category="16" />
+  <CATEGORYMEM index="0" category="17" />
   <EMBEDDEDDATA mmedaddress="0x3BA" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -14448,7 +14449,7 @@
  <XDFCONSTANT uniqueid="0x29E" flags="0x0">
   <title>FanIdleRpmMax</title>
   <description>CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Fan at idle (FanIdleState): engine rpm below this value; exact stock bytes 6D. Source-qualified; no changed calibration or physical measurement. $03D3</description>
-  <CATEGORYMEM index="0" category="16" />
+  <CATEGORYMEM index="0" category="17" />
   <EMBEDDEDDATA mmedaddress="0x3D3" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>rpm</units>
   <decimalpl>0</decimalpl>
@@ -14472,7 +14473,7 @@
  <XDFCONSTANT uniqueid="0x2A0" flags="0x0">
   <title>AcRelayRpmLow</title>
   <description>A/C (AcCutLogic, IdleTargetControl): engine rpm (word) below which the clutch relay is switched on again (ControlFlags943 bit 0 cleared) while the A/C is on (AcFlags bit 7 clear), and below which (SegmentRpm) the idle code applies the A/C idle air step; $FF00 = always below $0404</description>
-  <CATEGORYMEM index="0" category="17" />
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x404" mmedelementsizebits="16" mmedtypeflags="0x00" />
   <units>rpm</units>
   <decimalpl>0</decimalpl>
@@ -14484,7 +14485,7 @@
  <XDFCONSTANT uniqueid="0x2A1" flags="0x0">
   <title>AcWotCutThrottle</title>
   <description>A/C cut-out 1 (AcCutLogic): ThrottleAboveClosed at or above this cuts the A/C for AcWotCutTime $0406</description>
-  <CATEGORYMEM index="0" category="17" />
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x406" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -14508,7 +14509,7 @@
  <XDFCONSTANT uniqueid="0x2A3" flags="0x0">
   <title>AcWotCutThrottleHyst</title>
   <description>A/C cut-out 1: the cut holds until ThrottleAboveClosed falls below AcWotCutThrottle minus this $0409</description>
-  <CATEGORYMEM index="0" category="17" />
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x409" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -14520,7 +14521,7 @@
  <XDFCONSTANT uniqueid="0x2A4" flags="0x0">
   <title>AcCutCoolantHot</title>
   <description>A/C cut (AcCutLogic, Options0321 bit 3 set): coolant above this cuts the A/C $040A</description>
-  <CATEGORYMEM index="0" category="17" />
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x40A" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>deg C</units>
   <decimalpl>0</decimalpl>
@@ -14532,7 +14533,7 @@
  <XDFCONSTANT uniqueid="0x2A5" flags="0x0">
   <title>AcPressureHighCut</title>
   <description>A/C clutch (AcClutchControl): A/C sensor at or above this value cuts the clutch (high pressure); also used by the IAC A/C logic $040D</description>
-  <CATEGORYMEM index="0" category="17" />
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x40D" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -14544,7 +14545,7 @@
  <XDFCONSTANT uniqueid="0x2A6" flags="0x0">
   <title>AcCutCoolantMin</title>
   <description>A/C cut-outs 1 and 2 (AcCutLogic) run only with coolant above this (or IdleAcFlags bit 2 set) $040F</description>
-  <CATEGORYMEM index="0" category="17" />
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x40F" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>deg C</units>
   <decimalpl>0</decimalpl>
@@ -14556,7 +14557,7 @@
  <XDFCONSTANT uniqueid="0x2A7" flags="0x0">
   <title>AcLaunchCutThrottle</title>
   <description>A/C cut-out 2: throttle at or above this value $0410</description>
-  <CATEGORYMEM index="0" category="17" />
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x410" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -14568,7 +14569,7 @@
  <XDFCONSTANT uniqueid="0x2A8" flags="0x0">
   <title>AcLaunchCutRpmMax</title>
   <description>CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: A/C cut-out 2: below this engine rpm; exact stock bytes 5E. Source-qualified; no changed calibration or physical measurement. $0411</description>
-  <CATEGORYMEM index="0" category="17" />
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x411" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>rpm</units>
   <decimalpl>0</decimalpl>
@@ -14580,7 +14581,7 @@
  <XDFCONSTANT uniqueid="0x2A9" flags="0x0">
   <title>AcLaunchCutTime</title>
   <description>A/C cut-out 2: length of the cut, in steps of one pass in 64 (about 766 ms) $0412</description>
-  <CATEGORYMEM index="0" category="17" />
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x412" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -14592,7 +14593,7 @@
  <XDFCONSTANT uniqueid="0x2AA" flags="0x0">
   <title>AcLaunchCutThrottleHyst</title>
   <description>A/C cut-out 2: the cut holds while ThrottleAboveClosed is above AcLaunchCutThrottle minus this $0413</description>
-  <CATEGORYMEM index="0" category="17" />
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x413" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -14604,7 +14605,7 @@
  <XDFCONSTANT uniqueid="0x2AB" flags="0x0">
   <title>AcWotCutTime</title>
   <description>A/C cut-out 1: length of the cut, in steps of one pass in 64 (about 766 ms) $0414</description>
-  <CATEGORYMEM index="0" category="17" />
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x414" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -14616,7 +14617,7 @@
  <XDFCONSTANT uniqueid="0x2AC" flags="0x0">
   <title>AcLaunchCutSpeedEnd</title>
   <description>A/C cut-out 2: the cut holds while vehicle speed is below this $0416</description>
-  <CATEGORYMEM index="0" category="17" />
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x416" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -14724,7 +14725,7 @@
  <XDFCONSTANT uniqueid="0x2B5" flags="0x0">
   <title>RunPeriodOn</title>
   <description>Crank ISR (Isr_GPT_IC1): reference period (RefPeriod, word) below which the engine counts as running $052F</description>
-  <CATEGORYMEM index="0" category="13" />
+  <CATEGORYMEM index="0" category="8" />
   <EMBEDDEDDATA mmedaddress="0x52F" mmedelementsizebits="16" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -14736,7 +14737,7 @@
  <XDFCONSTANT uniqueid="0x2B6" flags="0x0">
   <title>RunPeriodOff</title>
   <description>Crank ISR: reference period at or above which the engine counts as stopped $0531</description>
-  <CATEGORYMEM index="0" category="13" />
+  <CATEGORYMEM index="0" category="8" />
   <EMBEDDEDDATA mmedaddress="0x531" mmedelementsizebits="16" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -14760,7 +14761,7 @@
  <XDFCONSTANT uniqueid="0x2B8" flags="0x0">
   <title>HotRestartCoolantMin</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Coolant at or above which EngineStateFlags bit 4 (warm engine for the per-event fuel) sets; exact stock bytes 58. Source-qualified; no changed calibration or physical measurement. $0541</description>
-  <CATEGORYMEM index="0" category="13" />
+  <CATEGORYMEM index="0" category="8" />
   <EMBEDDEDDATA mmedaddress="0x541" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>deg C</units>
   <decimalpl>0</decimalpl>
@@ -14808,7 +14809,7 @@
  <XDFCONSTANT uniqueid="0x2BC" flags="0x0">
   <title>HotStartCoolantMin</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Reset: coolant at or above this value (with air at or above HotStartAirMin) sets StartFlags bit 3; exact stock bytes FF. Source-qualified; no changed calibration or physical measurement. $0658</description>
-  <CATEGORYMEM index="0" category="13" />
+  <CATEGORYMEM index="0" category="8" />
   <EMBEDDEDDATA mmedaddress="0x658" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>deg C</units>
   <decimalpl>0</decimalpl>
@@ -14820,7 +14821,7 @@
  <XDFCONSTANT uniqueid="0x2BD" flags="0x0">
   <title>HotStartAirMin</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Reset: air temperature at or above this value for StartFlags bit 3; exact stock bytes FF. Source-qualified; no changed calibration or physical measurement. $0659</description>
-  <CATEGORYMEM index="0" category="13" />
+  <CATEGORYMEM index="0" category="8" />
   <EMBEDDEDDATA mmedaddress="0x659" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>deg C</units>
   <decimalpl>0</decimalpl>
@@ -14916,7 +14917,7 @@
  <XDFCONSTANT uniqueid="0x2C5" flags="0x0">
   <title>O2FlexEthanolMin</title>
   <description>Closed loop: ethanol content below which FuelModeFlags2 bit 2 is set (flex fuel) $070A</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="9" />
   <EMBEDDEDDATA mmedaddress="0x70A" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15024,7 +15025,7 @@
  <XDFCONSTANT uniqueid="0x2CE" flags="0x0">
   <title>KnockFuelMax</title>
   <description>Knock enrichment: upper limit of the enrichment KnockFuel $0F59</description>
-  <CATEGORYMEM index="0" category="10" />
+  <CATEGORYMEM index="0" category="11" />
   <EMBEDDEDDATA mmedaddress="0xF59" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15036,7 +15037,7 @@
  <XDFCONSTANT uniqueid="0x2CF" flags="0x0">
   <title>KnockFuelCoolantMin</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Knock enrichment: runs at or above this coolant temperature; exact stock bytes FF. Source-qualified; no changed calibration or physical measurement. $0F5B</description>
-  <CATEGORYMEM index="0" category="10" />
+  <CATEGORYMEM index="0" category="11" />
   <EMBEDDEDDATA mmedaddress="0xF5B" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>deg C</units>
   <decimalpl>0</decimalpl>
@@ -15120,7 +15121,7 @@
  <XDFCONSTANT uniqueid="0x2D6" flags="0x0">
   <title>O2WarmDelayCoolant</title>
   <description>Coolant at or above which the warm delay O2WarmDelay counts down (below it the delay is reloaded with O2DelayWarm) $11AA</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="9" />
   <EMBEDDEDDATA mmedaddress="0x11AA" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>deg C</units>
   <decimalpl>0</decimalpl>
@@ -15132,7 +15133,7 @@
  <XDFCONSTANT uniqueid="0x2D7" flags="0x0">
   <title>O2DelayWarm</title>
   <description>Closed-loop entry delay when warm $11AC</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="9" />
   <EMBEDDEDDATA mmedaddress="0x11AC" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15144,7 +15145,7 @@
  <XDFCONSTANT uniqueid="0x2D8" flags="0x0">
   <title>O2DelayCoolantMax</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Closed loop: below this coolant the entry delay O2DelayCold is used; exact stock bytes CD. Source-qualified; no changed calibration or physical measurement. $11AD</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="9" />
   <EMBEDDEDDATA mmedaddress="0x11AD" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>deg C</units>
   <decimalpl>0</decimalpl>
@@ -15156,7 +15157,7 @@
  <XDFCONSTANT uniqueid="0x2D9" flags="0x0">
   <title>O2IdleRpmMargin</title>
   <description>Closed loop: rpm within idle target plus this margin counts as idle (bit Options0339 bit 7) $11B6</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="9" />
   <EMBEDDEDDATA mmedaddress="0x11B6" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>rpm</units>
   <decimalpl>0</decimalpl>
@@ -15168,7 +15169,7 @@
  <XDFCONSTANT uniqueid="0x2DA" flags="0x0">
   <title>O2IdleSpeedMax</title>
   <description>Closed loop: vehicle speed below which the idle cell is used $11B7</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="9" />
   <EMBEDDEDDATA mmedaddress="0x11B7" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15192,7 +15193,7 @@
  <XDFCONSTANT uniqueid="0x2DC" flags="0x0">
   <title>O2CellResetTrimMax</title>
   <description>Cell reset: the short-term trim is cleared while it is not above this value $11BA</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="9" />
   <EMBEDDEDDATA mmedaddress="0x11BA" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15204,7 +15205,7 @@
  <XDFCONSTANT uniqueid="0x2DD" flags="0x0">
   <title>O2MapMin</title>
   <description>Closed loop and the fuel system monitor: MAP at or above this value $11CF</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="9" />
   <EMBEDDEDDATA mmedaddress="0x11CF" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>kPa</units>
   <decimalpl>1</decimalpl>
@@ -15216,7 +15217,7 @@
  <XDFCONSTANT uniqueid="0x2DE" flags="0x0">
   <title>O2PulseWidthMin</title>
   <description>Closed-loop timing: fuel pulse widths (FuelPulseBank1/FuelPulseBank2, word) at or above this value for closed-loop entry $11D2</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="9" />
   <EMBEDDEDDATA mmedaddress="0x11D2" mmedelementsizebits="16" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15228,7 +15229,7 @@
  <XDFCONSTANT uniqueid="0x2DF" flags="0x0">
   <title>O2AdaptMax</title>
   <description>Long-term adaptive value (O2AdaptValue1, O2AdaptValue2) upper limit (signed); at the limit the fuel system monitor counts $11D4</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="9" />
   <EMBEDDEDDATA mmedaddress="0x11D4" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15240,7 +15241,7 @@
  <XDFCONSTANT uniqueid="0x2E0" flags="0x0">
   <title>O2AdaptMin</title>
   <description>Long-term adaptive value lower limit (signed) $11D5</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="9" />
   <EMBEDDEDDATA mmedaddress="0x11D5" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15264,7 +15265,7 @@
  <XDFCONSTANT uniqueid="0x2E2" flags="0x0">
   <title>O2ColdStartCoolant</title>
   <description>Closed loop: start coolant below which the cold-start delay additions apply $11E7</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="9" />
   <EMBEDDEDDATA mmedaddress="0x11E7" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>deg C</units>
   <decimalpl>0</decimalpl>
@@ -15276,7 +15277,7 @@
  <XDFCONSTANT uniqueid="0x2E3" flags="0x0">
   <title>O2ColdStartAdder</title>
   <description>Closed loop: addition to the entry delay after a cold start $11E8</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="9" />
   <EMBEDDEDDATA mmedaddress="0x11E8" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15288,7 +15289,7 @@
  <XDFCONSTANT uniqueid="0x2E4" flags="0x0">
   <title>O2ColdTrimMin</title>
   <description>Upstream O2 trim (O2UpTrim): signed lower limit of the trim with the cold-start flag (O2CrossFlags bit 1) $11EB</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="9" />
   <EMBEDDEDDATA mmedaddress="0x11EB" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15300,7 +15301,7 @@
  <XDFCONSTANT uniqueid="0x2E5" flags="0x0">
   <title>O2ColdTrimMinDrive</title>
   <description>As O2ColdTrimMin in gear (DriveFlags bit 5) $11ED</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="9" />
   <EMBEDDEDDATA mmedaddress="0x11ED" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15312,7 +15313,7 @@
  <XDFCONSTANT uniqueid="0x2E6" flags="0x0">
   <title>O2AdaptCellMax</title>
   <description>Adaptive cell value upper limit (signed) $11EF</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="9" />
   <EMBEDDEDDATA mmedaddress="0x11EF" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15324,7 +15325,7 @@
  <XDFCONSTANT uniqueid="0x2E7" flags="0x0">
   <title>O2AdaptCellMin</title>
   <description>Adaptive cell value lower limit (signed) $11F0</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="9" />
   <EMBEDDEDDATA mmedaddress="0x11F0" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15336,7 +15337,7 @@
  <XDFCONSTANT uniqueid="0x2E8" flags="0x0">
   <title>O2ColdLeanCount</title>
   <description>Cold-start O2 logic: lean counts before the cold trim of the bank is reduced (also FlexColdLeanCount) $11F2</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="9" />
   <EMBEDDEDDATA mmedaddress="0x11F2" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15348,7 +15349,7 @@
  <XDFCONSTANT uniqueid="0x2E9" flags="0x0">
   <title>O2ActiveHigh</title>
   <description>O2 sensor (upstream, both banks): raw value at or above this counts as switching high $11F3</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="9" />
   <EMBEDDEDDATA mmedaddress="0x11F3" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15360,7 +15361,7 @@
  <XDFCONSTANT uniqueid="0x2EA" flags="0x0">
   <title>O2ActiveLow</title>
   <description>O2 sensor (upstream): raw value below this marks the sensor as active (O2ActiveFlags) $11F4</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="9" />
   <EMBEDDEDDATA mmedaddress="0x11F4" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15372,7 +15373,7 @@
  <XDFCONSTANT uniqueid="0x2EB" flags="0x0">
   <title>O2AdaptIntegralMax</title>
   <description>Adaptive cell integrator upper limit (signed word) $126C</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="9" />
   <EMBEDDEDDATA mmedaddress="0x126C" mmedelementsizebits="16" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15384,7 +15385,7 @@
  <XDFCONSTANT uniqueid="0x2EC" flags="0x0">
   <title>O2AdaptIntegralMin</title>
   <description>Adaptive cell integrator lower limit (signed word) $126E</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="9" />
   <EMBEDDEDDATA mmedaddress="0x126E" mmedelementsizebits="16" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15396,7 +15397,7 @@
  <XDFCONSTANT uniqueid="0x2ED" flags="0x0">
   <title>O2IntegralMax</title>
   <description>O2 integrator upper limit (signed word) $1280</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="9" />
   <EMBEDDEDDATA mmedaddress="0x1280" mmedelementsizebits="16" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15408,7 +15409,7 @@
  <XDFCONSTANT uniqueid="0x2EE" flags="0x0">
   <title>O2IntegralMin</title>
   <description>O2 integrator lower limit (signed word) $1282</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="9" />
   <EMBEDDEDDATA mmedaddress="0x1282" mmedelementsizebits="16" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15420,7 +15421,7 @@
  <XDFCONSTANT uniqueid="0x2EF" flags="0x0">
   <title>O2PurgeRampMin</title>
   <description>Closed loop: purge ramp at or above which the purge correction of the trim applies $1297</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="9" />
   <EMBEDDEDDATA mmedaddress="0x1297" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15432,7 +15433,7 @@
  <XDFCONSTANT uniqueid="0x2F0" flags="0x0">
   <title>O2SlowStepPeriod</title>
   <description>O2 feedback: period ($12,X) between steps of the slow term $11,X while the integral is saturated (also used by ClosedLoopManager, ClosedLoopTiming, O2SwitchState) $129B</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="9" />
   <EMBEDDEDDATA mmedaddress="0x129B" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15444,7 +15445,7 @@
  <XDFCONSTANT uniqueid="0x2F1" flags="0x0">
   <title>O2IntegralHighFlag</title>
   <description>O2 feedback: integral term $0C,X (word) above this value counts as saturated high $129C</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="9" />
   <EMBEDDEDDATA mmedaddress="0x129C" mmedelementsizebits="16" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15456,7 +15457,7 @@
  <XDFCONSTANT uniqueid="0x2F2" flags="0x0">
   <title>O2IntegralLowFlag</title>
   <description>O2 feedback: integral term below this (signed) value counts as saturated low $129E</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="9" />
   <EMBEDDEDDATA mmedaddress="0x129E" mmedelementsizebits="16" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15468,7 +15469,7 @@
  <XDFCONSTANT uniqueid="0x2F3" flags="0x0">
   <title>O2TrimMax</title>
   <description>Short-term trim upper limit (128 = no correction) $12AC</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="9" />
   <EMBEDDEDDATA mmedaddress="0x12AC" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15480,7 +15481,7 @@
  <XDFCONSTANT uniqueid="0x2F4" flags="0x0">
   <title>O2TrimMin</title>
   <description>Short-term trim lower limit $12AD</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="9" />
   <EMBEDDEDDATA mmedaddress="0x12AD" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15516,7 +15517,7 @@
  <XDFCONSTANT uniqueid="0x2F7" flags="0x0">
   <title>PurgeCoolantMin</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Purge runs at or above this coolant temperature; exact stock bytes 90. Source-qualified; no changed calibration or physical measurement. $1389</description>
-  <CATEGORYMEM index="0" category="9" />
+  <CATEGORYMEM index="0" category="10" />
   <EMBEDDEDDATA mmedaddress="0x1389" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>deg C</units>
   <decimalpl>0</decimalpl>
@@ -15528,7 +15529,7 @@
  <XDFCONSTANT uniqueid="0x2F8" flags="0x0">
   <title>PurgeCell1</title>
   <description>Adaptive cell number (O2MemCell) used for purge learning (copied to PurgeCellNum1); cell 12 also sets DriveFlags bit 0 $138D</description>
-  <CATEGORYMEM index="0" category="9" />
+  <CATEGORYMEM index="0" category="10" />
   <EMBEDDEDDATA mmedaddress="0x138D" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15540,7 +15541,7 @@
  <XDFCONSTANT uniqueid="0x2F9" flags="0x0">
   <title>PurgeCell2</title>
   <description>Second adaptive cell number for purge learning (PurgeCellNum2) $138E</description>
-  <CATEGORYMEM index="0" category="9" />
+  <CATEGORYMEM index="0" category="10" />
   <EMBEDDEDDATA mmedaddress="0x138E" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15552,7 +15553,7 @@
  <XDFCONSTANT uniqueid="0x2FA" flags="0x0">
   <title>PurgeCell3</title>
   <description>Third adaptive cell number for purge learning (PurgeCellNum3) $138F</description>
-  <CATEGORYMEM index="0" category="9" />
+  <CATEGORYMEM index="0" category="10" />
   <EMBEDDEDDATA mmedaddress="0x138F" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15564,7 +15565,7 @@
  <XDFCONSTANT uniqueid="0x2FB" flags="0x0">
   <title>PurgeLearnTrimMin</title>
   <description>Purge vapor learning: short-term trim at or below this value (signed) marks the rich limit $1399</description>
-  <CATEGORYMEM index="0" category="9" />
+  <CATEGORYMEM index="0" category="10" />
   <EMBEDDEDDATA mmedaddress="0x1399" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15588,7 +15589,7 @@
  <XDFCONSTANT uniqueid="0x2FD" flags="0x0">
   <title>PurgeCellRefMargin</title>
   <description>Purge cell reference (PurgeCellRichCheck): margin added to the stored cells $8066/$8079 before compare $139D</description>
-  <CATEGORYMEM index="0" category="9" />
+  <CATEGORYMEM index="0" category="10" />
   <EMBEDDEDDATA mmedaddress="0x139D" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15600,7 +15601,7 @@
  <XDFCONSTANT uniqueid="0x2FE" flags="0x0">
   <title>PurgeRampOffIdle</title>
   <description>Purge ramp (PurgeRampControl): when zero the ramp step is changed only with ThrottleState bit 7 set $13B5</description>
-  <CATEGORYMEM index="0" category="9" />
+  <CATEGORYMEM index="0" category="10" />
   <EMBEDDEDDATA mmedaddress="0x13B5" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15612,7 +15613,7 @@
  <XDFCONSTANT uniqueid="0x2FF" flags="0x0">
   <title>PurgeLearnTime</title>
   <description>Purge learning window length (PurgeLearnTimer) $13B6</description>
-  <CATEGORYMEM index="0" category="9" />
+  <CATEGORYMEM index="0" category="10" />
   <EMBEDDEDDATA mmedaddress="0x13B6" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15648,7 +15649,7 @@
  <XDFCONSTANT uniqueid="0x302" flags="0x0">
   <title>PurgeTrimRichLimit</title>
   <description>Purge learning: short-term trim limit on the rich side $13BA</description>
-  <CATEGORYMEM index="0" category="9" />
+  <CATEGORYMEM index="0" category="10" />
   <EMBEDDEDDATA mmedaddress="0x13BA" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15660,7 +15661,7 @@
  <XDFCONSTANT uniqueid="0x303" flags="0x0">
   <title>PurgeLearnMask</title>
   <description>Purge learning: main-loop mask (update rate) $13BD</description>
-  <CATEGORYMEM index="0" category="9" />
+  <CATEGORYMEM index="0" category="10" />
   <EMBEDDEDDATA mmedaddress="0x13BD" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15696,7 +15697,7 @@
  <XDFCONSTANT uniqueid="0x306" flags="0x0">
   <title>PurgeDelayInit</title>
   <description>Start value of the purge delay PurgeStartRamp (reset, PurgeEnable, PurgeReset) $13C0</description>
-  <CATEGORYMEM index="0" category="9" />
+  <CATEGORYMEM index="0" category="10" />
   <EMBEDDEDDATA mmedaddress="0x13C0" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15708,7 +15709,7 @@
  <XDFCONSTANT uniqueid="0x307" flags="0x0">
   <title>PurgeLearnRateMax</title>
   <description>Purge vapor learning: upper limit of the learning rate $13CA</description>
-  <CATEGORYMEM index="0" category="9" />
+  <CATEGORYMEM index="0" category="10" />
   <EMBEDDEDDATA mmedaddress="0x13CA" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15720,7 +15721,7 @@
  <XDFCONSTANT uniqueid="0x308" flags="0x0">
   <title>PurgeLearnRateTipMax</title>
   <description>Purge vapour learning: upper limit of that increase $13D0</description>
-  <CATEGORYMEM index="0" category="9" />
+  <CATEGORYMEM index="0" category="10" />
   <EMBEDDEDDATA mmedaddress="0x13D0" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15732,7 +15733,7 @@
  <XDFCONSTANT uniqueid="0x309" flags="0x0">
   <title>PurgeLearnTrimCount</title>
   <description>Purge vapor learning: trim events before a step $13D4</description>
-  <CATEGORYMEM index="0" category="9" />
+  <CATEGORYMEM index="0" category="10" />
   <EMBEDDEDDATA mmedaddress="0x13D4" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15744,7 +15745,7 @@
  <XDFCONSTANT uniqueid="0x30A" flags="0x0">
   <title>PurgeLearnTrimCount2</title>
   <description>Purge vapor learning: trim events before a step (second branch) $13D5</description>
-  <CATEGORYMEM index="0" category="9" />
+  <CATEGORYMEM index="0" category="10" />
   <EMBEDDEDDATA mmedaddress="0x13D5" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15756,7 +15757,7 @@
  <XDFCONSTANT uniqueid="0x30B" flags="0x0">
   <title>PurgeLearnRampFull</title>
   <description>Purge vapor learning: ramp at or above which the full step applies $13D7</description>
-  <CATEGORYMEM index="0" category="9" />
+  <CATEGORYMEM index="0" category="10" />
   <EMBEDDEDDATA mmedaddress="0x13D7" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15768,7 +15769,7 @@
  <XDFCONSTANT uniqueid="0x30C" flags="0x0">
   <title>PurgeLearnTrimBandUp</title>
   <description>Purge vapour learning: positive short-term trim at or below this value changes nothing $13DC</description>
-  <CATEGORYMEM index="0" category="9" />
+  <CATEGORYMEM index="0" category="10" />
   <EMBEDDEDDATA mmedaddress="0x13DC" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15780,7 +15781,7 @@
  <XDFCONSTANT uniqueid="0x30D" flags="0x0">
   <title>PurgeLearnTrimBandDown</title>
   <description>Purge vapour learning: negative trim band (complemented / negated before the compare) $13DD</description>
-  <CATEGORYMEM index="0" category="9" />
+  <CATEGORYMEM index="0" category="10" />
   <EMBEDDEDDATA mmedaddress="0x13DD" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15936,7 +15937,7 @@
  <XDFCONSTANT uniqueid="0x31A" flags="0x0">
   <title>KnockLearnCoolantMin</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Knock noise learning and the knock retard limit run above this coolant temperature; exact stock bytes A6. Source-qualified; no changed calibration or physical measurement. $1C61</description>
-  <CATEGORYMEM index="0" category="10" />
+  <CATEGORYMEM index="0" category="11" />
   <EMBEDDEDDATA mmedaddress="0x1C61" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>deg C</units>
   <decimalpl>0</decimalpl>
@@ -15960,7 +15961,7 @@
  <XDFCONSTANT uniqueid="0x31C" flags="0x0">
   <title>KnockLearnAirTempMax</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Knock noise learning runs below this air temperature; exact stock bytes C7. Source-qualified; no changed calibration or physical measurement. $1C74</description>
-  <CATEGORYMEM index="0" category="10" />
+  <CATEGORYMEM index="0" category="11" />
   <EMBEDDEDDATA mmedaddress="0x1C74" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>deg C</units>
   <decimalpl>0</decimalpl>
@@ -15972,7 +15973,7 @@
  <XDFCONSTANT uniqueid="0x31D" flags="0x0">
   <title>KnockRetardMaxRpmMin</title>
   <description>CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Below this rpm KnockRetardMaxCalc returns zero; at or above, evaluate the throttle/rpm2 gates after coolant qualification.; exact stock bytes 20. Source-qualified; no changed calibration or physical measurement. $1CAF</description>
-  <CATEGORYMEM index="0" category="10" />
+  <CATEGORYMEM index="0" category="11" />
   <EMBEDDEDDATA mmedaddress="0x1CAF" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>rpm</units>
   <decimalpl>0</decimalpl>
@@ -15984,7 +15985,7 @@
  <XDFCONSTANT uniqueid="0x31E" flags="0x0">
   <title>KnockEventsMin</title>
   <description>Knock learning: knock events (KnockEventCount) needed before a cylinder retard step $1CD2</description>
-  <CATEGORYMEM index="0" category="10" />
+  <CATEGORYMEM index="0" category="11" />
   <EMBEDDEDDATA mmedaddress="0x1CD2" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -15996,7 +15997,7 @@
  <XDFCONSTANT uniqueid="0x31F" flags="0x0">
   <title>KnockCoolantMin</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: KnockRetardMaxCalc returns zero below this coolant threshold; equality passes this gate. Other callers not reclassified.; exact stock bytes A6. Source-qualified; no changed calibration or physical measurement. $1CD8</description>
-  <CATEGORYMEM index="0" category="10" />
+  <CATEGORYMEM index="0" category="11" />
   <EMBEDDEDDATA mmedaddress="0x1CD8" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>deg C</units>
   <decimalpl>0</decimalpl>
@@ -16020,7 +16021,7 @@
  <XDFCONSTANT uniqueid="0x321" flags="0x0">
   <title>KnockCylRetardMaxSteps</title>
   <description>Per-cylinder knock retard: upper limit of the half-value (Temp4F2) $1CF6</description>
-  <CATEGORYMEM index="0" category="10" />
+  <CATEGORYMEM index="0" category="11" />
   <EMBEDDEDDATA mmedaddress="0x1CF6" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -16032,7 +16033,7 @@
  <XDFCONSTANT uniqueid="0x322" flags="0x0">
   <title>KnockNoiseInit1</title>
   <description>Reset start value of the learned knock noise KnockLearnedNoise1 (rpm step 1 of KnockRpmSteps); see KnockNoiseInit0 $1CFA</description>
-  <CATEGORYMEM index="0" category="10" />
+  <CATEGORYMEM index="0" category="11" />
   <EMBEDDEDDATA mmedaddress="0x1CFA" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -16044,7 +16045,7 @@
  <XDFCONSTANT uniqueid="0x323" flags="0x0">
   <title>KnockNoiseInit2</title>
   <description>Reset start value of the learned knock noise KnockLearnedNoise2 (rpm step 2 of KnockRpmSteps); see KnockNoiseInit0 $1CFB</description>
-  <CATEGORYMEM index="0" category="10" />
+  <CATEGORYMEM index="0" category="11" />
   <EMBEDDEDDATA mmedaddress="0x1CFB" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -16056,7 +16057,7 @@
  <XDFCONSTANT uniqueid="0x324" flags="0x0">
   <title>KnockNoiseInit3</title>
   <description>Reset start value of the learned knock noise KnockLearnedNoise3 (rpm step 3 of KnockRpmSteps); see KnockNoiseInit0 $1CFC</description>
-  <CATEGORYMEM index="0" category="10" />
+  <CATEGORYMEM index="0" category="11" />
   <EMBEDDEDDATA mmedaddress="0x1CFC" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -16068,7 +16069,7 @@
  <XDFCONSTANT uniqueid="0x325" flags="0x0">
   <title>KnockNoiseInit4</title>
   <description>Reset start value of the learned knock noise KnockLearnedNoise4 (rpm step 4 of KnockRpmSteps); see KnockNoiseInit0 $1CFD</description>
-  <CATEGORYMEM index="0" category="10" />
+  <CATEGORYMEM index="0" category="11" />
   <EMBEDDEDDATA mmedaddress="0x1CFD" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -16080,7 +16081,7 @@
  <XDFCONSTANT uniqueid="0x326" flags="0x0">
   <title>EventSparkStepDown</title>
   <description>Event spark: decrease of EventSparkCount per period $1D29</description>
-  <CATEGORYMEM index="0" category="14" />
+  <CATEGORYMEM index="0" category="15" />
   <EMBEDDEDDATA mmedaddress="0x1D29" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -16092,7 +16093,7 @@
  <XDFCONSTANT uniqueid="0x327" flags="0x0">
   <title>EventSparkStepUp</title>
   <description>Event spark: increase of EventSparkCount2 and EventSparkCount per step $1D2B</description>
-  <CATEGORYMEM index="0" category="14" />
+  <CATEGORYMEM index="0" category="15" />
   <EMBEDDEDDATA mmedaddress="0x1D2B" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -16500,7 +16501,7 @@
  <XDFCONSTANT uniqueid="0x349" flags="0x0">
   <title>SpeedCtlSetSpeedMax</title>
   <description>Speed control (probable): upper limit of the set speed $22C8</description>
-  <CATEGORYMEM index="0" category="11" />
+  <CATEGORYMEM index="0" category="12" />
   <EMBEDDEDDATA mmedaddress="0x22C8" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -16512,7 +16513,7 @@
  <XDFCONSTANT uniqueid="0x34A" flags="0x0">
   <title>SpeedCtlSetSpeedMin</title>
   <description>Speed control: lower limit of the set speed (no engagement below it) $22C9</description>
-  <CATEGORYMEM index="0" category="11" />
+  <CATEGORYMEM index="0" category="12" />
   <EMBEDDEDDATA mmedaddress="0x22C9" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -16524,7 +16525,7 @@
  <XDFCONSTANT uniqueid="0x34B" flags="0x0">
   <title>SpeedCtlTapTime</title>
   <description>Speed control: switch time (SpeedCtlTimer2) below which a press is a tap (also the post-tap hold SpeedCtlTapHold) $22D1</description>
-  <CATEGORYMEM index="0" category="11" />
+  <CATEGORYMEM index="0" category="12" />
   <EMBEDDEDDATA mmedaddress="0x22D1" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -16536,7 +16537,7 @@
  <XDFCONSTANT uniqueid="0x34C" flags="0x0">
   <title>SpeedCtlServoSplitSpeed</title>
   <description>Speed control: set speed that selects the servo table at $8190 or $8191 $22E1</description>
-  <CATEGORYMEM index="0" category="11" />
+  <CATEGORYMEM index="0" category="12" />
   <EMBEDDEDDATA mmedaddress="0x22E1" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -16548,7 +16549,7 @@
  <XDFCONSTANT uniqueid="0x34D" flags="0x0">
   <title>SpeedCtlAdaptGainMax</title>
   <description>Speed control gain adaptation: upper limit of the learned gains (SpeedCtlGainLow, SpeedCtlGainHigh) $22E8</description>
-  <CATEGORYMEM index="0" category="11" />
+  <CATEGORYMEM index="0" category="12" />
   <EMBEDDEDDATA mmedaddress="0x22E8" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -16560,7 +16561,7 @@
  <XDFCONSTANT uniqueid="0x34E" flags="0x0">
   <title>SpeedCtlAdaptGainMin</title>
   <description>Speed control gain adaptation: lower (signed) limit of the learned gains $22E9</description>
-  <CATEGORYMEM index="0" category="11" />
+  <CATEGORYMEM index="0" category="12" />
   <EMBEDDEDDATA mmedaddress="0x22E9" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -16572,7 +16573,7 @@
  <XDFCONSTANT uniqueid="0x34F" flags="0x0">
   <title>SpeedCtlRpmJumpMinRpm</title>
   <description>CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Speed control rpm-jump check: engine rpm at or above this value; exact stock bytes 26 00. Source-qualified; no changed calibration or physical measurement. $2303</description>
-  <CATEGORYMEM index="0" category="11" />
+  <CATEGORYMEM index="0" category="12" />
   <EMBEDDEDDATA mmedaddress="0x2303" mmedelementsizebits="16" mmedtypeflags="0x00" />
   <units>rpm</units>
   <decimalpl>0</decimalpl>
@@ -17508,7 +17509,7 @@
  <XDFCONSTANT uniqueid="0x39D" flags="0x0">
   <title>O2MemChangeHold</title>
   <description>Long-term memory cell selection: hold time (FuelSys5A5/O2MemChangeHold2) after the trim is cleared on a cell change $25DB</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="9" />
   <EMBEDDEDDATA mmedaddress="0x25DB" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -18096,7 +18097,7 @@
  <XDFCONSTANT uniqueid="0x3CE" flags="0x0">
   <title>LdpVacuumMin</title>
   <description>EVAP leak test: manifold vacuum at or above this value for the test states $2955</description>
-  <CATEGORYMEM index="0" category="9" />
+  <CATEGORYMEM index="0" category="10" />
   <EMBEDDEDDATA mmedaddress="0x2955" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>kPa</units>
   <decimalpl>1</decimalpl>
@@ -18108,7 +18109,7 @@
  <XDFCONSTANT uniqueid="0x3CF" flags="0x0">
   <title>LdpPumpOffTime</title>
   <description>Leak detection pump: pump-off count (LdpPumpOffCount) per stroke $2957</description>
-  <CATEGORYMEM index="0" category="9" />
+  <CATEGORYMEM index="0" category="10" />
   <EMBEDDEDDATA mmedaddress="0x2957" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -18120,7 +18121,7 @@
  <XDFCONSTANT uniqueid="0x3D0" flags="0x0">
   <title>LdpPumpTimeMin</title>
   <description>Leak detection pump, pump-up state: state time limit after refuelling; also taken off the time-out count LdpPumpUpTimer per stroke window $2960</description>
-  <CATEGORYMEM index="0" category="9" />
+  <CATEGORYMEM index="0" category="10" />
   <EMBEDDEDDATA mmedaddress="0x2960" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -18132,7 +18133,7 @@
  <XDFCONSTANT uniqueid="0x3D1" flags="0x0">
   <title>LdpSealedStrokeTime2</title>
   <description>Leak detection pump, recheck state: stroke time at or above which the system holds pressure $2964</description>
-  <CATEGORYMEM index="0" category="9" />
+  <CATEGORYMEM index="0" category="10" />
   <EMBEDDEDDATA mmedaddress="0x2964" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -18204,7 +18205,7 @@
  <XDFCONSTANT uniqueid="0x3D7" flags="0x0">
   <title>O2MemResetValue</title>
   <description>Closed-loop manager: value written into the 16 adaptive cells of a bank when its memory is reset after a fault $3D2F</description>
-  <CATEGORYMEM index="0" category="8" />
+  <CATEGORYMEM index="0" category="9" />
   <EMBEDDEDDATA mmedaddress="0x3D2F" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -18276,7 +18277,7 @@
  <XDFCONSTANT uniqueid="0x3DD" flags="0x0">
   <title>AcSensorRawHigh</title>
   <description>A/C sensor circuit check: raw value above this counts as open/high $3D82</description>
-  <CATEGORYMEM index="0" category="17" />
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x3D82" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -18288,7 +18289,7 @@
  <XDFCONSTANT uniqueid="0x3DE" flags="0x0">
   <title>AcSensorRawLow</title>
   <description>A/C sensor circuit check: raw value below this counts as shorted/low $3D83</description>
-  <CATEGORYMEM index="0" category="17" />
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x3D83" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -18300,7 +18301,7 @@
  <XDFCONSTANT uniqueid="0x3DF" flags="0x0">
   <title>AcSensorFaultValue</title>
   <description>A/C sensor value used with a sensor fault $3D86</description>
-  <CATEGORYMEM index="0" category="17" />
+  <CATEGORYMEM index="0" category="18" />
   <EMBEDDEDDATA mmedaddress="0x3D86" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -18456,7 +18457,7 @@
  <XDFCONSTANT uniqueid="0x3EC" flags="0x0">
   <title>CylinderCount</title>
   <description>Number of cylinders (4): the cylinder index CylinderIndex counts up to it and the per-event code uses it $51D3</description>
-  <CATEGORYMEM index="0" category="14" />
+  <CATEGORYMEM index="0" category="15" />
   <EMBEDDEDDATA mmedaddress="0x51D3" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
@@ -18468,7 +18469,7 @@
  <XDFCONSTANT uniqueid="0x3ED" flags="0x0">
   <title>AsdOffTimeWarm</title>
   <description>ASD and fuel pump shut-off (AsdRelayControl): main-loop passes (Count3s:MainLoopCounter as a word, about 12 ms each) since reset, the first cam/crank sync or the engine start before ControlFlags943 bits 3-4 may be set (relays off), with coolant at or above 15 °C; without crank signal this is the key-on prime time $51D6</description>
-  <CATEGORYMEM index="0" category="13" />
+  <CATEGORYMEM index="0" category="8" />
   <EMBEDDEDDATA mmedaddress="0x51D6" mmedelementsizebits="16" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>

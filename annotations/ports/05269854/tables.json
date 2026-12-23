@@ -688,9 +688,9 @@
    "auto": false
   },
   "0EE2": {
-   "name": "BattTempHeatFactor",
-   "category": "Sensors",
-   "desc": "Battery temperature model: factor on the excess above 110 against coolant (engine heat), into BattTempStored",
+   "name": "ResetCoolantFuelInit",
+   "category": "Startup",
+   "desc": "At reset: ResetCoolantFuel against coolant; FinishFuelPulse scales the tip-in pulse (TipInTimer) with it, as in 05293190AC. Ported earlier as BattTempHeatFactor",
    "x": "tempc",
    "y": "mult256",
    "auto": false
@@ -784,9 +784,9 @@
    "auto": false
   },
   "0F9F": {
-   "name": "FlexEthanolScale",
-   "category": "Fuel",
-   "desc": "Flex-fuel: ethanol content (FlexEthanol) to the scaled value FlexEthanolScaled used as table input",
+   "name": "StartCoolantUnusedTable",
+   "category": "Startup",
+   "desc": "Looked up with the start coolant at reset; the result (StartCoolantUnused) is not read anywhere in this image. Ported earlier as FlexEthanolScale",
    "x": "raw",
    "y": "raw",
    "auto": false
@@ -1703,9 +1703,9 @@
    "auto": false
   },
   "26DA": {
-   "name": "MisfireLoadScaleDrive",
-   "category": "Diagnostics",
-   "desc": "As MisfireLoadScale for MisfireThreshDrive",
+   "name": "MisfireThreshRpm",
+   "category": "Misfire",
+   "desc": "Misfire threshold against the rpm column (MisfireRpmCol), used instead of the 3D threshold while MisfireFlags bit 5 is set; scaled and corrected for coolant like the others. Ported earlier as MisfireLoadScaleDrive (a load scale in 05293190AC)",
    "x": "raw",
    "y": "pos256",
    "auto": false

@@ -342,5 +342,6 @@
  "0014": "KnockLearnedNoise1",
  "0015": "KnockLearnedNoise2",
  "0016": "KnockLearnedNoise3",
- "0017": "KnockLearnedNoise4"
+ "0017": "KnockLearnedNoise4",
+ "034E": "StartCoolantUnused"
 }
