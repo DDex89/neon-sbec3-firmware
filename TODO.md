@@ -29,6 +29,28 @@ cross-project documentation audit that stays there.
 
 ## Audits
 
+- [x] Pre-bench model work for the ReCore gates a-e (2026-12-23, owner request "everything up to the bench
+  test"). `tools/cpu16_cycles.json` (CPU16RM Table 6-36, 842 opcodes) and `tools/cpu16_timing.py` (cycles,
+  program accesses of change-of-flow instructions, operand word accesses, one wait state on the flash and
+  CS2, interrupt entry 22 clocks; self-test in CI); `crank_cam_fixture.py --timing rm` (the default rough
+  model is unchanged: `--check` 0 of 120 runs differ) with interrupt recognition after the first handler
+  instruction, IC1 delay and overruns, masked windows per context, nesting and the lowest SP. Results:
+  [irq-timing.md](docs/en/irq-timing.md) (no IC1 overrun after sync, IC1 service chain margin at least 276 us at
+  7200 rpm, lowest SP $F87AC, no nesting), [pit-tail.md](docs/en/pit-tail.md) (stock IacChargeStep y = 0: no
+  tail; with y = 8 forced the PIT ran up to 893/899 us with IC1 nested and a second PIT nested on both ROMs),
+  [spark-events.md](docs/en/spark-events.md) (edges follow SparkAdvanceD11 + the 60-count lead within
+  -0.13..+0.07 degrees, dwell $109A counts; edge cases below). Bench scenarios B1-B7 in
+  [sbec3-bench-validation.md](docs/en/sbec3-bench-validation.md#pre-bench-model-expectations-2026-12-23).
+- [ ] Trace to the instruction two stock scheduler cases from spark-events.md (edited maps at $7F): the
+  second coil pulse of about 6 us about 1 degree after each spark at 6000 rpm, and the 2.5-3.9 degree late
+  spark at 7200 rpm (EventTimingLimit or the late-compare branch). The dwell cut at 800 rpm (dwell starts
+  at the scheduling reference) is understood from the code path but not instruction-traced either.
+- [ ] Owner question: PartThrottleSpark is flagged unsigned in the XDF and the catalogue, but CalcSpark
+  sign-extends SparkTermBase, so cells of $80 and more act as negative angles (lower clamp). Should the XDF
+  limit PT cells to $00-$7F (0-63.5 degrees) and say so in the description? Not changed.
+- [ ] Validate the timing model on the bench (scenario B1): wait states, interrupt entry clocks and the GPT
+  clock are assumptions until coil edges confirm them.
+
 - [x] OBD names checked against what the code does (2026-12-23, owner request "find the meaning"): the
   mode 6 records are named by test in every image with mode 6 (ObdTidNNStatus/ObdTidNNResult, from the
   TID record table of 05293190AC at $328A0 and the B/C handlers; was ObdRec14E-ObdRec165, Obd168,

@@ -27,6 +27,11 @@ those enable), with a small model of the GPT, ADC and QSPI around the CPU16 inst
 - Time: every instruction costs 2 + 2 x its length in system clocks, an interrupt entry 16 and
   the clock is --fsys (16.777216 MHz by default). This is a rough timing model; it is only used
   so that the IC1 noise filter, which waits on TCNT, and the output compares see time pass.
+  --timing rm uses tools/cpu16_timing.py instead (CPU16RM Table 6-36 cycles, program and operand
+  accesses, one wait state on the flash and CS2, interrupt entry 22 clocks); the recorded results
+  and --check use the rough model. An interrupt is recognised only after the first instruction of
+  the previous handler has run (CPU16RM 9.6, Multiple Exceptions). Either way the run records the IC1 delay and
+  overruns, IP >= 3 windows per context, nesting and the lowest SP.
 
 Polarity of the input stages is not known, so each run picks it: --one INV_CRANK,INV_CAM,SHIFT
 (1 = the MCU pin is the inverse of the sensor level; SHIFT = cam pattern moved by 0 or 360
@@ -79,6 +84,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 from cpu16frames import RawFrameCPU
 from cpu16sim import Halt, RAM_BASE
 from cpu16 import decode
+from cpu16_timing import Timing, EXCEPTION_CLOCKS
 
 DEFAULT_PROFILE = os.path.join(ROOT, "third_party", "ecu-test-bench", "NEON_420A_CANDIDATE_01.json")
 SENTINEL = 0xFFFF0                 # "main loop" address: the CPU idles there between interrupts
@@ -372,9 +378,21 @@ def edges_from_profile(prof, inv_crank, inv_cam, shift, timeline, start_deg, cyc
 
 
 class Bench(RawFrameCPU):
-    def __init__(self, image, eq, init_pins, edges, timeline, start_deg, adc, fsys, cost=1.0):
+    def __init__(self, image, eq, init_pins, edges, timeline, start_deg, adc, fsys, cost=1.0, timing="rough"):
         super().__init__(image, 0x1000)
         self.cost = cost
+        # "rough": 2 + 2 x length clocks per instruction, 16 per interrupt entry (the original model);
+        # "rm": CPU16RM Table 6-36 cycles with the SBEC3 wait states (tools/cpu16_timing.py)
+        self.timing = Timing() if timing == "rm" else None
+        self._ar, self._aw = [], []
+        # gate measurements (both timing models): lowest SP, masked windows, IC1 service latency, nesting
+        self.min_sp = 0x87FE
+        self.mask_since, self.mask_ctx = None, None
+        self.mask_max = {}                         # context -> longest window with IP >= 3 (clocks)
+        self.ic1_set_t, self.ic1_lat_max, self.ic1_overruns = None, 0, 0
+        self.nest_max, self.nested = 0, {}
+        self.recog_hold = False                    # CPU16RM 9.6: the first handler instruction runs first
+        self.isr_unmasked = {}                     # vector -> instructions run below IP 3 inside it (mask drops)
         self.fsys = fsys
         self.eq = eq
         self.clk = 0
@@ -462,6 +480,10 @@ class Bench(RawFrameCPU):
             e1 = self.mem[R["TCTL2"]] & 3
             if (e1 == 1 and nl) or (e1 == 2 and not nl) or e1 == 3:
                 self.tic[1] = tc
+                if self.tflg1 & 0x01:
+                    self.ic1_overruns += 1         # previous IC1 edge not yet serviced
+                else:
+                    self.ic1_set_t = t
                 self.tflg1 |= 0x01
             e2 = (self.mem[R["TCTL2"]] >> 2) & 3
             if (e2 == 1 and nl) or (e2 == 2 and not nl) or e2 == 3:
@@ -544,6 +566,7 @@ class Bench(RawFrameCPU):
     # ----- peripherals
     def rb(self, a):
         a &= 0xFFFFF
+        self._ar.append(a)
         if a < 0xFF000:
             return super().rb(a)
         if a in (R["TCNT"], R["TCNT"] + 1):
@@ -595,6 +618,7 @@ class Bench(RawFrameCPU):
     def wb(self, a, v):
         a &= 0xFFFFF
         v &= 0xFF
+        self._aw.append(a)
         if a < 0xFF000:
             if a == self.cce_addr and v == (self.mem[a] + 1) & 0xFF:
                 self.cam_err_events += 1           # Isr_GPT_IC1 counted a cam/crank error
@@ -734,13 +758,23 @@ class Bench(RawFrameCPU):
             if pc == stop_pc:
                 return True
             ip = (self.ccr() >> 5) & 7
-            p = self.pending(ip)
+            self.mask_track(ip, pc)
+            p = None if self.recog_hold else self.pending(ip)
             if p is not None:
                 vec, lev = p
+                if vec == 0x41 and self.ic1_set_t is not None:
+                    self.ic1_lat_max = max(self.ic1_lat_max, self.clk - self.ic1_set_t)
+                    self.ic1_set_t = None
+                if self.isr_stack:
+                    key = (self.isr_stack[-1][0], vec)
+                    self.nested[key] = self.nested.get(key, 0) + 1
                 self.isr_stack.append([vec, self.clk, 0])
+                self.nest_max = max(self.nest_max, len(self.isr_stack))
                 handler = (self.mem[vec * 2] << 8) | self.mem[vec * 2 + 1]
                 self.enter_accepted_irq(handler, lev)
-                self.advance(16)
+                self.min_sp = min(self.min_sp, self.sp)
+                self.recog_hold = True
+                self.advance(EXCEPTION_CLOCKS if self.timing else 16)
                 if vec in (0x40, 0x41):
                     self.events.append(("isr", self.angle(), vec))
                 continue
@@ -757,7 +791,10 @@ class Bench(RawFrameCPU):
             if pc == self.rf_addr:
                 n = self.fault_names.get(self.iy, "row $%04X" % self.iy)
                 self.faults.setdefault(n, self.clk)
+            self._ar, self._aw = [], []
             self.step(pc)
+            self.recog_hold = False
+            self.min_sp = min(self.min_sp, self.sp)
             if self.isr_stack:
                 self.isr_stack[-1][2] += 1
                 if self.isr_stack[-1][2] > max_isr_steps:
@@ -766,8 +803,35 @@ class Bench(RawFrameCPU):
                     v, t0, n = self.isr_stack.pop()
                     self.isr_log.append((v, self.clk - t0, n))
                     self.snapshot(t0)
-            self.advance(int((2 + 2 * self.ins.size) * self.cost))
+            if self.timing:
+                ins = self.ins
+                taken = ((self.pk << 16) | self.pc) != ((ins.addr + ins.size) & 0xFFFFF)
+                n = self.timing.clocks(ins, taken, self._ar, self._aw)
+            else:
+                n = 2 + 2 * self.ins.size
+            self.advance(int(n * self.cost))
         return False
+
+    def mask_track(self, ip, pc):
+        """Windows with IP >= 3 (the GPT, PIT and SCI level): the longest per context (the
+        interrupt vector that raised the mask, or the foreground address of the ORP)."""
+        if ip < 3 and self.isr_stack:
+            v = self.isr_stack[-1][0]
+            self.isr_unmasked[v] = self.isr_unmasked.get(v, 0) + 1
+        if ip >= 3:
+            if self.mask_since is None:
+                self.mask_since = self.clk
+                if self.isr_stack:
+                    self.mask_ctx = "isr $%02X" % self.isr_stack[-1][0]
+                else:
+                    rp = self.eq.get("RefPeriod") if self.eq else None
+                    stopped = rp is not None and self.mem[RAM_BASE + rp] >= 0x7F    # CalcEngineRpm's stopped test
+                    self.mask_ctx = "fg $%05X%s" % (pc, " stopped" if stopped else "")
+        elif self.mask_since is not None:
+            d = self.clk - self.mask_since
+            if d > self.mask_max.get(self.mask_ctx, 0):
+                self.mask_max[self.mask_ctx] = d
+            self.mask_since = None
 
     def boot(self, max_clk):
         """Run Reset from the reset vector until MainLoop (the target of Reset's wait for SLOCK),
@@ -794,6 +858,9 @@ class Bench(RawFrameCPU):
         if not self.run(max_clk, stop_pc=mainloop):
             raise Halt("Reset did not reach MainLoop ($%05X)" % mainloop)
         self.t0 = self.clk
+        self.mask_since = None                     # windows of the boot are not measured
+        self.min_sp, self.ic1_lat_max, self.ic1_overruns = 0x87FE, 0, 0
+        self.mask_max, self.nested, self.nest_max, self.isr_unmasked = {}, {}, 0, {}
         self.edges = [(t + self.t0, p, lv, ang) for t, p, lv, ang in edges]
         self.events = []
         self.isr_log = []
@@ -1110,15 +1177,16 @@ def one_run(args):
     scen = args[13] if len(args) > 13 else None
     main = args[14] if len(args) > 14 else False
     div_policy = args[15] if len(args) > 15 else "keep"
+    timing = args[16] if len(args) > 16 else "rough"
     image = open(image_path, "rb").read()
     eq = labels(pn)
     points = scen["rpm"] if scen else [(0, rpm), (cycles * 720, rpm)]
     faults = scen["faults"] if scen else ()
     tl = Timeline(points, fsys)
     init, edges = edges_from_profile(prof, inv_crank, inv_cam, shift, tl, start, cycles, faults)
-    cpu = Bench(image, eq, init, edges, tl, start, adc, fsys, cost)
+    cpu = Bench(image, eq, init, edges, tl, start, adc, fsys, cost, timing)
     cpu.div_policy = div_policy
-    res = dict(inv_crank=inv_crank, inv_cam=inv_cam, shift=shift, rpm=rpm, start=start)
+    res = dict(inv_crank=inv_crank, inv_cam=inv_cam, shift=shift, rpm=rpm, start=start, timing=timing)
     if scen:
         res["scenario"] = scen["name"]
     try:
@@ -1173,7 +1241,12 @@ def one_run(args):
                isr_max_ins={("$%02X" % v): max(n for vv, d, n in cpu.isr_log if vv == v)
                             for v in sorted({x[0] for x in cpu.isr_log})},
                final_flags=cpu.mem[RAM_BASE + eq["CrankSyncFlags"]],
-               div_overflows={("$%05X" % a): cpu.div_overflows.count(a) for a in sorted(set(cpu.div_overflows))})
+               div_overflows={("$%05X" % a): cpu.div_overflows.count(a) for a in sorted(set(cpu.div_overflows))},
+               min_sp="$F%04X" % cpu.min_sp,
+               mask_max_us={k: round(v / fsys * 1e6, 1) for k, v in sorted(cpu.mask_max.items(), key=lambda x: -x[1])[:6]},
+               ic1_latency_max_us=round(cpu.ic1_lat_max / fsys * 1e6, 1), ic1_overruns=cpu.ic1_overruns,
+               nest_max=cpu.nest_max, nested={"$%02X in $%02X" % (b, a): n for (a, b), n in sorted(cpu.nested.items())},
+               isr_unmasked={"$%02X" % v: n for v, n in sorted(cpu.isr_unmasked.items())})
     lc = cpu.t0 + int(tl.clk((cycles - 1) * 720))
     res["oc_edges"] = [(pin, v, round((cpu.angle(t) - start) % 720, 1)) for t, pin, v, src in cpu.oc_log if t >= lc]
     if trace:
@@ -1211,6 +1284,9 @@ def main():
                          "names from ADC_DEFAULT, '*' for any other input")
     ap.add_argument("--fsys", type=float, default=16.777216e6)
     ap.add_argument("--cost", type=float, default=1.0, help="scale of the instruction time model (timing sensitivity)")
+    ap.add_argument("--timing", default="rough", choices=("rough", "rm"),
+                    help="instruction time: rough (2 + 2 x length clocks, the recorded results) or rm (CPU16RM "
+                         "Table 6-36 cycles with the SBEC3 wait states, tools/cpu16_timing.py)")
     ap.add_argument("--one", help="INV_CRANK,INV_CAM,SHIFT for a single combination")
     ap.add_argument("--div-overflow", default="keep", choices=("keep", "saturate", "truncate", "halt"),
                     help="what EDIV/EDIVS leave on quotient overflow, which CPU16RM leaves unspecified "
@@ -1279,7 +1355,7 @@ def main():
     if a.scenarios:
         c, m, sh = (int(x) for x in (a.one or "1,1,0").split(","))
         jobs = [(a.image, pn, prof, c, m, sh, sc["rpm"][-1][1], 0, sc.get("cycles", 6), a.adc, a.fsys, a.cost, False, sc,
-                 a.main, a.div_overflow)
+                 a.main, a.div_overflow, a.timing)
                 for sc in scenarios(a.long) if not a.only or a.only in sc["name"]]
         with Pool(a.j) as p:
             res = p.map(one_run, jobs)
@@ -1309,7 +1385,7 @@ def main():
         return 0
     combos = [tuple(int(x) for x in a.one.split(","))] if a.one else \
         [(c, m, s) for c in (0, 1) for m in (0, 1) for s in (0, 360)]
-    jobs = [(a.image, pn, prof, c, m, s, int(r), int(st), a.cycles, a.adc, a.fsys, a.cost, a.trace, None, a.main, a.div_overflow)
+    jobs = [(a.image, pn, prof, c, m, s, int(r), int(st), a.cycles, a.adc, a.fsys, a.cost, a.trace, None, a.main, a.div_overflow, a.timing)
             for (c, m, s) in combos for r in a.rpm.split(",") for st in a.starts.split(",")]
     with Pool(a.j) as p:
         res = p.map(one_run, jobs)
