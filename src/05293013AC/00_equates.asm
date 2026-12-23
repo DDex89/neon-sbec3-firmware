@@ -1023,7 +1023,7 @@ BrakeSwFlags     equ $02ED        ; $F82ED
 ;                 bit 0: used by MapKeyOnCheck
 DiagStatusByte   equ $02EE        ; $F82EE
 ObdWork          equ $02F0        ; $F82F0
-ObdMode6Index    equ $02FB        ; $F82FB
+ObdPendingScanIndex equ $02FB        ; $F82FB
 ObdTxItemsLeft   equ $02FC        ; $F82FC
 SciCounter       equ $02FD        ; $F82FD
 LookupResult     equ $02FE        ; $F82FE

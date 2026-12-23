@@ -1090,6 +1090,14 @@
    "row_size": 352,
    "pairs": true,
    "desc": "Pairs of EEPROM word index and RAM copy address (offset from Z), 88 entries: EepromReadInit reads each word into its copy (loop to $1EBE0), EepromWriteQueue writes them back"
+  },
+  "1CBE4": {
+   "name": "ObdPendingList",
+   "kind": "words",
+   "size": 126,
+   "rows": 21,
+   "row_size": 6,
+   "desc": "OBD mode 7 (pending codes): one 6-byte entry per pending fault — RAM byte (word), bit mask (word), fault descriptor whose row gives the code; scanned with SciCounter"
   }
  }
 }

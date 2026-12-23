@@ -1280,7 +1280,7 @@
  "0265": "FuelSenderMonDelta",
  "02EC": "BrakeSwitchMonCount",
  "02EE": "DiagStatusByte",
- "02FB": "ObdMode6Index",
+ "02FB": "ObdPendingScanIndex",
  "0356": "BaroUpdateSteps",
  "0362": "ThrottleAboveClosedScaled",
  "038D": "KnockLearnSteps",

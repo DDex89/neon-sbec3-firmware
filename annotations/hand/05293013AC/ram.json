@@ -413,7 +413,7 @@
  "06F2": "Unread06F2",
  "06B7": "IdleStableCount",
  "0721": "ThrottleOpenDelay",
- "02FB": "ObdMode6Index",
+ "02FB": "ObdPendingScanIndex",
  "0104": "ObdTid11Status",
  "0105": "ObdTid11Result",
  "0106": "ObdTid13Status",

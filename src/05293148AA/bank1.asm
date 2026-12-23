@@ -19403,15 +19403,30 @@ L1CB9A:
         dc.b    $00,$C4,$00,$10,$3E,$9F,$00,$BD,$00,$10,$3C,$C9,$00,$BC,$00,$10
         dc.b    $3C,$65,$00,$B8,$00,$10,$3C,$BF,$00,$B9,$00,$10,$3F,$67,$00,$BA
         dc.b    $00,$10,$3C,$5B,$00,$BB,$00,$10,$3D,$23,$00,$BE,$00,$10,$3A,$2B
-        dc.b    $00,$B6,$00,$02,$3F,$E9,$00,$B6,$00,$01,$3F,$DF,$00,$C2,$00,$10
-        dc.b    $3C,$FB,$00,$C0,$00,$10,$3D,$05,$00,$C3,$00,$10,$3D,$0F,$00,$C1
-        dc.b    $00,$10,$3D,$19,$00,$E8,$00,$01,$3C,$8D,$00,$E8,$00,$02,$3C,$97
-        dc.b    $00,$E8,$00,$04,$3C,$A1,$00,$E8,$00,$08,$3C,$AB,$00,$E8,$00,$10
-        dc.b    $3F,$2B,$00,$E8,$00,$20,$3F,$35,$00,$E8,$00,$40,$3C,$83,$00,$B5
-        dc.b    $00,$80,$3E,$27,$00,$B5,$00,$40,$3C,$D3,$00,$B5,$00,$20,$3E,$4F
-        dc.b    $00,$B5,$00,$10,$39,$BD,$00,$B5,$00,$08,$3D,$C3,$00,$B5,$00,$04
-        dc.b    $3D,$5F,$00,$B5,$00,$02,$3D,$4B,$00,$B5,$00,$01,$3D,$55,$00,$B6
-        dc.b    $00,$08,$3E,$77,$00,$B6,$00,$04,$3F,$7B
+        dc.b    $00,$B6,$00,$02,$3F,$E9,$00,$B6,$00,$01,$3F,$DF
+
+;---------------------------------------------------------------------------------------------------
+; ObdPendingList ($1CBE4): 21 rows of 6 bytes
+; OBD mode 7 (pending codes): one 6-byte entry per pending fault — RAM byte (word), bit mask (word), fault descriptor whose row gives the code; scanned with SciCounter
+;---------------------------------------------------------------------------------------------------
+ObdPendingList:
+        dc.b    $00,$C2,$00,$10,$3C,$FB,$00,$C0          ; MonStatusFuelSysTooRich1, Count3s, P0172 row, MonStatusFuelSysTooLean1
+        dc.b    $00,$10,$3D,$05,$00,$C3,$00,$10          ; Count3s, P0171 row, MonStatusFuelSysTooRich2, Count3s
+        dc.b    $3D,$0F,$00,$C1,$00,$10,$3D,$19          ; P0175 row, MonStatusFuelSysTooLean2, Count3s, P0174 row
+        dc.b    $00,$E8,$00,$01,$3C,$8D,$00,$E8          ; MisfireRecordDD, $0001, P0301 row, MisfireRecordDD
+        dc.b    $00,$02,$3C,$97,$00,$E8,$00,$04          ; UnexpectedIrqStack4, P0302 row, MisfireRecordDD, UnexpectedIrqStack6
+        dc.b    $3C,$A1,$00,$E8,$00,$08,$3C,$AB          ; P0303 row, MisfireRecordDD, ResetCountsExtSw, P0304 row
+        dc.b    $00,$E8,$00,$10,$3F,$2B,$00,$E8          ; MisfireRecordDD, Count3s, P0305 row, MisfireRecordDD
+        dc.b    $00,$20,$3F,$35,$00,$E8,$00,$40          ; EngineStateFlags, P0306 row, MisfireRecordDD, ReadinessIncomplete
+        dc.b    $3C,$83,$00,$B5,$00,$80,$3E,$27          ; P0300 row, ObdPriorFailSwitch, $0080, P0740 row
+        dc.b    $00,$B5,$00,$40,$3C,$D3,$00,$B5          ; ObdPriorFailSwitch, ReadinessIncomplete, P1899 row, ObdPriorFailSwitch
+        dc.b    $00,$20,$3E,$4F,$00,$B5,$00,$10          ; EngineStateFlags, P0703 row, ObdPriorFailSwitch, Count3s
+        dc.b    $39,$BD,$00,$B5,$00,$08,$3D,$C3          ; P0500 row, ObdPriorFailSwitch, ResetCountsExtSw, P1294 row
+        dc.b    $00,$B5,$00,$04,$3D,$5F,$00,$B5          ; ObdPriorFailSwitch, UnexpectedIrqStack6, P0125 row, ObdPriorFailSwitch
+        dc.b    $00,$02,$3D,$4B,$00,$B5,$00,$01          ; UnexpectedIrqStack4, P0138 row, ObdPriorFailSwitch, $0001
+        dc.b    $3D,$55,$00,$B6,$00,$08,$3E,$77          ; P0158 row, ObdPriorFailO2, ResetCountsExtSw, P0137 row
+        dc.b    $00,$B6,$00,$04,$3F,$7B                  ; ObdPriorFailO2, UnexpectedIrqStack6, P0157 row
+
 L1CC62:
         LDAA    >ObdRequestId,Z
         CMPA    #$05

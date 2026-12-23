@@ -11555,7 +11555,7 @@ L17A9E:
         LBNE    L17F82
         TST     >ObdTxItemsLeft,Z
         LBNE    L180F8
-        TST     >ObdMode6Index,Z
+        TST     >ObdPendingScanIndex,Z
         LBNE    L18508
         LDAA    >SciReplyState,Z
         CMPA    #$0C
@@ -12488,11 +12488,22 @@ L184AE:
         STD     >ObdA2C,Z
         LDAA    #$0B
         JMP     L18678
-        dc.b    $00,$BD,$00,$10,$39,$CC,$00,$BB,$00,$10,$39,$D6,$00,$BE,$00,$10
-        dc.b    $39,$E0,$00,$BC,$00,$10,$39,$EA,$01,$2F,$00,$01,$39,$5E,$01,$2F
-        dc.b    $00,$02,$39,$68,$01,$2F,$00,$04,$39,$72,$01,$2F,$00,$08,$39,$7C
-        dc.b    $01,$2F,$00,$10,$3B,$FC,$01,$2F,$00,$20,$3C,$06,$01,$2F,$00,$40
-        dc.b    $39,$54
+
+;---------------------------------------------------------------------------------------------------
+; ObdPendingList ($184BC): 11 rows of 6 bytes
+; OBD mode 7 (pending codes): one 6-byte entry per pending fault — RAM byte (word), bit mask (word), fault descriptor whose row gives the code; scanned with ObdPendingScanIndex
+;---------------------------------------------------------------------------------------------------
+ObdPendingList:
+        dc.b    $00,$BD,$00,$10,$39,$CC,$00,$BB          ; MonStatusFuelSysTooRich1, CamCrankSyncCount, P0172 row, MonStatusFuelSysTooLean1
+        dc.b    $00,$10,$39,$D6,$00,$BE,$00,$10          ; CamCrankSyncCount, P0171 row, MonStatusFuelSysTooRich2, CamCrankSyncCount
+        dc.b    $39,$E0,$00,$BC,$00,$10,$39,$EA          ; P0175 row, MonStatusFuelSysTooLean2, CamCrankSyncCount, P0174 row
+        dc.b    $01,$2F,$00,$01,$39,$5E,$01,$2F          ; Misfire62C, $0001, P0301 row, Misfire62C
+        dc.b    $00,$02,$39,$68,$01,$2F,$00,$04          ; UnexpectedEventContextWord0, P0302 row, Misfire62C, UnexpectedEventContextWord1
+        dc.b    $39,$72,$01,$2F,$00,$08,$39,$7C          ; P0303 row, Misfire62C, SystemFlags00A, P0304 row
+        dc.b    $01,$2F,$00,$10,$3B,$FC,$01,$2F          ; Misfire62C, CamCrankSyncCount, P0305 row, Misfire62C
+        dc.b    $00,$20,$3C,$06,$01,$2F,$00,$40          ; SriMileage, P0306 row, Misfire62C, $0040
+        dc.b    $39,$54                                  ; P0300 row
+
 L184FE:
         LDAA    >ObdRequestId,Z
         CMPA    #$05
@@ -12510,7 +12521,7 @@ L18524:
         LDAB    #$01
         TBYK
 L18528:
-        LDAB    >ObdMode6Index,Z
+        LDAB    >ObdPendingScanIndex,Z
         LDY     #$84BC
         ABY
         LDE     $0000,Y
@@ -12518,10 +12529,10 @@ L18528:
         ANDA    $03,Y
         BNE     L18556
         ADDB    #$06
-        STAB    >ObdMode6Index,Z
+        STAB    >ObdPendingScanIndex,Z
         CMPB    #$42
         BCS     L18528
-        CLR     >ObdMode6Index,Z
+        CLR     >ObdPendingScanIndex,Z
         TST     >ObdWork,Z
         BNE     L185AC
         PULM    CCR
@@ -12549,12 +12560,12 @@ L18556:
         XGDX
         STE     $0000,X
         INC     >ObdWork,Z
-        LDAB    >ObdMode6Index,Z
+        LDAB    >ObdPendingScanIndex,Z
         ADDB    #$06
-        STAB    >ObdMode6Index,Z
+        STAB    >ObdPendingScanIndex,Z
         CMPB    #$42
         BCS     L185A2
-        CLR     >ObdMode6Index,Z
+        CLR     >ObdPendingScanIndex,Z
         BRA     L185AC
 L185A2:
         LDAA    >ObdWork,Z
