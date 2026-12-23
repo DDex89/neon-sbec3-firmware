@@ -80,6 +80,22 @@ As in [calibration.md](calibration.md): rpm = x * 32, kPa = x / 2.428, spark = x
 deg C = x - 128, volts = x / 16.19 (battery) or x / 51 (knock), dead time in microseconds = x * 32.
 Fuel tables are shown as the percentage change they apply, (x / 256) * 100, signed.
 
+## Entry limits
+
+The XDFs limit what can be typed to the range in which the firmware uses each item as its unit says
+(`annotations/xdf_limits.json`, applied by `tools/xdf.py`). TunerPro clamps an edited value to the
+range: a constant carries `rangelow`/`rangehigh` with flags `0xC`, a table the z-axis `min`/`max` with
+flags `0x30` (the encoding TunerPro-compatible writers use; check once in your TunerPro version that a
+locked cell cannot be changed). The description of every limited item ends with "Entry limited to ...",
+the reason and the code that sets it. TunerPro only guards its own editor: check an edited image with
+the pre-flash checker as well (TODO).
+
+Locked items:
+
+| Item | Images | Value | Why |
+|---|---|---|---|
+| `IacChargeStep` | every XDF that has it (11 images; 0 on all of them) | 0 | A non-zero step makes Isr_PIT -> ChargeControl -> IacChargeStepCalc call IacSetTarget, which ends with `ANDP #$FF1F` (04887050 $0B4F4, 05293013AC $0B5EE): the rest of that PIT invocation runs at IP 0, so IC1 and a second PIT can nest into it; in the model the PIT then runs up to 899 us (period 854 us) and the stack reaches the 202/204-byte case ([pit-tail.md](pit-tail.md)). Unlocking needs a firmware fix of IacSetTarget (ReCore TODO) |
+
 ## Checksum
 
 TunerPro does not correct the SBEC3 checksum. After saving an edited image run

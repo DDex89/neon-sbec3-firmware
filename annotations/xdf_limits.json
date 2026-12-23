@@ -1,0 +1,12 @@
+{
+  "_comment": "Entry limits for the XDFs (tools/xdf.py): the raw range in which the firmware uses each item as its unit says. 'hand': reviewed limits by item name (optional 'images': list of part numbers, default all), with the reason and the code that sets it. 'auto': per image, written by tools/xdf_limits.py from the code that reads each item. Hand entries win. docs/en/tunerpro.md#entry-limits.",
+  "hand": {
+    "IacChargeStep": {
+      "low": 0,
+      "high": 0,
+      "why": "locked. 0 on every stock calibration. A non-zero step makes Isr_PIT -> ChargeControl -> IacChargeStepCalc call IacSetTarget, which ends with ANDP #$FF1F: the rest of that PIT runs at IP 0, so IC1 and a second PIT can nest into it (stack up to 202/204 bytes, PIT timers late). Unlocking needs the ReCore fix of IacSetTarget (TODO). docs/en/pit-tail.md",
+      "evidence": "04887050: IacSetTarget ANDP #$FF1F at $0B4F4, IacChargeStepCalc $0B4FA; 05293013AC: ANDP at $0B5EE, IacChargeStepCalc $0B5F4"
+    }
+  },
+  "auto": {}
+}

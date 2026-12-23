@@ -51,6 +51,62 @@ CATEGORY_WORDS = [("Fuel", "Fuel"), ("Injector", "Fuel"), ("Spark", "Spark"), ("
                   ("RevLimit", "Limits"), ("SpeedLimit", "Limits"), ("Fault", "Faults")]
 FAULT_FIELDS = ["row", "count", "blink", "attr", "mask", "byte", "P hi", "P lo", "spare", "spare"]
 
+# Entry limits (annotations/xdf_limits.json): the raw range in which the firmware uses a value as its
+# unit says. "hand" entries (by name, optionally only for some images) win over the "auto" entries
+# that tools/xdf_limits.py derives per image from the code that reads each item. TunerPro clamps an
+# edited value to the range: constants carry rangelow/rangehigh with flags 0xC, tables the z axis
+# min/max with flags 0x30 (the encoding TunerPro-compatible writers use).
+LIMITS = load("xdf_limits.json")
+
+
+def limit_for(pn, name):
+    h = LIMITS.get("hand", {}).get(name)
+    if h and (h.get("images", "*") == "*" or pn in h["images"]):
+        return h
+    return LIMITS.get("auto", {}).get(pn, {}).get(name)
+
+
+def display(unit, raw):
+    eq = UNITS.get(unit, UNITS["raw"])[0]
+    return eval(eq, {"__builtins__": {}}, {"X": raw})
+
+
+def limit_note(lim, unit):
+    lo, hi = display(unit, lim["low"]), display(unit, lim["high"])
+    dec = UNITS.get(unit, UNITS["raw"])[2]
+    rng = fmt(lo, dec) if lo == hi else "%s to %s" % (fmt(lo, dec), fmt(hi, dec))
+    return "Entry limited to %s%s (raw %s): %s" % (
+        rng, (" " + UNITS[unit][1]) if UNITS.get(unit, ("", ""))[1] else "",
+        lim["low"] if lim["low"] == lim["high"] else "%s..%s" % (lim["low"], lim["high"]), lim["why"])
+
+
+def add_note(e, text):
+    d = e.find("description")
+    t = (d.text or "").rstrip()
+    d.text = t + ("" if not t else " " if t.endswith(".") else ". ") + text
+
+
+def apply_table_limit(e, z, lim, unit):
+    lo, hi = sorted((display(unit, lim["low"]), display(unit, lim["high"])))
+    e.set("flags", "0x30")
+    out = z.find("outputtype")
+    for tag, v in (("min", lo), ("max", hi)):
+        el = Element(tag)
+        el.text = "%.6f" % v
+        z.insert(list(z).index(out), el)
+    add_note(e, limit_note(lim, unit))
+
+
+def apply_constant_limit(e, lim, unit):
+    lo, hi = sorted((display(unit, lim["low"]), display(unit, lim["high"])))
+    e.set("flags", "0xC")
+    out = e.find("outputtype")
+    for tag, v in (("rangehigh", hi), ("rangelow", lo)):
+        el = Element(tag)
+        el.text = "%.6f" % v
+        e.insert(list(e).index(out) + 1, el)
+    add_note(e, limit_note(lim, unit))
+
 
 class Xdf:
     def __init__(self, title, size, desc):
@@ -124,6 +180,7 @@ class Xdf:
         SubElement(a, "decimalpl").text = str(dec)
         SubElement(a, "outputtype").text = output
         self.math(a, eq)
+        return a
 
     def write(self, path):
         indent(self.root, space=" ")
@@ -210,7 +267,10 @@ def main():
             X.label_axis(e, "x", ["value"])
             xa, ya = (a + 2, a + 3) if kind == "2D" else (a + 3, a + 2)
             X.embedded_axis(e, "y", xa, n, xu, stride=16)
-            X.zdata(e, ya, n, 1, yu, signed, major=16)
+            z = X.zdata(e, ya, n, 1, yu, signed, major=16)
+            lim = limit_for(pn, t["name"])
+            if lim:
+                apply_table_limit(e, z, lim, yu)
         elif kind in ("3D", "3Dn"):
             ny, nx, sg = d[a], d[a + 1], d[a + 2]
             zu = c.get("z", "raw")
@@ -234,7 +294,10 @@ def main():
                 X.label_axis(e, "y", [fmt(conv(v), dec) for v in vals], "%s (rows set by %s)" % (text, st["name"]))
             else:
                 X.label_axis(e, "y", [str(round(r * 255 / max(1, ny - 1))) for r in range(ny)], "row position 0-255")
-            X.zdata(e, p, ny, nx, zu, sg != 0)
+            z = X.zdata(e, p, ny, nx, zu, sg != 0)
+            lim = limit_for(pn, t["name"])
+            if lim:
+                apply_table_limit(e, z, lim, zu)
         elif kind == "grid":
             e = X.item("XDFTABLE", t["name"], (c.get("desc") or "") + " $%04X" % a, [c.get("category", "Other")])
             X.label_axis(e, "x", [str(i + 1) for i in range(t["cols"])])
@@ -295,6 +358,9 @@ def main():
         SubElement(e, "decimalpl").text = str(dec)
         SubElement(e, "outputtype").text = "1"
         Xdf.math(e, eq)
+        lim = limit_for(pn, v["name"])
+        if lim:
+            apply_constant_limit(e, lim, u)
     apply_stock_options(X.root, pn)
     n_flags = sum(e.tag == "XDFFLAG" for e in X.root)
     X.write(out)

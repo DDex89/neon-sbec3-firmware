@@ -41,13 +41,30 @@ cross-project documentation audit that stays there.
   [spark-events.md](docs/en/spark-events.md) (edges follow SparkAdvanceD11 + the 60-count lead within
   -0.13..+0.07 degrees, dwell $109A counts; edge cases below). Bench scenarios B1-B7 in
   [sbec3-bench-validation.md](docs/en/sbec3-bench-validation.md#pre-bench-model-expectations-2026-12-23).
-- [ ] Trace to the instruction two stock scheduler cases from spark-events.md (edited maps at $7F): the
-  second coil pulse of about 6 us about 1 degree after each spark at 6000 rpm, and the 2.5-3.9 degree late
-  spark at 7200 rpm (EventTimingLimit or the late-compare branch). The dwell cut at 800 rpm (dwell starts
-  at the scheduling reference) is understood from the code path but not instruction-traced either.
-- [ ] Owner question: PartThrottleSpark is flagged unsigned in the XDF and the catalogue, but CalcSpark
-  sign-extends SparkTermBase, so cells of $80 and more act as negative angles (lower clamp). Should the XDF
-  limit PT cells to $00-$7F (0-63.5 degrees) and say so in the description? Not changed.
+- [x] Traced to the instruction (2026-12-23, owner request): the dwell cut at 800 rpm, the second coil pulse
+  at 6000 rpm and the late spark at 7200 rpm with maps at $7F all come from Isr_GPT_IC1 $049E8-$04A5C on
+  04887050 (same code on 05293013AC): dwell start into TOC3/TOC4 at $04A06, forced on by CFORC at $04A34 when
+  it is past, spark forced by CFORC at $04A5C when its time is past, with no check whether the event has
+  already fired; a dwell forced at $04AFC arms no spark because a forced compare sets no flag. Stock limit
+  about 65.9/62.7/61.5 degrees at 3000/6000/7200 rpm, full dwell at 800 rpm up to about 48 degrees.
+  [spark-events.md](docs/en/spark-events.md#reading). Spark V2 replaces this scheduling (ReCore TODO).
+- [x] IacChargeStep locked to 0 in every XDF that has it (2026-12-23, owner decision "option A"): stock 0 on
+  all 11 images; a non-zero step drops the PIT mask through IacSetTarget's ANDP #$FF1F
+  ([pit-tail.md](docs/en/pit-tail.md)). Mechanism: `annotations/xdf_limits.json` (hand and per-image auto
+  limits) applied by `tools/xdf.py` (constants rangelow/rangehigh, flags 0xC; tables z min/max, flags 0x30);
+  [tunerpro.md](docs/en/tunerpro.md#entry-limits). Option B (fix IacSetTarget so the item can be unlocked)
+  is in the ReCore TODO.
+- [ ] Owner check in TunerPro: open a regenerated XDF and try to change IacChargeStep: the value must stay 0.
+  If TunerPro lets it change, the range encoding (flags 0x30 with z min/max) needs another variant.
+- [ ] XDF units and limits that match the firmware (owner request 2026-12-23, plan approved): (1) derive the
+  limits of every table and constant from the code that reads it (sign extension such as SparkTermBase,
+  direct clamps after the read, divisors that must not be 0), per image, with the evidence address, into
+  `annotations/xdf_limits.json` (`tools/xdf_limits.py`); unchecked items keep the storage range and say so;
+  units checked against the readers in every family as done for spark on 2026-12-20; (2) a pre-flash
+  checker `tools/calcheck.py`: the same limits, strictly increasing axes, locked items, spark advance against
+  its rpm column (the stock scheduler limit above), checksum; (3) 04887050/05293013AC first, then
+  05007038/05293148AA, 05269854, 05293190AC and the 256 KiB images. PartThrottleSpark ($00-$7F, sign
+  extension in CalcSpark) is the first known case.
 - [ ] Validate the timing model on the bench (scenario B1): wait states, interrupt entry clocks and the GPT
   clock are assumptions until coil edges confirm them.
 

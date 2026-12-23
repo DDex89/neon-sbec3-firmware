@@ -12605,9 +12605,9 @@
    </MATH>
   </XDFAXIS>
  </XDFTABLE>
- <XDFTABLE uniqueid="0x252" flags="0x0">
+ <XDFTABLE uniqueid="0x252" flags="0x30">
   <title>IacChargeStep</title>
-  <description>IAC opening step against the charging deficit ChargeDeficit (target charging voltage minus battery voltage) $29D1, 2D; inputs: ChargeDeficit</description>
+  <description>IAC opening step against the charging deficit ChargeDeficit (target charging voltage minus battery voltage) $29D1, 2D; inputs: ChargeDeficit. Entry limited to 0 (raw 0): locked. 0 on every stock calibration. A non-zero step makes Isr_PIT -&gt; ChargeControl -&gt; IacChargeStepCalc call IacSetTarget, which ends with ANDP #$FF1F: the rest of that PIT runs at IP 0, so IC1 and a second PIT can nest into it (stack up to 202/204 bytes, PIT timers late). Unlocking needs the ReCore fix of IacSetTarget (TODO). docs/en/pit-tail.md</description>
   <CATEGORYMEM index="0" category="1" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -12635,6 +12635,8 @@
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x29D4" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
    <units />
    <decimalpl>0</decimalpl>
+   <min>0.000000</min>
+   <max>0.000000</max>
    <outputtype>1</outputtype>
    <MATH equation="X">
     <VAR id="X" />
