@@ -11476,10 +11476,10 @@ L17D7A:
         SUBA    <IacPosition,Z
         BCS     L17D96
         BRSET   >IdleFlags,Z,#$40,L17D8E                 ; bit 6: set and cleared by IdleRpmTarget, read by idle, closed-loop trim and purge test; meaning not settled
-        CMPA    >PurgeFlowTrimDrop
+        CMPA    >PurgeFlowIacDrop
         BRA     L17D92
 L17D8E:
-        CMPA    >PurgeFlowTrimDropAlt
+        CMPA    >PurgeFlowIacDropAlt
 L17D92:
         LBCC    L17E24
 L17D96:

@@ -5619,8 +5619,8 @@ PurgeTestRpmRise:
         dc.b    $FF                                      ; Purge flow test (PurgeFlowTest, idle, purge cell 1): rise of EngineRpm over the start value that counts as a purge effect
 PurgeTestRampMin:
         dc.b    $A6                                      ; Purge flow test (PurgeFlowTest, idle, purge cell 1): purge test ramp (PurgeTestRamp) at or above which the effect is judged
-PurgeFlowTrimDrop:
-        dc.b    $7F                                      ; EVAP purge flow test: short-term trim drop that counts as purge flow (also used by O2UpTrim)
+PurgeFlowIacDrop:
+        dc.b    $7F                                      ; EVAP purge flow test at idle (PurgeFlowTest): drop of the IAC position from its value at the test start (PurgeTestIacStart - IacPosition) at or above which purge flow counts as seen; also the mode $06 TID $51 limit (was named PurgeFlowTrimDrop after the reference constant of another use)
 PurgeTestTrimDrop:
         dc.b    $1D                                      ; Purge flow test (PurgeFlowTest, idle, purge cell 1): drop of the filtered short-term trim from its start value that counts as a purge effect
 PurgeTestSparkDrop:
@@ -5650,8 +5650,8 @@ PurgeTestBattTempMin:
         dc.b    $84                                      ; Purge flow test (PurgeFlowTest, idle, purge cell 1): BatteryTemp at or above this
 PurgeTestSpeedMax:
         dc.b    $02                                      ; Purge flow test (PurgeFlowTest, idle, purge cell 1): VehicleSpeedCoarse below this
-PurgeFlowTrimDropAlt:
-        dc.b    $7F                                      ; As PurgeFlowTrimDrop with IdleFlags bit 6 set
+PurgeFlowIacDropAlt:
+        dc.b    $7F                                      ; As PurgeFlowIacDrop with IdleFlags bit 6 set; mode $06 sends it for TID $51 when PurgeLimitSelect bit 1 is set
 PurgeTestTrimDropAlt:
         dc.b    $1D                                      ; As PurgeTestTrimDrop with IdleFlags bit 6 set
 PurgeTestRpmRiseAlt:

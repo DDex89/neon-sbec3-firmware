@@ -21481,8 +21481,8 @@
   </MATH>
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x4D6" flags="0x0">
-  <title>PurgeFlowTrimDrop</title>
-  <description>EVAP purge flow test: short-term trim drop that counts as purge flow (also used by O2UpTrim) $2481</description>
+  <title>PurgeFlowIacDrop</title>
+  <description>EVAP purge flow test at idle (PurgeFlowTest): drop of the IAC position from its value at the test start (PurgeTestIacStart - IacPosition) at or above which purge flow counts as seen; also the mode $06 TID $51 limit (was named PurgeFlowTrimDrop after the reference constant of another use) $2481</description>
   <CATEGORYMEM index="0" category="10" />
   <EMBEDDEDDATA mmedaddress="0x2481" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
@@ -21661,8 +21661,8 @@
   </MATH>
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x4E5" flags="0x0">
-  <title>PurgeFlowTrimDropAlt</title>
-  <description>As PurgeFlowTrimDrop with IdleFlags bit 6 set $2492</description>
+  <title>PurgeFlowIacDropAlt</title>
+  <description>As PurgeFlowIacDrop with IdleFlags bit 6 set; mode $06 sends it for TID $51 when PurgeLimitSelect bit 1 is set $2492</description>
   <CATEGORYMEM index="0" category="10" />
   <EMBEDDEDDATA mmedaddress="0x2492" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />

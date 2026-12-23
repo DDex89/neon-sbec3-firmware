@@ -138,7 +138,9 @@ cross-project documentation audit that stays there.
   Left: A and 05269854 1 each (a $00,Z operand after XGDZ, not RAM); B: the Mode 6 responder
   (JumpTable_18086, TIDs $00/$11/$13/$15/$19-$1C/$20-$22/$31/$33/$35/$39-$3C/$40/$41/$51-$53/$60/$61
   from the TID/offset list before it) was decoded and its records named ObdTidNNStatus/Result with
-  the word limits ObdTid11/13/31/33Limit; what each test measures is still open;
+  the word limits ObdTid11/13/31/33Limit; what each test measures is decoded (2026-12-23, table in
+  docs/en/obd-services-by-family.md: value, limit, CID per TID; the B/A constant at $2481/$2468 that was named
+  PurgeFlowTrimDrop is the IAC drop limit, now PurgeFlowIacDrop/Alt);
   then (2026-12-23) C's 78 and B's 8: $009D-$00A8 and $0284/$0285 are the fields of C's two catalyst
   monitor records ($170DE, $17128; shared body after CatMonitorBank2): CatMonRatioTest1/2 (this test's
   down/up switch ratio), CatMonRatio1/2 (slow-filtered ratio, the TID $21/$22 result), CatMonRatioFast1/2,

@@ -2188,6 +2188,14 @@
    "desc": "OBD mode 6 test $33: limit sent with ObdTid33Result (word)",
    "size": 2,
    "category": "Diagnostics"
+  },
+  "2481": {
+   "name": "PurgeFlowIacDrop",
+   "desc": "EVAP purge flow test at idle (PurgeFlowTest): drop of the IAC position from its value at the test start (PurgeTestIacStart - IacPosition) at or above which purge flow counts as seen; also the mode $06 TID $51 limit (was named PurgeFlowTrimDrop after the reference constant of another use)"
+  },
+  "2492": {
+   "name": "PurgeFlowIacDropAlt",
+   "desc": "As PurgeFlowIacDrop with IdleFlags bit 6 set; mode $06 sends it for TID $51 when PurgeLimitSelect bit 1 is set"
   }
  },
  "special": {

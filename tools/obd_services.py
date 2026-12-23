@@ -99,6 +99,7 @@ def survey(pn):
     for pid,names in PIDDATA.items():   # the data each unadvertised PID handler sends (checked)
         if pid in S['m1_impl']: assert all(any(n in x for x in ins[H[pid]:H[pid]+4]) for n in names),(pn,hex(pid))
     if pn in O2REC: S['hidden']=hidden_check(pn,ins,lab,default,modes,rom)
+    if pn=='05293013AC': S['m6b']=m6_b(pn,ins,lab,default,modes,rom)
     if 5 in modes:
         t=lab[modes[5]]; body='\n'.join(ins[t:t+100])
         S['m5']=sorted({int(x,16) for x in re.findall(r'CMPB    #\$([0-9A-F]{2})',body) if int(x,16)>0x60})
@@ -165,6 +166,64 @@ def sensors(pn,ins,lab,default,modes,rom):
     k=pid_handlers(pn,ins,lab,default,modes)[0x13]; o=re.match(r'LDAA\s+>?(\$[0-9A-F]{4}|\w+)$',ins[k]).group(1)
     v=rom[int(o[1:],16) if o.startswith('$') else scalars(pn)[o]]
     return v,[('B%dS%d'%(1+j//4,1+j%4)) for j in range(8) if v&(1<<j)]
+# What each mode 6 answer of B is (checked 2026-12-23): TID -> (test, value, limits in the order the handler loads them)
+M6B=[(0x11,('O2 response, upstream sensor bank 1','отклик O2, верхний датчик банка 1'),
+           ('switches of the sensor across the lean/rich levels around its trim, summed over the test windows (low byte)',
+            'переключения датчика через бедный/богатый уровни около его коррекции, сумма за окна теста (младший байт)'),['ObdTid11Limit']),
+     (0x13,('O2 response, upstream sensor bank 1','отклик O2, верхний датчик банка 1'),
+           ('fast steps of the sensor (sample-to-sample change above the step threshold), summed over the test windows (low byte)',
+            'быстрые скачки датчика (изменение между отсчётами больше порога), сумма за окна теста (младший байт)'),['ObdTid13Limit']),
+     (0x15,('catalyst bank 1: test validity','катализатор банка 1: годность теста'),
+           ('upstream O2 switches counted during the test (low byte of CatMonUpSwitches1)','переключения верхнего O2 за тест (младший байт CatMonUpSwitches1)'),
+           ['CatMonUpSwitchesMin']),
+     (0x19,('O2 heater, bank 1 sensor 1','нагреватель O2, банк 1 датчик 1'),
+           ('samples whose voltage fell during the heater test (O2HtrFallCount1); $FF if the count limit was not reached',
+            'отсчёты с падением напряжения во время теста нагревателя (O2HtrFallCount1); $FF, если счёт не набран'),['O2HtrFallCountMax1']),
+     (0x1A,('O2 heater, bank 1 sensor 2','нагреватель O2, банк 1 датчик 2'),
+           ('as $19 for sensor 2 (O2HtrFallCount3); the limit sent is O2HtrFallCountMax1, the monitor uses O2HtrFallCountMax3 (equal in stock)',
+            'как $19 для датчика 2 (O2HtrFallCount3); отправляется предел O2HtrFallCountMax1, монитор берёт O2HtrFallCountMax3 (в стоке равны)'),['O2HtrFallCountMax1']),
+     (0x1B,('O2 heater, bank 1 sensor 1','нагреватель O2, банк 1 датчик 1'),
+           ('fall of the sensor sample below its stage-3 value (the heater test drop); $FF once the fall count was reached',
+            'падение отсчёта датчика ниже значения этапа 3 (провал теста нагревателя); $FF, если набран счёт падений'),['O2HtrDropDone1']),
+     (0x1C,('O2 heater, bank 1 sensor 2','нагреватель O2, банк 1 датчик 2'),
+           ('as $1B for sensor 2','как $1B для датчика 2'),['O2HtrDropDone3']),
+     (0x21,('catalyst bank 1','катализатор банка 1'),
+           ('switch ratio, 256 x downstream / upstream O2 switches (CatMonRatio1; $FF when downstream >= upstream)',
+            'отношение переключений, 256 x нижний / верхний O2 (CatMonRatio1; $FF, если нижних не меньше верхних)'),['ObdTid21Limit','ObdTid21LimitAlt']),
+     (0x41,('EGR flow (two answers)','поток EGR (два ответа)'),
+           ('change of the averaged short-term trim between EGR on and off (EgrMonTrimDelta); first answer against the minimum, second against the maximum',
+            'изменение усреднённой краткосрочной коррекции между EGR вкл. и выкл. (EgrMonTrimDelta); первый ответ — к минимуму, второй — к максимуму'),
+           ['EgrMonDeltaMin','EgrMonResultMax']),
+     (0x51,('EVAP purge flow at idle: IAC','поток продувки на ХХ: IAC'),
+           ('drop of the IAC position from the test start (PurgeTestIacStart - IacPosition); $FF if not seen',
+            'падение положения IAC от начала теста (PurgeTestIacStart - IacPosition); $FF, если не замечено'),['PurgeFlowIacDrop','PurgeFlowIacDropAlt']),
+     (0x52,('EVAP purge flow at idle: fuel trim','поток продувки на ХХ: коррекция'),
+           ('drop of the filtered short-term trim from the test start (bank 1; bank 2 with Options031E bit 6); $FF if not seen',
+            'падение отфильтрованной краткосрочной коррекции от начала теста (банк 1; банк 2 при Options031E бит 6); $FF, если не замечено'),
+           ['PurgeTestTrimDrop','PurgeTestTrimDropAlt']),
+     (0x53,('EVAP purge flow at idle: rpm','поток продувки на ХХ: обороты'),
+           ('rise of the EngineRpm high byte over the test start, sent in the high byte ($FF00 if not seen)',
+            'рост старшего байта EngineRpm от начала теста, в старшем байте ($FF00, если не замечен)'),['PurgeTestRpmRise','PurgeTestRpmRiseAlt']),
+     (0x61,('leak detection pump','насос обнаружения утечек'),
+           ('averaged pump stroke time (LdpStrokeTimeAvg); shorter strokes mean a leak','усреднённое время хода насоса (LdpStrokeTimeAvg); короче — значит течь'),
+           ['LdpSmallLeakStrokeTime','LdpLargeLeakStrokeTime'])]
+def m6_b(pn,ins,lab,default,modes,rom):
+    """Limits each B mode 6 handler loads (checked against M6B) with their stock values and CID."""
+    name,_=table(ins,lab,lab[modes[6]],default); tl=dict(tidlist(ins,lab,name)); t0=lab[name]; nm=scalars(pn)
+    starts=sorted({lab[ins[t0+o//4].split()[1]] for _,o in tl.items()})
+    out={}
+    for tid,_,_,lims in M6B:
+        h=lab[ins[t0+tl[tid]//4].split()[1]]; end=min([x for x in starts if x>h]+[h+40])
+        code=ins[h:end]; got=[]
+        for x in code:
+            m=re.match(r'LD[ABD]\w*\s+>(\w+)$',x)
+            if m and m.group(1) in nm and m.group(1) not in got: got.append(m.group(1))
+        assert got==lims,(hex(tid),got,lims)
+        cid=[x for x in code if re.match(r'LDAA\s+#\$(80|00)$',x)]
+        flip=any(re.match(r'BRCLR\s+>ObdTid%02XStatus,Z,#\$40,'%tid,x) for x in code)
+        out[tid]=([(n,rom[nm[n]] if n not in ('ObdTid11Limit','ObdTid13Limit') else (rom[nm[n]]<<8)|rom[nm[n]+1]) for n in lims],
+                  cid[0].split('$')[1] if cid else '?',flip)
+    return out
 def fmt(l): return ', '.join('$%02X'%x for x in l) if l else '—'
 def build():
     D={pn:survey(pn) for pn in IMAGES}
@@ -268,6 +327,29 @@ def build():
                 "нагревателей банка 2 тоже (B Options031E биты 6 и 4, C Options0336/Options0329 биты 6 и 4: датчики не установлены). "
                 "Поэтому на запрос эти TID отвечают «не поддерживается»; заявить их — значит объявить тесты датчиков, которых у этих "
                 "однорядных двигателей нет. Это копии заявленных тестов для банка 2, оставленные для двигателей с двумя банками."),""]
+        T+=["### What each mode 6 answer of B means (checked 2026-12-23)" if en else "### Что значит каждый ответ режима 6 на B (проверено 23.12.2026)","",
+            ("Each answer is TID, CID, a 16-bit value and a 16-bit limit, raw (no scaling in the frame). CID $80 marks a minimum limit "
+             "(pass when the value is at or above it), $00 a maximum. Values are counts or differences of the ECU's own bytes; the "
+             "limits are the calibration constants named here (stock values of 05293013AC).") if en else
+            ("Каждый ответ — TID, CID, 16-битное значение и 16-битный предел, без масштабирования. CID $80 — предел-минимум (норма, если "
+             "значение не меньше), $00 — максимум. Значения — счётчики или разности байтов самого ЭБУ; пределы — названные здесь "
+             "калибровочные константы (стоковые значения 05293013AC)."),"",
+            "| TID | Test | Value | Limit (stock) | CID |" if en else "| TID | Тест | Значение | Предел (сток) | CID |","|---|---|---|---|---|"]
+        for tid,test,val,_ in M6B:
+            lims,cid,flip=D['05293013AC']['m6b'][tid]
+            ls='; '.join(f"{n} {v}" for n,v in lims)
+            c=f"${cid}"+((" ($00 when status bit 6 is set)" if en else " ($00 при бите 6 статуса)") if flip else "")
+            if tid==0x41: c="$80, then $00"
+            T.append(f"| ${tid:02X} | {test[0 if en else 1]} | {val[0 if en else 1]} | {ls} | {c} |")
+        T+=["",("The second limit of $21, $51, $52, $53 and $61 is used when: $21 the value is above ObdTid21Limit and ObdTid21Status "
+                "bit 4 is clear; $51-$53 PurgeLimitSelect bit 1 is set (never written in stock code, so the first limit is always sent); "
+                "$61 ObdTid61Status bit 0 is set (large leak). PurgeTestRpmRise is $FF in stock: the rpm criterion never fires. The "
+                "heater constants of sensors 1 and 3 have the same value in stock, so the $1A limit quirk does not change the answer.") if en else
+               ("Второй предел у $21, $51, $52, $53 и $61 берётся, когда: $21 — значение выше ObdTid21Limit и бит 4 ObdTid21Status "
+                "сброшен; $51-$53 — выставлен бит 1 PurgeLimitSelect (в стоковом коде его никто не пишет, поэтому всегда отправляется "
+                "первый предел); $61 — выставлен бит 0 ObdTid61Status (большая течь). PurgeTestRpmRise в стоке $FF: критерий по "
+                "оборотам не срабатывает. Константы нагревателей датчиков 1 и 3 в стоке равны, поэтому особенность предела $1A на "
+                "ответ не влияет."),""]
         T+=["## Possible additions and owner decisions" if en else "## Возможные дополнения и решения владельца",""]
         if en: T+=[
             "1. Advertise what is already handled. Checked 2026-12-23 (sections above): PID $1C is the only unadvertised service "

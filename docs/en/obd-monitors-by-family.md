@@ -157,7 +157,7 @@ constant is the next one ($2567/$2581).
 **Purge flow test** (PurgeFlowTest). A, B and 05269854 use their own test: at idle in purge cell 1 the
 purge command is ramped up from its start value (PurgeTestRamp, PurgeTestRampUp/Down) and the test
 looks for a response against the values taken at the start (PurgeTestState bit 3): IAC drop
-(PurgeFlowTrimDrop), filtered short-term trim drop (PurgeTestTrimDrop), RPM rise (PurgeTestRpmRise) or
+(PurgeFlowIacDrop), filtered short-term trim drop (PurgeTestTrimDrop), RPM rise (PurgeTestRpmRise) or
 spark drop (PurgeTestSparkDrop). PurgeFlowFailCount tests without a response set the purge flow
 failure. C and the 256 KiB images run the later test with the leak detection pump state, filtered
 trims and a settle time (PurgeFlowTestFlags/PurgeFlowTestResult).

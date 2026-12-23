@@ -12427,9 +12427,9 @@ L183EE:
         CLRA
         LDAB    >ObdTid51Result,Z
         TDE
-        LDAB    >PurgeFlowTrimDrop
+        LDAB    >PurgeFlowIacDrop
         BRCLR   >ObdTid51Status,Z,#$01,L18408
-        LDAB    >PurgeFlowTrimDropAlt
+        LDAB    >PurgeFlowIacDropAlt
 L18408:
         LBRA    L184AE
 L1840C:
@@ -15989,10 +15989,10 @@ L1AAE2:
         BCS     L1AB0C
         STAA    >Scratch2,Z
         BRSET   >IdleFlags,Z,#$40,L1AAFE                 ; bit 6: set and cleared by IdleRpmTarget, read by idle, closed-loop trim and purge test; meaning not settled
-        CMPA    >PurgeFlowTrimDrop
+        CMPA    >PurgeFlowIacDrop
         BRA     L1AB02
 L1AAFE:
-        CMPA    >PurgeFlowTrimDropAlt
+        CMPA    >PurgeFlowIacDropAlt
 L1AB02:
         BCS     L1AB0C
         BSET    >PurgeFlowTestResult,Z,#$04

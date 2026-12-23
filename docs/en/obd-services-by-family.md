@@ -105,6 +105,28 @@ On A and 05269854 the support bit is also the only gate of the handler: setting 
 
 Evidence (asserted by this tool against the ROM): the O2 response records (B $1ADA8/$1ADE4, C $1765A/$17694), the four heater records (B $1A0D6, C $17BF8, 42 bytes each, masks $80/$40/$20/$10) and the catalyst bank 2 code (B CatMonitorBank2, C record $17128) write exactly these status/result bytes, and each TID handler answers only when bit 7 of its ObdTidNNStatus is set. On B and C the catalyst bank 2 and O2 response 2 monitor rows are off, and the bank 2 heater tests are off (B Options031E bits 6 and 4, C Options0336/Options0329 bits 6 and 4: sensors not fitted). So these TIDs answer "not supported" even when asked; advertising them would list tests for sensors these single-bank engines do not have. They are the bank 2 copies of the advertised tests, kept for engines with two banks.
 
+### What each mode 6 answer of B means (checked 2026-12-23)
+
+Each answer is TID, CID, a 16-bit value and a 16-bit limit, raw (no scaling in the frame). CID $80 marks a minimum limit (pass when the value is at or above it), $00 a maximum. Values are counts or differences of the ECU's own bytes; the limits are the calibration constants named here (stock values of 05293013AC).
+
+| TID | Test | Value | Limit (stock) | CID |
+|---|---|---|---|---|
+| $11 | O2 response, upstream sensor bank 1 | switches of the sensor across the lean/rich levels around its trim, summed over the test windows (low byte) | ObdTid11Limit 35 | $80 |
+| $13 | O2 response, upstream sensor bank 1 | fast steps of the sensor (sample-to-sample change above the step threshold), summed over the test windows (low byte) | ObdTid13Limit 10 | $80 |
+| $15 | catalyst bank 1: test validity | upstream O2 switches counted during the test (low byte of CatMonUpSwitches1) | CatMonUpSwitchesMin 16 | $80 ($00 when status bit 6 is set) |
+| $19 | O2 heater, bank 1 sensor 1 | samples whose voltage fell during the heater test (O2HtrFallCount1); $FF if the count limit was not reached | O2HtrFallCountMax1 10 | $80 |
+| $1A | O2 heater, bank 1 sensor 2 | as $19 for sensor 2 (O2HtrFallCount3); the limit sent is O2HtrFallCountMax1, the monitor uses O2HtrFallCountMax3 (equal in stock) | O2HtrFallCountMax1 10 | $80 |
+| $1B | O2 heater, bank 1 sensor 1 | fall of the sensor sample below its stage-3 value (the heater test drop); $FF once the fall count was reached | O2HtrDropDone1 8 | $80 |
+| $1C | O2 heater, bank 1 sensor 2 | as $1B for sensor 2 | O2HtrDropDone3 8 | $80 |
+| $21 | catalyst bank 1 | switch ratio, 256 x downstream / upstream O2 switches (CatMonRatio1; $FF when downstream >= upstream) | ObdTid21Limit 165; ObdTid21LimitAlt 191 | $00 |
+| $41 | EGR flow (two answers) | change of the averaged short-term trim between EGR on and off (EgrMonTrimDelta); first answer against the minimum, second against the maximum | EgrMonDeltaMin 17; EgrMonResultMax 90 | $80, then $00 |
+| $51 | EVAP purge flow at idle: IAC | drop of the IAC position from the test start (PurgeTestIacStart - IacPosition); $FF if not seen | PurgeFlowIacDrop 127; PurgeFlowIacDropAlt 127 | $80 ($00 when status bit 6 is set) |
+| $52 | EVAP purge flow at idle: fuel trim | drop of the filtered short-term trim from the test start (bank 1; bank 2 with Options031E bit 6); $FF if not seen | PurgeTestTrimDrop 29; PurgeTestTrimDropAlt 29 | $80 ($00 when status bit 6 is set) |
+| $53 | EVAP purge flow at idle: rpm | rise of the EngineRpm high byte over the test start, sent in the high byte ($FF00 if not seen) | PurgeTestRpmRise 255; PurgeTestRpmRiseAlt 255 | $80 ($00 when status bit 6 is set) |
+| $61 | leak detection pump | averaged pump stroke time (LdpStrokeTimeAvg); shorter strokes mean a leak | LdpSmallLeakStrokeTime 18; LdpLargeLeakStrokeTime 8 | $80 |
+
+The second limit of $21, $51, $52, $53 and $61 is used when: $21 the value is above ObdTid21Limit and ObdTid21Status bit 4 is clear; $51-$53 PurgeLimitSelect bit 1 is set (never written in stock code, so the first limit is always sent); $61 ObdTid61Status bit 0 is set (large leak). PurgeTestRpmRise is $FF in stock: the rpm criterion never fires. The heater constants of sensors 1 and 3 have the same value in stock, so the $1A limit quirk does not change the answer.
+
 ## Possible additions and owner decisions
 
 1. Advertise what is already handled. Checked 2026-12-23 (sections above): PID $1C is the only unadvertised service with a meaning on these single-bank engines. Owner 2026-12-23: advertise it in ReCore on A and B (ObdPidSupport4 $00 -> $10, A $0330, B $0332, calibration only), prepared in recore-sbec3 patches/obd; no image is changed here. 05269854 is left as it is until the owner decides (export calibration, see PID $1C above). PIDs $08, $09, $18, $19, $20 and the mode 6 TIDs $22, $31, $33, $35, $39-$3C describe a second bank or sensors that are not fitted and stay unadvertised (owner to confirm).
