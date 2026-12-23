@@ -1209,5 +1209,9 @@
  "06C0": "GearStateChangeCount",
  "06DB": "IdleMapLearnedFilt",
  "06DD": "AcClutchStableTime",
- "06DF": "VssPeriodAvgMid"
+ "06DF": "VssPeriodAvgMid",
+ "028A": "EgrCtlFlags",
+ "0290": "EgrOnEvents",
+ "0291": "EgrOffEvents",
+ "0294": "EgrStartDelay"
 }

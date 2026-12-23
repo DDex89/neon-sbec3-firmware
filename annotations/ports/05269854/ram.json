@@ -1116,5 +1116,9 @@
  "0677": "IdleMapLearnDelay",
  "067C": "PitDivField",
  "067B": "PitDivIacStep",
- "0424": "PitDivCcdTx"
+ "0424": "PitDivCcdTx",
+ "0270": "EgrCtlFlags",
+ "027A": "EgrStartDelay",
+ "0276": "EgrOnEvents",
+ "0277": "EgrOffEvents"
 }

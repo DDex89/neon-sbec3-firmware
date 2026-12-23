@@ -97,5 +97,11 @@
   "5": "lean limit reached on this bank (FuelSysTooLeanNMonitor): FuelSysLeanLimitHyst applies; cleared when a check passes or the monitor ends",
   "6": "rich limit reached on this bank (FuelSysTooRichNMonitor): FuelSysRichLimitHyst applies; cleared when a check passes or the monitor ends",
   "7": "tested by FuelSysTooRich2Monitor (skips its combined trim check when set); no writer found by address"
+ },
+ "EgrCtlFlags": {
+  "7": "EGR flow monitor wanted: set by EgrOutputControl while the monitor has not finished this drive, or failed with DiagStatusFlags bit 1 clear; EgrMonTest needs it",
+  "6": "EGR enable conditions met (EgrOutputControl); EgrMonTest needs it",
+  "5": "system test 4 (EGR) running (DiagRunRamCode); EgrSparkCalc and FuelCorrections then go by bit 4; cleared by SystemTestStart",
+  "4": "EGR output was on (ControlFlags944 bit 2) when system test 4 started: EGR treated as on"
  }
 }

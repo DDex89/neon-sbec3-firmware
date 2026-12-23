@@ -321,9 +321,9 @@
    "desc": "CAL-SCALARS-16: exact ROM $403E..$4053 header 0A 80, ten unsigned ADC pairs; input $0316, output battery-temperature state $0315 at reset and BatteryTempInputs. EEPROM byte $0099 and running $3DE1 gate select alternative $4054. QspiWaitIdle does not alter X; QspiCommandInit preserves X/K. Physical temperature encoding not separately qualified."
   },
   "0440": {
-   "name": "ResetCoolantFuelInit",
-   "category": "Startup",
-   "desc": "At reset: ResetCoolantFuel (cranking fuel set-up) against coolant",
+   "name": "EgrStartDelayCoolant",
+   "category": "EGR",
+   "desc": "EGR delay after start (EgrStartDelay, counted down once per 256 main loops) against start coolant; set at reset and when the engine starts. 05293190AC uses its own ResetCoolantFuelInit for cranking fuel",
    "x": "tempc",
    "y": "raw",
    "auto": false
@@ -5082,6 +5082,57 @@
    "desc": "Option byte: bit 0 selects the filtered learning of the idle MAP (IdleMapLoop)",
    "size": 1,
    "category": "Options"
+  },
+  "043B": {
+   "name": "EgrVacuumMin",
+   "desc": "EGR enable (EgrOutputControl): ManifoldVacuum above this (above EgrVacuumMin plus EgrVacuumHyst to turn on again)",
+   "size": 1,
+   "category": "EGR"
+  },
+  "043C": {
+   "name": "EgrVacuumHyst",
+   "desc": "EGR enable: hysteresis on EgrVacuumMin while the EGR is off by the enable conditions (EgrMonFlags bit 6)",
+   "size": 1,
+   "category": "EGR"
+  },
+  "043D": {
+   "name": "EgrMapHyst",
+   "desc": "EGR enable: added to the EgrMapMinRpm limit while the EGR is off by the enable conditions",
+   "size": 1,
+   "category": "EGR"
+  },
+  "043E": {
+   "name": "EgrStartColdMax",
+   "desc": "EGR start delay: EgrStartDelay applies only with start coolant above this",
+   "size": 1,
+   "category": "EGR",
+   "unit": "tempc"
+  },
+  "043F": {
+   "name": "EgrStartWarmMax",
+   "desc": "EGR start delay: EgrStartDelay applies only with start coolant below this",
+   "size": 1,
+   "category": "EGR",
+   "unit": "tempc"
+  },
+  "044C": {
+   "name": "EgrOnEventsMin",
+   "desc": "EGR output on for this many reference events (EgrOnEvents) sets EgrMonFlags bit 0",
+   "size": 1,
+   "category": "EGR"
+  },
+  "044D": {
+   "name": "EgrOffEventsMax",
+   "desc": "EGR output off for this many reference events (EgrOffEvents) clears EgrMonFlags bit 0",
+   "size": 1,
+   "category": "EGR"
+  },
+  "044E": {
+   "name": "EgrBattTempMin",
+   "desc": "EGR enable: BatteryTemp at or above this",
+   "size": 1,
+   "category": "EGR",
+   "unit": "tempc"
   }
  },
  "special": {

@@ -76,8 +76,10 @@ cross-project documentation audit that stays there.
   (fault list FaultList0-6/Last/Info1-3 in all 128 KiB images, fuel sender, EngineOffTime and others),
   the A/C cut-outs (AcCutLogic: timers, AcClutchStableTime, 8 constants), the warm O2 no-activity test
   (O2NoActTimer, O2NoActivityDescriptors, 2 constants), idle air and idle MAP learning (IacLearnDrive/
-  Neutral, IdleMapLearned, Options0327, 5 constants), the PIT dividers and speed control bytes.
-  Unnamed RAM left (below $0800): 58 on A, 88 on B, 90 on C, 24 on 05269854.
+  Neutral, IdleMapLearned, Options0327, 5 constants), the PIT dividers and speed control bytes, and
+  the EGR control (EgrCtlFlags, EgrStartDelay, EgrOn/OffEvents, 8 constants; the table ported as
+  ResetCoolantFuelInit is EgrStartDelayCoolant on A/B/05269854).
+  Unnamed RAM left (below $0800): 54 on A, 84 on B, 90 on C, 20 on 05269854.
 
 ## 05269854 (1996 PL SOHC ATX)
 

@@ -515,20 +515,36 @@ EgrThrottleSpeedOff:
         dc.b    4,$80                                    ; points, flags
         dc.b    10,107, 14,13, 54,13, 58,0               ; x, y
 
-        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$14,$06,$14,$81,$B1
+        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
+EgrVacuumMin:
+        dc.b    $14                                      ; EGR enable (EgrOutputControl): ManifoldVacuum above this (above EgrVacuumMin plus EgrVacuumHyst to turn on again)
+EgrVacuumHyst:
+        dc.b    $06                                      ; EGR enable: hysteresis on EgrVacuumMin while the EGR is off by the enable conditions (EgrMonFlags bit 6)
+EgrMapHyst:
+        dc.b    $14                                      ; EGR enable: added to the EgrMapMinRpm limit while the EGR is off by the enable conditions
+EgrStartColdMax:
+        dc.b    $81                                      ; EGR start delay: EgrStartDelay applies only with start coolant above this
+EgrStartWarmMax:
+        dc.b    $B1                                      ; EGR start delay: EgrStartDelay applies only with start coolant below this
 
 ;---------------------------------------------------------------------------------------------------
-; ResetCoolantFuelInit ($0440): 2D table, 2 points, unsigned
-; At reset: ResetCoolantFuel (cranking fuel set-up) against coolant
+; EgrStartDelayCoolant ($0440): 2D table, 2 points, unsigned
+; EGR delay after start (EgrStartDelay, counted down once per 256 main loops) against start coolant; set at reset and when the engine starts. 05293190AC uses its own ResetCoolantFuelInit for cranking fuel
 ; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: StartCoolantTemp2
 ; Read at $0CFE6, $11F9A
 ;---------------------------------------------------------------------------------------------------
-ResetCoolantFuelInit:
+EgrStartDelayCoolant:
         dc.b    2,$80                                    ; points, flags
         dc.b    155,34, 177,19                           ; x, y
 
-        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$08,$10,$74
+        dc.b    $FF,$FF,$FF,$FF,$FF,$FF
+EgrOnEventsMin:
+        dc.b    $08                                      ; EGR output on for this many reference events (EgrOnEvents) sets EgrMonFlags bit 0
+EgrOffEventsMax:
+        dc.b    $10                                      ; EGR output off for this many reference events (EgrOffEvents) clears EgrMonFlags bit 0
+EgrBattTempMin:
+        dc.b    $74                                      ; EGR enable: BatteryTemp at or above this
 
 ;---------------------------------------------------------------------------------------------------
 ; EgrMapMinRpm ($044F): 2D table, 2 points, unsigned
@@ -10131,7 +10147,7 @@ L07082:
         LSRD
         LSRD
         STAB    >WarmupFactorByte,Z
-        LDAA    $0270,Z
+        LDAA    >EgrCtlFlags,Z
         BITA    #$20
         BEQ     L070A6
         BITA    #$10
@@ -10160,8 +10176,8 @@ L070DC:
         BITB    #$02
         BNE     L0712A
 L070E0:
-        LDAB    $0276,Z
-        CMPB    $044C
+        LDAB    >EgrOnEvents,Z
+        CMPB    >EgrOnEventsMin
         BCS     L0712A
         BRCLR   >ControlFlags944,Z,#$04,L0712A           ; bit 2: EGR on when set (EgrEnable): the driver output (QSPI driver bit, active low) is then off, so the EGR solenoid is de-energized and passes vacuum to the EGR valve, probably; cleared with the engine stopped, before EgrOnDelay and on the EGR faults
 L070F0:
@@ -18881,10 +18897,10 @@ L0CFBC:
         LDX     #FlexEthanolScale
         JSR     Lookup2D
         STAA    $0334,Z
-        LDX     #ResetCoolantFuelInit
+        LDX     #EgrStartDelayCoolant
         LDAA    >StartCoolantTemp2,Z
         JSR     Lookup2D
-        STAA    $027A,Z
+        STAA    >EgrStartDelay,Z
         LDAA    $246F
         LDAB    >PurgeTestDelayCount
         MUL
@@ -21264,39 +21280,39 @@ L0EA76:
         CLR     $05B1,Z
 L0EA80:
         BRCLR   >FaultSet04,Z,#$40,L0EA94                ; bit 6: P0401
-        CLR     $0276,Z
-        CLR     $0277,Z
+        CLR     >EgrOnEvents,Z
+        CLR     >EgrOffEvents,Z
         BCLR    >EgrMonFlags,Z,#$01                      ; bit 0: EGR flow test step done (cleared by EgrFlowMonitor)
         BRA     L0EAE8
 L0EA94:
         BRCLR   >ControlFlags944,Z,#$04,L0EAC6           ; bit 2: EGR on when set (EgrEnable): the driver output (QSPI driver bit, active low) is then off, so the EGR solenoid is de-energized and passes vacuum to the EGR valve, probably; cleared with the engine stopped, before EgrOnDelay and on the EGR faults
-        LDAA    $0277,Z
+        LDAA    >EgrOffEvents,Z
         BEQ     L0EAB0
-        LDAA    $044C
-        STAA    $0276,Z
-        CLR     $0277,Z
+        LDAA    >EgrOnEventsMin
+        STAA    >EgrOnEvents,Z
+        CLR     >EgrOffEvents,Z
         BCLR    >EgrMonFlags,Z,#$01                      ; bit 0: EGR flow test step done (cleared by EgrFlowMonitor)
 L0EAB0:
-        LDAA    $044C
-        CMPA    $0276,Z
+        LDAA    >EgrOnEventsMin
+        CMPA    >EgrOnEvents,Z
         BNE     L0EAC0
         BSET    >EgrMonFlags,Z,#$01                      ; bit 0: EGR flow test step done (cleared by EgrFlowMonitor)
         BRA     L0EAE8
 L0EAC0:
-        INC     $0276,Z
+        INC     >EgrOnEvents,Z
         BRA     L0EAE8
 L0EAC6:
-        CLR     $0276,Z
+        CLR     >EgrOnEvents,Z
         BRCLR   >EgrMonFlags,Z,#$01,L0EAE4               ; bit 0: EGR flow test step done (cleared by EgrFlowMonitor)
-        LDAA    $044D
-        CMPA    $0277,Z
+        LDAA    >EgrOffEventsMax
+        CMPA    >EgrOffEvents,Z
         BEQ     L0EAE0
-        INC     $0277,Z
+        INC     >EgrOffEvents,Z
         BRA     L0EAE8
 L0EAE0:
         BCLR    >EgrMonFlags,Z,#$01                      ; bit 0: EGR flow test step done (cleared by EgrFlowMonitor)
 L0EAE4:
-        CLR     $0277,Z
+        CLR     >EgrOffEvents,Z
 L0EAE8:
         BRCLR   >StartFlags,Z,#$08,L0EB1C                ; bit 3: hot start: coolant at reset at or above HotStartCoolantMin
         BRCLR   >FuelModeFlags2,Z,#$08,L0EB0C            ; bit 3: idle enrichment active: MAP below IdleFuelMapMax (IdleEnrichment)

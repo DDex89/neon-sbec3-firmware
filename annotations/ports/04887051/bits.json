@@ -497,5 +497,11 @@
  },
  "Options0327": {
   "0": "learned idle MAP (IdleMapLoop): filtered learning (IdleMapLearnFilter, one pass in 64) instead of steps of one count after IdleMapLearnDelayMax"
+ },
+ "EgrCtlFlags": {
+  "7": "EGR flow monitor wanted: set by EgrOutputControl while the monitor has not finished this drive, or failed with DiagStatusFlags bit 1 clear; EgrMonTest needs it",
+  "6": "EGR enable conditions met (EgrOutputControl); EgrMonTest needs it",
+  "5": "system test 4 (EGR) running (DiagRunRamCode); EgrSparkCalc and FuelCorrections then go by bit 4; cleared by SystemTestStart",
+  "4": "EGR output was on (ControlFlags944 bit 2) when system test 4 started: EGR treated as on"
  }
 }

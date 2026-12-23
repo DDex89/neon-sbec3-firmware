@@ -812,12 +812,20 @@ EgrMonFlags      equ $026F        ; $F826F
 ;                 bit 2: EGR flow test phase running; EGR, closed loop and purge wait (EgrFlowMonitor)
 ;                 bit 1: EGR flow test conditions met, test started (EgrFlowMonitor)
 ;                 bit 0: EGR flow test step done (cleared by EgrFlowMonitor)
+EgrCtlFlags      equ $0270        ; $F8270
+;                 bit 7: EGR flow monitor wanted: set by EgrOutputControl while the monitor has not finished this drive, or failed with DiagStatusFlags bit 1 clear; EgrMonTest needs it
+;                 bit 6: EGR enable conditions met (EgrOutputControl); EgrMonTest needs it
+;                 bit 5: system test 4 (EGR) running (DiagRunRamCode); EgrSparkCalc and FuelCorrections then go by bit 4; cleared by SystemTestStart
+;                 bit 4: EGR output was on (ControlFlags944 bit 2) when system test 4 started: EGR treated as on
 EgrMonTrimOnAvg  equ $0271        ; $F8271
 EgrMonPhaseTimer equ $0272        ; $F8272
 CalcEngine533    equ $0274        ; $F8274
 EgrFlow589       equ $0275        ; $F8275
+EgrOnEvents      equ $0276        ; $F8276
+EgrOffEvents     equ $0277        ; $F8277
 EgrMonTrimOffAvg equ $0278        ; $F8278
 EgrMonTrimDelta  equ $0279        ; $F8279
+EgrStartDelay    equ $027A        ; $F827A
 EgrMonTrimOn1    equ $027C        ; $F827C
 EgrMonTrimOff1   equ $027D        ; $F827D
 EgrMonTrimMax1   equ $027E        ; $F827E

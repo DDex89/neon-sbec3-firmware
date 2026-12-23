@@ -2894,10 +2894,10 @@ L11E5C:
         CLR     >FuelSysRichCount1,Z
         CLR     >FuelSysLeanCount2,Z
         CLR     >FuelSysRichCount2,Z
-        LDX     #ResetCoolantFuelInit
+        LDX     #EgrStartDelayCoolant
         LDAA    >StartCoolantTemp2,Z
         JSR     Lookup2D
-        STAA    $0294,Z
+        STAA    >EgrStartDelay,Z
         BRCLR   >Options0324,#$01,L11ECC                 ; bit 0: flex fuel on: ethanol content, flex factors and flex spark are used (FuelCorrections, FlexSensorCheck, FlexSparkCalc, O2FlexOffset and others)
         BRCLR   <FlexStartFlags,Z,#$28,L11ECC            ; bit 5: cold flex start mileage passed: cold start handling over (CheckPowerDown, FlexColdStartMiles); bit 3: high ethanol at reset (FlexEthanol at or above FlexColdStartEthanolMin): flex cold start
         BRA     L11ED0
@@ -4107,7 +4107,7 @@ L12B86:
 EgrOutputControl:
         BRSET   >EngineStateFlags,Z,#$80,L12BA2          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
         LDAB    >StartCoolantTemp2,Z
-        CMPB    $0450
+        CMPB    >EgrStartColdMax
         LBCC    L12D00
         BSET    >EgrMonFlags,Z,#$80                      ; bit 7: cold start: set while the engine is not running and the start coolant is below $0450, cleared when running once O2WarmDelay has ended; EGR stays off while set (EgrOutputControl)
         LBRA    L12D00
@@ -4139,7 +4139,7 @@ L12BD2:
 L12BEA:
         BRSET   >EgrMonFlags,Z,#$10,L12D04               ; bit 4: monitor phase 2: EGR output forced off while the second trim sample is taken (EgrMonTest, EgrOutputControl); cleared at the end of each test
         BRSET   >EgrMonFlags,Z,#$04,L12CFA               ; bit 2: monitor phase 1: EGR output forced on while the first trim sample is taken (EgrMonTest, EgrOutputControl); cleared at the end of each test
-        BCLR    $028A,Z,#$80
+        BCLR    >EgrCtlFlags,Z,#$80                      ; bit 7: EGR flow monitor wanted: set by EgrOutputControl while the monitor has not finished this drive, or failed with DiagStatusFlags bit 1 clear; EgrMonTest needs it
         BRSET   >Options0325,#$40,L12C20                 ; bit 6: EGR monitor variant: EgrMonTest runs only with it, and EgrFlowReport, EgrSparkCalc and FuelCorrections add EGR fault checks (EgrOutputControl and others); clear in 05293013AC/14AC. In reviewed 05293013AC, ObdRequest has no direct Options0325 bit 6 entry gate
         BRCLR   >MonStatusEgrFlow,Z,#$20,L12C20
         BRCLR   >ControlFlagsC39,Z,#$10,L12C20           ; bit 4: set at reset and by ObdMonitorRecords together with DiagStatusFlags bit 3; cleared by ObdMonitorRecords when DiagModeFlags bit 7 is set and by ClearFaultHistoryAndCurrentState. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.
@@ -4147,31 +4147,31 @@ L12BEA:
         BRCLR   >EgrMonFlags,Z,#$02,L12C20               ; bit 1: EGR monitor failed this drive cycle: EgrMonitorTask sets it after EgrFlowReport when MonStatusEgrFlow bit 5, or bit 4 (P0401 seen) with bit 3 here, is set; no bit instruction clears it; after the monitor has finished (bit 5) EgrOutputControl still sets $0270 bit 7 while it is set, with Options0325 bit 6 clear, MonStatusEgrFlow bit 5 and ControlFlagsC39 bit 4 set and the descriptor conditions met (DiagStatusFlags bit 1 clear)
         BRSET   <DiagStatusFlags,Z,#$02,L12C20           ; bit 1: current OBD monitor descriptor condition list at +$0C failed when evaluated (ObdMonitorMain)
 L12C1C:
-        BSET    $028A,Z,#$80
+        BSET    >EgrCtlFlags,Z,#$80                      ; bit 7: EGR flow monitor wanted: set by EgrOutputControl while the monitor has not finished this drive, or failed with DiagStatusFlags bit 1 clear; EgrMonTest needs it
 L12C20:
         BRSET   >FaultSet09,Z,#$80,L12D00                ; bit 7: fault row $47, no P-code
         LDAA    >FaultSet12,Z
         BITA    #$06
         LBNE    L12D00
         LDAA    >BatteryTemp,Z
-        CMPA    $0460
+        CMPA    >EgrBattTempMin
         LBCS    L12D00
-        BCLR    $028A,Z,#$40
+        BCLR    >EgrCtlFlags,Z,#$40                      ; bit 6: EGR enable conditions met (EgrOutputControl); EgrMonTest needs it
         BRCLR   >EgrMonFlags,Z,#$80,L12C52               ; bit 7: cold start: set while the engine is not running and the start coolant is below $0450, cleared when running once O2WarmDelay has ended; EGR stays off while set (EgrOutputControl)
         TST     >O2WarmDelay,Z
         LBNE    L12D00
         BCLR    >EgrMonFlags,Z,#$80                      ; bit 7: cold start: set while the engine is not running and the start coolant is below $0450, cleared when running once O2WarmDelay has ended; EGR stays off while set (EgrOutputControl)
 L12C52:
         LDAA    >StartCoolantTemp2,Z
-        CMPA    $0450
+        CMPA    >EgrStartColdMax
         BLS     L12C78
-        CMPA    $0451
+        CMPA    >EgrStartWarmMax
         BCC     L12C78
-        TST     $0294,Z
+        TST     >EgrStartDelay,Z
         BEQ     L12C78
         LDAA    >MainLoopCounter,Z
         LBNE    L12D00
-        DEC     $0294,Z
+        DEC     >EgrStartDelay,Z
         LBRA    L12D00
 L12C78:
         LDAA    >EngineRpm,Z
@@ -4182,7 +4182,7 @@ L12C78:
         BLS     L12CA0
         BRA     L12D00
 L12C92:
-        ADDA    $044F
+        ADDA    >EgrMapHyst
         BCC     L12C9A
         LDAA    #$FF
 L12C9A:
@@ -4197,11 +4197,11 @@ L12CA0:
         LDAA    >VehicleSpeed,Z
         LDAB    >ManifoldVacuum,Z
         BRCLR   >EgrMonFlags,Z,#$40,L12CD8               ; bit 6: EGR off by the enable conditions: set when they fail, cleared when they are met; while set the MAP and vacuum limits use the offsets $044F and $044E (EgrOutputControl); EgrMonTest clears it when it starts
-        SUBB    $044E
+        SUBB    >EgrVacuumHyst
         BCC     L12CC2
         CLRB
 L12CC2:
-        CMPB    $044D
+        CMPB    >EgrVacuumMin
         BLS     L12D00
         LDX     #EgrThrottleSpeedOff
         JSR     Lookup2D
@@ -4209,15 +4209,15 @@ L12CC2:
         BCS     L12CEC
         BRA     L12D00
 L12CD8:
-        CMPB    $044D
+        CMPB    >EgrVacuumMin
         BLS     L12D00
         LDX     #EgrThrottleSpeed
         JSR     Lookup2D
         CMPB    >ThrottleAboveClosed,Z
         BHI     L12D00
 L12CEC:
-        BSET    $028A,Z,#$40
-        BRSET   $028A,Z,#$80,L12D00
+        BSET    >EgrCtlFlags,Z,#$40                      ; bit 6: EGR enable conditions met (EgrOutputControl); EgrMonTest needs it
+        BRSET   >EgrCtlFlags,Z,#$80,L12D00               ; bit 7: EGR flow monitor wanted: set by EgrOutputControl while the monitor has not finished this drive, or failed with DiagStatusFlags bit 1 clear; EgrMonTest needs it
         BCLR    >EgrMonFlags,Z,#$40                      ; bit 6: EGR off by the enable conditions: set when they fail, cleared when they are met; while set the MAP and vacuum limits use the offsets $044F and $044E (EgrOutputControl); EgrMonTest clears it when it starts
 L12CFA:
         BSET    >ControlFlags944,Z,#$04                  ; bit 2: EGR on when set (EgrEnable): the driver output (QSPI driver bit, active low) is then off, so the EGR solenoid is de-energized and passes vacuum to the EGR valve, probably; cleared with the engine stopped, before EgrOnDelay and on the EGR faults
@@ -4551,8 +4551,8 @@ L13024:
         CMPB    >EgrMonVacuumMin
         LBCS    L13276
         BRCLR   >EgrMonFlags,Z,#$40,L1307A               ; bit 6: EGR off by the enable conditions: set when they fail, cleared when they are met; while set the MAP and vacuum limits use the offsets $044F and $044E (EgrOutputControl); EgrMonTest clears it when it starts
-        BRCLR   $028A,Z,#$80,L13276
-        BRCLR   $028A,Z,#$40,L13276
+        BRCLR   >EgrCtlFlags,Z,#$80,L13276               ; bit 7: EGR flow monitor wanted: set by EgrOutputControl while the monitor has not finished this drive, or failed with DiagStatusFlags bit 1 clear; EgrMonTest needs it
+        BRCLR   >EgrCtlFlags,Z,#$40,L13276               ; bit 6: EGR enable conditions met (EgrOutputControl); EgrMonTest needs it
         BCLR    >EgrMonFlags,Z,#$40                      ; bit 6: EGR off by the enable conditions: set when they fail, cleared when they are met; while set the MAP and vacuum limits use the offsets $044F and $044E (EgrOutputControl); EgrMonTest clears it when it starts
 L1307A:
         BRSET   >EgrMonFlags,Z,#$10,L131AC               ; bit 4: monitor phase 2: EGR output forced off while the second trim sample is taken (EgrMonTest, EgrOutputControl); cleared at the end of each test
@@ -6801,7 +6801,7 @@ L14998:
 ; Called from: CalcSpark
 ;---------------------------------------------------------------------------------------------------
 EgrSparkCalc:
-        LDAA    $028A,Z
+        LDAA    >EgrCtlFlags,Z
         BITA    #$20
         BEQ     L149AA
         BITA    #$10
@@ -6831,8 +6831,8 @@ L149E4:
         BITB    #$02
         BNE     L14A2E
 L149E8:
-        LDAB    $0290,Z
-        CMPB    $045E
+        LDAB    >EgrOnEvents,Z
+        CMPB    >EgrOnEventsMin
         BCS     L14A2E
         BRCLR   >ControlFlags944,Z,#$04,L14A2E           ; bit 2: EGR on when set (EgrEnable): the driver output (QSPI driver bit, active low) is then off, so the EGR solenoid is de-energized and passes vacuum to the EGR valve, probably; cleared with the engine stopped, before EgrOnDelay and on the EGR faults
 L149F8:
@@ -8837,7 +8837,7 @@ L15E6E:
         LDAA    #$FF
         STAA    >InjectorKillCyl1,Z
         STAA    >InjectorKillCyl2,Z
-        BCLR    $028A,Z,#$20
+        BCLR    >EgrCtlFlags,Z,#$20                      ; bit 5: system test 4 (EGR) running (DiagRunRamCode); EgrSparkCalc and FuelCorrections then go by bit 4; cleared by SystemTestStart
 L15E8C:
         RTS
 
@@ -9480,7 +9480,7 @@ L164D0:
         STAA    >SystemTestValue,Z
         CMPB    #$04
         BNE     L16518
-        LDAB    $028A,Z
+        LDAB    >EgrCtlFlags,Z
         BITB    #$20
         LBNE    L165F6
         ORAB    #$20
@@ -9490,7 +9490,7 @@ L164D0:
 L1650E:
         ORAB    #$10
 L16510:
-        STAB    $028A,Z
+        STAB    >EgrCtlFlags,Z
         LBRA    L165F6
 L16518:
         CMPB    #$11
@@ -9569,7 +9569,7 @@ L165D0:
         CLR     >SystemTestMode,Z
         CLR     >SystemTestValue,Z
         BCLR    >DiagBusFlags,Z,#$10                     ; bit 4: output-compare test pulse running (diagnostic test, JumpTable_35BB0)
-        BCLR    $028A,Z,#$20
+        BCLR    >EgrCtlFlags,Z,#$20                      ; bit 5: system test 4 (EGR) running (DiagRunRamCode); EgrSparkCalc and FuelCorrections then go by bit 4; cleared by SystemTestStart
 L165E0:
         LDAB    #$FF
         STAB    >InjectorKillCyl1,Z
@@ -9578,7 +9578,7 @@ L165EA:
         LDAB    >SystemTestMode,Z
         CMPB    #$04
         BEQ     L165F6
-        BCLR    $028A,Z,#$20
+        BCLR    >EgrCtlFlags,Z,#$20                      ; bit 5: system test 4 (EGR) running (DiagRunRamCode); EgrSparkCalc and FuelCorrections then go by bit 4; cleared by SystemTestStart
 L165F6:
         JMP     SciSendByte
 L165FA:
