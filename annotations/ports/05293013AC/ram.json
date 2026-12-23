@@ -963,7 +963,7 @@
  "0717": "MonTask5F8",
  "0718": "MonTask5F9",
  "0719": "MonEnable5FA",
- "071C": "ClosedLoop641",
+ "071C": "ClosedLoopMonDelay",
  "071D": "Misfire63E",
  "071E": "MisfireThreshold63F",
  "0722": "O2MonData",
@@ -1315,5 +1315,12 @@
  "0123": "ObdTid51Result",
  "0126": "ObdTid53Status",
  "012C": "ObdTid3AResult",
- "012E": "ObdTid3CResult"
+ "012E": "ObdTid3CResult",
+ "0012": "Unread0012",
+ "0137": "LdpCycleFlags",
+ "01D6": "PurgeLimitSelect",
+ "020D": "CatMonUpSwitches1Low",
+ "020F": "CatMonUpSwitches2Low",
+ "0272": "ObdRxPid",
+ "04E8": "MisfireTransientRpmEeprom"
 }

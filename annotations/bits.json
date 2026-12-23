@@ -130,7 +130,7 @@
  },
  "ClosedLoopMonFlags": {
   "7": "adaptive memory cleared for the fuel system monitors this drive cycle (ClosedLoopMemClear)",
-  "6": "run time since start past the stored limit (ClosedLoop641): misfire monitoring allowed (ClosedLoopMonTimer)"
+  "6": "run time since start past the EEPROM-held limit ClosedLoopMonDelay: misfire monitoring allowed (ClosedLoopMonTimer)"
  },
  "ControlFlags943": {
   "7": "torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs and when a lock-up condition fails, cleared after the apply delay (lock-up applied); read by TccMonitor and AcClutchSpark",

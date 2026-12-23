@@ -5375,10 +5375,10 @@ L33B2A:
 ClosedLoopMonTimer:
         BRCLR   >MonEnableFlags2,Z,#$80,L33B5A           ; bit 7: monitor data valid for this drive cycle (MonEnableCheck); read by many monitors
         BRCLR   >EngineStateFlags,Z,#$80,L33B5A          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
-        LDAA    >ClosedLoop641,Z
+        LDAA    >ClosedLoopMonDelay,Z
         CMPA    >Count3s,Z
         BCC     L33B5A
-        BSET    >ClosedLoopMonFlags,Z,#$40               ; bit 6: run time since start past the stored limit (ClosedLoop641): misfire monitoring allowed (ClosedLoopMonTimer)
+        BSET    >ClosedLoopMonFlags,Z,#$40               ; bit 6: run time since start past the EEPROM-held limit ClosedLoopMonDelay: misfire monitoring allowed (ClosedLoopMonTimer)
         LDAA    >MisfireThreshold634,Z
         CMPA    >ClosedLoop639,Z
         BCS     L33B5E
@@ -5386,7 +5386,7 @@ ClosedLoopMonTimer:
         BSET    >MisfireRecFlags3,Z,#$80
         BRA     L33B5E
 L33B5A:
-        BCLR    >ClosedLoopMonFlags,Z,#$40               ; bit 6: run time since start past the stored limit (ClosedLoop641): misfire monitoring allowed (ClosedLoopMonTimer)
+        BCLR    >ClosedLoopMonFlags,Z,#$40               ; bit 6: run time since start past the EEPROM-held limit ClosedLoopMonDelay: misfire monitoring allowed (ClosedLoopMonTimer)
 L33B5E:
         RTS
 
@@ -8721,9 +8721,9 @@ DiagDataList2:
         dc.b    $00,$A4,$00,$AB,$00,$A9,$00,$B0          ; MonStatusO2Resp2, MonStatusMisfire, MonStatusPurge, MonStatusLdp
         dc.b    $00,$AC,$00,$AE,$00,$AD,$00,$AF          ; MonStatusFuelSysTooLean1, MonStatusFuelSysTooRich1, MonStatusFuelSysTooLean2, MonStatusFuelSysTooRich2
         dc.b    $00,$AA,$FF,$FF,$05,$2A,$05,$68          ; MonStatusEgrFlow, end, MonStatusBits1, O2Switch568
-        dc.b    $05,$69,$05,$6A,$05,$74,$05,$75          ; O2Switch569, CatMonFlags, CalcEngine574, CalcEngine575
-        dc.b    $05,$76,$05,$77,$05,$78,$05,$79          ; CalcEngine576, CalcEngine577, $0578, $0579
-        dc.b    $05,$70,$05,$71,$05,$72,$05,$73          ; CalcEngine570, $0571, CalcEngine572, $0573
+        dc.b    $05,$69,$05,$6A,$05,$74,$05,$75          ; O2Switch569, CatMonFlags, CatMonUpSwitches1, CatMonUpSwitches2
+        dc.b    $05,$76,$05,$77,$05,$78,$05,$79          ; CatMonDownSwitches1, CatMonDownSwitches2, $0578, $0579
+        dc.b    $05,$70,$05,$71,$05,$72,$05,$73          ; CatMonTime1, $0571, CatMonTime2, $0573
         dc.b    $05,$6D,$01,$10,$01,$16,$01,$0F          ; O2Activity56D, ObdRec110, ObdRec116, ObdRec10F
         dc.b    $01,$15,$05,$80,$05,$82,$05,$83          ; ObdRec115, EgrMonFlags, EgrFlow582, EgrFlow583
         dc.b    $05,$85,$05,$86,$05,$84,$05,$87          ; EgrFlow585, EgrFlow586, EgrFlow584, EgrFlow587
@@ -9293,7 +9293,7 @@ EepromShadowMap:
         dc.b    $00,$DC,$05,$FB,$00,$DD,$05,$FC          ; EEPROM $DC -> MonTask5FB, EEPROM $DD -> MonTask5FC
         dc.b    $00,$DE,$06,$3E,$00,$DF,$06,$3F          ; EEPROM $DE -> Misfire63E, EEPROM $DF -> MisfireThreshold63F
         dc.b    $00,$E0,$06,$40,$00,$8A,$05,$9C          ; EEPROM $E0 -> $0640, EEPROM $8A -> Ldp59C
-        dc.b    $00,$8B,$06,$56,$00,$8C,$06,$41          ; EEPROM $8B -> FuelSysWork, EEPROM $8C -> ClosedLoop641
+        dc.b    $00,$8B,$06,$56,$00,$8C,$06,$41          ; EEPROM $8B -> FuelSysWork, EEPROM $8C -> ClosedLoopMonDelay
         dc.b    $00,$8F,$06,$57,$00,$8D,$05,$FD          ; EEPROM $8F -> MonTask657, EEPROM $8D -> MonTask5FD
         dc.b    $00,$8E,$05,$FE,$01,$00,$0E,$0B          ; EEPROM $8E -> CrankFuel5FE, EEPROM $100 -> SegmentTimeE0B
         dc.b    $01,$01,$0E,$0C,$01,$02,$0E,$0D          ; EEPROM $101 -> SegmentTimeE0C, EEPROM $102 -> SegmentTimeE0D

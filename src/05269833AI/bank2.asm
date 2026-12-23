@@ -688,7 +688,7 @@ L20786:
 L2078A:
         BSET    <Scratch7,Z,#$06
         LDAA    >MisfireRecFlags3,Z
-        BRSET   >ClosedLoopMonFlags,Z,#$40,L207BE        ; bit 6: run time since start past the stored limit (ClosedLoop641): misfire monitoring allowed (ClosedLoopMonTimer)
+        BRSET   >ClosedLoopMonFlags,Z,#$40,L207BE        ; bit 6: run time since start past the EEPROM-held limit ClosedLoopMonDelay: misfire monitoring allowed (ClosedLoopMonTimer)
         BRCLR   >MisfireFlags,Z,#$40,L207B2              ; bit 6: misfire record active; cleared with the records (MisfireFaultRecord, ObdFaultAging, ObdClearCodes)
         LDY     #$017E
         LDAB    #$02
@@ -888,10 +888,10 @@ ObdClearCodes:
         CLR     >ObdRec117,Z
         CLR     >ObdRec112,Z
         CLR     >O2Switch113,Z
-        CLR     >ObdRec114,Z
+        CLR     >CatMonUpSwitchesLast1,Z
         CLR     >ObdRec118,Z
         CLR     >O2Switch119,Z
-        CLR     >ObdRec11A,Z
+        CLR     >CatMonUpSwitchesLast2,Z
         CLR     <MonStatusCatBank1,Z
         CLR     <MonStatusCatBank2,Z
         CLR     <MonStatusO2Resp1,Z
@@ -11116,7 +11116,7 @@ L2A872:
         BEQ     L2A8F6
         BSET    <MisfireFlags,Z,#$08                     ; bit 3: misfire monitor enabled for this event (MisfireEnableCheck in MisfireMonitorEvent)
         LBSR    MisfireDeviation
-        BRSET   >ClosedLoopMonFlags,Z,#$40,L2A890        ; bit 6: run time since start past the stored limit (ClosedLoop641): misfire monitoring allowed (ClosedLoopMonTimer)
+        BRSET   >ClosedLoopMonFlags,Z,#$40,L2A890        ; bit 6: run time since start past the EEPROM-held limit ClosedLoopMonDelay: misfire monitoring allowed (ClosedLoopMonTimer)
         BEQ     L2A8F6
 L2A890:
         TST     >MisfireTransientHold,Z
@@ -11369,7 +11369,7 @@ MisfireEnableCheck:
         BRCLR   >MisfireFlags2,Z,#$04,L2AB98             ; bit 2: misfire transient hold running (MisfireSegmentTime)
         TST     >SystemTestMode,Z
         LBNE    L2AB98
-        BRSET   >ClosedLoopMonFlags,Z,#$40,L2AB40        ; bit 6: run time since start past the stored limit (ClosedLoop641): misfire monitoring allowed (ClosedLoopMonTimer)
+        BRSET   >ClosedLoopMonFlags,Z,#$40,L2AB40        ; bit 6: run time since start past the EEPROM-held limit ClosedLoopMonDelay: misfire monitoring allowed (ClosedLoopMonTimer)
         BRCLR   >MonitorDisableFlags,Z,#$2F,L2AB40       ; bit 5: flex-fuel learning hold active (FlexLearnHold not zero): misfire, catalyst, O2, EGR, purge and leak monitors wait; bit 3: fuel level outside the monitor window (MonEnableFuelLow); bit 2: battery voltage at or below MonEnableVoltsMin; bit 1: barometric pressure below MonEnableBaroMin (altitude); bit 0: battery (ambient) temperature below MonEnableBattTempMin
         LBRA    L2AB98
 L2AB40:
@@ -11531,7 +11531,7 @@ L2ACB2:
         LDE     >MisfireWork5D2,Z
         STE     >MisfireThreshold5E4,Z
         BSET    >MisfireWork628,Z,#$80
-        BRCLR   >ClosedLoopMonFlags,Z,#$40,L2ACC8        ; bit 6: run time since start past the stored limit (ClosedLoop641): misfire monitoring allowed (ClosedLoopMonTimer)
+        BRCLR   >ClosedLoopMonFlags,Z,#$40,L2ACC8        ; bit 6: run time since start past the EEPROM-held limit ClosedLoopMonDelay: misfire monitoring allowed (ClosedLoopMonTimer)
         BSET    >MonEnableFlags2,Z,#$01                  ; bit 0: misfire threshold in the closed-loop range (MisfireThreshold)
 L2ACC8:
         LDE     >MisfireChangeFiltered,Z
@@ -11628,7 +11628,7 @@ L2ADAC:
 L2ADCC:
         BCLR    >MonEnableFlags2,Z,#$01                  ; bit 0: misfire threshold in the closed-loop range (MisfireThreshold)
 L2ADD0:
-        BRCLR   >ClosedLoopMonFlags,Z,#$40,L2AE1C        ; bit 6: run time since start past the stored limit (ClosedLoop641): misfire monitoring allowed (ClosedLoopMonTimer)
+        BRCLR   >ClosedLoopMonFlags,Z,#$40,L2AE1C        ; bit 6: run time since start past the EEPROM-held limit ClosedLoopMonDelay: misfire monitoring allowed (ClosedLoopMonTimer)
         CLRA
         LDAB    #$00
         BRCLR   >MonEnableFlags2,Z,#$01,L2ADE2           ; bit 0: misfire threshold in the closed-loop range (MisfireThreshold)
@@ -11668,7 +11668,7 @@ MisfireCount:
         CMPA    #$64
         LBCS    L2B094
         BCLR    >MisfireFlags2,Z,#$10                    ; bit 4: misfire count limit reached (MisfireCountLimit, MisfireCount); closed loop and fuel system status read it
-        BRCLR   >ClosedLoopMonFlags,Z,#$40,L2AE72        ; bit 6: run time since start past the stored limit (ClosedLoop641): misfire monitoring allowed (ClosedLoopMonTimer)
+        BRCLR   >ClosedLoopMonFlags,Z,#$40,L2AE72        ; bit 6: run time since start past the EEPROM-held limit ClosedLoopMonDelay: misfire monitoring allowed (ClosedLoopMonTimer)
         BRCLR   >MonFlags64D,Z,#$40,L2AF32               ; bit 6: monitor data state bit read by MisfireCount and MonTaskE
         TZX
         LDX     #$8600
@@ -11766,7 +11766,7 @@ L2AF32:
         LDAB    >MisfireCount61A,Z
         CMPB    #$05
         LBCS    L2B094
-        BRSET   >ClosedLoopMonFlags,Z,#$40,L2B068        ; bit 6: run time since start past the stored limit (ClosedLoop641): misfire monitoring allowed (ClosedLoopMonTimer)
+        BRSET   >ClosedLoopMonFlags,Z,#$40,L2B068        ; bit 6: run time since start past the EEPROM-held limit ClosedLoopMonDelay: misfire monitoring allowed (ClosedLoopMonTimer)
         LDAA    >MisfireCount2,Z
         BRSET   >MisfireFlags3,Z,#$80,L2AF8A
         CMPA    >MisfireCountLimit2
@@ -11967,7 +11967,7 @@ L2B1A6:
         BCLR    >MisfireFlags5,Z,#$10                    ; bit 4: SegmentRpm above the rev-limit hold rpm (MisfireTransient)
 L2B1AA:
         LDAA    >MisfireHoldDefault
-        BRCLR   >ClosedLoopMonFlags,Z,#$40,L2B1BE        ; bit 6: run time since start past the stored limit (ClosedLoop641): misfire monitoring allowed (ClosedLoopMonTimer)
+        BRCLR   >ClosedLoopMonFlags,Z,#$40,L2B1BE        ; bit 6: run time since start past the EEPROM-held limit ClosedLoopMonDelay: misfire monitoring allowed (ClosedLoopMonTimer)
         BRSET   >MisfireFlags4,Z,#$02,L2B1BE
         LDAA    >MisfireHoldRpmValue,Z
 L2B1BE:
@@ -12041,7 +12041,7 @@ L2B280:
         LDE     >MisfireChangeFiltered,Z
         CPE     >MisfireNoiseLevel,Z
         BCC     L2B296
-        BRSET   >ClosedLoopMonFlags,Z,#$40,L2B296        ; bit 6: run time since start past the stored limit (ClosedLoop641): misfire monitoring allowed (ClosedLoopMonTimer)
+        BRSET   >ClosedLoopMonFlags,Z,#$40,L2B296        ; bit 6: run time since start past the EEPROM-held limit ClosedLoopMonDelay: misfire monitoring allowed (ClosedLoopMonTimer)
         BSET    <MisfireFlags,Z,#$20                     ; bit 5: crankshaft change above the noise level while closed-loop monitoring allows it (MisfireTransient)
         BRA     L2B29A
 L2B296:
@@ -15156,12 +15156,12 @@ L2D84E:
         CLR     >PspSwitch667,Z
         CLR     >PspSwitch668,Z
         CLR     >CalcEngine6C8,Z
-        CLRW    >CalcEngine570,Z
-        CLRW    >CalcEngine572,Z
-        CLR     >CalcEngine574,Z
-        CLR     >CalcEngine575,Z
-        CLR     >CalcEngine576,Z
-        CLR     >CalcEngine577,Z
+        CLRW    >CatMonTime1,Z
+        CLRW    >CatMonTime2,Z
+        CLR     >CatMonUpSwitches1,Z
+        CLR     >CatMonUpSwitches2,Z
+        CLR     >CatMonDownSwitches1,Z
+        CLR     >CatMonDownSwitches2,Z
         CLR     >FuelSysCount3,Z
         CLR     >FuelSysTooLeanCount2,Z
         CLR     >FuelSysCount1,Z

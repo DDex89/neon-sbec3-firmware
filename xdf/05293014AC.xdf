@@ -12054,7 +12054,7 @@
    </MATH>
    <LABEL index="0" value="MonStatusO2Resp1 clear" />
    <LABEL index="1" value="MonStatusO2Resp1 clear" />
-   <LABEL index="2" value="$020D above" />
+   <LABEL index="2" value="CatMonUpSwitches1Low above" />
   </XDFAXIS>
   <XDFAXIS id="z">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x2A69" mmedelementsizebits="8" mmedrowcount="3" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />

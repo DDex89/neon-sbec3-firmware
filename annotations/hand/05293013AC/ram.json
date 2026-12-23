@@ -453,5 +453,12 @@
  "0125": "ObdTid52Result",
  "0127": "ObdTid53Result",
  "0129": "ObdTid61Status",
- "012A": "ObdTid61Result"
+ "012A": "ObdTid61Result",
+ "020D": "CatMonUpSwitches1Low",
+ "020F": "CatMonUpSwitches2Low",
+ "0012": "Unread0012",
+ "0137": "LdpCycleFlags",
+ "01D6": "PurgeLimitSelect",
+ "0272": "ObdRxPid",
+ "04E8": "MisfireTransientRpmEeprom"
 }

@@ -6550,7 +6550,7 @@ CondList2A68:
         dc.b    $03                                      ; entries
         dc.b    $00,$B5,$00,$80                          ; MonStatusO2Resp1 needs clear: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 2) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
         dc.b    $00,$B5,$00,$10                          ; MonStatusO2Resp1 needs clear: P0133 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
-        dc.b    $02,$0D,$04,$10                          ; $020D,Z needs above $10
+        dc.b    $02,$0D,$04,$10                          ; CatMonUpSwitches1Low needs above $10
 
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
@@ -19716,7 +19716,7 @@ L0CBD0:
         BSET    <EquipmentFlags,Z,#$10                   ; bit 4: automatic transmission, variant: set at reset instead of bit 5 when Options0321 bit 5 is set; never tested in family B
         BCLR    <EquipmentFlags,Z,#$20                   ; bit 5: automatic transmission: set at reset unless Options0325 bit 5 (manual) or Options0321 bit 5; never tested in family B
 L0CBEE:
-        STAA    $12,Z
+        STAA    <Unread0012,Z
         LDAA    >KnockNoiseInit0
         STAA    <KnockLearnedNoise0,Z
         LDAA    >KnockNoiseInit1

@@ -223,21 +223,13 @@
    "en": "Reviewed on 05293148AA: MisfireFaultRecord counts its record byte up (the MisfireRecordD9 case); the PIT clear-codes path (MonitorFlagsClear and related loops) clears it; a clear between the read and the store is undone (diagnostics only, same case as MonStatusEgrFlow).",
    "ru": "Разобрано на 05293148AA: MisfireFaultRecord увеличивает свой байт записи (случай MisfireRecordD9); путь стирания кодов в PIT (MonitorFlagsClear и связанные циклы) обнуляет его; обнуление между чтением и записью отменяется (только диагностика, тот же случай, что MonStatusEgrFlow)."
   },
-  "$0112@CcdReceive": {
-   "en": "Reviewed on 05293148AA: CcdReceive stores a 16-bit value and tests it a few instructions later; the PIT clear-codes path (MonitorFlagsClear and related loops) clears it; a clear between the read and the store is undone (diagnostics only, same case as MonStatusEgrFlow).",
-   "ru": "Разобрано на 05293148AA: CcdReceive записывает 16-битное значение и через несколько инструкций проверяет его; путь стирания кодов в PIT (MonitorFlagsClear и связанные циклы) обнуляет его; обнуление между чтением и записью отменяется (только диагностика, тот же случай, что MonStatusEgrFlow)."
-  },
   "$0113@CcdReceive": {
-   "en": "See $0112@CcdReceive.",
-   "ru": "См. $0112@CcdReceive."
+   "en": "Low byte of TransBusFaultCode; see TransBusFaultCode@CcdReceive.",
+   "ru": "Младший байт TransBusFaultCode; см. TransBusFaultCode@CcdReceive."
   },
   "MonStatusO2Sensor4@O2HeaterMonitor": {
    "en": "Same as $00AF@O2HeaterMonitor (O2 heater monitor status vs the PIT clear-codes path).",
    "ru": "То же, что $00AF@O2HeaterMonitor (статус монитора подогрева O2 против пути стирания кодов в PIT)."
-  },
-  "$030F@TransMilRequest": {
-   "en": "Same as $026A@TransMilRequest.",
-   "ru": "То же, что $026A@TransMilRequest."
   },
   "FaultListInfo1@MilLampUpdate": {
    "en": "Reviewed on 04887050 ($009B) and 05293013AC ($00A2); the same counter in the other families: MilLampUpdate counts up a saturating counter that belongs to the stored-fault list; when IC1 records a new fault it shifts the list and clears the counter ($1BE5E CLR on 04887050). A clear between LDAA/INCA and STAA is lost once (diagnostics only).",
@@ -602,6 +594,14 @@
   "IoIrqEnable@Sub_0ADCA": {
    "en": "Reviewed on 05269833AI: CCD/PCI bus state. The main-loop bus code updates these flags or the PCI chip interrupt enable register with separate read and write while the bus interrupts (Irq4BusHandler, BusTxByte, PciIrq2Start), the PIT (CcdTransmit, PciTimeoutRestart) and IC4/OC5 (BusTxQueue) also write them. An undone handler change can delay or repeat a bus transfer; bus communication only, not engine control.",
    "ru": "Разобрано на 05269833AI: состояние шин CCD/PCI. Код шины в главном цикле обновляет эти флаги или регистр разрешения прерываний микросхемы PCI раздельными чтением и записью, а прерывания шины (Irq4BusHandler, BusTxByte, PciIrq2Start), PIT (CcdTransmit, PciTimeoutRestart) и IC4/OC5 (BusTxQueue) тоже их пишут. Отменённое изменение обработчика может задержать или повторить передачу по шине; только связь по шине, не управление двигателем."
+  },
+  "TransBusFaultCode@CcdReceive": {
+   "en": "Reviewed on 05293148AA: CcdReceive stores a 16-bit value and tests it a few instructions later; the PIT clear-codes path (MonitorFlagsClear and related loops) clears it; a clear between the read and the store is undone (diagnostics only, same case as MonStatusEgrFlow).",
+   "ru": "Разобрано на 05293148AA: CcdReceive записывает 16-битное значение и через несколько инструкций проверяет его; путь стирания кодов в PIT (MonitorFlagsClear и связанные циклы) обнуляет его; обнуление между чтением и записью отменяется (только диагностика, тот же случай, что MonStatusEgrFlow)."
+  },
+  "BusMsgSeenFlags@TransMilRequest": {
+   "en": "Same as TransMilState@TransMilRequest.",
+   "ru": "То же, что TransMilState@TransMilRequest."
   }
  }
 }

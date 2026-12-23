@@ -10720,8 +10720,8 @@ EepromReadbackList:
         dc.b    $00,$D3,$00,$D4,$00,$D5,$00,$D6          ; EEPROM $0D3 -> MonTask5F2, EEPROM $0D4 -> MonTask5F3, EEPROM $0D5 -> MonData6435F4, EEPROM $0D6 -> MonTask5F5
         dc.b    $00,$D7,$00,$D8,$00,$D9,$00,$DA          ; EEPROM $0D7 -> Ldp5F6, EEPROM $0D8 -> IdleRpm5F7, EEPROM $0D9 -> MonTask5F8, EEPROM $0DA -> MonTask5F9
         dc.b    $00,$DB,$00,$DC,$00,$DD,$00,$80          ; EEPROM $0DB -> MonEnable5FA, EEPROM $0DC -> MonTaskDVoltsLow, EEPROM $0DD -> MonTaskDVoltsHigh, EEPROM $080 -> MisfireThreshold634
-        dc.b    $00,$81,$00,$82,$00,$83,$00,$84          ; EEPROM $081 -> MisfireThreshold63A, EEPROM $082 -> ClosedLoop639, EEPROM $083 -> $04E8, EEPROM $084 -> MonData63C
-        dc.b    $00,$85,$00,$8A,$00,$8B,$00,$8C          ; EEPROM $085 -> $04EA, EEPROM $08A -> Ldp59C, EEPROM $08B -> FuelSysCountAfterClear, EEPROM $08C -> ClosedLoop641
+        dc.b    $00,$81,$00,$82,$00,$83,$00,$84          ; EEPROM $081 -> MisfireThreshold63A, EEPROM $082 -> ClosedLoop639, EEPROM $083 -> MisfireTransientRpmEeprom, EEPROM $084 -> MonData63C
+        dc.b    $00,$85,$00,$8A,$00,$8B,$00,$8C          ; EEPROM $085 -> $04EA, EEPROM $08A -> Ldp59C, EEPROM $08B -> FuelSysCountAfterClear, EEPROM $08C -> ClosedLoopMonDelay
         dc.b    $00,$8F,$00,$DE,$00,$DF,$00,$E0          ; EEPROM $08F -> MonTask657, EEPROM $0DE -> Misfire63E, EEPROM $0DF -> MisfireThreshold63F, EEPROM $0E0 -> $071F
 
 
@@ -10747,8 +10747,8 @@ EepromReadbackRam:
         dc.b    $07,$11,$07,$12,$07,$13,$07,$14          ; MonTask5F2, MonTask5F3, MonData6435F4, MonTask5F5
         dc.b    $07,$15,$07,$16,$07,$17,$07,$18          ; Ldp5F6, IdleRpm5F7, MonTask5F8, MonTask5F9
         dc.b    $07,$19,$07,$1A,$07,$1B,$04,$E1          ; MonEnable5FA, MonTaskDVoltsLow, MonTaskDVoltsHigh, MisfireThreshold634
-        dc.b    $04,$E7,$04,$E6,$04,$E8,$04,$E9          ; MisfireThreshold63A, ClosedLoop639, $04E8, MonData63C
-        dc.b    $04,$EA,$04,$E0,$07,$20,$07,$1C          ; $04EA, Ldp59C, FuelSysCountAfterClear, ClosedLoop641
+        dc.b    $04,$E7,$04,$E6,$04,$E8,$04,$E9          ; MisfireThreshold63A, ClosedLoop639, MisfireTransientRpmEeprom, MonData63C
+        dc.b    $04,$EA,$04,$E0,$07,$20,$07,$1C          ; $04EA, Ldp59C, FuelSysCountAfterClear, ClosedLoopMonDelay
         dc.b    $07,$23,$07,$1D,$07,$1E,$07,$1F          ; MonTask657, Misfire63E, MisfireThreshold63F, $071F
 
 
@@ -12172,7 +12172,7 @@ L180EA:
         CLR     >ObdTxItemsLeft,Z
 L180F8:
         LDAA    #$46
-        LDAB    $0272,Z
+        LDAB    >ObdRxPid,Z
         STD     >SciObdState,Z
         PSHB
         LDAB    #$01
@@ -13258,10 +13258,10 @@ L18D4A:
 ClosedLoopMonTimer:
         BRCLR   >MonEnableFlags2,Z,#$80,L18D7A           ; bit 7: monitor data valid for this drive cycle (MonEnableCheck); read by many monitors
         BRCLR   >EngineStateFlags,Z,#$80,L18D7A          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
-        LDAA    >ClosedLoop641,Z
+        LDAA    >ClosedLoopMonDelay,Z
         CMPA    >Count3s,Z
         BCC     L18D7A
-        BSET    >ClosedLoopMonFlags,Z,#$40               ; bit 6: run time since start past the stored limit (ClosedLoop641): misfire monitoring allowed (ClosedLoopMonTimer)
+        BSET    >ClosedLoopMonFlags,Z,#$40               ; bit 6: run time since start past the EEPROM-held limit ClosedLoopMonDelay: misfire monitoring allowed (ClosedLoopMonTimer)
         LDAA    >MisfireThreshold634,Z
         CMPA    >ClosedLoop639,Z
         BCS     L18D7E
@@ -13269,7 +13269,7 @@ ClosedLoopMonTimer:
         BSET    >MisfireRecFlags3,Z,#$80
         BRA     L18D7E
 L18D7A:
-        BCLR    >ClosedLoopMonFlags,Z,#$40               ; bit 6: run time since start past the stored limit (ClosedLoop641): misfire monitoring allowed (ClosedLoopMonTimer)
+        BCLR    >ClosedLoopMonFlags,Z,#$40               ; bit 6: run time since start past the EEPROM-held limit ClosedLoopMonDelay: misfire monitoring allowed (ClosedLoopMonTimer)
 L18D7E:
         RTS
 
@@ -16070,7 +16070,7 @@ L1ABC0:
         BRSET   >PurgeFlowTestResult,Z,#$04,L1ABDE
         LDAB    #$FF
 L1ABDE:
-        BRCLR   $01D6,Z,#$02,L1ABE6
+        BRCLR   >PurgeLimitSelect,Z,#$02,L1ABE6
         ORAA    #$01
 L1ABE6:
         STAA    >ObdTid51Status,Z
@@ -16087,7 +16087,7 @@ L1ABE6:
 L1AC12:
         LDAB    #$FF
 L1AC14:
-        BRCLR   $01D6,Z,#$02,L1AC1C
+        BRCLR   >PurgeLimitSelect,Z,#$02,L1AC1C
         ORAA    #$01
 L1AC1C:
         STAA    >ObdTid52Status,Z
@@ -16100,7 +16100,7 @@ L1AC1C:
         BRSET   >PurgeFlowTestResult,Z,#$20,L1AC3C
         LDE     #$FF00
 L1AC3C:
-        BRCLR   $01D6,Z,#$02,L1AC44
+        BRCLR   >PurgeLimitSelect,Z,#$02,L1AC44
         ORAA    #$01
 L1AC44:
         STAA    >ObdTid53Status,Z
@@ -16124,7 +16124,7 @@ L1AC64:
         LSRA
         ORAA    #$C0
         ORAA    #$20
-        BRCLR   $01D6,Z,#$02,L1AC84
+        BRCLR   >PurgeLimitSelect,Z,#$02,L1AC84
         ORAA    #$01
 L1AC84:
         STAA    >ObdTid51Status,Z
@@ -16135,7 +16135,7 @@ L1AC84:
         LSRA
         ORAA    #$C0
         ORAA    #$20
-        BRCLR   $01D6,Z,#$02,L1ACA4
+        BRCLR   >PurgeLimitSelect,Z,#$02,L1ACA4
         ORAA    #$01
 L1ACA4:
         STAA    >ObdTid52Status,Z
@@ -16146,7 +16146,7 @@ L1ACA4:
         LSRA
         ORAA    #$C0
         ORAA    #$20
-        BRCLR   $01D6,Z,#$02,L1ACC4
+        BRCLR   >PurgeLimitSelect,Z,#$02,L1ACC4
         ORAA    #$01
 L1ACC4:
         STAA    >ObdTid53Status,Z
@@ -17325,7 +17325,7 @@ L1B94A:
         BCLR    >MonStatusCatBank1,Z,#$04
 L1B956:
         BRCLR   >MonStatusCatBank1,Z,#$40,L1B9A4
-        LDAA    $020D,Z
+        LDAA    >CatMonUpSwitches1Low,Z
         STAA    >ObdTid15Result,Z
         LDAA    >ObdTid15Status,Z
         ANDA    #$20
@@ -17532,7 +17532,7 @@ L1BB84:
         BCLR    >MonStatusCatBank2,Z,#$04
 L1BB90:
         BRCLR   >MonStatusCatBank2,Z,#$40,L1BBDE
-        LDAA    $020F,Z
+        LDAA    >CatMonUpSwitches2Low,Z
         STAA    >ObdTid35Result,Z
         LDAA    >ObdTid35Status,Z
         ANDA    #$20
@@ -17827,7 +17827,7 @@ L1BE6C:
         LBSR    MisfireEnableCheck
         BEQ     L1BED4
         BSET    >MisfireFlags,Z,#$08                     ; bit 3: misfire monitor enabled for this event (MisfireEnableCheck in MisfireMonitorEvent)
-        BRSET   >ClosedLoopMonFlags,Z,#$40,L1BE8E        ; bit 6: run time since start past the stored limit (ClosedLoop641): misfire monitoring allowed (ClosedLoopMonTimer)
+        BRSET   >ClosedLoopMonFlags,Z,#$40,L1BE8E        ; bit 6: run time since start past the EEPROM-held limit ClosedLoopMonDelay: misfire monitoring allowed (ClosedLoopMonTimer)
         LBSR    MisfireDeviation
         BEQ     L1BED4
 L1BE8E:
@@ -18177,7 +18177,7 @@ L1C1FA:
         LDE     >Temp4FC,Z
         STE     >MisfireThreshold5E4,Z
         BSET    >MisfireWork628,Z,#$80
-        BRCLR   >ClosedLoopMonFlags,Z,#$40,L1C210        ; bit 6: run time since start past the stored limit (ClosedLoop641): misfire monitoring allowed (ClosedLoopMonTimer)
+        BRCLR   >ClosedLoopMonFlags,Z,#$40,L1C210        ; bit 6: run time since start past the EEPROM-held limit ClosedLoopMonDelay: misfire monitoring allowed (ClosedLoopMonTimer)
         BSET    >MonEnableFlags2,Z,#$01                  ; bit 0: misfire threshold in the closed-loop range (MisfireThreshold)
 L1C210:
         LDE     >MisfireChangeFiltered,Z
@@ -18278,7 +18278,7 @@ L1C2F2:
         CLR     >MisfireRecentD,Z
         BCLR    >MonEnableFlags2,Z,#$01                  ; bit 0: misfire threshold in the closed-loop range (MisfireThreshold)
 L1C30E:
-        BRCLR   >ClosedLoopMonFlags,Z,#$40,L1C35A        ; bit 6: run time since start past the stored limit (ClosedLoop641): misfire monitoring allowed (ClosedLoopMonTimer)
+        BRCLR   >ClosedLoopMonFlags,Z,#$40,L1C35A        ; bit 6: run time since start past the EEPROM-held limit ClosedLoopMonDelay: misfire monitoring allowed (ClosedLoopMonTimer)
         CLRA
         LDAB    #$00
         BRCLR   >MonEnableFlags2,Z,#$01,L1C320           ; bit 0: misfire threshold in the closed-loop range (MisfireThreshold)
@@ -18318,7 +18318,7 @@ MisfireCount:
         CMPA    #$64
         LBCS    L1C510
         BCLR    >MisfireFlags2,Z,#$10                    ; bit 4: misfire count limit reached (MisfireCountLimit, MisfireCount); closed loop and fuel system status read it
-        BRCLR   >ClosedLoopMonFlags,Z,#$40,L1C3AA        ; bit 6: run time since start past the stored limit (ClosedLoop641): misfire monitoring allowed (ClosedLoopMonTimer)
+        BRCLR   >ClosedLoopMonFlags,Z,#$40,L1C3AA        ; bit 6: run time since start past the EEPROM-held limit ClosedLoopMonDelay: misfire monitoring allowed (ClosedLoopMonTimer)
         BRCLR   >MonFlags64D,Z,#$40,L1C424               ; bit 6: monitor data state bit read by MisfireCount and MonTaskE
         TZX
         LDX     #$823A
@@ -18398,7 +18398,7 @@ L1C424:
         BCC     L1C46E
         CLRA
 L1C46E:
-        BRSET   >ClosedLoopMonFlags,Z,#$40,L1C4EC        ; bit 6: run time since start past the stored limit (ClosedLoop641): misfire monitoring allowed (ClosedLoopMonTimer)
+        BRSET   >ClosedLoopMonFlags,Z,#$40,L1C4EC        ; bit 6: run time since start past the EEPROM-held limit ClosedLoopMonDelay: misfire monitoring allowed (ClosedLoopMonTimer)
         CMPA    >MisfireCountLimitAlt
         BRSET   >MisfireFlags,Z,#$20,L1C482              ; bit 5: crankshaft change above the noise level while closed-loop monitoring allows it (MisfireTransient)
         CMPA    >MisfireCountLimitCat
@@ -18635,8 +18635,8 @@ L1C6FE:
 L1C702:
         LDAA    >SegmentRpm,Z
         CMPA    $26D2
-        BRCLR   >ClosedLoopMonFlags,Z,#$40,L1C714        ; bit 6: run time since start past the stored limit (ClosedLoop641): misfire monitoring allowed (ClosedLoopMonTimer)
-        CMPA    $04E8,Z
+        BRCLR   >ClosedLoopMonFlags,Z,#$40,L1C714        ; bit 6: run time since start past the EEPROM-held limit ClosedLoopMonDelay: misfire monitoring allowed (ClosedLoopMonTimer)
+        CMPA    >MisfireTransientRpmEeprom,Z
 L1C714:
         BLS     L1C72A
         BSET    >MisfireFlags4,Z,#$80                    ; bit 7: SegmentRpm above the misfire rpm limit: hold for MisfireHoldRpm (MisfireTransient); 05293190AC keeps this in MisfireFlags5 bit 0
@@ -18708,7 +18708,7 @@ L1C7D2:
         LDE     >MisfireChangeFiltered,Z
         CPE     >MisfireNoiseLevel,Z
         BCC     L1C7E8
-        BRSET   >ClosedLoopMonFlags,Z,#$40,L1C7E8        ; bit 6: run time since start past the stored limit (ClosedLoop641): misfire monitoring allowed (ClosedLoopMonTimer)
+        BRSET   >ClosedLoopMonFlags,Z,#$40,L1C7E8        ; bit 6: run time since start past the EEPROM-held limit ClosedLoopMonDelay: misfire monitoring allowed (ClosedLoopMonTimer)
         BSET    >MisfireFlags,Z,#$20                     ; bit 5: crankshaft change above the noise level while closed-loop monitoring allows it (MisfireTransient)
         BRA     L1C7EC
 L1C7E8:
@@ -21808,7 +21808,7 @@ L1E87C:
         BSET    >LdpFlags2,Z,#$04                        ; bit 2: stroke time at or above LdpSealedStrokeTime2: system sealed (LDP state machine)
 L1E880:
         BRCLR   >LdpFlags3,Z,#$02,L1E88C                 ; bit 1: leak detection monitor restart requested (MonTaskLdp)
-        BRSET   $0137,Z,#$10,L1E8AA
+        BRSET   >LdpCycleFlags,Z,#$10,L1E8AA
 L1E88C:
         BRSET   >IoInputs0,Z,#$02,L1E8AA                 ; bit 1: leak detection pump switch (LdpPumpStroke, LdpPurgedCheck)
         BRSET   <VacLeakFlags,Z,#$80,L1E89E
@@ -21915,13 +21915,13 @@ L1E9B2:
         STAA    >LdpState,Z
         CLR     >LdpStateTime,Z
         BRCLR   >LdpFlags3,Z,#$02,L1E9E4                 ; bit 1: leak detection monitor restart requested (MonTaskLdp)
-        BRSET   $0137,Z,#$10,L1EA08
+        BRSET   >LdpCycleFlags,Z,#$10,L1EA08
         BSET    >MonStatusPurge,Z,#$48                   ; bit 6: purge flow monitor complete this drive cycle; bit 3: purge flow monitor failed (PurgeFlowFailCount reached)
         BCLR    >MonStatusPurge,Z,#$80                   ; bit 7: purge flow monitor not passed yet (cleared on a pass by PurgeFlowTest); monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 4) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
         LDAA    #$29
         STAA    >LdpState,Z
 L1E9E4:
-        BCLR    $0137,Z,#$10
+        BCLR    >LdpCycleFlags,Z,#$10
         BRA     L1EA08
 L1E9EA:
         BCLR    >LdpFlags2,Z,#$08                        ; bit 3: pump stroke time average taken (LDP state machine)
@@ -21931,7 +21931,7 @@ L1E9EA:
         BCLR    >LdpFlags2,Z,#$02                        ; bit 1: leak test step started (LDP state machine)
         CLR     >LdpStateTime,Z
         CLR     >LdpWindowStrokeCount,Z
-        BSET    $0137,Z,#$10
+        BSET    >LdpCycleFlags,Z,#$10
 L1EA08:
         LBRA    L1ED84
 L1EA0C:
@@ -22105,7 +22105,7 @@ L1EBF2:
 L1EBFA:
         BRCLR   >LdpFlags3,Z,#$02,L1EC1E                 ; bit 1: leak detection monitor restart requested (MonTaskLdp)
         BCLR    >MonData646,Z,#$01
-        BCLR    $0137,Z,#$10
+        BCLR    >LdpCycleFlags,Z,#$10
         LDAA    >LdpStrokeTimeAvg,Z
         CMPA    >Ldp59C,Z
         BCS     L1EC52

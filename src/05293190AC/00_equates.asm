@@ -298,13 +298,13 @@ ObdRec110        equ $0110        ; $F8110
 ObdRec111        equ $0111        ; $F8111
 ObdRec112        equ $0112        ; $F8112
 O2Switch113      equ $0113        ; $F8113
-ObdRec114        equ $0114        ; $F8114
+CatMonUpSwitchesLast1 equ $0114        ; $F8114
 ObdRec115        equ $0115        ; $F8115
 ObdRec116        equ $0116        ; $F8116
 ObdRec117        equ $0117        ; $F8117
 ObdRec118        equ $0118        ; $F8118
 O2Switch119      equ $0119        ; $F8119
-ObdRec11A        equ $011A        ; $F811A
+CatMonUpSwitchesLast2 equ $011A        ; $F811A
 LdpFlags2        equ $011B        ; $F811B
 ;                 bit 7: pump switch closed at the purged check (LdpPurgedCheck)
 ;                 bit 5: leak test window counting (LDP state machine)
@@ -1231,12 +1231,12 @@ O2Activity56B    equ $056B        ; $F856B
 O2Activity56C    equ $056C        ; $F856C
 O2Activity56D    equ $056D        ; $F856D
 CatMonSteadyTimer equ $056E        ; $F856E
-CalcEngine570    equ $0570        ; $F8570
-CalcEngine572    equ $0572        ; $F8572
-CalcEngine574    equ $0574        ; $F8574
-CalcEngine575    equ $0575        ; $F8575
-CalcEngine576    equ $0576        ; $F8576
-CalcEngine577    equ $0577        ; $F8577
+CatMonTime1      equ $0570        ; $F8570
+CatMonTime2      equ $0572        ; $F8572
+CatMonUpSwitches1 equ $0574        ; $F8574
+CatMonUpSwitches2 equ $0575        ; $F8575
+CatMonDownSwitches1 equ $0576        ; $F8576
+CatMonDownSwitches2 equ $0577        ; $F8577
 O2ActivityFlags  equ $057A        ; $F857A
 O2ActivityThrottleTimer equ $057B        ; $F857B
 O2ActivityPurgeAvg equ $057C        ; $F857C
@@ -1453,7 +1453,7 @@ MisfireHoldRpmValue equ $063B        ; $F863B
 MonData63C       equ $063C        ; $F863C
 Misfire63E       equ $063E        ; $F863E
 MisfireThreshold63F equ $063F        ; $F863F
-ClosedLoop641    equ $0641        ; $F8641
+ClosedLoopMonDelay equ $0641        ; $F8641
 MonEnableFlags2  equ $0642        ; $F8642
 ;                 bit 7: monitor data valid for this drive cycle (MonEnableCheck); read by many monitors
 ;                 bit 6: monitor data to be reset (set at reset and by MonEnableCheck)
@@ -1476,7 +1476,7 @@ LdpFlags3        equ $0649        ; $F8649
 ;                 bit 1: leak detection monitor restart requested (MonTaskLdp)
 ClosedLoopMonFlags equ $064A        ; $F864A
 ;                 bit 7: adaptive memory cleared for the fuel system monitors this drive cycle (ClosedLoopMemClear)
-;                 bit 6: run time since start past the stored limit (ClosedLoop641): misfire monitoring allowed (ClosedLoopMonTimer)
+;                 bit 6: run time since start past the EEPROM-held limit ClosedLoopMonDelay: misfire monitoring allowed (ClosedLoopMonTimer)
 MilRequestFlags  equ $064B        ; $F864B
 MonData64C       equ $064C        ; $F864C
 MonFlags64D      equ $064D        ; $F864D

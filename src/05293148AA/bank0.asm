@@ -11015,13 +11015,13 @@ L06296:
         BCLR    >IdleFlags6,Z,#$10                       ; bit 4: idle conditions for learning met (IdleStateFlags)
         BRSET   >IdleFlags3,Z,#$02,L062C6
         BRSET   >EngineStateFlags,Z,#$80,L062B0          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
-        TST     $01C8,Z
+        TST     >IdleStableCount,Z
         BEQ     L062F8
 L062B0:
-        LDAA    $01C8,Z
+        LDAA    >IdleStableCount,Z
         ADDA    #$01
         SBCA    #$00
-        STAA    $01C8,Z
+        STAA    >IdleStableCount,Z
         CMPA    $208B
         BCS     L062F8
         BSET    >IdleFlags3,Z,#$02
@@ -12015,7 +12015,7 @@ L06D6A:
         LDD     <Scratch4,Z
         STD     <UnexpectedIrqStack4,Z
         LDAA    #$E3
-        STAA    $30,Z
+        STAA    <Unread0030,Z
         LDAA    $2BEC
         LDAB    #$CC
         MUL
@@ -12040,13 +12040,13 @@ L06D6A:
         LDAA    >EgrZeroPositionInit
         STAA    <EgrZeroPos,Z
         LDAA    $1F58
-        STAA    $33,Z
+        STAA    <Unread0033,Z
         LDAA    $1F59
-        STAA    $34,Z
+        STAA    <Unread0034,Z
         LDAA    $1F5A
-        STAA    $35,Z
+        STAA    <Unread0035,Z
         LDAA    $1F5B
-        STAA    $36,Z
+        STAA    <Unread0036,Z
         LDED    >SegmentRpmConst2
         STE     >SegmentTimePair2,Z
         STD     <MisfirePeriod11,Z
@@ -12132,7 +12132,7 @@ L06EF6:
 L06F00:
         STAA    <CoolantRaw,Z
         LDAA    >RJURR2_L,Z
-        STAA    $055E,Z
+        STAA    >Unread055E,Z
         BRSET   >Options0329,#$04,L06F30                 ; bit 2: catalyst temperature sensor fitted (CatTempMonitor, ProcessCoolantTemp); copied to EquipmentFlags bit 0 at reset
         LDAA    >PORTC,Z
         ORAA    #$07
@@ -12366,7 +12366,7 @@ L071D0:
         LDE     >ResetCheckWord,Z
         CPE     #$4AB6
         BNE     L071E2
-        STAB    $5A,Z
+        STAB    <Unread005A,Z
         JSR     IacResetBaro
 L071E2:
         LDAA    <BatteryTemp,Z
@@ -12445,9 +12445,9 @@ L07274:
         LDAA    #$36
         STAA    >DiagModeFlags,Z
         LDAB    #$FF
-        STAB    $06DF,Z
+        STAB    >Unread06DF,Z
         LDAA    <CoolantTemp,Z
-        STAA    $06E0,Z
+        STAA    >Unread06E0,Z
         STAA    <StartCoolantTemp2,Z
         STAA    <StartCoolantTemp,Z
         LDX     #ResetCoolantInit2
@@ -12676,7 +12676,7 @@ L07510:
         JSR     TrimPeakTrack
         JSR     FieldRampControl
         JSR     CatTempMonitor
-        LDAA    $E0,Z
+        LDAA    <ResetCheckSeed,Z
         TAB
         COMB
         STD     <ResetCheckWord,Z
@@ -14626,12 +14626,12 @@ L089E8:
 ;---------------------------------------------------------------------------------------------------
 FlexFactorDefaults:
         LDD     #$0040
-        STAA    $0484,Z
-        STAA    $0483,Z
-        STAA    $0482,Z
+        STAA    >Unread0484,Z
+        STAA    >Unread0483,Z
+        STAA    >Unread0482,Z
         STAB    >FlexFactorCoolant3,Z
         LDAA    #$80
-        STAA    $0486,Z
+        STAA    >Unread0486,Z
         LDD     #$0100
         STD     >FlexFuelFactor,Z
         RTS
@@ -20278,14 +20278,14 @@ L0C0EE:
         CLRB
         CPE     #$00B8
         BNE     L0C10A
-        LDAB    $A1,Z
+        LDAB    <CatMonFailLookup1,Z
         BRCLR   >O2Switch568,Z,#$04,L0C12A
         PSHB
         BRA     L0C11A
 L0C10A:
         CPE     #$00B9
         BNE     L0C12A
-        LDAB    $A7,Z
+        LDAB    <CatMonFailLookup2,Z
         BRCLR   >O2Switch569,Z,#$04,L0C12A
         PSHB
 L0C11A:
@@ -22917,13 +22917,13 @@ DevPortInit:
         CLRW    >DevPortWriteMask,Z
         CLRW    >DevPortReadMask,Z
         CLRW    >DevPortFlags,Z
-        CLRW    $0751,Z
-        CLRW    $0753,Z
-        CLRW    $0755,Z
-        CLRW    $0757,Z
-        CLRW    $0759,Z
-        CLRW    $075B,Z
-        CLRW    $075D,Z
+        CLRW    >DevPortWord1,Z
+        CLRW    >DevPortWord2,Z
+        CLRW    >DevPortWord3,Z
+        CLRW    >DevPortWord4,Z
+        CLRW    >DevPortWord5,Z
+        CLRW    >DevPortWord6,Z
+        CLRW    >DevPortWord7,Z
         CLRW    $0000,Y
         CLRW    $0006,Y
         CLRW    $000A,Y
@@ -22970,13 +22970,13 @@ DevPortService:
         CLRW    >DevPortParam2,Z
         CLRW    >DevPortParam3,Z
         CLRW    >DevPortFlags,Z
-        CLRW    $0751,Z
-        CLRW    $0753,Z
-        CLRW    $0755,Z
-        CLRW    $0757,Z
-        CLRW    $0759,Z
-        CLRW    $075B,Z
-        CLRW    $075D,Z
+        CLRW    >DevPortWord1,Z
+        CLRW    >DevPortWord2,Z
+        CLRW    >DevPortWord3,Z
+        CLRW    >DevPortWord4,Z
+        CLRW    >DevPortWord5,Z
+        CLRW    >DevPortWord6,Z
+        CLRW    >DevPortWord7,Z
         LDD     #$0001
         STD     $4000,Y
         STD     $4002,Y
@@ -23039,7 +23039,7 @@ DevPortChannel1:
         LDY     #$0000
         PSHM    CCR
         ORP     #$00E0
-        BRCLR   $0733,Z,#$01,L0DC64
+        BRCLR   >DevPortWriteMaskLow,Z,#$01,L0DC64
         LDD     $4000,Y
         BEQ     L0DC12
 L0DC00:
@@ -23089,11 +23089,11 @@ L0DC54:
         BRA     L0DC54
 L0DC64:
         LDY     #$0000
-        BRCLR   $0750,Z,#$01,L0DC76
+        BRCLR   >DevPortFlagsLow,Z,#$01,L0DC76
         LDD     #$0001
         STD     $4000,Y
 L0DC76:
-        BRCLR   $0735,Z,#$01,L0DC84
+        BRCLR   >DevPortReadMaskLow,Z,#$01,L0DC84
         LDD     #$0001
         STD     $3FFE,Y
 L0DC84:
@@ -23116,7 +23116,7 @@ DevPortChannel2:
         LDY     #$0000
         PSHM    CCR
         ORP     #$00E0
-        BRCLR   $0733,Z,#$02,L0DD18
+        BRCLR   >DevPortWriteMaskLow,Z,#$02,L0DD18
         LDD     $4000,Y
         BEQ     L0DCC6
 L0DCB4:
@@ -23166,11 +23166,11 @@ L0DD08:
         BRA     L0DD08
 L0DD18:
         LDY     #$0000
-        BRCLR   $0750,Z,#$02,L0DD2A
+        BRCLR   >DevPortFlagsLow,Z,#$02,L0DD2A
         LDD     #$0001
         STD     $4000,Y
 L0DD2A:
-        BRCLR   $0735,Z,#$02,L0DD38
+        BRCLR   >DevPortReadMaskLow,Z,#$02,L0DD38
         LDD     #$0002
         STD     $3FFE,Y
 L0DD38:
@@ -23193,7 +23193,7 @@ DevPortChannel3:
         LDY     #$0000
         PSHM    CCR
         ORP     #$00E0
-        BRCLR   $0733,Z,#$04,L0DDCC
+        BRCLR   >DevPortWriteMaskLow,Z,#$04,L0DDCC
         LDD     $4000,Y
         BEQ     L0DD7A
 L0DD68:
@@ -23243,11 +23243,11 @@ L0DDBC:
         BRA     L0DDBC
 L0DDCC:
         LDY     #$0000
-        BRCLR   $0750,Z,#$04,L0DDDE
+        BRCLR   >DevPortFlagsLow,Z,#$04,L0DDDE
         LDD     #$0001
         STD     $4000,Y
 L0DDDE:
-        BRCLR   $0735,Z,#$04,L0DDEC
+        BRCLR   >DevPortReadMaskLow,Z,#$04,L0DDEC
         LDD     #$0004
         STD     $3FFE,Y
 L0DDEC:
@@ -23270,7 +23270,7 @@ DevPortChannel4:
         LDY     #$0000
         PSHM    CCR
         ORP     #$00E0
-        BRCLR   $0733,Z,#$08,L0DE80
+        BRCLR   >DevPortWriteMaskLow,Z,#$08,L0DE80
         LDD     $4000,Y
         BEQ     L0DE2E
 L0DE1C:
@@ -23320,11 +23320,11 @@ L0DE70:
         BRA     L0DE70
 L0DE80:
         LDY     #$0000
-        BRCLR   $0750,Z,#$08,L0DE92
+        BRCLR   >DevPortFlagsLow,Z,#$08,L0DE92
         LDD     #$0001
         STD     $4000,Y
 L0DE92:
-        BRCLR   $0735,Z,#$08,L0DEA0
+        BRCLR   >DevPortReadMaskLow,Z,#$08,L0DEA0
         LDD     #$0008
         STD     $3FFE,Y
 L0DEA0:
@@ -23347,7 +23347,7 @@ DevPortChannel5:
         LDY     #$0000
         PSHM    CCR
         ORP     #$00E0
-        BRCLR   $0733,Z,#$10,L0DF34
+        BRCLR   >DevPortWriteMaskLow,Z,#$10,L0DF34
         LDD     $4000,Y
         BEQ     L0DEE2
 L0DED0:
@@ -23397,11 +23397,11 @@ L0DF24:
         BRA     L0DF24
 L0DF34:
         LDY     #$0000
-        BRCLR   $0750,Z,#$10,L0DF46
+        BRCLR   >DevPortFlagsLow,Z,#$10,L0DF46
         LDD     #$0001
         STD     $4000,Y
 L0DF46:
-        BRCLR   $0735,Z,#$10,L0DF54
+        BRCLR   >DevPortReadMaskLow,Z,#$10,L0DF54
         LDD     #$0010
         STD     $3FFE,Y
 L0DF54:
@@ -23424,7 +23424,7 @@ DevPortChannel6:
         LDY     #$0000
         PSHM    CCR
         ORP     #$00E0
-        BRCLR   $0733,Z,#$20,L0DFE8
+        BRCLR   >DevPortWriteMaskLow,Z,#$20,L0DFE8
         LDD     $4000,Y
         BEQ     L0DF96
 L0DF84:
@@ -23474,11 +23474,11 @@ L0DFD8:
         BRA     L0DFD8
 L0DFE8:
         LDY     #$0000
-        BRCLR   $0750,Z,#$20,L0DFFA
+        BRCLR   >DevPortFlagsLow,Z,#$20,L0DFFA
         LDD     #$0001
         STD     $4000,Y
 L0DFFA:
-        BRCLR   $0735,Z,#$20,L0E008
+        BRCLR   >DevPortReadMaskLow,Z,#$20,L0E008
         LDD     #$0020
         STD     $3FFE,Y
 L0E008:
@@ -23501,7 +23501,7 @@ DevPortChannel7:
         LDY     #$0000
         PSHM    CCR
         ORP     #$00E0
-        BRCLR   $0733,Z,#$40,L0E09C
+        BRCLR   >DevPortWriteMaskLow,Z,#$40,L0E09C
         LDD     $4000,Y
         BEQ     L0E04A
 L0E038:
@@ -23551,11 +23551,11 @@ L0E08C:
         BRA     L0E08C
 L0E09C:
         LDY     #$0000
-        BRCLR   $0750,Z,#$40,L0E0AE
+        BRCLR   >DevPortFlagsLow,Z,#$40,L0E0AE
         LDD     #$0001
         STD     $4000,Y
 L0E0AE:
-        BRCLR   $0735,Z,#$40,L0E0BC
+        BRCLR   >DevPortReadMaskLow,Z,#$40,L0E0BC
         LDD     #$0040
         STD     $3FFE,Y
 L0E0BC:
@@ -23578,7 +23578,7 @@ DevPortChannel8:
         LDY     #$0000
         PSHM    CCR
         ORP     #$00E0
-        BRCLR   $0733,Z,#$80,L0E150
+        BRCLR   >DevPortWriteMaskLow,Z,#$80,L0E150
         LDD     $4000,Y
         BEQ     L0E0FE
 L0E0EC:
@@ -23628,11 +23628,11 @@ L0E140:
         BRA     L0E140
 L0E150:
         LDY     #$0000
-        BRCLR   $0750,Z,#$80,L0E162
+        BRCLR   >DevPortFlagsLow,Z,#$80,L0E162
         LDD     #$0001
         STD     $4000,Y
 L0E162:
-        BRCLR   $0735,Z,#$80,L0E170
+        BRCLR   >DevPortReadMaskLow,Z,#$80,L0E170
         LDD     #$0080
         STD     $3FFE,Y
 L0E170:
@@ -24380,7 +24380,7 @@ Isr_GPT_OC3:
         TZX
         LDX     #$F918
         LDY     #$EC10
-        LDAA    $8A,Z
+        LDAA    <SparkOcTime4,Z
         STAA    >Temp4F0,Z
 L0EC76:
         LDAA    >TFLG1,Z
@@ -25164,7 +25164,7 @@ L0F4A4:
         BRCLR   >Options0323,#$40,L0F4BC                 ; bit 6: engine variant: selects the per-cylinder table ($4678 or $4684) in MisfireSegmentTime and a branch in Isr_GPT_IC1
 L0F4AA:
         LDY     #$F227
-        LDAB    $8A,Z
+        LDAB    <SparkOcTime4,Z
         BRCLR   >Options0326,#$80,L0F4BC                 ; bit 7: board variant (SwitchInputsRead, SwitchBitsCollect, SciSendByte, AcClutchControl, StartInjectorPulse, Isr_GPT_IC1 and others)
         LDY     #$F22E
         LDAB    <SparkOcTime2,Z
@@ -25241,7 +25241,7 @@ L0F58E:
         TPD
         TBYK
         LDY     #$F227
-        LDAB    $8A,Z
+        LDAB    <SparkOcTime4,Z
         BRCLR   >Options0326,#$80,L0F5A4                 ; bit 7: board variant (SwitchInputsRead, SwitchBitsCollect, SciSendByte, AcClutchControl, StartInjectorPulse, Isr_GPT_IC1 and others)
         LDY     #$F22E
         LDAB    <SparkOcTime2,Z
@@ -25377,7 +25377,7 @@ L0F728:
         BRCLR   >Options0323,#$40,L0F740                 ; bit 6: engine variant: selects the per-cylinder table ($4678 or $4684) in MisfireSegmentTime and a branch in Isr_GPT_IC1
 L0F72E:
         LDY     #$F227
-        LDAB    $8A,Z
+        LDAB    <SparkOcTime4,Z
         BRCLR   >Options0326,#$80,L0F740                 ; bit 7: board variant (SwitchInputsRead, SwitchBitsCollect, SciSendByte, AcClutchControl, StartInjectorPulse, Isr_GPT_IC1 and others)
         LDY     #$F22E
         LDAB    <SparkOcTime2,Z
@@ -25542,7 +25542,7 @@ L0F930:
         BRCLR   >Options0323,#$40,L0F948                 ; bit 6: engine variant: selects the per-cylinder table ($4678 or $4684) in MisfireSegmentTime and a branch in Isr_GPT_IC1
 L0F936:
         LDY     #$F227
-        LDAB    $8A,Z
+        LDAB    <SparkOcTime4,Z
         BRCLR   >Options0326,#$80,L0F948                 ; bit 7: board variant (SwitchInputsRead, SwitchBitsCollect, SciSendByte, AcClutchControl, StartInjectorPulse, Isr_GPT_IC1 and others)
         LDY     #$F22E
         LDAB    <SparkOcTime2,Z

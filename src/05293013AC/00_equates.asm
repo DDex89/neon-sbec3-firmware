@@ -39,6 +39,7 @@ EquipmentFlags   equ $0011        ; $F8011
 ;                 bit 2: power steering pressure switch fitted (EquipmentDetect, PspPresentCounter); cleared at reset
 ;                 bit 1: copy of Options0321 bit 0 at reset; never tested in family B
 ;                 bit 0: not used in family B: cleared at reset, never set or tested
+Unread0012       equ $0012        ; $F8012
 KnockLearnedNoise0 equ $0013        ; $F8013
 KnockLearnedNoise1 equ $0014        ; $F8014
 KnockLearnedNoise2 equ $0015        ; $F8015
@@ -339,6 +340,7 @@ TransBusFaultCode equ $0132        ; $F8132
 O2CrossFlags     equ $0134        ; $F8134
 O2Reset17E       equ $0135        ; $F8135
 FuelEvent17A     equ $0136        ; $F8136
+LdpCycleFlags    equ $0137        ; $F8137
 MainLoopWraps    equ $013A        ; $F813A
 Count3s          equ $013B        ; $F813B
 MainLoopCounter  equ $013C        ; $F813C
@@ -735,6 +737,7 @@ PurgeTestState   equ $01D5        ; $F81D5
 ;                 bit 2: purge flow test fail count, bits 0-2
 ;                 bit 1: purge flow test fail count, bits 0-2
 ;                 bit 0: purge flow test fail count, bits 0-2 (counted up to PurgeFlowFailCount, 7 at most)
+PurgeLimitSelect equ $01D6        ; $F81D6
 PurgeTestDelay   equ $01D7        ; $F81D7
 PurgeTrimFilt1   equ $01D8        ; $F81D8
 PurgeTrimFilt2   equ $01D9        ; $F81D9
@@ -769,7 +772,9 @@ CatMonEnableCount equ $0207        ; $F8207
 CatMonTime1      equ $0208        ; $F8208
 CatMonTime2      equ $020A        ; $F820A
 CatMonUpSwitches1 equ $020C        ; $F820C
+CatMonUpSwitches1Low equ $020D        ; $F820D
 CatMonUpSwitches2 equ $020E        ; $F820E
+CatMonUpSwitches2Low equ $020F        ; $F820F
 CatMonDownSwitches1 equ $0210        ; $F8210
 CatMonDownSwitches2 equ $0212        ; $F8212
 CatMonRatio1     equ $0214        ; $F8214
@@ -890,6 +895,7 @@ ObdRequestId     equ $026D        ; $F826D
 ObdRxHeader      equ $026E        ; $F826E
 ObdRxSource      equ $0270        ; $F8270
 ObdRxMode        equ $0271        ; $F8271
+ObdRxPid         equ $0272        ; $F8272
 ObdA3A           equ $0273        ; $F8273
 ObdRequestIndex  equ $0275        ; $F8275
 SciObdByte       equ $0276        ; $F8276
@@ -1536,6 +1542,7 @@ MisfireThreshold636 equ $04E3        ; $F84E3
 MisfireRecFlags3 equ $04E5        ; $F84E5
 ClosedLoop639    equ $04E6        ; $F84E6
 MisfireThreshold63A equ $04E7        ; $F84E7
+MisfireTransientRpmEeprom equ $04E8        ; $F84E8
 MonData63C       equ $04E9        ; $F84E9
 MonTask652       equ $04EB        ; $F84EB
 MonTask653       equ $04EC        ; $F84EC
@@ -1563,7 +1570,7 @@ LdpFlags3        equ $0507        ; $F8507
 ;                 bit 1: leak detection monitor restart requested (MonTaskLdp)
 ClosedLoopMonFlags equ $0508        ; $F8508
 ;                 bit 7: adaptive memory cleared for the fuel system monitors this drive cycle (ClosedLoopMemClear)
-;                 bit 6: run time since start past the stored limit (ClosedLoop641): misfire monitoring allowed (ClosedLoopMonTimer)
+;                 bit 6: run time since start past the EEPROM-held limit ClosedLoopMonDelay: misfire monitoring allowed (ClosedLoopMonTimer)
 MilRequestFlags  equ $0509        ; $F8509
 MonData64C       equ $050A        ; $F850A
 MonFlags64D      equ $050B        ; $F850B
@@ -2116,7 +2123,7 @@ MonTask5F9       equ $0718        ; $F8718
 MonEnable5FA     equ $0719        ; $F8719
 MonTaskDVoltsLow equ $071A        ; $F871A
 MonTaskDVoltsHigh equ $071B        ; $F871B
-ClosedLoop641    equ $071C        ; $F871C
+ClosedLoopMonDelay equ $071C        ; $F871C
 Misfire63E       equ $071D        ; $F871D
 MisfireThreshold63F equ $071E        ; $F871E
 FuelSysCountAfterClear equ $0720        ; $F8720
