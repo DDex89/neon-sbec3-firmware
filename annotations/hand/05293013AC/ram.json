@@ -164,5 +164,12 @@
  "06F4": "O2DownResponseTime",
  "0204": "CatCruiseCount",
  "0205": "CatIdleCount",
- "0206": "CatCruiseExcess"
+ "0206": "CatCruiseExcess",
+ "026B": "Iso9141StepTimer",
+ "026E": "ObdRxHeader",
+ "0270": "ObdRxSource",
+ "0271": "ObdRxMode",
+ "0277": "ObdTxHeader",
+ "027B": "ObdTxPid",
+ "02FC": "ObdTxItemsLeft"
 }

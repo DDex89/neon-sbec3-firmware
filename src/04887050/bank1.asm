@@ -1345,7 +1345,7 @@ ReadAnalogInputs:
 L10F36:
         BRCLR   >ADCSTAT,Z,#$80,L10F36                   ; bit 7: SCF: ADC sequence complete flag
         LDAB    >RJURR0_L,Z
-        STAB    $0269,Z
+        STAB    >AdcSequence0Raw,Z
         LDAB    >RJURR1_L,Z
         STAB    >O2DownBank1Raw,Z
         LDAB    >RJURR2_L,Z
@@ -4122,7 +4122,7 @@ BusDataRequest:
         LDAA    >DiagFlags,Z
         BITA    #$30
         BNE     L12D5E
-        LDE     $0471,Z
+        LDE     >TransBusStatus,Z
         ANDE    #$00FF
         BEQ     L12D5E
         CPE     #$000A
@@ -6694,16 +6694,16 @@ L1481A:
         LDAB    >FreezeFrame01,Z
         CMPB    $3A5F
         BEQ     L1483A
-        STE     $0102,Z
+        STE     >TransBusFaultCode,Z
 L1483A:
         LDAA    $04,Y
-        STAA    $0471,Z
+        STAA    >TransBusStatus,Z
         BITA    #$03
         BNE     L1484A
-        TSTW    $0102,Z
+        TSTW    >TransBusFaultCode,Z
         BEQ     L14850
 L1484A:
-        BSET    $026A,Z,#$10
+        BSET    >TransMilState,Z,#$10
         BRA     L14850
 L14850:
         CLRW    $0000,Y
@@ -16667,10 +16667,10 @@ L1B57A:
 ; Called from: Reset
 ;---------------------------------------------------------------------------------------------------
 TransMilRequest:
-        LDAB    $026A,Z
+        LDAB    >TransMilState,Z
         BITB    #$10
         BEQ     L1B5D4
-        LDAA    $0471,Z
+        LDAA    >TransBusStatus,Z
         ANDA    #$03
         BEQ     L1B5B2
         CMPA    #$01
@@ -16700,11 +16700,11 @@ L1B5B2:
         JSR     FreezeFrameClear
 L1B5C4:
         BCLR    >FaultSet10,Z,#$02                       ; bit 1: P0700
-        CLRW    $0102,Z
+        CLRW    >TransBusFaultCode,Z
         ANDB    #$E4
         ORAB    #$04
 L1B5D0:
-        STAB    $026A,Z
+        STAB    >TransMilState,Z
 L1B5D4:
         RTS
         dc.b    $05,$01,$00,$80,$3B,$13,$01,$45,$00,$08,$00,$80,$00,$08,$01,$BE
@@ -17253,10 +17253,10 @@ L1BB52:
         CPX     #$8151
         BCS     L1BB52
         CLR     <MilFaultCount,Z
-        CLRW    $00EA,Z
-        CLRW    $00EC,Z
+        CLRW    >O2Tid70Bank1,Z
+        CLRW    >O2Tid71Bank1,Z
         CLRW    >O2DownResponseTime,Z
-        CLR     $026A,Z
+        CLR     >TransMilState,Z
         PULM    K,X
         RTS
 L1BB72:
@@ -17416,7 +17416,7 @@ L1BCD4:
         BRSET   <DiagStatusFlags,Z,#$80,L1BD32           ; bit 7: fault with a MIL request being processed, probably (ObdFaultProcess, cleared by the MIL status reset)
         BRSET   <DiagStatusFlags,Z,#$08,L1BCF2           ; bit 3: set by ObdMonitorRecords together with ControlFlagsC39 bit 4, cleared there and by MonitorFlagsClear and ObdResetInit; read by MilRequestControl (not MisfireCount, which uses bit 4)
 L1BCE2:
-        BRSET   $026A,Z,#$08,L1BCF2
+        BRSET   >TransMilState,Z,#$08,L1BCF2
         BRSET   >CamCrankFlags,Z,#$01,L1BCF2
 L1BCEE:
         ANDB    #$EF
@@ -20230,7 +20230,7 @@ L1D948:
         LDAA    #$05
         STAA    $025E,Z
         LDAA    #$01
-        STAA    $0250,Z
+        STAA    >Iso9141StepTimer,Z
         INC     >SciTimer,Z
         BRA     L1D996
 L1D96A:
@@ -20250,7 +20250,7 @@ L1D980:
 L1D996:
         RTS
 L1D998:
-        DEC     $0250,Z
+        DEC     >Iso9141StepTimer,Z
         BNE     L1D9D6
         BRSET   >IoStatus0B,Z,#$20,L1D9B0                ; bit 5: SCI line status, probably (SciPitService)
         TST     $025E,Z
@@ -20264,18 +20264,18 @@ L1D9B0:
         STAA    $025E,Z
         CLR     $025F,Z
         LDAA    #$26
-        STAA    $0250,Z
+        STAA    >Iso9141StepTimer,Z
         INC     >SciTimer,Z
         BRA     L1D9D6
 L1D9CC:
         CLR     >SciTimer,Z
 L1D9D0:
         LDAA    #$02
-        STAA    $0250,Z
+        STAA    >Iso9141StepTimer,Z
 L1D9D6:
         RTS
 L1D9D8:
-        DEC     $0250,Z
+        DEC     >Iso9141StepTimer,Z
         BNE     L1DA12
         BRCLR   >IoStatus0B,Z,#$20,L1D9E8                ; bit 5: SCI line status, probably (SciPitService)
         INC     $025F,Z
@@ -20286,7 +20286,7 @@ L1D9E8:
         CMPA    #$04
         BCS     L1DA06
         CLRW    $025F,Z
-        CLR     $0261,Z
+        CLR     >ObdTxPid,Z
         INC     >SciTimer,Z
         LDAA    #$5C
         BRA     L1DA0E
@@ -20296,11 +20296,11 @@ L1DA06:
 L1DA0C:
         LDAA    #$07
 L1DA0E:
-        STAA    $0250,Z
+        STAA    >Iso9141StepTimer,Z
 L1DA12:
         RTS
 L1DA14:
-        DEC     $0250,Z
+        DEC     >Iso9141StepTimer,Z
         LBNE    L1DAA2
         BRCLR   >IoStatus0B,Z,#$20,L1DA26                ; bit 5: SCI line status, probably (SciPitService)
         INC     $025F,Z
@@ -20309,8 +20309,8 @@ L1DA26:
         LDAA    >SciObdState,Z
         CMPA    #$03
         BCS     L1DA9C
-        INC     $0261,Z
-        LDAA    $0261,Z
+        INC     >ObdTxPid,Z
+        LDAA    >ObdTxPid,Z
         CMPA    #$08
         BHI     L1DA5C
         LDAB    $025F,Z
@@ -20321,7 +20321,7 @@ L1DA26:
 L1DA4C:
         ANDP    #$FEFF
 L1DA50:
-        ROR     $025D,Z
+        ROR     >ObdTxHeader,Z
         CLRW    $025F,Z
         LDAA    #$6C
         BRA     L1DA9E
@@ -20329,7 +20329,7 @@ L1DA5C:
         LDAB    $025F,Z
         CMPB    #$01
         BHI     L1DA96
-        LDAA    $025D,Z
+        LDAA    >ObdTxHeader,Z
         CMPA    #$33
         BNE     L1DA96
         BSET    >DiagBusFlags,Z,#$40                     ; bit 6: OBD request of $33 bytes taken: reply pending (SciPitService)
@@ -20339,7 +20339,7 @@ L1DA5C:
         LDAA    #$08
         STAA    >CFORC,Z
         LDAA    #$A3
-        STAA    $0250,Z
+        STAA    >Iso9141StepTimer,Z
         LDAA    >SCSR_L,Z
         LDAA    >SCDR_L,Z
         INC     >SciTimer,Z
@@ -20350,7 +20350,7 @@ L1DA96:
 L1DA9C:
         LDAA    #$02
 L1DA9E:
-        STAA    $0250,Z
+        STAA    >Iso9141StepTimer,Z
 L1DAA2:
         RTS
 L1DAA4:
@@ -20361,42 +20361,42 @@ L1DAA4:
         LDAA    #$09
         STAA    >SciTimer,Z
         LDAA    #$0C
-        STAA    $0250,Z
+        STAA    >Iso9141StepTimer,Z
         BRA     L1DAD8
 L1DAC2:
-        DEC     $0250,Z
+        DEC     >Iso9141StepTimer,Z
         BNE     L1DAD8
         LDAA    #$55
         JSR     SciObdSendByte
         LDAA    #$07
-        STAA    $0250,Z
+        STAA    >Iso9141StepTimer,Z
         INC     >SciTimer,Z
 L1DAD8:
         RTS
 L1DADA:
         BRCLR   >SCSR_L,Z,#$80,L1DAF6                    ; bit 7: TC: SCI transmit complete
-        DEC     $0250,Z
+        DEC     >Iso9141StepTimer,Z
         BNE     L1DAF6
         LDAA    #$08
         JSR     SciObdSendByte
         LDAA    #$05
-        STAA    $0250,Z
+        STAA    >Iso9141StepTimer,Z
         INC     >SciTimer,Z
 L1DAF6:
         RTS
 SciHandshakeSendKeyByte2:
         BRCLR   >SCSR_L,Z,#$80,L1DB14                    ; bit 7: TC: SCI transmit complete
-        DEC     $0250,Z
+        DEC     >Iso9141StepTimer,Z
         BNE     L1DB14
         LDAA    #$08
         JSR     SciObdSendByte
         LDAA    #$1C
-        STAA    $0250,Z
+        STAA    >Iso9141StepTimer,Z
         INC     >SciTimer,Z
 L1DB14:
         RTS
 L1DB16:
-        DEC     $0250,Z
+        DEC     >Iso9141StepTimer,Z
         BEQ     L1DB2C
         BRCLR   >SCSR_L,Z,#$40,L1DB3C                    ; bit 6: RDRF: SCI receive data register full
         LDAB    >SCDR_L,Z
@@ -20408,12 +20408,12 @@ L1DB2C:
         BRA     L1DB3C
 L1DB32:
         LDAA    #$0E
-        STAA    $0250,Z
+        STAA    >Iso9141StepTimer,Z
         INC     >SciTimer,Z
 L1DB3C:
         RTS
 L1DB3E:
-        DEC     $0250,Z
+        DEC     >Iso9141StepTimer,Z
         BNE     L1DB52
         LDAA    #$33
         COMA
@@ -20429,10 +20429,10 @@ L1DB54:
         LBNE    L1E3E8
         INC     >SciTimer,Z
         LDAA    #$0C
-        STAA    $0250,Z
+        STAA    >Iso9141StepTimer,Z
         BRA     L1DB78
 L1DB70:
-        DEC     $0250,Z
+        DEC     >Iso9141StepTimer,Z
         LBEQ    L1E3E8
 L1DB78:
         RTS
@@ -20443,10 +20443,10 @@ L1DB7A:
         LBNE    L1E3E8
         INC     >SciTimer,Z
         LDAA    #$1C
-        STAA    $0250,Z
+        STAA    >Iso9141StepTimer,Z
         BRA     L1DB9E
 L1DB96:
-        DEC     $0250,Z
+        DEC     >Iso9141StepTimer,Z
         LBEQ    L1E3E8
 L1DB9E:
         RTS
@@ -20458,10 +20458,10 @@ L1DBA0:
         LBNE    L1E3E8
         INC     >SciTimer,Z
         LDAA    #$1C
-        STAA    $0250,Z
+        STAA    >Iso9141StepTimer,Z
         BRA     L1DBC6
 L1DBBE:
-        DEC     $0250,Z
+        DEC     >Iso9141StepTimer,Z
         LBEQ    L1E3E8
 L1DBC6:
         RTS
@@ -20474,7 +20474,7 @@ L1DBC8:
         INC     >SciTimer,Z
         BRA     L1DBE8
 L1DBE0:
-        DEC     $0250,Z
+        DEC     >Iso9141StepTimer,Z
         LBEQ    L1E3E8
 L1DBE8:
         RTS
@@ -20493,7 +20493,7 @@ L1DC0C:
         LBEQ    L1DC92
         TST     >SciCounter,Z
         LBNE    L1E03A
-        TST     $02FA,Z
+        TST     >ObdTxItemsLeft,Z
         LBNE    L1E2D6
         LDAA    >SciReplyState,Z
         CMPA    #$0C
@@ -20514,13 +20514,13 @@ L1DC46:
         BHI     L1DC46
         CBA
         LBNE    L1E3E8
-        LDD     $0254,Z
+        LDD     >ObdRxHeader,Z
         CPD     #$686A
         LBNE    L1E3E8
-        LDAA    $0256,Z
+        LDAA    >ObdRxSource,Z
         CMPA    #$F0
         LBCS    L1E3E8
-        LDD     >ObdPciA38,Z
+        LDD     >ObdRxMode,Z
         CMPA    #$01
         BEQ     L1DC98
         CMPA    #$02
@@ -20574,7 +20574,7 @@ L1DCEC:
         ANDB    >ObdMonitorMask
         LDAA    >ObdMonitorMask
 L1DD02:
-        STD     $0264,Z
+        STD     >ObdTxData,Z
         LDAA    #$0A
         JMP     L1E420
 L1DD0C:
@@ -20628,7 +20628,7 @@ L1DD82:
 L1DD8A:
         JMP     L1E3E8
 L1DD8E:
-        LDAA    $0269,Z
+        LDAA    >AdcSequence0Raw,Z
         JSR     RawScaleF4
         LDAB    #$69
         MUL
@@ -20751,7 +20751,7 @@ L1DEBA:
         STD     >ObdResponse,Z
         LBRA    L1DD02
 L1DECA:
-        TST     $0259,Z
+        TST     >ObdRxData2,Z
         LBNE    L1E3E8
         LDAA    >ObdRequestId,Z
         CMPA    #$07
@@ -20784,8 +20784,8 @@ L1DF24:
         LDAA    <FreezeFrame00,Z
         CMPA    #$03
         BCS     L1DF54
-        BRCLR   $026A,Z,#$01,L1DF36
-        LDD     $0102,Z
+        BRCLR   >TransMilState,Z,#$01,L1DF36
+        LDD     >TransBusFaultCode,Z
         BRA     L1DF4C
 L1DF36:
         LDAA    <FreezeFrame01,Z
@@ -20896,7 +20896,7 @@ L1E03A:
         ORP     #$00E0
         LDAA    #$43
         STAA    >SciObdState,Z
-        CLRW    $0261,Z
+        CLRW    >ObdTxPid,Z
         CLRW    >ObdRespByte2,Z
         CLRW    >ObdA2C,Z
         CLR     >ObdWork,Z
@@ -20984,7 +20984,7 @@ L1E120:
         LBNE    L1E3E8
         LDAA    #$45
         STD     >SciObdState,Z
-        LDAA    $0259,Z
+        LDAA    >ObdRxData2,Z
         STAA    >ObdResponse,Z
         BITA    $0337
         LBEQ    L1E3E8
@@ -21025,7 +21025,7 @@ L1E178:
         LDAB    >O2MonWindowMax
         DECB
         TDE
-        LDAB    $00EA,Z
+        LDAB    >O2Tid70Bank1,Z
         CBA
         LBLS    L1E244
         TAB
@@ -21035,7 +21035,7 @@ L1E1B0:
         LBEQ    L1E3E8
         BRSET   >ReadinessIncomplete,Z,#$20,L1E23C
         LDE     #$00FF
-        LDAB    $00EB,Z
+        LDAB    >O2Tid70Bank2,Z
         LBRA    L1E244
 L1E1C8:
         CMPB    #$71
@@ -21047,14 +21047,14 @@ L1E1C8:
         LDAB    >O2MonWindowMax
         DECB
         TDE
-        LDAB    $00EC,Z
+        LDAB    >O2Tid71Bank1,Z
         BRA     L1E244
 L1E1E6:
         BITA    #$10
         BEQ     L1E1F8
         BRSET   <ReadinessIncomplete,Z,#$20,L1E23C
         LDE     #$00FF
-        LDAB    $00ED,Z
+        LDAB    >O2Tid71Bank2,Z
         BRA     L1E244
 L1E1F8:
         BITA    #$22
@@ -21078,7 +21078,7 @@ L1E21E:
         LDAB    >O2DownResponseTimeMax
         DECB
         TDE
-        LDAB    $00EF,Z
+        LDAB    >O2DownResponseTime2,Z
         CBA
         BLS     L1E244
         TAB
@@ -21089,7 +21089,7 @@ L1E23C:
         LBRA    L1E3E8
 L1E244:
         STAB    >ObdRespByte2,Z
-        STE     $0264,Z
+        STE     >ObdTxData,Z
         LDAA    #$0A
         JMP     L1E420
         dc.b    $39,$33,$39,$3D,$39,$47,$39,$51,$3B,$D1,$3B,$DB,$39,$29,$39,$A1
@@ -21106,7 +21106,7 @@ L1E2D6:
         ORP     #$00E0
         LDAA    #$47
         STAA    >SciObdState,Z
-        CLRW    $0261,Z
+        CLRW    >ObdTxPid,Z
         CLRW    >ObdRespByte2,Z
         CLRW    >ObdA2C,Z
         CLR     >ObdWork,Z
@@ -21147,7 +21147,7 @@ L1E314:
         XGDY
         LDD     $06,X
         STD     $00,Y
-        DEC     $02FA,Z
+        DEC     >ObdTxItemsLeft,Z
         BEQ     L1E354
         INC     >ObdWork,Z
         LDAA    >ObdWork,Z
@@ -21166,7 +21166,7 @@ L1E35C:
         BCLR    >SCCR1_L,Z,#$20                          ; bit 5: RIE: SCI receive interrupt enable
         BSET    >DiagBusFlags,Z,#$80                     ; bit 7: SCI transmit pending (SciPitService, cleared by SciInterrupt)
         LDAA    >SCSR_L,Z
-        LDAA    $025D,Z
+        LDAA    >ObdTxHeader,Z
         STAA    >SCDR_L,Z
         BSET    >SCCR1_L,Z,#$80                          ; bit 7: TIE: SCI transmit interrupt enable
         INC     >SciTimer,Z
@@ -21187,7 +21187,7 @@ L1E398:
         BCLR    >SCCR1_L,Z,#$20                          ; bit 5: RIE: SCI receive interrupt enable
         BSET    >DiagBusFlags,Z,#$80                     ; bit 7: SCI transmit pending (SciPitService, cleared by SciInterrupt)
         LDAA    >SCSR_L,Z
-        LDAA    $025D,Z
+        LDAA    >ObdTxHeader,Z
         STAA    >SCDR_L,Z
         BSET    >SCCR1_L,Z,#$80                          ; bit 7: TIE: SCI transmit interrupt enable
         INC     >SciTimer,Z
@@ -21235,7 +21235,7 @@ L1E420:
         CLR     >ObdRequestId,Z
         CLR     >SciObdByte,Z
         LDD     #$486B
-        STD     $025D,Z
+        STD     >ObdTxHeader,Z
         LDAA    #$40
         STAA    $025F,Z
         LDE     #$025C
@@ -22346,7 +22346,7 @@ FreezeFrameCapture:
         STAA    <FreezeFrame08,Z
         LDAA    >ManifoldVacuum,Z
         STAA    $00DA,Z
-        LDAA    $0269,Z
+        LDAA    >AdcSequence0Raw,Z
         JSR     RawScaleF4
         STAA    <FreezeFrame0B,Z
         LDAA    >CoolantRaw,Z

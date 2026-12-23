@@ -131,7 +131,12 @@ MisfireFlags     equ $00E7        ; $F80E7
 ;                 bit 1: cleared with the misfire records; read by MisfireCount
 ;                 bit 0: misfire start delay elapsed (MisfireEnableMain)
 MilFaultCount    equ $00E9        ; $F80E9
+O2Tid70Bank1     equ $00EA        ; $F80EA
+O2Tid70Bank2     equ $00EB        ; $F80EB
+O2Tid71Bank1     equ $00EC        ; $F80EC
+O2Tid71Bank2     equ $00ED        ; $F80ED
 O2DownResponseTime equ $00EE        ; $F80EE
+O2DownResponseTime2 equ $00EF        ; $F80EF
 Temp4F0          equ $00F0        ; $F80F0
 Temp4F2          equ $00F2        ; $F80F2
 Temp4F4          equ $00F4        ; $F80F4
@@ -140,6 +145,7 @@ MisfireWork      equ $00F8        ; $F80F8
 SegmentWork4F9   equ $00F9        ; $F80F9
 Temp4FC          equ $00FC        ; $F80FC
 Temp4FE          equ $00FE        ; $F80FE
+TransBusFaultCode equ $0102        ; $F8102
 O2CrossFlags     equ $0104        ; $F8104
 O2Reset17E       equ $0105        ; $F8105
 FuelEvent17A     equ $0106        ; $F8106
@@ -597,17 +603,26 @@ DiagBusFlags     equ $024E        ; $F824E
 ;                 bit 4: output-compare test pulse running (diagnostic test, JumpTable_35BB0)
 ;                 bit 3: OBD reply in progress (SciPitService)
 SciPointer       equ $024F        ; $F824F
+Iso9141StepTimer equ $0250        ; $F8250
 SciReplyState    equ $0251        ; $F8251
 SciCounter       equ $0252        ; $F8252
 ObdRequestId     equ $0253        ; $F8253
+ObdRxHeader      equ $0254        ; $F8254
+ObdRxSource      equ $0256        ; $F8256
+ObdRxMode        equ $0257        ; $F8257
+ObdRxData2       equ $0259        ; $F8259
 ObdRequestIndex  equ $025B        ; $F825B
 SciObdByte       equ $025C        ; $F825C
+ObdTxHeader      equ $025D        ; $F825D
 SciObdState      equ $0260        ; $F8260
+ObdTxPid         equ $0261        ; $F8261
 ObdResponse      equ $0262        ; $F8262
 ObdRespByte2     equ $0263        ; $F8263
+ObdTxData        equ $0264        ; $F8264
 ObdA2C           equ $0265        ; $F8265
 LoadValueObd     equ $0268        ; $F8268
 AdcSequence0Raw  equ $0269        ; $F8269
+TransMilState    equ $026A        ; $F826A
 LimpFlags        equ $026B        ; $F826B
 ;                 bit 7: vacuum leak / throttle-MAP disagreement confirmed: limp mode (VacuumLeakMonitor)
 ;                 bit 6: limp rpm limit taken from LimpRpmMapFault (VacuumLeakMonitor)
@@ -701,6 +716,7 @@ O2Heater55F      equ $02E3        ; $F82E3
 O2Heater560      equ $02E4        ; $F82E4
 O2Activity56B    equ $02E9        ; $F82E9
 ObdWork          equ $02F0        ; $F82F0
+ObdTxItemsLeft   equ $02FA        ; $F82FA
 SwitchInputs     equ $0303        ; $F8303
 ;                 bit 0: brake switch (BrakeSwitchMonitor, idle, speed damping, purge test)
 SwitchInputs2    equ $0304        ; $F8304
@@ -1053,6 +1069,7 @@ VinIndex         equ $046A        ; $F846A
 FuelLevelScaled  equ $046B        ; $F846B
 FuelSenderScaled equ $046C        ; $F846C
 BusTemp          equ $046D        ; $F846D
+TransBusStatus   equ $0471        ; $F8471
 DiagCommand      equ $0472        ; $F8472
 DiagParam1       equ $0473        ; $F8473
 DiagParam2       equ $0474        ; $F8474

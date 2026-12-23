@@ -60,8 +60,9 @@ cross-project documentation audit that stays there.
   test (EgrMonTest, EgrMonCalc, EgrFlowReport) on A, B and 05269854, 19 RAM bytes and 29 constants;
   the switch-ratio catalyst monitor (CatMonitorBank1/2), 22 RAM bytes and 7 constants (B: 8).
   Also the downstream O2 response monitor (rich and lean tests) and the catalyst activity counters,
-  8 RAM bytes and 14 constants. Next by unnamed RAM count on A: SciHandshakeSendKeyByte2,
-  Isr_GPT_IC3, then the shared routines (Reset, CalcEngineRpm, PurgeFlowTest).
+  8 RAM bytes and 14 constants. Also the SCI OBD (ISO 9141, SAE J1979) request and response buffers, the
+  mode 5 O2 test results of A/05269854, and the transmission bus fault code and MIL request state.
+  Next: Isr_GPT_IC3, then the shared routines (Reset, CalcEngineRpm, PurgeFlowTest).
 
 ## 05269854 (1996 PL SOHC ATX)
 

@@ -326,7 +326,7 @@
  "026A": "SciPointer",
  "026C": "SciReplyState",
  "026D": "ObdRequestId",
- "0271": "ObdPciA38",
+ "0271": "ObdRxMode",
  "0273": "ObdA3A",
  "0275": "ObdRequestIndex",
  "0276": "SciObdByte",
@@ -1063,5 +1063,11 @@
  "02CE": "O2DownRichFails",
  "02CF": "O2DownLeanTime",
  "02D0": "O2DownLeanFails",
- "06F4": "O2DownResponseTime"
+ "06F4": "O2DownResponseTime",
+ "026B": "Iso9141StepTimer",
+ "026E": "ObdRxHeader",
+ "0270": "ObdRxSource",
+ "0277": "ObdTxHeader",
+ "027B": "ObdTxPid",
+ "02FC": "ObdTxItemsLeft"
 }

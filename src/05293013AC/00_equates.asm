@@ -742,13 +742,18 @@ DiagBusFlags     equ $0269        ; $F8269
 ;                 bit 4: output-compare test pulse running (diagnostic test, JumpTable_35BB0)
 ;                 bit 3: OBD reply in progress (SciPitService)
 SciPointer       equ $026A        ; $F826A
+Iso9141StepTimer equ $026B        ; $F826B
 SciReplyState    equ $026C        ; $F826C
 ObdRequestId     equ $026D        ; $F826D
-ObdPciA38        equ $0271        ; $F8271
+ObdRxHeader      equ $026E        ; $F826E
+ObdRxSource      equ $0270        ; $F8270
+ObdRxMode        equ $0271        ; $F8271
 ObdA3A           equ $0273        ; $F8273
 ObdRequestIndex  equ $0275        ; $F8275
 SciObdByte       equ $0276        ; $F8276
+ObdTxHeader      equ $0277        ; $F8277
 SciObdState      equ $027A        ; $F827A
+ObdTxPid         equ $027B        ; $F827B
 ObdResponse      equ $027C        ; $F827C
 ObdRespByte2     equ $027D        ; $F827D
 ObdA2B           equ $027E        ; $F827E
@@ -845,6 +850,7 @@ CalcEngine535    equ $02E6        ; $F82E6
 CalcEngine536    equ $02E8        ; $F82E8
 CalcEngine53B    equ $02EA        ; $F82EA
 ObdWork          equ $02F0        ; $F82F0
+ObdTxItemsLeft   equ $02FC        ; $F82FC
 SciCounter       equ $02FD        ; $F82FD
 LookupResult     equ $02FE        ; $F82FE
 IacReset54E      equ $0300        ; $F8300

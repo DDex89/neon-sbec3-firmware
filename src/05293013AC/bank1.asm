@@ -11289,7 +11289,7 @@ L177D2:
         LDAA    #$05
         STAA    $0278,Z
         LDAA    #$01
-        STAA    $026B,Z
+        STAA    >Iso9141StepTimer,Z
         INC     >SciTimer,Z
         BRA     L17824
 L177F8:
@@ -11309,7 +11309,7 @@ L1780E:
 L17824:
         RTS
 L17826:
-        DEC     $026B,Z
+        DEC     >Iso9141StepTimer,Z
         BNE     L17864
         BRSET   >IoStatus0B,Z,#$20,L1783E                ; bit 5: SCI line status, probably (SciPitService)
         TST     $0278,Z
@@ -11323,18 +11323,18 @@ L1783E:
         STAA    $0278,Z
         CLR     $0279,Z
         LDAA    #$26
-        STAA    $026B,Z
+        STAA    >Iso9141StepTimer,Z
         INC     >SciTimer,Z
         BRA     L17864
 L1785A:
         CLR     >SciTimer,Z
 L1785E:
         LDAA    #$02
-        STAA    $026B,Z
+        STAA    >Iso9141StepTimer,Z
 L17864:
         RTS
 L17866:
-        DEC     $026B,Z
+        DEC     >Iso9141StepTimer,Z
         BNE     L178A0
         BRCLR   >IoStatus0B,Z,#$20,L17876                ; bit 5: SCI line status, probably (SciPitService)
         INC     $0279,Z
@@ -11345,7 +11345,7 @@ L17876:
         CMPA    #$04
         BCS     L17894
         CLRW    $0279,Z
-        CLR     $027B,Z
+        CLR     >ObdTxPid,Z
         INC     >SciTimer,Z
         LDAA    #$5C
         BRA     L1789C
@@ -11355,11 +11355,11 @@ L17894:
 L1789A:
         LDAA    #$07
 L1789C:
-        STAA    $026B,Z
+        STAA    >Iso9141StepTimer,Z
 L178A0:
         RTS
 L178A2:
-        DEC     $026B,Z
+        DEC     >Iso9141StepTimer,Z
         LBNE    L17934
         BRCLR   >IoStatus0B,Z,#$20,L178B4                ; bit 5: SCI line status, probably (SciPitService)
         INC     $0279,Z
@@ -11368,8 +11368,8 @@ L178B4:
         LDAA    >SciObdState,Z
         CMPA    #$03
         BCS     L1792E
-        INC     $027B,Z
-        LDAA    $027B,Z
+        INC     >ObdTxPid,Z
+        LDAA    >ObdTxPid,Z
         CMPA    #$08
         BHI     L178EA
         LDAB    $0279,Z
@@ -11380,7 +11380,7 @@ L178B4:
 L178DA:
         ANDP    #$FEFF
 L178DE:
-        ROR     $0277,Z
+        ROR     >ObdTxHeader,Z
         CLRW    $0279,Z
         LDAA    #$6C
         BRA     L17930
@@ -11388,7 +11388,7 @@ L178EA:
         LDAB    $0279,Z
         CMPB    #$01
         BHI     L17928
-        LDAA    $0277,Z
+        LDAA    >ObdTxHeader,Z
         CMPA    #$33
         BNE     L17928
         BSET    >DiagBusFlags,Z,#$40                     ; bit 6: OBD request of $33 bytes taken: reply pending (SciPitService)
@@ -11399,7 +11399,7 @@ L178EA:
         LDAA    #$08
         STAA    >CFORC,Z
         LDAA    #$A3
-        STAA    $026B,Z
+        STAA    >Iso9141StepTimer,Z
         LDAA    >SCSR_L,Z
         LDAA    >SCDR_L,Z
         INC     >SciTimer,Z
@@ -11410,7 +11410,7 @@ L17928:
 L1792E:
         LDAA    #$02
 L17930:
-        STAA    $026B,Z
+        STAA    >Iso9141StepTimer,Z
 L17934:
         RTS
 L17936:
@@ -11421,42 +11421,42 @@ L17936:
         LDAA    #$09
         STAA    >SciTimer,Z
         LDAA    #$0C
-        STAA    $026B,Z
+        STAA    >Iso9141StepTimer,Z
         BRA     L1796A
 L17954:
-        DEC     $026B,Z
+        DEC     >Iso9141StepTimer,Z
         BNE     L1796A
         LDAA    #$55
         JSR     SciObdSendByte
         LDAA    #$07
-        STAA    $026B,Z
+        STAA    >Iso9141StepTimer,Z
         INC     >SciTimer,Z
 L1796A:
         RTS
 L1796C:
         BRCLR   >SCSR_L,Z,#$80,L17988                    ; bit 7: TC: SCI transmit complete
-        DEC     $026B,Z
+        DEC     >Iso9141StepTimer,Z
         BNE     L17988
         LDAA    #$08
         JSR     SciObdSendByte
         LDAA    #$05
-        STAA    $026B,Z
+        STAA    >Iso9141StepTimer,Z
         INC     >SciTimer,Z
 L17988:
         RTS
 L1798A:
         BRCLR   >SCSR_L,Z,#$80,L179A6                    ; bit 7: TC: SCI transmit complete
-        DEC     $026B,Z
+        DEC     >Iso9141StepTimer,Z
         BNE     L179A6
         LDAA    #$08
         JSR     SciObdSendByte
         LDAA    #$1C
-        STAA    $026B,Z
+        STAA    >Iso9141StepTimer,Z
         INC     >SciTimer,Z
 L179A6:
         RTS
 L179A8:
-        DEC     $026B,Z
+        DEC     >Iso9141StepTimer,Z
         BEQ     L179BE
         BRCLR   >SCSR_L,Z,#$40,L179CE                    ; bit 6: RDRF: SCI receive data register full
         LDAB    >SCDR_L,Z
@@ -11468,12 +11468,12 @@ L179BE:
         BRA     L179CE
 L179C4:
         LDAA    #$0E
-        STAA    $026B,Z
+        STAA    >Iso9141StepTimer,Z
         INC     >SciTimer,Z
 L179CE:
         RTS
 L179D0:
-        DEC     $026B,Z
+        DEC     >Iso9141StepTimer,Z
         BNE     L179E4
         LDAA    #$33
         COMA
@@ -11489,10 +11489,10 @@ L179E6:
         LBNE    L18640
         INC     >SciTimer,Z
         LDAA    #$0C
-        STAA    $026B,Z
+        STAA    >Iso9141StepTimer,Z
         BRA     L17A0A
 L17A02:
-        DEC     $026B,Z
+        DEC     >Iso9141StepTimer,Z
         LBEQ    L18640
 L17A0A:
         RTS
@@ -11503,10 +11503,10 @@ L17A0C:
         LBNE    L18640
         INC     >SciTimer,Z
         LDAA    #$1C
-        STAA    $026B,Z
+        STAA    >Iso9141StepTimer,Z
         BRA     L17A30
 L17A28:
-        DEC     $026B,Z
+        DEC     >Iso9141StepTimer,Z
         LBEQ    L18640
 L17A30:
         RTS
@@ -11518,10 +11518,10 @@ L17A32:
         LBNE    L18640
         INC     >SciTimer,Z
         LDAA    #$1C
-        STAA    $026B,Z
+        STAA    >Iso9141StepTimer,Z
         BRA     L17A58
 L17A50:
-        DEC     $026B,Z
+        DEC     >Iso9141StepTimer,Z
         LBEQ    L18640
 L17A58:
         RTS
@@ -11534,7 +11534,7 @@ L17A5A:
         INC     >SciTimer,Z
         BRA     L17A7A
 L17A72:
-        DEC     $026B,Z
+        DEC     >Iso9141StepTimer,Z
         LBEQ    L18640
 L17A7A:
         RTS
@@ -11553,7 +11553,7 @@ L17A9E:
         LBEQ    L17B34
         TST     >SciCounter,Z
         LBNE    L17F82
-        TST     $02FC,Z
+        TST     >ObdTxItemsLeft,Z
         LBNE    L180F8
         TST     $02FB,Z
         LBNE    L18508
@@ -11576,13 +11576,13 @@ L17AE0:
         BHI     L17AE0
         CBA
         LBNE    L18640
-        LDD     $026E,Z
+        LDD     >ObdRxHeader,Z
         CPD     #$686A
         LBNE    L18640
-        LDAA    $0270,Z
+        LDAA    >ObdRxSource,Z
         CMPA    #$F0
         LBCS    L18640
-        LDD     >ObdPciA38,Z
+        LDD     >ObdRxMode,Z
         CMPA    #$01
         LBEQ    L17BBE
         CMPA    #$02
@@ -12038,7 +12038,7 @@ L17F82:
         ORP     #$00E0
         LDAA    #$43
         STAA    >SciObdState,Z
-        CLRW    $027B,Z
+        CLRW    >ObdTxPid,Z
         CLRW    >ObdRespByte2,Z
         CLRW    >ObdA2C,Z
         CLR     >ObdWork,Z
@@ -12169,7 +12169,7 @@ L180EA:
         LDAA    >ObdRequestId,Z
         CMPA    #$06
         LBNE    L18640
-        CLR     $02FC,Z
+        CLR     >ObdTxItemsLeft,Z
 L180F8:
         LDAA    #$46
         LDAB    $0272,Z
@@ -12398,7 +12398,7 @@ L18382:
         LBRA    L184AE
 L1839E:
         BRCLR   $0120,Z,#$80,L18640
-        TST     $02FC,Z
+        TST     >ObdTxItemsLeft,Z
         BNE     L183C4
         LDAA    #$80
         STAA    >ObdResponse,Z
@@ -12406,7 +12406,7 @@ L1839E:
         LDAB    $0121,Z
         TDE
         LDAB    >EgrMonDeltaMin
-        INC     $02FC,Z
+        INC     >ObdTxItemsLeft,Z
         LBRA    L184AE
 L183C4:
         LDAA    #$00
@@ -12415,7 +12415,7 @@ L183C4:
         LDAB    $0121,Z
         TDE
         LDAB    >EgrMonResultMax
-        CLR     $02FC,Z
+        CLR     >ObdTxItemsLeft,Z
         LBRA    L184AE
 L183DE:
         BRCLR   >PurgeFlow174,Z,#$80,L18640
@@ -12502,7 +12502,7 @@ L18508:
         ORP     #$00E0
         LDAA    #$47
         STAA    >SciObdState,Z
-        CLRW    $027B,Z
+        CLRW    >ObdTxPid,Z
         CLRW    >ObdRespByte2,Z
         CLRW    >ObdA2C,Z
         CLR     >ObdWork,Z
@@ -12573,7 +12573,7 @@ L185B4:
         BCLR    >SCCR1_L,Z,#$20                          ; bit 5: RIE: SCI receive interrupt enable
         BSET    >DiagBusFlags,Z,#$80                     ; bit 7: SCI transmit pending (SciPitService, cleared by SciInterrupt)
         LDAA    >SCSR_L,Z
-        LDAA    $0277,Z
+        LDAA    >ObdTxHeader,Z
         STAA    >SCDR_L,Z
         BSET    >SCCR1_L,Z,#$80                          ; bit 7: TIE: SCI transmit interrupt enable
         INC     >SciTimer,Z
@@ -12594,7 +12594,7 @@ L185F0:
         BCLR    >SCCR1_L,Z,#$20                          ; bit 5: RIE: SCI receive interrupt enable
         BSET    >DiagBusFlags,Z,#$80                     ; bit 7: SCI transmit pending (SciPitService, cleared by SciInterrupt)
         LDAA    >SCSR_L,Z
-        LDAA    $0277,Z
+        LDAA    >ObdTxHeader,Z
         STAA    >SCDR_L,Z
         BSET    >SCCR1_L,Z,#$80                          ; bit 7: TIE: SCI transmit interrupt enable
         INC     >SciTimer,Z
@@ -12642,7 +12642,7 @@ L18678:
         CLR     >ObdRequestId,Z
         CLR     >SciObdByte,Z
         LDD     #$486B
-        STD     $0277,Z
+        STD     >ObdTxHeader,Z
         LDAA    #$40
         STAA    $0279,Z
         LDE     #$0276
