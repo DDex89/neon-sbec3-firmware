@@ -616,7 +616,7 @@ EgrBattTempMin:
 ;---------------------------------------------------------------------------------------------------
 ; EgrMapMinRpm ($044F): 2D table, 2 points, unsigned
 ; EGR enable (EgrOutputControl): MAP limit against EngineRpm; while EGR is off (EgrMonFlags bit 6) the offset $043D is added
-; x: rpm32, y: raw (units: docs/en/calibration.md)
+; x: rpm32, y: kpa (units: docs/en/calibration.md)
 ; Inputs: EngineRpm
 ; Read at $159A6
 ;---------------------------------------------------------------------------------------------------
@@ -5078,8 +5078,8 @@ IacBaseBaroTarget:
 
 ;---------------------------------------------------------------------------------------------------
 ; IacStartBaro ($21AD): 2D table, 3 points, unsigned
-; Idle air position at reset against barometric pressure, into IdleMapLearned
-; x: kpa, y: raw (units: docs/en/calibration.md)
+; Learned idle MAP IdleMapLearned set at reset (and when it is outside IdleMapLearnedMin..Max) against barometric pressure
+; x: kpa, y: kpa (units: docs/en/calibration.md)
 ; Inputs: Baro
 ; Read at $0B5D6, $0B75C
 ;---------------------------------------------------------------------------------------------------
@@ -5108,7 +5108,7 @@ IdleMapBase:
 ;---------------------------------------------------------------------------------------------------
 ; CoastRpmThrottle ($21D6): 2D table, 1 points, unsigned
 ; Idle state (IdleStateUpdate), brake released: SegmentRpm limit against ThrottleAboveClosed; above it the closed-throttle coast state (IdleFlags bit 7) is set
-; x: raw, y: raw (units: docs/en/calibration.md)
+; x: raw, y: rpm32 (units: docs/en/calibration.md)
 ; Inputs: ThrottleAboveClosed
 ; Read at $11398
 ;---------------------------------------------------------------------------------------------------
@@ -7436,7 +7436,7 @@ VssCheckCount:
 ;---------------------------------------------------------------------------------------------------
 ; VssCheckVacuumRpm ($3D8E): 2D table, 4 points, unsigned
 ; Vehicle speed sensor check (VssMonitor, P0500): manifold vacuum limit against engine rpm (closed throttle, P/N, warm)
-; x: rpm32, y: raw (units: docs/en/calibration.md)
+; x: rpm32, y: kpa (units: docs/en/calibration.md)
 ; Inputs: EngineRpm
 ; Read at $1A92A
 ;---------------------------------------------------------------------------------------------------
@@ -7577,7 +7577,7 @@ ThermistorHot:
 ;---------------------------------------------------------------------------------------------------
 ; BatteryTempDefaultCurve ($403E): 2D table, 10 points, unsigned
 ; Battery temperature sensor: raw input $0316 to BatteryTemp, at reset and in BatteryTempInputs; BatteryTempAlternateCurve is used instead when EEPROM byte $099 reads 0. Stored in the code area, not in the calibration
-; x: raw, y: raw (units: docs/en/calibration.md)
+; x: raw, y: tempc (units: docs/en/calibration.md)
 ; Inputs: ?
 ; Read at $0CEA2, $12024
 ;---------------------------------------------------------------------------------------------------
@@ -7590,7 +7590,7 @@ BatteryTempDefaultCurve:
 ;---------------------------------------------------------------------------------------------------
 ; BatteryTempAlternateCurve ($4054): 2D table, 7 points, unsigned
 ; CAL-UNITS-15: raw ADC $0316, result used in $0315 battery-temperature path at reset and BatteryTempInputs; seven-point curve identical to reference. Retain raw until separate battery temperature encoding is qualified. (name and text from the 05269854 research; the same code reads it on 04887050)
-; x: raw, y: raw (units: docs/en/calibration.md)
+; x: raw, y: tempc (units: docs/en/calibration.md)
 ; Inputs: BatteryTempAdcRaw
 ; Read at $0CEA2, $12024
 ;---------------------------------------------------------------------------------------------------

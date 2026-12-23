@@ -197,6 +197,13 @@
    "size": 1,
    "unit": "raw",
    "category": "Diagnostics"
+  },
+  "1B61": {
+   "name": "AfterStartSparkCoolantMin",
+   "desc": "AfterStartSparkCap applies above this coolant temperature (AfterStartSparkCapCalc compares CoolantTemp with it; unlike 05293190AC and 05269833AI there is no barometric check here)",
+   "unit": "tempc",
+   "size": 1,
+   "category": "Spark"
   }
  }
 }

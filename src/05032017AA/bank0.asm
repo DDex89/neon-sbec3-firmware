@@ -7591,8 +7591,8 @@ IacDriveOffsetBaro:
 
 ;---------------------------------------------------------------------------------------------------
 ; IacStartBaro ($342F): 2D table, 4 points, unsigned
-; Idle air position at reset against barometric pressure, into IdleMapLearned
-; x: kpa, y: raw (units: docs/en/calibration.md)
+; Learned idle MAP IdleMapLearned set at reset (and when it is outside IdleMapLearnedMin..Max) against barometric pressure
+; x: kpa, y: kpa (units: docs/en/calibration.md)
 ; Inputs: Baro
 ; Read at $1A5E0, $1A750
 ;---------------------------------------------------------------------------------------------------
@@ -10540,7 +10540,7 @@ VssCheckCoolantMin:
 ;---------------------------------------------------------------------------------------------------
 ; VssCheckVacuumRpm ($57CD): 2D table, 2 points, unsigned
 ; Vehicle speed sensor check (VssMonitor, P0500): manifold vacuum limit against engine rpm (closed throttle, P/N, warm)
-; x: rpm32, y: raw (units: docs/en/calibration.md)
+; x: rpm32, y: kpa (units: docs/en/calibration.md)
 ; Inputs: EngineRpm
 ; Read at $239DA
 ;---------------------------------------------------------------------------------------------------

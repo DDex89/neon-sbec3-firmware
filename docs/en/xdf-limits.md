@@ -70,6 +70,12 @@ Findings not applied (derived, mixed or partial):
 | `SpeedCtlCancelStep` $22AE | table | unsigned | signed (derived) 1, unsigned (derived) 1 (e.g. CLRA (zero extension) at $104B4) |
 | `SpeedCtlTapUpPulse` $22CF | constant | unsigned | clamp (derived) 1, unsigned (derived) 1 (e.g. BLS after compare/test at $103A0) |
 
+Unit check (items compared with or stored to the same RAM variable, against the unit most of them carry):
+
+| Item | Unit | Variable | Most items (count) |
+|---|---|---|---|
+| - | | | |
+
 ## 05293013AC
 
 343 tables and 769 byte constants with readers followed; 48 limited.
@@ -137,6 +143,12 @@ Findings not applied (derived, mixed or partial):
 | `RevLimitAlt` $110D | constant | unsigned | divisor (derived) 1, unsigned 3 (e.g. MUL at $1F4DA) |
 | `SpeedCtlCancelStep` $22D5 | table | unsigned | signed (derived) 1, unsigned (derived) 1 (e.g. CLRA (zero extension) at $10480) |
 | `SpeedCtlTapUpPulse` $22F6 | constant | unsigned | clamp (derived) 1, unsigned (derived) 1 (e.g. BLS after compare/test at $1036C) |
+
+Unit check (items compared with or stored to the same RAM variable, against the unit most of them carry):
+
+| Item | Unit | Variable | Most items (count) |
+|---|---|---|---|
+| - | | | |
 
 ## 04887051
 
@@ -206,6 +218,12 @@ Findings not applied (derived, mixed or partial):
 | `SpeedCtlCancelStep` $22AE | table | unsigned | signed (derived) 1, unsigned (derived) 1 (e.g. CLRA (zero extension) at $104B4) |
 | `SpeedCtlTapUpPulse` $22CF | constant | unsigned | clamp (derived) 1, unsigned (derived) 1 (e.g. BLS after compare/test at $103A0) |
 
+Unit check (items compared with or stored to the same RAM variable, against the unit most of them carry):
+
+| Item | Unit | Variable | Most items (count) |
+|---|---|---|---|
+| - | | | |
+
 ## 05293014AC
 
 343 tables and 769 byte constants with readers followed; 48 limited.
@@ -273,6 +291,12 @@ Findings not applied (derived, mixed or partial):
 | `RevLimitAlt` $110D | constant | unsigned | divisor (derived) 1, unsigned 3 (e.g. MUL at $1F4DA) |
 | `SpeedCtlCancelStep` $22D5 | table | unsigned | signed (derived) 1, unsigned (derived) 1 (e.g. CLRA (zero extension) at $10480) |
 | `SpeedCtlTapUpPulse` $22F6 | constant | unsigned | clamp (derived) 1, unsigned (derived) 1 (e.g. BLS after compare/test at $1036C) |
+
+Unit check (items compared with or stored to the same RAM variable, against the unit most of them carry):
+
+| Item | Unit | Variable | Most items (count) |
+|---|---|---|---|
+| - | | | |
 
 ## 05007038
 
@@ -343,6 +367,12 @@ Findings not applied (derived, mixed or partial):
 | `SpeedCtlCancelStep` $263C | table | unsigned | signed (derived) 1 (e.g. BMI after compare/test at $12812) |
 | `SpeedCtlTapUpPulse` $262A | constant | unsigned | clamp (derived) 1, unsigned (derived) 1 (e.g. BLS after compare/test at $126FC) |
 
+Unit check (items compared with or stored to the same RAM variable, against the unit most of them carry):
+
+| Item | Unit | Variable | Most items (count) |
+|---|---|---|---|
+| - | | | |
+
 ## 05293148AA
 
 357 tables and 785 byte constants with readers followed; 50 limited.
@@ -411,6 +441,12 @@ Findings not applied (derived, mixed or partial):
 | `RevLimitAlt` $1620 | constant | unsigned | divisor (derived) 1, unsigned 3 (e.g. MUL at $1FAC0) |
 | `SpeedCtlCancelStep` $263C | table | unsigned | signed (derived) 1 (e.g. BMI after compare/test at $12812) |
 | `SpeedCtlTapUpPulse` $262A | constant | unsigned | clamp (derived) 1, unsigned (derived) 1 (e.g. BLS after compare/test at $126FC) |
+
+Unit check (items compared with or stored to the same RAM variable, against the unit most of them carry):
+
+| Item | Unit | Variable | Most items (count) |
+|---|---|---|---|
+| - | | | |
 
 ## 05293190AC
 
@@ -504,6 +540,12 @@ Findings not applied (derived, mixed or partial):
 | `SpeedCtlCancelStep` $2BEE | table | unsigned | signed (derived) 1 (e.g. BMI after compare/test at $3BD34) |
 | `SpeedCtlTapUpPulse` $2BDC | constant | unsigned | clamp (derived) 1, unsigned (derived) 1 (e.g. BLS after compare/test at $3BC1C) |
 
+Unit check (items compared with or stored to the same RAM variable, against the unit most of them carry):
+
+| Item | Unit | Variable | Most items (count) |
+|---|---|---|---|
+| - | | | |
+
 ## 05269833AH
 
 415 tables and 1181 byte constants with readers followed; 66 limited.
@@ -590,6 +632,12 @@ Findings not applied (derived, mixed or partial):
 | `RevLimitAlt` $1952 | constant | unsigned | divisor (derived) 1, unsigned 3 (e.g. MUL at $20C6A) |
 | `SpeedCtlCancelStep` $2B2C | table | unsigned | signed (derived) 1 (e.g. BMI after compare/test at $3BD34) |
 | `SpeedCtlTapUpPulse` $2B1A | constant | unsigned | clamp (derived) 1, unsigned (derived) 1 (e.g. BLS after compare/test at $3BC1C) |
+
+Unit check (items compared with or stored to the same RAM variable, against the unit most of them carry):
+
+| Item | Unit | Variable | Most items (count) |
+|---|---|---|---|
+| - | | | |
 
 ## 05269833AI
 
@@ -679,6 +727,12 @@ Findings not applied (derived, mixed or partial):
 | `SpeedCtlCancelStep` $2B2C | table | unsigned | signed (derived) 1 (e.g. BMI after compare/test at $3BD34) |
 | `SpeedCtlTapUpPulse` $2B1A | constant | unsigned | clamp (derived) 1, unsigned (derived) 1 (e.g. BLS after compare/test at $3BC1C) |
 
+Unit check (items compared with or stored to the same RAM variable, against the unit most of them carry):
+
+| Item | Unit | Variable | Most items (count) |
+|---|---|---|---|
+| - | | | |
+
 ## 05269834AJ
 
 424 tables and 1230 byte constants with readers followed; 66 limited.
@@ -766,6 +820,12 @@ Findings not applied (derived, mixed or partial):
 | `RevLimitAlt` $1952 | constant | unsigned | divisor (derived) 1, unsigned 3 (e.g. MUL at $20C6A) |
 | `SpeedCtlCancelStep` $2B2C | table | unsigned | signed (derived) 1 (e.g. BMI after compare/test at $3BD34) |
 | `SpeedCtlTapUpPulse` $2B1A | constant | unsigned | clamp (derived) 1, unsigned (derived) 1 (e.g. BLS after compare/test at $3BC1C) |
+
+Unit check (items compared with or stored to the same RAM variable, against the unit most of them carry):
+
+| Item | Unit | Variable | Most items (count) |
+|---|---|---|---|
+| - | | | |
 
 ## 05032017AA
 
@@ -861,3 +921,9 @@ Findings not applied (derived, mixed or partial):
 | `RevLimitAlt` $1E7D | constant | unsigned | divisor (derived) 1, unsigned 3 (e.g. MUL at $20C6C) |
 | `SpeedCtlCancelStep` $3517 | table | unsigned | signed (derived) 1 (e.g. BMI after compare/test at $3BD34) |
 | `SpeedCtlTapUpPulse` $3505 | constant | unsigned | clamp (derived) 1, unsigned (derived) 1 (e.g. BLS after compare/test at $3BC1C) |
+
+Unit check (items compared with or stored to the same RAM variable, against the unit most of them carry):
+
+| Item | Unit | Variable | Most items (count) |
+|---|---|---|---|
+| - | | | |

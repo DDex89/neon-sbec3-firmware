@@ -1936,9 +1936,9 @@
   "254C": {
    "name": "IacStartBaro",
    "category": "Idle",
-   "desc": "Idle air position at reset against barometric pressure, into IdleMapLearned",
+   "desc": "Learned idle MAP IdleMapLearned set at reset (and when it is outside IdleMapLearnedMin..Max) against barometric pressure",
    "x": "kpa",
-   "y": "raw",
+   "y": "kpa",
    "auto": false
   },
   "2558": {
@@ -2315,7 +2315,7 @@
    "category": "Diagnostics",
    "desc": "Vehicle speed sensor check (VssMonitor, P0500): manifold vacuum limit against engine rpm (closed throttle, P/N, warm)",
    "x": "rpm32",
-   "y": "raw",
+   "y": "kpa",
    "auto": false
   },
   "1F79": {
@@ -8674,7 +8674,7 @@
    "name": "O2HeaterVoltsMin",
    "desc": "O2 heater test start: BatteryVolts2 at or above this",
    "size": 1,
-   "unit": "raw",
+   "unit": "volt16",
    "category": "Diagnostics"
   },
   "04B1": {

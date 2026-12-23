@@ -2614,9 +2614,9 @@
   "2A44": {
    "name": "IacStartBaro",
    "category": "Idle",
-   "desc": "Idle air position at reset against barometric pressure, into IdleMapLearned",
+   "desc": "Learned idle MAP IdleMapLearned set at reset (and when it is outside IdleMapLearnedMin..Max) against barometric pressure",
    "x": "kpa",
-   "y": "raw",
+   "y": "kpa",
    "auto": false
   },
   "2A50": {
@@ -3076,7 +3076,7 @@
    "category": "Diagnostics",
    "desc": "Vehicle speed sensor check (VssMonitor, P0500): manifold vacuum limit against engine rpm (closed throttle, P/N, warm)",
    "x": "rpm32",
-   "y": "raw",
+   "y": "kpa",
    "auto": false
   },
   "49CA": {
@@ -3856,9 +3856,9 @@
    "size": 1
   },
   "1B61": {
-   "name": "AfterStartSparkBaroMin",
-   "desc": "AfterStartSparkCap applies above this barometric pressure (read from $0365 without Z)",
-   "unit": "kpa",
+   "name": "AfterStartSparkCoolantMin",
+   "desc": "AfterStartSparkCap applies above this coolant temperature (AfterStartSparkCapCalc compares CoolantTemp with it; unlike 05293190AC and 05269833AI there is no barometric check here)",
+   "unit": "tempc",
    "size": 1,
    "category": "Spark"
   },

@@ -31,6 +31,11 @@ annotations/xdf_limits.json "auto"; hand entries there win):
 - a direct clamp: the range cut at k (only when every read clamps the same way);
 - a direct divisor: lowest raw value 1.
 
+Unit check (--units, and a section of the report): every item that is compared with a RAM variable
+(CMP of it against the variable, or of the variable against it) or stored to one is grouped by that
+variable (scratch bytes Scratch*/Temp*/Lookup* left out); where at least two items with a unit agree and
+they are the majority, an item with another unit is a mismatch and an item left raw is a suggestion.
+
 The walk is linear (fall-through at conditional branches, BRA followed) and short (16 instructions per
 path); items it cannot follow keep their storage range. The report lists every finding with its
 address so that each limit can be checked against the code.
@@ -66,10 +71,30 @@ WINDOW = 16
 class Walker:
     def __init__(self, data, an, x):
         self.d, self.an, self.x = data, an, x
+        self.order = sorted(an.insn)
+        self.index = {a: k for k, a in enumerate(self.order)}
+        self.prev_cache = {}
         self.callers = collections.defaultdict(list)
         for a, i in an.insn.items():
             if i.mn in ("JSR", "BSR", "LBSR") and i.target() is not None:
                 self.callers[i.target()].append(a)
+
+    def source_var(self, a, reg, back=6):
+        """The Z-relative RAM byte loaded into reg (A/B) shortly before address a on the fall-through path,
+        or None when the register changes in between or no load is found."""
+        prev = self.prev_cache.get(a)
+        if prev is None:
+            prev = self.prev_cache[a] = [p for p in self.order[max(0, self.index[a] - back):self.index[a]]]
+        for p in reversed(prev):
+            i = self.an.insn[p]
+            if i.mn in ("LDAA", "LDAB") and LOAD_REG[i.mn] == reg:
+                off = dict(i.vals).get("ff", dict(i.vals).get("gggg"))
+                return off if i.mode.endswith(", Z") else None
+            if i.mn in COND_BR or i.mn in ("BRA", "LBRA", "JSR", "BSR", "RTS", "JMP") or \
+                    (reg == "A" and (i.mn in ARITH_A or i.mn in ("TBA", "CLRA", "LDD", "PULM", "XGDX", "XGDY", "XGDE", "TED"))) or \
+                    (reg == "B" and (i.mn in ARITH_B or i.mn in ("TAB", "CLRB", "LDD", "PULM", "XGDX", "XGDY", "XGDE", "TED"))):
+                return None
+        return None
 
     def next_n(self, a, n):
         out = []
@@ -135,6 +160,9 @@ class Walker:
                 if reg in H:
                     k = v.get("ii", v.get("jjkk")) if i.mode.startswith("IMM") else None
                     pend = (reg, k, pc)
+                    off = v.get("ff", v.get("gggg"))
+                    if i.mode.endswith(", Z") and off is not None and mn[:2] in ("CM", "CP"):
+                        ev("var", "compared with $%04X" % off)
                 pc = nxt
                 continue
             if mn == "SXT":
@@ -207,6 +235,7 @@ class Walker:
                 off = v.get("ff", v.get("gggg"))
                 if r in H and i.mode.endswith(", Z") and off is not None and r in REG8 and not derived:
                     stores.append((off, pc))
+                    ev("var", "stored to $%04X" % off)
             elif mn in ("PSHM", "PULM", "AIS", "AIX", "AIY", "AIZ", "TSX", "TSY", "TXS", "TBXK", "TBYK", "TBZK",
                         "TBEK", "TBSK", "TPD", "TDP", "TPA", "TAP", "ORP", "ANDP", "NOP", "BSET", "BCLR", "BSETW",
                         "BCLRW", "INC", "DEC", "INCW", "DECW", "TST", "TSTW", "CLR"):
@@ -271,11 +300,14 @@ def analyse(path):
     from xdf import SIGNED_UNITS
     out = {}
     items = []
+    units = {}
     for a, t in sorted(cal.items.items()):
         if t["kind"] not in ("2D", "3D", "3Dn") or not t.get("calls"):
             continue
         signed = (d[a + 1] == 0x20) if t["kind"] == "2D" else (d[a + 2] != 0) if t["kind"] == "3D" else False
         starts = [(c + an.insn[c].size, {"A", "B"}) for c in t["calls"] if c in an.insn]
+        c = t.get("cur", {})
+        units[t["name"]] = (c.get("y") if t["kind"] == "2D" else c.get("z")) or "raw"
         items.append((t["name"], a, "table", signed, starts))
     for a, v in sorted(cal.scalars.items()):
         if v.get("bits") or v.get("size", 1) != 1:
@@ -286,18 +318,23 @@ def analyse(path):
                 starts.append((ra + ins.size, {"A" if ins.mn == "LDAA" else "B"}))
             elif ins.mn in ("CMPA", "CMPB") and ins.mode == "EXT":
                 ops.append((ra, ins))
+        units[v["name"]] = v.get("unit", "raw")
         items.append((v["name"], a, "constant", v.get("unit", "raw") in SIGNED_UNITS, starts, ops))
     for it in items:
         name, a, kind, signed, starts = it[:5]
         ev, stores = w.follow(starts)
         # a constant as the operand of CMPA/CMPB: the branch after it says how it is compared
         for ra, ins in (it[5] if len(it) > 5 else []):
+            src = w.source_var(ra, "A" if ins.mn == "CMPA" else "B")
+            if src is not None:
+                ev.append(("var", "compared with $%04X" % src, ra, False, None))
             nx = w.an.insn.get(ra + ins.size)
             if nx is not None and nx.mn in SIGNED_BR:
                 ev.append(("signed", "operand of %s, then %s" % (ins.mn, nx.mn), ra, False, None))
             elif nx is not None and nx.mn in UNSIGNED_BR:
                 ev.append(("unsigned", "operand of %s, then %s" % (ins.mn, nx.mn), ra, False, None))
-        rec = dict(name=name, addr=a, kind=kind, storage="signed" if signed else "unsigned", reads=len(starts) +
+        rec = dict(name=name, addr=a, kind=kind, unit=units.get(name, "raw"),
+                   storage="signed" if signed else "unsigned", reads=len(starts) +
                    len(it[5] if len(it) > 5 else []), events=[(k, det, "$%05X" % pc, dv, via) for k, det, pc, dv, via in ev],
                    stores=["$%04X" % o for o, _ in stores])
         direct = [e for e in ev if not e[3]]
@@ -352,7 +389,10 @@ def analyse(path):
         if dv and lim is None and not signed and "zero-test" not in kinds:
             lim = dict(low=1, high=0xFF, why="divisor (%s at $%05X)" % (dv[0][1], dv[0][2]))
         rec["limit"] = lim
+        rec["vars"] = sorted({int(e[1][-4:], 16) for e in direct if e[0] == "var"})
         out[name] = rec
+    out["__ram__"] = {o: names.ram.get(o, "$%04X" % o) for r in out.values() if isinstance(r, dict) and "vars" in r
+                      for o in r["vars"]}
     return pn, out
 
 
@@ -384,6 +424,39 @@ def ru(text):
     return text
 
 
+SAME_UNIT = {"sparks": "spark"}
+
+
+def recs(res):
+    return [(n, r) for n, r in res.items() if n != "__ram__"]
+
+
+def unit_check(res):
+    """Items whose unit disagrees with the other items compared with or stored to the same RAM variable.
+    Returns (mismatches, suggestions): [(item, its unit, variable, majority unit, n agreeing)]."""
+    ram = res["__ram__"]
+    by_var = collections.defaultdict(list)
+    for name, r in recs(res):
+        for o in r["vars"]:
+            if re.match(r"^(Scratch|Temp|LookupResult|Lookup)", ram.get(o, "")):
+                continue                                # scratch bytes carry many unrelated values
+            by_var[o].append((name, SAME_UNIT.get(r["unit"], r["unit"])))
+    mism, sugg = [], []
+    for o, lst in by_var.items():
+        c = collections.Counter(u for n, u in lst if u != "raw")
+        if not c:
+            continue
+        u, n = c.most_common(1)[0]
+        if n < 2 or n * 2 <= sum(c.values()):
+            continue
+        for name, iu in lst:
+            if iu != "raw" and iu != u:
+                mism.append((name, iu, ram.get(o, "$%04X" % o), u, n))
+            elif iu == "raw":
+                sugg.append((name, iu, ram.get(o, "$%04X" % o), u, n))
+    return sorted(set(mism)), sorted(set(sugg))
+
+
 def write_report(results, path_en, path_ru):
     for lang, path in (("en", path_en), ("ru", path_ru)):
         en = lang == "en"
@@ -398,15 +471,15 @@ def write_report(results, path_en, path_ru):
                "в XDF и добавляет причину в описание. Находки «после арифметики» идут после действий над значением и "
                "только перечислены, не применены."), ""]
         for pn, res in results:
-            n_t = sum(r["kind"] == "table" for r in res.values())
-            n_c = sum(r["kind"] == "constant" for r in res.values())
-            n_l = sum(1 for r in res.values() if r["limit"])
+            n_t = sum(r["kind"] == "table" for _, r in recs(res))
+            n_c = sum(r["kind"] == "constant" for _, r in recs(res))
+            n_l = sum(1 for _, r in recs(res) if r["limit"])
             T += ["## %s" % pn, "",
                   ("%d tables and %d byte constants with readers followed; %d limited." if en else
                    "Прослежено таблиц: %d, байтовых констант: %d; ограничено: %d.") % (n_t, n_c, n_l), "",
                   "| Item | Kind | Storage | Limit (raw) | Why |" if en else "| Величина | Вид | Хранение | Предел (сырой) | Почему |",
                   "|---|---|---|---|---|"]
-            for name, r in sorted(res.items()):
+            for name, r in sorted(recs(res)):
                 if r["limit"]:
                     L = r["limit"]
                     row = "| `%s` $%04X | %s | %s | %d..%d | %s |" % (name, r["addr"], r["kind"], r["storage"], L["low"],
@@ -415,13 +488,13 @@ def write_report(results, path_en, path_ru):
             T += ["", "Findings not applied (derived, mixed or partial):" if en else
                   "Находки без применения (после арифметики, смешанные или неполные):", ""]
             rows = []
-            for name, r in sorted(res.items()):
+            for name, r in sorted(recs(res)):
                 if r["limit"]:
                     continue
                 ev = r["events"]
                 if not ev:
                     continue
-                kinds = collections.Counter((k, dv) for k, det, pc, dv, via in ev if k != "zero-test")
+                kinds = collections.Counter((k, dv) for k, det, pc, dv, via in ev if k not in ("zero-test", "var"))
                 txt = ", ".join("%s%s %d" % (k, " (derived)" if dv else "", n) for (k, dv), n in sorted(kinds.items()))
                 if r["storage"] == "unsigned" and any(k == "signed" for k, dv in kinds) or \
                         r["storage"] == "signed" and any(k == "unsigned" for k, dv in kinds) or \
@@ -431,6 +504,15 @@ def write_report(results, path_en, path_ru):
                         name, r["addr"], r["kind"], r["storage"], txt, ex[1], ex[2], (" via " + ex[4]) if ex[4] else ""))
             T += ["| Item | Kind | Storage | Findings |" if en else "| Величина | Вид | Хранение | Находки |", "|---|---|---|---|"]
             T += [x if en else ru(x) for x in rows] or ["| - | | | |"]
+            mism, sugg = unit_check(res)
+            T += ["", ("Unit check (items compared with or stored to the same RAM variable, against the unit most of "
+                       "them carry):") if en else
+                  ("Проверка единиц (величины, которые сравниваются с одной и той же переменной ОЗУ или пишутся в неё, "
+                   "против единицы большинства из них):"), ""]
+            ulines = ["| `%s` | %s | %s | %s (%d) |" % (n, u, v, m, k) for n, u, v, m, k in mism + sugg]
+            T += ["| Item | Unit | Variable | Most items (count) |" if en else
+                  "| Величина | Единица | Переменная | Большинство (сколько) |", "|---|---|---|---|"]
+            T += ulines or ["| - | | | |"]
             T.append("")
         open(path, "w").write("\n".join(T))
 
@@ -441,11 +523,19 @@ def main():
     ap.add_argument("--write", action="store_true", help="write the applied limits to annotations/xdf_limits.json")
     ap.add_argument("--report", action="store_true", help="write docs/en|ru/xdf-limits.md")
     ap.add_argument("--json", help="dump all findings")
+    ap.add_argument("--units", action="store_true", help="print items whose unit disagrees with the other items "
+                                                          "compared with or stored to the same RAM variable")
     a = ap.parse_args()
     results = [analyse(p) for p in a.images]
     for pn, res in results:
-        print("%s: %d items, %d limited" % (pn, len(res), sum(1 for r in res.values() if r["limit"])))
-        for name, r in sorted(res.items()):
+        print("%s: %d items, %d limited" % (pn, len(res) - 1, sum(1 for n, r in res.items() if n != "__ram__" and r["limit"])))
+        if a.units:
+            mism, sugg = unit_check(res)
+            for x in mism:
+                print("  UNIT %-28s %-8s but %s is mostly %s (%d items)" % x)
+            for x in sugg:
+                print("  raw  %-28s %-8s %s is mostly %s (%d items)" % x)
+        for name, r in sorted(recs(res)):
             if r["limit"]:
                 print("  %-28s %d..%d  %s" % (name, r["limit"]["low"], r["limit"]["high"], r["limit"]["why"]))
     if a.json:
@@ -454,7 +544,7 @@ def main():
         p = os.path.join(ROOT, "annotations", "xdf_limits.json")
         doc = json.load(open(p))
         for pn, res in results:
-            doc["auto"][pn] = {n: r["limit"] for n, r in sorted(res.items()) if r["limit"]}
+            doc["auto"][pn] = {n: r["limit"] for n, r in sorted(recs(res)) if r["limit"]}
         json.dump(doc, open(p, "w"), indent=2, ensure_ascii=False)
         open(p, "a").write("\n")
     if a.report:

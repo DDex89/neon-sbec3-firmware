@@ -4177,8 +4177,8 @@ SparkCapPeriodOn:
         dc.b    $9C,$40                                  ; AfterStartSparkCap: RefPeriodLow below this value turns the cap on (used when Options032A bit 7 or 6 is set)
 SparkCapPeriodOnAlt:
         dc.b    $68,$2B                                  ; As SparkCapPeriodOn when Options032A bits 7 and 6 are both clear
-AfterStartSparkBaroMin:
-        dc.b    $FF                                      ; AfterStartSparkCap applies above this barometric pressure (read from $0365 without Z)
+AfterStartSparkCoolantMin:
+        dc.b    $FF                                      ; AfterStartSparkCap applies above this coolant temperature (AfterStartSparkCapCalc compares CoolantTemp with it; unlike 05293190AC and 05269833AI there is no barometric check here)
 SparkFaultValue:
         dc.b    $18                                      ; Spark value SparkValueD0F with a fault (SparkFaultFlags bit 5)
         dc.b    $18
@@ -6821,8 +6821,8 @@ IacDriveOffsetBaro:
 
 ;---------------------------------------------------------------------------------------------------
 ; IacStartBaro ($2A44): 2D table, 3 points, unsigned
-; Idle air position at reset against barometric pressure, into IdleMapLearned
-; x: kpa, y: raw (units: docs/en/calibration.md)
+; Learned idle MAP IdleMapLearned set at reset (and when it is outside IdleMapLearnedMin..Max) against barometric pressure
+; x: kpa, y: kpa (units: docs/en/calibration.md)
 ; Inputs: Baro
 ; Read at $1A59C, $1A70C
 ;---------------------------------------------------------------------------------------------------
@@ -9744,7 +9744,7 @@ VssCheckCoolantMin:
 ;---------------------------------------------------------------------------------------------------
 ; VssCheckVacuumRpm ($49AE): 2D table, 4 points, unsigned
 ; Vehicle speed sensor check (VssMonitor, P0500): manifold vacuum limit against engine rpm (closed throttle, P/N, warm)
-; x: rpm32, y: raw (units: docs/en/calibration.md)
+; x: rpm32, y: kpa (units: docs/en/calibration.md)
 ; Inputs: EngineRpm
 ; Read at $2380A
 ;---------------------------------------------------------------------------------------------------

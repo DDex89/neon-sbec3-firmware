@@ -15908,7 +15908,7 @@ AfterStartSparkCapCalc:
         BRA     L1E5DE
 L1E57E:
         LDAA    >CoolantTemp,Z
-        CMPA    >AfterStartSparkBaroMin
+        CMPA    >AfterStartSparkCoolantMin
         BHI     L1E58C
         ANDB    #$F7
         BRA     L1E5DE

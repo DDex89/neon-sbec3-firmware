@@ -221,7 +221,7 @@
    "name": "O2HeaterVoltsMin",
    "desc": "O2 heater test start: BatteryVolts2 at or above this",
    "size": 1,
-   "unit": "raw",
+   "unit": "volt16",
    "category": "Diagnostics"
   },
   "2B66": {

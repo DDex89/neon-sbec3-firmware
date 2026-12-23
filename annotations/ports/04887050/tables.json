@@ -271,7 +271,7 @@
    "category": "Sensors",
    "desc": "CAL-UNITS-15: raw ADC $0316, result used in $0315 battery-temperature path at reset and BatteryTempInputs; seven-point curve identical to reference. Retain raw until separate battery temperature encoding is qualified. (name and text from the 05269854 research; the same code reads it on 04887050)",
    "x": "raw",
-   "y": "raw",
+   "y": "tempc",
    "auto": false
   },
   "4064": {
@@ -1632,9 +1632,9 @@
   "21AD": {
    "name": "IacStartBaro",
    "category": "Idle",
-   "desc": "Idle air position at reset against barometric pressure, into IdleMapLearned",
+   "desc": "Learned idle MAP IdleMapLearned set at reset (and when it is outside IdleMapLearnedMin..Max) against barometric pressure",
    "x": "kpa",
-   "y": "raw",
+   "y": "kpa",
    "auto": false
   },
   "1DC0": {
@@ -1841,7 +1841,7 @@
    "category": "Diagnostics",
    "desc": "Vehicle speed sensor check (VssMonitor, P0500): manifold vacuum limit against engine rpm (closed throttle, P/N, warm)",
    "x": "rpm32",
-   "y": "raw",
+   "y": "kpa",
    "auto": false
   },
   "1C63": {
@@ -2638,7 +2638,7 @@
    "category": "Sensors",
    "desc": "Battery temperature sensor: raw input $0316 to BatteryTemp, at reset and in BatteryTempInputs; BatteryTempAlternateCurve is used instead when EEPROM byte $099 reads 0. Stored in the code area, not in the calibration",
    "x": "raw",
-   "y": "raw",
+   "y": "tempc",
    "auto": false
   },
   "03E2": {
@@ -2678,7 +2678,7 @@
    "category": "EGR",
    "desc": "EGR enable (EgrOutputControl): MAP limit against EngineRpm; while EGR is off (EgrMonFlags bit 6) the offset $043D is added",
    "x": "rpm32",
-   "y": "raw",
+   "y": "kpa",
    "auto": false
   },
   "1CDC": {
@@ -2742,7 +2742,7 @@
    "category": "Idle",
    "desc": "Idle state (IdleStateUpdate), brake released: SegmentRpm limit against ThrottleAboveClosed; above it the closed-throttle coast state (IdleFlags bit 7) is set",
    "x": "raw",
-   "y": "raw",
+   "y": "rpm32",
    "auto": false
   },
   "2597": {
@@ -3361,7 +3361,7 @@
    "desc": "O2 heater test start: BatteryVolts2 at or above this",
    "category": "Diagnostics",
    "size": 1,
-   "unit": "raw"
+   "unit": "volt16"
   },
   "2568": {
    "name": "O2HeaterSampleTime",
@@ -7460,7 +7460,7 @@
    "name": "EgrMonVacuumMin",
    "desc": "EGR monitor test: ManifoldVacuum at or above this",
    "size": 1,
-   "unit": "raw",
+   "unit": "kpa",
    "category": "EGR"
   },
   "2633": {
@@ -8249,7 +8249,8 @@
    "name": "FieldRampRpmMin",
    "desc": "Field duty ramp (ChargeControl): runs with EngineRpm at or above this; below it the ramp state clears",
    "size": 1,
-   "category": "Charging"
+   "category": "Charging",
+   "unit": "rpm32"
   },
   "034A": {
    "name": "FieldRampTime1",
@@ -8291,7 +8292,8 @@
    "name": "FanAfterRunCoolantMin",
    "desc": "Fan after the engine stops (FanOutputControl): coolant above this selects FanAfterRunTimeHot and sets FanAfterRunFlags bit 7",
    "size": 1,
-   "category": "Cooling fan"
+   "category": "Cooling fan",
+   "unit": "tempc"
   },
   "0478": {
    "name": "FanAfterRunTimeHot",

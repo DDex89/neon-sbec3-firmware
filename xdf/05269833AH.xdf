@@ -12745,7 +12745,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x255" flags="0x0">
   <title>IacStartBaro</title>
-  <description>Idle air position at reset against barometric pressure, into IdleMapLearned $2A44, 2D; inputs: Baro</description>
+  <description>Learned idle MAP IdleMapLearned set at reset (and when it is outside IdleMapLearnedMin..Max) against barometric pressure $2A44, 2D; inputs: Baro</description>
   <CATEGORYMEM index="0" category="1" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -12771,10 +12771,10 @@
   </XDFAXIS>
   <XDFAXIS id="z">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x2A47" mmedelementsizebits="8" mmedrowcount="3" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
-   <units />
-   <decimalpl>0</decimalpl>
+   <units>kPa</units>
+   <decimalpl>1</decimalpl>
    <outputtype>1</outputtype>
-   <MATH equation="X">
+   <MATH equation="X/2.428">
     <VAR id="X" />
    </MATH>
   </XDFAXIS>
@@ -17577,10 +17577,10 @@
   </XDFAXIS>
   <XDFAXIS id="z">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x49B1" mmedelementsizebits="8" mmedrowcount="4" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
-   <units />
-   <decimalpl>0</decimalpl>
+   <units>kPa</units>
+   <decimalpl>1</decimalpl>
    <outputtype>1</outputtype>
-   <MATH equation="X">
+   <MATH equation="X/2.428">
     <VAR id="X" />
    </MATH>
   </XDFAXIS>
@@ -26543,14 +26543,14 @@
   </MATH>
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x5BA" flags="0x0">
-  <title>AfterStartSparkBaroMin</title>
-  <description>AfterStartSparkCap applies above this barometric pressure (read from $0365 without Z) $1B61</description>
+  <title>AfterStartSparkCoolantMin</title>
+  <description>AfterStartSparkCap applies above this coolant temperature (AfterStartSparkCapCalc compares CoolantTemp with it; unlike 05293190AC and 05269833AI there is no barometric check here) $1B61</description>
   <CATEGORYMEM index="0" category="10" />
   <EMBEDDEDDATA mmedaddress="0x1B61" mmedelementsizebits="8" mmedtypeflags="0x00" />
-  <units>kPa</units>
-  <decimalpl>1</decimalpl>
+  <units>deg C</units>
+  <decimalpl>0</decimalpl>
   <outputtype>1</outputtype>
-  <MATH equation="X/2.428">
+  <MATH equation="X-128">
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>

@@ -400,7 +400,7 @@
    "name": "BatteryTempAlternateCurve",
    "category": "Sensors",
    "x": "raw",
-   "y": "raw",
+   "y": "tempc",
    "desc": "Same table as 04887050 $4054, read by the same code (name from the 05269854 research); see the 04887050 description"
   },
   "1823": {
@@ -794,7 +794,7 @@
    "category": "Sensors",
    "desc": "Battery temperature sensor: raw input $0316 to BatteryTemp, at reset and in BatteryTempInputs; BatteryTempAlternateCurve is used instead when EEPROM byte $099 reads 0. Stored in the code area, not in the calibration",
    "x": "raw",
-   "y": "raw",
+   "y": "tempc",
    "auto": false
   },
   "03F4": {
@@ -834,7 +834,7 @@
    "category": "EGR",
    "desc": "EGR enable (EgrOutputControl): MAP limit against EngineRpm; while EGR is off (EgrMonFlags bit 6) the offset $044F is added",
    "x": "rpm32",
-   "y": "raw",
+   "y": "kpa",
    "auto": false
   },
   "1CF4": {
@@ -898,7 +898,7 @@
    "category": "Idle",
    "desc": "Idle state (IdleStateUpdate), brake released: SegmentRpm limit against ThrottleAboveClosed; above it the closed-throttle coast state (IdleFlags bit 7) is set",
    "x": "raw",
-   "y": "raw",
+   "y": "rpm32",
    "auto": false
   },
   "25B3": {
@@ -1270,7 +1270,7 @@
    "name": "EgrMonVacuumMin",
    "desc": "EGR monitor test: ManifoldVacuum at or above this",
    "size": 1,
-   "unit": "raw",
+   "unit": "kpa",
    "category": "EGR"
   },
   "2653": {
@@ -1781,7 +1781,7 @@
    "name": "O2HeaterVoltsMin",
    "desc": "O2 heater test start: BatteryVolts2 at or above this",
    "size": 1,
-   "unit": "raw",
+   "unit": "volt16",
    "category": "Diagnostics"
   },
   "2581": {
@@ -2073,7 +2073,8 @@
    "name": "FieldRampRpmMin",
    "desc": "Field duty ramp (ChargeControl): runs with EngineRpm at or above this; below it the ramp state clears",
    "size": 1,
-   "category": "Charging"
+   "category": "Charging",
+   "unit": "rpm32"
   },
   "035C": {
    "name": "FieldRampTime1",
@@ -2115,7 +2116,8 @@
    "name": "FanAfterRunCoolantMin",
    "desc": "Fan after the engine stops (FanOutputControl): coolant above this selects FanAfterRunTimeHot and sets FanAfterRunFlags bit 7",
    "size": 1,
-   "category": "Cooling fan"
+   "category": "Cooling fan",
+   "unit": "tempc"
   },
   "048A": {
    "name": "FanAfterRunTimeHot",
