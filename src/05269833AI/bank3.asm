@@ -4056,7 +4056,7 @@ L32A3C:
         LDAB    >ObdTid21LimitAlt
         LBRA    L32ABC
 L32A46:
-        BRCLR   >Obd168,Z,#$80,L32B9E
+        BRCLR   >ObdTid22Status,Z,#$80,L32B9E
         LDAA    #$00
         STAA    >ObdResponse,Z
         CLRA
@@ -4066,7 +4066,7 @@ L32A46:
         BLS     L32A6C
         CMPB    >ObdTid22LimitAlt
         BLS     L32A76
-        BRCLR   >Obd168,Z,#$10,L32A76
+        BRCLR   >ObdTid22Status,Z,#$10,L32A76
 L32A6C:
         CLRA
         LDAB    >ObdTid22Limit
@@ -4076,12 +4076,12 @@ L32A76:
         LDAB    >ObdTid22LimitAlt
         LBRA    L32ABC
 L32A80:
-        BRCLR   >EgrFlow16E,Z,#$80,L32B9E
+        BRCLR   >ObdTid41Status,Z,#$80,L32B9E
         BRSET   >ObdFlags,Z,#$02,L32AA6                  ; bit 1: OBD reply uses the EGR minimum instead of the maximum (OBD request code)
         LDAA    #$80
         STAA    >ObdResponse,Z
         CLRA
-        LDAB    >Obd16F,Z
+        LDAB    >ObdTid41Result,Z
         TDE
         LDAB    >EgrMonResultMin
         BSET    >ObdFlags,Z,#$02                         ; bit 1: OBD reply uses the EGR minimum instead of the maximum (OBD request code)
@@ -4090,7 +4090,7 @@ L32AA6:
         LDAA    #$00
         STAA    >ObdResponse,Z
         CLRA
-        LDAB    >Obd16F,Z
+        LDAB    >ObdTid41Result,Z
         TDE
         LDAB    >EgrMonResultMax
         BCLR    >ObdFlags,Z,#$02                         ; bit 1: OBD reply uses the EGR minimum instead of the maximum (OBD request code)

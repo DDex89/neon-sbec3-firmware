@@ -108,7 +108,7 @@
   "6": "selects a branch in GearStateUpdate",
   "5": "knock enrichment on (KnockEnrichment, SparkHook)",
   "4": "selects a branch in FinishFuelPulse",
-  "3": "selects a branch in CatMonSwitchRatio",
+  "3": "selects a branch in the catalyst monitor (shared body of CatMonitorBank1/CatMonitorBank2)",
   "2": "alternative fuel event offset (FuelEventOffsetAlt)",
   "1": "alternative field control: ChargeControl2 instead of ChargeControl in the PIT code (FieldControlAlt)"
  },

@@ -331,21 +331,21 @@ Options032B:
 Options032C:
         dc.b    $02                                      ; Option byte: bit 0 turns on the stable-idle check of the idle rpm monitor (IdleRpmMonitor)
 ObdPidSupport1:
-        dc.b    $BE                                      ; OBD-II mode $01: first byte of the supported-PID bit map for PIDs $01-$20 (sent for PID $00)
+        dc.b    $BE                                      ; OBD-II mode $01: first byte of the supported-PID bit map for PIDs $01-$20 (sent for PID $00; bit 7 = PID $01)
 ObdPidSupport2:
         dc.b    $3E                                      ; Second byte of the supported-PID bit map $01-$20
 ObdPidSupport3:
         dc.b    $B8                                      ; Third byte of the supported-PID bit map $01-$20
 ObdPidSupport4:
-        dc.b    $00                                      ; Fourth byte of the supported-PID bit map $01-$20 (bit 0: PIDs $21-$40 follow)
+        dc.b    $00                                      ; Fourth byte of the mode $01 supported-PID bit map (bit 7 = PID $19 ... bit 4 = PID $1C ... bit 0 = PID $20; PID $20, when set, answers an empty map for $21-$40)
 ObdPidSupport5:
-        dc.b    $7E                                      ; First byte of the supported-PID bit map for PIDs $21-$40
+        dc.b    $7E                                      ; OBD-II mode $02 (freeze frame): first byte of the supported-PID bit map for PIDs $01-$20 (sent for mode $02 PID $00; bit 6 = PID $02, the code that stored the frame)
 ObdPidSupport6:
-        dc.b    $38                                      ; Second byte of the supported-PID bit map $21-$40
+        dc.b    $38                                      ; Second byte of the mode $02 supported-PID bit map $01-$20
 ObdPidSupport7:
-        dc.b    $00                                      ; Third byte of the supported-PID bit map $21-$40
+        dc.b    $00                                      ; Third byte of the mode $02 supported-PID bit map $01-$20
 ObdPidSupport8:
-        dc.b    $00                                      ; Fourth byte of the supported-PID bit map $21-$40
+        dc.b    $00                                      ; Fourth byte of the mode $02 supported-PID bit map $01-$20
 ObdMonitorByte:
         dc.b    $07                                      ; OBD-II monitor status: value sent in the second byte (ObdRespByte2)
 ObdMonitorMask:
@@ -5735,7 +5735,7 @@ ExpectedMap:
         dc.b    $01,$14,$CD,$AB,$04,$F0,$F0,$20,$07,$26,$25,$1A,$1C,$04,$02,$80
         dc.b    $40,$05,$05,$01,$03,$03,$86,$82,$86,$82,$02,$02
 O2MonTimeMin:
-        dc.b    $28                                      ; O2 sensor monitor at idle (O2IdleMonitor): time since start at or above this value
+        dc.b    $28                                      ; O2 response monitor (shared body of O2ResponseMonitorBank1/O2ResponseMonitorBank2): time since start at or above this value
 O2MonIdleTime:
         dc.b    $17                                      ; O2 sensor monitor at idle: idle time (O2MonIdleTimer) at or above this value
 O2MonPurgeOffTime:
@@ -5751,7 +5751,7 @@ O2MonTrimMax:
 O2MonRpmBand:
         dc.b    $03,$80                                  ; O2 sensor monitor at idle: engine rpm within the idle target plus or minus this value
 O2MonStableTime:
-        dc.b    $07                                      ; O2 sensor monitor at idle (O2IdleMonitor): stable-condition count (O2MonStableCount) at or above which the sensors are tested
+        dc.b    $07                                      ; O2 response monitor (shared body of O2ResponseMonitorBank1/O2ResponseMonitorBank2): stable-condition count (O2MonStableCount) at or above which the sensors are tested
         dc.b    $18
 O2MonRestartDelay:
         dc.b    $0D                                      ; O2 sensor monitor at idle: delay (O2MonRestartTimer) loaded when the test conditions start again
@@ -14473,7 +14473,7 @@ L09410:
         BCLR    >O2Bank2Flags,Z,#$C0
         BCLR    >O2InactiveFlags,Z,#$C0                  ; bit 7: bank 1 closed loop held open (O2 inactive, diagnostic hold or new-vehicle mileage under O2NewMileageOpenMax); bit 6: bank 2 closed loop held open (as bit 7)
         BCLR    >O2ResetFlags2,Z,#$3C                    ; bit 5: bank 1 short-term trim reset, memory change hold started (O2CellSelect, FuelCutControl); bit 4: bank 2 short-term trim reset (O2CellSelect, FuelCutControl); bit 3: bank 1 trim at or below PurgeLearnTrimMin during vapour learning (PurgeVaporLearn); bit 2: bank 2 trim at or below PurgeLearnTrimMin (PurgeVaporLearn)
-        BCLR    >O2ResetFlags,Z,#$F0                     ; bit 7: trim reset requested by O2MonitorB: it ORs its descriptor mask $80 (row +$34) in when the trim magnitude reaches O2MonTrimResetMin; ClosedLoopManager then loads O2TrimResetValue2 into the X trim block (the block bit 5 restores) and clears its counters; cleared with bits 6-4; bit 6: trim reset requested by O2IdleMonitor (descriptor mask $40, row +$34), as bit 7 for the Y trim block (the block bit 4 restores); bit 5: set with bit 4 at the end of each EGR monitor test (EgrMonReset, EgrFlowReport, EgrMonTest), when the O2 values at $027C and $0284 are copied back; read by ClosedLoopManager (closed-loop restart after the test, probably) (in 05293190AC: post-fuel-cut O2 check pending, sensor 1 (O2PostFuelCheck)); bit 4: set with bit 5 at the end of each EGR monitor test (EgrMonReset, EgrFlowReport, EgrMonTest), when the O2 values at $027C and $0284 are copied back; read by ClosedLoopManager (closed-loop restart after the test, probably) (in 05293190AC: post-fuel-cut O2 check pending, sensor 2 (O2PostFuelCheck))
+        BCLR    >O2ResetFlags,Z,#$F0                     ; bit 7: trim reset requested by O2ResponseMonitorBank1: it ORs its descriptor mask $80 (row +$34) in when the trim magnitude reaches O2MonTrimResetMin; ClosedLoopManager then loads O2TrimResetValue2 into the X trim block (the block bit 5 restores) and clears its counters; cleared with bits 6-4; bit 6: trim reset requested by O2ResponseMonitorBank2 (descriptor mask $40, row +$34), as bit 7 for the Y trim block (the block bit 4 restores); bit 5: set with bit 4 at the end of each EGR monitor test (EgrMonReset, EgrFlowReport, EgrMonTest), when the O2 values at $027C and $0284 are copied back; read by ClosedLoopManager (closed-loop restart after the test, probably) (in 05293190AC: post-fuel-cut O2 check pending, sensor 1 (O2PostFuelCheck)); bit 4: set with bit 5 at the end of each EGR monitor test (EgrMonReset, EgrFlowReport, EgrMonTest), when the O2 values at $027C and $0284 are copied back; read by ClosedLoopManager (closed-loop restart after the test, probably) (in 05293190AC: post-fuel-cut O2 check pending, sensor 2 (O2PostFuelCheck))
         RTS
 
 ;---------------------------------------------------------------------------------------------------

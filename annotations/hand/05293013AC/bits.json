@@ -236,14 +236,14 @@
   "4": "bank 1 state written with the byte (ClosedLoopManager); no bit instruction reads it in family B (in 05293190AC: bank 1 state read by ClosedLoopManager and O2DownEnable, byte writes only)"
  },
  "O2ResetFlags": {
-  "7": "trim reset requested by O2MonitorB: it ORs its descriptor mask $80 (row +$38) in when the trim magnitude reaches O2MonTrimResetMin; ClosedLoopManager then loads O2TrimResetValue2 into the X trim block (the block bit 5 restores) and clears its counters; cleared with bits 6-4",
-  "6": "trim reset requested by O2IdleMonitor (descriptor mask $40, row +$38), as bit 7 for the Y trim block (the block bit 4 restores)",
+  "7": "trim reset requested by O2ResponseMonitorBank1: it ORs its descriptor mask $80 (row +$38) in when the trim magnitude reaches O2MonTrimResetMin; ClosedLoopManager then loads O2TrimResetValue2 into the X trim block (the block bit 5 restores) and clears its counters; cleared with bits 6-4",
+  "6": "trim reset requested by O2ResponseMonitorBank2 (descriptor mask $40, row +$38), as bit 7 for the Y trim block (the block bit 4 restores)",
   "5": "set with bit 4 at the end of each EGR monitor test (EgrMonReset, EgrFlowReport, EgrMonTest), when the O2 values at $0296 and $029E are copied back; read by ClosedLoopManager (closed-loop restart after the test, probably) (in 05293190AC: post-fuel-cut O2 check pending, sensor 1 (O2PostFuelCheck))",
   "4": "set with bit 5 at the end of each EGR monitor test (EgrMonReset, EgrFlowReport, EgrMonTest), when the O2 values at $0296 and $029E are copied back; read by ClosedLoopManager (closed-loop restart after the test, probably) (in 05293190AC: post-fuel-cut O2 check pending, sensor 2 (O2PostFuelCheck))",
-  "3": "not used in family B: no instruction sets it (O2MonitorB and O2IdleMonitor OR in only their descriptor masks $80 and $40) and ClosedLoopManager tests only bits 7-4 (in 05293190AC: cold enrichment active when closed loop started (ClosedLoopManager))",
-  "2": "not used in family B: no instruction sets it (O2MonitorB and O2IdleMonitor OR in only their descriptor masks $80 and $40) and ClosedLoopManager tests only bits 7-4 (in 05293190AC: O2 hold count still rising (ClosedLoopTiming))",
-  "1": "not used in family B: no instruction sets it (O2MonitorB and O2IdleMonitor OR in only their descriptor masks $80 and $40) and ClosedLoopManager tests only bits 7-4 (in 05293190AC: restart closed-loop learning, bank 1 (O2LearnEnable))",
-  "0": "not used in family B: no instruction sets it (O2MonitorB and O2IdleMonitor OR in only their descriptor masks $80 and $40) and ClosedLoopManager tests only bits 7-4 (in 05293190AC: restart closed-loop learning, bank 2 (O2LearnEnable))"
+  "3": "not used in family B: no instruction sets it (O2ResponseMonitorBank1 and O2ResponseMonitorBank2 OR in only their descriptor masks $80 and $40) and ClosedLoopManager tests only bits 7-4 (in 05293190AC: cold enrichment active when closed loop started (ClosedLoopManager))",
+  "2": "not used in family B: no instruction sets it (O2ResponseMonitorBank1 and O2ResponseMonitorBank2 OR in only their descriptor masks $80 and $40) and ClosedLoopManager tests only bits 7-4 (in 05293190AC: O2 hold count still rising (ClosedLoopTiming))",
+  "1": "not used in family B: no instruction sets it (O2ResponseMonitorBank1 and O2ResponseMonitorBank2 OR in only their descriptor masks $80 and $40) and ClosedLoopManager tests only bits 7-4 (in 05293190AC: restart closed-loop learning, bank 1 (O2LearnEnable))",
+  "0": "not used in family B: no instruction sets it (O2ResponseMonitorBank1 and O2ResponseMonitorBank2 OR in only their descriptor masks $80 and $40) and ClosedLoopManager tests only bits 7-4 (in 05293190AC: restart closed-loop learning, bank 2 (O2LearnEnable))"
  },
  "ControlFlags943": {
   "7": "speed control solenoid output: SpeedCtlControl sets it with bit 6, sets it alone, or clears both; actuator test steps toggle it (05293190AC uses this bit for the torque converter lock-up output and bit 6 for speed control)",

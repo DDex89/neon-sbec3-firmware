@@ -294,29 +294,29 @@ ObdTid11Status   equ $0104        ; $F8104
 ObdTid11Result   equ $0105        ; $F8105
 ObdTid13Status   equ $0106        ; $F8106
 ObdTid13Result   equ $0107        ; $F8107
-EgrFlow16E       equ $0108        ; $F8108
+ObdTid31Status   equ $0108        ; $F8108
 ObdTid31Result   equ $0109        ; $F8109
-ObdRec154        equ $010A        ; $F810A
+ObdTid33Status   equ $010A        ; $F810A
 ObdTid33Result   equ $010B        ; $F810B
-ObdRec156        equ $010C        ; $F810C
+ObdTid19Status   equ $010C        ; $F810C
 ObdTid19Result   equ $010D        ; $F810D
-ObdRec158        equ $010E        ; $F810E
+ObdTid1BStatus   equ $010E        ; $F810E
 ObdTid1BResult   equ $010F        ; $F810F
-ObdRec15A        equ $0110        ; $F8110
+ObdTid39Status   equ $0110        ; $F8110
 ObdTid39Result   equ $0111        ; $F8111
-ObdRec15C        equ $0112        ; $F8112
+ObdTid3BStatus   equ $0112        ; $F8112
 ObdTid3BResult   equ $0113        ; $F8113
-ObdRec15E        equ $0114        ; $F8114
+ObdTid1AStatus   equ $0114        ; $F8114
 ObdTid1AResult   equ $0115        ; $F8115
-ObdRec160        equ $0116        ; $F8116
+ObdTid1CStatus   equ $0116        ; $F8116
 ObdTid1CResult   equ $0117        ; $F8117
 ObdTid21Status   equ $0118        ; $F8118
 ObdTid21Result   equ $0119        ; $F8119
-Obd168           equ $011A        ; $F811A
+ObdTid22Status   equ $011A        ; $F811A
 ObdTid22Result   equ $011B        ; $F811B
-ObdRec16A        equ $011C        ; $F811C
+ObdTid15Status   equ $011C        ; $F811C
 ObdTid15Result   equ $011D        ; $F811D
-ObdRec16C        equ $011E        ; $F811E
+ObdTid35Status   equ $011E        ; $F811E
 ObdTid35Result   equ $011F        ; $F811F
 ObdTid41Status   equ $0120        ; $F8120
 ObdTid41Result   equ $0121        ; $F8121
@@ -328,9 +328,9 @@ ObdTid53Status   equ $0126        ; $F8126
 PurgeFlow177     equ $0127        ; $F8127
 LdpResultFlags   equ $0129        ; $F8129
 LdpStrokeResult  equ $012A        ; $F812A
-ObdRec162        equ $012B        ; $F812B
+ObdTid3AStatus   equ $012B        ; $F812B
 ObdTid3AResult   equ $012C        ; $F812C
-ObdRec164        equ $012D        ; $F812D
+ObdTid3CStatus   equ $012D        ; $F812D
 ObdTid3CResult   equ $012E        ; $F812E
 Misfire62C       equ $012F        ; $F812F
 O2Update081      equ $0130        ; $F8130
@@ -981,8 +981,8 @@ LdpVacLowCount   equ $02C3        ; $F82C3
 LdpVacLowTotal   equ $02C4        ; $F82C4
 LdpCircuitCount  equ $02C5        ; $F82C5
 O2TestFlags      equ $02C6        ; $F82C6
-;                 bit 7: O2 idle monitor pass done this main loop pass (O2IdleMonitor, cleared by ObdMonitorMain)
-;                 bit 6: O2 idle monitor with the idle target raised (O2IdleMonitor)
+;                 bit 7: O2 response monitor pass done this main loop pass (shared body of O2ResponseMonitorBank1/O2ResponseMonitorBank2, cleared by ObdMonitorMain)
+;                 bit 6: O2 response monitor with the idle target raised (shared body of O2ResponseMonitorBank1/O2ResponseMonitorBank2)
 ;                 bit 5: bank 1 O2 learn cells ($803F-$804C on 04887050; other addresses here) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 4 when the learn cells are written again (05293190AC keeps this as O2ResetFlags bit 1, restart closed-loop learning)
 ;                 bit 4: bank 2 O2 learn cells ($8050-$805D on 04887050; other addresses here) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 5 when the learn cells are written again (05293190AC keeps this as O2ResetFlags bit 0, restart closed-loop learning; its O2TestFlags bit 4 is: O2 activity test running: heater/output switched (O2ActivityWarm))
 ;                 bit 3: previous state of bit 3 of O2Bank1Flags (O2Bank2Flags for bank 2), kept for edge counting: PurgeRampControl counts PurgeTrimCount on each rising edge (in 05293190AC: O2 activity test step bit (O2ActivityWarm))
@@ -1653,14 +1653,14 @@ O2ResetFlags2    equ $055B        ; $F855B
 ;                 bit 1: bank 1 cold trim reset (ClosedLoopTiming)
 ;                 bit 0: bank 2 cold trim reset (ClosedLoopTiming)
 O2ResetFlags     equ $055C        ; $F855C
-;                 bit 7: trim reset requested by O2MonitorB: it ORs its descriptor mask $80 (row +$38) in when the trim magnitude reaches O2MonTrimResetMin; ClosedLoopManager then loads O2TrimResetValue2 into the X trim block (the block bit 5 restores) and clears its counters; cleared with bits 6-4
-;                 bit 6: trim reset requested by O2IdleMonitor (descriptor mask $40, row +$38), as bit 7 for the Y trim block (the block bit 4 restores)
+;                 bit 7: trim reset requested by O2ResponseMonitorBank1: it ORs its descriptor mask $80 (row +$38) in when the trim magnitude reaches O2MonTrimResetMin; ClosedLoopManager then loads O2TrimResetValue2 into the X trim block (the block bit 5 restores) and clears its counters; cleared with bits 6-4
+;                 bit 6: trim reset requested by O2ResponseMonitorBank2 (descriptor mask $40, row +$38), as bit 7 for the Y trim block (the block bit 4 restores)
 ;                 bit 5: set with bit 4 at the end of each EGR monitor test (EgrMonReset, EgrFlowReport, EgrMonTest), when the O2 values at $0296 and $029E are copied back; read by ClosedLoopManager (closed-loop restart after the test, probably) (in 05293190AC: post-fuel-cut O2 check pending, sensor 1 (O2PostFuelCheck))
 ;                 bit 4: set with bit 5 at the end of each EGR monitor test (EgrMonReset, EgrFlowReport, EgrMonTest), when the O2 values at $0296 and $029E are copied back; read by ClosedLoopManager (closed-loop restart after the test, probably) (in 05293190AC: post-fuel-cut O2 check pending, sensor 2 (O2PostFuelCheck))
-;                 bit 3: not used in family B: no instruction sets it (O2MonitorB and O2IdleMonitor OR in only their descriptor masks $80 and $40) and ClosedLoopManager tests only bits 7-4 (in 05293190AC: cold enrichment active when closed loop started (ClosedLoopManager))
-;                 bit 2: not used in family B: no instruction sets it (O2MonitorB and O2IdleMonitor OR in only their descriptor masks $80 and $40) and ClosedLoopManager tests only bits 7-4 (in 05293190AC: O2 hold count still rising (ClosedLoopTiming))
-;                 bit 1: not used in family B: no instruction sets it (O2MonitorB and O2IdleMonitor OR in only their descriptor masks $80 and $40) and ClosedLoopManager tests only bits 7-4 (in 05293190AC: restart closed-loop learning, bank 1 (O2LearnEnable))
-;                 bit 0: not used in family B: no instruction sets it (O2MonitorB and O2IdleMonitor OR in only their descriptor masks $80 and $40) and ClosedLoopManager tests only bits 7-4 (in 05293190AC: restart closed-loop learning, bank 2 (O2LearnEnable))
+;                 bit 3: not used in family B: no instruction sets it (O2ResponseMonitorBank1 and O2ResponseMonitorBank2 OR in only their descriptor masks $80 and $40) and ClosedLoopManager tests only bits 7-4 (in 05293190AC: cold enrichment active when closed loop started (ClosedLoopManager))
+;                 bit 2: not used in family B: no instruction sets it (O2ResponseMonitorBank1 and O2ResponseMonitorBank2 OR in only their descriptor masks $80 and $40) and ClosedLoopManager tests only bits 7-4 (in 05293190AC: O2 hold count still rising (ClosedLoopTiming))
+;                 bit 1: not used in family B: no instruction sets it (O2ResponseMonitorBank1 and O2ResponseMonitorBank2 OR in only their descriptor masks $80 and $40) and ClosedLoopManager tests only bits 7-4 (in 05293190AC: restart closed-loop learning, bank 1 (O2LearnEnable))
+;                 bit 0: not used in family B: no instruction sets it (O2ResponseMonitorBank1 and O2ResponseMonitorBank2 OR in only their descriptor masks $80 and $40) and ClosedLoopManager tests only bits 7-4 (in 05293190AC: restart closed-loop learning, bank 2 (O2LearnEnable))
 FuelPulseFlags   equ $055D        ; $F855D
 ;                 bit 7: injector timers loaded for the current event (FuelEventCalc), probably
 ;                 bit 6: set in FuelEventCalc for event code $42, cleared for the others

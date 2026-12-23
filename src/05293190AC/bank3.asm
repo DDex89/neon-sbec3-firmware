@@ -4115,7 +4115,7 @@ L32A60:
         LDAB    >ObdTid21LimitAlt
         LBRA    L32AE0
 L32A6A:
-        BRCLR   >Obd168,Z,#$80,L32BC2
+        BRCLR   >ObdTid22Status,Z,#$80,L32BC2
         LDAA    #$00
         STAA    >ObdResponse,Z
         CLRA
@@ -4125,7 +4125,7 @@ L32A6A:
         BLS     L32A90
         CMPB    >ObdTid22LimitAlt
         BLS     L32A9A
-        BRCLR   >Obd168,Z,#$10,L32A9A
+        BRCLR   >ObdTid22Status,Z,#$10,L32A9A
 L32A90:
         CLRA
         LDAB    >ObdTid22Limit
@@ -4135,12 +4135,12 @@ L32A9A:
         LDAB    >ObdTid22LimitAlt
         LBRA    L32AE0
 L32AA4:
-        BRCLR   >EgrFlow16E,Z,#$80,L32BC2
+        BRCLR   >ObdTid41Status,Z,#$80,L32BC2
         BRSET   >ObdFlags,Z,#$02,L32ACA                  ; bit 1: OBD reply uses the EGR minimum instead of the maximum (OBD request code)
         LDAA    #$80
         STAA    >ObdResponse,Z
         CLRA
-        LDAB    >Obd16F,Z
+        LDAB    >ObdTid41Result,Z
         TDE
         LDAB    >EgrMonResultMin
         BSET    >ObdFlags,Z,#$02                         ; bit 1: OBD reply uses the EGR minimum instead of the maximum (OBD request code)
@@ -4149,7 +4149,7 @@ L32ACA:
         LDAA    #$00
         STAA    >ObdResponse,Z
         CLRA
-        LDAB    >Obd16F,Z
+        LDAB    >ObdTid41Result,Z
         TDE
         LDAB    >EgrMonResultMax
         BCLR    >ObdFlags,Z,#$02                         ; bit 1: OBD reply uses the EGR minimum instead of the maximum (OBD request code)
@@ -8613,11 +8613,11 @@ DiagDataList5:
 ; Lists of RAM addresses next to DiagDataList1-8, not referenced directly (same layout)
 ;---------------------------------------------------------------------------------------------------
 DiagDataList11:
-        dc.b    $01,$4E,$01,$50,$01,$52,$01,$54          ; ObdRec14E, ObdRec150, ObdRec152, ObdRec154
-        dc.b    $01,$56,$01,$58,$01,$5A,$01,$5C          ; ObdRec156, ObdRec158, ObdRec15A, ObdRec15C
-        dc.b    $01,$5E,$01,$60,$01,$62,$01,$64          ; ObdRec15E, ObdRec160, ObdRec162, ObdRec164
-        dc.b    $01,$66,$01,$68,$01,$6A,$01,$6C          ; ObdTid21Status, Obd168, ObdRec16A, ObdRec16C
-        dc.b    $01,$6E,$01,$70                          ; EgrFlow16E, LdpResultFlags
+        dc.b    $01,$4E,$01,$50,$01,$52,$01,$54          ; ObdTid11Status, ObdTid13Status, ObdTid31Status, ObdTid33Status
+        dc.b    $01,$56,$01,$58,$01,$5A,$01,$5C          ; ObdTid19Status, ObdTid1BStatus, ObdTid39Status, ObdTid3BStatus
+        dc.b    $01,$5E,$01,$60,$01,$62,$01,$64          ; ObdTid1AStatus, ObdTid1CStatus, ObdTid3AStatus, ObdTid3CStatus
+        dc.b    $01,$66,$01,$68,$01,$6A,$01,$6C          ; ObdTid21Status, ObdTid22Status, ObdTid15Status, ObdTid35Status
+        dc.b    $01,$6E,$01,$70                          ; ObdTid41Status, LdpResultFlags
 
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
 

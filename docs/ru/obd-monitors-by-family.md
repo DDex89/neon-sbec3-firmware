@@ -62,7 +62,7 @@
 | Подпрограмма | A, B, 05269854 | C | 256 КиБ |
 |---|---|---|---|
 | CatMonitorBank1/2 | да | - | - |
-| CatMonitorSetup, CatTempMonitor (модель температуры катализатора) | - | да | да |
+| CatMonitorBank1, CatTempMonitor (модель температуры катализатора) | - | да | да |
 | EgrMonitorTask | да | - | - |
 | EgrFlowMonitor | - | да | да |
 | EgrPositionMonitor (линейный EGR, P0404-P0406) | - | - | да |

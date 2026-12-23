@@ -90,7 +90,7 @@
   "1": "engine steady long enough to measure the cam/crank relation (MonSteadyTimeMin)"
  },
  "CatMonFlags": {
-  "7": "catalyst monitor conditions to be rechecked (CatMonitorSetup, CatMonSwitchRatio)",
+  "7": "catalyst monitor conditions to be rechecked (CatMonitorBank1, CatMonitorBank2)",
   "5": "catalyst monitor condition bit (CatMonConditions)",
   "4": "catalyst monitor condition bit (CatMonConditions)",
   "3": "catalyst monitor window met (CatMonConditions)",
@@ -910,8 +910,8 @@
   "0": "O2 switched (rich/lean change) since the last pass (O2SwitchState)"
  },
  "O2TestFlags": {
-  "7": "O2 idle monitor pass done this main loop pass (O2IdleMonitor, cleared by ObdMonitorMain)",
-  "6": "O2 idle monitor with the idle target raised (O2IdleMonitor)",
+  "7": "O2 response monitor pass done this main loop pass (shared body of O2ResponseMonitorBank1/O2ResponseMonitorBank2, cleared by ObdMonitorMain)",
+  "6": "O2 response monitor with the idle target raised (shared body of O2ResponseMonitorBank1/O2ResponseMonitorBank2)",
   "4": "O2 activity test running: heater/output switched (O2ActivityWarm)",
   "3": "O2 activity test step bit (O2ActivityWarm)",
   "2": "O2 activity test step bit (O2ActivityWarm)",
@@ -1031,7 +1031,7 @@
   "6": "selects a branch in GearStateUpdate",
   "5": "knock enrichment on (KnockEnrichment, SparkHook)",
   "4": "selects a branch in FinishFuelPulse",
-  "3": "selects a branch in CatMonSwitchRatio",
+  "3": "selects a branch in the catalyst monitor (shared body of CatMonitorBank1/CatMonitorBank2)",
   "2": "alternative fuel event offset (FuelEventOffsetAlt)",
   "1": "alternative field control: ChargeControl2 instead of ChargeControl in the PIT code (FieldControlAlt)"
  },

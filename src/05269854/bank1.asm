@@ -11631,26 +11631,26 @@ L17F28:
         dc.b    $25,$2C,$25,$53,$25,$55,$01,$40,$40,$40,$40,$10,$40,$04
 
 ;---------------------------------------------------------------------------------------------------
-; O2MonitorB ($17F98)
+; O2ResponseMonitorBank1 ($17F98)
 ; Called from: ObdRunMonitors
 ;---------------------------------------------------------------------------------------------------
-O2MonitorB:
+O2ResponseMonitorBank1:
         PSHM    X,Y,K
         LDY     #$7F2C
         BRA     L17FA6
 
 ;---------------------------------------------------------------------------------------------------
-; O2IdleMonitor ($17FA0)
+; O2ResponseMonitorBank2 ($17FA0)
 ; Called from: ObdRunMonitors
 ;---------------------------------------------------------------------------------------------------
-O2IdleMonitor:
+O2ResponseMonitorBank2:
         PSHM    X,Y,K
         LDY     #$7F62
 L17FA6:
         LDAB    #$01
         TBYK
-        BRSET   >O2TestFlags,Z,#$80,L17FF2               ; bit 7: O2 idle monitor pass done this main loop pass (O2IdleMonitor, cleared by ObdMonitorMain)
-        BSET    >O2TestFlags,Z,#$80                      ; bit 7: O2 idle monitor pass done this main loop pass (O2IdleMonitor, cleared by ObdMonitorMain)
+        BRSET   >O2TestFlags,Z,#$80,L17FF2               ; bit 7: O2 response monitor pass done this main loop pass (shared body of O2ResponseMonitorBank1/O2ResponseMonitorBank2, cleared by ObdMonitorMain)
+        BSET    >O2TestFlags,Z,#$80                      ; bit 7: O2 response monitor pass done this main loop pass (shared body of O2ResponseMonitorBank1/O2ResponseMonitorBank2, cleared by ObdMonitorMain)
         BRCLR   >MainLoopPhaseMask,Z,#$08,L17FD6         ; bit 3: one pass in 16 (about 191 ms)
         TST     >O2MonRestartTimer,Z
         BEQ     L17FC4
@@ -11749,12 +11749,12 @@ L180F4:
         LBNE    L1812C
 L180FC:
         BRSET   >IdleFlags,Z,#$40,L1810E                 ; bit 6: set and cleared by IdleRpmTarget, read by idle, closed-loop trim and purge test; meaning not settled
-        BRCLR   >O2TestFlags,Z,#$40,L18124               ; bit 6: O2 idle monitor with the idle target raised (O2IdleMonitor)
-        BCLR    >O2TestFlags,Z,#$40                      ; bit 6: O2 idle monitor with the idle target raised (O2IdleMonitor)
+        BRCLR   >O2TestFlags,Z,#$40,L18124               ; bit 6: O2 response monitor with the idle target raised (shared body of O2ResponseMonitorBank1/O2ResponseMonitorBank2)
+        BCLR    >O2TestFlags,Z,#$40                      ; bit 6: O2 response monitor with the idle target raised (shared body of O2ResponseMonitorBank1/O2ResponseMonitorBank2)
         BRA     L18118
 L1810E:
-        BRSET   >O2TestFlags,Z,#$40,L18124               ; bit 6: O2 idle monitor with the idle target raised (O2IdleMonitor)
-        BSET    >O2TestFlags,Z,#$40                      ; bit 6: O2 idle monitor with the idle target raised (O2IdleMonitor)
+        BRSET   >O2TestFlags,Z,#$40,L18124               ; bit 6: O2 response monitor with the idle target raised (shared body of O2ResponseMonitorBank1/O2ResponseMonitorBank2)
+        BSET    >O2TestFlags,Z,#$40                      ; bit 6: O2 response monitor with the idle target raised (shared body of O2ResponseMonitorBank1/O2ResponseMonitorBank2)
 L18118:
         LDAA    $2538
         STAA    >O2MonRestartTimer,Z
@@ -11946,7 +11946,7 @@ L182F6:
 
 ;---------------------------------------------------------------------------------------------------
 ; O2MonSampleCount ($182FA)
-; Called from: O2IdleMonitor
+; Called from: O2ResponseMonitorBank2
 ;---------------------------------------------------------------------------------------------------
 O2MonSampleCount:
         LDE     $001A,Y
@@ -11980,7 +11980,7 @@ L1832A:
 
 ;---------------------------------------------------------------------------------------------------
 ; O2MonDataUpdate ($18338)
-; Called from: O2IdleMonitor
+; Called from: O2ResponseMonitorBank2
 ;---------------------------------------------------------------------------------------------------
 O2MonDataUpdate:
         PSHM    X,K
@@ -12068,7 +12068,7 @@ L183DA:
 
 ;---------------------------------------------------------------------------------------------------
 ; O2MonData2Update ($183EC)
-; Called from: O2IdleMonitor, O2MonData2Step
+; Called from: O2ResponseMonitorBank2, O2MonData2Step
 ;---------------------------------------------------------------------------------------------------
 O2MonData2Update:
         LDAA    $2E,Y
@@ -12091,7 +12091,7 @@ L18418:
 
 ;---------------------------------------------------------------------------------------------------
 ; O2MonData2Step ($1841A)
-; Called from: O2IdleMonitor (2 calls)
+; Called from: O2ResponseMonitorBank2 (2 calls)
 ;---------------------------------------------------------------------------------------------------
 O2MonData2Step:
         LDE     $0000,Y
@@ -12386,11 +12386,11 @@ CatMonConditions:
         LBNE    L18840
         TST     >O2SlowDelay,Z
         LBNE    L18840
-        BRSET   >CatMonFlags,Z,#$80,L18768               ; bit 7: catalyst monitor conditions to be rechecked (CatMonitorSetup, CatMonSwitchRatio)
+        BRSET   >CatMonFlags,Z,#$80,L18768               ; bit 7: catalyst monitor conditions to be rechecked (CatMonitorBank1, CatMonitorBank2)
         LDAA    >CoolantTemp,Z
         CMPA    $25DE
         LBCS    L18840
-        BSET    >CatMonFlags,Z,#$80                      ; bit 7: catalyst monitor conditions to be rechecked (CatMonitorSetup, CatMonSwitchRatio)
+        BSET    >CatMonFlags,Z,#$80                      ; bit 7: catalyst monitor conditions to be rechecked (CatMonitorBank1, CatMonitorBank2)
 L18768:
         BRSET   >CatMonFlags,Z,#$40,L187A0
         BRCLR   >MainLoopPhaseMask,Z,#$10,L18840         ; bit 4: one pass in 32 (about 383 ms)
@@ -12452,7 +12452,7 @@ L18808:
         BSET    >CatMonFlags,Z,#$10                      ; bit 4: catalyst monitor condition bit (CatMonConditions)
         BRA     L18844
 L1882E:
-        BCLR    >CatMonFlags,Z,#$80                      ; bit 7: catalyst monitor conditions to be rechecked (CatMonitorSetup, CatMonSwitchRatio)
+        BCLR    >CatMonFlags,Z,#$80                      ; bit 7: catalyst monitor conditions to be rechecked (CatMonitorBank1, CatMonitorBank2)
 L18832:
         CLR     >CatMonDelay1,Z
         BSET    >CatMonFlags,Z,#$08                      ; bit 3: catalyst monitor window met (CatMonConditions)
@@ -21571,7 +21571,7 @@ L1F220:
         AIX     #$14
         LBRA    L1F182
 L1F226:
-        BCLR    >O2TestFlags,Z,#$80                      ; bit 7: O2 idle monitor pass done this main loop pass (O2IdleMonitor, cleared by ObdMonitorMain)
+        BCLR    >O2TestFlags,Z,#$80                      ; bit 7: O2 response monitor pass done this main loop pass (shared body of O2ResponseMonitorBank1/O2ResponseMonitorBank2, cleared by ObdMonitorMain)
         LBSR    ObdMonitorRecords
         LBSR    MisfireFaultRecord
         LBSR    ObdFaultAging
@@ -22586,10 +22586,10 @@ L1FAE8:
         JSR     CatMonitorBank2
         BRA     L1FB24
 L1FAEE:
-        JSR     O2MonitorB
+        JSR     O2ResponseMonitorBank1
         BRA     L1FB24
 L1FAF4:
-        JSR     O2IdleMonitor
+        JSR     O2ResponseMonitorBank2
         BRA     L1FB24
 L1FAFA:
         JSR     PurgeFlowTest

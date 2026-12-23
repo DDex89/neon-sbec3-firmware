@@ -65,7 +65,7 @@ initialization coverage. Runtime ownership of the range remains open.
 
 ## Idle oxygen monitor descriptor writes
 
-`O2IdleMonitor` and `O2MonitorB` select two descriptor rows in ROM bank 1.
+`O2ResponseMonitorBank2` and `O2ResponseMonitorBank1` select two descriptor rows in ROM bank 1.
 The shared code and four local helpers use their words as `E,Z` offsets
 from the stock $F8000 base. Both byte lanes were included for word stores.
 

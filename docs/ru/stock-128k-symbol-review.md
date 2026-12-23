@@ -238,8 +238,8 @@ IRQ и завершение полного кадра остаются откр�
   IoCtl12 bit 14, пока бит стоит. EgrMonFlags bit 1 запоминает неудачный результат монитора EGR на ездовой
   цикл (ни одна команда его не сбрасывает) и после завершения монитора оставляет $0270 bit 7. ControlFlags943
   bit 5 на B — тот же бит блокировки гидротрансформатора, что на A (тот же код TccLockupControl,
-  FanOutputControl и AcClutchSpark). O2ResetFlags bit 7/6 — сбросы коррекции, которые O2MonitorB и
-  O2IdleMonitor запрашивают масками своих дескрипторов; биты 3-0 на A/B не используются. Из текстов
+  FanOutputControl и AcClutchSpark). O2ResetFlags bit 7/6 — сбросы коррекции, которые O2ResponseMonitorBank1 и
+  O2ResponseMonitorBank2 запрашивают масками своих дескрипторов; биты 3-0 на A/B не используются. Из текстов
   ControlFlags943 bit 2 / ControlFlags944 bit 5 убрана повторённая фраза «QSPI driver bit».
   05269833AH (22.12.2026): $065B/$065C — ObdRec65B/Tcc65C, как в эталоне (TccMonitor проверяет и ставит
   $065C bit 7, а MonitorFlagsClear очищает оба байта тем же кодом; перенесённые имена

@@ -662,7 +662,7 @@ PurgeTestTrim2Start equ $01A1        ; $F81A1
 PurgeTestRamp    equ $01A2        ; $F81A2
 PurgeTestCommandStart equ $01A3        ; $F81A3
 CatMonFlags      equ $01A5        ; $F81A5
-;                 bit 7: catalyst monitor conditions to be rechecked (CatMonitorSetup, CatMonSwitchRatio)
+;                 bit 7: catalyst monitor conditions to be rechecked (CatMonitorBank1, CatMonitorBank2)
 ;                 bit 5: catalyst monitor condition bit (CatMonConditions)
 ;                 bit 4: catalyst monitor condition bit (CatMonConditions)
 ;                 bit 3: catalyst monitor window met (CatMonConditions)
@@ -897,8 +897,8 @@ LdpVacLowCount   equ $02A9        ; $F82A9
 LdpVacLowTotal   equ $02AA        ; $F82AA
 LdpCircuitCount  equ $02AB        ; $F82AB
 O2TestFlags      equ $02AC        ; $F82AC
-;                 bit 7: O2 idle monitor pass done this main loop pass (O2IdleMonitor, cleared by ObdMonitorMain)
-;                 bit 6: O2 idle monitor with the idle target raised (O2IdleMonitor)
+;                 bit 7: O2 response monitor pass done this main loop pass (shared body of O2ResponseMonitorBank1/O2ResponseMonitorBank2, cleared by ObdMonitorMain)
+;                 bit 6: O2 response monitor with the idle target raised (shared body of O2ResponseMonitorBank1/O2ResponseMonitorBank2)
 ;                 bit 4: O2 activity test running: heater/output switched (O2ActivityWarm)
 ;                 bit 3: O2 activity test step bit (O2ActivityWarm)
 ;                 bit 2: O2 activity test step bit (O2ActivityWarm)

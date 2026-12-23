@@ -461,40 +461,40 @@ FaultListInfo3   equ $014A        ; $F814A
 FaultListInfo2   equ $014B        ; $F814B
 FaultListInfo1   equ $014C        ; $F814C
 MilFaultCount    equ $014D        ; $F814D
-ObdRec14E        equ $014E        ; $F814E
-ObdRec14F        equ $014F        ; $F814F
-ObdRec150        equ $0150        ; $F8150
-ObdRec151        equ $0151        ; $F8151
-ObdRec152        equ $0152        ; $F8152
-ObdRec153        equ $0153        ; $F8153
-ObdRec154        equ $0154        ; $F8154
-ObdRec155        equ $0155        ; $F8155
-ObdRec156        equ $0156        ; $F8156
-ObdRec157        equ $0157        ; $F8157
-ObdRec158        equ $0158        ; $F8158
-ObdRec159        equ $0159        ; $F8159
-ObdRec15A        equ $015A        ; $F815A
-ObdRec15B        equ $015B        ; $F815B
-ObdRec15C        equ $015C        ; $F815C
-ObdRec15D        equ $015D        ; $F815D
-ObdRec15E        equ $015E        ; $F815E
-ObdRec15F        equ $015F        ; $F815F
-ObdRec160        equ $0160        ; $F8160
-ObdRec161        equ $0161        ; $F8161
-ObdRec162        equ $0162        ; $F8162
-ObdRec163        equ $0163        ; $F8163
-ObdRec164        equ $0164        ; $F8164
-ObdRec165        equ $0165        ; $F8165
+ObdTid11Status   equ $014E        ; $F814E
+ObdTid11Result   equ $014F        ; $F814F
+ObdTid13Status   equ $0150        ; $F8150
+ObdTid13Result   equ $0151        ; $F8151
+ObdTid31Status   equ $0152        ; $F8152
+ObdTid31Result   equ $0153        ; $F8153
+ObdTid33Status   equ $0154        ; $F8154
+ObdTid33Result   equ $0155        ; $F8155
+ObdTid19Status   equ $0156        ; $F8156
+ObdTid19Result   equ $0157        ; $F8157
+ObdTid1BStatus   equ $0158        ; $F8158
+ObdTid1BResult   equ $0159        ; $F8159
+ObdTid39Status   equ $015A        ; $F815A
+ObdTid39Result   equ $015B        ; $F815B
+ObdTid3BStatus   equ $015C        ; $F815C
+ObdTid3BResult   equ $015D        ; $F815D
+ObdTid1AStatus   equ $015E        ; $F815E
+ObdTid1AResult   equ $015F        ; $F815F
+ObdTid1CStatus   equ $0160        ; $F8160
+ObdTid1CResult   equ $0161        ; $F8161
+ObdTid3AStatus   equ $0162        ; $F8162
+ObdTid3AResult   equ $0163        ; $F8163
+ObdTid3CStatus   equ $0164        ; $F8164
+ObdTid3CResult   equ $0165        ; $F8165
 ObdTid21Status   equ $0166        ; $F8166
 ObdTid21Result   equ $0167        ; $F8167
-Obd168           equ $0168        ; $F8168
+ObdTid22Status   equ $0168        ; $F8168
 ObdTid22Result   equ $0169        ; $F8169
-ObdRec16A        equ $016A        ; $F816A
-ObdRec16B        equ $016B        ; $F816B
-ObdRec16C        equ $016C        ; $F816C
-ObdRec16D        equ $016D        ; $F816D
-EgrFlow16E       equ $016E        ; $F816E
-Obd16F           equ $016F        ; $F816F
+ObdTid15Status   equ $016A        ; $F816A
+ObdTid15Result   equ $016B        ; $F816B
+ObdTid35Status   equ $016C        ; $F816C
+ObdTid35Result   equ $016D        ; $F816D
+ObdTid41Status   equ $016E        ; $F816E
+ObdTid41Result   equ $016F        ; $F816F
 LdpResultFlags   equ $0170        ; $F8170
 LdpStrokeResult  equ $0171        ; $F8171
 PurgeFlow172     equ $0172        ; $F8172
@@ -1220,7 +1220,7 @@ O2Activity567    equ $0567        ; $F8567
 O2Switch568      equ $0568        ; $F8568
 O2Switch569      equ $0569        ; $F8569
 CatMonFlags      equ $056A        ; $F856A
-;                 bit 7: catalyst monitor conditions to be rechecked (CatMonitorSetup, CatMonSwitchRatio)
+;                 bit 7: catalyst monitor conditions to be rechecked (CatMonitorBank1, CatMonitorBank2)
 ;                 bit 5: catalyst monitor condition bit (CatMonConditions)
 ;                 bit 4: catalyst monitor condition bit (CatMonConditions)
 ;                 bit 3: catalyst monitor window met (CatMonConditions)
@@ -1554,8 +1554,8 @@ TccStableTimer   equ $0676        ; $F8676
 TccTestTimer     equ $0677        ; $F8677
 TccFailCount     equ $0678        ; $F8678
 O2TestFlags      equ $0679        ; $F8679
-;                 bit 7: O2 idle monitor pass done this main loop pass (O2IdleMonitor, cleared by ObdMonitorMain)
-;                 bit 6: O2 idle monitor with the idle target raised (O2IdleMonitor)
+;                 bit 7: O2 response monitor pass done this main loop pass (shared body of O2ResponseMonitorBank1/O2ResponseMonitorBank2, cleared by ObdMonitorMain)
+;                 bit 6: O2 response monitor with the idle target raised (shared body of O2ResponseMonitorBank1/O2ResponseMonitorBank2)
 ;                 bit 4: O2 activity test running: heater/output switched (O2ActivityWarm)
 ;                 bit 3: O2 activity test step bit (O2ActivityWarm)
 ;                 bit 2: O2 activity test step bit (O2ActivityWarm)

@@ -3271,7 +3271,7 @@
   },
   "2547": {
    "name": "O2MonTimeMin",
-   "desc": "O2 sensor monitor at idle (O2IdleMonitor): time since start at or above this value",
+   "desc": "O2 response monitor (shared body of O2ResponseMonitorBank1/O2ResponseMonitorBank2): time since start at or above this value",
    "category": "Diagnostics",
    "size": 1
   },
@@ -3289,7 +3289,7 @@
   },
   "2550": {
    "name": "O2MonStableTime",
-   "desc": "O2 sensor monitor at idle (O2IdleMonitor): stable-condition count (O2MonStableCount) at or above which the sensors are tested",
+   "desc": "O2 response monitor (shared body of O2ResponseMonitorBank1/O2ResponseMonitorBank2): stable-condition count (O2MonStableCount) at or above which the sensors are tested",
    "category": "Diagnostics",
    "size": 1
   },
@@ -3706,7 +3706,7 @@
   },
   "032F": {
    "name": "ObdPidSupport1",
-   "desc": "OBD-II mode $01: first byte of the supported-PID bit map for PIDs $01-$20 (sent for PID $00)",
+   "desc": "OBD-II mode $01: first byte of the supported-PID bit map for PIDs $01-$20 (sent for PID $00; bit 7 = PID $01)",
    "category": "Diagnostics",
    "size": 1
   },
@@ -3724,31 +3724,31 @@
   },
   "0332": {
    "name": "ObdPidSupport4",
-   "desc": "Fourth byte of the supported-PID bit map $01-$20 (bit 0: PIDs $21-$40 follow)",
+   "desc": "Fourth byte of the mode $01 supported-PID bit map (bit 7 = PID $19 ... bit 4 = PID $1C ... bit 0 = PID $20; PID $20, when set, answers an empty map for $21-$40)",
    "category": "Diagnostics",
    "size": 1
   },
   "0333": {
    "name": "ObdPidSupport5",
-   "desc": "First byte of the supported-PID bit map for PIDs $21-$40",
+   "desc": "OBD-II mode $02 (freeze frame): first byte of the supported-PID bit map for PIDs $01-$20 (sent for mode $02 PID $00; bit 6 = PID $02, the code that stored the frame)",
    "category": "Diagnostics",
    "size": 1
   },
   "0334": {
    "name": "ObdPidSupport6",
-   "desc": "Second byte of the supported-PID bit map $21-$40",
+   "desc": "Second byte of the mode $02 supported-PID bit map $01-$20",
    "category": "Diagnostics",
    "size": 1
   },
   "0335": {
    "name": "ObdPidSupport7",
-   "desc": "Third byte of the supported-PID bit map $21-$40",
+   "desc": "Third byte of the mode $02 supported-PID bit map $01-$20",
    "category": "Diagnostics",
    "size": 1
   },
   "0336": {
    "name": "ObdPidSupport8",
-   "desc": "Fourth byte of the supported-PID bit map $21-$40",
+   "desc": "Fourth byte of the mode $02 supported-PID bit map $01-$20",
    "category": "Diagnostics",
    "size": 1
   },

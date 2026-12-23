@@ -250,8 +250,8 @@
   "4": "Meaning unverified for family C.",
   "3": "P0137: per-cycle failure latch set by O2LowVoltMonitor, including on the first failure.",
   "2": "P0157: per-cycle failure latch set by O2LowVoltMonitor, including on the first failure.",
-  "1": "P0153: per-cycle failure latch set by CatMonSwitchRatio, including on the first failure.",
-  "0": "P0133: per-cycle failure latch set by CatMonSwitchRatio, including on the first failure."
+  "1": "P0153: per-cycle failure latch set by the catalyst monitor (shared body of CatMonitorBank1/CatMonitorBank2), including on the first failure.",
+  "0": "P0133: per-cycle failure latch set by the catalyst monitor (shared body of CatMonitorBank1/CatMonitorBank2), including on the first failure."
  },
  "Options0323": {
   "7": "engine/ignition variant (SparkEventCalc, StartInjectorPulse, KnockSample, GptRegisterCheck, SciSendByte)",
@@ -344,7 +344,7 @@
   "6": "selects a branch in GearStateUpdate",
   "5": "knock enrichment on (KnockEnrichment, SparkHook)",
   "4": "selects a branch in FinishFuelPulse",
-  "3": "selects a branch in CatMonSwitchRatio",
+  "3": "selects a branch in the catalyst monitor (shared body of CatMonitorBank1/CatMonitorBank2)",
   "2": "alternative fuel event offset (FuelEventOffsetAlt)",
   "1": "alternative field control: ChargeControl2 instead of ChargeControl in the PIT code (FieldControlAlt)"
  },

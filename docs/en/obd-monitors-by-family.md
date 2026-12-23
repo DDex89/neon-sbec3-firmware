@@ -59,7 +59,7 @@ a missing name can also mean the routine exists but was not named, so this list 
 | Routine | A, B, 05269854 | C | 256 KiB |
 |---|---|---|---|
 | CatMonitorBank1/2 | yes | - | - |
-| CatMonitorSetup, CatTempMonitor (catalyst temperature model) | - | yes | yes |
+| CatMonitorBank1, CatTempMonitor (catalyst temperature model) | - | yes | yes |
 | EgrMonitorTask | yes | - | - |
 | EgrFlowMonitor | - | yes | yes |
 | EgrPositionMonitor (linear EGR, P0404-P0406) | - | - | yes |

@@ -60,7 +60,7 @@ The five exact ROMs contain 37 direct calls to ObdFaultReport each, with 34 on 0
 
 | 05293190AC callers | Calls | Descriptor coverage |
 |---|---:|---|
-| O2ActivityWarm, O2DownCircuitCheck, O2DownResult, CatMonSwitchRatio | 9 | P0133, P0137, P0138, P0140, P0153, P0157, P0158, P0160 |
+| O2ActivityWarm, O2DownCircuitCheck, O2DownResult, CatMonitorBank2 | 9 | P0133, P0137, P0138, P0140, P0153, P0157, P0158, P0160 |
 | EgrPositionMonitor | 4 | P0404 |
 | TransMilRequest, BodyBusTimeout | 5 | P0700, P1698 |
 | FuelSenderMonitor, ThermostatMonitor, ThermostatWarmCheck | 9 | P0460, P0462, P0463, P1281, P0125 |

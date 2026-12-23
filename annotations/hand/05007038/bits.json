@@ -155,8 +155,8 @@
   "4": "P0500: per-cycle failure latch set by VssMonitor, including on the first failure."
  },
  "O2MonFlags": {
-  "0": "P0133: per-cycle failure latch set by CatMonSwitchRatio, including on the first failure.",
-  "1": "P0153: per-cycle failure latch set by CatMonSwitchRatio, including on the first failure.",
+  "0": "P0133: per-cycle failure latch set by the catalyst monitor (shared body of CatMonitorBank1/CatMonitorBank2), including on the first failure.",
+  "1": "P0153: per-cycle failure latch set by the catalyst monitor (shared body of CatMonitorBank1/CatMonitorBank2), including on the first failure.",
   "2": "P0157: per-cycle failure latch set by O2LowVoltMonitor, including on the first failure.",
   "3": "P0137: per-cycle failure latch set by O2LowVoltMonitor, including on the first failure.",
   "4": "Meaning unverified for family C.",

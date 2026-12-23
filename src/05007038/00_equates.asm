@@ -413,36 +413,36 @@ Nv187            equ $011C        ; $F811C
 Nv189            equ $011E        ; $F811E
 NvFlags18A       equ $011F        ; $F811F
 MilFaultCount    equ $0120        ; $F8120
-ObdRec14E        equ $0121        ; $F8121
-ObdRec14F        equ $0122        ; $F8122
-ObdRec150        equ $0123        ; $F8123
-ObdRec151        equ $0124        ; $F8124
-ObdRec152        equ $0125        ; $F8125
-ObdRec153        equ $0126        ; $F8126
-ObdRec154        equ $0127        ; $F8127
-ObdRec155        equ $0128        ; $F8128
-ObdRec156        equ $0129        ; $F8129
-ObdRec157        equ $012A        ; $F812A
-ObdRec158        equ $012B        ; $F812B
-ObdRec159        equ $012C        ; $F812C
-ObdRec15A        equ $012D        ; $F812D
-ObdRec15B        equ $012E        ; $F812E
-ObdRec15C        equ $012F        ; $F812F
-ObdRec15D        equ $0130        ; $F8130
-ObdRec15E        equ $0131        ; $F8131
-ObdRec15F        equ $0132        ; $F8132
-ObdRec160        equ $0133        ; $F8133
-ObdRec161        equ $0134        ; $F8134
+ObdTid11Status   equ $0121        ; $F8121
+ObdTid11Result   equ $0122        ; $F8122
+ObdTid13Status   equ $0123        ; $F8123
+ObdTid13Result   equ $0124        ; $F8124
+ObdTid31Status   equ $0125        ; $F8125
+ObdTid31Result   equ $0126        ; $F8126
+ObdTid33Status   equ $0127        ; $F8127
+ObdTid33Result   equ $0128        ; $F8128
+ObdTid19Status   equ $0129        ; $F8129
+ObdTid19Result   equ $012A        ; $F812A
+ObdTid1BStatus   equ $012B        ; $F812B
+ObdTid1BResult   equ $012C        ; $F812C
+ObdTid39Status   equ $012D        ; $F812D
+ObdTid39Result   equ $012E        ; $F812E
+ObdTid3BStatus   equ $012F        ; $F812F
+ObdTid3BResult   equ $0130        ; $F8130
+ObdTid1AStatus   equ $0131        ; $F8131
+ObdTid1AResult   equ $0132        ; $F8132
+ObdTid1CStatus   equ $0133        ; $F8133
+ObdTid1CResult   equ $0134        ; $F8134
 ObdTid21Status   equ $0135        ; $F8135
 ObdTid21Result   equ $0136        ; $F8136
-Obd168           equ $0137        ; $F8137
+ObdTid22Status   equ $0137        ; $F8137
 ObdTid22Result   equ $0138        ; $F8138
-ObdRec16A        equ $0139        ; $F8139
-ObdRec16B        equ $013A        ; $F813A
-ObdRec16C        equ $013B        ; $F813B
-ObdRec16D        equ $013C        ; $F813C
-EgrFlow16E       equ $013D        ; $F813D
-Obd16F           equ $013E        ; $F813E
+ObdTid15Status   equ $0139        ; $F8139
+ObdTid15Result   equ $013A        ; $F813A
+ObdTid35Status   equ $013B        ; $F813B
+ObdTid35Result   equ $013C        ; $F813C
+ObdTid41Status   equ $013D        ; $F813D
+ObdTid41Result   equ $013E        ; $F813E
 PurgeFlow172     equ $013F        ; $F813F
 PurgeFlow173     equ $0140        ; $F8140
 PurgeFlow174     equ $0141        ; $F8141
@@ -451,10 +451,10 @@ PurgeResultFlags equ $0143        ; $F8143
 PurgeFlow177     equ $0144        ; $F8144
 LdpResultFlags   equ $0146        ; $F8146
 LdpStrokeResult  equ $0147        ; $F8147
-ObdRec162        equ $0148        ; $F8148
-ObdRec163        equ $0149        ; $F8149
-ObdRec164        equ $014A        ; $F814A
-ObdRec165        equ $014B        ; $F814B
+ObdTid3AStatus   equ $0148        ; $F8148
+ObdTid3AResult   equ $0149        ; $F8149
+ObdTid3CStatus   equ $014A        ; $F814A
+ObdTid3CResult   equ $014B        ; $F814B
 FaultMem03       equ $0150        ; $F8150
 ;                 bit 7: fault row $17, no P-code
 ;                 bit 6: fault row $16, no P-code
@@ -1053,8 +1053,8 @@ FaultPendingWork2 equ $023D        ; $F823D
 SparkAdvanceSum  equ $023E        ; $F823E
 FinishFuel6D4    equ $023F        ; $F823F
 O2TestFlags      equ $0241        ; $F8241
-;                 bit 7: O2 idle monitor pass done this main loop pass (O2IdleMonitor, cleared by ObdMonitorMain)
-;                 bit 6: O2 idle monitor with the idle target raised (O2IdleMonitor)
+;                 bit 7: O2 response monitor pass done this main loop pass (shared body of O2ResponseMonitorBank1/O2ResponseMonitorBank2, cleared by ObdMonitorMain)
+;                 bit 6: O2 response monitor with the idle target raised (shared body of O2ResponseMonitorBank1/O2ResponseMonitorBank2)
 ;                 bit 4: O2 activity test running: heater/output switched (O2ActivityWarm)
 ;                 bit 3: O2 activity test step bit (O2ActivityWarm)
 ;                 bit 2: O2 activity test step bit (O2ActivityWarm)
@@ -1123,7 +1123,7 @@ FuelSys5AD       equ $0273        ; $F8273
 O2Switch568      equ $0274        ; $F8274
 O2Switch569      equ $0275        ; $F8275
 CatMonFlags      equ $0276        ; $F8276
-;                 bit 7: catalyst monitor conditions to be rechecked (CatMonitorSetup, CatMonSwitchRatio)
+;                 bit 7: catalyst monitor conditions to be rechecked (CatMonitorBank1, CatMonitorBank2)
 ;                 bit 5: catalyst monitor condition bit (CatMonConditions)
 ;                 bit 4: catalyst monitor condition bit (CatMonConditions)
 ;                 bit 3: catalyst monitor window met (CatMonConditions)
@@ -1240,8 +1240,8 @@ O2MonFlags       equ $02CF        ; $F82CF
 ;                 bit 4: Meaning unverified for family C.
 ;                 bit 3: P0137: per-cycle failure latch set by O2LowVoltMonitor, including on the first failure.
 ;                 bit 2: P0157: per-cycle failure latch set by O2LowVoltMonitor, including on the first failure.
-;                 bit 1: P0153: per-cycle failure latch set by CatMonSwitchRatio, including on the first failure.
-;                 bit 0: P0133: per-cycle failure latch set by CatMonSwitchRatio, including on the first failure.
+;                 bit 1: P0153: per-cycle failure latch set by the catalyst monitor (shared body of CatMonitorBank1/CatMonitorBank2), including on the first failure.
+;                 bit 0: P0133: per-cycle failure latch set by the catalyst monitor (shared body of CatMonitorBank1/CatMonitorBank2), including on the first failure.
 Tcc65C           equ $02D0        ; $F82D0
 IdleMonTimer     equ $02D1        ; $F82D1
 IdleMonFlags     equ $02D2        ; $F82D2

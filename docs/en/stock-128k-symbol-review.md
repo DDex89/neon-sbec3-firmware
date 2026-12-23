@@ -173,7 +173,7 @@ it (neon 3d8d8c2, 66102e9 and the family C commit after them):
   EGR monitor result for the drive cycle (no instruction clears it) and keeps $0270 bit 7 set after the
   monitor has finished. ControlFlags943 bit 5 on B is the same torque converter lock-up bit as on A (same
   TccLockupControl, FanOutputControl and AcClutchSpark code). O2ResetFlags bits 7/6 are the trim resets
-  that O2MonitorB and O2IdleMonitor request through their descriptor masks; bits 3-0 are not used on A/B.
+  that O2ResponseMonitorBank1 and O2ResponseMonitorBank2 request through their descriptor masks; bits 3-0 are not used on A/B.
   A duplicated "QSPI driver bit" phrase was removed from the ControlFlags943 bit 2 / ControlFlags944 bit 5
   texts.
   05269833AH (2026-12-22): $065B/$065C are ObdRec65B/Tcc65C as in the reference (TccMonitor tests and

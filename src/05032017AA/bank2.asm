@@ -9,37 +9,37 @@
 ; OBD monitor table read by ObdMonitorMain: per monitor the record offset, the status byte, the run period, the fault table row, three condition lists, and the result byte and bit
 ;---------------------------------------------------------------------------------------------------
 ObdMonitorTable:
-        dc.b    $00,$00,$00,$A2,$00,$40,$4A,$59,$39,$71 ; MonStatusCatBank1, P0420, run when MainLoopCounter & $00 = 0; conditions CondList3971, CondList39C2, CondList3A27; result Obd168 & $10
+        dc.b    $00,$00,$00,$A2,$00,$40,$4A,$59,$39,$71 ; MonStatusCatBank1, P0420, run when MainLoopCounter & $00 = 0; conditions CondList3971, CondList39C2, CondList3A27; result ObdTid22Status & $10
         dc.b    $39,$C2,$3A,$27,$00,$01,$01,$68,$00,$10
-        dc.b    $00,$06,$00,$A3,$00,$40,$4D,$01,$3A,$64 ; MonStatusCatBank2, P0432, run when MainLoopCounter & $00 = 0; conditions CondList3A64, CondList3AB5, CondList3B1A; result Obd168 & $10
+        dc.b    $00,$06,$00,$A3,$00,$40,$4D,$01,$3A,$64 ; MonStatusCatBank2, P0432, run when MainLoopCounter & $00 = 0; conditions CondList3A64, CondList3AB5, CondList3B1A; result ObdTid22Status & $10
         dc.b    $3A,$B5,$3B,$1A,$00,$01,$01,$68,$00,$10
-        dc.b    $00,$0C,$00,$A4,$00,$00,$49,$F5,$3B,$57 ; MonStatusO2Resp1, P0133, run when MainLoopCounter & $00 = 0; conditions CondList3B57, CondList3BBC, CondList3BF9; result Obd168 & $04
+        dc.b    $00,$0C,$00,$A4,$00,$00,$49,$F5,$3B,$57 ; MonStatusO2Resp1, P0133, run when MainLoopCounter & $00 = 0; conditions CondList3B57, CondList3BBC, CondList3BF9; result ObdTid22Status & $04
         dc.b    $3B,$BC,$3B,$F9,$00,$20,$01,$68,$00,$04
-        dc.b    $00,$12,$00,$A5,$00,$00,$4A,$BD,$3C,$22 ; MonStatusO2Resp2, P0153, run when MainLoopCounter & $00 = 0; conditions CondList3C22, CondList3C87, CondList3CC4; result Obd168 & $04
+        dc.b    $00,$12,$00,$A5,$00,$00,$4A,$BD,$3C,$22 ; MonStatusO2Resp2, P0153, run when MainLoopCounter & $00 = 0; conditions CondList3C22, CondList3C87, CondList3CC4; result ObdTid22Status & $04
         dc.b    $3C,$87,$3C,$C4,$00,$20,$01,$68,$00,$04
-        dc.b    $00,$18,$00,$AA,$00,$00,$01,$82,$3F,$79 ; MonStatusPurge, data $0182, run when MainLoopCounter & $00 = 0; conditions CondList3F79, CondList3FDE, CondList4043; result Obd168 & $20
+        dc.b    $00,$18,$00,$AA,$00,$00,$01,$82,$3F,$79 ; MonStatusPurge, data $0182, run when MainLoopCounter & $00 = 0; conditions CondList3F79, CondList3FDE, CondList4043; result ObdTid22Status & $20
         dc.b    $3F,$DE,$40,$43,$00,$04,$01,$68,$00,$20
-        dc.b    $00,$1E,$00,$AB,$00,$00,$47,$C5,$40,$80 ; MonStatusEgrFlow, P0401, run when MainLoopCounter & $00 = 0; conditions CondList4080, CondList40E5, CondList414A; result Obd168 & $02
+        dc.b    $00,$1E,$00,$AB,$00,$00,$47,$C5,$40,$80 ; MonStatusEgrFlow, P0401, run when MainLoopCounter & $00 = 0; conditions CondList4080, CondList40E5, CondList414A; result ObdTid22Status & $02
         dc.b    $40,$E5,$41,$4A,$00,$80,$01,$68,$00,$02
-        dc.b    $00,$24,$00,$B1,$00,$00,$01,$88,$45,$1A ; MonStatusLdp, data $0188, run when MainLoopCounter & $00 = 0; conditions CondList451A, CondList456B, CondList45BC; result Obd168 & $80
+        dc.b    $00,$24,$00,$B1,$00,$00,$01,$88,$45,$1A ; MonStatusLdp, data $0188, run when MainLoopCounter & $00 = 0; conditions CondList451A, CondList456B, CondList45BC; result ObdTid22Status & $80
         dc.b    $45,$6B,$45,$BC,$00,$04,$01,$68,$00,$80
-        dc.b    $00,$42,$00,$A6,$00,$00,$49,$FF,$3C,$ED ; MonStatusO2Sensor1, P0135, run when MainLoopCounter & $00 = 0; conditions CondList3CED, CondList3D2A, CondList3D67; result Obd168 & $00
+        dc.b    $00,$42,$00,$A6,$00,$00,$49,$FF,$3C,$ED ; MonStatusO2Sensor1, P0135, run when MainLoopCounter & $00 = 0; conditions CondList3CED, CondList3D2A, CondList3D67; result ObdTid22Status & $00
         dc.b    $3D,$2A,$3D,$67,$00,$40,$01,$68,$00,$00
-        dc.b    $00,$42,$00,$A7,$00,$00,$4A,$D1,$3D,$90 ; MonStatusO2Sensor2, P0155, run when MainLoopCounter & $00 = 0; conditions CondList3D90, CondList3DCD, CondList3E0A; result Obd168 & $00
+        dc.b    $00,$42,$00,$A7,$00,$00,$4A,$D1,$3D,$90 ; MonStatusO2Sensor2, P0155, run when MainLoopCounter & $00 = 0; conditions CondList3D90, CondList3DCD, CondList3E0A; result ObdTid22Status & $00
         dc.b    $3D,$CD,$3E,$0A,$00,$40,$01,$68,$00,$00
-        dc.b    $00,$42,$00,$A8,$00,$00,$4A,$13,$3E,$33 ; MonStatusO2Sensor3, P0141, run when MainLoopCounter & $00 = 0; conditions CondList3E33, CondList3E70, CondList3EAD; result Obd168 & $00
+        dc.b    $00,$42,$00,$A8,$00,$00,$4A,$13,$3E,$33 ; MonStatusO2Sensor3, P0141, run when MainLoopCounter & $00 = 0; conditions CondList3E33, CondList3E70, CondList3EAD; result ObdTid22Status & $00
         dc.b    $3E,$70,$3E,$AD,$00,$40,$01,$68,$00,$00
-        dc.b    $00,$42,$00,$A9,$00,$00,$4A,$DB,$3E,$D6 ; MonStatusO2Sensor4, P0161, run when MainLoopCounter & $00 = 0; conditions CondList3ED6, CondList3F13, CondList3F50; result Obd168 & $00
+        dc.b    $00,$42,$00,$A9,$00,$00,$4A,$DB,$3E,$D6 ; MonStatusO2Sensor4, P0161, run when MainLoopCounter & $00 = 0; conditions CondList3ED6, CondList3F13, CondList3F50; result ObdTid22Status & $00
         dc.b    $3F,$13,$3F,$50,$00,$40,$01,$68,$00,$00
         dc.b    $00,$2A,$00,$AD,$00,$9F,$4A,$9F,$42,$3E ; MonStatusFuelSysTooLean1, P0171, run when MainLoopCounter & $1F = 0; conditions CondList423E, CondList428F, CondList42CC; result $0140 & $08
         dc.b    $42,$8F,$42,$CC,$00,$00,$01,$40,$00,$08
         dc.b    $00,$30,$00,$AE,$00,$9F,$4A,$B3,$43,$AC ; MonStatusFuelSysTooLean2, P0174, run when MainLoopCounter & $1F = 0; conditions CondList43AC, CondList43FD, CondList443A; result FaultList6 & $08
         dc.b    $43,$FD,$44,$3A,$00,$00,$01,$48,$00,$08
-        dc.b    $00,$36,$00,$AF,$00,$9F,$4A,$95,$42,$F5 ; MonStatusFuelSysTooRich1, P0172, run when MainLoopCounter & $1F = 0; conditions CondList42F5, CondList4346, CondList4383; result ObdRec150 & $01
+        dc.b    $00,$36,$00,$AF,$00,$9F,$4A,$95,$42,$F5 ; MonStatusFuelSysTooRich1, P0172, run when MainLoopCounter & $1F = 0; conditions CondList42F5, CondList4346, CondList4383; result ObdTid13Status & $01
         dc.b    $43,$46,$43,$83,$00,$00,$01,$50,$00,$01
-        dc.b    $00,$3C,$00,$B0,$00,$9F,$4A,$A9,$44,$63 ; MonStatusFuelSysTooRich2, P0175, run when MainLoopCounter & $1F = 0; conditions CondList4463, CondList44B4, CondList44F1; result ObdRec158 & $01
+        dc.b    $00,$3C,$00,$B0,$00,$9F,$4A,$A9,$44,$63 ; MonStatusFuelSysTooRich2, P0175, run when MainLoopCounter & $1F = 0; conditions CondList4463, CondList44B4, CondList44F1; result ObdTid1BStatus & $01
         dc.b    $44,$B4,$44,$F1,$00,$00,$01,$58,$00,$01
-        dc.b    $00,$42,$00,$AC,$00,$C0,$01,$70,$41,$87 ; MonStatusMisfire, data LdpResultFlags, run when MainLoopCounter & $00 = 0; conditions CondList4187, CondList41D8, CondList4215; result ObdRec160 & $40
+        dc.b    $00,$42,$00,$AC,$00,$C0,$01,$70,$41,$87 ; MonStatusMisfire, data LdpResultFlags, run when MainLoopCounter & $00 = 0; conditions CondList4187, CondList41D8, CondList4215; result ObdTid1CStatus & $40
         dc.b    $41,$D8,$42,$15,$00,$00,$01,$60,$00,$40
 
         dc.b    $00,$B9,$00,$BA,$00,$BB,$00,$BC,$00,$BD,$00,$BE,$00,$BF,$00,$C0
@@ -132,7 +132,7 @@ L20252:
         AIX     #$14
         LBRA    L2019C
 L20258:
-        BCLR    >O2TestFlags,Z,#$80                      ; bit 7: O2 idle monitor pass done this main loop pass (O2IdleMonitor, cleared by ObdMonitorMain)
+        BCLR    >O2TestFlags,Z,#$80                      ; bit 7: O2 response monitor pass done this main loop pass (shared body of O2ResponseMonitorBank1/O2ResponseMonitorBank2, cleared by ObdMonitorMain)
         LBSR    ObdMonitorRecords
         LBSR    MisfireFaultRecord
         LBSR    ObdFaultAging
@@ -149,16 +149,16 @@ ObdRunMonitors:
         LDY     $00,X
         JMP     $2027A,Y
 JumpTable_2027A:
-        JSR     CatMonitorSetup
+        JSR     CatMonitorBank1
         BRA     L202BC
 L20280:
-        JSR     CatMonSwitchRatio
+        JSR     CatMonitorBank2
         BRA     L202BC
 L20286:
-        JSR     O2MonitorB
+        JSR     O2ResponseMonitorBank1
         BRA     L202BC
 L2028C:
-        JSR     O2IdleMonitor
+        JSR     O2ResponseMonitorBank2
         BRA     L202BC
 L20292:
         JSR     PurgeFlowTest
@@ -909,44 +909,44 @@ ObdClearCodes:
         CLR     <MonStatusFuelSysTooRich1,Z
         CLR     <MonStatusFuelSysTooRich2,Z
         LBSR    ObdRecordFlags
-        CLR     >ObdRec14F,Z
-        CLR     >ObdRec151,Z
-        CLR     >ObdRec153,Z
-        CLR     >ObdRec155,Z
-        CLR     >ObdRec157,Z
-        CLR     >ObdRec159,Z
-        CLR     >ObdRec15B,Z
-        CLR     >ObdRec15D,Z
-        CLR     >ObdRec15F,Z
-        CLR     >ObdRec161,Z
-        CLR     >ObdRec163,Z
-        CLR     >ObdRec165,Z
+        CLR     >ObdTid11Result,Z
+        CLR     >ObdTid13Result,Z
+        CLR     >ObdTid31Result,Z
+        CLR     >ObdTid33Result,Z
+        CLR     >ObdTid19Result,Z
+        CLR     >ObdTid1BResult,Z
+        CLR     >ObdTid39Result,Z
+        CLR     >ObdTid3BResult,Z
+        CLR     >ObdTid1AResult,Z
+        CLR     >ObdTid1CResult,Z
+        CLR     >ObdTid3AResult,Z
+        CLR     >ObdTid3CResult,Z
         CLR     >ObdTid21Result,Z
         CLR     >ObdTid22Result,Z
-        CLR     >ObdRec16B,Z
-        CLR     >ObdRec16D,Z
-        CLR     >Obd16F,Z
+        CLR     >ObdTid15Result,Z
+        CLR     >ObdTid35Result,Z
+        CLR     >ObdTid41Result,Z
         CLR     >PurgeFlow173,Z
         CLR     >PurgeFlow175,Z
         CLRW    >PurgeFlow177,Z
         CLR     >LdpStrokeResult,Z
-        CLR     >ObdRec14E,Z
-        CLR     >ObdRec150,Z
-        CLR     >ObdRec152,Z
-        CLR     >ObdRec154,Z
-        CLR     >ObdRec156,Z
-        CLR     >ObdRec158,Z
-        CLR     >ObdRec15A,Z
-        CLR     >ObdRec15C,Z
-        CLR     >ObdRec15E,Z
-        CLR     >ObdRec160,Z
-        CLR     >ObdRec162,Z
-        CLR     >ObdRec164,Z
+        CLR     >ObdTid11Status,Z
+        CLR     >ObdTid13Status,Z
+        CLR     >ObdTid31Status,Z
+        CLR     >ObdTid33Status,Z
+        CLR     >ObdTid19Status,Z
+        CLR     >ObdTid1BStatus,Z
+        CLR     >ObdTid39Status,Z
+        CLR     >ObdTid3BStatus,Z
+        CLR     >ObdTid1AStatus,Z
+        CLR     >ObdTid1CStatus,Z
+        CLR     >ObdTid3AStatus,Z
+        CLR     >ObdTid3CStatus,Z
         CLR     >ObdTid21Status,Z
-        CLR     >Obd168,Z
-        CLR     >ObdRec16A,Z
-        CLR     >ObdRec16C,Z
-        CLR     >EgrFlow16E,Z
+        CLR     >ObdTid22Status,Z
+        CLR     >ObdTid15Status,Z
+        CLR     >ObdTid35Status,Z
+        CLR     >ObdTid41Status,Z
         CLR     >PurgeFlow172,Z
         CLR     >PurgeFlow174,Z
         CLR     >PurgeResultFlags,Z
@@ -6555,15 +6555,15 @@ L25256:
         BSET    >EgrMonFlags,Z,#$48                      ; bit 6: EGR flow monitor failed (fail count reached EgrMonFailCount); bit 3: EGR flow monitor result available (set with bit 7 or bit 6)
         BSET    <MonStatusEgrFlow,Z,#$48
 L2526C:
-        STAA    >Obd16F,Z
-        LDAA    >EgrFlow16E,Z
+        STAA    >ObdTid41Result,Z
+        LDAA    >ObdTid41Status,Z
         ANDA    #$20
         LSRA
         ORAA    #$80
         BRSET   >EgrMonFlags,Z,#$80,L25282               ; bit 7: EGR flow monitor passed (result at or below EgrMonResultMax)
         ORAA    #$20
 L25282:
-        STAA    >EgrFlow16E,Z
+        STAA    >ObdTid41Status,Z
         BRCLR   >MonStatusEgrFlow,Z,#$08,L25292
         BRSET   >DiagStatusFlags,Z,#$02,L25296           ; bit 1: current OBD monitor descriptor condition list at +$0C failed when evaluated (ObdMonitorMain)
 L25292:
@@ -8343,12 +8343,12 @@ L2815C:
         dc.b    $4D,$79,$10,$10,$80,$08,$01,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; CatMonitorSetup ($2819A)
+; CatMonitorBank1 ($2819A)
 ; Called from: ObdRunMonitors
 ;---------------------------------------------------------------------------------------------------
-CatMonitorSetup:
+CatMonitorBank1:
         JSR     CatMonConditions
-        BSET    >CatMonFlags,Z,#$80                      ; bit 7: catalyst monitor conditions to be rechecked (CatMonitorSetup, CatMonSwitchRatio)
+        BSET    >CatMonFlags,Z,#$80                      ; bit 7: catalyst monitor conditions to be rechecked (CatMonitorBank1, CatMonitorBank2)
         LDY     #$8162
         JMP     L281F4
         dc.b    $05,$79,$01,$15,$01,$16,$01,$17,$01,$18,$01,$19,$05,$75,$05,$77
@@ -8357,14 +8357,14 @@ CatMonitorSetup:
         dc.b    $4D,$83,$08,$20,$40,$04,$02,$FF
 
 ;---------------------------------------------------------------------------------------------------
-; CatMonSwitchRatio ($281E2)
+; CatMonitorBank2 ($281E2)
 ; Called from: ObdRunMonitors
 ;---------------------------------------------------------------------------------------------------
-CatMonSwitchRatio:
-        BRSET   >CatMonFlags,Z,#$80,L281EC               ; bit 7: catalyst monitor conditions to be rechecked (CatMonitorSetup, CatMonSwitchRatio)
+CatMonitorBank2:
+        BRSET   >CatMonFlags,Z,#$80,L281EC               ; bit 7: catalyst monitor conditions to be rechecked (CatMonitorBank1, CatMonitorBank2)
         JSR     CatMonConditions
 L281EC:
-        BCLR    >CatMonFlags,Z,#$80                      ; bit 7: catalyst monitor conditions to be rechecked (CatMonitorSetup, CatMonSwitchRatio)
+        BCLR    >CatMonFlags,Z,#$80                      ; bit 7: catalyst monitor conditions to be rechecked (CatMonitorBank1, CatMonitorBank2)
         LDY     #$81AA
 L281F4:
         CLRB
@@ -8400,7 +8400,7 @@ L281F4:
         LDE     $0022,Y
         LDAB    E,Z
         ANDB    #$F3
-        BRCLR   >Options0338,#$08,L28272                 ; bit 3: selects a branch in CatMonSwitchRatio
+        BRCLR   >Options0338,#$08,L28272                 ; bit 3: selects a branch in the catalyst monitor (shared body of CatMonitorBank1/CatMonitorBank2)
         LDE     $0002,Y
         LDAA    E,Z
         CMPA    >CatMonRetestRatioMax
@@ -8657,7 +8657,7 @@ L28478:
         CMPA    >CatMonRatioJumpCount
         BHI     L284FA
         STAA    E,Z
-        BRCLR   >Options0338,#$08,L284E8                 ; bit 3: selects a branch in CatMonSwitchRatio
+        BRCLR   >Options0338,#$08,L284E8                 ; bit 3: selects a branch in the catalyst monitor (shared body of CatMonitorBank1/CatMonitorBank2)
         LDE     $0022,Y
         LDAB    E,Z
         BITB    #$04
@@ -8762,7 +8762,7 @@ L285C8:
 
 ;---------------------------------------------------------------------------------------------------
 ; CatMonConditions ($285CA)
-; Called from: CatMonitorSetup, CatMonSwitchRatio
+; Called from: CatMonitorBank1, CatMonitorBank2
 ;---------------------------------------------------------------------------------------------------
 CatMonConditions:
         BRCLR   >EngineStateFlags,Z,#$80,L286D8          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
@@ -8850,7 +8850,7 @@ L286E0:
 
 ;---------------------------------------------------------------------------------------------------
 ; AddSignedClamp ($286E2)
-; Called from: CatMonSwitchRatio (2 calls)
+; Called from: CatMonitorBank2 (2 calls)
 ;---------------------------------------------------------------------------------------------------
 AddSignedClamp:
         ADDD    <Scratch0,Z
@@ -8873,26 +8873,26 @@ L286F0:
         dc.b    $56,$18,$56,$13,$01,$40,$40,$40,$40,$10,$40,$04,$04,$01,$40,$10
 
 ;---------------------------------------------------------------------------------------------------
-; O2MonitorB ($28772)
+; O2ResponseMonitorBank1 ($28772)
 ; Called from: ObdRunMonitors
 ;---------------------------------------------------------------------------------------------------
-O2MonitorB:
+O2ResponseMonitorBank1:
         PSHM    X,Y,K
         LDY     #$86F2
         BRA     L28780
 
 ;---------------------------------------------------------------------------------------------------
-; O2IdleMonitor ($2877A)
+; O2ResponseMonitorBank2 ($2877A)
 ; Called from: ObdRunMonitors
 ;---------------------------------------------------------------------------------------------------
-O2IdleMonitor:
+O2ResponseMonitorBank2:
         PSHM    X,Y,K
         LDY     #$8732
 L28780:
         LDAB    #$02
         TBYK
-        BRSET   >O2TestFlags,Z,#$80,L287D2               ; bit 7: O2 idle monitor pass done this main loop pass (O2IdleMonitor, cleared by ObdMonitorMain)
-        BSET    >O2TestFlags,Z,#$80                      ; bit 7: O2 idle monitor pass done this main loop pass (O2IdleMonitor, cleared by ObdMonitorMain)
+        BRSET   >O2TestFlags,Z,#$80,L287D2               ; bit 7: O2 response monitor pass done this main loop pass (shared body of O2ResponseMonitorBank1/O2ResponseMonitorBank2, cleared by ObdMonitorMain)
+        BSET    >O2TestFlags,Z,#$80                      ; bit 7: O2 response monitor pass done this main loop pass (shared body of O2ResponseMonitorBank1/O2ResponseMonitorBank2, cleared by ObdMonitorMain)
         BRCLR   >MainLoopPhaseMask,Z,#$08,L287B6         ; bit 3: one pass in 16 (about 191 ms)
         TST     >O2MonRestartTimer,Z
         BEQ     L2879E
@@ -8996,12 +8996,12 @@ L288E4:
         LBNE    L2891C
 L288EC:
         BRSET   >IdleFlags,Z,#$40,L288FE                 ; bit 6: set and cleared by IdleRpmTarget, read by idle, closed-loop trim and purge test; meaning not settled
-        BRCLR   >O2TestFlags,Z,#$40,L28914               ; bit 6: O2 idle monitor with the idle target raised (O2IdleMonitor)
-        BCLR    >O2TestFlags,Z,#$40                      ; bit 6: O2 idle monitor with the idle target raised (O2IdleMonitor)
+        BRCLR   >O2TestFlags,Z,#$40,L28914               ; bit 6: O2 response monitor with the idle target raised (shared body of O2ResponseMonitorBank1/O2ResponseMonitorBank2)
+        BCLR    >O2TestFlags,Z,#$40                      ; bit 6: O2 response monitor with the idle target raised (shared body of O2ResponseMonitorBank1/O2ResponseMonitorBank2)
         BRA     L28908
 L288FE:
-        BRSET   >O2TestFlags,Z,#$40,L28914               ; bit 6: O2 idle monitor with the idle target raised (O2IdleMonitor)
-        BSET    >O2TestFlags,Z,#$40                      ; bit 6: O2 idle monitor with the idle target raised (O2IdleMonitor)
+        BRSET   >O2TestFlags,Z,#$40,L28914               ; bit 6: O2 response monitor with the idle target raised (shared body of O2ResponseMonitorBank1/O2ResponseMonitorBank2)
+        BSET    >O2TestFlags,Z,#$40                      ; bit 6: O2 response monitor with the idle target raised (shared body of O2ResponseMonitorBank1/O2ResponseMonitorBank2)
 L28908:
         LDAA    >O2MonRestartDelay
         STAA    >O2MonRestartTimer,Z
@@ -9181,7 +9181,7 @@ L28AD6:
 
 ;---------------------------------------------------------------------------------------------------
 ; O2MonSampleCount ($28ADA)
-; Called from: O2IdleMonitor
+; Called from: O2ResponseMonitorBank2
 ;---------------------------------------------------------------------------------------------------
 O2MonSampleCount:
         LDE     $0026,Y
@@ -9230,7 +9230,7 @@ L28B34:
 
 ;---------------------------------------------------------------------------------------------------
 ; O2MonDataUpdate ($28B36)
-; Called from: O2IdleMonitor
+; Called from: O2ResponseMonitorBank2
 ;---------------------------------------------------------------------------------------------------
 O2MonDataUpdate:
         PSHM    X,K
@@ -9325,7 +9325,7 @@ L28BF6:
 
 ;---------------------------------------------------------------------------------------------------
 ; O2MonData2Update ($28C08)
-; Called from: O2IdleMonitor, O2MonData2Step
+; Called from: O2ResponseMonitorBank2, O2MonData2Step
 ;---------------------------------------------------------------------------------------------------
 O2MonData2Update:
         LDAA    $34,Y
@@ -9405,7 +9405,7 @@ L28CAE:
 
 ;---------------------------------------------------------------------------------------------------
 ; O2MonData2Step ($28CB6)
-; Called from: O2IdleMonitor
+; Called from: O2ResponseMonitorBank2
 ;---------------------------------------------------------------------------------------------------
 O2MonData2Step:
         LDE     $0000,Y

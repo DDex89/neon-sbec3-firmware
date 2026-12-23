@@ -360,21 +360,21 @@ Options0340:
         dc.b    $9F                                      ; Option byte (global configuration); bits used are listed with their names where known
         dc.b    $00
 ObdPidSupport1:
-        dc.b    $BE                                      ; OBD-II mode $01: first byte of the supported-PID bit map for PIDs $01-$20 (sent for PID $00)
+        dc.b    $BE                                      ; OBD-II mode $01: first byte of the supported-PID bit map for PIDs $01-$20 (sent for PID $00; bit 7 = PID $01)
 ObdPidSupport2:
         dc.b    $3E                                      ; Second byte of the supported-PID bit map $01-$20
 ObdPidSupport3:
         dc.b    $B8                                      ; Third byte of the supported-PID bit map $01-$20
 ObdPidSupport4:
-        dc.b    $10                                      ; Fourth byte of the supported-PID bit map $01-$20 (bit 0: PIDs $21-$40 follow)
+        dc.b    $10                                      ; Fourth byte of the mode $01 supported-PID bit map (bit 7 = PID $19 ... bit 4 = PID $1C ... bit 0 = PID $20; PID $20, when set, answers an empty map for $21-$40)
 ObdPidSupport5:
-        dc.b    $7E                                      ; First byte of the supported-PID bit map for PIDs $21-$40
+        dc.b    $7E                                      ; OBD-II mode $02 (freeze frame): first byte of the supported-PID bit map for PIDs $01-$20 (sent for mode $02 PID $00; bit 6 = PID $02, the code that stored the frame)
 ObdPidSupport6:
-        dc.b    $38                                      ; Second byte of the supported-PID bit map $21-$40
+        dc.b    $38                                      ; Second byte of the mode $02 supported-PID bit map $01-$20
 ObdPidSupport7:
-        dc.b    $00                                      ; Third byte of the supported-PID bit map $21-$40
+        dc.b    $00                                      ; Third byte of the mode $02 supported-PID bit map $01-$20
 ObdPidSupport8:
-        dc.b    $00                                      ; Fourth byte of the supported-PID bit map $21-$40
+        dc.b    $00                                      ; Fourth byte of the mode $02 supported-PID bit map $01-$20
 ObdMonitorByte:
         dc.b    $07                                      ; OBD-II monitor status: value sent in the second byte (ObdRespByte2)
 ObdMonitorMask:
@@ -8010,7 +8010,7 @@ FuelSysLimitScale2:
         dc.b    15,0, 30,64, 50,128, 85,192, 255,255     ; x, y
 
 O2MonTimeMin:
-        dc.b    $41                                      ; O2 sensor monitor at idle (O2IdleMonitor): time since start at or above this value
+        dc.b    $41                                      ; O2 response monitor (shared body of O2ResponseMonitorBank1/O2ResponseMonitorBank2): time since start at or above this value
 O2MonCoolantMin:
         dc.b    $C7                                      ; O2 sensor monitor at idle: coolant at or above this value
 O2MonSpeedMax:
@@ -8024,7 +8024,7 @@ O2MonTrimMax:
 O2MonTrimMin:
         dc.b    $85                                      ; O2 sensor monitor at idle: short-term trim at or above this value
 O2MonStableTime:
-        dc.b    $08                                      ; O2 sensor monitor at idle (O2IdleMonitor): stable-condition count (O2MonStableCount) at or above which the sensors are tested
+        dc.b    $08                                      ; O2 response monitor (shared body of O2ResponseMonitorBank1/O2ResponseMonitorBank2): stable-condition count (O2MonStableCount) at or above which the sensors are tested
 O2MonRestartDelay:
         dc.b    $08                                      ; O2 sensor monitor at idle: delay (O2MonRestartTimer) loaded when the test conditions start again
 O2MonSensorReadyMin:
@@ -8128,7 +8128,7 @@ CatMonUpRichLevel:
 CatMonUpLeanLevel:
         dc.b    $89                                      ; Catalyst monitor: upstream O2 level above which a lean upstream reading turns rich (counted as a switch)
 O2SwitchLean:
-        dc.b    $15                                      ; Catalyst/O2 switch analysis (CatMonSwitchRatio): raw O2 below this value counts as lean (one direction)
+        dc.b    $15                                      ; Catalyst monitor (shared body of CatMonitorBank1/CatMonitorBank2): raw O2 below this value counts as lean (one direction)
 O2SwitchRich:
         dc.b    $26                                      ; Catalyst/O2 switch analysis: raw O2 above this value counts as rich
 CatMonUpSwitchMin:
@@ -8150,7 +8150,7 @@ ObdTid22Limit:
 ObdTid22LimitAlt:
         dc.b    $00                                      ; OBD-II mode $06 test $22: second limit, as ObdTid21LimitAlt
 CatMonRetestRatioMax:
-        dc.b    $FF                                      ; Catalyst monitor (CatMonSwitchRatio, Options0338 bit 3): previous switch ratio below this value (or a pending recheck) selects the second switch levels
+        dc.b    $FF                                      ; Catalyst monitor (shared body of CatMonitorBank1/CatMonitorBank2, Options0338 bit 3): previous switch ratio below this value (or a pending recheck) selects the second switch levels
 O2SwitchLean2:
         dc.b    $15                                      ; As O2SwitchLean for the other direction
 O2SwitchRich2:
