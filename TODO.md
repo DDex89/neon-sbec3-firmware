@@ -64,8 +64,10 @@ cross-project documentation audit that stays there.
   mode 5 O2 test results of A/05269854, and the transmission bus fault code and MIL request state.
   Also the VSS input-capture state (Isr_GPT_IC3). In routines shared with 05293190AC, reference RAM
   names were carried where the aligned code agrees at least twice with one name (A 35, 05269854 39,
-  B 38, C 18; I/O registers excluded). Unnamed RAM left (below $0800): 142 on A, 174 on B,
-  111 on C, 200 on 05269854.
+  B 38, C 18; I/O registers excluded). Also the purge flow test of A/B/05269854 (PurgeFlowTest,
+  PurgeTestRampUp/Down, PurgeCellTrimFilter, PurgeRampControl): test state and fail count, start
+  values, filtered trims, test ramp, 16 RAM bytes and 25 constants. Unnamed RAM left (below $0800):
+  126 on A, 157 on B, 111 on C, 184 on 05269854.
 
 ## 05269854 (1996 PL SOHC ATX)
 

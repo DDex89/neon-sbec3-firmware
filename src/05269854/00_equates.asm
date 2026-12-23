@@ -494,8 +494,27 @@ CalcEngine577    equ $0184        ; $F8184
 FuelSysCount3    equ $0185        ; $F8185
 FuelSysTooLeanCount2 equ $0186        ; $F8186
 O2MemChangeHold2 equ $0187        ; $F8187
-PurgeFlow5B4     equ $019A        ; $F819A
-O2Activity545    equ $01A2        ; $F81A2
+PurgeTestSparkStart equ $0197        ; $F8197
+PurgeTestTick    equ $0198        ; $F8198
+PurgeTestDutyStart equ $0199        ; $F8199
+PurgeTestIacStart equ $019A        ; $F819A
+PurgeTestRpmStart equ $019B        ; $F819B
+PurgeTestState   equ $019C        ; $F819C
+;                 bit 7: A/C bus bit (AcFlags bit 2) was clear when the test values were taken
+;                 bit 6: A/C off request (AcFlags bit 6) was set when the test values were taken
+;                 bit 5: purge flow test cold-start check done (PurgeTestColdStartMax)
+;                 bit 4: purge flow test decided for this drive: purge effect seen, or the fail count reached PurgeFlowFailCount
+;                 bit 3: purge flow test measuring: start values taken (PurgeTestIacStart, PurgeTestRpmStart, PurgeTestSparkStart, PurgeTestTrim1/2Start, PurgeTestCommandStart)
+;                 bit 2: purge flow test fail count, bits 0-2
+;                 bit 1: purge flow test fail count, bits 0-2
+;                 bit 0: purge flow test fail count, bits 0-2 (counted up to PurgeFlowFailCount, 7 at most)
+PurgeTestDelay   equ $019D        ; $F819D
+PurgeTrimFilt1   equ $019E        ; $F819E
+PurgeTrimFilt2   equ $019F        ; $F819F
+PurgeTestTrim1Start equ $01A0        ; $F81A0
+PurgeTestTrim2Start equ $01A1        ; $F81A1
+PurgeTestRamp    equ $01A2        ; $F81A2
+PurgeTestCommandStart equ $01A3        ; $F81A3
 CatMonFlags      equ $01A5        ; $F81A5
 ;                 bit 7: catalyst monitor conditions to be rechecked (CatMonitorSetup, CatMonSwitchRatio)
 ;                 bit 5: catalyst monitor condition bit (CatMonConditions)
@@ -957,7 +976,11 @@ PurgeCellFlags   equ $03B6        ; $F83B6
 PurgeDelay       equ $03B7        ; $F83B7
 PurgeDuty        equ $03B8        ; $F83B8
 PurgeRamp        equ $03B9        ; $F83B9
+PurgeCommandRaw  equ $03BA        ; $F83BA
 PurgeStartRamp   equ $03BB        ; $F83BB
+PurgeCommandRamped equ $03BC        ; $F83BC
+PurgeStartRampHigh equ $03BD        ; $F83BD
+PurgeStartRampLow equ $03BE        ; $F83BE
 CalcFuel432      equ $03BF        ; $F83BF
 PurgeCell43F     equ $03C3        ; $F83C3
 PurgeCell440     equ $03C4        ; $F83C4
@@ -1642,6 +1665,7 @@ CatMonUpLow2     equ $06C5        ; $F86C5
 IacKickTimer     equ $06C9        ; $F86C9
 AdcO2UpBank1Snapshot equ $06CA        ; $F86CA
 AdcO2UpBank2Snapshot equ $06CB        ; $F86CB
+PurgeTestRampAtCheck equ $06CC        ; $F86CC
 VssPeriodAvgHigh equ $06D0        ; $F86D0
 VssPeriodAvgLow  equ $06D2        ; $F86D2
 CamCrank68B      equ $06D6        ; $F86D6

@@ -7692,6 +7692,181 @@
    "size": 1,
    "unit": "raw",
    "category": "Diagnostics"
+  },
+  "13B3": {
+   "name": "PurgeTestColdStartMax",
+   "desc": "Purge flow test: with StartCoolantTemp2 below this the test waits for the purge cells to be learned (PurgeCellFlags bit 2) or purge vapour learning to run",
+   "size": 1,
+   "unit": "tempc",
+   "category": "Diagnostics"
+  },
+  "247D": {
+   "name": "PurgeTestDelayCount",
+   "desc": "Purge flow test (PurgeFlowTest, idle, purge cell 1): passes with the entry conditions met before the start values are taken",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "247E": {
+   "name": "PurgeTestBaroMin",
+   "desc": "Purge flow test (PurgeFlowTest, idle, purge cell 1): Baro at or above this",
+   "size": 1,
+   "unit": "kpa",
+   "category": "Diagnostics"
+  },
+  "247F": {
+   "name": "PurgeTestRpmRise",
+   "desc": "Purge flow test (PurgeFlowTest, idle, purge cell 1): rise of EngineRpm over the start value that counts as a purge effect",
+   "size": 1,
+   "unit": "rpm32",
+   "category": "Diagnostics"
+  },
+  "2494": {
+   "name": "PurgeTestRpmRiseAlt",
+   "desc": "As PurgeTestRpmRise with IdleFlags bit 6 set",
+   "size": 1,
+   "unit": "rpm32",
+   "category": "Diagnostics"
+  },
+  "2480": {
+   "name": "PurgeTestRampMin",
+   "desc": "Purge flow test (PurgeFlowTest, idle, purge cell 1): purge test ramp (PurgeTestRamp) at or above which the effect is judged",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "2482": {
+   "name": "PurgeTestTrimDrop",
+   "desc": "Purge flow test (PurgeFlowTest, idle, purge cell 1): drop of the filtered short-term trim from its start value that counts as a purge effect",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "2493": {
+   "name": "PurgeTestTrimDropAlt",
+   "desc": "As PurgeTestTrimDrop with IdleFlags bit 6 set",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "2483": {
+   "name": "PurgeTestSparkDrop",
+   "desc": "Purge flow test (PurgeFlowTest, idle, purge cell 1): drop of SparkAdvanceD11 from its start value that counts as a purge effect",
+   "size": 1,
+   "unit": "spark",
+   "category": "Diagnostics"
+  },
+  "2484": {
+   "name": "PurgeTestRampStep",
+   "desc": "Purge flow test (PurgeFlowTest, idle, purge cell 1): step added to the test ramp PurgeTestRamp (PurgeTestRampUp)",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "2485": {
+   "name": "PurgeTestRampPeriod",
+   "desc": "Purge flow test (PurgeFlowTest, idle, purge cell 1): PurgeTestTick count between ramp steps up",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "248C": {
+   "name": "PurgeTestRampDownStep",
+   "desc": "Purge flow test: step taken off the test ramp PurgeTestRamp after the test (PurgeTestRampDown)",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "248D": {
+   "name": "PurgeTestRampDownPeriod",
+   "desc": "Purge flow test: PurgeTestTick count between ramp steps down",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "2486": {
+   "name": "PurgeFlowFailCount",
+   "desc": "Purge flow test (PurgeFlowTest, idle, purge cell 1): tests without a purge effect that set the purge flow failure (MonStatusPurge bit 3); 7 at most",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "2487": {
+   "name": "PurgeTestMapMax",
+   "desc": "Purge flow test (PurgeFlowTest, idle, purge cell 1): Map below this",
+   "size": 1,
+   "unit": "kpa",
+   "category": "Diagnostics"
+  },
+  "2489": {
+   "name": "PurgeTestIacErrorMax",
+   "desc": "Purge flow test (PurgeFlowTest, idle, purge cell 1): IacTarget minus IacPosition (absolute) at or below this",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "248A": {
+   "name": "PurgeTestIacRiseMax",
+   "desc": "Purge flow test (PurgeFlowTest, idle, purge cell 1): rise of IacPosition over the start value at or below this while the test runs",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "248B": {
+   "name": "PurgeTrimFilterGain",
+   "desc": "Purge cell trim filter (PurgeCellTrimFilter): step gain of the filtered short-term trims PurgeTrimFilt1/2 in the idle cell",
+   "size": 1,
+   "unit": "raw",
+   "category": "Fuel"
+  },
+  "248E": {
+   "name": "PurgeTestRpmErrorMax",
+   "desc": "Purge flow test (PurgeFlowTest, idle, purge cell 1): EngineRpm minus IdleTarget (absolute) below this",
+   "size": 2,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "2490": {
+   "name": "PurgeTestBattTempMin",
+   "desc": "Purge flow test (PurgeFlowTest, idle, purge cell 1): BatteryTemp at or above this",
+   "size": 1,
+   "unit": "tempc",
+   "category": "Diagnostics"
+  },
+  "2491": {
+   "name": "PurgeTestSpeedMax",
+   "desc": "Purge flow test (PurgeFlowTest, idle, purge cell 1): VehicleSpeedCoarse below this",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "13CF": {
+   "name": "PurgeRampCountEarly",
+   "desc": "Purge ramp (PurgeRampControl): PurgeTrimCount at which the ramp step is applied while PurgeLearnTimer is below PurgeLearnTime",
+   "size": 1,
+   "unit": "raw",
+   "category": "Fuel"
+  },
+  "13D0": {
+   "name": "PurgeRampCountLate",
+   "desc": "As PurgeRampCountEarly once PurgeLearnTimer has reached PurgeLearnTime",
+   "size": 1,
+   "unit": "raw",
+   "category": "Fuel"
+  },
+  "13D6": {
+   "name": "PurgeStartRampMask",
+   "desc": "Purge start ramp (PurgeRampControl): mask of the low ramp counter that sets the period of a PurgeStartRamp step",
+   "size": 1,
+   "unit": "raw",
+   "category": "Fuel"
+  },
+  "13D7": {
+   "name": "PurgeStartRampHighMax",
+   "desc": "Purge start ramp: value of the high ramp counter after which the low counter and mask take over",
+   "size": 1,
+   "unit": "raw",
+   "category": "Fuel"
   }
  },
  "special": {

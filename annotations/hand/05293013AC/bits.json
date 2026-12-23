@@ -315,5 +315,15 @@
   "2": "cylinder index 2: its window B count reached MisfireWindowCat (MisfireCylMarkByte)",
   "1": "cylinder index 1: its window B count reached MisfireWindowCat (MisfireCylMarkByte)",
   "0": "cylinder index 0: its window B count reached MisfireWindowCat (MisfireCylMarkByte)"
+ },
+ "PurgeTestState": {
+  "0": "purge flow test fail count, bits 0-2 (counted up to PurgeFlowFailCount, 7 at most)",
+  "1": "purge flow test fail count, bits 0-2",
+  "2": "purge flow test fail count, bits 0-2",
+  "3": "purge flow test measuring: start values taken (PurgeTestIacStart, PurgeTestRpmStart, PurgeTestSparkStart, PurgeTestTrim1/2Start, PurgeTestCommandStart)",
+  "4": "purge flow test decided for this drive: purge effect seen, or the fail count reached PurgeFlowFailCount",
+  "5": "purge flow test cold-start check done (PurgeTestColdStartMax)",
+  "6": "A/C off request (AcFlags bit 6) was set when the test values were taken",
+  "7": "A/C bus bit (AcFlags bit 2) was clear when the test values were taken"
  }
 }

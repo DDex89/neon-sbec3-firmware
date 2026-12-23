@@ -1244,7 +1244,7 @@ L10C9C:
 ; Called from: SpeedCtlControl
 ;---------------------------------------------------------------------------------------------------
 SpeedCtlBusState:
-        LDAA    $0488,Z
+        LDAA    >BusMsg52Value,Z
         BEQ     L10CC2
         BRSET   >SpeedCtlState,Z,#$80,L10CC2             ; bit 7: speed control off: not engaged or cancelled (set at reset and on cancel)
         CMPA    #$40
@@ -2857,7 +2857,7 @@ L11DFA:
         CLR     >O2Activity565,Z
         CLR     >O2Activity566,Z
         CLR     >BattLowCounter,Z
-        CLR     >O2Activity545,Z
+        CLR     >PurgeTestRamp,Z
         JSR     MisfireReset
         JSR     ObdClearRecordBits
         CLRW    >EgrMonPhaseTimer,Z
@@ -3820,8 +3820,8 @@ L127EE:
         BCS     L12846
 L12824:
         BRCLR   <MonStatusPurge,Z,#$04,L12834            ; bit 2: purge flow test running: idle, closed loop, fan and A/C hold (PurgeFlowTest)
-        BRCLR   $01D5,Z,#$40,L12834
-        BRCLR   $01D5,Z,#$80,L12846
+        BRCLR   >PurgeTestState,Z,#$40,L12834            ; bit 6: A/C off request (AcFlags bit 6) was set when the test values were taken
+        BRCLR   >PurgeTestState,Z,#$80,L12846            ; bit 7: A/C bus bit (AcFlags bit 2) was clear when the test values were taken
 L12834:
         BCLR    >AcFlags,Z,#$40                          ; bit 6: A/C off request when set (AcClutchControl): cleared while the A/C switch (or the bus request) asks for A/C, set when it does not, outside the refrigerant pressure window, with bus message bit 4 (bit 2) or held by the purge test; bit 7 follows it after the delay
         BRA     L1284A
@@ -12442,9 +12442,9 @@ L1841C:
         CLRA
         LDAB    >PurgeFlow173,Z
         TDE
-        LDAB    $2482
+        LDAB    >PurgeTestTrimDrop
         BRCLR   >PurgeResultFlags,Z,#$01,L18436
-        LDAB    $2493
+        LDAB    >PurgeTestTrimDropAlt
 L18436:
         LBRA    L184AE
 L1843A:
@@ -12456,9 +12456,9 @@ L1844A:
         STAA    >ObdResponse,Z
         LDE     >PurgeFlow177,Z
         CLRB
-        LDAA    $247F
+        LDAA    >PurgeTestRpmRise
         BRCLR   $0126,Z,#$01,L18462
-        LDAA    $2494
+        LDAA    >PurgeTestRpmRiseAlt
 L18462:
         LBRA    L184AE
 L18466:
@@ -13545,7 +13545,7 @@ L19144:
         BNE     L19154
         CLR     $047B,Z
         LDAA    $01,Y
-        STAA    $0488,Z
+        STAA    >BusMsg52Value,Z
         BRA     L1918A
 L19154:
         CMPA    #$56
@@ -13673,7 +13673,7 @@ L192A8:
         BCLR    >GearStateFlags,Z,#$40                   ; bit 6: start: no gear message from the bus yet (set at start by IacResetHold, cleared by GearStateUpdate or a bus timeout)
         LDAB    #$80
         STAB    >BusIdleByte,Z
-        CLR     $0488,Z
+        CLR     >BusMsg52Value,Z
         BRA     L192D0
 L192C8:
         CLR     >BusTimeout1,Z
@@ -15811,28 +15811,28 @@ L1A8A2:
         BCLR    <MonStatusPurge,Z,#$08                   ; bit 3: purge flow monitor failed (PurgeFlowFailCount reached)
         LBRA    L1ACFA
 L1A8AE:
-        BRSET   $01D5,Z,#$20,L1A8EC
+        BRSET   >PurgeTestState,Z,#$20,L1A8EC            ; bit 5: purge flow test cold-start check done (PurgeTestColdStartMax)
         BRCLR   >Options032B,#$20,L1A8EC                 ; bit 5: purge flow test on (PurgeFlowTest)
         LDAA    >StartCoolantTemp2,Z
-        CMPA    $13B3
+        CMPA    >PurgeTestColdStartMax
         BCC     L1A8EC
         BRCLR   >PurgeCellFlags,Z,#$04,L1AD40
         LDAA    <PurgeCellRichFlags,Z
         BITA    #$38
         BEQ     L1A8D8
-        BSET    $01D5,Z,#$20
+        BSET    >PurgeTestState,Z,#$20                   ; bit 5: purge flow test cold-start check done (PurgeTestColdStartMax)
         LBRA    L1ABC0
 L1A8D8:
         BRSET   >PurgeLearnFlags,Z,#$40,L1A8EC           ; bit 6: purge vapour learning step state; O2LearnEnable reads it
         BRCLR   >PurgeLearnFlags,Z,#$80,L1A8EC           ; bit 7: purge vapour learning running (PurgeVaporLearn)
-        BSET    $01D5,Z,#$20
+        BSET    >PurgeTestState,Z,#$20                   ; bit 5: purge flow test cold-start check done (PurgeTestColdStartMax)
         LBRA    L1ABC0
 L1A8EC:
-        BSET    $01D5,Z,#$20
+        BSET    >PurgeTestState,Z,#$20                   ; bit 5: purge flow test cold-start check done (PurgeTestColdStartMax)
         BRCLR   >Options032B,#$08,L1AD40                 ; bit 3: purge flow test variant (PurgeFlowTest)
-        BRSET   $01D5,Z,#$10,L1ACFA
-        BRSET   $01D5,Z,#$08,L1AA40
-        TST     >O2Activity545,Z
+        BRSET   >PurgeTestState,Z,#$10,L1ACFA            ; bit 4: purge flow test decided for this drive: purge effect seen, or the fail count reached PurgeFlowFailCount
+        BRSET   >PurgeTestState,Z,#$08,L1AA40            ; bit 3: purge flow test measuring: start values taken (PurgeTestIacStart, PurgeTestRpmStart, PurgeTestSparkStart, PurgeTestTrim1/2Start, PurgeTestCommandStart)
+        TST     >PurgeTestRamp,Z
         LBNE    L1ACFA
         BRSET   >DiagStatusFlags,Z,#$01,L1ACD6           ; bit 0: current OBD monitor descriptor condition list at +$0A failed (ObdMonitorMain)
         LDAA    >ThrottleState,Z
@@ -15848,10 +15848,10 @@ L1A8EC:
         CMPA    >IdleStableCoolantMin
         LBCS    L1ACD6
         LDAA    >BatteryTemp,Z
-        CMPA    $2490
+        CMPA    >PurgeTestBattTempMin
         LBCS    L1ACD6
         LDAA    >Map,Z
-        CMPA    $2487
+        CMPA    >PurgeTestMapMax
         LBCC    L1ACD6
         BRSET   >IacStepFlags,Z,#$10,L1ACD6              ; bit 4: idle air at the fixed target (IacFixedTarget)
         LDAA    >IacTarget,Z
@@ -15861,14 +15861,14 @@ L1A8EC:
         BVC     L1A96C
         LDAA    #$7F
 L1A96C:
-        CMPA    $2489
+        CMPA    >PurgeTestIacErrorMax
         LBHI    L1ACD6
         LDAA    <Baro,Z
-        CMPA    $247E
+        CMPA    >PurgeTestBaroMin
         LBCS    L1ACD6
         BRCLR   >DriveFlags,Z,#$01,L1ACD6                ; bit 0: the active adaptive cell is the idle cell PurgeCell1 (UpdateDriveFlags)
         LDAA    >VehicleSpeedCoarse,Z
-        CMPA    $2491
+        CMPA    >PurgeTestSpeedMax
         LBCC    L1ACD6
         LDE     >EngineRpm,Z
         SUBE    >IdleTarget,Z
@@ -15877,10 +15877,10 @@ L1A96C:
         BVC     L1A9A2
         LDE     #$7FFF
 L1A9A2:
-        CPE     $248E
+        CPE     >PurgeTestRpmErrorMax
         LBCC    L1ACD6
         BRCLR   >IdleFlags,Z,#$40,L1A9BC                 ; bit 6: set and cleared by IdleRpmTarget, read by idle, closed-loop trim and purge test; meaning not settled
-        TST     $01D7,Z
+        TST     >PurgeTestDelay,Z
         BNE     L1A9C0
         BSET    >PurgeFlags,Z,#$80                       ; bit 7: purge vapour learn done for this cycle (PurgeVaporLearn); cleared by PurgeMain
         BRA     L1A9C0
@@ -15888,15 +15888,15 @@ L1A9BC:
         BCLR    >PurgeFlags,Z,#$80                       ; bit 7: purge vapour learn done for this cycle (PurgeVaporLearn); cleared by PurgeMain
 L1A9C0:
         BSET    <MonStatusPurge,Z,#$04                   ; bit 2: purge flow test running: idle, closed loop, fan and A/C hold (PurgeFlowTest)
-        LDAB    $01D7,Z
+        LDAB    >PurgeTestDelay,Z
         INCB
         BEQ     L1A9DA
-        STAB    $01D7,Z
-        CMPB    $247D
+        STAB    >PurgeTestDelay,Z
+        CMPB    >PurgeTestDelayCount
         BCC     L1A9DA
         LBRA    L1AD40
 L1A9DA:
-        LDAB    $01D5,Z
+        LDAB    >PurgeTestState,Z
         ORAB    #$08
         ANDB    #$3F
         BRCLR   >AcFlags,Z,#$40,L1A9EA                   ; bit 6: A/C off request when set (AcClutchControl): cleared while the A/C switch (or the bus request) asks for A/C, set when it does not, outside the refrigerant pressure window, with bus message bit 4 (bit 2) or held by the purge test; bit 7 follows it after the delay
@@ -15905,32 +15905,32 @@ L1A9EA:
         BRSET   >AcFlags,Z,#$04,L1A9F2                   ; bit 2: bus message bit 4 (CcdReceive / PciReceive), read by AcClutchControl and the purge test
         ORAB    #$80
 L1A9F2:
-        STAB    $01D5,Z
+        STAB    >PurgeTestState,Z
         BCLR    >PurgeFlags2,Z,#$20                      ; bit 5: purge reset since the last start (PurgeReset; cleared at stall)
-        CLR     $01D1,Z
+        CLR     >PurgeTestTick,Z
         CLR     >PurgeStartRamp,Z
-        CLR     $06DA,Z
+        CLR     >PurgeTestRampAtCheck,Z
         LDAA    <IacPosition,Z
-        STAA    >PurgeFlow5B4,Z
+        STAA    >PurgeTestIacStart,Z
         LDAA    >PurgeDuty,Z
-        STAA    $01D2,Z
+        STAA    >PurgeTestDutyStart,Z
         LDAA    >EngineRpm,Z
-        STAA    $01D4,Z
+        STAA    >PurgeTestRpmStart,Z
         LDAA    >SparkAdvanceD11,Z
-        STAA    $01D0,Z
-        LDAA    $01D8,Z
-        STAA    $01DA,Z
-        LDAA    $01D9,Z
-        STAA    $01DB,Z
-        LDAA    $03D2,Z
-        STAA    $01DD,Z
+        STAA    >PurgeTestSparkStart,Z
+        LDAA    >PurgeTrimFilt1,Z
+        STAA    >PurgeTestTrim1Start,Z
+        LDAA    >PurgeTrimFilt2,Z
+        STAA    >PurgeTestTrim2Start,Z
+        LDAA    >PurgeCommandRaw,Z
+        STAA    >PurgeTestCommandStart,Z
         LBRA    L1AD40
 L1AA40:
         BRSET   >DiagStatusFlags,Z,#$01,L1ACD6           ; bit 0: current OBD monitor descriptor condition list at +$0A failed (ObdMonitorMain)
         LDAA    <IacPosition,Z
-        SUBA    >PurgeFlow5B4,Z
+        SUBA    >PurgeTestIacStart,Z
         BLS     L1AA56
-        CMPA    $248A
+        CMPA    >PurgeTestIacRiseMax
         LBHI    L1ACD6
 L1AA56:
         LDAA    >CoolantTemp,Z
@@ -15957,10 +15957,10 @@ L1AA8E:
         BVC     L1AAA6
         LDE     #$7FFF
 L1AAA6:
-        CPE     $248E
+        CPE     >PurgeTestRpmErrorMax
         LBCC    L1ACD6
         LDAA    >VehicleSpeedCoarse,Z
-        CMPA    $2491
+        CMPA    >PurgeTestSpeedMax
         LBCC    L1ACD6
         BRCLR   >EquipmentFlags,Z,#$04,L1AAC6            ; bit 2: power steering pressure switch fitted (EquipmentDetect, PspPresentCounter); cleared at reset
         BRSET   >DriveFlags,Z,#$40,L1ACD6                ; bit 6: power steering pressure switch active: bit 6 of the switch bits collected from IoInputs0 (map chosen by $032D), unless P0551 is set (SwitchInputsRead)
@@ -15973,7 +15973,7 @@ L1AADC:
         BRSET   >PurgeFlags,Z,#$80,L1ACD6                ; bit 7: purge vapour learn done for this cycle (PurgeVaporLearn); cleared by PurgeMain
 L1AAE2:
         CLRW    >Scratch2,Z
-        LDAA    >PurgeFlow5B4,Z
+        LDAA    >PurgeTestIacStart,Z
         SUBA    <IacPosition,Z
         BCS     L1AB0C
         STAA    >Scratch2,Z
@@ -15988,69 +15988,69 @@ L1AB02:
         LBRA    L1ABC0
 L1AB0C:
         CLRW    >Scratch4,Z
-        LDAA    $01DA,Z
-        SUBA    $01D8,Z
+        LDAA    >PurgeTestTrim1Start,Z
+        SUBA    >PurgeTrimFilt1,Z
         BLT     L1AB38
         STAA    >Scratch4,Z
         BRSET   >IdleFlags,Z,#$40,L1AB2A                 ; bit 6: set and cleared by IdleRpmTarget, read by idle, closed-loop trim and purge test; meaning not settled
-        CMPA    $2482
+        CMPA    >PurgeTestTrimDrop
         BRA     L1AB2E
 L1AB2A:
-        CMPA    $2493
+        CMPA    >PurgeTestTrimDropAlt
 L1AB2E:
         BLT     L1AB38
         BSET    >PurgeFlowTestResult,Z,#$08
         LBRA    L1ABC0
 L1AB38:
         BRCLR   >Options031E,#$40,L1AB64                 ; bit 6: upstream O2 sensor 2 fitted, second bank (ClosedLoopManager, FuelSysTooRich2Monitor, FuelSysTooLean2Monitor, PurgeVaporLearn and others)
-        LDAA    $01DB,Z
-        SUBA    $01D9,Z
+        LDAA    >PurgeTestTrim2Start,Z
+        SUBA    >PurgeTrimFilt2,Z
         BLT     L1AB64
         STAA    $01F5,Z
         BRSET   >IdleFlags,Z,#$40,L1AB58                 ; bit 6: set and cleared by IdleRpmTarget, read by idle, closed-loop trim and purge test; meaning not settled
-        CMPA    $2482
+        CMPA    >PurgeTestTrimDrop
         BRA     L1AB5C
 L1AB58:
-        CMPA    $2493
+        CMPA    >PurgeTestTrimDropAlt
 L1AB5C:
         BLT     L1AB64
         BSET    >PurgeFlowTestResult,Z,#$10
         BRA     L1ABC0
 L1AB64:
-        LDAA    >O2Activity545,Z
-        STAA    $06DA,Z
-        CMPA    $2480
+        LDAA    >PurgeTestRamp,Z
+        STAA    >PurgeTestRampAtCheck,Z
+        CMPA    >PurgeTestRampMin
         BCC     L1AB82
-        LDAA    $2485
-        LDAB    $2484
-        JSR     O2ActivityCountUp
+        LDAA    >PurgeTestRampPeriod
+        LDAB    >PurgeTestRampStep
+        JSR     PurgeTestRampUp
         LBRA    L1AD40
 L1AB82:
         CLRW    >Scratch6,Z
         LDAA    >EngineRpm,Z
-        SUBA    $01D4,Z
+        SUBA    >PurgeTestRpmStart,Z
         BCS     L1ABAC
         STAA    >Scratch6,Z
         BRSET   >IdleFlags,Z,#$40,L1ABA0                 ; bit 6: set and cleared by IdleRpmTarget, read by idle, closed-loop trim and purge test; meaning not settled
-        CMPA    $247F
+        CMPA    >PurgeTestRpmRise
         BRA     L1ABA4
 L1ABA0:
-        CMPA    $2494
+        CMPA    >PurgeTestRpmRiseAlt
 L1ABA4:
         BCS     L1ABAC
         BSET    >PurgeFlowTestResult,Z,#$20
         BRA     L1ABC0
 L1ABAC:
-        LDAA    $01D0,Z
+        LDAA    >PurgeTestSparkStart,Z
         SUBA    >SparkAdvanceD11,Z
         BGE     L1ABB8
         CLRA
 L1ABB8:
-        CMPA    $2483
+        CMPA    >PurgeTestSparkDrop
         LBCS    L1AC50
 L1ABC0:
         BCLR    <MonStatusPurge,Z,#$08                   ; bit 3: purge flow monitor failed (PurgeFlowFailCount reached)
-        BSET    $01D5,Z,#$10
+        BSET    >PurgeTestState,Z,#$10                   ; bit 4: purge flow test decided for this drive: purge effect seen, or the fail count reached PurgeFlowFailCount
         LDAB    >Scratch2,Z
         LDAA    >PurgeFlow174,Z
         ANDA    #$20
@@ -16096,17 +16096,17 @@ L1AC44:
         STE     >PurgeFlow177,Z
         LBRA    L1AD40
 L1AC50:
-        LDAA    $01D5,Z
+        LDAA    >PurgeTestState,Z
         TAB
         ANDB    #$07
         ADDB    #$01
         CMPB    #$07
         BEQ     L1AC64
-        CMPB    $2486
+        CMPB    >PurgeFlowFailCount
         BCS     L1ACCE
 L1AC64:
         BSET    <MonStatusPurge,Z,#$08                   ; bit 3: purge flow monitor failed (PurgeFlowFailCount reached)
-        BSET    $01D5,Z,#$10
+        BSET    >PurgeTestState,Z,#$10                   ; bit 4: purge flow test decided for this drive: purge effect seen, or the fail count reached PurgeFlowFailCount
         LDAB    >Scratch2,Z
         LDAA    >PurgeFlow174,Z
         ANDA    #$20
@@ -16144,26 +16144,26 @@ L1ACC4:
 L1ACCE:
         ANDA    #$F8
         ABA
-        STAA    $01D5,Z
+        STAA    >PurgeTestState,Z
 L1ACD6:
-        BCLR    $01D5,Z,#$C8
-        CLR     $01D2,Z
-        CLR     $01D4,Z
-        CLR     >PurgeFlow5B4,Z
-        CLR     $01D0,Z
-        CLR     $01DA,Z
-        CLR     $01DB,Z
-        CLR     $01D7,Z
-        CLR     $01DD,Z
+        BCLR    >PurgeTestState,Z,#$C8                   ; bit 7: A/C bus bit (AcFlags bit 2) was clear when the test values were taken; bit 6: A/C off request (AcFlags bit 6) was set when the test values were taken; bit 3: purge flow test measuring: start values taken (PurgeTestIacStart, PurgeTestRpmStart, PurgeTestSparkStart, PurgeTestTrim1/2Start, PurgeTestCommandStart)
+        CLR     >PurgeTestDutyStart,Z
+        CLR     >PurgeTestRpmStart,Z
+        CLR     >PurgeTestIacStart,Z
+        CLR     >PurgeTestSparkStart,Z
+        CLR     >PurgeTestTrim1Start,Z
+        CLR     >PurgeTestTrim2Start,Z
+        CLR     >PurgeTestDelay,Z
+        CLR     >PurgeTestCommandStart,Z
 L1ACFA:
-        LDAA    $248D
-        LDAB    $248C
-        JSR     O2ActivityCountDown
-        TST     >O2Activity545,Z
+        LDAA    >PurgeTestRampDownPeriod
+        LDAB    >PurgeTestRampDownStep
+        JSR     PurgeTestRampDown
+        TST     >PurgeTestRamp,Z
         BNE     L1AD40
         BCLR    <MonStatusPurge,Z,#$04                   ; bit 2: purge flow test running: idle, closed loop, fan and A/C hold (PurgeFlowTest)
         BRSET   >PurgeFlags,Z,#$08,L1AD1C                ; bit 3: purge trim counted for the current cell (PurgeRampControl)
-        BRCLR   $01D5,Z,#$10,L1AD40
+        BRCLR   >PurgeTestState,Z,#$10,L1AD40            ; bit 4: purge flow test decided for this drive: purge effect seen, or the fail count reached PurgeFlowFailCount
 L1AD1C:
         BCLR    <MonStatusPurge,Z,#$04                   ; bit 2: purge flow test running: idle, closed loop, fan and A/C hold (PurgeFlowTest)
         BRCLR   <MonStatusPurge,Z,#$08,L1AD32            ; bit 3: purge flow monitor failed (PurgeFlowFailCount reached)
@@ -16179,39 +16179,39 @@ L1AD40:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; O2ActivityCountUp ($1AD42)
+; PurgeTestRampUp ($1AD42)
 ; Called from: PurgeFlowTest
 ;---------------------------------------------------------------------------------------------------
-O2ActivityCountUp:
-        CMPA    $01D1,Z
+PurgeTestRampUp:
+        CMPA    >PurgeTestTick,Z
         BCC     L1AD6A
         BRCLR   >O2Post71E,Z,#$40,L1AD5A
         BRCLR   >Options031E,#$40,L1AD6A                 ; bit 6: upstream O2 sensor 2 fitted, second bank (ClosedLoopManager, FuelSysTooRich2Monitor, FuelSysTooLean2Monitor, PurgeVaporLearn and others)
         BRSET   >O2Post746,Z,#$40,L1AD6A
 L1AD5A:
-        CLR     $01D1,Z
-        ADDB    >O2Activity545,Z
+        CLR     >PurgeTestTick,Z
+        ADDB    >PurgeTestRamp,Z
         BCC     L1AD66
         LDAB    #$FF
 L1AD66:
-        STAB    >O2Activity545,Z
+        STAB    >PurgeTestRamp,Z
 L1AD6A:
         RTS
 
 ;---------------------------------------------------------------------------------------------------
-; O2ActivityCountDown ($1AD6C)
+; PurgeTestRampDown ($1AD6C)
 ; Called from: PurgeFlowTest, ChargeLampRequest
 ;---------------------------------------------------------------------------------------------------
-O2ActivityCountDown:
-        CMPA    $01D1,Z
+PurgeTestRampDown:
+        CMPA    >PurgeTestTick,Z
         BCC     L1AD84
-        CLR     $01D1,Z
-        LDAA    >O2Activity545,Z
+        CLR     >PurgeTestTick,Z
+        LDAA    >PurgeTestRamp,Z
         SBA
         BCC     L1AD80
         CLRA
 L1AD80:
-        STAA    >O2Activity545,Z
+        STAA    >PurgeTestRamp,Z
 L1AD84:
         RTS
 
@@ -16221,11 +16221,11 @@ L1AD84:
 ;---------------------------------------------------------------------------------------------------
 ChargeLampRequest:
         BRSET   >MonStatusPurge,Z,#$80,L1ADA4            ; bit 7: purge flow monitor not passed yet (cleared on a pass by PurgeFlowTest); monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 4) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
-        TST     >O2Activity545,Z
+        TST     >PurgeTestRamp,Z
         BEQ     L1ADA0
-        LDAA    $248D
-        LDAB    $248C
-        JSR     O2ActivityCountDown
+        LDAA    >PurgeTestRampDownPeriod
+        LDAB    >PurgeTestRampDownStep
+        JSR     PurgeTestRampDown
         BRA     L1ADA4
 L1ADA0:
         BCLR    <MonStatusPurge,Z,#$04                   ; bit 2: purge flow test running: idle, closed loop, fan and A/C hold (PurgeFlowTest)
@@ -20431,7 +20431,7 @@ L1DAB6:
         BRSET   >FaultSet05,Z,#$08,L1DB18                ; bit 3: P0500
         BRSET   >FaultSet11,Z,#$10,L1DB18                ; bit 4: P0121
         BRCLR   >SparkFlags,Z,#$20,L1DB18                ; bit 5: reference period short enough for running spark (RefPeriod below $00FF): surge and after-start spark, dwell
-        BRSET   $01D5,Z,#$08,L1DB18
+        BRSET   >PurgeTestState,Z,#$08,L1DB18            ; bit 3: purge flow test measuring: start values taken (PurgeTestIacStart, PurgeTestRpmStart, PurgeTestSparkStart, PurgeTestTrim1/2Start, PurgeTestCommandStart)
         LDAA    >Count3s,Z
         CMPA    >IdleStableTimeMin
         BCS     L1DB18

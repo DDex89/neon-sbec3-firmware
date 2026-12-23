@@ -2549,7 +2549,9 @@ PurgeLearnTrimMin:
         dc.b    $D7                                      ; Purge vapor learning: short-term trim at or below this value (signed) marks the rich limit
 O2TrimResetValue:
         dc.b    $00                                      ; Closed-loop manager: value loaded into the bank trim when O2ResetFlags2 bits 2-3 request a reset
-        dc.b    $FF,$84
+PurgeTestColdStartMax:
+        dc.b    $FF                                      ; Purge flow test: with StartCoolantTemp2 below this the test waits for the purge cells to be learned (PurgeCellFlags bit 2) or purge vapour learning to run
+        dc.b    $84
 PurgeCellRefMargin:
         dc.b    $33                                      ; Purge cell reference (PurgeCellRichCheck): margin added to the stored cells $8066/$8079 before compare
         dc.b    $BC,$0F
@@ -2580,7 +2582,10 @@ PurgeRampOffIdle:
         dc.b    $00                                      ; Purge ramp (PurgeRampControl): when zero the ramp step is changed only with ThrottleState bit 7 set
 PurgeLearnTime:
         dc.b    $01                                      ; Purge learning window length (PurgeLearnTimer)
-        dc.b    $06,$06
+PurgeRampCountEarly:
+        dc.b    $06                                      ; Purge ramp (PurgeRampControl): PurgeTrimCount at which the ramp step is applied while PurgeLearnTimer is below PurgeLearnTime
+PurgeRampCountLate:
+        dc.b    $06                                      ; As PurgeRampCountEarly once PurgeLearnTimer has reached PurgeLearnTime
 PurgeVacuumMin:
         dc.b    $20                                      ; Purge ramp-up runs above this manifold vacuum
 PurgeTrimRichLimit:
@@ -2591,7 +2596,10 @@ PurgeTrimLatchedLimit2:
         dc.b    $9A                                      ; Purge learning: latched trim limit (second branch)
 PurgeLearnMask:
         dc.b    $7F                                      ; Purge learning: main-loop mask (update rate)
-        dc.b    $0F,$13
+PurgeStartRampMask:
+        dc.b    $0F                                      ; Purge start ramp (PurgeRampControl): mask of the low ramp counter that sets the period of a PurgeStartRamp step
+PurgeStartRampHighMax:
+        dc.b    $13                                      ; Purge start ramp: value of the high ramp counter after which the low counter and mask take over
 PurgeDelayInit:
         dc.b    $69                                      ; Start value of the purge delay PurgeStartRamp (reset, PurgeEnable, PurgeReset)
         dc.b    $58,$40
@@ -5525,13 +5533,52 @@ CamCrankOffsetBase:
         dc.b    $3F,$C0,$3F,$C0,$FF,$00,$00,$C8
 CamCrankHold:
         dc.b    $01                                      ; Cam/crank monitor: hold count (CamCrankHoldCount) set on a change
-        dc.b    $EF,$B5,$FF,$A6
+PurgeTestDelayCount:
+        dc.b    $EF                                      ; Purge flow test (PurgeFlowTest, idle, purge cell 1): passes with the entry conditions met before the start values are taken
+PurgeTestBaroMin:
+        dc.b    $B5                                      ; Purge flow test (PurgeFlowTest, idle, purge cell 1): Baro at or above this
+PurgeTestRpmRise:
+        dc.b    $FF                                      ; Purge flow test (PurgeFlowTest, idle, purge cell 1): rise of EngineRpm over the start value that counts as a purge effect
+PurgeTestRampMin:
+        dc.b    $A6                                      ; Purge flow test (PurgeFlowTest, idle, purge cell 1): purge test ramp (PurgeTestRamp) at or above which the effect is judged
 PurgeFlowTrimDrop:
         dc.b    $7F                                      ; EVAP purge flow test: short-term trim drop that counts as purge flow (also used by O2UpTrim)
-        dc.b    $1D,$7F,$0F,$25,$02,$BA,$EF,$01,$02,$10,$05,$0E,$09,$10,$84,$02
+PurgeTestTrimDrop:
+        dc.b    $1D                                      ; Purge flow test (PurgeFlowTest, idle, purge cell 1): drop of the filtered short-term trim from its start value that counts as a purge effect
+PurgeTestSparkDrop:
+        dc.b    $7F                                      ; Purge flow test (PurgeFlowTest, idle, purge cell 1): drop of SparkAdvanceD11 from its start value that counts as a purge effect
+PurgeTestRampStep:
+        dc.b    $0F                                      ; Purge flow test (PurgeFlowTest, idle, purge cell 1): step added to the test ramp PurgeTestRamp (PurgeTestRampUp)
+PurgeTestRampPeriod:
+        dc.b    $25                                      ; Purge flow test (PurgeFlowTest, idle, purge cell 1): PurgeTestTick count between ramp steps up
+PurgeFlowFailCount:
+        dc.b    $02                                      ; Purge flow test (PurgeFlowTest, idle, purge cell 1): tests without a purge effect that set the purge flow failure (MonStatusPurge bit 3); 7 at most
+PurgeTestMapMax:
+        dc.b    $BA                                      ; Purge flow test (PurgeFlowTest, idle, purge cell 1): Map below this
+        dc.b    $EF
+PurgeTestIacErrorMax:
+        dc.b    $01                                      ; Purge flow test (PurgeFlowTest, idle, purge cell 1): IacTarget minus IacPosition (absolute) at or below this
+PurgeTestIacRiseMax:
+        dc.b    $02                                      ; Purge flow test (PurgeFlowTest, idle, purge cell 1): rise of IacPosition over the start value at or below this while the test runs
+PurgeTrimFilterGain:
+        dc.b    $10                                      ; Purge cell trim filter (PurgeCellTrimFilter): step gain of the filtered short-term trims PurgeTrimFilt1/2 in the idle cell
+PurgeTestRampDownStep:
+        dc.b    $05                                      ; Purge flow test: step taken off the test ramp PurgeTestRamp after the test (PurgeTestRampDown)
+PurgeTestRampDownPeriod:
+        dc.b    $0E                                      ; Purge flow test: PurgeTestTick count between ramp steps down
+PurgeTestRpmErrorMax:
+        dc.b    $09,$10                                  ; Purge flow test (PurgeFlowTest, idle, purge cell 1): EngineRpm minus IdleTarget (absolute) below this
+PurgeTestBattTempMin:
+        dc.b    $84                                      ; Purge flow test (PurgeFlowTest, idle, purge cell 1): BatteryTemp at or above this
+PurgeTestSpeedMax:
+        dc.b    $02                                      ; Purge flow test (PurgeFlowTest, idle, purge cell 1): VehicleSpeedCoarse below this
 PurgeFlowTrimDropAlt:
         dc.b    $7F                                      ; As PurgeFlowTrimDrop with IdleFlags bit 6 set
-        dc.b    $1D,$FF,$06,$FA,$06,$FA
+PurgeTestTrimDropAlt:
+        dc.b    $1D                                      ; As PurgeTestTrimDrop with IdleFlags bit 6 set
+PurgeTestRpmRiseAlt:
+        dc.b    $FF                                      ; As PurgeTestRpmRise with IdleFlags bit 6 set
+        dc.b    $06,$FA,$06,$FA
 O2SwitchMargin:
         dc.b    $00                                      ; O2 feedback (O2SwitchState): margin added to the target before the scaled O2 value counts as rich
         dc.b    $02,$10,$10,$05,$FB,$1C,$E4,$20,$20
@@ -11507,19 +11554,19 @@ PurgeCellTrimFilter:
         CMPA    >PurgeCell1
         BNE     L075BC
         BRCLR   >Options031E,#$80,L075BC                 ; bit 7: upstream O2 sensor 1 fitted (ClosedLoopManager, FuelSysTooRich1Monitor, FuelSysTooLean1Monitor, O2HeaterMonitor, PurgeCellTrimFilter)
-        LDAB    $248B
+        LDAB    >PurgeTrimFilterGain
         LDAA    >ShortTermTrim1,Z
-        SUBA    $01D8,Z
+        SUBA    >PurgeTrimFilt1,Z
         BSR     SignedScaleStep
-        ADDA    $01D8,Z
-        STAA    $01D8,Z
+        ADDA    >PurgeTrimFilt1,Z
+        STAA    >PurgeTrimFilt1,Z
         BRCLR   >Options031E,#$40,L075BC                 ; bit 6: upstream O2 sensor 2 fitted, second bank (ClosedLoopManager, FuelSysTooRich2Monitor, FuelSysTooLean2Monitor, PurgeVaporLearn and others)
-        LDAB    $248B
+        LDAB    >PurgeTrimFilterGain
         LDAA    >ShortTermTrim2,Z
-        SUBA    $01D9,Z
+        SUBA    >PurgeTrimFilt2,Z
         BSR     SignedScaleStep
-        ADDA    $01D9,Z
-        STAA    $01D9,Z
+        ADDA    >PurgeTrimFilt2,Z
+        STAA    >PurgeTrimFilt2,Z
 L075BC:
         RTS
 
@@ -15369,7 +15416,7 @@ L09E2A:
         LDAA    >SystemTestMode,Z
         CMPA    #$01
         LBEQ    L09E9E
-        TST     >O2Activity545,Z
+        TST     >PurgeTestRamp,Z
         LBNE    L09E9E
         CLRB
         TBXK
@@ -19950,9 +19997,9 @@ L0D0FC:
         JSR     Lookup2D
         STAA    $0294,Z
         LDAA    $2488
-        LDAB    $247D
+        LDAB    >PurgeTestDelayCount
         MUL
-        STAA    $01D7,Z
+        STAA    >PurgeTestDelay,Z
         LDX     #$1388
 L0D140:
         BRSET   >IoInputs0,Z,#$04,L0D14C                 ; bit 2: ASD relay output present, probably (AsdRelayCheck, the reference-event code)
@@ -22280,7 +22327,7 @@ L0EAEC:
 ;---------------------------------------------------------------------------------------------------
 IncSaturateList:
         dc.b    $05,$D9,$00,$FF,$05,$DA,$00,$FF          ; O2CellWork, $00FF, O2LearnTimer2, $00FF
-        dc.b    $05,$62,$00,$FF,$01,$D1,$00,$FF          ; CrankDecayIndex, $00FF, $01D1, $00FF
+        dc.b    $05,$62,$00,$FF,$01,$D1,$00,$FF          ; CrankDecayIndex, $00FF, PurgeTestTick, $00FF
         dc.b    $05,$C1,$00,$FF,$05,$C0,$00,$FF          ; $05C1, $00FF, SparkStartRampValue, $00FF
         dc.b    $05,$9E,$00,$FF,$06,$03,$00,$FF          ; DecelRampTimer, $00FF, PurgeLearnCount, $00FF
         dc.b    $01,$CB,$01,$CC,$01,$CD,$01,$CE          ; $01CB, $01CC, $01CD, $01CE
@@ -22725,7 +22772,7 @@ L0EFAE:
         LDAB    <PurgeCellRichFlags,Z
         ANDB    #$38
         BEQ     L0EFD4
-        CMPA    $13B3
+        CMPA    >PurgeTestColdStartMax
         BCC     L0EFD4
         LDX     #$8040
         JSR     PurgeCellMax
@@ -23465,7 +23512,7 @@ L0F7D0:
         CMPA    >PurgeLearnTime
         BCC     L0F838
         LDAA    >PurgeTrimCount,Z
-        CMPA    $13CF
+        CMPA    >PurgeRampCountEarly
         BCS     L0F848
 L0F7E4:
         CLR     >PurgeTrimCount,Z
@@ -23503,7 +23550,7 @@ L0F832:
         BRA     L0F848
 L0F838:
         LDAA    >PurgeTrimCount,Z
-        CMPA    $13D0
+        CMPA    >PurgeRampCountLate
         BCS     L0F848
         BRA     L0F7E4
 L0F844:
@@ -23537,33 +23584,33 @@ L0F88E:
         LDAA    >PurgeRamp,Z
         LDX     #PurgeCommandBase
         JSR     Lookup2D
-        STAB    $03D2,Z
+        STAB    >PurgeCommandRaw,Z
         LDAB    >PurgeStartRamp,Z
         BEQ     L0F8DA
         MUL
-        LDAB    $03D5,Z
-        CMPB    $13D7
+        LDAB    >PurgeStartRampHigh,Z
+        CMPB    >PurgeStartRampHighMax
         BEQ     L0F8BC
-        INC     $03D6,Z
+        INC     >PurgeStartRampLow,Z
         BNE     L0F8DA
-        INC     $03D5,Z
+        INC     >PurgeStartRampHigh,Z
         BRA     L0F8DA
 L0F8BC:
-        LDAB    $03D6,Z
+        LDAB    >PurgeStartRampLow,Z
         INCB
-        STAB    $03D6,Z
-        ANDB    $13D6
-        CMPB    $13D6
+        STAB    >PurgeStartRampLow,Z
+        ANDB    >PurgeStartRampMask
+        CMPB    >PurgeStartRampMask
         BNE     L0F8DA
         LDAB    >PurgeStartRamp,Z
         INCB
         STAB    >PurgeStartRamp,Z
 L0F8DA:
-        STAA    $03D4,Z
+        STAA    >PurgeCommandRamped,Z
         BRCLR   >Options0324,#$80,L0F8EA                 ; bit 7: purge variant (PurgeRampControl, PurgeVaporLearn)
         BRCLR   >PurgeLearnFlags,Z,#$80,L0F916           ; bit 7: purge vapour learning running (PurgeVaporLearn)
 L0F8EA:
-        LDAA    $03D4,Z
+        LDAA    >PurgeCommandRamped,Z
         LDAB    >PurgeStartRamp,Z
         BNE     L0F916
         BRSET   >Options0323,#$20,L0F916                 ; bit 5: closed loop off: the O2 control and learning are skipped (ClosedLoopMain, O2LearnEnable, O2UpdateUpstream, PurgeVaporLearn, FuelCorrections)
@@ -23574,7 +23621,7 @@ L0F906:
         LDAB    >PurgeRampStep,Z
         MUL
         ADCA    #$00
-        ADDA    $03D4,Z
+        ADDA    >PurgeCommandRamped,Z
         BCC     L0F916
         LDAA    #$FF
 L0F916:
@@ -23590,8 +23637,8 @@ L0F916:
         BCC     L0F938
         LDAA    #$FF
 L0F938:
-        LDAB    $01DD,Z
-        ADDB    >O2Activity545,Z
+        LDAB    >PurgeTestCommandStart,Z
+        ADDB    >PurgeTestRamp,Z
         BCC     L0F946
         LDAA    #$FF
         BRA     L0F94C
@@ -23854,8 +23901,8 @@ L0FB9A:
         LDAA    >PurgeDelayInit
         STAA    >PurgeStartRamp,Z
         CLRD
-        STAA    $03D5,Z
-        STAB    $03D6,Z
+        STAA    >PurgeStartRampHigh,Z
+        STAB    >PurgeStartRampLow,Z
 L0FBCE:
         STD     >PurgeBattTimer,Z
 L0FBD2:

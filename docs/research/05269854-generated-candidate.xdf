@@ -14494,6 +14494,66 @@
   </MATH>
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x2A2" flags="0x0">
+  <title>PurgeTestColdStartMax</title>
+  <description>Purge flow test: with StartCoolantTemp2 below this the test waits for the purge cells to be learned (PurgeCellFlags bit 2) or purge vapour learning to run $139B</description>
+  <CATEGORYMEM index="0" category="8" />
+  <EMBEDDEDDATA mmedaddress="0x139B" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units>deg C</units>
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X-128">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2A3" flags="0x0">
+  <title>PurgeRampCountEarly</title>
+  <description>Purge ramp (PurgeRampControl): PurgeTrimCount at which the ramp step is applied while PurgeLearnTimer is below PurgeLearnTime $13B7</description>
+  <CATEGORYMEM index="0" category="5" />
+  <EMBEDDEDDATA mmedaddress="0x13B7" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2A4" flags="0x0">
+  <title>PurgeRampCountLate</title>
+  <description>As PurgeRampCountEarly once PurgeLearnTimer has reached PurgeLearnTime $13B8</description>
+  <CATEGORYMEM index="0" category="5" />
+  <EMBEDDEDDATA mmedaddress="0x13B8" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2A5" flags="0x0">
+  <title>PurgeStartRampMask</title>
+  <description>Purge start ramp (PurgeRampControl): mask of the low ramp counter that sets the period of a PurgeStartRamp step $13BE</description>
+  <CATEGORYMEM index="0" category="5" />
+  <EMBEDDEDDATA mmedaddress="0x13BE" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2A6" flags="0x0">
+  <title>PurgeStartRampHighMax</title>
+  <description>Purge start ramp: value of the high ramp counter after which the low counter and mask take over $13BF</description>
+  <CATEGORYMEM index="0" category="5" />
+  <EMBEDDEDDATA mmedaddress="0x13BF" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2A7" flags="0x0">
   <title>FuelEventCoolantMin</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Per-event fuel (FuelEventSchedule): runs above this coolant with the throttle not closed; exact stock bytes C2. Source-qualified; no changed calibration or physical measurement. $1463</description>
   <CATEGORYMEM index="0" category="5" />
@@ -14505,7 +14565,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2A3" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2A8" flags="0x0">
   <title>HotEngineCoolantMin</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Hot-engine enrichment runs at or above this coolant; exact stock bytes FF. Source-qualified; no changed calibration or physical measurement. $1484</description>
   <CATEGORYMEM index="0" category="5" />
@@ -14517,7 +14577,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2A4" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2A9" flags="0x0">
   <title>HotEngineRpmMin</title>
   <description>CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Hot-engine enrichment runs at or above this engine rpm; exact stock bytes FF. Source-qualified; no changed calibration or physical measurement. $1485</description>
   <CATEGORYMEM index="0" category="5" />
@@ -14529,7 +14589,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2A5" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2AA" flags="0x0">
   <title>TipInAirTempMin</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Tip-in retard runs above this air temperature (with calibration bit Options0330 bit 5); exact stock bytes A0. Source-qualified; no changed calibration or physical measurement. $19AC</description>
   <CATEGORYMEM index="0" category="6" />
@@ -14541,7 +14601,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2A6" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2AB" flags="0x0">
   <title>TipInCoolantMin</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Tip-in retard runs above this coolant temperature; exact stock bytes D2. Source-qualified; no changed calibration or physical measurement. $19AD</description>
   <CATEGORYMEM index="0" category="6" />
@@ -14553,7 +14613,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2A7" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2AC" flags="0x0">
   <title>TipInAirTempMinKnock</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: As TipInAirTempMin while a knock retard is applied; exact stock bytes A0. Source-qualified; no changed calibration or physical measurement. $19C9</description>
   <CATEGORYMEM index="0" category="6" />
@@ -14565,7 +14625,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2A8" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2AD" flags="0x0">
   <title>TipInCoolantMinKnock</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: As TipInCoolantMin while a knock retard is applied; exact stock bytes D2. Source-qualified; no changed calibration or physical measurement. $19CA</description>
   <CATEGORYMEM index="0" category="6" />
@@ -14577,7 +14637,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2A9" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2AE" flags="0x0">
   <title>O2 spark trim window, upper limit</title>
   <description>The O2 spark trim tables are read only while the short-term trim is below this value (signed compare) $1A4E</description>
   <CATEGORYMEM index="0" category="6" />
@@ -14589,7 +14649,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2AA" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2AF" flags="0x0">
   <title>O2 spark trim window, lower limit</title>
   <description>The O2 spark trim tables are read only while the short-term trim is above this value (signed compare) $1A4F</description>
   <CATEGORYMEM index="0" category="6" />
@@ -14601,7 +14661,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2AB" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2B0" flags="0x0">
   <title>SparkHookCoolantMin</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Spark hook (SparkHook, bit Options0338 bit 5): coolant at or above this value; exact stock bytes 58. Source-qualified; no changed calibration or physical measurement. $1ADA</description>
   <CATEGORYMEM index="0" category="6" />
@@ -14613,7 +14673,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2AC" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2B1" flags="0x0">
   <title>SurgeCoolantMin</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Driveline surge spark control runs above this coolant temperature; exact stock bytes C2. Source-qualified; no changed calibration or physical measurement. $1BC1</description>
   <CATEGORYMEM index="0" category="6" />
@@ -14625,7 +14685,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2AD" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2B2" flags="0x0">
   <title>KnockLearnCoolantMin</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Knock noise learning and the knock retard limit run above this coolant temperature; exact stock bytes A6. Source-qualified; no changed calibration or physical measurement. $1C61</description>
   <CATEGORYMEM index="0" category="11" />
@@ -14637,7 +14697,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2AE" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2B3" flags="0x0">
   <title>KnockLearnAirTempMax</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Knock noise learning runs below this air temperature; exact stock bytes C7. Source-qualified; no changed calibration or physical measurement. $1C74</description>
   <CATEGORYMEM index="0" category="11" />
@@ -14649,7 +14709,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2AF" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2B4" flags="0x0">
   <title>KnockRetardMaxRpmMin</title>
   <description>CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Below this rpm KnockRetardMaxCalc returns zero; at or above, evaluate the throttle/rpm2 gates after coolant qualification.; exact stock bytes 20. Source-qualified; no changed calibration or physical measurement. $1CAF</description>
   <CATEGORYMEM index="0" category="11" />
@@ -14661,7 +14721,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2B0" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2B5" flags="0x0">
   <title>KnockCoolantMin</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: KnockRetardMaxCalc returns zero below this coolant threshold; equality passes this gate. Other callers not reclassified.; exact stock bytes A6. Source-qualified; no changed calibration or physical measurement. $1CD8</description>
   <CATEGORYMEM index="0" category="11" />
@@ -14673,7 +14733,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2B1" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2B6" flags="0x0">
   <title>IacAcOffHoldAdder</title>
   <description>A/C clutch off kick: added to IacShiftTimer after |steps| x 0.64 (descriptor +$06) $1EEF</description>
   <CATEGORYMEM index="0" category="7" />
@@ -14685,7 +14745,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2B2" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2B7" flags="0x0">
   <title>IacAcOnHoldAdder</title>
   <description>A/C clutch on kick: added to IacShiftTimer after |steps| x 0.64 (descriptor +$06) $1EF2</description>
   <CATEGORYMEM index="0" category="7" />
@@ -14697,7 +14757,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2B3" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2B8" flags="0x0">
   <title>IacAcOnScale</title>
   <description>A/C clutch on kick (IacShiftKick): multiplier of the IacAcOnSteps result, /256 (descriptor +$04) $1F16</description>
   <CATEGORYMEM index="0" category="7" />
@@ -14709,7 +14769,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2B4" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2B9" flags="0x0">
   <title>IacAcOffScale</title>
   <description>A/C clutch off kick (IacShiftKick): multiplier of the IacAcOffSteps result, /256 (descriptor +$04) $1F17</description>
   <CATEGORYMEM index="0" category="7" />
@@ -14721,7 +14781,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2B5" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2BA" flags="0x0">
   <title>IacGearCoolantMax</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Gear-change IAC: coolant below which the IacGearTimeCoolant tables and the time counter IacGearTime apply; exact stock bytes 69. Source-qualified; no changed calibration or physical measurement. $1F42</description>
   <CATEGORYMEM index="0" category="7" />
@@ -14733,7 +14793,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2B6" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2BB" flags="0x0">
   <title>ShiftIdleCoolantMin</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Shift into P/N: coolant above which ShiftIdleDelayCoolant applies; exact stock bytes FF. Source-qualified; no changed calibration or physical measurement. $1F43</description>
   <CATEGORYMEM index="0" category="7" />
@@ -14745,7 +14805,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2B7" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2BC" flags="0x0">
   <title>IacRollCoolantMin</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Rolling IAC target: below this coolant the IacLearned value is used instead; exact stock bytes A6. Source-qualified; no changed calibration or physical measurement. $2068</description>
   <CATEGORYMEM index="0" category="7" />
@@ -14757,7 +14817,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2B8" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2BD" flags="0x0">
   <title>IdleStableCoolantMin</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Idle state flags (IdleStateFlags): stable idle needs coolant above this value; exact stock bytes CD. Source-qualified; no changed calibration or physical measurement. $216B</description>
   <CATEGORYMEM index="0" category="7" />
@@ -14769,7 +14829,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2B9" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2BE" flags="0x0">
   <title>SpeedCtlRpmJumpMinRpm</title>
   <description>CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Speed control rpm-jump check: engine rpm at or above this value; exact stock bytes 26 00. Source-qualified; no changed calibration or physical measurement. $2303</description>
   <CATEGORYMEM index="0" category="12" />
@@ -14781,7 +14841,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2BA" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2BF" flags="0x0">
   <title>MonSteadyCoolantMin</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Steady-state condition: coolant above this value; exact stock bytes CD. Source-qualified; no changed calibration or physical measurement. $244A</description>
   <CATEGORYMEM index="0" category="8" />
@@ -14793,7 +14853,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2BB" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2C0" flags="0x0">
   <title>MonSteadyRpmMin</title>
   <description>CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Steady-state condition (CamCrankRelation, P1390): first rpm window, engine rpm above this value; exact stock bytes 12. Source-qualified; no changed calibration or physical measurement. $244F</description>
   <CATEGORYMEM index="0" category="8" />
@@ -14805,7 +14865,247 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2BC" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2C1" flags="0x0">
+  <title>PurgeTestDelayCount</title>
+  <description>Purge flow test (PurgeFlowTest, idle, purge cell 1): passes with the entry conditions met before the start values are taken $2464</description>
+  <CATEGORYMEM index="0" category="8" />
+  <EMBEDDEDDATA mmedaddress="0x2464" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2C2" flags="0x0">
+  <title>PurgeTestBaroMin</title>
+  <description>Purge flow test (PurgeFlowTest, idle, purge cell 1): Baro at or above this $2465</description>
+  <CATEGORYMEM index="0" category="8" />
+  <EMBEDDEDDATA mmedaddress="0x2465" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units>kPa</units>
+  <decimalpl>1</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X/2.428">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2C3" flags="0x0">
+  <title>PurgeTestRpmRise</title>
+  <description>Purge flow test (PurgeFlowTest, idle, purge cell 1): rise of EngineRpm over the start value that counts as a purge effect $2466</description>
+  <CATEGORYMEM index="0" category="8" />
+  <EMBEDDEDDATA mmedaddress="0x2466" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units>rpm</units>
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X*32">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2C4" flags="0x0">
+  <title>PurgeTestRampMin</title>
+  <description>Purge flow test (PurgeFlowTest, idle, purge cell 1): purge test ramp (PurgeTestRamp) at or above which the effect is judged $2467</description>
+  <CATEGORYMEM index="0" category="8" />
+  <EMBEDDEDDATA mmedaddress="0x2467" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2C5" flags="0x0">
+  <title>PurgeTestTrimDrop</title>
+  <description>Purge flow test (PurgeFlowTest, idle, purge cell 1): drop of the filtered short-term trim from its start value that counts as a purge effect $2469</description>
+  <CATEGORYMEM index="0" category="8" />
+  <EMBEDDEDDATA mmedaddress="0x2469" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2C6" flags="0x0">
+  <title>PurgeTestSparkDrop</title>
+  <description>Purge flow test (PurgeFlowTest, idle, purge cell 1): drop of SparkAdvanceD11 from its start value that counts as a purge effect $246A</description>
+  <CATEGORYMEM index="0" category="8" />
+  <EMBEDDEDDATA mmedaddress="0x246A" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units>deg BTDC</units>
+  <decimalpl>1</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X/2">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2C7" flags="0x0">
+  <title>PurgeTestRampStep</title>
+  <description>Purge flow test (PurgeFlowTest, idle, purge cell 1): step added to the test ramp PurgeTestRamp (PurgeTestRampUp) $246B</description>
+  <CATEGORYMEM index="0" category="8" />
+  <EMBEDDEDDATA mmedaddress="0x246B" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2C8" flags="0x0">
+  <title>PurgeTestRampPeriod</title>
+  <description>Purge flow test (PurgeFlowTest, idle, purge cell 1): PurgeTestTick count between ramp steps up $246C</description>
+  <CATEGORYMEM index="0" category="8" />
+  <EMBEDDEDDATA mmedaddress="0x246C" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2C9" flags="0x0">
+  <title>PurgeFlowFailCount</title>
+  <description>Purge flow test (PurgeFlowTest, idle, purge cell 1): tests without a purge effect that set the purge flow failure (MonStatusPurge bit 3); 7 at most $246D</description>
+  <CATEGORYMEM index="0" category="8" />
+  <EMBEDDEDDATA mmedaddress="0x246D" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2CA" flags="0x0">
+  <title>PurgeTestMapMax</title>
+  <description>Purge flow test (PurgeFlowTest, idle, purge cell 1): Map below this $246E</description>
+  <CATEGORYMEM index="0" category="8" />
+  <EMBEDDEDDATA mmedaddress="0x246E" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units>kPa</units>
+  <decimalpl>1</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X/2.428">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2CB" flags="0x0">
+  <title>PurgeTestIacErrorMax</title>
+  <description>Purge flow test (PurgeFlowTest, idle, purge cell 1): IacTarget minus IacPosition (absolute) at or below this $2470</description>
+  <CATEGORYMEM index="0" category="8" />
+  <EMBEDDEDDATA mmedaddress="0x2470" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2CC" flags="0x0">
+  <title>PurgeTestIacRiseMax</title>
+  <description>Purge flow test (PurgeFlowTest, idle, purge cell 1): rise of IacPosition over the start value at or below this while the test runs $2471</description>
+  <CATEGORYMEM index="0" category="8" />
+  <EMBEDDEDDATA mmedaddress="0x2471" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2CD" flags="0x0">
+  <title>PurgeTrimFilterGain</title>
+  <description>Purge cell trim filter (PurgeCellTrimFilter): step gain of the filtered short-term trims PurgeTrimFilt1/2 in the idle cell $2472</description>
+  <CATEGORYMEM index="0" category="5" />
+  <EMBEDDEDDATA mmedaddress="0x2472" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2CE" flags="0x0">
+  <title>PurgeTestRampDownStep</title>
+  <description>Purge flow test: step taken off the test ramp PurgeTestRamp after the test (PurgeTestRampDown) $2473</description>
+  <CATEGORYMEM index="0" category="8" />
+  <EMBEDDEDDATA mmedaddress="0x2473" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2CF" flags="0x0">
+  <title>PurgeTestRampDownPeriod</title>
+  <description>Purge flow test: PurgeTestTick count between ramp steps down $2474</description>
+  <CATEGORYMEM index="0" category="8" />
+  <EMBEDDEDDATA mmedaddress="0x2474" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2D0" flags="0x0">
+  <title>PurgeTestRpmErrorMax</title>
+  <description>Purge flow test (PurgeFlowTest, idle, purge cell 1): EngineRpm minus IdleTarget (absolute) below this $2475</description>
+  <CATEGORYMEM index="0" category="8" />
+  <EMBEDDEDDATA mmedaddress="0x2475" mmedelementsizebits="16" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2D1" flags="0x0">
+  <title>PurgeTestBattTempMin</title>
+  <description>Purge flow test (PurgeFlowTest, idle, purge cell 1): BatteryTemp at or above this $2477</description>
+  <CATEGORYMEM index="0" category="8" />
+  <EMBEDDEDDATA mmedaddress="0x2477" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units>deg C</units>
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X-128">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2D2" flags="0x0">
+  <title>PurgeTestSpeedMax</title>
+  <description>Purge flow test (PurgeFlowTest, idle, purge cell 1): VehicleSpeedCoarse below this $2478</description>
+  <CATEGORYMEM index="0" category="8" />
+  <EMBEDDEDDATA mmedaddress="0x2478" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2D3" flags="0x0">
+  <title>PurgeTestTrimDropAlt</title>
+  <description>As PurgeTestTrimDrop with IdleFlags bit 6 set $247A</description>
+  <CATEGORYMEM index="0" category="8" />
+  <EMBEDDEDDATA mmedaddress="0x247A" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2D4" flags="0x0">
+  <title>PurgeTestRpmRiseAlt</title>
+  <description>As PurgeTestRpmRise with IdleFlags bit 6 set $247B</description>
+  <CATEGORYMEM index="0" category="8" />
+  <EMBEDDEDDATA mmedaddress="0x247B" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units>rpm</units>
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X*32">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x2D5" flags="0x0">
   <title>VacLeakRpmMin</title>
   <description>CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Vacuum-leak check: engine rpm at or above this value; exact stock bytes 3E. Source-qualified; no changed calibration or physical measurement. $248E</description>
   <CATEGORYMEM index="0" category="8" />
@@ -14817,7 +15117,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2BD" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2D6" flags="0x0">
   <title>VacLeakRecoverRpmMax</title>
   <description>CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Vacuum leak monitor: after a fault, rpm below this value off idle counts towards clearing the rpm limit; exact stock bytes 1F. Source-qualified; no changed calibration or physical measurement. $248F</description>
   <CATEGORYMEM index="0" category="8" />
@@ -14829,7 +15129,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2BE" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2D7" flags="0x0">
   <title>ExpectedMapRpmMin</title>
   <description>CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: MAP/throttle rationality runs above this engine rpm; exact stock bytes 2F. Source-qualified; no changed calibration or physical measurement. $2491</description>
   <CATEGORYMEM index="0" category="8" />
@@ -14841,7 +15141,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2BF" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2D8" flags="0x0">
   <title>O2MonCoolantMin</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: O2 sensor monitor at idle: coolant at or above this value; exact stock bytes B1. Source-qualified; no changed calibration or physical measurement. $2531</description>
   <CATEGORYMEM index="0" category="8" />
@@ -14853,7 +15153,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2C0" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2D9" flags="0x0">
   <title>O2DownRichSeen</title>
   <description>Downstream O2 response monitor (O2DownResponseMonitor), rich test: O2DownBank1Raw at or above this counts as the response $2559</description>
   <CATEGORYMEM index="0" category="8" />
@@ -14865,7 +15165,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2C1" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2DA" flags="0x0">
   <title>O2DownLeanSeen</title>
   <description>Downstream O2 response monitor, lean test: O2DownBank1Raw below this counts as the response $255A</description>
   <CATEGORYMEM index="0" category="8" />
@@ -14877,7 +15177,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2C2" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2DB" flags="0x0">
   <title>O2DownResponseTimeMax</title>
   <description>Downstream O2 response monitor: test time (counts every 8 main loops) at or above which a test without response fails $255B</description>
   <CATEGORYMEM index="0" category="8" />
@@ -14889,7 +15189,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2C3" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2DC" flags="0x0">
   <title>O2DownTestTimeMin</title>
   <description>Downstream O2 response monitor: when the test conditions are lost with the test time below this, the time is cleared $255C</description>
   <CATEGORYMEM index="0" category="8" />
@@ -14901,7 +15201,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2C4" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2DD" flags="0x0">
   <title>O2DownRichFailCount</title>
   <description>Downstream O2 response monitor: failed rich tests that report the fault (row $3915 on A) $255D</description>
   <CATEGORYMEM index="0" category="8" />
@@ -14913,7 +15213,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2C5" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2DE" flags="0x0">
   <title>O2DownLeanFailCount</title>
   <description>Downstream O2 response monitor: failed lean tests that report the fault $255E</description>
   <CATEGORYMEM index="0" category="8" />
@@ -14925,7 +15225,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2C6" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2DF" flags="0x0">
   <title>O2DownRichUpMin</title>
   <description>Downstream O2 response monitor, rich test at wide-open throttle: upstream O2 raw readings above this $255F</description>
   <CATEGORYMEM index="0" category="8" />
@@ -14937,7 +15237,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2C7" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2E0" flags="0x0">
   <title>O2DownLeanUpMax</title>
   <description>Downstream O2 response monitor, lean test at idle: upstream O2 raw readings at or below this $2560</description>
   <CATEGORYMEM index="0" category="8" />
@@ -14949,7 +15249,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2C8" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2E1" flags="0x0">
   <title>CatCruiseSpeedMin</title>
   <description>Catalyst activity counters (CatMonO2Activity): VehicleSpeed at or above this with the throttle open counts as cruise $25F1</description>
   <CATEGORYMEM index="0" category="8" />
@@ -14961,7 +15261,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2C9" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2E2" flags="0x0">
   <title>CatActivityCoolantMin</title>
   <description>Catalyst activity counters: CoolantTemp at or above this; below it the counters are cleared $25F2</description>
   <CATEGORYMEM index="0" category="8" />
@@ -14973,7 +15273,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2CA" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2E3" flags="0x0">
   <title>CatIdleCountMax</title>
   <description>Catalyst activity counters: limit of CatIdleCount $25F3</description>
   <CATEGORYMEM index="0" category="8" />
@@ -14985,7 +15285,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2CB" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2E4" flags="0x0">
   <title>CatCruiseCountMax</title>
   <description>Catalyst activity counters: limit of CatCruiseCount $25F4</description>
   <CATEGORYMEM index="0" category="8" />
@@ -14997,7 +15297,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2CC" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2E5" flags="0x0">
   <title>CatCruiseExcessMin</title>
   <description>Catalyst activity counters: CatCruiseExcess at or above this sets CatMonFlags bit 5 $25F6</description>
   <CATEGORYMEM index="0" category="8" />
@@ -15009,7 +15309,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2CD" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2E6" flags="0x0">
   <title>CatMonSampleDelay</title>
   <description>Catalyst monitor (CatMonitorBank1/2): passes (one in two main loops) after the test window is entered before switches are counted $260C</description>
   <CATEGORYMEM index="0" category="8" />
@@ -15021,7 +15321,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2CE" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2E7" flags="0x0">
   <title>CatMonUpLowOffset</title>
   <description>Catalyst monitor: offset added to ClosedLoop711 for the lower switch threshold of the upstream O2 reading (CatMonUpLow1/2) $260D</description>
   <CATEGORYMEM index="0" category="8" />
@@ -15033,7 +15333,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2CF" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2E8" flags="0x0">
   <title>CatMonUpHighOffset</title>
   <description>Catalyst monitor: offset added to ClosedLoop711 for the upper switch threshold of the upstream O2 reading (CatMonUpHigh1/2) $260E</description>
   <CATEGORYMEM index="0" category="8" />
@@ -15045,7 +15345,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2D0" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2E9" flags="0x0">
   <title>CatMonDownLow</title>
   <description>Catalyst monitor: downstream O2 reading below which a downstream switch ends (hysteresis with CatMonDownHigh) $260F</description>
   <CATEGORYMEM index="0" category="8" />
@@ -15057,7 +15357,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2D1" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2EA" flags="0x0">
   <title>CatMonDownHigh</title>
   <description>Catalyst monitor: downstream O2 reading above which a downstream switch is counted $2610</description>
   <CATEGORYMEM index="0" category="8" />
@@ -15069,7 +15369,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2D2" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2EB" flags="0x0">
   <title>CatMonTestLength</title>
   <description>Catalyst monitor: length of one test in counted passes (CatMonTime1/2); then the ratio of downstream to upstream switches is taken $2611</description>
   <CATEGORYMEM index="0" category="8" />
@@ -15081,7 +15381,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2D3" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2EC" flags="0x0">
   <title>CatMonTestsNeeded</title>
   <description>Catalyst monitor: passing tests counted in the low three bits of CatMonResult1/2 before the monitor is complete $2613</description>
   <CATEGORYMEM index="0" category="8" />
@@ -15093,7 +15393,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2D4" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2ED" flags="0x0">
   <title>EgrMonPhase1Time</title>
   <description>EGR monitor test (EgrMonTest): length of phase 1 (EGR on), in passes of EgrMonPhaseTimer; above it phase 2 (EGR off) starts $2614</description>
   <CATEGORYMEM index="0" category="3" />
@@ -15105,7 +15405,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2D5" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2EE" flags="0x0">
   <title>EgrMonTrimHigh</title>
   <description>EGR monitor test: both short-term trims must be at or below this (signed) $2616</description>
   <CATEGORYMEM index="0" category="3" />
@@ -15117,7 +15417,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2D6" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2EF" flags="0x0">
   <title>EgrMonTrimLow</title>
   <description>EGR monitor test: both short-term trims must be at or above this (signed) $2617</description>
   <CATEGORYMEM index="0" category="3" />
@@ -15129,7 +15429,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2D7" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2F0" flags="0x0">
   <title>EgrMonMapMin1</title>
   <description>EGR monitor test, phase 1: Map at or above this $2618</description>
   <CATEGORYMEM index="0" category="3" />
@@ -15141,7 +15441,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2D8" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2F1" flags="0x0">
   <title>EgrMonMapMax1</title>
   <description>EGR monitor test, phase 1: Map below this $2619</description>
   <CATEGORYMEM index="0" category="3" />
@@ -15153,7 +15453,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2D9" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2F2" flags="0x0">
   <title>EgrMonMapMin2</title>
   <description>EGR monitor test, phase 2: Map at or above this $261A</description>
   <CATEGORYMEM index="0" category="3" />
@@ -15165,7 +15465,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2DA" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2F3" flags="0x0">
   <title>EgrMonMapMax2</title>
   <description>EGR monitor test, phase 2: Map below this $261B</description>
   <CATEGORYMEM index="0" category="3" />
@@ -15177,7 +15477,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2DB" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2F4" flags="0x0">
   <title>EgrMonThrottleMin1</title>
   <description>EGR monitor test, phase 1: ThrottleAboveClosed at or above this $261C</description>
   <CATEGORYMEM index="0" category="3" />
@@ -15189,7 +15489,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2DC" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2F5" flags="0x0">
   <title>EgrMonThrottleMax1</title>
   <description>EGR monitor test, phase 1: ThrottleAboveClosed below this $261D</description>
   <CATEGORYMEM index="0" category="3" />
@@ -15201,7 +15501,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2DD" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2F6" flags="0x0">
   <title>EgrMonMapAccelMax</title>
   <description>EGR monitor test, phase 1: MapAccelFuel at or below this $261E</description>
   <CATEGORYMEM index="0" category="3" />
@@ -15213,7 +15513,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2DE" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2F7" flags="0x0">
   <title>EgrMonTpsAccelMax</title>
   <description>EGR monitor test, phase 1: AccelTpsFuel at or below this $2620</description>
   <CATEGORYMEM index="0" category="3" />
@@ -15225,7 +15525,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2DF" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2F8" flags="0x0">
   <title>EgrMonTipInMax</title>
   <description>EGR monitor test, phase 1: TipInFuel at or below this $2622</description>
   <CATEGORYMEM index="0" category="3" />
@@ -15237,7 +15537,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2E0" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2F9" flags="0x0">
   <title>EgrMonDecelLeanMin</title>
   <description>EGR monitor test, phase 1: DecelLeanFuel 0 or at or above this $2624</description>
   <CATEGORYMEM index="0" category="3" />
@@ -15249,7 +15549,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2E1" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2FA" flags="0x0">
   <title>EgrMonThrottleMin2</title>
   <description>EGR monitor test, phase 2: ThrottleAboveClosed at or above this $2625</description>
   <CATEGORYMEM index="0" category="3" />
@@ -15261,7 +15561,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2E2" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2FB" flags="0x0">
   <title>EgrMonThrottleMax2</title>
   <description>EGR monitor test, phase 2: ThrottleAboveClosed below this $2626</description>
   <CATEGORYMEM index="0" category="3" />
@@ -15273,7 +15573,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2E3" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2FC" flags="0x0">
   <title>EgrMonRpmMin1</title>
   <description>EGR monitor test, phase 1: EngineRpm at or above this $2627</description>
   <CATEGORYMEM index="0" category="3" />
@@ -15285,7 +15585,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2E4" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2FD" flags="0x0">
   <title>EgrMonRpmMax1</title>
   <description>EGR monitor test, phase 1: EngineRpm below this $2628</description>
   <CATEGORYMEM index="0" category="3" />
@@ -15297,7 +15597,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2E5" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2FE" flags="0x0">
   <title>EgrMonRpmMin2</title>
   <description>EGR monitor test, phase 2: EngineRpm at or above this $2629</description>
   <CATEGORYMEM index="0" category="3" />
@@ -15309,7 +15609,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2E6" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2FF" flags="0x0">
   <title>EgrMonRpmMax2</title>
   <description>EGR monitor test, phase 2: EngineRpm below this $262A</description>
   <CATEGORYMEM index="0" category="3" />
@@ -15321,7 +15621,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2E7" flags="0x0">
+ <XDFCONSTANT uniqueid="0x300" flags="0x0">
   <title>EgrFlowFailCount</title>
   <description>EGR flow report (EgrFlowReport): failed tests that set the EGR flow failure (P0401) $262B</description>
   <CATEGORYMEM index="0" category="3" />
@@ -15333,7 +15633,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2E8" flags="0x0">
+ <XDFCONSTANT uniqueid="0x301" flags="0x0">
   <title>EgrFlowPassCount</title>
   <description>EGR flow report: count after which the monitor is complete for the drive cycle $262C</description>
   <CATEGORYMEM index="0" category="3" />
@@ -15345,7 +15645,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2E9" flags="0x0">
+ <XDFCONSTANT uniqueid="0x302" flags="0x0">
   <title>EgrMonPhase2Time</title>
   <description>EGR monitor (EgrOutputControl): phase timer at which a test whose trim change is below EgrMonDeltaMin is reported by EgrFlowReport $262D</description>
   <CATEGORYMEM index="0" category="3" />
@@ -15357,7 +15657,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2EA" flags="0x0">
+ <XDFCONSTANT uniqueid="0x303" flags="0x0">
   <title>EgrMonDeltaMin</title>
   <description>EGR monitor (EgrOutputControl): change of the averaged trim between EGR on and off (EgrMonTrimDelta) at or above which the test passes (EgrMonReset) $262F</description>
   <CATEGORYMEM index="0" category="3" />
@@ -15369,7 +15669,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2EB" flags="0x0">
+ <XDFCONSTANT uniqueid="0x304" flags="0x0">
   <title>EgrMonStartCoolantMin</title>
   <description>EGR monitor test: StartCoolantTemp2 must be above this; at or below it the monitor is disabled for the drive cycle $2631</description>
   <CATEGORYMEM index="0" category="3" />
@@ -15381,7 +15681,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2EC" flags="0x0">
+ <XDFCONSTANT uniqueid="0x305" flags="0x0">
   <title>EgrMonVacuumMin</title>
   <description>EGR monitor test: ManifoldVacuum at or above this $2632</description>
   <CATEGORYMEM index="0" category="3" />
@@ -15393,7 +15693,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2ED" flags="0x0">
+ <XDFCONSTANT uniqueid="0x306" flags="0x0">
   <title>EgrMonRunTimeMin</title>
   <description>EGR monitor test: Count3s at or above this (about 3 s per count) $2633</description>
   <CATEGORYMEM index="0" category="3" />
@@ -15405,7 +15705,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2EE" flags="0x0">
+ <XDFCONSTANT uniqueid="0x307" flags="0x0">
   <title>EgrMonTrimStep</title>
   <description>EGR monitor trim tracking (EgrMonCalc): step by which the held maximum or minimum trim moves back once held EgrMonTrimHoldCount passes $2634</description>
   <CATEGORYMEM index="0" category="3" />
@@ -15417,7 +15717,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2EF" flags="0x0">
+ <XDFCONSTANT uniqueid="0x308" flags="0x0">
   <title>EgrMonTrimHoldCount</title>
   <description>EGR monitor trim tracking: passes a maximum or minimum is held before it moves by EgrMonTrimStep $2635</description>
   <CATEGORYMEM index="0" category="3" />
@@ -15429,7 +15729,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2F0" flags="0x0">
+ <XDFCONSTANT uniqueid="0x309" flags="0x0">
   <title>EgrMonSwitchMax</title>
   <description>EGR monitor trim tracking, phase 2: O2 switch count at which the held maximum and minimum restart from the current trim $2636</description>
   <CATEGORYMEM index="0" category="3" />
@@ -15441,7 +15741,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2F1" flags="0x0">
+ <XDFCONSTANT uniqueid="0x30A" flags="0x0">
   <title>MisfireIdleCoolantMax</title>
   <description>CAL-SCALARS-16: direct target compare against ECT/IAT, all collected direct sites preceded by same-width source load. Reference role: Idle hold-off branch: coolant up to this value; exact stock bytes D0. Source-qualified; no changed calibration or physical measurement. $26D4</description>
   <CATEGORYMEM index="0" category="8" />
@@ -15453,7 +15753,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2F2" flags="0x0">
+ <XDFCONSTANT uniqueid="0x30B" flags="0x0">
   <title>ChargeMonRpmMin</title>
   <description>CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Charging monitor: engine rpm at or above this value; exact stock bytes 24. Source-qualified; no changed calibration or physical measurement. $3DBB</description>
   <CATEGORYMEM index="0" category="8" />
@@ -15465,7 +15765,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2F3" flags="0x0">
+ <XDFCONSTANT uniqueid="0x30C" flags="0x0">
   <title>O2DownCruiseExcessMin</title>
   <description>Downstream O2 response monitor: CatCruiseCount minus CatIdleCount at or above this before testing $4326</description>
   <CATEGORYMEM index="0" category="8" />

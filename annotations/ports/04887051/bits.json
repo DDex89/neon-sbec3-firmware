@@ -455,5 +455,15 @@
   "5": "park/neutral switch (gear state, starter cut, park/neutral monitor)",
   "6": "power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 7 in family A)",
   "7": "A/C request switch (AcClutchControl, EquipmentDetect)"
+ },
+ "PurgeTestState": {
+  "0": "purge flow test fail count, bits 0-2 (counted up to PurgeFlowFailCount, 7 at most)",
+  "1": "purge flow test fail count, bits 0-2",
+  "2": "purge flow test fail count, bits 0-2",
+  "3": "purge flow test measuring: start values taken (PurgeTestIacStart, PurgeTestRpmStart, PurgeTestSparkStart, PurgeTestTrim1/2Start, PurgeTestCommandStart)",
+  "4": "purge flow test decided for this drive: purge effect seen, or the fail count reached PurgeFlowFailCount",
+  "5": "purge flow test cold-start check done (PurgeTestColdStartMax)",
+  "6": "A/C off request (AcFlags bit 6) was set when the test values were taken",
+  "7": "A/C bus bit (AcFlags bit 2) was clear when the test values were taken"
  }
 }

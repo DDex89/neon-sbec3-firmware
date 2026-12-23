@@ -628,8 +628,27 @@ CalcEngine577    equ $01BD        ; $F81BD
 FuelSysCount3    equ $01BE        ; $F81BE
 FuelSysTooLeanCount2 equ $01BF        ; $F81BF
 O2MemChangeHold2 equ $01C0        ; $F81C0
-PurgeFlow5B4     equ $01D3        ; $F81D3
-O2Activity545    equ $01DC        ; $F81DC
+PurgeTestSparkStart equ $01D0        ; $F81D0
+PurgeTestTick    equ $01D1        ; $F81D1
+PurgeTestDutyStart equ $01D2        ; $F81D2
+PurgeTestIacStart equ $01D3        ; $F81D3
+PurgeTestRpmStart equ $01D4        ; $F81D4
+PurgeTestState   equ $01D5        ; $F81D5
+;                 bit 7: A/C bus bit (AcFlags bit 2) was clear when the test values were taken
+;                 bit 6: A/C off request (AcFlags bit 6) was set when the test values were taken
+;                 bit 5: purge flow test cold-start check done (PurgeTestColdStartMax)
+;                 bit 4: purge flow test decided for this drive: purge effect seen, or the fail count reached PurgeFlowFailCount
+;                 bit 3: purge flow test measuring: start values taken (PurgeTestIacStart, PurgeTestRpmStart, PurgeTestSparkStart, PurgeTestTrim1/2Start, PurgeTestCommandStart)
+;                 bit 2: purge flow test fail count, bits 0-2
+;                 bit 1: purge flow test fail count, bits 0-2
+;                 bit 0: purge flow test fail count, bits 0-2 (counted up to PurgeFlowFailCount, 7 at most)
+PurgeTestDelay   equ $01D7        ; $F81D7
+PurgeTrimFilt1   equ $01D8        ; $F81D8
+PurgeTrimFilt2   equ $01D9        ; $F81D9
+PurgeTestTrim1Start equ $01DA        ; $F81DA
+PurgeTestTrim2Start equ $01DB        ; $F81DB
+PurgeTestRamp    equ $01DC        ; $F81DC
+PurgeTestCommandStart equ $01DD        ; $F81DD
 Count191ms       equ $01DF        ; $F81DF
 Scratch0         equ $01F0        ; $F81F0
 Scratch1         equ $01F1        ; $F81F1
@@ -1114,7 +1133,11 @@ PurgeCellFlags   equ $03CE        ; $F83CE
 PurgeDelay       equ $03CF        ; $F83CF
 PurgeDuty        equ $03D0        ; $F83D0
 PurgeRamp        equ $03D1        ; $F83D1
+PurgeCommandRaw  equ $03D2        ; $F83D2
 PurgeStartRamp   equ $03D3        ; $F83D3
+PurgeCommandRamped equ $03D4        ; $F83D4
+PurgeStartRampHigh equ $03D5        ; $F83D5
+PurgeStartRampLow equ $03D6        ; $F83D6
 CalcFuel432      equ $03D7        ; $F83D7
 Reset434         equ $03D9        ; $F83D9
 PurgeCell43F     equ $03DB        ; $F83DB
@@ -1277,6 +1300,7 @@ VinIndex         equ $0484        ; $F8484
 FuelLevelScaled  equ $0485        ; $F8485
 FuelSenderScaled equ $0486        ; $F8486
 BusTemp          equ $0487        ; $F8487
+BusMsg52Value    equ $0488        ; $F8488
 DiagCommand      equ $048C        ; $F848C
 DiagParam1       equ $048D        ; $F848D
 DiagParam2       equ $048E        ; $F848E
@@ -1862,6 +1886,7 @@ CatMonUpHigh2    equ $06D1        ; $F86D1
 CatMonUpLow1     equ $06D2        ; $F86D2
 CatMonUpLow2     equ $06D3        ; $F86D3
 IacKickTimer     equ $06D7        ; $F86D7
+PurgeTestRampAtCheck equ $06DA        ; $F86DA
 VssPeriodAvgHigh equ $06DE        ; $F86DE
 VssPeriodAvgLow  equ $06E0        ; $F86E0
 O2DownResponseTime equ $06F4        ; $F86F4
