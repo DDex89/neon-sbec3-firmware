@@ -3107,7 +3107,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x154" flags="0x0">
   <title>IdleEnrichSoakTime</title>
-  <description>Idle enrichment against the engine-off time EngineOffTime, into IdleEnrichSoak $0EA3, 2D; inputs: $96,Z</description>
+  <description>Idle enrichment against the engine-off time EngineOffTime, into IdleEnrichSoak $0EA3, 2D; inputs: EngineOffTime</description>
   <CATEGORYMEM index="0" category="6" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -12387,7 +12387,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x24F" flags="0x0">
   <title>LdpPumpTimeByLevel</title>
-  <description>Leak detection pump, pump-up state: state time limit (LdpStateTime) against fuel level $2AA0, 2D; inputs: $31,Z</description>
+  <description>Leak detection pump, pump-up state: state time limit (LdpStateTime) against fuel level $2AA0, 2D; inputs: FuelLevelScaled</description>
   <CATEGORYMEM index="0" category="9" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -12423,7 +12423,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x250" flags="0x0">
   <title>LdpPumpTimeByLevel2</title>
-  <description>As LdpPumpTimeByLevel with LdpFlags3 bit 1 set $2AAC, 2D; inputs: $31,Z</description>
+  <description>As LdpPumpTimeByLevel with LdpFlags3 bit 1 set $2AAC, 2D; inputs: FuelLevelScaled</description>
   <CATEGORYMEM index="0" category="9" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />

@@ -72,8 +72,12 @@ cross-project documentation audit that stays there.
   constant on A/B ([OBD doc](docs/en/obd-monitors-by-family.md)). Also the four 128 KiB fuel system
   monitors (fail, pass, adaptive-at-limit and delay counters, combined trim, limit flags, option
   byte $0328/$032A, 8 constants) and WarmupFactor; 159 constants and 103 RAM names of A carried to
-  05269854 at identical addresses. Unnamed RAM left (below $0800): 96 on A, 127 on B, 101 on C, 62 on
-  05269854.
+  05269854 at identical addresses. Also reference RAM names carried through short-form operands
+  (fault list FaultList0-6/Last/Info1-3 in all 128 KiB images, fuel sender, EngineOffTime and others),
+  the A/C cut-outs (AcCutLogic: timers, AcClutchStableTime, 8 constants), the warm O2 no-activity test
+  (O2NoActTimer, O2NoActivityDescriptors, 2 constants), idle air and idle MAP learning (IacLearnDrive/
+  Neutral, IdleMapLearned, Options0327, 5 constants), the PIT dividers and speed control bytes.
+  Unnamed RAM left (below $0800): 58 on A, 88 on B, 90 on C, 24 on 05269854.
 
 ## 05269854 (1996 PL SOHC ATX)
 

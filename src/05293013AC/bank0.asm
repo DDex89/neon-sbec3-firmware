@@ -319,7 +319,9 @@ Options0325:
         dc.b    $28                                      ; Option byte (global configuration); bits used are listed with their names where known
 Options0326:
         dc.b    $B2                                      ; Option byte (global configuration); bits used are listed with their names where known
-        dc.b    $60,$00,$00
+Options0327:
+        dc.b    $60                                      ; Option byte: bit 0 selects the filtered learning of the idle MAP (IdleMapLoop)
+        dc.b    $00,$00
 Options032A:
         dc.b    $AA                                      ; Option byte: enables the checks of the four fuel system monitors (two per monitor and bank)
 Options032B:
@@ -509,23 +511,36 @@ IacLowRpm:
         dc.b    $0F,$A0                                  ; Segment rpm below which the low-rpm branch of IdleTargetControl applies
 AcRelayRpmLow:
         dc.b    $FF,$00                                  ; A/C (AcCutLogic, IdleTargetControl): engine rpm (word) below which the clutch relay is switched on again (ControlFlags943 bit 0 cleared) while the A/C is on (AcFlags bit 7 clear), and below which (SegmentRpm) the idle code applies the A/C idle air step; $FF00 = always below
-        dc.b    $FF
+AcWotCutThrottle:
+        dc.b    $FF                                      ; A/C cut-out 1 (AcCutLogic): ThrottleAboveClosed at or above this cuts the A/C for AcWotCutTime
 IacStartTimeMin:
         dc.b    $02                                      ; Time since start before the event logic of IdleTargetControl runs
 IacEventTimerInit:
         dc.b    $0C                                      ; Value of the IAC event timer IacEventTimer when the gear-change IAC starts
-        dc.b    $1F,$F4,$00,$00
+AcWotCutThrottleHyst:
+        dc.b    $1F                                      ; A/C cut-out 1: the cut holds until ThrottleAboveClosed falls below AcWotCutThrottle minus this
+AcCutCoolantHot:
+        dc.b    $F4                                      ; A/C cut (AcCutLogic, Options0321 bit 3 set): coolant above this cuts the A/C
+        dc.b    $00,$00
 AcPressureHighCut:
         dc.b    $00                                      ; A/C clutch (AcClutchControl): A/C sensor at or above this value cuts the clutch (high pressure); also used by the IAC A/C logic
-        dc.b    $00,$74
+        dc.b    $00
+AcCutCoolantMin:
+        dc.b    $74                                      ; A/C cut-outs 1 and 2 (AcCutLogic) run only with coolant above this (or IdleAcFlags bit 2 set)
 AcLaunchCutThrottle:
         dc.b    $07                                      ; A/C cut-out 2: throttle at or above this value
 AcLaunchCutRpmMax:
         dc.b    $FF                                      ; A/C cut-out 2: below this engine rpm
-        dc.b    $04,$04,$06
+AcLaunchCutTime:
+        dc.b    $04                                      ; A/C cut-out 2: length of the cut, in steps of one pass in 64 (about 766 ms)
+AcLaunchCutThrottleHyst:
+        dc.b    $04                                      ; A/C cut-out 2: the cut holds while ThrottleAboveClosed is above AcLaunchCutThrottle minus this
+AcWotCutTime:
+        dc.b    $06                                      ; A/C cut-out 1: length of the cut, in steps of one pass in 64 (about 766 ms)
 AcLaunchCutSpeedMax:
         dc.b    $08                                      ; A/C cut-out 2: below this vehicle speed
-        dc.b    $28
+AcLaunchCutSpeedEnd:
+        dc.b    $28                                      ; A/C cut-out 2: the cut holds while vehicle speed is below this
 
 ;---------------------------------------------------------------------------------------------------
 ; EgrThrottleSpeed ($0429): 2D table, 1 points, unsigned
@@ -1027,7 +1042,7 @@ IdleFuelTimeMin:
 ; IdleEnrichSoakTime ($0674): 2D table, 1 points, unsigned
 ; Idle enrichment against the engine-off time EngineOffTime, into IdleEnrichSoak
 ; x: raw, y: raw (units: docs/en/calibration.md)
-; Inputs: $73,Z
+; Inputs: EngineOffTime
 ; Read at $074CA
 ;---------------------------------------------------------------------------------------------------
 IdleEnrichSoakTime:
@@ -4010,7 +4025,12 @@ IdleMapLearnedMin:
         dc.b    $41                                      ; Lower limit of the learned idle MAP IdleMapLearned (outside the range it is reset from IacStartBaro)
 IdleMapLearnedMax:
         dc.b    $71                                      ; Upper limit of the learned idle MAP
-        dc.b    $58,$50,$20
+IdleMapLearnFieldMax:
+        dc.b    $58                                      ; Learned idle MAP (IdleMapLoop): learns only with FieldDuty below this
+IdleMapLearnDelayMax:
+        dc.b    $50                                      ; Learned idle MAP: passes (IdleMapLearnDelay) before the first learning step
+IdleMapLearnWindow:
+        dc.b    $20                                      ; Learned idle MAP: learns only with Map within this of IdleMapLearned
 
 ;---------------------------------------------------------------------------------------------------
 ; IacCoastMapGain ($1DD9): 2D table, 5 points, unsigned
@@ -4326,7 +4346,8 @@ IacAcOffHoldAdder:
         dc.b    $00                                      ; A/C clutch off kick: added to IacShiftTimer after |steps| x 0.64 (descriptor +$06)
 IacAcOffTimeAdder:
         dc.b    $00                                      ; A/C IAC: added to the hold time IacShiftTimer when the clutch disengages
-        dc.b    $37
+IacLearnPeriod:
+        dc.b    $37                                      ; Idle air learning (IacLearn): IacLearnTimer passes between learning steps
 IacAcOnHoldAdder:
         dc.b    $10                                      ; A/C clutch on kick: added to IacShiftTimer after |steps| x 0.64 (descriptor +$06)
 IacAcLoadAdder:
@@ -5031,7 +5052,8 @@ IacStartBaro:
         dc.b    3,$80                                    ; points, flags
         dc.b    172,70, 203,74, 240,85                   ; x, y
 
-        dc.b    $00
+IdleMapLearnFilter:
+        dc.b    $00                                      ; Learned idle MAP, filtered variant (Options0327 bit 0): Blend16 weight of the new Map into IdleMapLearnedFilt
 
 ;---------------------------------------------------------------------------------------------------
 ; IdleMapBase ($21DC): 3D table, 5 rows x 5 columns, unsigned
@@ -7246,7 +7268,10 @@ FaultTable:
         dc.b    $CE,$1B,$00,$03,$40,$18,$00,$00,$00,$00
         dc.b    $CF,$00,$00,$03,$80,$18,$00,$00,$00,$00
 
-        dc.b    $6E,$4D
+O2NoActBiasSettle:
+        dc.b    $6E                                      ; Warm O2 no-activity test (O2ActivityWarm), confirmation: O2InactiveTimer passes with IoCtl12 bit 14 set before the readings are judged
+O2NoActBiasHighMin:
+        dc.b    $4D                                      ; Warm O2 no-activity test, confirmation: a reading at or above this with IoCtl12 bit 14 set keeps counting the sensor's O2NoActTimer up to the fault (42)
 O2RawHigh:
         dc.b    $42                                      ; O2 sensor raw value at or above which the high-voltage check counts
 BusDataO2High:
@@ -9049,26 +9074,26 @@ L0543A:
         CLRB
         TBXK
         JSR     SciLogReceive
-        DEC     $068A,Z
+        DEC     >PitDivField,Z
         BGT     L0546C
         LDAA    #$04
-        STAA    $068A,Z
+        STAA    >PitDivField,Z
         BRCLR   >IoDriver6E,Z,#$20,L0546C                ; bit 5: generator field output on (word bit 13; ChargeControl, Isr_PIT)
         INC     >IdleMap32F,Z
         BNE     L0546C
         DEC     >IdleMap32F,Z
 L0546C:
-        DEC     $0689,Z
+        DEC     >PitDivIacStep,Z
         BGT     L0547C
         LDAA    #$09
-        STAA    $0689,Z
+        STAA    >PitDivIacStep,Z
         JSR     IacStepperDrive
 L0547C:
-        DEC     $043E,Z
+        DEC     >PitDivCcdTx,Z
         BNE     L05494
         ORP     #$00E0
         LDAA    #$18
-        STAA    $043E,Z
+        STAA    >PitDivCcdTx,Z
         JSR     CcdTransmit
         ANDP    #$FF7F
 L05494:
@@ -10205,7 +10230,7 @@ L066D8:
         BRSET   >MisfireFlags4,Z,#$08,L066F6
         BRSET   >MisfireFlags4,Z,#$04,L066F6
 L066F0:
-        BRCLR   $0327,#$20,L06706
+        BRCLR   >Options0327,#$20,L06706
 L066F6:
         ORAB    #$80
         LDAA    $1AEF
@@ -11421,10 +11446,10 @@ IdleEnrichment:
         LDAA    >IdleEnrichment813,Z
         DECA
         BNE     L0738E
-        LDAA    $73,Z
+        LDAA    <EngineOffTime,Z
         INCA
         BEQ     L0738C
-        STAA    $73,Z
+        STAA    <EngineOffTime,Z
 L0738C:
         LDAA    #$13
 L0738E:
@@ -11535,7 +11560,7 @@ L074A0:
         LDAA    >IdleFuelRamp,Z
         CLRB
         EMUL
-        LDAA    $73,Z
+        LDAA    <EngineOffTime,Z
         LDX     #IdleEnrichSoakTime
         JSR     Lookup2D
         STAA    >IdleEnrichSoak,Z
@@ -11987,7 +12012,7 @@ L07922:
         STE     >Temp4F4,Z
 L07936:
         BRSET   >ThrottleState,Z,#$80,L07942             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
-        BRSET   $0327,#$40,L0799E
+        BRSET   >Options0327,#$40,L0799E
 L07942:
         LDAB    >AccelMapCoolantFactor,Z
         LDAA    >Map,Z
@@ -12286,7 +12311,7 @@ L07C70:
         JSR     LookupWordStep
         BRA     L07CCA
 L07C80:
-        BRCLR   $0327,#$20,L07D54
+        BRCLR   >Options0327,#$20,L07D54
         LDAB    >Map,Z
         CMPB    >EventFuelMapMin
         BCS     L07C9C
@@ -15552,7 +15577,7 @@ L09ED8:
         LDAA    >ClosedLoop704,Z
         STAA    >Scratch3,Z
         JSR     O2CellUpdate
-        BRCLR   $0327,#$02,L09F2E
+        BRCLR   >Options0327,#$02,L09F2E
         BRCLR   >FuelModeFlags2,Z,#$80,L09F2E            ; bit 7: byte writes only; read by the event fuel, spark, misfire and purge code
         LDAB    >PurgeCellTrim1,Z
         SXT
@@ -15587,7 +15612,7 @@ L09F52:
         LDAA    >ClosedLoop72C,Z
         STAA    >Scratch3,Z
         JSR     O2CellUpdate
-        BRCLR   $0327,#$02,L09FA8
+        BRCLR   >Options0327,#$02,L09FA8
         BRCLR   >FuelModeFlags2,Z,#$80,L09FA8            ; bit 7: byte writes only; read by the event fuel, spark, misfire and purge code
         LDAB    >PurgeCellTrim1B2,Z
         SXT
@@ -16390,10 +16415,10 @@ L0A770:
         BCLR    >IdleFlags6,Z,#$40                       ; bit 6: idle air learning allowed: no flex cold start (IacLearn)
 L0A774:
         CLRA
-        LDAB    $0694,Z
+        LDAB    >IacLearnNeutral,Z
         BRSET   >Options0325,#$20,L0A78A                 ; bit 5: manual transmission: the gear state, park/neutral and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, IdleRpmTarget and others); set in 05293013AC
         BRCLR   >DriveFlags,Z,#$20,L0A78A                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
-        LDAB    $0693,Z
+        LDAB    >IacLearnDrive,Z
 L0A78A:
         STD     >ScratchE,Z
         CLRE
@@ -16428,16 +16453,16 @@ L0A7C8:
         BRCLR   >DriveFlags,Z,#$20,L0A7DA                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         XGAB
 L0A7DA:
-        STAA    $0693,Z
-        STAB    $0694,Z
+        STAA    >IacLearnDrive,Z
+        STAB    >IacLearnNeutral,Z
         BRCLR   >IdleFlags6,Z,#$40,L0A89E                ; bit 6: idle air learning allowed: no flex cold start (IacLearn)
-        LDAA    $06B2,Z
-        CMPA    $1F0C
+        LDAA    >IacLearnTimer,Z
+        CMPA    >IacLearnPeriod
         BCC     L0A7FA
-        INC     $06B2,Z
+        INC     >IacLearnTimer,Z
         LBRA    L0A89E
 L0A7FA:
-        CLR     $06B2,Z
+        CLR     >IacLearnTimer,Z
         LDAB    >IacTarget,Z
         CLRA
         SUBB    >Scratch3,Z
@@ -16482,11 +16507,11 @@ L0A86C:
         BRSET   >Options0325,#$20,L0A888                 ; bit 5: manual transmission: the gear state, park/neutral and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, IdleRpmTarget and others); set in 05293013AC
         BRCLR   >DriveFlags,Z,#$20,L0A888                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         LDY     #$8023
-        LDAB    $0693,Z
+        LDAB    >IacLearnDrive,Z
         BRA     L0A892
 L0A888:
         LDY     #$802B
-        LDAB    $0694,Z
+        LDAB    >IacLearnNeutral,Z
         TDE
 L0A892:
         PULM    D
@@ -16512,11 +16537,11 @@ L0A8C2:
         BRSET   >Options0325,#$20,L0A8DE                 ; bit 5: manual transmission: the gear state, park/neutral and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, IdleRpmTarget and others); set in 05293013AC
         BRCLR   >DriveFlags,Z,#$20,L0A8DE                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         LDY     #$8023
-        LDAB    $0693,Z
+        LDAB    >IacLearnDrive,Z
         BRA     L0A8E8
 L0A8DE:
         LDY     #$802B
-        LDAB    $0694,Z
+        LDAB    >IacLearnNeutral,Z
         TDE
 L0A8E8:
         PULM    D
@@ -16742,7 +16767,7 @@ L0AB02:
         DEC     >IacEventTimer,Z
         LBRA    L0AC24
 L0AB1E:
-        LDAA    $06DD,Z
+        LDAA    >AcClutchStableTime,Z
         CMPA    #$50
         LBCS    L0AC24
         BCLR    >IdleAcFlags,Z,#$C0                      ; bit 7: A/C idle step active (IdleTargetControl); AcClutchControl reads it; bit 6: set with bit 7 when the A/C idle step starts
@@ -16981,7 +17006,7 @@ L0ADFC:
         INC     >IdleTargetB02,Z
         LBRA    L0B072
 L0AE2A:
-        LDAA    $06DD,Z
+        LDAA    >AcClutchStableTime,Z
         CMPA    #$50
         LBCS    L0B072
         BRCLR   >IdleFlags,Z,#$80,L0AF7C                 ; bit 7: closed throttle while rolling at or above IdleRollSpeed (coast), or IacStepFlags bit 0 (IdleStateUpdate)
@@ -17708,7 +17733,7 @@ IacResetBaro:
         LDAA    <Baro,Z
         LDX     #IacStartBaro
         JSR     Lookup2D
-        STAA    $0033,Z
+        STAA    >IdleMapLearned,Z
         BRCLR   >Options031E,#$04,L0B720                 ; bit 2: A/C pressure sensor variant: idle A/C steps, clutch, cut and fan (AcClutchSpark, AcCutLogic, EquipmentDetect, IacLearn, IdleTargetControl)
         LDAA    <Baro,Z
         LDX     #IacShiftBaroFactor
@@ -17761,9 +17786,9 @@ IacResetHold:
         LDAA    #$FF
         STAA    >IacGearDelay,Z
         STAA    >IacGearDuration,Z
-        LDAA    $0033,Z
+        LDAA    >IdleMapLearned,Z
         CLRB
-        STD     $06DB,Z
+        STD     >IdleMapLearnedFilt,Z
         RTS
 
 ;---------------------------------------------------------------------------------------------------
@@ -17838,7 +17863,7 @@ L0B802:
         AIS     #$04
         STAB    >FieldDuty,Z
 L0B83A:
-        LDAA    $0033,Z
+        LDAA    >IdleMapLearned,Z
         CMPA    >IdleMapLearnedMin
         BCS     L0B84A
         CMPA    >IdleMapLearnedMax
@@ -17848,14 +17873,14 @@ L0B84A:
         LDX     #IacStartBaro
         JSR     Lookup2D
         CLRB
-        STAA    $0033,Z
-        STD     $06DB,Z
+        STAA    >IdleMapLearned,Z
+        STD     >IdleMapLearnedFilt,Z
 L0B85E:
-        BRSET   $0327,#$01,L0B876
-        LDAA    $0685,Z
-        CMPA    $1DD7
+        BRSET   >Options0327,#$01,L0B876                 ; bit 0: learned idle MAP (IdleMapLoop): filtered learning (IdleMapLearnFilter, one pass in 64) instead of steps of one count after IdleMapLearnDelayMax
+        LDAA    >IdleMapLearnDelay,Z
+        CMPA    >IdleMapLearnDelayMax
         BCC     L0B876
-        INC     $0685,Z
+        INC     >IdleMapLearnDelay,Z
         LBRA    L0B94E
 L0B876:
         BRCLR   >ScratchC,Z,#$02,L0B94E
@@ -17864,19 +17889,19 @@ L0B876:
         BRSET   >FaultSet0F,Z,#$08,L0B894                ; bit 3: P0551
         BRSET   >SwitchInputs2,Z,#$40,L0B94E             ; bit 6: power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 2)
 L0B894:
-        BRSET   $0327,#$01,L0B8EC
+        BRSET   >Options0327,#$01,L0B8EC                 ; bit 0: learned idle MAP (IdleMapLoop): filtered learning (IdleMapLearnFilter, one pass in 64) instead of steps of one count after IdleMapLearnDelayMax
         LDAA    >Map,Z
-        SUBA    $0033,Z
+        SUBA    >IdleMapLearned,Z
         BCC     L0B8A6
         NEGA
 L0B8A6:
-        CMPA    $1DD8
+        CMPA    >IdleMapLearnWindow
         LBCC    L0B94E
         LDAA    >FieldDuty,Z
-        CMPA    $1DD6
+        CMPA    >IdleMapLearnFieldMax
         LBCC    L0B94E
-        CLR     $0685,Z
-        LDAA    $0033,Z
+        CLR     >IdleMapLearnDelay,Z
+        LDAA    >IdleMapLearned,Z
         CMPA    >Map,Z
         LBEQ    L0B94E
         BHI     L0B8DA
@@ -17891,7 +17916,7 @@ L0B8DA:
         BHI     L0B8E6
         LDAA    >IdleMapLearnedMin
 L0B8E6:
-        STAA    $0033,Z
+        STAA    >IdleMapLearned,Z
         BRA     L0B94E
 L0B8EC:
         BRCLR   >MainLoopPhaseMask,Z,#$20,L0B94E         ; bit 5: one pass in 64 (about 766 ms)
@@ -17900,11 +17925,11 @@ L0B8EC:
         BCC     L0B8FE
         CLRA
 L0B8FE:
-        SUBA    $0033,Z
+        SUBA    >IdleMapLearned,Z
         BCC     L0B906
         NEGA
 L0B906:
-        CMPA    $1DD8
+        CMPA    >IdleMapLearnWindow
         BCC     L0B94E
         CLRB
         LDAA    >Map,Z
@@ -17913,9 +17938,9 @@ L0B906:
         CLRA
 L0B91A:
         TDE
-        LDD     $06DB,Z
+        LDD     >IdleMapLearnedFilt,Z
         PSHM    D,E
-        LDAA    $21DB
+        LDAA    >IdleMapLearnFilter
         JSR     Blend16
         AIS     #$04
         CMPA    >IdleMapLearnedMin
@@ -17929,13 +17954,13 @@ L0B93A:
         LDAA    >IdleMapLearnedMax
         CLRB
 L0B946:
-        STAA    $0033,Z
-        STD     $06DB,Z
+        STAA    >IdleMapLearned,Z
+        STD     >IdleMapLearnedFilt,Z
 L0B94E:
         LDAB    >Scratch4,Z
         BRCLR   >IdleFlags6,Z,#$80,L0B98C                ; bit 7: vehicle speed below the MAP-loop speed limit (IdleMapLoop)
         LDAB    >Map,Z
-        SUBB    $0033,Z
+        SUBB    >IdleMapLearned,Z
         BCC     L0B964
         CLRB
 L0B964:
@@ -19109,7 +19134,7 @@ L0C648:
 ; Called from: IacLearn (3 calls)
 ;---------------------------------------------------------------------------------------------------
 StepToward:
-        BRSET   $0327,#$04,L0C65C
+        BRSET   >Options0327,#$04,L0C65C
         CBA
         BEQ     L0C65C
         BHI     L0C65A
@@ -19592,9 +19617,9 @@ L0CB8E:
         STAA    >CrankSyncFlags2,Z
         LDAA    #$32
         STAA    <CamCrankSyncCount,Z
-        CLR     $003C,Z
-        CLR     $003D,Z
-        CLR     $003E,Z
+        CLR     >FuelSender11E,Z
+        CLR     >FuelSenderFuelUsed,Z
+        CLR     >FuelSenderShutdown,Z
         CLR     <EquipmentFlags,Z
         BRCLR   $032C,#$80,L0CBC6
         BSET    <EquipmentFlags,Z,#$08                   ; bit 3: copy of calibration bit $032C.7 at reset; never tested in family B
@@ -19824,7 +19849,7 @@ L0CDE4:
         STAA    $0385,Z
         STAA    >TipInTimer,Z
         STAA    $03A9,Z
-        STAA    $06DD,Z
+        STAA    >AcClutchStableTime,Z
         STAA    >IdleFuelRamp,Z
         STAA    >InjectorKillCyl1,Z
         STAA    >InjectorKillCyl2,Z
@@ -20443,7 +20468,7 @@ L0D5F2:
         LDAA    >EngineOffTimeStart,Z
         CMPA    >EngineOffTimeMin
         BCS     L0D602
-        CLR     $73,Z
+        CLR     <EngineOffTime,Z
 L0D602:
         BRCLR   >CatMonState1,Z,#$80,L0D61A
         LDAB    <CatMonResult1,Z
@@ -20470,7 +20495,7 @@ L0D638:
         CMPA    >FuelSenderReadTime
         BCS     L0D648
         LDAA    >FuelSenderFiltered,Z
-        STAA    $3E,Z
+        STAA    <FuelSenderShutdown,Z
 L0D648:
         JSR     NvChecksum
         STD     <ResetCheckWord,Z
@@ -22388,10 +22413,10 @@ L0EAEC:
 ; Pairs of RAM counter address and limit used by EventCounters
 ;---------------------------------------------------------------------------------------------------
 IncSaturateList:
-        dc.b    $05,$D9,$00,$FF,$05,$DA,$00,$FF          ; O2CellWork, $00FF, O2LearnTimer2, $00FF
-        dc.b    $05,$62,$00,$FF,$01,$D1,$00,$FF          ; CrankDecayIndex, $00FF, PurgeTestTick, $00FF
-        dc.b    $05,$C1,$00,$FF,$05,$C0,$00,$FF          ; $05C1, $00FF, SparkStartRampValue, $00FF
-        dc.b    $05,$9E,$00,$FF,$06,$03,$00,$FF          ; DecelRampTimer, $00FF, PurgeLearnCount, $00FF
+        dc.b    $05,$D9,$00,$FF,$05,$DA,$00,$FF          ; O2CellWork, Temp4FF, O2LearnTimer2, Temp4FF
+        dc.b    $05,$62,$00,$FF,$01,$D1,$00,$FF          ; CrankDecayIndex, Temp4FF, PurgeTestTick, Temp4FF
+        dc.b    $05,$C1,$00,$FF,$05,$C0,$00,$FF          ; $05C1, Temp4FF, SparkStartRampValue, Temp4FF
+        dc.b    $05,$9E,$00,$FF,$06,$03,$00,$FF          ; DecelRampTimer, Temp4FF, PurgeLearnCount, Temp4FF
         dc.b    $01,$CB,$01,$CC,$01,$CD,$01,$CE          ; FuelSysLeanDelay1, FuelSysLeanDelay2, FuelSysRichDelay1, FuelSysRichDelay2
 
 
@@ -23038,7 +23063,7 @@ L0F178:
 L0F180:
         BRSET   >ClosedLoopMonFlags,Z,#$80,L0F6DA        ; bit 7: adaptive memory cleared for the fuel system monitors this drive cycle (ClosedLoopMemClear)
         BRSET   >LdpFlags3,Z,#$02,L0F6DA                 ; bit 1: leak detection monitor restart requested (MonTaskLdp)
-        BRCLR   $0327,#$02,L0F198
+        BRCLR   >Options0327,#$02,L0F198
         BRSET   >FuelModeFlags2,Z,#$80,L0F6DA            ; bit 7: byte writes only; read by the event fuel, spark, misfire and purge code
 L0F198:
         BRSET   >MisfireFlags4,Z,#$08,L0F6DA

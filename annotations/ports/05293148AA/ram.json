@@ -1258,5 +1258,21 @@
  "0351": "O2HtrSamplePrev1",
  "0352": "O2HtrSamplePrev2",
  "0353": "O2HtrSamplePrev3",
- "0354": "O2HtrSamplePrev4"
+ "0354": "O2HtrSamplePrev4",
+ "0031": "FuelLevelScaled",
+ "005B": "BrakeSwStopCounter",
+ "005C": "BrakeSwDriveCounter",
+ "005D": "FuelSender11E",
+ "005E": "FuelSenderFuelUsed",
+ "005F": "FuelSenderShutdown",
+ "0060": "MonitorEnable121",
+ "0096": "EngineOffTime",
+ "009C": "O2NoActivityFlags",
+ "00E5": "FuelEvent17A",
+ "00E7": "O2Reset17E",
+ "0169": "FaultList0",
+ "016A": "FaultList1",
+ "016B": "FaultList2",
+ "016C": "FaultList3",
+ "016D": "FaultList4"
 }

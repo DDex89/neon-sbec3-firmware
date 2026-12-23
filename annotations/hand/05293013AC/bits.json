@@ -360,5 +360,8 @@
   "5": "lean limit reached on this bank (FuelSysTooLeanNMonitor): FuelSysLeanLimitHyst applies; cleared when a check passes or the monitor ends",
   "6": "rich limit reached on this bank (FuelSysTooRichNMonitor): FuelSysRichLimitHyst applies; cleared when a check passes or the monitor ends",
   "7": "tested by FuelSysTooRich2Monitor (skips its combined trim check when set); no writer found by address"
+ },
+ "Options0327": {
+  "0": "learned idle MAP (IdleMapLoop): filtered learning (IdleMapLearnFilter, one pass in 64) instead of steps of one count after IdleMapLearnDelayMax"
  }
 }

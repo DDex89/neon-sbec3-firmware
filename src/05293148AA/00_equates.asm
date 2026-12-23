@@ -160,6 +160,7 @@ ThrottleClosed   equ $002B        ; $F802B
 Baro             equ $002C        ; $F802C
 SriMileage       equ $002D        ; $F802D
 SriMileageLow    equ $002E        ; $F802E
+FuelLevelScaled  equ $0031        ; $F8031
 EgrZeroPos       equ $0032        ; $F8032
 SegmentTimePair2 equ $0037        ; $F8037
 MisfirePeriod11  equ $0039        ; $F8039
@@ -198,6 +199,12 @@ EquipmentFlags   equ $0056        ; $F8056
 TransmissionType equ $0057        ; $F8057
 CalTypeCopy      equ $0058        ; $F8058
 IacStepper054    equ $0059        ; $F8059
+BrakeSwStopCounter equ $005B        ; $F805B
+BrakeSwDriveCounter equ $005C        ; $F805C
+FuelSender11E    equ $005D        ; $F805D
+FuelSenderFuelUsed equ $005E        ; $F805E
+FuelSenderShutdown equ $005F        ; $F805F
+MonitorEnable121 equ $0060        ; $F8060
 PurgeCellTrim1   equ $0071        ; $F8071
 PurgeCellTrim2   equ $0072        ; $F8072
 PurgeCellTrim3   equ $0073        ; $F8073
@@ -215,6 +222,8 @@ PurgeCellRichFlags equ $0087        ; $F8087
 ;                 bit 0: read by PurgeCellCheck
 SparkOcTime2     equ $0088        ; $F8088
 SparkOcTime3     equ $0089        ; $F8089
+EngineOffTime    equ $0096        ; $F8096
+O2NoActivityFlags equ $009C        ; $F809C
 O2HtrStage1      equ $00A9        ; $F80A9
 O2HtrStage2      equ $00AA        ; $F80AA
 O2HtrStage3      equ $00AB        ; $F80AB
@@ -341,7 +350,9 @@ LimitCauseFlags  equ $00E1        ; $F80E1
 CamCrank084      equ $00E2        ; $F80E2
 O2Update081      equ $00E3        ; $F80E3
 O2Update082      equ $00E4        ; $F80E4
+FuelEvent17A     equ $00E5        ; $F80E5
 O2CrossFlags     equ $00E6        ; $F80E6
+O2Reset17E       equ $00E7        ; $F80E7
 MisfireRecordDD  equ $00E8        ; $F80E8
 MisfireEventCount equ $00E9        ; $F80E9
 MisfireRpmDev    equ $00EB        ; $F80EB

@@ -170,5 +170,21 @@
  "00AC": "O2HtrStage4",
  "00B4": "O2HeaterCount",
  "00AD": "O2HeaterFlags2",
- "077A": "O2HtrCountDone"
+ "077A": "O2HtrCountDone",
+ "0031": "FuelLevelScaled",
+ "005B": "BrakeSwStopCounter",
+ "005C": "BrakeSwDriveCounter",
+ "005D": "FuelSender11E",
+ "005E": "FuelSenderFuelUsed",
+ "005F": "FuelSenderShutdown",
+ "0060": "MonitorEnable121",
+ "0096": "EngineOffTime",
+ "009C": "O2NoActivityFlags",
+ "00E5": "FuelEvent17A",
+ "00E7": "O2Reset17E",
+ "0169": "FaultList0",
+ "016A": "FaultList1",
+ "016B": "FaultList2",
+ "016C": "FaultList3",
+ "016D": "FaultList4"
 }

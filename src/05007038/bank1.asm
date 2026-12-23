@@ -2364,11 +2364,11 @@ L119BA:
         CMPA    >EngineOffTimeMin
         LBCC    L11A98
         BRSET   >FuelModeFlags2,Z,#$01,L11A98            ; bit 0: engine-off time received from the bus (CcdReceive, PciReceive)
-        ADDA    $96,Z
+        ADDA    <EngineOffTime,Z
         BCC     L119DE
         LDAA    #$FF
 L119DE:
-        STAA    $96,Z
+        STAA    <EngineOffTime,Z
         BSET    <FuelModeFlags2,Z,#$01                   ; bit 0: engine-off time received from the bus (CcdReceive, PciReceive)
         LBRA    L11A98
 L119E8:
@@ -2381,7 +2381,7 @@ L119E8:
         BRSET   >FaultSet13,Z,#$40,L11A98                ; bit 6: fault row $96, no P-code
         BRSET   >FaultSet13,Z,#$20,L11A98                ; bit 5: fault row $95, no P-code
         BRSET   >FaultSet13,Z,#$80,L11A98                ; bit 7: fault row $97, no P-code
-        STAB    $31,Z
+        STAB    <FuelLevelScaled,Z
         LBRA    L11A98
 L11A14:
         CMPA    #$29
@@ -5042,7 +5042,7 @@ L13424:
         LDAA    <Scratch0,Z
         LDX     #FuelSenderCurve2
         JSR     Lookup2D
-        STAA    $31,Z
+        STAA    <FuelLevelScaled,Z
 L1343E:
         BRCLR   >FaultSet13,Z,#$E0,L13450                ; bit 7: fault row $97, no P-code; bit 6: fault row $96, no P-code; bit 5: fault row $95, no P-code
 L13444:
@@ -5050,10 +5050,10 @@ L13444:
         LDAB    #$CC
         MUL
         ADCA    #$00
-        STAA    $31,Z
+        STAA    <FuelLevelScaled,Z
 L13450:
         LDAA    $2BEC
-        SUBA    $31,Z
+        SUBA    <FuelLevelScaled,Z
         BCC     L1345A
         CLRA
 L1345A:
@@ -5209,10 +5209,10 @@ L135B6:
         ASLD
         STD     >EepromAddr,Z
         BRCLR   >SystemFlags00A,Z,#$08,L135D8            ; bit 3: fuel sender reading taken at shutdown (FuelSenderMonitor); SriMileageStore reads it
-        INC     $5E,Z
+        INC     <FuelSenderFuelUsed,Z
 L135D8:
         BRCLR   >MonitorDisableFlags,Z,#$04,L135E0       ; bit 2: fuel level outside the monitor window (MonEnableFuelLow) (MonitorEnable; bit 3 in 05293190AC, which keeps the battery voltage condition here)
-        INC     $60,Z
+        INC     <MonitorEnable121,Z
 L135E0:
         RTS
 
@@ -6231,7 +6231,7 @@ L14066:
         LDAA    >EngineOffTimeStart,Z
         CMPA    >EngineOffTimeMin
         BCS     L14072
-        CLR     $96,Z
+        CLR     <EngineOffTime,Z
 L14072:
         LDAA    <CoolantTemp,Z
         CMPA    >FlexColdStartEthanolMin
@@ -6783,7 +6783,7 @@ L14604:
         CMPA    >MonEnableFuelLowHold
         BHI     L14648
         BRSET   >FuelLevelFlags2,Z,#$04,L14644           ; bit 2: fuel level outside the monitor window (MonitorEnable)
-        LDAB    $60,Z
+        LDAB    <MonitorEnable121,Z
         CMPB    #$02
         BCC     L14644
         BRA     L1464A
@@ -6796,7 +6796,7 @@ L14634:
 L14644:
         BCLR    <MonitorDisableFlags,Z,#$04              ; bit 2: fuel level outside the monitor window (MonEnableFuelLow) (MonitorEnable; bit 3 in 05293190AC, which keeps the battery voltage condition here)
 L14648:
-        CLR     $60,Z
+        CLR     <MonitorEnable121,Z
 L1464A:
         CMPA    $2BEB
         BCC     L14656
@@ -7943,7 +7943,7 @@ O2LowVoltMonitor:
         LDX     #$5244
         BRCLR   $0337,#$01,L15522
         BRSET   $0246,Z,#$80,L15342
-        BRCLR   $009C,Z,#$80,L15502
+        BRCLR   >O2NoActivityFlags,Z,#$80,L15502
         LDAA    >Count191ms,Z
         CMPA    $4177
         LBCC    L15312
@@ -7989,7 +7989,7 @@ L15312:
         LDAA    $0246,Z
         BITA    $0C,X
         BEQ     L1532E
-        LDAA    $9C,Z
+        LDAA    <O2NoActivityFlags,Z
         BITA    $0D,X
         BEQ     L1532E
         LDY     $04,X
@@ -8167,12 +8167,12 @@ L15502:
         LDAA    <CoolantTemp,Z
         CMPA    $4174
         BCS     L1551A
-        BSET    $9C,Z,#$80
+        BSET    <O2NoActivityFlags,Z,#$80
         BRA     L1551E
 L1551A:
-        BCLR    $9C,Z,#$80
+        BCLR    <O2NoActivityFlags,Z,#$80
 L1551E:
-        BCLR    $9C,Z,#$0F
+        BCLR    <O2NoActivityFlags,Z,#$0F
 L15522:
         RTS
 
@@ -9013,7 +9013,7 @@ L15E08:
         CMPB    $2BF4
         LBCS    L15ED6
         BRSET   >FuelLevelFlags2,Z,#$40,L15E56           ; bit 6: second fuel sender check done (set and tested by FuelSenderMonitor after the level difference check)
-        LDAA    $5F,Z
+        LDAA    <FuelSenderShutdown,Z
         LDAB    >FuelSenderScaled,Z
         CBA
         BCC     L15E4A
@@ -9026,15 +9026,15 @@ L15E4A:
 L15E56:
         BRSET   >SystemFlags00A,Z,#$08,L15E72            ; bit 3: fuel sender reading taken at shutdown (FuelSenderMonitor); SriMileageStore reads it
         LDAB    >FuelSenderFiltered,Z
-        STAB    $5D,Z
-        CLR     $5E,Z
+        STAB    <FuelSender11E,Z
+        CLR     <FuelSenderFuelUsed,Z
         BSET    <SystemFlags00A,Z,#$08                   ; bit 3: fuel sender reading taken at shutdown (FuelSenderMonitor); SriMileageStore reads it
         CMPB    $2BF1
         BCC     L15E72
         BSET    <SystemFlags00A,Z,#$01                   ; bit 0: fuel sender reading below FuelSenderLowLevel (FuelSenderMonitor)
 L15E72:
         BRCLR   >SystemFlags00A,Z,#$01,L15E92            ; bit 0: fuel sender reading below FuelSenderLowLevel (FuelSenderMonitor)
-        LDAA    $5D,Z
+        LDAA    <FuelSender11E,Z
         CBA
         BCC     L15E80
         XGAB
@@ -9042,12 +9042,12 @@ L15E80:
         SBA
         CMPA    $2BF5
         BCC     L15EAC
-        LDAB    $5E,Z
+        LDAB    <FuelSenderFuelUsed,Z
         CMPB    $2BF6
         BCS     L15ED6
         BRA     L15EB4
 L15E92:
-        LDAA    $5D,Z
+        LDAA    <FuelSender11E,Z
         CBA
         BCC     L15E9A
         XGAB
@@ -9055,17 +9055,17 @@ L15E9A:
         SBA
         CMPA    $2BF2
         BCC     L15EAC
-        LDAB    $5E,Z
+        LDAB    <FuelSenderFuelUsed,Z
         CMPB    $2BF3
         BCS     L15ED6
         BRA     L15EB4
 L15EAC:
         BSET    >FuelLevelFlags2,Z,#$80                  ; bit 7: fuel sender fault reported this drive cycle (FuelSenderMonitor)
-        CLR     $5E,Z
+        CLR     <FuelSenderFuelUsed,Z
         BRA     L15ED2
 L15EB4:
         BSET    >FuelLevelFlags2,Z,#$80                  ; bit 7: fuel sender fault reported this drive cycle (FuelSenderMonitor)
-        CLR     $5E,Z
+        CLR     <FuelSenderFuelUsed,Z
         BRSET   >FaultSet13,Z,#$80,L15ED6                ; bit 7: fault row $97, no P-code
         LDY     #$3E45
         JSR     ReportFault
@@ -9109,13 +9109,13 @@ L15F1E:
         BRCLR   >BrakeSwFlags,Z,#$80,L15F56              ; bit 7: brake switch monitor: stop phase seen (BrakeSwitchMonitor)
         LDAA    <VehicleSpeed,Z
         BNE     L15F56
-        INC     $5B,Z
-        LDAA    $5B,Z
+        INC     <BrakeSwStopCounter,Z
+        LDAA    <BrakeSwStopCounter,Z
         CMPA    $2D02
         BCS     L15F4C
         BSET    >BrakeSwFlags,Z,#$20                     ; bit 5: stop count reached (BrakeSwStopCount)
 L15F4A:
-        CLR     $5B,Z
+        CLR     <BrakeSwStopCounter,Z
 L15F4C:
         BCLR    >BrakeSwFlags,Z,#$80                     ; bit 7: brake switch monitor: stop phase seen (BrakeSwitchMonitor)
         BRA     L15F56
@@ -9137,13 +9137,13 @@ L15F56:
         LDAA    >BrakeSwDriveTimer,Z
         CMPA    >BrakeSwDriveTime
         BCS     L15FB6
-        INC     $5C,Z
-        LDAA    $5C,Z
+        INC     <BrakeSwDriveCounter,Z
+        LDAA    <BrakeSwDriveCounter,Z
         CMPA    $2D03
         BCS     L15FA4
         BSET    >BrakeSwFlags,Z,#$10                     ; bit 4: drive count reached (BrakeSwDriveCount)
 L15FA2:
-        CLR     $5C,Z
+        CLR     <BrakeSwDriveCounter,Z
 L15FA4:
         BCLR    >BrakeSwFlags,Z,#$40                     ; bit 6: vehicle stopped during the brake switch test
 L15FA8:
@@ -10030,7 +10030,7 @@ L16A90:
         CLR     >LdpWindowStrokeCount,Z
 L16A98:
         BRSET   <LdpFlags2,Z,#$02,L16AC4                 ; bit 1: leak test step started (LDP state machine)
-        LDAA    $31,Z
+        LDAA    <FuelLevelScaled,Z
         BRCLR   >LdpFlags3,Z,#$02,L16AB4                 ; bit 1: leak detection monitor restart requested (MonTaskLdp)
         LDX     #LdpPumpTimeByLevel2
         JSR     Lookup2D
@@ -12157,9 +12157,9 @@ L18126:
         LDAB    E,Z
         CMPB    >O2NoActivityLowRaw
         BCC     L1814A
-        LDAB    $9C,Z
+        LDAB    <O2NoActivityFlags,Z
         ORAB    $25,Y
-        STAB    $9C,Z
+        STAB    <O2NoActivityFlags,Z
 L1814A:
         LDAA    $AE,Z
         BITA    $22,Y

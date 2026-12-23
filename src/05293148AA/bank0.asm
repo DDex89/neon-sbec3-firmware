@@ -1787,7 +1787,7 @@ EngineOffTimeMin:
 ; IdleEnrichSoakTime ($0EA3): 2D table, 1 points, unsigned
 ; Idle enrichment against the engine-off time EngineOffTime, into IdleEnrichSoak
 ; x: raw, y: raw (units: docs/en/calibration.md)
-; Inputs: $96,Z
+; Inputs: EngineOffTime
 ; Read at $08D86
 ;---------------------------------------------------------------------------------------------------
 IdleEnrichSoakTime:
@@ -6392,7 +6392,7 @@ LdpPurgedTime:
 ; LdpPumpTimeByLevel ($2AA0): 2D table, 3 points, unsigned
 ; Leak detection pump, pump-up state: state time limit (LdpStateTime) against fuel level
 ; x: raw, y: raw (units: docs/en/calibration.md)
-; Inputs: $31,Z
+; Inputs: FuelLevelScaled
 ; Read at $16AB8
 ;---------------------------------------------------------------------------------------------------
 LdpPumpTimeByLevel:
@@ -6405,7 +6405,7 @@ LdpPumpTimeByLevel:
 ; LdpPumpTimeByLevel2 ($2AAC): 2D table, 3 points, unsigned
 ; As LdpPumpTimeByLevel with LdpFlags3 bit 1 set
 ; x: raw, y: raw (units: docs/en/calibration.md)
-; Inputs: $31,Z
+; Inputs: FuelLevelScaled
 ; Read at $16AA8
 ;---------------------------------------------------------------------------------------------------
 LdpPumpTimeByLevel2:
@@ -12003,7 +12003,7 @@ L06D6A:
         LDAB    #$CC
         MUL
         ADCA    #$00
-        STAA    $31,Z
+        STAA    <FuelLevelScaled,Z
         CLRA
         STAA    $2F,Z
         JSR     QspiStartupConfig
@@ -12765,13 +12765,13 @@ L0770A:
         LDAA    >EngineOffTimeStart,Z
         CMPA    >EngineOffTimeMin
         BCS     L0771A
-        CLR     $96,Z
+        CLR     <EngineOffTime,Z
 L0771A:
         LDAA    <Count3s,Z
         CMPA    >FuelSenderReadTime
         BCS     L07728
         LDAA    >FuelSenderFiltered,Z
-        STAA    $5F,Z
+        STAA    <FuelSenderShutdown,Z
 L07728:
         JSR     NvChecksum
         STD     <ResetCheckWord,Z
@@ -14873,10 +14873,10 @@ IdleEnrichment:
         LDAA    >IdleEnrichment813,Z
         DECA
         BNE     L08C94
-        LDAA    $96,Z
+        LDAA    <EngineOffTime,Z
         INCA
         BEQ     L08C92
-        STAA    $96,Z
+        STAA    <EngineOffTime,Z
 L08C92:
         LDAA    #$13
 L08C94:
@@ -14968,7 +14968,7 @@ L08D4E:
         LDAA    >IdleFuelRamp,Z
         CLRB
         EMUL
-        LDAA    $96,Z
+        LDAA    <EngineOffTime,Z
         LDX     #IdleEnrichSoakTime
         JSR     Lookup2D
         STAA    >IdleEnrichSoak,Z
@@ -16493,7 +16493,7 @@ L09CB0:
 FuelEventCalc:
         BRCLR   >EngineStateFlags,Z,#$80,L09CE8          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
         LDAA    <CoolantTemp,Z
-        STAA    $E5,Z
+        STAA    <FuelEvent17A,Z
         LDE     #$C01B
         STE     >IoInjector0,Z
         STE     >IoInjector1,Z
@@ -16525,7 +16525,7 @@ L09D12:
         LDAA    <CoolantTemp,Z
         CMPA    $0753
         BCC     L09D50
-        LDAB    $E5,Z
+        LDAB    <FuelEvent17A,Z
         LDAA    >FuelEventColdOffset2
         SUBA    #$6E
         BCC     L09D30
@@ -19202,11 +19202,11 @@ L0B53E:
         CLRA
         BRA     L0B54A
 L0B544:
-        LDAA    $E7,Z
+        LDAA    <O2Reset17E,Z
         INCA
         BEQ     L0B54C
 L0B54A:
-        STAA    $E7,Z
+        STAA    <O2Reset17E,Z
 L0B54C:
         CMPA    #$28
         BLS     L0B554

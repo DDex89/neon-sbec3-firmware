@@ -45,6 +45,7 @@ SegmentTimePair3 equ $001C        ; $F801C
 MisfirePeriod15  equ $001E        ; $F801E
 SriMileage       equ $0020        ; $F8020
 ReadinessIncomplete equ $0022        ; $F8022
+IdleMapLearned   equ $0033        ; $F8033
 VssQualifiedEventCounter equ $0034        ; $F8034
 VssQualifiedEventCounterLow equ $0035        ; $F8035
 FlexStartFlags   equ $0036        ; $F8036
@@ -63,6 +64,9 @@ VacLeakFlags     equ $0037        ; $F8037
 IacStepper054    equ $0038        ; $F8038
 BrakeSwStopCounter equ $0039        ; $F8039
 BrakeSwDriveCounter equ $003A        ; $F803A
+FuelSender11E    equ $003C        ; $F803C
+FuelSenderFuelUsed equ $003D        ; $F803D
+FuelSenderShutdown equ $003E        ; $F803E
 PurgeCellTrim1   equ $004E        ; $F804E
 PurgeCellTrim2   equ $004F        ; $F804F
 PurgeCellTrim3   equ $0050        ; $F8050
@@ -80,6 +84,7 @@ PurgeCellRichFlags equ $0062        ; $F8062
 ;                 bit 0: read by PurgeCellCheck
 SparkOcTime2     equ $0065        ; $F8065
 SparkOcTime3     equ $0066        ; $F8066
+EngineOffTime    equ $0073        ; $F8073
 FaultMem03       equ $007B        ; $F807B
 ;                 bit 7: fault row $17, no P-code
 ;                 bit 6: fault row $16, no P-code
@@ -125,6 +130,12 @@ FaultMem17       equ $008F        ; $F808F
 ;                 bit 2: P0309
 ;                 bit 1: P0308
 ;                 bit 0: P0307
+FaultList5       equ $009D        ; $F809D
+FaultList6       equ $009E        ; $F809E
+FaultListLast    equ $009F        ; $F809F
+FaultListInfo3   equ $00A0        ; $F80A0
+FaultListInfo2   equ $00A1        ; $F80A1
+FaultListInfo1   equ $00A2        ; $F80A2
 CatMonResult1    equ $00A4        ; $F80A4
 CatMonResult2    equ $00A5        ; $F80A5
 O2HtrStage1      equ $00A7        ; $F80A7
@@ -250,6 +261,7 @@ MisfireFlags     equ $00EF        ; $F80EF
 ;                 bit 1: not used in family B: no instruction sets, clears or tests it (in 05293190AC: cleared with the misfire records; read by MisfireCount)
 ;                 bit 0: not used in family B: no instruction sets, clears or tests it (in 05293190AC: misfire start delay elapsed (MisfireEnableMain))
 Temp4F0          equ $00F0        ; $F80F0
+MisfireThreshold4F1 equ $00F1        ; $F80F1
 Temp4F2          equ $00F2        ; $F80F2
 FinishFuel4F3    equ $00F3        ; $F80F3
 Temp4F4          equ $00F4        ; $F80F4
@@ -258,9 +270,12 @@ Temp4F6          equ $00F6        ; $F80F6
 FinishFuel4F7    equ $00F7        ; $F80F7
 MisfireWork      equ $00F8        ; $F80F8
 SegmentWork4F9   equ $00F9        ; $F80F9
+SegmentTimeWork  equ $00FA        ; $F80FA
+MisfireSegment4FB equ $00FB        ; $F80FB
 Temp4FC          equ $00FC        ; $F80FC
 MisfireNoise4FD  equ $00FD        ; $F80FD
 Temp4FE          equ $00FE        ; $F80FE
+Temp4FF          equ $00FF        ; $F80FF
 LimitCauseFlags  equ $0101        ; $F8101
 CamCrank084      equ $0102        ; $F8102
 MilFaultCount    equ $0103        ; $F8103
@@ -289,6 +304,7 @@ ObdRec164        equ $012D        ; $F812D
 Misfire62C       equ $012F        ; $F812F
 O2Update081      equ $0130        ; $F8130
 O2Update082      equ $0131        ; $F8131
+TransBusFaultCode equ $0132        ; $F8132
 O2CrossFlags     equ $0134        ; $F8134
 O2Reset17E       equ $0135        ; $F8135
 FuelEvent17A     equ $0136        ; $F8136
@@ -371,6 +387,7 @@ SpeedCtlHoldCount equ $0159        ; $F8159
 SpeedCtlOverrideTimer equ $015D        ; $F815D
 SpeedCtlShiftThrottle equ $015E        ; $F815E
 SpeedCtlOverrideCmd equ $015F        ; $F815F
+SpeedCtlThrottleLast equ $0161        ; $F8161
 SpeedCtlServoPos equ $0162        ; $F8162
 FaultSet00       equ $0163        ; $F8163
 ;                 bit 7: fault row $0F, no P-code
@@ -587,6 +604,8 @@ IdleDropRpmRef   equ $018C        ; $F818C
 PspSwitch668     equ $0190        ; $F8190
 AcOnTime         equ $0192        ; $F8192
 O2InactiveTimer  equ $0193        ; $F8193
+O2NoActTimerUp1  equ $0194        ; $F8194
+O2NoActTimerUp2  equ $0195        ; $F8195
 MonSpeedCounter  equ $0196        ; $F8196
 KnockChannel1Filtered equ $0197        ; $F8197
 KnockChannel2Filtered equ $0198        ; $F8198
@@ -838,6 +857,7 @@ ObdA2B           equ $027E        ; $F827E
 ObdA2C           equ $027F        ; $F827F
 LoadValueObd     equ $0282        ; $F8282
 MapRaw           equ $0283        ; $F8283
+TransMilState    equ $0284        ; $F8284
 LimpFlags        equ $0285        ; $F8285
 ;                 bit 7: vacuum leak / throttle-MAP disagreement confirmed: limp mode (VacuumLeakMonitor)
 ;                 bit 6: limp rpm limit taken from LimpRpmMapFault (VacuumLeakMonitor)
@@ -912,6 +932,8 @@ O2NoActivityFlags2 equ $02C7        ; $F82C7
 CalcEngine53C    equ $02C8        ; $F82C8
 IdleMonTimer     equ $02C9        ; $F82C9
 O2MonIdleTimer   equ $02CA        ; $F82CA
+O2NoActTimerDown1 equ $02CB        ; $F82CB
+O2NoActTimerDown2 equ $02CC        ; $F82CC
 O2DownRichTime   equ $02CD        ; $F82CD
 O2DownRichFails  equ $02CE        ; $F82CE
 O2DownLeanTime   equ $02CF        ; $F82CF
@@ -1112,6 +1134,8 @@ OutputTestFlags  equ $03A3        ; $F83A3
 IacEventTimer    equ $03A4        ; $F83A4
 OutputTestC25    equ $03A5        ; $F83A5
 OutputTestC27    equ $03A7        ; $F83A7
+AcWotCutTimer    equ $03AC        ; $F83AC
+AcLaunchCutTimer equ $03AD        ; $F83AD
 MonStartDelay    equ $03AE        ; $F83AE
 FuelPulseOptFlags equ $03AF        ; $F83AF
 CalcSparkC51     equ $03B0        ; $F83B0
@@ -1298,6 +1322,7 @@ CcdBusFlags      equ $043C        ; $F843C
 ;                 bit 1: message transmission running (Irq4BusHandler)
 ;                 bit 0: received message goes to the second buffer (Irq4BusHandler, Irq2BusHandler)
 BusTx97A         equ $043D        ; $F843D
+PitDivCcdTx      equ $043E        ; $F843E
 CcdTxId          equ $043F        ; $F843F
 CcdRxFlags       equ $0440        ; $F8440
 ;                 bit 7: CCD message sent with a receive copy pending (BusTxStart, Irq4BusHandler)
@@ -1341,6 +1366,7 @@ FuelLevelScaled  equ $0485        ; $F8485
 FuelSenderScaled equ $0486        ; $F8486
 BusTemp          equ $0487        ; $F8487
 BusMsg52Value    equ $0488        ; $F8488
+TransBusStatus   equ $048B        ; $F848B
 DiagCommand      equ $048C        ; $F848C
 DiagParam1       equ $048D        ; $F848D
 DiagParam2       equ $048E        ; $F848E
@@ -1880,6 +1906,9 @@ IdleCount0322    equ $0681        ; $F8681
 DashpotTimer     equ $0682        ; $F8682
 IdleRampDelay    equ $0683        ; $F8683
 IdleMap325       equ $0684        ; $F8684
+IdleMapLearnDelay equ $0685        ; $F8685
+PitDivIacStep    equ $0689        ; $F8689
+PitDivField      equ $068A        ; $F868A
 IacShift329      equ $068B        ; $F868B
 IdleMapHold      equ $068C        ; $F868C
 IacCoastPosition equ $068E        ; $F868E
@@ -1887,6 +1916,8 @@ IdleMap32D       equ $068F        ; $F868F
 FieldDuty        equ $0690        ; $F8690
 IdleMap32F       equ $0691        ; $F8691
 FieldDutyRaw     equ $0692        ; $F8692
+IacLearnDrive    equ $0693        ; $F8693
+IacLearnNeutral  equ $0694        ; $F8694
 IacStartHold2    equ $0695        ; $F8695
 IacStartHold     equ $0696        ; $F8696
 IacLearned       equ $0697        ; $F8697
@@ -1915,12 +1946,17 @@ IdleRampHold     equ $06AE        ; $F86AE
 DashpotTimerMoving equ $06AF        ; $F86AF
 IacAccelTimer    equ $06B0        ; $F86B0
 IacShiftTimer    equ $06B1        ; $F86B1
+IacLearnTimer    equ $06B2        ; $F86B2
 IacRolling351    equ $06B3        ; $F86B3
 IacGearSteps     equ $06B4        ; $F86B4
 IacShiftMode     equ $06B5        ; $F86B5
 IacCrank354      equ $06B6        ; $F86B6
 IdleLoopHold     equ $06B9        ; $F86B9
 IdleLowVoltsTimer equ $06BA        ; $F86BA
+GearStateTrace   equ $06BC        ; $F86BC
+GearStateTraceLow equ $06BD        ; $F86BD
+GearStateSameCount equ $06BE        ; $F86BE
+GearStateChangeCount equ $06C0        ; $F86C0
 O2SparkTrim1     equ $06C6        ; $F86C6
 O2SparkTrim2     equ $06C7        ; $F86C7
 CatMonUpHigh1    equ $06D0        ; $F86D0
@@ -1929,7 +1965,10 @@ CatMonUpLow1     equ $06D2        ; $F86D2
 CatMonUpLow2     equ $06D3        ; $F86D3
 IacKickTimer     equ $06D7        ; $F86D7
 PurgeTestRampAtCheck equ $06DA        ; $F86DA
+IdleMapLearnedFilt equ $06DB        ; $F86DB
+AcClutchStableTime equ $06DD        ; $F86DD
 VssPeriodAvgHigh equ $06DE        ; $F86DE
+VssPeriodAvgMid  equ $06DF        ; $F86DF
 VssPeriodAvgLow  equ $06E0        ; $F86E0
 O2DownResponseTime equ $06F4        ; $F86F4
 EventHistory874  equ $0706        ; $F8706

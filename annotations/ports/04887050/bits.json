@@ -494,5 +494,8 @@
   "4": "fuel system too rich monitor, bank 2: combined trim check",
   "3": "fuel system too lean monitor, bank 1: adaptive-at-limit check (FuelSysTooLean1Monitor)",
   "2": "fuel system too lean monitor, bank 2: adaptive-at-limit check (FuelSysTooLean2Monitor)"
+ },
+ "Options0327": {
+  "0": "learned idle MAP (IdleMapLoop): filtered learning (IdleMapLearnFilter, one pass in 64) instead of steps of one count after IdleMapLearnDelayMax"
  }
 }

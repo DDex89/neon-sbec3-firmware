@@ -8091,6 +8091,104 @@
    "desc": "Option byte: enables the checks of the four fuel system monitors (two per monitor and bank)",
    "size": 1,
    "category": "Options"
+  },
+  "0418": {
+   "name": "AcWotCutThrottle",
+   "desc": "A/C cut-out 1 (AcCutLogic): ThrottleAboveClosed at or above this cuts the A/C for AcWotCutTime",
+   "size": 1,
+   "category": "A/C"
+  },
+  "041B": {
+   "name": "AcWotCutThrottleHyst",
+   "desc": "A/C cut-out 1: the cut holds until ThrottleAboveClosed falls below AcWotCutThrottle minus this",
+   "size": 1,
+   "category": "A/C"
+  },
+  "041C": {
+   "name": "AcCutCoolantHot",
+   "desc": "A/C cut (AcCutLogic, Options0321 bit 3 set): coolant above this cuts the A/C",
+   "size": 1,
+   "category": "A/C",
+   "unit": "tempc"
+  },
+  "0421": {
+   "name": "AcCutCoolantMin",
+   "desc": "A/C cut-outs 1 and 2 (AcCutLogic) run only with coolant above this (or IdleAcFlags bit 2 set)",
+   "size": 1,
+   "category": "A/C",
+   "unit": "tempc"
+  },
+  "0424": {
+   "name": "AcLaunchCutTime",
+   "desc": "A/C cut-out 2: length of the cut, in steps of one pass in 64 (about 766 ms)",
+   "size": 1,
+   "category": "A/C"
+  },
+  "0425": {
+   "name": "AcLaunchCutThrottleHyst",
+   "desc": "A/C cut-out 2: the cut holds while ThrottleAboveClosed is above AcLaunchCutThrottle minus this",
+   "size": 1,
+   "category": "A/C"
+  },
+  "0426": {
+   "name": "AcWotCutTime",
+   "desc": "A/C cut-out 1: length of the cut, in steps of one pass in 64 (about 766 ms)",
+   "size": 1,
+   "category": "A/C"
+  },
+  "0428": {
+   "name": "AcLaunchCutSpeedEnd",
+   "desc": "A/C cut-out 2: the cut holds while vehicle speed is below this",
+   "size": 1,
+   "category": "A/C"
+  },
+  "3D50": {
+   "name": "O2NoActBiasSettle",
+   "desc": "Warm O2 no-activity test (O2ActivityWarm), confirmation: O2InactiveTimer passes with IoCtl12 bit 14 set before the readings are judged",
+   "size": 1,
+   "category": "Diagnostics"
+  },
+  "3D51": {
+   "name": "O2NoActBiasHighMin",
+   "desc": "Warm O2 no-activity test, confirmation: a reading at or above this with IoCtl12 bit 14 set keeps counting the sensor's O2NoActTimer up to the fault (42)",
+   "size": 1,
+   "category": "Diagnostics"
+  },
+  "1F0C": {
+   "name": "IacLearnPeriod",
+   "desc": "Idle air learning (IacLearn): IacLearnTimer passes between learning steps",
+   "size": 1,
+   "category": "Idle"
+  },
+  "1DD6": {
+   "name": "IdleMapLearnFieldMax",
+   "desc": "Learned idle MAP (IdleMapLoop): learns only with FieldDuty below this",
+   "size": 1,
+   "category": "Idle"
+  },
+  "1DD7": {
+   "name": "IdleMapLearnDelayMax",
+   "desc": "Learned idle MAP: passes (IdleMapLearnDelay) before the first learning step",
+   "size": 1,
+   "category": "Idle"
+  },
+  "1DD8": {
+   "name": "IdleMapLearnWindow",
+   "desc": "Learned idle MAP: learns only with Map within this of IdleMapLearned",
+   "size": 1,
+   "category": "Idle"
+  },
+  "21DB": {
+   "name": "IdleMapLearnFilter",
+   "desc": "Learned idle MAP, filtered variant (Options0327 bit 0): Blend16 weight of the new Map into IdleMapLearnedFilt",
+   "size": 1,
+   "category": "Idle"
+  },
+  "0327": {
+   "name": "Options0327",
+   "desc": "Option byte: bit 0 selects the filtered learning of the idle MAP (IdleMapLoop)",
+   "size": 1,
+   "category": "Options"
   }
  },
  "special": {
@@ -8165,6 +8263,14 @@
    "rows": 1,
    "row_size": 160,
    "desc": "RAM copy (offset from Z) of each EEPROM word of EepromReadbackList, same order"
+  },
+  "1D59A": {
+   "name": "O2NoActivityDescriptors",
+   "kind": "words",
+   "size": 64,
+   "rows": 4,
+   "row_size": 16,
+   "desc": "Warm O2 no-activity test (O2ActivityWarm), one entry per sensor (upstream 1, upstream 2, downstream 1, downstream 2): +0 Options031E mask, +2/+4 fault byte and mask that stop the check, +6 O2 reading, +8 its O2NoActTimer, +A O2ActiveFlags bit cleared at 5 counts, +C O2NoActivityFlags2 bit set at 21 counts, +E fault descriptor passed to ReportFault"
   }
  }
 }
