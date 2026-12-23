@@ -8,5 +8,1128 @@
       "evidence": "04887050: IacSetTarget ANDP #$FF1F at $0B4F4, IacChargeStepCalc $0B4FA; 05293013AC: ANDP at $0B5EE, IacChargeStepCalc $0B5F4"
     }
   },
-  "auto": {}
+  "auto": {
+    "04887050": {
+      "ChargeVoltsBattTemp": {
+        "low": 216,
+        "high": 255,
+        "why": "every read cuts it at 216 (low clamp at $0CECE); stock 216..236"
+      },
+      "EgrMonTrimHigh": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (LBLT after compare/test at $15DDA)"
+      },
+      "EgrMonTrimLow": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (LBGT after compare/test at $15DEE)"
+      },
+      "EgrSpark": {
+        "low": 0,
+        "high": 127,
+        "why": "interpolated unsigned but read signed (SXT at $1BF28 via $0609): only $00-$7F mean the same"
+      },
+      "FanBusTempStage0": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then BLE at $16136)"
+      },
+      "FanBusTempStage1": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then BLT at $1612E)"
+      },
+      "FanBusTempStage2": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then BLE at $16126)"
+      },
+      "FanBusTempStage3": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then BLT at $1611E)"
+      },
+      "FuelSysRichPurgeTrimMax": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (BGT after compare/test at $170C6)"
+      },
+      "HighSpeedSparkRpm": {
+        "low": 0,
+        "high": 127,
+        "why": "interpolated unsigned but read signed (SXT at $1BF88 via $060C): only $00-$7F mean the same"
+      },
+      "IacAcKickMap": {
+        "low": 0,
+        "high": 127,
+        "why": "interpolated unsigned but read signed (SXT at $0B1B2): only $00-$7F mean the same"
+      },
+      "IacAcOnSteps": {
+        "low": 0,
+        "high": 127,
+        "why": "interpolated unsigned but read signed (SXT at $0A830): only $00-$7F mean the same"
+      },
+      "IacAcOnStepsDrive": {
+        "low": 0,
+        "high": 127,
+        "why": "interpolated unsigned but read signed (SXT at $0A830): only $00-$7F mean the same"
+      },
+      "IacCoastOffsetDown": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (SXT at $0B4C8)"
+      },
+      "IacCoastOffsetUp": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (SXT at $0B4AC)"
+      },
+      "IacDroopStepCoolant": {
+        "low": 0,
+        "high": 127,
+        "why": "read both signed (SXT at $0AFA6) and unsigned (EMUL at $0AFB0): only $00-$7F mean the same"
+      },
+      "IacGearStepCoolantPNAtx": {
+        "signed": true,
+        "low": -128,
+        "high": -1,
+        "why": "interpolated unsigned but read signed (SXT at $0B09C); every stock cell is negative and a cell of 0 or more next to a negative one breaks the unsigned interpolation"
+      },
+      "IdleDeadbandCoolant": {
+        "low": 0,
+        "high": 127,
+        "why": "interpolated unsigned but read signed (ADDA, then BVC (signed overflow test) at $0A496): only $00-$7F mean the same"
+      },
+      "IdleMapRpmAccelMax": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then BLE at $0BD06)"
+      },
+      "KnockCylRetardMaxSteps": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (SXT at $1D632)"
+      },
+      "KnockLearnStepRpm": {
+        "low": 0,
+        "high": 127,
+        "why": "read both signed (SXT at $1BF60 via $0604) and unsigned (MUL at $1D14E): only $00-$7F mean the same"
+      },
+      "O2AdaptCellMax": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPB, then BLT at $09ABA)"
+      },
+      "O2AdaptCellMin": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPB, then BGE at $09AC6)"
+      },
+      "O2CellResetTrimMax": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then BGT at $09BD4)"
+      },
+      "O2ColdTrimMinDrive": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (BLT after compare/test at $09ABA)"
+      },
+      "O2FlexCellRef": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (BLE after compare/test at $0A150)"
+      },
+      "O2MonTrimMax": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then LBGT at $1803E)"
+      },
+      "O2MonTrimMin": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then LBLT at $18046)"
+      },
+      "O2SparkTrimWindowHigh": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then BGE at $1C210)"
+      },
+      "O2SparkTrimWindowLow": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then BLE at $1C216)"
+      },
+      "PartThrottleSpark": {
+        "low": 0,
+        "high": 127,
+        "why": "interpolated unsigned but read signed (SXT at $1BF10 via $0603): only $00-$7F mean the same"
+      },
+      "PurgeFuelBase": {
+        "low": 1,
+        "high": 255,
+        "why": "divisor (IDIV at $0F128)"
+      },
+      "PurgeLearnTrimBandUp": {
+        "low": 0,
+        "high": 127,
+        "why": "read both signed (operand of CMPA, then BLE at $0F200) and unsigned (operand of CMPA, then LBLS at $0F2A6): only $00-$7F mean the same"
+      },
+      "PurgeLearnTrimMin": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then BGT at $0F420)"
+      },
+      "PurgeTestTrimDropAlt": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then BGT at $17DD0)"
+      },
+      "SparkFaultValue": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (ADDA, then BVC (signed overflow test) at $1BFDA)"
+      },
+      "SpeedCtlAdaptGainMax": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPB, then BLE at $1065E)"
+      },
+      "SpeedCtlAdaptGainMin": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPB, then BGE at $1064E)"
+      },
+      "SpeedCtlAdaptSumHigh": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then BGT at $1063E)"
+      },
+      "SpeedCtlAdaptSumLow": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then BGE at $10644)"
+      },
+      "SpeedCtlErrorGain": {
+        "low": 0,
+        "high": 127,
+        "why": "interpolated unsigned but read signed (BPL after compare/test at $107B6): only $00-$7F mean the same"
+      },
+      "SpeedCtlUnderspeedTerm": {
+        "low": 0,
+        "high": 127,
+        "why": "interpolated unsigned but read signed (BPL after compare/test at $107B6): only $00-$7F mean the same"
+      },
+      "SpeedCtlUnderspeedTermAlt": {
+        "low": 0,
+        "high": 127,
+        "why": "interpolated unsigned but read signed (BPL after compare/test at $107B6): only $00-$7F mean the same"
+      },
+      "SurgeJerkNegMin": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then LBGT at $1CCA6)"
+      },
+      "SurgeJerkRetardOpen": {
+        "low": 0,
+        "high": 127,
+        "why": "interpolated unsigned but read signed (SXT at $1BF48 via $060D): only $00-$7F mean the same"
+      },
+      "ThrottleSubstituteVacuum": {
+        "low": 0,
+        "high": 144,
+        "why": "every read cuts it at 144 (high clamp at $11AD4); stock 0..167"
+      },
+      "TipInRateIndex": {
+        "low": 0,
+        "high": 9,
+        "why": "every read cuts it at 9 (high clamp at $06CC0); stock 1..9"
+      },
+      "TipInThrottleIndex": {
+        "low": 0,
+        "high": 9,
+        "why": "every read cuts it at 9 (high clamp at $06CA2); stock 1..9"
+      },
+      "TipInThrottleRiseMin": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPB, then LBLE at $1C462)"
+      },
+      "TipInThrottleRiseMinKnock": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPB, then LBLE at $1C4D6)"
+      }
+    },
+    "05293013AC": {
+      "EgrMonTrimHigh": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (LBLT after compare/test at $130CC)"
+      },
+      "EgrMonTrimLow": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (LBGT after compare/test at $130E0)"
+      },
+      "EgrSpark": {
+        "low": 0,
+        "high": 127,
+        "why": "interpolated unsigned but read signed (SXT at $14098 via $0617): only $00-$7F mean the same"
+      },
+      "FanBusTempStage0": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then BLE at $13436)"
+      },
+      "FanBusTempStage1": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then BLT at $1342E)"
+      },
+      "FanBusTempStage2": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then BLE at $13426)"
+      },
+      "FanBusTempStage3": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then BLT at $1341E)"
+      },
+      "FuelSysRichPurgeTrimMax": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (BGT after compare/test at $19CD8)"
+      },
+      "HighSpeedSparkRpm": {
+        "low": 0,
+        "high": 127,
+        "why": "interpolated unsigned but read signed (SXT at $140F8 via $061A): only $00-$7F mean the same"
+      },
+      "IacAcKickMap": {
+        "low": 0,
+        "high": 127,
+        "why": "interpolated unsigned but read signed (SXT at $0B2AC): only $00-$7F mean the same"
+      },
+      "IacAcOnSteps": {
+        "low": 0,
+        "high": 127,
+        "why": "interpolated unsigned but read signed (SXT at $0A930): only $00-$7F mean the same"
+      },
+      "IacAcOnStepsDrive": {
+        "low": 0,
+        "high": 127,
+        "why": "interpolated unsigned but read signed (SXT at $0A930): only $00-$7F mean the same"
+      },
+      "IacCoastOffsetDown": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (SXT at $0B5C2)"
+      },
+      "IacCoastOffsetUp": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (SXT at $0B5A6)"
+      },
+      "IacDroopStepCoolant": {
+        "low": 0,
+        "high": 127,
+        "why": "read both signed (SXT at $0B0A6) and unsigned (EMUL at $0B0B0): only $00-$7F mean the same"
+      },
+      "IacGearStepCoolantPNAtx": {
+        "signed": true,
+        "low": -128,
+        "high": -1,
+        "why": "interpolated unsigned but read signed (SXT at $0B19C); every stock cell is negative and a cell of 0 or more next to a negative one breaks the unsigned interpolation"
+      },
+      "IdleDeadbandCoolant": {
+        "low": 0,
+        "high": 127,
+        "why": "interpolated unsigned but read signed (ADDA, then BVC (signed overflow test) at $0A596): only $00-$7F mean the same"
+      },
+      "IdleMapRpmAccelMax": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then BLE at $0BDFA)"
+      },
+      "KnockCylRetardMaxSteps": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (SXT at $15794)"
+      },
+      "KnockLearnStepRpm": {
+        "low": 0,
+        "high": 127,
+        "why": "read both signed (SXT at $140D0 via $0612) and unsigned (MUL at $152B0): only $00-$7F mean the same"
+      },
+      "O2AdaptCellMax": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPB, then BLT at $09BB6)"
+      },
+      "O2AdaptCellMin": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPB, then BGE at $09BC2)"
+      },
+      "O2CellResetTrimMax": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then BGT at $09CD0)"
+      },
+      "O2ColdTrimMinDrive": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (BLT after compare/test at $09BB6)"
+      },
+      "O2FlexCellRef": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (BLE after compare/test at $0A252)"
+      },
+      "O2MonTrimMax": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then LBGT at $1AEC6)"
+      },
+      "O2MonTrimMin": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then LBLT at $1AECE)"
+      },
+      "O2SparkTrimWindowHigh": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then BGE at $14372)"
+      },
+      "O2SparkTrimWindowLow": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then BLE at $14378)"
+      },
+      "PartThrottleSpark": {
+        "low": 0,
+        "high": 127,
+        "why": "interpolated unsigned but read signed (SXT at $14080 via $0611): only $00-$7F mean the same"
+      },
+      "PurgeFuelBase": {
+        "low": 1,
+        "high": 255,
+        "why": "divisor (IDIV at $0F3CA)"
+      },
+      "PurgeLearnTrimBandUp": {
+        "low": 0,
+        "high": 127,
+        "why": "read both signed (operand of CMPA, then BLE at $0F4A2) and unsigned (operand of CMPA, then LBLS at $0F548): only $00-$7F mean the same"
+      },
+      "PurgeLearnTrimMin": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then BGT at $0F6C2)"
+      },
+      "PurgeTestTrimDropAlt": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then BLT at $1AB58)"
+      },
+      "SparkFaultValue": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (SXT at $15188 via $061E)"
+      },
+      "SpeedCtlAdaptGainMax": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPB, then BLE at $1062A)"
+      },
+      "SpeedCtlAdaptGainMin": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPB, then BGE at $1061A)"
+      },
+      "SpeedCtlAdaptSumHigh": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then BGT at $1060A)"
+      },
+      "SpeedCtlAdaptSumLow": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then BGE at $10610)"
+      },
+      "SpeedCtlErrorGain": {
+        "low": 0,
+        "high": 127,
+        "why": "interpolated unsigned but read signed (BPL after compare/test at $10782): only $00-$7F mean the same"
+      },
+      "SpeedCtlUnderspeedTerm": {
+        "low": 0,
+        "high": 127,
+        "why": "interpolated unsigned but read signed (BPL after compare/test at $10782): only $00-$7F mean the same"
+      },
+      "SpeedCtlUnderspeedTermAlt": {
+        "low": 0,
+        "high": 127,
+        "why": "interpolated unsigned but read signed (BPL after compare/test at $10782): only $00-$7F mean the same"
+      },
+      "SurgeJerkNegMin": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then LBGT at $14E08)"
+      },
+      "SurgeJerkRetardOpen": {
+        "low": 0,
+        "high": 127,
+        "why": "interpolated unsigned but read signed (SXT at $140B8 via $061B): only $00-$7F mean the same"
+      },
+      "ThrottleSubstituteVacuum": {
+        "low": 0,
+        "high": 144,
+        "why": "every read cuts it at 144 (high clamp at $119D4); stock 0..167"
+      },
+      "TipInRateIndex": {
+        "low": 0,
+        "high": 9,
+        "why": "every read cuts it at 9 (high clamp at $06CD8); stock 1..9"
+      },
+      "TipInThrottleIndex": {
+        "low": 0,
+        "high": 9,
+        "why": "every read cuts it at 9 (high clamp at $06CBA); stock 1..9"
+      },
+      "TipInThrottleRiseMin": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPB, then LBLE at $145C4)"
+      },
+      "TipInThrottleRiseMinKnock": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPB, then LBLE at $14638)"
+      }
+    },
+    "04887051": {
+      "ChargeVoltsBattTemp": {
+        "low": 216,
+        "high": 255,
+        "why": "every read cuts it at 216 (low clamp at $0CECE); stock 216..236"
+      },
+      "EgrMonTrimHigh": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (LBLT after compare/test at $15DDA)"
+      },
+      "EgrMonTrimLow": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (LBGT after compare/test at $15DEE)"
+      },
+      "EgrSpark": {
+        "low": 0,
+        "high": 127,
+        "why": "interpolated unsigned but read signed (SXT at $1BF28 via $0609): only $00-$7F mean the same"
+      },
+      "FanBusTempStage0": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then BLE at $16136)"
+      },
+      "FanBusTempStage1": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then BLT at $1612E)"
+      },
+      "FanBusTempStage2": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then BLE at $16126)"
+      },
+      "FanBusTempStage3": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then BLT at $1611E)"
+      },
+      "FuelSysRichPurgeTrimMax": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (BGT after compare/test at $170C6)"
+      },
+      "HighSpeedSparkRpm": {
+        "low": 0,
+        "high": 127,
+        "why": "interpolated unsigned but read signed (SXT at $1BF88 via $060C): only $00-$7F mean the same"
+      },
+      "IacAcKickMap": {
+        "low": 0,
+        "high": 127,
+        "why": "interpolated unsigned but read signed (SXT at $0B1B2): only $00-$7F mean the same"
+      },
+      "IacAcOnSteps": {
+        "low": 0,
+        "high": 127,
+        "why": "interpolated unsigned but read signed (SXT at $0A830): only $00-$7F mean the same"
+      },
+      "IacAcOnStepsDrive": {
+        "low": 0,
+        "high": 127,
+        "why": "interpolated unsigned but read signed (SXT at $0A830): only $00-$7F mean the same"
+      },
+      "IacCoastOffsetDown": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (SXT at $0B4C8)"
+      },
+      "IacCoastOffsetUp": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (SXT at $0B4AC)"
+      },
+      "IacDroopStepCoolant": {
+        "low": 0,
+        "high": 127,
+        "why": "read both signed (SXT at $0AFA6) and unsigned (EMUL at $0AFB0): only $00-$7F mean the same"
+      },
+      "IacGearStepCoolantPNAtx": {
+        "signed": true,
+        "low": -128,
+        "high": -1,
+        "why": "interpolated unsigned but read signed (SXT at $0B09C); every stock cell is negative and a cell of 0 or more next to a negative one breaks the unsigned interpolation"
+      },
+      "IdleDeadbandCoolant": {
+        "low": 0,
+        "high": 127,
+        "why": "interpolated unsigned but read signed (ADDA, then BVC (signed overflow test) at $0A496): only $00-$7F mean the same"
+      },
+      "IdleMapRpmAccelMax": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then BLE at $0BD06)"
+      },
+      "KnockCylRetardMaxSteps": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (SXT at $1D632)"
+      },
+      "KnockLearnStepRpm": {
+        "low": 0,
+        "high": 127,
+        "why": "read both signed (SXT at $1BF60 via $0604) and unsigned (MUL at $1D14E): only $00-$7F mean the same"
+      },
+      "O2AdaptCellMax": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPB, then BLT at $09ABA)"
+      },
+      "O2AdaptCellMin": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPB, then BGE at $09AC6)"
+      },
+      "O2CellResetTrimMax": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then BGT at $09BD4)"
+      },
+      "O2ColdTrimMinDrive": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (BLT after compare/test at $09ABA)"
+      },
+      "O2FlexCellRef": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (BLE after compare/test at $0A150)"
+      },
+      "O2MonTrimMax": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then LBGT at $1803E)"
+      },
+      "O2MonTrimMin": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then LBLT at $18046)"
+      },
+      "O2SparkTrimWindowHigh": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then BGE at $1C210)"
+      },
+      "O2SparkTrimWindowLow": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then BLE at $1C216)"
+      },
+      "PartThrottleSpark": {
+        "low": 0,
+        "high": 127,
+        "why": "interpolated unsigned but read signed (SXT at $1BF10 via $0603): only $00-$7F mean the same"
+      },
+      "PurgeFuelBase": {
+        "low": 1,
+        "high": 255,
+        "why": "divisor (IDIV at $0F128)"
+      },
+      "PurgeLearnTrimBandUp": {
+        "low": 0,
+        "high": 127,
+        "why": "read both signed (operand of CMPA, then BLE at $0F200) and unsigned (operand of CMPA, then LBLS at $0F2A6): only $00-$7F mean the same"
+      },
+      "PurgeLearnTrimMin": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then BGT at $0F420)"
+      },
+      "PurgeTestTrimDropAlt": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then BGT at $17DD0)"
+      },
+      "SparkFaultValue": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (ADDA, then BVC (signed overflow test) at $1BFDA)"
+      },
+      "SpeedCtlAdaptGainMax": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPB, then BLE at $1065E)"
+      },
+      "SpeedCtlAdaptGainMin": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPB, then BGE at $1064E)"
+      },
+      "SpeedCtlAdaptSumHigh": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then BGT at $1063E)"
+      },
+      "SpeedCtlAdaptSumLow": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then BGE at $10644)"
+      },
+      "SpeedCtlErrorGain": {
+        "low": 0,
+        "high": 127,
+        "why": "interpolated unsigned but read signed (BPL after compare/test at $107B6): only $00-$7F mean the same"
+      },
+      "SpeedCtlUnderspeedTerm": {
+        "low": 0,
+        "high": 127,
+        "why": "interpolated unsigned but read signed (BPL after compare/test at $107B6): only $00-$7F mean the same"
+      },
+      "SpeedCtlUnderspeedTermAlt": {
+        "low": 0,
+        "high": 127,
+        "why": "interpolated unsigned but read signed (BPL after compare/test at $107B6): only $00-$7F mean the same"
+      },
+      "SurgeJerkNegMin": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then LBGT at $1CCA6)"
+      },
+      "SurgeJerkRetardOpen": {
+        "low": 0,
+        "high": 127,
+        "why": "interpolated unsigned but read signed (SXT at $1BF48 via $060D): only $00-$7F mean the same"
+      },
+      "ThrottleSubstituteVacuum": {
+        "low": 0,
+        "high": 144,
+        "why": "every read cuts it at 144 (high clamp at $11AD4); stock 0..167"
+      },
+      "TipInRateIndex": {
+        "low": 0,
+        "high": 9,
+        "why": "every read cuts it at 9 (high clamp at $06CC0); stock 1..9"
+      },
+      "TipInThrottleIndex": {
+        "low": 0,
+        "high": 9,
+        "why": "every read cuts it at 9 (high clamp at $06CA2); stock 1..9"
+      },
+      "TipInThrottleRiseMin": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPB, then LBLE at $1C462)"
+      },
+      "TipInThrottleRiseMinKnock": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPB, then LBLE at $1C4D6)"
+      }
+    },
+    "05293014AC": {
+      "EgrMonTrimHigh": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (LBLT after compare/test at $130CC)"
+      },
+      "EgrMonTrimLow": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (LBGT after compare/test at $130E0)"
+      },
+      "EgrSpark": {
+        "low": 0,
+        "high": 127,
+        "why": "interpolated unsigned but read signed (SXT at $14098 via $0617): only $00-$7F mean the same"
+      },
+      "FanBusTempStage0": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then BLE at $13436)"
+      },
+      "FanBusTempStage1": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then BLT at $1342E)"
+      },
+      "FanBusTempStage2": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then BLE at $13426)"
+      },
+      "FanBusTempStage3": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then BLT at $1341E)"
+      },
+      "FuelSysRichPurgeTrimMax": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (BGT after compare/test at $19CD8)"
+      },
+      "HighSpeedSparkRpm": {
+        "low": 0,
+        "high": 127,
+        "why": "interpolated unsigned but read signed (SXT at $140F8 via $061A): only $00-$7F mean the same"
+      },
+      "IacAcKickMap": {
+        "low": 0,
+        "high": 127,
+        "why": "interpolated unsigned but read signed (SXT at $0B2AC): only $00-$7F mean the same"
+      },
+      "IacAcOnSteps": {
+        "low": 0,
+        "high": 127,
+        "why": "interpolated unsigned but read signed (SXT at $0A930): only $00-$7F mean the same"
+      },
+      "IacAcOnStepsDrive": {
+        "low": 0,
+        "high": 127,
+        "why": "interpolated unsigned but read signed (SXT at $0A930): only $00-$7F mean the same"
+      },
+      "IacCoastOffsetDown": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (SXT at $0B5C2)"
+      },
+      "IacCoastOffsetUp": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (SXT at $0B5A6)"
+      },
+      "IacDroopStepCoolant": {
+        "low": 0,
+        "high": 127,
+        "why": "read both signed (SXT at $0B0A6) and unsigned (EMUL at $0B0B0): only $00-$7F mean the same"
+      },
+      "IacGearStepCoolantPNAtx": {
+        "signed": true,
+        "low": -128,
+        "high": -1,
+        "why": "interpolated unsigned but read signed (SXT at $0B19C); every stock cell is negative and a cell of 0 or more next to a negative one breaks the unsigned interpolation"
+      },
+      "IdleDeadbandCoolant": {
+        "low": 0,
+        "high": 127,
+        "why": "interpolated unsigned but read signed (ADDA, then BVC (signed overflow test) at $0A596): only $00-$7F mean the same"
+      },
+      "IdleMapRpmAccelMax": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then BLE at $0BDFA)"
+      },
+      "KnockCylRetardMaxSteps": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (SXT at $15794)"
+      },
+      "KnockLearnStepRpm": {
+        "low": 0,
+        "high": 127,
+        "why": "read both signed (SXT at $140D0 via $0612) and unsigned (MUL at $152B0): only $00-$7F mean the same"
+      },
+      "O2AdaptCellMax": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPB, then BLT at $09BB6)"
+      },
+      "O2AdaptCellMin": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPB, then BGE at $09BC2)"
+      },
+      "O2CellResetTrimMax": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then BGT at $09CD0)"
+      },
+      "O2ColdTrimMinDrive": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (BLT after compare/test at $09BB6)"
+      },
+      "O2FlexCellRef": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (BLE after compare/test at $0A252)"
+      },
+      "O2MonTrimMax": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then LBGT at $1AEC6)"
+      },
+      "O2MonTrimMin": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then LBLT at $1AECE)"
+      },
+      "O2SparkTrimWindowHigh": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then BGE at $14372)"
+      },
+      "O2SparkTrimWindowLow": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then BLE at $14378)"
+      },
+      "PartThrottleSpark": {
+        "low": 0,
+        "high": 127,
+        "why": "interpolated unsigned but read signed (SXT at $14080 via $0611): only $00-$7F mean the same"
+      },
+      "PurgeFuelBase": {
+        "low": 1,
+        "high": 255,
+        "why": "divisor (IDIV at $0F3CA)"
+      },
+      "PurgeLearnTrimBandUp": {
+        "low": 0,
+        "high": 127,
+        "why": "read both signed (operand of CMPA, then BLE at $0F4A2) and unsigned (operand of CMPA, then LBLS at $0F548): only $00-$7F mean the same"
+      },
+      "PurgeLearnTrimMin": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then BGT at $0F6C2)"
+      },
+      "PurgeTestTrimDropAlt": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then BLT at $1AB58)"
+      },
+      "SparkFaultValue": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (SXT at $15188 via $061E)"
+      },
+      "SpeedCtlAdaptGainMax": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPB, then BLE at $1062A)"
+      },
+      "SpeedCtlAdaptGainMin": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPB, then BGE at $1061A)"
+      },
+      "SpeedCtlAdaptSumHigh": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then BGT at $1060A)"
+      },
+      "SpeedCtlAdaptSumLow": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then BGE at $10610)"
+      },
+      "SpeedCtlErrorGain": {
+        "low": 0,
+        "high": 127,
+        "why": "interpolated unsigned but read signed (BPL after compare/test at $10782): only $00-$7F mean the same"
+      },
+      "SpeedCtlUnderspeedTerm": {
+        "low": 0,
+        "high": 127,
+        "why": "interpolated unsigned but read signed (BPL after compare/test at $10782): only $00-$7F mean the same"
+      },
+      "SpeedCtlUnderspeedTermAlt": {
+        "low": 0,
+        "high": 127,
+        "why": "interpolated unsigned but read signed (BPL after compare/test at $10782): only $00-$7F mean the same"
+      },
+      "SurgeJerkNegMin": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPA, then LBGT at $14E08)"
+      },
+      "SurgeJerkRetardOpen": {
+        "low": 0,
+        "high": 127,
+        "why": "interpolated unsigned but read signed (SXT at $140B8 via $061B): only $00-$7F mean the same"
+      },
+      "ThrottleSubstituteVacuum": {
+        "low": 0,
+        "high": 144,
+        "why": "every read cuts it at 144 (high clamp at $119D4); stock 0..167"
+      },
+      "TipInRateIndex": {
+        "low": 0,
+        "high": 9,
+        "why": "every read cuts it at 9 (high clamp at $06CD8); stock 1..9"
+      },
+      "TipInThrottleIndex": {
+        "low": 0,
+        "high": 9,
+        "why": "every read cuts it at 9 (high clamp at $06CBA); stock 1..9"
+      },
+      "TipInThrottleRiseMin": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPB, then LBLE at $145C4)"
+      },
+      "TipInThrottleRiseMinKnock": {
+        "signed": true,
+        "low": -128,
+        "high": 127,
+        "why": "read as a signed byte (operand of CMPB, then LBLE at $14638)"
+      }
+    }
+  }
 }

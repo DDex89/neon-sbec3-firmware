@@ -88,7 +88,19 @@ range: a constant carries `rangelow`/`rangehigh` with flags `0xC`, a table the z
 flags `0x30` (the encoding TunerPro-compatible writers use; check once in your TunerPro version that a
 locked cell cannot be changed). The description of every limited item ends with "Entry limited to ...",
 the reason and the code that sets it. TunerPro only guards its own editor: check an edited image with
-the pre-flash checker as well (TODO).
+`tools/calcheck.py` before flashing as well (it also checks axes, the checksum and the spark maps against
+the stock scheduler).
+
+Most limits come from `tools/xdf_limits.py`, which follows the code that reads each table and constant
+([xdf-limits.md](xdf-limits.md); done for 04887050, 04887051, 05293013AC, 05293014AC so far):
+
+- read as a signed byte (SXT, signed branches, signed overflow tests): the XDF shows it signed. Example:
+  `IacCoastOffsetDown` is stored as $F0 and used as -16, which the XDF showed as 240;
+- a table interpolated unsigned but read signed, or the other way round: only $00-$7F mean the same, so the
+  entry is limited to them. Example: `PartThrottleSpark` 0-63.5 degrees; a cell of $80 or more would be a
+  negative angle in CalcSpark;
+- cut by the code after every read: limited to the cut. Example: `TipInRateIndex` 0-9;
+- a divisor: at least 1.
 
 Locked items:
 

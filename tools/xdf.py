@@ -66,12 +66,26 @@ def limit_for(pn, name):
     return LIMITS.get("auto", {}).get(pn, {}).get(name)
 
 
+def signed_override(lim, signed, unit):
+    """Signedness and unit after a limit entry: "signed" true or false is how the firmware reads the item."""
+    if not lim or "signed" not in lim:
+        return signed, unit
+    sg = bool(lim["signed"])
+    if sg and unit == "spark":
+        unit = "sparks"
+    elif not sg and unit == "sparks":
+        unit = "spark"
+    return sg, unit
+
+
 def display(unit, raw):
     eq = UNITS.get(unit, UNITS["raw"])[0]
     return eval(eq, {"__builtins__": {}}, {"X": raw})
 
 
 def limit_note(lim, unit):
+    if (lim["low"], lim["high"]) in ((-0x80, 0x7F), (0, 0xFF)):
+        return "%s byte: %s." % ("Signed" if lim["low"] < 0 else "Unsigned", lim["why"])
     lo, hi = display(unit, lim["low"]), display(unit, lim["high"])
     dec = UNITS.get(unit, UNITS["raw"])[2]
     rng = fmt(lo, dec) if lo == hi else "%s to %s" % (fmt(lo, dec), fmt(hi, dec))
@@ -263,12 +277,13 @@ def main():
                 xu = c.get("x", "pos256")
             yu = c.get("y", "raw")
             signed = kind == "2D" and d[a + 1] == 0x20
+            lim = limit_for(pn, t["name"])
+            signed, yu = signed_override(lim, signed, yu)
             e = X.item("XDFTABLE", t["name"], desc, cats)
             X.label_axis(e, "x", ["value"])
             xa, ya = (a + 2, a + 3) if kind == "2D" else (a + 3, a + 2)
             X.embedded_axis(e, "y", xa, n, xu, stride=16)
             z = X.zdata(e, ya, n, 1, yu, signed, major=16)
-            lim = limit_for(pn, t["name"])
             if lim:
                 apply_table_limit(e, z, lim, yu)
         elif kind in ("3D", "3Dn"):
@@ -294,8 +309,9 @@ def main():
                 X.label_axis(e, "y", [fmt(conv(v), dec) for v in vals], "%s (rows set by %s)" % (text, st["name"]))
             else:
                 X.label_axis(e, "y", [str(round(r * 255 / max(1, ny - 1))) for r in range(ny)], "row position 0-255")
-            z = X.zdata(e, p, ny, nx, zu, sg != 0)
             lim = limit_for(pn, t["name"])
+            zs, zu = signed_override(lim, sg != 0, zu)
+            z = X.zdata(e, p, ny, nx, zu, zs)
             if lim:
                 apply_table_limit(e, z, lim, zu)
         elif kind == "grid":
@@ -350,15 +366,16 @@ def main():
                 n_flags += 1
             continue
         u = v.get("unit", "raw")
+        lim = limit_for(pn, v["name"])
+        sgn, u = signed_override(lim, u in SIGNED_UNITS, u)
         eq, text, dec = UNITS.get(u, UNITS["raw"])
         e = X.item("XDFCONSTANT", v.get("title", v["name"]), v.get("desc", "") + " $%04X" % a, cat)
         SubElement(e, "EMBEDDEDDATA", mmedaddress="0x%X" % a, mmedelementsizebits=str(8 * v.get("size", 1)),
-                   mmedtypeflags="0x01" if u in SIGNED_UNITS else "0x00")
+                   mmedtypeflags="0x01" if sgn else "0x00")
         SubElement(e, "units").text = text
         SubElement(e, "decimalpl").text = str(dec)
         SubElement(e, "outputtype").text = "1"
         Xdf.math(e, eq)
-        lim = limit_for(pn, v["name"])
         if lim:
             apply_constant_limit(e, lim, u)
     apply_stock_options(X.root, pn)

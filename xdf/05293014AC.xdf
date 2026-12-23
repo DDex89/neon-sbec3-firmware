@@ -1694,9 +1694,9 @@
    </MATH>
   </XDFAXIS>
  </XDFTABLE>
- <XDFTABLE uniqueid="0x12F" flags="0x0">
+ <XDFTABLE uniqueid="0x12F" flags="0x30">
   <title>TipInThrottleIndex</title>
-  <description>Tip-in enrichment: throttle opening to row index 1-9 of TipInMatrix $06B9, 2D; inputs: ThrottleAboveClosed</description>
+  <description>Tip-in enrichment: throttle opening to row index 1-9 of TipInMatrix $06B9, 2D; inputs: ThrottleAboveClosed. Entry limited to 0 to 9 (raw 0..9): every read cuts it at 9 (high clamp at $06CBA); stock 1..9</description>
   <CATEGORYMEM index="0" category="5" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -1724,15 +1724,17 @@
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x6BC" mmedelementsizebits="8" mmedrowcount="9" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
    <units />
    <decimalpl>0</decimalpl>
+   <min>0.000000</min>
+   <max>9.000000</max>
    <outputtype>1</outputtype>
    <MATH equation="X">
     <VAR id="X" />
    </MATH>
   </XDFAXIS>
  </XDFTABLE>
- <XDFTABLE uniqueid="0x130" flags="0x0">
+ <XDFTABLE uniqueid="0x130" flags="0x30">
   <title>TipInRateIndex</title>
-  <description>Tip-in enrichment: throttle opening step to column index 1-9 of TipInMatrix $06CD, 2D; inputs: Scratch4</description>
+  <description>Tip-in enrichment: throttle opening step to column index 1-9 of TipInMatrix $06CD, 2D; inputs: Scratch4. Entry limited to 0 to 9 (raw 0..9): every read cuts it at 9 (high clamp at $06CD8); stock 1..9</description>
   <CATEGORYMEM index="0" category="5" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -1760,6 +1762,8 @@
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x6D0" mmedelementsizebits="8" mmedrowcount="9" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
    <units />
    <decimalpl>0</decimalpl>
+   <min>0.000000</min>
+   <max>9.000000</max>
    <outputtype>1</outputtype>
    <MATH equation="X">
     <VAR id="X" />
@@ -4851,9 +4855,9 @@
    </MATH>
   </XDFAXIS>
  </XDFTABLE>
- <XDFTABLE uniqueid="0x182" flags="0x0">
+ <XDFTABLE uniqueid="0x182" flags="0x30">
   <title>PurgeFuelBase</title>
-  <description>Purge vapor fuel correction base against MAP (rows) and rpm (columns, normalised lookup); multiplied by the learned vapor value PurgeVaporClosed $1427, 3Dn; inputs: result of Lookup2D</description>
+  <description>Purge vapor fuel correction base against MAP (rows) and rpm (columns, normalised lookup); multiplied by the learned vapor value PurgeVaporClosed $1427, 3Dn; inputs: result of Lookup2D. Entry limited to 1 to 255 (raw 1..255): divisor (IDIV at $0F3CA)</description>
   <CATEGORYMEM index="0" category="10" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units>position 0-255</units>
@@ -4895,6 +4899,8 @@
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x142A" mmedelementsizebits="8" mmedrowcount="9" mmedcolcount="9" mmedmajorstridebits="0" mmedminorstridebits="0" />
    <units />
    <decimalpl>0</decimalpl>
+   <min>1.000000</min>
+   <max>255.000000</max>
    <outputtype>1</outputtype>
    <MATH equation="X">
     <VAR id="X" />
@@ -5017,9 +5023,9 @@
    </MATH>
   </XDFAXIS>
  </XDFTABLE>
- <XDFTABLE uniqueid="0x186" flags="0x0">
+ <XDFTABLE uniqueid="0x186" flags="0x30">
   <title>PartThrottleSpark</title>
-  <description>Part-throttle spark advance $155C, 3D; inputs: result of Lookup2D x EngineRpm</description>
+  <description>Part-throttle spark advance $155C, 3D; inputs: result of Lookup2D x EngineRpm. Entry limited to 0.0 to 63.5 deg BTDC (raw 0..127): interpolated unsigned but read signed (SXT at $14080 via $0611): only $00-$7F mean the same</description>
   <CATEGORYMEM index="0" category="4" />
   <XDFAXIS id="x" uniqueid="0x0">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x155F" mmedelementsizebits="8" mmedcolcount="17" mmedmajorstridebits="8" mmedminorstridebits="0" />
@@ -5063,6 +5069,8 @@
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1570" mmedelementsizebits="8" mmedrowcount="17" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" />
    <units>deg BTDC</units>
    <decimalpl>1</decimalpl>
+   <min>0.000000</min>
+   <max>63.500000</max>
    <outputtype>1</outputtype>
    <MATH equation="X/2">
     <VAR id="X" />
@@ -5165,9 +5173,9 @@
    </MATH>
   </XDFAXIS>
  </XDFTABLE>
- <XDFTABLE uniqueid="0x189" flags="0x0">
+ <XDFTABLE uniqueid="0x189" flags="0x30">
   <title>EgrSpark</title>
-  <description>Same table as 04887050 $180B, read by the same code (name from 04887050); see the 04887050 description $1823, 3D; inputs: result of Lookup2D x EngineRpm</description>
+  <description>Same table as 04887050 $180B, read by the same code (name from 04887050); see the 04887050 description $1823, 3D; inputs: result of Lookup2D x EngineRpm. Entry limited to 0.0 to 63.5 deg BTDC (raw 0..127): interpolated unsigned but read signed (SXT at $14098 via $0617): only $00-$7F mean the same</description>
   <CATEGORYMEM index="0" category="4" />
   <XDFAXIS id="x" uniqueid="0x0">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1826" mmedelementsizebits="8" mmedcolcount="17" mmedmajorstridebits="8" mmedminorstridebits="0" />
@@ -5211,6 +5219,8 @@
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1837" mmedelementsizebits="8" mmedrowcount="17" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" />
    <units>deg BTDC</units>
    <decimalpl>1</decimalpl>
+   <min>0.000000</min>
+   <max>63.500000</max>
    <outputtype>1</outputtype>
    <MATH equation="X/2">
     <VAR id="X" />
@@ -5477,9 +5487,9 @@
    </MATH>
   </XDFAXIS>
  </XDFTABLE>
- <XDFTABLE uniqueid="0x191" flags="0x0">
+ <XDFTABLE uniqueid="0x191" flags="0x30">
   <title>HighSpeedSparkRpm</title>
-  <description>Spark retard against engine rpm above coarse vehicle speed $1FA6 (hysteresis $1FA5) $1A0B, 2D; inputs: EngineRpm</description>
+  <description>Spark retard against engine rpm above coarse vehicle speed $1FA6 (hysteresis $1FA5) $1A0B, 2D; inputs: EngineRpm. Entry limited to 0.0 to 63.5 deg BTDC (raw 0..127): interpolated unsigned but read signed (SXT at $140F8 via $061A): only $00-$7F mean the same</description>
   <CATEGORYMEM index="0" category="4" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -5507,6 +5517,8 @@
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1A0E" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
    <units>deg BTDC</units>
    <decimalpl>1</decimalpl>
+   <min>0.000000</min>
+   <max>63.500000</max>
    <outputtype>1</outputtype>
    <MATH equation="X/2">
     <VAR id="X" />
@@ -6289,9 +6301,9 @@
    </MATH>
   </XDFAXIS>
  </XDFTABLE>
- <XDFTABLE uniqueid="0x1A7" flags="0x0">
+ <XDFTABLE uniqueid="0x1A7" flags="0x30">
   <title>SurgeJerkRetardOpen</title>
-  <description>Driveline surge spark control, throttle open: retard against positive rpm jerk (above $2173) $1BBB, 2D; inputs: RpmJerk</description>
+  <description>Driveline surge spark control, throttle open: retard against positive rpm jerk (above $2173) $1BBB, 2D; inputs: RpmJerk. Entry limited to 0.0 to 63.5 deg BTDC (raw 0..127): interpolated unsigned but read signed (SXT at $140B8 via $061B): only $00-$7F mean the same</description>
   <CATEGORYMEM index="0" category="4" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -6319,6 +6331,8 @@
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1BBE" mmedelementsizebits="8" mmedrowcount="3" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
    <units>deg BTDC</units>
    <decimalpl>1</decimalpl>
+   <min>0.000000</min>
+   <max>63.500000</max>
    <outputtype>1</outputtype>
    <MATH equation="X/2">
     <VAR id="X" />
@@ -7192,9 +7206,9 @@
    </MATH>
   </XDFAXIS>
  </XDFTABLE>
- <XDFTABLE uniqueid="0x1C0" flags="0x0">
+ <XDFTABLE uniqueid="0x1C0" flags="0x30">
   <title>KnockLearnStepRpm</title>
-  <description>Knock learning (KnockLearn): learned retard step against EngineRpm; a cell moves by at most this per learn event; with a knock sensor fault the cells get this value times $1CEE / 256 $1CF4, 2D; inputs: EngineRpm</description>
+  <description>Knock learning (KnockLearn): learned retard step against EngineRpm; a cell moves by at most this per learn event; with a knock sensor fault the cells get this value times $1CEE / 256 $1CF4, 2D; inputs: EngineRpm. Entry limited to 0 to 127 (raw 0..127): read both signed (SXT at $140D0 via $0612) and unsigned (MUL at $152B0): only $00-$7F mean the same</description>
   <CATEGORYMEM index="0" category="11" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -7222,6 +7236,8 @@
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1CF7" mmedelementsizebits="8" mmedrowcount="2" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
    <units />
    <decimalpl>0</decimalpl>
+   <min>0.000000</min>
+   <max>127.000000</max>
    <outputtype>1</outputtype>
    <MATH equation="X">
     <VAR id="X" />
@@ -8020,9 +8036,9 @@
    </MATH>
   </XDFAXIS>
  </XDFTABLE>
- <XDFTABLE uniqueid="0x1D7" flags="0x0">
+ <XDFTABLE uniqueid="0x1D7" flags="0x30">
   <title>IdleDeadbandCoolant</title>
-  <description>Idle speed control: part of the action threshold (IdleDeadband) against coolant $1E83, 2D; inputs: CoolantTemp</description>
+  <description>Idle speed control: part of the action threshold (IdleDeadband) against coolant $1E83, 2D; inputs: CoolantTemp. Entry limited to 0 to 127 (raw 0..127): interpolated unsigned but read signed (ADDA, then BVC (signed overflow test) at $0A596): only $00-$7F mean the same</description>
   <CATEGORYMEM index="0" category="6" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -8050,6 +8066,8 @@
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1E86" mmedelementsizebits="8" mmedrowcount="2" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
    <units />
    <decimalpl>0</decimalpl>
+   <min>0.000000</min>
+   <max>127.000000</max>
    <outputtype>1</outputtype>
    <MATH equation="X">
     <VAR id="X" />
@@ -8388,9 +8406,9 @@
    </MATH>
   </XDFAXIS>
  </XDFTABLE>
- <XDFTABLE uniqueid="0x1E1" flags="0x0">
+ <XDFTABLE uniqueid="0x1E1" flags="0x30">
   <title>IacAcOnSteps</title>
-  <description>A/C clutch on: idle air steps against IacLearned, manual or automatic in park/neutral. Read by IacShiftKick (descriptor $A8F2, scaled by IacShiftBaroFactor and $1F31, hold time from $1F0D) and added to the rolling idle target in IacRollingControl $1F33, 2D; inputs: ?; IacLearned</description>
+  <description>A/C clutch on: idle air steps against IacLearned, manual or automatic in park/neutral. Read by IacShiftKick (descriptor $A8F2, scaled by IacShiftBaroFactor and $1F31, hold time from $1F0D) and added to the rolling idle target in IacRollingControl $1F33, 2D; inputs: ?; IacLearned. Entry limited to 0 to 127 (raw 0..127): interpolated unsigned but read signed (SXT at $0A930): only $00-$7F mean the same</description>
   <CATEGORYMEM index="0" category="6" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -8418,15 +8436,17 @@
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1F36" mmedelementsizebits="8" mmedrowcount="2" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
    <units />
    <decimalpl>0</decimalpl>
+   <min>0.000000</min>
+   <max>127.000000</max>
    <outputtype>1</outputtype>
    <MATH equation="X">
     <VAR id="X" />
    </MATH>
   </XDFAXIS>
  </XDFTABLE>
- <XDFTABLE uniqueid="0x1E2" flags="0x0">
+ <XDFTABLE uniqueid="0x1E2" flags="0x30">
   <title>IacAcOnStepsDrive</title>
-  <description>As IacAcOnSteps, automatic in gear (DriveFlags bit 5) $1F3D, 2D; inputs: ?; IacLearned</description>
+  <description>As IacAcOnSteps, automatic in gear (DriveFlags bit 5) $1F3D, 2D; inputs: ?; IacLearned. Entry limited to 0 to 127 (raw 0..127): interpolated unsigned but read signed (SXT at $0A930): only $00-$7F mean the same</description>
   <CATEGORYMEM index="0" category="6" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -8454,6 +8474,8 @@
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1F40" mmedelementsizebits="8" mmedrowcount="2" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
    <units />
    <decimalpl>0</decimalpl>
+   <min>0.000000</min>
+   <max>127.000000</max>
    <outputtype>1</outputtype>
    <MATH equation="X">
     <VAR id="X" />
@@ -8676,9 +8698,9 @@
    </MATH>
   </XDFAXIS>
  </XDFTABLE>
- <XDFTABLE uniqueid="0x1E9" flags="0x0">
+ <XDFTABLE uniqueid="0x1E9" flags="0x30">
   <title>IacDroopStepCoolant</title>
-  <description>IAC opening when the rpm drops below the target in gear (IdleFlags3 bit 3, DriveFlags bit 7), against coolant $1F91, 2D; inputs: CoolantTemp</description>
+  <description>IAC opening when the rpm drops below the target in gear (IdleFlags3 bit 3, DriveFlags bit 7), against coolant $1F91, 2D; inputs: CoolantTemp. Entry limited to 0 to 127 (raw 0..127): read both signed (SXT at $0B0A6) and unsigned (EMUL at $0B0B0): only $00-$7F mean the same</description>
   <CATEGORYMEM index="0" category="6" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -8706,6 +8728,8 @@
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1F94" mmedelementsizebits="8" mmedrowcount="4" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
    <units />
    <decimalpl>0</decimalpl>
+   <min>0.000000</min>
+   <max>127.000000</max>
    <outputtype>1</outputtype>
    <MATH equation="X">
     <VAR id="X" />
@@ -8820,9 +8844,9 @@
    </MATH>
   </XDFAXIS>
  </XDFTABLE>
- <XDFTABLE uniqueid="0x1ED" flags="0x0">
+ <XDFTABLE uniqueid="0x1ED" flags="0x30">
   <title>IacGearStepCoolantPNAtx</title>
-  <description>Used instead of IacDroopStepCoolant while DriveFlags bit 5 is set (GearStateUpdate, from the park/neutral switch input); families A and B test no EquipmentFlags bit here $1FB7, 2D; inputs: CoolantTemp</description>
+  <description>Used instead of IacDroopStepCoolant while DriveFlags bit 5 is set (GearStateUpdate, from the park/neutral switch input); families A and B test no EquipmentFlags bit here $1FB7, 2D; inputs: CoolantTemp. Entry limited to -128 to -1 (raw -128..-1): interpolated unsigned but read signed (SXT at $0B19C); every stock cell is negative and a cell of 0 or more next to a negative one breaks the unsigned interpolation</description>
   <CATEGORYMEM index="0" category="6" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -8847,9 +8871,11 @@
    </MATH>
   </XDFAXIS>
   <XDFAXIS id="z">
-   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1FBA" mmedelementsizebits="8" mmedrowcount="4" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
+   <EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x1FBA" mmedelementsizebits="8" mmedrowcount="4" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
    <units />
    <decimalpl>0</decimalpl>
+   <min>-128.000000</min>
+   <max>-1.000000</max>
    <outputtype>1</outputtype>
    <MATH equation="X">
     <VAR id="X" />
@@ -8892,9 +8918,9 @@
    </MATH>
   </XDFAXIS>
  </XDFTABLE>
- <XDFTABLE uniqueid="0x1EF" flags="0x0">
+ <XDFTABLE uniqueid="0x1EF" flags="0x30">
   <title>IacAcKickMap</title>
-  <description>IAC step when the A/C clutch engages, against MAP (MAP latched into IacAcKickMapLatch); into IacKick $1FCA, 2D; inputs: Map</description>
+  <description>IAC step when the A/C clutch engages, against MAP (MAP latched into IacAcKickMapLatch); into IacKick $1FCA, 2D; inputs: Map. Entry limited to 0 to 127 (raw 0..127): interpolated unsigned but read signed (SXT at $0B2AC): only $00-$7F mean the same</description>
   <CATEGORYMEM index="0" category="6" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -8922,6 +8948,8 @@
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1FCD" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
    <units />
    <decimalpl>0</decimalpl>
+   <min>0.000000</min>
+   <max>127.000000</max>
    <outputtype>1</outputtype>
    <MATH equation="X">
     <VAR id="X" />
@@ -10254,9 +10282,9 @@
    </MATH>
   </XDFAXIS>
  </XDFTABLE>
- <XDFTABLE uniqueid="0x214" flags="0x0">
+ <XDFTABLE uniqueid="0x214" flags="0x30">
   <title>SpeedCtlUnderspeedTermAlt</title>
-  <description>Speed control below the set speed: error term against the speed shortfall (set or resume speed minus VehicleSpeedRaw, /8), stored as a signed word at $00,Y; used with SpeedCtlFlags bit 7 set $2237, 2D; inputs: ?</description>
+  <description>Speed control below the set speed: error term against the speed shortfall (set or resume speed minus VehicleSpeedRaw, /8), stored as a signed word at $00,Y; used with SpeedCtlFlags bit 7 set $2237, 2D; inputs: ?. Entry limited to 0 to 127 (raw 0..127): interpolated unsigned but read signed (BPL after compare/test at $10782): only $00-$7F mean the same</description>
   <CATEGORYMEM index="0" category="12" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -10284,15 +10312,17 @@
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x223A" mmedelementsizebits="8" mmedrowcount="5" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
    <units />
    <decimalpl>0</decimalpl>
+   <min>0.000000</min>
+   <max>127.000000</max>
    <outputtype>1</outputtype>
    <MATH equation="X">
     <VAR id="X" />
    </MATH>
   </XDFAXIS>
  </XDFTABLE>
- <XDFTABLE uniqueid="0x215" flags="0x0">
+ <XDFTABLE uniqueid="0x215" flags="0x30">
   <title>SpeedCtlUnderspeedTerm</title>
-  <description>As SpeedCtlUnderspeedTermAlt, with SpeedCtlFlags bit 7 clear $2243, 2D; inputs: ?</description>
+  <description>As SpeedCtlUnderspeedTermAlt, with SpeedCtlFlags bit 7 clear $2243, 2D; inputs: ?. Entry limited to 0 to 127 (raw 0..127): interpolated unsigned but read signed (BPL after compare/test at $10782): only $00-$7F mean the same</description>
   <CATEGORYMEM index="0" category="12" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -10320,15 +10350,17 @@
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x2246" mmedelementsizebits="8" mmedrowcount="5" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
    <units />
    <decimalpl>0</decimalpl>
+   <min>0.000000</min>
+   <max>127.000000</max>
    <outputtype>1</outputtype>
    <MATH equation="X">
     <VAR id="X" />
    </MATH>
   </XDFAXIS>
  </XDFTABLE>
- <XDFTABLE uniqueid="0x216" flags="0x0">
+ <XDFTABLE uniqueid="0x216" flags="0x30">
   <title>SpeedCtlErrorGain</title>
-  <description>Servo step against the speed error (one of the error curves of SpeedCtlControl, by SpeedCtlState bits 2-3) $224F, 2D; inputs: TBA</description>
+  <description>Servo step against the speed error (one of the error curves of SpeedCtlControl, by SpeedCtlState bits 2-3) $224F, 2D; inputs: TBA. Entry limited to 0 to 127 (raw 0..127): interpolated unsigned but read signed (BPL after compare/test at $10782): only $00-$7F mean the same</description>
   <CATEGORYMEM index="0" category="12" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -10356,6 +10388,8 @@
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x2252" mmedelementsizebits="8" mmedrowcount="3" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
    <units />
    <decimalpl>0</decimalpl>
+   <min>0.000000</min>
+   <max>127.000000</max>
    <outputtype>1</outputtype>
    <MATH equation="X">
     <VAR id="X" />
@@ -11162,9 +11196,9 @@
    </MATH>
   </XDFAXIS>
  </XDFTABLE>
- <XDFTABLE uniqueid="0x22D" flags="0x0">
+ <XDFTABLE uniqueid="0x22D" flags="0x30">
   <title>ThrottleSubstituteVacuum</title>
-  <description>Throttle position fault (ThrottleInputs): substitute throttle value above ThrottleClosed against ManifoldVacuum, limited to $90 $25CB, 2D; inputs: ManifoldVacuum</description>
+  <description>Throttle position fault (ThrottleInputs): substitute throttle value above ThrottleClosed against ManifoldVacuum, limited to $90 $25CB, 2D; inputs: ManifoldVacuum. Entry limited to 0 to 144 (raw 0..144): every read cuts it at 144 (high clamp at $119D4); stock 0..167</description>
   <CATEGORYMEM index="0" category="1" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -11192,6 +11226,8 @@
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x25CE" mmedelementsizebits="8" mmedrowcount="4" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
    <units />
    <decimalpl>0</decimalpl>
+   <min>0.000000</min>
+   <max>144.000000</max>
    <outputtype>1</outputtype>
    <MATH equation="X">
     <VAR id="X" />
@@ -15072,50 +15108,58 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2BF" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2BF" flags="0xC">
   <title>FanBusTempStage1</title>
-  <description>Fan: bus temperature at or above this value sets stage bit 1 $03C7</description>
+  <description>Fan: bus temperature at or above this value sets stage bit 1 $03C7. Signed byte: read as a signed byte (operand of CMPA, then BLT at $1342E).</description>
   <CATEGORYMEM index="0" category="18" />
-  <EMBEDDEDDATA mmedaddress="0x3C7" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <EMBEDDEDDATA mmedaddress="0x3C7" mmedelementsizebits="8" mmedtypeflags="0x01" />
   <units />
   <decimalpl>0</decimalpl>
   <outputtype>1</outputtype>
+  <rangelow>-128.000000</rangelow>
+  <rangehigh>127.000000</rangehigh>
   <MATH equation="X">
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2C0" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2C0" flags="0xC">
   <title>FanBusTempStage0</title>
-  <description>Fan: bus temperature above this value sets stage bit 0 $03C8</description>
+  <description>Fan: bus temperature above this value sets stage bit 0 $03C8. Signed byte: read as a signed byte (operand of CMPA, then BLE at $13436).</description>
   <CATEGORYMEM index="0" category="18" />
-  <EMBEDDEDDATA mmedaddress="0x3C8" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <EMBEDDEDDATA mmedaddress="0x3C8" mmedelementsizebits="8" mmedtypeflags="0x01" />
   <units />
   <decimalpl>0</decimalpl>
   <outputtype>1</outputtype>
+  <rangelow>-128.000000</rangelow>
+  <rangehigh>127.000000</rangehigh>
   <MATH equation="X">
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2C1" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2C1" flags="0xC">
   <title>FanBusTempStage3</title>
-  <description>Fan: bus temperature at or above this value sets stage bit 3 $03C9</description>
+  <description>Fan: bus temperature at or above this value sets stage bit 3 $03C9. Signed byte: read as a signed byte (operand of CMPA, then BLT at $1341E).</description>
   <CATEGORYMEM index="0" category="18" />
-  <EMBEDDEDDATA mmedaddress="0x3C9" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <EMBEDDEDDATA mmedaddress="0x3C9" mmedelementsizebits="8" mmedtypeflags="0x01" />
   <units />
   <decimalpl>0</decimalpl>
   <outputtype>1</outputtype>
+  <rangelow>-128.000000</rangelow>
+  <rangehigh>127.000000</rangehigh>
   <MATH equation="X">
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x2C2" flags="0x0">
+ <XDFCONSTANT uniqueid="0x2C2" flags="0xC">
   <title>FanBusTempStage2</title>
-  <description>Fan: bus temperature above this value sets stage bit 2 $03CA</description>
+  <description>Fan: bus temperature above this value sets stage bit 2 $03CA. Signed byte: read as a signed byte (operand of CMPA, then BLE at $13426).</description>
   <CATEGORYMEM index="0" category="18" />
-  <EMBEDDEDDATA mmedaddress="0x3CA" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <EMBEDDEDDATA mmedaddress="0x3CA" mmedelementsizebits="8" mmedtypeflags="0x01" />
   <units />
   <decimalpl>0</decimalpl>
   <outputtype>1</outputtype>
+  <rangelow>-128.000000</rangelow>
+  <rangehigh>127.000000</rangehigh>
   <MATH equation="X">
    <VAR id="X" />
   </MATH>
@@ -15974,14 +16018,16 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x30B" flags="0x0">
+ <XDFCONSTANT uniqueid="0x30B" flags="0xC">
   <title>O2FlexCellRef</title>
-  <description>FlexCellCheck: value compared with the bank 1 memory cells from $805A (loaded with O2FlexCellRef2) $0724</description>
+  <description>FlexCellCheck: value compared with the bank 1 memory cells from $805A (loaded with O2FlexCellRef2) $0724. Signed byte: read as a signed byte (BLE after compare/test at $0A252).</description>
   <CATEGORYMEM index="0" category="9" />
-  <EMBEDDEDDATA mmedaddress="0x724" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <EMBEDDEDDATA mmedaddress="0x724" mmedelementsizebits="8" mmedtypeflags="0x01" />
   <units />
   <decimalpl>0</decimalpl>
   <outputtype>1</outputtype>
+  <rangelow>-128.000000</rangelow>
+  <rangehigh>127.000000</rangehigh>
   <MATH equation="X">
    <VAR id="X" />
   </MATH>
@@ -16718,14 +16764,16 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x349" flags="0x0">
+ <XDFCONSTANT uniqueid="0x349" flags="0xC">
   <title>O2CellResetTrimMax</title>
-  <description>Cell reset: the short-term trim is cleared while it is not above this value $11CD</description>
+  <description>Cell reset: the short-term trim is cleared while it is not above this value $11CD. Signed byte: read as a signed byte (operand of CMPA, then BGT at $09CD0).</description>
   <CATEGORYMEM index="0" category="9" />
-  <EMBEDDEDDATA mmedaddress="0x11CD" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <EMBEDDEDDATA mmedaddress="0x11CD" mmedelementsizebits="8" mmedtypeflags="0x01" />
   <units />
   <decimalpl>0</decimalpl>
   <outputtype>1</outputtype>
+  <rangelow>-128.000000</rangelow>
+  <rangehigh>127.000000</rangehigh>
   <MATH equation="X">
    <VAR id="X" />
   </MATH>
@@ -16958,14 +17006,16 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x35D" flags="0x0">
+ <XDFCONSTANT uniqueid="0x35D" flags="0xC">
   <title>O2ColdTrimMinDrive</title>
-  <description>As O2ColdTrimMin in gear (DriveFlags bit 5) $1200</description>
+  <description>As O2ColdTrimMin in gear (DriveFlags bit 5) $1200. Signed byte: read as a signed byte (BLT after compare/test at $09BB6).</description>
   <CATEGORYMEM index="0" category="9" />
-  <EMBEDDEDDATA mmedaddress="0x1200" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <EMBEDDEDDATA mmedaddress="0x1200" mmedelementsizebits="8" mmedtypeflags="0x01" />
   <units />
   <decimalpl>0</decimalpl>
   <outputtype>1</outputtype>
+  <rangelow>-128.000000</rangelow>
+  <rangehigh>127.000000</rangehigh>
   <MATH equation="X">
    <VAR id="X" />
   </MATH>
@@ -16982,26 +17032,30 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x35F" flags="0x0">
+ <XDFCONSTANT uniqueid="0x35F" flags="0xC">
   <title>O2AdaptCellMax</title>
-  <description>Adaptive cell value upper limit (signed) $1202</description>
+  <description>Adaptive cell value upper limit (signed) $1202. Signed byte: read as a signed byte (operand of CMPB, then BLT at $09BB6).</description>
   <CATEGORYMEM index="0" category="9" />
-  <EMBEDDEDDATA mmedaddress="0x1202" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <EMBEDDEDDATA mmedaddress="0x1202" mmedelementsizebits="8" mmedtypeflags="0x01" />
   <units />
   <decimalpl>0</decimalpl>
   <outputtype>1</outputtype>
+  <rangelow>-128.000000</rangelow>
+  <rangehigh>127.000000</rangehigh>
   <MATH equation="X">
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x360" flags="0x0">
+ <XDFCONSTANT uniqueid="0x360" flags="0xC">
   <title>O2AdaptCellMin</title>
-  <description>Adaptive cell value lower limit (signed) $1203</description>
+  <description>Adaptive cell value lower limit (signed) $1203. Signed byte: read as a signed byte (operand of CMPB, then BGE at $09BC2).</description>
   <CATEGORYMEM index="0" category="9" />
-  <EMBEDDEDDATA mmedaddress="0x1203" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <EMBEDDEDDATA mmedaddress="0x1203" mmedelementsizebits="8" mmedtypeflags="0x01" />
   <units />
   <decimalpl>0</decimalpl>
   <outputtype>1</outputtype>
+  <rangelow>-128.000000</rangelow>
+  <rangehigh>127.000000</rangehigh>
   <MATH equation="X">
    <VAR id="X" />
   </MATH>
@@ -17570,14 +17624,16 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x390" flags="0x0">
+ <XDFCONSTANT uniqueid="0x390" flags="0xC">
   <title>PurgeLearnTrimMin</title>
-  <description>Purge vapor learning: short-term trim at or below this value (signed) marks the rich limit $13B1</description>
+  <description>Purge vapor learning: short-term trim at or below this value (signed) marks the rich limit $13B1. Signed byte: read as a signed byte (operand of CMPA, then BGT at $0F6C2).</description>
   <CATEGORYMEM index="0" category="10" />
-  <EMBEDDEDDATA mmedaddress="0x13B1" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <EMBEDDEDDATA mmedaddress="0x13B1" mmedelementsizebits="8" mmedtypeflags="0x01" />
   <units />
   <decimalpl>0</decimalpl>
   <outputtype>1</outputtype>
+  <rangelow>-128.000000</rangelow>
+  <rangehigh>127.000000</rangehigh>
   <MATH equation="X">
    <VAR id="X" />
   </MATH>
@@ -18038,14 +18094,16 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x3B7" flags="0x0">
+ <XDFCONSTANT uniqueid="0x3B7" flags="0xC">
   <title>PurgeLearnTrimBandUp</title>
-  <description>Purge vapour learning: positive short-term trim at or below this value changes nothing $13F4</description>
+  <description>Purge vapour learning: positive short-term trim at or below this value changes nothing $13F4. Entry limited to 0 to 127 (raw 0..127): read both signed (operand of CMPA, then BLE at $0F4A2) and unsigned (operand of CMPA, then LBLS at $0F548): only $00-$7F mean the same</description>
   <CATEGORYMEM index="0" category="10" />
   <EMBEDDEDDATA mmedaddress="0x13F4" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
   <outputtype>1</outputtype>
+  <rangelow>0.000000</rangelow>
+  <rangehigh>127.000000</rangehigh>
   <MATH equation="X">
    <VAR id="X" />
   </MATH>
@@ -18338,14 +18396,16 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x3D0" flags="0x0">
+ <XDFCONSTANT uniqueid="0x3D0" flags="0xC">
   <title>TipInThrottleRiseMin</title>
-  <description>Tip-in retard: throttle rise (ThrottleRise) above which it starts $19CC</description>
+  <description>Tip-in retard: throttle rise (ThrottleRise) above which it starts $19CC. Signed byte: read as a signed byte (operand of CMPB, then LBLE at $145C4).</description>
   <CATEGORYMEM index="0" category="4" />
-  <EMBEDDEDDATA mmedaddress="0x19CC" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <EMBEDDEDDATA mmedaddress="0x19CC" mmedelementsizebits="8" mmedtypeflags="0x01" />
   <units />
   <decimalpl>0</decimalpl>
   <outputtype>1</outputtype>
+  <rangelow>-128.000000</rangelow>
+  <rangehigh>127.000000</rangehigh>
   <MATH equation="X">
    <VAR id="X" />
   </MATH>
@@ -18470,14 +18530,16 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x3DB" flags="0x0">
+ <XDFCONSTANT uniqueid="0x3DB" flags="0xC">
   <title>TipInThrottleRiseMinKnock</title>
-  <description>As TipInThrottleRiseMin while a knock retard is applied $19E9</description>
+  <description>As TipInThrottleRiseMin while a knock retard is applied $19E9. Signed byte: read as a signed byte (operand of CMPB, then LBLE at $14638).</description>
   <CATEGORYMEM index="0" category="4" />
-  <EMBEDDEDDATA mmedaddress="0x19E9" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <EMBEDDEDDATA mmedaddress="0x19E9" mmedelementsizebits="8" mmedtypeflags="0x01" />
   <units />
   <decimalpl>0</decimalpl>
   <outputtype>1</outputtype>
+  <rangelow>-128.000000</rangelow>
+  <rangehigh>127.000000</rangehigh>
   <MATH equation="X">
    <VAR id="X" />
   </MATH>
@@ -18602,38 +18664,44 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x3E6" flags="0x0">
+ <XDFCONSTANT uniqueid="0x3E6" flags="0xC">
   <title>SparkFaultValue</title>
-  <description>Spark value SparkValueD0F with a fault (SparkFaultFlags bit 5) $1A58</description>
+  <description>Spark value SparkValueD0F with a fault (SparkFaultFlags bit 5) $1A58. Signed byte: read as a signed byte (SXT at $15188 via $061E).</description>
   <CATEGORYMEM index="0" category="4" />
-  <EMBEDDEDDATA mmedaddress="0x1A58" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <EMBEDDEDDATA mmedaddress="0x1A58" mmedelementsizebits="8" mmedtypeflags="0x01" />
   <units />
   <decimalpl>0</decimalpl>
   <outputtype>1</outputtype>
+  <rangelow>-128.000000</rangelow>
+  <rangehigh>127.000000</rangehigh>
   <MATH equation="X">
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x3E7" flags="0x0">
+ <XDFCONSTANT uniqueid="0x3E7" flags="0xC">
   <title>O2 spark trim window, upper limit</title>
-  <description>The O2 spark trim tables are read only while the short-term trim is below this value (signed compare) $1A66</description>
+  <description>The O2 spark trim tables are read only while the short-term trim is below this value (signed compare) $1A66. Signed byte: read as a signed byte (operand of CMPA, then BGE at $14372).</description>
   <CATEGORYMEM index="0" category="4" />
-  <EMBEDDEDDATA mmedaddress="0x1A66" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <EMBEDDEDDATA mmedaddress="0x1A66" mmedelementsizebits="8" mmedtypeflags="0x01" />
   <units />
   <decimalpl>0</decimalpl>
   <outputtype>1</outputtype>
+  <rangelow>-128.000000</rangelow>
+  <rangehigh>127.000000</rangehigh>
   <MATH equation="X">
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x3E8" flags="0x0">
+ <XDFCONSTANT uniqueid="0x3E8" flags="0xC">
   <title>O2 spark trim window, lower limit</title>
-  <description>The O2 spark trim tables are read only while the short-term trim is above this value (signed compare) $1A67</description>
+  <description>The O2 spark trim tables are read only while the short-term trim is above this value (signed compare) $1A67. Signed byte: read as a signed byte (operand of CMPA, then BLE at $14378).</description>
   <CATEGORYMEM index="0" category="4" />
-  <EMBEDDEDDATA mmedaddress="0x1A67" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <EMBEDDEDDATA mmedaddress="0x1A67" mmedelementsizebits="8" mmedtypeflags="0x01" />
   <units />
   <decimalpl>0</decimalpl>
   <outputtype>1</outputtype>
+  <rangelow>-128.000000</rangelow>
+  <rangehigh>127.000000</rangehigh>
   <MATH equation="X">
    <VAR id="X" />
   </MATH>
@@ -18698,14 +18766,16 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x3EE" flags="0x0">
+ <XDFCONSTANT uniqueid="0x3EE" flags="0xC">
   <title>SurgeJerkNegMin</title>
-  <description>Throttle open: negative jerk beyond which SurgeJerkAdvanceOpen applies $1BB9</description>
+  <description>Throttle open: negative jerk beyond which SurgeJerkAdvanceOpen applies $1BB9. Signed byte: read as a signed byte (operand of CMPA, then LBGT at $14E08).</description>
   <CATEGORYMEM index="0" category="4" />
-  <EMBEDDEDDATA mmedaddress="0x1BB9" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <EMBEDDEDDATA mmedaddress="0x1BB9" mmedelementsizebits="8" mmedtypeflags="0x01" />
   <units />
   <decimalpl>0</decimalpl>
   <outputtype>1</outputtype>
+  <rangelow>-128.000000</rangelow>
+  <rangehigh>127.000000</rangehigh>
   <MATH equation="X">
    <VAR id="X" />
   </MATH>
@@ -19190,14 +19260,16 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x417" flags="0x0">
+ <XDFCONSTANT uniqueid="0x417" flags="0xC">
   <title>KnockCylRetardMaxSteps</title>
-  <description>Per-cylinder knock retard: upper limit of the half-value (Temp4F2) $1D0E</description>
+  <description>Per-cylinder knock retard: upper limit of the half-value (Temp4F2) $1D0E. Signed byte: read as a signed byte (SXT at $15794).</description>
   <CATEGORYMEM index="0" category="11" />
-  <EMBEDDEDDATA mmedaddress="0x1D0E" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <EMBEDDEDDATA mmedaddress="0x1D0E" mmedelementsizebits="8" mmedtypeflags="0x01" />
   <units />
   <decimalpl>0</decimalpl>
   <outputtype>1</outputtype>
+  <rangelow>-128.000000</rangelow>
+  <rangehigh>127.000000</rangehigh>
   <MATH equation="X">
    <VAR id="X" />
   </MATH>
@@ -20306,14 +20378,16 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x474" flags="0x0">
+ <XDFCONSTANT uniqueid="0x474" flags="0xC">
   <title>IdleMapRpmAccelMax</title>
-  <description>Idle MAP loop: closed-throttle mode ends when IdleMapRpmAccel (rpm acceleration) exceeds this value $20E9</description>
+  <description>Idle MAP loop: closed-throttle mode ends when IdleMapRpmAccel (rpm acceleration) exceeds this value $20E9. Signed byte: read as a signed byte (operand of CMPA, then BLE at $0BDFA).</description>
   <CATEGORYMEM index="0" category="6" />
-  <EMBEDDEDDATA mmedaddress="0x20E9" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <EMBEDDEDDATA mmedaddress="0x20E9" mmedelementsizebits="8" mmedtypeflags="0x01" />
   <units />
   <decimalpl>0</decimalpl>
   <outputtype>1</outputtype>
+  <rangelow>-128.000000</rangelow>
+  <rangehigh>127.000000</rangehigh>
   <MATH equation="X">
    <VAR id="X" />
   </MATH>
@@ -20438,26 +20512,30 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x47F" flags="0x0">
+ <XDFCONSTANT uniqueid="0x47F" flags="0xC">
   <title>IacCoastOffsetUp</title>
-  <description>Coast IAC: signed offset added to IacCoastPosition (first branch) $218C</description>
+  <description>Coast IAC: signed offset added to IacCoastPosition (first branch) $218C. Signed byte: read as a signed byte (SXT at $0B5A6).</description>
   <CATEGORYMEM index="0" category="6" />
-  <EMBEDDEDDATA mmedaddress="0x218C" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <EMBEDDEDDATA mmedaddress="0x218C" mmedelementsizebits="8" mmedtypeflags="0x01" />
   <units />
   <decimalpl>0</decimalpl>
   <outputtype>1</outputtype>
+  <rangelow>-128.000000</rangelow>
+  <rangehigh>127.000000</rangehigh>
   <MATH equation="X">
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x480" flags="0x0">
+ <XDFCONSTANT uniqueid="0x480" flags="0xC">
   <title>IacCoastOffsetDown</title>
-  <description>Coast IAC: signed offset added to IacCoastPosition (second branch) $218D</description>
+  <description>Coast IAC: signed offset added to IacCoastPosition (second branch) $218D. Signed byte: read as a signed byte (SXT at $0B5C2).</description>
   <CATEGORYMEM index="0" category="6" />
-  <EMBEDDEDDATA mmedaddress="0x218D" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <EMBEDDEDDATA mmedaddress="0x218D" mmedelementsizebits="8" mmedtypeflags="0x01" />
   <units />
   <decimalpl>0</decimalpl>
   <outputtype>1</outputtype>
+  <rangelow>-128.000000</rangelow>
+  <rangehigh>127.000000</rangehigh>
   <MATH equation="X">
    <VAR id="X" />
   </MATH>
@@ -20930,26 +21008,30 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x4A8" flags="0x0">
+ <XDFCONSTANT uniqueid="0x4A8" flags="0xC">
   <title>SpeedCtlAdaptSumHigh</title>
-  <description>Speed control gain adaptation: error sum above this value raises the gain $230B</description>
+  <description>Speed control gain adaptation: error sum above this value raises the gain $230B. Signed byte: read as a signed byte (operand of CMPA, then BGT at $1060A).</description>
   <CATEGORYMEM index="0" category="12" />
-  <EMBEDDEDDATA mmedaddress="0x230B" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <EMBEDDEDDATA mmedaddress="0x230B" mmedelementsizebits="8" mmedtypeflags="0x01" />
   <units />
   <decimalpl>0</decimalpl>
   <outputtype>1</outputtype>
+  <rangelow>-128.000000</rangelow>
+  <rangehigh>127.000000</rangehigh>
   <MATH equation="X">
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x4A9" flags="0x0">
+ <XDFCONSTANT uniqueid="0x4A9" flags="0xC">
   <title>SpeedCtlAdaptSumLow</title>
-  <description>Speed control gain adaptation: error sum below this (signed) value lowers the gain $230C</description>
+  <description>Speed control gain adaptation: error sum below this (signed) value lowers the gain $230C. Signed byte: read as a signed byte (operand of CMPA, then BGE at $10610).</description>
   <CATEGORYMEM index="0" category="12" />
-  <EMBEDDEDDATA mmedaddress="0x230C" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <EMBEDDEDDATA mmedaddress="0x230C" mmedelementsizebits="8" mmedtypeflags="0x01" />
   <units />
   <decimalpl>0</decimalpl>
   <outputtype>1</outputtype>
+  <rangelow>-128.000000</rangelow>
+  <rangehigh>127.000000</rangehigh>
   <MATH equation="X">
    <VAR id="X" />
   </MATH>
@@ -20978,26 +21060,30 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x4AC" flags="0x0">
+ <XDFCONSTANT uniqueid="0x4AC" flags="0xC">
   <title>SpeedCtlAdaptGainMax</title>
-  <description>Speed control gain adaptation: upper limit of the learned gains (SpeedCtlGainLow, SpeedCtlGainHigh) $230F</description>
+  <description>Speed control gain adaptation: upper limit of the learned gains (SpeedCtlGainLow, SpeedCtlGainHigh) $230F. Signed byte: read as a signed byte (operand of CMPB, then BLE at $1062A).</description>
   <CATEGORYMEM index="0" category="12" />
-  <EMBEDDEDDATA mmedaddress="0x230F" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <EMBEDDEDDATA mmedaddress="0x230F" mmedelementsizebits="8" mmedtypeflags="0x01" />
   <units />
   <decimalpl>0</decimalpl>
   <outputtype>1</outputtype>
+  <rangelow>-128.000000</rangelow>
+  <rangehigh>127.000000</rangehigh>
   <MATH equation="X">
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x4AD" flags="0x0">
+ <XDFCONSTANT uniqueid="0x4AD" flags="0xC">
   <title>SpeedCtlAdaptGainMin</title>
-  <description>Speed control gain adaptation: lower (signed) limit of the learned gains $2310</description>
+  <description>Speed control gain adaptation: lower (signed) limit of the learned gains $2310. Signed byte: read as a signed byte (operand of CMPB, then BGE at $1061A).</description>
   <CATEGORYMEM index="0" category="12" />
-  <EMBEDDEDDATA mmedaddress="0x2310" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <EMBEDDEDDATA mmedaddress="0x2310" mmedelementsizebits="8" mmedtypeflags="0x01" />
   <units />
   <decimalpl>0</decimalpl>
   <outputtype>1</outputtype>
+  <rangelow>-128.000000</rangelow>
+  <rangehigh>127.000000</rangehigh>
   <MATH equation="X">
    <VAR id="X" />
   </MATH>
@@ -21674,14 +21760,16 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x4E6" flags="0x0">
+ <XDFCONSTANT uniqueid="0x4E6" flags="0xC">
   <title>PurgeTestTrimDropAlt</title>
-  <description>As PurgeTestTrimDrop with IdleFlags bit 6 set $2493</description>
+  <description>As PurgeTestTrimDrop with IdleFlags bit 6 set $2493. Signed byte: read as a signed byte (operand of CMPA, then BLT at $1AB58).</description>
   <CATEGORYMEM index="0" category="7" />
-  <EMBEDDEDDATA mmedaddress="0x2493" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <EMBEDDEDDATA mmedaddress="0x2493" mmedelementsizebits="8" mmedtypeflags="0x01" />
   <units />
   <decimalpl>0</decimalpl>
   <outputtype>1</outputtype>
+  <rangelow>-128.000000</rangelow>
+  <rangehigh>127.000000</rangehigh>
   <MATH equation="X">
    <VAR id="X" />
   </MATH>
@@ -21878,26 +21966,30 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x4F7" flags="0x0">
+ <XDFCONSTANT uniqueid="0x4F7" flags="0xC">
   <title>O2MonTrimMin</title>
-  <description>O2 sensor monitor at idle: short-term trim at or above this value $254C</description>
+  <description>O2 sensor monitor at idle: short-term trim at or above this value $254C. Signed byte: read as a signed byte (operand of CMPA, then LBLT at $1AECE).</description>
   <CATEGORYMEM index="0" category="7" />
-  <EMBEDDEDDATA mmedaddress="0x254C" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <EMBEDDEDDATA mmedaddress="0x254C" mmedelementsizebits="8" mmedtypeflags="0x01" />
   <units />
   <decimalpl>0</decimalpl>
   <outputtype>1</outputtype>
+  <rangelow>-128.000000</rangelow>
+  <rangehigh>127.000000</rangehigh>
   <MATH equation="X">
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x4F8" flags="0x0">
+ <XDFCONSTANT uniqueid="0x4F8" flags="0xC">
   <title>O2MonTrimMax</title>
-  <description>O2 sensor monitor at idle: short-term trim at or below this value $254D</description>
+  <description>O2 sensor monitor at idle: short-term trim at or below this value $254D. Signed byte: read as a signed byte (operand of CMPA, then LBGT at $1AEC6).</description>
   <CATEGORYMEM index="0" category="7" />
-  <EMBEDDEDDATA mmedaddress="0x254D" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <EMBEDDEDDATA mmedaddress="0x254D" mmedelementsizebits="8" mmedtypeflags="0x01" />
   <units />
   <decimalpl>0</decimalpl>
   <outputtype>1</outputtype>
+  <rangelow>-128.000000</rangelow>
+  <rangehigh>127.000000</rangehigh>
   <MATH equation="X">
    <VAR id="X" />
   </MATH>
@@ -22646,14 +22738,16 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x537" flags="0x0">
+ <XDFCONSTANT uniqueid="0x537" flags="0xC">
   <title>FuelSysRichPurgeTrimMax</title>
-  <description>Fuel system rich monitors: the rich checks run only with a purge cell trim below this (PurgeCellTrim1/2) or at or below it (PurgeCellTrim3) $25FB</description>
+  <description>Fuel system rich monitors: the rich checks run only with a purge cell trim below this (PurgeCellTrim1/2) or at or below it (PurgeCellTrim3) $25FB. Signed byte: read as a signed byte (BGT after compare/test at $19CD8).</description>
   <CATEGORYMEM index="0" category="7" />
-  <EMBEDDEDDATA mmedaddress="0x25FB" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <EMBEDDEDDATA mmedaddress="0x25FB" mmedelementsizebits="8" mmedtypeflags="0x01" />
   <units />
   <decimalpl>0</decimalpl>
   <outputtype>1</outputtype>
+  <rangelow>-128.000000</rangelow>
+  <rangehigh>127.000000</rangehigh>
   <MATH equation="X">
    <VAR id="X" />
   </MATH>
@@ -22886,26 +22980,30 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x54B" flags="0x0">
+ <XDFCONSTANT uniqueid="0x54B" flags="0xC">
   <title>EgrMonTrimHigh</title>
-  <description>EGR monitor test: both short-term trims must be at or below this (signed) $2636</description>
+  <description>EGR monitor test: both short-term trims must be at or below this (signed) $2636. Signed byte: read as a signed byte (LBLT after compare/test at $130CC).</description>
   <CATEGORYMEM index="0" category="3" />
-  <EMBEDDEDDATA mmedaddress="0x2636" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <EMBEDDEDDATA mmedaddress="0x2636" mmedelementsizebits="8" mmedtypeflags="0x01" />
   <units />
   <decimalpl>0</decimalpl>
   <outputtype>1</outputtype>
+  <rangelow>-128.000000</rangelow>
+  <rangehigh>127.000000</rangehigh>
   <MATH equation="X">
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x54C" flags="0x0">
+ <XDFCONSTANT uniqueid="0x54C" flags="0xC">
   <title>EgrMonTrimLow</title>
-  <description>EGR monitor test: both short-term trims must be at or above this (signed) $2637</description>
+  <description>EGR monitor test: both short-term trims must be at or above this (signed) $2637. Signed byte: read as a signed byte (LBGT after compare/test at $130E0).</description>
   <CATEGORYMEM index="0" category="3" />
-  <EMBEDDEDDATA mmedaddress="0x2637" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <EMBEDDEDDATA mmedaddress="0x2637" mmedelementsizebits="8" mmedtypeflags="0x01" />
   <units />
   <decimalpl>0</decimalpl>
   <outputtype>1</outputtype>
+  <rangelow>-128.000000</rangelow>
+  <rangehigh>127.000000</rangehigh>
   <MATH equation="X">
    <VAR id="X" />
   </MATH>

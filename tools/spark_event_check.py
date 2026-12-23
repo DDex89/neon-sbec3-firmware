@@ -292,11 +292,17 @@ def main():
     ap.add_argument("--ramp-cycles", type=int, default=24)
     ap.add_argument("--json")
     ap.add_argument("--from-json", help="write the docs from an earlier --json file instead of running")
+    ap.add_argument("--sweep", action="store_true",
+                    help="scheduler limits: part throttle with PartThrottleSpark set to one value, 800-7200 rpm; "
+                         "writes annotations/spark_scheduler_limits.json for tools/calcheck.py")
     ap.add_argument("-j", type=int, default=os.cpu_count())
     a = ap.parse_args()
     if a.from_json:
         rows = json.load(open(a.from_json))
         write_docs(rows, a)
+        return
+    if a.sweep:
+        sweep(a)
         return
     jobs = []
     for pn in a.images.split(","):
@@ -313,6 +319,41 @@ def main():
     if a.json:
         json.dump(rows, open(a.json, "w"), indent=1)
     write_docs(rows, a)
+
+
+SWEEP_RPM = (800, 1200, 1600, 2000, 2500, 3000, 4500, 6000, 7200)
+SWEEP_DEG = (40, 48, 52, 56, 60, 63)
+
+
+def sweep(a):
+    """Largest commanded advance per speed with the spark on time and once (4 falling edges per cycle, edge
+    error within 0.2 degree) and with the full dwell (at least 4.0 ms), for tools/calcheck.py."""
+    jobs = [("04887050", [(0, r), (a.cycles * 720, r)], 0, a.cycles, "part", "pt=%d" % (2 * d))
+            for r in SWEEP_RPM for d in SWEEP_DEG]
+    with Pool(a.j) as p:
+        rows = p.map(job, jobs)
+    if a.json:
+        json.dump(rows, open(a.json, "w"), indent=1)
+    lim = {}
+    for r in SWEEP_RPM:
+        rs = [x for x in rows if x["rpm"][0] == r and "error" not in x and x["cmd"]]
+        on = [x["cmd"][1] / 2 for x in rs if x["per_cycle"] == 4 and max(abs(e) for e in x["err_deg"]) <= 0.2]
+        dw = [x["cmd"][1] / 2 for x in rs if x["per_cycle"] == 4 and max(abs(e) for e in x["err_deg"]) <= 0.2
+              and x["dwell_ms"][0] >= 4.0]
+        lim[str(r)] = [max(on) if on else 0, max(dw) if dw else 0]
+        print("%5d rpm: on time and once up to %.1f deg, full dwell up to %.1f deg (largest tested that passed)" % (
+            r, lim[str(r)][0], lim[str(r)][1]))
+    out = {"_comment": "Stock spark scheduler limits from tools/spark_event_check.py --sweep (04887050, part throttle, "
+                       "PartThrottleSpark set to %s degrees, %d cycles; the same Isr_GPT_IC1 event code on 05293013AC): "
+                       "rpm -> [largest commanded advance (SparkAdvanceD11 / 2) tested with the spark on time and once, "
+                       "largest tested with the full dwell]. The true limit lies between that and the next tested value; "
+                       "tools/calcheck.py uses the lower of the two neighbouring speeds. docs/en/spark-events.md"
+                       % ("/".join(map(str, SWEEP_DEG)), a.cycles),
+           "images": ["04887050", "04887051", "05293013AC", "05293014AC"], "limits": lim}
+    p = os.path.join(ROOT, "annotations", "spark_scheduler_limits.json")
+    json.dump(out, open(p, "w"), indent=1)
+    open(p, "a").write("\n")
+    print("wrote", p)
 
 
 def write_docs(rows, a):

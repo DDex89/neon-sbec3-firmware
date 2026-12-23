@@ -56,15 +56,22 @@ cross-project documentation audit that stays there.
   is in the ReCore TODO.
 - [ ] Owner check in TunerPro: open a regenerated XDF and try to change IacChargeStep: the value must stay 0.
   If TunerPro lets it change, the range encoding (flags 0x30 with z min/max) needs another variant.
-- [ ] XDF units and limits that match the firmware (owner request 2026-12-23, plan approved): (1) derive the
-  limits of every table and constant from the code that reads it (sign extension such as SparkTermBase,
-  direct clamps after the read, divisors that must not be 0), per image, with the evidence address, into
-  `annotations/xdf_limits.json` (`tools/xdf_limits.py`); unchecked items keep the storage range and say so;
-  units checked against the readers in every family as done for spark on 2026-12-20; (2) a pre-flash
-  checker `tools/calcheck.py`: the same limits, strictly increasing axes, locked items, spark advance against
-  its rpm column (the stock scheduler limit above), checksum; (3) 04887050/05293013AC first, then
-  05007038/05293148AA, 05269854, 05293190AC and the 256 KiB images. PartThrottleSpark ($00-$7F, sign
-  extension in CalcSpark) is the first known case.
+- [ ] XDF units and limits that match the firmware (owner request 2026-12-23, plan approved). Done for the
+  A/B images 04887050, 04887051, 05293013AC, 05293014AC: `tools/xdf_limits.py` follows the readers of every
+  table and byte constant (sign extension, signed/unsigned compares and overflow tests, cuts after the read,
+  divisors; a RAM step only through bytes nothing else writes) and wrote 50/49 limits per image into
+  `annotations/xdf_limits.json` ([xdf-limits.md](docs/en/xdf-limits.md)): 30 constants now shown signed (e.g.
+  IacCoastOffsetDown -16, shown as 240 before), 13 tables and 1 constant limited to $00-$7F (PartThrottleSpark, EgrSpark,
+  SurgeJerkRetardOpen ...), IacGearStepCoolantPNAtx signed -128..-1, cuts (TipInRateIndex 0-9,
+  ThrottleSubstituteVacuum 0-144, ChargeVoltsBattTemp 216-255 on A), PurgeFuelBase >= 1. Pre-flash checker
+  `tools/calcheck.py`: checksum, these limits on changed values, locked items, changed axes against the stock
+  direction, bytes outside the known items, spark map cells above the stock scheduler limits
+  (`annotations/spark_scheduler_limits.json` from `tools/spark_event_check.py --sweep`: on time up to 59/57.5/
+  60/63/60 degrees at 800/1200/2000/3000-4500/6000-7200 rpm as tested, full dwell up to 48 degrees at 800 rpm).
+  Open: (a) family C, 05269854 (research XDF), 05293190AC and the 256 KiB images; (b) the "derived" findings
+  of xdf-limits.md need a reading by hand (they come after arithmetic and are not applied); (c) units: the
+  automatic pass covers signedness; the unit of each item against its readers is still the 2026-12-20 spark
+  review plus the existing annotations.
 - [ ] Validate the timing model on the bench (scenario B1): wait states, interrupt entry clocks and the GPT
   clock are assumptions until coil edges confirm them.
 

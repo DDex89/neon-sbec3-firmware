@@ -1,0 +1,47 @@
+{
+ "_comment": "Stock spark scheduler limits from tools/spark_event_check.py --sweep (04887050, part throttle, PartThrottleSpark set to 40/48/52/56/60/63 degrees, 8 cycles; the same Isr_GPT_IC1 event code on 05293013AC): rpm -> [largest commanded advance (SparkAdvanceD11 / 2) tested with the spark on time and once, largest tested with the full dwell]. The true limit lies between that and the next tested value; tools/calcheck.py uses the lower of the two neighbouring speeds. docs/en/spark-events.md",
+ "images": [
+  "04887050",
+  "04887051",
+  "05293013AC",
+  "05293014AC"
+ ],
+ "limits": {
+  "800": [
+   59.0,
+   48.0
+  ],
+  "1200": [
+   57.5,
+   57.5
+  ],
+  "1600": [
+   60.0,
+   60.0
+  ],
+  "2000": [
+   60.0,
+   60.0
+  ],
+  "2500": [
+   60.0,
+   60.0
+  ],
+  "3000": [
+   63.0,
+   63.0
+  ],
+  "4500": [
+   63.0,
+   63.0
+  ],
+  "6000": [
+   60.0,
+   60.0
+  ],
+  "7200": [
+   60.0,
+   60.0
+  ]
+ }
+}
