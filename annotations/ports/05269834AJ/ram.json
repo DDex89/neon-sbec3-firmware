@@ -1799,5 +1799,21 @@
  "107A": "IoEvent7A",
  "107E": "IoPwmC18Read",
  "1082": "IoFanPwmRead",
- "1084": "IoKnockRead"
+ "1084": "IoKnockRead",
+ "0122": "FaultMem00",
+ "0124": "FaultMem02",
+ "012A": "FaultMem08",
+ "012C": "FaultMem0A",
+ "012D": "FaultMem0B",
+ "012E": "FaultMem0C",
+ "012F": "FaultMem0D",
+ "0130": "FaultMem0E",
+ "0133": "FaultMem11",
+ "0136": "FaultMem14",
+ "013A": "FaultMem18",
+ "013B": "FaultMem19",
+ "013C": "FaultMem1A",
+ "0514": "FaultSet14",
+ "0515": "FaultSet15",
+ "0518": "FaultSet18"
 }

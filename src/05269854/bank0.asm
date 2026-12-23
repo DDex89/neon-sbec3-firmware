@@ -5640,20 +5640,20 @@ LdpPumpTimeByLevel:
 ;---------------------------------------------------------------------------------------------------
 CondList2987:
         dc.b    $0E                                      ; entries
-        dc.b    $00,$78,$00,$06                          ; $0078,Z needs clear: bit 2; bit 1
-        dc.b    $00,$7A,$00,$3E                          ; $007A,Z needs clear: bit 5; bit 4; bit 3; bit 2; bit 1
-        dc.b    $00,$79,$00,$CE                          ; $0079,Z needs clear: bit 7; bit 6; bit 3; bit 2; bit 1
-        dc.b    $00,$7C,$00,$B1                          ; $007C,Z needs clear: bit 7; bit 5; bit 4; bit 0
-        dc.b    $00,$7B,$00,$4D                          ; $007B,Z needs clear: bit 6; bit 3; bit 2; bit 0
-        dc.b    $00,$7D,$00,$66                          ; $007D,Z needs clear: bit 6; bit 5; bit 2; bit 1
-        dc.b    $00,$84,$00,$C0                          ; $0084,Z needs clear: bit 7; bit 6
-        dc.b    $00,$83,$00,$7E                          ; $0083,Z needs clear: bit 6; bit 5; bit 4; bit 3; bit 2; bit 1
-        dc.b    $00,$86,$00,$C6                          ; $0086,Z needs clear: bit 7; bit 6; bit 2; bit 1
-        dc.b    $00,$85,$00,$40                          ; $0085,Z needs clear: bit 6
-        dc.b    $00,$88,$00,$93                          ; $0088,Z needs clear: bit 7; bit 4; bit 1; bit 0
-        dc.b    $00,$87,$00,$04                          ; $0087,Z needs clear: bit 2
+        dc.b    $00,$78,$00,$06                          ; FaultMem01 needs clear: P0601; P0340
+        dc.b    $00,$7A,$00,$3E                          ; FaultMem03 needs clear: P0201; P0202; P0203; P0443; P0403
+        dc.b    $00,$79,$00,$CE                          ; FaultMem02 needs clear: P0118; P0117; P0123; P0122; P0505
+        dc.b    $00,$7C,$00,$B1                          ; FaultMem05 needs clear: P1297; P0108; P0107; P0134
+        dc.b    $00,$7B,$00,$4D                          ; FaultMem04 needs clear: P0401; P0351; P0352; fault row $28, no P-code
+        dc.b    $00,$7D,$00,$66                          ; FaultMem06 needs clear: P0132; P0204; P0113; P0112
+        dc.b    $00,$84,$00,$C0                          ; FaultMem0D needs clear: P0135; P0133
+        dc.b    $00,$83,$00,$7E                          ; FaultMem0C needs clear: P0304; P0303; P0302; P0301; P0300; P0141
+        dc.b    $00,$86,$00,$C6                          ; FaultMem0F needs clear: P0171; P0172; P1899; P0441
+        dc.b    $00,$85,$00,$40                          ; FaultMem0E needs clear: P0138
+        dc.b    $00,$88,$00,$93                          ; FaultMem11 needs clear: P1296; P0121; P0140; P0125
+        dc.b    $00,$87,$00,$04                          ; FaultMem10 needs clear: P1294
         dc.b    $00,$8A,$00,$04                          ; FaultMem13 needs clear: P1496
-        dc.b    $00,$89,$00,$39                          ; $0089,Z needs clear: bit 5; bit 4; bit 3; bit 0
+        dc.b    $00,$89,$00,$39                          ; FaultMem12 needs clear: P1391; P0137; P0131; P0703
 
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00
@@ -5739,20 +5739,20 @@ CondList2B30:
 ;---------------------------------------------------------------------------------------------------
 CondList2B6D:
         dc.b    $0E                                      ; entries
-        dc.b    $00,$78,$00,$06                          ; $0078,Z needs clear: bit 2; bit 1
-        dc.b    $00,$7A,$00,$3E                          ; $007A,Z needs clear: bit 5; bit 4; bit 3; bit 2; bit 1
-        dc.b    $00,$79,$00,$CE                          ; $0079,Z needs clear: bit 7; bit 6; bit 3; bit 2; bit 1
-        dc.b    $00,$7C,$00,$B9                          ; $007C,Z needs clear: bit 7; bit 5; bit 4; bit 3; bit 0
-        dc.b    $00,$7B,$00,$0D                          ; $007B,Z needs clear: bit 3; bit 2; bit 0
-        dc.b    $00,$7D,$00,$66                          ; $007D,Z needs clear: bit 6; bit 5; bit 2; bit 1
-        dc.b    $00,$84,$00,$80                          ; $0084,Z needs clear: bit 7
-        dc.b    $00,$83,$00,$7E                          ; $0083,Z needs clear: bit 6; bit 5; bit 4; bit 3; bit 2; bit 1
-        dc.b    $00,$86,$00,$04                          ; $0086,Z needs clear: bit 2
-        dc.b    $00,$85,$00,$40                          ; $0085,Z needs clear: bit 6
-        dc.b    $00,$88,$00,$93                          ; $0088,Z needs clear: bit 7; bit 4; bit 1; bit 0
-        dc.b    $00,$87,$00,$04                          ; $0087,Z needs clear: bit 2
+        dc.b    $00,$78,$00,$06                          ; FaultMem01 needs clear: P0601; P0340
+        dc.b    $00,$7A,$00,$3E                          ; FaultMem03 needs clear: P0201; P0202; P0203; P0443; P0403
+        dc.b    $00,$79,$00,$CE                          ; FaultMem02 needs clear: P0118; P0117; P0123; P0122; P0505
+        dc.b    $00,$7C,$00,$B9                          ; FaultMem05 needs clear: P1297; P0108; P0107; P0500; P0134
+        dc.b    $00,$7B,$00,$0D                          ; FaultMem04 needs clear: P0351; P0352; fault row $28, no P-code
+        dc.b    $00,$7D,$00,$66                          ; FaultMem06 needs clear: P0132; P0204; P0113; P0112
+        dc.b    $00,$84,$00,$80                          ; FaultMem0D needs clear: P0135
+        dc.b    $00,$83,$00,$7E                          ; FaultMem0C needs clear: P0304; P0303; P0302; P0301; P0300; P0141
+        dc.b    $00,$86,$00,$04                          ; FaultMem0F needs clear: P1899
+        dc.b    $00,$85,$00,$40                          ; FaultMem0E needs clear: P0138
+        dc.b    $00,$88,$00,$93                          ; FaultMem11 needs clear: P1296; P0121; P0140; P0125
+        dc.b    $00,$87,$00,$04                          ; FaultMem10 needs clear: P1294
         dc.b    $00,$8A,$00,$04                          ; FaultMem13 needs clear: P1496
-        dc.b    $00,$89,$00,$18                          ; $0089,Z needs clear: bit 4; bit 3
+        dc.b    $00,$89,$00,$18                          ; FaultMem12 needs clear: P0137; P0131
 
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
@@ -5832,19 +5832,19 @@ CondList2CDA:
 ;---------------------------------------------------------------------------------------------------
 CondList2D03:
         dc.b    $0D                                      ; entries
-        dc.b    $00,$78,$00,$04                          ; $0078,Z needs clear: bit 2
-        dc.b    $00,$77,$00,$04                          ; $0077,Z needs clear: bit 2
-        dc.b    $00,$7A,$00,$38                          ; $007A,Z needs clear: bit 5; bit 4; bit 3
-        dc.b    $00,$79,$00,$C0                          ; $0079,Z needs clear: bit 7; bit 6
-        dc.b    $00,$7C,$00,$01                          ; $007C,Z needs clear: bit 0
-        dc.b    $00,$7B,$00,$0C                          ; $007B,Z needs clear: bit 3; bit 2
-        dc.b    $00,$7D,$00,$60                          ; $007D,Z needs clear: bit 6; bit 5
-        dc.b    $00,$83,$00,$7C                          ; $0083,Z needs clear: bit 6; bit 5; bit 4; bit 3; bit 2
-        dc.b    $00,$86,$00,$C0                          ; $0086,Z needs clear: bit 7; bit 6
-        dc.b    $00,$85,$00,$40                          ; $0085,Z needs clear: bit 6
-        dc.b    $00,$88,$00,$02                          ; $0088,Z needs clear: bit 1
+        dc.b    $00,$78,$00,$04                          ; FaultMem01 needs clear: P0601
+        dc.b    $00,$77,$00,$04                          ; FaultMem00 needs clear: fault row $0A, no P-code
+        dc.b    $00,$7A,$00,$38                          ; FaultMem03 needs clear: P0201; P0202; P0203
+        dc.b    $00,$79,$00,$C0                          ; FaultMem02 needs clear: P0118; P0117
+        dc.b    $00,$7C,$00,$01                          ; FaultMem05 needs clear: P0134
+        dc.b    $00,$7B,$00,$0C                          ; FaultMem04 needs clear: P0351; P0352
+        dc.b    $00,$7D,$00,$60                          ; FaultMem06 needs clear: P0132; P0204
+        dc.b    $00,$83,$00,$7C                          ; FaultMem0C needs clear: P0304; P0303; P0302; P0301; P0300
+        dc.b    $00,$86,$00,$C0                          ; FaultMem0F needs clear: P0171; P0172
+        dc.b    $00,$85,$00,$40                          ; FaultMem0E needs clear: P0138
+        dc.b    $00,$88,$00,$02                          ; FaultMem11 needs clear: P0140
         dc.b    $00,$8A,$00,$04                          ; FaultMem13 needs clear: P1496
-        dc.b    $00,$89,$00,$18                          ; $0089,Z needs clear: bit 4; bit 3
+        dc.b    $00,$89,$00,$18                          ; FaultMem12 needs clear: P0137; P0131
 
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00
 
@@ -5879,20 +5879,20 @@ CondList2D7D:
 ;---------------------------------------------------------------------------------------------------
 CondList2DA6:
         dc.b    $0E                                      ; entries
-        dc.b    $00,$78,$00,$06                          ; $0078,Z needs clear: bit 2; bit 1
-        dc.b    $00,$7A,$00,$3E                          ; $007A,Z needs clear: bit 5; bit 4; bit 3; bit 2; bit 1
-        dc.b    $00,$79,$00,$CE                          ; $0079,Z needs clear: bit 7; bit 6; bit 3; bit 2; bit 1
-        dc.b    $00,$7C,$00,$B9                          ; $007C,Z needs clear: bit 7; bit 5; bit 4; bit 3; bit 0
-        dc.b    $00,$7B,$00,$4D                          ; $007B,Z needs clear: bit 6; bit 3; bit 2; bit 0
-        dc.b    $00,$7D,$00,$66                          ; $007D,Z needs clear: bit 6; bit 5; bit 2; bit 1
-        dc.b    $00,$84,$00,$C0                          ; $0084,Z needs clear: bit 7; bit 6
-        dc.b    $00,$83,$00,$7E                          ; $0083,Z needs clear: bit 6; bit 5; bit 4; bit 3; bit 2; bit 1
-        dc.b    $00,$86,$00,$C4                          ; $0086,Z needs clear: bit 7; bit 6; bit 2
-        dc.b    $00,$85,$00,$40                          ; $0085,Z needs clear: bit 6
-        dc.b    $00,$88,$00,$92                          ; $0088,Z needs clear: bit 7; bit 4; bit 1
-        dc.b    $00,$87,$00,$04                          ; $0087,Z needs clear: bit 2
+        dc.b    $00,$78,$00,$06                          ; FaultMem01 needs clear: P0601; P0340
+        dc.b    $00,$7A,$00,$3E                          ; FaultMem03 needs clear: P0201; P0202; P0203; P0443; P0403
+        dc.b    $00,$79,$00,$CE                          ; FaultMem02 needs clear: P0118; P0117; P0123; P0122; P0505
+        dc.b    $00,$7C,$00,$B9                          ; FaultMem05 needs clear: P1297; P0108; P0107; P0500; P0134
+        dc.b    $00,$7B,$00,$4D                          ; FaultMem04 needs clear: P0401; P0351; P0352; fault row $28, no P-code
+        dc.b    $00,$7D,$00,$66                          ; FaultMem06 needs clear: P0132; P0204; P0113; P0112
+        dc.b    $00,$84,$00,$C0                          ; FaultMem0D needs clear: P0135; P0133
+        dc.b    $00,$83,$00,$7E                          ; FaultMem0C needs clear: P0304; P0303; P0302; P0301; P0300; P0141
+        dc.b    $00,$86,$00,$C4                          ; FaultMem0F needs clear: P0171; P0172; P1899
+        dc.b    $00,$85,$00,$40                          ; FaultMem0E needs clear: P0138
+        dc.b    $00,$88,$00,$92                          ; FaultMem11 needs clear: P1296; P0121; P0140
+        dc.b    $00,$87,$00,$04                          ; FaultMem10 needs clear: P1294
         dc.b    $00,$8A,$00,$04                          ; FaultMem13 needs clear: P1496
-        dc.b    $00,$89,$00,$38                          ; $0089,Z needs clear: bit 5; bit 4; bit 3
+        dc.b    $00,$89,$00,$38                          ; FaultMem12 needs clear: P1391; P0137; P0131
 
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
@@ -5941,20 +5941,20 @@ CondList2E70:
 ;---------------------------------------------------------------------------------------------------
 CondList2EAD:
         dc.b    $0E                                      ; entries
-        dc.b    $00,$78,$00,$06                          ; $0078,Z needs clear: bit 2; bit 1
-        dc.b    $00,$7A,$00,$3E                          ; $007A,Z needs clear: bit 5; bit 4; bit 3; bit 2; bit 1
-        dc.b    $00,$79,$00,$CE                          ; $0079,Z needs clear: bit 7; bit 6; bit 3; bit 2; bit 1
-        dc.b    $00,$7C,$00,$B9                          ; $007C,Z needs clear: bit 7; bit 5; bit 4; bit 3; bit 0
-        dc.b    $00,$7B,$00,$0D                          ; $007B,Z needs clear: bit 3; bit 2; bit 0
-        dc.b    $00,$7D,$00,$66                          ; $007D,Z needs clear: bit 6; bit 5; bit 2; bit 1
-        dc.b    $00,$84,$00,$C0                          ; $0084,Z needs clear: bit 7; bit 6
-        dc.b    $00,$83,$00,$7E                          ; $0083,Z needs clear: bit 6; bit 5; bit 4; bit 3; bit 2; bit 1
-        dc.b    $00,$86,$00,$C6                          ; $0086,Z needs clear: bit 7; bit 6; bit 2; bit 1
-        dc.b    $00,$85,$00,$40                          ; $0085,Z needs clear: bit 6
-        dc.b    $00,$88,$00,$92                          ; $0088,Z needs clear: bit 7; bit 4; bit 1
-        dc.b    $00,$87,$00,$04                          ; $0087,Z needs clear: bit 2
+        dc.b    $00,$78,$00,$06                          ; FaultMem01 needs clear: P0601; P0340
+        dc.b    $00,$7A,$00,$3E                          ; FaultMem03 needs clear: P0201; P0202; P0203; P0443; P0403
+        dc.b    $00,$79,$00,$CE                          ; FaultMem02 needs clear: P0118; P0117; P0123; P0122; P0505
+        dc.b    $00,$7C,$00,$B9                          ; FaultMem05 needs clear: P1297; P0108; P0107; P0500; P0134
+        dc.b    $00,$7B,$00,$0D                          ; FaultMem04 needs clear: P0351; P0352; fault row $28, no P-code
+        dc.b    $00,$7D,$00,$66                          ; FaultMem06 needs clear: P0132; P0204; P0113; P0112
+        dc.b    $00,$84,$00,$C0                          ; FaultMem0D needs clear: P0135; P0133
+        dc.b    $00,$83,$00,$7E                          ; FaultMem0C needs clear: P0304; P0303; P0302; P0301; P0300; P0141
+        dc.b    $00,$86,$00,$C6                          ; FaultMem0F needs clear: P0171; P0172; P1899; P0441
+        dc.b    $00,$85,$00,$40                          ; FaultMem0E needs clear: P0138
+        dc.b    $00,$88,$00,$92                          ; FaultMem11 needs clear: P1296; P0121; P0140
+        dc.b    $00,$87,$00,$04                          ; FaultMem10 needs clear: P1294
         dc.b    $00,$8A,$00,$04                          ; FaultMem13 needs clear: P1496
-        dc.b    $00,$89,$00,$38                          ; $0089,Z needs clear: bit 5; bit 4; bit 3
+        dc.b    $00,$89,$00,$38                          ; FaultMem12 needs clear: P1391; P0137; P0131
 
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
@@ -6003,19 +6003,19 @@ CondList2F77:
 ;---------------------------------------------------------------------------------------------------
 CondList2FB4:
         dc.b    $0D                                      ; entries
-        dc.b    $00,$78,$00,$06                          ; $0078,Z needs clear: bit 2; bit 1
-        dc.b    $00,$77,$00,$10                          ; $0077,Z needs clear: bit 4
-        dc.b    $00,$7A,$00,$06                          ; $007A,Z needs clear: bit 2; bit 1
-        dc.b    $00,$79,$00,$CE                          ; $0079,Z needs clear: bit 7; bit 6; bit 3; bit 2; bit 1
-        dc.b    $00,$7C,$00,$B9                          ; $007C,Z needs clear: bit 7; bit 5; bit 4; bit 3; bit 0
-        dc.b    $00,$7B,$00,$41                          ; $007B,Z needs clear: bit 6; bit 0
-        dc.b    $00,$7D,$00,$46                          ; $007D,Z needs clear: bit 6; bit 2; bit 1
-        dc.b    $00,$80,$00,$10                          ; $0080,Z needs clear: bit 4
-        dc.b    $00,$84,$00,$40                          ; $0084,Z needs clear: bit 6
-        dc.b    $00,$88,$00,$91                          ; $0088,Z needs clear: bit 7; bit 4; bit 0
-        dc.b    $00,$87,$00,$04                          ; $0087,Z needs clear: bit 2
+        dc.b    $00,$78,$00,$06                          ; FaultMem01 needs clear: P0601; P0340
+        dc.b    $00,$77,$00,$10                          ; FaultMem00 needs clear: P0743
+        dc.b    $00,$7A,$00,$06                          ; FaultMem03 needs clear: P0443; P0403
+        dc.b    $00,$79,$00,$CE                          ; FaultMem02 needs clear: P0118; P0117; P0123; P0122; P0505
+        dc.b    $00,$7C,$00,$B9                          ; FaultMem05 needs clear: P1297; P0108; P0107; P0500; P0134
+        dc.b    $00,$7B,$00,$41                          ; FaultMem04 needs clear: P0401; fault row $28, no P-code
+        dc.b    $00,$7D,$00,$46                          ; FaultMem06 needs clear: P0132; P0113; P0112
+        dc.b    $00,$80,$00,$10                          ; FaultMem09 needs clear: P0600
+        dc.b    $00,$84,$00,$40                          ; FaultMem0D needs clear: P0133
+        dc.b    $00,$88,$00,$91                          ; FaultMem11 needs clear: P1296; P0121; P0125
+        dc.b    $00,$87,$00,$04                          ; FaultMem10 needs clear: P1294
         dc.b    $00,$8A,$00,$04                          ; FaultMem13 needs clear: P1496
-        dc.b    $00,$89,$00,$38                          ; $0089,Z needs clear: bit 5; bit 4; bit 3
+        dc.b    $00,$89,$00,$38                          ; FaultMem12 needs clear: P1391; P0137; P0131
 
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00
 
@@ -6055,18 +6055,18 @@ CondList302E:
 ;---------------------------------------------------------------------------------------------------
 CondList3057:
         dc.b    $0C                                      ; entries
-        dc.b    $00,$78,$00,$06                          ; $0078,Z needs clear: bit 2; bit 1
-        dc.b    $00,$7A,$00,$3E                          ; $007A,Z needs clear: bit 5; bit 4; bit 3; bit 2; bit 1
-        dc.b    $00,$79,$00,$CE                          ; $0079,Z needs clear: bit 7; bit 6; bit 3; bit 2; bit 1
-        dc.b    $00,$7C,$00,$B1                          ; $007C,Z needs clear: bit 7; bit 5; bit 4; bit 0
-        dc.b    $00,$7B,$00,$4D                          ; $007B,Z needs clear: bit 6; bit 3; bit 2; bit 0
-        dc.b    $00,$7D,$00,$66                          ; $007D,Z needs clear: bit 6; bit 5; bit 2; bit 1
-        dc.b    $00,$84,$00,$C0                          ; $0084,Z needs clear: bit 7; bit 6
-        dc.b    $00,$83,$00,$7E                          ; $0083,Z needs clear: bit 6; bit 5; bit 4; bit 3; bit 2; bit 1
-        dc.b    $00,$86,$00,$02                          ; $0086,Z needs clear: bit 1
-        dc.b    $00,$88,$00,$93                          ; $0088,Z needs clear: bit 7; bit 4; bit 1; bit 0
+        dc.b    $00,$78,$00,$06                          ; FaultMem01 needs clear: P0601; P0340
+        dc.b    $00,$7A,$00,$3E                          ; FaultMem03 needs clear: P0201; P0202; P0203; P0443; P0403
+        dc.b    $00,$79,$00,$CE                          ; FaultMem02 needs clear: P0118; P0117; P0123; P0122; P0505
+        dc.b    $00,$7C,$00,$B1                          ; FaultMem05 needs clear: P1297; P0108; P0107; P0134
+        dc.b    $00,$7B,$00,$4D                          ; FaultMem04 needs clear: P0401; P0351; P0352; fault row $28, no P-code
+        dc.b    $00,$7D,$00,$66                          ; FaultMem06 needs clear: P0132; P0204; P0113; P0112
+        dc.b    $00,$84,$00,$C0                          ; FaultMem0D needs clear: P0135; P0133
+        dc.b    $00,$83,$00,$7E                          ; FaultMem0C needs clear: P0304; P0303; P0302; P0301; P0300; P0141
+        dc.b    $00,$86,$00,$02                          ; FaultMem0F needs clear: P0441
+        dc.b    $00,$88,$00,$93                          ; FaultMem11 needs clear: P1296; P0121; P0140; P0125
         dc.b    $00,$8A,$00,$04                          ; FaultMem13 needs clear: P1496
-        dc.b    $00,$89,$00,$28                          ; $0089,Z needs clear: bit 5; bit 3
+        dc.b    $00,$89,$00,$28                          ; FaultMem12 needs clear: P1391; P0131
 
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
@@ -6105,18 +6105,18 @@ CondList30E5:
 ;---------------------------------------------------------------------------------------------------
 CondList310E:
         dc.b    $0C                                      ; entries
-        dc.b    $00,$78,$00,$06                          ; $0078,Z needs clear: bit 2; bit 1
-        dc.b    $00,$7A,$00,$3E                          ; $007A,Z needs clear: bit 5; bit 4; bit 3; bit 2; bit 1
-        dc.b    $00,$79,$00,$CE                          ; $0079,Z needs clear: bit 7; bit 6; bit 3; bit 2; bit 1
-        dc.b    $00,$7C,$00,$B1                          ; $007C,Z needs clear: bit 7; bit 5; bit 4; bit 0
-        dc.b    $00,$7B,$00,$4D                          ; $007B,Z needs clear: bit 6; bit 3; bit 2; bit 0
-        dc.b    $00,$7D,$00,$66                          ; $007D,Z needs clear: bit 6; bit 5; bit 2; bit 1
-        dc.b    $00,$84,$00,$C0                          ; $0084,Z needs clear: bit 7; bit 6
-        dc.b    $00,$83,$00,$7E                          ; $0083,Z needs clear: bit 6; bit 5; bit 4; bit 3; bit 2; bit 1
-        dc.b    $00,$86,$00,$02                          ; $0086,Z needs clear: bit 1
-        dc.b    $00,$88,$00,$93                          ; $0088,Z needs clear: bit 7; bit 4; bit 1; bit 0
+        dc.b    $00,$78,$00,$06                          ; FaultMem01 needs clear: P0601; P0340
+        dc.b    $00,$7A,$00,$3E                          ; FaultMem03 needs clear: P0201; P0202; P0203; P0443; P0403
+        dc.b    $00,$79,$00,$CE                          ; FaultMem02 needs clear: P0118; P0117; P0123; P0122; P0505
+        dc.b    $00,$7C,$00,$B1                          ; FaultMem05 needs clear: P1297; P0108; P0107; P0134
+        dc.b    $00,$7B,$00,$4D                          ; FaultMem04 needs clear: P0401; P0351; P0352; fault row $28, no P-code
+        dc.b    $00,$7D,$00,$66                          ; FaultMem06 needs clear: P0132; P0204; P0113; P0112
+        dc.b    $00,$84,$00,$C0                          ; FaultMem0D needs clear: P0135; P0133
+        dc.b    $00,$83,$00,$7E                          ; FaultMem0C needs clear: P0304; P0303; P0302; P0301; P0300; P0141
+        dc.b    $00,$86,$00,$02                          ; FaultMem0F needs clear: P0441
+        dc.b    $00,$88,$00,$93                          ; FaultMem11 needs clear: P1296; P0121; P0140; P0125
         dc.b    $00,$8A,$00,$04                          ; FaultMem13 needs clear: P1496
-        dc.b    $00,$89,$00,$28                          ; $0089,Z needs clear: bit 5; bit 3
+        dc.b    $00,$89,$00,$28                          ; FaultMem12 needs clear: P1391; P0131
 
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00

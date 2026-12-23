@@ -25,5 +25,21 @@
  "0DE3": "BoostMapOffsetWork",
  "0DE4": "BoostControlMapMin",
  "0F58": "AcReleaseSparkTime",
- "0F5C": "AcEngageRpmHeld"
+ "0F5C": "AcEngageRpmHeld",
+ "0122": "FaultMem00",
+ "0124": "FaultMem02",
+ "012A": "FaultMem08",
+ "012C": "FaultMem0A",
+ "012D": "FaultMem0B",
+ "012E": "FaultMem0C",
+ "012F": "FaultMem0D",
+ "0130": "FaultMem0E",
+ "0133": "FaultMem11",
+ "0136": "FaultMem14",
+ "013A": "FaultMem18",
+ "013B": "FaultMem19",
+ "013C": "FaultMem1A",
+ "0514": "FaultSet14",
+ "0515": "FaultSet15",
+ "0518": "FaultSet18"
 }

@@ -15878,7 +15878,7 @@ L1ACE0:
 ; Warm O2 no-activity test (O2ActivityWarm), one entry per sensor (upstream 1, upstream 2, downstream 1, downstream 2): +0 Options031E mask, +2/+4 fault byte and mask that stop the check, +6 O2 reading, +8 its O2NoActTimer, +A O2ActiveFlags bit cleared at 5 counts, +C O2NoActivityFlags2 bit set at 21 counts, +E fault descriptor passed to ReportFault
 ;---------------------------------------------------------------------------------------------------
 O2NoActivityDescriptors:
-        dc.b    $00,$80,$01,$38,$00,$01,$05,$01          ; $0080, FaultSet05, $0001, O2UpBank1Raw
+        dc.b    $00,$80,$01,$38,$00,$01,$05,$01          ; FaultMem09, FaultSet05, $0001, O2UpBank1Raw
         dc.b    $01,$5E,$00,$08,$00,$01,$36,$45          ; O2NoActTimerUp1, SystemFlags00A, $0001, P0134 row
         dc.b    $00,$40,$01,$3C,$00,$02,$05,$22          ; $0040, FaultSet09, UnexpectedEventContextWord0, O2UpBank2Raw
         dc.b    $01,$5F,$00,$04,$00,$02,$37,$8F          ; O2NoActTimerUp2, UnexpectedEventContextWord1, UnexpectedEventContextWord0, P0154 row
