@@ -1493,7 +1493,7 @@
    "category": "Idle",
    "desc": "Factor on the rolling IAC target against the filtered A/C sensor AcSensorFiltered (centred on 128), with calibration bit Options031E bit 7",
    "x": "raw",
-   "y": "raw",
+   "y": "corr128",
    "auto": false
   },
   "20A7": {
@@ -1501,7 +1501,7 @@
    "category": "Idle",
    "desc": "Factor on the rolling IAC target against battery temperature (centred on 128)",
    "x": "tempc",
-   "y": "raw",
+   "y": "corr128",
    "auto": false
   },
   "20B1": {
@@ -8435,6 +8435,13 @@
    "desc": "OBD mode 6 test $33: limit sent with ObdTid33Result (word)",
    "size": 2,
    "category": "Diagnostics"
+  },
+  "0666": {
+   "name": "ChargeVoltsOffset",
+   "desc": "Charging target: subtracted from ChargeVoltsBattTemp before the cut at 216 (13.34 V); a fixed calibration byte here, where 05293190AC limits it with ChargeVoltsOffsetMax",
+   "unit": "volt16",
+   "size": 1,
+   "category": "Sensors"
   }
  },
  "special": {

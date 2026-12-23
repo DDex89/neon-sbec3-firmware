@@ -1051,7 +1051,9 @@ InjectorDeadTime:
         dc.b    5,$80                                    ; points, flags
         dc.b    97,94, 145,54, 195,31, 227,23, 255,18    ; x, y
 
-        dc.b    $FF,$FF,$04
+        dc.b    $FF,$FF
+ChargeVoltsOffset:
+        dc.b    $04                                      ; Charging target: subtracted from ChargeVoltsBattTemp before the cut at 216 (13.34 V); a fixed calibration byte here, where 05293190AC limits it with ChargeVoltsOffsetMax
 WotFuelK:
         dc.b    $7F                                      ; K factor of the WOT base pulse width
 WotFuelMapOffset:
@@ -4775,7 +4777,7 @@ IacRollSpeedBase:
 ;---------------------------------------------------------------------------------------------------
 ; IacRollFactorAcSensor ($209B): 2D table, 1 points, unsigned
 ; Factor on the rolling IAC target against the filtered A/C sensor AcSensorFiltered (centred on 128), with calibration bit Options031E bit 7
-; x: raw, y: raw (units: docs/en/calibration.md)
+; x: raw, y: corr128 (units: docs/en/calibration.md)
 ; Inputs: AcSensorFiltered
 ; Read at $0AD2C, $0B386
 ;---------------------------------------------------------------------------------------------------
@@ -4788,7 +4790,7 @@ IacRollFactorAcSensor:
 ;---------------------------------------------------------------------------------------------------
 ; IacRollFactorBattTemp ($20A7): 2D table, 1 points, unsigned
 ; Factor on the rolling IAC target against battery temperature (centred on 128)
-; x: tempc, y: raw (units: docs/en/calibration.md)
+; x: tempc, y: corr128 (units: docs/en/calibration.md)
 ; Inputs: BatteryTemp
 ; Read at $0AD2C, $0B386
 ;---------------------------------------------------------------------------------------------------
@@ -20067,7 +20069,7 @@ L0CFFC:
         LDAA    >BatteryTemp,Z
         LDX     #ChargeVoltsBattTemp
         JSR     Lookup2D
-        SUBA    $0666
+        SUBA    >ChargeVoltsOffset
         BCS     L0D012
         CMPA    #$D8
         BCC     L0D014

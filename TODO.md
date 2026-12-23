@@ -72,9 +72,10 @@ cross-project documentation audit that stays there.
   dropped: its reader skips the division for 0; all-zero stock tables read signed are free in sign with a
   one-sign check in calcheck). Units against readers done the same day (`tools/xdf_limits.py --units`; 17 units
   added by hand on A/B/C, VssCheckVacuumRpm and IacStartBaro fixed in the reference, 05269833AH $1B61 renamed
-  AfterStartSparkCoolantMin; no finding left on any image; [calibration.md](docs/en/calibration.md)). Open:
-  (a) the hand-made research XDF of 05269854; (b) the "derived" findings of xdf-limits.md need a reading by
-  hand (they come after arithmetic and are not applied).
+  AfterStartSparkCoolantMin; no finding left on any image; [calibration.md](docs/en/calibration.md)). The
+  "derived" findings were read by hand the same day: hand limits for RevLimit/RevLimitAlt (EDIV divisor),
+  SpeedCtlCancelStep, SpeedCtlTapUpPulse, ChargeVoltsBattTemp on B and signed CoolantSlowOffset; six items
+  need none ([tunerpro.md](docs/en/tunerpro.md#entry-limits)). Open: the hand-made research XDF of 05269854.
 - [ ] Validate the timing model on the bench (scenario B1): wait states, interrupt entry clocks and the GPT
   clock are assumptions until coil edges confirm them.
 

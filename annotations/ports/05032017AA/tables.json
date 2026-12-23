@@ -2319,7 +2319,7 @@
    "category": "Idle",
    "desc": "Factor on the rolling IAC target against the filtered A/C sensor AcSensorFiltered (centred on 128), with calibration bit Options0331 bit 7",
    "x": "raw",
-   "y": "raw",
+   "y": "corr128",
    "auto": false
   },
   "324C": {
@@ -2327,7 +2327,7 @@
    "category": "Idle",
    "desc": "Factor on the rolling IAC target against battery temperature (centred on 128)",
    "x": "tempc",
-   "y": "raw",
+   "y": "corr128",
    "auto": false
   },
   "3256": {
@@ -4603,7 +4603,8 @@
    "name": "CoolantSlowOffset",
    "desc": "Signed offset added to CoolantTempSlow with Options033D bit 4 (ProcessCoolantTemp)",
    "category": "Sensors",
-   "size": 1
+   "size": 1,
+   "unit": "tempdiff"
   },
   "043D": {
    "name": "ThrottleClosedResetMargin",

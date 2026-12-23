@@ -968,6 +968,22 @@
    "name": "MisfireThreshRpm",
    "category": "Misfire",
    "desc": "Misfire threshold against the rpm column (MisfireRpmCol), used instead of the 3D threshold while MisfireFlags bit 5 is set; scaled and corrected for coolant like the others. Ported earlier as MisfireLoadScaleDrive (a load scale in 05293190AC)"
+  },
+  "209B": {
+   "name": "IacRollFactorAcSensor",
+   "category": "Idle",
+   "desc": "Factor on the rolling IAC target against the filtered A/C sensor AcSensorFiltered (centred on 128), with calibration bit Options031E bit 7",
+   "x": "raw",
+   "y": "corr128",
+   "auto": false
+  },
+  "20A7": {
+   "name": "IacRollFactorBattTemp",
+   "category": "Idle",
+   "desc": "Factor on the rolling IAC target against battery temperature (centred on 128)",
+   "x": "tempc",
+   "y": "corr128",
+   "auto": false
   }
  },
  "scalars": {
@@ -2198,6 +2214,13 @@
   "2492": {
    "name": "PurgeFlowIacDropAlt",
    "desc": "As PurgeFlowIacDrop with IdleFlags bit 6 set; mode $06 sends it for TID $51 when PurgeLimitSelect bit 1 is set"
+  },
+  "0666": {
+   "name": "ChargeVoltsOffset",
+   "desc": "Charging target: subtracted from ChargeVoltsBattTemp before the cut at 216 (13.34 V); a fixed calibration byte here, where 05293190AC limits it with ChargeVoltsOffsetMax",
+   "unit": "volt16",
+   "size": 1,
+   "category": "Sensors"
   }
  },
  "special": {

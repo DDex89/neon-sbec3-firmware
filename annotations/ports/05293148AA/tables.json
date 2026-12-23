@@ -1741,7 +1741,7 @@
    "category": "Idle",
    "desc": "Factor on the rolling IAC target against the filtered A/C sensor AcSensorFiltered (centred on 128), with calibration bit Options032B bit 7",
    "x": "raw",
-   "y": "raw",
+   "y": "corr128",
    "auto": false
   },
   "2385": {
@@ -1749,7 +1749,7 @@
    "category": "Idle",
    "desc": "Factor on the rolling IAC target against battery temperature (centred on 128)",
    "x": "tempc",
-   "y": "raw",
+   "y": "corr128",
    "auto": false
   },
   "238F": {

@@ -111,6 +111,22 @@ Locked items:
 |---|---|---|---|
 | `IacChargeStep` | every XDF that has it (11 images; 0 on all of them) | 0 | A non-zero step makes Isr_PIT -> ChargeControl -> IacChargeStepCalc call IacSetTarget, which ends with `ANDP #$FF1F` (04887050 $0B4F4, 05293013AC $0B5EE): the rest of that PIT invocation runs at IP 0, so IC1 and a second PIT can nest into it; in the model the PIT then runs up to 899 us (period 854 us) and the stack reaches the 202/204-byte case ([pit-tail.md](pit-tail.md)). Unlocking needs a firmware fix of IacSetTarget (ReCore TODO) |
 
+Limits from the hand review of the findings the automatic pass does not apply (2026-12-23; the reasons and
+code addresses are in `annotations/xdf_limits.json`, "hand" and "reviewed", and in the decision column of
+[xdf-limits.md](xdf-limits.md)):
+
+| Item | Images | Range (raw) | Why |
+|---|---|---|---|
+| `RevLimit`, `RevLimitAlt` | all | 1..255 | divisor in CalcLoadValue (EDIV); an EDIV by zero takes the divide-by-zero exception, which reinitialises the controller |
+| `SpeedCtlCancelStep` | all | 0..127 | ORed with $80 into the sign-magnitude servo command; bit 7 has no effect |
+| `SpeedCtlTapUpPulse` | all | 0..127 | apply pulse in the sign-magnitude servo command; with a vent command active it replaces it as it is, so $80 and up would vent |
+| `ChargeVoltsBattTemp` | 05293013AC, 05293014AC | 216..255 | every read subtracts ChargeVoltsOffset and cuts at 216 (13.34 V), as on A |
+| `CoolantSlowOffset` | 05293190AC and the 256 KiB images | -128..127, shown signed | read as a signed byte (BITB #$80, NEGB); unit deg C difference |
+
+The other reviewed findings need no limit (IacRollFactorAcSensor/BattTemp, O2VoltageScale, PurgeFuelBase,
+EgrExhaustPressRef, PurgeFlow). IacRollFactorAcSensor and IacRollFactorBattTemp now carry the unit
+corr128 (% change around 128, [calibration.md](calibration.md)).
+
 ## Checksum
 
 TunerPro does not correct the SBEC3 checksum. After saving an edited image run

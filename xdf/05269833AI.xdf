@@ -12133,10 +12133,10 @@
   </XDFAXIS>
   <XDFAXIS id="z">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x2874" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
-   <units />
-   <decimalpl>0</decimalpl>
+   <units>% change</units>
+   <decimalpl>1</decimalpl>
    <outputtype>1</outputtype>
-   <MATH equation="X">
+   <MATH equation="(X-128)*100/256">
     <VAR id="X" />
    </MATH>
   </XDFAXIS>
@@ -12169,10 +12169,10 @@
   </XDFAXIS>
   <XDFAXIS id="z">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x2880" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
-   <units />
-   <decimalpl>0</decimalpl>
+   <units>% change</units>
+   <decimalpl>1</decimalpl>
    <outputtype>1</outputtype>
-   <MATH equation="X">
+   <MATH equation="(X-128)*100/256">
     <VAR id="X" />
    </MATH>
   </XDFAXIS>
@@ -13615,9 +13615,9 @@
    </MATH>
   </XDFAXIS>
  </XDFTABLE>
- <XDFTABLE uniqueid="0x26D" flags="0x0">
+ <XDFTABLE uniqueid="0x26D" flags="0x30">
   <title>SpeedCtlCancelStep</title>
-  <description>Step against speed plus 4 minus the set speed, when the set speed is replaced by the current speed $2B2C, 2D; inputs: VehicleSpeed</description>
+  <description>Step against speed plus 4 minus the set speed, when the set speed is replaced by the current speed $2B2C, 2D; inputs: VehicleSpeed. Entry limited to 0 to 127 (raw 0..127): only the low 7 bits are used: the result is ORed with $80 into the servo command SpeedCtlServoCmd, which is sign-magnitude (bit 7 vent, bits 0-6 pulse, SpeedCtlServoCalc), so a cell of $80 or more acts as the cell minus $80</description>
   <CATEGORYMEM index="0" category="13" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -13645,6 +13645,8 @@
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x2B2F" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
    <units />
    <decimalpl>0</decimalpl>
+   <min>0.000000</min>
+   <max>127.000000</max>
    <outputtype>1</outputtype>
    <MATH equation="X">
     <VAR id="X" />
@@ -19823,14 +19825,16 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x378" flags="0x0">
+ <XDFCONSTANT uniqueid="0x378" flags="0xC">
   <title>CoolantSlowOffset</title>
-  <description>Signed offset added to CoolantTempSlow with Options033D bit 4 (ProcessCoolantTemp) $0420</description>
+  <description>Signed offset added to CoolantTempSlow with Options033D bit 4 (ProcessCoolantTemp) $0420. Signed byte: read as a signed byte: bit 7 is tested (BITB #$80) and a negative value is negated and subtracted from CoolantTempSlow (ProcessCoolantTemp, Options033D bit 4); the result is cut at 88 (-40 deg C) and 255.</description>
   <CATEGORYMEM index="0" category="5" />
-  <EMBEDDEDDATA mmedaddress="0x420" mmedelementsizebits="8" mmedtypeflags="0x00" />
-  <units />
+  <EMBEDDEDDATA mmedaddress="0x420" mmedelementsizebits="8" mmedtypeflags="0x01" />
+  <units>deg C difference</units>
   <decimalpl>0</decimalpl>
   <outputtype>1</outputtype>
+  <rangelow>-128.000000</rangelow>
+  <rangehigh>127.000000</rangehigh>
   <MATH equation="X">
    <VAR id="X" />
   </MATH>
@@ -25868,14 +25872,16 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x570" flags="0x0">
+ <XDFCONSTANT uniqueid="0x570" flags="0xC">
   <title>Rev Limit Resume (DriveFlags.5 set)</title>
-  <description>Resumes fueling below this threshold when DriveFlags bit 5 is set. Also used by CalcLoadValue $1950</description>
+  <description>Resumes fueling below this threshold when DriveFlags bit 5 is set. Also used by CalcLoadValue $1950. Entry limited to 32 to 8160 rpm (raw 1..255): divisor: CalcLoadValue divides EngineRpm*Map*256 by Baro*RevLimit (RevLimitAlt when DriveFlags bit 5 is clear) with EDIV, and an EDIV by zero takes the divide-by-zero exception (CPU16RM 9.7.2.2), whose handler (Exc_DivideByZero) reinitialises the controller</description>
   <CATEGORYMEM index="0" category="2" />
   <EMBEDDEDDATA mmedaddress="0x1950" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>rpm</units>
   <decimalpl>0</decimalpl>
   <outputtype>1</outputtype>
+  <rangelow>32.000000</rangelow>
+  <rangehigh>8160.000000</rangehigh>
   <MATH equation="X*32">
    <VAR id="X" />
   </MATH>
@@ -25892,14 +25898,16 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x572" flags="0x0">
+ <XDFCONSTANT uniqueid="0x572" flags="0xC">
   <title>Rev Limit Resume (DriveFlags.5 clear)</title>
-  <description>Resumes fueling below this threshold when DriveFlags bit 5 is clear. Also used by CalcLoadValue $1952</description>
+  <description>Resumes fueling below this threshold when DriveFlags bit 5 is clear. Also used by CalcLoadValue $1952. Entry limited to 32 to 8160 rpm (raw 1..255): divisor: CalcLoadValue divides EngineRpm*Map*256 by Baro*RevLimit (RevLimitAlt when DriveFlags bit 5 is clear) with EDIV, and an EDIV by zero takes the divide-by-zero exception (CPU16RM 9.7.2.2), whose handler (Exc_DivideByZero) reinitialises the controller</description>
   <CATEGORYMEM index="0" category="2" />
   <EMBEDDEDDATA mmedaddress="0x1952" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units>rpm</units>
   <decimalpl>0</decimalpl>
   <outputtype>1</outputtype>
+  <rangelow>32.000000</rangelow>
+  <rangehigh>8160.000000</rangehigh>
   <MATH equation="X*32">
    <VAR id="X" />
   </MATH>
@@ -30418,14 +30426,16 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x6E8" flags="0x0">
+ <XDFCONSTANT uniqueid="0x6E8" flags="0xC">
   <title>SpeedCtlTapUpPulse</title>
-  <description>Speed control: vacuum pulse added to the servo command on a tap-up of the set speed $2B1A</description>
+  <description>Speed control: vacuum pulse added to the servo command on a tap-up of the set speed $2B1A. Entry limited to 0 to 127 (raw 0..127): an apply pulse in the sign-magnitude servo command SpeedCtlServoCmd (bit 7 vent): added to a positive command and cut at $7F, but it replaces a negative (vent) command as it is, so a value of $80 or more would be taken as a vent pulse</description>
   <CATEGORYMEM index="0" category="13" />
   <EMBEDDEDDATA mmedaddress="0x2B1A" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
   <decimalpl>0</decimalpl>
   <outputtype>1</outputtype>
+  <rangelow>0.000000</rangelow>
+  <rangehigh>127.000000</rangehigh>
   <MATH equation="X">
    <VAR id="X" />
   </MATH>

@@ -41,6 +41,7 @@ UNITS = {
     "mult256": ("X/256", "factor", 3),
     "pos256": ("X", "position 0-255", 0),
     "fuelcorr": ("X*100/256", "% change", 1),
+    "corr128": ("(X-128)*100/256", "% change", 1),
     "raw": ("X", "", 0),
 }
 INPUT_UNITS = {"EngineRpm": "rpm32", "CoolantTemp": "tempc", "AirTemp": "tempc", "Map": "kpa", "Baro": "kpa",

@@ -6581,7 +6581,7 @@ IacRollSpeedBase:
 ;---------------------------------------------------------------------------------------------------
 ; IacRollFactorAcSensor ($2871): 2D table, 1 points, unsigned
 ; Factor on the rolling IAC target against the filtered A/C sensor AcSensorFiltered (centred on 128), with calibration bit Options0331 bit 7
-; x: raw, y: raw (units: docs/en/calibration.md)
+; x: raw, y: corr128 (units: docs/en/calibration.md)
 ; Inputs: AcSensorFiltered
 ; Read at $19BD0, $1A270
 ;---------------------------------------------------------------------------------------------------
@@ -6594,7 +6594,7 @@ IacRollFactorAcSensor:
 ;---------------------------------------------------------------------------------------------------
 ; IacRollFactorBattTemp ($287D): 2D table, 1 points, unsigned
 ; Factor on the rolling IAC target against battery temperature (centred on 128)
-; x: tempc, y: raw (units: docs/en/calibration.md)
+; x: tempc, y: corr128 (units: docs/en/calibration.md)
 ; Inputs: BatteryTemp
 ; Read at $19BD0, $1A270
 ;---------------------------------------------------------------------------------------------------

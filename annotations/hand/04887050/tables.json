@@ -977,6 +977,22 @@
    "name": "MisfireThreshRpm",
    "category": "Misfire",
    "desc": "Misfire threshold against the rpm column (MisfireRpmCol), used instead of the 3D threshold while MisfireFlags bit 5 is set; scaled and corrected for coolant like the others. Ported earlier as MisfireLoadScaleDrive (a load scale in 05293190AC)"
+  },
+  "2075": {
+   "name": "IacRollFactorAcSensor",
+   "category": "Idle",
+   "desc": "Factor on the rolling IAC target against the filtered A/C sensor AcSensorFiltered (centred on 128), with calibration bit Options031E bit 7",
+   "x": "raw",
+   "y": "corr128",
+   "auto": false
+  },
+  "2081": {
+   "name": "IacRollFactorBattTemp",
+   "category": "Idle",
+   "desc": "Factor on the rolling IAC target against battery temperature (centred on 128)",
+   "x": "tempc",
+   "y": "corr128",
+   "auto": false
   }
  },
  "scalars": {

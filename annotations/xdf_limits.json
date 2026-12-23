@@ -1,11 +1,52 @@
 {
-  "_comment": "Entry limits for the XDFs (tools/xdf.py): the raw range in which the firmware uses each item as its unit says. 'hand': reviewed limits by item name (optional 'images': list of part numbers, default all), with the reason and the code that sets it. 'auto': per image, written by tools/xdf_limits.py from the code that reads each item. Hand entries win. docs/en/tunerpro.md#entry-limits.",
+  "_comment": "Entry limits for the XDFs (tools/xdf.py): the raw range in which the firmware uses each item as its unit says. 'hand': reviewed limits by item name (optional 'images': list of part numbers, default all), with the reason and the code that sets it. 'auto': per image, written by tools/xdf_limits.py from the code that reads each item. Hand entries win. 'reviewed': items whose findings were read by hand and need no limit, with the reason (not used by tools/xdf.py; listed in xdf-limits.md). docs/en/tunerpro.md#entry-limits.",
   "hand": {
     "IacChargeStep": {
       "low": 0,
       "high": 0,
       "why": "locked. 0 on every stock calibration. A non-zero step makes Isr_PIT -> ChargeControl -> IacChargeStepCalc call IacSetTarget, which ends with ANDP #$FF1F: the rest of that PIT runs at IP 0, so IC1 and a second PIT can nest into it (stack up to 202/204 bytes, PIT timers late). Unlocking needs the ReCore fix of IacSetTarget (TODO). docs/en/pit-tail.md",
       "evidence": "04887050: IacSetTarget ANDP #$FF1F at $0B4F4, IacChargeStepCalc $0B4FA; 05293013AC: ANDP at $0B5EE, IacChargeStepCalc $0B5F4"
+    },
+    "RevLimit": {
+      "low": 1,
+      "high": 255,
+      "why": "divisor: CalcLoadValue divides EngineRpm*Map*256 by Baro*RevLimit (RevLimitAlt when DriveFlags bit 5 is clear) with EDIV, and an EDIV by zero takes the divide-by-zero exception (CPU16RM 9.7.2.2), whose handler (Exc_DivideByZero) reinitialises the controller",
+      "evidence": "04887050: CalcLoadValue $1F44E, MUL $1F460, EDIV $1F474, Exc_DivideByZero $0C6DA; the same code on every image (05293013AC $1F4DA, 05007038 $1FAC0, 05293190AC $20C94, 05269833AH $20C6A, 05032017AA $20C6C)"
+    },
+    "RevLimitAlt": {
+      "low": 1,
+      "high": 255,
+      "why": "divisor: CalcLoadValue divides EngineRpm*Map*256 by Baro*RevLimit (RevLimitAlt when DriveFlags bit 5 is clear) with EDIV, and an EDIV by zero takes the divide-by-zero exception (CPU16RM 9.7.2.2), whose handler (Exc_DivideByZero) reinitialises the controller",
+      "evidence": "04887050: CalcLoadValue $1F44E, MUL $1F460, EDIV $1F474, Exc_DivideByZero $0C6DA; the same code on every image (05293013AC $1F4DA, 05007038 $1FAC0, 05293190AC $20C94, 05269833AH $20C6A, 05032017AA $20C6C)"
+    },
+    "SpeedCtlCancelStep": {
+      "low": 0,
+      "high": 127,
+      "why": "only the low 7 bits are used: the result is ORed with $80 into the servo command SpeedCtlServoCmd, which is sign-magnitude (bit 7 vent, bits 0-6 pulse, SpeedCtlServoCalc), so a cell of $80 or more acts as the cell minus $80",
+      "evidence": "04887050: Lookup2D at $1049E, ORAB #$80 at $104A2, SpeedCtlServoCalc $10AF2 (BPL, ANDB #$7F); the same code on every image (05293190AC $3BD1A)"
+    },
+    "SpeedCtlTapUpPulse": {
+      "low": 0,
+      "high": 127,
+      "why": "an apply pulse in the sign-magnitude servo command SpeedCtlServoCmd (bit 7 vent): added to a positive command and cut at $7F, but it replaces a negative (vent) command as it is, so a value of $80 or more would be taken as a vent pulse",
+      "evidence": "04887050: LDAB SpeedCtlTapUpPulse at $10392, BMI at $1039A, clamp CMPA #$7F at $103A0, STAB SpeedCtlServoCmd at $103C2; the same code on every image (05293190AC $3BC0E)"
+    },
+    "ChargeVoltsBattTemp": {
+      "low": 216,
+      "high": 255,
+      "images": [
+        "05293013AC",
+        "05293014AC"
+      ],
+      "why": "every read subtracts ChargeVoltsOffset and cuts the result at 216 (13.34 V), so no cell below 216 has any effect; stock 218..239",
+      "evidence": "05293013AC: SUBA ChargeVoltsOffset ($0666) and CMPA #$D8 at $0D008/$0D00E and $12096/$1209C"
+    },
+    "CoolantSlowOffset": {
+      "signed": true,
+      "low": -128,
+      "high": 127,
+      "why": "read as a signed byte: bit 7 is tested (BITB #$80) and a negative value is negated and subtracted from CoolantTempSlow (ProcessCoolantTemp, Options033D bit 4); the result is cut at 88 (-40 deg C) and 255",
+      "evidence": "05293190AC: LDAB CoolantSlowOffset, BITB #$80, BNE, NEGB, SBA at $2C2BE-$2C2D0; the same code on 05269833AH/AI, 05269834AJ, 05032017AA"
     }
   },
   "auto": {
@@ -3899,6 +3940,32 @@
         "high": 127,
         "why": "read as a signed byte (operand of CMPA, then BLE at $16210)"
       }
+    }
+  },
+  "reviewed": {
+    "IacRollFactorAcSensor": {
+      "why": "no limit: the value is an offset-binary factor (value + 128) / 256 over the whole byte; the BMI after SUBA #$80 only picks ScaleByFraction (value $80 and up) or EMUL (below $80), which give the same formula. Unit corr128.",
+      "evidence": "04887050: SUBA #$80 / BMI at $0AC30-$0AC34, ScaleByFraction $07342, EMUL at $0AC3E"
+    },
+    "IacRollFactorBattTemp": {
+      "why": "no limit: as IacRollFactorAcSensor (same reader). Unit corr128.",
+      "evidence": "04887050: Lookup2D at $0AC2C"
+    },
+    "O2VoltageScale": {
+      "why": "no limit: the value is halved and subtracted from another halved byte; the BPL tests that signed difference, not the value.",
+      "evidence": "04887050: LSRB, SBA, TSTA, BPL at $0F1CA-$0F1D2"
+    },
+    "PurgeFuelBase": {
+      "why": "no limit: the IDIV that uses it as a divisor is skipped for 0 (BNE before it), and IDIV by zero gives no exception on the CPU16 anyway (CPU16RM IDIV: IX = $FFFF).",
+      "evidence": "04887050: BNE at $0F11A, IDIV at $0F128"
+    },
+    "EgrExhaustPressRef": {
+      "why": "no limit: (EgrExhaustPressRef - Map) is the divisor of FDIV; below Map the code takes factor $FF, and FDIV by zero gives no exception (CPU16RM FDIV: IX = $FFFF), so the factor is $FF there too.",
+      "evidence": "05293190AC: SUBB Map, BCS, FDIV, BVS at $39A70-$39A8A"
+    },
+    "PurgeFlow": {
+      "why": "no limit: the value is zero-extended, a signed correction is added and the sum is cut at 0 and 255; the signed tests are on the sum.",
+      "evidence": "05293190AC: CLRA/TDE, SXT/ADE, TSTE/BMI, CPE #$FF/BHI at $3E0EE-$3E106"
     }
   }
 }

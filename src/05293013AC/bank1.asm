@@ -3078,7 +3078,7 @@ L1208C:
 L1208E:
         LDX     #ChargeVoltsBattTemp
         JSR     Lookup2D
-        SUBA    $0666
+        SUBA    >ChargeVoltsOffset
         BCS     L120A0
         CMPA    #$D8
         BCC     L120A2
