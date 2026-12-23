@@ -18,9 +18,9 @@
  "via": "05007038",
  "hand": "05293013AC",
  "labels": "413 of 681",
- "ram": "1224 of 1875",
+ "ram": "1259 of 1875",
  "tables": "348 of 430",
- "scalars": "850 of 1475",
+ "scalars": "866 of 1475",
  "ram_identity": 46,
  "ram_moved": 867
 }

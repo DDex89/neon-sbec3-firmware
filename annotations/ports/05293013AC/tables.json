@@ -2376,28 +2376,28 @@
   },
   "0387": {
    "name": "TccHoldThrottleMax",
-   "category": "Transmission",
+   "category": "Other",
    "x": "raw",
    "y": "raw",
    "desc": "Torque converter lock-up (TccLockupControl), lock-up applied: throttle at or above this value against vehicle speed releases it (here the second table set is selected by ControlFlags943 bit 5 (05293190AC: bit 7); same role as 05293190AC $04F7)"
   },
   "0393": {
    "name": "TccHoldThrottleMin",
-   "category": "Transmission",
+   "category": "Other",
    "x": "raw",
    "y": "raw",
    "desc": "As TccHoldThrottleMax: throttle below this value releases it too (here the second table set is selected by ControlFlags943 bit 5 (05293190AC: bit 7); same role as 05293190AC $0503)"
   },
   "039F": {
    "name": "TccApplyThrottleMax",
-   "category": "Transmission",
+   "category": "Other",
    "x": "raw",
    "y": "raw",
    "desc": "Lock-up released: throttle at or above this value against vehicle speed keeps it released (here the second table set is selected by ControlFlags943 bit 5 (05293190AC: bit 7); same role as 05293190AC $050F)"
   },
   "03AB": {
    "name": "TccApplyThrottleMin",
-   "category": "Transmission",
+   "category": "Other",
    "x": "raw",
    "y": "raw",
    "desc": "Lock-up released: throttle below this value keeps it released; between this and TccApplyThrottleMax the lock-up is applied after the delay TccApplyDelay or TccApplyDelayLow (TccApplyTimer) (here the second table set is selected by ControlFlags943 bit 5 (05293190AC: bit 7); same role as 05293190AC $051B)"
@@ -7087,12 +7087,6 @@
    "category": "Startup",
    "size": 1
   },
-  "0721": {
-   "name": "FlexColdStartEthanolMin",
-   "desc": "Reset: FlexEthanol at or above this value with a cold engine sets the flex cold-start flag (FlexStartFlags bit 3)",
-   "category": "Startup",
-   "size": 1
-  },
   "0691": {
    "name": "FlexStartValue",
    "desc": "Start value of FlexStartFuel (flex start fuel)",
@@ -8300,6 +8294,109 @@
    "desc": "Option byte: bit 0 turns on the stable-idle check of the idle rpm monitor (IdleRpmMonitor)",
    "size": 1,
    "category": "Options"
+  },
+  "03E1": {
+   "name": "FanIdleThrottleMax",
+   "desc": "Fan idle state (FanIdleState): throttle opening at or below this value (less FanIdleThrottleHyst once set)",
+   "unit": "rpm32",
+   "category": "Cooling fan",
+   "size": 1
+  },
+  "03E4": {
+   "desc": "Fan idle state: throttle hysteresis while the idle state (FanFlags bit 3) is set",
+   "category": "Cooling fan",
+   "size": 1,
+   "name": "FanIdleThrottleHyst"
+  },
+  "03E6": {
+   "desc": "Fan idle state (FanIdleState): FanIdleTimer is loaded with this when the conditions fail and counted down once per 64 passes while they hold; the state ends at 0 (05293190AC counts up to its FanIdleTimeMax)",
+   "category": "Cooling fan",
+   "size": 1,
+   "name": "FanIdleTimeMax"
+  },
+  "0366": {
+   "name": "FieldRampRpmMin",
+   "desc": "Field duty ramp (ChargeControl): runs with EngineRpm at or above this; below it the ramp state clears",
+   "size": 1,
+   "category": "Charging"
+  },
+  "035C": {
+   "name": "FieldRampTime1",
+   "desc": "Field duty ramp: FieldRampPasses before the first step (25 %)",
+   "size": 2,
+   "category": "Charging"
+  },
+  "035E": {
+   "name": "FieldRampTime2",
+   "desc": "Field duty ramp: further passes before the 50 % step",
+   "size": 2,
+   "category": "Charging"
+  },
+  "0360": {
+   "name": "FieldRampTime3",
+   "desc": "Field duty ramp: further passes before the 75 % step",
+   "size": 2,
+   "category": "Charging"
+  },
+  "0362": {
+   "name": "FieldRampTime4",
+   "desc": "Field duty ramp: further passes before the 100 % step",
+   "size": 2,
+   "category": "Charging"
+  },
+  "1D47": {
+   "name": "EventSparkHoldInit",
+   "desc": "EventCorrections: start value of EventSparkHoldCount",
+   "size": 1,
+   "category": "Spark"
+  },
+  "22F4": {
+   "name": "SpeedCtlThrottleHoldInit",
+   "desc": "ThrottleInputs: start value of ThrottleSpeedCtlHold, counted down once per 8 passes while speed control is engaged",
+   "size": 1,
+   "category": "Speed control"
+  },
+  "0485": {
+   "name": "FanAfterRunCoolantMin",
+   "desc": "Fan after the engine stops (FanOutputControl): coolant above this selects FanAfterRunTimeHot and sets FanAfterRunFlags bit 7",
+   "size": 1,
+   "category": "Cooling fan"
+  },
+  "048A": {
+   "name": "FanAfterRunTimeHot",
+   "desc": "Fan after the engine stops: FanAfterRunTimer start value with hot coolant",
+   "size": 1,
+   "category": "Cooling fan"
+  },
+  "048B": {
+   "name": "FanAfterRunTime",
+   "desc": "Fan after the engine stops: FanAfterRunTimer start value otherwise",
+   "size": 1,
+   "category": "Cooling fan"
+  },
+  "0381": {
+   "name": "TccMapSampleMask",
+   "desc": "TccLockupControl: TccMapSample takes Map when MainLoopCounter AND this is zero",
+   "size": 1,
+   "category": "Other"
+  },
+  "1D19": {
+   "name": "SurgeSparkHoldInit",
+   "desc": "SurgeSparkControl: start value of SurgeSparkHold",
+   "size": 1,
+   "category": "Spark"
+  },
+  "2990": {
+   "name": "LdpCircuitDutyMin",
+   "desc": "LDP circuit check (LdpCircuitCheck): with PurgeDuty below this LdpCircuitCount counts down, otherwise up",
+   "size": 1,
+   "category": "EVAP purge"
+  },
+  "2991": {
+   "name": "LdpCircuitCountMax",
+   "desc": "LDP circuit check: LdpCircuitCount at or above this is judged",
+   "size": 1,
+   "category": "EVAP purge"
   }
  },
  "special": {

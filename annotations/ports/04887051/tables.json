@@ -2369,28 +2369,28 @@
   },
   "0375": {
    "name": "TccHoldThrottleMax",
-   "category": "Transmission",
+   "category": "Other",
    "x": "raw",
    "y": "raw",
    "desc": "Torque converter lock-up (TccLockupControl), lock-up applied: throttle at or above this value against vehicle speed releases it (here the second table set is selected by ControlFlags943 bit 5 (05293190AC: bit 7); same role as 05293190AC $04F7)"
   },
   "0381": {
    "name": "TccHoldThrottleMin",
-   "category": "Transmission",
+   "category": "Other",
    "x": "raw",
    "y": "raw",
    "desc": "As TccHoldThrottleMax: throttle below this value releases it too (here the second table set is selected by ControlFlags943 bit 5 (05293190AC: bit 7); same role as 05293190AC $0503)"
   },
   "038D": {
    "name": "TccApplyThrottleMax",
-   "category": "Transmission",
+   "category": "Other",
    "x": "raw",
    "y": "raw",
    "desc": "Lock-up released: throttle at or above this value against vehicle speed keeps it released (here the second table set is selected by ControlFlags943 bit 5 (05293190AC: bit 7); same role as 05293190AC $050F)"
   },
   "0399": {
    "name": "TccApplyThrottleMin",
-   "category": "Transmission",
+   "category": "Other",
    "x": "raw",
    "y": "raw",
    "desc": "Lock-up released: throttle below this value keeps it released; between this and TccApplyThrottleMax the lock-up is applied after the delay TccApplyDelay or TccApplyDelayLow (TccApplyTimer) (here the second table set is selected by ControlFlags943 bit 5 (05293190AC: bit 7); same role as 05293190AC $051B)"
@@ -8250,6 +8250,90 @@
    "desc": "Option byte: bit 0 turns on the stable-idle check of the idle rpm monitor (IdleRpmMonitor)",
    "size": 1,
    "category": "Options"
+  },
+  "0354": {
+   "name": "FieldRampRpmMin",
+   "desc": "Field duty ramp (ChargeControl): runs with EngineRpm at or above this; below it the ramp state clears",
+   "size": 1,
+   "category": "Charging"
+  },
+  "034A": {
+   "name": "FieldRampTime1",
+   "desc": "Field duty ramp: FieldRampPasses before the first step (25 %)",
+   "size": 2,
+   "category": "Charging"
+  },
+  "034C": {
+   "name": "FieldRampTime2",
+   "desc": "Field duty ramp: further passes before the 50 % step",
+   "size": 2,
+   "category": "Charging"
+  },
+  "034E": {
+   "name": "FieldRampTime3",
+   "desc": "Field duty ramp: further passes before the 75 % step",
+   "size": 2,
+   "category": "Charging"
+  },
+  "0350": {
+   "name": "FieldRampTime4",
+   "desc": "Field duty ramp: further passes before the 100 % step",
+   "size": 2,
+   "category": "Charging"
+  },
+  "1D2F": {
+   "name": "EventSparkHoldInit",
+   "desc": "EventCorrections: start value of EventSparkHoldCount",
+   "size": 1,
+   "category": "Spark"
+  },
+  "22CD": {
+   "name": "SpeedCtlThrottleHoldInit",
+   "desc": "ThrottleInputs: start value of ThrottleSpeedCtlHold, counted down once per 8 passes while speed control is engaged",
+   "size": 1,
+   "category": "Speed control"
+  },
+  "0473": {
+   "name": "FanAfterRunCoolantMin",
+   "desc": "Fan after the engine stops (FanOutputControl): coolant above this selects FanAfterRunTimeHot and sets FanAfterRunFlags bit 7",
+   "size": 1,
+   "category": "Cooling fan"
+  },
+  "0478": {
+   "name": "FanAfterRunTimeHot",
+   "desc": "Fan after the engine stops: FanAfterRunTimer start value with hot coolant",
+   "size": 1,
+   "category": "Cooling fan"
+  },
+  "0479": {
+   "name": "FanAfterRunTime",
+   "desc": "Fan after the engine stops: FanAfterRunTimer start value otherwise",
+   "size": 1,
+   "category": "Cooling fan"
+  },
+  "036F": {
+   "name": "TccMapSampleMask",
+   "desc": "TccLockupControl: TccMapSample takes Map when MainLoopCounter AND this is zero",
+   "size": 1,
+   "category": "Other"
+  },
+  "1D01": {
+   "name": "SurgeSparkHoldInit",
+   "desc": "SurgeSparkControl: start value of SurgeSparkHold",
+   "size": 1,
+   "category": "Spark"
+  },
+  "296D": {
+   "name": "LdpCircuitDutyMin",
+   "desc": "LDP circuit check (LdpCircuitCheck): with PurgeDuty below this LdpCircuitCount counts down, otherwise up",
+   "size": 1,
+   "category": "EVAP purge"
+  },
+  "296E": {
+   "name": "LdpCircuitCountMax",
+   "desc": "LDP circuit check: LdpCircuitCount at or above this is judged",
+   "size": 1,
+   "category": "EVAP purge"
   }
  },
  "special": {

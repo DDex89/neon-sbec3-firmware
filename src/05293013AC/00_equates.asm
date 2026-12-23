@@ -68,6 +68,7 @@ VacLeakFlags     equ $0037        ; $F8037
 IacStepper054    equ $0038        ; $F8038
 BrakeSwStopCounter equ $0039        ; $F8039
 BrakeSwDriveCounter equ $003A        ; $F803A
+BattTempModelValue equ $003B        ; $F803B
 FuelSender11E    equ $003C        ; $F803C
 FuelSenderFuelUsed equ $003D        ; $F803D
 FuelSenderShutdown equ $003E        ; $F803E
@@ -88,6 +89,8 @@ PurgeCellRichFlags equ $0062        ; $F8062
 ;                 bit 0: read by PurgeCellCheck
 SparkOcTime2     equ $0065        ; $F8065
 SparkOcTime3     equ $0066        ; $F8066
+SparkOcTime4     equ $0067        ; $F8067
+BusMsgA9Value    equ $0072        ; $F8072
 EngineOffTime    equ $0073        ; $F8073
 FaultMem03       equ $007B        ; $F807B
 ;                 bit 7: fault row $17, no P-code
@@ -313,6 +316,7 @@ TransBusFaultCode equ $0132        ; $F8132
 O2CrossFlags     equ $0134        ; $F8134
 O2Reset17E       equ $0135        ; $F8135
 FuelEvent17A     equ $0136        ; $F8136
+MainLoopWraps    equ $013A        ; $F813A
 Count3s          equ $013B        ; $F813B
 MainLoopCounter  equ $013C        ; $F813C
 MainLoopPhaseMask equ $013D        ; $F813D
@@ -349,6 +353,7 @@ SpeedCtlRpmAvg   equ $0142        ; $F8142
 SpeedCtlThrottleAvg equ $0144        ; $F8144
 SpeedCtlRpmJumpTimer equ $0146        ; $F8146
 SpeedCtlSwitchState equ $0147        ; $F8147
+SpeedCtlSwitchLevel equ $0148        ; $F8148
 SpeedCtlState    equ $0149        ; $F8149
 ;                 bit 7: speed control off: not engaged or cancelled (set at reset and on cancel)
 ;                 bit 5: set at reset, on cancel and on engage; meaning not settled
@@ -389,6 +394,7 @@ SpeedCtlServoCmd equ $0156        ; $F8156
 SpeedCtl40E      equ $0157        ; $F8157
 SpeedCtlErrorPeak equ $0158        ; $F8158
 SpeedCtlHoldCount equ $0159        ; $F8159
+ThrottleSpeedCtlHold equ $015C        ; $F815C
 SpeedCtlOverrideTimer equ $015D        ; $F815D
 SpeedCtlShiftThrottle equ $015E        ; $F815E
 SpeedCtlOverrideCmd equ $015F        ; $F815F
@@ -618,6 +624,7 @@ MonSpeedCounter  equ $0196        ; $F8196
 KnockChannel1Filtered equ $0197        ; $F8197
 KnockChannel2Filtered equ $0198        ; $F8198
 KnockSensorCheckCounter equ $0199        ; $F8199
+SpeedCtlSwitchStuck equ $019A        ; $F819A
 HwErrorFlags     equ $019B        ; $F819B
 CamCrankCount689 equ $019D        ; $F819D
 SparkAdvanceSum  equ $019E        ; $F819E
@@ -836,6 +843,7 @@ MisfireFlags4    equ $025D        ; $F825D
 ;                 bit 5: set by IdleTargetControl at the end of a gear idle step; read by MisfireDeviation
 MisfireWork628   equ $025E        ; $F825E
 MisfireHold      equ $025F        ; $F825F
+MisfireEnableBaroValue equ $0260        ; $F8260
 MisfireNoiseTimer equ $0261        ; $F8261
 FuelSenderFiltered equ $0266        ; $F8266
 Vss65D           equ $0267        ; $F8267
@@ -906,6 +914,8 @@ EgrMonTrimOff2   equ $029F        ; $F829F
 EgrMonTrimMax2   equ $02A0        ; $F82A0
 EgrMonTrimMin2   equ $02A1        ; $F82A1
 TccMapDropFlags  equ $02A6        ; $F82A6
+TccHoldCount     equ $02A7        ; $F82A7
+TccMapSample     equ $02A8        ; $F82A8
 BrakeOnTime      equ $02A9        ; $F82A9
 RpmSpeedRatioFiltered equ $02AA        ; $F82AA
 TccMonTimer      equ $02AC        ; $F82AC
@@ -923,7 +933,9 @@ LdpFlags2        equ $02B5        ; $F82B5
 ;                 bit 2: stroke time at or above LdpSealedStrokeTime2: system sealed (LDP state machine)
 ;                 bit 1: leak test step started (LDP state machine)
 ;                 bit 0: soak difference under LdpSoakDiffMax (LDP state machine); PurgeRampControl reads it
+LdpRunFlags      equ $02B6        ; $F82B6
 LdpState         equ $02B7        ; $F82B7
+LdpResumeState   equ $02B8        ; $F82B8
 LdpStateTime     equ $02B9        ; $F82B9
 LdpPumpOnCount   equ $02BA        ; $F82BA
 LdpPumpOffCount  equ $02BB        ; $F82BB
@@ -932,9 +944,11 @@ LdpStrokeTime    equ $02BD        ; $F82BD
 LdpStrokeTimeAvg equ $02BE        ; $F82BE
 LdpStrokes       equ $02BF        ; $F82BF
 LdpWindowStrokeCount equ $02C0        ; $F82C0
+LdpPumpTimeLimit equ $02C1        ; $F82C1
 LdpPumpUpTimer   equ $02C2        ; $F82C2
 LdpVacLowCount   equ $02C3        ; $F82C3
 LdpVacLowTotal   equ $02C4        ; $F82C4
+LdpCircuitCount  equ $02C5        ; $F82C5
 O2TestFlags      equ $02C6        ; $F82C6
 ;                 bit 7: O2 idle monitor pass done this main loop pass (O2IdleMonitor, cleared by ObdMonitorMain)
 ;                 bit 6: O2 idle monitor with the idle target raised (O2IdleMonitor)
@@ -1033,11 +1047,13 @@ AirTempRaw       equ $0329        ; $F8329
 StartCoolantTemp2 equ $032A        ; $F832A
 CoolantRaw       equ $032B        ; $F832B
 BatteryTemp      equ $032C        ; $F832C
+BatteryTempAdcRaw equ $032D        ; $F832D
 BatteryVolts2    equ $032E        ; $F832E
 AcSensor         equ $032F        ; $F832F
 AcSensorRaw      equ $0330        ; $F8330
 ThrottleRaw      equ $0331        ; $F8331
 ThrottleAboveClosed equ $0332        ; $F8332
+ThrottlePrevRaw  equ $0333        ; $F8333
 ThrottleDelta    equ $0334        ; $F8334
 ThrottleState    equ $0336        ; $F8336
 ;                 bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
@@ -1253,6 +1269,8 @@ PurgeVapor446    equ $03EB        ; $F83EB
 PurgeLearnRate   equ $03EC        ; $F83EC
 PurgeLearnTimer  equ $03ED        ; $F83ED
 PurgeRampStep    equ $03EE        ; $F83EE
+FanAfterRunTimer equ $0400        ; $F8400
+FanAfterRunFlags equ $0401        ; $F8401
 FanFlags         equ $0402        ; $F8402
 ;                 bit 7: A/C fan stage bit (FanAcStage)
 ;                 bit 6: A/C fan stage bit (FanAcStage)
@@ -1264,6 +1282,7 @@ FanStageTimer    equ $0403        ; $F8403
 IdleTargetB02    equ $0404        ; $F8404
 FanB03           equ $0405        ; $F8405
 FanState         equ $0406        ; $F8406
+FanIdleTimer     equ $040C        ; $F840C
 FanWarmupCount   equ $040D        ; $F840D
 DiagModeFlags    equ $040E        ; $F840E
 FuelSystemStatusPid equ $0410        ; $F8410
@@ -1297,9 +1316,11 @@ EventCorrections85B equ $041E        ; $F841E
 EventCorrections85C equ $041F        ; $F841F
 EventSparkPeriodB equ $0420        ; $F8420
 EventSparkCount2 equ $0421        ; $F8421
+SurgeSparkPrevInput equ $0422        ; $F8422
 EventSparkPeriodA equ $0423        ; $F8423
 EventSparkCount  equ $0424        ; $F8424
 CamSignalCount   equ $0425        ; $F8425
+SurgeSparkHold   equ $0426        ; $F8426
 Ic4866           equ $0428        ; $F8428
 Ic4867           equ $0429        ; $F8429
 Ic4868           equ $042A        ; $F842A
@@ -1317,6 +1338,7 @@ ChargeTargetVolts equ $042F        ; $F842F
 ChargeStepCount  equ $0430        ; $F8430
 ChargeMonTimer   equ $0431        ; $F8431
 BattLowCounter   equ $0432        ; $F8432
+FieldRampDutyStep equ $0433        ; $F8433
 IacChargeTimer   equ $0434        ; $F8434
 ChargeIacStep    equ $0436        ; $F8436
 ChargeDeficitAvg equ $0437        ; $F8437
@@ -1373,17 +1395,22 @@ BusMsgFlags      equ $0475        ; $F8475
 ;                 bit 0: engine-off time received from the bus (CcdReceive); BatteryTempInputs reads it
 BusMsg91Byte1    equ $0476        ; $F8476
 BusMsg91Byte2    equ $0477        ; $F8477
+CcdTx54Index     equ $0478        ; $F8478
 BusTimeout1      equ $047A        ; $F847A
+BusMsgSilentCount equ $047B        ; $F847B
 CcdTxIndex       equ $047C        ; $F847C
 FuelUsedAccum    equ $047D        ; $F847D
 FuelUsedWord     equ $047E        ; $F847E
 DistancePulses   equ $0480        ; $F8480
+BusMsg02Scaled   equ $0481        ; $F8481
 BusFlags9CE      equ $0483        ; $F8483
 VinIndex         equ $0484        ; $F8484
 FuelLevelScaled  equ $0485        ; $F8485
 FuelSenderScaled equ $0486        ; $F8486
 BusTemp          equ $0487        ; $F8487
 BusMsg52Value    equ $0488        ; $F8488
+BusEngineOffTime equ $0489        ; $F8489
+BusEngineOffTimeLow equ $048A        ; $F848A
 TransBusStatus   equ $048B        ; $F848B
 DiagCommand      equ $048C        ; $F848C
 DiagParam1       equ $048D        ; $F848D
@@ -1674,6 +1701,7 @@ DecelLeanFuel    equ $0593        ; $F8593
 DecelLeanTimer   equ $0594        ; $F8594
 DecelLean7BD     equ $0595        ; $F8595
 DecelLean7BE     equ $0596        ; $F8596
+EventSparkHoldCount equ $0597        ; $F8597
 EngineStateFlags equ $0598        ; $F8598
 ;                 bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
 ;                 bit 4: start fuel prime done, or hot restart (coolant at reset at or above HotRestartCoolantMin); read by CrankFuel
@@ -1707,10 +1735,12 @@ O2Cell794        equ $05B8        ; $F85B8
 FinishFuel796    equ $05BA        ; $F85BA
 SparkStartRamp   equ $05BF        ; $F85BF
 SparkStartRampValue equ $05C0        ; $F85C0
+EventCorrEvents  equ $05C1        ; $F85C1
 DecelTimer       equ $05C2        ; $F85C2
 WotTimeEnrich    equ $05C3        ; $F85C3
 WotTimer         equ $05C4        ; $F85C4
 WotEnrichTimer2  equ $05C6        ; $F85C6
+FuelFactorBase   equ $05C8        ; $F85C8
 FuelPulse        equ $05CA        ; $F85CA
 AccelFuel        equ $05CC        ; $F85CC
 AccelTpsFuel     equ $05CE        ; $F85CE
@@ -1951,6 +1981,7 @@ IacStepSum       equ $06A0        ; $F86A0
 IdleStepOpenValue equ $06A1        ; $F86A1
 IacKick          equ $06A2        ; $F86A2
 IacAcKickMapLatch equ $06A3        ; $F86A3
+IdleRpmSparkTerm equ $06A4        ; $F86A4
 IacStep          equ $06A5        ; $F86A5
 IdleRpm344       equ $06A6        ; $F86A6
 AcSensorFiltered equ $06A7        ; $F86A7
@@ -1977,10 +2008,14 @@ GearStateSameCount equ $06BE        ; $F86BE
 GearStateChangeCount equ $06C0        ; $F86C0
 O2SparkTrim1     equ $06C6        ; $F86C6
 O2SparkTrim2     equ $06C7        ; $F86C7
+FuelFactorPurgeCell equ $06C8        ; $F86C8
+FuelFactorPurgeVapor equ $06CA        ; $F86CA
 CatMonUpHigh1    equ $06D0        ; $F86D0
 CatMonUpHigh2    equ $06D1        ; $F86D1
 CatMonUpLow1     equ $06D2        ; $F86D2
 CatMonUpLow2     equ $06D3        ; $F86D3
+FuelTrimAdjustWeight equ $06D4        ; $F86D4
+FieldRampPasses  equ $06D5        ; $F86D5
 IacKickTimer     equ $06D7        ; $F86D7
 PurgeTestRampAtCheck equ $06DA        ; $F86DA
 IdleMapLearnedFilt equ $06DB        ; $F86DB

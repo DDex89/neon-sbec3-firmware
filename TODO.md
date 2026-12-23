@@ -41,7 +41,7 @@ cross-project documentation audit that stays there.
   FanIdleTimeMax with RAM $04C2 FanIdleTimer, $04B7 FanIdleSpeedMaxSet; and $0751 is
   HotRestartCoolantMin (was FlexColdStartEthanolMin). Earlier finds of the same kind:
   O2HeaterRunTimeMin on the voltage constant (A/B), ResetCoolantFuelInit on the EGR start delay table.
-  The other flags (A 30, B 41, C 31, 05269833AH 9, AI 2, 05032017AA 5) were reviewed as structural
+  The other flags (A 30, B 41, C 30, 05269833AH 9, AI 2, 05032017AA 5) were reviewed as structural
   differences: option bytes named by address, a different store target, an option-selected input or a
   snapshot of the same value under another name.
 
@@ -100,7 +100,14 @@ cross-project documentation audit that stays there.
   three fan PWM channels (coolant, A/C pressure, bus temperature: timer, previous value, steps,
   slope, rate term, demand) and the duty/off-delay bytes. C $009D-$00A8 (cleared by ObdClearCodes,
   read for PIDs $B8/$B9) are left for the OBD protocol survey.
-  Unnamed RAM left (below $0800): 45 on A, 75 on B, 69 on C, 11 on 05269854.
+  Then (2026-12-23) the bus message bytes (BusEngineOffTime, BusMsgSilentCount, CcdTx54Index), the
+  battery temperature model input, the fuel factor chain (FuelFactorBase/PurgeCell/PurgeVapor), event
+  spark hold, field duty ramp (4 times, rpm limit), LDP run state and circuit counter, speed control
+  switch bytes, TCC hold and MAP sample, fan after-run timer, surge spark hold, SparkOcTime4 and the
+  checked spark trim pair.
+  Unnamed RAM left (below $0800; distinct addresses the code reaches as $xx,Z or $xxxx,Z with no
+  name, counted by the same script throughout): 34 on A, 65 on B, 108 on C, 29 on 05269854. The
+  earlier figures in this item used a different count and are not comparable.
 
 ## 05269854 (1996 PL SOHC ATX)
 

@@ -369,7 +369,18 @@ BaroUpdateMapOffset:
         dc.b    4,$80                                    ; points, flags
         dc.b    63,1, 94,2, 125,4, 188,10                ; x, y
 
-        dc.b    $FF,$FF,$7D,$01,$C8,$00,$EF,$00,$EF,$00,$00,$00,$00,$6E,$E2,$10
+        dc.b    $FF,$FF,$7D,$01,$C8
+FieldRampTime1:
+        dc.b    $00,$EF                                  ; Field duty ramp: FieldRampPasses before the first step (25 %)
+FieldRampTime2:
+        dc.b    $00,$EF                                  ; Field duty ramp: further passes before the 50 % step
+FieldRampTime3:
+        dc.b    $00,$00                                  ; Field duty ramp: further passes before the 75 % step
+FieldRampTime4:
+        dc.b    $00,$00                                  ; Field duty ramp: further passes before the 100 % step
+        dc.b    $6E,$E2
+FieldRampRpmMin:
+        dc.b    $10                                      ; Field duty ramp (ChargeControl): runs with EngineRpm at or above this; below it the ramp state clears
         dc.b    $38
 MtvRpmLow:
         dc.b    $FF,$00                                  ; Manifold tune valve (MtvTiming): lower switch rpm (word; $FF00 = off)
@@ -396,7 +407,10 @@ AcPresentCount:
         dc.b    $80                                      ; Equipment detection (EquipmentDetect): counts (AcPresentCounter) of a valid A/C sensor or request before A/C is marked fitted (EquipmentFlags bit 7)
 PspPresentCount:
         dc.b    $80                                      ; Equipment detection: counts (PspPresentCounter) of the power steering switch input low with the engine running before it is marked fitted (EquipmentFlags bit 2)
-        dc.b    $B9,$25,$25,$E5,$07,$5B,$34,$E5,$A4,$1F
+        dc.b    $B9,$25,$25,$E5
+TccMapSampleMask:
+        dc.b    $07                                      ; TccLockupControl: TccMapSample takes Map when MainLoopCounter AND this is zero
+        dc.b    $5B,$34,$E5,$A4,$1F
 
 ;---------------------------------------------------------------------------------------------------
 ; TccHoldThrottleMax ($0387): 2D table, 5 points, unsigned
@@ -469,15 +483,19 @@ FanStageDelay:
 FanStageDelay2:
         dc.b    $0F                                      ; Fan stage change: shorter delay
         dc.b    $E3,$E2,$E0,$DF,$DE,$DD,$F2,$F0,$E3,$E2,$CD,$CB,$64,$5C,$38,$30
-        dc.b    $64,$5C,$18,$10,$4D
+        dc.b    $64,$5C,$18,$10
+FanIdleThrottleMax:
+        dc.b    $4D                                      ; Fan idle state (FanIdleState): throttle opening at or below this value (less FanIdleThrottleHyst once set)
 IacHotCoolantMin:
         dc.b    $F1                                      ; Coolant above which the hot-engine IAC handling of IdleTargetControl applies
 FanIdleBusTempMax:
         dc.b    $41                                      ; Fan at idle (FanIdleState): unless Options0325 bit 5, Options0321 bit 5 or FaultSet0D bit 0 (P1698, no bus message from the transmission module) is set, the bus temperature must be below this value; no EquipmentFlags test in families A and B
-        dc.b    $38
+FanIdleThrottleHyst:
+        dc.b    $38                                      ; Fan idle state: throttle hysteresis while the idle state (FanFlags bit 3) is set
 FanIdleRpmMax:
         dc.b    $6D                                      ; Fan at idle (FanIdleState): engine rpm below this value
-        dc.b    $05
+FanIdleTimeMax:
+        dc.b    $05                                      ; Fan idle state (FanIdleState): FanIdleTimer is loaded with this when the conditions fail and counted down once per 64 passes while they hold; the state ends at 0 (05293190AC counts up to its FanIdleTimeMax)
 FanIdleSpeedMax:
         dc.b    $00                                      ; Fan idle state: vehicle speed at or below this value to enter the state
 FanIdleSpeedMaxSet:
@@ -488,7 +506,7 @@ FanIdleSpeedMaxSet:
 ; BattTempSoakDiffMax ($03F4): 2D table, 5 points, unsigned
 ; Battery temperature at start, with the engine-off time received from the bus ($0489, high byte as input; BatteryTempInputs): limit compared with CoolantTemp minus BatteryTemp, which decides between the soak estimate below and the stored value
 ; x: raw, y: raw (units: docs/en/calibration.md)
-; Inputs: $0489,Z
+; Inputs: BusEngineOffTime
 ; Read at $11FB8
 ;---------------------------------------------------------------------------------------------------
 BattTempSoakDiffMax:
@@ -500,7 +518,7 @@ BattTempSoakDiffMax:
 ; BattTempSoakAdder ($0400): 2D table, 6 points, unsigned
 ; Battery temperature at start: value added to the stored temperature $39,Z against the engine-off time from the bus ($0489); the result is limited to BatteryTemp plus the last y point (BatteryTempInputs)
 ; x: raw, y: raw (units: docs/en/calibration.md)
-; Inputs: $0489,Z
+; Inputs: BusEngineOffTime
 ; Read at $11FD4
 ;---------------------------------------------------------------------------------------------------
 BattTempSoakAdder:
@@ -610,8 +628,15 @@ EgrMapMinRpm:
         dc.b    49,244, 50,95                            ; x, y
 
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
-        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$B1,$6E
-        dc.b    $76,$C4,$BC,$00,$00,$00,$00,$02,$59,$51,$26,$29,$6F,$67
+        dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
+FanAfterRunCoolantMin:
+        dc.b    $B1                                      ; Fan after the engine stops (FanOutputControl): coolant above this selects FanAfterRunTimeHot and sets FanAfterRunFlags bit 7
+        dc.b    $6E,$76,$C4,$BC
+FanAfterRunTimeHot:
+        dc.b    $00                                      ; Fan after the engine stops: FanAfterRunTimer start value with hot coolant
+FanAfterRunTime:
+        dc.b    $00                                      ; Fan after the engine stops: FanAfterRunTimer start value otherwise
+        dc.b    $00,$00,$02,$59,$51,$26,$29,$6F,$67
 
 ;---------------------------------------------------------------------------------------------------
 ; WotMapScale ($0495): 2D table, 3 points, unsigned
@@ -1228,9 +1253,7 @@ O2FlexOffsetStepNeg:
         dc.b    $01                                      ; Flex trim offset: step of $19,X while it is negative (limited to zero)
 O2FlexCellMask:
         dc.b    $00                                      ; Flex trim offset (O2FlexOffset): bit map of the O2 cells (bit n = cell n) whose offset $19,X is stepped with high ethanol
-FlexColdStartEthanolMin:
-        dc.b    $AA                                      ; Reset: FlexEthanol at or above this value with a cold engine sets the flex cold-start flag (FlexStartFlags bit 3)
-        dc.b    $58
+        dc.b    $AA,$58
 FlexColdStartMiles:
         dc.b    $00                                      ; SRI mileage since the flex cold-start flag was set after which it changes to FlexStartFlags bit 5 (CheckPowerDown)
 O2FlexCellRef:
@@ -2142,7 +2165,7 @@ EventCorrStepsBase:
 ;---------------------------------------------------------------------------------------------------
 ; EventCorrStepsAux ($1189): word-step list, 3 entries (LookupWordStep: keys descending; the first entry whose key is at or below the input gives the word, the last entry otherwise)
 ; Word-step list for EventCorrections keyed by RAM $05C1; its result replaces the EventCorrStepsAcLoad/Base result when its high byte is higher; the word goes to EventCorrWork1 (high byte) and EventCorrWork2 (low byte) for the per-event correction
-; Inputs: $05C1,Z
+; Inputs: EventCorrEvents
 ; Read at $07CB0
 ;---------------------------------------------------------------------------------------------------
 EventCorrStepsAux:
@@ -3850,7 +3873,10 @@ KnockNoiseInit3:
         dc.b    $3A                                      ; Reset start value of the learned knock noise KnockLearnedNoise3 (rpm step 3 of KnockRpmSteps); see KnockNoiseInit0
 KnockNoiseInit4:
         dc.b    $3A                                      ; Reset start value of the learned knock noise KnockLearnedNoise4 (rpm step 4 of KnockRpmSteps); see KnockNoiseInit0
-        dc.b    $FF,$FF,$FF,$0E,$00
+        dc.b    $FF,$FF,$FF
+SurgeSparkHoldInit:
+        dc.b    $0E                                      ; SurgeSparkControl: start value of SurgeSparkHold
+        dc.b    $00
 
 ;---------------------------------------------------------------------------------------------------
 ; SpeedRpmRef ($1D1B): 2D table, 2 points, unsigned
@@ -3910,7 +3936,8 @@ EventSparkPeriodInit:
         dc.b    $00                                      ; Event spark: start value of the period counters EventSparkPeriodA/EventSparkPeriodB
 EventSparkCountMax:
         dc.b    $04                                      ; Event spark: upper limit of EventSparkCount2 and EventSparkCount
-        dc.b    $01
+EventSparkHoldInit:
+        dc.b    $01                                      ; EventCorrections: start value of EventSparkHoldCount
 EventFuelScale:
         dc.b    $45                                      ; Event fuel: factor (ScaleByFraction) while the event counter runs
 CoilOutputValue:
@@ -5408,7 +5435,10 @@ SpeedCtlSetSpeedMax:
         dc.b    $AE                                      ; Speed control (probable): upper limit of the set speed
 SpeedCtlSetSpeedMin:
         dc.b    $32                                      ; Speed control: lower limit of the set speed (no engagement below it)
-        dc.b    $55,$20,$28,$3C,$BC
+        dc.b    $55,$20,$28
+SpeedCtlThrottleHoldInit:
+        dc.b    $3C                                      ; ThrottleInputs: start value of ThrottleSpeedCtlHold, counted down once per 8 passes while speed control is engaged
+        dc.b    $BC
 SpeedCtlTapUpPulse:
         dc.b    $04                                      ; Speed control: vacuum pulse added to the servo command on a tap-up of the set speed
 SpeedCtlSetPulse:
@@ -6427,7 +6457,10 @@ LdpVacLowTotalMax:
         dc.b    $12                                      ; Leak detection pump: total low-vacuum counts (LdpVacLowTotal) that abort the test
 LdpWindowStrokes2:
         dc.b    $05                                      ; Leak detection pump, end state: strokes needed with few low-vacuum counts
-        dc.b    $0F,$96
+LdpCircuitDutyMin:
+        dc.b    $0F                                      ; LDP circuit check (LdpCircuitCheck): with PurgeDuty below this LdpCircuitCount counts down, otherwise up
+LdpCircuitCountMax:
+        dc.b    $96                                      ; LDP circuit check: LdpCircuitCount at or above this is judged
 
 ;---------------------------------------------------------------------------------------------------
 ; LdpPumpTimeByLevel ($2992): 2D table, 1 points, unsigned
@@ -7579,7 +7612,7 @@ BatteryTempDefaultCurve:
 ; BatteryTempAlternateCurve ($4054): 2D table, 7 points, unsigned
 ; Same table as 04887050 $4054, read by the same code (name from the 05269854 research); see the 04887050 description
 ; x: raw, y: raw (units: docs/en/calibration.md)
-; Inputs: $032D,Z
+; Inputs: BatteryTempAdcRaw
 ; Read at $0CFDC, $11F42
 ;---------------------------------------------------------------------------------------------------
 BatteryTempAlternateCurve:
@@ -7591,7 +7624,7 @@ BatteryTempAlternateCurve:
 ; ChargeVoltsBattTemp ($4064): 2D table, 5 points, unsigned
 ; Charging voltage target (ChargeTargetVolts) against battery temperature; read at reset and in BatteryTempInputs, result held at $D8 or above (05293190AC: ChargeVoltsBattTemp $7089). Was ResetCoolantInit (carried name)
 ; x: tempc, y: volt16 (units: docs/en/calibration.md)
-; Inputs: BatteryTemp; $3B,Z; #$98
+; Inputs: BatteryTemp; BattTempModelValue; #$98
 ; Read at $0D004, $12092
 ;---------------------------------------------------------------------------------------------------
 ChargeVoltsBattTemp:
@@ -9275,37 +9308,37 @@ L055E8:
         CMPA    $0365
         LBCC    L0566E
         LDAA    >EngineRpm,Z
-        CMPA    $0366
+        CMPA    >FieldRampRpmMin
         BCC     L05618
         BCLR    >FieldFlags,Z,#$18                       ; bit 4: field ramp held at a fixed duty (FieldRampControl); bit 3: field ramp active (FieldRampControl); ChargeControl and BatteryLowFlag read it
-        CLR     $0433,Z
-        CLRW    $06D5,Z
+        CLR     >FieldRampDutyStep,Z
+        CLRW    >FieldRampPasses,Z
         BRA     L05688
 L05618:
         BRSET   >FieldFlags,Z,#$10,L0566E                ; bit 4: field ramp held at a fixed duty (FieldRampControl)
         BSET    >FieldFlags,Z,#$08                       ; bit 3: field ramp active (FieldRampControl); ChargeControl and BatteryLowFlag read it
         LDAB    #$0E
-        CLR     $0433,Z
-        LDE     $035C
-        CPE     $06D5,Z
+        CLR     >FieldRampDutyStep,Z
+        LDE     >FieldRampTime1
+        CPE     >FieldRampPasses,Z
         BCC     L05688
         LDAA    #$19
-        STAA    $0433,Z
-        ADDE    $035E
-        CPE     $06D5,Z
+        STAA    >FieldRampDutyStep,Z
+        ADDE    >FieldRampTime2
+        CPE     >FieldRampPasses,Z
         LBCC    L05704
         LDAA    #$32
-        STAA    $0433,Z
-        ADDE    $0360
-        CPE     $06D5,Z
+        STAA    >FieldRampDutyStep,Z
+        ADDE    >FieldRampTime3
+        CPE     >FieldRampPasses,Z
         LBCC    L056DC
         LDAA    #$4B
-        STAA    $0433,Z
-        ADDE    $0362
-        CPE     $06D5,Z
+        STAA    >FieldRampDutyStep,Z
+        ADDE    >FieldRampTime4
+        CPE     >FieldRampPasses,Z
         LBCC    L056F2
         LDAA    #$64
-        STAA    $0433,Z
+        STAA    >FieldRampDutyStep,Z
 L0566E:
         BSET    >FieldFlags,Z,#$10                       ; bit 4: field ramp held at a fixed duty (FieldRampControl)
         BCLR    >FieldFlags,Z,#$08                       ; bit 3: field ramp active (FieldRampControl); ChargeControl and BatteryLowFlag read it
@@ -9610,7 +9643,7 @@ Isr_GPT_OC3:
         TZX
         LDX     #$F918
         LDY     #$5C60
-        LDAA    $67,Z
+        LDAA    <SparkOcTime4,Z
         STAA    <Temp4F0,Z
 L05CC0:
         LDAA    >TFLG1,Z
@@ -11316,7 +11349,7 @@ L071D0:
         LDX     #FuelTrimAdjustMapWeight
         LDAA    >Map,Z
         JSR     Lookup2D
-        STAB    $06D4,Z
+        STAB    >FuelTrimAdjustWeight,Z
         LDAA    >Scratch0,Z
         BPL     L071F6
         NEGA
@@ -11351,7 +11384,7 @@ L07212:
 L07234:
         LDE     #$FFFF
 L07238:
-        STE     $05C8,Z
+        STE     >FuelFactorBase,Z
         BRSET   >Options0323,#$20,L072C8                 ; bit 5: closed loop off: the O2 control and learning are skipped (ClosedLoopMain, O2LearnEnable, O2UpdateUpstream, PurgeVaporLearn, FuelCorrections)
         BRSET   >PurgeFlags2,Z,#$0A,L07278               ; bit 3: purge cell 1 reference reached, bank 1 (PurgeCellRefCheck, PurgeCellUpdateGate); bit 1: purge cell 2 reference reached, bank 1
         BRSET   <FlexStartFlags,Z,#$28,L07278            ; bit 5: cold flex start mileage passed: cold start handling over (CheckPowerDown, FlexColdStartMiles); bit 3: high ethanol at reset (FlexEthanol at or above FlexColdStartEthanolMin): flex cold start
@@ -11371,7 +11404,7 @@ L07272:
         LSRA
         JSR     ScaleByFraction
 L07278:
-        STE     $06C8,Z
+        STE     >FuelFactorPurgeCell,Z
         BRCLR   >PurgeLearnFlags,Z,#$08,L072A0           ; bit 3: purge vapour learning step state (PurgeVaporLearn)
         BRSET   >ThrottleState,Z,#$40,L072A0             ; bit 6: wide-open throttle (DetectWot)
         LDAA    >DecelFuelFactor,Z
@@ -11383,7 +11416,7 @@ L07278:
 L0729E:
         EMUL
 L072A0:
-        STE     $06CA,Z
+        STE     >FuelFactorPurgeVapor,Z
         CLRB
         LDAA    >O2AdaptValue1,Z
         ASRA
@@ -11403,7 +11436,7 @@ L072C6:
         EMUL
 L072C8:
         STE     >FinishFuel78C,Z
-        LDE     $05C8,Z
+        LDE     >FuelFactorBase,Z
         BRSET   >Options0323,#$20,L07354                 ; bit 5: closed loop off: the O2 control and learning are skipped (ClosedLoopMain, O2LearnEnable, O2UpdateUpstream, PurgeVaporLearn, FuelCorrections)
         BRSET   >PurgeFlags2,Z,#$05,L0730C               ; bit 2: purge cell 1 reference reached, bank 2; bit 0: purge cell 2 reference reached, bank 2
         BRSET   <FlexStartFlags,Z,#$28,L0730C            ; bit 5: cold flex start mileage passed: cold start handling over (CheckPowerDown, FlexColdStartMiles); bit 3: high ethanol at reset (FlexEthanol at or above FlexColdStartEthanolMin): flex cold start
@@ -12234,8 +12267,8 @@ L07B0C:
 EventCorrections:
         BRCLR   >Options0323,#$80,L07B9C                 ; bit 7: per-event spark on (EventSparkControl, EventCorrections); also the cam signal handling (Isr_GPT_IC4OC5); set in 05293014AC (automatic)
         BRCLR   >EventSparkFlags,Z,#$0C,L07B9C           ; bit 3: pairs with bit 7 (EventCorrections, EventSparkControl, SpeedDampControl); bit 2: pairs with bit 6 (EventCorrections, EventSparkControl, SpeedDampControl)
-        LDAA    $1D47
-        STAA    $0597,Z
+        LDAA    >EventSparkHoldInit
+        STAA    >EventSparkHoldCount,Z
         LDAB    >EventSparkPeriodA,Z
         BEQ     L07B34
         TST     >EventSparkTimer,Z
@@ -12359,7 +12392,7 @@ L07C9C:
 L07CA0:
         JSR     LookupWordStep
         STD     >Temp4F2,Z
-        LDAA    $05C1,Z
+        LDAA    >EventCorrEvents,Z
         LDX     #EventCorrStepsAux
         JSR     LookupWordStep
         CMPA    >Temp4F2,Z
@@ -13439,7 +13472,7 @@ L0879C:
         BCS     L0879C
         BCLR    >EventSparkFlags,Z,#$20                  ; bit 5: per-event history to be refilled (Isr_GPT_IC4OC5, cleared by EventTableCheck)
         BCLR    >FuelModeFlags,Z,#$08                    ; bit 3: per-event spark/fuel history to be updated (set in Isr_GPT_IC4OC5, cleared by EventTableCheck)
-        CLR     $0597,Z
+        CLR     >EventSparkHoldCount,Z
 L087B6:
         RTS
         dc.b    $27,$4C,$12,$37,$05,$54,$12,$3F,$05,$51,$12,$99,$05,$55,$12,$A1
@@ -16298,7 +16331,7 @@ L0A5D0:
 L0A5E4:
         JSR     Lookup2D
 L0A5E8:
-        STAA    $06A4,Z
+        STAA    >IdleRpmSparkTerm,Z
         BRSET   >IdleFlags7,Z,#$20,L0A5FE                ; bit 5: idle conditions met without a recent shift (IdleStateFlags)
         CLR     >IacStepSum,Z
         CLR     >IdleErrorSum,Z
@@ -19812,7 +19845,7 @@ L0CDA2:
 L0CDAC:
         STAA    >AirTempRaw,Z
         LDAA    >RJURR1_L,Z
-        STAA    $032D,Z
+        STAA    >BatteryTempAdcRaw,Z
         LDAA    >PORTC,Z
         ANDA    #$EF
         ORAA    #$08
@@ -19993,7 +20026,7 @@ L0CF94:
 L0CFB0:
         STAB    >AcSensor,Z
         LDAB    #$BE
-        LDAA    $032D,Z
+        LDAA    >BatteryTempAdcRaw,Z
         CMPA    #$F5
         BCC     L0CFE0
         CMPA    #$04
@@ -20006,7 +20039,7 @@ L0CFB0:
         BNE     L0CFD8
         LDX     #BatteryTempAlternateCurve
 L0CFD8:
-        LDAA    $032D,Z
+        LDAA    >BatteryTempAdcRaw,Z
         JSR     Lookup2D
 L0CFE0:
         STAB    >BatteryTemp,Z
@@ -20017,7 +20050,7 @@ L0CFEC:
         LDE     >ResetCheckWord,Z
         CPE     #$4AB6
         BNE     L0CFFC
-        STAB    $3B,Z
+        STAB    <BattTempModelValue,Z
         JSR     IacResetBaro
 L0CFFC:
         LDAA    >BatteryTemp,Z
@@ -20082,7 +20115,7 @@ L0D088:
         CMPA    $0722
         BCC     L0D0BC
         LDAA    <FlexEthanol,Z
-        CMPA    >FlexColdStartEthanolMin
+        CMPA    $0721
         BCS     L0D0BC
         BSET    <FlexStartFlags,Z,#$08                   ; bit 3: high ethanol at reset (FlexEthanol at or above FlexColdStartEthanolMin): flex cold start
         BCLR    <FlexStartFlags,Z,#$20                   ; bit 5: cold flex start mileage passed: cold start handling over (CheckPowerDown, FlexColdStartMiles)
@@ -21983,12 +22016,12 @@ L0E764:
 ;---------------------------------------------------------------------------------------------------
 MainLoopCounters:
         BRCLR   >FieldFlags,Z,#$08,L0E780                ; bit 3: field ramp active (FieldRampControl); ChargeControl and BatteryLowFlag read it
-        LDD     $06D5,Z
+        LDD     >FieldRampPasses,Z
         ADDD    #$01
         BNE     L0E77C
         COMD
 L0E77C:
-        STD     $06D5,Z
+        STD     >FieldRampPasses,Z
 L0E780:
         INC     >MainLoopCounter,Z
         LDAA    >MainLoopCounter,Z
@@ -22002,7 +22035,7 @@ L0E792:
         STAB    >MainLoopPhaseMask,Z
         TST     >MainLoopCounter,Z
         BHI     L0E7BA
-        INC     $013A,Z
+        INC     >MainLoopWraps,Z
         BCLR    <SystemFlags00A,Z,#$C0                   ; bit 7: cleared after an output driver status read and every 256 main loop passes; bit 6: cleared with bit 7
         LDAA    >Count3s,Z
         INCA
@@ -22451,7 +22484,7 @@ L0EAEC:
 IncSaturateList:
         dc.b    $05,$D9,$00,$FF,$05,$DA,$00,$FF          ; O2CellWork, Temp4FF, O2LearnTimer2, Temp4FF
         dc.b    $05,$62,$00,$FF,$01,$D1,$00,$FF          ; CrankDecayIndex, Temp4FF, PurgeTestTick, Temp4FF
-        dc.b    $05,$C1,$00,$FF,$05,$C0,$00,$FF          ; $05C1, Temp4FF, SparkStartRampValue, Temp4FF
+        dc.b    $05,$C1,$00,$FF,$05,$C0,$00,$FF          ; EventCorrEvents, Temp4FF, SparkStartRampValue, Temp4FF
         dc.b    $05,$9E,$00,$FF,$06,$03,$00,$FF          ; DecelRampTimer, Temp4FF, PurgeLearnCount, Temp4FF
         dc.b    $01,$CB,$01,$CC,$01,$CD,$01,$CE          ; FuelSysLeanDelay1, FuelSysLeanDelay2, FuelSysRichDelay1, FuelSysRichDelay2
 
@@ -22502,7 +22535,7 @@ L0EB7C:
         INC     >AfterStartSparkPass,Z
 L0EB86:
         BRSET   >FuelModeFlags2,Z,#$80,L0EB90            ; bit 7: byte writes only; read by the event fuel, spark, misfire and purge code
-        CLR     $05C1,Z
+        CLR     >EventCorrEvents,Z
 L0EB90:
         BRCLR   >FaultSet04,Z,#$40,L0EBA4                ; bit 6: P0401
         CLR     >EgrOnEvents,Z
@@ -22670,112 +22703,112 @@ L0ED4A:
         CMPA    #$34
         LBEQ    L0EEA2
         BRSET   >EngineStateFlags,Z,#$80,L0ED82          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
-        CLR     $0401,Z
+        CLR     >FanAfterRunFlags,Z
         LDAA    >CoolantTemp,Z
-        CMPA    $0485
+        CMPA    >FanAfterRunCoolantMin
         BHI     L0ED72
-        BCLR    $0401,Z,#$80
-        LDAA    $048B
+        BCLR    >FanAfterRunFlags,Z,#$80
+        LDAA    >FanAfterRunTime
         BRA     L0ED7A
 L0ED72:
-        LDAA    $048A
-        BSET    $0401,Z,#$80
+        LDAA    >FanAfterRunTimeHot
+        BSET    >FanAfterRunFlags,Z,#$80
 L0ED7A:
-        STAA    $0400,Z
+        STAA    >FanAfterRunTimer,Z
         LBRA    L0EE9E
 L0ED82:
-        BRSET   $0401,Z,#$01,L0ED9E
-        TST     $0400,Z
+        BRSET   >FanAfterRunFlags,Z,#$01,L0ED9E
+        TST     >FanAfterRunTimer,Z
         BEQ     L0ED96
-        DEC     $0400,Z
+        DEC     >FanAfterRunTimer,Z
         LBRA    L0EE90
 L0ED96:
-        BSET    $0401,Z,#$01
+        BSET    >FanAfterRunFlags,Z,#$01
         LBRA    L0EE96
 L0ED9E:
         LDAA    >Map,Z
-        BRSET   $0401,Z,#$10,L0EDBA
+        BRSET   >FanAfterRunFlags,Z,#$10,L0EDBA
         CMPA    $048D
         BHI     L0EDC4
-        BSET    $0401,Z,#$10
-        BCLR    $0401,Z,#$08
+        BSET    >FanAfterRunFlags,Z,#$10
+        BCLR    >FanAfterRunFlags,Z,#$08
         LBRA    L0EE96
 L0EDBA:
         CMPA    $048E
         BLS     L0EE1E
-        BCLR    $0401,Z,#$10
+        BCLR    >FanAfterRunFlags,Z,#$10
 L0EDC4:
-        BRSET   $0401,Z,#$08,L0EDDA
+        BRSET   >FanAfterRunFlags,Z,#$08,L0EDDA
         CMPA    $048F
         BCS     L0EDE4
-        BSET    $0401,Z,#$08
-        BCLR    $0401,Z,#$10
+        BSET    >FanAfterRunFlags,Z,#$08
+        BCLR    >FanAfterRunFlags,Z,#$10
         BRA     L0EE1E
 L0EDDA:
         CMPA    $0490
         BCC     L0EE1E
-        BCLR    $0401,Z,#$08
+        BCLR    >FanAfterRunFlags,Z,#$08
 L0EDE4:
         LDAA    >CoolantTemp,Z
-        BRSET   $0401,Z,#$40,L0EDFE
+        BRSET   >FanAfterRunFlags,Z,#$40,L0EDFE
         CMPA    $0486
         BHI     L0EE0A
-        BSET    $0401,Z,#$40
-        BCLR    $0401,Z,#$20
+        BSET    >FanAfterRunFlags,Z,#$40
+        BCLR    >FanAfterRunFlags,Z,#$20
         BRA     L0EE1E
 L0EDFE:
         CMPA    $0487
         LBLS    L0EE96
-        BCLR    $0401,Z,#$40
+        BCLR    >FanAfterRunFlags,Z,#$40
 L0EE0A:
-        BRSET   $0401,Z,#$20,L0EE20
+        BRSET   >FanAfterRunFlags,Z,#$20,L0EE20
         CMPA    $0488
         BCS     L0EE2A
-        BSET    $0401,Z,#$20
-        BCLR    $0401,Z,#$40
+        BSET    >FanAfterRunFlags,Z,#$20
+        BCLR    >FanAfterRunFlags,Z,#$40
 L0EE1E:
         BRA     L0EE96
 L0EE20:
         CMPA    $0489
         BCC     L0EE96
-        BCLR    $0401,Z,#$20
+        BCLR    >FanAfterRunFlags,Z,#$20
 L0EE2A:
         LDAA    >EngineRpm,Z
-        BRSET   $0401,Z,#$04,L0EE44
+        BRSET   >FanAfterRunFlags,Z,#$04,L0EE44
         CMPA    $0491
         BHI     L0EE4E
-        BSET    $0401,Z,#$04
-        BCLR    $0401,Z,#$02
+        BSET    >FanAfterRunFlags,Z,#$04
+        BCLR    >FanAfterRunFlags,Z,#$02
         BRA     L0EE96
 L0EE44:
         CMPA    $0492
         BLS     L0EE96
-        BCLR    $0401,Z,#$04
+        BCLR    >FanAfterRunFlags,Z,#$04
 L0EE4E:
-        BRSET   $0401,Z,#$02,L0EE64
+        BRSET   >FanAfterRunFlags,Z,#$02,L0EE64
         CMPA    $0493
         BCS     L0EE86
-        BSET    $0401,Z,#$02
-        BCLR    $0401,Z,#$04
+        BSET    >FanAfterRunFlags,Z,#$02
+        BCLR    >FanAfterRunFlags,Z,#$04
         BRA     L0EE96
 L0EE64:
         CMPA    $0494
         BCC     L0EE96
-        BCLR    $0401,Z,#$02
+        BCLR    >FanAfterRunFlags,Z,#$02
         BRSET   >MonStatusCatBank1,Z,#$04,L0EE96
         BRSET   >MonStatusCatBank2,Z,#$04,L0EE96
         BRSET   >MonStatusO2Resp1,Z,#$04,L0EE96
         BRSET   >MonStatusO2Resp2,Z,#$04,L0EE96
 L0EE86:
-        TST     $0400,Z
+        TST     >FanAfterRunTimer,Z
         BEQ     L0EE96
-        DEC     $0400,Z
+        DEC     >FanAfterRunTimer,Z
 L0EE90:
         BCLR    >ControlFlags943,Z,#$20                  ; bit 5: torque converter lock-up state, as bit 7 in 05293190AC: TccLockupControl sets and tests it and reads the apply tables (TccApplyThrottleMax/Min) while set, the hold tables while clear; FanOutputControl also sets and clears it
         BRA     L0EEA2
 L0EE96:
         LDAA    $048C
-        STAA    $0400,Z
+        STAA    >FanAfterRunTimer,Z
 L0EE9E:
         BSET    >ControlFlags943,Z,#$20                  ; bit 5: torque converter lock-up state, as bit 7 in 05293190AC: TccLockupControl sets and tests it and reads the apply tables (TccApplyThrottleMax/Min) while set, the hold tables while clear; FanOutputControl also sets and clears it
 L0EEA2:
