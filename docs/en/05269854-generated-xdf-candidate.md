@@ -16,7 +16,7 @@ the same address in both images, and aligned identical routines read it there.
 | All 37 published entries | present at the same address with the same title |
 | `tools/research_xdf_full_geometry_05269854.py` | passes: 347 of 347 manifest tables match; CondList2FF1, KnockRpmSteps, FaultTable and the 17 non-empty condition lists of the monitor table are the declared extras; geometry (against the layout manifest) and ROM evidence checked |
 | `tools/research_xdf_envelope_05269854.py` | no errors |
-| `tools/xdfcheck.py build/05269854.bin` | 740 elements, 0 errors, 0 warnings |
+| `tools/xdfcheck.py build/05269854.bin` | 749 elements, 0 errors, 0 warnings |
 
 Resolved on 2026-12-22: the $119A overlap (EventCorrections reads it with `LookupWordStep`: a count
 byte $01 and one entry, 4 bytes; now EventCorrStepsIdleFlare, together with EventCorrStepsMisfire,

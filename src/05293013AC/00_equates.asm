@@ -39,6 +39,10 @@ EquipmentFlags   equ $0011        ; $F8011
 ;                 bit 1: copy of Options0321 bit 0 at reset; never tested in family B
 ;                 bit 0: not used in family B: cleared at reset, never set or tested
 KnockLearnedNoise0 equ $0013        ; $F8013
+KnockLearnedNoise1 equ $0014        ; $F8014
+KnockLearnedNoise2 equ $0015        ; $F8015
+KnockLearnedNoise3 equ $0016        ; $F8016
+KnockLearnedNoise4 equ $0017        ; $F8017
 SegmentTimePair2 equ $0018        ; $F8018
 MisfirePeriod11  equ $001A        ; $F801A
 SegmentTimePair3 equ $001C        ; $F801C
@@ -276,6 +280,7 @@ Temp4FC          equ $00FC        ; $F80FC
 MisfireNoise4FD  equ $00FD        ; $F80FD
 Temp4FE          equ $00FE        ; $F80FE
 Temp4FF          equ $00FF        ; $F80FF
+RunTimeAtSpeed   equ $0100        ; $F8100
 LimitCauseFlags  equ $0101        ; $F8101
 CamCrank084      equ $0102        ; $F8102
 MilFaultCount    equ $0103        ; $F8103
@@ -600,7 +605,10 @@ StartFlags       equ $0189        ; $F8189
 ;                 bit 2: thermostat fault reported this drive cycle (ThermostatMonitor)
 ;                 bit 1: air temperature sensor reading out of range at start (ProcessAirTemp)
 ;                 bit 0: air temperature sensor reading out of range at start, second kind (ProcessAirTemp)
+IdleRpmErrorCount equ $018A        ; $F818A
+IdleRpmStableCount equ $018B        ; $F818B
 IdleDropRpmRef   equ $018C        ; $F818C
+CoolantWarmupFailCount equ $018E        ; $F818E
 PspSwitch668     equ $0190        ; $F8190
 AcOnTime         equ $0192        ; $F8192
 O2InactiveTimer  equ $0193        ; $F8193
@@ -1142,6 +1150,7 @@ OutputTestFlags  equ $03A3        ; $F83A3
 IacEventTimer    equ $03A4        ; $F83A4
 OutputTestC25    equ $03A5        ; $F83A5
 OutputTestC27    equ $03A7        ; $F83A7
+AcClutchCycleWork equ $03A9        ; $F83A9
 AcWotCutTimer    equ $03AC        ; $F83AC
 AcLaunchCutTimer equ $03AD        ; $F83AD
 MonStartDelay    equ $03AE        ; $F83AE

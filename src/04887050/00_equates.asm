@@ -30,6 +30,10 @@ Baro             equ $000D        ; $F800D
 FlexEthanol      equ $000E        ; $F800E
 CamCrankSyncCount equ $0010        ; $F8010
 KnockLearnedNoise0 equ $0011        ; $F8011
+KnockLearnedNoise1 equ $0012        ; $F8012
+KnockLearnedNoise2 equ $0013        ; $F8013
+KnockLearnedNoise3 equ $0014        ; $F8014
+KnockLearnedNoise4 equ $0015        ; $F8015
 SegmentTimePair2 equ $0016        ; $F8016
 MisfirePeriod11  equ $0018        ; $F8018
 SegmentTimePair3 equ $001A        ; $F801A
@@ -223,6 +227,7 @@ MisfireFlags     equ $00E7        ; $F80E7
 ;                 bit 2: misfire-driven event correction active (EventCorrections, LimitReasonCode)
 ;                 bit 1: not used in family A: no instruction sets, clears or tests it (in 05293190AC: cleared with the misfire records; read by MisfireCount)
 ;                 bit 0: not used in family A: no instruction sets, clears or tests it (in 05293190AC: misfire start delay elapsed (MisfireEnableMain))
+RunTimeAtSpeed   equ $00E8        ; $F80E8
 MilFaultCount    equ $00E9        ; $F80E9
 O2Tid70Bank1     equ $00EA        ; $F80EA
 O2Tid70Bank2     equ $00EB        ; $F80EB
@@ -547,7 +552,10 @@ StartFlags       equ $0153        ; $F8153
 ;                 bit 2: thermostat fault reported this drive cycle (ThermostatMonitor)
 ;                 bit 1: air temperature sensor reading out of range at start (ProcessAirTemp)
 ;                 bit 0: air temperature sensor reading out of range at start, second kind (ProcessAirTemp)
+IdleRpmErrorCount equ $0154        ; $F8154
+IdleRpmStableCount equ $0155        ; $F8155
 IdleDropRpmRef   equ $0156        ; $F8156
+CoolantWarmupFailCount equ $0158        ; $F8158
 PspSwitch668     equ $015A        ; $F815A
 AcOnTime         equ $015C        ; $F815C
 O2InactiveTimer  equ $015D        ; $F815D
@@ -1086,6 +1094,7 @@ OutputTestFlags  equ $0389        ; $F8389
 IacEventTimer    equ $038A        ; $F838A
 OutputTestC25    equ $038B        ; $F838B
 OutputTestC27    equ $038D        ; $F838D
+AcClutchCycleWork equ $038F        ; $F838F
 AcWotCutTimer    equ $0392        ; $F8392
 AcLaunchCutTimer equ $0393        ; $F8393
 MonStartDelay    equ $0394        ; $F8394

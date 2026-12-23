@@ -78,8 +78,10 @@ cross-project documentation audit that stays there.
   (O2NoActTimer, O2NoActivityDescriptors, 2 constants), idle air and idle MAP learning (IacLearnDrive/
   Neutral, IdleMapLearned, Options0327, 5 constants), the PIT dividers and speed control bytes, and
   the EGR control (EgrCtlFlags, EgrStartDelay, EgrOn/OffEvents, 8 constants; the table ported as
-  ResetCoolantFuelInit is EgrStartDelayCoolant on A/B/05269854).
-  Unnamed RAM left (below $0800): 54 on A, 84 on B, 90 on C, 20 on 05269854.
+  ResetCoolantFuelInit is EgrStartDelayCoolant on A/B/05269854), the learned knock noise per rpm
+  step (KnockLearnedNoise1-4, KnockNoiseInit1-4), the idle rpm monitor counters and constants
+  (Options032C/032E), the thermostat warm-up fail count and the A/C clutch cycle byte.
+  Unnamed RAM left (below $0800): 45 on A, 75 on B, 90 on C, 11 on 05269854.
 
 ## 05269854 (1996 PL SOHC ATX)
 

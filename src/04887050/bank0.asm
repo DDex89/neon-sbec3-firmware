@@ -328,7 +328,8 @@ Options0329:
         dc.b    $80
 Options032B:
         dc.b    $DF                                      ; Option byte (global configuration); bits used are listed with their names where known
-        dc.b    $02
+Options032C:
+        dc.b    $02                                      ; Option byte: bit 0 turns on the stable-idle check of the idle rpm monitor (IdleRpmMonitor)
 ObdPidSupport1:
         dc.b    $BE                                      ; OBD-II mode $01: first byte of the supported-PID bit map for PIDs $01-$20 (sent for PID $00)
 ObdPidSupport2:
@@ -3833,7 +3834,15 @@ KnockCylRetardOffset:
         dc.b    $01                                      ; Per-cylinder knock retard: offset subtracted from the half-value
 KnockNoiseInit0:
         dc.b    $1C                                      ; Reset start value of the learned knock noise KnockLearnedNoise0, first of the five bytes $1CF9-$1CFD that Reset copies to KnockLearnedNoise0 and the four bytes after it (KnockThresholdCalc reads them, KnockCylinderRetard updates them by rpm band); formerly labeled EgrZeroPositionInit
-        dc.b    $1C,$1C,$3A,$3A,$FF,$FF,$FF,$0E,$00
+KnockNoiseInit1:
+        dc.b    $1C                                      ; Reset start value of the learned knock noise KnockLearnedNoise1 (rpm step 1 of KnockRpmSteps); see KnockNoiseInit0
+KnockNoiseInit2:
+        dc.b    $1C                                      ; Reset start value of the learned knock noise KnockLearnedNoise2 (rpm step 2 of KnockRpmSteps); see KnockNoiseInit0
+KnockNoiseInit3:
+        dc.b    $3A                                      ; Reset start value of the learned knock noise KnockLearnedNoise3 (rpm step 3 of KnockRpmSteps); see KnockNoiseInit0
+KnockNoiseInit4:
+        dc.b    $3A                                      ; Reset start value of the learned knock noise KnockLearnedNoise4 (rpm step 4 of KnockRpmSteps); see KnockNoiseInit0
+        dc.b    $FF,$FF,$FF,$0E,$00
 
 ;---------------------------------------------------------------------------------------------------
 ; SpeedRpmRef ($1D03): 2D table, 2 points, unsigned
@@ -5804,7 +5813,9 @@ O2HtrCruiseExcessMin:
         dc.b    $04,$80
 O2ColdTrimHeaterAdder:
         dc.b    $25                                      ; Cold-start O2 trim (O2StartDelays): added to the start trim when a heater monitor status has bit 5 set
-        dc.b    $0C,$80,$3E,$00,$8C,$00,$19,$A8,$64,$10,$10,$28,$28,$01,$02,$80
+        dc.b    $0C,$80,$3E,$00,$8C,$00,$19,$A8,$64,$10,$10,$28,$28,$01,$02
+CoolantWarmupFailMax:
+        dc.b    $80                                      ; Thermostat warm-up monitor (CoolantWarmupMonitor): failed checks (CoolantWarmupFailCount) before the fault is set
 
 ;---------------------------------------------------------------------------------------------------
 ; CoolantWarmupTime ($2597): 2D table, 6 points, unsigned
@@ -5817,7 +5828,16 @@ CoolantWarmupTime:
         dc.b    6,$80                                    ; points, flags
         dc.b    88,255, 99,189, 110,151, 116,94, 121,57, 132,38 ; x, y
 
-        dc.b    $C2,$C8,$06,$40,$FF,$01,$E0,$CC
+        dc.b    $C2
+IdleMonErrorCount:
+        dc.b    $C8                                      ; Idle rpm monitor (IdleRpmMonitor): passes with the rpm error above IdleMonErrorRpm (IdleRpmErrorCount) before the rpm change is judged
+IdleMonErrorRpm:
+        dc.b    $06,$40                                  ; Idle rpm monitor: EngineRpm minus IdleTarget (absolute) above this counts
+IdleMonStableCount:
+        dc.b    $FF                                      ; Idle rpm monitor, second check (Options032C bit 0): passes of stable idle at the fixed IAC target (IdleRpmStableCount) that report the fault
+IdleMonRpmChangeMin:
+        dc.b    $01,$E0                                  ; Idle rpm monitor: rpm change from IdleDropRpmRef below this after IdleMonErrorCount passes reports the fault
+        dc.b    $CC
 
 ;---------------------------------------------------------------------------------------------------
 ; ThrottleSubstituteVacuum ($25AD): 2D table, 4 points, unsigned
@@ -19429,14 +19449,14 @@ L0CA8E:
         CLR     >FuelSenderShutdown,Z
         LDAA    >KnockNoiseInit0
         STAA    <KnockLearnedNoise0,Z
-        LDAA    $1CFA
-        STAA    $12,Z
-        LDAA    $1CFB
-        STAA    $13,Z
-        LDAA    $1CFC
-        STAA    $14,Z
-        LDAA    $1CFD
-        STAA    $15,Z
+        LDAA    >KnockNoiseInit1
+        STAA    <KnockLearnedNoise1,Z
+        LDAA    >KnockNoiseInit2
+        STAA    <KnockLearnedNoise2,Z
+        LDAA    >KnockNoiseInit3
+        STAA    <KnockLearnedNoise3,Z
+        LDAA    >KnockNoiseInit4
+        STAA    <KnockLearnedNoise4,Z
         LDED    >SegmentRpmConst2
         STE     >SegmentTimePair2,Z
         STD     <MisfirePeriod11,Z
@@ -19638,7 +19658,7 @@ L0CCAE:
         STD     >VssAB4,Z
         STAA    $036B,Z
         STAA    >TipInTimer,Z
-        STAA    $038F,Z
+        STAA    >AcClutchCycleWork,Z
         STAA    >AcClutchStableTime,Z
         STAA    >IdleFuelRamp,Z
         STAA    >InjectorKillCyl1,Z

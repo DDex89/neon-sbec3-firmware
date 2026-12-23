@@ -2011,6 +2011,66 @@
    "size": 1,
    "category": "EGR",
    "unit": "tempc"
+  },
+  "25A6": {
+   "name": "IdleMonErrorCount",
+   "desc": "Idle rpm monitor (IdleRpmMonitor): passes with the rpm error above IdleMonErrorRpm (IdleRpmErrorCount) before the rpm change is judged",
+   "size": 1,
+   "category": "Diagnostics"
+  },
+  "25A7": {
+   "name": "IdleMonErrorRpm",
+   "desc": "Idle rpm monitor: EngineRpm minus IdleTarget (absolute) above this counts",
+   "size": 2,
+   "category": "Diagnostics"
+  },
+  "25A9": {
+   "name": "IdleMonStableCount",
+   "desc": "Idle rpm monitor, second check (Options032C bit 0): passes of stable idle at the fixed IAC target (IdleRpmStableCount) that report the fault",
+   "size": 1,
+   "category": "Diagnostics"
+  },
+  "25AA": {
+   "name": "IdleMonRpmChangeMin",
+   "desc": "Idle rpm monitor: rpm change from IdleDropRpmRef below this after IdleMonErrorCount passes reports the fault",
+   "size": 2,
+   "category": "Diagnostics"
+  },
+  "2596": {
+   "name": "CoolantWarmupFailMax",
+   "desc": "Thermostat warm-up monitor (CoolantWarmupMonitor): failed checks (CoolantWarmupFailCount) before the fault is set",
+   "size": 1,
+   "category": "Diagnostics"
+  },
+  "1CFA": {
+   "name": "KnockNoiseInit1",
+   "desc": "Reset start value of the learned knock noise KnockLearnedNoise1 (rpm step 1 of KnockRpmSteps); see KnockNoiseInit0",
+   "size": 1,
+   "category": "Knock"
+  },
+  "1CFB": {
+   "name": "KnockNoiseInit2",
+   "desc": "Reset start value of the learned knock noise KnockLearnedNoise2 (rpm step 2 of KnockRpmSteps); see KnockNoiseInit0",
+   "size": 1,
+   "category": "Knock"
+  },
+  "1CFC": {
+   "name": "KnockNoiseInit3",
+   "desc": "Reset start value of the learned knock noise KnockLearnedNoise3 (rpm step 3 of KnockRpmSteps); see KnockNoiseInit0",
+   "size": 1,
+   "category": "Knock"
+  },
+  "1CFD": {
+   "name": "KnockNoiseInit4",
+   "desc": "Reset start value of the learned knock noise KnockLearnedNoise4 (rpm step 4 of KnockRpmSteps); see KnockNoiseInit0",
+   "size": 1,
+   "category": "Knock"
+  },
+  "032C": {
+   "name": "Options032C",
+   "desc": "Option byte: bit 0 turns on the stable-idle check of the idle rpm monitor (IdleRpmMonitor)",
+   "size": 1,
+   "category": "Options"
   }
  },
  "special": {

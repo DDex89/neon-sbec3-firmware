@@ -2846,7 +2846,7 @@ L11DE0:
         LDAB    >RefPeriod,Z
         CMPB    #$7F
         BCC     L11DFA
-        STAA    $0100,Z
+        STAA    >RunTimeAtSpeed,Z
 L11DFA:
         CLR     >CamCrankCount689,Z
         CLR     >CatCruiseCount,Z
@@ -2873,10 +2873,10 @@ L11DFA:
         CLR     >O2DownRichFails,Z
         CLR     >O2DownLeanFails,Z
 L11E5C:
-        CLR     $018A,Z
-        CLR     $018B,Z
+        CLR     >IdleRpmErrorCount,Z
+        CLR     >IdleRpmStableCount,Z
         CLR     >PspSwitch668,Z
-        CLR     $018E,Z
+        CLR     >CoolantWarmupFailCount,Z
         CLR     $018F,Z
         CLRW    >CatMonTime1,Z
         CLRW    >CatMonTime2,Z
@@ -3833,7 +3833,7 @@ L1283A:
 L12846:
         BSET    >AcFlags,Z,#$40                          ; bit 6: A/C off request when set (AcClutchControl): cleared while the A/C switch (or the bus request) asks for A/C, set when it does not, outside the refrigerant pressure window, with bus message bit 4 (bit 2) or held by the purge test; bit 7 follows it after the delay
 L1284A:
-        LDAB    $03A9,Z
+        LDAB    >AcClutchCycleWork,Z
         BRSET   >AcFlags,Z,#$40,L1285C                   ; bit 6: A/C off request when set (AcClutchControl): cleared while the A/C switch (or the bus request) asks for A/C, set when it does not, outside the refrigerant pressure window, with bus message bit 4 (bit 2) or held by the purge test; bit 7 follows it after the delay
         BRCLR   >AcFlags,Z,#$80,L12886                   ; bit 7: A/C off when set (AcClutchControl): the debounced copy of bit 6, which it follows after AcClutchTimer; set at once with bit 6 for a refrigerant pressure or battery temperature fault and at reset; AcCutLogic switches the clutch relay on only while it is clear
         BRA     L12862
@@ -3841,7 +3841,7 @@ L1285C:
         BRSET   >AcFlags,Z,#$80,L12886                   ; bit 7: A/C off when set (AcClutchControl): the debounced copy of bit 6, which it follows after AcClutchTimer; set at once with bit 6 for a refrigerant pressure or battery temperature fault and at reset; AcCutLogic switches the clutch relay on only while it is clear
 L12862:
         BRSET   >IdleAcFlags,Z,#$80,L1287A               ; bit 7: A/C idle step active (IdleTargetControl); AcClutchControl reads it
-        BRCLR   $03A9,Z,#$04,L12890
+        BRCLR   >AcClutchCycleWork,Z,#$04,L12890
         CMPB    #$28
         BCS     L12898
         CLRB
@@ -3857,7 +3857,7 @@ L12886:
         CMPB    #$60
         BCC     L128A4
 L12890:
-        BRSET   $03A9,Z,#$07,L12898
+        BRSET   >AcClutchCycleWork,Z,#$07,L12898
         INCB
 L12898:
         LDAA    >MainLoopCounter,Z
@@ -3866,7 +3866,7 @@ L12898:
         ADDB    #$08
         BCS     L128A8
 L128A4:
-        STAB    $03A9,Z
+        STAB    >AcClutchCycleWork,Z
 L128A8:
         RTS
 
@@ -9445,7 +9445,7 @@ L1648C:
         CLR     >CamCrank084,Z
         BRA     L16472
 L16496:
-        CLR     $0100,Z
+        CLR     >RunTimeAtSpeed,Z
         CLR     >RunTime,Z
         BRA     L16472
 L164A0:
@@ -19620,7 +19620,7 @@ VssMonitor:
         BRSET   >Options0325,#$20,L1D1C2                 ; bit 5: manual transmission: the gear state, park/neutral and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, IdleRpmTarget and others); set in 05293013AC
         BRCLR   >DriveFlags,Z,#$20,L1D228                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
 L1D1C2:
-        BRCLR   $032E,#$02,L1D1CE
+        BRCLR   >Options032E,#$02,L1D1CE
         BRSET   >SwitchInputs,Z,#$01,L1D228              ; bit 0: brake switch (BrakeSwitchMonitor, idle, speed damping, purge test)
 L1D1CE:
         BRCLR   >ThrottleState,Z,#$80,L1D228             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
@@ -20348,7 +20348,7 @@ IdleRpmMonitor:
         BRA     L1D9E8
 L1D9AE:
         NEGE
-        CPE     $25C5
+        CPE     >IdleMonErrorRpm
         BLS     L1D9E8
 L1D9B6:
         TSTW    >IdleDropRpmRef,Z
@@ -20356,11 +20356,11 @@ L1D9B6:
         LDD     >EngineRpm,Z
         STD     >IdleDropRpmRef,Z
 L1D9C4:
-        LDAA    $018A,Z
+        LDAA    >IdleRpmErrorCount,Z
         INCA
-        CMPA    $25C2
+        CMPA    >IdleMonErrorCount
         BCC     L1D9D6
-        STAA    $018A,Z
+        STAA    >IdleRpmErrorCount,Z
         BRA     L1D9F0
 L1D9D6:
         LDD     >IdleDropRpmRef,Z
@@ -20368,13 +20368,13 @@ L1D9D6:
         BCC     L1D9E2
         NEGD
 L1D9E2:
-        CPD     $25C8
+        CPD     >IdleMonRpmChangeMin
         BCS     L1DA54
 L1D9E8:
-        CLR     $018A,Z
+        CLR     >IdleRpmErrorCount,Z
         CLRW    >IdleDropRpmRef,Z
 L1D9F0:
-        BRCLR   $032E,#$01,L1DA70
+        BRCLR   >Options032E,#$01,L1DA70                 ; bit 0: idle rpm monitor: stable-idle check at the fixed IAC target (IdleRpmStableCount, IdleMonStableCount)
         JSR     IdleMonitorEnable
         BCC     L1DA70
         TST     >DashpotTimer,Z
@@ -20398,11 +20398,11 @@ L1DA32:
         BHI     L1DA70
         BRCLR   >DriveFlags,Z,#$01,L1DA70                ; bit 0: the active adaptive cell is the idle cell PurgeCell1 (UpdateDriveFlags)
         BRCLR   <IacStepFlags,Z,#$10,L1DA70              ; bit 4: idle air at the fixed target (IacFixedTarget)
-        LDAA    $018B,Z
+        LDAA    >IdleRpmStableCount,Z
         INCA
-        CMPA    $25C7
+        CMPA    >IdleMonStableCount
         BCC     L1DA54
-        STAA    $018B,Z
+        STAA    >IdleRpmStableCount,Z
         BRA     L1DA74
 L1DA54:
         BRSET   >VacLeakFlags,Z,#$08,L1DA70              ; bit 3: VSS pulse calculation hit a zero step (VssPulseCalc)
@@ -20412,7 +20412,7 @@ L1DA54:
         JSR     ReportFault
         BRA     L1DA74
 L1DA70:
-        CLR     $018B,Z
+        CLR     >IdleRpmStableCount,Z
 L1DA74:
         RTS
 
@@ -20683,11 +20683,11 @@ CoolantWarmupMonitor:
         BCC     L1DDA8
         BRA     L1DDA4
 L1DD92:
-        LDAA    $018E,Z
-        CMPA    $25B2
+        LDAA    >CoolantWarmupFailCount,Z
+        CMPA    >CoolantWarmupFailMax
         BCC     L1DDA4
         INCA
-        STAA    $018E,Z
+        STAA    >CoolantWarmupFailCount,Z
         BRA     L1DDA8
 L1DDA4:
         BSET    >CamCrankFlags,Z,#$40                    ; bit 6: thermostat warm-up fault reported (ThermostatWarmCheck)
@@ -21083,7 +21083,7 @@ SensorFaultCollect:
 ; Called from: Reset
 ;---------------------------------------------------------------------------------------------------
 BrakeSwitchMonitor:
-        BRCLR   $032E,#$02,L1E2AE
+        BRCLR   >Options032E,#$02,L1E2AE
         BRSET   >FaultSet12,Z,#$01,L1E2AE                ; bit 0: P0703
         TST     >MonStartDelay,Z
         LBNE    L1E2AE

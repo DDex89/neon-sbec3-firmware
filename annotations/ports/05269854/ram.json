@@ -1120,5 +1120,14 @@
  "0270": "EgrCtlFlags",
  "027A": "EgrStartDelay",
  "0276": "EgrOnEvents",
- "0277": "EgrOffEvents"
+ "0277": "EgrOffEvents",
+ "0154": "IdleRpmErrorCount",
+ "0155": "IdleRpmStableCount",
+ "0158": "CoolantWarmupFailCount",
+ "038F": "AcClutchCycleWork",
+ "00E8": "RunTimeAtSpeed",
+ "0012": "KnockLearnedNoise1",
+ "0013": "KnockLearnedNoise2",
+ "0014": "KnockLearnedNoise3",
+ "0015": "KnockLearnedNoise4"
 }

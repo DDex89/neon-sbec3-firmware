@@ -3438,7 +3438,16 @@ KnockLearnStepRpm:
         dc.b    $FF,$FF,$FF,$FF
 KnockCylRetardMaxSteps:
         dc.b    $09                                      ; Per-cylinder knock retard: upper limit of the half-value (Temp4F2)
-        dc.b    $BA,$01,$22,$22,$22,$22,$22,$FF,$FF,$FF,$0E,$00
+        dc.b    $BA,$01,$22
+KnockNoiseInit1:
+        dc.b    $22                                      ; Reset start value of the learned knock noise KnockLearnedNoise1 (rpm step 1 of KnockRpmSteps); see KnockNoiseInit0
+KnockNoiseInit2:
+        dc.b    $22                                      ; Reset start value of the learned knock noise KnockLearnedNoise2 (rpm step 2 of KnockRpmSteps); see KnockNoiseInit0
+KnockNoiseInit3:
+        dc.b    $22                                      ; Reset start value of the learned knock noise KnockLearnedNoise3 (rpm step 3 of KnockRpmSteps); see KnockNoiseInit0
+KnockNoiseInit4:
+        dc.b    $22                                      ; Reset start value of the learned knock noise KnockLearnedNoise4 (rpm step 4 of KnockRpmSteps); see KnockNoiseInit0
+        dc.b    $FF,$FF,$FF,$0E,$00
 
 ;---------------------------------------------------------------------------------------------------
 ; SpeedRpmRef ($1D03): 2D table, 1 points, unsigned
@@ -5118,7 +5127,9 @@ O2HtrFallCountMax4:
 O2HtrCruiseExcessMin:
         dc.b    $50                                      ; O2 heater test start: O2HtrCruiseCount minus O2HtrIdleCount (O2HtrCruiseExcess) above this
         dc.b    $81,$81,$25,$0C,$80,$3E,$00,$8B,$10,$19,$A8,$0E,$10,$10,$28,$28
-        dc.b    $01,$02,$80
+        dc.b    $01,$02
+CoolantWarmupFailMax:
+        dc.b    $80                                      ; Thermostat warm-up monitor (CoolantWarmupMonitor): failed checks (CoolantWarmupFailCount) before the fault is set
 
 ;---------------------------------------------------------------------------------------------------
 ; CoolantWarmupTime ($2597): 2D table, 6 points, unsigned
@@ -5131,7 +5142,16 @@ CoolantWarmupTime:
         dc.b    6,$80                                    ; points, flags
         dc.b    88,255, 99,189, 110,151, 116,94, 121,57, 132,38 ; x, y
 
-        dc.b    $B6,$C8,$06,$40,$FF,$01,$90,$CC
+        dc.b    $B6
+IdleMonErrorCount:
+        dc.b    $C8                                      ; Idle rpm monitor (IdleRpmMonitor): passes with the rpm error above IdleMonErrorRpm (IdleRpmErrorCount) before the rpm change is judged
+IdleMonErrorRpm:
+        dc.b    $06,$40                                  ; Idle rpm monitor: EngineRpm minus IdleTarget (absolute) above this counts
+IdleMonStableCount:
+        dc.b    $FF                                      ; Idle rpm monitor, second check (Options032C bit 0): passes of stable idle at the fixed IAC target (IdleRpmStableCount) that report the fault
+IdleMonRpmChangeMin:
+        dc.b    $01,$90                                  ; Idle rpm monitor: rpm change from IdleDropRpmRef below this after IdleMonErrorCount passes reports the fault
+        dc.b    $CC
 
 ;---------------------------------------------------------------------------------------------------
 ; ThrottleSubstituteVacuum ($25AD): 2D table, 2 points, unsigned
@@ -18461,14 +18481,14 @@ L0CA8E:
         CLR     >FuelSenderShutdown,Z
         LDAA    $1CF9
         STAA    <KnockLearnedNoise0,Z
-        LDAA    $1CFA
-        STAA    $12,Z
-        LDAA    $1CFB
-        STAA    $13,Z
-        LDAA    $1CFC
-        STAA    $14,Z
-        LDAA    $1CFD
-        STAA    $15,Z
+        LDAA    >KnockNoiseInit1
+        STAA    <KnockLearnedNoise1,Z
+        LDAA    >KnockNoiseInit2
+        STAA    <KnockLearnedNoise2,Z
+        LDAA    >KnockNoiseInit3
+        STAA    <KnockLearnedNoise3,Z
+        LDAA    >KnockNoiseInit4
+        STAA    <KnockLearnedNoise4,Z
         LDED    >SegmentRpmConst2
         STE     >SegmentTimePair2,Z
         STD     <MisfirePeriod11,Z
@@ -18670,7 +18690,7 @@ L0CCAE:
         STD     >VssAB4,Z
         STAA    $036B,Z
         STAA    >TipInTimer,Z
-        STAA    $038F,Z
+        STAA    >AcClutchCycleWork,Z
         STAA    >AcClutchStableTime,Z
         STAA    >IdleFuelRamp,Z
         STAA    >InjectorKillCyl1,Z
