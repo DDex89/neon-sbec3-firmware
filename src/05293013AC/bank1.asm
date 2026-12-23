@@ -4464,15 +4464,15 @@ L12F56:
         JSR     EgrMonReset
 L12F5A:
         LDAA    >EgrMonTrimDelta,Z
-        STAA    $0121,Z
-        LDAA    $0120,Z
+        STAA    >ObdTid41Result,Z
+        LDAA    >ObdTid41Status,Z
         ANDA    #$20
         LSRA
         ORAA    #$80
         BRCLR   >MonStatusEgrFlow,Z,#$08,L12F74          ; bit 3: EGR flow failed: fail count $264B reached (EgrFlowReport, used when Options0325 bit 6 is clear instead of reporting P0401 directly)
         ORAA    #$20
 L12F74:
-        STAA    $0120,Z
+        STAA    >ObdTid41Status,Z
 L12F78:
         RTS
 
@@ -12204,22 +12204,22 @@ L18132:
         LDAB    $033D
         LBRA    L184AE
 L1814E:
-        BRCLR   $0104,Z,#$80,L18640
+        BRCLR   >ObdTid11Status,Z,#$80,L18640
         LDAA    #$80
         STAA    >ObdResponse,Z
         CLRA
-        LDAB    $0105,Z
+        LDAB    >ObdTid11Result,Z
         TDE
-        LDD     $256B
+        LDD     >ObdTid11Limit
         LBRA    L184AE
 L1816A:
-        BRCLR   $0106,Z,#$80,L18640
+        BRCLR   >ObdTid13Status,Z,#$80,L18640
         LDAA    #$80
         STAA    >ObdResponse,Z
         CLRA
-        LDAB    $0107,Z
+        LDAB    >ObdTid13Result,Z
         TDE
-        LDD     $2569
+        LDD     >ObdTid13Limit
         LBRA    L184AE
 L18186:
         BRCLR   >ObdRec16A,Z,#$80,L18640
@@ -12229,7 +12229,7 @@ L18186:
 L18196:
         STAA    >ObdResponse,Z
         CLRA
-        LDAB    $011D,Z
+        LDAB    >ObdTid15Result,Z
         TDE
         LDAB    >CatMonUpSwitchesMin
         LBRA    L184AE
@@ -12238,7 +12238,7 @@ L181AA:
         LDAA    #$80
         STAA    >ObdResponse,Z
         CLRA
-        LDAB    $010D,Z
+        LDAB    >ObdTid19Result,Z
         TDE
         LDAB    >O2HtrFallCountMax1
         LBRA    L184AE
@@ -12247,7 +12247,7 @@ L181C6:
         LDAA    #$80
         STAA    >ObdResponse,Z
         CLRA
-        LDAB    $0115,Z
+        LDAB    >ObdTid1AResult,Z
         TDE
         LDAB    >O2HtrFallCountMax1
         LBRA    L184AE
@@ -12256,7 +12256,7 @@ L181E2:
         LDAA    #$80
         STAA    >ObdResponse,Z
         CLRA
-        LDAB    $010F,Z
+        LDAB    >ObdTid1BResult,Z
         TDE
         LDAB    >O2HtrDropDone1
         LBRA    L184AE
@@ -12265,7 +12265,7 @@ L181FE:
         LDAA    #$80
         STAA    >ObdResponse,Z
         CLRA
-        LDAB    $0117,Z
+        LDAB    >ObdTid1CResult,Z
         TDE
         LDAB    >O2HtrDropDone3
         LBRA    L184AE
@@ -12327,18 +12327,18 @@ L182B8:
         LDAA    #$80
         STAA    >ObdResponse,Z
         CLRA
-        LDAB    $0109,Z
+        LDAB    >ObdTid31Result,Z
         TDE
-        LDD     $256F
+        LDD     >ObdTid31Limit
         LBRA    L184AE
 L182D4:
         BRCLR   >ObdRec154,Z,#$80,L18640
         LDAA    #$80
         STAA    >ObdResponse,Z
         CLRA
-        LDAB    $010B,Z
+        LDAB    >ObdTid33Result,Z
         TDE
-        LDD     $256D
+        LDD     >ObdTid33Limit
         LBRA    L184AE
 L182F0:
         BRCLR   >ObdRec16C,Z,#$80,L18640
@@ -12348,7 +12348,7 @@ L182F0:
 L18300:
         STAA    >ObdResponse,Z
         CLRA
-        LDAB    $011F,Z
+        LDAB    >ObdTid35Result,Z
         TDE
         LDAB    >EgrMonResultMin
         LBRA    L184AE
@@ -12356,7 +12356,7 @@ L18314:
         BRCLR   >ObdRec15A,Z,#$80,L18640
         LDAA    #$80
         STAA    >ObdResponse,Z
-        LDAB    $0111,Z
+        LDAB    >ObdTid39Result,Z
         TDE
         LDAB    >O2HtrFallCountMax2
         LBRA    L184AE
@@ -12365,7 +12365,7 @@ L1832E:
         LDAA    #$80
         STAA    >ObdResponse,Z
         CLRA
-        LDAB    $012C,Z
+        LDAB    >ObdTid3AResult,Z
         TDE
         LDAB    >O2HtrFallCountMax2
         LBRA    L184AE
@@ -12374,7 +12374,7 @@ L1834A:
         LDAA    #$80
         STAA    >ObdResponse,Z
         CLRA
-        LDAB    $0113,Z
+        LDAB    >ObdTid3BResult,Z
         TDE
         LDAB    >O2HtrDropDone2
         LBRA    L184AE
@@ -12383,7 +12383,7 @@ L18366:
         LDAA    #$80
         STAA    >ObdResponse,Z
         CLRA
-        LDAB    $012E,Z
+        LDAB    >ObdTid3CResult,Z
         TDE
         LDAB    >O2HtrDropDone4
         LBRA    L184AE
@@ -12397,13 +12397,13 @@ L18382:
         LDAB    $0345
         LBRA    L184AE
 L1839E:
-        BRCLR   $0120,Z,#$80,L18640
+        BRCLR   >ObdTid41Status,Z,#$80,L18640
         TST     >ObdTxItemsLeft,Z
         BNE     L183C4
         LDAA    #$80
         STAA    >ObdResponse,Z
         CLRA
-        LDAB    $0121,Z
+        LDAB    >ObdTid41Result,Z
         TDE
         LDAB    >EgrMonDeltaMin
         INC     >ObdTxItemsLeft,Z
@@ -12412,7 +12412,7 @@ L183C4:
         LDAA    #$00
         STAA    >ObdResponse,Z
         CLRA
-        LDAB    $0121,Z
+        LDAB    >ObdTid41Result,Z
         TDE
         LDAB    >EgrMonResultMax
         CLR     >ObdTxItemsLeft,Z
@@ -12425,7 +12425,7 @@ L183DE:
 L183EE:
         STAA    >ObdResponse,Z
         CLRA
-        LDAB    $0123,Z
+        LDAB    >ObdTid51Result,Z
         TDE
         LDAB    >PurgeFlowTrimDrop
         BRCLR   >PurgeFlow174,Z,#$01,L18408
@@ -12448,16 +12448,16 @@ L1841C:
 L18436:
         LBRA    L184AE
 L1843A:
-        BRCLR   $0126,Z,#$80,L18640
+        BRCLR   >ObdTid53Status,Z,#$80,L18640
         LDAA    #$80
-        BRCLR   $0126,Z,#$40,L1844A
+        BRCLR   >ObdTid53Status,Z,#$40,L1844A
         LDAA    #$00
 L1844A:
         STAA    >ObdResponse,Z
         LDE     >PurgeFlow177,Z
         CLRB
         LDAA    >PurgeTestRpmRise
-        BRCLR   $0126,Z,#$01,L18462
+        BRCLR   >ObdTid53Status,Z,#$01,L18462
         LDAA    >PurgeTestRpmRiseAlt
 L18462:
         LBRA    L184AE
@@ -16063,7 +16063,7 @@ L1ABDE:
         ORAA    #$01
 L1ABE6:
         STAA    >PurgeFlow174,Z
-        STAB    $0123,Z
+        STAB    >ObdTid51Result,Z
         LDAB    >Scratch4,Z
         LDAA    >PurgeResultFlags,Z
         ANDA    #$20
@@ -16082,7 +16082,7 @@ L1AC1C:
         STAA    >PurgeResultFlags,Z
         STAB    >PurgeFlow173,Z
         LDE     >Scratch6,Z
-        LDAA    $0126,Z
+        LDAA    >ObdTid53Status,Z
         ANDA    #$20
         LSRA
         ORAA    #$C0
@@ -16092,7 +16092,7 @@ L1AC3C:
         BRCLR   $01D6,Z,#$02,L1AC44
         ORAA    #$01
 L1AC44:
-        STAA    $0126,Z
+        STAA    >ObdTid53Status,Z
         STE     >PurgeFlow177,Z
         LBRA    L1AD40
 L1AC50:
@@ -16117,7 +16117,7 @@ L1AC64:
         ORAA    #$01
 L1AC84:
         STAA    >PurgeFlow174,Z
-        STAB    $0123,Z
+        STAB    >ObdTid51Result,Z
         LDAB    >Scratch4,Z
         LDAA    >PurgeResultFlags,Z
         ANDA    #$20
@@ -16130,7 +16130,7 @@ L1ACA4:
         STAA    >PurgeResultFlags,Z
         STAB    >PurgeFlow173,Z
         LDE     >Scratch6,Z
-        LDAA    $0126,Z
+        LDAA    >ObdTid53Status,Z
         ANDA    #$20
         LSRA
         ORAA    #$C0
@@ -16138,7 +16138,7 @@ L1ACA4:
         BRCLR   $01D6,Z,#$02,L1ACC4
         ORAA    #$01
 L1ACC4:
-        STAA    $0126,Z
+        STAA    >ObdTid53Status,Z
         STE     >PurgeFlow177,Z
         BRA     L1AD40
 L1ACCE:
@@ -17277,12 +17277,12 @@ L1B8E0:
         LDAB    >CatMonUpSwitchesMin
         SDE
         BHI     L1B906
-        BCLR    $00A6,Z,#$80
-        BSET    $00A6,Z,#$20
+        BCLR    >CatMonResultFlags,Z,#$80
+        BSET    >CatMonResultFlags,Z,#$20
         BRA     L1B90E
 L1B906:
-        BCLR    $00A6,Z,#$20
-        BSET    $00A6,Z,#$80
+        BCLR    >CatMonResultFlags,Z,#$20
+        BSET    >CatMonResultFlags,Z,#$80
 L1B90E:
         BSET    >MonStatusCatBank1,Z,#$48
 L1B912:
@@ -17300,7 +17300,7 @@ L1B92E:
 L1B930:
         STAB    <CatMonResult1,Z
         BSET    >MonStatusCatBank1,Z,#$40
-        BCLR    $00A6,Z,#$A0
+        BCLR    >CatMonResultFlags,Z,#$A0
 L1B93A:
         BRSET   <DiagStatusFlags,Z,#$02,L1B956           ; bit 1: current OBD monitor descriptor condition list at +$0C failed when evaluated (ObdMonitorMain)
         BSET    <CatMonResult1,Z,#$C0
@@ -17315,13 +17315,13 @@ L1B94A:
 L1B956:
         BRCLR   >MonStatusCatBank1,Z,#$40,L1B9A4
         LDAA    $020D,Z
-        STAA    $011D,Z
+        STAA    >ObdTid15Result,Z
         LDAA    >ObdRec16A,Z
         ANDA    #$20
         LSRA
         ORAA    #$C0
         STAA    >ObdRec16A,Z
-        LDAB    $00A6,Z
+        LDAB    >CatMonResultFlags,Z
         BITB    #$20
         BEQ     L1B980
         ORAA    #$20
@@ -17334,7 +17334,7 @@ L1B980:
         LSRA
         ORAA    #$80
         STAA    >ObdTid21Status,Z
-        LDAB    $00A6,Z
+        LDAB    >CatMonResultFlags,Z
         BITB    #$80
         BEQ     L1B9A4
         ORAA    #$20
@@ -17484,12 +17484,12 @@ L1BB1A:
         LDAB    >EgrMonResultMin
         SDE
         BHI     L1BB40
-        BCLR    $00A6,Z,#$40
-        BSET    $00A6,Z,#$10
+        BCLR    >CatMonResultFlags,Z,#$40
+        BSET    >CatMonResultFlags,Z,#$10
         BRA     L1BB48
 L1BB40:
-        BCLR    $00A6,Z,#$10
-        BSET    $00A6,Z,#$40
+        BCLR    >CatMonResultFlags,Z,#$10
+        BSET    >CatMonResultFlags,Z,#$40
 L1BB48:
         BSET    >MonStatusCatBank2,Z,#$48
 L1BB4C:
@@ -17507,7 +17507,7 @@ L1BB68:
 L1BB6A:
         STAB    <CatMonResult2,Z
         BSET    >MonStatusCatBank2,Z,#$40
-        BCLR    $00A6,Z,#$50
+        BCLR    >CatMonResultFlags,Z,#$50
 L1BB74:
         BRSET   <DiagStatusFlags,Z,#$02,L1BB90           ; bit 1: current OBD monitor descriptor condition list at +$0C failed when evaluated (ObdMonitorMain)
         BSET    <CatMonResult2,Z,#$C0
@@ -17522,13 +17522,13 @@ L1BB84:
 L1BB90:
         BRCLR   >MonStatusCatBank2,Z,#$40,L1BBDE
         LDAA    $020F,Z
-        STAA    $011F,Z
+        STAA    >ObdTid35Result,Z
         LDAA    >ObdRec16C,Z
         ANDA    #$20
         LSRA
         ORAA    #$C0
         STAA    >ObdRec16C,Z
-        LDAB    $00A6,Z
+        LDAB    >CatMonResultFlags,Z
         BITB    #$10
         BEQ     L1BBBA
         ORAA    #$20
@@ -17541,7 +17541,7 @@ L1BBBA:
         LSRA
         ORAA    #$80
         STAA    >Obd168,Z
-        LDAB    $00A6,Z
+        LDAB    >CatMonResultFlags,Z
         BITB    #$40
         BEQ     L1BBDE
         ORAA    #$20
@@ -22699,11 +22699,11 @@ L1F2F6:
 L1F310:
         BSET    >Scratch7,Z,#$06
         LDY     #$F166
-        BRSET   $00A6,Z,#$20,L1F418
+        BRSET   >CatMonResultFlags,Z,#$20,L1F418
         LDY     #$F16A
-        BRSET   $00A6,Z,#$10,L1F418
+        BRSET   >CatMonResultFlags,Z,#$10,L1F418
         LDY     #$F164
-        BRSET   $00A6,Z,#$80,L1F418
+        BRSET   >CatMonResultFlags,Z,#$80,L1F418
         LDY     #$F168
         LBRA    L1F418
 L1F33A:
@@ -23875,47 +23875,47 @@ MonitorFlagsClear:
         CLR     <MonStatusFuelSysTooRich1,Z
         CLR     <MonStatusFuelSysTooRich2,Z
         LBSR    ObdRecordFlags
-        BCLR    $00A6,Z,#$F0
-        CLR     $0105,Z
-        CLR     $0104,Z
-        CLR     $0107,Z
-        CLR     $0106,Z
-        CLR     $0109,Z
+        BCLR    >CatMonResultFlags,Z,#$F0
+        CLR     >ObdTid11Result,Z
+        CLR     >ObdTid11Status,Z
+        CLR     >ObdTid13Result,Z
+        CLR     >ObdTid13Status,Z
+        CLR     >ObdTid31Result,Z
         CLR     >EgrFlow16E,Z
-        CLR     $010B,Z
+        CLR     >ObdTid33Result,Z
         CLR     >ObdRec154,Z
-        CLR     $010D,Z
+        CLR     >ObdTid19Result,Z
         CLR     >ObdRec156,Z
-        CLR     $010F,Z
+        CLR     >ObdTid1BResult,Z
         CLR     >ObdRec158,Z
-        CLR     $0111,Z
+        CLR     >ObdTid39Result,Z
         CLR     >ObdRec15A,Z
-        CLR     $0113,Z
+        CLR     >ObdTid3BResult,Z
         CLR     >ObdRec15C,Z
-        CLR     $0115,Z
+        CLR     >ObdTid1AResult,Z
         CLR     >ObdRec15E,Z
-        CLR     $0117,Z
+        CLR     >ObdTid1CResult,Z
         CLR     >ObdRec160,Z
-        CLR     $012C,Z
+        CLR     >ObdTid3AResult,Z
         CLR     >ObdRec162,Z
-        CLR     $012E,Z
+        CLR     >ObdTid3CResult,Z
         CLR     >ObdRec164,Z
         CLR     >ObdTid21Result,Z
         CLR     >ObdTid21Status,Z
         CLR     >ObdTid22Result,Z
         CLR     >Obd168,Z
-        CLR     $011D,Z
+        CLR     >ObdTid15Result,Z
         CLR     >ObdRec16A,Z
-        CLR     $011F,Z
+        CLR     >ObdTid35Result,Z
         CLR     >ObdRec16C,Z
-        CLR     $0121,Z
-        CLR     $0120,Z
-        CLR     $0123,Z
+        CLR     >ObdTid41Result,Z
+        CLR     >ObdTid41Status,Z
+        CLR     >ObdTid51Result,Z
         CLR     >PurgeFlow174,Z
         CLR     >PurgeFlow173,Z
         CLR     >PurgeResultFlags,Z
         CLRW    >PurgeFlow177,Z
-        CLR     $0126,Z
+        CLR     >ObdTid53Status,Z
         CLR     >LdpStrokeResult,Z
         CLR     >LdpResultFlags,Z
         BCLR    <DiagStatusFlags,Z,#$98                  ; bit 7: fault with a MIL request being processed, probably (ObdFaultProcess, cleared by the MIL status reset); bit 4: misfire record taken (MisfireCount), cleared by DiagModeTimer; bit 3: set by ObdMonitorRecords together with ControlFlagsC39 bit 4, cleared there and by MonitorFlagsClear and ObdResetInit; read by MilRequestControl (not MisfireCount, which uses bit 4)

@@ -5781,7 +5781,14 @@ O2MonSensorReadyMin:
         dc.b    $8A,$00,$00,$00
 O2MonSettleCount:
         dc.b    $08                                      ; O2 sensor monitor at idle: settle passes ($0A,Y) before the switch counts are summed
-        dc.b    $00,$0A,$00,$23,$00,$0A,$00,$23
+ObdTid13Limit:
+        dc.b    $00,$0A                                  ; OBD mode 6 test $13: limit sent with ObdTid13Result (word)
+ObdTid11Limit:
+        dc.b    $00,$23                                  ; OBD mode 6 test $11 (JumpTable_18086): limit sent with ObdTid11Result (word)
+ObdTid33Limit:
+        dc.b    $00,$0A                                  ; OBD mode 6 test $33: limit sent with ObdTid33Result (word)
+ObdTid31Limit:
+        dc.b    $00,$23                                  ; OBD mode 6 test $31: limit sent with ObdTid31Result (word)
 O2MonTrimResetMin:
         dc.b    $7F                                      ; O2 sensor monitor at idle: trim size at or above which a bank trim reset is requested (O2ResetFlags)
 O2TrimResetValue2:
