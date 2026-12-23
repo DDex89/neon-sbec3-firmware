@@ -1498,21 +1498,21 @@ FanPwmMain:
         BNE     L11088
 L11046:
         LDAB    #$01
-        STD     $04C8,Z
-        STD     $04CE,Z
-        STD     $04DB,Z
-        CLR     $04D3,Z
-        CLR     $04D4,Z
-        CLR     $04DF,Z
-        CLRW    $04D5,Z
-        CLRW    $04D7,Z
-        CLRW    $04E0,Z
+        STD     >FanCoolantTimer,Z
+        STD     >FanAcTimer,Z
+        STD     >FanBusTempTimer,Z
+        CLR     >FanCoolantSteps,Z
+        CLR     >FanAcSteps,Z
+        CLR     >FanBusTempSteps,Z
+        CLRW    >FanCoolantSlope,Z
+        CLRW    >FanAcSlope,Z
+        CLRW    >FanBusTempSlope,Z
         LDAA    <CoolantTemp,Z
-        STAA    $04CA,Z
+        STAA    >FanCoolantPrev,Z
         LDAA    >AcSensorFiltered,Z
-        STAA    $04D0,Z
+        STAA    >FanAcPrev,Z
         LDAA    >BusTemp,Z
-        STAA    $04DD,Z
+        STAA    >FanBusTempPrev,Z
         CLRB
         JMP     L1161C
 L11088:
@@ -1523,22 +1523,22 @@ L11088:
         LDE     #$6400
         JMP     L111F4
 L110A4:
-        DECW    $04C8,Z
+        DECW    >FanCoolantTimer,Z
         LBNE    L111F8
         LDD     $04C7
-        STD     $04C8,Z
-        LDAB    $04D3,Z
+        STD     >FanCoolantTimer,Z
+        LDAB    >FanCoolantSteps,Z
         INCB
         BNE     L110BE
         LDAB    #$FF
 L110BE:
-        STAB    $04D3,Z
+        STAB    >FanCoolantSteps,Z
         CLRA
         XGDX
         CLRA
         LDAB    <CoolantTemp,Z
         TDE
-        LDAB    $04CA,Z
+        LDAB    >FanCoolantPrev,Z
         SDE
         LBEQ    L111AE
         BPL     L110DE
@@ -1565,9 +1565,9 @@ L110FA:
 L11100:
         LDE     #$7FFF
 L11104:
-        STE     $04D5,Z
+        STE     >FanCoolantSlope,Z
         CLRA
-        STAA    $04D3,Z
+        STAA    >FanCoolantSteps,Z
         LDAB    $04CA
         EMULS
         TSTE
@@ -1637,11 +1637,11 @@ L111A0:
 L111A6:
         LDD     #$007F
 L111AA:
-        STAB    $04CB,Z
+        STAB    >FanCoolantRateTerm,Z
 L111AE:
-        LDAB    $04CB,Z
+        LDAB    >FanCoolantRateTerm,Z
         LDAA    <CoolantTemp,Z
-        STAA    $04CA,Z
+        STAA    >FanCoolantPrev,Z
         TBA
         ADDA    #$80
         LDX     #FanPwmCoolantRate
@@ -1651,7 +1651,7 @@ L111AE:
         ASRD
         ASRD
         TDE
-        LDD     $04C6,Z
+        LDD     >FanCoolantDemand,Z
         TSTE
         BLE     L111E2
         CMPA    $04C3
@@ -1668,7 +1668,7 @@ L111EA:
         BLS     L111F4
         LDE     #$6400
 L111F4:
-        STE     $04C6,Z
+        STE     >FanCoolantDemand,Z
 L111F8:
         CLRE
         BRCLR   >EquipmentFlags,Z,#$80,L11370            ; bit 7: A/C fitted (EquipmentDetect)
@@ -1678,24 +1678,24 @@ L111F8:
 L11210:
         JMP     L11370
 L11214:
-        LDE     $04CC,Z
-        DECW    $04CE,Z
+        LDE     >FanAcDemand,Z
+        DECW    >FanAcTimer,Z
         LBNE    L11374
         LDD     $04DB
-        STD     $04CE,Z
+        STD     >FanAcTimer,Z
         BRCLR   >Options032B,#$80,L11334                 ; bit 7: A/C pressure sensor fitted, not a switch (AcPressureSensor): idle A/C steps, clutch, cut and fan
-        LDAB    $04D4,Z
+        LDAB    >FanAcSteps,Z
         INCB
         BNE     L11238
         LDAB    #$FF
 L11238:
-        STAB    $04D4,Z
+        STAB    >FanAcSteps,Z
         CLRA
         XGDX
         CLRA
         LDAB    >AcSensorFiltered,Z
         TDE
-        LDAB    $04D0,Z
+        LDAB    >FanAcPrev,Z
         SDE
         LBEQ    L1131A
         BPL     L1125A
@@ -1722,9 +1722,9 @@ L11276:
 L1127C:
         LDE     #$7FFF
 L11280:
-        STE     $04D7,Z
+        STE     >FanAcSlope,Z
         CLRA
-        STAA    $04D4,Z
+        STAA    >FanAcSteps,Z
         LDAB    $04DD
         EMULS
         TSTE
@@ -1785,11 +1785,11 @@ L1130C:
 L11312:
         LDD     #$007F
 L11316:
-        STAB    $04D1,Z
+        STAB    >FanAcRateTerm,Z
 L1131A:
-        LDAB    $04D1,Z
+        LDAB    >FanAcRateTerm,Z
         LDAA    >AcSensorFiltered,Z
-        STAA    $04D0,Z
+        STAA    >FanAcPrev,Z
         TBA
         ADDA    #$80
         LDX     #FanPwmAcRate
@@ -1805,7 +1805,7 @@ L11340:
         ASRD
         ASRD
         TDE
-        LDD     $04CC,Z
+        LDD     >FanAcDemand,Z
         TSTE
         BLE     L1135E
         CMPA    $04C3
@@ -1822,28 +1822,28 @@ L11366:
         BLS     L11370
         LDE     #$6400
 L11370:
-        STE     $04CC,Z
+        STE     >FanAcDemand,Z
 L11374:
         CLRE
         BRCLR   >EquipmentFlags,Z,#$20,L114CE            ; bit 5: automatic transmission: set at reset with Options0324 bit 1, or by CcdReceive when the transmission module is seen on the bus
         BRSET   >FaultSet0D,Z,#$01,L114CE                ; bit 0: P1698
-        LDE     $04D9,Z
-        DECW    $04DB,Z
+        LDE     >FanBusTempDemand,Z
+        DECW    >FanBusTempTimer,Z
         LBNE    L114D2
         LDD     $04F4
-        STD     $04DB,Z
-        LDAB    $04DF,Z
+        STD     >FanBusTempTimer,Z
+        LDAB    >FanBusTempSteps,Z
         INCB
         BNE     L113A0
         LDAB    #$FF
 L113A0:
-        STAB    $04DF,Z
+        STAB    >FanBusTempSteps,Z
         CLRA
         XGDX
         LDAB    >BusTemp,Z
         SXT
         TDE
-        LDAB    $04DD,Z
+        LDAB    >FanBusTempPrev,Z
         SXT
         SDE
         LBEQ    L11486
@@ -1871,9 +1871,9 @@ L113E0:
 L113E6:
         LDE     #$7FFF
 L113EA:
-        STE     $04E0,Z
+        STE     >FanBusTempSlope,Z
         CLRA
-        STAA    $04DF,Z
+        STAA    >FanBusTempSteps,Z
         LDAB    $04F6
         EMULS
         TSTE
@@ -1935,11 +1935,11 @@ L11478:
 L1147E:
         LDD     #$007F
 L11482:
-        STAB    $04DE,Z
+        STAB    >FanBusTempRateTerm,Z
 L11486:
-        LDAB    $04DE,Z
+        LDAB    >FanBusTempRateTerm,Z
         LDAA    >BusTemp,Z
-        STAA    $04DD,Z
+        STAA    >FanBusTempPrev,Z
         TBA
         ADDA    #$80
         LDX     #FanPwmBusTempRate
@@ -1949,7 +1949,7 @@ L11486:
         ASRD
         ASRD
         TDE
-        LDD     $04D9,Z
+        LDD     >FanBusTempDemand,Z
         TSTE
         BLE     L114BC
         CMPA    $04C3
@@ -1966,15 +1966,15 @@ L114C4:
         BLS     L114CE
         LDE     #$6400
 L114CE:
-        STE     $04D9,Z
+        STE     >FanBusTempDemand,Z
 L114D2:
-        CPE     $04C6,Z
+        CPE     >FanCoolantDemand,Z
         BHI     L114DC
-        LDE     $04C6,Z
+        LDE     >FanCoolantDemand,Z
 L114DC:
-        CPE     $04CC,Z
+        CPE     >FanAcDemand,Z
         BHI     L114E6
-        LDE     $04CC,Z
+        LDE     >FanAcDemand,Z
 L114E6:
         BRCLR   >FanFlags,Z,#$04,L11506                  ; bit 2: vehicle speed below FanWarmupSpeedMax (FanWarmupState)
         LDAA    $04C3
@@ -1988,7 +1988,7 @@ L114F8:
         LDE     >Scratch2,Z
 L11506:
         TED
-        LDAB    $04C4,Z
+        LDAB    >FanPwmDutyOut,Z
         CMPA    $04C2
         BCC     L1151A
         DECB
@@ -2040,14 +2040,14 @@ L11578:
 L11580:
         TSTB
         BEQ     L11596
-        TST     $04D2,Z
+        TST     >FanHotIdleLatch,Z
         BNE     L115A8
         BSET    <ControlFlagsC33,Z,#$04                  ; bit 2: hot-coolant idle state (cleared with bit 6); read by spark trim, purge test, fan PWM
-        INC     $04D2,Z
+        INC     >FanHotIdleLatch,Z
         JMP     L1167C
 L11596:
         BCLR    <ControlFlagsC33,Z,#$04                  ; bit 2: hot-coolant idle state (cleared with bit 6); read by spark trim, purge test, fan PWM
-        CLR     $04D2,Z
+        CLR     >FanHotIdleLatch,Z
         TSTW    >IoFanPwmB,Z
         BNE     L115D6
         JMP     L1167C
@@ -2060,10 +2060,10 @@ L115A8:
 L115D6:
         TSTB
         BEQ     L115E8
-        LDAA    $04C5,Z
+        LDAA    >FanPwmOffDelay,Z
         BEQ     L115E8
         DECA
-        STAA    $04C5,Z
+        STAA    >FanPwmOffDelay,Z
         LDAB    #$64
 L115E8:
         LDAA    >AcOnTime,Z
@@ -2072,7 +2072,7 @@ L115E8:
         LDAA    >AcSensorFiltered,Z
         CMPA    $04E0
         BCS     L1161C
-        LDAA    $04C4,Z
+        LDAA    >FanPwmDutyOut,Z
         BEQ     L1161C
         CMPB    $04DF
         BCC     L1161C
@@ -2084,10 +2084,10 @@ L11612:
         BRSET   >FanFlags,Z,#$08,L1161C                  ; bit 3: fan idle state: engine idling, idle timer counting (FanIdleState)
         LDAB    $04DF
 L1161C:
-        STAB    $04C4,Z
+        STAB    >FanPwmDutyOut,Z
         BNE     L11642
         LDAA    $04C1
-        STAA    $04C5,Z
+        STAA    >FanPwmOffDelay,Z
         LDD     #$061B
         BRCLR   >Options0326,#$40,L1163A                 ; bit 6: fan output variant (FanPwmMain, FanRelayControl, FanPwmOutputCheck, QspiOutputStatus, SwitchBitsCollect, output tests)
         STD     >IoDriver68,Z

@@ -80,8 +80,11 @@ cross-project documentation audit that stays there.
   the EGR control (EgrCtlFlags, EgrStartDelay, EgrOn/OffEvents, 8 constants; the table ported as
   ResetCoolantFuelInit is EgrStartDelayCoolant on A/B/05269854), the learned knock noise per rpm
   step (KnockLearnedNoise1-4, KnockNoiseInit1-4), the idle rpm monitor counters and constants
-  (Options032C/032E), the thermostat warm-up fail count and the A/C clutch cycle byte.
-  Unnamed RAM left (below $0800): 45 on A, 75 on B, 90 on C, 11 on 05269854.
+  (Options032C/032E), the thermostat warm-up fail count and the A/C clutch cycle byte; on C the
+  three fan PWM channels (coolant, A/C pressure, bus temperature: timer, previous value, steps,
+  slope, rate term, demand) and the duty/off-delay bytes. C $009D-$00A8 (cleared by ObdClearCodes,
+  read for PIDs $B8/$B9) are left for the OBD protocol survey.
+  Unnamed RAM left (below $0800): 45 on A, 75 on B, 69 on C, 11 on 05269854.
 
 ## 05269854 (1996 PL SOHC ATX)
 
