@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Which OBD-II services each image answers (read-only survey, owner request 2026-12-21).
 
-From the generated sources (src/<PN>/bank*.asm) and the ROMs: the request dispatch after the ISO 9141
+From the generated sources (src/<PN>/bank*.asm) and the images tools/build.py rebuilds from them
+(build/<PN>.bin): the request dispatch after the ISO 9141
 header check ($68 $6A, source $F0 or above) or in ObdRequest, the mode 1 and mode 2 PID jump tables
 (a PID whose entry jumps straight to the "not supported" exit counts as not implemented), the PID
 support bytes the image advertises for PID $00 (calibration), the mode 6 TID list and its support
@@ -71,7 +72,7 @@ def tidlist(ins,lab,tname):
         if pairs[s]==(0,0) and all(pairs[s+j][1]==4*j for j in range(len(pairs)-s)): return pairs[s:]
     return []
 def survey(pn):
-    ins,lab=load(pn); rom=open(os.path.join(ROOT,'roms',pn+'.bin'),'rb').read(); modes,default=dispatch(ins,lab)
+    ins,lab=load(pn); rom=open(os.path.join(ROOT,'build',pn+'.bin'),'rb').read(); modes,default=dispatch(ins,lab)   # build/: tools/build.py output, byte-identical to the stock ROM
     S={'modes':sorted(modes),'kline':any(x.startswith('CPD     #$686A') for x in ins),'pci':'PciObdReceive' in lab}
     for md in (1,2):
         name,ents=table(ins,lab,lab[modes[md]],default); first=ins[lab[name]].split()[1]
