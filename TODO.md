@@ -54,7 +54,7 @@ cross-project documentation audit that stays there.
   limits) applied by `tools/xdf.py` (constants rangelow/rangehigh, flags 0xC; tables z min/max, flags 0x30);
   [tunerpro.md](docs/en/tunerpro.md#entry-limits). Option B (fix IacSetTarget so the item can be unlocked)
   is in the ReCore TODO.
-- [ ] Owner check in TunerPro: open a regenerated XDF and try to change IacChargeStep: the value must stay 0.
+- [ ] Low priority (owner, 2026-12-23: not now). Owner check in TunerPro: open a regenerated XDF and try to change IacChargeStep: the value must stay 0.
   If TunerPro lets it change, the range encoding (flags 0x30 with z min/max) needs another variant.
 - [ ] XDF units and limits that match the firmware (owner request 2026-12-23, plan approved). Done for the
   A/B images 04887050, 04887051, 05293013AC, 05293014AC: `tools/xdf_limits.py` follows the readers of every
