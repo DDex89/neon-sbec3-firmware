@@ -1258,5 +1258,19 @@
  "06C8": "FuelFactorPurgeCell",
  "06CA": "FuelFactorPurgeVapor",
  "06D4": "FuelTrimAdjustWeight",
- "06D5": "FieldRampPasses"
+ "06D5": "FieldRampPasses",
+ "000F": "FlexSensorAvg",
+ "003F": "FuelLowMileCount",
+ "018F": "Unread018F",
+ "0278": "Iso9141InitSteps",
+ "0279": "Iso9141InitBits",
+ "0335": "FlexSensorAdcRaw",
+ "033F": "FuelSenderAdcRaw",
+ "0385": "Unread0385",
+ "03C0": "Unread03C0",
+ "058E": "SystemTestWord1",
+ "0590": "SystemTestWord2",
+ "0621": "SparkAdvanceD11Prev",
+ "06D8": "AdcO2UpBank1Snapshot",
+ "06D9": "AdcO2UpBank2Snapshot"
 }

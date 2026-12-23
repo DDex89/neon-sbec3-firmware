@@ -5271,6 +5271,18 @@
    "desc": "LDP circuit check: LdpCircuitCount at or above this is judged",
    "size": 1,
    "category": "EVAP purge"
+  },
+  "3D3F": {
+   "name": "FuelLowSenderMin",
+   "desc": "Fuel level low (FuelLevelProcess): FuelSenderFiltered above this sets VacLeakFlags bit 3",
+   "size": 1,
+   "category": "Sensors"
+  },
+  "3D40": {
+   "name": "FuelLowSenderClear",
+   "desc": "Fuel level low: the flag clears once FuelSenderFiltered is at or below this for two mileage steps (FuelLowMileCount)",
+   "size": 1,
+   "category": "Sensors"
   }
  },
  "special": {

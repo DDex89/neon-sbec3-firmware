@@ -377,5 +377,19 @@
  "0067": "SparkOcTime4",
  "0422": "SurgeSparkPrevInput",
  "0426": "SurgeSparkHold",
- "06A4": "IdleRpmSparkTerm"
+ "06A4": "IdleRpmSparkTerm",
+ "000F": "FlexSensorAvg",
+ "0335": "FlexSensorAdcRaw",
+ "0385": "Unread0385",
+ "06D8": "AdcO2UpBank1Snapshot",
+ "06D9": "AdcO2UpBank2Snapshot",
+ "003F": "FuelLowMileCount",
+ "033F": "FuelSenderAdcRaw",
+ "058E": "SystemTestWord1",
+ "0590": "SystemTestWord2",
+ "0278": "Iso9141InitSteps",
+ "0279": "Iso9141InitBits",
+ "0621": "SparkAdvanceD11Prev",
+ "018F": "Unread018F",
+ "03C0": "Unread03C0"
 }

@@ -366,5 +366,8 @@
  },
  "Options032C": {
   "0": "idle rpm monitor: stable-idle check at the fixed IAC target (IdleRpmStableCount, IdleMonStableCount)"
+ },
+ "VacLeakFlags": {
+  "3": "fuel level low: set by FuelLevelProcess with FuelSenderFiltered above FuelLowSenderMin, cleared after two mileage steps (FuelLowMileCount) at or below FuelLowSenderClear; most monitors (TCC, O2, cam/crank, VSS, MAP, thermostat, WOT lean, idle rpm, switch and brake monitors) wait while it is set"
  }
 }

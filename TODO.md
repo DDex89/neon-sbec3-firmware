@@ -104,9 +104,12 @@ cross-project documentation audit that stays there.
   battery temperature model input, the fuel factor chain (FuelFactorBase/PurgeCell/PurgeVapor), event
   spark hold, field duty ramp (4 times, rpm limit), LDP run state and circuit counter, speed control
   switch bytes, TCC hold and MAP sample, fan after-run timer, surge spark hold, SparkOcTime4 and the
-  checked spark trim pair.
+  checked spark trim pair; the flex sensor average and raw input, the fuel sender raw input, the
+  ISO 9141 init counters, SparkAdvanceD11Prev and the system test words. Bytes only written and never
+  read are named Unread<address>. VacLeakFlags bit 3 on A/B/05269854 is the fuel-level-low flag of
+  FuelLevelProcess (FuelLowSenderMin/Clear, FuelLowMileCount), not the reference's VSS bit.
   Unnamed RAM left (below $0800; distinct addresses the code reaches as $xx,Z or $xxxx,Z with no
-  name, counted by the same script throughout): 34 on A, 65 on B, 108 on C, 29 on 05269854. The
+  name, counted by the same script throughout): 19 on A, 51 on B, 108 on C, 19 on 05269854. The
   earlier figures in this item used a different count and are not comparable.
 
 ## 05269854 (1996 PL SOHC ATX)

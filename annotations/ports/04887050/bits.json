@@ -508,5 +508,11 @@
   "7": "closed loop off: ClosedLoopMain clears the O2 state and the short-term trim",
   "6": "flex-fuel (ethanol) calibration: FlexEthanol and the flex learning are used",
   "0": "idle rpm monitor: stable-idle check at the fixed IAC target (IdleRpmStableCount, IdleMonStableCount)"
+ },
+ "VacLeakFlags": {
+  "4": "vacuum leak confirmed (set with LimpFlags bit 7)",
+  "3": "fuel level low: set by FuelLevelProcess with FuelSenderFiltered above FuelLowSenderMin, cleared after two mileage steps (FuelLowMileCount) at or below FuelLowSenderClear; most monitors (TCC, O2, cam/crank, VSS, MAP, thermostat, WOT lean, idle rpm, switch and brake monitors) wait while it is set",
+  "1": "cam/crank offset to be stored, second kind (CamCrankRelation)",
+  "0": "cam/crank offset to be stored, first kind (CamCrankRelation)"
  }
 }

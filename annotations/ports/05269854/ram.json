@@ -1165,5 +1165,15 @@
  "0063": "SparkTrimCheckedInv",
  "0409": "SurgeSparkPrevInput",
  "040D": "SurgeSparkHold",
- "0696": "IdleRpmSparkTerm"
+ "0696": "IdleRpmSparkTerm",
+ "000F": "FlexSensorAvg",
+ "036B": "Unread036B",
+ "003D": "FuelLowMileCount",
+ "057E": "SystemTestWord1",
+ "0580": "SystemTestWord2",
+ "025E": "Iso9141InitSteps",
+ "025F": "Iso9141InitBits",
+ "0613": "SparkAdvanceD11Prev",
+ "0159": "Unread0159",
+ "03A6": "Unread03A6"
 }

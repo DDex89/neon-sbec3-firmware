@@ -1371,10 +1371,10 @@ L10E36:
         STAB    >BatteryVolts,Z
         LDAB    >RJURR4_L,Z
         STAB    >O2UpBank1Raw,Z
-        STAB    $06D8,Z
+        STAB    >AdcO2UpBank1Snapshot,Z
         LDAB    >RJURR5_L,Z
         STAB    >O2UpBank2Raw,Z
-        STAB    $06D9,Z
+        STAB    >AdcO2UpBank2Snapshot,Z
         LDAB    >RJURR6_L,Z
         STAB    >ThrottleRaw,Z
         LDAB    >RJURR7_L,Z
@@ -1429,13 +1429,13 @@ FuelLevelProcess:
         JSR     Lookup2D
         BPL     L10F0C
         NEGB
-        LDAA    $033F,Z
+        LDAA    >FuelSenderAdcRaw,Z
         SBA
         BCC     L10F14
         CLRA
         BRA     L10F14
 L10F0C:
-        ADDA    $033F,Z
+        ADDA    >FuelSenderAdcRaw,Z
         BCC     L10F14
         LDAA    #$FF
 L10F14:
@@ -1455,13 +1455,13 @@ L10F14:
         JSR     Lookup2D
         BPL     L10F54
         NEGB
-        LDAA    $033F,Z
+        LDAA    >FuelSenderAdcRaw,Z
         SBA
         BCC     L10F5C
         CLRA
         BRA     L10F5C
 L10F54:
-        ADDA    $033F,Z
+        ADDA    >FuelSenderAdcRaw,Z
         BCC     L10F5C
         LDAA    #$FF
 L10F5C:
@@ -1476,24 +1476,24 @@ L10F68:
         BRCLR   >FuelLevelFlags2,Z,#$40,L10FAC           ; bit 6: fuel sender check done for this drive cycle (set by FuelSenderMonitor; it and FuelLevelProcess skip while set); bit 7 in 05293190AC
 L10F7C:
         LDAA    >FuelSenderFiltered,Z
-        CMPA    $3D6A
+        CMPA    >FuelLowSenderMin
         BHI     L10FA2
-        BRCLR   >VacLeakFlags,Z,#$08,L10FB0              ; bit 3: VSS pulse calculation hit a zero step (VssPulseCalc)
-        CMPA    $3D6B
+        BRCLR   >VacLeakFlags,Z,#$08,L10FB0              ; bit 3: fuel level low: set by FuelLevelProcess with FuelSenderFiltered above FuelLowSenderMin, cleared after two mileage steps (FuelLowMileCount) at or below FuelLowSenderClear; most monitors (TCC, O2, cam/crank, VSS, MAP, thermostat, WOT lean, idle rpm, switch and brake monitors) wait while it is set
+        CMPA    >FuelLowSenderClear
         BHI     L10FB4
         BRSET   >FuelLevelFlags2,Z,#$08,L10FAC           ; bit 3: filtered fuel sender value available (FuelLevelProcess)
-        LDAA    $003F,Z
+        LDAA    >FuelLowMileCount,Z
         CMPA    #$02
         BCC     L10FAC
         BRA     L10FB4
 L10FA2:
-        BSET    <VacLeakFlags,Z,#$08                     ; bit 3: VSS pulse calculation hit a zero step (VssPulseCalc)
+        BSET    <VacLeakFlags,Z,#$08                     ; bit 3: fuel level low: set by FuelLevelProcess with FuelSenderFiltered above FuelLowSenderMin, cleared after two mileage steps (FuelLowMileCount) at or below FuelLowSenderClear; most monitors (TCC, O2, cam/crank, VSS, MAP, thermostat, WOT lean, idle rpm, switch and brake monitors) wait while it is set
         BSET    >FuelLevelFlags2,Z,#$08                  ; bit 3: filtered fuel sender value available (FuelLevelProcess)
         BRA     L10FB0
 L10FAC:
-        BCLR    <VacLeakFlags,Z,#$08                     ; bit 3: VSS pulse calculation hit a zero step (VssPulseCalc)
+        BCLR    <VacLeakFlags,Z,#$08                     ; bit 3: fuel level low: set by FuelLevelProcess with FuelSenderFiltered above FuelLowSenderMin, cleared after two mileage steps (FuelLowMileCount) at or below FuelLowSenderClear; most monitors (TCC, O2, cam/crank, VSS, MAP, thermostat, WOT lean, idle rpm, switch and brake monitors) wait while it is set
 L10FB0:
-        CLR     $003F,Z
+        CLR     >FuelLowMileCount,Z
 L10FB4:
         RTS
 
@@ -1641,14 +1641,14 @@ L1111E:
         CMPA    #$0F
         BCC     L11152
         BRCLR   >FlexStartFlags,Z,#$04,L1120A            ; bit 2: power-down tasks running (CheckPowerDown)
-        LDAA    $0335,Z
+        LDAA    >FlexSensorAdcRaw,Z
         CMPA    #$EC
         LBCC    L1120A
         CMPA    #$DA
         LBCS    L1120A
-        ADDA    $0F,Z
+        ADDA    <FlexSensorAvg,Z
         RORA
-        STAA    $0F,Z
+        STAA    <FlexSensorAvg,Z
         BCLR    <FlexStartFlags,Z,#$03                   ; bit 1: cleared when the flex sensor start value is averaged (FlexSensorCheck); bit 0: cleared when the flex sensor start value is averaged (FlexSensorCheck)
         JMP     L1120A
 L11152:
@@ -1664,9 +1664,9 @@ L11152:
         JMP     L111FC
 L11172:
         CLRA
-        LDAB    $0F,Z
+        LDAB    <FlexSensorAvg,Z
         XGDX
-        LDAA    $0335,Z
+        LDAA    >FlexSensorAdcRaw,Z
         LDAB    #$E3
         MUL
         IDIV
@@ -2441,7 +2441,7 @@ L11986:
         BCLR    >ThrottleState,Z,#$04
         BRA     L119DC
 L1199C:
-        BRSET   >VacLeakFlags,Z,#$08,L119DC              ; bit 3: VSS pulse calculation hit a zero step (VssPulseCalc)
+        BRSET   >VacLeakFlags,Z,#$08,L119DC              ; bit 3: fuel level low: set by FuelLevelProcess with FuelSenderFiltered above FuelLowSenderMin, cleared after two mileage steps (FuelLowMileCount) at or below FuelLowSenderClear; most monitors (TCC, O2, cam/crank, VSS, MAP, thermostat, WOT lean, idle rpm, switch and brake monitors) wait while it is set
         BRSET   >FuelLevelFlags2,Z,#$02,L119DC           ; bit 1: barometric pressure at or below $B5, high altitude (set and cleared by BaroUpdate); the throttle, TCC, idle rpm, brake switch, MAP sensor and P/N or power steering switch monitors skip while set
 L119A8:
         LDE     $0002,X
@@ -2819,7 +2819,7 @@ L11D78:
         BSET    >TMSK2,Z,#$10                            ; bit 4: PAII: pulse accumulator input interrupt enable
         CLR     >CrankFlags2,Z
         CLRW    >HighRpmTimer,Z
-        CLR     $03C0,Z
+        CLR     >Unread03C0,Z
         LDAA    #$74
         LDAB    >Options031D
         BITB    #$60
@@ -2877,7 +2877,7 @@ L11E5C:
         CLR     >IdleRpmStableCount,Z
         CLR     >PspSwitch668,Z
         CLR     >CoolantWarmupFailCount,Z
-        CLR     $018F,Z
+        CLR     >Unread018F,Z
         CLRW    >CatMonTime1,Z
         CLRW    >CatMonTime2,Z
         CLRW    >CatMonUpSwitches1,Z
@@ -3129,8 +3129,8 @@ SriMileageStore:
         BRCLR   >SystemFlags00A,Z,#$08,L120F0            ; bit 3: fuel sender reading taken at shutdown (FuelSenderMonitor); SriMileageStore reads it
         INC     <FuelSenderFuelUsed,Z
 L120F0:
-        BRCLR   >VacLeakFlags,Z,#$08,L120FA              ; bit 3: VSS pulse calculation hit a zero step (VssPulseCalc)
-        INC     $003F,Z
+        BRCLR   >VacLeakFlags,Z,#$08,L120FA              ; bit 3: fuel level low: set by FuelLevelProcess with FuelSenderFiltered above FuelLowSenderMin, cleared after two mileage steps (FuelLowMileCount) at or below FuelLowSenderClear; most monitors (TCC, O2, cam/crank, VSS, MAP, thermostat, WOT lean, idle rpm, switch and brake monitors) wait while it is set
+        INC     >FuelLowMileCount,Z
 L120FA:
         BRSET   >FaultSet07,Z,#$01,L12160                ; bit 0: P1697
         TZX
@@ -5559,7 +5559,7 @@ TccMonitor:
         LDAA    >BatteryVolts2,Z
         CMPA    $299E
         LBCS    L13D30
-        BRSET   >VacLeakFlags,Z,#$08,L13D30              ; bit 3: VSS pulse calculation hit a zero step (VssPulseCalc)
+        BRSET   >VacLeakFlags,Z,#$08,L13D30              ; bit 3: fuel level low: set by FuelLevelProcess with FuelSenderFiltered above FuelLowSenderMin, cleared after two mileage steps (FuelLowMileCount) at or below FuelLowSenderClear; most monitors (TCC, O2, cam/crank, VSS, MAP, thermostat, WOT lean, idle rpm, switch and brake monitors) wait while it is set
         BRSET   >FuelLevelFlags2,Z,#$02,L13D30           ; bit 1: barometric pressure at or below $B5, high altitude (set and cleared by BaroUpdate); the throttle, TCC, idle rpm, brake switch, MAP sensor and P/N or power steering switch monitors skip while set
         BRSET   >ControlFlags943,Z,#$20,L13CE8           ; bit 5: torque converter lock-up state, as bit 7 in 05293190AC: TccLockupControl sets and tests it and reads the apply tables (TccApplyThrottleMax/Min) while set, the hold tables while clear; FanOutputControl also sets and clears it
         BRCLR   >TccMapDropFlags,Z,#$20,L13C64
@@ -8832,8 +8832,8 @@ L15E6A:
 L15E6E:
         CLR     >SystemTestMode,Z
         CLR     >SystemTestValue,Z
-        CLRW    $058E,Z
-        CLRW    $0590,Z
+        CLRW    >SystemTestWord1,Z
+        CLRW    >SystemTestWord2,Z
         LDAA    #$FF
         STAA    >InjectorKillCyl1,Z
         STAA    >InjectorKillCyl2,Z
@@ -11287,7 +11287,7 @@ L177D2:
         BRSET   >IoInputs0,Z,#$08,L17824                 ; bit 3: key off, probably: the monitors skip while it is set and CheckPowerDown starts the power-down path
         BRSET   >IoStatus0B,Z,#$20,L177F8                ; bit 5: SCI line status, probably (SciPitService)
         LDAA    #$05
-        STAA    $0278,Z
+        STAA    >Iso9141InitSteps,Z
         LDAA    #$01
         STAA    >Iso9141StepTimer,Z
         INC     >SciTimer,Z
@@ -11312,16 +11312,16 @@ L17826:
         DEC     >Iso9141StepTimer,Z
         BNE     L17864
         BRSET   >IoStatus0B,Z,#$20,L1783E                ; bit 5: SCI line status, probably (SciPitService)
-        TST     $0278,Z
+        TST     >Iso9141InitSteps,Z
         BEQ     L1785E
-        DEC     $0278,Z
+        DEC     >Iso9141InitSteps,Z
         BRA     L1785E
 L1783E:
-        TST     $0278,Z
+        TST     >Iso9141InitSteps,Z
         BNE     L1785A
         LDAA    #$06
-        STAA    $0278,Z
-        CLR     $0279,Z
+        STAA    >Iso9141InitSteps,Z
+        CLR     >Iso9141InitBits,Z
         LDAA    #$26
         STAA    >Iso9141StepTimer,Z
         INC     >SciTimer,Z
@@ -11337,14 +11337,14 @@ L17866:
         DEC     >Iso9141StepTimer,Z
         BNE     L178A0
         BRCLR   >IoStatus0B,Z,#$20,L17876                ; bit 5: SCI line status, probably (SciPitService)
-        INC     $0279,Z
+        INC     >Iso9141InitBits,Z
 L17876:
-        DEC     $0278,Z
+        DEC     >Iso9141InitSteps,Z
         BNE     L1789A
-        LDAA    $0279,Z
+        LDAA    >Iso9141InitBits,Z
         CMPA    #$04
         BCS     L17894
-        CLRW    $0279,Z
+        CLRW    >Iso9141InitBits,Z
         CLR     >ObdTxPid,Z
         INC     >SciTimer,Z
         LDAA    #$5C
@@ -11362,7 +11362,7 @@ L178A2:
         DEC     >Iso9141StepTimer,Z
         LBNE    L17934
         BRCLR   >IoStatus0B,Z,#$20,L178B4                ; bit 5: SCI line status, probably (SciPitService)
-        INC     $0279,Z
+        INC     >Iso9141InitBits,Z
 L178B4:
         INC     >SciObdState,Z
         LDAA    >SciObdState,Z
@@ -11372,7 +11372,7 @@ L178B4:
         LDAA    >ObdTxPid,Z
         CMPA    #$08
         BHI     L178EA
-        LDAB    $0279,Z
+        LDAB    >Iso9141InitBits,Z
         CMPB    #$02
         BCC     L178DA
         ORP     #$0100
@@ -11381,11 +11381,11 @@ L178DA:
         ANDP    #$FEFF
 L178DE:
         ROR     >ObdTxHeader,Z
-        CLRW    $0279,Z
+        CLRW    >Iso9141InitBits,Z
         LDAA    #$6C
         BRA     L17930
 L178EA:
-        LDAB    $0279,Z
+        LDAB    >Iso9141InitBits,Z
         CMPB    #$01
         BHI     L17928
         LDAA    >ObdTxHeader,Z
@@ -12644,7 +12644,7 @@ L18678:
         LDD     #$486B
         STD     >ObdTxHeader,Z
         LDAA    #$40
-        STAA    $0279,Z
+        STAA    >Iso9141InitBits,Z
         LDE     #$0276
         CLRA
         LDAB    >ObdRequestIndex,Z
@@ -13895,7 +13895,7 @@ L194C4:
 L194D4:
         LDAB    #$1C
         STAB    >CcdTxId,Z
-        LDAA    $033F,Z
+        LDAA    >FuelSenderAdcRaw,Z
         CLRB
 L194E0:
         RTS
@@ -16867,7 +16867,7 @@ L1B458:
         STAB    >O2DownRichFails,Z
         CMPB    >O2DownRichFailCount
         BCS     L1B498
-        BRSET   >VacLeakFlags,Z,#$08,L1B48E              ; bit 3: VSS pulse calculation hit a zero step (VssPulseCalc)
+        BRSET   >VacLeakFlags,Z,#$08,L1B48E              ; bit 3: fuel level low: set by FuelLevelProcess with FuelSenderFiltered above FuelLowSenderMin, cleared after two mileage steps (FuelLowMileCount) at or below FuelLowSenderClear; most monitors (TCC, O2, cam/crank, VSS, MAP, thermostat, WOT lean, idle rpm, switch and brake monitors) wait while it is set
         LDY     #$3940
         JSR     ReportFault
 L1B48E:
@@ -16906,7 +16906,7 @@ L1B4CE:
         STAB    >O2DownLeanFails,Z
         CMPB    >O2DownLeanFailCount
         BCS     L1B50C
-        BRSET   >VacLeakFlags,Z,#$08,L1B502              ; bit 3: VSS pulse calculation hit a zero step (VssPulseCalc)
+        BRSET   >VacLeakFlags,Z,#$08,L1B502              ; bit 3: fuel level low: set by FuelLevelProcess with FuelSenderFiltered above FuelLowSenderMin, cleared after two mileage steps (FuelLowMileCount) at or below FuelLowSenderClear; most monitors (TCC, O2, cam/crank, VSS, MAP, thermostat, WOT lean, idle rpm, switch and brake monitors) wait while it is set
         LDY     #$3940
         JSR     ReportFault
 L1B502:
@@ -19585,7 +19585,7 @@ L1D160:
         BCC     L1D17A
         BRA     L1D188
 L1D166:
-        BRSET   <VacLeakFlags,Z,#$08,L1D188              ; bit 3: VSS pulse calculation hit a zero step (VssPulseCalc)
+        BRSET   <VacLeakFlags,Z,#$08,L1D188              ; bit 3: fuel level low: set by FuelLevelProcess with FuelSenderFiltered above FuelLowSenderMin, cleared after two mileage steps (FuelLowMileCount) at or below FuelLowSenderClear; most monitors (TCC, O2, cam/crank, VSS, MAP, thermostat, WOT lean, idle rpm, switch and brake monitors) wait while it is set
         LDAA    >CamWindowCount,Z
         LDAB    >CylinderCount
         CMPB    #$04
@@ -19639,7 +19639,7 @@ L1D1F6:
         STAA    >Vss65D,Z
         CMPA    >VssCheckCount
         BLS     L1D228
-        BRSET   >VacLeakFlags,Z,#$08,L1D228              ; bit 3: VSS pulse calculation hit a zero step (VssPulseCalc)
+        BRSET   >VacLeakFlags,Z,#$08,L1D228              ; bit 3: fuel level low: set by FuelLevelProcess with FuelSenderFiltered above FuelLowSenderMin, cleared after two mileage steps (FuelLowMileCount) at or below FuelLowSenderClear; most monitors (TCC, O2, cam/crank, VSS, MAP, thermostat, WOT lean, idle rpm, switch and brake monitors) wait while it is set
         BRSET   >FuelLevelFlags2,Z,#$02,L1D228           ; bit 1: barometric pressure at or below $B5, high altitude (set and cleared by BaroUpdate); the throttle, TCC, idle rpm, brake switch, MAP sensor and P/N or power steering switch monitors skip while set
         BRSET   >FaultSet05,Z,#$08,L1D228                ; bit 3: P0500
         LDY     #$368E
@@ -19873,7 +19873,7 @@ L1D452:
 L1D468:
         CMPA    $01,X
         BCC     L1D480
-        BRSET   >VacLeakFlags,Z,#$08,L1D480              ; bit 3: VSS pulse calculation hit a zero step (VssPulseCalc)
+        BRSET   >VacLeakFlags,Z,#$08,L1D480              ; bit 3: fuel level low: set by FuelLevelProcess with FuelSenderFiltered above FuelLowSenderMin, cleared after two mileage steps (FuelLowMileCount) at or below FuelLowSenderClear; most monitors (TCC, O2, cam/crank, VSS, MAP, thermostat, WOT lean, idle rpm, switch and brake monitors) wait while it is set
         BRSET   >FuelLevelFlags2,Z,#$02,L1D480           ; bit 1: barometric pressure at or below $B5, high altitude (set and cleared by BaroUpdate); the throttle, TCC, idle rpm, brake switch, MAP sensor and P/N or power steering switch monitors skip while set
         LDY     #$36B6
         JSR     ReportFault
@@ -19971,7 +19971,7 @@ L1D560:
         LDAA    >MonSpeedCounter,Z
         CMPA    $3DF2
         BNE     L1D590
-        BRSET   >VacLeakFlags,Z,#$08,L1D598              ; bit 3: VSS pulse calculation hit a zero step (VssPulseCalc)
+        BRSET   >VacLeakFlags,Z,#$08,L1D598              ; bit 3: fuel level low: set by FuelLevelProcess with FuelSenderFiltered above FuelLowSenderMin, cleared after two mileage steps (FuelLowMileCount) at or below FuelLowSenderClear; most monitors (TCC, O2, cam/crank, VSS, MAP, thermostat, WOT lean, idle rpm, switch and brake monitors) wait while it is set
         LDY     #$367A
         JSR     ReportFault
         BCC     L1D598
@@ -20315,7 +20315,7 @@ L1D958:
 L1D95E:
         BSET    >DecelLeanFlags,Z,#$80                   ; bit 7: WOT lean condition counted (WotLeanMonitor); closed loop and O2 activity read it
         BRSET   >FaultSet11,Z,#$08,L1D978                ; bit 3: P1298
-        BRSET   >VacLeakFlags,Z,#$08,L1D978              ; bit 3: VSS pulse calculation hit a zero step (VssPulseCalc)
+        BRSET   >VacLeakFlags,Z,#$08,L1D978              ; bit 3: fuel level low: set by FuelLevelProcess with FuelSenderFiltered above FuelLowSenderMin, cleared after two mileage steps (FuelLowMileCount) at or below FuelLowSenderClear; most monitors (TCC, O2, cam/crank, VSS, MAP, thermostat, WOT lean, idle rpm, switch and brake monitors) wait while it is set
         LDY     #$3A4E
         JSR     ReportFault
         BRA     L1D97E
@@ -20405,7 +20405,7 @@ L1DA32:
         STAA    >IdleRpmStableCount,Z
         BRA     L1DA74
 L1DA54:
-        BRSET   >VacLeakFlags,Z,#$08,L1DA70              ; bit 3: VSS pulse calculation hit a zero step (VssPulseCalc)
+        BRSET   >VacLeakFlags,Z,#$08,L1DA70              ; bit 3: fuel level low: set by FuelLevelProcess with FuelSenderFiltered above FuelLowSenderMin, cleared after two mileage steps (FuelLowMileCount) at or below FuelLowSenderClear; most monitors (TCC, O2, cam/crank, VSS, MAP, thermostat, WOT lean, idle rpm, switch and brake monitors) wait while it is set
         BRSET   >FuelLevelFlags2,Z,#$02,L1DA70           ; bit 1: barometric pressure at or below $B5, high altitude (set and cleared by BaroUpdate); the throttle, TCC, idle rpm, brake switch, MAP sensor and P/N or power steering switch monitors skip while set
         BRSET   >FuelLevelFlags2,Z,#$04,L1DA70           ; bit 2: battery temperature below $79 at reset (set by Reset); IdleRpmMonitor does not report while set
         LDY     #$3A94
@@ -20479,7 +20479,7 @@ L1DB1C:
 CamCrankRelation:
         BRSET   >ThrottleState,Z,#$40,L1DBBA             ; bit 6: wide-open throttle (DetectWot)
         BRCLR   >EngineStateFlags,Z,#$80,L1DBBA          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
-        BRSET   >VacLeakFlags,Z,#$08,L1DBBA              ; bit 3: VSS pulse calculation hit a zero step (VssPulseCalc)
+        BRSET   >VacLeakFlags,Z,#$08,L1DBBA              ; bit 3: fuel level low: set by FuelLevelProcess with FuelSenderFiltered above FuelLowSenderMin, cleared after two mileage steps (FuelLowMileCount) at or below FuelLowSenderClear; most monitors (TCC, O2, cam/crank, VSS, MAP, thermostat, WOT lean, idle rpm, switch and brake monitors) wait while it is set
         LDAA    >RefPeriod,Z
         LBNE    L1DBBA
         LDAA    >EngineRpm,Z
@@ -20593,7 +20593,7 @@ PnSwitchMonitor:
         BRSET   >EngineStateFlags,Z,#$80,L1DCBE          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
         BRSET   >CamCrankFlags,Z,#$80,L1DCCC             ; bit 7: park/neutral switch monitor done this drive cycle (PnSwitchMonitor)
         BRCLR   >SwitchInputs2,Z,#$20,L1DCCC             ; bit 5: park/neutral switch (gear state, starter cut, park/neutral monitor)
-        BRSET   >VacLeakFlags,Z,#$08,L1DCC8              ; bit 3: VSS pulse calculation hit a zero step (VssPulseCalc)
+        BRSET   >VacLeakFlags,Z,#$08,L1DCC8              ; bit 3: fuel level low: set by FuelLevelProcess with FuelSenderFiltered above FuelLowSenderMin, cleared after two mileage steps (FuelLowMileCount) at or below FuelLowSenderClear; most monitors (TCC, O2, cam/crank, VSS, MAP, thermostat, WOT lean, idle rpm, switch and brake monitors) wait while it is set
         BRSET   >FuelLevelFlags2,Z,#$02,L1DCC8           ; bit 1: barometric pressure at or below $B5, high altitude (set and cleared by BaroUpdate); the throttle, TCC, idle rpm, brake switch, MAP sensor and P/N or power steering switch monitors skip while set
         BRSET   >SystemFlags00A,Z,#$20,L1DCCC            ; bit 5: power-down EEPROM work running (CheckPowerDown); MapKeyOnCheck and PnSwitchMonitor read it
         CLRA
@@ -20624,7 +20624,7 @@ PnSwitchMonitor2:
         BRCLR   >Options032D,#$40,L1DD4E                 ; bit 6: park/neutral switch monitor on (PnSwitchMonitor, PnSwitchMonitor2); set in 05293014AC (automatic)
         BRSET   >Options0325,#$20,L1DD4E                 ; bit 5: manual transmission: the gear state, park/neutral and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, IdleRpmTarget and others); set in 05293013AC
         BRCLR   >EngineStateFlags,Z,#$80,L1DD4E          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
-        BRSET   >VacLeakFlags,Z,#$08,L1DD4E              ; bit 3: VSS pulse calculation hit a zero step (VssPulseCalc)
+        BRSET   >VacLeakFlags,Z,#$08,L1DD4E              ; bit 3: fuel level low: set by FuelLevelProcess with FuelSenderFiltered above FuelLowSenderMin, cleared after two mileage steps (FuelLowMileCount) at or below FuelLowSenderClear; most monitors (TCC, O2, cam/crank, VSS, MAP, thermostat, WOT lean, idle rpm, switch and brake monitors) wait while it is set
         BRSET   >FuelLevelFlags2,Z,#$02,L1DD4E           ; bit 1: barometric pressure at or below $B5, high altitude (set and cleared by BaroUpdate); the throttle, TCC, idle rpm, brake switch, MAP sensor and P/N or power steering switch monitors skip while set
         CLRA
         BRSET   >SwitchInputs2,Z,#$20,L1DD4A             ; bit 5: park/neutral switch (gear state, starter cut, park/neutral monitor)
@@ -20742,7 +20742,7 @@ PspSwitchMonitor:
         INCB
         CMPB    $25D8
         BCS     L1DE44
-        BRSET   >VacLeakFlags,Z,#$08,L1DE3C              ; bit 3: VSS pulse calculation hit a zero step (VssPulseCalc)
+        BRSET   >VacLeakFlags,Z,#$08,L1DE3C              ; bit 3: fuel level low: set by FuelLevelProcess with FuelSenderFiltered above FuelLowSenderMin, cleared after two mileage steps (FuelLowMileCount) at or below FuelLowSenderClear; most monitors (TCC, O2, cam/crank, VSS, MAP, thermostat, WOT lean, idle rpm, switch and brake monitors) wait while it is set
         BRSET   >FuelLevelFlags2,Z,#$02,L1DE3C           ; bit 1: barometric pressure at or below $B5, high altitude (set and cleared by BaroUpdate); the throttle, TCC, idle rpm, brake switch, MAP sensor and P/N or power steering switch monitors skip while set
         LDY     #$39AE
         JSR     ReportFault
@@ -20886,7 +20886,7 @@ L1DF80:
         BEQ     L1DFB6
         CPE     #$0531
         BEQ     L1DFB6
-        BRSET   >VacLeakFlags,Z,#$08,L1DFBC              ; bit 3: VSS pulse calculation hit a zero step (VssPulseCalc)
+        BRSET   >VacLeakFlags,Z,#$08,L1DFBC              ; bit 3: fuel level low: set by FuelLevelProcess with FuelSenderFiltered above FuelLowSenderMin, cleared after two mileage steps (FuelLowMileCount) at or below FuelLowSenderClear; most monitors (TCC, O2, cam/crank, VSS, MAP, thermostat, WOT lean, idle rpm, switch and brake monitors) wait while it is set
 L1DFB6:
         LDY     $04,X
         JSR     ReportFault
@@ -20968,7 +20968,7 @@ L1E070:
         LDAA    >CamCrankFaultCounter,Z
         CMPA    $247B
         BCS     L1E096
-        BRSET   >VacLeakFlags,Z,#$08,L1E096              ; bit 3: VSS pulse calculation hit a zero step (VssPulseCalc)
+        BRSET   >VacLeakFlags,Z,#$08,L1E096              ; bit 3: fuel level low: set by FuelLevelProcess with FuelSenderFiltered above FuelLowSenderMin, cleared after two mileage steps (FuelLowMileCount) at or below FuelLowSenderClear; most monitors (TCC, O2, cam/crank, VSS, MAP, thermostat, WOT lean, idle rpm, switch and brake monitors) wait while it is set
         LDY     #$3B52
         JSR     ReportFault
         BCC     L1E096
@@ -21089,7 +21089,7 @@ BrakeSwitchMonitor:
         LBNE    L1E2AE
         BRCLR   >EngineStateFlags,Z,#$80,L1E2AE          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
         BRCLR   >DriveFlags,Z,#$20,L1E2AE                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
-        BRSET   >VacLeakFlags,Z,#$08,L1E2AE              ; bit 3: VSS pulse calculation hit a zero step (VssPulseCalc)
+        BRSET   >VacLeakFlags,Z,#$08,L1E2AE              ; bit 3: fuel level low: set by FuelLevelProcess with FuelSenderFiltered above FuelLowSenderMin, cleared after two mileage steps (FuelLowMileCount) at or below FuelLowSenderClear; most monitors (TCC, O2, cam/crank, VSS, MAP, thermostat, WOT lean, idle rpm, switch and brake monitors) wait while it is set
         BRSET   >FuelLevelFlags2,Z,#$02,L1E2AE           ; bit 1: barometric pressure at or below $B5, high altitude (set and cleared by BaroUpdate); the throttle, TCC, idle rpm, brake switch, MAP sensor and P/N or power steering switch monitors skip while set
         BRSET   >SwitchInputs,Z,#$01,L1E236              ; bit 0: brake switch (BrakeSwitchMonitor, idle, speed damping, purge test)
         LDAA    >VehicleSpeed,Z

@@ -28,6 +28,7 @@ IacPosition      equ $000B        ; $F800B
 IacBaroRef       equ $000C        ; $F800C
 Baro             equ $000D        ; $F800D
 FlexEthanol      equ $000E        ; $F800E
+FlexSensorAvg    equ $000F        ; $F800F
 CamCrankSyncCount equ $0010        ; $F8010
 EquipmentFlags   equ $0011        ; $F8011
 ;                 bit 7: A/C fitted (EquipmentDetect)
@@ -62,7 +63,7 @@ FlexStartFlags   equ $0036        ; $F8036
 ;                 bit 0: cleared when the flex sensor start value is averaged (FlexSensorCheck)
 VacLeakFlags     equ $0037        ; $F8037
 ;                 bit 4: vacuum leak confirmed (set with LimpFlags bit 7)
-;                 bit 3: VSS pulse calculation hit a zero step (VssPulseCalc)
+;                 bit 3: fuel level low: set by FuelLevelProcess with FuelSenderFiltered above FuelLowSenderMin, cleared after two mileage steps (FuelLowMileCount) at or below FuelLowSenderClear; most monitors (TCC, O2, cam/crank, VSS, MAP, thermostat, WOT lean, idle rpm, switch and brake monitors) wait while it is set
 ;                 bit 1: cam/crank offset to be stored, second kind (CamCrankRelation)
 ;                 bit 0: cam/crank offset to be stored, first kind (CamCrankRelation)
 IacStepper054    equ $0038        ; $F8038
@@ -72,6 +73,7 @@ BattTempModelValue equ $003B        ; $F803B
 FuelSender11E    equ $003C        ; $F803C
 FuelSenderFuelUsed equ $003D        ; $F803D
 FuelSenderShutdown equ $003E        ; $F803E
+FuelLowMileCount equ $003F        ; $F803F
 PurgeCellTrim1   equ $004E        ; $F804E
 PurgeCellTrim2   equ $004F        ; $F804F
 PurgeCellTrim3   equ $0050        ; $F8050
@@ -615,6 +617,7 @@ IdleRpmErrorCount equ $018A        ; $F818A
 IdleRpmStableCount equ $018B        ; $F818B
 IdleDropRpmRef   equ $018C        ; $F818C
 CoolantWarmupFailCount equ $018E        ; $F818E
+Unread018F       equ $018F        ; $F818F
 PspSwitch668     equ $0190        ; $F8190
 AcOnTime         equ $0192        ; $F8192
 O2InactiveTimer  equ $0193        ; $F8193
@@ -865,6 +868,8 @@ ObdA3A           equ $0273        ; $F8273
 ObdRequestIndex  equ $0275        ; $F8275
 SciObdByte       equ $0276        ; $F8276
 ObdTxHeader      equ $0277        ; $F8277
+Iso9141InitSteps equ $0278        ; $F8278
+Iso9141InitBits  equ $0279        ; $F8279
 SciObdState      equ $027A        ; $F827A
 ObdTxPid         equ $027B        ; $F827B
 ObdResponse      equ $027C        ; $F827C
@@ -1055,6 +1060,7 @@ ThrottleRaw      equ $0331        ; $F8331
 ThrottleAboveClosed equ $0332        ; $F8332
 ThrottlePrevRaw  equ $0333        ; $F8333
 ThrottleDelta    equ $0334        ; $F8334
+FlexSensorAdcRaw equ $0335        ; $F8335
 ThrottleState    equ $0336        ; $F8336
 ;                 bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
 ;                 bit 6: wide-open throttle (DetectWot)
@@ -1068,6 +1074,7 @@ KnockSignal      equ $0339        ; $F8339
 KnockThresholdNow equ $033A        ; $F833A
 ManifoldVacuum   equ $033B        ; $F833B
 ReadAnalogA4B    equ $033E        ; $F833E
+FuelSenderAdcRaw equ $033F        ; $F833F
 MapLast          equ $0343        ; $F8343
 Map              equ $0345        ; $F8345
 MapFilterCoef    equ $0346        ; $F8346
@@ -1119,6 +1126,7 @@ RefPeriodLow     equ $037E        ; $F837E
 CrankAC0         equ $0380        ; $F8380
 CrankPeriodPrev  equ $0382        ; $F8382
 VssBusValue2     equ $0384        ; $F8384
+Unread0385       equ $0385        ; $F8385
 BattTempModelAcc equ $0386        ; $F8386
 KnockMapThreshold equ $0388        ; $F8388
 KnockNoiseFilterWeight equ $0389        ; $F8389
@@ -1210,6 +1218,7 @@ BusTempFlags     equ $03BF        ; $F83BF
 ;                 bit 2: gear idle steps pending with the fan (FanRelayControl)
 ;                 bit 1: not used in family B: no instruction sets, clears or tests it (in 05293190AC: fan PWM running (FanPwmMain))
 ;                 bit 0: not used in family B: no instruction sets, clears or tests it (in 05293190AC: bus temperature high: above BusTempLatchOn, off below BusTempLatchOff (BusTempFlag))
+Unread03C0       equ $03C0        ; $F83C0
 CalcEngineC4B    equ $03C2        ; $F83C2
 Lookup2DC56      equ $03C4        ; $F83C4
 SciSecurityC59   equ $03C6        ; $F83C6
@@ -1696,6 +1705,8 @@ MapTps805        equ $0586        ; $F8586
 FlexFuelFactor   equ $0588        ; $F8588
 FuelPulseBank1   equ $058A        ; $F858A
 FuelPulseBank2   equ $058C        ; $F858C
+SystemTestWord1  equ $058E        ; $F858E
+SystemTestWord2  equ $0590        ; $F8590
 DecelLeanTimeFactor equ $0592        ; $F8592
 DecelLeanFuel    equ $0593        ; $F8593
 DecelLeanTimer   equ $0594        ; $F8594
@@ -1816,6 +1827,7 @@ SparkTermSpeed   equ $061D        ; $F861D
 SparkValueD0F    equ $061E        ; $F861E
 SparkTermTipIn   equ $061F        ; $F861F
 SparkAdvanceD11  equ $0620        ; $F8620
+SparkAdvanceD11Prev equ $0621        ; $F8621
 TipInSteps       equ $0622        ; $F8622
 ThrottleRise     equ $0623        ; $F8623
 AfterStartSparkPass equ $0624        ; $F8624
@@ -2017,6 +2029,8 @@ CatMonUpLow2     equ $06D3        ; $F86D3
 FuelTrimAdjustWeight equ $06D4        ; $F86D4
 FieldRampPasses  equ $06D5        ; $F86D5
 IacKickTimer     equ $06D7        ; $F86D7
+AdcO2UpBank1Snapshot equ $06D8        ; $F86D8
+AdcO2UpBank2Snapshot equ $06D9        ; $F86D9
 PurgeTestRampAtCheck equ $06DA        ; $F86DA
 IdleMapLearnedFilt equ $06DB        ; $F86DB
 AcClutchStableTime equ $06DD        ; $F86DD

@@ -5670,7 +5670,7 @@ CondList29D8:
         dc.b    $00,$AF,$00,$10                          ; MonStatusO2Heaters needs clear: bit 4
         dc.b    $03,$1F,$02,$80                          ; ThrottleState needs all set: throttle open: above the learned closed position plus a margin (hysteresis when set)
         dc.b    $03,$A0,$04,$E9                          ; RunTime needs above $E9
-        dc.b    $00,$35,$00,$08                          ; VacLeakFlags needs clear: VSS pulse calculation hit a zero step (VssPulseCalc)
+        dc.b    $00,$35,$00,$08                          ; VacLeakFlags needs clear: fuel level low: set by FuelLevelProcess with FuelSenderFiltered above FuelLowSenderMin, cleared after two mileage steps (FuelLowMileCount) at or below FuelLowSenderClear; most monitors (TCC, O2, cam/crank, VSS, MAP, thermostat, WOT lean, idle rpm, switch and brake monitors) wait while it is set
         dc.b    $03,$15,$04,$79                          ; BatteryTemp needs above $79
         dc.b    $00,$0D,$04,$B6                          ; Baro needs above $B6
 
@@ -5770,7 +5770,7 @@ CondList2BD2:
         dc.b    $00,$B0,$00,$04                          ; MonStatusPurge needs clear: purge flow test running: idle, closed loop, fan and A/C hold (PurgeFlowTest)
         dc.b    $03,$A0,$04,$15                          ; RunTime needs above $15
         dc.b    $00,$0D,$04,$B6                          ; Baro needs above $B6
-        dc.b    $00,$35,$00,$08                          ; VacLeakFlags needs clear: VSS pulse calculation hit a zero step (VssPulseCalc)
+        dc.b    $00,$35,$00,$08                          ; VacLeakFlags needs clear: fuel level low: set by FuelLevelProcess with FuelSenderFiltered above FuelLowSenderMin, cleared after two mileage steps (FuelLowMileCount) at or below FuelLowSenderClear; most monitors (TCC, O2, cam/crank, VSS, MAP, thermostat, WOT lean, idle rpm, switch and brake monitors) wait while it is set
         dc.b    $03,$0C,$06,$02                          ; VehicleSpeed needs below $02
         dc.b    $03,$15,$04,$79                          ; BatteryTemp needs above $79
 
@@ -5912,7 +5912,7 @@ CondList2E0B:
         dc.b    $03,$A0,$04,$15                          ; RunTime needs above $15
         dc.b    $03,$06,$06,$1E                          ; EngineRpm needs below $1E
         dc.b    $03,$0C,$06,$01                          ; VehicleSpeed needs below $01
-        dc.b    $00,$35,$00,$08                          ; VacLeakFlags needs clear: VSS pulse calculation hit a zero step (VssPulseCalc)
+        dc.b    $00,$35,$00,$08                          ; VacLeakFlags needs clear: fuel level low: set by FuelLevelProcess with FuelSenderFiltered above FuelLowSenderMin, cleared after two mileage steps (FuelLowMileCount) at or below FuelLowSenderClear; most monitors (TCC, O2, cam/crank, VSS, MAP, thermostat, WOT lean, idle rpm, switch and brake monitors) wait while it is set
         dc.b    $03,$15,$04,$6E                          ; BatteryTemp needs above $6E
         dc.b    $03,$24,$04,$81                          ; ManifoldVacuum needs above $81
         dc.b    $03,$15,$04,$79                          ; BatteryTemp needs above $79
@@ -5974,7 +5974,7 @@ CondList2F12:
         dc.b    $00,$B3,$00,$10                          ; MonStatusFuelSysTooLean1 needs clear: P0171 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
         dc.b    $00,$B5,$00,$10                          ; MonStatusFuelSysTooRich1 needs clear: P0172 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
         dc.b    $03,$A0,$04,$15                          ; RunTime needs above $15
-        dc.b    $00,$35,$00,$08                          ; VacLeakFlags needs clear: VSS pulse calculation hit a zero step (VssPulseCalc)
+        dc.b    $00,$35,$00,$08                          ; VacLeakFlags needs clear: fuel level low: set by FuelLevelProcess with FuelSenderFiltered above FuelLowSenderMin, cleared after two mileage steps (FuelLowMileCount) at or below FuelLowSenderClear; most monitors (TCC, O2, cam/crank, VSS, MAP, thermostat, WOT lean, idle rpm, switch and brake monitors) wait while it is set
         dc.b    $03,$15,$04,$80                          ; BatteryTemp needs above $80
         dc.b    $00,$0D,$04,$B6                          ; Baro needs above $B6
         dc.b    $03,$33,$04,$B1                          ; CoolantTemp needs above $B1
@@ -6029,7 +6029,7 @@ CondList2FF1:
         dc.b    $03,$06,$04,$13                          ; EngineRpm needs above $13
         dc.b    $00,$B0,$00,$04                          ; MonStatusPurge needs clear: purge flow test running: idle, closed loop, fan and A/C hold (PurgeFlowTest)
         dc.b    $00,$B1,$00,$04                          ; MonStatusEgrFlow needs clear: bit 2
-        dc.b    $00,$35,$00,$08                          ; VacLeakFlags needs clear: VSS pulse calculation hit a zero step (VssPulseCalc)
+        dc.b    $00,$35,$00,$08                          ; VacLeakFlags needs clear: fuel level low: set by FuelLevelProcess with FuelSenderFiltered above FuelLowSenderMin, cleared after two mileage steps (FuelLowMileCount) at or below FuelLowSenderClear; most monitors (TCC, O2, cam/crank, VSS, MAP, thermostat, WOT lean, idle rpm, switch and brake monitors) wait while it is set
         dc.b    $03,$15,$04,$79                          ; BatteryTemp needs above $79
         dc.b    $00,$0D,$04,$B6                          ; Baro needs above $B6
 
@@ -6081,7 +6081,7 @@ CondList30A8:
         dc.b    $00,$B0,$00,$10                          ; MonStatusPurge needs clear: read by ObdReadiness; P0441 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
         dc.b    $00,$AF,$00,$10                          ; MonStatusO2Heaters needs clear: bit 4
         dc.b    $00,$B1,$00,$10                          ; MonStatusEgrFlow needs clear: P0401 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
-        dc.b    $00,$35,$00,$08                          ; VacLeakFlags needs clear: VSS pulse calculation hit a zero step (VssPulseCalc)
+        dc.b    $00,$35,$00,$08                          ; VacLeakFlags needs clear: fuel level low: set by FuelLevelProcess with FuelSenderFiltered above FuelLowSenderMin, cleared after two mileage steps (FuelLowMileCount) at or below FuelLowSenderClear; most monitors (TCC, O2, cam/crank, VSS, MAP, thermostat, WOT lean, idle rpm, switch and brake monitors) wait while it is set
         dc.b    $03,$15,$04,$79                          ; BatteryTemp needs above $79
         dc.b    $00,$0D,$04,$B6                          ; Baro needs above $B6
 
@@ -6131,7 +6131,7 @@ CondList315F:
         dc.b    $00,$B0,$00,$10                          ; MonStatusPurge needs clear: read by ObdReadiness; P0441 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
         dc.b    $00,$AF,$00,$10                          ; MonStatusO2Heaters needs clear: bit 4
         dc.b    $00,$B1,$00,$10                          ; MonStatusEgrFlow needs clear: P0401 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
-        dc.b    $00,$35,$00,$08                          ; VacLeakFlags needs clear: VSS pulse calculation hit a zero step (VssPulseCalc)
+        dc.b    $00,$35,$00,$08                          ; VacLeakFlags needs clear: fuel level low: set by FuelLevelProcess with FuelSenderFiltered above FuelLowSenderMin, cleared after two mileage steps (FuelLowMileCount) at or below FuelLowSenderClear; most monitors (TCC, O2, cam/crank, VSS, MAP, thermostat, WOT lean, idle rpm, switch and brake monitors) wait while it is set
         dc.b    $03,$15,$04,$79                          ; BatteryTemp needs above $79
         dc.b    $00,$0D,$04,$B6                          ; Baro needs above $B6
 
@@ -6514,7 +6514,11 @@ AirTempFaultValue:
         dc.b    $20
 FuelSenderReadTime:
         dc.b    $0C                                      ; Time since start after which the fuel level sender ($0A92) is read for FuelLevelScaled
-        dc.b    $05,$E6,$99,$99,$09,$0C,$3D,$0C,$05,$80,$A0,$9A
+        dc.b    $05,$E6,$99,$99,$09,$0C,$3D,$0C,$05,$80
+FuelLowSenderMin:
+        dc.b    $A0                                      ; Fuel level low (FuelLevelProcess): FuelSenderFiltered above this sets VacLeakFlags bit 3
+FuelLowSenderClear:
+        dc.b    $9A                                      ; Fuel level low: the flag clears once FuelSenderFiltered is at or below this for two mileage steps (FuelLowMileCount)
 
 ;---------------------------------------------------------------------------------------------------
 ; FuelSenderVoltageCorrectionFilteredPath ($3D41): 2D table, 4 points, signed
@@ -7720,7 +7724,7 @@ L04F92:
         LBCC    L05028
         LDAA    >SparkTermSurge,Z
         LBNE    L05028
-        LDAA    $0613,Z
+        LDAA    >SparkAdvanceD11Prev,Z
         SUBA    >SparkAdvanceD11,Z
         BGE     L04FAE
         NEGA
@@ -7780,7 +7784,7 @@ L05028:
         STD     >IoIrqStatus,Z
 L05038:
         LDAA    >SparkAdvanceD11,Z
-        STAA    $0613,Z
+        STAA    >SparkAdvanceD11Prev,Z
         JSR     ReadMap
         LDAA    #$55
         JSR     MapTpsFilters
@@ -18489,7 +18493,7 @@ L0CA42:
         LDD     >Scratch4,Z
         STD     <UnexpectedEventContextWord0,Z
         LDAA    #$E3
-        STAA    $0F,Z
+        STAA    <FlexSensorAvg,Z
         LDAA    #$CC
         STAA    >FuelSenderScaled,Z
         LDD     #$000C
@@ -18722,7 +18726,7 @@ L0CCAE:
         STD     >VssTimeAE,Z
         STD     >VssPulseIndex,Z
         STD     >VssAB4,Z
-        STAA    $036B,Z
+        STAA    >Unread036B,Z
         STAA    >TipInTimer,Z
         STAA    >AcClutchCycleWork,Z
         STAA    >AcClutchStableTime,Z

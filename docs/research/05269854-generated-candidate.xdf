@@ -18431,6 +18431,30 @@
   </MATH>
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x3EA" flags="0x0">
+  <title>FuelLowSenderMin</title>
+  <description>Fuel level low (FuelLevelProcess): FuelSenderFiltered above this sets VacLeakFlags bit 3 $3D3F</description>
+  <CATEGORYMEM index="0" category="1" />
+  <EMBEDDEDDATA mmedaddress="0x3D3F" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x3EB" flags="0x0">
+  <title>FuelLowSenderClear</title>
+  <description>Fuel level low: the flag clears once FuelSenderFiltered is at or below this for two mileage steps (FuelLowMileCount) $3D40</description>
+  <CATEGORYMEM index="0" category="1" />
+  <EMBEDDEDDATA mmedaddress="0x3D40" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x3EC" flags="0x0">
   <title>FlexTrimBand</title>
   <description>Trim-based ethanol estimate with a flex sensor fault (EventCounters): short-term trim (bank 1 with O2ActiveFlags bit 3, else bank 2) beyond plus or minus this value counts $3D75</description>
   <CATEGORYMEM index="0" category="4" />
@@ -18442,7 +18466,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x3EB" flags="0x0">
+ <XDFCONSTANT uniqueid="0x3ED" flags="0x0">
   <title>AcSensorRawHigh</title>
   <description>A/C sensor circuit check: raw value above this counts as open/high $3D82</description>
   <CATEGORYMEM index="0" category="18" />
@@ -18454,7 +18478,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x3EC" flags="0x0">
+ <XDFCONSTANT uniqueid="0x3EE" flags="0x0">
   <title>AcSensorRawLow</title>
   <description>A/C sensor circuit check: raw value below this counts as shorted/low $3D83</description>
   <CATEGORYMEM index="0" category="18" />
@@ -18466,7 +18490,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x3ED" flags="0x0">
+ <XDFCONSTANT uniqueid="0x3EF" flags="0x0">
   <title>AcSensorFaultValue</title>
   <description>A/C sensor value used with a sensor fault $3D86</description>
   <CATEGORYMEM index="0" category="18" />
@@ -18478,7 +18502,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x3EE" flags="0x0">
+ <XDFCONSTANT uniqueid="0x3F0" flags="0x0">
   <title>CoolantRawLow</title>
   <description>Coolant sensor raw value below which it counts as shorted (fault) $3D89</description>
   <CATEGORYMEM index="0" category="1" />
@@ -18490,7 +18514,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x3EF" flags="0x0">
+ <XDFCONSTANT uniqueid="0x3F1" flags="0x0">
   <title>CoolantRawHigh</title>
   <description>Coolant sensor raw value at or above which it counts as open (fault) $3D8A</description>
   <CATEGORYMEM index="0" category="1" />
@@ -18502,7 +18526,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x3F0" flags="0x0">
+ <XDFCONSTANT uniqueid="0x3F2" flags="0x0">
   <title>CoolantFaultValue</title>
   <description>Coolant value used with a coolant sensor fault $3D8B</description>
   <CATEGORYMEM index="0" category="1" />
@@ -18514,7 +18538,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x3F1" flags="0x0">
+ <XDFCONSTANT uniqueid="0x3F3" flags="0x0">
   <title>MapRawLowLimit</title>
   <description>Raw MAP below this value is a low input (P0107; ReadMap, MapCircuitCheck, MapKeyOnCheck) $3DA7</description>
   <CATEGORYMEM index="0" category="1" />
@@ -18526,7 +18550,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x3F2" flags="0x0">
+ <XDFCONSTANT uniqueid="0x3F4" flags="0x0">
   <title>MapRawHighLimit</title>
   <description>Raw MAP at or above this value is a high input (P0108; ReadMap, MapCircuitCheck) $3DA8</description>
   <CATEGORYMEM index="0" category="1" />
@@ -18538,7 +18562,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x3F3" flags="0x0">
+ <XDFCONSTANT uniqueid="0x3F5" flags="0x0">
   <title>MapRationalThrottleMax</title>
   <description>MAP rationality (MapCircuitCheck, ReadMap): throttle opening below this value for the rpm/MAP check $3DAA</description>
   <CATEGORYMEM index="0" category="7" />
@@ -18550,7 +18574,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x3F4" flags="0x0">
+ <XDFCONSTANT uniqueid="0x3F6" flags="0x0">
   <title>KnockSignalMax</title>
   <description>KnockSample sensor check: a filtered channel value at or above this, or below KnockSensorSignalMin, enters fault qualification (HwErrorFlags bit 6) $3DAC</description>
   <CATEGORYMEM index="0" category="5" />
@@ -18562,7 +18586,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x3F5" flags="0x0">
+ <XDFCONSTANT uniqueid="0x3F7" flags="0x0">
   <title>ChargeMonRpmMin</title>
   <description>CAL-SCALARS-16: direct target compare against EngineRpm, all collected direct sites preceded by same-width source load. Reference role: Charging monitor: engine rpm at or above this value; exact stock bytes 24. Source-qualified; no changed calibration or physical measurement. $3DBB</description>
   <CATEGORYMEM index="0" category="7" />
@@ -18574,7 +18598,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x3F6" flags="0x0">
+ <XDFCONSTANT uniqueid="0x3F8" flags="0x0">
   <title>MapCheckBaroMax</title>
   <description>MAP checks: barometric pressure above which the high-altitude vacuum limit is not used $3DCA</description>
   <CATEGORYMEM index="0" category="7" />
@@ -18586,7 +18610,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x3F7" flags="0x0">
+ <XDFCONSTANT uniqueid="0x3F9" flags="0x0">
   <title>MapCheckVacuumMin</title>
   <description>MAP checks: manifold vacuum limit (low altitude) $3DCB</description>
   <CATEGORYMEM index="0" category="7" />
@@ -18598,7 +18622,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x3F8" flags="0x0">
+ <XDFCONSTANT uniqueid="0x3FA" flags="0x0">
   <title>MapCheckVacuumMinAlt</title>
   <description>MAP checks: manifold vacuum limit (high altitude) $3DCC</description>
   <CATEGORYMEM index="0" category="7" />
@@ -18610,7 +18634,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x3F9" flags="0x0">
+ <XDFCONSTANT uniqueid="0x3FB" flags="0x0">
   <title>O2DownCruiseExcessMin</title>
   <description>Downstream O2 response monitor: CatCruiseCount minus CatIdleCount at or above this before testing $4326</description>
   <CATEGORYMEM index="0" category="7" />
@@ -18622,7 +18646,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x3FA" flags="0x0">
+ <XDFCONSTANT uniqueid="0x3FC" flags="0x0">
   <title>CylinderCount</title>
   <description>Number of cylinders (4): the cylinder index CylinderIndex counts up to it and the per-event code uses it $51D3</description>
   <CATEGORYMEM index="0" category="2" />
@@ -18634,7 +18658,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x3FB" flags="0x0">
+ <XDFCONSTANT uniqueid="0x3FD" flags="0x0">
   <title>AsdOffTimeWarm</title>
   <description>ASD and fuel pump shut-off (AsdRelayControl): main-loop passes (Count3s:MainLoopCounter as a word, about 12 ms each) since reset, the first cam/crank sync or the engine start before ControlFlags943 bits 3-4 may be set (relays off), with coolant at or above 15 °C; without crank signal this is the key-on prime time $51D6</description>
   <CATEGORYMEM index="0" category="8" />

@@ -7044,12 +7044,6 @@
    "category": "Startup",
    "size": 1
   },
-  "070E": {
-   "name": "FlexColdStartEthanolMin",
-   "desc": "Reset: FlexEthanol at or above this value with a cold engine sets the flex cold-start flag (FlexStartFlags bit 3)",
-   "category": "Startup",
-   "size": 1
-  },
   "067E": {
    "name": "FlexStartValue",
    "desc": "Start value of FlexStartFuel (flex start fuel)",
@@ -8334,6 +8328,37 @@
    "desc": "LDP circuit check: LdpCircuitCount at or above this is judged",
    "size": 1,
    "category": "EVAP purge"
+  },
+  "03CF": {
+   "name": "FanIdleThrottleMax",
+   "desc": "Fan idle state (FanIdleState): throttle opening at or below this value (less FanIdleThrottleHyst once set)",
+   "unit": "rpm32",
+   "category": "Cooling fan",
+   "size": 1
+  },
+  "03D2": {
+   "desc": "Fan idle state: throttle hysteresis while the idle state (FanFlags bit 3) is set",
+   "category": "Cooling fan",
+   "size": 1,
+   "name": "FanIdleThrottleHyst"
+  },
+  "03D4": {
+   "desc": "Fan idle state (FanIdleState): FanIdleTimer is loaded with this when the conditions fail and counted down once per 64 passes while they hold; the state ends at 0 (05293190AC counts up to its FanIdleTimeMax)",
+   "category": "Cooling fan",
+   "size": 1,
+   "name": "FanIdleTimeMax"
+  },
+  "3D3F": {
+   "name": "FuelLowSenderMin",
+   "desc": "Fuel level low (FuelLevelProcess): FuelSenderFiltered above this sets VacLeakFlags bit 3",
+   "size": 1,
+   "category": "Sensors"
+  },
+  "3D40": {
+   "name": "FuelLowSenderClear",
+   "desc": "Fuel level low: the flag clears once FuelSenderFiltered is at or below this for two mileage steps (FuelLowMileCount)",
+   "size": 1,
+   "category": "Sensors"
   }
  },
  "special": {
