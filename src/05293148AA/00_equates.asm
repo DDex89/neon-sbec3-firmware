@@ -160,6 +160,7 @@ ThrottleClosed   equ $002B        ; $F802B
 Baro             equ $002C        ; $F802C
 SriMileage       equ $002D        ; $F802D
 SriMileageLow    equ $002E        ; $F802E
+FlexEthanol      equ $002F        ; $F802F
 FuelLevelScaled  equ $0031        ; $F8031
 EgrZeroPos       equ $0032        ; $F8032
 SegmentTimePair2 equ $0037        ; $F8037
@@ -222,6 +223,7 @@ PurgeCellRichFlags equ $0087        ; $F8087
 ;                 bit 0: read by PurgeCellCheck
 SparkOcTime2     equ $0088        ; $F8088
 SparkOcTime3     equ $0089        ; $F8089
+BusMsgA9Value    equ $0095        ; $F8095
 EngineOffTime    equ $0096        ; $F8096
 O2NoActivityFlags equ $009C        ; $F809C
 O2HtrStage1      equ $00A9        ; $F80A9
@@ -237,6 +239,7 @@ O2HeaterFlags2   equ $00AD        ; $F80AD
 ;                 bit 2: O2 heater test: descriptor sensor 2 failed: still in stage 4 when O2HeaterTestTime ran out, or still in the test after O2HeaterCountMin stage-5 passes
 ;                 bit 1: O2 heater test: descriptor sensor 3 failed: still in stage 4 when O2HeaterTestTime ran out, or still in the test after O2HeaterCountMin stage-5 passes
 ;                 bit 0: O2 heater test: descriptor sensor 4 failed: still in stage 4 when O2HeaterTestTime ran out, or still in the test after O2HeaterCountMin stage-5 passes
+O2HeaterFlags    equ $00AE        ; $F80AE
 O2HeaterWork     equ $00AF        ; $F80AF
 O2HeaterTimer    equ $00B0        ; $F80B0
 O2Heater10C      equ $00B2        ; $F80B2
@@ -345,6 +348,7 @@ VacLeakFlags     equ $00DD        ; $F80DD
 ;                 bit 3: VSS pulse calculation hit a zero step (VssPulseCalc)
 ;                 bit 1: cam/crank offset to be stored, second kind (CamCrankRelation)
 ;                 bit 0: cam/crank offset to be stored, first kind (CamCrankRelation)
+RunTimeAtSpeed   equ $00DE        ; $F80DE
 Vss052           equ $00DF        ; $F80DF
 LimitCauseFlags  equ $00E1        ; $F80E1
 CamCrank084      equ $00E2        ; $F80E2
@@ -689,6 +693,8 @@ IdleCount0322    equ $0193        ; $F8193
 DashpotTimer     equ $0194        ; $F8194
 IdleRampDelay    equ $0195        ; $F8195
 IdleMap325       equ $0196        ; $F8196
+PitDivIacStep    equ $019A        ; $F819A
+PitDivField      equ $019B        ; $F819B
 IacShift329      equ $019C        ; $F819C
 IdleMapHold      equ $019D        ; $F819D
 IacCoastPosition equ $019F        ; $F819F
@@ -696,6 +702,8 @@ IdleMap32D       equ $01A0        ; $F81A0
 FieldDuty        equ $01A1        ; $F81A1
 IdleMap32F       equ $01A2        ; $F81A2
 FieldDutyRaw     equ $01A3        ; $F81A3
+IacLearnDrive    equ $01A4        ; $F81A4
+IacLearnNeutral  equ $01A5        ; $F81A5
 IacStartHold2    equ $01A6        ; $F81A6
 IacStartHold     equ $01A7        ; $F81A7
 IacLearned       equ $01A8        ; $F81A8
@@ -711,6 +719,7 @@ IacStepSum       equ $01B1        ; $F81B1
 IdleStepOpenValue equ $01B2        ; $F81B2
 IacKick          equ $01B3        ; $F81B3
 IacAcKickMapLatch equ $01B4        ; $F81B4
+IdleRpmSparkTerm equ $01B5        ; $F81B5
 IacStep          equ $01B6        ; $F81B6
 IdleRpm344       equ $01B7        ; $F81B7
 AcSensorFiltered equ $01B8        ; $F81B8
@@ -724,6 +733,7 @@ IdleRampHold     equ $01BF        ; $F81BF
 DashpotTimerMoving equ $01C0        ; $F81C0
 IacAccelTimer    equ $01C1        ; $F81C1
 IacShiftTimer    equ $01C2        ; $F81C2
+IacLearnTimer    equ $01C3        ; $F81C3
 IacRolling351    equ $01C4        ; $F81C4
 IacGearSteps     equ $01C5        ; $F81C5
 IacShiftMode     equ $01C6        ; $F81C6
@@ -760,6 +770,7 @@ SpeedCtlFlags2   equ $01DB        ; $F81DB
 ;                 bit 1: not used in family C: no instruction sets, clears or tests it (in 05293190AC: speed control state bit cleared on cancel (SpeedCtlControl))
 ;                 bit 0: not used in family C: no instruction sets, clears or tests it (in 05293190AC: speed control just cancelled (set on cancel, cleared on the next engage) (SpeedCtlControl))
 SpeedCtlSetSpeed equ $01DC        ; $F81DC
+SpeedCtlTimer2   equ $01DD        ; $F81DD
 SpeedCtlResumeSpeed equ $01DE        ; $F81DE
 SpeedCtlTimer    equ $01DF        ; $F81DF
 SpeedCtlCancelTimer equ $01E0        ; $F81E0
@@ -769,10 +780,12 @@ SpeedCtl40E      equ $01E4        ; $F81E4
 SpeedCtlErrorPeak equ $01E5        ; $F81E5
 SpeedCtlHoldCount equ $01E6        ; $F81E6
 O2MonData        equ $01E8        ; $F81E8
+ThrottleSpeedCtlHold equ $01E9        ; $F81E9
 SpeedCtlOverrideTimer equ $01EA        ; $F81EA
 SpeedCtlShiftThrottle equ $01EB        ; $F81EB
 SpeedCtlOverrideCmd equ $01EC        ; $F81EC
 SpeedCtlResumeTimer equ $01ED        ; $F81ED
+SpeedCtlThrottleLast equ $01EE        ; $F81EE
 SpeedCtlServoPos equ $01EF        ; $F81EF
 Temp4F0          equ $01F0        ; $F81F0
 MisfireThreshold4F1 equ $01F1        ; $F81F1
@@ -1327,6 +1340,7 @@ DiagBusFlags     equ $0316        ; $F8316
 ;                 bit 4: output-compare test pulse running (diagnostic test, JumpTable_35BB0)
 ;                 bit 3: OBD reply in progress (SciPitService)
 SciPointer       equ $0317        ; $F8317
+Iso9141StepTimer equ $0318        ; $F8318
 SciReplyState    equ $0319        ; $F8319
 ObdPciA38        equ $031D        ; $F831D
 ObdA3A           equ $031F        ; $F831F
@@ -1472,7 +1486,11 @@ ClosedLoop740    equ $03D7        ; $F83D7
 ClosedLoop741    equ $03D8        ; $F83D8
 O2Bank2Flags     equ $03DC        ; $F83DC
 O2Post746        equ $03DD        ; $F83DD
+ObdTxHeader      equ $03F0        ; $F83F0
+Iso9141InitSteps equ $03F1        ; $F83F1
+Iso9141InitBits  equ $03F2        ; $F83F2
 SciObdState      equ $03F3        ; $F83F3
+ObdTxPid         equ $03F4        ; $F83F4
 ObdResponse      equ $03F5        ; $F83F5
 ObdRespByte2     equ $03F6        ; $F83F6
 ObdA2B           equ $03F7        ; $F83F7
@@ -1596,6 +1614,7 @@ O2Cell794        equ $0444        ; $F8444
 FinishFuel796    equ $0446        ; $F8446
 SparkStartRamp   equ $044B        ; $F844B
 SparkStartRampValue equ $044C        ; $F844C
+EventCorrEvents  equ $044D        ; $F844D
 DecelTimer       equ $044E        ; $F844E
 DecelResumeTimer equ $044F        ; $F844F
 EventCorrWork1   equ $0450        ; $F8450
@@ -1802,6 +1821,7 @@ BatteryVolts     equ $0539        ; $F8539
 BatteryVoltsFiltered equ $053A        ; $F853A
 ChargeA54        equ $053C        ; $F853C
 BatteryVoltsA55  equ $053D        ; $F853D
+BatteryTempAdcRaw equ $053F        ; $F853F
 BattTempModelAcc equ $0540        ; $F8540
 AirTemp          equ $0542        ; $F8542
 AirTempRaw       equ $0543        ; $F8543
@@ -1811,6 +1831,7 @@ TpsFilterCoef    equ $0547        ; $F8547
 ThrottleRaw      equ $0548        ; $F8548
 ThrottleAboveClosed equ $0549        ; $F8549
 ThrottleFilterState equ $054C        ; $F854C
+ThrottlePrevRaw  equ $054D        ; $F854D
 ThrottleDelta    equ $054E        ; $F854E
 MapLast          equ $0550        ; $F8550
 Map              equ $0552        ; $F8552
@@ -1912,6 +1933,8 @@ OutputTestC25    equ $05B5        ; $F85B5
 OutputTestC27    equ $05B7        ; $F85B7
 AcClutchTimer    equ $05B9        ; $F85B9
 AcCycleCount     equ $05BA        ; $F85BA
+AcWotCutTimer    equ $05BD        ; $F85BD
+AcLaunchCutTimer equ $05BE        ; $F85BE
 RpmRate          equ $05BF        ; $F85BF
 AcSparkD4C       equ $05C1        ; $F85C1
 AcSparkRateChange equ $05C3        ; $F85C3
@@ -2039,6 +2062,9 @@ PurgeDuty        equ $062F        ; $F862F
 PurgeRamp        equ $0630        ; $F8630
 PurgeDutyTarget  equ $0631        ; $F8631
 PurgeStartRamp   equ $0632        ; $F8632
+PurgeCommandRamped equ $0633        ; $F8633
+PurgeStartRampHigh equ $0634        ; $F8634
+PurgeStartRampLow equ $0635        ; $F8635
 CalcFuel432      equ $0636        ; $F8636
 Reset434         equ $0638        ; $F8638
 PurgeCell43F     equ $063A        ; $F863A
@@ -2197,6 +2223,7 @@ CcdBusFlags      equ $06BB        ; $F86BB
 ;                 bit 1: message transmission running (Irq4BusHandler)
 ;                 bit 0: received message goes to the second buffer (Irq4BusHandler, Irq2BusHandler)
 BusTx97A         equ $06BC        ; $F86BC
+PitDivCcdTx      equ $06BD        ; $F86BD
 CcdTxId          equ $06BE        ; $F86BE
 SecurityFlags    equ $06BF        ; $F86BF
 ;                 bit 7: security message of the first kind received (CcdReceive); SkimState reads it
@@ -2209,6 +2236,8 @@ SecurityFlags    equ $06BF        ; $F86BF
 SecurityMsgTimer equ $06C1        ; $F86C1
 BusTemp          equ $06C2        ; $F86C2
 BusMsg52Value    equ $06C3        ; $F86C3
+TransBusStatus   equ $06C6        ; $F86C6
+BusMsgSilentCount equ $06C9        ; $F86C9
 CcdTxIndex       equ $06CA        ; $F86CA
 FuelUsedAccum    equ $06CB        ; $F86CB
 FuelUsedWord     equ $06CC        ; $F86CC
@@ -2227,6 +2256,7 @@ BusMsgFlags      equ $06D4        ; $F86D4
 ;                 bit 0: engine-off time received from the bus: set by CcdReceive, never tested in family C
 BusMsg91Byte1    equ $06D5        ; $F86D5
 BusMsg91Byte2    equ $06D6        ; $F86D6
+CcdTx54Index     equ $06D7        ; $F86D7
 BusRpmHoldTimer  equ $06D9        ; $F86D9
 CcdTransmitD59   equ $06DA        ; $F86DA
 IacAcBusTimer    equ $06DB        ; $F86DB

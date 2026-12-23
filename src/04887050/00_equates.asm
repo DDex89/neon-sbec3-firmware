@@ -210,6 +210,7 @@ FreezeFrame07    equ $00D6        ; $F80D6
 FreezeFrame08    equ $00D7        ; $F80D7
 FreezeFrame09    equ $00D8        ; $F80D8
 FreezeFrame0B    equ $00D9        ; $F80D9
+FreezeFrameVacuum equ $00DA        ; $F80DA
 FreezeFrame0A    equ $00DB        ; $F80DB
 FreezeFrame0D    equ $00DC        ; $F80DC
 DiagStatusFlags  equ $00DF        ; $F80DF
@@ -345,6 +346,7 @@ SpeedCtl40E      equ $0127        ; $F8127
 SpeedCtlErrorPeak equ $0128        ; $F8128
 SpeedCtlHoldCount equ $0129        ; $F8129
 SpeedCtlSwitchTick equ $012A        ; $F812A
+QspiStatusCount  equ $012B        ; $F812B
 ThrottleSpeedCtlHold equ $012C        ; $F812C
 SpeedCtlOverrideTimer equ $012D        ; $F812D
 SpeedCtlShiftThrottle equ $012E        ; $F812E
@@ -568,6 +570,7 @@ IdleDropRpmRef   equ $0156        ; $F8156
 CoolantWarmupFailCount equ $0158        ; $F8158
 Unread0159       equ $0159        ; $F8159
 PspSwitch668     equ $015A        ; $F815A
+PnSwitchMon2Count equ $015B        ; $F815B
 AcOnTime         equ $015C        ; $F815C
 O2InactiveTimer  equ $015D        ; $F815D
 O2NoActTimerUp1  equ $015E        ; $F815E
@@ -578,6 +581,7 @@ KnockChannel2Filtered equ $0162        ; $F8162
 KnockSensorCheckCounter equ $0163        ; $F8163
 SpeedCtlSwitchStuck equ $0164        ; $F8164
 HwErrorFlags     equ $0165        ; $F8165
+FaultClearStep   equ $0166        ; $F8166
 CamCrankCount689 equ $0167        ; $F8167
 SparkAdvanceSum  equ $0168        ; $F8168
 FinishFuel6D4    equ $0169        ; $F8169
@@ -682,6 +686,7 @@ CatMonDelay2     equ $01A9        ; $F81A9
 CatCruiseCount   equ $01AA        ; $F81AA
 CatIdleCount     equ $01AB        ; $F81AB
 CatCruiseExcess  equ $01AC        ; $F81AC
+CatMonEnableCount equ $01AD        ; $F81AD
 CatMonTime1      equ $01AE        ; $F81AE
 CatMonTime2      equ $01B0        ; $F81B0
 CatMonUpSwitches1 equ $01B2        ; $F81B2
@@ -763,6 +768,7 @@ MisfireCylFailB  equ $0239        ; $F8239
 ;                 bit 2: cylinder index 2: its window B count reached MisfireWindowCat (MisfireCylMarkByte)
 ;                 bit 1: cylinder index 1: its window B count reached MisfireWindowCat (MisfireCylMarkByte)
 ;                 bit 0: cylinder index 0: its window B count reached MisfireWindowCat (MisfireCylMarkByte)
+Unread023A       equ $023A        ; $F823A
 MisfireRpmDropCount equ $023B        ; $F823B
 MisfireRecentA   equ $023C        ; $F823C
 MisfireRecentB   equ $023D        ; $F823D
@@ -795,6 +801,7 @@ MisfireWork628   equ $0246        ; $F8246
 MisfireHold      equ $0247        ; $F8247
 MisfireEnableBaroValue equ $0248        ; $F8248
 MisfireNoiseTimer equ $0249        ; $F8249
+FuelSenderMonDelta equ $024A        ; $F824A
 FuelSenderFiltered equ $024B        ; $F824B
 Vss65D           equ $024C        ; $F824C
 SciTimer         equ $024D        ; $F824D
@@ -956,6 +963,7 @@ O2HtrCruiseCount equ $02EA        ; $F82EA
 O2HtrCruiseExcess equ $02EB        ; $F82EB
 ObdWork          equ $02F0        ; $F82F0
 ObdTxItemsLeft   equ $02FA        ; $F82FA
+BrakeSwitchMonCount equ $0300        ; $F8300
 BrakeSwFlags     equ $0301        ; $F8301
 ;                 bit 7: brake switch monitor: stop phase seen (BrakeSwitchMonitor)
 ;                 bit 6: vehicle stopped during the brake switch test
@@ -965,6 +973,7 @@ BrakeSwFlags     equ $0301        ; $F8301
 ;                 bit 2: brake switch seen long enough (BrakeSwSeenTimer past BrakeSwSeenTime)
 ;                 bit 1: MAP key-on check time exceeded (MapKeyOnTimeMax); this byte also holds MapKeyOnCheck bits
 ;                 bit 0: used by MapKeyOnCheck
+DiagStatusByte   equ $0302        ; $F8302
 SwitchInputs     equ $0303        ; $F8303
 ;                 bit 0: brake switch (BrakeSwitchMonitor, idle, speed damping, purge test)
 SwitchInputs2    equ $0304        ; $F8304
@@ -1035,6 +1044,7 @@ BatteryVolts     equ $0337        ; $F8337
 ChargeA54        equ $0338        ; $F8338
 BatteryVoltsA55  equ $0339        ; $F8339
 RpmSpeedRatio    equ $033B        ; $F833B
+BaroUpdateSteps  equ $033C        ; $F833C
 ThrottleFilterState equ $033D        ; $F833D
 MapRawStart      equ $033E        ; $F833E
 ReadMapA81       equ $033F        ; $F833F
@@ -1043,6 +1053,7 @@ SwitchPolarity   equ $0341        ; $F8341
 FlexEthanolScaled equ $0343        ; $F8343
 StoredFlexEthanol equ $0344        ; $F8344
 FuelTrimAdjustValue equ $0347        ; $F8347
+ThrottleAboveClosedScaled equ $0348        ; $F8348
 MonSteadyAB8     equ $034A        ; $F834A
 MonSteadyRate    equ $034C        ; $F834C
 CrankFlags2      equ $034E        ; $F834E
@@ -1079,6 +1090,7 @@ KnockNoiseFilterWeight equ $036F        ; $F836F
 KnockNoiseUpperBound equ $0370        ; $F8370
 KnockNoiseLowerBound equ $0371        ; $F8371
 KnockEventCount  equ $0372        ; $F8372
+KnockLearnSteps  equ $0373        ; $F8373
 KnockRetardMax   equ $0374        ; $F8374
 KnockSignalLearn equ $0375        ; $F8375
 KnockRetardSlot0 equ $0376        ; $F8376
@@ -1241,6 +1253,7 @@ FanState         equ $03DD        ; $F83DD
 FanIdleTimer     equ $03E3        ; $F83E3
 FanWarmupCount   equ $03E4        ; $F83E4
 DiagModeFlags    equ $03E5        ; $F83E5
+MisfireRecordHold equ $03E6        ; $F83E6
 FuelSystemStatusPid equ $03E7        ; $F83E7
 FuelSystem529    equ $03E8        ; $F83E8
 MonStatusBits1   equ $03E9        ; $F83E9
@@ -1418,6 +1431,7 @@ EepromFlags      equ $048A        ; $F848A
 EepromReadbackTableOffset equ $048B        ; $F848B
 SecurityStatus   equ $048C        ; $F848C
 OutputTest94D    equ $048D        ; $F848D
+Eeprom0DCopy     equ $048E        ; $F848E
 CamCrank950      equ $0490        ; $F8490
 FuelTrim976      equ $04B5        ; $F84B5
 FuelTrim977      equ $04B6        ; $F84B6
@@ -1674,6 +1688,7 @@ IdleFuelUpCount  equ $05D3        ; $F85D3
 IdleFuelDownCount equ $05D4        ; $F85D4
 FlexTrimUpCounter equ $05D5        ; $F85D5
 FlexTrimDownCounter equ $05D6        ; $F85D6
+O2FlexOffsetValue equ $05D7        ; $F85D7
 HotEnrich        equ $05D8        ; $F85D8
 EngineOffTimeStart equ $05D9        ; $F85D9
 IdleEnrichment813 equ $05DA        ; $F85DA
@@ -1744,6 +1759,7 @@ IdleMapRpmAccel  equ $0624        ; $F8624
 SurgeAccelFast   equ $0625        ; $F8625
 SurgeAccelSlow   equ $0627        ; $F8627
 RpmAccelChange   equ $0629        ; $F8629
+SurgeFilterPrev  equ $062B        ; $F862B
 RpmJerk          equ $062D        ; $F862D
 SurgeRetardRaw   equ $062F        ; $F862F
 SurgeRetard      equ $0630        ; $F8630
@@ -1912,6 +1928,8 @@ IacRolling351    equ $06A5        ; $F86A5
 IacGearSteps     equ $06A6        ; $F86A6
 IacShiftMode     equ $06A7        ; $F86A7
 IacCrank354      equ $06A8        ; $F86A8
+IdleStableCount  equ $06A9        ; $F86A9
+Unread06AA       equ $06AA        ; $F86AA
 IdleLoopHold     equ $06AB        ; $F86AB
 IdleLowVoltsTimer equ $06AC        ; $F86AC
 GearStateTrace   equ $06AE        ; $F86AE

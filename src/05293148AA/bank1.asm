@@ -457,10 +457,10 @@ L104B2:
         LBCC    L105BA
 L104CE:
         LDAA    >ThrottleAboveClosed,Z
-        CMPA    $051E
+        CMPA    >AcWotCutThrottle
         BCC     L104F2
         BRCLR   >AcPressureFlags,Z,#$80,L10536           ; bit 7: A/C cut state (AcCutLogic): WOT or coolant cut
-        LDAA    $051E
+        LDAA    >AcWotCutThrottle
         SUBA    $0520
         BCC     L104EA
         CLRA
@@ -476,28 +476,28 @@ L104F2:
         BSET    >AcPressureFlags,Z,#$80                  ; bit 7: A/C cut state (AcCutLogic): WOT or coolant cut
         BCLR    >AcPressureFlags,Z,#$40                  ; bit 6: A/C cut state (AcCutLogic), cleared with bit 7
         LDAA    $0521
-        STAA    $05BD,Z
-        CLR     $05BE,Z
+        STAA    >AcWotCutTimer,Z
+        CLR     >AcLaunchCutTimer,Z
 L10514:
-        LDAA    $05BD,Z
+        LDAA    >AcWotCutTimer,Z
         BNE     L10522
         BCLR    >IdleAcFlags,Z,#$10
         LBRA    L105BA
 L10522:
         BRCLR   >MainLoopPhaseMask,Z,#$20,L1052E         ; bit 5: one pass in 64 (about 766 ms)
         DECA
-        STAA    $05BD,Z
+        STAA    >AcWotCutTimer,Z
 L1052E:
         BSET    >IdleAcFlags,Z,#$10
         LBRA    L105BA
 L10536:
         BCLR    >AcPressureFlags,Z,#$80                  ; bit 7: A/C cut state (AcCutLogic): WOT or coolant cut
-        CLR     $05BD,Z
+        CLR     >AcWotCutTimer,Z
         LDAA    <EngineRpm,Z
         CMPA    $0519
         BCC     L10592
         LDAA    >ThrottleAboveClosed,Z
-        CMPA    $0518
+        CMPA    >AcLaunchCutThrottle
         BCS     L10572
         LDAA    <VehicleSpeed,Z
         CMPA    $051C
@@ -506,14 +506,14 @@ L10536:
         BSET    >AcPressureFlags,Z,#$40                  ; bit 6: A/C cut state (AcCutLogic), cleared with bit 7
         BCLR    >AcPressureFlags,Z,#$80                  ; bit 7: A/C cut state (AcCutLogic): WOT or coolant cut
         LDAA    $051A
-        STAA    $05BE,Z
-        CLR     $05BD,Z
+        STAA    >AcLaunchCutTimer,Z
+        CLR     >AcWotCutTimer,Z
 L10572:
         BRCLR   >AcPressureFlags,Z,#$40,L10592           ; bit 6: A/C cut state (AcCutLogic), cleared with bit 7
         LDAA    <VehicleSpeed,Z
         CMPA    $051D
         BCC     L10592
-        LDAA    $0518
+        LDAA    >AcLaunchCutThrottle
         SUBA    $051B
         BCC     L1058C
         CLRA
@@ -522,17 +522,17 @@ L1058C:
         BCS     L1059C
 L10592:
         BCLR    >AcPressureFlags,Z,#$40                  ; bit 6: A/C cut state (AcCutLogic), cleared with bit 7
-        CLR     $05BE,Z
+        CLR     >AcLaunchCutTimer,Z
         BRA     L105BA
 L1059C:
-        LDAA    $05BE,Z
+        LDAA    >AcLaunchCutTimer,Z
         BNE     L105A8
         BCLR    >IdleAcFlags,Z,#$10
         BRA     L105BA
 L105A8:
         BRCLR   >MainLoopPhaseMask,Z,#$20,L105B4         ; bit 5: one pass in 64 (about 766 ms)
         DECA
-        STAA    $05BE,Z
+        STAA    >AcLaunchCutTimer,Z
 L105B4:
         BSET    >IdleAcFlags,Z,#$10
         BRA     L105BA
@@ -2263,7 +2263,7 @@ L118AE:
 L118BA:
         CMPA    #$91
         BNE     L118E2
-        LDAB    $06D7,Z
+        LDAB    >CcdTx54Index,Z
         CMPB    #$12
         LBNE    L11A98
         BRSET   >BusMsgFlags,Z,#$20,L11A98               ; bit 5: bus message $12 request taken (CcdReceive); cleared by CcdTransmit
@@ -2299,7 +2299,7 @@ L11916:
         CMPA    #$A1
         BNE     L1197E
         BSET    $030F,Z,#$80
-        CLR     $06C9,Z
+        CLR     >BusMsgSilentCount,Z
         BCLR    >FaultSet0D,Z,#$01                       ; bit 0: P1698
         LDAB    $01,Y
         STAB    >BusIdleByte,Z
@@ -2334,7 +2334,7 @@ L11976:
 L1197E:
         CMPA    #$02
         BNE     L119A4
-        CLR     $06C9,Z
+        CLR     >BusMsgSilentCount,Z
         BRCLR   $030F,Z,#$80,L11994
         BSET    <EquipmentFlags,Z,#$20                   ; bit 5: automatic transmission: set at reset with Options0324 bit 1, or by CcdReceive when the transmission module is seen on the bus
         LDAB    #$04
@@ -2350,7 +2350,7 @@ L119A4:
         CMPA    #$DC
         BNE     L119BA
         BSET    $030F,Z,#$80
-        CLR     $06C9,Z
+        CLR     >BusMsgSilentCount,Z
         LDAA    $01,Y
         STAA    >BusFlags9CE,Z
         LBRA    L11A98
@@ -2359,7 +2359,7 @@ L119BA:
         BNE     L119E8
         CLR     >BusTimeout1,Z
         LDAA    $01,Y
-        STAA    $95,Z
+        STAA    <BusMsgA9Value,Z
         LDAA    >EngineOffTimeStart,Z
         CMPA    >EngineOffTimeMin
         LBCC    L11A98
@@ -2395,7 +2395,7 @@ L11A28:
         CMPA    #$7C
         BNE     L11A3C
         BSET    $030F,Z,#$80
-        CLR     $06C9,Z
+        CLR     >BusMsgSilentCount,Z
         LDAA    $01,Y
         STAA    >BusTemp,Z
         BRA     L11A98
@@ -2403,7 +2403,7 @@ L11A3C:
         CMPA    #$52
         BNE     L11A50
         BSET    $030F,Z,#$80
-        CLR     $06C9,Z
+        CLR     >BusMsgSilentCount,Z
         LDAA    $01,Y
         STAA    >BusMsg52Value,Z
         BRA     L11A98
@@ -2414,7 +2414,7 @@ L11A50:
         CMPA    #$41
         BNE     L11A98
         BSET    $030F,Z,#$80
-        CLR     $06C9,Z
+        CLR     >BusMsgSilentCount,Z
         LDE     $0002,Y
         LDAB    >FreezeFrame01,Z
         CMPB    $3DB9
@@ -2422,7 +2422,7 @@ L11A50:
         STE     $0112,Z
 L11A74:
         LDAA    $04,Y
-        STAA    $06C6,Z
+        STAA    >TransBusStatus,Z
         BITA    #$03
         BNE     L11A84
         TSTW    $0112,Z
@@ -2458,15 +2458,15 @@ L11ACE:
         LDY     #$3C29
         JSR     ReportFault
         BCC     L11AE4
-        CLR     $95,Z
+        CLR     <BusMsgA9Value,Z
         BCLR    <AcFlags,Z,#$08                          ; bit 3: A/C request from the bus (message bit 0 in CcdReceive)
 L11AE4:
         BRCLR   <EngineStateFlags,Z,#$80,L11B22          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
         BRCLR   <DriveFlags,Z,#$20,L11B22                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
-        LDAB    $06C9,Z
+        LDAB    >BusMsgSilentCount,Z
         INCB
         BEQ     L11AFC
-        STAB    $06C9,Z
+        STAB    >BusMsgSilentCount,Z
         CMPB    #$C8
         BCS     L11B26
 L11AFC:
@@ -2481,7 +2481,7 @@ L11AFC:
         CLR     >BusMsg52Value,Z
         BRA     L11B26
 L11B22:
-        CLR     $06C9,Z
+        CLR     >BusMsgSilentCount,Z
 L11B26:
         RTS
 
@@ -2823,7 +2823,7 @@ L11E5C:
         LDAA    #$75
         STAA    >CcdTxId,Z
         LDAA    >AcSensor,Z
-        LDAB    $2F,Z
+        LDAB    <FlexEthanol,Z
         RTS
 L11E6A:
         LDAA    #$D4
@@ -2916,10 +2916,10 @@ L11F30:
         TPD
         TBYK
         LDY     #$1808
-        LDAB    $06D7,Z
+        LDAB    >CcdTx54Index,Z
         CMPB    #$12
         BEQ     L11F5A
-        INC     $06D7,Z
+        INC     >CcdTx54Index,Z
         ABY
         CMPB    #$09
         BCS     L11F74
@@ -3499,7 +3499,7 @@ L1249A:
         STAB    >SpeedCtlNibble,Z
 L124AE:
         CLRB
-        STAB    $01DD,Z
+        STAB    >SpeedCtlTimer2,Z
         STAB    >SpeedCtlHoldCount,Z
         STAB    >SpeedCtlResumeSpeed,Z
         STAB    >SpeedCtlTimer,Z
@@ -3510,7 +3510,7 @@ L124AE:
         BCLR    >SpeedCtlState2,Z,#$0F                   ; bit 3: speed control accelerate hold reached (SpeedCtlAccelHoldTime); bit 2: speed control servo step state (SpeedCtlControl); bit 1: speed control servo step state (SpeedCtlControl); bit 0: vacuum at or above SpeedCtlVacuumMin (SpeedCtlControl)
         BCLR    <SpeedCtlFlags,Z,#$04                    ; bit 2: cleared on engage (SpeedCtlControl); read by SpeedCtlShift
         BCLR    >SpeedCtlFlags2,Z,#$20                   ; bit 5: speed control engage requested (SpeedCtlControl)
-        BSET    $01DD,Z,#$80
+        BSET    >SpeedCtlTimer2,Z,#$80
         LBRA    L12704
 L124E4:
         LDAB    #$08
@@ -3521,7 +3521,7 @@ L124E4:
         BSET    >SpeedCtlFlags2,Z,#$20                   ; bit 5: speed control engage requested (SpeedCtlControl)
         BSET    >SpeedCtlState,Z,#$20                    ; bit 5: set at reset, on cancel and on engage; meaning not settled
         BCLR    >SpeedCtlState,Z,#$03                    ; bit 0: set or resume engaged, probably
-        BSET    $01DD,Z,#$80
+        BSET    >SpeedCtlTimer2,Z,#$80
         BRA     L1257C
 L1250E:
         BRCLR   >SpeedCtlFlags2,Z,#$20,L1251C            ; bit 5: speed control engage requested (SpeedCtlControl)
@@ -3529,14 +3529,14 @@ L1250E:
         LBRA    L125E8
 L1251C:
         BRSET   >SwitchInputs2,Z,#$04,L125B8             ; bit 2: speed control switch (set at reset)
-        LDAB    $01DD,Z
+        LDAB    >SpeedCtlTimer2,Z
         INCB
         BNE     L1252C
         DECB
 L1252C:
-        STAB    $01DD,Z
+        STAB    >SpeedCtlTimer2,Z
         BRSET   >SpeedCtlState,Z,#$01,L1255E             ; bit 0: set or resume engaged, probably
-        BRSET   $01DD,Z,#$80,L12844
+        BRSET   >SpeedCtlTimer2,Z,#$80,L12844
         CMPB    #$00
         LBLS    L12844
         BSET    >SpeedCtlState,Z,#$21                    ; bit 5: set at reset, on cancel and on engage; meaning not settled; bit 0: set or resume engaged, probably
@@ -3623,12 +3623,12 @@ L12626:
         BCLR    >SpeedCtlState,Z,#$91                    ; bit 7: speed control off: not engaged or cancelled (set at reset and on cancel); bit 4: coast hold, probably (after SpeedCtlCoastHoldTime); bit 0: set or resume engaged, probably
         BCLR    >SpeedCtlState2,Z,#$08                   ; bit 3: speed control accelerate hold reached (SpeedCtlAccelHoldTime)
         CLR     >SpeedCtlHoldCount,Z
-        CLR     $01DD,Z
+        CLR     >SpeedCtlTimer2,Z
         CLR     >SpeedCtlResumeSpeed,Z
         CLR     >SpeedCtlTimer,Z
         LBRA    L12704
 L12642:
-        CLR     $01DD,Z
+        CLR     >SpeedCtlTimer2,Z
         BRCLR   >SwitchInputs2,Z,#$08,L127B6             ; bit 3: speed control switch
         LDAB    >SpeedCtlHoldCount,Z
         INCB
@@ -3837,12 +3837,12 @@ L1285E:
         BCC     L128B4
         LDAA    >ThrottleAboveClosed,Z
         TAB
-        SUBA    $01EE,Z
+        SUBA    >SpeedCtlThrottleLast,Z
         BCC     L1288A
         CLRA
 L1288A:
         STAA    <Scratch1,Z
-        STAB    $01EE,Z
+        STAB    >SpeedCtlThrottleLast,Z
         LDAA    >SpeedCtlServoPos,Z
         ADDA    $2678
         BCC     L1289C
@@ -4947,7 +4947,7 @@ L1335A:
 ; rate-limited to one step per pass.
 ;---------------------------------------------------------------------------------------------------
 BatteryTempSensorCheck:
-        LDAA    $053F,Z
+        LDAA    >BatteryTempAdcRaw,Z
         LDY     #$3E63
         CMPA    >BatteryTempRawHigh
         BHI     L1338C
@@ -5804,8 +5804,8 @@ L13BF8:
 L13C0C:
         CLR     $0775,Z
         BCLR    >SparkFaultFlags,Z,#$20                  ; bit 5: idle spark hold: cleared when the throttle closes, on a gear change or by a diagnostic command; read by the spark and idle code
-        LDAA    $265E
-        STAA    $01E9,Z
+        LDAA    >SpeedCtlThrottleHoldInit
+        STAA    >ThrottleSpeedCtlHold,Z
         LBRA    L13CBE
 L13C20:
         CLR     $0775,Z
@@ -5814,15 +5814,15 @@ L13C24:
         BRSET   >SpeedCtlState,Z,#$80,L13C4C             ; bit 7: speed control off: not engaged or cancelled (set at reset and on cancel)
         TST     >SpeedCtlSetSpeed,Z
         BEQ     L13C4C
-        LDAA    $01E9,Z
+        LDAA    >ThrottleSpeedCtlHold,Z
         BEQ     L13C54
         BRCLR   >MainLoopPhaseMask,Z,#$04,L13CBE         ; bit 2: one pass in 8 (about 96 ms)
         DECA
-        STAA    $01E9,Z
+        STAA    >ThrottleSpeedCtlHold,Z
         LBRA    L13CBE
 L13C4C:
-        LDAA    $265E
-        STAA    $01E9,Z
+        LDAA    >SpeedCtlThrottleHoldInit
+        STAA    >ThrottleSpeedCtlHold,Z
 L13C54:
         BRCLR   <ThrottleState,Z,#$80,L13CBE             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         BRSET   <AcFlags,Z,#$10,L13C60                   ; bit 4: A/C idle bump pending, probably (IdleTargetControl); set at reset
@@ -5889,8 +5889,8 @@ L13CFC:
 L13D06:
         STAA    >ThrottleAboveClosed,Z
         LDAA    >Throttle,Z
-        LDAB    $054D,Z
-        STAA    $054D,Z
+        LDAB    >ThrottlePrevRaw,Z
+        STAA    >ThrottlePrevRaw,Z
         SBA
         BCC     L13D1C
         NEGA
@@ -6244,7 +6244,7 @@ L1407E:
         LDAB    >RefPeriod,Z
         CMPB    #$7F
         BCC     L14096
-        STAA    $DE,Z
+        STAA    <RunTimeAtSpeed,Z
 L14096:
         CLR     >CamCrankCount689,Z
         CLR     >BattLowCounter,Z
@@ -8781,12 +8781,12 @@ TransMilRequest:
         LDAB    $030F,Z
         BITB    #$10
         BEQ     L15BEC
-        LDAA    $06C6,Z
+        LDAA    >TransBusStatus,Z
         BITA    #$03
         BEQ     L15BCA
         BITA    #$02
         BNE     L15BA8
-        LDAB    $06C6,Z
+        LDAB    >TransBusStatus,Z
         ANDB    #$08
         BRA     L15BE8
 L15BA8:
@@ -11765,7 +11765,7 @@ L17D28:
         LDAB    #$01
         STAB    >O2HeaterSample,Z
         CLR     <O2HeaterFlags2,Z
-        CLR     $AE,Z
+        CLR     <O2HeaterFlags,Z
         CLR     <O2HeaterWork,Z
         CLR     <O2HtrStage1,Z
         CLR     <O2HtrStage2,Z
@@ -11796,14 +11796,14 @@ L17D28:
         BRSET   >FaultSet06,Z,#$40,L17DA8                ; bit 6: P0132
         BRSET   >FaultSet0D,Z,#$40,L17DA8                ; bit 6: P0133
         BRSET   >FaultSet12,Z,#$08,L17DA8                ; bit 3: P0131
-        BSET    $AE,Z,#$80
+        BSET    <O2HeaterFlags,Z,#$80
 L17DA8:
         BRCLR   >Options0329,#$40,L17DCA                 ; bit 6: upstream O2 sensor 2 fitted (second bank)
         BRSET   >FaultSet11,Z,#$02,L17DCA                ; bit 1: P0140
         BRSET   >FaultSet0E,Z,#$40,L17DCA                ; bit 6: P0138
         BRSET   >FaultSet0C,Z,#$01,L17DCA                ; bit 0: P0139
         BRSET   >FaultSet12,Z,#$10,L17DCA                ; bit 4: P0137
-        BSET    $AE,Z,#$40
+        BSET    <O2HeaterFlags,Z,#$40
 L17DCA:
         BRCLR   >Options0329,#$20,L17DE8                 ; bit 5: downstream O2 sensor 1 fitted
         LDAA    >FaultSet09,Z
@@ -11811,7 +11811,7 @@ L17DCA:
         BNE     L17DE8
         BRSET   >FaultSet0E,Z,#$04,L17DE8                ; bit 2: P0153
         BRSET   >FaultSet17,Z,#$20,L17DE8                ; bit 5: P0151
-        BSET    $AE,Z,#$20
+        BSET    <O2HeaterFlags,Z,#$20
 L17DE8:
         BRCLR   >Options0329,#$10,L17E06                 ; bit 4: downstream O2 sensor 2 fitted
         LDAA    >FaultSet0E,Z
@@ -11819,7 +11819,7 @@ L17DE8:
         BNE     L17E06
         BRSET   >FaultSet11,Z,#$04,L17E06                ; bit 2: P0160
         BRSET   >FaultSet17,Z,#$40,L17E06                ; bit 6: P0157
-        BSET    $AE,Z,#$10
+        BSET    <O2HeaterFlags,Z,#$10
 L17E06:
         BSETW   >IoCtl12,Z,#$4000
         BCLRW   >IoCtl12,Z,#$2000
@@ -11861,7 +11861,7 @@ L17E6A:
         LDAA    >IoInputs0,Z
         BITA    #$04
         BNE     L17E98
-        LDAA    $AE,Z
+        LDAA    <O2HeaterFlags,Z
         LDY     #$7BF8
 L17E80:
         BITA    $22,Y
@@ -12062,15 +12062,15 @@ L18064:
         BLS     L1807E
         LDAB    $22,Y
         COMB
-        ANDB    $AE,Z
-        STAB    $AE,Z
+        ANDB    <O2HeaterFlags,Z
+        STAB    <O2HeaterFlags,Z
         LDE     $000A,Y
         STAA    E,Z
 L1807E:
         AIY     #$2A
         CPY     #$7C76
         BLS     L18064
-        LDAB    $AE,Z
+        LDAB    <O2HeaterFlags,Z
         BITB    #$F0
         BNE     L18092
         BSET    <O2HeaterWork,Z,#$40
@@ -12097,7 +12097,7 @@ O2HeaterTest:
         LBSR    O2HeaterDiffCalc
         LDY     #$7BF8
 L180BA:
-        LDAA    $AE,Z
+        LDAA    <O2HeaterFlags,Z
         BITA    $22,Y
         BEQ     L180DE
         LDE     $0004,Y
@@ -12111,15 +12111,15 @@ L180D2:
         LDX     $1A,Y
         CMPA    $00,X
         BCS     L180DE
-        LDAA    $AE,Z
+        LDAA    <O2HeaterFlags,Z
         ORAA    $24,Y
-        STAA    $AE,Z
+        STAA    <O2HeaterFlags,Z
 L180DE:
         AIY     #$2A
         CPY     #$7C76
         BLS     L180BA
         LDY     #$7BF8
-        LDAA    $AE,Z
+        LDAA    <O2HeaterFlags,Z
 L180EC:
         BITA    $22,Y
         BEQ     L180F4
@@ -12161,7 +12161,7 @@ L18126:
         ORAB    $25,Y
         STAB    <O2NoActivityFlags,Z
 L1814A:
-        LDAA    $AE,Z
+        LDAA    <O2HeaterFlags,Z
         BITA    $22,Y
         BEQ     L18174
         BITA    $24,Y
@@ -12174,8 +12174,8 @@ L1814A:
 L18162:
         LDAB    $22,Y
         COMB
-        ANDB    $AE,Z
-        STAB    $AE,Z
+        ANDB    <O2HeaterFlags,Z
+        STAB    <O2HeaterFlags,Z
         LDE     $000A,Y
         LDAB    >O2HeaterSample,Z
         STAB    E,Z
@@ -12183,7 +12183,7 @@ L18174:
         AIY     #$2A
         CPY     #$7C76
         BLS     L18126
-        LDAB    $AE,Z
+        LDAB    <O2HeaterFlags,Z
         BITB    #$F0
         BNE     L18188
         BSET    <O2HeaterWork,Z,#$40
@@ -12210,7 +12210,7 @@ L181B0:
 O2HeaterSampleStore:
         LDY     #$7BF8
 L181B6:
-        LDAA    $AE,Z
+        LDAA    <O2HeaterFlags,Z
         BITA    $22,Y
         BEQ     L181DE
         LDE     $0004,Y
@@ -12234,7 +12234,7 @@ L181DE:
         BRA     L1820C
 L181E8:
         LDY     #$7BF8
-        LDAA    $AE,Z
+        LDAA    <O2HeaterFlags,Z
 L181EE:
         BITA    $22,Y
         BEQ     L181FE
@@ -12262,7 +12262,7 @@ O2HeaterResult:
 L18214:
         LDY     #$7BF8
 L18218:
-        LDAA    $AE,Z
+        LDAA    <O2HeaterFlags,Z
         BITA    $22,Y
         LBEQ    L182E6
         LDE     $0000,Y
@@ -12314,8 +12314,8 @@ L18288:
         STAA    <O2HeaterFlags2,Z
         LDAA    $22,Y
         COMA
-        ANDA    $AE,Z
-        STAA    $AE,Z
+        ANDA    <O2HeaterFlags,Z
+        STAA    <O2HeaterFlags,Z
         CLRA
         LDE     $000A,Y
         STAA    E,Z
@@ -12358,7 +12358,7 @@ L182E6:
         BLS     L1834C
         LDY     #$7BF8
 L182FC:
-        LDAA    $AE,Z
+        LDAA    <O2HeaterFlags,Z
         BITA    $22,Y
         BEQ     L18342
         LDAB    $26,Y
@@ -12393,7 +12393,7 @@ L18342:
         BLS     L182FC
         BRA     L18352
 L1834C:
-        LDAB    $AE,Z
+        LDAB    <O2HeaterFlags,Z
         BITB    #$F0
         BNE     L18356
 L18352:
@@ -14858,7 +14858,7 @@ L19C74:
         BCS     L19C74
         CLR     >MilFaultCount,Z
         CLRW    $0112,Z
-        CLR     $06C6,Z
+        CLR     >TransBusStatus,Z
         CLR     $030F,Z
         PULM    K,X
         RTS
@@ -17093,7 +17093,7 @@ L1B2EA:
         CLR     <CamCrank084,Z
         BRA     L1B2D0
 L1B2F0:
-        CLR     $DE,Z
+        CLR     <RunTimeAtSpeed,Z
         CLR     >RunTime,Z
         BRA     L1B2D0
 L1B2F8:
@@ -18192,9 +18192,9 @@ L1BE86:
         BRSET   >IoInputs0,Z,#$08,L1BED8                 ; bit 3: key off, probably: the monitors skip while it is set and CheckPowerDown starts the power-down path
         BRSET   >IoStatus0B,Z,#$20,L1BEAC                ; bit 5: SCI line status, probably (SciPitService)
         LDAA    #$05
-        STAA    $03F1,Z
+        STAA    >Iso9141InitSteps,Z
         LDAA    #$01
-        STAA    $0318,Z
+        STAA    >Iso9141StepTimer,Z
         INC     >SciTimer,Z
         BRA     L1BED8
 L1BEAC:
@@ -18214,43 +18214,43 @@ L1BEC2:
 L1BED8:
         RTS
 L1BEDA:
-        DEC     $0318,Z
+        DEC     >Iso9141StepTimer,Z
         BNE     L1BF18
         BRSET   >IoStatus0B,Z,#$20,L1BEF2                ; bit 5: SCI line status, probably (SciPitService)
-        TST     $03F1,Z
+        TST     >Iso9141InitSteps,Z
         BEQ     L1BF12
-        DEC     $03F1,Z
+        DEC     >Iso9141InitSteps,Z
         BRA     L1BF12
 L1BEF2:
-        TST     $03F1,Z
+        TST     >Iso9141InitSteps,Z
         BNE     L1BF0E
         LDAA    #$06
-        STAA    $03F1,Z
-        CLR     $03F2,Z
+        STAA    >Iso9141InitSteps,Z
+        CLR     >Iso9141InitBits,Z
         LDAA    #$26
-        STAA    $0318,Z
+        STAA    >Iso9141StepTimer,Z
         INC     >SciTimer,Z
         BRA     L1BF18
 L1BF0E:
         CLR     >SciTimer,Z
 L1BF12:
         LDAA    #$02
-        STAA    $0318,Z
+        STAA    >Iso9141StepTimer,Z
 L1BF18:
         RTS
 L1BF1A:
-        DEC     $0318,Z
+        DEC     >Iso9141StepTimer,Z
         BNE     L1BF54
         BRCLR   >IoStatus0B,Z,#$20,L1BF2A                ; bit 5: SCI line status, probably (SciPitService)
-        INC     $03F2,Z
+        INC     >Iso9141InitBits,Z
 L1BF2A:
-        DEC     $03F1,Z
+        DEC     >Iso9141InitSteps,Z
         BNE     L1BF4E
-        LDAA    $03F2,Z
+        LDAA    >Iso9141InitBits,Z
         CMPA    #$04
         BCS     L1BF48
-        CLRW    $03F2,Z
-        CLR     $03F4,Z
+        CLRW    >Iso9141InitBits,Z
+        CLR     >ObdTxPid,Z
         INC     >SciTimer,Z
         LDAA    #$5C
         BRA     L1BF50
@@ -18260,24 +18260,24 @@ L1BF48:
 L1BF4E:
         LDAA    #$07
 L1BF50:
-        STAA    $0318,Z
+        STAA    >Iso9141StepTimer,Z
 L1BF54:
         RTS
 L1BF56:
-        DEC     $0318,Z
+        DEC     >Iso9141StepTimer,Z
         LBNE    L1BFE8
         BRCLR   >IoStatus0B,Z,#$20,L1BF68                ; bit 5: SCI line status, probably (SciPitService)
-        INC     $03F2,Z
+        INC     >Iso9141InitBits,Z
 L1BF68:
         INC     >SciObdState,Z
         LDAA    >SciObdState,Z
         CMPA    #$03
         BCS     L1BFE2
-        INC     $03F4,Z
-        LDAA    $03F4,Z
+        INC     >ObdTxPid,Z
+        LDAA    >ObdTxPid,Z
         CMPA    #$08
         BHI     L1BF9E
-        LDAB    $03F2,Z
+        LDAB    >Iso9141InitBits,Z
         CMPB    #$02
         BCC     L1BF8E
         ORP     #$0100
@@ -18285,15 +18285,15 @@ L1BF68:
 L1BF8E:
         ANDP    #$FEFF
 L1BF92:
-        ROR     $03F0,Z
-        CLRW    $03F2,Z
+        ROR     >ObdTxHeader,Z
+        CLRW    >Iso9141InitBits,Z
         LDAA    #$6C
         BRA     L1BFE4
 L1BF9E:
-        LDAB    $03F2,Z
+        LDAB    >Iso9141InitBits,Z
         CMPB    #$01
         BHI     L1BFDC
-        LDAA    $03F0,Z
+        LDAA    >ObdTxHeader,Z
         CMPA    #$33
         BNE     L1BFDC
         BSET    >DiagBusFlags,Z,#$40                     ; bit 6: OBD request of $33 bytes taken: reply pending (SciPitService)
@@ -18304,7 +18304,7 @@ L1BF9E:
         LDAA    #$08
         STAA    >CFORC,Z
         LDAA    #$A3
-        STAA    $0318,Z
+        STAA    >Iso9141StepTimer,Z
         LDAA    >SCSR_L,Z
         LDAA    >SCDR_L,Z
         INC     >SciTimer,Z
@@ -18315,7 +18315,7 @@ L1BFDC:
 L1BFE2:
         LDAA    #$02
 L1BFE4:
-        STAA    $0318,Z
+        STAA    >Iso9141StepTimer,Z
 L1BFE8:
         RTS
 L1BFEA:
@@ -18326,42 +18326,42 @@ L1BFEA:
         LDAA    #$09
         STAA    >SciTimer,Z
         LDAA    #$0C
-        STAA    $0318,Z
+        STAA    >Iso9141StepTimer,Z
         BRA     L1C01E
 L1C008:
-        DEC     $0318,Z
+        DEC     >Iso9141StepTimer,Z
         BNE     L1C01E
         LDAA    #$55
         JSR     SciObdSendByte
         LDAA    #$07
-        STAA    $0318,Z
+        STAA    >Iso9141StepTimer,Z
         INC     >SciTimer,Z
 L1C01E:
         RTS
 L1C020:
         BRCLR   >SCSR_L,Z,#$80,L1C03C                    ; bit 7: TC: SCI transmit complete
-        DEC     $0318,Z
+        DEC     >Iso9141StepTimer,Z
         BNE     L1C03C
         LDAA    #$08
         JSR     SciObdSendByte
         LDAA    #$05
-        STAA    $0318,Z
+        STAA    >Iso9141StepTimer,Z
         INC     >SciTimer,Z
 L1C03C:
         RTS
 L1C03E:
         BRCLR   >SCSR_L,Z,#$80,L1C05A                    ; bit 7: TC: SCI transmit complete
-        DEC     $0318,Z
+        DEC     >Iso9141StepTimer,Z
         BNE     L1C05A
         LDAA    #$08
         JSR     SciObdSendByte
         LDAA    #$1C
-        STAA    $0318,Z
+        STAA    >Iso9141StepTimer,Z
         INC     >SciTimer,Z
 L1C05A:
         RTS
 L1C05C:
-        DEC     $0318,Z
+        DEC     >Iso9141StepTimer,Z
         BEQ     L1C072
         BRCLR   >SCSR_L,Z,#$40,L1C082                    ; bit 6: RDRF: SCI receive data register full
         LDAB    >SCDR_L,Z
@@ -18373,12 +18373,12 @@ L1C072:
         BRA     L1C082
 L1C078:
         LDAA    #$0E
-        STAA    $0318,Z
+        STAA    >Iso9141StepTimer,Z
         INC     >SciTimer,Z
 L1C082:
         RTS
 L1C084:
-        DEC     $0318,Z
+        DEC     >Iso9141StepTimer,Z
         BNE     L1C098
         LDAA    #$33
         COMA
@@ -18394,10 +18394,10 @@ L1C09A:
         LBNE    L1CDA4
         INC     >SciTimer,Z
         LDAA    #$0C
-        STAA    $0318,Z
+        STAA    >Iso9141StepTimer,Z
         BRA     L1C0BE
 L1C0B6:
-        DEC     $0318,Z
+        DEC     >Iso9141StepTimer,Z
         LBEQ    L1CDA4
 L1C0BE:
         RTS
@@ -18408,10 +18408,10 @@ L1C0C0:
         LBNE    L1CDA4
         INC     >SciTimer,Z
         LDAA    #$1C
-        STAA    $0318,Z
+        STAA    >Iso9141StepTimer,Z
         BRA     L1C0E4
 L1C0DC:
-        DEC     $0318,Z
+        DEC     >Iso9141StepTimer,Z
         LBEQ    L1CDA4
 L1C0E4:
         RTS
@@ -18423,10 +18423,10 @@ L1C0E6:
         LBNE    L1CDA4
         INC     >SciTimer,Z
         LDAA    #$1C
-        STAA    $0318,Z
+        STAA    >Iso9141StepTimer,Z
         BRA     L1C10C
 L1C104:
-        DEC     $0318,Z
+        DEC     >Iso9141StepTimer,Z
         LBEQ    L1CDA4
 L1C10C:
         RTS
@@ -18439,7 +18439,7 @@ L1C10E:
         INC     >SciTimer,Z
         BRA     L1C12E
 L1C126:
-        DEC     $0318,Z
+        DEC     >Iso9141StepTimer,Z
         LBEQ    L1CDA4
 L1C12E:
         RTS
@@ -18949,7 +18949,7 @@ L1C66C:
         ORP     #$00E0
         LDAA    #$43
         STAA    >SciObdState,Z
-        CLRW    $03F4,Z
+        CLRW    >ObdTxPid,Z
         CLRW    >ObdRespByte2,Z
         CLRW    >ObdA2C,Z
         CLR     >ObdWork,Z
@@ -19421,7 +19421,7 @@ L1CC6C:
         ORP     #$00E0
         LDAA    #$47
         STAA    >SciObdState,Z
-        CLRW    $03F4,Z
+        CLRW    >ObdTxPid,Z
         CLRW    >ObdRespByte2,Z
         CLRW    >ObdA2C,Z
         CLR     >ObdWork,Z
@@ -19492,7 +19492,7 @@ L1CD18:
         BCLR    >SCCR1_L,Z,#$20                          ; bit 5: RIE: SCI receive interrupt enable
         BSET    >DiagBusFlags,Z,#$80                     ; bit 7: SCI transmit pending (SciPitService, cleared by SciInterrupt)
         LDAA    >SCSR_L,Z
-        LDAA    $03F0,Z
+        LDAA    >ObdTxHeader,Z
         STAA    >SCDR_L,Z
         BSET    >SCCR1_L,Z,#$80                          ; bit 7: TIE: SCI transmit interrupt enable
         INC     >SciTimer,Z
@@ -19513,7 +19513,7 @@ L1CD54:
         BCLR    >SCCR1_L,Z,#$20                          ; bit 5: RIE: SCI receive interrupt enable
         BSET    >DiagBusFlags,Z,#$80                     ; bit 7: SCI transmit pending (SciPitService, cleared by SciInterrupt)
         LDAA    >SCSR_L,Z
-        LDAA    $03F0,Z
+        LDAA    >ObdTxHeader,Z
         STAA    >SCDR_L,Z
         BSET    >SCCR1_L,Z,#$80                          ; bit 7: TIE: SCI transmit interrupt enable
         INC     >SciTimer,Z
@@ -19561,9 +19561,9 @@ L1CDDC:
         CLR     >ObdRequestId,Z
         CLR     >SciObdByte,Z
         LDD     #$486B
-        STD     $03F0,Z
+        STD     >ObdTxHeader,Z
         LDAA    #$40
-        STAA    $03F2,Z
+        STAA    >Iso9141InitBits,Z
         LDE     #$03EF
         CLRA
         LDAB    >ObdRequestIndex,Z
@@ -20322,7 +20322,7 @@ L1D532:
         LDAB    >SparkTermTipIn,Z
         SXT
         ADE
-        LDAB    $01B5,Z
+        LDAB    >IdleRpmSparkTerm,Z
         SXT
         ADE
         LDAB    >SparkTermHighSpeed,Z

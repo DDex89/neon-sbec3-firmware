@@ -14802,7 +14802,7 @@ L0A126:
         LDAA    $19,X
         BMI     L0A134
         ADDA    $070B
-        STAA    $05D7,Z
+        STAA    >O2FlexOffsetValue,Z
         BRA     L0A13E
 L0A134:
         ADDA    $070C
@@ -17512,11 +17512,11 @@ L0BEFE:
         BCC     L0BF06
         BRA     L0BF3E
 L0BF06:
-        LDAA    $06A9,Z
+        LDAA    >IdleStableCount,Z
         TAB
         INCA
         BEQ     L0BF14
-        STAA    $06A9,Z
+        STAA    >IdleStableCount,Z
 L0BF14:
         CMPB    $1D5F
         BCS     L0BF3E

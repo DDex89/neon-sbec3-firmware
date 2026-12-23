@@ -8701,6 +8701,38 @@
    "category": "Cooling fan",
    "size": 1,
    "name": "FanIdleSpeedMaxSet"
+  },
+  "0518": {
+   "name": "AcLaunchCutThrottle",
+   "desc": "A/C cut-out 2: throttle at or above this value",
+   "size": 1,
+   "category": "A/C"
+  },
+  "051E": {
+   "name": "AcWotCutThrottle",
+   "desc": "A/C cut-out 1 (AcCutLogic): ThrottleAboveClosed at or above this cuts the A/C for AcWotCutTime",
+   "size": 1,
+   "category": "A/C"
+  },
+  "0C15": {
+   "name": "WotEnrichCoolantMin",
+   "desc": "WOT time enrichment runs at or above this coolant",
+   "unit": "tempc",
+   "size": 1,
+   "category": "Fuel"
+  },
+  "1648": {
+   "name": "PurgeStartRampMask",
+   "desc": "Purge start ramp (PurgeRampControl): mask of the low ramp counter that sets the period of a PurgeStartRamp step",
+   "size": 1,
+   "unit": "raw",
+   "category": "Fuel"
+  },
+  "265E": {
+   "name": "SpeedCtlThrottleHoldInit",
+   "desc": "ThrottleInputs: start value of ThrottleSpeedCtlHold, counted down once per 8 passes while speed control is engaged",
+   "size": 1,
+   "category": "Speed control"
   }
  },
  "special": {

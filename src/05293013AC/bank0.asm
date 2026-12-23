@@ -15956,7 +15956,7 @@ L0A228:
         LDAA    $19,X
         BMI     L0A236
         ADDA    >O2FlexOffsetStep
-        STAA    $05E7,Z
+        STAA    >O2FlexOffsetValue,Z
         BRA     L0A240
 L0A236:
         ADDA    >O2FlexOffsetStepNeg
@@ -18673,13 +18673,13 @@ L0BFA8:
         BCLR    >IdleFlags6,Z,#$10                       ; bit 4: idle conditions for learning met (IdleStateFlags)
         BRSET   >IdleFlags3,Z,#$02,L0BFD8
         BRSET   >EngineStateFlags,Z,#$80,L0BFC2          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
-        TST     $06B7,Z
+        TST     >IdleStableCount,Z
         BEQ     L0C00C
 L0BFC2:
-        LDAA    $06B7,Z
+        LDAA    >IdleStableCount,Z
         ADDA    #$01
         SBCA    #$00
-        STAA    $06B7,Z
+        STAA    >IdleStableCount,Z
         CMPA    $1D78
         BCS     L0C00C
         BSET    >IdleFlags3,Z,#$02

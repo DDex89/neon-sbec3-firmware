@@ -2224,7 +2224,7 @@ L11714:
         LDAB    >ThrottleAboveClosed,Z
         CMPB    $0359
         BCS     L11732
-        LDAB    $0356,Z
+        LDAB    >BaroUpdateSteps,Z
         CMPB    $035A
         BCS     L11734
         LDAB    <Baro,Z
@@ -2238,7 +2238,7 @@ L11732:
 L11734:
         INCB
         BMI     L1173C
-        STAB    $0356,Z
+        STAB    >BaroUpdateSteps,Z
 L1173C:
         LDAB    <Baro,Z
         CMPB    #$B5
@@ -2519,10 +2519,10 @@ L11A54:
         NEGA
         CMPA    #$08
         BHI     L11A78
-        LDAA    $0721,Z
+        LDAA    >ThrottleOpenDelay,Z
         CMPA    $2338
         BCC     L11A78
-        INC     $0721,Z
+        INC     >ThrottleOpenDelay,Z
         BRA     L11AC6
 L11A78:
         BRSET   >ThrottleState,Z,#$10,L11A8E             ; bit 4: closed position stepped to a new minimum, probably (ThrottleClosedLearn only)
@@ -2544,13 +2544,13 @@ L11A9A:
         BCLR    >IdleFlags3,Z,#$01                       ; bit 0: throttle closed since the last opening: dashpot started (ThrottleClosedLearn)
         BSET    >ThrottleState,Z,#$80                    ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
 L11AAE:
-        CLR     $0721,Z
+        CLR     >ThrottleOpenDelay,Z
         BCLR    >SparkFaultFlags,Z,#$20                  ; bit 5: idle spark hold: cleared when the throttle closes, on a gear change or by a diagnostic command; read by the spark and idle code
         LDAA    >SpeedCtlThrottleHoldInit
         STAA    >ThrottleSpeedCtlHold,Z
         LBRA    L11B6C
 L11AC2:
-        CLR     $0721,Z
+        CLR     >ThrottleOpenDelay,Z
 L11AC6:
         BRCLR   >IoCtl13,Z,#$80,L11AEE
         BRSET   >SpeedCtlState,Z,#$80,L11AEE             ; bit 7: speed control off: not engaged or cancelled (set at reset and on cancel)
@@ -3341,7 +3341,7 @@ RawScale69:
         LDAA    >ThrottleAboveClosed,Z
         LDAB    #$FD
         MUL
-        STAA    $0362,Z
+        STAA    >ThrottleAboveClosedScaled,Z
         RTS
 
 ;---------------------------------------------------------------------------------------------------
@@ -7457,11 +7457,11 @@ SurgeFilters:
         JSR     Blend16Signed
         AIS     #$04
         STD     >SurgeAccelSlow,Z
-        LDE     $0639,Z
+        LDE     >SurgeFilterPrev,Z
         STE     >Temp4FC,Z
         LDE     >SurgeFilterWord,Z
         SDE
-        STE     $0639,Z
+        STE     >SurgeFilterPrev,Z
         LDD     <Temp4FC,Z
         PSHM    D,E
         LDAA    $1BD1
@@ -7821,18 +7821,18 @@ KnockLearnUpdate:
         CMPB    >KnockEventsMin
         BCS     L15454
 L1540A:
-        CLR     $038D,Z
+        CLR     >KnockLearnSteps,Z
         BRA     L15454
 L15410:
-        LDAA    $038D,Z
+        LDAA    >KnockLearnSteps,Z
         INCA
         CMPA    $1CEF
         BCC     L15422
-        STAA    $038D,Z
+        STAA    >KnockLearnSteps,Z
         BRA     L15454
 L15422:
         CLRA
-        STAA    $038D,Z
+        STAA    >KnockLearnSteps,Z
         LDAA    $1CF2
         NEGA
         BVC     L15432
@@ -10439,7 +10439,7 @@ L16EDA:
 DiagStatusBits:
         LDX     #$428E
         JSR     CollectBits
-        STAA    $02EE,Z
+        STAA    >DiagStatusByte,Z
         RTS
         dc.b    $27,$4C,$80,$40,$20,$10,$08,$04,$02,$01,$00,$00,$00,$00,$35,$A8
         dc.b    $35,$94,$39,$22,$3C,$E2,$38,$A0,$35,$D0,$80,$40,$20,$10,$08,$04
@@ -10704,7 +10704,7 @@ L171A4:
 ;---------------------------------------------------------------------------------------------------
 EepromReadbackList:
         dc.b    $00,$08,$00,$09,$00,$97,$00,$98          ; EEPROM $008 -> SecurityStatus, EEPROM $009 -> OutputTest94D, EEPROM $097 -> OutputTestC27, EEPROM $098 -> $03A8
-        dc.b    $00,$0C,$00,$0D,$00,$0F,$00,$62          ; EEPROM $00C -> StoredFlexEthanol, EEPROM $00D -> $04AA, EEPROM $00F -> CamCrank950, EEPROM $062 -> $04AD
+        dc.b    $00,$0C,$00,$0D,$00,$0F,$00,$62          ; EEPROM $00C -> StoredFlexEthanol, EEPROM $00D -> Eeprom0DCopy, EEPROM $00F -> CamCrank950, EEPROM $062 -> $04AD
         dc.b    $00,$63,$00,$64,$00,$65,$00,$66          ; EEPROM $063 -> $04AE, EEPROM $064 -> $04AF, EEPROM $065 -> $04B0, EEPROM $066 -> $04B1
         dc.b    $00,$67,$00,$68,$00,$69,$00,$6A          ; EEPROM $067 -> $04B2, EEPROM $068 -> $04B3, EEPROM $069 -> $04B4, EEPROM $06A -> $04B5
         dc.b    $00,$6B,$00,$6C,$00,$6D,$00,$6E          ; EEPROM $06B -> $04B6, EEPROM $06C -> $04B7, EEPROM $06D -> $04B8, EEPROM $06E -> $04B9
@@ -10719,7 +10719,7 @@ EepromReadbackList:
         dc.b    $00,$CF,$00,$D0,$00,$D1,$00,$D2          ; EEPROM $0CF -> MonData64F, EEPROM $0D0 -> MonData650, EEPROM $0D1 -> MonTask5F0, EEPROM $0D2 -> MonTask5F1
         dc.b    $00,$D3,$00,$D4,$00,$D5,$00,$D6          ; EEPROM $0D3 -> MonTask5F2, EEPROM $0D4 -> MonTask5F3, EEPROM $0D5 -> MonData6435F4, EEPROM $0D6 -> MonTask5F5
         dc.b    $00,$D7,$00,$D8,$00,$D9,$00,$DA          ; EEPROM $0D7 -> Ldp5F6, EEPROM $0D8 -> IdleRpm5F7, EEPROM $0D9 -> MonTask5F8, EEPROM $0DA -> MonTask5F9
-        dc.b    $00,$DB,$00,$DC,$00,$DD,$00,$80          ; EEPROM $0DB -> MonEnable5FA, EEPROM $0DC -> $071A, EEPROM $0DD -> $071B, EEPROM $080 -> MisfireThreshold634
+        dc.b    $00,$DB,$00,$DC,$00,$DD,$00,$80          ; EEPROM $0DB -> MonEnable5FA, EEPROM $0DC -> MonTaskDVoltsLow, EEPROM $0DD -> MonTaskDVoltsHigh, EEPROM $080 -> MisfireThreshold634
         dc.b    $00,$81,$00,$82,$00,$83,$00,$84          ; EEPROM $081 -> MisfireThreshold63A, EEPROM $082 -> ClosedLoop639, EEPROM $083 -> $04E8, EEPROM $084 -> MonData63C
         dc.b    $00,$85,$00,$8A,$00,$8B,$00,$8C          ; EEPROM $085 -> $04EA, EEPROM $08A -> Ldp59C, EEPROM $08B -> FuelSysCountAfterClear, EEPROM $08C -> ClosedLoop641
         dc.b    $00,$8F,$00,$DE,$00,$DF,$00,$E0          ; EEPROM $08F -> MonTask657, EEPROM $0DE -> Misfire63E, EEPROM $0DF -> MisfireThreshold63F, EEPROM $0E0 -> $071F
@@ -10731,7 +10731,7 @@ EepromReadbackList:
 ;---------------------------------------------------------------------------------------------------
 EepromReadbackRam:
         dc.b    $04,$A8,$04,$A9,$03,$A7,$03,$A8          ; SecurityStatus, OutputTest94D, OutputTestC27, $03A8
-        dc.b    $03,$5E,$04,$AA,$04,$AC,$04,$AD          ; StoredFlexEthanol, $04AA, CamCrank950, $04AD
+        dc.b    $03,$5E,$04,$AA,$04,$AC,$04,$AD          ; StoredFlexEthanol, Eeprom0DCopy, CamCrank950, $04AD
         dc.b    $04,$AE,$04,$AF,$04,$B0,$04,$B1          ; $04AE, $04AF, $04B0, $04B1
         dc.b    $04,$B2,$04,$B3,$04,$B4,$04,$B5          ; $04B2, $04B3, $04B4, $04B5
         dc.b    $04,$B6,$04,$B7,$04,$B8,$04,$B9          ; $04B6, $04B7, $04B8, $04B9
@@ -10746,7 +10746,7 @@ EepromReadbackRam:
         dc.b    $05,$0D,$05,$0E,$07,$0F,$07,$10          ; MonData64F, MonData650, MonTask5F0, MonTask5F1
         dc.b    $07,$11,$07,$12,$07,$13,$07,$14          ; MonTask5F2, MonTask5F3, MonData6435F4, MonTask5F5
         dc.b    $07,$15,$07,$16,$07,$17,$07,$18          ; Ldp5F6, IdleRpm5F7, MonTask5F8, MonTask5F9
-        dc.b    $07,$19,$07,$1A,$07,$1B,$04,$E1          ; MonEnable5FA, $071A, $071B, MisfireThreshold634
+        dc.b    $07,$19,$07,$1A,$07,$1B,$04,$E1          ; MonEnable5FA, MonTaskDVoltsLow, MonTaskDVoltsHigh, MisfireThreshold634
         dc.b    $04,$E7,$04,$E6,$04,$E8,$04,$E9          ; MisfireThreshold63A, ClosedLoop639, $04E8, MonData63C
         dc.b    $04,$EA,$04,$E0,$07,$20,$07,$1C          ; $04EA, Ldp59C, FuelSysCountAfterClear, ClosedLoop641
         dc.b    $07,$23,$07,$1D,$07,$1E,$07,$1F          ; MonTask657, Misfire63E, MisfireThreshold63F, $071F
@@ -11555,7 +11555,7 @@ L17A9E:
         LBNE    L17F82
         TST     >ObdTxItemsLeft,Z
         LBNE    L180F8
-        TST     $02FB,Z
+        TST     >ObdMode6Index,Z
         LBNE    L18508
         LDAA    >SciReplyState,Z
         CMPA    #$0C
@@ -12510,7 +12510,7 @@ L18524:
         LDAB    #$01
         TBYK
 L18528:
-        LDAB    $02FB,Z
+        LDAB    >ObdMode6Index,Z
         LDY     #$84BC
         ABY
         LDE     $0000,Y
@@ -12518,10 +12518,10 @@ L18528:
         ANDA    $03,Y
         BNE     L18556
         ADDB    #$06
-        STAB    $02FB,Z
+        STAB    >ObdMode6Index,Z
         CMPB    #$42
         BCS     L18528
-        CLR     $02FB,Z
+        CLR     >ObdMode6Index,Z
         TST     >ObdWork,Z
         BNE     L185AC
         PULM    CCR
@@ -12549,12 +12549,12 @@ L18556:
         XGDX
         STE     $0000,X
         INC     >ObdWork,Z
-        LDAB    $02FB,Z
+        LDAB    >ObdMode6Index,Z
         ADDB    #$06
-        STAB    $02FB,Z
+        STAB    >ObdMode6Index,Z
         CMPB    #$42
         BCS     L185A2
-        CLR     $02FB,Z
+        CLR     >ObdMode6Index,Z
         BRA     L185AC
 L185A2:
         LDAA    >ObdWork,Z
@@ -13099,10 +13099,10 @@ L18BCC:
         CMPA    >MonTask5F8,Z
         BHI     L18BF0
         BCLR    >MonData646,Z,#$08
-        LDAA    $071B,Z
+        LDAA    >MonTaskDVoltsHigh,Z
         CMPA    >BatteryVolts2,Z
         BCS     L18C06
-        LDAB    $071A,Z
+        LDAB    >MonTaskDVoltsLow,Z
         CMPB    >BatteryVolts2,Z
         BHI     L18C06
         BCLR    >MonData647,Z,#$01
@@ -14108,7 +14108,7 @@ L196C2:
 L196D4:
         ORAA    #$01
 L196D6:
-        LDAB    $04AA,Z
+        LDAB    >Eeprom0DCopy,Z
         BNE     L196E6
         LDAB    >ThrottleAboveClosed,Z
         CMPB    #$05
@@ -16945,17 +16945,17 @@ CatMonEnableTimer:
         CMPB    >CatCruiseSpeedMin
         BCS     L1B574
         BRSET   >CatMonFlags,Z,#$01,L1B57C               ; bit 0: cruise held long enough: warm (coolant at or above $2610), off WOT, vehicle speed at or above $260F for $2613 counts (CatMonEnableTimer); selects the cruise set of O2 activity counters in CatMonO2Activity
-        LDAA    $0207,Z
+        LDAA    >CatMonEnableCount,Z
         CMPA    $2613
         BCC     L1B56E
         INCA
-        STAA    $0207,Z
+        STAA    >CatMonEnableCount,Z
         BRA     L1B57C
 L1B56E:
         BSET    >CatMonFlags,Z,#$01                      ; bit 0: cruise held long enough: warm (coolant at or above $2610), off WOT, vehicle speed at or above $260F for $2613 counts (CatMonEnableTimer); selects the cruise set of O2 activity counters in CatMonO2Activity
         BRA     L1B57C
 L1B574:
-        CLR     $0207,Z
+        CLR     >CatMonEnableCount,Z
         BCLR    >CatMonFlags,Z,#$01                      ; bit 0: cruise held long enough: warm (coolant at or above $2610), off WOT, vehicle speed at or above $260F for $2613 counts (CatMonEnableTimer); selects the cruise set of O2 activity counters in CatMonO2Activity
 L1B57C:
         RTS
@@ -17577,14 +17577,14 @@ L1BC1E:
         TAB
         LDAA    $3D69
         SBA
-        STAA    $0265,Z
+        STAA    >FuelSenderMonDelta,Z
         LBRA    L1BD38
 L1BC38:
         SUBA    >FuelLevelScaled,Z
         BCC     L1BC40
         CLRA
 L1BC40:
-        STAA    $0265,Z
+        STAA    >FuelSenderMonDelta,Z
         LDAA    >BatteryVolts2,Z
         CMPA    #$B2
         LBCS    L1BD38
@@ -18262,7 +18262,7 @@ L1C2F2:
         CLR     >MisfireRecentA,Z
         CLR     >MisfireRecentB,Z
         CLR     >MisfireRpmDropCount,Z
-        CLR     $0252,Z
+        CLR     >Unread0252,Z
         CLR     >MisfireRecentC,Z
         CLR     >MisfireRecentD,Z
         BCLR    >MonEnableFlags2,Z,#$01                  ; bit 0: misfire threshold in the closed-loop range (MisfireThreshold)
@@ -18367,7 +18367,7 @@ L1C41A:
         BCLR    <DiagStatusFlags,Z,#$10                  ; bit 4: misfire record taken (MisfireCount), cleared by DiagModeTimer
 L1C424:
         CLR     >MisfireWork628,Z
-        CLR     $0252,Z
+        CLR     >Unread0252,Z
         CLR     >MisfireEvents,Z
         CLR     >MisfireTotalA,Z
         CLR     >MisfireRecentA,Z
@@ -18575,7 +18575,7 @@ L1C672:
         CLR     >MisfireRecentA,Z
         CLR     >MisfireRpmDropCount,Z
         CLR     >MisfireRecentB,Z
-        CLR     $0252,Z
+        CLR     >Unread0252,Z
         BRA     L1C688
 L1C684:
         BCLR    >MisfireFlags5,Z,#$40                    ; bit 6: throttle opened: misfire transient hold (MisfireTransient)
@@ -19016,7 +19016,7 @@ MisfireReset:
         CLR     >MisfireTotalD,Z
         CLR     >MisfireRecentD,Z
         CLR     >MisfireCylFailB,Z
-        CLR     $0252,Z
+        CLR     >Unread0252,Z
         CLR     >MisfireRpmDropCount,Z
         CLR     >MisfireRecentA,Z
         CLR     >MisfireRecentB,Z
@@ -20647,7 +20647,7 @@ PnSwitchMonitor2:
         CLRA
         CMPB    >Map,Z
         BCC     L1DD4A
-        LDAA    $0191,Z
+        LDAA    >PnSwitchMon2Count,Z
         INCA
         CMPA    $25AB
         BCS     L1DD4A
@@ -20655,7 +20655,7 @@ PnSwitchMonitor2:
         JSR     ReportFault
         BRA     L1DD4E
 L1DD4A:
-        STAA    $0191,Z
+        STAA    >PnSwitchMon2Count,Z
 L1DD4E:
         RTS
 
@@ -20749,7 +20749,7 @@ PspSwitchMonitor:
         BRA     L1DE48
 L1DE3C:
         BCLR    >DriveFlags,Z,#$48                       ; bit 6: power steering pressure switch active: bit 6 of the switch bits collected from IoInputs0 (map chosen by $032D), unless P0551 is set (SwitchInputsRead); bit 3: follows SwitchInputs2 bit 6 (IdleTargetControl)
-        CLR     $06B8,Z
+        CLR     >Unread06B8,Z
 L1DE44:
         STAB    >PspSwitch668,Z
 L1DE48:
@@ -21124,8 +21124,8 @@ L1E244:
         BRSET   >MainLoopCounter,Z,#$FF,L1E272
         BRA     L1E2AE
 L1E272:
-        INC     $02EC,Z
-        LDAA    $02EC,Z
+        INC     >BrakeSwitchMonCount,Z
+        LDAA    >BrakeSwitchMonCount,Z
         CMPA    $25B1
         BCS     L1E2AE
         INC     >BrakeSwDriveCounter,Z
@@ -21137,7 +21137,7 @@ L1E272:
 L1E296:
         CLR     >BrakeSwDriveCounter,Z
 L1E29A:
-        CLR     $02EC,Z
+        CLR     >BrakeSwitchMonCount,Z
         BCLR    >BrakeSwFlags,Z,#$40                     ; bit 6: vehicle stopped during the brake switch test
         BRA     L1E2AE
 L1E2A4:
@@ -21357,27 +21357,27 @@ L1E46E:
         CPX     #$8187
         BCS     L1E46E
         CLR     >MilFaultCount,Z
-        CLRW    $06F0,Z
-        CLRW    $06F2,Z
+        CLRW    >Unread06F0,Z
+        CLRW    >Unread06F2,Z
         CLRW    >O2DownResponseTime,Z
         CLR     >TransMilState,Z
         PULM    K,X
         RTS
 L1E490:
-        LDAA    $019C,Z
+        LDAA    >FaultClearStep,Z
         BEQ     L1E50A
         SUBA    #$20
         BITA    #$E0
         BNE     L1E504
         PSHM    CCR
         ORP     #$00E0
-        STAA    $019C,Z
+        STAA    >FaultClearStep,Z
         LDAB    >ControlFlagsC39,Z
         EORB    #$10
         STAB    >ControlFlagsC39,Z
         PULM    CCR
         JSR     MilLampOutput
-        LDAA    $019C,Z
+        LDAA    >FaultClearStep,Z
         DECA
         BITA    #$0F
         BEQ     L1E4C4
@@ -21386,7 +21386,7 @@ L1E490:
 L1E4C4:
         BRSET   >DiagParam1,Z,#$40,L1E56A
         BRSET   >DiagParam1,Z,#$80,L1E562
-        BRSET   $019C,Z,#$10,L1E50A
+        BRSET   >FaultClearStep,Z,#$10,L1E50A
         LDAB    >DiagParam1,Z
         DECB
         BEQ     L1E4EC
@@ -21409,7 +21409,7 @@ L1E4EC:
         ASLA
         ORAA    #$90
 L1E504:
-        STAA    $019C,Z
+        STAA    >FaultClearStep,Z
         BRA     L1E56E
 L1E50A:
         LDAB    >DiagParam1,Z
@@ -21448,7 +21448,7 @@ L1E538:
         ANDA    #$FE
         ORAA    #$E0
 L1E554:
-        STAA    $019C,Z
+        STAA    >FaultClearStep,Z
         BRA     L1E56E
 L1E55A:
         BSET    >DiagParam1,Z,#$80
@@ -22926,17 +22926,17 @@ L1F51E:
         LDAA    >EngineRpm,Z
         LDX     #MisfireRecordHoldRpm
         JSR     Lookup2D
-        CMPA    $040F,Z
+        CMPA    >MisfireRecordHold,Z
         BLS     L1F542
-        STAA    $040F,Z
+        STAA    >MisfireRecordHold,Z
 L1F542:
-        TST     $040F,Z
+        TST     >MisfireRecordHold,Z
         BEQ     L1F558
-        DEC     $040F,Z
+        DEC     >MisfireRecordHold,Z
         BRA     L1F55C
 L1F54E:
         CLR     >DiagModeFlags,Z
-        CLR     $040F,Z
+        CLR     >MisfireRecordHold,Z
         BRA     L1F56C
 L1F558:
         CLRB

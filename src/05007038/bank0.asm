@@ -594,7 +594,13 @@ AcPressureHighCut:
         dc.b    $00                                      ; A/C clutch (AcClutchControl): A/C sensor at or above this value cuts the clutch (high pressure); also used by the IAC A/C logic
 AcPressureHighRestore:
         dc.b    $00                                      ; A/C clutch: after a cut, the sensor must fall below this value before the clutch returns
-        dc.b    $90,$33,$FF,$07,$14,$1E,$32,$76,$FF,$0A,$13,$74,$81,$B1,$FC,$FC
+        dc.b    $90
+AcLaunchCutThrottle:
+        dc.b    $33                                      ; A/C cut-out 2: throttle at or above this value
+        dc.b    $FF,$07,$14,$1E,$32
+AcWotCutThrottle:
+        dc.b    $76                                      ; A/C cut-out 1 (AcCutLogic): ThrottleAboveClosed at or above this cuts the A/C for AcWotCutTime
+        dc.b    $FF,$0A,$13,$74,$81,$B1,$FC,$FC
 EgrVacuumMin:
         dc.b    $14                                      ; EGR enable: manifold vacuum above this value
 EgrVacuumHyst:
@@ -678,7 +684,7 @@ ResetCoolantInit:
 ; CrankEthanolScale ($0593): 2D table, 1 points, unsigned
 ; Cranking: flex-fuel ethanol content to row position of CrankEthanolCoolant
 ; x: raw, y: pos256 (units: docs/en/calibration.md)
-; Inputs: $2F,Z
+; Inputs: FlexEthanol
 ; Read at $09A6A
 ;---------------------------------------------------------------------------------------------------
 CrankEthanolScale:
@@ -1548,7 +1554,9 @@ FuelEventRpmAdder:
         dc.b    1,$80                                    ; points, flags
         dc.b    255,0                                    ; x, y
 
-        dc.b    $FF,$FF,$FF,$FF,$80,$03,$FE,$00,$00,$FE
+        dc.b    $FF,$FF,$FF,$FF,$80,$03,$FE,$00,$00
+WotEnrichCoolantMin:
+        dc.b    $FE                                      ; WOT time enrichment runs at or above this coolant
 WotEnrichRpmMin:
         dc.b    $FE                                      ; WOT time enrichment runs at or above this engine rpm
 WotEnrichStep:
@@ -2803,7 +2811,7 @@ EventCorrStepsBase:
 ;---------------------------------------------------------------------------------------------------
 ; EventCorrStepsAux ($1600): word-step list, 5 entries (LookupWordStep: keys descending; the first entry whose key is at or below the input gives the word, the last entry otherwise)
 ; Word-step list for EventCorrections keyed by RAM $044D; its result replaces the EventCorrStepsAcLoad/Base result when its high byte is higher; the word goes to EventCorrWork1 (high byte) and EventCorrWork2 (low byte) for the per-event correction
-; Inputs: $044D,Z
+; Inputs: EventCorrEvents
 ; Read at $09536
 ;---------------------------------------------------------------------------------------------------
 EventCorrStepsAux:
@@ -2874,7 +2882,10 @@ PurgeMapMax:
         dc.b    $FF                                      ; Purge runs below this MAP
 O2MemFlexDiffMax:
         dc.b    $14                                      ; Long-term cell update: with FuelModeFlags2 bit 7 a cell more than this below the flex reference cell is replaced by it
-        dc.b    $01,$84,$0F,$0A
+        dc.b    $01,$84
+PurgeStartRampMask:
+        dc.b    $0F                                      ; Purge start ramp (PurgeRampControl): mask of the low ramp counter that sets the period of a PurgeStartRamp step
+        dc.b    $0A
 PurgeDelayInit:
         dc.b    $B3                                      ; Start value of the purge delay PurgeStartRamp (reset, PurgeEnable, PurgeReset)
 PurgeRampFull:
@@ -5854,7 +5865,8 @@ SpeedCtlCancelHold:
         dc.b    $0A                                      ; Speed control: hold count (SpeedCtlCancelTimer) set on the cancel condition
 SpeedCtlRpmMax:
         dc.b    $BC                                      ; Speed control engagement: engine rpm below this value
-        dc.b    $64
+SpeedCtlThrottleHoldInit:
+        dc.b    $64                                      ; ThrottleInputs: start value of ThrottleSpeedCtlHold, counted down once per 8 passes while speed control is engaged
 SpeedCtlApplyThrottleMin:
         dc.b    $00                                      ; Speed control: throttle opening at or above which the vacuum pulse is limited by the tables at $2BB5/$2BBD
 
@@ -8011,7 +8023,7 @@ ThermistorHot:
 ; Thermistor3Curve ($4261): 2D table, 10 points, unsigned
 ; ADC counts of a third thermistor input (BatteryTempRaw or BusTempRaw3) to temperature, into Temp3
 ; x: raw, y: tempc (units: docs/en/calibration.md)
-; Inputs: $053F,Z
+; Inputs: BatteryTempAdcRaw
 ; Read at $071CC, $133A4
 ;---------------------------------------------------------------------------------------------------
 Thermistor3Curve:
@@ -8024,7 +8036,7 @@ Thermistor3Curve:
 ; Thermistor3CurveAlt ($4277): 2D table, 7 points, unsigned
 ; Alternative curve for the third thermistor input, chosen by calibration bit Options032A bit 2
 ; x: raw, y: tempc (units: docs/en/calibration.md)
-; Inputs: $053F,Z
+; Inputs: BatteryTempAdcRaw
 ; Read at $071CC, $133A4
 ;---------------------------------------------------------------------------------------------------
 Thermistor3CurveAlt:
@@ -8638,7 +8650,7 @@ L04984:
 L04998:
         JSR     Lookup2D
 L0499C:
-        STAA    $01B5,Z
+        STAA    >IdleRpmSparkTerm,Z
         BRSET   >IdleFlags7,Z,#$20,L049B2                ; bit 5: idle conditions met without a recent shift (IdleStateFlags)
         CLR     >IacStepSum,Z
         CLR     >IdleErrorSum,Z
@@ -8791,10 +8803,10 @@ L04B16:
         BCLR    >IdleFlags6,Z,#$40                       ; bit 6: idle air learning allowed: no flex cold start (IacLearn)
 L04B1A:
         CLRA
-        LDAB    $01A5,Z
+        LDAB    >IacLearnNeutral,Z
         BRSET   >Options0324,#$08,L04B30                 ; bit 3: manual transmission: the gear state, park/neutral, starter-cut and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, StarterCut, IdleRpmTarget and others); set in 05007038 and 05293148AA
         BRCLR   >DriveFlags,Z,#$20,L04B30                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
-        LDAB    $01A4,Z
+        LDAB    >IacLearnDrive,Z
 L04B30:
         STD     <ScratchE,Z
         CLRE
@@ -8829,16 +8841,16 @@ L04B6C:
         BRCLR   >DriveFlags,Z,#$20,L04B7E                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         XGAB
 L04B7E:
-        STAA    $01A4,Z
-        STAB    $01A5,Z
+        STAA    >IacLearnDrive,Z
+        STAB    >IacLearnNeutral,Z
         BRCLR   >IdleFlags6,Z,#$40,L04C3E                ; bit 6: idle air learning allowed: no flex cold start (IacLearn)
-        LDAA    $01C3,Z
+        LDAA    >IacLearnTimer,Z
         CMPA    $22F5
         BCC     L04B9E
-        INC     $01C3,Z
+        INC     >IacLearnTimer,Z
         LBRA    L04C3E
 L04B9E:
-        CLR     $01C3,Z
+        CLR     >IacLearnTimer,Z
         LDAB    >IacTarget,Z
         CLRA
         SUBB    <Scratch4,Z
@@ -8883,11 +8895,11 @@ L04C0C:
         BRSET   >Options0324,#$08,L04C28                 ; bit 3: manual transmission: the gear state, park/neutral, starter-cut and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, StarterCut, IdleRpmTarget and others); set in 05007038 and 05293148AA
         BRCLR   >DriveFlags,Z,#$20,L04C28                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         LDY     #$8044
-        LDAB    $01A4,Z
+        LDAB    >IacLearnDrive,Z
         BRA     L04C32
 L04C28:
         LDY     #$804C
-        LDAB    $01A5,Z
+        LDAB    >IacLearnNeutral,Z
         TDE
 L04C32:
         PULM    D
@@ -8913,11 +8925,11 @@ L04C62:
         BRSET   >Options0324,#$08,L04C7E                 ; bit 3: manual transmission: the gear state, park/neutral, starter-cut and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, StarterCut, IdleRpmTarget and others); set in 05007038 and 05293148AA
         BRCLR   >DriveFlags,Z,#$20,L04C7E                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         LDY     #$8044
-        LDAB    $01A4,Z
+        LDAB    >IacLearnDrive,Z
         BRA     L04C88
 L04C7E:
         LDY     #$804C
-        LDAB    $01A5,Z
+        LDAB    >IacLearnNeutral,Z
         TDE
 L04C88:
         PULM    D
@@ -12008,7 +12020,7 @@ L06D6A:
         ADCA    #$00
         STAA    <FuelLevelScaled,Z
         CLRA
-        STAA    $2F,Z
+        STAA    <FlexEthanol,Z
         JSR     QspiStartupConfig
         TZX
         LDX     #$FD18
@@ -12151,7 +12163,7 @@ L06F5E:
         JSR     CatTempInput
 L06F6C:
         LDAA    >RJURR1_L,Z
-        STAA    $053F,Z
+        STAA    >BatteryTempAdcRaw,Z
         LDAA    >PORTC,Z
         ANDA    #$EF
         ORAA    #$08
@@ -12337,7 +12349,7 @@ L0718C:
 L071A8:
         STAB    >AcSensor,Z
         LDAB    #$BE
-        LDAA    $053F,Z
+        LDAA    >BatteryTempAdcRaw,Z
         CMPA    >BatteryTempRawHigh
         BHI     L071D0
         CMPA    >BatteryTempRawLow
@@ -13721,7 +13733,7 @@ WotEnrichControl:
         BRCLR   >ThrottleState,Z,#$40,L081D0             ; bit 6: wide-open throttle (DetectWot)
         CLRW    >WotEnrichTimer2,Z
         LDAA    <CoolantTemp,Z
-        CMPA    $0C15
+        CMPA    >WotEnrichCoolantMin
         LBCS    L081CA
         LDAA    <EngineRpm,Z
         CMPA    >WotEnrichRpmMin
@@ -13752,7 +13764,7 @@ L081DC:
         LDAB    >DecelFuelFactor,Z
         BNE     L08220
         LDAA    <CoolantTemp,Z
-        CMPA    $0C15
+        CMPA    >WotEnrichCoolantMin
         BCS     L081F2
         LDAA    <EngineRpm,Z
         CMPA    >WotEnrichRpmMin
@@ -15733,7 +15745,7 @@ L09522:
 L09526:
         JSR     LookupWordStep
         STD     >Temp4F2,Z
-        LDAA    $044D,Z
+        LDAA    >EventCorrEvents,Z
         LDX     #EventCorrStepsAux
         JSR     LookupWordStep
         CMPA    >Temp4F2,Z
@@ -16260,7 +16272,7 @@ L09A56:
         TAB
 L09A60:
         STAB    >CrankCoolant,Z
-        LDAA    $2F,Z
+        LDAA    <FlexEthanol,Z
         LDX     #CrankEthanolScale
         JSR     Lookup2D
         LDAB    <CoolantTemp,Z
@@ -17530,7 +17542,7 @@ L0A4F0:
         INC     >AfterStartSparkPass,Z
 L0A4FA:
         BRSET   <FuelModeFlags2,Z,#$80,L0A502            ; bit 7: byte writes only; read by the event fuel, spark, misfire and purge code
-        CLR     $044D,Z
+        CLR     >EventCorrEvents,Z
 L0A502:
         BRCLR   >StartFlags,Z,#$08,L0A532                ; bit 3: hot start: coolant at reset at or above HotStartCoolantMin
         BRCLR   <FuelModeFlags2,Z,#$08,L0A522            ; bit 3: idle enrichment active: MAP below IdleFuelMapMax (IdleEnrichment)
@@ -22669,31 +22681,31 @@ L0D862:
         LDAB    >PurgeStartRamp,Z
         BEQ     L0D89E
         MUL
-        LDAB    $0634,Z
+        LDAB    >PurgeStartRampHigh,Z
         CMPB    $1649
         BEQ     L0D880
-        INC     $0635,Z
+        INC     >PurgeStartRampLow,Z
         BNE     L0D89E
-        INC     $0634,Z
+        INC     >PurgeStartRampHigh,Z
         BRA     L0D89E
 L0D880:
-        LDAB    $0635,Z
+        LDAB    >PurgeStartRampLow,Z
         INCB
-        STAB    $0635,Z
-        ANDB    $1648
-        CMPB    $1648
+        STAB    >PurgeStartRampLow,Z
+        ANDB    >PurgeStartRampMask
+        CMPB    >PurgeStartRampMask
         BNE     L0D89E
         LDAB    >PurgeStartRamp,Z
         INCB
         STAB    >PurgeStartRamp,Z
 L0D89E:
-        STAA    $0633,Z
+        STAA    >PurgeCommandRamped,Z
         BRCLR   >Options032F,#$80,L0D8B2                 ; bit 7: purge variant (PurgeRampControl, PurgeVaporLearn)
         LDE     >PurgeVapor448,Z
         CPE     #$FFFF
         BNE     L0D8DC
 L0D8B2:
-        LDAA    $0633,Z
+        LDAA    >PurgeCommandRamped,Z
         LDAB    >PurgeStartRamp,Z
         BNE     L0D8DC
         BRSET   >Options0325,#$80,L0D8DC                 ; bit 7: closed loop off: ClosedLoopMain clears the O2 state and the short-term trim
@@ -22704,7 +22716,7 @@ L0D8CC:
         LDAB    >PurgeRampStep,Z
         MUL
         ADCA    #$00
-        ADDA    $0633,Z
+        ADDA    >PurgeCommandRamped,Z
         BCC     L0D8DC
         LDAA    #$FF
 L0D8DC:
@@ -22856,8 +22868,8 @@ L0DA14:
         LDAA    >PurgeDelayInit
         STAA    >PurgeStartRamp,Z
         CLRD
-        STAA    $0634,Z
-        STAB    $0635,Z
+        STAA    >PurgeStartRampHigh,Z
+        STAB    >PurgeStartRampLow,Z
 L0DA52:
         STD     >PurgeBattTimer,Z
 L0DA56:
@@ -23928,27 +23940,27 @@ L0E7FE:
         TBXK
         JSR     SciLogReceive
         JSR     FanPwmOutputCheck
-        DEC     $019B,Z
+        DEC     >PitDivField,Z
         BGT     L0E838
         LDAA    #$04
-        STAA    $019B,Z
+        STAA    >PitDivField,Z
         JSR     DevPortChannel2
         BRCLR   >IoDriver6E,Z,#$20,L0E838                ; bit 5: generator field output on (word bit 13; ChargeControl, Isr_PIT)
         INC     >IdleMap32F,Z
         BNE     L0E838
         DEC     >IdleMap32F,Z
 L0E838:
-        DEC     $019A,Z
+        DEC     >PitDivIacStep,Z
         BGT     L0E848
         LDAA    #$08
-        STAA    $019A,Z
+        STAA    >PitDivIacStep,Z
         JSR     IacStepperDrive
 L0E848:
-        DEC     $06BD,Z
+        DEC     >PitDivCcdTx,Z
         BNE     L0E860
         ORP     #$00E0
         LDAA    #$18
-        STAA    $06BD,Z
+        STAA    >PitDivCcdTx,Z
         JSR     CcdTransmit
         ANDP    #$FF7F
 L0E860:

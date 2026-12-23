@@ -107,9 +107,19 @@ cross-project documentation audit that stays there.
   checked spark trim pair; the flex sensor average and raw input, the fuel sender raw input, the
   ISO 9141 init counters, SparkAdvanceD11Prev and the system test words. Bytes only written and never
   read are named Unread<address>. VacLeakFlags bit 3 on A/B/05269854 is the fuel-level-low flag of
-  FuelLevelProcess (FuelLowSenderMin/Clear, FuelLowMileCount), not the reference's VSS bit.
+  FuelLevelProcess (FuelLowSenderMin/Clear, FuelLowMileCount), not the reference's VSS bit. Then the
+  last A/05269854 bytes (counters of the switch, brake, catalyst-enable, knock-learn and baro steps,
+  EEPROM byte $0D copy, freeze-frame vacuum, misfire record hold) and on B the EEPROM-held voltage
+  window of MonTaskD, ThrottleOpenDelay, IdleStableCount and ObdMode6Index; 30 RAM names and 5
+  constants of A carried to C through aligned routines (IAC and idle MAP learning, A/C cut-outs, PIT
+  dividers, bus bytes, ISO 9141 init, purge start ramp, O2HeaterFlags at C $00AE).
+  Left: A and 05269854 1 each (a $00,Z operand after XGDZ, not RAM); B 29, mostly the Mode 6 test
+  records answered by JumpTable_18086 ($0104-$0107, $011D/$011F, $0120/$0121, $0123/$0126, $00A6);
+  C 78, mostly the OBD/Mode 6 bytes ($009D-$00A8, ObdRequest), the development port
+  (DevPortInit/Service/Channel1-8, $0733-$075D) and reset-time bytes. These go with the OBD protocol
+  survey.
   Unnamed RAM left (below $0800; distinct addresses the code reaches as $xx,Z or $xxxx,Z with no
-  name, counted by the same script throughout): 19 on A, 51 on B, 108 on C, 19 on 05269854. The
+  name, counted by the same script throughout): 1 on A, 29 on B, 78 on C, 1 on 05269854. The
   earlier figures in this item used a different count and are not comparable.
 
 ## 05269854 (1996 PL SOHC ATX)
