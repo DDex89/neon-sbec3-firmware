@@ -1364,7 +1364,7 @@
  "02CD": "Unread02CD",
  "02ED": "ObdTxItemsLeft",
  "02F9": "ObdStoredScanIndex",
- "030F": "BusMsgSeenFlags",
+ "030F": "TransMilState",
  "031A": "ObdRxHeader",
  "031C": "ObdRxSource",
  "031E": "ObdRxPid",

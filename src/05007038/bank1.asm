@@ -2298,7 +2298,7 @@ L1190E:
 L11916:
         CMPA    #$A1
         BNE     L1197E
-        BSET    >BusMsgSeenFlags,Z,#$80
+        BSET    >TransMilState,Z,#$80
         CLR     >BusMsgSilentCount,Z
         BCLR    >FaultSet0D,Z,#$01                       ; bit 0: P1698
         LDAB    $01,Y
@@ -2335,7 +2335,7 @@ L1197E:
         CMPA    #$02
         BNE     L119A4
         CLR     >BusMsgSilentCount,Z
-        BRCLR   >BusMsgSeenFlags,Z,#$80,L11994
+        BRCLR   >TransMilState,Z,#$80,L11994
         BSET    <EquipmentFlags,Z,#$20                   ; bit 5: automatic transmission: set at reset with Options0324 bit 1, or by CcdReceive when the transmission module is seen on the bus
         LDAB    #$04
         STAB    <TransmissionType,Z
@@ -2349,7 +2349,7 @@ L11994:
 L119A4:
         CMPA    #$DC
         BNE     L119BA
-        BSET    >BusMsgSeenFlags,Z,#$80
+        BSET    >TransMilState,Z,#$80
         CLR     >BusMsgSilentCount,Z
         LDAA    $01,Y
         STAA    >BusFlags9CE,Z
@@ -2394,7 +2394,7 @@ L11A14:
 L11A28:
         CMPA    #$7C
         BNE     L11A3C
-        BSET    >BusMsgSeenFlags,Z,#$80
+        BSET    >TransMilState,Z,#$80
         CLR     >BusMsgSilentCount,Z
         LDAA    $01,Y
         STAA    >BusTemp,Z
@@ -2402,7 +2402,7 @@ L11A28:
 L11A3C:
         CMPA    #$52
         BNE     L11A50
-        BSET    >BusMsgSeenFlags,Z,#$80
+        BSET    >TransMilState,Z,#$80
         CLR     >BusMsgSilentCount,Z
         LDAA    $01,Y
         STAA    >BusMsg52Value,Z
@@ -2413,7 +2413,7 @@ L11A50:
         LDAA    $01,Y
         CMPA    #$41
         BNE     L11A98
-        BSET    >BusMsgSeenFlags,Z,#$80
+        BSET    >TransMilState,Z,#$80
         CLR     >BusMsgSilentCount,Z
         LDE     $0002,Y
         LDAB    >FreezeFrame01,Z
@@ -2428,7 +2428,7 @@ L11A74:
         TSTW    >TransBusFaultCode,Z
         BEQ     L11A98
 L11A84:
-        BSET    >BusMsgSeenFlags,Z,#$10
+        BSET    >TransMilState,Z,#$10
         BRA     L11A98
 L11A8A:
         CMPA    #$BE
@@ -8778,7 +8778,7 @@ L15B84:
 ;---------------------------------------------------------------------------------------------------
 TransMilRequest:
         BRCLR   >EquipmentFlags,Z,#$20,L15BEC            ; bit 5: automatic transmission: set at reset with Options0324 bit 1, or by CcdReceive when the transmission module is seen on the bus
-        LDAB    >BusMsgSeenFlags,Z
+        LDAB    >TransMilState,Z
         BITB    #$10
         BEQ     L15BEC
         LDAA    >TransBusStatus,Z
@@ -8819,7 +8819,7 @@ L15BDC:
         ANDB    #$E4
         ORAB    #$04
 L15BE8:
-        STAB    >BusMsgSeenFlags,Z
+        STAB    >TransMilState,Z
 L15BEC:
         RTS
 
@@ -14859,7 +14859,7 @@ L19C74:
         CLR     >MilFaultCount,Z
         CLRW    >TransBusFaultCode,Z
         CLR     >TransBusStatus,Z
-        CLR     >BusMsgSeenFlags,Z
+        CLR     >TransMilState,Z
         PULM    K,X
         RTS
 
@@ -14882,7 +14882,7 @@ MonitorFlagsClear:
 ClearMilRequestState:
         BCLR    >DiagStatusFlags,Z,#$08                  ; bit 3: misfire record taken (MisfireCount), cleared by ClearMilRequestState and DiagModeTimer
         BCLR    >DiagStatusFlags,Z,#$80                  ; bit 7: fault with a MIL request being processed, probably (ObdFaultProcess, cleared by ClearMilRequestState)
-        BCLR    >BusMsgSeenFlags,Z,#$08
+        BCLR    >TransMilState,Z,#$08
         BCLR    >ControlFlagsC39,Z,#$10                  ; bit 4: set at reset and by MilRequestControl and DiagModeTimer; cleared at reset, by ClearMilRequestState, MilRequestControl and DiagModeTimer. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.
         RTS
 
@@ -15028,7 +15028,7 @@ L19DDA:
         BEQ     L19DFC
         BRSET   >DiagStatusFlags,Z,#$80,L19E02           ; bit 7: fault with a MIL request being processed, probably (ObdFaultProcess, cleared by ClearMilRequestState)
         BRCLR   >EquipmentFlags,Z,#$20,L19DFC            ; bit 5: automatic transmission: set at reset with Options0324 bit 1, or by CcdReceive when the transmission module is seen on the bus
-        BRSET   >BusMsgSeenFlags,Z,#$08,L19E02
+        BRSET   >TransMilState,Z,#$08,L19E02
 L19DFC:
         BCLR    >ControlFlagsC39,Z,#$10                  ; bit 4: set at reset and by MilRequestControl and DiagModeTimer; cleared at reset, by ClearMilRequestState, MilRequestControl and DiagModeTimer. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.
         BRA     L19E26
@@ -18600,7 +18600,7 @@ L1C2B4:
         STAA    >MilFaultCount,Z
 L1C2C0:
         BRCLR   >ControlFlagsC39,Z,#$10,L1C2CE           ; bit 4: set at reset and by MilRequestControl and DiagModeTimer; cleared at reset, by ClearMilRequestState, MilRequestControl and DiagModeTimer. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.
-        BRSET   >BusMsgSeenFlags,Z,#$08,L1C2CE
+        BRSET   >TransMilState,Z,#$08,L1C2CE
         ORAA    #$80
 L1C2CE:
         STAA    >ObdResponse,Z
@@ -22702,7 +22702,7 @@ L1EFCA:
         CPX     #$EF64
         BCS     L1F072
 L1F010:
-        BRSET   >BusMsgSeenFlags,Z,#$08,L1F022
+        BRSET   >TransMilState,Z,#$08,L1F022
         BRCLR   >DiagStatusFlags,Z,#$80,L1F03C           ; bit 7: fault with a MIL request being processed, probably (ObdFaultProcess, cleared by ClearMilRequestState)
         LDAA    <FreezeFrameCount,Z
         CMPA    #$03
@@ -23008,7 +23008,7 @@ MisfireFaultRecord:
         TST     <FreezeFrameFault,Z
         LBEQ    L1F36C
         BRSET   >DiagStatusFlags,Z,#$80,L1F2EE           ; bit 7: fault with a MIL request being processed, probably (ObdFaultProcess, cleared by ClearMilRequestState)
-        BRCLR   >BusMsgSeenFlags,Z,#$08,L1F2F8
+        BRCLR   >TransMilState,Z,#$08,L1F2F8
 L1F2EE:
         LDAB    #$80
         STAB    >MisfireRecordD9,Z

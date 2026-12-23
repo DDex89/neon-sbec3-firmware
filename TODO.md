@@ -149,8 +149,8 @@ cross-project documentation audit that stays there.
   ObdStoredScanIndex (mode 3 scan), MonTaskDVoltsLow/High and Eeprom0DCopy (EEPROM-restored, as B),
   ClosedLoopMonDelay (EEPROM $08C; was ClosedLoop641 everywhere), the O2 voltage monitor state bytes
   (O2HighVoltState, O2LowVoltState, O2LowVoltDoneFlags, O2VoltPassFlags), IdleStableCount,
-  ThrottleOpenDelay, ThrottleAboveClosedPrev, MapInRangeCount, O2MonSampleDivider, BusMsgSeenFlags,
-  BusMsg29Value, SecurityTimeoutFlags, ResetCheckSeed, the development port bytes (low bytes of
+  ThrottleOpenDelay, ThrottleAboveClosedPrev, MapInRangeCount, O2MonSampleDivider, TransMilState (as A/B;
+  bit 7 also marks bus messages seen), BusMsg29Value, SecurityTimeoutFlags, ResetCheckSeed, the development port bytes (low bytes of
   DevPortWriteMask/ReadMask/Flags, DevPortWord1-7, only cleared by the ECU) and Unread<address> for
   the write-only bytes. On B: CatMonUpSwitches1Low/2Low (the TID $15/$35 result source), ObdRxPid,
   LdpCycleFlags, PurgeLimitSelect (bit 1 picks the alternate purge limits; never written),

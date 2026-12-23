@@ -1358,7 +1358,7 @@ ClosedLoop639    equ $030A        ; $F830A
 MisfireThreshold63A equ $030B        ; $F830B
 MisfireHoldRpmValue equ $030C        ; $F830C
 MonData63C       equ $030D        ; $F830D
-BusMsgSeenFlags  equ $030F        ; $F830F
+TransMilState    equ $030F        ; $F830F
 LimpFlags        equ $0310        ; $F8310
 ;                 bit 7: vacuum leak / throttle-MAP disagreement confirmed: limp mode (VacuumLeakMonitor)
 ;                 bit 6: limp rpm limit taken from LimpRpmMapFault (VacuumLeakMonitor)

@@ -598,10 +598,6 @@
   "TransBusFaultCode@CcdReceive": {
    "en": "Reviewed on 05293148AA: CcdReceive stores a 16-bit value and tests it a few instructions later; the PIT clear-codes path (MonitorFlagsClear and related loops) clears it; a clear between the read and the store is undone (diagnostics only, same case as MonStatusEgrFlow).",
    "ru": "Разобрано на 05293148AA: CcdReceive записывает 16-битное значение и через несколько инструкций проверяет его; путь стирания кодов в PIT (MonitorFlagsClear и связанные циклы) обнуляет его; обнуление между чтением и записью отменяется (только диагностика, тот же случай, что MonStatusEgrFlow)."
-  },
-  "BusMsgSeenFlags@TransMilRequest": {
-   "en": "Same as TransMilState@TransMilRequest.",
-   "ru": "То же, что TransMilState@TransMilRequest."
   }
  }
 }
