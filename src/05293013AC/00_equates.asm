@@ -320,14 +320,14 @@ ObdTid35Status   equ $011E        ; $F811E
 ObdTid35Result   equ $011F        ; $F811F
 ObdTid41Status   equ $0120        ; $F8120
 ObdTid41Result   equ $0121        ; $F8121
-PurgeFlow174     equ $0122        ; $F8122
+ObdTid51Status   equ $0122        ; $F8122
 ObdTid51Result   equ $0123        ; $F8123
-PurgeResultFlags equ $0124        ; $F8124
-PurgeFlow173     equ $0125        ; $F8125
+ObdTid52Status   equ $0124        ; $F8124
+ObdTid52Result   equ $0125        ; $F8125
 ObdTid53Status   equ $0126        ; $F8126
-PurgeFlow177     equ $0127        ; $F8127
-LdpResultFlags   equ $0129        ; $F8129
-LdpStrokeResult  equ $012A        ; $F812A
+ObdTid53Result   equ $0127        ; $F8127
+ObdTid61Status   equ $0129        ; $F8129
+ObdTid61Result   equ $012A        ; $F812A
 ObdTid3AStatus   equ $012B        ; $F812B
 ObdTid3AResult   equ $012C        ; $F812C
 ObdTid3CStatus   equ $012D        ; $F812D
@@ -957,7 +957,7 @@ TccFailCount     equ $02B3        ; $F82B3
 TccStableTimer   equ $02B4        ; $F82B4
 LdpFlags2        equ $02B5        ; $F82B5
 ;                 bit 7: stroke time average between LdpLargeLeakStrokeTime and LdpSmallLeakStrokeTime: small leak (LdpMonitor); ObdReadiness reads it
-;                 bit 6: stroke time average below LdpLargeLeakStrokeTime: large leak (LdpMonitor, which also sets LdpResultFlags bit 0); ObdReadiness reads it
+;                 bit 6: stroke time average below LdpLargeLeakStrokeTime: large leak (LdpMonitor, which also sets ObdTid61Status bit 0, the mode $06 large-leak limit select); ObdReadiness reads it
 ;                 bit 5: leak test window counting (LDP state machine)
 ;                 bit 4: copy of the LDP pump switch input, IoInputs0 bit 1 (LdpCircuitCheck)
 ;                 bit 3: pump stroke time average taken (LDP state machine)

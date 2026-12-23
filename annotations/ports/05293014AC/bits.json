@@ -223,7 +223,7 @@
   "2": "stroke time at or above LdpSealedStrokeTime2: system sealed (LDP state machine)",
   "1": "leak test step started (LDP state machine)",
   "0": "soak difference under LdpSoakDiffMax (LDP state machine); PurgeRampControl reads it",
-  "6": "stroke time average below LdpLargeLeakStrokeTime: large leak (LdpMonitor, which also sets LdpResultFlags bit 0); ObdReadiness reads it"
+  "6": "stroke time average below LdpLargeLeakStrokeTime: large leak (LdpMonitor, which also sets ObdTid61Status bit 0, the mode $06 large-leak limit select); ObdReadiness reads it"
  },
  "LimpFlags": {
   "7": "vacuum leak / throttle-MAP disagreement confirmed: limp mode (VacuumLeakMonitor)",

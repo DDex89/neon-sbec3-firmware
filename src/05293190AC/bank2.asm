@@ -39,7 +39,7 @@ ObdMonitorTable:
         dc.b    $3D,$9F,$3D,$DC,$00,$00,$01,$50,$00,$01
         dc.b    $00,$3C,$00,$AF,$00,$9F,$45,$02,$3E,$BC ; MonStatusFuelSysTooRich2, P0175, run when MainLoopCounter & $1F = 0; conditions FuelSysTooRich2Conds1, FuelSysTooRich2Conds2, FuelSysTooRich2Conds3; result ObdTid1BStatus & $01
         dc.b    $3F,$0D,$3F,$4A,$00,$00,$01,$58,$00,$01
-        dc.b    $00,$42,$00,$AB,$00,$C0,$01,$70,$3B,$E0 ; MonStatusMisfire, data LdpResultFlags, run when MainLoopCounter & $00 = 0; conditions MisfireConds1, MisfireEnableCheckConds, MisfireEnableCheckConds2; result ObdTid1CStatus & $40
+        dc.b    $00,$42,$00,$AB,$00,$C0,$01,$70,$3B,$E0 ; MonStatusMisfire, data ObdTid61Status, run when MainLoopCounter & $00 = 0; conditions MisfireConds1, MisfireEnableCheckConds, MisfireEnableCheckConds2; result ObdTid1CStatus & $40
         dc.b    $3C,$31,$3C,$6E,$00,$00,$01,$60,$00,$40
 
 
@@ -950,10 +950,10 @@ ObdClearCodes:
         CLR     >ObdTid15Result,Z
         CLR     >ObdTid35Result,Z
         CLR     >ObdTid41Result,Z
-        CLR     >PurgeFlow173,Z
-        CLR     >PurgeFlow175,Z
-        CLRW    >PurgeFlow177,Z
-        CLR     >LdpStrokeResult,Z
+        CLR     >ObdTid51Result,Z
+        CLR     >ObdTid52Result,Z
+        CLRW    >ObdTid53Result,Z
+        CLR     >ObdTid61Result,Z
         CLR     >ObdTid11Status,Z
         CLR     >ObdTid13Status,Z
         CLR     >ObdTid31Status,Z
@@ -971,10 +971,10 @@ ObdClearCodes:
         CLR     >ObdTid15Status,Z
         CLR     >ObdTid35Status,Z
         CLR     >ObdTid41Status,Z
-        CLR     >PurgeFlow172,Z
-        CLR     >PurgeFlow174,Z
-        CLR     >PurgeResultFlags,Z
-        CLR     >LdpResultFlags,Z
+        CLR     >ObdTid51Status,Z
+        CLR     >ObdTid52Status,Z
+        CLR     >ObdTid53Status,Z
+        CLR     >ObdTid61Status,Z
         BCLR    <DiagStatusFlags,Z,#$90                  ; bit 7: fault with a MIL request being processed, probably (ObdFaultProcess, cleared by ClearMilRequestState); bit 4: misfire record taken (MisfireCount), cleared by DiagModeTimer
         CLR     <MisfireRecordD9,Z
         LDAA    #$FF
@@ -6904,7 +6904,7 @@ L2566E:
         BSET    >PurgeFlowTestResult,Z,#$80
 L25686:
         LDAB    <Scratch2,Z
-        LDAA    >PurgeFlow172,Z
+        LDAA    >ObdTid51Status,Z
         ANDA    #$20
         LSRA
         ORAA    #$C0
@@ -6917,10 +6917,10 @@ L256A4:
         BRCLR   >PurgeFlowTestFlags2,Z,#$02,L256AC       ; bit 1: idle target raise active during the purge test (IdleFlags bit 6)
         ORAA    #$01
 L256AC:
-        STAA    >PurgeFlow172,Z
-        STAB    >PurgeFlow173,Z
+        STAA    >ObdTid51Status,Z
+        STAB    >ObdTid51Result,Z
         LDAB    <Scratch4,Z
-        LDAA    >PurgeFlow174,Z
+        LDAA    >ObdTid52Status,Z
         ANDA    #$20
         LSRA
         ORAA    #$C0
@@ -6937,10 +6937,10 @@ L256E0:
         BRCLR   >PurgeFlowTestFlags2,Z,#$02,L256E8       ; bit 1: idle target raise active during the purge test (IdleFlags bit 6)
         ORAA    #$01
 L256E8:
-        STAA    >PurgeFlow174,Z
-        STAB    >PurgeFlow175,Z
+        STAA    >ObdTid52Status,Z
+        STAB    >ObdTid52Result,Z
         LDE     >Scratch6,Z
-        LDAA    >PurgeResultFlags,Z
+        LDAA    >ObdTid53Status,Z
         ANDA    #$20
         LSRA
         ORAA    #$C0
@@ -6953,8 +6953,8 @@ L25714:
         BRCLR   >PurgeFlowTestFlags2,Z,#$02,L2571C       ; bit 1: idle target raise active during the purge test (IdleFlags bit 6)
         ORAA    #$01
 L2571C:
-        STAA    >PurgeResultFlags,Z
-        STE     >PurgeFlow177,Z
+        STAA    >ObdTid53Status,Z
+        STE     >ObdTid53Result,Z
         BRCLR   >MonStatusPurge,Z,#$08,L25730            ; bit 3: purge flow monitor failed (PurgeFlowFailCount reached)
         BRSET   >DiagStatusFlags,Z,#$02,L2573A           ; bit 1: current OBD monitor descriptor condition list at +$0C failed when evaluated (ObdMonitorMain)
 L25730:
@@ -7369,22 +7369,22 @@ L25BDA:
         STAA    >LdpState,Z
         BRA     L25C58
 L25C02:
-        LDAB    >LdpResultFlags,Z
+        LDAB    >ObdTid61Status,Z
         ANDB    #$20
         LSRB
         ORAB    #$C0
-        STAB    >LdpResultFlags,Z
+        STAB    >ObdTid61Status,Z
         BSET    >LdpFlags2,Z,#$08                        ; bit 3: pump stroke time average taken (LDP state machine)
         LDAA    >LdpStrokeTimeAvg,Z
-        STAA    >LdpStrokeResult,Z
+        STAA    >ObdTid61Result,Z
         CMPA    >LdpSmallLeakStrokeTime
         BCC     L25C42
         ORAB    #$20
-        STAB    >LdpResultFlags,Z
+        STAB    >ObdTid61Status,Z
         CMPA    >LdpLargeLeakStrokeTime
         BCC     L25C3A
         BSET    >LdpFlags,Z,#$40                         ; bit 6: large leak: pump strokes faster than LdpLargeLeakStrokeTime
-        BSET    >LdpResultFlags,Z,#$01
+        BSET    >ObdTid61Status,Z,#$01
         LBRA    L25B7E
 L25C3A:
         BSET    >LdpFlags,Z,#$20                         ; bit 5: leak test step result: small leak or not settled, probably

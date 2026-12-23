@@ -447,5 +447,11 @@
  "011C": "ObdTid15Status",
  "011E": "ObdTid35Status",
  "012B": "ObdTid3AStatus",
- "012D": "ObdTid3CStatus"
+ "012D": "ObdTid3CStatus",
+ "0122": "ObdTid51Status",
+ "0124": "ObdTid52Status",
+ "0125": "ObdTid52Result",
+ "0127": "ObdTid53Result",
+ "0129": "ObdTid61Status",
+ "012A": "ObdTid61Result"
 }

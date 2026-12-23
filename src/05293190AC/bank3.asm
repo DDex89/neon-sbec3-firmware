@@ -4159,12 +4159,12 @@ L32AE0:
         LDAA    #$0A
         JMP     L32BCC
 L32AEE:
-        BRCLR   >PurgeResultFlags,Z,#$80,L32BC2
+        BRCLR   >ObdTid53Status,Z,#$80,L32BC2
         LDAA    #$80
         STAA    >ObdResponse,Z
-        LDE     >PurgeFlow177,Z
+        LDE     >ObdTid53Result,Z
         LDD     >PurgeFlowRpmRise
-        BRCLR   >PurgeResultFlags,Z,#$01,L32B0C
+        BRCLR   >ObdTid53Status,Z,#$01,L32B0C
         LDD     >PurgeFlowRpmRiseAlt
 L32B0C:
         LBRA    L32AE0
@@ -8566,8 +8566,8 @@ DiagDataList4:
 ; Lists of RAM addresses next to DiagDataList1-8, not referenced directly (same layout)
 ;---------------------------------------------------------------------------------------------------
 DiagDataList9:
-        dc.b    $01,$72,$01,$73,$01,$74,$01,$75          ; PurgeFlow172, PurgeFlow173, PurgeFlow174, PurgeFlow175
-        dc.b    $01,$76,$01,$77,$01,$78,$00,$85          ; PurgeResultFlags, PurgeFlow177, $0178, SparkOcTime2
+        dc.b    $01,$72,$01,$73,$01,$74,$01,$75          ; ObdTid51Status, ObdTid51Result, ObdTid52Status, ObdTid52Result
+        dc.b    $01,$76,$01,$77,$01,$78,$00,$85          ; ObdTid53Status, ObdTid53Result, $0178, SparkOcTime2
         dc.b    $00,$86,$00,$87,$00,$88,$00,$89          ; SparkOcTime3, CalcSpark087, $0088, $0089
         dc.b    $00,$8A,$00,$8B,$00,$8C,$00,$8D          ; $008A, $008B, $008C, $008D
         dc.b    $00,$8E,$00,$8F,$00,$90                  ; $008E, $008F, $0090
@@ -8617,7 +8617,7 @@ DiagDataList11:
         dc.b    $01,$56,$01,$58,$01,$5A,$01,$5C          ; ObdTid19Status, ObdTid1BStatus, ObdTid39Status, ObdTid3BStatus
         dc.b    $01,$5E,$01,$60,$01,$62,$01,$64          ; ObdTid1AStatus, ObdTid1CStatus, ObdTid3AStatus, ObdTid3CStatus
         dc.b    $01,$66,$01,$68,$01,$6A,$01,$6C          ; ObdTid21Status, ObdTid22Status, ObdTid15Status, ObdTid35Status
-        dc.b    $01,$6E,$01,$70                          ; ObdTid41Status, LdpResultFlags
+        dc.b    $01,$6E,$01,$70                          ; ObdTid41Status, ObdTid61Status
 
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
 

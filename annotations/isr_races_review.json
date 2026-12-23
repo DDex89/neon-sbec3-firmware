@@ -143,15 +143,7 @@
    "en": "Reviewed on 04887050 ($039B) and 05293013AC ($03B5): the main loop pacing counter (LoopTickCounter in family E). The PIT handler increments it every tick; MainLoop waits until it reaches 14, then clears it with LDAA, CMPA #$0E, CLR at IPL 0. A PIT tick between the read and the clear is lost, so that loop pass waits one tick longer. Timing only, no state is corrupted.",
    "ru": "Разобрано на 04887050 ($039B) и 05293013AC ($03B5): счётчик темпа главного цикла (LoopTickCounter в семействе E). Обработчик PIT увеличивает его каждый тик; MainLoop ждёт, пока он дойдёт до 14, и обнуляет его через LDAA, CMPA #$0E, CLR при IPL 0. Тик PIT между чтением и обнулением теряется, и этот проход цикла ждёт на один тик дольше. Только тайминг, состояние не портится."
   },
-  "$06C7@MainLoopCounters": {
-   "en": "Reviewed on 04887050 ($06C7) and 05293013AC ($06D5): a 16-bit saturating counter of main-loop passes while FieldFlags bit 3 is set (LDD, ADDD #1, STD). The PIT alternator field path clears it when battery voltage or RPM is out of range (CLRW $05606 on 04887050). A clear between the read and the store is lost once and the count continues from the old value.",
-   "ru": "Разобрано на 04887050 ($06C7) и 05293013AC ($06D5): 16-битный насыщающийся счётчик проходов главного цикла, пока установлен бит 3 FieldFlags (LDD, ADDD #1, STD). Путь управления обмоткой возбуждения генератора в PIT обнуляет его, когда напряжение или обороты вне диапазона (CLRW $05606 на 04887050). Обнуление между чтением и записью один раз теряется, и счёт продолжается со старого значения."
-  },
   "$06C8@MainLoopCounters": {
-   "en": "Reviewed on 04887050 ($06C7) and 05293013AC ($06D5): a 16-bit saturating counter of main-loop passes while FieldFlags bit 3 is set (LDD, ADDD #1, STD). The PIT alternator field path clears it when battery voltage or RPM is out of range (CLRW $05606 on 04887050). A clear between the read and the store is lost once and the count continues from the old value.",
-   "ru": "Разобрано на 04887050 ($06C7) и 05293013AC ($06D5): 16-битный насыщающийся счётчик проходов главного цикла, пока установлен бит 3 FieldFlags (LDD, ADDD #1, STD). Путь управления обмоткой возбуждения генератора в PIT обнуляет его, когда напряжение или обороты вне диапазона (CLRW $05606 на 04887050). Обнуление между чтением и записью один раз теряется, и счёт продолжается со старого значения."
-  },
-  "$06D5@MainLoopCounters": {
    "en": "Reviewed on 04887050 ($06C7) and 05293013AC ($06D5): a 16-bit saturating counter of main-loop passes while FieldFlags bit 3 is set (LDD, ADDD #1, STD). The PIT alternator field path clears it when battery voltage or RPM is out of range (CLRW $05606 on 04887050). A clear between the read and the store is lost once and the count continues from the old value.",
    "ru": "Разобрано на 04887050 ($06C7) и 05293013AC ($06D5): 16-битный насыщающийся счётчик проходов главного цикла, пока установлен бит 3 FieldFlags (LDD, ADDD #1, STD). Путь управления обмоткой возбуждения генератора в PIT обнуляет его, когда напряжение или обороты вне диапазона (CLRW $05606 на 04887050). Обнуление между чтением и записью один раз теряется, и счёт продолжается со старого значения."
   },
@@ -182,14 +174,6 @@
   "$00B7@O2HeaterMonitor": {
    "en": "Reviewed on 04887050 ($00AF) and 05293013AC ($00B7): the O2 heater monitor status byte, updated with LDAB/ANDB/ORAB/STAB while the PIT clear-codes path clears all monitor status bytes. Same case as MonStatusEgrFlow (diagnostics only).",
    "ru": "Разобрано на 04887050 ($00AF) и 05293013AC ($00B7): байт статуса монитора подогрева O2, обновляется через LDAB/ANDB/ORAB/STAB, а путь стирания кодов в PIT обнуляет все байты статуса мониторов. Тот же случай, что MonStatusEgrFlow (только диагностика)."
-  },
-  "$026A@TransMilRequest": {
-   "en": "Reviewed on 04887050 ($026A) and 05293013AC ($0284): TransMilRequest updates the transmission MIL request byte with LDAB … STAB around a fault report, while the PIT clear-codes path clears it: a clear in between is undone (diagnostics only).",
-   "ru": "Разобрано на 04887050 ($026A) и 05293013AC ($0284): TransMilRequest обновляет байт запроса MIL от трансмиссии через LDAB … STAB вокруг регистрации неисправности, а путь стирания кодов в PIT обнуляет его: обнуление между ними отменяется (только диагностика)."
-  },
-  "$0284@TransMilRequest": {
-   "en": "Reviewed on 04887050 ($026A) and 05293013AC ($0284): TransMilRequest updates the transmission MIL request byte with LDAB … STAB around a fault report, while the PIT clear-codes path clears it: a clear in between is undone (diagnostics only).",
-   "ru": "Разобрано на 04887050 ($026A) и 05293013AC ($0284): TransMilRequest обновляет байт запроса MIL от трансмиссии через LDAB … STAB вокруг регистрации неисправности, а путь стирания кодов в PIT обнуляет его: обнуление между ними отменяется (только диагностика)."
   },
   "$009B@MilLampUpdate": {
    "en": "Reviewed on 04887050 ($009B) and 05293013AC ($00A2): MilLampUpdate counts up a saturating counter that belongs to the stored-fault list; when IC1 records a new fault it shifts the list and clears the counter ($1BE5E CLR on 04887050). A clear between LDAA/INCA and STAA is lost once (diagnostics only).",
@@ -256,20 +240,16 @@
    "ru": "То же, что $026A@TransMilRequest."
   },
   "FaultListInfo1@MilLampUpdate": {
-   "en": "Same as $009B@MilLampUpdate (counter of the stored-fault list; IC1 clears it when it records a new fault).",
-   "ru": "То же, что $009B@MilLampUpdate (счётчик списка сохранённых неисправностей; IC1 обнуляет его при записи новой неисправности)."
+   "en": "Reviewed on 04887050 ($009B) and 05293013AC ($00A2); the same counter in the other families: MilLampUpdate counts up a saturating counter that belongs to the stored-fault list; when IC1 records a new fault it shifts the list and clears the counter ($1BE5E CLR on 04887050). A clear between LDAA/INCA and STAA is lost once (diagnostics only).",
+   "ru": "Разобрано на 04887050 ($009B) и 05293013AC ($00A2); тот же счётчик в остальных семействах: MilLampUpdate увеличивает насыщающийся счётчик, относящийся к списку сохранённых неисправностей; когда IC1 записывает новую неисправность, он сдвигает список и обнуляет счётчик ($1BE5E CLR на 04887050). Обнуление между LDAA/INCA и STAA один раз теряется (только диагностика)."
   },
   "$029D@MisfireEnableMain": {
    "en": "Low byte of MisfireNoisePeak; see MisfireNoisePeak.",
    "ru": "Младший байт MisfireNoisePeak; см. MisfireNoisePeak."
   },
-  "$0604@MainLoop": {
-   "en": "Same as $039B@MainLoop (family A); reviewed there: the main loop pacing counter (LoopTickCounter in family E). The PIT handler increments it every tick; MainLoop waits until it reaches 14, then clears it with LDAA, CMPA #$0E, CLR at IPL 0. A PIT tick between the read and the clear is lost, so that loop pass waits one tick longer. Timing only, no state is corrupted.",
-   "ru": "То же, что $039B@MainLoop (семейство A); разобрано там: счётчик темпа главного цикла (LoopTickCounter в семействе E). Обработчик PIT увеличивает его каждый тик; MainLoop ждёт, пока он дойдёт до 14, и обнуляет его через LDAA, CMPA #$0E, CLR при IPL 0. Тик PIT между чтением и обнулением теряется, и этот проход цикла ждёт на один тик дольше. Только тайминг, состояние не портится."
-  },
   "LoopTickCounter@MainLoop": {
-   "en": "Same as $039B@MainLoop (family A); reviewed there: the main loop pacing counter (LoopTickCounter in family E). The PIT handler increments it every tick; MainLoop waits until it reaches 14, then clears it with LDAA, CMPA #$0E, CLR at IPL 0. A PIT tick between the read and the clear is lost, so that loop pass waits one tick longer. Timing only, no state is corrupted.",
-   "ru": "То же, что $039B@MainLoop (семейство A); разобрано там: счётчик темпа главного цикла (LoopTickCounter в семействе E). Обработчик PIT увеличивает его каждый тик; MainLoop ждёт, пока он дойдёт до 14, и обнуляет его через LDAA, CMPA #$0E, CLR при IPL 0. Тик PIT между чтением и обнулением теряется, и этот проход цикла ждёт на один тик дольше. Только тайминг, состояние не портится."
+   "en": "Reviewed on 04887050 ($039B) and 05293013AC ($03B5); the same counter in the other families: the main loop pacing counter (LoopTickCounter in family E). The PIT handler increments it every tick; MainLoop waits until it reaches 14, then clears it with LDAA, CMPA #$0E, CLR at IPL 0. A PIT tick between the read and the clear is lost, so that loop pass waits one tick longer. Timing only, no state is corrupted.",
+   "ru": "Разобрано на 04887050 ($039B) и 05293013AC ($03B5); тот же счётчик в остальных семействах: счётчик темпа главного цикла (LoopTickCounter в семействе E). Обработчик PIT увеличивает его каждый тик; MainLoop ждёт, пока он дойдёт до 14, и обнуляет его через LDAA, CMPA #$0E, CLR при IPL 0. Тик PIT между чтением и обнулением теряется, и этот проход цикла ждёт на один тик дольше. Только тайминг, состояние не портится."
   },
   "$0567@CalcVehicleSpeed": {
    "en": "Reviewed on 05293148AA: CalcVehicleSpeed reads the IC3 speed accumulator VehicleSpeedRaw (LDD $13E1A), adds it to VssPeriodSum and clears it (CLRD, STD $13E26); IC3 stores a new value ($0E70E) that is lost if it lands in between (one speed sample).",
@@ -359,31 +339,7 @@
    "en": "Reviewed on 04887050, 05293013AC and 05293148AA: an OBD monitor (reached from the main loop through the monitor dispatcher JMP base,Y) updates this result or status byte with separate read and write, while the PIT clear-codes path clears the monitor records ($1FBxx-$1FExx on 04887050 and 05293013AC, $1F7xx-$1F8xx on 05293148AA). A clear in between is undone or a stored value is replaced by zero (diagnostics only, same case as MonStatusEgrFlow).",
    "ru": "Разобрано на 04887050, 05293013AC и 05293148AA: монитор OBD (вызывается из главного цикла через диспетчер мониторов JMP base,Y) обновляет этот байт результата или статуса раздельными чтением и записью, а путь стирания кодов в PIT обнуляет записи мониторов ($1FBxx-$1FExx на 04887050 и 05293013AC, $1F7xx-$1F8xx на 05293148AA). Обнуление между ними отменяется или записанное значение заменяется нулём (только диагностика, тот же случай, что MonStatusEgrFlow)."
   },
-  "PurgeFlow172": {
-   "en": "Reviewed on 04887050, 05293013AC and 05293148AA: an OBD monitor (reached from the main loop through the monitor dispatcher JMP base,Y) updates this result or status byte with separate read and write, while the PIT clear-codes path clears the monitor records ($1FBxx-$1FExx on 04887050 and 05293013AC, $1F7xx-$1F8xx on 05293148AA). A clear in between is undone or a stored value is replaced by zero (diagnostics only, same case as MonStatusEgrFlow).",
-   "ru": "Разобрано на 04887050, 05293013AC и 05293148AA: монитор OBD (вызывается из главного цикла через диспетчер мониторов JMP base,Y) обновляет этот байт результата или статуса раздельными чтением и записью, а путь стирания кодов в PIT обнуляет записи мониторов ($1FBxx-$1FExx на 04887050 и 05293013AC, $1F7xx-$1F8xx на 05293148AA). Обнуление между ними отменяется или записанное значение заменяется нулём (только диагностика, тот же случай, что MonStatusEgrFlow)."
-  },
-  "PurgeFlow174": {
-   "en": "Reviewed on 04887050, 05293013AC and 05293148AA: an OBD monitor (reached from the main loop through the monitor dispatcher JMP base,Y) updates this result or status byte with separate read and write, while the PIT clear-codes path clears the monitor records ($1FBxx-$1FExx on 04887050 and 05293013AC, $1F7xx-$1F8xx on 05293148AA). A clear in between is undone or a stored value is replaced by zero (diagnostics only, same case as MonStatusEgrFlow).",
-   "ru": "Разобрано на 04887050, 05293013AC и 05293148AA: монитор OBD (вызывается из главного цикла через диспетчер мониторов JMP base,Y) обновляет этот байт результата или статуса раздельными чтением и записью, а путь стирания кодов в PIT обнуляет записи мониторов ($1FBxx-$1FExx на 04887050 и 05293013AC, $1F7xx-$1F8xx на 05293148AA). Обнуление между ними отменяется или записанное значение заменяется нулём (только диагностика, тот же случай, что MonStatusEgrFlow)."
-  },
-  "PurgeResultFlags": {
-   "en": "Reviewed on 04887050, 05293013AC and 05293148AA: an OBD monitor (reached from the main loop through the monitor dispatcher JMP base,Y) updates this result or status byte with separate read and write, while the PIT clear-codes path clears the monitor records ($1FBxx-$1FExx on 04887050 and 05293013AC, $1F7xx-$1F8xx on 05293148AA). A clear in between is undone or a stored value is replaced by zero (diagnostics only, same case as MonStatusEgrFlow).",
-   "ru": "Разобрано на 04887050, 05293013AC и 05293148AA: монитор OBD (вызывается из главного цикла через диспетчер мониторов JMP base,Y) обновляет этот байт результата или статуса раздельными чтением и записью, а путь стирания кодов в PIT обнуляет записи мониторов ($1FBxx-$1FExx на 04887050 и 05293013AC, $1F7xx-$1F8xx на 05293148AA). Обнуление между ними отменяется или записанное значение заменяется нулём (только диагностика, тот же случай, что MonStatusEgrFlow)."
-  },
-  "LdpResultFlags": {
-   "en": "Reviewed on 04887050, 05293013AC and 05293148AA: an OBD monitor (reached from the main loop through the monitor dispatcher JMP base,Y) updates this result or status byte with separate read and write, while the PIT clear-codes path clears the monitor records ($1FBxx-$1FExx on 04887050 and 05293013AC, $1F7xx-$1F8xx on 05293148AA). A clear in between is undone or a stored value is replaced by zero (diagnostics only, same case as MonStatusEgrFlow).",
-   "ru": "Разобрано на 04887050, 05293013AC и 05293148AA: монитор OBD (вызывается из главного цикла через диспетчер мониторов JMP base,Y) обновляет этот байт результата или статуса раздельными чтением и записью, а путь стирания кодов в PIT обнуляет записи мониторов ($1FBxx-$1FExx на 04887050 и 05293013AC, $1F7xx-$1F8xx на 05293148AA). Обнуление между ними отменяется или записанное значение заменяется нулём (только диагностика, тот же случай, что MonStatusEgrFlow)."
-  },
   "ObdTid21Status": {
-   "en": "Reviewed on 04887050, 05293013AC and 05293148AA: an OBD monitor (reached from the main loop through the monitor dispatcher JMP base,Y) updates this result or status byte with separate read and write, while the PIT clear-codes path clears the monitor records ($1FBxx-$1FExx on 04887050 and 05293013AC, $1F7xx-$1F8xx on 05293148AA). A clear in between is undone or a stored value is replaced by zero (diagnostics only, same case as MonStatusEgrFlow).",
-   "ru": "Разобрано на 04887050, 05293013AC и 05293148AA: монитор OBD (вызывается из главного цикла через диспетчер мониторов JMP base,Y) обновляет этот байт результата или статуса раздельными чтением и записью, а путь стирания кодов в PIT обнуляет записи мониторов ($1FBxx-$1FExx на 04887050 и 05293013AC, $1F7xx-$1F8xx на 05293148AA). Обнуление между ними отменяется или записанное значение заменяется нулём (только диагностика, тот же случай, что MonStatusEgrFlow)."
-  },
-  "$0120@Sub_12F12": {
-   "en": "Reviewed on 04887050, 05293013AC and 05293148AA: an OBD monitor (reached from the main loop through the monitor dispatcher JMP base,Y) updates this result or status byte with separate read and write, while the PIT clear-codes path clears the monitor records ($1FBxx-$1FExx on 04887050 and 05293013AC, $1F7xx-$1F8xx on 05293148AA). A clear in between is undone or a stored value is replaced by zero (diagnostics only, same case as MonStatusEgrFlow).",
-   "ru": "Разобрано на 04887050, 05293013AC и 05293148AA: монитор OBD (вызывается из главного цикла через диспетчер мониторов JMP base,Y) обновляет этот байт результата или статуса раздельными чтением и записью, а путь стирания кодов в PIT обнуляет записи мониторов ($1FBxx-$1FExx на 04887050 и 05293013AC, $1F7xx-$1F8xx на 05293148AA). Обнуление между ними отменяется или записанное значение заменяется нулём (только диагностика, тот же случай, что MonStatusEgrFlow)."
-  },
-  "$0126@PurgeFlowTest": {
    "en": "Reviewed on 04887050, 05293013AC and 05293148AA: an OBD monitor (reached from the main loop through the monitor dispatcher JMP base,Y) updates this result or status byte with separate read and write, while the PIT clear-codes path clears the monitor records ($1FBxx-$1FExx on 04887050 and 05293013AC, $1F7xx-$1F8xx on 05293148AA). A clear in between is undone or a stored value is replaced by zero (diagnostics only, same case as MonStatusEgrFlow).",
    "ru": "Разобрано на 04887050, 05293013AC и 05293148AA: монитор OBD (вызывается из главного цикла через диспетчер мониторов JMP base,Y) обновляет этот байт результата или статуса раздельными чтением и записью, а путь стирания кодов в PIT обнуляет записи мониторов ($1FBxx-$1FExx на 04887050 и 05293013AC, $1F7xx-$1F8xx на 05293148AA). Обнуление между ними отменяется или записанное значение заменяется нулём (только диагностика, тот же случай, что MonStatusEgrFlow)."
   },
@@ -567,10 +523,6 @@
    "en": "Reviewed on 05269833AI: CCD/PCI bus state. The main-loop bus code updates these flags or the PCI chip interrupt enable register with separate read and write while the bus interrupts (Irq4BusHandler, BusTxByte, PciIrq2Start), the PIT (CcdTransmit, PciTimeoutRestart) and IC4/OC5 (BusTxQueue) also write them. An undone handler change can delay or repeat a bus transfer; bus communication only, not engine control.",
    "ru": "Разобрано на 05269833AI: состояние шин CCD/PCI. Код шины в главном цикле обновляет эти флаги или регистр разрешения прерываний микросхемы PCI раздельными чтением и записью, а прерывания шины (Irq4BusHandler, BusTxByte, PciIrq2Start), PIT (CcdTransmit, PciTimeoutRestart) и IC4/OC5 (BusTxQueue) тоже их пишут. Отменённое изменение обработчика может задержать или повторить передачу по шине; только связь по шине, не управление двигателем."
   },
-  "$100C@Sub_0ADCA": {
-   "en": "Reviewed on 05269833AI: CCD/PCI bus state. The main-loop bus code updates these flags or the PCI chip interrupt enable register with separate read and write while the bus interrupts (Irq4BusHandler, BusTxByte, PciIrq2Start), the PIT (CcdTransmit, PciTimeoutRestart) and IC4/OC5 (BusTxQueue) also write them. An undone handler change can delay or repeat a bus transfer; bus communication only, not engine control.",
-   "ru": "Разобрано на 05269833AI: состояние шин CCD/PCI. Код шины в главном цикле обновляет эти флаги или регистр разрешения прерываний микросхемы PCI раздельными чтением и записью, а прерывания шины (Irq4BusHandler, BusTxByte, PciIrq2Start), PIT (CcdTransmit, PciTimeoutRestart) и IC4/OC5 (BusTxQueue) тоже их пишут. Отменённое изменение обработчика может задержать или повторить передачу по шине; только связь по шине, не управление двигателем."
-  },
   "$100D@Sub_0ADCA": {
    "en": "Reviewed on 05269833AI: CCD/PCI bus state. The main-loop bus code updates these flags or the PCI chip interrupt enable register with separate read and write while the bus interrupts (Irq4BusHandler, BusTxByte, PciIrq2Start), the PIT (CcdTransmit, PciTimeoutRestart) and IC4/OC5 (BusTxQueue) also write them. An undone handler change can delay or repeat a bus transfer; bus communication only, not engine control.",
    "ru": "Разобрано на 05269833AI: состояние шин CCD/PCI. Код шины в главном цикле обновляет эти флаги или регистр разрешения прерываний микросхемы PCI раздельными чтением и записью, а прерывания шины (Irq4BusHandler, BusTxByte, PciIrq2Start), PIT (CcdTransmit, PciTimeoutRestart) и IC4/OC5 (BusTxQueue) тоже их пишут. Отменённое изменение обработчика может задержать или повторить передачу по шине; только связь по шине, не управление двигателем."
@@ -618,6 +570,38 @@
   "ObdTid22Status": {
    "en": "Reviewed on 04887050, 05293013AC and 05293148AA: an OBD monitor (reached from the main loop through the monitor dispatcher JMP base,Y) updates this result or status byte with separate read and write, while the PIT clear-codes path clears the monitor records ($1FBxx-$1FExx on 04887050 and 05293013AC, $1F7xx-$1F8xx on 05293148AA). A clear in between is undone or a stored value is replaced by zero (diagnostics only, same case as MonStatusEgrFlow).",
    "ru": "Разобрано на 04887050, 05293013AC и 05293148AA: монитор OBD (вызывается из главного цикла через диспетчер мониторов JMP base,Y) обновляет этот байт результата или статуса раздельными чтением и записью, а путь стирания кодов в PIT обнуляет записи мониторов ($1FBxx-$1FExx на 04887050 и 05293013AC, $1F7xx-$1F8xx на 05293148AA). Обнуление между ними отменяется или записанное значение заменяется нулём (только диагностика, тот же случай, что MonStatusEgrFlow)."
+  },
+  "FieldRampPasses@MainLoopCounters": {
+   "en": "Reviewed on 04887050 ($06C7) and 05293013AC ($06D5): a 16-bit saturating counter of main-loop passes while FieldFlags bit 3 is set (LDD, ADDD #1, STD). The PIT alternator field path clears it when battery voltage or RPM is out of range (CLRW $05606 on 04887050). A clear between the read and the store is lost once and the count continues from the old value.",
+   "ru": "Разобрано на 04887050 ($06C7) и 05293013AC ($06D5): 16-битный насыщающийся счётчик проходов главного цикла, пока установлен бит 3 FieldFlags (LDD, ADDD #1, STD). Путь управления обмоткой возбуждения генератора в PIT обнуляет его, когда напряжение или обороты вне диапазона (CLRW $05606 на 04887050). Обнуление между чтением и записью один раз теряется, и счёт продолжается со старого значения."
+  },
+  "TransMilState@TransMilRequest": {
+   "en": "Reviewed on 04887050 ($026A) and 05293013AC ($0284): TransMilRequest updates the transmission MIL request byte with LDAB … STAB around a fault report, while the PIT clear-codes path clears it: a clear in between is undone (diagnostics only).",
+   "ru": "Разобрано на 04887050 ($026A) и 05293013AC ($0284): TransMilRequest обновляет байт запроса MIL от трансмиссии через LDAB … STAB вокруг регистрации неисправности, а путь стирания кодов в PIT обнуляет его: обнуление между ними отменяется (только диагностика)."
+  },
+  "ObdTid51Status": {
+   "en": "Reviewed on 04887050, 05293013AC and 05293148AA: an OBD monitor (reached from the main loop through the monitor dispatcher JMP base,Y) updates this result or status byte with separate read and write, while the PIT clear-codes path clears the monitor records ($1FBxx-$1FExx on 04887050 and 05293013AC, $1F7xx-$1F8xx on 05293148AA). A clear in between is undone or a stored value is replaced by zero (diagnostics only, same case as MonStatusEgrFlow).",
+   "ru": "Разобрано на 04887050, 05293013AC и 05293148AA: монитор OBD (вызывается из главного цикла через диспетчер мониторов JMP base,Y) обновляет этот байт результата или статуса раздельными чтением и записью, а путь стирания кодов в PIT обнуляет записи мониторов ($1FBxx-$1FExx на 04887050 и 05293013AC, $1F7xx-$1F8xx на 05293148AA). Обнуление между ними отменяется или записанное значение заменяется нулём (только диагностика, тот же случай, что MonStatusEgrFlow)."
+  },
+  "ObdTid52Status": {
+   "en": "Reviewed on 04887050, 05293013AC and 05293148AA: an OBD monitor (reached from the main loop through the monitor dispatcher JMP base,Y) updates this result or status byte with separate read and write, while the PIT clear-codes path clears the monitor records ($1FBxx-$1FExx on 04887050 and 05293013AC, $1F7xx-$1F8xx on 05293148AA). A clear in between is undone or a stored value is replaced by zero (diagnostics only, same case as MonStatusEgrFlow).",
+   "ru": "Разобрано на 04887050, 05293013AC и 05293148AA: монитор OBD (вызывается из главного цикла через диспетчер мониторов JMP base,Y) обновляет этот байт результата или статуса раздельными чтением и записью, а путь стирания кодов в PIT обнуляет записи мониторов ($1FBxx-$1FExx на 04887050 и 05293013AC, $1F7xx-$1F8xx на 05293148AA). Обнуление между ними отменяется или записанное значение заменяется нулём (только диагностика, тот же случай, что MonStatusEgrFlow)."
+  },
+  "ObdTid53Status@PurgeFlowTest": {
+   "en": "Reviewed on 04887050, 05293013AC and 05293148AA: an OBD monitor (reached from the main loop through the monitor dispatcher JMP base,Y) updates this result or status byte with separate read and write, while the PIT clear-codes path clears the monitor records ($1FBxx-$1FExx on 04887050 and 05293013AC, $1F7xx-$1F8xx on 05293148AA). A clear in between is undone or a stored value is replaced by zero (diagnostics only, same case as MonStatusEgrFlow).",
+   "ru": "Разобрано на 04887050, 05293013AC и 05293148AA: монитор OBD (вызывается из главного цикла через диспетчер мониторов JMP base,Y) обновляет этот байт результата или статуса раздельными чтением и записью, а путь стирания кодов в PIT обнуляет записи мониторов ($1FBxx-$1FExx на 04887050 и 05293013AC, $1F7xx-$1F8xx на 05293148AA). Обнуление между ними отменяется или записанное значение заменяется нулём (только диагностика, тот же случай, что MonStatusEgrFlow)."
+  },
+  "ObdTid61Status": {
+   "en": "Reviewed on 04887050, 05293013AC and 05293148AA: an OBD monitor (reached from the main loop through the monitor dispatcher JMP base,Y) updates this result or status byte with separate read and write, while the PIT clear-codes path clears the monitor records ($1FBxx-$1FExx on 04887050 and 05293013AC, $1F7xx-$1F8xx on 05293148AA). A clear in between is undone or a stored value is replaced by zero (diagnostics only, same case as MonStatusEgrFlow).",
+   "ru": "Разобрано на 04887050, 05293013AC и 05293148AA: монитор OBD (вызывается из главного цикла через диспетчер мониторов JMP base,Y) обновляет этот байт результата или статуса раздельными чтением и записью, а путь стирания кодов в PIT обнуляет записи мониторов ($1FBxx-$1FExx на 04887050 и 05293013AC, $1F7xx-$1F8xx на 05293148AA). Обнуление между ними отменяется или записанное значение заменяется нулём (только диагностика, тот же случай, что MonStatusEgrFlow)."
+  },
+  "MonStatusO2Heaters@O2HeaterMonitor": {
+   "en": "Reviewed on 04887050 ($00AF) and 05293013AC ($00B7): the O2 heater monitor status byte, updated with LDAB/ANDB/ORAB/STAB while the PIT clear-codes path clears all monitor status bytes. Same case as MonStatusEgrFlow (diagnostics only).",
+   "ru": "Разобрано на 04887050 ($00AF) и 05293013AC ($00B7): байт статуса монитора подогрева O2, обновляется через LDAB/ANDB/ORAB/STAB, а путь стирания кодов в PIT обнуляет все байты статуса мониторов. Тот же случай, что MonStatusEgrFlow (только диагностика)."
+  },
+  "IoIrqEnable@Sub_0ADCA": {
+   "en": "Reviewed on 05269833AI: CCD/PCI bus state. The main-loop bus code updates these flags or the PCI chip interrupt enable register with separate read and write while the bus interrupts (Irq4BusHandler, BusTxByte, PciIrq2Start), the PIT (CcdTransmit, PciTimeoutRestart) and IC4/OC5 (BusTxQueue) also write them. An undone handler change can delay or repeat a bus transfer; bus communication only, not engine control.",
+   "ru": "Разобрано на 05269833AI: состояние шин CCD/PCI. Код шины в главном цикле обновляет эти флаги или регистр разрешения прерываний микросхемы PCI раздельными чтением и записью, а прерывания шины (Irq4BusHandler, BusTxByte, PciIrq2Start), PIT (CcdTransmit, PciTimeoutRestart) и IC4/OC5 (BusTxQueue) тоже их пишут. Отменённое изменение обработчика может задержать или повторить передачу по шине; только связь по шине, не управление двигателем."
   }
  }
 }

@@ -4166,12 +4166,12 @@ L32B74:
         LDAA    #$0A
         JMP     L32C60
 L32B82:
-        BRCLR   >PurgeResultFlags,Z,#$80,L32C56
+        BRCLR   >ObdTid53Status,Z,#$80,L32C56
         LDAA    #$80
         STAA    >ObdResponse,Z
-        LDE     >PurgeFlow177,Z
+        LDE     >ObdTid53Result,Z
         LDD     >PurgeFlowRpmRise
-        BRCLR   >PurgeResultFlags,Z,#$01,L32BA0
+        BRCLR   >ObdTid53Status,Z,#$01,L32BA0
         LDD     >PurgeFlowRpmRiseAlt
 L32BA0:
         LBRA    L32B74

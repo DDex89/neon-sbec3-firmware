@@ -7810,7 +7810,7 @@ LdpSealedStrokeTime:
 LdpSealedStrokeTime2:
         dc.b    $1E                                      ; Leak detection pump, recheck state: stroke time at or above which the system holds pressure
 LdpSmallLeakStrokeTime:
-        dc.b    $10                                      ; Leak detection pump, test state: averaged stroke time below this value is a small leak (also the mode $06 limit, result in LdpStrokeResult)
+        dc.b    $10                                      ; Leak detection pump, test state: averaged stroke time below this value is a small leak (also the mode $06 TID $61 limit, result in ObdTid61Result)
 LdpLargeLeakStrokeTime:
         dc.b    $07                                      ; Leak detection pump, test state: averaged stroke time below this value is a large leak
 LdpPurgeStrokeTimeMin:

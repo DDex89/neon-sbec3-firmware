@@ -10098,7 +10098,7 @@
   },
   "304F": {
    "name": "LdpSmallLeakStrokeTime",
-   "desc": "Leak detection pump, test state: averaged stroke time below this value is a small leak (also the mode $06 limit, result in LdpStrokeResult)",
+   "desc": "Leak detection pump, test state: averaged stroke time below this value is a small leak (also the mode $06 TID $61 limit, result in ObdTid61Result)",
    "category": "EVAP purge",
    "size": 1
   },

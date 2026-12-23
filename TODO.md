@@ -32,15 +32,20 @@ cross-project documentation audit that stays there.
 - [x] OBD names checked against what the code does (2026-12-23, owner request "find the meaning"): the
   mode 6 records are named by test in every image with mode 6 (ObdTidNNStatus/ObdTidNNResult, from the
   TID record table of 05293190AC at $328A0 and the B/C handlers; was ObdRec14E-ObdRec165, Obd168,
-  EgrFlow16E/Obd16F); the monitor dispatcher entries are named by what they select: CatMonitorBank1/2
+  EgrFlow16E/Obd16F; the purge flow and leak detection records ObdTid51-53/ObdTid61Status/Result, was
+  PurgeFlow172-177, PurgeResultFlags, LdpResultFlags/LdpStrokeResult, which B had carried one record
+  off); the monitor dispatcher entries are named by what they select: CatMonitorBank1/2
   (was CatMonitorSetup/CatMonSwitchRatio on C and the 256 KiB images) and O2ResponseMonitorBank1/2 (was
   O2MonitorB/O2IdleMonitor, which pick the bank 1 and bank 2 O2 response records; the code after the
   second entry is shared by both). ObdPidSupport5-8 are the mode $02 (freeze frame) support bytes, not
   PIDs $21-$40. Findings in [docs/en/obd-services-by-family.md](docs/en/obd-services-by-family.md).
-- [ ] docs/en|ru/isr_races.md is older than several renames (2026-12-23 check): regenerating it with
-  tools/isr_races_report.py now drops review notes whose keys in annotations/isr_races_review.json
-  still use old names (for example $06C7@MainLoopCounters, TransMilRequest $026A, $0126@PurgeFlowTest).
-  Re-key those notes, then regenerate. Until then the names in it were updated by hand.
+- [x] docs/en|ru/isr_races.md regenerated (2026-12-23). The review notes were re-keyed by the stable
+  example location of each row (image and instruction addresses), so no note was lost: rows whose
+  variables got names since the last run (FieldRampPasses, TransMilState, the ObdTid5x/61 records) keep
+  their notes, B and C rows that now share a name with A merged into A's row, the merged MainLoop and
+  MilLampUpdate counters carry the full text, and two rows that had no note before
+  (MonStatusO2Heaters@O2HeaterMonitor, IoIrqEnable@Sub_0ADCA) got the note of their family's review.
+  Twelve keys that no row uses any more were removed; 287 candidate groups, none without a note.
 
 - [x] Ported names checked against the reference (2026-12-23, `tools/port_audit.py`): the use of every
   name port.py carried into A, B, C and the 256 KiB images was compared with 05293190AC (operands

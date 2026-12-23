@@ -12418,9 +12418,9 @@ L183C4:
         CLR     >ObdTxItemsLeft,Z
         LBRA    L184AE
 L183DE:
-        BRCLR   >PurgeFlow174,Z,#$80,L18640
+        BRCLR   >ObdTid51Status,Z,#$80,L18640
         LDAA    #$80
-        BRCLR   >PurgeFlow174,Z,#$40,L183EE
+        BRCLR   >ObdTid51Status,Z,#$40,L183EE
         LDAA    #$00
 L183EE:
         STAA    >ObdResponse,Z
@@ -12428,22 +12428,22 @@ L183EE:
         LDAB    >ObdTid51Result,Z
         TDE
         LDAB    >PurgeFlowTrimDrop
-        BRCLR   >PurgeFlow174,Z,#$01,L18408
+        BRCLR   >ObdTid51Status,Z,#$01,L18408
         LDAB    >PurgeFlowTrimDropAlt
 L18408:
         LBRA    L184AE
 L1840C:
-        BRCLR   >PurgeResultFlags,Z,#$80,L18640
+        BRCLR   >ObdTid52Status,Z,#$80,L18640
         LDAA    #$80
-        BRCLR   >PurgeResultFlags,Z,#$40,L1841C
+        BRCLR   >ObdTid52Status,Z,#$40,L1841C
         LDAA    #$00
 L1841C:
         STAA    >ObdResponse,Z
         CLRA
-        LDAB    >PurgeFlow173,Z
+        LDAB    >ObdTid52Result,Z
         TDE
         LDAB    >PurgeTestTrimDrop
-        BRCLR   >PurgeResultFlags,Z,#$01,L18436
+        BRCLR   >ObdTid52Status,Z,#$01,L18436
         LDAB    >PurgeTestTrimDropAlt
 L18436:
         LBRA    L184AE
@@ -12454,7 +12454,7 @@ L1843A:
         LDAA    #$00
 L1844A:
         STAA    >ObdResponse,Z
-        LDE     >PurgeFlow177,Z
+        LDE     >ObdTid53Result,Z
         CLRB
         LDAA    >PurgeTestRpmRise
         BRCLR   >ObdTid53Status,Z,#$01,L18462
@@ -12471,15 +12471,15 @@ L18466:
         LDAB    $0349
         LBRA    L184AE
 L18482:
-        BRCLR   >LdpResultFlags,Z,#$80,L18640
+        BRCLR   >ObdTid61Status,Z,#$80,L18640
         LDAA    #$80
         STAA    >ObdResponse,Z
         CLRA
-        LDAB    >LdpStrokeResult,Z
+        LDAB    >ObdTid61Result,Z
         TDE
         LDAB    >LdpSmallLeakStrokeTime
-        BRCLR   >LdpResultFlags,Z,#$80,L184AA
-        BRCLR   >LdpResultFlags,Z,#$01,L184AA
+        BRCLR   >ObdTid61Status,Z,#$80,L184AA
+        BRCLR   >ObdTid61Status,Z,#$01,L184AA
         LDAB    >LdpLargeLeakStrokeTime
 L184AA:
         LBRA    L184AE
@@ -16063,7 +16063,7 @@ L1ABC0:
         BCLR    <MonStatusPurge,Z,#$08                   ; bit 3: purge flow monitor failed (PurgeFlowFailCount reached)
         BSET    >PurgeTestState,Z,#$10                   ; bit 4: purge flow test decided for this drive: purge effect seen, or the fail count reached PurgeFlowFailCount
         LDAB    >Scratch2,Z
-        LDAA    >PurgeFlow174,Z
+        LDAA    >ObdTid51Status,Z
         ANDA    #$20
         LSRA
         ORAA    #$C0
@@ -16073,10 +16073,10 @@ L1ABDE:
         BRCLR   $01D6,Z,#$02,L1ABE6
         ORAA    #$01
 L1ABE6:
-        STAA    >PurgeFlow174,Z
+        STAA    >ObdTid51Status,Z
         STAB    >ObdTid51Result,Z
         LDAB    >Scratch4,Z
-        LDAA    >PurgeResultFlags,Z
+        LDAA    >ObdTid52Status,Z
         ANDA    #$20
         LSRA
         ORAA    #$C0
@@ -16090,8 +16090,8 @@ L1AC14:
         BRCLR   $01D6,Z,#$02,L1AC1C
         ORAA    #$01
 L1AC1C:
-        STAA    >PurgeResultFlags,Z
-        STAB    >PurgeFlow173,Z
+        STAA    >ObdTid52Status,Z
+        STAB    >ObdTid52Result,Z
         LDE     >Scratch6,Z
         LDAA    >ObdTid53Status,Z
         ANDA    #$20
@@ -16104,7 +16104,7 @@ L1AC3C:
         ORAA    #$01
 L1AC44:
         STAA    >ObdTid53Status,Z
-        STE     >PurgeFlow177,Z
+        STE     >ObdTid53Result,Z
         LBRA    L1AD40
 L1AC50:
         LDAA    >PurgeTestState,Z
@@ -16119,7 +16119,7 @@ L1AC64:
         BSET    <MonStatusPurge,Z,#$08                   ; bit 3: purge flow monitor failed (PurgeFlowFailCount reached)
         BSET    >PurgeTestState,Z,#$10                   ; bit 4: purge flow test decided for this drive: purge effect seen, or the fail count reached PurgeFlowFailCount
         LDAB    >Scratch2,Z
-        LDAA    >PurgeFlow174,Z
+        LDAA    >ObdTid51Status,Z
         ANDA    #$20
         LSRA
         ORAA    #$C0
@@ -16127,10 +16127,10 @@ L1AC64:
         BRCLR   $01D6,Z,#$02,L1AC84
         ORAA    #$01
 L1AC84:
-        STAA    >PurgeFlow174,Z
+        STAA    >ObdTid51Status,Z
         STAB    >ObdTid51Result,Z
         LDAB    >Scratch4,Z
-        LDAA    >PurgeResultFlags,Z
+        LDAA    >ObdTid52Status,Z
         ANDA    #$20
         LSRA
         ORAA    #$C0
@@ -16138,8 +16138,8 @@ L1AC84:
         BRCLR   $01D6,Z,#$02,L1ACA4
         ORAA    #$01
 L1ACA4:
-        STAA    >PurgeResultFlags,Z
-        STAB    >PurgeFlow173,Z
+        STAA    >ObdTid52Status,Z
+        STAB    >ObdTid52Result,Z
         LDE     >Scratch6,Z
         LDAA    >ObdTid53Status,Z
         ANDA    #$20
@@ -16150,7 +16150,7 @@ L1ACA4:
         ORAA    #$01
 L1ACC4:
         STAA    >ObdTid53Status,Z
-        STE     >PurgeFlow177,Z
+        STE     >ObdTid53Result,Z
         BRA     L1AD40
 L1ACCE:
         ANDA    #$F8
@@ -22114,21 +22114,21 @@ L1EBFA:
         STAA    >LdpState,Z
         BRA     L1EC64
 L1EC1E:
-        LDAB    >LdpResultFlags,Z
+        LDAB    >ObdTid61Status,Z
         ANDB    #$20
         LSRB
         ORAB    #$C0
-        STAB    >LdpResultFlags,Z
+        STAB    >ObdTid61Status,Z
         LDAA    >LdpStrokeTimeAvg,Z
-        STAA    >LdpStrokeResult,Z
+        STAA    >ObdTid61Result,Z
         CMPA    >LdpSmallLeakStrokeTime
         BCC     L1EC5A
         ORAB    #$20
-        STAB    >LdpResultFlags,Z
+        STAB    >ObdTid61Status,Z
         CMPA    >LdpLargeLeakStrokeTime
         BCC     L1EC52
-        BSET    >LdpFlags2,Z,#$40                        ; bit 6: stroke time average below LdpLargeLeakStrokeTime: large leak (LdpMonitor, which also sets LdpResultFlags bit 0); ObdReadiness reads it
-        BSET    >LdpResultFlags,Z,#$01
+        BSET    >LdpFlags2,Z,#$40                        ; bit 6: stroke time average below LdpLargeLeakStrokeTime: large leak (LdpMonitor, which also sets ObdTid61Status bit 0, the mode $06 large-leak limit select); ObdReadiness reads it
+        BSET    >ObdTid61Status,Z,#$01
         LBRA    L1EB96
 L1EC52:
         BSET    >LdpFlags2,Z,#$80                        ; bit 7: stroke time average between LdpLargeLeakStrokeTime and LdpSmallLeakStrokeTime: small leak (LdpMonitor); ObdReadiness reads it
@@ -22136,7 +22136,7 @@ L1EC52:
 L1EC5A:
         LDAA    #$56
         STAA    >LdpState,Z
-        BCLR    >LdpFlags2,Z,#$C0                        ; bit 7: stroke time average between LdpLargeLeakStrokeTime and LdpSmallLeakStrokeTime: small leak (LdpMonitor); ObdReadiness reads it; bit 6: stroke time average below LdpLargeLeakStrokeTime: large leak (LdpMonitor, which also sets LdpResultFlags bit 0); ObdReadiness reads it
+        BCLR    >LdpFlags2,Z,#$C0                        ; bit 7: stroke time average between LdpLargeLeakStrokeTime and LdpSmallLeakStrokeTime: small leak (LdpMonitor); ObdReadiness reads it; bit 6: stroke time average below LdpLargeLeakStrokeTime: large leak (LdpMonitor, which also sets ObdTid61Status bit 0, the mode $06 large-leak limit select); ObdReadiness reads it
 L1EC64:
         LBRA    L1ED84
 L1EC68:
@@ -22235,14 +22235,14 @@ L1ED4E:
 L1ED54:
         BRA     L1ED84
 L1ED56:
-        BRCLR   >LdpFlags2,Z,#$E0,L1ED70                 ; bit 7: stroke time average between LdpLargeLeakStrokeTime and LdpSmallLeakStrokeTime: small leak (LdpMonitor); ObdReadiness reads it; bit 6: stroke time average below LdpLargeLeakStrokeTime: large leak (LdpMonitor, which also sets LdpResultFlags bit 0); ObdReadiness reads it; bit 5: leak test window counting (LDP state machine)
+        BRCLR   >LdpFlags2,Z,#$E0,L1ED70                 ; bit 7: stroke time average between LdpLargeLeakStrokeTime and LdpSmallLeakStrokeTime: small leak (LdpMonitor); ObdReadiness reads it; bit 6: stroke time average below LdpLargeLeakStrokeTime: large leak (LdpMonitor, which also sets ObdTid61Status bit 0, the mode $06 large-leak limit select); ObdReadiness reads it; bit 5: leak test window counting (LDP state machine)
         BRCLR   >LdpFlags2,Z,#$04,L1ED70                 ; bit 2: stroke time at or above LdpSealedStrokeTime2: system sealed (LDP state machine)
         BSET    >MonStatusLdp,Z,#$48
         BRSET   <DiagStatusFlags,Z,#$02,L1ED82           ; bit 1: current OBD monitor descriptor condition list at +$0C failed when evaluated (ObdMonitorMain)
         BCLR    >MonStatusLdp,Z,#$80                     ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 6) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
         BRA     L1ED82
 L1ED70:
-        BCLR    >LdpFlags2,Z,#$E0                        ; bit 7: stroke time average between LdpLargeLeakStrokeTime and LdpSmallLeakStrokeTime: small leak (LdpMonitor); ObdReadiness reads it; bit 6: stroke time average below LdpLargeLeakStrokeTime: large leak (LdpMonitor, which also sets LdpResultFlags bit 0); ObdReadiness reads it; bit 5: leak test window counting (LDP state machine)
+        BCLR    >LdpFlags2,Z,#$E0                        ; bit 7: stroke time average between LdpLargeLeakStrokeTime and LdpSmallLeakStrokeTime: small leak (LdpMonitor); ObdReadiness reads it; bit 6: stroke time average below LdpLargeLeakStrokeTime: large leak (LdpMonitor, which also sets ObdTid61Status bit 0, the mode $06 large-leak limit select); ObdReadiness reads it; bit 5: leak test window counting (LDP state machine)
         BCLR    >MonStatusLdp,Z,#$88                     ; bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 6) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
         BRSET   >LdpRunFlags,Z,#$80,L1ED82
         BSET    >MonStatusLdp,Z,#$40
@@ -23153,7 +23153,7 @@ L1F72A:
         BRSET   >FaultMem03,Z,#$04,L1F75C                ; bit 2: P0443
         BRCLR   >MonStatusLdp,Z,#$02,L1F762
         BRSET   >MonStatusLdp,Z,#$10,L1F762              ; bit 4: P0442 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
-        BRCLR   >LdpFlags2,Z,#$E0,L1F750                 ; bit 7: stroke time average between LdpLargeLeakStrokeTime and LdpSmallLeakStrokeTime: small leak (LdpMonitor); ObdReadiness reads it; bit 6: stroke time average below LdpLargeLeakStrokeTime: large leak (LdpMonitor, which also sets LdpResultFlags bit 0); ObdReadiness reads it; bit 5: leak test window counting (LDP state machine)
+        BRCLR   >LdpFlags2,Z,#$E0,L1F750                 ; bit 7: stroke time average between LdpLargeLeakStrokeTime and LdpSmallLeakStrokeTime: small leak (LdpMonitor); ObdReadiness reads it; bit 6: stroke time average below LdpLargeLeakStrokeTime: large leak (LdpMonitor, which also sets ObdTid61Status bit 0, the mode $06 large-leak limit select); ObdReadiness reads it; bit 5: leak test window counting (LDP state machine)
         BRA     L1F75C
 L1F750:
         BRCLR   >MonStatusPurge,Z,#$02,L1F762            ; bit 1: read by ObdReadiness and PurgeFlowTest
@@ -23922,13 +23922,13 @@ MonitorFlagsClear:
         CLR     >ObdTid41Result,Z
         CLR     >ObdTid41Status,Z
         CLR     >ObdTid51Result,Z
-        CLR     >PurgeFlow174,Z
-        CLR     >PurgeFlow173,Z
-        CLR     >PurgeResultFlags,Z
-        CLRW    >PurgeFlow177,Z
+        CLR     >ObdTid51Status,Z
+        CLR     >ObdTid52Result,Z
+        CLR     >ObdTid52Status,Z
+        CLRW    >ObdTid53Result,Z
         CLR     >ObdTid53Status,Z
-        CLR     >LdpStrokeResult,Z
-        CLR     >LdpResultFlags,Z
+        CLR     >ObdTid61Result,Z
+        CLR     >ObdTid61Status,Z
         BCLR    <DiagStatusFlags,Z,#$98                  ; bit 7: fault with a MIL request being processed, probably (ObdFaultProcess, cleared by the MIL status reset); bit 4: misfire record taken (MisfireCount), cleared by DiagModeTimer; bit 3: set by ObdMonitorRecords together with ControlFlagsC39 bit 4, cleared there and by MonitorFlagsClear and ObdResetInit; read by MilRequestControl (not MisfireCount, which uses bit 4)
         CLR     <MisfireRecordD9,Z
         LBSR    ObdReadiness

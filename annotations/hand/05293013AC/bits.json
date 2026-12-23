@@ -293,7 +293,7 @@
  },
  "LdpFlags2": {
   "7": "stroke time average between LdpLargeLeakStrokeTime and LdpSmallLeakStrokeTime: small leak (LdpMonitor); ObdReadiness reads it",
-  "6": "stroke time average below LdpLargeLeakStrokeTime: large leak (LdpMonitor, which also sets LdpResultFlags bit 0); ObdReadiness reads it",
+  "6": "stroke time average below LdpLargeLeakStrokeTime: large leak (LdpMonitor, which also sets ObdTid61Status bit 0, the mode $06 large-leak limit select); ObdReadiness reads it",
   "4": "copy of the LDP pump switch input, IoInputs0 bit 1 (LdpCircuitCheck)"
  },
  "MisfireCylFailA": {

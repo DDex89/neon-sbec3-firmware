@@ -23321,7 +23321,7 @@
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x562" flags="0x0">
   <title>LdpSmallLeakStrokeTime</title>
-  <description>Leak detection pump, test state: averaged stroke time below this value is a small leak (also the mode $06 limit, result in LdpStrokeResult) $2A9A</description>
+  <description>Leak detection pump, test state: averaged stroke time below this value is a small leak (also the mode $06 TID $61 limit, result in ObdTid61Result) $2A9A</description>
   <CATEGORYMEM index="0" category="9" />
   <EMBEDDEDDATA mmedaddress="0x2A9A" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
