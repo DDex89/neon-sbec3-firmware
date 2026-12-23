@@ -82,10 +82,14 @@ class Probe(ccf.Bench):
 
 
 def job(args):
-    pn, points, start, cycles, load, maps = args
+    pn, points, start, cycles, load, maps = args[:6]
+    image_path = args[6] if len(args) > 6 else None
     prof = json.load(open(ccf.DEFAULT_PROFILE))
-    image = bytearray(open(os.path.join(ROOT, "build", pn + ".bin"), "rb").read())
-    ccf.identify_image(bytes(image), pn, True)                          # exact stock image before any edit
+    if image_path:                                                      # --image: an unqualified image (e.g. a ReCore
+        image = bytearray(open(image_path, "rb").read())                # prototype), labels of the part number given
+    else:
+        image = bytearray(open(os.path.join(ROOT, "build", pn + ".bin"), "rb").read())
+        ccf.identify_image(bytes(image), pn, True)                      # exact stock image before any edit
     edit_maps(image, pn, maps)
     eq = ccf.labels(pn)
     tl = ccf.Timeline(points, FSYS)
@@ -93,6 +97,8 @@ def job(args):
     cpu = Probe(image, eq, init, edges, tl, start, dict(LOADS[load]), FSYS, 1.0, "rm")
     cpu.d11_addr, cpu.d11 = RAM_BASE + eq["SparkAdvanceD11"], []
     res = dict(pn=pn, rpm=[points[0][1], points[-1][1]], start=start, load=load, maps=maps)
+    if image_path:
+        res["image"] = os.path.basename(image_path)
     try:
         cpu.boot(int(0.5 * FSYS))
         cpu.run(cpu.t0 + int(tl.clk(cycles * 720)))
@@ -132,7 +138,9 @@ def job(args):
                ramp_err_deg=[round(min(pred), 3), round(max(pred), 3)] if pred else None,
                dwell_ms=[round(min(dwell), 3), round(max(dwell), 3)] if dwell else None,
                coil_tdc={str(p): sorted(set(v)) for p, v in pins.items()},
-               dwell_expected_ms=round(DWELL_COUNTS * tick * 1e3, 3), lead_us=round(LEAD_COUNTS * tick * 1e6, 1))
+               dwell_expected_ms=round(DWELL_COUNTS * tick * 1e3, 3), lead_us=round(LEAD_COUNTS * tick * 1e6, 1),
+               edges=[[pin, v, round((cpu.angle(t) - start) % 720, 2)] for t, pin, v, src in cpu.oc_log
+                      if pin in (3, 4) and t >= settle])
     return res
 
 
@@ -295,6 +303,11 @@ def main():
     ap.add_argument("--sweep", action="store_true",
                     help="scheduler limits: part throttle with PartThrottleSpark set to one value, 800-7200 rpm; "
                          "writes annotations/spark_scheduler_limits.json for tools/calcheck.py")
+    ap.add_argument("--image", help="run this image instead of build/<pn>.bin (unqualified: no identity check, no docs); "
+                                     "needs --images with one part number for the labels")
+    ap.add_argument("--no-docs", action="store_true", help="do not write docs/en|ru/spark-events.md (a partial selection)")
+    ap.add_argument("--loads", default=",".join(LOADS))
+    ap.add_argument("--maps", default=",".join(MAPS), help="map cases: stock, max, min, wrap, pt=N")
     ap.add_argument("-j", type=int, default=os.cpu_count())
     a = ap.parse_args()
     if a.from_json:
@@ -305,20 +318,22 @@ def main():
         sweep(a)
         return
     jobs = []
+    img = (os.path.abspath(a.image),) if a.image else ()
     for pn in a.images.split(","):
-        for load in LOADS:
-            for maps in MAPS if load != "closed" else ("stock",):     # closed throttle: idle spark, maps unused
-                for r in a.rpm.split(","):
+        for load in a.loads.split(","):
+            for maps in a.maps.split(",") if load != "closed" else ("stock",):   # closed throttle: idle spark, maps unused
+                for r in a.rpm.split(",") if a.rpm else ():
                     r = int(r)
-                    jobs.append((pn, [(0, r), (a.cycles * 720, r)], 0, a.cycles, load, maps))
-        for rr in a.ramps.split(","):
+                    jobs.append((pn, [(0, r), (a.cycles * 720, r)], 0, a.cycles, load, maps) + img)
+        for rr in a.ramps.split(",") if a.ramps else ():
             r0, r1 = map(int, rr.split("-"))
-            jobs.append((pn, [(0, r0), (4 * 720, r0), (a.ramp_cycles * 720, r1)], 0, a.ramp_cycles, "part", "stock"))
+            jobs.append((pn, [(0, r0), (4 * 720, r0), (a.ramp_cycles * 720, r1)], 0, a.ramp_cycles, "part", "stock") + img)
     with Pool(a.j) as p:
         rows = p.map(job, jobs)
     if a.json:
         json.dump(rows, open(a.json, "w"), indent=1)
-    write_docs(rows, a)
+    if not a.image and not a.no_docs:
+        write_docs(rows, a)
 
 
 SWEEP_RPM = (800, 1200, 1600, 2000, 2500, 3000, 4500, 6000, 7200)
