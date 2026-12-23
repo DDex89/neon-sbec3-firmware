@@ -7878,7 +7878,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x1D3" flags="0x0">
   <title>IdleErrorTermCoarse</title>
-  <description>Idle speed control: proportional term against the coarse rpm error (segment rpm minus target), used for errors above $26EC; result minus 128 into IdleErrorTerm $1E20, 2D; inputs: $01FC,Z</description>
+  <description>Idle speed control: proportional term against the coarse rpm error (segment rpm minus target), used for errors above $26EC; result minus 128 into IdleErrorTerm $1E20, 2D; inputs: ScratchC</description>
   <CATEGORYMEM index="0" category="7" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -7914,7 +7914,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x1D4" flags="0x0">
   <title>IdleErrorTermFine</title>
-  <description>Idle speed control: proportional term against the fine rpm error, used for errors below $26EC $1E32, 2D; inputs: $01FD,Z</description>
+  <description>Idle speed control: proportional term against the fine rpm error, used for errors below $26EC $1E32, 2D; inputs: ScratchD</description>
   <CATEGORYMEM index="0" category="7" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -7950,7 +7950,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x1D5" flags="0x0">
   <title>IdleErrorTermCoarseDrive</title>
-  <description>As IdleErrorTermCoarse, in gear on an automatic (DriveFlags bit 5 set) $1E44, 2D; inputs: $01FC,Z</description>
+  <description>As IdleErrorTermCoarse, in gear on an automatic (DriveFlags bit 5 set) $1E44, 2D; inputs: ScratchC</description>
   <CATEGORYMEM index="0" category="7" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -7986,7 +7986,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x1D6" flags="0x0">
   <title>IdleErrorTermFineDrive</title>
-  <description>As IdleErrorTermFine, in gear on an automatic (DriveFlags bit 5 set) $1E56, 2D; inputs: $01FD,Z</description>
+  <description>As IdleErrorTermFine, in gear on an automatic (DriveFlags bit 5 set) $1E56, 2D; inputs: ScratchD</description>
   <CATEGORYMEM index="0" category="7" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -8130,7 +8130,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x1DA" flags="0x0">
   <title>IdleStepOpenFactor</title>
-  <description>CAL-SELECTORS-14: flag $40; raw zero represents 256 in interpolation. Consumer saves B at $0693, constructs D=$0100 for zero or D=$00BB for nonzero B before EMULS. Stock pairs (57,0),(59,154),(126,154),(152,77). Display raw. $1E86, 2D; inputs: $01FC,Z</description>
+  <description>CAL-SELECTORS-14: flag $40; raw zero represents 256 in interpolation. Consumer saves B at $0693, constructs D=$0100 for zero or D=$00BB for nonzero B before EMULS. Stock pairs (57,0),(59,154),(126,154),(152,77). Display raw. $1E86, 2D; inputs: ScratchC</description>
   <CATEGORYMEM index="0" category="7" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -8202,7 +8202,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x1DC" flags="0x0">
   <title>IdleStepCloseFactor</title>
-  <description>Idle speed control: closing step factor against the coarse rpm error, into IdleStepCloseValue $1E9A, 2D; inputs: $01FC,Z</description>
+  <description>Idle speed control: closing step factor against the coarse rpm error, into IdleStepCloseValue $1E9A, 2D; inputs: ScratchC</description>
   <CATEGORYMEM index="0" category="7" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />

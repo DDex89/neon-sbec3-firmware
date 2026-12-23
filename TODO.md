@@ -62,7 +62,10 @@ cross-project documentation audit that stays there.
   Also the downstream O2 response monitor (rich and lean tests) and the catalyst activity counters,
   8 RAM bytes and 14 constants. Also the SCI OBD (ISO 9141, SAE J1979) request and response buffers, the
   mode 5 O2 test results of A/05269854, and the transmission bus fault code and MIL request state.
-  Next: Isr_GPT_IC3, then the shared routines (Reset, CalcEngineRpm, PurgeFlowTest).
+  Also the VSS input-capture state (Isr_GPT_IC3). In routines shared with 05293190AC, reference RAM
+  names were carried where the aligned code agrees at least twice with one name (A 35, 05269854 39,
+  B 38, C 18; I/O registers excluded). Unnamed RAM left (below $0800): 142 on A, 174 on B,
+  111 on C, 200 on 05269854.
 
 ## 05269854 (1996 PL SOHC ATX)
 

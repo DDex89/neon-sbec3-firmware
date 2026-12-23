@@ -2257,7 +2257,7 @@ L118A6:
 L118AA:
         BCLR    >BusMsgFlags,Z,#$02                      ; bit 1: bus security exchange step (SecurityExchange; also cleared by CcdReceive): set when the received security byte is taken (SecurityFlags bit 7, or a value from $C9), cleared when an exchange starts and on each SecurityMsgTimer step; tested before the next step
 L118AE:
-        CLR     $0530,Z
+        CLR     >BusTimeout1,Z
         BSET    >SecurityFlags,Z,#$41                    ; bit 6: security/SKIM message received recently (CcdReceive, PciReceive; cleared by SkimState); bit 0: security status to be sent (CcdReceive, SecurityStatusCalc)
         LBRA    L11A98
 L118BA:
@@ -2276,7 +2276,7 @@ L118BA:
 L118E2:
         CMPA    #$7E
         BNE     L11916
-        CLR     $0530,Z
+        CLR     >BusTimeout1,Z
         BCLR    >FaultSet0D,Z,#$02                       ; bit 1: P1695
         LDAB    $01,Y
         BITB    #$04
@@ -2357,7 +2357,7 @@ L119A4:
 L119BA:
         CMPA    #$A9
         BNE     L119E8
-        CLR     $0530,Z
+        CLR     >BusTimeout1,Z
         LDAA    $01,Y
         STAA    $95,Z
         LDAA    >EngineOffTimeStart,Z
@@ -2386,7 +2386,7 @@ L119E8:
 L11A14:
         CMPA    #$29
         BNE     L11A28
-        CLR     $0530,Z
+        CLR     >BusTimeout1,Z
         LDD     $01,Y
         STD     $06C4,Z
         BSET    >BusMsgFlags,Z,#$01                      ; bit 0: engine-off time received from the bus: set by CcdReceive, never tested in family C
@@ -2405,7 +2405,7 @@ L11A3C:
         BSET    $030F,Z,#$80
         CLR     $06C9,Z
         LDAA    $01,Y
-        STAA    $06C3,Z
+        STAA    >BusMsg52Value,Z
         BRA     L11A98
 L11A50:
         CMPA    #$56
@@ -2435,7 +2435,7 @@ L11A8A:
         BNE     L11A98
         LDAB    $01,Y
         STAB    >BusMsgBEFlags,Z
-        CLR     $0530,Z
+        CLR     >BusTimeout1,Z
 L11A98:
         CLRW    $0000,Y
         CLRW    $0002,Y
@@ -2447,10 +2447,10 @@ L11AAA:
 L11AB4:
         BRCLR   >MainLoopPhaseMask,Z,#$04,L11B26         ; bit 2: one pass in 8 (about 96 ms)
         JSR     SecurityExchange
-        LDAB    $0530,Z
+        LDAB    >BusTimeout1,Z
         INCB
         BEQ     L11ACE
-        STAB    $0530,Z
+        STAB    >BusTimeout1,Z
         CMPB    #$C8
         BCS     L11AE4
 L11ACE:
@@ -2478,7 +2478,7 @@ L11AFC:
         BCLR    >GearStateFlags,Z,#$40                   ; bit 6: start: no gear message from the bus yet (set at start by IacResetHold, cleared by GearStateUpdate or a bus timeout)
         LDAB    #$80
         STAB    >BusIdleByte,Z
-        CLR     $06C3,Z
+        CLR     >BusMsg52Value,Z
         BRA     L11B26
 L11B22:
         CLR     $06C9,Z
@@ -4598,7 +4598,7 @@ L12FD2:
 ; Called from: SpeedCtlControl
 ;---------------------------------------------------------------------------------------------------
 SpeedCtlBusState:
-        LDAA    $06C3,Z
+        LDAA    >BusMsg52Value,Z
         BEQ     L12FF6
         BRSET   >SpeedCtlState,Z,#$80,L12FF6             ; bit 7: speed control off: not engaged or cancelled (set at reset and on cancel)
         CMPA    #$40
@@ -4860,7 +4860,7 @@ L13260:
         BCLR    >O2ActiveFlags,Z,#$CC                    ; bit 7: upstream O2 sensor 1 active: output passed O2ActiveLow (latched, cleared when closed loop restarts); bit 6: upstream O2 sensor 2 active (as bit 7); bit 3: sensor of bit 7 active now: set with bit 7, cleared with it on the sensor's low-voltage fault (P0131: FaultSet12 bit 3), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags); bit 2: sensor of bit 6 active now: set with bit 6, cleared with it on the sensor's low-voltage fault (P0151: FaultSet17 bit 5), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
         CLR     >O2ColdTrim1,Z
         CLR     >O2ColdTrim2,Z
-        CLR     $020A,Z
+        CLR     >MonSpeedCounter,Z
 L1327C:
         BRSET   >FaultSet02,Z,#$80,L13294                ; bit 7: P0118
         BRSET   >FaultSet02,Z,#$40,L13294                ; bit 6: P0117
@@ -7104,16 +7104,16 @@ L1496C:
         NEGA
         CMPA    >CamCheckMapMin
         BCS     L149A6
-        LDAA    $0215,Z
+        LDAA    >CamSensor695,Z
         INCA
-        STAA    $0215,Z
+        STAA    >CamSensor695,Z
         CMPA    #$4F
         BCS     L149AA
         LDY     #$39EF
         JSR     ReportFault
         BRA     L149E8
 L149A6:
-        CLR     $0215,Z
+        CLR     >CamSensor695,Z
 L149AA:
         ANDP    #$FF1F
         LDAA    >Cam693,Z
@@ -7512,7 +7512,7 @@ L14D86:
         LDAA    <VehicleSpeed,Z
         CMPA    #$38
         BCS     L14DB8
-        LDAA    $020A,Z
+        LDAA    >MonSpeedCounter,Z
         CMPA    $4153
         BNE     L14DB0
         BRSET   <MonitorDisableFlags,Z,#$04,L14DB8       ; bit 2: fuel level outside the monitor window (MonEnableFuelLow) (MonitorEnable; bit 3 in 05293190AC, which keeps the battery voltage condition here)
@@ -7524,7 +7524,7 @@ L14D86:
 L14DB0:
         TSTB
         BNE     L14DB8
-        INC     $020A,Z
+        INC     >MonSpeedCounter,Z
 L14DB8:
         RTS
         dc.b    $00,$80,$02,$21,$00,$01,$03,$9F,$02,$42,$00,$08,$00,$01,$39,$9F
@@ -18857,41 +18857,41 @@ L1C54E:
 L1C56C:
         BRCLR   >ObdPidSupport5,#$20,L1CDA4
         BRCLR   >DiagBusFlags,Z,#$20,L1C64E              ; bit 5: freeze frame holds more than two entries (JumpTable_32600)
-        LDAA    $0102,Z
+        LDAA    >FreezeFrame02,Z
         CLRB
         BRCLR   >ObdPidSupport5,#$01,L1C588
-        LDAB    $0103,Z
+        LDAB    >FreezeFrame03,Z
 L1C588:
         LBRA    L1C650
 L1C58C:
         BRCLR   >DiagBusFlags,Z,#$20,L1C642              ; bit 5: freeze frame holds more than two entries (JumpTable_32600)
-        LDAA    $0104,Z
+        LDAA    >FreezeFrame04,Z
         LBRA    L1C644
 L1C59A:
         BRCLR   >DiagBusFlags,Z,#$20,L1C642              ; bit 5: freeze frame holds more than two entries (JumpTable_32600)
-        LDAA    $0105,Z
+        LDAA    >FreezeFrame05,Z
         SUBA    #$58
         LBCC    L1C644
         LBRA    L1C642
 L1C5AE:
         BRCLR   >ObdPidSupport5,#$04,L1CDA4
         BRCLR   >DiagBusFlags,Z,#$20,L1C642              ; bit 5: freeze frame holds more than two entries (JumpTable_32600)
-        LDAB    $0106,Z
+        LDAB    >FreezeFrame06,Z
         BRA     L1C5F4
 L1C5C0:
         BRCLR   >ObdPidSupport5,#$02,L1CDA4
         BRCLR   >DiagBusFlags,Z,#$20,L1C642              ; bit 5: freeze frame holds more than two entries (JumpTable_32600)
-        LDAB    $0107,Z
+        LDAB    >FreezeFrame07,Z
         BRA     L1C5F4
 L1C5D2:
         BRCLR   >ObdPidSupport5,#$01,L1CDA4
         BRCLR   >DiagBusFlags,Z,#$20,L1C642              ; bit 5: freeze frame holds more than two entries (JumpTable_32600)
-        LDAB    $0108,Z
+        LDAB    >FreezeFrame08,Z
         BRA     L1C5F4
 L1C5E4:
         BRCLR   >ObdPidSupport6,#$80,L1CDA4
         BRCLR   >DiagBusFlags,Z,#$20,L1C642              ; bit 5: freeze frame holds more than two entries (JumpTable_32600)
-        LDAB    $0109,Z
+        LDAB    >FreezeFrame09,Z
 L1C5F4:
         LDAA    #$01
         TSTB
@@ -18917,7 +18917,7 @@ L1C616:
         BRA     L1C650
 L1C626:
         BRCLR   >DiagBusFlags,Z,#$20,L1C642              ; bit 5: freeze frame holds more than two entries (JumpTable_32600)
-        LDAA    $010D,Z
+        LDAA    >FreezeFrame0D,Z
         LDAB    #$CE
         MUL
         ADCA    #$00
@@ -23459,18 +23459,18 @@ L1F724:
 FreezeFrameClear:
         CLR     >FreezeFrame00,Z
         CLR     >FreezeFrame01,Z
-        CLR     $0102,Z
-        CLR     $0103,Z
-        CLR     $0104,Z
-        CLR     $0105,Z
-        CLR     $0106,Z
-        CLR     $0107,Z
-        CLR     $0108,Z
-        CLR     $0109,Z
+        CLR     >FreezeFrame02,Z
+        CLR     >FreezeFrame03,Z
+        CLR     >FreezeFrame04,Z
+        CLR     >FreezeFrame05,Z
+        CLR     >FreezeFrame06,Z
+        CLR     >FreezeFrame07,Z
+        CLR     >FreezeFrame08,Z
+        CLR     >FreezeFrame09,Z
         CLR     >FreezeFrame0A,Z
-        CLR     $010B,Z
+        CLR     >FreezeFrame0B,Z
         CLR     >FreezeFrame0C,Z
-        CLR     $010D,Z
+        CLR     >FreezeFrame0D,Z
         RTS
 
 ;---------------------------------------------------------------------------------------------------
@@ -23622,30 +23622,30 @@ L1F8DA:
         STAA    >FreezeFrame0A,Z
 L1F8F0:
         LDAB    >LoadValue,Z
-        STAB    $0104,Z
+        STAB    >FreezeFrame04,Z
         LDAA    >FuelSystemStatusPid,Z
-        STAA    $0102,Z
+        STAA    >FreezeFrame02,Z
         LDAA    >FuelSystem529,Z
-        STAA    $0103,Z
+        STAA    >FreezeFrame03,Z
         LDAA    <VehicleSpeed,Z
-        STAA    $010D,Z
+        STAA    >FreezeFrame0D,Z
         LDAA    >O2AdaptValue1,Z
-        STAA    $0107,Z
+        STAA    >FreezeFrame07,Z
         LDAA    >O2AdaptValue2,Z
-        STAA    $0109,Z
+        STAA    >FreezeFrame09,Z
         LDAA    >ShortTermTrim1,Z
-        STAA    $0106,Z
+        STAA    >FreezeFrame06,Z
         LDAA    >ShortTermTrim2,Z
-        STAA    $0108,Z
+        STAA    >FreezeFrame08,Z
         LDAA    >ManifoldVacuum,Z
-        STAA    $010B,Z
+        STAA    >FreezeFrame0B,Z
         LDAA    <CoolantRaw,Z
         LDX     #ThermistorHot
         BRCLR   >IoCtl12,Z,#$08,L1F946
         LDX     #ThermistorCold
 L1F946:
         JSR     Lookup2D
-        STAA    $0105,Z
+        STAA    >FreezeFrame05,Z
 L1F94E:
         PULM    K,Y,X
         RTS

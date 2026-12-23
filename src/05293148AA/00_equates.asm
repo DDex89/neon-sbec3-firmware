@@ -358,8 +358,18 @@ ScratchE         equ $00FE        ; $F80FE
 ScratchF         equ $00FF        ; $F80FF
 FreezeFrame00    equ $0100        ; $F8100
 FreezeFrame01    equ $0101        ; $F8101
+FreezeFrame02    equ $0102        ; $F8102
+FreezeFrame03    equ $0103        ; $F8103
+FreezeFrame04    equ $0104        ; $F8104
+FreezeFrame05    equ $0105        ; $F8105
+FreezeFrame06    equ $0106        ; $F8106
+FreezeFrame07    equ $0107        ; $F8107
+FreezeFrame08    equ $0108        ; $F8108
+FreezeFrame09    equ $0109        ; $F8109
 FreezeFrame0A    equ $010A        ; $F810A
+FreezeFrame0B    equ $010B        ; $F810B
 FreezeFrame0C    equ $010C        ; $F810C
+FreezeFrame0D    equ $010D        ; $F810D
 DiagStatusFlags  equ $0110        ; $F8110
 ;                 bit 7: fault with a MIL request being processed, probably (ObdFaultProcess, cleared by ClearMilRequestState)
 ;                 bit 6: a fault aged out this pass, probably (ObdFaultAging)
@@ -679,6 +689,7 @@ IacAcKickMapLatch equ $01B4        ; $F81B4
 IacStep          equ $01B6        ; $F81B6
 IdleRpm344       equ $01B7        ; $F81B7
 AcSensorFiltered equ $01B8        ; $F81B8
+IacAcClutchTimer equ $01B9        ; $F81B9
 DashpotTimer2    equ $01BA        ; $F81BA
 IacGearTime      equ $01BB        ; $F81BB
 IacGearDelay     equ $01BC        ; $F81BC
@@ -697,6 +708,7 @@ IdleLowVoltsTimer equ $01CB        ; $F81CB
 AcOnTime         equ $01CC        ; $F81CC
 IacKickTimer     equ $01CD        ; $F81CD
 IacBase          equ $01CE        ; $F81CE
+IacStepper363    equ $01CF        ; $F81CF
 SpeedCtlRpmAvg   equ $01D0        ; $F81D0
 SpeedCtlThrottleAvg equ $01D2        ; $F81D2
 SpeedCtlRpmJumpTimer equ $01D4        ; $F81D4
@@ -766,6 +778,7 @@ PnSwitch665      equ $0203        ; $F8203
 PnSwitchCounter  equ $0204        ; $F8204
 PnSwitchMonFlags equ $0205        ; $F8205
 O2InactiveTimer  equ $0207        ; $F8207
+MonSpeedCounter  equ $020A        ; $F820A
 KnockChannel1Filtered equ $020B        ; $F820B
 KnockChannel2Filtered equ $020C        ; $F820C
 KnockSensorCheckCounter equ $020D        ; $F820D
@@ -782,6 +795,7 @@ FuelLevelFlags2  equ $0211        ; $F8211
 SpeedCtlSw6D2    equ $0212        ; $F8212
 CamCrankCount689 equ $0213        ; $F8213
 Cam693           equ $0214        ; $F8214
+CamSensor695     equ $0215        ; $F8215
 CamWindowCount   equ $0216        ; $F8216
 Cam691           equ $0217        ; $F8217
 CamCrankOffset   equ $021A        ; $F821A
@@ -1717,6 +1731,7 @@ DiagRam9B6       equ $052B        ; $F852B
 DiagRam9B7       equ $052C        ; $F852C
 DiagRam9B9       equ $052E        ; $F852E
 DiagRam9BA       equ $052F        ; $F852F
+BusTimeout1      equ $0530        ; $F8530
 SwitchInputs     equ $0531        ; $F8531
 ;                 bit 0: brake switch (BrakeSwitchMonitor, idle, speed damping, purge test)
 SwitchInputs2    equ $0532        ; $F8532
@@ -1894,6 +1909,7 @@ Count191ms       equ $0600        ; $F8600
 RunTime          equ $0601        ; $F8601
 MonStartDelay    equ $0602        ; $F8602
 PitTickCounter   equ $0603        ; $F8603
+LoopTickCounter  equ $0604        ; $F8604
 Irq2Counter      equ $0605        ; $F8605
 CrankEvents      equ $0606        ; $F8606
 ThrottleRelearnCounter equ $0608        ; $F8608
@@ -1999,6 +2015,7 @@ PurgeLearnFlags  equ $0645        ; $F8645
 ;                 bit 1: purge vapour learning ended (PurgeVaporLearn)
 ;                 bit 0: bank 1 learning rate step (PurgeVaporLearn)
 PurgeVapor44A    equ $0646        ; $F8646
+PurgeLearnRate   equ $0649        ; $F8649
 PurgeVapor446    equ $064A        ; $F864A
 PurgeTrimAvgOn   equ $064B        ; $F864B
 PurgeVaporSettle equ $064C        ; $F864C
@@ -2140,6 +2157,7 @@ SecurityFlags    equ $06BF        ; $F86BF
 ;                 bit 0: security status to be sent (CcdReceive, SecurityStatusCalc)
 SecurityMsgTimer equ $06C1        ; $F86C1
 BusTemp          equ $06C2        ; $F86C2
+BusMsg52Value    equ $06C3        ; $F86C3
 CcdTxIndex       equ $06CA        ; $F86CA
 FuelUsedAccum    equ $06CB        ; $F86CB
 FuelUsedWord     equ $06CC        ; $F86CC

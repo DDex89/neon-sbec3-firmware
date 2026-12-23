@@ -8719,13 +8719,13 @@ L04ACC:
 IacLearn:
         BRCLR   >ControlFlags943,Z,#$01,L04ADE           ; bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
         LDAA    $22FB
-        STAA    $01B9,Z
+        STAA    >IacAcClutchTimer,Z
         BRA     L04B16
 L04ADE:
-        TST     $01B9,Z
+        TST     >IacAcClutchTimer,Z
         BEQ     L04AF0
         BRCLR   >MainLoopPhaseMask,Z,#$10,L04B16         ; bit 4: one pass in 32 (about 383 ms)
-        DEC     $01B9,Z
+        DEC     >IacAcClutchTimer,Z
         BRA     L04B16
 L04AF0:
         BRCLR   >Scratch8,Z,#$04,L04B16
@@ -12622,10 +12622,10 @@ L07510:
         JSR     CheckPowerDown
 L075E8:
         ANDP    #$FF1F
-        LDAA    $0604,Z
+        LDAA    >LoopTickCounter,Z
         CMPA    #$0E
         BCS     L075E8
-        CLR     $0604,Z
+        CLR     >LoopTickCounter,Z
         JMP     MainLoop
 
 ;---------------------------------------------------------------------------------------------------
@@ -22051,7 +22051,7 @@ L0D1F0:
         BSET    >PurgeLearnFlags,Z,#$58                  ; bit 6: purge vapour learning step state; O2LearnEnable reads it; bit 4: purge vapour settle time reached (PurgeVaporSettleTime); bit 3: purge vapour learning step state (PurgeVaporLearn)
         LDAA    $16B2
         STAA    >PurgeDuty,Z
-        STAA    $0649,Z
+        STAA    >PurgeLearnRate,Z
         JMP     L0D216
 L0D20E:
         BSET    >PurgeLearnFlags,Z,#$30                  ; bit 5: purge vapour learning stopped: O2 sensor fault or conditions lost; bit 4: purge vapour settle time reached (PurgeVaporSettleTime)
@@ -22061,7 +22061,7 @@ L0D216:
         CPD     >PurgeLearnTimeMax
         LBCC    L0D51A
         INCW    >PurgeVapor448,Z
-        LDAA    $0649,Z
+        LDAA    >PurgeLearnRate,Z
         CMPA    >PurgeLearnRateMax
         BCC     L0D256
         LDAB    >PurgeVapor446,Z
@@ -22079,7 +22079,7 @@ L0D24C:
         LDAA    >PurgeLearnRateMax
 L0D256:
         STAA    >PurgeDuty,Z
-        STAA    $0649,Z
+        STAA    >PurgeLearnRate,Z
         ORP     #$00E0
         BSET    >SciLogFlags,Z,#$40                      ; bit 6: alternative purge duty table in use (PurgeDutySelect)
         ANDP    #$FF1F
@@ -22171,7 +22171,7 @@ L0D340:
         ANDP    #$FF1F
         BRA     L0D39C
 L0D35C:
-        LDAA    $0649,Z
+        LDAA    >PurgeLearnRate,Z
         BRCLR   >O2Bank1Flags,Z,#$08,L0D36C              ; bit 3: bank 1 state read by the purge ramp and vapour learning, byte writes only
         BSET    >PurgeLearnFlags,Z,#$01                  ; bit 0: bank 1 learning rate step (PurgeVaporLearn)
         BRA     L0D388
@@ -22188,7 +22188,7 @@ L0D37E:
 L0D388:
         ORP     #$00E0
         STAA    >PurgeDuty,Z
-        STAA    $0649,Z
+        STAA    >PurgeLearnRate,Z
         BSET    >SciLogFlags,Z,#$40                      ; bit 6: alternative purge duty table in use (PurgeDutySelect)
         ANDP    #$FF1F
 L0D39C:
@@ -23876,7 +23876,7 @@ L0E7FE:
         LDAB    #$20
         STAB    >ADCTL1_L,Z
         INC     >PitTickCounter,Z
-        INC     $0604,Z
+        INC     >LoopTickCounter,Z
         CLRB
         TBXK
         JSR     SciLogReceive
@@ -23952,17 +23952,17 @@ L0E8C8:
         BRCLR   >IacStepFlags,Z,#$08,L0E8EC              ; bit 3: stepper direction: opening, probably (IacStepperDrive)
         BCLR    <IacStepFlags,Z,#$08                     ; bit 3: stepper direction: opening, probably (IacStepperDrive)
         LDAB    #$02
-        STAB    $01CF,Z
+        STAB    >IacStepper363,Z
         BRA     L0E8EC
 L0E8DC:
         BRSET   >IacStepFlags,Z,#$08,L0E8EC              ; bit 3: stepper direction: opening, probably (IacStepperDrive)
         BSET    <IacStepFlags,Z,#$08                     ; bit 3: stepper direction: opening, probably (IacStepperDrive)
         LDAB    #$02
-        STAB    $01CF,Z
+        STAB    >IacStepper363,Z
 L0E8EC:
-        TST     $01CF,Z
+        TST     >IacStepper363,Z
         BEQ     L0E8F8
-        DEC     $01CF,Z
+        DEC     >IacStepper363,Z
         BRA     L0E900
 L0E8F8:
         TAB

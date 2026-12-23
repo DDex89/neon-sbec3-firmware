@@ -4142,7 +4142,7 @@ IdleRateFilterCoolant:
 ; IdleErrorTermCoarse ($1E3B): 2D table, 7 points, unsigned
 ; Idle speed control: proportional term against the coarse rpm error (segment rpm minus target), used for errors above $26EC; result minus 128 into IdleErrorTerm
 ; x: raw, y: raw (units: docs/en/calibration.md)
-; Inputs: $01FC,Z
+; Inputs: ScratchC
 ; Read at $0A466
 ;---------------------------------------------------------------------------------------------------
 IdleErrorTermCoarse:
@@ -4155,7 +4155,7 @@ IdleErrorTermCoarse:
 ; IdleErrorTermFine ($1E4D): 2D table, 6 points, unsigned
 ; Idle speed control: proportional term against the fine rpm error, used for errors below $26EC
 ; x: raw, y: raw (units: docs/en/calibration.md)
-; Inputs: $01FD,Z
+; Inputs: ScratchD
 ; Read at $0A466
 ;---------------------------------------------------------------------------------------------------
 IdleErrorTermFine:
@@ -4168,7 +4168,7 @@ IdleErrorTermFine:
 ; IdleErrorTermCoarseDrive ($1E5F): 2D table, 5 points, unsigned
 ; As IdleErrorTermCoarse, in gear on an automatic (DriveFlags bit 5 set)
 ; x: raw, y: raw (units: docs/en/calibration.md)
-; Inputs: $01FC,Z
+; Inputs: ScratchC
 ; Read at $0A466
 ;---------------------------------------------------------------------------------------------------
 IdleErrorTermCoarseDrive:
@@ -4181,7 +4181,7 @@ IdleErrorTermCoarseDrive:
 ; IdleErrorTermFineDrive ($1E71): 2D table, 4 points, unsigned
 ; As IdleErrorTermFine, in gear on an automatic (DriveFlags bit 5 set)
 ; x: raw, y: raw (units: docs/en/calibration.md)
-; Inputs: $01FD,Z
+; Inputs: ScratchD
 ; Read at $0A466
 ;---------------------------------------------------------------------------------------------------
 IdleErrorTermFineDrive:
@@ -4231,7 +4231,7 @@ IdleStepOpenScale:
 ; IdleStepOpenFactor ($1EA1): 2D table, 4 points, unsigned, y = 0 counts as 256
 ; Idle speed control: opening step factor against the coarse rpm error, into IdleStepOpenValue
 ; x: raw, y: raw (units: docs/en/calibration.md)
-; Inputs: $01FC,Z
+; Inputs: ScratchC
 ; Read at $0A6C4
 ;---------------------------------------------------------------------------------------------------
 IdleStepOpenFactor:
@@ -4256,7 +4256,7 @@ IdleStepCloseScale:
 ; IdleStepCloseFactor ($1EB5): 2D table, 4 points, unsigned
 ; Idle speed control: closing step factor against the coarse rpm error, into IdleStepCloseValue
 ; x: raw, y: raw (units: docs/en/calibration.md)
-; Inputs: $01FC,Z
+; Inputs: ScratchC
 ; Read at $0A65C
 ;---------------------------------------------------------------------------------------------------
 IdleStepCloseFactor:
@@ -8755,11 +8755,11 @@ Isr_GPT_IC3:
         LSRA
         STAA    >VssBusValue,Z
         LDE     >TIC3,Z
-        SUBE    $037A,Z
+        SUBE    >VssLastEdge,Z
         STE     >VssAB4,Z
         CLR     >VssPulseIndex,Z
         LDE     >TIC3,Z
-        STE     $037A,Z
+        STE     >VssLastEdge,Z
         LDE     >VssBusValue2,Z
         LDD     #$E000
         EMUL
@@ -8788,12 +8788,12 @@ L052A4:
         BLS     L052B4
         CLRW    >VssQualifiedEventCounter,Z
 L052B0:
-        BSET    $0325,Z,#$04
+        BSET    >VssEdgeState,Z,#$04
 L052B4:
         BRCLR   >CrankFlags2,Z,#$08,L052CE               ; bit 3: VSS period long ($07D0 or more) not seen (Isr_GPT_IC3); HighRpmTimerUpdate counts HighRpmTimer2
-        LDD     $036E,Z
+        LDD     >VssEdgeCount,Z
         ADDD    #$01
-        STD     $036E,Z
+        STD     >VssEdgeCount,Z
         CPD     #$07D0
         BCS     L052CE
         BCLR    >CrankFlags2,Z,#$08                      ; bit 3: VSS period long ($07D0 or more) not seen (Isr_GPT_IC3); HighRpmTimerUpdate counts HighRpmTimer2
@@ -8810,20 +8810,20 @@ L052E0:
         BSET    >CrankFlags2,Z,#$3C                      ; bit 5: vehicle speed or bus speed value high (Isr_GPT_IC3); HighRpmTimerUpdate counts; bit 4: timer update due for HighRpmTimer (HighRpmTimerUpdate); bit 3: VSS period long ($07D0 or more) not seen (Isr_GPT_IC3); HighRpmTimerUpdate counts HighRpmTimer2; bit 2: timer update due for HighRpmTimer2 (HighRpmTimerUpdate)
         CLRW    >HighRpmTimer,Z
         CLRW    >HighRpmTimer2,Z
-        CLRW    $036E,Z
+        CLRW    >VssEdgeCount,Z
 L052F8:
         LDD     >VehicleSpeedRaw,Z
         SUBD    #$0500
-        LDAA    $0325,Z
+        LDAA    >VssEdgeState,Z
         BCC     L05334
         BITA    #$10
         BNE     L05314
         ORAA    #$10
-        STAA    $0325,Z
+        STAA    >VssEdgeState,Z
         LBRA    L05418
 L05314:
         ANDA    #$1F
-        STAA    $0325,Z
+        STAA    >VssEdgeState,Z
         CLR     >VssCountAC,Z
         LDD     >VehicleSpeedRaw,Z
         ADDD    #$50
@@ -8836,7 +8836,7 @@ L05334:
         BITA    #$10
         BEQ     L05360
         ANDA    #$EF
-        STAA    $0325,Z
+        STAA    >VssEdgeState,Z
         CLRA
         LDAB    #$02
         LDE     #$BF20
@@ -8844,7 +8844,7 @@ L05334:
         LDAB    #$05
         LDE     #$5BF0
 L05352:
-        STAB    $0371,Z
+        STAB    >VssPulsesPerPeriod,Z
         XGDE
         STD     >VssTimeAE,Z
         LBRA    L05404
@@ -8852,10 +8852,10 @@ L05360:
         ADDA    #$20
         BCS     L0536E
         ANDA    #$EF
-        STAA    $0325,Z
+        STAA    >VssEdgeState,Z
         LBRA    L05418
 L0536E:
-        STAA    $0325,Z
+        STAA    >VssEdgeState,Z
         LDD     >TIC3,Z
         TZX
         TZY
@@ -8866,15 +8866,15 @@ L0536E:
         LDAA    >VssCountAC,Z
         LSRA
         TAB
-        ORAA    $0371,Z
+        ORAA    >VssPulsesPerPeriod,Z
         BEQ     L053A8
-        STAB    $0371,Z
+        STAB    >VssPulsesPerPeriod,Z
         LDD     >TIC3,Z
-        SUBD    $0374,Z
+        SUBD    >VssPeriodStart,Z
         BRA     L053C2
 L053A8:
         LDD     >TIC3,Z
-        SUBD    $0374,Z
+        SUBD    >VssPeriodStart,Z
         SUBD    >VssTimeAE,Z
         BEQ     L0540C
         ASRD
@@ -8887,32 +8887,32 @@ L053C2:
         STD     >VssTimeAE,Z
         TDE
         CLRA
-        LDAB    $0371,Z
+        LDAB    >VssPulsesPerPeriod,Z
         XGDE
         BRA     L05404
 L053D2:
         LDAB    >VssCountAC,Z
         LSRB
-        STAB    $0371,Z
+        STAB    >VssPulsesPerPeriod,Z
         CLRA
         TDE
         LDD     >TIC3,Z
-        SUBD    $0374,Z
+        SUBD    >VssPeriodStart,Z
         STD     >VssTimeAE,Z
-        SUBD    $06E0,Z
-        SBCE    $06DE,Z
+        SUBD    >VssPeriodAvgLow,Z
+        SBCE    >VssPeriodAvgHigh,Z
         ASRE
         RORD
         ASRE
         RORD
-        ADDD    $06E0,Z
-        ADCE    $06DE,Z
+        ADDD    >VssPeriodAvgLow,Z
+        ADCE    >VssPeriodAvgHigh,Z
 L05404:
-        STD     $06E0,Z
-        STE     $06DE,Z
+        STD     >VssPeriodAvgLow,Z
+        STE     >VssPeriodAvgHigh,Z
 L0540C:
         LDD     >TIC3,Z
-        STD     $0374,Z
+        STD     >VssPeriodStart,Z
         CLR     >VssCountAC,Z
 L05418:
         LDAA    >TFLG1,Z
@@ -8936,7 +8936,7 @@ L0543A:
         LDAB    #$20
         STAB    >ADCTL1_L,Z
         INC     >PitTickCounter,Z
-        INC     $03B5,Z
+        INC     >LoopTickCounter,Z
         CLRB
         TBXK
         JSR     SciLogReceive
@@ -9153,11 +9153,11 @@ L05694:
         BSET    >ChargeMonFlags,Z,#$10                   ; bit 4: engine rpm above FieldRpmMin: field ramp started (FieldRampControl)
         BRCLR   >ChargeMonFlags,Z,#$40,L056C4            ; bit 6: charging low long enough to fail (ChargeMonFailTime reached, ChargeLowMonitor)
         XGDX
-        TST     $0430,Z
+        TST     >ChargeStepCount,Z
         BNE     L056AA
-        STAA    $0430,Z
+        STAA    >ChargeStepCount,Z
 L056AA:
-        SUBA    $0430,Z
+        SUBA    >ChargeStepCount,Z
         LBHI    L05716
         NEGA
         CMPA    $3DE4
@@ -9165,7 +9165,7 @@ L056AA:
         BSET    >ChargeMonFlags,Z,#$80                   ; bit 7: charging voltage short of the target by more than FieldVoltsStep (ChargeControl)
         BCLR    >ChargeMonFlags,Z,#$40                   ; bit 6: charging low long enough to fail (ChargeMonFailTime reached, ChargeLowMonitor)
 L056C4:
-        CLR     $0430,Z
+        CLR     >ChargeStepCount,Z
         BRCLR   >FieldFlags,Z,#$05,L056D4                ; bit 2: generator field test running (FieldTestStart, SystemTestCheck); bit 0: idle air charge step applied (IacChargeStepCalc)
         LDAA    >FieldTestVolts,Z
         BRA     L056D6
@@ -10110,8 +10110,8 @@ L06706:
         LDX     #$4332
         JSR     CollectBits
         STAA    >RevLimitFlags,Z
-        ORAA    $0101,Z
-        STAA    $0101,Z
+        ORAA    >LimitCauseFlags,Z
+        STAA    >LimitCauseFlags,Z
         RTS
 
 ;---------------------------------------------------------------------------------------------------
@@ -11105,18 +11105,18 @@ L07154:
         LDX     #FuelAirTempCorr
         JSR     Lookup2D
         BEQ     L07196
-        STAA    $01FA,Z
+        STAA    >ScratchA,Z
         LDAA    >EngineRpm,Z
         LDX     #FuelAirTempRpmWeight
         JSR     Lookup2D
-        LDAB    $01FA,Z
+        LDAB    >ScratchA,Z
         MUL
         ADCA    #$00
-        STAA    $01FA,Z
+        STAA    >ScratchA,Z
         LDAA    >Map,Z
         LDX     #FuelAirTempMapWeight
         JSR     Lookup2D
-        LDAB    $01FA,Z
+        LDAB    >ScratchA,Z
         MUL
         ADCA    #$00
         JSR     ScaleByFraction
@@ -13322,9 +13322,9 @@ ClosedLoopMain:
         BSET    >PurgeCellRichFlags,Z,#$40               ; bit 6: closed-loop learning restarted: purge cells to be relearnt (ClosedLoopMain, ClosedLoopManager, PurgeReset)
         CLR     >O2CellWork,Z
         CLR     >O2AdaptValue1,Z
-        CLR     $004E,Z
-        CLR     $004F,Z
-        CLR     $0050,Z
+        CLR     >PurgeCellTrim1,Z
+        CLR     >PurgeCellTrim2,Z
+        CLR     >PurgeCellTrim3,Z
         TZX
         LDX     #$8040
 L08966:
@@ -13334,9 +13334,9 @@ L08966:
         BNE     L08966
         CLR     >O2LearnTimer2,Z
         CLR     >O2AdaptValue2,Z
-        CLR     $005F,Z
-        CLR     $0060,Z
-        CLR     $0061,Z
+        CLR     >PurgeCellTrim1B2,Z
+        CLR     >PurgeCellTrim2B2,Z
+        CLR     >PurgeCellTrim3B2,Z
         TZX
         LDX     #$8051
 L0898A:
@@ -13420,9 +13420,9 @@ L08A4E:
         JSR     O2DownTrim
 L08A60:
         LDAA    >ClosedLoop711,Z
-        STAA    $0130,Z
+        STAA    >O2Update081,Z
         LDAA    >ClosedLoop739,Z
-        STAA    $0131,Z
+        STAA    >O2Update082,Z
 L08A70:
         RTS
 
@@ -13794,9 +13794,9 @@ L08DEE:
         BRCLR   >Options0324,#$01,L08DF8                 ; bit 0: flex fuel on: ethanol content, flex factors and flex spark are used (FuelCorrections, FlexSensorCheck, FlexSparkCalc, O2FlexOffset and others)
         JSR     FlexCellCheck
 L08DF8:
-        LDAA    $0130,Z
+        LDAA    >O2Update081,Z
         STAA    >ClosedLoop711,Z
-        LDAA    $0131,Z
+        LDAA    >O2Update082,Z
         STAA    >ClosedLoop739,Z
         LDAB    >O2CrossFlags,Z
         BITB    #$30
@@ -15445,7 +15445,7 @@ L09ED8:
         JSR     O2CellUpdate
         BRCLR   $0327,#$02,L09F2E
         BRCLR   >FuelModeFlags2,Z,#$80,L09F2E            ; bit 7: byte writes only; read by the event fuel, spark, misfire and purge code
-        LDAB    $004E,Z
+        LDAB    >PurgeCellTrim1,Z
         SXT
         TDE
         LDAB    $13B0
@@ -15455,7 +15455,7 @@ L09ED8:
         SXT
         SDE
         BLE     L09F2E
-        LDAB    $004E,Z
+        LDAB    >PurgeCellTrim1,Z
         STAB    >O2AdaptValue1,Z
 L09F2E:
         BRCLR   >O2ActiveFlags,Z,#$08,L09F46             ; bit 3: sensor of bit 7 active now: set with bit 7, cleared with it on the sensor's low-voltage fault (P0131: FaultSet12 bit 3), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
@@ -15480,7 +15480,7 @@ L09F52:
         JSR     O2CellUpdate
         BRCLR   $0327,#$02,L09FA8
         BRCLR   >FuelModeFlags2,Z,#$80,L09FA8            ; bit 7: byte writes only; read by the event fuel, spark, misfire and purge code
-        LDAB    $005F,Z
+        LDAB    >PurgeCellTrim1B2,Z
         SXT
         TDE
         LDAB    $13B0
@@ -15490,7 +15490,7 @@ L09F52:
         SXT
         SDE
         BLE     L09FA8
-        LDAB    $005F,Z
+        LDAB    >PurgeCellTrim1B2,Z
         STAB    >O2AdaptValue2,Z
 L09FA8:
         BRCLR   >O2ActiveFlags,Z,#$04,L0A00E             ; bit 2: sensor of bit 6 active now: set with bit 6, cleared with it on the sensor's low-voltage fault (P0151: FaultSet17 bit 5), and alone when the sensor stays inactive for O2InactiveCountMax (O2ActivityDescriptors, O2InactiveFlags)
@@ -15504,12 +15504,12 @@ L09FC0:
         STAA    >O2LearnTimer2,Z
         STAA    >O2AdaptValue1,Z
         STAA    >O2AdaptValue2,Z
-        STAA    $004E,Z
-        STAA    $004F,Z
-        STAA    $0050,Z
-        STAA    $005F,Z
-        STAA    $0060,Z
-        STAA    $0061,Z
+        STAA    >PurgeCellTrim1,Z
+        STAA    >PurgeCellTrim2,Z
+        STAA    >PurgeCellTrim3,Z
+        STAA    >PurgeCellTrim1B2,Z
+        STAA    >PurgeCellTrim2B2,Z
+        STAA    >PurgeCellTrim3B2,Z
         BSET    >O2ResetFlags2,Z,#$C0                    ; bit 7: adaptive cell selection: not the last cell (O2LearnEnable); bit 6: adaptive cell selection: the last cell reached (O2LearnEnable)
         TZX
         LDX     #$8040
@@ -15969,12 +15969,12 @@ L0A3FC:
         LDX     #$0080
         LDY     #$0040
         JSR     DivSignedSat
-        STAB    $01FC,Z
+        STAB    >ScratchC,Z
         PULM    E,D
         LDX     #$0010
         LDY     #$0080
         JSR     DivSignedSat
-        STAB    $01FD,Z
+        STAB    >ScratchD,Z
         LDE     >IdleRpmError,Z
         BPL     L0A42E
         NEGE
@@ -15983,14 +15983,14 @@ L0A3FC:
 L0A42E:
         CPE     >IdleErrorCoarseMin
         BCS     L0A44E
-        LDAA    $01FC,Z
+        LDAA    >ScratchC,Z
         LDX     #IdleErrorTermCoarse
         BRSET   >Options0325,#$20,L0A466                 ; bit 5: manual transmission: the gear state, park/neutral and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, IdleRpmTarget and others); set in 05293013AC
         BRCLR   >DriveFlags,Z,#$20,L0A466                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         LDX     #IdleErrorTermCoarseDrive
         BRA     L0A466
 L0A44E:
-        LDAA    $01FD,Z
+        LDAA    >ScratchD,Z
         LDX     #IdleErrorTermFine
         BRSET   >Options0325,#$20,L0A466                 ; bit 5: manual transmission: the gear state, park/neutral and automatic-only paths are skipped (GearStateUpdate, PnSwitchMonitor, IdleRpmTarget and others); set in 05293013AC
         BRCLR   >DriveFlags,Z,#$20,L0A466                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
@@ -16061,11 +16061,11 @@ L0A4FE:
         LDAA    >CoolantTemp,Z
         LDX     #IdleRateFilterCoolant
         JSR     Lookup2D
-        STAA    $01FF,Z
+        STAA    >ScratchF,Z
         LDD     >IdleRpmRateFiltered,Z
         LDE     >IdleRpmRate,Z
         PSHM    D,E
-        LDAA    $01FF,Z
+        LDAA    >ScratchF,Z
         JSR     Blend16Signed
         AIS     #$04
         STD     >IdleRpmRateFiltered,Z
@@ -16165,7 +16165,7 @@ L0A620:
         CLRA
         NEGD
         TDE
-        LDAA    $01FC,Z
+        LDAA    >ScratchC,Z
         LDX     #IdleStepCloseFactor
         JSR     Lookup2D
         STAB    >IdleStepCloseValue,Z
@@ -16203,7 +16203,7 @@ L0A6AC:
         JSR     Lookup2D
         CLRA
         TDE
-        LDAA    $01FC,Z
+        LDAA    >ScratchC,Z
         LDX     #IdleStepOpenFactor
         JSR     Lookup2D
         STAB    >IdleStepOpenValue,Z
@@ -16256,13 +16256,13 @@ L0A724:
 IacLearn:
         BRCLR   >ControlFlags943,Z,#$01,L0A736           ; bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
         LDAA    $1F11
-        STAA    $06A8,Z
+        STAA    >IacAcClutchTimer,Z
         BRA     L0A770
 L0A736:
-        TST     $06A8,Z
+        TST     >IacAcClutchTimer,Z
         BEQ     L0A748
         BRCLR   >MainLoopPhaseMask,Z,#$10,L0A770         ; bit 4: one pass in 32 (about 383 ms)
-        DEC     $06A8,Z
+        DEC     >IacAcClutchTimer,Z
         BRA     L0A770
 L0A748:
         BRCLR   >Scratch8,Z,#$04,L0A770
@@ -17247,7 +17247,7 @@ L0B302:
         LDAB    >Scratch2,Z
         CLRA
         EMUL
-        STAA    $01FA,Z
+        STAA    >ScratchA,Z
         LDAA    >CoolantTemp,Z
         CMPA    >IacRollCoolantMin
         BHI     L0B32C
@@ -17299,7 +17299,7 @@ L0B39C:
         LDAB    >Scratch1,Z
         LDAA    #$01
         EMUL
-        STAA    $01FB,Z
+        STAA    >ScratchB,Z
         LDAA    >SegmentRpm,Z
         LDX     #IacRollRpmFactor2
         JSR     Lookup2D
@@ -17308,7 +17308,7 @@ L0B39C:
         LDAB    >Scratch1,Z
         LDAA    #$01
         EMUL
-        STAA    $01FC,Z
+        STAA    >ScratchC,Z
         LDAA    >Count3s,Z
         CMPA    >IacStartTimeMin
         LBCS    L0B53E
@@ -17327,11 +17327,11 @@ L0B3FC:
         BRSET   >IdleFlags6,Z,#$02,L0B45E                ; bit 1: gear-step idle air step applied (IdleTargetControl)
         BSET    >IdleFlags6,Z,#$02                       ; bit 1: gear-step idle air step applied (IdleTargetControl)
         BSET    >IacAcFlags,Z,#$10                       ; bit 4: idle air A/C step applied (IdleTargetControl, AcCutLogic)
-        LDAB    $01FB,Z
+        LDAB    >ScratchB,Z
         LDAA    >CoolantTemp,Z
         CMPA    >IacRollCoolantMin
         BLS     L0B432
-        ADDB    $01FC,Z
+        ADDB    >ScratchC,Z
         BCC     L0B432
         LDAB    #$FF
 L0B432:
@@ -17348,7 +17348,7 @@ L0B432:
 L0B44C:
         STAA    >IacShiftTimer,Z
         LDAA    >ScratchE,Z
-        ADDA    $01FA,Z
+        ADDA    >ScratchA,Z
         BCC     L0B4BA
         LDAA    #$FF
         BRA     L0B4BA
@@ -17365,15 +17365,15 @@ L0B47E:
         BCLR    >IdleFlags8,Z,#$02                       ; bit 1: gear idle steps still to apply (IdleTargetControl); FanRelayControl reads it
         BCLR    >IdleFlags6,Z,#$02                       ; bit 1: gear-step idle air step applied (IdleTargetControl)
         CLRA
-        LDAB    $01FA,Z
+        LDAB    >ScratchA,Z
         ADCA    #$00
-        ADDB    $01FB,Z
+        ADDB    >ScratchB,Z
         ADCA    #$00
         TDE
         LDAA    >CoolantTemp,Z
         CMPA    >IacRollCoolantMin
         BLS     L0B4AC
-        LDAB    $01FC,Z
+        LDAB    >ScratchC,Z
         CLRA
         ADE
 L0B4AC:
@@ -17394,7 +17394,7 @@ L0B4CC:
         BRSET   >IdleFlags6,Z,#$04,L0B520                ; bit 2: idle step state, cleared with IdleFlags5 bits 3-4 (IdleTargetControl)
         BSET    >IdleFlags6,Z,#$04                       ; bit 2: idle step state, cleared with IdleFlags5 bits 3-4 (IdleTargetControl)
         BSET    >IdleFlags8,Z,#$02                       ; bit 1: gear idle steps still to apply (IdleTargetControl); FanRelayControl reads it
-        LDAA    $01FB,Z
+        LDAA    >ScratchB,Z
         LDAB    >IacAcOffFactor
         MUL
         ADCA    #$00
@@ -17406,12 +17406,12 @@ L0B4CC:
         LDAA    #$FF
 L0B4F4:
         STAA    >IacShiftTimer,Z
-        LDAA    $01FB,Z
+        LDAA    >ScratchB,Z
         LDAB    >IacAcOffFactor
         NEGB
         MUL
         ADCA    #$00
-        ADDA    $01FA,Z
+        ADDA    >ScratchA,Z
         BCC     L0B50E
         LDAA    #$FF
 L0B50E:
@@ -17430,10 +17430,10 @@ L0B520:
         BCLR    >AcFlags,Z,#$20                          ; bit 5: A/C held off by the idle code when set (IdleTargetControl sets it, for example while SegmentRpm is below IacLowRpm; set at reset); AcCutLogic then sets ControlFlags943 bit 0 (clutch relay off)
         LBRA    L0B57E
 L0B53E:
-        LDAA    $01FA,Z
+        LDAA    >ScratchA,Z
         BRSET   >IdleAcFlags,Z,#$80,L0B556               ; bit 7: A/C idle step active (IdleTargetControl); AcClutchControl reads it
         BRSET   >AcFlags,Z,#$80,L0B556                   ; bit 7: A/C off when set (AcClutchControl): the debounced copy of bit 6, which it follows after AcClutchTimer; set at once with bit 6 for a refrigerant pressure or battery temperature fault and at reset; AcCutLogic switches the clutch relay on only while it is clear
-        ADDA    $01FB,Z
+        ADDA    >ScratchB,Z
         BCC     L0B556
         LDAA    #$FF
 L0B556:
@@ -17662,7 +17662,7 @@ IacResetHold:
 ; Called from: IdleControl
 ;---------------------------------------------------------------------------------------------------
 IdleMapLoop:
-        CLRW    $01FC,Z
+        CLRW    >ScratchC,Z
         CLRW    >ScratchE,Z
         BRCLR   >Scratch8,Z,#$04,L0B7DA
         BRCLR   >IdleFlags7,Z,#$20,L0B7DA                ; bit 5: idle conditions met without a recent shift (IdleStateFlags)
@@ -17675,7 +17675,7 @@ IdleMapLoop:
         BRCLR   >DriveFlags,Z,#$20,L0B7DA                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
 L0B7A0:
         BRSET   >ThrottleState,Z,#$01,L0B7DA             ; bit 0: idle: closed throttle and vehicle speed below IdleRollSpeed (IdleStateUpdate)
-        BSET    $01FC,Z,#$02
+        BSET    >ScratchC,Z,#$02
         BRCLR   >Scratch8,Z,#$40,L0B7DA
         LDAA    >IacTarget,Z
         CMPA    <IacPosition,Z
@@ -17749,7 +17749,7 @@ L0B85E:
         INC     $0685,Z
         LBRA    L0B94E
 L0B876:
-        BRCLR   $01FC,Z,#$02,L0B94E
+        BRCLR   >ScratchC,Z,#$02,L0B94E
         BRCLR   >ControlFlags943,Z,#$01,L0B94E           ; bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
         BRCLR   >EquipmentFlags,Z,#$04,L0B894            ; bit 2: power steering pressure switch fitted (EquipmentDetect, PspPresentCounter); cleared at reset
         BRSET   >FaultSet0F,Z,#$08,L0B894                ; bit 3: P0551
@@ -17985,7 +17985,7 @@ L0BAC2:
         LDAB    #$A4
         MUL
         ADCA    #$00
-        ADDA    $01FF,Z
+        ADDA    >ScratchF,Z
         BCC     L0BADC
         LDAA    #$FF
 L0BADC:
@@ -19696,7 +19696,7 @@ L0CDE4:
         LDAA    #$7F
         STAA    >SparkStartRamp,Z
         BSET    >SciLogFlags,Z,#$02                      ; bit 1: not an SCI log bit here: set at Reset, cleared by Isr_GPT_IC1 (with CrankSyncFlags2 bit 5) on the first crank edge after MonStartDelay has run out; CalcEngineRpm and CamSensorMonitor wait for it to clear
-        BSET    $0325,Z,#$10
+        BSET    >VssEdgeState,Z,#$10
         BSET    >ThrottleState,Z,#$10                    ; bit 4: closed position stepped to a new minimum, probably (ThrottleClosedLearn only)
         BSET    >AcFlags,Z,#$B0                          ; bit 7: A/C off when set (AcClutchControl): the debounced copy of bit 6, which it follows after AcClutchTimer; set at once with bit 6 for a refrigerant pressure or battery temperature fault and at reset; AcCutLogic switches the clutch relay on only while it is clear; bit 5: A/C held off by the idle code when set (IdleTargetControl sets it, for example while SegmentRpm is below IacLowRpm; set at reset); AcCutLogic then sets ControlFlags943 bit 0 (clutch relay off); bit 4: A/C idle bump pending, probably (IdleTargetControl); set at reset
         BSET    >SpeedCtlState,Z,#$A0                    ; bit 7: speed control off: not engaged or cancelled (set at reset and on cancel); bit 5: set at reset, on cancel and on engage; meaning not settled
@@ -20187,10 +20187,10 @@ L0D3B6:
         JSR     CheckPowerDown
 L0D456:
         ANDP    #$FF1F
-        LDAA    $03B5,Z
+        LDAA    >LoopTickCounter,Z
         CMPA    #$0E
         BCS     L0D456
-        CLR     $03B5,Z
+        CLR     >LoopTickCounter,Z
         JMP     MainLoop
         dc.b    $27,$4C
 
@@ -22638,7 +22638,7 @@ PurgeCellRefCheck:
         LDX     #$8040
         LDAB    >PurgeCell1
         ABX
-        LDAA    $4E,Z
+        LDAA    <PurgeCellTrim1,Z
         LBSR    PurgeCellRichCheck
         STAA    >PurgeCell43F,Z
         BNE     L0EF02
@@ -22647,7 +22647,7 @@ L0EF02:
         LDX     #$8051
         LDAB    >PurgeCell1
         ABX
-        LDAA    $5F,Z
+        LDAA    <PurgeCellTrim1B2,Z
         BSR     PurgeCellRichCheck
         STAA    >PurgeCell440,Z
         BNE     L0EF1A
@@ -22656,13 +22656,13 @@ L0EF1A:
         LDX     #$8040
         LDAB    >PurgeCell2
         ABX
-        LDAA    $4F,Z
+        LDAA    <PurgeCellTrim2,Z
         BSR     PurgeCellRichCheck
         LDX     #$8040
         LDAB    >PurgeCell3
         ABX
         TAB
-        LDAA    $50,Z
+        LDAA    <PurgeCellTrim3,Z
         BSR     PurgeCellRichCheck
         CBA
         BCC     L0EF3E
@@ -22675,13 +22675,13 @@ L0EF48:
         LDX     #$8051
         LDAB    >PurgeCell2
         ABX
-        LDAA    $60,Z
+        LDAA    <PurgeCellTrim2B2,Z
         BSR     PurgeCellRichCheck
         LDX     #$8051
         LDAB    >PurgeCell3
         ABX
         TAB
-        LDAA    $61,Z
+        LDAA    <PurgeCellTrim3B2,Z
         BSR     PurgeCellRichCheck
         CBA
         BCC     L0EF6C
@@ -23018,7 +23018,7 @@ L0F23E:
         BSET    >PurgeLearnFlags,Z,#$03                  ; bit 1: purge vapour learning ended (PurgeVaporLearn); bit 0: bank 1 learning rate step (PurgeVaporLearn)
         LDAA    $13DF
         STAA    >PurgeDuty,Z
-        STAA    $03EC,Z
+        STAA    >PurgeLearnRate,Z
         JMP     L0F2C8
 L0F2C4:
         JMP     L0F5DC
@@ -23027,7 +23027,7 @@ L0F2C8:
         CPD     >PurgeLearnTimeMax
         LBCC    L0F5DC
         INCW    >PurgeVapor448,Z
-        LDAA    $03EC,Z
+        LDAA    >PurgeLearnRate,Z
         CMPA    >PurgeLearnRateMax
         BCC     L0F308
         LDAB    >PurgeVapor446,Z
@@ -23045,7 +23045,7 @@ L0F2FE:
         LDAA    >PurgeLearnRateMax
 L0F308:
         STAA    >PurgeDuty,Z
-        STAA    $03EC,Z
+        STAA    >PurgeLearnRate,Z
         ORP     #$00E0
         BSET    >SciLogFlags,Z,#$40                      ; bit 6: alternative purge duty table in use (PurgeDutySelect)
         ANDP    #$FF1F
@@ -23137,7 +23137,7 @@ L0F3F2:
         ANDP    #$FF1F
         BRA     L0F44E
 L0F40E:
-        LDAA    $03EC,Z
+        LDAA    >PurgeLearnRate,Z
         BRCLR   >O2Bank1Flags,Z,#$08,L0F41E              ; bit 3: bank 1 state read by the purge ramp and vapour learning, byte writes only
         BSET    >PurgeLearnFlags,Z,#$10                  ; bit 4: purge vapour settle time reached (PurgeVaporSettleTime)
         BRA     L0F43A
@@ -23154,7 +23154,7 @@ L0F430:
 L0F43A:
         ORP     #$00E0
         STAA    >PurgeDuty,Z
-        STAA    $03EC,Z
+        STAA    >PurgeLearnRate,Z
         BSET    >SciLogFlags,Z,#$40                      ; bit 6: alternative purge duty table in use (PurgeDutySelect)
         ANDP    #$FF1F
 L0F44E:
@@ -23683,7 +23683,7 @@ PurgeCellCheck:
         LDX     #$8040
         LDAB    >PurgeCell1
         ABX
-        LDAA    $4E,Z
+        LDAA    <PurgeCellTrim1,Z
         SUBA    $00,X
         BLT     L0FA36
         BRCLR   <PurgeCellRichFlags,Z,#$20,L0FA2A        ; bit 5: purge cell 1 rich past PurgeCellRichMax1 (PurgeCellCheck)
@@ -23700,7 +23700,7 @@ L0FA36:
         LDX     #$8051
         LDAB    >PurgeCell1
         ABX
-        LDAA    $5F,Z
+        LDAA    <PurgeCellTrim1B2,Z
         SUBA    $00,X
         BLT     L0FA58
         BRCLR   <PurgeCellRichFlags,Z,#$20,L0FA52        ; bit 5: purge cell 1 rich past PurgeCellRichMax1 (PurgeCellCheck)
@@ -23717,7 +23717,7 @@ L0FA5C:
         LDX     #$8040
         LDAB    >PurgeCell2
         ABX
-        LDAA    $4F,Z
+        LDAA    <PurgeCellTrim2,Z
         SUBA    $00,X
         BLT     L0FA88
         BRCLR   <PurgeCellRichFlags,Z,#$10,L0FA7C        ; bit 4: purge cell 2 rich past PurgeCellRichMax2 (PurgeCellCheck)
@@ -23734,7 +23734,7 @@ L0FA88:
         LDX     #$8051
         LDAB    >PurgeCell2
         ABX
-        LDAA    $60,Z
+        LDAA    <PurgeCellTrim2B2,Z
         SUBA    $00,X
         BLT     L0FAAA
         BRCLR   <PurgeCellRichFlags,Z,#$10,L0FAA4        ; bit 4: purge cell 2 rich past PurgeCellRichMax2 (PurgeCellCheck)
@@ -23751,7 +23751,7 @@ L0FAAE:
         LDX     #$8040
         LDAB    >PurgeCell3
         ABX
-        LDAA    $50,Z
+        LDAA    <PurgeCellTrim3,Z
         SUBA    $00,X
         BLT     L0FADA
         BRCLR   <PurgeCellRichFlags,Z,#$08,L0FACE        ; bit 3: purge cell 3 rich past PurgeCellRichMax3 (PurgeCellCheck)
@@ -23768,7 +23768,7 @@ L0FADA:
         LDX     #$8051
         LDAB    >PurgeCell3
         ABX
-        LDAA    $61,Z
+        LDAA    <PurgeCellTrim3B2,Z
         SUBA    $00,X
         BLT     L0FAFC
         BRCLR   <PurgeCellRichFlags,Z,#$08,L0FAF6        ; bit 3: purge cell 3 rich past PurgeCellRichMax3 (PurgeCellCheck)
