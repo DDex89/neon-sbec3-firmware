@@ -8771,13 +8771,13 @@ DiagDataList7:
         dc.b    $05,$D3,$05,$D6,$05,$D7,$05,$DA          ; $05D3, MisfireNoiseLevel, $05D7, MisfireDevInput
         dc.b    $05,$DB,$05,$E2,$05,$E3,$05,$E4          ; $05DB, MisfireThreshValue, $05E3, MisfireThreshold5E4
         dc.b    $05,$E5,$06,$1B,$01,$06,$01,$07          ; $05E5, MisfireFailWindows, O2HeaterFlags2, O2HeaterFlags
-        dc.b    $01,$0E,$05,$51,$05,$53,$05,$61          ; O2HeaterCount, O2Heater551, O2Heater553, $0561
-        dc.b    $05,$63,$05,$50,$01,$0C,$01,$0D          ; $0563, O2HeaterSample, O2Heater10C, $010D
-        dc.b    $01,$0A,$01,$0B,$05,$5D,$05,$59          ; O2HeaterTimer, $010B, O2Heater55D, O2Heater559
-        dc.b    $05,$5F,$05,$5B,$05,$55,$05,$57          ; O2Heater55F, O2Heater55B, O2Heater555, O2Heater557
-        dc.b    $05,$67,$05,$52,$05,$54,$05,$5E          ; O2Activity567, O2Heater552, O2Heater554, O2Heater55E
-        dc.b    $05,$5A,$05,$60,$05,$5C,$05,$56          ; O2Heater55A, O2Heater560, O2Heater55C, O2Heater556
-        dc.b    $05,$58,$05,$62,$05,$64                  ; O2Heater558, $0562, $0564
+        dc.b    $01,$0E,$05,$51,$05,$53,$05,$61          ; O2HeaterCount, O2HtrFallCount1, O2HtrFallCount3, O2HtrSamplePrev1
+        dc.b    $05,$63,$05,$50,$01,$0C,$01,$0D          ; O2HtrSamplePrev3, O2HeaterSample, O2Heater10C, $010D
+        dc.b    $01,$0A,$01,$0B,$05,$5D,$05,$59          ; O2HeaterTimer, $010B, O2HtrSampleRef1, O2HtrSample1
+        dc.b    $05,$5F,$05,$5B,$05,$55,$05,$57          ; O2HtrSampleRef3, O2HtrSample3, O2HtrDelta1, O2HtrDelta3
+        dc.b    $05,$67,$05,$52,$05,$54,$05,$5E          ; O2Activity567, O2HtrFallCount2, O2HtrFallCount4, O2HtrSampleRef2
+        dc.b    $05,$5A,$05,$60,$05,$5C,$05,$56          ; O2HtrSample2, O2HtrSampleRef4, O2HtrSample4, O2HtrDelta2
+        dc.b    $05,$58,$05,$62,$05,$64                  ; O2HtrDelta4, O2HtrSamplePrev2, O2HtrSamplePrev4
 
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
 

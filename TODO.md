@@ -66,8 +66,11 @@ cross-project documentation audit that stays there.
   names were carried where the aligned code agrees at least twice with one name (A 35, 05269854 39,
   B 38, C 18; I/O registers excluded). Also the purge flow test of A/B/05269854 (PurgeFlowTest,
   PurgeTestRampUp/Down, PurgeCellTrimFilter, PurgeRampControl): test state and fail count, start
-  values, filtered trims, test ramp, 16 RAM bytes and 25 constants. Unnamed RAM left (below $0800):
-  126 on A, 157 on B, 111 on C, 184 on 05269854.
+  values, filtered trims, test ramp, 16 RAM bytes and 25 constants. Also the key-off O2 heater test
+  in every image from its per-sensor descriptors (readings, delta, fall count, stage, result flags,
+  20 thresholds per image; A/B/05269854 start counters); O2HeaterRunTimeMin moved off the voltage
+  constant on A/B ([OBD doc](docs/en/obd-monitors-by-family.md)). Unnamed RAM left (below $0800):
+  113 on A, 145 on B, 101 on C, 172 on 05269854.
 
 ## 05269854 (1996 PL SOHC ATX)
 

@@ -6574,9 +6574,11 @@ O2MonWindowMax:
         dc.b    $95                                      ; O2 sensor monitor at idle: window count above which the test restarts (O2MonData2Step)
 O2MonWindowMin:
         dc.b    $13                                      ; O2 sensor monitor at idle: window count at or above which the switch counts are judged
-        dc.b    $0B,$40,$40,$AA
+        dc.b    $0B,$40,$40
+O2HeaterVoltsMin:
+        dc.b    $AA                                      ; O2 heater test start: BatteryVolts2 at or above this
 O2HeaterRunTimeMin:
-        dc.b    $45                                      ; O2 heater monitor (run at key-off from CheckPowerDown) (O2HeaterMonitor, Options0336 bits 4-7): run time at or above this value
+        dc.b    $45                                      ; O2 heater test start: RunTime of the drive at or above this
         dc.b    $50,$81,$81
 O2HeaterSampleTime:
         dc.b    $00,$64                                  ; O2 heater monitor (run at key-off from CheckPowerDown) (O2HeaterSampleStep): timer O2HeaterTimer (word) above which the heater input is sampled
@@ -6584,8 +6586,48 @@ O2HeaterTestTime:
         dc.b    $20,$30                                  ; O2 heater monitor (run at key-off from CheckPowerDown): timer O2HeaterTimer (word) limit of the test
 O2HeaterSettleTime:
         dc.b    $1B,$F8                                  ; O2 heater monitor (run at key-off from CheckPowerDown) (O2HeaterTest): timer O2HeaterTimer (word) below which the records are updated
-        dc.b    $20,$33,$33,$33,$33,$1A,$1A,$1A,$1A,$01,$01,$01,$01,$0D,$0D,$0D
-        dc.b    $0D,$0B,$0B,$0B,$0B
+O2HeaterCountMin:
+        dc.b    $20                                      ; O2 heater test: stage-5 passes (O2HeaterCount) above which the sensors still in the test are marked tested and failed
+O2HtrStartDeltaMax1:
+        dc.b    $33                                      ; O2 heater test, stage 2: descriptor sensor 1 leaves the test (O2HtrStage1 = 2) when O2HtrDelta1 is above this once O2HeaterSampleTime has passed
+O2HtrStartDeltaMax2:
+        dc.b    $33                                      ; O2 heater test, stage 2: descriptor sensor 2 leaves the test (O2HtrStage2 = 2) when O2HtrDelta2 is above this once O2HeaterSampleTime has passed
+O2HtrStartDeltaMax3:
+        dc.b    $33                                      ; O2 heater test, stage 2: descriptor sensor 3 leaves the test (O2HtrStage3 = 2) when O2HtrDelta3 is above this once O2HeaterSampleTime has passed
+O2HtrStartDeltaMax4:
+        dc.b    $33                                      ; O2 heater test, stage 2: descriptor sensor 4 leaves the test (O2HtrStage4 = 2) when O2HtrDelta4 is above this once O2HeaterSampleTime has passed
+O2HtrDeltaRiseMin1:
+        dc.b    $1A                                      ; O2 heater test, stage 3: rise of O2HtrDelta1 over one 32-step interval that marks descriptor sensor 1 as responding (O2HeaterFlags low nibble)
+O2HtrDeltaRiseMin2:
+        dc.b    $1A                                      ; O2 heater test, stage 3: rise of O2HtrDelta2 over one 32-step interval that marks descriptor sensor 2 as responding (O2HeaterFlags low nibble)
+O2HtrDeltaRiseMin3:
+        dc.b    $1A                                      ; O2 heater test, stage 3: rise of O2HtrDelta3 over one 32-step interval that marks descriptor sensor 3 as responding (O2HeaterFlags low nibble)
+O2HtrDeltaRiseMin4:
+        dc.b    $1A                                      ; O2 heater test, stage 3: rise of O2HtrDelta4 over one 32-step interval that marks descriptor sensor 4 as responding (O2HeaterFlags low nibble)
+O2HtrDropStart1:
+        dc.b    $01                                      ; O2 heater test, stage 4 (TR0 bit 12 driven after stage 3): fall of O2HtrSample1 below its stage-3 value at or above which the test moves to stage 5
+O2HtrDropStart2:
+        dc.b    $01                                      ; O2 heater test, stage 4 (TR0 bit 12 driven after stage 3): fall of O2HtrSample2 below its stage-3 value at or above which the test moves to stage 5
+O2HtrDropStart3:
+        dc.b    $01                                      ; O2 heater test, stage 4 (TR0 bit 12 driven after stage 3): fall of O2HtrSample3 below its stage-3 value at or above which the test moves to stage 5
+O2HtrDropStart4:
+        dc.b    $01                                      ; O2 heater test, stage 4 (TR0 bit 12 driven after stage 3): fall of O2HtrSample4 below its stage-3 value at or above which the test moves to stage 5
+O2HtrDropDone1:
+        dc.b    $0D                                      ; O2 heater test, stage 5: fall of O2HtrSample1 below its stage-3 value (O2HtrDelta1) above which descriptor sensor 1 is complete
+O2HtrDropDone2:
+        dc.b    $0D                                      ; O2 heater test, stage 5: fall of O2HtrSample2 below its stage-3 value (O2HtrDelta2) above which descriptor sensor 2 is complete
+O2HtrDropDone3:
+        dc.b    $0D                                      ; O2 heater test, stage 5: fall of O2HtrSample3 below its stage-3 value (O2HtrDelta3) above which descriptor sensor 3 is complete
+O2HtrDropDone4:
+        dc.b    $0D                                      ; O2 heater test, stage 5: fall of O2HtrSample4 below its stage-3 value (O2HtrDelta4) above which descriptor sensor 4 is complete
+O2HtrFallCountMax1:
+        dc.b    $0B                                      ; O2 heater test, stage 5: O2HtrFallCount1 above this completes descriptor sensor 1
+O2HtrFallCountMax2:
+        dc.b    $0B                                      ; O2 heater test, stage 5: O2HtrFallCount2 above this completes descriptor sensor 2
+O2HtrFallCountMax3:
+        dc.b    $0B                                      ; O2 heater test, stage 5: O2HtrFallCount3 above this completes descriptor sensor 3
+O2HtrFallCountMax4:
+        dc.b    $0B                                      ; O2 heater test, stage 5: O2HtrFallCount4 above this completes descriptor sensor 4
 O2ColdTrimHeaterAdder:
         dc.b    $25                                      ; Cold-start O2 trim (O2StartDelays): added to the start trim when a heater monitor status has bit 5 set
 CatMonCoolantMin:

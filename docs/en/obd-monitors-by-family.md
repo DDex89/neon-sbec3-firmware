@@ -129,6 +129,39 @@ What follows from the table:
 
 The detail of every entry is in each image's `src/<PN>/bank0.asm`. Comparing them entry by entry (which P-code blocks which monitor in each family) is planned after the remaining stock work (owner, 2026-12-22; TODO).
 
+## Two monitors read in detail (2026-12-23)
+
+**O2 heater test after key-off** (O2HeaterMonitor, called on power-down). Each sensor has a
+descriptor: A and 05269854 at $17456, 4 × $21 bytes; B at $1A0D6, C at $17BF8 and the 256 KiB images
+at $28CD0, 4 × $2A bytes (the longer form adds the mode 6 records and a "completed by count" flag,
+O2HtrCountDone). The test runs in stages (O2HeaterSample):
+
+1. Start: the sensors that are fitted and free of faults are marked active (O2HeaterFlags high nibble).
+2. After O2HeaterSampleTime: two ADC readings per sensor, with IoCtl12 bit 13 set (O2HtrSampleN) and
+   clear (O2HtrSampleRefN); their difference is O2HtrDeltaN. A sensor whose delta is already above
+   O2HtrStartDeltaMaxN leaves the test.
+3. Every 32 steps: a sensor whose delta rose by O2HtrDeltaRiseMinN is marked responding; the stage
+   waits up to O2HeaterSettleTime for all of them. The reading then becomes the base (stored in
+   O2HtrDeltaN) and TR0 bit 12 is driven.
+4. The test moves on once a reading falls by O2HtrDropStartN below its base.
+5. Each sensor completes when its reading has fallen by more than O2HtrDropDoneN, or after more than
+   O2HtrFallCountMaxN falling steps. O2HeaterFlags2: high nibble tested, low nibble failed (still in
+   stage 4 at O2HeaterTestTime, or still in the test after O2HeaterCountMin passes).
+
+Start conditions differ: A, B and 05269854 need BatteryVolts2 at or above O2HeaterVoltsMin, RunTime at
+or above O2HeaterRunTimeMin and more cruise than idle (O2HtrCruiseCount minus O2HtrIdleCount above
+O2HtrCruiseExcessMin); C and the 256 KiB images test O2ActivityFlags bit 2 instead. Correction: on A and
+B the name O2HeaterRunTimeMin had been carried onto the voltage constant ($2566/$2580); the run time
+constant is the next one ($2567/$2581).
+
+**Purge flow test** (PurgeFlowTest). A, B and 05269854 use their own test: at idle in purge cell 1 the
+purge command is ramped up from its start value (PurgeTestRamp, PurgeTestRampUp/Down) and the test
+looks for a response against the values taken at the start (PurgeTestState bit 3): IAC drop
+(PurgeFlowTrimDrop), filtered short-term trim drop (PurgeTestTrimDrop), RPM rise (PurgeTestRpmRise) or
+spark drop (PurgeTestSparkDrop). PurgeFlowFailCount tests without a response set the purge flow
+failure. C and the 256 KiB images run the later test with the leak detection pump state, filtered
+trims and a settle time (PurgeFlowTestFlags/PurgeFlowTestResult).
+
 ## Per monitor: what the older families lack and whether it can be carried
 
 Checked again with references through descriptor tables (the strict count above misses them): a

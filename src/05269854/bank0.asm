@@ -4737,10 +4737,58 @@ O2DownRichUpMin:
         dc.b    $1F                                      ; Downstream O2 response monitor, rich test at wide-open throttle: upstream O2 raw readings above this
 O2DownLeanUpMax:
         dc.b    $0F                                      ; Downstream O2 response monitor, lean test at idle: upstream O2 raw readings at or below this
-        dc.b    $95,$13,$0B,$40,$40,$AA,$45,$00,$64,$20,$30,$1B,$F8,$20,$33,$33
-        dc.b    $33,$33,$1A,$1A,$1A,$1A,$01,$01,$01,$01,$0D,$0D,$0D,$0D,$0B,$0B
-        dc.b    $0B,$0B,$50,$81,$81,$25,$0C,$80,$3E,$00,$8B,$10,$19,$A8,$0E,$10
-        dc.b    $10,$28,$28,$01,$02,$80
+        dc.b    $95,$13,$0B,$40,$40
+O2HeaterVoltsMin:
+        dc.b    $AA                                      ; O2 heater test start: BatteryVolts2 at or above this
+O2HeaterRunTimeMin:
+        dc.b    $45                                      ; O2 heater test start: RunTime of the drive at or above this
+        dc.b    $00,$64,$20,$30,$1B,$F8
+O2HeaterCountMin:
+        dc.b    $20                                      ; O2 heater test: stage-5 passes (O2HeaterCount) above which the sensors still in the test are marked tested and failed
+O2HtrStartDeltaMax1:
+        dc.b    $33                                      ; O2 heater test, stage 2: descriptor sensor 1 leaves the test (O2HtrStage1 = 2) when O2HtrDelta1 is above this once O2HeaterSampleTime has passed
+O2HtrStartDeltaMax2:
+        dc.b    $33                                      ; O2 heater test, stage 2: descriptor sensor 2 leaves the test (O2HtrStage2 = 2) when O2HtrDelta2 is above this once O2HeaterSampleTime has passed
+O2HtrStartDeltaMax3:
+        dc.b    $33                                      ; O2 heater test, stage 2: descriptor sensor 3 leaves the test (O2HtrStage3 = 2) when O2HtrDelta3 is above this once O2HeaterSampleTime has passed
+O2HtrStartDeltaMax4:
+        dc.b    $33                                      ; O2 heater test, stage 2: descriptor sensor 4 leaves the test (O2HtrStage4 = 2) when O2HtrDelta4 is above this once O2HeaterSampleTime has passed
+O2HtrDeltaRiseMin1:
+        dc.b    $1A                                      ; O2 heater test, stage 3: rise of O2HtrDelta1 over one 32-step interval that marks descriptor sensor 1 as responding (O2HeaterFlags low nibble)
+O2HtrDeltaRiseMin2:
+        dc.b    $1A                                      ; O2 heater test, stage 3: rise of O2HtrDelta2 over one 32-step interval that marks descriptor sensor 2 as responding (O2HeaterFlags low nibble)
+O2HtrDeltaRiseMin3:
+        dc.b    $1A                                      ; O2 heater test, stage 3: rise of O2HtrDelta3 over one 32-step interval that marks descriptor sensor 3 as responding (O2HeaterFlags low nibble)
+O2HtrDeltaRiseMin4:
+        dc.b    $1A                                      ; O2 heater test, stage 3: rise of O2HtrDelta4 over one 32-step interval that marks descriptor sensor 4 as responding (O2HeaterFlags low nibble)
+O2HtrDropStart1:
+        dc.b    $01                                      ; O2 heater test, stage 4 (TR0 bit 12 driven after stage 3): fall of O2HtrSample1 below its stage-3 value at or above which the test moves to stage 5
+O2HtrDropStart2:
+        dc.b    $01                                      ; O2 heater test, stage 4 (TR0 bit 12 driven after stage 3): fall of O2HtrSample2 below its stage-3 value at or above which the test moves to stage 5
+O2HtrDropStart3:
+        dc.b    $01                                      ; O2 heater test, stage 4 (TR0 bit 12 driven after stage 3): fall of O2HtrSample3 below its stage-3 value at or above which the test moves to stage 5
+O2HtrDropStart4:
+        dc.b    $01                                      ; O2 heater test, stage 4 (TR0 bit 12 driven after stage 3): fall of O2HtrSample4 below its stage-3 value at or above which the test moves to stage 5
+O2HtrDropDone1:
+        dc.b    $0D                                      ; O2 heater test, stage 5: fall of O2HtrSample1 below its stage-3 value (O2HtrDelta1) above which descriptor sensor 1 is complete
+O2HtrDropDone2:
+        dc.b    $0D                                      ; O2 heater test, stage 5: fall of O2HtrSample2 below its stage-3 value (O2HtrDelta2) above which descriptor sensor 2 is complete
+O2HtrDropDone3:
+        dc.b    $0D                                      ; O2 heater test, stage 5: fall of O2HtrSample3 below its stage-3 value (O2HtrDelta3) above which descriptor sensor 3 is complete
+O2HtrDropDone4:
+        dc.b    $0D                                      ; O2 heater test, stage 5: fall of O2HtrSample4 below its stage-3 value (O2HtrDelta4) above which descriptor sensor 4 is complete
+O2HtrFallCountMax1:
+        dc.b    $0B                                      ; O2 heater test, stage 5: O2HtrFallCount1 above this completes descriptor sensor 1
+O2HtrFallCountMax2:
+        dc.b    $0B                                      ; O2 heater test, stage 5: O2HtrFallCount2 above this completes descriptor sensor 2
+O2HtrFallCountMax3:
+        dc.b    $0B                                      ; O2 heater test, stage 5: O2HtrFallCount3 above this completes descriptor sensor 3
+O2HtrFallCountMax4:
+        dc.b    $0B                                      ; O2 heater test, stage 5: O2HtrFallCount4 above this completes descriptor sensor 4
+O2HtrCruiseExcessMin:
+        dc.b    $50                                      ; O2 heater test start: O2HtrCruiseCount minus O2HtrIdleCount (O2HtrCruiseExcess) above this
+        dc.b    $81,$81,$25,$0C,$80,$3E,$00,$8B,$10,$19,$A8,$0E,$10,$10,$28,$28
+        dc.b    $01,$02,$80
 
 ;---------------------------------------------------------------------------------------------------
 ; CoolantWarmupTime ($2597): 2D table, 6 points, unsigned

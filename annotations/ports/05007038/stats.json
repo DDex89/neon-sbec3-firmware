@@ -25,9 +25,9 @@
  "via": null,
  "hand": "05007038",
  "labels": "459 of 681",
- "ram": "1245 of 1871",
+ "ram": "1259 of 1875",
  "tables": "362 of 430",
- "scalars": "868 of 1455",
+ "scalars": "890 of 1475",
  "ram_identity": 105,
  "ram_moved": 1137
 }

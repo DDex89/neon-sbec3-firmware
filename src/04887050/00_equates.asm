@@ -91,10 +91,24 @@ FaultMem13       equ $008A        ; $F808A
 ;                 bit 0: P0143
 CatMonResult1    equ $009D        ; $F809D
 CatMonResult2    equ $009E        ; $F809E
+O2HtrStage1      equ $009F        ; $F809F
+O2HtrStage2      equ $00A0        ; $F80A0
+O2HtrStage3      equ $00A1        ; $F80A1
+O2HtrStage4      equ $00A2        ; $F80A2
+O2HeaterFlags2   equ $00A3        ; $F80A3
+;                 bit 7: O2 heater test: descriptor sensor 1 tested (completed in stage 5, or marked failed)
+;                 bit 6: O2 heater test: descriptor sensor 2 tested (completed in stage 5, or marked failed)
+;                 bit 5: O2 heater test: descriptor sensor 3 tested (completed in stage 5, or marked failed)
+;                 bit 4: O2 heater test: descriptor sensor 4 tested (completed in stage 5, or marked failed)
+;                 bit 3: O2 heater test: descriptor sensor 1 failed: still in stage 4 when O2HeaterTestTime ran out, or still in the test after O2HeaterCountMin stage-5 passes
+;                 bit 2: O2 heater test: descriptor sensor 2 failed: still in stage 4 when O2HeaterTestTime ran out, or still in the test after O2HeaterCountMin stage-5 passes
+;                 bit 1: O2 heater test: descriptor sensor 3 failed: still in stage 4 when O2HeaterTestTime ran out, or still in the test after O2HeaterCountMin stage-5 passes
+;                 bit 0: O2 heater test: descriptor sensor 4 failed: still in stage 4 when O2HeaterTestTime ran out, or still in the test after O2HeaterCountMin stage-5 passes
 O2HeaterFlags    equ $00A4        ; $F80A4
 O2HeaterWork     equ $00A5        ; $F80A5
 O2HeaterTimer    equ $00A6        ; $F80A6
 O2Heater10C      equ $00A8        ; $F80A8
+O2HeaterCount    equ $00AA        ; $F80AA
 MonStatusCatBank1 equ $00AB        ; $F80AB
 ;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 0) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
 ;                 bit 4: P0420 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
@@ -842,19 +856,25 @@ CalcEngine536    equ $02CE        ; $F82CE
 CalcEngine53B    equ $02D0        ; $F82D0
 IacReset54E      equ $02D2        ; $F82D2
 O2HeaterSample   equ $02D4        ; $F82D4
-O2Heater555      equ $02D9        ; $F82D9
-O2Heater556      equ $02DA        ; $F82DA
-O2Heater557      equ $02DB        ; $F82DB
-O2Heater558      equ $02DC        ; $F82DC
-O2Heater559      equ $02DD        ; $F82DD
-O2Heater55A      equ $02DE        ; $F82DE
-O2Heater55B      equ $02DF        ; $F82DF
-O2Heater55C      equ $02E0        ; $F82E0
-O2Heater55D      equ $02E1        ; $F82E1
-O2Heater55E      equ $02E2        ; $F82E2
-O2Heater55F      equ $02E3        ; $F82E3
-O2Heater560      equ $02E4        ; $F82E4
-O2Activity56B    equ $02E9        ; $F82E9
+O2HtrFallCount1  equ $02D5        ; $F82D5
+O2HtrFallCount2  equ $02D6        ; $F82D6
+O2HtrFallCount3  equ $02D7        ; $F82D7
+O2HtrFallCount4  equ $02D8        ; $F82D8
+O2HtrDelta1      equ $02D9        ; $F82D9
+O2HtrDelta2      equ $02DA        ; $F82DA
+O2HtrDelta3      equ $02DB        ; $F82DB
+O2HtrDelta4      equ $02DC        ; $F82DC
+O2HtrSample1     equ $02DD        ; $F82DD
+O2HtrSample2     equ $02DE        ; $F82DE
+O2HtrSample3     equ $02DF        ; $F82DF
+O2HtrSample4     equ $02E0        ; $F82E0
+O2HtrSampleRef1  equ $02E1        ; $F82E1
+O2HtrSampleRef2  equ $02E2        ; $F82E2
+O2HtrSampleRef3  equ $02E3        ; $F82E3
+O2HtrSampleRef4  equ $02E4        ; $F82E4
+O2HtrIdleCount   equ $02E9        ; $F82E9
+O2HtrCruiseCount equ $02EA        ; $F82EA
+O2HtrCruiseExcess equ $02EB        ; $F82EB
 ObdWork          equ $02F0        ; $F82F0
 ObdTxItemsLeft   equ $02FA        ; $F82FA
 BrakeSwFlags     equ $0301        ; $F8301
@@ -1244,6 +1264,7 @@ VinIndex         equ $046A        ; $F846A
 FuelLevelScaled  equ $046B        ; $F846B
 FuelSenderScaled equ $046C        ; $F846C
 BusTemp          equ $046D        ; $F846D
+BusMsg52Value    equ $046E        ; $F846E
 TransBusStatus   equ $0471        ; $F8471
 DiagCommand      equ $0472        ; $F8472
 DiagParam1       equ $0473        ; $F8473

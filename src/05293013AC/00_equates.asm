@@ -127,10 +127,24 @@ FaultMem17       equ $008F        ; $F808F
 ;                 bit 0: P0307
 CatMonResult1    equ $00A4        ; $F80A4
 CatMonResult2    equ $00A5        ; $F80A5
+O2HtrStage1      equ $00A7        ; $F80A7
+O2HtrStage2      equ $00A8        ; $F80A8
+O2HtrStage3      equ $00A9        ; $F80A9
+O2HtrStage4      equ $00AA        ; $F80AA
+O2HeaterFlags2   equ $00AB        ; $F80AB
+;                 bit 7: O2 heater test: descriptor sensor 1 tested (completed in stage 5, or marked failed)
+;                 bit 6: O2 heater test: descriptor sensor 2 tested (completed in stage 5, or marked failed)
+;                 bit 5: O2 heater test: descriptor sensor 3 tested (completed in stage 5, or marked failed)
+;                 bit 4: O2 heater test: descriptor sensor 4 tested (completed in stage 5, or marked failed)
+;                 bit 3: O2 heater test: descriptor sensor 1 failed: still in stage 4 when O2HeaterTestTime ran out, or still in the test after O2HeaterCountMin stage-5 passes
+;                 bit 2: O2 heater test: descriptor sensor 2 failed: still in stage 4 when O2HeaterTestTime ran out, or still in the test after O2HeaterCountMin stage-5 passes
+;                 bit 1: O2 heater test: descriptor sensor 3 failed: still in stage 4 when O2HeaterTestTime ran out, or still in the test after O2HeaterCountMin stage-5 passes
+;                 bit 0: O2 heater test: descriptor sensor 4 failed: still in stage 4 when O2HeaterTestTime ran out, or still in the test after O2HeaterCountMin stage-5 passes
 O2HeaterFlags    equ $00AC        ; $F80AC
 O2HeaterWork     equ $00AD        ; $F80AD
 O2HeaterTimer    equ $00AE        ; $F80AE
 O2Heater10C      equ $00B0        ; $F80B0
+O2HeaterCount    equ $00B2        ; $F80B2
 MonStatusCatBank1 equ $00B3        ; $F80B3
 ;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 0) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
 ;                 bit 4: P0420 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
@@ -909,19 +923,25 @@ SciCounter       equ $02FD        ; $F82FD
 LookupResult     equ $02FE        ; $F82FE
 IacReset54E      equ $0300        ; $F8300
 O2HeaterSample   equ $0302        ; $F8302
-O2Heater555      equ $0307        ; $F8307
-O2Heater556      equ $0308        ; $F8308
-O2Heater557      equ $0309        ; $F8309
-O2Heater558      equ $030A        ; $F830A
-O2Heater559      equ $030B        ; $F830B
-O2Heater55A      equ $030C        ; $F830C
-O2Heater55B      equ $030D        ; $F830D
-O2Heater55C      equ $030E        ; $F830E
-O2Heater55D      equ $030F        ; $F830F
-O2Heater55E      equ $0310        ; $F8310
-O2Heater55F      equ $0311        ; $F8311
-O2Heater560      equ $0312        ; $F8312
-O2Activity56B    equ $0317        ; $F8317
+O2HtrFallCount1  equ $0303        ; $F8303
+O2HtrFallCount2  equ $0304        ; $F8304
+O2HtrFallCount3  equ $0305        ; $F8305
+O2HtrFallCount4  equ $0306        ; $F8306
+O2HtrDelta1      equ $0307        ; $F8307
+O2HtrDelta2      equ $0308        ; $F8308
+O2HtrDelta3      equ $0309        ; $F8309
+O2HtrDelta4      equ $030A        ; $F830A
+O2HtrSample1     equ $030B        ; $F830B
+O2HtrSample2     equ $030C        ; $F830C
+O2HtrSample3     equ $030D        ; $F830D
+O2HtrSample4     equ $030E        ; $F830E
+O2HtrSampleRef1  equ $030F        ; $F830F
+O2HtrSampleRef2  equ $0310        ; $F8310
+O2HtrSampleRef3  equ $0311        ; $F8311
+O2HtrSampleRef4  equ $0312        ; $F8312
+O2HtrIdleCount   equ $0317        ; $F8317
+O2HtrCruiseCount equ $0318        ; $F8318
+O2HtrCruiseExcess equ $0319        ; $F8319
 SwitchInputs     equ $031A        ; $F831A
 ;                 bit 0: brake switch (BrakeSwitchMonitor, idle, speed damping, purge test)
 SwitchInputs2    equ $031B        ; $F831B
@@ -1931,7 +1951,11 @@ Misfire63E       equ $071D        ; $F871D
 MisfireThreshold63F equ $071E        ; $F871E
 O2MonData        equ $0722        ; $F8722
 MonTask657       equ $0723        ; $F8723
-O2Heater109      equ $0724        ; $F8724
+O2HtrCountDone   equ $0724        ; $F8724
+;                 bit 7: O2 heater test: descriptor sensor 1 completed by its fall count (O2HtrFallCountMax1) rather than by the fall (O2HtrDropDone1)
+;                 bit 6: O2 heater test: descriptor sensor 2 completed by its fall count (O2HtrFallCountMax2) rather than by the fall (O2HtrDropDone2)
+;                 bit 5: O2 heater test: descriptor sensor 3 completed by its fall count (O2HtrFallCountMax3) rather than by the fall (O2HtrDropDone3)
+;                 bit 4: O2 heater test: descriptor sensor 4 completed by its fall count (O2HtrFallCountMax4) rather than by the fall (O2HtrDropDone4)
 IoInputs0        equ $0800        ; $F8800
 ;                 bit 3: key off, probably: the monitors skip while it is set and CheckPowerDown starts the power-down path
 ;                 bit 2: ASD relay output present, probably (AsdRelayCheck, the reference-event code)

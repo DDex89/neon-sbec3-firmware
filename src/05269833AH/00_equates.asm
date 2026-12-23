@@ -261,14 +261,26 @@ MonFlags101      equ $0101        ; $F8101
 ;                 bit 7: body bus message seen after start (BodyBusTimeout; with O2DownFlags bit 7)
 ;                 bit 5: fuel sender check result, first kind (FuelSenderMonitor)
 ;                 bit 4: fuel sender check result, second kind (FuelSenderMonitor)
-O2Heater102      equ $0102        ; $F8102
-O2Heater103      equ $0103        ; $F8103
-O2Heater104      equ $0104        ; $F8104
-O2Heater105      equ $0105        ; $F8105
+O2HtrStage1      equ $0102        ; $F8102
+O2HtrStage2      equ $0103        ; $F8103
+O2HtrStage3      equ $0104        ; $F8104
+O2HtrStage4      equ $0105        ; $F8105
 O2HeaterFlags2   equ $0106        ; $F8106
+;                 bit 7: O2 heater test: descriptor sensor 1 tested (completed in stage 5, or marked failed)
+;                 bit 6: O2 heater test: descriptor sensor 2 tested (completed in stage 5, or marked failed)
+;                 bit 5: O2 heater test: descriptor sensor 3 tested (completed in stage 5, or marked failed)
+;                 bit 4: O2 heater test: descriptor sensor 4 tested (completed in stage 5, or marked failed)
+;                 bit 3: O2 heater test: descriptor sensor 1 failed: still in stage 4 when O2HeaterTestTime ran out, or still in the test after O2HeaterCountMin stage-5 passes
+;                 bit 2: O2 heater test: descriptor sensor 2 failed: still in stage 4 when O2HeaterTestTime ran out, or still in the test after O2HeaterCountMin stage-5 passes
+;                 bit 1: O2 heater test: descriptor sensor 3 failed: still in stage 4 when O2HeaterTestTime ran out, or still in the test after O2HeaterCountMin stage-5 passes
+;                 bit 0: O2 heater test: descriptor sensor 4 failed: still in stage 4 when O2HeaterTestTime ran out, or still in the test after O2HeaterCountMin stage-5 passes
 O2HeaterFlags    equ $0107        ; $F8107
 O2HeaterWork     equ $0108        ; $F8108
-O2Heater109      equ $0109        ; $F8109
+O2HtrCountDone   equ $0109        ; $F8109
+;                 bit 7: O2 heater test: descriptor sensor 1 completed by its fall count (O2HtrFallCountMax1) rather than by the fall (O2HtrDropDone1)
+;                 bit 6: O2 heater test: descriptor sensor 2 completed by its fall count (O2HtrFallCountMax2) rather than by the fall (O2HtrDropDone2)
+;                 bit 5: O2 heater test: descriptor sensor 3 completed by its fall count (O2HtrFallCountMax3) rather than by the fall (O2HtrDropDone3)
+;                 bit 4: O2 heater test: descriptor sensor 4 completed by its fall count (O2HtrFallCountMax4) rather than by the fall (O2HtrDropDone4)
 O2HeaterTimer    equ $010A        ; $F810A
 O2Heater10C      equ $010C        ; $F810C
 O2HeaterCount    equ $010E        ; $F810E
@@ -1104,22 +1116,22 @@ ReadAnalog54B    equ $054B        ; $F854B
 ReadAnalog54C    equ $054C        ; $F854C
 IacReset54E      equ $054E        ; $F854E
 O2HeaterSample   equ $0550        ; $F8550
-O2Heater551      equ $0551        ; $F8551
-O2Heater552      equ $0552        ; $F8552
-O2Heater553      equ $0553        ; $F8553
-O2Heater554      equ $0554        ; $F8554
-O2Heater555      equ $0555        ; $F8555
-O2Heater556      equ $0556        ; $F8556
-O2Heater557      equ $0557        ; $F8557
-O2Heater558      equ $0558        ; $F8558
-O2Heater559      equ $0559        ; $F8559
-O2Heater55A      equ $055A        ; $F855A
-O2Heater55B      equ $055B        ; $F855B
-O2Heater55C      equ $055C        ; $F855C
-O2Heater55D      equ $055D        ; $F855D
-O2Heater55E      equ $055E        ; $F855E
-O2Heater55F      equ $055F        ; $F855F
-O2Heater560      equ $0560        ; $F8560
+O2HtrFallCount1  equ $0551        ; $F8551
+O2HtrFallCount2  equ $0552        ; $F8552
+O2HtrFallCount3  equ $0553        ; $F8553
+O2HtrFallCount4  equ $0554        ; $F8554
+O2HtrDelta1      equ $0555        ; $F8555
+O2HtrDelta2      equ $0556        ; $F8556
+O2HtrDelta3      equ $0557        ; $F8557
+O2HtrDelta4      equ $0558        ; $F8558
+O2HtrSample1     equ $0559        ; $F8559
+O2HtrSample2     equ $055A        ; $F855A
+O2HtrSample3     equ $055B        ; $F855B
+O2HtrSample4     equ $055C        ; $F855C
+O2HtrSampleRef1  equ $055D        ; $F855D
+O2HtrSampleRef2  equ $055E        ; $F855E
+O2HtrSampleRef3  equ $055F        ; $F855F
+O2HtrSampleRef4  equ $0560        ; $F8560
 O2Activity565    equ $0565        ; $F8565
 O2Activity566    equ $0566        ; $F8566
 O2Activity567    equ $0567        ; $F8567

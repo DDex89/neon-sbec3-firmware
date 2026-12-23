@@ -215,9 +215,23 @@ PurgeCellRichFlags equ $0087        ; $F8087
 ;                 bit 0: read by PurgeCellCheck
 SparkOcTime2     equ $0088        ; $F8088
 SparkOcTime3     equ $0089        ; $F8089
+O2HtrStage1      equ $00A9        ; $F80A9
+O2HtrStage2      equ $00AA        ; $F80AA
+O2HtrStage3      equ $00AB        ; $F80AB
+O2HtrStage4      equ $00AC        ; $F80AC
+O2HeaterFlags2   equ $00AD        ; $F80AD
+;                 bit 7: O2 heater test: descriptor sensor 1 tested (completed in stage 5, or marked failed)
+;                 bit 6: O2 heater test: descriptor sensor 2 tested (completed in stage 5, or marked failed)
+;                 bit 5: O2 heater test: descriptor sensor 3 tested (completed in stage 5, or marked failed)
+;                 bit 4: O2 heater test: descriptor sensor 4 tested (completed in stage 5, or marked failed)
+;                 bit 3: O2 heater test: descriptor sensor 1 failed: still in stage 4 when O2HeaterTestTime ran out, or still in the test after O2HeaterCountMin stage-5 passes
+;                 bit 2: O2 heater test: descriptor sensor 2 failed: still in stage 4 when O2HeaterTestTime ran out, or still in the test after O2HeaterCountMin stage-5 passes
+;                 bit 1: O2 heater test: descriptor sensor 3 failed: still in stage 4 when O2HeaterTestTime ran out, or still in the test after O2HeaterCountMin stage-5 passes
+;                 bit 0: O2 heater test: descriptor sensor 4 failed: still in stage 4 when O2HeaterTestTime ran out, or still in the test after O2HeaterCountMin stage-5 passes
 O2HeaterWork     equ $00AF        ; $F80AF
 O2HeaterTimer    equ $00B0        ; $F80B0
 O2Heater10C      equ $00B2        ; $F80B2
+O2HeaterCount    equ $00B4        ; $F80B4
 ObdPriorFailSwitch equ $00B5        ; $F80B5
 ;                 bit 7: P0740: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
 ;                 bit 6: P1899: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
@@ -1340,18 +1354,22 @@ LdpVacLowCount   equ $033C        ; $F833C
 LdpPumpOffCount  equ $033D        ; $F833D
 IacReset54E      equ $033E        ; $F833E
 O2HeaterSample   equ $0340        ; $F8340
-O2Heater555      equ $0345        ; $F8345
-O2Heater556      equ $0346        ; $F8346
-O2Heater557      equ $0347        ; $F8347
-O2Heater558      equ $0348        ; $F8348
-O2Heater559      equ $0349        ; $F8349
-O2Heater55A      equ $034A        ; $F834A
-O2Heater55B      equ $034B        ; $F834B
-O2Heater55C      equ $034C        ; $F834C
-O2Heater55D      equ $034D        ; $F834D
-O2Heater55E      equ $034E        ; $F834E
-O2Heater55F      equ $034F        ; $F834F
-O2Heater560      equ $0350        ; $F8350
+O2HtrFallCount1  equ $0341        ; $F8341
+O2HtrFallCount2  equ $0342        ; $F8342
+O2HtrFallCount3  equ $0343        ; $F8343
+O2HtrFallCount4  equ $0344        ; $F8344
+O2HtrDelta1      equ $0345        ; $F8345
+O2HtrDelta2      equ $0346        ; $F8346
+O2HtrDelta3      equ $0347        ; $F8347
+O2HtrDelta4      equ $0348        ; $F8348
+O2HtrSample1     equ $0349        ; $F8349
+O2HtrSample2     equ $034A        ; $F834A
+O2HtrSample3     equ $034B        ; $F834B
+O2HtrSample4     equ $034C        ; $F834C
+O2HtrSampleRef1  equ $034D        ; $F834D
+O2HtrSampleRef2  equ $034E        ; $F834E
+O2HtrSampleRef3  equ $034F        ; $F834F
+O2HtrSampleRef4  equ $0350        ; $F8350
 O2Activity565    equ $0355        ; $F8355
 O2Activity566    equ $0356        ; $F8356
 O2Activity567    equ $0357        ; $F8357
@@ -2216,7 +2234,11 @@ Options033FCopy  equ $0774        ; $F8774
 FieldDutyLimit   equ $0776        ; $F8776
 FuelLevel6C6     equ $0777        ; $F8777
 MonTask657       equ $0779        ; $F8779
-O2Heater109      equ $077A        ; $F877A
+O2HtrCountDone   equ $077A        ; $F877A
+;                 bit 7: O2 heater test: descriptor sensor 1 completed by its fall count (O2HtrFallCountMax1) rather than by the fall (O2HtrDropDone1)
+;                 bit 6: O2 heater test: descriptor sensor 2 completed by its fall count (O2HtrFallCountMax2) rather than by the fall (O2HtrDropDone2)
+;                 bit 5: O2 heater test: descriptor sensor 3 completed by its fall count (O2HtrFallCountMax3) rather than by the fall (O2HtrDropDone3)
+;                 bit 4: O2 heater test: descriptor sensor 4 completed by its fall count (O2HtrFallCountMax4) rather than by the fall (O2HtrDropDone4)
 IoInputs0        equ $0800        ; $F8800
 ;                 bit 3: key off, probably: the monitors skip while it is set and CheckPowerDown starts the power-down path
 ;                 bit 2: ASD relay output present, probably (AsdRelayCheck, the reference-event code)

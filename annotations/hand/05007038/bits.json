@@ -328,5 +328,21 @@
   "2": "cylinder index 2: its window A count (ClosedLoopMonFlags bit 6 path) reached Misfire63E (MisfireCylMarkByte)",
   "1": "cylinder index 1: its window A count (ClosedLoopMonFlags bit 6 path) reached Misfire63E (MisfireCylMarkByte)",
   "0": "cylinder index 0: its window A count (ClosedLoopMonFlags bit 6 path) reached Misfire63E (MisfireCylMarkByte)"
+ },
+ "O2HeaterFlags2": {
+  "7": "O2 heater test: descriptor sensor 1 tested (completed in stage 5, or marked failed)",
+  "3": "O2 heater test: descriptor sensor 1 failed: still in stage 4 when O2HeaterTestTime ran out, or still in the test after O2HeaterCountMin stage-5 passes",
+  "6": "O2 heater test: descriptor sensor 2 tested (completed in stage 5, or marked failed)",
+  "2": "O2 heater test: descriptor sensor 2 failed: still in stage 4 when O2HeaterTestTime ran out, or still in the test after O2HeaterCountMin stage-5 passes",
+  "5": "O2 heater test: descriptor sensor 3 tested (completed in stage 5, or marked failed)",
+  "1": "O2 heater test: descriptor sensor 3 failed: still in stage 4 when O2HeaterTestTime ran out, or still in the test after O2HeaterCountMin stage-5 passes",
+  "4": "O2 heater test: descriptor sensor 4 tested (completed in stage 5, or marked failed)",
+  "0": "O2 heater test: descriptor sensor 4 failed: still in stage 4 when O2HeaterTestTime ran out, or still in the test after O2HeaterCountMin stage-5 passes"
+ },
+ "O2HtrCountDone": {
+  "7": "O2 heater test: descriptor sensor 1 completed by its fall count (O2HtrFallCountMax1) rather than by the fall (O2HtrDropDone1)",
+  "6": "O2 heater test: descriptor sensor 2 completed by its fall count (O2HtrFallCountMax2) rather than by the fall (O2HtrDropDone2)",
+  "5": "O2 heater test: descriptor sensor 3 completed by its fall count (O2HtrFallCountMax3) rather than by the fall (O2HtrDropDone3)",
+  "4": "O2 heater test: descriptor sensor 4 completed by its fall count (O2HtrFallCountMax4) rather than by the fall (O2HtrDropDone4)"
  }
 }

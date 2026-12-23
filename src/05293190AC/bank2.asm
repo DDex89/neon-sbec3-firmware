@@ -2953,7 +2953,7 @@ O2DownDescriptors:
         dc.b    $08,$08,$02,$08,$08,$80,$04,$40          ; StartInjector808, $0208, $0880, PurgeCell440
         dc.b    $07,$33,$06,$88,$06,$83,$47,$6E          ; O2DownBank2Raw, $0688, O2No683, P0157 row
         dc.b    $45,$48,$04,$40,$40,$04,$01,$01          ; P0158 row, PurgeCell440, $4004, MonFlags101
-        dc.b    $04,$04,$01,$04,$02,$20,$01,$10          ; SpeedCtl404, O2Heater104, $0220, ObdRec110
+        dc.b    $04,$04,$01,$04,$02,$20,$01,$10          ; SpeedCtl404, O2HtrStage3, $0220, ObdRec110
 
 
 ;---------------------------------------------------------------------------------------------------
@@ -9666,24 +9666,24 @@ O2MonData2Step:
 ; O2 heater monitor descriptors (four sensors, $2A bytes each): RAM addresses of sample, timer and result bytes
 ;---------------------------------------------------------------------------------------------------
 O2HeaterDescriptors:
-        dc.b    $05,$59,$05,$5D,$05,$55,$05,$61          ; O2Heater559, O2Heater55D, O2Heater555, $0561
-        dc.b    $05,$51,$01,$02,$00,$F2,$05,$12          ; O2Heater551, O2Heater102, Scratch2, FaultSet12
+        dc.b    $05,$59,$05,$5D,$05,$55,$05,$61          ; O2HtrSample1, O2HtrSampleRef1, O2HtrDelta1, O2HtrSamplePrev1
+        dc.b    $05,$51,$01,$02,$00,$F2,$05,$12          ; O2HtrFallCount1, O2HtrStage1, Scratch2, FaultSet12
         dc.b    $01,$57,$01,$56,$01,$59,$01,$58          ; ObdRec157, ObdRec156, ObdRec159, ObdRec158
         dc.b    $32,$29,$32,$2D,$32,$39,$32,$35          ; $3229, $322D, $3239, $3235
         dc.b    $32,$31,$80,$80,$08,$01,$80,$08          ; $3231, $8080, O2MemCell, $8008
-        dc.b    $08,$80,$05,$5A,$05,$5E,$05,$56          ; $0880, O2Heater55A, O2Heater55E, O2Heater556
-        dc.b    $05,$62,$05,$52,$01,$03,$00,$F4          ; $0562, O2Heater552, O2Heater103, Scratch4
+        dc.b    $08,$80,$05,$5A,$05,$5E,$05,$56          ; $0880, O2HtrSample2, O2HtrSampleRef2, O2HtrDelta2
+        dc.b    $05,$62,$05,$52,$01,$03,$00,$F4          ; O2HtrSamplePrev2, O2HtrFallCount2, O2HtrStage2, Scratch4
         dc.b    $05,$12,$01,$5B,$01,$5A,$01,$5D          ; FaultSet12, ObdRec15B, ObdRec15A, ObdRec15D
         dc.b    $01,$5C,$32,$2A,$32,$2E,$32,$3A          ; ObdRec15C, $322A, $322E, $323A
         dc.b    $32,$36,$32,$32,$40,$40,$04,$02          ; $3236, $3232, $4040, SpeedCtlNibble
-        dc.b    $40,$04,$10,$40,$05,$5B,$05,$5F          ; $4004, IoPwmC18B, O2Heater55B, O2Heater55F
-        dc.b    $05,$57,$05,$63,$05,$53,$01,$04          ; O2Heater557, $0563, O2Heater553, O2Heater104
+        dc.b    $40,$04,$10,$40,$05,$5B,$05,$5F          ; $4004, IoPwmC18B, O2HtrSample3, O2HtrSampleRef3
+        dc.b    $05,$57,$05,$63,$05,$53,$01,$04          ; O2HtrDelta3, O2HtrSamplePrev3, O2HtrFallCount3, O2HtrStage3
         dc.b    $00,$F6,$05,$17,$01,$5F,$01,$5E          ; Scratch6, FaultSet17, ObdRec15F, ObdRec15E
         dc.b    $01,$61,$01,$60,$32,$2B,$32,$2F          ; ObdRec161, ObdRec160, $322B, $322F
         dc.b    $32,$3B,$32,$37,$32,$33,$20,$20          ; $323B, $3237, $3233, $2020
-        dc.b    $02,$04,$20,$02,$20,$20,$05,$5C          ; $0204, $2002, $2020, O2Heater55C
-        dc.b    $05,$60,$05,$58,$05,$64,$05,$54          ; O2Heater560, O2Heater558, $0564, O2Heater554
-        dc.b    $01,$05,$00,$F0,$05,$17,$01,$63          ; O2Heater105, Scratch0, FaultSet17, ObdRec163
+        dc.b    $02,$04,$20,$02,$20,$20,$05,$5C          ; $0204, $2002, $2020, O2HtrSample4
+        dc.b    $05,$60,$05,$58,$05,$64,$05,$54          ; O2HtrSampleRef4, O2HtrDelta4, O2HtrSamplePrev4, O2HtrFallCount4
+        dc.b    $01,$05,$00,$F0,$05,$17,$01,$63          ; O2HtrStage4, Scratch0, FaultSet17, ObdRec163
         dc.b    $01,$62,$01,$65,$01,$64,$32,$2C          ; ObdRec162, ObdRec165, ObdRec164, $322C
         dc.b    $32,$30,$32,$3C,$32,$38,$32,$34          ; $3230, $323C, $3238, $3234
         dc.b    $10,$10,$01,$08,$10,$01,$40,$10          ; IoTimer10, O2HeaterWork, IoInputs1, $4010
@@ -9770,14 +9770,14 @@ L28E50:
         CLR     >O2HeaterFlags2,Z
         CLR     >O2HeaterFlags,Z
         CLR     >O2HeaterWork,Z
-        CLR     >O2Heater102,Z
-        CLR     >O2Heater103,Z
-        CLR     >O2Heater104,Z
-        CLR     >O2Heater105,Z
-        CLR     >O2Heater551,Z
-        CLR     >O2Heater552,Z
-        CLR     >O2Heater553,Z
-        CLR     >O2Heater554,Z
+        CLR     >O2HtrStage1,Z
+        CLR     >O2HtrStage2,Z
+        CLR     >O2HtrStage3,Z
+        CLR     >O2HtrStage4,Z
+        CLR     >O2HtrFallCount1,Z
+        CLR     >O2HtrFallCount2,Z
+        CLR     >O2HtrFallCount3,Z
+        CLR     >O2HtrFallCount4,Z
         CLR     >O2HeaterCount,Z
         CLRW    >O2Heater10C,Z
         LDD     #$FFFF
@@ -9942,28 +9942,28 @@ L2905A:
         BCLR    <MonStatusO2Sensor2,Z,#$04
         BCLR    <MonStatusO2Sensor3,Z,#$04
         BCLR    <MonStatusO2Sensor4,Z,#$04
-        BRCLR   >O2HeaterFlags2,Z,#$80,L2908C
+        BRCLR   >O2HeaterFlags2,Z,#$80,L2908C            ; bit 7: O2 heater test: descriptor sensor 1 tested (completed in stage 5, or marked failed)
         BSET    <MonStatusO2Sensor1,Z,#$40
 L2908C:
-        BRCLR   >O2HeaterFlags2,Z,#$40,L29096
+        BRCLR   >O2HeaterFlags2,Z,#$40,L29096            ; bit 6: O2 heater test: descriptor sensor 2 tested (completed in stage 5, or marked failed)
         BSET    <MonStatusO2Sensor2,Z,#$40
 L29096:
-        BRCLR   >O2HeaterFlags2,Z,#$20,L290A0
+        BRCLR   >O2HeaterFlags2,Z,#$20,L290A0            ; bit 5: O2 heater test: descriptor sensor 3 tested (completed in stage 5, or marked failed)
         BSET    <MonStatusO2Sensor3,Z,#$40
 L290A0:
-        BRCLR   >O2HeaterFlags2,Z,#$10,L290AA
+        BRCLR   >O2HeaterFlags2,Z,#$10,L290AA            ; bit 4: O2 heater test: descriptor sensor 4 tested (completed in stage 5, or marked failed)
         BSET    <MonStatusO2Sensor4,Z,#$40
 L290AA:
-        BRCLR   >O2HeaterFlags2,Z,#$08,L290B4
+        BRCLR   >O2HeaterFlags2,Z,#$08,L290B4            ; bit 3: O2 heater test: descriptor sensor 1 failed: still in stage 4 when O2HeaterTestTime ran out, or still in the test after O2HeaterCountMin stage-5 passes
         BSET    <MonStatusO2Sensor1,Z,#$08
 L290B4:
-        BRCLR   >O2HeaterFlags2,Z,#$04,L290BE
+        BRCLR   >O2HeaterFlags2,Z,#$04,L290BE            ; bit 2: O2 heater test: descriptor sensor 2 failed: still in stage 4 when O2HeaterTestTime ran out, or still in the test after O2HeaterCountMin stage-5 passes
         BSET    <MonStatusO2Sensor2,Z,#$08
 L290BE:
-        BRCLR   >O2HeaterFlags2,Z,#$02,L290C8
+        BRCLR   >O2HeaterFlags2,Z,#$02,L290C8            ; bit 1: O2 heater test: descriptor sensor 3 failed: still in stage 4 when O2HeaterTestTime ran out, or still in the test after O2HeaterCountMin stage-5 passes
         BSET    <MonStatusO2Sensor3,Z,#$08
 L290C8:
-        BRCLR   >O2HeaterFlags2,Z,#$01,L290D2
+        BRCLR   >O2HeaterFlags2,Z,#$01,L290D2            ; bit 0: O2 heater test: descriptor sensor 4 failed: still in stage 4 when O2HeaterTestTime ran out, or still in the test after O2HeaterCountMin stage-5 passes
         BSET    <MonStatusO2Sensor4,Z,#$08
 L290D2:
         BRSET   <MonStatusO2Heater,Z,#$02,L290E6         ; bit 1: heater secondary condition group failed; prevents clearing sensor monitor enable bits at completion (O2HeaterMonitor)
@@ -10011,13 +10011,13 @@ O2HeaterAdcSample:
 L29128:
         BRCLR   >ADCSTAT,Z,#$80,L29128                   ; bit 7: SCF: ADC sequence complete flag
         LDAB    >RJURR4_L,Z
-        STAB    >O2Heater55D,Z
+        STAB    >O2HtrSampleRef1,Z
         LDAB    >RJURR5_L,Z
-        STAB    >O2Heater55E,Z
+        STAB    >O2HtrSampleRef2,Z
         LDAB    >RJURR1_L,Z
-        STAB    >O2Heater55F,Z
+        STAB    >O2HtrSampleRef3,Z
         LDAB    >RJURR2_L,Z
-        STAB    >O2Heater560,Z
+        STAB    >O2HtrSampleRef4,Z
         BSETW   >IoCtl12,Z,#$2000
         LDX     #$0476
         JSR     PowerInputHold
@@ -10029,13 +10029,13 @@ L29128:
 L2916C:
         BRCLR   >ADCSTAT,Z,#$80,L2916C                   ; bit 7: SCF: ADC sequence complete flag
         LDAB    >RJURR4_L,Z
-        STAB    >O2Heater559,Z
+        STAB    >O2HtrSample1,Z
         LDAB    >RJURR5_L,Z
-        STAB    >O2Heater55A,Z
+        STAB    >O2HtrSample2,Z
         LDAB    >RJURR1_L,Z
-        STAB    >O2Heater55B,Z
+        STAB    >O2HtrSample3,Z
         LDAB    >RJURR2_L,Z
-        STAB    >O2Heater55C,Z
+        STAB    >O2HtrSample4,Z
         BCLRW   >IoCtl12,Z,#$2000
         RTS
 
@@ -10083,13 +10083,13 @@ L291EE:
 ; Called from: O2HeaterMonitor
 ;---------------------------------------------------------------------------------------------------
 O2HeaterTest:
-        LDAB    >O2Heater555,Z
+        LDAB    >O2HtrDelta1,Z
         STAB    <Scratch2,Z
-        LDAB    >O2Heater556,Z
+        LDAB    >O2HtrDelta2,Z
         STAB    <Scratch4,Z
-        LDAB    >O2Heater557,Z
+        LDAB    >O2HtrDelta3,Z
         STAB    <Scratch6,Z
-        LDAB    >O2Heater558,Z
+        LDAB    >O2HtrDelta4,Z
         STAB    <Scratch0,Z
         LBSR    O2HeaterDiffCalc
         LDY     #$8CD0
@@ -10132,13 +10132,13 @@ L2925C:
         CPD     >O2HeaterSettleTime
         BCC     L29282
         LDAB    <Scratch2,Z
-        STAB    >O2Heater555,Z
+        STAB    >O2HtrDelta1,Z
         LDAB    <Scratch4,Z
-        STAB    >O2Heater556,Z
+        STAB    >O2HtrDelta2,Z
         LDAB    <Scratch6,Z
-        STAB    >O2Heater557,Z
+        STAB    >O2HtrDelta3,Z
         LDAB    <Scratch0,Z
-        STAB    >O2Heater558,Z
+        STAB    >O2HtrDelta4,Z
         LBRA    L2931C
 L29282:
         LDY     #$8CD0
@@ -10285,9 +10285,9 @@ L293C2:
         LDX     $1C,Y
         CMPA    $00,X
         BLS     L293DA
-        LDAA    >O2Heater109,Z
+        LDAA    >O2HtrCountDone,Z
         ORAA    $29,Y
-        STAA    >O2Heater109,Z
+        STAA    >O2HtrCountDone,Z
         BRA     L29404
 L293DA:
         LDE     $0000,Y
@@ -10319,7 +10319,7 @@ L29404:
         LDE     $000A,Y
         STAA    E,Z
         LDAA    #$FF
-        LDAB    >O2Heater109,Z
+        LDAB    >O2HtrCountDone,Z
         ANDB    $29,Y
         BEQ     L29432
         LDE     $0008,Y
@@ -10334,7 +10334,7 @@ L29432:
         ORAA    #$C0
         STAA    E,Z
         LDAA    #$FF
-        LDAB    >O2Heater109,Z
+        LDAB    >O2HtrCountDone,Z
         ANDB    $29,Y
         BNE     L29456
         LDE     $000C,Y

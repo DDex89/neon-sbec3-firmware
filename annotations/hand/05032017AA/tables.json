@@ -809,6 +809,153 @@
    "category": "Sensors",
    "size": 1,
    "unit": "kpa"
+  },
+  "563C": {
+   "name": "O2HtrStartDeltaMax1",
+   "desc": "O2 heater test, stage 2: descriptor sensor 1 leaves the test (O2HtrStage1 = 2) when O2HtrDelta1 is above this once O2HeaterSampleTime has passed",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "5640": {
+   "name": "O2HtrDeltaRiseMin1",
+   "desc": "O2 heater test, stage 3: rise of O2HtrDelta1 over one 32-step interval that marks descriptor sensor 1 as responding (O2HeaterFlags low nibble)",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "564C": {
+   "name": "O2HtrFallCountMax1",
+   "desc": "O2 heater test, stage 5: O2HtrFallCount1 above this completes descriptor sensor 1",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "5648": {
+   "name": "O2HtrDropDone1",
+   "desc": "O2 heater test, stage 5: fall of O2HtrSample1 below its stage-3 value (O2HtrDelta1) above which descriptor sensor 1 is complete",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "5644": {
+   "name": "O2HtrDropStart1",
+   "desc": "O2 heater test, stage 4 (TR0 bit 12 driven after stage 3): fall of O2HtrSample1 below its stage-3 value at or above which the test moves to stage 5",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "563D": {
+   "name": "O2HtrStartDeltaMax2",
+   "desc": "O2 heater test, stage 2: descriptor sensor 2 leaves the test (O2HtrStage2 = 2) when O2HtrDelta2 is above this once O2HeaterSampleTime has passed",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "5641": {
+   "name": "O2HtrDeltaRiseMin2",
+   "desc": "O2 heater test, stage 3: rise of O2HtrDelta2 over one 32-step interval that marks descriptor sensor 2 as responding (O2HeaterFlags low nibble)",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "564D": {
+   "name": "O2HtrFallCountMax2",
+   "desc": "O2 heater test, stage 5: O2HtrFallCount2 above this completes descriptor sensor 2",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "5649": {
+   "name": "O2HtrDropDone2",
+   "desc": "O2 heater test, stage 5: fall of O2HtrSample2 below its stage-3 value (O2HtrDelta2) above which descriptor sensor 2 is complete",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "5645": {
+   "name": "O2HtrDropStart2",
+   "desc": "O2 heater test, stage 4 (TR0 bit 12 driven after stage 3): fall of O2HtrSample2 below its stage-3 value at or above which the test moves to stage 5",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "563E": {
+   "name": "O2HtrStartDeltaMax3",
+   "desc": "O2 heater test, stage 2: descriptor sensor 3 leaves the test (O2HtrStage3 = 2) when O2HtrDelta3 is above this once O2HeaterSampleTime has passed",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "5642": {
+   "name": "O2HtrDeltaRiseMin3",
+   "desc": "O2 heater test, stage 3: rise of O2HtrDelta3 over one 32-step interval that marks descriptor sensor 3 as responding (O2HeaterFlags low nibble)",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "564E": {
+   "name": "O2HtrFallCountMax3",
+   "desc": "O2 heater test, stage 5: O2HtrFallCount3 above this completes descriptor sensor 3",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "564A": {
+   "name": "O2HtrDropDone3",
+   "desc": "O2 heater test, stage 5: fall of O2HtrSample3 below its stage-3 value (O2HtrDelta3) above which descriptor sensor 3 is complete",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "5646": {
+   "name": "O2HtrDropStart3",
+   "desc": "O2 heater test, stage 4 (TR0 bit 12 driven after stage 3): fall of O2HtrSample3 below its stage-3 value at or above which the test moves to stage 5",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "563F": {
+   "name": "O2HtrStartDeltaMax4",
+   "desc": "O2 heater test, stage 2: descriptor sensor 4 leaves the test (O2HtrStage4 = 2) when O2HtrDelta4 is above this once O2HeaterSampleTime has passed",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "5643": {
+   "name": "O2HtrDeltaRiseMin4",
+   "desc": "O2 heater test, stage 3: rise of O2HtrDelta4 over one 32-step interval that marks descriptor sensor 4 as responding (O2HeaterFlags low nibble)",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "564F": {
+   "name": "O2HtrFallCountMax4",
+   "desc": "O2 heater test, stage 5: O2HtrFallCount4 above this completes descriptor sensor 4",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "564B": {
+   "name": "O2HtrDropDone4",
+   "desc": "O2 heater test, stage 5: fall of O2HtrSample4 below its stage-3 value (O2HtrDelta4) above which descriptor sensor 4 is complete",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "5647": {
+   "name": "O2HtrDropStart4",
+   "desc": "O2 heater test, stage 4 (TR0 bit 12 driven after stage 3): fall of O2HtrSample4 below its stage-3 value at or above which the test moves to stage 5",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
+  },
+  "563B": {
+   "name": "O2HeaterCountMin",
+   "desc": "O2 heater test: stage-5 passes (O2HeaterCount) above which the sensors still in the test are marked tested and failed",
+   "size": 1,
+   "unit": "raw",
+   "category": "Diagnostics"
   }
  },
  "special": {

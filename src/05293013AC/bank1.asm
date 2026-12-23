@@ -2851,8 +2851,8 @@ L11DFA:
         CLR     >CamCrankCount689,Z
         CLR     >CatCruiseCount,Z
         CLR     >CatIdleCount,Z
-        CLR     $0318,Z
-        CLR     >O2Activity56B,Z
+        CLR     >O2HtrCruiseCount,Z
+        CLR     >O2HtrIdleCount,Z
         CLR     >O2Activity56C,Z
         CLR     >O2Activity565,Z
         CLR     >O2Activity566,Z
@@ -12240,7 +12240,7 @@ L181AA:
         CLRA
         LDAB    $010D,Z
         TDE
-        LDAB    $2599
+        LDAB    >O2HtrFallCountMax1
         LBRA    L184AE
 L181C6:
         BRCLR   >ObdRec15E,Z,#$80,L18640
@@ -12249,7 +12249,7 @@ L181C6:
         CLRA
         LDAB    $0115,Z
         TDE
-        LDAB    $2599
+        LDAB    >O2HtrFallCountMax1
         LBRA    L184AE
 L181E2:
         BRCLR   >ObdRec158,Z,#$80,L18640
@@ -12258,7 +12258,7 @@ L181E2:
         CLRA
         LDAB    $010F,Z
         TDE
-        LDAB    $2595
+        LDAB    >O2HtrDropDone1
         LBRA    L184AE
 L181FE:
         BRCLR   >ObdRec160,Z,#$80,L18640
@@ -12267,7 +12267,7 @@ L181FE:
         CLRA
         LDAB    $0117,Z
         TDE
-        LDAB    $2597
+        LDAB    >O2HtrDropDone3
         LBRA    L184AE
 L1821A:
         LDAA    #$FF
@@ -12358,7 +12358,7 @@ L18314:
         STAA    >ObdResponse,Z
         LDAB    $0111,Z
         TDE
-        LDAB    $259A
+        LDAB    >O2HtrFallCountMax2
         LBRA    L184AE
 L1832E:
         BRCLR   >ObdRec162,Z,#$80,L18640
@@ -12367,7 +12367,7 @@ L1832E:
         CLRA
         LDAB    $012C,Z
         TDE
-        LDAB    $259A
+        LDAB    >O2HtrFallCountMax2
         LBRA    L184AE
 L1834A:
         BRCLR   >ObdRec15C,Z,#$80,L18640
@@ -12376,7 +12376,7 @@ L1834A:
         CLRA
         LDAB    $0113,Z
         TDE
-        LDAB    $2596
+        LDAB    >O2HtrDropDone2
         LBRA    L184AE
 L18366:
         BRCLR   >ObdRec164,Z,#$80,L18640
@@ -12385,7 +12385,7 @@ L18366:
         CLRA
         LDAB    $012E,Z
         TDE
-        LDAB    $2598
+        LDAB    >O2HtrDropDone4
         LBRA    L184AE
 L18382:
         LDAA    #$FF
@@ -15129,16 +15129,16 @@ L1A1B2:
         ANDA    #$0E
         BNE     L1A20E
         LDAB    >BatteryVolts2,Z
-        CMPB    >O2HeaterRunTimeMin
+        CMPB    >O2HeaterVoltsMin
         BCS     L1A20E
         LDAB    >RunTime,Z
-        CMPB    $2581
+        CMPB    >O2HeaterRunTimeMin
         BCS     L1A20E
-        LDAB    $0318,Z
-        SUBB    >O2Activity56B,Z
-        STAB    $0319,Z
+        LDAB    >O2HtrCruiseCount,Z
+        SUBB    >O2HtrIdleCount,Z
+        STAB    >O2HtrCruiseExcess,Z
         BCS     L1A20E
-        CMPB    $259D
+        CMPB    >O2HtrCruiseExcessMin
         BHI     L1A216
 L1A20E:
         CLR     >O2HeaterSample,Z
@@ -15146,20 +15146,20 @@ L1A20E:
 L1A216:
         LDAB    #$01
         STAB    >O2HeaterSample,Z
-        CLR     $AB,Z
+        CLR     <O2HeaterFlags2,Z
         CLR     <O2HeaterFlags,Z
         LDAB    <O2HeaterWork,Z
         ANDB    #$10
         STAB    <O2HeaterWork,Z
-        CLR     $A7,Z
-        CLR     $A8,Z
-        CLR     $A9,Z
-        CLR     $AA,Z
-        CLR     $0303,Z
-        CLR     $0304,Z
-        CLR     $0305,Z
-        CLR     $0306,Z
-        CLR     $B2,Z
+        CLR     <O2HtrStage1,Z
+        CLR     <O2HtrStage2,Z
+        CLR     <O2HtrStage3,Z
+        CLR     <O2HtrStage4,Z
+        CLR     >O2HtrFallCount1,Z
+        CLR     >O2HtrFallCount2,Z
+        CLR     >O2HtrFallCount3,Z
+        CLR     >O2HtrFallCount4,Z
+        CLR     <O2HeaterCount,Z
         CLRW    >O2Heater10C,Z
         LDD     #$FFFF
         STD     <O2HeaterTimer,Z
@@ -15291,10 +15291,10 @@ L1A3DA:
         LDAB    E,Z
         CMPB    #$04
         BNE     L1A41C
-        LDAB    $AB,Z
+        LDAB    <O2HeaterFlags2,Z
         ORAB    $26,Y
         ORAB    $27,Y
-        STAB    $AB,Z
+        STAB    <O2HeaterFlags2,Z
         CLRA
         LDE     $0010,Y
         STAA    E,Z
@@ -15325,7 +15325,7 @@ L1A424:
         STD     >ControlFlags943,Z
         CLRW    >SPCR2,Z
         JSR     QspiWaitIdle
-        LDAA    $AB,Z
+        LDAA    <O2HeaterFlags2,Z
         LDAB    <MonStatusO2Heaters,Z
         ANDB    #$FB
         BRSET   <MonStatusO2Heater,Z,#$02,L1A444         ; bit 1: heater secondary condition group failed; prevents clearing sensor monitor enable bits at completion (O2HeaterMonitor)
@@ -15380,11 +15380,11 @@ O2HeaterAdcSample:
 L1A496:
         BRCLR   >ADCSTAT,Z,#$80,L1A496                   ; bit 7: SCF: ADC sequence complete flag
         LDAB    >RJURR4_L,Z
-        STAB    >O2Heater55D,Z
+        STAB    >O2HtrSampleRef1,Z
         LDAB    >RJURR5_L,Z
-        STAB    >O2Heater55E,Z
+        STAB    >O2HtrSampleRef2,Z
         LDAB    >RJURR1_L,Z
-        STAB    >O2Heater55F,Z
+        STAB    >O2HtrSampleRef3,Z
         LDAA    >PORTC,Z
         ORAA    #$07
         ANDA    #$FD
@@ -15394,7 +15394,7 @@ L1A496:
 L1A4C6:
         BRCLR   >ADCSTAT,Z,#$80,L1A4C6                   ; bit 7: SCF: ADC sequence complete flag
         LDAB    >RJURR1_L,Z
-        STAB    >O2Heater560,Z
+        STAB    >O2HtrSampleRef4,Z
         BSETW   >IoCtl12,Z,#$2000
         LDX     #$0476
         JSR     PowerInputHold
@@ -15407,11 +15407,11 @@ L1A4C6:
 L1A4F4:
         BRCLR   >ADCSTAT,Z,#$80,L1A4F4                   ; bit 7: SCF: ADC sequence complete flag
         LDAB    >RJURR4_L,Z
-        STAB    >O2Heater559,Z
+        STAB    >O2HtrSample1,Z
         LDAB    >RJURR5_L,Z
-        STAB    >O2Heater55A,Z
+        STAB    >O2HtrSample2,Z
         LDAB    >RJURR1_L,Z
-        STAB    >O2Heater55B,Z
+        STAB    >O2HtrSample3,Z
         LDAA    >PORTC,Z
         ORAA    #$07
         ANDA    #$FD
@@ -15421,7 +15421,7 @@ L1A4F4:
 L1A524:
         BRCLR   >ADCSTAT,Z,#$80,L1A524                   ; bit 7: SCF: ADC sequence complete flag
         LDAB    >RJURR1_L,Z
-        STAB    >O2Heater55C,Z
+        STAB    >O2HtrSample4,Z
         BCLRW   >IoCtl12,Z,#$2000
         RTS
 
@@ -15469,13 +15469,13 @@ L1A586:
 ; Called from: O2HeaterMonitor
 ;---------------------------------------------------------------------------------------------------
 O2HeaterTest:
-        LDAB    >O2Heater555,Z
+        LDAB    >O2HtrDelta1,Z
         STAB    >Scratch2,Z
-        LDAB    >O2Heater556,Z
+        LDAB    >O2HtrDelta2,Z
         STAB    >Scratch4,Z
-        LDAB    >O2Heater557,Z
+        LDAB    >O2HtrDelta3,Z
         STAB    >Scratch6,Z
-        LDAB    >O2Heater558,Z
+        LDAB    >O2HtrDelta4,Z
         STAB    >Scratch0,Z
         LBSR    O2HeaterDiffCalc
         LDY     #$A0D6
@@ -15518,13 +15518,13 @@ L1A5F4:
         CPD     >O2HeaterSettleTime
         BCC     L1A620
         LDAB    >Scratch2,Z
-        STAB    >O2Heater555,Z
+        STAB    >O2HtrDelta1,Z
         LDAB    >Scratch4,Z
-        STAB    >O2Heater556,Z
+        STAB    >O2HtrDelta2,Z
         LDAB    >Scratch6,Z
-        STAB    >O2Heater557,Z
+        STAB    >O2HtrDelta3,Z
         LDAB    >Scratch0,Z
-        STAB    >O2Heater558,Z
+        STAB    >O2HtrDelta4,Z
         LBRA    L1A6AA
 L1A620:
         LDY     #$A0D6
@@ -15638,9 +15638,9 @@ L1A706:
 ; Called from: O2HeaterMonitor
 ;---------------------------------------------------------------------------------------------------
 O2HeaterResult:
-        INC     $B2,Z
+        INC     <O2HeaterCount,Z
         BNE     L1A70E
-        DEC     $B2,Z
+        DEC     <O2HeaterCount,Z
 L1A70E:
         LDY     #$A0D6
 L1A712:
@@ -15668,9 +15668,9 @@ L1A740:
         LDX     $1C,Y
         CMPA    $00,X
         BLS     L1A758
-        LDAA    >O2Heater109,Z
+        LDAA    >O2HtrCountDone,Z
         ORAA    $29,Y
-        STAA    >O2Heater109,Z
+        STAA    >O2HtrCountDone,Z
         BRA     L1A782
 L1A758:
         LDE     $0000,Y
@@ -15691,9 +15691,9 @@ L1A776:
         CMPA    $00,X
         BLS     L1A7E0
 L1A782:
-        LDAA    $AB,Z
+        LDAA    <O2HeaterFlags2,Z
         ORAA    $26,Y
-        STAA    $AB,Z
+        STAA    <O2HeaterFlags2,Z
         LDAA    $22,Y
         COMA
         ANDA    <O2HeaterFlags,Z
@@ -15702,7 +15702,7 @@ L1A782:
         LDE     $000A,Y
         STAA    E,Z
         LDAA    #$FF
-        LDAB    >O2Heater109,Z
+        LDAB    >O2HtrCountDone,Z
         ANDB    $29,Y
         BEQ     L1A7A8
         LDE     $0008,Y
@@ -15717,7 +15717,7 @@ L1A7A8:
         ORAA    #$C0
         STAA    E,Z
         LDAA    #$FF
-        LDAB    >O2Heater109,Z
+        LDAB    >O2HtrCountDone,Z
         ANDB    $29,Y
         BNE     L1A7CC
         LDE     $000C,Y
@@ -15735,8 +15735,8 @@ L1A7E0:
         AIY     #$2A
         CPY     #$A154
         LBLS    L1A712
-        LDAB    $B2,Z
-        CMPB    $2588
+        LDAB    <O2HeaterCount,Z
+        CMPB    >O2HeaterCountMin
         BLS     L1A846
         LDY     #$A0D6
 L1A7F6:
@@ -15745,8 +15745,8 @@ L1A7F6:
         BEQ     L1A83C
         LDAB    $26,Y
         ORAB    $27,Y
-        ORAB    $AB,Z
-        STAB    $AB,Z
+        ORAB    <O2HeaterFlags2,Z
+        STAB    <O2HeaterFlags2,Z
         LDE     $0008,Y
         LDAA    E,Z
         LDE     $0010,Y
@@ -17040,8 +17040,8 @@ L1B644:
 L1B648:
         RTS
 L1B64A:
-        CLR     $0318,Z
-        CLR     >O2Activity56B,Z
+        CLR     >O2HtrCruiseCount,Z
+        CLR     >O2HtrIdleCount,Z
         CLR     >CatCruiseCount,Z
         CLR     >CatIdleCount,Z
         CLR     >O2Activity56C,Z
@@ -22711,7 +22711,7 @@ L1F35E:
         BSET    >Scratch7,Z,#$01
         BSET    >Scratch6,Z,#$1E
 L1F36C:
-        LDAA    $AB,Z
+        LDAA    <O2HeaterFlags2,Z
         BRCLR   >Scratch6,Z,#$02,L1F388
         BCLR    >Scratch6,Z,#$02
         BITA    #$08

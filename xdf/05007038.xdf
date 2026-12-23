@@ -14812,49 +14812,49 @@
   <EMBEDDEDDATA mmedaddress="0x323" mmedelementsizebits="8" />
   <mask>0x02</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x630" flags="0x0">
+ <XDFFLAG uniqueid="0x646" flags="0x0">
   <title>Options0323 bit $04 ignition output variant</title>
   <description>ignition output variant (OutputTestOcFire, CamCrankMeasure, CalcEngineRpm, Reset) Stock ROM option $0323 mask $04.</description>
   <CATEGORYMEM index="0" category="16" />
   <EMBEDDEDDATA mmedaddress="0x323" mmedelementsizebits="8" />
   <mask>0x04</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x631" flags="0x0">
+ <XDFFLAG uniqueid="0x647" flags="0x0">
   <title>Options0323 bit $08 ignition output variant</title>
   <description>ignition output variant (OutputTestOcFire, CamCrankMeasure, CalcEngineRpm, Reset) Stock ROM option $0323 mask $08.</description>
   <CATEGORYMEM index="0" category="16" />
   <EMBEDDEDDATA mmedaddress="0x323" mmedelementsizebits="8" />
   <mask>0x08</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x632" flags="0x0">
+ <XDFFLAG uniqueid="0x648" flags="0x0">
   <title>Options0323 bit $10 ignition output variant</title>
   <description>ignition output variant (OutputTestOcFire) Stock ROM option $0323 mask $10.</description>
   <CATEGORYMEM index="0" category="16" />
   <EMBEDDEDDATA mmedaddress="0x323" mmedelementsizebits="8" />
   <mask>0x10</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x633" flags="0x0">
+ <XDFFLAG uniqueid="0x649" flags="0x0">
   <title>Options0323 bit $20 ignition output variant</title>
   <description>ignition output variant (OutputTestOcFire) Stock ROM option $0323 mask $20.</description>
   <CATEGORYMEM index="0" category="16" />
   <EMBEDDEDDATA mmedaddress="0x323" mmedelementsizebits="8" />
   <mask>0x20</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x634" flags="0x0">
+ <XDFFLAG uniqueid="0x64A" flags="0x0">
   <title>Options0323 bit $40 engine variant</title>
   <description>engine variant: selects the per-cylinder table ($4678 or $4684) in MisfireSegmentTime and a branch in Isr_GPT_IC1 Stock ROM option $0323 mask $40.</description>
   <CATEGORYMEM index="0" category="16" />
   <EMBEDDEDDATA mmedaddress="0x323" mmedelementsizebits="8" />
   <mask>0x40</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x635" flags="0x0">
+ <XDFFLAG uniqueid="0x64B" flags="0x0">
   <title>Options0323 bit $80 engine/ignition variant</title>
   <description>engine/ignition variant (SparkEventCalc, StartInjectorPulse, KnockSample, GptRegisterCheck, SciSendByte) Stock ROM option $0323 mask $80.</description>
   <CATEGORYMEM index="0" category="16" />
   <EMBEDDEDDATA mmedaddress="0x323" mmedelementsizebits="8" />
   <mask>0x80</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x636" flags="0x0">
+ <XDFFLAG uniqueid="0x64C" flags="0x0">
   <title>Options0324 bit $02 automatic transmission</title>
   <description>automatic transmission: copied to EquipmentFlags bit 5 at reset; clear in 05007038 and 05293148AA Stock ROM option $0324 mask $02.</description>
   <CATEGORYMEM index="0" category="16" />
@@ -14980,28 +14980,28 @@
   <EMBEDDEDDATA mmedaddress="0x329" mmedelementsizebits="8" />
   <mask>0x04</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x637" flags="0x0">
+ <XDFFLAG uniqueid="0x64D" flags="0x0">
   <title>Options0329 bit $10 downstream O2 sensor 2 fitted</title>
   <description>downstream O2 sensor 2 fitted Stock ROM option $0329 mask $10.</description>
   <CATEGORYMEM index="0" category="16" />
   <EMBEDDEDDATA mmedaddress="0x329" mmedelementsizebits="8" />
   <mask>0x10</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x638" flags="0x0">
+ <XDFFLAG uniqueid="0x64E" flags="0x0">
   <title>Options0329 bit $20 downstream O2 sensor 1 fitted</title>
   <description>downstream O2 sensor 1 fitted Stock ROM option $0329 mask $20.</description>
   <CATEGORYMEM index="0" category="16" />
   <EMBEDDEDDATA mmedaddress="0x329" mmedelementsizebits="8" />
   <mask>0x20</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x639" flags="0x0">
+ <XDFFLAG uniqueid="0x64F" flags="0x0">
   <title>Options0329 bit $40 upstream O2 sensor 2 fitted</title>
   <description>upstream O2 sensor 2 fitted (second bank) Stock ROM option $0329 mask $40.</description>
   <CATEGORYMEM index="0" category="16" />
   <EMBEDDEDDATA mmedaddress="0x329" mmedelementsizebits="8" />
   <mask>0x40</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x63A" flags="0x0">
+ <XDFFLAG uniqueid="0x650" flags="0x0">
   <title>Options0329 bit $80 upstream O2 sensor 1 fitted</title>
   <description>upstream O2 sensor 1 fitted (ClosedLoopManager, FuelSysTooRich1Monitor, FuelSysTooLean1Monitor, O2HeaterMonitor, O2HighVoltMonitor) Stock ROM option $0329 mask $80.</description>
   <CATEGORYMEM index="0" category="16" />
@@ -15050,14 +15050,14 @@
   <EMBEDDEDDATA mmedaddress="0x32A" mmedelementsizebits="8" />
   <mask>0x20</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x63B" flags="0x0">
+ <XDFFLAG uniqueid="0x651" flags="0x0">
   <title>Options032A bit $40 knock sensor variant</title>
   <description>knock sensor variant (knock sample, retard, learn and spark code) Stock ROM option $032A mask $40.</description>
   <CATEGORYMEM index="0" category="16" />
   <EMBEDDEDDATA mmedaddress="0x32A" mmedelementsizebits="8" />
   <mask>0x40</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x63C" flags="0x0">
+ <XDFFLAG uniqueid="0x652" flags="0x0">
   <title>Options032A bit $80 knock sensor variant</title>
   <description>knock sensor variant (knock sample, retard, learn and spark code) Stock ROM option $032A mask $80.</description>
   <CATEGORYMEM index="0" category="16" />
@@ -15120,7 +15120,7 @@
   <EMBEDDEDDATA mmedaddress="0x32C" mmedelementsizebits="8" />
   <mask>0x04</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x63D" flags="0x0">
+ <XDFFLAG uniqueid="0x653" flags="0x0">
   <title>Options032C bit $08 output driver variant</title>
   <description>output driver variant (QspiOutputStatus) Stock ROM option $032C mask $08.</description>
   <CATEGORYMEM index="0" category="16" />
@@ -15162,35 +15162,35 @@
   <EMBEDDEDDATA mmedaddress="0x32D" mmedelementsizebits="8" />
   <mask>0x01</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x63E" flags="0x0">
+ <XDFFLAG uniqueid="0x654" flags="0x0">
   <title>Options032D bit $04 output driver variant</title>
   <description>output driver variant (QspiOutputStatus) Stock ROM option $032D mask $04.</description>
   <CATEGORYMEM index="0" category="16" />
   <EMBEDDEDDATA mmedaddress="0x32D" mmedelementsizebits="8" />
   <mask>0x04</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x63F" flags="0x0">
+ <XDFFLAG uniqueid="0x655" flags="0x0">
   <title>Options032D bit $08 output driver variant</title>
   <description>output driver variant (QspiOutputStatus) Stock ROM option $032D mask $08.</description>
   <CATEGORYMEM index="0" category="16" />
   <EMBEDDEDDATA mmedaddress="0x32D" mmedelementsizebits="8" />
   <mask>0x08</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x640" flags="0x0">
+ <XDFFLAG uniqueid="0x656" flags="0x0">
   <title>Options032D bit $10 PWM fan output</title>
   <description>PWM fan output (FanMain, FanPwmOutputCheck, Reset; also output tests and PurgeFlowTest) Stock ROM option $032D mask $10.</description>
   <CATEGORYMEM index="0" category="16" />
   <EMBEDDEDDATA mmedaddress="0x32D" mmedelementsizebits="8" />
   <mask>0x10</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x641" flags="0x0">
+ <XDFFLAG uniqueid="0x657" flags="0x0">
   <title>Options032D bit $20 fan relay variant</title>
   <description>fan relay variant (FanControl, output tests) Stock ROM option $032D mask $20.</description>
   <CATEGORYMEM index="0" category="16" />
   <EMBEDDEDDATA mmedaddress="0x32D" mmedelementsizebits="8" />
   <mask>0x20</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x642" flags="0x0">
+ <XDFFLAG uniqueid="0x658" flags="0x0">
   <title>Options032D bit $80 fan control variant</title>
   <description>fan control variant (FanMain) Stock ROM option $032D mask $80.</description>
   <CATEGORYMEM index="0" category="16" />
@@ -15379,7 +15379,7 @@
   <EMBEDDEDDATA mmedaddress="0x331" mmedelementsizebits="8" />
   <mask>0x10</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x643" flags="0x0">
+ <XDFFLAG uniqueid="0x659" flags="0x0">
   <title>Options0331 bit $20 cam/crank offset relearn</title>
   <description>cam/crank offset relearn (CamCrankRelation) Stock ROM option $0331 mask $20.</description>
   <CATEGORYMEM index="0" category="16" />
@@ -15442,21 +15442,21 @@
   <EMBEDDEDDATA mmedaddress="0x332" mmedelementsizebits="8" />
   <mask>0x18</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x644" flags="0x0">
+ <XDFFLAG uniqueid="0x65A" flags="0x0">
   <title>Options0332 bit $20 speed control switch variant</title>
   <description>speed control switch variant; also used by EquipmentDetect Stock ROM option $0332 mask $20.</description>
   <CATEGORYMEM index="0" category="16" />
   <EMBEDDEDDATA mmedaddress="0x332" mmedelementsizebits="8" />
   <mask>0x20</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x645" flags="0x0">
+ <XDFFLAG uniqueid="0x65B" flags="0x0">
   <title>Options0332 bit $40 speed control switch variant</title>
   <description>speed control switch variant; also used by EquipmentDetect Stock ROM option $0332 mask $40.</description>
   <CATEGORYMEM index="0" category="16" />
   <EMBEDDEDDATA mmedaddress="0x332" mmedelementsizebits="8" />
   <mask>0x40</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x646" flags="0x0">
+ <XDFFLAG uniqueid="0x65C" flags="0x0">
   <title>Options0332 bit $80 speed control switch variant</title>
   <description>speed control switch variant (SpeedCtlControl, SpeedCtlSwitchRead) Stock ROM option $0332 mask $80.</description>
   <CATEGORYMEM index="0" category="16" />
@@ -15470,21 +15470,21 @@
   <EMBEDDEDDATA mmedaddress="0x335" mmedelementsizebits="8" />
   <mask>0x01</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x647" flags="0x0">
+ <XDFFLAG uniqueid="0x65D" flags="0x0">
   <title>Options0335 bit $02 leak detection pump fitted</title>
   <description>leak detection pump fitted (LDP monitor and tests); copied to EquipmentFlags bit 3 at reset; set in 05007038, clear in 05293148AA Stock ROM option $0335 mask $02.</description>
   <CATEGORYMEM index="0" category="16" />
   <EMBEDDEDDATA mmedaddress="0x335" mmedelementsizebits="8" />
   <mask>0x02</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x648" flags="0x0">
+ <XDFFLAG uniqueid="0x65E" flags="0x0">
   <title>Options0335 bit $04 misfire monitor variant</title>
   <description>misfire monitor variant (MisfireEnableCheck) Stock ROM option $0335 mask $04.</description>
   <CATEGORYMEM index="0" category="16" />
   <EMBEDDEDDATA mmedaddress="0x335" mmedelementsizebits="8" />
   <mask>0x04</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x649" flags="0x0">
+ <XDFFLAG uniqueid="0x65F" flags="0x0">
   <title>Options0335 bit $20 purge flow test on</title>
   <description>purge flow test on (PurgeFlowTest); set in 05007038, clear in 05293148AA Stock ROM option $0335 mask $20.</description>
   <CATEGORYMEM index="0" category="16" />
@@ -15498,21 +15498,21 @@
   <EMBEDDEDDATA mmedaddress="0x336" mmedelementsizebits="8" />
   <mask>0x10</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x64A" flags="0x0">
+ <XDFFLAG uniqueid="0x660" flags="0x0">
   <title>Options0336 bit $20 heater monitor for O2 sensor 3</title>
   <description>heater monitor for O2 sensor 3 (downstream 1) supported Stock ROM option $0336 mask $20.</description>
   <CATEGORYMEM index="0" category="16" />
   <EMBEDDEDDATA mmedaddress="0x336" mmedelementsizebits="8" />
   <mask>0x20</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x64B" flags="0x0">
+ <XDFFLAG uniqueid="0x661" flags="0x0">
   <title>Options0336 bit $40 heater monitor for O2 sensor 2 supported</title>
   <description>heater monitor for O2 sensor 2 supported Stock ROM option $0336 mask $40.</description>
   <CATEGORYMEM index="0" category="16" />
   <EMBEDDEDDATA mmedaddress="0x336" mmedelementsizebits="8" />
   <mask>0x40</mask>
  </XDFFLAG>
- <XDFFLAG uniqueid="0x64C" flags="0x0">
+ <XDFFLAG uniqueid="0x662" flags="0x0">
   <title>Options0336 bit $80 heater monitor for O2 sensor 1 supported</title>
   <description>heater monitor for O2 sensor 1 supported (O2HeaterMonitor) Stock ROM option $0336 mask $80.</description>
   <CATEGORYMEM index="0" category="16" />
@@ -24027,8 +24027,20 @@
   </MATH>
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x59D" flags="0x0">
+  <title>O2HeaterVoltsMin</title>
+  <description>O2 heater test start: BatteryVolts2 at or above this $2B65</description>
+  <CATEGORYMEM index="0" category="12" />
+  <EMBEDDEDDATA mmedaddress="0x2B65" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x59E" flags="0x0">
   <title>O2HeaterRunTimeMin</title>
-  <description>O2 heater monitor (run at key-off from CheckPowerDown) (O2HeaterMonitor, Options0336 bits 4-7): run time at or above this value $2B66</description>
+  <description>O2 heater test start: RunTime of the drive at or above this $2B66</description>
   <CATEGORYMEM index="0" category="12" />
   <EMBEDDEDDATA mmedaddress="0x2B66" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
@@ -24038,7 +24050,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x59E" flags="0x0">
+ <XDFCONSTANT uniqueid="0x59F" flags="0x0">
   <title>O2HeaterSampleTime</title>
   <description>O2 heater monitor (run at key-off from CheckPowerDown) (O2HeaterSampleStep): timer O2HeaterTimer (word) above which the heater input is sampled $2B6A</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24050,7 +24062,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x59F" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5A0" flags="0x0">
   <title>O2HeaterTestTime</title>
   <description>O2 heater monitor (run at key-off from CheckPowerDown): timer O2HeaterTimer (word) limit of the test $2B6C</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24062,7 +24074,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5A0" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5A1" flags="0x0">
   <title>O2HeaterSettleTime</title>
   <description>O2 heater monitor (run at key-off from CheckPowerDown) (O2HeaterTest): timer O2HeaterTimer (word) below which the records are updated $2B6E</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24074,7 +24086,259 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5A1" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5A2" flags="0x0">
+  <title>O2HeaterCountMin</title>
+  <description>O2 heater test: stage-5 passes (O2HeaterCount) above which the sensors still in the test are marked tested and failed $2B70</description>
+  <CATEGORYMEM index="0" category="12" />
+  <EMBEDDEDDATA mmedaddress="0x2B70" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x5A3" flags="0x0">
+  <title>O2HtrStartDeltaMax1</title>
+  <description>O2 heater test, stage 2: descriptor sensor 1 leaves the test (O2HtrStage1 = 2) when O2HtrDelta1 is above this once O2HeaterSampleTime has passed $2B71</description>
+  <CATEGORYMEM index="0" category="12" />
+  <EMBEDDEDDATA mmedaddress="0x2B71" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x5A4" flags="0x0">
+  <title>O2HtrStartDeltaMax2</title>
+  <description>O2 heater test, stage 2: descriptor sensor 2 leaves the test (O2HtrStage2 = 2) when O2HtrDelta2 is above this once O2HeaterSampleTime has passed $2B72</description>
+  <CATEGORYMEM index="0" category="12" />
+  <EMBEDDEDDATA mmedaddress="0x2B72" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x5A5" flags="0x0">
+  <title>O2HtrStartDeltaMax3</title>
+  <description>O2 heater test, stage 2: descriptor sensor 3 leaves the test (O2HtrStage3 = 2) when O2HtrDelta3 is above this once O2HeaterSampleTime has passed $2B73</description>
+  <CATEGORYMEM index="0" category="12" />
+  <EMBEDDEDDATA mmedaddress="0x2B73" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x5A6" flags="0x0">
+  <title>O2HtrStartDeltaMax4</title>
+  <description>O2 heater test, stage 2: descriptor sensor 4 leaves the test (O2HtrStage4 = 2) when O2HtrDelta4 is above this once O2HeaterSampleTime has passed $2B74</description>
+  <CATEGORYMEM index="0" category="12" />
+  <EMBEDDEDDATA mmedaddress="0x2B74" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x5A7" flags="0x0">
+  <title>O2HtrDeltaRiseMin1</title>
+  <description>O2 heater test, stage 3: rise of O2HtrDelta1 over one 32-step interval that marks descriptor sensor 1 as responding (O2HeaterFlags low nibble) $2B75</description>
+  <CATEGORYMEM index="0" category="12" />
+  <EMBEDDEDDATA mmedaddress="0x2B75" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x5A8" flags="0x0">
+  <title>O2HtrDeltaRiseMin2</title>
+  <description>O2 heater test, stage 3: rise of O2HtrDelta2 over one 32-step interval that marks descriptor sensor 2 as responding (O2HeaterFlags low nibble) $2B76</description>
+  <CATEGORYMEM index="0" category="12" />
+  <EMBEDDEDDATA mmedaddress="0x2B76" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x5A9" flags="0x0">
+  <title>O2HtrDeltaRiseMin3</title>
+  <description>O2 heater test, stage 3: rise of O2HtrDelta3 over one 32-step interval that marks descriptor sensor 3 as responding (O2HeaterFlags low nibble) $2B77</description>
+  <CATEGORYMEM index="0" category="12" />
+  <EMBEDDEDDATA mmedaddress="0x2B77" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x5AA" flags="0x0">
+  <title>O2HtrDeltaRiseMin4</title>
+  <description>O2 heater test, stage 3: rise of O2HtrDelta4 over one 32-step interval that marks descriptor sensor 4 as responding (O2HeaterFlags low nibble) $2B78</description>
+  <CATEGORYMEM index="0" category="12" />
+  <EMBEDDEDDATA mmedaddress="0x2B78" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x5AB" flags="0x0">
+  <title>O2HtrDropStart1</title>
+  <description>O2 heater test, stage 4 (TR0 bit 12 driven after stage 3): fall of O2HtrSample1 below its stage-3 value at or above which the test moves to stage 5 $2B79</description>
+  <CATEGORYMEM index="0" category="12" />
+  <EMBEDDEDDATA mmedaddress="0x2B79" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x5AC" flags="0x0">
+  <title>O2HtrDropStart2</title>
+  <description>O2 heater test, stage 4 (TR0 bit 12 driven after stage 3): fall of O2HtrSample2 below its stage-3 value at or above which the test moves to stage 5 $2B7A</description>
+  <CATEGORYMEM index="0" category="12" />
+  <EMBEDDEDDATA mmedaddress="0x2B7A" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x5AD" flags="0x0">
+  <title>O2HtrDropStart3</title>
+  <description>O2 heater test, stage 4 (TR0 bit 12 driven after stage 3): fall of O2HtrSample3 below its stage-3 value at or above which the test moves to stage 5 $2B7B</description>
+  <CATEGORYMEM index="0" category="12" />
+  <EMBEDDEDDATA mmedaddress="0x2B7B" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x5AE" flags="0x0">
+  <title>O2HtrDropStart4</title>
+  <description>O2 heater test, stage 4 (TR0 bit 12 driven after stage 3): fall of O2HtrSample4 below its stage-3 value at or above which the test moves to stage 5 $2B7C</description>
+  <CATEGORYMEM index="0" category="12" />
+  <EMBEDDEDDATA mmedaddress="0x2B7C" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x5AF" flags="0x0">
+  <title>O2HtrDropDone1</title>
+  <description>O2 heater test, stage 5: fall of O2HtrSample1 below its stage-3 value (O2HtrDelta1) above which descriptor sensor 1 is complete $2B7D</description>
+  <CATEGORYMEM index="0" category="12" />
+  <EMBEDDEDDATA mmedaddress="0x2B7D" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x5B0" flags="0x0">
+  <title>O2HtrDropDone2</title>
+  <description>O2 heater test, stage 5: fall of O2HtrSample2 below its stage-3 value (O2HtrDelta2) above which descriptor sensor 2 is complete $2B7E</description>
+  <CATEGORYMEM index="0" category="12" />
+  <EMBEDDEDDATA mmedaddress="0x2B7E" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x5B1" flags="0x0">
+  <title>O2HtrDropDone3</title>
+  <description>O2 heater test, stage 5: fall of O2HtrSample3 below its stage-3 value (O2HtrDelta3) above which descriptor sensor 3 is complete $2B7F</description>
+  <CATEGORYMEM index="0" category="12" />
+  <EMBEDDEDDATA mmedaddress="0x2B7F" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x5B2" flags="0x0">
+  <title>O2HtrDropDone4</title>
+  <description>O2 heater test, stage 5: fall of O2HtrSample4 below its stage-3 value (O2HtrDelta4) above which descriptor sensor 4 is complete $2B80</description>
+  <CATEGORYMEM index="0" category="12" />
+  <EMBEDDEDDATA mmedaddress="0x2B80" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x5B3" flags="0x0">
+  <title>O2HtrFallCountMax1</title>
+  <description>O2 heater test, stage 5: O2HtrFallCount1 above this completes descriptor sensor 1 $2B81</description>
+  <CATEGORYMEM index="0" category="12" />
+  <EMBEDDEDDATA mmedaddress="0x2B81" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x5B4" flags="0x0">
+  <title>O2HtrFallCountMax2</title>
+  <description>O2 heater test, stage 5: O2HtrFallCount2 above this completes descriptor sensor 2 $2B82</description>
+  <CATEGORYMEM index="0" category="12" />
+  <EMBEDDEDDATA mmedaddress="0x2B82" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x5B5" flags="0x0">
+  <title>O2HtrFallCountMax3</title>
+  <description>O2 heater test, stage 5: O2HtrFallCount3 above this completes descriptor sensor 3 $2B83</description>
+  <CATEGORYMEM index="0" category="12" />
+  <EMBEDDEDDATA mmedaddress="0x2B83" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x5B6" flags="0x0">
+  <title>O2HtrFallCountMax4</title>
+  <description>O2 heater test, stage 5: O2HtrFallCount4 above this completes descriptor sensor 4 $2B84</description>
+  <CATEGORYMEM index="0" category="12" />
+  <EMBEDDEDDATA mmedaddress="0x2B84" mmedelementsizebits="8" mmedtypeflags="0x00" />
+  <units />
+  <decimalpl>0</decimalpl>
+  <outputtype>1</outputtype>
+  <MATH equation="X">
+   <VAR id="X" />
+  </MATH>
+ </XDFCONSTANT>
+ <XDFCONSTANT uniqueid="0x5B7" flags="0x0">
   <title>O2ColdTrimHeaterAdder</title>
   <description>Cold-start O2 trim (O2StartDelays): added to the start trim when a heater monitor status has bit 5 set $2B85</description>
   <CATEGORYMEM index="0" category="13" />
@@ -24086,7 +24350,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5A2" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5B8" flags="0x0">
   <title>CatMonCoolantMin</title>
   <description>Catalyst monitor (CatMonConditions): coolant at or above this value $2B86</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24098,7 +24362,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5A3" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5B9" flags="0x0">
   <title>CatMonSpeedMin</title>
   <description>Catalyst monitor: vehicle speed at or above this value (closed throttle not allowed) $2B87</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24110,7 +24374,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5A4" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5BA" flags="0x0">
   <title>CatMonCruiseTime</title>
   <description>Catalyst monitor: steady time (CatMonSteadyTimer) before the test $2B88</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24122,7 +24386,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5A5" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5BB" flags="0x0">
   <title>CatMonRatioMax</title>
   <description>Catalyst monitor: rpm/speed ratio (gear) at or below this value $2B89</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24134,7 +24398,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5A6" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5BC" flags="0x0">
   <title>CatMonMapAccelMax</title>
   <description>Catalyst monitor: MAP acceleration fuel at or below this value $2B8D</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24146,7 +24410,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5A7" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5BD" flags="0x0">
   <title>CatMonTpsAccelMax</title>
   <description>Catalyst monitor: throttle acceleration fuel at or below this value $2B8F</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24158,7 +24422,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5A8" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5BE" flags="0x0">
   <title>CatMonTipInMax</title>
   <description>Catalyst monitor: tip-in fuel at or below this value $2B91</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24170,7 +24434,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5A9" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5BF" flags="0x0">
   <title>CatMonDecelLeanMin</title>
   <description>Catalyst monitor: decel enleanment, when present, at or above this value $2B93</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24182,7 +24446,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5AA" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5C0" flags="0x0">
   <title>CatMonStartDelay</title>
   <description>Catalyst monitor: delay count ($12,Y) before a test starts $2B94</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24194,7 +24458,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5AB" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5C1" flags="0x0">
   <title>CatMonTestLength</title>
   <description>Catalyst/O2 switch analysis: test length (word counter) $2B9D</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24206,7 +24470,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5AC" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5C2" flags="0x0">
   <title>CatMonUpRichLevel</title>
   <description>Catalyst monitor: upstream O2 level (through AddSignedClamp) below which a rich upstream reading turns lean $2BB8</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24218,7 +24482,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5AD" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5C3" flags="0x0">
   <title>CatMonUpLeanLevel</title>
   <description>Catalyst monitor: upstream O2 level above which a lean upstream reading turns rich (counted as a switch) $2BB9</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24230,7 +24494,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5AE" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5C4" flags="0x0">
   <title>O2SwitchLean</title>
   <description>Catalyst/O2 switch analysis (CatMonSwitchRatio): raw O2 below this value counts as lean (one direction) $2BBA</description>
   <CATEGORYMEM index="0" category="13" />
@@ -24242,7 +24506,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5AF" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5C5" flags="0x0">
   <title>O2SwitchRich</title>
   <description>Catalyst/O2 switch analysis: raw O2 above this value counts as rich $2BBB</description>
   <CATEGORYMEM index="0" category="13" />
@@ -24254,7 +24518,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5B0" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5C6" flags="0x0">
   <title>CatMonUpSwitchMin</title>
   <description>Catalyst monitor: upstream switches per test below which the test does not count (retried by the retry table) $2BBC</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24266,7 +24530,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5B1" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5C7" flags="0x0">
   <title>CatMonRatioJumpMin</title>
   <description>Catalyst monitor: rise of the switch ratio over its filtered value at or above which the result is rechecked $2BBD</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24278,7 +24542,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5B2" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5C8" flags="0x0">
   <title>CatMonRatioJumpCount</title>
   <description>Catalyst monitor: rechecks ($06,Y) before a high ratio is accepted $2BBE</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24290,7 +24554,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5B3" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5C9" flags="0x0">
   <title>O2SwitchFilterLean</title>
   <description>Catalyst/O2 switch analysis: filter weight of the lean peak $2BBF</description>
   <CATEGORYMEM index="0" category="13" />
@@ -24302,7 +24566,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5B4" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5CA" flags="0x0">
   <title>O2SwitchFilterRich</title>
   <description>Catalyst/O2 switch analysis: filter weight of the rich peak $2BC0</description>
   <CATEGORYMEM index="0" category="13" />
@@ -24314,7 +24578,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5B5" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5CB" flags="0x0">
   <title>ObdTid21Limit</title>
   <description>OBD-II mode $06 test $21: limit sent with the result ObdTid21Result (result only cleared in this code) $2BC1</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24326,7 +24590,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5B6" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5CC" flags="0x0">
   <title>ObdTid21LimitAlt</title>
   <description>OBD-II mode $06 test $21: limit used when the result is above ObdTid21Limit and ObdTid21Status bit 4 is clear $2BC2</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24338,7 +24602,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5B7" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5CD" flags="0x0">
   <title>ObdTid22Limit</title>
   <description>OBD-II mode $06 test $22: limit sent with the result ObdTid22Result (result only cleared in this code) $2BC3</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24350,7 +24614,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5B8" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5CE" flags="0x0">
   <title>ObdTid22LimitAlt</title>
   <description>OBD-II mode $06 test $22: second limit, as ObdTid21LimitAlt $2BC4</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24362,7 +24626,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5B9" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5CF" flags="0x0">
   <title>CatTempOverheat</title>
   <description>Catalyst temperature: filtered value (CatTempFiltered) at or above this value enters the overheat state $2BDE</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24374,7 +24638,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5BA" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5D0" flags="0x0">
   <title>CatTempOverheatOff</title>
   <description>Catalyst temperature: filtered value at or below this value leaves the overheat state $2BDF</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24386,7 +24650,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5BB" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5D1" flags="0x0">
   <title>CatTempFaultCount</title>
   <description>Catalyst temperature: counts (CatTempFaultCounter) before a circuit or overheat fault (P1484) $2BE0</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24398,7 +24662,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5BC" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5D2" flags="0x0">
   <title>CatTempCheckTime</title>
   <description>Catalyst temperature sensor: time since start (Count3s) at or above which the circuit is checked $2BE1</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24410,7 +24674,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5BD" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5D3" flags="0x0">
   <title>O2ActivityCoolantMin</title>
   <description>O2 activity counters (O2ActivityCount): coolant at or above this value, else all counters clear $2BE2</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24422,7 +24686,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5BE" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5D4" flags="0x0">
   <title>O2ActivitySpeedMin</title>
   <description>O2 activity counters: vehicle speed at or above this value $2BE3</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24434,7 +24698,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5BF" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5D5" flags="0x0">
   <title>O2ActivityThrottleDelay</title>
   <description>O2 activity counters: delay (O2ActivityThrottleTimer) after ThrottleState bit 7 clears before the second counter set runs $2BE4</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24446,7 +24710,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5C0" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5D6" flags="0x0">
   <title>O2ActivityPurgeMax</title>
   <description>O2 activity counters: filtered purge ramp (O2ActivityPurgeAvg) at or above this value sets O2ActivityFlags bit 3 (heavy purge) $2BE5</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24458,7 +24722,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5C1" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5D7" flags="0x0">
   <title>O2ActivityPurgeFilter</title>
   <description>O2 activity counters: filter weight of the purge ramp average O2ActivityPurgeAvg $2BE6</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24470,7 +24734,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5C2" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5D8" flags="0x0">
   <title>MonEnableBattTempMin</title>
   <description>OBD monitor enable flags (MonitorDisableFlags, MonitorEnable): battery temperature at or above this value $2BE7</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24482,7 +24746,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5C3" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5D9" flags="0x0">
   <title>MonEnableBaroMin</title>
   <description>OBD monitor enable flags: barometric pressure at or above this value $2BE8</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24494,7 +24758,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5C4" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5DA" flags="0x0">
   <title>MonEnableFuelLow</title>
   <description>OBD monitor enable flags (MonitorEnable): fuel sender reading above this value sets the low-fuel flag (MonitorDisableFlags bit 3) $2BE9</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24506,7 +24770,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5C5" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5DB" flags="0x0">
   <title>MonEnableFuelLowHold</title>
   <description>OBD monitor enable flags: once set, the low-fuel flag holds while the reading stays above this value $2BEA</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24518,7 +24782,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5C6" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5DC" flags="0x0">
   <title>FuelSenderReadTime</title>
   <description>Time since start after which the fuel level sender ($0A92) is read for FuelLevelScaled $2BED</description>
   <CATEGORYMEM index="0" category="1" />
@@ -24530,7 +24794,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5C7" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5DD" flags="0x0">
   <title>VacLeakBaroFactor</title>
   <description>Vacuum-leak check (VacuumLeakMonitor, P1299): factor on baro $2C1C</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24542,7 +24806,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5C8" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5DE" flags="0x0">
   <title>VacLeakAcAdder</title>
   <description>Vacuum-leak check: expected-MAP addition with the A/C clutch on $2C1D</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24554,7 +24818,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5C9" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5DF" flags="0x0">
   <title>VacLeakPsAdder</title>
   <description>Vacuum-leak check: expected-MAP addition with the power steering pressure switch on $2C1E</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24566,7 +24830,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5CA" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5E0" flags="0x0">
   <title>VacLeakCount</title>
   <description>Vacuum leak monitor (VacuumLeakMonitor, P1299): counts (VacLeakCounter) of MAP above the expected value (brake off) before the fault $2C1F</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24578,7 +24842,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5CB" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5E1" flags="0x0">
   <title>VacLeakRpmMin</title>
   <description>Vacuum-leak check: engine rpm at or above this value $2C21</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24590,7 +24854,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5CC" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5E2" flags="0x0">
   <title>VacLeakRecoverRpmMax</title>
   <description>Vacuum leak monitor: after a fault, rpm below this value off idle counts towards clearing the rpm limit $2C22</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24602,7 +24866,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5CD" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5E3" flags="0x0">
   <title>VacLeakRecoverCount</title>
   <description>Vacuum leak monitor: counts (VacLeakRecoverCounter) below VacLeakRecoverRpmMax that clear the fault rpm limit $2C23</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24614,7 +24878,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5CE" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5E4" flags="0x0">
   <title>LimpRpmMapFault</title>
   <description>Rpm limit with the MAP fault $2C26</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24626,7 +24890,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5CF" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5E5" flags="0x0">
   <title>CamCrankOffsetBase</title>
   <description>Cam/crank relation: base subtracted from the measured offset CamCrankOffset $2CB5</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24638,7 +24902,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5D0" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5E6" flags="0x0">
   <title>MonSteadyMapDelta</title>
   <description>Steady-state condition: MAP change below this value $2CBF</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24650,7 +24914,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5D1" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5E7" flags="0x0">
   <title>MonSteadyRateMax</title>
   <description>Steady-state condition: size of MonSteadyRate below this value $2CC0</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24662,7 +24926,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5D2" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5E8" flags="0x0">
   <title>MonSteadyThrottleDelta</title>
   <description>Steady-state condition: throttle change below this value $2CC2</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24674,7 +24938,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5D3" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5E9" flags="0x0">
   <title>MonSteadyRpmMin</title>
   <description>Steady-state condition (CamCrankRelation, P1390): first rpm window, engine rpm above this value $2CC3</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24686,7 +24950,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5D4" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5EA" flags="0x0">
   <title>MonSteadyRpmHighMin</title>
   <description>Steady-state condition: second rpm window, engine rpm above this value (with vehicle speed at most MonSteadySpeedMax) $2CC4</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24698,7 +24962,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5D5" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5EB" flags="0x0">
   <title>MonSteadyRpmLowMax</title>
   <description>Steady-state condition: first rpm window, engine rpm below this value $2CC5</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24710,7 +24974,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5D6" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5EC" flags="0x0">
   <title>MonSteadyRpmHighMax</title>
   <description>Steady-state condition: second rpm window, engine rpm below this value $2CC6</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24722,7 +24986,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5D7" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5ED" flags="0x0">
   <title>MonSteadySpeedMax</title>
   <description>Steady-state condition: vehicle speed at or below this value $2CC7</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24734,7 +24998,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5D8" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5EE" flags="0x0">
   <title>CamCrankOffsetMin</title>
   <description>Cam/crank relation (CamCrankMeasure, P1390): offset below this value counts as skipped $2CC8</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24746,7 +25010,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5D9" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5EF" flags="0x0">
   <title>CamCrankOffsetMax</title>
   <description>Cam/crank relation: offset at or above this value counts as skipped $2CC9</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24758,7 +25022,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5DA" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5F0" flags="0x0">
   <title>CamCrankOffsetJitter</title>
   <description>Cam/crank relation: change of the offset below which a reading is stable $2CCA</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24770,7 +25034,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5DB" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5F1" flags="0x0">
   <title>CamCrankStableCount</title>
   <description>Cam/crank relation: stable readings needed (CamCrankStable) $2CCB</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24782,7 +25046,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5DC" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5F2" flags="0x0">
   <title>CamCrankWindow</title>
   <description>Cam/crank relation monitor: window around the stored relation (CamCrankOffset) $2CCD</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24794,7 +25058,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5DD" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5F3" flags="0x0">
   <title>CamCrankHold</title>
   <description>Cam/crank monitor: hold count (CamCrankHoldCount) set on a change $2CCF</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24806,7 +25070,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5DE" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5F4" flags="0x0">
   <title>PnSwitchSpeedMin</title>
   <description>P/N switch monitor (PnSwitchMonitor, P1899): vehicle speed at or above this value $2CD0</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24818,7 +25082,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5DF" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5F5" flags="0x0">
   <title>PnSwitchRpmMin</title>
   <description>P/N switch monitor: engine rpm at or above this value (word) $2CD3</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24830,7 +25094,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5E0" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5F6" flags="0x0">
   <title>PnSwitchRpmMax</title>
   <description>P/N switch monitor: engine rpm below this value (word) $2CD5</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24842,7 +25106,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5E1" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5F7" flags="0x0">
   <title>PnSwitchThrottleMin</title>
   <description>P/N switch monitor: throttle opening at or above this value $2CD7</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24854,7 +25118,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5E2" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5F8" flags="0x0">
   <title>PnSwitchMapFactor</title>
   <description>P/N switch monitor: MAP above baro × this / 256 (engine under load) $2CD8</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24866,7 +25130,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5E3" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5F9" flags="0x0">
   <title>PnSwitchCount</title>
   <description>P/N switch monitor: counts (PnSwitch665/PnSwitchCounter) of the switch reading in gear or in P/N before the result $2CD9</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24878,7 +25142,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5E4" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5FA" flags="0x0">
   <title>MapCheckBaroMin</title>
   <description>MAP check (IdleMonitorEnable): barometric pressure at or above this value $2CE9</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24890,7 +25154,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5E5" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5FB" flags="0x0">
   <title>IdleMonDelay</title>
   <description>Idle speed monitor (IdleRpmMonitor): delay before the test (IdleMonTimer) $2CEA</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24902,7 +25166,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5E6" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5FC" flags="0x0">
   <title>IdleMonRpmHigh</title>
   <description>Idle speed monitor: engine rpm above the idle target by more than this value counts as high $2CEB</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24914,7 +25178,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5E7" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5FD" flags="0x0">
   <title>IdleMonRpmLow</title>
   <description>Idle speed monitor: engine rpm below the idle target by more than this value counts as low $2CED</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24926,7 +25190,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5E8" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5FE" flags="0x0">
   <title>IdleDropRpm</title>
   <description>IdleRpmMonitor: rpm drop below the stored rpm (IdleDropRpmRef, word) at or above which IdleDropCount counts $2CEF</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24938,7 +25202,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5E9" flags="0x0">
+ <XDFCONSTANT uniqueid="0x5FF" flags="0x0">
   <title>IdleMonCount</title>
   <description>Idle speed monitor: failed tests before the result $2CF1</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24950,7 +25214,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5EA" flags="0x0">
+ <XDFCONSTANT uniqueid="0x600" flags="0x0">
   <title>TccThrottleFilter</title>
   <description>Torque converter clutch monitor (TccMonitor, P0740): filter weight of the throttle average TccThrottleAvg $2CF6</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24962,7 +25226,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5EB" flags="0x0">
+ <XDFCONSTANT uniqueid="0x601" flags="0x0">
   <title>TccRatioFilter</title>
   <description>Torque converter clutch monitor: filter weight of RpmSpeedRatioFiltered $2CF7</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24974,7 +25238,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5EC" flags="0x0">
+ <XDFCONSTANT uniqueid="0x602" flags="0x0">
   <title>TccMonSpeedMax</title>
   <description>Torque converter clutch monitor: runs at or below this vehicle speed $2CF8</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24986,7 +25250,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5ED" flags="0x0">
+ <XDFCONSTANT uniqueid="0x603" flags="0x0">
   <title>TccRatioStableBand</title>
   <description>Torque converter clutch monitor: ratio change (word) at or above which the stable time restarts before lock-up $2CF9</description>
   <CATEGORYMEM index="0" category="12" />
@@ -24998,7 +25262,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5EE" flags="0x0">
+ <XDFCONSTANT uniqueid="0x604" flags="0x0">
   <title>TccRatioMax</title>
   <description>Torque converter clutch monitor: filtered rpm/speed ratio below this value $2CFB</description>
   <CATEGORYMEM index="0" category="12" />
@@ -25010,7 +25274,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5EF" flags="0x0">
+ <XDFCONSTANT uniqueid="0x605" flags="0x0">
   <title>TccStableTimeMin</title>
   <description>Torque converter clutch monitor: stable time (TccStableTimer) before the lock-up is judged $2CFC</description>
   <CATEGORYMEM index="0" category="12" />
@@ -25022,7 +25286,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5F0" flags="0x0">
+ <XDFCONSTANT uniqueid="0x606" flags="0x0">
   <title>TccThrottleMin</title>
   <description>Torque converter clutch monitor: throttle average above this value $2CFD</description>
   <CATEGORYMEM index="0" category="12" />
@@ -25034,7 +25298,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5F1" flags="0x0">
+ <XDFCONSTANT uniqueid="0x607" flags="0x0">
   <title>TccThrottleChangeMax</title>
   <description>Torque converter clutch monitor: throttle change since lock-up below this value $2CFE</description>
   <CATEGORYMEM index="0" category="12" />
@@ -25046,7 +25310,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5F2" flags="0x0">
+ <XDFCONSTANT uniqueid="0x608" flags="0x0">
   <title>TccRatioDropMin</title>
   <description>Torque converter clutch monitor: signed ratio drop (word) that counts as lock-up; its low byte ($33C1) is also read directly as the fail count limit of TccFailCount $2CFF</description>
   <CATEGORYMEM index="0" category="12" />
@@ -25058,7 +25322,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5F3" flags="0x0">
+ <XDFCONSTANT uniqueid="0x609" flags="0x0">
   <title>TccTestDelay</title>
   <description>Torque converter clutch monitor: delay (TccTestTimer) after lock-up before the ratio drop is checked $2D01</description>
   <CATEGORYMEM index="0" category="12" />
@@ -25070,7 +25334,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5F4" flags="0x0">
+ <XDFCONSTANT uniqueid="0x60A" flags="0x0">
   <title>BrakeSwStopSpeed</title>
   <description>Brake switch monitor: speed above which a following stop is counted $2D04</description>
   <CATEGORYMEM index="0" category="12" />
@@ -25082,7 +25346,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5F5" flags="0x0">
+ <XDFCONSTANT uniqueid="0x60B" flags="0x0">
   <title>BrakeSwDriveSpeed</title>
   <description>Brake switch monitor: speed at or above which the switch is checked while driving $2D05</description>
   <CATEGORYMEM index="0" category="12" />
@@ -25094,7 +25358,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5F6" flags="0x0">
+ <XDFCONSTANT uniqueid="0x60C" flags="0x0">
   <title>BrakeSwThrottleMin</title>
   <description>Brake switch monitor: throttle opening at or above which brake-on driving is counted $2D06</description>
   <CATEGORYMEM index="0" category="12" />
@@ -25106,7 +25370,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5F7" flags="0x0">
+ <XDFCONSTANT uniqueid="0x60D" flags="0x0">
   <title>BrakeSwDriveTime</title>
   <description>Brake switch monitor: time (BrakeSwDriveTimer) of brake-on driving per count $2D07</description>
   <CATEGORYMEM index="0" category="12" />
@@ -25118,7 +25382,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5F8" flags="0x0">
+ <XDFCONSTANT uniqueid="0x60E" flags="0x0">
   <title>BrakeSwSeenTime</title>
   <description>Brake switch monitor: time (BrakeSwitch66B/BrakeSwSeenTimer) each switch state must be seen to pass $2D08</description>
   <CATEGORYMEM index="0" category="12" />
@@ -25130,7 +25394,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5F9" flags="0x0">
+ <XDFCONSTANT uniqueid="0x60F" flags="0x0">
   <title>BusDataThrottleScale</title>
   <description>Diagnostic bus data: throttle opening is sent as opening × (1 + this / 256) $4125</description>
   <CATEGORYMEM index="0" category="12" />
@@ -25142,7 +25406,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5FA" flags="0x0">
+ <XDFCONSTANT uniqueid="0x610" flags="0x0">
   <title>MapCheckBaroMax</title>
   <description>MAP checks: barometric pressure above which the high-altitude vacuum limit is not used $4133</description>
   <CATEGORYMEM index="0" category="12" />
@@ -25154,7 +25418,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5FB" flags="0x0">
+ <XDFCONSTANT uniqueid="0x611" flags="0x0">
   <title>MapCheckVacuumMin</title>
   <description>MAP checks: manifold vacuum limit (low altitude) $4134</description>
   <CATEGORYMEM index="0" category="12" />
@@ -25166,7 +25430,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5FC" flags="0x0">
+ <XDFCONSTANT uniqueid="0x612" flags="0x0">
   <title>MapCheckVacuumMinAlt</title>
   <description>MAP checks: manifold vacuum limit (high altitude) $4135</description>
   <CATEGORYMEM index="0" category="12" />
@@ -25178,7 +25442,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5FD" flags="0x0">
+ <XDFCONSTANT uniqueid="0x613" flags="0x0">
   <title>MapRawLowLimit</title>
   <description>Raw MAP below this value is a low input (P0107; ReadMap, MapCircuitCheck, MapKeyOnCheck) $4136</description>
   <CATEGORYMEM index="0" category="1" />
@@ -25190,7 +25454,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5FE" flags="0x0">
+ <XDFCONSTANT uniqueid="0x614" flags="0x0">
   <title>MapRawHighLimit</title>
   <description>Raw MAP at or above this value is a high input (P0108; ReadMap, MapCircuitCheck) $4137</description>
   <CATEGORYMEM index="0" category="1" />
@@ -25202,7 +25466,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x5FF" flags="0x0">
+ <XDFCONSTANT uniqueid="0x615" flags="0x0">
   <title>MapRationalThrottleMax</title>
   <description>MAP rationality (MapCircuitCheck, ReadMap): throttle opening below this value for the rpm/MAP check $413B</description>
   <CATEGORYMEM index="0" category="12" />
@@ -25214,7 +25478,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x600" flags="0x0">
+ <XDFCONSTANT uniqueid="0x616" flags="0x0">
   <title>MapLimpOffset</title>
   <description>Limp-home MAP from throttle (LimpMapCalc): offset added to MapLimpFromThrottle $413C</description>
   <CATEGORYMEM index="0" category="1" />
@@ -25226,7 +25490,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x601" flags="0x0">
+ <XDFCONSTANT uniqueid="0x617" flags="0x0">
   <title>MapLimpThrottleOffset</title>
   <description>Limp-home MAP from throttle: offset added to the throttle reading $413D</description>
   <CATEGORYMEM index="0" category="1" />
@@ -25238,7 +25502,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x602" flags="0x0">
+ <XDFCONSTANT uniqueid="0x618" flags="0x0">
   <title>AcSensorRawHigh</title>
   <description>A/C sensor circuit check: raw value above this counts as open/high $414A</description>
   <CATEGORYMEM index="0" category="17" />
@@ -25250,7 +25514,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x603" flags="0x0">
+ <XDFCONSTANT uniqueid="0x619" flags="0x0">
   <title>AcSensorRawLow</title>
   <description>A/C sensor circuit check: raw value below this counts as shorted/low $414B</description>
   <CATEGORYMEM index="0" category="17" />
@@ -25262,7 +25526,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x604" flags="0x0">
+ <XDFCONSTANT uniqueid="0x61A" flags="0x0">
   <title>AcSensorFaultValue</title>
   <description>A/C sensor value used with a sensor fault $414C</description>
   <CATEGORYMEM index="0" category="17" />
@@ -25274,7 +25538,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x605" flags="0x0">
+ <XDFCONSTANT uniqueid="0x61B" flags="0x0">
   <title>CoolantRawLow</title>
   <description>Coolant sensor raw value below which it counts as shorted (fault) $414D</description>
   <CATEGORYMEM index="0" category="1" />
@@ -25286,7 +25550,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x606" flags="0x0">
+ <XDFCONSTANT uniqueid="0x61C" flags="0x0">
   <title>CoolantRawHigh</title>
   <description>Coolant sensor raw value at or above which it counts as open (fault) $414E</description>
   <CATEGORYMEM index="0" category="1" />
@@ -25298,7 +25562,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x607" flags="0x0">
+ <XDFCONSTANT uniqueid="0x61D" flags="0x0">
   <title>CoolantFaultValue</title>
   <description>Coolant value used with a coolant sensor fault $414F</description>
   <CATEGORYMEM index="0" category="1" />
@@ -25310,7 +25574,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x608" flags="0x0">
+ <XDFCONSTANT uniqueid="0x61E" flags="0x0">
   <title>AirTempRawLow</title>
   <description>Air temperature sensor raw value below which it counts as shorted $4154</description>
   <CATEGORYMEM index="0" category="1" />
@@ -25322,7 +25586,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x609" flags="0x0">
+ <XDFCONSTANT uniqueid="0x61F" flags="0x0">
   <title>AirTempRawHigh</title>
   <description>Air temperature sensor raw value at or above which it counts as open $4155</description>
   <CATEGORYMEM index="0" category="1" />
@@ -25334,7 +25598,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x60A" flags="0x0">
+ <XDFCONSTANT uniqueid="0x620" flags="0x0">
   <title>AirTempFaultValue</title>
   <description>Air temperature used with a sensor fault (otherwise coolant is used) $4156</description>
   <CATEGORYMEM index="0" category="1" />
@@ -25346,7 +25610,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x60B" flags="0x0">
+ <XDFCONSTANT uniqueid="0x621" flags="0x0">
   <title>BatteryTempRawLow</title>
   <description>Battery temperature sensor raw value below which it counts as shorted $4157</description>
   <CATEGORYMEM index="0" category="1" />
@@ -25358,7 +25622,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x60C" flags="0x0">
+ <XDFCONSTANT uniqueid="0x622" flags="0x0">
   <title>BatteryTempRawHigh</title>
   <description>Battery temperature sensor raw value above which it counts as open $4158</description>
   <CATEGORYMEM index="0" category="1" />
@@ -25370,7 +25634,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x60D" flags="0x0">
+ <XDFCONSTANT uniqueid="0x623" flags="0x0">
   <title>VssCheckCount</title>
   <description>Vehicle speed sensor monitor (VssMonitor): counts (Vss65D/VssCheckCounter) before the result changes $4159</description>
   <CATEGORYMEM index="0" category="1" />
@@ -25382,7 +25646,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x60E" flags="0x0">
+ <XDFCONSTANT uniqueid="0x624" flags="0x0">
   <title>VssCheckCoolantMin</title>
   <description>Vehicle speed sensor check (VssMonitor, P0500) runs above this coolant temperature $415A</description>
   <CATEGORYMEM index="0" category="1" />
@@ -25394,7 +25658,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x60F" flags="0x0">
+ <XDFCONSTANT uniqueid="0x625" flags="0x0">
   <title>CamCheckMapMin</title>
   <description>Cam sensor check (CamSensorMonitor): MAP differs from baro by at least this value $416B</description>
   <CATEGORYMEM index="0" category="12" />
@@ -25406,7 +25670,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x610" flags="0x0">
+ <XDFCONSTANT uniqueid="0x626" flags="0x0">
   <title>O2RawHigh</title>
   <description>O2 sensor raw value at or above which the high-voltage check counts $416F</description>
   <CATEGORYMEM index="0" category="13" />
@@ -25418,7 +25682,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x611" flags="0x0">
+ <XDFCONSTANT uniqueid="0x627" flags="0x0">
   <title>BusDataO2High</title>
   <description>Diagnostic bus data (BusDataRequest): O2 raw reading above this value is reported as state $B1 $4172</description>
   <CATEGORYMEM index="0" category="12" />
@@ -25430,7 +25694,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x612" flags="0x0">
+ <XDFCONSTANT uniqueid="0x628" flags="0x0">
   <title>BusDataO2Mid</title>
   <description>Diagnostic bus data: O2 raw reading above this value (and not above BusDataO2High) is reported as $FF, otherwise $A0 $4173</description>
   <CATEGORYMEM index="0" category="12" />
@@ -25442,7 +25706,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x613" flags="0x0">
+ <XDFCONSTANT uniqueid="0x629" flags="0x0">
   <title>O2NoActivityLowRaw</title>
   <description>O2 no-activity check: a reading below this value for 40 counts marks the sensor inactive (also O2HeaterTest) $4178</description>
   <CATEGORYMEM index="0" category="12" />
@@ -25454,7 +25718,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x614" flags="0x0">
+ <XDFCONSTANT uniqueid="0x62A" flags="0x0">
   <title>O2MemResetValue</title>
   <description>Closed-loop manager: value written into the 16 adaptive cells of a bank when its memory is reset after a fault $417B</description>
   <CATEGORYMEM index="0" category="13" />
@@ -25466,7 +25730,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x615" flags="0x0">
+ <XDFCONSTANT uniqueid="0x62B" flags="0x0">
   <title>KnockHighLoadValue</title>
   <description>Knock (KnockSample, Options0329 bit 1): value used above the knock MAP threshold $417C</description>
   <CATEGORYMEM index="0" category="10" />
@@ -25478,7 +25742,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x616" flags="0x0">
+ <XDFCONSTANT uniqueid="0x62C" flags="0x0">
   <title>KnockSignalMax</title>
   <description>Knock sensor check: filtered knock signal above this value counts as a fault $417D</description>
   <CATEGORYMEM index="0" category="10" />
@@ -25490,7 +25754,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x617" flags="0x0">
+ <XDFCONSTANT uniqueid="0x62D" flags="0x0">
   <title>FieldVoltsStep</title>
   <description>Generator field control: voltage change beyond this value sets ChargeMonFlags bit 7 $418A</description>
   <CATEGORYMEM index="0" category="7" />
@@ -25502,7 +25766,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x618" flags="0x0">
+ <XDFCONSTANT uniqueid="0x62E" flags="0x0">
   <title>ChargeMonVoltsMargin</title>
   <description>Charging monitor (ChargeLowMonitor): battery voltage plus this margin below the charging target counts as undercharging $418B</description>
   <CATEGORYMEM index="0" category="12" />
@@ -25514,7 +25778,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x619" flags="0x0">
+ <XDFCONSTANT uniqueid="0x62F" flags="0x0">
   <title>ChargeMonRpmMin</title>
   <description>Charging monitor: engine rpm at or above this value $418C</description>
   <CATEGORYMEM index="0" category="12" />
@@ -25526,7 +25790,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x61A" flags="0x0">
+ <XDFCONSTANT uniqueid="0x630" flags="0x0">
   <title>ChargeMonClearTime</title>
   <description>Charging monitor: time before ChargeMonFlags bit 6 clears $418E</description>
   <CATEGORYMEM index="0" category="12" />
@@ -25538,7 +25802,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x61B" flags="0x0">
+ <XDFCONSTANT uniqueid="0x631" flags="0x0">
   <title>BattLowVolts</title>
   <description>Low-voltage monitor (BatteryLowFlag): battery voltage below this value counts as low $4190</description>
   <CATEGORYMEM index="0" category="12" />
@@ -25550,7 +25814,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x61C" flags="0x0">
+ <XDFCONSTANT uniqueid="0x632" flags="0x0">
   <title>BattLowVoltsClear</title>
   <description>Low-voltage monitor: battery voltage at or above this value counts as normal $4191</description>
   <CATEGORYMEM index="0" category="12" />
@@ -25562,7 +25826,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x61D" flags="0x0">
+ <XDFCONSTANT uniqueid="0x633" flags="0x0">
   <title>BattLowSetCount</title>
   <description>Low-voltage monitor: counts before ChargeMonFlags bit 2 sets $4192</description>
   <CATEGORYMEM index="0" category="12" />
@@ -25574,7 +25838,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x61E" flags="0x0">
+ <XDFCONSTANT uniqueid="0x634" flags="0x0">
   <title>BattLowClearCount</title>
   <description>Low-voltage monitor: counts before ChargeMonFlags bit 2 clears $4193</description>
   <CATEGORYMEM index="0" category="12" />
@@ -25586,7 +25850,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x61F" flags="0x0">
+ <XDFCONSTANT uniqueid="0x635" flags="0x0">
   <title>BattLowStartTime</title>
   <description>Low-voltage monitor: runs after this time since start $4194</description>
   <CATEGORYMEM index="0" category="12" />
@@ -25598,7 +25862,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x620" flags="0x0">
+ <XDFCONSTANT uniqueid="0x636" flags="0x0">
   <title>CatTempSensorHigh</title>
   <description>Catalyst temperature sensor (CatTempMonitor, Options032A bit 4, input $0A8E shared with the flex sensor): reading at or above this value is a high fault (P1483) $4195</description>
   <CATEGORYMEM index="0" category="12" />
@@ -25610,7 +25874,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x621" flags="0x0">
+ <XDFCONSTANT uniqueid="0x637" flags="0x0">
   <title>CatTempSensorLow</title>
   <description>Catalyst temperature sensor: reading at or below this value is a low fault (P1482) $4196</description>
   <CATEGORYMEM index="0" category="12" />
@@ -25622,7 +25886,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x622" flags="0x0">
+ <XDFCONSTANT uniqueid="0x638" flags="0x0">
   <title>ChargeVoltsMin</title>
   <description>Lower limit of the charging voltage target $4287</description>
   <CATEGORYMEM index="0" category="1" />
@@ -25634,7 +25898,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x623" flags="0x0">
+ <XDFCONSTANT uniqueid="0x639" flags="0x0">
   <title>ChargeVoltsOffsetMax</title>
   <description>Upper limit of ChargeVoltsOffset $4288</description>
   <CATEGORYMEM index="0" category="1" />
@@ -25646,7 +25910,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x624" flags="0x0">
+ <XDFCONSTANT uniqueid="0x63A" flags="0x0">
   <title>VssPeriodMin</title>
   <description>Vehicle speed (CalcVehicleSpeed): with VssPulseIndex / 2 at or above this value the pulse data are stored (VssStore); below it the branch that runs every fourth main-loop pass is taken $4665</description>
   <CATEGORYMEM index="0" category="1" />
@@ -25658,7 +25922,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x625" flags="0x0">
+ <XDFCONSTANT uniqueid="0x63B" flags="0x0">
   <title>FieldRpmMin</title>
   <description>Generator field control (FieldRampControl): engine rpm at which the field is enabled $46B0</description>
   <CATEGORYMEM index="0" category="7" />
@@ -25670,7 +25934,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x626" flags="0x0">
+ <XDFCONSTANT uniqueid="0x63C" flags="0x0">
   <title>FieldRpmOff</title>
   <description>Generator field control: engine rpm below which it is disabled again $46B1</description>
   <CATEGORYMEM index="0" category="7" />
@@ -25682,7 +25946,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x627" flags="0x0">
+ <XDFCONSTANT uniqueid="0x63D" flags="0x0">
   <title>FieldFaultDuty</title>
   <description>Generator field: value of FieldDutyLimit with a field circuit fault while running $46B2</description>
   <CATEGORYMEM index="0" category="7" />
@@ -25694,7 +25958,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x628" flags="0x0">
+ <XDFCONSTANT uniqueid="0x63E" flags="0x0">
   <title>FieldFaultDutyCrank</title>
   <description>Generator field: value of FieldDutyLimit with a field circuit fault while not running $46B3</description>
   <CATEGORYMEM index="0" category="7" />
@@ -25706,7 +25970,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x629" flags="0x0">
+ <XDFCONSTANT uniqueid="0x63F" flags="0x0">
   <title>SciErrorCount</title>
   <description>Serial receive (SciLogReceive): error count (SciErrors) at or above which reception restarts $46B4</description>
   <CATEGORYMEM index="0" category="7" />
@@ -25718,7 +25982,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x62A" flags="0x0">
+ <XDFCONSTANT uniqueid="0x640" flags="0x0">
   <title>RpmPeriodConstant</title>
   <description>Dividend (long, also read from $ABB1) for engine rpm from the reference period (CalcEngineRpm, CalcRpmFromPeriod) $FD44</description>
   <CATEGORYMEM index="0" category="1" />
@@ -25730,7 +25994,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x62B" flags="0x0">
+ <XDFCONSTANT uniqueid="0x641" flags="0x0">
   <title>CylinderCount</title>
   <description>Number of cylinders (4): the cylinder index CylinderIndex counts up to it and the per-event code uses it $FD49</description>
   <CATEGORYMEM index="0" category="7" />
@@ -25742,7 +26006,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x62C" flags="0x0">
+ <XDFCONSTANT uniqueid="0x642" flags="0x0">
   <title>AsdOffTimeWarm</title>
   <description>ASD and fuel pump shut-off (AsdRelayControl): main-loop passes (Count3s:MainLoopCounter as a word, about 12 ms each) since reset, the first cam/crank sync or the engine start before ControlFlags943 bits 3-4 may be set (relays off), with coolant at or above 15 °C; without crank signal this is the key-on prime time $FD4C</description>
   <CATEGORYMEM index="0" category="5" />
@@ -25754,7 +26018,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x62D" flags="0x0">
+ <XDFCONSTANT uniqueid="0x643" flags="0x0">
   <title>AsdOffRefCountRunning</title>
   <description>As AsdOffRefCount (RefHalfWraps, 31.25 ms each) once the engine has run (ControlFlagsC33 bit 5) and the battery is at or above 11.0 V $FD50</description>
   <CATEGORYMEM index="0" category="5" />
@@ -25766,7 +26030,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x62E" flags="0x0">
+ <XDFCONSTANT uniqueid="0x644" flags="0x0">
   <title>AsdOffRefCountColdLowVolts</title>
   <description>As AsdOffRefCount (RefHalfWraps, 31.25 ms each) cold with the battery below 11.0 V $FD52</description>
   <CATEGORYMEM index="0" category="5" />
@@ -25778,7 +26042,7 @@
    <VAR id="X" />
   </MATH>
  </XDFCONSTANT>
- <XDFCONSTANT uniqueid="0x62F" flags="0x0">
+ <XDFCONSTANT uniqueid="0x645" flags="0x0">
   <title>RpmRateDivisor</title>
   <description>Divisor of the rpm rate terms (IdleRpmRate, RpmRateTerm): rpm change × segment rpm / this value (word) $FD7A</description>
   <CATEGORYMEM index="0" category="1" />
