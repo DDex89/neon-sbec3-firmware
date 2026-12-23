@@ -92,13 +92,16 @@ the reason and the code that sets it. TunerPro only guards its own editor: check
 the stock scheduler).
 
 Most limits come from `tools/xdf_limits.py`, which follows the code that reads each table and constant
-([xdf-limits.md](xdf-limits.md); done for 04887050, 04887051, 05293013AC, 05293014AC so far):
+([xdf-limits.md](xdf-limits.md); all 11 generated XDFs; the hand-made research XDF of 05269854 is not
+covered):
 
 - read as a signed byte (SXT, signed branches, signed overflow tests): the XDF shows it signed. Example:
   `IacCoastOffsetDown` is stored as $F0 and used as -16, which the XDF showed as 240;
-- a table interpolated unsigned but read signed, or the other way round: only $00-$7F mean the same, so the
-  entry is limited to them. Example: `PartThrottleSpark` 0-63.5 degrees; a cell of $80 or more would be a
-  negative angle in CalcSpark;
+- a table interpolated unsigned but read signed: shown signed and kept on the side of zero the stock cells
+  are on ($00-$7F, or -128..-1 when all stock cells are negative; when they are all 0 either side is allowed
+  and calcheck checks that all cells keep one sign, because a sign change between cells breaks the unsigned
+  interpolation). Example: `PartThrottleSpark` 0-63.5 degrees; a cell of $80 or more would be a negative
+  angle in CalcSpark. A table interpolated signed but read unsigned: $00-$7F;
 - cut by the code after every read: limited to the cut. Example: `TipInRateIndex` 0-9;
 - a divisor: at least 1.
 

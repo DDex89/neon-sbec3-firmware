@@ -120,6 +120,11 @@ def main():
         if bad:
             errors.append("%s $%04X: %d changed value(s) outside %d..%d (raw%s), e.g. %d: %s" % (
                 name, ad, len(bad), L["low"], L["high"], ", signed" if sg else "", bad[0], L["why"]))
+        if L.get("same_sign") and vals != vals0:
+            sv = [sx(x) for x in vals]
+            if min(sv) < 0 <= max(sv):
+                errors.append("%s $%04X: cells on both sides of 0 (%d..%d): the table is interpolated unsigned and read "
+                              "signed, so all cells must be 0 or more, or all below 0" % (name, ad, min(sv), max(sv)))
         if kept and any(x != x0 for x, x0 in zip(vals, vals0)):
             warnings.append("%s $%04X: %d stock value(s) outside %d..%d kept (e.g. %d): %s" % (
                 name, ad, len(kept), L["low"], L["high"], kept[0], L["why"]))

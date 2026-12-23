@@ -68,7 +68,9 @@ cross-project documentation audit that stays there.
   direction, bytes outside the known items, spark map cells above the stock scheduler limits
   (`annotations/spark_scheduler_limits.json` from `tools/spark_event_check.py --sweep`: on time up to 59/57.5/
   60/63/60 degrees at 800/1200/2000/3000-4500/6000-7200 rpm as tested, full dwell up to 48 degrees at 800 rpm).
-  Open: (a) family C, 05269854 (research XDF), 05293190AC and the 256 KiB images; (b) the "derived" findings
+  Extended the same day to all 11 generated XDFs (C 50, 05293190AC 70, 256 KiB 66-73 limits; PurgeFuelBase
+  dropped: its reader skips the division for 0; all-zero stock tables read signed are free in sign with a
+  one-sign check in calcheck). Open: (a) the hand-made research XDF of 05269854; (b) the "derived" findings
   of xdf-limits.md need a reading by hand (they come after arithmetic and are not applied); (c) units: the
   automatic pass covers signedness; the unit of each item against its readers is still the 2026-12-20 spark
   review plus the existing annotations.

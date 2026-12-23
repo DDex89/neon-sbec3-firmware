@@ -16,14 +16,18 @@ item's value), so a shared scratch byte does not carry the uses of other values 
 - unsigned: zero extension (CLRA with it in B), MUL/EMUL, an unsigned branch (BHI/BLS/BCC/BCS) after a
   compare of it;
 - clamp: CMP #k of it, a conditional branch, then LD #k into the same register (the value is cut at k);
-- divisor: it ends in X before IDIV/EDIV/EDIVS/FDIV.
+- divisor: it ends in X before IDIV/EDIV/EDIVS/FDIV (no limit when a BEQ/BNE on the way may skip the
+  division for 0, as PurgeFuelBase's reader does).
 
 Only uses of the value itself count ("direct"); after arithmetic on it the walk goes on but marks
 later findings as derived, and they are reported, not applied. Limits written (raw, per image, to
 annotations/xdf_limits.json "auto"; hand entries there win):
 
-- storage signedness different from a direct use: $00-$7F, the only values both readings agree on
-  (a sign-extended unsigned table such as PartThrottleSpark, or a signed one compared unsigned);
+- a constant read signed (or unsigned) against its storage: shown that way, full byte range;
+- a table interpolated unsigned but read signed (PartThrottleSpark, sign-extended in CalcSpark): shown
+  signed and kept on the side of zero the stock cells are on ($00-$7F, or -128..-1 when every stock cell
+  is negative; free when they are all 0, then tools/calcheck.py checks that all cells keep one sign);
+  a table interpolated signed but read unsigned: $00-$7F, the only values both readings agree on;
 - a direct clamp: the range cut at k (only when every read clamps the same way);
 - a direct divisor: lowest raw value 1.
 
@@ -109,6 +113,8 @@ class Walker:
                 pc = i.target()
                 continue
             if mn in COND_BR:
+                if mn in ("BEQ", "BNE", "LBEQ", "LBNE"):
+                    ev("zero-test", mn)
                 if pend is not None:
                     reg, k, cpc = pend
                     kind = "signed" if mn in SIGNED_BR else "unsigned" if mn in UNSIGNED_BR else None
@@ -315,13 +321,20 @@ def analyse(path):
             want = "signed" if S and not U else "unsigned" if U and not S else None
             interp = "signed" if signed else "unsigned"
             if want and want != interp and vals:
-                if max(vals) <= 0x7F:
+                if want == "signed" and not signed and not any(vals):
+                    lim = dict(signed=True, low=-0x80, high=0x7F, same_sign=True,
+                               why="interpolated unsigned but read signed (%s); stock all 0: keep every cell 0 or more, or "
+                                   "every cell below 0, since a sign change between cells breaks the unsigned interpolation"
+                               % cite(ex(want)))
+                elif max(vals) <= 0x7F:
                     lim = dict(low=0, high=0x7F, why="interpolated %s but read %s (%s): only $00-$7F mean the same"
                                % (interp, want, cite(ex(want))))
+                    if want == "signed":
+                        lim.update(signed=True, same_sign=True)
                 elif min(vals) >= 0x80 and not signed:
-                    lim = dict(signed=True, low=-0x80, high=-1, why="interpolated unsigned but read signed (%s); every "
-                               "stock cell is negative and a cell of 0 or more next to a negative one breaks the unsigned "
-                               "interpolation" % cite(ex(want)))
+                    lim = dict(signed=True, low=-0x80, high=-1, same_sign=True,
+                               why="interpolated unsigned but read signed (%s); every stock cell is negative and a cell of "
+                                   "0 or more next to a negative one breaks the unsigned interpolation" % cite(ex(want)))
             elif S and U and vals and max(vals) <= 0x7F and min(vals) >= 0:
                 lim = dict(low=0, high=0x7F, why="read both signed (%s) and unsigned (%s): only $00-$7F mean the same"
                            % (cite(ex("signed")), cite(ex("unsigned"))))
@@ -336,7 +349,7 @@ def analyse(path):
                        why="every read cuts it at %d (%s clamp at $%05X)%s" % (
                            k, side, cl[0][2], "; stock %d..%d" % tuple(rec["stock"]) if rec["stock"] else ""))
         dv = [e for e in direct if e[0] == "divisor"]
-        if dv and lim is None and not signed:
+        if dv and lim is None and not signed and "zero-test" not in kinds:
             lim = dict(low=1, high=0xFF, why="divisor (%s at $%05X)" % (dv[0][1], dv[0][2]))
         rec["limit"] = lim
         out[name] = rec
@@ -408,7 +421,7 @@ def write_report(results, path_en, path_ru):
                 ev = r["events"]
                 if not ev:
                     continue
-                kinds = collections.Counter((k, dv) for k, det, pc, dv, via in ev)
+                kinds = collections.Counter((k, dv) for k, det, pc, dv, via in ev if k != "zero-test")
                 txt = ", ".join("%s%s %d" % (k, " (derived)" if dv else "", n) for (k, dv), n in sorted(kinds.items()))
                 if r["storage"] == "unsigned" and any(k == "signed" for k, dv in kinds) or \
                         r["storage"] == "signed" and any(k == "unsigned" for k, dv in kinds) or \
