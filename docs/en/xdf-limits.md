@@ -927,3 +927,69 @@ Unit check (items compared with or stored to the same RAM variable, against the 
 | Item | Unit | Variable | Most items (count) |
 |---|---|---|---|
 | - | | | |
+
+## 05269854
+
+342 tables and 333 byte constants with readers followed; 33 limited.
+
+The XDF of this image (`xdf/05269854.xdf`) is made by hand and pinned by the research checks (`tools/test_research_xdf_identity_05269854.py`), so it does not carry these limits; of its items `PartThrottleSpark`, `RevLimit`, `RevLimitAlt` have one (hand limits included). The generated candidate `docs/research/05269854-generated-candidate.xdf` does not carry them yet either: its geometry check compares the z-axis type flags, which the signed display of the tables limited to 0..127 changes (open, TODO.md). `tools/calcheck.py` checks an edited image against all of them.
+
+| Item | Kind | Storage | Limit (raw) | Why |
+|---|---|---|---|---|
+| `EgrMonTrimHigh` $2616 | constant | unsigned | -128..127 | read as a signed byte (LBLT after compare/test at $15DDA) |
+| `EgrMonTrimLow` $2617 | constant | unsigned | -128..127 | read as a signed byte (LBGT after compare/test at $15DEE) |
+| `EgrSpark` $180B | table | unsigned | 0..127 | interpolated unsigned but read signed (SXT at $1BF28 via $0609): only $00-$7F mean the same |
+| `FuelSysRichPurgeTrimMax` $25DD | constant | unsigned | -128..127 | read as a signed byte (BGT after compare/test at $170C6) |
+| `HighSpeedSparkRpm` $19F3 | table | unsigned | -128..127 | interpolated unsigned but read signed (SXT at $1BF88 via $060C); stock all 0: keep every cell 0 or more, or every cell below 0, since a sign change between cells breaks the unsigned interpolation |
+| `IacAcKickMap` $1FA5 | table | unsigned | 0..127 | interpolated unsigned but read signed (SXT at $0B1A2): only $00-$7F mean the same |
+| `IacAcOnSteps` $1F18 | table | unsigned | 0..127 | interpolated unsigned but read signed (SXT at $0A830): only $00-$7F mean the same |
+| `IacAcOnStepsDrive` $1F22 | table | unsigned | 0..127 | interpolated unsigned but read signed (SXT at $0A830): only $00-$7F mean the same |
+| `IacDroopStepCoolant` $1F6C | table | unsigned | 0..127 | read both signed (SXT at $0AFA6) and unsigned (EMUL at $0AFB0): only $00-$7F mean the same |
+| `IacGearStepCoolantPNAtx` $1F92 | table | unsigned | -128..-1 | interpolated unsigned but read signed (SXT at $0B09C); every stock cell is negative and a cell of 0 or more next to a negative one breaks the unsigned interpolation |
+| `IdleDeadbandCoolant` $1E68 | table | unsigned | 0..127 | interpolated unsigned but read signed (ADDA, then BVC (signed overflow test) at $0A496): only $00-$7F mean the same |
+| `KnockCylRetardMaxSteps` $1CF6 | constant | unsigned | -128..127 | read as a signed byte (SXT at $1D632) |
+| `KnockLearnStepRpm` $1CDC | table | unsigned | 0..127 | read both signed (SXT at $1BF60 via $0604) and unsigned (MUL at $1D14E): only $00-$7F mean the same |
+| `O2AdaptCellMax` $11EF | constant | unsigned | -128..127 | read as a signed byte (operand of CMPB, then BLT at $09ABA) |
+| `O2AdaptCellMin` $11F0 | constant | unsigned | -128..127 | read as a signed byte (operand of CMPB, then BGE at $09AC6) |
+| `O2CellResetTrimMax` $11BA | constant | unsigned | -128..127 | read as a signed byte (operand of CMPA, then BGT at $09BD4) |
+| `O2ColdTrimMinDrive` $11ED | constant | unsigned | -128..127 | read as a signed byte (BLT after compare/test at $09ABA) |
+| `O2SparkTrimWindowHigh` $1A4E | constant | unsigned | -128..127 | read as a signed byte (operand of CMPA, then BGE at $1C210) |
+| `O2SparkTrimWindowLow` $1A4F | constant | unsigned | -128..127 | read as a signed byte (operand of CMPA, then BLE at $1C216) |
+| `PartThrottleSpark` $1544 | table | unsigned | 0..127 | interpolated unsigned but read signed (SXT at $1BF10 via $0603): only $00-$7F mean the same |
+| `PurgeLearnTrimBandUp` $13DC | constant | unsigned | 0..127 | read both signed (operand of CMPA, then BLE at $0F200) and unsigned (operand of CMPA, then LBLS at $0F2A6): only $00-$7F mean the same |
+| `PurgeLearnTrimMin` $1399 | constant | unsigned | -128..127 | read as a signed byte (operand of CMPA, then BGT at $0F420) |
+| `PurgeTestTrimDropAlt` $247A | constant | unsigned | -128..127 | read as a signed byte (operand of CMPA, then BGT at $17DD0) |
+| `ResetCoolantInit` $4064 | table | unsigned | 216..255 | every read cuts it at 216 (low clamp at $0CECE); stock 216..236 |
+| `SpeedCtlAdaptGainMax` $22E8 | constant | unsigned | -128..127 | read as a signed byte (operand of CMPB, then BLE at $1065E) |
+| `SpeedCtlAdaptGainMin` $22E9 | constant | unsigned | -128..127 | read as a signed byte (operand of CMPB, then BGE at $1064E) |
+| `SpeedCtlErrorGain` $2228 | table | unsigned | 0..127 | interpolated unsigned but read signed (BPL after compare/test at $107B6): only $00-$7F mean the same |
+| `SpeedCtlUnderspeedTerm` $221C | table | unsigned | 0..127 | interpolated unsigned but read signed (BPL after compare/test at $107B6): only $00-$7F mean the same |
+| `SpeedCtlUnderspeedTermAlt` $2210 | table | unsigned | 0..127 | interpolated unsigned but read signed (BPL after compare/test at $107B6): only $00-$7F mean the same |
+| `SurgeJerkRetardOpen` $1BA3 | table | unsigned | -128..127 | interpolated unsigned but read signed (SXT at $1BF48 via $060D); stock all 0: keep every cell 0 or more, or every cell below 0, since a sign change between cells breaks the unsigned interpolation |
+| `ThrottleSubstituteVacuum` $25AD | table | unsigned | 0..144 | every read cuts it at 144 (high clamp at $11AD4); stock 0..91 |
+| `TipInRateIndex` $06BA | table | unsigned | 0..9 | every read cuts it at 9 (high clamp at $06CC0); stock 1..9 |
+| `TipInThrottleIndex` $06A6 | table | unsigned | 0..9 | every read cuts it at 9 (high clamp at $06CA2); stock 1..9 |
+
+Findings not applied (derived, mixed or partial):
+
+| Item | Kind | Storage | Findings | Decision |
+|---|---|---|---|---|
+| `IacRollFactorAcSensor` $2075 | table | unsigned | signed (derived) 2 (e.g. BMI after compare/test at $0AC34) | reviewed, no limit: the value is an offset-binary factor (value + 128) / 256 over the whole byte; the BMI after SUBA #$80 only picks ScaleByFraction (value $80 and up) or EMUL (below $80), which give the same formula. Unit corr128. |
+| `IacRollFactorBattTemp` $2081 | table | unsigned | signed (derived) 2 (e.g. BMI after compare/test at $0AC34) | reviewed, no limit: as IacRollFactorAcSensor (same reader). Unit corr128. |
+| `O2VoltageScale` $1270 | table | unsigned | signed (derived) 1 (e.g. BPL after compare/test at $0F1D0) | reviewed, no limit: the value is halved and subtracted from another halved byte; the BPL tests that signed difference, not the value. |
+| `PurgeFuelBase` $140F | table | unsigned | divisor 1, unsigned 2 (e.g. CLRA (zero extension) at $0F110) | reviewed, no limit: the IDIV that uses it as a divisor is skipped for 0 (BNE before it), and IDIV by zero gives no exception on the CPU16 anyway (CPU16RM IDIV: IX = $FFFF). |
+| `RevLimitAlt` $10FA | constant | unsigned | divisor (derived) 1, unsigned 3 (e.g. MUL at $1F460) | hand limit 1..255: divisor: CalcLoadValue divides EngineRpm*Map*256 by Baro*RevLimit (RevLimitAlt when DriveFlags bit 5 is clear) with EDIV, and an EDIV by zero takes the divide-by-zero exception (CPU16RM 9.7.2.2), whose handler (Exc_DivideByZero) reinitialises the controller |
+| `SpeedCtlCancelStep` $22AE | table | unsigned | signed (derived) 1, unsigned (derived) 1 (e.g. CLRA (zero extension) at $104B4) | hand limit 0..127: only the low 7 bits are used: the result is ORed with $80 into the servo command SpeedCtlServoCmd, which is sign-magnitude (bit 7 vent, bits 0-6 pulse, SpeedCtlServoCalc), so a cell of $80 or more acts as the cell minus $80 |
+
+Unit check (items compared with or stored to the same RAM variable, against the unit most of them carry):
+
+| Item | Unit | Variable | Most items (count) |
+|---|---|---|---|
+| `BatteryTempAlternateCurve` | raw | BatteryTemp | tempc (2) |
+| `BatteryTempDefaultCurve` | raw | BatteryTemp | tempc (2) |
+| `EgrMapMinRpm` | raw | Map | kpa (6) |
+| `EgrMonVacuumMin` | raw | ManifoldVacuum | kpa (2) |
+| `FanAfterRunCoolantMin` | raw | CoolantTemp | tempc (34) |
+| `FieldRampRpmMin` | raw | EngineRpm | rpm32 (19) |
+| `IacStartBaro` | raw | IdleMapLearned | kpa (2) |
+| `VssCheckVacuumRpm` | raw | ManifoldVacuum | kpa (2) |

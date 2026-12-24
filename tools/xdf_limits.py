@@ -41,6 +41,7 @@ path); items it cannot follow keep their storage range. The report lists every f
 address so that each limit can be checked against the code.
 """
 import argparse, collections, json, os, re, sys
+import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
@@ -457,6 +458,10 @@ def unit_check(res):
     return sorted(set(mism)), sorted(set(sugg))
 
 
+# Images whose XDF is not written by tools/xdf.py (hand-made, pinned by the research checks).
+HAND_XDF = {"05269854"}
+
+
 def write_report(results, path_en, path_ru):
     lim = json.load(open(os.path.join(ROOT, "annotations", "xdf_limits.json")))
     hand, reviewed = lim.get("hand", {}), lim.get("reviewed", {})
@@ -478,7 +483,29 @@ def write_report(results, path_en, path_ru):
             n_l = sum(1 for _, r in recs(res) if r["limit"])
             T += ["## %s" % pn, "",
                   ("%d tables and %d byte constants with readers followed; %d limited." if en else
-                   "Прослежено таблиц: %d, байтовых констант: %d; ограничено: %d.") % (n_t, n_c, n_l), "",
+                   "Прослежено таблиц: %d, байтовых констант: %d; ограничено: %d.") % (n_t, n_c, n_l), ""]
+            if pn in HAND_XDF:
+                xp = os.path.join(ROOT, "xdf", pn + ".xdf")
+                root = ET.parse(xp).getroot() if os.path.exists(xp) else None
+                addrs = {int(e.get("mmedaddress"), 0) for e in root.iter("EMBEDDEDDATA")} if root is not None else set()
+                titles = {t.text for t in root.iter("title")} if root is not None else set()
+                lim_names = {n for n, r in recs(res) if r["limit"]} | {
+                    n for n, h in hand.items() if n in res and (h.get("images", "*") == "*" or pn in h["images"])}
+                inxdf = sorted(n for n in lim_names if res[n]["addr"] in addrs or n in titles)
+                T += [("The XDF of this image (`xdf/%s.xdf`) is made by hand and pinned by the research checks "
+                       "(`tools/test_research_xdf_identity_05269854.py`), so it does not carry these limits; of its items "
+                       "%s have one (hand limits included). The generated candidate `docs/research/05269854-generated-candidate.xdf` does "
+                       "not carry them yet either: its geometry check compares the z-axis type flags, which the signed display of "
+                       "the tables limited to 0..127 changes (open, TODO.md). `tools/calcheck.py` checks an edited image against "
+                       "all of them."
+                       if en else
+                       "XDF этого образа (`xdf/%s.xdf`) сделан вручную и закреплён исследовательскими проверками "
+                       "(`tools/test_research_xdf_identity_05269854.py`), поэтому этих пределов не содержит; из его величин "
+                       "предел есть у %s (вместе с ручными). Генерируемый кандидат `docs/research/05269854-generated-candidate.xdf` их "
+                       "тоже пока не содержит: его проверка геометрии сравнивает флаги типа оси z, а показ со знаком у таблиц с "
+                       "пределом 0..127 их меняет (открыто, TODO.md). `tools/calcheck.py` проверяет изменённый образ по всем ним.")
+                      % (pn, ", ".join("`%s`" % n for n in inxdf) or "-"), ""]
+            T += [
                   "| Item | Kind | Storage | Limit (raw) | Why |" if en else "| Величина | Вид | Хранение | Предел (сырой) | Почему |",
                   "|---|---|---|---|---|"]
             for name, r in sorted(recs(res)):

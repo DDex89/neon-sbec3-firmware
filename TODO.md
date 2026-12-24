@@ -75,7 +75,17 @@ cross-project documentation audit that stays there.
   AfterStartSparkCoolantMin; no finding left on any image; [calibration.md](docs/en/calibration.md)). The
   "derived" findings were read by hand the same day: hand limits for RevLimit/RevLimitAlt (EDIV divisor),
   SpeedCtlCancelStep, SpeedCtlTapUpPulse, ChargeVoltsBattTemp on B and signed CoolantSlowOffset; six items
-  need none ([tunerpro.md](docs/en/tunerpro.md#entry-limits)). Open: the hand-made research XDF of 05269854.
+  need none ([tunerpro.md](docs/en/tunerpro.md#entry-limits)). 05269854 (2026-12-24): 33 automatic limits
+  computed (annotations/xdf_limits.json "auto"; same code as A for every hand-reviewed item) and used by
+  calcheck; the 8 unit suggestions of its unit check (the same names as on A) are open for its port
+  annotations. Open, owner decision: the published `xdf/05269854.xdf` (pinned) and the generated research
+  candidate do not carry the limits. Regenerated with them the candidate passes xdfcheck (765 elements,
+  0 errors) and the envelope check, but the full-geometry check fails on 12 tables limited to 0..127,
+  because it compares the z-axis type flags and these tables are shown signed. Options: show a table
+  signed only when its range includes negative values (all XDFs; in 0..127 both read the same), let the
+  research geometry check ignore the sign bit of limited tables, or leave the candidate without limits
+  until it replaces the published XDF. Also: `tools/test_research_xdf_identity_05269854.py` pins a hash
+  of the generated candidate that no commit has had (stale since 2026-12-12, not in CI).
 - [ ] Validate the timing model on the bench (scenario B1): wait states, interrupt entry clocks and the GPT
   clock are assumptions until coil edges confirm them.
 
