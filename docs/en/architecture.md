@@ -14,7 +14,7 @@ The other families have the same structure at other addresses (stage 5).
 | Item | Setting | Result |
 |---|---|---|
 | Stack, Z, extension registers | SK = ZK = $F, SP = $8FFE, IZ = $8000, EK = 0 | Z = $F8000 (RAM start); extended addresses read bank 0 (calibration) |
-| Clock | SYNCR = $7F80 | 512 x the reference: 16.000 MHz (31.25 kHz reference) according to the serial rates and rpm constants ([reasons](fcc-crosscheck.md#the-system-clock-is-16000-mhz-not-16777-mhz)); not yet measured on a board. Times on this page use 16.000 MHz since 2026-12-24 (they used 16.777 MHz before) |
+| Clock | SYNCR = $7F80 | 512 x the reference: 16.000 MHz (31.25 kHz reference) according to the serial rates and rpm constants ([reasons](fcc-crosscheck.md#the-system-clock-is-16000-mhz-not-16777-mhz)); not yet measured on a board (the first bench run with a stock ECU settles it: coil dwell 4.250 ms at 16.000 MHz, 4.053 ms at 16.777 MHz). Times on this page use 16.000 MHz since 2026-12-24 (they used 16.777 MHz before) |
 | Internal SRAM | RAMBAH/RAMBAL = $FF8000 | 4 KB at $F8000-$F8FFF |
 | Periodic interrupt | PITR = 7, PICR = $0338 | every 7 x 4 / 31250 s = 0.896 ms, level 3, vector $38 |
 | Software watchdog | SYPCR = $94 | serviced by `KickWatchdogs` |

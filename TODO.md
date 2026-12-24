@@ -92,8 +92,12 @@ cross-project documentation audit that stays there.
   limits for calcheck, recorded relay timelines, pre-bench expectations, `annotations/routines.md` and
   `annotations/tables.json` corrected the same day; a second pass corrected the times quoted in the other
   annotations, bench and SCI pages, the relay profile and the edited 05007037 simulation, and regenerated sources,
-  XDFs and catalogues (`CamFaultClearSwitch` described "every 0.19 s"; it is every 256 passes, about 3.2 s). Still open: one frequency measurement on a board (SCI bit time is
-  enough), and the bench (ECU-Test-Bench) uses the same assumption.
+  XDFs and catalogues (`CamFaultClearSwitch` described "every 0.19 s"; it is every 256 passes, about 3.2 s). Still open: one frequency measurement on a board. The first bench run
+  with a stock 128 KiB ECU settles it: coil dwell at constant speed 4.250 ms means 16.000 MHz, 4.053 ms means
+  16.777 MHz (ASD prime 0.74 s against 0.70 s; an SCI bit time, 128 against 122 us, works too); item
+  SBEC3-CLOCK-16MHZ-20261224 in the [ECU-Test-Bench TODO](https://github.com/DDex89/ECU-Test-Bench/blob/main/TODO.md#sbec3-system-clock-check--sbec3-clock-16mhz-20261224-owner-decision-2026-12-24) (private bench repository). The bench
+  firmware and Studio do not depend on the ECU clock (they generate and measure on the ESP32's timer); only dated
+  copies of stock research in ECU-Test-Bench carry 16.777 MHz, and its copy of the relay profile is marked so.
 - [ ] Validate the timing model on the bench (scenario B1): wait states, interrupt entry clocks and the GPT
   clock are assumptions until coil edges confirm them.
 

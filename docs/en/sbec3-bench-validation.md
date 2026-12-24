@@ -101,8 +101,10 @@ timebase for the identified board. *Update 2026-12-24:* the SCI rates,
 the rpm constant and the misfire segment dividend only fit a 31.25 kHz
 reference, so 16.000 MHz, one TCNT count 1.000 µs and a wrap every
 65.5 ms ([fcc-crosscheck.md](fcc-crosscheck.md#the-system-clock-is-16000-mhz-not-16777-mhz));
-the model tools use 16.000 MHz since then. One measurement on the board
-(an SCI bit time is enough) still settles it.
+the model tools use 16.000 MHz since then. The first bench run with a
+stock 128 KiB ECU settles it: the coil dwell of B1 at constant speed is
+4.250 ms at 16.000 MHz and 4.053 ms at 16.777 MHz (an SCI bit time,
+128 against 122 µs, works too).
 
 **S02 A/B evidence identity reconciliation (2026-12-05).** The linked ReCore audit (blob `8633fe52530456c77bf66df0ba9522ee24d489ba`) identifies four images: 04887050, 04887051, 05293013AC and 05293014AC. The current stock catalogue lists a fifth A/B image, 05269854, whose separately published [GPT-TIMING-01](../catalogue/05269854.md#gpt-clock-and-selected-tcnt-path-timing) provides selected divider evidence. Thus all five currently catalogued A/B identities have a documentary reference for the nominal divider, but the original four-image audit is not a five-image audit. This reconciliation adds no execution cases and does not establish physical clock frequency or broader synchronization coverage.
 

@@ -32,7 +32,8 @@ What follows:
 | Main loop pass (14 PIT periods) | 11.96 ms | 12.54 ms |
 | CPU time per degree of crank | — | 4.6 % less than in the timing tables |
 
-The frequency on the board has not been measured. Since 2026-12-24 the model uses 16.000 MHz: the default `--fsys` of
+The frequency on the board has not been measured yet; the first bench run with a stock 128 KiB ECU settles it (coil dwell at
+constant speed 4.250 ms at 16.000 MHz, 4.053 ms at 16.777 MHz; see [TODO.md](../../TODO.md)). Since 2026-12-24 the model uses 16.000 MHz: the default `--fsys` of
 `tools/crank_cam_fixture.py` (with the PIT period now taken from the reference, system clock / 512), `irq_timing_survey.py`,
 `pit_tail_probe.py` and `spark_event_check.py`; the timing pages ([irq-timing.md](irq-timing.md), [pit-tail.md](pit-tail.md),
 [spark-events.md](spark-events.md)), the stock scheduler limits used by `tools/calcheck.py`
