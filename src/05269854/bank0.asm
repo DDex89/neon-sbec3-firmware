@@ -563,7 +563,7 @@ EgrBattTempMin:
 ;---------------------------------------------------------------------------------------------------
 ; EgrMapMinRpm ($044F): 2D table, 2 points, unsigned
 ; EGR enable (EgrOutputControl): MAP limit against EngineRpm; while EGR is off (EgrMonFlags bit 6) the offset $043D is added
-; x: rpm32, y: raw (units: docs/en/calibration.md)
+; x: rpm32, y: kpa (units: docs/en/calibration.md)
 ; Inputs: EngineRpm
 ; Read at $159A6
 ;---------------------------------------------------------------------------------------------------
@@ -4559,8 +4559,8 @@ IacBaseBaroTarget:
 
 ;---------------------------------------------------------------------------------------------------
 ; IacStartBaro ($21AD): 2D table, 3 points, unsigned
-; Idle air position at reset against barometric pressure, into IdleMapLearned
-; x: kpa, y: raw (units: docs/en/calibration.md)
+; Learned idle MAP IdleMapLearned set at reset (and when it is outside IdleMapLearnedMin..Max) against barometric pressure
+; x: kpa, y: kpa (units: docs/en/calibration.md)
 ; Inputs: Baro
 ; Read at $0B5C6, $0B74C
 ;---------------------------------------------------------------------------------------------------
@@ -6593,7 +6593,7 @@ CoolantFaultValue:
 ;---------------------------------------------------------------------------------------------------
 ; VssCheckVacuumRpm ($3D8E): 2D table, 4 points, unsigned
 ; Vehicle speed sensor check (VssMonitor, P0500): manifold vacuum limit against engine rpm (closed throttle, P/N, warm)
-; x: rpm32, y: raw (units: docs/en/calibration.md)
+; x: rpm32, y: kpa (units: docs/en/calibration.md)
 ; Inputs: EngineRpm
 ; Read at $1A92A
 ;---------------------------------------------------------------------------------------------------
@@ -6710,8 +6710,8 @@ ThermistorHot:
 
 ;---------------------------------------------------------------------------------------------------
 ; BatteryTempDefaultCurve ($403E): 2D table, 10 points, unsigned
-; CAL-SCALARS-16: exact ROM $403E..$4053 header 0A 80, ten unsigned ADC pairs; input $0316, output battery-temperature state $0315 at reset and BatteryTempInputs. EEPROM byte $0099 and running $3DE1 gate select alternative $4054. QspiWaitIdle does not alter X; QspiCommandInit preserves X/K. Physical temperature encoding not separately qualified.
-; x: raw, y: raw (units: docs/en/calibration.md)
+; CAL-SCALARS-16: exact ROM $403E..$4053 header 0A 80, ten unsigned ADC pairs; input $0316, output battery-temperature state $0315 at reset and BatteryTempInputs. EEPROM byte $0099 and running $3DE1 gate select alternative $4054. QspiWaitIdle does not alter X; QspiCommandInit preserves X/K. Output y in deg C (2026-12-24): BatteryTemp $0315 is compared with EgrBattTempMin and PurgeTestBattTempMin, which carry tempc.
+; x: raw, y: tempc (units: docs/en/calibration.md)
 ; Inputs: ?
 ; Read at $0CEA2, $12024
 ;---------------------------------------------------------------------------------------------------
@@ -6723,8 +6723,8 @@ BatteryTempDefaultCurve:
 
 ;---------------------------------------------------------------------------------------------------
 ; BatteryTempAlternateCurve ($4054): 2D table, 7 points, unsigned
-; CAL-UNITS-15: raw ADC $0316, result used in $0315 battery-temperature path at reset and BatteryTempInputs; seven-point curve identical to reference. Retain raw until separate battery temperature encoding is qualified.
-; x: raw, y: raw (units: docs/en/calibration.md)
+; CAL-UNITS-15: raw ADC $0316, result used in $0315 battery-temperature path at reset and BatteryTempInputs; seven-point curve identical to reference. Output y in deg C (2026-12-24): BatteryTemp $0315 is compared with EgrBattTempMin and PurgeTestBattTempMin, which carry tempc, so the curve writes that encoding.
+; x: raw, y: tempc (units: docs/en/calibration.md)
 ; Inputs: BatteryTempAdcRaw
 ; Read at $0CEA2, $12024
 ;---------------------------------------------------------------------------------------------------

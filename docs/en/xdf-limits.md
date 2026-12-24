@@ -985,11 +985,4 @@ Unit check (items compared with or stored to the same RAM variable, against the 
 
 | Item | Unit | Variable | Most items (count) |
 |---|---|---|---|
-| `BatteryTempAlternateCurve` | raw | BatteryTemp | tempc (2) |
-| `BatteryTempDefaultCurve` | raw | BatteryTemp | tempc (2) |
-| `EgrMapMinRpm` | raw | Map | kpa (6) |
-| `EgrMonVacuumMin` | raw | ManifoldVacuum | kpa (2) |
-| `FanAfterRunCoolantMin` | raw | CoolantTemp | tempc (34) |
-| `FieldRampRpmMin` | raw | EngineRpm | rpm32 (19) |
-| `IacStartBaro` | raw | IdleMapLearned | kpa (2) |
-| `VssCheckVacuumRpm` | raw | ManifoldVacuum | kpa (2) |
+| - | | | |
