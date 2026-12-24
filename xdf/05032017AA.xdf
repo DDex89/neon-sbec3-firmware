@@ -8007,7 +8007,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x1D5" flags="0x30">
   <title>PartThrottleSpark</title>
-  <description>As PartThrottleSpark in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (CalcBaseSpark; passed in Y) $20CA, 3D; inputs: result of Lookup2D x EngineRpm. Entry limited to 0.0 to 63.5 deg BTDC (signed) (raw 0..127): interpolated unsigned but read signed (SXT at $1D098 via $0D03): only $00-$7F mean the same</description>
+  <description>As PartThrottleSpark in 05293190AC, used while MAP is below MapBoostSplit ($13DB) (CalcBaseSpark; passed in Y) $20CA, 3D; inputs: result of Lookup2D x EngineRpm. Entry limited to 0.0 to 63.5 deg BTDC (raw 0..127): interpolated unsigned but read signed (SXT at $1D098 via $0D03): only $00-$7F mean the same</description>
   <CATEGORYMEM index="0" category="10" />
   <XDFAXIS id="x" uniqueid="0x0">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x20CD" mmedelementsizebits="8" mmedcolcount="17" mmedmajorstridebits="8" mmedminorstridebits="0" />
@@ -8048,8 +8048,8 @@
    <LABEL index="16" value="96.8" />
   </XDFAXIS>
   <XDFAXIS id="z">
-   <EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x20DE" mmedelementsizebits="8" mmedrowcount="17" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" />
-   <units>deg BTDC (signed)</units>
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x20DE" mmedelementsizebits="8" mmedrowcount="17" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" />
+   <units>deg BTDC</units>
    <decimalpl>1</decimalpl>
    <min>0.000000</min>
    <max>63.500000</max>
@@ -8061,7 +8061,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x1D6" flags="0x30">
   <title>PartThrottleSparkBoost</title>
-  <description>Boost range of PartThrottleSpark: used while MAP is at or above MapBoostSplit ($13DB) (CalcBaseSpark; passed in Y) $21FF, 3D; inputs: result of Lookup2D x EngineRpm. Entry limited to 0.0 to 63.5 deg BTDC (signed) (raw 0..127): interpolated unsigned but read signed (SXT at $1D098 via $0D03): only $00-$7F mean the same</description>
+  <description>Boost range of PartThrottleSpark: used while MAP is at or above MapBoostSplit ($13DB) (CalcBaseSpark; passed in Y) $21FF, 3D; inputs: result of Lookup2D x EngineRpm. Entry limited to 0.0 to 63.5 deg BTDC (raw 0..127): interpolated unsigned but read signed (SXT at $1D098 via $0D03): only $00-$7F mean the same</description>
   <CATEGORYMEM index="0" category="10" />
   <XDFAXIS id="x" uniqueid="0x0">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x2202" mmedelementsizebits="8" mmedcolcount="17" mmedmajorstridebits="8" mmedminorstridebits="0" />
@@ -8102,8 +8102,8 @@
    <LABEL index="16" value="96.8" />
   </XDFAXIS>
   <XDFAXIS id="z">
-   <EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x2213" mmedelementsizebits="8" mmedrowcount="17" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" />
-   <units>deg BTDC (signed)</units>
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x2213" mmedelementsizebits="8" mmedrowcount="17" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" />
+   <units>deg BTDC</units>
    <decimalpl>1</decimalpl>
    <min>0.000000</min>
    <max>63.500000</max>
@@ -9053,7 +9053,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x1EF" flags="0x30">
   <title>SpeedDampI</title>
-  <description>Low-speed surge spark control: spark against the accumulated rpm deviation $2893, 2D; inputs: Scratch3. Entry limited to 0.0 to 63.5 deg BTDC (signed) (raw 0..127): interpolated unsigned but read signed (ADDA, then BVC (signed overflow test) at $1DE7C): only $00-$7F mean the same</description>
+  <description>Low-speed surge spark control: spark against the accumulated rpm deviation $2893, 2D; inputs: Scratch3. Entry limited to 0.0 to 63.5 deg BTDC (raw 0..127): interpolated unsigned but read signed (ADDA, then BVC (signed overflow test) at $1DE7C): only $00-$7F mean the same</description>
   <CATEGORYMEM index="0" category="10" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -9078,8 +9078,8 @@
    </MATH>
   </XDFAXIS>
   <XDFAXIS id="z">
-   <EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x2896" mmedelementsizebits="8" mmedrowcount="4" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
-   <units>deg BTDC (signed)</units>
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x2896" mmedelementsizebits="8" mmedrowcount="4" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
+   <units>deg BTDC</units>
    <decimalpl>1</decimalpl>
    <min>0.000000</min>
    <max>63.500000</max>
@@ -9729,7 +9729,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x201" flags="0x30">
   <title>AcSparkRateUp</title>
-  <description>A/C spark compensation (AcSparkRate): spark against positive rpm rate RpmRate, into AcSpark, as in 05293190AC $2A5E, 2D; inputs: TBA. Entry limited to 0.0 to 63.5 deg BTDC (signed) (raw 0..127): interpolated unsigned but read signed (BMI after compare/test at $1D8D2): only $00-$7F mean the same</description>
+  <description>A/C spark compensation (AcSparkRate): spark against positive rpm rate RpmRate, into AcSpark, as in 05293190AC $2A5E, 2D; inputs: TBA. Entry limited to 0.0 to 63.5 deg BTDC (raw 0..127): interpolated unsigned but read signed (BMI after compare/test at $1D8D2): only $00-$7F mean the same</description>
   <CATEGORYMEM index="0" category="10" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -9754,8 +9754,8 @@
    </MATH>
   </XDFAXIS>
   <XDFAXIS id="z">
-   <EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x2A61" mmedelementsizebits="8" mmedrowcount="2" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
-   <units>deg BTDC (signed)</units>
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x2A61" mmedelementsizebits="8" mmedrowcount="2" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
+   <units>deg BTDC</units>
    <decimalpl>1</decimalpl>
    <min>0.000000</min>
    <max>63.500000</max>
@@ -9947,7 +9947,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x207" flags="0x30">
   <title>AcSparkMapLimit</title>
-  <description>A/C spark compensation: upper limit against MAP for a positive AcSpark (AcSparkRate) $2AB0, 2D; inputs: Map. Entry limited to 0.0 to 63.5 deg BTDC (signed) (raw 0..127): interpolated unsigned but read signed (SXT at $1E374 via $0D4E): only $00-$7F mean the same</description>
+  <description>A/C spark compensation: upper limit against MAP for a positive AcSpark (AcSparkRate) $2AB0, 2D; inputs: Map. Entry limited to 0.0 to 63.5 deg BTDC (raw 0..127): interpolated unsigned but read signed (SXT at $1E374 via $0D4E): only $00-$7F mean the same</description>
   <CATEGORYMEM index="0" category="10" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -9972,8 +9972,8 @@
    </MATH>
   </XDFAXIS>
   <XDFAXIS id="z">
-   <EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x2AB3" mmedelementsizebits="8" mmedrowcount="3" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
-   <units>deg BTDC (signed)</units>
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x2AB3" mmedelementsizebits="8" mmedrowcount="3" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
+   <units>deg BTDC</units>
    <decimalpl>1</decimalpl>
    <min>0.000000</min>
    <max>63.500000</max>
@@ -12117,7 +12117,7 @@
    </MATH>
   </XDFAXIS>
   <XDFAXIS id="z">
-   <EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x3070" mmedelementsizebits="8" mmedrowcount="2" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x3070" mmedelementsizebits="8" mmedrowcount="2" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
    <units />
    <decimalpl>0</decimalpl>
    <min>0.000000</min>
@@ -13063,7 +13063,7 @@
    </MATH>
   </XDFAXIS>
   <XDFAXIS id="z">
-   <EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x3192" mmedelementsizebits="8" mmedrowcount="3" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x3192" mmedelementsizebits="8" mmedrowcount="3" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
    <units />
    <decimalpl>0</decimalpl>
    <min>0.000000</min>
@@ -13173,7 +13173,7 @@
    </MATH>
   </XDFAXIS>
   <XDFAXIS id="z">
-   <EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x31D0" mmedelementsizebits="8" mmedrowcount="4" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x31D0" mmedelementsizebits="8" mmedrowcount="4" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
    <units />
    <decimalpl>0</decimalpl>
    <min>0.000000</min>
@@ -13211,7 +13211,7 @@
    </MATH>
   </XDFAXIS>
   <XDFAXIS id="z">
-   <EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x31DA" mmedelementsizebits="8" mmedrowcount="4" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x31DA" mmedelementsizebits="8" mmedrowcount="4" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
    <units />
    <decimalpl>0</decimalpl>
    <min>0.000000</min>
@@ -14833,7 +14833,7 @@
    </MATH>
   </XDFAXIS>
   <XDFAXIS id="z">
-   <EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x34BB" mmedelementsizebits="8" mmedrowcount="5" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x34BB" mmedelementsizebits="8" mmedrowcount="5" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
    <units />
    <decimalpl>0</decimalpl>
    <min>0.000000</min>
@@ -15123,7 +15123,7 @@
    </MATH>
   </XDFAXIS>
   <XDFAXIS id="z">
-   <EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x350E" mmedelementsizebits="8" mmedrowcount="3" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x350E" mmedelementsizebits="8" mmedrowcount="3" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
    <units />
    <decimalpl>0</decimalpl>
    <min>0.000000</min>
@@ -15307,7 +15307,7 @@
    </MATH>
   </XDFAXIS>
   <XDFAXIS id="z">
-   <EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x3563" mmedelementsizebits="8" mmedrowcount="5" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x3563" mmedelementsizebits="8" mmedrowcount="5" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
    <units />
    <decimalpl>0</decimalpl>
    <min>0.000000</min>

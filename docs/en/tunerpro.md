@@ -94,16 +94,18 @@ the stock scheduler).
 Most limits come from `tools/xdf_limits.py`, which follows the code that reads each table and constant
 ([xdf-limits.md](xdf-limits.md); all 11 generated XDFs. For 05269854 the limits are computed as well and
 `tools/calcheck.py` checks an edited 05269854 image against them, but neither the published hand-made
-`xdf/05269854.xdf` (pinned by the research checks) nor the generated research candidate carries them yet;
+`xdf/05269854.xdf` (pinned by the research checks) nor the generated research candidate carries them yet
+(three of its tables need a signed display, which its geometry check does not accept; TODO.md);
 of the published entries PartThrottleSpark, RevLimit and RevLimitAlt are limited):
 
 - read as a signed byte (SXT, signed branches, signed overflow tests): the XDF shows it signed. Example:
   `IacCoastOffsetDown` is stored as $F0 and used as -16, which the XDF showed as 240;
-- a table interpolated unsigned but read signed: shown signed and kept on the side of zero the stock cells
-  are on ($00-$7F, or -128..-1 when all stock cells are negative; when they are all 0 either side is allowed
-  and calcheck checks that all cells keep one sign, because a sign change between cells breaks the unsigned
-  interpolation). Example: `PartThrottleSpark` 0-63.5 degrees; a cell of $80 or more would be a negative
-  angle in CalcSpark. A table interpolated signed but read unsigned: $00-$7F;
+- a table interpolated unsigned but read signed: kept on the side of zero the stock cells are on ($00-$7F,
+  or -128..-1 when all stock cells are negative; when they are all 0 either side is allowed and calcheck
+  checks that all cells keep one sign, because a sign change between cells breaks the unsigned
+  interpolation). It is shown signed only when its range includes negative values (see "Display of items
+  read signed" below). Example: `PartThrottleSpark` 0-63.5 degrees; a cell of $80 or more would be a
+  negative angle in CalcSpark. A table interpolated signed but read unsigned: $00-$7F;
 - cut by the code after every read: limited to the cut. Example: `TipInRateIndex` 0-9;
 - a divisor: at least 1.
 
@@ -112,6 +114,23 @@ Locked items:
 | Item | Images | Value | Why |
 |---|---|---|---|
 | `IacChargeStep` | every XDF that has it (11 images; 0 on all of them) | 0 | A non-zero step makes Isr_PIT -> ChargeControl -> IacChargeStepCalc call IacSetTarget, which ends with `ANDP #$FF1F` (04887050 $0B4F4, 05293013AC $0B5EE): the rest of that PIT invocation runs at IP 0, so IC1 and a second PIT can nest into it; in the model the PIT then runs up to 899 us (period 854 us) and the stack reaches the 202/204-byte case ([pit-tail.md](pit-tail.md)). Unlocking needs a firmware fix of IacSetTarget (ReCore TODO) |
+
+### Display of items read signed (2026-12-24)
+
+An item the firmware reads signed is shown signed only when its allowed range includes negative values.
+When the range is $00-$7F (stock cells 0 or more), signed and unsigned give the same numbers, so the item
+keeps the type it has without the limit; until 2026-12-24 these items were shown signed as well. The
+limit itself, `calcheck` and the one-sign check are unchanged. Why: the sign adds nothing to the entry
+check there (a cell of $80 or more is outside 0..127 either way), such a cell does not mean a negative
+value anyway (the interpolation runs unsigned), and the stock type keeps the research geometry check of
+05269854 satisfied for these tables.
+
+Tables that went back to the stock type: 10 on 04887050/04887051 and 05293013AC/05293014AC, 9 on
+05007038/05293148AA, 05269833AH/AI and 05269834AJ, 12 on 05293190AC and 05032017AA (for example
+`PartThrottleSpark`, `EgrSpark`, `SurgeJerkRetardOpen` where its stock cells are not all 0,
+`SpeedCtlErrorGain`, `IacAcOnSteps`, `IdleDeadbandCoolant`). Still shown signed: items whose range
+includes negative values (all stock cells negative, all 0, or a signed constant such as
+`IacCoastOffsetDown`).
 
 Limits from the hand review of the findings the automatic pass does not apply (2026-12-23; the reasons and
 code addresses are in `annotations/xdf_limits.json`, "hand" and "reviewed", and in the decision column of

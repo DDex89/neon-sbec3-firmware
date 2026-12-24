@@ -5023,7 +5023,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x186" flags="0x30">
   <title>PartThrottleSpark</title>
-  <description>Part-throttle spark advance $1544, 3D; inputs: result of Lookup2D x EngineRpm. Entry limited to 0.0 to 63.5 deg BTDC (signed) (raw 0..127): interpolated unsigned but read signed (SXT at $1BF10 via $0603): only $00-$7F mean the same</description>
+  <description>Part-throttle spark advance $1544, 3D; inputs: result of Lookup2D x EngineRpm. Entry limited to 0.0 to 63.5 deg BTDC (raw 0..127): interpolated unsigned but read signed (SXT at $1BF10 via $0603): only $00-$7F mean the same</description>
   <CATEGORYMEM index="0" category="4" />
   <XDFAXIS id="x" uniqueid="0x0">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1547" mmedelementsizebits="8" mmedcolcount="17" mmedmajorstridebits="8" mmedminorstridebits="0" />
@@ -5064,8 +5064,8 @@
    <LABEL index="16" value="98.8" />
   </XDFAXIS>
   <XDFAXIS id="z">
-   <EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x1558" mmedelementsizebits="8" mmedrowcount="17" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" />
-   <units>deg BTDC (signed)</units>
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1558" mmedelementsizebits="8" mmedrowcount="17" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" />
+   <units>deg BTDC</units>
    <decimalpl>1</decimalpl>
    <min>0.000000</min>
    <max>63.500000</max>
@@ -5173,7 +5173,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x189" flags="0x30">
   <title>EgrSpark</title>
-  <description>Spark correction with EGR on, MAP x rpm (EgrSparkCalc), as EgrSpark in 05293190AC $180B, 3D; inputs: result of Lookup2D x EngineRpm. Entry limited to 0.0 to 63.5 deg BTDC (signed) (raw 0..127): interpolated unsigned but read signed (SXT at $1BF28 via $0609): only $00-$7F mean the same</description>
+  <description>Spark correction with EGR on, MAP x rpm (EgrSparkCalc), as EgrSpark in 05293190AC $180B, 3D; inputs: result of Lookup2D x EngineRpm. Entry limited to 0.0 to 63.5 deg BTDC (raw 0..127): interpolated unsigned but read signed (SXT at $1BF28 via $0609): only $00-$7F mean the same</description>
   <CATEGORYMEM index="0" category="4" />
   <XDFAXIS id="x" uniqueid="0x0">
    <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x180E" mmedelementsizebits="8" mmedcolcount="17" mmedmajorstridebits="8" mmedminorstridebits="0" />
@@ -5214,8 +5214,8 @@
    <LABEL index="16" value="98.8" />
   </XDFAXIS>
   <XDFAXIS id="z">
-   <EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x181F" mmedelementsizebits="8" mmedrowcount="17" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" />
-   <units>deg BTDC (signed)</units>
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x181F" mmedelementsizebits="8" mmedrowcount="17" mmedcolcount="17" mmedmajorstridebits="0" mmedminorstridebits="0" />
+   <units>deg BTDC</units>
    <decimalpl>1</decimalpl>
    <min>0.000000</min>
    <max>63.500000</max>
@@ -6301,7 +6301,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x1A7" flags="0x30">
   <title>SurgeJerkRetardOpen</title>
-  <description>Driveline surge spark control, throttle open: retard against positive rpm jerk (above $2173) $1BA3, 2D; inputs: RpmJerk. Entry limited to 0.0 to 63.5 deg BTDC (signed) (raw 0..127): interpolated unsigned but read signed (SXT at $1BF48 via $060D): only $00-$7F mean the same</description>
+  <description>Driveline surge spark control, throttle open: retard against positive rpm jerk (above $2173) $1BA3, 2D; inputs: RpmJerk. Entry limited to 0.0 to 63.5 deg BTDC (raw 0..127): interpolated unsigned but read signed (SXT at $1BF48 via $060D): only $00-$7F mean the same</description>
   <CATEGORYMEM index="0" category="4" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -6326,8 +6326,8 @@
    </MATH>
   </XDFAXIS>
   <XDFAXIS id="z">
-   <EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x1BA6" mmedelementsizebits="8" mmedrowcount="3" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
-   <units>deg BTDC (signed)</units>
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1BA6" mmedelementsizebits="8" mmedrowcount="3" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
+   <units>deg BTDC</units>
    <decimalpl>1</decimalpl>
    <min>0.000000</min>
    <max>63.500000</max>
@@ -8061,7 +8061,7 @@
    </MATH>
   </XDFAXIS>
   <XDFAXIS id="z">
-   <EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x1E6B" mmedelementsizebits="8" mmedrowcount="2" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1E6B" mmedelementsizebits="8" mmedrowcount="2" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
    <units />
    <decimalpl>0</decimalpl>
    <min>0.000000</min>
@@ -8431,7 +8431,7 @@
    </MATH>
   </XDFAXIS>
   <XDFAXIS id="z">
-   <EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x1F1B" mmedelementsizebits="8" mmedrowcount="2" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1F1B" mmedelementsizebits="8" mmedrowcount="2" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
    <units />
    <decimalpl>0</decimalpl>
    <min>0.000000</min>
@@ -8469,7 +8469,7 @@
    </MATH>
   </XDFAXIS>
   <XDFAXIS id="z">
-   <EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x1F25" mmedelementsizebits="8" mmedrowcount="2" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1F25" mmedelementsizebits="8" mmedrowcount="2" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
    <units />
    <decimalpl>0</decimalpl>
    <min>0.000000</min>
@@ -8943,7 +8943,7 @@
    </MATH>
   </XDFAXIS>
   <XDFAXIS id="z">
-   <EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x1FA8" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x1FA8" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
    <units />
    <decimalpl>0</decimalpl>
    <min>0.000000</min>
@@ -10307,7 +10307,7 @@
    </MATH>
   </XDFAXIS>
   <XDFAXIS id="z">
-   <EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x2213" mmedelementsizebits="8" mmedrowcount="5" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x2213" mmedelementsizebits="8" mmedrowcount="5" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
    <units />
    <decimalpl>0</decimalpl>
    <min>0.000000</min>
@@ -10345,7 +10345,7 @@
    </MATH>
   </XDFAXIS>
   <XDFAXIS id="z">
-   <EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x221F" mmedelementsizebits="8" mmedrowcount="5" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x221F" mmedelementsizebits="8" mmedrowcount="5" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
    <units />
    <decimalpl>0</decimalpl>
    <min>0.000000</min>
@@ -10383,7 +10383,7 @@
    </MATH>
   </XDFAXIS>
   <XDFAXIS id="z">
-   <EMBEDDEDDATA mmedtypeflags="0x01" mmedaddress="0x222B" mmedelementsizebits="8" mmedrowcount="3" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
+   <EMBEDDEDDATA mmedtypeflags="0x00" mmedaddress="0x222B" mmedelementsizebits="8" mmedrowcount="3" mmedcolcount="1" mmedmajorstridebits="16" mmedminorstridebits="0" />
    <units />
    <decimalpl>0</decimalpl>
    <min>0.000000</min>

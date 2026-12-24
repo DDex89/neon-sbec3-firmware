@@ -68,8 +68,12 @@ def limit_for(pn, name):
 
 
 def signed_override(lim, signed, unit):
-    """Signedness and unit after a limit entry: "signed" true or false is how the firmware reads the item."""
+    """Signedness and unit after a limit entry: "signed" true or false is how the firmware reads the item.
+    An item read signed is shown signed only when its range allows negative values: in 0..127 signed and
+    unsigned give the same numbers, and the stock type stays (2026-12-24, docs/en/tunerpro.md)."""
     if not lim or "signed" not in lim:
+        return signed, unit
+    if lim["signed"] and lim["low"] >= 0:
         return signed, unit
     sg = bool(lim["signed"])
     if sg and unit == "spark":

@@ -932,7 +932,7 @@ Unit check (items compared with or stored to the same RAM variable, against the 
 
 342 tables and 333 byte constants with readers followed; 33 limited.
 
-The XDF of this image (`xdf/05269854.xdf`) is made by hand and pinned by the research checks (`tools/test_research_xdf_identity_05269854.py`), so it does not carry these limits; of its items `PartThrottleSpark`, `RevLimit`, `RevLimitAlt` have one (hand limits included). The generated candidate `docs/research/05269854-generated-candidate.xdf` does not carry them yet either: its geometry check compares the z-axis type flags, which the signed display of the tables limited to 0..127 changes (open, TODO.md). `tools/calcheck.py` checks an edited image against all of them.
+The XDF of this image (`xdf/05269854.xdf`) is made by hand and pinned by the research checks (`tools/test_research_xdf_identity_05269854.py`), so it does not carry these limits; of its items `PartThrottleSpark`, `RevLimit`, `RevLimitAlt` have one (hand limits included). The generated candidate `docs/research/05269854-generated-candidate.xdf` does not carry them yet either: its geometry check compares the z-axis type flags, and three of its tables (HighSpeedSparkRpm, SurgeJerkRetardOpen, IacGearStepCoolantPNAtx) need a signed display because their range includes negative values (open, TODO.md). `tools/calcheck.py` checks an edited image against all of them.
 
 | Item | Kind | Storage | Limit (raw) | Why |
 |---|---|---|---|---|
