@@ -86,6 +86,9 @@ cross-project documentation audit that stays there.
   research geometry check ignore the sign bit of limited tables, or leave the candidate without limits
   until it replaces the published XDF. Also: `tools/test_research_xdf_identity_05269854.py` pins a hash
   of the generated candidate that no commit has had (stale since 2026-12-12, not in CI).
+- [ ] System clock 16.000 MHz instead of 16.777 MHz (found 2026-12-24, [fcc-crosscheck.md](docs/en/fcc-crosscheck.md)): change `FSYS` and the PIT/TCNT model
+  in `crank_cam_fixture.py`, `irq_timing_survey.py`, `pit_tail_probe.py`, `spark_event_check.py`, regenerate their pages, and correct the times (31.25 ms, 0.854 ms, "about 12 ms")
+  in `annotations/routines.md` and `annotations/tables.json`. ReCore and the bench use the same assumption. One frequency measurement on a board (SCI bit time is enough) settles it.
 - [ ] Validate the timing model on the bench (scenario B1): wait states, interrupt entry clocks and the GPT
   clock are assumptions until coil edges confirm them.
 

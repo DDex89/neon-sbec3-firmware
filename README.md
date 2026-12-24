@@ -32,6 +32,7 @@ has its source in the repository; 05269854 and the recovered 05293148AA also hav
 What is still open, and the checks run on the annotations: [docs/en/open-questions.md](docs/en/open-questions.md).
 The base fuel pulse routine and what a replacement must keep, with an instruction-level simulator: [docs/en/fuel-pulse.md](docs/en/fuel-pulse.md).
 Byte-level RAM map for the four SBEC3 A/B ROMs and remaining ownership checks. [RAM map](docs/en/ram-map-128k.md)
+What the FCC analysis says about the SBEC3: system clock 16.000 MHz, crank tooth, processor reserve, idle dead band. [Cross-check](docs/en/fcc-crosscheck.md)
 Historical ROM space and RAM reference survey. [Revision notes](docs/en/revision.md)
 Full-firmware model on A/B with CPU16RM instruction timing (pre-bench input for ReCore): [interrupt timing and stack](docs/en/irq-timing.md), [PIT tail at IP 0](docs/en/pit-tail.md), [spark events end to end](docs/en/spark-events.md); scenarios for the bench in [stock bench validation](docs/en/sbec3-bench-validation.md#pre-bench-model-expectations-2026-12-23).
 

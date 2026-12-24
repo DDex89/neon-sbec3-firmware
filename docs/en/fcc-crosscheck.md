@@ -1,0 +1,90 @@
+# What the FCC analysis says about the SBEC3
+
+[Русская версия](../ru/fcc-crosscheck.md)
+
+Four peculiarities were found in the 1995 controller ([neon-fcc-firmware, findings](https://github.com/DDex89/neon-fcc-firmware/blob/main/docs/en/stock_findings.md)).
+This page answers whether the 1996 SBEC3 has them too. On the way the assumed system clock turned out to be wrong.
+
+Evidence: **[code]** read in the stock images, **[model]** run in the CPU16 model of this repository. Nothing was measured on a controller.
+
+## The system clock is 16.000 MHz, not 16.777 MHz
+
+`SYNCR = $7F80` gives 512 times the reference. The documents here assume a 32.768 kHz reference and so 16.777 MHz. Three groups of constants
+only make sense with exactly **16.000 MHz** (reference 31.25 kHz, for example a 4.000 MHz crystal divided by 128). The serial rates and the rpm constant are the same in all nine stock images of `src/`, the segment dividend in eight
+(05032017AA has another one): [code]
+
+| Constant | With 16.000 MHz | With 16.777 MHz |
+|---|---|---|
+| `SCCR0` = `$0040`, `$0008`, `$0200`: SCI rates | 7812.5, 62500, 976.6 baud, the Chrysler rates | 8192, 65536, 1024 baud |
+| `SCCR0` = `$0030`: ISO 9141 | 10417 baud (standard: 10400) | 10923 baud, 5 % off |
+| `RpmPeriodConstant` × 256 = 240,000,000, divided by the time of 180° | exactly 8 × rpm, the unit of `EngineRpm` | 4.6 % too low |
+| Dividend of the misfire segment = 53,333,333, divided by the time of 40° | exactly 8 × rpm | 4.6 % too low |
+
+The model confirms it: with the crank at 800 rpm the stock code of 04887050 calculates 763 rpm at 16.777 MHz and 800 rpm at 16.000 MHz; at 7000 rpm it calculates 7000. [model]
+
+What follows:
+
+| Quantity | Until now | Correct |
+|---|---|---|
+| One TCNT count | 0.954 µs | 1.000 µs |
+| Half wrap of TCNT (`RefHalfWraps`) | 31.25 ms | 32.77 ms |
+| PIT period (PITR = 7) | 0.854 ms | 0.896 ms |
+| Main loop pass (14 PIT periods) | 11.96 ms | 12.54 ms |
+| CPU time per degree of crank | — | 4.6 % less than in the timing tables |
+
+The frequency on the board has not been measured. The timing pages ([irq-timing.md](irq-timing.md), [pit-tail.md](pit-tail.md), [spark-events.md](spark-events.md)) and the default `--fsys` of
+`tools/crank_cam_fixture.py` still use 16.777 MHz. Angles and comparisons between images stay valid; times in microseconds of code run become 4.9 % longer, and margins at a given speed a little smaller.
+
+## Uneven crank tooth
+
+In the FCC the first slot edge after the wide reference slot comes 1.13° early, and the firmware corrects it with a constant of its own (61.13° instead of 60°).
+
+The SBEC3 has no such constant, because it does not use this edge for time measurement: [code]
+
+- `RefPeriod`, the base of `EngineRpm`, is taken once per 180° at the second reference (49° before TDC), always from the same slot.
+- `SegmentRpm` (idle control, misfire) measures the 40° between the second and the fourth reference (49° and 9°). For one pair of cylinders the dividend is a RAM value, `SegmentTimePair2`, so the
+  code is prepared to learn differences of the wheel.
+- The first reference (69°) only starts the spark event. An early edge there would show as spark advance, not as speed; this needs a scope on a car.
+
+For a crank simulator: a wheel with equal spacing is fine for the SBEC3 and wrong for the FCC.
+
+## Processor reserve
+
+In the FCC the main loop needs 35 to 47 ms instead of 10.75 ms at 6000 rpm. The SBEC3 keeps its schedule: [model, 04887050, 16.000 MHz, sensors constant, no knock, no serial traffic; mean pass 12.0 ms because the model's PIT still
+runs at 0.854 ms]
+
+| rpm | Main loop pass, mean / longest | In interrupts | Main program | Waiting for the next pass |
+|---|---|---|---|---|
+| 800 | 11.9 / 12.8 ms | 8 % | 37 % | 54 % |
+| 3000 | 12.0 / 12.8 ms | 17 % | 40 % | 43 % |
+| 6000 | 12.0 / 12.8 ms | 28 % | 39 % | 33 % |
+| 7000 | 11.9 / 12.6 ms | 27 % | 38 % | 35 % |
+
+05293013AC at 6000 rpm: 28 / 39 / 33 %. So about a third of the processor is free at the rev limit. That is the room for new functions in this controller. These are observations for one set of inputs, not a bound:
+diagnostic traffic, knock and OBD monitors add to them.
+
+## Dead band of the idle control
+
+The FCC does not move the idle valve for a steady error of 8 to 24 rpm (manuals) or 40 rpm and more (automatics). `tools/idle_deadband.py` runs the stock routine `IdleRpmLoop` with a steady speed on a warm engine and
+counts the valve steps in 150 reference events: [model]
+
+| Image | P/N: valve moves from | In gear: valve moves from |
+|---|---|---|
+| 04887050 | -56 / +40 rpm | -24 / +40 rpm |
+| 05269854 | -16 / +24 rpm | -24 / +24 rpm |
+| 05293013AC | -40 / +40 rpm | the same |
+| 05007038, 05293148AA | -16 / +24 rpm | the same |
+| 05032017AA | -72 / +32 rpm | -40 / +40 rpm |
+| 05269833AH, 05293190AC | -40 / +40 rpm | the same |
+
+So the dead band exists here as well and has the same size. Inside it the spark term is the only correction, and on families A and B it is also zero within 16 rpm. The width comes from `IdleErrorTermCoarse`
+(16 rpm per count) together with `IdleStepOpenScale` and `IdleStepCloseScale`, which give no step for a small net error. In 04887050 `IdleErrorCoarseMin` is 0, so the finer curve
+`IdleErrorTermFine` (2 rpm per count) is never used. An engine that sits 30 rpm beside its target is therefore not a fault. The routine for the MAP target (`IdleMapTargetCalc`) can also move the valve; it did not run here.
+
+## Repeat it
+
+```sh
+python3 tools/build.py
+python3 tools/idle_deadband.py            # all images, about 5 minutes
+python3 tools/crank_cam_fixture.py --help # --fsys 16000000 sets the clock
+```
