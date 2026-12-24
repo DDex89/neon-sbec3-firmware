@@ -36201,7 +36201,7 @@
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x8CB" flags="0x0">
   <title>AsdOffTimeWarm</title>
-  <description>ASD and fuel pump shut-off (AsdRelayControl): main-loop passes (Count3s:MainLoopCounter as a word, about 12 ms each) since reset, the first cam/crank sync or the engine start before ControlFlags943 bits 3-4 may be set (relays off), with coolant at or above 15 °C; without crank signal this is the key-on prime time $ABB2</description>
+  <description>ASD and fuel pump shut-off (AsdRelayControl): main-loop passes (Count3s:MainLoopCounter as a word, about 12.5 ms each) since reset, the first cam/crank sync or the engine start before ControlFlags943 bits 3-4 may be set (relays off), with coolant at or above 15 °C; without crank signal this is the key-on prime time $ABB2</description>
   <CATEGORYMEM index="0" category="8" />
   <EMBEDDEDDATA mmedaddress="0xABB2" mmedelementsizebits="16" mmedtypeflags="0x00" />
   <units />
@@ -36225,7 +36225,7 @@
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x8CD" flags="0x0">
   <title>AsdOffRefCountRunning</title>
-  <description>As AsdOffRefCount (RefHalfWraps, 31.25 ms each) once the engine has run (ControlFlagsC33 bit 5) and the battery is at or above 11.0 V $ABB6</description>
+  <description>As AsdOffRefCount (RefHalfWraps, 32.77 ms each) once the engine has run (ControlFlagsC33 bit 5) and the battery is at or above 11.0 V $ABB6</description>
   <CATEGORYMEM index="0" category="8" />
   <EMBEDDEDDATA mmedaddress="0xABB6" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
@@ -36237,7 +36237,7 @@
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x8CE" flags="0x0">
   <title>AsdOffRefCount</title>
-  <description>ASD and fuel pump shut-off: RefHalfWraps (TCNT half-wraps of 31.25 ms since the last reference, see PeriodChangeTrack) at or above which AsdRelayControl sets ControlFlags943 bits 3-4 (relays off), with the battery at or above 11.0 V or warm $ABB7</description>
+  <description>ASD and fuel pump shut-off: RefHalfWraps (TCNT half-wraps of 32.77 ms since the last reference, see PeriodChangeTrack) at or above which AsdRelayControl sets ControlFlags943 bits 3-4 (relays off), with the battery at or above 11.0 V or warm $ABB7</description>
   <CATEGORYMEM index="0" category="8" />
   <EMBEDDEDDATA mmedaddress="0xABB7" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
@@ -36249,7 +36249,7 @@
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x8CF" flags="0x0">
   <title>AsdOffRefCountColdLowVolts</title>
-  <description>As AsdOffRefCount (RefHalfWraps, 31.25 ms each) cold with the battery below 11.0 V $ABB8</description>
+  <description>As AsdOffRefCount (RefHalfWraps, 32.77 ms each) cold with the battery below 11.0 V $ABB8</description>
   <CATEGORYMEM index="0" category="8" />
   <EMBEDDEDDATA mmedaddress="0xABB8" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />

@@ -9816,7 +9816,7 @@ L38B12:
 ; first returns without a change during the listed actuator tests and while MonTaskC holds the
 ; relay (LdpFlags3 bit 3), answers diagnostic command $18, and keeps the relays on while
 ; CamFaultTimer counts down (Options032B bit 6, FaultSet01 bit 1). Otherwise it sets both bits
-; (relays off) when RefHalfWraps has reached AsdOffRefCount* (time without a crank reference, 31.25
+; (relays off) when RefHalfWraps has reached AsdOffRefCount* (time without a crank reference, 32.77
 ; ms steps; the Running value once ControlFlagsC33 bit 5 is set, the ColdLowVolts value cold below
 ; 11.0 V) and the main-loop pass count Count3s:MainLoopCounter has reached AsdOffTimeWarm or
 ; AsdOffTimeCold (coolant below 15 °C); else it clears them. The count restarts at reset, at the first

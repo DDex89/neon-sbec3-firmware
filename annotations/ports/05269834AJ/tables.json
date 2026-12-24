@@ -12419,7 +12419,7 @@
   },
   "ABB2": {
    "name": "AsdOffTimeWarm",
-   "desc": "ASD and fuel pump shut-off (AsdRelayControl): main-loop passes (Count3s:MainLoopCounter as a word, about 12 ms each) since reset, the first cam/crank sync or the engine start before ControlFlags943 bits 3-4 may be set (relays off), with coolant at or above 15 °C; without crank signal this is the key-on prime time",
+   "desc": "ASD and fuel pump shut-off (AsdRelayControl): main-loop passes (Count3s:MainLoopCounter as a word, about 12.5 ms each) since reset, the first cam/crank sync or the engine start before ControlFlags943 bits 3-4 may be set (relays off), with coolant at or above 15 °C; without crank signal this is the key-on prime time",
    "category": "Startup",
    "size": 2
   },
@@ -12431,19 +12431,19 @@
   },
   "ABB6": {
    "name": "AsdOffRefCountRunning",
-   "desc": "As AsdOffRefCount (RefHalfWraps, 31.25 ms each) once the engine has run (ControlFlagsC33 bit 5) and the battery is at or above 11.0 V",
+   "desc": "As AsdOffRefCount (RefHalfWraps, 32.77 ms each) once the engine has run (ControlFlagsC33 bit 5) and the battery is at or above 11.0 V",
    "category": "Startup",
    "size": 1
   },
   "ABB7": {
    "name": "AsdOffRefCount",
-   "desc": "ASD and fuel pump shut-off: RefHalfWraps (TCNT half-wraps of 31.25 ms since the last reference, see PeriodChangeTrack) at or above which AsdRelayControl sets ControlFlags943 bits 3-4 (relays off), with the battery at or above 11.0 V or warm",
+   "desc": "ASD and fuel pump shut-off: RefHalfWraps (TCNT half-wraps of 32.77 ms since the last reference, see PeriodChangeTrack) at or above which AsdRelayControl sets ControlFlags943 bits 3-4 (relays off), with the battery at or above 11.0 V or warm",
    "category": "Startup",
    "size": 1
   },
   "ABB8": {
    "name": "AsdOffRefCountColdLowVolts",
-   "desc": "As AsdOffRefCount (RefHalfWraps, 31.25 ms each) cold with the battery below 11.0 V",
+   "desc": "As AsdOffRefCount (RefHalfWraps, 32.77 ms each) cold with the battery below 11.0 V",
    "category": "Startup",
    "size": 1
   },

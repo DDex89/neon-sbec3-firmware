@@ -14,9 +14,9 @@ The other families have the same structure at other addresses (stage 5).
 | Item | Setting | Result |
 |---|---|---|
 | Stack, Z, extension registers | SK = ZK = $F, SP = $8FFE, IZ = $8000, EK = 0 | Z = $F8000 (RAM start); extended addresses read bank 0 (calibration) |
-| Clock | SYNCR = $7F80 | 512 x the reference. 16.000 MHz according to the serial rates and rpm constants ([reasons](fcc-crosscheck.md#the-system-clock-is-16000-mhz-not-16777-mhz)); times on this page were calculated for 16.777 MHz and are really 4.9 % longer |
+| Clock | SYNCR = $7F80 | 512 x the reference: 16.000 MHz (31.25 kHz reference) according to the serial rates and rpm constants ([reasons](fcc-crosscheck.md#the-system-clock-is-16000-mhz-not-16777-mhz)); not yet measured on a board. Times on this page use 16.000 MHz since 2026-12-24 (they used 16.777 MHz before) |
 | Internal SRAM | RAMBAH/RAMBAL = $FF8000 | 4 KB at $F8000-$F8FFF |
-| Periodic interrupt | PITR = 7, PICR = $0338 | every 7 x 4 / 32768 s = 0.854 ms, level 3, vector $38 |
+| Periodic interrupt | PITR = 7, PICR = $0338 | every 7 x 4 / 31250 s = 0.896 ms, level 3, vector $38 |
 | Software watchdog | SYPCR = $94 | serviced by `KickWatchdogs` |
 | Chip selects | CSBOOT, CS0: base 0, 256 KB; CS2: base $F9000, 2 KB | flash; one external device at $F9000-$F97FF |
 | GPT | ICR = $B340 | level 3, vectors $40-$4B; the pulse accumulator input is the adjusted channel |
@@ -90,7 +90,7 @@ chip too.
 
 | Vector | Handler | Function |
 |---|---|---|
-| $38 | `Isr_PIT` ($08344) | 0.854 ms time base, fast scheduler (below) |
+| $38 | `Isr_PIT` ($08344) | 0.896 ms time base, fast scheduler (below) |
 | $40 | `Isr_GPT_PAI` ($0AAEA) | pulse accumulator input: camshaft signal; the first edge sets `CrankSyncFlags` = $84 (synchronised) and `DriveFlags` bit 2 |
 | $41 | `Isr_GPT_IC1` ($0A02E) | input capture 1: crankshaft reference signal (`RefPeriod`, `EngineRpm`, fuel and spark events) |
 | $42 | `Isr_GPT_IC2` ($0ACD2) | input capture 2: starts a period measurement and enables IC1; IC1 rejects a pulse shorter than $10 counts after TIC2, so IC2 probably sees the other edge of the crank signal |
@@ -112,22 +112,22 @@ per source in `UnexpectedIrqFlags` ($00,Z) and saves two words of the interrupte
 
 ## Fast scheduler: the PIT interrupt
 
-`Isr_PIT` runs every 0.854 ms. Unless `O2HeaterSample` ($0550,Z) is set it increments `PitTickCounter` and
+`Isr_PIT` runs every 0.896 ms. Unless `O2HeaterSample` ($0550,Z) is set it increments `PitTickCounter` and
 `LoopTickCounter` and then picks work by the low bits of `PitTickCounter`:
 
 | Ticks | Period | Work |
 |---|---|---|
-| odd | 1.71 ms | `HighRpmTimerPit`, `SciPitService`; `MtvTiming` and `TuneValve2Control` if calibration bits $0335.5 / $0335.7 are set |
-| 2 mod 4 | 3.42 ms | starts an ADC conversion sequence (ADCTL1 = $24), then `ChargeControl2` or `ChargeControl` (calibration bit $0338.1) |
-| 4 mod 8 | 6.84 ms | `IacStepperDrive` |
-| 0 mod 8 | 6.84 ms | nothing |
+| odd | 1.79 ms | `HighRpmTimerPit`, `SciPitService`; `MtvTiming` and `TuneValve2Control` if calibration bits $0335.5 / $0335.7 are set |
+| 2 mod 4 | 3.58 ms | starts an ADC conversion sequence (ADCTL1 = $24), then `ChargeControl2` or `ChargeControl` (calibration bit $0338.1) |
+| 4 mod 8 | 7.17 ms | `IacStepperDrive` |
+| 0 mod 8 | 7.17 ms | nothing |
 
 After that, on every tick: `FanPwmOutputCheck` if calibration bit $0334.4 is set, a counter for `FieldPwmCounter` ($0DC0,Z), and
-every 24 ticks (20.5 ms) `CcdTransmit` or `PciPitTick`, chosen by calibration bit $032E.2.
+every 24 ticks (21.5 ms) `CcdTransmit` or `PciPitTick`, chosen by calibration bit $032E.2.
 
 ## Background scheduler: the main loop
 
-`MainLoop` ($0DC36) makes one pass every 14 PIT ticks, about 12.0 ms:
+`MainLoop` ($0DC36) makes one pass every 14 PIT ticks, about 12.5 ms:
 
 1. 33 routines on every pass, starting with `KickWatchdogs` and `MainLoopCounters`.
 2. One group of routines chosen by the lowest set bit of `MainLoopCounter`, the same scheme as in
@@ -135,12 +135,12 @@ every 24 ticks (20.5 ms) `CcdTransmit` or `PciPitTick`, chosen by calibration bi
 
    | Lowest set bit | Period | Routines |
    |---|---|---|
-   | 0 | 2 passes, 24 ms | 9 (`SkimEepromSave` ... `PwmC18CircuitCheck`) |
-   | 1 | 4 passes, 48 ms | 3 (`ChargeDeficitCalc`, `BatteryVoltsUpdate`, `AsdRelayCheck`) |
-   | 2 | 8 passes, 96 ms | 13 (`SecurityState` ... `LimitReasonCode`) |
-   | 3 | 16 passes, 191 ms | 5 (`PciLinkCheck` ... `WotLeanMonitor`) |
-   | 4 | 32 passes, 383 ms | 5 (`KnockLearnDecayStep` ... `BusTempFlag`) |
-   | 5 | 64 passes, 766 ms | 2 (`FlexFaultReport`, `FuelSenderMonitor`) |
+   | 0 | 2 passes, 25 ms | 9 (`SkimEepromSave` ... `PwmC18CircuitCheck`) |
+   | 1 | 4 passes, 50 ms | 3 (`ChargeDeficitCalc`, `BatteryVoltsUpdate`, `AsdRelayCheck`) |
+   | 2 | 8 passes, 100 ms | 13 (`SecurityState` ... `LimitReasonCode`) |
+   | 3 | 16 passes, 201 ms | 5 (`PciLinkCheck` ... `WotLeanMonitor`) |
+   | 4 | 32 passes, 401 ms | 5 (`KnockLearnDecayStep` ... `BusTempFlag`) |
+   | 5 | 64 passes, 803 ms | 2 (`FlexFaultReport`, `FuelSenderMonitor`) |
    | 6 | 128 passes, 1.5 s | none |
    | 7 | 256 passes, 3.1 s | 6 (`SriMileageStore` ... `BusStatusByte`) |
 
@@ -149,8 +149,8 @@ every 24 ticks (20.5 ms) `CcdTransmit` or `PciPitTick`, chosen by calibration bi
 4. `CheckPowerDown`, then wait until `LoopTickCounter` reaches 14, calling `MeasureLoopTime`
    meanwhile; clear the counter and start again.
 
-`MainLoopCounters` also keeps slower time bases: `Count3s` (every 256 passes) and `Count191ms`
-(every 16 passes), both saturating at $FF, and `MainLoopPhaseMask` ($0C3B,Z). Bit n of
+`MainLoopCounters` also keeps slower time bases: `Count3s` (every 256 passes, 3.2 s) and `Count191ms`
+(every 16 passes, 201 ms; the names keep the times at 16.777 MHz), both saturating at $FF, and `MainLoopPhaseMask` ($0C3B,Z). Bit n of
 `MainLoopPhaseMask` is set once every 2^(n+1) passes; 127 instructions test it with
 `BRCLR MainLoopPhaseMask,Z,#mask,...` to run part of a routine at a lower rate.
 

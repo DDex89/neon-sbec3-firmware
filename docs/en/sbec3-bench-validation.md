@@ -97,7 +97,12 @@ GPT divide-by-16 setting for all 256 starting values of TMSK2,
 for 3,072 CPU16 cases. With a 32.768 kHz reference and a locked PLL,
 the calculated system clock is 16.777216 MHz, one TCNT count is
 0.953674 µs, and the counter wraps every 62.5 ms. Use the measured
-timebase for the identified board.
+timebase for the identified board. *Update 2026-12-24:* the SCI rates,
+the rpm constant and the misfire segment dividend only fit a 31.25 kHz
+reference, so 16.000 MHz, one TCNT count 1.000 µs and a wrap every
+65.5 ms ([fcc-crosscheck.md](fcc-crosscheck.md#the-system-clock-is-16000-mhz-not-16777-mhz));
+the model tools use 16.000 MHz since then. One measurement on the board
+(an SCI bit time is enough) still settles it.
 
 **S02 A/B evidence identity reconciliation (2026-12-05).** The linked ReCore audit (blob `8633fe52530456c77bf66df0ba9522ee24d489ba`) identifies four images: 04887050, 04887051, 05293013AC and 05293014AC. The current stock catalogue lists a fifth A/B image, 05269854, whose separately published [GPT-TIMING-01](../catalogue/05269854.md#gpt-clock-and-selected-tcnt-path-timing) provides selected divider evidence. Thus all five currently catalogued A/B identities have a documentary reference for the nominal divider, but the original four-image audit is not a five-image audit. This reconciliation adds no execution cases and does not establish physical clock frequency or broader synchronization coverage.
 
@@ -272,10 +277,11 @@ Reuse the [FCC nominal timebase record](https://github.com/DDex89/ECU-Test-Bench
 
 The SBEC3 nominal angular increment is 52.3162841796875% smaller (ratio FCC/SBEC3 2.097152). This is quantization arithmetic only, not measured synchronization accuracy or a claim about actual engine operation, startup transitions, C–G clock applicability, or physical qualification. No new execution.
 
-## Pre-bench model expectations (2026-12-23)
+## Pre-bench model expectations (2026-12-23, model at 16.000 MHz since 2026-12-24)
 
 Expected values from the full-firmware CPU16 model (Reset, main loop, PIT and GPT interrupts, CPU16RM
-instruction timing with one flash/CS2 wait state, `tools/cpu16_timing.py`) on the vendored
+instruction timing with one flash/CS2 wait state, `tools/cpu16_timing.py`, system clock 16.000 MHz:
+1.000 us per TCNT count; the figures were rerun on 2026-12-24 after the clock was corrected from 16.777 MHz) on the vendored
 NEON_420A_CANDIDATE_01 crank/cam pattern, for 04887050 and 05293013AC. They are model observations for
 the stated inputs, not bounds; each scenario says what the bench can observe without a trace. Stock
 firmware, no writes, unless the row says otherwise. Generated tables:
@@ -284,16 +290,16 @@ firmware, no writes, unless the row says otherwise. Generated tables:
 
 | # | Scenario | Stimulus | Observe | Model expectation |
 |---|---|---|---|---|
-| B1 | Coil edge timing (checks the timing model and the spark arithmetic) | Pattern at constant 800, 3000, 6000, 7200 rpm; stock inputs (closed throttle), then part throttle (TPS about 2 V, MAP about 2.9 V) | Both coil outputs (logic level) and the crank signal on one timebase; SparkAdvanceD11 by SCI $26 (04887050: `26 0F 86 12`, 05293013AC: `26 0F 86 20`), signed half degrees | Falling edge = TDC - (D11 / 2 + 60 GPT counts = 57.2 us at that speed), within -0.13..+0.07 degrees; OC3 at the profile TDC 0/360, OC4 at 180/540; four falling edges per 720 degrees; dwell 4.053 ms (rise to fall) |
-| B2 | Speed ramps | 1500 to 6000 rpm and back over 20 cycles, 800 to 7200 rpm | As B1 | Spark up to 2.3-3.2 degrees late while accelerating, up to 2.2 degrees early while slowing down (angle converted with the last reference period); dwell 3.2-5.7 ms |
-| B3 | High-speed sync | 6800 and 7200 rpm for at least 30 s | CrankSyncFlags bit 7 by $26 (04887050 `26 0F 83 A1`, 05293013AC `26 0F 83 BB`), stored faults, missing coil edges | No sync loss, no cam/crank fault, no missing edge: the IC1 service chain keeps at least 276 us before the next reference at 7200 rpm; no IC1 overrun after sync in the model |
-| B4 | Sync acquisition | Start of cranking from stop, 200 rpm then 800 rpm | Time from the first crank edge to the first coil edge | Not timed by the model in this form; during acquisition the IP 7 window of CalcEngineRpm's stopped path lasts up to 629-658 us and the IC1 handler up to 831-841 us (irq-timing.md) |
+| B1 | Coil edge timing (checks the timing model and the spark arithmetic) | Pattern at constant 800, 3000, 6000, 7200 rpm; stock inputs (closed throttle), then part throttle (TPS about 2 V, MAP about 2.9 V) | Both coil outputs (logic level) and the crank signal on one timebase; SparkAdvanceD11 by SCI $26 (04887050: `26 0F 86 12`, 05293013AC: `26 0F 86 20`), signed half degrees | Falling edge = TDC - (D11 / 2 + 60 GPT counts = 60 us at that speed), within -0.12..+0.06 degrees; OC3 at the profile TDC 0/360, OC4 at 180/540; four falling edges per 720 degrees; dwell 4.250 ms (rise to fall) |
+| B2 | Speed ramps | 1500 to 6000 rpm and back over 20 cycles, 800 to 7200 rpm | As B1 | Spark up to 3.4 degrees late while accelerating, up to 2.4 degrees early while slowing down (angle converted with the last reference period); dwell 3.3-6.0 ms |
+| B3 | High-speed sync | 6800 and 7200 rpm for at least 30 s | CrankSyncFlags bit 7 by $26 (04887050 `26 0F 83 A1`, 05293013AC `26 0F 83 BB`), stored faults, missing coil edges | No sync loss, no cam/crank fault, no missing edge: the IC1 service chain keeps at least 262 us before the next reference at 7200 rpm; no IC1 overrun after sync in the model |
+| B4 | Sync acquisition | Start of cranking from stop, 200 rpm then 800 rpm | Time from the first crank edge to the first coil edge | Not timed by the model in this form; during acquisition the IP 7 window of CalcEngineRpm's stopped path lasts up to 660-692 us and the IC1 handler up to 867-880 us (irq-timing.md) |
 | B5 | Candidate RAM polling (option 2 step 2) | During B1-B4 and after scan-tool modes | $F85F2..$F85FF by $26 | $00 after Reset, no write in any model run |
 | B6 | Stack watermark (option 2 step 3; diagnostic writes, only with the owner's approval) | Fill below the deepest expected SP, run B1-B4, read back | Lowest overwritten byte | Model lowest SP $F87AC (82 bytes below $F87FE); static envelope 138/140 bytes ($F8774/$F8772). The PIT tail at IP 0 is excluded by the stock IacChargeStep (y = 0); with a nonzero step the model reached a second nested PIT (pit-tail.md), the 202/204-byte case |
-| B7 | Edited-calibration cases (needs a modified image: owner's approval first) | PartThrottleSpark and WotSpark at $7F; PT at $80 | As B1 | 63.5 degrees with the B1 relation up to 3000 rpm; at 800 rpm dwell cut to 0.84-1.73 ms; at 6000 rpm a second pulse of about 6 us about 1 degree after each spark; at 7200 rpm 2.5-3.9 degrees late; PT $80 gives the lower clamp (sign extension in CalcSpark) |
+| B7 | Edited-calibration cases (needs a modified image: owner's approval first) | PartThrottleSpark and WotSpark at $7F; PT at $80 | As B1 | 63.5 degrees with the B1 relation up to 3000 rpm; at 800 rpm dwell cut to 0.88-1.72 ms; at 6000 rpm a second pulse of about 6 us up to 1.8 degrees after each spark; at 7200 rpm 2.9-6.0 degrees late (the stock scheduler keeps the spark on time up to about 56 degrees at 7200 rpm, spark-events.md); PT $80 gives the lower clamp (sign extension in CalcSpark) |
 
 B1 is the first check of the timing model itself: if the measured edges keep the B1 relation, the
-spark arithmetic and the GPT clock (0.953674 us per count) are confirmed on the board; an offset
+spark arithmetic and the GPT clock (1.000 us per count at 16.000 MHz) are confirmed on the board; an offset
 that grows with speed points to the lead or the clock, a constant offset to the TDC of the pattern.
 IC1 handler durations, masked windows and stack depth need a read-only trace or the watermark;
 external edges alone do not show them.

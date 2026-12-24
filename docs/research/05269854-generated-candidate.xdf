@@ -18734,7 +18734,7 @@
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x3FD" flags="0x0">
   <title>AsdOffTimeWarm</title>
-  <description>ASD and fuel pump shut-off (AsdRelayControl): main-loop passes (Count3s:MainLoopCounter as a word, about 12 ms each) since reset, the first cam/crank sync or the engine start before ControlFlags943 bits 3-4 may be set (relays off), with coolant at or above 15 °C; without crank signal this is the key-on prime time $51D6</description>
+  <description>ASD and fuel pump shut-off (AsdRelayControl): main-loop passes (Count3s:MainLoopCounter as a word, about 12.5 ms each) since reset, the first cam/crank sync or the engine start before ControlFlags943 bits 3-4 may be set (relays off), with coolant at or above 15 °C; without crank signal this is the key-on prime time $51D6</description>
   <CATEGORYMEM index="0" category="8" />
   <EMBEDDEDDATA mmedaddress="0x51D6" mmedelementsizebits="16" mmedtypeflags="0x00" />
   <units />

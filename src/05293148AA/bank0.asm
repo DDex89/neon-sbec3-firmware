@@ -25898,13 +25898,13 @@ CylinderCount:
         dc.b    $04                                      ; Number of cylinders (4): the cylinder index CylinderIndex counts up to it and the per-event code uses it
         dc.b    $00,$0E
 AsdOffTimeWarm:
-        dc.b    $00,$3A                                  ; ASD and fuel pump shut-off (AsdRelayControl): main-loop passes (Count3s:MainLoopCounter as a word, about 12 ms each) since reset, the first cam/crank sync or the engine start before ControlFlags943 bits 3-4 may be set (relays off), with coolant at or above 15 °C; without crank signal this is the key-on prime time
+        dc.b    $00,$3A                                  ; ASD and fuel pump shut-off (AsdRelayControl): main-loop passes (Count3s:MainLoopCounter as a word, about 12.5 ms each) since reset, the first cam/crank sync or the engine start before ControlFlags943 bits 3-4 may be set (relays off), with coolant at or above 15 °C; without crank signal this is the key-on prime time
         dc.b    $00,$76
 AsdOffRefCountRunning:
-        dc.b    $10                                      ; As AsdOffRefCount (RefHalfWraps, 31.25 ms each) once the engine has run (ControlFlagsC33 bit 5) and the battery is at or above 11.0 V
+        dc.b    $10                                      ; As AsdOffRefCount (RefHalfWraps, 32.77 ms each) once the engine has run (ControlFlagsC33 bit 5) and the battery is at or above 11.0 V
         dc.b    $18
 AsdOffRefCountColdLowVolts:
-        dc.b    $45                                      ; As AsdOffRefCount (RefHalfWraps, 31.25 ms each) cold with the battery below 11.0 V
+        dc.b    $45                                      ; As AsdOffRefCount (RefHalfWraps, 32.77 ms each) cold with the battery below 11.0 V
 
 ;---------------------------------------------------------------------------------------------------
 ; EventTimingLimit ($FD53): 2D table, 2 points, unsigned

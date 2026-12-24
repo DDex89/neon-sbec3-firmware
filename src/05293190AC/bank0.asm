@@ -11856,7 +11856,7 @@ L08332:
 ; Isr_PIT ($08344)
 ; Vector $38
 ;
-; Periodic interrupt, every 0.854 ms. Increments PitTickCounter and LoopTickCounter (the main-loop
+; Periodic interrupt, every 0.896 ms. Increments PitTickCounter and LoopTickCounter (the main-loop
 ; pacing) and runs work selected by the low bits of PitTickCounter: odd ticks every 1.71 ms; ticks
 ; 2 mod 4 start the next ADC conversion sequence (ADCTL1 = $24); ticks 4 mod 8 call IacStepperDrive.
 ; Every 24 ticks (20.5 ms) CcdTransmit runs, or PciPitTick with Options032E bit 2. Every tick it also
@@ -14337,15 +14337,15 @@ RpmPeriodConstant:
 CylinderCount:
         dc.b    $04                                      ; Number of cylinders (4): the cylinder index CylinderIndex counts up to it and the per-event code uses it
 AsdOffTimeWarm:
-        dc.b    $00,$3A                                  ; ASD and fuel pump shut-off (AsdRelayControl): main-loop passes (Count3s:MainLoopCounter as a word, about 12 ms each) since reset, the first cam/crank sync or the engine start before ControlFlags943 bits 3-4 may be set (relays off), with coolant at or above 15 °C; without crank signal this is the key-on prime time
+        dc.b    $00,$3A                                  ; ASD and fuel pump shut-off (AsdRelayControl): main-loop passes (Count3s:MainLoopCounter as a word, about 12.5 ms each) since reset, the first cam/crank sync or the engine start before ControlFlags943 bits 3-4 may be set (relays off), with coolant at or above 15 °C; without crank signal this is the key-on prime time
 AsdOffTimeCold:
         dc.b    $00,$76                                  ; As AsdOffTimeWarm with colder coolant
 AsdOffRefCountRunning:
-        dc.b    $10                                      ; As AsdOffRefCount (RefHalfWraps, 31.25 ms each) once the engine has run (ControlFlagsC33 bit 5) and the battery is at or above 11.0 V
+        dc.b    $10                                      ; As AsdOffRefCount (RefHalfWraps, 32.77 ms each) once the engine has run (ControlFlagsC33 bit 5) and the battery is at or above 11.0 V
 AsdOffRefCount:
-        dc.b    $18                                      ; ASD and fuel pump shut-off: RefHalfWraps (TCNT half-wraps of 31.25 ms since the last reference, see PeriodChangeTrack) at or above which AsdRelayControl sets ControlFlags943 bits 3-4 (relays off), with the battery at or above 11.0 V or warm
+        dc.b    $18                                      ; ASD and fuel pump shut-off: RefHalfWraps (TCNT half-wraps of 32.77 ms since the last reference, see PeriodChangeTrack) at or above which AsdRelayControl sets ControlFlags943 bits 3-4 (relays off), with the battery at or above 11.0 V or warm
 AsdOffRefCountColdLowVolts:
-        dc.b    $45                                      ; As AsdOffRefCount (RefHalfWraps, 31.25 ms each) cold with the battery below 11.0 V
+        dc.b    $45                                      ; As AsdOffRefCount (RefHalfWraps, 32.77 ms each) cold with the battery below 11.0 V
 
 ;---------------------------------------------------------------------------------------------------
 ; EventTimingLimit ($ABBD): 2D table, 2 points, unsigned
@@ -15067,7 +15067,7 @@ L0C19E:
 ; Called from: Isr_GPT_IC3, Isr_GPT_IC4OC5, UnusedPeriodTrack, CamSignalCheck, CalcVehicleSpeed, CalcEngineRpm (8 calls)
 ;
 ; Extends a 16-bit TCNT period past one timer wrap. X points to a period record: $00,X counts TCNT
-; half-wraps (32768 counts, 31.25 ms) since the last edge, $01,X keeps the high byte of the period,
+; half-wraps (32768 counts, 32.77 ms) since the last edge, $01,X keeps the high byte of the period,
 ; $04,X holds the TCNT of the last edge; D = TCNT now. It subtracts the last edge time and, when the
 ; parity of the count disagrees with bit 15 of the difference, adds one to the count (saturating at
 ; 255); then raises $01,X to count / 2 if that is larger. A caller must come at least once per
@@ -15076,7 +15076,7 @@ L0C19E:
 ; high byte from RefHalfWraps on each reference (CrankPeriodDelta) and clears it, and Reset sets it
 ; to $FF (engine stopped).
 ; AsdRelayControl compares RefHalfWraps with AsdOffRefCount*, so those are times without a reference
-; in steps of 31.25 ms. Other records serve the vehicle speed and cam inputs. Unless Options032B
+; in steps of 32.77 ms. Other records serve the vehicle speed and cam inputs. Unless Options032B
 ; bit 7 is set, PeriodChangeTrack2 repeats the update on CrankPeriodWork for the crank record.
 ;---------------------------------------------------------------------------------------------------
 PeriodChangeTrack:
@@ -16766,7 +16766,7 @@ L0D022:
 ;
 ; Reset entry (vector 0). Sets SK = ZK = $F, SP = $8FFE, Z = $F8000 (RAM base), EK = 0 so that
 ; extended addresses read the calibration in bank 0. Then: SYNCR = $7F80 (16.78 MHz), SIMCR,
-; SRAM at $FF8000, PIT period 7 x 4 / 32768 Hz = 0.854 ms on level 3 vector $38, software watchdog
+; SRAM at $FF8000, PIT period 7 x 4 / 31250 Hz = 0.896 ms (16.000 MHz system clock) on level 3 vector $38, software watchdog
 ; (SYPCR = $94), chip selects (CSBOOT/CS0 = flash, CS2 = 2 KB external device at $F9000), ports E/F,
 ; GPT (ICR = $B340: level 3, vectors $40-$4B), counts the reset causes from RSR, one nibble each, into ResetCountsExtSw and ResetCountsHltPow, and
 ; continues with the module and RAM initialisation before entering MainLoop.
@@ -17718,7 +17718,7 @@ L0DC34:
 ;---------------------------------------------------------------------------------------------------
 ; MainLoop ($0DC36)
 ;
-; Background loop, one pass every 14 PIT ticks (about 12 ms). Each pass runs a fixed list of
+; Background loop, one pass every 14 PIT ticks (about 12.5 ms). Each pass runs a fixed list of
 ; routines, then one sub-loop group chosen by the lowest set bit of MainLoopCounter (group n runs
 ; every 2^(n+1) passes), then a second fixed list. It then waits for LoopTickCounter to reach $0E,
 ; calling MeasureLoopTime, clears the counter and starts again.

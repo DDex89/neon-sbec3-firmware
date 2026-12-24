@@ -86,9 +86,11 @@ cross-project documentation audit that stays there.
   2026-12-12 ([05269854-generated-xdf-candidate.md](docs/en/05269854-generated-xdf-candidate.md)).
   The 8 unit suggestions were applied the same day ([calibration.md](docs/en/calibration.md)). Still open for
   this image: TunerPro check of the candidate (owner).
-- [ ] System clock 16.000 MHz instead of 16.777 MHz (found 2026-12-24, [fcc-crosscheck.md](docs/en/fcc-crosscheck.md)): change `FSYS` and the PIT/TCNT model
-  in `crank_cam_fixture.py`, `irq_timing_survey.py`, `pit_tail_probe.py`, `spark_event_check.py`, regenerate their pages, and correct the times (31.25 ms, 0.854 ms, "about 12 ms")
-  in `annotations/routines.md` and `annotations/tables.json`. ReCore and the bench use the same assumption. One frequency measurement on a board (SCI bit time is enough) settles it.
+- [x] System clock 16.000 MHz instead of 16.777 MHz (found 2026-12-24, [fcc-crosscheck.md](docs/en/fcc-crosscheck.md)):
+  the model tools use 16.000 MHz (PIT period from the reference, system clock / 512); timing pages, stock scheduler
+  limits for calcheck, recorded relay timelines, pre-bench expectations, `annotations/routines.md` and
+  `annotations/tables.json` corrected the same day. Still open: one frequency measurement on a board (SCI bit time is
+  enough), and the bench (ECU-Test-Bench) uses the same assumption.
 - [ ] Validate the timing model on the bench (scenario B1): wait states, interrupt entry clocks and the GPT
   clock are assumptions until coil edges confirm them.
 

@@ -32,8 +32,16 @@ What follows:
 | Main loop pass (14 PIT periods) | 11.96 ms | 12.54 ms |
 | CPU time per degree of crank | — | 4.6 % less than in the timing tables |
 
-The frequency on the board has not been measured. The timing pages ([irq-timing.md](irq-timing.md), [pit-tail.md](pit-tail.md), [spark-events.md](spark-events.md)) and the default `--fsys` of
-`tools/crank_cam_fixture.py` still use 16.777 MHz. Angles and comparisons between images stay valid; times in microseconds of code run become 4.9 % longer, and margins at a given speed a little smaller.
+The frequency on the board has not been measured. Since 2026-12-24 the model uses 16.000 MHz: the default `--fsys` of
+`tools/crank_cam_fixture.py` (with the PIT period now taken from the reference, system clock / 512), `irq_timing_survey.py`,
+`pit_tail_probe.py` and `spark_event_check.py`; the timing pages ([irq-timing.md](irq-timing.md), [pit-tail.md](pit-tail.md),
+[spark-events.md](spark-events.md)), the stock scheduler limits used by `tools/calcheck.py`
+(`annotations/spark_scheduler_limits.json`), the recorded relay timelines of `crank_cam_fixture.py --relays` and the
+pre-bench expectations ([sbec3-bench-validation.md](sbec3-bench-validation.md)) were regenerated. What changed: times in
+microseconds of code run are 4.9 % longer, so margins at a given speed are a little smaller (IC1 capture margin at 7200 rpm
+262 instead of 276 us; the stock scheduler keeps the spark on time up to about 56 degrees at 7200 rpm instead of 60); the
+engine speed the code calculates now matches the crank (800 rpm instead of 763), so some operating points pick other map
+cells; the ASD shut-off times are 4.9 % longer. The recorded crank/cam lock and scenario verdicts did not change.
 
 ## Uneven crank tooth
 

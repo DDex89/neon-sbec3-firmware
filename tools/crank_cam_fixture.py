@@ -25,7 +25,8 @@ those enable), with a small model of the GPT, ADC and QSPI around the CPU16 inst
   taken at instruction boundaries when enabled and above the current IP, GPT in its priority
   order, then the PIT at the same level.
 - Time: every instruction costs 2 + 2 x its length in system clocks, an interrupt entry 16 and
-  the clock is --fsys (16.777216 MHz by default). This is a rough timing model; it is only used
+  the clock is --fsys (16.000 MHz by default: SYNCR $7F80 = 512 x a 31.25 kHz reference, from the
+  serial rates and rpm constants, docs/en/fcc-crosscheck.md; until 2026-12-24 16.777216 MHz). This is a rough timing model; it is only used
   so that the IC1 noise filter, which waits on TCNT, and the output compares see time pass.
   --timing rm uses tools/cpu16_timing.py instead (CPU16RM Table 6-36 cycles, program and operand
   accesses, one wait state on the flash and CS2, interrupt entry 22 clocks); the recorded results
@@ -96,6 +97,9 @@ R = dict(PORTGP=GPT + 0x07, OC1M=GPT + 0x08, OC1D=GPT + 0x09, TCNT=GPT + 0x0A, P
          CFORC=GPT + 0x24, ICR=GPT + 0x04)
 TDC_CYL = {0: 1, 180: 3, 360: 4, 540: 2}
 
+
+# System clock: 512 x a 31.25 kHz reference (docs/en/fcc-crosscheck.md). TCNT = FSYS / 16 = 1 us.
+FSYS = 16.0e6
 
 # Direct ADC channels (ReadAnalogInputs) and default sensor inputs, 8 bits for 0-5 V.
 ADC_DIRECT = ["MapRaw", "O2DownBank1Raw", "AcSensorRaw", "BatteryVolts", "O2UpBank1Raw", "O2UpBank2Raw",
@@ -556,12 +560,13 @@ class Bench(RawFrameCPU):
             self.pit_next = None if per is None else self.pit_next + per * ((new - self.pit_next) // per + 1)
 
     def pit_period(self):
-        """SIM periodic timer: PITM x 4 (x 512 with PTP) cycles of the 32.768 kHz reference;
-        None while PITM or the PICR level is zero."""
+        """SIM periodic timer: PITM x 4 (x 512 with PTP) cycles of the reference clock, in system
+        clocks; the reference is the system clock / 512 (SYNCR $7F80), whatever --fsys is. None while
+        PITM or the PICR level is zero."""
         pitr = (self.mem[0xFFA24] << 8) | self.mem[0xFFA25]
         if not pitr & 0xFF or not self.mem[0xFFA22] & 0x07:
             return None
-        return int(round((pitr & 0xFF) * 4 * (512 if pitr & 0x100 else 1) / 32768.0 * self.fsys))
+        return (pitr & 0xFF) * 4 * (512 if pitr & 0x100 else 1) * 512
 
     # ----- peripherals
     def rb(self, a):
@@ -1106,31 +1111,31 @@ RELAY_CASES = [("key-on, no cranking", 3.0, 200, 1, 0.0, {}, False),
                ("cranking 200 rpm at 0 deg C and 10.5 V, then stopped", 1.5, 200, 8, 4.0,
                 {"CoolantC": 0, "BatteryVolts": 0xA8}, False)]
 # Recorded change times in ms from power-on ("00" = both relays on, "18" = both off); per image,
-# so a result recorded for one image never stands for another
+# so a result recorded for one image never stands for another. Recorded at 16.000 MHz on 2026-12-24.
 RELAY_EXPECTED = {
-    "04887050": [[(22.9, "00"), (702.9, "18"), (3062.8, "00")],
-                 [(18.2, "00"), (1416.2, "18"), (3058.1, "00")],
-                 [(22.9, "00"), (702.9, "18"), (1562.9, "00"), (7042.8, "18")],
-                 [(22.9, "00"), (702.9, "18")],
-                 [(22.9, "00"), (702.9, "18"), (1032.9, "00"), (10764.7, "18")],
-                 [(22.9, "00"), (702.9, "18"), (1026.9, "00"), (33530.4, "18")],
-                 [(18.2, "00"), (1416.2, "18"), (1558.2, "00"), (8438.1, "18")]],
+    "04887050": [[(23.9, "00"), (735.9, "18"), (3063.9, "00")],
+                 [(19.0, "00"), (1485.0, "18"), (3059.0, "00")],
+                 [(23.9, "00"), (735.9, "18"), (1563.9, "00"), (7071.9, "18")],
+                 [(23.9, "00"), (735.9, "18")],
+                 [(23.9, "00"), (735.9, "18"), (1033.9, "00"), (10809.9, "18")],
+                 [(23.9, "00"), (735.9, "18"), (1027.9, "00"), (33551.9, "18")],
+                 [(19.0, "00"), (1485.0, "18"), (1559.0, "00"), (8547.0, "18")]],
     # 05269854: FLASH from ReCore references/05269854 (aef58a61...), run with that file path; uses
     # IMAGE_PROFILES["05269854"]
-    "05269854": [[(22.9, "00"), (702.9, "18"), (3062.9, "00")],
-                 [(18.2, "00"), (1416.1, "18"), (3058.1, "00")],
-                 [(22.9, "00"), (702.9, "18"), (1562.9, "00"), (7042.8, "18")],
-                 [(22.9, "00"), (702.9, "18")],
-                 [(22.9, "00"), (702.9, "18"), (1032.9, "00"), (10764.8, "18")],
-                 [(22.9, "00"), (702.9, "18"), (1026.9, "00"), (33530.5, "18")],
-                 [(18.2, "00"), (1416.1, "18"), (1558.1, "00"), (8438.0, "18")]],
-    "05293013AC": [[(23.4, "00"), (703.4, "18"), (3063.4, "00")],
-                   [(18.7, "00"), (1414.7, "18"), (3058.7, "00")],
-                   [(23.4, "00"), (703.4, "18"), (1563.4, "00"), (7043.4, "18")],
-                   [(23.4, "00"), (703.4, "18")],
-                   [(23.4, "00"), (703.4, "18"), (1033.4, "00"), (10763.3, "18")],
-                   [(23.4, "00"), (703.4, "18"), (1027.4, "00"), (33529.0, "18")],
-                   [(18.7, "00"), (1414.7, "18"), (1558.7, "00"), (8438.6, "18")]],
+    "05269854": [[(23.9, "00"), (735.9, "18"), (3063.9, "00")],
+                 [(18.9, "00"), (1484.9, "18"), (3058.9, "00")],
+                 [(23.9, "00"), (735.9, "18"), (1563.9, "00"), (7071.9, "18")],
+                 [(23.9, "00"), (735.9, "18")],
+                 [(23.9, "00"), (735.9, "18"), (1033.9, "00"), (10809.9, "18")],
+                 [(23.9, "00"), (735.9, "18"), (1027.9, "00"), (33551.9, "18")],
+                 [(18.9, "00"), (1484.9, "18"), (1558.9, "00"), (8546.9, "18")]],
+    "05293013AC": [[(24.5, "00"), (736.5, "18"), (3064.5, "00")],
+                   [(19.5, "00"), (1483.5, "18"), (3059.5, "00")],
+                   [(24.5, "00"), (736.5, "18"), (1564.5, "00"), (7072.5, "18")],
+                   [(24.5, "00"), (736.5, "18")],
+                   [(24.5, "00"), (736.5, "18"), (1034.5, "00"), (10810.5, "18")],
+                   [(24.5, "00"), (736.5, "18"), (1028.5, "00"), (33552.5, "18")],
+                   [(19.5, "00"), (1483.5, "18"), (1559.5, "00"), (8547.5, "18")]],
 }
 
 
@@ -1282,7 +1287,7 @@ def main():
     ap.add_argument("--inputs", default="",
                     help="sensor inputs as NAME=value (8-bit raw ADC, 0-255 for 0-5 V), comma separated; "
                          "names from ADC_DEFAULT, '*' for any other input")
-    ap.add_argument("--fsys", type=float, default=16.777216e6)
+    ap.add_argument("--fsys", type=float, default=FSYS, help="system clock in Hz (default 16.000 MHz)")
     ap.add_argument("--cost", type=float, default=1.0, help="scale of the instruction time model (timing sensitivity)")
     ap.add_argument("--timing", default="rough", choices=("rough", "rm"),
                     help="instruction time: rough (2 + 2 x length clocks, the recorded results) or rm (CPU16RM "

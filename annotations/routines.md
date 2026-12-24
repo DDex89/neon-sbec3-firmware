@@ -6,13 +6,13 @@ the routine in the generated source. Keep the notes short and factual; mark gues
 ## 0D08C Reset
 Reset entry (vector 0). Sets SK = ZK = $F, SP = $8FFE, Z = $F8000 (RAM base), EK = 0 so that
 extended addresses read the calibration in bank 0. Then: SYNCR = $7F80 (16.78 MHz), SIMCR,
-SRAM at $FF8000, PIT period 7 x 4 / 32768 Hz = 0.854 ms on level 3 vector $38, software watchdog
+SRAM at $FF8000, PIT period 7 x 4 / 31250 Hz = 0.896 ms (16.000 MHz system clock) on level 3 vector $38, software watchdog
 (SYPCR = $94), chip selects (CSBOOT/CS0 = flash, CS2 = 2 KB external device at $F9000), ports E/F,
 GPT (ICR = $B340: level 3, vectors $40-$4B), counts the reset causes from RSR, one nibble each, into ResetCountsExtSw and ResetCountsHltPow, and
 continues with the module and RAM initialisation before entering MainLoop.
 
 ## 0DC36 MainLoop
-Background loop, one pass every 14 PIT ticks (about 12 ms). Each pass runs a fixed list of
+Background loop, one pass every 14 PIT ticks (about 12.5 ms). Each pass runs a fixed list of
 routines, then one sub-loop group chosen by the lowest set bit of MainLoopCounter (group n runs
 every 2^(n+1) passes), then a second fixed list. It then waits for LoopTickCounter to reach $0E,
 calling MeasureLoopTime, clears the counter and starts again.
@@ -24,7 +24,7 @@ MainLoopPhaseMask a mask of the trailing one bits of the counter: bit n is set o
 2^(n+1) passes, so routines test it to run at a slower rate.
 
 ## 08344 Isr_PIT
-Periodic interrupt, every 0.854 ms. Increments PitTickCounter and LoopTickCounter (the main-loop
+Periodic interrupt, every 0.896 ms. Increments PitTickCounter and LoopTickCounter (the main-loop
 pacing) and runs work selected by the low bits of PitTickCounter: odd ticks every 1.71 ms; ticks
 2 mod 4 start the next ADC conversion sequence (ADCTL1 = $24); ticks 4 mod 8 call IacStepperDrive.
 Every 24 ticks (20.5 ms) CcdTransmit runs, or PciPitTick with Options032E bit 2. Every tick it also
@@ -156,7 +156,7 @@ applied (ControlFlags943 bit 7 clear).
 
 ## 0C1A8 PeriodChangeTrack
 Extends a 16-bit TCNT period past one timer wrap. X points to a period record: $00,X counts TCNT
-half-wraps (32768 counts, 31.25 ms) since the last edge, $01,X keeps the high byte of the period,
+half-wraps (32768 counts, 32.77 ms) since the last edge, $01,X keeps the high byte of the period,
 $04,X holds the TCNT of the last edge; D = TCNT now. It subtracts the last edge time and, when the
 parity of the count disagrees with bit 15 of the difference, adds one to the count (saturating at
 255); then raises $01,X to count / 2 if that is larger. A caller must come at least once per
@@ -165,7 +165,7 @@ byte), CrankAC0; CalcEngineRpm calls it every main-loop pass, Isr_GPT_IC1 derive
 high byte from RefHalfWraps on each reference (CrankPeriodDelta) and clears it, and Reset sets it
 to $FF (engine stopped).
 AsdRelayControl compares RefHalfWraps with AsdOffRefCount*, so those are times without a reference
-in steps of 31.25 ms. Other records serve the vehicle speed and cam inputs. Unless Options032B
+in steps of 32.77 ms. Other records serve the vehicle speed and cam inputs. Unless Options032B
 bit 7 is set, PeriodChangeTrack2 repeats the update on CrankPeriodWork for the crank record.
 
 ## 39000 AsdRelayControl
@@ -176,7 +176,7 @@ $E7 (only the two relays on, the key-on prime) and O2HeaterTest switches on only
 first returns without a change during the listed actuator tests and while MonTaskC holds the
 relay (LdpFlags3 bit 3), answers diagnostic command $18, and keeps the relays on while
 CamFaultTimer counts down (Options032B bit 6, FaultSet01 bit 1). Otherwise it sets both bits
-(relays off) when RefHalfWraps has reached AsdOffRefCount* (time without a crank reference, 31.25
+(relays off) when RefHalfWraps has reached AsdOffRefCount* (time without a crank reference, 32.77
 ms steps; the Running value once ControlFlagsC33 bit 5 is set, the ColdLowVolts value cold below
 11.0 V) and the main-loop pass count Count3s:MainLoopCounter has reached AsdOffTimeWarm or
 AsdOffTimeCold (coolant below 15 °C); else it clears them. The count restarts at reset, at the first

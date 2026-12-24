@@ -103,9 +103,9 @@ texts themselves.
   $FF to `ControlFlags943`/`944`, `Reset` writes $E7 so that only the two relays are on for the
   key-on prime, `O2HeaterTest` switches on only the ASD relay). The routine that sets them is renamed
   `AsdRelayControl` (was `RunModeSwitch`) and its constants `AsdOffTimeWarm`/`Cold` (main-loop
-  passes, `Count3s:MainLoopCounter` as a word, since reset, first sync or engine start: 0.7 s / 1.4 s
-  stock) and `AsdOffRefCount*` (`RefHalfWraps`, time without a crank reference in 31.25 ms steps:
-  0.5 / 0.75 / 2.2 s). `ControlFlagsC33` bit 5 is set after 1024 passes of engine turning, not three
+  passes, `Count3s:MainLoopCounter` as a word, since reset, first sync or engine start: 0.73 s / 1.48 s
+  stock at 16.000 MHz) and `AsdOffRefCount*` (`RefHalfWraps`, time without a crank reference in 32.77 ms steps:
+  0.52 / 0.79 / 2.26 s; the times were 4.6 % shorter at the 16.777 MHz assumed until 2026-12-24). `ControlFlagsC33` bit 5 is set after 1024 passes of engine turning, not three
   seconds after key-on. The same polarity holds for every bit of the two driver bytes (family C
   already reads its bits 7/6 as set = off). Checked in the code and rewritten with it: `ControlFlags943`
   bit 0 is the A/C clutch relay off (AcCutLogic sets it for a fault, the idle code's hold and high
