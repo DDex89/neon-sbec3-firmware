@@ -5,7 +5,7 @@ the routine in the generated source. Keep the notes short and factual; mark gues
 
 ## 0D08C Reset
 Reset entry (vector 0). Sets SK = ZK = $F, SP = $8FFE, Z = $F8000 (RAM base), EK = 0 so that
-extended addresses read the calibration in bank 0. Then: SYNCR = $7F80 (16.78 MHz), SIMCR,
+extended addresses read the calibration in bank 0. Then: SYNCR = $7F80 (512 x the reference: 16.000 MHz), SIMCR,
 SRAM at $FF8000, PIT period 7 x 4 / 31250 Hz = 0.896 ms (16.000 MHz system clock) on level 3 vector $38, software watchdog
 (SYPCR = $94), chip selects (CSBOOT/CS0 = flash, CS2 = 2 KB external device at $F9000), ports E/F,
 GPT (ICR = $B340: level 3, vectors $40-$4B), counts the reset causes from RSR, one nibble each, into ResetCountsExtSw and ResetCountsHltPow, and

@@ -100,6 +100,13 @@ cross-project documentation audit that stays there.
   copies of stock research in ECU-Test-Bench carry 16.777 MHz, and its copy of the relay profile is marked so.
 - [ ] Validate the timing model on the bench (scenario B1): wait states, interrupt entry clocks and the GPT
   clock are assumptions until coil edges confirm them.
+- [x] Errors of the FCC OEM Bugfix checked in the SBEC3 (2026-12-24, item "For the SBEC3 project" of the
+  neon-fcc-firmware TODO; [fcc-bugfix-crosscheck.md](docs/en/fcc-bugfix-crosscheck.md), `tools/fcc_bugfix_crosscheck.py`):
+  the knock retard race is there in all families (KnockLearn steps the slots down with LDAA/STAA E,X while KnockSample
+  in IC1 adds a step; 12 of 30 boundaries lose it in the model); the pending freeze frame of the leak detection record
+  stays on family A (the FCC error; off on 05269854); family B erases the frame of any fault (no compare for nine
+  records); 05269833AH erases at random (BEQ instead of BNE, repaired in AI). Scan tool `$14`, CCD `$A4` bit 7, the
+  idle start delay and the base register after service `$03` have no such error. Repairs go to the ReCore TODO.
 
 - [x] OBD names checked against what the code does (2026-12-23, owner request "find the meaning"): the
   mode 6 records are named by test in every image with mode 6 (ObdTidNNStatus/ObdTidNNResult, from the
