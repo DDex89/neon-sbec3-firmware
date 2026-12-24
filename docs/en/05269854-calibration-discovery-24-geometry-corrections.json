@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "about": "Corrections to the CAL-DISCOVERY-24 geometry manifest of 05269854 (05269854-calibration-discovery-24-geometry.json, which stays unchanged as recorded evidence). The manifest took each table's type flags from the XDF it was compared with; for the tables below that type was wrong, because the firmware reads them signed and their allowed range includes negative values. tools/research_xdf_geometry_05269854.py applies these corrections when it loads the manifest (see docs/en/05269854-generated-xdf-candidate.md).",
+  "manifestSha256": "5eb3fd7355cf55c90aade1cfc31db3e199dd9991855d007412b7fdc7780dbe7e",
+  "corrections": [
+    {
+      "table": "19F3",
+      "title": "HighSpeedSparkRpm",
+      "axis": "z",
+      "field": "typeFlags",
+      "from": 0,
+      "to": 1,
+      "date": "2026-12-24",
+      "reason": "read signed (SXT at $1BF88 via $060C) after an unsigned interpolation; the stock cell is 0, so either sign is allowed and the XDF must show negative values as negative",
+      "evidence": "annotations/xdf_limits.json auto 05269854 HighSpeedSparkRpm: signed, -128..127, same_sign"
+    },
+    {
+      "table": "1BA3",
+      "title": "SurgeJerkRetardOpen",
+      "axis": "z",
+      "field": "typeFlags",
+      "from": 0,
+      "to": 1,
+      "date": "2026-12-24",
+      "reason": "read signed (SXT at $1BF48 via $060D) after an unsigned interpolation; the stock cell is 0, so either sign is allowed and the XDF must show negative values as negative",
+      "evidence": "annotations/xdf_limits.json auto 05269854 SurgeJerkRetardOpen: signed, -128..127, same_sign"
+    },
+    {
+      "table": "1F92",
+      "title": "IacGearStepCoolantPNAtx",
+      "axis": "z",
+      "field": "typeFlags",
+      "from": 0,
+      "to": 1,
+      "date": "2026-12-24",
+      "reason": "read signed (SXT at $0B09C) after an unsigned interpolation; every stock cell is negative ($E9, $EE, $F2 = -23, -18, -14), which an unsigned display shows as 233, 238, 242",
+      "evidence": "annotations/xdf_limits.json auto 05269854 IacGearStepCoolantPNAtx: signed, -128..-1, same_sign"
+    }
+  ]
+}

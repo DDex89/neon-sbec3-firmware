@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-from research_xdf_geometry_05269854 import compare, observed, geometry
+from research_xdf_geometry_05269854 import compare, observed, geometry, load_manifest, CORRECTIONS
 
 BASE = Path(__file__).resolve().parents[1] / 'docs/en'
 TITLE = 'CondList2FF1'
@@ -120,10 +120,14 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('xdf', type=Path)
     p.add_argument('--manifest', type=Path, default=BASE/'05269854-calibration-discovery-24-geometry.json')
+    p.add_argument('--corrections', type=Path, default=CORRECTIONS,
+                   help='recorded corrections to the manifest (--no-corrections: the manifest as recorded)')
+    p.add_argument('--no-corrections', action='store_true')
     p.add_argument('--layout', type=Path, default=BASE/'05269854-calibration-discovery-21-layout.json')
     p.add_argument('--rom', type=Path, default=ROM)
     args = p.parse_args()
-    result = check(ET.parse(args.xdf).getroot(), json.loads(args.manifest.read_text(encoding='utf-8')), json.loads(args.layout.read_text(encoding='utf-8')),
+    manifest = load_manifest(args.manifest, None if args.no_corrections else args.corrections)
+    result = check(ET.parse(args.xdf).getroot(), manifest, json.loads(args.layout.read_text(encoding='utf-8')),
                    args.rom.read_bytes())
     print(json.dumps(result, indent=2))
     return 0 if result['pass'] else 1

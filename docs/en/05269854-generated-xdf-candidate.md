@@ -23,6 +23,52 @@ byte $01 and one entry, 4 bytes; now EventCorrStepsIdleFlare, together with Even
 -AcLoad, -Base and -Aux at $266D/$1148/$1166/$1176), and the generator gap (5 word-step lists and
 the 19 tables reached indirectly; the 19 still carry generic Tab2D_ names and unknown units).
 
+## Files, entry limits and checks (2026-12-24)
+
+Three XDFs exist for 05269854, each with its own role:
+
+| File | What it is | May it change? |
+|---|---|---|
+| [xdf/05269854.xdf](../../xdf/05269854.xdf) | the published definition, 37 entries, made by hand | no: pinned by SHA-256 |
+| [docs/research/05269854-curated-candidate.xdf](../research/05269854-curated-candidate.xdf) | the hand-curated research candidate, 45 tables | no: pinned by SHA-256 |
+| [docs/research/05269854-generated-candidate.xdf](../research/05269854-generated-candidate.xdf) | the generated candidate described above, 765 elements | yes: it must always be exactly what `tools/xdf.py` writes for this image |
+
+The generated candidate carries the entry limits of [xdf-limits.md](xdf-limits.md#05269854) since
+2026-12-24 (33 automatic limits plus the hand limits that apply by name), like the 11 generated XDFs
+([tunerpro.md](tunerpro.md#entry-limits)). After any change to the annotations or to `tools/xdf.py`,
+regenerate it:
+
+    python3 tools/build.py
+    python3 tools/xdf.py build/05269854.bin docs/research/05269854-generated-candidate.xdf
+    python3 tools/test_research_xdf_current_05269854.py
+
+**Manifest corrections.** The geometry manifest of discovery 24
+([05269854-calibration-discovery-24-geometry.json](05269854-calibration-discovery-24-geometry.json)) is
+recorded evidence and is never edited. It took each table's type flags (signed or unsigned) from the
+XDF it was compared with, and for three tables that type was wrong: the firmware reads them signed and
+their allowed range includes negative values (HighSpeedSparkRpm and SurgeJerkRetardOpen: stock cell 0,
+either sign allowed; IacGearStepCoolantPNAtx: stock cells $E9, $EE, $F2 = -23, -18, -14, which the old
+unsigned type showed as 233, 238, 242). These corrections are recorded in
+[05269854-calibration-discovery-24-geometry-corrections.json](05269854-calibration-discovery-24-geometry-corrections.json):
+each names the manifest (by SHA-256), the table, the field, the value it replaces, the reason and the
+evidence. The geometry tools apply them when they load the manifest (`--no-corrections` shows the
+manifest as recorded); a correction whose manifest or old value does not match is refused.
+
+**Checks.** `tools/test_research_xdf_current_05269854.py` (in CI, after `tools/build.py`) checks:
+
+1. the two pinned XDFs and the manifest are unchanged;
+2. the corrections belong to the manifest, and each corrected table is one that
+   `annotations/xdf_limits.json` says the firmware reads signed with a range that includes negative values;
+3. the generated candidate is byte for byte what `tools/xdf.py` writes now;
+4. the generated candidate passes the full research geometry check (corrected manifest), the structural
+   envelope check and `tools/xdfcheck.py` against `build/05269854.bin`.
+
+If it fails on point 3, the candidate is stale: regenerate it as above. The mutation tests
+`tools/test_research_xdf_full_geometry_05269854.py <xdf>` (30 rejection cases) and
+`tools/test_research_xdf_envelope_05269854.py <xdf>` still pass on the candidate.
+`tools/test_research_xdf_identity_05269854.py` is a historical record of 2026-12-12: it checks a
+generated candidate of that day which was never committed, so it does not run against today's files.
+
 Open before it can replace the published XDF:
 
 1. **Tables outside the manifest**: done 2026-12-22. The full-geometry check now declares the two

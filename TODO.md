@@ -80,14 +80,12 @@ cross-project documentation audit that stays there.
   calcheck; the 8 unit suggestions of its unit check (the same names as on A) are open for its port
   annotations. Owner decision 2026-12-24: items read signed are shown signed only when their range
   includes negative values (11 XDFs regenerated; [tunerpro.md](docs/en/tunerpro.md#display-of-items-read-signed-2026-12-24)).
-  Open: the generated research candidate of 05269854 regenerated with the limits passes xdfcheck (765
-  elements, 0 errors) and the envelope check, but its full-geometry check still fails on 3 tables whose
-  range needs a sign (HighSpeedSparkRpm, SurgeJerkRetardOpen: all stock cells 0; IacGearStepCoolantPNAtx:
-  all stock cells negative, shown as 2xx without the sign); the geometry manifest of discovery 24 records
-  their stock XDF type (unsigned). The candidate stays as committed until that is decided. Also open:
-  `tools/test_research_xdf_identity_05269854.py` checks a generated candidate of 2026-12-12 that was never
-  committed: besides its hash, its structure asserts (one extra table, 423/424 ledger entries) fail on
-  today's candidate, so replacing the hash with a reproduction check alone does not make it pass.
+  Done the same day (owner approval): manifest corrections for the 3 tables whose range needs a sign
+  (HighSpeedSparkRpm, SurgeJerkRetardOpen, IacGearStepCoolantPNAtx) next to the unchanged discovery-24
+  manifest; the generated candidate carries the limits and passes geometry, envelope and xdfcheck; new
+  `tools/test_research_xdf_current_05269854.py` in CI; the identity test is the historical record of
+  2026-12-12 ([05269854-generated-xdf-candidate.md](docs/en/05269854-generated-xdf-candidate.md)).
+  Still open for this image: TunerPro check of the candidate, and the 8 unit suggestions for its port annotations.
 - [ ] System clock 16.000 MHz instead of 16.777 MHz (found 2026-12-24, [fcc-crosscheck.md](docs/en/fcc-crosscheck.md)): change `FSYS` and the PIT/TCNT model
   in `crank_cam_fixture.py`, `irq_timing_survey.py`, `pit_tail_probe.py`, `spark_event_check.py`, regenerate their pages, and correct the times (31.25 ms, 0.854 ms, "about 12 ms")
   in `annotations/routines.md` and `annotations/tables.json`. ReCore and the bench use the same assumption. One frequency measurement on a board (SCI bit time is enough) settles it.

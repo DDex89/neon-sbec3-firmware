@@ -1,8 +1,15 @@
+"""Historical record (2026-12-12): identity-model regression of the 05269854 XDFs as they stood that day.
+
+It pins the SHA-256 of a generated candidate of 2026-12-12 that was never committed, and its structure checks
+(one extra table, 423/424 ledger entries) describe that candidate, so it no longer runs against the files in
+this repository and is kept only as the record of that review. For the current state use
+tools/test_research_xdf_current_05269854.py (docs/en/05269854-generated-xdf-candidate.md, "Checks").
+"""
 import argparse, json, hashlib, re, random
 import copy
 from pathlib import Path
 from xml.etree import ElementTree as ET
-parser=argparse.ArgumentParser(description="Read-only XDF identity-model regression; does not emit or modify XDF.")
+parser=argparse.ArgumentParser(description="Historical (2026-12-12) read-only XDF identity-model regression; see the module docstring.")
 for name in ("canonical", "curated", "generated", "geometry"):
     parser.add_argument(name, type=Path)
 args=parser.parse_args()

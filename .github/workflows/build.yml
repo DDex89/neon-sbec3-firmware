@@ -18,6 +18,8 @@ jobs:
         run: python3 -c "import glob, xml.etree.ElementTree as ET; [ET.parse(f) for f in glob.glob('xdf/*.xdf')]; print(len(glob.glob('xdf/*.xdf')), 'XDF files OK')"
       - name: Verify reviewed stock option bits in six family A/B/C XDFs
         run: python3 tools/stock_xdf_options.py --check
+      - name: 05269854 research XDFs (pins, corrections, generated candidate)
+        run: python3 tools/test_research_xdf_current_05269854.py
       - name: P-code blocking table up to date
         run: python3 tools/obd_pcode_blocking.py --check
       - name: OBD services survey up to date

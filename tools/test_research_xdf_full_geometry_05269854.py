@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from xml.etree import ElementTree as ET
 from research_xdf_full_geometry_05269854 import BASE, ROM, SPECIALS, TITLE, check
+from research_xdf_geometry_05269854 import load_manifest
 
 
 def main():
@@ -12,7 +13,7 @@ def main():
     p.add_argument('xdf', type=Path)
     args = p.parse_args()
     root = ET.parse(args.xdf).getroot()
-    tables = json.loads((BASE/'05269854-calibration-discovery-24-geometry.json').read_text(encoding='utf-8'))
+    tables = load_manifest()  # the recorded manifest with its recorded corrections
     layout = json.loads((BASE/'05269854-calibration-discovery-21-layout.json').read_text(encoding='utf-8'))
     positive = check(root, tables, layout)
     assert positive['pass'] and not positive['ordinary']['pass']

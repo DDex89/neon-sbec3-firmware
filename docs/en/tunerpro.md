@@ -92,11 +92,11 @@ the reason and the code that sets it. TunerPro only guards its own editor: check
 the stock scheduler).
 
 Most limits come from `tools/xdf_limits.py`, which follows the code that reads each table and constant
-([xdf-limits.md](xdf-limits.md); all 11 generated XDFs. For 05269854 the limits are computed as well and
-`tools/calcheck.py` checks an edited 05269854 image against them, but neither the published hand-made
-`xdf/05269854.xdf` (pinned by the research checks) nor the generated research candidate carries them yet
-(three of its tables need a signed display, which its geometry check does not accept; TODO.md);
-of the published entries PartThrottleSpark, RevLimit and RevLimitAlt are limited):
+([xdf-limits.md](xdf-limits.md); all 11 generated XDFs. For 05269854 the generated research candidate
+carries them since 2026-12-24 and `tools/calcheck.py` checks an edited 05269854 image against them; the
+published hand-made `xdf/05269854.xdf` is pinned by the research checks and does not, though of its
+entries PartThrottleSpark, RevLimit and RevLimitAlt are limited
+([05269854-generated-xdf-candidate.md](05269854-generated-xdf-candidate.md#files-entry-limits-and-checks-2026-12-24))):
 
 - read as a signed byte (SXT, signed branches, signed overflow tests): the XDF shows it signed. Example:
   `IacCoastOffsetDown` is stored as $F0 and used as -16, which the XDF showed as 240;
