@@ -18,16 +18,16 @@ every 2^(n+1) passes), then a second fixed list. It then waits for LoopTickCount
 calling MeasureLoopTime, clears the counter and starts again.
 
 ## 0C000 MainLoopCounters
-Increments MainLoopCounter. Every 256 passes (3.06 s) increments the saturating Count3s and, while
-the engine turns, copies it to RunTime and counts FlexLearnStartCoolantValue down to zero; every 16 passes (191 ms) increments the saturating Count191ms. Stores in
+Increments MainLoopCounter. Every 256 passes (3.21 s) increments the saturating Count3s and, while
+the engine turns, copies it to RunTime and counts FlexLearnStartCoolantValue down to zero; every 16 passes (201 ms) increments the saturating Count191ms. Stores in
 MainLoopPhaseMask a mask of the trailing one bits of the counter: bit n is set once every
 2^(n+1) passes, so routines test it to run at a slower rate.
 
 ## 08344 Isr_PIT
 Periodic interrupt, every 0.896 ms. Increments PitTickCounter and LoopTickCounter (the main-loop
-pacing) and runs work selected by the low bits of PitTickCounter: odd ticks every 1.71 ms; ticks
+pacing) and runs work selected by the low bits of PitTickCounter: odd ticks every 1.79 ms; ticks
 2 mod 4 start the next ADC conversion sequence (ADCTL1 = $24); ticks 4 mod 8 call IacStepperDrive.
-Every 24 ticks (20.5 ms) CcdTransmit runs, or PciPitTick with Options032E bit 2. Every tick it also
+Every 24 ticks (21.5 ms) CcdTransmit runs, or PciPitTick with Options032E bit 2. Every tick it also
 drives the generator field PWM (IoDriver6E bit 13) with Options0338 bit 1 and calls FanPwmOutputCheck
 with Options0334 bit 4. While O2HeaterSample is set the handler does nothing (the counters stop).
 
@@ -140,7 +140,7 @@ bit stays set once set.
 ## 2F06A TccLockupControl
 Lock-up flag ControlFlags943 bit 7: set = lock-up off, clear = applied. Set at once with the
 throttle closed, out of gear (DriveFlags bit 5), coolant below TccCoolantMin, the brake on while
-BrakeOnTime (time with the brake on, steps of about 1.5 s) is not above TccBrakeTimeMin, so a
+BrakeOnTime (time with the brake on, steps of about 1.6 s) is not above TccBrakeTimeMin, so a
 brake switch read as on for longer no longer blocks the lock-up, a throttle or MAP sensor fault or some stored faults, a
 MAP rise from TccMapRef of TccMapRiseMax or more below speed TccSpeedSplit, or a MAP drop of
 TccMapDropMax (TccMapDropMaxLow below throttle TccMapDropThrottle). While applied, the throttle must
@@ -181,8 +181,8 @@ ms steps; the Running value once ControlFlagsC33 bit 5 is set, the ColdLowVolts 
 11.0 V) and the main-loop pass count Count3s:MainLoopCounter has reached AsdOffTimeWarm or
 AsdOffTimeCold (coolant below 15 °C); else it clears them. The count restarts at reset, at the first
 cam/crank sync and at the engine start, so after key-on without cranking the relays stay on for
-about 0.7 s warm or 1.4 s cold (stock), and after a stall they go off once references have been
-missing for 0.5-2.2 s. Isr_GPT_PAI (and Isr_GPT_IC1 in some images) clears the bits and sends them
+about 0.73 s warm or 1.48 s cold (stock), and after a stall they go off once references have been
+missing for 0.52-2.26 s. Isr_GPT_PAI (and Isr_GPT_IC1 in some images) clears the bits and sends them
 to the driver at once when the engine turns. Finally it sets ControlFlagsC33 bit 5 once the engine
 has turned for 1024 passes.
 

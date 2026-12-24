@@ -113,7 +113,7 @@ Locked items:
 
 | Item | Images | Value | Why |
 |---|---|---|---|
-| `IacChargeStep` | every XDF that has it (11 images; 0 on all of them) | 0 | A non-zero step makes Isr_PIT -> ChargeControl -> IacChargeStepCalc call IacSetTarget, which ends with `ANDP #$FF1F` (04887050 $0B4F4, 05293013AC $0B5EE): the rest of that PIT invocation runs at IP 0, so IC1 and a second PIT can nest into it; in the model the PIT then runs up to 899 us (period 854 us) and the stack reaches the 202/204-byte case ([pit-tail.md](pit-tail.md)). Unlocking needs a firmware fix of IacSetTarget (ReCore TODO) |
+| `IacChargeStep` | every XDF that has it (11 images; 0 on all of them) | 0 | A non-zero step makes Isr_PIT -> ChargeControl -> IacChargeStepCalc call IacSetTarget, which ends with `ANDP #$FF1F` (04887050 $0B4F4, 05293013AC $0B5EE): the rest of that PIT invocation runs at IP 0, so IC1 and a second PIT can nest into it; in the model at 16.000 MHz the PIT then runs up to 885 us, 11 us short of the next PIT request (period 896 us; at the 16.777 MHz assumed until 2026-12-24 it ran past it and the stack reached the 202/204-byte case), so that case stays possible ([pit-tail.md](pit-tail.md)). Unlocking needs a firmware fix of IacSetTarget (ReCore TODO) |
 
 ### Display of items read signed (2026-12-24)
 

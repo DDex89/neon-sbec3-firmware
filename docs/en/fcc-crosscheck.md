@@ -43,6 +43,16 @@ microseconds of code run are 4.9 % longer, so margins at a given speed are a lit
 engine speed the code calculates now matches the crank (800 rpm instead of 763), so some operating points pick other map
 cells; the ASD shut-off times are 4.9 % longer. The recorded crank/cam lock and scenario verdicts did not change.
 
+A second pass on the same day updated the times quoted in text: the main-loop phases of `MainLoopPhaseMask`
+(25, 50, 100, 201, 401, 803 ms, 1.6 s, 3.2 s) and the descriptions built on them (A/C cut-out steps, `BrakeOnTime`,
+`Count3s`, `WotDelayTimer`, `FanWarmupTimer`, the O2 offset timer), the PIT work phases in the routine notes, the
+relay times in [bench-io-128k.md](bench-io-128k.md) and `research/profiles/NEON_SBEC3_RELAY_SEQUENCE.md`, the SCI
+answer time in [sci-obd-128k.md](sci-obd-128k.md) and the edited 05007037 WOT simulation; the sources, XDFs and the
+catalogue were regenerated from the annotations. The description of `CamFaultClearSwitch` said "every 0.19 s"; the
+code clears on the pass in 256 (`MainLoopPhaseMask` bit 7), about 3.2 s, and the description now says so. The dated
+qualification scripts in `tools/qualification/` and the records made with them keep 16.777216 MHz, the clock they
+were run with.
+
 ## Uneven crank tooth
 
 In the FCC the first slot edge after the wide reference slot comes 1.13° early, and the firmware corrects it with a constant of its own (61.13° instead of 60°).

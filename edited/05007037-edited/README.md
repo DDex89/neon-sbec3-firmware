@@ -62,7 +62,7 @@ numbers: [simulation.txt](simulation.txt), [simulation.json](simulation.json).
 **WOT time enrichment** is off in all four images. `CalcFuelPulse` only adds the RAM byte
 `WotTimeEnrich`; `WotEnrichControl` ($0817E, main loop) builds it up after a delay at sustained WOT,
 using the `WotEnrich` counter that `EventCounters` (IC1) raises once per crank event. The check runs
-`WotEnrichControl` pass after pass for about 43 s of WOT at 4800, 5760 and 6976 rpm with the crank
+`WotEnrichControl` pass after pass for about 45 s of WOT (3,584 passes at 12.5 ms) at 4800, 5760 and 6976 rpm with the crank
 events added between passes. It never switches on: the entry thresholds are $FF / $FF in
 05293148AA and $FE / $FE (coolant 126 °C, 8128 rpm) in 05007038, A and B, above the 7200 rpm cut.
 Mopar filled in the parameters (step 5, every 50 events, delay 6, a 4-point `WotTimeEnrichMax`)

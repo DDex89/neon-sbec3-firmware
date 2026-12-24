@@ -124,7 +124,7 @@ notes on 2026-12-21; the bench procedure that uses these commands stays in ReCor
 bytes. Banks `$00` and `$01` read flash, bank `$0F` reads RAM and registers; other banks get no
 answer. The command does not check the security unlock and writes nothing outside the SCI request
 state. Every received byte is echoed, then the answer byte follows. `BusDataRequest` handles the
-request in the main loop, so one answer takes about one main-loop pass (about 12 ms) after the last
+request in the main loop, so one answer takes about one main-loop pass (about 12.5 ms) after the last
 byte. The same command reads flash, one byte per request.
 
 | ROM | Handler | Receive / dispatch |
@@ -141,7 +141,7 @@ command through a ChryslerScanner.
 
 **`$2B` / `$2C` unlock.** `$2B` returns a 16-bit seed from TCNT with a checksum. `$2C` takes the key
 and a checksum; the code accepts key = seed × 4 + $9018 (16 bits) and answers $00. A wrong key
-answers $01 and blocks further keys for about 10 s (100 passes of the 96 ms phase; answer $02);
+answers $01 and blocks further keys for about 10 s (100 passes of the 100 ms phase; answer $02);
 after three wrong keys every key gets $03 until the next reset. A checksum error answers $02.
 
 **`$1F` RAM write.** After the unlock, `$1F index value` writes one byte at $F8700 + index and

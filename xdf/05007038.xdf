@@ -16018,7 +16018,7 @@
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x2FA" flags="0x0">
   <title>TccBrakeTimeMin</title>
-  <description>Lock-up: with the brake switch on, the lock-up stays released until BrakeOnTime (time with the brake on, steps of about 1.5 s, SwitchInputsRead) is above this value; a switch read as on for longer no longer blocks it $042F</description>
+  <description>Lock-up: with the brake switch on, the lock-up stays released until BrakeOnTime (time with the brake on, steps of about 1.6 s, SwitchInputsRead) is above this value; a switch read as on for longer no longer blocks it $042F</description>
   <CATEGORYMEM index="0" category="2" />
   <EMBEDDEDDATA mmedaddress="0x42F" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />

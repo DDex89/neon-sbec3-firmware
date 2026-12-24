@@ -152,8 +152,8 @@ IRQ4 запускает `Irq4BusHandler`: он читает принятый б�
    | 3 | 16 проходов, 201 мс | 5 (`PciLinkCheck` ... `WotLeanMonitor`) |
    | 4 | 32 прохода, 401 мс | 5 (`KnockLearnDecayStep` ... `BusTempFlag`) |
    | 5 | 64 прохода, 803 мс | 2 (`FlexFaultReport`, `FuelSenderMonitor`) |
-   | 6 | 128 проходов, 1,5 с | нет |
-   | 7 | 256 проходов, 3,1 с | 6 (`SriMileageStore` ... `BusStatusByte`) |
+   | 6 | 128 проходов, 1,6 с | нет |
+   | 7 | 256 проходов, 3,2 с | 6 (`SriMileageStore` ... `BusStatusByte`) |
 
 3. Ещё около 60 подпрограмм на каждом проходе; одна из них выбирается битом калибровки $032E.2
    (`CcdReceive` или `PciReceive` и `QspiCheck`).

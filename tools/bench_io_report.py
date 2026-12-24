@@ -173,7 +173,7 @@ Speed changes and single faults (`--scenarios`, locking polarity, one fault in t
   filter is off below roughly 480 rpm (high byte of `RefPeriod` non-zero), where these glitches
   were not run.
 - Cam glitches: a cam pulse of up to 200 µs in the low gap was ignored, because the interrupt
-  needs PAOVF, 256 TCNT counts (about 244 µs) at the active level since the last clear; 300 µs
+  needs PAOVF, 256 TCNT counts (about 256 µs) at the active level since the last clear; 300 µs
   was taken as a cam edge: one drop. A 20 µs notch in the 210° window was taken as a cam edge
   but agreed with the pattern; 200 µs: one drop.
 - A 10 µs crank pulse exactly at the 200° cam edge: IC1 rejected it, but the cam interrupt read
@@ -194,9 +194,9 @@ Speed changes and single faults (`--scenarios`, locking polarity, one fault in t
   next accepted edge clears it.
 
 Without the main loop and PIT, `RefHalfWraps` (advanced by `CalcEngineRpm`) stays low, so
-below roughly 480 rpm `RefPeriod` is too small and the IC1 filter stays on. `--main` removes that
-gap: the image boots through Reset (about 21 ms of model time) and then runs `MainLoop` (a pass
-takes about 12 ms) with the PIT every 0.85 ms, the rate and level Reset programs. The sensors are
+below roughly 460 rpm `RefPeriod` is too small and the IC1 filter stays on. `--main` removes that
+gap: the image boots through Reset (about 22 ms of model time) and then runs `MainLoop` (a pass
+takes about 12.5 ms) with the PIT every 0.90 ms, the rate and level Reset programs. The sensors are
 about 1.5 V MAP, 14 V battery, closed throttle, 90 °C coolant and 25 °C air; coolant and air are
 read as a resistive sensor that follows the `IoCtl12` range switch. Results, both ROMs alike
 unless noted:
@@ -205,31 +205,31 @@ unless noted:
 - Speed ramps, missing pulses, jitter, a dead cam and the cam glitches give the same drops and
   resyncs.
 - `CamCrankCount689` is only a per-window count: every main-loop pass `CamCrankSyncMonitor` runs,
-  and every 4th pass (about 48 ms) a non-zero count adds one to `CamCrankFaultCounter`, restarts a
+  and every 4th pass (about 50 ms) a non-zero count adds one to `CamCrankFaultCounter`, restarts a
   hold and clears the count. With no new error the fault counter drops by one about every 256
-  passes (about 3 s). Every 256 passes the monitor reports P1391 (row $3B27) when the fault
+  passes (about 3.2 s). Every 256 passes the monitor reports P1391 (row $3B27) when the fault
   counter is at or above the calibration limit: 100 on 04887050 ($2462), 200 on 05293013AC
   ($247B), with `Options032B` bit 2 set. The fixture counts the increments of `CamCrankCount689`
   and reports the fault counter: each missing pulse or accepted glitch at 800 or 3000 rpm counts
   one error and one window (except the missing 3rd reference at 800 rpm, which falls outside the
   speed conditions); with the 2nd reference missing in every cycle at 3000 rpm, two errors
   can fall in one window (5 errors, fault counter 4). At 250 rpm nothing counts (speed
-  conditions). The long run (`--long`, 200 cycles at 3000 rpm, 04887050) passes 100 at 4.9 s and
-  reports P1391 at the next check, 6.1 s.
+  conditions). The long run (`--long`, 200 cycles at 3000 rpm, 04887050) reports P1391 at 6.4 s, at
+  the first check after the fault counter has passed 100 (158 at the end of the run).
 - In `--main` runs the model also reports output circuit faults (field, purge, ASD relay, leak
   detection pump, QSPI output status rows), because it has no output-driver feedback; they say
   nothing about the decoder.
 - Relay outputs on a real bench: the QSPI driver bits of `ControlFlags943`/`944` are active low
   (set = off; `CheckPowerDown` writes $FF). After reset the ASD and fuel pump relays
-  (`ControlFlags943` bits 4 and 3) are on for the prime, about 0.7 s warm or 1.4 s with coolant
+  (`ControlFlags943` bits 4 and 3) are on for the prime, about 0.73 s warm or 1.48 s with coolant
   below 15 °C (`AsdOffTimeWarm`/`AsdOffTimeCold`, stock), then off without a crank signal; they come
-  on at the first cam/crank sync and go off 0.5-2.2 s after the references stop (`AsdOffRefCount*`,
+  on at the first cam/crank sync and go off 0.52-2.26 s after the references stop (`AsdOffRefCount*`,
   `AsdRelayControl`). A bench that watches the relay pins should expect that sequence.
-  `crank_cam_fixture.py --relays` (both ROMs alike): relays on from Reset until 0.70 s (warm) or
-  1.41 s (0 °C) after power-on; on again at the first cam/crank sync of a 200 rpm crank; off 0.72 s
-  after the last crank edge, 0.74 s after 9 s at 800 rpm (`AsdOffRefCount`, 0.75 s), 0.51 s after
-  32 s at 1500 rpm (`AsdOffRefCountRunning`, 0.5 s, once the engine has turned about 12 s), and
-  2.12 s after a crank at 0 °C and 10.5 V (`AsdOffRefCountColdLowVolts`, 2.16 s). Cranking with no
+  `crank_cam_fixture.py --relays` (both ROMs alike): relays on from Reset until 0.74 s (warm) or
+  1.48 s (0 °C) after power-on; on again at the first cam/crank sync of a 200 rpm crank; off 0.75 s
+  after the last crank edge, 0.79 s after 9 s at 800 rpm (`AsdOffRefCount`, 0.79 s), 0.53 s after
+  32 s at 1500 rpm (`AsdOffRefCountRunning`, 0.52 s, once the engine has turned about 13 s), and
+  2.23 s after a crank at 0 °C and 10.5 V (`AsdOffRefCountColdLowVolts`, 2.26 s). Cranking with no
   cam signal never gives a sync, and the relays stay off: these ROMs have no crank-only path that
   switches them on.
 - At 250 rpm the IC1 filter is off (high byte of `RefPeriod` non-zero): a 10 µs crank pulse or a
@@ -381,7 +381,7 @@ $0335, $033F на 05293013AC).
   примерно 480 об/мин (старший байт `RefPeriod` не ноль) фильтр выключен; там эти помехи не
   прогонялись.
 - Помехи на распредвале: импульс до 200 мкс в промежутке низкого уровня проигнорирован, потому что
-  прерыванию нужен PAOVF — 256 тиков TCNT (около 244 мкс) активного уровня с последнего сброса;
+  прерыванию нужен PAOVF — 256 тиков TCNT (около 256 мкс) активного уровня с последнего сброса;
   300 мкс приняты как фронт распредвала: один сброс. Провал 20 мкс внутри окна 210° принят как
   фронт, но совпал со схемой; 200 мкс — один сброс.
 - Импульс 10 мкс на коленвале точно на фронте распредвала 200°: IC1 его отбросил, но прерывание
@@ -405,9 +405,9 @@ $0335, $033F на 05293013AC).
   продолжает считать через всю пачку, пока его не сбросит следующий принятый фронт.
 
 Без главного цикла и PIT `RefHalfWraps` (его продвигает `CalcEngineRpm`) остаётся малым, поэтому
-ниже примерно 480 об/мин `RefPeriod` слишком мал и фильтр IC1 остаётся включённым. `--main`
-убирает этот пробел: образ загружается через Reset (около 21 мс времени модели), затем крутится
-`MainLoop` (проход около 12 мс) и PIT каждые 0,85 мс — с частотой и уровнем, которые задаёт Reset.
+ниже примерно 460 об/мин `RefPeriod` слишком мал и фильтр IC1 остаётся включённым. `--main`
+убирает этот пробел: образ загружается через Reset (около 22 мс времени модели), затем крутится
+`MainLoop` (проход около 12,5 мс) и PIT каждые 0,90 мс — с частотой и уровнем, которые задаёт Reset.
 Датчики: MAP около 1,5 В, бортсеть 14 В, дроссель закрыт, ОЖ 90 °C, воздух 25 °C; ОЖ и воздух
 читаются как резистивный датчик, который следует за переключением диапазона `IoCtl12`. Результаты
 у обеих прошивок одинаковы, если не сказано иное:
@@ -416,9 +416,9 @@ $0335, $033F на 05293013AC).
 - Изменение оборотов, пропуски импульсов, дрожание фронтов, мёртвый распредвал и помехи на
   распредвале дают те же сбросы и синхронизации.
 - `CamCrankCount689` — только счёт за окно: `CamCrankSyncMonitor` работает в каждом проходе
-  главного цикла, и каждый 4-й проход (около 48 мс) ненулевой счёт добавляет единицу в
+  главного цикла, и каждый 4-й проход (около 50 мс) ненулевой счёт добавляет единицу в
   `CamCrankFaultCounter`, перезапускает удержание и очищает счёт. Без новых ошибок счётчик неисправности
-  уменьшается на единицу примерно раз в 256 проходов (около 3 с). Раз в 256 проходов монитор
+  уменьшается на единицу примерно раз в 256 проходов (около 3,2 с). Раз в 256 проходов монитор
   выставляет P1391 (строка $3B27), если счётчик не меньше калибровочного порога: 100 у 04887050
   ($2462), 200 у 05293013AC ($247B), при установленном бите 2 `Options032B`. Фикстура считает
   приращения `CamCrankCount689` и выдаёт счётчик неисправности: каждый пропуск или принятая помеха
@@ -426,23 +426,24 @@ $0335, $033F на 05293013AC).
   он не проходит условия по оборотам); при пропуске 2-го опорного в каждом цикле на
   3000 об/мин две ошибки могут попасть в одно окно (5 ошибок, счётчик 4). На 250 об/мин ничего не
   считается (условия по оборотам). Длинный прогон (`--long`, 200 циклов на 3000 об/мин, 04887050)
-  проходит 100 на 4,9 с и выставляет P1391 на следующей проверке, на 6,1 с.
+  выставляет P1391 на 6,4 с, на первой проверке после того, как счётчик неисправности прошёл 100
+  (158 к концу прогона).
 - В прогонах `--main` модель выставляет и неисправности выходных цепей (обмотка возбуждения,
   продувка адсорбера, реле ASD, насос проверки утечек, состояние выходов QSPI), потому что у неё
   нет обратной связи от драйверов; к декодеру они отношения не имеют.
 - Выходы реле на реальном стенде: биты драйвера QSPI в `ControlFlags943`/`944` активны низким
   уровнем (установлен = выключено; `CheckPowerDown` пишет $FF). После reset реле ASD и топливного
-  насоса (биты 4 и 3 `ControlFlags943`) включены на подкачку, около 0,7 с тёплым или 1,4 с при
+  насоса (биты 4 и 3 `ControlFlags943`) включены на подкачку, около 0,73 с тёплым или 1,48 с при
   охлаждающей жидкости ниже 15 °C (`AsdOffTimeWarm`/`AsdOffTimeCold`, сток), затем выключаются, если
   сигнала коленвала нет; включаются при первой синхронизации cam/crank и выключаются через
-  0,5-2,2 с после пропадания опорных импульсов (`AsdOffRefCount*`, `AsdRelayControl`). Стенд, который
+  0,52-2,26 с после пропадания опорных импульсов (`AsdOffRefCount*`, `AsdRelayControl`). Стенд, который
   смотрит на выводы реле, должен ожидать именно такую последовательность.
-  `crank_cam_fixture.py --relays` (оба образа одинаково): реле включены с Reset до 0,70 с (тёплый)
-  или 1,41 с (0 °C) после подачи питания; снова включаются при первой синхронизации cam/crank на
-  прокрутке 200 об/мин; выключаются через 0,72 с после последнего фронта коленвала, через 0,74 с
-  после 9 с работы на 800 об/мин (`AsdOffRefCount`, 0,75 с), через 0,51 с после 32 с на 1500 об/мин
-  (`AsdOffRefCountRunning`, 0,5 с, после примерно 12 с вращения) и через 2,12 с после прокрутки при
-  0 °C и 10,5 В (`AsdOffRefCountColdLowVolts`, 2,16 с). При прокрутке без сигнала распредвала
+  `crank_cam_fixture.py --relays` (оба образа одинаково): реле включены с Reset до 0,74 с (тёплый)
+  или 1,48 с (0 °C) после подачи питания; снова включаются при первой синхронизации cam/crank на
+  прокрутке 200 об/мин; выключаются через 0,75 с после последнего фронта коленвала, через 0,79 с
+  после 9 с работы на 800 об/мин (`AsdOffRefCount`, 0,79 с), через 0,53 с после 32 с на 1500 об/мин
+  (`AsdOffRefCountRunning`, 0,52 с, после примерно 13 с вращения) и через 2,23 с после прокрутки при
+  0 °C и 10,5 В (`AsdOffRefCountColdLowVolts`, 2,26 с). При прокрутке без сигнала распредвала
   синхронизации нет и реле остаются выключенными: пути «только по коленвалу», который бы их включил,
   в этих образах нет.
 - На 250 об/мин фильтр IC1 выключен (старший байт `RefPeriod` не ноль): импульс 10 мкс на

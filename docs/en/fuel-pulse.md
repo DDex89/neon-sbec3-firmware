@@ -321,7 +321,9 @@ Source audit of 04887050 and 05293013AC. Isr_PIT ($0541A/$05426) calls
 CcdTransmit ($14A72/$193BC) only after ORP #$00E0 sets IPL 7, then executes
 ANDP #$FF7F to return to IPL 3. The countdown reload is $18 (24 active PIT
 ticks); O2HeaterSample bypasses this scheduler branch. PITR=$0007 and
-PICR=$0338 match the documented nominal 28/32768-second tick.
+PICR=$0338 give a tick of 28 reference cycles: 28/32768 s with the 32.768 kHz reference assumed
+when this was written, 28/31250 s = 0.896 ms with the 31.25 kHz reference found on 2026-12-24
+([fcc-crosscheck.md](fcc-crosscheck.md#the-system-clock-is-16000-mhz-not-16777-mhz)).
 
 The contiguous 256-byte schedule preceding the 18-entry jump table
 is at $144B6/$18DEC; the jump table is at $145B6/$18EEC.

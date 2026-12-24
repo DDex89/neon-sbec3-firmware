@@ -2476,7 +2476,7 @@
   "1204": {
    "name": "O2OffsetLean1",
    "category": "Closed loop",
-   "desc": "Upstream O2, bank 1, while the sensor reads lean: offset subtracted from the raw reading before O2VoltageScale (O2SwitchState stores it at $0A,X, O2UpTrim subtracts it), against the O2 offset timer ClosedLoop751 ($0542) (counts down once per 256 main loops, about 3.1 s, while a sensor is active); no offset once the timer is 0. Reached through the bank 1 O2 descriptor $8714 (+$20)",
+   "desc": "Upstream O2, bank 1, while the sensor reads lean: offset subtracted from the raw reading before O2VoltageScale (O2SwitchState stores it at $0A,X, O2UpTrim subtracts it), against the O2 offset timer ClosedLoop751 ($0542) (counts down once per 256 main loops, about 3.2 s, while a sensor is active); no offset once the timer is 0. Reached through the bank 1 O2 descriptor $8714 (+$20)",
    "x": "raw",
    "y": "raw",
    "auto": false
@@ -2748,7 +2748,7 @@
   "2597": {
    "name": "CoolantWarmupTime",
    "category": "Diagnostics",
-   "desc": "P0125 closed-loop temperature monitor (CoolantWarmupMonitor): time allowed (Count3s, about 3 s per count) against StartCoolantTemp2 to reach the coolant limit $25B9",
+   "desc": "P0125 closed-loop temperature monitor (CoolantWarmupMonitor): time allowed (Count3s, about 3.2 s per count) against StartCoolantTemp2 to reach the coolant limit $25B9",
    "x": "tempc",
    "y": "raw",
    "auto": false
@@ -7465,7 +7465,7 @@
   },
   "2633": {
    "name": "EgrMonRunTimeMin",
-   "desc": "EGR monitor test: Count3s at or above this (about 3 s per count)",
+   "desc": "EGR monitor test: Count3s at or above this (about 3.2 s per count)",
    "size": 1,
    "unit": "raw",
    "category": "EGR"
@@ -8064,7 +8064,7 @@
   },
   "0412": {
    "name": "AcLaunchCutTime",
-   "desc": "A/C cut-out 2: length of the cut, in steps of one pass in 64 (about 766 ms)",
+   "desc": "A/C cut-out 2: length of the cut, in steps of one pass in 64 (about 803 ms)",
    "size": 1,
    "category": "A/C"
   },
@@ -8076,7 +8076,7 @@
   },
   "0414": {
    "name": "AcWotCutTime",
-   "desc": "A/C cut-out 1: length of the cut, in steps of one pass in 64 (about 766 ms)",
+   "desc": "A/C cut-out 1: length of the cut, in steps of one pass in 64 (about 803 ms)",
    "size": 1,
    "category": "A/C"
   },

@@ -37,7 +37,8 @@ cross-project documentation audit that stays there.
   instruction, IC1 delay and overruns, masked windows per context, nesting and the lowest SP. Results:
   [irq-timing.md](docs/en/irq-timing.md) (no IC1 overrun after sync, IC1 service chain margin at least 276 us at
   7200 rpm, lowest SP $F87AC, no nesting), [pit-tail.md](docs/en/pit-tail.md) (stock IacChargeStep y = 0: no
-  tail; with y = 8 forced the PIT ran up to 893/899 us with IC1 nested and a second PIT nested on both ROMs),
+  tail; with y = 8 forced the PIT ran up to 893/899 us with IC1 nested and a second PIT nested on both ROMs;
+  at 16.000 MHz, 2026-12-24: up to 885 us against a 896 us period, no second PIT),
   [spark-events.md](docs/en/spark-events.md) (edges follow SparkAdvanceD11 + the 60-count lead within
   -0.13..+0.07 degrees, dwell $109A counts; edge cases below). Bench scenarios B1-B7 in
   [sbec3-bench-validation.md](docs/en/sbec3-bench-validation.md#pre-bench-model-expectations-2026-12-23).
@@ -89,7 +90,9 @@ cross-project documentation audit that stays there.
 - [x] System clock 16.000 MHz instead of 16.777 MHz (found 2026-12-24, [fcc-crosscheck.md](docs/en/fcc-crosscheck.md)):
   the model tools use 16.000 MHz (PIT period from the reference, system clock / 512); timing pages, stock scheduler
   limits for calcheck, recorded relay timelines, pre-bench expectations, `annotations/routines.md` and
-  `annotations/tables.json` corrected the same day. Still open: one frequency measurement on a board (SCI bit time is
+  `annotations/tables.json` corrected the same day; a second pass corrected the times quoted in the other
+  annotations, bench and SCI pages, the relay profile and the edited 05007037 simulation, and regenerated sources,
+  XDFs and catalogues (`CamFaultClearSwitch` described "every 0.19 s"; it is every 256 passes, about 3.2 s). Still open: one frequency measurement on a board (SCI bit time is
   enough), and the bench (ECU-Test-Bench) uses the same assumption.
 - [ ] Validate the timing model on the bench (scenario B1): wait states, interrupt entry clocks and the GPT
   clock are assumptions until coil edges confirm them.

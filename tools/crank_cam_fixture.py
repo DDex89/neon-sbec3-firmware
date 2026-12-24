@@ -70,7 +70,7 @@ reaches P1391 with --main.
 --relays (always with Reset and the main loop) records when ControlFlags943 bits 4/3 (ASD and fuel
 pump relays, active low: set = off) change, in seven cases: key-on without cranking, key-on cold
 (coolant 0 deg C), cranking at 200 rpm for 8 cycles and then stopped, the same with no cam signal,
-800 rpm for 60 cycles and then stopped, 1500 rpm for 32 s (past the 12 s that select
+800 rpm for 60 cycles and then stopped, 1500 rpm for 32 s (past the 13 s that select
 AsdOffRefCountRunning) and then stopped, and cranking cold at 10.5 V (AsdOffRefCountColdLowVolts). Times are from power-on (the reset vector); --check
 compares with RELAY_EXPECTED within one 2 ms sample plus 30 ms.
 
@@ -1087,7 +1087,7 @@ def scenarios(long=False):
         sc.append(dict(name="250 rpm, crank %s" % what, rpm=[(0, 250), (1, 250)],
                        faults=[("glitch", "crank", C + a, us)]))
     if long:
-        # long enough for CamCrankSyncMonitor's check every 256 main-loop passes (about 3 s)
+        # long enough for CamCrankSyncMonitor's check every 256 main-loop passes (about 3.2 s)
         sc.append(dict(name="3000 rpm, 2nd reference missing every cycle, 200 cycles", rpm=[(0, 3000), (1, 3000)],
                        faults=[("drop", "crank", c * 720 + 308) for c in range(1, 200)], cycles=200))
     for d in sc:

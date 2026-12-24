@@ -26,15 +26,18 @@ MAP, RPM, FMF, FUEL = None, None, None, None
 PTS, WTS, PTSCALE, WOTSCALE = 0x1772, 0x1B27, 0x059B, 0x05A7
 # WOT time enrichment, family C (05007038 / 05293148AA): routine and RAM offsets from Z
 WEC, WEC_END = 0x0817E, 0x08270
+# One main-loop pass: 14 PIT ticks of 7 x 4 cycles of the 31.25 kHz reference (16.000 MHz system
+# clock, docs/en/fcc-crosscheck.md); until 2026-12-24 this script used 3.1 s per 256 passes.
+PASS_S = 14 * 7 * 4 / 31250
 WR = dict(SensorFaultFlags=0x23, ThrottleState=0x25, CoolantTemp=0x0C, EngineRpm=0x12,
           MainLoopPhaseMask=0x1B, FuelModeFlags=0x427, WotEnrich=0x4B6, WotTimeEnrich=0x452)
 
 
 def wot_time_enrichment(d, rpm32, coolant=0xE0, passes=256 * 14):
-    """Sustained WOT; MainLoopPhaseMask bit 7 once per 256 passes (about 3.1 s); crank events
+    """Sustained WOT; MainLoopPhaseMask bit 7 once per 256 passes (about 3.2 s); crank events
     per pass from rpm (4 cylinders, 2 events per revolution). Returns (seconds until the
     enrichment flag first sets or None, largest WotTimeEnrich)."""
-    ev = max(1, round(rpm32 * 32 / 60 * 2 * 3.1 / 256))
+    ev = max(1, round(rpm32 * 32 / 60 * 2 * PASS_S))
     c = CPU(d, 0x800); first, top = None, 0
     for p in range(passes):
         c.ram_byte(WR['ThrottleState'], 0xC0); c.ram_byte(WR['SensorFaultFlags'], 0)
@@ -43,7 +46,7 @@ def wot_time_enrichment(d, rpm32, coolant=0xE0, passes=256 * 14):
         if c.ram_byte(WR['FuelModeFlags']) & 1:
             c.ram_byte(WR['WotEnrich'], min(255, c.ram_byte(WR['WotEnrich']) + ev))
         c.call(WEC)
-        if c.ram_byte(WR['FuelModeFlags']) & 1 and first is None: first = p / 256 * 3.1
+        if c.ram_byte(WR['FuelModeFlags']) & 1 and first is None: first = p * PASS_S
         top = max(top, c.ram_byte(WR['WotTimeEnrich']))
     return first, top
 

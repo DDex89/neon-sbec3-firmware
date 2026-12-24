@@ -61,7 +61,7 @@ the O2 sensors out of closed loop (`O2ActiveFlags`); air temperature reports P01
   (CPU16 Reference Manual 8.2.2.2), and a GPT flag clears only when it was read as 1 and then
   written 0 (Motorola EB265). So these writes clear only flags already read since the last write
   of the register; PAOVF, which only the cam interrupt reads, stays set. After any stop longer
-  than 256 TCNT counts (about 244 µs) of active level, the first cam edge therefore finds PAOVF
+  than 256 TCNT counts (about 256 µs) of active level, the first cam edge therefore finds PAOVF
   set and synchronises at once (about 42 ms after the first crank edge in the bench model).
   The same two `CLRW TFLG1` are in 04887050/04887051, 05007038, 05269854, 05293013AC/05293014AC
   and 05293148AA; 05269833AH has the one in `OcOutputsReset`. 05269833AI/AJ replace it with
@@ -121,7 +121,7 @@ Speed changes and single faults (`--scenarios`, locking polarity, one fault in t
   filter is off below roughly 480 rpm (high byte of `RefPeriod` non-zero), where these glitches
   were not run.
 - Cam glitches: a cam pulse of up to 200 µs in the low gap was ignored, because the interrupt
-  needs PAOVF, 256 TCNT counts (about 244 µs) at the active level since the last clear; 300 µs
+  needs PAOVF, 256 TCNT counts (about 256 µs) at the active level since the last clear; 300 µs
   was taken as a cam edge: one drop. A 20 µs notch in the 210° window was taken as a cam edge
   but agreed with the pattern; 200 µs: one drop.
 - A 10 µs crank pulse exactly at the 200° cam edge: IC1 rejected it, but the cam interrupt read
@@ -142,9 +142,9 @@ Speed changes and single faults (`--scenarios`, locking polarity, one fault in t
   next accepted edge clears it.
 
 Without the main loop and PIT, `RefHalfWraps` (advanced by `CalcEngineRpm`) stays low, so
-below roughly 480 rpm `RefPeriod` is too small and the IC1 filter stays on. `--main` removes that
-gap: the image boots through Reset (about 21 ms of model time) and then runs `MainLoop` (a pass
-takes about 12 ms) with the PIT every 0.85 ms, the rate and level Reset programs. The sensors are
+below roughly 460 rpm `RefPeriod` is too small and the IC1 filter stays on. `--main` removes that
+gap: the image boots through Reset (about 22 ms of model time) and then runs `MainLoop` (a pass
+takes about 12.5 ms) with the PIT every 0.90 ms, the rate and level Reset programs. The sensors are
 about 1.5 V MAP, 14 V battery, closed throttle, 90 °C coolant and 25 °C air; coolant and air are
 read as a resistive sensor that follows the `IoCtl12` range switch. Results, both ROMs alike
 unless noted:
@@ -153,31 +153,31 @@ unless noted:
 - Speed ramps, missing pulses, jitter, a dead cam and the cam glitches give the same drops and
   resyncs.
 - `CamCrankCount689` is only a per-window count: every main-loop pass `CamCrankSyncMonitor` runs,
-  and every 4th pass (about 48 ms) a non-zero count adds one to `CamCrankFaultCounter`, restarts a
+  and every 4th pass (about 50 ms) a non-zero count adds one to `CamCrankFaultCounter`, restarts a
   hold and clears the count. With no new error the fault counter drops by one about every 256
-  passes (about 3 s). Every 256 passes the monitor reports P1391 (row $3B27) when the fault
+  passes (about 3.2 s). Every 256 passes the monitor reports P1391 (row $3B27) when the fault
   counter is at or above the calibration limit: 100 on 04887050 ($2462), 200 on 05293013AC
   ($247B), with `Options032B` bit 2 set. The fixture counts the increments of `CamCrankCount689`
   and reports the fault counter: each missing pulse or accepted glitch at 800 or 3000 rpm counts
   one error and one window (except the missing 3rd reference at 800 rpm, which falls outside the
   speed conditions); with the 2nd reference missing in every cycle at 3000 rpm, two errors
   can fall in one window (5 errors, fault counter 4). At 250 rpm nothing counts (speed
-  conditions). The long run (`--long`, 200 cycles at 3000 rpm, 04887050) passes 100 at 4.9 s and
-  reports P1391 at the next check, 6.1 s.
+  conditions). The long run (`--long`, 200 cycles at 3000 rpm, 04887050) reports P1391 at 6.4 s, at
+  the first check after the fault counter has passed 100 (158 at the end of the run).
 - In `--main` runs the model also reports output circuit faults (field, purge, ASD relay, leak
   detection pump, QSPI output status rows), because it has no output-driver feedback; they say
   nothing about the decoder.
 - Relay outputs on a real bench: the QSPI driver bits of `ControlFlags943`/`944` are active low
   (set = off; `CheckPowerDown` writes $FF). After reset the ASD and fuel pump relays
-  (`ControlFlags943` bits 4 and 3) are on for the prime, about 0.7 s warm or 1.4 s with coolant
+  (`ControlFlags943` bits 4 and 3) are on for the prime, about 0.73 s warm or 1.48 s with coolant
   below 15 °C (`AsdOffTimeWarm`/`AsdOffTimeCold`, stock), then off without a crank signal; they come
-  on at the first cam/crank sync and go off 0.5-2.2 s after the references stop (`AsdOffRefCount*`,
+  on at the first cam/crank sync and go off 0.52-2.26 s after the references stop (`AsdOffRefCount*`,
   `AsdRelayControl`). A bench that watches the relay pins should expect that sequence.
-  `crank_cam_fixture.py --relays` (both ROMs alike): relays on from Reset until 0.70 s (warm) or
-  1.41 s (0 °C) after power-on; on again at the first cam/crank sync of a 200 rpm crank; off 0.72 s
-  after the last crank edge, 0.74 s after 9 s at 800 rpm (`AsdOffRefCount`, 0.75 s), 0.51 s after
-  32 s at 1500 rpm (`AsdOffRefCountRunning`, 0.5 s, once the engine has turned about 12 s), and
-  2.12 s after a crank at 0 °C and 10.5 V (`AsdOffRefCountColdLowVolts`, 2.16 s). Cranking with no
+  `crank_cam_fixture.py --relays` (both ROMs alike): relays on from Reset until 0.74 s (warm) or
+  1.48 s (0 °C) after power-on; on again at the first cam/crank sync of a 200 rpm crank; off 0.75 s
+  after the last crank edge, 0.79 s after 9 s at 800 rpm (`AsdOffRefCount`, 0.79 s), 0.53 s after
+  32 s at 1500 rpm (`AsdOffRefCountRunning`, 0.52 s, once the engine has turned about 13 s), and
+  2.23 s after a crank at 0 °C and 10.5 V (`AsdOffRefCountColdLowVolts`, 2.26 s). Cranking with no
   cam signal never gives a sync, and the relays stay off: these ROMs have no crank-only path that
   switches them on. The [P05269854-specific ASD audit](../catalogue/05269854.md#asd-commands-and-key-off-after-crank-loss) separates the checksum-mismatch reset path from the warm-rekey prime and observes the native command words.
 - At 250 rpm the IC1 filter is off (high byte of `RefPeriod` non-zero): a 10 µs crank pulse or a

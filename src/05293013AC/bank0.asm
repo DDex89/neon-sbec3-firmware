@@ -551,11 +551,11 @@ AcLaunchCutThrottle:
 AcLaunchCutRpmMax:
         dc.b    $FF                                      ; A/C cut-out 2: below this engine rpm
 AcLaunchCutTime:
-        dc.b    $04                                      ; A/C cut-out 2: length of the cut, in steps of one pass in 64 (about 766 ms)
+        dc.b    $04                                      ; A/C cut-out 2: length of the cut, in steps of one pass in 64 (about 803 ms)
 AcLaunchCutThrottleHyst:
         dc.b    $04                                      ; A/C cut-out 2: the cut holds while ThrottleAboveClosed is above AcLaunchCutThrottle minus this
 AcWotCutTime:
-        dc.b    $06                                      ; A/C cut-out 1: length of the cut, in steps of one pass in 64 (about 766 ms)
+        dc.b    $06                                      ; A/C cut-out 1: length of the cut, in steps of one pass in 64 (about 803 ms)
 AcLaunchCutSpeedMax:
         dc.b    $08                                      ; A/C cut-out 2: below this vehicle speed
 AcLaunchCutSpeedEnd:
@@ -2329,7 +2329,7 @@ O2StepPeriod:
 
 ;---------------------------------------------------------------------------------------------------
 ; O2OffsetLean1 ($1217): 2D table, 1 points, unsigned
-; Upstream O2, bank 1, while the sensor reads lean: offset subtracted from the raw reading before O2VoltageScale (O2SwitchState stores it at $0A,X, O2UpTrim subtracts it), against the O2 offset timer ClosedLoop751 ($0551) (counts down once per 256 main loops, about 3.1 s, while a sensor is active); no offset once the timer is 0. Reached through the bank 1 O2 descriptor $8802 (+$20)
+; Upstream O2, bank 1, while the sensor reads lean: offset subtracted from the raw reading before O2VoltageScale (O2SwitchState stores it at $0A,X, O2UpTrim subtracts it), against the O2 offset timer ClosedLoop751 ($0551) (counts down once per 256 main loops, about 3.2 s, while a sensor is active); no offset once the timer is 0. Reached through the bank 1 O2 descriptor $8802 (+$20)
 ; x: raw, y: raw (units: docs/en/calibration.md)
 ; Inputs: ?
 ; Read at $0998E
@@ -5880,7 +5880,7 @@ CoolantWarmupFailMax:
 
 ;---------------------------------------------------------------------------------------------------
 ; CoolantWarmupTime ($25B3): 2D table, 6 points, unsigned
-; P0125 closed-loop temperature monitor (CoolantWarmupMonitor): time allowed (Count3s, about 3 s per count) against StartCoolantTemp2 to reach the coolant limit $25D7
+; P0125 closed-loop temperature monitor (CoolantWarmupMonitor): time allowed (Count3s, about 3.2 s per count) against StartCoolantTemp2 to reach the coolant limit $25D7
 ; x: tempc, y: raw (units: docs/en/calibration.md)
 ; Inputs: StartCoolantTemp2
 ; Read at $1DD72
@@ -6051,7 +6051,7 @@ EgrMonStartCoolantMin:
 EgrMonVacuumMin:
         dc.b    $31                                      ; EGR monitor test: ManifoldVacuum at or above this
 EgrMonRunTimeMin:
-        dc.b    $48                                      ; EGR monitor test: Count3s at or above this (about 3 s per count)
+        dc.b    $48                                      ; EGR monitor test: Count3s at or above this (about 3.2 s per count)
 EgrMonTrimStep:
         dc.b    $05                                      ; EGR monitor trim tracking (EgrMonCalc): step by which the held maximum or minimum trim moves back once held EgrMonTrimHoldCount passes
 EgrMonTrimHoldCount:
@@ -10093,7 +10093,7 @@ CalcDeadTime:
 ; Called from: Reset
 ;---------------------------------------------------------------------------------------------------
 FuelCutControl:
-        BRCLR   >MainLoopPhaseMask,Z,#$80,L06470         ; bit 7: one pass in 256 (about 3.1 s); the mask holds the trailing one bits of MainLoopCounter
+        BRCLR   >MainLoopPhaseMask,Z,#$80,L06470         ; bit 7: one pass in 256 (about 3.2 s); the mask holds the trailing one bits of MainLoopCounter
         BRSET   >ThrottleState,Z,#$80,L06464             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         LDAA    >EngineRpm,Z
         LDX     #DecelCutMapThreshold
@@ -10347,7 +10347,7 @@ WotEnrichControl:
         LDE     >WotTimer,Z
         CPE     >WotEnrichTimeMax
         BCC     L06764
-        BRCLR   >MainLoopPhaseMask,Z,#$80,L06764         ; bit 7: one pass in 256 (about 3.1 s); the mask holds the trailing one bits of MainLoopCounter
+        BRCLR   >MainLoopPhaseMask,Z,#$80,L06764         ; bit 7: one pass in 256 (about 3.2 s); the mask holds the trailing one bits of MainLoopCounter
         ADDE    #$01
         BCC     L06760
         LDE     #$FFFF
@@ -10378,11 +10378,11 @@ L06782:
 L0679C:
         LDE     >WotTimer,Z
         BEQ     L067AC
-        BRCLR   >MainLoopPhaseMask,Z,#$80,L067AC         ; bit 7: one pass in 256 (about 3.1 s); the mask holds the trailing one bits of MainLoopCounter
+        BRCLR   >MainLoopPhaseMask,Z,#$80,L067AC         ; bit 7: one pass in 256 (about 3.2 s); the mask holds the trailing one bits of MainLoopCounter
         DECW    >WotTimer,Z
 L067AC:
         LDD     >WotEnrichTimer2,Z
-        BRCLR   >MainLoopPhaseMask,Z,#$80,L067BC         ; bit 7: one pass in 256 (about 3.1 s); the mask holds the trailing one bits of MainLoopCounter
+        BRCLR   >MainLoopPhaseMask,Z,#$80,L067BC         ; bit 7: one pass in 256 (about 3.2 s); the mask holds the trailing one bits of MainLoopCounter
         ADDD    #$01
         STD     >WotEnrichTimer2,Z
 L067BC:
@@ -10499,7 +10499,7 @@ WotModeDelay:
         LDAA    >WotDelayTimer,Z
         CMPA    $0F56
         BCC     L06900
-        BRCLR   >MainLoopPhaseMask,Z,#$10,L06900         ; bit 4: one pass in 32 (about 383 ms)
+        BRCLR   >MainLoopPhaseMask,Z,#$10,L06900         ; bit 4: one pass in 32 (about 401 ms)
         INCA
         STAA    >WotDelayTimer,Z
 L06900:
@@ -10515,7 +10515,7 @@ L06910:
 L06916:
         LDAA    >WotDelayTimer,Z
         BEQ     L06928
-        BRCLR   >MainLoopPhaseMask,Z,#$10,L06928         ; bit 4: one pass in 32 (about 383 ms)
+        BRCLR   >MainLoopPhaseMask,Z,#$10,L06928         ; bit 4: one pass in 32 (about 401 ms)
         DECA
         STAA    >WotDelayTimer,Z
 L06928:
@@ -10761,7 +10761,7 @@ L06B64:
 AccelEnrichFactors:
         CLRW    >Scratch6,Z
         BRCLR   >EngineStateFlags,Z,#$80,L06C0E          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
-        BRCLR   >MainLoopPhaseMask,Z,#$04,L06BA4         ; bit 2: one pass in 8 (about 96 ms)
+        BRCLR   >MainLoopPhaseMask,Z,#$04,L06BA4         ; bit 2: one pass in 8 (about 100 ms)
         LDAA    >CoolantTemp,Z
         LDX     #AccelMapGainCoolant
         JSR     Lookup2D
@@ -10804,7 +10804,7 @@ L06BE0:
         CMPA    >TipInFuelTimeMin
         BLS     L06C0E
 L06BF8:
-        BRCLR   >MainLoopPhaseMask,Z,#$10,L06C0E         ; bit 4: one pass in 32 (about 383 ms)
+        BRCLR   >MainLoopPhaseMask,Z,#$10,L06C0E         ; bit 4: one pass in 32 (about 401 ms)
         LDAA    >TipInTimer,Z
         SUBA    >TipInFuelDecay
         BCC     L06C0A
@@ -13565,7 +13565,7 @@ L08996:
         BRCLR   >EngineStateFlags,Z,#$80,L089C0          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
         JSR     O2CellSelect3x3
         JSR     ClosedLoopTiming
-        BRCLR   >MainLoopPhaseMask,Z,#$10,L089B6         ; bit 4: one pass in 32 (about 383 ms)
+        BRCLR   >MainLoopPhaseMask,Z,#$10,L089B6         ; bit 4: one pass in 32 (about 401 ms)
         CLRA
         JSR     O2CrossCheck
         LDAA    #$FF
@@ -14232,7 +14232,7 @@ L0905E:
         CLRA
         BRA     L0908E
 L09066:
-        BRCLR   >MainLoopPhaseMask,Z,#$01,L0909C         ; bit 0: one pass in 2 (about 24 ms)
+        BRCLR   >MainLoopPhaseMask,Z,#$01,L0909C         ; bit 0: one pass in 2 (about 25 ms)
         LDE     $0002,Y
         LDAA    E,Z
         INCA
@@ -14712,7 +14712,7 @@ L0957E:
         CMPB    >O2ColdStartCoolant
         BCC     L095B4
         LDAB    >O2ColdStartTimer,Z
-        BRCLR   >MainLoopPhaseMask,Z,#$80,L0959E         ; bit 7: one pass in 256 (about 3.1 s); the mask holds the trailing one bits of MainLoopCounter
+        BRCLR   >MainLoopPhaseMask,Z,#$80,L0959E         ; bit 7: one pass in 256 (about 3.2 s); the mask holds the trailing one bits of MainLoopCounter
         TBA
         INCA
         BEQ     L0959E
@@ -14744,7 +14744,7 @@ L095E4:
         CBA
         BCS     L095FE
         BSET    >O2CrossFlags,Z,#$01
-        BRCLR   >MainLoopPhaseMask,Z,#$04,L09606         ; bit 2: one pass in 8 (about 96 ms)
+        BRCLR   >MainLoopPhaseMask,Z,#$04,L09606         ; bit 2: one pass in 8 (about 100 ms)
         INC     >O2ColdPurgeCounter,Z
         BNE     L09606
         DEC     >O2ColdPurgeCounter,Z
@@ -14755,7 +14755,7 @@ L095FE:
 L09606:
         TST     >Count3s,Z
         BEQ     L0963A
-        BRCLR   >MainLoopPhaseMask,Z,#$02,L0963A         ; bit 1: one pass in 4 (about 48 ms)
+        BRCLR   >MainLoopPhaseMask,Z,#$02,L0963A         ; bit 1: one pass in 4 (about 50 ms)
         LDAA    >O2UpBank1Raw,Z
         CMPA    >O2ColdLeanRaw
         BHI     L09626
@@ -14835,7 +14835,7 @@ L096EE:
         BEQ     L096F8
         BSET    >Scratch0,Z,#$08
 L096F8:
-        BRCLR   >MainLoopPhaseMask,Z,#$80,L097F2         ; bit 7: one pass in 256 (about 3.1 s); the mask holds the trailing one bits of MainLoopCounter
+        BRCLR   >MainLoopPhaseMask,Z,#$80,L097F2         ; bit 7: one pass in 256 (about 3.2 s); the mask holds the trailing one bits of MainLoopCounter
         LDAA    >CoolantTemp,Z
         CMPA    >ThermostatCoolant
         BCS     L09728
@@ -16144,7 +16144,7 @@ L0A37C:
 L0A382:
         BCLR    >IdleFlags,Z,#$01                        ; bit 0: idle rpm loop hold timer started (IdleRpmLoop)
 L0A386:
-        BRCLR   >MainLoopPhaseMask,Z,#$04,L0A396         ; bit 2: one pass in 8 (about 96 ms)
+        BRCLR   >MainLoopPhaseMask,Z,#$04,L0A396         ; bit 2: one pass in 8 (about 100 ms)
         TST     >IdleLoopHold,Z
         BEQ     L0A396
         DEC     >IdleLoopHold,Z
@@ -16477,7 +16477,7 @@ IacLearn:
 L0A736:
         TST     >IacAcClutchTimer,Z
         BEQ     L0A748
-        BRCLR   >MainLoopPhaseMask,Z,#$10,L0A770         ; bit 4: one pass in 32 (about 383 ms)
+        BRCLR   >MainLoopPhaseMask,Z,#$10,L0A770         ; bit 4: one pass in 32 (about 401 ms)
         DEC     >IacAcClutchTimer,Z
         BRA     L0A770
 L0A748:
@@ -16726,7 +16726,7 @@ L0A9B8:
 ; Called from: IdleControl
 ;---------------------------------------------------------------------------------------------------
 IdleTargetControl:
-        BRCLR   >MainLoopPhaseMask,Z,#$02,L0A9D0         ; bit 1: one pass in 4 (about 48 ms)
+        BRCLR   >MainLoopPhaseMask,Z,#$02,L0A9D0         ; bit 1: one pass in 4 (about 50 ms)
         LDAA    >IacGearDelay,Z
         CMPA    #$FF
         BEQ     L0A9D0
@@ -16782,7 +16782,7 @@ L0AA44:
         BEQ     L0AA4E
         DEC     >IacAccelTimer,Z
 L0AA4E:
-        BRCLR   >MainLoopPhaseMask,Z,#$10,L0AA5E         ; bit 4: one pass in 32 (about 383 ms)
+        BRCLR   >MainLoopPhaseMask,Z,#$10,L0AA5E         ; bit 4: one pass in 32 (about 401 ms)
         TST     >IacGearSteps,Z
         BEQ     L0AA5E
         DEC     >IacGearSteps,Z
@@ -16845,7 +16845,7 @@ L0AB02:
         LBCC    L0AC24
         LDAA    >IacEventTimer,Z
         BEQ     L0AB1E
-        BRCLR   >MainLoopPhaseMask,Z,#$20,L0AC24         ; bit 5: one pass in 64 (about 766 ms)
+        BRCLR   >MainLoopPhaseMask,Z,#$20,L0AC24         ; bit 5: one pass in 64 (about 803 ms)
         DEC     >IacEventTimer,Z
         LBRA    L0AC24
 L0AB1E:
@@ -18001,7 +18001,7 @@ L0B8E6:
         STAA    >IdleMapLearned,Z
         BRA     L0B94E
 L0B8EC:
-        BRCLR   >MainLoopPhaseMask,Z,#$20,L0B94E         ; bit 5: one pass in 64 (about 766 ms)
+        BRCLR   >MainLoopPhaseMask,Z,#$20,L0B94E         ; bit 5: one pass in 64 (about 803 ms)
         LDAA    >Map,Z
         SUBA    >Scratch7,Z
         BCC     L0B8FE
@@ -18213,7 +18213,7 @@ L0BADC:
 ; Called from: IdleControl
 ;---------------------------------------------------------------------------------------------------
 IacFixedTarget:
-        BRCLR   >MainLoopPhaseMask,Z,#$40,L0BB1E         ; bit 6: one pass in 128 (about 1.5 s)
+        BRCLR   >MainLoopPhaseMask,Z,#$40,L0BB1E         ; bit 6: one pass in 128 (about 1.6 s)
         LDAA    >IacTarget,Z
         CMPA    #$04
         BLS     L0BAF6
@@ -18821,7 +18821,7 @@ L0C13C:
         JSR     Blend16
         AIS     #$04
         STAB    >AcSensorFiltered,Z
-        BRCLR   >MainLoopPhaseMask,Z,#$04,L0C19C         ; bit 2: one pass in 8 (about 96 ms)
+        BRCLR   >MainLoopPhaseMask,Z,#$04,L0C19C         ; bit 2: one pass in 8 (about 100 ms)
         LDE     >BatteryVoltsFiltered,Z
         LDAA    >BatteryVolts2,Z
         CLRB
@@ -18856,7 +18856,7 @@ L0C19C:
 ;---------------------------------------------------------------------------------------------------
 IdleRpmTarget:
         BRCLR   >EngineStateFlags,Z,#$80,L0C1F8          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
-        BRCLR   >MainLoopPhaseMask,Z,#$08,L0C1FC         ; bit 3: one pass in 16 (about 191 ms)
+        BRCLR   >MainLoopPhaseMask,Z,#$08,L0C1FC         ; bit 3: one pass in 16 (about 201 ms)
         LDD     >IdleRunTimer,Z
         INCB
         CMPB    #$4B
@@ -18879,7 +18879,7 @@ L0C20E:
         STAA    >IdleRampHold,Z
         BRA     L0C228
 L0C218:
-        BRCLR   >MainLoopPhaseMask,Z,#$80,L0C228         ; bit 7: one pass in 256 (about 3.1 s); the mask holds the trailing one bits of MainLoopCounter
+        BRCLR   >MainLoopPhaseMask,Z,#$80,L0C228         ; bit 7: one pass in 256 (about 3.2 s); the mask holds the trailing one bits of MainLoopCounter
         TST     >IdleRampHold,Z
         BEQ     L0C228
         DEC     >IdleRampHold,Z
@@ -18905,7 +18905,7 @@ L0C256:
         BLS     L0C276
         STAA    >IdleRampBlockTimer,Z
 L0C276:
-        BRCLR   >MainLoopPhaseMask,Z,#$80,L0C286         ; bit 7: one pass in 256 (about 3.1 s); the mask holds the trailing one bits of MainLoopCounter
+        BRCLR   >MainLoopPhaseMask,Z,#$80,L0C286         ; bit 7: one pass in 256 (about 3.2 s); the mask holds the trailing one bits of MainLoopCounter
         TST     >IdleRampBlockTimer,Z
         BEQ     L0C286
         DEC     >IdleRampBlockTimer,Z
@@ -18913,7 +18913,7 @@ L0C286:
         LDAA    >BatteryVolts2,Z
         CMPA    >IdleLowVoltsMin
         BCC     L0C2A2
-        BRCLR   >MainLoopPhaseMask,Z,#$80,L0C2A6         ; bit 7: one pass in 256 (about 3.1 s); the mask holds the trailing one bits of MainLoopCounter
+        BRCLR   >MainLoopPhaseMask,Z,#$80,L0C2A6         ; bit 7: one pass in 256 (about 3.2 s); the mask holds the trailing one bits of MainLoopCounter
         INC     >IdleLowVoltsTimer,Z
         BNE     L0C2A6
         DEC     >IdleLowVoltsTimer,Z
@@ -22218,18 +22218,18 @@ L0E8CC:
         CLR     $00,X
 L0E8D2:
         LDX     #$8326
-        BRCLR   >MainLoopPhaseMask,Z,#$08,L0E8DE         ; bit 3: one pass in 16 (about 191 ms)
+        BRCLR   >MainLoopPhaseMask,Z,#$08,L0E8DE         ; bit 3: one pass in 16 (about 201 ms)
         BSR     IncSaturate
 L0E8DE:
         BRCLR   >AcFlags,Z,#$02,L0E8E6                   ; bit 1: A/C clutch output changed since the last pass (AcCutLogic)
         CLR     $00,X
 L0E8E6:
-        BRCLR   >MainLoopPhaseMask,Z,#$04,L0E8F8         ; bit 2: one pass in 8 (about 96 ms)
+        BRCLR   >MainLoopPhaseMask,Z,#$04,L0E8F8         ; bit 2: one pass in 8 (about 100 ms)
         BRCLR   >PurgeCellFlags,Z,#$04,L0E8F8
         LDX     #$82E0
         BSR     IncSaturate
 L0E8F8:
-        BRCLR   >MainLoopPhaseMask,Z,#$80,L0E90E         ; bit 7: one pass in 256 (about 3.1 s); the mask holds the trailing one bits of MainLoopCounter
+        BRCLR   >MainLoopPhaseMask,Z,#$80,L0E90E         ; bit 7: one pass in 256 (about 3.2 s); the mask holds the trailing one bits of MainLoopCounter
         LDX     #$818F
         BRCLR   >O2ActiveFlags,Z,#$80,L0E90C             ; bit 7: upstream O2 sensor 1 active: output passed O2ActiveLow (latched, cleared when closed loop restarts)
         BSR     IncSaturate
@@ -22238,7 +22238,7 @@ L0E90C:
         CLR     $00,X
 L0E90E:
         LDX     #$8327
-        BRCLR   >MainLoopPhaseMask,Z,#$08,L0E91A         ; bit 3: one pass in 16 (about 191 ms)
+        BRCLR   >MainLoopPhaseMask,Z,#$08,L0E91A         ; bit 3: one pass in 16 (about 201 ms)
         BSR     IncSaturate
 L0E91A:
         BRCLR   >DriveFlags,Z,#$40,L0E922                ; bit 6: power steering pressure switch active: bit 6 of the switch bits collected from IoInputs0 (map chosen by $032D), unless P0551 is set (SwitchInputsRead)
@@ -23160,7 +23160,7 @@ L0F198:
 L0F1BC:
         LDAB    >PurgeDelay,Z
         BEQ     L0F1D8
-        BRCLR   >MainLoopPhaseMask,Z,#$80,L0F1E6         ; bit 7: one pass in 256 (about 3.1 s); the mask holds the trailing one bits of MainLoopCounter
+        BRCLR   >MainLoopPhaseMask,Z,#$80,L0F1E6         ; bit 7: one pass in 256 (about 3.2 s); the mask holds the trailing one bits of MainLoopCounter
         BRCLR   >EngineStateFlags,Z,#$80,L0F1E6          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
         DECB
         STAB    >PurgeDelay,Z
@@ -23339,7 +23339,7 @@ L0F3C0:
 L0F3D8:
         STAB    >PurgeVaporClosed,Z
 L0F3DC:
-        BRCLR   >MainLoopPhaseMask,Z,#$01,L0F3F2         ; bit 0: one pass in 2 (about 24 ms)
+        BRCLR   >MainLoopPhaseMask,Z,#$01,L0F3F2         ; bit 0: one pass in 2 (about 25 ms)
         LDD     >PurgeLearnTimeClosed
         INCW    >PurgeVapor44A,Z
         CPD     >PurgeVapor44A,Z
@@ -23573,7 +23573,7 @@ L0F68A:
         BCC     L0F6E0
         TSTA
         BEQ     L0F6A2
-        BRCLR   >MainLoopPhaseMask,Z,#$20,L0F6A6         ; bit 5: one pass in 64 (about 766 ms)
+        BRCLR   >MainLoopPhaseMask,Z,#$20,L0F6A6         ; bit 5: one pass in 64 (about 803 ms)
 L0F6A2:
         INC     >PurgeCellCount,Z
 L0F6A6:
@@ -24064,7 +24064,7 @@ L0FB9A:
         BEQ     L0FBD8
         LDD     >PurgeBattTimer,Z
         BEQ     L0FBD8
-        BRCLR   >MainLoopPhaseMask,Z,#$80,L0FBD2         ; bit 7: one pass in 256 (about 3.1 s); the mask holds the trailing one bits of MainLoopCounter
+        BRCLR   >MainLoopPhaseMask,Z,#$80,L0FBD2         ; bit 7: one pass in 256 (about 3.2 s); the mask holds the trailing one bits of MainLoopCounter
         SUBD    #$0001
         BNE     L0FBCE
         LDAA    >PurgeDelayInit

@@ -345,14 +345,14 @@ MainLoopWraps    equ $013A        ; $F813A
 Count3s          equ $013B        ; $F813B
 MainLoopCounter  equ $013C        ; $F813C
 MainLoopPhaseMask equ $013D        ; $F813D
-;                 bit 7: one pass in 256 (about 3.1 s); the mask holds the trailing one bits of MainLoopCounter
-;                 bit 6: one pass in 128 (about 1.5 s)
-;                 bit 5: one pass in 64 (about 766 ms)
-;                 bit 4: one pass in 32 (about 383 ms)
-;                 bit 3: one pass in 16 (about 191 ms)
-;                 bit 2: one pass in 8 (about 96 ms)
-;                 bit 1: one pass in 4 (about 48 ms)
-;                 bit 0: one pass in 2 (about 24 ms)
+;                 bit 7: one pass in 256 (about 3.2 s); the mask holds the trailing one bits of MainLoopCounter
+;                 bit 6: one pass in 128 (about 1.6 s)
+;                 bit 5: one pass in 64 (about 803 ms)
+;                 bit 4: one pass in 32 (about 401 ms)
+;                 bit 3: one pass in 16 (about 201 ms)
+;                 bit 2: one pass in 8 (about 100 ms)
+;                 bit 1: one pass in 4 (about 50 ms)
+;                 bit 0: one pass in 2 (about 25 ms)
 SciLogFlags      equ $013E        ; $F813E
 ;                 bit 7: knock events counted, knock sample pending (cleared by KnockLearn and KnockEventDecayStep)
 ;                 bit 6: alternative purge duty table in use (PurgeDutySelect)
@@ -363,7 +363,7 @@ SciLogFlags      equ $013E        ; $F813E
 ControlFlagsC33  equ $013F        ; $F813F
 ;                 bit 7: knock learn decay pass armed (KnockLearnDecayFlag)
 ;                 bit 6: hot-coolant idle step active (IdleTargetControl, IacShiftStepApply); read by spark trim and purge test
-;                 bit 5: engine turning for 1024 main-loop passes (about 12 s, Count3s at 4) since it started; set by AsdRelayControl, not cleared until reset
+;                 bit 5: engine turning for 1024 main-loop passes (about 13 s, Count3s at 4) since it started; set by AsdRelayControl, not cleared until reset
 ;                 bit 4: fuel trim adjust value differs from the stored copy (Reset, FuelTrimAdjustStore)
 ;                 bit 2: hot-coolant idle state (cleared with bit 6); read by spark trim, purge test, fan PWM
 ;                 bit 0: MIL lamp check done since the engine started (MilLampUpdate)

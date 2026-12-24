@@ -4916,7 +4916,7 @@ MonTaskC:
         LDAB    >RefPeriod,Z
         CMPB    #$30
         LBLS    L338EC
-        BRCLR   >MainLoopPhaseMask,Z,#$40,L3391A         ; bit 6: one pass in 128 (about 1.5 s)
+        BRCLR   >MainLoopPhaseMask,Z,#$40,L3391A         ; bit 6: one pass in 128 (about 1.6 s)
         BRSET   >LdpFlags3,Z,#$08,L3386E                 ; bit 3: MonTaskC phase 2: ASD relay held on (ControlFlags943 bit 4 cleared, AsdRelayControl skips meanwhile) and switched off again at the end; an engine-off check of ASD-powered outputs, probably
         BRSET   >LdpFlags3,Z,#$04,L33816                 ; bit 2: MonTaskC phase 1 started (IoCtl12 bit 14 set)
         TPD
@@ -7740,7 +7740,7 @@ L36552:
 ;---------------------------------------------------------------------------------------------------
 OutputTestLdp:
         BRCLR   >Options033E,#$02,L3656C                 ; bit 1: leak detection pump fitted (LDP monitor and tests; start and closed-loop branches); LDP monitor row 6 of ObdMonitorOptionBits
-        BRCLR   >MainLoopPhaseMask,Z,#$40,L3656C         ; bit 6: one pass in 128 (about 1.5 s)
+        BRCLR   >MainLoopPhaseMask,Z,#$40,L3656C         ; bit 6: one pass in 128 (about 1.6 s)
         LDE     >IoDriver62,Z
         EORE    #$2000
         STE     >IoDriver62,Z
@@ -7839,7 +7839,7 @@ L36638:
 ; Called from: EquipmentInit
 ;---------------------------------------------------------------------------------------------------
 DiagRamSession2:
-        BRCLR   >MainLoopPhaseMask,Z,#$04,L3664E         ; bit 2: one pass in 8 (about 96 ms)
+        BRCLR   >MainLoopPhaseMask,Z,#$04,L3664E         ; bit 2: one pass in 8 (about 100 ms)
         LDAA    >DiagRam9B6,Z
         DECA
         CMPA    #$FF
@@ -9485,7 +9485,7 @@ L39126:
         LDAB    >AsdOffRefCount
         LDAA    >BatteryVolts2,Z
         CMPA    #$B2
-        BRSET   >ControlFlagsC33,Z,#$20,L39144           ; bit 5: engine turning for 1024 main-loop passes (about 12 s, Count3s at 4) since it started; set by AsdRelayControl, not cleared until reset
+        BRSET   >ControlFlagsC33,Z,#$20,L39144           ; bit 5: engine turning for 1024 main-loop passes (about 13 s, Count3s at 4) since it started; set by AsdRelayControl, not cleared until reset
         BCC     L3914A
         CPE     >AsdOffTimeWarm
         BEQ     L3914A
@@ -9508,7 +9508,7 @@ L39160:
         LDAB    >Count3s,Z
         CMPB    #$04
         BCS     L39172
-        BSET    >ControlFlagsC33,Z,#$20                  ; bit 5: engine turning for 1024 main-loop passes (about 12 s, Count3s at 4) since it started; set by AsdRelayControl, not cleared until reset
+        BSET    >ControlFlagsC33,Z,#$20                  ; bit 5: engine turning for 1024 main-loop passes (about 13 s, Count3s at 4) since it started; set by AsdRelayControl, not cleared until reset
 L39172:
         RTS
 
@@ -9604,7 +9604,7 @@ AcClutchControl:
         CMPA    >AcBattTempMinFault
         BLS     L392E8
 L39288:
-        BRCLR   >MainLoopPhaseMask,Z,#$01,L39410         ; bit 0: one pass in 2 (about 24 ms)
+        BRCLR   >MainLoopPhaseMask,Z,#$01,L39410         ; bit 0: one pass in 2 (about 25 ms)
         BRCLR   >IdleAcFlags,Z,#$80,L392A0               ; bit 7: A/C idle step active (IdleTargetControl); AcClutchControl reads it
         BSET    >AcFlags,Z,#$C0                          ; bit 7: A/C off when set (AcClutchControl): the debounced copy of bit 6, which it follows after AcClutchTimer; set at once with bit 6 for a refrigerant pressure or battery temperature fault and at reset; AcCutLogic switches the clutch relay on only while it is clear; bit 6: A/C off request when set (AcClutchControl): cleared while the A/C switch (or the bus request) asks for A/C, set when it does not, outside the refrigerant pressure window, with bus message bit 4 (bit 2) or held by the purge test; bit 7 follows it after the delay
 L39298:
@@ -9727,7 +9727,7 @@ L393F6:
 L39400:
         INC     >AcCycleCount,Z
 L39404:
-        BRCLR   >MainLoopPhaseMask,Z,#$08,L3940C         ; bit 3: one pass in 16 (about 191 ms)
+        BRCLR   >MainLoopPhaseMask,Z,#$08,L3940C         ; bit 3: one pass in 16 (about 201 ms)
         INCB
 L3940C:
         STAB    >AcClutchTimer,Z
@@ -9807,7 +9807,7 @@ L394DC:
         LDAA    >AcWotCutTimer,Z
         CMPA    >AcWotCutTime
         BCC     L394FC
-        BRCLR   >MainLoopPhaseMask,Z,#$20,L39500         ; bit 5: one pass in 64 (about 766 ms)
+        BRCLR   >MainLoopPhaseMask,Z,#$20,L39500         ; bit 5: one pass in 64 (about 803 ms)
         INC     >AcWotCutTimer,Z
         BRA     L39500
 L394F8:
@@ -9845,7 +9845,7 @@ L3954A:
         LDAA    >AcLaunchCutTimer,Z
         CMPA    >AcLaunchCutTime
         BCC     L3956A
-        BRCLR   >MainLoopPhaseMask,Z,#$20,L3956E         ; bit 5: one pass in 64 (about 766 ms)
+        BRCLR   >MainLoopPhaseMask,Z,#$20,L3956E         ; bit 5: one pass in 64 (about 803 ms)
         INC     >AcLaunchCutTimer,Z
         BRA     L3956E
 L39566:
@@ -10543,7 +10543,7 @@ EgrZeroCheck:
         LDAA    >CoolantTemp,Z
         CMPA    >EgrZeroArmCoolant
         LBLS    L39D58
-        BRCLR   >MainLoopPhaseMask,Z,#$04,L39DC8         ; bit 2: one pass in 8 (about 96 ms)
+        BRCLR   >MainLoopPhaseMask,Z,#$04,L39DC8         ; bit 2: one pass in 8 (about 100 ms)
         LDAA    >EgrMonTimer,Z
         CMPA    >EgrZeroArmTime
         BCC     L39D5E
@@ -10695,7 +10695,7 @@ L39EAE:
         CLRB
         CMPA    >FanAcTimer,Z
         BCS     L39EDA
-        BRCLR   >MainLoopPhaseMask,Z,#$08,L39ED2         ; bit 3: one pass in 16 (about 191 ms)
+        BRCLR   >MainLoopPhaseMask,Z,#$08,L39ED2         ; bit 3: one pass in 16 (about 201 ms)
         INC     >FanAcTimer,Z
 L39ED2:
         BRA     L39ED8
@@ -10778,7 +10778,7 @@ L39FA8:
         BRSET   >FanFlags,Z,#$04,L3A010                  ; bit 2: vehicle speed below FanWarmupSpeedMax (FanWarmupState)
         LBRA    L3A06A
 L39FB2:
-        BRCLR   >MainLoopPhaseMask,Z,#$10,L39FC4         ; bit 4: one pass in 32 (about 383 ms)
+        BRCLR   >MainLoopPhaseMask,Z,#$10,L39FC4         ; bit 4: one pass in 32 (about 401 ms)
         LDAB    >FanStageTimer,Z
         INCB
         BEQ     L39FC4
@@ -10857,7 +10857,7 @@ L3A06A:
 ; Called from: FanMain
 ;---------------------------------------------------------------------------------------------------
 FanRelayControl:
-        BRCLR   >MainLoopPhaseMask,Z,#$01,L3A3A4         ; bit 0: one pass in 2 (about 24 ms)
+        BRCLR   >MainLoopPhaseMask,Z,#$01,L3A3A4         ; bit 0: one pass in 2 (about 25 ms)
         LDAB    >EngineStateFlags,Z
         BITB    #$80
         BNE     L3A11E
@@ -11031,7 +11031,7 @@ L3A2D2:
         CMPB    #$02
         BNE     L3A32C
         BRSET   >Options0334,#$01,L3A2F6                 ; bit 0: fan relay variant (FanRelayControl, QspiOutputStatus)
-        BRCLR   >MainLoopPhaseMask,Z,#$10,L3A2EC         ; bit 4: one pass in 32 (about 383 ms)
+        BRCLR   >MainLoopPhaseMask,Z,#$10,L3A2EC         ; bit 4: one pass in 32 (about 401 ms)
         INC     >FanStageTimer,Z
         BNE     L3A2EC
         DEC     >FanStageTimer,Z
@@ -11218,7 +11218,7 @@ L3A4D4:
         LDAA    >FanIdleTimer,Z
         CMPA    >FanIdleTimeMax
         BCC     L3A4F2
-        BRCLR   >MainLoopPhaseMask,Z,#$20,L3A4E8         ; bit 5: one pass in 64 (about 766 ms)
+        BRCLR   >MainLoopPhaseMask,Z,#$20,L3A4E8         ; bit 5: one pass in 64 (about 803 ms)
         INC     >FanIdleTimer,Z
 L3A4E8:
         BSET    >FanFlags,Z,#$08                         ; bit 3: fan idle state: engine idling, idle timer counting (FanIdleState)
@@ -11253,7 +11253,7 @@ L3A524:
         LDAA    >CoolantTemp,Z
         CMPA    >FanWarmupCoolantMin
         BCS     L3A554
-        BRCLR   >MainLoopPhaseMask,Z,#$80,L3A538         ; bit 7: one pass in 256 (about 3.1 s); the mask holds the trailing one bits of MainLoopCounter
+        BRCLR   >MainLoopPhaseMask,Z,#$80,L3A538         ; bit 7: one pass in 256 (about 3.2 s); the mask holds the trailing one bits of MainLoopCounter
         INC     >FanWarmupTimer,Z
 L3A538:
         LDAA    >VehicleSpeed,Z
@@ -11276,7 +11276,7 @@ L3A558:
 ; Called from: FanMain
 ;---------------------------------------------------------------------------------------------------
 FanPwmMain:
-        BRCLR   >MainLoopPhaseMask,Z,#$01,L3A63E         ; bit 0: one pass in 2 (about 24 ms)
+        BRCLR   >MainLoopPhaseMask,Z,#$01,L3A63E         ; bit 0: one pass in 2 (about 25 ms)
         LDAA    >ActuatorTest,Z
         CMPA    #$08
         LBEQ    L3A63E
@@ -13391,7 +13391,7 @@ SpeedCtlCancelMonitor:
         BRSET   >IoInputs0,Z,#$01,L3C2E6                 ; bit 0: speed control switch input (SpeedCtlSwitchCheck, SpeedCtlCancelMonitor)
         BRSET   >SwitchInputs,Z,#$01,L3C2E6              ; bit 0: brake switch (BrakeSwitchMonitor, idle, speed damping, purge test)
         BRSET   >IoCtl12,Z,#$01,L3C2E6
-        BRCLR   >MainLoopPhaseMask,Z,#$04,L3C36E         ; bit 2: one pass in 8 (about 96 ms)
+        BRCLR   >MainLoopPhaseMask,Z,#$04,L3C36E         ; bit 2: one pass in 8 (about 100 ms)
         LDY     #$42BC
         JSR     ReportFault
         LBCC    L3C36E
@@ -13411,7 +13411,7 @@ L3C2E6:
 L3C310:
         TST     >SpeedCtlCancelTimer,Z
         BEQ     L3C322
-        BRCLR   >MainLoopPhaseMask,Z,#$08,L3C368         ; bit 3: one pass in 16 (about 191 ms)
+        BRCLR   >MainLoopPhaseMask,Z,#$08,L3C368         ; bit 3: one pass in 16 (about 201 ms)
         DEC     >SpeedCtlCancelTimer,Z
         BNE     L3C368
 L3C322:
@@ -14526,7 +14526,7 @@ L3DBE6:
         BEQ     L3DC2C
         LDD     >PurgeBattTimer,Z
         BEQ     L3DC2C
-        BRCLR   >MainLoopPhaseMask,Z,#$80,L3DC26         ; bit 7: one pass in 256 (about 3.1 s); the mask holds the trailing one bits of MainLoopCounter
+        BRCLR   >MainLoopPhaseMask,Z,#$80,L3DC26         ; bit 7: one pass in 256 (about 3.2 s); the mask holds the trailing one bits of MainLoopCounter
         SUBD    #$0001
         BNE     L3DC22
         LDAA    >PurgeDelayInit
@@ -15314,7 +15314,7 @@ PurgeVaporLearn:
 L3E378:
         LDAB    >PurgeDelay,Z
         BEQ     L3E394
-        BRCLR   >MainLoopPhaseMask,Z,#$80,L3E3A8         ; bit 7: one pass in 256 (about 3.1 s); the mask holds the trailing one bits of MainLoopCounter
+        BRCLR   >MainLoopPhaseMask,Z,#$80,L3E3A8         ; bit 7: one pass in 256 (about 3.2 s); the mask holds the trailing one bits of MainLoopCounter
         BRCLR   >EngineStateFlags,Z,#$80,L3E3A8          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
         DECB
         STAB    >PurgeDelay,Z
@@ -15488,7 +15488,7 @@ L3E582:
 L3E59A:
         STAB    >PurgeVaporClosed,Z
 L3E59E:
-        BRCLR   >MainLoopPhaseMask,Z,#$01,L3E5B4         ; bit 0: one pass in 2 (about 24 ms)
+        BRCLR   >MainLoopPhaseMask,Z,#$01,L3E5B4         ; bit 0: one pass in 2 (about 25 ms)
         LDD     >PurgeLearnTimeClosed
         INCW    >PurgeVapor44A,Z
         CPD     >PurgeVapor44A,Z
@@ -15741,7 +15741,7 @@ L3E874:
         BCC     L3E8CE
         TSTA
         BEQ     L3E88C
-        BRCLR   >MainLoopPhaseMask,Z,#$20,L3E890         ; bit 5: one pass in 64 (about 766 ms)
+        BRCLR   >MainLoopPhaseMask,Z,#$20,L3E890         ; bit 5: one pass in 64 (about 803 ms)
 L3E88C:
         INC     >PurgeCellCount,Z
 L3E890:
@@ -15849,7 +15849,7 @@ PurgeFlowAdaptation:
         BRSET   >PurgeCtlFlags,Z,#$10,L3E99E             ; bit 4: purge adaptation: large rich error (PurgeAdaptRichLarge)
         TST     >PurgeAdaptHoldTimer,Z
         BEQ     L3E99E
-        BRCLR   >MainLoopPhaseMask,Z,#$02,L3EACC         ; bit 1: one pass in 4 (about 48 ms)
+        BRCLR   >MainLoopPhaseMask,Z,#$02,L3EACC         ; bit 1: one pass in 4 (about 50 ms)
         DEC     >PurgeAdaptHoldTimer,Z
         LBRA    L3EACC
 L3E99E:
@@ -15889,7 +15889,7 @@ L3EA0C:
         LDAA    >PurgeAdaptCounter,Z
         CMPA    >PurgeAdaptUpTime
         BCC     L3EA22
-        BRCLR   >MainLoopPhaseMask,Z,#$02,L3EA88         ; bit 1: one pass in 4 (about 48 ms)
+        BRCLR   >MainLoopPhaseMask,Z,#$02,L3EA88         ; bit 1: one pass in 4 (about 50 ms)
         INC     >PurgeAdaptCounter,Z
         BRA     L3EA88
 L3EA22:
@@ -15914,7 +15914,7 @@ L3EA54:
         LDAA    >PurgeAdaptCounter,Z
         CMPA    >PurgeAdaptDownTime
         BCC     L3EA6A
-        BRCLR   >MainLoopPhaseMask,Z,#$02,L3EA88         ; bit 1: one pass in 4 (about 48 ms)
+        BRCLR   >MainLoopPhaseMask,Z,#$02,L3EA88         ; bit 1: one pass in 4 (about 50 ms)
         INC     >PurgeAdaptCounter,Z
         BRA     L3EA88
 L3EA6A:

@@ -302,9 +302,9 @@
    "size": 4600,
    "owner_group": "unassigned",
    "modified": true,
-   "modification": "relative links to ECU-Test-Bench files that were not copied now point to the private bench repository at the source commit (2026-12-22, owner decision)",
-   "sha256_after": "2796ba87c2e2591917babd21fbf30aabe38bac9d24d7ea8cacc668235a1b88a5",
-   "size_after": 4723
+   "modification": "relative links to ECU-Test-Bench files that were not copied now point to the private bench repository at the source commit (2026-12-22, owner decision); model times updated for the 16.000 MHz system clock (2026-12-24)",
+   "sha256_after": "1ad158508a4ccac8f839fd1b326d60757482c42d080bfcd5cfcc4a6f012ad2e2",
+   "size_after": 4986
   },
   {
    "destination": "emulator/profiles/S01_CODEX_TRANSFER_AUDIT_2026-12-05.md",

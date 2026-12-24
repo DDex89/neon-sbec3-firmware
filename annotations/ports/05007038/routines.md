@@ -51,7 +51,7 @@ RevLimit and RevLimitAlt end it below their thresholds. DriveFlags bit 5 selects
 
 ## 0831A WotModeDelay
 WOT mode with a delay: above a vehicle speed the WOT flag in FuelModeFlags is set only after
-WotDelayTimer has run up (one step per 383 ms); below it at once.
+WotDelayTimer has run up (one step per 401 ms); below it at once.
 
 ## 0D954 PurgeDutyOutput
 From IRQ2: purge solenoid duty to the output driver register ($086C bits 13 and 14 for 0 % and
@@ -62,7 +62,7 @@ From the reference interrupt: reference period, RefPeriodLow and the crank perio
 
 ## 10F2A FanWarmupState
 Fan warm-up state (FanFlags bit 2) from coolant, battery temperature, vehicle speed and
-FanWarmupCount. FanWarmupTimer counts FanWarmupCount up every 3.1 s.
+FanWarmupCount. FanWarmupTimer counts FanWarmupCount up every 3.2 s.
 
 ## 1167E BusRpmHold
 Holds the rpm sent on the bus while the A/C idle bus timer runs (IacAcFlags bit 1,
@@ -158,7 +158,7 @@ cleared otherwise. The bit stays set once set. Named AcRequestUpdate before 2026
 Torque converter lock-up of a PCM-controlled 3-speed automatic (31TH), run while EquipmentFlags
 bit 4 is set. Lock-up flag FanBusFlags bit 7: set = lock-up off, clear = applied; it goes to the
 output driver (map 6 bit 0). Set at once with the throttle closed, out of gear (DriveFlags bit 5),
-coolant below TccCoolantMin, the brake on while BrakeOnTime (time with the brake on, steps of about 1.5 s) is not above TccBrakeTimeMin, so a
+coolant below TccCoolantMin, the brake on while BrakeOnTime (time with the brake on, steps of about 1.6 s) is not above TccBrakeTimeMin, so a
 brake switch read as on for longer no longer blocks the lock-up, a throttle
 or MAP sensor fault or some stored faults, a MAP rise from TccMapRef of TccMapRiseMax or more below
 speed TccSpeedSplit, or a MAP drop of TccMapDropMax (TccMapDropMaxLow below throttle
@@ -184,7 +184,7 @@ off.
 
 ## 0A15E PeriodChangeTrack
 As in 05293190AC: extends a 16-bit TCNT period past one wrap; $00,X counts TCNT half-wraps
-(31.25 ms) since the last edge, $01,X keeps the period high byte as count / 2. The crank record is
+(32.77 ms) since the last edge, $01,X keeps the period high byte as count / 2. The crank record is
 X = $8584 (RefHalfWraps, RefPeriod); unless Options0324 bit 7 is set it takes the last edge time
 from $06,X instead of $04,X. Called by CalcEngineRpm every main-loop pass, by Isr_GPT_IC1 and
 RefPeriodUpdate; AsdRelayControl compares RefHalfWraps with AsdOffRefCount*.

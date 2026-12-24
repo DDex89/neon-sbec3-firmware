@@ -676,7 +676,7 @@ TccMapDropMax:
 TccMapDropMaxLow:
         dc.b    $00                                      ; Lock-up: MAP drop (from TccMapRef) that releases the lock-up, below throttle TccMapDropThrottle
 TccBrakeTimeMin:
-        dc.b    $00                                      ; Lock-up: with the brake switch on, the lock-up stays released until BrakeOnTime (time with the brake on, steps of about 1.5 s, SwitchInputsRead) is above this value; a switch read as on for longer no longer blocks it
+        dc.b    $00                                      ; Lock-up: with the brake switch on, the lock-up stays released until BrakeOnTime (time with the brake on, steps of about 1.6 s, SwitchInputsRead) is above this value; a switch read as on for longer no longer blocks it
 
 ;---------------------------------------------------------------------------------------------------
 ; TccHoldThrottleMax ($0471): 2D table, 1 points, unsigned
@@ -11570,7 +11570,7 @@ SciErrorCount:
 SciRxIndexMax:
         dc.b    $0F                                      ; Serial receive: largest receive index (SciRxIndex)
 CamFaultClearSwitch:
-        dc.b    $00                                      ; CamFaultClear: when not zero the counts CamFault18D/CamFaultCount2 are cleared every 0.19 s pass
+        dc.b    $00                                      ; CamFaultClear: when not zero the counts CamFault18D/CamFaultCount2 are cleared once every 256 main-loop passes (about 3.2 s)
         dc.b    $FF,$FF,$01,$04,$02,$05,$04,$00,$08,$01,$10,$02,$20,$03,$04,$03
         dc.b    $08,$04,$10,$05,$20,$06,$01,$01,$02,$02,$03,$05,$01,$04,$03,$05
         dc.b    $02,$06,$01,$04,$02,$06
@@ -15756,18 +15756,18 @@ L0C508:
         CLR     $00,X
 L0C50E:
         LDX     #$8A53
-        BRCLR   >MainLoopPhaseMask,Z,#$08,L0C51A         ; bit 3: one pass in 16 (about 191 ms)
+        BRCLR   >MainLoopPhaseMask,Z,#$08,L0C51A         ; bit 3: one pass in 16 (about 201 ms)
         BSR     IncSaturate
 L0C51A:
         BRCLR   >AcFlags,Z,#$02,L0C522                   ; bit 1: A/C clutch output changed since the last pass (AcCutLogic)
         CLR     $00,X
 L0C522:
-        BRCLR   >MainLoopPhaseMask,Z,#$04,L0C534         ; bit 2: one pass in 8 (about 96 ms)
+        BRCLR   >MainLoopPhaseMask,Z,#$04,L0C534         ; bit 2: one pass in 8 (about 100 ms)
         BRCLR   >PurgeCellFlags,Z,#$04,L0C534
         LDX     #$8543
         BSR     IncSaturate
 L0C534:
-        BRCLR   >MainLoopPhaseMask,Z,#$80,L0C54A         ; bit 7: one pass in 256 (about 3.1 s); the mask holds the trailing one bits of MainLoopCounter
+        BRCLR   >MainLoopPhaseMask,Z,#$80,L0C54A         ; bit 7: one pass in 256 (about 3.2 s); the mask holds the trailing one bits of MainLoopCounter
         LDX     #$86C8
         BRCLR   >O2ActiveFlags,Z,#$80,L0C548             ; bit 7: upstream O2 sensor 1 active: output passed O2ActiveLow (latched, cleared when closed loop restarts)
         BSR     IncSaturate
@@ -15776,7 +15776,7 @@ L0C548:
         CLR     $00,X
 L0C54A:
         LDX     #$8A54
-        BRCLR   >MainLoopPhaseMask,Z,#$08,L0C556         ; bit 3: one pass in 16 (about 191 ms)
+        BRCLR   >MainLoopPhaseMask,Z,#$08,L0C556         ; bit 3: one pass in 16 (about 201 ms)
         BSR     IncSaturate
 L0C556:
         BRCLR   >DriveFlags,Z,#$40,L0C55E                ; bit 6: power steering pressure switch active: bit 6 of the switch bits collected from IoInputs0 (map chosen by $032D), unless P0551 is set (SwitchInputsRead)

@@ -766,7 +766,7 @@ TccMapDropMax:
 TccMapDropMaxLow:
         dc.b    $A4                                      ; Lock-up: MAP drop (from TccMapRef) that releases the lock-up, below throttle TccMapDropThrottle
 TccBrakeTimeMin:
-        dc.b    $1F                                      ; Lock-up: with the brake switch on, the lock-up stays released until BrakeOnTime (time with the brake on, steps of about 1.5 s, SwitchInputsRead) is above this value; a switch read as on for longer no longer blocks it
+        dc.b    $1F                                      ; Lock-up: with the brake switch on, the lock-up stays released until BrakeOnTime (time with the brake on, steps of about 1.6 s, SwitchInputsRead) is above this value; a switch read as on for longer no longer blocks it
 
 ;---------------------------------------------------------------------------------------------------
 ; TccHoldThrottleMax ($04F7): 2D table, 5 points, unsigned
@@ -11290,7 +11290,7 @@ SciErrorCount:
 SciRxIndexMax:
         dc.b    $0F                                      ; Serial receive: largest receive index (SciRxIndex)
 CamFaultClearSwitch:
-        dc.b    $00                                      ; CamFaultClear: when not zero the counts CamFault18D/CamFaultCount2 are cleared every 0.19 s pass
+        dc.b    $00                                      ; CamFaultClear: when not zero the counts CamFault18D/CamFaultCount2 are cleared once every 256 main-loop passes (about 3.2 s)
         dc.b    $FF,$FF,$01,$04,$02,$05,$04,$00,$08,$01,$10,$02,$20,$03,$04,$03
         dc.b    $08,$04,$10,$05,$20,$06,$01,$01,$02,$02,$03,$05,$01,$04,$03,$05
         dc.b    $02,$06,$01,$04,$02,$06
@@ -11857,9 +11857,9 @@ L08332:
 ; Vector $38
 ;
 ; Periodic interrupt, every 0.896 ms. Increments PitTickCounter and LoopTickCounter (the main-loop
-; pacing) and runs work selected by the low bits of PitTickCounter: odd ticks every 1.71 ms; ticks
+; pacing) and runs work selected by the low bits of PitTickCounter: odd ticks every 1.79 ms; ticks
 ; 2 mod 4 start the next ADC conversion sequence (ADCTL1 = $24); ticks 4 mod 8 call IacStepperDrive.
-; Every 24 ticks (20.5 ms) CcdTransmit runs, or PciPitTick with Options032E bit 2. Every tick it also
+; Every 24 ticks (21.5 ms) CcdTransmit runs, or PciPitTick with Options032E bit 2. Every tick it also
 ; drives the generator field PWM (IoDriver6E bit 13) with Options0338 bit 1 and calls FanPwmOutputCheck
 ; with Options0334 bit 4. While O2HeaterSample is set the handler does nothing (the counters stop).
 ;---------------------------------------------------------------------------------------------------
@@ -14832,8 +14832,8 @@ L0AD02:
 ; MainLoopCounters ($0C000)
 ; Called from: MainLoop
 ;
-; Increments MainLoopCounter. Every 256 passes (3.06 s) increments the saturating Count3s and, while
-; the engine turns, copies it to RunTime and counts FlexLearnStartCoolantValue down to zero; every 16 passes (191 ms) increments the saturating Count191ms. Stores in
+; Increments MainLoopCounter. Every 256 passes (3.21 s) increments the saturating Count3s and, while
+; the engine turns, copies it to RunTime and counts FlexLearnStartCoolantValue down to zero; every 16 passes (201 ms) increments the saturating Count191ms. Stores in
 ; MainLoopPhaseMask a mask of the trailing one bits of the counter: bit n is set once every
 ; 2^(n+1) passes, so routines test it to run at a slower rate.
 ;---------------------------------------------------------------------------------------------------
@@ -15601,18 +15601,18 @@ L0C522:
         CLR     $00,X
 L0C528:
         LDX     #$8A4E
-        BRCLR   >MainLoopPhaseMask,Z,#$08,L0C534         ; bit 3: one pass in 16 (about 191 ms)
+        BRCLR   >MainLoopPhaseMask,Z,#$08,L0C534         ; bit 3: one pass in 16 (about 201 ms)
         BSR     IncSaturate
 L0C534:
         BRCLR   >AcFlags,Z,#$02,L0C53C                   ; bit 1: A/C clutch output changed since the last pass (AcCutLogic)
         CLR     $00,X
 L0C53C:
-        BRCLR   >MainLoopPhaseMask,Z,#$04,L0C54E         ; bit 2: one pass in 8 (about 96 ms)
+        BRCLR   >MainLoopPhaseMask,Z,#$04,L0C54E         ; bit 2: one pass in 8 (about 100 ms)
         BRCLR   >PurgeCellFlags,Z,#$04,L0C54E
         LDX     #$8543
         BSR     IncSaturate
 L0C54E:
-        BRCLR   >MainLoopPhaseMask,Z,#$80,L0C564         ; bit 7: one pass in 256 (about 3.1 s); the mask holds the trailing one bits of MainLoopCounter
+        BRCLR   >MainLoopPhaseMask,Z,#$80,L0C564         ; bit 7: one pass in 256 (about 3.2 s); the mask holds the trailing one bits of MainLoopCounter
         LDX     #$86C8
         BRCLR   >O2ActiveFlags,Z,#$80,L0C562             ; bit 7: upstream O2 sensor 1 active: output passed O2ActiveLow (latched, cleared when closed loop restarts)
         BSR     IncSaturate
@@ -15621,7 +15621,7 @@ L0C562:
         CLR     $00,X
 L0C564:
         LDX     #$8A4F
-        BRCLR   >MainLoopPhaseMask,Z,#$08,L0C570         ; bit 3: one pass in 16 (about 191 ms)
+        BRCLR   >MainLoopPhaseMask,Z,#$08,L0C570         ; bit 3: one pass in 16 (about 201 ms)
         BSR     IncSaturate
 L0C570:
         BRCLR   >DriveFlags,Z,#$40,L0C578                ; bit 6: power steering pressure switch active: bit 6 of the switch bits collected from IoInputs0 (map chosen by $032D), unless P0551 is set (SwitchInputsRead)

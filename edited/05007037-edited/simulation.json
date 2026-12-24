@@ -201,17 +201,17 @@
    "fuel_pct": 0.0
   },
   "B, thresholds opened (control) 4800 rpm": {
-   "on_after_s": 15.5,
+   "on_after_s": 16.05632,
    "wot_time_enrich_max": 2,
    "fuel_pct": 0.78125
   },
   "B, thresholds opened (control) 5760 rpm": {
-   "on_after_s": 15.5,
+   "on_after_s": 16.05632,
    "wot_time_enrich_max": 12,
    "fuel_pct": 4.6875
   },
   "B, thresholds opened (control) 6976 rpm": {
-   "on_after_s": 15.5,
+   "on_after_s": 16.05632,
    "wot_time_enrich_max": 15,
    "fuel_pct": 5.859375
   }

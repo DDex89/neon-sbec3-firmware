@@ -4173,7 +4173,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x16F" flags="0x0">
   <title>O2OffsetLean1</title>
-  <description>Upstream O2, bank 1, while the sensor reads lean: offset subtracted from the raw reading before O2VoltageScale (O2SwitchState stores it at $0A,X, O2UpTrim subtracts it), against the O2 offset timer ClosedLoop751 ($0542) (counts down once per 256 main loops, about 3.1 s, while a sensor is active); no offset once the timer is 0. Reached through the bank 1 O2 descriptor $8714 (+$20) $1204, 2D; inputs: ?</description>
+  <description>Upstream O2, bank 1, while the sensor reads lean: offset subtracted from the raw reading before O2VoltageScale (O2SwitchState stores it at $0A,X, O2UpTrim subtracts it), against the O2 offset timer ClosedLoop751 ($0542) (counts down once per 256 main loops, about 3.2 s, while a sensor is active); no offset once the timer is 0. Reached through the bank 1 O2 descriptor $8714 (+$20) $1204, 2D; inputs: ?</description>
   <CATEGORYMEM index="0" category="9" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -11126,7 +11126,7 @@
  </XDFTABLE>
  <XDFTABLE uniqueid="0x22B" flags="0x0">
   <title>CoolantWarmupTime</title>
-  <description>P0125 closed-loop temperature monitor (CoolantWarmupMonitor): time allowed (Count3s, about 3 s per count) against StartCoolantTemp2 to reach the coolant limit $25B9 $2597, 2D; inputs: StartCoolantTemp2</description>
+  <description>P0125 closed-loop temperature monitor (CoolantWarmupMonitor): time allowed (Count3s, about 3.2 s per count) against StartCoolantTemp2 to reach the coolant limit $25B9 $2597, 2D; inputs: StartCoolantTemp2</description>
   <CATEGORYMEM index="0" category="7" />
   <XDFAXIS id="x" uniqueid="0x0">
    <units />
@@ -15372,7 +15372,7 @@
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x2D6" flags="0x0">
   <title>AcLaunchCutTime</title>
-  <description>A/C cut-out 2: length of the cut, in steps of one pass in 64 (about 766 ms) $0412</description>
+  <description>A/C cut-out 2: length of the cut, in steps of one pass in 64 (about 803 ms) $0412</description>
   <CATEGORYMEM index="0" category="17" />
   <EMBEDDEDDATA mmedaddress="0x412" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
@@ -15396,7 +15396,7 @@
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x2D8" flags="0x0">
   <title>AcWotCutTime</title>
-  <description>A/C cut-out 1: length of the cut, in steps of one pass in 64 (about 766 ms) $0414</description>
+  <description>A/C cut-out 1: length of the cut, in steps of one pass in 64 (about 803 ms) $0414</description>
   <CATEGORYMEM index="0" category="17" />
   <EMBEDDEDDATA mmedaddress="0x414" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
@@ -23138,7 +23138,7 @@
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x559" flags="0x0">
   <title>EgrMonRunTimeMin</title>
-  <description>EGR monitor test: Count3s at or above this (about 3 s per count) $2633</description>
+  <description>EGR monitor test: Count3s at or above this (about 3.2 s per count) $2633</description>
   <CATEGORYMEM index="0" category="3" />
   <EMBEDDEDDATA mmedaddress="0x2633" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />

@@ -4153,7 +4153,7 @@
   },
   "046A": {
    "name": "TccBrakeTimeMin",
-   "desc": "Lock-up: with the brake switch on, the lock-up stays released until BrakeOnTime (time with the brake on, steps of about 1.5 s, SwitchInputsRead) is above this value; a switch read as on for longer no longer blocks it",
+   "desc": "Lock-up: with the brake switch on, the lock-up stays released until BrakeOnTime (time with the brake on, steps of about 1.6 s, SwitchInputsRead) is above this value; a switch read as on for longer no longer blocks it",
    "category": "Transmission",
    "size": 1
   },
@@ -11990,7 +11990,7 @@
   },
   "753C": {
    "name": "CamFaultClearSwitch",
-   "desc": "CamFaultClear: when not zero the counts CamFault18D/CamFaultCount2 are cleared every 0.19 s pass",
+   "desc": "CamFaultClear: when not zero the counts CamFault18D/CamFaultCount2 are cleared once every 256 main-loop passes (about 3.2 s)",
    "category": "Diagnostics",
    "size": 1
   },

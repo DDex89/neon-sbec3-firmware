@@ -63,7 +63,7 @@ texts themselves.
   `IdleMapPsAdder`, `VacLeakPsAdder`. `IdleTargetRpmPN` is the idle target in gear on an automatic
   (`DriveFlags` bit 5 set): `IdleTargetRpmDrive`. `BusFlags9CE` is the data of the transmission
   module message $DC, not an A/C request. `BrakeOnTime` is the time with the brake switch on (steps
-  of about 1.5 s). The real A/C items (`AcSpark*`, `AcClutch*`, `FanPwmAc*`, `AcCutCoolant*` and
+  of about 1.6 s). The real A/C items (`AcSpark*`, `AcClutch*`, `FanPwmAc*`, `AcCutCoolant*` and
   others) keep their names.
 - Idle items named "…PN" that the code selects with the transmission in gear (`DriveFlags` bit 5
   or `SwitchInputs2` bit 5 set; both are set = in gear, see `GearStateUpdate`) are now "…Drive":

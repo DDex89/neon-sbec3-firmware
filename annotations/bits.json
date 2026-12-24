@@ -152,7 +152,7 @@
  "ControlFlagsC33": {
   "7": "knock learn decay pass armed (KnockLearnDecayFlag)",
   "6": "hot-coolant idle step active (IdleTargetControl, IacShiftStepApply); read by spark trim and purge test",
-  "5": "engine turning for 1024 main-loop passes (about 12 s, Count3s at 4) since it started; set by AsdRelayControl, not cleared until reset",
+  "5": "engine turning for 1024 main-loop passes (about 13 s, Count3s at 4) since it started; set by AsdRelayControl, not cleared until reset",
   "4": "fuel trim adjust value differs from the stored copy (Reset, FuelTrimAdjustStore)",
   "2": "hot-coolant idle state (cleared with bit 6); read by spark trim, purge test, fan PWM",
   "0": "MIL lamp check done since the engine started (MilLampUpdate)"
@@ -709,14 +709,14 @@
   "4": "set with bit 5 when the limp rpm limit is reached"
  },
  "MainLoopPhaseMask": {
-  "7": "one pass in 256 (about 3.1 s); the mask holds the trailing one bits of MainLoopCounter",
-  "6": "one pass in 128 (about 1.5 s)",
-  "5": "one pass in 64 (about 766 ms)",
-  "4": "one pass in 32 (about 383 ms)",
-  "3": "one pass in 16 (about 191 ms)",
-  "2": "one pass in 8 (about 96 ms)",
-  "1": "one pass in 4 (about 48 ms)",
-  "0": "one pass in 2 (about 24 ms)"
+  "7": "one pass in 256 (about 3.2 s); the mask holds the trailing one bits of MainLoopCounter",
+  "6": "one pass in 128 (about 1.6 s)",
+  "5": "one pass in 64 (about 803 ms)",
+  "4": "one pass in 32 (about 401 ms)",
+  "3": "one pass in 16 (about 201 ms)",
+  "2": "one pass in 8 (about 100 ms)",
+  "1": "one pass in 4 (about 50 ms)",
+  "0": "one pass in 2 (about 25 ms)"
  },
  "MisfireFlags": {
   "7": "misfire deviation armed (MisfireDeviation, from MisfireFlags4 bit 1)",

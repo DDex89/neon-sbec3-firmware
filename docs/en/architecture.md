@@ -141,8 +141,8 @@ every 24 ticks (21.5 ms) `CcdTransmit` or `PciPitTick`, chosen by calibration bi
    | 3 | 16 passes, 201 ms | 5 (`PciLinkCheck` ... `WotLeanMonitor`) |
    | 4 | 32 passes, 401 ms | 5 (`KnockLearnDecayStep` ... `BusTempFlag`) |
    | 5 | 64 passes, 803 ms | 2 (`FlexFaultReport`, `FuelSenderMonitor`) |
-   | 6 | 128 passes, 1.5 s | none |
-   | 7 | 256 passes, 3.1 s | 6 (`SriMileageStore` ... `BusStatusByte`) |
+   | 6 | 128 passes, 1.6 s | none |
+   | 7 | 256 passes, 3.2 s | 6 (`SriMileageStore` ... `BusStatusByte`) |
 
 3. About 60 more routines on every pass; one of them is chosen by calibration bit $032E.2
    (`CcdReceive`, or `PciReceive` and `QspiCheck`).

@@ -20616,7 +20616,7 @@
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x3AF" flags="0x0">
   <title>TccBrakeTimeMin</title>
-  <description>Lock-up: with the brake switch on, the lock-up stays released until BrakeOnTime (time with the brake on, steps of about 1.5 s, SwitchInputsRead) is above this value; a switch read as on for longer no longer blocks it $0470</description>
+  <description>Lock-up: with the brake switch on, the lock-up stays released until BrakeOnTime (time with the brake on, steps of about 1.6 s, SwitchInputsRead) is above this value; a switch read as on for longer no longer blocks it $0470</description>
   <CATEGORYMEM index="0" category="5" />
   <EMBEDDEDDATA mmedaddress="0x470" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
@@ -36352,7 +36352,7 @@
  </XDFCONSTANT>
  <XDFCONSTANT uniqueid="0x8CD" flags="0x0">
   <title>CamFaultClearSwitch</title>
-  <description>CamFaultClear: when not zero the counts CamFault18D/CamFaultCount2 are cleared every 0.19 s pass $7566</description>
+  <description>CamFaultClear: when not zero the counts CamFault18D/CamFaultCount2 are cleared once every 256 main-loop passes (about 3.2 s) $7566</description>
   <CATEGORYMEM index="0" category="15" />
   <EMBEDDEDDATA mmedaddress="0x7566" mmedelementsizebits="8" mmedtypeflags="0x00" />
   <units />
