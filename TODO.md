@@ -270,7 +270,13 @@ cross-project documentation audit that stays there.
   adapters first; self-tested with a busy port and a silent device), 2026-12-25. First try on the
   owner's PC (2026-12-26): no handshake on COM7, with --port auto and by hand. Cause: pyserial opened
   the port with RTS on, which holds the V2's ESP32 in reset through its auto-reset circuit; the port
-  now opens with DTR and RTS off like the GUI, and the handshake is resent every 0.5 s. The default set
+  now opens with DTR and RTS off like the GUI. Second try with --debug: the V2 (hardware v2.1.0,
+  firmware v0.8.9) restarted on open, and the handshake requests resent every 0.5 s arrived while it
+  was starting and crashed it (assert in xQueueGenericSend, restart) each time. The script now waits
+  for the scanner's Reset announcement or 1.5 s of quiet, sends one handshake and, if needed, one
+  hardware/firmware information request. The packet layout matches the V2 API reference
+  (Documentation/ChryslerScanner_V2_API_Reference.md in the ChryslerScanner repository, June 2026).
+  The default set
   also logs the spark terms (final angle, base, EGR adder, coolant and intake air terms, knock
   retard, EGR output bit; `--params fuel` for the fuel columns alone), 2026-12-25, for the owner's
   light-throttle knock and the loss of power once warm. Still open: the first run on a PCM, and the kPa, °C and ms scales of Map, CoolantTemp and

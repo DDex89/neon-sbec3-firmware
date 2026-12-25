@@ -128,12 +128,45 @@ class Scanner:
             link.dtr = False
             link.rts = False
             link.open()
-            time.sleep(0.2)
-            link.reset_input_buffer()
         self.link = link
         self.p = Parser()
         self.version = None
         self.debug = debug
+        self.restarts = 0
+        if port is not None and getattr(link, "is_open", False):
+            self.wait_ready()
+
+    def wait_ready(self, quiet=1.5, limit=8.0):
+        """Wait until the scanner can take a request. Opening the port can restart the V2: the line
+        changes reach the ESP32's reset circuit. It then prints its boot log on the same port,
+        restores its settings and announces the restart (Reset, mode 01). A request that arrives
+        while it starts can crash it (seen with firmware v0.8.9: assert in xQueueGenericSend, then a
+        restart, again and again while requests keep coming). So nothing is sent before that
+        announcement, or before the port has been quiet for `quiet` seconds (no restart: V1, or a
+        V2 that did not restart). Returns "ready", "quiet" or "timeout"."""
+        start = last = time.time()
+        seen = False
+        raw = bytearray()
+        while time.time() - start < limit:
+            data = self.link.read(self.link.in_waiting or 1)
+            now = time.time()
+            if data:
+                if self.debug:
+                    print("  usb <- " + data.hex(" ").upper())
+                last, seen = now, True
+                raw += data
+                self.p.feed(data)
+                if any(r == 0x80 and m == 0x01 for r, m, _ in self.p.frames):
+                    self.pump(0.3)                     # settings echoes that may follow
+                    self.p.frames.clear()
+                    self.restarts = raw.count(b"Rebooting")
+                    return "ready"
+            elif now - last >= quiet:
+                self.p.frames.clear()
+                self.restarts = raw.count(b"Rebooting")
+                return "ready" if seen else "quiet"
+        self.restarts = raw.count(b"Rebooting")
+        return "timeout"
 
     def pump(self, seconds):
         end = time.time() + seconds
@@ -144,23 +177,25 @@ class Scanner:
                     print("  usb <- " + data.hex(" ").upper())
                 self.p.feed(data)
 
-    def handshake(self, timeout=2.0):
-        """Handshake request (bus USB, command 1), sent again every 0.5 s in case the scanner was
-        still starting when the port opened."""
+    def handshake(self, timeout=2.5):
+        """Handshake request (bus USB, command 1, mode 0). If it gets no answer within 1 s, one
+        hardware/firmware information request (command 4, mode 1; what the GUI sends first) is
+        sent; a V2 answers it with routing $85, mode 1. No other repeats."""
         self.p.frames.clear()
+        self.link.write(frame(0x01, 0x00))
         end = time.time() + timeout
-        resend = 0.0
+        info_at = time.time() + 1.0
         while time.time() < end:
-            if time.time() >= resend:
-                self.link.write(frame(0x01, 0x00))
-                resend = time.time() + 0.5
+            if info_at and time.time() >= info_at:
+                self.link.write(frame(0x04, 0x01))
+                info_at = None
             self.pump(0.05)
             for routing, mode, payload in self.p.frames:
                 text = bytes(payload).decode("ascii", "replace")
                 if "CHRYSLERCCDSCISCANNER" in text:
                     self.version = 1
                     return 1
-                if "CHRYSLERSCANNER" in text:
+                if "CHRYSLERSCANNER" in text or (routing == 0x85 and mode == 0x01):
                     self.version = 2
                     return 2
         raise RuntimeError("no handshake from the scanner (port, baud rate, GUI still open?)")
@@ -210,7 +245,7 @@ def serial_ports():
     return [p.device for p in ports]
 
 
-def find_scanner(baud, debug=False, ports=None, opener=None, handshake_timeout=2.0):
+def find_scanner(baud, debug=False, ports=None, opener=None, handshake_timeout=2.5):
     """--port auto: open each serial port in turn and keep the first one whose device answers the
     ChryslerScanner handshake (the same request the GUI sends first). Returns (port, Scanner)."""
     ports = serial_ports() if ports is None else ports
@@ -226,7 +261,8 @@ def find_scanner(baud, debug=False, ports=None, opener=None, handshake_timeout=2
             sc.handshake(handshake_timeout)
             return port, sc
         except RuntimeError:
-            tried.append("%s: no answer" % port)
+            tried.append("%s: no answer%s" % (port, ", restarted %d times while starting" % sc.restarts
+                                                 if getattr(sc, "restarts", 0) else ""))
             try:
                 sc.link.close()
             except Exception:
@@ -702,6 +738,52 @@ def cmd_selftest(a):
             sys.modules["serial"] = saved
     assert _FakeSerial.opened == [("COM9", 250000, False, False)], _FakeSerial.opened
     print("serial port: opened with DTR and RTS off")
+
+    # Start-up: a V2 that restarts on open (boot log, a crash and restart, settings echo, Reset
+    # announcement) gets no request before the announcement; the handshake is not answered, the
+    # hardware/firmware information request is, as v0.8.9 does for the GUI.
+    class _Booting:
+        def __init__(self, script, answer_info):
+            self.t0 = time.time()
+            self.script = list(script)
+            self.out = bytearray()
+            self.writes = []
+            self.answer_info = answer_info
+
+        @property
+        def in_waiting(self):
+            now = time.time() - self.t0
+            while self.script and self.script[0][0] <= now:
+                self.out += self.script.pop(0)[1]
+            return len(self.out)
+
+        def read(self, n):
+            if not self.in_waiting:
+                time.sleep(0.01)
+                return b""
+            d = bytes(self.out[:n])
+            del self.out[:n]
+            return d
+
+        def write(self, data):
+            self.writes.append((time.time() - self.t0, bytes(data)))
+            if self.answer_info and bytes(data) == frame(0x04, 0x01):
+                self.out += frame(0x85, 0x01, bytes(23))
+    boot = [(0.05, bytes([0x38, 0xC6, 0xF8] * 40)), (0.2, b"I (736) SAE_J2610_SCI: ...\r\nRebooting...\r\n"),
+            (0.35, bytes([0x06, 0x38] * 50)), (0.5, b"I (666) SAE_J1567_CCD: Restoring CCD-bus settings\r\n"),
+            (0.55, frame(0x83, 0x02, b"\x41")), (0.6, frame(0x83, 0x03, b"\x81")), (0.8, frame(0x80, 0x01, b"\x01"))]
+    link = _Booting(boot, True)
+    sc = Scanner("COM9", link=link)
+    assert sc.wait_ready() == "ready" and sc.restarts == 1, sc.restarts
+    assert not link.writes
+    assert sc.handshake() == 2
+    assert [w for _, w in link.writes] == [frame(0x01, 0x00), frame(0x04, 0x01)], link.writes
+    assert link.writes[0][0] >= 0.8 and link.writes[1][0] - link.writes[0][0] >= 0.95, link.writes
+    quiet = _Booting([], False)
+    sc = Scanner("COM9", link=quiet)
+    assert sc.wait_ready(quiet=0.3) == "quiet" and not quiet.writes
+    print("start-up: no request before the scanner's Reset announcement (boot log and one restart "
+          "skipped); hardware/firmware request answered after an unanswered handshake; quiet port ready")
     print("sci_peek self-test passed")
 
 
@@ -755,9 +837,10 @@ def main():
         try:
             sc.handshake()
         except RuntimeError:
-            raise SystemExit("no answer from a ChryslerScanner on %s at %d baud. Check the port, the "
+            raise SystemExit("no answer from a ChryslerScanner on %s at %d baud%s. Check the port, the "
                              "scanner's USB baud rate (GUI menu; --baud 115200) and the cable; --debug shows "
-                             "the raw USB bytes" % (port, a.baud))
+                             "the raw USB bytes" % (port, a.baud, ", it restarted %d times while starting"
+                                                    % sc.restarts if sc.restarts else ""))
     print("ChryslerScanner V%d on %s" % (sc.version, port))
     if a.set_sci:
         sc.set_sci(a.set_sci)

@@ -94,6 +94,13 @@ result feeds `FinishFuelPulse`, which multiplies `FuelPulse` into `FuelPulseBank
   With RTS on, the auto-reset circuit of the V2 (ESP32) holds the chip in reset and the scanner never
   answers; DTR would reset a V1 (Arduino). If the scanner's USB baud rate was changed to 115200 in
   the GUI, give `--baud 115200`. `--debug` prints the raw USB bytes.
+- **Start-up.** Opening the port can still restart a V2 (ESP32): it prints its boot log on the same
+  port, restores its settings and then announces the restart (Reset, mode 01). The script sends
+  nothing until that announcement, or until the port has been quiet for 1.5 s, because a request
+  that arrives while the scanner starts can crash it (seen with firmware v0.8.9: an assert in
+  `xQueueGenericSend`, a restart, and again for every new request). Then it sends one handshake and,
+  if that gets no answer within 1 s, one hardware/firmware information request (the GUI's first
+  request). Connecting takes 2–4 s.
 
 ## CSV
 
