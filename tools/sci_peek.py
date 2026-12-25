@@ -470,25 +470,38 @@ def cmd_log(sc, a, plan):
         with open(a.csv, newline="") as f:
             if next(csv.reader(f), None) != header:
                 raise SystemExit("%s has other columns; use a new --csv for this parameter set" % a.csv)
+    path = os.path.abspath(a.csv)
+    if not getattr(a, "quiet", False):
+        print("writing %s (%s); Ctrl+C stops, every row is already saved" % (path, "new file" if new else "appending"))
     with open(a.csv, "a", newline="") as f:
         w = csv.writer(f)
         if new:
             w.writerow(header)
-        sweep, t0 = 0, time.time()
-        while a.sweeps == 0 or sweep < a.sweeps:
-            sweep += 1
-            t = time.time()
-            row, problems = log_sweep(sc, plan)
-            stamp = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(t)) + ".%03d" % int((t % 1) * 1000)
-            w.writerow([stamp, a.pn, a.scenario, sweep, round(t - t0, 3), round(time.time() - t, 3)] + log_values(plan, row)
-                       + ["; ".join(problems)])
-            f.flush()
-            shown = " ".join("%s=%s" % (n, "--" if row[n] is None else row[n]) for n in names)
-            if not getattr(a, "quiet", False):
-                print("%s #%d [%s] %s%s" % (time.strftime("%H:%M:%S"), sweep, a.scenario, shown,
-                                           ("   <- " + "; ".join(problems)) if problems else ""))
-            if a.interval:
-                time.sleep(a.interval)
+        try:
+            _log_loop(sc, a, plan, names, w, f, time.time())
+        except KeyboardInterrupt:
+            pass
+    if not getattr(a, "quiet", False):
+        print("stopped; rows are in %s" % path)
+
+
+def _log_loop(sc, a, plan, names, w, f, t0):
+    """One CSV row per sweep, flushed at once, so a Ctrl+C loses at most the sweep in progress."""
+    sweep = 0
+    while a.sweeps == 0 or sweep < a.sweeps:
+        sweep += 1
+        t = time.time()
+        row, problems = log_sweep(sc, plan)
+        stamp = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(t)) + ".%03d" % int((t % 1) * 1000)
+        w.writerow([stamp, a.pn, a.scenario, sweep, round(t - t0, 3), round(time.time() - t, 3)] + log_values(plan, row)
+                   + ["; ".join(problems)])
+        f.flush()
+        shown = " ".join("%s=%s" % (n, "--" if row[n] is None else row[n]) for n in names)
+        if not getattr(a, "quiet", False):
+            print("%s #%d [%s] %s%s" % (time.strftime("%H:%M:%S"), sweep, a.scenario, shown,
+                                       ("   <- " + "; ".join(problems)) if problems else ""))
+        if a.interval:
+            time.sleep(a.interval)
 
 
 def cmd_log_list(pn):
@@ -666,6 +679,22 @@ def cmd_selftest(a):
                 cmd_log(sc, args, log_plan(src, names))
                 with open(out, newline="") as f:
                     rows = list(csv.DictReader(f))
+                # Ctrl+C during the third sweep: no traceback, the two finished rows stay in the file.
+                stop = {"n": 0}
+                real_read = sc.read
+
+                def read_then_stop(bank, addr, *rest, **kw):
+                    stop["n"] += 1
+                    if stop["n"] > 2 * 23 + 5:
+                        raise KeyboardInterrupt
+                    return real_read(bank, addr, *rest, **kw)
+                sc.read = read_then_stop
+                out2 = os.path.join(tmp, "ctrl_c.csv")
+                cmd_log(sc, argparse.Namespace(csv=out2, sweeps=0, interval=0.0, scenario="selftest", pn=pn,
+                                               quiet=True), log_plan(src, names))
+                del sc.read
+                with open(out2, newline="") as f:
+                    assert len(list(csv.DictReader(f))) == 2
             assert len(rows) == 2 and all(r["scenario"] == "selftest" and r["problems"] == "" for r in rows), rows
             for r in rows:
                 for n in names:
@@ -676,7 +705,7 @@ def cmd_selftest(a):
                 assert int(r["rpm_rpm"]) == want["rpm"] * 32
             assert all(m[0] == 0x26 and m[1] in ALLOWED_BANKS and len(m) == 4 for m in fake.sent), fake.sent
             print("%s V%d: handshake, 14 candidate reads with seeded values, 3 flash reads, log sweep of %d "
-                  "parameters, torn word read again, 2 CSV rows; only 26 BB HH LL sent; banks $02/$0E refused"
+                  "parameters, torn word read again, 2 CSV rows, Ctrl+C keeps the rows; only 26 BB HH LL sent; banks $02/$0E refused"
                   % (pn, version, len(plan)))
     if tested:
         # --port auto: a port that cannot be opened, a device that never answers, then the scanner.

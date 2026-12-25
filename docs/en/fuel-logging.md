@@ -77,9 +77,10 @@ result feeds `FinishFuelPulse`, which multiplies `FuelPulse` into `FuelPulseBank
 - **Words.** A 16-bit value is read high, low, high. If the two high bytes differ, the word is read
   again (up to three times), so a row never holds a torn word. A word that keeps changing is
   marked `unstable` in the `problems` column.
-- **Speed.** The default set (`fuel,ignition`, 19 names) is 23 reads, about 1.1–1.2 s per row;
-  `--params fuel` alone is 14 reads, about 0.7 s. That is enough for steady states (idle, cruise),
-  not for transients.
+- **Speed.** The default set (`fuel,ignition`, 19 names) is 23 reads; `--params fuel` alone is 14.
+  On the first real run (stock 05269854 in the owner's car, ChryslerScanner V2, 2026-12-26) a
+  default row took about 2.5 s, about 110 ms per read, so `--params fuel` gives about 1.5 s. That
+  is enough for steady states (idle, cruise), not for transients.
 - **Row timing.** The values of one row are read over that time, not at one instant. For an exact
   comparison, use rows whose inputs did not change since the previous row (`compare_logs.py` calls
   them steady).
@@ -113,7 +114,9 @@ Columns:
 - `problems`: reads not answered or unstable.
 
 Rows are appended. A file written with another parameter set is refused, so use a new file for a
-new set.
+new set. The file is written in the folder the command runs from; the script prints its full path
+when it starts and again when it stops. Each row is flushed as soon as it is read, so Ctrl+C ends a
+log without a traceback and loses at most the sweep in progress.
 
 ## Reading the spark columns (05269854 stock calibration)
 
@@ -139,10 +142,24 @@ an approximate kPa value (raw / 2.43, the diagnostic conversion, not confirmed o
 - `spark_coolant`: `CoolantSparkMap` adds +3 to +8.5° from MAP raw about 121 up while the coolant is
   at or below 38 °C, and 0 from 49 °C. At 110 °C it gives −2° at high load. A cold engine runs with
   more advance at mid and high load than a warm one.
-- `spark_iat`: `SparkHook` (enabled, `Options0324` bit 5) retards with the throttle open. The weight
-  is 0 at 32 °C intake air and full at 82 °C. Full values from MAP raw about 178 (≈ 73 kPa): −3 to
-  −5° at most speeds, −8.5° near 5000 rpm. Below about raw 146 (≈ 60 kPa) only the column under
-  900 rpm is non-zero.
+- `spark_iat`: `SparkHook` (enabled, `Options0324` bit 5) has three cases.
+  - Throttle open: `AirTempSparkMapRpm` × `AirTempSparkFactor`. The weight is 0 at 32 °C intake air
+    (raw 160) and full at 82 °C (raw 210). Full values from MAP raw about 178 (≈ 73 kPa): −3 to −5°
+    at most speeds, −8.5° near 5000 rpm. Below about raw 146 (≈ 60 kPa) only the column under
+    900 rpm is non-zero (−11°).
+  - Throttle closed, vehicle standing (speed below `IdleRollSpeed`): `AirTempSparkMap` ×
+    `AirTempSparkFactor2`: −8° up to MAP raw 146, −11° from raw 162, weight 0 at 49 °C (raw 177)
+    and full at 77 °C (raw 205). This is the idle retard with hot intake air.
+  - Throttle closed and rolling: 0.
+- A reading that is too hot also takes fuel away. `FuelAirTempCorr` adds about +20 % at 32 °C and
+  +10 % at 104 °C intake air (full rpm and MAP weights; less below 1216 rpm and MAP raw 227), so
+  a reading of 104 °C where the air is really about 30–40 °C gives 7–8 % less fuel at load. The
+  closed loop adds it back, which shows as positive adaptive values in the load cells.
+- First real log (owner's car, stock 05269854, 2026-12-26, night, about 16 °C outside): `iat`
+  228–236, higher than `coolant` 217–229 and rising while driving; `spark_iat` −16 (−8°) at idle
+  standing and −5 to −9 (−2.5 to −4.5°) at 70–90 kPa; `ltft` +25 to +41 (+5 to +8 %) in the load
+  cells. Intake air cannot be hotter than the coolant there, so the sensor or its wiring is
+  suspected of reading hot.
 - If the intake air temperature sensor reports a fault, `ProcessAirTemp` puts the coolant value
   into `AirTemp`, so a warm engine gets the full retard.
 - Together at full load: +4.5° with coolant from 1 to 38 °C (+8.5° below 0 °C) and cool intake air

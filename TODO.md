@@ -279,8 +279,12 @@ cross-project documentation audit that stays there.
   The default set
   also logs the spark terms (final angle, base, EGR adder, coolant and intake air terms, knock
   retard, EGR output bit; `--params fuel` for the fuel columns alone), 2026-12-25, for the owner's
-  light-throttle knock and the loss of power once warm. Still open: the first run on a PCM, and the kPa, °C and ms scales of Map, CoolantTemp and
-  FuelPulse. The stock against stage 1 comparison lives in ReCore (branch port/05269854,
+  light-throttle knock and the loss of power once warm. First run on a PCM done 2026-12-26 (stock
+  05269854 in the owner's car, V2 scanner): all 19 default columns answered, about 2.5 s per row;
+  the CSV path is now printed at start and stop, and Ctrl+C ends a log cleanly (the owner looked for
+  the CSV in another folder and stopped with Ctrl+C). That log showed `iat` above `coolant` and the
+  intake air spark and fuel terms acting on it (fuel-logging.md, "Reading the spark columns"). Still
+  open: the kPa, °C and ms scales of Map, CoolantTemp/AirTemp and FuelPulse. The stock against stage 1 comparison lives in ReCore (branch port/05269854,
   patches/dinofuel/v2/compare_logs.py).
 - [ ] Validate the remaining calibration and options, selector wiring and wider combined cut
   behavior. EEPROM restore and write-back mapping: done 2026-12-22, identical to 04887050 (51 entries
