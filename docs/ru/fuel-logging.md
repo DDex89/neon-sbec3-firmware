@@ -68,6 +68,11 @@ CSV. Посылается только стоковая команда чтен�
   (`compare_logs.py` называет их установившимися).
 - **Одна программа на порту.** Пока работает `sci_peek.py`, GUI ChryslerScanner должен быть закрыт.
   Шину SCI на PCM, 7812,5 бод, один раз выставить в GUI или передать `--set-sci A|B`.
+- **Порт.** По умолчанию (`--port auto`) скрипт сам находит сканер. Он по очереди открывает
+  последовательные порты, сначала USB-адаптеры тех типов, на которых бывает ChryslerScanner
+  (CP210x, CH340, FTDI, Arduino, Espressif), и берёт первый, который ответит на рукопожатие
+  ChryslerScanner. Найденный порт он печатает. Запрос рукопожатия уходит в каждый проверяемый порт,
+  поэтому если подключены другие устройства (стенд, другая плата), порт лучше указать: `--port COM5`.
 
 ## CSV
 
@@ -88,8 +93,8 @@ CSV. Посылается только стоковая команда чтен�
 метка `--scenario`:
 
 ```sh
-python3 tools/sci_peek.py log --port COM5 --pn 05269854 --scenario cold_start --csv stock.csv
-python3 tools/sci_peek.py log --port COM5 --pn 05269854 --scenario idle_warm  --csv stock.csv
+python3 tools/sci_peek.py log --pn 05269854 --scenario cold_start --csv stock.csv
+python3 tools/sci_peek.py log --pn 05269854 --scenario idle_warm  --csv stock.csv
 ...
 ```
 

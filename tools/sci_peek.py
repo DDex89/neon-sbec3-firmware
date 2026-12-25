@@ -34,11 +34,16 @@ it once in the ChryslerScanner GUI (then close the GUI, the port can have only o
 --set-sci A|B (non-inverted logic, low speed; the frame differs between V1 and V2 and is chosen
 from the handshake).
 
+Without --port (or with --port auto) the scanner is found automatically: each serial port is opened
+in turn, USB adapters of the kinds a ChryslerScanner uses first, and the first one that answers the
+ChryslerScanner handshake is used. This writes the handshake request to every port it tries, so with
+other serial devices attached, give --port.
+
+  python3 tools/sci_peek.py log --pn 05269854 --scenario idle --csv stock.csv    # port found automatically
   python3 tools/sci_peek.py poll --port COM5 --scenario idle --csv bench.csv
   python3 tools/sci_peek.py poll --port /dev/ttyUSB0 --range F85F2-F85FF --sweeps 20
   python3 tools/sci_peek.py dump --port COM5 --out pcm_dump.bin
   python3 tools/sci_peek.py peek --port COM5 --debug 00000 F85F2      # first contact: raw frames
-  python3 tools/sci_peek.py log --port COM5 --pn 05269854 --scenario idle --csv stock.csv
   python3 tools/sci_peek.py log --list --pn 05269854
   python3 tools/sci_peek.py selftest
 """
@@ -128,10 +133,10 @@ class Scanner:
                     print("  usb <- " + data.hex(" ").upper())
                 self.p.feed(data)
 
-    def handshake(self):
+    def handshake(self, timeout=2.0):
         self.p.frames.clear()
         self.link.write(frame(0x01, 0x00))
-        end = time.time() + 2
+        end = time.time() + timeout
         while time.time() < end:
             self.pump(0.05)
             for routing, mode, payload in self.p.frames:
@@ -174,6 +179,44 @@ class Scanner:
                 return s[0]
             time.sleep(0.05)
         return None
+
+
+# USB serial adapters a ChryslerScanner is built on (VID): Silicon Labs CP210x, WCH CH340, FTDI,
+# Arduino, Espressif. Tried first; other ports (Bluetooth and the like) only after them.
+SCANNER_VIDS = (0x10C4, 0x1A86, 0x0403, 0x2341, 0x303A)
+
+
+def serial_ports():
+    """Serial port names, USB adapters of the known kinds first."""
+    from serial.tools import list_ports
+    ports = list(list_ports.comports())
+    ports.sort(key=lambda p: (p.vid not in SCANNER_VIDS, p.vid is None, p.device))
+    return [p.device for p in ports]
+
+
+def find_scanner(baud, debug=False, ports=None, opener=None, handshake_timeout=2.0):
+    """--port auto: open each serial port in turn and keep the first one whose device answers the
+    ChryslerScanner handshake (the same request the GUI sends first). Returns (port, Scanner)."""
+    ports = serial_ports() if ports is None else ports
+    opener = opener or (lambda port: Scanner(port, baud, debug=debug))
+    tried = []
+    for port in ports:
+        try:
+            sc = opener(port)
+        except Exception as e:                     # busy (GUI open), no access, not a serial device
+            tried.append("%s: cannot open (%s)" % (port, e.__class__.__name__))
+            continue
+        try:
+            sc.handshake(handshake_timeout)
+            return port, sc
+        except RuntimeError:
+            tried.append("%s: no answer" % port)
+            try:
+                sc.link.close()
+            except Exception:
+                pass
+    raise SystemExit("no ChryslerScanner found (%s). Close the ChryslerScanner GUI, check the cable, "
+                     "or give --port COMx" % ("; ".join(tried) or "no serial ports"))
 
 
 def parse_range(text):
@@ -482,6 +525,7 @@ def _log_seed(plan):
 
 def cmd_selftest(a):
     image_src = {"04887050": "04887050", "05293013AC": "05293013AC", "05269854": "05269854"}
+    tested = None
     for pn, src in image_src.items():
         seed = {off: (off * 7 + 3) & 0xFF for off in range(0x5F2, 0x600)}
         rom = ROOT / "roms" / (pn + ".bin")
@@ -492,6 +536,7 @@ def cmd_selftest(a):
             continue
         image = rom.read_bytes()
         lab, _ = _labels(ROOT / "src" / src)
+        tested = (image, lab)
         plan = log_plan(src, list(LOG_PARAMS))
         log_seed, want = _log_seed(plan)
         assert not set(log_seed) & set(seed), "log test values overlap the candidate bytes"
@@ -548,6 +593,38 @@ def cmd_selftest(a):
             print("%s V%d: handshake, 14 candidate reads with seeded values, 3 flash reads, log sweep of %d "
                   "parameters, torn word read again, 2 CSV rows; only 26 BB HH LL sent; banks $02/$0E refused"
                   % (pn, version, len(plan)))
+    if tested:
+        # --port auto: a port that cannot be opened, a device that never answers, then the scanner.
+        class _Silent:
+            in_waiting = 0
+            closed = False
+
+            def write(self, data):
+                pass
+
+            def read(self, n):
+                time.sleep(0.01)
+                return b""
+
+            def close(self):
+                self.closed = True
+        silent = _Silent()
+
+        def opener(port):
+            if port == "COM1":
+                raise OSError("port busy")
+            if port == "COM2":
+                return Scanner(port, link=silent)
+            return Scanner(port, link=_FakeScanner(tested[0], tested[1], 2, {}))
+        port, sc = find_scanner(250000, ports=["COM1", "COM2", "COM3"], opener=opener, handshake_timeout=0.3)
+        assert port == "COM3" and sc.version == 2 and silent.closed, (port, sc.version, silent.closed)
+        try:
+            find_scanner(250000, ports=["COM1", "COM2"], opener=opener, handshake_timeout=0.3)
+            raise AssertionError("no scanner, but found one")
+        except SystemExit as e:
+            assert "COM1: cannot open" in str(e) and "COM2: no answer" in str(e), str(e)
+        print("--port auto: busy port skipped, silent device closed, scanner found on the third port; "
+              "no scanner reported with the reasons")
     print("sci_peek self-test passed")
 
 
@@ -556,7 +633,8 @@ def main():
     sub = ap.add_subparsers(dest="mode", required=True)
     for name in ("poll", "dump", "peek", "log"):
         s = sub.add_parser(name)
-        s.add_argument("--port", required=name != "log")
+        s.add_argument("--port", default="auto",
+                       help="serial port of the scanner, e.g. COM5 or /dev/ttyUSB0; auto (default) tries each port")
         s.add_argument("--baud", type=int, default=250000, help="USB serial baud rate of the scanner")
         s.add_argument("--set-sci", choices=("A", "B"), help="configure SCI PCM 7812.5 baud, config A or B")
         s.add_argument("--debug", action="store_true", help="print the raw USB frames")
@@ -586,12 +664,13 @@ def main():
     if a.mode == "log":
         if a.list:
             return cmd_log_list(a.pn)
-        if not a.port:
-            ap.error("log needs --port (or --list)")
         plan = log_plan(a.pn, [n.strip() for n in a.params.split(",") if n.strip()])
-    sc = Scanner(a.port, a.baud, debug=a.debug)
-    v = sc.handshake()
-    print("ChryslerScanner V%d" % v)
+    if a.port.lower() == "auto":
+        port, sc = find_scanner(a.baud, debug=a.debug)
+    else:
+        port, sc = a.port, Scanner(a.port, a.baud, debug=a.debug)
+        sc.handshake()
+    print("ChryslerScanner V%d on %s" % (sc.version, port))
     if a.set_sci:
         sc.set_sci(a.set_sci)
     try:

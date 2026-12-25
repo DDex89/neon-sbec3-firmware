@@ -266,7 +266,8 @@ cross-project documentation audit that stays there.
 - [ ] Fuel logging on the owner's car (2026-12-25): tools/sci_peek.py has a `log` mode (named RAM
   parameters from the image labels, one CSV row per sweep, words read high-low-high; self-test on
   04887050, 05293013AC and 05269854 in the CPU16 model; [fuel-logging.md](docs/en/fuel-logging.md)).
-  Still open: the first run on a PCM, and the kPa, °C and ms scales of Map, CoolantTemp and
+  The port is found automatically when `--port` is not given (handshake on each serial port, USB
+  adapters first; self-tested with a busy port and a silent device), 2026-12-25. Still open: the first run on a PCM, and the kPa, °C and ms scales of Map, CoolantTemp and
   FuelPulse. The stock against stage 1 comparison lives in ReCore (branch port/05269854,
   patches/dinofuel/v2/compare_logs.py).
 - [ ] Validate the remaining calibration and options, selector wiring and wider combined cut

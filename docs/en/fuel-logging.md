@@ -67,6 +67,11 @@ result feeds `FinishFuelPulse`, which multiplies `FuelPulse` into `FuelPulseBank
   them steady).
 - **One program on the port.** The ChryslerScanner GUI must be closed while `sci_peek.py` runs. Set
   the SCI bus to the PCM at 7812.5 baud once in the GUI, or pass `--set-sci A|B`.
+- **Port.** By default (`--port auto`) the script finds the scanner itself. It opens each serial
+  port in turn, USB adapters of the kinds a ChryslerScanner uses first (CP210x, CH340, FTDI,
+  Arduino, Espressif), and keeps the first one that answers the ChryslerScanner handshake. It
+  prints the port it found. It sends the handshake request to every port it tries, so with other
+  serial devices attached (the bench, another board) give the port: `--port COM5`.
 
 ## CSV
 
@@ -87,8 +92,8 @@ Use the same scenarios and the same order on both images, one file per image, ea
 own `--scenario` label:
 
 ```sh
-python3 tools/sci_peek.py log --port COM5 --pn 05269854 --scenario cold_start --csv stock.csv
-python3 tools/sci_peek.py log --port COM5 --pn 05269854 --scenario idle_warm  --csv stock.csv
+python3 tools/sci_peek.py log --pn 05269854 --scenario cold_start --csv stock.csv
+python3 tools/sci_peek.py log --pn 05269854 --scenario idle_warm  --csv stock.csv
 ...
 ```
 
