@@ -5,7 +5,7 @@ The stock 128 KiB SBEC3 firmware answers SCI command $26 with one byte of memory
 26 BB HH LL (bank, address high, address low), banks $00/$01 are flash, bank $0F is RAM and
 registers. Each request byte is echoed, then the answer byte follows. The command needs no security
 unlock and writes nothing (traced on 04887050 $133E0 and 05293013AC $16600; CPU16-model check in
-ReCore patches/spark/v2/stock_sci_memory_read_audit.py).
+ReCore patches/spark/v2/stock_sci_memory_read_audit.py; the self-test below also runs 05269854).
 
 This program sends only that command, and only for banks $00, $01 and $0F. It never sends a write,
 an unlock or any other command to the PCM.
@@ -16,8 +16,12 @@ Modes:
          log every value with time and a scenario label to CSV; nonzero values are flagged.
   dump   read banks $00 and $01 (128 KiB flash) into a file, resumable (key on, engine off).
   peek   read single addresses.
+  log    read a list of named RAM parameters (labels from src/<image>) once per sweep and write one
+         CSV row per sweep: the inputs and output of CalcFuelPulse, the O2 trims, coolant and others
+         (`log --list` shows them). 16-bit values are read high, low, high and read again if the
+         high byte changed in between, so a row never holds a torn word.
   selftest  run the packet code against a simulated scanner whose PCM is the stock firmware in the
-         CPU16 model (needs roms/<image>.bin and src/<image>); no hardware.
+         CPU16 model (needs roms/<image>.bin or the build in build/, and src/<image>); no hardware.
 
 ChryslerScanner USB framing (V1 UART protocol and V2 API reference of laszlodaniel/ChryslerScanner):
 3D, length (2 bytes, big endian, = payload + 2), routing/data code, mode/sub-data code, payload,
@@ -34,6 +38,8 @@ from the handshake).
   python3 tools/sci_peek.py poll --port /dev/ttyUSB0 --range F85F2-F85FF --sweeps 20
   python3 tools/sci_peek.py dump --port COM5 --out pcm_dump.bin
   python3 tools/sci_peek.py peek --port COM5 --debug 00000 F85F2      # first contact: raw frames
+  python3 tools/sci_peek.py log --port COM5 --pn 05269854 --scenario idle --csv stock.csv
+  python3 tools/sci_peek.py log --list --pn 05269854
   python3 tools/sci_peek.py selftest
 """
 import argparse
@@ -240,6 +246,136 @@ def cmd_peek(sc, a):
 
 # ----------------------------------------------------------------------------- self-test
 
+# log mode: name -> (label in src/<image>/00_equates.asm, bytes, signed, scale, unit, meaning).
+# The first ten are the default set: CalcFuelPulse inputs and output (what DinoFuel V2 changes),
+# then the closed-loop trims. Scales are given only where the code fixes them.
+LOG_PARAMS = {
+    "rpm":         ("EngineRpm", 1, False, 32, "rpm", "high byte of EngineRpm: the fuel and spark axis input (XDF: X*32 rpm)"),
+    "map":         ("Map", 1, False, None, "raw", "MAP byte: the fuel table row input (kPa scale not confirmed)"),
+    "fuel_mode":   ("FuelModeFlags", 1, False, None, "bits", "bit 0 WOT enrichment on, bit 1 decel fuel cut, bit 5 WOT mode (WOT fuel table)"),
+    "wot_enrich":  ("WotTimeEnrich", 1, False, None, "raw", "WOT time enrichment, used when FuelModeFlags bit 0 is set"),
+    "baro_adder":  ("BaroFuelAdder", 2, False, None, "counts", "BARO adder added to the base pulse"),
+    "fuel_pulse":  ("FuelPulse", 2, False, None, "counts", "base pulse from CalcFuelPulse, before trims and corrections (units not confirmed)"),
+    "stft":        ("ShortTermTrim1", 1, True, 100.0 / 512, "%", "short-term trim, bank 1; fuel factor 1 + value/512 (FuelCorrections: ASRA, then x(1 + A/256))"),
+    "ltft":        ("O2AdaptValue1", 1, True, 100.0 / 512, "%", "adaptive (long-term) value of the active cell, bank 1; same factor"),
+    "o2":          ("O2UpBank1Raw", 1, False, None, "raw", "upstream O2 sensor, bank 1, raw byte"),
+    "coolant":     ("CoolantTemp", 1, False, None, "raw", "coolant temperature byte (scale not confirmed)"),
+    "cell":        ("O2MemCell", 1, False, None, "index", "active adaptive memory cell"),
+    "o2_flags":    ("O2Bank1Flags", 1, False, None, "bits", "bank 1 closed-loop and adaptive state bits"),
+    "bank1_pulse": ("FuelPulseBank1", 2, False, None, "counts", "bank 1 pulse after the fuel factor (FinishFuelPulse)"),
+    "tps":         ("ThrottleRaw", 1, False, None, "raw", "throttle position, raw ADC byte"),
+    "iat":         ("AirTemp", 1, False, None, "raw", "intake air temperature byte (scale not confirmed)"),
+    "tip_in":      ("TipIn802", 1, False, None, "raw", "TipIn input of CalcFuelPulse (read only when the TipIn option is set)"),
+}
+LOG_DEFAULT = "rpm,map,fuel_mode,wot_enrich,baro_adder,fuel_pulse,stft,ltft,o2,coolant"
+
+
+def log_columns(names):
+    cols = []
+    for n in names:
+        label, size, signed, scale, unit, _ = LOG_PARAMS[n]
+        cols.append(n)
+        if scale is not None:
+            cols.append("%s_%s" % (n, "pct" if unit == "%" else unit))
+    return cols
+
+
+def log_plan(pn, names):
+    """[(name, RAM address, size, signed, scale, unit)] from the labels of src/<pn>."""
+    src = ROOT / "src" / pn
+    if not (src / "00_equates.asm").exists():
+        raise SystemExit("no source for %s in src/ (use the part number of the PCM)" % pn)
+    _, eq = _labels(src)
+    plan = []
+    for n in names:
+        if n not in LOG_PARAMS:
+            raise SystemExit("unknown parameter %r; see log --list" % n)
+        label, size, signed, scale, unit, _ = LOG_PARAMS[n]
+        if label not in eq:
+            raise SystemExit("%s: label %s not in src/%s" % (n, label, pn))
+        plan.append((n, 0xF8000 + eq[label], size, signed, scale, unit))
+    return plan
+
+
+def read_word(sc, addr, tries=3):
+    """High, low, high: repeat while the high byte changed between the two reads."""
+    for _ in range(tries):
+        hi = sc.read(*split(addr))
+        lo = sc.read(*split(addr + 1))
+        hi2 = sc.read(*split(addr))
+        if None in (hi, lo, hi2):
+            return None, "no answer"
+        if hi == hi2:
+            return (hi << 8) | lo, ""
+    return (hi2 << 8) | lo, "unstable"
+
+
+def log_sweep(sc, plan):
+    """One row: {name: value or None}, list of problems."""
+    row, problems = {}, []
+    for n, addr, size, signed, scale, unit in plan:
+        if size == 2:
+            v, why = read_word(sc, addr)
+        else:
+            v = sc.read(*split(addr))
+            why = "" if v is not None else "no answer"
+        if v is not None and signed and v & 0x80:
+            v -= 0x100
+        row[n] = v
+        if why:
+            problems.append("%s %s" % (n, why))
+    return row, problems
+
+
+def log_values(plan, row):
+    out = []
+    for n, addr, size, signed, scale, unit in plan:
+        v = row[n]
+        out.append("" if v is None else v)
+        if scale is not None:
+            out.append("" if v is None else round(v * scale, 3))
+    return out
+
+
+def cmd_log(sc, a, plan):
+    names = [p[0] for p in plan]
+    header = ["time", "pn", "scenario", "sweep", "elapsed_s", "sweep_s"] + log_columns(names) + ["problems"]
+    new = not os.path.exists(a.csv) or os.path.getsize(a.csv) == 0
+    if not new:
+        with open(a.csv, newline="") as f:
+            if next(csv.reader(f), None) != header:
+                raise SystemExit("%s has other columns; use a new --csv for this parameter set" % a.csv)
+    with open(a.csv, "a", newline="") as f:
+        w = csv.writer(f)
+        if new:
+            w.writerow(header)
+        sweep, t0 = 0, time.time()
+        while a.sweeps == 0 or sweep < a.sweeps:
+            sweep += 1
+            t = time.time()
+            row, problems = log_sweep(sc, plan)
+            stamp = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(t)) + ".%03d" % int((t % 1) * 1000)
+            w.writerow([stamp, a.pn, a.scenario, sweep, round(t - t0, 3), round(time.time() - t, 3)] + log_values(plan, row)
+                       + ["; ".join(problems)])
+            f.flush()
+            shown = " ".join("%s=%s" % (n, "--" if row[n] is None else row[n]) for n in names)
+            if not getattr(a, "quiet", False):
+                print("%s #%d [%s] %s%s" % (time.strftime("%H:%M:%S"), sweep, a.scenario, shown,
+                                           ("   <- " + "; ".join(problems)) if problems else ""))
+            if a.interval:
+                time.sleep(a.interval)
+
+
+def cmd_log_list(pn):
+    src = ROOT / "src" / pn
+    _, eq = _labels(src) if (src / "00_equates.asm").exists() else ({}, {})
+    default = LOG_DEFAULT.split(",")
+    for n, (label, size, signed, scale, unit, meaning) in LOG_PARAMS.items():
+        addr = ("$%05X" % (0xF8000 + eq[label])) if label in eq else "(no label)"
+        print("%-12s %-15s %-8s %d byte%s %-7s %s%s" % (n, label, addr, size, "s" if size > 1 else " ", unit, meaning,
+                                                     "  [default]" if n in default else ""))
+
+
 def _labels(src):
     out, eq = {}, {}
     for f in sorted(src.glob("bank*.asm")):
@@ -292,6 +428,7 @@ class _FakeScanner:
         self.out = bytearray()
         self.in_waiting = 0
         self.sent = []
+        self.hook = None            # called after each PCM message: hook(fake, request bytes)
 
     def write(self, data):
         p = Parser()
@@ -319,6 +456,8 @@ class _FakeScanner:
                 mode = 0x01 if self.version == 2 else 0x02
                 ts = b"\x00\x01\x02\x03"
                 self.out += frame(code, mode, ts + rx[:2]) + frame(code, mode, ts + rx[2:])
+                if self.hook:
+                    self.hook(self, bytes(payload))
         self.in_waiting = len(self.out)
 
     def read(self, n):
@@ -327,16 +466,36 @@ class _FakeScanner:
         return data
 
 
+def _log_seed(plan):
+    """Distinct test values for the log parameters: {RAM offset: byte}, {name: expected value}."""
+    seed, want = {}, {}
+    for i, (n, addr, size, signed, scale, unit) in enumerate(plan):
+        off = addr - 0xF8000
+        v = (0x1234 + 0x0F1D * i) & 0xFFFF if size == 2 else (0x90 + 0x0B * i) & 0xFF
+        if size == 2:
+            seed[off], seed[off + 1] = v >> 8, v & 0xFF
+        else:
+            seed[off] = v
+        want[n] = v - 0x100 if signed and size == 1 and v & 0x80 else v
+    return seed, want
+
+
 def cmd_selftest(a):
-    image_src = {"04887050": "04887050", "05293013AC": "05293013AC"}
-    seed = {off: (off * 7 + 3) & 0xFF for off in range(0x5F2, 0x600)}
+    image_src = {"04887050": "04887050", "05293013AC": "05293013AC", "05269854": "05269854"}
     for pn, src in image_src.items():
+        seed = {off: (off * 7 + 3) & 0xFF for off in range(0x5F2, 0x600)}
         rom = ROOT / "roms" / (pn + ".bin")
         if not rom.exists():
-            print("%s: skipped (no ROM)" % pn)
+            rom = ROOT / "build" / (pn + ".bin")          # the byte-identical build, e.g. in CI
+        if not rom.exists():
+            print("%s: skipped (no ROM in roms/ or build/)" % pn)
             continue
         image = rom.read_bytes()
         lab, _ = _labels(ROOT / "src" / src)
+        plan = log_plan(src, list(LOG_PARAMS))
+        log_seed, want = _log_seed(plan)
+        assert not set(log_seed) & set(seed), "log test values overlap the candidate bytes"
+        seed.update(log_seed)
         for version in (1, 2):
             fake = _FakeScanner(image, lab, version, seed)
             sc = Scanner(None, link=fake)
@@ -353,18 +512,51 @@ def cmd_selftest(a):
                     raise AssertionError("not refused")
                 except ValueError:
                     pass
+            row, problems = log_sweep(sc, plan)
+            assert row == want and not problems, (pn, version, row, want, problems)
+            # A word that changes between its reads: the high byte moves after the first read.
+            fp = next(p for p in plan if p[0] == "fuel_pulse")[1]
+            req_hi = read_request(0x0F, fp & 0xFFFF)
+            state = {"n": 0}
+
+            def bump(f, req):
+                if req == req_hi:
+                    state["n"] += 1
+                    if state["n"] == 1:
+                        f.cpu.mem[fp:fp + 2] = bytes([0xAB, 0xCD])
+            fake.hook = bump
+            v, why = read_word(sc, fp)
+            fake.hook = None
+            assert (v, why) == (0xABCD, "") and state["n"] == 4, (pn, version, hex(v or 0), why, state)
+            # The CSV the log mode writes: header, two rows with the seeded values and the scaled trims.
+            import tempfile
+            with tempfile.TemporaryDirectory() as tmp:
+                out = os.path.join(tmp, "log.csv")
+                args = argparse.Namespace(csv=out, sweeps=2, interval=0.0, scenario="selftest", pn=pn,
+                                          quiet=True)
+                plan10 = log_plan(src, LOG_DEFAULT.split(","))
+                cmd_log(sc, args, plan10)
+                with open(out, newline="") as f:
+                    rows = list(csv.DictReader(f))
+            assert len(rows) == 2 and all(r["scenario"] == "selftest" and r["problems"] == "" for r in rows), rows
+            for r in rows:
+                for n in LOG_DEFAULT.split(","):
+                    assert int(r[n]) == (0xABCD if n == "fuel_pulse" else want[n]), (n, r[n])
+                assert float(r["stft_pct"]) == round(want["stft"] * 100.0 / 512, 3)
+                assert int(r["rpm_rpm"]) == want["rpm"] * 32
             assert all(m[0] == 0x26 and m[1] in ALLOWED_BANKS and len(m) == 4 for m in fake.sent), fake.sent
-            print("%s V%d: handshake, 14 candidate reads with seeded values, 3 flash reads; only 26 BB HH LL "
-                  "sent; banks $02/$0E refused" % (pn, version))
+            print("%s V%d: handshake, 14 candidate reads with seeded values, 3 flash reads, log sweep of %d "
+                  "parameters, torn word read again, 2 CSV rows; only 26 BB HH LL sent; banks $02/$0E refused"
+                  % (pn, version, len(plan)))
     print("sci_peek self-test passed")
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="mode", required=True)
-    for name in ("poll", "dump", "peek"):
+    for name in ("poll", "dump", "peek", "log"):
         s = sub.add_parser(name)
-        s.add_argument("--port", required=True)
+        s.add_argument("--port", required=name != "log")
         s.add_argument("--baud", type=int, default=250000, help="USB serial baud rate of the scanner")
         s.add_argument("--set-sci", choices=("A", "B"), help="configure SCI PCM 7812.5 baud, config A or B")
         s.add_argument("--debug", action="store_true", help="print the raw USB frames")
@@ -378,16 +570,33 @@ def main():
             s.add_argument("--out", default="pcm_dump.bin")
         if name == "peek":
             s.add_argument("addresses", nargs="+")
+        if name == "log":
+            s.add_argument("--pn", required=True, help="PCM part number with source in src/, e.g. 05269854")
+            s.add_argument("--params", default=LOG_DEFAULT, help="comma-separated names (log --list)")
+            s.add_argument("--list", action="store_true", help="show the parameters and their addresses")
+            s.add_argument("--scenario", default="unlabelled")
+            s.add_argument("--csv", default="sci_log.csv")
+            s.add_argument("--sweeps", type=int, default=0, help="0 = until Ctrl+C")
+            s.add_argument("--interval", type=float, default=0.0, help="seconds between sweeps")
     sub.add_parser("selftest")
     a = ap.parse_args()
     if a.mode == "selftest":
         return cmd_selftest(a)
+    plan = None
+    if a.mode == "log":
+        if a.list:
+            return cmd_log_list(a.pn)
+        if not a.port:
+            ap.error("log needs --port (or --list)")
+        plan = log_plan(a.pn, [n.strip() for n in a.params.split(",") if n.strip()])
     sc = Scanner(a.port, a.baud, debug=a.debug)
     v = sc.handshake()
     print("ChryslerScanner V%d" % v)
     if a.set_sci:
         sc.set_sci(a.set_sci)
     try:
+        if a.mode == "log":
+            return cmd_log(sc, a, plan)
         return {"poll": cmd_poll, "dump": cmd_dump, "peek": cmd_peek}[a.mode](sc, a)
     except KeyboardInterrupt:
         print("\nstopped")

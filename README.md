@@ -37,6 +37,8 @@ Whether the SBEC3 still has the errors that the FCC OEM Bugfix repairs: a knock 
 Historical ROM space and RAM reference survey. [Revision notes](docs/en/revision.md)
 Full-firmware model on A/B with CPU16RM instruction timing (pre-bench input for ReCore): [interrupt timing and stack](docs/en/irq-timing.md), [PIT tail at IP 0](docs/en/pit-tail.md), [spark events end to end](docs/en/spark-events.md); scenarios for the bench in [stock bench validation](docs/en/sbec3-bench-validation.md#pre-bench-model-expectations-2026-12-23).
 
+Logging fuel parameters from a running PCM over SCI (read-only, `tools/sci_peek.py log`): [fuel logging](docs/en/fuel-logging.md).
+
 ## 05269854 (1996 Neon SOHC ATX)
 
 [Stock research catalogue](docs/catalogue/05269854.md) — byte-identical source, exact-ROM option branch checks, differential EEPROM analysis, calibration and RAM annotation progress, and remaining qualification. See [option branches](docs/en/05269854-option-xrefs.md), [additional readers](docs/en/05269854-option-readers.md), [descriptors and CCD](docs/en/05269854-option-descriptors.md). The [854 XDF](xdf/05269854.xdf) now has 37 research entries (27 reviewed option flags); full exact-ROM validation is pending. Do not treat the DOHC definition as interchangeable. The shared register tracks remaining work.

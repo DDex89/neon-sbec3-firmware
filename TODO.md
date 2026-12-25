@@ -254,6 +254,12 @@ cross-project documentation audit that stays there.
   $0167 sampling coalesces events, no demonstrated loss of an additional diagnostic bucket. Run
   exact-ROM accepted-IRQ controls at $1B78A/$1B796/$1B79A and resolve the ordinary predecessor and
   computed/word aliases.
+- [ ] Fuel logging on the owner's car (2026-12-25): tools/sci_peek.py has a `log` mode (named RAM
+  parameters from the image labels, one CSV row per sweep, words read high-low-high; self-test on
+  04887050, 05293013AC and 05269854 in the CPU16 model; [fuel-logging.md](docs/en/fuel-logging.md)).
+  Still open: the first run on a PCM, and the kPa, °C and ms scales of Map, CoolantTemp and
+  FuelPulse. The stock against stage 1 comparison lives in ReCore (branch port/05269854,
+  patches/dinofuel/v2/compare_logs.py).
 - [ ] Validate the remaining calibration and options, selector wiring and wider combined cut
   behavior. EEPROM restore and write-back mapping: done 2026-12-22, identical to 04887050 (51 entries
   at $13F84/$13FEA, same RAM names; docs/en/eeprom-128k-audit.md).
