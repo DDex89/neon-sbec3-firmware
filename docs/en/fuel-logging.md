@@ -105,6 +105,69 @@ Stop each scenario with Ctrl+C. Suggested scenarios:
 
 Read the fault codes before and after, with the ChryslerScanner GUI.
 
+## ChryslerScanner GUI (Engine tools) on 05269854
+
+The ChryslerScanner GUI (Engine tools, Diagnostic data, Repeat, CSV) logs live values through two
+other stock requests:
+
+- `$14 nn` at 7812.5 baud: one byte per request, answered by the main loop like `$26`.
+- RAM table `F4`/`F5`: the GUI switches the PCM to 62500 baud with `$12`, selects the table with
+  `$F4` or `$F5` and sends indices. `SciLogReceive` answers each index from the PIT interrupt, so
+  this is much faster than `$26`.
+
+In the GUI source published up to November 2023, the CSV goes to `LOG/PCM/pcmlog_<date>.csv`. Later
+GUI versions (v0.16.8) are not published and may differ.
+
+What each request number reads on 05269854 is fixed by tables in the PCM, not by the names in the
+GUI. [sci-data-tables-05269854.md](sci-data-tables-05269854.md) lists every entry. It is generated
+from the code by `tools/sci_tables.py 05269854 --check`, and all 557 requests were checked through
+the stock receive code in the CPU16 model.
+
+The items useful for a fuel comparison, all in table `F4`:
+
+| GUI item | RAM | What it is |
+|---|---|---|
+| `F40A0B` Engine speed | `EngineRpm` (word) | engine speed |
+| `F418` Intake manifold absolute pressure | `Map` | MAP byte, the fuel table row input |
+| `F416` Engine coolant temperature | `CoolantTemp` | coolant |
+| `F41B` Upstream O2 1/1 sensor voltage | `O2UpBank1Raw` | upstream O2, raw |
+| `F444` Short term fuel trim 1 | `ShortTermTrim1` | short-term trim, % = value × 100/512 |
+| `F42B` Long term fuel trim 1 | `O2AdaptValue1` | adaptive value of the active cell, same scale |
+| `F443` Current adaptive cell ID | `O2MemCell` | active adaptive cell |
+| `F42728` Injector pulse width 1 | `FuelPulseBank1` (word) | bank 1 pulse after `FinishFuelPulse`; see below |
+| `F42F` Spark advance | `SparkAdvanceD11` | spark advance |
+| `F431`–`F434` Cylinder 1–4 retard | `KnockRetardSlot0`–`3` | knock retard per cylinder |
+| `F412` TPS voltage | `ThrottleRaw` | throttle, raw |
+
+**Injector pulse width 1 is not `FuelPulse`.** It is the base pulse multiplied by the whole fuel
+factor of `FuelCorrections` and `FinishFuelPulse`: trims, purge vapour, hot enrichment and the other corrections. A stage 1 change in the base pulse therefore shows in
+it together with the trims, so compare it together with `F444` and `F42B`. The base `FuelPulse`
+and the inputs of `CalcFuelPulse` (`FuelModeFlags`, `WotTimeEnrich`, `BaroFuelAdder`) are in
+neither table. For the row-by-row model check, use `sci_peek.py log`.
+
+**GUI names that do not fit 05269854.**
+
+- `F430` (total knock retard), `F4A9`–`F4B4` (OBD copies of speed, MAP and trims) and other empty
+  entries have no table entry here. The PCM answers them with `$F0`/`$0F`, so the GUI shows
+  invalid values.
+- `F410`/`F411` "Ambient temperature" are the battery temperature sensor here.
+
+**`$14` list.** Usable items:
+
+- `1405` coolant;
+- `140B` MAP;
+- `140E` LTFT 1;
+- `1411` engine speed (high byte only);
+- `1415` spark advance;
+- `1402` O2.
+
+Do not tick `1410` "Minimum air flow test": besides reading the speed, it sets or clears a
+diagnostic hold bit in the PCM.
+
+**One mode at a time.** In high-speed mode the PCM answers only the table bytes; `$26` and `$14`
+are not served until `$FE` or ignition off. After a GUI RAM table log, switch the ignition off and
+on before running `sci_peek.py`.
+
 The self-test (`python3 tools/sci_peek.py selftest`) runs the stock firmware of 04887050, 05293013AC
 and 05269854 in the CPU16 model behind a simulated scanner:
 

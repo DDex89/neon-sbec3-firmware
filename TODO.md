@@ -254,6 +254,15 @@ cross-project documentation audit that stays there.
   $0167 sampling coalesces events, no demonstrated loss of an additional diagnostic bucket. Run
   exact-ROM accepted-IRQ controls at $1B78A/$1B796/$1B79A and resolve the ordinary predecessor and
   computed/word aliases.
+- [ ] SciLogFlags bit notes are wrong in annotations/bits.json and the ports (2026-12-25): SciLogReceive
+  sets bit 0 on `$F4` (table F4 selected, not "$F6"), bit 3 on `$F5` (table F5) and bit 2 on `$F6` (next
+  byte is a raw index into SciRxIndex); bit 1 is not touched there. Verified on 04887050, 05293013AC
+  and 05269854 by tools/sci_tables.py --check; correct the notes and regenerate the sources.
+- [x] SCI data tables (2026-12-25): tools/sci_tables.py maps `$14` and the high-speed RAM tables F4/F5
+  of family A/B 128 KiB images from the code and checks all requests in the CPU16 model (557 on
+  05269854, 557 on 04887050, 558 on 05293013AC, no mismatch);
+  [sci-data-tables-05269854.md](docs/en/sci-data-tables-05269854.md); what the ChryslerScanner GUI
+  items mean on 05269854 is in [fuel-logging.md](docs/en/fuel-logging.md).
 - [ ] Fuel logging on the owner's car (2026-12-25): tools/sci_peek.py has a `log` mode (named RAM
   parameters from the image labels, one CSV row per sweep, words read high-low-high; self-test on
   04887050, 05293013AC and 05269854 in the CPU16 model; [fuel-logging.md](docs/en/fuel-logging.md)).

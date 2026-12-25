@@ -32,5 +32,7 @@ jobs:
         run: python3 tools/cpu16_timing.py
       - name: sci_peek self-test (simulated scanner, stock PCM in the CPU16 model, log mode)
         run: python3 tools/sci_peek.py selftest
+      - name: SCI data tables of 04887050, 05293013AC and 05269854 checked in the CPU16 model
+        run: for pn in 04887050 05293013AC 05269854; do python3 tools/sci_tables.py $pn --check > /dev/null || exit 1; done && python3 tools/sci_tables.py 05269854 --check --md /tmp/t.md && cmp <(tail -n +2 /tmp/t.md) <(tail -n +2 docs/en/sci-data-tables-05269854.md)
       - name: Simulator self-test (stock Lookup3D and CalcFuelPulse against models)
         run: python3 tools/simtest.py build/05293190AC.bin && python3 tools/simtest.py build/04887050.bin
