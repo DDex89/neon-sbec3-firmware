@@ -1,4 +1,4 @@
-# Logging fuel parameters from the PCM over SCI
+# Logging fuel and spark parameters from the PCM over SCI
 
 Russian version: [../ru/fuel-logging.md](../ru/fuel-logging.md).
 
@@ -7,12 +7,13 @@ a ReCore image) through a ChryslerScanner, V1 or V2. It writes one CSV row per s
 the stock read command `$26` (one byte of memory per request); it writes nothing to the PCM and
 needs no unlock. See the program header and [tools.md](tools.md).
 
-The default parameter set is what a fuel comparison needs:
+The default parameter set has two named parts, `fuel` and `ignition` (`--params fuel,ignition`):
 
-- the inputs and the output of `CalcFuelPulse` (the base pulse that DinoFuel V2 replaces);
-- the closed-loop trims;
-- the upstream O2 sensor;
-- coolant temperature.
+- `fuel`: the inputs and the output of `CalcFuelPulse` (the base pulse that DinoFuel V2 replaces),
+  the closed-loop trims, the upstream O2 sensor and coolant temperature;
+- `ignition`: the final spark angle and the terms behind it that matter for knock and for power
+  with a warm engine (base table, EGR adder, coolant and intake air terms, knock retard), the EGR
+  output bit, throttle and intake air temperature.
 
 With these, a log can be checked against the CPU16 model row by row: the ReCore script
 `patches/dinofuel/v2/compare_logs.py` does that, on branch port/05269854.
@@ -34,18 +35,34 @@ image. The addresses come from the labels of `src/<image>`, so the same names wo
 | `stft` | `ShortTermTrim1` `$F8500` | signed byte | short-term trim, bank 1 | % = value × 100/512 |
 | `ltft` | `O2AdaptValue1` `$F8561` | signed byte | adaptive (long-term) value of the active cell, bank 1 | % = value × 100/512 |
 | `o2` | `O2UpBank1Raw` `$F8501` | byte | upstream O2 sensor, raw | raw |
-| `coolant` | `CoolantTemp` `$F8333` | byte | coolant temperature | raw; °C not confirmed |
+| `coolant` | `CoolantTemp` `$F8333` | byte | coolant temperature | raw; calibration axes use °C = raw − 128 |
 
-The first ten form the default set.
+These ten are the `fuel` set. The `ignition` set adds:
 
-Optional parameters (`--params`):
+| Name | Label (05269854) | Size | Meaning | Scale |
+|---|---|---|---|---|
+| `tps` | `ThrottleRaw` `$F831A` | byte | throttle position | raw ADC |
+| `iat` | `AirTemp` `$F8311` | byte | intake air temperature; the coolant value is substituted on an IAT sensor fault (`ProcessAirTemp`) | raw; calibration axes use °C = raw − 128 |
+| `spark` | `SparkAdvanceD11` `$F8612` | signed byte | final spark angle, what the spark timer gets | ° BTDC = value / 2 |
+| `spark_base` | `SparkTermBase` `$F8603` | signed byte | `PartThrottleSpark`, or `WotSpark` in WOT mode | ° = value / 2 |
+| `spark_egr` | `SparkTermEgr` `$F8609` | signed byte | `EgrSpark` adder while the EGR output is on | ° = value / 2 |
+| `spark_coolant` | `SparkTermCoolant` `$F8608` | signed byte | `CoolantSparkMap`: extra advance with a cold engine | ° = value / 2 |
+| `spark_iat` | `SparkTermHook` `$F860A` | signed byte | `SparkHook`: retard with hot intake air | ° = value / 2 |
+| `knock_retard` | `KnockRetard` `$F8604` | signed byte | knock retard, negative = retard | ° = value / 2 |
+| `egr_flags` | `ControlFlags944` `$F847F` | byte | bit 2 = EGR output on | bits |
+
+Each scaled column also gets a second column in degrees (`spark_deg` and so on). `CalcSpark` adds
+the terms as signed bytes; `SparkAdvanceD11` is the sum after the start ramp limit, and diagnostic
+PID 0E reports it with the same half-degree scale.
+
+Optional parameters (`--params`, by name):
 
 - `cell` (`O2MemCell`, the active adaptive cell);
 - `o2_flags` (`O2Bank1Flags`);
 - `bank1_pulse` (`FuelPulseBank1`, the bank 1 pulse after the fuel factor);
-- `tps` (`ThrottleRaw`);
-- `iat` (`AirTemp`);
-- `tip_in` (`TipIn802`).
+- `tip_in` (`TipIn802`);
+- `knock_signal` (`KnockSignal`, the knock sensor value of the last cylinder event) and
+  `knock_threshold` (`KnockThresholdNow`). One sample per sweep, so a short knock can be missed.
 
 **How the trim scale is derived.** `FuelCorrections` (05269854 `$07288`–`$072B0`; the same code in
 04887050 and 05293013AC) loads each trim, shifts it right by one (`ASRA`) and multiplies the fuel
@@ -60,8 +77,9 @@ result feeds `FinishFuelPulse`, which multiplies `FuelPulse` into `FuelPulseBank
 - **Words.** A 16-bit value is read high, low, high. If the two high bytes differ, the word is read
   again (up to three times), so a row never holds a torn word. A word that keeps changing is
   marked `unstable` in the `problems` column.
-- **Speed.** The default set is 12 to 14 reads, about 0.6–0.7 s per row. That is enough for steady
-  states (idle, cruise), not for transients.
+- **Speed.** The default set (`fuel,ignition`, 19 names) is 23 reads, about 1.1–1.2 s per row;
+  `--params fuel` alone is 14 reads, about 0.7 s. That is enough for steady states (idle, cruise),
+  not for transients.
 - **Row timing.** The values of one row are read over that time, not at one instant. For an exact
   comparison, use rows whose inputs did not change since the previous row (`compare_logs.py` calls
   them steady).
@@ -85,6 +103,39 @@ Columns:
 
 Rows are appended. A file written with another parameter set is refused, so use a new file for a
 new set.
+
+## Reading the spark columns (05269854 stock calibration)
+
+What the code and the stock tables do, as a guide for two common complaints. MAP is given raw with
+an approximate kPa value (raw / 2.43, the diagnostic conversion, not confirmed on the sensor).
+
+**Knock at light throttle.**
+
+- `spark_egr`: while the EGR output is on (`egr_flags` bit 2), `EgrSpark` adds +8° up to MAP raw
+  about 121 (≈ 50 kPa), falling to about +6° at raw 170 (≈ 70 kPa). With it the part-throttle angle
+  is 42–45° at 2500–4000 rpm instead of 34–37°.
+- The adder follows the command, not the flow: the EGR flow monitor is off in this calibration
+  (`Options0325` bit 6 clear), so a clogged passage sets no P0401 and the adder stays.
+- `knock_retard`: `KnockLearn` returns 0 with coolant below `KnockLearnCoolantMin` ($A6, 38 °C) or
+  MAP below `KnockMapThreshold` (raw 129, ≈ 53 kPa). Above that the limit (`KnockRetardMaxMap`) is
+  3° up to raw 162 (≈ 67 kPa) and 6° from raw 178 (≈ 73 kPa). At light throttle the PCM does not
+  answer knock at all.
+- What a row at the moment of the knock shows if this is the cause: `map` below 129, `egr_flags`
+  bit 2 set, `spark_egr_deg` about 8, `knock_retard` 0.
+
+**Less power with a warm engine.**
+
+- `spark_coolant`: `CoolantSparkMap` adds +3 to +8.5° from MAP raw about 121 up while the coolant is
+  at or below 38 °C, and 0 from 49 °C. At 110 °C it gives −2° at high load. A cold engine runs with
+  more advance at mid and high load than a warm one.
+- `spark_iat`: `SparkHook` (enabled, `Options0324` bit 5) retards with the throttle open. The weight
+  is 0 at 32 °C intake air and full at 82 °C. Full values from MAP raw about 178 (≈ 73 kPa): −3 to
+  −5° at most speeds, −8.5° near 5000 rpm. Below about raw 146 (≈ 60 kPa) only the column under
+  900 rpm is non-zero.
+- If the intake air temperature sensor reports a fault, `ProcessAirTemp` puts the coolant value
+  into `AirTemp`, so a warm engine gets the full retard.
+- Together at full load: +4.5° with coolant from 1 to 38 °C (+8.5° below 0 °C) and cool intake air
+  becomes −3 to −8.5° with intake air at 82 °C or an IAT fault, 2° more at 110 °C coolant.
 
 ## Logging a comparison (stock against a changed image)
 

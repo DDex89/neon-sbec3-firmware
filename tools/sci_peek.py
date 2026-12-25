@@ -17,9 +17,14 @@ Modes:
   dump   read banks $00 and $01 (128 KiB flash) into a file, resumable (key on, engine off).
   peek   read single addresses.
   log    read a list of named RAM parameters (labels from src/<image>) once per sweep and write one
-         CSV row per sweep: the inputs and output of CalcFuelPulse, the O2 trims, coolant and others
-         (`log --list` shows them). 16-bit values are read high, low, high and read again if the
-         high byte changed in between, so a row never holds a torn word.
+         CSV row per sweep (`log --list` shows them). Default --params fuel,ignition:
+           fuel      the inputs and output of CalcFuelPulse, the O2 trims, coolant;
+           ignition  final spark angle (spark), base table (spark_base), EGR adder (spark_egr),
+                     coolant and intake air terms (spark_coolant, spark_iat), knock retard
+                     (knock_retard, negative = retard), EGR output bit (egr_flags bit 2), throttle,
+                     intake air temperature. Degrees = signed byte / 2, in the *_deg columns.
+         16-bit values are read high, low, high and read again if the high byte changed in between,
+         so a row never holds a torn word. --params fuel alone gives faster rows.
   selftest  run the packet code against a simulated scanner whose PCM is the stock firmware in the
          CPU16 model (needs roms/<image>.bin or the build in build/, and src/<image>); no hardware.
 
@@ -290,8 +295,11 @@ def cmd_peek(sc, a):
 # ----------------------------------------------------------------------------- self-test
 
 # log mode: name -> (label in src/<image>/00_equates.asm, bytes, signed, scale, unit, meaning).
-# The first ten are the default set: CalcFuelPulse inputs and output (what DinoFuel V2 changes),
-# then the closed-loop trims. Scales are given only where the code fixes them.
+# Default set (LOG_DEFAULT): the CalcFuelPulse inputs and output (what DinoFuel V2 changes), the
+# closed-loop trims, then the spark terms behind light-throttle knock: the final angle, the base
+# table value, the EGR adder, the knock retard and the EGR output bit. CalcSpark (bank 1) adds the
+# terms as signed bytes, half a degree per count, and the start ramp limit gives SparkAdvanceD11.
+# Scales are given only where the code fixes them.
 LOG_PARAMS = {
     "rpm":         ("EngineRpm", 1, False, 32, "rpm", "high byte of EngineRpm: the fuel and spark axis input (XDF: X*32 rpm)"),
     "map":         ("Map", 1, False, None, "raw", "MAP byte: the fuel table row input (kPa scale not confirmed)"),
@@ -309,8 +317,34 @@ LOG_PARAMS = {
     "tps":         ("ThrottleRaw", 1, False, None, "raw", "throttle position, raw ADC byte"),
     "iat":         ("AirTemp", 1, False, None, "raw", "intake air temperature byte (scale not confirmed)"),
     "tip_in":      ("TipIn802", 1, False, None, "raw", "TipIn input of CalcFuelPulse (read only when the TipIn option is set)"),
+    # Spark, knock and EGR. Degrees BTDC = signed byte / 2 (diagnostic PID 0E reports SparkAdvanceD11 so).
+    "spark":       ("SparkAdvanceD11", 1, True, 0.5, "deg", "final spark advance, the angle the spark timer gets (sum of the terms, start ramp limit)"),
+    "spark_base":  ("SparkTermBase", 1, True, 0.5, "deg", "base spark: PartThrottleSpark, or WotSpark in WOT mode (CalcBaseSpark)"),
+    "spark_egr":   ("SparkTermEgr", 1, True, 0.5, "deg", "EGR spark adder (EgrSpark table) while the EGR output is on; the real EGR flow is not checked"),
+    "knock_retard": ("KnockRetard", 1, True, 0.5, "deg", "knock retard added to the spark sum, negative = retard; 0 below KnockMapThreshold MAP or with cold coolant"),
+    "spark_coolant": ("SparkTermCoolant", 1, True, 0.5, "deg", "coolant spark term (CoolantSparkMap): extra advance with a cold engine at mid and high load, 0 once warm"),
+    "spark_iat":   ("SparkTermHook", 1, True, 0.5, "deg", "intake air temperature spark term (SparkHook: AirTempSparkMapRpm x AirTempSparkFactor), retard with hot intake air"),
+    "egr_flags":   ("ControlFlags944", 1, False, None, "bits", "bit 2: EGR output on (EgrEnable; the solenoid passes vacuum to the valve)"),
+    "knock_signal": ("KnockSignal", 1, False, None, "raw", "knock sensor signal of the last cylinder event (one sample per sweep, short knock can be missed)"),
+    "knock_threshold": ("KnockThresholdNow", 1, False, None, "raw", "knock threshold now: learned noise plus the KnockThreshold table"),
 }
-LOG_DEFAULT = "rpm,map,fuel_mode,wot_enrich,baro_adder,fuel_pulse,stft,ltft,o2,coolant"
+# Named sets for --params: "fuel" is the fuel set alone (faster sweeps, the columns compare_logs needs),
+# "ignition" the spark, knock, EGR and temperature columns. The default is both.
+LOG_SETS = {
+    "fuel": "rpm,map,fuel_mode,wot_enrich,baro_adder,fuel_pulse,stft,ltft,o2,coolant",
+    "ignition": "rpm,map,tps,coolant,iat,spark,spark_base,spark_egr,spark_coolant,spark_iat,knock_retard,egr_flags",
+}
+LOG_DEFAULT = "fuel,ignition"
+
+
+def log_names(text):
+    """--params text to parameter names: set names expanded, each name once, in order."""
+    out = []
+    for n in (t.strip() for t in text.split(",")):
+        for m in (LOG_SETS[n].split(",") if n in LOG_SETS else [n] if n else []):
+            if m not in out:
+                out.append(m)
+    return out
 
 
 def log_columns(names):
@@ -412,10 +446,10 @@ def cmd_log(sc, a, plan):
 def cmd_log_list(pn):
     src = ROOT / "src" / pn
     _, eq = _labels(src) if (src / "00_equates.asm").exists() else ({}, {})
-    default = LOG_DEFAULT.split(",")
+    default = log_names(LOG_DEFAULT)
     for n, (label, size, signed, scale, unit, meaning) in LOG_PARAMS.items():
         addr = ("$%05X" % (0xF8000 + eq[label])) if label in eq else "(no label)"
-        print("%-12s %-15s %-8s %d byte%s %-7s %s%s" % (n, label, addr, size, "s" if size > 1 else " ", unit, meaning,
+        print("%-15s %-17s %-8s %d byte%s %-7s %s%s" % (n, label, addr, size, "s" if size > 1 else " ", unit, meaning,
                                                      "  [default]" if n in default else ""))
 
 
@@ -579,15 +613,18 @@ def cmd_selftest(a):
                 out = os.path.join(tmp, "log.csv")
                 args = argparse.Namespace(csv=out, sweeps=2, interval=0.0, scenario="selftest", pn=pn,
                                           quiet=True)
-                plan10 = log_plan(src, LOG_DEFAULT.split(","))
-                cmd_log(sc, args, plan10)
+                names = log_names(LOG_DEFAULT)
+                assert names[:10] == LOG_SETS["fuel"].split(",") and len(names) == 19, names
+                cmd_log(sc, args, log_plan(src, names))
                 with open(out, newline="") as f:
                     rows = list(csv.DictReader(f))
             assert len(rows) == 2 and all(r["scenario"] == "selftest" and r["problems"] == "" for r in rows), rows
             for r in rows:
-                for n in LOG_DEFAULT.split(","):
+                for n in names:
                     assert int(r[n]) == (0xABCD if n == "fuel_pulse" else want[n]), (n, r[n])
                 assert float(r["stft_pct"]) == round(want["stft"] * 100.0 / 512, 3)
+                for n in ("spark", "spark_egr", "knock_retard", "spark_iat"):   # signed half degrees
+                    assert float(r[n + "_deg"]) == round(want[n] * 0.5, 3), (n, r[n], r[n + "_deg"])
                 assert int(r["rpm_rpm"]) == want["rpm"] * 32
             assert all(m[0] == 0x26 and m[1] in ALLOWED_BANKS and len(m) == 4 for m in fake.sent), fake.sent
             print("%s V%d: handshake, 14 candidate reads with seeded values, 3 flash reads, log sweep of %d "
@@ -650,7 +687,8 @@ def main():
             s.add_argument("addresses", nargs="+")
         if name == "log":
             s.add_argument("--pn", required=True, help="PCM part number with source in src/, e.g. 05269854")
-            s.add_argument("--params", default=LOG_DEFAULT, help="comma-separated names (log --list)")
+            s.add_argument("--params", default=LOG_DEFAULT,
+                           help="comma-separated names (log --list) or sets: fuel, ignition; default fuel,ignition")
             s.add_argument("--list", action="store_true", help="show the parameters and their addresses")
             s.add_argument("--scenario", default="unlabelled")
             s.add_argument("--csv", default="sci_log.csv")
@@ -664,7 +702,7 @@ def main():
     if a.mode == "log":
         if a.list:
             return cmd_log_list(a.pn)
-        plan = log_plan(a.pn, [n.strip() for n in a.params.split(",") if n.strip()])
+        plan = log_plan(a.pn, log_names(a.params))
     if a.port.lower() == "auto":
         port, sc = find_scanner(a.baud, debug=a.debug)
     else:

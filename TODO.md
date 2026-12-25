@@ -267,7 +267,10 @@ cross-project documentation audit that stays there.
   parameters from the image labels, one CSV row per sweep, words read high-low-high; self-test on
   04887050, 05293013AC and 05269854 in the CPU16 model; [fuel-logging.md](docs/en/fuel-logging.md)).
   The port is found automatically when `--port` is not given (handshake on each serial port, USB
-  adapters first; self-tested with a busy port and a silent device), 2026-12-25. Still open: the first run on a PCM, and the kPa, °C and ms scales of Map, CoolantTemp and
+  adapters first; self-tested with a busy port and a silent device), 2026-12-25. The default set
+  also logs the spark terms (final angle, base, EGR adder, coolant and intake air terms, knock
+  retard, EGR output bit; `--params fuel` for the fuel columns alone), 2026-12-25, for the owner's
+  light-throttle knock and the loss of power once warm. Still open: the first run on a PCM, and the kPa, °C and ms scales of Map, CoolantTemp and
   FuelPulse. The stock against stage 1 comparison lives in ReCore (branch port/05269854,
   patches/dinofuel/v2/compare_logs.py).
 - [ ] Validate the remaining calibration and options, selector wiring and wider combined cut

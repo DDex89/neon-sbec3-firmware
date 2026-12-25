@@ -37,7 +37,7 @@ Whether the SBEC3 still has the errors that the FCC OEM Bugfix repairs: a knock 
 Historical ROM space and RAM reference survey. [Revision notes](docs/en/revision.md)
 Full-firmware model on A/B with CPU16RM instruction timing (pre-bench input for ReCore): [interrupt timing and stack](docs/en/irq-timing.md), [PIT tail at IP 0](docs/en/pit-tail.md), [spark events end to end](docs/en/spark-events.md); scenarios for the bench in [stock bench validation](docs/en/sbec3-bench-validation.md#pre-bench-model-expectations-2026-12-23).
 
-Logging fuel parameters from a running PCM over SCI (read-only, `tools/sci_peek.py log`): [fuel logging](docs/en/fuel-logging.md).
+Logging fuel and spark parameters from a running PCM over SCI (read-only, `tools/sci_peek.py log`): [fuel and spark logging](docs/en/fuel-logging.md).
 
 ## 05269854 (1996 Neon SOHC ATX)
 
