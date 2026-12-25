@@ -90,6 +90,10 @@ result feeds `FinishFuelPulse`, which multiplies `FuelPulse` into `FuelPulseBank
   Arduino, Espressif), and keeps the first one that answers the ChryslerScanner handshake. It
   prints the port it found. It sends the handshake request to every port it tries, so with other
   serial devices attached (the bench, another board) give the port: `--port COM5`.
+- **Port settings.** The port is opened at 250000 baud with DTR and RTS off, as the GUI opens it.
+  With RTS on, the auto-reset circuit of the V2 (ESP32) holds the chip in reset and the scanner never
+  answers; DTR would reset a V1 (Arduino). If the scanner's USB baud rate was changed to 115200 in
+  the GUI, give `--baud 115200`. `--debug` prints the raw USB bytes.
 
 ## CSV
 

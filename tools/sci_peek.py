@@ -121,9 +121,15 @@ class Scanner:
             import serial                                  # pyserial
             link = serial.Serial()
             link.port, link.baudrate, link.timeout = port, baud, timeout
-            link.dtr = None                                # V1 (Arduino): no auto-reset on open
+            # Both modem lines off before the port opens, as the ChryslerScanner GUI has them (.NET
+            # SerialPort defaults). V1 (Arduino Mega): DTR would reset the board. V2 (ESP32): the
+            # USB-UART auto-reset circuit holds EN low while RTS is on and DTR off, so with pyserial's
+            # default RTS the ESP32 stays in reset for as long as the port is open and never answers.
+            link.dtr = False
+            link.rts = False
             link.open()
             time.sleep(0.2)
+            link.reset_input_buffer()
         self.link = link
         self.p = Parser()
         self.version = None
@@ -139,10 +145,15 @@ class Scanner:
                 self.p.feed(data)
 
     def handshake(self, timeout=2.0):
+        """Handshake request (bus USB, command 1), sent again every 0.5 s in case the scanner was
+        still starting when the port opened."""
         self.p.frames.clear()
-        self.link.write(frame(0x01, 0x00))
         end = time.time() + timeout
+        resend = 0.0
         while time.time() < end:
+            if time.time() >= resend:
+                self.link.write(frame(0x01, 0x00))
+                resend = time.time() + 0.5
             self.pump(0.05)
             for routing, mode, payload in self.p.frames:
                 text = bytes(payload).decode("ascii", "replace")
@@ -220,8 +231,9 @@ def find_scanner(baud, debug=False, ports=None, opener=None, handshake_timeout=2
                 sc.link.close()
             except Exception:
                 pass
-    raise SystemExit("no ChryslerScanner found (%s). Close the ChryslerScanner GUI, check the cable, "
-                     "or give --port COMx" % ("; ".join(tried) or "no serial ports"))
+    raise SystemExit("no ChryslerScanner found at %d baud (%s). Close the ChryslerScanner GUI, check the "
+                     "cable and the scanner's USB baud rate (GUI menu; --baud 115200), or give --port COMx"
+                     % (baud, "; ".join(tried) or "no serial ports"))
 
 
 def parse_range(text):
@@ -662,6 +674,34 @@ def cmd_selftest(a):
             assert "COM1: cannot open" in str(e) and "COM2: no answer" in str(e), str(e)
         print("--port auto: busy port skipped, silent device closed, scanner found on the third port; "
               "no scanner reported with the reasons")
+    # A real port opens with DTR and RTS off (V1 Arduino reset, V2 ESP32 auto-reset circuit).
+    import types
+
+    class _FakeSerial:
+        opened = []
+
+        def __init__(self):
+            self.dtr = self.rts = True                     # pyserial's defaults
+            self.port = self.baudrate = self.timeout = None
+
+        def open(self):
+            _FakeSerial.opened.append((self.port, self.baudrate, self.dtr, self.rts))
+
+        def reset_input_buffer(self):
+            pass
+    fake = types.ModuleType("serial")
+    fake.Serial = _FakeSerial
+    saved = sys.modules.get("serial")
+    sys.modules["serial"] = fake
+    try:
+        Scanner("COM9", 250000)
+    finally:
+        if saved is None:
+            del sys.modules["serial"]
+        else:
+            sys.modules["serial"] = saved
+    assert _FakeSerial.opened == [("COM9", 250000, False, False)], _FakeSerial.opened
+    print("serial port: opened with DTR and RTS off")
     print("sci_peek self-test passed")
 
 
@@ -706,8 +746,18 @@ def main():
     if a.port.lower() == "auto":
         port, sc = find_scanner(a.baud, debug=a.debug)
     else:
-        port, sc = a.port, Scanner(a.port, a.baud, debug=a.debug)
-        sc.handshake()
+        port = a.port
+        try:
+            sc = Scanner(port, a.baud, debug=a.debug)
+        except Exception as e:
+            raise SystemExit("cannot open %s (%s). Close the ChryslerScanner GUI or any other program on "
+                             "that port" % (port, e))
+        try:
+            sc.handshake()
+        except RuntimeError:
+            raise SystemExit("no answer from a ChryslerScanner on %s at %d baud. Check the port, the "
+                             "scanner's USB baud rate (GUI menu; --baud 115200) and the cable; --debug shows "
+                             "the raw USB bytes" % (port, a.baud))
     print("ChryslerScanner V%d on %s" % (sc.version, port))
     if a.set_sci:
         sc.set_sci(a.set_sci)
