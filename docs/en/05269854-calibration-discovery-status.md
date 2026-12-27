@@ -1,5 +1,7 @@
 # 05269854 calibration discovery — consolidated status through CAL87
 
+Russian version: [../ru/05269854-calibration-discovery-status.md](../ru/05269854-calibration-discovery-status.md).
+
 Updated 2026-12-05. Scope: SBEC3 stock 05269854, read-only calibration discovery and isolated research XDF generator. This is the consolidated navigation/status report, not a replacement for the underlying evidence or a new release approval. Earlier native counts are taken from the linked published protocols; they were not rerun as part of CAL48–60. S01 OPEN.
 
 ## Inventory
