@@ -55,9 +55,16 @@ cross-project documentation audit that stays there.
   limits) applied by `tools/xdf.py` (constants rangelow/rangehigh, flags 0xC; tables z min/max, flags 0x30);
   [tunerpro.md](docs/en/tunerpro.md#entry-limits). Option B (fix IacSetTarget so the item can be unlocked)
   is in the ReCore TODO.
-- [ ] Low priority (owner, 2026-12-23: not now). Owner check in TunerPro: open a regenerated XDF and try to change IacChargeStep: the value must stay 0.
-  If TunerPro lets it change, the range encoding (flags 0x30 with z min/max) needs another variant.
-- [ ] XDF units and limits that match the firmware (owner request 2026-12-23, plan approved). Done for the
+- [ ] Owner checks in TunerPro (low priority; owner, 2026-12-23: not now). One item since 2026-12-27
+  (owner approval), it collects the TunerPro checks of the items around it:
+  1. open a regenerated XDF and try to change IacChargeStep: the value must stay 0. If TunerPro lets
+     it change, the range encoding (flags 0x30 with z min/max) needs another variant;
+  2. open the generated 05269854 XDF candidate ([05269854-generated-xdf-candidate.md](docs/en/05269854-generated-xdf-candidate.md)):
+     geometry, units, limits and signed display; after this check it replaces the published XDF (item
+     "The published XDF has 37 entries" in the 05269854 section).
+- [x] XDF units and limits that match the firmware (owner request 2026-12-23, plan approved; closed
+  2026-12-27, owner approval: only the owner's TunerPro check was left, now in "Owner checks in
+  TunerPro" above). Done for the
   A/B images 04887050, 04887051, 05293013AC, 05293014AC: `tools/xdf_limits.py` follows the readers of every
   table and byte constant (sign extension, signed/unsigned compares and overflow tests, cuts after the read,
   divisors; a RAM step only through bytes nothing else writes) and wrote 50/49 limits per image into
@@ -85,8 +92,8 @@ cross-project documentation audit that stays there.
   manifest; the generated candidate carries the limits and passes geometry, envelope and xdfcheck; new
   `tools/test_research_xdf_current_05269854.py` in CI; the identity test is the historical record of
   2026-12-12 ([05269854-generated-xdf-candidate.md](docs/en/05269854-generated-xdf-candidate.md)).
-  The 8 unit suggestions were applied the same day ([calibration.md](docs/en/calibration.md)). Still open for
-  this image: TunerPro check of the candidate (owner).
+  The 8 unit suggestions were applied the same day ([calibration.md](docs/en/calibration.md)). The
+  TunerPro check of the candidate is in "Owner checks in TunerPro".
 - [x] System clock 16.000 MHz instead of 16.777 MHz (found 2026-12-24, [fcc-crosscheck.md](docs/en/fcc-crosscheck.md)):
   the model tools use 16.000 MHz (PIT period from the reference, system clock / 512); timing pages, stock scheduler
   limits for calcheck, recorded relay timelines, pre-bench expectations, `annotations/routines.md` and
@@ -172,7 +179,8 @@ cross-project documentation audit that stays there.
   addresses and addresses embedded in prose, table axes, data widths and scaling. Do not copy
   reference-ROM addresses into another variant or expose runtime RAM as editable ROM calibration.
   Preserve dormant 4/6-cylinder support and record variant-specific differences.
-- [ ] Routines that exist in one family only: tables are checked in the 25/24/22 structurally
+- [x] Routines that exist in one family only (closed 2026-12-27, owner approval: no unnamed RAM
+  variable is left, see the end of this item): tables are checked in the 25/24/22 structurally
   different routines of A/B/C, their bits and RAM not yet. Done 2026-12-22: the 128 KiB EGR monitor
   test (EgrMonTest, EgrMonCalc, EgrFlowReport) on A, B and 05269854, 19 RAM bytes and 29 constants;
   the switch-ratio catalyst monitor (CatMonitorBank1/2), 22 RAM bytes and 7 constants (B: 8).
@@ -263,37 +271,24 @@ cross-project documentation audit that stays there.
   05269854, 557 on 04887050, 558 on 05293013AC, no mismatch);
   [sci-data-tables-05269854.md](docs/en/sci-data-tables-05269854.md); what the ChryslerScanner GUI
   items mean on 05269854 is in [fuel-logging.md](docs/en/fuel-logging.md).
-- [ ] Fuel logging on the owner's car (2026-12-25): tools/sci_peek.py has a `log` mode (named RAM
-  parameters from the image labels, one CSV row per sweep, words read high-low-high; self-test on
-  04887050, 05293013AC and 05269854 in the CPU16 model; [fuel-logging.md](docs/en/fuel-logging.md)).
-  The port is found automatically when `--port` is not given (handshake on each serial port, USB
-  adapters first; self-tested with a busy port and a silent device), 2026-12-25. First try on the
-  owner's PC (2026-12-26): no handshake on COM7, with --port auto and by hand. Cause: pyserial opened
-  the port with RTS on, which holds the V2's ESP32 in reset through its auto-reset circuit; the port
-  now opens with DTR and RTS off like the GUI. Second try with --debug: the V2 (hardware v2.1.0,
-  firmware v0.8.9) restarted on open, and the handshake requests resent every 0.5 s arrived while it
-  was starting and crashed it (assert in xQueueGenericSend, restart) each time. The script now waits
-  for the scanner's Reset announcement or 1.5 s of quiet, sends one handshake and, if needed, one
-  hardware/firmware information request. The packet layout matches the V2 API reference
-  (Documentation/ChryslerScanner_V2_API_Reference.md in the ChryslerScanner repository, June 2026).
-  The default set
-  also logs the spark terms (final angle, base, EGR adder, coolant and intake air terms, knock
-  retard, EGR output bit; `--params fuel` for the fuel columns alone), 2026-12-25, for the owner's
-  light-throttle knock and the loss of power once warm. First run on a PCM done 2026-12-26 (stock
-  05269854 in the owner's car, V2 scanner): all 19 default columns answered, about 2.5 s per row;
-  the CSV path is now printed at start and stop, and Ctrl+C ends a log cleanly (the owner looked for
-  the CSV in another folder and stopped with Ctrl+C). That log showed `iat` above `coolant` and the
-  intake air spark and fuel terms acting on it (fuel-logging.md, "Reading the spark columns"). Scales:
-  Map kPa = raw / 2.428 and CoolantTemp/AirTemp °C = raw − 128 match the ChryslerScanner GUI
-  conversions of the same bytes on the owner's 05269854, 2026-12-27 (calibration.md, "Live scales
-  against ChryslerScanner"); done. Still open: the ms scale of FuelPulse. The stock against stage 1 comparison lives in ReCore (branch port/05269854,
+- [ ] Fuel logging on the owner's car (2026-12-25): `tools/sci_peek.py log` (named RAM parameters from
+  the image labels, one CSV row per sweep, words read high-low-high, default set `fuel,ignition` with
+  the spark, knock and EGR columns; self-test on 04887050, 05293013AC and 05269854 in the CPU16
+  model). Done: automatic port search, port opened with DTR and RTS off, wait for the V2 start-up
+  before the handshake, CSV path printed, clean stop on Ctrl+C (the V2 fixes after the first tries on
+  the owner's PC, 2026-12-26; details in [fuel-logging.md](docs/en/fuel-logging.md)); first logs on
+  the owner's 05269854 with a V2 scanner, about 2.5 s per row (2026-12-26); Map kPa = raw / 2.428 and
+  CoolantTemp/AirTemp °C = raw − 128 match the ChryslerScanner GUI conversions (2026-12-27,
+  calibration.md "Live scales against ChryslerScanner"). Still open: the ms scale of FuelPulse. The
+  stock against stage 1 comparison lives in ReCore (branch port/05269854,
   patches/dinofuel/v2/compare_logs.py).
 - [ ] Validate the remaining calibration and options, selector wiring and wider combined cut
   behavior. EEPROM restore and write-back mapping: done 2026-12-22, identical to 04887050 (51 entries
   at $13F84/$13FEA, same RAM names; docs/en/eeprom-128k-audit.md).
 - [ ] The published XDF has 37 entries. A candidate generated entirely by tools/xdf.py (428 elements)
   matches all 347 manifest tables with no raw entries ([05269854-generated-xdf-candidate.md](docs/en/05269854-generated-xdf-candidate.md));
-  before it replaces the published XDF: open it in TunerPro. KnockRpmSteps and FaultTable outside
+  it replaces the published XDF after the owner's TunerPro check ("Owner checks in TunerPro" in
+  Audits). KnockRpmSteps and FaultTable outside
   the manifest are now declared in the full-geometry check (with CondList2FF1), 2026-12-22. The tables with generic names (all 40 on 05269854, 04887050 and
   05293013AC, the 19 indirect ones included) were named on 2026-12-22.
 - [x] Generic table names in the other images (2026-12-22): family C (27), 05293190AC (20, carried
@@ -321,4 +316,20 @@ cross-project documentation audit that stays there.
 
 ## CalcEngineRpm IRQ mask leak (2026-12-27)
 
-- [ ] Review the common join on exact 04887050 / 05269854 / 05293013AC (128 KiB CPU16). Source/opcode check: ORP #$00E0 at $11D60 / $11C7E; high RefPeriod >= $7F00 and low/invalid-period paths bypass ANDP #$FF1F at $11D9C / $11CBA before joining $11DB0 / $11CCE. In the 05269854 acquisition native model, the original scheduler on a composed fuel/knock image (not a pure stock-image runtime) keeps IPL7 for about 0.738 ms; an experimental scheduler shifts this window by 107 clocks and adds an actual modeled IC1 capture overwrite at 511 degrees. The independent research-only join detour releases IPL and executes the displaced TDE/ADDD; repeat shows 207 clocks (12.94 us), zero overruns. Independent original-scheduler controls on all three composed PN also have zero overruns at phase 95, 6000 rpm. No stock bytes changed. Confirm pure-stock runtime, other ROM families, invalid-period and ISR interleaving, stop/rekey and hardware before any OEM bugfix. [Pinned ReCore evidence](https://github.com/DDex89/recore-sbec3/blob/d1de4d375aa6c83480d8272078069e24c798ffed/patches/spark/v2/SCHEDULER_REWRITE.md#combined-road-fixes--2026-12-27); [matrix](https://github.com/DDex89/recore-sbec3/blob/d1de4d375aa6c83480d8272078069e24c798ffed/patches/spark/v2/SCHEDULER_ROAD_FIX_MATRIX.json).
+- [ ] Review the common join on exact 04887050 / 05269854 / 05293013AC (128 KiB CPU16). Source/opcode
+  check: ORP #$00E0 at $11D60 / $11C7E; high RefPeriod >= $7F00 and low/invalid-period paths bypass
+  ANDP #$FF1F at $11D9C / $11CBA before joining $11DB0 / $11CCE. In the 05269854 acquisition native
+  model, the original scheduler on a composed fuel/knock image (not a pure stock-image runtime) keeps
+  IPL7 for about 0.738 ms; an experimental scheduler shifts this window by 107 clocks and adds an
+  actual modeled IC1 capture overwrite at 511 degrees. The independent research-only join detour
+  releases IPL and executes the displaced TDE/ADDD; repeat shows 207 clocks (12.94 us), zero overruns.
+  Independent original-scheduler controls on all three composed PN also have zero overruns at phase
+  95, 6000 rpm. No stock bytes changed. Confirm pure-stock runtime, other ROM families, invalid-period
+  and ISR interleaving, stop/rekey and hardware before any OEM bugfix.
+  [Pinned ReCore evidence](https://github.com/DDex89/recore-sbec3/blob/d1de4d375aa6c83480d8272078069e24c798ffed/patches/spark/v2/SCHEDULER_REWRITE.md#combined-road-fixes--2026-12-27)
+  (private ReCore repository); [matrix](https://github.com/DDex89/recore-sbec3/blob/d1de4d375aa6c83480d8272078069e24c798ffed/patches/spark/v2/SCHEDULER_ROAD_FIX_MATRIX.json)
+  (private ReCore repository).
+  Source check (2026-12-27): the bypass paths are as written on all three images (BCC on RefPeriod
+  >= $7F00, BLS on a period at or below the calibrated minimum at $51D4 on 05269854); after the join
+  the mask stays at IPL 7 to the ORP/ANDP pair before the RTS of CalcEngineRpm. The normal running
+  period takes the ANDP.

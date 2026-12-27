@@ -279,6 +279,8 @@ Reuse the [FCC nominal timebase record](https://github.com/DDex89/ECU-Test-Bench
 
 The SBEC3 nominal angular increment is 52.3162841796875% smaller (ratio FCC/SBEC3 2.097152). This is quantization arithmetic only, not measured synchronization accuracy or a claim about actual engine operation, startup transitions, C–G clock applicability, or physical qualification. No new execution.
 
+<a id="pre-bench-model-expectations-2026-12-23"></a>
+
 ## Pre-bench model expectations (2026-12-23, model at 16.000 MHz since 2026-12-24)
 
 Expected values from the full-firmware CPU16 model (Reset, main loop, PIT and GPT interrupts, CPU16RM
