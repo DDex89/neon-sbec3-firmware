@@ -336,6 +336,14 @@ cross-project documentation audit that stays there.
   (private ReCore repository); [matrix](https://github.com/DDex89/recore-sbec3/blob/d1de4d375aa6c83480d8272078069e24c798ffed/patches/spark/v2/SCHEDULER_ROAD_FIX_MATRIX.json)
   (private ReCore repository).
   Source check (2026-12-27): the bypass paths are as written on all three images (BCC on RefPeriod
-  >= $7F00, BLS on a period at or below the calibrated minimum at $51D4 on 05269854); after the join
-  the mask stays at IPL 7 to the ORP/ANDP pair before the RTS of CalcEngineRpm. The normal running
-  period takes the ANDP.
+  >= $7F00, BLS on a period at or below the calibrated minimum at $51D4 on 05269854); the normal
+  running period takes the ANDP. Correction (2026-12-27, full check): the ORP/ANDP pair before the
+  final RTS is only on the ASD-off (stall) path; with the ASD relay on the routine returns at IPL 7
+  and the main loop stays masked until a later ANDP.
+  Full check (2026-12-27, [calcengine-rpm-mask.md](docs/en/calcengine-rpm-mask.md)): the leak is in
+  all 128 KiB families (A, B, 05269854, C); the 256 KiB code (D, E, F, G) is fixed (the stopped
+  branch lands on the ANDP, no low-period branch). The low-period path starts at 7812 rpm on all
+  five 128 KiB images (minimum word $000E). Pure stock in the full-firmware model: 0.66-0.86 ms
+  masked window at every start (no overrun); 8000 rpm steady 1.19/1.27 ms and 3 IC1 overruns on
+  04887050/05269854, missed downshift to 8300 rpm 8 overruns; none at 7000 rpm. Remaining: key-off
+  and rekey through this path, bench, and the owner's decision on an OEM bugfix.

@@ -36,6 +36,7 @@ What the FCC analysis says about the SBEC3: system clock 16.000 MHz, crank tooth
 Whether the SBEC3 still has the errors that the FCC OEM Bugfix repairs: a knock retard race in all families, freeze frame errors on A, B and 05269833AH. [Bugfix cross-check](docs/en/fcc-bugfix-crosscheck.md)
 Historical ROM space and RAM reference survey. [Revision notes](docs/en/revision.md)
 Full-firmware model on A/B with CPU16RM instruction timing (pre-bench input for ReCore): [interrupt timing and stack](docs/en/irq-timing.md), [PIT tail at IP 0](docs/en/pit-tail.md), [spark events end to end](docs/en/spark-events.md); scenarios for the bench in [stock bench validation](docs/en/sbec3-bench-validation.md#pre-bench-model-expectations-2026-12-23).
+Stock defect in the 128 KiB families: CalcEngineRpm returns at IPL 7 at a start and above 7812 rpm (fixed in the 256 KiB code). [CalcEngineRpm mask](docs/en/calcengine-rpm-mask.md)
 
 Logging fuel and spark parameters from a running PCM over SCI (read-only, `tools/sci_peek.py log`): [fuel and spark logging](docs/en/fuel-logging.md).
 
