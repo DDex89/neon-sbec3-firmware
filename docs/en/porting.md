@@ -1,5 +1,7 @@
 # Other families
 
+Russian version: [../ru/porting.md](../ru/porting.md).
+
 The annotations are made on the reference image 05293190AC (family F). `tools/port.py` carries
 them over to every other image; `tools/gen_source.py` then uses the carried-over set, so each
 image gets names, table layouts and symbols without being annotated by hand.

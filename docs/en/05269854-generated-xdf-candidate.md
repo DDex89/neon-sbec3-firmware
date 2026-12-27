@@ -1,5 +1,7 @@
 # 05269854: generated XDF candidate (2026-12-22)
 
+Russian version: [../ru/05269854-generated-xdf-candidate.md](../ru/05269854-generated-xdf-candidate.md).
+
 [Candidate](../research/05269854-generated-candidate.xdf) built entirely by `tools/xdf.py` from the
 source and annotations of 05269854. Since `tools/caltables.py` knows the word-step lists
 (`LookupWordStep`) and follows table addresses passed through descriptors, callers and calls that

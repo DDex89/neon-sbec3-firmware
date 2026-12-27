@@ -1,5 +1,7 @@
 # Open questions and checks
 
+Russian version: [../ru/open-questions.md](../ru/open-questions.md).
+
 What the code does not settle yet, and the checks run on the annotations. The lists below are
 built from `annotations/` and the reference image 05293190AC; the item texts are the annotation
 texts themselves.

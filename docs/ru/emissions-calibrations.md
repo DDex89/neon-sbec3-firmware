@@ -1,5 +1,7 @@
 # Заводские экологические варианты и разрешение мониторов OBD
 
+English version: [../en/emissions-calibrations.md](../en/emissions-calibrations.md).
+
 FED обозначает федеральную экологическую спецификацию США, CAL — Калифорнию, CAN — канадскую спецификацию. BUX расшифровывается как Built Up Export и само по себе не определяет страну назначения. MEX обозначает Мексику. В сервисной таблице FCA несколько вариантов могут быть объединены в одну строку, например FED/CAN или FED/CAL. Применяемость уточняется по конкретной строке. [Сокращения Mopar](https://www.moparrepairconnect.com/dA/d1d37f47dc/acronyms-abbreviations.pdf) · [Таблица FCA FedWorld](https://kb.fcawitech.com/assets/FedWorldReport.pdf)
 
 | Номер из заголовка ROM | Подтверждённая применяемость |

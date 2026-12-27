@@ -65,6 +65,8 @@ TODO.md                 open tasks on the original firmware
 third_party/            SBECBootLoader by Dino Yancey: reading and reflashing on the bench
 ```
 
+Every reference document in docs/en has a Russian version in docs/ru, and each page links to the other language at the top (generated reports excepted). Dated research records stay in English only: the 05269854-calibration-discovery-NN, mainNN, tcc-*, cpu16-*, s01-* and b04-* logs and the JSON evidence files. They are append-only logs with pinned links, and other repositories link to their English anchors.
+
 ## Building
 
 ```sh

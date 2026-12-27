@@ -1,5 +1,7 @@
 # Diagnostic symbol canonicalization, phase 1
 
+Russian version: [../ru/diagnostic-symbol-canonicalization.md](../ru/diagnostic-symbol-canonicalization.md).
+
 The six names below are implemented in reference 05293190AC only in this phase. Addresses and firmware instruction operands are unchanged; exact word-boundary substitution was used on the five generated ASM/equate files, and the inverse substitution reproduced each original text exactly. This is a textual equivalence check, not a binary rebuild.
 
 | Old | Canonical | Reference offset/address |

@@ -1,5 +1,7 @@
 # Revision: 05293190AC, 05007038, 04887050/51
 
+Russian version: [../ru/revision.md](../ru/revision.md).
+
 This page is about what an improvement of these programs can build on: the size of the main maps,
 the places where new code would go, the code that does nothing in a given calibration, and the
 free flash and RAM. The numbers come from `tools/revision.py` (run it on any image); the

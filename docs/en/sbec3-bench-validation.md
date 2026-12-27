@@ -1,5 +1,7 @@
 # SBEC3 stock bench validation
 
+Russian version: [../ru/sbec3-bench-validation.md](../ru/sbec3-bench-validation.md).
+
 The first pass uses stock firmware on an isolated bench, with no firmware writes and no powered injector or ignition loads. The ROM archive is enough for CPU16 instruction tests. A physical capture applies to the firmware and board identified in that capture.
 
 | Hardware available | Highest-value first pass | Evidence that stays open |

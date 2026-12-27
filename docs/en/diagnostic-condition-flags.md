@@ -1,5 +1,7 @@
 # Diagnostic condition flags: cross-family audit
 
+Russian version: [../ru/diagnostic-condition-flags.md](../ru/diagnostic-condition-flags.md).
+
 Static code audit; all addresses hexadecimal. RAM offsets are relative to Z ($F8000). No calibration or executable instruction changes.
 
 | Representative image | MisfireFlags2 | MonStatusO2Heater | DiagStatusFlags | Misfire primary (bit 0) | Misfire secondary (bit 1) | Heater primary | Heater secondary |

@@ -1,5 +1,7 @@
 # Stock 128 KiB SBEC3: SCI/PIT diagnostic state machine
 
+Russian version: [../ru/sci-obd-128k.md](../ru/sci-obd-128k.md).
+
 The protocol audit covers stock 04887050 (1996) and 05293013AC (1997). The linked period and RPM latch checks also cover 04887051 and 05293014AC.
 
 | Existing symbol | 04887050 | 05293013AC | Meaning |

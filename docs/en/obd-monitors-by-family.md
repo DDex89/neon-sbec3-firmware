@@ -1,5 +1,7 @@
 # OBD monitors by family (2026-12-22)
 
+Russian version: [../ru/obd-monitors-by-family.md](../ru/obd-monitors-by-family.md).
+
 Read-only survey for the ReCore OBD item (owner request 2026-12-21): which OBD monitors each stock
 image has, which it runs, and which the older families lack. Taken from each image's own code and
 data; no change to any image. For the hardware side see

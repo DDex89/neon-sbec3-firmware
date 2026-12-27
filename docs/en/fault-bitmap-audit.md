@@ -1,5 +1,7 @@
 # Fault bitmap and DTC audit
 
+Russian version: [../ru/fault-bitmap-audit.md](../ru/fault-bitmap-audit.md).
+
 ## Confirmed from ReportFault and image-local FaultTable metadata
 
 | Image | FaultTable | FaultMem base (Z offset) | FaultSet base (Z offset) | ReportFault |

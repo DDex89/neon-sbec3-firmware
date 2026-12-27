@@ -1,5 +1,7 @@
 # Stock 256 KiB shutdown source comparison
 
+Russian version: [../ru/shutdown-256k-audit.md](../ru/shutdown-256k-audit.md).
+
 Research ID SBEC3-stock/S01-SHUTDOWN-256K-01 — 2026-12-04. Source revision 972ac881c226d5677683b6084078b873e3afa0ff. Independent S01 slice, complementary to Common/S01-STOCK-RECONCILIATION-01..03; family C remains separate. This is source comparison only, not native execution or physical qualification.
 
 ## Scope and normalized comparison

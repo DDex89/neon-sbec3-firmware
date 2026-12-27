@@ -1,5 +1,7 @@
 # Program architecture
 
+Russian version: [../ru/architecture.md](../ru/architecture.md).
+
 This page describes the program skeleton of the reference image **05293190AC**: start-up, memory,
 interrupts and the two schedulers. Names refer to the generated source in `src/05293190AC/` and to
 `annotations/`. Every routine of this image has a name (`annotations/labels.json`, 675 names). Where the purpose is

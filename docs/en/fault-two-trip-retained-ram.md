@@ -1,5 +1,7 @@
 # Reference 05293190AC: two-failure descriptor and retained RAM audit
 
+Russian version: [../ru/fault-two-trip-retained-ram.md](../ru/fault-two-trip-retained-ram.md).
+
 Source baseline: Original 2ea6622a586fbc570bf0a9c801b98a5a0414f7f0; bank0 blob 67f1e935715d6cbfa0b02a37a71406c3b43f15bf. ReCore follows the same annotated stock reference. All values below hexadecimal except row indices in the first column.
 
 ## FaultTwoTripRows decoded directly from bank0

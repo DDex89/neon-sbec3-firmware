@@ -1,5 +1,7 @@
 # 05269854: сгенерированный кандидат XDF (22.12.2026)
 
+English version: [../en/05269854-generated-xdf-candidate.md](../en/05269854-generated-xdf-candidate.md).
+
 [Кандидат](../research/05269854-generated-candidate.xdf) целиком собран `tools/xdf.py` из исходника и
 аннотаций 05269854. С тех пор как `tools/caltables.py` знает пошаговые списки (`LookupWordStep`) и
 прослеживает адреса таблиц через дескрипторы, вызывающих и вызовы, не меняющие X, он находит все

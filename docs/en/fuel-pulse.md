@@ -1,5 +1,7 @@
 # CalcFuelPulse: the base fuel pulse
 
+Russian version: [../ru/fuel-pulse.md](../ru/fuel-pulse.md).
+
 `CalcFuelPulse` turns MAP and rpm into the base injector pulse once per reference event. Every
 other fuel correction (dead time, coolant, transient, closed loop, adaptive) is applied after it,
 to the value it leaves in `FuelPulse`. A patch that replaces the way the base pulse is found

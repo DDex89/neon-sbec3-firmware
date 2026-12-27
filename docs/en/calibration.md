@@ -1,5 +1,7 @@
 # Calibration
 
+Russian version: [../ru/calibration.md](../ru/calibration.md).
+
 How the calibration of the reference image **05293190AC** is organised: where it lies, the table
 formats and the lookup routines that read them, the units, and how the fuel pulse width is built.
 The full list of tables is in the generated catalogue

@@ -1,5 +1,7 @@
 # EEPROM service and readback audit (128 KB A/B)
 
+Russian version: [../ru/eeprom-128k-audit.md](../ru/eeprom-128k-audit.md).
+
 The source review started from 9487c2b6824d02828ec1d43fd88ece8300a50ef1 on
 2026-11-26. The service-mileage section adds stock CPU16 execution with
 supplied QSPI replies.

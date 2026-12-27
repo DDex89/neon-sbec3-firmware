@@ -1,5 +1,7 @@
 # Stock 128 KB knock subsystem — source audit (2026-11-26)
 
+Russian version: [../ru/knock-128k-audit.md](../ru/knock-128k-audit.md).
+
 Scope includes exact stock 04887050 (1996) and 05293013AC (1997). The source review is followed by local CPU16 results. [1996 bank 0](../../src/04887050/bank0.asm) · [1996 bank 1](../../src/04887050/bank1.asm) · [1996 equates](../../src/04887050/00_equates.asm) · [1997 bank 0](../../src/05293013AC/bank0.asm) · [1997 bank 1](../../src/05293013AC/bank1.asm) · [1997 equates](../../src/05293013AC/00_equates.asm)
 
 ## RAM dependencies and proposed names

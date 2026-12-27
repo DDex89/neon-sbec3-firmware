@@ -1,5 +1,7 @@
 # Fault report/pass state: seven-family follow-up
 
+Russian version: [../ru/fault-report-pass-state.md](../ru/fault-report-pass-state.md).
+
 Reviewed ReportFault in seven representative images and FaultBitTest in four 256 KB images; ReportPass reviewed in A/B/C and reference 256 KB.
 
 | Image | FaultTable | FaultMem Z offset | FaultSet Z offset | ReportFault |

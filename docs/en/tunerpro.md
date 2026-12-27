@@ -1,5 +1,7 @@
 # TunerPro definitions
 
+Russian version: [../ru/tunerpro.md](../ru/tunerpro.md).
+
 `xdf/<part number>.xdf` is a TunerPro definition for the original eleven images, generated from
 the annotations by `tools/xdf.py`. Open the matching `.bin` in TunerPro and select the XDF of the
 same part number: addresses differ between families, and the row labels are computed from that

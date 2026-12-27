@@ -1,5 +1,7 @@
 # A/B reset and exception record semantics (2026-11-26)
 
+Russian version: [../ru/reset-128k-context.md](../ru/reset-128k-context.md).
+
 Scope: 04887050 and 05293013AC, source review. The two context words have distinct path-dependent meanings. At F8002, historical UnexpectedIrqStack4 is now UnexpectedEventContextWord0; at F8004, historical UnexpectedIrqStack6 is now UnexpectedEventContextWord1. Both 16-bit words. Ordinary unexpected IRQ pushes D,X,K, TSX sees D at +4, CCR/PK at +6; copies these words respectively then RTI. Exception entry does not push those registers: TSX +0 is saved CCR/PK, +2 raw low PC, stored respectively, then shared reset continuation. Six named stores per ROM (two per ordinary IRQ, exception, cold reset copy); no direct named reads in reviewed banks. Raw PC is not necessarily faulting instruction or bus address. Cold copy transfers Scratch0/2/4 to flags/word1/word0, replacing accumulated flags; normal reset initializes scratch to zero. Warm branch skips that copy. Physical exception behavior and complete indirect reader inventory not proven.
 
 ResetCheckWord F8006 holds the running VSS low byte and complement, the

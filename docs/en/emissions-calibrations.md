@@ -1,5 +1,7 @@
 # Factory emissions applications and ROM monitor enablement
 
+Russian version: [../ru/emissions-calibrations.md](../ru/emissions-calibrations.md).
+
 Mopar uses FED for the U.S. federal emissions family, CAL for California and CAN for Canada. BUX expands to Built Up Export and does not identify a particular destination by itself. MEX denotes Mexico. FCA sometimes groups multiple markets in one service-flash listing, for example FED/CAN or FED/CAL. Treat the specific listing as the application evidence. [Mopar abbreviations](https://www.moparrepairconnect.com/dA/d1d37f47dc/acronyms-abbreviations.pdf) · [FCA FedWorld report](https://kb.fcawitech.com/assets/FedWorldReport.pdf)
 
 | ROM header | Application evidence | Scope |

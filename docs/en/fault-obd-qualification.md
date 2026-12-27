@@ -1,5 +1,7 @@
 # Pending fault timing and OBD two-failure qualification
 
+Russian version: [../ru/fault-obd-qualification.md](../ru/fault-obd-qualification.md).
+
 ## Periodic pending-counter service: families A, B and C
 
 MainLoop calls MainLoopCounters before the phase dispatch in 04887050, 05293013AC, 05007038 and 05293148AA. Exact-ROM tests ran the real counter increment and all 256 dispatch phases on each image. The branch selects FaultPendingAge only at MainLoopCounter = $80, once per regular 256-pass rollover. The two unrelated calls immediately before FaultPendingAge were skipped in the dispatch test. Elapsed time in seconds depends on the main loop on the ECU.

@@ -1,5 +1,7 @@
 # Hardware compatibility matrix of the stock images (2026-12-22)
 
+Russian version: [../ru/hardware-compatibility-matrix.md](../ru/hardware-compatibility-matrix.md).
+
 Step 1 of the ReCore item "newer Chrysler firmware as the base" (ReCore TODO, owner request
 2026-12-21): what hardware each stock image sets up and drives, read from its own code. Read-only.
 The values are what the code writes and reads, not a board schematic; they show where two images

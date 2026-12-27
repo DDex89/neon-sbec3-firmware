@@ -1,5 +1,7 @@
 # SBEC3 flash images: survey
 
+Russian version: [../ru/images.md](../ru/images.md).
+
 First look at the images collected so far: what each file is, how the flash is laid out, the
 checksum, and which images share code. Everything here can be reproduced with
 `python3 tools/survey.py roms/*.bin`. Tags: **[code]** read from the images, **[source]** from a

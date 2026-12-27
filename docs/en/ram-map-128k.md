@@ -1,5 +1,7 @@
 # A/B stock SBEC3 RAM map
 
+Russian version: [../ru/ram-map-128k.md](../ru/ram-map-128k.md).
+
 The byte inventory covers the 2,048-byte working SRAM window on each
 of four exact 128 KiB ROMs. It records mapped use and evidence for each
 address. RAM ownership for Spark and the global stack bound remain open.

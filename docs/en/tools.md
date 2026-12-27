@@ -1,5 +1,7 @@
 # Tools and build
 
+Russian version: [../ru/tools.md](../ru/tools.md).
+
 The SBEC3 firmware is rebuilt from source with the project's own CPU16 tools: no free assembler
 supports the 68HC16. The disassembler and the assembler use the same opcode table, so a
 byte-identical rebuild checks both at once.

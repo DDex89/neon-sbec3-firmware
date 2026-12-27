@@ -1,5 +1,7 @@
 # Stock A/B engineering symbol and dependency review (2026-11-26)
 
+Russian version: [../ru/stock-128k-symbol-review.md](../ru/stock-128k-symbol-review.md).
+
 Scope: 04887050 and 05293013AC only. Stock SBEC3 and ReCore had identical bank0, bank1 and equates blobs at stock 144e67b3f76e6778c25573dfe24e663c129fc501 and ReCore 221e73e1fc4c627cca8dbc5c80eba22840d83419. All eleven stock XDF blobs matched. ReCore-specific XDFs are separate. Preserve calibration, RAM addresses and executable instructions. Confirmed EEPROM, retained ethanol and VSS names are canonical in A/B after the migrations below; other descriptive candidates remain aliases.
 
 | Historical or existing symbol | Canonical name or interpretation | A address | B address | Dependency |
