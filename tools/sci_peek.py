@@ -347,21 +347,22 @@ def cmd_peek(sc, a):
 # closed-loop trims, then the spark terms behind light-throttle knock: the final angle, the base
 # table value, the EGR adder, the knock retard and the EGR output bit. CalcSpark (bank 1) adds the
 # terms as signed bytes, half a degree per count, and the start ramp limit gives SparkAdvanceD11.
-# Scales are given only where the code fixes them.
+# Scales are given only where the code fixes them; the two pulse columns also rest on the injector
+# timer count of 4 us that the FCC analysis infers (not measured; docs/en/fuel-logging.md, Scales).
 LOG_PARAMS = {
     "rpm":         ("EngineRpm", 1, False, 32, "rpm", "high byte of EngineRpm: the fuel and spark axis input (XDF: X*32 rpm)"),
     "map":         ("Map", 1, False, None, "raw", "MAP byte: the fuel table row input (kPa = raw / 2.428, as the ChryslerScanner GUI converts it)"),
     "fuel_mode":   ("FuelModeFlags", 1, False, None, "bits", "bit 0 WOT enrichment on, bit 1 decel fuel cut, bit 5 WOT mode (WOT fuel table)"),
     "wot_enrich":  ("WotTimeEnrich", 1, False, None, "raw", "WOT time enrichment, used when FuelModeFlags bit 0 is set"),
     "baro_adder":  ("BaroFuelAdder", 2, False, None, "counts", "BARO adder added to the base pulse"),
-    "fuel_pulse":  ("FuelPulse", 2, False, None, "counts", "base pulse from CalcFuelPulse, before trims and corrections (units not confirmed)"),
+    "fuel_pulse":  ("FuelPulse", 2, False, 0.002, "ms", "base pulse from CalcFuelPulse, before trims and corrections; half injector timer counts (ms at 4 us per count, inferred)"),
     "stft":        ("ShortTermTrim1", 1, True, 100.0 / 512, "%", "short-term trim, bank 1; fuel factor 1 + value/512 (FuelCorrections: ASRA, then x(1 + A/256))"),
     "ltft":        ("O2AdaptValue1", 1, True, 100.0 / 512, "%", "adaptive (long-term) value of the active cell, bank 1; same factor"),
     "o2":          ("O2UpBank1Raw", 1, False, None, "raw", "upstream O2 sensor, bank 1, raw byte"),
     "coolant":     ("CoolantTemp", 1, False, None, "raw", "coolant temperature byte (deg C = raw - 128, as the ChryslerScanner GUI converts it)"),
     "cell":        ("O2MemCell", 1, False, None, "index", "active adaptive memory cell"),
     "o2_flags":    ("O2Bank1Flags", 1, False, None, "bits", "bank 1 closed-loop and adaptive state bits"),
-    "bank1_pulse": ("FuelPulseBank1", 2, False, None, "counts", "bank 1 pulse after the fuel factor (FinishFuelPulse)"),
+    "bank1_pulse": ("FuelPulseBank1", 2, False, 0.004, "ms", "bank 1 pulse after the fuel factor (FinishFuelPulse), injector timer counts without the dead time (ms at 4 us per count, inferred)"),
     "tps":         ("ThrottleRaw", 1, False, None, "raw", "throttle position, raw ADC byte"),
     "iat":         ("AirTemp", 1, False, None, "raw", "intake air temperature byte (deg C = raw - 128, as the ChryslerScanner GUI converts it)"),
     "tip_in":      ("TipIn802", 1, False, None, "raw", "TipIn input of CalcFuelPulse (read only when the TipIn option is set)"),
@@ -700,6 +701,7 @@ def cmd_selftest(a):
                 for n in names:
                     assert int(r[n]) == (0xABCD if n == "fuel_pulse" else want[n]), (n, r[n])
                 assert float(r["stft_pct"]) == round(want["stft"] * 100.0 / 512, 3)
+                assert float(r["fuel_pulse_ms"]) == round(0xABCD * 0.002, 3), r["fuel_pulse_ms"]
                 for n in ("spark", "spark_egr", "knock_retard", "spark_iat"):   # signed half degrees
                     assert float(r[n + "_deg"]) == round(want[n] * 0.5, 3), (n, r[n], r[n + "_deg"])
                 assert int(r["rpm_rpm"]) == want["rpm"] * 32

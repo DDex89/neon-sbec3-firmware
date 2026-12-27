@@ -31,7 +31,7 @@ image. The addresses come from the labels of `src/<image>`, so the same names wo
 | `fuel_mode` | `FuelModeFlags` `$F855B` | byte | bit 0 WOT enrichment on, bit 1 decel fuel cut, bit 5 WOT mode | bits |
 | `wot_enrich` | `WotTimeEnrich` `$F85B3` | byte | WOT time enrichment (used with bit 0) | raw |
 | `baro_adder` | `BaroFuelAdder` `$F8596` | word | BARO adder added to the base pulse | counts |
-| `fuel_pulse` | `FuelPulse` `$F85BA` | word | base pulse from CalcFuelPulse, before trims and corrections | counts; ms not confirmed |
+| `fuel_pulse` | `FuelPulse` `$F85BA` | word | base pulse from CalcFuelPulse, before trims and corrections | counts; ms ≈ raw × 0.002 (`fuel_pulse_ms`, see Scales) |
 | `stft` | `ShortTermTrim1` `$F8500` | signed byte | short-term trim, bank 1 | % = value × 100/512 |
 | `ltft` | `O2AdaptValue1` `$F8561` | signed byte | adaptive (long-term) value of the active cell, bank 1 | % = value × 100/512 |
 | `o2` | `O2UpBank1Raw` `$F8501` | byte | upstream O2 sensor, raw | raw |
@@ -59,7 +59,8 @@ Optional parameters (`--params`, by name):
 
 - `cell` (`O2MemCell`, the active adaptive cell);
 - `o2_flags` (`O2Bank1Flags`);
-- `bank1_pulse` (`FuelPulseBank1`, the bank 1 pulse after the fuel factor);
+- `bank1_pulse` (`FuelPulseBank1`, the bank 1 pulse after the fuel factor, without the injector dead
+  time; ms ≈ raw × 0.004 in `bank1_pulse_ms`, see Scales);
 - `tip_in` (`TipIn802`);
 - `knock_signal` (`KnockSignal`, the knock sensor value of the last cylinder event) and
   `knock_threshold` (`KnockThresholdNow`). One sample per sweep, so a short knock can be missed.
@@ -110,7 +111,9 @@ Columns:
 - `time` (with milliseconds), `pn`, `scenario`, `sweep`;
 - `elapsed_s` (since the start of the session), `sweep_s` (duration of the sweep);
 - one column per parameter (raw value, trims signed);
-- a scaled column where the scale is known: `rpm_rpm`, `stft_pct`, `ltft_pct`;
+- a scaled column where the scale is known: `rpm_rpm`, `stft_pct`, `ltft_pct`, the spark columns in
+  degrees (`spark_deg` and the other `_deg` columns), `fuel_pulse_ms` and `bank1_pulse_ms` (inferred
+  unit, see Scales);
 - `problems`: reads not answered or unstable.
 
 Rows are appended. A file written with another parameter set is refused, so use a new file for a
@@ -123,8 +126,35 @@ log without a traceback and loses at most the sweep in progress.
 `map` kPa = raw / 2.428, `coolant` and `iat` °C = raw − 128. These are the conversions of the
 calibration axes (kpa, tempc in [calibration.md](calibration.md)), and the ChryslerScanner GUI applies the
 same ones to the same bytes: ChryslerScanner GUI v0.16.8 (FW v0.8.9, HW v2.1.0) on the owner's stock 05269854, 2026-12-27, SCI engine `$14` table: `$14 0B` (Map `$032B`) = `$5C` shown as 37.9 kPa (92 / 2.428 = 37.89); `$14 05` (CoolantTemp `$0333`) = `$DF` shown as 95 °C (223 − 128); `$14 1B` (AirTemp `$0311`) = `$ED` shown as 109 °C (237 − 128); the raw channels as volts = x × 5 / 255: `$14 06` CoolantRaw `$7B` = 2.411 V, `$14 1C` AirTempRaw `$5D` = 1.823 V, MAP sensor voltage (`$14 40`, a special routine) `$4D` = 1.509 V.
-They are the scanner's formulas, not a measurement on the sensors. FuelPulse in ms is still open (the
-scanner does not show it).
+They are the scanner's formulas, not a measurement on the sensors.
+
+**Fuel pulse in milliseconds (2026-12-27).** Three facts come from the code; the length of one
+count is inferred:
+
+1. `StartInjectorPulse` writes `FuelPulseBank1` plus the dead time `InjectorFuel80A` into an injector
+   timer of the CS2 chip ($F8824-$F8830, at the same register offsets $24/$28/$2C/$30 as the I/O
+   device of the 1995 FCC). The bank pulse is counted in counts of that timer.
+2. `FinishFuelPulse` makes the bank pulse (FuelPulse × fuel factor + acceleration fuel) / 2: `TED`,
+   `RORD`, `ADDE Temp4F4`, `RORE` at $07A22 on 05269854, the same code on 04887050 and 05293013AC.
+   The fuel factor is 8.8 fixed point ($0100 = 1.0, the warm-up factor starts at $0100). In the CPU16
+   model FuelPulse 1000 with the factor $0100 gives FuelPulseBank1 500. One count of FuelPulse (and of
+   `BaroFuelAdder`, which is added to it) is half a timer count.
+3. `CalcDeadTime` stores `InjectorDeadTime` × 8 counts. On 05269854 the table holds 101, 47, 27, 20, 15
+   at 6.1, 8.9, 12.1, 14.2, 15.9 V: 808, 376, 216, 160, 120 counts. The 1995 FCC image 5007033 holds
+   `BATOFF` 201, 94, 54, 40, 30 at the same voltages, used × 4 counts: 804, 376, 216, 160, 120 counts.
+   The same injectors get the same counts, so both timers count in the same unit.
+4. Inferred, not measured: 4 µs per timer count, the unit the FCC analysis gives its injector
+   registers ([neon-fcc-firmware io_map.md](https://github.com/DDex89/neon-fcc-firmware/blob/main/docs/en/io_map.md)).
+   The dead time is then 0.64 ms at 14.2 V (the `pwus32` unit of [calibration.md](calibration.md) gives the
+   same), and the warm idle of the first logs (FuelPulse about 1700 at 42 kPa and 830 rpm) is a base pulse
+   of about 3.4 ms before the corrections.
+
+So `fuel_pulse` ms ≈ raw × 0.002 (base, before the fuel factor), `bank1_pulse` ms ≈ raw × 0.004 (after
+the factor, without the dead time), and the injector is open for about (bank pulse + dead time
+counts) × 0.004 ms. With a fuel factor of 1.0 both columns give the same milliseconds. The
+ChryslerScanner GUI shows Injector pulse width 1 (`FuelPulseBank1`) as raw / 256 ms, 3.906 µs per
+count, 2.3 % less than 4 µs. The exact length of a count needs a scope on an injector output with a
+known count (bench); until then the `_ms` columns carry this inferred unit.
 
 ## Reading the spark columns (05269854 stock calibration)
 
@@ -232,7 +262,9 @@ The items useful for a fuel comparison, all in table `F4`:
 | `F412` TPS voltage | `ThrottleRaw` | throttle, raw |
 
 **Injector pulse width 1 is not `FuelPulse`.** It is the base pulse multiplied by the whole fuel
-factor of `FuelCorrections` and `FinishFuelPulse`: trims, purge vapour, hot enrichment and the other corrections. A stage 1 change in the base pulse therefore shows in
+factor of `FuelCorrections` and `FinishFuelPulse`: trims, purge vapour, hot enrichment and the other corrections. It is
+in timer counts and `FuelPulse` in half counts (Scales), so in raw numbers it is about half of `fuel_pulse` when the
+factor is near 1.0. A stage 1 change in the base pulse therefore shows in
 it together with the trims, so compare it together with `F444` and `F42B`. The base `FuelPulse`
 and the inputs of `CalcFuelPulse` (`FuelModeFlags`, `WotTimeEnrich`, `BaroFuelAdder`) are in
 neither table. For the row-by-row model check, use `sci_peek.py log`.

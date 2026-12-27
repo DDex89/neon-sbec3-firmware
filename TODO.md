@@ -279,9 +279,12 @@ cross-project documentation audit that stays there.
   the owner's PC, 2026-12-26; details in [fuel-logging.md](docs/en/fuel-logging.md)); first logs on
   the owner's 05269854 with a V2 scanner, about 2.5 s per row (2026-12-26); Map kPa = raw / 2.428 and
   CoolantTemp/AirTemp °C = raw − 128 match the ChryslerScanner GUI conversions (2026-12-27,
-  calibration.md "Live scales against ChryslerScanner"). Still open: the ms scale of FuelPulse. The
-  stock against stage 1 comparison lives in ReCore (branch port/05269854,
-  patches/dinofuel/v2/compare_logs.py).
+  calibration.md "Live scales against ChryslerScanner"); FuelPulse units from the code (2026-12-27):
+  half counts of the injector timer, FuelPulseBank1 = (FuelPulse x factor + accel fuel) / 2, the timer
+  count taken as 4 us from the FCC (same dead time counts as FCC 5007033); the log writes
+  `fuel_pulse_ms` and `bank1_pulse_ms` (fuel-logging.md, Scales). Still open: the us per timer count,
+  by a scope on an injector output with a known count (bench). The stock against stage 1 comparison
+  lives in ReCore (branch port/05269854, patches/dinofuel/v2/compare_logs.py).
 - [ ] Validate the remaining calibration and options, selector wiring and wider combined cut
   behavior. EEPROM restore and write-back mapping: done 2026-12-22, identical to 04887050 (51 entries
   at $13F84/$13FEA, same RAM names; docs/en/eeprom-128k-audit.md).
