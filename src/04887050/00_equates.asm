@@ -282,10 +282,10 @@ MainLoopPhaseMask equ $010D        ; $F810D
 SciLogFlags      equ $010E        ; $F810E
 ;                 bit 7: knock events counted, knock sample pending (cleared by KnockLearn and KnockEventDecayStep)
 ;                 bit 6: alternative purge duty table in use (PurgeDutySelect)
-;                 bit 3: SCI log mode bit (SciLogReceive, commands $F2-$F6)
-;                 bit 2: SCI log mode bit (SciLogReceive)
+;                 bit 3: SCI log: $F5 received, request bytes read through table F5 (SciLogReceive; $F2 and $FE clear bits 0, 2 and 3)
+;                 bit 2: SCI log: $F6 received, the next byte is the RAM index for SciRxIndex; cleared when it arrives (SciLogReceive)
 ;                 bit 1: not an SCI log bit here: set at Reset, cleared by Isr_GPT_IC1 (with CrankSyncFlags2 bit 5) on the first crank edge after MonStartDelay has run out; CalcEngineRpm and CamSensorMonitor wait for it to clear
-;                 bit 0: SCI log mode $F6 selected (SciLogReceive)
+;                 bit 0: SCI log: $F4 received, request bytes read through table F4 (SciLogReceive)
 ControlFlagsC33  equ $010F        ; $F810F
 ;                 bit 7: knock learn decay pass armed (KnockLearnDecayFlag)
 ;                 bit 6: hot-coolant idle step active (IdleTargetControl, IacShiftStepApply); read by spark trim and purge test

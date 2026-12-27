@@ -7096,7 +7096,7 @@ L04872:
         TST     >MonStartDelay,Z
         BNE     L04892
         BSET    >CrankSyncFlags2,Z,#$20                  ; bit 5: reference event after the QSPI status read (Isr_GPT_IC1)
-        BCLR    >SciLogFlags,Z,#$02                      ; bit 1: SCI log mode bit (SciLogReceive)
+        BCLR    >SciLogFlags,Z,#$02                      ; bit 1: not an SCI log bit here: set at Reset, cleared by Isr_GPT_IC1 (with CrankSyncFlags2 bit 5) on the first crank edge after MonStartDelay has run out; CalcEngineRpm and CamSensorMonitor wait for it to clear
         INC     >CamWindowCount,Z
         CLR     >Cam693,Z
 L04892:
@@ -8442,9 +8442,9 @@ L0573C:
         CLR     >SciErrors,Z
         LDD     >SCDR,Z
         TBA
-        BRSET   >SciLogFlags,Z,#$04,L057E0               ; bit 2: SCI log mode bit (SciLogReceive)
-        BRSET   >SciLogFlags,Z,#$01,L0576E               ; bit 0: SCI log mode $F6 selected (SciLogReceive)
-        BRSET   >SciLogFlags,Z,#$08,L0576E               ; bit 3: SCI log mode bit (SciLogReceive, commands $F2-$F6)
+        BRSET   >SciLogFlags,Z,#$04,L057E0               ; bit 2: SCI log: $F6 received, the next byte is the RAM index for SciRxIndex; cleared when it arrives (SciLogReceive)
+        BRSET   >SciLogFlags,Z,#$01,L0576E               ; bit 0: SCI log: $F4 received, request bytes read through table F4 (SciLogReceive)
+        BRSET   >SciLogFlags,Z,#$08,L0576E               ; bit 3: SCI log: $F5 received, request bytes read through table F5 (SciLogReceive; $F2 and $FE clear bits 0, 2 and 3)
         CMPA    >SciLogLast,Z
         LBEQ    L057EE
         STAA    >SciLogLast,Z
@@ -8453,25 +8453,25 @@ L0576E:
         CMPA    #$F2
         BNE     L0577E
         CLR     >SciRxIndex,Z
-        BCLR    >SciLogFlags,Z,#$0D                      ; bit 3: SCI log mode bit (SciLogReceive, commands $F2-$F6); bit 2: SCI log mode bit (SciLogReceive); bit 0: SCI log mode $F6 selected (SciLogReceive)
+        BCLR    >SciLogFlags,Z,#$0D                      ; bit 3: SCI log: $F5 received, request bytes read through table F5 (SciLogReceive; $F2 and $FE clear bits 0, 2 and 3); bit 2: SCI log: $F6 received, the next byte is the RAM index for SciRxIndex; cleared when it arrives (SciLogReceive); bit 0: SCI log: $F4 received, request bytes read through table F4 (SciLogReceive)
         JMP     L0584C
 L0577E:
         CMPA    #$F6
         BNE     L0578E
-        BCLR    >SciLogFlags,Z,#$09                      ; bit 3: SCI log mode bit (SciLogReceive, commands $F2-$F6); bit 0: SCI log mode $F6 selected (SciLogReceive)
-        BSET    >SciLogFlags,Z,#$04                      ; bit 2: SCI log mode bit (SciLogReceive)
+        BCLR    >SciLogFlags,Z,#$09                      ; bit 3: SCI log: $F5 received, request bytes read through table F5 (SciLogReceive; $F2 and $FE clear bits 0, 2 and 3); bit 0: SCI log: $F4 received, request bytes read through table F4 (SciLogReceive)
+        BSET    >SciLogFlags,Z,#$04                      ; bit 2: SCI log: $F6 received, the next byte is the RAM index for SciRxIndex; cleared when it arrives (SciLogReceive)
         LBRA    L0584C
 L0578E:
         CMPA    #$F4
         BNE     L0579E
-        BCLR    >SciLogFlags,Z,#$0C                      ; bit 3: SCI log mode bit (SciLogReceive, commands $F2-$F6); bit 2: SCI log mode bit (SciLogReceive)
-        BSET    >SciLogFlags,Z,#$01                      ; bit 0: SCI log mode $F6 selected (SciLogReceive)
+        BCLR    >SciLogFlags,Z,#$0C                      ; bit 3: SCI log: $F5 received, request bytes read through table F5 (SciLogReceive; $F2 and $FE clear bits 0, 2 and 3); bit 2: SCI log: $F6 received, the next byte is the RAM index for SciRxIndex; cleared when it arrives (SciLogReceive)
+        BSET    >SciLogFlags,Z,#$01                      ; bit 0: SCI log: $F4 received, request bytes read through table F4 (SciLogReceive)
         LBRA    L0584C
 L0579E:
         CMPA    #$F5
         BNE     L057AE
-        BCLR    >SciLogFlags,Z,#$05                      ; bit 2: SCI log mode bit (SciLogReceive); bit 0: SCI log mode $F6 selected (SciLogReceive)
-        BSET    >SciLogFlags,Z,#$08                      ; bit 3: SCI log mode bit (SciLogReceive, commands $F2-$F6)
+        BCLR    >SciLogFlags,Z,#$05                      ; bit 2: SCI log: $F6 received, the next byte is the RAM index for SciRxIndex; cleared when it arrives (SciLogReceive); bit 0: SCI log: $F4 received, request bytes read through table F4 (SciLogReceive)
+        BSET    >SciLogFlags,Z,#$08                      ; bit 3: SCI log: $F5 received, request bytes read through table F5 (SciLogReceive; $F2 and $FE clear bits 0, 2 and 3)
         LBRA    L0584C
 L057AE:
         CMPA    #$FE
@@ -8479,11 +8479,11 @@ L057AE:
 L057B2:
         CLR     >SciErrors,Z
         BCLR    >DiagFlags,Z,#$B0                        ; bit 7: bus data request answered (BusDataRequest); cleared by the SCI receive code; bit 5: SCI request state bit (SciRequestReceive); bit 4: SCI request state bit (SciRequestReceive); IdleRpmTarget reads it
-        BCLR    >SciLogFlags,Z,#$0D                      ; bit 3: SCI log mode bit (SciLogReceive, commands $F2-$F6); bit 2: SCI log mode bit (SciLogReceive); bit 0: SCI log mode $F6 selected (SciLogReceive)
+        BCLR    >SciLogFlags,Z,#$0D                      ; bit 3: SCI log: $F5 received, request bytes read through table F5 (SciLogReceive; $F2 and $FE clear bits 0, 2 and 3); bit 2: SCI log: $F6 received, the next byte is the RAM index for SciRxIndex; cleared when it arrives (SciLogReceive); bit 0: SCI log: $F4 received, request bytes read through table F4 (SciLogReceive)
         LBRA    L0584C
 L057C2:
-        BRSET   >SciLogFlags,Z,#$01,L05812               ; bit 0: SCI log mode $F6 selected (SciLogReceive)
-        BRSET   >SciLogFlags,Z,#$08,L05812               ; bit 3: SCI log mode bit (SciLogReceive, commands $F2-$F6)
+        BRSET   >SciLogFlags,Z,#$01,L05812               ; bit 0: SCI log: $F4 received, request bytes read through table F4 (SciLogReceive)
+        BRSET   >SciLogFlags,Z,#$08,L05812               ; bit 3: SCI log: $F5 received, request bytes read through table F5 (SciLogReceive; $F2 and $FE clear bits 0, 2 and 3)
         LDAA    >SciRxIndex,Z
         CMPA    #$09
         BCC     L05806
@@ -8495,7 +8495,7 @@ L057E0:
         CMPA    #$09
         BCC     L057B2
         STAA    >SciRxIndex,Z
-        BCLR    >SciLogFlags,Z,#$04                      ; bit 2: SCI log mode bit (SciLogReceive)
+        BCLR    >SciLogFlags,Z,#$04                      ; bit 2: SCI log: $F6 received, the next byte is the RAM index for SciRxIndex; cleared when it arrives (SciLogReceive)
         BRA     L0584C
 L057EE:
         LDAA    >SciRxIndex,Z
@@ -8518,14 +8518,14 @@ L05812:
         TBXK
         PULM    D
         LDX     #$5850
-        BRSET   >SciLogFlags,Z,#$01,L05828               ; bit 0: SCI log mode $F6 selected (SciLogReceive)
+        BRSET   >SciLogFlags,Z,#$01,L05828               ; bit 0: SCI log: $F4 received, request bytes read through table F4 (SciLogReceive)
         LDX     #$5A4C
 L05828:
         CLRA
         ASLD
         BEQ     L05806
         CPD     #$01FC
-        BRSET   >SciLogFlags,Z,#$01,L0583C               ; bit 0: SCI log mode $F6 selected (SciLogReceive)
+        BRSET   >SciLogFlags,Z,#$01,L0583C               ; bit 0: SCI log: $F4 received, request bytes read through table F4 (SciLogReceive)
         CPD     #$01FC
 L0583C:
         BCC     L05806
@@ -18709,7 +18709,7 @@ L0CCAE:
         BSET    >ThrottleFilterState,Z,#$03
         LDAA    #$7F
         STAA    >SparkStartRamp,Z
-        BSET    >SciLogFlags,Z,#$02                      ; bit 1: SCI log mode bit (SciLogReceive)
+        BSET    >SciLogFlags,Z,#$02                      ; bit 1: not an SCI log bit here: set at Reset, cleared by Isr_GPT_IC1 (with CrankSyncFlags2 bit 5) on the first crank edge after MonStartDelay has run out; CalcEngineRpm and CamSensorMonitor wait for it to clear
         BSET    >VssEdgeState,Z,#$10
         BSET    >ThrottleState,Z,#$10                    ; bit 4: closed position stepped to a new minimum, probably (ThrottleClosedLearn only)
         BSET    >AcFlags,Z,#$B0                          ; bit 7: A/C off when set (AcClutchControl): the debounced copy of bit 6, which it follows after AcClutchTimer; set at once with bit 6 for a refrigerant pressure or battery temperature fault and at reset; AcCutLogic switches the clutch relay on only while it is clear; bit 5: A/C held off by the idle code when set (IdleTargetControl sets it, for example while SegmentRpm is below IacLowRpm; set at reset); AcCutLogic then sets ControlFlags943 bit 0 (clutch relay off); bit 4: A/C idle bump pending, probably (IdleTargetControl); set at reset

@@ -9446,9 +9446,9 @@ L05748:
         CLR     >SciErrors,Z
         LDD     >SCDR,Z
         TBA
-        BRSET   >SciLogFlags,Z,#$04,L057EC               ; bit 2: SCI log mode bit (SciLogReceive)
-        BRSET   >SciLogFlags,Z,#$01,L0577A               ; bit 0: SCI log mode $F6 selected (SciLogReceive)
-        BRSET   >SciLogFlags,Z,#$08,L0577A               ; bit 3: SCI log mode bit (SciLogReceive, commands $F2-$F6)
+        BRSET   >SciLogFlags,Z,#$04,L057EC               ; bit 2: SCI log: $F6 received, the next byte is the RAM index for SciRxIndex; cleared when it arrives (SciLogReceive)
+        BRSET   >SciLogFlags,Z,#$01,L0577A               ; bit 0: SCI log: $F4 received, request bytes read through table F4 (SciLogReceive)
+        BRSET   >SciLogFlags,Z,#$08,L0577A               ; bit 3: SCI log: $F5 received, request bytes read through table F5 (SciLogReceive; $F2 and $FE clear bits 0, 2 and 3)
         CMPA    >SciLogLast,Z
         LBEQ    L057FA
         STAA    >SciLogLast,Z
@@ -9457,25 +9457,25 @@ L0577A:
         CMPA    #$F2
         BNE     L0578A
         CLR     >SciRxIndex,Z
-        BCLR    >SciLogFlags,Z,#$0D                      ; bit 3: SCI log mode bit (SciLogReceive, commands $F2-$F6); bit 2: SCI log mode bit (SciLogReceive); bit 0: SCI log mode $F6 selected (SciLogReceive)
+        BCLR    >SciLogFlags,Z,#$0D                      ; bit 3: SCI log: $F5 received, request bytes read through table F5 (SciLogReceive; $F2 and $FE clear bits 0, 2 and 3); bit 2: SCI log: $F6 received, the next byte is the RAM index for SciRxIndex; cleared when it arrives (SciLogReceive); bit 0: SCI log: $F4 received, request bytes read through table F4 (SciLogReceive)
         JMP     L05858
 L0578A:
         CMPA    #$F6
         BNE     L0579A
-        BCLR    >SciLogFlags,Z,#$09                      ; bit 3: SCI log mode bit (SciLogReceive, commands $F2-$F6); bit 0: SCI log mode $F6 selected (SciLogReceive)
-        BSET    >SciLogFlags,Z,#$04                      ; bit 2: SCI log mode bit (SciLogReceive)
+        BCLR    >SciLogFlags,Z,#$09                      ; bit 3: SCI log: $F5 received, request bytes read through table F5 (SciLogReceive; $F2 and $FE clear bits 0, 2 and 3); bit 0: SCI log: $F4 received, request bytes read through table F4 (SciLogReceive)
+        BSET    >SciLogFlags,Z,#$04                      ; bit 2: SCI log: $F6 received, the next byte is the RAM index for SciRxIndex; cleared when it arrives (SciLogReceive)
         LBRA    L05858
 L0579A:
         CMPA    #$F4
         BNE     L057AA
-        BCLR    >SciLogFlags,Z,#$0C                      ; bit 3: SCI log mode bit (SciLogReceive, commands $F2-$F6); bit 2: SCI log mode bit (SciLogReceive)
-        BSET    >SciLogFlags,Z,#$01                      ; bit 0: SCI log mode $F6 selected (SciLogReceive)
+        BCLR    >SciLogFlags,Z,#$0C                      ; bit 3: SCI log: $F5 received, request bytes read through table F5 (SciLogReceive; $F2 and $FE clear bits 0, 2 and 3); bit 2: SCI log: $F6 received, the next byte is the RAM index for SciRxIndex; cleared when it arrives (SciLogReceive)
+        BSET    >SciLogFlags,Z,#$01                      ; bit 0: SCI log: $F4 received, request bytes read through table F4 (SciLogReceive)
         LBRA    L05858
 L057AA:
         CMPA    #$F5
         BNE     L057BA
-        BCLR    >SciLogFlags,Z,#$05                      ; bit 2: SCI log mode bit (SciLogReceive); bit 0: SCI log mode $F6 selected (SciLogReceive)
-        BSET    >SciLogFlags,Z,#$08                      ; bit 3: SCI log mode bit (SciLogReceive, commands $F2-$F6)
+        BCLR    >SciLogFlags,Z,#$05                      ; bit 2: SCI log: $F6 received, the next byte is the RAM index for SciRxIndex; cleared when it arrives (SciLogReceive); bit 0: SCI log: $F4 received, request bytes read through table F4 (SciLogReceive)
+        BSET    >SciLogFlags,Z,#$08                      ; bit 3: SCI log: $F5 received, request bytes read through table F5 (SciLogReceive; $F2 and $FE clear bits 0, 2 and 3)
         LBRA    L05858
 L057BA:
         CMPA    #$FE
@@ -9483,11 +9483,11 @@ L057BA:
 L057BE:
         CLR     >SciErrors,Z
         BCLR    >DiagFlags,Z,#$B0                        ; bit 7: bus data request answered (BusDataRequest); cleared by the SCI receive code; bit 5: SCI request state bit (SciRequestReceive); bit 4: SCI request state bit (SciRequestReceive); IdleRpmTarget reads it
-        BCLR    >SciLogFlags,Z,#$0D                      ; bit 3: SCI log mode bit (SciLogReceive, commands $F2-$F6); bit 2: SCI log mode bit (SciLogReceive); bit 0: SCI log mode $F6 selected (SciLogReceive)
+        BCLR    >SciLogFlags,Z,#$0D                      ; bit 3: SCI log: $F5 received, request bytes read through table F5 (SciLogReceive; $F2 and $FE clear bits 0, 2 and 3); bit 2: SCI log: $F6 received, the next byte is the RAM index for SciRxIndex; cleared when it arrives (SciLogReceive); bit 0: SCI log: $F4 received, request bytes read through table F4 (SciLogReceive)
         LBRA    L05858
 L057CE:
-        BRSET   >SciLogFlags,Z,#$01,L0581E               ; bit 0: SCI log mode $F6 selected (SciLogReceive)
-        BRSET   >SciLogFlags,Z,#$08,L0581E               ; bit 3: SCI log mode bit (SciLogReceive, commands $F2-$F6)
+        BRSET   >SciLogFlags,Z,#$01,L0581E               ; bit 0: SCI log: $F4 received, request bytes read through table F4 (SciLogReceive)
+        BRSET   >SciLogFlags,Z,#$08,L0581E               ; bit 3: SCI log: $F5 received, request bytes read through table F5 (SciLogReceive; $F2 and $FE clear bits 0, 2 and 3)
         LDAA    >SciRxIndex,Z
         CMPA    #$09
         BCC     L05812
@@ -9499,7 +9499,7 @@ L057EC:
         CMPA    #$09
         BCC     L057BE
         STAA    >SciRxIndex,Z
-        BCLR    >SciLogFlags,Z,#$04                      ; bit 2: SCI log mode bit (SciLogReceive)
+        BCLR    >SciLogFlags,Z,#$04                      ; bit 2: SCI log: $F6 received, the next byte is the RAM index for SciRxIndex; cleared when it arrives (SciLogReceive)
         BRA     L05858
 L057FA:
         LDAA    >SciRxIndex,Z
@@ -9522,14 +9522,14 @@ L0581E:
         TBXK
         PULM    D
         LDX     #$585C
-        BRSET   >SciLogFlags,Z,#$01,L05834               ; bit 0: SCI log mode $F6 selected (SciLogReceive)
+        BRSET   >SciLogFlags,Z,#$01,L05834               ; bit 0: SCI log: $F4 received, request bytes read through table F4 (SciLogReceive)
         LDX     #$5A58
 L05834:
         CLRA
         ASLD
         BEQ     L05812
         CPD     #$01FC
-        BRSET   >SciLogFlags,Z,#$01,L05848               ; bit 0: SCI log mode $F6 selected (SciLogReceive)
+        BRSET   >SciLogFlags,Z,#$01,L05848               ; bit 0: SCI log: $F4 received, request bytes read through table F4 (SciLogReceive)
         CPD     #$01FC
 L05848:
         BCC     L05812

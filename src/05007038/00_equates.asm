@@ -2049,10 +2049,10 @@ RpmPrev          equ $060D        ; $F860D
 SciLogFlags      equ $060F        ; $F860F
 ;                 bit 7: knock events counted, knock sample pending (cleared by KnockLearn and KnockEventDecayStep)
 ;                 bit 6: alternative purge duty table in use (PurgeDutySelect)
-;                 bit 3: SCI log mode bit (SciLogReceive, commands $F2-$F6)
-;                 bit 2: SCI log mode bit (SciLogReceive)
+;                 bit 3: SCI log: $F5 received, request bytes read through table F5 (SciLogReceive; $F2 and $FE clear bits 0, 2 and 3)
+;                 bit 2: SCI log: $F6 received, the next byte is the RAM index for SciRxIndex; cleared when it arrives (SciLogReceive)
 ;                 bit 1: not used in family C: no instruction sets, clears or tests it
-;                 bit 0: SCI log mode $F6 selected (SciLogReceive)
+;                 bit 0: SCI log: $F4 received, request bytes read through table F4 (SciLogReceive)
 ControlFlagsC39  equ $0610        ; $F8610
 ;                 bit 7: PCI link variant: set at reset from the bus configuration, cleared when the link check fails
 ;                 bit 6: diagnostic mode request (DiagModeUpdate)

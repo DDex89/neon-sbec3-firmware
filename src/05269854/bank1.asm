@@ -2813,7 +2813,7 @@ L11EB4:
 L11EC2:
         LDAA    >RunTime,Z
         STAA    >CrankEvents,Z
-        BRSET   >SciLogFlags,Z,#$02,L11EDC               ; bit 1: SCI log mode bit (SciLogReceive)
+        BRSET   >SciLogFlags,Z,#$02,L11EDC               ; bit 1: not an SCI log bit here: set at Reset, cleared by Isr_GPT_IC1 (with CrankSyncFlags2 bit 5) on the first crank edge after MonStartDelay has run out; CalcEngineRpm and CamSensorMonitor wait for it to clear
         LDAB    >RefPeriod,Z
         CMPB    #$7F
         BCC     L11EDC
@@ -15429,7 +15429,7 @@ L1A824:
 ; Called from: Reset
 ;---------------------------------------------------------------------------------------------------
 CamSensorMonitor:
-        BRCLR   >SciLogFlags,Z,#$02,L1A88E               ; bit 1: SCI log mode bit (SciLogReceive)
+        BRCLR   >SciLogFlags,Z,#$02,L1A88E               ; bit 1: not an SCI log bit here: set at Reset, cleared by Isr_GPT_IC1 (with CrankSyncFlags2 bit 5) on the first crank edge after MonStartDelay has run out; CalcEngineRpm and CamSensorMonitor wait for it to clear
         LDAA    #$20
         ORP     #$00E0
         STAA    >ADCTL1_L,Z

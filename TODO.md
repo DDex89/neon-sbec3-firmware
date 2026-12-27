@@ -262,10 +262,13 @@ cross-project documentation audit that stays there.
   $0167 sampling coalesces events, no demonstrated loss of an additional diagnostic bucket. Run
   exact-ROM accepted-IRQ controls at $1B78A/$1B796/$1B79A and resolve the ordinary predecessor and
   computed/word aliases.
-- [ ] SciLogFlags bit notes are wrong in annotations/bits.json and the ports (2026-12-25): SciLogReceive
+- [x] SciLogFlags bit notes are wrong in annotations/bits.json and the ports (2026-12-25): SciLogReceive
   sets bit 0 on `$F4` (table F4 selected, not "$F6"), bit 3 on `$F5` (table F5) and bit 2 on `$F6` (next
   byte is a raw index into SciRxIndex); bit 1 is not touched there. Verified on 04887050, 05293013AC
-  and 05269854 by tools/sci_tables.py --check; correct the notes and regenerate the sources.
+  and 05269854 by tools/sci_tables.py --check; correct the notes and regenerate the sources. Done
+  2026-12-27: family C reads the same way; the 256 KiB images use bit 0 for `$F6`, 1 for `$F4`, 2 for
+  `$F5`, 3 for `$F3`; texts, the family C SciLogReceive note and all sources corrected
+  ([sci-obd-128k.md](docs/en/sci-obd-128k.md), audit row of 2026-12-27).
 - [x] SCI data tables (2026-12-25): tools/sci_tables.py maps `$14` and the high-speed RAM tables F4/F5
   of family A/B 128 KiB images from the code and checks all requests in the CPU16 model (557 on
   05269854, 557 on 04887050, 558 on 05293013AC, no mismatch);

@@ -129,7 +129,10 @@
   "7": "not used in family A: no instruction sets, clears or tests it (one RAM session only; the session-type and key bits of 05293190AC are absent)"
  },
  "SciLogFlags": {
-  "1": "not an SCI log bit here: set at Reset, cleared by Isr_GPT_IC1 (with CrankSyncFlags2 bit 5) on the first crank edge after MonStartDelay has run out; CalcEngineRpm and CamSensorMonitor wait for it to clear"
+  "3": "SCI log: $F5 received, request bytes read through table F5 (SciLogReceive; $F2 and $FE clear bits 0, 2 and 3)",
+  "2": "SCI log: $F6 received, the next byte is the RAM index for SciRxIndex; cleared when it arrives (SciLogReceive)",
+  "1": "not an SCI log bit here: set at Reset, cleared by Isr_GPT_IC1 (with CrankSyncFlags2 bit 5) on the first crank edge after MonStartDelay has run out; CalcEngineRpm and CamSensorMonitor wait for it to clear",
+  "0": "SCI log: $F4 received, request bytes read through table F4 (SciLogReceive)"
  },
  "EventSparkFlags": {
   "7": "not used in family A: no instruction sets, clears or tests it (no per-event spark report on the bus)",

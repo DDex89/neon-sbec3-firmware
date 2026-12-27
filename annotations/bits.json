@@ -1228,10 +1228,10 @@
  "SciLogFlags": {
   "7": "knock events counted, knock sample pending (cleared by KnockLearn and KnockEventDecayStep)",
   "6": "alternative purge duty table in use (PurgeDutySelect)",
-  "3": "SCI log mode bit (SciLogReceive, commands $F2-$F6)",
-  "2": "SCI log mode bit (SciLogReceive)",
-  "1": "SCI log mode bit (SciLogReceive)",
-  "0": "SCI log mode $F6 selected (SciLogReceive)"
+  "3": "SCI log: $F3 received, request bytes read through table F3 (SciLogReceive; $F2 and $FE clear bits 0-3)",
+  "2": "SCI log: $F5 received, request bytes read through table F5 (SciLogReceive)",
+  "1": "SCI log: $F4 received, request bytes read through table F4 (SciLogReceive)",
+  "0": "SCI log: $F6 received, the next byte is the RAM index for SciRxIndex; cleared when it arrives (SciLogReceive)"
  },
  "SciUnlockState": {
   "4": "unlock sequence step: $12 seen (SciRequestReceive)",

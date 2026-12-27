@@ -2592,10 +2592,10 @@ ControlFlagsC33  equ $0C33        ; $F8C33
 SciLogFlags      equ $0C34        ; $F8C34
 ;                 bit 7: knock events counted, knock sample pending (cleared by KnockLearn and KnockEventDecayStep)
 ;                 bit 6: alternative purge duty table in use (PurgeDutySelect)
-;                 bit 3: SCI log mode bit (SciLogReceive, commands $F2-$F6)
-;                 bit 2: SCI log mode bit (SciLogReceive)
-;                 bit 1: SCI log mode bit (SciLogReceive)
-;                 bit 0: SCI log mode $F6 selected (SciLogReceive)
+;                 bit 3: SCI log: $F3 received, request bytes read through table F3 (SciLogReceive; $F2 and $FE clear bits 0-3)
+;                 bit 2: SCI log: $F5 received, request bytes read through table F5 (SciLogReceive)
+;                 bit 1: SCI log: $F4 received, request bytes read through table F4 (SciLogReceive)
+;                 bit 0: SCI log: $F6 received, the next byte is the RAM index for SciRxIndex; cleared when it arrives (SciLogReceive)
 CrankSyncFlags   equ $0C35        ; $F8C35
 ;                 bit 7: crank/cam synchronised (set with bit 2 as $84 by Isr_GPT_PAI)
 ;                 bit 6: at least one reference event since the engine started turning (Isr_GPT_IC1)
