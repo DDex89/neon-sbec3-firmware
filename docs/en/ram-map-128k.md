@@ -263,7 +263,7 @@ In each A/B family pair the sibling ROM has byte-identical decoded
 instructions, the same vector and reviewed indexed-transfer targets,
 and the same stack anchor and MisfireOptions value. The conditional
 source-derived bounds apply to both ROMs in each pair under the same
-premises. [Report, part 25](../ru/ram-audit-progress.md)
+premises. [Report, part 25](ram-audit-progress.md#part-25-conditional-stack-bounds-on-the-sibling-roms)
 
 | Exact-ROM case | Lowest physical SP on both primary ROMs | Depth from $F87FE |
 |---|---|---:|

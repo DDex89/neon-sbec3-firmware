@@ -1,5 +1,7 @@
 # Поэтапная проверка RAM для ReCore
 
+English version: [../en/ram-audit-progress.md](../en/ram-audit-progress.md).
+
 ## Часть 1. Записи через X в контуре O2
 
 **Результат:** статическая проверка пройдена на четырёх архивных A/B ROM.
