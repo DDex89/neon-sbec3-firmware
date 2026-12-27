@@ -1,5 +1,7 @@
 # Stock spark race candidates — mutually exclusive modes and calibration gates
 
+Russian version: [../ru/spark-race-gates.md](../ru/spark-race-gates.md).
+
 2026-12-04. Evidence ID: SBEC3-stock/SPARK-RACE-GATES-01. CPU16 source inspection / constant propagation, no new machine or hardware execution. Source revision [24b645ae](https://github.com/DDex89/neon-sbec3-firmware/tree/24b645ae56027bd9ab1b864d6ca2105cd7b98391). Scope: 04887050, 05293013AC, 05269854, 05007038 (family C representative; not a claim of exact 05293148AA execution). Original ROM identities and hashes are in the stock ROM registry/catalogues. This qualifies, not deletes, the candidates in [ISR races](isr_races.md).
 
 ## SparkOcTime2/3: word reader and byte ramp are mutually exclusive

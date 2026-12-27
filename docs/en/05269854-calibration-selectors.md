@@ -1,5 +1,7 @@
 # CAL-SELECTORS-14 — residual lookup paths and special formats
 
+Russian version: [../ru/05269854-calibration-selectors.md](../ru/05269854-calibration-selectors.md).
+
 Source pin: 9590c6a6f9ae8be4aeb7080d328696af2d6d3cc8. Reuse [CAL-SEMANTICS-13](05269854-calibration-semantics.md), the catalogue's exact-ROM OPTION/XDF, BARO, fuel and spark evidence, and the existing [04887051 offset comparison](../diffs/04887051_05269854.md). Register-before check: 107 researchDeltas, S01 OPEN. No repeated native execution claimed.
 
 ## Residual conditional table selection

@@ -1,5 +1,7 @@
 # CAL-SCALARS-16 — scalar reader qualification and exact-ROM admission
 
+Russian version: [../ru/05269854-calibration-scalars.md](../ru/05269854-calibration-scalars.md).
+
 Source pin b12c2f011b1e59bdaaedb831ab3feca944de5eaa; initial register 143 entries. Six connected repositories checked, plus active ReCore dinofuel-128k at 93e9658ba48077c5a859d703110e9eca15de09ad. Reuse CAL-UNITS-15 and prior exact-ROM results rather than rerun them.
 
 ## Direct operands

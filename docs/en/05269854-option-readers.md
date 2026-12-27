@@ -1,5 +1,7 @@
 # 05269854 additional direct option readers
 
+Russian version: [../ru/05269854-option-readers.md](../ru/05269854-option-readers.md).
+
 Evidence ID: SBEC3-stock/05269854/OPTIONS-READERS-04. Pinned source a3cf7c2777178af2e51da68c27750cbce9d3fd64; source scan only. Complements OPTIONS-XREF-02 and the already published exact-ROM OPTIONS-EXEC-03, not a new native test. Scan the same 13 absolute ROM bytes; exclude indexed operands and BRSET/BRCLR. There are 42 other sites: 21 LDAA, 20 LDAB, one ANDB. 35 have a first immediate BITA/B test within three source lines, allowing intervening index-register setup only. Eleven first-test zero/nonzero outcomes change against 04887050. BIT uses any masked bit, not the all-selected-bit predicate of BRSET. Counts describe source sites, not runtime frequency. The remaining seven include descriptor-indexed masks and a dynamic accumulator AND. Nearest labels are navigation hints.
 
 | Source | Label hint | Operand | First immediate mask | 050 AND | 854 AND |

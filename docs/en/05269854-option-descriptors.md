@@ -1,5 +1,7 @@
 # 05269854 option descriptor and CCD dispatch follow-up
 
+Russian version: [../ru/05269854-option-descriptors.md](../ru/05269854-option-descriptors.md).
+
 Evidence ID: SBEC3-stock/05269854/OPTIONS-DESCRIPTORS-05. Pinned source 8cdc32cf283e87d6661799f7d853ed5dcc9d9d1e. Static source extraction, not a native regression. Data runs are anchored backwards from the immediately following named routine address; only contiguous dc.b data are decoded. Five option tables contain 18 records / 424 bytes, plus four fan records / 64 bytes. No claim of physical output or complete predecessor reachability.
 
 ## ClosedLoopManager

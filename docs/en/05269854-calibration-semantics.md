@@ -1,5 +1,7 @@
 # 05269854 Family A calibration semantics — CAL-SEMANTICS-13
 
+Russian version: [../ru/05269854-calibration-semantics.md](../ru/05269854-calibration-semantics.md).
+
 Source pin: [35448f0c](https://github.com/DDex89/neon-sbec3-firmware/tree/35448f0c77eacac7bbf1c7751ef2565bd319a40f). Target exact-ROM identity remains aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38. Reuse [CAL-DELTA-12](05269854-calibration-delta.json), [exact relocation evidence](../diffs/family-a_05269854_relocation.md), and OPTIONS-XDF-CHECK-11 in the [catalogue](../catalogue/05269854.md). No repeated native test claimed. 04887051 existing byte comparison is supporting evidence only; no independent consumer-context scan of that sibling in this pass.
 
 ## Static consumer screen

@@ -1,5 +1,7 @@
 # CAL-UNITS-15 — diagnostic unit evidence and signed consumers
 
+Russian version: [../ru/05269854-calibration-units.md](../ru/05269854-calibration-units.md).
+
 Source pin: 8fad3b3c9c6e573178b01b4d37e63ff3a44c8a02. Reuse CAL-SEMANTICS-13 and CAL-SELECTORS-14, the existing bench I/O documentation and exact-ROM XDF evidence. Initial register 109 entries, S01 open. [Inventory](05269854-calibration-units.json) f0cd02e79615e8e647a39a7040343b03c58677e8.
 
 ## Diagnostic conversion (source-derived, not new native execution)

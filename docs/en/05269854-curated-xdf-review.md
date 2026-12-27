@@ -1,5 +1,7 @@
 # CAL-XDF-17 — curated research XDF and exact-ROM readback
 
+Russian version: [../ru/05269854-curated-xdf-review.md](../ru/05269854-curated-xdf-review.md).
+
 Source pin b9fb95a7ac2667ec7b91d28ca6c5cfbe3ef177c3; initial register 146 entries, S01 OPEN. Six project heads checked; prior CAL-SCALARS-16 admission inventory reused. Exact ROM is the same previously SHA-256-verified ReCore blob e61e8c99813e95d2cfb4c8327c58bb2922fd01d0 at 93e9658ba48077c5a859d703110e9eca15de09ad, 131072 bytes, SHA-256 aef58a611d4fe4981ef8846fc9ee0b1cb2e42e81b0bdde9223c9cf73cc42ae38. Annotation blob ea56a326628d9e155341c434a9171307f70fd275 matches the admission record. No repeat CPU16 replay.
 
 ## Research candidate

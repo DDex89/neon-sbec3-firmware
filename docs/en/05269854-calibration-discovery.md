@@ -1,5 +1,7 @@
 # CAL-DISCOVERY-18 — lookup pointer preservation and scalar domain delta
 
+Russian version: [../ru/05269854-calibration-discovery.md](../ru/05269854-calibration-discovery.md).
+
 Date 2026-12-05. Stock 05269854, source pin a3bddbf39621320b752268720e90782040f5e265. Bank0 blob a29905d26d99f79d36cf41ae991b0f764dea5b11; bank1 d52ae25c07425b84b3b70d4dba4e6aa60cfc4d26. Reuse [CAL-SCALARS-16](05269854-calibration-scalars.md) and [CAL-XDF-17](05269854-curated-xdf-review.md). No fresh ROM hash or native execution.
 
 ## Lookup discovery
