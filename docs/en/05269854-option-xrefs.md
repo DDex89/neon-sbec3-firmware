@@ -1,5 +1,7 @@
 # 05269854 direct stock option-branch inventory
 
+Russian version: [../ru/05269854-option-xrefs.md](../ru/05269854-option-xrefs.md).
+
 Evidence ID: SBEC3-stock/05269854/OPTIONS-XREF-02. Source pin bf99a7d59eed86b9a377d3c978234457a6d1174d. Source scan only; not CPU16 execution. The nearest preceding non-local label is a navigation hint, not a proved routine owner. Only direct absolute ROM BRSET/BRCLR operands are counted, not RAM Z-relative, word/multi-instruction or computed references. Multi-bit masks are preserved as whole masks; the masked value is reported without inferring branch semantics. 305 sites, 87 address/mask groups across 13 selected bytes.
 
 | ROM byte | Stock | Mask | Stock AND mask | Sites |
