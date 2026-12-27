@@ -283,8 +283,10 @@ cross-project documentation audit that stays there.
   05269854 in the owner's car, V2 scanner): all 19 default columns answered, about 2.5 s per row;
   the CSV path is now printed at start and stop, and Ctrl+C ends a log cleanly (the owner looked for
   the CSV in another folder and stopped with Ctrl+C). That log showed `iat` above `coolant` and the
-  intake air spark and fuel terms acting on it (fuel-logging.md, "Reading the spark columns"). Still
-  open: the kPa, °C and ms scales of Map, CoolantTemp/AirTemp and FuelPulse. The stock against stage 1 comparison lives in ReCore (branch port/05269854,
+  intake air spark and fuel terms acting on it (fuel-logging.md, "Reading the spark columns"). Scales:
+  Map kPa = raw / 2.428 and CoolantTemp/AirTemp °C = raw − 128 match the ChryslerScanner GUI
+  conversions of the same bytes on the owner's 05269854, 2026-12-27 (calibration.md, "Live scales
+  against ChryslerScanner"); done. Still open: the ms scale of FuelPulse. The stock against stage 1 comparison lives in ReCore (branch port/05269854,
   patches/dinofuel/v2/compare_logs.py).
 - [ ] Validate the remaining calibration and options, selector wiring and wider combined cut
   behavior. EEPROM restore and write-back mapping: done 2026-12-22, identical to 04887050 (51 entries

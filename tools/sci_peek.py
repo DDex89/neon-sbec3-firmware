@@ -350,7 +350,7 @@ def cmd_peek(sc, a):
 # Scales are given only where the code fixes them.
 LOG_PARAMS = {
     "rpm":         ("EngineRpm", 1, False, 32, "rpm", "high byte of EngineRpm: the fuel and spark axis input (XDF: X*32 rpm)"),
-    "map":         ("Map", 1, False, None, "raw", "MAP byte: the fuel table row input (kPa scale not confirmed)"),
+    "map":         ("Map", 1, False, None, "raw", "MAP byte: the fuel table row input (kPa = raw / 2.428, as the ChryslerScanner GUI converts it)"),
     "fuel_mode":   ("FuelModeFlags", 1, False, None, "bits", "bit 0 WOT enrichment on, bit 1 decel fuel cut, bit 5 WOT mode (WOT fuel table)"),
     "wot_enrich":  ("WotTimeEnrich", 1, False, None, "raw", "WOT time enrichment, used when FuelModeFlags bit 0 is set"),
     "baro_adder":  ("BaroFuelAdder", 2, False, None, "counts", "BARO adder added to the base pulse"),
@@ -358,12 +358,12 @@ LOG_PARAMS = {
     "stft":        ("ShortTermTrim1", 1, True, 100.0 / 512, "%", "short-term trim, bank 1; fuel factor 1 + value/512 (FuelCorrections: ASRA, then x(1 + A/256))"),
     "ltft":        ("O2AdaptValue1", 1, True, 100.0 / 512, "%", "adaptive (long-term) value of the active cell, bank 1; same factor"),
     "o2":          ("O2UpBank1Raw", 1, False, None, "raw", "upstream O2 sensor, bank 1, raw byte"),
-    "coolant":     ("CoolantTemp", 1, False, None, "raw", "coolant temperature byte (scale not confirmed)"),
+    "coolant":     ("CoolantTemp", 1, False, None, "raw", "coolant temperature byte (deg C = raw - 128, as the ChryslerScanner GUI converts it)"),
     "cell":        ("O2MemCell", 1, False, None, "index", "active adaptive memory cell"),
     "o2_flags":    ("O2Bank1Flags", 1, False, None, "bits", "bank 1 closed-loop and adaptive state bits"),
     "bank1_pulse": ("FuelPulseBank1", 2, False, None, "counts", "bank 1 pulse after the fuel factor (FinishFuelPulse)"),
     "tps":         ("ThrottleRaw", 1, False, None, "raw", "throttle position, raw ADC byte"),
-    "iat":         ("AirTemp", 1, False, None, "raw", "intake air temperature byte (scale not confirmed)"),
+    "iat":         ("AirTemp", 1, False, None, "raw", "intake air temperature byte (deg C = raw - 128, as the ChryslerScanner GUI converts it)"),
     "tip_in":      ("TipIn802", 1, False, None, "raw", "TipIn input of CalcFuelPulse (read only when the TipIn option is set)"),
     # Spark, knock and EGR. Degrees BTDC = signed byte / 2 (diagnostic PID 0E reports SparkAdvanceD11 so).
     "spark":       ("SparkAdvanceD11", 1, True, 0.5, "deg", "final spark advance, the angle the spark timer gets (sum of the terms, start ramp limit)"),

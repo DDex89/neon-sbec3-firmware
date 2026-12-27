@@ -27,7 +27,7 @@ image. The addresses come from the labels of `src/<image>`, so the same names wo
 | Name | Label (05269854) | Size | Meaning | Scale |
 |---|---|---|---|---|
 | `rpm` | `EngineRpm` `$F8306` | byte | high byte of EngineRpm, the fuel and spark axis input | × 32 rpm (XDF axes) |
-| `map` | `Map` `$F832B` | byte | MAP byte, the fuel table row input | raw; kPa not confirmed |
+| `map` | `Map` `$F832B` | byte | MAP byte, the fuel table row input | raw; kPa = raw / 2.428 (ChryslerScanner conversion) |
 | `fuel_mode` | `FuelModeFlags` `$F855B` | byte | bit 0 WOT enrichment on, bit 1 decel fuel cut, bit 5 WOT mode | bits |
 | `wot_enrich` | `WotTimeEnrich` `$F85B3` | byte | WOT time enrichment (used with bit 0) | raw |
 | `baro_adder` | `BaroFuelAdder` `$F8596` | word | BARO adder added to the base pulse | counts |
@@ -35,14 +35,14 @@ image. The addresses come from the labels of `src/<image>`, so the same names wo
 | `stft` | `ShortTermTrim1` `$F8500` | signed byte | short-term trim, bank 1 | % = value × 100/512 |
 | `ltft` | `O2AdaptValue1` `$F8561` | signed byte | adaptive (long-term) value of the active cell, bank 1 | % = value × 100/512 |
 | `o2` | `O2UpBank1Raw` `$F8501` | byte | upstream O2 sensor, raw | raw |
-| `coolant` | `CoolantTemp` `$F8333` | byte | coolant temperature | raw; calibration axes use °C = raw − 128 |
+| `coolant` | `CoolantTemp` `$F8333` | byte | coolant temperature | raw; °C = raw − 128 (calibration axes, ChryslerScanner conversion) |
 
 These ten are the `fuel` set. The `ignition` set adds:
 
 | Name | Label (05269854) | Size | Meaning | Scale |
 |---|---|---|---|---|
 | `tps` | `ThrottleRaw` `$F831A` | byte | throttle position | raw ADC |
-| `iat` | `AirTemp` `$F8311` | byte | intake air temperature; the coolant value is substituted on an IAT sensor fault (`ProcessAirTemp`) | raw; calibration axes use °C = raw − 128 |
+| `iat` | `AirTemp` `$F8311` | byte | intake air temperature; the coolant value is substituted on an IAT sensor fault (`ProcessAirTemp`) | raw; °C = raw − 128 (calibration axes, ChryslerScanner conversion) |
 | `spark` | `SparkAdvanceD11` `$F8612` | signed byte | final spark angle, what the spark timer gets | ° BTDC = value / 2 |
 | `spark_base` | `SparkTermBase` `$F8603` | signed byte | `PartThrottleSpark`, or `WotSpark` in WOT mode | ° = value / 2 |
 | `spark_egr` | `SparkTermEgr` `$F8609` | signed byte | `EgrSpark` adder while the EGR output is on | ° = value / 2 |
@@ -118,10 +118,18 @@ new set. The file is written in the folder the command runs from; the script pri
 when it starts and again when it stops. Each row is flushed as soon as it is read, so Ctrl+C ends a
 log without a traceback and loses at most the sweep in progress.
 
+## Scales
+
+`map` kPa = raw / 2.428, `coolant` and `iat` °C = raw − 128. These are the conversions of the
+calibration axes (kpa, tempc in [calibration.md](calibration.md)), and the ChryslerScanner GUI applies the
+same ones to the same bytes: ChryslerScanner GUI v0.16.8 (FW v0.8.9, HW v2.1.0) on the owner's stock 05269854, 2026-12-27, SCI engine `$14` table: `$14 0B` (Map `$032B`) = `$5C` shown as 37.9 kPa (92 / 2.428 = 37.89); `$14 05` (CoolantTemp `$0333`) = `$DF` shown as 95 °C (223 − 128); `$14 1B` (AirTemp `$0311`) = `$ED` shown as 109 °C (237 − 128); the raw channels as volts = x × 5 / 255: `$14 06` CoolantRaw `$7B` = 2.411 V, `$14 1C` AirTempRaw `$5D` = 1.823 V, MAP sensor voltage (`$14 40`, a special routine) `$4D` = 1.509 V.
+They are the scanner's formulas, not a measurement on the sensors. FuelPulse in ms is still open (the
+scanner does not show it).
+
 ## Reading the spark columns (05269854 stock calibration)
 
 What the code and the stock tables do, as a guide for two common complaints. MAP is given raw with
-an approximate kPa value (raw / 2.43, the diagnostic conversion, not confirmed on the sensor).
+its kPa value (raw / 2.428, the conversion the ChryslerScanner GUI also applies; see "Scales" below).
 
 **Knock at light throttle.**
 
