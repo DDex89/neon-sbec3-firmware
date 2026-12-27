@@ -1,5 +1,7 @@
 # HighRpmTimer: source-level ownership and gate review (2026-12-04)
 
+Russian version: [../ru/high-rpm-timer-gates.md](../ru/high-rpm-timer-gates.md).
+
 Research ID: SBEC3-stock/HIGH-RPM-TIMER-01. Pinned stock source: [8a5ad714cbfdbbc30a698b6714016178e5ba75c9](https://github.com/DDex89/neon-sbec3-firmware/tree/8a5ad714cbfdbbc30a698b6714016178e5ba75c9). Scope: 05269833AH (all four ASM banks plus equates), 04887050 (both ASM banks). Extends existing [ISR candidate inventory](isr_races.md), not a second inventory. No firmware, calibration, CI, hardware or machine replay changes.
 
 ## Direct symbolic references
