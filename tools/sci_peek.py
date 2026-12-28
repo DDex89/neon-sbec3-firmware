@@ -36,8 +36,8 @@ on the SCI line (the echo and the answer). USB serial 250000 baud 8N1.
 
 The SCI bus must be set to the PCM at 7812.5 baud with the configuration the car needs. Either set
 it once in the ChryslerScanner GUI (then close the GUI, the port can have only one user) or pass
---set-sci A|B (non-inverted logic, low speed; the frame differs between V1 and V2 and is chosen
-from the handshake).
+--set-sci A|B (non-inverted logic, low speed). The settings byte differs between the V1 protocol of
+2020 and the later V1 and V2 firmware; both are handled and the scanner's confirmation is checked.
 
 Without --port (or with --port auto) the scanner is found automatically: each serial port is opened
 in turn, USB adapters of the kinds a ChryslerScanner uses first, and the first one that answers the
@@ -201,13 +201,28 @@ class Scanner:
         raise RuntimeError("no handshake from the scanner (port, baud rate, GUI still open?)")
 
     def set_sci(self, config):
-        b = 1 if config.upper() == "B" else 0
-        if self.version == 1:
-            payload = 0x80 | 0x20 | 0x10 | (b << 2) | 0x01      # PCM, change, enabled, non-inverted, 7812.5
-        else:
-            payload = 0x80 | (b << 2) | 0x01                    # enabled, PCM, legacy, normal, 7812.5
-        self.link.write(frame(0x03, 0x03, bytes([payload])))
-        self.pump(0.3)
+        """SCI bus to the PCM: 7812.5 baud, not inverted, pins of configuration A or B. Returns True
+        when the scanner confirms the setting.
+
+        The V2 and the V1 firmware of 2024 (v0.9.12) use the same settings byte. The V1 protocol
+        document of 2020 has another one: there bit 5 means "change the settings" and bit 4 "enabled",
+        in the newer firmware bit 5 selects the transmission controller and bit 4 NGC mode. So the
+        newer byte goes first. A V1 with the old firmware ignores it, because bit 5 is clear, and
+        then gets the old byte."""
+        b = (config.upper() == "B") << 2 | 0x01
+        new, old = 0x80 | b, 0x80 | 0x20 | 0x10 | b
+        for value in (new, old, new) if self.version == 1 else (new,):
+            self.p.frames.clear()
+            self.link.write(frame(0x03, 0x03, bytes([value])))
+            end = time.time() + 0.6
+            while time.time() < end:
+                self.pump(0.05)
+                r = [bytes(p) for c, m, p in self.p.frames if c & 0x0F == 0x03 and m == 0x03]
+                if value == new and bytes([new]) in r or value == old and bytes([0, old & ~0x20]) in r:
+                    return True
+                if value == old and bytes([old]) in r:
+                    break              # a newer firmware that missed the first request: set it right again
+        return False
 
     def read(self, bank, addr, timeout=0.6, retries=3):
         req = read_request(bank, addr)
@@ -531,7 +546,8 @@ class _FakeScanner:
     pass per byte, and the bytes the PCM transmits come back as RX frames, split in two to test
     the reassembly."""
 
-    def __init__(self, image, lab, version, ram_seed):
+    def __init__(self, image, lab, version, ram_seed, old_v1=False):
+        self.old_v1, self.bus = old_v1, None      # bus: what the last settings byte means to this scanner
         sys.path.insert(0, str(ROOT / "tools"))
         from cpu16sim import CPU, RAM_BASE
 
@@ -569,6 +585,17 @@ class _FakeScanner:
         self.sent = []
         self.hook = None            # called after each PCM message: hook(fake, request bytes)
 
+    def settings(self, v):
+        """The settings byte as the V1 protocol of 2020 (old_v1) and as the V1 firmware of 2024 and
+        the V2 read it."""
+        rest = ("B" if v & 4 else "A", (976, 7812, 62500, 125000)[v & 3])
+        if not self.old_v1:
+            self.bus = ("TCM" if v & 0x20 else "PCM",) + rest
+            self.out += frame(0x83, 0x03, bytes([v]))
+        elif v & 0x20:
+            self.bus = ({2: "PCM", 3: "TCM"}.get(v >> 6),) + rest
+            self.out += frame(0x03, 0x03, bytes([0, v & ~0x20]))
+
     def write(self, data):
         p = Parser()
         p.feed(bytes(data))
@@ -577,7 +604,7 @@ class _FakeScanner:
                 text = b"CHRYSLERCCDSCISCANNER" if self.version == 1 else b"CHRYSLERSCANNER"
                 self.out += frame(0x81 if self.version == 2 else 0x01, 0x00, text)
             elif routing == 0x03:
-                self.out += frame(0x83 if self.version == 2 else 0x03, 0x03, b"\x00" + payload)
+                self.settings(payload[0])
             elif routing == TX_SCI_PCM:
                 self.sent.append(bytes(payload))
                 self.out += frame(0x86 if self.version == 2 else 0x06, 0x02, b"\x00\x02")
@@ -641,7 +668,7 @@ def cmd_selftest(a):
             fake = _FakeScanner(image, lab, version, seed)
             sc = Scanner(None, link=fake)
             assert sc.handshake() == version
-            sc.set_sci("A")
+            assert sc.set_sci("A") and fake.bus == ("PCM", "A", 7812), (pn, version, fake.bus)
             for off in range(0x5F2, 0x600):
                 v = sc.read(0x0F, 0x8000 + off, timeout=0.2)
                 assert v == seed[off], (pn, version, hex(off), v)
@@ -710,6 +737,13 @@ def cmd_selftest(a):
                   "parameters, torn word read again, 2 CSV rows, Ctrl+C keeps the rows; only 26 BB HH LL sent; banks $02/$0E refused"
                   % (pn, version, len(plan)))
     if tested:
+        for name, version, old in (("V1 of 2024", 1, False), ("V1 of 2020", 1, True), ("V2", 2, False)):
+            fake = _FakeScanner(tested[0], tested[1], version, {}, old)
+            sc = Scanner(None, link=fake)
+            sc.handshake()
+            for config in "AB":
+                assert sc.set_sci(config) and fake.bus == ("PCM", config, 7812), (name, fake.bus)
+        print("--set-sci: engine controller, 7812.5 baud, A and B on V1 of 2024, V1 of 2020 and V2")
         # --port auto: a port that cannot be opened, a device that never answers, then the scanner.
         class _Silent:
             in_waiting = 0
@@ -873,8 +907,8 @@ def main():
                              "the raw USB bytes" % (port, a.baud, ", it restarted %d times while starting"
                                                     % sc.restarts if sc.restarts else ""))
     print("ChryslerScanner V%d on %s" % (sc.version, port))
-    if a.set_sci:
-        sc.set_sci(a.set_sci)
+    if a.set_sci and not sc.set_sci(a.set_sci):
+        print("the scanner did not confirm the SCI bus setting; if nothing answers, set the bus in the GUI")
     try:
         if a.mode == "log":
             return cmd_log(sc, a, plan)

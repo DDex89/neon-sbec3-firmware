@@ -87,6 +87,10 @@ result feeds `FinishFuelPulse`, which multiplies `FuelPulse` into `FuelPulseBank
   them steady).
 - **One program on the port.** The ChryslerScanner GUI must be closed while `sci_peek.py` runs. Set
   the SCI bus to the PCM at 7812.5 baud once in the GUI, or pass `--set-sci A|B`.
+  The script checks the scanner's confirmation and says so if it does not come. Until 2026-12-28 this
+  option sent a V1 the settings byte of the 2020 protocol document, which the V1 firmware of 2024 reads
+  as "transmission controller", so the PCM could not answer there (from the scanner's source,
+  not tried on a V1). The V2 was not affected.
 - **Port.** By default (`--port auto`) the script finds the scanner itself. It opens each serial
   port in turn, USB adapters of the kinds a ChryslerScanner uses first (CP210x, CH340, FTDI,
   Arduino, Espressif), and keeps the first one that answers the ChryslerScanner handshake. It
