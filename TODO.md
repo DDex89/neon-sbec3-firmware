@@ -259,9 +259,15 @@ cross-project documentation audit that stays there.
 
 - [ ] R10 delta — [SYNC-MONITOR-01](docs/catalogue/05269854.md#camcrank-monitor-counter-publication-2026-12-04):
   the source/conditional model confirms stale diagnostic counter/bit publication under IC1; separate
-  $0167 sampling coalesces events, no demonstrated loss of an additional diagnostic bucket. Run
-  exact-ROM accepted-IRQ controls at $1B78A/$1B796/$1B79A and resolve the ordinary predecessor and
-  computed/word aliases.
+  $0167 sampling coalesces events, no demonstrated loss of an additional diagnostic bucket.
+  Done 2026-12-28: exact-ROM accepted-IRQ regression in tools/stock_05269854_irq_audit.py (304
+  publication cases; stale count at five boundaries $1B78C–$1B796, stale flag at three; 28 bucket
+  cases; guard-off and IPL controls); ordinary predecessor shown by tools/sync_monitor_predecessor.py
+  in the full firmware (one publication pass per run, then $017B.4 stays set; no IC1 inside the window
+  in 2 × 16 s); word aliases checked: none by name, and the $0010 in O2NoActivityDescriptors is an
+  Options031E mask (the table annotation now has per-word roles; three sources regenerated, byte-identical).
+  Still open: computed/indexed readers (SCI memory reads included), how $017B.4 is cleared outside a
+  cold start, and any DTC or output effect.
 - [x] SciLogFlags bit notes are wrong in annotations/bits.json and the ports (2026-12-25): SciLogReceive
   sets bit 0 on `$F4` (table F4 selected, not "$F6"), bit 3 on `$F5` (table F5) and bit 2 on `$F6` (next
   byte is a raw index into SciRxIndex); bit 1 is not touched there. Verified on 04887050, 05293013AC

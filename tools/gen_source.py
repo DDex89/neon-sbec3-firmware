@@ -469,11 +469,26 @@ class Calibration:
                 if code:
                     return code + (" row" if code.startswith("P") else "")
                 return "$%04X" % w
+            # "cols": role of each word of a row. "addr" names the word as an address (RAM name,
+            # fault row); "mask" or "mask:<byte>" prints it as a bit mask, so a mask value that
+            # equals some RAM offset is not shown under that RAM name.
+            cols = c.get("cols")
+
+            def wnote(w, col):
+                role = cols[col % len(cols)] if cols else "addr"
+                if not role.startswith("mask"):
+                    return wname(w)
+                v = "$%02X" % w if w < 0x100 else "$%04X" % w
+                v += " (none)" if w == 0 else ""
+                return role[5:] + " & " + v if role.startswith("mask:") else "mask " + v
             n = t["size"]
+            rs = c.get("row_size") or t.get("row_size") or n
             for p in range(a, a + n, 8):
                 b = d[p:min(p + 8, a + n)]
                 ws = [(b[i] << 8) | b[i + 1] for i in range(0, len(b) - 1, 2)]
-                if c.get("pairs"):
+                if cols:
+                    note = ", ".join(wnote(w, (p - a) % rs // 2 + i) for i, w in enumerate(ws))
+                elif c.get("pairs"):
                     note = ", ".join("EEPROM $%02X -> %s" % (ws[i], wname(ws[i + 1])) for i in range(0, len(ws) - 1, 2))
                 elif "ram_at" in c:  # EEPROM word list; the RAM copy addresses are a parallel list at ram_at
                     q = c["ram_at"] + (p - a)
