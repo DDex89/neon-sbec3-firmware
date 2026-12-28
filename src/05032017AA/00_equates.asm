@@ -2571,7 +2571,7 @@ DriveFlags       equ $0C31        ; $F8C31
 ;                 bit 7: drive engagement handling in progress (GearStateUpdate), probably
 ;                 bit 6: power steering pressure switch active: bit 6 of the switch bits collected from IoInputs0 (map chosen by $032D), unless P0551 is set (SwitchInputsRead)
 ;                 bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
-;                 bit 4: not used: no instruction sets, clears or tests it in any image; the whole-byte reads (GearStateUpdate, and PurgeFlowTest in families A and B) mask it out
+;                 bit 4: not used: no instruction sets, clears or tests it in any image; the whole-byte reads (GearStateUpdate, and PurgeFlowTest in families A and B) mask it out. In families A and B list 2 of the O2 response row (ObdMonitorTable row 2) needs it clear, which therefore always holds (tools/obd_condition_writers.py)
 ;                 bit 3: follows SwitchInputs2 bit 6 (IdleTargetControl)
 ;                 bit 2: crank and cam synchronised since key-on (Isr_GPT_PAI)
 ;                 bit 1: reference pulses seen since key-on (Isr_GPT_IC1); MapKeyOnCheck needs it clear

@@ -6630,7 +6630,7 @@ CondList2BFD:
         dc.b    $00,$B7,$00,$10                          ; MonStatusO2Heaters needs clear: bit 4
         dc.b    $00,$B8,$00,$04                          ; MonStatusPurge needs clear: purge flow test running: idle, closed loop, fan and A/C hold (PurgeFlowTest)
         dc.b    $03,$BA,$04,$1C                          ; RunTime needs above $1C
-        dc.b    $03,$1C,$00,$10                          ; DriveFlags needs clear: not used: no instruction sets, clears or tests it in any image; the whole-byte reads (GearStateUpdate, and PurgeFlowTest in families A and B) mask it out
+        dc.b    $03,$1C,$00,$10                          ; DriveFlags needs clear: not used: no instruction sets, clears or tests it in any image; the whole-byte reads (GearStateUpdate, and PurgeFlowTest in families A and B) mask it out. In families A and B list 2 of the O2 response row (ObdMonitorTable row 2) needs it clear, which therefore always holds (tools/obd_condition_writers.py)
         dc.b    $00,$37,$00,$08                          ; VacLeakFlags needs clear: fuel level low: set by FuelLevelProcess with FuelSenderFiltered above FuelLowSenderMin, cleared after two mileage steps (FuelLowMileCount) at or below FuelLowSenderClear; most monitors (TCC, O2, cam/crank, VSS, MAP, thermostat, WOT lean, idle rpm, switch and brake monitors) wait while it is set
         dc.b    $03,$23,$06,$02                          ; VehicleSpeed needs below $02
         dc.b    $03,$2C,$04,$79                          ; BatteryTemp needs above $79

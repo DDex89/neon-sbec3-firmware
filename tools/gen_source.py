@@ -324,7 +324,9 @@ class Calibration:
         what = {0: "needs clear", 2: "needs all set", 4: "needs above", 6: "needs below"}.get(op, "unknown test %d" % op)
         if op in (4, 6) or op not in (0, 2):
             return "%s %s $%02X" % (sym, what, m)
-        return "%s %s: %s" % (sym, what, "; ".join(names)) if names else "%s %s $%02X" % (sym, what, m)
+        if not names:   # BITA/ANDA with mask 0 give zero: the entry always holds
+            return "%s %s $%02X (tests no bit: always holds)" % (sym, what, m)
+        return "%s %s: %s" % (sym, what, "; ".join(names))
 
     def immsym(self, ins, value):
         if ins.mn in ("LDX", "LDY", "ADDD") and value in self.items:

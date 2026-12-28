@@ -9000,7 +9000,7 @@ CondList39D2:
         dc.b    $00,$A3,$00,$10                          ; MonStatusO2Resp1 needs clear: P0133 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
         dc.b    $00,$A4,$00,$10                          ; MonStatusO2Resp2 needs clear: P0153 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
         dc.b    $00,$A3,$02,$02                          ; MonStatusO2Resp1 needs all set: bit 1
-        dc.b    $00,$A4,$00,$00                          ; MonStatusO2Resp2 needs clear $00
+        dc.b    $00,$A4,$00,$00                          ; MonStatusO2Resp2 needs clear $00 (tests no bit: always holds)
         dc.b    $00,$A5,$00,$10                          ; MonStatusO2Sensor1 needs clear: P0135 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
         dc.b    $00,$A6,$00,$10                          ; MonStatusO2Sensor2 needs clear: P0155 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
         dc.b    $00,$AB,$00,$10                          ; MonStatusMisfire needs clear: bit 4
@@ -9071,7 +9071,7 @@ CondList3AD9:
         dc.b    $00,$A3,$00,$90                          ; MonStatusO2Resp1 needs clear: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 2) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set; P0133 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
         dc.b    $00,$A4,$00,$90                          ; MonStatusO2Resp2 needs clear: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 3) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set; P0153 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
         dc.b    $00,$A3,$02,$02                          ; MonStatusO2Resp1 needs all set: bit 1
-        dc.b    $00,$A4,$00,$00                          ; MonStatusO2Resp2 needs clear $00
+        dc.b    $00,$A4,$00,$00                          ; MonStatusO2Resp2 needs clear $00 (tests no bit: always holds)
         dc.b    $00,$A5,$00,$10                          ; MonStatusO2Sensor1 needs clear: P0135 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
         dc.b    $00,$A6,$00,$10                          ; MonStatusO2Sensor2 needs clear: P0155 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
         dc.b    $00,$AB,$00,$10                          ; MonStatusMisfire needs clear: bit 4
