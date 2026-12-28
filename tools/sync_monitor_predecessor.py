@@ -13,8 +13,9 @@ interrupt the stock code enables) and watches, without changing anything:
 - the IC1 mismatch clear of the count at $048E6 and the mismatch entries at $048C6.
 
 Scenarios: steady 3000 rpm without faults, and a cam pulse in the low gap every cycle (the cam pin
-against the expected phase, which reaches $048C6). The publication pass runs once every 256
-main-loop passes (CamCrank68B wraps), so the runs are long. This shows that the predecessor of the
+against the expected phase, which reaches $048C6). The publication pass is due when CamCrank68B
+wraps (every 256 main-loop passes) and runs once per reset: it sets CamCrankFlags bit 4, which only
+the Reset clear loop zeroes. The runs are long. This shows that the predecessor of the
 regression is the ordinary foreground order and how often the two paths meet in these runs; it is
 not a probability for the vehicle.
 """
