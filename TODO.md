@@ -276,7 +276,7 @@ cross-project documentation audit that stays there.
 
 ## 05269854 (1996 PL SOHC ATX)
 
-- [ ] R10 delta — [SYNC-MONITOR-01](docs/catalogue/05269854.md#camcrank-monitor-counter-publication-2026-12-04):
+- [x] R10 delta — [SYNC-MONITOR-01](docs/catalogue/05269854.md#camcrank-monitor-counter-publication-2026-12-04):
   the source/conditional model confirms stale diagnostic counter/bit publication under IC1; separate
   $0167 sampling coalesces events, no demonstrated loss of an additional diagnostic bucket.
   Done 2026-12-28: exact-ROM accepted-IRQ regression in tools/stock_05269854_irq_audit.py (304
@@ -286,7 +286,10 @@ cross-project documentation audit that stays there.
   across warm resets, so it counts resets without a mismatch; no IC1 inside the window in 2 × 16 s);
   word aliases checked: none by name, and the $0010 in O2NoActivityDescriptors is an Options031E mask
   (the table annotation now has per-word roles; three sources regenerated, byte-identical).
-  Still open: computed/indexed readers (SCI memory reads included) and any DTC or output effect.
+  Closed 2026-12-28: CrankSyncFlags2 is read through the SCI data tables ($14 12, F4 41, F5 A6),
+  so a stale bit 0 shows only in a scan tool; the count is in no SCI table or OBD condition list;
+  no fault, lamp or output reads either (catalogue). As for every RAM byte, the indexed stores are
+  not traced one by one.
 - [x] SciLogFlags bit notes are wrong in annotations/bits.json and the ports (2026-12-25): SciLogReceive
   sets bit 0 on `$F4` (table F4 selected, not "$F6"), bit 3 on `$F5` (table F5) and bit 2 on `$F6` (next
   byte is a raw index into SciRxIndex); bit 1 is not touched there. Verified on 04887050, 05293013AC
