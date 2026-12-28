@@ -376,3 +376,26 @@ The four-ROM inventory above does not include 854. Its [independent port RAM ann
 ### Full static 854 SRAM byte-lane inventory (RAM-LANES-09)
 
 [Machine-readable inventory](05269854-ram-lanes.json) covers all 2,048 SRAM offsets, with 1,277 offsets referenced by direct numeric/symbolic Z operands including word lanes (11,069 lane occurrences); 771 offsets have no such direct reference, not free space. The earlier count of 877 reference dictionary entries includes 43 offsets outside SRAM (peripheral/I/O namespace), not 877 SRAM names. Corrected classification: 197 previously named reference offsets, 18 additional matched normalized owner-block aliases, 327 matching lane/owner/operand multisets without full-block match, 292 lane deltas, 43 outside SRAM. 223 names now in target dictionary (215 reference and eight target-specific). Width inference uses revision.WORD and W-suffix; no native decoding/execution, computed/X/Y/alternate-Z ownership or complete CFG equivalence. The earlier four-ROM native inventory is unchanged. Remaining reference SRAM aliases: 619, not 662. Keep candidates separate until role/ownership checks support import.
+
+## Family C stack room (05007038 / 05293148AA)
+
+Unlike A/B, family C keeps RAM cells in the top 128 bytes of the SRAM window:
+$F8700–$F877A (`CcdRxFlags`, `CcdByteIndex`, the CCD transmit and receive buffers
+$F8702–$F8731, the development-port cells, `SparkEvent907/908`, `FinishFuel911`, `IacTarget`, the
+O2 states, `FuelSysWork`, the option copies, `FuelLevel6C6`, `ClosedLoopMonDelay`, `MonTask657` and
+`O2HtrCountDone` at $F877A). Reset clears up to $F877A (`CPX #$877B` at $06E2A). SP starts at
+$F87FE and a push writes SP and SP+1, so 133 bytes of stack fit above these cells.
+
+The interrupt levels are the A/B ones (PIT, GPT and SCI at level 3; IRQ2 and IRQ4 pins). A context
+walk of the stock code, which restores the IPL saved by `PSHM CCR` at `PULM CCR`, gives: deepest
+main-loop root `ObdMonitorMain` 54 bytes, all of them at IPL 0; `Isr_GPT_IC1` 52 bytes, all at IPL 3,
+so IRQ4 can enter at the deepest point; `Isr_IRQ4` 22 bytes, masked. The conditional worst case is
+54 + 4 + (52 + 4) + (22 + 4) = 140 bytes, which writes down to $F8774: seven bytes into the cells
+(`Options033FCopy` to `O2HtrCountDone`). It needs a CCD receive interrupt at the deepest IC1 point
+while IC1 interrupted the deepest `ObdMonitorMain` point; without IRQ4 the bound is 114 bytes. These
+are upper bounds of independent peaks, not an observed overflow: the full-firmware model reached
+SP $F87AC (82 bytes). The PIT tail at IPL 0 ([pit-tail.md](pit-tail.md)) would add 32 bytes, but the
+stock `IacChargeStep` table ($2445) is a one-point zero table, so it does not arise.
+[Nesting and room check](https://github.com/DDex89/recore-sbec3/blob/research/q11-kernel-20261226/patches/spark/v2/pit_tail_stack_audit.py)
+· [source checks](https://github.com/DDex89/recore-sbec3/blob/research/q11-kernel-20261226/targets/05293148AA/stack_cfg_audit.py)
+(private ReCore repository)
