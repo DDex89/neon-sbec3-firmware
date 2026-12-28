@@ -323,9 +323,14 @@ cross-project documentation audit that stays there.
 
 ## CPU16 emulator
 
-- [ ] Shared on-chip module models (SIM, GPT, QSM, ADC) are written inside individual audits and
-  bench tests; collect them into one qualified `emulator/peripherals` module without moving the core
+- [x] Shared on-chip module models (SIM, GPT, QSM, ADC): `emulator/peripherals.py` (2026-12-28, owner
+  yes). The fixture's models moved unchanged into mixins; Bench and the tools built on it use them;
+  identical outputs before and after; self-test `emulator/tools/test_peripherals.py` in CI. Small
+  register stubs in dated or ReCore-pinned audits stay as they are
   (see [emulator/MODULES.md](emulator/MODULES.md)).
+- [ ] `tools/bench_io_report.py` regenerates docs/en|ru/bench-io-128k.md without the paragraphs added
+  to the pages by hand since (stopped-engine TFLG clearing, among others): bring the generator up to
+  date or mark the page as hand-maintained before anyone runs it (seen 2026-12-28, both trees alike).
 
 ## Coverage gaps
 

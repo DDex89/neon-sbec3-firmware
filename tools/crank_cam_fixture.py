@@ -82,19 +82,16 @@ from multiprocessing import Pool
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
+sys.path.insert(0, os.path.join(ROOT, "emulator"))
 from cpu16frames import RawFrameCPU
 from cpu16sim import Halt, RAM_BASE
 from cpu16 import decode
 from cpu16_timing import Timing, EXCEPTION_CLOCKS
+# GPT, SIM, ADC and QSM models (moved from Bench to emulator/peripherals.py on 2026-12-28, unchanged)
+from peripherals import Peripherals, GPT, ADC, QSM, R
 
 DEFAULT_PROFILE = os.path.join(ROOT, "third_party", "ecu-test-bench", "NEON_420A_CANDIDATE_01.json")
 SENTINEL = 0xFFFF0                 # "main loop" address: the CPU idles there between interrupts
-GPT, ADC, QSM = 0xFF900, 0xFF700, 0xFFC00
-R = dict(PORTGP=GPT + 0x07, OC1M=GPT + 0x08, OC1D=GPT + 0x09, TCNT=GPT + 0x0A, PACTL=GPT + 0x0C,
-         PACNT=GPT + 0x0D, TIC1=GPT + 0x0E, TIC2=GPT + 0x10, TIC3=GPT + 0x12, TOC1=GPT + 0x14,
-         TOC2=GPT + 0x16, TOC3=GPT + 0x18, TOC4=GPT + 0x1A, TI4O5=GPT + 0x1C, TCTL1=GPT + 0x1E,
-         TCTL2=GPT + 0x1F, TMSK1=GPT + 0x20, TMSK2=GPT + 0x21, TFLG1=GPT + 0x22, TFLG2=GPT + 0x23,
-         CFORC=GPT + 0x24, ICR=GPT + 0x04)
 TDC_CYL = {0: 1, 180: 3, 360: 4, 540: 2}
 
 
@@ -381,7 +378,10 @@ def edges_from_profile(prof, inv_crank, inv_cam, shift, timeline, start_deg, cyc
     return init, out
 
 
-class Bench(RawFrameCPU):
+class Bench(Peripherals, RawFrameCPU):
+    """The stock image in the CPU16 model with the GPT, SIM, ADC and QSM of emulator/peripherals.py:
+    crank on IC1/IC2 (GPT_IC_PIN), cam on PAI (GPT_PAI_PIN), sensor inputs on the ADC."""
+
     def __init__(self, image, eq, init_pins, edges, timeline, start_deg, adc, fsys, cost=1.0, timing="rough"):
         super().__init__(image, 0x1000)
         self.cost = cost
@@ -393,7 +393,7 @@ class Bench(RawFrameCPU):
         self.min_sp = 0x87FE
         self.mask_since, self.mask_ctx = None, None
         self.mask_max = {}                         # context -> longest window with IP >= 3 (clocks)
-        self.ic1_set_t, self.ic1_lat_max, self.ic1_overruns = None, 0, 0
+        self.ic1_lat_max = 0
         self.nest_max, self.nested = 0, {}
         self.recog_hold = False                    # CPU16RM 9.6: the first handler instruction runs first
         self.isr_unmasked = {}                     # vector -> instructions run below IP 3 inside it (mask drops)
@@ -408,12 +408,10 @@ class Bench(RawFrameCPU):
             self.adc_in.update(adc)
         self.adc_mux = adc_mux(image, eq["__pn__"], eq) if eq else {}
         self.therm = thermistor_tables(image, eq["__pn__"], eq) if eq else {}
-        self.tflg1 = self.tflg2 = 0
-        self.tflg_read = [0, 0]                    # TFLG1/TFLG2 bits read as 1 since the last write
-        self.tic = {1: 0, 2: 0, 3: 0}
-        self.pacnt, self.pa_t = 0, 0
-        self.oc_pins = {n: 0 for n in range(1, 6)}
-        self.oc_log = []
+        self.peripherals_reset()
+        # GPT UM §11.6 (PORTGP reads active OC outputs): applied to 05269854 only, so that the
+        # recorded results of the other images stay as they were
+        self.gpt_portgp_reads_oc = bool(eq) and eq.get("__pn__") == "05269854"
         self.tcnt_prev = 0
         self.isr_log = []
         self.events = []
@@ -427,8 +425,6 @@ class Bench(RawFrameCPU):
         self.div_policy = "keep"
         self.div_overflows = []
         self.t0 = 0                       # clock at which the engine pattern starts (after boot)
-        self.pit_next = None              # next PIT tick (clock) once PITR/PICR enable it
-        self.pit_flag = False
         # Reset's GPT set-up (bank0 Reset, "LDD #$B340 / STD >ICR,Z" block), by the option bytes.
         o31d, o323 = image[0x31D], image[0x323]
         m = self.mem
@@ -449,99 +445,16 @@ class Bench(RawFrameCPU):
         self.jump(SENTINEL)
         self.set_ccr(self.ccr() & ~0xE0, pk=False)
 
-    # ----- time
-    def tdiv(self):
-        cpr = self.mem[R["TMSK2"]] & 7
-        return 4 << cpr if cpr < 7 else 1 << 30
-
-    def tcnt_at(self, clk):
-        return (clk // self.tdiv()) & 0xFFFF
-
-    def pa_account(self, t1):
-        pactl = self.mem[R["PACTL"]]
-        t0, self.pa_t = self.pa_t, t1
-        if not pactl & 0x40 or not pactl & 0x20:
-            return
-        active = 0 if pactl & 0x10 else 1
-        if self.pin["cam"] != active:
-            return
-        div = {0: 512, 1: self.tdiv()}.get(pactl & 3)
-        if div is None:
-            return
-        n = t1 // div - t0 // div
-        if n > 0:
-            v = self.pacnt + n
-            if v > 0xFF:
-                self.tflg2 |= 0x20                 # PAOVF
-            self.pacnt = v & 0xFF
-
+    # ----- time (TCNT, output compares and the pulse accumulator: emulator/peripherals.py)
     def apply_edge(self, t, pin, nl, ang):
         self.pa_account(t)
         old = self.pin[pin]
         self.pin[pin] = nl
-        tc = self.tcnt_at(t)
-        if pin == "crank":
-            e1 = self.mem[R["TCTL2"]] & 3
-            if (e1 == 1 and nl) or (e1 == 2 and not nl) or e1 == 3:
-                self.tic[1] = tc
-                if self.tflg1 & 0x01:
-                    self.ic1_overruns += 1         # previous IC1 edge not yet serviced
-                else:
-                    self.ic1_set_t = t
-                self.tflg1 |= 0x01
-            e2 = (self.mem[R["TCTL2"]] >> 2) & 3
-            if (e2 == 1 and nl) or (e2 == 2 and not nl) or e2 == 3:
-                self.tic[2] = tc
-                self.tflg1 |= 0x02
+        if pin == self.GPT_IC_PIN:
+            self.gpt_ic_edge(t, nl)
         else:
-            pactl = self.mem[R["PACTL"]]
-            if pactl & 0x40 and pactl & 0x20:
-                active = 0 if pactl & 0x10 else 1
-                if old == active and nl != active:
-                    self.tflg2 |= 0x10             # PAIF: trailing edge of the gated period
+            self.gpt_pai_edge(old, nl)
         self.events.append(("edge", ang, pin, nl))
-
-    def oc_action(self, ch, t):
-        if ch == 1:
-            # GPT RM: OC1M/OC1D bit 3 = OC1, 4 = OC2, 5 = OC3, 6 = OC4, 7 = IC4/OC5
-            m, d = self.mem[R["OC1M"]], self.mem[R["OC1D"]]
-            for n in range(1, 6):
-                if m & (1 << (n + 2)):
-                    self.set_oc_pin(n, (d >> (n + 2)) & 1, t, 1)
-            return
-        sh = {2: 0, 3: 2, 4: 4, 5: 6}[ch]
-        act = (self.mem[R["TCTL1"]] >> sh) & 3
-        if act == 1:
-            self.set_oc_pin(ch, self.oc_pins[ch] ^ 1, t, ch)
-        elif act >= 2:
-            self.set_oc_pin(ch, act & 1, t, ch)
-
-    def set_oc_pin(self, pin, v, t, src):
-        if self.oc_pins[pin] != v:
-            self.oc_pins[pin] = v
-            self.oc_log.append((t, pin, v, src))
-
-    def oc_scan(self, t_prev, t_now):
-        a, b = self.tcnt_at(t_prev), self.tcnt_at(t_now)
-        if a == b:
-            return
-        span = (b - a) & 0xFFFF
-        div = self.tdiv()
-        base = t_prev - t_prev % div
-        for ch, reg, bit in ((1, "TOC1", 0x08), (2, "TOC2", 0x10), (3, "TOC3", 0x20), (4, "TOC4", 0x40)):
-            toc = (self.mem[R[reg]] << 8) | self.mem[R[reg] + 1]
-            d = (toc - a) & 0xFFFF
-            if 0 < d <= span:
-                self.tflg1 |= bit
-                self.oc_action(ch, base + d * div)
-        if not self.mem[R["PACTL"]] & 0x04:     # I4/O5 = 0: OC5
-            toc = (self.mem[R["TI4O5"]] << 8) | self.mem[R["TI4O5"] + 1]
-            d = (toc - a) & 0xFFFF
-            if 0 < d <= span:
-                self.tflg1 |= 0x80
-                self.oc_action(5, base + d * div)
-        if b < a:
-            self.tflg2 |= 0x80                     # TOF
 
     def advance(self, n):
         new = self.clk + n
@@ -554,19 +467,7 @@ class Bench(RawFrameCPU):
         self.oc_scan(self.clk, new)
         self.clk = new
         self.pa_account(new)
-        if self.pit_next is not None and new >= self.pit_next:
-            self.pit_flag = True
-            per = self.pit_period()
-            self.pit_next = None if per is None else self.pit_next + per * ((new - self.pit_next) // per + 1)
-
-    def pit_period(self):
-        """SIM periodic timer: PITM x 4 (x 512 with PTP) cycles of the reference clock, in system
-        clocks; the reference is the system clock / 512 (SYNCR $7F80), whatever --fsys is. None while
-        PITM or the PICR level is zero."""
-        pitr = (self.mem[0xFFA24] << 8) | self.mem[0xFFA25]
-        if not pitr & 0xFF or not self.mem[0xFFA22] & 0x07:
-            return None
-        return (pitr & 0xFF) * 4 * (512 if pitr & 0x100 else 1) * 512
+        self.sim_advance(new)
 
     # ----- peripherals
     def rb(self, a):
@@ -574,51 +475,8 @@ class Bench(RawFrameCPU):
         self._ar.append(a)
         if a < 0xFF000:
             return super().rb(a)
-        if a in (R["TCNT"], R["TCNT"] + 1):
-            v = self.tcnt_at(self.clk)
-            return v >> 8 if a == R["TCNT"] else v & 0xFF
-        if a == R["PORTGP"]:
-            pins = (self.mem[a] & 0xFC) | (self.pin["crank"] * 3)
-            if self.eq.get("__pn__") == "05269854":
-                # GPT UM §11.6: PORTGP reads the pin, including active OC outputs.
-                # With timer control disabled the PORTGP data latch drives the output.
-                control = self.mem[R["TCTL1"]]
-                for channel, shift, mask in ((3, 2, 0x20), (4, 4, 0x40)):
-                    if self.mem[GPT + 6] & mask and (control >> shift & 3 or self.mem[R["OC1M"]] & mask):
-                        pins = pins & ~mask | self.oc_pins[channel] * mask
-            return pins
-        if a == R["PACTL"]:
-            return (self.mem[a] & 0x77) | (0x80 if self.pin["cam"] else 0)
-        if a == R["PACNT"]:
-            self.pa_account(self.clk)
-            return self.pacnt
-        for k in (1, 2, 3):
-            ra = R["TIC%d" % k]
-            if a in (ra, ra + 1):
-                return self.tic[k] >> 8 if a == ra else self.tic[k] & 0xFF
-        # GPT RM / EB265: a flag clears when it was read as 1 and is then written 0; remember the
-        # bits read as 1 since the last write of the register.
-        if a == R["TFLG1"]:
-            self.tflg_read[0] |= self.tflg1
-            return self.tflg1
-        if a == R["TFLG2"]:
-            self.tflg_read[1] |= self.tflg2
-            return self.tflg2
-        if a == ADC + 0x0E:
-            return 0x80
-        if a == ADC + 0x0F:
-            return 0xFF
-        if ADC + 0x10 <= a < ADC + 0x40:
-            ch = (a - ADC - 0x10) // 2 % 8
-            v = self.adc_value(ch)
-            if a < ADC + 0x20:                     # right justified (the code reads the low byte)
-                return v if a & 1 else 0
-            return 0 if a & 1 else v               # left justified
-        if a == QSM + 0x1F:
-            return 0x80
-        if a == 0xFFA05:                           # SYNCR low byte: SLOCK, synthesizer locked
-            return self.mem[a] | 0x08
-        return super().rb(a)
+        v = self.peripheral_read(a)
+        return super().rb(a) if v is None else v
 
     def wb(self, a, v):
         a &= 0xFFFFF
@@ -629,35 +487,7 @@ class Bench(RawFrameCPU):
                 self.cam_err_events += 1           # Isr_GPT_IC1 counted a cam/crank error
             return super().wb(a, v)
         self.writes.add(a)
-        if a == R["TFLG1"]:
-            self.tflg1 &= ~(self.tflg_read[0] & ~v) & 0xFF
-            self.tflg_read[0] = 0
-            return
-        if a == R["TFLG2"]:
-            self.tflg2 &= ~(self.tflg_read[1] & ~v) & 0xFF
-            self.tflg_read[1] = 0
-            return
-        if a == R["PACTL"]:
-            self.pa_account(self.clk)
-            self.mem[a] = v & 0x77
-            return
-        if a == R["PACNT"]:
-            self.pa_account(self.clk)
-            self.pacnt = v
-            return
-        if a in (R["TCNT"], R["TCNT"] + 1) or R["TIC1"] <= a < R["TOC1"]:
-            return
-        if 0xFFA22 <= a <= 0xFFA25:              # PICR/PITR: (re)start the periodic timer
-            self.mem[a] = v
-            per = self.pit_period()
-            self.pit_next = None if per is None else self.clk + per
-            return
-        if a == ADC + 0x0D:                         # ADCTL1 low: a conversion sequence starts
-            self.adc_sel = self.mem[0xFFA41] & 7  # external multiplexer select, port C bits 0-2
-        if a == R["CFORC"]:                        # GPT RM: FOC1 bit 3 ... FOC4 bit 6, FOC5 bit 7
-            for n in range(1, 6):
-                if v & (1 << (n + 2)):
-                    self.oc_action(n, self.clk)
+        if self.peripheral_write(a, v):
             return
         self.mem[a] = v
 
@@ -736,23 +566,7 @@ class Bench(RawFrameCPU):
     def pending(self, ip):
         """Highest-priority interrupt above IP: (vector, level) or None. GPT at its ICR level
         (3), PIT at its PICR level and vector; GPT is taken first at the same level."""
-        glev = (self.mem[R["ICR"]] >> 0) & 0x07 or 3
-        if glev > ip:
-            t1, t2 = self.tflg1 & self.mem[R["TMSK1"]], self.tflg2 & self.mem[R["TMSK2"]]
-            if t2 & 0x10:
-                return 0x40, glev                  # PAIF, moved to the top by ICR PAB = $B
-            for bit, vec in ((0x01, 0x41), (0x02, 0x42), (0x04, 0x43), (0x08, 0x44), (0x10, 0x45),
-                             (0x20, 0x46), (0x40, 0x47), (0x80, 0x48)):
-                if t1 & bit:
-                    return vec, glev
-            if t2 & 0x80:
-                return 0x49, glev
-            if t2 & 0x20:
-                return 0x4A, glev
-        if self.pit_flag and (self.mem[0xFFA22] & 7) > ip:
-            self.pit_flag = False                  # acknowledged
-            return self.mem[0xFFA23], self.mem[0xFFA22] & 7
-        return None
+        return self.peripheral_pending(ip)
 
     def angle(self, clk=None):
         return self.start_deg + self.timeline.angle(max(0, (self.clk if clk is None else clk) - self.t0))
@@ -871,19 +685,6 @@ class Bench(RawFrameCPU):
         self.isr_log = []
         self.oc_log = []
         return mainloop
-
-    def next_oc_clk(self):
-        a = self.tcnt_at(self.clk)
-        best = 1 << 62
-        regs = [("TOC1", 0x08), ("TOC2", 0x10), ("TOC3", 0x20), ("TOC4", 0x40)]
-        if not self.mem[R["PACTL"]] & 0x04:
-            regs.append(("TI4O5", 0x80))
-        for reg, bit in regs:
-            toc = (self.mem[R[reg]] << 8) | self.mem[R[reg] + 1]
-            d = (toc - a) & 0xFFFF or 0x10000
-            base = self.clk - self.clk % self.tdiv()
-            best = min(best, base + d * self.tdiv())
-        return best
 
     def snapshot(self, t0):
         """State after an interrupt, stamped with the angle at which it was entered."""
