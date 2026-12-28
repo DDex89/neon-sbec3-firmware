@@ -176,5 +176,23 @@
   "2": "cam/crank sync monitor on (CamCrankSyncMonitor)",
   "1": "fuel sender monitor on (FuelSenderMonitor)",
   "0": "O2 activity checks variant (O2NoActivityCold, O2DownEnable)"
+ },
+ "DiagRamFlags": {
+  "7": "RAM session of type 1 open (DiagRamSession1, parameter 1)",
+  "6": "RAM session of type 2 open: seed sent (DiagRamSession1 sets, clears and tests it; DiagRamSession2 reads it)",
+  "5": "key accepted for session 1 (DiagRamSession2)",
+  "4": "key accepted for session 2 (DiagRamSession2)",
+  "3": "reply byte 1 pending (DiagRamSession1)",
+  "2": "reply byte 2 pending (DiagRamSession1)",
+  "1": "reply word pending (DiagRamSession1)",
+  "0": "diagnostic RAM access unlocked: set by DiagRamSession2 (key accepted); read by DiagRamAddrAllowed, DiagRamSession1, SciSendByte and AsdRelayControl"
+ },
+ "SkimFlags": {
+  "5": "SKIM key message received (set by CcdReceive and PciReceive)",
+  "4": "SKIM key matches (CcdReceive, PciReceive)",
+  "3": "SKIM status message received",
+  "2": "SKIM present on the bus, probably",
+  "1": "SKIM state to be written to the EEPROM (SkimState)",
+  "0": "SKIM: key not valid / security request pending, probably (set by SkimState and CcdReceive, cleared on a good key)"
  }
 }

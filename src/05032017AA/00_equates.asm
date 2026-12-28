@@ -124,55 +124,55 @@ ObdPriorFailMisc equ $00A0        ; $F80A0
 MonTask0A0       equ $00A1        ; $F80A1
 MonStatusCatBank1 equ $00A2        ; $F80A2
 ;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 0) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
-;                 bit 4: P0420 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+;                 bit 4: P0420 fault seen (FaultStatusMap)
 MonStatusCatBank2 equ $00A3        ; $F80A3
 ;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 1) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
-;                 bit 4: P0432 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+;                 bit 4: P0432 fault seen (FaultStatusMap)
 MonStatusO2Resp1 equ $00A4        ; $F80A4
 ;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 2) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
-;                 bit 4: P0133 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+;                 bit 4: P0133 fault seen (FaultStatusMap)
 MonStatusO2Resp2 equ $00A5        ; $F80A5
 ;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 3) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
-;                 bit 4: P0153 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+;                 bit 4: P0153 fault seen (FaultStatusMap)
 MonStatusO2Sensor1 equ $00A6        ; $F80A6
 ;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 7) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
-;                 bit 4: P0135 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+;                 bit 4: P0135 fault seen (FaultStatusMap)
 MonStatusO2Sensor2 equ $00A7        ; $F80A7
 ;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 8) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
-;                 bit 4: P0155 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+;                 bit 4: P0155 fault seen (FaultStatusMap)
 MonStatusO2Sensor3 equ $00A8        ; $F80A8
 ;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 9) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
-;                 bit 4: P0141 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+;                 bit 4: P0141 fault seen (FaultStatusMap)
 MonStatusO2Sensor4 equ $00A9        ; $F80A9
 ;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 10) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
-;                 bit 4: P0161 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+;                 bit 4: P0161 fault seen (FaultStatusMap)
 MonStatusPurge   equ $00AA        ; $F80AA
 ;                 bit 7: purge flow monitor not passed yet (cleared on a pass by PurgeFlowTest); monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 4) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
 ;                 bit 6: purge flow monitor complete this drive cycle
-;                 bit 4: read by ObdReadiness; P0441 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+;                 bit 4: P0441 fault seen (FaultStatusMap); ObdReadiness reads it
 ;                 bit 3: purge flow monitor failed (PurgeFlowFailCount reached)
 ;                 bit 2: purge flow test running: idle, closed loop, fan and A/C hold (PurgeFlowTest)
 ;                 bit 1: read by ObdReadiness and PurgeFlowTest
 MonStatusEgrFlow equ $00AB        ; $F80AB
 ;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 5) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
-;                 bit 4: P0401 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+;                 bit 4: P0401 fault seen (FaultStatusMap)
 MonStatusMisfire equ $00AC        ; $F80AC
 ;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 15) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
 MonStatusFuelSysTooLean1 equ $00AD        ; $F80AD
 ;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 11) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
-;                 bit 4: P0171 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+;                 bit 4: P0171 fault seen (FaultStatusMap)
 MonStatusFuelSysTooLean2 equ $00AE        ; $F80AE
 ;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 12) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
-;                 bit 4: P0174 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+;                 bit 4: P0174 fault seen (FaultStatusMap)
 MonStatusFuelSysTooRich1 equ $00AF        ; $F80AF
 ;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 13) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
-;                 bit 4: P0172 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+;                 bit 4: P0172 fault seen (FaultStatusMap)
 MonStatusFuelSysTooRich2 equ $00B0        ; $F80B0
 ;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 14) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
-;                 bit 4: P0175 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+;                 bit 4: P0175 fault seen (FaultStatusMap)
 MonStatusLdp     equ $00B1        ; $F80B1
 ;                 bit 7: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 6) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
-;                 bit 4: P0442 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+;                 bit 4: P0442 fault seen (FaultStatusMap)
 MonStatusO2Heater equ $00B2        ; $F80B2
 ;                 bit 1: heater secondary condition group failed; prevents clearing sensor monitor enable bits at completion (O2HeaterMonitor)
 ;                 bit 0: heater primary condition group failed; start path exits (O2HeaterMonitor)
@@ -2126,13 +2126,13 @@ SciLogByte       equ $09B4        ; $F89B4
 SciErrors        equ $09B5        ; $F89B5
 DiagRamFlags     equ $09B6        ; $F89B6
 ;                 bit 7: RAM session of type 1 open (DiagRamSession1, parameter 1)
-;                 bit 6: RAM session of type 2 open: seed sent (DiagRamSession1, DiagSeedSend)
+;                 bit 6: RAM session of type 2 open: seed sent (DiagRamSession1 sets, clears and tests it; DiagRamSession2 reads it)
 ;                 bit 5: key accepted for session 1 (DiagRamSession2)
 ;                 bit 4: key accepted for session 2 (DiagRamSession2)
 ;                 bit 3: reply byte 1 pending (DiagRamSession1)
 ;                 bit 2: reply byte 2 pending (DiagRamSession1)
 ;                 bit 1: reply word pending (DiagRamSession1)
-;                 bit 0: diagnostic RAM access unlocked (DiagRamAddrAllowed, DiagWriteRamByte)
+;                 bit 0: diagnostic RAM access unlocked: set by DiagRamSession2 (key accepted); read by DiagRamAddrAllowed, DiagRamSession1, SciSendByte and AsdRelayControl
 DiagRam9B5       equ $09B7        ; $F89B7
 DiagRam9B6       equ $09B8        ; $F89B8
 DiagRam9B7       equ $09B9        ; $F89B9
@@ -2237,7 +2237,7 @@ PciA19           equ $0A1E        ; $F8A1E
 BusTempRaw3      equ $0A20        ; $F8A20
 BattTempBusFlags equ $0A21        ; $F8A21
 SkimFlags        equ $0A23        ; $F8A23
-;                 bit 5: SKIM key message received (CcdReceive/PciReceive -> SkimKeyCheck)
+;                 bit 5: SKIM key message received (set by CcdReceive and PciReceive)
 ;                 bit 4: SKIM key matches (CcdReceive, PciReceive)
 ;                 bit 3: SKIM status message received
 ;                 bit 2: SKIM present on the bus, probably

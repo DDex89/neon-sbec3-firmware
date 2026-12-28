@@ -2108,13 +2108,13 @@ SciLogByte       equ $09B2        ; $F89B2
 SciErrors        equ $09B3        ; $F89B3
 DiagRamFlags     equ $09B4        ; $F89B4
 ;                 bit 7: RAM session of type 1 open (DiagRamSession1, parameter 1)
-;                 bit 6: RAM session of type 2 open: seed sent (DiagRamSession1, DiagSeedSend)
+;                 bit 6: RAM session of type 2 open: seed sent (DiagRamSession1 sets, clears and tests it; DiagRamSession2 reads it)
 ;                 bit 5: key accepted for session 1 (DiagRamSession2)
 ;                 bit 4: key accepted for session 2 (DiagRamSession2)
 ;                 bit 3: reply byte 1 pending (DiagRamSession1)
 ;                 bit 2: reply byte 2 pending (DiagRamSession1)
 ;                 bit 1: reply word pending (DiagRamSession1)
-;                 bit 0: diagnostic RAM access unlocked (DiagRamAddrAllowed, DiagWriteRamByte)
+;                 bit 0: diagnostic RAM access unlocked: set by DiagRamSession2 (key accepted); read by DiagRamAddrAllowed, DiagRamSession1, SciSendByte and AsdRelayControl
 DiagRam9B5       equ $09B5        ; $F89B5
 DiagRam9B6       equ $09B6        ; $F89B6
 DiagRam9B7       equ $09B7        ; $F89B7
@@ -2218,7 +2218,7 @@ PciA19           equ $0A19        ; $F8A19
 BusTempRaw3      equ $0A1B        ; $F8A1B
 BattTempBusFlags equ $0A1C        ; $F8A1C
 SkimFlags        equ $0A1E        ; $F8A1E
-;                 bit 5: SKIM key message received (CcdReceive/PciReceive -> SkimKeyCheck)
+;                 bit 5: SKIM key message received (set by CcdReceive and PciReceive)
 ;                 bit 4: SKIM key matches (CcdReceive, PciReceive)
 ;                 bit 3: SKIM status message received
 ;                 bit 2: SKIM present on the bus, probably

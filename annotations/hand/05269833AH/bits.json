@@ -1,8 +1,12 @@
 {
  "_comment": "Hand bit texts for 05269833AH (2026-12-22): bits whose layout differs from 05293190AC, found by tools/flag_xref.py --all and checked against the code. tools/port.py merges them onto the reference texts.",
  "BusMsgFlags": {
+  "7": "bus EEPROM write: second kind stored (set by BusEepromWrite; sent and cleared by BusMsg91Build, cleared by PciPitTick)",
+  "6": "bus EEPROM write: first kind stored (BusEepromWrite)",
+  "5": "bus message $12 request taken (CcdReceive, PciReceive)",
+  "2": "not used in 05269833AH: no instruction touches it (05293190AC: bus receive acknowledged (BusRxAck))",
   "1": "not used in 05269833AH: no instruction touches it (05293190AC: bus message $B2 sent: answer awaited (BusTxStart, Irq4BusHandler))",
-  "2": "not used in 05269833AH: no instruction touches it (05293190AC: bus receive acknowledged (BusRxAck))"
+  "0": "engine-off time received from the bus (BusEngineOffTime); BatteryTempModel reads it"
  },
  "EgrFlags2": {
   "2": "not used in 05269833AH: no instruction touches it (05293190AC: EGR position monitor allowed: no catalyst or O2 response monitor running (EgrPositionMonitor))",
@@ -43,5 +47,36 @@
  "SystemFlags945": {
   "2": "not used in 05269833AH: no instruction touches it (05293190AC: switch inputs to be collected at the end of the QSPI frame (QspiService))",
   "0": "PCI poll pending at the end of the QSPI transfer: Sub_31E2C sets it after it has enabled the bus timer interrupt (IoIrqEnable bit 11, PciFlags bit 6) and, with IoCtl13 bit 3, sent the QSPI frame at $10D2; QspiService clears it at the end of the transfer and calls Sub_31E2C again; Sub_31DB4 clears it (05293190AC: PCI frame timer running, PciTimeoutRestart)"
+ },
+ "DiagRamFlags": {
+  "7": "RAM session of type 1 open (DiagRamSession1, parameter 1)",
+  "6": "RAM session of type 2 open: seed sent (DiagRamSession1 sets, clears and tests it; DiagRamSession2 reads it)",
+  "5": "key accepted for session 1 (DiagRamSession2)",
+  "4": "key accepted for session 2 (DiagRamSession2)",
+  "3": "reply byte 1 pending (DiagRamSession1)",
+  "2": "reply byte 2 pending (DiagRamSession1)",
+  "1": "reply word pending (DiagRamSession1)",
+  "0": "diagnostic RAM access unlocked: set by DiagRamSession2 (key accepted); read by DiagRamAddrAllowed, DiagRamSession1, SciSendByte and AsdRelayControl"
+ },
+ "SkimFlags": {
+  "5": "SKIM key message received (set by CcdReceive and PciReceive)",
+  "4": "SKIM key matches (CcdReceive, PciReceive)",
+  "3": "SKIM status message received",
+  "2": "SKIM present on the bus, probably",
+  "1": "SKIM state to be written to the EEPROM (SkimState)",
+  "0": "SKIM: key not valid / security request pending, probably (set by SkimState and CcdReceive, cleared on a good key)"
+ },
+ "PciFlags3": {
+  "7": "PCI frame timer expired (PciPitTick)",
+  "6": "PCI frame received (PciRxProcess), to be handled by PciReceive",
+  "5": "PCI frame to process (QspiService -> PciReceive)",
+  "4": "PCI transmit retry (PciTxStep, PciPitTick)",
+  "3": "PCI rpm message timer running (PciRpmTimeout; set during the idle air reset loop)",
+  "2": "PCI message $28 received (PciReceive); read by BusTimeoutCheck",
+  "1": "PCI spark status frame queued (set by PciStateSet2; sent and cleared by PciTxStep)",
+  "0": "PCI frame in the transmit buffer (PciTxStep)"
+ },
+ "IoIrqEnable": {
+  "3": "bus timer interrupt enable (word bit 11; set with BSETW by Sub_31E2C, cleared with BCLRW by Sub_31DB4, IacResetLoop and O2HeaterMonitor)"
  }
 }

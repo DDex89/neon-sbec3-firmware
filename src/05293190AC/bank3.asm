@@ -367,7 +367,7 @@ L3047A:
 L30498:
         CMPA    #$C0
         BNE     L304DC
-        BSET    >SkimFlags,Z,#$20                        ; bit 5: SKIM key message received (CcdReceive/PciReceive -> SkimKeyCheck)
+        BSET    >SkimFlags,Z,#$20                        ; bit 5: SKIM key message received (set by CcdReceive and PciReceive)
         JSR     SkimKeyCheck
         CMPA    $02,Y
         BNE     L304BC
@@ -1981,7 +1981,7 @@ L315EC:
         BSET    >BusTxRequest,Z,#$80                     ; bit 7: send the reply to bus message $C8 (set by CcdReceive, cleared when PciService sends it)
         BRA     L31636
 L315F8:
-        BSET    >SkimFlags,Z,#$20                        ; bit 5: SKIM key message received (CcdReceive/PciReceive -> SkimKeyCheck)
+        BSET    >SkimFlags,Z,#$20                        ; bit 5: SKIM key message received (set by CcdReceive and PciReceive)
         JSR     SkimKeyCheck
         CMPA    $04,Y
         BNE     L31618
@@ -7980,19 +7980,19 @@ DiagRamSession1:
         CMPB    #$01
         BNE     L36606
         BSET    >DiagRamFlags,Z,#$80                     ; bit 7: RAM session of type 1 open (DiagRamSession1, parameter 1)
-        BCLR    >DiagRamFlags,Z,#$40                     ; bit 6: RAM session of type 2 open: seed sent (DiagRamSession1, DiagSeedSend)
+        BCLR    >DiagRamFlags,Z,#$40                     ; bit 6: RAM session of type 2 open: seed sent (DiagRamSession1 sets, clears and tests it; DiagRamSession2 reads it)
         BRA     L36622
 L36606:
         CMPB    #$02
         LBNE    L3669C
-        BSET    >DiagRamFlags,Z,#$40                     ; bit 6: RAM session of type 2 open: seed sent (DiagRamSession1, DiagSeedSend)
+        BSET    >DiagRamFlags,Z,#$40                     ; bit 6: RAM session of type 2 open: seed sent (DiagRamSession1 sets, clears and tests it; DiagRamSession2 reads it)
         BCLR    >DiagRamFlags,Z,#$80                     ; bit 7: RAM session of type 1 open (DiagRamSession1, parameter 1)
         JSR     DiagSeedSend
         BRA     L36648
 L3661A:
         CMPA    #$2B
         BNE     L3669C
-        BCLR    >DiagRamFlags,Z,#$C0                     ; bit 7: RAM session of type 1 open (DiagRamSession1, parameter 1); bit 6: RAM session of type 2 open: seed sent (DiagRamSession1, DiagSeedSend)
+        BCLR    >DiagRamFlags,Z,#$C0                     ; bit 7: RAM session of type 1 open (DiagRamSession1, parameter 1); bit 6: RAM session of type 2 open: seed sent (DiagRamSession1 sets, clears and tests it; DiagRamSession2 reads it)
 L36622:
         CLR     >DiagCommand,Z
         BRCLR   >DiagRamFlags,Z,#$01,L36634              ; bit 0: diagnostic RAM access unlocked (DiagRamAddrAllowed, DiagWriteRamByte)
@@ -8032,7 +8032,7 @@ L3667A:
         BCLR    >DiagRamFlags,Z,#$02                     ; bit 1: reply word pending (DiagRamSession1)
         LDD     >DiagRam9B9,Z
         ABA
-        BRCLR   >DiagRamFlags,Z,#$C0,L36696              ; bit 7: RAM session of type 1 open (DiagRamSession1, parameter 1); bit 6: RAM session of type 2 open: seed sent (DiagRamSession1, DiagSeedSend)
+        BRCLR   >DiagRamFlags,Z,#$C0,L36696              ; bit 7: RAM session of type 1 open (DiagRamSession1, parameter 1); bit 6: RAM session of type 2 open: seed sent (DiagRamSession1 sets, clears and tests it; DiagRamSession2 reads it)
         ADDA    #$36
         BRSET   >DiagRamFlags,Z,#$80,L36698              ; bit 7: RAM session of type 1 open (DiagRamSession1, parameter 1)
         ADDA    #$01
@@ -8063,7 +8063,7 @@ L366B2:
         BITA    #$30
         BNE     L3673A
         LDAA    #$02
-        BRSET   >DiagRamFlags,Z,#$40,L366D2              ; bit 6: RAM session of type 2 open: seed sent (DiagRamSession1, DiagSeedSend)
+        BRSET   >DiagRamFlags,Z,#$40,L366D2              ; bit 6: RAM session of type 2 open: seed sent (DiagRamSession1 sets, clears and tests it; DiagRamSession2 reads it)
         BRSET   >DiagRamFlags,Z,#$20,L36732              ; bit 5: key accepted for session 1 (DiagRamSession2)
         BRA     L366D8
 L366D2:
@@ -8090,7 +8090,7 @@ L366FE:
         LDAB    >DiagParam2,Z
         CPD     >DiagRam9B7,Z
         BNE     L36720
-        BRSET   >DiagRamFlags,Z,#$40,L36718              ; bit 6: RAM session of type 2 open: seed sent (DiagRamSession1, DiagSeedSend)
+        BRSET   >DiagRamFlags,Z,#$40,L36718              ; bit 6: RAM session of type 2 open: seed sent (DiagRamSession1 sets, clears and tests it; DiagRamSession2 reads it)
         BSET    >DiagRamFlags,Z,#$21                     ; bit 5: key accepted for session 1 (DiagRamSession2); bit 0: diagnostic RAM access unlocked (DiagRamAddrAllowed, DiagWriteRamByte)
         BRA     L3671C
 L36718:

@@ -13387,7 +13387,7 @@ IacResetLoop:
         ORP     #$00E0
         CLRW    >TMSK1,Z
         BCLRW   >IoCfg18,Z,#$0020
-        BCLRW   >IoIrqEnable,Z,#$0800                    ; IoIrqEnable.3: bus timer interrupt enable (word bit 11; PciTimeoutRestart sets it)
+        BCLRW   >IoIrqEnable,Z,#$0800                    ; IoIrqEnable.3: bus timer interrupt enable (word bit 11; set with BSETW by Sub_31E2C, cleared with BCLRW by Sub_31DB4, IacResetLoop and O2HeaterMonitor)
         ANDP    #$FF1F
 L1B65C:
         JSR     KickWatchdogsLong

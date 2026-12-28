@@ -344,7 +344,7 @@ L3047A:
 L30498:
         CMPA    #$C0
         BNE     L304DC
-        BSET    >SkimFlags,Z,#$20                        ; bit 5: SKIM key message received (CcdReceive/PciReceive -> SkimKeyCheck)
+        BSET    >SkimFlags,Z,#$20                        ; bit 5: SKIM key message received (set by CcdReceive and PciReceive)
         JSR     SkimKeyCheck
         CMPA    $02,Y
         BNE     L304BC
@@ -489,7 +489,7 @@ L30602:
         BSET    >BusMsgFlags,Z,#$40                      ; bit 6: bus EEPROM write: first kind stored (BusEepromWrite)
         BRA     L3060C
 L30608:
-        BSET    >BusMsgFlags,Z,#$80                      ; bit 7: bus EEPROM write: second kind stored (set by BusEepromWrite; sent and cleared by CcdTxEepromMsg, cleared by PciBuildMessage)
+        BSET    >BusMsgFlags,Z,#$80                      ; bit 7: bus EEPROM write: second kind stored (set by BusEepromWrite; sent and cleared by BusMsg91Build, cleared by PciPitTick)
 L3060C:
         RTS
 
@@ -785,7 +785,7 @@ CcdTxEepromMsg:
         SUBB    #$09
         BRA     L308DE
 L308C4:
-        BRSET   >BusMsgFlags,Z,#$80,L308E4               ; bit 7: bus EEPROM write: second kind stored (set by BusEepromWrite; sent and cleared by CcdTxEepromMsg, cleared by PciBuildMessage)
+        BRSET   >BusMsgFlags,Z,#$80,L308E4               ; bit 7: bus EEPROM write: second kind stored (set by BusEepromWrite; sent and cleared by BusMsg91Build, cleared by PciPitTick)
         BRCLR   >BusMsgFlags,Z,#$40,L30844               ; bit 6: bus EEPROM write: first kind stored (BusEepromWrite)
         BCLR    >BusMsgFlags,Z,#$60                      ; bit 6: bus EEPROM write: first kind stored (BusEepromWrite); bit 5: bus message $12 request taken (CcdReceive, PciReceive)
         LDAB    >BusMsg91Byte1,Z
@@ -797,7 +797,7 @@ L308DE:
         ABX
         BRA     L308EE
 L308E4:
-        BCLR    >BusMsgFlags,Z,#$A0                      ; bit 7: bus EEPROM write: second kind stored (set by BusEepromWrite; sent and cleared by CcdTxEepromMsg, cleared by PciBuildMessage); bit 5: bus message $12 request taken (CcdReceive, PciReceive)
+        BCLR    >BusMsgFlags,Z,#$A0                      ; bit 7: bus EEPROM write: second kind stored (set by BusEepromWrite; sent and cleared by BusMsg91Build, cleared by PciPitTick); bit 5: bus message $12 request taken (CcdReceive, PciReceive)
         LDX     #$8973
         AIY     #$08
 L308EE:
@@ -1888,7 +1888,7 @@ L315E4:
         BSET    >BusTxRequest,Z,#$80                     ; bit 7: send the reply to bus message $C8 (set by CcdReceive, cleared when PciService sends it)
         BRA     L3162E
 L315F0:
-        BSET    >SkimFlags,Z,#$20                        ; bit 5: SKIM key message received (CcdReceive/PciReceive -> SkimKeyCheck)
+        BSET    >SkimFlags,Z,#$20                        ; bit 5: SKIM key message received (set by CcdReceive and PciReceive)
         JSR     SkimKeyCheck
         CMPA    $04,Y
         BNE     L31610
@@ -1978,7 +1978,7 @@ PciStateSet1:
 PciStateSet2:
         BSET    >PciFlags4,Z,#$80                        ; bit 7: PCI message $16 to send (PciStateSet2)
         LDX     #$0038
-        BSET    >PciFlags3,Z,#$02                        ; bit 1: PCI spark status frame queued (PciSparkStatus, PciStateSet2)
+        BSET    >PciFlags3,Z,#$02                        ; bit 1: PCI spark status frame queued (set by PciStateSet2; sent and cleared by PciTxStep)
         BRA     L316FE
 
 ;---------------------------------------------------------------------------------------------------
@@ -2040,7 +2040,7 @@ L316FE:
         BSET    >PciFlags3,Z,#$10                        ; bit 4: PCI transmit retry (PciTxStep, PciPitTick)
 L31718:
         TZY
-        BRCLR   >PciFlags3,Z,#$02,L31726                 ; bit 1: PCI spark status frame queued (PciSparkStatus, PciStateSet2)
+        BRCLR   >PciFlags3,Z,#$02,L31726                 ; bit 1: PCI spark status frame queued (set by PciStateSet2; sent and cleared by PciTxStep)
         LDY     #$897E
         BRA     L3172A
 L31726:
@@ -2056,7 +2056,7 @@ L3172A:
         JSR     $311DE,X
         TST     $01,Y
         BEQ     L317B2
-        BRSET   >PciFlags3,Z,#$02,L31756                 ; bit 1: PCI spark status frame queued (PciSparkStatus, PciStateSet2)
+        BRSET   >PciFlags3,Z,#$02,L31756                 ; bit 1: PCI spark status frame queued (set by PciStateSet2; sent and cleared by PciTxStep)
         BSET    >PciFlags3,Z,#$01                        ; bit 0: PCI frame in the transmit buffer (PciTxStep)
 L31756:
         JSR     QspiSendFrame
@@ -2070,7 +2070,7 @@ L3176A:
         CMPA    #$16
         BNE     L31778
         BCLR    >PciFlags4,Z,#$80                        ; bit 7: PCI message $16 to send (PciStateSet2)
-        BCLR    >PciFlags3,Z,#$02                        ; bit 1: PCI spark status frame queued (PciSparkStatus, PciStateSet2)
+        BCLR    >PciFlags3,Z,#$02                        ; bit 1: PCI spark status frame queued (set by PciStateSet2; sent and cleared by PciTxStep)
         BRA     L317B2
 L31778:
         CMPA    #$35
@@ -2491,7 +2491,7 @@ L31B1E:
         LSRA
         STAA    $06,Y
 L31B42:
-        BCLR    >BusMsgFlags,Z,#$E0                      ; bit 7: bus EEPROM write: second kind stored (set by BusEepromWrite; sent and cleared by CcdTxEepromMsg, cleared by PciBuildMessage); bit 6: bus EEPROM write: first kind stored (BusEepromWrite); bit 5: bus message $12 request taken (CcdReceive, PciReceive)
+        BCLR    >BusMsgFlags,Z,#$E0                      ; bit 7: bus EEPROM write: second kind stored (set by BusEepromWrite; sent and cleared by BusMsg91Build, cleared by PciPitTick); bit 6: bus EEPROM write: first kind stored (BusEepromWrite); bit 5: bus message $12 request taken (CcdReceive, PciReceive)
         CLR     >BusMsg91Byte1,Z
         CLR     >BusMsg91Byte2,Z
 L31B4E:
@@ -2766,7 +2766,7 @@ L31DB2:
 ; Called from: Irq2Dispatch
 ;---------------------------------------------------------------------------------------------------
 Sub_31DB4:
-        BCLRW   >IoIrqEnable,Z,#$0800                    ; IoIrqEnable.3: bus timer interrupt enable (word bit 11; PciTimeoutRestart sets it)
+        BCLRW   >IoIrqEnable,Z,#$0800                    ; IoIrqEnable.3: bus timer interrupt enable (word bit 11; set with BSETW by Sub_31E2C, cleared with BCLRW by Sub_31DB4, IacResetLoop and O2HeaterMonitor)
         BCLR    >PciFlags,Z,#$40
         BCLR    >SystemFlags945,Z,#$01                   ; bit 0: PCI poll pending at the end of the QSPI transfer: Sub_31E2C sets it after it has enabled the bus timer interrupt (IoIrqEnable bit 11, PciFlags bit 6) and, with IoCtl13 bit 3, sent the QSPI frame at $10D2; QspiService clears it at the end of the transfer and calls Sub_31E2C again; Sub_31DB4 clears it (05293190AC: PCI frame timer running, PciTimeoutRestart)
         BRSET   >SystemFlags945,Z,#$80,L31E18            ; bit 7: QSPI transfer running (set by QspiSendFrame, cleared by QspiService)
@@ -2823,7 +2823,7 @@ Sub_31E2C:
         ANDP    #$FEFF
         BRCLR   >IoStatus0B,Z,#$08,L31E5A                ; bit 3: bus transmitter busy: CcdTransmit and the PCI transmit code skip BusTxStart while it is set
         BSET    >PciFlags,Z,#$40
-        BSETW   >IoIrqEnable,Z,#$0800                    ; IoIrqEnable.3: bus timer interrupt enable (word bit 11; PciTimeoutRestart sets it)
+        BSETW   >IoIrqEnable,Z,#$0800                    ; IoIrqEnable.3: bus timer interrupt enable (word bit 11; set with BSETW by Sub_31E2C, cleared with BCLRW by Sub_31DB4, IacResetLoop and O2HeaterMonitor)
         BRCLR   >IoCtl13,Z,#$08,L31E52
         LDAB    #$03
         TBYK
@@ -6576,7 +6576,7 @@ L35A04:
         RTS
 DiagWriteRamByte:
         LDAA    #$F1
-        BRCLR   >DiagRamFlags,Z,#$01,L35A38              ; bit 0: diagnostic RAM access unlocked (DiagRamAddrAllowed, DiagWriteRamByte)
+        BRCLR   >DiagRamFlags,Z,#$01,L35A38              ; bit 0: diagnostic RAM access unlocked: set by DiagRamSession2 (key accepted); read by DiagRamAddrAllowed, DiagRamSession1, SciSendByte and AsdRelayControl
         TZX
         LDX     #$8700
         LDAA    >DiagParam2,Z
@@ -7032,7 +7032,7 @@ L35E88:
         LDAB    >DiagParam2,Z
         TDE
         LDAA    #$F1
-        BRCLR   >DiagRamFlags,Z,#$01,L35EA8              ; bit 0: diagnostic RAM access unlocked (DiagRamAddrAllowed, DiagWriteRamByte)
+        BRCLR   >DiagRamFlags,Z,#$01,L35EA8              ; bit 0: diagnostic RAM access unlocked: set by DiagRamSession2 (key accepted); read by DiagRamAddrAllowed, DiagRamSession1, SciSendByte and AsdRelayControl
         LDAA    #$F0
         BCC     L35EA8
         LDAB    >DiagParam1,Z
@@ -7770,22 +7770,22 @@ DiagRamSession1:
         CMPB    #$01
         BNE     L365A2
         BSET    >DiagRamFlags,Z,#$80                     ; bit 7: RAM session of type 1 open (DiagRamSession1, parameter 1)
-        BCLR    >DiagRamFlags,Z,#$40                     ; bit 6: RAM session of type 2 open: seed sent (DiagRamSession1, DiagSeedSend)
+        BCLR    >DiagRamFlags,Z,#$40                     ; bit 6: RAM session of type 2 open: seed sent (DiagRamSession1 sets, clears and tests it; DiagRamSession2 reads it)
         BRA     L365BE
 L365A2:
         CMPB    #$02
         LBNE    L36638
-        BSET    >DiagRamFlags,Z,#$40                     ; bit 6: RAM session of type 2 open: seed sent (DiagRamSession1, DiagSeedSend)
+        BSET    >DiagRamFlags,Z,#$40                     ; bit 6: RAM session of type 2 open: seed sent (DiagRamSession1 sets, clears and tests it; DiagRamSession2 reads it)
         BCLR    >DiagRamFlags,Z,#$80                     ; bit 7: RAM session of type 1 open (DiagRamSession1, parameter 1)
         JSR     DiagSeedSend
         BRA     L365E4
 L365B6:
         CMPA    #$2B
         BNE     L36638
-        BCLR    >DiagRamFlags,Z,#$C0                     ; bit 7: RAM session of type 1 open (DiagRamSession1, parameter 1); bit 6: RAM session of type 2 open: seed sent (DiagRamSession1, DiagSeedSend)
+        BCLR    >DiagRamFlags,Z,#$C0                     ; bit 7: RAM session of type 1 open (DiagRamSession1, parameter 1); bit 6: RAM session of type 2 open: seed sent (DiagRamSession1 sets, clears and tests it; DiagRamSession2 reads it)
 L365BE:
         CLR     >DiagCommand,Z
-        BRCLR   >DiagRamFlags,Z,#$01,L365D0              ; bit 0: diagnostic RAM access unlocked (DiagRamAddrAllowed, DiagWriteRamByte)
+        BRCLR   >DiagRamFlags,Z,#$01,L365D0              ; bit 0: diagnostic RAM access unlocked: set by DiagRamSession2 (key accepted); read by DiagRamAddrAllowed, DiagRamSession1, SciSendByte and AsdRelayControl
         CLRD
         CLRW    >DiagRam9B7,Z
         BRA     L365E8
@@ -7822,7 +7822,7 @@ L36616:
         BCLR    >DiagRamFlags,Z,#$02                     ; bit 1: reply word pending (DiagRamSession1)
         LDD     >DiagRam9B9,Z
         ABA
-        BRCLR   >DiagRamFlags,Z,#$C0,L36632              ; bit 7: RAM session of type 1 open (DiagRamSession1, parameter 1); bit 6: RAM session of type 2 open: seed sent (DiagRamSession1, DiagSeedSend)
+        BRCLR   >DiagRamFlags,Z,#$C0,L36632              ; bit 7: RAM session of type 1 open (DiagRamSession1, parameter 1); bit 6: RAM session of type 2 open: seed sent (DiagRamSession1 sets, clears and tests it; DiagRamSession2 reads it)
         ADDA    #$36
         BRSET   >DiagRamFlags,Z,#$80,L36634              ; bit 7: RAM session of type 1 open (DiagRamSession1, parameter 1)
         ADDA    #$01
@@ -7853,7 +7853,7 @@ L3664E:
         BITA    #$30
         BNE     L366D6
         LDAA    #$02
-        BRSET   >DiagRamFlags,Z,#$40,L3666E              ; bit 6: RAM session of type 2 open: seed sent (DiagRamSession1, DiagSeedSend)
+        BRSET   >DiagRamFlags,Z,#$40,L3666E              ; bit 6: RAM session of type 2 open: seed sent (DiagRamSession1 sets, clears and tests it; DiagRamSession2 reads it)
         BRSET   >DiagRamFlags,Z,#$20,L366CE              ; bit 5: key accepted for session 1 (DiagRamSession2)
         BRA     L36674
 L3666E:
@@ -7880,8 +7880,8 @@ L3669A:
         LDAB    >DiagParam2,Z
         CPD     >DiagRam9B7,Z
         BNE     L366BC
-        BRSET   >DiagRamFlags,Z,#$40,L366B4              ; bit 6: RAM session of type 2 open: seed sent (DiagRamSession1, DiagSeedSend)
-        BSET    >DiagRamFlags,Z,#$21                     ; bit 5: key accepted for session 1 (DiagRamSession2); bit 0: diagnostic RAM access unlocked (DiagRamAddrAllowed, DiagWriteRamByte)
+        BRSET   >DiagRamFlags,Z,#$40,L366B4              ; bit 6: RAM session of type 2 open: seed sent (DiagRamSession1 sets, clears and tests it; DiagRamSession2 reads it)
+        BSET    >DiagRamFlags,Z,#$21                     ; bit 5: key accepted for session 1 (DiagRamSession2); bit 0: diagnostic RAM access unlocked: set by DiagRamSession2 (key accepted); read by DiagRamAddrAllowed, DiagRamSession1, SciSendByte and AsdRelayControl
         BRA     L366B8
 L366B4:
         BSET    >DiagRamFlags,Z,#$10                     ; bit 4: key accepted for session 2 (DiagRamSession2)
@@ -7980,7 +7980,7 @@ DiagRamAddrAllowed:
         LDD     E,Y
         ANDD    $6790,X
         BEQ     L367DC
-        BRCLR   >DiagRamFlags,Z,#$01,L367DC              ; bit 0: diagnostic RAM access unlocked (DiagRamAddrAllowed, DiagWriteRamByte)
+        BRCLR   >DiagRamFlags,Z,#$01,L367DC              ; bit 0: diagnostic RAM access unlocked: set by DiagRamSession2 (key accepted); read by DiagRamAddrAllowed, DiagRamSession1, SciSendByte and AsdRelayControl
         CLRA
 L367DC:
         PULM    K,Y,X,E,D
@@ -9423,7 +9423,7 @@ AsdRelayControl:
         BITA    #$30
         LBNE    L390FE
         LDAA    #$F1
-        BRCLR   >DiagRamFlags,Z,#$01,L390EE              ; bit 0: diagnostic RAM access unlocked (DiagRamAddrAllowed, DiagWriteRamByte)
+        BRCLR   >DiagRamFlags,Z,#$01,L390EE              ; bit 0: diagnostic RAM access unlocked: set by DiagRamSession2 (key accepted); read by DiagRamAddrAllowed, DiagRamSession1, SciSendByte and AsdRelayControl
         LDAA    >RefPeriod,Z
         CMPA    #$50
         BLS     L390EC

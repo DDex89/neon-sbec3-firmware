@@ -176,5 +176,87 @@
   "2": "cam/crank sync monitor on (CamCrankSyncMonitor)",
   "1": "fuel sender monitor on (FuelSenderMonitor)",
   "0": "O2 activity checks variant (O2NoActivityCold, O2DownEnable)"
+ },
+ "DiagRamFlags": {
+  "7": "RAM session of type 1 open (DiagRamSession1, parameter 1)",
+  "6": "RAM session of type 2 open: seed sent (DiagRamSession1 sets, clears and tests it; DiagRamSession2 reads it)",
+  "5": "key accepted for session 1 (DiagRamSession2)",
+  "4": "key accepted for session 2 (DiagRamSession2)",
+  "3": "reply byte 1 pending (DiagRamSession1)",
+  "2": "reply byte 2 pending (DiagRamSession1)",
+  "1": "reply word pending (DiagRamSession1)",
+  "0": "diagnostic RAM access unlocked: set by DiagRamSession2 (key accepted); read by DiagRamAddrAllowed, DiagRamSession1, SciSendByte and AsdRelayControl"
+ },
+ "SkimFlags": {
+  "5": "SKIM key message received (set by CcdReceive and PciReceive)",
+  "4": "SKIM key matches (CcdReceive, PciReceive)",
+  "3": "SKIM status message received",
+  "2": "SKIM present on the bus, probably",
+  "1": "SKIM state to be written to the EEPROM (SkimState)",
+  "0": "SKIM: key not valid / security request pending, probably (set by SkimState and CcdReceive, cleared on a good key)"
+ },
+ "MonStatusCatBank1": {
+  "7": "monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 0) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set",
+  "4": "P0420 fault seen (FaultStatusMap)"
+ },
+ "MonStatusCatBank2": {
+  "7": "monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 1) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set",
+  "4": "P0432 fault seen (FaultStatusMap)"
+ },
+ "MonStatusO2Resp1": {
+  "7": "monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 2) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set",
+  "4": "P0133 fault seen (FaultStatusMap)"
+ },
+ "MonStatusO2Resp2": {
+  "7": "monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 3) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set",
+  "4": "P0153 fault seen (FaultStatusMap)"
+ },
+ "MonStatusO2Sensor1": {
+  "7": "monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 7) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set",
+  "4": "P0135 fault seen (FaultStatusMap)"
+ },
+ "MonStatusO2Sensor2": {
+  "7": "monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 8) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set",
+  "4": "P0155 fault seen (FaultStatusMap)"
+ },
+ "MonStatusO2Sensor3": {
+  "7": "monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 9) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set",
+  "4": "P0141 fault seen (FaultStatusMap)"
+ },
+ "MonStatusO2Sensor4": {
+  "7": "monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 10) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set",
+  "4": "P0161 fault seen (FaultStatusMap)"
+ },
+ "MonStatusPurge": {
+  "7": "purge flow monitor not passed yet (cleared on a pass by PurgeFlowTest); monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 4) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set",
+  "6": "purge flow monitor complete this drive cycle",
+  "4": "P0441 fault seen (FaultStatusMap); ObdReadiness reads it",
+  "3": "purge flow monitor failed (PurgeFlowFailCount reached)",
+  "2": "purge flow test running: idle, closed loop, fan and A/C hold (PurgeFlowTest)",
+  "1": "read by ObdReadiness and PurgeFlowTest"
+ },
+ "MonStatusEgrFlow": {
+  "7": "monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 5) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set",
+  "4": "P0401 fault seen (FaultStatusMap)"
+ },
+ "MonStatusFuelSysTooLean1": {
+  "7": "monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 11) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set",
+  "4": "P0171 fault seen (FaultStatusMap)"
+ },
+ "MonStatusFuelSysTooLean2": {
+  "7": "monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 12) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set",
+  "4": "P0174 fault seen (FaultStatusMap)"
+ },
+ "MonStatusFuelSysTooRich1": {
+  "7": "monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 13) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set",
+  "4": "P0172 fault seen (FaultStatusMap)"
+ },
+ "MonStatusFuelSysTooRich2": {
+  "7": "monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 14) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set",
+  "4": "P0175 fault seen (FaultStatusMap)"
+ },
+ "MonStatusLdp": {
+  "7": "monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 6) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set",
+  "4": "P0442 fault seen (FaultStatusMap)"
  }
 }

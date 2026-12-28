@@ -58,7 +58,7 @@ AsdRelayControl:
         BITA    #$30
         LBNE    L10102
         LDAA    #$F1
-        BRCLR   >DiagRamFlags,Z,#$01,L100F2              ; bit 0: diagnostic RAM access unlocked (DiagRamAddrAllowed, DiagWriteRamByte)
+        BRCLR   >DiagRamFlags,Z,#$01,L100F2              ; bit 0: diagnostic RAM access unlocked: set by DiagRamSession2 (key accepted); read by DiagRamAddrAllowed, DiagRamSession1, SciSendByte and AsdRelayControl
         LDAA    >RefPeriod,Z
         CMPA    #$50
         BLS     L100F0
@@ -332,7 +332,7 @@ L1035C:
 L10364:
         BRCLR   <AcFlags,Z,#$08,L10382                   ; bit 3: A/C request from the bus (message bit 0 in CcdReceive)
 L10368:
-        BRSET   <AcFlags,Z,#$04,L10382                   ; bit 2: bus message bit 4 (CcdReceive / PciReceive), read by AcClutchControl and the purge test
+        BRSET   <AcFlags,Z,#$04,L10382                   ; bit 2: bus message bit 4 (CcdReceive), read by AcClutchControl and the purge test
         BRCLR   <MonStatusPurge,Z,#$04,L1037C            ; bit 2: purge flow test running: idle, closed loop, fan and A/C hold (PurgeFlowTest)
         BRCLR   >PurgeFlowTestFlags2,Z,#$04,L1037C       ; bit 2: AcFlags bit 6 (A/C off request) was set when the purge test started; PurgeFlowTest compares it, and AcClutchControl reads it
         BRCLR   >PurgeFlowTestFlags2,Z,#$08,L10382       ; bit 3: bus A/C message bit 4 clear during the purge test (AcFlags bit 2)
@@ -373,7 +373,7 @@ L103D8:
         BRA     L10408
 L103E2:
         LDAA    #$05
-        BRSET   >SensorFaultFlags,Z,#$10,L10408          ; bit 4: throttle sensor fault (ProcessThrottle, P0121 and the circuit codes)
+        BRSET   >SensorFaultFlags,Z,#$10,L10408          ; bit 4: throttle sensor fault (ThrottleInputs sets and clears it; P0121 and the circuit codes); read by the A/C, EGR, fuel cut, idle, purge, speed control and TCC code
         BRSET   >FaultSet05,Z,#$08,L10408                ; bit 3: P0500
         BRSET   >ThrottleState,Z,#$80,L10408             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         LDE     >VehicleSpeedRaw,Z
@@ -449,7 +449,7 @@ L104A8:
         BRCLR   >FaultSet02,Z,#$C0,L104B2                ; bit 7: P0118; bit 6: P0117
         LBRA    L105BA
 L104B2:
-        BRSET   >SensorFaultFlags,Z,#$10,L105BA          ; bit 4: throttle sensor fault (ProcessThrottle, P0121 and the circuit codes)
+        BRSET   >SensorFaultFlags,Z,#$10,L105BA          ; bit 4: throttle sensor fault (ThrottleInputs sets and clears it; P0121 and the circuit codes); read by the A/C, EGR, fuel cut, idle, purge, speed control and TCC code
         BRSET   >FaultSet05,Z,#$08,L105BA                ; bit 3: P0500
         BRSET   >IdleAcFlags,Z,#$04,L104CE               ; bit 2: A/C idle state bit (IdleTargetControl, AcCutLogic)
         LDAA    $0517
@@ -689,12 +689,12 @@ L10792:
         LBCC    L1086E
         BCLR    <EgrFlags,Z,#$10                         ; bit 4: coolant above EgrCoolantOn (off again below EgrCoolantOff)
 L1079E:
-        BRSET   >ThrottleState,Z,#$40,L1086E             ; bit 6: wide-open throttle (DetectWot)
+        BRSET   >ThrottleState,Z,#$40,L1086E             ; bit 6: wide-open throttle (ThrottleInputs sets and clears it); read by the fuel, spark, idle, EGR, purge and O2 code
         BRCLR   >ThrottleState,Z,#$80,L1086E             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         LDAA    <EngineRpm,Z
         LDX     #EgrMapMinRpm
         JSR     Lookup2D
-        BRCLR   >EgrFlags,Z,#$01,L107C2                  ; bit 0: EGR conditions not met (EgrEnable, EgrControl)
+        BRCLR   >EgrFlags,Z,#$01,L107C2                  ; bit 0: EGR conditions not met (EgrEnable sets, clears and tests it); EgrFlowMonitor reads it
         ADDA    >EgrMapHyst
         BCC     L107C2
         LDAA    #$FF
@@ -702,7 +702,7 @@ L107C2:
         CMPA    >Map,Z
         LBCC    L1086E
         LDAA    >ManifoldVacuum,Z
-        BRCLR   >EgrFlags,Z,#$01,L107DC                  ; bit 0: EGR conditions not met (EgrEnable, EgrControl)
+        BRCLR   >EgrFlags,Z,#$01,L107DC                  ; bit 0: EGR conditions not met (EgrEnable sets, clears and tests it); EgrFlowMonitor reads it
         SUBA    >EgrVacuumHyst
         BCC     L107DC
         CLRA
@@ -710,7 +710,7 @@ L107DC:
         CMPA    >EgrVacuumMin
         LBLS    L1086E
         LDAA    <VehicleSpeed,Z
-        BRSET   >EgrFlags,Z,#$01,L107FC                  ; bit 0: EGR conditions not met (EgrEnable, EgrControl)
+        BRSET   >EgrFlags,Z,#$01,L107FC                  ; bit 0: EGR conditions not met (EgrEnable sets, clears and tests it); EgrFlowMonitor reads it
         LDX     #EgrThrottleMax
         JSR     Lookup2D
         CMPA    >ThrottleAboveClosed,Z
@@ -722,7 +722,7 @@ L107FC:
         CMPA    >ThrottleAboveClosed,Z
         BCC     L1086E
 L1080A:
-        BCLR    <EgrFlags,Z,#$01                         ; bit 0: EGR conditions not met (EgrEnable, EgrControl)
+        BCLR    <EgrFlags,Z,#$01                         ; bit 0: EGR conditions not met (EgrEnable sets, clears and tests it); EgrFlowMonitor reads it
         BRSET   >EgrMonFlags,Z,#$04,L10890               ; bit 2: EGR flow test phase running; EGR, closed loop and purge wait (EgrFlowMonitor)
         BRSET   >EgrMonFlags,Z,#$02,L10848               ; bit 1: EGR flow test conditions met, test started (EgrFlowMonitor)
         BCLR    <EgrFlags,Z,#$20                         ; bit 5: EGR held off by a stored EGR-related fault (FaultMem04 bit 6 or FaultMem03 bit 1)
@@ -749,7 +749,7 @@ L10866:
         BSET    >ControlFlags944,Z,#$04                  ; bit 2: EGR on when set (EgrEnable): the driver output (QSPI driver bit, active low) is then off, so the EGR solenoid is de-energized and passes vacuum to the EGR valve, probably; cleared with the engine stopped, before EgrOnDelay and on the EGR faults
         JMP     L10894
 L1086E:
-        BSET    <EgrFlags,Z,#$01                         ; bit 0: EGR conditions not met (EgrEnable, EgrControl)
+        BSET    <EgrFlags,Z,#$01                         ; bit 0: EGR conditions not met (EgrEnable sets, clears and tests it); EgrFlowMonitor reads it
 L10872:
         BRCLR   >ControlFlags944,Z,#$04,L1087C           ; bit 2: EGR on when set (EgrEnable): the driver output (QSPI driver bit, active low) is then off, so the EGR solenoid is de-energized and passes vacuum to the EGR valve, probably; cleared with the engine stopped, before EgrOnDelay and on the EGR faults
         CLR     >EgrOnTimer,Z
@@ -811,12 +811,12 @@ FanControl:
         TAB
         EORB    #$30
         BNE     L108F0
-        BCLR    >ControlFlags944,Z,#$18                  ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test; bit 3: second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted
+        BCLR    >ControlFlags944,Z,#$18                  ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl sets, clears and tests it; the output tests (ActuatorTestMain, OutputTestLdp, OutputTestRelay) drive it too; CcdA4StatusBytes and PurgeFlowTest read it; bit 3: second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted
         LBRA    L10B20
 L108F0:
         BITA    #$20
         BEQ     L10900
-        BCLR    >ControlFlags944,Z,#$10                  ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test
+        BCLR    >ControlFlags944,Z,#$10                  ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl sets, clears and tests it; the output tests (ActuatorTestMain, OutputTestLdp, OutputTestRelay) drive it too; CcdA4StatusBytes and PurgeFlowTest read it
         BSET    >ControlFlags944,Z,#$08                  ; bit 3: second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted
         LBRA    L10B20
 L10900:
@@ -825,11 +825,11 @@ L10900:
         BRCLR   <SensorFaultFlags,Z,#$80,L10922          ; bit 7: coolant sensor fault (P0117, P0118 or P0125 set): coolant default in use
         BRSET   >Options032D,#$20,L1091A                 ; bit 5: fan relay variant (FanControl, output tests)
 L1090E:
-        BSET    >ControlFlags944,Z,#$10                  ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test
+        BSET    >ControlFlags944,Z,#$10                  ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl sets, clears and tests it; the output tests (ActuatorTestMain, OutputTestLdp, OutputTestRelay) drive it too; CcdA4StatusBytes and PurgeFlowTest read it
         BCLR    >ControlFlags944,Z,#$08                  ; bit 3: second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted
         LBRA    L10B20
 L1091A:
-        BCLR    >ControlFlags944,Z,#$18                  ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test; bit 3: second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted
+        BCLR    >ControlFlags944,Z,#$18                  ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl sets, clears and tests it; the output tests (ActuatorTestMain, OutputTestLdp, OutputTestRelay) drive it too; CcdA4StatusBytes and PurgeFlowTest read it; bit 3: second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted
         LBRA    L10B20
 L10922:
         JSR     FanIdleState
@@ -936,7 +936,7 @@ L10A30:
         BCLR    >FanFlags,Z,#$04                         ; bit 2: vehicle speed below FanWarmupSpeedMax (FanWarmupState)
         LBRA    L10AC6
 L10A38:
-        BRSET   >ControlFlags944,Z,#$10,L10A5A           ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test
+        BRSET   >ControlFlags944,Z,#$10,L10A5A           ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl sets, clears and tests it; the output tests (ActuatorTestMain, OutputTestLdp, OutputTestRelay) drive it too; CcdA4StatusBytes and PurgeFlowTest read it
         BCLR    >FanFlags,Z,#$04                         ; bit 2: vehicle speed below FanWarmupSpeedMax (FanWarmupState)
         LDY     $06,X
         CMPA    $00,Y
@@ -959,7 +959,7 @@ L10A7A:
         LDAB    >FanStageTimer,Z
         CMPB    >FanStageDelay
         BCC     L10AB6
-        BCLR    >ControlFlags944,Z,#$10                  ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test
+        BCLR    >ControlFlags944,Z,#$10                  ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl sets, clears and tests it; the output tests (ActuatorTestMain, OutputTestLdp, OutputTestRelay) drive it too; CcdA4StatusBytes and PurgeFlowTest read it
         CMPB    >FanStageDelay2
         BCS     L10AB0
         LDAA    #$02
@@ -979,13 +979,13 @@ L10AB0:
 L10AB6:
         BCLR    >ControlFlags944,Z,#$08                  ; bit 3: second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted
         BRSET   >Options032D,#$20,L10B20                 ; bit 5: fan relay variant (FanControl, output tests)
-        BSET    >ControlFlags944,Z,#$10                  ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test
+        BSET    >ControlFlags944,Z,#$10                  ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl sets, clears and tests it; the output tests (ActuatorTestMain, OutputTestLdp, OutputTestRelay) drive it too; CcdA4StatusBytes and PurgeFlowTest read it
         BRA     L10B20
 L10AC6:
         LDAB    #$01
         CMPB    >FanState,Z
         BHI     L10AD8
-        BCLR    >ControlFlags944,Z,#$10                  ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test
+        BCLR    >ControlFlags944,Z,#$10                  ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl sets, clears and tests it; the output tests (ActuatorTestMain, OutputTestLdp, OutputTestRelay) drive it too; CcdA4StatusBytes and PurgeFlowTest read it
         BSET    >ControlFlags944,Z,#$08                  ; bit 3: second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted
         BRA     L10AE4
 L10AD8:
@@ -1010,7 +1010,7 @@ L10AEE:
         CMPB    #$14
         BEQ     L10B20
         CLR     >FanStageTimer,Z
-        BSET    >ControlFlags944,Z,#$18                  ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test; bit 3: second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted
+        BSET    >ControlFlags944,Z,#$18                  ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl sets, clears and tests it; the output tests (ActuatorTestMain, OutputTestLdp, OutputTestRelay) drive it too; CcdA4StatusBytes and PurgeFlowTest read it; bit 3: second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted
         LDAA    >FanState,Z
         STAA    >IacShiftMode,Z
         CLR     >FanState,Z
@@ -2129,18 +2129,18 @@ L1167C:
 ; BusRpmHoldTimer).
 ;---------------------------------------------------------------------------------------------------
 BusRpmHold:
-        BRSET   >IacAcFlags,Z,#$02,L1168A                ; bit 1: used only by BusRpmHold, which sets, clears and tests it (RpmIdleFilter of 05293190AC is not in this family)
+        BRSET   >IacAcFlags,Z,#$02,L1168A                ; bit 1: used only by BusRpmHold, which sets, clears and tests it
         TST     >IacAcBusTimer,Z
         BEQ     L11696
 L1168A:
         BRCLR   >BusFlags9CE,Z,#$40,L11696
-        BSET    >IacAcFlags,Z,#$02                       ; bit 1: used only by BusRpmHold, which sets, clears and tests it (RpmIdleFilter of 05293190AC is not in this family)
+        BSET    >IacAcFlags,Z,#$02                       ; bit 1: used only by BusRpmHold, which sets, clears and tests it
         BRA     L1169A
 L11696:
-        BCLR    >IacAcFlags,Z,#$02                       ; bit 1: used only by BusRpmHold, which sets, clears and tests it (RpmIdleFilter of 05293190AC is not in this family)
+        BCLR    >IacAcFlags,Z,#$02                       ; bit 1: used only by BusRpmHold, which sets, clears and tests it
 L1169A:
         LDAA    #$AA
-        BRSET   >IacAcFlags,Z,#$02,L116B2                ; bit 1: used only by BusRpmHold, which sets, clears and tests it (RpmIdleFilter of 05293190AC is not in this family)
+        BRSET   >IacAcFlags,Z,#$02,L116B2                ; bit 1: used only by BusRpmHold, which sets, clears and tests it
         CLRA
         BRCLR   >BusFlags9CE,Z,#$C0,L116B2
         LDAA    >BusRpmHoldTimer,Z
@@ -2219,8 +2219,8 @@ CcdReceive:
         BRSET   >IoStatus0B,Z,#$08,L11842                ; bit 3: bus transmitter busy: CcdTransmit and the PCI transmit code skip BusTxStart while it is set
         BSET    >CcdBusFlags,Z,#$80                      ; bit 7: bus ready for the next message (CcdReceive, Irq4BusHandler, Irq2BusHandler)
 L11842:
-        BRSET   >SecurityFlags,Z,#$10,L11852             ; bit 4: security timer expired (SecurityState)
-        BRCLR   >SecurityFlags,Z,#$40,L11852             ; bit 6: security/SKIM message received recently (CcdReceive, PciReceive; cleared by SkimState)
+        BRSET   >SecurityFlags,Z,#$10,L11852             ; bit 4: security timer expired (set by SecurityExchange and SecurityTimeoutStore; CcdReceive and SecurityExchange test it)
+        BRCLR   >SecurityFlags,Z,#$40,L11852             ; bit 6: security/SKIM message received recently (CcdReceive sets it, SecurityExchange clears it; both test it)
         LBSR    SecurityTimeoutStore
 L11852:
         TZY
@@ -2250,7 +2250,7 @@ L1188A:
         BSET    >SecurityFlags,Z,#$04                    ; bit 2: security exchange step 1 (CcdReceive)
         BRA     L118AA
 L118A0:
-        BSET    >SecurityFlags,Z,#$80                    ; bit 7: security message of the first kind received (CcdReceive); SkimState reads it
+        BSET    >SecurityFlags,Z,#$80                    ; bit 7: security message of the first kind received (CcdReceive); SecurityExchange reads it
         BRA     L118AE
 L118A6:
         CLR     >SecurityMsgTimer,Z
@@ -2258,7 +2258,7 @@ L118AA:
         BCLR    >BusMsgFlags,Z,#$02                      ; bit 1: bus security exchange step (SecurityExchange; also cleared by CcdReceive): set when the received security byte is taken (SecurityFlags bit 7, or a value from $C9), cleared when an exchange starts and on each SecurityMsgTimer step; tested before the next step
 L118AE:
         CLR     >BusTimeout1,Z
-        BSET    >SecurityFlags,Z,#$41                    ; bit 6: security/SKIM message received recently (CcdReceive, PciReceive; cleared by SkimState); bit 0: security status to be sent (CcdReceive, SecurityStatusCalc)
+        BSET    >SecurityFlags,Z,#$41                    ; bit 6: security/SKIM message received recently (CcdReceive sets it, SecurityExchange clears it; both test it); bit 0: security status to be sent (set by CcdReceive; CcdA4StatusBytes sends and clears it)
         LBRA    L11A98
 L118BA:
         CMPA    #$91
@@ -2290,10 +2290,10 @@ L118FE:
 L11902:
         BITB    #$10
         BEQ     L1190E
-        BSET    <AcFlags,Z,#$04                          ; bit 2: bus message bit 4 (CcdReceive / PciReceive), read by AcClutchControl and the purge test
+        BSET    <AcFlags,Z,#$04                          ; bit 2: bus message bit 4 (CcdReceive), read by AcClutchControl and the purge test
         LBRA    L11A98
 L1190E:
-        BCLR    <AcFlags,Z,#$04                          ; bit 2: bus message bit 4 (CcdReceive / PciReceive), read by AcClutchControl and the purge test
+        BCLR    <AcFlags,Z,#$04                          ; bit 2: bus message bit 4 (CcdReceive), read by AcClutchControl and the purge test
         LBRA    L11A98
 L11916:
         CMPA    #$A1
@@ -2306,10 +2306,10 @@ L11916:
         LDAB    $02,Y
         BITB    #$20
         BEQ     L11938
-        BSET    >IacAcFlags,Z,#$04                       ; bit 2: bus message bit 5 (CcdReceive, PciReceive), read by IdleTargetControl
+        BSET    >IacAcFlags,Z,#$04                       ; bit 2: bus message bit 5 (CcdReceive), read by IdleTargetControl
         BRA     L1193C
 L11938:
-        BCLR    >IacAcFlags,Z,#$04                       ; bit 2: bus message bit 5 (CcdReceive, PciReceive), read by IdleTargetControl
+        BCLR    >IacAcFlags,Z,#$04                       ; bit 2: bus message bit 5 (CcdReceive), read by IdleTargetControl
 L1193C:
         BITB    #$18
         LBEQ    L11A98
@@ -2320,7 +2320,7 @@ L1193C:
         BCLR    <DriveFlags,Z,#$80                       ; bit 7: drive engagement handling in progress (GearStateUpdate), probably
         LBRA    L11A98
 L11958:
-        BSET    >GearStateFlags,Z,#$28                   ; bit 5: bus gear message: not in drive (CcdReceive); bit 3: gear message received from the bus (CcdReceive, PciReceive)
+        BSET    >GearStateFlags,Z,#$28                   ; bit 5: bus gear message: not in drive (CcdReceive); bit 3: gear message received from the bus (CcdReceive); GearStateUpdate reads it
         CLR     >ShiftIdleDelay,Z
         LBRA    L11A98
 L11964:
@@ -2363,19 +2363,19 @@ L119BA:
         LDAA    >EngineOffTimeStart,Z
         CMPA    >EngineOffTimeMin
         LBCC    L11A98
-        BRSET   >FuelModeFlags2,Z,#$01,L11A98            ; bit 0: engine-off time received from the bus (CcdReceive, PciReceive)
+        BRSET   >FuelModeFlags2,Z,#$01,L11A98            ; bit 0: engine-off time received from the bus (CcdReceive)
         ADDA    <EngineOffTime,Z
         BCC     L119DE
         LDAA    #$FF
 L119DE:
         STAA    <EngineOffTime,Z
-        BSET    <FuelModeFlags2,Z,#$01                   ; bit 0: engine-off time received from the bus (CcdReceive, PciReceive)
+        BSET    <FuelModeFlags2,Z,#$01                   ; bit 0: engine-off time received from the bus (CcdReceive)
         LBRA    L11A98
 L119E8:
         CMPA    #$95
         BNE     L11A14
         BRSET   >Options032A,#$10,L11A98                 ; bit 4: fuel level from the bus instead of the sender, probably
-        BSET    >FuelLevelFlags2,Z,#$01                  ; bit 0: fuel level received from the bus (CcdReceive message $95, PciReceive; calibration bit $0331.4)
+        BSET    >FuelLevelFlags2,Z,#$01                  ; bit 0: fuel level received from the bus (CcdReceive message $95; calibration bit $0331.4); FuelLevelProcess clears and tests it, MonTaskB reads it
         LDD     $01,Y
         STAA    >FuelSenderScaled,Z
         BRSET   >FaultSet13,Z,#$40,L11A98                ; bit 6: fault row $96, no P-code
@@ -2502,7 +2502,7 @@ SecurityTimeoutStore:
         LDAA    >SecurityStatus,Z
         BRCLR   >Options032E,#$02,L11B78                 ; bit 1: security variant: the security timeout is stored and reported (SecurityTimeoutStore, CcdA4StatusBytes)
         BSET    >SecurityTimeoutFlags,Z,#$01
-        BSET    >SecurityFlags,Z,#$10                    ; bit 4: security timer expired (SecurityState)
+        BSET    >SecurityFlags,Z,#$10                    ; bit 4: security timer expired (set by SecurityExchange and SecurityTimeoutStore; CcdReceive and SecurityExchange test it)
         BRSET   >SecurityStatus,Z,#$FC,L11B72
         TAB
         ANDB    #$03
@@ -2527,7 +2527,7 @@ L11B86:
         PULM    CCR
         BRA     L11B8E
 L11B8A:
-        BSET    >SecurityFlags,Z,#$10                    ; bit 4: security timer expired (SecurityState)
+        BSET    >SecurityFlags,Z,#$10                    ; bit 4: security timer expired (set by SecurityExchange and SecurityTimeoutStore; CcdReceive and SecurityExchange test it)
 L11B8E:
         RTS
 
@@ -2550,12 +2550,12 @@ L11BAE:
         STAB    >SecurityMsgTimer,Z
         LDAA    >SecurityStatus,Z
         BRCLR   >SecurityFlags,Z,#$0C,L11C0E             ; bit 3: security exchange step 2 (CcdReceive); bit 2: security exchange step 1 (CcdReceive)
-        BRCLR   >SecurityFlags,Z,#$40,L11BDA             ; bit 6: security/SKIM message received recently (CcdReceive, PciReceive; cleared by SkimState)
+        BRCLR   >SecurityFlags,Z,#$40,L11BDA             ; bit 6: security/SKIM message received recently (CcdReceive sets it, SecurityExchange clears it; both test it)
         BRSET   >SecurityFlags,Z,#$04,L11C18             ; bit 2: security exchange step 1 (CcdReceive)
-        BRSET   >SecurityFlags,Z,#$80,L11BD6             ; bit 7: security message of the first kind received (CcdReceive); SkimState reads it
+        BRSET   >SecurityFlags,Z,#$80,L11BD6             ; bit 7: security message of the first kind received (CcdReceive); SecurityExchange reads it
         CMPB    #$C9
         BCS     L11BE2
-        BCLR    >SecurityFlags,Z,#$40                    ; bit 6: security/SKIM message received recently (CcdReceive, PciReceive; cleared by SkimState)
+        BCLR    >SecurityFlags,Z,#$40                    ; bit 6: security/SKIM message received recently (CcdReceive sets it, SecurityExchange clears it; both test it)
 L11BD6:
         BSET    >BusMsgFlags,Z,#$02                      ; bit 1: bus security exchange step (SecurityExchange; also cleared by CcdReceive): set when the received security byte is taken (SecurityFlags bit 7, or a value from $C9), cleared when an exchange starts and on each SecurityMsgTimer step; tested before the next step
 L11BDA:
@@ -2587,7 +2587,7 @@ L11C0E:
 L11C18:
         CMPB    #$14
         BCS     L11C54
-        BSET    >SecurityFlags,Z,#$20                    ; bit 5: SKIM state count past $14: engine start blocked, probably (StarterCut, CrankFuel, EventCorrections read it)
+        BSET    >SecurityFlags,Z,#$20                    ; bit 5: SKIM state count past $14: engine start blocked, probably (SecurityExchange sets and clears it; EventCorrections reads it)
         BRA     L11C54
 L11C22:
         BRCLR   >SecurityTimeoutFlags,Z,#$01,L11C3C
@@ -2599,13 +2599,13 @@ L11C22:
         ANDA    #$03
         BRA     L11BE8
 L11C3C:
-        BRSET   >SecurityFlags,Z,#$10,L11C50             ; bit 4: security timer expired (SecurityState)
+        BRSET   >SecurityFlags,Z,#$10,L11C50             ; bit 4: security timer expired (set by SecurityExchange and SecurityTimeoutStore; CcdReceive and SecurityExchange test it)
         BCLR    >BusMsgFlags,Z,#$02                      ; bit 1: bus security exchange step (SecurityExchange; also cleared by CcdReceive): set when the received security byte is taken (SecurityFlags bit 7, or a value from $C9), cleared when an exchange starts and on each SecurityMsgTimer step; tested before the next step
         INC     >SecurityMsgTimer,Z
         BPL     L11C50
-        BSET    >SecurityFlags,Z,#$10                    ; bit 4: security timer expired (SecurityState)
+        BSET    >SecurityFlags,Z,#$10                    ; bit 4: security timer expired (set by SecurityExchange and SecurityTimeoutStore; CcdReceive and SecurityExchange test it)
 L11C50:
-        BCLR    >SecurityFlags,Z,#$20                    ; bit 5: SKIM state count past $14: engine start blocked, probably (StarterCut, CrankFuel, EventCorrections read it)
+        BCLR    >SecurityFlags,Z,#$20                    ; bit 5: SKIM state count past $14: engine start blocked, probably (SecurityExchange sets and clears it; EventCorrections reads it)
 L11C54:
         RTS
 
@@ -3011,7 +3011,7 @@ L1200E:
         LDX     #$463B
         JSR     CollectBits
         BRCLR   >Options0326,#$08,L12026                 ; bit 3: board variant (CcdA4StatusBytes, FanControl, PnSwitchMonitor, QspiOutputStatus)
-        BRSET   >ControlFlags944,Z,#$10,L12026           ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test
+        BRSET   >ControlFlags944,Z,#$10,L12026           ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl sets, clears and tests it; the output tests (ActuatorTestMain, OutputTestLdp, OutputTestRelay) drive it too; CcdA4StatusBytes and PurgeFlowTest read it
         ORAB    #$10
 L12026:
         BRCLR   >EquipmentFlags,Z,#$40,L1204A            ; bit 6: speed control fitted (EquipmentDetect, EquipmentProbe)
@@ -3053,8 +3053,8 @@ L1208C:
         BRSET   >SecurityStatus,Z,#$01,L12094
         ORAB    #$02
 L12094:
-        BRCLR   >SecurityFlags,Z,#$01,L120A0             ; bit 0: security status to be sent (CcdReceive, SecurityStatusCalc)
-        BCLR    >SecurityFlags,Z,#$01                    ; bit 0: security status to be sent (CcdReceive, SecurityStatusCalc)
+        BRCLR   >SecurityFlags,Z,#$01,L120A0             ; bit 0: security status to be sent (set by CcdReceive; CcdA4StatusBytes sends and clears it)
+        BCLR    >SecurityFlags,Z,#$01                    ; bit 0: security status to be sent (set by CcdReceive; CcdA4StatusBytes sends and clears it)
         ORAB    #$01
 L120A0:
         RTS
@@ -3483,7 +3483,7 @@ L1246A:
         LDAB    #$0F
         BRSET   >FaultSet0B,Z,#$04,L1248A                ; bit 2: fault row $52, no P-code
         LDAB    #$0E
-        BRSET   >SensorFaultFlags,Z,#$10,L1248A          ; bit 4: throttle sensor fault (ProcessThrottle, P0121 and the circuit codes)
+        BRSET   >SensorFaultFlags,Z,#$10,L1248A          ; bit 4: throttle sensor fault (ThrottleInputs sets and clears it; P0121 and the circuit codes); read by the A/C, EGR, fuel cut, idle, purge, speed control and TCC code
         BRA     L124E4
 L1248A:
         JSR     Nibble402Add
@@ -4474,7 +4474,7 @@ L12E50:
         AIS     #$04
         STD     >SpeedCtlThrottleAvg,Z
         BRCLR   >SwitchInputs2,Z,#$10,L12ED4             ; bit 4: speed control on/off switch (speed control code, lamp state, EquipmentDetect)
-        BRSET   >SensorFaultFlags,Z,#$10,L12ED4          ; bit 4: throttle sensor fault (ProcessThrottle, P0121 and the circuit codes)
+        BRSET   >SensorFaultFlags,Z,#$10,L12ED4          ; bit 4: throttle sensor fault (ThrottleInputs sets and clears it; P0121 and the circuit codes); read by the A/C, EGR, fuel cut, idle, purge, speed control and TCC code
         LDD     <EngineRpm,Z
         CPD     >SpeedCtlRpmJumpMinRpm
         BCS     L12ED4
@@ -4878,13 +4878,13 @@ L13298:
         CMPA    #$40
         BCC     L132DE
 L132B4:
-        BRSET   >StartFlags,Z,#$03,L132C8                ; bit 1: air temperature sensor reading out of range at start (ProcessAirTemp); bit 0: air temperature sensor reading out of range at start, second kind (ProcessAirTemp)
+        BRSET   >StartFlags,Z,#$03,L132C8                ; bit 1: cleared and tested by ProcessCoolantTemp, which also writes the whole byte (05293190AC: air temperature sensor reading out of range at start, ProcessAirTemp); bit 0: cleared and tested by ProcessCoolantTemp, which also writes the whole byte (05293190AC: air temperature sensor reading out of range at start, second kind, ProcessAirTemp)
         LDAB    >StartFlags,Z
         ADDB    #$01
         STAB    >StartFlags,Z
         LBRA    L13356
 L132C8:
-        BCLR    >StartFlags,Z,#$03                       ; bit 1: air temperature sensor reading out of range at start (ProcessAirTemp); bit 0: air temperature sensor reading out of range at start, second kind (ProcessAirTemp)
+        BCLR    >StartFlags,Z,#$03                       ; bit 1: cleared and tested by ProcessCoolantTemp, which also writes the whole byte (05293190AC: air temperature sensor reading out of range at start, ProcessAirTemp); bit 0: cleared and tested by ProcessCoolantTemp, which also writes the whole byte (05293190AC: air temperature sensor reading out of range at start, second kind, ProcessAirTemp)
         LDD     >IoCtl12,Z
         EORD    #$1000
         STD     >IoCtl12,Z
@@ -4893,7 +4893,7 @@ L132DA:
         CMPA    #$DC
         BCC     L132B4
 L132DE:
-        BCLR    >StartFlags,Z,#$03                       ; bit 1: air temperature sensor reading out of range at start (ProcessAirTemp); bit 0: air temperature sensor reading out of range at start, second kind (ProcessAirTemp)
+        BCLR    >StartFlags,Z,#$03                       ; bit 1: cleared and tested by ProcessCoolantTemp, which also writes the whole byte (05293190AC: air temperature sensor reading out of range at start, ProcessAirTemp); bit 0: cleared and tested by ProcessCoolantTemp, which also writes the whole byte (05293190AC: air temperature sensor reading out of range at start, second kind, ProcessAirTemp)
         LDY     #$3AA3
         CMPA    >AirTempRawHigh
         BHI     L1332E
@@ -5019,7 +5019,7 @@ L133EC:
 FuelLevelProcess:
         BRSET   >Options032A,#$10,L13406                 ; bit 4: fuel level from the bus instead of the sender, probably
         BRSET   >FaultSet0D,Z,#$02,L13444                ; bit 1: P1695
-        BRSET   >FuelLevelFlags2,Z,#$01,L1343E           ; bit 0: fuel level received from the bus (CcdReceive message $95, PciReceive; calibration bit $0331.4)
+        BRSET   >FuelLevelFlags2,Z,#$01,L1343E           ; bit 0: fuel level received from the bus (CcdReceive message $95; calibration bit $0331.4); FuelLevelProcess clears and tests it, MonTaskB reads it
         JMP     L134BC
 L13406:
         LDAA    <BatteryVolts2,Z
@@ -5072,9 +5072,9 @@ L13480:
         BRCLR   >EngineStateFlags,Z,#$80,L134BC          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
         LDAA    >FuelLevel6C6,Z
         BRSET   >Options032A,#$10,L134A6                 ; bit 4: fuel level from the bus instead of the sender, probably
-        BRCLR   >FuelLevelFlags2,Z,#$01,L134BC           ; bit 0: fuel level received from the bus (CcdReceive message $95, PciReceive; calibration bit $0331.4)
+        BRCLR   >FuelLevelFlags2,Z,#$01,L134BC           ; bit 0: fuel level received from the bus (CcdReceive message $95; calibration bit $0331.4); FuelLevelProcess clears and tests it, MonTaskB reads it
         BRCLR   >FaultSet0D,Z,#$02,L134A6                ; bit 1: P1695
-        BCLR    >FuelLevelFlags2,Z,#$03                  ; bit 1: bus fuel level counted (FuelLevelProcess); bit 0: fuel level received from the bus (CcdReceive message $95, PciReceive; calibration bit $0331.4)
+        BCLR    >FuelLevelFlags2,Z,#$03                  ; bit 1: bus fuel level counted (FuelLevelProcess); bit 0: fuel level received from the bus (CcdReceive message $95; calibration bit $0331.4); FuelLevelProcess clears and tests it, MonTaskB reads it
         CLR     >FuelLevel6C6,Z
         BRA     L134BC
 L134A6:
@@ -5560,7 +5560,7 @@ L1396C:
         LBLS    L13A24
 L13974:
         BRSET   >GearStateFlags,Z,#$80,L13986            ; bit 7: gear engaged and shift idle delay done (GearStateUpdate)
-        BRCLR   >GearStateFlags,Z,#$08,L13986            ; bit 3: gear message received from the bus (CcdReceive, PciReceive)
+        BRCLR   >GearStateFlags,Z,#$08,L13986            ; bit 3: gear message received from the bus (CcdReceive); GearStateUpdate reads it
         BRSET   >GearStateFlags,Z,#$40,L13A5E            ; bit 6: start: no gear message from the bus yet (set at start by IacResetHold, cleared by GearStateUpdate or a bus timeout)
 L13986:
         BRSET   >IdleFlags3,Z,#$08,L13A24                ; bit 3: SegmentRpm below the gear-step rpm (IdleTargetControl, GearStateUpdate)
@@ -5659,7 +5659,7 @@ L13A7A:
         BRCLR   >FaultSet02,Z,#$08,L13A90                ; bit 3: P0123
         JSR     ReportPass
 L13A90:
-        BRSET   >SensorFaultFlags,Z,#$10,L13B16          ; bit 4: throttle sensor fault (ProcessThrottle, P0121 and the circuit codes)
+        BRSET   >SensorFaultFlags,Z,#$10,L13B16          ; bit 4: throttle sensor fault (ThrottleInputs sets and clears it; P0121 and the circuit codes); read by the A/C, EGR, fuel cut, idle, purge, speed control and TCC code
         BRCLR   >MainLoopPhaseMask,Z,#$04,L13AFA         ; bit 2: one pass in 8 (about 100 ms)
         BRSET   >SensorFaultFlags,Z,#$20,L13AFA          ; bit 5: MAP sensor fault (P0106, P0107, P0108 or P1297 set): limp MAP in use
         BRCLR   >EngineStateFlags,Z,#$80,L13AFA          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
@@ -5725,15 +5725,15 @@ L13B36:
 L13B42:
         LDAB    #$D0
 L13B44:
-        BRCLR   <ThrottleState,Z,#$40,L13B4C             ; bit 6: wide-open throttle (DetectWot)
+        BRCLR   <ThrottleState,Z,#$40,L13B4C             ; bit 6: wide-open throttle (ThrottleInputs sets and clears it); read by the fuel, spark, idle, EGR, purge and O2 code
         SUBB    $0C11
 L13B4C:
         CBA
         BLS     L13B56
-        BSET    <ThrottleState,Z,#$40                    ; bit 6: wide-open throttle (DetectWot)
+        BSET    <ThrottleState,Z,#$40                    ; bit 6: wide-open throttle (ThrottleInputs sets and clears it); read by the fuel, spark, idle, EGR, purge and O2 code
         BRA     L13B5A
 L13B56:
-        BCLR    <ThrottleState,Z,#$40                    ; bit 6: wide-open throttle (DetectWot)
+        BCLR    <ThrottleState,Z,#$40                    ; bit 6: wide-open throttle (ThrottleInputs sets and clears it); read by the fuel, spark, idle, EGR, purge and O2 code
 L13B5A:
         BRSET   <ThrottleState,Z,#$80,L13B8C             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         LDAB    >DashpotTimer,Z
@@ -5753,7 +5753,7 @@ L13B5A:
 L13B84:
         DECB
         STAB    <ThrottleClosed,Z
-        BCLR    <ThrottleState,Z,#$10                    ; bit 4: closed position stepped to a new minimum, probably (ThrottleClosedLearn only)
+        BCLR    <ThrottleState,Z,#$10                    ; bit 4: closed position stepped to a new minimum, probably (ThrottleInputs; set at reset)
 L13B8C:
         LDAA    $040E
 L13B90:
@@ -5775,13 +5775,13 @@ L13BA0:
         INC     >ThrottleOpenDelay,Z
         BRA     L13C24
 L13BC2:
-        BRSET   <ThrottleState,Z,#$10,L13BD6             ; bit 4: closed position stepped to a new minimum, probably (ThrottleClosedLearn only)
+        BRSET   <ThrottleState,Z,#$10,L13BD6             ; bit 4: closed position stepped to a new minimum, probably (ThrottleInputs; set at reset)
         LDAA    <ThrottleClosed,Z
         INCA
         CMPA    >Throttle,Z
         BCC     L13BD6
         STAA    <ThrottleClosed,Z
-        BSET    <ThrottleState,Z,#$10                    ; bit 4: closed position stepped to a new minimum, probably (ThrottleClosedLearn only)
+        BSET    <ThrottleState,Z,#$10                    ; bit 4: closed position stepped to a new minimum, probably (ThrottleInputs; set at reset)
 L13BD6:
         LDAA    >ThrottleRelearnCounter,Z
         CMPA    $0E1B
@@ -5799,7 +5799,7 @@ L13BF8:
         STAA    >MapLast,Z
         LDAA    >Throttle,Z
         STAA    >ThrottleLast,Z
-        BCLR    >IdleFlags3,Z,#$01                       ; bit 0: throttle closed since the last opening: dashpot started (ThrottleClosedLearn)
+        BCLR    >IdleFlags3,Z,#$01                       ; bit 0: throttle closed since the last opening: dashpot started (ThrottleInputs)
         BSET    <ThrottleState,Z,#$80                    ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
 L13C0C:
         CLR     >ThrottleOpenDelay,Z
@@ -5842,8 +5842,8 @@ L13C74:
 L13C7E:
         STAA    >DashpotTimer,Z
         BCLR    <ThrottleState,Z,#$80                    ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
-        BRSET   >IdleFlags3,Z,#$01,L13CBE                ; bit 0: throttle closed since the last opening: dashpot started (ThrottleClosedLearn)
-        BSET    >IdleFlags3,Z,#$01                       ; bit 0: throttle closed since the last opening: dashpot started (ThrottleClosedLearn)
+        BRSET   >IdleFlags3,Z,#$01,L13CBE                ; bit 0: throttle closed since the last opening: dashpot started (ThrottleInputs)
+        BSET    >IdleFlags3,Z,#$01                       ; bit 0: throttle closed since the last opening: dashpot started (ThrottleInputs)
         LDAA    >SegmentRpm,Z
         LDAB    <VehicleSpeed,Z
         CMPB    >IdleRollSpeed
@@ -5859,7 +5859,7 @@ L13CAE:
         JSR     Lookup2D
         STAA    >DashpotTimer2,Z
 L13CBE:
-        BRSET   <ThrottleState,Z,#$08,L13CEE             ; bit 3: closed position taken from the calibration default, probably (ThrottleClosedLearn only)
+        BRSET   <ThrottleState,Z,#$08,L13CEE             ; bit 3: closed position taken from the calibration default, probably (ThrottleInputs)
         BRCLR   >SwitchInputs,Z,#$01,L13CEE              ; bit 0: brake switch (BrakeSwitchMonitor, idle, speed damping, purge test)
         LDAA    <EngineRpm,Z
         CMPA    $040C
@@ -5874,13 +5874,13 @@ L13CBE:
         LDAA    >ThrottleClosedDefault
 L13CE8:
         STAA    <ThrottleClosed,Z
-        BSET    <ThrottleState,Z,#$08                    ; bit 3: closed position taken from the calibration default, probably (ThrottleClosedLearn only)
+        BSET    <ThrottleState,Z,#$08                    ; bit 3: closed position taken from the calibration default, probably (ThrottleInputs)
 L13CEE:
         LDAA    <ThrottleClosed,Z
         ADDA    #$30
         CMPA    >Throttle,Z
         BCC     L13CFC
-        BCLR    <ThrottleState,Z,#$08                    ; bit 3: closed position taken from the calibration default, probably (ThrottleClosedLearn only)
+        BCLR    <ThrottleState,Z,#$08                    ; bit 3: closed position taken from the calibration default, probably (ThrottleInputs)
 L13CFC:
         LDAA    >Throttle,Z
         SUBA    <ThrottleClosed,Z
@@ -5918,10 +5918,10 @@ L13D56:
         BRSET   >FaultSet11,Z,#$10,L13D62                ; bit 4: P0121
         BRCLR   >FaultSet02,Z,#$0C,L13D68                ; bit 3: P0123; bit 2: P0122
 L13D62:
-        BSET    <SensorFaultFlags,Z,#$10                 ; bit 4: throttle sensor fault (ProcessThrottle, P0121 and the circuit codes)
+        BSET    <SensorFaultFlags,Z,#$10                 ; bit 4: throttle sensor fault (ThrottleInputs sets and clears it; P0121 and the circuit codes); read by the A/C, EGR, fuel cut, idle, purge, speed control and TCC code
         BRA     L13D6C
 L13D68:
-        BCLR    <SensorFaultFlags,Z,#$10                 ; bit 4: throttle sensor fault (ProcessThrottle, P0121 and the circuit codes)
+        BCLR    <SensorFaultFlags,Z,#$10                 ; bit 4: throttle sensor fault (ThrottleInputs sets and clears it; P0121 and the circuit codes); read by the A/C, EGR, fuel cut, idle, purge, speed control and TCC code
 L13D6C:
         RTS
 
@@ -6240,7 +6240,7 @@ L14072:
 L1407E:
         LDAA    >RunTime,Z
         STAA    >CrankEvents,Z
-        BRCLR   >DriveFlags,Z,#$02,L14096                ; bit 1: reference pulses seen since key-on (Isr_GPT_IC1); MapKeyOnCheck needs it clear
+        BRCLR   >DriveFlags,Z,#$02,L14096                ; bit 1: reference pulses seen since key-on (Isr_GPT_IC1 sets it); CalcEngineRpm, CamSensorMonitor and MapSensorMonitor read it
         LDAB    >RefPeriod,Z
         CMPB    #$7F
         BCC     L14096
@@ -6854,7 +6854,7 @@ VacuumLeakMonitor:
         LDAA    #$FF
         STAA    <Scratch4,Z
 L146BA:
-        BRSET   >SensorFaultFlags,Z,#$10,L1481C          ; bit 4: throttle sensor fault (ProcessThrottle, P0121 and the circuit codes)
+        BRSET   >SensorFaultFlags,Z,#$10,L1481C          ; bit 4: throttle sensor fault (ThrottleInputs sets and clears it; P0121 and the circuit codes); read by the A/C, EGR, fuel cut, idle, purge, speed control and TCC code
         BCLR    >LimpFlags,Z,#$40                        ; bit 6: limp rpm limit taken from LimpRpmMapFault (VacuumLeakMonitor)
         BRCLR   >SensorFaultFlags,Z,#$20,L146DC          ; bit 5: MAP sensor fault (P0106, P0107, P0108 or P1297 set): limp MAP in use
         LDAA    >ThrottleAboveClosed,Z
@@ -7000,13 +7000,13 @@ L1485A:
         LDAA    <EngineRpm,Z
         CMPA    >LimpRpmLimit,Z
         BCS     L1486E
-        BSET    >LimpFlags,Z,#$20                        ; bit 5: engine rpm at or above the limp rpm limit: fuel cut (VacuumLeakMonitor; EventCorrections, LimitReasonCode)
+        BSET    >LimpFlags,Z,#$20                        ; bit 5: engine rpm at or above the limp rpm limit: fuel cut (VacuumLeakMonitor sets and clears it; EventCorrections reads it)
         BRA     L14882
 L1486E:
-        BCLR    >LimpFlags,Z,#$20                        ; bit 5: engine rpm at or above the limp rpm limit: fuel cut (VacuumLeakMonitor; EventCorrections, LimitReasonCode)
+        BCLR    >LimpFlags,Z,#$20                        ; bit 5: engine rpm at or above the limp rpm limit: fuel cut (VacuumLeakMonitor sets and clears it; EventCorrections reads it)
         BRA     L14882
 L14874:
-        BCLR    >LimpFlags,Z,#$E0                        ; bit 7: vacuum leak / throttle-MAP disagreement confirmed: limp mode (VacuumLeakMonitor); bit 6: limp rpm limit taken from LimpRpmMapFault (VacuumLeakMonitor); bit 5: engine rpm at or above the limp rpm limit: fuel cut (VacuumLeakMonitor; EventCorrections, LimitReasonCode)
+        BCLR    >LimpFlags,Z,#$E0                        ; bit 7: vacuum leak / throttle-MAP disagreement confirmed: limp mode (VacuumLeakMonitor); bit 6: limp rpm limit taken from LimpRpmMapFault (VacuumLeakMonitor); bit 5: engine rpm at or above the limp rpm limit: fuel cut (VacuumLeakMonitor sets and clears it; EventCorrections reads it)
         BCLR    <VacLeakFlags,Z,#$10                     ; bit 4: vacuum leak confirmed (set with LimpFlags bit 7)
 L1487C:
         LDAA    #$FF
@@ -7082,7 +7082,7 @@ L14940:
 ; Called from: Reset
 ;---------------------------------------------------------------------------------------------------
 CamSensorMonitor:
-        BRSET   <DriveFlags,Z,#$02,L149A6                ; bit 1: reference pulses seen since key-on (Isr_GPT_IC1); MapKeyOnCheck needs it clear
+        BRSET   <DriveFlags,Z,#$02,L149A6                ; bit 1: reference pulses seen since key-on (Isr_GPT_IC1 sets it); CalcEngineRpm, CamSensorMonitor and MapSensorMonitor read it
         LDAA    #$20
         ORP     #$00E0
         STAA    >ADCTL1_L,Z
@@ -7367,14 +7367,14 @@ L14C18:
         LDAA    >RJURR0_L,Z
         ANDP    #$FF1F
         STAA    <Scratch0,Z
-        BRSET   >BrakeSwFlags,Z,#$02,L14C8A              ; bit 1: MAP key-on check time exceeded (MapKeyOnTimeMax); this byte also holds MapKeyOnCheck bits
+        BRSET   >BrakeSwFlags,Z,#$02,L14C8A              ; bit 1: MAP key-on check time exceeded (MapKeyOnTimeMax); MapSensorMonitor sets and tests it here
         LDE     >EngineRpm,Z
         CPE     #$07D0
         BCC     L14C5C
         LDD     <Count3s,Z
-        BRSET   >DriveFlags,Z,#$02,L14C4C                ; bit 1: reference pulses seen since key-on (Isr_GPT_IC1); MapKeyOnCheck needs it clear
+        BRSET   >DriveFlags,Z,#$02,L14C4C                ; bit 1: reference pulses seen since key-on (Isr_GPT_IC1 sets it); CalcEngineRpm, CamSensorMonitor and MapSensorMonitor read it
         BRSET   >DriveFlags,Z,#$04,L14C4C                ; bit 2: crank and cam synchronised since key-on (Isr_GPT_PAI)
-        BRCLR   >BrakeSwFlags,Z,#$01,L14C52              ; bit 0: used by MapKeyOnCheck
+        BRCLR   >BrakeSwFlags,Z,#$01,L14C52              ; bit 0: MapSensorMonitor tests it (05293190AC: used by MapKeyOnCheck)
 L14C4C:
         CPD     #$0006
         BLS     L14C5C
@@ -7384,7 +7384,7 @@ L14C52:
         CMPB    $4139
         BCS     L14C62
 L14C5C:
-        BSET    >BrakeSwFlags,Z,#$02                     ; bit 1: MAP key-on check time exceeded (MapKeyOnTimeMax); this byte also holds MapKeyOnCheck bits
+        BSET    >BrakeSwFlags,Z,#$02                     ; bit 1: MAP key-on check time exceeded (MapKeyOnTimeMax); MapSensorMonitor sets and tests it here
         BRA     L14C8A
 L14C62:
         LDAB    <Scratch0,Z
@@ -7539,7 +7539,7 @@ L14DB8:
 O2ActivityWarm:
         BRSET   >IoInputs0,Z,#$08,L14FF0                 ; bit 3: key off, probably: the monitors skip while it is set and CheckPowerDown starts the power-down path
         BRCLR   >EngineStateFlags,Z,#$80,L14ECC          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
-        BRSET   >DecelLeanFlags,Z,#$80,L14ECC            ; bit 7: WOT lean condition counted (WotLeanMonitor); closed loop and O2 activity read it
+        BRSET   >DecelLeanFlags,Z,#$80,L14ECC            ; bit 7: read by O2ActivityWarm and O2CellUpdate; DecelLeanControl writes the whole byte (05293190AC: WOT lean condition counted, WotLeanMonitor)
         LDAA    <Count3s,Z
         CMPA    #$2C
         LBCS    L14ECC
@@ -8303,7 +8303,7 @@ IdleMonitorEnable:
         BRSET   >MonStatusPurge,Z,#$04,L156EE            ; bit 2: purge flow test running: idle, closed loop, fan and A/C hold (PurgeFlowTest)
         BRSET   >FaultSet02,Z,#$02,L156EE                ; bit 1: P0505
         BRSET   >SensorFaultFlags,Z,#$20,L156EE          ; bit 5: MAP sensor fault (P0106, P0107, P0108 or P1297 set): limp MAP in use
-        BRSET   >SensorFaultFlags,Z,#$10,L156EE          ; bit 4: throttle sensor fault (ProcessThrottle, P0121 and the circuit codes)
+        BRSET   >SensorFaultFlags,Z,#$10,L156EE          ; bit 4: throttle sensor fault (ThrottleInputs sets and clears it; P0121 and the circuit codes); read by the A/C, EGR, fuel cut, idle, purge, speed control and TCC code
         BRSET   >FaultSet05,Z,#$08,L156EE                ; bit 3: P0500
         BRSET   >MonitorDisableFlags,Z,#$04,L156EE       ; bit 2: fuel level outside the monitor window (MonEnableFuelLow) (MonitorEnable; bit 3 in 05293190AC, which keeps the battery voltage condition here)
         BRSET   >MonitorDisableFlags,Z,#$01,L156EE       ; bit 0: battery (ambient) temperature below MonEnableBattTempMin
@@ -8354,7 +8354,7 @@ L156F2:
 ; Called from: Reset
 ;---------------------------------------------------------------------------------------------------
 CamCrankRelation:
-        BRSET   >ThrottleState,Z,#$40,L15788             ; bit 6: wide-open throttle (DetectWot)
+        BRSET   >ThrottleState,Z,#$40,L15788             ; bit 6: wide-open throttle (ThrottleInputs sets and clears it); read by the fuel, spark, idle, EGR, purge and O2 code
         BRCLR   >EngineStateFlags,Z,#$80,L15788          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
         BRSET   >MonitorDisableFlags,Z,#$04,L15788       ; bit 2: fuel level outside the monitor window (MonEnableFuelLow) (MonitorEnable; bit 3 in 05293190AC, which keeps the battery voltage condition here)
         LDAA    >RefPeriod,Z
@@ -8433,7 +8433,7 @@ L157C4:
         SUBA    >CamCrankOffsetBase
         STAA    >CamCrank690,Z
 L157D6:
-        BRCLR   >ThrottleState,Z,#$40,L15822             ; bit 6: wide-open throttle (DetectWot)
+        BRCLR   >ThrottleState,Z,#$40,L15822             ; bit 6: wide-open throttle (ThrottleInputs sets and clears it); read by the fuel, spark, idle, EGR, purge and O2 code
         LDE     >EngineRpm,Z
         CPE     #$0320
         BCC     L1581E
@@ -8579,7 +8579,7 @@ PnSwitchMonitor:
         LDAA    <VehicleSpeed,Z
         CMPA    $2CDA
         BHI     L1597C
-        BRSET   >SystemFlags00A,Z,#$20,L1597C            ; bit 5: power-down EEPROM work running (CheckPowerDown); MapKeyOnCheck and PnSwitchMonitor read it
+        BRSET   >SystemFlags00A,Z,#$20,L1597C            ; bit 5: power-down EEPROM work running (CheckPowerDown); Reset and PnSwitchMonitor read it
         BRSET   >MonitorDisableFlags,Z,#$04,L1597C       ; bit 2: fuel level outside the monitor window (MonEnableFuelLow) (MonitorEnable; bit 3 in 05293190AC, which keeps the battery voltage condition here)
         BRSET   >MonitorDisableFlags,Z,#$02,L1597C       ; bit 1: barometric pressure below MonEnableBaroMin (altitude)
         ORP     #$00E0
@@ -8910,7 +8910,7 @@ FuelSystemStatus:
         BRSET   >MisfireFlags2,Z,#$10,L15CE2             ; bit 4: misfire count limit reached (MisfireCountLimit, MisfireCount); closed loop and fuel system status read it
 L15CC4:
         LDAA    #$04
-        BRSET   >ThrottleState,Z,#$40,L15CE2             ; bit 6: wide-open throttle (DetectWot)
+        BRSET   >ThrottleState,Z,#$40,L15CE2             ; bit 6: wide-open throttle (ThrottleInputs sets and clears it); read by the fuel, spark, idle, EGR, purge and O2 code
         LDAB    >DecelFuelFactor,Z
         BNE     L15CE2
         LDAB    >Map,Z
@@ -9226,7 +9226,7 @@ EgrFlowMonitor:
 L1609A:
         BSET    >EgrMonFlags,Z,#$01                      ; bit 0: EGR flow test step done (cleared by EgrFlowMonitor)
         BRSET   >SensorFaultFlags,Z,#$20,L162F6          ; bit 5: MAP sensor fault (P0106, P0107, P0108 or P1297 set): limp MAP in use
-        BRSET   >SensorFaultFlags,Z,#$10,L162F6          ; bit 4: throttle sensor fault (ProcessThrottle, P0121 and the circuit codes)
+        BRSET   >SensorFaultFlags,Z,#$10,L162F6          ; bit 4: throttle sensor fault (ThrottleInputs sets and clears it; P0121 and the circuit codes); read by the A/C, EGR, fuel cut, idle, purge, speed control and TCC code
         BRSET   >SensorFaultFlags,Z,#$80,L162F6          ; bit 7: coolant sensor fault (P0117, P0118 or P0125 set): coolant default in use
         BRSET   >SensorFaultFlags,Z,#$08,L162F6          ; bit 3: air temperature sensor fault (P0112 or P0113)
         BRSET   >FaultSet01,Z,#$40,L162F6                ; bit 6: fault row $06, no P-code
@@ -9242,7 +9242,7 @@ L1609A:
         BRCLR   >O2ActiveFlags,Z,#$40,L162F6             ; bit 6: upstream O2 sensor 2 active (as bit 7)
         BRSET   >O2Bank2Flags,Z,#$20,L162F6
 L160FA:
-        BRSET   >EgrFlags,Z,#$01,L162F6                  ; bit 0: EGR conditions not met (EgrEnable, EgrControl)
+        BRSET   >EgrFlags,Z,#$01,L162F6                  ; bit 0: EGR conditions not met (EgrEnable sets, clears and tests it); EgrFlowMonitor reads it
         TST     >PurgeCellCount,Z
         LBNE    L162F6
         LDAA    <Count3s,Z
@@ -9565,12 +9565,12 @@ L16520:
         BRCLR   >AcFlags,Z,#$40,L1652E                   ; bit 6: A/C off request when set (AcClutchControl): cleared while the A/C switch (or the bus request) asks for A/C, set when it does not, outside the refrigerant pressure window, with bus message bit 4 (bit 2) or held by the purge test; bit 7 follows it after the delay
         BSET    >PurgeFlowTestFlags2,Z,#$04              ; bit 2: AcFlags bit 6 (A/C off request) was set when the purge test started; PurgeFlowTest compares it, and AcClutchControl reads it
 L1652E:
-        BRSET   >AcFlags,Z,#$04,L16538                   ; bit 2: bus message bit 4 (CcdReceive / PciReceive), read by AcClutchControl and the purge test
+        BRSET   >AcFlags,Z,#$04,L16538                   ; bit 2: bus message bit 4 (CcdReceive), read by AcClutchControl and the purge test
         BSET    >PurgeFlowTestFlags2,Z,#$08              ; bit 3: bus A/C message bit 4 clear during the purge test (AcFlags bit 2)
 L16538:
         BRSET   >Options032D,#$10,L16556                 ; bit 4: PWM fan output (FanMain, FanPwmOutputCheck, Reset; also output tests and PurgeFlowTest)
         BCLR    >PurgeFlowTestFlags2,Z,#$30              ; bit 5: ControlFlags944 bit 3 (second fan relay off) was set when the purge test started; PurgeFlowTest compares it while the test runs; bit 4: ControlFlags944 bit 4 (fan relay off) was set when the purge test started; PurgeFlowTest compares it while the test runs
-        BRCLR   >ControlFlags944,Z,#$10,L1654C           ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test
+        BRCLR   >ControlFlags944,Z,#$10,L1654C           ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl sets, clears and tests it; the output tests (ActuatorTestMain, OutputTestLdp, OutputTestRelay) drive it too; CcdA4StatusBytes and PurgeFlowTest read it
         BSET    >PurgeFlowTestFlags2,Z,#$10              ; bit 4: ControlFlags944 bit 4 (fan relay off) was set when the purge test started; PurgeFlowTest compares it while the test runs
 L1654C:
         BRCLR   >ControlFlags944,Z,#$08,L16556           ; bit 3: second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted
@@ -9612,7 +9612,7 @@ L165C6:
         BRSET   >Options032D,#$10,L16600                 ; bit 4: PWM fan output (FanMain, FanPwmOutputCheck, Reset; also output tests and PurgeFlowTest)
         BRSET   >ControlFlagsC33,Z,#$04,L16784           ; bit 2: hot-coolant idle state (cleared with bit 6); read by spark trim, purge test, fan PWM
         BRSET   >ControlFlagsC33,Z,#$40,L16784           ; bit 6: hot-coolant idle step active (IdleTargetControl, IacShiftStepApply); read by spark trim and purge test
-        BRCLR   >ControlFlags944,Z,#$10,L165E6           ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test
+        BRCLR   >ControlFlags944,Z,#$10,L165E6           ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl sets, clears and tests it; the output tests (ActuatorTestMain, OutputTestLdp, OutputTestRelay) drive it too; CcdA4StatusBytes and PurgeFlowTest read it
         BRCLR   >PurgeFlowTestFlags2,Z,#$10,L16784       ; bit 4: ControlFlags944 bit 4 (fan relay off) was set when the purge test started; PurgeFlowTest compares it while the test runs
         BRA     L165EC
 L165E6:
@@ -11786,7 +11786,7 @@ L17D28:
         ORP     #$00E0
         CLRW    >TMSK1,Z
         BCLRW   >IoCfg18,Z,#$0020
-        BCLRW   >IoIrqEnable,Z,#$0800                    ; IoIrqEnable.3: bus timer interrupt enable (word bit 11; PciTimeoutRestart sets it)
+        BCLRW   >IoIrqEnable,Z,#$0800                    ; IoIrqEnable.3: only word accesses reach it here (Reset, GptRegisterCheck, O2HeaterMonitor) (05293190AC: bus timer interrupt enable, word bit 11; PciTimeoutRestart sets it)
         BCLRW   >IoDriver6C,Z,#$1000
         ANDP    #$FF1F
         BSET    <O2HeaterWork,Z,#$80
@@ -13907,7 +13907,7 @@ L192C8:
         LDAA    >EventSparkFlags,Z
         ANDA    #$0C
         BNE     L192EE
-        BRSET   >EventSparkFlags,Z,#$10,L192EE           ; bit 4: per-event spark restart: timers cleared (Isr_GPT_IC4OC5); EventSparkControl reads it
+        BRSET   >EventSparkFlags,Z,#$10,L192EE           ; bit 4: per-event spark restart: timers cleared (Isr_GPT_IC4OC5); MisfireTransient reads it
         BCLR    >MisfireFlags5,Z,#$08                    ; bit 3: per-event spark or fuel event active: hold (MisfireTransient)
         BRA     L19300
 L192EE:
@@ -13975,7 +13975,7 @@ L193A4:
         BCLR    >MisfireFlags5,Z,#$40                    ; bit 6: throttle opened: misfire transient hold (MisfireTransient)
 L193A8:
         BRCLR   >MisfireOptions,#$40,L193E2              ; bit 6: selects a branch in MisfireTransient
-        BRSET   >EventSparkFlags,Z,#$10,L193BA           ; bit 4: per-event spark restart: timers cleared (Isr_GPT_IC4OC5); EventSparkControl reads it
+        BRSET   >EventSparkFlags,Z,#$10,L193BA           ; bit 4: per-event spark restart: timers cleared (Isr_GPT_IC4OC5); MisfireTransient reads it
         BRCLR   >EventSparkFlags2,Z,#$04,L193E2          ; bit 2: speed damping pass done (SpeedDampControl); MisfireTransient reads it
 L193BA:
         LDAA    >SpeedDampSpark,Z
@@ -15107,13 +15107,13 @@ MilLampRefresh:
 ;---------------------------------------------------------------------------------------------------
 MilLampOutput:
         BRSET   >ControlFlagsC39,Z,#$10,L19EB2           ; bit 4: set at reset and by MilRequestControl and DiagModeTimer; cleared at reset, by ClearMilRequestState, MilRequestControl and DiagModeTimer. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.
-        BRCLR   >ControlFlagsC39,Z,#$08,L19EC4           ; bit 3: diagnostic mode bit mirrored into ControlFlags944 bit 7 (DiagModeInit)
-        BCLR    >ControlFlagsC39,Z,#$08                  ; bit 3: diagnostic mode bit mirrored into ControlFlags944 bit 7 (DiagModeInit)
+        BRCLR   >ControlFlagsC39,Z,#$08,L19EC4           ; bit 3: MIL lamp state: MilLampOutput sets, clears and tests it (05293190AC: diagnostic mode bit mirrored into ControlFlags944 bit 7, DiagModeInit)
+        BCLR    >ControlFlagsC39,Z,#$08                  ; bit 3: MIL lamp state: MilLampOutput sets, clears and tests it (05293190AC: diagnostic mode bit mirrored into ControlFlags944 bit 7, DiagModeInit)
         BSET    >ControlFlags944,Z,#$01                  ; bit 0: lamp output of MilLampOutput (QSPI driver bit, active low, lamp on when clear): follows ControlFlagsC39 bit 4, with ControlFlagsC39 bit 3 holding the lamp state; the change is also sent by CcdTxA4; probably the check-engine lamp
         BRA     L19EC0
 L19EB2:
-        BRSET   >ControlFlagsC39,Z,#$08,L19EC4           ; bit 3: diagnostic mode bit mirrored into ControlFlags944 bit 7 (DiagModeInit)
-        BSET    >ControlFlagsC39,Z,#$08                  ; bit 3: diagnostic mode bit mirrored into ControlFlags944 bit 7 (DiagModeInit)
+        BRSET   >ControlFlagsC39,Z,#$08,L19EC4           ; bit 3: MIL lamp state: MilLampOutput sets, clears and tests it (05293190AC: diagnostic mode bit mirrored into ControlFlags944 bit 7, DiagModeInit)
+        BSET    >ControlFlagsC39,Z,#$08                  ; bit 3: MIL lamp state: MilLampOutput sets, clears and tests it (05293190AC: diagnostic mode bit mirrored into ControlFlags944 bit 7, DiagModeInit)
         BCLR    >ControlFlags944,Z,#$01                  ; bit 0: lamp output of MilLampOutput (QSPI driver bit, active low, lamp on when clear): follows ControlFlagsC39 bit 4, with ControlFlagsC39 bit 3 holding the lamp state; the change is also sent by CcdTxA4; probably the check-engine lamp
 L19EC0:
         JSR     CcdTxA4
@@ -15480,7 +15480,7 @@ L1A22C:
         CMPA    >TccBrakeTimeMin
         LBLS    L1A334
 L1A254:
-        BRSET   >SensorFaultFlags,Z,#$10,L1A334          ; bit 4: throttle sensor fault (ProcessThrottle, P0121 and the circuit codes)
+        BRSET   >SensorFaultFlags,Z,#$10,L1A334          ; bit 4: throttle sensor fault (ThrottleInputs sets and clears it; P0121 and the circuit codes); read by the A/C, EGR, fuel cut, idle, purge, speed control and TCC code
         BRSET   >SensorFaultFlags,Z,#$20,L1A334          ; bit 5: MAP sensor fault (P0106, P0107, P0108 or P1297 set): limp MAP in use
         BRSET   >FaultSet05,Z,#$08,L1A334                ; bit 3: P0500
         BRSET   >FaultSet0F,Z,#$04,L1A334                ; bit 2: P1899
@@ -15596,7 +15596,7 @@ TccMonitor:
         BRSET   >FaultSet13,Z,#$10,L1A51C                ; bit 4: P0740
         BRSET   >FaultSet00,Z,#$10,L1A51C                ; bit 4: P0743
         BRSET   >FaultSet01,Z,#$02,L1A51C                ; bit 1: P0340
-        BRSET   >SensorFaultFlags,Z,#$10,L1A51C          ; bit 4: throttle sensor fault (ProcessThrottle, P0121 and the circuit codes)
+        BRSET   >SensorFaultFlags,Z,#$10,L1A51C          ; bit 4: throttle sensor fault (ThrottleInputs sets and clears it; P0121 and the circuit codes); read by the A/C, EGR, fuel cut, idle, purge, speed control and TCC code
         BRSET   >FaultSet04,Z,#$01,L1A51C                ; bit 0: fault row $28, no P-code
         BRSET   >FaultSet05,Z,#$08,L1A51C                ; bit 3: P0500
         BRSET   >FaultSet12,Z,#$20,L1A51C                ; bit 5: P1391
@@ -16188,7 +16188,7 @@ L1A8DE:
 ; Called from: Reset
 ;---------------------------------------------------------------------------------------------------
 SciRequestReceive:
-        BRSET   >DiagBusFlags,Z,#$40,L1AAFE              ; bit 6: OBD request of $33 bytes taken: reply pending (SciPitService)
+        BRSET   >DiagBusFlags,Z,#$40,L1AAFE              ; bit 6: OBD request of $33 bytes taken: reply pending (ObdRequest sets, clears and tests it; HardwareCheck and SciRequestReceive read it)
         LDE     >SCCR0,Z
         BRSET   >DiagFlags,Z,#$80,L1AA36                 ; bit 7: bus data request answered (BusDataRequest); cleared by the SCI receive code
         BRCLR   >DiagFlags,Z,#$40,L1AA36                 ; bit 6: SCI security exchange passed (SciSecurityReceive, code $1B)
@@ -16861,7 +16861,7 @@ L1B0B8:
         RTS
 DiagWriteRamByte:
         LDAA    #$F1
-        BRCLR   >DiagRamFlags,Z,#$01,L1B0EC              ; bit 0: diagnostic RAM access unlocked (DiagRamAddrAllowed, DiagWriteRamByte)
+        BRCLR   >DiagRamFlags,Z,#$01,L1B0EC              ; bit 0: diagnostic RAM access unlocked: set by DiagRamSession2 (key accepted); read by DiagRamAddrAllowed, DiagRamSession1, SciSendByte and AsdRelayControl
         TZX
         LDX     #$8700
         LDAA    >DiagParam2,Z
@@ -17061,7 +17061,7 @@ L1B290:
         CLR     >O2AdaptValue2,Z
         CLR     >PurgeCellCount,Z
         CLR     >PurgeCellFlags,Z
-        BCLR    <FlexStartFlags,Z,#$38                   ; bit 5: cold flex start mileage passed: cold start handling over (CheckPowerDown, FlexColdStartMiles); bit 4: never set in family C: only a diagnostic command clears it with bits 5-3 (the code after SciSendByte; DiagRunRamCode in 05293190AC) (in 05293190AC: flex adaptive cell raised (FlexCellCheck); O2CellUpdate reads it); bit 3: high ethanol at reset (FlexEthanol at or above FlexColdStartEthanolMin): flex cold start
+        BCLR    <FlexStartFlags,Z,#$38                   ; bit 5: cold flex start mileage passed: cold start handling over (CheckPowerDown, FlexColdStartMiles); bit 4: never set here: only a diagnostic command clears it with bits 5-3 (the code after SciSendByte); bit 3: high ethanol at reset (FlexEthanol at or above FlexColdStartEthanolMin): flex cold start
         BSET    >O2ResetFlags,Z,#$03                     ; bit 1: restart closed-loop learning, bank 1 (O2LearnEnable); bit 0: restart closed-loop learning, bank 2 (O2LearnEnable)
         BSET    <PurgeCellRichFlags,Z,#$40               ; bit 6: closed-loop learning restarted: purge cells to be relearnt (ClosedLoopMain, ClosedLoopManager, PurgeReset)
         BRA     L1B2D0
@@ -17287,7 +17287,7 @@ L1B4DE:
         LDAB    >DiagParam2,Z
         TDE
         LDAA    #$F1
-        BRCLR   >DiagRamFlags,Z,#$01,L1B4FE              ; bit 0: diagnostic RAM access unlocked (DiagRamAddrAllowed, DiagWriteRamByte)
+        BRCLR   >DiagRamFlags,Z,#$01,L1B4FE              ; bit 0: diagnostic RAM access unlocked: set by DiagRamSession2 (key accepted); read by DiagRamAddrAllowed, DiagRamSession1, SciSendByte and AsdRelayControl
         LDAA    #$F0
         BCC     L1B4FE
         LDAB    >DiagParam1,Z
@@ -17397,9 +17397,9 @@ L1B5E4:
         BNE     L1B5FE
         BRA     L1B614
 L1B5F6:
-        BSET    >ControlFlags943,Z,#$04                  ; bit 2: output toggled by EgrOutputTest, not read; QSPI driver bit, active low, off when set
+        BSET    >ControlFlags943,Z,#$04                  ; bit 2: output toggled by ActuatorTestMain (the EGR output test in 05293190AC), not read; QSPI driver bit, active low, off when set
 L1B5FA:
-        BSET    >ControlFlags944,Z,#$20                  ; bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read; QSPI driver bit, active low, off when set
+        BSET    >ControlFlags944,Z,#$20                  ; bit 5: output toggled by the output tests (ActuatorTestMain, OutputTestLdp, OutputTestRelay), not read; QSPI driver bit, active low, off when set
 L1B5FE:
         BRSET   >Options0326,#$40,L1B60A                 ; bit 6: fan output variant (FanPwmMain, FanRelayControl, FanPwmOutputCheck, QspiOutputStatus, SwitchBitsCollect, output tests)
         BRCLR   >Options0326,#$20,L1B610                 ; bit 5: board variant (EquipmentDetect, SwitchInputsRead, VssPulseCalc, Isr_GPT_IC3, O2CellSelect, QspiOutputStatus, output tests)
@@ -17408,11 +17408,11 @@ L1B60A:
 L1B610:
         BSET    >ControlFlags944,Z,#$08                  ; bit 3: second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted
 L1B614:
-        BSET    >ControlFlags944,Z,#$10                  ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test
+        BSET    >ControlFlags944,Z,#$10                  ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl sets, clears and tests it; the output tests (ActuatorTestMain, OutputTestLdp, OutputTestRelay) drive it too; CcdA4StatusBytes and PurgeFlowTest read it
         LDAB    <MainLoopCounter,Z
         CMPB    #$BA
         BCS     L1B622
-        BCLR    >ControlFlags944,Z,#$10                  ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test
+        BCLR    >ControlFlags944,Z,#$10                  ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl sets, clears and tests it; the output tests (ActuatorTestMain, OutputTestLdp, OutputTestRelay) drive it too; CcdA4StatusBytes and PurgeFlowTest read it
 L1B622:
         RTS
 L1B624:
@@ -17428,9 +17428,9 @@ L1B62E:
         BNE     L1B648
         BRA     L1B65E
 L1B640:
-        BSET    >ControlFlags943,Z,#$04                  ; bit 2: output toggled by EgrOutputTest, not read; QSPI driver bit, active low, off when set
+        BSET    >ControlFlags943,Z,#$04                  ; bit 2: output toggled by ActuatorTestMain (the EGR output test in 05293190AC), not read; QSPI driver bit, active low, off when set
 L1B644:
-        BSET    >ControlFlags944,Z,#$20                  ; bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read; QSPI driver bit, active low, off when set
+        BSET    >ControlFlags944,Z,#$20                  ; bit 5: output toggled by the output tests (ActuatorTestMain, OutputTestLdp, OutputTestRelay), not read; QSPI driver bit, active low, off when set
 L1B648:
         BRSET   >Options0326,#$40,L1B654                 ; bit 6: fan output variant (FanPwmMain, FanRelayControl, FanPwmOutputCheck, QspiOutputStatus, SwitchBitsCollect, output tests)
         BRCLR   >Options0326,#$20,L1B65A                 ; bit 5: board variant (EquipmentDetect, SwitchInputsRead, VssPulseCalc, Isr_GPT_IC3, O2CellSelect, QspiOutputStatus, output tests)
@@ -17439,7 +17439,7 @@ L1B654:
 L1B65A:
         BSET    >ControlFlags944,Z,#$08                  ; bit 3: second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted
 L1B65E:
-        BSET    >ControlFlags944,Z,#$10                  ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test
+        BSET    >ControlFlags944,Z,#$10                  ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl sets, clears and tests it; the output tests (ActuatorTestMain, OutputTestLdp, OutputTestRelay) drive it too; CcdA4StatusBytes and PurgeFlowTest read it
         LDAB    <MainLoopCounter,Z
         CMPB    #$BA
         BCS     L1B6A4
@@ -17452,9 +17452,9 @@ L1B65E:
         BNE     L1B682
         BRA     L1B6A0
 L1B67A:
-        BCLR    >ControlFlags943,Z,#$04                  ; bit 2: output toggled by EgrOutputTest, not read; QSPI driver bit, active low, off when set
+        BCLR    >ControlFlags943,Z,#$04                  ; bit 2: output toggled by ActuatorTestMain (the EGR output test in 05293190AC), not read; QSPI driver bit, active low, off when set
 L1B67E:
-        BCLR    >ControlFlags944,Z,#$20                  ; bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read; QSPI driver bit, active low, off when set
+        BCLR    >ControlFlags944,Z,#$20                  ; bit 5: output toggled by the output tests (ActuatorTestMain, OutputTestLdp, OutputTestRelay), not read; QSPI driver bit, active low, off when set
 L1B682:
         BRSET   >Options0326,#$40,L1B68E                 ; bit 6: fan output variant (FanPwmMain, FanRelayControl, FanPwmOutputCheck, QspiOutputStatus, SwitchBitsCollect, output tests)
         BRCLR   >Options0326,#$20,L1B694                 ; bit 5: board variant (EquipmentDetect, SwitchInputsRead, VssPulseCalc, Isr_GPT_IC3, O2CellSelect, QspiOutputStatus, output tests)
@@ -17465,7 +17465,7 @@ L1B694:
         BRSET   >Options032D,#$20,L1B6A0                 ; bit 5: fan relay variant (FanControl, output tests)
         BRA     L1B6A4
 L1B6A0:
-        BCLR    >ControlFlags944,Z,#$10                  ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test
+        BCLR    >ControlFlags944,Z,#$10                  ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl sets, clears and tests it; the output tests (ActuatorTestMain, OutputTestLdp, OutputTestRelay) drive it too; CcdA4StatusBytes and PurgeFlowTest read it
 L1B6A4:
         RTS
 
@@ -17525,9 +17525,9 @@ L1B70A:
         BNE     L1B724
         BRA     L1B73A
 L1B71C:
-        BSET    >ControlFlags943,Z,#$04                  ; bit 2: output toggled by EgrOutputTest, not read; QSPI driver bit, active low, off when set
+        BSET    >ControlFlags943,Z,#$04                  ; bit 2: output toggled by ActuatorTestMain (the EGR output test in 05293190AC), not read; QSPI driver bit, active low, off when set
 L1B720:
-        BSET    >ControlFlags944,Z,#$20                  ; bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read; QSPI driver bit, active low, off when set
+        BSET    >ControlFlags944,Z,#$20                  ; bit 5: output toggled by the output tests (ActuatorTestMain, OutputTestLdp, OutputTestRelay), not read; QSPI driver bit, active low, off when set
 L1B724:
         BRSET   >Options0326,#$40,L1B730                 ; bit 6: fan output variant (FanPwmMain, FanRelayControl, FanPwmOutputCheck, QspiOutputStatus, SwitchBitsCollect, output tests)
         BRCLR   >Options0326,#$20,L1B736                 ; bit 5: board variant (EquipmentDetect, SwitchInputsRead, VssPulseCalc, Isr_GPT_IC3, O2CellSelect, QspiOutputStatus, output tests)
@@ -17536,7 +17536,7 @@ L1B730:
 L1B736:
         BSET    >ControlFlags944,Z,#$08                  ; bit 3: second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted
 L1B73A:
-        BSET    >ControlFlags944,Z,#$10                  ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test
+        BSET    >ControlFlags944,Z,#$10                  ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl sets, clears and tests it; the output tests (ActuatorTestMain, OutputTestLdp, OutputTestRelay) drive it too; CcdA4StatusBytes and PurgeFlowTest read it
         LDAA    <Count3s,Z
         CLRB
         LDX     #$0003
@@ -17554,9 +17554,9 @@ L1B73A:
         BNE     L1B76C
         BRA     L1B78A
 L1B764:
-        BCLR    >ControlFlags943,Z,#$04                  ; bit 2: output toggled by EgrOutputTest, not read; QSPI driver bit, active low, off when set
+        BCLR    >ControlFlags943,Z,#$04                  ; bit 2: output toggled by ActuatorTestMain (the EGR output test in 05293190AC), not read; QSPI driver bit, active low, off when set
 L1B768:
-        BCLR    >ControlFlags944,Z,#$20                  ; bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read; QSPI driver bit, active low, off when set
+        BCLR    >ControlFlags944,Z,#$20                  ; bit 5: output toggled by the output tests (ActuatorTestMain, OutputTestLdp, OutputTestRelay), not read; QSPI driver bit, active low, off when set
 L1B76C:
         BRSET   >Options0326,#$40,L1B778                 ; bit 6: fan output variant (FanPwmMain, FanRelayControl, FanPwmOutputCheck, QspiOutputStatus, SwitchBitsCollect, output tests)
         BRCLR   >Options0326,#$20,L1B77E                 ; bit 5: board variant (EquipmentDetect, SwitchInputsRead, VssPulseCalc, Isr_GPT_IC3, O2CellSelect, QspiOutputStatus, output tests)
@@ -17567,7 +17567,7 @@ L1B77E:
         BRSET   >Options032D,#$20,L1B78A                 ; bit 5: fan relay variant (FanControl, output tests)
         BRA     L1B7C8
 L1B78A:
-        BCLR    >ControlFlags944,Z,#$10                  ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test
+        BCLR    >ControlFlags944,Z,#$10                  ; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl sets, clears and tests it; the output tests (ActuatorTestMain, OutputTestLdp, OutputTestRelay) drive it too; CcdA4StatusBytes and PurgeFlowTest read it
         BRA     L1B7C8
 L1B790:
         BRSET   >Options032C,#$02,L1B7B0                 ; bit 1: ignition output variant (Isr_GPT_IC1, OutputTestOcFire)
@@ -17652,7 +17652,7 @@ OutputTestOff:
 ; Called from: OutputTestDispatch
 ;---------------------------------------------------------------------------------------------------
 OutputTestOcFire:
-        BCLR    >SciLogFlags,Z,#$40                      ; bit 6: alternative purge duty table in use (PurgeDutySelect)
+        BCLR    >SciLogFlags,Z,#$40                      ; bit 6: alternative purge duty table in use: set and cleared by PurgeVaporLearn and PurgeRampControl, cleared by OutputTestOcFire; PurgeDutyOutput reads it
         CLRB
         BRSET   >MainLoopCounter,Z,#$80,L1B85C
         LDAB    #$32
@@ -17831,11 +17831,11 @@ OutputTestLdp:
 L1B9FE:
         RTS
 L1BA00:
-        BSET    >ControlFlags944,Z,#$38                  ; bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read; QSPI driver bit, active low, off when set; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test; bit 3: second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted
+        BSET    >ControlFlags944,Z,#$38                  ; bit 5: output toggled by the output tests (ActuatorTestMain, OutputTestLdp, OutputTestRelay), not read; QSPI driver bit, active low, off when set; bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl sets, clears and tests it; the output tests (ActuatorTestMain, OutputTestLdp, OutputTestRelay) drive it too; CcdA4StatusBytes and PurgeFlowTest read it; bit 3: second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted
         LDAB    <MainLoopCounter,Z
         CMPB    #$BA
         BCS     L1BA0E
-        BCLR    >ControlFlags944,Z,#$20                  ; bit 5: output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read; QSPI driver bit, active low, off when set
+        BCLR    >ControlFlags944,Z,#$20                  ; bit 5: output toggled by the output tests (ActuatorTestMain, OutputTestLdp, OutputTestRelay), not read; QSPI driver bit, active low, off when set
 L1BA0E:
         RTS
 
@@ -17851,7 +17851,7 @@ DiagRamSession1:
         CMPA    #$2B
         BNE     L1BA88
         CLR     >DiagCommand,Z
-        BRCLR   >DiagRamFlags,Z,#$01,L1BA32              ; bit 0: diagnostic RAM access unlocked (DiagRamAddrAllowed, DiagWriteRamByte)
+        BRCLR   >DiagRamFlags,Z,#$01,L1BA32              ; bit 0: diagnostic RAM access unlocked: set by DiagRamSession2 (key accepted); read by DiagRamAddrAllowed, DiagRamSession1, SciSendByte and AsdRelayControl
         CLRD
         CLRW    >DiagRam9B7,Z
         BRA     L1BA4A
@@ -17910,7 +17910,7 @@ L1BA9E:
         LDAA    >DiagFlags,Z
         BITA    #$30
         BNE     L1BB0E
-        BRCLR   >DiagRamFlags,Z,#$01,L1BAB8              ; bit 0: diagnostic RAM access unlocked (DiagRamAddrAllowed, DiagWriteRamByte)
+        BRCLR   >DiagRamFlags,Z,#$01,L1BAB8              ; bit 0: diagnostic RAM access unlocked: set by DiagRamSession2 (key accepted); read by DiagRamAddrAllowed, DiagRamSession1, SciSendByte and AsdRelayControl
         CLRA
         BRA     L1BB06
 L1BAB8:
@@ -17935,7 +17935,7 @@ L1BADE:
         LDAB    >DiagParam2,Z
         CPD     >DiagRam9B7,Z
         BNE     L1BAF4
-        BSET    >DiagRamFlags,Z,#$01                     ; bit 0: diagnostic RAM access unlocked (DiagRamAddrAllowed, DiagWriteRamByte)
+        BSET    >DiagRamFlags,Z,#$01                     ; bit 0: diagnostic RAM access unlocked: set by DiagRamSession2 (key accepted); read by DiagRamAddrAllowed, DiagRamSession1, SciSendByte and AsdRelayControl
         CLRA
         BRA     L1BB06
 L1BAF4:
@@ -17978,7 +17978,7 @@ DiagRamAddrAllowed:
         LDD     E,Y
         ANDD    $BB50,X
         BEQ     L1BB9C
-        BRCLR   >DiagRamFlags,Z,#$01,L1BB9C              ; bit 0: diagnostic RAM access unlocked (DiagRamAddrAllowed, DiagWriteRamByte)
+        BRCLR   >DiagRamFlags,Z,#$01,L1BB9C              ; bit 0: diagnostic RAM access unlocked: set by DiagRamSession2 (key accepted); read by DiagRamAddrAllowed, DiagRamSession1, SciSendByte and AsdRelayControl
         CLRA
 L1BB9C:
         PULM    K,Y,X,E,D
@@ -18188,9 +18188,9 @@ L1BE76:
         JMP     $1BE02,X
 L1BE86:
         BCLR    >SCCR1_L,Z,#$A0                          ; bit 7: TIE: SCI transmit interrupt enable; bit 5: RIE: SCI receive interrupt enable
-        BCLR    >DiagBusFlags,Z,#$08                     ; bit 3: OBD reply in progress (SciPitService)
+        BCLR    >DiagBusFlags,Z,#$08                     ; bit 3: OBD reply in progress (ObdRequest sets and clears it)
         BRSET   >IoInputs0,Z,#$08,L1BED8                 ; bit 3: key off, probably: the monitors skip while it is set and CheckPowerDown starts the power-down path
-        BRSET   >IoStatus0B,Z,#$20,L1BEAC                ; bit 5: SCI line status, probably (SciPitService)
+        BRSET   >IoStatus0B,Z,#$20,L1BEAC                ; bit 5: SCI line status, probably (ObdRequest)
         LDAA    #$05
         STAA    >Iso9141InitSteps,Z
         LDAA    #$01
@@ -18198,7 +18198,7 @@ L1BE86:
         INC     >SciTimer,Z
         BRA     L1BED8
 L1BEAC:
-        BRCLR   >DiagBusFlags,Z,#$40,L1BED8              ; bit 6: OBD request of $33 bytes taken: reply pending (SciPitService)
+        BRCLR   >DiagBusFlags,Z,#$40,L1BED8              ; bit 6: OBD request of $33 bytes taken: reply pending (ObdRequest sets, clears and tests it; HardwareCheck and SciRequestReceive read it)
         LDD     >SciPointer,Z
         CPD     #$0AE7
         BCC     L1BEC2
@@ -18207,7 +18207,7 @@ L1BEAC:
 L1BEC2:
         LDAA    >SCSR_L,Z
         LDAA    >SCDR_L,Z
-        BCLR    >DiagBusFlags,Z,#$40                     ; bit 6: OBD request of $33 bytes taken: reply pending (SciPitService)
+        BCLR    >DiagBusFlags,Z,#$40                     ; bit 6: OBD request of $33 bytes taken: reply pending (ObdRequest sets, clears and tests it; HardwareCheck and SciRequestReceive read it)
         BCLR    >OC1D,Z,#$08
         LDAA    #$08
         STAA    >CFORC,Z
@@ -18216,7 +18216,7 @@ L1BED8:
 L1BEDA:
         DEC     >Iso9141StepTimer,Z
         BNE     L1BF18
-        BRSET   >IoStatus0B,Z,#$20,L1BEF2                ; bit 5: SCI line status, probably (SciPitService)
+        BRSET   >IoStatus0B,Z,#$20,L1BEF2                ; bit 5: SCI line status, probably (ObdRequest)
         TST     >Iso9141InitSteps,Z
         BEQ     L1BF12
         DEC     >Iso9141InitSteps,Z
@@ -18241,7 +18241,7 @@ L1BF18:
 L1BF1A:
         DEC     >Iso9141StepTimer,Z
         BNE     L1BF54
-        BRCLR   >IoStatus0B,Z,#$20,L1BF2A                ; bit 5: SCI line status, probably (SciPitService)
+        BRCLR   >IoStatus0B,Z,#$20,L1BF2A                ; bit 5: SCI line status, probably (ObdRequest)
         INC     >Iso9141InitBits,Z
 L1BF2A:
         DEC     >Iso9141InitSteps,Z
@@ -18266,7 +18266,7 @@ L1BF54:
 L1BF56:
         DEC     >Iso9141StepTimer,Z
         LBNE    L1BFE8
-        BRCLR   >IoStatus0B,Z,#$20,L1BF68                ; bit 5: SCI line status, probably (SciPitService)
+        BRCLR   >IoStatus0B,Z,#$20,L1BF68                ; bit 5: SCI line status, probably (ObdRequest)
         INC     >Iso9141InitBits,Z
 L1BF68:
         INC     >SciObdState,Z
@@ -18296,8 +18296,8 @@ L1BF9E:
         LDAA    >ObdTxHeader,Z
         CMPA    #$33
         BNE     L1BFDC
-        BSET    >DiagBusFlags,Z,#$40                     ; bit 6: OBD request of $33 bytes taken: reply pending (SciPitService)
-        BSET    >DiagBusFlags,Z,#$08                     ; bit 3: OBD reply in progress (SciPitService)
+        BSET    >DiagBusFlags,Z,#$40                     ; bit 6: OBD request of $33 bytes taken: reply pending (ObdRequest sets, clears and tests it; HardwareCheck and SciRequestReceive read it)
+        BSET    >DiagBusFlags,Z,#$08                     ; bit 3: OBD reply in progress (ObdRequest sets and clears it)
         LDD     #$0030
         STD     >SCCR0,Z
         BSET    >OC1D,Z,#$08
@@ -19505,7 +19505,7 @@ L1CD18:
         CMPA    #$15
         BCS     L1CD52
         BCLR    >SCCR1_L,Z,#$20                          ; bit 5: RIE: SCI receive interrupt enable
-        BSET    >DiagBusFlags,Z,#$80                     ; bit 7: SCI transmit pending (SciPitService, cleared by SciInterrupt)
+        BSET    >DiagBusFlags,Z,#$80                     ; bit 7: SCI transmit pending (SciInterrupt tests and clears it); no instruction sets it by name here
         LDAA    >SCSR_L,Z
         LDAA    >ObdTxHeader,Z
         STAA    >SCDR_L,Z
@@ -19526,7 +19526,7 @@ L1CD54:
         CMPA    #$15
         BLS     L1CD84
         BCLR    >SCCR1_L,Z,#$20                          ; bit 5: RIE: SCI receive interrupt enable
-        BSET    >DiagBusFlags,Z,#$80                     ; bit 7: SCI transmit pending (SciPitService, cleared by SciInterrupt)
+        BSET    >DiagBusFlags,Z,#$80                     ; bit 7: SCI transmit pending (SciInterrupt tests and clears it); no instruction sets it by name here
         LDAA    >SCSR_L,Z
         LDAA    >ObdTxHeader,Z
         STAA    >SCDR_L,Z
@@ -19605,7 +19605,7 @@ SciInterrupt:
         CLR     >SciReplyState,Z
         LDD     #$0AE7
         STD     >SciPointer,Z
-        BRSET   >DiagBusFlags,Z,#$80,L1CE62              ; bit 7: SCI transmit pending (SciPitService, cleared by SciInterrupt)
+        BRSET   >DiagBusFlags,Z,#$80,L1CE62              ; bit 7: SCI transmit pending (SciInterrupt tests and clears it); no instruction sets it by name here
         BRCLR   >SCSR_L,Z,#$0E,L1CE40                    ; bit 3: OR: SCI overrun; bit 2: NF: SCI noise flag; bit 1: FE: SCI framing error
         LDAB    >SCDR_L,Z
         BRA     L1CE88
@@ -19638,7 +19638,7 @@ L1CE62:
         STAA    >SCDR_L,Z
         BRA     L1CE90
 L1CE88:
-        BCLR    >DiagBusFlags,Z,#$80                     ; bit 7: SCI transmit pending (SciPitService, cleared by SciInterrupt)
+        BCLR    >DiagBusFlags,Z,#$80                     ; bit 7: SCI transmit pending (SciInterrupt tests and clears it); no instruction sets it by name here
         BCLR    >SCCR1_L,Z,#$80                          ; bit 7: TIE: SCI transmit interrupt enable
 L1CE90:
         PULM    E,D
@@ -19870,7 +19870,7 @@ MonTaskB:
         BLS     L1D11E
         BRSET   >Options032A,#$10,L1D0E6                 ; bit 4: fuel level from the bus instead of the sender, probably
         BRSET   >FaultSet0D,Z,#$02,L1D11E                ; bit 1: P1695
-        BRCLR   >FuelLevelFlags2,Z,#$01,L1D11E           ; bit 0: fuel level received from the bus (CcdReceive message $95, PciReceive; calibration bit $0331.4)
+        BRCLR   >FuelLevelFlags2,Z,#$01,L1D11E           ; bit 0: fuel level received from the bus (CcdReceive message $95; calibration bit $0331.4); FuelLevelProcess clears and tests it, MonTaskB reads it
 L1D0E6:
         LDAA    >FuelSenderScaled,Z
         CMPA    >MonTask657,Z
@@ -20447,7 +20447,7 @@ L1D6EC:
 ; Called from: CalcSpark
 ;---------------------------------------------------------------------------------------------------
 CalcBaseSpark:
-        BRSET   >FuelModeFlags,Z,#$20,L1D71A             ; bit 5: WOT mode: set by DetectWot once the WOT delay (WotFlagTimer) has passed; selects the WOT fuel constants and tables (CalcFuelPulse) and WOT spark (CalcBaseSpark); closed loop and learning stay off
+        BRSET   >FuelModeFlags,Z,#$20,L1D71A             ; bit 5: WOT mode: set and cleared by WotModeDelay once the WOT delay (WotFlagTimer) has passed; selects the WOT fuel constants and tables (CalcFuelPulse) and WOT spark (CalcBaseSpark); closed loop and learning stay off
         BCLR    >SparkFlags2,Z,#$10                      ; bit 4: base spark limited by the value at CalcBaseD3E (CalcBaseSpark)
         CLR     >SparkTrim1,Z
         LDX     #PartThrottleMapScale
@@ -20556,7 +20556,7 @@ L1D7EE:
 ;---------------------------------------------------------------------------------------------------
 SparkBaroCorr:
         CLRA
-        BRSET   >ThrottleState,Z,#$40,L1D81E             ; bit 6: wide-open throttle (DetectWot)
+        BRSET   >ThrottleState,Z,#$40,L1D81E             ; bit 6: wide-open throttle (ThrottleInputs sets and clears it); read by the fuel, spark, idle, EGR, purge and O2 code
         AIS     #$FC
         TSY
         LDX     #BaroSpark
@@ -20683,7 +20683,7 @@ L1D92C:
         BSET    >AfterStartSparkFlags,Z,#$20
         LBRA    L1DA30
 L1D934:
-        BRSET   >ThrottleState,Z,#$40,L1DA30             ; bit 6: wide-open throttle (DetectWot)
+        BRSET   >ThrottleState,Z,#$40,L1DA30             ; bit 6: wide-open throttle (ThrottleInputs sets and clears it); read by the fuel, spark, idle, EGR, purge and O2 code
         LDAA    <Baro,Z
         CMPA    >AfterStartRetardBaroMin
         LBCS    L1DA30
@@ -21294,8 +21294,8 @@ EmptyHook1DF30:
 ;---------------------------------------------------------------------------------------------------
 SpeedDampControl:
         BRCLR   >Options032E,#$40,L1E13A                 ; bit 6: speed damping spark on (SpeedDampOn)
-        BRSET   >EventSparkFlags,Z,#$08,L1DFD2           ; bit 3: pairs with bit 7 (EventCorrections, EventSparkControl, SpeedDampControl)
-        BRSET   >EventSparkFlags,Z,#$04,L1DFD2           ; bit 2: pairs with bit 6 (EventCorrections, EventSparkControl, SpeedDampControl)
+        BRSET   >EventSparkFlags,Z,#$08,L1DFD2           ; bit 3: pairs with bit 7 (EventCorrections, SpeedDampControl)
+        BRSET   >EventSparkFlags,Z,#$04,L1DFD2           ; bit 2: pairs with bit 6 (EventCorrections, SpeedDampControl)
         BRSET   >ObdPriorFailSwitch,Z,#$10,L1DFAE        ; bit 4: P0500: prior failure latch used by the family C monitor. Paired result bit in SwitchMonFlags. MonitorFlagsClear clears the latch.
         BRCLR   >EquipmentFlags,Z,#$20,L1DF5E            ; bit 5: automatic transmission: set at reset with Options0324 bit 1, or by CcdReceive when the transmission module is seen on the bus
         BRSET   >FaultSet0D,Z,#$01,L1DF5E                ; bit 0: P1698
@@ -21548,7 +21548,7 @@ L1E18E:
         CMPA    $1BD4
         BCS     L1E1A6
         BCLR    >EventSparkFlags2,Z,#$20                 ; bit 5: cleared by CamSignalCheck
-        BCLR    >EventSparkFlags,Z,#$1C                  ; bit 4: per-event spark restart: timers cleared (Isr_GPT_IC4OC5); EventSparkControl reads it; bit 3: pairs with bit 7 (EventCorrections, EventSparkControl, SpeedDampControl); bit 2: pairs with bit 6 (EventCorrections, EventSparkControl, SpeedDampControl)
+        BCLR    >EventSparkFlags,Z,#$1C                  ; bit 4: per-event spark restart: timers cleared (Isr_GPT_IC4OC5); MisfireTransient reads it; bit 3: pairs with bit 7 (EventCorrections, SpeedDampControl); bit 2: pairs with bit 6 (EventCorrections, SpeedDampControl)
         CMPA    #$FF
         BEQ     L1E1AA
 L1E1A6:

@@ -2044,13 +2044,13 @@ SciLogByte       equ $09B2        ; $F89B2
 SciErrors        equ $09B3        ; $F89B3
 DiagRamFlags     equ $09B4        ; $F89B4
 ;                 bit 7: RAM session of type 1 open (DiagRamSession1, parameter 1)
-;                 bit 6: RAM session of type 2 open: seed sent (DiagRamSession1, DiagSeedSend)
+;                 bit 6: RAM session of type 2 open: seed sent (DiagRamSession1 sets, clears and tests it; DiagRamSession2 reads it)
 ;                 bit 5: key accepted for session 1 (DiagRamSession2)
 ;                 bit 4: key accepted for session 2 (DiagRamSession2)
 ;                 bit 3: reply byte 1 pending (DiagRamSession1)
 ;                 bit 2: reply byte 2 pending (DiagRamSession1)
 ;                 bit 1: reply word pending (DiagRamSession1)
-;                 bit 0: diagnostic RAM access unlocked (DiagRamAddrAllowed, DiagWriteRamByte)
+;                 bit 0: diagnostic RAM access unlocked: set by DiagRamSession2 (key accepted); read by DiagRamAddrAllowed, DiagRamSession1, SciSendByte and AsdRelayControl
 DiagRam9B5       equ $09B5        ; $F89B5
 DiagRam9B6       equ $09B6        ; $F89B6
 DiagRam9B7       equ $09B7        ; $F89B7
@@ -2085,7 +2085,7 @@ BusStatus9D2     equ $09D2        ; $F89D2
 BusStatus9D3     equ $09D3        ; $F89D3
 BusStatus9D4     equ $09D4        ; $F89D4
 BusMsgFlags      equ $09D5        ; $F89D5
-;                 bit 7: bus EEPROM write: second kind stored (set by BusEepromWrite; sent and cleared by CcdTxEepromMsg, cleared by PciBuildMessage)
+;                 bit 7: bus EEPROM write: second kind stored (set by BusEepromWrite; sent and cleared by BusMsg91Build, cleared by PciPitTick)
 ;                 bit 6: bus EEPROM write: first kind stored (BusEepromWrite)
 ;                 bit 5: bus message $12 request taken (CcdReceive, PciReceive)
 ;                 bit 2: not used in 05269833AH: no instruction touches it (05293190AC: bus receive acknowledged (BusRxAck))
@@ -2121,7 +2121,7 @@ PciFlags3        equ $0A02        ; $F8A02
 ;                 bit 4: PCI transmit retry (PciTxStep, PciPitTick)
 ;                 bit 3: PCI rpm message timer running (PciRpmTimeout; set during the idle air reset loop)
 ;                 bit 2: PCI message $28 received (PciReceive); read by BusTimeoutCheck
-;                 bit 1: PCI spark status frame queued (PciSparkStatus, PciStateSet2)
+;                 bit 1: PCI spark status frame queued (set by PciStateSet2; sent and cleared by PciTxStep)
 ;                 bit 0: PCI frame in the transmit buffer (PciTxStep)
 PciFlags4        equ $0A03        ; $F8A03
 ;                 bit 7: PCI message $16 to send (PciStateSet2)
@@ -2153,7 +2153,7 @@ PciA19           equ $0A19        ; $F8A19
 BusTempRaw3      equ $0A1B        ; $F8A1B
 BattTempBusFlags equ $0A1C        ; $F8A1C
 SkimFlags        equ $0A1E        ; $F8A1E
-;                 bit 5: SKIM key message received (CcdReceive/PciReceive -> SkimKeyCheck)
+;                 bit 5: SKIM key message received (set by CcdReceive and PciReceive)
 ;                 bit 4: SKIM key matches (CcdReceive, PciReceive)
 ;                 bit 3: SKIM status message received
 ;                 bit 2: SKIM present on the bus, probably
@@ -2868,7 +2868,7 @@ IoStatus0B       equ $100B        ; $F900B
 ;                 bit 5: SCI line status, probably (SciPitService)
 ;                 bit 3: bus transmitter busy: CcdTransmit and the PCI transmit code skip BusTxStart while it is set
 IoIrqEnable      equ $100C        ; $F900C
-;                 bit 3: bus timer interrupt enable (word bit 11; PciTimeoutRestart sets it)
+;                 bit 3: bus timer interrupt enable (word bit 11; set with BSETW by Sub_31E2C, cleared with BCLRW by Sub_31DB4, IacResetLoop and O2HeaterMonitor)
 IoIrqStatus      equ $100E        ; $F900E
 ;                 bit 1: timer event: Isr_IRQ2 counts it in Irq2Counter for the misfire segment times
 IoTimer10        equ $1010        ; $F9010

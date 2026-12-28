@@ -1454,25 +1454,25 @@ ObdReadiness:
         BRSET   >DiagStatusFlags,Z,#$20,L20F0C           ; bit 5: readiness: every supported monitor complete (ObdReadiness)
         BRCLR   >Options033E,#$10,L20E20                 ; bit 4: catalyst monitor bank 1 (P0420) on: ObdMonitorOptionBits row 0; also readiness (ObdReadiness)
         BRCLR   >MonStatusCatBank1,Z,#$02,L20E24
-        BRSET   >MonStatusCatBank1,Z,#$10,L20E24         ; bit 4: P0420 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        BRSET   >MonStatusCatBank1,Z,#$10,L20E24         ; bit 4: P0420 fault seen (FaultStatusMap)
         BRCLR   >Options033E,#$08,L20E20                 ; bit 3: catalyst monitor bank 2 (P0432) on: ObdMonitorOptionBits row 1; also readiness (ObdReadiness)
         BRCLR   >MonStatusCatBank2,Z,#$02,L20E24
-        BRSET   >MonStatusCatBank2,Z,#$10,L20E24         ; bit 4: P0432 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        BRSET   >MonStatusCatBank2,Z,#$10,L20E24         ; bit 4: P0432 fault seen (FaultStatusMap)
 L20E20:
         BCLR    <ReadinessIncomplete,Z,#$01
 L20E24:
         BRCLR   >Options033E,#$80,L20E48                 ; bit 7: O2 response monitor, sensor 1 (P0133) on: ObdMonitorOptionBits row 2; also readiness (ObdReadiness)
         BRCLR   >MonStatusO2Resp1,Z,#$02,L20E4C
-        BRSET   >MonStatusO2Resp1,Z,#$10,L20E4C          ; bit 4: P0133 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        BRSET   >MonStatusO2Resp1,Z,#$10,L20E4C          ; bit 4: P0133 fault seen (FaultStatusMap)
         BRCLR   >Options033E,#$40,L20E48                 ; bit 6: O2 response monitor, sensor 2 (P0153) on: ObdMonitorOptionBits row 3; also readiness (ObdReadiness)
         BRCLR   >MonStatusO2Resp2,Z,#$02,L20E4C
-        BRSET   >MonStatusO2Resp2,Z,#$10,L20E4C          ; bit 4: P0153 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        BRSET   >MonStatusO2Resp2,Z,#$10,L20E4C          ; bit 4: P0153 fault seen (FaultStatusMap)
 L20E48:
         BCLR    <ReadinessIncomplete,Z,#$20
 L20E4C:
         BRCLR   >Options033E,#$01,L20E5E                 ; bit 0: EGR flow monitor supported (EgrFlowMonitor, ObdReadiness); row 5 of ObdMonitorOptionBits
         BRCLR   >MonStatusEgrFlow,Z,#$02,L20E62
-        BRSET   >MonStatusEgrFlow,Z,#$10,L20E62          ; bit 4: P0401 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        BRSET   >MonStatusEgrFlow,Z,#$10,L20E62          ; bit 4: P0401 fault seen (FaultStatusMap)
 L20E5E:
         BCLR    <ReadinessIncomplete,Z,#$80
 L20E62:
@@ -1485,26 +1485,26 @@ L20E62:
         BRSET   >FaultMem0F,Z,#$02,L20EAA                ; bit 1: P0441
         BRSET   >FaultMem03,Z,#$04,L20EAA                ; bit 2: P0443
         BRCLR   >MonStatusLdp,Z,#$02,L20EAE
-        BRSET   >MonStatusLdp,Z,#$10,L20EAE              ; bit 4: P0442 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        BRSET   >MonStatusLdp,Z,#$10,L20EAE              ; bit 4: P0442 fault seen (FaultStatusMap)
         BRCLR   >MonStatusPurge,Z,#$02,L20EAE            ; bit 1: read by ObdReadiness and PurgeFlowTest
-        BRSET   >MonStatusPurge,Z,#$10,L20EAE            ; bit 4: read by ObdReadiness; P0441 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        BRSET   >MonStatusPurge,Z,#$10,L20EAE            ; bit 4: P0441 fault seen (FaultStatusMap); ObdReadiness reads it
 L20EAA:
         BCLR    <ReadinessIncomplete,Z,#$04
 L20EAE:
         BRCLR   >Options033F,#$80,L20EF6                 ; bit 7: heater monitor for O2 sensor 1 supported (O2HeaterMonitor, ObdReadiness)
         BRCLR   >MonStatusO2Sensor1,Z,#$02,L20EFA
-        BRSET   >MonStatusO2Sensor1,Z,#$10,L20EFA        ; bit 4: P0135 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        BRSET   >MonStatusO2Sensor1,Z,#$10,L20EFA        ; bit 4: P0135 fault seen (FaultStatusMap)
         BRCLR   >Options033F,#$40,L20ED2                 ; bit 6: heater monitor for O2 sensor 2 supported
         BRCLR   >MonStatusO2Sensor2,Z,#$02,L20EFA
-        BRSET   >MonStatusO2Sensor2,Z,#$10,L20EFA        ; bit 4: P0155 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        BRSET   >MonStatusO2Sensor2,Z,#$10,L20EFA        ; bit 4: P0155 fault seen (FaultStatusMap)
 L20ED2:
         BRCLR   >Options033F,#$20,L20EE4                 ; bit 5: heater monitor for O2 sensor 3 (downstream 1) supported
         BRCLR   >MonStatusO2Sensor3,Z,#$02,L20EFA
-        BRSET   >MonStatusO2Sensor3,Z,#$10,L20EFA        ; bit 4: P0141 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        BRSET   >MonStatusO2Sensor3,Z,#$10,L20EFA        ; bit 4: P0141 fault seen (FaultStatusMap)
 L20EE4:
         BRCLR   >Options033F,#$10,L20EF6                 ; bit 4: heater monitor for O2 sensor 4 (downstream 2) supported
         BRCLR   >MonStatusO2Sensor4,Z,#$02,L20EFA
-        BRSET   >MonStatusO2Sensor4,Z,#$10,L20EFA        ; bit 4: P0161 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        BRSET   >MonStatusO2Sensor4,Z,#$10,L20EFA        ; bit 4: P0161 fault seen (FaultStatusMap)
 L20EF6:
         BCLR    <ReadinessIncomplete,Z,#$40
 L20EFA:
