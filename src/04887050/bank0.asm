@@ -6513,7 +6513,7 @@ CondList29D8:
 CondList2A3D:
         dc.b    $03                                      ; entries
         dc.b    $00,$AD,$00,$80                          ; MonStatusO2Resp1 needs clear: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 2) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
-        dc.b    $00,$AD,$00,$10                          ; MonStatusO2Resp1 needs clear: P0133 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$AD,$00,$10                          ; MonStatusO2Resp1 needs clear: P0133 fault seen (FaultStatusMap); no routine names the bit here
         dc.b    $01,$B3,$04,$10                          ; $01B3,Z needs above $10
 
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
@@ -6720,11 +6720,11 @@ CondList2DA6:
 ;---------------------------------------------------------------------------------------------------
 CondList2E0B:
         dc.b    $07                                      ; entries
-        dc.b    $00,$B1,$00,$10                          ; MonStatusEgrFlow needs clear: P0401 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
-        dc.b    $00,$B5,$00,$14                          ; MonStatusFuelSysTooRich1 needs clear: P0172 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap); bit 2
-        dc.b    $00,$B3,$00,$10                          ; MonStatusFuelSysTooLean1 needs clear: P0171 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$B1,$00,$10                          ; MonStatusEgrFlow needs clear: P0401 fault seen (FaultStatusMap); EgrMonitorTask reads it
+        dc.b    $00,$B5,$00,$14                          ; MonStatusFuelSysTooRich1 needs clear: P0172 fault seen (FaultStatusMap); no routine names the bit here; bit 2
+        dc.b    $00,$B3,$00,$10                          ; MonStatusFuelSysTooLean1 needs clear: P0171 fault seen (FaultStatusMap); no routine names the bit here
         dc.b    $00,$B2,$00,$14                          ; MonStatusMisfire needs clear: bit 4; bit 2
-        dc.b    $00,$AD,$00,$14                          ; MonStatusO2Resp1 needs clear: P0133 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap); bit 2
+        dc.b    $00,$AD,$00,$14                          ; MonStatusO2Resp1 needs clear: P0133 fault seen (FaultStatusMap); no routine names the bit here; bit 2
         dc.b    $00,$35,$00,$08                          ; VacLeakFlags needs clear: fuel level low: set by FuelLevelProcess with FuelSenderFiltered above FuelLowSenderMin, cleared after two mileage steps (FuelLowMileCount) at or below FuelLowSenderClear; most monitors (TCC, O2, cam/crank, VSS, MAP, thermostat, WOT lean, idle rpm, switch and brake monitors) wait while it is set
         dc.b    $00,$B7,$06,$03                          ; MonStatusLdp needs below $03
 
@@ -6740,12 +6740,12 @@ CondList2E0B:
 ;---------------------------------------------------------------------------------------------------
 CondList2E70:
         dc.b    $06                                      ; entries
-        dc.b    $00,$AD,$00,$10                          ; MonStatusO2Resp1 needs clear: P0133 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$AD,$00,$10                          ; MonStatusO2Resp1 needs clear: P0133 fault seen (FaultStatusMap); no routine names the bit here
         dc.b    $00,$AD,$02,$02                          ; MonStatusO2Resp1 needs all set: bit 1
         dc.b    $00,$AF,$00,$10                          ; MonStatusO2Heaters needs clear: bit 4
         dc.b    $00,$B2,$00,$10                          ; MonStatusMisfire needs clear: bit 4
-        dc.b    $00,$B3,$00,$10                          ; MonStatusFuelSysTooLean1 needs clear: P0171 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
-        dc.b    $00,$B5,$00,$10                          ; MonStatusFuelSysTooRich1 needs clear: P0172 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$B3,$00,$10                          ; MonStatusFuelSysTooLean1 needs clear: P0171 fault seen (FaultStatusMap); no routine names the bit here
+        dc.b    $00,$B5,$00,$10                          ; MonStatusFuelSysTooRich1 needs clear: P0172 fault seen (FaultStatusMap); no routine names the bit here
 
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
@@ -6783,10 +6783,10 @@ CondList2F12:
         dc.b    $00,$B5,$00,$04                          ; MonStatusFuelSysTooRich1 needs clear: bit 2
         dc.b    $00,$AB,$00,$04                          ; MonStatusCatBank1 needs clear: bit 2
         dc.b    $00,$B2,$00,$10                          ; MonStatusMisfire needs clear: bit 4
-        dc.b    $00,$AD,$00,$10                          ; MonStatusO2Resp1 needs clear: P0133 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$AD,$00,$10                          ; MonStatusO2Resp1 needs clear: P0133 fault seen (FaultStatusMap); no routine names the bit here
         dc.b    $00,$AF,$00,$10                          ; MonStatusO2Heaters needs clear: bit 4
-        dc.b    $00,$B3,$00,$10                          ; MonStatusFuelSysTooLean1 needs clear: P0171 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
-        dc.b    $00,$B5,$00,$10                          ; MonStatusFuelSysTooRich1 needs clear: P0172 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$B3,$00,$10                          ; MonStatusFuelSysTooLean1 needs clear: P0171 fault seen (FaultStatusMap); no routine names the bit here
+        dc.b    $00,$B5,$00,$10                          ; MonStatusFuelSysTooRich1 needs clear: P0172 fault seen (FaultStatusMap); no routine names the bit here
         dc.b    $03,$A0,$04,$1C                          ; RunTime needs above $1C
         dc.b    $00,$35,$00,$08                          ; VacLeakFlags needs clear: fuel level low: set by FuelLevelProcess with FuelSenderFiltered above FuelLowSenderMin, cleared after two mileage steps (FuelLowMileCount) at or below FuelLowSenderClear; most monitors (TCC, O2, cam/crank, VSS, MAP, thermostat, WOT lean, idle rpm, switch and brake monitors) wait while it is set
         dc.b    $03,$15,$04,$84                          ; BatteryTemp needs above $84
@@ -6805,7 +6805,7 @@ CondList2F12:
 CondList2F77:
         dc.b    $02                                      ; entries
         dc.b    $00,$AD,$00,$80                          ; MonStatusO2Resp1 needs clear: monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 2) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set
-        dc.b    $00,$AD,$00,$10                          ; MonStatusO2Resp1 needs clear: P0133 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$AD,$00,$10                          ; MonStatusO2Resp1 needs clear: P0133 fault seen (FaultStatusMap); no routine names the bit here
 
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
         dc.b    $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
@@ -6887,9 +6887,9 @@ CondList3057:
 ;---------------------------------------------------------------------------------------------------
 CondList30A8:
         dc.b    $06                                      ; entries
-        dc.b    $00,$B0,$00,$10                          ; MonStatusPurge needs clear: read by ObdReadiness; P0441 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$B0,$00,$10                          ; MonStatusPurge needs clear: P0441 fault seen (FaultStatusMap); no routine names the bit here
         dc.b    $00,$AF,$00,$10                          ; MonStatusO2Heaters needs clear: bit 4
-        dc.b    $00,$B1,$00,$10                          ; MonStatusEgrFlow needs clear: P0401 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$B1,$00,$10                          ; MonStatusEgrFlow needs clear: P0401 fault seen (FaultStatusMap); EgrMonitorTask reads it
         dc.b    $00,$35,$00,$08                          ; VacLeakFlags needs clear: fuel level low: set by FuelLevelProcess with FuelSenderFiltered above FuelLowSenderMin, cleared after two mileage steps (FuelLowMileCount) at or below FuelLowSenderClear; most monitors (TCC, O2, cam/crank, VSS, MAP, thermostat, WOT lean, idle rpm, switch and brake monitors) wait while it is set
         dc.b    $03,$15,$04,$79                          ; BatteryTemp needs above $79
         dc.b    $00,$0D,$04,$B6                          ; Baro needs above $B6
@@ -6937,9 +6937,9 @@ CondList310E:
 CondList315F:
         dc.b    $07                                      ; entries
         dc.b    $00,$B2,$00,$10                          ; MonStatusMisfire needs clear: bit 4
-        dc.b    $00,$B0,$00,$10                          ; MonStatusPurge needs clear: read by ObdReadiness; P0441 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$B0,$00,$10                          ; MonStatusPurge needs clear: P0441 fault seen (FaultStatusMap); no routine names the bit here
         dc.b    $00,$AF,$00,$10                          ; MonStatusO2Heaters needs clear: bit 4
-        dc.b    $00,$B1,$00,$10                          ; MonStatusEgrFlow needs clear: P0401 fault seen: SciDiagCommand lists the code while it is set (FaultStatusMap)
+        dc.b    $00,$B1,$00,$10                          ; MonStatusEgrFlow needs clear: P0401 fault seen (FaultStatusMap); EgrMonitorTask reads it
         dc.b    $03,$15,$04,$79                          ; BatteryTemp needs above $79
         dc.b    $00,$0D,$04,$B6                          ; Baro needs above $B6
         dc.b    $00,$35,$00,$08                          ; VacLeakFlags needs clear: fuel level low: set by FuelLevelProcess with FuelSenderFiltered above FuelLowSenderMin, cleared after two mileage steps (FuelLowMileCount) at or below FuelLowSenderClear; most monitors (TCC, O2, cam/crank, VSS, MAP, thermostat, WOT lean, idle rpm, switch and brake monitors) wait while it is set
@@ -7778,18 +7778,18 @@ BitCollectMaps:
         dc.b    $04,$7E,$40,$40                          ; out bit 6 <- ControlFlags943 & $40 (output toggled by actuator test steps (ActuatorTestMain, OutputTestOcFire); QSPI driver bit, active low, off when set)
         dc.b    $08,$02,$08,$20                          ; out bit 5 <- IoStatus2 & $08 (bit 3)
         dc.b    $04,$7E,$10,$10                          ; out bit 4 <- ControlFlags943 & $10 (ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip)
-        dc.b    $04,$7F,$20,$08                          ; out bit 3 <- ControlFlags944 & $20 (output toggled by EgrOutputTest (with ControlFlags943 bit 2), not read; QSPI driver bit, active low, off when set)
+        dc.b    $04,$7F,$20,$08                          ; out bit 3 <- ControlFlags944 & $20 (output toggled by the output tests (ActuatorTestMain, OutputTestLdp), not read; QSPI driver bit, active low, off when set)
         dc.b    $04,$7E,$08,$04                          ; out bit 2 <- ControlFlags943 & $08 (fuel pump relay off when set, probably (active low like bit 4, set and cleared with it; own actuator test step))
-        dc.b    $04,$7F,$04,$02                          ; out bit 1 <- ControlFlags944 & $04 (EGR on when set (EgrEnable): the driver output (QSPI driver bit, active low) is then off, so the EGR solenoid is de-energized and passes vacuum to the EGR valve, probably; cleared with the engine stopped, before EgrOnDelay and on the EGR faults)
+        dc.b    $04,$7F,$04,$02                          ; out bit 1 <- ControlFlags944 & $04 (EGR on when set (EgrOutputControl): the driver output (QSPI driver bit, active low) is then off, so the EGR solenoid is de-energized and passes vacuum to the EGR valve, probably; cleared with the engine stopped, before EgrOnDelay and on the EGR faults; FuelCorrections, EventCounters, EgrSparkCalc and DiagOptionCode read it)
         dc.b    $04,$7E,$01,$01                          ; out bit 0 <- ControlFlags943 & $01 (A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it)
 ; map 2 ($418E): used by DiagOptionCode
         dc.b    $04,$7F,$08,$80                          ; out bit 7 <- ControlFlags944 & $08 (second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted)
-        dc.b    $04,$7F,$10,$40                          ; out bit 6 <- ControlFlags944 & $10 (radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; BusTempFlag, output test)
-        dc.b    $04,$7F,$80,$20                          ; out bit 5 <- ControlFlags944 & $80 (speed control lamp output (QSPI driver bit, active low, lamp on when clear): CruiseLampOutput clears it while IoCtl13 bit 7 is set, SpeedCtlState bit 7 is clear and SpeedCtlSetSpeed is non-zero, and sets it otherwise)
+        dc.b    $04,$7F,$10,$40                          ; out bit 6 <- ControlFlags944 & $10 (radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; the output tests (ActuatorTestMain, OutputTestLdp) drive it too)
+        dc.b    $04,$7F,$80,$20                          ; out bit 5 <- ControlFlags944 & $80 (lamp output off when set (QSPI driver bit, active low), probably the speed control lamp (CruiseLampOutput): cleared while the engine turns with IoCtl13 bit 7 set, speed control engaged (SpeedCtlState bit 7 clear) and a set speed stored, and with the engine stopped while Count3s is 0; set otherwise and when speed control is not fitted (EquipmentFlags bit 5); driven only with Options031D bit 1 or 3; set at reset)
         dc.b    $08,$13,$80,$10                          ; out bit 4 <- IoCtl13 & $80 (bit 7)
         dc.b    $08,$02,$10,$08                          ; out bit 3 <- IoStatus2 & $10 (bit 4)
-        dc.b    $04,$7F,$02,$04                          ; out bit 2 <- ControlFlags944 & $02 (QSPI driver output (active low, on when clear) driven by MilRequestControl from Count3s and EngineStateFlags bit 7, probably a timed lamp check; the output is not identified)
-        dc.b    $04,$7F,$01,$02                          ; out bit 1 <- ControlFlags944 & $01 (lamp output of MilLampOutput (QSPI driver bit, active low, lamp on when clear), changed together with ControlFlagsC39 bit 3 while Options031D bits 0, 1 or 3 are set (otherwise the state goes on the bus through CcdTxA4); probably the check-engine lamp)
+        dc.b    $04,$7F,$02,$04                          ; out bit 2 <- ControlFlags944 & $02 (charge lamp output off when set, probably (QSPI driver bit, active low; MilRequestControl): with the engine turning and Count3s past 3, cleared (lamp on) while the battery voltage is low (ChargeMonFlags bit 2) or a charge-lamp fault was reported (ChargeMonFlags bit 0) and set otherwise; with the engine stopped cleared while Count3s is 0)
+        dc.b    $04,$7F,$01,$02                          ; out bit 1 <- ControlFlags944 & $01 (MIL lamp output off when set (QSPI driver bit, active low; MilLampOutput): cleared with ControlFlagsC39 bit 3 when bit 4 asks for the MIL, set when it no longer does and with the engine turning and no fault listed (FaultListLast 0); driven only with Options031D bit 0, otherwise the lamp state goes out on the bus (CcdTxA4))
         dc.b    $04,$7E,$02,$01                          ; out bit 0 <- ControlFlags943 & $02 (used by MtvTiming and MtvRateLookup (manifold tuning valve output, probably) and by the actuator test (ActuatorTestMain))
 ; map 3 ($41AE): used by DiagOptionCode
         dc.b    $00,$00,$00,$80                          ; unused
@@ -7817,11 +7817,11 @@ BitCollectMaps:
         dc.b    $00,$00,$00,$08                          ; unused
         dc.b    $00,$00,$00,$04                          ; unused
         dc.b    $04,$8C,$01,$02                          ; out bit 1 <- SecurityStatus & $01 (bit 0)
-        dc.b    $04,$59,$01,$01                          ; out bit 0 <- SecurityFlags & $01 (security status to be sent (CcdReceive, SecurityStatusCalc))
+        dc.b    $04,$59,$01,$01                          ; out bit 0 <- SecurityFlags & $01 (security status to be sent (set by CcdReceive; CcdA4StatusBytes sends and clears it))
 ; map 6 ($420E): used by CcdA4StatusBytes
         dc.b    $00,$00,$00,$80                          ; unused
         dc.b    $03,$05,$20,$40                          ; out bit 6 <- DriveFlags & $20 (transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear))
-        dc.b    $01,$10,$10,$20                          ; out bit 5 <- ControlFlagsC39 & $10 (set at reset and by ObdMonitorRecords together with DiagStatusFlags bit 3; cleared by ObdMonitorRecords when DiagModeFlags bit 7 is set and by ClearFaultHistoryAndCurrentState. EGR and OBD code read it. In the reference it is a transmission MIL request copied from a bus status byte; that source is not confirmed on this family.)
+        dc.b    $01,$10,$10,$20                          ; out bit 5 <- ControlFlagsC39 & $10 (MIL request: set at reset; MilRequestControl sets it while DiagStatusFlags bit 3, TransMilState bit 3 or CamCrankFlags bit 0 is set and clears it otherwise (not with DiagStatusFlags bit 7 pending); the clear-codes sequence toggles it (ClearFaultHistoryAndCurrentState); set and cleared by ObdMonitorRecords; EgrOutputControl, ObdRequest, ObdMonitorMain, MisfireFaultRecord and ObdFaultProcess read it)
         dc.b    $00,$00,$00,$10                          ; unused
         dc.b    $04,$7E,$01,$08                          ; out bit 3 <- ControlFlags943 & $01 (A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it)
         dc.b    $03,$03,$01,$04                          ; out bit 2 <- SwitchInputs & $01 (brake switch (BrakeSwitchMonitor, idle, speed damping, purge test))
@@ -7834,15 +7834,15 @@ BitCollectMaps:
         dc.b    $04,$02,$40,$03                          ; out bit 1 <- EventSparkFlags2 & $40 (input capture 4 edge of the second kind seen (Isr_GPT_IC4OC5); reported on the bus)
         dc.b    $01,$1C,$08,$08                          ; out bit 3 <- SpeedCtlFlags & $08 (driver override: throttle past SpeedCtlOverrideMargin (SpeedCtlControl))
         dc.b    $00,$00,$00,$04                          ; unused
-        dc.b    $04,$01,$08,$02                          ; out bit 1 <- EventSparkFlags & $08 (pairs with bit 7 (EventCorrections, EventSparkControl, SpeedDampControl))
-        dc.b    $04,$01,$04,$01                          ; out bit 0 <- EventSparkFlags & $04 (pairs with bit 6 (EventCorrections, EventSparkControl, SpeedDampControl))
+        dc.b    $04,$01,$08,$02                          ; out bit 1 <- EventSparkFlags & $08 (pairs with bit 7 (EventCorrections, EventSparkControl, SurgeSparkControl))
+        dc.b    $04,$01,$04,$01                          ; out bit 0 <- EventSparkFlags & $04 (pairs with bit 6 (EventCorrections, EventSparkControl, SurgeSparkControl))
 ; map 8 ($424E)
         dc.b    $00,$B1,$02,$80                          ; out bit 7 <- MonStatusEgrFlow & $02 (bit 1)
         dc.b    $00,$AF,$02,$40                          ; out bit 6 <- MonStatusO2Heaters & $02 (bit 1)
         dc.b    $00,$AD,$02,$20                          ; out bit 5 <- MonStatusO2Resp1 & $02 (bit 1)
         dc.b    $00,$00,$00,$10                          ; unused
         dc.b    $00,$00,$00,$08                          ; unused
-        dc.b    $00,$B0,$02,$04                          ; out bit 2 <- MonStatusPurge & $02 (not used in family A: only the CLR in MonitorFlagsClear writes it (in 05293190AC: read by ObdReadiness and PurgeFlowTest))
+        dc.b    $00,$B0,$02,$04                          ; out bit 2 <- MonStatusPurge & $02 (no routine names this bit here (05293190AC: read by ObdReadiness and PurgeFlowTest))
         dc.b    $00,$00,$00,$02                          ; unused
         dc.b    $00,$AB,$02,$01                          ; out bit 0 <- MonStatusCatBank1 & $02 (bit 1)
 ; map 9 ($426E): used by DiagStatusBits
@@ -8644,7 +8644,7 @@ L04F3E:
 L04F4C:
         STAA    >CylinderIndex,Z
         BRCLR   $031F,#$C0,L04F5C
-        BCLRW   >IoStatus2,Z,#$0400                      ; IoStatus2.2: tested by KnockChipConfig
+        BCLRW   >IoStatus2,Z,#$0400                      ; IoStatus2.2: only a word instruction names it here (BCLRW in Isr_GPT_IC1) (05293190AC: tested by KnockChipConfig)
 L04F5C:
         BCLR    >SparkFlags,Z,#$80                       ; bit 7: set at a reference event while IoInputs0 bit 2 (ASD output present, probably) is high (Isr_GPT_IC1)
         BRCLR   >CrankSyncFlags,Z,#$40,L05038            ; bit 6: at least one reference event since the engine started turning (Isr_GPT_IC1)
@@ -9261,11 +9261,11 @@ L055A8:
         LBEQ    L05714
         JSR     IacChargeStepCalc
         BRCLR   >EngineStateFlags,Z,#$80,L0567C          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
-        BRSET   >FieldFlags,Z,#$20,L05662                ; bit 5: field ramp reached its end step (FieldRampControl)
+        BRSET   >FieldFlags,Z,#$20,L05662                ; bit 5: field ramp reached its end step (ChargeControl)
         LDAA    >Count3s,Z
         CMPA    $0355
         BCS     L055DC
-        BSET    >FieldFlags,Z,#$20                       ; bit 5: field ramp reached its end step (FieldRampControl)
+        BSET    >FieldFlags,Z,#$20                       ; bit 5: field ramp reached its end step (ChargeControl)
         LBRA    L05662
 L055DC:
         LDAA    >CoolantTemp,Z
@@ -9277,13 +9277,13 @@ L055DC:
         LDAA    >EngineRpm,Z
         CMPA    >FieldRampRpmMin
         BCC     L0560C
-        BCLR    >FieldFlags,Z,#$18                       ; bit 4: field ramp held at a fixed duty (FieldRampControl); bit 3: field ramp active (FieldRampControl); ChargeControl and BatteryLowFlag read it
+        BCLR    >FieldFlags,Z,#$18                       ; bit 4: field ramp held at a fixed duty (ChargeControl); BatteryLowFlag reads it; bit 3: field ramp active (ChargeControl sets and clears it); MainLoopCounters reads it
         CLR     >FieldRampDutyStep,Z
         CLRW    >FieldRampPasses,Z
         BRA     L0567C
 L0560C:
-        BRSET   >FieldFlags,Z,#$10,L05662                ; bit 4: field ramp held at a fixed duty (FieldRampControl)
-        BSET    >FieldFlags,Z,#$08                       ; bit 3: field ramp active (FieldRampControl); ChargeControl and BatteryLowFlag read it
+        BRSET   >FieldFlags,Z,#$10,L05662                ; bit 4: field ramp held at a fixed duty (ChargeControl); BatteryLowFlag reads it
+        BSET    >FieldFlags,Z,#$08                       ; bit 3: field ramp active (ChargeControl sets and clears it); MainLoopCounters reads it
         LDAB    #$0E
         CLR     >FieldRampDutyStep,Z
         LDE     >FieldRampTime1
@@ -9307,20 +9307,20 @@ L0560C:
         LDAA    #$64
         STAA    >FieldRampDutyStep,Z
 L05662:
-        BSET    >FieldFlags,Z,#$10                       ; bit 4: field ramp held at a fixed duty (FieldRampControl)
-        BCLR    >FieldFlags,Z,#$08                       ; bit 3: field ramp active (FieldRampControl); ChargeControl and BatteryLowFlag read it
+        BSET    >FieldFlags,Z,#$10                       ; bit 4: field ramp held at a fixed duty (ChargeControl); BatteryLowFlag reads it
+        BCLR    >FieldFlags,Z,#$08                       ; bit 3: field ramp active (ChargeControl sets and clears it); MainLoopCounters reads it
         LDAA    >EngineRpm,Z
         CMPA    #$0C
         BCS     L0567C
         CMPA    #$10
         BCC     L05688
-        BRSET   >ChargeMonFlags,Z,#$10,L05688            ; bit 4: engine rpm above FieldRpmMin: field ramp started (FieldRampControl)
+        BRSET   >ChargeMonFlags,Z,#$10,L05688            ; bit 4: engine rpm above FieldRpmMin: field ramp started (ChargeControl)
 L0567C:
-        BCLR    >FieldFlags,Z,#$10                       ; bit 4: field ramp held at a fixed duty (FieldRampControl)
-        BCLR    >ChargeMonFlags,Z,#$10                   ; bit 4: engine rpm above FieldRpmMin: field ramp started (FieldRampControl)
+        BCLR    >FieldFlags,Z,#$10                       ; bit 4: field ramp held at a fixed duty (ChargeControl); BatteryLowFlag reads it
+        BCLR    >ChargeMonFlags,Z,#$10                   ; bit 4: engine rpm above FieldRpmMin: field ramp started (ChargeControl)
         LBRA    L0570A
 L05688:
-        BSET    >ChargeMonFlags,Z,#$10                   ; bit 4: engine rpm above FieldRpmMin: field ramp started (FieldRampControl)
+        BSET    >ChargeMonFlags,Z,#$10                   ; bit 4: engine rpm above FieldRpmMin: field ramp started (ChargeControl)
         BRCLR   >ChargeMonFlags,Z,#$40,L056B8            ; bit 6: charging low long enough to fail (ChargeMonFailTime reached, ChargeLowMonitor)
         XGDX
         TST     >ChargeStepCount,Z
@@ -9842,8 +9842,8 @@ L05ED4:
         JMP     $00000,X
 L05EE6:
         BCLR    >Ic4Flags,Z,#$10
-        BSET    >EventSparkFlags,Z,#$08                  ; bit 3: pairs with bit 7 (EventCorrections, EventSparkControl, SpeedDampControl)
-        BCLR    >EventSparkFlags,Z,#$04                  ; bit 2: pairs with bit 6 (EventCorrections, EventSparkControl, SpeedDampControl)
+        BSET    >EventSparkFlags,Z,#$08                  ; bit 3: pairs with bit 7 (EventCorrections, EventSparkControl, SurgeSparkControl)
+        BCLR    >EventSparkFlags,Z,#$04                  ; bit 2: pairs with bit 6 (EventCorrections, EventSparkControl, SurgeSparkControl)
         BCLR    >EventSparkFlags2,Z,#$50                 ; bit 6: input capture 4 edge of the second kind seen (Isr_GPT_IC4OC5); reported on the bus; bit 4: per-event spark state from the park/neutral switch (Isr_GPT_IC4OC5); EventSparkControl reads it
         LDAB    #$00
         TBXK
@@ -9858,12 +9858,12 @@ L05F00:
         LBRA    L05FA0
 L05F18:
         BCLR    >Ic4Flags,Z,#$10
-        BCLR    >EventSparkFlags,Z,#$0C                  ; bit 3: pairs with bit 7 (EventCorrections, EventSparkControl, SpeedDampControl); bit 2: pairs with bit 6 (EventCorrections, EventSparkControl, SpeedDampControl)
+        BCLR    >EventSparkFlags,Z,#$0C                  ; bit 3: pairs with bit 7 (EventCorrections, EventSparkControl, SurgeSparkControl); bit 2: pairs with bit 6 (EventCorrections, EventSparkControl, SurgeSparkControl)
         BRA     L05FA0
 L05F22:
         BCLR    >Ic4Flags,Z,#$10
-        BSET    >EventSparkFlags,Z,#$04                  ; bit 2: pairs with bit 6 (EventCorrections, EventSparkControl, SpeedDampControl)
-        BCLR    >EventSparkFlags,Z,#$08                  ; bit 3: pairs with bit 7 (EventCorrections, EventSparkControl, SpeedDampControl)
+        BSET    >EventSparkFlags,Z,#$04                  ; bit 2: pairs with bit 6 (EventCorrections, EventSparkControl, SurgeSparkControl)
+        BCLR    >EventSparkFlags,Z,#$08                  ; bit 3: pairs with bit 7 (EventCorrections, EventSparkControl, SurgeSparkControl)
         BSET    >EventSparkFlags2,Z,#$10                 ; bit 4: per-event spark state from the park/neutral switch (Isr_GPT_IC4OC5); EventSparkControl reads it
         BCLR    >EventSparkFlags2,Z,#$40                 ; bit 6: input capture 4 edge of the second kind seen (Isr_GPT_IC4OC5); reported on the bus
         LDAB    #$00
@@ -9879,7 +9879,7 @@ L05F40:
 L05F52:
         BSET    >EventSparkFlags2,Z,#$01                 ; bit 0: input capture 4 edge pending (Isr_GPT_IC4OC5)
         BSET    >EventSparkFlags,Z,#$10                  ; bit 4: per-event spark restart: timers cleared (Isr_GPT_IC4OC5); EventSparkControl reads it
-        BSET    >EventSparkFlags,Z,#$20                  ; bit 5: per-event history to be refilled (Isr_GPT_IC4OC5, cleared by EventTableCheck)
+        BSET    >EventSparkFlags,Z,#$20                  ; bit 5: per-event history to be refilled (set by Isr_GPT_IC4OC5, cleared by EventCorrections); FinishFuelPulse reads it
         LDAB    $00,X
         LDAA    >ThrottleAboveClosed,Z
         AIX     #$01
@@ -9898,7 +9898,7 @@ L05F74:
         BRA     L05FA0
 L05F84:
         BRCLR   >EventSparkFlags2,Z,#$01,L05F8E          ; bit 0: input capture 4 edge pending (Isr_GPT_IC4OC5)
-        BCLR    >EventSparkFlags,Z,#$0C                  ; bit 3: pairs with bit 7 (EventCorrections, EventSparkControl, SpeedDampControl); bit 2: pairs with bit 6 (EventCorrections, EventSparkControl, SpeedDampControl)
+        BCLR    >EventSparkFlags,Z,#$0C                  ; bit 3: pairs with bit 7 (EventCorrections, EventSparkControl, SurgeSparkControl); bit 2: pairs with bit 6 (EventCorrections, EventSparkControl, SurgeSparkControl)
 L05F8E:
         CLR     >Ic4866,Z
         STE     >Ic486A,Z
@@ -10244,7 +10244,7 @@ L066F4:
 ;---------------------------------------------------------------------------------------------------
 WotEnrichControl:
         BRSET   >SensorFaultFlags,Z,#$10,L0675E          ; bit 4: throttle sensor fault: P0122, P0123 or P1295 (SensorFaultCollect)
-        BRCLR   >ThrottleState,Z,#$40,L06764             ; bit 6: wide-open throttle (DetectWot)
+        BRCLR   >ThrottleState,Z,#$40,L06764             ; bit 6: wide-open throttle (set and cleared by ThrottleInputs); read by the fuel, spark, idle, purge and O2 code
         CLR     >WotEnrichTimer2,Z
         LDAA    >CoolantTemp,Z
         CMPA    >WotEnrichCoolantMin
@@ -10399,7 +10399,7 @@ L068BC:
 ;---------------------------------------------------------------------------------------------------
 WotModeDelay:
         BRSET   >SensorFaultFlags,Z,#$10,L06916          ; bit 4: throttle sensor fault: P0122, P0123 or P1295 (SensorFaultCollect)
-        BRCLR   >ThrottleState,Z,#$40,L06904             ; bit 6: wide-open throttle (DetectWot)
+        BRCLR   >ThrottleState,Z,#$40,L06904             ; bit 6: wide-open throttle (set and cleared by ThrottleInputs); read by the fuel, spark, idle, purge and O2 code
         LDAA    >VehicleSpeed,Z
         CMPA    $0F41
         BCS     L068F6
@@ -10418,7 +10418,7 @@ L068F6:
         LDAA    $0F42
         STAA    >WotDelayTimer,Z
 L068FE:
-        BSET    >FuelModeFlags,Z,#$20                    ; bit 5: WOT mode: set by DetectWot once the WOT delay (WotFlagTimer) has passed; selects the WOT fuel constants and tables (CalcFuelPulse) and WOT spark (CalcBaseSpark); closed loop and learning stay off
+        BSET    >FuelModeFlags,Z,#$20                    ; bit 5: WOT mode: set and cleared by WotModeDelay once the WOT delay (WotFlagTimer) has passed; selects the WOT fuel constants and tables (CalcFuelPulse) and WOT spark (CalcBaseSpark); closed loop and learning stay off
         BRA     L0691E
 L06904:
         LDAA    >WotDelayTimer,Z
@@ -10428,7 +10428,7 @@ L06904:
         STAA    >WotDelayTimer,Z
 L06916:
         BCLR    >FuelModeFlags,Z,#$40                    ; bit 6: WOT with vehicle speed at or above the WotModeDelay speed limit: WOT mode (bit 5) waits for WotDelayTimer; cleared off WOT or on a throttle sensor fault (SensorFaultFlags bit 4); no other routine reads it (WotModeDelay). In 05293190AC this bit is: first fuel event calculation done (FuelEventCalc)
-        BCLR    >FuelModeFlags,Z,#$20                    ; bit 5: WOT mode: set by DetectWot once the WOT delay (WotFlagTimer) has passed; selects the WOT fuel constants and tables (CalcFuelPulse) and WOT spark (CalcBaseSpark); closed loop and learning stay off
+        BCLR    >FuelModeFlags,Z,#$20                    ; bit 5: WOT mode: set and cleared by WotModeDelay once the WOT delay (WotFlagTimer) has passed; selects the WOT fuel constants and tables (CalcFuelPulse) and WOT spark (CalcBaseSpark); closed loop and learning stay off
 L0691E:
         RTS
 
@@ -10451,7 +10451,7 @@ L06932:
         JSR     Lookup3D
         STAA    >Scratch4,Z
         BRCLR   >ThrottleState,Z,#$80,L06982             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
-        BRSET   >ThrottleState,Z,#$40,L069C6             ; bit 6: wide-open throttle (DetectWot)
+        BRSET   >ThrottleState,Z,#$40,L069C6             ; bit 6: wide-open throttle (set and cleared by ThrottleInputs); read by the fuel, spark, idle, purge and O2 code
         ADDA    >KnockFuel,Z
         BCC     L0695E
         LDAA    #$FF
@@ -10536,7 +10536,7 @@ L06A28:
 L06A30:
         ANDP    #$FF1F
         LDAA    >DecelRampValue,Z
-        BRCLR   >ThrottleState,Z,#$40,L06A42             ; bit 6: wide-open throttle (DetectWot)
+        BRCLR   >ThrottleState,Z,#$40,L06A42             ; bit 6: wide-open throttle (set and cleared by ThrottleInputs); read by the fuel, spark, idle, purge and O2 code
         CLRA
         BRA     L06A4C
 L06A42:
@@ -11106,7 +11106,7 @@ L06FAE:
         INCA
         STAA    >TimeSinceStart,Z
 L06FCE:
-        BRSET   >ThrottleState,Z,#$40,L0703A             ; bit 6: wide-open throttle (DetectWot)
+        BRSET   >ThrottleState,Z,#$40,L0703A             ; bit 6: wide-open throttle (set and cleared by ThrottleInputs); read by the fuel, spark, idle, purge and O2 code
         LDAA    >TimeSinceStart,Z
         LDX     #AfterStartTimeScale
         JSR     Lookup2D
@@ -11122,7 +11122,7 @@ L06FCE:
 L06FFC:
         STE     >Scratch4,Z
 L07000:
-        BRSET   >ThrottleState,Z,#$40,L0703A             ; bit 6: wide-open throttle (DetectWot)
+        BRSET   >ThrottleState,Z,#$40,L0703A             ; bit 6: wide-open throttle (set and cleared by ThrottleInputs); read by the fuel, spark, idle, purge and O2 code
         LDAA    >Map,Z
         BRSET   >ThrottleState,Z,#$80,L07024             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         BRSET   >ThrottleState,Z,#$01,L07024             ; bit 0: idle: closed throttle and vehicle speed below IdleRollSpeed (IdleStateUpdate)
@@ -11155,7 +11155,7 @@ L07046:
         EMUL
         LSRW    >Scratch4,Z
         ADDE    >Scratch4,Z
-        BRSET   >ThrottleState,Z,#$40,L07082             ; bit 6: wide-open throttle (DetectWot)
+        BRSET   >ThrottleState,Z,#$40,L07082             ; bit 6: wide-open throttle (set and cleared by ThrottleInputs); read by the fuel, spark, idle, purge and O2 code
         LDAA    >EngineRpm,Z
         LDX     #WarmupRpmFactor
         JSR     Lookup2D
@@ -11201,7 +11201,7 @@ L070E0:
         LDAB    >EgrOnEvents,Z
         CMPB    >EgrOnEventsMin
         BCS     L0712A
-        BRCLR   >ControlFlags944,Z,#$04,L0712A           ; bit 2: EGR on when set (EgrEnable): the driver output (QSPI driver bit, active low) is then off, so the EGR solenoid is de-energized and passes vacuum to the EGR valve, probably; cleared with the engine stopped, before EgrOnDelay and on the EGR faults
+        BRCLR   >ControlFlags944,Z,#$04,L0712A           ; bit 2: EGR on when set (EgrOutputControl): the driver output (QSPI driver bit, active low) is then off, so the EGR solenoid is de-energized and passes vacuum to the EGR valve, probably; cleared with the engine stopped, before EgrOnDelay and on the EGR faults; FuelCorrections, EventCounters, EgrSparkCalc and DiagOptionCode read it
 L070F0:
         LDAA    >Map,Z
         LDAB    >FaultSet05,Z
@@ -11257,7 +11257,7 @@ L0717E:
 L07188:
         LDAA    >DecelFuelFactor,Z
         JSR     ScaleByFraction
-        BRCLR   >ThrottleState,Z,#$40,L071A4             ; bit 6: wide-open throttle (DetectWot)
+        BRCLR   >ThrottleState,Z,#$40,L071A4             ; bit 6: wide-open throttle (set and cleared by ThrottleInputs); read by the fuel, spark, idle, purge and O2 code
         LDAA    >DecelFuelFactor,Z
         BNE     L071A4
         LDAA    >KnockFuel,Z
@@ -11318,7 +11318,7 @@ L07220:
         LDAB    >FaultSet02,Z
         BITB    #$C0
         BNE     L07260
-        BRSET   >ThrottleState,Z,#$40,L07260             ; bit 6: wide-open throttle (DetectWot)
+        BRSET   >ThrottleState,Z,#$40,L07260             ; bit 6: wide-open throttle (set and cleared by ThrottleInputs); read by the fuel, spark, idle, purge and O2 code
         LDAB    >O2MemCell,Z
         CMPB    #$0C
         BCC     L07256
@@ -11332,7 +11332,7 @@ L0725A:
 L07260:
         STE     >FuelFactorPurgeCell,Z
         BRCLR   >PurgeLearnFlags,Z,#$08,L07288           ; bit 3: purge vapour learning step state (PurgeVaporLearn)
-        BRSET   >ThrottleState,Z,#$40,L07288             ; bit 6: wide-open throttle (DetectWot)
+        BRSET   >ThrottleState,Z,#$40,L07288             ; bit 6: wide-open throttle (set and cleared by ThrottleInputs); read by the fuel, spark, idle, purge and O2 code
         LDAA    >DecelFuelFactor,Z
         BNE     L07288
         CLRB
@@ -11370,7 +11370,7 @@ L072B0:
         LDAB    >FaultSet02,Z
         BITB    #$C0
         BNE     L072F4
-        BRSET   >ThrottleState,Z,#$40,L072F4             ; bit 6: wide-open throttle (DetectWot)
+        BRSET   >ThrottleState,Z,#$40,L072F4             ; bit 6: wide-open throttle (set and cleared by ThrottleInputs); read by the fuel, spark, idle, purge and O2 code
         LDAB    >O2MemCell,Z
         CMPB    #$0C
         BCC     L072EA
@@ -11383,7 +11383,7 @@ L072EE:
         JSR     ScaleByFraction
 L072F4:
         BRCLR   >PurgeLearnFlags,Z,#$08,L07318           ; bit 3: purge vapour learning step state (PurgeVaporLearn)
-        BRSET   >ThrottleState,Z,#$40,L07318             ; bit 6: wide-open throttle (DetectWot)
+        BRSET   >ThrottleState,Z,#$40,L07318             ; bit 6: wide-open throttle (set and cleared by ThrottleInputs); read by the fuel, spark, idle, purge and O2 code
         LDAA    >DecelFuelFactor,Z
         BNE     L07318
         CLRB
@@ -11480,7 +11480,7 @@ L07396:
         BEQ     L073D4
         STAA    >IdleEnrichRun,Z
 L073D4:
-        BRSET   >ThrottleState,Z,#$40,L07420             ; bit 6: wide-open throttle (DetectWot)
+        BRSET   >ThrottleState,Z,#$40,L07420             ; bit 6: wide-open throttle (set and cleared by ThrottleInputs); read by the fuel, spark, idle, purge and O2 code
         LDAA    >EngineRpm,Z
         CMPA    >IdleFuelRpmMax
         BCC     L07420
@@ -12157,7 +12157,7 @@ L07A8C:
         CLRB
         EMUL
 L07AA4:
-        BRCLR   >EventSparkFlags,Z,#$20,L07AB2           ; bit 5: per-event history to be refilled (Isr_GPT_IC4OC5, cleared by EventTableCheck)
+        BRCLR   >EventSparkFlags,Z,#$20,L07AB2           ; bit 5: per-event history to be refilled (set by Isr_GPT_IC4OC5, cleared by EventCorrections); FinishFuelPulse reads it
         LDAA    $1D30
         JSR     ScaleByFraction
 L07AB2:
@@ -12187,7 +12187,7 @@ L07AE4:
 ;---------------------------------------------------------------------------------------------------
 EventCorrections:
         BRCLR   >Options0323,#$80,L07B74                 ; bit 7: per-event spark on (EventSparkControl, EventCorrections); also the cam signal handling (Isr_GPT_IC4OC5); set in 04887050 (automatic)
-        BRCLR   >EventSparkFlags,Z,#$0C,L07B74           ; bit 3: pairs with bit 7 (EventCorrections, EventSparkControl, SpeedDampControl); bit 2: pairs with bit 6 (EventCorrections, EventSparkControl, SpeedDampControl)
+        BRCLR   >EventSparkFlags,Z,#$0C,L07B74           ; bit 3: pairs with bit 7 (EventCorrections, EventSparkControl, SurgeSparkControl); bit 2: pairs with bit 6 (EventCorrections, EventSparkControl, SurgeSparkControl)
         LDAA    >EventSparkHoldInit
         STAA    >EventSparkHoldCount,Z
         LDAB    >EventSparkPeriodA,Z
@@ -12235,14 +12235,14 @@ L07B6C:
         STAA    >EventSparkCount2,Z
         BRA     L07BE2
 L07B74:
-        BRCLR   >EventSparkFlags,Z,#$20,L07B8C           ; bit 5: per-event history to be refilled (Isr_GPT_IC4OC5, cleared by EventTableCheck)
+        BRCLR   >EventSparkFlags,Z,#$20,L07B8C           ; bit 5: per-event history to be refilled (set by Isr_GPT_IC4OC5, cleared by EventCorrections); FinishFuelPulse reads it
         LDAA    >EventSparkHoldCount,Z
         BEQ     L07B88
         DECA
         STAA    >EventSparkHoldCount,Z
         BRA     L07B8C
 L07B88:
-        BCLR    >EventSparkFlags,Z,#$20                  ; bit 5: per-event history to be refilled (Isr_GPT_IC4OC5, cleared by EventTableCheck)
+        BCLR    >EventSparkFlags,Z,#$20                  ; bit 5: per-event history to be refilled (set by Isr_GPT_IC4OC5, cleared by EventCorrections); FinishFuelPulse reads it
 L07B8C:
         TST     >EventSparkPeriodA,Z
         BEQ     L07BE2
@@ -12269,12 +12269,12 @@ L07BBC:
         STAA    >EventSpark,Z
         BNE     L07BE2
 L07BDE:
-        BCLR    >EventSparkFlags,Z,#$0C                  ; bit 3: pairs with bit 7 (EventCorrections, EventSparkControl, SpeedDampControl); bit 2: pairs with bit 6 (EventCorrections, EventSparkControl, SpeedDampControl)
+        BCLR    >EventSparkFlags,Z,#$0C                  ; bit 3: pairs with bit 7 (EventCorrections, EventSparkControl, SurgeSparkControl); bit 2: pairs with bit 6 (EventCorrections, EventSparkControl, SurgeSparkControl)
 L07BE2:
         TST     >SpeedCtlRpmJumpTimer,Z
         LBNE    L07CF0
-        BRSET   >LimpFlags,Z,#$20,L07CF0                 ; bit 5: engine rpm at or above the limp rpm limit: fuel cut (VacuumLeakMonitor; EventCorrections, LimitReasonCode)
-        BRSET   >SecurityFlags,Z,#$20,L07CF0             ; bit 5: SKIM state count past $14: engine start blocked, probably (StarterCut, CrankFuel, EventCorrections read it)
+        BRSET   >LimpFlags,Z,#$20,L07CF0                 ; bit 5: engine rpm at or above the limp rpm limit: fuel cut (VacuumLeakMonitor sets and clears it; EventCorrections reads it)
+        BRSET   >SecurityFlags,Z,#$20,L07CF0             ; bit 5: SKIM state count past $14: engine start blocked, probably (CcdReceive sets and clears it; CrankFuel and EventCorrections read it)
         BRSET   >FuelModeFlags2,Z,#$10,L07CF0            ; bit 4: WOT lean fallback active (WotLeanMonitor, FlexSensorCheck)
         BRSET   >IdleFlareFlags,Z,#$40,L07C0E            ; bit 6: idle flare with the A/C clutch condition met (IdleFlareCheck); event corrections, closed loop and O2 cross check read it
         BRCLR   >FuelModeFlags2,Z,#$40,L07D34            ; bit 6: byte writes only; read by tip-in fuel, event corrections and purge
@@ -12291,13 +12291,13 @@ L07C0E:
 L07C2A:
         CLRB
         TBXK
-        BRSET   >MisfireFlags,Z,#$04,L07C40              ; bit 2: misfire-driven event correction active (EventCorrections, LimitReasonCode)
+        BRSET   >MisfireFlags,Z,#$04,L07C40              ; bit 2: misfire-driven event correction active (EventCorrections)
         BRCLR   >MisfireFlags4,Z,#$04,L07C50
         BRCLR   >FuelModeFlags2,Z,#$80,L07C50            ; bit 7: byte writes only; read by the event fuel, spark, misfire and purge code
 L07C40:
         BRSET   >MisfireFlags2,Z,#$01,L07C50             ; bit 0: primary condition list failed; MisfireEnableCheck returns not enabled on this path
         LDX     #EventCorrStepsMisfire
-        BSET    >MisfireFlags,Z,#$04                     ; bit 2: misfire-driven event correction active (EventCorrections, LimitReasonCode)
+        BSET    >MisfireFlags,Z,#$04                     ; bit 2: misfire-driven event correction active (EventCorrections)
         BRA     L07C80
 L07C50:
         BRCLR   >IdleFlareFlags,Z,#$40,L07C60            ; bit 6: idle flare with the A/C clutch condition met (IdleFlareCheck); event corrections, closed loop and O2 cross check read it
@@ -12353,7 +12353,7 @@ L07CE8:
         BRA     L07D26
 L07CF0:
         BCLR    >MisfireFlags4,Z,#$08
-        BCLR    >MisfireFlags,Z,#$04                     ; bit 2: misfire-driven event correction active (EventCorrections, LimitReasonCode)
+        BCLR    >MisfireFlags,Z,#$04                     ; bit 2: misfire-driven event correction active (EventCorrections)
         CLR     >EventCorrWork1,Z
         CLR     >EventCorrWork2,Z
         LDAA    >IoStatus3,Z
@@ -12375,7 +12375,7 @@ L07D26:
         BRA     L07D4C
 L07D34:
         BCLR    >MisfireFlags4,Z,#$08
-        BCLR    >MisfireFlags,Z,#$04                     ; bit 2: misfire-driven event correction active (EventCorrections, LimitReasonCode)
+        BCLR    >MisfireFlags,Z,#$04                     ; bit 2: misfire-driven event correction active (EventCorrections)
         CLR     >EventCorrWork1,Z
         CLR     >EventCorrWork2,Z
 L07D44:
@@ -12411,7 +12411,7 @@ CalcFuelPulse:
         STAA    >Temp4F0,Z
         LDAA    >PartThrottleFuelMapOffset
         LDAB    >PartThrottleFuelK
-        BRCLR   >FuelModeFlags,Z,#$20,L07D82             ; bit 5: WOT mode: set by DetectWot once the WOT delay (WotFlagTimer) has passed; selects the WOT fuel constants and tables (CalcFuelPulse) and WOT spark (CalcBaseSpark); closed loop and learning stay off
+        BRCLR   >FuelModeFlags,Z,#$20,L07D82             ; bit 5: WOT mode: set and cleared by WotModeDelay once the WOT delay (WotFlagTimer) has passed; selects the WOT fuel constants and tables (CalcFuelPulse) and WOT spark (CalcBaseSpark); closed loop and learning stay off
         LDAA    >WotFuelMapOffset
         LDAB    >WotFuelK
         BRA     L07D9E
@@ -12443,7 +12443,7 @@ L07DAA:
         LSRE
         STE     >LookupResult,Z
         LDAA    >Temp4F0,Z
-        BRSET   >FuelModeFlags,Z,#$20,L07DDA             ; bit 5: WOT mode: set by DetectWot once the WOT delay (WotFlagTimer) has passed; selects the WOT fuel constants and tables (CalcFuelPulse) and WOT spark (CalcBaseSpark); closed loop and learning stay off
+        BRSET   >FuelModeFlags,Z,#$20,L07DDA             ; bit 5: WOT mode: set and cleared by WotModeDelay once the WOT delay (WotFlagTimer) has passed; selects the WOT fuel constants and tables (CalcFuelPulse) and WOT spark (CalcBaseSpark); closed loop and learning stay off
         LDX     #PartThrottleMapScale
         JSR     Lookup2D
         LDX     #PartThrottleFuel
@@ -12471,7 +12471,7 @@ L07E0E:
         TED
         LSRD
         STD     >CalcFuel432,Z
-        BRCLR   >FuelModeFlags,Z,#$20,L07E2C             ; bit 5: WOT mode: set by DetectWot once the WOT delay (WotFlagTimer) has passed; selects the WOT fuel constants and tables (CalcFuelPulse) and WOT spark (CalcBaseSpark); closed loop and learning stay off
+        BRCLR   >FuelModeFlags,Z,#$20,L07E2C             ; bit 5: WOT mode: set and cleared by WotModeDelay once the WOT delay (WotFlagTimer) has passed; selects the WOT fuel constants and tables (CalcFuelPulse) and WOT spark (CalcBaseSpark); closed loop and learning stay off
         BRCLR   >FuelModeFlags,Z,#$01,L07E2C             ; bit 0: WOT enrichment delay elapsed: WOT enrichment on (WotEnrichControl)
         LDAA    >WotTimeEnrich,Z
         BEQ     L07E2C
@@ -13345,7 +13345,7 @@ ClosedLoopMain:
         CLR     >ClosedLoop736,Z
         CLR     >ClosedLoop739,Z
         BSET    >O2TestFlags,Z,#$30                      ; bit 5: bank 1 O2 learn cells ($803F-$804C on 04887050) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 4 when the learn cells are written again (05293190AC keeps this as O2ResetFlags bit 1, restart closed-loop learning); bit 4: bank 2 O2 learn cells ($8050-$805D on 04887050) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 5 when the learn cells are written again (05293190AC keeps this as O2ResetFlags bit 0, restart closed-loop learning; its O2TestFlags bit 4 is: O2 activity test running: heater/output switched (O2ActivityWarm))
-        BSET    >PurgeCellRichFlags,Z,#$40               ; bit 6: closed-loop learning restarted: purge cells to be relearnt (ClosedLoopMain, ClosedLoopManager, PurgeReset)
+        BSET    >PurgeCellRichFlags,Z,#$40               ; bit 6: closed-loop learning restarted: purge cells to be relearnt (set by ClosedLoopMain, ClosedLoopManager, O2LearnEnable, PurgeCellRichCheck and DiagOptionCode; cleared by O2LearnEnable; PurgeVaporLearn reads it)
         CLR     >O2CellWork,Z
         CLR     >O2AdaptValue1,Z
         CLR     >PurgeCellTrim1,Z
@@ -14208,7 +14208,7 @@ L09144:
         BSET    >Scratch0,Z,#$70
         BSET    >Scratch1,Z,#$70
 L09156:
-        BRCLR   >ThrottleState,Z,#$40,L0916C             ; bit 6: wide-open throttle (DetectWot)
+        BRCLR   >ThrottleState,Z,#$40,L0916C             ; bit 6: wide-open throttle (set and cleared by ThrottleInputs); read by the fuel, spark, idle, purge and O2 code
         BSET    >O2TestFlags,Z,#$30                      ; bit 5: bank 1 O2 learn cells ($803F-$804C on 04887050) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 4 when the learn cells are written again (05293190AC keeps this as O2ResetFlags bit 1, restart closed-loop learning); bit 4: bank 2 O2 learn cells ($8050-$805D on 04887050) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 5 when the learn cells are written again (05293190AC keeps this as O2ResetFlags bit 0, restart closed-loop learning; its O2TestFlags bit 4 is: O2 activity test running: heater/output switched (O2ActivityWarm))
         BSET    >O2InactiveFlags,Z,#$C0                  ; bit 7: bank 1 closed loop held open (O2 inactive, diagnostic hold or new-vehicle mileage under O2NewMileageOpenMax); bit 6: bank 2 closed loop held open (as bit 7)
         BSET    >Scratch0,Z,#$F0
@@ -14379,7 +14379,7 @@ L092F4:
         CLR     $07,X
         BCLR    $1D,X,#$04
         BSET    >O2TestFlags,Z,#$20                      ; bit 5: bank 1 O2 learn cells ($803F-$804C on 04887050) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 4 when the learn cells are written again (05293190AC keeps this as O2ResetFlags bit 1, restart closed-loop learning)
-        BSET    >PurgeCellRichFlags,Z,#$40               ; bit 6: closed-loop learning restarted: purge cells to be relearnt (ClosedLoopMain, ClosedLoopManager, PurgeReset)
+        BSET    >PurgeCellRichFlags,Z,#$40               ; bit 6: closed-loop learning restarted: purge cells to be relearnt (set by ClosedLoopMain, ClosedLoopManager, O2LearnEnable, PurgeCellRichCheck and DiagOptionCode; cleared by O2LearnEnable; PurgeVaporLearn reads it)
 L09328:
         BRCLR   >O2Bank2Flags,Z,#$80,L0934C
         BCLR    $1E,Y,#$14
@@ -14391,7 +14391,7 @@ L09328:
         CLR     $07,Y
         BCLR    $1D,Y,#$04
         BSET    >O2TestFlags,Z,#$10                      ; bit 4: bank 2 O2 learn cells ($8050-$805D on 04887050) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 5 when the learn cells are written again (05293190AC keeps this as O2ResetFlags bit 0, restart closed-loop learning; its O2TestFlags bit 4 is: O2 activity test running: heater/output switched (O2ActivityWarm))
-        BSET    >PurgeCellRichFlags,Z,#$40               ; bit 6: closed-loop learning restarted: purge cells to be relearnt (ClosedLoopMain, ClosedLoopManager, PurgeReset)
+        BSET    >PurgeCellRichFlags,Z,#$40               ; bit 6: closed-loop learning restarted: purge cells to be relearnt (set by ClosedLoopMain, ClosedLoopManager, O2LearnEnable, PurgeCellRichCheck and DiagOptionCode; cleared by O2LearnEnable; PurgeVaporLearn reads it)
 L0934C:
         BRCLR   >O2Bank1Flags,Z,#$40,L093AE              ; bit 6: set with bit 7; read by O2DownEnable
         BCLR    $1E,X,#$14
@@ -15413,7 +15413,7 @@ L09D62:
         BMI     L09DA0
         LDAA    #$FF
 L09D6E:
-        BCLR    >PurgeCellRichFlags,Z,#$40               ; bit 6: closed-loop learning restarted: purge cells to be relearnt (ClosedLoopMain, ClosedLoopManager, PurgeReset)
+        BCLR    >PurgeCellRichFlags,Z,#$40               ; bit 6: closed-loop learning restarted: purge cells to be relearnt (set by ClosedLoopMain, ClosedLoopManager, O2LearnEnable, PurgeCellRichCheck and DiagOptionCode; cleared by O2LearnEnable; PurgeVaporLearn reads it)
         LDAB    >PurgeCellCount,Z
         LBEQ    L09D80
         CMPB    >O2LearnPurgeCountMax
@@ -15431,7 +15431,7 @@ L09D96:
         BCLR    >O2ResetFlags2,Z,#$80                    ; bit 7: adaptive cell selection: not the last cell (O2LearnEnable)
         BRA     L09DB0
 L09D9C:
-        BSET    >PurgeCellRichFlags,Z,#$40               ; bit 6: closed-loop learning restarted: purge cells to be relearnt (ClosedLoopMain, ClosedLoopManager, PurgeReset)
+        BSET    >PurgeCellRichFlags,Z,#$40               ; bit 6: closed-loop learning restarted: purge cells to be relearnt (set by ClosedLoopMain, ClosedLoopManager, O2LearnEnable, PurgeCellRichCheck and DiagOptionCode; cleared by O2LearnEnable; PurgeVaporLearn reads it)
 L09DA0:
         CPY     #$85A8
         BEQ     L09DAC
@@ -15559,7 +15559,7 @@ O2CellUpdate:
         BEQ     L09F4A
         LDAA    >PurgeDelay,Z
         BNE     L09F4A
-        BRSET   >PurgeCellRichFlags,Z,#$80,L09F4A        ; bit 7: coolant below PurgeCoolantMin at the purge reset (PurgeReset, PurgeVaporLearn)
+        BRSET   >PurgeCellRichFlags,Z,#$80,L09F4A        ; bit 7: coolant below PurgeCoolantMin at the purge reset (PurgeCellRichCheck sets and clears it; PurgeVaporLearn clears and reads it; O2CellUpdate reads it)
         CMPB    >PurgeCell1
         BEQ     L09F46
         AIY     #$01
@@ -15584,7 +15584,7 @@ L09F5E:
         LDAB    >O2LearnRateWotFlex
 L09F78:
         CLRA
-        BRSET   >ThrottleState,Z,#$40,L0A03E             ; bit 6: wide-open throttle (DetectWot)
+        BRSET   >ThrottleState,Z,#$40,L0A03E             ; bit 6: wide-open throttle (set and cleared by ThrottleInputs); read by the fuel, spark, idle, purge and O2 code
         LDY     >Scratch4,Z
         CPY     #$804D
         BEQ     L09F98
@@ -16878,7 +16878,7 @@ L0AD80:
         BSET    >IdleFlags,Z,#$08
         CLRD
         JSR     IacShiftKick
-        BSET    >PurgeFlags2,Z,#$20                      ; bit 5: purge reset since the last start (PurgeReset; cleared at stall)
+        BSET    >PurgeFlags2,Z,#$20                      ; bit 5: set by IdleTargetControl, cleared and tested by PurgeFlowTest (05293190AC: purge reset since the last start, PurgeReset; cleared at stall)
         LBRA    L0B484
 L0AD98:
         BRSET   >IdleAcFlags,Z,#$04,L0AF72               ; bit 2: A/C idle state bit (IdleTargetControl, AcCutLogic)
@@ -16918,7 +16918,7 @@ L0ADF0:
 L0AE18:
         BRSET   >IdleFlags,Z,#$04,L0AE36
         BSET    >IdleFlags,Z,#$04
-        BSET    >PurgeFlags2,Z,#$20                      ; bit 5: purge reset since the last start (PurgeReset; cleared at stall)
+        BSET    >PurgeFlags2,Z,#$20                      ; bit 5: set by IdleTargetControl, cleared and tested by PurgeFlowTest (05293190AC: purge reset since the last start, PurgeReset; cleared at stall)
         BSET    >IdleFlags8,Z,#$02                       ; bit 1: gear idle steps still to apply (IdleTargetControl); FanRelayControl reads it
         LDD     #$FF00
         JSR     IacShiftKick
@@ -16951,7 +16951,7 @@ L0AE90:
         BRSET   >IdleFlags2,Z,#$80,L0AF72                ; bit 7: shift idle timer running (IacShiftTimer not zero, IdleTargetControl)
         BRSET   >IdleFlags5,Z,#$10,L0AEB4                ; bit 4: idle step state, cleared with IdleFlags bits 2-3 (IdleTargetControl)
         BSET    >IdleFlags5,Z,#$10                       ; bit 4: idle step state, cleared with IdleFlags bits 2-3 (IdleTargetControl)
-        BSET    >PurgeFlags2,Z,#$20                      ; bit 5: purge reset since the last start (PurgeReset; cleared at stall)
+        BSET    >PurgeFlags2,Z,#$20                      ; bit 5: set by IdleTargetControl, cleared and tested by PurgeFlowTest (05293190AC: purge reset since the last start, PurgeReset; cleared at stall)
         BSET    >IdleFlags8,Z,#$02                       ; bit 1: gear idle steps still to apply (IdleTargetControl); FanRelayControl reads it
         LDD     #$FF00
         JSR     IacShiftKick
@@ -16992,7 +16992,7 @@ L0AF1E:
         JSR     IacShiftKick
         CLR     >IdleTargetB02,Z
         BCLR    >IdleFlags3,Z,#$10                       ; bit 4: A/C idle bump waiting for the clutch (IdleTargetControl)
-        BSET    >PurgeFlags2,Z,#$20                      ; bit 5: purge reset since the last start (PurgeReset; cleared at stall)
+        BSET    >PurgeFlags2,Z,#$20                      ; bit 5: set by IdleTargetControl, cleared and tested by PurgeFlowTest (05293190AC: purge reset since the last start, PurgeReset; cleared at stall)
         BCLR    >AcFlags,Z,#$20                          ; bit 5: A/C held off by the idle code when set (IdleTargetControl sets it, for example while SegmentRpm is below IacLowRpm; set at reset); AcCutLogic then sets ControlFlags943 bit 0 (clutch relay off)
         BRCLR   >AcFlags,Z,#$80,L0B484                   ; bit 7: A/C off when set (AcClutchControl): the debounced copy of bit 6, which it follows after AcClutchTimer; set at once with bit 6 for a refrigerant pressure or battery temperature fault and at reset; AcCutLogic switches the clutch relay on only while it is clear
         BSET    >AcFlags,Z,#$20                          ; bit 5: A/C held off by the idle code when set (IdleTargetControl sets it, for example while SegmentRpm is below IacLowRpm; set at reset); AcCutLogic then sets ControlFlags943 bit 0 (clutch relay off)
@@ -19549,7 +19549,7 @@ L0CB74:
         STAA    >Map,Z
         STAA    >ReadMapA81,Z
         STAA    >MapLast,Z
-        BRSET   >SystemFlags00A,Z,#$20,L0CB9A            ; bit 5: power-down EEPROM work running (CheckPowerDown); MapKeyOnCheck and PnSwitchMonitor read it
+        BRSET   >SystemFlags00A,Z,#$20,L0CB9A            ; bit 5: power-down EEPROM work running (CheckPowerDown); Reset and PnSwitchMonitor read it
         STAA    <Baro,Z
 L0CB9A:
         BRCLR   <SystemFlags00A,Z,#$02,L0CBE0            ; bit 1: NV checksum checked at reset (Reset)
@@ -19638,7 +19638,7 @@ L0CC76:
         BNE     L0CCAC
         LDAB    #$0A
         STAB    >DiagCommand,Z
-        BSET    >ControlFlagsC39,Z,#$80                  ; bit 7: PCI link variant: set at reset from the bus configuration, cleared when the link check fails
+        BSET    >ControlFlagsC39,Z,#$80                  ; bit 7: set at reset; MilRequestControl clears it at its first pass with the key on and the engine stopped (with DiagModeFlags = 2), probably the start of the key-on lamp sequence
 L0CCA8:
         LDAA    #$FF
         BRA     L0CCAE
@@ -19679,7 +19679,7 @@ L0CCAE:
         STAA    >SparkStartRamp,Z
         BSET    >SciLogFlags,Z,#$02                      ; bit 1: not an SCI log bit here: set at Reset, cleared by Isr_GPT_IC1 (with CrankSyncFlags2 bit 5) on the first crank edge after MonStartDelay has run out; CalcEngineRpm and CamSensorMonitor wait for it to clear
         BSET    >VssEdgeState,Z,#$10
-        BSET    >ThrottleState,Z,#$10                    ; bit 4: closed position stepped to a new minimum, probably (ThrottleClosedLearn only)
+        BSET    >ThrottleState,Z,#$10                    ; bit 4: closed position stepped to a new minimum, probably (ThrottleInputs; set at reset)
         BSET    >AcFlags,Z,#$B0                          ; bit 7: A/C off when set (AcClutchControl): the debounced copy of bit 6, which it follows after AcClutchTimer; set at once with bit 6 for a refrigerant pressure or battery temperature fault and at reset; AcCutLogic switches the clutch relay on only while it is clear; bit 5: A/C held off by the idle code when set (IdleTargetControl sets it, for example while SegmentRpm is below IacLowRpm; set at reset); AcCutLogic then sets ControlFlags943 bit 0 (clutch relay off); bit 4: A/C idle bump pending, probably (IdleTargetControl); set at reset
         BSET    >SpeedCtlState,Z,#$A0                    ; bit 7: speed control off: not engaged or cancelled (set at reset and on cancel); bit 5: set at reset, on cancel and on engage; meaning not settled
         BSET    >SwitchInputs2,Z,#$04                    ; bit 2: speed control switch (set at reset)
@@ -20233,7 +20233,7 @@ L0D3A2:
         STD     >ControlFlags943,Z
         CLR     >SPCR2,Z
         JSR     QspiWaitIdle
-        BSET    <SystemFlags00A,Z,#$20                   ; bit 5: power-down EEPROM work running (CheckPowerDown); MapKeyOnCheck and PnSwitchMonitor read it
+        BSET    <SystemFlags00A,Z,#$20                   ; bit 5: power-down EEPROM work running (CheckPowerDown); Reset and PnSwitchMonitor read it
         LDX     #$7F80
         JSR     PowerInputHold
         BCS     L0D436
@@ -20265,7 +20265,7 @@ L0D40C:
 L0D42E:
         BCLR    <SystemFlags00A,Z,#$04
 L0D432:
-        BCLR    <SystemFlags00A,Z,#$20                   ; bit 5: power-down EEPROM work running (CheckPowerDown); MapKeyOnCheck and PnSwitchMonitor read it
+        BCLR    <SystemFlags00A,Z,#$20                   ; bit 5: power-down EEPROM work running (CheckPowerDown); Reset and PnSwitchMonitor read it
 L0D436:
         BRCLR   >Options0324,#$01,L0D490                 ; bit 0: flex fuel on: ethanol content, flex factors and flex spark are used (FuelCorrections, FlexSensorCheck, FlexSparkCalc, O2FlexOffset and others)
         BCLR    <FlexStartFlags,Z,#$10                   ; bit 4: flex adaptive cell raised (FlexCellCheck); O2CellUpdate reads it
@@ -20696,7 +20696,7 @@ L0D90A:
         LDE     #$003B
         STE     >HwCheckCode,Z
 L0D91E:
-        BRCLR   >DiagBusFlags,Z,#$40,L0D92C              ; bit 6: OBD request of $33 bytes taken: reply pending (SciPitService)
+        BRCLR   >DiagBusFlags,Z,#$40,L0D92C              ; bit 6: OBD request of $33 bytes taken: reply pending (ObdRequest sets, clears and tests it; HardwareCheck and SciRequestReceive read it)
         LDD     >SCCR1,Z
         BITB    #$A0
         BNE     L0D942
@@ -21800,7 +21800,7 @@ L0E664:
 ; Called from: Reset
 ;---------------------------------------------------------------------------------------------------
 MainLoopCounters:
-        BRCLR   >FieldFlags,Z,#$08,L0E680                ; bit 3: field ramp active (FieldRampControl); ChargeControl and BatteryLowFlag read it
+        BRCLR   >FieldFlags,Z,#$08,L0E680                ; bit 3: field ramp active (ChargeControl sets and clears it); MainLoopCounters reads it
         LDD     >FieldRampPasses,Z
         ADDD    #$01
         BNE     L0E67C
@@ -22321,7 +22321,7 @@ L0EA80:
         BCLR    >EgrMonFlags,Z,#$01                      ; bit 0: EGR output on long enough: set after $044C counts with the output on, cleared after $044D counts off or while P0401 is set (EventCounters)
         BRA     L0EAE8
 L0EA94:
-        BRCLR   >ControlFlags944,Z,#$04,L0EAC6           ; bit 2: EGR on when set (EgrEnable): the driver output (QSPI driver bit, active low) is then off, so the EGR solenoid is de-energized and passes vacuum to the EGR valve, probably; cleared with the engine stopped, before EgrOnDelay and on the EGR faults
+        BRCLR   >ControlFlags944,Z,#$04,L0EAC6           ; bit 2: EGR on when set (EgrOutputControl): the driver output (QSPI driver bit, active low) is then off, so the EGR solenoid is de-energized and passes vacuum to the EGR valve, probably; cleared with the engine stopped, before EgrOnDelay and on the EGR faults; FuelCorrections, EventCounters, EgrSparkCalc and DiagOptionCode read it
         LDAA    >EgrOffEvents,Z
         BEQ     L0EAB0
         LDAA    >EgrOnEventsMin
@@ -22352,7 +22352,7 @@ L0EAE4:
 L0EAE8:
         BRCLR   >StartFlags,Z,#$08,L0EB1C                ; bit 3: hot start: coolant at reset at or above HotStartCoolantMin
         BRCLR   >FuelModeFlags2,Z,#$08,L0EB0C            ; bit 3: idle enrichment active: MAP below IdleFuelMapMax (IdleEnrichment)
-        BRSET   >ThrottleState,Z,#$40,L0EB0C             ; bit 6: wide-open throttle (DetectWot)
+        BRSET   >ThrottleState,Z,#$40,L0EB0C             ; bit 6: wide-open throttle (set and cleared by ThrottleInputs); read by the fuel, spark, idle, purge and O2 code
         LDAA    >IdleFuelUpCount,Z
         INCA
         CMPA    >IdleFuelStepsUp
@@ -22555,13 +22555,13 @@ L0ECF2:
 L0ECF4:
         RTS
 L0ECF6:
-        BSET    <PurgeCellRichFlags,Z,#$C0               ; bit 7: coolant below PurgeCoolantMin at the purge reset (PurgeReset, PurgeVaporLearn); bit 6: closed-loop learning restarted: purge cells to be relearnt (ClosedLoopMain, ClosedLoopManager, PurgeReset)
+        BSET    <PurgeCellRichFlags,Z,#$C0               ; bit 7: coolant below PurgeCoolantMin at the purge reset (PurgeCellRichCheck sets and clears it; PurgeVaporLearn clears and reads it; O2CellUpdate reads it); bit 6: closed-loop learning restarted: purge cells to be relearnt (set by ClosedLoopMain, ClosedLoopManager, O2LearnEnable, PurgeCellRichCheck and DiagOptionCode; cleared by O2LearnEnable; PurgeVaporLearn reads it)
         BSET    >PurgeCellFlags,Z,#$80
         LDAB    $138B
         LDAA    >CoolantTemp,Z
         CMPA    >PurgeCoolantMin
         BCS     L0ED1A
-        BCLR    <PurgeCellRichFlags,Z,#$80               ; bit 7: coolant below PurgeCoolantMin at the purge reset (PurgeReset, PurgeVaporLearn)
+        BCLR    <PurgeCellRichFlags,Z,#$80               ; bit 7: coolant below PurgeCoolantMin at the purge reset (PurgeCellRichCheck sets and clears it; PurgeVaporLearn clears and reads it; O2CellUpdate reads it)
         CMPA    $138A
         BCS     L0ED1A
         LDAB    $138C
@@ -22780,11 +22780,11 @@ L0EEFE:
         ADCB    #$00
 L0EF04:
         STAB    >PurgeRamp,Z
-        BRCLR   <PurgeCellRichFlags,Z,#$80,L0EF1C        ; bit 7: coolant below PurgeCoolantMin at the purge reset (PurgeReset, PurgeVaporLearn)
+        BRCLR   <PurgeCellRichFlags,Z,#$80,L0EF1C        ; bit 7: coolant below PurgeCoolantMin at the purge reset (PurgeCellRichCheck sets and clears it; PurgeVaporLearn clears and reads it; O2CellUpdate reads it)
         LDAA    >CoolantTemp,Z
         CMPA    >PurgeCoolantMin
         LBCS    L0EF46
-        BCLR    <PurgeCellRichFlags,Z,#$80               ; bit 7: coolant below PurgeCoolantMin at the purge reset (PurgeReset, PurgeVaporLearn)
+        BCLR    <PurgeCellRichFlags,Z,#$80               ; bit 7: coolant below PurgeCoolantMin at the purge reset (PurgeCellRichCheck sets and clears it; PurgeVaporLearn clears and reads it; O2CellUpdate reads it)
 L0EF1C:
         LDAB    >PurgeDelay,Z
         BEQ     L0EF38
@@ -22816,7 +22816,7 @@ L0EF74:
         BRCLR   >Options0324,#$80,L0F35A                 ; bit 7: purge variant (PurgeRampControl, PurgeVaporLearn)
         BRSET   >PurgeLearnFlags,Z,#$80,L0F35A           ; bit 7: purge vapour learning running (PurgeVaporLearn)
         BRCLR   >EngineStateFlags,Z,#$80,L0F33E          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
-        BRSET   >ThrottleState,Z,#$40,L0EF96             ; bit 6: wide-open throttle (DetectWot)
+        BRSET   >ThrottleState,Z,#$40,L0EF96             ; bit 6: wide-open throttle (set and cleared by ThrottleInputs); read by the fuel, spark, idle, purge and O2 code
         LDAA    >DecelFuelFactor,Z
         BEQ     L0EF9E
         LBRA    L0F472
@@ -22889,7 +22889,7 @@ L0F066:
         STAA    >PurgeDuty,Z
         STAA    >PurgeLearnRate,Z
         ORP     #$00E0
-        BSET    >SciLogFlags,Z,#$40                      ; bit 6: alternative purge duty table in use (PurgeDutySelect)
+        BSET    >SciLogFlags,Z,#$40                      ; bit 6: alternative purge duty table in use: set and cleared by PurgeVaporLearn and PurgeRampControl, cleared by OutputTestOcFire; PurgeDutyOutput reads it
         ANDP    #$FF1F
         LDAA    >PurgeVaporSettle,Z
         CMPA    >PurgeVaporSettleTime
@@ -22975,7 +22975,7 @@ L0F150:
         LDAA    >PurgeLearnRateInit2
         ORP     #$00E0
         STAA    >PurgeDuty,Z
-        BCLR    >SciLogFlags,Z,#$40                      ; bit 6: alternative purge duty table in use (PurgeDutySelect)
+        BCLR    >SciLogFlags,Z,#$40                      ; bit 6: alternative purge duty table in use: set and cleared by PurgeVaporLearn and PurgeRampControl, cleared by OutputTestOcFire; PurgeDutyOutput reads it
         ANDP    #$FF1F
         BRA     L0F1AC
 L0F16C:
@@ -22997,7 +22997,7 @@ L0F198:
         ORP     #$00E0
         STAA    >PurgeDuty,Z
         STAA    >PurgeLearnRate,Z
-        BSET    >SciLogFlags,Z,#$40                      ; bit 6: alternative purge duty table in use (PurgeDutySelect)
+        BSET    >SciLogFlags,Z,#$40                      ; bit 6: alternative purge duty table in use: set and cleared by PurgeVaporLearn and PurgeRampControl, cleared by OutputTestOcFire; PurgeDutyOutput reads it
         ANDP    #$FF1F
 L0F1AC:
         LDAA    >PurgeRamp,Z
@@ -23180,7 +23180,7 @@ L0F3AA:
         BRCLR   >Options031E,#$40,L0F3C2                 ; bit 6: upstream O2 sensor 2 fitted, second bank (ClosedLoopManager, FuelSysTooRich2Monitor, FuelSysTooLean2Monitor, PurgeVaporLearn and others)
         BRSET   >O2Bank2Flags,Z,#$20,L0F452
 L0F3C2:
-        BRSET   >PurgeCellRichFlags,Z,#$40,L0F452        ; bit 6: closed-loop learning restarted: purge cells to be relearnt (ClosedLoopMain, ClosedLoopManager, PurgeReset)
+        BRSET   >PurgeCellRichFlags,Z,#$40,L0F452        ; bit 6: closed-loop learning restarted: purge cells to be relearnt (set by ClosedLoopMain, ClosedLoopManager, O2LearnEnable, PurgeCellRichCheck and DiagOptionCode; cleared by O2LearnEnable; PurgeVaporLearn reads it)
         BITB    >PurgeCellFlags,Z
         LBNE    L0F452
         ASLB
@@ -23238,7 +23238,7 @@ L0F456:
         BRSET   >Options0323,#$20,L0F462                 ; bit 5: closed loop off: the O2 control and learning are skipped (ClosedLoopMain, O2LearnEnable, O2UpdateUpstream, PurgeVaporLearn, FuelCorrections)
         BRCLR   >O2ActiveFlags,Z,#$C0,L0F438             ; bit 7: upstream O2 sensor 1 active: output passed O2ActiveLow (latched, cleared when closed loop restarts); bit 6: upstream O2 sensor 2 active (as bit 7)
 L0F462:
-        BRSET   >ThrottleState,Z,#$40,L0F438             ; bit 6: wide-open throttle (DetectWot)
+        BRSET   >ThrottleState,Z,#$40,L0F438             ; bit 6: wide-open throttle (set and cleared by ThrottleInputs); read by the fuel, spark, idle, purge and O2 code
         BRCLR   >EngineStateFlags,Z,#$80,L0F438          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
         JSR     PurgeRampControl
 L0F472:
@@ -23445,7 +23445,7 @@ L0F6AA:
         ORP     #$00E0
         STAA    >Scratch0,Z
         BRCLR   >ThrottleState,Z,#$80,L0F6C2             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
-        BSET    >SciLogFlags,Z,#$40                      ; bit 6: alternative purge duty table in use (PurgeDutySelect)
+        BSET    >SciLogFlags,Z,#$40                      ; bit 6: alternative purge duty table in use: set and cleared by PurgeVaporLearn and PurgeRampControl, cleared by OutputTestOcFire; PurgeDutyOutput reads it
         LDX     #PurgeDutyPart
         BRA     L0F6E8
 L0F6C2:
@@ -23456,11 +23456,11 @@ L0F6D0:
         BRCLR   >Options0325,#$08,L0F6E0                 ; bit 3: alternative purge duty table (PurgeRampControl, with bit 2)
 L0F6D6:
         LDX     #PurgeDutyAlt
-        BSET    >SciLogFlags,Z,#$40                      ; bit 6: alternative purge duty table in use (PurgeDutySelect)
+        BSET    >SciLogFlags,Z,#$40                      ; bit 6: alternative purge duty table in use: set and cleared by PurgeVaporLearn and PurgeRampControl, cleared by OutputTestOcFire; PurgeDutyOutput reads it
         BRA     L0F6E8
 L0F6E0:
         LDX     #PurgeDutyClosed
-        BCLR    >SciLogFlags,Z,#$40                      ; bit 6: alternative purge duty table in use (PurgeDutySelect)
+        BCLR    >SciLogFlags,Z,#$40                      ; bit 6: alternative purge duty table in use: set and cleared by PurgeVaporLearn and PurgeRampControl, cleared by OutputTestOcFire; PurgeDutyOutput reads it
 L0F6E8:
         JSR     Lookup2D
         BRCLR   >FaultSet0B,Z,#$30,L0F6FA                ; bit 5: P0178; bit 4: P0179
@@ -23506,7 +23506,7 @@ L0F746:
         LDAB    #$FA
         MUL
         SDE
-        BRSET   >SciLogFlags,Z,#$40,L0F756               ; bit 6: alternative purge duty table in use (PurgeDutySelect)
+        BRSET   >SciLogFlags,Z,#$40,L0F756               ; bit 6: alternative purge duty table in use: set and cleared by PurgeVaporLearn and PurgeRampControl, cleared by OutputTestOcFire; PurgeDutyOutput reads it
         ASLE
         ASLD
 L0F756:
