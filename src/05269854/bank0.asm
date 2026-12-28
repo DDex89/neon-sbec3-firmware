@@ -9259,8 +9259,8 @@ L066C6:
         BNE     L066F4
         ANDB    #$DF
         BRSET   >MisfireFlags2,Z,#$01,L066DE             ; bit 0: primary condition list failed; MisfireEnableCheck returns not enabled on this path
-        BRSET   >MisfireFlags4,Z,#$08,L066E4
-        BRSET   >MisfireFlags4,Z,#$04,L066E4
+        BRSET   >MisfireFlags4,Z,#$08,L066E4             ; bit 3: set by EventCorrections while bit 2 is set and the misfire conditions hold (MisfireFlags2 bit 0 clear), cleared otherwise; MisfireDeviation then lets MisfireFilter decay instead of loading MisfireFilterSlow, PurgeVaporLearn skips its learning pass, and FuelCutControl takes the branch it takes for Options0327 bit 5
+        BRSET   >MisfireFlags4,Z,#$04,L066E4             ; bit 2: set by MisfireDeviation each pass it evaluates the segment deviation; cleared when a misfire record starts and, with bit 0 set, when the deviation stays within MisfireRpmDevLimit; read by EventCorrections (bit 3) and FuelCutControl
 L066DE:
         BRCLR   >Options0327,#$20,L066F4
 L066E4:
@@ -11328,7 +11328,7 @@ L07C2A:
         CLRB
         TBXK
         BRSET   >MisfireFlags,Z,#$04,L07C40              ; bit 2: misfire-driven event correction active (EventCorrections)
-        BRCLR   >MisfireFlags4,Z,#$04,L07C50
+        BRCLR   >MisfireFlags4,Z,#$04,L07C50             ; bit 2: set by MisfireDeviation each pass it evaluates the segment deviation; cleared when a misfire record starts and, with bit 0 set, when the deviation stays within MisfireRpmDevLimit; read by EventCorrections (bit 3) and FuelCutControl
         BRCLR   >FuelModeFlags2,Z,#$80,L07C50            ; bit 7: byte writes only; read by the event fuel, spark, misfire and purge code
 L07C40:
         BRSET   >MisfireFlags2,Z,#$01,L07C50             ; bit 0: primary condition list failed; MisfireEnableCheck returns not enabled on this path
@@ -11368,12 +11368,12 @@ L07CAA:
         STD     >IdleMapIacFlag,Z
         STAA    >EventCorrWork1,Z
         STAB    >EventCorrWork2,Z
-        BCLR    >MisfireFlags4,Z,#$08
+        BCLR    >MisfireFlags4,Z,#$08                    ; bit 3: set by EventCorrections while bit 2 is set and the misfire conditions hold (MisfireFlags2 bit 0 clear), cleared otherwise; MisfireDeviation then lets MisfireFilter decay instead of loading MisfireFilterSlow, PurgeVaporLearn skips its learning pass, and FuelCutControl takes the branch it takes for Options0327 bit 5
         BRSET   >MisfireFlags2,Z,#$01,L07CD0             ; bit 0: primary condition list failed; MisfireEnableCheck returns not enabled on this path
-        BRCLR   >MisfireFlags4,Z,#$04,L07CD0
+        BRCLR   >MisfireFlags4,Z,#$04,L07CD0             ; bit 2: set by MisfireDeviation each pass it evaluates the segment deviation; cleared when a misfire record starts and, with bit 0 set, when the deviation stays within MisfireRpmDevLimit; read by EventCorrections (bit 3) and FuelCutControl
         TST     >EventCorrWork1,Z
         BNE     L07CD0
-        BSET    >MisfireFlags4,Z,#$08
+        BSET    >MisfireFlags4,Z,#$08                    ; bit 3: set by EventCorrections while bit 2 is set and the misfire conditions hold (MisfireFlags2 bit 0 clear), cleared otherwise; MisfireDeviation then lets MisfireFilter decay instead of loading MisfireFilterSlow, PurgeVaporLearn skips its learning pass, and FuelCutControl takes the branch it takes for Options0327 bit 5
 L07CD0:
         TSTW    >IdleMapIacFlag,Z
         LBEQ    L07D34
@@ -11388,7 +11388,7 @@ L07CE8:
         STAB    >EventCorrWork2,Z
         BRA     L07D26
 L07CF0:
-        BCLR    >MisfireFlags4,Z,#$08
+        BCLR    >MisfireFlags4,Z,#$08                    ; bit 3: set by EventCorrections while bit 2 is set and the misfire conditions hold (MisfireFlags2 bit 0 clear), cleared otherwise; MisfireDeviation then lets MisfireFilter decay instead of loading MisfireFilterSlow, PurgeVaporLearn skips its learning pass, and FuelCutControl takes the branch it takes for Options0327 bit 5
         BCLR    >MisfireFlags,Z,#$04                     ; bit 2: misfire-driven event correction active (EventCorrections)
         CLR     >EventCorrWork1,Z
         CLR     >EventCorrWork2,Z
@@ -11410,7 +11410,7 @@ L07D26:
         ORP     #$0100
         BRA     L07D4C
 L07D34:
-        BCLR    >MisfireFlags4,Z,#$08
+        BCLR    >MisfireFlags4,Z,#$08                    ; bit 3: set by EventCorrections while bit 2 is set and the misfire conditions hold (MisfireFlags2 bit 0 clear), cleared otherwise; MisfireDeviation then lets MisfireFilter decay instead of loading MisfireFilterSlow, PurgeVaporLearn skips its learning pass, and FuelCutControl takes the branch it takes for Options0327 bit 5
         BCLR    >MisfireFlags,Z,#$04                     ; bit 2: misfire-driven event correction active (EventCorrections)
         CLR     >EventCorrWork1,Z
         CLR     >EventCorrWork2,Z
@@ -21326,12 +21326,12 @@ L0EA40:
         STAA    >TipInSteps,Z
 L0EA5A:
         BRCLR   >EngineStateFlags,Z,#$80,L0EA6C          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
-        BRCLR   >AfterStartSparkFlags,Z,#$3C,L0EA68
+        BRCLR   >AfterStartSparkFlags,Z,#$3C,L0EA68      ; bit 5: after-start spark finished (AfterStartSpark): set from bit 4 when the decay has run out, or directly once AfterStartSparkStep has reached AfterStartSparkStart while the rpm is at least AfterStartSparkRpmBand below IdleTarget (not in gear); the routine then gives no after-start term; EventCounters stops its after-start counting; bit 4: after-start spark phase 4, decay (AfterStartSpark): AfterStartSparkCount steps up every AfterStartSparkStepEvents2 passes and the term is AfterStartSparkLookup minus the count; at zero bit 5 follows; EventCounters counts AfterStartSparkPass; bit 3: after-start spark phase 3, hold (AfterStartSpark): the term is AfterStartSparkLookup until the A/C clutch relay is on (ControlFlags943 bit 0 clear) or AfterStartSparkStep reaches AfterStartSparkStart, then bit 4; with bit 2 the step counts up once per 256 passes; bit 2: after-start spark phase 2, ramp (AfterStartSpark): AfterStartSparkCount steps up every AfterStartSparkStepEvents passes and the term follows it up to AfterStartSparkLookup, then bit 3; with the A/C clutch relay on or AfterStartSparkStep at AfterStartSparkStart it goes to bit 4 at once; EventCounters counts AfterStartSparkPass
         BRA     L0EA6C
 L0EA68:
         INC     >CrankEventCount,Z
 L0EA6C:
-        BRCLR   >AfterStartSparkFlags,Z,#$14,L0EA76
+        BRCLR   >AfterStartSparkFlags,Z,#$14,L0EA76      ; bit 4: after-start spark phase 4, decay (AfterStartSpark): AfterStartSparkCount steps up every AfterStartSparkStepEvents2 passes and the term is AfterStartSparkLookup minus the count; at zero bit 5 follows; EventCounters counts AfterStartSparkPass; bit 2: after-start spark phase 2, ramp (AfterStartSpark): AfterStartSparkCount steps up every AfterStartSparkStepEvents passes and the term follows it up to AfterStartSparkLookup, then bit 3; with the A/C clutch relay on or AfterStartSparkStep at AfterStartSparkStart it goes to bit 4 at once; EventCounters counts AfterStartSparkPass
         INC     >AfterStartSparkPass,Z
 L0EA76:
         BRSET   >FuelModeFlags2,Z,#$80,L0EA80            ; bit 7: byte writes only; read by the event fuel, spark, misfire and purge code
@@ -21774,7 +21774,7 @@ L0EEB8:
         BRCLR   >Options0327,#$02,L0EEC4
         BRSET   >FuelModeFlags2,Z,#$80,L0F438            ; bit 7: byte writes only; read by the event fuel, spark, misfire and purge code
 L0EEC4:
-        BRSET   >MisfireFlags4,Z,#$08,L0F438
+        BRSET   >MisfireFlags4,Z,#$08,L0F438             ; bit 3: set by EventCorrections while bit 2 is set and the misfire conditions hold (MisfireFlags2 bit 0 clear), cleared otherwise; MisfireDeviation then lets MisfireFilter decay instead of loading MisfireFilterSlow, PurgeVaporLearn skips its learning pass, and FuelCutControl takes the branch it takes for Options0327 bit 5
         LDAA    >PurgeFlags,Z
         BITA    #$50
         LBNE    L0F438

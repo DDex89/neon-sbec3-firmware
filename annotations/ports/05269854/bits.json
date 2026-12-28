@@ -470,7 +470,12 @@
  "MisfireFlags4": {
   "7": "SegmentRpm above the misfire rpm limit: hold for MisfireHoldRpm (MisfireTransient); 05293190AC keeps this in MisfireFlags5 bit 0",
   "6": "event hold: set on the pass that first sets MisfireFlags2 bit 6 and loads MisfireHoldEvent, cleared on the next pass (MisfireTransient)",
-  "5": "set by IdleTargetControl at the end of a gear idle step; read by MisfireDeviation"
+  "5": "set by IdleTargetControl at the end of a gear idle step; read by MisfireDeviation",
+  "4": "deviation curve in use: set by MisfireDevCalc when MisfireOptions bit 3 is set, cleared otherwise; with it MisfireDeviation counts MisfireEventCount",
+  "3": "set by EventCorrections while bit 2 is set and the misfire conditions hold (MisfireFlags2 bit 0 clear), cleared otherwise; MisfireDeviation then lets MisfireFilter decay instead of loading MisfireFilterSlow, PurgeVaporLearn skips its learning pass, and FuelCutControl takes the branch it takes for Options0327 bit 5",
+  "2": "set by MisfireDeviation each pass it evaluates the segment deviation; cleared when a misfire record starts and, with bit 0 set, when the deviation stays within MisfireRpmDevLimit; read by EventCorrections (bit 3) and FuelCutControl",
+  "1": "set by MisfireDevCalc from its deviation curve check (two places); with bits 0 and 1 set, a deviation above MisfireRpmDevLimit starts a misfire record (MisfireFlags bit 6, MonStatusMisfire); MisfireReset clears the byte",
+  "0": "set by MisfireDeviation once MisfireEventCount passes the count at $2655, cleared with the segment start values (MisfireOptions bit 4); with it MisfireDeviation arms MisfireFlags bit 7 and can start a misfire record; reported as bit 7 of BitCollectMaps map 9"
  },
  "MisfireFlags5": {
   "7": "engine just started or stalled: misfire transient hold (MisfireTransient, MisfireSegmentTime)",
@@ -676,5 +681,13 @@
   "3": "closed position taken from the calibration default, probably (ThrottleInputs)",
   "1": "set by SCI diagnostic command $14 (DiagCmd14), cleared by IdleRpmTarget or another request; probably a test hold of idle and spark",
   "0": "idle: closed throttle and vehicle speed below IdleRollSpeed (IdleStateUpdate)"
+ },
+ "AfterStartSparkFlags": {
+  "5": "after-start spark finished (AfterStartSpark): set from bit 4 when the decay has run out, or directly once AfterStartSparkStep has reached AfterStartSparkStart while the rpm is at least AfterStartSparkRpmBand below IdleTarget (not in gear); the routine then gives no after-start term; EventCounters stops its after-start counting",
+  "4": "after-start spark phase 4, decay (AfterStartSpark): AfterStartSparkCount steps up every AfterStartSparkStepEvents2 passes and the term is AfterStartSparkLookup minus the count; at zero bit 5 follows; EventCounters counts AfterStartSparkPass",
+  "3": "after-start spark phase 3, hold (AfterStartSpark): the term is AfterStartSparkLookup until the A/C clutch relay is on (ControlFlags943 bit 0 clear) or AfterStartSparkStep reaches AfterStartSparkStart, then bit 4; with bit 2 the step counts up once per 256 passes",
+  "2": "after-start spark phase 2, ramp (AfterStartSpark): AfterStartSparkCount steps up every AfterStartSparkStepEvents passes and the term follows it up to AfterStartSparkLookup, then bit 3; with the A/C clutch relay on or AfterStartSparkStep at AfterStartSparkStart it goes to bit 4 at once; EventCounters counts AfterStartSparkPass",
+  "1": "after-start spark phase 1 (AfterStartSpark): set when AfterStartSparkStart is loaded from AfterStartSparkCoolant (start coolant temperature); after AfterStartSparkEvents reference events (CrankEventCount, counted while bits 2-5 are clear) the bit shifts to bit 2",
+  "0": "not used"
  }
 }

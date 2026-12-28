@@ -13235,7 +13235,7 @@ MisfireDeviation:
         STE     >SegmentTimePair3,Z
         STD     <MisfirePeriod15,Z
         CLRW    >MisfireEventCount,Z
-        BCLR    >MisfireFlags4,Z,#$01
+        BCLR    >MisfireFlags4,Z,#$01                    ; bit 0: set by MisfireDeviation once MisfireEventCount passes the count at $2655, cleared with the segment start values (MisfireOptions bit 4); with it MisfireDeviation arms MisfireFlags bit 7 and can start a misfire record; reported as bit 7 of BitCollectMaps map 9
         LBRA    L1900E
 L18EDC:
         LDD     >IdleTarget,Z
@@ -13253,7 +13253,7 @@ L18EEA:
         STAB    >MisfireFilter,Z
         LBRA    L1900E
 L18F10:
-        BRSET   >MisfireFlags4,Z,#$08,L18F2A
+        BRSET   >MisfireFlags4,Z,#$08,L18F2A             ; bit 3: set by EventCorrections while bit 2 is set and the misfire conditions hold (MisfireFlags2 bit 0 clear), cleared otherwise; MisfireDeviation then lets MisfireFilter decay instead of loading MisfireFilterSlow, PurgeVaporLearn skips its learning pass, and FuelCutControl takes the branch it takes for Options0327 bit 5
         LDAB    $2657
         CMPB    >MisfireFilter,Z
         LBLS    L18FFC
@@ -13326,17 +13326,17 @@ L18FD6:
         LDY     #$80E1
         LDED    >SegmentRpmConst2
         JSR     MisfireDevCalc
-        BRCLR   >MisfireFlags4,Z,#$10,L18FFC
+        BRCLR   >MisfireFlags4,Z,#$10,L18FFC             ; bit 4: deviation curve in use: set by MisfireDevCalc when MisfireOptions bit 3 is set, cleared otherwise; with it MisfireDeviation counts MisfireEventCount
         LDD     >MisfireEventCount,Z
         ADDD    #$01
         BEQ     L18FFC
         STD     >MisfireEventCount,Z
 L18FFC:
-        BSET    >MisfireFlags4,Z,#$04
+        BSET    >MisfireFlags4,Z,#$04                    ; bit 2: set by MisfireDeviation each pass it evaluates the segment deviation; cleared when a misfire record starts and, with bit 0 set, when the deviation stays within MisfireRpmDevLimit; read by EventCorrections (bit 3) and FuelCutControl
         LDD     >MisfireEventCount,Z
         CPD     $2655
         BLS     L1900E
-        BSET    >MisfireFlags4,Z,#$01
+        BSET    >MisfireFlags4,Z,#$01                    ; bit 0: set by MisfireDeviation once MisfireEventCount passes the count at $2655, cleared with the segment start values (MisfireOptions bit 4); with it MisfireDeviation arms MisfireFlags bit 7 and can start a misfire record; reported as bit 7 of BitCollectMaps map 9
 L1900E:
         LDD     $2651
         LDE     >MisfireRpmDev,Z
@@ -13352,17 +13352,17 @@ L19026:
         SDE
         BLS     L19048
 L1902A:
-        BRCLR   >MisfireFlags4,Z,#$01,L1908E
-        BRCLR   >MisfireFlags4,Z,#$02,L1908E
-        BCLR    >MisfireFlags4,Z,#$04
+        BRCLR   >MisfireFlags4,Z,#$01,L1908E             ; bit 0: set by MisfireDeviation once MisfireEventCount passes the count at $2655, cleared with the segment start values (MisfireOptions bit 4); with it MisfireDeviation arms MisfireFlags bit 7 and can start a misfire record; reported as bit 7 of BitCollectMaps map 9
+        BRCLR   >MisfireFlags4,Z,#$02,L1908E             ; bit 1: set by MisfireDevCalc from its deviation curve check (two places); with bits 0 and 1 set, a deviation above MisfireRpmDevLimit starts a misfire record (MisfireFlags bit 6, MonStatusMisfire); MisfireReset clears the byte
+        BCLR    >MisfireFlags4,Z,#$04                    ; bit 2: set by MisfireDeviation each pass it evaluates the segment deviation; cleared when a misfire record starts and, with bit 0 set, when the deviation stays within MisfireRpmDevLimit; read by EventCorrections (bit 3) and FuelCutControl
         BSET    >MisfireFlags,Z,#$40                     ; bit 6: misfire record active, probably: set, cleared and tested by MisfireDeviation; ObdFaultCondition reads it
         BSET    <MonStatusMisfire,Z,#$59
         LDAB    #$80
         STAB    <MonRecordB4,Z
         BRA     L1908E
 L19048:
-        BRCLR   >MisfireFlags4,Z,#$01,L19052
-        BCLR    >MisfireFlags4,Z,#$04
+        BRCLR   >MisfireFlags4,Z,#$01,L19052             ; bit 0: set by MisfireDeviation once MisfireEventCount passes the count at $2655, cleared with the segment start values (MisfireOptions bit 4); with it MisfireDeviation arms MisfireFlags bit 7 and can start a misfire record; reported as bit 7 of BitCollectMaps map 9
+        BCLR    >MisfireFlags4,Z,#$04                    ; bit 2: set by MisfireDeviation each pass it evaluates the segment deviation; cleared when a misfire record starts and, with bit 0 set, when the deviation stays within MisfireRpmDevLimit; read by EventCorrections (bit 3) and FuelCutControl
 L19052:
         BRCLR   >MisfireFlags,Z,#$40,L1907E              ; bit 6: misfire record active, probably: set, cleared and tested by MisfireDeviation; ObdFaultCondition reads it
         LDAB    <MonRecordB4,Z
@@ -13386,7 +13386,7 @@ L19074:
         BRA     L1908E
 L1907E:
         BRSET   >MisfireFlags,Z,#$80,L19092              ; bit 7: misfire deviation armed (MisfireDeviation, from MisfireFlags4 bit 1)
-        BRCLR   >MisfireFlags4,Z,#$01,L1908E
+        BRCLR   >MisfireFlags4,Z,#$01,L1908E             ; bit 0: set by MisfireDeviation once MisfireEventCount passes the count at $2655, cleared with the segment start values (MisfireOptions bit 4); with it MisfireDeviation arms MisfireFlags bit 7 and can start a misfire record; reported as bit 7 of BitCollectMaps map 9
         BSET    >MisfireFlags,Z,#$80                     ; bit 7: misfire deviation armed (MisfireDeviation, from MisfireFlags4 bit 1)
 L1908E:
         CLRA
@@ -14495,9 +14495,9 @@ MisfireDevCalc:
         JSR     Blend16Signed
         AIS     #$04
         STD     $00,Y
-        BCLR    >MisfireFlags4,Z,#$10
+        BCLR    >MisfireFlags4,Z,#$10                    ; bit 4: deviation curve in use: set by MisfireDevCalc when MisfireOptions bit 3 is set, cleared otherwise; with it MisfireDeviation counts MisfireEventCount
         BRCLR   $2644,#$08,L19CC6
-        BSET    >MisfireFlags4,Z,#$10
+        BSET    >MisfireFlags4,Z,#$10                    ; bit 4: deviation curve in use: set by MisfireDevCalc when MisfireOptions bit 3 is set, cleared otherwise; with it MisfireDeviation counts MisfireEventCount
         PSHM    X,K
         LDD     <Temp4F6,Z
         BPL     L19C30
@@ -14532,7 +14532,7 @@ L19C3A:
 L19C7C:
         PULM    E,D
         BHI     L19C86
-        BSET    >MisfireFlags4,Z,#$02
+        BSET    >MisfireFlags4,Z,#$02                    ; bit 1: set by MisfireDevCalc from its deviation curve check (two places); with bits 0 and 1 set, a deviation above MisfireRpmDevLimit starts a misfire record (MisfireFlags bit 6, MonStatusMisfire); MisfireReset clears the byte
         BRA     L19CC0
 L19C86:
         LDE     >Temp4F2,Z
@@ -14554,7 +14554,7 @@ L19C8E:
 L19CB0:
         PULM    E,D
         BCS     L19CBA
-        BSET    >MisfireFlags4,Z,#$02
+        BSET    >MisfireFlags4,Z,#$02                    ; bit 1: set by MisfireDevCalc from its deviation curve check (two places); with bits 0 and 1 set, a deviation above MisfireRpmDevLimit starts a misfire record (MisfireFlags bit 6, MonStatusMisfire); MisfireReset clears the byte
         BRA     L19CC0
 L19CBA:
         LDE     >Temp4F2,Z
@@ -18101,7 +18101,7 @@ L1C26E:
 ;---------------------------------------------------------------------------------------------------
 AfterStartSpark:
         BRCLR   >SparkFlags,Z,#$20,L1C3BE                ; bit 5: reference period short enough for running spark (RefPeriod below $00FF): surge and after-start spark, dwell
-        BRSET   >AfterStartSparkFlags,Z,#$20,L1C3BE
+        BRSET   >AfterStartSparkFlags,Z,#$20,L1C3BE      ; bit 5: after-start spark finished (AfterStartSpark): set from bit 4 when the decay has run out, or directly once AfterStartSparkStep has reached AfterStartSparkStart while the rpm is at least AfterStartSparkRpmBand below IdleTarget (not in gear); the routine then gives no after-start term; EventCounters stops its after-start counting
         LDAA    >AfterStartSparkStart,Z
         BEQ     L1C2E2
         BRSET   >DriveFlags,Z,#$20,L1C2BA                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
@@ -18120,23 +18120,23 @@ L1C29A:
         LDAA    >SparkTermAfterStart,Z
         LBRA    L1C3C2
 L1C2B2:
-        BSET    >AfterStartSparkFlags,Z,#$20
+        BSET    >AfterStartSparkFlags,Z,#$20             ; bit 5: after-start spark finished (AfterStartSpark): set from bit 4 when the decay has run out, or directly once AfterStartSparkStep has reached AfterStartSparkStart while the rpm is at least AfterStartSparkRpmBand below IdleTarget (not in gear); the routine then gives no after-start term; EventCounters stops its after-start counting
         LBRA    L1C3BE
 L1C2BA:
         BRSET   >ThrottleState,Z,#$40,L1C3BE             ; bit 6: wide-open throttle (set and cleared by ThrottleInputs); read by the fuel, spark, idle, purge and O2 code
         LDAA    <Baro,Z
         CMPA    $1A04
         LBCS    L1C3BE
-        BRSET   >AfterStartSparkFlags,Z,#$10,L1C38E
-        BRSET   >AfterStartSparkFlags,Z,#$08,L1C374
-        BRSET   >AfterStartSparkFlags,Z,#$04,L1C30E
-        BRSET   >AfterStartSparkFlags,Z,#$02,L1C2FA
+        BRSET   >AfterStartSparkFlags,Z,#$10,L1C38E      ; bit 4: after-start spark phase 4, decay (AfterStartSpark): AfterStartSparkCount steps up every AfterStartSparkStepEvents2 passes and the term is AfterStartSparkLookup minus the count; at zero bit 5 follows; EventCounters counts AfterStartSparkPass
+        BRSET   >AfterStartSparkFlags,Z,#$08,L1C374      ; bit 3: after-start spark phase 3, hold (AfterStartSpark): the term is AfterStartSparkLookup until the A/C clutch relay is on (ControlFlags943 bit 0 clear) or AfterStartSparkStep reaches AfterStartSparkStart, then bit 4; with bit 2 the step counts up once per 256 passes
+        BRSET   >AfterStartSparkFlags,Z,#$04,L1C30E      ; bit 2: after-start spark phase 2, ramp (AfterStartSpark): AfterStartSparkCount steps up every AfterStartSparkStepEvents passes and the term follows it up to AfterStartSparkLookup, then bit 3; with the A/C clutch relay on or AfterStartSparkStep at AfterStartSparkStart it goes to bit 4 at once; EventCounters counts AfterStartSparkPass
+        BRSET   >AfterStartSparkFlags,Z,#$02,L1C2FA      ; bit 1: after-start spark phase 1 (AfterStartSpark): set when AfterStartSparkStart is loaded from AfterStartSparkCoolant (start coolant temperature); after AfterStartSparkEvents reference events (CrankEventCount, counted while bits 2-5 are clear) the bit shifts to bit 2
 L1C2E2:
         LDX     #AfterStartSparkCoolant
         LDAA    >StartCoolantTemp2,Z
         JSR     Lookup2D
         STAA    >AfterStartSparkStart,Z
-        BSET    >AfterStartSparkFlags,Z,#$02
+        BSET    >AfterStartSparkFlags,Z,#$02             ; bit 1: after-start spark phase 1 (AfterStartSpark): set when AfterStartSparkStart is loaded from AfterStartSparkCoolant (start coolant temperature); after AfterStartSparkEvents reference events (CrankEventCount, counted while bits 2-5 are clear) the bit shifts to bit 2
         LBRA    L1C3BE
 L1C2FA:
         LDAA    >CrankEventCount,Z
@@ -18210,7 +18210,7 @@ L1C3BE:
 L1C3C0:
         NEGA
 L1C3C2:
-        BRCLR   >AfterStartSparkFlags,Z,#$0C,L1C3DA
+        BRCLR   >AfterStartSparkFlags,Z,#$0C,L1C3DA      ; bit 3: after-start spark phase 3, hold (AfterStartSpark): the term is AfterStartSparkLookup until the A/C clutch relay is on (ControlFlags943 bit 0 clear) or AfterStartSparkStep reaches AfterStartSparkStart, then bit 4; with bit 2 the step counts up once per 256 passes; bit 2: after-start spark phase 2, ramp (AfterStartSpark): AfterStartSparkCount steps up every AfterStartSparkStepEvents passes and the term follows it up to AfterStartSparkLookup, then bit 3; with the A/C clutch relay on or AfterStartSparkStep at AfterStartSparkStart it goes to bit 4 at once; EventCounters counts AfterStartSparkPass
         BRCLR   >MainLoopPhaseMask,Z,#$80,L1C3DA         ; bit 7: one pass in 256 (about 3.2 s); the mask holds the trailing one bits of MainLoopCounter
         LDAB    >AfterStartSparkStep,Z
         INCB

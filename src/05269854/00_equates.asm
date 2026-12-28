@@ -795,6 +795,11 @@ MisfireFlags4    equ $0245        ; $F8245
 ;                 bit 7: SegmentRpm above the misfire rpm limit: hold for MisfireHoldRpm (MisfireTransient); 05293190AC keeps this in MisfireFlags5 bit 0
 ;                 bit 6: event hold: set on the pass that first sets MisfireFlags2 bit 6 and loads MisfireHoldEvent, cleared on the next pass (MisfireTransient)
 ;                 bit 5: set by IdleTargetControl at the end of a gear idle step; read by MisfireDeviation
+;                 bit 4: deviation curve in use: set by MisfireDevCalc when MisfireOptions bit 3 is set, cleared otherwise; with it MisfireDeviation counts MisfireEventCount
+;                 bit 3: set by EventCorrections while bit 2 is set and the misfire conditions hold (MisfireFlags2 bit 0 clear), cleared otherwise; MisfireDeviation then lets MisfireFilter decay instead of loading MisfireFilterSlow, PurgeVaporLearn skips its learning pass, and FuelCutControl takes the branch it takes for Options0327 bit 5
+;                 bit 2: set by MisfireDeviation each pass it evaluates the segment deviation; cleared when a misfire record starts and, with bit 0 set, when the deviation stays within MisfireRpmDevLimit; read by EventCorrections (bit 3) and FuelCutControl
+;                 bit 1: set by MisfireDevCalc from its deviation curve check (two places); with bits 0 and 1 set, a deviation above MisfireRpmDevLimit starts a misfire record (MisfireFlags bit 6, MonStatusMisfire); MisfireReset clears the byte
+;                 bit 0: set by MisfireDeviation once MisfireEventCount passes the count at $2655, cleared with the segment start values (MisfireOptions bit 4); with it MisfireDeviation arms MisfireFlags bit 7 and can start a misfire record; reported as bit 7 of BitCollectMaps map 9
 MisfireWork628   equ $0246        ; $F8246
 MisfireHold      equ $0247        ; $F8247
 MisfireEnableBaroValue equ $0248        ; $F8248
@@ -1744,6 +1749,12 @@ TipInSteps       equ $0614        ; $F8614
 ThrottleRise     equ $0615        ; $F8615
 AfterStartSparkPass equ $0616        ; $F8616
 AfterStartSparkFlags equ $0617        ; $F8617
+;                 bit 5: after-start spark finished (AfterStartSpark): set from bit 4 when the decay has run out, or directly once AfterStartSparkStep has reached AfterStartSparkStart while the rpm is at least AfterStartSparkRpmBand below IdleTarget (not in gear); the routine then gives no after-start term; EventCounters stops its after-start counting
+;                 bit 4: after-start spark phase 4, decay (AfterStartSpark): AfterStartSparkCount steps up every AfterStartSparkStepEvents2 passes and the term is AfterStartSparkLookup minus the count; at zero bit 5 follows; EventCounters counts AfterStartSparkPass
+;                 bit 3: after-start spark phase 3, hold (AfterStartSpark): the term is AfterStartSparkLookup until the A/C clutch relay is on (ControlFlags943 bit 0 clear) or AfterStartSparkStep reaches AfterStartSparkStart, then bit 4; with bit 2 the step counts up once per 256 passes
+;                 bit 2: after-start spark phase 2, ramp (AfterStartSpark): AfterStartSparkCount steps up every AfterStartSparkStepEvents passes and the term follows it up to AfterStartSparkLookup, then bit 3; with the A/C clutch relay on or AfterStartSparkStep at AfterStartSparkStart it goes to bit 4 at once; EventCounters counts AfterStartSparkPass
+;                 bit 1: after-start spark phase 1 (AfterStartSpark): set when AfterStartSparkStart is loaded from AfterStartSparkCoolant (start coolant temperature); after AfterStartSparkEvents reference events (CrankEventCount, counted while bits 2-5 are clear) the bit shifts to bit 2
+;                 bit 0: not used
 AfterStartSparkStart equ $0618        ; $F8618
 AfterStartSparkCount equ $0619        ; $F8619
 AfterStartSparkStep equ $061A        ; $F861A

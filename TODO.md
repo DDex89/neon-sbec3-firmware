@@ -208,7 +208,10 @@ cross-project documentation audit that stays there.
     SkimFlags bit 5, and AH/AI/AJ/AA (DiagRamFlags, SkimFlags, BusMsgFlags, PciFlags3, IoIrqEnable,
     the MonStatus fault bits of AA) followed: all nine images 0 reported and 0 wrong-text findings of
     flag_xref; the check runs in CI. Still open: bits used without a text (about 345 on A and
-    05269854, more elsewhere); RAM descriptions, table texts and the catalogue pages.
+    05269854, more elsewhere; 2026-12-29 the after-start spark phase bits AfterStartSparkFlags 1-5
+    and MisfireFlags4 bits 0-4 written for A and 05269854 from AfterStartSpark, EventCounters,
+    MisfireDeviation, MisfireDevCalc and EventCorrections: 335 left on 05269854); RAM descriptions,
+    table texts and the catalogue pages.
 - [ ] Keep 1996/1997 and other ROM families separate by exact part number; verify both actual XDF
   addresses and addresses embedded in prose, table axes, data widths and scaling. Do not copy
   reference-ROM addresses into another variant or expose runtime RAM as editable ROM calibration.
