@@ -7764,7 +7764,7 @@ IdleEnrichEthanolScale:
 ; Bit maps for CollectBits: 8 entries of RAM offset, mask and output bit build one status byte (switch inputs for SwitchInputsRead and SwitchBitsCollect, output and fault status bytes for the SCI and bus messages)
 ;---------------------------------------------------------------------------------------------------
 BitCollectMaps:
-; map 0 ($414E): used by DiagOptionCode
+; map 0 ($414E): used by DiagCmd1A
         dc.b    $03,$04,$40,$80                          ; out bit 7 <- SwitchInputs2 & $40 (power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 7 in family A))
         dc.b    $08,$01,$80,$40                          ; out bit 6 <- $0801,Z & $80 (bit 7)
         dc.b    $03,$03,$01,$20                          ; out bit 5 <- SwitchInputs & $01 (brake switch (BrakeSwitchMonitor, idle, speed damping, purge test))
@@ -7773,16 +7773,16 @@ BitCollectMaps:
         dc.b    $03,$04,$10,$04                          ; out bit 2 <- SwitchInputs2 & $10 (speed control on/off switch (speed control code, lamp state, EquipmentDetect))
         dc.b    $03,$04,$04,$02                          ; out bit 1 <- SwitchInputs2 & $04 (speed control switch (set at reset))
         dc.b    $03,$04,$01,$01                          ; out bit 0 <- SwitchInputs2 & $01 (speed control switch)
-; map 1 ($416E): used by DiagOptionCode
+; map 1 ($416E): used by DiagCmd1A
         dc.b    $04,$7E,$80,$80                          ; out bit 7 <- ControlFlags943 & $80 (speed control solenoid output: SpeedCtlControl sets it with bit 6, sets it alone, or clears both; actuator test steps toggle it (05293190AC uses this bit for the torque converter lock-up output and bit 6 for speed control))
         dc.b    $04,$7E,$40,$40                          ; out bit 6 <- ControlFlags943 & $40 (output toggled by actuator test steps (ActuatorTestMain, OutputTestOcFire); QSPI driver bit, active low, off when set)
         dc.b    $08,$02,$08,$20                          ; out bit 5 <- IoStatus2 & $08 (bit 3)
         dc.b    $04,$7E,$10,$10                          ; out bit 4 <- ControlFlags943 & $10 (ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip)
         dc.b    $04,$7F,$20,$08                          ; out bit 3 <- ControlFlags944 & $20 (output toggled by the output tests (ActuatorTestMain, OutputTestLdp), not read; QSPI driver bit, active low, off when set)
         dc.b    $04,$7E,$08,$04                          ; out bit 2 <- ControlFlags943 & $08 (fuel pump relay off when set, probably (active low like bit 4, set and cleared with it; own actuator test step))
-        dc.b    $04,$7F,$04,$02                          ; out bit 1 <- ControlFlags944 & $04 (EGR on when set (EgrOutputControl): the driver output (QSPI driver bit, active low) is then off, so the EGR solenoid is de-energized and passes vacuum to the EGR valve, probably; cleared with the engine stopped, before EgrOnDelay and on the EGR faults; FuelCorrections, EventCounters, EgrSparkCalc and DiagOptionCode read it)
+        dc.b    $04,$7F,$04,$02                          ; out bit 1 <- ControlFlags944 & $04 (EGR on when set (EgrOutputControl): the driver output (QSPI driver bit, active low) is then off, so the EGR solenoid is de-energized and passes vacuum to the EGR valve, probably; cleared with the engine stopped, before EgrOnDelay and on the EGR faults; FuelCorrections, EventCounters, EgrSparkCalc and DiagCmd25 read it)
         dc.b    $04,$7E,$01,$01                          ; out bit 0 <- ControlFlags943 & $01 (A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it)
-; map 2 ($418E): used by DiagOptionCode
+; map 2 ($418E): used by DiagCmd1A
         dc.b    $04,$7F,$08,$80                          ; out bit 7 <- ControlFlags944 & $08 (second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted)
         dc.b    $04,$7F,$10,$40                          ; out bit 6 <- ControlFlags944 & $10 (radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; the output tests (ActuatorTestMain, OutputTestLdp) drive it too)
         dc.b    $04,$7F,$80,$20                          ; out bit 5 <- ControlFlags944 & $80 (lamp output off when set (QSPI driver bit, active low), probably the speed control lamp (CruiseLampOutput): cleared while the engine turns with IoCtl13 bit 7 set, speed control engaged (SpeedCtlState bit 7 clear) and a set speed stored, and with the engine stopped while Count3s is 0; set otherwise and when speed control is not fitted (EquipmentFlags bit 5); driven only with Options031D bit 1 or 3; set at reset)
@@ -7791,7 +7791,7 @@ BitCollectMaps:
         dc.b    $04,$7F,$02,$04                          ; out bit 2 <- ControlFlags944 & $02 (charge lamp output off when set, probably (QSPI driver bit, active low; MilRequestControl): with the engine turning and Count3s past 3, cleared (lamp on) while the battery voltage is low (ChargeMonFlags bit 2) or a charge-lamp fault was reported (ChargeMonFlags bit 0) and set otherwise; with the engine stopped cleared while Count3s is 0)
         dc.b    $04,$7F,$01,$02                          ; out bit 1 <- ControlFlags944 & $01 (MIL lamp output off when set (QSPI driver bit, active low; MilLampOutput): cleared with ControlFlagsC39 bit 3 when bit 4 asks for the MIL, set when it no longer does and with the engine turning and no fault listed (FaultListLast 0); driven only with Options031D bit 0, otherwise the lamp state goes out on the bus (CcdTxA4))
         dc.b    $04,$7E,$02,$01                          ; out bit 0 <- ControlFlags943 & $02 (used by MtvTiming and MtvRateLookup (manifold tuning valve output, probably) and by the actuator test (ActuatorTestMain))
-; map 3 ($41AE): used by DiagOptionCode
+; map 3 ($41AE): used by DiagCmd1A
         dc.b    $00,$00,$00,$80                          ; unused
         dc.b    $08,$00,$08,$40                          ; out bit 6 <- IoInputs0 & $08 (key off, probably: the monitors skip while it is set and CheckPowerDown starts the power-down path)
         dc.b    $79,$07,$80,$20                          ; out bit 5 <- PORTGP & $80 (GPT port pin 7 level (IC4/OC5))
@@ -11201,7 +11201,7 @@ L070E0:
         LDAB    >EgrOnEvents,Z
         CMPB    >EgrOnEventsMin
         BCS     L0712A
-        BRCLR   >ControlFlags944,Z,#$04,L0712A           ; bit 2: EGR on when set (EgrOutputControl): the driver output (QSPI driver bit, active low) is then off, so the EGR solenoid is de-energized and passes vacuum to the EGR valve, probably; cleared with the engine stopped, before EgrOnDelay and on the EGR faults; FuelCorrections, EventCounters, EgrSparkCalc and DiagOptionCode read it
+        BRCLR   >ControlFlags944,Z,#$04,L0712A           ; bit 2: EGR on when set (EgrOutputControl): the driver output (QSPI driver bit, active low) is then off, so the EGR solenoid is de-energized and passes vacuum to the EGR valve, probably; cleared with the engine stopped, before EgrOnDelay and on the EGR faults; FuelCorrections, EventCounters, EgrSparkCalc and DiagCmd25 read it
 L070F0:
         LDAA    >Map,Z
         LDAB    >FaultSet05,Z
@@ -13345,7 +13345,7 @@ ClosedLoopMain:
         CLR     >ClosedLoop736,Z
         CLR     >ClosedLoop739,Z
         BSET    >O2TestFlags,Z,#$30                      ; bit 5: bank 1 O2 learn cells ($803F-$804C on 04887050) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 4 when the learn cells are written again (05293190AC keeps this as O2ResetFlags bit 1, restart closed-loop learning); bit 4: bank 2 O2 learn cells ($8050-$805D on 04887050) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 5 when the learn cells are written again (05293190AC keeps this as O2ResetFlags bit 0, restart closed-loop learning; its O2TestFlags bit 4 is: O2 activity test running: heater/output switched (O2ActivityWarm))
-        BSET    >PurgeCellRichFlags,Z,#$40               ; bit 6: closed-loop learning restarted: purge cells to be relearnt (set by ClosedLoopMain, ClosedLoopManager, O2LearnEnable, PurgeCellRichCheck and DiagOptionCode; cleared by O2LearnEnable; PurgeVaporLearn reads it)
+        BSET    >PurgeCellRichFlags,Z,#$40               ; bit 6: closed-loop learning restarted: purge cells to be relearnt (set by ClosedLoopMain, ClosedLoopManager, O2LearnEnable, PurgeCellRichCheck and DiagCmd23; cleared by O2LearnEnable; PurgeVaporLearn reads it)
         CLR     >O2CellWork,Z
         CLR     >O2AdaptValue1,Z
         CLR     >PurgeCellTrim1,Z
@@ -14379,7 +14379,7 @@ L092F4:
         CLR     $07,X
         BCLR    $1D,X,#$04
         BSET    >O2TestFlags,Z,#$20                      ; bit 5: bank 1 O2 learn cells ($803F-$804C on 04887050) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 4 when the learn cells are written again (05293190AC keeps this as O2ResetFlags bit 1, restart closed-loop learning)
-        BSET    >PurgeCellRichFlags,Z,#$40               ; bit 6: closed-loop learning restarted: purge cells to be relearnt (set by ClosedLoopMain, ClosedLoopManager, O2LearnEnable, PurgeCellRichCheck and DiagOptionCode; cleared by O2LearnEnable; PurgeVaporLearn reads it)
+        BSET    >PurgeCellRichFlags,Z,#$40               ; bit 6: closed-loop learning restarted: purge cells to be relearnt (set by ClosedLoopMain, ClosedLoopManager, O2LearnEnable, PurgeCellRichCheck and DiagCmd23; cleared by O2LearnEnable; PurgeVaporLearn reads it)
 L09328:
         BRCLR   >O2Bank2Flags,Z,#$80,L0934C
         BCLR    $1E,Y,#$14
@@ -14391,7 +14391,7 @@ L09328:
         CLR     $07,Y
         BCLR    $1D,Y,#$04
         BSET    >O2TestFlags,Z,#$10                      ; bit 4: bank 2 O2 learn cells ($8050-$805D on 04887050) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 5 when the learn cells are written again (05293190AC keeps this as O2ResetFlags bit 0, restart closed-loop learning; its O2TestFlags bit 4 is: O2 activity test running: heater/output switched (O2ActivityWarm))
-        BSET    >PurgeCellRichFlags,Z,#$40               ; bit 6: closed-loop learning restarted: purge cells to be relearnt (set by ClosedLoopMain, ClosedLoopManager, O2LearnEnable, PurgeCellRichCheck and DiagOptionCode; cleared by O2LearnEnable; PurgeVaporLearn reads it)
+        BSET    >PurgeCellRichFlags,Z,#$40               ; bit 6: closed-loop learning restarted: purge cells to be relearnt (set by ClosedLoopMain, ClosedLoopManager, O2LearnEnable, PurgeCellRichCheck and DiagCmd23; cleared by O2LearnEnable; PurgeVaporLearn reads it)
 L0934C:
         BRCLR   >O2Bank1Flags,Z,#$40,L093AE              ; bit 6: set with bit 7; read by O2DownEnable
         BCLR    $1E,X,#$14
@@ -15413,7 +15413,7 @@ L09D62:
         BMI     L09DA0
         LDAA    #$FF
 L09D6E:
-        BCLR    >PurgeCellRichFlags,Z,#$40               ; bit 6: closed-loop learning restarted: purge cells to be relearnt (set by ClosedLoopMain, ClosedLoopManager, O2LearnEnable, PurgeCellRichCheck and DiagOptionCode; cleared by O2LearnEnable; PurgeVaporLearn reads it)
+        BCLR    >PurgeCellRichFlags,Z,#$40               ; bit 6: closed-loop learning restarted: purge cells to be relearnt (set by ClosedLoopMain, ClosedLoopManager, O2LearnEnable, PurgeCellRichCheck and DiagCmd23; cleared by O2LearnEnable; PurgeVaporLearn reads it)
         LDAB    >PurgeCellCount,Z
         LBEQ    L09D80
         CMPB    >O2LearnPurgeCountMax
@@ -15431,7 +15431,7 @@ L09D96:
         BCLR    >O2ResetFlags2,Z,#$80                    ; bit 7: adaptive cell selection: not the last cell (O2LearnEnable)
         BRA     L09DB0
 L09D9C:
-        BSET    >PurgeCellRichFlags,Z,#$40               ; bit 6: closed-loop learning restarted: purge cells to be relearnt (set by ClosedLoopMain, ClosedLoopManager, O2LearnEnable, PurgeCellRichCheck and DiagOptionCode; cleared by O2LearnEnable; PurgeVaporLearn reads it)
+        BSET    >PurgeCellRichFlags,Z,#$40               ; bit 6: closed-loop learning restarted: purge cells to be relearnt (set by ClosedLoopMain, ClosedLoopManager, O2LearnEnable, PurgeCellRichCheck and DiagCmd23; cleared by O2LearnEnable; PurgeVaporLearn reads it)
 L09DA0:
         CPY     #$85A8
         BEQ     L09DAC
@@ -18715,11 +18715,11 @@ L0C1E4:
         CLR     >IdleLowVoltsTimer,Z
 L0C1E8:
         BCLR    >IdleFlags7,Z,#$10                       ; bit 4: idle target raise for low battery voltage or a diagnostic hold (IdleRpmTarget)
-        BRCLR   >ThrottleState,Z,#$02,L0C214             ; bit 1: set by a diagnostic bus request (BusDataRequest), cleared by IdleRpmTarget or another request; probably a test hold of idle and spark
+        BRCLR   >ThrottleState,Z,#$02,L0C214             ; bit 1: set by SCI diagnostic command $14 (DiagCmd14), cleared by IdleRpmTarget or another request; probably a test hold of idle and spark
         BRSET   >DriveFlags,Z,#$20,L0C1FE                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         BRCLR   >ThrottleState,Z,#$80,L0C204             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
 L0C1FE:
-        BCLR    >ThrottleState,Z,#$02                    ; bit 1: set by a diagnostic bus request (BusDataRequest), cleared by IdleRpmTarget or another request; probably a test hold of idle and spark
+        BCLR    >ThrottleState,Z,#$02                    ; bit 1: set by SCI diagnostic command $14 (DiagCmd14), cleared by IdleRpmTarget or another request; probably a test hold of idle and spark
         BRA     L0C214
 L0C204:
         BSET    >IdleFlags7,Z,#$10                       ; bit 4: idle target raise for low battery voltage or a diagnostic hold (IdleRpmTarget)
@@ -21939,7 +21939,7 @@ L0E782:
 
 ;---------------------------------------------------------------------------------------------------
 ; CollectBits ($0E788)
-; Called from: FuelCutControl, DiagOptionCode, DiagStatusBits, CcdA4StatusBytes, SensorFaultCollect (10 calls)
+; Called from: FuelCutControl, DiagCmd1A, DiagStatusBits, CcdA4StatusBytes, SensorFaultCollect (10 calls)
 ;---------------------------------------------------------------------------------------------------
 CollectBits:
         PSHM    E,Y
@@ -22321,7 +22321,7 @@ L0EA80:
         BCLR    >EgrMonFlags,Z,#$01                      ; bit 0: EGR output on long enough: set after $044C counts with the output on, cleared after $044D counts off or while P0401 is set (EventCounters)
         BRA     L0EAE8
 L0EA94:
-        BRCLR   >ControlFlags944,Z,#$04,L0EAC6           ; bit 2: EGR on when set (EgrOutputControl): the driver output (QSPI driver bit, active low) is then off, so the EGR solenoid is de-energized and passes vacuum to the EGR valve, probably; cleared with the engine stopped, before EgrOnDelay and on the EGR faults; FuelCorrections, EventCounters, EgrSparkCalc and DiagOptionCode read it
+        BRCLR   >ControlFlags944,Z,#$04,L0EAC6           ; bit 2: EGR on when set (EgrOutputControl): the driver output (QSPI driver bit, active low) is then off, so the EGR solenoid is de-energized and passes vacuum to the EGR valve, probably; cleared with the engine stopped, before EgrOnDelay and on the EGR faults; FuelCorrections, EventCounters, EgrSparkCalc and DiagCmd25 read it
         LDAA    >EgrOffEvents,Z
         BEQ     L0EAB0
         LDAA    >EgrOnEventsMin
@@ -22555,7 +22555,7 @@ L0ECF2:
 L0ECF4:
         RTS
 L0ECF6:
-        BSET    <PurgeCellRichFlags,Z,#$C0               ; bit 7: coolant below PurgeCoolantMin at the purge reset (PurgeCellRichCheck sets and clears it; PurgeVaporLearn clears and reads it; O2CellUpdate reads it); bit 6: closed-loop learning restarted: purge cells to be relearnt (set by ClosedLoopMain, ClosedLoopManager, O2LearnEnable, PurgeCellRichCheck and DiagOptionCode; cleared by O2LearnEnable; PurgeVaporLearn reads it)
+        BSET    <PurgeCellRichFlags,Z,#$C0               ; bit 7: coolant below PurgeCoolantMin at the purge reset (PurgeCellRichCheck sets and clears it; PurgeVaporLearn clears and reads it; O2CellUpdate reads it); bit 6: closed-loop learning restarted: purge cells to be relearnt (set by ClosedLoopMain, ClosedLoopManager, O2LearnEnable, PurgeCellRichCheck and DiagCmd23; cleared by O2LearnEnable; PurgeVaporLearn reads it)
         BSET    >PurgeCellFlags,Z,#$80
         LDAB    $138B
         LDAA    >CoolantTemp,Z
@@ -23180,7 +23180,7 @@ L0F3AA:
         BRCLR   >Options031E,#$40,L0F3C2                 ; bit 6: upstream O2 sensor 2 fitted, second bank (ClosedLoopManager, FuelSysTooRich2Monitor, FuelSysTooLean2Monitor, PurgeVaporLearn and others)
         BRSET   >O2Bank2Flags,Z,#$20,L0F452
 L0F3C2:
-        BRSET   >PurgeCellRichFlags,Z,#$40,L0F452        ; bit 6: closed-loop learning restarted: purge cells to be relearnt (set by ClosedLoopMain, ClosedLoopManager, O2LearnEnable, PurgeCellRichCheck and DiagOptionCode; cleared by O2LearnEnable; PurgeVaporLearn reads it)
+        BRSET   >PurgeCellRichFlags,Z,#$40,L0F452        ; bit 6: closed-loop learning restarted: purge cells to be relearnt (set by ClosedLoopMain, ClosedLoopManager, O2LearnEnable, PurgeCellRichCheck and DiagCmd23; cleared by O2LearnEnable; PurgeVaporLearn reads it)
         BITB    >PurgeCellFlags,Z
         LBNE    L0F452
         ASLB

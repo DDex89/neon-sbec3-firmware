@@ -3517,65 +3517,65 @@ L1259E:
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
 JumpTable_12700:
-        JMP     L12D60
+        JMP     DiagCmd10
 L12704:
-        JMP     L12D9E
+        JMP     DiagCmd11
 L12708:
-        JMP     L12DB8
+        JMP     DiagCmd12
 L1270C:
-        JMP     L12DD0
+        JMP     DiagCmd13
 L12710:
-        JMP     L12E3E
+        JMP     DiagCmd14
 L12714:
-        JMP     L12FD8
+        JMP     DiagCmdNone
 L12718:
-        JMP     L12FD8
+        JMP     DiagCmdNone
 L1271C:
-        JMP     L12FBA
+        JMP     DiagCmd17
 L12720:
-        JMP     L12FD8
+        JMP     DiagCmdNone
 L12724:
-        JMP     L12FD8
+        JMP     DiagCmdNone
 L12728:
-        JMP     L12FDA
+        JMP     DiagCmd1A
 L1272C:
-        JMP     L13036
+        JMP     DiagCmd1B
 L12730:
-        JMP     L12FD8
+        JMP     DiagCmdNone
 L12734:
-        JMP     L12FD8
+        JMP     DiagCmdNone
 L12738:
-        JMP     L12FD8
+        JMP     DiagCmdNone
 L1273C:
         JMP     DiagWriteRamByte
 L12740:
         JMP     DiagRunRamCode
 L12744:
-        JMP     L130F6
+        JMP     DiagCmd21
 L12748:
-        JMP     L1315C
+        JMP     DiagCmd22
 L1274C:
-        JMP     L131D0
+        JMP     DiagCmd23
 L12750:
-        JMP     L12FD8
+        JMP     DiagCmdNone
 L12754:
-        JMP     L132B0
+        JMP     DiagCmd25
 L12758:
-        JMP     L133E0
+        JMP     DiagCmd26
 L1275C:
-        JMP     L13402
+        JMP     DiagCmd27
 L12760:
-        JMP     L13444
+        JMP     DiagCmd28
 L12764:
-        JMP     L1346C
+        JMP     DiagCmd29
 L12768:
-        JMP     L12F6E
+        JMP     DiagCmd2A
 L1276C:
-        JMP     L12FD8
+        JMP     DiagCmdNone
 L12770:
-        JMP     L12FD8
+        JMP     DiagCmdNone
 L12774:
-        JMP     L12FD8
+        JMP     DiagCmdNone
 JumpTable_12778:
         JMP     L12EB8
 L1277C:
@@ -3825,7 +3825,7 @@ L12A72:
         STAA    >DiagCommand,Z
         CMPA    #$14
         BEQ     L12A8A
-        BCLR    >ThrottleState,Z,#$02                    ; bit 1: set by a diagnostic bus request (BusDataRequest), cleared by IdleRpmTarget or another request; probably a test hold of idle and spark
+        BCLR    >ThrottleState,Z,#$02                    ; bit 1: set by SCI diagnostic command $14 (DiagCmd14), cleared by IdleRpmTarget or another request; probably a test hold of idle and spark
         CMPA    #$25
         BNE     L12A8A
         CLR     >SystemTestRejects,Z
@@ -4028,7 +4028,7 @@ L12C5E:
 
 ;---------------------------------------------------------------------------------------------------
 ; SystemTestStart ($12C72)
-; Called from: DiagOptionCode
+; Called from: DiagCmd25
 ;---------------------------------------------------------------------------------------------------
 SystemTestStart:
         LDAA    >CoolantTemp,Z
@@ -4052,7 +4052,7 @@ L12C9A:
         LDAA    #$FF
         STAA    >InjectorKillCyl1,Z
         STAA    >InjectorKillCyl2,Z
-        BCLR    >EgrCtlFlags,Z,#$20                      ; bit 5: system test 4 (EGR) running; EgrSparkCalc and FuelCorrections then go by bit 4; cleared by SystemTestStart and DiagOptionCode, which also writes the whole byte
+        BCLR    >EgrCtlFlags,Z,#$20                      ; bit 5: system test 4 (EGR) running; EgrSparkCalc and FuelCorrections then go by bit 4; cleared by SystemTestStart and DiagCmd25, which also writes the whole byte
 L12CB8:
         RTS
 
@@ -4080,7 +4080,7 @@ SystemTestCheck:
 
 ;---------------------------------------------------------------------------------------------------
 ; FieldTestStart ($12CEA)
-; Called from: DiagOptionCode
+; Called from: DiagCmd25
 ;---------------------------------------------------------------------------------------------------
 FieldTestStart:
         LDAB    >BatteryVolts2,Z
@@ -4136,7 +4136,14 @@ L12D56:
         CLR     >DiagCommand,Z
 L12D5E:
         RTS
-L12D60:
+
+;---------------------------------------------------------------------------------------------------
+; DiagCmd10 ($12D60)
+;
+; Handler of SCI diagnostic command $10, entry $00 of the BusDataRequest jump table at $12700 (offset
+; (command - $10) x 4; commands $10-$2D).
+;---------------------------------------------------------------------------------------------------
+DiagCmd10:
         TZX
         LDX     #$8091
         LDAB    >DiagParam1,Z
@@ -4159,7 +4166,14 @@ L12D8A:
         ADDA    >DiagParam2,Z
         ADDA    #$10
         JMP     SciSendByte
-L12D9E:
+
+;---------------------------------------------------------------------------------------------------
+; DiagCmd11 ($12D9E)
+;
+; Handler of SCI diagnostic command $11, entry $01 of the BusDataRequest jump table at $12700 (offset
+; (command - $10) x 4; commands $10-$2D).
+;---------------------------------------------------------------------------------------------------
+DiagCmd11:
         LDAA    >FaultPending1,Z
         BRCLR   >DiagParam1,Z,#$FF,L12DB0
         LDAA    >FaultPending2,Z
@@ -4167,7 +4181,14 @@ L12D9E:
 L12DB0:
         INC     >DiagParam1,Z
         JMP     SciSendByte
-L12DB8:
+
+;---------------------------------------------------------------------------------------------------
+; DiagCmd12 ($12DB8)
+;
+; Handler of SCI diagnostic command $12, entry $02 of the BusDataRequest jump table at $12700 (offset
+; (command - $10) x 4; commands $10-$2D).
+;---------------------------------------------------------------------------------------------------
+DiagCmd12:
         BSET    >DiagFlags,Z,#$80                        ; bit 7: bus data request answered (BusDataRequest); cleared by the SCI receive code
         CLR     >DiagCommand,Z
 L12DC0:
@@ -4175,7 +4196,14 @@ L12DC0:
         LDD     #$0008
         STD     >SCCR0,Z
         RTS
-L12DD0:
+
+;---------------------------------------------------------------------------------------------------
+; DiagCmd13 ($12DD0)
+;
+; Handler of SCI diagnostic command $13, entry $03 of the BusDataRequest jump table at $12700 (offset
+; (command - $10) x 4; commands $10-$2D).
+;---------------------------------------------------------------------------------------------------
+DiagCmd13:
         LDAB    >RefPeriod,Z
         CMPB    #$30
         BLS     L12E14
@@ -4217,13 +4245,20 @@ L12E1E:
         LDAB    #$00
         STAB    >MainLoopCounter,Z
         JMP     SciSendByte
-L12E3E:
+
+;---------------------------------------------------------------------------------------------------
+; DiagCmd14 ($12E3E)
+;
+; Handler of SCI diagnostic command $14, entry $04 of the BusDataRequest jump table at $12700 (offset
+; (command - $10) x 4; commands $10-$2D).
+;---------------------------------------------------------------------------------------------------
+DiagCmd14:
         CLR     >DiagCommand,Z
         LDAB    >DiagParam1,Z
         BEQ     L12EA0
         CMPB    #$10
         BEQ     L12E5E
-        BCLR    >ThrottleState,Z,#$02                    ; bit 1: set by a diagnostic bus request (BusDataRequest), cleared by IdleRpmTarget or another request; probably a test hold of idle and spark
+        BCLR    >ThrottleState,Z,#$02                    ; bit 1: set by SCI diagnostic command $14 (DiagCmd14), cleared by IdleRpmTarget or another request; probably a test hold of idle and spark
         CMPB    #$40
         BCS     L12E58
         CMPB    #$4C
@@ -4238,10 +4273,10 @@ L12E5E:
         BRCLR   >DriveFlags,Z,#$20,L12E7A                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         BCLR    >DriveFlags,Z,#$80                       ; bit 7: drive engagement handling in progress (GearStateUpdate), probably
 L12E74:
-        BCLR    >ThrottleState,Z,#$02                    ; bit 1: set by a diagnostic bus request (BusDataRequest), cleared by IdleRpmTarget or another request; probably a test hold of idle and spark
+        BCLR    >ThrottleState,Z,#$02                    ; bit 1: set by SCI diagnostic command $14 (DiagCmd14), cleared by IdleRpmTarget or another request; probably a test hold of idle and spark
         BRA     L12EA0
 L12E7A:
-        BSET    >ThrottleState,Z,#$02                    ; bit 1: set by a diagnostic bus request (BusDataRequest), cleared by IdleRpmTarget or another request; probably a test hold of idle and spark
+        BSET    >ThrottleState,Z,#$02                    ; bit 1: set by SCI diagnostic command $14 (DiagCmd14), cleared by IdleRpmTarget or another request; probably a test hold of idle and spark
 L12E7E:
         TDE
         TPD
@@ -4334,7 +4369,7 @@ L12F30:
 
 ;---------------------------------------------------------------------------------------------------
 ; SciSendByte ($12F36)
-; Called from: BusDataRequest, DiagOptionCode, DiagRamSession1, DiagRamSession2, DiagCommandMain, AsdRelayControl (9 calls)
+; Called from: DiagCmd10, DiagCmd22, DiagRamSession1, DiagRamSession2, DiagCommandMain, AsdRelayControl (9 calls)
 ;---------------------------------------------------------------------------------------------------
 SciSendByte:
         BRCLR   >SCSR,Z,#$01,SciSendByte                 ; bit 0: TDRE: SCI transmit data register empty
@@ -4343,7 +4378,14 @@ SciSendByte:
         dc.b    $3D,$DD,$3D,$DE,$3D,$DF,$3D,$E0,$3D,$E1,$03,$00,$03,$01,$03,$02
         dc.b    $03,$03,$03,$04,$03,$05,$03,$06,$03,$07,$03,$08,$03,$09,$03,$0A
         dc.b    $03,$0B,$03,$0C,$03,$0D,$03,$0E,$03,$0F,$00,$00
-L12F6E:
+
+;---------------------------------------------------------------------------------------------------
+; DiagCmd2A ($12F6E)
+;
+; Handler of SCI diagnostic command $2A, entry $1A of the BusDataRequest jump table at $12700 (offset
+; (command - $10) x 4; commands $10-$2D).
+;---------------------------------------------------------------------------------------------------
+DiagCmd2A:
         CLR     >DiagCommand,Z
         TPD
         TBYK
@@ -4370,7 +4412,7 @@ L12FA0:
 
 ;---------------------------------------------------------------------------------------------------
 ; DiagOptionCode ($12FA2)
-; Called from: SciSendByte
+; Called from: DiagCmd2A
 ;---------------------------------------------------------------------------------------------------
 DiagOptionCode:
         BRCLR   $0325,X,#$20,L12FAC
@@ -4384,7 +4426,14 @@ L12FB6:
         LDAA    #$04
 L12FB8:
         RTS
-L12FBA:
+
+;---------------------------------------------------------------------------------------------------
+; DiagCmd17 ($12FBA)
+;
+; Handler of SCI diagnostic command $17, entry $07 of the BusDataRequest jump table at $12700 (offset
+; (command - $10) x 4; commands $10-$2D).
+;---------------------------------------------------------------------------------------------------
+DiagCmd17:
         CLRA
         LDAB    >RefPeriod,Z
         CMPB    #$30
@@ -4394,9 +4443,24 @@ L12FBA:
         JSR     MonitorFlagsClear
         LDAA    #$E0
         JMP     SciSendByte
-L12FD8:
+
+;---------------------------------------------------------------------------------------------------
+; DiagCmdNone ($12FD8)
+;
+; Shared handler of the SCI commands without a function here ($15, $16, $18, $19, $1C, $1D, $1E, $24,
+; $2B, $2C, $2D): RTS. BusDataRequest jumps through its table at $12700 (offset (command - $10) x 4;
+; commands $10-$2D).
+;---------------------------------------------------------------------------------------------------
+DiagCmdNone:
         RTS
-L12FDA:
+
+;---------------------------------------------------------------------------------------------------
+; DiagCmd1A ($12FDA)
+;
+; Handler of SCI diagnostic command $1A, entry $0A of the BusDataRequest jump table at $12700 (offset
+; (command - $10) x 4; commands $10-$2D).
+;---------------------------------------------------------------------------------------------------
+DiagCmd1A:
         CLR     >DiagCommand,Z
         LDAB    >DiagParam1,Z
         LBEQ    L12EA0
@@ -4428,13 +4492,20 @@ L1302A:
         LDX     #$41AE
         JSR     CollectBits
         JMP     SciSendByte
-L13036:
+
+;---------------------------------------------------------------------------------------------------
+; DiagCmd1B ($13036)
+;
+; Handler of SCI diagnostic command $1B, entry $0B of the BusDataRequest jump table at $12700 (offset
+; (command - $10) x 4; commands $10-$2D).
+;---------------------------------------------------------------------------------------------------
+DiagCmd1B:
         BSET    >DiagFlags,Z,#$40                        ; bit 6: SCI security exchange passed (SciSecurityReceive, code $1B)
         CLR     >DiagCommand,Z
         RTS
 DiagWriteRamByte:
         LDAA    #$F1
-        BRCLR   >DiagRamFlags,Z,#$01,L1306A              ; bit 0: diagnostic RAM access unlocked: set by DiagRamSession2 (key accepted); read by DiagRamAddrAllowed, DiagRamSession1, DiagOptionCode and AsdRelayControl
+        BRCLR   >DiagRamFlags,Z,#$01,L1306A              ; bit 0: diagnostic RAM access unlocked: set by DiagRamSession2 (key accepted); read by DiagRamAddrAllowed, DiagRamSession1, DiagCmd1B, DiagCmd29 and AsdRelayControl
         TZX
         LDX     #$8700
         LDAA    >DiagParam2,Z
@@ -4507,7 +4578,14 @@ L130EC:
 L130EE:
         CLR     >DiagCommand,Z
         JMP     SciSendByte
-L130F6:
+
+;---------------------------------------------------------------------------------------------------
+; DiagCmd21 ($130F6)
+;
+; Handler of SCI diagnostic command $21, entry $11 of the BusDataRequest jump table at $12700 (offset
+; (command - $10) x 4; commands $10-$2D).
+;---------------------------------------------------------------------------------------------------
+DiagCmd21:
         LDAA    >DiagParam1,Z
         BNE     L13102
         BCLR    >SparkFaultFlags,Z,#$20                  ; bit 5: idle spark hold: cleared when the throttle closes, on a gear change or by a diagnostic command; read by the spark and idle code
@@ -4544,7 +4622,14 @@ L1314E:
 L13152:
         RTS
         dc.b    $03,$06,$05,$7A,$06,$52,$05,$7C
-L1315C:
+
+;---------------------------------------------------------------------------------------------------
+; DiagCmd22 ($1315C)
+;
+; Handler of SCI diagnostic command $22, entry $12 of the BusDataRequest jump table at $12700 (offset
+; (command - $10) x 4; commands $10-$2D).
+;---------------------------------------------------------------------------------------------------
+DiagCmd22:
         LDAA    >DiagParam2,Z
         BEQ     L1319C
         BPL     L1318E
@@ -4595,7 +4680,14 @@ L131C8:
         JMP     L13288
 L131CC:
         JMP     L13290
-L131D0:
+
+;---------------------------------------------------------------------------------------------------
+; DiagCmd23 ($131D0)
+;
+; Handler of SCI diagnostic command $23, entry $13 of the BusDataRequest jump table at $12700 (offset
+; (command - $10) x 4; commands $10-$2D).
+;---------------------------------------------------------------------------------------------------
+DiagCmd23:
         CLR     >DiagCommand,Z
         LDAB    >RefPeriod,Z
         CMPB    #$30
@@ -4635,7 +4727,7 @@ L13212:
         CLR     >PurgeCellFlags,Z
         BCLR    <FlexStartFlags,Z,#$38                   ; bit 5: cold flex start mileage passed: cold start handling over (CheckPowerDown, FlexColdStartMiles); bit 4: flex adaptive cell raised (FlexCellCheck); O2CellUpdate reads it; bit 3: high ethanol at reset (FlexEthanol at or above FlexColdStartEthanolMin): flex cold start
         BSET    >O2TestFlags,Z,#$30                      ; bit 5: bank 1 O2 learn cells ($803F-$804C on 04887050) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 4 when the learn cells are written again (05293190AC keeps this as O2ResetFlags bit 1, restart closed-loop learning); bit 4: bank 2 O2 learn cells ($8050-$805D on 04887050) reset to O2MemResetValue (ClosedLoopManager, ClosedLoopMain, O2MemClearLeanBank1, O2StartDelays); O2LearnEnable does not learn while bit 5 or 4 is set; cleared with bit 5 when the learn cells are written again (05293190AC keeps this as O2ResetFlags bit 0, restart closed-loop learning; its O2TestFlags bit 4 is: O2 activity test running: heater/output switched (O2ActivityWarm))
-        BSET    <PurgeCellRichFlags,Z,#$40               ; bit 6: closed-loop learning restarted: purge cells to be relearnt (set by ClosedLoopMain, ClosedLoopManager, O2LearnEnable, PurgeCellRichCheck and DiagOptionCode; cleared by O2LearnEnable; PurgeVaporLearn reads it)
+        BSET    <PurgeCellRichFlags,Z,#$40               ; bit 6: closed-loop learning restarted: purge cells to be relearnt (set by ClosedLoopMain, ClosedLoopManager, O2LearnEnable, PurgeCellRichCheck and DiagCmd23; cleared by O2LearnEnable; PurgeVaporLearn reads it)
         BRA     L13252
 L1323A:
         ORP     #$00E0
@@ -4687,7 +4779,14 @@ L1329A:
         STE     >EepromAddr,Z
         STAB    >EepromData,Z
         LBRA    L13252
-L132B0:
+
+;---------------------------------------------------------------------------------------------------
+; DiagCmd25 ($132B0)
+;
+; Handler of SCI diagnostic command $25, entry $15 of the BusDataRequest jump table at $12700 (offset
+; (command - $10) x 4; commands $10-$2D).
+;---------------------------------------------------------------------------------------------------
+DiagCmd25:
         CLR     >DiagCommand,Z
         LDAB    >DiagParam2,Z
         CMPB    #$14
@@ -4704,7 +4803,7 @@ L132B0:
         BITB    #$20
         LBNE    L133D6
         ORAB    #$20
-        BRSET   >ControlFlags944,Z,#$04,L132EE           ; bit 2: EGR on when set (EgrOutputControl): the driver output (QSPI driver bit, active low) is then off, so the EGR solenoid is de-energized and passes vacuum to the EGR valve, probably; cleared with the engine stopped, before EgrOnDelay and on the EGR faults; FuelCorrections, EventCounters, EgrSparkCalc and DiagOptionCode read it
+        BRSET   >ControlFlags944,Z,#$04,L132EE           ; bit 2: EGR on when set (EgrOutputControl): the driver output (QSPI driver bit, active low) is then off, so the EGR solenoid is de-energized and passes vacuum to the EGR valve, probably; cleared with the engine stopped, before EgrOnDelay and on the EGR faults; FuelCorrections, EventCounters, EgrSparkCalc and DiagCmd25 read it
         ANDB    #$EF
         BRA     L132F0
 L132EE:
@@ -4789,7 +4888,7 @@ L133B0:
         CLR     >SystemTestMode,Z
         CLR     >SystemTestValue,Z
         BCLR    >DiagBusFlags,Z,#$10                     ; bit 4: output-compare test pulse running (diagnostic test, JumpTable_35BB0)
-        BCLR    >EgrCtlFlags,Z,#$20                      ; bit 5: system test 4 (EGR) running; EgrSparkCalc and FuelCorrections then go by bit 4; cleared by SystemTestStart and DiagOptionCode, which also writes the whole byte
+        BCLR    >EgrCtlFlags,Z,#$20                      ; bit 5: system test 4 (EGR) running; EgrSparkCalc and FuelCorrections then go by bit 4; cleared by SystemTestStart and DiagCmd25, which also writes the whole byte
 L133C0:
         LDAB    #$FF
         STAB    >InjectorKillCyl1,Z
@@ -4798,13 +4897,20 @@ L133CA:
         LDAB    >SystemTestMode,Z
         CMPB    #$04
         BEQ     L133D6
-        BCLR    >EgrCtlFlags,Z,#$20                      ; bit 5: system test 4 (EGR) running; EgrSparkCalc and FuelCorrections then go by bit 4; cleared by SystemTestStart and DiagOptionCode, which also writes the whole byte
+        BCLR    >EgrCtlFlags,Z,#$20                      ; bit 5: system test 4 (EGR) running; EgrSparkCalc and FuelCorrections then go by bit 4; cleared by SystemTestStart and DiagCmd25, which also writes the whole byte
 L133D6:
         JMP     SciSendByte
 L133DA:
         LDAA    #$FF
         JMP     SciSendByte
-L133E0:
+
+;---------------------------------------------------------------------------------------------------
+; DiagCmd26 ($133E0)
+;
+; Handler of SCI diagnostic command $26, entry $16 of the BusDataRequest jump table at $12700 (offset
+; (command - $10) x 4; commands $10-$2D).
+;---------------------------------------------------------------------------------------------------
+DiagCmd26:
         CLR     >DiagCommand,Z
         LDAB    >DiagParam3,Z
         CMPB    #$0F
@@ -4820,7 +4926,14 @@ L133F0:
         JMP     SciSendByte
 L13400:
         RTS
-L13402:
+
+;---------------------------------------------------------------------------------------------------
+; DiagCmd27 ($13402)
+;
+; Handler of SCI diagnostic command $27, entry $17 of the BusDataRequest jump table at $12700 (offset
+; (command - $10) x 4; commands $10-$2D).
+;---------------------------------------------------------------------------------------------------
+DiagCmd27:
         CLRA
         STAA    >DiagCommand,Z
         BRSET   >EepromFlags,Z,#$80,SciSendByte          ; bit 7: EEPROM write requested: EepromData to EepromAddr (callers wait while it is set)
@@ -4842,7 +4955,14 @@ L13402:
 L1343C:
         BCLR    >EepromFlags,Z,#$80                      ; bit 7: EEPROM write requested: EepromData to EepromAddr (callers wait while it is set)
         JMP     SciSendByte
-L13444:
+
+;---------------------------------------------------------------------------------------------------
+; DiagCmd28 ($13444)
+;
+; Handler of SCI diagnostic command $28, entry $18 of the BusDataRequest jump table at $12700 (offset
+; (command - $10) x 4; commands $10-$2D).
+;---------------------------------------------------------------------------------------------------
+DiagCmd28:
         BRSET   >EepromFlags,Z,#$80,L1346A               ; bit 7: EEPROM write requested: EepromData to EepromAddr (callers wait while it is set)
         CLR     >DiagCommand,Z
         LDAA    >DiagParam2,Z
@@ -4855,13 +4975,20 @@ L13444:
         LBCC    SciSendByte
 L1346A:
         RTS
-L1346C:
+
+;---------------------------------------------------------------------------------------------------
+; DiagCmd29 ($1346C)
+;
+; Handler of SCI diagnostic command $29, entry $19 of the BusDataRequest jump table at $12700 (offset
+; (command - $10) x 4; commands $10-$2D).
+;---------------------------------------------------------------------------------------------------
+DiagCmd29:
         LDAA    >DiagParam3,Z
         CMPA    #$08
         LDAB    >DiagParam2,Z
         TDE
         LDAA    #$F1
-        BRCLR   >DiagRamFlags,Z,#$01,L1348C              ; bit 0: diagnostic RAM access unlocked: set by DiagRamSession2 (key accepted); read by DiagRamAddrAllowed, DiagRamSession1, DiagOptionCode and AsdRelayControl
+        BRCLR   >DiagRamFlags,Z,#$01,L1348C              ; bit 0: diagnostic RAM access unlocked: set by DiagRamSession2 (key accepted); read by DiagRamAddrAllowed, DiagRamSession1, DiagCmd1B, DiagCmd29 and AsdRelayControl
         LDAA    #$F0
         BCC     L1348C
         LDAB    >DiagParam1,Z
@@ -5395,7 +5522,7 @@ DiagRamSession1:
         CMPA    #$2B
         BNE     L139C0
         CLR     >DiagCommand,Z
-        BRCLR   >DiagRamFlags,Z,#$01,L1396A              ; bit 0: diagnostic RAM access unlocked: set by DiagRamSession2 (key accepted); read by DiagRamAddrAllowed, DiagRamSession1, DiagOptionCode and AsdRelayControl
+        BRCLR   >DiagRamFlags,Z,#$01,L1396A              ; bit 0: diagnostic RAM access unlocked: set by DiagRamSession2 (key accepted); read by DiagRamAddrAllowed, DiagRamSession1, DiagCmd1B, DiagCmd29 and AsdRelayControl
         CLRD
         CLRW    >DiagRam9B7,Z
         BRA     L13982
@@ -5454,7 +5581,7 @@ L139D6:
         LDAA    >DiagFlags,Z
         BITA    #$30
         BNE     L13A46
-        BRCLR   >DiagRamFlags,Z,#$01,L139F0              ; bit 0: diagnostic RAM access unlocked: set by DiagRamSession2 (key accepted); read by DiagRamAddrAllowed, DiagRamSession1, DiagOptionCode and AsdRelayControl
+        BRCLR   >DiagRamFlags,Z,#$01,L139F0              ; bit 0: diagnostic RAM access unlocked: set by DiagRamSession2 (key accepted); read by DiagRamAddrAllowed, DiagRamSession1, DiagCmd1B, DiagCmd29 and AsdRelayControl
         CLRA
         BRA     L13A3E
 L139F0:
@@ -5479,7 +5606,7 @@ L13A16:
         LDAB    >DiagParam2,Z
         CPD     >DiagRam9B7,Z
         BNE     L13A2C
-        BSET    >DiagRamFlags,Z,#$01                     ; bit 0: diagnostic RAM access unlocked: set by DiagRamSession2 (key accepted); read by DiagRamAddrAllowed, DiagRamSession1, DiagOptionCode and AsdRelayControl
+        BSET    >DiagRamFlags,Z,#$01                     ; bit 0: diagnostic RAM access unlocked: set by DiagRamSession2 (key accepted); read by DiagRamAddrAllowed, DiagRamSession1, DiagCmd1B, DiagCmd29 and AsdRelayControl
         CLRA
         BRA     L13A3E
 L13A2C:
@@ -5504,7 +5631,7 @@ L13A46:
 
 ;---------------------------------------------------------------------------------------------------
 ; DiagRamAddrAllowed ($13AA8)
-; Called from: DiagOptionCode
+; Called from: DiagCmd27
 ;---------------------------------------------------------------------------------------------------
 DiagRamAddrAllowed:
         PSHM    D,E,X,Y,K
@@ -5522,7 +5649,7 @@ DiagRamAddrAllowed:
         LDD     E,Y
         ANDD    $3A88,X
         BEQ     L13AD4
-        BRCLR   >DiagRamFlags,Z,#$01,L13AD4              ; bit 0: diagnostic RAM access unlocked: set by DiagRamSession2 (key accepted); read by DiagRamAddrAllowed, DiagRamSession1, DiagOptionCode and AsdRelayControl
+        BRCLR   >DiagRamFlags,Z,#$01,L13AD4              ; bit 0: diagnostic RAM access unlocked: set by DiagRamSession2 (key accepted); read by DiagRamAddrAllowed, DiagRamSession1, DiagCmd1B, DiagCmd29 and AsdRelayControl
         CLRA
 L13AD4:
         PULM    K,Y,X,E,D
@@ -5903,7 +6030,7 @@ L13F44:
 
 ;---------------------------------------------------------------------------------------------------
 ; EepromReadByte ($13F4C)
-; Called from: Reset, BatteryTempInputs, DiagOptionCode, EepromPowerDownWrite, EepromReadInit (7 calls)
+; Called from: Reset, BatteryTempInputs, DiagCmd28, EepromPowerDownWrite, EepromReadInit (7 calls)
 ;---------------------------------------------------------------------------------------------------
 EepromReadByte:
         CLR     >EepromFlags,Z
@@ -7720,7 +7847,7 @@ AsdRelayControl:
         BITA    #$30
         LBNE    L152F2
         LDAA    #$F1
-        BRCLR   >DiagRamFlags,Z,#$01,L152E2              ; bit 0: diagnostic RAM access unlocked: set by DiagRamSession2 (key accepted); read by DiagRamAddrAllowed, DiagRamSession1, DiagOptionCode and AsdRelayControl
+        BRCLR   >DiagRamFlags,Z,#$01,L152E2              ; bit 0: diagnostic RAM access unlocked: set by DiagRamSession2 (key accepted); read by DiagRamAddrAllowed, DiagRamSession1, DiagCmd1B, DiagCmd29 and AsdRelayControl
         LDAA    >RefPeriod,Z
         CMPA    #$50
         BLS     L152E0
@@ -8363,12 +8490,12 @@ L15A12:
         BRSET   >EgrCtlFlags,Z,#$80,L15A26               ; bit 7: EGR flow monitor wanted: set by EgrOutputControl while the monitor has not finished this drive, or failed with DiagStatusFlags bit 1 clear; EgrMonTest needs it
         BCLR    >EgrMonFlags,Z,#$40                      ; bit 6: EGR off by the enable conditions: set when they fail, cleared when they are met; while set the MAP and vacuum limits use the offsets $043D and $043C (EgrOutputControl); EgrMonTest clears it when it starts
 L15A20:
-        BSET    >ControlFlags944,Z,#$04                  ; bit 2: EGR on when set (EgrOutputControl): the driver output (QSPI driver bit, active low) is then off, so the EGR solenoid is de-energized and passes vacuum to the EGR valve, probably; cleared with the engine stopped, before EgrOnDelay and on the EGR faults; FuelCorrections, EventCounters, EgrSparkCalc and DiagOptionCode read it
+        BSET    >ControlFlags944,Z,#$04                  ; bit 2: EGR on when set (EgrOutputControl): the driver output (QSPI driver bit, active low) is then off, so the EGR solenoid is de-energized and passes vacuum to the EGR valve, probably; cleared with the engine stopped, before EgrOnDelay and on the EGR faults; FuelCorrections, EventCounters, EgrSparkCalc and DiagCmd25 read it
         BRA     L15A2E
 L15A26:
         BSET    >EgrMonFlags,Z,#$40                      ; bit 6: EGR off by the enable conditions: set when they fail, cleared when they are met; while set the MAP and vacuum limits use the offsets $043D and $043C (EgrOutputControl); EgrMonTest clears it when it starts
 L15A2A:
-        BCLR    >ControlFlags944,Z,#$04                  ; bit 2: EGR on when set (EgrOutputControl): the driver output (QSPI driver bit, active low) is then off, so the EGR solenoid is de-energized and passes vacuum to the EGR valve, probably; cleared with the engine stopped, before EgrOnDelay and on the EGR faults; FuelCorrections, EventCounters, EgrSparkCalc and DiagOptionCode read it
+        BCLR    >ControlFlags944,Z,#$04                  ; bit 2: EGR on when set (EgrOutputControl): the driver output (QSPI driver bit, active low) is then off, so the EGR solenoid is de-energized and passes vacuum to the EGR valve, probably; cleared with the engine stopped, before EgrOnDelay and on the EGR faults; FuelCorrections, EventCounters, EgrSparkCalc and DiagCmd25 read it
 L15A2E:
         RTS
 
@@ -11278,7 +11405,7 @@ PurgeFlowTest:
         BEQ     L17B3A
         CMPA    #$19
         BEQ     L17B3A
-        BRSET   >ThrottleState,Z,#$02,L17B3A             ; bit 1: set by a diagnostic bus request (BusDataRequest), cleared by IdleRpmTarget or another request; probably a test hold of idle and spark
+        BRSET   >ThrottleState,Z,#$02,L17B3A             ; bit 1: set by SCI diagnostic command $14 (DiagCmd14), cleared by IdleRpmTarget or another request; probably a test hold of idle and spark
         BRSET   >PurgeCellRichFlags,Z,#$07,L17B22        ; bit 2: read by PurgeCellCheck; bit 1: read by PurgeCellCheck; bit 0: read by PurgeCellCheck
         BRA     L17B3A
 L17B22:
@@ -15189,7 +15316,7 @@ L1A53C:
 VacuumLeakMonitor:
         LDAA    #$FF
         STAA    >Scratch4,Z
-        BRSET   >ThrottleState,Z,#$02,L1A764             ; bit 1: set by a diagnostic bus request (BusDataRequest), cleared by IdleRpmTarget or another request; probably a test hold of idle and spark
+        BRSET   >ThrottleState,Z,#$02,L1A764             ; bit 1: set by SCI diagnostic command $14 (DiagCmd14), cleared by IdleRpmTarget or another request; probably a test hold of idle and spark
         LDAA    <Baro,Z
         LDAB    $2489
         MUL
@@ -16319,7 +16446,7 @@ IdleMonitorEnable:
         BRSET   >FaultSet0F,Z,#$08,L1B1E8                ; bit 3: P0551
         BRSET   >SwitchInputs2,Z,#$40,L1B24A             ; bit 6: power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 7 in family A and on 05269854)
 L1B1E8:
-        BRSET   >ThrottleState,Z,#$02,L1B24A             ; bit 1: set by a diagnostic bus request (BusDataRequest), cleared by IdleRpmTarget or another request; probably a test hold of idle and spark
+        BRSET   >ThrottleState,Z,#$02,L1B24A             ; bit 1: set by SCI diagnostic command $14 (DiagCmd14), cleared by IdleRpmTarget or another request; probably a test hold of idle and spark
         BRSET   >FaultSet05,Z,#$08,L1B24A                ; bit 3: P0500
         BRSET   >FaultSet11,Z,#$10,L1B24A                ; bit 4: P0121
         BRCLR   >SparkFlags,Z,#$20,L1B24A                ; bit 5: reference period short enough for running spark (RefPeriod below $00FF): surge and after-start spark, dwell
@@ -17207,7 +17334,7 @@ L1BB32:
 
 ;---------------------------------------------------------------------------------------------------
 ; ClearFaultHistoryAndCurrentState ($1BB34)
-; Called from: DiagOptionCode, MilLampUpdate, ObdRequest, MisfireFaultRecord (5 calls)
+; Called from: DiagCmd17, DiagCmd23, MilLampUpdate, ObdRequest, MisfireFaultRecord
 ;---------------------------------------------------------------------------------------------------
 ClearFaultHistoryAndCurrentState:
         PSHM    X,K
@@ -17903,7 +18030,7 @@ L1C18E:
         LDAB    >CoolantTemp,Z
         CMPB    $1A3B
         BLS     L1C1CE
-        BRSET   >ThrottleState,Z,#$02,L1C1CE             ; bit 1: set by a diagnostic bus request (BusDataRequest), cleared by IdleRpmTarget or another request; probably a test hold of idle and spark
+        BRSET   >ThrottleState,Z,#$02,L1C1CE             ; bit 1: set by SCI diagnostic command $14 (DiagCmd14), cleared by IdleRpmTarget or another request; probably a test hold of idle and spark
         LDX     >Count3s,Z
         CPX     $1A3E
         BCC     L1C1DC
@@ -18542,7 +18669,7 @@ L1C886:
         LDAB    >EgrOnEvents,Z
         CMPB    >EgrOnEventsMin
         BCS     L1C8CC
-        BRCLR   >ControlFlags944,Z,#$04,L1C8CC           ; bit 2: EGR on when set (EgrOutputControl): the driver output (QSPI driver bit, active low) is then off, so the EGR solenoid is de-energized and passes vacuum to the EGR valve, probably; cleared with the engine stopped, before EgrOnDelay and on the EGR faults; FuelCorrections, EventCounters, EgrSparkCalc and DiagOptionCode read it
+        BRCLR   >ControlFlags944,Z,#$04,L1C8CC           ; bit 2: EGR on when set (EgrOutputControl): the driver output (QSPI driver bit, active low) is then off, so the EGR solenoid is de-energized and passes vacuum to the EGR valve, probably; cleared with the engine stopped, before EgrOnDelay and on the EGR faults; FuelCorrections, EventCounters, EgrSparkCalc and DiagCmd25 read it
 L1C896:
         LDAA    >Map,Z
         LDAB    >FaultSet05,Z
@@ -22699,7 +22826,7 @@ L1FBAE:
 
 ;---------------------------------------------------------------------------------------------------
 ; MonitorFlagsClear ($1FBE6)
-; Called from: DiagOptionCode, ObdRequest (3 calls)
+; Called from: DiagCmd17, DiagCmd23, ObdRequest
 ;---------------------------------------------------------------------------------------------------
 MonitorFlagsClear:
         CLR     <FreezeFrameCount,Z

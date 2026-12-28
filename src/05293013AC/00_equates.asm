@@ -83,7 +83,7 @@ PurgeCellTrim2B2 equ $0060        ; $F8060
 PurgeCellTrim3B2 equ $0061        ; $F8061
 PurgeCellRichFlags equ $0062        ; $F8062
 ;                 bit 7: coolant below PurgeCoolantMin at the purge reset (PurgeCellRichCheck sets and clears it; PurgeVaporLearn clears and reads it; O2CellUpdate reads it)
-;                 bit 6: closed-loop learning restarted: purge cells to be relearnt (set by ClosedLoopMain, ClosedLoopManager, O2LearnEnable, PurgeCellRichCheck and SciSendByte; cleared by O2LearnEnable; PurgeVaporLearn reads it)
+;                 bit 6: closed-loop learning restarted: purge cells to be relearnt (set by ClosedLoopMain, ClosedLoopManager, O2LearnEnable, PurgeCellRichCheck and DiagCmd23; cleared by O2LearnEnable; PurgeVaporLearn reads it)
 ;                 bit 5: purge cell 1 rich past PurgeCellRichMax1 (PurgeCellCheck)
 ;                 bit 4: purge cell 2 rich past PurgeCellRichMax2 (PurgeCellCheck)
 ;                 bit 3: purge cell 3 rich past PurgeCellRichMax3 (PurgeCellCheck)
@@ -932,7 +932,7 @@ EgrMonFlags      equ $0289        ; $F8289
 EgrCtlFlags      equ $028A        ; $F828A
 ;                 bit 7: EGR flow monitor wanted: set by EgrOutputControl while the monitor has not finished this drive, or failed with DiagStatusFlags bit 1 clear; EgrMonTest needs it
 ;                 bit 6: EGR enable conditions met (EgrOutputControl); EgrMonTest needs it
-;                 bit 5: system test 4 (EGR) running; EgrSparkCalc and FuelCorrections then go by bit 4; cleared by SystemTestStart and SciSendByte, which also writes the whole byte
+;                 bit 5: system test 4 (EGR) running; EgrSparkCalc and FuelCorrections then go by bit 4; cleared by SystemTestStart and DiagCmd25, which also writes the whole byte
 ;                 bit 4: EGR output was on (ControlFlags944 bit 2) when system test 4 started: EGR treated as on
 EgrMonTrimOnAvg  equ $028B        ; $F828B
 EgrMonPhaseTimer equ $028C        ; $F828C
@@ -1102,7 +1102,7 @@ ThrottleState    equ $0336        ; $F8336
 ;                 bit 6: wide-open throttle (set and cleared by ThrottleInputs); read by the fuel, spark, idle, purge and O2 code
 ;                 bit 4: closed position stepped to a new minimum, probably (ThrottleInputs; set at reset)
 ;                 bit 3: closed position taken from the calibration default, probably (ThrottleInputs)
-;                 bit 1: set by a diagnostic bus request (BusDataRequest), cleared by IdleRpmTarget or another request; probably a test hold of idle and spark
+;                 bit 1: set by SCI diagnostic command $14 (DiagCmd14), cleared by IdleRpmTarget or another request; probably a test hold of idle and spark
 ;                 bit 0: idle: closed throttle and vehicle speed below IdleRollSpeed (IdleStateUpdate)
 KnockChannel1Raw equ $0337        ; $F8337
 KnockChannel2Raw equ $0338        ; $F8338
@@ -1490,7 +1490,7 @@ ControlFlags944  equ $0499        ; $F8499
 ;                 bit 5: output toggled by the output tests (ActuatorTestMain, OutputTestLdp), not read; QSPI driver bit, active low, off when set
 ;                 bit 4: radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; the output tests (ActuatorTestMain, OutputTestLdp) drive it too
 ;                 bit 3: second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted
-;                 bit 2: EGR on when set (EgrOutputControl): the driver output (QSPI driver bit, active low) is then off, so the EGR solenoid is de-energized and passes vacuum to the EGR valve, probably; cleared with the engine stopped, before EgrOnDelay and on the EGR faults; FuelCorrections, EventCounters, EgrSparkCalc and SciSendByte read it
+;                 bit 2: EGR on when set (EgrOutputControl): the driver output (QSPI driver bit, active low) is then off, so the EGR solenoid is de-energized and passes vacuum to the EGR valve, probably; cleared with the engine stopped, before EgrOnDelay and on the EGR faults; FuelCorrections, EventCounters, EgrSparkCalc and DiagCmd25 read it
 ;                 bit 1: QSPI driver output (active low, on when clear) driven by MilRequestControl from Count3s and EngineStateFlags bit 7, probably a timed lamp check; the output is not identified
 ;                 bit 0: lamp output of MilLampOutput (QSPI driver bit, active low, lamp on when clear), changed together with ControlFlagsC39 bit 3 while Options031D bits 0, 1 or 3 are set (otherwise the state goes on the bus through CcdTxA4); probably the check-engine lamp
 OutputStatusWord equ $049A        ; $F849A
@@ -1530,7 +1530,7 @@ DiagRamFlags     equ $04D9        ; $F84D9
 ;                 bit 3: reply byte 1 pending (DiagRamSession1)
 ;                 bit 2: reply byte 2 pending (DiagRamSession1)
 ;                 bit 1: reply word pending (DiagRamSession1)
-;                 bit 0: diagnostic RAM access unlocked: set by DiagRamSession2 (key accepted); read by DiagRamAddrAllowed, DiagRamSession1, SciSendByte and AsdRelayControl
+;                 bit 0: diagnostic RAM access unlocked: set by DiagRamSession2 (key accepted); read by DiagRamAddrAllowed, DiagRamSession1, DiagCmd1B, DiagCmd29 and AsdRelayControl
 DiagRam9B5       equ $04DA        ; $F84DA
 DiagRam9B6       equ $04DB        ; $F84DB
 DiagRam9B7       equ $04DC        ; $F84DC

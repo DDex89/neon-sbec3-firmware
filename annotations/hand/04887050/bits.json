@@ -141,7 +141,7 @@
   "3": "reply byte 1 pending (DiagRamSession1)",
   "2": "reply byte 2 pending (DiagRamSession1)",
   "1": "reply word pending (DiagRamSession1)",
-  "0": "diagnostic RAM access unlocked: set by DiagRamSession2 (key accepted); read by DiagRamAddrAllowed, DiagRamSession1, DiagOptionCode and AsdRelayControl"
+  "0": "diagnostic RAM access unlocked: set by DiagRamSession2 (key accepted); read by DiagRamAddrAllowed, DiagRamSession1, DiagCmd1B, DiagCmd29 and AsdRelayControl"
  },
  "SciLogFlags": {
   "7": "knock events counted, knock sample pending (cleared by KnockLearn and KnockEventDecayStep)",
@@ -185,7 +185,7 @@
   "5": "output toggled by the output tests (ActuatorTestMain, OutputTestLdp), not read; QSPI driver bit, active low, off when set",
   "4": "radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; the output tests (ActuatorTestMain, OutputTestLdp) drive it too",
   "3": "second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted",
-  "2": "EGR on when set (EgrOutputControl): the driver output (QSPI driver bit, active low) is then off, so the EGR solenoid is de-energized and passes vacuum to the EGR valve, probably; cleared with the engine stopped, before EgrOnDelay and on the EGR faults; FuelCorrections, EventCounters, EgrSparkCalc and DiagOptionCode read it",
+  "2": "EGR on when set (EgrOutputControl): the driver output (QSPI driver bit, active low) is then off, so the EGR solenoid is de-energized and passes vacuum to the EGR valve, probably; cleared with the engine stopped, before EgrOnDelay and on the EGR faults; FuelCorrections, EventCounters, EgrSparkCalc and DiagCmd25 read it",
   "1": "charge lamp output off when set, probably (QSPI driver bit, active low; MilRequestControl): with the engine turning and Count3s past 3, cleared (lamp on) while the battery voltage is low (ChargeMonFlags bit 2) or a charge-lamp fault was reported (ChargeMonFlags bit 0) and set otherwise; with the engine stopped cleared while Count3s is 0",
   "0": "MIL lamp output off when set (QSPI driver bit, active low; MilLampOutput): cleared with ControlFlagsC39 bit 3 when bit 4 asks for the MIL, set when it no longer does and with the engine turning and no fault listed (FaultListLast 0); driven only with Options031D bit 0, otherwise the lamp state goes out on the bus (CcdTxA4)"
  },
@@ -491,7 +491,7 @@
  "EgrCtlFlags": {
   "7": "EGR flow monitor wanted: set by EgrOutputControl while the monitor has not finished this drive, or failed with DiagStatusFlags bit 1 clear; EgrMonTest needs it",
   "6": "EGR enable conditions met (EgrOutputControl); EgrMonTest needs it",
-  "5": "system test 4 (EGR) running; EgrSparkCalc and FuelCorrections then go by bit 4; cleared by SystemTestStart and DiagOptionCode, which also writes the whole byte",
+  "5": "system test 4 (EGR) running; EgrSparkCalc and FuelCorrections then go by bit 4; cleared by SystemTestStart and DiagCmd25, which also writes the whole byte",
   "4": "EGR output was on (ControlFlags944 bit 2) when system test 4 started: EGR treated as on"
  },
  "Options032C": {
@@ -670,7 +670,7 @@
  },
  "PurgeCellRichFlags": {
   "7": "coolant below PurgeCoolantMin at the purge reset (PurgeCellRichCheck sets and clears it; PurgeVaporLearn clears and reads it; O2CellUpdate reads it)",
-  "6": "closed-loop learning restarted: purge cells to be relearnt (set by ClosedLoopMain, ClosedLoopManager, O2LearnEnable, PurgeCellRichCheck and DiagOptionCode; cleared by O2LearnEnable; PurgeVaporLearn reads it)",
+  "6": "closed-loop learning restarted: purge cells to be relearnt (set by ClosedLoopMain, ClosedLoopManager, O2LearnEnable, PurgeCellRichCheck and DiagCmd23; cleared by O2LearnEnable; PurgeVaporLearn reads it)",
   "5": "purge cell 1 rich past PurgeCellRichMax1 (PurgeCellCheck)",
   "4": "purge cell 2 rich past PurgeCellRichMax2 (PurgeCellCheck)",
   "3": "purge cell 3 rich past PurgeCellRichMax3 (PurgeCellCheck)",
@@ -727,7 +727,7 @@
   "6": "wide-open throttle (set and cleared by ThrottleInputs); read by the fuel, spark, idle, purge and O2 code",
   "4": "closed position stepped to a new minimum, probably (ThrottleInputs; set at reset)",
   "3": "closed position taken from the calibration default, probably (ThrottleInputs)",
-  "1": "set by a diagnostic bus request (BusDataRequest), cleared by IdleRpmTarget or another request; probably a test hold of idle and spark",
+  "1": "set by SCI diagnostic command $14 (DiagCmd14), cleared by IdleRpmTarget or another request; probably a test hold of idle and spark",
   "0": "idle: closed throttle and vehicle speed below IdleRollSpeed (IdleStateUpdate)"
  }
 }

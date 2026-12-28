@@ -8137,7 +8137,7 @@ DwellTime:
 ; Bit maps for CollectBits: 8 entries of RAM offset, mask and output bit build one status byte (switch inputs for SwitchInputsRead and SwitchBitsCollect, output and fault status bytes for the SCI and bus messages)
 ;---------------------------------------------------------------------------------------------------
 BitCollectMaps:
-; map 0 ($433B): used by SciSendByte
+; map 0 ($433B): used by DiagCmd1A
         dc.b    $05,$32,$40,$80                          ; out bit 7 <- SwitchInputs2 & $40 (power steering pressure switch: P0551 in PspSwitchMonitor, idle air and idle rpm adders (with EquipmentFlags bit 2))
         dc.b    $05,$32,$80,$40                          ; out bit 6 <- SwitchInputs2 & $80 (A/C request switch (AcClutchControl, EquipmentDetect))
         dc.b    $05,$31,$01,$20                          ; out bit 5 <- SwitchInputs & $01 (brake switch (BrakeSwitchMonitor, idle, speed damping, purge test))
@@ -8146,7 +8146,7 @@ BitCollectMaps:
         dc.b    $05,$32,$10,$04                          ; out bit 2 <- SwitchInputs2 & $10 (speed control on/off switch (speed control code, lamp state, EquipmentDetect))
         dc.b    $05,$32,$04,$02                          ; out bit 1 <- SwitchInputs2 & $04 (speed control switch (set at reset))
         dc.b    $05,$32,$01,$01                          ; out bit 0 <- SwitchInputs2 & $01 (speed control switch)
-; map 1 ($435B): used by SciSendByte
+; map 1 ($435B): used by DiagCmd1A
         dc.b    $05,$31,$02,$80                          ; out bit 7 <- SwitchInputs & $02 (bit 1)
         dc.b    $08,$00,$08,$40                          ; out bit 6 <- IoInputs0 & $08 (key off, probably: the monitors skip while it is set and CheckPowerDown starts the power-down path)
         dc.b    $79,$07,$80,$20                          ; out bit 5 <- PORTGP & $80 (GPT port pin 7 level (IC4/OC5))
@@ -8155,7 +8155,7 @@ BitCollectMaps:
         dc.b    $00,$00,$00,$04                          ; unused
         dc.b    $00,$00,$00,$02                          ; unused
         dc.b    $05,$32,$02,$01                          ; out bit 0 <- SwitchInputs2 & $02 (speed control switch)
-; map 2 ($437B): used by SciSendByte
+; map 2 ($437B): used by DiagCmd1A
         dc.b    $05,$27,$80,$80                          ; out bit 7 <- ControlFlags943 & $80 (speed control servo output, probably the vacuum solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off (at reset and with speed control off), cleared while the servo command is positive; not the torque converter lock-up, which is FanBusFlags bit 7 in family C)
         dc.b    $05,$27,$40,$40                          ; out bit 6 <- ControlFlags943 & $40 (speed control servo output, probably the vent solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off with speed control off, cleared while engaged (servo command zero or positive))
         dc.b    $08,$02,$08,$20                          ; out bit 5 <- IoStatus2 & $08 (bit 3)
@@ -8164,7 +8164,7 @@ BitCollectMaps:
         dc.b    $05,$27,$08,$04                          ; out bit 2 <- ControlFlags943 & $08 (fuel pump relay off when set, probably (active low like bit 4, set and cleared with it; own actuator test step))
         dc.b    $05,$28,$04,$02                          ; out bit 1 <- ControlFlags944 & $04 (EGR on when set (EgrEnable): the driver output (QSPI driver bit, active low) is then off, so the EGR solenoid is de-energized and passes vacuum to the EGR valve, probably; cleared with the engine stopped, before EgrOnDelay and on the EGR faults)
         dc.b    $05,$27,$01,$01                          ; out bit 0 <- ControlFlags943 & $01 (A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it)
-; map 3 ($439B): used by SciSendByte
+; map 3 ($439B): used by DiagCmd1A
         dc.b    $05,$27,$80,$80                          ; out bit 7 <- ControlFlags943 & $80 (speed control servo output, probably the vacuum solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off (at reset and with speed control off), cleared while the servo command is positive; not the torque converter lock-up, which is FanBusFlags bit 7 in family C)
         dc.b    $05,$27,$40,$40                          ; out bit 6 <- ControlFlags943 & $40 (speed control servo output, probably the vent solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off with speed control off, cleared while engaged (servo command zero or positive))
         dc.b    $08,$02,$08,$20                          ; out bit 5 <- IoStatus2 & $08 (bit 3)
@@ -8173,7 +8173,7 @@ BitCollectMaps:
         dc.b    $05,$27,$08,$04                          ; out bit 2 <- ControlFlags943 & $08 (fuel pump relay off when set, probably (active low like bit 4, set and cleared with it; own actuator test step))
         dc.b    $05,$28,$04,$02                          ; out bit 1 <- ControlFlags944 & $04 (EGR on when set (EgrEnable): the driver output (QSPI driver bit, active low) is then off, so the EGR solenoid is de-energized and passes vacuum to the EGR valve, probably; cleared with the engine stopped, before EgrOnDelay and on the EGR faults)
         dc.b    $05,$27,$01,$01                          ; out bit 0 <- ControlFlags943 & $01 (A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it)
-; map 4 ($43BB): used by SciSendByte
+; map 4 ($43BB): used by DiagCmd1A
         dc.b    $05,$27,$80,$80                          ; out bit 7 <- ControlFlags943 & $80 (speed control servo output, probably the vacuum solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off (at reset and with speed control off), cleared while the servo command is positive; not the torque converter lock-up, which is FanBusFlags bit 7 in family C)
         dc.b    $05,$27,$40,$40                          ; out bit 6 <- ControlFlags943 & $40 (speed control servo output, probably the vent solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off with speed control off, cleared while engaged (servo command zero or positive))
         dc.b    $08,$02,$08,$20                          ; out bit 5 <- IoStatus2 & $08 (bit 3)
@@ -8182,7 +8182,7 @@ BitCollectMaps:
         dc.b    $05,$27,$08,$04                          ; out bit 2 <- ControlFlags943 & $08 (fuel pump relay off when set, probably (active low like bit 4, set and cleared with it; own actuator test step))
         dc.b    $05,$28,$04,$02                          ; out bit 1 <- ControlFlags944 & $04 (EGR on when set (EgrEnable): the driver output (QSPI driver bit, active low) is then off, so the EGR solenoid is de-energized and passes vacuum to the EGR valve, probably; cleared with the engine stopped, before EgrOnDelay and on the EGR faults)
         dc.b    $05,$27,$01,$01                          ; out bit 0 <- ControlFlags943 & $01 (A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it)
-; map 5 ($43DB): used by SciSendByte
+; map 5 ($43DB): used by DiagCmd1A
         dc.b    $05,$28,$08,$80                          ; out bit 7 <- ControlFlags944 & $08 (second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted)
         dc.b    $05,$28,$10,$40                          ; out bit 6 <- ControlFlags944 & $10 (radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl sets, clears and tests it; the output tests (ActuatorTestMain, OutputTestLdp, OutputTestRelay) drive it too; CcdA4StatusBytes and PurgeFlowTest read it)
         dc.b    $05,$28,$80,$20                          ; out bit 5 <- ControlFlags944 & $80 (not used in family C: no instruction sets, clears or tests it)
@@ -8191,7 +8191,7 @@ BitCollectMaps:
         dc.b    $05,$28,$02,$04                          ; out bit 2 <- ControlFlags944 & $02 (charge lamp output (QSPI driver bit, active low, lamp on when clear): ChargeLampRequest clears it when ChargeMonFlags bit 2 or bit 0 is set and sets it otherwise)
         dc.b    $05,$28,$01,$02                          ; out bit 1 <- ControlFlags944 & $01 (lamp output of MilLampOutput (QSPI driver bit, active low, lamp on when clear): follows ControlFlagsC39 bit 4, with ControlFlagsC39 bit 3 holding the lamp state; the change is also sent by CcdTxA4; probably the check-engine lamp)
         dc.b    $05,$27,$02,$01                          ; out bit 0 <- ControlFlags943 & $02 (bit 1)
-; map 6 ($43FB): used by SciSendByte
+; map 6 ($43FB): used by DiagCmd1A
         dc.b    $00,$00,$00,$80                          ; unused
         dc.b    $00,$00,$00,$40                          ; unused
         dc.b    $00,$00,$00,$20                          ; unused
@@ -8199,7 +8199,7 @@ BitCollectMaps:
         dc.b    $00,$00,$00,$08                          ; unused
         dc.b    $05,$26,$40,$04                          ; out bit 2 <- FanBusFlags & $40 (bit 6)
         dc.b    $08,$03,$40,$02                          ; out bit 1 <- IoStatus3 & $40 (leak detection pump solenoid status (LdpSolenoidCheck))
-        dc.b    $05,$26,$80,$01                          ; out bit 0 <- FanBusFlags & $80 (torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs ($FF) and when a lock-up condition fails, cleared after the apply delay (lock-up applied); sent to the output driver (map 6 bit 0, SciSendByte), read by TccMonitor and AcClutchSpark. In 05293190AC this flag is ControlFlags943 bit 7)
+        dc.b    $05,$26,$80,$01                          ; out bit 0 <- FanBusFlags & $80 (torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs ($FF) and when a lock-up condition fails, cleared after the apply delay (lock-up applied); sent to the output driver (map 6 bit 0), read by TccMonitor and AcClutchSpark. In 05293190AC this flag is ControlFlags943 bit 7)
 ; map 7 ($441B): used by SwitchInputsRead
         dc.b    $00,$00,$00,$80                          ; unused
         dc.b    $00,$00,$00,$40                          ; unused
@@ -8293,7 +8293,7 @@ BitCollectMaps:
 ; map 17 ($455B): used by SwitchBitsCollect
         dc.b    $05,$27,$80,$80                          ; out bit 7 <- ControlFlags943 & $80 (speed control servo output, probably the vacuum solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off (at reset and with speed control off), cleared while the servo command is positive; not the torque converter lock-up, which is FanBusFlags bit 7 in family C)
         dc.b    $05,$27,$40,$40                          ; out bit 6 <- ControlFlags943 & $40 (speed control servo output, probably the vent solenoid (SpeedCtlControl, ActuatorTestMain, OutputTestOcFire): set = off with speed control off, cleared while engaged (servo command zero or positive))
-        dc.b    $05,$26,$80,$20                          ; out bit 5 <- FanBusFlags & $80 (torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs ($FF) and when a lock-up condition fails, cleared after the apply delay (lock-up applied); sent to the output driver (map 6 bit 0, SciSendByte), read by TccMonitor and AcClutchSpark. In 05293190AC this flag is ControlFlags943 bit 7)
+        dc.b    $05,$26,$80,$20                          ; out bit 5 <- FanBusFlags & $80 (torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs ($FF) and when a lock-up condition fails, cleared after the apply delay (lock-up applied); sent to the output driver (map 6 bit 0), read by TccMonitor and AcClutchSpark. In 05293190AC this flag is ControlFlags943 bit 7)
         dc.b    $05,$27,$10,$10                          ; out bit 4 <- ControlFlags943 & $10 (ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip)
         dc.b    $05,$27,$08,$08                          ; out bit 3 <- ControlFlags943 & $08 (fuel pump relay off when set, probably (active low like bit 4, set and cleared with it; own actuator test step))
         dc.b    $05,$27,$04,$04                          ; out bit 2 <- ControlFlags943 & $04 (output toggled by ActuatorTestMain (the EGR output test in 05293190AC), not read; QSPI driver bit, active low, off when set)
@@ -8324,7 +8324,7 @@ BitCollectMaps:
         dc.b    $05,$28,$10,$10                          ; out bit 4 <- ControlFlags944 & $10 (radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl sets, clears and tests it; the output tests (ActuatorTestMain, OutputTestLdp, OutputTestRelay) drive it too; CcdA4StatusBytes and PurgeFlowTest read it)
         dc.b    $05,$28,$08,$08                          ; out bit 3 <- ControlFlags944 & $08 (second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted)
         dc.b    $05,$28,$04,$04                          ; out bit 2 <- ControlFlags944 & $04 (EGR on when set (EgrEnable): the driver output (QSPI driver bit, active low) is then off, so the EGR solenoid is de-energized and passes vacuum to the EGR valve, probably; cleared with the engine stopped, before EgrOnDelay and on the EGR faults)
-        dc.b    $05,$26,$80,$02                          ; out bit 1 <- FanBusFlags & $80 (torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs ($FF) and when a lock-up condition fails, cleared after the apply delay (lock-up applied); sent to the output driver (map 6 bit 0, SciSendByte), read by TccMonitor and AcClutchSpark. In 05293190AC this flag is ControlFlags943 bit 7)
+        dc.b    $05,$26,$80,$02                          ; out bit 1 <- FanBusFlags & $80 (torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs ($FF) and when a lock-up condition fails, cleared after the apply delay (lock-up applied); sent to the output driver (map 6 bit 0), read by TccMonitor and AcClutchSpark. In 05293190AC this flag is ControlFlags943 bit 7)
         dc.b    $05,$26,$40,$01                          ; out bit 0 <- FanBusFlags & $40 (bit 6)
 ; map 21 ($45DB): used by CcdA4StatusBytes
         dc.b    $02,$2E,$06,$80                          ; out bit 7 <- FaultSet12 & $06 (P1492; P1493)
@@ -11243,11 +11243,11 @@ L06554:
         CLR     >IdleLowVoltsTimer,Z
 L06558:
         BCLR    >IdleFlags7,Z,#$10                       ; bit 4: idle target raise for low battery voltage or a diagnostic hold (IdleRpmTarget)
-        BRCLR   >ThrottleState,Z,#$02,L06582             ; bit 1: set by a diagnostic bus request (BusDataRequest), cleared by IdleRpmTarget or another request; probably a test hold of idle and spark
+        BRCLR   >ThrottleState,Z,#$02,L06582             ; bit 1: set by SCI diagnostic command $14 (DiagCmd14), cleared by IdleRpmTarget or another request; probably a test hold of idle and spark
         BRSET   >DriveFlags,Z,#$20,L0656E                ; bit 5: transmission in gear (park/neutral switch), automatic only (calibration bit $032E.6 clear)
         BRCLR   >ThrottleState,Z,#$80,L06574             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
 L0656E:
-        BCLR    <ThrottleState,Z,#$02                    ; bit 1: set by a diagnostic bus request (BusDataRequest), cleared by IdleRpmTarget or another request; probably a test hold of idle and spark
+        BCLR    <ThrottleState,Z,#$02                    ; bit 1: set by SCI diagnostic command $14 (DiagCmd14), cleared by IdleRpmTarget or another request; probably a test hold of idle and spark
         BRA     L06582
 L06574:
         BSET    >IdleFlags7,Z,#$10                       ; bit 4: idle target raise for low battery voltage or a diagnostic hold (IdleRpmTarget)
@@ -14426,7 +14426,7 @@ L08828:
         BRA     L08850
 L0883E:
         STE     $0000,X
-        BRSET   >Options0326,#$80,L08850                 ; bit 7: board variant (SwitchInputsRead, SwitchBitsCollect, SciSendByte, AcClutchControl, StartInjectorPulse, Isr_GPT_IC1 and others)
+        BRSET   >Options0326,#$80,L08850                 ; bit 7: board variant (SwitchInputsRead, SwitchBitsCollect, DiagCmd1A, AcClutchControl, StartInjectorPulse, Isr_GPT_IC1 and others)
         LDE     >TipInFuel,Z
         BRA     L08850
 L0884E:
@@ -15267,7 +15267,7 @@ L09024:
         PSHM    D,E,X,Y,K
         PSHM    D
         PSHM    E
-        BRCLR   >Options0326,#$80,L09048                 ; bit 7: board variant (SwitchInputsRead, SwitchBitsCollect, SciSendByte, AcClutchControl, StartInjectorPulse, Isr_GPT_IC1 and others)
+        BRCLR   >Options0326,#$80,L09048                 ; bit 7: board variant (SwitchInputsRead, SwitchBitsCollect, DiagCmd1A, AcClutchControl, StartInjectorPulse, Isr_GPT_IC1 and others)
         LDD     >InjectorFuel80A,Z
         BRCLR   >FuelPulseFlags,Z,#$80,L09040            ; bit 7: injector timers loaded for the current event (FuelEventCalc), probably
         LSRD
@@ -15337,7 +15337,7 @@ L090DC:
         CLRB
         TBXK
         XGDX
-        BRCLR   >Options0323,#$80,L090F0                 ; bit 7: engine/ignition variant (SparkEventCalc, StartInjectorPulse, KnockSample, GptRegisterCheck, SciSendByte)
+        BRCLR   >Options0323,#$80,L090F0                 ; bit 7: engine/ignition variant (SparkEventCalc, StartInjectorPulse, KnockSample, GptRegisterCheck, DiagCmd25)
         DECB
         ANDB    #$03
 L090F0:
@@ -17425,7 +17425,7 @@ L0A3EC:
 
 ;---------------------------------------------------------------------------------------------------
 ; CollectBits ($0A3F2)
-; Called from: FuelCutControl, CcdA4StatusBytes, SwitchInputsRead, SciSendByte, SwitchBitsCollect (13 calls)
+; Called from: FuelCutControl, CcdA4StatusBytes, SwitchInputsRead, DiagCmd1A, SwitchBitsCollect (13 calls)
 ;---------------------------------------------------------------------------------------------------
 CollectBits:
         PSHM    E,Y,K
@@ -18455,7 +18455,7 @@ L0ACAE:
         STAA    >Temp4FE,Z
         TPD
         TBXK
-        BRCLR   >Options0323,#$80,L0ACC6                 ; bit 7: engine/ignition variant (SparkEventCalc, StartInjectorPulse, KnockSample, GptRegisterCheck, SciSendByte)
+        BRCLR   >Options0323,#$80,L0ACC6                 ; bit 7: engine/ignition variant (SparkEventCalc, StartInjectorPulse, KnockSample, GptRegisterCheck, DiagCmd25)
         LDX     #$ABA0
         BRA     L0ACD6
 L0ACC6:
@@ -18739,7 +18739,7 @@ O2UpdateUpstream:
         BRSET   >Options0325,#$80,L0B12C                 ; bit 7: closed loop off: ClosedLoopMain clears the O2 state and the short-term trim
         BRCLR   >EngineStateFlags,Z,#$80,L0B12C          ; bit 7: engine turning: set at the first reference pulse, cleared when the engine stalls (CalcEngineRpm)
         BRCLR   >Options0323,#$04,L0B0CE                 ; bit 2: ignition output variant (OutputTestOcFire, CamCrankMeasure, CalcEngineRpm, Reset)
-        BRCLR   >Options0326,#$10,L0B0CE                 ; bit 4: board variant: switch-input map (SwitchBitsCollect), O2UpdateUpstream, SciSendByte, QspiOutputStatus
+        BRCLR   >Options0326,#$10,L0B0CE                 ; bit 4: board variant: switch-input map (SwitchBitsCollect), O2UpdateUpstream, O2ActivityWarm, QspiOutputStatus
         LDD     <EngineRpm,Z
         CPD     #$ABE0
         BCC     L0B12C
@@ -25164,7 +25164,7 @@ L0F4A4:
 L0F4AA:
         LDY     #$F227
         LDAB    <SparkOcTime4,Z
-        BRCLR   >Options0326,#$80,L0F4BC                 ; bit 7: board variant (SwitchInputsRead, SwitchBitsCollect, SciSendByte, AcClutchControl, StartInjectorPulse, Isr_GPT_IC1 and others)
+        BRCLR   >Options0326,#$80,L0F4BC                 ; bit 7: board variant (SwitchInputsRead, SwitchBitsCollect, DiagCmd1A, AcClutchControl, StartInjectorPulse, Isr_GPT_IC1 and others)
         LDY     #$F22E
         LDAB    <SparkOcTime2,Z
 L0F4BC:
@@ -25241,7 +25241,7 @@ L0F58E:
         TBYK
         LDY     #$F227
         LDAB    <SparkOcTime4,Z
-        BRCLR   >Options0326,#$80,L0F5A4                 ; bit 7: board variant (SwitchInputsRead, SwitchBitsCollect, SciSendByte, AcClutchControl, StartInjectorPulse, Isr_GPT_IC1 and others)
+        BRCLR   >Options0326,#$80,L0F5A4                 ; bit 7: board variant (SwitchInputsRead, SwitchBitsCollect, DiagCmd1A, AcClutchControl, StartInjectorPulse, Isr_GPT_IC1 and others)
         LDY     #$F22E
         LDAB    <SparkOcTime2,Z
 L0F5A4:
@@ -25377,7 +25377,7 @@ L0F728:
 L0F72E:
         LDY     #$F227
         LDAB    <SparkOcTime4,Z
-        BRCLR   >Options0326,#$80,L0F740                 ; bit 7: board variant (SwitchInputsRead, SwitchBitsCollect, SciSendByte, AcClutchControl, StartInjectorPulse, Isr_GPT_IC1 and others)
+        BRCLR   >Options0326,#$80,L0F740                 ; bit 7: board variant (SwitchInputsRead, SwitchBitsCollect, DiagCmd1A, AcClutchControl, StartInjectorPulse, Isr_GPT_IC1 and others)
         LDY     #$F22E
         LDAB    <SparkOcTime2,Z
 L0F740:
@@ -25542,7 +25542,7 @@ L0F930:
 L0F936:
         LDY     #$F227
         LDAB    <SparkOcTime4,Z
-        BRCLR   >Options0326,#$80,L0F948                 ; bit 7: board variant (SwitchInputsRead, SwitchBitsCollect, SciSendByte, AcClutchControl, StartInjectorPulse, Isr_GPT_IC1 and others)
+        BRCLR   >Options0326,#$80,L0F948                 ; bit 7: board variant (SwitchInputsRead, SwitchBitsCollect, DiagCmd1A, AcClutchControl, StartInjectorPulse, Isr_GPT_IC1 and others)
         LDY     #$F22E
         LDAB    <SparkOcTime2,Z
 L0F948:
@@ -25641,7 +25641,7 @@ L0FA4E:
         TPD
         TBYK
         LDY     #$F227
-        BRCLR   >Options0326,#$80,L0FA76                 ; bit 7: board variant (SwitchInputsRead, SwitchBitsCollect, SciSendByte, AcClutchControl, StartInjectorPulse, Isr_GPT_IC1 and others)
+        BRCLR   >Options0326,#$80,L0FA76                 ; bit 7: board variant (SwitchInputsRead, SwitchBitsCollect, DiagCmd1A, AcClutchControl, StartInjectorPulse, Isr_GPT_IC1 and others)
         LDY     #$F22E
 L0FA76:
         BRSET   >CrankSyncFlags,Z,#$20,L0FA84            ; bit 5: cam pin (PACTL PAIS) low at the cam edge (Isr_GPT_PAI; with it high the cylinder index is taken from PORTGP bit 0): the cam level Isr_GPT_IC1 expects at the next references, flipped at the 4th reference of each group
@@ -25705,7 +25705,7 @@ L0FAFC:
         ANDD    #$0010
         LBNE    L0FB92
         LDAB    #$02
-        BRCLR   >Options0326,#$80,L0FB34                 ; bit 7: board variant (SwitchInputsRead, SwitchBitsCollect, SciSendByte, AcClutchControl, StartInjectorPulse, Isr_GPT_IC1 and others)
+        BRCLR   >Options0326,#$80,L0FB34                 ; bit 7: board variant (SwitchInputsRead, SwitchBitsCollect, DiagCmd1A, AcClutchControl, StartInjectorPulse, Isr_GPT_IC1 and others)
         LDAB    #$00
 L0FB34:
         BRSET   >CrankSyncFlags,Z,#$20,L0FB42            ; bit 5: cam pin (PACTL PAIS) low at the cam edge (Isr_GPT_PAI; with it high the cylinder index is taken from PORTGP bit 0): the cam level Isr_GPT_IC1 expects at the next references, flipped at the 4th reference of each group
@@ -26089,7 +26089,7 @@ L0FF3A:
         LDE     #$004F
         STE     >HwCheckCode,Z
 L0FF4E:
-        BRCLR   >Options0323,#$80,L0FF66                 ; bit 7: engine/ignition variant (SparkEventCalc, StartInjectorPulse, KnockSample, GptRegisterCheck, SciSendByte)
+        BRCLR   >Options0323,#$80,L0FF66                 ; bit 7: engine/ignition variant (SparkEventCalc, StartInjectorPulse, KnockSample, GptRegisterCheck, DiagCmd25)
         LDD     $0864,Z
         ANDD    #$C000
         BEQ     L0FF7C

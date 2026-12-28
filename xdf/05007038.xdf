@@ -14894,7 +14894,7 @@
  </XDFFLAG>
  <XDFFLAG uniqueid="0x654" flags="0x0">
   <title>Options0323 bit $80 engine/ignition variant</title>
-  <description>engine/ignition variant (SparkEventCalc, StartInjectorPulse, KnockSample, GptRegisterCheck, SciSendByte) Stock ROM option $0323 mask $80.</description>
+  <description>engine/ignition variant (SparkEventCalc, StartInjectorPulse, KnockSample, GptRegisterCheck, DiagCmd25) Stock ROM option $0323 mask $80.</description>
   <CATEGORYMEM index="0" category="17" />
   <EMBEDDEDDATA mmedaddress="0x323" mmedelementsizebits="8" />
   <mask>0x80</mask>
@@ -14985,7 +14985,7 @@
  </XDFFLAG>
  <XDFFLAG uniqueid="0x294" flags="0x0">
   <title>Options0326 bit $10 board variant</title>
-  <description>board variant: switch-input map (SwitchBitsCollect), O2UpdateUpstream, SciSendByte, QspiOutputStatus Stock ROM option $0326 mask $10.</description>
+  <description>board variant: switch-input map (SwitchBitsCollect), O2UpdateUpstream, O2ActivityWarm, QspiOutputStatus Stock ROM option $0326 mask $10.</description>
   <CATEGORYMEM index="0" category="17" />
   <EMBEDDEDDATA mmedaddress="0x326" mmedelementsizebits="8" />
   <mask>0x10</mask>
@@ -15013,7 +15013,7 @@
  </XDFFLAG>
  <XDFFLAG uniqueid="0x298" flags="0x0">
   <title>Options0326 bit $80 board variant</title>
-  <description>board variant (SwitchInputsRead, SwitchBitsCollect, SciSendByte, AcClutchControl, StartInjectorPulse, Isr_GPT_IC1 and others) Stock ROM option $0326 mask $80.</description>
+  <description>board variant (SwitchInputsRead, SwitchBitsCollect, DiagCmd1A, AcClutchControl, StartInjectorPulse, Isr_GPT_IC1 and others) Stock ROM option $0326 mask $80.</description>
   <CATEGORYMEM index="0" category="17" />
   <EMBEDDEDDATA mmedaddress="0x326" mmedelementsizebits="8" />
   <mask>0x80</mask>

@@ -111,7 +111,7 @@ ThrottleState    equ $0025        ; $F8025
 ;                 bit 6: wide-open throttle (ThrottleInputs sets and clears it); read by the fuel, spark, idle, EGR, purge and O2 code
 ;                 bit 4: closed position stepped to a new minimum, probably (ThrottleInputs; set at reset)
 ;                 bit 3: closed position taken from the calibration default, probably (ThrottleInputs)
-;                 bit 1: set by a diagnostic bus request (BusDataRequest), cleared by IdleRpmTarget or another request; probably a test hold of idle and spark
+;                 bit 1: set by SCI diagnostic command $14 (DiagCmd14), cleared by IdleRpmTarget or another request; probably a test hold of idle and spark
 ;                 bit 0: idle: closed throttle and vehicle speed below IdleRollSpeed (IdleStateUpdate)
 FuelSysFlags1    equ $0026        ; $F8026
 ;                 bit 7: rich (adaptive at its lower limit, removing fuel) for FuelSysTooRichCount passes: rich monitor armed, bank 1
@@ -357,7 +357,7 @@ MonRecordC7      equ $00DB        ; $F80DB
 FlexStartFlags   equ $00DC        ; $F80DC
 ;                 bit 7: reference event handled since the last rpm update (CalcEngineRpm)
 ;                 bit 5: cold flex start mileage passed: cold start handling over (CheckPowerDown, FlexColdStartMiles)
-;                 bit 4: never set here: only a diagnostic command clears it with bits 5-3 (the code after SciSendByte)
+;                 bit 4: never set here: only SCI diagnostic command $23 (DiagCmd23) clears it with bits 5-3
 ;                 bit 3: high ethanol at reset (FlexEthanol at or above FlexColdStartEthanolMin): flex cold start
 ;                 bit 2: power-down tasks running (CheckPowerDown)
 ;                 bit 1: with bit 0: count of resets while bit 2 was set, held at 2 (Reset) (in 05293190AC: cleared when the flex sensor start value is averaged (FlexSensorCheck))
@@ -1820,7 +1820,7 @@ OutputStatusWord equ $0520        ; $F8520
 OutputStatusPrev equ $0522        ; $F8522
 AsdRelay940      equ $0524        ; $F8524
 FanBusFlags      equ $0526        ; $F8526
-;                 bit 7: torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs ($FF) and when a lock-up condition fails, cleared after the apply delay (lock-up applied); sent to the output driver (map 6 bit 0, SciSendByte), read by TccMonitor and AcClutchSpark. In 05293190AC this flag is ControlFlags943 bit 7
+;                 bit 7: torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs ($FF) and when a lock-up condition fails, cleared after the apply delay (lock-up applied); sent to the output driver (map 6 bit 0), read by TccMonitor and AcClutchSpark. In 05293190AC this flag is ControlFlags943 bit 7
 ;                 bit 2: only whole-byte accesses reach it here (05293190AC: flex idle learning active, reported on the bus, FlexIdleEnable, FlexColdStart)
 ;                 bit 1: only whole-byte accesses reach it here (05293190AC: charge lamp off: no charge fault and battery not low, ChargeLampRequest)
 ;                 bit 0: only whole-byte accesses reach it here (05293190AC: fan request on the bus, BusTempFlag, output test)
@@ -1847,7 +1847,7 @@ DiagRamFlags     equ $0529        ; $F8529
 ;                 bit 3: reply byte 1 pending (DiagRamSession1)
 ;                 bit 2: reply byte 2 pending (DiagRamSession1)
 ;                 bit 1: reply word pending (DiagRamSession1)
-;                 bit 0: diagnostic RAM access unlocked: set by DiagRamSession2 (key accepted); read by DiagRamAddrAllowed, DiagRamSession1, SciSendByte and AsdRelayControl
+;                 bit 0: diagnostic RAM access unlocked: set by DiagRamSession2 (key accepted); read by DiagRamAddrAllowed, DiagRamSession1, DiagCmd1B, DiagCmd29 and AsdRelayControl
 DiagRam9B5       equ $052A        ; $F852A
 DiagRam9B6       equ $052B        ; $F852B
 DiagRam9B7       equ $052C        ; $F852C

@@ -71,7 +71,7 @@
   "3": "reply byte 1 pending (DiagRamSession1)",
   "2": "reply byte 2 pending (DiagRamSession1)",
   "1": "reply word pending (DiagRamSession1)",
-  "0": "diagnostic RAM access unlocked: set by DiagRamSession2 (key accepted); read by DiagRamAddrAllowed, DiagRamSession1, SciSendByte and AsdRelayControl"
+  "0": "diagnostic RAM access unlocked: set by DiagRamSession2 (key accepted); read by DiagRamAddrAllowed, DiagRamSession1, DiagCmd1B, DiagCmd29 and AsdRelayControl"
  },
  "EquipmentFlags": {
   "7": "A/C fitted (EquipmentDetect)",
@@ -93,7 +93,7 @@
   "0": "not used in family C: no instruction sets, clears or tests it (no per-event spark report on the bus)"
  },
  "FanBusFlags": {
-  "7": "torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs ($FF) and when a lock-up condition fails, cleared after the apply delay (lock-up applied); sent to the output driver (map 6 bit 0, SciSendByte), read by TccMonitor and AcClutchSpark. In 05293190AC this flag is ControlFlags943 bit 7",
+  "7": "torque converter lock-up off when set (TccLockupControl): set at reset with the other outputs ($FF) and when a lock-up condition fails, cleared after the apply delay (lock-up applied); sent to the output driver (map 6 bit 0), read by TccMonitor and AcClutchSpark. In 05293190AC this flag is ControlFlags943 bit 7",
   "2": "only whole-byte accesses reach it here (05293190AC: flex idle learning active, reported on the bus, FlexIdleEnable, FlexColdStart)",
   "1": "only whole-byte accesses reach it here (05293190AC: charge lamp off: no charge fault and battery not low, ChargeLampRequest)",
   "0": "only whole-byte accesses reach it here (05293190AC: fan request on the bus, BusTempFlag, output test)"
@@ -101,7 +101,7 @@
  "FlexStartFlags": {
   "7": "reference event handled since the last rpm update (CalcEngineRpm)",
   "5": "cold flex start mileage passed: cold start handling over (CheckPowerDown, FlexColdStartMiles)",
-  "4": "never set here: only a diagnostic command clears it with bits 5-3 (the code after SciSendByte)",
+  "4": "never set here: only SCI diagnostic command $23 (DiagCmd23) clears it with bits 5-3",
   "3": "high ethanol at reset (FlexEthanol at or above FlexColdStartEthanolMin): flex cold start",
   "2": "power-down tasks running (CheckPowerDown)",
   "1": "with bit 0: count of resets while bit 2 was set, held at 2 (Reset) (in 05293190AC: cleared when the flex sensor start value is averaged (FlexSensorCheck))",
@@ -254,7 +254,7 @@
   "0": "only whole-byte accesses reach it here (CatMonitorBank2, ClosedLoopManager, MonitorFlagsClear, O2LowVoltMonitor) (05293190AC: P0133 per-cycle failure latch of the catalyst monitor)"
  },
  "Options0323": {
-  "7": "engine/ignition variant (SparkEventCalc, StartInjectorPulse, KnockSample, GptRegisterCheck, SciSendByte)",
+  "7": "engine/ignition variant (SparkEventCalc, StartInjectorPulse, KnockSample, GptRegisterCheck, DiagCmd25)",
   "6": "engine variant: selects the per-cylinder table ($4678 or $4684) in MisfireSegmentTime and a branch in Isr_GPT_IC1",
   "5": "ignition output variant (OutputTestOcFire)",
   "1": "ignition output variant (OutputTestOcFire, CamCrankMeasure, CalcEngineRpm, Reset)",
@@ -276,10 +276,10 @@
   "6": "selects a branch in PurgeVaporLearn"
  },
  "Options0326": {
-  "7": "board variant (SwitchInputsRead, SwitchBitsCollect, SciSendByte, AcClutchControl, StartInjectorPulse, Isr_GPT_IC1 and others)",
+  "7": "board variant (SwitchInputsRead, SwitchBitsCollect, DiagCmd1A, AcClutchControl, StartInjectorPulse, Isr_GPT_IC1 and others)",
   "6": "fan output variant (FanPwmMain, FanRelayControl, FanPwmOutputCheck, QspiOutputStatus, SwitchBitsCollect, output tests)",
   "5": "board variant (EquipmentDetect, SwitchInputsRead, VssPulseCalc, Isr_GPT_IC3, O2CellSelect, QspiOutputStatus, output tests)",
-  "4": "board variant: switch-input map (SwitchBitsCollect), O2UpdateUpstream, SciSendByte, QspiOutputStatus",
+  "4": "board variant: switch-input map (SwitchBitsCollect), O2UpdateUpstream, O2ActivityWarm, QspiOutputStatus",
   "3": "board variant (CcdA4StatusBytes, FanControl, PnSwitchMonitor, QspiOutputStatus)",
   "2": "output driver variant (QspiOutputStatus)",
   "1": "output driver variant (QspiOutputStatus)"
@@ -652,7 +652,7 @@
   "6": "wide-open throttle (ThrottleInputs sets and clears it); read by the fuel, spark, idle, EGR, purge and O2 code",
   "4": "closed position stepped to a new minimum, probably (ThrottleInputs; set at reset)",
   "3": "closed position taken from the calibration default, probably (ThrottleInputs)",
-  "1": "set by a diagnostic bus request (BusDataRequest), cleared by IdleRpmTarget or another request; probably a test hold of idle and spark",
+  "1": "set by SCI diagnostic command $14 (DiagCmd14), cleared by IdleRpmTarget or another request; probably a test hold of idle and spark",
   "0": "idle: closed throttle and vehicle speed below IdleRollSpeed (IdleStateUpdate)"
  }
 }
