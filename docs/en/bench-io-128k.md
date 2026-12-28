@@ -179,7 +179,7 @@ unless noted:
   32 s at 1500 rpm (`AsdOffRefCountRunning`, 0.52 s, once the engine has turned about 13 s), and
   2.23 s after a crank at 0 °C and 10.5 V (`AsdOffRefCountColdLowVolts`, 2.26 s). Cranking with no
   cam signal never gives a sync, and the relays stay off: these ROMs have no crank-only path that
-  switches them on. The [P05269854-specific ASD audit](../catalogue/05269854.md#asd-commands-and-key-off-after-crank-loss) separates the checksum-mismatch reset path from the warm-rekey prime and observes the native command words.
+  switches them on. The [05269854-specific ASD audit](../catalogue/05269854.md#asd-commands-and-key-off-after-crank-loss) separates the checksum-mismatch reset path from the warm-rekey prime and observes the native command words.
 - At 250 rpm the IC1 filter is off (high byte of `RefPeriod` non-zero): a 10 µs crank pulse or a
   20 µs notch is taken as a reference, one drop and a resync 269° later. The 10 µs pulse at the
   cam edge also gives one reference with the wrong cylinder index before the drop.
@@ -233,10 +233,10 @@ code. Full lists: `python3 tools/fault_rows.py <image>`.
 | Code | Blink | Routines | 04887050 | 05293013AC |
 |---|---|---|---|---|
 | P0106 | 61 | CheckPowerDown | ... | RM. |
-| P0107 | 14 | MapSensorMonitor, Sub_1D41A | RM. | RM. |
-| P0108 | 14 | MapSensorMonitor, Sub_1D41A | RM. | RM. |
+| P0107 | 14 | MapSensorMonitor | RM. | RM. |
+| P0108 | 14 | MapSensorMonitor | RM. | RM. |
 | P1296 | 14 | CheckPowerDown | RM. | ... |
-| P1297 | 13 | MapSensorMonitor, Sub_1D41A | RM. | RM. |
+| P1297 | 13 | MapSensorMonitor | RM. | RM. |
 
 ### Throttle position sensor
 
@@ -252,7 +252,7 @@ code. Full lists: `python3 tools/fault_rows.py <image>`.
 |---|---|---|---|---|
 | P0117 | 22 | ProcessCoolantTemp | ... RM. | RM. |
 | P0118 | 22 | ProcessCoolantTemp | ... RM. | RM. |
-| P0125 | 17 | CoolantWarmupMonitor, Sub_1DD50 | RM. | RM. |
+| P0125 | 17 | CoolantWarmupMonitor | RM. | RM. |
 | - | 17 | ThermostatMonitor | R.. | R.. |
 
 ### Intake air temperature
@@ -266,8 +266,8 @@ code. Full lists: `python3 tools/fault_rows.py <image>`.
 
 | Code | Blink | Routines | 04887050 | 05293013AC |
 |---|---|---|---|---|
-| P1492 | 44 | BatteryTempInputs, Sub_11EFC | RMC | RMC |
-| P1493 | 44 | BatteryTempInputs, Sub_11EFC | RMC | RMC |
+| P1492 | 44 | BatteryTempInputs | RMC | RMC |
+| P1493 | 44 | BatteryTempInputs | RMC | RMC |
 
 ### Upstream O2 sensors and heaters
 
@@ -290,7 +290,7 @@ code. Full lists: `python3 tools/fault_rows.py <image>`.
 |---|---|---|---|---|
 | P0137 | 21 | (row table) | RM. | RM. |
 | P0138 | 21 | (row table) | RM. | RM. |
-| P0139 | 37 | O2DownResponseMonitor, Sub_1B360 | ... | ... |
+| P0139 | 37 | O2DownResponseMonitor | ... | ... |
 | P0140 | 21 | (row table) | RM. | RM. |
 | P0141 | 21 | (row table) | RM. | RM. |
 | P0157 | 21 | (row table) | ... | ... |
@@ -318,7 +318,7 @@ code. Full lists: `python3 tools/fault_rows.py <image>`.
 |---|---|---|---|---|
 | P0551 | 65 | PspSwitchMonitor | RM. | RM. |
 | P0703 | 65 | BrakeSwitchMonitor | RM. | ... |
-| P1899 | 45 | PnSwitchMonitor, PnSwitchMonitor2, Sub_1DC56, Sub_1DCD2 | RM. | ... |
+| P1899 | 45 | PnSwitchMonitor, PnSwitchMonitor2 | RM. | ... |
 | - | 34 | QspiOutputStatus, SpeedCtlControl, SpeedCtlSwitchCheck | R.. | R.. |
 
 ### Injectors
@@ -351,7 +351,7 @@ code. Full lists: `python3 tools/fault_rows.py <image>`.
 | Code | Blink | Routines | 04887050 | 05293013AC |
 |---|---|---|---|---|
 | P0505 | 25 | (row table) | RM. | RM. |
-| P1294 | 25 | IdleRpmMonitor, Sub_1D990 | RM. | RM. |
+| P1294 | 25 | IdleRpmMonitor | RM. | RM. |
 
 ### Purge, EVAP and leak detection pump
 
@@ -363,14 +363,14 @@ code. Full lists: `python3 tools/fault_rows.py <image>`.
 | P0455 | 31 | (row table) | R.. | RM. |
 | P1486 | 31 | (row table) | R.. | RM. |
 | P1494 | 31 | (row table) | R.. | RM. |
-| P1495 | 31 | LdpCircuitCheck, Sub_1EE9A | R.. | RM. |
+| P1495 | 31 | LdpCircuitCheck | R.. | RM. |
 
 ### EGR
 
 | Code | Blink | Routines | 04887050 | 05293013AC |
 |---|---|---|---|---|
 | P0400 | 00 | (row table) | ... | ... |
-| P0401 | 32 | EgrFlowReport, Sub_12D0A | RM. | RM. |
+| P0401 | 32 | EgrFlowReport | RM. | RM. |
 | P0403 | 32 | FanRelayControl, QspiOutputStatus | RM. | RM. |
 
 ### Relays and other outputs (ASD, fans, A/C clutch, generator field, MTV)
@@ -384,7 +384,7 @@ code. Full lists: `python3 tools/fault_rows.py <image>`.
 | P1491 | 35 | (row table) | ... | ... |
 | P1498 | 35 | QspiOutputStatus | ... | ... |
 | - | 33 | QspiOutputStatus | R.. | R.. |
-| - | 41 | FieldCircuitCheck, Sub_1D2B4 | R.C | R.C |
+| - | 41 | FieldCircuitCheck | R.C | R.C |
 | - | 42 | AsdRelayCheck, FuelSenderMonitor | R.. | R.. |
 | - | 46 | ChargeHighMonitor | R.C | R.C |
 | - | 47 | ChargeLowMonitor | R.C | R.C |
@@ -424,7 +424,7 @@ code. Full lists: `python3 tools/fault_rows.py <image>`.
 | P0601 | 53 | ChecksumCheck | RM. | RM. |
 | P1695 | 66 | CcdReceive | ... | ... |
 | P1696 | 63 | EepromWriteService | RM. | RM. |
-| P1697 | 62 | SriMileageStore, Sub_120DC | RM. | RM. |
+| P1697 | 62 | SriMileageStore | RM. | RM. |
 | P1698 | 66 | CcdReceive | RM. | ... |
 
 

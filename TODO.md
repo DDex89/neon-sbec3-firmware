@@ -340,9 +340,10 @@ cross-project documentation audit that stays there.
   identical outputs before and after; self-test `emulator/tools/test_peripherals.py` in CI. Small
   register stubs in dated or ReCore-pinned audits stay as they are
   (see [emulator/MODULES.md](emulator/MODULES.md)).
-- [ ] `tools/bench_io_report.py` regenerates docs/en|ru/bench-io-128k.md without the paragraphs added
-  to the pages by hand since (stopped-engine TFLG clearing, among others): bring the generator up to
-  date or mark the page as hand-maintained before anyone runs it (seen 2026-12-28, both trees alike).
+- [x] `tools/bench_io_report.py` regenerated docs/en|ru/bench-io-128k.md without the paragraphs added
+  to the pages by hand (stopped-engine TFLG clearing, the 05269854 ASD link, the ADC/CCD section).
+  Done 2026-12-28: the generator carries them (RU now has the ASD link too); regenerating also updates
+  the fault-table routine names (Sub_1D41A and others are named now).
 
 ## Coverage gaps
 

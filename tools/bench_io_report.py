@@ -124,6 +124,22 @@ the O2 sensors out of closed loop (`O2ActiveFlags`); air temperature reports P01
   ICR = $B340 moves PAIF to the top (`Isr_GPT_PAI`, $05114). Reset writes $65 (the other edge)
   instead when the pin is high at power-up; the interrupt writes $75 again. The interrupt only
   acts when the accumulator has overflowed (PAOVF, TFLG2 bit 5) since it was last cleared.
+- Stopped engine: `CalcEngineRpm` ends every main-loop pass while the engine is stopped with
+  `CLR PACNT` and `CLRW TFLG1`, and `OcOutputsReset` ends with `CLRW TFLG1`. `CLRW` only writes
+  (CPU16 Reference Manual 8.2.2.2), and a GPT flag clears only when it was read as 1 and then
+  written 0 (Motorola EB265). So these writes clear only flags already read since the last write
+  of the register; PAOVF, which only the cam interrupt reads, stays set. After any stop longer
+  than 256 TCNT counts (about 256 µs) of active level, the first cam edge therefore finds PAOVF
+  set and synchronises at once (about 42 ms after the first crank edge in the bench model).
+  The same two `CLRW TFLG1` are in 04887050/04887051, 05007038, 05269854, 05293013AC/05293014AC
+  and 05293148AA; 05269833AH has the one in `OcOutputsReset`. 05269833AI/AJ replace it with
+  `BCLR TFLG1,#$70`, a read-modify-write that does clear OC2F-OC4F, and the 1997 images clear
+  PAIF in the stopped path with `BCLR TFLG2,#$10`. All other writes to TFLG1/TFLG2 in all twelve
+  images read the register first (`LDAA`/`EORA`/`STAA` or `BCLR`). The re-enable of OC2-OC4 in
+  `Isr_GPT_IC1` ($04A0A on 04887050) sets the TMSK1 bit and then clears the flag by read and
+  write; in the bench model the OC4 flag is already set there at the first enable after a start
+  (once per run in the 800 and 1500 rpm relay cases), inside the IC1 interrupt, where it cannot
+  be taken before the clear.
 - `CylinderCount` = 4; `EngineRpm` = `RpmPeriodConstant` ($000E4E1C) / `RefPeriod`.
 - Synchronisation: at a cam edge with no sync yet, `CrankSyncFlags` becomes $84 (synchronised).
   At every cam edge the crank pin level (PORTGP bit 0) sets the cylinder index (low 0, high 2)
@@ -231,7 +247,7 @@ unless noted:
   32 s at 1500 rpm (`AsdOffRefCountRunning`, 0.52 s, once the engine has turned about 13 s), and
   2.23 s after a crank at 0 °C and 10.5 V (`AsdOffRefCountColdLowVolts`, 2.26 s). Cranking with no
   cam signal never gives a sync, and the relays stay off: these ROMs have no crank-only path that
-  switches them on.
+  switches them on. The [05269854-specific ASD audit](../catalogue/05269854.md#asd-commands-and-key-off-after-crank-loss) separates the checksum-mismatch reset path from the warm-rekey prime and observes the native command words.
 - At 250 rpm the IC1 filter is off (high byte of `RefPeriod` non-zero): a 10 µs crank pulse or a
   20 µs notch is taken as a reference, one drop and a resync 269° later. The 10 µs pulse at the
   cam edge also gives one reference with the wrong cylinder index before the drop.
@@ -328,6 +344,23 @@ $0335, $033F на 05293013AC).
   потому что ICR = $B340 ставит PAIF первым (`Isr_GPT_PAI`, $05114). Если при включении на выводе
   1, Reset пишет $65 (другой фронт); прерывание снова пишет $75. Прерывание срабатывает, только
   если аккумулятор переполнился (PAOVF, TFLG2 бит 5) с последнего сброса.
+- Двигатель стоит: `CalcEngineRpm` при остановленном двигателе заканчивает каждый проход
+  главного цикла командами `CLR PACNT` и `CLRW TFLG1`, а `OcOutputsReset` — командой `CLRW TFLG1`.
+  `CLRW` только пишет (CPU16 Reference Manual 8.2.2.2), а флаг GPT сбрасывается, только если его
+  прочитали как 1 и затем записали 0 (Motorola EB265). Поэтому эти записи сбрасывают лишь флаги,
+  уже прочитанные после последней записи регистра; PAOVF, который читает только прерывание cam,
+  остаётся установленным. После любой стоянки с активным уровнем дольше 256 отсчётов TCNT
+  (около 256 мкс) первый фронт cam застаёт PAOVF установленным и сразу даёт синхронизацию
+  (в модели стенда около 42 мс после первого фронта коленвала). Те же две `CLRW TFLG1` есть в
+  04887050/04887051, 05007038, 05269854, 05293013AC/05293014AC и 05293148AA; в 05269833AH — одна,
+  в `OcOutputsReset`. В 05269833AI/AJ она заменена на `BCLR TFLG1,#$70` — чтение-модификацию-запись,
+  которая действительно сбрасывает OC2F-OC4F, а образы 1997 года на стоящем двигателе сбрасывают
+  PAIF командой `BCLR TFLG2,#$10`. Все остальные записи в TFLG1/TFLG2 во всех двенадцати образах
+  сначала читают регистр (`LDAA`/`EORA`/`STAA` или `BCLR`). Повторное разрешение OC2-OC4 в
+  `Isr_GPT_IC1` ($04A0A на 04887050) ставит бит TMSK1 и затем сбрасывает флаг чтением и записью;
+  в модели стенда флаг OC4 там уже установлен при первом разрешении после старта (по одному разу
+  в случаях реле 800 и 1500 об/мин) — внутри прерывания IC1, где оно не может быть принято
+  раньше сброса.
 - `CylinderCount` = 4; `EngineRpm` = `RpmPeriodConstant` ($000E4E1C) / `RefPeriod`.
 - Синхронизация: на фронте распредвала без синхронизации `CrankSyncFlags` становится $84
   (синхронизировано). На каждом фронте распредвала уровень вывода коленвала (PORTGP бит 0)
@@ -445,7 +478,7 @@ $0335, $033F на 05293013AC).
   (`AsdOffRefCountRunning`, 0,52 с, после примерно 13 с вращения) и через 2,23 с после прокрутки при
   0 °C и 10,5 В (`AsdOffRefCountColdLowVolts`, 2,26 с). При прокрутке без сигнала распредвала
   синхронизации нет и реле остаются выключенными: пути «только по коленвалу», который бы их включил,
-  в этих образах нет.
+  в этих образах нет. [Проверка ASD для 05269854](../catalogue/05269854.md#asd-commands-and-key-off-after-crank-loss) отделяет путь сброса при несовпадении контрольной суммы от прокачки при тёплом повторном включении и наблюдает исходные командные слова.
 - На 250 об/мин фильтр IC1 выключен (старший байт `RefPeriod` не ноль): импульс 10 мкс на
   коленвале или провал 20 мкс принимаются как опорный, один сброс и синхронизация через 269°.
   Импульс 10 мкс на фронте распредвала даёт ещё и один опорный импульс с неверным номером до сброса.
@@ -516,7 +549,15 @@ def build(lang):
                                                          per["04887050"], per["05293013AC"]))
         if lines:
             out += ["", "### " + TITLES[lang][key], "", head, "|---|---|---|---|---|"] + lines
+    out += ["", "", TAIL[lang]]
     return "\n".join(out) + "\n"
+
+
+# Kept with the generated page (2026-12-28: these lines had been added to the pages by hand).
+TAIL = {
+    "en": "### Separate 05269854 ADC/CCD evidence\n\n[854 ADC producer and multiplexed destination map](05269854-adc-ccd.md) and [RAM ownership](ram-map-128k.md#854-adc-and-ccd-ram-slice-adc-ram-07) document 19 acquisition destinations. The ADC result at F8328 feeds raw CCD $1C and fuel-level processing. No physical pin or full native qualification implied.",
+    "ru": "### Отдельные данные ADC/CCD 05269854\n\n[Карта ADC и CCD](05269854-adc-ccd.md) и [карта RAM](ram-map-128k.md) описывают 19 адресов назначения. F8328 поступает в обработку уровня топлива и сообщение CCD $1C без масштабирования. Физические контакты и полная динамическая проверка пока не подтверждены.",
+}
 
 
 def main():
