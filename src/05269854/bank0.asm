@@ -19872,8 +19872,8 @@ L0DADE:
         LDE     #$0059
         STE     >HwCheckCode,Z
 L0DAF0:
-        BRCLR   >IoIrqStatus,Z,#$01,L0DB04
-        BCLRW   >IoIrqStatus,Z,#$0100
+        BRCLR   >IoIrqStatus,Z,#$01,L0DB04               ; bit 0: expected clear: HardwareCheck clears it (BCLRW #$0100 on the word) when it finds it set and records HwCheckCode $5A
+        BCLRW   >IoIrqStatus,Z,#$0100                    ; IoIrqStatus.0: expected clear: HardwareCheck clears it (BCLRW #$0100 on the word) when it finds it set and records HwCheckCode $5A
         LDE     #$005A
         STE     >HwCheckCode,Z
 L0DB04:

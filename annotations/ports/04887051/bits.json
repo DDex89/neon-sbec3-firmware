@@ -642,6 +642,7 @@
   "3": "bus transmitter busy: CcdTransmit and the PCI transmit code skip BusTxStart while it is set"
  },
  "IoStatus2": {
+  "3": "read by PurgeCircuitCheck with IoCtl13 bit 6: the purge circuit counts as good while exactly one of the two is set (PurgeFlags2 bit 4); no instruction writes it here (an input of the I/O block)",
   "2": "only a word instruction names it here (BCLRW in Isr_GPT_IC1) (05293190AC: tested by KnockChipConfig)"
  },
  "IoStatus3": {
@@ -732,6 +733,7 @@
  "PurgeFlags2": {
   "7": "read by the adaptive fuel code, byte writes only",
   "5": "set by IdleTargetControl, cleared and tested by PurgeFlowTest (05293190AC: purge reset since the last start, PurgeReset; cleared at stall)",
+  "4": "purge circuit mismatch on the previous check: PurgeCircuitCheck (MonStartDelay 0, BatteryVolts2 at or above $A1) sets it when IoStatus2 bit 3 and IoCtl13 bit 6 are both set or both clear, and reports the purge solenoid circuit fault (FaultSet03 bit 2) at the second mismatch in a row; cleared when exactly one of them is set",
   "3": "purge cell 1 reference reached, bank 1 (PurgeCellRefCheck, PurgeCellUpdateGate)",
   "2": "purge cell 1 reference reached, bank 2",
   "1": "purge cell 2 reference reached, bank 1",
@@ -1051,5 +1053,14 @@
   "2": "cleared with bit 7 when the engine stalls (CalcEngineRpm, BCLR #$8E); no instruction sets it here",
   "1": "cleared with bit 7 when the engine stalls (CalcEngineRpm, BCLR #$8E); no instruction sets it here",
   "0": "first reference pulse seen, start pulse still due (cleared by StartInjectorPulse)"
+ },
+ "IoCtl13": {
+  "7": "speed control switched on, probably: SpeedCtlControl (with EquipmentFlags bit 5), ThrottleInputs, QspiOutputStatus, CcdA4StatusBytes and CruiseLampOutput act on the speed control only while it is set; no instruction writes it here (an input of the I/O block)",
+  "6": "read by PurgeCircuitCheck with IoStatus2 bit 3 (see there); no instruction writes it here",
+  "5": "generator field state read back: FieldCircuitCheck reads it up to 35 times for it to follow the commanded state (ChargeMonFlags bit 5); no instruction writes it here"
+ },
+ "IoIrqStatus": {
+  "1": "timer event: Isr_IRQ2 counts it in Irq2Counter for the misfire segment times",
+  "0": "expected clear: HardwareCheck clears it (BCLRW #$0100 on the word) when it finds it set and records HwCheckCode $5A"
  }
 }

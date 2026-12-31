@@ -1331,6 +1331,7 @@ PurgeCell442     equ $03C6        ; $F83C6
 PurgeFlags2      equ $03C7        ; $F83C7
 ;                 bit 7: read by the adaptive fuel code, byte writes only
 ;                 bit 5: set by IdleTargetControl, cleared and tested by PurgeFlowTest (05293190AC: purge reset since the last start, PurgeReset; cleared at stall)
+;                 bit 4: purge circuit mismatch on the previous check: PurgeCircuitCheck (MonStartDelay 0, BatteryVolts2 at or above $A1) sets it when IoStatus2 bit 3 and IoCtl13 bit 6 are both set or both clear, and reports the purge solenoid circuit fault (FaultSet03 bit 2) at the second mismatch in a row; cleared when exactly one of them is set
 ;                 bit 3: purge cell 1 reference reached, bank 1 (PurgeCellRefCheck, PurgeCellUpdateGate)
 ;                 bit 2: purge cell 1 reference reached, bank 2
 ;                 bit 1: purge cell 2 reference reached, bank 1
@@ -2159,6 +2160,7 @@ IoInputs0        equ $0800        ; $F8800
 ;                 bit 1: leak detection pump switch (LdpPumpStroke, LdpMonitor, LdpCircuitCheck)
 ;                 bit 0: speed control switch input (SwitchInputsRead, SpeedCtlCancelMonitor)
 IoStatus2        equ $0802        ; $F8802
+;                 bit 3: read by PurgeCircuitCheck with IoCtl13 bit 6: the purge circuit counts as good while exactly one of the two is set (PurgeFlags2 bit 4); no instruction writes it here (an input of the I/O block)
 ;                 bit 2: only a word instruction names it here (BCLRW in Isr_GPT_IC1) (05293190AC: tested by KnockChipConfig)
 IoStatus3        equ $0803        ; $F8803
 ;                 bit 7: read only as part of the byte here (InjectorFuelAccount, EventCorrections, OutputDriverCheck) (05293190AC: PWM C18 driver status, PwmC18CircuitCheck)
@@ -2173,12 +2175,16 @@ IoIrqEnable      equ $080C        ; $F880C
 ;                 bit 3: only word accesses reach it here (Reset, the GPT register checks, BCLRW in O2HeaterMonitor) (05293190AC: bus timer interrupt enable, word bit 11; PciTimeoutRestart sets it)
 IoIrqStatus      equ $080E        ; $F880E
 ;                 bit 1: timer event: Isr_IRQ2 counts it in Irq2Counter for the misfire segment times
+;                 bit 0: expected clear: HardwareCheck clears it (BCLRW #$0100 on the word) when it finds it set and records HwCheckCode $5A
 IoIrqStatusL     equ $080F        ; $F880F
 ;                 bit 3: not used in family A: no instruction sets, clears or tests it (in 05293190AC: bus event: Isr_IRQ2 calls Irq2Dispatch)
 ;                 bit 1: tested by OutputDriverCheck
 IoTimer10        equ $0810        ; $F8810
 IoCtl12          equ $0812        ; $F8812
 IoCtl13          equ $0813        ; $F8813
+;                 bit 7: speed control switched on, probably: SpeedCtlControl (with EquipmentFlags bit 5), ThrottleInputs, QspiOutputStatus, CcdA4StatusBytes and CruiseLampOutput act on the speed control only while it is set; no instruction writes it here (an input of the I/O block)
+;                 bit 6: read by PurgeCircuitCheck with IoStatus2 bit 3 (see there); no instruction writes it here
+;                 bit 5: generator field state read back: FieldCircuitCheck reads it up to 35 times for it to follow the commanded state (ChargeMonFlags bit 5); no instruction writes it here
 IoCfg14          equ $0814        ; $F8814
 IoBusData        equ $0816        ; $F8816
 IoCfg18          equ $0818        ; $F8818

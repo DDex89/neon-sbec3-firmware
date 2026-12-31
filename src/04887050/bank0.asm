@@ -7776,7 +7776,7 @@ BitCollectMaps:
 ; map 1 ($416E): used by DiagCmd1A
         dc.b    $04,$7E,$80,$80                          ; out bit 7 <- ControlFlags943 & $80 (speed control solenoid output: SpeedCtlControl sets it with bit 6, sets it alone, or clears both; actuator test steps toggle it (05293190AC uses this bit for the torque converter lock-up output and bit 6 for speed control))
         dc.b    $04,$7E,$40,$40                          ; out bit 6 <- ControlFlags943 & $40 (output toggled by actuator test steps (ActuatorTestMain, OutputTestOcFire); QSPI driver bit, active low, off when set)
-        dc.b    $08,$02,$08,$20                          ; out bit 5 <- IoStatus2 & $08 (bit 3)
+        dc.b    $08,$02,$08,$20                          ; out bit 5 <- IoStatus2 & $08 (read by PurgeCircuitCheck with IoCtl13 bit 6: the purge circuit counts as good while exactly one of the two is set (PurgeFlags2 bit 4); no instruction writes it here (an input of the I/O block))
         dc.b    $04,$7E,$10,$10                          ; out bit 4 <- ControlFlags943 & $10 (ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip)
         dc.b    $04,$7F,$20,$08                          ; out bit 3 <- ControlFlags944 & $20 (output toggled by the output tests (ActuatorTestMain, OutputTestLdp), not read; QSPI driver bit, active low, off when set)
         dc.b    $04,$7E,$08,$04                          ; out bit 2 <- ControlFlags943 & $08 (fuel pump relay off when set, probably (active low like bit 4, set and cleared with it; own actuator test step))
@@ -7786,7 +7786,7 @@ BitCollectMaps:
         dc.b    $04,$7F,$08,$80                          ; out bit 7 <- ControlFlags944 & $08 (second fan relay off when set (QSPI driver bit, active low), probably the second (high speed) stage; driven only with A/C fitted)
         dc.b    $04,$7F,$10,$40                          ; out bit 6 <- ControlFlags944 & $10 (radiator fan relay off when set (QSPI driver bit, active low), probably the first (low speed) stage: FanControl clears it for the first stage, clears bits 4 and 3 together (both fans on) when the coolant sensor has failed (FaultSet0A bits 4-5), and sets both with the engine stopped; the output tests (ActuatorTestMain, OutputTestLdp) drive it too)
         dc.b    $04,$7F,$80,$20                          ; out bit 5 <- ControlFlags944 & $80 (lamp output off when set (QSPI driver bit, active low), probably the speed control lamp (CruiseLampOutput): cleared while the engine turns with IoCtl13 bit 7 set, speed control engaged (SpeedCtlState bit 7 clear) and a set speed stored, and with the engine stopped while Count3s is 0; set otherwise and when speed control is not fitted (EquipmentFlags bit 5); driven only with Options031D bit 1 or 3; set at reset)
-        dc.b    $08,$13,$80,$10                          ; out bit 4 <- IoCtl13 & $80 (bit 7)
+        dc.b    $08,$13,$80,$10                          ; out bit 4 <- IoCtl13 & $80 (speed control switched on, probably: SpeedCtlControl (with EquipmentFlags bit 5), ThrottleInputs, QspiOutputStatus, CcdA4StatusBytes and CruiseLampOutput act on the speed control only while it is set; no instruction writes it here (an input of the I/O block))
         dc.b    $08,$02,$10,$08                          ; out bit 3 <- IoStatus2 & $10 (bit 4)
         dc.b    $04,$7F,$02,$04                          ; out bit 2 <- ControlFlags944 & $02 (charge lamp output off when set, probably (QSPI driver bit, active low; MilRequestControl): with the engine turning and Count3s past 3, cleared (lamp on) while the battery voltage is low (ChargeMonFlags bit 2) or a charge-lamp fault was reported (ChargeMonFlags bit 0) and set otherwise; with the engine stopped cleared while Count3s is 0)
         dc.b    $04,$7F,$01,$02                          ; out bit 1 <- ControlFlags944 & $01 (MIL lamp output off when set (QSPI driver bit, active low; MilLampOutput): cleared with ControlFlagsC39 bit 3 when bit 4 asks for the MIL, set when it no longer does and with the engine turning and no fault listed (FaultListLast 0); driven only with Options031D bit 0, otherwise the lamp state goes out on the bus (CcdTxA4))
@@ -20840,8 +20840,8 @@ L0DADE:
         LDE     #$0059
         STE     >HwCheckCode,Z
 L0DAF0:
-        BRCLR   >IoIrqStatus,Z,#$01,L0DB04
-        BCLRW   >IoIrqStatus,Z,#$0100
+        BRCLR   >IoIrqStatus,Z,#$01,L0DB04               ; bit 0: expected clear: HardwareCheck clears it (BCLRW #$0100 on the word) when it finds it set and records HwCheckCode $5A
+        BCLRW   >IoIrqStatus,Z,#$0100                    ; IoIrqStatus.0: expected clear: HardwareCheck clears it (BCLRW #$0100 on the word) when it finds it set and records HwCheckCode $5A
         LDE     #$005A
         STE     >HwCheckCode,Z
 L0DB04:

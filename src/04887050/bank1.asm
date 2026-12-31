@@ -92,7 +92,7 @@ L10102:
         BRSET   >FaultSet00,Z,#$80,L100A8                ; bit 7: fault row $0F, no P-code
         BRSET   >FaultSet0B,Z,#$04,L100A8                ; bit 2: fault row $52, no P-code
         BRCLR   >EquipmentFlags,Z,#$20,L10174            ; bit 5: speed control fitted: set by EquipmentDetect once the speed control switch inputs were seen, or by EquipmentProbe when the probed input answers
-        BRCLR   >IoCtl13,Z,#$80,L10174
+        BRCLR   >IoCtl13,Z,#$80,L10174                   ; bit 7: speed control switched on, probably: SpeedCtlControl (with EquipmentFlags bit 5), ThrottleInputs, QspiOutputStatus, CcdA4StatusBytes and CruiseLampOutput act on the speed control only while it is set; no instruction writes it here (an input of the I/O block)
         LDAB    >AsdRelay940,Z
         ANDB    #$C0
         BEQ     L10170
@@ -1015,14 +1015,14 @@ L10A7A:
         CBA
         BLS     L10A86
 L10A7E:
-        BSETW   >IoCtl12,Z,#$0080
+        BSETW   >IoCtl12,Z,#$0080                        ; IoCtl13.7: speed control switched on, probably: SpeedCtlControl (with EquipmentFlags bit 5), ThrottleInputs, QspiOutputStatus, CcdA4StatusBytes and CruiseLampOutput act on the speed control only while it is set; no instruction writes it here (an input of the I/O block)
         BRA     L10A94
 L10A86:
         BSET    >SpeedCtlFlags2,Z,#$40                   ; bit 6: speed control cancel output driven (SpeedCtlCancelMonitor, IoCtl12 bit 7)
 L10A8A:
         CLR     >SpeedCtlCancelTimer,Z
 L10A8E:
-        BCLRW   >IoCtl12,Z,#$0080
+        BCLRW   >IoCtl12,Z,#$0080                        ; IoCtl13.7: speed control switched on, probably: SpeedCtlControl (with EquipmentFlags bit 5), ThrottleInputs, QspiOutputStatus, CcdA4StatusBytes and CruiseLampOutput act on the speed control only while it is set; no instruction writes it here (an input of the I/O block)
 L10A94:
         RTS
 
@@ -2525,7 +2525,7 @@ L11B98:
         STAA    >ThrottleSpeedCtlHold,Z
         LBRA    L11C4E
 L11BA8:
-        BRCLR   >IoCtl13,Z,#$80,L11BD0
+        BRCLR   >IoCtl13,Z,#$80,L11BD0                   ; bit 7: speed control switched on, probably: SpeedCtlControl (with EquipmentFlags bit 5), ThrottleInputs, QspiOutputStatus, CcdA4StatusBytes and CruiseLampOutput act on the speed control only while it is set; no instruction writes it here (an input of the I/O block)
         BRSET   >SpeedCtlState,Z,#$80,L11BD0             ; bit 7: speed control off: not engaged or cancelled (set at reset and on cancel)
         TST     >SpeedCtlSetSpeed,Z
         BEQ     L11BD0
@@ -3488,14 +3488,14 @@ EquipmentProbe:
         LDX     #$FF0C
         JSR     PowerInputHold
         BCS     L1259E
-        BSETW   >IoCtl12,Z,#$0080
+        BSETW   >IoCtl12,Z,#$0080                        ; IoCtl13.7: speed control switched on, probably: SpeedCtlControl (with EquipmentFlags bit 5), ThrottleInputs, QspiOutputStatus, CcdA4StatusBytes and CruiseLampOutput act on the speed control only while it is set; no instruction writes it here (an input of the I/O block)
         LDX     #$7F86
         JSR     PowerInputHold
         BCS     L12598
         BRCLR   >IoCtl12,Z,#$01,L12598
         BSET    >EquipmentFlags,Z,#$20                   ; bit 5: speed control fitted: set by EquipmentDetect once the speed control switch inputs were seen, or by EquipmentProbe when the probed input answers
 L12598:
-        BCLRW   >IoCtl12,Z,#$0080
+        BCLRW   >IoCtl12,Z,#$0080                        ; IoCtl13.7: speed control switched on, probably: SpeedCtlControl (with EquipmentFlags bit 5), ThrottleInputs, QspiOutputStatus, CcdA4StatusBytes and CruiseLampOutput act on the speed control only while it is set; no instruction writes it here (an input of the I/O block)
 L1259E:
         RTS
         dc.b    $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
@@ -5040,7 +5040,7 @@ L134E2:
         RTS
 L134E4:
         BSET    >ControlFlags943,Z,#$C0                  ; bit 7: speed control solenoid output: SpeedCtlControl sets it with bit 6, sets it alone, or clears both; actuator test steps toggle it (05293190AC uses this bit for the torque converter lock-up output and bit 6 for speed control); bit 6: output toggled by actuator test steps (ActuatorTestMain, OutputTestOcFire); QSPI driver bit, active low, off when set
-        BSETW   >IoCtl12,Z,#$0080
+        BSETW   >IoCtl12,Z,#$0080                        ; IoCtl13.7: speed control switched on, probably: SpeedCtlControl (with EquipmentFlags bit 5), ThrottleInputs, QspiOutputStatus, CcdA4StatusBytes and CruiseLampOutput act on the speed control only while it is set; no instruction writes it here (an input of the I/O block)
         LDAB    >MainLoopCounter,Z
         CMPB    #$3B
         BCS     L134E2
@@ -5231,9 +5231,9 @@ L1369E:
 L136A2:
         RTS
 L136A4:
-        BCLRW   >IoCtl12,Z,#$0080
+        BCLRW   >IoCtl12,Z,#$0080                        ; IoCtl13.7: speed control switched on, probably: SpeedCtlControl (with EquipmentFlags bit 5), ThrottleInputs, QspiOutputStatus, CcdA4StatusBytes and CruiseLampOutput act on the speed control only while it is set; no instruction writes it here (an input of the I/O block)
         BRSET   >MainLoopCounter,Z,#$80,L136B6           ; bit 7: the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestIacToggle, OutputTestOcFire) and of SciLogReceive
-        BSETW   >IoCtl12,Z,#$0080
+        BSETW   >IoCtl12,Z,#$0080                        ; IoCtl13.7: speed control switched on, probably: SpeedCtlControl (with EquipmentFlags bit 5), ThrottleInputs, QspiOutputStatus, CcdA4StatusBytes and CruiseLampOutput act on the speed control only while it is set; no instruction writes it here (an input of the I/O block)
 L136B6:
         RTS
 L136B8:
@@ -5255,7 +5255,7 @@ L136D2:
         STAA    >IacTarget,Z
         RTS
 L136D8:
-        BSETW   >IoCtl12,Z,#$0080
+        BSETW   >IoCtl12,Z,#$0080                        ; IoCtl13.7: speed control switched on, probably: SpeedCtlControl (with EquipmentFlags bit 5), ThrottleInputs, QspiOutputStatus, CcdA4StatusBytes and CruiseLampOutput act on the speed control only while it is set; no instruction writes it here (an input of the I/O block)
         LDAA    >TCTL1,Z
         ANDA    #$AB
         ORAA    #$A8
@@ -5424,14 +5424,14 @@ L1386A:
         STE     >IoFanPwmB,Z
         RTS
 EgrOutputTest:
-        BSETW   >IoCtl12,Z,#$0080
+        BSETW   >IoCtl12,Z,#$0080                        ; IoCtl13.7: speed control switched on, probably: SpeedCtlControl (with EquipmentFlags bit 5), ThrottleInputs, QspiOutputStatus, CcdA4StatusBytes and CruiseLampOutput act on the speed control only while it is set; no instruction writes it here (an input of the I/O block)
         BSET    >ControlFlags943,Z,#$C0                  ; bit 7: speed control solenoid output: SpeedCtlControl sets it with bit 6, sets it alone, or clears both; actuator test steps toggle it (05293190AC uses this bit for the torque converter lock-up output and bit 6 for speed control); bit 6: output toggled by actuator test steps (ActuatorTestMain, OutputTestOcFire); QSPI driver bit, active low, off when set
         BRSET   >MainLoopCounter,Z,#$80,L13888           ; bit 7: the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestIacToggle, OutputTestOcFire) and of SciLogReceive
         BCLR    >ControlFlags943,Z,#$40                  ; bit 6: output toggled by actuator test steps (ActuatorTestMain, OutputTestOcFire); QSPI driver bit, active low, off when set
 L13888:
         RTS
 L1388A:
-        BSETW   >IoCtl12,Z,#$0080
+        BSETW   >IoCtl12,Z,#$0080                        ; IoCtl13.7: speed control switched on, probably: SpeedCtlControl (with EquipmentFlags bit 5), ThrottleInputs, QspiOutputStatus, CcdA4StatusBytes and CruiseLampOutput act on the speed control only while it is set; no instruction writes it here (an input of the I/O block)
         BSET    >ControlFlags943,Z,#$C0                  ; bit 7: speed control solenoid output: SpeedCtlControl sets it with bit 6, sets it alone, or clears both; actuator test steps toggle it (05293190AC uses this bit for the torque converter lock-up output and bit 6 for speed control); bit 6: output toggled by actuator test steps (ActuatorTestMain, OutputTestOcFire); QSPI driver bit, active low, off when set
         BRSET   >MainLoopCounter,Z,#$80,L1389E           ; bit 7: the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestIacToggle, OutputTestOcFire) and of SciLogReceive
         BCLR    >ControlFlags943,Z,#$80                  ; bit 7: speed control solenoid output: SpeedCtlControl sets it with bit 6, sets it alone, or clears both; actuator test steps toggle it (05293190AC uses this bit for the torque converter lock-up output and bit 6 for speed control)
@@ -5861,7 +5861,7 @@ L13D90:
         LDAA    >Options031D
         BITA    #$0A
         BNE     L13DC4
-        BRCLR   >IoCtl13,Z,#$80,L13DC4
+        BRCLR   >IoCtl13,Z,#$80,L13DC4                   ; bit 7: speed control switched on, probably: SpeedCtlControl (with EquipmentFlags bit 5), ThrottleInputs, QspiOutputStatus, CcdA4StatusBytes and CruiseLampOutput act on the speed control only while it is set; no instruction writes it here (an input of the I/O block)
         BRCLR   >IoCtl12,Z,#$01,L13DC4
         BRSET   >FaultSet00,Z,#$80,L13DC4                ; bit 7: fault row $0F, no P-code
         LDAA    >QspiStatusCount,Z
@@ -7358,7 +7358,7 @@ CcdA4StatusBytes:
         BNE     L14D8C
         BRA     L14D8A
 L14D78:
-        BRCLR   >IoCtl13,Z,#$80,L14D8C
+        BRCLR   >IoCtl13,Z,#$80,L14D8C                   ; bit 7: speed control switched on, probably: SpeedCtlControl (with EquipmentFlags bit 5), ThrottleInputs, QspiOutputStatus, CcdA4StatusBytes and CruiseLampOutput act on the speed control only while it is set; no instruction writes it here (an input of the I/O block)
         BRSET   >SpeedCtlState,Z,#$80,L14D8C             ; bit 7: speed control off: not engaged or cancelled (set at reset and on cancel)
         LDAB    >SpeedCtlSetSpeed,Z
         BEQ     L14D8C
@@ -9027,7 +9027,7 @@ CruiseLampOutput:
         BNE     L1600C
         BRA     L16006
 L15FF4:
-        BRCLR   >IoCtl13,Z,#$80,L1600C
+        BRCLR   >IoCtl13,Z,#$80,L1600C                   ; bit 7: speed control switched on, probably: SpeedCtlControl (with EquipmentFlags bit 5), ThrottleInputs, QspiOutputStatus, CcdA4StatusBytes and CruiseLampOutput act on the speed control only while it is set; no instruction writes it here (an input of the I/O block)
         BRSET   >SpeedCtlState,Z,#$80,L1600C             ; bit 7: speed control off: not engaged or cancelled (set at reset and on cancel)
         LDAB    >SpeedCtlSetSpeed,Z
         BEQ     L1600C
@@ -15766,10 +15766,10 @@ FieldCircuitCheck:
         LDAB    #$23
 L1AA20:
         BRSET   >ChargeMonFlags,Z,#$20,L1AA2E            ; bit 5: generator field output on (mirrors IoDriver6E bit 13; Isr_PIT, ChargeControl)
-        BRCLR   >IoCtl13,Z,#$20,L1AA34
+        BRCLR   >IoCtl13,Z,#$20,L1AA34                   ; bit 5: generator field state read back: FieldCircuitCheck reads it up to 35 times for it to follow the commanded state (ChargeMonFlags bit 5); no instruction writes it here
         BRA     L1AA46
 L1AA2E:
-        BRCLR   >IoCtl13,Z,#$20,L1AA46
+        BRCLR   >IoCtl13,Z,#$20,L1AA46                   ; bit 5: generator field state read back: FieldCircuitCheck reads it up to 35 times for it to follow the commanded state (ChargeMonFlags bit 5); no instruction writes it here
 L1AA34:
         DECB
         BNE     L1AA20
@@ -15785,10 +15785,10 @@ L1AA46:
         LDAB    #$23
 L1AA5C:
         BRCLR   >ChargeMonFlags,Z,#$20,L1AA6A            ; bit 5: generator field output on (mirrors IoDriver6E bit 13; Isr_PIT, ChargeControl)
-        BRCLR   >IoCtl13,Z,#$20,L1AA70
+        BRCLR   >IoCtl13,Z,#$20,L1AA70                   ; bit 5: generator field state read back: FieldCircuitCheck reads it up to 35 times for it to follow the commanded state (ChargeMonFlags bit 5); no instruction writes it here
         BRA     L1AA82
 L1AA6A:
-        BRCLR   >IoCtl13,Z,#$20,L1AA82
+        BRCLR   >IoCtl13,Z,#$20,L1AA82                   ; bit 5: generator field state read back: FieldCircuitCheck reads it up to 35 times for it to follow the commanded state (ChargeMonFlags bit 5); no instruction writes it here
 L1AA70:
         DECB
         BNE     L1AA5C
@@ -16299,21 +16299,21 @@ PurgeCircuitCheck:
         LDAB    >BatteryVolts2,Z
         CMPB    #$A1
         BCS     L1B022
-        BRSET   >IoStatus2,Z,#$08,L1AFFE
-        BRSET   >IoCtl13,Z,#$40,L1B01E
+        BRSET   >IoStatus2,Z,#$08,L1AFFE                 ; bit 3: read by PurgeCircuitCheck with IoCtl13 bit 6: the purge circuit counts as good while exactly one of the two is set (PurgeFlags2 bit 4); no instruction writes it here (an input of the I/O block)
+        BRSET   >IoCtl13,Z,#$40,L1B01E                   ; bit 6: read by PurgeCircuitCheck with IoStatus2 bit 3 (see there); no instruction writes it here
         BRA     L1B004
 L1AFFE:
-        BRCLR   >IoCtl13,Z,#$40,L1B01E
+        BRCLR   >IoCtl13,Z,#$40,L1B01E                   ; bit 6: read by PurgeCircuitCheck with IoStatus2 bit 3 (see there); no instruction writes it here
 L1B004:
-        BRCLR   >PurgeFlags2,Z,#$10,L1B018
+        BRCLR   >PurgeFlags2,Z,#$10,L1B018               ; bit 4: purge circuit mismatch on the previous check: PurgeCircuitCheck (MonStartDelay 0, BatteryVolts2 at or above $A1) sets it when IoStatus2 bit 3 and IoCtl13 bit 6 are both set or both clear, and reports the purge solenoid circuit fault (FaultSet03 bit 2) at the second mismatch in a row; cleared when exactly one of them is set
         BRSET   >FaultSet03,Z,#$04,L1B018                ; bit 2: P0443
         LDY     #$35B9
         JSR     ReportFault
 L1B018:
-        BSET    >PurgeFlags2,Z,#$10
+        BSET    >PurgeFlags2,Z,#$10                      ; bit 4: purge circuit mismatch on the previous check: PurgeCircuitCheck (MonStartDelay 0, BatteryVolts2 at or above $A1) sets it when IoStatus2 bit 3 and IoCtl13 bit 6 are both set or both clear, and reports the purge solenoid circuit fault (FaultSet03 bit 2) at the second mismatch in a row; cleared when exactly one of them is set
         BRA     L1B022
 L1B01E:
-        BCLR    >PurgeFlags2,Z,#$10
+        BCLR    >PurgeFlags2,Z,#$10                      ; bit 4: purge circuit mismatch on the previous check: PurgeCircuitCheck (MonStartDelay 0, BatteryVolts2 at or above $A1) sets it when IoStatus2 bit 3 and IoCtl13 bit 6 are both set or both clear, and reports the purge solenoid circuit fault (FaultSet03 bit 2) at the second mismatch in a row; cleared when exactly one of them is set
 L1B022:
         RTS
 
