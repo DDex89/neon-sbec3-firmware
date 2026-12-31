@@ -225,7 +225,9 @@ cross-project documentation audit that stays there.
     need those routines traced; the O2Bank1Flags texts (bit 6 'read by O2DownEnable', bit 5 'flex
     learning') do not match the readers on A and 05269854 and need the same work; then FanAfterRunFlags (the fan
     after-run code is off by Options0321 bit 7 on A and 05269854), RevLimitFlags (rpm and vehicle speed fuel
-    cut) and ThrottleFilterState: 130 left on 05269854, 127 on 04887050); RAM descriptions,
+    cut) and ThrottleFilterState: 130 left on 05269854, 127 on 04887050; then MainLoopCounter, PitTickCounter,
+    CylinderIndex and InjectorIndex, and flag_xref --all no longer checks the shared work bytes ScratchN and
+    TempNNN, whose bits mean something only inside each routine: 82 left on 05269854, 79 on 04887050); RAM descriptions,
     table texts and the catalogue pages.
 - [ ] Keep 1996/1997 and other ROM families separate by exact part number; verify both actual XDF
   addresses and addresses embedded in prose, table axes, data widths and scaling. Do not copy

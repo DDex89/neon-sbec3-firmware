@@ -5056,13 +5056,13 @@ L13504:
 L1350E:
         JSR     OcOutputsReset
         BSET    >ControlFlags943,Z,#$10                  ; bit 4: ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip
-        BRSET   >MainLoopCounter,Z,#$80,L13520
+        BRSET   >MainLoopCounter,Z,#$80,L13520           ; bit 7: the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestIacToggle, OutputTestOcFire) and of SciLogReceive
         BCLR    >ControlFlags943,Z,#$10                  ; bit 4: ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip
 L13520:
         RTS
 L13522:
         BSET    >ControlFlags943,Z,#$02                  ; bit 1: used by MtvTiming and MtvRateLookup (manifold tuning valve output, probably) and by the actuator test (ActuatorTestMain)
-        BRSET   >MainLoopCounter,Z,#$80,L13530
+        BRSET   >MainLoopCounter,Z,#$80,L13530           ; bit 7: the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestIacToggle, OutputTestOcFire) and of SciLogReceive
         BCLR    >ControlFlags943,Z,#$02                  ; bit 1: used by MtvTiming and MtvRateLookup (manifold tuning valve output, probably) and by the actuator test (ActuatorTestMain)
 L13530:
         RTS
@@ -5071,14 +5071,14 @@ L13532:
         BRCLR   >Options031D,#$94,L13540                 ; bit 7: engine/ignition variant (HardwareCheck, SparkEventCalc, StartInjectorPulse, KnockSample, InjectorFuelAccount); bit 4: hardware variant bit (HardwareCheck, GptRegisterCheck2, SparkEventCalc, FinishFuelPulse, RefPeriodUpdate, KnockSample); bit 2: hardware variant bit (HardwareCheck, Isr_GPT_IC1, FinishFuelPulse, MisfireSegmentTime, QspiOutputStatus)
         ANDE    #$EFFB
 L13540:
-        BRSET   >MainLoopCounter,Z,#$80,L1354A
+        BRSET   >MainLoopCounter,Z,#$80,L1354A           ; bit 7: the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestIacToggle, OutputTestOcFire) and of SciLogReceive
         ORE     #$0004
 L1354A:
         STE     >ControlFlags943,Z
         RTS
 L13550:
         BSET    >ControlFlags943,Z,#$01                  ; bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
-        BRSET   >MainLoopCounter,Z,#$80,L1355E
+        BRSET   >MainLoopCounter,Z,#$80,L1355E           ; bit 7: the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestIacToggle, OutputTestOcFire) and of SciLogReceive
         BCLR    >ControlFlags943,Z,#$01                  ; bit 0: A/C clutch relay off when set (QSPI driver bit, active low; set at reset): AcCutLogic sets it for an A/C fault, while the idle code holds the A/C off (AcFlags bit 5) and at high rpm (AcRelayRpmHigh in 05293190AC), and clears it (relay on) only with AcFlags bit 7 clear below AcRelayRpmLow; the idle code reads it
 L1355E:
         RTS
@@ -5232,13 +5232,13 @@ L136A2:
         RTS
 L136A4:
         BCLRW   >IoCtl12,Z,#$0080
-        BRSET   >MainLoopCounter,Z,#$80,L136B6
+        BRSET   >MainLoopCounter,Z,#$80,L136B6           ; bit 7: the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestIacToggle, OutputTestOcFire) and of SciLogReceive
         BSETW   >IoCtl12,Z,#$0080
 L136B6:
         RTS
 L136B8:
         BSET    >ControlFlags943,Z,#$20                  ; bit 5: torque converter lock-up state, as bit 7 in 05293190AC: TccLockupControl sets and tests it and reads the apply tables (TccApplyThrottleMax/Min) while set, the hold tables while clear; FanOutputControl also sets and clears it
-        BRSET   >MainLoopCounter,Z,#$80,L136C6
+        BRSET   >MainLoopCounter,Z,#$80,L136C6           ; bit 7: the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestIacToggle, OutputTestOcFire) and of SciLogReceive
         BCLR    >ControlFlags943,Z,#$20                  ; bit 5: torque converter lock-up state, as bit 7 in 05293190AC: TccLockupControl sets and tests it and reads the apply tables (TccApplyThrottleMax/Min) while set, the hold tables while clear; FanOutputControl also sets and clears it
 L136C6:
         RTS
@@ -5249,7 +5249,7 @@ L136C6:
 ;---------------------------------------------------------------------------------------------------
 OutputTestIacToggle:
         LDAA    #$10
-        BRSET   >MainLoopCounter,Z,#$80,L136D2
+        BRSET   >MainLoopCounter,Z,#$80,L136D2           ; bit 7: the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestIacToggle, OutputTestOcFire) and of SciLogReceive
         LDAA    #$70
 L136D2:
         STAA    >IacTarget,Z
@@ -5283,7 +5283,7 @@ L13716:
         BRSET   >OutputTestFlags,Z,#$04,L13724           ; bit 2: key-on output check phase (AsdRelayControl sets and clears it); OutputTestIacToggle and OutputTestEeprom read it
         ORE     #$1800
 L13724:
-        BRSET   >MainLoopCounter,Z,#$80,L1375A
+        BRSET   >MainLoopCounter,Z,#$80,L1375A           ; bit 7: the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestIacToggle, OutputTestOcFire) and of SciLogReceive
         ANDE    #$347B
         LDAB    >Options0326
         BITB    #$08
@@ -5312,7 +5312,7 @@ L1375A:
 L1376A:
         BCLR    >ControlFlags943,Z,#$10                  ; bit 4: ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip
         BCLRW   >IoDriver6E,Z,#$C000                     ; IoDriver6E.7: driver status, checked by HardwareCheck; IoDriver6E.6: driver status, checked by HardwareCheck
-        BRSET   >MainLoopCounter,Z,#$80,L13782
+        BRSET   >MainLoopCounter,Z,#$80,L13782           ; bit 7: the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestIacToggle, OutputTestOcFire) and of SciLogReceive
         BSETW   >IoDriver6E,Z,#$2000                     ; IoDriver6E.5: generator field output on (word bit 13; ChargeControl, Isr_PIT)
         BRA     L13788
 L13782:
@@ -5327,7 +5327,7 @@ L13788:
 OutputTestOcFire:
         BCLR    >SciLogFlags,Z,#$40                      ; bit 6: alternative purge duty table in use: set and cleared by PurgeVaporLearn and PurgeRampControl, cleared by OutputTestOcFire; PurgeDutyOutput reads it
         CLRB
-        BRSET   >MainLoopCounter,Z,#$80,L13798
+        BRSET   >MainLoopCounter,Z,#$80,L13798           ; bit 7: the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestIacToggle, OutputTestOcFire) and of SciLogReceive
         LDAB    #$32
 L13798:
         STAB    >PurgeDuty,Z
@@ -5361,7 +5361,7 @@ L137D6:
         LDE     #$2E20
 L137E0:
         BCLR    >ControlFlags943,Z,#$10                  ; bit 4: ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip
-        BRCLR   >MainLoopCounter,Z,#$7F,L137EC
+        BRCLR   >MainLoopCounter,Z,#$7F,L137EC           ; bit 6: counter bit (see bit 7); OutputTestOcFire tests bits 6-0 together (#$7F): all clear once every 128 passes; bit 5: counter bit; tested with bits 6-0 (see bit 6); bit 4: counter bit; tested with bits 6-0 (see bit 6); bit 3: counter bit; tested with bits 6-0 (see bit 6); bit 2: counter bit; tested with bits 6-0 (see bit 6); bit 1: counter bit; tested with bits 6-0 (see bit 6); bit 0: counter bit; tested with bits 6-0 (see bit 6)
         BRA     L13810
 L137EC:
         LDD     >TCNT,Z
@@ -5410,7 +5410,7 @@ L13844:
         LDAA    #$80
 L1384C:
         BCLR    >ControlFlags943,Z,#$18                  ; bit 4: ASD relay off when set (the QSPI output driver bits are active low: CheckPowerDown writes $FF, Reset $E7, so the ASD and fuel pump relays are on for the key-on prime): set with bit 3 by AsdRelayControl once the prime has run and references have stopped (AsdOffTime*, AsdOffRefCount*); cleared with bit 3 and sent to the driver at once when the engine turns (Isr_GPT_PAI at the first sync, Isr_GPT_IC1 in some images); while set CalcEngineRpm treats the engine as stopped and circuit checks of ASD-powered outputs can skip; bit 3: fuel pump relay off when set, probably (active low like bit 4, set and cleared with it; own actuator test step)
-        BRCLR   >MainLoopCounter,Z,#$7F,L13858
+        BRCLR   >MainLoopCounter,Z,#$7F,L13858           ; bit 6: counter bit (see bit 7); OutputTestOcFire tests bits 6-0 together (#$7F): all clear once every 128 passes; bit 5: counter bit; tested with bits 6-0 (see bit 6); bit 4: counter bit; tested with bits 6-0 (see bit 6); bit 3: counter bit; tested with bits 6-0 (see bit 6); bit 2: counter bit; tested with bits 6-0 (see bit 6); bit 1: counter bit; tested with bits 6-0 (see bit 6); bit 0: counter bit; tested with bits 6-0 (see bit 6)
         BRA     L13868
 L13858:
         ORAA    >OutputDriverFaults,Z
@@ -5426,14 +5426,14 @@ L1386A:
 EgrOutputTest:
         BSETW   >IoCtl12,Z,#$0080
         BSET    >ControlFlags943,Z,#$C0                  ; bit 7: speed control solenoid output: SpeedCtlControl sets it with bit 6, sets it alone, or clears both; actuator test steps toggle it (05293190AC uses this bit for the torque converter lock-up output and bit 6 for speed control); bit 6: output toggled by actuator test steps (ActuatorTestMain, OutputTestOcFire); QSPI driver bit, active low, off when set
-        BRSET   >MainLoopCounter,Z,#$80,L13888
+        BRSET   >MainLoopCounter,Z,#$80,L13888           ; bit 7: the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestIacToggle, OutputTestOcFire) and of SciLogReceive
         BCLR    >ControlFlags943,Z,#$40                  ; bit 6: output toggled by actuator test steps (ActuatorTestMain, OutputTestOcFire); QSPI driver bit, active low, off when set
 L13888:
         RTS
 L1388A:
         BSETW   >IoCtl12,Z,#$0080
         BSET    >ControlFlags943,Z,#$C0                  ; bit 7: speed control solenoid output: SpeedCtlControl sets it with bit 6, sets it alone, or clears both; actuator test steps toggle it (05293190AC uses this bit for the torque converter lock-up output and bit 6 for speed control); bit 6: output toggled by actuator test steps (ActuatorTestMain, OutputTestOcFire); QSPI driver bit, active low, off when set
-        BRSET   >MainLoopCounter,Z,#$80,L1389E
+        BRSET   >MainLoopCounter,Z,#$80,L1389E           ; bit 7: the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestIacToggle, OutputTestOcFire) and of SciLogReceive
         BCLR    >ControlFlags943,Z,#$80                  ; bit 7: speed control solenoid output: SpeedCtlControl sets it with bit 6, sets it alone, or clears both; actuator test steps toggle it (05293190AC uses this bit for the torque converter lock-up output and bit 6 for speed control)
 L1389E:
         RTS
@@ -5447,7 +5447,7 @@ L138AA:
 L138B2:
         JSR     OcOutputsReset
         LDD     #$FFFF
-        BRCLR   >MainLoopCounter,Z,#$80,L138C2
+        BRCLR   >MainLoopCounter,Z,#$80,L138C2           ; bit 7: the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestIacToggle, OutputTestOcFire) and of SciLogReceive
         EORA    #$08
 L138C2:
         STD     >ControlFlags943,Z
@@ -17155,7 +17155,7 @@ L1B928:
         LDAA    >ThrottleAboveClosed,Z
         CMPA    $2594
         BCS     L1B992
-        BRSET   >MainLoopCounter,Z,#$FF,L1B956
+        BRSET   >MainLoopCounter,Z,#$FF,L1B956           ; bit 7: the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestIacToggle, OutputTestOcFire) and of SciLogReceive; bit 6: counter bit (see bit 7); OutputTestOcFire tests bits 6-0 together (#$7F): all clear once every 128 passes; bit 5: counter bit; tested with bits 6-0 (see bit 6); bit 4: counter bit; tested with bits 6-0 (see bit 6); bit 3: counter bit; tested with bits 6-0 (see bit 6); bit 2: counter bit; tested with bits 6-0 (see bit 6); bit 1: counter bit; tested with bits 6-0 (see bit 6); bit 0: counter bit; tested with bits 6-0 (see bit 6)
         BRA     L1B992
 L1B956:
         INC     >BrakeSwitchMonCount,Z
@@ -19464,7 +19464,7 @@ SparkEventCalc:
         SXT
         STD     <Temp4F4,Z
         LDAB    >O2SparkTrim1,Z
-        BRCLR   >CylinderIndex,Z,#$01,L1D058
+        BRCLR   >CylinderIndex,Z,#$01,L1D058             ; bit 0: odd cylinder: the byte is the cylinder counter, 0 to CylinderCount - 1, stepped at each reference by Isr_GPT_IC1 and set to 0 or 2 at the cam edge by Isr_GPT_PAI (PORTGP bit 0); with bit 0 set SparkEventCalc takes the bank 2 O2 spark trim (O2SparkTrim2) instead of O2SparkTrim1; FuelEventSchedule copies the count (or the next one) into InjectorIndex
         LDAB    >O2SparkTrim2,Z
 L1D058:
         SXT

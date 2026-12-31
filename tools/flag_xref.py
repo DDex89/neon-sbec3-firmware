@@ -22,8 +22,9 @@ files for 05293190AC) and reports:
   image (a bit text that differs from the reference one) is not checked this way.
 
 --all checks every RAM byte that a bit instruction uses, except the fault bitmaps (FaultSetNN,
-FaultMemNN, whose bit texts come from the fault table), the MonRecord bytes and the MCU registers
-(upper-case names, whose bit texts are the hardware definitions); there a bit
+FaultMemNN, whose bit texts come from the fault table), the MonRecord bytes, the shared work bytes
+(ScratchN, TempNNN: each routine gives their bits its own meaning, described at the use) and the
+MCU registers (upper-case names, whose bit texts are the hardware definitions); there a bit
 without text is reported only when a bit instruction uses it (a whole-byte load or store does not
 count, since most such bytes are counters or values, and neither does a bit instruction with the
 mask #$FF, which tests or writes the whole byte: BRCLR #$FF is a zero test of a counter or a value).
@@ -170,7 +171,8 @@ def all_flags(src):
             if m:
                 names.add(m.group(1))
     # upper-case names are the MCU registers, whose bit texts are the hardware definitions
-    return sorted(n for n in names if not re.match(r"(FaultSet|FaultMem)[0-9A-F]{2}$|MonRecord|[A-Z0-9_]+$", n))
+    return sorted(n for n in names
+                  if not re.match(r"(FaultSet|FaultMem)[0-9A-F]{2}$|MonRecord|Scratch[0-9A-F]$|Temp[0-9A-F]{3}$|[A-Z0-9_]+$", n))
 
 
 def selftest():

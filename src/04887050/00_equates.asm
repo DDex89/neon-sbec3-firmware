@@ -333,6 +333,14 @@ CamCrank084      equ $0109        ; $F8109
 MainLoopWraps    equ $010A        ; $F810A
 Count3s          equ $010B        ; $F810B
 MainLoopCounter  equ $010C        ; $F810C
+;                 bit 7: the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestIacToggle, OutputTestOcFire) and of SciLogReceive
+;                 bit 6: counter bit (see bit 7); OutputTestOcFire tests bits 6-0 together (#$7F): all clear once every 128 passes
+;                 bit 5: counter bit; tested with bits 6-0 (see bit 6)
+;                 bit 4: counter bit; tested with bits 6-0 (see bit 6)
+;                 bit 3: counter bit; tested with bits 6-0 (see bit 6)
+;                 bit 2: counter bit; tested with bits 6-0 (see bit 6)
+;                 bit 1: counter bit; tested with bits 6-0 (see bit 6)
+;                 bit 0: counter bit; tested with bits 6-0 (see bit 6)
 MainLoopPhaseMask equ $010D        ; $F810D
 ;                 bit 7: one pass in 256 (about 3.2 s); the mask holds the trailing one bits of MainLoopCounter
 ;                 bit 6: one pass in 128 (about 1.6 s)
@@ -1254,6 +1262,8 @@ SciSecurityState equ $039A        ; $F839A
 ;                 bit 7: progress bit of the SCI memory exchange (SciSecurityReceive): set by the first header byte $F8 ($80; $F9 then makes $C0 and $FB $E0, after which the mode byte replaces the byte with its mode value), set again as a field marker in the data phase (in the block mode after $FD), and cleared alone when a received byte differs from the one compared with it; the whole byte is cleared at the end of an exchange and on a wrong byte
 LoopTickCounter  equ $039B        ; $F839B
 PitTickCounter   equ $039C        ; $F839C
+;                 bit 1: the byte counts PIT ticks (Isr_PIT); with bit 0 set and bit 1 clear (one tick in four) Isr_PIT calls ChargeControl
+;                 bit 0: PIT tick parity: with it clear (every second tick) Isr_PIT runs the manifold tuning valve timing (with Options0321 bit 4), the high-rpm PIT timer and the OBD request handler; with it set, the charge control as bit 1 says
 CrankEvents      equ $039D        ; $F839D
 RpmCurveValue    equ $039E        ; $F839E
 O2Activity566    equ $039F        ; $F839F
@@ -1271,6 +1281,7 @@ CrankSyncFlags2  equ $03A2        ; $F83A2
 ;                 bit 4: knock sample taken on this event (Isr_GPT_IC1)
 ;                 bit 0: cam/crank sync count at CamCrankSyncCount reached 50 (Reset, CamCrankSyncMonitor)
 CylinderIndex    equ $03A4        ; $F83A4
+;                 bit 0: odd cylinder: the byte is the cylinder counter, 0 to CylinderCount - 1, stepped at each reference by Isr_GPT_IC1 and set to 0 or 2 at the cam edge by Isr_GPT_PAI (PORTGP bit 0); with bit 0 set SparkEventCalc takes the bank 2 O2 spark trim (O2SparkTrim2) instead of O2SparkTrim1; FuelEventSchedule copies the count (or the next one) into InjectorIndex
 BusTempFlags     equ $03A5        ; $F83A5
 ;                 bit 7: fan stage from the bus temperature, bit 7 (FanRelayControl)
 ;                 bit 6: fan stage from the bus temperature: stage 2 (FanRelayControl)
@@ -1752,6 +1763,7 @@ FlexRpmValue     equ $056D        ; $F856D
 KnockFuel        equ $056E        ; $F856E
 FuelEventHoldCount equ $056F        ; $F856F
 InjectorIndex    equ $0570        ; $F8570
+;                 bit 0: odd injector: the byte is the injector being scheduled (CylinderIndex or the next one, FuelEventSchedule); with bit 0 set FinishFuelPulse and FuelEventStart use FuelPulseBank2 instead of FuelPulseBank1
 EventCellIndex   equ $0571        ; $F8571
 IdleEnrichRun    equ $0574        ; $F8574
 StartAirTemp     equ $0575        ; $F8575

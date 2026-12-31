@@ -8175,7 +8175,7 @@ L05470:
         JSR     CcdTransmit
         ANDP    #$FF7F
 L05488:
-        BRSET   >PitTickCounter,Z,#$01,L054A2
+        BRSET   >PitTickCounter,Z,#$01,L054A2            ; bit 0: PIT tick parity: with it clear (every second tick) Isr_PIT runs the manifold tuning valve timing (with Options0321 bit 4), the high-rpm PIT timer and the OBD request handler; with it set, the charge control as bit 1 says
         BRCLR   >Options0321,#$10,L05498
         JSR     MtvTiming
 L05498:
@@ -8183,7 +8183,7 @@ L05498:
         JSR     ObdRequest
         BRA     L054AC
 L054A2:
-        BRSET   >PitTickCounter,Z,#$02,L054AC
+        BRSET   >PitTickCounter,Z,#$02,L054AC            ; bit 1: the byte counts PIT ticks (Isr_PIT); with bit 0 set and bit 1 clear (one tick in four) Isr_PIT calls ChargeControl
         JSR     ChargeControl
 L054AC:
         BCLR    >PORTC,Z,#$07                            ; bit 2: port C pin 2 output level (chip-select pin used as output); bit 1: port C pin 1 output level (chip-select pin used as output); bit 0: port C pin 0 output level (chip-select pin used as output)
@@ -8508,7 +8508,7 @@ L057EE:
         BRA     L0584C
 L05806:
         LDAA    #$F0
-        BRCLR   >MainLoopCounter,Z,#$80,L05810
+        BRCLR   >MainLoopCounter,Z,#$80,L05810           ; bit 7: the byte counts main loop passes (12.5 ms each; MainLoopPhaseMask holds its trailing one bits); bit 7 changes every 128 passes (1.6 s) and is the on/off phase of the actuator tests (ActuatorTestMain, OutputTestIacToggle, OutputTestOcFire) and of SciLogReceive
         LDAA    #$0F
 L05810:
         BRA     L0584C
@@ -10733,7 +10733,7 @@ L075EA:
         BSET    >FuelEventFlags,Z,#$04                   ; bit 2: start pulse of the first kind done (FuelEventStart, FuelEventSchedule)
 L075F4:
         LDE     >FuelPulseBank1,Z
-        BRCLR   >InjectorIndex,Z,#$01,L07602
+        BRCLR   >InjectorIndex,Z,#$01,L07602             ; bit 0: odd injector: the byte is the injector being scheduled (CylinderIndex or the next one, FuelEventSchedule); with bit 0 set FinishFuelPulse and FuelEventStart use FuelPulseBank2 instead of FuelPulseBank1
         LDE     >FuelPulseBank2,Z
 L07602:
         JSR     StartPulseCurrent
@@ -10882,7 +10882,7 @@ L07790:
         LDX     #InjectionModeRpmFactor
         JSR     Lookup2D
         CLRB
-        BRCLR   >InjectorIndex,Z,#$01,L077B4
+        BRCLR   >InjectorIndex,Z,#$01,L077B4             ; bit 0: odd injector: the byte is the injector being scheduled (CylinderIndex or the next one, FuelEventSchedule); with bit 0 set FinishFuelPulse and FuelEventStart use FuelPulseBank2 instead of FuelPulseBank1
         LDE     >FuelPulseBank2,Z
         TSTA
         BEQ     L077AE
@@ -11010,7 +11010,7 @@ L078B0:
 ;---------------------------------------------------------------------------------------------------
 FinishFuelPulse:
         LDD     >FinishFuel78C,Z
-        BRCLR   >InjectorIndex,Z,#$01,L078C0
+        BRCLR   >InjectorIndex,Z,#$01,L078C0             ; bit 0: odd injector: the byte is the injector being scheduled (CylinderIndex or the next one, FuelEventSchedule); with bit 0 set FinishFuelPulse and FuelEventStart use FuelPulseBank2 instead of FuelPulseBank1
         LDD     >FinishFuel796,Z
 L078C0:
         CLRW    >Temp4F4,Z
@@ -11209,7 +11209,7 @@ L07ACC:
         LSRD
         TDE
 L07AD4:
-        BRCLR   >InjectorIndex,Z,#$01,L07AE0
+        BRCLR   >InjectorIndex,Z,#$01,L07AE0             ; bit 0: odd injector: the byte is the injector being scheduled (CylinderIndex or the next one, FuelEventSchedule); with bit 0 set FinishFuelPulse and FuelEventStart use FuelPulseBank2 instead of FuelPulseBank1
         STE     >FuelPulseBank2,Z
         BRA     L07AE4
 L07AE0:
