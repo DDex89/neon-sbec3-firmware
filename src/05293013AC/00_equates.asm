@@ -398,6 +398,9 @@ SpeedCtlState    equ $0149        ; $F8149
 ;                 bit 7: speed control off: not engaged or cancelled (set at reset and on cancel)
 ;                 bit 5: set at reset, on cancel and on engage; meaning not settled
 ;                 bit 4: coast hold, probably (after SpeedCtlCoastHoldTime)
+;                 bit 3: accelerate mode (with SpeedCtlState2 bit 3): set once SpeedCtlHoldCount passes the accel hold time (SpeedCtlAccelHoldTime) with the accel/resume switch held (bit 1); SpeedCtlResumeSpeed then becomes VehicleSpeed plus SpeedCtlAccelLead, and the speed error uses SpeedCtlResumeSpeed while bit 4 or 3 is set; when the switch is released with SpeedCtlHoldCount above $5D the set speed becomes VehicleSpeed (SpeedCtlCancelStep pulse), otherwise only bit 3 and SpeedCtlState2 bit 3 are cleared; also cleared by a set from the set switch and on cancel
+;                 bit 2: set with bit 1 (see bit 1); while bit 2 or bit 3 is set the servo step reads SpeedCtlErrorGain with a quarter of its input; cleared when the vehicle is faster than the target speed, when that input is below SpeedCtlOverspeedBand, at the end of the accelerate mode (with bit 3), by a set from the set switch and on cancel
+;                 bit 1: accel/resume switch held: set (with bit 2) on the first SpeedCtlControl pass that sees SwitchInputs2 bit 3 while the set switch input (SwitchInputs2 bit 2) is set and bits 0 and 5 are clear; while it is set the hold goes to the accelerate branch (see bit 3); cleared when SwitchInputs2 bit 3 goes clear, by a set from the set switch and on cancel
 ;                 bit 0: set or resume engaged, probably
 SpeedCtlState2   equ $014A        ; $F814A
 ;                 bit 3: speed control accelerate hold reached (SpeedCtlAccelHoldTime)
@@ -425,6 +428,7 @@ SpeedCtlFlags2   equ $014E        ; $F814E
 ;                 bit 0: not used in family B: no instruction sets, clears or tests it (in 05293190AC: speed control just cancelled (set on cancel, cleared on the next engage) (SpeedCtlControl))
 SpeedCtlSetSpeed equ $014F        ; $F814F
 SpeedCtlTimer2   equ $0150        ; $F8150
+;                 bit 7: SpeedCtlTimer2 counts SpeedCtlControl passes (it stops at $FF) while the set switch input SwitchInputs2 bit 2 is clear and is cleared while that input is set; on cancel it is loaded with $80, so bit 7 stops a new set (SpeedCtlState bits 5 and 0) until the input has been set again
 SpeedCtlResumeSpeed equ $0151        ; $F8151
 SpeedCtlTimer    equ $0152        ; $F8152
 SpeedCtlCancelTimer equ $0153        ; $F8153
@@ -1156,6 +1160,7 @@ MapRawStart      equ $0358        ; $F8358
 ReadMapA81       equ $0359        ; $F8359
 FlexSensorA8F    equ $035A        ; $F835A
 SwitchPolarity   equ $035B        ; $F835B
+;                 bit 0: bit 0 of the switch polarity word that SwitchInputsRead keeps (EORE, STE); SwitchInputsRead tests it after IoInputs0 bit 0, but both outcomes go to the same place
 FlexEthanolScaled equ $035D        ; $F835D
 StoredFlexEthanol equ $035E        ; $F835E
 FuelTrimAdjustValue equ $0361        ; $F8361
@@ -1240,6 +1245,9 @@ IacEventTimer    equ $03A4        ; $F83A4
 OutputTestC25    equ $03A5        ; $F83A5
 OutputTestC27    equ $03A7        ; $F83A7
 AcClutchCycleWork equ $03A9        ; $F83A9
+;                 bit 2: high bit of the pass count in bits 2-0: set after four passes; AcClutchControl makes a pending change only while it is set (see bit 0)
+;                 bit 1: bit of the pass count in bits 2-0 (see bit 0)
+;                 bit 0: low bit of a pass count in bits 2-0 (it stops at 7) since the last A/C clutch change; AcClutchControl also adds 8 (bits 7-3) on passes with MainLoopCounter bits 4-1 clear, two in every 32 (up to $60 with the A/C on); a pending change (AcFlags bit 6 against bit 7) is made only once bit 2 is set and the byte has reached $28, and then the byte is cleared; with IdleAcFlags bit 7 set the A/C is switched off (AcFlags bit 7) at once
 AcWotCutTimer    equ $03AC        ; $F83AC
 AcLaunchCutTimer equ $03AD        ; $F83AD
 MonStartDelay    equ $03AE        ; $F83AE
@@ -1328,6 +1336,7 @@ PurgeCell442     equ $03DE        ; $F83DE
 PurgeFlags2      equ $03DF        ; $F83DF
 ;                 bit 7: read by the adaptive fuel code, byte writes only
 ;                 bit 5: set by IdleTargetControl, cleared and tested by PurgeFlowTest (05293190AC: purge reset since the last start, PurgeReset; cleared at stall)
+;                 bit 4: purge circuit mismatch on the previous check: PurgeCircuitCheck (MonStartDelay 0, BatteryVolts2 at or above $A1) sets it when IoStatus2 bit 3 and IoCtl13 bit 6 are both set or both clear, and reports the purge solenoid circuit fault (FaultSet03 bit 2) at the second mismatch in a row; cleared when exactly one of them is set
 ;                 bit 3: purge cell 1 reference reached, bank 1 (PurgeCellRefCheck, PurgeCellUpdateGate)
 ;                 bit 2: purge cell 1 reference reached, bank 2
 ;                 bit 1: purge cell 2 reference reached, bank 1
@@ -1386,6 +1395,7 @@ MonStatusBits3   equ $0416        ; $F8416
 ObdPriorFailO2   equ $0417        ; $F8417
 LoadValue        equ $0418        ; $F8418
 Ic4Flags         equ $0419        ; $F8419
+;                 bit 4: set by Isr_GPT_IC4OC5 only while it calls BusTxEvent for an input capture 4 pulse that fits none of its width windows, and cleared right after; also cleared at the other exits; BusTxEvent and CcdTransmit load the byte
 EventSparkFlags  equ $041A        ; $F841A
 ;                 bit 7: not used in family B: no instruction sets, clears or tests it (no per-event spark report on the bus)
 ;                 bit 6: not used in family B: no instruction sets, clears or tests it (no per-event spark report on the bus)
@@ -1487,6 +1497,8 @@ BusMsgFlags      equ $0475        ; $F8475
 ;                 bit 1: bus security exchange step (CcdReceive): set when the received security byte is taken (SecurityFlags bit 7, or a value from $C9), cleared when an exchange starts and on each SecurityMsgTimer step; tested there before the next step
 ;                 bit 0: engine-off time received from the bus (CcdReceive); BatteryTempInputs reads it
 BusMsg91Byte1    equ $0476        ; $F8476
+;                 bit 7: first data byte of the CCD bus message $91 (an EEPROM request), taken by CcdReceive while CcdTx54Index is $12 and no request is pending (BusMsgFlags bit 5); bits 3-0 select the entry; with bit 7 set (bit 6 clear) BusEepromWrite only sets BusMsgFlags bit 6, without a write; CcdTransmit clears the byte
+;                 bit 6: with bit 6 set BusEepromWrite only sets BusMsgFlags bit 7, without a write (checked before bit 7; see bit 7)
 BusMsg91Byte2    equ $0477        ; $F8477
 CcdTx54Index     equ $0478        ; $F8478
 BusTimeout1      equ $047A        ; $F847A
@@ -1544,6 +1556,8 @@ OutputStatusPrev equ $049C        ; $F849C
 AsdRelay940      equ $049E        ; $F849E
 EepromAddr       equ $04A2        ; $F84A2
 EepromAddrLow    equ $04A3        ; $F84A3
+;                 bit 1: low byte of EepromAddr; with a two-byte write (EepromFlags bit 6) EepromWriteService sends the second byte (EepromDataLow) in the same transfer unless bits 1 and 0 are both set (the last byte of a four-byte row): then the write is split (EepromFlags bit 4 set, bit 6 cleared)
+;                 bit 0: see bit 1
 EepromData       equ $04A4        ; $F84A4
 EepromDataLow    equ $04A5        ; $F84A5
 EepromFlags      equ $04A6        ; $F84A6
@@ -2000,6 +2014,8 @@ IdleFlags        equ $0672        ; $F8672
 ;                 bit 6: set and cleared by IdleRpmTarget, read by idle, closed-loop trim and purge test; meaning not settled
 ;                 bit 5: gear-engagement idle step started (IdleTargetControl)
 ;                 bit 4: idle air target set from the coolant branch of IdleTargetControl, probably; read by IacLearn
+;                 bit 3: A/C-on idle step while coasting: IdleTargetControl starts it when the clutch is steady (AcClutchStableTime at $50) with IdleFlags3 bit 4 waiting, IdleAcFlags bit 7 clear, bit 7 set (coast) and the A/C on (AcFlags bit 7 clear); its first pass calls IacShiftKick with 0 (PurgeFlags2 bit 5), the next with $00FF (IdleFlags5 bit 6, IacGearSteps reloaded); cleared with IdleFlags8 bit 1 and IdleFlags5 bit 6 once IacPosition reaches IacTarget (MisfireFlags4 bit 5 set), and when SegmentRpm is below IacLowRpm or the idle step state is reset; while it is set IdleTargetControl runs only this step
+;                 bit 2: A/C-off idle step while coasting: started like bit 3 (see bit 3) with the A/C off (AcFlags bit 7 set), if AcSensor is at or above AcPressureHighCut, SegmentRpm is below IacLowRpm or IacGearSteps is 0 (otherwise only IdleFlags8 bit 1 is set); its first pass calls IacShiftKick with $FF00 (PurgeFlags2 bit 5, IdleFlags8 bit 1), the next with $FFFF (IdleFlags5 bit 5; AcFlags bit 5 follows AcFlags bit 7); cleared with IdleFlags8 bit 1 and IdleFlags5 bit 5 once IacPosition reaches IacTarget (MisfireFlags4 bit 5 set), and with bit 3
 ;                 bit 1: shift idle step applied (IacShiftStepApply)
 ;                 bit 0: idle rpm loop hold timer started (IdleRpmLoop)
 IdleFlags5       equ $0673        ; $F8673
@@ -2200,6 +2216,7 @@ IoInputs0        equ $0800        ; $F8800
 ;                 bit 1: leak detection pump switch (LdpPumpStroke, LdpMonitor, LdpCircuitCheck)
 ;                 bit 0: speed control switch input (SpeedCtlSwitchCheck, SpeedCtlCancelMonitor)
 IoStatus2        equ $0802        ; $F8802
+;                 bit 3: read by PurgeCircuitCheck with IoCtl13 bit 6: the purge circuit counts as good while exactly one of the two is set (PurgeFlags2 bit 4); no instruction writes it here (an input of the I/O block)
 ;                 bit 2: only a word instruction names it here (BCLRW in Isr_GPT_IC1) (05293190AC: tested by KnockChipConfig)
 IoStatus3        equ $0803        ; $F8803
 ;                 bit 7: read only as part of the byte here (InjectorFuelAccount, EventCorrections, OutputDriverCheck) (05293190AC: PWM C18 driver status, PwmC18CircuitCheck)
@@ -2214,6 +2231,7 @@ IoIrqEnable      equ $080C        ; $F880C
 ;                 bit 3: only word accesses reach it here (Reset, the GPT register checks, BCLRW in O2HeaterMonitor) (05293190AC: bus timer interrupt enable, word bit 11; PciTimeoutRestart sets it)
 IoIrqStatus      equ $080E        ; $F880E
 ;                 bit 1: timer event: Isr_IRQ2 counts it in Irq2Counter for the misfire segment times
+;                 bit 0: expected clear: HardwareCheck clears it (BCLRW #$0100 on the word) when it finds it set and records HwCheckCode $5A
 IoIrqStatusL     equ $080F        ; $F880F
 ;                 bit 3: not used in family B: no instruction sets, clears or tests it (in 05293190AC: bus event: Isr_IRQ2 calls Irq2Dispatch)
 ;                 bit 1: tested by OutputDriverCheck
@@ -2223,6 +2241,9 @@ IoCtl13          equ $0813        ; $F8813
 IoCfg14          equ $0814        ; $F8814
 IoBusData        equ $0816        ; $F8816
 IoCfg18          equ $0818        ; $F8818
+;                 bit 5: expected set: HardwareCheck sets it (HwCheckCode $43) when it finds it clear; Reset writes the word
+;                 bit 4: expected clear with bit 3: HardwareCheck clears both (HwCheckCode $42) when either is set; Reset writes the word
+;                 bit 3: expected clear with bit 4 (see bit 4)
 IoBusStatus      equ $081A        ; $F881A
 IoBusStatusL     equ $081B        ; $F881B
 ;                 bit 7: tested by BusTxStart before a byte is sent

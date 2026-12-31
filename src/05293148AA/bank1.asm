@@ -2615,8 +2615,8 @@ L11C54:
 ;---------------------------------------------------------------------------------------------------
 BusEepromWrite:
         BRCLR   >BusMsgFlags,Z,#$20,L11CFE               ; bit 5: bus message $12 request taken (CcdReceive); cleared by CcdTransmit
-        BRSET   >BusMsg91Byte1,Z,#$40,L11CFA
-        BRSET   >BusMsg91Byte1,Z,#$80,L11CF4
+        BRSET   >BusMsg91Byte1,Z,#$40,L11CFA             ; bit 6: with bit 6 set BusEepromWrite only sets BusMsgFlags bit 7, without a write (checked before bit 7; see bit 7)
+        BRSET   >BusMsg91Byte1,Z,#$80,L11CF4             ; bit 7: first data byte of the CCD bus message $91 (an EEPROM request), taken by CcdReceive while CcdTx54Index is $12 and no request is pending (BusMsgFlags bit 5); bits 3-0 select the entry; with bit 7 set (bit 6 clear) BusEepromWrite only sets BusMsgFlags bit 6, without a write; CcdTransmit clears the byte
         BRSET   >EepromFlags,Z,#$80,L11CFE               ; bit 7: EEPROM write requested: EepromData to EepromAddr (callers wait while it is set)
         BRSET   >EepromFlags,Z,#$08,L11CFE               ; bit 3: bus message $91 write request, first kind (BusEepromWrite -> EepromWriteQueue)
         BRSET   >EepromFlags,Z,#$04,L11CFE               ; bit 2: bus message $91 write request, second kind (BusEepromWrite -> EepromWriteQueue)
@@ -8194,15 +8194,15 @@ PurgeCircuitCheck:
 L1553E:
         BRCLR   >IoCtl13,Z,#$40,L1555E
 L15544:
-        BRCLR   >PurgeFlags2,Z,#$10,L15558
+        BRCLR   >PurgeFlags2,Z,#$10,L15558               ; bit 4: purge circuit mismatch on the previous check: PurgeCircuitCheck (MonStartDelay 0, BatteryVolts2 at or above $A1) sets it when IoStatus2 bit 3 and IoCtl13 bit 6 are both set or both clear, and reports the purge solenoid circuit fault (FaultSet03 bit 2) at the second mismatch in a row; cleared when exactly one of them is set
         BRSET   >FaultSet03,Z,#$04,L15558                ; bit 2: P0443
         LDY     #$3913
         JSR     ReportFault
 L15558:
-        BSET    >PurgeFlags2,Z,#$10
+        BSET    >PurgeFlags2,Z,#$10                      ; bit 4: purge circuit mismatch on the previous check: PurgeCircuitCheck (MonStartDelay 0, BatteryVolts2 at or above $A1) sets it when IoStatus2 bit 3 and IoCtl13 bit 6 are both set or both clear, and reports the purge solenoid circuit fault (FaultSet03 bit 2) at the second mismatch in a row; cleared when exactly one of them is set
         BRA     L15562
 L1555E:
-        BCLR    >PurgeFlags2,Z,#$10
+        BCLR    >PurgeFlags2,Z,#$10                      ; bit 4: purge circuit mismatch on the previous check: PurgeCircuitCheck (MonStartDelay 0, BatteryVolts2 at or above $A1) sets it when IoStatus2 bit 3 and IoCtl13 bit 6 are both set or both clear, and reports the purge solenoid circuit fault (FaultSet03 bit 2) at the second mismatch in a row; cleared when exactly one of them is set
 L15562:
         RTS
 

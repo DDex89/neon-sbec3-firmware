@@ -13186,12 +13186,12 @@ L07B9A:
 L07BB4:
         ORP     #$00E0
         LDD     >IoCfg18,Z
-        BRCLR   >IoCfg18,Z,#$18,L07BCC
+        BRCLR   >IoCfg18,Z,#$18,L07BCC                   ; bit 4: expected clear with bit 3: HardwareCheck clears both (HwCheckCode $42) when either is set; Reset writes the word; bit 3: expected clear with bit 4 (see bit 4)
         ANDA    #$E7
         LDE     #$0042
         STE     >HwCheckCode,Z
 L07BCC:
-        BRSET   >IoCfg18,Z,#$20,L07BDC
+        BRSET   >IoCfg18,Z,#$20,L07BDC                   ; bit 5: expected set: HardwareCheck sets it (HwCheckCode $43) when it finds it clear; Reset writes the word
         ORAA    #$20
         LDE     #$0043
         STE     >HwCheckCode,Z
@@ -24615,7 +24615,7 @@ L0EEAA:
         JMP     $00000,X
 L0EEBC:
         BRCLR   >SwitchInputs2,Z,#$20,L0EF28             ; bit 5: park/neutral switch (gear state, starter cut, park/neutral monitor)
-        BCLR    >Ic4Flags,Z,#$10
+        BCLR    >Ic4Flags,Z,#$10                         ; bit 4: set by Isr_GPT_IC4OC5 only while it calls BusTxEvent for an input capture 4 pulse that fits none of its width windows, and cleared right after; also cleared at the other exits; BusTxEvent and CcdTransmit load the byte
         BSET    >EventSparkFlags,Z,#$08                  ; bit 3: pairs with bit 7 (EventCorrections, SpeedDampControl)
         BCLR    >EventSparkFlags,Z,#$04                  ; bit 2: pairs with bit 6 (EventCorrections, SpeedDampControl)
         BCLR    >EventSparkFlags2,Z,#$50                 ; bit 6: input capture 4 edge of the second kind seen (Isr_GPT_IC4OC5); reported on the bus; bit 4: per-event spark state from the park/neutral switch (set and cleared by Isr_GPT_IC4OC5)
@@ -24624,20 +24624,20 @@ L0EEBC:
         LDX     #$1BEF
         BRA     L0EF3C
 L0EEDC:
-        BCLR    >Ic4Flags,Z,#$10
+        BCLR    >Ic4Flags,Z,#$10                         ; bit 4: set by Isr_GPT_IC4OC5 only while it calls BusTxEvent for an input capture 4 pulse that fits none of its width windows, and cleared right after; also cleared at the other exits; BusTxEvent and CcdTransmit load the byte
         BCLR    >EventSparkFlags2,Z,#$01                 ; bit 0: input capture 4 edge pending (Isr_GPT_IC4OC5)
         BSET    >EventSparkFlags2,Z,#$40                 ; bit 6: input capture 4 edge of the second kind seen (Isr_GPT_IC4OC5); reported on the bus
         JSR     CcdTxA4Queue
         BCLR    >EventSparkFlags2,Z,#$40                 ; bit 6: input capture 4 edge of the second kind seen (Isr_GPT_IC4OC5); reported on the bus
         LBRA    L0F07C
 L0EEF4:
-        BCLR    >Ic4Flags,Z,#$10
+        BCLR    >Ic4Flags,Z,#$10                         ; bit 4: set by Isr_GPT_IC4OC5 only while it calls BusTxEvent for an input capture 4 pulse that fits none of its width windows, and cleared right after; also cleared at the other exits; BusTxEvent and CcdTransmit load the byte
         BCLR    >EventSparkFlags2,Z,#$01                 ; bit 0: input capture 4 edge pending (Isr_GPT_IC4OC5)
         BCLR    >EventSparkFlags,Z,#$0C                  ; bit 3: pairs with bit 7 (EventCorrections, SpeedDampControl); bit 2: pairs with bit 6 (EventCorrections, SpeedDampControl)
         LBRA    L0F07C
 L0EF04:
         BRCLR   >SwitchInputs2,Z,#$20,L0EF28             ; bit 5: park/neutral switch (gear state, starter cut, park/neutral monitor)
-        BCLR    >Ic4Flags,Z,#$10
+        BCLR    >Ic4Flags,Z,#$10                         ; bit 4: set by Isr_GPT_IC4OC5 only while it calls BusTxEvent for an input capture 4 pulse that fits none of its width windows, and cleared right after; also cleared at the other exits; BusTxEvent and CcdTransmit load the byte
         BSET    >EventSparkFlags,Z,#$04                  ; bit 2: pairs with bit 6 (EventCorrections, SpeedDampControl)
         BCLR    >EventSparkFlags,Z,#$08                  ; bit 3: pairs with bit 7 (EventCorrections, SpeedDampControl)
         BSET    >EventSparkFlags2,Z,#$10                 ; bit 4: per-event spark state from the park/neutral switch (set and cleared by Isr_GPT_IC4OC5)
@@ -24647,10 +24647,10 @@ L0EF04:
         LDX     #$1BE2
         BRA     L0EF3C
 L0EF28:
-        BSET    >Ic4Flags,Z,#$10
+        BSET    >Ic4Flags,Z,#$10                         ; bit 4: set by Isr_GPT_IC4OC5 only while it calls BusTxEvent for an input capture 4 pulse that fits none of its width windows, and cleared right after; also cleared at the other exits; BusTxEvent and CcdTransmit load the byte
         BCLR    >EventSparkFlags2,Z,#$01                 ; bit 0: input capture 4 edge pending (Isr_GPT_IC4OC5)
         JSR     BusTxEvent
-        BCLR    >Ic4Flags,Z,#$10
+        BCLR    >Ic4Flags,Z,#$10                         ; bit 4: set by Isr_GPT_IC4OC5 only while it calls BusTxEvent for an input capture 4 pulse that fits none of its width windows, and cleared right after; also cleared at the other exits; BusTxEvent and CcdTransmit load the byte
         LBRA    L0F07C
 L0EF3C:
         CLR     >EventSparkCount,Z

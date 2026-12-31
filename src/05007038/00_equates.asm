@@ -2157,6 +2157,7 @@ PurgeCell442     equ $063D        ; $F863D
 PurgeFlags2      equ $063E        ; $F863E
 ;                 bit 7: read by the adaptive fuel code, byte writes only
 ;                 bit 5: not used in family C: no instruction sets, clears or tests it (in 05293190AC: purge reset since the last start (PurgeReset; cleared at stall))
+;                 bit 4: purge circuit mismatch on the previous check: PurgeCircuitCheck (MonStartDelay 0, BatteryVolts2 at or above $A1) sets it when IoStatus2 bit 3 and IoCtl13 bit 6 are both set or both clear, and reports the purge solenoid circuit fault (FaultSet03 bit 2) at the second mismatch in a row; cleared when exactly one of them is set
 ;                 bit 3: purge cell 1 reference reached, bank 1 (PurgeCellRefCheck, PurgeCellUpdateGate)
 ;                 bit 2: purge cell 1 reference reached, bank 2
 ;                 bit 1: purge cell 2 reference reached, bank 1
@@ -2255,6 +2256,7 @@ TipInThrottleRef equ $0690        ; $F8690
 SparkStartTime   equ $0692        ; $F8692
 O2SparkTrim      equ $0693        ; $F8693
 Ic4Flags         equ $0694        ; $F8694
+;                 bit 4: set by Isr_GPT_IC4OC5 only while it calls BusTxEvent for an input capture 4 pulse that fits none of its width windows, and cleared right after; also cleared at the other exits; BusTxEvent and CcdTransmit load the byte
 EventSparkFlags  equ $0695        ; $F8695
 ;                 bit 7: not used in family C: no instruction sets, clears or tests it (no per-event spark report on the bus)
 ;                 bit 6: not used in family C: no instruction sets, clears or tests it (no per-event spark report on the bus)
@@ -2347,6 +2349,8 @@ BusMsgFlags      equ $06D4        ; $F86D4
 ;                 bit 1: bus security exchange step (SecurityExchange; also cleared by CcdReceive): set when the received security byte is taken (SecurityFlags bit 7, or a value from $C9), cleared when an exchange starts and on each SecurityMsgTimer step; tested before the next step
 ;                 bit 0: engine-off time received from the bus: set by CcdReceive, never tested in family C
 BusMsg91Byte1    equ $06D5        ; $F86D5
+;                 bit 7: first data byte of the CCD bus message $91 (an EEPROM request), taken by CcdReceive while CcdTx54Index is $12 and no request is pending (BusMsgFlags bit 5); bits 3-0 select the entry; with bit 7 set (bit 6 clear) BusEepromWrite only sets BusMsgFlags bit 6, without a write; CcdTransmit clears the byte
+;                 bit 6: with bit 6 set BusEepromWrite only sets BusMsgFlags bit 7, without a write (checked before bit 7; see bit 7)
 BusMsg91Byte2    equ $06D6        ; $F86D6
 CcdTx54Index     equ $06D7        ; $F86D7
 BusRpmHoldTimer  equ $06D9        ; $F86D9
@@ -2444,6 +2448,9 @@ IoCtl13          equ $0813        ; $F8813
 IoCfg14          equ $0814        ; $F8814
 IoBusData        equ $0816        ; $F8816
 IoCfg18          equ $0818        ; $F8818
+;                 bit 5: expected set: HardwareCheck sets it (HwCheckCode $43) when it finds it clear; Reset writes the word
+;                 bit 4: expected clear with bit 3: HardwareCheck clears both (HwCheckCode $42) when either is set; Reset writes the word
+;                 bit 3: expected clear with bit 4 (see bit 4)
 IoBusStatus      equ $081A        ; $F881A
 IoBusStatusL     equ $081B        ; $F881B
 ;                 bit 7: tested by BusTxStart before a byte is sent

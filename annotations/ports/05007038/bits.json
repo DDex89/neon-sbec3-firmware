@@ -416,6 +416,7 @@
  "PurgeFlags2": {
   "7": "read by the adaptive fuel code, byte writes only",
   "5": "not used in family C: no instruction sets, clears or tests it (in 05293190AC: purge reset since the last start (PurgeReset; cleared at stall))",
+  "4": "purge circuit mismatch on the previous check: PurgeCircuitCheck (MonStartDelay 0, BatteryVolts2 at or above $A1) sets it when IoStatus2 bit 3 and IoCtl13 bit 6 are both set or both clear, and reports the purge solenoid circuit fault (FaultSet03 bit 2) at the second mismatch in a row; cleared when exactly one of them is set",
   "3": "purge cell 1 reference reached, bank 1 (PurgeCellRefCheck, PurgeCellUpdateGate)",
   "2": "purge cell 1 reference reached, bank 2",
   "1": "purge cell 2 reference reached, bank 1",
@@ -727,5 +728,17 @@
   "2": "unlock sequence step counter bit (SciRequestReceive)",
   "1": "unlock sequence step counter bit (SciRequestReceive)",
   "0": "unlock sequence step counter bit (SciRequestReceive)"
+ },
+ "BusMsg91Byte1": {
+  "7": "first data byte of the CCD bus message $91 (an EEPROM request), taken by CcdReceive while CcdTx54Index is $12 and no request is pending (BusMsgFlags bit 5); bits 3-0 select the entry; with bit 7 set (bit 6 clear) BusEepromWrite only sets BusMsgFlags bit 6, without a write; CcdTransmit clears the byte",
+  "6": "with bit 6 set BusEepromWrite only sets BusMsgFlags bit 7, without a write (checked before bit 7; see bit 7)"
+ },
+ "Ic4Flags": {
+  "4": "set by Isr_GPT_IC4OC5 only while it calls BusTxEvent for an input capture 4 pulse that fits none of its width windows, and cleared right after; also cleared at the other exits; BusTxEvent and CcdTransmit load the byte"
+ },
+ "IoCfg18": {
+  "5": "expected set: HardwareCheck sets it (HwCheckCode $43) when it finds it clear; Reset writes the word",
+  "4": "expected clear with bit 3: HardwareCheck clears both (HwCheckCode $42) when either is set; Reset writes the word",
+  "3": "expected clear with bit 4 (see bit 4)"
  }
 }

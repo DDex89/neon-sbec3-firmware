@@ -238,12 +238,25 @@ cross-project documentation audit that stays there.
     purge and leak (PurgeCellFlags, PurgeFlags2, VacLeakFlags), O2 per-bank blocks (O2Bank2Flags, O2Post71E/746,
     O2NoActivityFlags2), bus/SCI/IO (BusFlags9CE, BusIdleByte, BusMsg91Byte1, EepromAddrLow, Ic4Flags, IoCfg18,
     IoCtl12, IoCtl13, IoDriver6E, IoIrqStatus, IoStatus2, SwitchPolarity, SystemFlags00A, ControlFlagsC33));
-    after the fuel event batch 66 left on 05269854, 63 on 04887050. Families B and C (2026-12-31): the A/854
+    after the fuel event batch 66 left on 05269854, 63 on 04887050; then the IO and purge-check bits, the bus
+    and EEPROM bytes, the MAP supply check at power-down and restart (SystemFlags00A bit 2, ControlFlagsC33
+    bit 1), speed control (SpeedCtlNibble, SpeedCtlState 3-1, SpeedCtlTimer2 7), VssEdgeState (low-speed mode,
+    mileage step), idle and A/C, TccMapDropFlags, PurgeCellFlags, VacLeakFlags 7-5 (bits 4, 1, 0 had been
+    hidden on 05269854 by a port entry without the reference texts) and O2NoActivityFlags2 (warm test bits
+    3-0, cold check bits 7-4): 0 bits used without a text on 05269854 and 04887050, sources byte-identical,
+    0 reported. Families B and C (2026-12-31): the A/854
     texts carried where the bit is used by the same routines with the same instructions in every image of the
     family, the cited routines exist, every other byte/bit a text names is used the same way in those
     routines, its hex operands occur in the code, it names no image, fault code or table row, and the whole
     byte goes over (with "see bit N" targets); reference texts of the same bytes replaced the same way: B 61
-    texts (298 -> 242 untexted), C 37 (332 -> 300). The rest is family code to read separately;
+    texts (298 -> 242 untexted), C 37 (332 -> 300); rerun after the last A batches: B 21 more (221 left),
+    C 7 more (293 left). What is left: bytes A texts too, where the carry refused (other operands, such as
+    the TCC and speed control scalars, or other code: SpeedCtlNibble, TccMapDropFlags, PurgeCellFlags,
+    VssEdgeState, ThrottleState, IdleAcFlags, O2 heater/cross/no-activity bytes, monitor status and ObdTid
+    status bytes, MainLoopCounter), to be written per family; and family-only bytes (B: MonData644-64F,
+    MonFlags64E, CatMonResultFlags, HwErrorFlags, DiagFlags, LdpCycleFlags, PurgeFlowTestResult, TransMilState;
+    C: DevPort*, SecurityStatus, NvFlags18A, PnSwitchMonFlags, SpeedCtlSwitchFlags, O2ActivityFlags,
+    O2NoActivityFlags, EventOption632/633). The rest is family code to read separately;
     RAM descriptions,
     table texts and the catalogue pages.
 - [ ] Keep 1996/1997 and other ROM families separate by exact part number; verify both actual XDF
