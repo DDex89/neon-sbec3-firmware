@@ -743,11 +743,19 @@
  },
  "MonStatusCatBank1": {
   "7": "monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 0) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set",
-  "4": "P0420 fault seen (FaultStatusMap); no routine names the bit here"
+  "6": "monitor complete this drive cycle: set by CatMonitorBank1 when a test passes (CatMonRatio1 at or below ObdTid21Limit, or up to ObdTid21LimitAlt after an earlier pass) or, with bit 3, when the failing tests reach CatMonTestsNeeded; while set CatMonitorBank1 does not test again and writes its service $06 status bytes",
+  "4": "P0420 fault seen (FaultStatusMap); no routine names the bit here",
+  "3": "monitor failed this drive cycle: set with bit 6 by CatMonitorBank1 when the failing tests reach CatMonTestsNeeded; while set CatMonitorBank1 does not test again and records the failure in CatMonResult1 bits 3-4",
+  "2": "test running: set by CatMonitorBank1 while it samples (with CatMonState1 bit 5), cleared when CatMonTestLength is reached or the conditions stop the test; FanOutputControl holds the fan after-run timer while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 4",
+  "1": "no instruction sets it by name here; CatMonitorBank1 does not test while it is set"
  },
  "MonStatusCatBank2": {
   "7": "monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 1) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set",
-  "4": "P0432 fault seen (FaultStatusMap); no routine names the bit here"
+  "6": "monitor complete this drive cycle: set by CatMonitorBank2 when a test passes (CatMonRatio2 at or below ObdTid22Limit, or up to ObdTid22LimitAlt after an earlier pass) or, with bit 3, when the failing tests reach CatMonTestsNeeded; while set CatMonitorBank2 does not test again and writes its service $06 status bytes",
+  "4": "P0432 fault seen (FaultStatusMap); no routine names the bit here",
+  "3": "monitor failed this drive cycle: set with bit 6 by CatMonitorBank2 when the failing tests reach CatMonTestsNeeded; while set CatMonitorBank2 does not test again and records the failure in CatMonResult2 bits 3-4",
+  "2": "test running: set by CatMonitorBank2 while it samples (with CatMonState2 bit 5), cleared when CatMonTestLength is reached or the conditions stop the test; FanOutputControl holds the fan after-run timer while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 4",
+  "1": "no instruction sets it by name here; CatMonitorBank2 does not test while it is set"
  },
  "PurgeCellRichFlags": {
   "7": "coolant below PurgeCoolantMin at the purge reset (PurgeCellRichCheck sets and clears it; PurgeVaporLearn clears and reads it; O2CellUpdate reads it)",
@@ -771,7 +779,11 @@
  },
  "MonStatusLdp": {
   "7": "monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 6) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set",
-  "4": "P0442 fault seen (FaultStatusMap); ObdReadiness reads it"
+  "6": "monitor complete this drive cycle: set by LdpMonitor when the test ends sealed (bit 7 cleared) or, with bit 3, failed",
+  "4": "P0442 fault seen (FaultStatusMap); ObdReadiness reads it",
+  "3": "monitor failed this drive cycle: set with bit 6 by LdpMonitor when the stroke time average is in a leak band and the sealed limit was not reached (LdpFlags2); cleared with bit 7 when the test passes; PurgeFlowTest tests it",
+  "2": "test running: set by LdpMonitor when it starts the leak test, cleared by LdpCircuitCheck when the LDP state machine reaches state 9; MonTaskLdp reads it for the plant LDP test",
+  "1": "no instruction sets it by name here; ObdReadiness reads it as the completion of the LDP monitor for the evaporative readiness (ReadinessIncomplete bit 2)"
  },
  "MonStatusPurge": {
   "7": "purge flow monitor not passed yet (cleared on a pass by PurgeFlowTest); monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 4) by ObdRecordFlags at reset and on a code clear; ObdMonitorMain runs the row only while it is set",
@@ -1171,7 +1183,8 @@
  },
  "MonStatusO2Heaters": {
   "7": "monitor enabled and not complete: set from its option bit (ObdMonitorOptionBits row 7, Options0329 bit 1) by ObdRecordFlags at reset and on a code clear; O2HeaterMonitor runs only while it is set; at the end of the test, when O2HeaterFlags2 holds a result in bits 4-7, it is cleared unless MonStatusO2Heater bit 1 (secondary condition group failed) is set",
-  "5": "fault confirmed: set by ObdFaultProcess through the monitor row (row 7) when the heater fault is reported and the freeze frame is taken; while it is set O2StartDelays adds O2ColdTrimHeaterAdder to the O2 start delay (unless Options0325 bit 6), and O2CrossCheck skips with it or bit 4 set"
+  "5": "fault confirmed: set by ObdFaultProcess through the monitor row (row 7) when the heater fault is reported and the freeze frame is taken; while it is set O2StartDelays adds O2ColdTrimHeaterAdder to the O2 start delay (unless Options0325 bit 6), and O2CrossCheck skips with it or bit 4 set",
+  "2": "test running: set by O2HeaterMonitor when its key-off test starts; at the end, when O2HeaterFlags2 holds a result in bits 4-7, the status is stored with this bit cleared, bit 6 (complete) set and bit 3 (failed) set when bits 0-3 of O2HeaterFlags2 are also set"
  },
  "RevLimitFlags": {
   "7": "vehicle speed fuel cut: set by FuelCutControl, with Options0323 bit 3 (clear in both stock calibrations of this family), when EngineRpm is at or above $1174 and VehicleSpeedCoarse at or above $1172; cleared when EngineRpm falls below $1175 or VehicleSpeedCoarse below $1173; FuelModeFlags2 bit 7 goes with it",
@@ -1243,5 +1256,19 @@
  },
  "LdpCycleFlags": {
   "4": "sealed system seen at the last gross stroke check: LdpMonitor sets it when LdpStrokeTime is below LdpSealedStrokeTime (next state $23, LdpWindowStrokeCount cleared) and clears it when it is not (state $25, LdpFlags2 bit 3); in the plant LDP test (LdpFlags3 bit 1) with it set LdpMonitor skips its switch input check at the start and leaves MonStatusPurge alone at a gross leak result"
+ },
+ "CatMonResultFlags": {
+  "7": "bank 1 failed with the upstream sensor switching: set by CatMonitorBank1 (bit 5 cleared) when the failing tests reach CatMonTestsNeeded and CatMonUpSwitches1 is above CatMonUpSwitchesMin; cleared with bit 5 when a test passes; ObdFaultCondition takes the fault entry at $F164 for it (after bits 5 and 4); CatMonitorBank1 copies it into the failed bit (5) of ObdTid21Status; MonitorFlagsClear clears bits 7-4",
+  "6": "bank 2 failed with the upstream sensor switching: as bit 7, by CatMonitorBank2 (CatMonUpSwitches2 above EgrMonResultMin, bit 4 cleared); copied into the failed bit of ObdTid22Status",
+  "5": "bank 1 failed with few upstream switches: set by CatMonitorBank1 instead of bit 7 when CatMonUpSwitches1 is at or below CatMonUpSwitchesMin; cleared with bit 7 when a test passes; ObdFaultCondition takes the fault entry at $F166 for it first; copied into the failed bit of ObdTid15Status",
+  "4": "bank 2 failed with few upstream switches: as bit 5, by CatMonitorBank2 instead of bit 6; ObdFaultCondition takes the fault entry at $F16A for it; copied into the failed bit of ObdTid35Status"
+ },
+ "CatMonState1": {
+  "7": "bank 1 catalyst test armed for this key cycle: set by Reset; CatMonitorBank1 runs only while it is set and clears it when the result is final, CatMonResult1 bit 7 is set or the monitor is not enabled (MonStatusCatBank1 bit 7 clear); CheckPowerDown reads it before it saves CatMonResult1",
+  "6": "never set here: cleared with bits 4 and 5 whenever the test stops (CatMonitorBank1)",
+  "5": "test sampling: set by CatMonitorBank1 when the conditions hold inside the MAP and rpm window (with MonStatusCatBank1 bit 2), cleared when CatMonTestLength is reached or the test stops",
+  "4": "sample timing started: set with bits 3 and 2 once CatMonDelay1 has counted CatMonSampleDelay passes (one main loop in two); while set CatMonitorBank1 counts CatMonTime1 up to CatMonTestLength; cleared when the test stops",
+  "3": "upstream O2 high state of the switch counter: set when O2Scaled1 rises above CatMonUpHigh1 (CatMonUpSwitches1 counts each rise), cleared when it falls below CatMonUpLow1 (ClosedLoop711 plus CatMonUpHighOffset / CatMonUpLowOffset); set when sampling starts (CatMonitorBank1)",
+  "2": "downstream O2 high state of the switch counter: set when O2DownScaled1 rises above CatMonDownHigh (CatMonDownSwitches1 counts each rise), cleared when it falls below CatMonDownLow; set when sampling starts (CatMonitorBank1)"
  }
 }

@@ -6818,7 +6818,7 @@ CondList2ED8:
 CondList2F3D:
         dc.b    $0C                                      ; entries
         dc.b    $00,$BD,$00,$04                          ; MonStatusFuelSysTooRich1 needs clear: bit 2
-        dc.b    $00,$B3,$00,$04                          ; MonStatusCatBank1 needs clear: bit 2
+        dc.b    $00,$B3,$00,$04                          ; MonStatusCatBank1 needs clear: test running: set by CatMonitorBank1 while it samples (with CatMonState1 bit 5), cleared when CatMonTestLength is reached or the conditions stop the test; FanOutputControl holds the fan after-run timer while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 4
         dc.b    $00,$BA,$00,$10                          ; MonStatusMisfire needs clear: misfire fault seen: no instruction sets it here (the records set bits 6, 3 and 0 only); MisfireCount tests it at the first window end of a drive cycle to set bit 0; MonitorFlagsClear clears the byte
         dc.b    $00,$B5,$00,$10                          ; MonStatusO2Resp1 needs clear: P0133 fault seen (FaultStatusMap); no routine names the bit here
         dc.b    $00,$B7,$00,$10                          ; MonStatusO2Heaters needs clear: bit 4
@@ -7887,7 +7887,7 @@ BitCollectMaps:
         dc.b    $00,$00,$00,$08                          ; unused
         dc.b    $00,$B8,$02,$04                          ; out bit 2 <- MonStatusPurge & $02 (ObdReadiness reads it (05293190AC: read by ObdReadiness and PurgeFlowTest))
         dc.b    $00,$00,$00,$02                          ; unused
-        dc.b    $00,$B3,$02,$01                          ; out bit 0 <- MonStatusCatBank1 & $02 (bit 1)
+        dc.b    $00,$B3,$02,$01                          ; out bit 0 <- MonStatusCatBank1 & $02 (no instruction sets it by name here; CatMonitorBank1 does not test while it is set)
 ; map 10 ($428E): used by DiagStatusBits
         dc.b    $02,$5D,$01,$80                          ; out bit 7 <- MisfireFlags4 & $01 (bit 0)
         dc.b    $03,$E1,$08,$40                          ; out bit 6 <- PurgeLearnFlags & $08 (purge vapour learning step state (PurgeVaporLearn))
@@ -19975,7 +19975,7 @@ L0CEF0:
 L0CEF4:
         BSET    >CatMonState2,Z,#$80                     ; bit 7: bank 2 catalyst test armed for this key cycle: set by Reset when Options031E bit 6 (second upstream O2 channel) is set; CatMonitorBank2 runs only while it is set and clears it when the result is final, the option gate is off or the monitor is not enabled; CheckPowerDown reads it before it saves CatMonResult2
 L0CEF8:
-        BSET    >CatMonState1,Z,#$80
+        BSET    >CatMonState1,Z,#$80                     ; bit 7: bank 1 catalyst test armed for this key cycle: set by Reset; CatMonitorBank1 runs only while it is set and clears it when the result is final, CatMonResult1 bit 7 is set or the monitor is not enabled (MonStatusCatBank1 bit 7 clear); CheckPowerDown reads it before it saves CatMonResult1
         LDD     #$0097
         JSR     EepromReadByte
         CMPA    #$4A
@@ -20552,7 +20552,7 @@ L0D5F2:
         BCS     L0D602
         CLR     <EngineOffTime,Z
 L0D602:
-        BRCLR   >CatMonState1,Z,#$80,L0D61A
+        BRCLR   >CatMonState1,Z,#$80,L0D61A              ; bit 7: bank 1 catalyst test armed for this key cycle: set by Reset; CatMonitorBank1 runs only while it is set and clears it when the result is final, CatMonResult1 bit 7 is set or the monitor is not enabled (MonStatusCatBank1 bit 7 clear); CheckPowerDown reads it before it saves CatMonResult1
         LDAB    <CatMonResult1,Z
         BITB    #$C0
         BNE     L0D61A
@@ -22808,8 +22808,8 @@ L0EE64:
         CMPA    $0494
         BCC     L0EE96
         BCLR    >FanAfterRunFlags,Z,#$02
-        BRSET   >MonStatusCatBank1,Z,#$04,L0EE96
-        BRSET   >MonStatusCatBank2,Z,#$04,L0EE96
+        BRSET   >MonStatusCatBank1,Z,#$04,L0EE96         ; bit 2: test running: set by CatMonitorBank1 while it samples (with CatMonState1 bit 5), cleared when CatMonTestLength is reached or the conditions stop the test; FanOutputControl holds the fan after-run timer while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 4
+        BRSET   >MonStatusCatBank2,Z,#$04,L0EE96         ; bit 2: test running: set by CatMonitorBank2 while it samples (with CatMonState2 bit 5), cleared when CatMonTestLength is reached or the conditions stop the test; FanOutputControl holds the fan after-run timer while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 4
         BRSET   >MonStatusO2Resp1,Z,#$04,L0EE96          ; bit 2: test running: set by O2ResponseMonitorBank1 (through its parameter block at $1ADA8) while its sampling conditions hold and cleared when they do not; ObdClearRecordBits clears it; FanOutputControl holds the fan after-run timer while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 2
         BRSET   >MonStatusO2Resp2,Z,#$04,L0EE96          ; bit 2: test running: set by O2ResponseMonitorBank2 (through its parameter block at $1ADE4) while its sampling conditions hold and cleared when they do not; ObdClearRecordBits clears it; FanOutputControl holds the fan after-run timer while it is set; ObdMonitorBits ORs it into MonStatusBits1 bit 2
 L0EE86:
