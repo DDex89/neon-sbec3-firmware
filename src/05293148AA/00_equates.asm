@@ -119,6 +119,7 @@ SparkFlags       equ $0024        ; $F8024
 ThrottleState    equ $0025        ; $F8025
 ;                 bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
 ;                 bit 6: wide-open throttle (ThrottleInputs sets and clears it); read by the fuel, spark, idle, EGR, purge and O2 code
+;                 bit 5: set by ThrottleInputs when the throttle closes (bit 7 going clear, dashpot start) unless AcFlags bit 4 is set; no instruction reads or clears it here
 ;                 bit 4: closed position stepped to a new minimum, probably (ThrottleInputs; set at reset)
 ;                 bit 3: closed position taken from the calibration default, probably (ThrottleInputs)
 ;                 bit 1: set by SCI diagnostic command $14 (DiagCmd14), cleared by IdleRpmTarget or another request; probably a test hold of idle and spark
@@ -456,6 +457,7 @@ DiagStatusFlags  equ $0110        ; $F8110
 ;                 bit 1: current OBD monitor descriptor condition list at +$0C failed when evaluated (ObdMonitorMain)
 ;                 bit 0: current OBD monitor descriptor condition list at +$0A failed (ObdMonitorMain)
 MisfireRecordD9  equ $0111        ; $F8111
+;                 bit 7: warm-up cycle already counted on this key cycle: with a misfire freeze frame kept (FreezeFrameFault) and no MIL request, MisfireFaultRecord adds one to the count in bits 6-0 and sets this bit once the coolant is above StartCoolantTemp2 + $16 and above $C7; at a count of 40 ($28) it clears the freeze frame; a MIL request sets the byte to $80; cleared by ObdResetInit, the whole byte by ObdClearCodes
 TransBusFaultCode equ $0112        ; $F8112
 Nv187            equ $011C        ; $F811C
 Nv189            equ $011E        ; $F811E
@@ -706,6 +708,8 @@ IdleFlags        equ $0184        ; $F8184
 ;                 bit 6: set and cleared by IdleRpmTarget, read by idle, closed-loop trim and purge test; meaning not settled
 ;                 bit 5: gear-engagement idle step started (IdleTargetControl)
 ;                 bit 4: idle air target set from the coolant branch of IdleTargetControl, probably; read by IacLearn
+;                 bit 3: A/C-on idle step while coasting: IdleTargetControl starts it, once Count3s has passed IacStartTimeMin, with IdleFlags3 bit 4 waiting, IdleAcFlags bit 7 clear, bit 7 set (coast) and the A/C on (AcFlags bit 7 clear; after IdleTargetB02 has counted 5 passes), unless IacKickTimer, IdleFlags3 bit 3, IdleFlags2 bit 7, ShiftIdleDelay, DriveFlags bit 7 or IacAccelTimer hold it; its first pass calls IacShiftKick with 0, the next with $00FF (IdleFlags5 bit 7, IacGearSteps from IacGearStepCount); cleared with IdleFlags8 bit 1 and IdleFlags5 bit 7 once IacPosition reaches IacTarget (MisfireFlags4 bit 6 set), and when the idle step state is reset; while it is set IdleTargetControl runs only this step
+;                 bit 2: A/C-off idle step while coasting: started like bit 3 with the A/C off (AcFlags bit 7 set), if AcSensor is at or above AcPressureHighCut, SegmentRpm is below IacLowRpm or IacGearSteps is 0 (otherwise only IdleFlags8 bit 1 is set); its first pass calls IacShiftKick with $FF00 (IdleFlags8 bit 1), the next with $FFFF (IdleFlags5 bit 5; AcFlags bit 5 follows AcFlags bit 7); cleared with IdleFlags8 bit 1 and IdleFlags5 bit 5 once IacPosition reaches IacTarget (MisfireFlags4 bit 6 set), and with bit 3
 ;                 bit 1: shift idle step applied (IacShiftStepApply)
 ;                 bit 0: idle rpm loop hold timer started (IdleRpmLoop)
 IdleFlags5       equ $0185        ; $F8185
@@ -763,6 +767,8 @@ IdleFlags8       equ $018A        ; $F818A
 IdleAcFlags      equ $018B        ; $F818B
 ;                 bit 7: A/C idle step active (IdleTargetControl); AcClutchControl reads it
 ;                 bit 6: set with bit 7 when the A/C idle step starts
+;                 bit 5: never set here: IdleTargetControl clears it with bit 7 (BCLR #$A0) when the A/C idle state ends
+;                 bit 4: A/C cut wanted (AcCutLogic): cleared at the start of each pass, then set for hot coolant (CoolantTemp at or above $050C, held down to $050D with AcPressureFlags bit 3), while AcWotCutTimer runs (throttle at or above AcWotCutThrottle below vehicle speed $051F) or while AcLaunchCutTimer runs (EngineRpm below $0519, throttle above AcLaunchCutThrottle, VehicleSpeed below $051C); the throttle cuts need CoolantTemp above $0517 or bit 2 set and no A/C fault (FaultSet02 bits 7-6, SensorFaultFlags bit 4, FaultSet05 bit 3); it stays clear without A/C (EquipmentFlags bit 7 clear); while it is set AcCutLogic starts the cut (bits 2 and 0) unless AcFlags bit 7 is set
 ;                 bit 3: A/C state bit cleared by IdleTargetControl and AcCutLogic
 ;                 bit 2: A/C idle state bit (IdleTargetControl, AcCutLogic)
 ;                 bit 1: A/C idle state bit (IdleTargetControl, AcCutLogic)
@@ -837,6 +843,9 @@ SpeedCtlState    equ $01D7        ; $F81D7
 ;                 bit 7: speed control off: not engaged or cancelled (set at reset and on cancel)
 ;                 bit 5: set at reset, on cancel and on engage; meaning not settled
 ;                 bit 4: coast hold, probably (after SpeedCtlCoastHoldTime)
+;                 bit 3: accelerate mode (with SpeedCtlState2 bit 3): set once SpeedCtlHoldCount passes the accel hold time ($262B) with the accel/resume switch held (bit 1); SpeedCtlResumeSpeed then becomes VehicleSpeed plus $262C, and the speed error uses SpeedCtlResumeSpeed while bit 4 or 3 is set; when the switch is released with SpeedCtlHoldCount above $5D the set speed becomes VehicleSpeed (SpeedCtlCancelStep pulse), otherwise only bit 3 and SpeedCtlState2 bit 3 are cleared; also cleared by a set from the set switch and on cancel; CcdTransmit reads it
+;                 bit 2: set with bit 1 (see bit 1); while bit 2 or bit 3 is set the servo step reads SpeedCtlErrorGain with a quarter of its input; cleared when the vehicle is faster than the target speed, when that input is below SpeedCtlOverspeedBand, at the end of the accelerate mode (with bit 3), by a set from the set switch and on cancel
+;                 bit 1: accel/resume switch held: set (with bit 2) on the first SpeedCtlControl pass that sees SwitchInputs2 bit 3 while the set switch input (SwitchInputs2 bit 2) is set and bits 0 and 5 are clear; while it is set the hold goes to the accelerate branch (see bit 3); cleared when SwitchInputs2 bit 3 goes clear, by a set from the set switch and on cancel
 ;                 bit 0: set or resume engaged, probably
 SpeedCtlState2   equ $01D8        ; $F81D8
 ;                 bit 3: speed control accelerate hold reached (SpeedCtlAccelHoldTime)
@@ -844,6 +853,10 @@ SpeedCtlState2   equ $01D8        ; $F81D8
 ;                 bit 1: speed control servo step state (SpeedCtlControl)
 ;                 bit 0: vacuum at or above SpeedCtlVacuumMin (SpeedCtlControl)
 SpeedCtlNibble   equ $01D9        ; $F81D9
+;                 bit 3: high bit of the step value in bits 3-0 (see bit 0)
+;                 bit 2: bit of the step value in bits 3-0 (see bit 0)
+;                 bit 1: bit of the step value in bits 3-0 (see bit 0)
+;                 bit 0: low bit of the 4-bit step value in bits 3-0: SpeedCtlControl clears it at the start of each pass and stores (Nibble402Add) the number of the first enable check that failed: $C speed control fault (FaultSet0B bits 7-6), 1 VehicleSpeed below $265A, 2 EngineRpm at or above SpeedCtlRpmMax, 3 brake (SwitchInputs bit 0), $D SwitchInputs2 bit 0, 4 bus state or SwitchInputs2 bit 5 clear (Options0324 bit 3 clear), 5 rpm/speed ratio outside SpeedCtlRatioMin to SpeedCtlRatioMax (Options0324 bit 3 set), 6 the rpm jump timer, 7 FaultSet00 bit 7 or SpeedCtlFlags bit 1, $F FaultSet0B bit 2, $E SensorFaultFlags bit 4, and 8 when all pass; with the switch off (SwitchInputs2 bit 4) it stays 0. While speed control is on (SpeedCtlState bit 7 clear) a failed check copies the step into bits 7-4 too (times $11) before the cancel
 SpeedCtl404      equ $01DA        ; $F81DA
 SpeedCtlFlags2   equ $01DB        ; $F81DB
 ;                 bit 6: speed control cancel output driven (SpeedCtlCancelMonitor, IoCtl12 bit 7)
@@ -855,6 +868,7 @@ SpeedCtlFlags2   equ $01DB        ; $F81DB
 ;                 bit 0: not used in family C: no instruction sets, clears or tests it (in 05293190AC: speed control just cancelled (set on cancel, cleared on the next engage) (SpeedCtlControl))
 SpeedCtlSetSpeed equ $01DC        ; $F81DC
 SpeedCtlTimer2   equ $01DD        ; $F81DD
+;                 bit 7: SpeedCtlTimer2 counts SpeedCtlControl passes (it stops at $FF) while the set switch input SwitchInputs2 bit 2 is clear and is cleared while that input is set; on cancel it is loaded with $80, so bit 7 stops a new set (SpeedCtlState bits 5 and 0) until the input has been set again; also loaded with $80 when SwitchInputs2 bit 1 is pressed while engaged (SpeedCtlState bit 5 set, bits 1-0 cleared, SpeedCtlFlags2 bit 5)
 SpeedCtlResumeSpeed equ $01DE        ; $F81DE
 SpeedCtlTimer    equ $01DF        ; $F81DF
 SpeedCtlCancelTimer equ $01E0        ; $F81E0
@@ -1322,7 +1336,14 @@ MisfireFlags5    equ $02C6        ; $F82C6
 ;                 bit 0: SegmentRpm above the misfire rpm limit: hold (MisfireTransient)
 MisfireFlags4    equ $02C7        ; $F82C7
 ;                 bit 6: set by IdleTargetControl at the end of a gear idle step; read by MisfireDeviation
+;                 bit 5: deviation curve in use: set by MisfireDevCalc when MisfireOptions bit 3 is set, cleared otherwise; with it MisfireDeviation counts MisfireEventCount
+;                 bit 4: set by EventCorrections while bit 3 is set and the misfire conditions hold (MisfireFlags2 bit 0 clear), cleared otherwise; MisfireDeviation then lets MisfireFilter decay instead of loading MisfireFilterSlow, and PurgeVaporLearn skips its learning pass
+;                 bit 3: set by MisfireDeviation each pass it evaluates the segment deviation; cleared when a misfire record starts and, with bit 1 set, when the deviation stays within MisfireRpmDevLimit; read by EventCorrections (bit 4)
+;                 bit 2: set by MisfireDevCalc from its deviation curve check (two places); with bits 1 and 2 set, a deviation above MisfireRpmDevLimit starts a misfire record (MisfireFlags bit 6, MonStatusMisfire); MisfireReset clears the byte
+;                 bit 1: set by MisfireDeviation once MisfireEventCount passes MisfireEventCountMax, cleared with the segment start values; with it MisfireDeviation arms MisfireFlags bit 7 and can start a misfire record; MisfireTransient takes MisfireHoldDefault instead of MisfireHoldRpmValue while it is set (in the plant test, ClosedLoopMonFlags bit 6)
+;                 bit 0: misfire window evaluated: MisfireMonitorEvent sets it after running MisfireThreshold and MisfireCount when MisfireEvents is not $FF and neither MisfireNoiseTimer nor MisfireHold is running, and clears it otherwise; no instruction reads it by name here
 MisfireWork628   equ $02C8        ; $F82C8
+;                 bit 7: new misfire threshold stored: set by MisfireThreshold when it stores MisfireThreshold5E4; MisfireNoiseCalc then skips taking the next MisfireRef value and clears it; MisfireThreshold also ORs MisfireThreshold4F1 into the low bits; the whole byte is cleared by MisfireCount and MisfireReset
 MisfireHold      equ $02C9        ; $F82C9
 MisfireBaroWeight equ $02CA        ; $F82CA
 MisfireNoiseTimer equ $02CB        ; $F82CB

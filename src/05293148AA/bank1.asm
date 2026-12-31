@@ -422,14 +422,14 @@ AcCutLogic:
         CMPB    #$14
         LBEQ    L106DC
         BRSET   <EquipmentFlags,Z,#$80,L10470            ; bit 7: A/C fitted (EquipmentDetect)
-        BCLR    >IdleAcFlags,Z,#$10
+        BCLR    >IdleAcFlags,Z,#$10                      ; bit 4: A/C cut wanted (AcCutLogic): cleared at the start of each pass, then set for hot coolant (CoolantTemp at or above $050C, held down to $050D with AcPressureFlags bit 3), while AcWotCutTimer runs (throttle at or above AcWotCutThrottle below vehicle speed $051F) or while AcLaunchCutTimer runs (EngineRpm below $0519, throttle above AcLaunchCutThrottle, VehicleSpeed below $051C); the throttle cuts need CoolantTemp above $0517 or bit 2 set and no A/C fault (FaultSet02 bits 7-6, SensorFaultFlags bit 4, FaultSet05 bit 3); it stays clear without A/C (EquipmentFlags bit 7 clear); while it is set AcCutLogic starts the cut (bits 2 and 0) unless AcFlags bit 7 is set
         BCLR    >IdleAcFlags,Z,#$04                      ; bit 2: A/C idle state bit (IdleTargetControl, AcCutLogic)
         BCLR    >IdleAcFlags,Z,#$01                      ; bit 0: A/C idle state bit (IdleTargetControl, AcCutLogic)
         BCLR    >IdleAcFlags,Z,#$02                      ; bit 1: A/C idle state bit (IdleTargetControl, AcCutLogic)
         BCLR    >IdleAcFlags,Z,#$08                      ; bit 3: A/C state bit cleared by IdleTargetControl and AcCutLogic
         LBRA    L10634
 L10470:
-        BCLR    >IdleAcFlags,Z,#$10
+        BCLR    >IdleAcFlags,Z,#$10                      ; bit 4: A/C cut wanted (AcCutLogic): cleared at the start of each pass, then set for hot coolant (CoolantTemp at or above $050C, held down to $050D with AcPressureFlags bit 3), while AcWotCutTimer runs (throttle at or above AcWotCutThrottle below vehicle speed $051F) or while AcLaunchCutTimer runs (EngineRpm below $0519, throttle above AcLaunchCutThrottle, VehicleSpeed below $051C); the throttle cuts need CoolantTemp above $0517 or bit 2 set and no A/C fault (FaultSet02 bits 7-6, SensorFaultFlags bit 4, FaultSet05 bit 3); it stays clear without A/C (EquipmentFlags bit 7 clear); while it is set AcCutLogic starts the cut (bits 2 and 0) unless AcFlags bit 7 is set
         LDAA    <CoolantTemp,Z
         CMPA    $050C
         LBCC    L1049C
@@ -437,12 +437,12 @@ L10470:
         CMPA    $050D
         BHI     L1049C
         BCLR    >AcPressureFlags,Z,#$08                  ; bit 3: A/C cut for coolant temperature (off below AcCutCoolantOff) (AcCutLogic)
-        BCLR    >IdleAcFlags,Z,#$10
+        BCLR    >IdleAcFlags,Z,#$10                      ; bit 4: A/C cut wanted (AcCutLogic): cleared at the start of each pass, then set for hot coolant (CoolantTemp at or above $050C, held down to $050D with AcPressureFlags bit 3), while AcWotCutTimer runs (throttle at or above AcWotCutThrottle below vehicle speed $051F) or while AcLaunchCutTimer runs (EngineRpm below $0519, throttle above AcLaunchCutThrottle, VehicleSpeed below $051C); the throttle cuts need CoolantTemp above $0517 or bit 2 set and no A/C fault (FaultSet02 bits 7-6, SensorFaultFlags bit 4, FaultSet05 bit 3); it stays clear without A/C (EquipmentFlags bit 7 clear); while it is set AcCutLogic starts the cut (bits 2 and 0) unless AcFlags bit 7 is set
         LDAA    $04C0
         STAA    >Unread06E1,Z
         BRA     L104A8
 L1049C:
-        BSET    >IdleAcFlags,Z,#$10
+        BSET    >IdleAcFlags,Z,#$10                      ; bit 4: A/C cut wanted (AcCutLogic): cleared at the start of each pass, then set for hot coolant (CoolantTemp at or above $050C, held down to $050D with AcPressureFlags bit 3), while AcWotCutTimer runs (throttle at or above AcWotCutThrottle below vehicle speed $051F) or while AcLaunchCutTimer runs (EngineRpm below $0519, throttle above AcLaunchCutThrottle, VehicleSpeed below $051C); the throttle cuts need CoolantTemp above $0517 or bit 2 set and no A/C fault (FaultSet02 bits 7-6, SensorFaultFlags bit 4, FaultSet05 bit 3); it stays clear without A/C (EquipmentFlags bit 7 clear); while it is set AcCutLogic starts the cut (bits 2 and 0) unless AcFlags bit 7 is set
         BSET    >AcPressureFlags,Z,#$08                  ; bit 3: A/C cut for coolant temperature (off below AcCutCoolantOff) (AcCutLogic)
         LBRA    L105BA
 L104A8:
@@ -481,14 +481,14 @@ L104F2:
 L10514:
         LDAA    >AcWotCutTimer,Z
         BNE     L10522
-        BCLR    >IdleAcFlags,Z,#$10
+        BCLR    >IdleAcFlags,Z,#$10                      ; bit 4: A/C cut wanted (AcCutLogic): cleared at the start of each pass, then set for hot coolant (CoolantTemp at or above $050C, held down to $050D with AcPressureFlags bit 3), while AcWotCutTimer runs (throttle at or above AcWotCutThrottle below vehicle speed $051F) or while AcLaunchCutTimer runs (EngineRpm below $0519, throttle above AcLaunchCutThrottle, VehicleSpeed below $051C); the throttle cuts need CoolantTemp above $0517 or bit 2 set and no A/C fault (FaultSet02 bits 7-6, SensorFaultFlags bit 4, FaultSet05 bit 3); it stays clear without A/C (EquipmentFlags bit 7 clear); while it is set AcCutLogic starts the cut (bits 2 and 0) unless AcFlags bit 7 is set
         LBRA    L105BA
 L10522:
         BRCLR   >MainLoopPhaseMask,Z,#$20,L1052E         ; bit 5: one pass in 64 (about 803 ms)
         DECA
         STAA    >AcWotCutTimer,Z
 L1052E:
-        BSET    >IdleAcFlags,Z,#$10
+        BSET    >IdleAcFlags,Z,#$10                      ; bit 4: A/C cut wanted (AcCutLogic): cleared at the start of each pass, then set for hot coolant (CoolantTemp at or above $050C, held down to $050D with AcPressureFlags bit 3), while AcWotCutTimer runs (throttle at or above AcWotCutThrottle below vehicle speed $051F) or while AcLaunchCutTimer runs (EngineRpm below $0519, throttle above AcLaunchCutThrottle, VehicleSpeed below $051C); the throttle cuts need CoolantTemp above $0517 or bit 2 set and no A/C fault (FaultSet02 bits 7-6, SensorFaultFlags bit 4, FaultSet05 bit 3); it stays clear without A/C (EquipmentFlags bit 7 clear); while it is set AcCutLogic starts the cut (bits 2 and 0) unless AcFlags bit 7 is set
         LBRA    L105BA
 L10536:
         BCLR    >AcPressureFlags,Z,#$80                  ; bit 7: A/C cut state (AcCutLogic): WOT or coolant cut
@@ -527,17 +527,17 @@ L10592:
 L1059C:
         LDAA    >AcLaunchCutTimer,Z
         BNE     L105A8
-        BCLR    >IdleAcFlags,Z,#$10
+        BCLR    >IdleAcFlags,Z,#$10                      ; bit 4: A/C cut wanted (AcCutLogic): cleared at the start of each pass, then set for hot coolant (CoolantTemp at or above $050C, held down to $050D with AcPressureFlags bit 3), while AcWotCutTimer runs (throttle at or above AcWotCutThrottle below vehicle speed $051F) or while AcLaunchCutTimer runs (EngineRpm below $0519, throttle above AcLaunchCutThrottle, VehicleSpeed below $051C); the throttle cuts need CoolantTemp above $0517 or bit 2 set and no A/C fault (FaultSet02 bits 7-6, SensorFaultFlags bit 4, FaultSet05 bit 3); it stays clear without A/C (EquipmentFlags bit 7 clear); while it is set AcCutLogic starts the cut (bits 2 and 0) unless AcFlags bit 7 is set
         BRA     L105BA
 L105A8:
         BRCLR   >MainLoopPhaseMask,Z,#$20,L105B4         ; bit 5: one pass in 64 (about 803 ms)
         DECA
         STAA    >AcLaunchCutTimer,Z
 L105B4:
-        BSET    >IdleAcFlags,Z,#$10
+        BSET    >IdleAcFlags,Z,#$10                      ; bit 4: A/C cut wanted (AcCutLogic): cleared at the start of each pass, then set for hot coolant (CoolantTemp at or above $050C, held down to $050D with AcPressureFlags bit 3), while AcWotCutTimer runs (throttle at or above AcWotCutThrottle below vehicle speed $051F) or while AcLaunchCutTimer runs (EngineRpm below $0519, throttle above AcLaunchCutThrottle, VehicleSpeed below $051C); the throttle cuts need CoolantTemp above $0517 or bit 2 set and no A/C fault (FaultSet02 bits 7-6, SensorFaultFlags bit 4, FaultSet05 bit 3); it stays clear without A/C (EquipmentFlags bit 7 clear); while it is set AcCutLogic starts the cut (bits 2 and 0) unless AcFlags bit 7 is set
         BRA     L105BA
 L105BA:
-        BRSET   >IdleAcFlags,Z,#$10,L10602
+        BRSET   >IdleAcFlags,Z,#$10,L10602               ; bit 4: A/C cut wanted (AcCutLogic): cleared at the start of each pass, then set for hot coolant (CoolantTemp at or above $050C, held down to $050D with AcPressureFlags bit 3), while AcWotCutTimer runs (throttle at or above AcWotCutThrottle below vehicle speed $051F) or while AcLaunchCutTimer runs (EngineRpm below $0519, throttle above AcLaunchCutThrottle, VehicleSpeed below $051C); the throttle cuts need CoolantTemp above $0517 or bit 2 set and no A/C fault (FaultSet02 bits 7-6, SensorFaultFlags bit 4, FaultSet05 bit 3); it stays clear without A/C (EquipmentFlags bit 7 clear); while it is set AcCutLogic starts the cut (bits 2 and 0) unless AcFlags bit 7 is set
         BRSET   >IdleAcFlags,Z,#$04,L105D6               ; bit 2: A/C idle state bit (IdleTargetControl, AcCutLogic)
         BCLR    >IdleAcFlags,Z,#$02                      ; bit 1: A/C idle state bit (IdleTargetControl, AcCutLogic)
         BCLR    >IdleAcFlags,Z,#$01                      ; bit 0: A/C idle state bit (IdleTargetControl, AcCutLogic)
@@ -2750,7 +2750,7 @@ CcdTx42SpeedCtl:
         STAA    >CcdTxId,Z
         LDAA    >ThrottleAboveClosed,Z
         LDAB    >SpeedCtlResumeSpeed,Z
-        BRSET   >SpeedCtlState,Z,#$08,L11DC0
+        BRSET   >SpeedCtlState,Z,#$08,L11DC0             ; bit 3: accelerate mode (with SpeedCtlState2 bit 3): set once SpeedCtlHoldCount passes the accel hold time ($262B) with the accel/resume switch held (bit 1); SpeedCtlResumeSpeed then becomes VehicleSpeed plus $262C, and the speed error uses SpeedCtlResumeSpeed while bit 4 or 3 is set; when the switch is released with SpeedCtlHoldCount above $5D the set speed becomes VehicleSpeed (SpeedCtlCancelStep pulse), otherwise only bit 3 and SpeedCtlState2 bit 3 are cleared; also cleared by a set from the set switch and on cancel; CcdTransmit reads it
         LDAB    >SpeedCtlSetSpeed,Z
 L11DC0:
         LSRB
@@ -3435,7 +3435,7 @@ SpeedCtlControl:
         AIS     #$FA
         TSY
         JSR     SpeedCtlSwitchCheck
-        BCLR    >SpeedCtlNibble,Z,#$0F
+        BCLR    >SpeedCtlNibble,Z,#$0F                   ; bit 3: high bit of the step value in bits 3-0 (see bit 0); bit 2: bit of the step value in bits 3-0 (see bit 0); bit 1: bit of the step value in bits 3-0 (see bit 0); bit 0: low bit of the 4-bit step value in bits 3-0: SpeedCtlControl clears it at the start of each pass and stores (Nibble402Add) the number of the first enable check that failed: $C speed control fault (FaultSet0B bits 7-6), 1 VehicleSpeed below $265A, 2 EngineRpm at or above SpeedCtlRpmMax, 3 brake (SwitchInputs bit 0), $D SwitchInputs2 bit 0, 4 bus state or SwitchInputs2 bit 5 clear (Options0324 bit 3 clear), 5 rpm/speed ratio outside SpeedCtlRatioMin to SpeedCtlRatioMax (Options0324 bit 3 set), 6 the rpm jump timer, 7 FaultSet00 bit 7 or SpeedCtlFlags bit 1, $F FaultSet0B bit 2, $E SensorFaultFlags bit 4, and 8 when all pass; with the switch off (SwitchInputs2 bit 4) it stays 0. While speed control is on (SpeedCtlState bit 7 clear) a failed check copies the step into bits 7-4 too (times $11) before the cancel
         BRCLR   >FaultSet0B,Z,#$C0,L123F8                ; bit 7: fault row $57, no P-code; bit 6: fault row $56, no P-code
         LDAB    #$0C
         LBRA    L1248A
@@ -3487,7 +3487,7 @@ L1246A:
         BRA     L124E4
 L1248A:
         JSR     Nibble402Add
-        BRCLR   >SpeedCtlState,Z,#$18,L1249A             ; bit 4: coast hold, probably (after SpeedCtlCoastHoldTime)
+        BRCLR   >SpeedCtlState,Z,#$18,L1249A             ; bit 4: coast hold, probably (after SpeedCtlCoastHoldTime); bit 3: accelerate mode (with SpeedCtlState2 bit 3): set once SpeedCtlHoldCount passes the accel hold time ($262B) with the accel/resume switch held (bit 1); SpeedCtlResumeSpeed then becomes VehicleSpeed plus $262C, and the speed error uses SpeedCtlResumeSpeed while bit 4 or 3 is set; when the switch is released with SpeedCtlHoldCount above $5D the set speed becomes VehicleSpeed (SpeedCtlCancelStep pulse), otherwise only bit 3 and SpeedCtlState2 bit 3 are cleared; also cleared by a set from the set switch and on cancel; CcdTransmit reads it
         LDAA    <VehicleSpeed,Z
         STAA    >SpeedCtlSetSpeed,Z
 L1249A:
@@ -3505,12 +3505,12 @@ L124AE:
         STAB    >SpeedCtlTimer,Z
         STAB    >SpeedCtlErrorPeak,Z
         STAB    >SpeedCtl410,Z
-        BCLR    >SpeedCtlState,Z,#$1F                    ; bit 4: coast hold, probably (after SpeedCtlCoastHoldTime); bit 0: set or resume engaged, probably
+        BCLR    >SpeedCtlState,Z,#$1F                    ; bit 4: coast hold, probably (after SpeedCtlCoastHoldTime); bit 3: accelerate mode (with SpeedCtlState2 bit 3): set once SpeedCtlHoldCount passes the accel hold time ($262B) with the accel/resume switch held (bit 1); SpeedCtlResumeSpeed then becomes VehicleSpeed plus $262C, and the speed error uses SpeedCtlResumeSpeed while bit 4 or 3 is set; when the switch is released with SpeedCtlHoldCount above $5D the set speed becomes VehicleSpeed (SpeedCtlCancelStep pulse), otherwise only bit 3 and SpeedCtlState2 bit 3 are cleared; also cleared by a set from the set switch and on cancel; CcdTransmit reads it; bit 2: set with bit 1 (see bit 1); while bit 2 or bit 3 is set the servo step reads SpeedCtlErrorGain with a quarter of its input; cleared when the vehicle is faster than the target speed, when that input is below SpeedCtlOverspeedBand, at the end of the accelerate mode (with bit 3), by a set from the set switch and on cancel; bit 1: accel/resume switch held: set (with bit 2) on the first SpeedCtlControl pass that sees SwitchInputs2 bit 3 while the set switch input (SwitchInputs2 bit 2) is set and bits 0 and 5 are clear; while it is set the hold goes to the accelerate branch (see bit 3); cleared when SwitchInputs2 bit 3 goes clear, by a set from the set switch and on cancel; bit 0: set or resume engaged, probably
         BSET    >SpeedCtlState,Z,#$A0                    ; bit 7: speed control off: not engaged or cancelled (set at reset and on cancel); bit 5: set at reset, on cancel and on engage; meaning not settled
         BCLR    >SpeedCtlState2,Z,#$0F                   ; bit 3: speed control accelerate hold reached (SpeedCtlAccelHoldTime); bit 2: speed control servo step state (SpeedCtlControl); bit 1: speed control servo step state (SpeedCtlControl); bit 0: vacuum at or above SpeedCtlVacuumMin (SpeedCtlControl)
         BCLR    <SpeedCtlFlags,Z,#$04                    ; bit 2: cleared on engage (SpeedCtlControl); read by SpeedCtlShift
         BCLR    >SpeedCtlFlags2,Z,#$20                   ; bit 5: speed control engage requested (SpeedCtlControl)
-        BSET    >SpeedCtlTimer2,Z,#$80
+        BSET    >SpeedCtlTimer2,Z,#$80                   ; bit 7: SpeedCtlTimer2 counts SpeedCtlControl passes (it stops at $FF) while the set switch input SwitchInputs2 bit 2 is clear and is cleared while that input is set; on cancel it is loaded with $80, so bit 7 stops a new set (SpeedCtlState bits 5 and 0) until the input has been set again; also loaded with $80 when SwitchInputs2 bit 1 is pressed while engaged (SpeedCtlState bit 5 set, bits 1-0 cleared, SpeedCtlFlags2 bit 5)
         LBRA    L12704
 L124E4:
         LDAB    #$08
@@ -3520,8 +3520,8 @@ L124E4:
         BRSET   >SpeedCtlState,Z,#$80,L12844             ; bit 7: speed control off: not engaged or cancelled (set at reset and on cancel)
         BSET    >SpeedCtlFlags2,Z,#$20                   ; bit 5: speed control engage requested (SpeedCtlControl)
         BSET    >SpeedCtlState,Z,#$20                    ; bit 5: set at reset, on cancel and on engage; meaning not settled
-        BCLR    >SpeedCtlState,Z,#$03                    ; bit 0: set or resume engaged, probably
-        BSET    >SpeedCtlTimer2,Z,#$80
+        BCLR    >SpeedCtlState,Z,#$03                    ; bit 1: accel/resume switch held: set (with bit 2) on the first SpeedCtlControl pass that sees SwitchInputs2 bit 3 while the set switch input (SwitchInputs2 bit 2) is set and bits 0 and 5 are clear; while it is set the hold goes to the accelerate branch (see bit 3); cleared when SwitchInputs2 bit 3 goes clear, by a set from the set switch and on cancel; bit 0: set or resume engaged, probably
+        BSET    >SpeedCtlTimer2,Z,#$80                   ; bit 7: SpeedCtlTimer2 counts SpeedCtlControl passes (it stops at $FF) while the set switch input SwitchInputs2 bit 2 is clear and is cleared while that input is set; on cancel it is loaded with $80, so bit 7 stops a new set (SpeedCtlState bits 5 and 0) until the input has been set again; also loaded with $80 when SwitchInputs2 bit 1 is pressed while engaged (SpeedCtlState bit 5 set, bits 1-0 cleared, SpeedCtlFlags2 bit 5)
         BRA     L1257C
 L1250E:
         BRCLR   >SpeedCtlFlags2,Z,#$20,L1251C            ; bit 5: speed control engage requested (SpeedCtlControl)
@@ -3536,11 +3536,11 @@ L1251C:
 L1252C:
         STAB    >SpeedCtlTimer2,Z
         BRSET   >SpeedCtlState,Z,#$01,L1255E             ; bit 0: set or resume engaged, probably
-        BRSET   >SpeedCtlTimer2,Z,#$80,L12844
+        BRSET   >SpeedCtlTimer2,Z,#$80,L12844            ; bit 7: SpeedCtlTimer2 counts SpeedCtlControl passes (it stops at $FF) while the set switch input SwitchInputs2 bit 2 is clear and is cleared while that input is set; on cancel it is loaded with $80, so bit 7 stops a new set (SpeedCtlState bits 5 and 0) until the input has been set again; also loaded with $80 when SwitchInputs2 bit 1 is pressed while engaged (SpeedCtlState bit 5 set, bits 1-0 cleared, SpeedCtlFlags2 bit 5)
         CMPB    #$00
         LBLS    L12844
         BSET    >SpeedCtlState,Z,#$21                    ; bit 5: set at reset, on cancel and on engage; meaning not settled; bit 0: set or resume engaged, probably
-        BCLR    >SpeedCtlState,Z,#$0E
+        BCLR    >SpeedCtlState,Z,#$0E                    ; bit 3: accelerate mode (with SpeedCtlState2 bit 3): set once SpeedCtlHoldCount passes the accel hold time ($262B) with the accel/resume switch held (bit 1); SpeedCtlResumeSpeed then becomes VehicleSpeed plus $262C, and the speed error uses SpeedCtlResumeSpeed while bit 4 or 3 is set; when the switch is released with SpeedCtlHoldCount above $5D the set speed becomes VehicleSpeed (SpeedCtlCancelStep pulse), otherwise only bit 3 and SpeedCtlState2 bit 3 are cleared; also cleared by a set from the set switch and on cancel; CcdTransmit reads it; bit 2: set with bit 1 (see bit 1); while bit 2 or bit 3 is set the servo step reads SpeedCtlErrorGain with a quarter of its input; cleared when the vehicle is faster than the target speed, when that input is below SpeedCtlOverspeedBand, at the end of the accelerate mode (with bit 3), by a set from the set switch and on cancel; bit 1: accel/resume switch held: set (with bit 2) on the first SpeedCtlControl pass that sees SwitchInputs2 bit 3 while the set switch input (SwitchInputs2 bit 2) is set and bits 0 and 5 are clear; while it is set the hold goes to the accelerate branch (see bit 3); cleared when SwitchInputs2 bit 3 goes clear, by a set from the set switch and on cancel
         BSET    >SpeedCtlState2,Z,#$04                   ; bit 2: speed control servo step state (SpeedCtlControl)
         BCLR    <SpeedCtlFlags,Z,#$04                    ; bit 2: cleared on engage (SpeedCtlControl); read by SpeedCtlShift
         CLR     >SpeedCtlHoldCount,Z
@@ -3557,7 +3557,7 @@ L12574:
 L1257C:
         BSET    >SpeedCtlState,Z,#$10                    ; bit 4: coast hold, probably (after SpeedCtlCoastHoldTime)
         BCLR    >SpeedCtlState2,Z,#$03                   ; bit 1: speed control servo step state (SpeedCtlControl); bit 0: vacuum at or above SpeedCtlVacuumMin (SpeedCtlControl)
-        BCLR    >SpeedCtlState,Z,#$0E
+        BCLR    >SpeedCtlState,Z,#$0E                    ; bit 3: accelerate mode (with SpeedCtlState2 bit 3): set once SpeedCtlHoldCount passes the accel hold time ($262B) with the accel/resume switch held (bit 1); SpeedCtlResumeSpeed then becomes VehicleSpeed plus $262C, and the speed error uses SpeedCtlResumeSpeed while bit 4 or 3 is set; when the switch is released with SpeedCtlHoldCount above $5D the set speed becomes VehicleSpeed (SpeedCtlCancelStep pulse), otherwise only bit 3 and SpeedCtlState2 bit 3 are cleared; also cleared by a set from the set switch and on cancel; CcdTransmit reads it; bit 2: set with bit 1 (see bit 1); while bit 2 or bit 3 is set the servo step reads SpeedCtlErrorGain with a quarter of its input; cleared when the vehicle is faster than the target speed, when that input is below SpeedCtlOverspeedBand, at the end of the accelerate mode (with bit 3), by a set from the set switch and on cancel; bit 1: accel/resume switch held: set (with bit 2) on the first SpeedCtlControl pass that sees SwitchInputs2 bit 3 while the set switch input (SwitchInputs2 bit 2) is set and bits 0 and 5 are clear; while it is set the hold goes to the accelerate branch (see bit 3); cleared when SwitchInputs2 bit 3 goes clear, by a set from the set switch and on cancel
         BSET    >SpeedCtlState2,Z,#$04                   ; bit 2: speed control servo step state (SpeedCtlControl)
         BCLR    <SpeedCtlFlags,Z,#$04                    ; bit 2: cleared on engage (SpeedCtlControl); read by SpeedCtlShift
         CLR     >SpeedCtlHoldCount,Z
@@ -3636,7 +3636,7 @@ L12642:
         DECB
 L12656:
         STAB    >SpeedCtlHoldCount,Z
-        BRCLR   >SpeedCtlState,Z,#$02,L12664
+        BRCLR   >SpeedCtlState,Z,#$02,L12664             ; bit 1: accel/resume switch held: set (with bit 2) on the first SpeedCtlControl pass that sees SwitchInputs2 bit 3 while the set switch input (SwitchInputs2 bit 2) is set and bits 0 and 5 are clear; while it is set the hold goes to the accelerate branch (see bit 3); cleared when SwitchInputs2 bit 3 goes clear, by a set from the set switch and on cancel
         LBRA    L1273E
 L12664:
         BRSET   >SpeedCtlState,Z,#$20,L1281C             ; bit 5: set at reset, on cancel and on engage; meaning not settled
@@ -3644,7 +3644,7 @@ L12664:
         BHI     L12672
         LBRA    L12844
 L12672:
-        BSET    >SpeedCtlState,Z,#$06
+        BSET    >SpeedCtlState,Z,#$06                    ; bit 2: set with bit 1 (see bit 1); while bit 2 or bit 3 is set the servo step reads SpeedCtlErrorGain with a quarter of its input; cleared when the vehicle is faster than the target speed, when that input is below SpeedCtlOverspeedBand, at the end of the accelerate mode (with bit 3), by a set from the set switch and on cancel; bit 1: accel/resume switch held: set (with bit 2) on the first SpeedCtlControl pass that sees SwitchInputs2 bit 3 while the set switch input (SwitchInputs2 bit 2) is set and bits 0 and 5 are clear; while it is set the hold goes to the accelerate branch (see bit 3); cleared when SwitchInputs2 bit 3 goes clear, by a set from the set switch and on cancel
         BSET    >SpeedCtlState2,Z,#$04                   ; bit 2: speed control servo step state (SpeedCtlControl)
         CLR     >SpeedCtlTimer,Z
         BRCLR   >SpeedCtlState,Z,#$80,L126CC             ; bit 7: speed control off: not engaged or cancelled (set at reset and on cancel)
@@ -3722,10 +3722,10 @@ L12732:
         LBRA    L12844
 L1273E:
         BRSET   >SpeedCtlState,Z,#$20,L12844             ; bit 5: set at reset, on cancel and on engage; meaning not settled
-        BRSET   >SpeedCtlState,Z,#$08,L12768
+        BRSET   >SpeedCtlState,Z,#$08,L12768             ; bit 3: accelerate mode (with SpeedCtlState2 bit 3): set once SpeedCtlHoldCount passes the accel hold time ($262B) with the accel/resume switch held (bit 1); SpeedCtlResumeSpeed then becomes VehicleSpeed plus $262C, and the speed error uses SpeedCtlResumeSpeed while bit 4 or 3 is set; when the switch is released with SpeedCtlHoldCount above $5D the set speed becomes VehicleSpeed (SpeedCtlCancelStep pulse), otherwise only bit 3 and SpeedCtlState2 bit 3 are cleared; also cleared by a set from the set switch and on cancel; CcdTransmit reads it
         CMPB    $262B
         LBLS    L12844
-        BSET    >SpeedCtlState,Z,#$08
+        BSET    >SpeedCtlState,Z,#$08                    ; bit 3: accelerate mode (with SpeedCtlState2 bit 3): set once SpeedCtlHoldCount passes the accel hold time ($262B) with the accel/resume switch held (bit 1); SpeedCtlResumeSpeed then becomes VehicleSpeed plus $262C, and the speed error uses SpeedCtlResumeSpeed while bit 4 or 3 is set; when the switch is released with SpeedCtlHoldCount above $5D the set speed becomes VehicleSpeed (SpeedCtlCancelStep pulse), otherwise only bit 3 and SpeedCtlState2 bit 3 are cleared; also cleared by a set from the set switch and on cancel; CcdTransmit reads it
         BSET    >SpeedCtlState2,Z,#$08                   ; bit 3: speed control accelerate hold reached (SpeedCtlAccelHoldTime)
         LDAA    <VehicleSpeed,Z
         ADDA    $262C
@@ -3764,18 +3764,18 @@ L127AE:
         STAB    >SpeedCtlResumeSpeed,Z
         LBRA    L12844
 L127B6:
-        BCLR    >SpeedCtlState,Z,#$02
+        BCLR    >SpeedCtlState,Z,#$02                    ; bit 1: accel/resume switch held: set (with bit 2) on the first SpeedCtlControl pass that sees SwitchInputs2 bit 3 while the set switch input (SwitchInputs2 bit 2) is set and bits 0 and 5 are clear; while it is set the hold goes to the accelerate branch (see bit 3); cleared when SwitchInputs2 bit 3 goes clear, by a set from the set switch and on cancel
         BRSET   >SpeedCtlState,Z,#$80,L127C0             ; bit 7: speed control off: not engaged or cancelled (set at reset and on cancel)
 L127C0:
         LDAA    >SpeedCtlSetSpeed,Z
         BEQ     L127CA
         BCLR    >SpeedCtlState,Z,#$20                    ; bit 5: set at reset, on cancel and on engage; meaning not settled
 L127CA:
-        BRCLR   >SpeedCtlState,Z,#$08,L1281C
+        BRCLR   >SpeedCtlState,Z,#$08,L1281C             ; bit 3: accelerate mode (with SpeedCtlState2 bit 3): set once SpeedCtlHoldCount passes the accel hold time ($262B) with the accel/resume switch held (bit 1); SpeedCtlResumeSpeed then becomes VehicleSpeed plus $262C, and the speed error uses SpeedCtlResumeSpeed while bit 4 or 3 is set; when the switch is released with SpeedCtlHoldCount above $5D the set speed becomes VehicleSpeed (SpeedCtlCancelStep pulse), otherwise only bit 3 and SpeedCtlState2 bit 3 are cleared; also cleared by a set from the set switch and on cancel; CcdTransmit reads it
         LDAA    >SpeedCtlHoldCount,Z
         CMPA    #$5D
         BHI     L127E6
-        BCLR    >SpeedCtlState,Z,#$08
+        BCLR    >SpeedCtlState,Z,#$08                    ; bit 3: accelerate mode (with SpeedCtlState2 bit 3): set once SpeedCtlHoldCount passes the accel hold time ($262B) with the accel/resume switch held (bit 1); SpeedCtlResumeSpeed then becomes VehicleSpeed plus $262C, and the speed error uses SpeedCtlResumeSpeed while bit 4 or 3 is set; when the switch is released with SpeedCtlHoldCount above $5D the set speed becomes VehicleSpeed (SpeedCtlCancelStep pulse), otherwise only bit 3 and SpeedCtlState2 bit 3 are cleared; also cleared by a set from the set switch and on cancel; CcdTransmit reads it
         BCLR    >SpeedCtlState2,Z,#$08                   ; bit 3: speed control accelerate hold reached (SpeedCtlAccelHoldTime)
         STAB    >SpeedCtlResumeSpeed,Z
         BRA     L1281C
@@ -3792,7 +3792,7 @@ L127F2:
 L127FC:
         LDAA    <VehicleSpeed,Z
         STAA    >SpeedCtlSetSpeed,Z
-        BCLR    >SpeedCtlState,Z,#$0C
+        BCLR    >SpeedCtlState,Z,#$0C                    ; bit 3: accelerate mode (with SpeedCtlState2 bit 3): set once SpeedCtlHoldCount passes the accel hold time ($262B) with the accel/resume switch held (bit 1); SpeedCtlResumeSpeed then becomes VehicleSpeed plus $262C, and the speed error uses SpeedCtlResumeSpeed while bit 4 or 3 is set; when the switch is released with SpeedCtlHoldCount above $5D the set speed becomes VehicleSpeed (SpeedCtlCancelStep pulse), otherwise only bit 3 and SpeedCtlState2 bit 3 are cleared; also cleared by a set from the set switch and on cancel; CcdTransmit reads it; bit 2: set with bit 1 (see bit 1); while bit 2 or bit 3 is set the servo step reads SpeedCtlErrorGain with a quarter of its input; cleared when the vehicle is faster than the target speed, when that input is below SpeedCtlOverspeedBand, at the end of the accelerate mode (with bit 3), by a set from the set switch and on cancel
         BCLR    >SpeedCtlState2,Z,#$08                   ; bit 3: speed control accelerate hold reached (SpeedCtlAccelHoldTime)
         CLR     >SpeedCtlResumeSpeed,Z
         CLR     >SpeedCtlHoldCount,Z
@@ -3821,9 +3821,9 @@ L12844:
         LDAB    #$08
         BRSET   >SpeedCtlState,Z,#$80,L1285E             ; bit 7: speed control off: not engaged or cancelled (set at reset and on cancel)
         LDAB    #$09
-        BRCLR   >SpeedCtlState,Z,#$18,L1285E             ; bit 4: coast hold, probably (after SpeedCtlCoastHoldTime)
+        BRCLR   >SpeedCtlState,Z,#$18,L1285E             ; bit 4: coast hold, probably (after SpeedCtlCoastHoldTime); bit 3: accelerate mode (with SpeedCtlState2 bit 3): set once SpeedCtlHoldCount passes the accel hold time ($262B) with the accel/resume switch held (bit 1); SpeedCtlResumeSpeed then becomes VehicleSpeed plus $262C, and the speed error uses SpeedCtlResumeSpeed while bit 4 or 3 is set; when the switch is released with SpeedCtlHoldCount above $5D the set speed becomes VehicleSpeed (SpeedCtlCancelStep pulse), otherwise only bit 3 and SpeedCtlState2 bit 3 are cleared; also cleared by a set from the set switch and on cancel; CcdTransmit reads it
         LDAB    #$0A
-        BRSET   >SpeedCtlState,Z,#$08,L1285E
+        BRSET   >SpeedCtlState,Z,#$08,L1285E             ; bit 3: accelerate mode (with SpeedCtlState2 bit 3): set once SpeedCtlHoldCount passes the accel hold time ($262B) with the accel/resume switch held (bit 1); SpeedCtlResumeSpeed then becomes VehicleSpeed plus $262C, and the speed error uses SpeedCtlResumeSpeed while bit 4 or 3 is set; when the switch is released with SpeedCtlHoldCount above $5D the set speed becomes VehicleSpeed (SpeedCtlCancelStep pulse), otherwise only bit 3 and SpeedCtlState2 bit 3 are cleared; also cleared by a set from the set switch and on cancel; CcdTransmit reads it
         LDAB    #$0B
 L1285E:
         STAB    >SpeedCtl404,Z
@@ -4000,7 +4000,7 @@ L12A12:
 L12A20:
         CLRB
         LDAA    >SpeedCtlSetSpeed,Z
-        BRCLR   >SpeedCtlState,Z,#$18,L12A30             ; bit 4: coast hold, probably (after SpeedCtlCoastHoldTime)
+        BRCLR   >SpeedCtlState,Z,#$18,L12A30             ; bit 4: coast hold, probably (after SpeedCtlCoastHoldTime); bit 3: accelerate mode (with SpeedCtlState2 bit 3): set once SpeedCtlHoldCount passes the accel hold time ($262B) with the accel/resume switch held (bit 1); SpeedCtlResumeSpeed then becomes VehicleSpeed plus $262C, and the speed error uses SpeedCtlResumeSpeed while bit 4 or 3 is set; when the switch is released with SpeedCtlHoldCount above $5D the set speed becomes VehicleSpeed (SpeedCtlCancelStep pulse), otherwise only bit 3 and SpeedCtlState2 bit 3 are cleared; also cleared by a set from the set switch and on cancel; CcdTransmit reads it
         LDAA    >SpeedCtlResumeSpeed,Z
 L12A30:
         LSRD
@@ -4008,7 +4008,7 @@ L12A30:
         LSRD
         SUBD    >VehicleSpeedRaw,Z
         BCC     L12A9E
-        BCLR    >SpeedCtlState,Z,#$04
+        BCLR    >SpeedCtlState,Z,#$04                    ; bit 2: set with bit 1 (see bit 1); while bit 2 or bit 3 is set the servo step reads SpeedCtlErrorGain with a quarter of its input; cleared when the vehicle is faster than the target speed, when that input is below SpeedCtlOverspeedBand, at the end of the accelerate mode (with bit 3), by a set from the set switch and on cancel
         BCLR    <SpeedCtlFlags,Z,#$04                    ; bit 2: cleared on engage (SpeedCtlControl); read by SpeedCtlShift
         NOP
         LDX     #SpeedCtlOverspeedTermAlt
@@ -4048,7 +4048,7 @@ L12A90:
         JSR     SpeedCtlServoCalc
         LBRA    L12C30
 L12A9E:
-        BRCLR   >SpeedCtlState,Z,#$0C,L12AAC
+        BRCLR   >SpeedCtlState,Z,#$0C,L12AAC             ; bit 3: accelerate mode (with SpeedCtlState2 bit 3): set once SpeedCtlHoldCount passes the accel hold time ($262B) with the accel/resume switch held (bit 1); SpeedCtlResumeSpeed then becomes VehicleSpeed plus $262C, and the speed error uses SpeedCtlResumeSpeed while bit 4 or 3 is set; when the switch is released with SpeedCtlHoldCount above $5D the set speed becomes VehicleSpeed (SpeedCtlCancelStep pulse), otherwise only bit 3 and SpeedCtlState2 bit 3 are cleared; also cleared by a set from the set switch and on cancel; CcdTransmit reads it; bit 2: set with bit 1 (see bit 1); while bit 2 or bit 3 is set the servo step reads SpeedCtlErrorGain with a quarter of its input; cleared when the vehicle is faster than the target speed, when that input is below SpeedCtlOverspeedBand, at the end of the accelerate mode (with bit 3), by a set from the set switch and on cancel
         LDX     #SpeedCtlErrorGain
         LSRD
         LSRD
@@ -4059,7 +4059,7 @@ L12AAC:
 L12AB2:
         CMPB    >SpeedCtlOverspeedBand
         BCC     L12AC0
-        BCLR    >SpeedCtlState,Z,#$04
+        BCLR    >SpeedCtlState,Z,#$04                    ; bit 2: set with bit 1 (see bit 1); while bit 2 or bit 3 is set the servo step reads SpeedCtlErrorGain with a quarter of its input; cleared when the vehicle is faster than the target speed, when that input is below SpeedCtlOverspeedBand, at the end of the accelerate mode (with bit 3), by a set from the set switch and on cancel
         BCLR    <SpeedCtlFlags,Z,#$04                    ; bit 2: cleared on engage (SpeedCtlControl); read by SpeedCtlShift
 L12AC0:
         TBA
@@ -4188,11 +4188,11 @@ L12BCC:
         CMPB    <Scratch1,Z
         BCS     L12C28
         ORAA    >SpeedCtlVentPulseMin
-        BRCLR   >SpeedCtlState,Z,#$08,L12BEE
+        BRCLR   >SpeedCtlState,Z,#$08,L12BEE             ; bit 3: accelerate mode (with SpeedCtlState2 bit 3): set once SpeedCtlHoldCount passes the accel hold time ($262B) with the accel/resume switch held (bit 1); SpeedCtlResumeSpeed then becomes VehicleSpeed plus $262C, and the speed error uses SpeedCtlResumeSpeed while bit 4 or 3 is set; when the switch is released with SpeedCtlHoldCount above $5D the set speed becomes VehicleSpeed (SpeedCtlCancelStep pulse), otherwise only bit 3 and SpeedCtlState2 bit 3 are cleared; also cleared by a set from the set switch and on cancel; CcdTransmit reads it
         ADDA    >SpeedCtlVentPulseAccel
         BRA     L12C28
 L12BEE:
-        BRSET   >SpeedCtlState,Z,#$04,L12C28
+        BRSET   >SpeedCtlState,Z,#$04,L12C28             ; bit 2: set with bit 1 (see bit 1); while bit 2 or bit 3 is set the servo step reads SpeedCtlErrorGain with a quarter of its input; cleared when the vehicle is faster than the target speed, when that input is below SpeedCtlOverspeedBand, at the end of the accelerate mode (with bit 3), by a set from the set switch and on cancel
         STAA    $04,Y
         LDAA    >BusFlags9CE,Z
         BITA    #$1C
@@ -4713,8 +4713,8 @@ SpeedCtlServoCalc:
 L130C4:
         ANDB    #$7F
         LDE     $2674
-        BRSET   >SpeedCtlState,Z,#$02,L130D6
-        BRCLR   >SpeedCtlState,Z,#$08,L130DA
+        BRSET   >SpeedCtlState,Z,#$02,L130D6             ; bit 1: accel/resume switch held: set (with bit 2) on the first SpeedCtlControl pass that sees SwitchInputs2 bit 3 while the set switch input (SwitchInputs2 bit 2) is set and bits 0 and 5 are clear; while it is set the hold goes to the accelerate branch (see bit 3); cleared when SwitchInputs2 bit 3 goes clear, by a set from the set switch and on cancel
+        BRCLR   >SpeedCtlState,Z,#$08,L130DA             ; bit 3: accelerate mode (with SpeedCtlState2 bit 3): set once SpeedCtlHoldCount passes the accel hold time ($262B) with the accel/resume switch held (bit 1); SpeedCtlResumeSpeed then becomes VehicleSpeed plus $262C, and the speed error uses SpeedCtlResumeSpeed while bit 4 or 3 is set; when the switch is released with SpeedCtlHoldCount above $5D the set speed becomes VehicleSpeed (SpeedCtlCancelStep pulse), otherwise only bit 3 and SpeedCtlState2 bit 3 are cleared; also cleared by a set from the set switch and on cancel; CcdTransmit reads it
 L130D6:
         ASLE
         ASLE
@@ -5826,7 +5826,7 @@ L13C4C:
 L13C54:
         BRCLR   <ThrottleState,Z,#$80,L13CBE             ; bit 7: throttle open: above the learned closed position plus a margin (hysteresis when set)
         BRSET   <AcFlags,Z,#$10,L13C60                   ; bit 4: A/C idle bump pending, probably (IdleTargetControl); set at reset
-        BSET    <ThrottleState,Z,#$20
+        BSET    <ThrottleState,Z,#$20                    ; bit 5: set by ThrottleInputs when the throttle closes (bit 7 going clear, dashpot start) unless AcFlags bit 4 is set; no instruction reads or clears it here
 L13C60:
         LDAB    <VehicleSpeed,Z
         CMPB    >IdleRollSpeed
@@ -13171,10 +13171,10 @@ L18AFC:
         BNE     L18B1E
         TST     >MisfireHold,Z
         BNE     L18B1E
-        BSET    >MisfireFlags4,Z,#$01
+        BSET    >MisfireFlags4,Z,#$01                    ; bit 0: misfire window evaluated: MisfireMonitorEvent sets it after running MisfireThreshold and MisfireCount when MisfireEvents is not $FF and neither MisfireNoiseTimer nor MisfireHold is running, and clears it otherwise; no instruction reads it by name here
         BRA     L18B22
 L18B1E:
-        BCLR    >MisfireFlags4,Z,#$01
+        BCLR    >MisfireFlags4,Z,#$01                    ; bit 0: misfire window evaluated: MisfireMonitorEvent sets it after running MisfireThreshold and MisfireCount when MisfireEvents is not $FF and neither MisfireNoiseTimer nor MisfireHold is running, and clears it otherwise; no instruction reads it by name here
 L18B22:
         CLRW    >IoTimer10,Z
         CLR     >Irq2Counter,Z
@@ -13194,7 +13194,7 @@ MisfireDeviation:
         STE     >SegmentTimePair3,Z
         STD     <MisfirePeriod15,Z
         CLRW    >MisfireEventCount,Z
-        BCLR    >MisfireFlags4,Z,#$02
+        BCLR    >MisfireFlags4,Z,#$02                    ; bit 1: set by MisfireDeviation once MisfireEventCount passes MisfireEventCountMax, cleared with the segment start values; with it MisfireDeviation arms MisfireFlags bit 7 and can start a misfire record; MisfireTransient takes MisfireHoldDefault instead of MisfireHoldRpmValue while it is set (in the plant test, ClosedLoopMonFlags bit 6)
         LBRA    L18CA0
 L18B54:
         LDD     <IdleTarget,Z
@@ -13219,7 +13219,7 @@ L18B72:
         STAB    >MisfireFilter,Z
         LBRA    L18CA0
 L18B98:
-        BRSET   >MisfireFlags4,Z,#$10,L18BB2
+        BRSET   >MisfireFlags4,Z,#$10,L18BB2             ; bit 4: set by EventCorrections while bit 3 is set and the misfire conditions hold (MisfireFlags2 bit 0 clear), cleared otherwise; MisfireDeviation then lets MisfireFilter decay instead of loading MisfireFilterSlow, and PurgeVaporLearn skips its learning pass
         LDAB    >MisfireFilterSlow
         CMPB    >MisfireFilter,Z
         LBLS    L18C8A
@@ -13292,18 +13292,18 @@ L18C68:
         LDY     #$80EB
         LDED    >SegmentRpmConst2
         JSR     MisfireDevCalc
-        BRCLR   >MisfireFlags4,Z,#$20,L18C8A
+        BRCLR   >MisfireFlags4,Z,#$20,L18C8A             ; bit 5: deviation curve in use: set by MisfireDevCalc when MisfireOptions bit 3 is set, cleared otherwise; with it MisfireDeviation counts MisfireEventCount
         LDD     <MisfireEventCount,Z
         ADDD    #$01
         BEQ     L18C8A
         STD     <MisfireEventCount,Z
 L18C8A:
-        BSET    >MisfireFlags4,Z,#$08
+        BSET    >MisfireFlags4,Z,#$08                    ; bit 3: set by MisfireDeviation each pass it evaluates the segment deviation; cleared when a misfire record starts and, with bit 1 set, when the deviation stays within MisfireRpmDevLimit; read by EventCorrections (bit 4)
         LDD     <MisfireEventCount,Z
         CPD     >MisfireEventCountMax
         BLS     L18CA0
         BRSET   >FuelModeFlags2,Z,#$80,L18CA0            ; bit 7: byte writes only; read by the event fuel, spark, misfire and purge code
-        BSET    >MisfireFlags4,Z,#$02
+        BSET    >MisfireFlags4,Z,#$02                    ; bit 1: set by MisfireDeviation once MisfireEventCount passes MisfireEventCountMax, cleared with the segment start values; with it MisfireDeviation arms MisfireFlags bit 7 and can start a misfire record; MisfireTransient takes MisfireHoldDefault instead of MisfireHoldRpmValue while it is set (in the plant test, ClosedLoopMonFlags bit 6)
 L18CA0:
         LDD     >MisfireRpmDevLimit
         LDE     >MisfireRpmDev,Z
@@ -13319,17 +13319,17 @@ L18CB8:
         SDE
         BLS     L18CDA
 L18CBC:
-        BRCLR   >MisfireFlags4,Z,#$02,L18D20
-        BRCLR   >MisfireFlags4,Z,#$04,L18D20
-        BCLR    >MisfireFlags4,Z,#$08
+        BRCLR   >MisfireFlags4,Z,#$02,L18D20             ; bit 1: set by MisfireDeviation once MisfireEventCount passes MisfireEventCountMax, cleared with the segment start values; with it MisfireDeviation arms MisfireFlags bit 7 and can start a misfire record; MisfireTransient takes MisfireHoldDefault instead of MisfireHoldRpmValue while it is set (in the plant test, ClosedLoopMonFlags bit 6)
+        BRCLR   >MisfireFlags4,Z,#$04,L18D20             ; bit 2: set by MisfireDevCalc from its deviation curve check (two places); with bits 1 and 2 set, a deviation above MisfireRpmDevLimit starts a misfire record (MisfireFlags bit 6, MonStatusMisfire); MisfireReset clears the byte
+        BCLR    >MisfireFlags4,Z,#$08                    ; bit 3: set by MisfireDeviation each pass it evaluates the segment deviation; cleared when a misfire record starts and, with bit 1 set, when the deviation stays within MisfireRpmDevLimit; read by EventCorrections (bit 4)
         BSET    <MisfireFlags,Z,#$40                     ; bit 6: misfire record active; cleared with the records (MisfireFaultRecord, ObdFaultAging, ObdClearCodes)
         BSET    <MonStatusMisfire,Z,#$49
         LDAB    #$80
         STAB    <MonRecordB4,Z
         BRA     L18D20
 L18CDA:
-        BRCLR   >MisfireFlags4,Z,#$02,L18CE4
-        BCLR    >MisfireFlags4,Z,#$08
+        BRCLR   >MisfireFlags4,Z,#$02,L18CE4             ; bit 1: set by MisfireDeviation once MisfireEventCount passes MisfireEventCountMax, cleared with the segment start values; with it MisfireDeviation arms MisfireFlags bit 7 and can start a misfire record; MisfireTransient takes MisfireHoldDefault instead of MisfireHoldRpmValue while it is set (in the plant test, ClosedLoopMonFlags bit 6)
+        BCLR    >MisfireFlags4,Z,#$08                    ; bit 3: set by MisfireDeviation each pass it evaluates the segment deviation; cleared when a misfire record starts and, with bit 1 set, when the deviation stays within MisfireRpmDevLimit; read by EventCorrections (bit 4)
 L18CE4:
         BRCLR   >MisfireFlags,Z,#$40,L18D10              ; bit 6: misfire record active; cleared with the records (MisfireFaultRecord, ObdFaultAging, ObdClearCodes)
         LDAB    <MonRecordB4,Z
@@ -13353,7 +13353,7 @@ L18D06:
         BRA     L18D20
 L18D10:
         BRSET   >MisfireFlags,Z,#$80,L18D24              ; bit 7: misfire deviation armed (MisfireDeviation, from MisfireFlags4 bit 1)
-        BRCLR   >MisfireFlags4,Z,#$02,L18D20
+        BRCLR   >MisfireFlags4,Z,#$02,L18D20             ; bit 1: set by MisfireDeviation once MisfireEventCount passes MisfireEventCountMax, cleared with the segment start values; with it MisfireDeviation arms MisfireFlags bit 7 and can start a misfire record; MisfireTransient takes MisfireHoldDefault instead of MisfireHoldRpmValue while it is set (in the plant test, ClosedLoopMonFlags bit 6)
         BSET    <MisfireFlags,Z,#$80                     ; bit 7: misfire deviation armed (MisfireDeviation, from MisfireFlags4 bit 1)
 L18D20:
         CLRA
@@ -13514,7 +13514,7 @@ L18E7E:
 L18E8A:
         LDE     >MisfireWork5D2,Z
         STE     >MisfireThreshold5E4,Z
-        BSET    >MisfireWork628,Z,#$80
+        BSET    >MisfireWork628,Z,#$80                   ; bit 7: new misfire threshold stored: set by MisfireThreshold when it stores MisfireThreshold5E4; MisfireNoiseCalc then skips taking the next MisfireRef value and clears it; MisfireThreshold also ORs MisfireThreshold4F1 into the low bits; the whole byte is cleared by MisfireCount and MisfireReset
         BRCLR   >ClosedLoopMonFlags,Z,#$40,L18EA0        ; bit 6: run time since start past the EEPROM-held limit ClosedLoopMonDelay: misfire monitoring allowed (ClosedLoopMonTimer)
         BSET    >MonEnableFlags2,Z,#$01                  ; bit 0: misfire threshold in the closed-loop range (MisfireThreshold)
 L18EA0:
@@ -13878,7 +13878,7 @@ L19286:
 L1928A:
         LDAA    >MisfireHoldDefault
         BRCLR   >ClosedLoopMonFlags,Z,#$40,L1929E        ; bit 6: run time since start past the EEPROM-held limit ClosedLoopMonDelay: misfire monitoring allowed (ClosedLoopMonTimer)
-        BRSET   >MisfireFlags4,Z,#$02,L1929E
+        BRSET   >MisfireFlags4,Z,#$02,L1929E             ; bit 1: set by MisfireDeviation once MisfireEventCount passes MisfireEventCountMax, cleared with the segment start values; with it MisfireDeviation arms MisfireFlags bit 7 and can start a misfire record; MisfireTransient takes MisfireHoldDefault instead of MisfireHoldRpmValue while it is set (in the plant test, ClosedLoopMonFlags bit 6)
         LDAA    >MisfireHoldRpmValue,Z
 L1929E:
         CMPA    >SegmentRpm,Z
@@ -14324,13 +14324,13 @@ L1971A:
         NEGD
         CPD     >MisfireRefChangeMin
         BLS     L1974E
-        BRSET   >MisfireWork628,Z,#$80,L1974E
+        BRSET   >MisfireWork628,Z,#$80,L1974E            ; bit 7: new misfire threshold stored: set by MisfireThreshold when it stores MisfireThreshold5E4; MisfireNoiseCalc then skips taking the next MisfireRef value and clears it; MisfireThreshold also ORs MisfireThreshold4F1 into the low bits; the whole byte is cleared by MisfireCount and MisfireReset
         STD     >MisfireRef,Z
 L1974E:
-        BRCLR   >MisfireWork628,Z,#$80,L1975E
+        BRCLR   >MisfireWork628,Z,#$80,L1975E            ; bit 7: new misfire threshold stored: set by MisfireThreshold when it stores MisfireThreshold5E4; MisfireNoiseCalc then skips taking the next MisfireRef value and clears it; MisfireThreshold also ORs MisfireThreshold4F1 into the low bits; the whole byte is cleared by MisfireCount and MisfireReset
         LDD     >MisfireWork5D2,Z
         BPL     L1975E
-        BCLR    >MisfireWork628,Z,#$80
+        BCLR    >MisfireWork628,Z,#$80                   ; bit 7: new misfire threshold stored: set by MisfireThreshold when it stores MisfireThreshold5E4; MisfireNoiseCalc then skips taking the next MisfireRef value and clears it; MisfireThreshold also ORs MisfireThreshold4F1 into the low bits; the whole byte is cleared by MisfireCount and MisfireReset
 L1975E:
         SUBE    >MisfireRef,Z
         BPL     L19766
@@ -14564,9 +14564,9 @@ MisfireDevCalc:
         JSR     Blend16Signed
         AIS     #$04
         STD     $00,Y
-        BCLR    >MisfireFlags4,Z,#$20
+        BCLR    >MisfireFlags4,Z,#$20                    ; bit 5: deviation curve in use: set by MisfireDevCalc when MisfireOptions bit 3 is set, cleared otherwise; with it MisfireDeviation counts MisfireEventCount
         BRCLR   >MisfireOptions,#$08,L19AB0              ; bit 3: deviation curve (MisfireDevCalc)
-        BSET    >MisfireFlags4,Z,#$20
+        BSET    >MisfireFlags4,Z,#$20                    ; bit 5: deviation curve in use: set by MisfireDevCalc when MisfireOptions bit 3 is set, cleared otherwise; with it MisfireDeviation counts MisfireEventCount
         PSHM    X,K
         LDD     >Temp4F6,Z
         BPL     L199E6
@@ -14615,7 +14615,7 @@ L19A22:
 L19A5C:
         PULM    E,D
         BHI     L19A66
-        BSET    >MisfireFlags4,Z,#$04
+        BSET    >MisfireFlags4,Z,#$04                    ; bit 2: set by MisfireDevCalc from its deviation curve check (two places); with bits 1 and 2 set, a deviation above MisfireRpmDevLimit starts a misfire record (MisfireFlags bit 6, MonStatusMisfire); MisfireReset clears the byte
         BRA     L19AAA
 L19A66:
         LDE     >Temp4F2,Z
@@ -14637,7 +14637,7 @@ L19A70:
 L19A98:
         PULM    E,D
         BCS     L19AA2
-        BSET    >MisfireFlags4,Z,#$04
+        BSET    >MisfireFlags4,Z,#$04                    ; bit 2: set by MisfireDevCalc from its deviation curve check (two places); with bits 1 and 2 set, a deviation above MisfireRpmDevLimit starts a misfire record (MisfireFlags bit 6, MonStatusMisfire); MisfireReset clears the byte
         BRA     L19AAA
 L19AA2:
         LDE     >Temp4F2,Z
@@ -23145,7 +23145,7 @@ L1F2F8:
         ANDB    #$7F
         CMPB    #$28
         BCC     L1F32C
-        BRSET   >MisfireRecordD9,Z,#$80,L1F36C
+        BRSET   >MisfireRecordD9,Z,#$80,L1F36C           ; bit 7: warm-up cycle already counted on this key cycle: with a misfire freeze frame kept (FreezeFrameFault) and no MIL request, MisfireFaultRecord adds one to the count in bits 6-0 and sets this bit once the coolant is above StartCoolantTemp2 + $16 and above $C7; at a count of 40 ($28) it clears the freeze frame; a MIL request sets the byte to $80; cleared by ObdResetInit, the whole byte by ObdClearCodes
         LDAA    <CoolantTemp,Z
         LDAB    <StartCoolantTemp2,Z
         ADDB    #$16
@@ -24177,7 +24177,7 @@ L1FBE6:
         BCLR    <MonRecordC3,Z,#$04
         BCLR    <MonRecordBF,Z,#$04
         BCLR    <MonRecordC7,Z,#$04
-        BCLR    >MisfireRecordD9,Z,#$80
+        BCLR    >MisfireRecordD9,Z,#$80                  ; bit 7: warm-up cycle already counted on this key cycle: with a misfire freeze frame kept (FreezeFrameFault) and no MIL request, MisfireFaultRecord adds one to the count in bits 6-0 and sets this bit once the coolant is above StartCoolantTemp2 + $16 and above $C7; at a count of 40 ($28) it clears the freeze frame; a MIL request sets the byte to $80; cleared by ObdResetInit, the whole byte by ObdClearCodes
         BCLR    >DiagModeFlags,Z,#$80
         CLR     <MonStatusO2Heater,Z
         RTS
